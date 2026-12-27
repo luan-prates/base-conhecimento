@@ -10,7 +10,7 @@ Objetivo: reunir o conhecimento de cursos de várias plataformas, que entram ao 
 - **Divergência entre cursos aparece,** não é apagada.
 - **Material pago é para estudo pessoal:** repositório privado, nada publicado.
 
-## Rotina de entrada (a construir)
+## Rotina de entrada (`entrada.py`)
 
 1. Coletar e converter para o formato padrão.
 2. Conferir contra o índice do curso: faltantes, cortadas, minutos.
@@ -30,4 +30,5 @@ Objetivo: reunir o conhecimento de cursos de várias plataformas, que entram ao 
 - UniPDS: 373 transcrições completas, 2 cortadas, 2 sem legenda.
 - Full Cycle: 1.101 completas, 1 cortada, 17 vídeos sem legenda.
 - Busca por palavras: 13 de 13 perguntas fáceis, 2 de 5 difíceis.
-- Ainda não existem: manifesto, cópia de segurança, páginas de conceito e rotina de entrada.
+- Rotina de entrada pronta, com 1.534 originais congelados. Testada com um curso fictício; falta provar com uma plataforma nova de verdade.
+- Ainda não existem: cópia fora do GitHub e páginas de conceito.

@@ -6,6 +6,8 @@ Comece pelo [índice por tema](INDICE.md).
 
 - `temas/`: páginas geradas, com as aulas de todos os cursos sobre cada tema. Não edite.
 - `notas/`: o que você escreve, uma página por tema. O programa cria o modelo e nunca sobrescreve.
+- `relacoes/`: aulas parecidas entre os cursos, sugeridas automaticamente e ainda não revisadas.
+- `manifestos/`: a assinatura (hash) de cada original.
 - `config/`: os cursos, os temas e as grafias erradas das legendas ("cloud code" é Claude Code).
 - [Comparativo entre os cursos](comparativo.md)
 - [Plano e decisões](docs/plano.md)
@@ -20,10 +22,19 @@ Cada resultado traz a aula, o minuto e o arquivo. Tudo roda no computador, sem i
 
 ## Incluir outro curso
 
-1. Deixe as aulas em Markdown numa pasta dentro de `cursos/`, com este cabeçalho em cada uma:
-   `tipo: aula`, `curso`, `disciplina`, `modulo`, `titulo`, `duracao`, `status`.
-   O texto vem em seções `## Transcrição`, `## Resumo…`, com parágrafos iniciados por `**[mm:ss]**`.
+Vale para qualquer plataforma. Só a coleta muda de uma para outra.
+
+1. Coloque o curso em `cursos/<sigla>/`:
+   - uma página Markdown por aula, com `tipo: aula`, `curso`, `disciplina`, `modulo`, `titulo`, `duracao` e `status` (`transcrita`, `parcial`, `pendente` ou `material`);
+   - o texto em `## Transcrição`, com parágrafos iniciados por `**[mm:ss]**`, e o resumo da plataforma, se houver, em outra seção `##`;
+   - a legenda original em `_originais/`, com o mesmo nome da página da aula.
 2. Acrescente o curso em `config/cursos.json`.
-3. Rode `python3 cerebro.py indexar` (cerca de 10 segundos).
+3. Rode `python3 entrada.py entrar <sigla>`. A rotina:
+   - confere campos, originais faltando e legendas cortadas, e recusa a entrada se houver erro;
+   - congela os originais e registra o hash em `manifestos/`;
+   - atualiza a busca e os temas;
+   - sugere em `relacoes/` as aulas parecidas dos outros cursos, para você revisar.
+
+Para conferir se algum original mudou: `python3 entrada.py verificar`. Testes: `python3 -m unittest discover testes`.
 
 É material pago, para estudo pessoal: mantenha o repositório privado e não publique.
