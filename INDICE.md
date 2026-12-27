@@ -1,4 +1,4 @@
-# Base de conhecimento
+# Favo
 
 Conhecimento dos cursos, organizado por tema.
 

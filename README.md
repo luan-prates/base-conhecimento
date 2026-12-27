@@ -1,4 +1,6 @@
-# Base de conhecimento dos cursos
+# Favo
+
+Segundo cérebro de conhecimento técnico: reúne os cursos por tema, com busca e fonte.
 
 Comece pelo [índice por tema](INDICE.md).
 
