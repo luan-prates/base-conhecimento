@@ -1,0 +1,66 @@
+---
+tipo: tema
+tema: "Design docs, PRD e ADR"
+grupo: "Desenvolvimento com IA"
+---
+
+# Design docs, PRD e ADR
+
+[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/design-docs-prd-e-adr.md)
+
+_Página gerada: não edite aqui, escreva nas suas notas._
+
+
+## UniPDS / Anhanguera — 0 aulas
+
+Nenhuma aula com foco neste tema.
+
+## Full Cycle — 81 aulas
+
+**Comece por estas:**
+
+- [PRDs - Product Requirement Document](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a03-prds-product-requirement-document.md) — Design Docs com IA, 07:26, 52 menções
+- [Linkando e relacionando ADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a12-linkando-e-relacionando-adrs.md) — Design Docs com IA, 07:22, 36 menções
+- [Quando não devemos usar ADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a08-quando-nao-devemos-usar-adrs.md) — Design Docs com IA, 06:08, 32 menções
+- [Gerando ADRs com IA](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a11-gerando-adrs-com-ia.md) — Design Docs com IA, 15:43, 57 menções
+- [Criando potenciais ADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a10-criando-potenciais-adrs.md) — Design Docs com IA, 10:11, 37 menções
+- [Introdução a ADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a01-introducao-a-adrs.md) — Design Docs com IA, 02:00, 10 menções
+- [PRDs de Feature e casos de uso](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a06-prds-de-feature-e-casos-de-uso.md) — Design Docs com IA, 06:42, 26 menções
+- [Tipos de documentação e Design Docs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a02-tipos-de-documentacao-e-design-docs.md) — Design Docs com IA, 05:42, 20 menções
+
+**Também falam do tema:**
+
+- [PRDs de Alto Nivel](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a05-prds-de-alto-nivel.md) — Design Docs com IA, 02:49, 14 menções
+- [Seções de um PRD](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a04-secoes-de-um-prd.md) — Design Docs com IA, 04:44, 19 menções
+- [Prompt para geração de PRD](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a10-prompt-para-geracao-de-prd.md) — Design Docs com IA, 06:55, 27 menções
+- [Quando ADRs são opcionais](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a07-quando-adrs-sao-opcionais.md) — Design Docs com IA, 07:46, 24 menções
+- [Documentos comuns](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a02-documentos-comuns.md) — Design Docs com IA, 06:47, 51 menções
+- [Principais Seções em um PRD de Feature](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a07-principais-secoes-em-um-prd-de-feature.md) — Design Docs com IA, 03:15, 15 menções
+- [Entendimento da estrutura da Skill de PRD](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a06-entendimento-da-estrutura-da-skill-de-prd.md) — Desenvolvimento em modo agente, 06:18, 16 menções
+- [Gerando arquivo de tracking](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a02-gerando-arquivo-de-tracking.md) — Desenvolvimento em modo agente, 03:05, 22 menções
+- [Quando e recomendável utilizar ADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a06-quando-e-recomendavel-utilizar-adrs.md) — Design Docs com IA, 08:07, 17 menções
+- [Exemplo 2 de PRD e JSON Opcional](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a09-exemplo-2-de-prd-e-json-opcional.md) — Design Docs com IA, 04:52, 13 menções
+- [PDR Writer e Tracking](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a01-pdr-writer-e-tracking.md) — Desenvolvimento em modo agente, 04:04, 25 menções
+- [Aula ao Vivo - 11/11/2025](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m14-design-docs-que-voce-precisa-saber-p/fc03-m14-a01-aula-ao-vivo-11-11-2025.md) — Encontros Ao Vivo, 1:33:28, 82 menções
+- [Entendendo o PRD gerado](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a11-entendendo-o-prd-gerado.md) — Desenvolvimento em modo agente, 09:16, 12 menções
+- [MADRs](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a03-madrs.md) — Design Docs com IA, 08:37, 37 menções
+- [Software Development Guidelines](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m07-engineering-guidelines/fc07-m07-a01-software-development-guidelines.md) — Design Docs com IA, 01:04, 8 menções
+- [Exemplo 1 de PRD](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a08-exemplo-1-de-prd.md) — Design Docs com IA, 07:13, 9 menções
+- [Feature Design Doc](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a06-feature-design-doc.md) — Design Docs com IA, 04:24, 4 menções
+- [Estrutura clássica](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a02-estrutura-classica.md) — Design Docs com IA, 07:43, 32 menções
+- [Agente de mapeamento na prática](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a09-agente-de-mapeamento-na-pratica.md) — Design Docs com IA, 21:21, 64 menções
+- [Boas práticas e dicas importantes](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a05-boas-praticas-e-dicas-importantes.md) — Design Docs com IA, 06:09, 23 menções
+- [Status, Metadados e Fluxos](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a04-status-metadados-e-fluxos.md) — Design Docs com IA, 05:26, 17 menções
+- [Entendendo Skill mais de perto](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a07-entendendo-skill-mais-de-perto.md) — Desenvolvimento em modo agente, 06:05, 18 menções
+- [Interagindo com a Skill](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a10-interagindo-com-a-skill.md) — Desenvolvimento em modo agente, 05:27, 12 menções
+- [SpecWriter na prática](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a03-specwriter-na-pratica.md) — Desenvolvimento em modo agente, 03:19, 8 menções
+- [Classificação de Documentos e Considerações finais](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m07-engineering-guidelines/fc07-m07-a09-classificacao-de-documentos-e-consideracoes-finais.md) — Design Docs com IA, 06:47, 19 menções
+- [Considerações finais](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a13-consideracoes-finais.md) — Design Docs com IA, 02:35, 8 menções
+- [Criando especificação e plano](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a13-criando-especificacao-e-plano.md) — Desenvolvimento em modo agente, 04:07, 10 menções
+- [Spec-writer](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a12-spec-writer.md) — Desenvolvimento em modo agente, 13:23, 22 menções
+- [Finalizando feature bloqueante](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a11-finalizando-feature-bloqueante.md) — Desenvolvimento em modo agente, 04:36, 8 menções
+- [Fases de desenvolvimento do projeto pratico](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a05-fases-de-desenvolvimento-do-projeto-pratico.md) — Desenvolvimento em modo agente, 07:18, 11 menções
+- [Prompt para High Level Design](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a05-prompt-para-high-level-design.md) — Design Docs com IA, 05:42, 9 menções
+- [Alinhando expectativas](../../estudo-mba-full-cycle/fc07-design-docs-com-ia/m02-introducao/fc07-m02-a01-alinhando-expectativas.md) — Design Docs com IA, 03:38, 6 menções
+
+Mais 41 aulas: use a busca.

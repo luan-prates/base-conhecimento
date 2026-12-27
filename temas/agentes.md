@@ -1,0 +1,83 @@
+---
+tipo: tema
+tema: "Agentes de IA"
+grupo: "Agentes"
+---
+
+# Agentes de IA
+
+[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/agentes.md)
+
+_Página gerada: não edite aqui, escreva nas suas notas._
+
+
+## UniPDS / Anhanguera — 13 aulas
+
+**Comece por estas:**
+
+- [IMPLEMENTANDO MULTI AGENTES](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m09/d04-m09-a01-implementando-multi-agentes.md) — Criação de Agentes Autônomos, 18:08, 2 menções
+- [PODCAST - PODCAST: TOKENS, PERFORMANCE E AUTONOMIA DE AGENTES DE IA](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/podcast/d04-podcast-a01-podcast-podcast-tokens-performance-e-autonomia-de.md) — Criação de Agentes Autônomos, 1:02:38, 0 menções
+- [O QUE SÃO AGENTES DE IA E COMO ELES TOMAM DECISÕES EM ETAPAS](../../estudo-engenharia-ia/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a02-o-que-sao-agentes-de-ia-e-como-eles-tomam.md) — Fundamentos de IA e LLMs para Programadores, 06:10, 0 menções
+- [ARQUITETURAS MULTI-AGENT (PT-3)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a03-arquiteturas-multi-agent-pt-3.md) — Arquitetura de Sistemas com IA, 19:56, 11 menções
+- [ARQUITETURAS MULTI-AGENT (PT-4)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a04-arquiteturas-multi-agent-pt-4.md) — Arquitetura de Sistemas com IA, 18:24, 6 menções
+- [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-2)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a02-fundamentos-de-arquitetura-ai-first-pt-2.md) — Arquitetura de Sistemas com IA, 25:07, 8 menções
+- [ARQUITETURAS MULTI-AGENT (PT-1)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a01-arquiteturas-multi-agent-pt-1.md) — Arquitetura de Sistemas com IA, 21:50, 6 menções
+- [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-4)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a04-fundamentos-de-arquitetura-ai-first-pt-4.md) — Arquitetura de Sistemas com IA, 21:20, 6 menções
+
+**Também falam do tema:**
+
+- [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-1)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a01-fundamentos-de-arquitetura-ai-first-pt-1.md) — Arquitetura de Sistemas com IA, 18:23, 5 menções
+- [ARQUITETURAS MULTI-AGENT (PT-2)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a02-arquiteturas-multi-agent-pt-2.md) — Arquitetura de Sistemas com IA, 20:12, 5 menções
+- [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-3)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a03-fundamentos-de-arquitetura-ai-first-pt-3.md) — Arquitetura de Sistemas com IA, 23:06, 6 menções
+- [DEFININDO O PADRÃO REACT PARA O AGENTE](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m02/d04-m02-a04-definindo-o-padrao-react-para-o-agente.md) — Criação de Agentes Autônomos, 12:34, 1 menções
+- [O AGENTE DE CÓDIGO POR DENTRO (GITHUB COPILOT)](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m01/d04-m01-a01-o-agente-de-codigo-por-dentro-github-copilot.md) — Criação de Agentes Autônomos, 19:10, 1 menções
+
+## Full Cycle — 59 aulas
+
+**Comece por estas:**
+
+- [O Que É Um Agente de IA](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a01-o-que-e-um-agente-de-ia.md) — Desenvolvimento de Agentes com IA, 09:45, 16 menções
+- [O que seria uma aplicação agêntica](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a06-o-que-seria-uma-aplicacao-agentica.md) — Desenvolvimento de Agentes com IA, 02:59, 9 menções
+- [Role Specification como Orquestrador](../../estudo-mba-full-cycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 16:47, 41 menções
+- [LangGraph part 1](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a02-langgraph-part-1.md) — Protocolos de Comunicação, material, 12 menções
+- [Introdução ao sistema de chamados com agentes de IA](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a01-introducao-ao-sistema-de-chamados-com-agentes-de.md) — Desenvolvimento de Agentes com IA, 06:16, 6 menções
+- [Recap & Domínios](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a07-recap-dominios.md) — Protocolos de Comunicação, 04:04, 8 menções
+- [Ecossistema Final part 1](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a05-ecossistema-final-part-1.md) — Protocolos de Comunicação, 05:47, 10 menções
+- [Operação de agentes e tool calling](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a15-operacao-de-agentes-e-tool-calling.md) — Arquitetura na Era da IA, 06:13, 4 menções
+
+**Também falam do tema:**
+
+- [Arquitetura do orquestrador para economia de tokens](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a04-arquitetura-do-orquestrador-para-economia-de.md) — Desenvolvimento em modo agente, 07:43, 7 menções
+- [Aula 3 - Criando Aplicações e Agentes de IA na prática](../../estudo-mba-full-cycle/fc02-bonus-mba/m23-imersao-ia-for-devs-4/fc02-m23-a03-aula-3-criando-aplicacoes-e-agentes-de-ia-na.md) — Bônus MBA, 1:54:03, 55 menções
+- [Tool Calling vs MCP vs A2A](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m02-evolucao-e-fundamentos/fc16-m02-a03-tool-calling-vs-mcp-vs-a2a.md) — Protocolos de Comunicação, 21:27, 17 menções
+- [Introdução ao Desenvolvimento de Agentes com IA](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a02-introducao-ao-desenvolvimento-de-agentes-com-ia.md) — Desenvolvimento de Agentes com IA, 04:41, 7 menções
+- [Evaluation de tool calling e agentes simples](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a19-evaluation-de-tool-calling-e-agentes-simples.md) — Arquitetura na Era da IA, 06:28, 3 menções
+- [Introdução e Instalação do Google Adk](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a04-introducao-e-instalacao-do-google-adk.md) — Desenvolvimento de Agentes com IA, 05:40, 2 menções
+- [Ecossistema Final part 2](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a06-ecossistema-final-part-2.md) — Protocolos de Comunicação, 08:29, 3 menções
+- [Aula 2 - Como as grandes empresas estão trabalhando com Agentes de IA na prática](../../estudo-mba-full-cycle/fc02-bonus-mba/m24-imersao-ia-for-devs-3/fc02-m24-a02-aula-2-como-as-grandes-empresas-estao-trabalhando.md) — Bônus MBA, 1:21:35, 19 menções
+- [Agentes de IA na Prática LangChain + LangGraph e Google ADK + RAG](../../estudo-mba-full-cycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:59:08, 41 menções
+- [Como Aprender na Era da IA](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a03-como-aprender-na-era-da-ia.md) — Desenvolvimento de Agentes com IA, 06:59, 1 menções
+- [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG (Aula 3)](../../estudo-mba-full-cycle/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:12:44, 28 menções
+- [LangGraph part 2](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a03-langgraph-part-2.md) — Protocolos de Comunicação, 16:29, 3 menções
+- [Observabilidade (OTel)](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a04-observabilidade-otel.md) — Protocolos de Comunicação, 33:43, 5 menções
+- [Aula ao Vivo - 21/08/2025](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m05-agentes-de-ia-21-08-2025/fc03-m05-a01-aula-ao-vivo-21-08-2025.md) — Encontros Ao Vivo, 1:16:44, 7 menções
+- [MCP + A2A: Design Patterns](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a01-mcp-a2a-design-patterns.md) — Protocolos de Comunicação, 26:20, 4 menções
+- [Agentes Autônomos com Langgraph, Google ADK e OpenAI AgentKit](../../estudo-mba-full-cycle/fc02-bonus-mba/m12-fc-techweek-ia-5/fc02-m12-a03-agentes-autonomos-com-langgraph-google-adk-e.md) — Bônus MBA, 2:55:50, 16 menções
+- [Agentes de IA na Prática Langchain + Langgraph e Google Adk + Rag](../../estudo-mba-full-cycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:59:39, 13 menções
+- [Agentes de IA na Prática: LangChain + LangGraph e Google ADK + RAG](../../estudo-mba-full-cycle/fc02-bonus-mba/m13-fc-techweek-ia-6/fc02-m13-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 2:32:31, 9 menções
+- [Agentes Autônomos com ADK, RAG e Design Patterns – Aula 03](../../estudo-mba-full-cycle/fc02-bonus-mba/m10-fc-techweek-ia-3/fc02-m10-a03-agentes-autonomos-com-adk-rag-e-design-patterns.md) — Bônus MBA, 2:32:32, 6 menções
+- [Agentes Autônomos com ADK, RAG e Design Patterns](../../estudo-mba-full-cycle/fc02-bonus-mba/m11-fc-techweek-ia-4/fc02-m11-a03-agentes-autonomos-com-adk-rag-e-design-patterns.md) — Bônus MBA, 2:55:38, 6 menções
+- [Definição de Instruções e Modelos](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a06-definicao-de-instrucoes-e-modelos.md) — Desenvolvimento de Agentes com IA, 11:11, 0 menções
+- [Criando Primeiro Agente](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a05-criando-primeiro-agente.md) — Desenvolvimento de Agentes com IA, 11:37, 0 menções
+- [Configuração da Conta no Google API Studio](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a03-configuracao-da-conta-no-google-api-studio.md) — Desenvolvimento de Agentes com IA, 06:39, 0 menções
+- [Criando Ambiente do Projeto](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a02-criando-ambiente-do-projeto.md) — Desenvolvimento de Agentes com IA, 09:11, 0 menções
+- [Preparação do Ambiente de Desenvolvimento](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 04:07, 0 menções
+- [LAB: Explorando Agent Cards 3](../../estudo-mba-full-cycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a07-lab-explorando-agent-cards-3.md) — Protocolos de Comunicação, 03:03, 14 menções
+- [Estruturas especificas de prompts](../../estudo-mba-full-cycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a06-estruturas-especificas-de-prompts.md) — Prompt Engineering, 05:11, 11 menções
+- [Workflow Specification Prompt](../../estudo-mba-full-cycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a10-workflow-specification-prompt.md) — Prompt Engineering, 21:12, 33 menções
+- [Entendendo Workflow](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m09-pos-implementacao/fc09-m09-a03-entendendo-workflow.md) — Desenvolvimento em modo agente, 09:36, 14 menções
+- [Visão geral do workflow de um projeto](../../estudo-mba-full-cycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a07-visao-geral-do-workflow-de-um-projeto.md) — Prompt Engineering, 12:56, 15 menções
+- [Dicas de desenvolvimento de agentes usando IA](../../estudo-mba-full-cycle/fc10-desenvolvimento-de-agentes-com-ia/m06-final/fc10-m06-a02-dicas-de-desenvolvimento-de-agentes-usando-ia.md) — Desenvolvimento de Agentes com IA, 11:07, 6 menções
+- [Front-end na era da IA](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a01-front-end-na-era-da-ia.md) — Desenvolvimento de Software e Aplicações com IA, 13:50, 9 menções
+
+Mais 19 aulas: use a busca.

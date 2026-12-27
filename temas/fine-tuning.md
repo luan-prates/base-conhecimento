@@ -1,0 +1,81 @@
+---
+tipo: tema
+tema: "Fine-tuning"
+grupo: "Fundamentos de IA"
+---
+
+# Fine-tuning
+
+[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/fine-tuning.md)
+
+_Página gerada: não edite aqui, escreva nas suas notas._
+
+
+## UniPDS / Anhanguera — 21 aulas
+
+**Comece por estas:**
+
+- [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-4)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a04-lora-e-peft-conceitos-praticos-pt-4.md) — Processamento de Dados e Fine-Tuning de Modelos, 20:22, 39 menções
+- [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a01-lora-e-peft-conceitos-praticos-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 25:56, 29 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a01-fine-tuning-via-api-upload-e-train-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 19:27, 16 menções
+- [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-3)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a03-lora-e-peft-conceitos-praticos-pt-3.md) — Processamento de Dados e Fine-Tuning de Modelos, 20:03, 16 menções
+- [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a02-lora-e-peft-conceitos-praticos-pt-2.md) — Processamento de Dados e Fine-Tuning de Modelos, 25:27, 17 menções
+- [PREPARAÇÃO DE DATASETS PARA FINE-TUNING (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m02/d09-m02-a02-preparacao-de-datasets-para-fine-tuning-pt-2.md) — Processamento de Dados e Fine-Tuning de Modelos, 19:52, 10 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a02-fine-tuning-via-api-upload-e-train-pt-2.md) — Processamento de Dados e Fine-Tuning de Modelos, 22:22, 11 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-5)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a05-fine-tuning-via-api-upload-e-train-pt-5.md) — Processamento de Dados e Fine-Tuning de Modelos, 25:10, 11 menções
+
+**Também falam do tema:**
+
+- [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-3)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a03-quando-fazer-fine-tuning-decision-framework-pt-3.md) — Processamento de Dados e Fine-Tuning de Modelos, 26:25, 8 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-4)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a04-fine-tuning-via-api-upload-e-train-pt-4.md) — Processamento de Dados e Fine-Tuning de Modelos, 20:58, 6 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-3)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a03-fine-tuning-via-api-upload-e-train-pt-3.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:31, 6 menções
+- [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a01-quando-fazer-fine-tuning-decision-framework-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 25:55, 6 menções
+- [PREPARAÇÃO DE DATASETS PARA FINE-TUNING (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m02/d09-m02-a01-preparacao-de-datasets-para-fine-tuning-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 23:39, 4 menções
+- [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a02-quando-fazer-fine-tuning-decision-framework-pt-2.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:46, 2 menções
+- [PROJETO FINAL: MODELO CUSTOMIZADO PARA DOMÍNIO ESPECÍFICO (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m06/d09-m06-a01-projeto-final-modelo-customizado-para-dominio.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:57, 5 menções
+- [PROJETO FINAL: MODELO CUSTOMIZADO PARA DOMÍNIO ESPECÍFICO (PT-3)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m06/d09-m06-a03-projeto-final-modelo-customizado-para-dominio.md) — Processamento de Dados e Fine-Tuning de Modelos, 31:09, 5 menções
+- [AVALIAR MODELOS FINE-TUNADOS (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m05/d09-m05-a01-avaliar-modelos-fine-tunados-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:53, 3 menções
+- [AVALIAR MODELOS FINE-TUNADOS (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m05/d09-m05-a02-avaliar-modelos-fine-tunados-pt-2.md) — Processamento de Dados e Fine-Tuning de Modelos, 32:11, 3 menções
+- [AVALIAR MODELOS FINE-TUNADOS (PT-4)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m05/d09-m05-a04-avaliar-modelos-fine-tunados-pt-4.md) — Processamento de Dados e Fine-Tuning de Modelos, 23:56, 2 menções
+- [AVALIAR MODELOS FINE-TUNADOS (PT-3)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m05/d09-m05-a03-avaliar-modelos-fine-tunados-pt-3.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:48, 1 menções
+- [PODCAST - Conflitos entre Transparência e Privacidade no Processamento de Dados](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/podcast/d09-podcast-a01-podcast-conflitos-entre-transparencia-e.md) — Processamento de Dados e Fine-Tuning de Modelos, 1:10:29, 2 menções
+
+## Full Cycle — 32 aulas
+
+**Comece por estas:**
+
+- [Criando o dataset de evaluation do agente](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a24-criando-o-dataset-de-evaluation-do-agente.md) — Arquitetura na Era da IA, 04:15, 12 menções
+- [Sincronizando e visualizando dataset no Langfuse](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a04-sincronizando-e-visualizando-dataset-no-langfuse.md) — Arquitetura na Era da IA, 06:36, 19 menções
+- [Fine Tuning supervisionado](../../estudo-mba-full-cycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 15:14, 56 menções
+- [Validando dataset para sincronização com o Langfuse](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a03-validando-dataset-para-sincronizacao-com-o.md) — Arquitetura na Era da IA, 07:13, 10 menções
+- [Datasets](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a06-datasets.md) — Prompt Engineering, 05:25, 26 menções
+- [Entendendo estrutura dos exemplos](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a07-entendendo-estrutura-dos-exemplos.md) — Prompt Engineering, 02:39, 14 menções
+- [Experiments baseline e regression testing](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a17-experiments-baseline-e-regression-testing.md) — Arquitetura na Era da IA, 05:45, 7 menções
+- [Criando uma baseline reproduzível de ataques](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a06-criando-uma-baseline-reproduzivel-de-ataques.md) — Arquitetura na Era da IA, 15:51, 19 menções
+
+**Também falam do tema:**
+
+- [Revisão pt.3](../../estudo-mba-full-cycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a03-revisao-pt-3.md) — Fundamentos de IA Generativa, 04:49, 11 menções
+- [Calculando as métricas](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a06-calculando-as-metricas.md) — Prompt Engineering, 07:26, 13 menções
+- [A arquitetura de uma evaluation](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a02-a-arquitetura-de-uma-evaluation.md) — Arquitetura na Era da IA, 06:49, 7 menções
+- [Executando Pairwise](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a10-executando-pairwise.md) — Prompt Engineering, 08:57, 16 menções
+- [Testes de contrato](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a06-testes-de-contrato.md) — Arquitetura na Era da IA, 04:48, 5 menções
+- [Otimização para grandes modelos](../../estudo-mba-full-cycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 12:56, 18 menções
+- [Comparação na prática](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a07-comparacao-na-pratica.md) — Prompt Engineering, 08:42, 13 menções
+- [RAG vs outras estratégias arquiteturais](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a04-rag-vs-outras-estrategias-arquiteturais.md) — Arquitetura na Era da IA, 06:09, 5 menções
+- [Contexto do nosso experimento](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a09-contexto-do-nosso-experimento.md) — Prompt Engineering, 05:21, 8 menções
+- [Executando primeira avaliação](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a08-executando-primeira-avaliacao.md) — Prompt Engineering, 14:11, 17 menções
+- [O que devemos avaliar](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a02-o-que-devemos-avaliar.md) — Prompt Engineering, 04:35, 7 menções
+- [Refazendo evaluation com prompt otimizado](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a11-refazendo-evaluation-com-prompt-otimizado.md) — Prompt Engineering, 04:48, 6 menções
+- [Envenenando a base de conhecimento](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a11-envenenando-a-base-de-conhecimento.md) — Arquitetura na Era da IA, 16:12, 11 menções
+- [Realizando experimento no Langfuse](../../estudo-mba-full-cycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a10-realizando-experimento-no-langfuse.md) — Arquitetura na Era da IA, 09:12, 6 menções
+- [RLHF](../../estudo-mba-full-cycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a15-rlhf.md) — Fundamentos de IA Generativa, 15:53, 15 menções
+- [Quando usar no mundo real](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a04-quando-usar-no-mundo-real.md) — Prompt Engineering, 04:55, 5 menções
+- [Evaluation trigger](../../estudo-mba-full-cycle/fc17-ia-labs/m01-skills/fc17-m01-a16-evaluation-trigger.md) — IA Labs, 11:11, 5 menções
+- [Entendendo 3 tipos de prompt](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a05-entendendo-3-tipos-de-prompt.md) — Prompt Engineering, 05:16, 5 menções
+- [Aula ao Vivo - 07/10/2025](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m10-avaliar-e-medir-qualidade-de-prompts-na/fc03-m10-a01-aula-ao-vivo-07-10-2025.md) — Encontros Ao Vivo, 1:48:22, 43 menções
+- [Evaluators](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a05-evaluators.md) — Prompt Engineering, 10:14, 6 menções
+- [Explorando soluções](../../estudo-mba-full-cycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a09-explorando-solucoes.md) — Fundamentos de IA Generativa, 12:07, 7 menções
+- [Evaluators binarios](../../estudo-mba-full-cycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a09-evaluators-binarios.md) — Prompt Engineering, 08:51, 5 menções
+- [Pairwise com justificativa do LLM-as-Judge](../../estudo-mba-full-cycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a12-pairwise-com-justificativa-do-llm-as-judge.md) — Prompt Engineering, 12:02, 6 menções
+- [Aula ao Vivo - 14/10/2025](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m11-gerenciamento-e-evaluation-de-prompts/fc03-m11-a01-aula-ao-vivo-14-10-2025.md) — Encontros Ao Vivo, 1:34:11, 24 menções

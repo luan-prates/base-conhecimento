@@ -1,0 +1,72 @@
+---
+tipo: tema
+tema: "Spec-Driven Development"
+grupo: "Desenvolvimento com IA"
+---
+
+# Spec-Driven Development
+
+[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/spec-driven-development.md)
+
+_Página gerada: não edite aqui, escreva nas suas notas._
+
+
+## UniPDS / Anhanguera — 5 aulas
+
+**Comece por estas:**
+
+- [CONFIGURANDO O SPEC KIT](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m02/d04-m02-a02-configurando-o-spec-kit.md) — Criação de Agentes Autônomos, 16:54, 4 menções
+- [CRIANDO A ESTRUTURA INICIAL DO PROJETO COM SPEC KIT](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m02/d04-m02-a03-criando-a-estrutura-inicial-do-projeto-com-spec.md) — Criação de Agentes Autônomos, 13:21, 3 menções
+- [SPEC-DRIVEN DEVELOPMENT DO ZERO PT 02](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m01/d04-m01-a04-spec-driven-development-do-zero-pt-02.md) — Criação de Agentes Autônomos, 18:20, 3 menções
+- [SPEC-DRIVEN DEVELOPMENT DO ZERO PT 01](../../estudo-engenharia-ia/d04-criacao-de-agentes-autonomos/m01/d04-m01-a03-spec-driven-development-do-zero-pt-01.md) — Criação de Agentes Autônomos, 27:51, 2 menções
+- [SPEC-DRIVEN DEVELOPMENT COM OPENSPEC](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a02-spec-driven-development-com-openspec.md) — Ferramentas de IA para UX e UI, 27:13, 0 menções
+
+## Full Cycle — 49 aulas
+
+**Comece por estas:**
+
+- [Introdução a SDD](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a01-introducao-a-sdd.md) — Desenvolvimento em modo agente, 03:38, 18 menções
+- [Pontos importantes sobre SDD](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 07:39, 71 menções
+- [Spec Driven Development](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a06-spec-driven-development.md) — Desenvolvimento de Software e Aplicações com IA, 02:20, 10 menções
+- [Limites de SDD com Harness](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a04-limites-de-sdd-com-harness.md) — Desenvolvimento em modo agente, 05:16, 8 menções
+- [Desafio de Integração entre Features](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a08-desafio-de-integracao-entre-features.md) — Desenvolvimento em modo agente, 02:51, 5 menções
+- [Considerações finais](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a14-consideracoes-finais.md) — Desenvolvimento em modo agente, 08:12, 9 menções
+- [Detalhes finais da Skill](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a09-detalhes-finais-da-skill.md) — Desenvolvimento em modo agente, 03:22, 5 menções
+- [3 níveis do SDD](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a02-3-niveis-do-sdd.md) — Desenvolvimento em modo agente, 08:20, 8 menções
+
+**Também falam do tema:**
+
+- [PR e proximos passos](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a10-pr-e-proximos-passos.md) — Desenvolvimento em modo agente, 04:22, 3 menções
+- [Aula ao vivo 28/05/26](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m30-spec-driven-development-pare-de-codar/fc03-m30-a01-aula-ao-vivo-28-05-26.md) — Encontros Ao Vivo, 2:38:52, 60 menções
+- [Feature de autenticação e guidance](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a04-feature-de-autenticacao-e-guidance.md) — Desenvolvimento em modo agente, 12:03, 5 menções
+- [Aula ao vivo - 06/03/2026](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 2:28:04, 32 menções
+- [Analisando especificação e planos gerados](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a14-analisando-especificacao-e-planos-gerados.md) — Desenvolvimento em modo agente, 07:30, 3 menções
+- [Desafios do desenvolvimento paralelo](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a05-desafios-do-desenvolvimento-paralelo.md) — Desenvolvimento em modo agente, 15:59, 5 menções
+- [Iniciando desenvolvimento](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a01-iniciando-desenvolvimento.md) — Desenvolvimento em modo agente, 09:02, 3 menções
+- [Desenvolvimento com IA na Prática SDD, Skills, Workflows, Loops](../../estudo-mba-full-cycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 4:12:08, 51 menções
+- [Entendendo o PRD gerado](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a11-entendendo-o-prd-gerado.md) — Desenvolvimento em modo agente, 09:16, 3 menções
+- [Entendendo Skill mais de perto](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a07-entendendo-skill-mais-de-perto.md) — Desenvolvimento em modo agente, 06:05, 2 menções
+- [Entendimento da estrutura da Skill de PRD](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a06-entendimento-da-estrutura-da-skill-de-prd.md) — Desenvolvimento em modo agente, 06:18, 2 menções
+- [Desenvolvendo primeira feature e PR](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a03-desenvolvendo-primeira-feature-e-pr.md) — Desenvolvimento em modo agente, 11:40, 3 menções
+- [Fases de desenvolvimento do projeto pratico](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a05-fases-de-desenvolvimento-do-projeto-pratico.md) — Desenvolvimento em modo agente, 07:18, 2 menções
+- [Integração entre features](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a01-integracao-entre-features.md) — Desenvolvimento em modo agente, 09:54, 2 menções
+- [Guidance mínima no CLAUDE.md](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a06-guidance-minima-no-claude-md.md) — Desenvolvimento em modo agente, 10:21, 2 menções
+- [Criando especificação e plano](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a13-criando-especificacao-e-plano.md) — Desenvolvimento em modo agente, 04:07, 1 menções
+- [Finalizando feature bloqueante](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a11-finalizando-feature-bloqueante.md) — Desenvolvimento em modo agente, 04:36, 1 menções
+- [Aula ao Vivo - 18/11/2025](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m15-spec-driven-development-18-11-2025/fc03-m15-a01-aula-ao-vivo-18-11-2025.md) — Encontros Ao Vivo, 1:41:36, 11 menções
+- [Entendendo o prompt da Skill](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a08-entendendo-o-prompt-da-skill.md) — Desenvolvimento em modo agente, 12:36, 2 menções
+- [Acessando feature e entendendo problemas](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a06-acessando-feature-e-entendendo-problemas.md) — Desenvolvimento em modo agente, 05:56, 1 menções
+- [Codex App - Avaliando critérios](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a08-codex-app-avaliando-criterios.md) — Desenvolvimento em modo agente, 07:27, 1 menções
+- [Desenvolvimento com IA na Prática SDD, Skills, Workflows e Loops](../../estudo-mba-full-cycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 3:41:07, 12 menções
+- [Spec-writer](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a12-spec-writer.md) — Desenvolvimento em modo agente, 13:23, 1 menções
+- [Finalizando wave 3](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a13-finalizando-wave-3.md) — Desenvolvimento em modo agente, 07:03, 0 menções
+- [Resolução de conflitos](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a12-resolucao-de-conflitos.md) — Desenvolvimento em modo agente, 07:07, 0 menções
+- [Video library implementada](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a11-video-library-implementada.md) — Desenvolvimento em modo agente, 08:42, 0 menções
+- [Background processing finalizado](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a10-background-processing-finalizado.md) — Desenvolvimento em modo agente, 10:56, 0 menções
+- [Executando agentes em paralelo](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a09-executando-agentes-em-paralelo.md) — Desenvolvimento em modo agente, 15:34, 0 menções
+- [Skill de implementação](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a07-skill-de-implementacao.md) — Desenvolvimento em modo agente, 08:12, 0 menções
+- [Arquitetura do orquestrador para economia de tokens](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a04-arquitetura-do-orquestrador-para-economia-de.md) — Desenvolvimento em modo agente, 07:43, 0 menções
+- [Gerando features em batch com subagentes](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a03-gerando-features-em-batch-com-subagentes.md) — Desenvolvimento em modo agente, 09:35, 0 menções
+- [Regra de ouro em integrações entre features](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a02-regra-de-ouro-em-integracoes-entre-features.md) — Desenvolvimento em modo agente, 03:40, 0 menções
+
+Mais 9 aulas: use a busca.

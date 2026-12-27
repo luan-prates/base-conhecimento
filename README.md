@@ -1,0 +1,28 @@
+# Base de conhecimento dos cursos
+
+Comece pelo [índice por tema](INDICE.md).
+
+- `temas/`: páginas geradas, com as aulas de todos os cursos sobre cada tema. Não edite.
+- `notas/`: o que você escreve, uma página por tema. O programa cria o modelo e nunca sobrescreve.
+- `config/`: os cursos, os temas e as grafias erradas das legendas ("cloud code" é Claude Code).
+- [Comparativo entre os cursos](comparativo.md)
+- [Plano e decisões](docs/plano.md)
+
+As aulas ainda não estão neste repositório. Os links para elas só funcionam no computador onde estão as pastas dos cursos.
+
+## Buscar
+
+    python3 cerebro.py buscar "circuit breaker"
+    python3 cerebro.py buscar "agentes com memória" --curso unipds --n 15
+
+Cada resultado traz a aula, o minuto e o arquivo. Tudo roda no computador, sem internet.
+
+## Incluir outro curso
+
+1. Deixe as aulas em Markdown numa pasta, com este cabeçalho em cada uma:
+   `tipo: aula`, `curso`, `disciplina`, `modulo`, `titulo`, `duracao`, `status`.
+   O texto vem em seções `## Transcrição`, `## Resumo…`, com parágrafos iniciados por `**[mm:ss]**`.
+2. Acrescente o curso em `config/cursos.json`.
+3. Rode `python3 cerebro.py indexar` (cerca de 10 segundos).
+
+As aulas continuam na pasta de cada curso. É material pago, para estudo pessoal: não publique.

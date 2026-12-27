@@ -1,0 +1,85 @@
+---
+tipo: tema
+tema: "UX e UI"
+grupo: "Segurança e produto"
+---
+
+# UX e UI
+
+[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/ux-e-ui.md)
+
+_Página gerada: não edite aqui, escreva nas suas notas._
+
+
+## UniPDS / Anhanguera — 18 aulas
+
+**Comece por estas:**
+
+- [CRIANDO INTERFACES A PARTIR DO FIGMA](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a05-criando-interfaces-a-partir-do-figma.md) — Ferramentas de IA para UX e UI, 14:38, 3 menções
+- [DO PROTÓTIPO NO CLAUDE DESIGN À SKILL FRONTEND-DESIGN](../../estudo-engenharia-ia/d11-projeto-integrador-capstone-project/m04/d11-m04-a01-do-prototipo-no-claude-design-a-skill-frontend.md) — Projeto Integrador – Capstone Project, 14:04, 3 menções
+- [DESIGN SYSTEM UNIPDS E INTERFACE MOCKADA](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m05/d05-m05-a02-design-system-unipds-e-interface-mockada.md) — Ferramentas de IA para UX e UI, 13:45, 1 menções
+- [REFINAMENTO DE UX WRITING E COMUNICAÇÃO TÉCNICA](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m01/d05-m01-a03-refinamento-de-ux-writing-e-comunicacao-tecnica.md) — Ferramentas de IA para UX e UI, 09:08, 0 menções
+- [PROJETO FINAL: MODELO CUSTOMIZADO PARA DOMÍNIO ESPECÍFICO (PT-2)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m06/d09-m06-a02-projeto-final-modelo-customizado-para-dominio.md) — Processamento de Dados e Fine-Tuning de Modelos, 24:53, 21 menções
+- [PROJETO FINAL: MODELO CUSTOMIZADO PARA DOMÍNIO ESPECÍFICO (PT-1)](../../estudo-engenharia-ia/d09-processamento-de-dados-e-fine-tuning-de/m06/d09-m06-a01-projeto-final-modelo-customizado-para-dominio.md) — Processamento de Dados e Fine-Tuning de Modelos, 21:57, 18 menções
+- [ARQUITETURAS SINGLE-AGENT (PT-5)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m02/d08-m02-a05-arquiteturas-single-agent-pt-5.md) — Arquitetura de Sistemas com IA, 23:33, 15 menções
+- [ARQUITETURAS MULTI-AGENT (PT-5)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a05-arquiteturas-multi-agent-pt-5.md) — Arquitetura de Sistemas com IA, 26:25, 13 menções
+
+**Também falam do tema:**
+
+- [PADRÕES DE DESIGN AI-ESPECÍFICOS (PT-5)](../../estudo-engenharia-ia/d08-arquitetura-de-sistemas-com-ia/m04/d08-m04-a05-padroes-de-design-ai-especificos-pt-5.md) — Arquitetura de Sistemas com IA, 25:31, 8 menções
+- [CRIAÇÃO DE TOKENS, ESTILIZAÇÃO](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a02-criacao-de-tokens-estilizacao.md) — Ferramentas de IA para UX e UI, 14:37, 6 menções
+- [CRIANDO INTERFACES UTILIZANDO O STITCH](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a04-criando-interfaces-utilizando-o-stitch.md) — Ferramentas de IA para UX e UI, 18:49, 6 menções
+- [REFINAMENTO DE REQUISITOS E EDGE CASES](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m01/d05-m01-a01-refinamento-de-requisitos-e-edge-cases.md) — Ferramentas de IA para UX e UI, 14:29, 5 menções
+- [CORRIGINDO A INTERFACE UTILIZANDO IA](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a06-corrigindo-a-interface-utilizando-ia.md) — Ferramentas de IA para UX e UI, 09:55, 2 menções
+- [ESCALA NA NUVEM ORQUESTRAÇÃO E CADASTRO DE EVENTOS COM GOOGLE JULES](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a05-escala-na-nuvem-orquestracao-e-cadastro-de.md) — Ferramentas de IA para UX e UI, 21:25, 3 menções
+- [PREPARAÇÃO E SANITIZAÇÃO DE DATASETS](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m01/d05-m01-a04-preparacao-e-sanitizacao-de-datasets.md) — Ferramentas de IA para UX e UI, 07:27, 1 menções
+- [PODCAST - FERRAMENTAS DE IA PARA DESIGN](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/podcast/d05-podcast-a01-podcast-ferramentas-de-ia-para-design.md) — Ferramentas de IA para UX e UI, 1:05:02, 8 menções
+- [SETUP ANGULAR E MCP](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a01-setup-angular-e-mcp.md) — Ferramentas de IA para UX e UI, 13:46, 1 menções
+- [ORQUESTRAÇÃO PARALELA (ISOLAMENTO FÍSICO E OPENSPEC APPLY)](../../estudo-engenharia-ia/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a03-orquestracao-paralela-isolamento-fisico-e.md) — Ferramentas de IA para UX e UI, 19:06, 1 menções
+
+## Full Cycle — 39 aulas
+
+**Comece por estas:**
+
+- [Configuração remota do Figma MCP](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a12-configuracao-remota-do-figma-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 02:20, 17 menções
+- [Plano do figma e limites do MCP](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a04-plano-do-figma-e-limites-do-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 32 menções
+- [Processo de iniciar um design system](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a08-processo-de-iniciar-um-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 07:47, 29 menções
+- [Configuração do MCP do Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a05-configuracao-do-mcp-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 12:19, 37 menções
+- [Visão sobre a sincronização dos tokens do Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a14-visao-sobre-a-sincronizacao-dos-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 06:19, 21 menções
+- [Teste piloto no Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 09:55, 26 menções
+- [Front-end na era da IA](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a01-front-end-na-era-da-ia.md) — Desenvolvimento de Software e Aplicações com IA, 13:50, 30 menções
+- [Skill de auditoria dos tokens do Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a15-skill-de-auditoria-dos-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 19:40, 40 menções
+
+**Também falam do tema:**
+
+- [Sincronizando globals.css com o Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a18-sincronizando-globals-css-com-o-figma.md) — Desenvolvimento de Software e Aplicações com IA, 19:53, 33 menções
+- [Criando regras do design system](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 29:30, 40 menções
+- [Criando botão com o novo design system](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a19-criando-botao-com-o-novo-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 15:18, 19 menções
+- [Overview de ferramentas de design](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a02-overview-de-ferramentas-de-design.md) — Desenvolvimento de Software e Aplicações com IA, 12:57, 23 menções
+- [Usando os servidores MCP do Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a06-usando-os-servidores-mcp-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 15:35, 20 menções
+- [Instalação e configuração do shadcn](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a17-instalacao-e-configuracao-do-shadcn.md) — Desenvolvimento de Software e Aplicações com IA, 09:34, 13 menções
+- [Teste falho de puxar tokens do figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a13-teste-falho-de-puxar-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 16:47, 18 menções
+- [Tokens e Design System](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 03:51, 7 menções
+- [Dicas sobre uso de models e tokens com o MCP do Figma](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a07-dicas-sobre-uso-de-models-e-tokens-com-o-mcp-do.md) — Desenvolvimento de Software e Aplicações com IA, 07:47, 11 menções
+- [Skill de aplicação dos tokens no código](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a16-skill-de-aplicacao-dos-tokens-no-codigo.md) — Desenvolvimento de Software e Aplicações com IA, 31:43, 27 menções
+- [Problemas na primeira versão do design](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a09-problemas-na-primeira-versao-do-design.md) — Desenvolvimento de Software e Aplicações com IA, 17:50, 17 menções
+- [Design final do StreamTube](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a10-design-final-do-streamtube.md) — Desenvolvimento de Software e Aplicações com IA, 16:41, 14 menções
+- [Criando projeto Next.js](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a11-criando-projeto-next-js.md) — Desenvolvimento de Software e Aplicações com IA, 12:45, 8 menções
+- [Aula ao vivo - 09/06/2026](../../estudo-mba-full-cycle/fc03-encontros-ao-vivo/m32-criando-contexto-de-design-system-com/fc03-m32-a01-aula-ao-vivo-09-06-2026.md) — Encontros Ao Vivo, 2:07:25, 45 menções
+- [Design System e AGENTS.md](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a09-design-system-e-agents-md.md) — Desenvolvimento em modo agente, 02:33, 2 menções
+- [System design](../../estudo-mba-full-cycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a05-system-design.md) — Bônus MBA, 05:30, 0 menções
+- [Skill Personalizada da Full Cycle](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a12-skill-personalizada-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 08:18, 21 menções
+- [Criando inventários das telas da fase 02](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a17-criando-inventarios-das-telas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 15:06, 19 menções
+- [Avaliando implementação da fase 02](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a25-avaliando-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 04:24, 6 menções
+- [Principios e Ambiente](../../estudo-mba-full-cycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a01-principios-e-ambiente.md) — Desenvolvimento em modo agente, 02:25, 5 menções
+- [Entendendo a skill de inventário das telas](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a15-entendendo-a-skill-de-inventario-das-telas.md) — Desenvolvimento de Software e Aplicações com IA, 13:47, 13 menções
+- [Criando fundação de IA para o Next.js e atualizado do Nest.js](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a09-criando-fundacao-de-ia-para-o-next-js-e.md) — Desenvolvimento de Software e Aplicações com IA, 14:44, 13 menções
+- [Criando plano de implementação da fase 02 de frontend](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a21-criando-plano-de-implementacao-da-fase-02-de.md) — Desenvolvimento de Software e Aplicações com IA, 23:23, 14 menções
+- [Aula 01](../../estudo-mba-full-cycle/fc02-bonus-mba/m18-fc-techweek-ia-11/fc02-m18-a01-aula-01.md) — Bônus MBA, 3:30:17, 92 menções
+- [Arquitetura de Software e solução](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a05-arquitetura-de-software-e-solucao.md) — Desenvolvimento de Software e Aplicações com IA, 06:13, 5 menções
+- [Avaliando implementação da fase 02](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a24-avaliando-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 15:53, 7 menções
+- [Implementação da fase 02](../../estudo-mba-full-cycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a23-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 27:34, 10 menções
+- [Desenvolvimento com IA na Prática SDD, Skills, Workflows, Loops](../../estudo-mba-full-cycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 4:12:08, 65 menções
+- [Aula 2 - De Dev Tradicional a Dev 10X - Do Prompt ao Workflow Profissional](../../estudo-mba-full-cycle/fc02-bonus-mba/m23-imersao-ia-for-devs-4/fc02-m23-a02-aula-2-de-dev-tradicional-a-dev-10x-do-prompt-ao.md) — Bônus MBA, 2:00:49, 22 menções
+- [Desenvolvimento com IA na Prática SDD, Skills, Workflows e Loops](../../estudo-mba-full-cycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 3:41:07, 33 menções
+- [Aula 02](../../estudo-mba-full-cycle/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a02-aula-02.md) — Bônus MBA, 3:41:23, 29 menções
