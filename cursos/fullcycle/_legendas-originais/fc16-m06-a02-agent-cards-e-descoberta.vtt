@@ -1,0 +1,730 @@
+WEBVTT
+
+1
+00:00:01.810 --> 00:00:04.250
+Pessoal, sejam bem -vindos.
+
+2
+00:00:04.590 --> 00:00:09.950
+Hoje nós vamos entrar em um pilar absolutamente crítico no ecossistema do 8 -way,
+
+3
+00:00:10.090 --> 00:00:16.390
+que são os agent cards e também, obviamente, os mecanismos de descoberta autônoma.
+
+4
+00:00:17.250 --> 00:00:18.550
+Até aqui, pessoal,
+
+5
+00:00:18.650 --> 00:00:21.490
+a ideia de agentes inteligentes conversando entre si pode
+
+6
+00:00:21.490 --> 00:00:24.650
+ter parecido um conceito abstrato ou puramente teórico.
+
+7
+00:00:25.260 --> 00:00:27.860
+Mas quando trazemos isso para a realidade da
+
+8
+00:00:27.860 --> 00:00:29.780
+engenharia de software e da arquitetura corporativa,
+
+9
+00:00:29.880 --> 00:00:31.280
+uma pergunta prática,
+
+10
+00:00:31.280 --> 00:00:33.740
+imediata, ela surge na nossa cabeça,
+
+11
+00:00:33.840 --> 00:00:38.820
+que é como que um agente descobre que outro agente existe? Mais do que isso,
+
+12
+00:00:38.920 --> 00:00:41.740
+como ele compreende o que o outro agente é capaz de
+
+13
+00:00:41.740 --> 00:00:44.700
+fazer e decide se vale a pena interagir com ele?
+
+14
+00:00:45.430 --> 00:00:48.650
+Exatamente para resolver esse desafio técnico que existe o Agent Card.
+
+15
+00:00:49.330 --> 00:00:51.250
+Pensem nele como uma identidade pública.
+
+16
+00:00:54.410 --> 00:00:57.790
+E no final, gente, é o cartão de visitas estruturado de um agente.
+
+17
+00:00:59.830 --> 00:01:04.310
+Ele expõe metadados fundamentais, capacidades operacionais,
+
+18
+00:01:04.310 --> 00:01:08.610
+tarefas específicas que ele sabe executar e as regras de segurança para o acesso.
+
+19
+00:01:09.370 --> 00:01:10.750
+E ao longo desta aula,
+
+20
+00:01:10.830 --> 00:01:13.870
+nós vamos analisar a fundo a anatomia desse documento e entender como
+
+21
+00:01:13.870 --> 00:01:17.470
+ele viabiliza a verdadeira descoberta autônoma em ambiente de produção.
+
+22
+00:01:18.850 --> 00:01:20.990
+Nossa agenda de hoje é estruturada para
+
+23
+00:01:20.990 --> 00:01:23.030
+transformar esse conceito em engenharia prática.
+
+24
+00:01:23.900 --> 00:01:28.400
+Então, simples como o seguinte, vamos analisar a base normativa do protocolo,
+
+25
+00:01:28.400 --> 00:01:30.900
+que é a RFC 8615,
+
+26
+00:01:31.120 --> 00:01:35.220
+responsável pela padronização de caminhos conhecidos na web, os chamados well -known.
+
+27
+00:01:35.860 --> 00:01:38.300
+Well -known, o R -I -L, tá?
+
+28
+00:01:38.970 --> 00:01:44.270
+O R -I -S. Em seguida, veremos o caminho oficial, exato,
+
+29
+00:01:44.270 --> 00:01:48.570
+onde esse card precisa ser exposto na internet, tá?
+
+30
+00:01:48.790 --> 00:01:50.290
+Para que seja localizado.
+
+31
+00:01:50.700 --> 00:01:54.540
+Depois faremos uma autópsia completa na anatomia do Agent Card,
+
+32
+00:01:54.640 --> 00:01:57.400
+dividindo nossa análise em três grandes blocos estruturais.
+
+33
+00:01:57.600 --> 00:02:01.160
+A identidade de metadados básicos, as chamadas skills,
+
+34
+00:02:01.400 --> 00:02:05.800
+que representam as tarefas granulares que o agente declara saber executar, e as capabilities,
+
+35
+00:02:06.180 --> 00:02:10.480
+que são os recursos técnicos globais que a infraestrutura dele suporta,
+
+36
+00:02:10.480 --> 00:02:16.480
+como o stream de dados. Por fim, fecharemos o encontro abordando segurança,
+
+37
+00:02:17.560 --> 00:02:20.460
+detalhando os esquemas de autenticação suportados e o uso
+
+38
+00:02:20.460 --> 00:02:23.320
+de criptografia para garantir a integridade do card.
+
+39
+00:02:24.780 --> 00:02:28.520
+Bem, vamos começar estabelecendo uma premissa de arquitetura muito saudável.
+
+40
+00:02:28.740 --> 00:02:32.000
+O ecossistema AG Trade não tenta reinventar a roda
+
+41
+00:02:32.000 --> 00:02:33.520
+quando o assunto é descoberta de serviços.
+
+42
+00:02:33.920 --> 00:02:37.340
+Em vez de criar um protocolo proprietário complexo,
+
+43
+00:02:37.340 --> 00:02:39.760
+ele se apoia diretamente na RFC 8615.
+
+44
+00:02:40.120 --> 00:02:44.880
+Esse é um padrão de mercado altamente consolidado desde 2019.
+
+45
+00:02:45.760 --> 00:02:52.660
+que define o uso de caminhos fixos e previsíveis sob o prefixo .elnom.
+
+46
+00:02:53.180 --> 00:02:56.440
+Se você já trabalhou com segurança e identidade na web,
+
+47
+00:02:56.500 --> 00:02:58.080
+certamente já cruzou com esse padrão.
+
+48
+00:02:58.420 --> 00:03:01.100
+Exatamente o mesmo mecanismo utilizado pelo OpenID
+
+49
+00:03:01.100 --> 00:03:03.840
+Connect para expor configurações de provedores
+
+50
+00:03:03.840 --> 00:03:07.040
+de identidade ou pelo mercado de segurança cibernética
+
+51
+00:03:07.040 --> 00:03:09.520
+Para publicar arquivos como security.txt.
+
+52
+00:03:10.080 --> 00:03:14.200
+Ao adotar essa mesma convenção para o arquivo agentcard.json,
+
+53
+00:03:14.590 --> 00:03:18.050
+O protocolo garante que qualquer cliente ou gateway possa descobrir
+
+54
+00:03:18.050 --> 00:03:21.790
+as capacidades de um agente realizando uma requisição HTTP simples,
+
+55
+00:03:22.070 --> 00:03:26.210
+sem depender de documentações externas legíveis apenas por seres humanos.
+
+56
+00:03:28.150 --> 00:03:32.430
+Então, entendendo a norma, vamos ao detalhe de implementação do caminho oficial.
+
+57
+00:03:32.910 --> 00:03:39.210
+O arquivo de metadados deve estar obrigatoriamente acessível através de uma
+
+58
+00:03:39.210 --> 00:03:43.530
+requisição HTTP GET apontada para o caminho exato contendo o hífen.
+
+59
+00:03:44.480 --> 00:03:50.740
+barra .elnon barra agentcard.json Atenção, olha só pessoal,
+
+60
+00:03:50.860 --> 00:03:52.260
+atenção de engenharia aqui, tá?
+
+61
+00:03:52.480 --> 00:03:57.120
+Qualquer variação na grafia, como os apontos, os underlines, o nome do arquivo,
+
+62
+00:03:57.120 --> 00:04:00.140
+violará o protocolo e quebrará a descoberta automática do sistema.
+
+63
+00:04:00.630 --> 00:04:05.850
+O servidor deve responder esta chamada com o content type application/json.
+
+64
+00:04:06.300 --> 00:04:09.620
+Um detalhe crucial de governança e segurança é que,
+
+65
+00:04:09.720 --> 00:04:15.160
+embora o agentcard em si precise ser um documento que permite uma descoberta livre,
+
+66
+00:04:15.520 --> 00:04:18.920
+os endpoints das APIs operacionais que ele descreve dentro
+
+67
+00:04:18.920 --> 00:04:23.220
+do JSON podem e geralmente devem exigir autenticação estrita.
+
+68
+00:04:23.640 --> 00:04:27.300
+Antes disso, pensando em performance em escala corporativa,
+
+69
+00:04:27.340 --> 00:04:30.920
+esse arquivo deve ser cacheado agressivamente usando
+
+70
+00:04:30.920 --> 00:04:33.620
+cabeçalhos HTTP padrão e ETags,
+
+71
+00:04:33.800 --> 00:04:37.480
+evitando sobrecarga desnecessária na sua infraestrutura de servidores.
+
+72
+00:04:39.790 --> 00:04:42.790
+Vamos agora abrir esse JSON e examinar a
+
+73
+00:04:42.790 --> 00:04:45.370
+anatomia dos metadados centrais de identidade,
+
+74
+00:04:45.430 --> 00:04:50.090
+que representam a linha de frente do contrato técnico.
+
+75
+00:04:50.270 --> 00:04:53.330
+O campo name faz uma string única que identifica
+
+76
+00:04:53.330 --> 00:04:55.550
+o serviço de forma clara no ecossistema,
+
+77
+00:04:55.570 --> 00:04:58.430
+como document-analyser.
+
+78
+00:04:59.150 --> 00:05:01.870
+Acompanhando o nome, temos o campo description,
+
+79
+00:05:02.030 --> 00:05:06.190
+que fornece uma explicação concisa e textual do propósito do agente.
+
+80
+00:05:06.540 --> 00:05:09.280
+servindo como uma descrição funcional de alto nível.
+
+81
+00:05:09.520 --> 00:05:13.600
+Essa parte é super importante porque quando a gente trabalha com LLM,
+
+82
+00:05:13.680 --> 00:05:14.960
+com inteligência artificial generativa,
+
+83
+00:05:15.000 --> 00:05:16.020
+é tudo sobre semântica.
+
+84
+00:05:16.440 --> 00:05:22.360
+Aqui esse ponto é significativamente crítico quando a gente fala de descoberta.
+
+85
+00:05:22.600 --> 00:05:26.020
+E o controle de ciclo de vida é determinado pelo campo version,
+
+86
+00:05:26.180 --> 00:05:31.460
+onde a especificação recomendada recomenda fortemente o
+
+87
+00:05:31.460 --> 00:05:33.180
+uso de versionamento semântico tradicional.
+
+88
+00:05:33.840 --> 00:05:35.760
+O campo URL...
+
+89
+00:05:36.940 --> 00:05:42.000
+dizendo endpoint base onde todas as interações operacionais de fato acontecerão.
+
+90
+00:05:42.780 --> 00:05:46.660
+Completando essa sessão estrutural, temos o objeto provider,
+
+91
+00:05:46.980 --> 00:05:49.720
+que detalha a organização responsável pela manutenção
+
+92
+00:05:49.720 --> 00:05:52.460
+daquela inteligência e o documentation URL,
+
+93
+00:05:52.820 --> 00:05:57.860
+um link operacional voltado para desenvolvedores humanos que
+
+94
+00:05:57.860 --> 00:06:02.020
+precisam auditar o comportamento do sistema fora da automação.
+
+95
+00:06:02.960 --> 00:06:05.860
+Documentation, isso, tá certo. Boa.
+
+96
+00:06:07.920 --> 00:06:11.300
+Avançando no arquivo, encontramos a propriedade skills,
+
+97
+00:06:11.600 --> 00:06:16.920
+que podemos classificar como os átomos de capacidade do agente.
+
+98
+00:06:16.960 --> 00:06:20.300
+Um skill é uma declaração formal de uma tarefa específica
+
+99
+00:06:20.300 --> 00:06:22.420
+que o agente domina e sabe executar com sucesso.
+
+100
+00:06:22.720 --> 00:06:26.980
+É lendo essa lista que o sistema cliente decide se
+
+101
+00:06:26.980 --> 00:06:30.960
+O agente receptor é semanticamente adequado para a demanda atual.
+
+102
+00:06:31.320 --> 00:06:36.150
+Cada skill possui um identificador único, um nome legível e uma descrição minuciosa,
+
+103
+00:06:36.190 --> 00:06:39.930
+que deve deixar explícito o escopo de atuação e, crucialmente,
+
+104
+00:06:40.090 --> 00:06:43.290
+as limitações do modelo para evitar falhas de contexto.
+
+105
+00:06:43.790 --> 00:06:49.570
+O array de tags auxilia na indexação e filtros em catálogos de agentes,
+
+106
+00:06:49.630 --> 00:06:53.670
+enquanto os exemplos funcionam como poucas demonstrações de uso
+
+107
+00:06:53.670 --> 00:06:56.050
+para orientar as decisões de LLMs clientes.
+
+108
+00:06:57.140 --> 00:07:03.140
+Na ponta de engenharia de dados, os campos input modes e output modes,
+
+109
+00:07:03.360 --> 00:07:06.760
+eles amarram rigidamente os formatos aceitos e produzidos,
+
+110
+00:07:06.800 --> 00:07:08.800
+como PDF e texto puro,
+
+111
+00:07:08.840 --> 00:07:13.520
+garantindo previsibilidade total antes do tráfego de dados começar.
+
+112
+00:07:15.080 --> 00:07:20.200
+Agora, diferentemente das skills que mapeiam tarefas de negócios granulares,
+
+113
+00:07:20.930 --> 00:07:24.790
+O bloco Capabilities declara os recursos técnicos e operacionais
+
+114
+00:07:24.790 --> 00:07:28.070
+que a infraestrutura do agente suporta em nível de protocolo.
+
+115
+00:07:28.070 --> 00:07:33.270
+Aqui tratamos de recursos opcionais da especificação A2A,
+
+116
+00:07:33.350 --> 00:07:37.790
+que mudam a forma como a comunicação ocorre no nível de transporte. Por exemplo...
+
+117
+00:07:38.050 --> 00:07:41.370
+A flag boolean stream sinaliza se o agente suporta
+
+118
+00:07:41.370 --> 00:07:44.150
+o envio progressivo e respostas via SSE.
+
+119
+00:07:44.370 --> 00:07:48.290
+O campo push notifications indica se o agente aceita o URL
+
+120
+00:07:48.290 --> 00:07:51.910
+de callback para notificar de forma assíncrona
+
+121
+00:07:51.910 --> 00:07:53.570
+quando o processamento longo terminar.
+
+122
+00:07:54.010 --> 00:07:59.370
+Já o state transition history confirma se o agente mantém trilhas
+
+123
+00:07:59.370 --> 00:08:03.730
+detalhadas das mudanças de estado das tarefas para fins de auditoria técnica.
+
+124
+00:08:04.260 --> 00:08:08.820
+Como líderes técnicos, pessoal, lembre-se... É importante a gente lembrar,
+
+125
+00:08:08.880 --> 00:08:11.860
+habilitar uma capability é assumir um compromisso
+
+126
+00:08:11.860 --> 00:08:13.900
+severo de sustentação e infraestrutura.
+
+127
+00:08:14.200 --> 00:08:18.100
+Configura apenas o que o ambiente de produção consegue manter com consistência.
+
+128
+00:08:19.430 --> 00:08:22.430
+Nenhum desenho de arquitetura corporativa avança sem
+
+129
+00:08:22.430 --> 00:08:24.030
+uma estratégia rigorosa de segurança.
+
+130
+00:08:24.430 --> 00:08:29.730
+O bloco authentication do Entity Card resolve isso herdando
+
+131
+00:08:29.730 --> 00:08:34.310
+diretamente os esquemas de segurança consagrados na especificação OpenAPI.
+
+132
+00:08:34.800 --> 00:08:37.860
+Isso significa que ferramentas de API Gateway e clientes
+
+133
+00:08:37.860 --> 00:08:41.200
+existentes conseguem interpretar essas diretrizes de forma nativa,
+
+134
+00:08:41.260 --> 00:08:46.600
+sem necessidade de tradução. O card expõe um array de esquemas suportados,
+
+135
+00:08:46.620 --> 00:08:50.580
+permitindo flexibilidade para o cliente escolher o método mais adequado.
+
+136
+00:08:50.760 --> 00:08:55.960
+O padrão ouro em integrações modernas continua sendo o esquema Beryl e Talk,
+
+137
+00:08:56.180 --> 00:09:01.640
+integrado a fluxos robustos de OAuth 2 ou OpenID Connect.
+
+138
+00:09:02.380 --> 00:09:06.740
+Para cenários cooperativos internos simplificados, apenas chaves de API passadas,
+
+139
+00:09:06.740 --> 00:09:10.060
+encabeçados ou parâmetros de consulta são amplamente aceitos.
+
+140
+00:09:10.120 --> 00:09:14.200
+Para ambientes de altíssima criticidade e arquitetura de confiança zero,
+
+141
+00:09:14.320 --> 00:09:17.440
+o protocolo prevê o suporte a MTLS,
+
+142
+00:09:17.800 --> 00:09:24.400
+transformando certificados digitais em identidade criptográfica de ponto a ponto.
+
+143
+00:09:26.250 --> 00:09:30.010
+Para elevar ainda mais a barra de segurança e topologias complexas,
+
+144
+00:09:30.070 --> 00:09:35.830
+o protocolo traz um recurso avançado opcional, a assinatura digital do próprio JSON,
+
+145
+00:09:36.110 --> 00:09:39.550
+utilizando a especificação JWS. Por que isso importa?
+
+146
+00:09:39.870 --> 00:09:44.290
+Em cenários onde o tráfego passa por múltiplos gateways ou marketplaces públicos,
+
+147
+00:09:44.410 --> 00:09:48.750
+um atacante poderia interceptar a requisição e adulterar o conteúdo
+
+148
+00:09:48.750 --> 00:09:53.790
+do JSON para redirecionar as chamadas operacionais para um servidor malicioso.
+
+149
+00:09:54.200 --> 00:09:58.460
+O JWS elimina esse risco mitigando ataques de man-in-the-middle.
+
+150
+00:09:58.960 --> 00:10:03.300
+O provedor do agente assina o JSON de forma criptográfica e
+
+151
+00:10:03.300 --> 00:10:07.920
+Publica suas chaves públicas em um endpoint padronizado pelo tipo JWKS.
+
+152
+00:10:08.300 --> 00:10:13.500
+O cliente busca essas chaves e valida a autenticidade do card antes de interagir.
+
+153
+00:10:13.620 --> 00:10:15.820
+A decisão arquitetural aqui é clara.
+
+154
+00:10:15.860 --> 00:10:19.220
+Para ambientes de rede privada bem delimitados, isso pode ser...
+
+155
+00:10:19.340 --> 00:10:22.180
+Isso pode ser preciosismo desnecessário,
+
+156
+00:10:22.220 --> 00:10:27.970
+mas para arquiteturas multi-tenant ou ambientes abertos é requisito indispensável.
+
+157
+00:10:29.030 --> 00:10:32.630
+Então, para consolidar tudo o que discutimos teoricamente até agora,
+
+158
+00:10:32.890 --> 00:10:37.070
+vamos observar como essa estrutura se manifesta de forma prática
+
+159
+00:10:37.070 --> 00:10:39.030
+e limpa em um arquivo de resumo real.
+
+160
+00:10:39.210 --> 00:10:43.750
+Na tela temos o contrato de um analisador de documento real. Notem o...
+
+161
+00:10:46.990 --> 00:10:52.010
+O perfeito alinhamento dos conceitos, o nome de identificação no topo,
+
+162
+00:10:52.010 --> 00:10:55.610
+a versão explícita sinalizando estabilidade,
+
+163
+00:10:55.890 --> 00:10:59.630
+o endpoint base apontando para API operacional e as
+
+164
+00:10:59.630 --> 00:11:02.750
+capacidades de infraestrutura declaradas de forma transparente,
+
+165
+00:11:02.750 --> 00:11:07.370
+indicando suporte nativo a streaming, mas sem notificações push nativas.
+
+166
+00:11:09.030 --> 00:11:13.510
+Logo abaixo, vemos a existência explícita de um token do tipo barrier.
+
+167
+00:11:13.980 --> 00:11:17.920
+No bloco de autenticação e, finalmente, a listagem de suas habilidades funcionais,
+
+168
+00:11:18.000 --> 00:11:21.620
+amarrando a entrada de arquivos PDF
+
+169
+00:11:21.620 --> 00:11:28.120
+à entrega de
+
+170
+00:11:28.120 --> 00:11:29.860
+resumos em texto limpo.
+
+171
+00:11:29.860 --> 00:11:33.880
+É essa simplicidade estrutural que confere elegância ao protocolo,
+
+172
+00:11:33.880 --> 00:11:37.380
+entregando um contrato enxuto, porém extremamente poderoso.
+
+173
+00:11:38.350 --> 00:11:41.850
+Então, chegamos ao fechamento da nossa aula com a tese central muito clara.
+
+174
+00:11:41.950 --> 00:11:48.230
+EGIT Card é o coração do ecossistema de descoberta dinâmico do ecossistema AD2AD.
+
+175
+00:11:48.430 --> 00:11:51.070
+Ele é a ferramenta técnica que permite qualquer sistema
+
+176
+00:11:51.070 --> 00:11:54.590
+responder com precisão a quatro perguntas existenciais críticas.
+
+177
+00:11:54.810 --> 00:11:57.430
+Quem é o agente com quem eu estou me conectando?
+
+178
+00:11:57.590 --> 00:12:01.570
+Quais tarefas de negócio ele é legitimamente capaz de executar?
+
+179
+00:12:01.630 --> 00:12:06.150
+E quais recursos operacionais e de infraestrutura sua plataforma suporta?
+
+180
+00:12:06.350 --> 00:12:07.490
+E, crucialmente,
+
+181
+00:12:07.630 --> 00:12:11.450
+quais regras de segurança eu preciso cumprir para iniciar essa conversação.
+
+182
+00:12:12.490 --> 00:12:16.930
+Bem, na próxima aula a gente vai falar do ciclo de vida da TESC, tá bom?
+

@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:04.690
+Bom pessoal, e agora a gente chega numa parte interessante,
+
+2
+00:00:05.030 --> 00:00:08.070
+né? Sobre a utilização do LiteLLM,
+
+3
+00:00:08.150 --> 00:00:11.750
+mas como proxy, né? Nos exemplos que eu mostrei antes,
+
+4
+00:00:11.850 --> 00:00:15.990
+basicamente a gente usava o SDK do LiteLLM para que
+
+5
+00:00:15.990 --> 00:00:21.670
+nós não precisássemos usar diretamente um SDK específico de cada provider,
+
+6
+00:00:21.730 --> 00:00:24.530
+onde geraria um acoplamento um pouco maior,
+
+7
+00:00:24.710 --> 00:00:28.690
+certo? Agora, a nossa ideia aqui, ela já é um pouco diferente.
+
+8
+00:00:28.970 --> 00:00:31.830
+Por quê? Porque nós vamos ter a nossa aplicação,
+
+9
+00:00:31.930 --> 00:00:33.890
+mas ao mesmo tempo nós vamos
+
+10
+00:00:33.890 --> 00:00:39.950
+ter o proxy do LiteLLM configurado, tá? Então,
+
+11
+00:00:40.010 --> 00:00:43.890
+eu botei esse comentário aqui pra ficar um pouco melhor pra você entender.
+
+12
+00:00:44.190 --> 00:00:48.310
+Então, eu vou ter a minha aplicação Python, tá? Que é esse main.py que eu tô.
+
+13
+00:00:48.690 --> 00:00:52.190
+Esse cara vai fazer uma chamada pro LiteLLM proxy,
+
+14
+00:00:52.470 --> 00:00:57.690
+tá? E o LiteLLM proxy vai fazer a chamada pra OpenAI.
+
+15
+00:00:58.120 --> 00:01:00.140
+Mas tem algumas coisas interessantes.
+
+16
+00:01:00.220 --> 00:01:04.320
+Para que a aplicação Python consiga chamar o LiteLLM Proxy,
+
+17
+00:01:04.380 --> 00:01:08.080
+esses caras aqui precisam estar autenticados. Então,
+
+18
+00:01:08.120 --> 00:01:12.900
+da mesma forma que eu tenho uma chave para a minha aplicação falar com a OpenAI,
+
+19
+00:01:13.040 --> 00:01:18.760
+eu tenho que ter uma chave para a minha aplicação Python poder falar com o LiteLLM.
+
+20
+00:01:18.780 --> 00:01:24.820
+Porque o LiteLLM Proxy aqui, ele funciona como se ele fosse uma espécie de OpenAI,
+
+21
+00:01:25.210 --> 00:01:28.950
+aqui nesse momento, tá? Então, o que eu fiz aqui nesse caso?
+
+22
+00:01:29.150 --> 00:01:32.030
+Eu tenho um docker-compose.yaml, tá?
+
+23
+00:01:32.190 --> 00:01:36.410
+E a ideia é que esse docker-compose, o que ele vai fazer?
+
+24
+00:01:36.510 --> 00:01:39.310
+Ele pega uma variável de ambiente, que é openai-key,
+
+25
+00:01:39.430 --> 00:01:43.730
+que a gente precisa, e aqui do liteLLM-master-key,
+
+26
+00:01:43.830 --> 00:01:47.570
+que vai ser aqui do proxy que a gente vai precisar utilizar, tá?
+
+27
+00:01:47.750 --> 00:01:52.820
+E a gente sobe... esse serviço na porta 4000, que é padrão,
+
+28
+00:01:52.880 --> 00:01:57.480
+mas eventualmente você pode escolher uma outra porta caso você precise, tá? Então,
+
+29
+00:01:57.540 --> 00:02:03.560
+a ideia principal aqui é, um, injetar qual que vai ser a API aqui da OpenAI,
+
+30
+00:02:03.720 --> 00:02:08.520
+porque quem vai saber agora os dados daqui da
+
+31
+00:02:08.520 --> 00:02:11.580
+OpenAI não vai ser mais a minha aplicação, vai ser o proxy.
+
+32
+00:02:11.740 --> 00:02:14.320
+Então, eu estou passando essa chave para esse proxy.
+
+33
+00:02:14.480 --> 00:02:17.740
+E também uma outra chave que o meu proxy tem que ter,
+
+34
+00:02:17.780 --> 00:02:18.920
+que é a chave dele mesmo,
+
+35
+00:02:19.270 --> 00:02:22.990
+que vai servir como autenticação para a minha aplicação conseguir se autenticar.
+
+36
+00:02:23.170 --> 00:02:25.250
+Então, essa que é a ideia principal.
+
+37
+00:02:25.770 --> 00:02:29.650
+Somente para você saber, eu já deixei, já dei um app no Docker Compose,
+
+38
+00:02:29.730 --> 00:02:32.650
+então ele está rodando já na minha porta 4000,
+
+39
+00:02:32.870 --> 00:02:36.690
+e eu só queria mostrar algumas coisinhas aqui interessantes para você.
+
+40
+00:02:36.990 --> 00:02:40.560
+Em relação ao proxy... É bem simples você configurar,
+
+41
+00:02:40.580 --> 00:02:44.440
+tá? Eu tenho um arquivo aqui chamado config.yml e aqui,
+
+42
+00:02:44.520 --> 00:02:48.520
+basicamente, eu tenho uma lista de modelos. Nesse momento,
+
+43
+00:02:48.720 --> 00:02:52.520
+eu tenho apenas, nesse caso aqui, uma lista, tá? Então,
+
+44
+00:02:52.580 --> 00:02:57.500
+se você olhar que interessante é, eu coloco o model name,
+
+45
+00:02:57.640 --> 00:02:59.720
+que eu chamei de developer assistant,
+
+46
+00:03:00.140 --> 00:03:04.590
+aí eu passo os parâmetros que eu quero. Por exemplo, o LiteLLM Params,
+
+47
+00:03:04.710 --> 00:03:10.670
+eu estou dizendo que ele vai utilizar a OpenAI GPT-4.1 Mini para chamar
+
+48
+00:03:10.670 --> 00:03:17.670
+o GPT-4.1 Mini e vou passar a chave da OpenAI aqui nesse caso também.
+
+49
+00:03:17.930 --> 00:03:21.430
+E por que eu estou dizendo isso? Porque essa configuração é do meu proxy.
+
+50
+00:03:21.590 --> 00:03:24.670
+Mas o mais interessante é que eu criei uma espécie de
+
+51
+00:03:24.670 --> 00:03:29.250
+Apelido agora aqui no meu proxy chamado Developer Assistant. Então,
+
+52
+00:03:29.290 --> 00:03:32.650
+A partir de agora, a minha aplicação... main.py,
+
+53
+00:03:32.810 --> 00:03:38.030
+ela não precisa mais saber que eu estou usando o GPT-4.1 mini.
+
+54
+00:03:38.450 --> 00:03:42.890
+O que eu sei é que eu tenho um cara chamado Developer Assistant.
+
+55
+00:03:43.250 --> 00:03:46.110
+E é em cima desse cara que eu vou me comunicar.
+
+56
+00:03:46.530 --> 00:03:49.010
+Como lá no proxy vai ser configurado,
+
+57
+00:03:49.070 --> 00:03:51.430
+aí o problema não é meu. É basicamente isso, tá?
+
+58
+00:03:51.790 --> 00:03:55.310
+Agora tem alguns aspectos que eu queria deixar mais claro aqui para você,
+
+59
+00:03:55.390 --> 00:03:57.390
+que é o seguinte. Se você olhar,
+
+60
+00:03:57.510 --> 00:04:01.530
+eu estou importando, tá? O SDK da OpenAI.
+
+61
+00:04:01.710 --> 00:04:05.310
+E aqui que pode gerar um pouco de confusão para você, porque eu falei,
+
+62
+00:04:05.350 --> 00:04:07.810
+a ideia é a gente não ficar preso à OpenAI.
+
+63
+00:04:08.010 --> 00:04:11.390
+Mas na realidade, isso aqui tem um motivo, não é obrigatório.
+
+64
+00:04:11.570 --> 00:04:18.170
+O LiteLLM, ele usa a compatibilidade, toda a base de compatibilidade dele,
+
+65
+00:04:18.330 --> 00:04:21.870
+baseado no SDK da OpenAI. Então,
+
+66
+00:04:21.970 --> 00:04:24.770
+o que eu posso dizer é que o SDK da OpenAI,
+
+67
+00:04:24.850 --> 00:04:29.290
+ele é uma camada bem importante, vamos dizer assim, de compatibilidade,
+
+68
+00:04:29.820 --> 00:04:33.260
+para o proxy do LightLM. Então, isso significa que,
+
+69
+00:04:33.300 --> 00:04:36.840
+na maioria das vezes que você quiser utilizar o proxy do LightLM,
+
+70
+00:04:37.020 --> 00:04:41.500
+você pode sim utilizar o SDK diretamente da OpenAI.
+
+71
+00:04:41.740 --> 00:04:44.840
+Ah, Wesley, mas se eu for usar o Gemini? Não tem problema.
+
+72
+00:04:45.140 --> 00:04:48.500
+Por quê? Porque quando a gente bater no proxy,
+
+73
+00:04:48.740 --> 00:04:50.540
+mesmo usando o SDK da OpenAI,
+
+74
+00:04:50.740 --> 00:04:58.510
+o proxy vai fazer toda a conversão que ele precisa para chamar o Gemini na hora que a gente precisar,
+
+75
+00:04:58.570 --> 00:05:01.070
+ou para chamar o cloud na hora que a gente precisar.
+
+76
+00:05:01.130 --> 00:05:04.590
+Eu vou mostrar isso para vocês daqui a pouco. Por outro lado,
+
+77
+00:05:04.630 --> 00:05:08.250
+caso eu não queira utilizar por qualquer motivo,
+
+78
+00:05:08.290 --> 00:05:12.250
+por exemplo, o SDK da OpenAI,
+
+79
+00:05:12.390 --> 00:05:15.930
+eu posso chamar e utilizar diretamente
+
+80
+00:05:15.930 --> 00:05:20.470
+o SDK do próprio LiteLLM.
+
+81
+00:05:20.570 --> 00:05:23.550
+E aí eu não estou dependendo de SDK de ninguém.
+
+82
+00:05:23.810 --> 00:05:26.910
+O grande ponto aí no meio da história é que...
+
+83
+00:05:27.320 --> 00:05:30.260
+Se eu chamo diretamente o SDK do LiteLLM,
+
+84
+00:05:30.380 --> 00:05:35.850
+a ideia é que qualquer mudança que eu queira fazer,
+
+85
+00:05:36.090 --> 00:05:38.210
+mais específica de um modelo ou do outro,
+
+86
+00:05:38.350 --> 00:05:42.310
+eu vou ter que fazer mais mudanças nesse código. Então, normalmente,
+
+87
+00:05:42.410 --> 00:05:48.270
+o que o pessoal acaba fazendo é utilizar o OpenAI SDK como base,
+
+88
+00:05:48.370 --> 00:05:49.650
+independente do modelo.
+
+89
+00:05:50.160 --> 00:05:53.180
+Ou, se você quiser, você pode usar o Light LLM chamando.
+
+90
+00:05:53.640 --> 00:05:58.580
+E aquelas diferenças entre um modelo e outro, tá? Elas existem. E aí,
+
+91
+00:05:58.600 --> 00:06:00.580
+nesse caso, o que normalmente é feito?
+
+92
+00:06:00.760 --> 00:06:04.540
+O Light LLM tem algumas configurações que você pode
+
+93
+00:06:04.540 --> 00:06:07.740
+dropar alguns parâmetros ou adicionar alguns parâmetros.
+
+94
+00:06:08.900 --> 00:06:10.900
+Adicionar parâmetros adicionais foi uma boa ideia, né?
+
+95
+00:06:10.920 --> 00:06:15.440
+Mas adicionar alguns parâmetros na chamada para que
+
+96
+00:06:15.440 --> 00:06:18.060
+esses parâmetros sejam passados para o modelo correto.
+
+97
+00:06:18.140 --> 00:06:21.100
+Mas perceba. Uma vez que você começa a fazer isso,
+
+98
+00:06:21.180 --> 00:06:28.020
+você já está entrando naquele mundo de ficar amarrado especificamente a um modelo.
+
+99
+00:06:28.220 --> 00:06:31.540
+Então, se eu estou configurando o LightLLM, utilizando o proxy,
+
+100
+00:06:31.780 --> 00:06:35.880
+passando dados específicos, sei lá, do cloud,
+
+101
+00:06:36.100 --> 00:06:39.980
+Significa que o meu proxy quase que não é um proxy.
+
+102
+00:06:39.980 --> 00:06:42.820
+Porque eu estou tendo que configurar coisas específicas do Cloud.
+
+103
+00:06:43.500 --> 00:06:48.890
+Obviamente, tá? Que esse proxy a gente pode fazer de uma forma bem configurada,
+
+104
+00:06:48.970 --> 00:06:53.010
+que tenha camadas baseadas realmente em modelos mais intencionais e
+
+105
+00:06:53.010 --> 00:06:57.010
+camadas mais abstratas que podem utilizar qualquer tipo de modelo,
+
+106
+00:06:57.150 --> 00:07:01.750
+Então tudo tem a sua exceção. Mas o importante é você entender essa ideia principal,
+
+107
+00:07:02.070 --> 00:07:05.750
+Tá? No próximo vídeo eu vou terminar de olhar esse programa aqui com você,
+
+108
+00:07:05.830 --> 00:07:09.190
+A gente vai fazer a execução e depois a gente vai continuar
+
+109
+00:07:09.190 --> 00:07:15.240
+e fazer uma progressão até alguns momentos interessantes da utilização desse proxy. Então vamos nessa.
+

@@ -1,0 +1,1366 @@
+WEBVTT
+
+00:00:07.919 --> 00:00:10.240
+Olá, pessoal. Meu nome é Álvaro Camilo Neto
+
+00:00:10.240 --> 00:00:10.740
+e
+
+00:00:11.040 --> 00:00:13.105
+bemvindos a mais 1 aula. Na aula passada,
+
+00:00:13.105 --> 00:00:15.585
+a gente falou sobre telemetria, né? Então a
+
+00:00:15.585 --> 00:00:16.085
+gente
+
+00:00:16.385 --> 00:00:18.325
+pegou o Trace, né? Então a gente instrumentalizou
+
+00:00:18.705 --> 00:00:20.785
+a nossa aplicação pra envio o lado do
+
+00:00:20.785 --> 00:00:22.785
+Trace. Agora, o que a gente vai querer
+
+00:00:22.785 --> 00:00:24.805
+fazer é a gente vai
+
+00:00:25.665 --> 00:00:27.510
+capturar as métricas da nossa aplicação. E qual
+
+00:00:27.510 --> 00:00:30.090
+diferença de telemetria com a métrica? Teletria é
+
+00:00:30.190 --> 00:00:31.290
+o item
+
+00:00:32.070 --> 00:00:33.510
+analítico, item a item. Quando a gente fala
+
+00:00:33.510 --> 00:00:35.430
+de métrica, a gente está falando do agregado,
+
+00:00:35.430 --> 00:00:37.910
+então quanto nesse mês, quanto nessa semana e
+
+00:00:37.910 --> 00:00:40.630
+tudo mais. Na aplicação lá no Landifuse, você
+
+00:00:40.630 --> 00:00:41.830
+pode, você tem os 2, né? Você tem
+
+00:00:41.830 --> 00:00:45.245
+tanto telemetria quanto quanto a métrica, porém, tá,
+
+00:00:45.245 --> 00:00:47.425
+porém, aqui nessa aula a gente
+
+00:00:47.805 --> 00:00:49.024
+vai instrumentalizar,
+
+00:00:49.485 --> 00:00:52.125
+fazer 1 instrumentação local das métricas da nossa
+
+00:00:52.125 --> 00:00:52.625
+do
+
+00:00:53.644 --> 00:00:56.285
+do nosso agente, porque eu quero implementar no
+
+00:00:56.285 --> 00:00:59.469
+próprio agente 2 mecanismos de controle de custo
+
+00:00:59.850 --> 00:01:01.850
+para né se não tem 1 surpresa a
+
+00:01:01.850 --> 00:01:03.949
+indesejável caso nesse caso né nesse
+
+00:01:04.569 --> 00:01:07.050
+exemplo aqui do nosso projeto é 1 projeto
+
+00:01:07.050 --> 00:01:09.630
+né didático mas né no seu projeto introdução
+
+00:01:10.250 --> 00:01:10.750
+você
+
+00:01:11.055 --> 00:01:13.475
+pode ver que é interessante né você colocar
+
+00:01:13.935 --> 00:01:16.915
+controles de custo na sua própria aplicação tá
+
+00:01:16.975 --> 00:01:20.035
+para caso né de alguns lá algum
+
+00:01:20.575 --> 00:01:21.075
+seja
+
+00:01:21.615 --> 00:01:23.880
+tem algum tipo de abuso né a partir
+
+00:01:23.880 --> 00:01:26.840
+de algum usuário é ou né o custo
+
+00:01:26.840 --> 00:01:27.340
+passe
+
+00:01:27.800 --> 00:01:28.620
+muito né do
+
+00:01:29.640 --> 00:01:32.040
+valor que a sua empresa deseja né você
+
+00:01:32.040 --> 00:01:33.880
+pode fazer 1 tratamento de erro você pode
+
+00:01:33.880 --> 00:01:36.645
+fazer 1 enfim tratamento de 1 tratamento no
+
+00:01:36.645 --> 00:01:39.045
+seu aplicativo para por exemplo fazer 1 falback
+
+00:01:39.045 --> 00:01:40.425
+em outro modelo mais barato
+
+00:01:40.805 --> 00:01:43.765
+e outras o outro tipo de situação então
+
+00:01:43.765 --> 00:01:46.245
+aqui está falando de custo e controle de
+
+00:01:46.245 --> 00:01:48.485
+custo a nossa aplicação Então vamos começar a
+
+00:01:48.485 --> 00:01:51.600
+criar a métrica interna do nosso aplicativo então
+
+00:01:51.600 --> 00:01:53.700
+aqui né eu tô sendo 1 pouco detalhista
+
+00:01:53.840 --> 00:01:55.700
+né de novo você pode lógico
+
+00:01:56.640 --> 00:01:59.060
+utilizar esse pronto né na sua aplicação
+
+00:01:59.360 --> 00:02:02.000
+ou fazer 1 pack driven tá sobre isso
+
+00:02:02.000 --> 00:02:03.920
+mas é importante entender o conceito aqui tá
+
+00:02:03.920 --> 00:02:06.405
+bom então eu vou colocar aqui pra criar
+
+00:02:06.405 --> 00:02:06.905
+2
+
+00:02:07.365 --> 00:02:09.544
+computadores Prometheus que é 1 1
+
+00:02:10.085 --> 00:02:12.325
+livre bem utilizada para esse tipo de métrica
+
+00:02:12.325 --> 00:02:14.165
+tipo de esse tipo de situação que eu
+
+00:02:14.165 --> 00:02:16.105
+quero aqui então vou criar 2 computadores
+
+00:02:16.565 --> 00:02:18.185
+l e limitou que estou total
+
+00:02:18.485 --> 00:02:21.270
+e LL encoste e o s&d USD
+
+00:02:21.570 --> 00:02:24.230
+Total dólar né criar 1 callback longchen
+
+00:02:24.930 --> 00:02:25.750
+genérico que correlacione
+
+00:02:26.290 --> 00:02:27.330
+É isso aí então a gente vai usar
+
+00:02:27.330 --> 00:02:29.250
+também não tem certo para isso além do
+
+00:02:29.250 --> 00:02:29.750
+metadata
+
+00:02:30.130 --> 00:02:32.930
+além do modelo name na implemente a partir
+
+00:02:32.930 --> 00:02:34.950
+a partir do uso de meta data real
+
+00:02:35.330 --> 00:02:36.230
+devolvido pelo vértice
+
+00:02:36.655 --> 00:02:38.815
+não nunca 1 estimativa o custo vem de
+
+00:02:38.815 --> 00:02:40.575
+1 tabela de preço USB por milhão de
+
+00:02:40.575 --> 00:02:42.275
+toque modelo fora da tabela
+
+00:02:42.655 --> 00:02:43.155
+loga
+
+00:02:43.775 --> 00:02:46.015
+e logo aviso e conta com custo 0
+
+00:02:46.015 --> 00:02:48.254
+nunca quebra a resposta esse callback deve entrar
+
+00:02:48.254 --> 00:02:50.230
+somado com outro que eu já falei para
+
+00:02:50.230 --> 00:02:51.989
+adicionar legal do interceptor é que você pode
+
+00:02:51.989 --> 00:02:53.769
+colocar vários interceptos em cadeados
+
+00:02:54.310 --> 00:02:55.290
+é claro sempre
+
+00:02:55.590 --> 00:02:57.030
+dependentes e aí pode fazer vários tipos de
+
+00:02:57.030 --> 00:02:59.030
+coisa nesse caso eu tô mandando eu tô
+
+00:02:59.030 --> 00:03:01.430
+eu tô capturando telemetria para o Land fios
+
+00:03:01.430 --> 00:03:03.915
+e também tô criando métricas locais enfim é
+
+00:03:03.915 --> 00:03:06.315
+que eu coloco que o detalhe né de
+
+00:03:06.315 --> 00:03:06.815
+todo
+
+00:03:07.115 --> 00:03:09.355
+a questão de teste tudo mais vou mandar
+
+00:03:09.355 --> 00:03:09.855
+executar
+
+00:03:10.635 --> 00:03:12.155
+e ele vai pegar a telemetria que eu
+
+00:03:12.155 --> 00:03:15.035
+já usei aqui tá e fazer aqui 1
+
+00:03:15.035 --> 00:03:16.575
+outro tipo e vai capturar
+
+00:03:16.910 --> 00:03:18.350
+1 outra informação que a gente tem que
+
+00:03:18.350 --> 00:03:20.930
+a gente vai criar 1 endpoint barra metrics
+
+00:03:21.390 --> 00:03:22.770
+para pegar esses dados
+
+00:03:23.070 --> 00:03:25.950
+tá pedindo aqui cara instalar dependência falar que
+
+00:03:25.950 --> 00:03:26.450
+sim
+
+00:03:26.990 --> 00:03:28.290
+tá enquanto ele executa
+
+00:03:28.670 --> 00:03:31.105
+história que o seguinte ó crie contadores por
+
+00:03:31.105 --> 00:03:33.025
+meio que lendo aqui sem sem mudar a
+
+00:03:33.025 --> 00:03:35.185
+tela mas tudo bem que contadores prometeu from
+
+00:03:35.185 --> 00:03:35.685
+client
+
+00:03:35.985 --> 00:03:37.685
+no 1 registro próprio
+
+00:03:37.985 --> 00:03:40.225
+então falei para ele criar 2 2 métricas
+
+00:03:40.225 --> 00:03:42.705
+né o total de tokens e o curso
+
+00:03:42.705 --> 00:03:44.405
+Total mandei criar 1 callback
+
+00:03:45.120 --> 00:03:47.700
+genérico novo nas funções
+
+00:03:48.320 --> 00:03:50.880
+né de chamadas do agente e eu tô
+
+00:03:50.880 --> 00:03:53.520
+falando para utilizar a estimativa do vértice real
+
+00:03:53.520 --> 00:03:56.000
+E0EA tabela de preço é por USB por
+
+00:03:56.000 --> 00:03:57.140
+milhões de tokens é
+
+00:03:57.655 --> 00:03:59.735
+aqui eu coloquei o modelo fora da tabela
+
+00:03:59.735 --> 00:04:00.235
+logo
+
+00:04:01.095 --> 00:04:03.495
+modelo fora da tabela logo aviso e conta
+
+00:04:03.495 --> 00:04:05.515
+com custo 0 nunca quebra a resposta
+
+00:04:05.815 --> 00:04:07.275
+aí eu falei para esse callback
+
+00:04:07.655 --> 00:04:09.174
+a somar né então usando a estratégia de
+
+00:04:09.174 --> 00:04:12.090
+interceptor eu posso colocar quantos interceptos eu quero
+
+00:04:12.170 --> 00:04:14.250
+na minha chamada que não vai influenciar minha
+
+00:04:14.250 --> 00:04:15.629
+área de negócio e aqui
+
+00:04:15.930 --> 00:04:18.250
+eu determinei a questão de teste tá então
+
+00:04:18.250 --> 00:04:20.669
+foi só esse erro que eu cometi aqui
+
+00:04:20.729 --> 00:04:21.229
+certo
+
+00:04:21.610 --> 00:04:24.110
+então não mostrei a tela mas tudo bem
+
+00:04:25.755 --> 00:04:27.595
+Ah não acho que eu cancelei espera aí
+
+00:04:27.595 --> 00:04:29.195
+espera aí deixa eu cancelei na hora parei
+
+00:04:29.195 --> 00:04:30.735
+a tabela parei no meio
+
+00:04:31.514 --> 00:04:35.675
+tá querendo aqui os testes mas ele fez
+
+00:04:35.675 --> 00:04:37.435
+1 coisa ele vai fazer 1 ele vai
+
+00:04:37.435 --> 00:04:38.975
+fazer 1 trabalho muito parecido
+
+00:04:39.435 --> 00:04:40.735
+com o que ele fez
+
+00:04:41.290 --> 00:04:42.110
+para o Landifuse
+
+00:04:44.010 --> 00:04:45.310
+tá ele criou aqui
+
+00:04:46.250 --> 00:04:47.150
+funções de métricas
+
+00:04:48.730 --> 00:04:49.950
+e tal computadores
+
+00:04:50.330 --> 00:04:51.470
+aqui ó também
+
+00:04:51.850 --> 00:04:52.350
+e
+
+00:04:53.625 --> 00:04:55.324
+aqui o valor estimado
+
+00:04:55.705 --> 00:04:56.205
+tá
+
+00:04:56.585 --> 00:04:58.425
+por milhão de tokens os modelos nós estamos
+
+00:04:58.425 --> 00:05:00.585
+utilizando tá E aí que ele faz toda
+
+00:05:00.585 --> 00:05:02.504
+a questão de ele não vai ser tão
+
+00:05:02.504 --> 00:05:03.805
+preciso quanto o Landifuse
+
+00:05:04.664 --> 00:05:05.865
+Você pode até fazer o que a gente
+
+00:05:05.865 --> 00:05:07.980
+tá fazendo aqui no Landifuse é a verdade
+
+00:05:08.140 --> 00:05:09.520
+essas métricas também vão ter no.
+
+00:05:10.140 --> 00:05:12.140
+Só que eu quero, eu estou construindo aqui
+
+00:05:12.140 --> 00:05:14.380
+no na nossa métrica pra gente fazer, usar
+
+00:05:14.380 --> 00:05:15.920
+essa infraestrutura que nós criamos,
+
+00:05:16.860 --> 00:05:19.040
+para a gente criar o
+
+00:05:20.380 --> 00:05:21.440
+o nosso limite,
+
+00:05:22.195 --> 00:05:24.215
+tá preciso do controlar de alguma maneira
+
+00:05:24.675 --> 00:05:25.175
+né
+
+00:05:25.715 --> 00:05:27.335
+o custo né
+
+00:05:27.955 --> 00:05:29.875
+para eu ter 1 tipo algum tipo de
+
+00:05:29.875 --> 00:05:32.775
+tratamento aqui eu posso fazer coisas mais sofisticadas
+
+00:05:33.315 --> 00:05:34.295
+temos hoje em dia
+
+00:05:34.915 --> 00:05:35.655
+serviços que
+
+00:05:36.035 --> 00:05:36.535
+Retornam
+
+00:05:36.919 --> 00:05:37.580
+em tempo
+
+00:05:38.039 --> 00:05:38.539
+real
+
+00:05:39.000 --> 00:05:41.480
+informações de custo de vários modelos aqui o
+
+00:05:41.480 --> 00:05:43.419
+que simplificar 1 pouco tá bom
+
+00:05:44.280 --> 00:05:46.060
+Aqui tá falando que foi depreciado
+
+00:05:47.000 --> 00:05:48.620
+mas eu vou manter ele mesmo
+
+00:05:49.080 --> 00:05:49.660
+no seu
+
+00:05:50.440 --> 00:05:52.305
+no seu no seu desenvolvimento você pode colocar
+
+00:05:52.305 --> 00:05:54.465
+a versão mais nova mas de novo a
+
+00:05:54.465 --> 00:05:56.645
+gente está utilizando esse pronto client aqui porque
+
+00:05:57.905 --> 00:06:00.485
+só para fins didáticos mesmo para para facilitar
+
+00:06:00.705 --> 00:06:02.705
+porque eu quero que vocês entendam é a
+
+00:06:02.705 --> 00:06:05.365
+questão da importância de leite limite
+
+00:06:05.745 --> 00:06:06.405
+de métricas
+
+00:06:06.770 --> 00:06:07.590
+tá, e de
+
+00:06:08.010 --> 00:06:08.510
+controle
+
+00:06:08.930 --> 00:06:12.210
+de controle de orçamento, quando somente em aplicações
+
+00:06:12.210 --> 00:06:14.770
+agentíficas que podem ficar bem caro, podem ficar
+
+00:06:14.770 --> 00:06:15.510
+bem caras.
+
+00:06:15.970 --> 00:06:17.110
+Aqui também conceitos
+
+00:06:19.090 --> 00:06:21.110
+que é muito importante, conceito de né,
+
+00:06:22.095 --> 00:06:24.175
+é o conceito de você saber controlar sua
+
+00:06:24.175 --> 00:06:26.275
+aplicação o custo da sua
+
+00:06:26.655 --> 00:06:28.195
+aplicação ele criou aqui e
+
+00:06:28.735 --> 00:06:30.115
+o que eu vou fazer agora
+
+00:06:31.135 --> 00:06:32.515
+eu vou criar a métrica
+
+00:06:33.055 --> 00:06:35.375
+até falou assim olha próxima coisa deveria ser
+
+00:06:35.375 --> 00:06:36.755
+que é a métrica então
+
+00:06:37.390 --> 00:06:38.210
+ele já está
+
+00:06:38.750 --> 00:06:40.130
+sendo ele já está sendo
+
+00:06:40.830 --> 00:06:41.330
+tolisco
+
+00:06:42.270 --> 00:06:43.890
+Tá eu vou colocar aqui ó
+
+00:06:44.350 --> 00:06:44.850
+exponha
+
+00:06:45.230 --> 00:06:47.550
+o jet é ep aí metros no formato
+
+00:06:47.550 --> 00:06:48.050
+prometeu
+
+00:06:48.430 --> 00:06:50.510
+usando o resto já criado defina 1 interface
+
+00:06:50.510 --> 00:06:52.485
+mínima para o resto não tipo concreto do
+
+00:06:52.705 --> 00:06:53.525
+pronto client
+
+00:06:55.664 --> 00:06:57.585
+para a apps trás para a API não
+
+00:06:57.585 --> 00:06:58.245
+ganhar essa
+
+00:06:58.705 --> 00:07:00.645
+dependência. Então eu vou criar aqui 1,
+
+00:07:02.065 --> 00:07:02.565
+1
+
+00:07:03.585 --> 00:07:05.604
+rota, que vai dar as métricas de forma
+
+00:07:05.824 --> 00:07:06.324
+simplificada.
+
+00:07:07.650 --> 00:07:08.790
+O bild o teste
+
+00:07:09.490 --> 00:07:10.630
+criou então a
+
+00:07:11.090 --> 00:07:12.230
+onde Point metros
+
+00:07:12.690 --> 00:07:13.350
+Tá certo
+
+00:07:14.290 --> 00:07:15.830
+e vamos agora criar
+
+00:07:16.530 --> 00:07:17.270
+o nosso
+
+00:07:18.290 --> 00:07:20.310
+hate limite tá então aqui
+
+00:07:20.745 --> 00:07:22.905
+enquanto eu falo eu falo do eu vou
+
+00:07:22.905 --> 00:07:24.205
+explicando o que que é, tá?
+
+00:07:24.825 --> 00:07:27.405
+Então eu vou eu quero adicionar limite
+
+00:07:27.865 --> 00:07:30.185
+global com A0A
+
+00:07:30.185 --> 00:07:32.265
+função né com com a função do do
+
+00:07:32.265 --> 00:07:33.465
+framework que a gente está usando o Fast
+
+00:07:33.465 --> 00:07:34.605
+Free Fire 1 do limite.
+
+00:07:35.390 --> 00:07:38.130
+Configurado por rede limitmax rate limit Windows
+
+00:07:39.150 --> 00:07:41.310
+e desligado para real fim metros o que
+
+00:07:41.310 --> 00:07:41.810
+acontece
+
+00:07:42.270 --> 00:07:44.990
+com esse tablet limite aqui é em isso
+
+00:07:44.990 --> 00:07:46.990
+é independente da sua se é 1 aplicação
+
+00:07:46.990 --> 00:07:48.765
+a gente com ou não tá esse limite
+
+00:07:48.765 --> 00:07:51.285
+é 1 coisa muito importante porque porque eu
+
+00:07:51.285 --> 00:07:53.445
+quero eu quero prevenir Então imagina que a
+
+00:07:53.445 --> 00:07:55.925
+sua aplicação tem 1 padrão de comportamento né
+
+00:07:55.925 --> 00:07:57.065
+Tem 1 padrão de comportamento
+
+00:07:57.764 --> 00:07:59.685
+que você imprimir por aqui de negócio ou
+
+00:07:59.685 --> 00:08:02.985
+professora não sei se você consegue observar
+
+00:08:03.300 --> 00:08:04.919
+se o padrão de chamadas
+
+00:08:05.220 --> 00:08:08.340
+for muito alto né for muito alto pode
+
+00:08:08.340 --> 00:08:11.060
+ser 1 coisa alguma coisa está errada né
+
+00:08:11.060 --> 00:08:13.160
+ou se enfim você está sendo invadido
+
+00:08:13.860 --> 00:08:16.099
+ou algum usuário tá fazendo algum tipo de
+
+00:08:16.099 --> 00:08:18.340
+abuso algum outro bote né no caso do
+
+00:08:18.340 --> 00:08:18.840
+mCP
+
+00:08:19.165 --> 00:08:21.405
+tá fazendo algum tipo de abuso da sua
+
+00:08:21.405 --> 00:08:22.925
+API. O que que acontece? Porque o seu
+
+00:08:22.925 --> 00:08:24.685
+custo não ficar muito alto, ou sua aplicação
+
+00:08:24.685 --> 00:08:27.245
+cair, pela questão da volumetria, que não está
+
+00:08:27.245 --> 00:08:27.745
+preparada,
+
+00:08:28.045 --> 00:08:29.965
+e assim, o ponto importante que a gente
+
+00:08:29.965 --> 00:08:31.425
+fala de volumetria, né,
+
+00:08:32.319 --> 00:08:34.240
+é isso 1 ponto importante da arquitetura, tudo
+
+00:08:34.240 --> 00:08:37.360
+depende dos seus requisitos. Se sua aplicação vai,
+
+00:08:37.360 --> 00:08:40.179
+o alvo é 1 aplicação, por exemplo, interna,
+
+00:08:40.720 --> 00:08:42.879
+né, do da sua empresa, que vai ter
+
+00:08:42.879 --> 00:08:44.660
+no máximo 100 100 usuários
+
+00:08:46.644 --> 00:08:50.084
+de forma concorrente não tem porque você ter
+
+00:08:50.084 --> 00:08:50.584
+servidor
+
+00:08:51.045 --> 00:08:53.225
+ter a sua arquitetura tem aplicação para aguentar
+
+00:08:53.605 --> 00:08:56.005
+1000000 de usuários que sua aplicação nunca vai
+
+00:08:56.005 --> 00:08:57.065
+ter 1 monte de usuários
+
+00:08:57.445 --> 00:08:58.505
+Então o que acontece
+
+00:08:59.925 --> 00:09:00.505
+é volumetria
+
+00:09:01.389 --> 00:09:04.069
+né Depende do do seu negócio nem toda
+
+00:09:04.069 --> 00:09:06.190
+aplicação vai ser 1 novo Facebook entendeu vai
+
+00:09:06.190 --> 00:09:07.170
+ser 1 novo Google
+
+00:09:07.550 --> 00:09:09.389
+então é importante você entender e aí o
+
+00:09:09.389 --> 00:09:10.449
+ritmo é interessante
+
+00:09:11.310 --> 00:09:14.365
+porque caso alguma coisa de algum algum loop
+
+00:09:14.365 --> 00:09:16.445
+infinito assim alguma coisa de muito errado a
+
+00:09:16.445 --> 00:09:18.545
+sua aplicação toda não cai então gente limite
+
+00:09:18.845 --> 00:09:20.464
+é ajuste é o limite
+
+00:09:20.925 --> 00:09:21.665
+de chamadas
+
+00:09:22.445 --> 00:09:24.204
+de que a gente fala de rajadas de
+
+00:09:24.204 --> 00:09:25.425
+chamadas na sua aplicação
+
+00:09:26.150 --> 00:09:26.730
+Em caso
+
+00:09:27.190 --> 00:09:28.950
+ele bata, ele vai vai dar 1 4
+
+00:09:28.950 --> 00:09:30.710
+2 9, ele vai dar 1 erro falando
+
+00:09:30.710 --> 00:09:31.530
+que olha,
+
+00:09:32.230 --> 00:09:33.690
+são muitas chamadas, entendeu?
+
+00:09:34.390 --> 00:09:35.530
+Cara, a gente colocou,
+
+00:09:36.070 --> 00:09:37.770
+né, em outras aulas mecanismos
+
+00:09:38.150 --> 00:09:39.610
+de resiliência, né?
+
+00:09:40.165 --> 00:09:42.905
+É mais assim são várias camadas de proteção
+
+00:09:42.965 --> 00:09:44.425
+né então a gente dá resiliência
+
+00:09:44.805 --> 00:09:46.325
+imagina que eu não tenho esse retilit ou
+
+00:09:46.325 --> 00:09:49.045
+retilit que eu calculei calculei errado mesmo assim
+
+00:09:49.045 --> 00:09:51.925
+nossa aplicação vai ter 1 degradação graciosa né
+
+00:09:51.925 --> 00:09:54.370
+como a gente fez lá na nossa audiência
+
+00:09:54.370 --> 00:09:56.770
+mas o ritmo limite é 1 mecanismo de
+
+00:09:56.770 --> 00:09:59.490
+proteção toque nesse caso definir e aqui eu
+
+00:09:59.490 --> 00:10:01.490
+tô falando que o barra Healthmatris como eu
+
+00:10:01.490 --> 00:10:03.750
+não o barra Healthmail Matrix
+
+00:10:04.290 --> 00:10:06.230
+ele só pegam dados que estão
+
+00:10:06.530 --> 00:10:07.030
+né
+
+00:10:08.035 --> 00:10:10.275
+dados da minha aplicação, eu não preciso colocar
+
+00:10:10.275 --> 00:10:10.775
+nela.
+
+00:10:11.555 --> 00:10:13.235
+E aqui eu defendo, né, calculado dentro de
+
+00:10:13.235 --> 00:10:15.875
+1 função chamada não 1 objeto modo líder
+
+00:10:15.875 --> 00:10:17.795
+por importe, pra funcionar tanto na introdução quanto
+
+00:10:17.795 --> 00:10:20.295
+em testes, e ajustar o em.
+
+00:10:20.949 --> 00:10:22.709
+Adicione 1, aí, isso foi quando a gente
+
+00:10:22.709 --> 00:10:24.550
+está falando do hate limit né? Então aqui
+
+00:10:24.550 --> 00:10:26.790
+a outra parte é, adicione 1 budget diário
+
+00:10:26.790 --> 00:10:29.509
+de tokens em memória, que zera na virada
+
+00:10:29.509 --> 00:10:31.829
+do dia, e alimenta pela mesma fonte de
+
+00:10:31.829 --> 00:10:33.670
+tokens do callback das métricas, então por isso
+
+00:10:33.670 --> 00:10:35.449
+que a gente criou ela em métricas né?
+
+00:10:35.954 --> 00:10:38.355
+E não a 2º contagem Verifica o orçamento
+
+00:10:38.355 --> 00:10:40.514
+do início da rota barra chat antes escrever
+
+00:10:40.514 --> 00:10:44.274
+qualquer byte então além do retilímetro de chamadas
+
+00:10:44.274 --> 00:10:46.355
+eu também estou verificando o custo tá aqui
+
+00:10:46.355 --> 00:10:47.255
+nesse caso
+
+00:10:47.649 --> 00:10:48.149
+caso
+
+00:10:48.610 --> 00:10:50.850
+o limite diário bata eu tô falando para
+
+00:10:50.850 --> 00:10:53.730
+ele né fazer 1 voltar 1 código de
+
+00:10:53.730 --> 00:10:55.350
+erro né 42 não 429
+
+00:10:55.890 --> 00:10:57.570
+para quem tá chamando para o meu front
+
+00:10:57.570 --> 00:10:59.410
+and ou para 1 para o meu pro
+
+00:10:59.410 --> 00:11:01.935
+a gente está comendo meu mCP mas aqui
+
+00:11:01.935 --> 00:11:03.975
+você poderia fazer 1 outro tratamento fazer 1
+
+00:11:03.975 --> 00:11:05.675
+fallback que a gente fala ou seja
+
+00:11:06.295 --> 00:11:08.635
+Poxa tá caro então vou fazer 1 fallback
+
+00:11:08.855 --> 00:11:11.655
+para 1 modelo local para o modelo mais
+
+00:11:11.655 --> 00:11:12.955
+barato enfim
+
+00:11:13.335 --> 00:11:14.315
+que não vai dar
+
+00:11:15.335 --> 00:11:16.635
+respostas tão boas mais
+
+00:11:17.139 --> 00:11:19.380
+não vai estourar meu orçamento então tem vários
+
+00:11:19.380 --> 00:11:20.740
+pontos mas de novo como que eu tô
+
+00:11:20.740 --> 00:11:22.660
+fazendo isso a partir das métricas sem as
+
+00:11:22.660 --> 00:11:24.579
+metas não tem como controlar né então por
+
+00:11:24.579 --> 00:11:26.360
+isso que a importância das métricas
+
+00:11:26.820 --> 00:11:29.220
+eu vou mandar aqui executar a maioria dos
+
+00:11:29.220 --> 00:11:32.235
+frameworks tanto JavaScript quanto Java enfim
+
+00:11:32.635 --> 00:11:33.695
+é tem essa
+
+00:11:34.795 --> 00:11:37.355
+função de rede limite meio que nativa tá
+
+00:11:37.355 --> 00:11:39.515
+você não precisa criar 1 mecanismo de novo
+
+00:11:39.515 --> 00:11:41.515
+que rede limite aqui eu tô falando fazendo
+
+00:11:41.515 --> 00:11:44.795
+rede limite controle de orçamento do meu a
+
+00:11:44.795 --> 00:11:45.295
+gente
+
+00:11:45.770 --> 00:11:48.570
+mas rede limite não conceito de aplicações a
+
+00:11:48.570 --> 00:11:49.930
+gente quer dizer 1 conceito de aplicação de
+
+00:11:49.930 --> 00:11:53.630
+backend as Google falar certo fazer leite limite
+
+00:11:54.650 --> 00:11:56.730
+é e é muito importante tá às vezes
+
+00:11:56.730 --> 00:11:58.330
+quer fazer 1 aplicação e bem sei lá
+
+00:11:58.330 --> 00:12:00.615
+1 aplicação do PIX por exemplo mesmo aplicação
+
+00:12:00.615 --> 00:12:02.295
+PIX tem que ter 1 ritmo limite mínimo
+
+00:12:02.295 --> 00:12:02.795
+aí
+
+00:12:03.175 --> 00:12:05.495
+porque é 1 ritmo mesmo que bem grande
+
+00:12:05.495 --> 00:12:05.995
+porque
+
+00:12:06.855 --> 00:12:08.875
+você pensa na sua infra
+
+00:12:09.495 --> 00:12:11.894
+pensa na sua arquitetura para 1 tipo de
+
+00:12:11.894 --> 00:12:12.394
+volumetria
+
+00:12:12.774 --> 00:12:15.035
+se sucesso vão ter ficar muito alta sem
+
+00:12:16.279 --> 00:12:17.339
+sem a justificativa
+
+00:12:17.640 --> 00:12:20.120
+de negócio, ah, minha empresa cresceu muito, coisa
+
+00:12:20.120 --> 00:12:21.880
+assim, aí tudo bem, né? Mas aí quando
+
+00:12:21.880 --> 00:12:23.720
+acontece esse tipo de de requisito que você
+
+00:12:23.720 --> 00:12:26.040
+muda a premissa do projeto, você vai ter
+
+00:12:26.040 --> 00:12:26.860
+que repensar
+
+00:12:27.240 --> 00:12:29.260
+infraestrutura ou repensar a própria arquitetura.
+
+00:12:29.855 --> 00:12:31.795
+Tirando essas justificativas normais
+
+00:12:34.654 --> 00:12:36.274
+de alteração de volumetria
+
+00:12:36.735 --> 00:12:38.095
+você vai botar 1 reti mente pode ser
+
+00:12:38.095 --> 00:12:40.194
+algo que alguma coisa errada ou alguém subiu
+
+00:12:40.495 --> 00:12:42.574
+1 código com em loop e chama 1
+
+00:12:42.574 --> 00:12:44.490
+servir e chamou o serviço que você tem
+
+00:12:44.649 --> 00:12:45.149
+imagina
+
+00:12:45.770 --> 00:12:47.470
+1 desenvolvedor faz 1 código né
+
+00:12:48.010 --> 00:12:49.930
+esse código fica em loop e chama o
+
+00:12:49.930 --> 00:12:51.470
+seu serviço o seu microserviço
+
+00:12:52.010 --> 00:12:54.010
+e sobre o serviço vai cair porque é
+
+00:12:54.010 --> 00:12:56.910
+1 1 agente 1 a gente não 1
+
+00:12:57.050 --> 00:12:59.310
+o serviço que o serviço chamador
+
+00:12:59.834 --> 00:13:02.074
+tá maluco e tá, e tá me chamando
+
+00:13:02.074 --> 00:13:04.634
+várias vezes. Então, este limite vai brecar isso.
+
+00:13:04.634 --> 00:13:05.915
+E como eu falei, aqui eu estou usando
+
+00:13:05.915 --> 00:13:08.555
+o Fast Fire, mas tem o Express, não,
+
+00:13:08.555 --> 00:13:10.415
+mas ele tem, mas o Express tem biblioteca,
+
+00:13:10.875 --> 00:13:12.495
+né? Porque o Express é muito,
+
+00:13:13.070 --> 00:13:15.810
+é muito é muito básico né
+
+00:13:16.350 --> 00:13:19.310
+mas o Express tem bibliotecas de rede limite
+
+00:13:19.310 --> 00:13:21.070
+que você pode adicionar o seu projeto né
+
+00:13:21.070 --> 00:13:22.210
+ficou daqui com JavaScript
+
+00:13:22.830 --> 00:13:25.330
+é importante por já todo esse projeto todo
+
+00:13:25.950 --> 00:13:27.630
+no né no seu desenvolvimento aí do seu
+
+00:13:27.630 --> 00:13:29.454
+projeto capstônio você pode fazer em gol pode
+
+00:13:29.454 --> 00:13:31.875
+fazer em qualquer outra linguagem Python né
+
+00:13:32.495 --> 00:13:34.435
+que você queira de novo
+
+00:13:35.214 --> 00:13:35.714
+aplicando
+
+00:13:36.095 --> 00:13:37.855
+os fundamentos que a gente se não aqui
+
+00:13:37.855 --> 00:13:39.714
+certo aqui tô fazendo tudo JavaScript
+
+00:13:40.110 --> 00:13:42.750
+fim a fim, tá? Porque facilita frontend, Back
+
+00:13:42.750 --> 00:13:45.230
+and tudo mais, pra explicar, mas você pode
+
+00:13:45.230 --> 00:13:45.730
+fazer
+
+00:13:46.510 --> 00:13:48.350
+usando, mas pode usar até react. Eu não
+
+00:13:48.350 --> 00:13:50.370
+vou ficar bravo. 1 pouco. Mas,
+
+00:13:50.990 --> 00:13:52.510
+mas não precisa dar o ângulo, pra usar
+
+00:13:52.510 --> 00:13:54.850
+outra outra coisa pro fronting, por exemplo.
+
+00:13:55.425 --> 00:13:58.085
+Aqui só me engano ele ainda não carregou
+
+00:13:58.425 --> 00:13:58.925
+não
+
+00:13:59.265 --> 00:13:59.925
+não carregou
+
+00:14:00.465 --> 00:14:02.465
+porque eu coloquei aí que eu do Fast
+
+00:14:02.465 --> 00:14:02.965
+Fire
+
+00:14:03.825 --> 00:14:05.845
+mas ele não carregou para fazer o retilibit
+
+00:14:07.200 --> 00:14:08.660
+Olha só, ele está instrumentalizando.
+
+00:14:10.960 --> 00:14:12.020
+O rate limit.
+
+00:14:13.840 --> 00:14:15.780
+E colocando como falso nas
+
+00:14:16.240 --> 00:14:18.740
+configurações, tanto em métricas como em Health.
+
+00:14:21.295 --> 00:14:22.595
+E agora ele está criando
+
+00:14:22.975 --> 00:14:23.795
+o orçamento
+
+00:14:24.574 --> 00:14:25.074
+excedito.
+
+00:14:26.975 --> 00:14:28.975
+Ele está criando a nova exceção lembra que
+
+00:14:28.975 --> 00:14:31.420
+a gente na na nossa aula, nós fizemos
+
+00:14:31.420 --> 00:14:33.580
+a unificação a gente criou o erro render
+
+00:14:33.580 --> 00:14:35.420
+então veja como foi útil isso então para
+
+00:14:35.420 --> 00:14:36.880
+criar 1 novo tipo de exceção
+
+00:14:37.500 --> 00:14:39.840
+ele colocou num lugar só bem mais organizado
+
+00:14:41.100 --> 00:14:41.840
+e a verificação
+
+00:14:42.300 --> 00:14:44.300
+simplesmente verificar lá em métricas que eu pego
+
+00:14:44.300 --> 00:14:47.235
+o meu orçamento diário e a médica vai
+
+00:14:47.235 --> 00:14:48.535
+é que a médica jantar
+
+00:14:48.875 --> 00:14:49.375
+e
+
+00:14:49.715 --> 00:14:50.615
+já tá acumulando
+
+00:14:51.155 --> 00:14:53.395
+E aí eu comparo se passou não o
+
+00:14:53.395 --> 00:14:54.375
+do do dia
+
+00:14:57.570 --> 00:14:59.510
+e agora está querendo os testes
+
+00:15:01.250 --> 00:15:03.270
+e executando os testes unitários
+
+00:15:05.250 --> 00:15:06.790
+e identificou 1 erro aqui
+
+00:15:10.285 --> 00:15:13.325
+status consultar custam setor render map servic arrancando
+
+00:15:13.325 --> 00:15:14.465
+até Hard
+
+00:15:14.805 --> 00:15:15.305
+Code
+
+00:15:15.645 --> 00:15:16.145
+e
+
+00:15:16.485 --> 00:15:16.985
+o
+
+00:15:17.325 --> 00:15:17.825
+time
+
+00:15:18.525 --> 00:15:19.345
+pegou 1 erro
+
+00:15:20.445 --> 00:15:21.345
+o que
+
+00:15:21.645 --> 00:15:24.170
+o rate limite e mesmo o ritmo jogando
+
+00:15:24.170 --> 00:15:27.190
+429 o centro render ele tá ele tá
+
+00:15:27.190 --> 00:15:27.690
+sobrescrevendo
+
+00:15:28.070 --> 00:15:29.770
+1 eu 500 o que está errado
+
+00:15:30.310 --> 00:15:30.810
+e
+
+00:15:31.350 --> 00:15:33.370
+ele fez aqui o tratamento do erro
+
+00:15:35.204 --> 00:15:35.704
+o
+
+00:15:36.005 --> 00:15:36.824
+erro handeler
+
+00:15:37.285 --> 00:15:37.785
+beleza
+
+00:15:38.245 --> 00:15:38.745
+passou
+
+00:15:40.165 --> 00:15:42.084
+e que ele vai fazer as checagens do
+
+00:15:42.084 --> 00:15:43.785
+beauty com isso nós
+
+00:15:45.045 --> 00:15:46.665
+fizemos aqui a nossas métricas
+
+00:15:47.030 --> 00:15:49.510
+e também fizemos tanto o head limite quanto
+
+00:15:49.510 --> 00:15:51.750
+o controle de orçamento. Então é muito bom
+
+00:15:51.750 --> 00:15:52.250
+importante
+
+00:15:52.870 --> 00:15:54.730
+esses conceitos pra você saber
+
+00:15:55.110 --> 00:15:56.730
+e explorar e entender
+
+00:15:57.270 --> 00:15:59.270
+essa preocupação na sua aplicação quando a gente
+
+00:15:59.270 --> 00:16:01.385
+está falando aplicações para produção você tá fazer
+
+00:16:01.385 --> 00:16:03.705
+1 aplicação 1 pet project por exemplo muitas
+
+00:16:03.705 --> 00:16:04.845
+vezes 1 precisar de observabilidade
+
+00:16:05.225 --> 00:16:06.985
+nem nada disso mas quando está falando de
+
+00:16:06.985 --> 00:16:07.565
+aplicações em
+
+00:16:08.185 --> 00:16:08.685
+produção
+
+00:16:09.225 --> 00:16:12.584
+esses requisitos não funcionais de custo né e
+
+00:16:12.584 --> 00:16:15.145
+de volumetria de controle volumetria que são muito
+
+00:16:15.145 --> 00:16:18.080
+muito importante Tá certo bom é isso fica
+
+00:16:18.080 --> 00:16:20.480
+pela aula de hoje tá muito obrigado pela
+
+00:16:20.480 --> 00:16:22.260
+sua atenção e tchau tchau

@@ -1,0 +1,1024 @@
+WEBVTT
+
+00:00:08.160 --> 00:00:12.900
+Olá, minhas rapadorinhas. Fechando os 3 vídeos anteriores,
+
+00:00:13.465 --> 00:00:16.525
+no 1.1 a gente vê a diferença entre
+
+00:00:16.905 --> 00:00:21.225
+sistemas determinísticos e sistemas verdadeiramente AI first e
+
+00:00:21.225 --> 00:00:24.744
+os 5 pilares. No 1.2, o diagrama de
+
+00:00:24.744 --> 00:00:28.430
+referência com 4 componentes, onde estudamos a respeito
+
+00:00:28.430 --> 00:00:33.570
+de gateways orquestradores modelo mais tools e rague
+
+00:00:33.790 --> 00:00:37.230
+e também sobre a provolgate além da banda
+
+00:00:37.230 --> 00:00:41.230
+de observabilidade no 1.3 o freio de 3
+
+00:00:41.230 --> 00:00:45.845
+perguntas que decide componente por componente se a
+
+00:00:45.845 --> 00:00:49.625
+tarefa é a gente ou regra falta então
+
+00:00:49.685 --> 00:00:53.445
+1 peça você já sabe onde cada tarefa
+
+00:00:53.445 --> 00:00:56.890
+mora no diagrama e quando ela é a
+
+00:00:56.890 --> 00:01:00.970
+gente ou regra ainda não falamos de quanto
+
+00:01:00.970 --> 00:01:04.330
+isso custa toda a decisão de arquitetura e
+
+00:01:04.330 --> 00:01:08.330
+first tem 1 preço e ele é dado
+
+00:01:08.330 --> 00:01:13.195
+em 3 moedas diferentes latência dinheiro e precisão
+
+00:01:13.655 --> 00:01:17.195
+e 1 4º fator que acaba amarrando as
+
+00:01:17.414 --> 00:01:20.615
+3 performance em escala e esse é o
+
+00:01:20.615 --> 00:01:23.940
+assunto de hoje e ele fecha esse 1º
+
+00:01:23.940 --> 00:01:27.780
+módulo ao final deste vídeo você consegue nomear
+
+00:01:27.780 --> 00:01:31.460
+os 4 eixos de tradeoff de 1 arquitetura
+
+00:01:31.460 --> 00:01:34.760
+e first e explicar por que eles competem
+
+00:01:34.900 --> 00:01:38.755
+entre si 2º atribuir 1 orçamento de tradeoff
+
+00:01:38.815 --> 00:01:42.255
+a cada componente do diagrama de referência com
+
+00:01:42.255 --> 00:01:45.535
+base no que ele faz e 3º aplicar
+
+00:01:45.535 --> 00:01:50.550
+os 4 vídeos deste módulo inteiro diagrama framework
+
+00:01:51.090 --> 00:01:54.290
+de decisão e orçamento num caso do seu
+
+00:01:54.290 --> 00:01:58.050
+próprio contexto na missão prática de hoje mas
+
+00:01:58.050 --> 00:02:01.810
+afinal de contas porque isso não é mero
+
+00:02:01.810 --> 00:02:05.750
+detalhe de infraestrutura é bastante tentador tratar latência
+
+00:02:06.104 --> 00:02:09.224
+custo e precisão como 1 assunto meramente de
+
+00:02:09.224 --> 00:02:13.224
+de votos 1 otimização para depois depois que
+
+00:02:13.224 --> 00:02:16.905
+a arquitetura já está desenhada e funcionando isso
+
+00:02:16.905 --> 00:02:19.410
+é 1 erro que costuma sair caro se
+
+00:02:19.410 --> 00:02:23.250
+você não decide esses 3 eixos durante o
+
+00:02:23.250 --> 00:02:26.470
+desenho alguém vai decidir por você sem querer
+
+00:02:26.690 --> 00:02:29.090
+da 1º vez que o sistema for para
+
+00:02:29.090 --> 00:02:32.365
+a produção com tráfego real e a conta
+
+00:02:32.365 --> 00:02:36.105
+do provedor de modelo chegar 10 vezes maior
+
+00:02:36.125 --> 00:02:39.165
+do que o esperado ou usuário desistir de
+
+00:02:39.165 --> 00:02:42.765
+esperar a resposta eu já vi piloto de
+
+00:02:42.765 --> 00:02:46.685
+adjerativa impressionar todo mundo com o modelo de
+
+00:02:46.685 --> 00:02:52.870
+ponta respostas excelentes Demo perfeita 3 meses depois
+
+00:02:52.930 --> 00:02:56.210
+em produção com volume real de usuários a
+
+00:02:56.210 --> 00:02:59.510
+fatura mensal do provedor de modelo tinha custado
+
+00:02:59.650 --> 00:03:01.730
+mais do que o salário de 2 pessoas
+
+00:03:01.730 --> 00:03:05.175
+do time que o sistema deveria substituir ninguém
+
+00:03:05.175 --> 00:03:09.195
+tinha decidido no desenho que aquele componente específico
+
+00:03:09.975 --> 00:03:14.215
+não precisava do modelo mais caro disponível a
+
+00:03:14.215 --> 00:03:17.819
+decisão foi tomada por omissão E por omissão,
+
+00:03:18.040 --> 00:03:21.959
+você quase sempre escolhe a opção mais cara.
+
+00:03:21.959 --> 00:03:25.879
+Os 4 eixos do orçamento. Latência é o
+
+00:03:25.879 --> 00:03:29.340
+tempo até a resposta. Cada chamada ou modelo
+
+00:03:29.725 --> 00:03:33.585
+soma latência de rede mais tempo de inferência
+
+00:03:33.725 --> 00:03:36.945
+do modelo isso não é só 1 chamada
+
+00:03:37.085 --> 00:03:41.565
+simples se o componente modelo mais two e
+
+00:03:41.565 --> 00:03:45.420
+rague do nosso diagrama faz 1 busca antes
+
+00:03:45.440 --> 00:03:48.640
+de gerar isso também é 1 chamada a
+
+00:03:48.640 --> 00:03:51.600
+mais se o orquestrador roda 1 loop de
+
+00:03:51.600 --> 00:03:57.120
+várias etapas planejar agir observar repetir cada volta
+
+00:03:57.120 --> 00:04:00.665
+desse loop multiplica a latência 1 agente com
+
+00:04:00.665 --> 00:04:04.105
+5 etapas de raciocínio não é 5 vezes
+
+00:04:04.105 --> 00:04:06.985
+mais lento que 1 chamada simples ele é
+
+00:04:06.985 --> 00:04:09.965
+mais lento do que isso porque cada etapa
+
+00:04:10.425 --> 00:04:16.230
+carrega o contexto acumulado das anteriores custo é
+
+00:04:16.230 --> 00:04:19.750
+normalmente o preço por Tolkien de entrada e
+
+00:04:19.750 --> 00:04:23.770
+de saída modelos diferentes cobram ordens de magnitude
+
+00:04:24.150 --> 00:04:28.630
+de diferença entre si e contexto grande custa
+
+00:04:28.630 --> 00:04:31.645
+caro se o seu rague recupera 10 documentos
+
+00:04:31.785 --> 00:04:35.384
+inteiros para cada pergunta você está pagando o
+
+00:04:35.384 --> 00:04:38.504
+processamento de Tolkien de entrada por 1 volume
+
+00:04:38.504 --> 00:04:42.664
+de texto que o modelo majoritariamente tende a
+
+00:04:42.664 --> 00:04:48.570
+ignorar cash semântico ou exato existe exatamente para
+
+00:04:48.570 --> 00:04:53.050
+isso evitar pagar 2 vezes pela mesma pergunta
+
+00:04:53.050 --> 00:04:56.670
+já precisão é o quão perto do certo
+
+00:04:56.944 --> 00:04:59.585
+o modelo precisa chegar e essa é a
+
+00:04:59.585 --> 00:05:04.384
+parte mais contra intuitiva nem toda tarefa exige
+
+00:05:04.384 --> 00:05:07.185
+o modelo mais caro e mais recente classificar
+
+00:05:07.185 --> 00:05:10.720
+o tipo de 1 Emenda de protocolo que
+
+00:05:10.720 --> 00:05:13.440
+nós vimos no vídeo passado como exemplo de
+
+00:05:13.440 --> 00:05:16.400
+regra nem chega a precisar de modelo nenhum
+
+00:05:16.400 --> 00:05:19.460
+mas gerar o texto de 1 termo de
+
+00:05:19.600 --> 00:05:22.800
+consentimento que vai ser assinado por 1 participante
+
+00:05:22.800 --> 00:05:26.405
+de 1 estudo clínico esse sim merece 1
+
+00:05:26.405 --> 00:05:30.105
+investimento em precisão porque o framework do vídeo
+
+00:05:30.245 --> 00:05:33.865
+passado já classificou essa tarefa como erro caro
+
+00:05:34.245 --> 00:05:40.350
+e possivelmente irreversível e performance outro é quantas
+
+00:05:40.410 --> 00:05:45.090
+requisições simultâneas o sistema aguenta sem degradação isso
+
+00:05:45.250 --> 00:05:49.050
+importa porque provedores de modelo tem limite de
+
+00:05:49.050 --> 00:05:52.090
+taxa 1 rate limite e o seu seu
+
+00:05:52.090 --> 00:05:55.535
+jeito aí deixar passar mais tráfego do que
+
+00:05:55.535 --> 00:05:59.935
+o orquestrador consegue processar a fila cresce e
+
+00:05:59.935 --> 00:06:03.375
+a latência de todo mundo piora junto mesmo
+
+00:06:03.375 --> 00:06:06.495
+de quem chegou há pouco tempo é para
+
+00:06:06.495 --> 00:06:10.175
+que performance não é 1 eixo independente dos
+
+00:06:10.175 --> 00:06:14.590
+outros 3 ele é o multiplicador 1 componente
+
+00:06:14.590 --> 00:06:18.130
+com boa latência e bom custo isolado pode
+
+00:06:18.190 --> 00:06:22.210
+falhar completamente sobre carga se ninguém pensou em
+
+00:06:22.350 --> 00:06:26.290
+quantas requisições por 2º o desenho realmente consegue
+
+00:06:26.835 --> 00:06:30.695
+suportar Lembrando que você não consegue otimizar tudo
+
+00:06:31.315 --> 00:06:34.515
+ao mesmo tempo esse é o Ponto Central
+
+00:06:34.515 --> 00:06:38.455
+Desse nosso vídeo esses 4 eixos acabam competindo
+
+00:06:39.220 --> 00:06:42.440
+entre si. Você não consegue maximizar a latência
+
+00:06:42.660 --> 00:06:46.980
+baixa, custo baixo e precisão alta ao mesmo
+
+00:06:46.980 --> 00:06:51.139
+tempo. Sempre existe 1 tradeoff, 1 troca. Ganhar
+
+00:06:51.139 --> 00:06:55.185
+latência custa em precisão ou em custo. 1
+
+00:06:55.185 --> 00:06:58.705
+modelo menor responde mais rápido, mas erra mais
+
+00:06:58.705 --> 00:07:02.945
+em tarefas que exijam raciocínio profundo. Rodar vários
+
+00:07:02.945 --> 00:07:06.820
+modelos em paralelo e escolher a melhor resposta
+
+00:07:06.820 --> 00:07:09.860
+é rápido do ponto de vista do usuário
+
+00:07:09.860 --> 00:07:13.000
+mais caro porque você paga por todas as
+
+00:07:13.460 --> 00:07:16.820
+chamadas não só pela que ele acabou utilizando
+
+00:07:16.820 --> 00:07:21.001
+ganhar precisão custa em latência e em custo,
+
+00:07:21.001 --> 00:07:24.755
+modelo maior, mais documentos de contexto via rag,
+
+00:07:24.975 --> 00:07:29.075
+mais etapas de verificação antes de 1 resposta.
+
+00:07:29.135 --> 00:07:33.530
+Cada camada de segurança adicional soma tempo e
+
+00:07:33.530 --> 00:07:37.770
+soma preço não existe almoço grátis se você
+
+00:07:37.770 --> 00:07:42.090
+quer mais confiança na resposta alguém vai pagar
+
+00:07:42.090 --> 00:07:45.710
+por isso em tempo de espera ou na
+
+00:07:46.090 --> 00:07:49.345
+fatura ao fim do mês e ganhar custo
+
+00:07:49.345 --> 00:07:54.085
+baixo geralmente custa em latência ou em precisão
+
+00:07:54.545 --> 00:07:57.845
+cash e modelos pequenos tendem a ser baratos
+
+00:07:58.305 --> 00:08:01.585
+mas cash só ajuda quando a pergunta já
+
+00:08:01.585 --> 00:08:05.860
+apareceu antes e modelo pequeno só funciona bem
+
+00:08:05.860 --> 00:08:09.380
+em tarefas que toleram 1 resposta 1 pouco
+
+00:08:09.380 --> 00:08:13.080
+menos afiada escolher o eixo barato sem entender
+
+00:08:13.140 --> 00:08:16.760
+essa troca é como escolher 1 hospedagem barata
+
+00:08:17.140 --> 00:08:20.665
+sem entender que ela derruba o site na
+
+00:08:20.665 --> 00:08:23.805
+1º onda de tráfego temos então 1 implicação
+
+00:08:24.345 --> 00:08:29.005
+prática antes de configurarmos qualquer coisa temos de
+
+00:08:29.385 --> 00:08:33.870
+decidir qual desses eixos é inegociável para aquele
+
+00:08:33.929 --> 00:08:38.329
+componente em específico e aceitar de maneira consciente
+
+00:08:38.329 --> 00:08:42.169
+de que vamos sacrificar os demais isso é
+
+00:08:42.169 --> 00:08:46.089
+decisão de arquitetura não ajuste de parâmetro depois
+
+00:08:46.089 --> 00:08:49.235
+que já houve 1 problema e essa decisão
+
+00:08:49.415 --> 00:08:52.455
+conecta diretamente com o framework que nós vimos
+
+00:08:52.455 --> 00:08:55.515
+no vídeo passado 1 componente que o framework
+
+00:08:55.575 --> 00:09:00.555
+classificou como erro caro irreversível já te diz
+
+00:09:00.870 --> 00:09:04.950
+que precisão é inegociável ali o que sobra
+
+00:09:04.950 --> 00:09:09.510
+para negociarmos é latência e custo não o
+
+00:09:09.510 --> 00:09:12.870
+contrário vamos aplicar isso nos 4 componentes do
+
+00:09:12.870 --> 00:09:17.345
+diagrama de referência do trial Ford 1 ao
+
+00:09:17.345 --> 00:09:21.265
+1 Gateway bem pro Gateway latência baixa é
+
+00:09:21.265 --> 00:09:24.145
+crítica porque a porta de entrada de tudo
+
+00:09:24.145 --> 00:09:28.065
+qualquer atraso aqui atrasa o sistema inteiro custo
+
+00:09:28.065 --> 00:09:32.310
+é baixo é só validação e roteamento sem
+
+00:09:32.690 --> 00:09:35.810
+chamada a modelo algum e precisão nem se
+
+00:09:35.810 --> 00:09:39.490
+aplica porque não tem a generativa nessa caixinha
+
+00:09:39.490 --> 00:09:45.590
+orquestrador mesma coisa latência baixa é crítica custo
+
+00:09:45.650 --> 00:09:49.465
+baixo porque a lógica determinística mas aqui precisão
+
+00:09:49.465 --> 00:09:53.225
+importa e muito porque 1 decisão errada de
+
+00:09:53.225 --> 00:09:56.905
+roteamento manda a requisição para o caminho errado
+
+00:09:56.905 --> 00:10:01.085
+do sistema inteiro modelo mais Tools e rag
+
+00:10:01.145 --> 00:10:05.200
+aqui a latência é tolerável porque gerar 1
+
+00:10:05.460 --> 00:10:08.200
+documento de estudo clínico não é 1 conversa
+
+00:10:08.660 --> 00:10:12.520
+de chat em tempo real usuário aceita esperar
+
+00:10:12.580 --> 00:10:15.875
+alguns segundos a mais custo pode ser alto
+
+00:10:15.875 --> 00:10:19.415
+se necessário porque estamos falando do único componente
+
+00:10:19.475 --> 00:10:24.115
+não determinístico o coração do sistema e precisão
+
+00:10:24.115 --> 00:10:28.274
+é alta obrigatoriamente porque o resultado vira 1
+
+00:10:28.274 --> 00:10:34.190
+documento oficial aprovougate alta tolerância de latência literalmente
+
+00:10:34.410 --> 00:10:37.450
+é 1 pessoa revisando isso pode levar de
+
+00:10:37.450 --> 00:10:41.610
+minutos ou horas sem quebrar o sistema custo
+
+00:10:41.610 --> 00:10:44.170
+e precisão nem se aplicam da forma que
+
+00:10:44.170 --> 00:10:47.265
+a gente vai mensurar os outros componentes porque
+
+00:10:47.265 --> 00:10:51.285
+quem decide ali é humano não modelo repara
+
+00:10:51.345 --> 00:10:54.725
+então o padrão os 2 componentes de borda
+
+00:10:55.025 --> 00:10:59.515
+Gateway e aprovougate tem perfis de tradeoff e
+
+00:10:59.515 --> 00:11:03.820
+opostos e ambos bastante claros quase óbvios depois
+
+00:11:03.820 --> 00:11:06.300
+que você para para analisar melhor é o
+
+00:11:06.300 --> 00:11:10.060
+meio do diagrama o orquestrador e o modelo
+
+00:11:10.060 --> 00:11:13.740
+que exigem a decisão mais cuidadosa porque ali
+
+00:11:13.740 --> 00:11:16.505
+que a troca entre os 4 eixos realmente
+
+00:11:16.565 --> 00:11:19.685
+acontece e é ali que times gastam menos
+
+00:11:19.685 --> 00:11:24.165
+tempo pensando porque estão ocupados fazendo o modelo
+
+00:11:24.165 --> 00:11:27.845
+funcionar sem parar para orçar de fato o
+
+00:11:27.845 --> 00:11:32.130
+quanto ele deveria custar 1 última observação sobre
+
+00:11:32.130 --> 00:11:35.190
+essa tabela ela não é fixa para sempre
+
+00:11:35.410 --> 00:11:39.170
+se a Vitalis Farma decidir que quer gerar
+
+00:11:39.170 --> 00:11:41.970
+as cunhas de termo de consentimento em tempo
+
+00:11:41.970 --> 00:11:45.435
+real durante 1 reunião com o comitê de
+
+00:11:45.654 --> 00:11:48.555
+ética o perfil de latência do componente modelo
+
+00:11:49.255 --> 00:11:54.154
+muda de tolerável para crítico e isso provavelmente
+
+00:11:54.295 --> 00:11:57.654
+empurra decisão para o modelo mais rápido e
+
+00:11:57.654 --> 00:12:00.590
+mais caro ou para 1 versão em cash
+
+00:12:00.590 --> 00:12:05.070
+dos trechos mais comuns orçamento de tradeoff é
+
+00:12:05.070 --> 00:12:09.250
+1 decisão de arquitetura tanto quanto o diagrama
+
+00:12:09.710 --> 00:12:13.565
+e o framework e merece ser revisitada quando
+
+00:12:13.565 --> 00:12:17.485
+o contexto de uso acaba mudando vale 1
+
+00:12:17.485 --> 00:12:20.845
+2º cenário de orçamento no extremo oposto do
+
+00:12:20.845 --> 00:12:23.324
+que acabamos de ver imagine agora que a
+
+00:12:23.324 --> 00:12:27.320
+Vitalis Farma precisa processar de 1 vez os
+
+00:12:27.780 --> 00:12:31.800
+CSR acumulados de 30 estudos diferentes para 1
+
+00:12:32.100 --> 00:12:35.460
+auditoria regulatória anual não é mais 1 pergunta
+
+00:12:35.460 --> 00:12:37.860
+em tempo real durante 1 reunião é 1
+
+00:12:37.860 --> 00:12:41.545
+lote 1 Betty inteiro rodando de madrugada, sem
+
+00:12:41.545 --> 00:12:44.345
+ninguém esperando na tela. Lá tem esse aqui,
+
+00:12:44.345 --> 00:12:47.405
+deixa de ser crítica e vira quase relevante.
+
+00:12:47.865 --> 00:12:50.745
+Se o processo inteiro levar 6 horas em
+
+00:12:50.745 --> 00:12:54.110
+vez de 30 minutos, ninguém percebe porque ninguém
+
+00:12:54.110 --> 00:12:56.910
+está esperando isso ao vivo Isso muda a
+
+00:12:56.910 --> 00:13:00.850
+decisão inteira do componente modelo mais Tools rag
+
+00:13:01.149 --> 00:13:04.589
+sem pressão de latência faz sentido usar o
+
+00:13:04.589 --> 00:13:08.525
+modelo mais preciso disponível mesmo que ele seja
+
+00:13:08.525 --> 00:13:11.644
+mais lento porque o tempo que sobra de
+
+00:13:11.644 --> 00:13:15.425
+não precisar responder rápido pode ser então reinvestido
+
+00:13:16.045 --> 00:13:20.365
+em precisão gerando múltiplas versões e escolhendo a
+
+00:13:20.365 --> 00:13:24.100
+melhor por exemplo. Custo acaba mudando de forma
+
+00:13:24.560 --> 00:13:27.120
+parecida, mas na direção oposta do que se
+
+00:13:27.120 --> 00:13:30.400
+imagina à 1º vista. Processar 30 estudos de
+
+00:13:30.400 --> 00:13:33.280
+1 vez parece caro, só de olhar o
+
+00:13:33.280 --> 00:13:36.785
+volume. Mas processamento em lote costuma vir com
+
+00:13:36.785 --> 00:13:41.365
+desconto real de vários provedores de modelo, justamente
+
+00:13:41.425 --> 00:13:45.685
+porque não exige a mesma infraestrutura de resposta
+
+00:13:46.705 --> 00:13:50.130
+imediata que 1 conversa ao vivo acaba exigindo.
+
+00:13:50.290 --> 00:13:54.370
+O mesmo trabalho distribuído ao longo da madrugada,
+
+00:13:54.370 --> 00:13:57.990
+em vez de concentrado numa janela de segundos,
+
+00:13:58.130 --> 00:14:01.970
+muda de categoria de custo, não só de
+
+00:14:01.970 --> 00:14:07.065
+valores absolutos. E precisão continua alta pelo mesmo
+
+00:14:07.065 --> 00:14:11.545
+motivo do cenário original. 1 CSR errado, entregue
+
+00:14:11.545 --> 00:14:15.785
+numa auditoria regulatória, tem exatamente o mesmo tipo
+
+00:14:15.785 --> 00:14:20.490
+de consequência cara e irreversível que vimos no
+
+00:14:20.490 --> 00:14:23.290
+freio do vídeo passado o que muda não
+
+00:14:23.290 --> 00:14:26.810
+é o patamar de precisão exigido é o
+
+00:14:26.810 --> 00:14:30.490
+orçamento de latência e custo que sobra para
+
+00:14:30.490 --> 00:14:34.615
+poder alcançar essa precisão é para o padrão
+
+00:14:35.154 --> 00:14:38.595
+geral que esses 2 cenários tempo real e
+
+00:14:38.595 --> 00:14:43.635
+lote noturno revelam juntos o mesmo componente do
+
+00:14:43.635 --> 00:14:47.380
+mesmo diagrama pode ter 1 orçamento completamente diferente
+
+00:14:47.920 --> 00:14:51.200
+dependendo de como ele é usado não só
+
+00:14:51.200 --> 00:14:54.480
+do que ele faz isso é a mesma
+
+00:14:54.480 --> 00:14:58.340
+lição de tradeoff agora vista de 1 ângulo
+
+00:14:58.695 --> 00:15:01.815
+temporal não é só espaço de arquitetura que
+
+00:15:01.815 --> 00:15:06.855
+compete latência contra custo contra precisão é também
+
+00:15:06.855 --> 00:15:10.695
+o contexto de uso que decide qual desses
+
+00:15:10.695 --> 00:15:13.920
+você tem mais folga para gastar em cada
+
+00:15:13.920 --> 00:15:17.860
+momento específico 1 sistema bem desenhado nem sempre
+
+00:15:17.920 --> 00:15:21.600
+usa a mesma configuração para tarefa parecida ele
+
+00:15:21.600 --> 00:15:24.560
+usa a configuração certa para o contexto em
+
+00:15:24.560 --> 00:15:28.935
+que aquela tarefa está rodando agora chegamos na
+
+00:15:28.935 --> 00:15:32.434
+missão prática que fecha o módulo 1 inteiro
+
+00:15:32.535 --> 00:15:35.654
+não só esse vídeo eu vou abrir aqui
+
+00:15:35.654 --> 00:15:38.214
+o documento que está disponível para vocês que
+
+00:15:38.214 --> 00:15:41.115
+é o atividade 1 módulo 1 doc x
+
+00:15:41.319 --> 00:15:44.040
+e vou mostrar 1 pouco dessa estrutura dos
+
+00:15:44.040 --> 00:15:46.680
+3 passos e falar também 1 pouco aqui
+
+00:15:46.680 --> 00:15:49.800
+da nossa reflexão final e da entrega na
+
+00:15:49.800 --> 00:15:53.879
+nossa atividade você vai ter então 1 atividade
+
+00:15:53.879 --> 00:15:56.885
+onde você vai aplicar seja num caso seu
+
+00:15:56.885 --> 00:15:59.765
+de contexto de trabalho ou você vai acompanhar
+
+00:15:59.765 --> 00:16:02.885
+o exemplo da trial Ford e nós vamos
+
+00:16:02.885 --> 00:16:07.685
+então trabalhar instrumentalizar esses 3 conteúdos que foram
+
+00:16:07.685 --> 00:16:10.505
+construídos aqui ao longo dos nossos 4 vídeos
+
+00:16:10.839 --> 00:16:14.440
+o diagrama de referência o framework de decisão
+
+00:16:14.440 --> 00:16:17.160
+de 3 perguntas e também o orçamento de
+
+00:16:17.160 --> 00:16:21.080
+tradeoff por componente passo 1 você vai desenhar
+
+00:16:21.080 --> 00:16:24.220
+o diagrama de referência do seu próprio caso
+
+00:16:24.565 --> 00:16:28.645
+ou também pode tentar melhorar ampliar o case
+
+00:16:28.645 --> 00:16:30.405
+aqui da Troll Ford que a gente vai
+
+00:16:30.405 --> 00:16:33.605
+estar trabalhando para os próximos conteúdos Então você
+
+00:16:33.605 --> 00:16:36.085
+vai preencher os 4 componentes e a banda
+
+00:16:36.085 --> 00:16:40.230
+de observabilidade com 1 contexto real de preferência
+
+00:16:40.930 --> 00:16:42.690
+tenta aí né mesmo se você não tem
+
+00:16:42.690 --> 00:16:44.850
+o contexto real mas tenta pegar 1 exemplo
+
+00:16:44.850 --> 00:16:48.529
+hipotético que seja mais detalhado e que você
+
+00:16:48.529 --> 00:16:51.410
+possa de fato criar 1 documento real passo
+
+00:16:51.410 --> 00:16:55.105
+2 você vai classificar cada componente com freio
+
+00:16:55.105 --> 00:16:59.385
+de 3 perguntas do nosso módulo 1.3 você
+
+00:16:59.385 --> 00:17:02.745
+vai incluir pelo menos 1 tarefa híbrida e
+
+00:17:02.745 --> 00:17:05.464
+vai decompor lá em subir tarefas porque ali
+
+00:17:05.464 --> 00:17:08.950
+que a maior parte dos erros de classificação
+
+00:17:09.170 --> 00:17:14.150
+durante esse brainstorm esse acesso de arquitetura acabam
+
+00:17:14.210 --> 00:17:17.190
+acontecendo para cada linha você vai estar marcando
+
+00:17:17.330 --> 00:17:19.570
+sim e não para as perguntas 1 2
+
+00:17:19.570 --> 00:17:22.785
+e 3 e também vai colocar aqui a
+
+00:17:22.785 --> 00:17:25.905
+sua classificação resultante já não passo 3 você
+
+00:17:25.905 --> 00:17:29.285
+vai atribuir o orçamento de tradeoff por componente
+
+00:17:30.065 --> 00:17:32.545
+como nós temos também o exemplo aqui do
+
+00:17:32.545 --> 00:17:35.620
+throw Ford para cada caixa você vai decidir
+
+00:17:35.620 --> 00:17:39.300
+qual eixo se lá tem esse custo ou
+
+00:17:39.300 --> 00:17:43.860
+precisão acaba sendo inegociável e qual você está
+
+00:17:43.860 --> 00:17:49.745
+disposto a sacrificar como entregável como artefato final
+
+00:17:49.745 --> 00:17:52.965
+você vai ter esse diagrama preenchido a tabela
+
+00:17:53.025 --> 00:17:57.205
+de classificação e o orçamento por componente além
+
+00:17:57.265 --> 00:17:59.585
+de estar fazendo 1 exercício de reflexão sobre
+
+00:17:59.585 --> 00:18:02.170
+1 sinal de mudança futuro né como por
+
+00:18:02.170 --> 00:18:06.090
+exemplo documentos no único arquivo esse arquivo acaba
+
+00:18:06.090 --> 00:18:09.310
+sendo seu 1º documento de arquitetura de validação
+
+00:18:09.930 --> 00:18:13.550
+de verdade e ele vai continuar bastante relevante
+
+00:18:13.770 --> 00:18:16.910
+conforme a gente vai avançando pelos próximos módulos
+
+00:18:17.155 --> 00:18:19.995
+quero também que se possível vocês deem 1
+
+00:18:19.995 --> 00:18:24.434
+olhada no exemplo preenchido da trial Ford então
+
+00:18:24.434 --> 00:18:26.855
+vocês vão ver aqui né tanto meu diagrama
+
+00:18:26.915 --> 00:18:30.690
+de referência né Então temos aqui né Gateway
+
+00:18:30.690 --> 00:18:34.470
+orquestrador modelo mais todos mais rag né então
+
+00:18:34.690 --> 00:18:38.390
+o gueto e autenticação da submissão do protocolo
+
+00:18:38.850 --> 00:18:41.570
+né ou da emenda 1 protocolo existente vai
+
+00:18:41.570 --> 00:18:45.245
+ser validado o formato antes de encaminhamento orquestrador
+
+00:18:45.465 --> 00:18:47.225
+vai ter que reconhecer qual o tipo de
+
+00:18:47.225 --> 00:18:50.265
+tarefa que ele tá lidando modelo mais tons
+
+00:18:50.265 --> 00:18:54.345
+mais rague vai buscar cláusulas regulatórias viu rague
+
+00:18:54.345 --> 00:18:57.740
+geral o rascunho do documento apropriado o aprovougate
+
+00:18:58.040 --> 00:19:01.080
+ele vai servir como especialista regulatório você pode
+
+00:19:01.080 --> 00:19:04.540
+utilizar inclusive os modelos de prompt para melhorias
+
+00:19:04.600 --> 00:19:08.760
+aqui quando a gente for criar esses esses
+
+00:19:08.760 --> 00:19:11.180
+aprovou se eles não forem seguir regras fixas
+
+00:19:11.240 --> 00:19:14.775
+né E temos aqui então o restante também
+
+00:19:14.775 --> 00:19:19.655
+do exemplo disponível para vocês a partir dessa
+
+00:19:19.655 --> 00:19:23.415
+atividade o módulo 1 está concluído você agora
+
+00:19:23.415 --> 00:19:26.800
+já sabe porque arquitetura e first é diferente
+
+00:19:26.800 --> 00:19:30.240
+de 1 arquitetura tradicional que você provavelmente já
+
+00:19:30.240 --> 00:19:32.080
+trabalha no seu dia a dia e até
+
+00:19:32.080 --> 00:19:35.760
+mesmo você que já trabalhou com inteligência artificial
+
+00:19:35.760 --> 00:19:38.320
+pode ter tirado algumas lições aqui de como
+
+00:19:38.320 --> 00:19:41.285
+desenhar 1 diagrama de referência com esses 4
+
+00:19:41.345 --> 00:19:45.105
+componentes e a nossa banda transversal agora sabe
+
+00:19:45.105 --> 00:19:48.305
+também decidir com Rigor ou de cada tarefa
+
+00:19:48.305 --> 00:19:52.065
+mora dentro desse diagrama além de poder orçar
+
+00:19:52.065 --> 00:19:55.925
+o custo de cada decisão em latência dinheiro
+
+00:19:56.360 --> 00:19:59.160
+e precisão no módulo 2 a gente para
+
+00:19:59.160 --> 00:20:01.880
+de falar de fundamentos e abre de vez
+
+00:20:01.880 --> 00:20:05.480
+essa caixa que até agora trabalhamos como apenas
+
+00:20:05.480 --> 00:20:10.275
+1 unidade essa questão do modelo mais Tools
+
+00:20:10.575 --> 00:20:13.934
+mais o rague vamos entender a anatomia interna
+
+00:20:13.934 --> 00:20:18.355
+de 1 agente único memória planejamento uso de
+
+00:20:18.375 --> 00:20:21.295
+ferramentas e o ciclo de raciocínio que faz
+
+00:20:21.295 --> 00:20:24.400
+1 a gente ser 1 agente não só
+
+00:20:24.400 --> 00:20:27.780
+mais 1 chamada a 1 equipe antes de
+
+00:20:28.080 --> 00:20:30.960
+fechar também te faço 1 convite é faça
+
+00:20:30.960 --> 00:20:33.860
+a missão prática de hoje com olhar crítico
+
+00:20:34.560 --> 00:20:37.280
+daqui a 2 semanas depois de ver os
+
+00:20:37.280 --> 00:20:41.065
+primeiros vídeos do módulo 2 Muito provavelmente a
+
+00:20:41.065 --> 00:20:44.745
+sua classificação de agente versus regra e o
+
+00:20:44.745 --> 00:20:49.145
+seu orçamento de tradeoff vão mudar quando você
+
+00:20:49.145 --> 00:20:53.164
+entender melhor o que realmente acontece dentro daquela
+
+00:20:53.225 --> 00:20:57.020
+caixa que hoje por enquanto ainda é 1
+
+00:20:57.020 --> 00:20:59.980
+caixa preta isso não é sinal de que
+
+00:20:59.980 --> 00:21:03.020
+você errou hoje é o processo normal de
+
+00:21:03.020 --> 00:21:08.460
+arquitetura amadurecendo junto com o conhecimento técnico eu
+
+00:21:08.460 --> 00:21:12.315
+sou Airton Lopes vida longa e próspera. Te
+
+00:21:12.315 --> 00:21:14.175
+vejo no próximo vídeo.

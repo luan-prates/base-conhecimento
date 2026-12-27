@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.910 --> 00:00:05.230
+Bom pessoal, no vídeo anterior a gente falou que a nossa aplicação ao longo do tempo pode ficar
+
+2
+00:00:05.230 --> 00:00:08.430
+fragilizada conforme a gente vai crescendo a utilização de
+
+3
+00:00:08.430 --> 00:00:11.730
+recursos de IA dentro da nossa aplicação. E por conta disso,
+
+4
+00:00:11.830 --> 00:00:16.830
+muitas vezes é interessante nós termos uma camada intermediária dentro da
+
+5
+00:00:16.830 --> 00:00:19.650
+nossa aplicação e essa camada a gente chama de AI Gateway.
+
+6
+00:00:19.970 --> 00:00:24.230
+Então uma AI Gateway é uma fronteira arquitetural para centralizar,
+
+7
+00:00:24.330 --> 00:00:29.630
+padronizar e controlar o acesso aos modelos de IA. Ela não é simplesmente um helper,
+
+8
+00:00:29.770 --> 00:00:32.710
+também não é só uma função que encapsula uma chamada HTTP.
+
+9
+00:00:33.070 --> 00:00:37.390
+A ideia é ter um ponto controlado por onde essas chamadas já passam
+
+10
+00:00:37.390 --> 00:00:41.490
+para que a aplicação não precise conhecer todos os detalhes de cada provider.
+
+11
+00:00:41.810 --> 00:00:45.230
+Em vez de uma feature chamar diretamente um modelo específico,
+
+12
+00:00:45.230 --> 00:00:47.870
+ela passa a pedir uma capacidade.
+
+13
+00:00:48.140 --> 00:00:51.840
+Por exemplo, resumir um texto, classificar uma mensagem, gerar uma resposta,
+
+14
+00:00:52.160 --> 00:00:56.300
+analisar uma intenção ou até mesmo enriquecer uma informação. A partir daí,
+
+15
+00:00:56.460 --> 00:01:01.420
+essa camada pode decidir como executar essa chamada. Ela pode escolher um modelo,
+
+16
+00:01:01.680 --> 00:01:04.860
+pode aplicar timeout, fazer políticas de retry,
+
+17
+00:01:05.370 --> 00:01:07.810
+fallback, ou até mesmo utilizar um outro provider.
+
+18
+00:01:08.170 --> 00:01:11.590
+No final das contas, ela pode também entregar respostas mais simples,
+
+19
+00:01:11.730 --> 00:01:14.230
+quando a resposta mais completa ali não for possível,
+
+20
+00:01:14.450 --> 00:01:17.930
+pode trabalhar ali com processamento assíncrono e
+
+21
+00:01:17.930 --> 00:01:20.410
+também pode inclusive bloquear ali operações.
+
+22
+00:01:20.770 --> 00:01:23.790
+E uma das coisas importantes também é registrar custo,
+
+23
+00:01:23.790 --> 00:01:26.170
+latência, utilização. Ou seja,
+
+24
+00:01:26.290 --> 00:01:29.310
+a gente consegue aplicar políticas totalmente diferentes
+
+25
+00:01:29.310 --> 00:01:31.970
+dependendo do tipo de operação.
+
+26
+00:01:32.090 --> 00:01:34.910
+E isso muda bastante o desenho do sistema,
+
+27
+00:01:34.990 --> 00:01:40.030
+porque agora a IA, ela deixa de ser chamada de qualquer lugar, de qualquer jeito,
+
+28
+00:01:40.090 --> 00:01:43.710
+e passa a ser consumida por meio de uma fronteira ali mais clara.
+
+29
+00:01:43.770 --> 00:01:47.890
+Claro que existem níveis diferentes de maturidade aqui. Em alguns casos,
+
+30
+00:01:47.930 --> 00:01:51.070
+você só precisa sair do SDK direto e usar uma camada
+
+31
+00:01:51.070 --> 00:01:54.830
+de compatibilidade para acessar múltiplos providers de forma mais padronizada.
+
+32
+00:01:55.050 --> 00:01:56.090
+Em outros casos,
+
+33
+00:01:56.170 --> 00:02:00.590
+você precisa construir uma gateway manual dentro da sua própria arquitetura,
+
+34
+00:02:00.610 --> 00:02:04.850
+porque as regras são muito específicas do seu produto. E em outros cenários,
+
+35
+00:02:04.870 --> 00:02:07.530
+pode fazer sentido usar uma solução pronta de
+
+36
+00:02:07.530 --> 00:02:09.590
+mercado que já traz recursos de roteamento,
+
+37
+00:02:09.850 --> 00:02:13.990
+métricas, fallback, controle de uso e padronização operacional.
+
+38
+00:02:14.130 --> 00:02:17.790
+Então, ao longo desse módulo, a gente vai passar por essa evolução.
+
+39
+00:02:17.930 --> 00:02:21.290
+Nós vamos começar pelo SDK direto como um ponto de partida,
+
+40
+00:02:21.290 --> 00:02:26.130
+só para entender onde normalmente tudo começa. Depois, vamos olhar...
+
+41
+00:02:26.310 --> 00:02:29.370
+para as ferramentas como Lite e LLM,
+
+42
+00:02:29.450 --> 00:02:34.530
+que ajudam nessa ideia de compatibilidade e padronização entre providers. Em seguida,
+
+43
+00:02:34.550 --> 00:02:38.030
+a gente vai discutir o que muda quando você constrói uma gateway manual,
+
+44
+00:02:38.310 --> 00:02:41.350
+colocando dentro delas políticas com timeout,
+
+45
+00:02:41.390 --> 00:02:44.210
+retry, fallback, degradação, resposta parcial,
+
+46
+00:02:44.210 --> 00:02:46.530
+revisão humana e processamento assíncrono.
+
+47
+00:02:46.590 --> 00:02:50.130
+E depois, vamos falar também de gateways prontos de mercado.
+
+48
+00:02:50.590 --> 00:02:54.510
+Por exemplo, a gente tem a Verso AI Gateway, a gente tem a Cloudflare Gateway.
+
+49
+00:02:55.870 --> 00:03:00.330
+Existem diversas alternativas. A ideia aqui não é decorar ferramenta,
+
+50
+00:03:00.350 --> 00:03:03.310
+a ideia é entender a progressão arquitetural.
+
+51
+00:03:03.430 --> 00:03:06.670
+Porque a IA entra de verdade em uma aplicação,
+
+52
+00:03:06.750 --> 00:03:10.670
+Agora o grande ponto é, a pergunta no final das contas é,
+
+53
+00:03:10.730 --> 00:03:12.370
+A pergunta deixa de ser apenas,
+
+54
+00:03:12.570 --> 00:03:14.770
+Como que eu chamo o modelo? Na realidade,
+
+55
+00:03:14.770 --> 00:03:18.990
+A pergunta passa a ser, como a minha arquitetura controla, padroniza,
+
+56
+00:03:19.130 --> 00:03:23.110
+Protege e evolui o uso de IA dentro do sistema?
+
+57
+00:03:23.480 --> 00:03:26.120
+Então é isso que a gente vai trabalhar nesse módulo.
+

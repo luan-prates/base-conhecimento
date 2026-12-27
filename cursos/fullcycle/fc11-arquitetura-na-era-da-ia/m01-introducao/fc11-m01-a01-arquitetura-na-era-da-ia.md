@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Arquitetura na Era da IA"
+modulo: "Introdução"
+aula: 1
+titulo: "Arquitetura na Era da IA"
+duracao: "08:39"
+status: transcrita
+conteudo_id: 18106
+video_id: "89471cd8-9b31-44dd-af0f-802c9c021eb3"
+temas: []
+---
+
+# Arquitetura na Era da IA
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Arquitetura na Era da IA](../fc11-arquitetura-na-era-da-ia.md) › [Introdução](fc11-m01-introducao.md)
+
+[Arquitetura Corporativa e Tecnológica](../m01-introducao/fc11-m01-a02-arquitetura-corporativa-e-tecnologica.md) →
+
+## Transcrição
+
+**[00:03]** Bom, pessoal, e antes de a gente começar a falar especificamente de arquitetura de software, arquitetura de solução, agentes, RAG, MCP, modelos, frameworks e tudo mais que envolve inteligência artificial, eu queria começar com um ponto que parece simples, mas que muita gente acaba meio que errando. Quando a gente fala em arquitetura dentro de tecnologia... Muita gente já pensa diretamente em ferramentas. Pensa em microserviços, Kubernetes, cloud, mensageria, banco de dados, cache, filas, eventos, API Gateway, Service Mesh, etc. Mas o grande ponto é que tudo isso pode fazer parte, sim, de uma arquitetura. Não tem problema nenhum. A gente vai falar, inclusive, de várias dessas coisas ao longo do nosso módulo.
+
+**[00:49]** Mas a arquitetura não começa necessariamente pela ferramenta. A arquitetura não começa com a pergunta: qual tecnologia eu vou usar? A arquitetura começa com a pergunta: qual o problema que eu estou tentando resolver? E essa diferença parece pequena, mas muda completamente a forma de como a gente pensa. Porque quando você começa pela ferramenta, você começa tentando encaixar o problema dentro da tecnologia que você quer usar. E isso é muito comum. A pessoa vê uma tecnologia nova, vê um framework novo, vê uma abordagem nova, vê um vídeo no YouTube, em qualquer coisa, e já começa a pensar: preciso colocar isso no meu projeto. Só que arquitetura não é sobre o que está na moda. Arquitetura é sobre tomada de decisão. É sobre entender o problema, o contexto, as restrições, entender o objetivo do negócio e, a partir disso, conseguir desenhar uma solução ali que faça sentido.
+
+**[01:44]** E quando eu falo que faça sentido, não é só funcionar na máquina do desenvolvedor. Não é só subir em produção de uma vez. Não é só fazer, por exemplo, uma demonstração, uma demo, uma prova de conceito ali bonitinha. Basicamente, é fazer sentido para o negócio, para o time, para a operação, para custo, para a segurança, para a evolução e para a manutenção daquele software ao longo do tempo. E aqui já entra um ponto ali muito importante para a era da IA. Com inteligência artificial, principalmente agora, com os modelos generativos, agentes, ferramentas de coding e tudo isso aí que a gente está vivendo, ficou muito mais fácil começar pelo lugar errado. A pessoa quer criar uma aplicação com IA e a primeira pergunta dela é... Qual o modelo que eu uso? Eu vou usar, sei lá, algum modelo do GPT, eu vou usar o Cloud Code, vou usar o modelo, não, o Cloud, algum Opus ou qualquer tipo de modelo, algum modelo do Gemini, algum modelo que eu vou usar local, vou usar qual framework? O Langchain, o Langraph, o Crew AI, a Google SDK, usar algum banco de dados vetorial.
+
+**[02:49]** Então, novamente, essas perguntas, vamos dizer assim, elas não são, obviamente, inúteis. Em algum momento, elas vão aparecer, só que elas não deveriam ser as primeiras perguntas. Antes de perguntar qual modelo usar, A gente precisa perguntar qual o problema que a gente vai resolver. E esse problema realmente precisa de inteligência artificial? Precisa de IA? A IA vai trazer realmente valor? Ou ela só vai deixar a solução mais cara e mais complexa? O usuário precisa de uma resposta ali generativa ou uma regra básica tradicional, Usando o Rejects, por exemplo, resolveria melhor. Então a IA vai apenas surgir, tá? A IA vai apenas sugerir algo, né? Ou ela vai executar alguma ação. Quais dados ela vai poder acessar?
+
+**[03:38]** Quais dados ela não pode acessar de jeito nenhum? Que risco que a gente tem caso ela responda errado? Quem que valida essa resposta? Quanto que pode custar por usuário, por chamada, por tarefa ou por mês? Como que a gente sabe se a resposta está boa? Como que a gente vai fazer auditoria de tudo isso? Percebe que isso muda muito a conversa, porque no final das contas, a pergunta arquitetural não é qual é o LLM mais poderoso. A pergunta arquitetural é... Onde que a inteligência artificial entra nessa solução e quais as consequências que essa decisão vai trazer. E essa aí, no meio de tudo isso, é a grande diferença no meio de... Todo esse monte de informação que, ultimamente, a gente entra no meio da história, Tá? Então, a arquitetura, ela entra nesse aspecto.
+
+**[04:28]** A arquitetura é o que ajuda a gente a sair do modo Vou pedir pra IA fazer alguma coisa e entra no modo. Eu sei qual o problema que eu quero resolver, Sei quais são as restrições, preciso respeitar a... Tudo que o negócio traz em volta dele, E também vou entender melhor quais as decisões que precisam ser tomadas. Porque a IA pode ajudar a implementar, Ela pode sugerir caminhos, ela pode gerar código, ela pode revisar, pode documentar, Pode criar testes, mas ela não tem sozinha a responsabilidade pelo negócio. Ela não entende completamente o contexto da empresa, Ela não sabe todas as restrições políticas, Técnicas, a parte comercial, a parte regulatória. Entendeu? Então, Esse tipo de coisa que a gente tem que levar em consideração.
+
+**[05:13]** E quem precisa ter essa visão, no final das contas, é você. E é aqui que eu quero deixar uma coisa bem clara. Quando eu falo de arquitetura, eu não estou falando apenas no cargo do arquiteto. Eu não estou falando só para quem é arquiteto no LinkedIn. Um desenvolvedor sênior toma decisão arquitetural, Um tech lead toma decisão arquitetural, um CTO toma também esses tipos de decisão. Às vezes, até um desenvolvedor que está começando ali na carreira, De alguma forma, dentro de um determinado contexto, Ele toma decisões arquiteturais que vão impactar a Arquitetura do software sem ao menos perceber. Então, nessa área da IA, nesse momento de IA que a gente vive, Isso vai ficar mais forte, Porque cada vez mais o desenvolvedor deixa de ser apenas uma pessoa que vai Escrever código e ele passa a ser uma pessoa que direciona a construção do software.
+
+**[06:03]** Você vai dar contexto, Você vai dar especificação, você vai revisar e etc. Mas o grande ponto de tudo isso é a decisão em relação à arquitetura, deixa de ser uma coisa distante. Que só alguém muito sênior, na sala fechada, ali vai fazer e vai passar parte do dia a dia para falar quem vai desenvolver o quê. No final das contas, a gente tem uma armadilha muito grande agora. Como as ferramentas estão cada vez mais, vamos dizer assim, boas, a sensação inicial é que o software ficou fácil demais. Você escreve uma ideia e a ferramenta gera lá a tela, cria API, etc. Só que esse é o tipo de software... que é apenas uma pequena parte do problema. O mercado não vai pagar caro para alguém que apenas vai gerar o básico.
+
+**[06:49]** O diferencial vai estar em quem consegue construir o software que se sustenta em ambientes reais, que se integra com sistemas, que lida com dados sensíveis, que consegue escalar, que é seguro, que tem observabilidade, que tem um custo controlado, que consegue evoluir ao longo do tempo e que, obviamente, vai conseguir utilizar IA com critério. E esse é o ponto central do nosso módulo. Não está estudando arquitetura porque é bonito falar de arquitetura. A gente está estudando arquitetura porque daqui para frente cada vez mais pessoas vão conseguir criar software. Mas nem todo mundo vai conseguir criar software confiável, sustentável, seguro, bem integrado e preparado para crescer. E a diferença vai estar justamente na capacidade de pensar, vamos dizer assim, arquiteturalmente. Então, antes da gente falar dos tipos de arquitetura...
+
+**[07:38]** Guarda aí essa primeira ideia aí. A arquitetura não começa com a tecnologia, ela começa no problema, depois vem o contexto, depois vem as restrições, depois as decisões, e só então a gente começa a chegar nas ferramentas. Quando a gente investe nessa ordem, a chance de criar uma solução ruim aumenta muito. Então, com a IA, essa ordem fica ainda mais importante, porque agora... a gente está colocando dentro dos nossos sistemas uma capacidade nova de interpretação, geração e, em alguns casos, acionamento de ferramentas. Isso pode trazer também grandes riscos para a nossa aplicação. Beleza? Então, é exatamente isso que a gente vai alinhar a partir do nosso próximo vídeo. E antes de entrar nos detalhes de A, a gente vai separar rapidamente os principais tipos de arquitetura para você entender onde cada decisão se encaixa e por que isso é tão importante para a gente desenvolver software nessa era da inteligência artificial.
+
+---
+
+[Arquitetura Corporativa e Tecnológica](../m01-introducao/fc11-m01-a02-arquitetura-corporativa-e-tecnologica.md) →

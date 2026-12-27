@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:01.110 --> 00:00:27.960
+Bom, pessoal, a gente vai pra nossa última skill aqui, tá? E a nossa skill é baseada no setup de uma aplicação com o Next.js. E pra isso, eu tenho que te contextualizar, tá, galera? Seguinte, eu tenho criado um monte de programa usando o Next.js pra eu fazer um monte de teste com o IA e eu tô trabalhando muito com front-end pra tentar deixar as coisas extremamente consistentes com a parte de IA e com agentes de longa duração, pixel perfect, etc.
+
+2
+00:00:27.960 --> 00:00:55.300
+E o que começou a acontecer comigo é o seguinte... Lembra que eu falei para vocês uma das coisas mais importantes que você pode ter no seu sistema é o seu agent.md, o seu cloud.md, mas também formas fáceis de iniciar um ambiente, de baixar um ambiente, verificar se o seu ambiente está ok e uma pancada de coisas desse tipo. E o que acontece? Quando eu estava executando o meu projeto assim, estava tudo muito perfeito. Mas o que acontece?
+
+3
+00:00:55.300 --> 00:01:21.120
+Quando eu estou trabalhando aqui, estou dando um exemplo, tá, galera? Por favor, se você é o cara de Next.js, não me crucifique aqui, tá? Eu sou simplesmente um programador Go que estou tentando ganhar meu pão ao sol, tá bom? Mas, basicamente, o Next.js tem uma variável chamada .env.example, tá? E aqui dentro dessa variável, a gente tem qual é a porta que ele vai rolar, que é de, sei lá, tipo, porta 3000.
+
+4
+00:01:21.860 --> 00:01:49.580
+Ele tem diversos outros parâmetros, às vezes tem algumas API keys, ele tem uma pancada de outros parâmetros aqui que a gente vai utilizar. Inclusive portas e algumas outras portas que para mim são importantes. Portas do Wesley, que são importantes. Tem aqui também conexões com bancos de dados do Wesley, que também são importantes.
+
+5
+00:01:49.580 --> 00:02:19.470
+Mas, o que acontece? Enquanto estou desenvolvendo o meu projeto assim, eu não tenho nenhum problema com isso. Por quê? Porque quando eu subo o meu projeto, o que eu faço? Basicamente, eu duplico a minha .env... Oh, meu Deus! Está difícil! .env.example para a minha .env.local. Aí, o que eu faço? Eu rodo as migrações, faço as migrations,
+
+6
+00:02:21.460 --> 00:02:49.680
+Eu faço seed, eu faço uma pancada de coisa, para quê? Para a minha aplicação estar no ar, funcionando. Aí, eu tenho um check.sh, que ele faz o quê? Ele verifica se a minha migration passou, se o meu servidor está rodando, etc, etc, que é super útil ali para o servidor. Para olhar como é que está o estado do ambiente para ela trabalhar. Uma outra coisa importante é o down, onde ele desliga o servidor. Mas e se eu dou um down menos clean?
+
+7
+00:02:50.470 --> 00:03:10.580
+Ele não só dá um down, mas ele mata o banco de dados, mata o meu .env e .local, ele mata o meu NodeModules, ele zera a minha aplicação, entendeu? Se eu dar um down menos force, ele vai e mata todo o processo que tem em volta daquilo, inclusive o processo fantasma que o Playwright às vezes começa a gerar na nossa máquina.
+
+8
+00:03:10.580 --> 00:03:24.120
+e a nossa máquina começa a ficar lenta e você não sabe que tem fantasmas realmente na nossa máquina, que são os playwrights que ficaram abertos aí, que a IA acabou esquecendo de dar um close, tá? Mas, até então, tudo isso aqui estava lindo.
+
+9
+00:03:24.340 --> 00:03:41.040
+Mas o que aconteceu? Eu estou trabalhando de uma forma multi-agentes o tempo todo. Então, eu crio a fundação de um projeto e eu tenho diversas features que eu rodo simultaneamente. Então, eu tenho um monte de sessões abertas da IA programando para mim.
+
+10
+00:03:41.040 --> 00:04:02.310
+sem parar, basicamente. E, para que essas sessões acontecessem, eu uso o Git WorkTree. O WorkTree é, basicamente, como se você pudesse clonar vários repositórios, vários clones do seu próprio repositório, para você trabalhar dentro deles, para não gerar nenhum problema. Então, você consegue
+
+11
+00:04:02.440 --> 00:04:26.400
+trabalhar com o Git Worktree. Agora, olha só que problema bobo. Eu estou aqui nesse meu branch 1 e eu rodo o meu comando, olha, run. Vamos imaginar que chamar run o meu comando. Quando eu dou um run, o que ele vai fazer? Esse cara vai lá, vai chamar o init, o init tem o env.example, ele vai pegar a porta 3000, porta do Wesley, etc, e vai subir a aplicação.
+
+12
+00:04:27.350 --> 00:04:55.820
+Quando esse agente subir, o que ele vai fazer? Vai pegar o meu env.xml e vai subir na porta 3.000. Ele não vai achar a porta 3.000, ele vai subir na porta 3.001, que o Next faz isso. Mas o banco de dados está chamando o banco de dados do Wesley. Às vezes, o Playwright sobe rodando na instância 3.000 e esse aqui era 3.001. Aí, quando eu subir essa aplicação 3, ele está pegando o dado... Cara, esse negócio virou uma loucura, tá?
+
+13
+00:04:55.820 --> 00:05:17.840
+virou uma loucura, principalmente porque são agentes que não é que ele sobe uma vez só a aplicação, ele sobe a aplicação o tempo todo, entende? Então, uma hora que ele dá um down, esse processo caiu, mas no ponto env dele, está a porta 3000, por exemplo.
+
+14
+00:05:17.840 --> 00:05:26.550
+Mas na hora que esse cara caiu, esse agente aqui subiu o processo e a porta 3000 estava lisa, estava funcionando. Então ele subiu na porta 3000.
+
+15
+00:05:26.880 --> 00:05:54.050
+E aí, o que acontece? Ele vai começar a acessar o banco de dados do outro. Simplesmente começou a gerar conflito de portas, conflitos de processo de teste, conflitos de banco de dados e etc. E daí, eu queria dar um jeito de simplificar todo esse processo. Então, eu organizei aqui os meus scripts de uma forma que eu consiga trabalhar de uma forma paralela e tudo mais. Provavelmente, você que é especialista em Next.js, talvez você tenha uma opção muito melhor do que a minha.
+
+16
+00:05:54.050 --> 00:06:06.510
+Mas, basicamente, trabalhar com WorkTrees, compartilhando o mesmo ambiente ali e não usando o Docker, ela muda ainda mais, porque eu não estava usando o Docker ainda no meio da história, tá?
+
+17
+00:06:07.210 --> 00:06:34.110
+Então, o que acontece? A gente fica subindo e descendo e etc. Uma outra coisa é que eu tenho que documentar tudo isso aqui no meu cloud.md ou no meu agents.md. Se eu estiver usando o test, eu preciso documentar o test, eu preciso instalar o Jest, eu preciso fazer um pancado de coisa. Então, eu pensei, já que eu estou passando por esse problema, vamos dizer assim, e eu precisava dar um exemplo aqui para vocês, eu falei, cara, eu vou criar uma skill que me ajuda a começar um projeto Next.js,
+
+18
+00:06:34.110 --> 00:06:52.740
+do mínimo possível, ou até mesmo fazendo com que eu possa ir criando e configurando esse ambiente de uma forma mais simples ali pra mim, tá? Então, esse é o contexto da parada. No próximo vídeo eu vou mostrar pra você como é que ficou, somente pra você ter uma ideia.
+

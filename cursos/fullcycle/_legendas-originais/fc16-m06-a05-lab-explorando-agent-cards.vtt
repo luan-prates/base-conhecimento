@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:03.280
+Pessoal, agora nós vamos para o lab,
+
+2
+00:00:03.420 --> 00:00:08.480
+e nesta etapa nós vamos rodar o laboratório completo.
+
+3
+00:00:09.220 --> 00:00:13.460
+Então, notem que não estamos usando agentes genéricos de resumo,
+
+4
+00:00:13.580 --> 00:00:17.060
+estamos seguindo o nosso cenário de e-commerce dos demais labs.
+
+5
+00:00:17.460 --> 00:00:18.980
+O primeiro passo é o setup,
+
+6
+00:00:19.220 --> 00:00:22.000
+instalando o SDK, depois vamos subir os dois departamentos,
+
+7
+00:00:22.020 --> 00:00:25.140
+que é a logística na porta 9001 e o suporte na 9002.
+
+8
+00:00:25.500 --> 00:00:28.060
+E no passo 3, provamos que eles serão...
+
+9
+00:00:28.370 --> 00:00:31.330
+que eles estão vivos inspecionando os agent cards.
+
+10
+00:00:31.590 --> 00:00:34.770
+E no passo 4, sujamos as mãos, tá? No bom sentido, né?
+
+11
+00:00:35.110 --> 00:00:40.290
+Usamos o discovery.py para fazer requisições A2A puras usando o JSON-RPC,
+
+12
+00:00:40.510 --> 00:00:43.550
+que é o SendMessageGetTask. E no último passo,
+
+13
+00:00:43.850 --> 00:00:47.490
+elevamos o nível, conectamos um orquestrador construído em LingGraph,
+
+14
+00:00:47.670 --> 00:00:49.010
+rodando no Strelit,
+
+15
+00:00:49.070 --> 00:00:52.330
+que vai coordenar chamadas para esses dois agentes automaticamente.
+
+16
+00:00:53.290 --> 00:00:54.850
+Vamos lá? Bem,
+
+17
+00:00:56.070 --> 00:01:00.620
+então... Pessoal, qual é a grande sacada de hoje?
+
+18
+00:01:00.940 --> 00:01:06.120
+O protocolo Letway nada mais é do que a lógica de descoberta que vimos no MCP,
+
+19
+00:01:06.220 --> 00:01:09.880
+só que aplicada a interlocutores independentes e com memória,
+
+20
+00:01:09.900 --> 00:01:11.000
+que são os nossos agentes.
+
+21
+00:01:11.160 --> 00:01:17.280
+O agent card diz que ele é capaz e o JSON-RPC faz o handshake e gerencia a tarefa.
+
+22
+00:01:17.520 --> 00:01:22.300
+É uma dica de ouro para quem for tech lead. Quando construírem isso em produção,
+
+23
+00:01:22.500 --> 00:01:27.180
+não tentem modelar o envelope JSON-RPC ou o Zenon na mão.
+
+24
+00:01:28.170 --> 00:01:30.250
+Insisto no uso do SDK oficial do H2A,
+
+25
+00:01:30.370 --> 00:01:32.230
+que agora já está na versão 1.1,
+
+26
+00:01:32.270 --> 00:01:35.130
+inclusive, para brindar comunicação entre as equipes.
+
+27
+00:01:35.720 --> 00:01:38.520
+Então, os pré-requisitos para hoje incluem o nosso amado
+
+28
+00:01:38.520 --> 00:01:41.480
+H2A SDK atualizado para a versão 1.1,
+
+29
+00:01:41.600 --> 00:01:44.820
+mas além dele, precisamos instalar o Link Graphistry Elite,
+
+30
+00:01:45.020 --> 00:01:49.340
+que aqui nesse laboratório é usado para a gente poder ter...
+
+31
+00:01:49.680 --> 00:01:52.400
+uma melhor visibilidade do que está acontecendo.
+
+32
+00:01:52.640 --> 00:01:56.760
+Então, felizmente, já deixamos tudo pronto no requirements.txt para vocês.
+
+33
+00:01:56.900 --> 00:02:00.540
+Basta vocês também verem o readme lá. E além disso,
+
+34
+00:02:00.660 --> 00:02:04.000
+lembre-se, os laboratórios da setup não possuem mais versão mockable.
+
+35
+00:02:04.460 --> 00:02:08.900
+Na verdade, a gente precisa colocar a API real no .env.
+
+36
+00:02:09.200 --> 00:02:14.040
+Então, enfim, pessoal, a sugestão é pegar uma API da Antropico,
+
+37
+00:02:14.100 --> 00:02:18.120
+como eu fiz, uma API do modelo mais barato, funciona super bem.
+
+38
+00:02:18.890 --> 00:02:22.910
+E fico atento às mudanças na rota do agent card que ocorreu na versão 1.1,
+
+39
+00:02:22.930 --> 00:02:28.450
+né? Se vocês tentarem acessar /elnom/agent.json, né?
+
+40
+00:02:29.430 --> 00:02:36.190
+Vai dar 4004. O correto agora possui hífen, que é agent-card.json, tá?
+
+41
+00:02:36.570 --> 00:02:39.790
+Uma mudança simples, uma pequena mudança, tá?
+
+42
+00:02:39.870 --> 00:02:44.710
+Mas que no final impacta muito o resultado. Bem...
+
+43
+00:02:46.690 --> 00:02:51.230
+Aqui, pessoal, vamos nos familiarizar com o campo de batalha.
+
+44
+00:02:51.250 --> 00:02:53.970
+Note que para deixar o repositório dos padrões da indústria,
+
+45
+00:02:54.010 --> 00:02:56.990
+todos os códigos foram, fontes do laboratório,
+
+46
+00:02:57.050 --> 00:03:01.310
+foram encapsulados dentro dessa pasta source, como também nos demais labs.
+
+47
+00:03:01.870 --> 00:03:05.770
+Lá nós temos os nossos especialistas de e-commerce, que é a logística e estoque.
+
+48
+00:03:05.890 --> 00:03:08.110
+Na pasta cliente temos três arquivos.
+
+49
+00:03:08.110 --> 00:03:11.890
+Um script puro para rodar o JSON e o IPC no braço.
+
+50
+00:03:12.190 --> 00:03:15.950
+e dois scripts que rodam a extração multiagente de forma super robusta.
+
+51
+00:03:15.970 --> 00:03:19.870
+Usando o LangGraph e a interface visual do Streetlit.
+
+52
+00:03:20.390 --> 00:03:24.570
+Para fazer o setup, vamos usar a ferramenta UV, que é absurdamente rápida.
+
+53
+00:03:24.790 --> 00:03:28.150
+E como agora nossos testes validam com o sistema com LLMs de verdade,
+
+54
+00:03:28.450 --> 00:03:31.830
+não se esqueçam de configurar o .wav com a sua chave de API.
+
+55
+00:03:33.990 --> 00:03:38.490
+Aqui, pessoal, nós vamos dar vida aos nossos agentes de e-commerce.
+
+56
+00:03:38.690 --> 00:03:42.130
+Lembre-se que os arquivos agora ficam dentro da raiz só, como eu já falei.
+
+57
+00:03:42.940 --> 00:03:45.920
+Então, abram dois terminais separados. No primeiro,
+
+58
+00:03:46.100 --> 00:03:52.960
+subiremos a logística na porta 9001 e no segundo, o estoque 9002.
+
+59
+00:03:53.540 --> 00:03:57.820
+E uma dica clássica, tá? Se vocês tomarem o erro address already used,
+
+60
+00:03:57.880 --> 00:04:01.020
+significa que tem algum outro laboratório rodando nessas portas.
+
+61
+00:04:01.020 --> 00:04:07.060
+Talvez vocês esqueçam do módulo passado ligado. Então, use o comando...
+
+62
+00:04:09.340 --> 00:04:13.860
+LSOF -i :9001 para descobrir quem é e mate o processo, tá? Tipo assim.
+
+63
+00:04:14.320 --> 00:04:18.840
+O que estamos simulando aqui com os dois processos UV-Corn locais é
+
+64
+00:04:18.840 --> 00:04:23.820
+exatamente a mesma topologia que usaríamos em produção na AWS ou no GCP,
+
+65
+00:04:24.040 --> 00:04:27.620
+enfim, com dois containers independentes atrás de um load balancer.
+
+66
+00:04:27.880 --> 00:04:29.340
+A arquitetura é idêntica, tá?
+
+67
+00:04:30.460 --> 00:04:36.240
+Bem, e aqui está o documento de identidade do nosso agente logístico, o famoso Agente Card.
+
+68
+00:04:37.360 --> 00:04:41.500
+Se vocês derem um simple call na porta 9001,
+
+69
+00:04:41.540 --> 00:04:44.020
+no perfil padronizado, ele vai cuspir esse JSON para vocês.
+
+70
+00:04:44.640 --> 00:04:49.160
+Notem o campo name acusando que ele é o agente logístico.
+
+71
+00:04:49.180 --> 00:04:52.120
+Mas a verdadeira mágica acontece no array de skills.
+
+72
+00:04:52.460 --> 00:04:57.940
+O código inicial do laboratório de vocês está com o array vazio. Tem tudo lá, tá?
+
+73
+00:04:58.080 --> 00:05:02.240
+E a missão de vocês é justamente inserir o skill para o ID Rastrear.
+
+74
+00:05:02.650 --> 00:05:04.230
+Com ID Rastrear pedido.
+
+75
+00:05:04.410 --> 00:05:06.970
+Lembre-se da regra de ouro que vimos na teoria.
+
+76
+00:05:07.170 --> 00:05:10.110
+É este JSON que atua como contrato universal.
+
+77
+00:05:10.630 --> 00:05:12.930
+O orquestrador não faz a menor ideia de qual
+
+78
+00:05:12.930 --> 00:05:15.310
+linguagem vocês usaram para programar a logística.
+
+79
+00:05:15.450 --> 00:05:18.710
+Ele simplesmente lê o Agent Card e entende na hora que
+
+80
+00:05:18.710 --> 00:05:21.750
+o agente aceita JSON RPC e sabe fazer rastreio.
+
+81
+00:05:22.260 --> 00:05:26.020
+E aqui a gente chega no coração da aula, que vocês estão vendo na tela,
+
+82
+00:05:26.020 --> 00:05:30.040
+o gateway puro, sendo dissecado através de um simples comando curl.
+
+83
+00:05:31.100 --> 00:05:34.380
+É aqui que vocês entendem que não tem mágica.
+
+84
+00:05:34.500 --> 00:05:36.600
+É só JSON ou RPC trafegando sobre o HTTP.
+
+85
+00:05:37.080 --> 00:05:39.540
+A primeira etapa é invocar o método sendMessage.
+
+86
+00:05:39.860 --> 00:05:41.360
+Note a estrutura.
+
+87
+00:05:41.460 --> 00:05:44.680
+Envelopamos a mensagem do usuário perguntando sobre o pedido 123
+
+88
+00:05:44.680 --> 00:05:49.540
+dentro da propriedade params e batemos na porta da logística.
+
+89
+00:05:49.620 --> 00:05:51.800
+O servidor não nos dá a resposta final.
+
+90
+00:05:52.020 --> 00:05:57.100
+Ele nos devolve a task no estado task underscore state underscore submitted.
+
+91
+00:05:57.460 --> 00:05:58.760
+E a segunda etapa?
+
+92
+00:05:59.100 --> 00:06:02.220
+Nós entramos em um loop de pooling chamando o método getTask
+
+93
+00:06:02.220 --> 00:06:08.040
+até que o status .state mude para task .state underscore completed.
+
+94
+00:06:08.560 --> 00:06:11.240
+Quando isso acontecer, o resultado não virá solto,
+
+95
+00:06:11.260 --> 00:06:13.400
+ele virá fortemente tipado dentro de um artifact.
+
+96
+00:06:14.920 --> 00:06:18.740
+A missão de vocês no laboratório é abrir o discovery.py e
+
+97
+00:06:18.740 --> 00:06:22.120
+codificar exatamente essa estrutura de um NPC no Shudu 1 e 2.
+
+98
+00:06:23.820 --> 00:06:27.820
+E para fecharmos a etapa prática do nosso laboratório 2A puro,
+
+99
+00:06:27.820 --> 00:06:31.480
+com chave de ouro, temos o nosso script de verificação automatizado.
+
+100
+00:06:32.500 --> 00:06:36.860
+Enfim, que é o verify underscore lab ponto sh.
+
+101
+00:06:37.120 --> 00:06:39.880
+O que esse script faz? Ele sobe os dois agentes da background,
+
+102
+00:06:40.280 --> 00:06:44.000
+pinga a porta destes aguardando os JSONs dos agent cards e depois
+
+103
+00:06:44.000 --> 00:06:47.460
+roda todo o nosso ecossistema de testes end-to-end com o PyTest.
+
+104
+00:06:47.640 --> 00:06:50.000
+E o pipeline do discovery, obviamente.
+
+105
+00:06:50.810 --> 00:06:55.870
+Se o terminal de vocês baterem 4 de 4 verde, sintam-se abraçados, tá?
+
+106
+00:06:56.230 --> 00:06:59.770
+Vocês acabaram de provar que conseguem conectar múltiplos agentes
+
+107
+00:06:59.770 --> 00:07:02.050
+conversando via JSON RPC de forma padronizada.
+
+108
+00:07:02.330 --> 00:07:08.410
+Se não passar, dê uma olhada atenta e se não sobrou nenhum typo no nome das skills,
+
+109
+00:07:08.550 --> 00:07:10.730
+tá? E com isso a gente termina o módulo 5.
+
+110
+00:07:11.470 --> 00:07:14.930
+E para fecharmos nossa aula, antes de colocar a mão na massa,
+
+111
+00:07:14.950 --> 00:07:17.450
+eu trouxe um cheat sheet de debug,
+
+112
+00:07:17.670 --> 00:07:22.070
+tá? Esqueceu um agente rodando na outra aula, mata a porta 9001.
+
+113
+00:07:22.110 --> 00:07:25.830
+Não ativou o .env ou não rodou o uvicorn install,
+
+114
+00:07:26.190 --> 00:07:30.030
+o Python não vai gritar que não acha o SDK.
+
+115
+00:07:30.430 --> 00:07:35.270
+Está tomando 404 no edit card? Lembre-se do if agent-card.json.
+
+116
+00:07:35.430 --> 00:07:39.390
+O discover.py ficou no loop infinito?
+
+117
+00:07:40.370 --> 00:07:44.610
+Certeza que no código de seu agente você enfileirou o evento de working,
+
+118
+00:07:45.070 --> 00:07:49.090
+mas esqueceu de enviar o evento final completed no agent executor.
+
+119
+00:07:49.510 --> 00:07:53.070
+Tomou a temida invalid agent response error?
+
+120
+00:07:53.290 --> 00:07:58.550
+A especificação A2A V1.0 é linha dura. No padrão B,
+
+121
+00:07:58.750 --> 00:08:02.850
+o absolutamente primeiro evento que o seu agente deve
+
+122
+00:08:02.850 --> 00:08:04.410
+cuspir na fila é o objeto task.
+
+123
+00:08:04.690 --> 00:08:08.410
+Você não pode mandar um status update antes de declarar qual é a task.
+
+124
+00:08:08.630 --> 00:08:12.590
+Se fizer isso, o SDK quebra sua resposta para proteger o cliente.
+
+125
+00:08:15.090 --> 00:08:18.450
+Agora, pessoal, a gente vai dar uma olhada debaixo do capô.
+
+126
+00:08:18.650 --> 00:08:21.750
+A especificação 8-way evoluiu da versão 0.3,
+
+127
+00:08:21.790 --> 00:08:23.950
+que era o rascunho, para a versão 1.0,
+
+128
+00:08:24.050 --> 00:08:27.550
+que é production-ready. O que mudou na anatomia do identificar,
+
+129
+00:08:27.650 --> 00:08:33.930
+que afeta a forma como codificamos, primeiramente,
+
+130
+00:08:33.950 --> 00:08:37.670
+é o suporte de interface.
+
+131
+00:08:38.430 --> 00:08:40.670
+Antes, o agente só tinha uma URL global.
+
+132
+00:08:41.280 --> 00:08:46.000
+Agora ele pode falar de JSON RPC com RL e JRPC em outra.
+
+133
+00:08:46.260 --> 00:08:48.900
+O cliente que se vire para escolher.
+
+134
+00:08:49.620 --> 00:08:53.940
+Segundo, a flag extended agent card. Em cenários empresariais,
+
+135
+00:08:53.940 --> 00:08:55.920
+como faremos no módulo 6,
+
+136
+00:08:55.960 --> 00:08:59.440
+o agent card público esconde as skills secretas e o
+
+137
+00:08:59.440 --> 00:09:05.140
+cliente autenticado pode pedir o card estendido com o catálogo completo.
+
+138
+00:09:05.850 --> 00:09:10.410
+E terceiro, que é o default input modes e o default input modes.
+
+139
+00:09:10.570 --> 00:09:14.270
+Agora a gente deixa claro quais MIME types,
+
+140
+00:09:14.590 --> 00:09:18.210
+como text/plain ou application/json,
+
+141
+00:09:18.350 --> 00:09:20.890
+ele aceita mastigar e que ele vai cuspir de volta.
+
+142
+00:09:21.710 --> 00:09:23.630
+E para fecharmos a teoria do lab,
+
+143
+00:09:23.670 --> 00:09:27.670
+se vocês estiverem fazendo code review de agent A2A nas empresas de vocês,
+
+144
+00:09:28.230 --> 00:09:30.570
+esse é o checklist de ouro. Número 1,
+
+145
+00:09:30.650 --> 00:09:33.990
+se o desenvolvedor enfileirar qualquer coisa antes de enfileirar o event task,
+
+146
+00:09:34.670 --> 00:09:39.890
+reprove a PR. Número 2. Nada de inventar estado como processando o passo 2.
+
+147
+00:09:40.330 --> 00:09:45.250
+A especificação exige os 8 estados fixos. Se quiser detalhar o que está rolando,
+
+148
+00:09:45.790 --> 00:09:47.770
+use o campo de texto do status update.
+
+149
+00:09:48.590 --> 00:09:54.130
+Número 3. Sempre blindem o execute, tá gente? Como com o bloco de try-except.
+
+150
+00:09:54.410 --> 00:09:56.290
+Garantindo que se tudo explodir,
+
+151
+00:09:56.350 --> 00:10:01.510
+A gente avisa o cliente com o task state failed. E número 4,
+
+152
+00:10:01.750 --> 00:10:03.250
+O método cancel é obrigatório,
+
+153
+00:10:03.270 --> 00:10:05.630
+Mesmo que seu agente não saiba como abortar a
+
+154
+00:10:05.630 --> 00:10:12.410
+operação e a função fique só com o pass.
+
+155
+00:10:12.510 --> 00:10:15.370
+Se você declarar o método, o servidor nem compila.
+
+156
+00:10:16.600 --> 00:10:19.180
+Pessoal, então chegamos ao final do nosso laboratório, tá?
+
+157
+00:10:19.560 --> 00:10:21.200
+E eu vou repassar agora com vocês.
+
+158
+00:10:21.500 --> 00:10:23.800
+Obviamente, vocês vão dar uma pausa no vídeo.
+
+159
+00:10:24.020 --> 00:10:27.680
+Eu vou voltar lá para o código, tá? Mas antes de eu ir para o código, pessoal,
+
+160
+00:10:27.760 --> 00:10:31.780
+Eu quero que vocês levem para casa e apliquem nas empresas de vocês amanhã de manhã, tá?
+
+161
+00:10:32.180 --> 00:10:36.780
+Nós subimos dois especialistas de e-commerce usando o 8-way SDK atualizado.
+
+162
+00:10:36.960 --> 00:10:40.880
+Nós vimos como a especificação força é descoberta através de agent card,
+
+163
+00:10:41.020 --> 00:10:44.180
+agent-card.json.
+
+164
+00:10:44.510 --> 00:10:49.150
+Que obrigou a gente a usar o ré dentro em baixo e como diz o RPC e
+
+165
+00:10:49.150 --> 00:10:54.330
+fui, é fui no sem mestre de para o get task e mais do que isso nós, nós
+
+166
+00:10:54.330 --> 00:10:57.950
+pegamos essa complexidade inteira usando o orquestrador do link greve.
+
+167
+00:10:57.950 --> 00:11:00.650
+Lembre-se na nossa frase âncora para o
+
+168
+00:11:00.650 --> 00:11:03.590
+mundo, muita gente antes de você se preocupar qual usar,
+
+169
+00:11:03.590 --> 00:11:07.050
+preocupa-se com o protocolo, tá bom? É
+
+170
+00:11:08.300 --> 00:11:11.140
+isso aí pessoal, agora, né? É
+
+171
+00:11:11.930 --> 00:11:16.010
+É o momento em que eu vou migrar para o IDR e nós vamos continuar de lá, tá bom?
+

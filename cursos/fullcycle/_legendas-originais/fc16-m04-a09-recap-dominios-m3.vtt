@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:01.740 --> 00:00:05.880
+Oi pessoal, tudo bem? Vamos para a última aula desse modo, que é o recap.
+
+2
+00:00:07.080 --> 00:00:10.740
+Então, de fato,
+
+3
+00:00:10.780 --> 00:00:13.300
+o que a gente quer aqui é conseguir olhar para um problema
+
+4
+00:00:13.300 --> 00:00:17.080
+técnico e tomar uma decisão razoável dentro de um contexto.
+
+5
+00:00:17.820 --> 00:00:20.920
+Porque quando a gente fala de desenvolvimento de servidores de ar,
+
+6
+00:00:21.060 --> 00:00:23.640
+no caso usando o protocolo MCP,
+
+7
+00:00:24.370 --> 00:00:26.430
+Não é só integração com o LLE.
+
+8
+00:00:26.690 --> 00:00:32.090
+A gente está falando de servidor como peça de arquitetura,
+
+9
+00:00:32.090 --> 00:00:35.350
+ou seja, um componente que expõe capacidades, valida entrada,
+
+10
+00:00:35.810 --> 00:00:41.190
+reporta falha e conversa corretamente com hosts e ferramentas do ecossistema.
+
+11
+00:00:41.690 --> 00:00:43.050
+Então, por isso, aqui,
+
+12
+00:00:43.250 --> 00:00:47.390
+eu vou fazer algumas perguntas ao longo do caminho, aquele esquema muito simples.
+
+13
+00:00:48.030 --> 00:00:52.050
+Esquema simples, tá? E vocês vão tentando responder de cabeça. Então, de novo,
+
+14
+00:00:52.050 --> 00:00:55.750
+que não é prova, tá? Óbvio, né, pessoal? É mais diagnóstico técnico mesmo,
+
+15
+00:00:55.870 --> 00:00:58.930
+até para você entender. Caramba, o que eu tenho que fazer? Eu tenho que voltar,
+
+16
+00:00:59.230 --> 00:01:03.030
+eu tenho que relembrar, eu tenho que reforçar algum conceito, enfim.
+
+17
+00:01:05.170 --> 00:01:09.710
+Então, de novo, tá? Aqui, então, só para relembrar como é que a nossa aula funciona,
+
+18
+00:01:09.790 --> 00:01:12.230
+como é que essa dinâmica funciona, né?
+
+19
+00:01:12.770 --> 00:01:16.690
+São quatro perguntas, então a revisão não vai ser enciclopédica.
+
+20
+00:01:16.810 --> 00:01:19.550
+A gente não vai voltar em cada detalhe do módulo,
+
+21
+00:01:19.590 --> 00:01:22.990
+a gente vai usar quatro perguntas para tocar nos pontos que realmente
+
+22
+00:01:22.990 --> 00:01:28.010
+sustentam o domínio de tudo que a gente discutiu até agora. Vamos lá?
+
+23
+00:01:29.200 --> 00:01:30.700
+Bem, agora
+
+24
+00:01:31.890 --> 00:01:35.530
+começa a primeira checagem real do módulo. E repara em uma coisa importante,
+
+25
+00:01:35.650 --> 00:01:40.740
+essa pergunta parece sobre ferramenta, mas na prática não é. Na prática,
+
+26
+00:01:40.820 --> 00:01:43.960
+ela é sobre arquitetura de time. Então, a pergunta é,
+
+27
+00:01:44.060 --> 00:01:47.840
+como você escolhe entre TypeScript SDK e Python SDK
+
+28
+00:01:47.840 --> 00:01:50.700
+para o próximo MCP server do seu time?
+
+29
+00:01:51.500 --> 00:01:59.440
+Para o segundo aí, tente responder mentalmente. Bem,
+
+30
+00:02:06.030 --> 00:02:07.170
+então,
+
+31
+00:02:09.640 --> 00:02:15.180
+a frase principal aqui é o critério,
+
+32
+00:02:15.180 --> 00:02:17.800
+o time, não especificação,
+
+33
+00:02:17.820 --> 00:02:23.430
+repararam? E essa mudança de mentalidade evita muitos problemas depois.
+
+34
+00:02:23.950 --> 00:02:28.390
+Muita gente tenta escolher o SDK como se existisse uma resposta universal. Tipo,
+
+35
+00:02:28.390 --> 00:02:31.610
+qual que é o melhor? Só que essa pergunta sozinha normalmente é ruim.
+
+36
+00:02:32.670 --> 00:02:35.030
+Melhor para qual stack? Para qual operação?
+
+37
+00:02:35.190 --> 00:02:40.990
+Para quem vai manter isso daqui seis meses? Então, olha o bloco da esquerda,
+
+38
+00:02:40.990 --> 00:02:44.890
+pessoal. É o destaque do Node, Zod, APIs,
+
+39
+00:02:45.370 --> 00:02:50.880
+JS First, e o MCP serve como padrão.
+
+40
+00:02:51.180 --> 00:02:54.840
+Então, se o seu time já trabalha inteiro em back-end Node,
+
+41
+00:02:55.120 --> 00:02:57.860
+já tem pipeline, testes, observabilidade,
+
+42
+00:02:57.900 --> 00:02:59.160
+e depois com TypeScript,
+
+43
+00:02:59.400 --> 00:03:03.560
+criar um mailing em Python pode aumentar o atrito operacional sem necessidade.
+
+44
+00:03:04.220 --> 00:03:08.940
+E isso aparece rápido em produção. Códigos de integração quebrando diferente,
+
+45
+00:03:09.520 --> 00:03:13.540
+debugging dividido, ownership confuso, handoff ruim entre times,
+
+46
+00:03:13.740 --> 00:03:16.120
+enfim, pequenas fricções começam a se acumular.
+
+47
+00:03:17.500 --> 00:03:20.260
+Agora, olha o lado do FastMCP em Python.
+
+48
+00:03:20.420 --> 00:03:24.420
+O encaixe costuma ser muito forte quando o server nasce perto de dados,
+
+49
+00:03:24.660 --> 00:03:26.340
+quando tem que usar pandas,
+
+50
+00:03:26.420 --> 00:03:31.600
+experimentações para pilares científicos, por exemplo. Então,
+
+51
+00:03:31.660 --> 00:03:35.460
+Nesse cenário, forçar o TypeScript pode gerar mais custo do que benefício.
+
+52
+00:03:36.100 --> 00:03:39.940
+Então, a diferença é a seguinte, pessoal. Não é qual linguagem vence,
+
+53
+00:03:40.060 --> 00:03:45.020
+é qual stack reduz a fricção para o time que vai operar esses dois servers depois.
+
+54
+00:03:45.920 --> 00:03:51.420
+E tem um padrão clássico aqui, escolher por moda. Python porque IA usa Python,
+
+55
+00:03:51.520 --> 00:03:54.160
+ou TypeScript porque a empresa quer padronizar tudo
+
+56
+00:03:54.160 --> 00:03:55.620
+sem olhar o contexto real do problema.
+
+57
+00:03:56.080 --> 00:04:00.240
+Aí a demo funciona, mas a manutenção vira dívida operacional,
+
+58
+00:04:00.400 --> 00:04:02.340
+tá? Então guarda essa frase,
+
+59
+00:04:02.540 --> 00:04:06.540
+SDK bom, SDK que o time consegue operar com confiança, tá bom?
+
+60
+00:04:08.110 --> 00:04:11.890
+Bem, a segunda pergunta é, como reportar erro no MCP server?
+
+61
+00:04:12.730 --> 00:04:17.170
+E ela vem afiada. Porque não basta um raise exception.
+
+62
+00:04:17.450 --> 00:04:21.190
+É dentro de uma try. Ou seja, não vale isso.
+
+63
+00:04:23.260 --> 00:04:24.820
+Bem, pense aí um pouquinho.
+
+64
+00:04:26.400 --> 00:04:30.760
+Então... Mas só um ponto. Essa pergunta até parece boba,
+
+65
+00:04:30.760 --> 00:04:37.150
+mas ela separa muito claramente código de demo e código de servidor. Vamos lá?
+
+66
+00:04:39.430 --> 00:04:44.150
+A resposta é esta. Porque o host precisa entender, não só receber.
+
+67
+00:04:44.690 --> 00:04:49.310
+Esse é o X da questão. Um erro genérico até chega em algum lugar.
+
+68
+00:04:49.490 --> 00:04:55.890
+Mas chegar não é a mesma coisa que ser interpretado. O host precisa distinguir isso.
+
+69
+00:04:56.070 --> 00:04:59.210
+O host precisa distinguir. Isso foi parâmetro inválido?
+
+70
+00:04:59.290 --> 00:05:02.250
+Foi erro interno? Foi disponibilidade temporária?
+
+71
+00:05:02.390 --> 00:05:05.110
+Dá para corrigir a chamada? Dá para tentar de novo?
+
+72
+00:05:05.450 --> 00:05:07.310
+O retry só vai piorar o problema.
+
+73
+00:05:07.980 --> 00:05:11.940
+E é aqui que entram os códigos padrão. Olha esse bloco aqui,
+
+74
+00:05:11.980 --> 00:05:15.580
+pessoal, da esquerda. O server profissional usa JSON-RPC.
+
+75
+00:05:16.090 --> 00:05:17.990
+E dois códigos aparecem o tempo todo.
+
+76
+00:05:18.230 --> 00:05:21.310
+O menos 32.602, que é o inválido de parâmetros,
+
+77
+00:05:21.350 --> 00:05:26.930
+como caso comum. E o menos 32.603, interno ou erro, só como justificativa.
+
+78
+00:05:27.440 --> 00:05:31.020
+E o menos 32.603 é perigoso,
+
+79
+00:05:31.040 --> 00:05:34.820
+porque ele é confortável. É o erro ruim universal.
+
+80
+00:05:35.260 --> 00:05:39.600
+Só que se tudo vira erro interno, nada mais é diagnosticável.
+
+81
+00:05:40.340 --> 00:05:45.940
+Então, é como logar tudo como erro inesperado. Você até registrou alguma coisa,
+
+82
+00:05:46.040 --> 00:05:48.780
+mas não ajudou ninguém a resolver. Agora,
+
+83
+00:05:48.840 --> 00:05:50.420
+olha o padrão correto do lado direito.
+
+84
+00:05:50.860 --> 00:05:55.940
+A gente vê aqui um raise MCPError com error data carregando code,
+
+85
+00:05:56.140 --> 00:05:59.360
+message e data de contexto.
+
+86
+00:05:59.900 --> 00:06:02.940
+Então, isso não está aí para decorar sintaxe, pessoal.
+
+87
+00:06:03.400 --> 00:06:08.460
+A ideia não é essa aqui, não. Isso mostra postura arquitetural, erro como contrato.
+
+88
+00:06:09.010 --> 00:06:11.870
+O código classifica, a mensagem explica,
+
+89
+00:06:11.950 --> 00:06:16.070
+o contexto ajuda o host, o operador, às vezes,
+
+90
+00:06:16.070 --> 00:06:20.190
+o próprio modelo, ajuda o host, no caso,
+
+91
+00:06:20.210 --> 00:06:23.150
+o operador, que, às vezes, não, nesse caso,
+
+92
+00:06:23.310 --> 00:06:27.610
+muitas vezes, que a gente está falando de MCP7, vai ser um outro, vai ser um modelo,
+
+93
+00:06:27.770 --> 00:06:31.690
+vai ser um LLN, e, com isso, vai ajudar a entender a aproximação correta.
+
+94
+00:06:32.660 --> 00:06:37.520
+Então, pensa no caso simples de produção. Uma ferramenta recebe o custom ID vazio.
+
+95
+00:06:38.370 --> 00:06:40.710
+Se você devolve só uma exception genérica,
+
+96
+00:06:40.850 --> 00:06:43.050
+o Roche pode interpretar aquilo como falha transitória.
+
+97
+00:06:43.290 --> 00:06:46.590
+Então o modelo pode repetir exatamente a mesma chamada.
+
+98
+00:06:46.690 --> 00:06:49.330
+O usuário vê uma falha vaga,
+
+99
+00:06:49.350 --> 00:06:54.030
+totalmente genérica.
+
+100
+00:06:54.390 --> 00:06:58.530
+E ninguém entende se era parâmetro, permissão, rede ou bug.
+
+101
+00:06:59.150 --> 00:07:02.230
+Agora, quando você retorna em base de parâmetros com contexto,
+
+102
+00:07:02.330 --> 00:07:06.030
+o sistema ganha chance de autocorrigir. O Rasa consegue orientar melhor.
+
+103
+00:07:06.230 --> 00:07:09.510
+O LLM consegue ajustar a chamada. O log fica pesquisável,
+
+104
+00:07:09.650 --> 00:07:16.440
+a operação deixa de depender de adivinhação. Gente, isso aqui é a chave da questão. Então, vamos lá.
+
+105
+00:07:18.260 --> 00:07:22.080
+Por isso, erro tipado não é detalhe de implementação,
+
+106
+00:07:22.080 --> 00:07:24.500
+é disciplina de produção. Então, guarda isso aí, pessoal.
+
+107
+00:07:24.760 --> 00:07:26.960
+Erro bom não é o que grita mais alto,
+
+108
+00:07:27.080 --> 00:07:30.420
+é o que permite a aproximação correta. Eu adoro essa frase.
+
+109
+00:07:31.680 --> 00:07:33.080
+Bem, terceira pergunta.
+
+110
+00:07:34.610 --> 00:07:41.210
+O que separa um servidor de POC, de Proof of Concept, de um servidor de produção?
+
+111
+00:07:42.610 --> 00:07:45.450
+Agora, repara no detalhe. A pergunta pede uma frase.
+
+112
+00:07:45.630 --> 00:07:47.970
+Três contratos que distinguem demo de produção.
+
+113
+00:07:48.910 --> 00:07:51.750
+Então, antes de responder, antes da resposta aparecer,
+
+114
+00:07:51.970 --> 00:07:56.470
+tente formular os três mentalmente. A
+
+115
+00:07:59.510 --> 00:08:04.880
+resposta é erros chipados, logs estruturados e progress notifications.
+
+116
+00:08:05.380 --> 00:08:06.680
+E olha como isso é importante.
+
+117
+00:08:07.310 --> 00:08:11.510
+A resposta não é mais arquitetura, mais abstração ou código mais elegante.
+
+118
+00:08:11.610 --> 00:08:14.310
+São contratos observáveis no final que a gente precisa.
+
+119
+00:08:14.750 --> 00:08:18.530
+Porque em produção, o problema raramente é só fazer funcionar uma vez.
+
+120
+00:08:18.710 --> 00:08:21.650
+O problema é entender o que aconteceu quando não funciona.
+
+121
+00:08:22.390 --> 00:08:23.670
+Acompanhar a execução long,
+
+122
+00:08:23.890 --> 00:08:26.570
+manter comportamento previsível para o host e para o usuário.
+
+123
+00:08:27.640 --> 00:08:33.820
+O primeiro contrato são os erros tipados. Repara no bloco da esquerda, pessoal.
+
+124
+00:08:34.400 --> 00:08:40.300
+MCP, erro com código JSON RPC específico. A palavra importante aqui é diagnóstico.
+
+125
+00:08:42.100 --> 00:08:44.800
+Diagnóstico em vez de adivinhação. Lembrem disso, do slide anterior.
+
+126
+00:08:45.140 --> 00:08:50.100
+Se eu estivesse debugando uma integração MCP e encontrasse só exceção genérica,
+
+127
+00:08:50.300 --> 00:08:51.620
+minha primeira pergunta seria,
+
+128
+00:08:51.800 --> 00:08:55.040
+o Rasa consegue diferenciar erro de input de erro interno?
+
+129
+00:08:55.710 --> 00:08:58.990
+Se não consegue, o sistema começa a operar no escuro.
+
+130
+00:08:59.070 --> 00:09:00.950
+E aí o LLM tenta caminhos errados,
+
+131
+00:09:01.030 --> 00:09:03.310
+o usuário perde confiança e o time passa
+
+132
+00:09:03.310 --> 00:09:05.330
+a investigar incidentes por tentativa e erro.
+
+133
+00:09:06.220 --> 00:09:09.920
+O segundo contrato são os logs estruturados. Aqui entra,
+
+134
+00:09:10.020 --> 00:09:12.900
+lembra, o context.info, o ctx.info,
+
+135
+00:09:12.960 --> 00:09:16.040
+o warning, erro com contexto passível.
+
+136
+00:09:16.300 --> 00:09:21.740
+Ou seja, você consegue fazer o parser.
+
+137
+00:09:21.840 --> 00:09:26.340
+E isso muda bastante a operação. O ponto não é imprimir texto no console, pessoal.
+
+138
+00:09:26.520 --> 00:09:29.620
+O ponto é produzir informação que consiga ser filtrada,
+
+139
+00:09:29.680 --> 00:09:31.480
+correlacionada e analisada depois.
+
+140
+00:09:32.190 --> 00:09:36.310
+Porque log textual solto até ajuda localmente, mas em produção,
+
+141
+00:09:36.550 --> 00:09:38.850
+com múltiplas execuções e múltiplos usuários,
+
+142
+00:09:38.990 --> 00:09:41.410
+log sem estrutura vira ruído muito rápido.
+
+143
+00:09:41.910 --> 00:09:45.330
+E o terceiro contrato são as progress notifications.
+
+144
+00:09:45.870 --> 00:09:51.090
+Isso parece detalhe de UX, mas não é só UX, é contrato de execução.
+
+145
+00:09:51.230 --> 00:09:53.770
+Quando uma ferramenta demora e não comunica progresso,
+
+146
+00:09:53.770 --> 00:09:56.440
+o host fica cego. O usuário pode cancelar,
+
+147
+00:09:56.460 --> 00:09:59.580
+o operador acha que travou e às vezes o backend continua
+
+148
+00:09:59.580 --> 00:10:02.860
+consumindo recursos enquanto a interface já perdeu o contexto de operação.
+
+149
+00:10:03.340 --> 00:10:07.220
+Então, progress notification é o sistema dizendo: eu ainda estou vivo,
+
+150
+00:10:07.420 --> 00:10:11.060
+ainda estou avançando. E tem uma frase importante no final do slide.
+
+151
+00:10:11.320 --> 00:10:15.780
+Os três são specs MCP. Você não inventa nada aqui,
+
+152
+00:10:15.860 --> 00:10:18.920
+tá? A disciplina de produção não depende de cada
+
+153
+00:10:18.920 --> 00:10:22.360
+time criar o próprio protocolo ou protocolo improvisado.
+
+154
+00:10:22.670 --> 00:10:24.750
+O MCP já oferece os mecanismos.
+
+155
+00:10:24.750 --> 00:10:29.510
+O trabalho do servidor profissional é usar esses mecanismos de forma consistente.
+
+156
+00:10:29.710 --> 00:10:31.470
+Então, para a gente guardar aqui no final,
+
+157
+00:10:32.010 --> 00:10:35.710
+Produção começa quando o sistema consegue explicar o próprio comportamento.
+
+158
+00:10:37.270 --> 00:10:38.930
+Vamos para a última pergunta, pessoal.
+
+159
+00:10:42.680 --> 00:10:46.260
+Agora a gente sobe um nível. Não é mais como implementa o MATU,
+
+160
+00:10:46.360 --> 00:10:47.480
+nem como escolhe o SDK.
+
+161
+00:10:47.860 --> 00:10:53.470
+A pergunta agora é, por que MCP em vez de protocolo interno? Ou dito de outro jeito?
+
+162
+00:10:54.630 --> 00:10:57.570
+O que o seu servidor ganha por seguir a especificação
+
+163
+00:10:57.570 --> 00:11:00.950
+MCP em vez do que o time inventaria sozinho?
+
+164
+00:11:07.120 --> 00:11:11.790
+Então a resposta é, você ganha o ecossistema inteiro de graça.
+
+165
+00:11:11.830 --> 00:11:14.590
+E de graça que precisa ser entendido direito.
+
+166
+00:11:14.970 --> 00:11:17.470
+Não quer dizer sem esforço de implementação,
+
+167
+00:11:17.490 --> 00:11:19.250
+você ainda precisa implementar corretamente.
+
+168
+00:11:19.490 --> 00:11:21.630
+Quer dizer que você deixa de carregar sozinho
+
+169
+00:11:21.630 --> 00:11:24.130
+uma parte enorme do custo de integração.
+
+170
+00:11:24.450 --> 00:11:28.030
+Olha o primeiro bloco do slide, ecossistema. Inspector.
+
+171
+00:11:28.680 --> 00:11:32.140
+Cloud, Cursor, ChatGPT, Clean,
+
+172
+00:11:32.960 --> 00:11:38.600
+ou até mesmo o que eu estou usando aqui, que é o Antigravity,
+
+173
+00:11:38.660 --> 00:11:41.160
+plugam no seu servidor sem código extra.
+
+174
+00:11:41.320 --> 00:11:47.220
+O ponto aqui é interoperabilidade, pessoal. Guarda essa palavra, interoperabilidade.
+
+175
+00:11:47.600 --> 00:11:51.480
+Isso também vai ajudar a gente quando a gente falar dos próximos capítulos, mais para frente,
+
+176
+00:11:51.620 --> 00:11:55.260
+quando a gente estiver falando de A2A e A2A, que é o protocolo.
+
+177
+00:11:55.560 --> 00:11:58.320
+da Google para conversas entre dois agentes. Então,
+
+178
+00:11:58.440 --> 00:12:00.740
+se seu servidor fala MCP corretamente,
+
+179
+00:12:00.780 --> 00:12:02.880
+vários hosts conseguem conversar com ele sem você
+
+180
+00:12:02.880 --> 00:12:05.700
+criar adaptador específico para cada ferramenta.
+
+181
+00:12:05.920 --> 00:12:08.200
+Isso muda bastante a economia da integração.
+
+182
+00:12:08.340 --> 00:12:12.880
+Você deixa de construir conector por conector e passa a
+
+183
+00:12:12.880 --> 00:12:17.700
+publicar capacidades em um contrato que o ecossistema inteiro entende.
+
+184
+00:12:18.320 --> 00:12:21.480
+Segundo plano, o segundo ganho é a evolução.
+
+185
+00:12:22.230 --> 00:12:25.730
+Repara nesse bloco do meio, pessoal. Os SDKs evoluem junto com a explicação.
+
+186
+00:12:26.130 --> 00:12:32.390
+No protocolo interno, você mantém tudo sozinho. E muita equipe subestima esse custo.
+
+187
+00:12:32.470 --> 00:12:35.670
+No começo parece simples, um JSON ou dois endpoints e pronto.
+
+188
+00:12:35.910 --> 00:12:40.030
+Mas depois começam as perguntas reais. Como versiona?
+
+189
+00:12:40.090 --> 00:12:42.010
+Como trata erro? Como faz streaming?
+
+190
+00:12:42.530 --> 00:12:46.830
+Como reportar progresso? Como autentica? Como outra ferramenta integra?
+
+191
+00:12:46.910 --> 00:12:51.410
+O custo que parecia pequeno começa a crescer. E o terceiro ganho é onboarding.
+
+192
+00:12:51.990 --> 00:12:53.290
+Novo dev entra no time,
+
+193
+00:12:53.510 --> 00:12:56.130
+lê a especificação MCP oficial em vez de depender
+
+194
+00:12:56.130 --> 00:12:57.850
+de centenas de páginas de wiki interno.
+
+195
+00:12:57.870 --> 00:13:01.510
+Ou pior, de memória tribal. Memória tribal é muito boa, pessoal.
+
+196
+00:13:02.760 --> 00:13:05.920
+Porque protocolo interno costuma virar um dialeto.
+
+197
+00:13:06.480 --> 00:13:09.660
+Funciona enquanto poucas pessoas conhecem as regras.
+
+198
+00:13:09.740 --> 00:13:11.460
+Quando essas pessoas saem do projeto,
+
+199
+00:13:11.560 --> 00:13:15.820
+o sistema continua rodando. Mas ninguém mais entende exatamente o contrato.
+
+200
+00:13:16.140 --> 00:13:20.100
+Então o argumento não é MCP moderno.
+
+201
+00:13:20.340 --> 00:13:23.640
+O argumento operacional é MCP, reduz custos de integração,
+
+202
+00:13:23.720 --> 00:13:28.560
+manutenção e onboarding. E vale lembrar uma pontinha da aula 15.
+
+203
+00:13:28.900 --> 00:13:31.260
+O TypeScript SDK com o MCP Server existe
+
+204
+00:13:31.260 --> 00:13:34.820
+justamente para estabilizar essa camada de protocolo. Então, aqui,
+
+205
+00:13:34.860 --> 00:13:38.740
+para a gente guardar o protocolo interno, é barato e até virar plataforma.
+
+206
+00:13:40.730 --> 00:13:46.130
+Bem, as quatro perguntas terminaram. Agora, vamos seguir.
+
+207
+00:13:46.930 --> 00:13:50.330
+As nossas aulas vão mudar para outra direção. Então, aqui.
+
+208
+00:13:50.930 --> 00:13:54.330
+Até aqui, a gente estava validando decisões específicas. SDK,
+
+209
+00:13:54.710 --> 00:13:58.950
+erro, contrato, protocolo. Agora, o foco vira síntese,
+
+210
+00:13:58.950 --> 00:14:03.250
+é síntese de competência, domínio adquirido. E repara uma diferença importante.
+
+211
+00:14:03.370 --> 00:14:10.520
+Não é conteúdo assistido, é competência consolidada. Olha só. Vamos lá.
+
+212
+00:14:11.280 --> 00:14:13.540
+Sobre escrever servidores do zero.
+
+213
+00:14:17.840 --> 00:14:18.840
+Repara no verbo.
+
+214
+00:14:20.100 --> 00:14:25.520
+Beleza? Não é só reconhecer conceito, não é só entender a teoria da especificação.
+
+215
+00:14:25.800 --> 00:14:30.020
+A competência esperada aqui é conseguir sair de uma necessidade real de
+
+216
+00:14:30.020 --> 00:14:33.340
+integração e transformar isso em uma ferramenta exposta por um server MCP.
+
+217
+00:14:33.800 --> 00:14:38.320
+Isso inclui estruturar o server, declarar esquema, registrar a ferramenta, receber input,
+
+218
+00:14:38.700 --> 00:14:42.660
+executar a lógica e devolver resposta compatível com o Rojo.
+
+219
+00:14:42.800 --> 00:14:44.480
+Ou seja, construir o fluxo completo.
+
+220
+00:14:46.020 --> 00:14:50.740
+A segunda face aqui é disciplina de produção.
+
+221
+00:14:51.420 --> 00:14:57.920
+MCP é errotipado, CTX é o contexto estruturado e report progress em tarefas longas.
+
+222
+00:14:58.020 --> 00:15:04.520
+Essa parte impede a primeira de virar só um laboratório,
+
+223
+00:15:04.520 --> 00:15:06.640
+tá? Porque escrever um server que roda é uma coisa,
+
+224
+00:15:06.740 --> 00:15:09.420
+escrever um server operacional é outra, tá?
+
+225
+00:15:10.160 --> 00:15:15.020
+Então, ou seja, quando falhar, alguém entende o motivo? Quando demorar,
+
+226
+00:15:15.120 --> 00:15:18.100
+alguém acompanha a execução? Quando o input vier inválido,
+
+227
+00:15:18.160 --> 00:15:19.680
+o host consegue reagir corretamente?
+
+228
+00:15:20.170 --> 00:15:23.190
+Essas perguntas começam a separar demonstração de operação real.
+
+229
+00:15:24.080 --> 00:15:27.520
+Agora, vamos lá. A terceira face é integração direta.
+
+230
+00:15:27.640 --> 00:15:32.120
+Olha esse bloco, pessoal. Cloud Code, Cloud Desktop,
+
+231
+00:15:32.720 --> 00:15:34.840
+Cursor, sem código de glue.
+
+232
+00:15:35.890 --> 00:15:39.890
+E sem código de glue significa nem aquela
+
+233
+00:15:39.890 --> 00:15:42.230
+camada improvisada de adaptação para cada ambiente.
+
+234
+00:15:42.610 --> 00:15:47.770
+Você não escreve cola específica porque o protocolo já cria essa ponte para você.
+
+235
+00:15:48.210 --> 00:15:50.750
+E isso reduz bastante o custo invisível de
+
+236
+00:15:50.750 --> 00:15:52.950
+integração e manutenção ao longo do tempo.
+
+237
+00:15:53.290 --> 00:15:58.770
+E a quarta face é o próximo passo. O modo de desenvolvimento termina aqui. Agora,
+
+238
+00:15:59.070 --> 00:16:02.270
+o próximo começa a tratar o que acontece quando esse
+
+239
+00:16:02.270 --> 00:16:04.570
+server sai de laboratório e entra para a produção.
+
+240
+00:16:05.430 --> 00:16:07.970
+Segurança e operação contínua. Então,
+
+241
+00:16:08.010 --> 00:16:11.330
+se eu resumisse isso no checklist mental, ele seria simples.
+
+242
+00:16:11.730 --> 00:16:15.670
+Consigo criar, consigo instrumentar, consigo integrar.
+
+243
+00:16:15.920 --> 00:16:19.080
+Consigo operar isso no próximo nível de maturidade? Bem,
+
+244
+00:16:19.200 --> 00:16:23.960
+agora a gente vai para o próximo módulo. Pessoal, a gente fecha isso aqui. Agora,
+
+245
+00:16:24.020 --> 00:16:30.060
+desenvolver MCP Server é... Desenvolver MCP é juntar código,
+
+246
+00:16:30.380 --> 00:16:32.520
+contrato e operação, galera. Beleza?
+
+247
+00:16:35.130 --> 00:16:40.960
+Pessoal, até a próxima aula. Até o próximo módulo. Falou!
+

@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.670 --> 00:00:22.900
+Nesta aula, nós vamos criar o CloudMD global do nosso projeto. E aqui nós vamos ter um devido cuidado, porque não é um CloudMD comum. Como nós temos um monorepo, ele deve ser um CloudMD capaz de absorver apenas o que é geral para todos os subprojetos que nós temos nesse monorepo.
+
+2
+00:00:23.100 --> 00:00:52.290
+porque senão ele vai incorporar tanta responsabilidade que vai acabar impactando na nossa janela de contexto. Quaisquer detalhes nós vamos acrescentar nos subclouds MDs, como nós vamos ter um ali no NestJS. Eu fiz um experimento, como nós temos um projeto Greenfield, de usar o bar-init do Cloud Code para ele criar esse cloud.md.
+
+3
+00:00:53.370 --> 00:01:19.010
+Ele não tem muita coisa, até mesmo aquela funcionalidade de ALF foi totalmente limada para que nós dessemos continuidade. Então ele vai tentar ver o que tem, ele vai analisar o que tem, ver o histórico de commits, ver documentação, mas ele acaba criando. Veja só, nós temos as sessões que foram inseridas, uma descrição do projeto no Project Overview, estrutura do repositório,
+
+4
+00:01:19.010 --> 00:01:31.900
+Comandos de Desenvolvimento, Arquitetura e Patterns, Workflow de Desenvolvimento e Common Tasks. A princípio está ok, ele sempre vai acabar trabalhando dessa forma. Mas quando nós olhamos para esse arquivo,
+
+5
+00:01:32.810 --> 00:02:02.340
+Ele começa bem falando do projeto, fala das stacks, ok, tem Docker Compose no meio, fala das features chave, mas aí já começa a acrescentar coisas desnecessárias, como a estrutura do NestJS Project. Isso aqui não deveria estar aqui, eu deveria apenas mencionar NestJS Project. Essa estrutura mais específica pode ficar no subcloud MD.
+
+6
+00:02:02.340 --> 00:02:29.830
+Ele faria isso para o front-end, mas nós não temos front-end no momento. Aí ele vai colocar comandos. Todos esses comandos não deveriam estar aqui, porque eles vão impactar mais a janela de contexto. Eles deveriam estar dentro do subcloud.md, porque quando a IA precisar, ela vai lá no projeto e lê o subcloud.md. Aí tem questões aqui de Docker. Tudo isso aqui, em relação ao NestJS, poderia estar dentro do arquivo. Tudo. Testes...
+
+7
+00:02:29.830 --> 00:02:41.270
+isso aqui também é questão do nest aí agora ele começa a colocar algumas coisas gerais a gente tem aqui a estrutura de um monorepo
+
+8
+00:02:42.910 --> 00:03:04.900
+Tem a parte modular, isso aqui também é do nest, não deveria estar aqui, porque a forma como o nest trabalha pode também estar no subcloud md Banco de dados não tem problema, variável de ambiente também não deveria estar aqui Enfim, nós vemos que é um arquivo que parece que está bem construído, mas
+
+9
+00:03:05.100 --> 00:03:29.970
+Tendo um olhar mais crítico, ele não está. Então nós devemos ter esse cuidado. Esse arquivo deve ser o menor possível. 200 linhas não é que seja muito, mas agregado ao outro CloudMD que nós vamos ter aqui, mais o do FrontEnd, depois outros projetos sendo adicionados. Imagina que você está iniciando a sua janela de contexto, agrega tudo isso. Às vezes tem informação redundante, informação desnecessária.
+
+10
+00:03:31.220 --> 00:03:51.030
+Aqui, nesse monorepo, eu só posso ter nesse arquivo... Melhor, só posso, não é obrigatório. Mas a recomendação é que eu tenha o que é global. E aqui vai uma recomendação que às vezes eu vejo os desenvolvedores com dúvida ou inseguros. Ah, vou copiar o CloudMD desse outro projeto. Cuidado!
+
+11
+00:03:52.000 --> 00:04:15.860
+Você só precisa colocar aqui o que é necessário para o seu projeto, para o seu workflow. Quer ver só como que a gente poderia configurar isso de uma maneira bem legal? O CloudMD que eu criei é muito menor. Ele tem apenas 58 linhas. Vamos acompanhar juntos o que ele tem. Ele vai ter a descrição, o apontamento para
+
+12
+00:04:18.100 --> 00:04:34.080
+Na verdade, aqui é plan e aqui é plan também, que é o nosso planejamento geral. Quando eu vou falar da estrutura de repositórios, eu só menciono as pastas que estão no primeiro nível. Então, tem o sgs-project, que é a API com as tecnologias em questão.
+
+13
+00:04:34.980 --> 00:04:53.570
+Tenho a pasta de docs e a pasta do front-end que não está inicializada, o que é importante porque a IIA não vai se importar com isso, não vai dar prioridade na hora de trabalhar com o planejamento das funcionalidades. Tenho o diagrama C4 que está presente aqui também.
+
+14
+00:04:55.210 --> 00:05:12.780
+Que eu acabei pegando esse planejamento geral e apenas pedi pro Cloud criar Foi esse que eu mostrei lá na primeira aula Então isso aqui é importante também porque ele pode validar algumas coisas Então eu tenho os fluxos, o nest, o next de SQLFront vai fazer a chamada via REST
+
+15
+00:05:14.820 --> 00:05:34.190
+para o ObjectStorage, enfim, tem todo o fluxo, aquele fluxo que nós tínhamos visto, mas aí eu tenho princípios, padrões, paradigmas únicos para todo mundo? Tenho. Posso trabalhar com single responsibility, cada modo, serviço ou função deveria ser claro e focado na sua responsabilidade
+
+16
+00:05:35.420 --> 00:06:02.170
+Temos que trabalhar sempre no modo strict com TypeScript para trabalhar com o mais fortemente tipado possível, porque nós poderíamos desabilitar isso. Quero ter uma ênfase grande na pirâmide de testes. Qualidade de código com S-Link e Priori, que são duas tecnologias que podem trabalhar em ambos os lados. Se daqui a pouco tiver um outro projeto que é Java ou qualquer outra coisa, aí eu tenho que rever isso aqui. Nós temos que entender que esses arquivos são mutáveis.
+
+17
+00:06:03.300 --> 00:06:28.560
+À medida que o projeto vai mudando ou você também vai vendo os resultados, você vê que isso aqui eu preciso acrescentar, isso aqui eu preciso tirar, isso aqui eu preciso refatorar. E tem também a ênfase aqui na parte da documentação. Parte do Git, isso aqui é óbvio, eu preciso de saber qual é a minha branch principal, quais tipos de branch que eu vou abrir para poder criar
+
+18
+00:06:29.760 --> 00:06:46.360
+as minhas tarefas, branch de feature, bug fix, hotfix, docs, isso aqui trabalhando com o git workflow como que eu quero trabalhar com os commits, de forma curta mas descritiva o workflow vai ser git flow
+
+19
+00:06:47.530 --> 00:07:12.690
+trabalhando com o main que é o estável e o dev que é o branch de integração que sempre vai espelhar ali no main, mas nós vamos iniciar todas as funcionalidades neles. Está descrito aqui. Em questão de testes, toda mudança precisa de testes, isso independente do projeto. E em questão de escopo, trabalhe apenas em uma feature ou um fix ou um refactoring de cada vez.
+
+20
+00:07:13.350 --> 00:07:23.830
+não inclua essas mudanças cosméticas, formatação, rename, essas coisas no meio dessas features nós podemos fazer
+
+21
+00:07:25.570 --> 00:07:45.780
+O commit depois, podemos focar nisso depois. Então você pode colocar uma série de limitações de scope. Pronto. Deu 50 linhas, 60 linhas. É o que nós precisamos. Toda vez que eu fizer qualquer coisa, ele vai carregar esses princípios. Aí qualquer questão específica fica no subcloud MD.
+
+22
+00:07:46.020 --> 00:08:13.360
+Portanto, o que você deve fazer é seguir aquelas recomendações que o Wesley colocou. Veja que o Wesley fala que o que você deveria colocar, o que você deve colocar, poderíamos usar deveria ou deve, mas não como uma obrigação que você tem que colocar. Por isso, você precisa conhecer muito bem do projeto, de como você trabalha. São esses princípios gerais, mesmo no Monorepo. Você vai colocar nesse arquivo,
+
+23
+00:08:14.500 --> 00:08:33.150
+e ele às vezes não está perfeito. Simplesmente aceite essa ideia que esse processo de perfeição é mais às vezes uma utopia que está na nossa cabeça. Nós vamos melhorando a nossa experiência a cada vez que nós vamos utilizando
+
+24
+00:08:33.710 --> 00:08:57.970
+O ponto é esse, você precisa estar em constante avaliação dos resultados que você está obtendo, fazendo a refatoração nos seus prompts, nos seus arquivos de contexto, como você faz a refatoração também no seu código-fonte. Lembre-se disso, isso aqui também agora é um código-fonte que precisa ser reavaliado de tempos em tempos.
+

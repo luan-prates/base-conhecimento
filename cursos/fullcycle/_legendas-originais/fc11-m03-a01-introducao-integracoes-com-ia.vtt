@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:01.100 --> 00:00:06.260
+Olá pessoal, tudo bem? Quando a gente começa a colocar IA dentro de uma aplicação,
+
+2
+00:00:06.400 --> 00:00:09.200
+normalmente o primeiro caminho é bem simples.
+
+3
+00:00:09.380 --> 00:00:12.560
+A gente pega o SDK de um provedor, chama a OpenAI,
+
+4
+00:00:12.700 --> 00:00:15.660
+o Gemini, o Cloud ou qualquer outro provedor e modelos,
+
+5
+00:00:15.680 --> 00:00:18.160
+a gente manda um prompt e recebe uma resposta
+
+6
+00:00:18.160 --> 00:00:20.160
+seguindo ali o fluxo da nossa aplicação.
+
+7
+00:00:20.580 --> 00:00:22.340
+E para começar, isso faz todo sentido.
+
+8
+00:00:22.540 --> 00:00:25.280
+Se você está validando uma feature, criando um MVP,
+
+9
+00:00:25.700 --> 00:00:28.200
+testando uma automação interna ou colocando a IA dentro
+
+10
+00:00:28.200 --> 00:00:30.020
+de um ponto bem específico do sistema,
+
+11
+00:00:30.280 --> 00:00:33.480
+chamar um modelo direto pode ser realmente o caminho mais produtivo.
+
+12
+00:00:33.620 --> 00:00:38.520
+O problema começa quando esse uso cresce. No começo,
+
+13
+00:00:38.600 --> 00:00:43.080
+existe uma chamada, depois uma segunda feature que também precisa de AI,
+
+14
+00:00:43.220 --> 00:00:45.480
+depois um time cria uma outra integração,
+
+15
+00:00:45.640 --> 00:00:47.500
+depois alguém escolhe outro provedor,
+
+16
+00:00:47.820 --> 00:00:51.400
+depois uma outra parte do sistema precisa de um modelo mais barato,
+
+17
+00:00:51.460 --> 00:00:55.280
+outro precisa de um modelo mais rápido, outro precisa de um modelo mais forte.
+
+18
+00:00:55.460 --> 00:00:58.560
+E aí, quando a gente precisa às vezes utilizar,
+
+19
+00:00:58.740 --> 00:01:02.600
+a gente tem um erro e outra pessoa eventualmente vai precisar,
+
+20
+00:01:02.620 --> 00:01:05.640
+por exemplo, ter uma regra de fallback. Ou seja...
+
+21
+00:01:05.900 --> 00:01:10.600
+a gente precisa também, em algum momento, registrar o custo,
+
+22
+00:01:10.600 --> 00:01:14.440
+a latência, o consumo. E quando a gente percebe a IA,
+
+23
+00:01:14.500 --> 00:01:17.720
+ela deixou de ser apenas uma feature isolada e ela
+
+24
+00:01:17.720 --> 00:01:20.800
+passou a estar espalhada pela arquitetura do nosso sistema.
+
+25
+00:01:21.000 --> 00:01:24.260
+Só que ela não se espalha só como uma funcionalidade,
+
+26
+00:01:24.360 --> 00:01:26.620
+ela se espalha como uma decisão técnica.
+
+27
+00:01:26.780 --> 00:01:32.400
+Cada ponto do sistema começa a conhecer detalhes que talvez não deveriam estar ali.
+
+28
+00:01:32.780 --> 00:01:36.560
+Ele conhece o SDK, o provedor, o modelo, o formato de request,
+
+29
+00:01:36.840 --> 00:01:39.380
+o formato de response, os parâmetros específicos,
+
+30
+00:01:39.380 --> 00:01:42.240
+tratamentos de erro, timeout, retry, custo,
+
+31
+00:01:42.240 --> 00:01:45.920
+limite e até o comportamento esperado de cada modelo. E aí,
+
+32
+00:01:45.960 --> 00:01:50.420
+aos poucos, aquilo que parecia simples começa a ficar difícil de manter.
+
+33
+00:01:50.640 --> 00:01:55.380
+Trocar um provedor acaba virando uma mudança muito grande.
+
+34
+00:01:55.540 --> 00:01:58.240
+Trocar um modelo exige mexer em vários lugares.
+
+35
+00:01:58.460 --> 00:02:04.020
+Aplicar uma regra padrão fica complicado. Saber quando cada fluxo está funcionando,
+
+36
+00:02:04.020 --> 00:02:07.440
+quanto está gastando, cada vez fica mais confuso. Então...
+
+37
+00:02:08.580 --> 00:02:13.760
+Simplesmente, entender por que algo falhou quando a gente vai fazer uma chamada, a gente,
+
+38
+00:02:13.760 --> 00:02:16.000
+por exemplo, precisa de logs, e às vezes esses logs,
+
+39
+00:02:16.040 --> 00:02:17.700
+inclusive, estão ali espalhados.
+
+40
+00:02:17.960 --> 00:02:22.760
+Então, o ponto aqui não é dizer que chamar IA... Diretamente é errado.
+
+41
+00:02:23.000 --> 00:02:27.160
+O ponto é entender que chamar direto funciona muito bem no início,
+
+42
+00:02:27.300 --> 00:02:30.640
+mas começa a ficar frágil quando a IA vira
+
+43
+00:02:30.640 --> 00:02:33.700
+uma capacidade usada por várias partes do sistema.
+
+44
+00:02:33.960 --> 00:02:38.840
+E quando isso acontece, normalmente a arquitetura precisa de uma camada no meio.
+
+45
+00:02:38.940 --> 00:02:44.140
+Uma camada entre a aplicação e os modelos, entre os casos de uso e os provedores,
+
+46
+00:02:44.400 --> 00:02:49.640
+entre a regra de negócio e a complexidade de executar as chamadas de IA em produção.
+
+47
+00:02:50.310 --> 00:02:53.350
+Essa camada é o que a gente chama de AI Gateway.
+
+48
+00:02:53.550 --> 00:02:58.530
+E no próximo vídeo eu vou falar um pouquinho mais sobre AI Gateway e a gente vai,
+
+49
+00:02:58.610 --> 00:03:03.010
+então, se aprofundando um pouquinho mais. Fechou? Então, até o nosso próximo vídeo.
+

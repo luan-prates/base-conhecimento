@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:01.100 --> 00:00:07.240
+Bom pessoal, no vídeo anterior a gente falou mais sobre o proxy do LiteLLM,
+
+2
+00:00:07.260 --> 00:00:11.940
+a gente trouxe algumas características interessantes em relação às keys,
+
+3
+00:00:12.220 --> 00:00:14.480
+a budgets, limites e etc.
+
+4
+00:00:14.860 --> 00:00:20.460
+Mas também existe aí uma peça central no meio de tudo isso que é chamado do router.
+
+5
+00:00:20.680 --> 00:00:22.060
+O router ele...
+
+6
+00:00:22.230 --> 00:00:25.650
+ele é quem decide como aquela chamada vai ser executada.
+
+7
+00:00:25.830 --> 00:00:27.830
+Mas antes de a gente falar dele em detalhe,
+
+8
+00:00:27.910 --> 00:00:31.590
+a gente precisa entender que o LiteLLM separa o que
+
+9
+00:00:31.590 --> 00:00:34.550
+a aplicação pede do que será chamado de verdade.
+
+10
+00:00:34.930 --> 00:00:38.190
+A aplicação pode pedir, sei lá, um nome lógico como,
+
+11
+00:00:38.310 --> 00:00:43.730
+sei lá, chat rápido ou strong chat, o classificador barato,
+
+12
+00:00:43.770 --> 00:00:46.910
+sei lá, classificação, extrator de documento.
+
+13
+00:00:47.070 --> 00:00:51.210
+Então, esses nomes não precisam ser o nome real do modelo no provider.
+
+14
+00:00:51.850 --> 00:00:54.510
+Por trás, no arquivo de configuração do proxy,
+
+15
+00:00:54.610 --> 00:00:58.770
+você define quais modelos reais atendem àqueles nomes.
+
+16
+00:00:58.870 --> 00:01:02.650
+Então aqui que entram dois conceitos, model group e deployment.
+
+17
+00:01:03.090 --> 00:01:06.610
+O model group é o nome lógico que a aplicação enxerga.
+
+18
+00:01:06.670 --> 00:01:11.090
+O deployment é a configuração concreta que o LLM,
+
+19
+00:01:11.110 --> 00:01:14.890
+que o LiteLLM usa para chamar um provider real.
+
+20
+00:01:15.030 --> 00:01:17.240
+Por exemplo... Um grupo, sei lá,
+
+21
+00:01:17.320 --> 00:01:20.180
+chat rápido pode apontar para um deployment
+
+22
+00:01:20.180 --> 00:01:25.020
+utilizando o GPT 5.4 ou 5.5.
+
+23
+00:01:25.200 --> 00:01:29.520
+O outro ali pode estar usando o Gemini 3.5
+
+24
+00:01:29.520 --> 00:01:32.060
+e o outro usando algum outro modelo equivalente.
+
+25
+00:01:32.180 --> 00:01:37.580
+Então, já esse grupo chat forte, ele pode apontar ali para o GPT 5.5.
+
+26
+00:01:38.120 --> 00:01:41.140
+Então... Essa separação é mega poderosa,
+
+27
+00:01:41.160 --> 00:01:46.580
+porque a aplicação deixa de conhecer o provider e o modelo físico e ela,
+
+28
+00:01:46.640 --> 00:01:49.500
+no final das contas, ela pede uma capacidade.
+
+29
+00:01:49.620 --> 00:01:53.410
+E quem decide essa execução... É a chamada do gateway.
+
+30
+00:01:53.650 --> 00:01:57.190
+Então, depois que o router, no final das contas, escolhe o deployment,
+
+31
+00:01:57.550 --> 00:02:02.310
+ele chama internamente cada camada de tradução do LiteLLM,
+
+32
+00:02:02.330 --> 00:02:05.530
+envia a requisição para o provider real, recebe a resposta,
+
+33
+00:02:05.930 --> 00:02:09.830
+normaliza o retorno e devolve ali à aplicação.
+
+34
+00:02:10.050 --> 00:02:14.350
+E depois que a resposta volta, ainda tem um pós-processamento.
+
+35
+00:02:14.700 --> 00:02:18.260
+O LiteLLM pode atualizar o uso de tokens,
+
+36
+00:02:18.560 --> 00:02:22.300
+ele pode mudar os custos, as métricas, os logs,
+
+37
+00:02:22.480 --> 00:02:25.360
+o consumo por chave do usuário, tempo e modelo. Então,
+
+38
+00:02:25.380 --> 00:02:29.660
+parte desse processamento pode acontecer de forma assíncrona, inclusive,
+
+39
+00:02:30.000 --> 00:02:33.780
+para não prender toda a requisição ali no banco de dados.
+
+40
+00:02:34.020 --> 00:02:35.840
+Então, o fluxo completo fica assim.
+
+41
+00:02:36.040 --> 00:02:40.420
+A aplicação chama o proxy, o proxy valida a chave virtual.
+
+42
+00:02:40.700 --> 00:02:42.900
+aplica o budget e o rate limit,
+
+43
+00:02:43.060 --> 00:02:44.240
+encaminha para o router,
+
+44
+00:02:44.420 --> 00:02:49.840
+esse router escolhe o deployment e o LiteLLM traduz a chamada para o provider,
+
+45
+00:02:50.060 --> 00:02:55.780
+recebe a resposta, normaliza o retorno e registra ali o uso. Então,
+
+46
+00:02:56.020 --> 00:02:58.720
+no próximo vídeo a gente vai entender um pouco
+
+47
+00:02:58.720 --> 00:03:02.240
+mais sobre esses aspectos aí de forma geral.
+
+48
+00:03:02.420 --> 00:03:05.960
+Mas o interessante é você entender que quando você está usando um proxy,
+
+49
+00:03:06.100 --> 00:03:10.240
+eu não preciso saber qual modelo eu vou precisar.
+
+50
+00:03:10.530 --> 00:03:14.690
+Eu preciso saber qual é o tipo de capacidade que eu preciso.
+
+51
+00:03:14.910 --> 00:03:19.430
+Eu preciso de algo que me torne rápido com esforço mediano?
+
+52
+00:03:19.450 --> 00:03:21.490
+Então eu posso dar um apelido para aquilo.
+
+53
+00:03:21.650 --> 00:03:24.650
+E quando eu faço a chamada para aquele apelido,
+
+54
+00:03:24.670 --> 00:03:27.930
+vamos dizer, no final das contas ele está me...
+
+55
+00:03:28.690 --> 00:03:31.890
+fazendo um apontamento para um deployment que tem
+
+56
+00:03:31.890 --> 00:03:34.830
+realmente ali as configurações de qual modelo,
+
+57
+00:03:34.930 --> 00:03:36.550
+qual provedor que eu vou utilizar.
+
+58
+00:03:36.750 --> 00:03:41.690
+Isso aí funciona muito bem mesmo na hora que a gente está trabalhando com isso. Beleza?
+

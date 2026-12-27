@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:01.570 --> 00:00:14.290
+Bom, pessoal, no nosso vídeo anterior, a gente falou sobre como eu consigo enriquecer respostas de forma geral, utilizando um loop iterativo para a gente ir preenchendo os buracos.
+
+2
+00:00:14.440 --> 00:00:33.210
+Agora, eu quero trazer aqui pra você uma das coisas que são muito e muito realmente importantes, que é muito do que se trata, inclusive, esse nosso capítulo, que é como que eu consigo enriquecer perguntas. Uma vez que eu consigo enriquecer perguntas, eu consigo ter respostas melhores, tá?
+
+3
+00:00:33.430 --> 00:01:01.780
+Novamente, não se apegue ao Python como fez, eu tentei aqui trabalhar de uma forma organizada porque pode ser um pouquinho complicado dependendo de como que você aborda cada situação, tá? Por isso que eu queria que você entendesse bem nos detalhes, eu acabei separando em classes, normalmente com exemplos eu só faço uma função chamando uma atrás da outra, mas aqui eu queria deixar um pouco mais organizado para fazer mais sentido para você, tá?
+
+4
+00:01:01.780 --> 00:01:17.930
+Então, basicamente, a nossa ideia aqui é como eu consigo, por exemplo, enriquecer uma pergunta que tivesse a ver com alguém corrigir uma pull request minha. Então, essa que é a ideia inicial.
+
+5
+00:01:17.930 --> 00:01:43.190
+Então, o que acontece? Basicamente, aqui eu coloquei variáveis somente para a gente trabalhar. E agora aqui que é o ponto importante. Eu criei algumas informações que eu vou considerar obrigatórias para que eu consiga reformular a sua pergunta. E nem que isso faça com que eu tenha que te perguntar de volta
+
+6
+00:01:43.780 --> 00:02:11.740
+a informação para eu conseguir gerar a pergunta final melhor. Então, a ideia é, se eu não tenho os dados que eu preciso, eu vou ficar perguntando para você para eu conseguir gerar a resposta final, e uma vez que eu gerar a resposta final, eu tenho as informações para eu fazer a consulta no banco, chamar a LLM, não interessa, ou chamar uma tool, etc. Então, nesse caso, eu falei que é importante eu saber o ID da minha pull request,
+
+7
+00:02:11.740 --> 00:02:31.540
+o repositório, o branch, as minhas preocupações, os concerns, o guia de estilo e test requirements. Então, essas são informações que, para mim, eu estou determinando que são importantes. E, galera, uma coisa que eu quero que você entenda sempre é que conforme a gente for avançando e desenvolvendo aplicações
+
+8
+00:02:31.540 --> 00:02:58.480
+principalmente trabalhando com LLM, cada vez mais vai ser comum você criar classes, você trabalhar com, por exemplo, com o Pydent, que por exemplo, dá vida, mesmo com o Data Class, para você conseguir pegar a resposta do LLM e trazer ela no formato de modelo de dados, e não utilizar somente essas informações em linguagem natural. Então, o que acontece aqui? Então, basicamente, aqui eu tenho um base model que eu falo se a pergunta é complexa,
+
+9
+00:02:58.750 --> 00:03:15.160
+Se eu preciso fazer subqueries, ou seja, fazer perguntas menores para conseguir receber a resposta que eu preciso, eu tenho um campo chamado de clarifications, ou seja, quais perguntas que eu preciso ter ainda,
+
+10
+00:03:15.160 --> 00:03:43.000
+para que eu consiga gerar minha pergunta enriquecida, tá? E aqui, entidades, ou seja, são as entidades que eu acabo capturando baseado no interesse do usuário. Por exemplo, se o cara fala assim, olha, a minha PR é a minha PR ID 10, beleza, então aqui como entidade eu vou ter PR 2.10, tipo isso, tá? E aqui, o que eu vou ter aqui no final das contas, tá?
+
+11
+00:03:43.000 --> 00:04:06.320
+Aqui que a gente começa a ter, basicamente, um motor de funcionamento de como que eu enriqueço a minha pergunta. Então, basicamente, eu vou chamar o modelo, vou falar que eu preciso de um chain, a gente já vai olhar que a gente está trabalhando com lang chain aqui. Mas, basicamente, o que a gente está fazendo é o seguinte, eu estou pegando,
+
+12
+00:04:07.490 --> 00:04:23.200
+e estou juntando aqui pra mim a pergunta do cara, certo? E com as informações que eu obrigatoriamente preciso saber, tá? Então, olha só como é que fica o meu prompt aqui no meu caso.
+
+13
+00:04:23.380 --> 00:04:45.960
+Você é um assistente especializado em refinar perguntas de software development. A sua tarefa é identificar informações que estão faltando para gerar perguntas que gerem clarificação, vamos dizer assim. Você pode
+
+14
+00:04:46.330 --> 00:05:14.700
+perguntar dos seis requirements de informações que podem estar faltando, tá? Não pare de fazer essas perguntas antes de eu ter todas essas minhas respostas respondidas, vamos dizer assim. E aqui tem as minhas perguntas, que é qual o ID do meu AMPR, o meu repositório, o nome do meu branch, e as outras informações da pull request. E daí, eu estou pedindo aqui para ele responder da seguinte forma, no formato de JSON.
+
+15
+00:05:15.220 --> 00:05:38.120
+É complexo? É um booleando. Se tem subqueries, eu trago aqui a subquerie. Clarificações, eu trago quais são as informações que eu preciso deixar mais claras e quais são as minhas entidades. Então, aqui, eu tenho algumas regras para deixar as coisas mais claras. Você precisa incluir as questões, tá?
+
+16
+00:05:38.120 --> 00:05:50.000
+que não estão necessariamente explicitamente mencionadas na pergunta. Então, basicamente, eu quero, na parte de clarificação,
+
+17
+00:05:50.590 --> 00:06:18.500
+mostrar exatamente o que eu ainda preciso saber, porque eu vou ter que voltar a perguntar para o usuário. É basicamente isso. Então, se você tem o ID de uma PR, o repositório, o branch, você ainda tem que perguntar o restante das outras perguntas. Não adianta eu ter apenas algumas respostas. Eu tenho que ter as seis perguntas obrigatórias para que eu tenha a minha pergunta final. Então,
+
+18
+00:06:18.620 --> 00:06:29.930
+Aqui é dado o exemplo, e no final das contas, como ele responde em JSON, o que eu estou fazendo aqui é para ele pegar o output no formato JSON e enriquecer aquele meu modelo.
+
+19
+00:06:30.000 --> 00:06:52.460
+Beleza? Então, uma vez que eu tenho esse cara aqui, eu faço, pego meu prompt, mando pra LLM e o meu parser, aqui no final das contas, vai ter o meu objeto ali populado. Aqui a gente tem, novamente, também uma outra chamada de uma chain, que no final das contas vai ser, reescreva isso
+
+20
+00:06:52.460 --> 00:07:05.300
+em linguagem natural, de uma forma bem organizada, concisa e clara. E aqui a gente vai pegar a pergunta original, pegar todo aquele contexto, e aí a gente vai ter a resposta.
+
+21
+00:07:06.190 --> 00:07:26.320
+E aqui, por fim, a gente tem o nosso método, que é o método, vamos dizer, principal, no final das contas, que ele traz o que a gente precisa enriquecer. E, por último, acredito que é por último, mas é por último mesmo, o que a gente tem é a gente gerar
+
+22
+00:07:26.320 --> 00:07:41.680
+a resposta final, no conteúdo original, com aquelas informações que a gente tem em linguagem natural para parecer uma pergunta bonitinha com o que a gente tem. Então, como é que vai funcionar aqui no final das contas? Aqui é somente
+
+23
+00:07:41.680 --> 00:07:58.940
+a sessão, ou seja, a forma de como eu vou interagir com o usuário. Então, ele vai mostrar a pergunta, depois ele vai pegar a resposta, e vai ficar naquele loop onde eu vou trabalhar eu mesmo digitando aqui no teclado. Então, é basicamente isso. Eu vou mostrar aqui para vocês.
+
+24
+00:07:58.940 --> 00:08:15.730
+Basicamente, tudo isso agora aqui que você está vendo é um loop que ele fica rechamando aquela função até ele ter clarificado tudo que estava faltando para ele gerar a minha pergunta final. Então, é basicamente isso que ele acaba trabalhando.
+
+25
+00:08:15.730 --> 00:08:38.840
+Você vai ter, obviamente, todo o tempo do mundo para olhar passo a passo esse código fonte. O meu ponto aqui não é no código, mas sim para você entender a ideia de como que eu consigo enriquecer. Eu sei que pode estar parecendo um pouco confuso, principalmente naquele formato de JSON, mas eu acho que agora, na hora que eu rodar, as coisas vão fazer mais sentido para você.
+
+26
+00:08:38.840 --> 00:09:07.510
+Então, deixa eu chamar, eu vou colocar aqui, Python, Query Enrichment aqui, e agora vai perguntar o seguinte, qual que é a sua pergunta? E eu vou colocar assim, revise a minha PR, a minha Pull Request, estou até escrevendo em português. Então, essa é a minha pergunta inicial. Agora, o que vai acontecer aqui para mim? Olha só que interessante, galera. Preste bem atenção.
+
+27
+00:09:07.640 --> 00:09:32.840
+Por isso que esse documento está gigante, esse arquivo, mas muito mais por conta de debug. Olha só, aqui ele pegou que é o nosso round 1, então eu preciso enriquecer o meu output. Então, é uma pergunta complexa? Sim, porque se não for complexa, ele acaba não expandindo mais as perguntas, tá? Mas, basicamente, aqui, quais são as sub-perguntas que ele tem?
+
+28
+00:09:32.840 --> 00:09:57.120
+Então, eu preciso identificar o ID da PR, determinar o repositório, descobrir qual é o branch, clarificar concerns, verificar o style guide, especificar os requirements para mim. Então, aqui, basicamente, é como está nesse momento esse meu JSON.
+
+29
+00:09:57.830 --> 00:10:18.030
+Então, baseado nessas perguntas que eu tenho, o que eu preciso ter claro para responder essas perguntas? Ou seja, aqui são as minhas perguntas e aqui é o que eu preciso saber para responder essas perguntas. Então, o que eu preciso saber? Qual é o meu PRID? Qual é o nome do meu repositório? Qual é o branch? Qual é isso?
+
+30
+00:10:18.400 --> 00:10:43.780
+Quando eu resolver todas essas clarificações, se é que existe ou não existe essa palavra, eu acho, significa que eu vou resolver todas as sub-perguntas. E, se eu resolver todas as sub-perguntas, eu vou ter a minha pergunta final enriquecida, tá? E as entidades estão em branco. Então, aqui, se você olhar, por favor, me dê algumas clarificações. Qual é a UID da sua Pull Request? Eu vou colocar 1, tá?
+
+31
+00:10:43.780 --> 00:11:13.010
+E agora ele pergunta, qual é a ID do seu repositório? Eu vou me negar a responder por enquanto. Vamos ver o que ele vai fazer. Então, ele falou o seguinte, olha, a informação que eu consegui pegar no primeiro round foi o PRID. Então, se você olhar agora, eu não tenho mais a pergunta que é falada sobre qual é a ID da minha pull request, tá? E eu não tenho mais a minha clarificação da minha pull request aqui. Mas eu tenho a minha entidade, que é a minha PRID, agora é 1.
+
+32
+00:11:13.010 --> 00:11:28.900
+E agora ele vai perguntar mais coisas. Qual é o nome do seu repositório? Eu vou chamar Iagem, por exemplo. Vou dar um Enter. Qual é o branch? Eu vou chamar o branch de teste. Vou dar um Enter agora aqui de novo, não vou responder. E ele falou, olha, agora eu consegui essas informações.
+
+33
+00:11:28.900 --> 00:11:54.400
+Agora que eu tenho essas informações, olhe as minhas entidades, o nome do repositório, o branch name, o PRID, e agora eu só tenho mais três pontos que eu preciso clarificar. E se você olhar aqui, olhe como estão ficando as minhas perguntas. Revise a pull request com o id1, um dagen repository, ou um detest branch. Você consegue perceber que as minhas subqueries já estão mudando?
+
+34
+00:11:54.400 --> 00:12:10.550
+porque eu já tenho dados suficientes para ir criando uma pergunta melhor. Então, vamos lá agora. Concerns eu vou chamar... GoLangStyle. Vou colocar aqui.
+
+35
+00:12:11.110 --> 00:12:37.750
+Bom, qual que era o meu concern, né? O golang style era um concern. Vou colocar golang style to be used. Minha preocupação é não seguir o gol style e agora eu estou falando que ele tem que seguir isso, tá? Bom, tudo bem. Quais são os test requirements? Eu vou colocar atingir 80% de cobertura.
+
+36
+00:12:39.520 --> 00:12:58.040
+Vou dar um enter agora aqui pra mim, agora ele falou, olha as informações que eu tenho nesse round. Agora, se você perceber, olha só que legal, galera. Ele conseguiu pegar todas as entidades, ele não tinha mais nada pra esclarecer, e agora, olha só como é que ficou a minha pergunta final.
+
+37
+00:12:58.310 --> 00:13:17.920
+Nesse meu caso. Você poderia revisar minha pull request com a ID 1 no repositório e a gen, no branch test, garantindo que ele vá seguir o style, o Go style guide, e também tiver e ter os requirements de 80% de test coverage.
+
+38
+00:13:17.920 --> 00:13:35.330
+Galera, eu não sei se vocês perceberam, mas eu consegui sair de uma pergunta extremamente aberta, ou seja, faça essa minha pull request, ao ponto de eu ter uma pergunta extremamente, vamos dizer ali, mais completa,
+
+39
+00:13:35.500 --> 00:14:03.930
+Simplesmente porque eu fui enriquecendo a minha estrutura daquilo que eu achava importante. Obviamente, tá, pessoal? Muitas vezes, quando o usuário mandar uma pergunta num chat ou qualquer coisa desse tipo, você pode cair nesse loop interativo, para quando ele terminar de responder todos os requisitos, você manda essa pergunta para a LLM, e a LLM vai fazer o quê? Vai executar essa operação.
+
+40
+00:14:03.930 --> 00:14:31.610
+Agora, também existem outras formas de você poder enriquecer. Por exemplo, ele faz essa pergunta muito vaga, mas se você tivesse no contexto anterior qual APR que o cara estava mexendo ou qual era o branch, qual era o projeto ou outras informações, muitas dessas informações já poderiam estar vindo completas e a minha query, apesar de vaga, já estaria um pouco melhor do que naturalmente
+
+41
+00:14:31.610 --> 00:14:50.560
+ela estaria somente com a pergunta do usuário final. Então, o que eu quero trazer aqui, e que você entenda principalmente, é que existem diversas técnicas, diversas maneiras de você conseguir garantir que você vai fazer uma pergunta para a LLM,
+
+42
+00:14:51.620 --> 00:15:10.670
+de uma forma cada vez mais completa. Obviamente, galera, da forma como eu trouxe aqui é um exemplo. Eu estou repetindo diversas chamadas e tudo mais para ter a minha pergunta mais completa. Mas eu espero que você tenha entendido o objetivo desse exemplo.
+
+43
+00:15:10.670 --> 00:15:28.390
+Ver como que eu consigo criar técnicas interessantes baseadas nos dados que eu tenho, no que eu considero obrigatório, do que eu não considero obrigatório, para que eu consiga reformular essa pergunta. E, obviamente, aqui eu fiquei respondendo conforme o sistema foi perguntando para mim.
+
+44
+00:15:28.390 --> 00:15:52.140
+Mas, muitas vezes, o que acontece quando o usuário faz uma pergunta muito vaga, você pode ter prompts falando, olha, baseado nessa pergunta, e baseado no perfil do cara que a gente tem no banco, baseado no último código que ele mexeu, baseado na função que ele tem, baseado no guia que a gente está acostumado, reformule essa pergunta dessa forma. E aí, a gente tem a pergunta reformulada.
+
+45
+00:15:52.140 --> 00:16:14.410
+Então, obviamente, se o usuário faz uma pergunta vaga, obviamente que para reformular a pergunta você tem que ter dados. Esses dados podem vir do seu banco de dados, esses dados podem vir de uma chamada de ferramenta, esses dados podem vir de perguntas que você refez para o usuário, que nem eu fiz aqui, para você ter a pergunta final antes de mandar para a DLM.
+
+46
+00:16:14.410 --> 00:16:42.000
+muito melhor mandar uma pergunta muito mais completa como essa do que mandar para o sistema corrigir uma PR que ele nem sabe qual é a UID da PR e como que o agente iria corrigir. Entendeu? Então, é essa a ideia. Quando você colocar isso na sua mente, você vai perceber que você vai ter cada vez respostas cada vez mais completas. O mais interessante de tudo isso é que, por exemplo, se eu coloco aqui,
+
+47
+00:16:42.580 --> 00:17:09.220
+revise minha PR, que está no repositório Iagem, no branch X, e tome cuidado para não esquecer de seguir o estilo oficial de programar na linguagem Go.
+
+48
+00:17:11.230 --> 00:17:36.910
+Quando eu faço esses tipos de pergunta, ele já consegue pegar algumas coisas, ainda mais porque eu peguei a... Como se diz, eu escrevi ainda em português, tá? Mas olha só, ele já entendeu que o repositório é a gen, ele entendeu que o branch é x, né? O prid e o concern etc. ele acabou não pegando. Com certeza, aqui ó,
+
+49
+00:17:38.090 --> 00:17:57.550
+Aqui é, tenha certeza que você pegou o style do Go, o branch X. Então, se você perguntar, você já vê que ele já trouxe a informação já um pouco mais enriquecida. Ele não pegou a minha PR1 e etc., mas com certeza, se eu ajusto o meu prompt, eu consigo perguntar de uma forma mais específica,
+
+50
+00:17:57.550 --> 00:18:13.080
+Provavelmente, muitas dessas perguntas aqui, essas entidades, já vão vir mais prontas para ele gerar a minha pergunta final. Então, isso aí é uma coisa interessante, porque você não precisa começar do zero. Quando isso roda no seu sistema,
+
+51
+00:18:13.080 --> 00:18:38.270
+Você vai conseguir pegar as entidades, você vai entender aquele contexto e vai trazer ou perguntar somente informações que você acha interessante, ou você reformula a pergunta de uma forma mais bonitinha, gramaticalmente correta, escrito certinho, com as informações que você conseguiu pegar do usuário final. Então, está aqui mais um exemplo bem simples de como você pode utilizar.
+
+52
+00:18:38.270 --> 00:18:54.670
+Fechou, galera? Então, era isso que eu queria trazer. Esse capítulo é importante. Não tem como a gente falar de prompt sem falar de enriquecimento de query e também de melhoramento das respostas e tudo mais. Fechou? Então, é isso aí, meu povo. Até mais!
+

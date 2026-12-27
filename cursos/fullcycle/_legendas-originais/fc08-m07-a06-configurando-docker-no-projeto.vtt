@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:06.750
+Nesta aula, nós vamos adicionar o Docker ao nosso ambiente de desenvolvimento.
+
+2
+00:00:07.090 --> 00:00:34.220
+Vamos rodar todos os projetos em containers. Assim não roda nada na máquina, melhorando a nossa experiência, mas também a da IA, porque ela não fica fazendo nenhuma configuração, nenhuma instalação na máquina. Tudo está desapegado do seu sistema operacional. Tudo vai rodar nesses containers. Eles podem morrer a qualquer momento, o banco de dados pode ser destruído e até mesmo não afeta os seus outros projetos.
+
+3
+00:00:34.220 --> 00:00:59.840
+Eu vou deixar um guia de instalação para os principais sistemas operacionais, então dê uma olhada sobre isso. No projeto, eu adicionei um Docker Compose que vai orquestrar a subida de dois containers. O primeiro que vai abranger a própria API do NestJS. Ele usa esse Dockerfile como referência, então,
+
+4
+00:01:01.370 --> 00:01:19.480
+Perceba que é um Dockerfile focado para desenvolvimento, por isso que ele chama dockerfile.dev. O objetivo é ter um container que tenha uma versão do Node, estou pegando uma versão bem atual, do momento que estou gravando, a 25.6.0.slim, que é baseada
+
+5
+00:01:20.190 --> 00:01:48.450
+no Debian, instalando duas ferramentas, esse PROC PS, para ter o PS disponível quando o Nest vai rodar lá o servidor dele, e o Cursor precisa fazer alguma chamada HTTP pelo terminal. Tem o diretório que vai ser trabalhado dentro do container, o usuário não-root padrão seguro para que nós possamos trabalhar, e o comando que vai rodar no container não é nada de Node, Index.js ou algo do tipo.
+
+6
+00:01:48.450 --> 00:02:12.470
+É apenas um tail-f-dev-null, que é um comando que vai prender o container, ele não vai fazer nada, esperando que eu possa rodar um servidor web, os testes, fazer debugging, então fica um ambiente disponível para que a IA possa fazer o que ela quiser. Então essas escolhas são muito importantes.
+
+7
+00:02:12.470 --> 00:02:38.830
+Também tenho o bind da porta 3.000 na minha máquina para a 3.000 do container, que é onde o servidor web vai rodar. A pasta que nós vamos trabalhar dentro do container, linkada com a pasta do projeto. Estamos com uma configuração de volume, então tudo que vai acontecendo no projeto vai para esse trecho lá dentro do container. E tem a configuração do banco de dados.
+
+8
+00:02:38.830 --> 00:02:58.820
+Eu tenho o Postgres 17 na porta 5 4 3 2 da minha máquina com as configurações de usuário e senha e um health check para que o container do NestJS só esteja de pé ou só suba se o banco de dados estiver ok. Então uma configuração
+
+9
+00:02:58.820 --> 00:03:28.810
+básica e vai ser interessante que nós vamos usar aqueles conceitos que o Wesley passou sobre iniciar o ambiente, derrubar o ambiente, nós vamos pegar toda aquela ideia e deixar configurada também para que a IA não fique rateando, isso vai ser essencial principalmente agora com o docker porque ela pode ficar simbolando de várias formas para tentar fazer um mísero comando para avaliar se alguma coisa está rodando ou para
+
+10
+00:03:28.810 --> 00:03:56.650
+executar algum comando que seja. Às vezes ela erra a pasta, erra o container. Então, nós vamos deixar tudo isso claro e serve como material adicional ao que já foi passado aqui na disciplina. Então, vamos rodar apenas um docker compose up e os containers já vão subir. Na minha máquina estou utilizando o docker desktop. Ele está presente aqui. Não tinha iniciado ele.
+
+11
+00:03:59.400 --> 00:04:24.020
+Uma vez que ele está iniciado, nós podemos rodar o docker-compose-up. Ele vai subir um novo container baseado na imagem do Node e o outro container, a imagem que já vem lá do docker-hub do Postgres. Então, pronto. Vamos ver os logs do banco de dados, mas não temos logs do container do Node. Entrando na pasta do netjs-project,
+
+12
+00:04:25.860 --> 00:04:52.410
+Temos os dois containers como up, eles estão aqui. Então, se eu rodar um docker-compose exec nestjs api-bashing, eu consigo ver todos os arquivos do projeto que estão aqui, então a IA fica livre para rodar o que ela quiser. Esse aqui é o mínimo de um ambiente que nós podemos dar para a IA brilhar e fazer o que é necessário.
+

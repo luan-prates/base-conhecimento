@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:01.180 --> 00:00:31.170
+Bom, pessoal, agora que a gente pegou a ideia em relação ao C1, que é o contexto do sistema, a gente vai aqui para o nosso C2. E o nosso C2, na realidade, ele é chamado de container. E o porquê que a gente chama esse cara de container? Porque container é qualquer coisa que consiga representar o nosso sistema dentro de um determinado escopo,
+
+2
+00:00:31.170 --> 00:00:55.890
+mas que ao mesmo tempo consiga representar outros sistemas, mas de uma forma um pouquinho mais granular aí nesse nosso caso, tá? Então, se você olhar aqui em relação a containers, o que eu tenho em relação a containers aqui nesse meu caso? Eu tenho um container nesse caso, que é um serviço HTTP, se você olhar aqui, ele está desenvolvido em Go, se você olhar aqui, tem até o ícone.
+
+3
+00:00:56.160 --> 00:01:24.090
+tá da marmotinha do Gol. Eu vou mostrar, inclusive, pra vocês que eu configurei todos os nossos prompts pra que ele já gere os ícones, pra ficar um pouquinho mais agradável. E é importante que você consiga entender que isso é um container e essas tracejadas é o nosso limite do nosso sistema, tá? Se você olhar aqui, ó, é o API do serviço com biblioteca de rate limit embutida in process. Exposição de endpoints e middleware HTTP pra checagem de limites. Então, se você perceber agora aqui,
+
+4
+00:01:24.090 --> 00:01:43.590
+eu tô muito mais agora focado indo um pouco mais nos detalhes do que acontece. Por quê? Porque aqui no lado eu tenho uma anotação, que nesse caso coloca modos de armazenamento Redis com script Lua para atomicidade ou InMemory com locks por chave
+
+5
+00:01:43.590 --> 00:02:11.150
+por locks por chave, e aqui eu tenho estratégias, que é janela fixa, token bucket, e eu tenho aqui outro ponto, headers padronizados. Então, basicamente, essa anotação está meio que descrevendo o que eu tenho dentro desse serviço, que são APIs, que no final das contas é uma API, é um contrato que a gente tem em um middleware no final das contas, para que a gente consiga configurar todos esses tipos de coisa.
+
+6
+00:02:11.150 --> 00:02:29.430
+Agora, um ponto interessante aqui, ó, quem que vai chamar aqui? Clientes de outras aplicações podem chamar esse meu sistema. Eu também tenho aqui, ó, coleta de métricas do serviço, que vai ter o Prometheus aqui, e a coleta de métricas dele é HTTP pool. Por quê?
+
+7
+00:02:29.430 --> 00:02:52.160
+Porque nesse caso, a parte de observabilidade, quando você está trabalhando com o Prometheus, não sei se você já teve contato, mas basicamente ele pega métricas do seu sistema, o Prometheus utiliza pool. Não é que você joga suas métricas para o Prometheus, é o contrário, ele vem fazer o scrape das suas métricas. Então, por isso que está aqui, httpool.
+
+8
+00:02:52.160 --> 00:03:09.080
+Outro ponto aqui interessante, se você olhar, eu tenho estado de limitação, ou seja, é onde que eu vou armazenar o estado dos limites em relação aos acessos à plataforma
+
+9
+00:03:09.080 --> 00:03:28.840
+que o Rate Limiting está trabalhando, tá? Ou seja, aqui vai ter contadores e buckets por chave em modo distribuído. E por que é distribuído? Porque eu posso ter um monte de sistemas desse rodando, né? E todos esses sistemas acabam armazenando isso aqui no Redis, nesse caso, tá?
+
+10
+00:03:28.840 --> 00:03:48.030
+E uma outra coisa interessante é que eu também tenho aqui um outro sistema externo, que nesse caso é o OpenTelemetryCollector, e esse sistema, no final das contas, ele fica pegando todos... ele recebe do nosso sistema, na realidade,
+
+11
+00:03:48.030 --> 00:04:09.630
+todos os nossos traces e também poderiam receber as nossas métricas e os nossos logs. Por que o OpenTelemetryCollector não existe somente ele e o Collector disponibiliza os dados para o Prometheus? Isso aqui seria, na realidade, uma forma mais adequada, inclusive, de se fazer.
+
+12
+00:04:09.630 --> 00:04:26.440
+Porém, naquele nosso feature design doc, não está falando isso explicitamente. Então, o que aconteceu? A IA gerou o negócio da forma como estava descrito no nosso sistema. Agora, se no sistema, se naquela descrição a gente estivesse colocando, olha...
+
+13
+00:04:26.440 --> 00:04:53.290
+Toda parte de telemetria, logs, traces e métricas vão ser rodadas a partir do Open Telemetry Collector, e o Prometheus vai ler essas métricas do Open Telemetry Collector, provavelmente a gente teria esse cara chamando esse, ou, eventualmente, somente a gente mandando para um Open Telemetry Collector, e aí o Prometheus poderia nem aparecer, aí depende do nível de granularidade que a gente queria.
+
+14
+00:04:53.290 --> 00:05:04.570
+Então, pessoal, somente para a gente entender essa ideia, a gente está falando de containers. E você vai perceber que é algo bem comum...
+
+15
+00:05:04.960 --> 00:05:34.220
+Se você olhar aqui, onde eu tenho essa setinha apontando para outra, normalmente, nessa setinha, eu posso usar algumas abordagens na hora de comunicar. Por exemplo, aqui está a leitura e atualização. Ou seja, eu estou dizendo que esse cara vai fazer a leitura e atualização desses contadores. Vai falar que esse cara exporta as métricas para o OpenTelemetry. Muitas vezes, eu posso colocar que os clientes usam
+
+16
+00:05:34.220 --> 00:05:54.580
+a plataforma System, tá? Então, ao invés de ter HTTP aqui, eu poderia colocar USAM e, entre parênteses, entre chaves, aqui o HTTP. Tem várias formas de você representar, mas eu acho que o mais importante de tudo isso, de forma geral, é você conseguir bater o olho e entender o que está acontecendo nesse sistema.
+
+17
+00:05:54.580 --> 00:06:17.410
+Para mim, olhando o que é mais contraditório nisso aqui, entre aspas, é o Prometheus consumindo os dados direto da plataforma, sendo que a gente tem um OpenTelemetry Collector aqui pra gente. Beleza? Mas, entendam então que aqui é a nossa visão de container. Então, o container agrupa os principais blocos,
+
+18
+00:06:17.410 --> 00:06:32.930
+são serviços, aplicações, banco de dados, filas, APIs, ele evidencia como esses blocos se comunicam e em quais protocolos, e ele ajuda nas decisões de infraestrutura, escalabilidade e deploy. Isso aqui é interessante, pessoal, porque se você mostrar
+
+19
+00:06:32.930 --> 00:06:51.760
+Esse C2 ali, a gente sabe que a gente está desenvolvendo um SDK, mas no final das contas, eu sei que a galera de DevOps, de infra, vai ter que disponibilizar um Redis para mim. Eu sei que eu vou ter que ter uma forma interessante, inteligente de controlar a forma de como eu vou colocar essas métricas no Open Telemetry Collector.
+
+20
+00:06:51.760 --> 00:07:14.550
+porque necessariamente eu quero trabalhar com sampling, eu não quero mandar 100% das informações para ele, para não ficar pesado para a minha aplicação, então depende muito. Mas o importante é você entender que eu tenho, nesse caso aqui, é o usuário, aqui dentro eu tenho um container, esse cara aqui cinza também é um outro container, mas perceba que ele está
+
+21
+00:07:14.550 --> 00:07:32.970
+fora dos limites da minha aplicação, ou seja, ele é um container externo, tá? E aqui é o limite da nossa aplicação, é o System Boundary. Beleza? Então, aqui estamos aqui, de forma geral, olhando o container, tá? Ou seja, a parte do C2 aqui pra gente.
+

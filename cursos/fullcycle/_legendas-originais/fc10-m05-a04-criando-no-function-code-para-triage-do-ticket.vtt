@@ -1,0 +1,814 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:04.570
+Nesta aula, nós vamos criar o primeiro nó do grafo do nosso workflow.
+
+2
+00:00:04.810 --> 00:00:07.950
+Nós vamos começar a criar o ticket resolution.
+
+3
+00:00:08.630 --> 00:00:14.390
+Nós já sabemos que o start é o primeiro nó. Somos obrigados a declará-lo.
+
+4
+00:00:15.190 --> 00:00:19.210
+Já está presente lá no workflow, no que a gente fez na aula passada.
+
+5
+00:00:19.690 --> 00:00:21.410
+E agora vem o próximo nó.
+
+6
+00:00:21.550 --> 00:00:24.230
+Vai ser o quê? Um agente, uma tool,
+
+7
+00:00:24.470 --> 00:00:28.010
+um function code. Vamos pensar que nós não temos...
+
+8
+00:00:28.830 --> 00:00:30.970
+o ticket ID logo
+
+9
+00:00:31.480 --> 00:00:34.380
+de cara, ou ticket, porque
+
+10
+00:00:36.340 --> 00:00:40.400
+o ticket receptionist vai estar disponível para o usuário manipular
+
+11
+00:00:40.400 --> 00:00:42.900
+através de uma aplicação web ou de um,
+
+12
+00:00:42.940 --> 00:00:46.600
+sei lá, enfim, o que seja. Isso na verdade é só a capa.
+
+13
+00:00:46.820 --> 00:00:51.560
+A questão é que como o atendimento não vai ser feito ali na hora para o usuário,
+
+14
+00:00:51.640 --> 00:00:53.600
+vai ser só informado que o ticket foi aberto,
+
+15
+00:00:53.780 --> 00:01:00.060
+então nós poderíamos imaginar que publica-se numa fila
+
+16
+00:01:03.090 --> 00:01:06.710
+que esses tickets vão sendo criados,
+
+17
+00:01:06.830 --> 00:01:10.170
+então tem um consumidor, pode
+
+18
+00:01:12.500 --> 00:01:16.540
+ler dessa fila, essa fila pode ser um Redis, um RabbitMQ, ou qualquer coisa que seja,
+
+19
+00:01:16.720 --> 00:01:21.140
+na verdade não importa. O consumidor vai ver que tem uma nova mensagem,
+
+20
+00:01:21.180 --> 00:01:23.440
+então ele inicia o runner,
+
+21
+00:01:23.660 --> 00:01:29.570
+como nós já vimos, basta iniciar o runner e passar ali a primeira mensagem,
+
+22
+00:01:29.590 --> 00:01:32.530
+chamando esse agente e o nosso workflow vai começar.
+
+23
+00:01:33.020 --> 00:01:37.080
+É assim que vai acontecer o processo. Então nós não temos o ticket, nós
+
+24
+00:01:38.840 --> 00:01:41.620
+vamos ter que recuperá-lo.
+
+25
+00:01:41.980 --> 00:01:46.080
+E a primeira coisa que nós podemos fazer é analisar a classificação.
+
+26
+00:01:47.780 --> 00:01:53.900
+Como nós temos aqui no modo, a categoria da classificação pode ser algo de billing,
+
+27
+00:01:54.100 --> 00:01:56.660
+de bug, de feature request, de onboarding,
+
+28
+00:01:56.720 --> 00:02:01.480
+um compositive que envolve dois, pode ser um undefined,
+
+29
+00:02:01.480 --> 00:02:04.220
+não conseguimos definir muito bem o que o usuário está falando.
+
+30
+00:02:04.960 --> 00:02:08.600
+um out of scope e um incidente de segurança,
+
+31
+00:02:08.980 --> 00:02:11.950
+também que seria algo que se a gente
+
+32
+00:02:11.950 --> 00:02:16.650
+identificasse que era algo que alguém tentando manipular os
+
+33
+00:02:17.770 --> 00:02:22.630
+agentes para conseguir alguma vantagem, poderíamos enquadrar isso aqui também.
+
+34
+00:02:22.950 --> 00:02:27.470
+Até não definimos ali na lógica do ticket classifier nada em relação a isso.
+
+35
+00:02:27.570 --> 00:02:33.130
+Mas vamos pensar que logo de cara, essas duas aqui, ou o out of scope,
+
+36
+00:02:33.600 --> 00:02:37.680
+como isso está presente lá no System Prompt do Ticket Classifier.
+
+37
+00:02:38.080 --> 00:02:41.860
+Se a gente verificar que a classificação é desse tipo,
+
+38
+00:02:42.240 --> 00:02:45.480
+eu nem preciso fazer nada, não vou precisar mandar para nenhum agente,
+
+39
+00:02:45.540 --> 00:02:49.680
+porque fora de escopo, eu já posso definir uma mensagem padrão que
+
+40
+00:02:50.380 --> 00:02:53.300
+já retorna um resultado.
+
+41
+00:02:54.320 --> 00:02:57.380
+Então, o que eu quero demonstrar aqui é que eu
+
+42
+00:02:57.380 --> 00:03:03.400
+posso fazer uma triagem de acordo com a categoria da classificação.
+
+43
+00:03:03.870 --> 00:03:06.530
+E isso pode ser determinístico,
+
+44
+00:03:06.550 --> 00:03:10.930
+eu não preciso de colocar isso no agente. Então, aqui nós otimizamos.
+
+45
+00:03:10.970 --> 00:03:14.030
+O que nós já podemos verificar não é necessário,
+
+46
+00:03:14.030 --> 00:03:18.170
+levantar o agente, comunicar com o LLM, gastar com tokens e etc.
+
+47
+00:03:19.070 --> 00:03:24.330
+Então, nós vamos criar o primeiro nó depois do start,
+
+48
+00:03:24.410 --> 00:03:26.470
+vai ser um function code.
+
+49
+00:03:26.770 --> 00:03:32.150
+Eu vou criar aqui dentro um node, que
+
+50
+00:03:33.080 --> 00:03:35.060
+é assim que normalmente nós fazemos com...
+
+51
+00:03:35.820 --> 00:03:41.120
+o ADK, e aqui nós vamos colocando as nossas funções. Tudo é Node,
+
+52
+00:03:41.240 --> 00:03:44.300
+mas quando a gente olha para cá, a gente sabe que vai ter essas funções aqui.
+
+53
+00:03:45.080 --> 00:03:46.440
+Eu vou chamá -la de
+
+54
+00:03:47.180 --> 00:03:50.940
+TriageTicketNode.
+
+55
+00:03:53.480 --> 00:03:59.280
+Para que ele seja um Node, precisamos colocar o decorator Node do ADK.
+
+56
+00:04:02.030 --> 00:04:03.590
+Então, de google .adk
+
+57
+00:04:04.740 --> 00:04:10.390
+.workflow import Node. Pronto.
+
+58
+00:04:12.550 --> 00:04:16.770
+Essa função pode ser tanto assíncrona como síncrona,
+
+59
+00:04:16.770 --> 00:04:18.230
+dependendo do que você estiver fazendo.
+
+60
+00:04:18.530 --> 00:04:23.310
+Isso aqui encaixa tudo no que nós já aprendemos em relação aos generators,
+
+61
+00:04:23.790 --> 00:04:29.970
+ao padrão assíncrono, ao async generator, enfim. Então, nós
+
+62
+00:04:31.700 --> 00:04:34.600
+vamos receber aqui o contexto.
+
+63
+00:04:35.670 --> 00:04:39.670
+Imagine isso aqui como se fosse lá aquele tool context, porque
+
+64
+00:04:40.540 --> 00:04:41.920
+logo de cara...
+
+65
+00:04:42.790 --> 00:04:46.270
+Aqui eu não tenho nenhuma entrada de dados que alguém está processando.
+
+66
+00:04:46.290 --> 00:04:48.610
+O start não vai me dar nenhuma informação.
+
+67
+00:04:48.770 --> 00:04:54.750
+Nós poderíamos receber aqui também a saída do nó anterior. Eu não tenho isso.
+
+68
+00:04:55.290 --> 00:04:58.210
+Então o contexto vai me dar acesso ao state,
+
+69
+00:04:58.730 --> 00:05:03.190
+a mensagem do usuário, a qualquer outra informação que eu necessito.
+
+70
+00:05:03.490 --> 00:05:12.220
+Então vamos importá -lo aqui de Google ADK, import context. Pronto. E agora?
+
+71
+00:05:12.800 --> 00:05:15.180
+Como que nós vamos trabalhar com o Ticket ID?
+
+72
+00:05:15.280 --> 00:05:20.660
+Se eu não recebo essa informação via mensagem, eu
+
+73
+00:05:22.380 --> 00:05:27.000
+posso receber via State, o que acaba sendo mais formal.
+
+74
+00:05:27.660 --> 00:05:30.900
+Eu passo o Ticket ID, inclusive esse State,
+
+75
+00:05:31.020 --> 00:05:37.160
+ele vai acabar valendo para toda a sessão que é criada com esse workflow.
+
+76
+00:05:37.620 --> 00:05:42.200
+Então, nós vamos pegar o Ticket ID de...
+
+77
+00:05:43.440 --> 00:05:47.160
+context, state, getTicketId.
+
+78
+00:05:50.660 --> 00:05:54.320
+Nós não sabemos se de fato vai ter um valor,
+
+79
+00:05:54.600 --> 00:06:00.000
+e a gente até poderia já colocar aqui uma validação, mas de qualquer forma,
+
+80
+00:06:00.060 --> 00:06:05.550
+eu já quero tentar pegar o ticket usando lá o meu repo,
+
+81
+00:06:05.730 --> 00:06:08.770
+e tem um getTicket passando esse ticketId.
+
+82
+00:06:09.170 --> 00:06:14.530
+Então como eu tenho operação assíncrona, na verdade acho que é getTicket só.
+
+83
+00:06:16.330 --> 00:06:19.750
+Como tem a operação assíncrona, eu preciso colocar o async aqui.
+
+84
+00:06:21.550 --> 00:06:26.650
+Então, se verificarmos que o ticket não existe,
+
+85
+00:06:26.950 --> 00:06:29.170
+não tem por que nem eu fazer mais nada,
+
+86
+00:06:29.270 --> 00:06:31.070
+não tem nenhuma verificação a ser feita.
+
+87
+00:06:31.410 --> 00:06:37.550
+Então, o que nós fazemos aqui? A ideia de um nó é sempre produzir um evento.
+
+88
+00:06:38.800 --> 00:06:42.750
+É como se fosse o resultado dele.
+
+89
+00:06:43.410 --> 00:06:47.910
+o agente também acaba produzindo um evento no seu retorno. Então,
+
+90
+00:06:47.970 --> 00:06:52.050
+na verdade, todo mundo, todos os componentes do ODK produzem um evento.
+
+91
+00:06:52.130 --> 00:06:56.520
+Só que aqui a gente vai retornar esse evento para valer. Então,
+
+92
+00:06:56.560 --> 00:07:03.120
+a gente vai criar o evento, vou importar ele do lado aqui do context, e
+
+93
+00:07:04.430 --> 00:07:08.440
+aí a mensagem vai no message. Então,
+
+94
+00:07:08.520 --> 00:07:11.900
+podemos colocar aqui ticket não encontrado. Vamos
+
+95
+00:07:13.370 --> 00:07:14.730
+colocar em português.
+
+96
+00:07:16.650 --> 00:07:17.690
+Não encontrado.
+
+97
+00:07:19.500 --> 00:07:23.600
+Poderíamos passar sem interpolar o id, mas não importa.
+
+98
+00:07:24.840 --> 00:07:28.040
+A ideia vai mostrar esse erro exatamente porque
+
+99
+00:07:28.040 --> 00:07:33.370
+das informações do evento não temos aqui o message,
+
+100
+00:07:33.410 --> 00:07:39.060
+mas ele sim é aceito. Tem que ser feita uma atualização,
+
+101
+00:07:39.280 --> 00:07:41.380
+Uma correção na tipagem do evento.
+
+102
+00:07:42.000 --> 00:07:47.010
+Então, dessa forma aqui, nós já temos...
+
+103
+00:07:47.700 --> 00:07:49.680
+Um primeiro nó executando alguma coisa.
+
+104
+00:07:49.880 --> 00:07:52.660
+Então vamos tirar o recepcionista daqui que foi apenas
+
+105
+00:07:52.660 --> 00:07:54.160
+para que a gente pudesse fazer o teste.
+
+106
+00:07:55.440 --> 00:08:00.280
+Então temos a triagem do ticket.
+
+107
+00:08:02.420 --> 00:08:07.240
+Sempre que nós formos criar essas funções, nós vamos sempre colocar node,
+
+108
+00:08:07.300 --> 00:08:12.200
+exatamente para que nós não conflitemos com as tools.
+
+109
+00:08:12.460 --> 00:08:19.040
+Isso aqui também é uma outra convenção. Vale a pena falar. Então
+
+110
+00:08:23.770 --> 00:08:25.070
+vamos...
+
+111
+00:08:27.330 --> 00:08:29.230
+Pegar o nosso agente mais uma vez.
+
+112
+00:08:30.910 --> 00:08:33.270
+Aí aqui, como a gente não vai ter nenhum state,
+
+113
+00:08:33.590 --> 00:08:37.970
+na verdade basta mandar qualquer coisa e dar um enter. Veja só.
+
+114
+00:08:40.120 --> 00:08:41.440
+Start o ticket.
+
+115
+00:08:42.460 --> 00:08:50.640
+Na verdade isso aqui está desatualizado. Vou tentar atualizar do zero.
+
+116
+00:08:52.450 --> 00:08:54.350
+Então, é só mandar qualquer coisa.
+
+117
+00:08:54.890 --> 00:09:00.700
+Aqui nos dois eventos que nós temos, nós não vamos ter...
+
+118
+00:09:01.290 --> 00:09:05.950
+Nem request e nem response para LLM. Não temos nenhum agente envolvido.
+
+119
+00:09:06.170 --> 00:09:10.530
+O function code é totalmente determinístico. Nós
+
+120
+00:09:12.260 --> 00:09:15.720
+podemos avaliar isso aqui. Até mesmo na
+
+121
+00:09:17.870 --> 00:09:20.410
+questão do evento. Está
+
+122
+00:09:27.670 --> 00:09:30.470
+vendo que veio o ticket não encontrado como a
+
+123
+00:09:31.110 --> 00:09:36.930
+primeira parte do conteúdo. Quando nós colocamos o message dessa forma, como
+
+124
+00:09:37.540 --> 00:09:38.580
+ele está presente aqui,
+
+125
+00:09:39.440 --> 00:09:44.670
+aí ele... ele vai colocar dentro do content. A gente consegue passar o content,
+
+126
+00:09:44.830 --> 00:09:48.510
+mas acaba sendo melhor passar o message.
+
+127
+00:09:48.650 --> 00:09:51.990
+Aí dá para colocar aqui um type ignore,
+
+128
+00:09:52.370 --> 00:09:54.830
+para ele não ficar chiando com isso,
+
+129
+00:09:54.930 --> 00:09:58.930
+ou até mesmo pegar o tipo do erro que
+
+130
+00:09:58.930 --> 00:10:03.800
+o PyLink está verificando e adicionar também esses comentários.
+
+131
+00:10:04.520 --> 00:10:09.920
+Como nós já temos o ticket, podemos fazer já a primeira decisão para o out of scope.
+
+132
+00:10:10.300 --> 00:10:12.870
+Então, depois... Depois que passou esse if,
+
+133
+00:10:12.950 --> 00:10:15.170
+se não retornou nada, eu sei que eu tenho o ticket,
+
+134
+00:10:15.330 --> 00:10:20.290
+nós podemos ver, vamos pegar a classificação e
+
+135
+00:10:21.030 --> 00:10:23.790
+verificar se o
+
+136
+00:10:24.400 --> 00:10:26.900
+classification.category
+
+137
+00:10:27.890 --> 00:10:38.790
+outofscope.
+
+138
+00:10:41.890 --> 00:10:44.010
+Então, se é out of scope,
+
+139
+00:10:44.670 --> 00:10:47.170
+nós vamos retornar uma mensagem.
+
+140
+00:10:48.460 --> 00:10:53.280
+Mas, pensando aqui nesse caso que eu não tenho mais nada a fazer,
+
+141
+00:10:53.340 --> 00:10:56.720
+retornar a mensagem não é a única coisa que eu tenho que fazer.
+
+142
+00:10:58.150 --> 00:11:04.920
+Eu tenho que salvar esse ticket novamente com a
+
+143
+00:11:05.460 --> 00:11:06.620
+resposta,
+
+144
+00:11:08.100 --> 00:11:13.580
+colocando que ele está resolvido, eu preciso fechar esse ticket.
+
+145
+00:11:13.940 --> 00:11:17.000
+O próprio fluxo vai fazer isso.
+
+146
+00:11:17.420 --> 00:11:21.240
+Então... Nós podemos criar aqui uma mensagem,
+
+147
+00:11:21.280 --> 00:11:24.570
+e aí eu tenho uma mensagem já
+
+148
+00:11:29.020 --> 00:11:31.880
+declarada, sim, nós podemos colocar, até
+
+149
+00:11:33.290 --> 00:11:37.990
+com essa anotação de tupla, múltiplas linhas, então tem uma mensagem,
+
+150
+00:11:37.990 --> 00:11:40.090
+o canal exclusivo de suporte da Acme Cloud.
+
+151
+00:11:40.390 --> 00:11:43.410
+identificamos um pedido de suporte na sua mensagem,
+
+152
+00:11:43.450 --> 00:11:44.950
+se precisar de ajuda com a plataforma,
+
+153
+00:11:45.070 --> 00:11:49.610
+descreva o problema e abriremos um novo atendimento.
+
+154
+00:11:50.510 --> 00:11:52.620
+Então, podemos...
+
+155
+00:11:53.150 --> 00:11:59.500
+falar que o ticket response é igual a essa mensagem,
+
+156
+00:11:59.640 --> 00:12:00.740
+agora
+
+157
+00:12:01.800 --> 00:12:06.600
+o ticket status vai estar como resolvido e
+
+158
+00:12:08.620 --> 00:12:09.780
+podemos
+
+159
+00:12:13.300 --> 00:12:16.600
+salvar esse ticket. A
+
+160
+00:12:18.770 --> 00:12:20.550
+gente tem, vamos
+
+161
+00:12:22.020 --> 00:12:24.460
+verificar se a gente tem aqui o update dele,
+
+162
+00:12:24.600 --> 00:12:27.080
+tem o update ticket, mas por que deu erro?
+
+163
+00:12:28.420 --> 00:12:33.030
+Aqui tem que ter, obviamente, o await, mas nós já tínhamos adicionado
+
+164
+00:12:33.550 --> 00:12:38.420
+O async ali. Então, depois de fazer tudo isso,
+
+165
+00:12:38.560 --> 00:12:40.980
+nós enviamos o evento com essa mensagem.
+
+166
+00:12:41.610 --> 00:12:45.860
+Pronto. Aí fica declarado no
+
+167
+00:12:47.330 --> 00:12:48.730
+histórico o que aconteceu.
+
+168
+00:12:49.110 --> 00:12:53.350
+Vamos rodar os dois agentes em conjunto como eles estão na pasta Agents.
+
+169
+00:12:53.370 --> 00:12:57.810
+Nós vamos passar para o ADK Web a pasta Agents. Então,
+
+170
+00:12:57.850 --> 00:13:01.250
+agora vai ter uma leva de agentes a ser utilizado aqui.
+
+171
+00:13:03.500 --> 00:13:07.840
+Então, agora tem uma listinha. Vamos começar pelo ticket Receptionist,
+
+172
+00:13:07.960 --> 00:13:14.420
+e aí eu vou falar assim, quero criar um ticket para falar de novela.
+
+173
+00:13:19.460 --> 00:13:22.760
+Falar de novela. Então é Out of Scope.
+
+174
+00:13:25.600 --> 00:13:31.180
+Pronto, então temos o ID do ticket, agora vamos para o Resolution,
+
+175
+00:13:31.440 --> 00:13:34.930
+e aí como nós já aprendemos como fazer,
+
+176
+00:13:35.250 --> 00:13:40.710
+nós vamos colocar aqui o ticket ID, vai ser igual...
+
+177
+00:13:41.870 --> 00:13:43.570
+ao valor que nós copiamos.
+
+178
+00:13:44.940 --> 00:13:50.000
+Então aqui nós podemos, ele não vai aceitar nada, a
+
+179
+00:13:51.090 --> 00:13:54.590
+gente dar um enter em nada aqui, apenas fazer um envio,
+
+180
+00:13:54.690 --> 00:14:00.750
+então a gente pode só enviar um A. Pronto.
+
+181
+00:14:01.280 --> 00:14:04.440
+Então veja só, esse é um canal exclusivo para
+
+182
+00:14:05.010 --> 00:14:07.770
+suporte da Acme Cloud e etc. É a mesma mensagem.
+
+183
+00:14:08.090 --> 00:14:12.650
+Então o mesmo trecho, aconteceu os dois eventos.
+
+184
+00:14:13.410 --> 00:14:18.670
+E agora nós podemos verificar com o SQLite 3, com
+
+185
+00:14:20.620 --> 00:14:25.300
+o SELECT, acho que quebrou aqui por conta do virtual env, então
+
+186
+00:14:27.160 --> 00:14:31.020
+SELECT asterisco FROM TICKETS, esse
+
+187
+00:14:32.300 --> 00:14:35.140
+aqui é o nosso último, eu vou falar de novo,
+
+188
+00:14:35.220 --> 00:14:38.120
+eu já vi logo de cara, então ele está resolvido, e
+
+189
+00:14:39.080 --> 00:14:42.840
+aqui a mensagem que foi gravada a resposta é essa aqui.
+
+190
+00:14:43.820 --> 00:14:46.720
+Então, olhando para esse cenário agora,
+
+191
+00:14:47.100 --> 00:14:51.180
+o que nós poderíamos fazer aqui além
+
+192
+00:14:53.450 --> 00:14:58.310
+de fazer esse salvamento é um disparo via e -mail ou
+
+193
+00:14:58.310 --> 00:15:03.470
+qualquer tipo de comunicação que seja para que o usuário fosse notificado.
+
+194
+00:15:03.790 --> 00:15:06.370
+Então, quando ele acessasse uma interface,
+
+195
+00:15:07.280 --> 00:15:11.640
+mostraríamos os tickets disponíveis e
+
+196
+00:15:12.180 --> 00:15:16.040
+na hora que ele acessar o ticket, tem ali a mensagem.
+
+197
+00:15:16.040 --> 00:15:19.480
+Nós não estamos fazendo aqui um caso que ele possa continuar...
+
+198
+00:15:19.980 --> 00:15:24.040
+a interagir com esse ticket e aí o suporte continua analisando.
+
+199
+00:15:24.320 --> 00:15:26.700
+Inclusive, é até um bom estudo de caso,
+
+200
+00:15:26.840 --> 00:15:31.200
+uma extensão do que nós vamos fazer aqui neste capítulo.
+
+201
+00:15:31.400 --> 00:15:36.900
+Nós temos muitas coisas que nós poderíamos encaixar nesse agente. Pense, né?
+
+202
+00:15:37.000 --> 00:15:41.820
+Pois bem, então criamos o nosso primeiro nó, que é um function code.
+
+203
+00:15:42.020 --> 00:15:45.420
+Então, vamos dando prosseguimento à nossa resolução do ticket.
+

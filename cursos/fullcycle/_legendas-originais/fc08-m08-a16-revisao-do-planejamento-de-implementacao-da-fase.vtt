@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:03.490
+Nesta aula nós vamos fazer uma análise do
+
+2
+00:00:03.490 --> 00:00:07.150
+que foi decidido no plano de implementação de autenticação.
+
+3
+00:00:07.690 --> 00:00:12.810
+Como eu já havia falado que muitas vezes nós subestimamos os requisitos e
+
+4
+00:00:12.810 --> 00:00:17.630
+nós vimos que a partir disso aqui o quanto de coisa que foi gerado, agora
+
+5
+00:00:18.660 --> 00:00:20.120
+com o nosso plano otimizado,
+
+6
+00:00:20.160 --> 00:00:25.940
+nós temos aqui um arquivo com 700 linhas. Muitas coisas acabam sendo...
+
+7
+00:00:26.580 --> 00:00:30.500
+de dependência entre o step implementation e outras coisas,
+
+8
+00:00:30.680 --> 00:00:32.580
+mas nós temos muitos detalhes.
+
+9
+00:00:32.800 --> 00:00:36.010
+É esse tipo de plano que nós
+
+10
+00:00:36.010 --> 00:00:40.110
+queremos criar para que nós tenhamos essa assertividade.
+
+11
+00:00:40.710 --> 00:00:44.110
+E mesmo assim, ainda vão ter coisas depois.
+
+12
+00:00:44.190 --> 00:00:47.370
+Nós já entendemos que a IA vai gerar código,
+
+13
+00:00:47.710 --> 00:00:53.070
+esse código precisa ser revisto, precisa ser analisado por você, para
+
+14
+00:00:53.900 --> 00:00:57.470
+que você, de fato, tenha... a última voz,
+
+15
+00:00:57.630 --> 00:01:00.390
+a última palavra, para ver se aquilo, de fato,
+
+16
+00:01:00.490 --> 00:01:06.110
+está alinhado com o que deveria ser implementado. Mas a questão é que,
+
+17
+00:01:06.170 --> 00:01:09.550
+fazendo todo esse processo que nós fizemos até agora,
+
+18
+00:01:10.300 --> 00:01:13.640
+nós estamos reduzindo aqueles ruídos,
+
+19
+00:01:13.640 --> 00:01:17.520
+aquelas experiências ruins que nós temos com a IA o tempo todo.
+
+20
+00:01:17.660 --> 00:01:21.980
+Olha só um plano como esse, que divide em três etapas.
+
+21
+00:01:22.020 --> 00:01:25.870
+Nós temos aqui três, quatro, cinco...
+
+22
+00:01:26.380 --> 00:01:32.420
+6, 7, 8, 9, 10, 11, 12 e 13.
+
+23
+00:01:34.580 --> 00:01:38.020
+Nós já vimos isso na aula passada, então nessa parte de dependências.
+
+24
+00:01:38.320 --> 00:01:40.180
+Aqui não temos muitas coisas,
+
+25
+00:01:40.500 --> 00:01:47.530
+mas lembra daquele parâmetro que nós definimos do size constraint?
+
+26
+00:01:54.520 --> 00:02:00.020
+Nós temos um máximo de 5 decisões técnicas por SI e um máximo de 5 testes.
+
+27
+00:02:00.080 --> 00:02:01.800
+Nós vamos ver que...
+
+28
+00:02:02.060 --> 00:02:06.760
+a implementação de um step implementation vai gastar bastante token,
+
+29
+00:02:06.880 --> 00:02:09.200
+porque nós adicionamos testes,
+
+30
+00:02:09.200 --> 00:02:14.570
+detalhes, mais contexto para que nós tenhamos uma implementação melhor.
+
+31
+00:02:15.150 --> 00:02:17.770
+Aqui até que não vai ser o caso, mas quando ele chegar,
+
+32
+00:02:18.070 --> 00:02:20.370
+essa aqui também é a parte de configuração,
+
+33
+00:02:20.510 --> 00:02:25.770
+temos apenas dois testes, mas sempre ele está obedecendo o parâmetro de 5.
+
+34
+00:02:26.470 --> 00:02:30.460
+Aqui nós... no terceiro nós vamos ter a primeira implementação.
+
+35
+00:02:30.580 --> 00:02:34.440
+Então ele vai criar a entidade, vai ter que definir cada detalhe,
+
+36
+00:02:34.520 --> 00:02:39.540
+vai criar também a entidade do canal, então usuário e canal,
+
+37
+00:02:39.680 --> 00:02:46.300
+depois ele vai gerar migration e vai fazer a configuração no users module.
+
+38
+00:02:47.120 --> 00:02:51.000
+Aí ele vai gerar três testes.
+
+39
+00:02:51.660 --> 00:02:58.260
+Essa granularidade é que vai dar uma precisão maior para o que vai ser gerado.
+
+40
+00:02:58.730 --> 00:03:05.210
+Porque a ideia é que nós façamos a implementação aqui etapa por etapa,
+
+41
+00:03:05.290 --> 00:03:08.950
+permitindo que nós façamos um review melhor,
+
+42
+00:03:09.110 --> 00:03:11.290
+uma verificação melhor. Até passando o método simplify,
+
+43
+00:03:11.810 --> 00:03:17.740
+ele vai ter um contexto menor para poder fazer as correções.
+
+44
+00:03:18.960 --> 00:03:24.240
+E, obviamente, a questão de decidir o quanto você vai levar para uma pull request,
+
+45
+00:03:24.340 --> 00:03:30.380
+para que vá para... a equipe analisar ou vá para a produção,
+
+46
+00:03:30.660 --> 00:03:34.660
+aí vai ser a sua decisão. Nós estamos aqui para discutir isso,
+
+47
+00:03:34.740 --> 00:03:37.700
+mas nós vamos ver que somente a implementação disso
+
+48
+00:03:37.700 --> 00:03:40.800
+aqui vai consumir milhares e milhares de tokens.
+
+49
+00:03:42.070 --> 00:03:45.970
+Vamos pegar aqui o próximo. Vai ser parecido, ele vai definir duas entidades.
+
+50
+00:03:46.690 --> 00:03:51.610
+Então, essa granularidade ficou legal, porque ele define as entidades.
+
+51
+00:03:51.610 --> 00:03:55.070
+As duas entidades correlacionadas, faz os testes.
+
+52
+00:03:55.730 --> 00:03:57.690
+A outra etapa está separadinha.
+
+53
+00:03:58.990 --> 00:04:02.880
+Também tem as dependências, que ele vai analisar muitas coisas,
+
+54
+00:04:02.920 --> 00:04:08.020
+as correlações, o que deveria ser grudado entre um e outro.
+
+55
+00:04:08.900 --> 00:04:11.640
+Temos aqui a parte do registro, que aí vai ter serviço.
+
+56
+00:04:11.760 --> 00:04:15.180
+Então ele vai implementar um serviço de usuário,
+
+57
+00:04:15.300 --> 00:04:20.240
+que vai acessar repositório, etc. Vai ter aqui o modo transação,
+
+58
+00:04:20.360 --> 00:04:22.760
+está correto isso aqui que ele está fazendo,
+
+59
+00:04:22.800 --> 00:04:25.780
+ainda colocou tintinho por tintinho que vai ser feito,
+
+60
+00:04:25.860 --> 00:04:27.320
+então ele tem que criar e salvar o usuário.
+
+61
+00:04:28.990 --> 00:04:32.790
+Derivar o nickname do canal do prefixo do e-mail, porque
+
+62
+00:04:33.560 --> 00:04:36.420
+nós especificamos isso na nossa skill.
+
+63
+00:04:36.940 --> 00:04:43.280
+Então, aqui já vai ter uma carga bem maior. Então, temos testes para a parte de...
+
+64
+00:04:43.280 --> 00:04:47.740
+ele vai gerar um arquivo para trabalhar com essa parte do nickname. Então,
+
+65
+00:04:47.760 --> 00:04:51.100
+ele vai gerar um arquivo utilitário. Então, tem um teste de unidade para ele,
+
+66
+00:04:51.220 --> 00:04:56.540
+um teste de unidade para autenticação. E aqui, veja,
+
+67
+00:04:56.560 --> 00:04:59.910
+temos... de unidade para o serviço de autenticação,
+
+68
+00:05:00.250 --> 00:05:03.270
+que vai olhar ali a questão do register, que ainda não tem o login,
+
+69
+00:05:03.470 --> 00:05:07.730
+mas nós temos também um teste de integração,
+
+70
+00:05:07.930 --> 00:05:11.610
+porque nós precisamos ver como que isso está funcionando com o banco de dados,
+
+71
+00:05:11.710 --> 00:05:16.910
+é essencial. Então, nesse caso, nós temos uma combinação dos múltiplos testes.
+
+72
+00:05:16.910 --> 00:05:22.940
+Nós temos esse tipo de granularidade exatamente por conta do guia de testes, do test guide.
+
+73
+00:05:24.910 --> 00:05:26.710
+porque ele vai ter ali o conhecimento,
+
+74
+00:05:26.930 --> 00:05:30.610
+vai ter a propriedade de falar em cima do nosso projeto,
+
+75
+00:05:30.670 --> 00:05:36.310
+porque nós temos uma skill especialista que foi criada para o nosso projeto.
+
+76
+00:05:38.080 --> 00:05:40.420
+E ainda vai ter o teste end-to-end. Então,
+
+77
+00:05:40.480 --> 00:05:45.660
+ele combinou todos os três testes da pirâmide de testes convencional.
+
+78
+00:05:46.160 --> 00:05:48.740
+Enfim, e aí nós vamos ter as outras partes.
+
+79
+00:05:48.800 --> 00:05:51.500
+Vamos dar uma olhada aqui na parte de modelagem de dados. Então,
+
+80
+00:05:51.580 --> 00:05:55.420
+temos aqui a parte do usuário. Ele vai colocar se está confirmado,
+
+81
+00:05:55.440 --> 00:05:57.980
+justamente pela questão ali, quando faz o registro,
+
+82
+00:05:58.000 --> 00:06:00.660
+precisa confirmar chegando lá no e-mail.
+
+83
+00:06:00.780 --> 00:06:03.360
+A parte do canal, vai ter o nome do canal, o nickname,
+
+84
+00:06:03.620 --> 00:06:05.940
+a descrição, a relação dele com o usuário.
+
+85
+00:06:06.180 --> 00:06:08.420
+Ele sempre está colocando as duas datas de atualização.
+
+86
+00:06:08.520 --> 00:06:12.140
+Isso aqui também seria interessante de ser especificado.
+
+87
+00:06:12.780 --> 00:06:14.440
+Isso aqui seria um requisito de negócio,
+
+88
+00:06:14.500 --> 00:06:16.720
+mas ele já definiu como padrão, não tem problema.
+
+89
+00:06:17.280 --> 00:06:19.000
+Aí a entidade do Refresh Token,
+
+90
+00:06:19.080 --> 00:06:22.400
+porque ele vai sempre trabalhar de modo mais stateful.
+
+91
+00:06:23.020 --> 00:06:26.840
+A do token opaco e agora os contratos da API. Então,
+
+92
+00:06:26.880 --> 00:06:29.800
+tem um barra alfa e barra register que
+
+93
+00:06:29.800 --> 00:06:32.080
+vai ser implementado no Step Implementation 6.
+
+94
+00:06:32.780 --> 00:06:37.960
+Não temos mais nada a passar no header a não ser o application/json e
+
+95
+00:06:38.470 --> 00:06:40.530
+as duas informações no BORI,
+
+96
+00:06:40.610 --> 00:06:44.850
+que precisam ser o e-mail válido e um password com
+
+97
+00:06:44.850 --> 00:06:47.450
+o mínimo de 8 caracteres e o máximo de 128.
+
+98
+00:06:48.250 --> 00:06:51.150
+Ele vai retornar um 201 com o ID e o e-mail.
+
+99
+00:06:51.270 --> 00:06:54.260
+Está ótimo. E os erros? Que estão acontecendo. Perfeito.
+
+100
+00:06:56.000 --> 00:07:00.900
+Aí eu tenho os outros aqui. Esse arquivo fica para que vocês possam fazer.
+
+101
+00:07:01.800 --> 00:07:06.180
+Auditoria, entender, brincar. Brinca muito com essa parte aqui.
+
+102
+00:07:07.300 --> 00:07:09.000
+Adicione outros requisitos.
+
+103
+00:07:09.760 --> 00:07:13.320
+É assim que você vai expandir todo o conhecimento
+
+104
+00:07:13.320 --> 00:07:15.060
+que você está adquirindo aqui nessas aulas.
+
+105
+00:07:15.500 --> 00:07:19.580
+E aí tem o mapa de dependências. Então temos aqui a
+
+106
+00:07:20.150 --> 00:07:22.350
+1 que não vai ter dependência de ninguém.
+
+107
+00:07:23.210 --> 00:07:26.820
+Acho que todo mundo depende da 1. Acho
+
+108
+00:07:29.160 --> 00:07:30.340
+que todo mundo depende da 1,
+
+109
+00:07:30.480 --> 00:07:34.000
+mas aqui nós temos possibilidade de fazer execuções paralelas,
+
+110
+00:07:34.060 --> 00:07:36.950
+como está sendo mostrado aqui,
+
+111
+00:07:37.070 --> 00:07:40.990
+eu poderia colocar vários agentes, mas isso não é assunto aqui do nosso momento,
+
+112
+00:07:41.170 --> 00:07:45.520
+mas aqui embaixo temos o que vai ser entregue,
+
+113
+00:07:45.520 --> 00:07:50.540
+então o registro do usuário com a criação do canal de forma automática,
+
+114
+00:07:50.540 --> 00:07:55.820
+usando atomicidade, o fluxo de confirmação do e-mail,
+
+115
+00:07:55.900 --> 00:07:57.580
+então confirma, faz o resend,
+
+116
+00:07:58.440 --> 00:08:01.660
+E vai expirar em uma hora, porque nós colocamos isso aqui.
+
+117
+00:08:01.940 --> 00:08:03.980
+A IA não tinha especificado esse detalhe também.
+
+118
+00:08:05.110 --> 00:08:07.450
+Login com o token JWT.
+
+119
+00:08:11.750 --> 00:08:13.970
+Temos a rotação do Refresh Token.
+
+120
+00:08:15.440 --> 00:08:17.960
+Agora, esse opaco... Ah,
+
+121
+00:08:24.380 --> 00:08:26.300
+o reset dá 100. Porque
+
+122
+00:08:28.060 --> 00:08:37.270
+o que me levantou aqui, um ponto justamente para a password verification.
+
+123
+00:08:38.090 --> 00:08:41.130
+Esse ponto aqui só me levantou na
+
+124
+00:08:41.130 --> 00:08:45.110
+questão se ele vai implementar um token...
+
+125
+00:08:46.350 --> 00:08:51.950
+JWT opaco, mas a princípio porque nós temos a questão de ser opaco para o e-mail,
+
+126
+00:08:52.030 --> 00:08:55.470
+podemos até perguntar aqui
+
+127
+00:08:56.650 --> 00:08:59.850
+para o Cloud Code, não vamos deixar para depois, vamos
+
+128
+00:09:03.950 --> 00:09:05.010
+perguntar para ele.
+
+129
+00:09:07.720 --> 00:09:09.940
+Nesta linha temos
+
+130
+00:09:10.650 --> 00:09:13.090
+a menção, meu
+
+131
+00:09:15.330 --> 00:09:17.550
+teclado bugou aqui,
+
+132
+00:09:17.650 --> 00:09:23.740
+então temos a menção de um Refresh Token opaco.
+
+133
+00:09:28.790 --> 00:09:31.310
+Não definimos isso
+
+134
+00:09:34.380 --> 00:09:37.840
+nas specs. Vou colocar de forma
+
+135
+00:09:38.450 --> 00:09:40.050
+abreviada.
+
+136
+00:09:41.310 --> 00:09:47.410
+Porque, obviamente, nós tínhamos que ler esse plano, fazer as nossas validações,
+
+137
+00:09:47.430 --> 00:09:51.530
+revisões, antes de começar a fazer a implementação de fato. Então,
+
+138
+00:09:51.550 --> 00:09:56.330
+vamos aguardar o que ele vai falar aqui sobre isso. Inclusive, está usando o Opus,
+
+139
+00:09:56.330 --> 00:10:00.610
+então, pode ler e fazer as inferências dele como ele quiser.
+
+140
+00:10:01.480 --> 00:10:07.720
+Então, boa observação, na decisão 3 foi a decisão sobre estratégia de refresh token,
+
+141
+00:10:08.000 --> 00:10:09.600
+com detecção de roubo,
+
+142
+00:10:09.620 --> 00:10:14.120
+mas não foi definido o formato do token em si, se é opaco ou JWT.
+
+143
+00:10:15.350 --> 00:10:17.450
+Deliverable assume,
+
+144
+00:10:17.970 --> 00:10:19.130
+mas
+
+145
+00:10:19.870 --> 00:10:24.890
+não tem respaldo em nenhuma decisão técnica. Então, existem duas decisões naturais.
+
+146
+00:10:26.100 --> 00:10:31.750
+Nós vamos trabalhar com... Eu quero o formato...
+
+147
+00:10:32.640 --> 00:10:36.240
+JWT, óbvio, nós vamos trabalhar com padrão. Então,
+
+148
+00:10:36.320 --> 00:10:40.900
+ele vai adicionar essa questão e precisa atualizar nesse documento,
+
+149
+00:10:40.900 --> 00:10:47.160
+porque isso aqui pode gerar uma confusão na hora da IA fazer a implementação. Pronto,
+
+150
+00:10:47.160 --> 00:10:49.680
+ele está pedindo para dar um OK.
+
+151
+00:10:49.900 --> 00:10:52.700
+então ele já fez a mudança lá no arquivo de
+
+152
+00:10:52.700 --> 00:10:57.360
+decisões técnicas e aqui vai pedir também para adicionar no sumário.
+
+153
+00:10:57.440 --> 00:11:01.180
+Não tínhamos adicionado isso, é muito importante adicionar.
+
+154
+00:11:02.190 --> 00:11:08.970
+Pronto, agora ele tem que fazer a correção no planejamento do projeto, e
+
+155
+00:11:09.740 --> 00:11:14.160
+acho que onde está escrito opaco, aqui
+
+156
+00:11:15.690 --> 00:11:20.730
+a questão do reset token está certo, aqui também está certo, e
+
+157
+00:11:26.010 --> 00:11:27.310
+aqui está errado. Então,
+
+158
+00:11:27.370 --> 00:11:33.530
+procure mais menções sobre
+
+159
+00:11:34.970 --> 00:11:39.780
+isso no documento. Vou passar aqui,
+
+160
+00:11:40.340 --> 00:11:43.460
+planejamento. Na verdade é a fase 2.
+
+161
+00:11:46.740 --> 00:11:50.650
+ALF e Corrige. Nós
+
+162
+00:11:57.560 --> 00:11:58.580
+temos várias menções.
+
+163
+00:12:02.980 --> 00:12:07.340
+Então não era somente naquele lugar. Ele já rastreou alguns lugares,
+
+164
+00:12:07.520 --> 00:12:09.760
+então ele vai fazer as modificações.
+
+165
+00:12:09.880 --> 00:12:15.490
+Então eu vou só aprovar e olhar o que ele está fazendo de fato.
+
+166
+00:12:15.910 --> 00:12:20.940
+Então ele vai corrigir as menções em JWT e Fresh Talking.
+
+167
+00:12:22.060 --> 00:12:25.740
+Porque o RefreshToken poderia ser usado de forma opaca, não está errado,
+
+168
+00:12:25.980 --> 00:12:30.420
+mas é porque eu quero trabalhar com o RefreshToken no formato de JWT.
+
+169
+00:12:34.390 --> 00:12:35.490
+RefreshToken, ok.
+
+170
+00:12:40.060 --> 00:12:44.960
+Então é importante fazer essas revisões, não subestime o que vai ser gerado.
+
+171
+00:12:45.950 --> 00:12:49.450
+Esses pequenos detalhes fazem total diferença.
+
+172
+00:12:52.420 --> 00:12:57.440
+Nós podemos... Porque o opaco vai precisar existir,
+
+173
+00:12:57.440 --> 00:13:00.460
+mas só para o token...
+
+174
+00:13:05.290 --> 00:13:11.480
+de verificação lá da confirmação, do reset da senha. Então ele está
+
+175
+00:13:13.880 --> 00:13:15.880
+continuando a validar.
+
+176
+00:13:16.910 --> 00:13:23.040
+Pronto, então tem que ter reduzido as menções à questão do opaco.
+
+177
+00:13:23.300 --> 00:13:25.840
+Nós temos aqui apenas 5 aqui em cima.
+
+178
+00:13:26.900 --> 00:13:30.670
+Então ótimo. Vamos fazer uma outra revisão.
+
+179
+00:13:31.400 --> 00:13:36.220
+Eu tinha olhado o contrato da API e ele está bem construído, exceto...
+
+180
+00:13:36.750 --> 00:13:41.930
+por uma situação. Veja só, isso aqui está aqui. Nós temos uma
+
+181
+00:13:42.500 --> 00:13:45.280
+resposta para a confirmação do e -mail,
+
+182
+00:13:45.320 --> 00:13:48.820
+quando tiver um sucesso, e -mail confirmado com sucesso.
+
+183
+00:13:50.360 --> 00:13:54.400
+Isso aqui é redundante, porque se eu tenho o status code 200,
+
+184
+00:13:54.560 --> 00:13:58.600
+já representa o sucesso. Mas se eu não tenho nada para retornar,
+
+185
+00:13:58.640 --> 00:14:03.000
+a boa prática seria utilizar o 204, que é o no content,
+
+186
+00:14:03.080 --> 00:14:05.420
+o borrow da resposta não tem conteúdo.
+
+187
+00:14:06.170 --> 00:14:07.530
+Então isso aqui não está errado,
+
+188
+00:14:07.710 --> 00:14:10.510
+mas acaba se espalhando e virando um padrão
+
+189
+00:14:10.510 --> 00:14:14.590
+que depois pode acarretar a outros problemas.
+
+190
+00:14:15.090 --> 00:14:16.990
+Então isso aqui deve ser corrigido.
+
+191
+00:14:18.200 --> 00:14:24.010
+O nosso planejamento da fase precisa ter essa melhoria.
+
+192
+00:14:24.070 --> 00:14:29.570
+Então aqui em cima eu fiz um prompt para que nós pudéssemos adiantar,
+
+193
+00:14:29.570 --> 00:14:31.470
+falando que no plano de implementação...
+
+194
+00:14:32.200 --> 00:14:36.940
+Temos no contrato da API mensagem redundante quando temos sucesso da operação.
+
+195
+00:14:37.200 --> 00:14:39.020
+Isso não é uma boa prática do REST.
+
+196
+00:14:39.300 --> 00:14:43.920
+Se a operação foi feita com sucesso e não temos nada a retornar na resposta HTTP,
+
+197
+00:14:44.300 --> 00:14:48.300
+podemos usar o 204. Este é apenas um exemplo.
+
+198
+00:14:48.860 --> 00:14:54.020
+Para que a IA não se baseie apenas nisso, me ajude a pensar padrões
+
+199
+00:14:54.860 --> 00:14:58.320
+do REST que deveríamos estar, aqui eu coloquei errado,
+
+200
+00:14:58.340 --> 00:15:02.600
+mas ele vai entender, estar especificados na nossa skill.
+
+201
+00:15:03.120 --> 00:15:06.040
+Para que ela não cometa esses erros, ou seja,
+
+202
+00:15:06.140 --> 00:15:11.300
+Siga as boas práticas do REST. Eu coloquei o modo Opus no máximo com
+
+203
+00:15:12.000 --> 00:15:14.700
+O modo planejamento. E esses modelos são muito bons,
+
+204
+00:15:14.880 --> 00:15:19.060
+Eles são treinados para desenvolver aplicações web.
+
+205
+00:15:19.200 --> 00:15:24.100
+Então, ele identificou cinco convenções que vão adicionar à seleção de status code,
+
+206
+00:15:24.200 --> 00:15:30.240
+Ótimo, a regra do corpo de resposta, Ótimo, o Location header para 201,
+
+207
+00:15:30.460 --> 00:15:32.920
+Isso aqui também é uma boa prática, porque você pode colocar
+
+208
+00:15:33.580 --> 00:15:37.620
+Um header para que ele possa... Qual seria o próximo passo?
+
+209
+00:15:37.840 --> 00:15:40.180
+Isso aqui é mais caminhando ali para...
+
+210
+00:15:40.180 --> 00:15:42.740
+Que eu não quero falar de REST,
+
+211
+00:15:42.800 --> 00:15:47.560
+Mas temos os três níveis de maturidade, isso aqui caminharia para isso.
+
+212
+00:15:48.140 --> 00:15:50.380
+Distinção da ação versus recurso, ok,
+
+213
+00:15:50.520 --> 00:15:56.180
+E template para 204 nos critérios de aceitação.
+
+214
+00:15:56.560 --> 00:16:01.260
+Alguma outra convenção? Não, nós poderíamos adicionar aqui, mas ótimo, já está ok.
+
+215
+00:16:03.470 --> 00:16:09.570
+Então, ele vai fazer a correção. Então, são esses pontos que nós precisamos sempre
+
+216
+00:16:11.680 --> 00:16:13.360
+Nos preocupar.
+
+217
+00:16:14.200 --> 00:16:16.580
+Aí, ele colocou exatamente o que ele vai falar,
+
+218
+00:16:16.880 --> 00:16:20.720
+Status code 200 quando a operação é bem-sucedida.
+
+219
+00:16:21.390 --> 00:16:23.970
+Nós temos que pensar que, mesmo que ela seja treinada,
+
+220
+00:16:24.150 --> 00:16:30.420
+Muitas vezes, ela não tem esse entendimento que nós estamos conversando aqui agora.
+
+221
+00:16:30.500 --> 00:16:33.400
+Então, para 201, é um POST que cria um novo recurso.
+
+222
+00:16:34.140 --> 00:16:36.800
+204, ok. Aí, a regra de ouro.
+
+223
+00:16:36.980 --> 00:16:43.340
+O corpo de uma resposta de sucesso contém representação do dado produzido ou nada. Sim, exatamente.
+
+224
+00:16:43.760 --> 00:16:47.520
+Isso aqui é uma boa prática. Porque, se você está criando um vídeo,
+
+225
+00:16:47.620 --> 00:16:49.820
+Você acaba retornando os dados dele. Então,
+
+226
+00:16:49.860 --> 00:16:52.400
+Em casos específicos aqui, vai criar 201, ok.
+
+227
+00:16:53.160 --> 00:16:58.700
+Aí, o cabeçalho e os endpoints. Nem todo endpoint mapeia para a CRUD de um recurso.
+
+228
+00:16:58.760 --> 00:17:02.500
+Isso que é excelente, que muitos devs acabam confundindo.
+
+229
+00:17:03.220 --> 00:17:07.330
+Não preciso necessariamente ficar me pautando pelo
+
+230
+00:17:07.330 --> 00:17:09.030
+CRUD para poder criar esses recursos.
+
+231
+00:17:09.830 --> 00:17:14.720
+Atualizar o template com essa estrutura. Então,
+
+232
+00:17:14.760 --> 00:17:18.040
+Ele vai acrescentar aqui as mudanças e vai
+
+233
+00:17:18.040 --> 00:17:20.880
+Atualizar também os critérios de aceitação.
+
+234
+00:17:20.880 --> 00:17:26.300
+Ótimo. Então, ok. Bora fazer a atualização. Aqui
+
+235
+00:17:27.580 --> 00:17:31.180
+Nós podemos dar um Enter porque ele não vai implementar nada.
+
+236
+00:17:31.610 --> 00:17:36.290
+Então, teremos uma nova seção de convenções do REST, com
+
+237
+00:17:37.540 --> 00:17:44.210
+Material idêntico ao que foi mostrado anteriormente, e vai atualizar o contrato,
+
+238
+00:17:44.210 --> 00:17:47.170
+A questão do status code, Ótimo.
+
+239
+00:17:48.350 --> 00:17:54.830
+Então, acho que ele fez todas as modificações, talvez tenha alguma mais engatilhada.
+
+240
+00:17:57.340 --> 00:18:00.360
+E aí, com isso, nós não precisamos recriar o
+
+241
+00:18:00.360 --> 00:18:03.800
+Nosso plano de implementação totalmente do zero.
+
+242
+00:18:04.280 --> 00:18:08.570
+Basta chamar a skill e apontar o que nós
+
+243
+00:18:08.570 --> 00:18:11.830
+Queremos que ele faça essa atualização. Então,
+
+244
+00:18:15.210 --> 00:18:16.870
+Enquanto ele está fazendo ali,
+
+245
+00:18:17.050 --> 00:18:19.750
+Nós vamos chamar aqui um plan
+
+246
+00:18:19.750 --> 00:18:22.440
+Phase para atualizar
+
+247
+00:18:22.440 --> 00:18:26.790
+A API do contrato
+
+248
+00:18:27.940 --> 00:18:31.500
+Seguindo as novas diretrizes.
+
+249
+00:18:34.340 --> 00:18:36.440
+Atualize o fase
+
+250
+00:18:37.750 --> 00:18:41.590
+De autenticação. Então, aqui nós já temos...
+
+251
+00:18:42.100 --> 00:18:45.540
+Pronto, poderia até dar um Enter já de forma antecipada.
+
+252
+00:18:46.520 --> 00:18:48.460
+Na verdade, ele já está fazendo, né?
+
+253
+00:18:49.690 --> 00:18:53.250
+Ok, ele acabou fazendo
+
+254
+00:18:53.760 --> 00:18:57.320
+tudo de uma vez só, mas nós poderíamos fazer
+
+255
+00:18:58.090 --> 00:19:02.970
+dessa forma aqui também. Então ele já vai atualizar, nós já teremos tudo, inclusive
+
+256
+00:19:05.980 --> 00:19:10.760
+até melhor do que estava antes, porque na hora que nós estamos fazendo os testes,
+
+257
+00:19:10.760 --> 00:19:15.140
+como ele está fazendo aqui, do E2E, quando eu faço o post para a barra ALF,
+
+258
+00:19:16.590 --> 00:19:21.450
+Forgot Password tem que retornar 1204 sempre, então ótimo.
+
+259
+00:19:22.730 --> 00:19:28.470
+Então ele fez todas as mudanças, que
+
+260
+00:19:30.650 --> 00:19:35.530
+aqui na parte do plano, acho que ele estava também a
+
+261
+00:19:36.200 --> 00:19:42.400
+modificar os arquivos, corrigir os contratos e a seção dos critérios de aceitação.
+
+262
+00:19:42.850 --> 00:19:50.090
+Foi exatamente o que ele fez. Então aqui é correção, correção, aqui já começa...
+
+263
+00:19:50.710 --> 00:19:55.030
+Ele não está mudando, acho que ele não mudou nem a parte dos testes,
+
+264
+00:19:55.050 --> 00:19:57.050
+foi apenas do critério de aceitação mesmo.
+
+265
+00:19:58.210 --> 00:20:01.070
+Mudou também a parte dos testes, aqui na linha 201,
+
+266
+00:20:01.070 --> 00:20:05.460
+vamos colocar aqui, linha 201, na
+
+267
+00:20:06.800 --> 00:20:07.960
+parte dos testes.
+
+268
+00:20:13.300 --> 00:20:17.940
+Já estávamos, a minha preocupação, só se ele não estivesse saindo do padrão,
+
+269
+00:20:17.960 --> 00:20:20.860
+mas ele já estava gerando com os status codes,
+
+270
+00:20:21.120 --> 00:20:23.660
+então agora ele só fez as atualizações,
+
+271
+00:20:23.720 --> 00:20:26.140
+então não é nada novo, ele só fez as correções.
+
+272
+00:20:27.220 --> 00:20:28.880
+necessárias, que
+
+273
+00:20:30.190 --> 00:20:31.290
+foram só algumas.
+
+274
+00:20:31.830 --> 00:20:32.930
+Então pronto,
+
+275
+00:20:33.170 --> 00:20:38.190
+agora temos o nosso plano atualizado com essas correções e
+
+276
+00:20:38.190 --> 00:20:41.670
+é a questão justamente que nós podemos fazer N coisas aqui,
+
+277
+00:20:41.830 --> 00:20:45.310
+mas quanto melhor estiver essa skill de planejamento,
+
+278
+00:20:45.510 --> 00:20:48.270
+melhor será a nossa implementação.
+

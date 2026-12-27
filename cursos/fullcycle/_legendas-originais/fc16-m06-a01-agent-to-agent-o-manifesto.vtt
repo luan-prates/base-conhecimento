@@ -1,0 +1,938 @@
+WEBVTT
+
+1
+00:00:01.620 --> 00:00:05.680
+Olá pessoal, hoje começamos uma etapa importante de nossa jornada de
+
+2
+00:00:05.680 --> 00:00:07.460
+arquitetura de software para sistemas de IA.
+
+3
+00:00:07.860 --> 00:00:10.820
+Vamos falar sobre o Edge-to-Edge, ou Edge-to-Way.
+
+4
+00:00:11.540 --> 00:00:15.960
+Eu uso Edge-to-Edge porque é a forma mais intuitiva de entender a ideia,
+
+5
+00:00:16.140 --> 00:00:21.880
+a gente falando com a gente. Mas pode falar Edge-to-Way que também funciona bem.
+
+6
+00:00:22.520 --> 00:00:26.270
+Enfim, a visão aqui é simples e poderosa.
+
+7
+00:00:26.730 --> 00:00:30.150
+Permitir que agentes de IA colaborem sem que precisem conhecer o framework,
+
+8
+00:00:30.450 --> 00:00:33.590
+a memória, as ferramentas ou a implementação interna do outro.
+
+9
+00:00:33.830 --> 00:00:35.650
+Um agente pode estar em LingGraph,
+
+10
+00:00:35.830 --> 00:00:39.030
+outro pode estar em LingChain ou qualquer outro framework.
+
+11
+00:00:39.270 --> 00:00:45.050
+Pode estar em CrueAI, em Google SDK, enfim, não importa.
+
+12
+00:00:46.430 --> 00:00:49.490
+Pode estar em uma plataforma corporativa e ainda assim
+
+13
+00:00:49.490 --> 00:00:52.130
+todos conseguem conversar por uma fronteira padronizada.
+
+14
+00:00:53.110 --> 00:00:54.530
+Esse é o manifesto da aula,
+
+15
+00:00:54.630 --> 00:00:58.150
+que é sair de agentes isolados e começar a pensar em ecossistemas de agentes.
+
+16
+00:00:58.330 --> 00:01:03.550
+A diferença entre improvisar integrações ponto a ponto e usar um protocolo como
+
+17
+00:01:03.550 --> 00:01:08.730
+o E2A é a diferença entre criar silos e construir uma arquitetura interoperável.
+
+18
+00:01:10.420 --> 00:01:13.720
+Então, primeiro nós vamos entender o problema,
+
+19
+00:01:13.840 --> 00:01:19.560
+o caos N por N de integrações entre agentes antes de existir uma fronteira comum.
+
+20
+00:01:19.820 --> 00:01:22.500
+Depois vamos passar pela timeline real do E2A.
+
+21
+00:01:22.840 --> 00:01:24.160
+que é o anúncio pela Google,
+
+22
+00:01:24.440 --> 00:01:27.720
+doação para Linux Foundation, amadurecimento e especificação.
+
+23
+00:01:27.840 --> 00:01:32.320
+Em seguida, vem uma distinção fundamental, que é A2A versus MCP.
+
+24
+00:01:32.860 --> 00:01:37.160
+Essa é uma das confusões mais comuns de arquitetura de agente hoje.
+
+25
+00:01:37.580 --> 00:01:42.860
+E depois vamos fixar o vocabulário base, agent card, task, message e part.
+
+26
+00:01:43.380 --> 00:01:46.480
+Por fim, fechamos olhando para o ecossistema I26.
+
+27
+00:01:47.220 --> 00:01:49.300
+para entender por que isso deixou de ser só uma
+
+28
+00:01:49.300 --> 00:01:53.560
+ideia experimental e passou a ser discutida como infraestrutura.
+
+29
+00:01:55.620 --> 00:01:56.820
+Vamos ao problema central.
+
+30
+00:01:57.200 --> 00:02:01.210
+Por que precisamos de um protocolo para a gente conversar? Antes do A2A,
+
+31
+00:02:01.270 --> 00:02:04.590
+cada framework ou empresa tendia a criar seu próprio dialeto.
+
+32
+00:02:04.690 --> 00:02:07.030
+Se o agente A precisava falar com o agente B,
+
+33
+00:02:07.190 --> 00:02:11.690
+alguém escrevia um adapter específico. Se depois entrava o agente C,
+
+34
+00:02:11.830 --> 00:02:15.810
+mais adapters. Se entrava o agente D,
+
+35
+00:02:15.930 --> 00:02:19.590
+mais integrações. No pior caso, com integrações direcionais,
+
+36
+00:02:19.590 --> 00:02:22.730
+chegamos a N vezes N, menos uma conexão.
+
+37
+00:02:23.290 --> 00:02:26.290
+Bem, com cinco agentes, isso pode virar...
+
+38
+00:02:26.470 --> 00:02:29.550
+20 relações de integração, com 10 agentes, 90.
+
+39
+00:02:29.690 --> 00:02:33.970
+E o problema não é só a quantidade. Cada adapter precisa entender o vocabulário,
+
+40
+00:02:34.010 --> 00:02:36.650
+os formatos e os comportamentos do agente específico.
+
+41
+00:02:37.450 --> 00:02:41.050
+Esse é o vendor lock-in horizontal.
+
+42
+00:02:41.470 --> 00:02:45.370
+Você fica preso a um dialeto de framework, não porque ele é tecnicamente melhor,
+
+43
+00:02:45.590 --> 00:02:49.470
+mas porque todos os seus agentes já dependem dele para conversar.
+
+44
+00:02:49.770 --> 00:02:52.730
+O A2A entra como uma camada comum de fronteira.
+
+45
+00:02:53.020 --> 00:02:56.100
+Ele não substitui o Langchain, ou o Autogen, ou o Cruear,
+
+46
+00:02:56.100 --> 00:02:58.460
+ou qualquer outro framework com runtime interno.
+
+47
+00:02:58.680 --> 00:03:03.140
+Ele define como o agente expõe capacidades e aceita o trabalho de outro agente.
+
+48
+00:03:04.360 --> 00:03:08.920
+A timeline do A2A é curta, mas ela é muito relevante. Em abril de 2025,
+
+49
+00:03:09.160 --> 00:03:13.640
+Google anunciou o A2A Protocol com mais de 50 parceiros iniciais.
+
+50
+00:03:13.780 --> 00:03:15.720
+Dois meses depois, em junho de 2025,
+
+51
+00:03:16.000 --> 00:03:18.940
+Veio o movimento mais importante do ponto de vista de governança.
+
+52
+00:03:19.040 --> 00:03:20.720
+O projeto foi levado para a Linux Foundation.
+
+53
+00:03:21.280 --> 00:03:26.120
+Com a transferência da especificação SDK e Turing. Isso muda a percepção do mercado.
+
+54
+00:03:26.360 --> 00:03:29.220
+O gateway deixa de parecer apenas uma iniciativa de um
+
+55
+00:03:29.220 --> 00:03:32.180
+fornecedor e passa a operar sob uma governança aberta,
+
+56
+00:03:32.200 --> 00:03:36.100
+com participação de grandes empresas de cloud, software, cooperativa e integração.
+
+57
+00:03:36.480 --> 00:03:39.540
+No primeiro ciclo de maturação, a especificação evolui,
+
+58
+00:03:39.600 --> 00:03:42.600
+a autenticação ganha forma mais padronizada e a versão
+
+59
+00:03:42.600 --> 00:03:44.980
+1.0 marca uma fase de estabilidade maior.
+
+60
+00:03:46.130 --> 00:03:47.790
+No marco de um ano,
+
+61
+00:03:47.890 --> 00:03:51.310
+a Linux Foundation reporta mais de 150 organizações apoiando o
+
+62
+00:03:51.310 --> 00:03:54.490
+padrão e mais de 22 mil stars no repositório.
+
+63
+00:03:54.810 --> 00:03:58.830
+Não decore o patch version do SDK, porque isso muda rápido.
+
+64
+00:03:58.970 --> 00:04:01.090
+O que importa aqui é a trajetória. Anúncio,
+
+65
+00:04:01.130 --> 00:04:04.510
+governança aberta, amadurecimento da spec e adoção enterprise.
+
+66
+00:04:06.490 --> 00:04:11.290
+Este é um dos slides que eu gosto mais aqui, um dos mais importantes aqui da aula.
+
+67
+00:04:11.770 --> 00:04:15.390
+Por que 2A e MCP são confundidos o tempo todo?
+
+68
+00:04:16.470 --> 00:04:21.370
+A forma simples de separar é pensar no eixo. MCP fica no eixo vertical.
+
+69
+00:04:21.690 --> 00:04:24.130
+Um agente ou um modelo usa ferramentas, APIs,
+
+70
+00:04:24.610 --> 00:04:27.830
+bancos de dados, documentos ou funções externas.
+
+71
+00:04:27.830 --> 00:04:29.830
+É o agente consumindo uma capacidade.
+
+72
+00:04:30.010 --> 00:04:33.750
+H-way fica no eixo horizontal, agente falando com agente.
+
+73
+00:04:33.890 --> 00:04:36.390
+Todo o outro lado não é só uma função.
+
+74
+00:04:36.690 --> 00:04:39.970
+Ele pode ter autonomia, estado, ferramentas próprias,
+
+75
+00:04:39.970 --> 00:04:43.510
+contexto próprio e capacidade de participar de uma tarefa de forma mais ativa.
+
+76
+00:04:43.970 --> 00:04:45.450
+Em uma arquitetura real,
+
+77
+00:04:45.650 --> 00:04:46.730
+os dois coexistem.
+
+78
+00:04:46.770 --> 00:04:51.030
+Um agente pode usar A2A para delegar trabalho a outro agente especialista.
+
+79
+00:04:51.090 --> 00:04:56.010
+E esse agente especialista pode usar MCP internamente para acessar Port Grease,
+
+80
+00:04:56.170 --> 00:04:58.170
+uma API corporativa ou sistema de arquivo.
+
+81
+00:04:58.570 --> 00:05:02.690
+A regra de arquitetura é MCP conecta agente a
+
+82
+00:05:02.690 --> 00:05:05.490
+capacidade e A2A conecta agente a agente.
+
+83
+00:05:07.090 --> 00:05:10.690
+Agora vamos fixar o vocabulário que vocês vão
+
+84
+00:05:10.690 --> 00:05:13.730
+ouvir em praticamente toda discussão sobre A2A.
+
+85
+00:05:14.720 --> 00:05:16.560
+O primeiro conceito é o Agent Card.
+
+86
+00:05:17.000 --> 00:05:20.120
+Pense nele como um cartão de visita técnico do agente.
+
+87
+00:05:20.140 --> 00:05:24.100
+Quem ele é, qual endpoint expõe, quais capacidades suporta,
+
+88
+00:05:24.120 --> 00:05:26.600
+como autenticar e quais skills ele oferece.
+
+89
+00:05:26.780 --> 00:05:31.200
+O segundo é a Task. A2A não é só uma chamada efêmera de API.
+
+90
+00:05:31.520 --> 00:05:35.000
+O protocolo trabalha com a ideia de unidade de trabalho.
+
+91
+00:05:35.080 --> 00:05:38.680
+Uma task pode ser criada, acompanhada, atualizada e finalizada.
+
+92
+00:05:39.200 --> 00:05:40.880
+O terceiro conceito é Message.
+
+93
+00:05:42.890 --> 00:05:45.650
+Carregam a conversa ou o contexto dentro de uma task.
+
+94
+00:05:45.850 --> 00:05:49.930
+Elas podem ir de um cliente para o agente ou do agente para o cliente.
+
+95
+00:05:50.370 --> 00:05:52.590
+O quarto conceito é parte.
+
+96
+00:05:52.850 --> 00:05:55.090
+Uma mensagem não precisa ser só texto.
+
+97
+00:05:55.330 --> 00:05:58.470
+Ela pode ser composta por partes, texto, arquivo,
+
+98
+00:05:58.510 --> 00:06:02.430
+dados estruturados ou referências. Quando falamos de estados,
+
+99
+00:06:02.490 --> 00:06:05.690
+vou usar termos simples como submit, work e completed.
+
+100
+00:06:06.870 --> 00:06:12.130
+Mas na spec V1.0, os nomes aparecem no formato.
+
+101
+00:06:12.540 --> 00:06:14.680
+task_underscore_state_underscore_submitted,
+
+102
+00:06:14.940 --> 00:06:17.920
+ou task_underscore_state_underscore_working,
+
+103
+00:06:18.080 --> 00:06:20.460
+task_underscore_state_underscore_completed,
+
+104
+00:06:20.680 --> 00:06:24.500
+e assim por diante. Mais adiante, também vamos falar de artifacts,
+
+105
+00:06:24.620 --> 00:06:29.240
+que são uma forma comum de devolver resultados de uma task.
+
+106
+00:06:31.760 --> 00:06:36.280
+Bem, pessoal, aqui a gente está falando de wire format, tá?
+
+107
+00:06:36.460 --> 00:06:42.750
+A decisão importante é... O A2A não tenta reinventar toda a pilha de transporte.
+
+108
+00:06:42.750 --> 00:06:45.890
+Ele define uma semântica de colaboração entre agentes e
+
+109
+00:06:45.890 --> 00:06:49.410
+essa semântica pode trafegar por bytes diferentes.
+
+110
+00:06:50.030 --> 00:06:55.350
+O primeiro caso é o JSON-RPC, que é familiar, leve e fácil de inspecionar em logs,
+
+111
+00:06:55.490 --> 00:06:59.470
+traces e ferramentas HTTP. O segundo é HTTP mais JSON,
+
+112
+00:06:59.710 --> 00:07:02.430
+mais próximo do estilo REST tradicional.
+
+113
+00:07:03.100 --> 00:07:07.600
+Bom para ambientes como API Gateways e padrões corporativos já existentes.
+
+114
+00:07:07.740 --> 00:07:09.720
+O terceiro é o gRPC,
+
+115
+00:07:09.980 --> 00:07:13.740
+usando protobuf e stream ativo.
+
+116
+00:07:13.820 --> 00:07:16.840
+Últimos sistemas internos de alta performance. Um cuidado.
+
+117
+00:07:17.200 --> 00:07:22.620
+Quando o slide mostra nomes como task/send ou task/subscribe,
+
+118
+00:07:23.080 --> 00:07:25.400
+leia isso como vocabulário conceitual.
+
+119
+00:07:25.640 --> 00:07:29.000
+Na versão 1.0, a fala correta é send message,
+
+120
+00:07:29.280 --> 00:07:34.160
+send streaming message, get task, cancelTask ou subscribeToTask.
+
+121
+00:07:34.760 --> 00:07:40.420
+No Binding Raster, aparecem endpoints como /message2.send,
+
+122
+00:07:40.520 --> 00:07:44.000
+/message2.streams e /tasks/{id}. O
+
+123
+00:07:44.760 --> 00:07:47.900
+ponto principal é mudar o transporte e não mudar a semântica.
+
+124
+00:07:48.200 --> 00:07:52.600
+AgentCard, task, message e part continuam sendo o vocabulário central.
+
+125
+00:07:53.960 --> 00:07:55.660
+Como a gente encontra outro?
+
+126
+00:07:56.500 --> 00:08:02.400
+Pelo AgentCard. A forma mais simples é o padrão /.well-known.
+
+127
+00:08:02.730 --> 00:08:07.770
+O cliente conhece o domínio do agente,
+
+128
+00:08:07.810 --> 00:08:14.350
+faz um get nesse caminho conhecido e recebe o JSON dizendo quem é aquele agente,
+
+129
+00:08:14.410 --> 00:08:19.210
+onde ele atende, quais capacidades suporta, como autenticar e quais skills oferece.
+
+130
+00:08:19.470 --> 00:08:24.370
+A analogia com o OpenID Connect ajuda porque o padrão mental é parecido.
+
+131
+00:08:24.490 --> 00:08:28.150
+Você consulta um endpoint conhecido e recebe metadados
+
+132
+00:08:28.150 --> 00:08:30.810
+que ensinam como interagir com aquele serviço.
+
+133
+00:08:31.020 --> 00:08:33.960
+Mas não é a mesma intensificação, tá, pessoal? É só uma analogia didática.
+
+134
+00:08:34.520 --> 00:08:39.340
+Também é importante entender que /.elnone não é o único caminho possível.
+
+135
+00:08:39.680 --> 00:08:42.520
+Em ambientes enterprise pode haver registros internos,
+
+136
+00:08:42.520 --> 00:08:44.760
+né? Ou seja, catálogos privados, enfim,
+
+137
+00:08:45.340 --> 00:08:49.700
+configuração direta, tá? Agora, se o agent card revelar capacidades sensíveis,
+
+138
+00:08:49.840 --> 00:08:52.060
+endpoints internos ou skills restritas,
+
+139
+00:08:52.060 --> 00:08:55.200
+ele precisa ser protegido com autenticação e autorização, né?
+
+140
+00:08:55.830 --> 00:08:59.110
+A mensagem deste slide é, antes de chamar um agente A2A,
+
+141
+00:08:59.170 --> 00:09:02.230
+você descobre quem ele é pelo agent card.
+
+142
+00:09:03.410 --> 00:09:06.050
+Agora entramos no ciclo de vida da task.
+
+143
+00:09:06.310 --> 00:09:09.350
+A diferença para uma API comum é que
+
+144
+00:09:09.350 --> 00:09:13.410
+uma task A2A pode viver ao longo do tempo.
+
+145
+00:09:13.830 --> 00:09:15.210
+Ela pode começar,
+
+146
+00:09:15.510 --> 00:09:20.450
+trabalhar, pedir mais inputs, exigir autenticação, terminar com sucesso ou falhar.
+
+147
+00:09:20.690 --> 00:09:25.250
+Temos três modos principais de interação. O primeiro é o request/response.
+
+148
+00:09:25.780 --> 00:09:29.600
+útil para tarefas curtas. Na spec v1.0, pessoal,
+
+149
+00:09:29.680 --> 00:09:35.220
+pense em sendMessage ou no REST post /message2.send.
+
+150
+00:09:35.360 --> 00:09:40.760
+O segundo é stream, tá? Aqui o agente devolve eventos incrementais,
+
+151
+00:09:40.780 --> 00:09:42.920
+Normalmente via Server Sent Events,
+
+152
+00:09:43.060 --> 00:09:47.120
+para mostrar progresso ou resultados parciais. Na versão 1.0,
+
+153
+00:09:47.200 --> 00:09:53.200
+pessoal, pense em sendStreamMessage ou em REST post barra message 2.stream.
+
+154
+00:09:53.960 --> 00:09:58.180
+O terceiro é a assinatura assíncrona de updates. Nesse caso,
+
+155
+00:09:58.180 --> 00:10:01.200
+o cliente acompanha o estado da task e registra
+
+156
+00:10:01.200 --> 00:10:03.580
+interesse em notificação de atualização e conclusão.
+
+157
+00:10:04.360 --> 00:10:07.940
+Na fala, a gente vai usar... Gente, é que é importante o seguinte,
+
+158
+00:10:08.060 --> 00:10:11.600
+pessoal. A gente precisa usar, ter os nomes oficiais do estado,
+
+159
+00:10:11.800 --> 00:10:15.460
+tá? Então, quando vocês forem falar, pessoal, usem o test,
+
+160
+00:10:15.620 --> 00:10:21.700
+task.state.submit, task.state.work e por aí vai, tá?
+
+161
+00:10:23.350 --> 00:10:27.070
+Eu acho que isso é importante porque foi uma mudança da versão 0.3,
+
+162
+00:10:27.150 --> 00:10:31.130
+que era das mais utilizadas para essa.
+
+163
+00:10:31.470 --> 00:10:35.570
+E o ponto central é que o A2A torna o trabalho observável,
+
+164
+00:10:35.630 --> 00:10:38.730
+ou seja, você consegue saber se a task que está andando travou,
+
+165
+00:10:38.850 --> 00:10:42.870
+precisa de input, precisa de autenticação e já chegou a um estado terminal.
+
+166
+00:10:45.070 --> 00:10:48.610
+Agora aqui, pessoal, não existe colaboração entre a gente sem confiança.
+
+167
+00:10:48.970 --> 00:10:52.730
+Por isso o H2A não inventa um modelo de autenticação do zero.
+
+168
+00:10:52.950 --> 00:10:56.230
+Ele se apoia em padrões conhecidos no mundo web e enterprise.
+
+169
+00:10:56.970 --> 00:11:02.030
+O AgentCard declara como o cliente deve se autenticar,
+
+170
+00:11:02.150 --> 00:11:06.250
+que é o Bear Token, OAuth 2.0, API Key,
+
+171
+00:11:06.390 --> 00:11:09.810
+OpenID Connect, MTLS, dependendo do caso.
+
+172
+00:11:10.150 --> 00:11:15.950
+Isso é parecido com a forma como APIs ou OpenAPIs já descrevem security schemes.
+
+173
+00:11:16.730 --> 00:11:21.730
+Mas atenção, o AgentCard não deve carregar segredo estático. Ele declara o esquema,
+
+174
+00:11:21.790 --> 00:11:25.850
+a credencial em si é obtida por um fluxo apropriado,
+
+175
+00:11:25.890 --> 00:11:29.890
+tá? Muitas vezes fora do protocolo e enviada nas requisições.
+
+176
+00:11:30.230 --> 00:11:32.830
+Também é importante separar autenticação de autorização.
+
+177
+00:11:33.310 --> 00:11:35.270
+Autenticação responde quem é você.
+
+178
+00:11:35.810 --> 00:11:38.030
+Autorização responde o que você pode fazer.
+
+179
+00:11:38.770 --> 00:11:42.550
+Autorização é a responsabilidade da implementação do servidor do agente,
+
+180
+00:11:42.570 --> 00:11:44.980
+tá? Ele pode considerar skill chamada,
+
+181
+00:11:45.020 --> 00:11:50.040
+ação dentro da task, políticas de dados, tenant, grupo, papel ou scopes off.
+
+182
+00:11:50.680 --> 00:11:53.000
+Ou seja, no fim é isso.
+
+183
+00:11:53.320 --> 00:11:56.700
+A2A padroniza como descobrir e declarar requisito de segurança,
+
+184
+00:11:56.980 --> 00:12:01.400
+mas a política de acesso continua sendo desenho de arquitetura enterprise.
+
+185
+00:12:03.530 --> 00:12:06.510
+Agora vamos falar do ecossistema, e aqui a mensagem é simples.
+
+186
+00:12:06.810 --> 00:12:10.090
+O A2A deixou de ser apenas uma proposta inicial da Google,
+
+187
+00:12:10.210 --> 00:12:14.230
+passou a operar como um projeto de governança aberta da Linux Foundation.
+
+188
+00:12:14.950 --> 00:12:17.230
+No marco de um ano,
+
+189
+00:12:17.410 --> 00:12:21.070
+a Linux Foundation reportou mais de 150 organizações apoiando o padrão,
+
+190
+00:12:21.110 --> 00:12:23.770
+e mais de 22 mil estrelas no repositório.
+
+191
+00:12:24.190 --> 00:12:28.090
+Isso é um sinal importante de tração. Code providers, vendas enterprise,
+
+192
+00:12:28.590 --> 00:12:31.850
+plataformas de agentes e integradores passaram a tratar a
+
+193
+00:12:31.850 --> 00:12:34.210
+E2A como uma peça relevante de interoperabilidade.
+
+194
+00:12:34.750 --> 00:12:38.590
+Sobre SDKs, cuidado com o número exato, porque ele muda rápido.
+
+195
+00:12:38.750 --> 00:12:40.930
+Ou seja, no marco de abril de 2026,
+
+196
+00:12:41.190 --> 00:12:44.810
+a comunicação pública falava de 5 linguagens production-ready.
+
+197
+00:12:45.030 --> 00:12:49.290
+Na documentação atual do projeto, já aparecem SDKs oficiais em 6 linguagens.
+
+198
+00:12:50.990 --> 00:12:56.450
+Também não vale mais comparar com o MCP dizendo que existem só dois SDKs oficiais.
+
+199
+00:12:56.450 --> 00:12:57.690
+Esse número está desautorizado.
+
+200
+00:12:57.950 --> 00:13:01.270
+O ponto não é competir com o MCP por quantidade de SDK.
+
+201
+00:13:01.550 --> 00:13:03.550
+O ponto é que a 2A e o MCP
+
+202
+00:13:03.550 --> 00:13:07.610
+estão amadurecendo peças complementares de arquitetura de agentes.
+
+203
+00:13:08.330 --> 00:13:10.570
+Em produção e adoção pública, pessoal,
+
+204
+00:13:10.630 --> 00:13:14.530
+vemos grandes plataformas de cloud e software corporativo se movendo nessa direção.
+
+205
+00:13:14.670 --> 00:13:17.890
+O importante é tratar exemplos como sinais de ecossistema,
+
+206
+00:13:17.950 --> 00:13:20.950
+não como promessa de compatibilidade universal automática.
+
+207
+00:13:21.460 --> 00:13:25.240
+E sobre o futuro, em vez de especular I3E ou ISO,
+
+208
+00:13:25.340 --> 00:13:28.960
+o próximo passo mais concreto é validação, TCK,
+
+209
+00:13:29.220 --> 00:13:32.400
+ferramenta de inspeção, redices e boas práticas enterprise.
+
+210
+00:13:32.860 --> 00:13:37.260
+Isso é que transforma o protocolo em infraestrutura confiável.
+
+211
+00:13:39.840 --> 00:13:44.860
+Bem, esse slide, pessoal, ele evita o overengineering, tá? E2E é poderoso,
+
+212
+00:13:44.860 --> 00:13:48.700
+mas não é para tudo. Se você só precisa chamar uma ferramenta externa,
+
+213
+00:13:48.700 --> 00:13:50.820
+consultar um banco, buscar um documento,
+
+214
+00:13:50.820 --> 00:13:54.480
+executar uma API ou disparar uma operação bem definida,
+
+215
+00:13:54.520 --> 00:13:56.920
+isso é domínio do MCP, tá? Ou de Tukoli mesmo.
+
+216
+00:13:57.450 --> 00:14:01.610
+O outro lado não é um agente com agenda própria, é uma capacidade.
+
+217
+00:14:02.300 --> 00:14:06.580
+Se a função é sua, dentro do seu próprio runtime,
+
+218
+00:14:06.720 --> 00:14:08.800
+menos ainda. Use o protocolo local mesmo.
+
+219
+00:14:09.100 --> 00:14:11.880
+Não coloque rede, autenticação, agent card,
+
+220
+00:14:12.040 --> 00:14:14.580
+lifecycle de tasks ou de uma chamada de função resolve.
+
+221
+00:14:15.300 --> 00:14:19.060
+Agora, se o sistema é monoagente, H2A também não ajuda muito.
+
+222
+00:14:19.440 --> 00:14:23.220
+H2A começa a fazer sentido quando existe uma fronteira real entre agentes.
+
+223
+00:14:23.340 --> 00:14:26.040
+Outro runtime, outro time, outro domínio,
+
+224
+00:14:26.060 --> 00:14:28.520
+outro fornecedor ou outro sistema com autonomia.
+
+225
+00:14:29.100 --> 00:14:32.620
+A regra prática mais precisa é, se o outro lado tem autonomia,
+
+226
+00:14:32.640 --> 00:14:37.020
+manter estado, negocia contexto ou assume responsabilidade por uma task.
+
+227
+00:14:37.560 --> 00:14:39.520
+Pense em A2A nesse caso.
+
+228
+00:14:39.700 --> 00:14:44.060
+Se o outro lado só expõe uma capacidade com entrada e saída bem definida,
+
+229
+00:14:44.100 --> 00:14:46.080
+pense em MCP ou TUCOL em local mesmo.
+
+230
+00:14:46.960 --> 00:14:48.540
+Bem, pessoal,
+
+231
+00:14:48.890 --> 00:14:54.050
+isso era o que eu queria falar nesse primeiro slide,
+
+232
+00:14:54.190 --> 00:14:55.890
+nessa primeira aula sobre A2A.
+
+233
+00:14:55.910 --> 00:14:58.730
+Nós vamos ter outras aulas, tá? Daqui pra frente. Agora,
+
+234
+00:14:58.790 --> 00:15:03.090
+o mais legal mesmo vai ser os laboratórios, tá? Beleza? Até mais.
+

@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.300
+Nesta aula nós vamos falar sobre plugins.
+
+2
+00:00:03.980 --> 00:00:06.740
+Plugins é um recurso do ADK que
+
+3
+00:00:06.740 --> 00:00:12.100
+permite colocar os hooks dentro de uma classe.
+
+4
+00:00:12.360 --> 00:00:17.880
+Então nós criamos tudo em loco e podemos reusar através dos nossos agentes.
+
+5
+00:00:18.260 --> 00:00:21.740
+Então dentro de um plugin nós podemos colocar before run,
+
+6
+00:00:21.880 --> 00:00:26.200
+before agent, after agent, before model, podemos colocar um conjunto,
+
+7
+00:00:26.990 --> 00:00:28.830
+para atender alguma necessidade.
+
+8
+00:00:28.870 --> 00:00:32.470
+O legal é que a gente vai reusando ele através dos agentes,
+
+9
+00:00:32.490 --> 00:00:35.610
+ele não é específico para um agente.
+
+10
+00:00:35.650 --> 00:00:40.950
+Eu posso criar um plugin e reusar diante de todos os agentes que eu tenho.
+
+11
+00:00:41.930 --> 00:00:46.950
+Ele serve para que nós possamos mudar comportamento, fazer log dos dados,
+
+12
+00:00:47.330 --> 00:00:52.890
+preparar alguma coisa, interferir. Nós falamos isso na aula anterior,
+
+13
+00:00:53.490 --> 00:00:56.490
+olhando para o BeforeModel, por exemplo.
+
+14
+00:00:57.370 --> 00:01:02.150
+Nós podemos ver se um tipo de request vai acontecer.
+
+15
+00:01:02.150 --> 00:01:05.790
+Nós já temos a resposta para ela. Não precisa ir lá para a LLM.
+
+16
+00:01:06.350 --> 00:01:09.470
+Tem também o uso dos eventos, que é muito poderoso.
+
+17
+00:01:09.970 --> 00:01:12.310
+Podemos capturar todos os eventos, fazer log,
+
+18
+00:01:12.590 --> 00:01:15.790
+mudar este evento, adicionar mais dados,
+
+19
+00:01:16.070 --> 00:01:19.550
+adicionar delta de estado, enfim, fazer um monte de coisas. Então,
+
+20
+00:01:19.670 --> 00:01:25.790
+a ideia para mostrar esse plugin funcionando é pegar a ideia da última aula.
+
+21
+00:01:26.300 --> 00:01:28.180
+e criar um plugin para isso.
+
+22
+00:01:28.360 --> 00:01:34.360
+Eu já fiz toda a transformação nesse arquivo aqui de plugins.py com
+
+23
+00:01:36.280 --> 00:01:38.840
+todo o comportamento. É a mesma coisa, porém está em uma classe.
+
+24
+00:01:38.980 --> 00:01:41.680
+Então nós criamos um plugin dando um nome,
+
+25
+00:01:41.840 --> 00:01:46.660
+estendendo de base plugin do próprio ADK, e
+
+26
+00:01:48.260 --> 00:01:52.100
+aí tem que ser definido quais hooks que você vai interceptar.
+
+27
+00:01:52.220 --> 00:01:59.160
+Então tem o beforeModelCallback, afterModelCallback e o afterAgentCallback.
+
+28
+00:01:59.740 --> 00:02:01.080
+todos trabalhando em conjunto.
+
+29
+00:02:01.280 --> 00:02:07.020
+A diferença é que antes nós tínhamos aquela variável das requests pendentes,
+
+30
+00:02:07.040 --> 00:02:13.740
+ela ficava fora, agora ela fica dentro da própria classe para poder gerir.
+
+31
+00:02:13.960 --> 00:02:18.320
+Eu até coloquei o isEmptyResponse fora, mas poderia ficar dentro também.
+
+32
+00:02:18.580 --> 00:02:21.940
+Tem o log que tem que ser colocado e o node, que
+
+33
+00:02:22.450 --> 00:02:25.310
+é aquela mensagem para forçar o modelo a responder alguma coisa.
+
+34
+00:02:25.510 --> 00:02:28.550
+Está fora isso que está fora. Tudo poderia ficar dentro, na verdade, do...
+
+35
+00:02:29.160 --> 00:02:33.420
+plugin se a gente quisesse. Mas agora, a forma de encaixá-lo,
+
+36
+00:02:33.520 --> 00:02:36.140
+eu comentei os hooks que eu tinha feito na aula anterior,
+
+37
+00:02:36.420 --> 00:02:41.140
+a forma de encaixá-lo é no app. E essa é uma diferença interessante,
+
+38
+00:02:41.700 --> 00:02:45.420
+porque uma vez que eu tenho o hook no agente, ele fica preso,
+
+39
+00:02:45.420 --> 00:02:48.980
+apesar de eu poder criar uma função que é reusável,
+
+40
+00:02:49.160 --> 00:02:53.960
+a gente consegue até passar uma lista desses callbacks, mas
+
+41
+00:02:55.630 --> 00:02:59.710
+você acaba fazendo assim, que às vezes é um comportamento mais genérico.
+
+42
+00:03:00.290 --> 00:03:01.830
+E aí você acaba usando,
+
+43
+00:03:01.950 --> 00:03:08.050
+queimando ali a questão do seu hook interno para colocar um callback. Então,
+
+44
+00:03:08.170 --> 00:03:11.510
+um plugin é bem melhor porque nós conseguimos
+
+45
+00:03:11.510 --> 00:03:16.270
+até mesmo testar esse agente sem esses hooks,
+
+46
+00:03:16.550 --> 00:03:23.160
+porque nós podemos levantar apenas o agente, fazer alguns testes diretos. Inclusive,
+
+47
+00:03:23.240 --> 00:03:26.520
+a gente até consegue falar ali para o Odeka Run e o app.
+
+48
+00:03:27.880 --> 00:03:29.320
+Posso até comentar o app.
+
+49
+00:03:29.930 --> 00:03:35.650
+e não usá-lo. Então, nós colocamos aqui plugins e chamamos o plugin.
+
+50
+00:03:35.790 --> 00:03:39.150
+Então, vamos lá para o plugin de retry do modelo.
+
+51
+00:03:41.290 --> 00:03:43.670
+Temos que iniciá-lo dessa forma.
+
+52
+00:03:44.190 --> 00:03:46.490
+Ele vai exigir que eu coloque um nome,
+
+53
+00:03:46.630 --> 00:03:50.630
+mas o nome nós podemos até passar aqui com init.
+
+54
+00:03:52.910 --> 00:03:56.690
+Vamos fazer aqui o self name.
+
+55
+00:03:57.670 --> 00:04:02.410
+Aí podemos dar o nome de Model Retry Plugin.
+
+56
+00:04:03.980 --> 00:04:06.950
+É a identificação dele. Pronto.
+
+57
+00:04:07.560 --> 00:04:09.400
+Então, na verdade,
+
+58
+00:04:09.580 --> 00:04:14.910
+aqui nós podemos colocar o nome igual a nome,
+
+59
+00:04:14.990 --> 00:04:18.870
+porque senão ele vai chiar.
+
+60
+00:04:22.790 --> 00:04:24.090
+Pronto. A
+
+61
+00:04:29.020 --> 00:04:35.440
+gente pode deixar dessa forma aqui o nome ou o próprio nome default. Ok.
+
+62
+00:04:37.750 --> 00:04:41.210
+Então, imaginando que a gente não tem nenhum código como esse aqui,
+
+63
+00:04:41.350 --> 00:04:42.590
+também ia ficar bem melhor.
+
+64
+00:04:43.860 --> 00:04:47.540
+Aí agora vem um pouco da luta. Aqui é aleatório.
+
+65
+00:04:48.080 --> 00:04:55.060
+Eu vou tentar novamente brincar com Ticket Receptionist quando acontecer um retry.
+
+66
+00:04:56.380 --> 00:04:58.080
+Nós vamos ver aqui no terminal.
+
+67
+00:04:58.240 --> 00:05:02.640
+Usando o Gemini 2.5 Flash não é tão difícil de fazer.
+
+68
+00:05:02.840 --> 00:05:07.060
+Deu certo até rápido. Então temos aqui o warning e a primeira tentativa.
+
+69
+00:05:07.160 --> 00:05:09.460
+Nós temos cinco tentativas, são muitas.
+
+70
+00:05:11.720 --> 00:05:13.680
+Então esse comportamento está dentro do plugin.
+
+71
+00:05:13.820 --> 00:05:17.460
+Então imagine situações genéricas que você poderia
+
+72
+00:05:17.460 --> 00:05:19.680
+ir reutilizando através do seu agente,
+
+73
+00:05:19.700 --> 00:05:23.970
+e não somente coisas que você poderia reutilizar.
+
+74
+00:05:26.040 --> 00:05:29.940
+Mas nós podemos usar plugins específicos para aquele agente também.
+
+75
+00:05:30.000 --> 00:05:33.260
+Então tem um comportamento que você quer mudar,
+
+76
+00:05:33.360 --> 00:05:36.380
+alterar, para não ficar usando os hooks.
+
+77
+00:05:36.700 --> 00:05:40.980
+Pode ser até usar os plugins de forma padrão.
+
+78
+00:05:41.400 --> 00:05:46.380
+Porque fica até legal, a gente consegue testar de forma separada,
+
+79
+00:05:46.440 --> 00:05:50.440
+enfim, nós podemos criar a malha de plugins e adicionar no app.
+
+80
+00:05:50.980 --> 00:05:54.780
+E o plugin tem um comportamento diferente de um hook,
+
+81
+00:05:54.920 --> 00:05:57.960
+que enquanto o hook está intrínseco no agente,
+
+82
+00:05:58.000 --> 00:06:04.670
+o plugin é espalhado para todos os agentes daquele app. Então,
+
+83
+00:06:04.730 --> 00:06:08.670
+como nós temos o Ticket Receptionist e o Ticket Classifier,
+
+84
+00:06:09.320 --> 00:06:15.220
+esse plugin vale para ambos. Enquanto em um callback, imagina, eu coloco aqui,
+
+85
+00:06:15.260 --> 00:06:17.800
+se eu quisesse fazer com que esse comportamento fosse padrão
+
+86
+00:06:17.800 --> 00:06:20.640
+para todos os agentes e não usasse plugin,
+
+87
+00:06:20.820 --> 00:06:24.720
+eu teria que colocar sempre todas as funções em todos os agentes.
+
+88
+00:06:24.760 --> 00:06:28.400
+Daria muito trabalho para ficar fazendo até uma
+
+89
+00:06:28.400 --> 00:06:32.200
+lista de quais callbacks nós podemos colocar. Você chega lá no app,
+
+90
+00:06:32.590 --> 00:06:37.570
+declara e pronto. Então, lembra do que nós falamos de o app é o blueprint?
+
+91
+00:06:40.340 --> 00:06:42.500
+Ele cria o contrato,
+
+92
+00:06:42.500 --> 00:06:48.620
+depois o runner fica responsável por espalhar isso para todos os agentes,
+
+93
+00:06:48.620 --> 00:06:55.320
+através da execução do runner. Então, aqui agora nós temos o nosso plugin, ele não é obrigatório,
+
+94
+00:06:55.320 --> 00:06:58.340
+mas eu vou deixar ele aqui como referência para que você lembre do
+
+95
+00:06:58.340 --> 00:07:02.720
+conceito e também possa criar os seus ou até reutilizar esse se você quiser.
+

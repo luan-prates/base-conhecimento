@@ -1,0 +1,1110 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:05.190
+Pessoal, essa aula coloca a gente num lugar bem específico, produção e segurança.
+
+2
+00:00:05.750 --> 00:00:08.710
+Então não é uma aula sobre Docker de forma genérica.
+
+3
+00:00:09.170 --> 00:00:11.550
+Não é como subir um container qualquer,
+
+4
+00:00:11.770 --> 00:00:14.490
+é Docker aplicado ao contexto de MCP,
+
+5
+00:00:14.570 --> 00:00:19.350
+onde a gente precisa empacotar servidor, controlar secrets e isolar processos.
+
+6
+00:00:20.860 --> 00:00:26.060
+Três expressões praticamente definem a trilha inteira.
+
+7
+00:00:26.980 --> 00:00:30.100
+Empacotamento, gerenciamento de secrets e isolamento de processos.
+
+8
+00:00:32.390 --> 00:00:35.990
+E guarda essa ideia aqui desde o começo, pessoal. Em ambiente MCP,
+
+9
+00:00:36.070 --> 00:00:39.550
+o servidor deixa de ser só um script de conversa com o host.
+
+10
+00:00:39.910 --> 00:00:42.470
+Ele passa a ser uma superfície operacional.
+
+11
+00:00:43.150 --> 00:00:48.030
+Ele chama a API, ele acessa o file system, ele conversa com serviços internos,
+
+12
+00:00:48.030 --> 00:00:50.490
+às vezes lê banco, às vezes manipula credenciais, enfim.
+
+13
+00:00:51.370 --> 00:00:56.210
+A gente não tem controle. Então, a pergunta muda. Não é mais só funciona.
+
+14
+00:00:57.820 --> 00:01:00.740
+A pergunta passa a ser, funciona de forma rastreável,
+
+15
+00:01:00.800 --> 00:01:02.680
+editável e segura o suficiente para a produção?
+
+16
+00:01:03.440 --> 00:01:07.200
+Então, o Docker aqui não entra como luxo de DevOps,
+
+17
+00:01:07.460 --> 00:01:12.530
+ele entra como fronteira operacional. Então, vamos lá.
+
+18
+00:01:13.980 --> 00:01:17.180
+A gente vai olhar os pontos que nós vamos passar aqui, é o seguinte,
+
+19
+00:01:17.300 --> 00:01:20.800
+pessoal. Primeiro, nós vamos detalhar as três peças do ecossistema.
+
+20
+00:01:21.210 --> 00:01:24.350
+destacando a diferença crucial entre o toolkit focado em
+
+21
+00:01:24.350 --> 00:01:29.550
+desenvolvimento local e o Docker focado em produção e orquestração.
+
+22
+00:01:30.670 --> 00:01:33.610
+Seguiremos com a engenharia da imagem, ou seja,
+
+23
+00:01:33.630 --> 00:01:35.730
+como estruturar um Dockerfile com multistage,
+
+24
+00:01:35.790 --> 00:01:42.230
+build e usuário no root para reduzir drasticamente a superfície de ataque.
+
+25
+00:01:42.950 --> 00:01:45.970
+E depois trataremos o gerenciamento de secrets,
+
+26
+00:01:46.190 --> 00:01:50.090
+comparando o paradigma headers HTTP com os
+
+27
+00:01:50.090 --> 00:01:56.450
+inseguros de variáveis de ambiente locais no container.
+
+28
+00:01:57.050 --> 00:01:59.950
+Depois nós veremos como o gateway
+
+29
+00:01:59.950 --> 00:02:04.390
+aplica regras de toAlloyList na borda,
+
+30
+00:02:04.390 --> 00:02:07.970
+para bloquear chamadas antes de bater no backend e,
+
+31
+00:02:07.990 --> 00:02:11.410
+obviamente, a mudança de transporte do STDIO para HTTP.
+
+32
+00:02:13.400 --> 00:02:18.020
+Bem, por fim, falaremos sobre os mecanismos de sandboxing no Compose, tá?
+
+33
+00:02:18.420 --> 00:02:24.020
+E revisaremos os principais antepadrões
+
+34
+00:02:24.020 --> 00:02:27.090
+operacionais que você deve evitar. Beleza.
+
+35
+00:02:28.230 --> 00:02:31.270
+Então, contêiner em ambiente MCP, pessoal, como eu disse lá atrás,
+
+36
+00:02:31.350 --> 00:02:34.950
+não é luxo ou capricho de DevOps. É uma barreira de contenção, tá?
+
+37
+00:02:35.790 --> 00:02:37.690
+Por que isso é tão crítico aqui?
+
+38
+00:02:38.220 --> 00:02:41.740
+Porque a IA, pessoal, ela opera as ferramentas de forma autônoma. Ou seja,
+
+39
+00:02:41.920 --> 00:02:44.700
+se a IA gerar um plano de execução inesperado ou
+
+40
+00:02:44.700 --> 00:02:46.600
+for induzida a um ataque de prompt injection,
+
+41
+00:02:46.960 --> 00:02:52.180
+a ferramenta pode receber inputs maliciosos. Primeiro ponto, então,
+
+42
+00:02:52.240 --> 00:02:53.600
+o que a gente tem que fazer? Isolamento.
+
+43
+00:02:54.140 --> 00:02:57.740
+O container encapsula a execução em namespaces de rede,
+
+44
+00:02:57.960 --> 00:03:00.500
+processos e sistemas de arquivo.
+
+45
+00:03:01.070 --> 00:03:04.450
+Se o atacante explora uma vulnerabilidade no seu servidor MCP,
+
+46
+00:03:04.590 --> 00:03:06.410
+ele estará isolado dentro daquele container.
+
+47
+00:03:06.970 --> 00:03:12.210
+Sem acesso direto aos processos ou arquivos do host.
+
+48
+00:03:13.630 --> 00:03:15.690
+Segundo ponto, reprodutibilidade.
+
+49
+00:03:15.870 --> 00:03:19.350
+O código que roda no seu notebook usa a exata mesma imagem,
+
+50
+00:03:19.350 --> 00:03:23.070
+dependências e SEO do CICD e nos contêineres de produção.
+
+51
+00:03:23.390 --> 00:03:27.570
+Isso previne bugs silenciosos causados por divergências de pacotes.
+
+52
+00:03:28.110 --> 00:03:32.590
+Terceiro, file systems e redes restritos. Por padrão,
+
+53
+00:03:32.590 --> 00:03:36.070
+o container não enxerga o disco local nem a rede interna do seu servidor.
+
+54
+00:03:36.170 --> 00:03:37.370
+A menos que você monte volumes,
+
+55
+00:03:37.670 --> 00:03:39.230
+eu configuro o bridge explicitamente.
+
+56
+00:03:39.270 --> 00:03:44.890
+A containerização remove a permissão implícita de acesso aos recursos locais.
+
+57
+00:03:46.890 --> 00:03:50.350
+Gente, o Docker Catalog é o catálogo oficial que
+
+58
+00:03:50.350 --> 00:03:53.590
+centraliza e qualifica servidores MCP prontos para produção.
+
+59
+00:03:54.970 --> 00:03:57.730
+Quando usamos código de terceiros,
+
+60
+00:03:57.730 --> 00:03:59.970
+a pergunta mais importante não é também se funciona.
+
+61
+00:04:00.210 --> 00:04:02.410
+E sim, consigo confiar na procedência desse binário?
+
+62
+00:04:03.030 --> 00:04:07.430
+Aqui entram dois conceitos de segurança de cadetes de suprimentos que o catálogo expõe.
+
+63
+00:04:07.550 --> 00:04:11.250
+Primeiro, a procedência. É a prova criptográfica,
+
+64
+00:04:11.250 --> 00:04:14.550
+é a procedência, que é o provenance.
+
+65
+00:04:14.940 --> 00:04:19.840
+É a prova criptográfica de origem. Ele garante quem gerou a imagem,
+
+66
+00:04:19.940 --> 00:04:22.140
+em qual pipeline do GitHub e DOC ela foi
+
+67
+00:04:22.140 --> 00:04:25.420
+compilada e que nenhuma alteração intermediária foi feita.
+
+68
+00:04:25.860 --> 00:04:29.020
+Segundo é o SBOM, que é o Software Bill of Materials.
+
+69
+00:04:29.140 --> 00:04:31.060
+É a lista de ingredientes da imagem.
+
+70
+00:04:31.340 --> 00:04:35.140
+O SBOM mapeia todas as bibliotecas Python, Node instaladas,
+
+71
+00:04:35.200 --> 00:04:37.320
+dependências transitivas e suas licenças.
+
+72
+00:04:37.500 --> 00:04:40.940
+Se uma vulnerabilidade grave, as famosas SVS,
+
+73
+00:04:41.350 --> 00:04:43.610
+ou divulgada em uma biblioteca específica,
+
+74
+00:04:43.610 --> 00:04:46.410
+o SBOM permite cruzar instantaneamente e descobrir se os
+
+75
+00:04:46.410 --> 00:04:51.370
+seus servidores MCP em execução estão usando a versão vulnerável.
+
+76
+00:04:51.490 --> 00:04:57.450
+Sem precisar, no final, ler código ou planilhas. Em ambientes corporativos,
+
+77
+00:04:57.590 --> 00:05:00.970
+a rastreabilidade baseada em SBOM é indispensável para conformidade,
+
+78
+00:05:01.170 --> 00:05:04.650
+como o SOC 2 e ISO 27001.
+
+79
+00:05:09.380 --> 00:05:12.180
+Agora, precisamos fazer a distinção clara entre o ambiente
+
+80
+00:05:12.180 --> 00:05:13.560
+de desenvolvimento e o ambiente de produção.
+
+81
+00:05:13.860 --> 00:05:15.780
+E o ecossistema Docker resolve ambos.
+
+82
+00:05:16.400 --> 00:05:23.220
+O Docker MCP Desktop Toolkit, pessoal, ele é uma ferramenta local.
+
+83
+00:05:23.620 --> 00:05:27.940
+Ele vive no Docker Desktop, permitindo gerenciar perfis, profiles.
+
+84
+00:05:28.520 --> 00:05:30.820
+Você escolhe servidores do catálogo,
+
+85
+00:05:30.960 --> 00:05:33.940
+clica em rodar e ele altera as configurações do seu cliente local,
+
+86
+00:05:34.340 --> 00:05:36.680
+de forma transparente.
+
+87
+00:05:37.160 --> 00:05:42.540
+É focado em um onboarding rápido de engenheiros e produtividade de desenvolvimento. Já em produção,
+
+88
+00:05:42.720 --> 00:05:45.800
+a conversa muda de figura. Não temos uma interface de desktop,
+
+89
+00:05:46.200 --> 00:05:48.040
+nós rodamos serviços distribuídos em nuvem.
+
+90
+00:05:48.160 --> 00:05:53.860
+E aí entra o Docker MCP Gateway. O Gateway atua como a borda da IA.
+
+91
+00:05:54.380 --> 00:05:59.900
+Ele é o proxy reverso que fica entre o cliente, a LLM, a aplicação que consome,
+
+92
+00:05:59.900 --> 00:06:02.800
+e seu backend de ferramentas, o MCP financeiro,
+
+93
+00:06:02.800 --> 00:06:03.880
+por exemplo, que a gente tem feito.
+
+94
+00:06:04.750 --> 00:06:10.250
+Ele é configurado via arquivo declarativo, que é o ponto YAML,
+
+95
+00:06:10.270 --> 00:06:16.490
+onde declaramos quais servidores existem,
+
+96
+00:06:16.850 --> 00:06:18.690
+como se conectar a eles via HTTP,
+
+97
+00:06:19.070 --> 00:06:21.430
+quais tools estão autorizadas a passar e quais
+
+98
+00:06:21.430 --> 00:06:23.290
+cabeçalhos de segurança devem ser injetados,
+
+99
+00:06:23.310 --> 00:06:26.130
+por exemplo. Isso garante uma função uniforme.
+
+100
+00:06:26.130 --> 00:06:29.610
+As imagens e comportamentos testados no toolkit local são expostos.
+
+101
+00:06:29.610 --> 00:06:32.170
+E protegidos de forma centralizada pelo Gator na nuvem.
+
+102
+00:06:33.350 --> 00:06:35.870
+Agora vamos analisar o esqueleto seguro de Docker
+
+103
+00:06:35.870 --> 00:06:38.090
+file que implementamos para o nosso servidor.
+
+104
+00:06:38.330 --> 00:06:44.190
+Ele usa a melhor prática de multi-stage build. No stage 1, que é o builder,
+
+105
+00:06:44.390 --> 00:06:48.350
+nós instalamos as ferramentas necessárias e compilamos as dependências.
+
+106
+00:06:48.530 --> 00:06:51.430
+Usamos o cache mount do BuildKit,
+
+107
+00:06:51.690 --> 00:06:55.150
+o que significa que o cache do PIP persiste entre
+
+108
+00:06:55.150 --> 00:06:57.730
+builds na máquina do desenvolvedor ou no Continuous Integration,
+
+109
+00:06:58.090 --> 00:07:01.990
+acelerando muito as compilações subsequentes. E no stage 2, que é o runtime,
+
+110
+00:07:02.370 --> 00:07:04.150
+nós começamos com uma imagem limpa.
+
+111
+00:07:04.210 --> 00:07:09.210
+Nós apenas copiamos o resultado compilado do builder. Nenhum compilador,
+
+112
+00:07:09.210 --> 00:07:12.370
+arquivo de log temporário ou cache do pip entra aqui.
+
+113
+00:07:12.630 --> 00:07:15.490
+Isso resulta em uma imagem final extremamente pequena.
+
+114
+00:07:15.730 --> 00:07:18.950
+E aqui mora o coração de segurança da imagem, pessoal. Olha só.
+
+115
+00:07:19.780 --> 00:07:24.720
+User non-root. Ou seja, criamos um usuário do sistema, nesse caso aqui,
+
+116
+00:07:24.800 --> 00:07:27.760
+que é o usuário app. A gente fez até aqui,
+
+117
+00:07:27.780 --> 00:07:33.080
+groupadd, menos r, app. E comercial, né? E dois is comerciais.
+
+118
+00:07:33.080 --> 00:07:35.400
+User ID, menos R, menos G. App,
+
+119
+00:07:35.540 --> 00:07:39.500
+menos U, é o UID do app. Ou seja, a gente...
+
+120
+00:07:39.500 --> 00:07:42.680
+Toda essa linha de comando aqui, pessoal, para quê?
+
+121
+00:07:42.800 --> 00:07:45.160
+Serve para a gente criar um usuário no root.
+
+122
+00:07:45.580 --> 00:07:49.040
+Tão simples quanto isso. Primeiro passo, pessoal, criar um usuário no root.
+
+123
+00:07:50.100 --> 00:07:52.780
+Depois a gente faz um drop privileges. Ou seja,
+
+124
+00:07:52.800 --> 00:07:55.760
+nós alteramos o dono dos arquivos da aplicação.
+
+125
+00:07:55.940 --> 00:07:58.580
+A gente usou o chown, né? Que é o change owner.
+
+126
+00:07:59.040 --> 00:08:03.680
+E declaramos userApp, que é o usuário no root que a gente criou ali em cima.
+
+127
+00:08:03.980 --> 00:08:05.520
+Pessoal, isso aqui é só um exemplo, tá?
+
+128
+00:08:06.420 --> 00:08:10.880
+Inclusive, pessoal, já um spoiler, nós vamos usar esse exemplo no Lab, tá? Esse mesmo exemplo.
+
+129
+00:08:11.480 --> 00:08:16.260
+Mas, enfim, o nome do usuário no root pode ser o que vocês entenderem,
+
+130
+00:08:16.300 --> 00:08:19.000
+né? Ou seja, o importante é seguir esses dois passos, tá? Ou seja,
+
+131
+00:08:19.220 --> 00:08:24.160
+se o container rodar como root padrão, que é a vulnerabilidade muito comum,
+
+132
+00:08:24.240 --> 00:08:28.000
+inclusive, e sofrer um ataque de execução remota de código, um RSE,
+
+133
+00:08:28.540 --> 00:08:32.100
+Por exemplo, o atacante ganha acesso de root ao container,
+
+134
+00:08:32.320 --> 00:08:36.240
+facilitando a quebra de isolamento para invadir o host. Quando no root,
+
+135
+00:08:36.420 --> 00:08:40.620
+o atacante fica restrito a usuários sem privilégios. E para fechar,
+
+136
+00:08:40.640 --> 00:08:42.220
+a gente faz um health check nativo.
+
+137
+00:08:42.300 --> 00:08:47.340
+O orquestrador monitora a rota healthz, que é o health de autorização,
+
+138
+00:08:47.660 --> 00:08:51.260
+periodicamente. Se a thread travar ou o banco de dados cair,
+
+139
+00:08:51.360 --> 00:08:55.450
+o container é marcado como unhealth e reiniciado automaticamente,
+
+140
+00:08:55.550 --> 00:08:58.810
+evitando o cenário do container vivo, mas inoperante.
+
+141
+00:09:01.170 --> 00:09:03.690
+Secrets Management em produção exige que
+
+142
+00:09:03.690 --> 00:09:06.570
+abandonemos práticas frágeis de desenvolvimento.
+
+143
+00:09:06.690 --> 00:09:11.070
+O maior antipatron em containers é injetar credenciais estáticas de banco de
+
+144
+00:09:11.070 --> 00:09:15.330
+dados ou APIs diretamente como variáveis de ambiente no container do back-end.
+
+145
+00:09:15.670 --> 00:09:17.750
+Se o container sofrer uma intrusão,
+
+146
+00:09:17.770 --> 00:09:21.890
+o invasor executa o comando simples como env, olé,
+
+147
+00:09:22.190 --> 00:09:25.190
+o sistema /proc e rouba todas as chaves.
+
+148
+00:09:25.370 --> 00:09:29.810
+A abordagem moderna de borda de IA resolve isso de uma forma elegante,
+
+149
+00:09:29.870 --> 00:09:32.070
+através de autenticação baseada em headers HTTP.
+
+150
+00:09:32.710 --> 00:09:36.510
+O token seguro de produção, que é o BEAR token.
+
+151
+00:09:36.790 --> 00:09:40.170
+É conhecido e gerenciado de forma segura pelo Gator.
+
+152
+00:09:40.650 --> 00:09:43.990
+Nas aquisições enviadas ao servidor MCP remoto,
+
+153
+00:09:44.050 --> 00:09:46.710
+no caso do nosso aqui que a gente vai fazer com o MCP financeiro,
+
+154
+00:09:46.750 --> 00:09:49.510
+o Gator injeta de forma transparente o cabeçalho.
+
+155
+00:09:50.380 --> 00:09:53.380
+No servidor back-end, nós implementamos o middleware.
+
+156
+00:09:54.860 --> 00:09:59.560
+É uma possibilidade, tá? A gente implementa, tipicamente,
+
+157
+00:09:59.620 --> 00:10:00.860
+a gente implementa o middleware HTTP,
+
+158
+00:10:01.240 --> 00:10:05.300
+que é um ALF middleware, que valida se esse token está presente e correto.
+
+159
+00:10:05.500 --> 00:10:10.360
+Qualquer tentativa de requisição que não passe pelo Gator ou use credenciais falsas,
+
+160
+00:10:10.380 --> 00:10:13.880
+fale instantaneamente com o código 4401 notarized. Pessoal,
+
+161
+00:10:13.880 --> 00:10:16.660
+isso aqui é só um exemplo, uma possibilidade de como...
+
+162
+00:10:16.660 --> 00:10:23.020
+de boa prática, tá? Ou seja, as rotas publicadas como barra health z,
+
+163
+00:10:23.220 --> 00:10:28.480
+que são os probes, e metrics, que a gente está usando Prometheus, passam sem toque,
+
+164
+00:10:28.600 --> 00:10:33.440
+mantendo a monitoração viva. Mas os endpoints MCPs estão completamente protegidos.
+
+165
+00:10:33.660 --> 00:10:37.640
+O segredo sensível nunca toca as variáveis de ambiente locais do
+
+166
+00:10:37.640 --> 00:10:39.920
+back-end e nunca é exposto ao cliente LLM.
+
+167
+00:10:41.860 --> 00:10:43.040
+Agora aqui, pessoal,
+
+168
+00:10:43.100 --> 00:10:48.080
+nós consolidamos o comportamento operacional do Docker MCP Gator na borda,
+
+169
+00:10:48.080 --> 00:10:50.560
+que a gente vai...
+
+170
+00:10:50.690 --> 00:10:54.410
+Testar no laboratório com as métricas de conformidade
+
+171
+00:10:54.410 --> 00:10:55.530
+que a gente sabe que é importante.
+
+172
+00:10:56.830 --> 00:11:00.050
+Primeiro, falemos do tool, allow e list.
+
+173
+00:11:00.190 --> 00:11:03.150
+Um servidor MCP pode implementar dezenas de ferramentas.
+
+174
+00:11:03.370 --> 00:11:06.110
+Algumas delas podem ser para fins de auditoria,
+
+175
+00:11:06.170 --> 00:11:09.290
+outras críticas e algumas administrativas de risco elevado.
+
+176
+00:11:09.410 --> 00:11:13.750
+Em vez de expor a API inteira do servidor diretamente ao LLM,
+
+177
+00:11:13.770 --> 00:11:15.470
+o gateway atua como filtro declarativo.
+
+178
+00:11:18.540 --> 00:11:21.160
+No arquivo de catálogo, pessoal, nós declaramos,
+
+179
+00:11:21.240 --> 00:11:24.540
+a gente pode declarar tipo uma rede de tools,
+
+180
+00:11:24.720 --> 00:11:28.040
+apenas com o que está aprovado para ir acessar.
+
+181
+00:11:28.220 --> 00:11:31.660
+Qualquer tentativa do LLM de enumerar ou disparar ferramentas
+
+182
+00:11:31.660 --> 00:11:34.720
+ocultas é rejeitada imediatamente pelo próprio GitHub,
+
+183
+00:11:34.860 --> 00:11:37.460
+sem sequer onerar o back-end.
+
+184
+00:11:40.210 --> 00:11:43.630
+O handshake HTTP end-to-end. Em ambiente local,
+
+185
+00:11:43.810 --> 00:11:47.050
+usamos o transporte via STDIO, entrada e saída padrão de texto.
+
+186
+00:11:47.310 --> 00:11:51.120
+Mas esse modelo não está... não escala para orquestradores de containers, pessoal.
+
+187
+00:11:51.280 --> 00:11:54.980
+Então, super importante a gente fazer o handshake para HTTP.
+
+188
+00:11:55.620 --> 00:11:58.820
+Para rodar em produção, mudamos o transporte do Python,
+
+189
+00:11:59.000 --> 00:12:03.740
+chamando mcp.streamable_http_app.
+
+190
+00:12:03.900 --> 00:12:10.840
+O servidor passa a responder via rede sobre HTTP com o servidor
+
+191
+00:12:12.670 --> 00:12:16.640
+usando streamable. Então, ou seja,
+
+192
+00:12:16.840 --> 00:12:20.200
+essa mudança de transporte viabiliza o deploy em containers isolados,
+
+193
+00:12:20.280 --> 00:12:23.640
+permitindo roteamento seguro por rede,
+
+194
+00:12:23.780 --> 00:12:26.200
+monitoração de pacotes e uso de balanceadores.
+
+195
+00:12:32.650 --> 00:12:33.650
+Agora, pessoal,
+
+196
+00:12:33.710 --> 00:12:38.450
+a segurança em produção funciona sob o conceito de defesa em profundidade.
+
+197
+00:12:38.650 --> 00:12:42.490
+Não confiamos apenas no código Python do servidor MCP, pessoal.
+
+198
+00:12:42.630 --> 00:12:46.110
+Nós configuramos uma aba do Docker para retirar recursos
+
+199
+00:12:46.110 --> 00:12:48.270
+e capabilities que o processo não precisa.
+
+200
+00:12:48.610 --> 00:12:53.150
+No Linux... Mesmo usuários no root podem retirar capacidades,
+
+201
+00:12:53.150 --> 00:12:58.310
+capabilities do kernel. Com a declarativa "-cap -drop=" no docker,
+
+202
+00:12:58.430 --> 00:13:01.770
+nós desabilitamos todas as chamadas administrativas por padrão.
+
+203
+00:13:02.050 --> 00:13:05.550
+Se o servidor precisar apenas ler e processar requisições,
+
+204
+00:13:05.570 --> 00:13:07.370
+ele não tem o direito de alterar o relógio do sistema,
+
+205
+00:13:07.430 --> 00:13:10.370
+gerenciar adaptadores de rede ou interceptar pacotes.
+
+206
+00:13:10.850 --> 00:13:15.230
+Outra barreira fortíssima é o file system read -only, que é o "-read -only".
+
+207
+00:13:15.230 --> 00:13:18.490
+O sistema de arquivos do container é montado como leitura.
+
+208
+00:13:18.750 --> 00:13:22.230
+O processo não pode criar novos arquivos ou alterar códigos existentes.
+
+209
+00:13:22.410 --> 00:13:25.850
+Para passas temporárias essenciais, notamos o volume e memória,
+
+210
+00:13:25.930 --> 00:13:31.290
+que é o "-tmpfs",
+
+211
+00:13:31.290 --> 00:13:34.030
+que é de Temporary File System, barra tempo,
+
+212
+00:13:34.110 --> 00:13:35.670
+que é o arquivo, a pasta que a gente quer fazer.
+
+213
+00:13:35.970 --> 00:13:40.830
+Se o atacante conseguir explorar o processo, ele é incapaz de salvar backdoors,
+
+214
+00:13:41.030 --> 00:13:44.570
+baixar escritos maliciosos ou gravar arquivos executáveis.
+
+215
+00:13:45.190 --> 00:13:49.950
+A rede isolada garante que o container backend só fale com quem precisa,
+
+216
+00:13:49.990 --> 00:13:53.950
+que no caso é o gateway, dentro de uma rede virtual bridge isolada do docking.
+
+217
+00:13:54.360 --> 00:13:56.280
+Por fim, pessoal, limitamos recursos.
+
+218
+00:13:56.740 --> 00:14:00.800
+Se o LLM entrar em um loop recursivo invocando a mesma ferramenta repetidamente,
+
+219
+00:14:01.120 --> 00:14:02.880
+ou se houver um vazamento de memória,
+
+220
+00:14:03.240 --> 00:14:07.260
+as diretivas de limitação de CPU e memória impedem que
+
+221
+00:14:07.260 --> 00:14:10.060
+o servidor MCP degrade a máquina roxa inteira,
+
+222
+00:14:10.140 --> 00:14:15.080
+agindo como proteção contra a negação de serviço, que é o Deny of Service, é o DOS.
+
+223
+00:14:17.350 --> 00:14:19.130
+Bem, pessoal,
+
+224
+00:14:19.930 --> 00:14:21.310
+o ecossistema Docker...
+
+225
+00:14:22.400 --> 00:14:26.780
+ele opera sob o princípio de defaults conservadores e seguros para o padrão.
+
+226
+00:14:26.900 --> 00:14:31.280
+O primeiro default relevante do toolkit do Gateway é o limite de memória.
+
+227
+00:14:31.360 --> 00:14:34.840
+Definir 2 GB de memória máxima previne que loops recursivos de IA
+
+228
+00:14:34.840 --> 00:14:38.720
+ou processamentos pesados de prompts consumam toda a RAM da máquina host.
+
+229
+00:14:39.260 --> 00:14:42.520
+Esse guard -rei operacional acaba forçando o desenvolvedor a
+
+230
+00:14:42.520 --> 00:14:44.980
+estruturar o servidor MCP com paginação e streaming,
+
+231
+00:14:45.220 --> 00:14:46.560
+melhorando a arquitetura global.
+
+232
+00:14:47.260 --> 00:14:49.860
+O segundo é o isolamento padrão de arquivos. Por default,
+
+233
+00:14:50.000 --> 00:14:52.880
+o servidor MCP centralizado tem acesso zero ao file
+
+234
+00:14:52.880 --> 00:14:55.480
+system local do desenvolvedor ou da máquina servidora.
+
+235
+00:14:56.020 --> 00:14:59.420
+Apenas diretórios declarados ativamente e montados sob
+
+236
+00:14:59.420 --> 00:15:00.920
+demanda podem ser lidos pelo IA,
+
+237
+00:15:01.040 --> 00:15:04.500
+reduzindo o vazamento de credenciais locais ou de código -fonte sensíveis.
+
+238
+00:15:04.800 --> 00:15:07.560
+O terceiro é a obrigatoriedade de mais assinadas,
+
+239
+00:15:07.600 --> 00:15:11.480
+garantindo que o container só execute binários confiáveis do catálogo.
+
+240
+00:15:11.720 --> 00:15:15.860
+Por fim, os profiles declarativos evitam o chamado drift de configuração.
+
+241
+00:15:16.150 --> 00:15:17.290
+entre máquinas do time.
+
+242
+00:15:17.650 --> 00:15:21.770
+O default seguro não visa bloquear a produtividade,
+
+243
+00:15:22.090 --> 00:15:25.730
+mas sim remover a possibilidade de falhas ou acessos perigosos dentais.
+
+244
+00:15:27.250 --> 00:15:28.790
+Bem, para
+
+245
+00:15:29.560 --> 00:15:31.240
+fechar, pessoal, a parte técnica,
+
+246
+00:15:31.480 --> 00:15:35.400
+esta é a régua real de revisão de pull requests em engenharia madura.
+
+247
+00:15:35.840 --> 00:15:40.540
+Esses quatro pontos são mandatórios em qualquer code review. Primeiro,
+
+248
+00:15:40.580 --> 00:15:45.520
+use root. Imagem padrão sem definição de use executa como root.
+
+249
+00:15:46.000 --> 00:15:48.860
+A menos que haja justificativa técnica extrema,
+
+250
+00:15:48.880 --> 00:15:51.340
+a imagem deve rodar com o drop de privilégios.
+
+251
+00:15:51.700 --> 00:15:58.020
+Secrets no docfile .com.br Chaves estáticas
+
+252
+00:15:58.020 --> 00:16:01.080
+ou tokens hardcoded nunca devem subir para repositórios.
+
+253
+00:16:01.840 --> 00:16:08.320
+Integre o GitLix ou ferramentas de scan de segredos nos hooks de pré-commit do Git.
+
+254
+00:16:09.780 --> 00:16:11.000
+Copy sem controle.
+
+255
+00:16:11.140 --> 00:16:13.440
+Evite copy indiscriminado sem
+
+256
+00:16:13.440 --> 00:16:18.260
+ter um .dockerignore correspondente.
+
+257
+00:16:18.320 --> 00:16:21.640
+Isso infla o tamanho das imagens copiando pastas .git,
+
+258
+00:16:21.640 --> 00:16:25.120
+pacotes locais .venv e arquivos de ambientes sensíveis,
+
+259
+00:16:25.160 --> 00:16:27.060
+o que aumenta o tempo de deploy e vaza dados.
+
+260
+00:16:27.700 --> 00:16:31.620
+Sem probes de health check. Sem monitoração de rota ativa,
+
+261
+00:16:31.620 --> 00:16:36.300
+você fica cego para falhas em cascata de threads ou deadlocks internos do servidor.
+
+262
+00:16:37.260 --> 00:16:39.940
+Pessoal, no laboratório prático que vamos realizar na sequência,
+
+263
+00:16:39.960 --> 00:16:42.080
+vocês verão cada um desses conceitos transformando-se em
+
+264
+00:16:42.080 --> 00:16:45.560
+comandos reais de auditoria e validação. Bem,
+
+265
+00:16:46.610 --> 00:16:49.770
+resumindo a tese operacional que construímos nesta aula,
+
+266
+00:16:49.950 --> 00:16:53.770
+containerizar servidores MCP não é apenas um empacotamento estético,
+
+267
+00:16:53.890 --> 00:16:55.490
+é a forma que temos de desenhar uma
+
+268
+00:16:55.490 --> 00:16:57.910
+barreira rígida em torno da inteligência artificial.
+
+269
+00:16:58.410 --> 00:17:02.390
+E lembre-se, o Docker MCP Gator centraliza o long list,
+
+270
+00:17:02.470 --> 00:17:07.410
+protege back-end e descansa. O Docker de produção deve ser multistage,
+
+271
+00:17:07.430 --> 00:17:12.310
+não multi, monitorado ativamente. O gerenciamento de segredos é movido para a borda,
+
+272
+00:17:12.310 --> 00:17:16.250
+comunicando-se via HTTP headers com validação de middleware,
+
+273
+00:17:16.250 --> 00:17:18.290
+prevenindo vazamento de variáveis locais.
+
+274
+00:17:18.490 --> 00:17:20.950
+A defesa em profundidade limita CPU,
+
+275
+00:17:21.350 --> 00:17:24.110
+memória e capacidade de queda do processo de execução.
+
+276
+00:17:24.570 --> 00:17:29.430
+Esses conceitos formam a fundação do laboratório prático que vamos fazer.
+
+277
+00:17:30.880 --> 00:17:33.500
+Daqui a pouco vamos colocar a mão na massa e ver isso acontecer.
+

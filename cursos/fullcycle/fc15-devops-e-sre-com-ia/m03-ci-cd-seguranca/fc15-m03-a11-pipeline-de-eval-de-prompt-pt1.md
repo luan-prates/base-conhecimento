@@ -1,0 +1,57 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "DevOps e SRE com IA"
+modulo: "CI/CD & Segurança"
+aula: 11
+titulo: "Pipeline de Eval de Prompt pt1"
+duracao: "13:26"
+status: transcrita
+conteudo_id: 18527
+video_id: "48b55366-5c33-4a8a-8d18-6ba936bb1198"
+temas: []
+---
+
+# Pipeline de Eval de Prompt pt1
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [DevOps e SRE com IA](../fc15-devops-e-sre-com-ia.md) › [CI/CD & Segurança](fc15-m03-ci-cd-seguranca.md)
+
+← [Pipeline de Segurança pt4](../m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) · [Pipeline de Eval de Prompt pt2](../m03-ci-cd-seguranca/fc15-m03-a12-pipeline-de-eval-de-prompt-pt2.md) →
+
+## Transcrição
+
+**[00:01]** Vamos lá, pessoal. Estamos de volta. Vamos para a nossa última pipeline aí que a gente vai construir nessa aula, dessa aula aí do módulo 2, né? Vamos falar um pouco aqui de pipeline de EvolProp. O que é isso, tá, gente? O EvolProp, se vocês notarem, nós temos aqui dentro do nosso security agent. A gente tem um prompt que vai definir o que esse security agent vai fazer. Então, esse prompt foi construído para ele fazer a avaliação dos resultados que chegarem do SonarQube mais o Trivy e te entregar essas avaliações para você conseguir seguir com o seu merge request, com o seu pull request, fazer o merge dele para a sua branch principal, que é a main.
+
+**[00:58]** Então, com esse eval aqui, a gente vai conseguir evitar que alterações nesse prompt possam atrapalhar o resultado da sua avaliação do agent lá no final, depois que ele processa os outputs do SonarQube mais o Trivy. Então, imagine que hoje a gente construiu um prompt, ele está funcionando 100%, está fazendo a avaliação conforme esperado. Aí depois de determinados dias ou momentos, alguém vai lá e altera esse prompt, ele para de fazer essa avaliação. Então, faz essa avaliação de maneira assertiva, né? Ele começa a alucinar, a fazer outras coisas ali que você não definiu no prompt do sistema. Então é aí que entra a parte do eval prompt dentro da pipeline, pra gente evitar... que isso aconteça. Então, prompt degradado.
+
+**[01:51]** Alguém remove alguma coisa de lá de dentro que você escreveu, o modelo começa a fazer coisas que você não pediu, que você não definiu, e isso pode gerar algum problema ali. Então, qualquer solução, a gente vai ter um arquivinho de system.md, que vai ser versionado com o git. Toda vez que alterar, ele vai ser versionado. Alterou um arquivo desse, ele vai disparar o eval automaticamente para aquele arquivo. Legal? É aquele arquivo .md. Então, a gente vai rodar o prompt full, que é um sistema para fazer avaliações desse prompt, que foi com mais de 20 testes aí, né? A gente colocou aqui 20 testes de acurácia, relevância e toxicidade daquele prompt. E eu vou mostrar para vocês aqui como que a gente vai conseguir usar pipeline para fazer essa avaliação de maneira automatizada e rápida.
+
+**[02:44]** O pipeline vai usar um LLM local, o nosso aqui que a gente está usando lá no LLM Studio, igual o nosso agent em Python, o agent de segurança que usamos. E a gente vai conseguir fazer essa avaliação de maneira mais assertiva para evitar problemas com o prompt. Problemas que alguém alterou e aquele prompt para de ser assertivo e o LLM não te entrega o que é necessário ali. Então, vamos lá. O que a gente tem aqui? Prompt version com LLM STD Google. Versionar o prompt com LLM julgando se aquilo que a gente está no prompt, se aqui a gente passar para ele, aquele prompt vai responder de maneira assertiva. Então, basicamente, A demo 2 aqui que a gente criou lá, O nosso serviço, o nosso...
+
+**[03:37]** Nosso avaliador dos outputs, A gente vai avaliar aquele prompt ali e se tiver alguma alteração, A gente vai fazer uma nova avaliação dele. Ok? Então, basicamente, vamos lá, Vamos começar a criar aqui, tá? Então, A gente vai criar uma pasta dentro do nosso projeto que vai chamar Prompt System MD, Beleza? Vamos lá dentro do nosso projeto. Basicamente, o que a gente tem aqui? Se vocês notarem, dentro do agent, A gente tem aqui o prompt que está setado direto. O ideal seria a gente estar referenciando um arquivo de prompt, Que seria esse arquivo que eu estou colocando aqui agora, prompts. Vou colocar essa pastinha, que a gente tem aqui um arquivo de prompts, Que é esse systemd.
+
+**[04:29]** É exatamente aquele mesmo prompt que a gente tem lá no nosso agent, tá bom? E assim por diante. A gente tem esse módulo. Você é um engenheiro. Só que tem em português. E assim por diante. Está tudo descrito aqui. Dentro desse System.md. Se alguém alterar alguma coisa aqui, Por exemplo, tocou P1 de Critical Key para Low. Isso pode afetar diretamente o nosso projeto, A nossa avaliação. Que o LLM vai fazer, Das saídas do Trivy e do SonarQube. Então isso aqui tem que ser alterado de maneira gerenciada e versionada.
+
+**[05:15]** Então é aí que entra. Versionar, Faz a avaliação do prompt. Versionar de novo, Faz uma nova avaliação do prompt com o prompt full. Legal? Para usar o prompt full, a gente tem aqui, Vamos voltar aqui no nosso slidezinho, nós temos aqui, O promptful config, tá bom? Mais o teste -evol.yaml, Que são os casos de teste que a gente vai testar. Então eu tenho aqui um arquivo de configuração já pronto. Vamos voltar lá no nosso terminal. Vou Dar um clear aqui. Vamos fechar aqui. Vamos voltar aqui no nosso repositório. E vamos puxar aqui o promptful.config. Peguei esse promptful.config. Ele é só uma descrição do que o promptful vai fazer.
+
+**[06:07]** Os providers aqui a gente está usando, no caso, o GPT-3.5, Com a API OpenAI aqui, né? A gente está usando o protocolo OpenAI para fazer. Protocolo não, né? O contrato de API OpenAI para fazer, Usando o LL local nosso aqui, com o MacStore aqui, essas coisas configuradas. Os properties. Aqui a gente vai listar todos. No nosso caso, A gente só tem o prompt -system.md, que está aqui. E vamos colocar os testes aqui que vão ser feitos em cima desse prompt. E os testes, A gente tem um arquivo que se chama eval.yaml, Que está até descrito aqui no nosso slide, Que é o eval.yaml. E esse eval.yaml, A gente vai colocar ele dentro aqui de testes. Ok? Então, o que tem nesse arquivo? A descrição de que é esse teste.
+
+**[06:57]** Um input, que é o CVE 2024, backdoor, compressor, e assim por diante. Ele vai fazer a avaliação desse input e vai retornar se a severidade dele é P1, e se inclui, e se não inclui isso aqui. E aqui, várias coisas aqui, se a severidade dele é P2, P3, e assim por diante. Então, você configura... o retorno do LLM, você vai pedir que o LLM retorne aquilo num JSON válido ou qualquer outra coisa. E vai conferir através desse JSON parse aqui se o retorno do LLM foi válido. O que é que meio que você dá? Eu estou mandando... Essa informação. Eu sei que essa informação era do tipo P3.
+
+**[07:42]** Será que o LLM vai retornar o P3 com aquele prompt que eu mandei? Então é aqui que você vai validar isso, se o prompt de fato está sendo efetivo. Mesma coisa aqui em cima. Eu sei que esse sonar cúbico, SQL injection, no endpoint de use, contratação direta e assim por diante, eu sei que a severidade dele é P1. Será que quando o LLM avaliar... Com aquele prompt, com esse system prompt aqui, quando eu mandar esse texto pra ele, ele vai me retornar uma severidade P1. Então é isso que o prompt evolve vai fazer. Entendeu? Então, se a partir do momento que eu troco esse cara aqui, coloco esse cara e retorno aqui um P3, se o LLM retornar outra coisa, tipo assim, se ele retornar outra coisa que não seja o P3, ele vai falhar meu job e vai bloquear o meu...
+
+**[08:33]** O meu versionamento do prompt, o meu merge ali do prompt, ok? Então a gente vai fazer um teste aqui, o primeiro teste subindo esse cara para ver o prompt full fazendo a avaliação dele, tá? Vocês podem usar qualquer outro aqui, qualquer outro provider. Aqui está usando o local, mas você pode usar o OpenAI, pode usar o Drop, e assim por diante, tá? Mas antes disso, a gente tem um outro prompt aqui que a gente vai conseguir gerar o pipeline de Evolve. Deixa eu pegar ele aqui. Vou mostrar aqui para vocês o que é o nosso prompt para gerar o YAML da nossa pipeline de Evolve. Então, gera um GitLab Actions com YAML, e assim por diante, seguindo.
+
+**[09:27]** Aquela mesma estrutura que a gente criou para deploy e security, ok? Vou copiar ela aqui, não vou ler tudo, e depois vocês dão uma olhada com mais calma, que vai ficar disponível para vocês, tá? E a gente vai jogar isso dentro do nosso open code. Aqui está o código, e aqui está o... Gente, sumiu? Terminou, achei. Dentro do open code. Vamos colar aqui, e vamos... Esperar ele gerar o nosso YAML workflow ali, para a gente subir essa última pipeline. Então Vamos ver aqui, já que pensando, ok, gerado, a gente tem um Evolve aqui agora, que vai fazer a instalação do PromptFull, vai fazer o npm install, vai rodar aqui o LM Studio, mandando o arquivo de configuração que a gente colocou aqui embaixo.
+
+**[10:26]** O arquivo de configuração referencia o prompt que a gente quer avaliar, mas as avaliações que ele precisa fazer nele. E depois vai ter um código em Python aqui que vai checar a acurácia daqueles dados. Se 80%, 85%, 0,25% de acurácia, acima de 0,25% a gente tem uma acurácia ok. Se a gente estiver abaixo disso, a gente tem uma acurácia, nosso prompt não está... fazendo o que eu deveria fazer. Ele não está classificando corretamente o que a gente precisava. Ah, detalhe, nosso prompt aqui embaixo tem alguns exemplos também, tá? De input, do que as coisas vão retornar, que a severidade P1 e assim por diante, ok? Então, dentro do prompt vai alguns exemplos também do que acontece. Então, vamos lá. Já coloquei aqui o nosso Evolgator. Vamos fechar essa parte aqui.
+
+**[11:18]** Abrir um novo terminal. Vamos fazer um git checkout -b, subir workflow prompt evolve, ok? Vamos fazer um git add ponto, git commit, subir workflow prompt evolve. A gente já tem esse commit aqui, já estava escrito aqui. Ok? Então, git push origin, subir workflow prompt evolve. E vamos mandar essa branch nova lá para o GitHub. Vamos abrir o GitHub aqui. A gente tem três branches, tá? E a que a gente subiu agora está aqui. Subir workflow prompt eval.
+
+**[12:04]** A partir do momento que eu criar aqui o pull request para essa branch, vamos criar esse pull request aqui agora. Prompt eval. Vamos criar esse pull request. O que a gente tem aqui, tá? o Promptful YAML, que a gente subiu, o Prompt System, os testes aqui do Evol, e aqui tem o Evolgate YAML, que é o nosso workflow. Vamos criar o pull request. Vamos continuar aqui só copiando e colando para a gente ganhar um tempinho. Criar pull request. Automaticamente aqui dentro de Actions, ele vai iniciar dois workflows. O primeiro workflow é o do security, que a gente tinha feito na etapa anterior.
+
+**[12:52]** Eles estão parados aqui. E o workflow acima, que já está rodando, é o de eval do prompt. Então, ele está fazendo aqui a instalação do prompt full. Então, ele usa o npm para fazer a instalação. Deixa ele terminar de fazer aqui. Logo em seguida, tem um job de run. prompt eval, prompt full eval, que ele vai rodar de fato a avaliação daquele prompt em cima daqueles testes que a gente criou, que a gente pediu para ele criar. Deixa ele terminar aqui.
+
+---
+
+← [Pipeline de Segurança pt4](../m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) · [Pipeline de Eval de Prompt pt2](../m03-ci-cd-seguranca/fc15-m03-a12-pipeline-de-eval-de-prompt-pt2.md) →

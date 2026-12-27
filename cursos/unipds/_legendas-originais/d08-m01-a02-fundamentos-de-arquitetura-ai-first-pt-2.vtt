@@ -1,0 +1,1165 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:11.679
+Olá mesa Padrinhas, neste vídeo vamos falar a
+
+00:00:11.679 --> 00:00:16.125
+respeito aí dos fundamentos da arquitetura AI first,
+
+00:00:16.125 --> 00:00:20.045
+falar da teoria, diagramas de referência, e como
+
+00:00:20.045 --> 00:00:23.985
+as diferentes empresas hoje criam e sustentam seus
+
+00:00:24.685 --> 00:00:29.380
+respectivos ecossistemas de arquitetura AI first. No vídeo
+
+00:00:29.380 --> 00:00:33.800
+anterior falamos sobre a diferença entre software determinístico
+
+00:00:34.100 --> 00:00:37.460
+e 1 arquitetura AI first. O critério rápido
+
+00:00:37.460 --> 00:00:40.500
+para que você possa decidir quando vale usar
+
+00:00:40.500 --> 00:00:43.825
+1 agente e também mencionamos os 5 pilares
+
+00:00:43.965 --> 00:00:47.505
+que toda arquitetura e a first precisa considerar
+
+00:00:47.725 --> 00:00:53.645
+não determinismo por design aprovou Gates observabilidade custo
+
+00:00:53.645 --> 00:00:58.640
+e latência além de degradação graciosa. Hoje, a
+
+00:00:58.640 --> 00:01:01.940
+gente traduz esses 5 pilares em 4 componentes
+
+00:01:03.040 --> 00:01:07.200
+concretos parte da nossa arquitetura, mais 1 banda
+
+00:01:07.200 --> 00:01:13.195
+transversal de observabilidade, além de montarmos o 1º
+
+00:01:13.195 --> 00:01:17.115
+diagrama de referência do projeto trial forte, o
+
+00:01:17.115 --> 00:01:20.735
+mesmo diagrama que vai reaparecer com mais detalhe
+
+00:01:20.955 --> 00:01:24.360
+em praticamente todos os módulos daqui pra frente.
+
+00:01:24.440 --> 00:01:28.600
+Se você entender bem esse desenho hoje, os
+
+00:01:28.600 --> 00:01:33.720
+próximos 4 módulos vão parecer 1 zoom progressivo
+
+00:01:33.720 --> 00:01:37.180
+em cada 1 das caixas, não conteúdo novo
+
+00:01:37.295 --> 00:01:40.594
+do 0. Ao final deste vídeo você consegue
+
+00:01:40.895 --> 00:01:44.414
+nomear os 4 componentes de 1 arquitetura de
+
+00:01:44.414 --> 00:01:48.575
+referência AI first mais a banda transversal de
+
+00:01:48.575 --> 00:01:52.350
+observabilidade e explicar a função de cada 1
+
+00:01:52.350 --> 00:01:55.070
+também vai conseguir desenhar 1 fluxo de 1
+
+00:01:55.070 --> 00:01:59.250
+requisição da entrada do usuário até a resposta
+
+00:01:59.390 --> 00:02:03.855
+identificando onde a decisão de IA acontece e
+
+00:02:03.895 --> 00:02:09.055
+onde o sistema continua determinístico e 3º aplicar
+
+00:02:09.055 --> 00:02:13.295
+esse diagrama a 1 caso próprio identificando qual
+
+00:02:13.295 --> 00:02:16.895
+o componente já existe no seu contexto hoje
+
+00:02:16.895 --> 00:02:20.080
+e qual estaria faltando 1 pilar é 1
+
+00:02:20.080 --> 00:02:23.700
+princípio ele te diz o que você deve
+
+00:02:23.760 --> 00:02:27.440
+respeitar mas princípio não é a mesma coisa
+
+00:02:27.440 --> 00:02:31.125
+que componente de arquitetura componente é a caixa
+
+00:02:31.125 --> 00:02:35.045
+que você desenha num diagrama o serviço que
+
+00:02:35.045 --> 00:02:38.745
+você sobe o código que alguém escreve revisa
+
+00:02:39.045 --> 00:02:42.084
+em público e testa se você terminar 1
+
+00:02:42.084 --> 00:02:45.864
+reunião de arquitetura só com princípios na mão
+
+00:02:46.220 --> 00:02:49.519
+ninguém vai saber o que implementar na segundafeira.
+
+00:02:50.060 --> 00:02:54.480
+Antes de qualquer coisa, vamos fechar essa tradução.
+
+00:02:55.180 --> 00:02:59.900
+Princípio por princípio. Não determinismo por design pra
+
+00:02:59.900 --> 00:03:03.865
+nós virá 1 orquestrador que confere a saída
+
+00:03:03.865 --> 00:03:06.745
+do modelo antes deles seguir em frente. Em
+
+00:03:06.745 --> 00:03:10.585
+vez de confiar cegamente no 1º input, você
+
+00:03:10.585 --> 00:03:14.220
+vai ter então aprovogate, o teu Human in
+
+00:03:14.220 --> 00:03:17.820
+the loop ele vira 1 aprovogate onde o
+
+00:03:17.820 --> 00:03:21.180
+risco é alto a saída do orquestrador 1
+
+00:03:21.180 --> 00:03:24.780
+proposta não 1 ação e alguém a prova
+
+00:03:24.780 --> 00:03:27.864
+antes dela virar 1 ação de verdade O
+
+00:03:27.864 --> 00:03:31.885
+mesmo espírito de 1 deployment canário que só
+
+00:03:32.185 --> 00:03:35.705
+libera pra todo mundo depois de validado em
+
+00:03:35.705 --> 00:03:41.210
+produção com tráfego real. Observabilidade e auditoria viram
+
+00:03:41.210 --> 00:03:44.270
+1 trilha de eventos que atravessa o fluxo
+
+00:03:44.410 --> 00:03:48.010
+inteiro cada etapa registrada com 1 identificador de
+
+00:03:48.010 --> 00:03:51.550
+requisição e 1 time stamp não só log
+
+00:03:52.330 --> 00:03:55.285
+solto aqui e ali se você já trabalhou
+
+00:03:55.285 --> 00:03:59.365
+com Open telemetria ou qualquer outro Stack the
+
+00:03:59.365 --> 00:04:03.925
+tracing distribuído é exatamente esse o conceito aplicado
+
+00:04:03.925 --> 00:04:07.820
+a 1 componente que além de executar decide
+
+00:04:08.040 --> 00:04:12.360
+custo e latência viram roteamento entre modelos escolher
+
+00:04:12.360 --> 00:04:15.720
+o modelo certo para cada tarefa ao invés
+
+00:04:15.720 --> 00:04:18.920
+do modelo mais caro por padrão para tudo
+
+00:04:18.920 --> 00:04:21.500
+a gente vai aprofundar isso no módulo 4
+
+00:04:21.784 --> 00:04:25.850
+quando vamos falar de cash semântico e roteamento
+
+00:04:25.904 --> 00:04:31.164
+de itens já degradação Graciosa vira 1 fullback
+
+00:04:31.384 --> 00:04:36.824
+determinístico dentro do próprio orquestrador se alguma etapa
+
+00:04:36.824 --> 00:04:41.380
+falhar ou o modelo hesitar existe 1 caminho
+
+00:04:41.440 --> 00:04:44.960
+simples e previsível de saída o equivalente a
+
+00:04:44.960 --> 00:04:48.660
+1 circutbreaker que você já usa em qualquer
+
+00:04:48.720 --> 00:04:52.235
+sistema distribuído tradicional só que agora o gatilho
+
+00:04:52.235 --> 00:04:55.075
+não vai ser time out de rede mas
+
+00:04:55.075 --> 00:04:59.695
+sim 1 incerteza do modelo 5 pilares 4
+
+00:04:59.995 --> 00:05:03.600
+componentes e 1 banda e nenhum deles funciona
+
+00:05:03.600 --> 00:05:06.800
+de maneira isolada ele se encaixam no único
+
+00:05:06.800 --> 00:05:10.400
+diagrama é esse diagrama que eu quero te
+
+00:05:10.400 --> 00:05:12.820
+mostrar agora antes de olhar para o desenho
+
+00:05:12.880 --> 00:05:16.575
+vale 1 parênteses sobre o porquê eu insisto
+
+00:05:16.575 --> 00:05:20.175
+nessa tradução de princípio para componente eu já
+
+00:05:20.175 --> 00:05:23.235
+entrei em projeto onde o time tinha slide
+
+00:05:23.295 --> 00:05:29.075
+bonito sobre governança de IA confiabilidade ótimas intenções
+
+00:05:29.470 --> 00:05:33.470
+mais 0 linha de código correspondente 3 meses
+
+00:05:33.470 --> 00:05:36.590
+depois o sistema em produção não tinha Gate
+
+00:05:36.590 --> 00:05:41.090
+de aprovação nenhum porque governança nunca virou 1
+
+00:05:41.310 --> 00:05:44.350
+serviço com o dono 1 endpoint 1 contrato
+
+00:05:44.350 --> 00:05:49.225
+de Apia 1 princípio sem componente correspondente é
+
+00:05:49.525 --> 00:05:53.125
+intenção, não é arquitetura. É fácil concordar com
+
+00:05:53.125 --> 00:05:56.905
+os 5 pilares numa reunião. O trabalho de
+
+00:05:57.125 --> 00:06:01.110
+verdade é decidir onde, no diagrama, cada 1
+
+00:06:01.110 --> 00:06:04.110
+deles mora esse é o meu diagrama que
+
+00:06:04.110 --> 00:06:07.389
+eu uso para abrir qualquer conversa a respeito
+
+00:06:07.389 --> 00:06:10.270
+de arquitetura e aí first seja com o
+
+00:06:10.270 --> 00:06:13.310
+time técnico seja com o executivo que só
+
+00:06:13.310 --> 00:06:16.655
+quer entender onde está de fato o risco
+
+00:06:16.794 --> 00:06:19.615
+da esquerda para a direita vamos ter 4
+
+00:06:20.155 --> 00:06:23.835
+componentes em sequência e 1 banda transversal por
+
+00:06:23.835 --> 00:06:27.275
+baixo Então vai estar atravessando aqui todos esses
+
+00:06:27.275 --> 00:06:31.419
+componentes repara na forma 4 caixas em linha
+
+00:06:31.800 --> 00:06:35.720
+reta não emaranhado de setas cruzadas isso é
+
+00:06:35.720 --> 00:06:39.180
+1 design proposital 1 dos erros mais comuns
+
+00:06:39.240 --> 00:06:42.199
+que eu vejo em diagrama de arquitetura de
+
+00:06:42.199 --> 00:06:46.025
+iá desenhar o modelo no centro de tudo
+
+00:06:46.025 --> 00:06:49.705
+com flechas saindo para cada direção dando a
+
+00:06:49.705 --> 00:06:53.565
+impressão de que ele decide sozinho o sistema
+
+00:06:54.105 --> 00:06:56.650
+inteiro isso não é só feio, é enganoso,
+
+00:06:57.110 --> 00:06:59.830
+não é legível. Esconde que a maior parte
+
+00:06:59.830 --> 00:07:04.310
+do comportamento do sistema é e deveria continuar
+
+00:07:04.310 --> 00:07:08.330
+sendo previsível. 1 diagrama linear com o núcleo
+
+00:07:08.469 --> 00:07:13.285
+isolado força você a admitir olhando para o
+
+00:07:13.285 --> 00:07:19.125
+próprio desenho exatamente onde termina o determinístico e
+
+00:07:19.125 --> 00:07:23.460
+começa o probabilístico antes de entrar caixa por
+
+00:07:23.460 --> 00:07:27.460
+caixa Vamos fazer 1 mapa rápido a indústria
+
+00:07:27.460 --> 00:07:31.539
+tipicamente organiza 5 padrões de design centrais para
+
+00:07:31.539 --> 00:07:36.525
+sistemas inteligentes 1 camada de prompt responsble ai
+
+00:07:36.525 --> 00:07:41.884
+e o ex e optimization nenhum deles é
+
+00:07:41.884 --> 00:07:45.405
+1 caixa nova cada 1 já mora em
+
+00:07:45.405 --> 00:07:48.365
+algum lugar deste diagrama e eu a ponto
+
+00:07:48.365 --> 00:07:51.919
+onde conforme a gente passa por cada componente
+
+00:07:52.539 --> 00:07:56.960
+Gateway é o único ponto de entrada autenticação
+
+00:07:57.660 --> 00:08:01.180
+limite de taxa validação de formato e o
+
+00:08:01.180 --> 00:08:04.080
+1º roteamento é aqui que o sistema decide
+
+00:08:04.595 --> 00:08:07.715
+se a requisição nem deveria ter chegado até
+
+00:08:07.715 --> 00:08:12.115
+aqui 1 requisição mal formada sem autenticação ou
+
+00:08:12.115 --> 00:08:15.475
+claramente fora do escopo do sistema deve ser
+
+00:08:15.475 --> 00:08:18.915
+barrada no Gateway antes de custar 1 chamada
+
+00:08:18.915 --> 00:08:21.930
+cara ao modelo lá na frente isso é
+
+00:08:21.930 --> 00:08:24.970
+exatamente o mesmo jeito aí que você já
+
+00:08:24.970 --> 00:08:29.210
+conhece de qualquer em piá enterprise nada de
+
+00:08:29.210 --> 00:08:31.770
+especial ainda e é por isso que ele
+
+00:08:31.770 --> 00:08:36.414
+é o 1º componente tipicamente vai reaproveitar infraestrutura
+
+00:08:37.195 --> 00:08:40.575
+que você provavelmente já tem é para também
+
+00:08:40.794 --> 00:08:44.015
+é aqui que o padrão de optimization começa
+
+00:08:44.475 --> 00:08:49.520
+a aparecer no roteamento inicial decidir por onde
+
+00:08:49.540 --> 00:08:53.180
+a requisição segue antes de qualquer chamada ao
+
+00:08:53.180 --> 00:08:58.400
+modelo o tratamento completo desse padrão com cash
+
+00:08:58.620 --> 00:09:01.595
+e solução de modelo por custo é o
+
+00:09:01.975 --> 00:09:05.595
+assunto completo do nosso módulo 4 2º ponto
+
+00:09:06.295 --> 00:09:10.935
+orquestrador é o cérebro determinístico do sistema ele
+
+00:09:10.935 --> 00:09:14.810
+decide a sequência de passos chama o modelo
+
+00:09:15.029 --> 00:09:18.310
+quando precisa decide se vale a pena buscar
+
+00:09:18.310 --> 00:09:22.790
+mais contexto ou acionar 1 ferramenta externa e
+
+00:09:22.790 --> 00:09:26.245
+confere se a saída faz sentido antes de
+
+00:09:26.245 --> 00:09:29.365
+deixar seguir. Repara que o orquestrado em si
+
+00:09:29.365 --> 00:09:32.485
+não é e a generativa ele é código
+
+00:09:32.485 --> 00:09:39.089
+convencional com testes unitários de verdade ele orquestra
+
+00:09:39.550 --> 00:09:43.970
+chamadas a 1 componente não determinístico essa distinção
+
+00:09:44.509 --> 00:09:47.149
+vai nos ajudar a evitar 1 erro comum
+
+00:09:47.149 --> 00:09:50.750
+que eu vejo direto em projetos reais tratar
+
+00:09:50.750 --> 00:09:54.095
+o sistema inteiro com 1 caixa preta de
+
+00:09:54.095 --> 00:09:58.035
+Inteligência Artificial quando na prática só 1 parte
+
+00:09:58.255 --> 00:10:02.335
+específica dele raciocina e o resto pode e
+
+00:10:02.335 --> 00:10:05.295
+deve ser testado do jeito que você já
+
+00:10:05.295 --> 00:10:09.000
+sabe testar qualquer software é aqui também que
+
+00:10:09.000 --> 00:10:12.839
+mora o padrão de prompt como arquitetura como
+
+00:10:12.839 --> 00:10:17.560
+o contexto é montado e versionado antes da
+
+00:10:17.560 --> 00:10:20.120
+chamada ao modelo não é sobre escrever 1
+
+00:10:20.120 --> 00:10:24.435
+prompt criativo é sobre ter 1 pipeline confiável
+
+00:10:25.134 --> 00:10:28.814
+de construção de contexto com o dono e
+
+00:10:28.814 --> 00:10:32.975
+com teste modelo mais tools e rague Aqui
+
+00:10:32.975 --> 00:10:35.970
+é onde o raciocínio de fato acontece o
+
+00:10:35.970 --> 00:10:41.110
+modelo de linguagem processa o contexto eventualmente busca
+
+00:10:41.490 --> 00:10:44.770
+informação numa base de conhecimento isso é o
+
+00:10:44.770 --> 00:10:48.345
+rague né o retrie vou aumentar generation e
+
+00:10:48.645 --> 00:10:52.885
+eventualmente aciona 1 ferramenta externa 1 epá 1
+
+00:10:52.885 --> 00:10:55.285
+consulta 1 banco de dados é o único
+
+00:10:55.285 --> 00:10:58.505
+componente do diagrama inteiro que não é determinístico
+
+00:10:59.445 --> 00:11:02.005
+e por isso ele fica isolado numa caixa
+
+00:11:02.005 --> 00:11:06.760
+própria você quer poder trocar de modelo ajustar
+
+00:11:06.760 --> 00:11:10.520
+a temperatura adicionar 1 nova fonte pro seu
+
+00:11:10.520 --> 00:11:14.920
+rag sem precisar reescrever o gateway ou o
+
+00:11:14.920 --> 00:11:20.654
+aprovougate essa caixa também o território padrão do
+
+00:11:20.795 --> 00:11:26.714
+responsble viés alucinação comportamento fora do esperado nascem
+
+00:11:26.714 --> 00:11:30.154
+aqui dentro não em qualquer outra parte do
+
+00:11:30.154 --> 00:11:33.320
+diagrama vocês vão ter 1 disciplina inteira dedicada
+
+00:11:33.660 --> 00:11:37.880
+à segurança e também alguns aspectos de responsable
+
+00:11:38.260 --> 00:11:41.220
+e ai mais à frente no curso por
+
+00:11:41.220 --> 00:11:43.540
+hoje o que importa é saber que esse
+
+00:11:43.540 --> 00:11:48.045
+cuidado tem endereço fixo aqui na arquitetura aprovougate
+
+00:11:49.065 --> 00:11:52.045
+quando o orquestrador identifica que a ação proposta
+
+00:11:52.345 --> 00:11:56.045
+tem risco alto em vez de executar direto
+
+00:11:56.520 --> 00:11:59.880
+ele pausa e manda a proposta para aprovação
+
+00:11:59.880 --> 00:12:03.260
+humana isso não acontece em toda a requisição
+
+00:12:03.880 --> 00:12:06.780
+só nas que cruzam o Limiar de risco
+
+00:12:07.000 --> 00:12:10.475
+que você define na arquitetura durante o desenho
+
+00:12:10.855 --> 00:12:15.035
+não durante a operação correndo atrás do prejuízo
+
+00:12:15.334 --> 00:12:17.975
+depois que algo já deu errado e esse
+
+00:12:17.975 --> 00:12:22.260
+Limiar não é 1 decisão puramente técnica é
+
+00:12:22.260 --> 00:12:26.420
+a Mariana como dona do processo regulatório quem
+
+00:12:26.420 --> 00:12:30.260
+define que qualquer documento que vai para fora
+
+00:12:30.260 --> 00:12:33.380
+da empresa passa por humano não é 1
+
+00:12:33.380 --> 00:12:37.385
+time de engenharia sozinho Arquitetura e first bem
+
+00:12:37.385 --> 00:12:41.325
+feita tem o dono do negócio também decidindo
+
+00:12:42.105 --> 00:12:45.145
+onde o risco é autossuficiente pra que se
+
+00:12:45.145 --> 00:12:49.560
+possa justificar 1. O time técnico decide como
+
+00:12:49.560 --> 00:12:53.560
+implementar essa decisão essa mesma tela que o
+
+00:12:53.560 --> 00:12:57.100
+especialista regulatório enxerga é o padrão de UX
+
+00:12:57.480 --> 00:13:01.260
+aplicado a 1 sistema não determinístico como comunicar
+
+00:13:01.480 --> 00:13:05.795
+o que o modelo decidiu com que confiança
+
+00:13:06.095 --> 00:13:09.775
+e o que exatamente a pessoa está aprovando
+
+00:13:09.775 --> 00:13:11.955
+e por baixo de tudo isso a banda
+
+00:13:12.575 --> 00:13:16.750
+de observabilidade trilha de auditoria Ela não é
+
+00:13:16.750 --> 00:13:19.990
+1 5º passo sequencial, ela roda o tempo
+
+00:13:19.990 --> 00:13:24.390
+todo em paralelo capturando o que aconteceu em
+
+00:13:24.390 --> 00:13:28.330
+cada 1 dos 4 componentes anteriores. Sem essa
+
+00:13:28.470 --> 00:13:31.655
+banda, quando alguém perguntar porque o sistema tomou
+
+00:13:31.655 --> 00:13:36.295
+1 decisão específica 6 meses depois a resposta
+
+00:13:36.295 --> 00:13:40.455
+vai ser não sei isso é inaceitável em
+
+00:13:40.455 --> 00:13:42.535
+qualquer contexto regulado e proibitivo ou mesmo fora
+
+00:13:42.535 --> 00:13:55.915
+de contexto regulado porque você AI Ops na
+
+00:13:55.915 --> 00:13:58.735
+prática. Vocês já tiveram também 1 boa introdução
+
+00:13:58.955 --> 00:14:02.955
+prática em outra disciplina aqui do curso. Só
+
+00:14:02.955 --> 00:14:05.115
+muda que o ângulo aqui é outro, não
+
+00:14:05.115 --> 00:14:08.770
+é exatamente operar a infraestrutura, mas sim garantir
+
+00:14:08.770 --> 00:14:12.310
+com que a própria arquitetura de IA consiga
+
+00:14:12.850 --> 00:14:16.370
+ser auditada não só monitorada. O material do
+
+00:14:16.370 --> 00:14:19.910
+módulo disponível pra vocês tem esse mesmo diagrama
+
+00:14:20.130 --> 00:14:23.245
+em formato de Canvas, com o trial Ford
+
+00:14:23.245 --> 00:14:26.685
+já preenchido com 1 referência e 1 versão
+
+00:14:26.685 --> 00:14:29.085
+em branco para você preencher com o seu
+
+00:14:29.085 --> 00:14:31.485
+próprio caso é esse Canvas que a gente
+
+00:14:31.485 --> 00:14:34.385
+vai rodar junto agora com o trial Ford
+
+00:14:34.580 --> 00:14:36.840
+e que você vai usar na sua atividade
+
+00:14:37.060 --> 00:14:40.200
+prática pra desenhar a 1º versão da arquitetura
+
+00:14:40.660 --> 00:14:44.420
+do seu contexto. Tem 1 2º material neste
+
+00:14:44.420 --> 00:14:47.640
+módulo mais amplo que o Canvas do diagrama,
+
+00:14:48.065 --> 00:14:53.685
+o AI ARQTECTURE Decision Canvas Esse é 1
+
+00:14:53.745 --> 00:14:57.505
+material 1 artefato criado por mim onde ele
+
+00:14:57.505 --> 00:15:00.945
+documenta né ele me ajuda decidir a arquitetura
+
+00:15:00.945 --> 00:15:03.750
+de 1 sistema novo do 0 a partir
+
+00:15:03.750 --> 00:15:07.310
+de 10 blocos dos 5 pilares que fechamos
+
+00:15:07.310 --> 00:15:11.770
+no vídeo passado até orçamento de custo, latência,
+
+00:15:12.470 --> 00:15:16.525
+degradação graciosa e métrica de sucesso. Ele é
+
+00:15:16.525 --> 00:15:20.285
+inspirado no machilaarning Quevas do Louis Doha, só
+
+00:15:20.285 --> 00:15:23.965
+que pensado pra decisão de arquitetura ao invés
+
+00:15:23.965 --> 00:15:28.205
+de 1 projeto de aprendizado de máquina. Vale
+
+00:15:28.205 --> 00:15:32.029
+usar antes de desenhar qualquer sistema novo, não
+
+00:15:32.490 --> 00:15:36.009
+só nessa disciplina tão pessoal só para ficar
+
+00:15:36.009 --> 00:15:38.730
+mais claro né para vocês poderem utilizar melhores
+
+00:15:38.730 --> 00:15:42.430
+deste João quem você algumas dicas eu costumo
+
+00:15:42.570 --> 00:15:46.015
+começar com a tarefa e a decisão e
+
+00:15:46.395 --> 00:15:49.115
+Geralmente eu vou seguindo passo a passo tá
+
+00:15:49.115 --> 00:15:52.075
+então 1º exemplo né que tarefa que está
+
+00:15:52.075 --> 00:15:55.275
+sendo resolvida é 1 trabalho de 1 agente
+
+00:15:55.275 --> 00:15:58.850
+é 1 trabalho que envolve julgamento contexto ou
+
+00:15:58.850 --> 00:16:00.770
+é 1 trabalho que pode ser feito por
+
+00:16:00.770 --> 00:16:05.330
+script determinístico né quem ou que pode chamar
+
+00:16:05.330 --> 00:16:10.130
+o sistema né que autenticação existe 1 validação
+
+00:16:10.130 --> 00:16:13.085
+de formato aí depois você vai vir aqui
+
+00:16:13.085 --> 00:16:16.625
+para o componente não determinístico né quem é
+
+00:16:17.085 --> 00:16:19.905
+o qual é o raciocínio qual o modelo
+
+00:16:20.045 --> 00:16:23.805
+quais ferramentas externas né então ele vai estar
+
+00:16:23.805 --> 00:16:26.490
+isolado aqui por padrão a gente vai estar
+
+00:16:26.490 --> 00:16:30.010
+aplicando muito aqui dos componentes de responsble e
+
+00:16:30.010 --> 00:16:34.970
+ai então detecção quanto à Alucinação vieses nos
+
+00:16:34.970 --> 00:16:38.350
+dados né qualquer tipo de anomalia e depois
+
+00:16:38.410 --> 00:16:41.335
+também a gente vai decidir questões quanto a
+
+00:16:41.335 --> 00:16:44.635
+orquestração né quem é que decide a sequência
+
+00:16:44.695 --> 00:16:47.735
+de Passos ali do nosso sistema é o
+
+00:16:47.735 --> 00:16:49.815
+que que é código que deve ser testado
+
+00:16:49.815 --> 00:16:52.870
+de maneira convencional o que é que vai
+
+00:16:52.870 --> 00:16:54.630
+ser delegado o que que é processo que
+
+00:16:54.630 --> 00:16:57.670
+vai ser delegado ao modelo fora isso também
+
+00:16:57.670 --> 00:17:01.350
+né aqui a parte de aprovou Gates né
+
+00:17:01.350 --> 00:17:03.370
+então o Human in the loop a confirmação
+
+00:17:04.070 --> 00:17:08.194
+humana antes das ações as aprovações e claro
+
+00:17:08.343 --> 00:17:13.386
+também questões quanto a orçamento tolerância à latência
+
+00:17:13.534 --> 00:17:17.135
+o tradeoff aceitável entre os 2 e o
+
+00:17:17.135 --> 00:17:21.710
+que acontece quando o modelo falha hesita ou
+
+00:17:21.710 --> 00:17:24.270
+responde de 1 forma que seja fora do
+
+00:17:24.270 --> 00:17:28.669
+esperado fora isso aqui no caso do céu
+
+00:17:28.669 --> 00:17:30.610
+Ford a gente vai estar dando 1 ênfase
+
+00:17:30.669 --> 00:17:36.184
+também na parte de observabilidade compliance auditoria então
+
+00:17:36.325 --> 00:17:38.325
+é quais são os artefatos que eu tenho
+
+00:17:38.325 --> 00:17:41.865
+registrados para que alguém de Fora possa reconstruir
+
+00:17:42.485 --> 00:17:45.924
+o porquê de 1 determinada decisão e muito
+
+00:17:45.924 --> 00:17:47.605
+é que vai ser feito por conta de
+
+00:17:47.605 --> 00:17:51.020
+exigências regulatórias reais que eu também vou comentar
+
+00:17:51.240 --> 00:17:53.800
+aqui junto a vocês e ao final tudo
+
+00:17:53.800 --> 00:17:55.960
+isso a gente tá querendo gerar então valor
+
+00:17:55.960 --> 00:18:00.140
+de negócio e claro algo que possa né
+
+00:18:00.760 --> 00:18:04.395
+ser utilizado aí pelos teus diversos usuários ou
+
+00:18:04.395 --> 00:18:07.275
+cliente final e principalmente pensando em como que
+
+00:18:07.275 --> 00:18:11.375
+essa pessoa ou processo dela vai ser afetado
+
+00:18:11.835 --> 00:18:15.195
+toda vez que esse modelo é raro atrasar
+
+00:18:15.195 --> 00:18:17.990
+ou se algo não funcionar de maneira adequada
+
+00:18:18.210 --> 00:18:20.210
+então 1 das questões que a gente vai
+
+00:18:20.210 --> 00:18:22.370
+estar falando muito aqui é como que esse
+
+00:18:22.370 --> 00:18:26.130
+risco é trabalhado dentro dessas nossas diferentes decisões
+
+00:18:26.130 --> 00:18:28.930
+de arquitetura e claro por último aqui temos
+
+00:18:28.930 --> 00:18:31.990
+também as métricas de sucesso como nós vamos
+
+00:18:32.355 --> 00:18:35.015
+entender se essa arquitetura está de fato entregando
+
+00:18:35.635 --> 00:18:40.434
+valor né então custo é latência né quais
+
+00:18:40.434 --> 00:18:43.235
+sinais que indicam aí que 1 componente da
+
+00:18:43.235 --> 00:18:46.930
+sua arquitetura precisa amadurecer percebam que o software
+
+00:18:46.930 --> 00:18:49.170
+principalmente aquele software que se utiliza então de
+
+00:18:49.170 --> 00:18:51.010
+Inteligência Artificial ele é o que a gente
+
+00:18:51.010 --> 00:18:53.730
+chama de software Vivo já há muito tempo
+
+00:18:53.730 --> 00:18:56.870
+na indústria antes de seguir pro trial Ford
+
+00:18:57.330 --> 00:19:00.905
+1 pausa rápida esse padrão de 4 componentes
+
+00:19:01.125 --> 00:19:04.505
+não é invenção dessa disciplina do professor Airton
+
+00:19:04.645 --> 00:19:09.225
+aws publica o well Architected generative a eilens
+
+00:19:09.605 --> 00:19:12.804
+e o agente que a eilens cobrindo entrada
+
+00:19:12.804 --> 00:19:15.804
+orquestração de de agentes e observabilidade o Google
+
+00:19:15.804 --> 00:19:17.949
+Cloud tem 1 família de arquitetura de referência
+
+00:19:17.949 --> 00:19:23.230
+para rag organizadas em ingestão e survem a
+
+00:19:23.230 --> 00:19:26.190
+mesma divisão que fizemos aqui e a Microsoft
+
+00:19:26.190 --> 00:19:29.715
+no hajour e no foundery publica a baseline
+
+00:19:29.855 --> 00:19:35.034
+chat reference Architecture com mesmo cuidado de identidade
+
+00:19:35.135 --> 00:19:38.414
+gerenciada e endpoint privado que colocamos na nossa
+
+00:19:38.414 --> 00:19:42.015
+banda de observabilidade 3 provedores de nuvem a
+
+00:19:42.015 --> 00:19:45.169
+mesma estrutura de fundo isso não é portanto
+
+00:19:45.230 --> 00:19:49.630
+modismo é convergência de indústria os links das
+
+00:19:49.630 --> 00:19:52.909
+3 se você quiser se aprofundar depois estão
+
+00:19:52.909 --> 00:19:55.710
+no nosso documento de indicações de leitura da
+
+00:19:55.710 --> 00:19:59.894
+disciplina tem também 1 Sheetsheet em PDF no
+
+00:19:59.894 --> 00:20:03.095
+material de apoio, comparando os 3 lado a
+
+00:20:03.095 --> 00:20:06.375
+lado, se você quiser 1 resumo visual pra
+
+00:20:06.375 --> 00:20:10.695
+consulta depois. Agora vamos rodar 1 requisição real
+
+00:20:10.695 --> 00:20:14.230
+do Trial Ford por esse diagrama, do início
+
+00:20:14.450 --> 00:20:18.710
+ao fim, componente por componente. 1, a Mariana
+
+00:20:19.090 --> 00:20:22.370
+submete o protocolo de estudo já aprovado pela
+
+00:20:22.370 --> 00:20:27.585
+equipe médica. O gateway autentica a chamada, confirma
+
+00:20:27.585 --> 00:20:31.205
+que ela tem permissão pra essa operação e
+
+00:20:31.505 --> 00:20:35.825
+valida que o documento chegou no formato esperado
+
+00:20:35.825 --> 00:20:39.910
+antes de deixar passar. 2, o orquestrador reconhece
+
+00:20:39.970 --> 00:20:43.490
+o tipo de tarefa, exemplo, gerar o termo
+
+00:20:43.490 --> 00:20:47.730
+de consentimento a partir deste protocolo. Separa isso
+
+00:20:47.730 --> 00:20:51.335
+de outras tarefas possíveis no mesmo sistema e
+
+00:20:51.335 --> 00:20:54.575
+aciona o modelo com contexto certo não manda
+
+00:20:54.575 --> 00:20:57.895
+o protocolo inteiro para o modelo sem direção
+
+00:20:57.895 --> 00:21:01.815
+nenhuma e torce para sair algo útil 3
+
+00:21:01.815 --> 00:21:05.610
+o modelo com rag busca as cláusulas regulatórias
+
+00:21:06.150 --> 00:21:09.350
+padrão que precisam entrar em qualquer termo de
+
+00:21:09.350 --> 00:21:13.430
+consentimento desse tipo específico de estudo clínico, e
+
+00:21:13.430 --> 00:21:17.030
+gera o rascunho combinando o protocolo com essas
+
+00:21:17.030 --> 00:21:20.495
+cláusulas. 4, como esse documento vai ser lido
+
+00:21:20.495 --> 00:21:23.755
+e assinado por 1 participante real do estudo
+
+00:21:23.835 --> 00:21:27.775
+clínico, ele nunca vira versão oficial sem passar
+
+00:21:27.775 --> 00:21:30.669
+pelo Aprovogate. 1 especialista regulatório revisa o rascunho,
+
+00:21:30.669 --> 00:21:31.455
+ajusta o que for preciso e só depois
+
+00:21:31.455 --> 00:21:48.245
+a observabilidade, registrou a versão do prompty usada,
+
+00:21:48.625 --> 00:21:51.345
+o tempo de resposta do modelo e se
+
+00:21:51.345 --> 00:21:55.125
+houve edição humana no rascunho antes da aprovação.
+
+00:21:55.585 --> 00:21:58.565
+Esse registro é exatamente o que a Vitalis
+
+00:21:58.625 --> 00:22:04.010
+Pharma vai apresentar numa auditoria da Anvisa, do
+
+00:22:04.030 --> 00:22:08.050
+FBI. Não como 1 extra de compliance adicionado
+
+00:22:08.190 --> 00:22:12.350
+depois, mas como parte da arquitetura desde o
+
+00:22:12.350 --> 00:22:16.105
+1º dia de desenho é para 1 coisa
+
+00:22:16.565 --> 00:22:20.505
+dos 4 passos sequenciais só 1 o 3º
+
+00:22:20.804 --> 00:22:24.965
+não é determinístico os outros 3 continuam sendo
+
+00:22:24.965 --> 00:22:28.325
+engenharia de software tradicional em volta de 1
+
+00:22:28.325 --> 00:22:42.935
+componente que arquitetura e aí quem tenta transformar
+
+00:22:42.935 --> 00:22:46.615
+o sistema inteiro num agente autônomo de ponta
+
+00:22:46.615 --> 00:22:50.555
+a ponta geralmente descobre isso do jeito caro
+
+00:22:51.015 --> 00:22:54.295
+em produção o diagrama de referência não muda
+
+00:22:54.295 --> 00:22:57.510
+de módulo para módulo ao longo dessa disciplina.
+
+00:22:57.570 --> 00:23:01.010
+O que muda é o quanto cada componente
+
+00:23:01.010 --> 00:23:03.970
+precisa amadurecer. No módulo 2, a gente abre
+
+00:23:03.970 --> 00:23:08.770
+o componente modelo tools e rag e olha
+
+00:23:08.770 --> 00:23:11.355
+por dentro da anatomia de 1 agente único.
+
+00:23:11.515 --> 00:23:14.875
+No módulo 3 o orquestrador vira coordenador de
+
+00:23:14.875 --> 00:23:19.755
+múltiplos agentes trabalhando em paralelo e pergunta muda
+
+00:23:19.755 --> 00:23:24.575
+de como 1 agente decide para como vários
+
+00:23:24.715 --> 00:23:28.500
+agentes concordam. No módulo 4, cada 1 dos
+
+00:23:28.500 --> 00:23:32.100
+padrões que citamos hoje de passagem ganha 1
+
+00:23:32.100 --> 00:23:36.360
+vídeo inteiro de profundidade técnica, rague de verdade,
+
+00:23:36.580 --> 00:23:40.735
+roteamento de modelo, cash semântico e a implementação
+
+00:23:41.595 --> 00:23:46.155
+completa do aprovougate com Limiares configuráveis e no
+
+00:23:46.155 --> 00:23:49.915
+módulo 5 o diagrama inteiro viram o Stack
+
+00:23:49.915 --> 00:23:54.890
+enterprise com o gateway compartilhado entre times orquestração
+
+00:23:55.430 --> 00:24:00.230
+corporativa e política de governança centralizada o mesmo
+
+00:24:00.230 --> 00:24:04.170
+desenho de hoje só que sustentando múltiplos projetos
+
+00:24:04.550 --> 00:24:08.385
+como o trian Ford ao mesmo tempo não
+
+00:24:08.385 --> 00:24:12.965
+1 único fluxo isolado portanto guarde esse diagrama
+
+00:24:13.184 --> 00:24:15.184
+ele é a régua que vamos usar o
+
+00:24:15.184 --> 00:24:18.225
+curso inteiro para medir se 1 componente novo
+
+00:24:18.225 --> 00:24:21.420
+é realmente novo ou só 1 variação de
+
+00:24:21.420 --> 00:24:25.040
+algo que você já bem conhece. No próximo
+
+00:24:25.260 --> 00:24:29.660
+vídeo módulo 1.3 a gente aprofunda a pergunta
+
+00:24:29.660 --> 00:24:32.300
+que já apareceu de leve hoje, quando eu
+
+00:24:32.300 --> 00:24:35.765
+falei da caixa do modelo isolada das demais
+
+00:24:35.825 --> 00:24:40.705
+como decidir formalmente entre resolver 1 tarefa com
+
+00:24:40.705 --> 00:24:44.005
+a gente de iá ou com regras determinísticas
+
+00:24:44.865 --> 00:24:47.845
+o critério rápido que vimos no vídeo passado
+
+00:24:48.460 --> 00:24:52.060
+vira 1 framework de decisão completo com os
+
+00:24:52.060 --> 00:24:55.420
+casos limite que ainda não cobre. Eu sou
+
+00:24:55.420 --> 00:25:00.000
+Ayrton Lopes, vida longa e próspera. Te vejo
+
+00:25:00.220 --> 00:25:01.520
+no próximo vídeo.

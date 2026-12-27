@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:03.550
+Fala galera, beleza? Então vamos voltar agora para entender.
+
+2
+00:00:04.110 --> 00:00:08.250
+Como a gente começa a identificar os nossos agentes,
+
+3
+00:00:08.250 --> 00:00:10.170
+como a gente faz aquele cara crachá,
+
+4
+00:00:10.250 --> 00:00:12.230
+as IAs que estão atuando no nosso sistema.
+
+5
+00:00:12.630 --> 00:00:13.950
+Então a gente vai falar um pouquinho sobre
+
+6
+00:00:13.950 --> 00:00:16.470
+a identidade de IAs no ambiente corporativo, tá?
+
+7
+00:00:16.630 --> 00:00:21.130
+Então a gente vai falar um pouquinho da autenticação com o OAuth 2.1, tá?
+
+8
+00:00:21.410 --> 00:00:24.470
+Então na aula passada a gente falou um pouquinho das trancas nas portas,
+
+9
+00:00:24.470 --> 00:00:26.410
+certo? Como é que a gente faz para a
+
+10
+00:00:26.410 --> 00:00:29.390
+gente blindar o nosso fluxo semântico de ataques,
+
+11
+00:00:29.390 --> 00:00:31.450
+de prompt injection e de tail poisoning.
+
+12
+00:00:32.230 --> 00:00:35.030
+Beleza, da hora, a gente conseguiu então dar um passo super importante.
+
+13
+00:00:35.410 --> 00:00:38.650
+Mas agora vem a pergunta que a gente tem que se fazer o tempo todo.
+
+14
+00:00:39.310 --> 00:00:43.110
+Qualquer arquiteto que atua em ambiente corporativo vai pensar,
+
+15
+00:00:43.170 --> 00:00:47.270
+como eu sei quem está usando as tools que eu liberei?
+
+16
+00:00:47.270 --> 00:00:48.790
+Quem está usando essa ferramenta?
+
+17
+00:00:48.890 --> 00:00:51.210
+Como que eu consigo garantir o controle do ambiente,
+
+18
+00:00:51.430 --> 00:00:54.050
+saber quem está fazendo o quê? Então quando a gente está olhando para isso,
+
+19
+00:00:54.090 --> 00:00:57.210
+a gente precisa conseguir saber qual a identidade
+
+20
+00:00:57.210 --> 00:00:58.770
+de cada um dos agentes que estão...
+
+21
+00:00:58.940 --> 00:01:01.780
+dentro do nosso sistema. Tanto os agentes pessoais, ou seja,
+
+22
+00:01:01.840 --> 00:01:05.220
+as pessoas mesmo ali que estão agindo e interagindo com o nosso sistema,
+
+23
+00:01:05.380 --> 00:01:07.560
+quanto os agentes de inteligência artificial.
+
+24
+00:01:07.980 --> 00:01:11.600
+Não muda muito quando a gente está falando nesse tipo de... de situação,
+
+25
+00:01:11.780 --> 00:01:15.060
+a gente precisa saber também quais são os agentes de AI que estão mexendo.
+
+26
+00:01:15.120 --> 00:01:17.360
+Deixa eu explicar melhor para vocês, para vocês entenderem.
+
+27
+00:01:17.520 --> 00:01:20.040
+Eu vou dar aqui um case prático do dia a dia que eu
+
+28
+00:01:20.040 --> 00:01:23.220
+vejo acontecendo em algumas das organizações com as quais eu atuo.
+
+29
+00:01:23.620 --> 00:01:26.700
+Imagina que você tem lá o seu ambiente de marketplace,
+
+30
+00:01:26.920 --> 00:01:30.720
+onde você está fazendo a venda de produtos. Eu vou usar marketplace como exemplo,
+
+31
+00:01:30.840 --> 00:01:33.120
+para não dar exemplo da minha empresa em específico,
+
+32
+00:01:33.120 --> 00:01:36.360
+porque não é legal dar o exemplo direto da minha empresa,
+
+33
+00:01:36.380 --> 00:01:37.660
+que nem sempre a gente pode abrir.
+
+34
+00:01:38.540 --> 00:01:39.940
+Então vamos fingir que aqui é um marketplace.
+
+35
+00:01:40.300 --> 00:01:43.500
+Então no marketplace você tem lá toda a parte de produtos,
+
+36
+00:01:43.500 --> 00:01:45.980
+onde você consegue buscar ali os SKUs,
+
+37
+00:01:46.080 --> 00:01:48.820
+os itens que você tem de venda e assim por diante.
+
+38
+00:01:48.880 --> 00:01:53.540
+O agente de busca de SKUs, por exemplo, não poderia...
+
+39
+00:01:54.310 --> 00:01:57.310
+acessar os dados e as informações de RH da empresa. Ou seja,
+
+40
+00:01:57.410 --> 00:02:01.990
+ele não pode ir lá e buscar informações sobre salário de cliente e assim por diante.
+
+41
+00:02:02.010 --> 00:02:04.530
+Ou ele não pode ir lá e deletar produtos
+
+42
+00:02:04.530 --> 00:02:07.510
+ou dar produtos sem deixar sua identificação.
+
+43
+00:02:07.510 --> 00:02:11.670
+Você precisa ter um rastro de quem está fazendo o quê e o que cada um pode fazer. Então,
+
+44
+00:02:11.690 --> 00:02:13.890
+aqui eu falei de dois assuntos que são super importantes.
+
+45
+00:02:14.110 --> 00:02:18.130
+Um deles é quem faz o quê e o outro é como eu identifico quem é quem.
+
+46
+00:02:18.490 --> 00:02:19.970
+Porque se eu não conseguir identificar quem é quem,
+
+47
+00:02:20.030 --> 00:02:24.510
+eu não consigo colocar as barras, as barreiras de quem pode fazer o quê.
+
+48
+00:02:24.670 --> 00:02:27.170
+Certo, galera? Então, voltando ao que a gente está falando.
+
+49
+00:02:27.650 --> 00:02:30.730
+No mundo real, ali dentro de grandes empresas, por exemplo,
+
+50
+00:02:30.930 --> 00:02:34.370
+a gente não pode só expor ali um servidor MCP.
+
+51
+00:02:34.370 --> 00:02:36.430
+Que vai aceitar qualquer conexão de qualquer lugar,
+
+52
+00:02:36.530 --> 00:02:38.090
+com uma chave de API estática.
+
+53
+00:02:38.230 --> 00:02:40.030
+Então, o cara pode colocar lá no código,
+
+54
+00:02:40.090 --> 00:02:44.830
+grudar a sua chave, mas isso vai deixar a nossa governança...
+
+55
+00:02:46.330 --> 00:02:48.630
+extremamente vulnerável, é um suicídio. Então,
+
+56
+00:02:48.650 --> 00:02:50.510
+quando a gente está falando de uso de IA,
+
+57
+00:02:50.590 --> 00:02:53.430
+a gente precisa entender que se a IA decidir
+
+58
+00:02:53.430 --> 00:02:55.870
+invocar uma tool para aprovar o crédito, por exemplo,
+
+59
+00:02:56.090 --> 00:03:00.310
+ou para consultar algum dado sensível de cliente, o sistema precisa de um crachá,
+
+60
+00:03:00.330 --> 00:03:02.610
+precisa saber se ela pode entrar naquele local,
+
+61
+00:03:02.770 --> 00:03:05.750
+precisa responder três perguntas fundamentais.
+
+62
+00:03:06.130 --> 00:03:08.670
+Quem é o usuário que iniciou a conversa?
+
+63
+00:03:08.690 --> 00:03:11.930
+Qual é o host que está intermediando a requisição?
+
+64
+00:03:11.990 --> 00:03:17.370
+E quais são os limites exatos de direito que essa combinação possui? Ou seja,
+
+65
+00:03:17.430 --> 00:03:21.130
+você está identificando quem está chegando e está sabendo
+
+66
+00:03:21.130 --> 00:03:24.470
+o que essa combinação de chave libera de acesso.
+
+67
+00:03:24.790 --> 00:03:28.390
+Então, no final das contas, é aquela bela e boa liberação de acesso,
+
+68
+00:03:28.610 --> 00:03:33.190
+como eu acabei de mostrar para vocês. O acesso ali de uma...
+
+69
+00:03:34.160 --> 00:03:36.340
+Um agente que está na parte, por exemplo,
+
+70
+00:03:36.360 --> 00:03:39.520
+de vendas de produtos no marketplace não pode ir
+
+71
+00:03:39.520 --> 00:03:41.240
+lá e buscar dados financeiros da empresa.
+
+72
+00:03:41.560 --> 00:03:43.560
+Ou ele não pode ir lá e fazer, por exemplo,
+
+73
+00:03:43.600 --> 00:03:46.620
+a criação de um novo cartão de crédito para um cliente.
+
+74
+00:03:46.620 --> 00:03:51.960
+E assim por diante. Você conseguir identificar e dar os acessos necessários e...
+
+75
+00:03:52.410 --> 00:03:55.130
+apenas os necessários, é extremamente importante.
+
+76
+00:03:55.490 --> 00:03:57.390
+Então, para resolver isso de forma padronizada,
+
+77
+00:03:57.410 --> 00:03:59.310
+sem a gente ter que reinventar a roda,
+
+78
+00:03:59.350 --> 00:04:02.490
+a gente vai trazer para o ecossistema agente o padrão de ouro de mercado,
+
+79
+00:04:02.750 --> 00:04:04.030
+o Alt 2.0,
+
+80
+00:04:04.070 --> 00:04:07.350
+ou seja, a gente não vai inventar nada. Hoje a gente vai entender, então,
+
+81
+00:04:07.390 --> 00:04:11.910
+como é que a gente adapta o fluxo de autorização que a identidade
+
+82
+00:04:11.910 --> 00:04:15.690
+do cliente e o controle de token assegurem de forma segura entre o host,
+
+83
+00:04:15.770 --> 00:04:21.890
+o client e o server. Vamos mostrar isso nas próximas aulas. Beleza, galera? Até já, já.
+
+84
+00:04:23.070 --> 00:04:26.490
+Então, vamos lá, pessoal. E como é que é a mecânica dessa brincadeira aqui, tá?
+
+85
+00:04:27.050 --> 00:04:30.170
+Vamos entender junto aqui. Não é nada de outro mundo,
+
+86
+00:04:30.210 --> 00:04:33.430
+porque a gente está reaproveitando o que a gente conseguiu do Alt 2.1 ali,
+
+87
+00:04:33.550 --> 00:04:36.970
+mas é importante a gente falar um pouquinho para vocês entenderem,
+
+88
+00:04:37.010 --> 00:04:41.050
+tá? Então, no Alt 2.1, o que a gente resolveu? Quem lembra lá? Então,
+
+89
+00:04:41.070 --> 00:04:44.790
+a gente resolveu ali alguns problemas que a gente tinha do 2.0.
+
+90
+00:04:45.420 --> 00:04:48.100
+A gente tinha algumas coisas que eram meio inseguras ali
+
+91
+00:04:48.100 --> 00:04:49.920
+no 2.0 que a gente conseguiu resolver.
+
+92
+00:04:50.060 --> 00:04:53.500
+Então, por exemplo, a parte de Implicit Grant a gente resolveu.
+
+93
+00:04:53.520 --> 00:04:57.980
+A gente resolveu ali as melhores práticas com o uso de ProfKey
+
+94
+00:04:57.980 --> 00:05:02.200
+para Code Exchange para proteger a troca ali de código por token.
+
+95
+00:05:02.680 --> 00:05:04.840
+Mesmo quando a gente estava falando de cliente confidencial, certo?
+
+96
+00:05:05.300 --> 00:05:07.220
+Quando a gente está trazendo para o contexto de MCP,
+
+97
+00:05:07.280 --> 00:05:09.760
+a gente traz uma camada extra ali de complexidade.
+
+98
+00:05:09.940 --> 00:05:14.810
+A gente começa a ter que gerenciar uma outra brincadeira ali no meio do caminho. Pensa comigo.
+
+99
+00:05:15.400 --> 00:05:18.580
+O usuário final ali não está interagindo diretamente,
+
+100
+00:05:18.700 --> 00:05:20.720
+ele está interagindo com a interface que é o host.
+
+101
+00:05:21.100 --> 00:05:25.360
+E o host vai precisar de autorização para poder falar com o MCP server,
+
+102
+00:05:25.620 --> 00:05:27.020
+mas em nome do usuário.
+
+103
+00:05:27.180 --> 00:05:29.540
+Como é que a gente vai fazer isso? O fluxo,
+
+104
+00:05:29.540 --> 00:05:30.620
+então, ele tem que começar com o seguinte,
+
+105
+00:05:30.760 --> 00:05:32.340
+o host vai solicitar uma autorização,
+
+106
+00:05:32.700 --> 00:05:35.980
+o usuário se autentica ali via Identity Provider da empresa,
+
+107
+00:05:36.360 --> 00:05:41.120
+que pode ser um Keycloak ou uma entrada de ID ali. Uma vez autenticado,
+
+108
+00:05:41.160 --> 00:05:43.900
+o host vai receber um Access Token, certo?
+
+109
+00:05:44.390 --> 00:05:47.190
+E ele vai ter esse access token de acesso restrito.
+
+110
+00:05:47.450 --> 00:05:51.170
+E quando o host delega uma ação para o cliente MCP,
+
+111
+00:05:51.270 --> 00:05:55.790
+esse token de acesso você vai injetar ele no cabeçalho de transporte de conexão.
+
+112
+00:05:56.070 --> 00:05:58.750
+Então, nas requisições HTTP, você vai jogá-lo para dentro.
+
+113
+00:05:59.370 --> 00:06:02.290
+O grande pulo do gato é que a identificação do cliente
+
+114
+00:06:02.290 --> 00:06:04.850
+do servidor MCP não valida a senha do usuário.
+
+115
+00:06:04.990 --> 00:06:07.670
+Ele recebe o token e faz a introspecção
+
+116
+00:06:07.670 --> 00:06:13.010
+ou vai validar a assinatura de criptografia desse JWT, certo?
+
+117
+00:06:13.500 --> 00:06:17.440
+Através disso, o servidor vai descobrir instantaneamente os scopes
+
+118
+00:06:17.440 --> 00:06:21.660
+daquela requisição, daí com isso, ele consegue validar esse token
+
+119
+00:06:21.660 --> 00:06:24.580
+que aqui pertence ao Nathan, ele veio através de um host homologado
+
+120
+00:06:24.580 --> 00:06:27.540
+da empresa e possui um escopo de read statement,
+
+121
+00:06:27.760 --> 00:06:30.420
+por exemplo, se a IA tentar inventar uma ação
+
+122
+00:06:31.140 --> 00:06:33.620
+descrita que o token de usuário não suporta, por exemplo,
+
+123
+00:06:33.740 --> 00:06:35.720
+o backend vai rejeitar a transação na hora,
+
+124
+00:06:35.760 --> 00:06:39.440
+porque ele sabe que aquela troca não funciona. O protocolo, então,
+
+125
+00:06:39.480 --> 00:06:42.560
+começa a ser o guardião ali da governança. Então, ou seja,
+
+126
+00:06:42.620 --> 00:06:46.120
+você trouxe para a parte de protocolo de comunicação e de troca de
+
+127
+00:06:46.120 --> 00:06:50.600
+token essa resolução para não ter acesso a coisas que não deveriam ter.
+
+128
+00:06:51.100 --> 00:06:53.920
+Beleza? Aí, para fechar a nossa implementação aqui,
+
+129
+00:06:54.020 --> 00:06:56.220
+com a maturidade que a gente precisa ter...
+
+130
+00:06:56.390 --> 00:06:58.810
+A gente precisa falar sobre a gestão do ciclo de vida do token.
+
+131
+00:06:58.910 --> 00:07:03.890
+Não pode ser um token eterno que não tenha um ciclo de vida bem regularizado.
+
+132
+00:07:04.130 --> 00:07:05.670
+Quando a gente está falando ali em ambiente de produção,
+
+133
+00:07:05.830 --> 00:07:08.250
+a gente trabalha com o conceito de token de vida curta, certo?
+
+134
+00:07:08.890 --> 00:07:09.910
+Um access token,
+
+135
+00:07:10.170 --> 00:07:14.390
+ele não deve durar mais do que alguns minutos ou, no máximo, poucas horas,
+
+136
+00:07:14.490 --> 00:07:15.930
+mas vamos focar em alguns minutos.
+
+137
+00:07:16.370 --> 00:07:20.030
+O que significa que essa arquitetura ali, o MCP client,
+
+138
+00:07:20.110 --> 00:07:23.330
+precisa ser inteligente para gerenciar o refresh de token.
+
+139
+00:07:24.240 --> 00:07:28.580
+Se o agente de A está engajado em uma tarefa complexa de análise de dados,
+
+140
+00:07:28.760 --> 00:07:30.000
+que dura, por exemplo, 20 minutos,
+
+141
+00:07:30.240 --> 00:07:31.980
+e o token expira no meio do processo,
+
+142
+00:07:32.300 --> 00:07:36.700
+o client precisa ser capaz de ir até o autorizador do servidor,
+
+143
+00:07:36.980 --> 00:07:40.100
+em background, renovar o access token usando o refresh token,
+
+144
+00:07:40.380 --> 00:07:43.980
+seguro com a rotação de chaves e continuar a operação sem
+
+145
+00:07:43.980 --> 00:07:47.840
+quebrar a experiência do usuário e sem expor credenciais de texto aberto,
+
+146
+00:07:47.840 --> 00:07:49.840
+pelo amor de Deus. Além disso,
+
+147
+00:07:50.710 --> 00:07:52.770
+a gente precisa pensar como liderança
+
+148
+00:07:53.430 --> 00:07:55.030
+Como que a gente vai fazer a auditoria disso?
+
+149
+00:07:55.190 --> 00:07:58.950
+Cada validação de token precisa gerar um rastro, certo?
+
+150
+00:07:59.290 --> 00:08:04.950
+Que a gente consiga atrelar o ID da transação da IA ao ID da sessão do ALF.
+
+151
+00:08:05.700 --> 00:08:09.500
+Se amanhã houver uma auditoria de conformidade, uma investigação de segurança,
+
+152
+00:08:09.680 --> 00:08:11.840
+alguma coisa assim, a gente consegue mapear a linha exata.
+
+153
+00:08:12.040 --> 00:08:14.940
+Desde o clique do usuário, passando pelo pensamento do modelo,
+
+154
+00:08:14.980 --> 00:08:16.980
+até a validação de token lá no back-end.
+
+155
+00:08:17.460 --> 00:08:20.380
+Dominar esse fluxo aqui dentro do ecossistema é o que
+
+156
+00:08:20.380 --> 00:08:22.640
+vai fazer as nossas ferramentas ali que eram...
+
+157
+00:08:22.990 --> 00:08:27.130
+uma agente que é isolada, uma malha de serviço que se integra,
+
+158
+00:08:27.150 --> 00:08:28.910
+tá? Que seja uma coisa mais robusta.
+
+159
+00:08:28.930 --> 00:08:31.210
+A gente consegue trazer segurança pronta para
+
+160
+00:08:31.210 --> 00:08:32.810
+passar por qualquer comitê de conformidade,
+
+161
+00:08:32.970 --> 00:08:34.810
+certo? Então, basicamente,
+
+162
+00:08:34.850 --> 00:08:36.310
+a gente conseguiu descobrir aqui,
+
+163
+00:08:36.330 --> 00:08:40.670
+desenhar um fluxo semântico que está protegido pela identidade do usuário,
+
+164
+00:08:40.730 --> 00:08:41.830
+que está controlada,
+
+165
+00:08:41.850 --> 00:08:44.130
+e agora a gente precisa começar a olhar um pouquinho
+
+166
+00:08:44.130 --> 00:08:46.690
+mais uma outra parte do desafio de infraestrutura,
+
+167
+00:08:46.690 --> 00:08:50.010
+como a gente empacota tudo isso de forma isolada e imutável.
+
+168
+00:08:50.370 --> 00:08:52.710
+A gente vai falar um pouquinho depois do Docker MCP Toolkit
+
+169
+00:08:52.710 --> 00:08:56.230
+para a gente conseguir fazer isso nas próximas aulas, beleza?
+

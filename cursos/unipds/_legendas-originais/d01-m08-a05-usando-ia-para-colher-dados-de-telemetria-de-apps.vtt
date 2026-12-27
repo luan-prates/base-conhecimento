@@ -1,0 +1,1153 @@
+WEBVTT
+
+00:00:02.560 --> 00:00:11.360
+Quando falamos em observabilidade, muita gente ainda pensa
+
+00:00:11.360 --> 00:00:13.440
+em ter o log e rezar, só que
+
+00:00:13.440 --> 00:00:16.235
+em 1 app de verdade com tráfego, concorrência
+
+00:00:16.535 --> 00:00:18.935
+e banco de dados, isso vira 1 loteria,
+
+00:00:18.935 --> 00:00:21.735
+o bug aparece some aparece de novo, e
+
+00:00:21.735 --> 00:00:23.974
+você fica caçando no escuro, nessa aula você
+
+00:00:23.974 --> 00:00:26.775
+vai fazer diferente, vai usar telemetria como fonte
+
+00:00:26.775 --> 00:00:28.855
+de dados, e colocar AI pra trabalhar como
+
+00:00:28.855 --> 00:00:31.930
+1 detetive, cruzando sinais de tracices, logs e
+
+00:00:31.930 --> 00:00:34.970
+métricas pra chegar numa conclusão sólida, eu já
+
+00:00:34.970 --> 00:00:37.450
+deixei 1 projeto pronto pra produzir os dados
+
+00:00:37.450 --> 00:00:39.930
+de telemetria, ele tá aqui na descrição, e
+
+00:00:39.930 --> 00:00:41.690
+eu já vou usálo como se fosse 1
+
+00:00:41.690 --> 00:00:44.090
+aplicação em produção em tempo real, eu usei
+
+00:00:44.090 --> 00:00:46.385
+1 dashboard pra monitorar os status http de
+
+00:00:46.385 --> 00:00:48.465
+endpoints e ele vai ser o nosso ponto
+
+00:00:48.465 --> 00:00:51.265
+chave de investigação pra mandar nossa LLM fazer
+
+00:00:51.265 --> 00:00:53.445
+toda a investigação, esse projeto já tá instrumentado
+
+00:00:53.505 --> 00:00:55.585
+com o Open telemetria que é o padrão
+
+00:00:55.585 --> 00:00:58.305
+mais usado hoje pra coletar telemetria de forma
+
+00:00:58.305 --> 00:01:00.960
+consistente, se eu tô falando grego, telemetria e
+
+00:01:00.960 --> 00:01:03.760
+observabilidade, tem a ver com relacionar todos os
+
+00:01:03.760 --> 00:01:06.640
+diferentes estados da aplicação, 1 exemplo mostrar 1
+
+00:01:06.640 --> 00:01:08.560
+dash em qual que é o tempo médio
+
+00:01:08.560 --> 00:01:10.660
+de 1 endpoint de API, é 1 métrica
+
+00:01:10.880 --> 00:01:13.115
+entender que 1 endpoint foi chamado, e saber
+
+00:01:13.115 --> 00:01:15.435
+toda a cadeia de chamadas com quais funções
+
+00:01:15.435 --> 00:01:17.915
+do código foi executada, quais queries de banco
+
+00:01:17.915 --> 00:01:21.135
+de dados foram chamados, quais serviços foram disparados,
+
+00:01:21.595 --> 00:01:24.715
+esse rastro se chama o termo tracing, e
+
+00:01:24.715 --> 00:01:26.330
+por fim temos os logs, que é o
+
+00:01:26.330 --> 00:01:28.170
+que se auto explica, são textos que você
+
+00:01:28.170 --> 00:01:29.930
+vai imprimindo no seu código, pra saber que
+
+00:01:29.930 --> 00:01:31.610
+esse dado passou por 1 região do seu
+
+00:01:31.610 --> 00:01:34.410
+sistema, então essa aplicação vai enviar métricas, traças
+
+00:01:34.410 --> 00:01:37.050
+e logs pra Open telemetria colector, e ele
+
+00:01:37.050 --> 00:01:39.290
+vai enviar pra outros serviços Open Source de
+
+00:01:39.290 --> 00:01:42.905
+monitoramento, como prometios pra métricas e alertas, grafana
+
+00:01:42.905 --> 00:01:45.945
+tempo pra tracys, grafana lock pra logs e
+
+00:01:45.945 --> 00:01:49.884
+tudo isso fica centralizado e visualizável no grafana
+
+00:01:50.104 --> 00:01:53.145
+dashboards, explorador de logs, consulta de tracys, e
+
+00:01:53.145 --> 00:01:56.869
+correlação entre sinais sim é algo relativamente complexo
+
+00:01:56.930 --> 00:01:58.850
+e algo que abstrai de 1 grande projeto
+
+00:01:58.850 --> 00:02:00.689
+que eu estou envolvido no momento, mas não
+
+00:02:00.689 --> 00:02:03.250
+se preocupe é pensar que toda a atividade
+
+00:02:03.250 --> 00:02:05.490
+que está rolando na aplicação está sendo enviada
+
+00:02:05.490 --> 00:02:08.130
+nessas ferramentas e a AI vai usálas a
+
+00:02:08.130 --> 00:02:11.085
+partir de 1 servidor MCP pra relacionar cada
+
+00:02:11.085 --> 00:02:14.045
+1 dessas métricas, e devolver a investigação, bora
+
+00:02:14.045 --> 00:02:16.685
+ver na prática parada funcionário, então chega de
+
+00:02:16.685 --> 00:02:18.605
+falar e bora pra dentro. Então aqui na
+
+00:02:18.605 --> 00:02:20.765
+descrição já tem 1 exemplo dessa aula, mas
+
+00:02:20.765 --> 00:02:22.765
+eu vou te mostrar ela funcionando, já tem
+
+00:02:22.765 --> 00:02:25.370
+1 reading bem bacana aqui, mas basicamente a
+
+00:02:25.370 --> 00:02:27.710
+gente tem toda a infraestrutura né, são vários
+
+00:02:27.770 --> 00:02:29.850
+serviços de monitoramento que a gente vai precisar
+
+00:02:29.850 --> 00:02:32.730
+usar, e claro tem a aplicação que vai
+
+00:02:32.730 --> 00:02:34.970
+gerar aí as informações pra gente, e vai
+
+00:02:34.970 --> 00:02:37.150
+gerar o erro também, pra gente poder visualizar
+
+00:02:37.290 --> 00:02:40.265
+depois, então primeiro a gente vai precisar ir
+
+00:02:40.265 --> 00:02:42.105
+nesse exemplo, o grafana, tem que ter o
+
+00:02:42.105 --> 00:02:44.585
+Docker rodando na sua máquina também, eu vou
+
+00:02:44.585 --> 00:02:48.285
+entrar agora no infra, vai ser o Alumenos
+
+00:02:48.425 --> 00:02:50.745
+né, vai ser infra, a gente tem o
+
+00:02:50.745 --> 00:02:54.510
+nosso Docker componpose menos F, pera aí, aí
+
+00:02:54.510 --> 00:02:56.830
+vai ser o infra, up acho que dá
+
+00:02:56.830 --> 00:02:58.990
+pra passar o weight pra gente esperar todo
+
+00:02:58.990 --> 00:03:00.990
+mundo subir, então nesse momento ele vai baixar
+
+00:03:00.990 --> 00:03:03.150
+cada 1 das imagens, dos serviços que a
+
+00:03:03.150 --> 00:03:05.230
+gente precisa, então tem aí o grafana, tem
+
+00:03:05.230 --> 00:03:07.070
+o tempo, tem o promeitius, tem o sistema
+
+00:03:07.070 --> 00:03:09.085
+de alertas, inclusive se você quiser você pode
+
+00:03:09.085 --> 00:03:11.405
+até copiar esse projeto aí, pra poder usar
+
+00:03:11.405 --> 00:03:13.085
+na sua empresa né cara, eu eu ia
+
+00:03:13.085 --> 00:03:15.965
+fazer 1 treinamento sobre isso também, mas acabei
+
+00:03:15.965 --> 00:03:18.205
+não seguindo mas eu tenho a demo completa
+
+00:03:18.205 --> 00:03:20.865
+já com cada 1 dos itens sendo monitorados,
+
+00:03:21.140 --> 00:03:23.480
+vamos esperar agora ele baixar tudo né, beleza
+
+00:03:23.620 --> 00:03:25.959
+aqui se a gente olhar dentro de infra,
+
+00:03:26.340 --> 00:03:28.819
+você vai reparar que eu já deixei o
+
+00:03:28.819 --> 00:03:32.500
+grafana mcp aqui também, então olha, olha que
+
+00:03:32.500 --> 00:03:35.880
+bacana, aqui tem o mcp do grafana que
+
+00:03:36.099 --> 00:03:38.345
+basicamente ele vai executar dentro do nosso VS
+
+00:03:38.345 --> 00:03:39.385
+Code né, daqui a pouco a gente vai
+
+00:03:39.385 --> 00:03:42.185
+colocar a configuração desse MCP também, e a
+
+00:03:42.185 --> 00:03:44.425
+gente vai basicamente no local host 8000 pra
+
+00:03:44.425 --> 00:03:47.625
+gente poder visualizar os dados deste grafana beleza,
+
+00:03:47.625 --> 00:03:49.224
+como que a gente sabe se tá funcionando,
+
+00:03:49.224 --> 00:03:51.800
+vai lá no local host 3000, e aí
+
+00:03:51.800 --> 00:03:53.720
+a gente tem que ver este grafana, então
+
+00:03:53.720 --> 00:03:55.720
+se a gente entrar em dashboards olha, tem
+
+00:03:55.720 --> 00:03:58.760
+aqui o monitoramento painel completo, mas não tem
+
+00:03:58.760 --> 00:04:01.480
+nada ainda de dados, tem métricas já do
+
+00:04:01.480 --> 00:04:04.680
+próprio Black Box, algumas ferramentas de monitoramento que
+
+00:04:04.680 --> 00:04:06.585
+a gente colocou, mas repara que o resto
+
+00:04:06.585 --> 00:04:08.105
+não vai ter nada porque a gente não
+
+00:04:08.105 --> 00:04:10.665
+tá com a aplicação rodando beleza? Mas é
+
+00:04:10.665 --> 00:04:12.745
+isso que a gente precisa, então volta 1
+
+00:04:12.745 --> 00:04:16.045
+1 1 pasta, vamos entrar agora nesse aluminus,
+
+00:04:16.425 --> 00:04:18.505
+então aqui eu tenho todo a minha estrutura,
+
+00:04:18.505 --> 00:04:20.765
+dá 1 npm c I pra ele restaurar
+
+00:04:20.985 --> 00:04:23.759
+as dependências certo? E se a gente olhar
+
+00:04:23.759 --> 00:04:26.240
+o package JSON dele olha, ele já tem
+
+00:04:26.240 --> 00:04:28.159
+lá como rodar esse projeto, então é só
+
+00:04:28.159 --> 00:04:32.400
+rodar o npm start, então npm start, então
+
+00:04:32.400 --> 00:04:34.240
+nesse momento ele vai começar a gerar as
+
+00:04:34.240 --> 00:04:37.185
+métricas, e vai salvar aí dentro do banco
+
+00:04:37.185 --> 00:04:40.565
+de dados, vai mandar as informações de métricas
+
+00:04:40.865 --> 00:04:42.545
+e etc, então repara que já tem uns
+
+00:04:42.545 --> 00:04:45.285
+erros acontecendo aqui, e são uns erros propositais,
+
+00:04:45.745 --> 00:04:47.185
+mas eu não vou olhar o log, eu
+
+00:04:47.185 --> 00:04:48.785
+vou fingir que eu nem sei, que eu
+
+00:04:48.785 --> 00:04:51.010
+nem sei que aconteceu esse problema, vamos partir
+
+00:04:51.010 --> 00:04:53.169
+da investigação, quando a gente tá em produção
+
+00:04:53.169 --> 00:04:55.810
+a gente vai teoricamente olhar 1 painel e
+
+00:04:55.810 --> 00:04:57.490
+ver que o erro aconteceu, então eu vou
+
+00:04:57.490 --> 00:04:59.729
+dar aqui os 5 minutos, vou fazer 1
+
+00:04:59.729 --> 00:05:02.370
+refresh aqui, às vezes demora 1 pouquinho pra
+
+00:05:02.370 --> 00:05:05.275
+ele começar a enviar os dados, ó começou
+
+00:05:05.275 --> 00:05:07.595
+a enviar então primeira coisa que eu vejo
+
+00:05:07.595 --> 00:05:10.155
+aqui na minha investigação, quase que 100 por
+
+00:05:10.155 --> 00:05:13.755
+100 dos requests pra essa rota, deram erro
+
+00:05:13.755 --> 00:05:17.275
+500 tá vendo ó, então significa que tem
+
+00:05:17.275 --> 00:05:19.275
+algum problema aí que eu não sei o
+
+00:05:19.275 --> 00:05:21.510
+que pode ser, se eu entrar nos logs
+
+00:05:21.510 --> 00:05:24.390
+manualmente pô, isso é coisa do passado né?
+
+00:05:24.390 --> 00:05:25.830
+Mas vamos supor que você fizesse isso, você
+
+00:05:25.830 --> 00:05:27.590
+queria entender os logs pô, você já pode
+
+00:05:27.590 --> 00:05:29.270
+ver aqui que deu 1 erro, você poderia
+
+00:05:29.270 --> 00:05:31.750
+entrar, se eu quisesse ver os traces olha,
+
+00:05:31.750 --> 00:05:34.095
+entender olha, o vermelho aqui já mostra pra
+
+00:05:34.095 --> 00:05:36.415
+mim que alguma coisa está errada, eu posso
+
+00:05:36.415 --> 00:05:38.255
+clicar nele e ver aqui que que tá
+
+00:05:38.255 --> 00:05:39.935
+acontecendo, mas eu não quero fazer isso, eu
+
+00:05:39.935 --> 00:05:41.455
+não quero ter que fazer isso na mão,
+
+00:05:41.455 --> 00:05:43.215
+eu não quero tentar entender métricas, eu não
+
+00:05:43.215 --> 00:05:45.615
+quero tentar entender logo, eu quero usar a
+
+00:05:45.615 --> 00:05:47.535
+AI pra ela se virar e me retornar
+
+00:05:47.535 --> 00:05:50.169
+1 relatório, a única informação que a gente
+
+00:05:50.169 --> 00:05:52.250
+sabe, que a gente tem certeza, é que
+
+00:05:52.250 --> 00:05:55.289
+tá retornando eu 500 nesse endpoint bom, se
+
+00:05:55.289 --> 00:05:57.610
+a gente olhar em Docs aqui, você vai
+
+00:05:57.610 --> 00:05:59.770
+ver que existem várias vários prompts que eu
+
+00:05:59.770 --> 00:06:02.409
+coloquei pra você fazer equações individuais aí pro
+
+00:06:02.409 --> 00:06:04.785
+grafana MCP, então tem esse promit pra ele
+
+00:06:04.785 --> 00:06:07.664
+pro promitz pra entender os status http, como
+
+00:06:07.664 --> 00:06:10.065
+que estão sendo feitos esses requests e etcétera,
+
+00:06:10.065 --> 00:06:12.544
+então tem vários exemplos aqui, mas o mais
+
+00:06:12.544 --> 00:06:15.104
+interessante é este promit que eu tenho aqui,
+
+00:06:15.104 --> 00:06:17.444
+então nesse promit eu coloquei toda 1 investigação
+
+00:06:17.585 --> 00:06:19.509
+né, que que ele vai fazer, que é
+
+00:06:19.509 --> 00:06:21.349
+basicamente partindo do princípio que a gente só
+
+00:06:21.349 --> 00:06:24.229
+viu os erros 500 naquela rota específica, então
+
+00:06:24.229 --> 00:06:25.750
+qual que é a ideia? Eu tô vendo
+
+00:06:25.750 --> 00:06:29.689
+erros 500 nesta rota específica, por favor investigue
+
+00:06:29.750 --> 00:06:31.705
+e crie 1 relatório pra mim, então ele
+
+00:06:31.705 --> 00:06:33.965
+vai lá no prometions pra obter as métricas,
+
+00:06:34.345 --> 00:06:36.745
+ele vai no log pra no lock pra
+
+00:06:36.745 --> 00:06:38.764
+ver os logs, ele vai ver o tempo
+
+00:06:38.824 --> 00:06:41.065
+pra ver os traces, e ele vai identificar
+
+00:06:41.065 --> 00:06:43.544
+pra mim qual que é o problema é
+
+00:06:43.544 --> 00:06:46.220
+principal de tudo isso, e claro gerar 1
+
+00:06:46.220 --> 00:06:48.860
+documento pra gente, bom pra gente fazer com
+
+00:06:48.860 --> 00:06:51.280
+que seja mais difícil pra ele, porque aqui
+
+00:06:51.340 --> 00:06:53.420
+ele tem 1 códigofonte né, então ele poderia
+
+00:06:53.420 --> 00:06:56.700
+tentar relacionar entrar no códigofonte, antes de bater
+
+00:06:56.700 --> 00:06:58.700
+no MCP, então eu quero fazer diferente, eu
+
+00:06:58.700 --> 00:07:01.395
+quero que necessariamente ele faça tudo isso sem
+
+00:07:01.395 --> 00:07:03.555
+ter acesso ao repositório, bom 1 coisa que
+
+00:07:03.555 --> 00:07:06.515
+a gente precisa fazer é configurar o nosso
+
+00:07:06.515 --> 00:07:08.755
+MCP do grafana, se a gente vim no
+
+00:07:08.755 --> 00:07:11.715
+readme aqui olha, eu coloquei a configuração dele
+
+00:07:11.715 --> 00:07:14.835
+em algum lugar aqui embaixo quer ver? Aqui
+
+00:07:14.835 --> 00:07:17.520
+olha, então a gente vai copiar esse cara,
+
+00:07:17.660 --> 00:07:19.740
+porque ele vai usar a partir do nosso
+
+00:07:19.740 --> 00:07:22.060
+docker compôse né? Então se eu clicar aqui
+
+00:07:22.060 --> 00:07:25.039
+na ferramenta de novo, posso clicar na engrenagem,
+
+00:07:25.419 --> 00:07:26.860
+e eu posso ver que eu já até
+
+00:07:26.860 --> 00:07:28.335
+coloquei o meu aqui olha, não sei se
+
+00:07:28.335 --> 00:07:29.855
+está igual hein, deixa eu ver se está
+
+00:07:29.855 --> 00:07:31.855
+igual se não eu altero se não eu
+
+00:07:31.855 --> 00:07:33.535
+altero no readme lá olha, é ele está
+
+00:07:33.535 --> 00:07:36.095
+diferente, vou colocar aqui olha pra gente saber
+
+00:07:36.095 --> 00:07:38.175
+que é assim que funciona no VS Code
+
+00:07:38.175 --> 00:07:40.675
+né, então no VS Code é o Type
+
+00:07:40.735 --> 00:07:44.350
+SSE, e aí a gente passa esta URL
+
+00:07:44.410 --> 00:07:47.070
+beleza, então eu vou lá no VS Code
+
+00:07:47.290 --> 00:07:50.910
+de novo, abro ele, e vou colar aqui
+
+00:07:51.050 --> 00:07:53.290
+certo? Agora eu vou dar 1 start, deu
+
+00:07:53.290 --> 00:07:55.450
+1 start a gente pode dar 1 more,
+
+00:07:55.450 --> 00:08:00.075
+show output verificar que ele está funcionando perfeito?
+
+00:08:00.075 --> 00:08:02.315
+Então é isso, ele está funcionando, eu vou
+
+00:08:02.315 --> 00:08:04.635
+fazer o seguinte agora, eu vou copiar aquele
+
+00:08:04.635 --> 00:08:07.115
+prompt que eu tenho lá dentro no nosso
+
+00:08:07.115 --> 00:08:10.015
+objeto prompt, vou pegar todo esse texto aqui,
+
+00:08:10.360 --> 00:08:13.400
+e eu vou abrir num numa novo contexto
+
+00:08:13.400 --> 00:08:16.520
+do VS Code certo? Eu vou colocar sei
+
+00:08:16.520 --> 00:08:19.160
+lá, colocar numa pasta x aqui, que não
+
+00:08:19.160 --> 00:08:22.040
+tem nenhuma informação sobre isso né? Deixa eu
+
+00:08:22.040 --> 00:08:23.960
+ver se se tem alguma coisa, não aqui
+
+00:08:23.960 --> 00:08:26.140
+vai ter também, vou fazer o seguinte olha,
+
+00:08:26.175 --> 00:08:29.215
+eu vou abrir 1 nova aba aqui do
+
+00:08:29.215 --> 00:08:32.095
+nosso projeto, então vou abrir 1 nova aqui,
+
+00:08:32.095 --> 00:08:34.834
+vou criar 1 pastinha sei lá chamada enth,
+
+00:08:35.135 --> 00:08:37.934
+e vou entrar dentro dessa enth, vou falar
+
+00:08:37.934 --> 00:08:40.034
+pra ele acessar no VS Code essa enth,
+
+00:08:40.130 --> 00:08:41.570
+e eu vou falar o seguinte né, como
+
+00:08:41.570 --> 00:08:43.169
+ele não tem acesso ao repositório que ele
+
+00:08:43.169 --> 00:08:44.930
+está dentro, eu não quero que ele tente
+
+00:08:44.930 --> 00:08:47.250
+olhar pra fora, então ele vai ir no
+
+00:08:47.250 --> 00:08:49.190
+escuro né? Ele vai tentar gerar esses relatórios
+
+00:08:49.570 --> 00:08:52.465
+somente batendo no mCP do grafana, como a
+
+00:08:52.465 --> 00:08:54.405
+gente sabe se o MCP do grafana funcionou
+
+00:08:54.545 --> 00:08:57.285
+olha a gente pode vim aqui e checar
+
+00:08:57.505 --> 00:08:59.345
+ele olha então olha ele já falou pra
+
+00:08:59.345 --> 00:09:01.425
+gente que a gente tem ferramentas demais né
+
+00:09:01.425 --> 00:09:04.790
+conectadas então eu vou desabilitar por exemplo pode
+
+00:09:04.790 --> 00:09:07.509
+desabilitar o contribuutions do Eric aqui, só pra
+
+00:09:07.509 --> 00:09:10.069
+ele parar de reclamar que tem ferramentas demais
+
+00:09:10.069 --> 00:09:12.470
+criadas, mas olha o tanto de coisa que
+
+00:09:12.470 --> 00:09:16.230
+tem na do grafana cara, é loucura beleza
+
+00:09:16.230 --> 00:09:19.029
+então habilitei o do grafana, ele já está
+
+00:09:19.029 --> 00:09:22.595
+rodando aqui, vou dar 1 ok, e vou
+
+00:09:22.595 --> 00:09:26.595
+colar aquele prompts, então colei o prompts, eu
+
+00:09:26.595 --> 00:09:27.875
+quero que ele faça o que, eu quero
+
+00:09:27.875 --> 00:09:30.195
+que ele gere o relatório nessa minha pasta
+
+00:09:30.195 --> 00:09:32.435
+vazia, ele não vai ter acesso ao códigofonte,
+
+00:09:32.435 --> 00:09:33.635
+mas ele vai ter que entender qual que
+
+00:09:33.635 --> 00:09:35.154
+é o problema do porque está dando os
+
+00:09:35.154 --> 00:09:37.610
+erros 500, então dei 1 enter, e a
+
+00:09:37.610 --> 00:09:39.850
+gente vai ver ele trabalhando, repara eu não
+
+00:09:39.850 --> 00:09:41.850
+falei quais são as colunas que a gente
+
+00:09:41.850 --> 00:09:43.770
+guardou de métricas, eu não falei qual é
+
+00:09:43.770 --> 00:09:46.090
+o nome da database, eu só falei cara,
+
+00:09:46.090 --> 00:09:48.785
+tem 1 erro 500 acontecendo nessa rota, se
+
+00:09:48.785 --> 00:09:51.065
+vira pra trazer os dados pra mim, então
+
+00:09:51.065 --> 00:09:52.824
+olha que bacana, primeiro de tudo que ele
+
+00:09:52.824 --> 00:09:54.584
+fez olha, ele já rodou a lista de
+
+00:09:54.584 --> 00:09:56.665
+usuários, então ele já trouxe aqui os meus
+
+00:09:56.665 --> 00:09:59.144
+usuários do localhost, ele já criou aqui o
+
+00:09:59.144 --> 00:10:01.570
+nosso to do list então ele já vê
+
+00:10:01.570 --> 00:10:02.770
+o que que ele vai fazer olha, ele
+
+00:10:02.770 --> 00:10:04.610
+vai verificar os data souces o que que
+
+00:10:04.610 --> 00:10:06.610
+tá disponível, então olha ele já viu que
+
+00:10:06.610 --> 00:10:08.450
+o que o grafana tá okay, que o
+
+00:10:08.450 --> 00:10:10.850
+prometions está okay, foi ver o nome da
+
+00:10:10.850 --> 00:10:12.690
+das colunas dele também, então isso que eu
+
+00:10:12.690 --> 00:10:15.564
+falei, no MCP ele pode fazer várias chamadas
+
+00:10:15.564 --> 00:10:18.144
+alinhadas olha, olha a investigação dele acontecendo olha,
+
+00:10:18.365 --> 00:10:21.904
+tá indo lá no promitions, promitions, pegando labels
+
+00:10:21.964 --> 00:10:23.404
+aí ele falou olha, eu já encontrei os
+
+00:10:23.404 --> 00:10:25.565
+erros 500 olha, deixa eu ver os endpoints
+
+00:10:25.565 --> 00:10:28.685
+com erro 500, tá retornando vazio por algum
+
+00:10:28.685 --> 00:10:30.840
+motivo, e ele vai trabalhando, vamos ver ele
+
+00:10:31.080 --> 00:10:33.000
+trabalhando até o final, a lá agora ele
+
+00:10:33.000 --> 00:10:35.340
+vai olhar o loc que é de logs,
+
+00:10:35.480 --> 00:10:38.040
+então ele já enviou a métrica aí retornou
+
+00:10:38.040 --> 00:10:40.760
+o service name, retornou pra mim o nome
+
+00:10:40.760 --> 00:10:43.495
+do projeto né que é a Luminus, entendeu
+
+00:10:43.495 --> 00:10:45.735
+o serviço, deixa fazer o a query de
+
+00:10:45.735 --> 00:10:48.535
+500, então ele tem que relacionar tudo né,
+
+00:10:48.535 --> 00:10:50.055
+ele vai relacionar o que que é métrica,
+
+00:10:50.055 --> 00:10:51.095
+o que que é log, e o que
+
+00:10:51.095 --> 00:10:54.135
+que é tracing pra gente nesse caso, então
+
+00:10:54.135 --> 00:10:56.550
+vamos lá, tá fazendo por algum motivo esse
+
+00:10:56.550 --> 00:10:59.690
+aqui deu algum erro, ó retornou status 400,
+
+00:11:00.230 --> 00:11:02.390
+ele deu erro de sintaxe por algum motivo,
+
+00:11:02.390 --> 00:11:04.310
+não sei que que tá acontecendo, e vou
+
+00:11:04.310 --> 00:11:05.990
+deixar ele se virado, vamos ver lá o
+
+00:11:05.990 --> 00:11:08.005
+que que ele consegue ó, ele conseguiu ver
+
+00:11:08.005 --> 00:11:11.125
+os logs que estão disponíveis agora, tá mudando
+
+00:11:11.125 --> 00:11:14.565
+o time range olha, encontrou o crítico, o
+
+00:11:14.565 --> 00:11:16.885
+lo olha já começou a entender o que
+
+00:11:16.885 --> 00:11:19.305
+que é o problema, vai batendo tempo agora
+
+00:11:19.365 --> 00:11:22.190
+pra ver os atributos, e ele vai fazendo
+
+00:11:22.190 --> 00:11:23.790
+toda a tarefa né cara, isso aqui a
+
+00:11:23.790 --> 00:11:25.810
+gente poderia pensar que seria toda 1 investigação
+
+00:11:25.950 --> 00:11:29.230
+que nós como usuários poderíamos fazer né, mas
+
+00:11:29.230 --> 00:11:31.070
+nesse caso ele tá se virando, vamos lá
+
+00:11:31.070 --> 00:11:33.470
+rodar, deixa ele trabalhar aí, e a gente
+
+00:11:33.470 --> 00:11:35.845
+vai vendo olha, então de 5 de 6
+
+00:11:35.845 --> 00:11:38.825
+ele já gerou, aparentemente ele já até entendeu
+
+00:11:38.885 --> 00:11:40.964
+ó, já sabe o que aconteceu, e ele
+
+00:11:40.964 --> 00:11:43.765
+vai gerar o nosso reporte final pra poder
+
+00:11:43.765 --> 00:11:45.765
+entender, e vamos ver se vai dar certo
+
+00:11:45.765 --> 00:11:47.524
+né? Vamos ver se ele vai salvar esse
+
+00:11:47.524 --> 00:11:49.240
+arquivo, eu acho que eu não falei pra
+
+00:11:49.240 --> 00:11:51.080
+ele salvar no arquivo olha, ele retornou todo
+
+00:11:51.080 --> 00:11:53.000
+o relatório pra gente, e eu vou falar
+
+00:11:53.000 --> 00:11:55.080
+pra ele salvar aqui, então vou falar pra
+
+00:11:55.080 --> 00:11:58.760
+ele please save the is report in the
+
+00:11:58.760 --> 00:12:01.735
+folder pra gente conseguir analisar melhor né, e
+
+00:12:01.735 --> 00:12:04.135
+eu vou deixar esse esse diagnóstico também aqui
+
+00:12:04.135 --> 00:12:06.455
+na descrição, pra você ver o final né,
+
+00:12:06.455 --> 00:12:08.295
+pra você ver se funcionou legal pra você
+
+00:12:08.295 --> 00:12:11.015
+também, se ele conseguiu retornar os dados, lembrando
+
+00:12:11.015 --> 00:12:14.055
+que eu continuo usando o modo agente né,
+
+00:12:14.055 --> 00:12:17.170
+do próprio editor, e estou usando o cloud
+
+00:12:17.230 --> 00:12:20.850
+soné pra fazer tudo pra gente, perfeito então
+
+00:12:20.910 --> 00:12:23.150
+vamos ver o que que ele falou pra
+
+00:12:23.150 --> 00:12:25.950
+gente aí, vou minimizar isso aqui, a gente
+
+00:12:25.950 --> 00:12:27.550
+pode ver que ele gerou aí 1 formato
+
+00:12:27.550 --> 00:12:29.710
+de relatório mesmo, colocou a data de hoje
+
+00:12:29.710 --> 00:12:31.405
+né, hoje é dia 12, qual que é
+
+00:12:31.405 --> 00:12:33.965
+o endpoint, então olha o que ele falou
+
+00:12:33.965 --> 00:12:36.445
+as métricas, pô mano, todos estão falhando e
+
+00:12:36.445 --> 00:12:39.185
+estão tomando quase 1 segundo né pra retornar,
+
+00:12:39.485 --> 00:12:43.105
+tá dando o limite de de timeout múltiplos
+
+00:12:43.165 --> 00:12:46.240
+erros 500, logs que que ele encontrou, olha
+
+00:12:46.240 --> 00:12:48.640
+ele já encontrou, que ele não conseguiu conectar
+
+00:12:48.640 --> 00:12:50.500
+com o banco de dados, tá dando timeout
+
+00:12:50.720 --> 00:12:53.040
+no banco de dados, nessa linha específica que
+
+00:12:53.040 --> 00:12:55.220
+a gente vai olhar já já, beleza Tracices,
+
+00:12:55.680 --> 00:12:58.000
+fui lá encontrou cada 1, repara mano, ele
+
+00:12:58.000 --> 00:13:00.320
+vai bater em várias ferramentas né, olha que
+
+00:13:00.320 --> 00:13:02.625
+incrível que é trabalhar com isso aqui em
+
+00:13:02.625 --> 00:13:07.185
+produção beleza, que mais, tem lá, bom primeiro
+
+00:13:07.185 --> 00:13:10.465
+problema, pode ser com o connection pull aí
+
+00:13:10.465 --> 00:13:12.865
+do seu banco de dados, então a linha
+
+00:13:12.865 --> 00:13:16.089
+crítica é a linha 52 deste arquivo, eu
+
+00:13:16.089 --> 00:13:18.250
+vou pegar esse arquivo, vou abrir lá no
+
+00:13:18.250 --> 00:13:20.410
+outro editor, ir lá, e ele falou qual
+
+00:13:20.410 --> 00:13:22.010
+que era a linha pra gente né? Deixa
+
+00:13:22.010 --> 00:13:24.330
+eu minimizar isso aqui também, qual que era
+
+00:13:24.330 --> 00:13:27.550
+a linha que ele falou? Na linha 52,
+
+00:13:27.850 --> 00:13:32.935
+vamos lá na 52, 52, então significa que
+
+00:13:32.935 --> 00:13:36.475
+ele criou 1 conexão aqui, e a basicamente
+
+00:13:36.615 --> 00:13:39.975
+ele está criando aí 1 nova conexão a
+
+00:13:39.975 --> 00:13:42.535
+partir do request né? Parece que é isso
+
+00:13:42.535 --> 00:13:44.460
+né, vamos ver, então olha ele falou que
+
+00:13:44.460 --> 00:13:47.680
+ele criou essa chamada aí, e na linha
+
+00:13:47.900 --> 00:13:49.820
+84 também né, que que tem na linha
+
+00:13:49.820 --> 00:13:53.020
+84, olha que legal, então que que ele
+
+00:13:53.020 --> 00:13:55.360
+tá fazendo, ele criou 1 pool de conexões
+
+00:13:55.420 --> 00:13:59.495
+aqui, certo? No na inicialização do projeto, só
+
+00:13:59.495 --> 00:14:02.455
+que a cada request a cada endpoint, ele
+
+00:14:02.455 --> 00:14:05.175
+tá criando 1 nova conexão, então é exatamente
+
+00:14:05.175 --> 00:14:06.695
+isso que tá escrito aqui né, ele cria
+
+00:14:06.695 --> 00:14:08.774
+1 bug aí pra ele gerar, e quando
+
+00:14:08.774 --> 00:14:10.855
+ele alcança o limite de conexões, é quando
+
+00:14:10.855 --> 00:14:13.190
+ele deve parar, então ele entendeu que é
+
+00:14:13.190 --> 00:14:15.190
+esse problema, ele falou olha cara, é 1
+
+00:14:15.190 --> 00:14:17.510
+link de conexão, você tá só gerando novas
+
+00:14:17.510 --> 00:14:20.410
+conexões e você não encerra, você não reutiliza,
+
+00:14:20.870 --> 00:14:23.190
+trouxe o nome da classe, trouxe qual que
+
+00:14:23.190 --> 00:14:26.095
+é o timeout, e o impacto disso em
+
+00:14:26.095 --> 00:14:28.175
+todo o projeto, então ele trouxe a correlação,
+
+00:14:28.175 --> 00:14:30.195
+olha que legal né cara, trouxe a correlação
+
+00:14:30.335 --> 00:14:33.935
+entre métricas logs e traças, conseguiu identificar o
+
+00:14:33.935 --> 00:14:38.490
+tracID, e trouxe toda AA0 diagnóstico pra gente,
+
+00:14:38.570 --> 00:14:40.570
+pra gente poder entender, e olha que bacana
+
+00:14:40.570 --> 00:14:42.490
+né cara, ele já trouxe lá cara, qual
+
+00:14:42.490 --> 00:14:45.050
+que é o problema? O o problema corrente
+
+00:14:45.050 --> 00:14:46.570
+é que ele tá criando 1 nova conexão
+
+00:14:46.570 --> 00:14:50.089
+né, então o a conexão finalizar né, é
+
+00:14:50.089 --> 00:14:52.810
+sempre liberar aí a conexão do pool se
+
+00:14:52.810 --> 00:14:55.045
+você quiser criar 1 do 0 né, e
+
+00:14:55.045 --> 00:14:57.524
+olha que legal isso aqui né, então colocamos
+
+00:14:57.524 --> 00:14:59.285
+a IA pra trabalhar né cara, ela foi
+
+00:14:59.285 --> 00:15:02.805
+lá em várias fontes de dados diferentes, a
+
+00:15:02.805 --> 00:15:05.205
+gente não deu qualquer contexto olha que legal,
+
+00:15:05.205 --> 00:15:06.404
+eu não falei do ponto de vista de
+
+00:15:06.404 --> 00:15:08.020
+programação, eu não falei pra ele quais são
+
+00:15:08.020 --> 00:15:09.620
+as chaves, eu não falei que tipo de
+
+00:15:09.620 --> 00:15:11.060
+banco de dados, eu não falei que tipo
+
+00:15:11.060 --> 00:15:13.220
+de projeto eu tô trabalhando, eu só falei
+
+00:15:13.220 --> 00:15:15.140
+cara, essas são as minhas fontes de dados,
+
+00:15:15.140 --> 00:15:17.700
+identifica gera 1 relatório pra mim, e me
+
+00:15:17.700 --> 00:15:20.440
+ajuda a entender o problema. É meus amigos,
+
+00:15:20.580 --> 00:15:24.015
+não estamos brincadeira aqui hein? Você acredita que
+
+00:15:24.015 --> 00:15:25.375
+todo o conteúdo que eu te mostrei até
+
+00:15:25.375 --> 00:15:27.955
+agora, faz parte apenas da introdução desse curso?
+
+00:15:28.175 --> 00:15:30.335
+É mano, tem muito mais pra vir hein?
+
+00:15:30.335 --> 00:15:32.755
+Eu pessoalmente ando usando esse MCP do Grafana
+
+00:15:32.815 --> 00:15:35.455
+quase todos os dias em minhas investigações de
+
+00:15:35.455 --> 00:15:38.550
+performance de aplicações no NoJS, entendendo melhor a
+
+00:15:38.550 --> 00:15:41.350
+minha infraestrutura e essa prática inclusive eu usei
+
+00:15:41.350 --> 00:15:44.490
+pra resolver 1 vulnerabilidade grave na minha infraestrutura
+
+00:15:44.550 --> 00:15:47.190
+da IW Academy, chega a ser ilegal essas
+
+00:15:47.190 --> 00:15:50.170
+ferramentas serem gratuitas né mano, eu tô pirando.
+
+00:15:50.310 --> 00:15:52.505
+Bom, por hoje é tudo isso, eu sou
+
+00:15:52.505 --> 00:15:54.425
+o Eric Wangel, espero que essa aula tenha
+
+00:15:54.425 --> 00:15:56.585
+super as suas expectativas e te vejo na
+
+00:15:56.585 --> 00:15:57.404
+próxima aula.

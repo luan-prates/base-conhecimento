@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:01.040 --> 00:00:06.120
+Bom, pessoal, na parte prática anterior, o que a gente fez no final das contas?
+
+2
+00:00:06.160 --> 00:00:10.080
+A gente conseguiu pegar um item e inserir no banco de dados ali.
+
+3
+00:00:10.300 --> 00:00:12.660
+E aí a gente conseguiu, no final das contas,
+
+4
+00:00:12.660 --> 00:00:16.320
+ter esses dados que a gente passou de forma vetorizada no banco.
+
+5
+00:00:16.760 --> 00:00:20.100
+Agora, a gente entra num outro aspecto,
+
+6
+00:00:20.100 --> 00:00:22.140
+que agora a gente vai fazer uma busca no
+
+7
+00:00:22.140 --> 00:00:27.880
+banco de dados para verificar a similaridade e a distância.
+
+8
+00:00:28.970 --> 00:00:34.030
+entre a frase que a gente está passando em
+
+9
+00:00:34.030 --> 00:00:35.810
+relação àquilo que está no banco de dados.
+
+10
+00:00:36.090 --> 00:00:38.670
+Então, se a gente olhar aqui para cá,
+
+11
+00:00:38.770 --> 00:00:42.850
+eu tenho agora uma semente que traça o cache/search. Então,
+
+12
+00:00:42.950 --> 00:00:47.130
+o que a gente vai fazer no final das contas aqui? Primeira coisa,
+
+13
+00:00:47.250 --> 00:00:50.250
+a gente vai pegar o request que a gente recebeu
+
+14
+00:00:50.250 --> 00:00:52.070
+e a gente vai gerar o fingerprint dele.
+
+15
+00:00:52.390 --> 00:00:55.050
+Aí, o que a gente vai fazer? A gente vai...
+
+16
+00:00:55.280 --> 00:00:59.320
+pegar esse fingerprint com os dados todos aqui, com o dado normalizado,
+
+17
+00:00:59.480 --> 00:01:01.140
+e a gente vai gerar um embedding disso.
+
+18
+00:01:01.400 --> 00:01:02.460
+Então, nesse momento,
+
+19
+00:01:02.580 --> 00:01:07.300
+eu tenho o embedding que eu acabei de receber na minha request.
+
+20
+00:01:07.820 --> 00:01:10.300
+Não tem nada a ver isso aqui com o banco de dados ainda.
+
+21
+00:01:11.140 --> 00:01:15.580
+E agora, o que eu vou fazer? Eu vou fazer uma busca.
+
+22
+00:01:15.720 --> 00:01:19.940
+Está vendo aqui? Search similar semantic cache items. O que eu vou fazer?
+
+23
+00:01:20.080 --> 00:01:22.500
+Eu vou passar qual é a versão do meu prompt.
+
+24
+00:01:22.840 --> 00:01:25.200
+Qual que são as rules versions, qual que é o model capability,
+
+25
+00:01:25.680 --> 00:01:29.040
+qual que é o embedding que eu acabei de gerar, e qual é o limite.
+
+26
+00:01:29.200 --> 00:01:33.520
+O limite é quantos itens eu quero trazer baseado nessa busca.
+
+27
+00:01:33.960 --> 00:01:36.460
+E por que eu estou passando todas as versões?
+
+28
+00:01:36.540 --> 00:01:38.200
+Porque na hora que eu rodar no banco de dados,
+
+29
+00:01:38.420 --> 00:01:42.740
+eu vou fazer um select aqui. Onde o Prompt Version é isso,
+
+30
+00:01:42.840 --> 00:01:46.060
+onde o Rules Version é isso, onde o Model Capability é isso.
+
+31
+00:01:46.140 --> 00:01:48.440
+Então, ele já vai fazer o filtro automático,
+
+32
+00:01:48.440 --> 00:01:52.800
+como se ele fizesse o filtro ali da nossa fingerprint de forma automática, tá?
+
+33
+00:01:52.960 --> 00:01:56.100
+E depois que ele faz essa busca, o que a gente vai fazer?
+
+34
+00:01:56.200 --> 00:02:02.760
+A gente vai trazer aqui, né, todos os caras que eles...
+
+35
+00:02:03.080 --> 00:02:07.200
+foram encontrados e que tiveram, vamos dizer ali,
+
+36
+00:02:07.300 --> 00:02:13.780
+uma distância próxima ao nosso vetor que a gente tem no banco de dados.
+
+37
+00:02:14.080 --> 00:02:17.420
+Então, é basicamente isso que acabou acontecendo. Então,
+
+38
+00:02:17.500 --> 00:02:19.620
+a gente tem a nossa busca semântica.
+
+39
+00:02:19.620 --> 00:02:21.160
+Ele pega o que a gente recebeu,
+
+40
+00:02:21.180 --> 00:02:22.640
+vai no banco de dados,
+
+41
+00:02:22.840 --> 00:02:28.860
+faz uma busca e vê a distância em relação ao vetor que a gente tem.
+
+42
+00:02:29.240 --> 00:02:31.740
+que a gente acabou de gerar em relação ao vetor que
+
+43
+00:02:31.740 --> 00:02:34.380
+a gente está comparando lá no banco de dados.
+
+44
+00:02:34.620 --> 00:02:38.800
+E somente para você saber aqui como que eu faço essa busca aqui.
+
+45
+00:02:39.080 --> 00:02:44.740
+Eu tenho aqui no meu arquivo db.py um SQL simples.
+
+46
+00:02:45.180 --> 00:02:48.940
+E somente para você saber, quando eu trabalho com o Wi-Fi...
+
+47
+00:02:48.990 --> 00:02:51.330
+aqui, eu crio como se fosse uma subquery,
+
+48
+00:02:51.430 --> 00:02:54.350
+para que eu não tenha que ficar fazendo a
+
+49
+00:02:54.350 --> 00:02:58.810
+comparação e transformando esse cara no embedding o tempo inteiro.
+
+50
+00:02:59.030 --> 00:03:00.850
+Então, quando eu tenho query embedding,
+
+51
+00:03:00.910 --> 00:03:07.370
+eu consigo reutilizar esses dados do vetor para que eu não precise ficar...
+
+52
+00:03:07.440 --> 00:03:10.760
+utilizando ele para cada item que eu vou fazer a comparação.
+
+53
+00:03:11.100 --> 00:03:14.860
+Então, ele vai fazer o select, trazendo o id,
+
+54
+00:03:15.000 --> 00:03:17.800
+o input text, o texto normalizado, o response, etc.
+
+55
+00:03:18.820 --> 00:03:23.620
+E aqui que tem uma coisa interessante que eu quero que você perceba.
+
+56
+00:03:24.040 --> 00:03:28.980
+Eu tenho aqui o embedding e aí eu tenho, se você perceber,
+
+57
+00:03:29.180 --> 00:03:32.840
+esse maior, igual e menor aqui. O que é isso aqui?
+
+58
+00:03:33.200 --> 00:03:37.060
+É a forma de como ele vai buscar lá no banco de dados,
+
+59
+00:03:40.080 --> 00:03:44.060
+verificando a distância de um vetor para o outro, utilizando,
+
+60
+00:03:44.180 --> 00:03:48.660
+vamos dizer, nesse caso, a fórmula no formato de cosseno.
+
+61
+00:03:48.740 --> 00:03:51.700
+Normalmente, a gente tem forma euclidiana por cosseno,
+
+62
+00:03:51.700 --> 00:03:53.960
+por produto, etc. Para texto, normalmente,
+
+63
+00:03:54.220 --> 00:03:57.960
+a gente trabalha com a distância de cosseno. Então, nesse caso,
+
+64
+00:03:58.220 --> 00:04:03.560
+o que acontece aqui? Ele está fazendo e trazendo, basicamente...
+
+65
+00:04:03.960 --> 00:04:08.720
+Esse cara baseado nessa distância. E aqui embaixo, se você perceber,
+
+66
+00:04:08.880 --> 00:04:13.400
+eu tenho um menos esse cara aqui. Ou seja,
+
+67
+00:04:13.580 --> 00:04:20.250
+esse camarada que eu estou trabalhando dessa forma, ele é chamado de distância,
+
+68
+00:04:20.270 --> 00:04:23.330
+onde eu faço a comparação de um vetor com o outro.
+
+69
+00:04:23.530 --> 00:04:28.550
+Esse outro cara aqui que eu estou trazendo é um menos a distância.
+
+70
+00:04:28.920 --> 00:04:30.580
+que eu chamo de similaridade,
+
+71
+00:04:30.600 --> 00:04:34.320
+onde nesse caso eu estou pegando o valor arbitrário entre 0 e 1,
+
+72
+00:04:34.360 --> 00:04:38.220
+quanto mais próximo a 1, mais similar ele é.
+
+73
+00:04:38.280 --> 00:04:44.080
+Se ele for idêntico, ele vai ser 1 aí naquele caso. Quer dizer, ou seja, se bater 1,
+
+74
+00:04:44.160 --> 00:04:48.000
+significa que a similaridade desse cara, os vetores são idênticos,
+
+75
+00:04:48.020 --> 00:04:50.020
+logo a gente está falando do mesmo cara.
+
+76
+00:04:50.380 --> 00:04:54.760
+Daí ele vai falar from a tabela, cross, e aí ele vai...
+
+77
+00:04:54.990 --> 00:04:58.990
+verificar entre o prompt version, o rules, o model e etc.
+
+78
+00:04:59.310 --> 00:05:02.030
+E esse cross join que ele faz é para que ele não
+
+79
+00:05:02.030 --> 00:05:07.110
+tenha que ficar rodando vários selects ali ao mesmo tempo em relação,
+
+80
+00:05:07.290 --> 00:05:11.650
+porque ele vai fazer isso a cada registro que ele trazer aqui para a gente.
+
+81
+00:05:11.890 --> 00:05:17.210
+Então, e o toPG vector é quando a gente vai,
+
+82
+00:05:17.350 --> 00:05:19.670
+como que se diz?
+
+83
+00:05:20.160 --> 00:05:22.960
+É aquela função helper que a gente tem para ele
+
+84
+00:05:22.960 --> 00:05:27.920
+deixar o vetor adequado para o Postgres para a gente. Então,
+
+85
+00:05:27.940 --> 00:05:31.900
+aqui são os dados que eu estou passando para ele fazer a busca ali no começo.
+
+86
+00:05:32.080 --> 00:05:34.080
+Então, é basicamente isso que ele faz.
+
+87
+00:05:34.300 --> 00:05:37.460
+Eu acho que o ponto importante dessa query é você entender isso.
+
+88
+00:05:37.580 --> 00:05:39.240
+Aqui ele vai verificar a distância.
+
+89
+00:05:39.800 --> 00:05:45.960
+E aqui esse 1 menos, a gente vai atribuir a similaridade entre um cara e outro.
+
+90
+00:05:46.290 --> 00:05:48.810
+Mas uma coisa que é importante você saber,
+
+91
+00:05:48.910 --> 00:05:54.810
+não é porque um vetor tem um nível de similaridade
+
+92
+00:05:54.810 --> 00:05:59.750
+que necessariamente ele vai poder ser utilizado como cache nessa história.
+
+93
+00:06:00.090 --> 00:06:02.730
+E aí que a gente não pode confundir as coisas.
+
+94
+00:06:02.890 --> 00:06:05.770
+Não é porque um vetor tem nível de similaridade, ele tem cache.
+
+95
+00:06:05.950 --> 00:06:08.010
+O que a gente está conseguindo agora aqui é
+
+96
+00:06:08.010 --> 00:06:11.690
+ter uma lista de candidatos a possíveis caras...
+
+97
+00:06:11.930 --> 00:06:14.730
+que vão poder ser utilizados como cache. Então,
+
+98
+00:06:14.890 --> 00:06:19.310
+essa que é a ideia. Se eu chegar agora aqui no meu teste .http,
+
+99
+00:06:19.330 --> 00:06:24.890
+eu posso dar aqui um search aqui para a gente. Vamos dar um search.
+
+100
+00:06:26.100 --> 00:06:27.920
+E aqui, olha só o que ele trouxe.
+
+101
+00:06:27.940 --> 00:06:31.940
+Preciso cancelar meu plano. O limite 5, ele trouxe 3 resultados.
+
+102
+00:06:32.280 --> 00:06:36.740
+E o cara que tem a melhor similaridade, ele trouxe de 0.94.
+
+103
+00:06:37.240 --> 00:06:40.650
+E aqui... tal resultado que a gente tem. Então, a query foi,
+
+104
+00:06:40.790 --> 00:06:44.750
+Preciso cancelar meu plano, o texto normalizado, o modelo de embedding,
+
+105
+00:06:44.790 --> 00:06:48.090
+as dimensões, os filtros, onde a gente trabalhou com o prompt,
+
+106
+00:06:48.290 --> 00:06:51.910
+com as rules, com o modelo, quantos caras a gente trouxe,
+
+107
+00:06:51.910 --> 00:06:54.430
+foram três itens, e aqui ele traz item por item.
+
+108
+00:06:54.970 --> 00:06:59.690
+Quero cancelar meu plano, aqui a distância que esse cara tem, e a similaridade,
+
+109
+00:06:59.690 --> 00:07:02.650
+e o resultado disso que estava no banco de dados,
+
+110
+00:07:02.770 --> 00:07:04.150
+que é quero cancelar meu plano, cancellation,
+
+111
+00:07:04.510 --> 00:07:09.580
+e a confidence é 0.9. Aqui eu tenho um segundo cara, como cancela minha assinatura.
+
+112
+00:07:09.680 --> 00:07:14.180
+Se você perceber, a similaridade dele já vai mais longe, ele já vai para 0.66,
+
+113
+00:07:14.720 --> 00:07:20.040
+diferente do 0.94, porque eu quero cancelar meu plano,
+
+114
+00:07:20.220 --> 00:07:25.320
+já é muito mais parecido do que o preciso cancelar
+
+115
+00:07:25.320 --> 00:07:27.820
+meu plano do que algo a ver com assinatura.
+
+116
+00:07:28.120 --> 00:07:29.420
+E o de cobrança,
+
+117
+00:07:29.460 --> 00:07:34.960
+ele vai também a 0.46, porque ele está mais longe, tá? Então,
+
+118
+00:07:35.060 --> 00:07:37.520
+eu tenho esses candidatos a serem os meus caches,
+
+119
+00:07:37.660 --> 00:07:41.320
+eu tenho quais são os caras que estão mais similares nesse momento,
+
+120
+00:07:41.580 --> 00:07:45.780
+mas não necessariamente eu decidi que eu vou usar esses caras. Então, nesse momento,
+
+121
+00:07:45.820 --> 00:07:49.160
+esse vídeo foi muito mais pra gente entender essa busca
+
+122
+00:07:49.160 --> 00:07:51.400
+que ele faz no valor que eu entrei,
+
+123
+00:07:51.400 --> 00:07:52.940
+com o valor que tá no banco de dados,
+
+124
+00:07:53.080 --> 00:07:57.720
+onde eu vou ter uma lista de candidatos possíveis pra eu trabalhar com cache.
+
+125
+00:07:57.920 --> 00:07:59.040
+Então, vamos nessa.
+

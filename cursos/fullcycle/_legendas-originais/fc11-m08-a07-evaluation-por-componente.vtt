@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.980 --> 00:00:02.520
+Olá pessoal, tudo bem?
+
+2
+00:00:02.620 --> 00:00:05.120
+No vídeo anterior a gente criou testes determinísticos
+
+3
+00:00:05.120 --> 00:00:07.760
+para o contrato do nosso Knowledge Chat.
+
+4
+00:00:07.960 --> 00:00:12.740
+A ideia foi validar coisas objetivas, se a API responde no formato certo,
+
+5
+00:00:13.020 --> 00:00:16.680
+se o Resensor vem coerente, se as fontes aparecem quando deveriam aparecer,
+
+6
+00:00:17.040 --> 00:00:19.600
+se os casos de recusa não trazem fontes e
+
+7
+00:00:19.600 --> 00:00:22.480
+se as perguntas ambíguas seguem o fluxo correto.
+
+8
+00:00:22.620 --> 00:00:25.180
+Agora a gente vai dar um passo além.
+
+9
+00:00:25.320 --> 00:00:29.440
+Até aqui a gente olhou para o comportamento externo da aplicação.
+
+10
+00:00:29.920 --> 00:00:33.880
+O usuário faz a pergunta, a API responde, a gente valida o contrato da resposta.
+
+11
+00:00:34.240 --> 00:00:35.280
+Isso aí é importante,
+
+12
+00:00:35.580 --> 00:00:40.360
+mas ainda não explica onde o sistema errou quando alguma coisa falha.
+
+13
+00:00:40.420 --> 00:00:43.960
+Em sistemas com IA, principalmente em pipelines com várias etapas,
+
+14
+00:00:44.000 --> 00:00:45.420
+essa separação é fundamental.
+
+15
+00:00:45.980 --> 00:00:49.220
+Pensa no nosso Knowledge Chat. Quando uma pergunta entra,
+
+16
+00:00:49.400 --> 00:00:51.400
+ela não vai direto para o modelo final.
+
+17
+00:00:52.430 --> 00:00:55.830
+Primeiro passa pelo query planner, depois vem o retrieval,
+
+18
+00:00:55.910 --> 00:00:57.850
+depois pode vir o re -ranking,
+
+19
+00:00:57.870 --> 00:01:01.170
+depois a aplicação monta o contexto e só então...
+
+20
+00:01:01.340 --> 00:01:05.300
+chama o modelo para gerar a resposta. Então, se a resposta final veio ruim,
+
+21
+00:01:05.520 --> 00:01:08.080
+a falha pode ter acontecido em vários lugares.
+
+22
+00:01:08.400 --> 00:01:12.500
+O query planner pode ter entendido a pergunta de forma errada. Por exemplo,
+
+23
+00:01:12.700 --> 00:01:16.720
+a pergunta era sobre SLA, mas ele classificou como política comercial.
+
+24
+00:01:17.200 --> 00:01:21.740
+Nesse caso, os filtros podem levar o retrieval para os documentos errados.
+
+25
+00:01:21.860 --> 00:01:24.940
+Ou o planner pode ter deixado de identificar o plano.
+
+26
+00:01:25.100 --> 00:01:29.860
+A pergunta era sobre o enterprise, mas o plano ficou nulo, por exemplo. Então,
+
+27
+00:01:29.880 --> 00:01:34.080
+a busca... ela ficou mais ampla e pode trazer contextos do starter,
+
+28
+00:01:34.240 --> 00:01:37.580
+do plano pro, do plano enterprise misturado. Então,
+
+29
+00:01:37.700 --> 00:01:42.560
+a gente pode ter a mesma coisa com o retrieval,
+
+30
+00:01:42.660 --> 00:01:45.880
+a gente pode ter isso com o re -ranking e tudo mais, tá?
+
+31
+00:01:46.060 --> 00:01:50.400
+Você consegue perceber o problema? Se a gente avalia só a resposta final,
+
+32
+00:01:50.460 --> 00:01:54.020
+a gente sabe que falhou, mas a gente não sabe onde a gente falhou.
+
+33
+00:01:54.120 --> 00:01:55.520
+E é por isso que evaluation...
+
+34
+00:01:56.080 --> 00:01:58.280
+por componente também é importante.
+
+35
+00:01:58.720 --> 00:02:01.640
+Em vez de a gente tratar a aplicação como uma caixa preta,
+
+36
+00:02:01.660 --> 00:02:06.400
+a gente avalia cada parte do pipeline com critérios próprios. No query planner,
+
+37
+00:02:06.580 --> 00:02:10.120
+a gente pode avaliar se ele identificou o dock type esperado. No retrieval,
+
+38
+00:02:10.160 --> 00:02:12.500
+a gente pode avaliar se os documentos aceitos para
+
+39
+00:02:12.500 --> 00:02:16.340
+aquele caso apareceram entre os chunks recuperados. No re -ranking,
+
+40
+00:02:16.340 --> 00:02:21.160
+a gente pode avaliar se os chunks selecionados ainda preservam as fontes. Na geração final,
+
+41
+00:02:21.340 --> 00:02:25.300
+a gente pode avaliar se a resposta respeitou o contexto, trouxe fontes.
+
+42
+00:02:25.360 --> 00:02:29.140
+não inventou nada. Então, cada componente tem a sua responsabilidade.
+
+43
+00:02:29.200 --> 00:02:34.120
+E isso ajuda a gente bastante no dia a dia porque evita conserto no lugar errado.
+
+44
+00:02:34.400 --> 00:02:38.640
+Sem essa reparação, o time começa a trocar modelo, mudar prompt final,
+
+45
+00:02:38.860 --> 00:02:41.440
+aumentar o top key ou mexer nos chunkings sem
+
+46
+00:02:41.440 --> 00:02:44.040
+saber se esse era realmente o problema.
+
+47
+00:02:44.520 --> 00:02:49.840
+Então, a mensagem principal dessa aula é evaluation.
+
+48
+00:02:50.590 --> 00:02:53.790
+Boa não avalia apenas o output final.
+
+49
+00:02:53.910 --> 00:02:59.650
+Ela ajuda a localizar a falha dentro da arquitetura. Então, no próximo vídeo,
+
+50
+00:02:59.770 --> 00:03:02.870
+a gente vai começar a seguir com isso nessa linha para que
+
+51
+00:03:02.870 --> 00:03:07.890
+Você consiga ter mais clareza em relação a todos esses pontos. Então, vamos nessa!
+

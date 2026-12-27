@@ -1,0 +1,742 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.260
+Nesta aula, nós vamos fazer a análise da implementação da nossa fase 2 de front -end.
+
+2
+00:00:07.110 --> 00:00:10.110
+Eu já tinha feito alguns testes anteriormente,
+
+3
+00:00:10.210 --> 00:00:13.970
+mas para que você entenda o final do processo que eu fiz na última aula,
+
+4
+00:00:14.010 --> 00:00:17.270
+eu deixei ele rodando até o final, passou todos os testes,
+
+5
+00:00:17.270 --> 00:00:18.430
+rodou tudo bonitinho,
+
+6
+00:00:18.510 --> 00:00:20.990
+e depois ainda eu fiz um barra simplify
+
+7
+00:00:20.990 --> 00:00:23.610
+que não achou muitas coisas serem modificadas.
+
+8
+00:00:23.630 --> 00:00:27.730
+Ele pegou um componente de fio de erro que não estava sendo reutilizado,
+
+9
+00:00:28.380 --> 00:00:32.260
+E criou num arquivo separado e fez outras correções pontuais.
+
+10
+00:00:33.690 --> 00:00:36.870
+E eu coloquei o projeto para rodar e
+
+11
+00:00:37.380 --> 00:00:40.240
+fui fazer uma chamada para criar uma conta.
+
+12
+00:00:40.500 --> 00:00:44.380
+Ele estava retornando um erro 400 e eu fui ver que
+
+13
+00:00:44.380 --> 00:00:47.080
+nós estávamos fazendo uma chamada
+
+14
+00:00:47.080 --> 00:00:51.800
+localhost na porta 3000 pro Nest.
+
+15
+00:00:52.040 --> 00:00:56.480
+Então o BFF do Next estava fazendo localhost. Localhost não sai do container.
+
+16
+00:00:57.360 --> 00:01:01.820
+Então eu fiz essa configuração aqui de host docker interno,
+
+17
+00:01:01.840 --> 00:01:05.810
+que é uma forma de fazer os dois containers
+
+18
+00:01:05.810 --> 00:01:08.430
+que estão rodando em rede separada se comunicarem,
+
+19
+00:01:08.530 --> 00:01:12.030
+e a gente adiciona essa instrução aqui.
+
+20
+00:01:13.560 --> 00:01:18.520
+Então quando o container for fazer uma chamada para fora, que
+
+21
+00:01:19.510 --> 00:01:24.330
+nós vamos querer que bata no outro container,
+
+22
+00:01:24.550 --> 00:01:27.350
+nós colocamos o endereço host docker interno.
+
+23
+00:01:29.180 --> 00:01:34.960
+Vai adicionar no etc .hosts do container algo do tipo 127
+
+24
+00:01:35.480 --> 00:01:40.320
+.0 .0 .1, equivale a host docker interno.
+
+25
+00:01:42.560 --> 00:01:45.760
+Ou melhor, esse endereço aqui vai ser o gate do docker,
+
+26
+00:01:45.760 --> 00:01:48.960
+que normalmente é 172 .17 .0 .1.
+
+27
+00:01:52.210 --> 00:01:54.230
+Então, como nós colocamos o endereço,
+
+28
+00:01:54.230 --> 00:01:56.750
+ele vai sair da rede do docker e vai bater na nossa máquina.
+
+29
+00:01:56.970 --> 00:02:02.950
+Aí nós vamos também no nosso etc .hosts, só que aí nós adicionamos 127 .0.
+
+30
+00:02:04.360 --> 00:02:06.310
+01, host docker interno.
+
+31
+00:02:07.070 --> 00:02:10.310
+Então, como ele vai bater na nossa máquina, vai virar o local host,
+
+32
+00:02:10.470 --> 00:02:13.770
+e aí acaba batendo no outro container.
+
+33
+00:02:14.130 --> 00:02:18.610
+Só que cuidado, por causa do Windows, não é esse caminho, é o C dois pontos,
+
+34
+00:02:19.010 --> 00:02:23.310
+Windows system 32, drivers, etc, host.
+
+35
+00:02:23.410 --> 00:02:25.630
+Isso tem que editar aqui em administrador. Todo mundo tem,
+
+36
+00:02:25.750 --> 00:02:26.850
+mas no caso do Windows,
+
+37
+00:02:26.930 --> 00:02:31.710
+talvez seja mais fácil fazer com bloco de notas em modo administrador. Enfim, então...
+
+38
+00:02:32.270 --> 00:02:36.110
+Eu tinha feito essa configuração aqui no env local,
+
+39
+00:02:36.530 --> 00:02:40.480
+e ela pode até ficar no example,
+
+40
+00:02:40.840 --> 00:02:45.220
+porque senão vai ser ruim. Ele tinha até colocado aqui na JS API.
+
+41
+00:02:46.010 --> 00:02:50.490
+Eu vou acrescentá -la para que depois não tenha nenhum problema,
+
+42
+00:02:50.630 --> 00:02:53.830
+e ele acabou não acrescentando também o session password,
+
+43
+00:02:54.250 --> 00:02:59.310
+porque eu não vou compartilhar no controle de versão esse env local.
+
+44
+00:02:59.590 --> 00:03:02.690
+Então, quando você criar o arquivo, já vai estar certo.
+
+45
+00:03:03.300 --> 00:03:05.520
+para que você possa fazer os testes.
+
+46
+00:03:07.860 --> 00:03:12.660
+E aqui estão as telas. Na verdade, eu já tinha parado o servidor.
+
+47
+00:03:12.680 --> 00:03:18.060
+Vamos pedir para ele levantar novamente. Então, levante...
+
+48
+00:03:18.120 --> 00:03:20.760
+Aqui eu estou usando o Sonnet.
+
+49
+00:03:22.410 --> 00:03:27.300
+Levante o servidor do Next .js.
+
+50
+00:03:39.960 --> 00:03:41.600
+Então, deixa que ele suba tudo.
+
+51
+00:03:42.140 --> 00:03:46.320
+Se ele não rodar o npm run, deve o PSP executar.
+
+52
+00:03:58.730 --> 00:04:01.230
+Ele está falando que o container... O
+
+53
+00:04:03.340 --> 00:04:05.020
+container está rodando, mas os logs estão vazios.
+
+54
+00:04:08.660 --> 00:04:10.940
+Aqui eu vou parar, porque ele já subiu.
+
+55
+00:04:11.520 --> 00:04:14.720
+Então, eu já estou aqui no Next Front-End.
+
+56
+00:04:16.880 --> 00:04:22.100
+Como nós não fizemos nenhum tratamento ali no BFF para mostrar os erros,
+
+57
+00:04:22.160 --> 00:04:26.280
+eu vou usar esse comando para, na verdade,
+
+58
+00:04:27.990 --> 00:04:31.250
+docker compose exec
+
+59
+00:04:32.270 --> 00:04:35.990
+Next Front-End bash. Eu vou rodar o Next daqui.
+
+60
+00:04:38.830 --> 00:04:41.510
+Porque aí nós vamos ver os logs do que vai acontecer.
+
+61
+00:04:42.340 --> 00:04:45.260
+Então, aqui nós temos a página de signup.
+
+62
+00:04:46.470 --> 00:04:54.360
+Veja só. Será que ficou igual o signup do Figma? O que você acha? Ficou, né?
+
+63
+00:05:01.580 --> 00:05:03.340
+Então, aqui nós temos a
+
+64
+00:05:03.850 --> 00:05:08.030
+parte do password, etc. O
+
+65
+00:05:12.670 --> 00:05:18.210
+botão de voltar. O login.
+
+66
+00:05:19.230 --> 00:05:21.150
+Talvez por conta dessa parte...
+
+67
+00:05:22.340 --> 00:05:28.740
+do e-mail, apesar de a gente ter planejado isso, mas acabou o placeholder, não
+
+68
+00:05:29.380 --> 00:05:31.240
+ficou atribuído, e
+
+69
+00:05:32.200 --> 00:05:34.560
+o forgot password ficou idêntico.
+
+70
+00:05:35.910 --> 00:05:39.500
+Aqui não está funcionando,
+
+71
+00:05:39.560 --> 00:05:44.050
+então temos alguns pequenos ajustes para fazer.
+
+72
+00:05:44.310 --> 00:05:47.630
+Mas vamos voltar aqui para o signup.
+
+73
+00:05:52.390 --> 00:05:56.210
+E eu vou deixar o Developer Tools para que a gente veja a chamada.
+
+74
+00:05:56.210 --> 00:05:58.970
+O campo de full name nós não temos.
+
+75
+00:05:59.210 --> 00:06:04.690
+Eu vou passar ele aqui apenas por conveniência. Então,
+
+76
+00:06:04.710 --> 00:06:07.170
+eu vou colocar aqui um usuário e
+
+77
+00:06:07.680 --> 00:06:13.420
+uma senha. Tem que ser uma senha forte com caracteres especiais. Na
+
+78
+00:06:14.150 --> 00:06:20.370
+verdade, deixa eu colocar a senha de novo. Pronto.
+
+79
+00:06:26.640 --> 00:06:29.140
+E ao fazer a chamada que deu um erro 500,
+
+80
+00:06:29.380 --> 00:06:31.580
+vamos ver se a gente consegue pegar o erro.
+
+81
+00:06:32.110 --> 00:06:34.230
+Aqui do código, eu
+
+82
+00:06:34.770 --> 00:06:41.200
+já rodei justamente para que a gente veja o que está acontecendo. Então,
+
+83
+00:06:50.630 --> 00:06:53.290
+aparentemente aqui é erro de conexão.
+
+84
+00:06:56.060 --> 00:06:59.700
+Vamos ver se o Nest está rodando, porque eu tinha subido o Nest antes,
+
+85
+00:07:00.750 --> 00:07:03.370
+Port 3000, não
+
+86
+00:07:04.040 --> 00:07:09.010
+está subindo, então, não subiu na verdade, não. Então, é isso.
+
+87
+00:07:09.730 --> 00:07:18.240
+Suba o Nest.js e rode o servidor dele.
+
+88
+00:07:19.300 --> 00:07:26.080
+Esse aqui eu vou deixar rodando porque nós já testamos essa parte de autenticação, não tem nenhum problema.
+
+89
+00:07:27.650 --> 00:07:30.730
+Então, agora ele vai entender como subir, os
+
+90
+00:07:37.290 --> 00:07:40.130
+containers já estavam rodando, eu vou subir o
+
+91
+00:07:42.530 --> 00:07:47.930
+Nesting Background. Então, pronto,
+
+92
+00:07:50.790 --> 00:07:57.470
+ok, deu Hello World ali, então vamos tentar novamente fazer a chamada.
+
+93
+00:08:02.030 --> 00:08:05.550
+Aí, conta criada, nós não...
+
+94
+00:08:07.990 --> 00:08:09.330
+Fizemos o design disso,
+
+95
+00:08:09.690 --> 00:08:16.610
+ali no meio do processo, ele identificou esse gap e nós simplesmente adiamos,
+
+96
+00:08:16.710 --> 00:08:20.610
+então, ele colocou alguma coisa só para que a gente pudesse testar.
+
+97
+00:08:21.050 --> 00:08:27.070
+Então, nós podemos pegar aqui, localhost, na porta 8025,
+
+98
+00:08:27.270 --> 00:08:30.750
+que é o Mailpit, tem aqui o e-mail, então
+
+99
+00:08:31.300 --> 00:08:35.530
+tem o link de confirmação que aponta...
+
+100
+00:08:41.510 --> 00:08:45.710
+Na verdade, acho que eu tinha colocado a primeira vez, e como tem um 204,
+
+101
+00:08:45.950 --> 00:08:51.630
+Já deve ter ativado com sucesso. Nós podemos colocar aqui, listar
+
+102
+00:08:52.210 --> 00:08:58.090
+os usuários do banco de dados. É
+
+103
+00:09:07.690 --> 00:09:10.570
+muito bom não ter que ficar fazendo SQL na mão.
+
+104
+00:09:11.990 --> 00:09:17.350
+Olha, está confirmado. Então, esse que foi criado está ok.
+
+105
+00:09:18.730 --> 00:09:21.510
+Nós podemos fazer aqui o sign-in.
+
+106
+00:09:22.540 --> 00:09:28.330
+Então é teste1.com mais a senha.
+
+107
+00:09:34.950 --> 00:09:41.130
+Agora a questão é se ele realmente vai redirecionar a gente para algum lado.
+
+108
+00:09:42.510 --> 00:09:45.510
+Aqui é o erro de antes. Ele
+
+109
+00:09:49.770 --> 00:09:50.850
+está fazendo a chamada.
+
+110
+00:09:55.310 --> 00:09:56.810
+Então ele fez o post.
+
+111
+00:09:57.330 --> 00:10:00.330
+E o que deveria acontecer para a gente ver se está ok?
+
+112
+00:10:00.450 --> 00:10:04.850
+É justamente isso aqui. Eu vou matar esse cookie e
+
+113
+00:10:05.590 --> 00:10:10.510
+vou chamar de novo. Então ele cria esse cookie criptografado,
+
+114
+00:10:10.590 --> 00:10:16.270
+eu não tenho sessão armazenada no banco de dados, nem no servidor,
+
+115
+00:10:16.430 --> 00:10:22.870
+isso me permite escalar, é chamado de session stateless. Toda vez que o Next recebe,
+
+116
+00:10:22.930 --> 00:10:29.760
+ele vai descriptografar porque ele tem essa session password.
+
+117
+00:10:30.390 --> 00:10:35.490
+Nós vamos dar uma olhada aqui na página de login.
+
+118
+00:10:39.090 --> 00:10:40.990
+Vamos ter o formulário de login.
+
+119
+00:10:42.410 --> 00:10:46.050
+E o que acontece depois? Ele só faz refresh.
+
+120
+00:10:46.830 --> 00:10:49.190
+Isso também estava decidido.
+
+121
+00:10:49.860 --> 00:10:55.310
+Então, nós não revisamos nada, não fizemos
+
+122
+00:10:56.490 --> 00:11:00.430
+nenhuma interferência. Ele faz a chamada para o BFF,
+
+123
+00:11:00.710 --> 00:11:03.640
+o BFF faz a chamada para o Nest.
+
+124
+00:11:04.490 --> 00:11:07.990
+Se não tiver ok, ele tem aqui o map login error.
+
+125
+00:11:08.290 --> 00:11:11.690
+E eu fui colocar uma senha errada para poder fazer um teste,
+
+126
+00:11:11.890 --> 00:11:16.740
+retornou um erro 500 sem nenhuma resposta.
+
+127
+00:11:17.260 --> 00:11:18.960
+E foi o achado interessante.
+
+128
+00:11:19.800 --> 00:11:24.380
+Eu cheguei a colocar um console.log, ver o que estava sendo retornado,
+
+129
+00:11:24.440 --> 00:11:26.880
+peguei o erro que estava acontecendo, esse erro aqui.
+
+130
+00:11:28.320 --> 00:11:31.620
+Ele está falando que espera um...
+
+131
+00:11:32.220 --> 00:11:35.180
+Não no Bory, parece que ele está recebendo um Bory vazio,
+
+132
+00:11:35.220 --> 00:11:37.500
+porque se eu estou colocando o
+
+133
+00:11:38.430 --> 00:11:40.830
+password inválido, ele vai me retornar um 401.
+
+134
+00:11:41.790 --> 00:11:47.070
+Então, o problema é uma versão do Node, olha só que interessante. Então,
+
+135
+00:11:47.110 --> 00:11:50.130
+ele está falando para eu retornar aqui para uma versão LTS,
+
+136
+00:11:50.150 --> 00:11:54.740
+porque não tem no momento, Rod, a
+
+137
+00:11:55.700 --> 00:11:59.620
+versão 25 não está compatível com a versão do Next.js,
+
+138
+00:11:59.760 --> 00:12:02.860
+eu não quero mudar a versão do Next, porque nós já tínhamos...
+
+139
+00:12:03.530 --> 00:12:05.930
+iniciado nessa versão e pode ter outros problemas.
+
+140
+00:12:06.170 --> 00:12:07.670
+Então, olha só o que pode acontecer.
+
+141
+00:12:08.110 --> 00:12:12.040
+Não tem nada a ver com o nosso planejamento.
+
+142
+00:12:12.360 --> 00:12:17.340
+É uma questão técnica que não tinha como pegar,
+
+143
+00:12:17.600 --> 00:12:21.340
+a não ser que a gente tivesse uma auditoria
+
+144
+00:12:22.780 --> 00:12:27.700
+intensa antes de começar a desenvolver. Então,
+
+145
+00:12:27.820 --> 00:12:33.480
+essas coisas são coisas que nós vamos passar no dia a dia.
+
+146
+00:12:34.470 --> 00:12:38.130
+Agora pronto, deixa que ele rode novamente,
+
+147
+00:12:38.650 --> 00:12:39.750
+aí
+
+148
+00:12:40.390 --> 00:12:42.750
+nós vamos atualizar
+
+149
+00:12:45.190 --> 00:12:50.290
+aqui, vamos colocar uma senha inválida, e
+
+150
+00:12:50.930 --> 00:12:55.410
+-mail para senha inválido. Nós não colocamos design para isso.
+
+151
+00:12:56.230 --> 00:12:58.450
+E agora não tem mais desculpa,
+
+152
+00:12:58.470 --> 00:13:01.810
+uma vez que nós temos um cidadão de primeira classe
+
+153
+00:13:01.810 --> 00:13:04.410
+dentro do Figma ou de qualquer outra ferramenta,
+
+154
+00:13:04.470 --> 00:13:06.790
+nós temos que fazer todo...
+
+155
+00:13:08.490 --> 00:13:09.950
+o Design System disso.
+
+156
+00:13:13.290 --> 00:13:15.170
+Então está funcionando.
+
+157
+00:13:15.940 --> 00:13:18.880
+Tem o Forgot Password
+
+158
+00:13:20.510 --> 00:13:21.870
+também. Vou
+
+159
+00:13:23.950 --> 00:13:25.710
+colocar aqui Forgot Password.
+
+160
+00:13:30.700 --> 00:13:32.300
+Aí verifica que isso é um e-mail.
+
+161
+00:13:33.020 --> 00:13:37.930
+Está aqui o outro e-mail com o link. Enfim,
+
+162
+00:13:37.970 --> 00:13:41.530
+ele tem aqui o link do Nest. Nós não tivemos
+
+163
+00:13:45.050 --> 00:13:50.750
+nenhuma configuração para o que ele teria que abrir o Next.js.
+
+164
+00:13:51.210 --> 00:13:57.470
+Então são... Detalhes que nós temos que ajustar para fechar essa parte.
+
+165
+00:13:58.020 --> 00:14:04.210
+Mas o que importa aqui é justamente o resultado.
+
+166
+00:14:04.610 --> 00:14:10.030
+É incrível quando você planeja o que você consegue fazer.
+
+167
+00:14:12.240 --> 00:14:18.320
+E aqui é para desmistificar que a gente vai ter coisas perfeitas.
+
+168
+00:14:18.320 --> 00:14:23.120
+E não vai, porque a não ser que você tenha um planejamento perfeito.
+
+169
+00:14:25.420 --> 00:14:30.580
+o que é muito difícil, aí você produziria algo de primeira.
+
+170
+00:14:31.850 --> 00:14:35.120
+Então, você vai ter esses ajustes.
+
+171
+00:14:35.440 --> 00:14:41.520
+E a ideia é justamente não ficar aqui num prompt.
+
+172
+00:14:42.140 --> 00:14:48.760
+Vai lá, faz a task estruturada, revalida as coisas, implementa. Nós podemos...
+
+173
+00:14:50.640 --> 00:14:54.440
+usar um Playwright CLI para navegar, pegar os problemas,
+
+174
+00:14:54.880 --> 00:14:57.160
+enfim, até melhorar os testes,
+
+175
+00:14:57.180 --> 00:15:03.560
+condensar todos esses problemas, e aí eu abro uma task de solução desses problemas.
+
+176
+00:15:03.760 --> 00:15:09.120
+O ponto é que nós temos aqui um código bem implementado,
+
+177
+00:15:09.180 --> 00:15:14.220
+nós estamos vendo aqui o que foi feito ao
+
+178
+00:15:15.630 --> 00:15:16.670
+longo de todo...
+
+179
+00:15:17.720 --> 00:15:22.060
+Olha só o sign-in, com esquema...
+
+180
+00:15:22.980 --> 00:15:26.330
+com a parte do React Hook Form,
+
+181
+00:15:26.650 --> 00:15:31.290
+quanto tempo que a gente não demoraria para desenvolver algo assim?
+
+182
+00:15:32.130 --> 00:15:37.190
+Demoraria muitos dias, e aqui em alguns minutos a gente conseguiu fazer,
+
+183
+00:15:37.290 --> 00:15:41.890
+coloca assim, em duas horas a gente consegue desenvolver algo assim,
+
+184
+00:15:41.930 --> 00:15:48.110
+mas nunca que a gente conseguiria desenvolver algo desse tipo de forma manual.
+
+185
+00:15:48.410 --> 00:15:51.830
+Então, concluímos aqui a nossa fase 2.
+

@@ -1,0 +1,602 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:01.940
+Então pessoal,
+
+2
+00:00:02.160 --> 00:00:05.200
+olha aqui somente para ficar um pouco mais fácil de você
+
+3
+00:00:05.200 --> 00:00:09.180
+entender a ideia aqui dessa skill com um orquestrador no meio.
+
+4
+00:00:09.520 --> 00:00:13.180
+Hoje em dia você já pode, por exemplo, no caso de um Cloud Code,
+
+5
+00:00:13.220 --> 00:00:18.680
+por exemplo, pedir para ele criar a orquestração de alguma coisa. Mas nesse caso,
+
+6
+00:00:18.700 --> 00:00:23.910
+a gente está fazendo de algo extremamente específico e com o contrato no meio. Então,
+
+7
+00:00:23.970 --> 00:00:28.610
+eu acho que essa que é a grande diferença aqui desse nosso workflow. Mas, novamente,
+
+8
+00:00:28.910 --> 00:00:31.230
+o que eu quero trazer para você é...
+
+9
+00:00:31.510 --> 00:00:35.630
+a clareza em relação à parte de orquestração. Então, nesse nosso caso,
+
+10
+00:00:35.790 --> 00:00:39.770
+a gente tem aqui uma skill que ela é chamada de Implement Evaluate.
+
+11
+00:00:39.970 --> 00:00:43.710
+Então, basicamente, o que ela acaba fazendo aqui para a gente?
+
+12
+00:00:43.830 --> 00:00:45.630
+Eu tenho um agente aqui,
+
+13
+00:00:45.710 --> 00:00:48.910
+orquestrador, que ele vai planejar todo o ciclo que ele vai fazer,
+
+14
+00:00:49.030 --> 00:00:50.510
+ele vai delegar para os subagentes,
+
+15
+00:00:50.650 --> 00:00:54.530
+vai agregar o resultado dos subagentes e vai decidir os próximos passos.
+
+16
+00:00:54.870 --> 00:00:57.050
+Então, o que vai acontecer no meio dessa história?
+
+17
+00:00:57.290 --> 00:01:01.460
+A gente vai precisar de artefatos. Então, eu continuo com o contract .md,
+
+18
+00:01:01.540 --> 00:01:05.220
+o spec .md, o plan .md, e a gente tem esse cara aqui,
+
+19
+00:01:05.260 --> 00:01:10.360
+que é o nosso prdprogress .json. Esse cara, ele vai mostrar o quê?
+
+20
+00:01:10.440 --> 00:01:14.400
+Em qual momento que eu estou naquela etapa.
+
+21
+00:01:15.140 --> 00:01:16.220
+Porém, o que acontece?
+
+22
+00:01:17.800 --> 00:01:23.580
+Em relação ao agente, ele vai entender, de forma geral, tudo.
+
+23
+00:01:24.060 --> 00:01:27.200
+que acontece e tudo o que tem que mudar e o
+
+24
+00:01:27.200 --> 00:01:30.040
+que vai ser mudado no meio de toda essa história.
+
+25
+00:01:30.520 --> 00:01:34.080
+Então, aí eu tenho os meus fluxos. Primeira coisa,
+
+26
+00:01:34.260 --> 00:01:40.160
+eu peço aqui para ele executar, então ele roda o nosso implement feature ali,
+
+27
+00:01:40.280 --> 00:01:42.040
+então ele vai implementar a mudança,
+
+28
+00:01:42.160 --> 00:01:45.560
+ele vai gerar e atualizar os testes e ele vai respeitar
+
+29
+00:01:45.560 --> 00:01:49.180
+o contract .md e vai gerar os artefatos ali para mim.
+
+30
+00:01:49.720 --> 00:01:54.240
+E com isso, o que vai acontecer? Uma vez que eu pego tudo isso,
+
+31
+00:01:54.360 --> 00:01:58.320
+o meu orquestrador vai pegar isso aqui
+
+32
+00:01:58.320 --> 00:02:02.040
+e mandar para avaliação todos esses artefatos.
+
+33
+00:02:02.120 --> 00:02:06.460
+E o meu evaluator vai fazer essa verificação e assim que ele terminar,
+
+34
+00:02:06.560 --> 00:02:10.360
+ele vai retornar aqui para o meu orquestrador. Se encontrar algum problema,
+
+35
+00:02:10.560 --> 00:02:12.800
+ele pede a solicitação para o meu fixrunner,
+
+36
+00:02:12.840 --> 00:02:15.940
+que é um subagente, que vai fazer o quê? Vai verificar...
+
+37
+00:02:16.190 --> 00:02:20.710
+problemas de bugs e etc. O cara mais expert, vamos ver,
+
+38
+00:02:20.830 --> 00:02:23.930
+o prompt dele é um pouco mais forte para a resolução de bugs.
+
+39
+00:02:24.350 --> 00:02:28.670
+E ele prepara uma nova versão e retorna para o
+
+40
+00:02:28.670 --> 00:02:30.990
+orquestrador e vai para o evaluator de novo.
+
+41
+00:02:31.170 --> 00:02:34.330
+Então aqui é um ciclo que acaba ficando e eu
+
+42
+00:02:34.330 --> 00:02:36.750
+tenho uma quantidade de retries que eu posso colocar.
+
+43
+00:02:37.030 --> 00:02:43.310
+Se aprovou, beleza, ele cai aqui para um resultado final que está concluído.
+
+44
+00:02:43.310 --> 00:02:46.800
+Caso não... Ele vai ficar nesse ciclo até morrer o processo.
+
+45
+00:02:47.200 --> 00:02:48.500
+Então, essa que é a ideia.
+
+46
+00:02:48.720 --> 00:02:52.360
+Agora, somente para você ter um zoom um pouco melhor em relação ao evaluator,
+
+47
+00:02:52.420 --> 00:02:58.720
+basicamente funciona da seguinte forma. O evaluator vai poder seguir e falar, olha,
+
+48
+00:02:58.800 --> 00:03:01.920
+está tudo ok. Ou ele pode falar que foi fail, ou seja,
+
+49
+00:03:02.020 --> 00:03:04.380
+falhou o processo, e vai encerrar e vai falar,
+
+50
+00:03:04.460 --> 00:03:06.440
+olha, pode voltar que realmente falhou.
+
+51
+00:03:06.740 --> 00:03:10.760
+Ele pode trazer, dizer que está pending, ou seja, olha...
+
+52
+00:03:11.920 --> 00:03:15.880
+Vai ter que ter uma reavaliação e normalmente o pending vai trazer, por exemplo,
+
+53
+00:03:15.980 --> 00:03:19.840
+que é porque eu tenho uma validação manual que eu tenho que fazer.
+
+54
+00:03:20.320 --> 00:03:21.820
+Então ele vai retornar um pending,
+
+55
+00:03:21.960 --> 00:03:26.940
+mas não necessariamente que falhou. E aqui ele traz um abortado.
+
+56
+00:03:27.040 --> 00:03:30.940
+O abortado encerra completamente o processo,
+
+57
+00:03:31.260 --> 00:03:36.000
+porque a partir de um abortado ele vai chamar... Um Fixed Runner.
+
+58
+00:03:36.180 --> 00:03:41.980
+Isso aí vai ser mandado pro Fixed Runner pra ele corrigir e trazer ali de volta, tá? Então,
+
+59
+00:03:42.060 --> 00:03:45.340
+a grande sacada no meio dessa história do Evaluator é que ele
+
+60
+00:03:45.340 --> 00:03:51.620
+acaba tendo esses status que vão ficando mais fáceis pra gente entender.
+
+61
+00:03:51.840 --> 00:03:54.440
+Então tá tudo certo, ou ele falhou... Beleza?
+
+62
+00:03:54.540 --> 00:03:58.880
+E ou ele aborta porque ele também não consegue. Uma abortagem, por exemplo,
+
+63
+00:03:58.900 --> 00:04:02.760
+pode ser que eu preciso de algo para conseguir testar e eu não consigo testar.
+
+64
+00:04:02.840 --> 00:04:05.160
+Eu tenho que levantar o ambiente, mas nem levantei o ambiente.
+
+65
+00:04:05.340 --> 00:04:07.520
+Então ele já aborta ali naquele momento também.
+
+66
+00:04:07.680 --> 00:04:11.200
+Então podem ter diversas situações onde ele vai falhar,
+
+67
+00:04:11.200 --> 00:04:14.040
+ou seja, a feature não bateu de acordo com o que especificava,
+
+68
+00:04:14.140 --> 00:04:19.460
+ou ele pode abortar quando ele pode ter alguns hard fails e coisas desse tipo, tá?
+
+69
+00:04:19.680 --> 00:04:22.880
+E no meio dessa história eu tenho um arquivo.
+
+70
+00:04:23.130 --> 00:04:26.410
+de saída. Deixa eu voltar aqui só nesse anterior,
+
+71
+00:04:26.650 --> 00:04:32.470
+que é um arquivo de orquestração, que ele vai falar qual que é o run ID, ou seja,
+
+72
+00:04:32.530 --> 00:04:33.990
+porque eu posso fazer vários ciclos,
+
+73
+00:04:34.010 --> 00:04:36.290
+eu posso mandar ele rodar várias vezes a mesma feature.
+
+74
+00:04:36.810 --> 00:04:39.510
+Então ele tem o arquivo de orquestração,
+
+75
+00:04:39.630 --> 00:04:43.900
+o report de avaliação, ou seja... Toda a documentação,
+
+76
+00:04:43.900 --> 00:04:46.440
+o porquê que aquilo foi reportado, ou seja,
+
+77
+00:04:46.460 --> 00:04:50.420
+tudo que ele fez em relação aos testes e como que ele avaliou.
+
+78
+00:04:50.680 --> 00:04:55.660
+E ele tem um orchestrate ali, .loc, para não ficar rodando coisas simultâneas.
+
+79
+00:04:55.700 --> 00:04:58.380
+Evitar problemas ali de concorrência é uma forma de minimizar.
+
+80
+00:04:58.800 --> 00:05:00.920
+E aí, no final da história, o que acontece?
+
+81
+00:05:02.040 --> 00:05:05.740
+Eu tenho... Deixa eu ver se eu consigo aumentar o zoom aqui para você.
+
+82
+00:05:06.520 --> 00:05:07.720
+Eu tenho um journal.
+
+83
+00:05:08.350 --> 00:05:11.230
+Persistido, ou seja, eu tenho tudo o que aconteceu no meu orquestrador,
+
+84
+00:05:11.290 --> 00:05:12.790
+o que foi feito, o que rodou.
+
+85
+00:05:13.310 --> 00:05:19.570
+Eu tenho um eval report, ou seja, tudo o que aconteceu e como que ele avaliou.
+
+86
+00:05:20.030 --> 00:05:24.250
+Inclusive, ele gera para a gente artefatos como os screenshots,
+
+87
+00:05:24.430 --> 00:05:26.950
+caso eu precise, caso eu queira,
+
+88
+00:05:26.970 --> 00:05:30.350
+mas por padrão ele já traz screenshots quando eu estou usando, por exemplo, o Playwright,
+
+89
+00:05:30.550 --> 00:05:36.650
+porque ele consegue provar que a cada momento ele foi utilizando aquela imagem como
+
+90
+00:05:36.650 --> 00:05:41.470
+base para conseguir sustentar aquele report que ele está trazendo ali para a gente.
+
+91
+00:05:41.590 --> 00:05:46.370
+Então isso aí são interessantes. Depois disso, ele já pode criar uma PR no GitHub,
+
+92
+00:05:47.190 --> 00:05:52.790
+E aqui tem o tracking de iniciado, falhou, update,
+
+93
+00:05:53.090 --> 00:05:55.530
+os cycles e os soft fails. Ou seja,
+
+94
+00:05:55.630 --> 00:05:59.590
+basicamente é a forma de como que o
+
+95
+00:05:59.590 --> 00:06:04.450
+orquestrador organiza os status e aquele nosso tracking,
+
+96
+00:06:04.590 --> 00:06:07.490
+que é aquele prdprogress.json,
+
+97
+00:06:07.610 --> 00:06:11.790
+que basicamente são essas colunas que ele acaba tendo. Então,
+
+98
+00:06:11.830 --> 00:06:15.850
+com isso, de forma geral, a gente acaba tendo uma árvore de arquivos.
+
+99
+00:06:16.480 --> 00:06:21.240
+que acaba ficando bem simples de forma geral e é um workflow, tá?
+
+100
+00:06:21.320 --> 00:06:25.300
+E novamente, tá? Eu criei isso aqui pra gente dar esses exemplos.
+
+101
+00:06:25.340 --> 00:06:29.340
+Cada dia a gente vai ver, por exemplo, o Cloud Code que agora ele cria workflows,
+
+102
+00:06:29.620 --> 00:06:33.880
+mas é muito mais pra trabalhar de uma forma multiagente e pra criar.
+
+103
+00:06:34.940 --> 00:06:40.520
+Muita interação entre agentes, você tem criadores de especificações também já hoje,
+
+104
+00:06:40.660 --> 00:06:44.660
+coisas muito parecidas com o que a gente colocou de forma automática.
+
+105
+00:06:44.720 --> 00:06:47.000
+Qual que é a grande vantagem e o porquê importante
+
+106
+00:06:47.000 --> 00:06:48.800
+de você aprender isso que eu estou te mostrando?
+
+107
+00:06:49.240 --> 00:06:52.840
+Porque quando você entende o racional do que está por
+
+108
+00:06:52.840 --> 00:06:54.740
+trás e como que isso aqui foi feito,
+
+109
+00:06:54.860 --> 00:06:59.860
+te dá mais bagagem para você não depender apenas de ferramentas prontas,
+
+110
+00:06:59.860 --> 00:07:03.880
+tá? E um ponto importante é... O contract.md,
+
+111
+00:07:03.900 --> 00:07:07.200
+ele muda muito o jogo em relação a tudo isso,
+
+112
+00:07:07.280 --> 00:07:10.520
+tá? Hoje em dia, você já consegue, por exemplo,
+
+113
+00:07:10.680 --> 00:07:16.280
+ter plugins que conseguem fazer a implementação e testar.
+
+114
+00:07:16.400 --> 00:07:21.000
+Mas esse teste não tem um contrato dessa forma como a gente colocou.
+
+115
+00:07:21.200 --> 00:07:22.260
+Você entende? Então,
+
+116
+00:07:22.320 --> 00:07:27.880
+tudo pode parecer igual até não ser, entendeu? Ou seja, ah,
+
+117
+00:07:27.940 --> 00:07:31.400
+esse cara implementa, o outro avalia. Mas como ele avalia?
+
+118
+00:07:31.820 --> 00:07:35.380
+Baseado em que ele avaliou? Em quais requisitos ele avaliou?
+
+119
+00:07:35.600 --> 00:07:40.140
+De onde vieram os critérios de aceitação? Você entende a diferença, galera?
+
+120
+00:07:40.420 --> 00:07:42.460
+E eu acho que isso que vai fazer uma
+
+121
+00:07:42.460 --> 00:07:45.420
+diferença gigante na sua carreira como desenvolvedor,
+
+122
+00:07:45.420 --> 00:07:46.980
+arquiteto e tudo mais.
+
+123
+00:07:47.200 --> 00:07:50.550
+Que é o nível de profundidade que
+
+124
+00:07:50.550 --> 00:07:54.730
+você consegue entrar em relação a planejar,
+
+125
+00:07:54.750 --> 00:07:57.430
+criar, pedir para desenvolver, testar.
+
+126
+00:07:57.900 --> 00:08:01.880
+Porque de forma geral é muito claro, implementar e testar, é o que aconteceu sempre.
+
+127
+00:08:02.200 --> 00:08:06.960
+Mas como testar? Hoje em dia isso não é trivial.
+
+128
+00:08:07.080 --> 00:08:09.520
+E a parte de harness é importante por quê?
+
+129
+00:08:09.660 --> 00:08:13.320
+Porque cada projeto eventualmente é testado de uma forma diferente.
+
+130
+00:08:13.660 --> 00:08:16.080
+Então não vai ter uma bola de prata que vai
+
+131
+00:08:16.080 --> 00:08:18.460
+dar um comando e vai resolver a sua vida.
+
+132
+00:08:18.790 --> 00:08:24.890
+Por isso que um contract.md ou algo parecido vai te ajudar nesses aspectos.
+
+133
+00:08:24.890 --> 00:08:29.190
+E novamente, esse workflow, esse fluxo, essa skill aqui que eu criei,
+
+134
+00:08:29.210 --> 00:08:32.290
+ela também não é bala de prata para todos os seus projetos.
+
+135
+00:08:32.310 --> 00:08:34.550
+Inclusive, esse projeto mesmo que a gente faz,
+
+136
+00:08:34.590 --> 00:08:36.670
+você vai perceber que a gente tem que parar
+
+137
+00:08:36.670 --> 00:08:40.250
+entre uma feature e outra para reavaliar,
+
+138
+00:08:40.250 --> 00:08:42.190
+ver se ele precisa de dados de input,
+
+139
+00:08:42.350 --> 00:08:46.690
+de assets estáticos que ele precisa trabalhar. Por quê?
+
+140
+00:08:47.260 --> 00:08:52.020
+Não existe mágica. O que existe é você ajustando o processo ao longo do tempo,
+
+141
+00:08:52.160 --> 00:08:54.520
+tá? E quando você começa a entender isso,
+
+142
+00:08:54.620 --> 00:09:00.620
+a mentalidade acaba trabalhando. A gente tem alguns perfis de desenvolvedores.
+
+143
+00:09:00.640 --> 00:09:05.120
+Tem aquele desenvolvedor que acha que pode desenvolver tudo num one shot e acabou.
+
+144
+00:09:05.720 --> 00:09:10.700
+E tem aquele desenvolvedor que é o cara que faz a babada de IA. Ele não programa...
+
+145
+00:09:10.700 --> 00:09:16.740
+Basicamente, a IA não programa. A IA vira um autocomplete ali pra ele.
+
+146
+00:09:17.030 --> 00:09:21.430
+Certo? A nossa ideia é a gente achar o momento onde grande
+
+147
+00:09:21.430 --> 00:09:24.750
+parte do desenvolvimento da IA vai fazer por horas e vai ficar programando,
+
+148
+00:09:24.810 --> 00:09:28.350
+mas a gente vai gastar tempo, sim, em melhorar o processo da IA.
+
+149
+00:09:28.390 --> 00:09:32.190
+E é por isso que essa parte de harness é tão importante. Fechou?
+
+150
+00:09:32.530 --> 00:09:35.630
+Então é isso aí, galera. Um grande abraço e vamos nessa.
+

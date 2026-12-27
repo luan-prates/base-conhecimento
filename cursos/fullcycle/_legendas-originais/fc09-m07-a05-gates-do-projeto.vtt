@@ -1,0 +1,642 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:05.260
+Bom, pessoal, e antes de a gente seguir, eu quero falar sobre gates, né?
+
+2
+00:00:05.400 --> 00:00:08.700
+E a primeira camada onde a gente vai
+
+3
+00:00:08.700 --> 00:00:12.580
+colocar esses gates no nosso projeto aí do Videomax,
+
+4
+00:00:12.760 --> 00:00:15.080
+tá? Primeiro ponto que eu já falei pra vocês,
+
+5
+00:00:15.140 --> 00:00:19.060
+gates, nesses casos, eles são determinísticos, tá? Então,
+
+6
+00:00:19.100 --> 00:00:23.460
+a ideia aqui é a gente conseguir, de forma geral,
+
+7
+00:00:23.480 --> 00:00:29.230
+de forma bem objetiva, saber que, ao executar... um script no nosso projeto,
+
+8
+00:00:29.430 --> 00:00:35.010
+a gente consegue garantir que algumas falhas ele não vai corrigir. Então,
+
+9
+00:00:35.090 --> 00:00:39.570
+vamos pensar que daqui para frente a gente está falando sempre uma palavra-chave, que é...
+
+10
+00:00:40.300 --> 00:00:45.120
+Ou seja, resolver um problema que dá para resolver de forma objetiva,
+
+11
+00:00:45.120 --> 00:00:47.000
+sem depender ali do LLM.
+
+12
+00:00:47.340 --> 00:00:51.220
+Então, não é uma análise subjetiva, tipo, acho que o código ficou bom.
+
+13
+00:00:51.460 --> 00:00:53.520
+Parece que está dentro do padrão.
+
+14
+00:00:53.660 --> 00:00:57.580
+O gate precisa rodar e desenvolver um resultado claro. Ou seja,
+
+15
+00:00:57.640 --> 00:01:00.940
+ou passou ou falhou. E isso é muito importante no cenário,
+
+16
+00:01:00.940 --> 00:01:02.940
+porque a gente vai mexer no projeto,
+
+17
+00:01:03.140 --> 00:01:06.040
+a gente vai criar código, a gente vai alterar arquivo,
+
+18
+00:01:06.100 --> 00:01:10.920
+a gente vai implementar um monte de funcionalidade. E só que, depois disso,
+
+19
+00:01:11.140 --> 00:01:16.220
+o próprio projeto precisa ter alguns mecanismos para dizer se
+
+20
+00:01:16.220 --> 00:01:20.880
+aquela alteração ainda respeita aqueles requisitos mínimos que a gente espera.
+
+21
+00:01:21.120 --> 00:01:22.980
+Então, no nosso caso do Videomax,
+
+22
+00:01:23.260 --> 00:01:28.540
+a gente vai trabalhar com gates determinísticos. Então, na realidade...
+
+23
+00:01:28.700 --> 00:01:31.640
+a gente não vai depender de opinião nenhuma. Ou seja,
+
+24
+00:01:31.800 --> 00:01:34.240
+os gates sempre vão rodar ali do mesmo jeito.
+
+25
+00:01:34.440 --> 00:01:38.320
+Então, a gente tem coisas do tipo, se o TypeScript não compila,
+
+26
+00:01:38.360 --> 00:01:42.620
+falhou. Se o lint não encontrou, se ele teve um warning ali no lint,
+
+27
+00:01:42.700 --> 00:01:43.840
+por exemplo, ele falhou.
+
+28
+00:01:44.000 --> 00:01:48.260
+Se uma camada acessou uma dependência que não deveria, vai falhar.
+
+29
+00:01:48.260 --> 00:01:51.540
+Se um script arquitetural encontrou uma regra quebrada, também.
+
+30
+00:01:51.660 --> 00:01:53.500
+Se os testes não passarem, vai falhar.
+
+31
+00:01:53.600 --> 00:01:57.200
+Se encontrou um código morto ali que não está servindo para nada no projeto,
+
+32
+00:01:57.360 --> 00:01:59.580
+ninguém está importando ele, ele não está importando ninguém,
+
+33
+00:01:59.800 --> 00:02:03.360
+também a gente pode falhar ou a gente pode colocar isso como uma
+
+34
+00:02:03.360 --> 00:02:07.900
+melhoria e daí vai depender muito de como que a gente quer trabalhar. Então,
+
+35
+00:02:09.110 --> 00:02:12.410
+Falando especificamente dos gates do Videomax,
+
+36
+00:02:12.590 --> 00:02:15.770
+a gente vai ter o nosso primeiro gate, que é o famoso TSC.
+
+37
+00:02:16.230 --> 00:02:21.550
+A ideia aqui é rodar verificação de tipo sem a necessidade de fazer um build,
+
+38
+00:02:21.670 --> 00:02:25.510
+ou seja, a gente quer saber se o código compila do ponto de vista dos tipos,
+
+39
+00:02:25.650 --> 00:02:28.570
+sem nenhum erro de contrato, se alguma camada está quebrada,
+
+40
+00:02:28.670 --> 00:02:31.330
+se alguma interface deixou de bater ali com a implementação.
+
+41
+00:02:31.590 --> 00:02:33.830
+Então esse é o gate mais básico de todo mundo.
+
+42
+00:02:34.290 --> 00:02:36.650
+Opa, todo mundo já faz TSC, não tem problema.
+
+43
+00:02:37.180 --> 00:02:38.720
+Faz parte de um gate, legal?
+
+44
+00:02:39.340 --> 00:02:44.220
+Outro ponto aqui é o ESLint, tá? Aqui a gente entra com o estilo,
+
+45
+00:02:44.440 --> 00:02:47.560
+a qualidade e a consistência do código, mas no nosso caso,
+
+46
+00:02:47.640 --> 00:02:52.860
+o ponto mais importante é que ele vai rodar com tolerância zero ao warnings, ou seja,
+
+47
+00:02:53.040 --> 00:02:56.140
+não é aquela ideia de, ah, tem uns warnings e depois a gente vê.
+
+48
+00:02:56.240 --> 00:02:58.260
+Não, aqui a gente consegue fazer quebrar o gate.
+
+49
+00:02:58.520 --> 00:03:02.440
+Isso aí é importante para que os projetos ali com os agentes,
+
+50
+00:03:02.520 --> 00:03:07.280
+né, eles comecem a saber que quando... tem um warning,
+
+51
+00:03:07.420 --> 00:03:11.800
+Ele vai começando aos poucos a ter desvios e quando a gente vê o projeto,
+
+52
+00:03:11.880 --> 00:03:13.240
+ele já descambou,
+
+53
+00:03:13.280 --> 00:03:16.040
+né? Então a ideia é a gente conseguir seguir de
+
+54
+00:03:16.040 --> 00:03:18.600
+forma bem estrita ali no meio do caso, tá?
+
+55
+00:03:19.300 --> 00:03:21.080
+Terceiro gate que nós vamos ter aí,
+
+56
+00:03:21.240 --> 00:03:24.540
+Dependency Cruiser, tá? Basicamente é o Dep Cruiser.
+
+57
+00:03:25.100 --> 00:03:27.820
+Esse é um dos caras mais importantes na nossa arquitetura,
+
+58
+00:03:27.820 --> 00:03:29.500
+na realidade, pelo menos na minha opinião.
+
+59
+00:03:29.900 --> 00:03:32.320
+Como o nosso back-end está seguindo muito a Clean Architecture,
+
+60
+00:03:32.640 --> 00:03:37.100
+a gente precisa proteger as fronteiras, vamos dizer assim, entre as camadas.
+
+61
+00:03:37.180 --> 00:03:39.720
+Ou seja, o domínio não pode depender da infraestrutura.
+
+62
+00:03:39.780 --> 00:03:43.800
+O use case não deve importar o detalhe externo de forma indevida.
+
+63
+00:03:43.860 --> 00:03:48.240
+A camada de infra não pode começar a vazar para onde ela não deveria. Então,
+
+64
+00:03:48.280 --> 00:03:52.040
+esse tipo de problema muitas vezes não aparece como erro de compilação.
+
+65
+00:03:52.160 --> 00:03:55.460
+O código pode estar até compilando e funcionando,
+
+66
+00:03:55.480 --> 00:03:58.370
+mas a arquitetura já foi quebrada. Por isso,
+
+67
+00:03:58.450 --> 00:04:01.290
+esse Dependency Cruiser vai ajudar a gente como uma
+
+68
+00:04:01.290 --> 00:04:04.690
+espécie de guardião das dependências entre os módulos.
+
+69
+00:04:04.790 --> 00:04:07.810
+Então, ele vai verificar se as importações estão
+
+70
+00:04:07.810 --> 00:04:11.270
+respeitando as regras que a gente definiu. Então,
+
+71
+00:04:11.410 --> 00:04:16.070
+se alguém ou a gente tentar fazer uma camada depender de outra de forma errada,
+
+72
+00:04:16.150 --> 00:04:18.850
+esse gate vai apontar ali logo o problema.
+
+73
+00:04:19.610 --> 00:04:24.750
+O quarto gate é um gate customizado de arquitetura, tá? Então, esse aí,
+
+74
+00:04:24.790 --> 00:04:28.930
+ele é um script próprio do próprio projeto que ele é feito em TypeScript,
+
+75
+00:04:29.190 --> 00:04:31.050
+tá? Ele vai se chamar ali Check Architecture.
+
+76
+00:04:31.530 --> 00:04:34.890
+E por que a gente precisa desse script customizado?
+
+77
+00:04:35.460 --> 00:04:39.840
+Já que a gente tem, vamos dizer ali, o Dependency Cruiser, né? Na realidade,
+
+78
+00:04:39.840 --> 00:04:43.660
+é porque já existem regras que são muito específicas para o nosso projeto.
+
+79
+00:04:44.080 --> 00:04:47.000
+Algumas regras, elas não são apenas de quem importa quem.
+
+80
+00:04:47.470 --> 00:04:50.970
+Às vezes a gente vai querer garantir que o process .env,
+
+81
+00:04:51.090 --> 00:04:54.370
+por exemplo, só seja usado em um arquivo específico,
+
+82
+00:04:54.370 --> 00:04:55.830
+como o env.ts.
+
+83
+00:04:56.030 --> 00:04:58.350
+Ou a gente quer garantir que o composition
+
+84
+00:04:58.350 --> 00:05:02.050
+root esteja concentrado em um lugar específico,
+
+85
+00:05:02.050 --> 00:05:03.230
+como o main.ts.
+
+86
+00:05:03.570 --> 00:05:08.730
+Ou ainda a gente quer impedir que certos padrões, como handlers,
+
+87
+00:05:08.870 --> 00:05:13.230
+tenham try-catch diretamente quando isso devia ser, por exemplo,
+
+88
+00:05:13.230 --> 00:05:19.500
+tratado de outra forma no projeto. Essas regras são particulares do projeto. Então,
+
+89
+00:05:19.580 --> 00:05:22.700
+isso aí só faz sentido a gente ter um script nosso.
+
+90
+00:05:22.940 --> 00:05:25.760
+E isso eu recomendo, inclusive, para você nos seus projetos.
+
+91
+00:05:25.760 --> 00:05:29.100
+Comece a perceber peculiaridades que o projeto que você tem,
+
+92
+00:05:29.180 --> 00:05:32.200
+que você gostaria de reforçar essas regras e
+
+93
+00:05:32.200 --> 00:05:34.120
+não algum script um pouco mais genérico.
+
+94
+00:05:35.150 --> 00:05:37.770
+A gente também tem o quinto gate aqui,
+
+95
+00:05:37.830 --> 00:05:40.670
+que são os testes automatizados, e a ideia é simples,
+
+96
+00:05:40.810 --> 00:05:42.470
+depois que o agente implementa uma coisa,
+
+97
+00:05:42.630 --> 00:05:45.390
+o projeto precisa conseguir validar o comportamento,
+
+98
+00:05:45.390 --> 00:05:47.750
+não apenas o lint e a arquitetura.
+
+99
+00:05:47.790 --> 00:05:53.450
+Os testes entram para verificar se o que já existia continua funcionando,
+
+100
+00:05:53.530 --> 00:05:57.550
+se as partes novas têm algum nível de cobertura dentro do que foi definido.
+
+101
+00:05:57.770 --> 00:06:00.630
+Esse gate também é importante porque muitos
+
+102
+00:06:00.630 --> 00:06:04.810
+problemas não aparecem somente na parte estrutural.
+
+103
+00:06:04.910 --> 00:06:07.290
+Às vezes a arquitetura está certa, o código compila,
+
+104
+00:06:07.370 --> 00:06:09.570
+o link passa, mas o comportamento está errado,
+
+105
+00:06:09.650 --> 00:06:13.910
+então o teste vai ajudar bastante com isso. A gente tem também o sexto gate ali,
+
+106
+00:06:13.970 --> 00:06:18.450
+que é o NIP. O NIP vai procurar código morto no projeto. Então isso inclui o quê?
+
+107
+00:06:18.830 --> 00:06:22.750
+export que não foi utilizado, arquivos que ficam sobrando,
+
+108
+00:06:22.830 --> 00:06:26.570
+dependências que não estão sendo mais usadas, os tipos que foram criados,
+
+109
+00:06:26.570 --> 00:06:28.250
+mas não são referenciados por ninguém.
+
+110
+00:06:28.430 --> 00:06:32.490
+Esse gate é bem útil no fluxo. Onde que os agentes,
+
+111
+00:06:32.550 --> 00:06:36.810
+né, eles começam a tentar desenvolver em determinada abordagem,
+
+112
+00:06:36.910 --> 00:06:38.350
+eles criam alguns arquivos,
+
+113
+00:06:38.370 --> 00:06:42.170
+depois as coisas mudam de caminho e a gente começa a ficar
+
+114
+00:06:42.170 --> 00:06:44.690
+com aquele monte de resto de código morto no projeto.
+
+115
+00:06:44.850 --> 00:06:47.870
+Não sei se você já passou por isso, eu já passei e mesmo assim,
+
+116
+00:06:47.910 --> 00:06:51.230
+às vezes, a gente acaba pegando um monte desses tipos de código ainda,
+
+117
+00:06:51.410 --> 00:06:54.580
+principalmente nesses dias de hoje, tá? Então,
+
+118
+00:06:54.700 --> 00:06:58.000
+o NIP vem aí para ajudar e deixar o nosso projeto mais enxuto.
+
+119
+00:06:58.320 --> 00:07:02.560
+Então, se você perceber, esses gates têm naturezas diferentes.
+
+120
+00:07:03.240 --> 00:07:07.500
+Alguns olham para compilação, outros olham para código, outros olham para arquitetura,
+
+121
+00:07:07.580 --> 00:07:11.040
+outros olham para comportamento, outros olham para código morto.
+
+122
+00:07:11.060 --> 00:07:12.880
+E quando você pega essa combinação,
+
+123
+00:07:13.040 --> 00:07:16.480
+a gente começa a ter uma camada interessante de proteção.
+
+124
+00:07:16.730 --> 00:07:19.610
+E para não deixar isso espalhado, o que a gente faz?
+
+125
+00:07:19.790 --> 00:07:21.850
+A gente acaba tendo um script único,
+
+126
+00:07:21.990 --> 00:07:26.290
+que quando a gente executa lá, sei lá, um runGate .mjs, o que vai acontecer?
+
+127
+00:07:27.200 --> 00:07:31.900
+Ele simplesmente vai rodar tudo isso. Então,
+
+128
+00:07:31.960 --> 00:07:36.560
+é uma função que acaba orquestrando todos esses gates em sequência.
+
+129
+00:07:36.660 --> 00:07:38.320
+Então, ao invés de eu depender de...
+
+130
+00:07:38.970 --> 00:07:43.910
+lembrar todos os comandos, a gente ter um ponto, a ideia é você ter,
+
+131
+00:07:43.930 --> 00:07:45.810
+no final das contas, um ponto único de entrada.
+
+132
+00:07:46.130 --> 00:07:50.070
+Então, rodou o run gates, ele executa tudo na ordem que a gente colocou.
+
+133
+00:07:50.170 --> 00:07:51.730
+E para a gente, como desenvolvedor,
+
+134
+00:07:51.730 --> 00:07:54.190
+facilita bastante a rotina, e para a gente,
+
+135
+00:07:54.190 --> 00:07:56.570
+deixa esse processo completamente mais explícito.
+
+136
+00:07:56.710 --> 00:07:59.890
+E é aqui que entra um detalhe mega relevante para
+
+137
+00:07:59.890 --> 00:08:01.490
+o fluxo que a gente vai construir depois.
+
+138
+00:08:01.730 --> 00:08:06.150
+Porque esses gates, eles também podem ser usados pelos agentes como feedback.
+
+139
+00:08:06.730 --> 00:08:09.090
+Por exemplo, eu implemento uma feature com o RunGate,
+
+140
+00:08:09.130 --> 00:08:12.410
+ele falha e ele passa a ter um erro concreto para corrigir.
+
+141
+00:08:12.570 --> 00:08:14.130
+Então, basicamente, olha,
+
+142
+00:08:14.230 --> 00:08:17.080
+deu erro aqui. Quando ele vê que deu erro,
+
+143
+00:08:17.260 --> 00:08:20.760
+ele sabe qual o erro que o gate retornou e ele já consegue,
+
+144
+00:08:21.080 --> 00:08:25.660
+baseado nesse erro, corrigir a aplicação. Então, isso aí é importante,
+
+145
+00:08:25.940 --> 00:08:29.560
+porque os gates, eles não só bloqueiam, os gates,
+
+146
+00:08:29.560 --> 00:08:32.920
+o que eles fazem, eles também dão feedbacks ali pelo agente.
+
+147
+00:08:32.940 --> 00:08:36.000
+Então, isso aí também é importante pra gente trabalhar, tá?
+
+148
+00:08:36.700 --> 00:08:40.200
+Obviamente... que isso aí não vai resolver tudo, tá?
+
+149
+00:08:40.260 --> 00:08:43.820
+Não vai substituir a gente revisar código ou coisas desse tipo.
+
+150
+00:08:43.880 --> 00:08:46.460
+Muitas vezes substitui, tá? Mas, de forma geral,
+
+151
+00:08:46.560 --> 00:08:48.900
+É uma camada fundamental para harness,
+
+152
+00:08:49.080 --> 00:08:52.940
+Tá? Então, eu acredito que muitos de vocês,
+
+153
+00:08:53.080 --> 00:08:54.760
+Talvez na hora que estejam vendo esse vídeo,
+
+154
+00:08:54.900 --> 00:08:59.780
+Já têm alguns gates e etc., mas saiba que isso aí é harness puro.
+
+155
+00:09:00.010 --> 00:09:04.090
+Porque você realmente vai tentar manter o agente dentro daquele
+
+156
+00:09:04.090 --> 00:09:06.910
+quadradinho para que quando um código seja gerado,
+
+157
+00:09:06.930 --> 00:09:12.790
+Algumas decisões mínimas você vai conseguir ter e de forma novamente determinística.
+
+158
+00:09:12.890 --> 00:09:17.510
+Você evita gastar um monte de tokens e ainda assim você
+
+159
+00:09:17.510 --> 00:09:21.770
+garante que algumas regras claras aí não estão sendo ali quebradas.
+
+160
+00:09:21.970 --> 00:09:24.830
+Fechou? Então vamos nessa aí para o nosso próximo vídeo.
+

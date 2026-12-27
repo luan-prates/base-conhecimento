@@ -1,0 +1,1034 @@
+WEBVTT
+
+1
+00:00:01.390 --> 00:00:05.190
+Pessoal, bem-vindos de volta ao nosso módulo de desenvolvimento A2A.
+
+2
+00:00:06.490 --> 00:00:08.370
+No mundo real,
+
+3
+00:00:08.490 --> 00:00:14.010
+o usuário geralmente pode mandar um prompt incompleto.
+
+4
+00:00:14.030 --> 00:00:18.690
+Ele pode faltar um parâmetro crítico ou pedir sem ambiguidade.
+
+5
+00:00:18.710 --> 00:00:20.570
+Ou seja, é não determinístico,
+
+6
+00:00:20.590 --> 00:00:25.810
+assim como a IA. Ou a gente está prestes a executar algo destrutivo,
+
+7
+00:00:25.830 --> 00:00:29.330
+por exemplo, sem uma confirmação. Então, pensa nesse cenário.
+
+8
+00:00:31.260 --> 00:00:35.260
+O que o sistema faz? Ele não pode alucinar uma resposta para tentar ser útil.
+
+9
+00:00:35.460 --> 00:00:39.680
+E você também não quer devolver um erro genérico na tela do cliente.
+
+10
+00:00:39.720 --> 00:00:44.570
+Então, como o próprio subtítulo diz,
+
+11
+00:00:44.770 --> 00:00:47.570
+aqui o agente precisa de mais dados para prosseguir.
+
+12
+00:00:48.150 --> 00:00:53.310
+Então, exatamente esse gap que a gente fecha hoje é o Multiturn Input Required.
+
+13
+00:00:53.990 --> 00:00:57.250
+Vamos para o próximo slide para entender onde esse padrão se encaixa melhor.
+
+14
+00:00:58.860 --> 00:01:05.940
+Antes, primeiro, vamos dar uma olhada como é que a aula está dividida. Então, olha só.
+
+15
+00:01:06.680 --> 00:01:08.660
+Primeiro, a gente começa pelos cenários, ou seja,
+
+16
+00:01:08.780 --> 00:01:12.100
+em que situações reais o agente precisa pausar e pedir mais dados.
+
+17
+00:01:12.240 --> 00:01:16.120
+Ou seja, vamos ver três casos que aparecem o tempo todo em produção.
+
+18
+00:01:16.660 --> 00:01:19.840
+Depois, a gente sobe para a máquina de estados. A pergunta aqui é,
+
+19
+00:01:19.900 --> 00:01:22.820
+como que essa pausa se traduz em transições formais?
+
+20
+00:01:23.180 --> 00:01:26.100
+E o que acontece com o ciclo de vida da TESC?
+
+21
+00:01:26.420 --> 00:01:31.260
+Quando a gente entra em Input Required e o que acontece quando o cliente responde? Ou seja,
+
+22
+00:01:31.360 --> 00:01:37.020
+é que existem de fato pontos que são críticos,
+
+23
+00:01:37.020 --> 00:01:41.580
+que precisam ser validados e no final do dia esse fluxo tem que ser fluido.
+
+24
+00:01:43.350 --> 00:01:47.210
+Na sequência, tem implementação prática. A gente vai abrir o Reader,
+
+25
+00:01:47.250 --> 00:01:51.750
+ver o código que valida, como é que pausa e retorna,
+
+26
+00:01:51.790 --> 00:01:55.170
+e entender como o History acumula o contexto entre
+
+27
+00:01:55.170 --> 00:01:57.910
+os turnos da conversa sem perder nada, que isso é super importante.
+
+28
+00:01:58.800 --> 00:02:01.140
+E, por último, o trade-off de boas práticas.
+
+29
+00:02:01.220 --> 00:02:07.260
+Por que a pergunta que eu mais recebo é por que não usar um HTTP 400 e pronto? Ou seja,
+
+30
+00:02:07.300 --> 00:02:09.400
+a gente vai comparar as alternativas e entender...
+
+31
+00:02:09.650 --> 00:02:13.590
+Quando cada um faz sentido e fechar em um checklist operacional
+
+32
+00:02:13.590 --> 00:02:15.830
+de como formular a pergunta certa para o cliente.
+
+33
+00:02:15.830 --> 00:02:17.510
+Então é isso, tá? Vamos lá.
+
+34
+00:02:19.140 --> 00:02:23.700
+Bem, então quando exatamente a gente deve pausar e pedir mais dados?
+
+35
+00:02:23.880 --> 00:02:25.980
+Vamos olhar os três cenários clássicos.
+
+36
+00:02:26.100 --> 00:02:29.040
+Cada coluna é um caso que vocês vão encontrar em produção.
+
+37
+00:02:29.400 --> 00:02:31.300
+Primeira à esquerda é o campo faltante.
+
+38
+00:02:31.560 --> 00:02:36.780
+O cliente pede 500 licenças,
+
+39
+00:02:36.800 --> 00:02:39.700
+mas omite a região fiscal.
+
+40
+00:02:40.460 --> 00:02:44.060
+E aqui vem a armadilha. Um agente mal projetado vai tentar resolver.
+
+41
+00:02:44.580 --> 00:02:48.400
+Vai alucinar São Paulo, porque é o padrão mais comum no dataset dele,
+
+42
+00:02:48.640 --> 00:02:52.220
+e vai devolver a cota errada com toda a confiança do mundo.
+
+43
+00:02:52.860 --> 00:02:55.100
+O agente correto não inventa.
+
+44
+00:02:55.160 --> 00:02:58.400
+Ele entra em Input Required e devolve uma pergunta precisa.
+
+45
+00:02:58.760 --> 00:03:01.660
+Qual região fiscal? Ou seja, parece óbvio,
+
+46
+00:03:01.680 --> 00:03:04.260
+mas em produção esse tipo de alucinação silenciosa é
+
+47
+00:03:04.260 --> 00:03:06.300
+um dos bugs mais caros de detectar.
+
+48
+00:03:07.030 --> 00:03:08.150
+Segundo cenário.
+
+49
+00:03:10.130 --> 00:03:13.290
+Ambiguidade. Ou seja, o cliente manda enviar contrato.
+
+50
+00:03:13.330 --> 00:03:17.450
+O agente consulta o banco e conta três contratos ativos com o mesmo cliente.
+
+51
+00:03:18.030 --> 00:03:21.970
+Qual dos três? Em vez de chutar ou falhar com o erro genérico,
+
+52
+00:03:22.010 --> 00:03:25.710
+ele envia um text part de desambiguação listando os
+
+53
+00:03:25.710 --> 00:03:28.230
+três e pedindo para o cliente escolher.
+
+54
+00:03:28.710 --> 00:03:31.570
+Repare que aqui o agente tem informação suficiente para agir.
+
+55
+00:03:31.610 --> 00:03:34.170
+Ele só não tem certeza de qual ação tomar.
+
+56
+00:03:34.370 --> 00:03:36.190
+É o caso que é bem diferente do anterior.
+
+57
+00:03:37.360 --> 00:03:40.200
+E o terceiro, à direita, que é o mais crítico,
+
+58
+00:03:40.220 --> 00:03:43.140
+a ação destrutiva. O cliente manda cancelar tudo.
+
+59
+00:03:44.100 --> 00:03:49.040
+E esse é um caso de segurança arquitetural. Ou seja,
+
+60
+00:03:49.240 --> 00:03:52.520
+o ASP tem uma categoria específica para isso.
+
+61
+00:03:52.760 --> 00:03:54.700
+Excessive Agents. Ou seja,
+
+62
+00:03:54.760 --> 00:03:58.440
+quando o agente tem poder demais e executa sem validação humana.
+
+63
+00:03:58.830 --> 00:04:02.030
+Aqui, a gente força o input required como trava de segurança,
+
+64
+00:04:02.410 --> 00:04:06.670
+exigindo confirmação explícita antes de qualquer operação irreversível.
+
+65
+00:04:06.830 --> 00:04:08.550
+É o clássico Hume in the loop.
+
+66
+00:04:09.610 --> 00:04:11.410
+Então, são três motivações diferentes.
+
+67
+00:04:12.110 --> 00:04:16.390
+Dado faltante, intenção ambígua e proteção contra ação destrutiva.
+
+68
+00:04:16.750 --> 00:04:17.870
+Agora, a pergunta é,
+
+69
+00:04:17.970 --> 00:04:20.930
+como a máquina de status lida com essa pausa? Bem,
+
+70
+00:04:21.640 --> 00:04:24.420
+agora vamos ver como esses cenários que a gente
+
+71
+00:04:24.420 --> 00:04:27.100
+acabou de discutir se traduzem em status formais.
+
+72
+00:04:27.200 --> 00:04:28.500
+Então, olha só o diagrama, pessoal.
+
+73
+00:04:29.180 --> 00:04:32.940
+Caminho feliz você já conhece. A task entra em submitted,
+
+74
+00:04:33.060 --> 00:04:37.640
+transiciona para o work e termina em um dos três estados finais,
+
+75
+00:04:37.640 --> 00:04:40.740
+que é completed, failed ou canceled. E isso não muda.
+
+76
+00:04:41.310 --> 00:04:45.470
+O que muda é essa ramificação putilhada ali embaixo. Repara,
+
+77
+00:04:45.550 --> 00:04:49.470
+quando a gente detecta um dos três cenários que a gente acabou de ver,
+
+78
+00:04:49.590 --> 00:04:53.150
+campo faltante, ambiguidade, ação destrutiva, ele não falha a task.
+
+79
+00:04:53.330 --> 00:04:55.310
+Ele transiciona para input required.
+
+80
+00:04:56.240 --> 00:04:58.140
+E olha a anotação do lado, olha.
+
+81
+00:04:58.260 --> 00:05:01.420
+O agente envia a pergunta via text e parte no history.
+
+82
+00:05:01.740 --> 00:05:05.020
+Ele não abre um canal separado, ele não cria uma task nova,
+
+83
+00:05:05.200 --> 00:05:08.040
+ele anexa a pergunta na mesma task e muda o estado.
+
+84
+00:05:08.690 --> 00:05:11.970
+Agora, a parte mais importante do diagrama, a seta de volta.
+
+85
+00:05:12.370 --> 00:05:17.030
+Quando o cliente responde, a task volta para o working. A mesma task,
+
+86
+00:05:17.270 --> 00:05:22.230
+mesmo ID, mesmo contexto, mesmo history. Só que agora com a informação que faltava.
+
+87
+00:05:22.490 --> 00:05:24.730
+A execução retoma de onde parou.
+
+88
+00:05:25.610 --> 00:05:27.210
+Lembra do taskUpdate, pessoal?
+
+89
+00:05:28.250 --> 00:05:32.870
+Lá a gente viu o método updateStatus com input required como uma das opções.
+
+90
+00:05:32.970 --> 00:05:35.930
+Agora vocês estão vendo onde ele se encaixa no fluxo completo.
+
+91
+00:05:36.670 --> 00:05:38.710
+E como que isso fica no código?
+
+92
+00:05:39.280 --> 00:05:42.360
+Vamos lá. Esse slide é o coração prático da aula.
+
+93
+00:05:42.480 --> 00:05:44.420
+Então, vamos percorrer o código linha a linha.
+
+94
+00:05:44.980 --> 00:05:49.960
+Primeiro a gente extrai o texto da última mensagem do history, taskHistory -1.
+
+95
+00:05:50.240 --> 00:05:53.960
+Sempre a mensagem mais recente do cliente.
+
+96
+00:05:54.300 --> 00:05:58.980
+Em seguida, joga uma função de validação de negócio. Olha o comentário ali,
+
+97
+00:05:59.060 --> 00:06:04.840
+o retorno é um dicionário com os campos que faltam. No exemplo, região 2.9.
+
+98
+00:06:05.340 --> 00:06:11.680
+Agora, vem o ponto-chave, o if faltando. Se a validação acusa algo incompleto,
+
+99
+00:06:11.680 --> 00:06:14.200
+o que a gente faz? Olha a sequência. Primeiro,
+
+100
+00:06:14.200 --> 00:06:17.160
+dá um append no history da task com a mensagem do agente.
+
+101
+00:06:17.620 --> 00:06:19.920
+Repare que a mensagem é precisa, no meio campo,
+
+102
+00:06:20.060 --> 00:06:23.460
+dá exemplo de formato. Não é um dado faltando genérico.
+
+103
+00:06:23.730 --> 00:06:25.870
+Isso conecta diretamente com o que a gente vai
+
+104
+00:06:25.870 --> 00:06:28.110
+ver mais para frente sobre qualidade da pergunta.
+
+105
+00:06:28.730 --> 00:06:30.890
+Depois, seta o status para input required.
+
+106
+00:06:31.330 --> 00:06:36.750
+E aí vem o detalhe arquitetural mais importante, o return. A execução para aqui.
+
+107
+00:06:36.890 --> 00:06:40.390
+A gente não fica segurando o thread, não fica em loop esperando.
+
+108
+00:06:40.770 --> 00:06:42.090
+O handler simplesmente sai.
+
+109
+00:06:42.290 --> 00:06:48.690
+O cliente vai ser notificado via HTTP,
+
+110
+00:06:49.050 --> 00:06:50.630
+possivelmente, ou webhook.
+
+111
+00:06:51.590 --> 00:06:54.270
+Exatamente como a gente vai implementar,
+
+112
+00:06:54.720 --> 00:06:59.900
+como a gente implementou na aula 31, na aula anterior.
+
+113
+00:07:00.320 --> 00:07:04.300
+E quando ele responde, o handler é invocado com o histórico já acumulado.
+
+114
+00:07:05.080 --> 00:07:09.600
+E ali embaixo, pessoal, separado visualmente, o caminho feliz.
+
+115
+00:07:09.900 --> 00:07:13.180
+Se ambos estão ok, a gente segue direto para o processamento completo.
+
+116
+00:07:13.890 --> 00:07:15.370
+Cabe aqui uma observação, tá?
+
+117
+00:07:15.550 --> 00:07:18.470
+Esse código é pseudo-código intencional, tá, pessoal? Em produção,
+
+118
+00:07:18.670 --> 00:07:24.690
+vocês usariam o TaskUpdater, que usa Update Status, New Agent Message, por aí vai.
+
+119
+00:07:24.910 --> 00:07:26.070
+A lógica é a mesma,
+
+120
+00:07:26.170 --> 00:07:31.010
+mas o Test Updater encapsula a emissão de eventos pelo Event Keyword.
+
+121
+00:07:31.490 --> 00:07:34.510
+Agora, o que acontece com o contexto dessa conversa entre turnos?
+
+122
+00:07:35.210 --> 00:07:36.670
+Como que nada se perde?
+
+123
+00:07:37.390 --> 00:07:41.710
+Bem, a gente acabou de ver como o Handler pausa. Agora, a pergunta é,
+
+124
+00:07:42.060 --> 00:07:45.280
+por que essa abordagem funciona sem perder informação?
+
+125
+00:07:45.740 --> 00:07:48.420
+São quatro propriedades. A gente vai percorrer cada uma.
+
+126
+00:07:49.180 --> 00:07:51.220
+É cada quadrante aqui.
+
+127
+00:07:53.000 --> 00:07:59.960
+Bem, vamos lá. Começando lá em cima. O histórico acumula. Ou seja, cada turno,
+
+128
+00:07:59.960 --> 00:08:05.180
+cliente, agente, cliente, agente, cliente, agente, é uma mensagem anexada ao array.
+
+129
+00:08:06.020 --> 00:08:08.980
+Aquele task.history.append que a gente viu
+
+130
+00:08:08.980 --> 00:08:10.980
+no código não é uma operação descartável.
+
+131
+00:08:11.160 --> 00:08:13.500
+Ele cria um log completo da conversa.
+
+132
+00:08:14.260 --> 00:08:19.100
+Auditável e, mais importante, replayável. Ou seja, a gente pode reexecutar.
+
+133
+00:08:19.600 --> 00:08:22.580
+Se você precisar debugar uma task que deu problema em produção,
+
+134
+00:08:22.920 --> 00:08:24.320
+o histórico é sua fonte de verdade.
+
+135
+00:08:26.150 --> 00:08:28.210
+Depois, sem perda de contexto.
+
+136
+00:08:28.550 --> 00:08:32.910
+O cliente não precisa reexplicar o pedido original na segunda mensagem.
+
+137
+00:08:32.970 --> 00:08:36.270
+A task carrega tudo via session ID e o histórico acumulado.
+
+138
+00:08:36.670 --> 00:08:40.250
+Quem já trabalhou com chatbots stateless sabe a dor
+
+139
+00:08:40.250 --> 00:08:42.470
+de forçar o usuário a repetir a informação.
+
+140
+00:08:42.850 --> 00:08:43.930
+Aqui isso não existe.
+
+141
+00:08:45.170 --> 00:08:48.310
+E agora, ali embaixo, o cliente é notificado.
+
+142
+00:08:48.460 --> 00:08:50.140
+Quando o Handler entra em input required,
+
+143
+00:08:50.620 --> 00:08:55.210
+o evento desce via HTTP stream, SSE,
+
+144
+00:08:55.370 --> 00:09:00.290
+Webhook. Exatamente sem pooling.
+
+145
+00:09:00.610 --> 00:09:03.290
+O cliente não fica perguntando, e aí,
+
+146
+00:09:03.330 --> 00:09:06.490
+tem novidade? Em loop, ele recebe o push e responde.
+
+147
+00:09:08.350 --> 00:09:11.210
+E depois, por fim, olha pessoal, resumo e continuação.
+
+148
+00:09:11.310 --> 00:09:15.510
+Uma conversa de cinco turnos vira uma task com history 5.
+
+149
+00:09:15.990 --> 00:09:18.090
+Não são cinco tasks separadas.
+
+150
+00:09:18.510 --> 00:09:21.610
+E no final, o artifact ainda fecha o ciclo em completed.
+
+151
+00:09:21.830 --> 00:09:28.150
+Aquela entrega final tangível que o TaskUpdater emite com addArtifact e complete.
+
+152
+00:09:29.220 --> 00:09:32.640
+Beleza, agora o modelo mental está montado, mas alguém pode perguntar,
+
+153
+00:09:32.640 --> 00:09:36.280
+Por que não resolver isso com o simples HTTP 400? Vamos comparar?
+
+154
+00:09:38.920 --> 00:09:41.640
+Então, essa é a pergunta que eu mais ouço em consultoria,
+
+155
+00:09:41.780 --> 00:09:43.800
+Tá? Por que não devolver um 400 e pronto?
+
+156
+00:09:44.160 --> 00:09:46.000
+Vamos comparar três alternativas.
+
+157
+00:09:46.000 --> 00:09:48.900
+Cada coluna é uma abordagem diferente para o mesmo problema.
+
+158
+00:09:49.830 --> 00:09:56.720
+Alternativa A, HTTP 400, Bad Request. O server devolve um erro síncrono,
+
+159
+00:09:56.720 --> 00:09:59.260
+O cliente lê a mensagem, corrige e reenvia do zero.
+
+160
+00:09:59.820 --> 00:10:03.480
+Repara no problema, reenvia do zero. Você perde o histórico inteiro.
+
+161
+00:10:03.760 --> 00:10:07.200
+Se o cliente já tinha passado três informações corretas e errou uma,
+
+162
+00:10:07.360 --> 00:10:10.820
+Ele precisa mandar tudo de novo. Para multiturno, isso não escala.
+
+163
+00:10:11.220 --> 00:10:15.160
+Mas, isso é importante, o 400 ainda tem seu lugar.
+
+164
+00:10:15.740 --> 00:10:19.300
+Ele serve para validação estrutural, de JSON mal formado,
+
+165
+00:10:19.340 --> 00:10:21.200
+Campo obrigatório faltando no esquema,
+
+166
+00:10:21.240 --> 00:10:26.740
+Tipo errado. Bem, isso é um erro de contrato, uma falta de contexto no negócio.
+
+167
+00:10:27.300 --> 00:10:28.340
+Agora vamos para B.
+
+168
+00:10:28.960 --> 00:10:30.480
+Pule em Simple Holder.
+
+169
+00:10:30.500 --> 00:10:34.780
+O server retorna 200 com status inventado do tipo needs info
+
+170
+00:10:34.780 --> 00:10:37.440
+E obriga o cliente a ficar perguntando em loop.
+
+171
+00:10:38.340 --> 00:10:39.680
+Vocês lembram
+
+172
+00:10:40.290 --> 00:10:42.690
+Que a gente fez um...
+
+173
+00:10:43.340 --> 00:10:48.140
+Decision Tree, pessoal, na aula passada. Olha, pooling era o último recurso,
+
+174
+00:10:48.160 --> 00:10:51.060
+Só para o cliente intermitente. Aqui é pior.
+
+175
+00:10:51.260 --> 00:10:54.300
+É pooling como mecanismo principal de interação.
+
+176
+00:10:54.420 --> 00:10:55.860
+Não é padrão 8-way,
+
+177
+00:10:55.960 --> 00:11:01.900
+Gera dívida técnica e a gente perde o SSE e o webhook de graça.
+
+178
+00:11:03.160 --> 00:11:07.500
+Existia antes da padronização. Não tem razão para usar hoje, pessoal.
+
+179
+00:11:08.810 --> 00:11:12.170
+Alternativa C. Essa aqui é oficial. Input required.
+
+180
+00:11:12.860 --> 00:11:17.360
+Server pausa a task. Cliente recebe via SSE Webhook.
+
+181
+00:11:17.540 --> 00:11:19.920
+History acumula. Mesmo wire,
+
+182
+00:11:20.120 --> 00:11:22.020
+Mesmo protocolo, mesmo cliente SDK.
+
+183
+00:11:22.280 --> 00:11:24.880
+Funciona igual para cliente web, mobile ou server.
+
+184
+00:11:26.210 --> 00:11:28.370
+Agora, olha a decision rule aqui embaixo.
+
+185
+00:11:28.810 --> 00:11:33.070
+Guarda essa regra porque ela resolve 90% das dúvidas em code review.
+
+186
+00:11:33.430 --> 00:11:35.750
+Erro de esquema, HTTP 400.
+
+187
+00:11:36.270 --> 00:11:39.010
+Falta de contexto na ambiguidade de negócio, input required.
+
+188
+00:11:39.590 --> 00:11:41.470
+Pule com o placeholder? Nunca, tá?
+
+189
+00:11:43.210 --> 00:11:46.210
+Então, a decisão de quando usar está clara.
+
+190
+00:11:47.440 --> 00:11:48.980
+Bem, a
+
+191
+00:11:49.580 --> 00:11:54.260
+Gente resolveu quando pausar e como pausar. Agora, falta o que perguntar.
+
+192
+00:11:54.520 --> 00:11:58.440
+Porque a engenharia mais limpa do mundo não salva um agente que faz perguntas ruins.
+
+193
+00:11:59.020 --> 00:12:02.900
+Olha a coluna da esquerda, a vermelha. Faltam dados. Ponto final.
+
+194
+00:12:03.200 --> 00:12:06.760
+Quem já integrou... Com APIs que devolvem mensagens assim,
+
+195
+00:12:06.880 --> 00:12:08.540
+Sabe a frustração que é, pessoal.
+
+196
+00:12:08.580 --> 00:12:11.380
+O cliente não sabe o que falta, não sabe o formato,
+
+197
+00:12:11.460 --> 00:12:15.600
+Não sabe quantos campos precisa preencher. Pede tudo de uma vez,
+
+198
+00:12:15.660 --> 00:12:19.540
+Sem exemplo, sem opção. O resultado? O cliente chuta,
+
+199
+00:12:19.680 --> 00:12:21.960
+Erra de novo e você entra no loop de input
+
+200
+00:12:21.960 --> 00:12:24.440
+Required que destrói a experiência e polui o histórico.
+
+201
+00:12:25.100 --> 00:12:28.760
+Agora, olha a coluna verde, pessoal, à direita. Repara na diferença.
+
+202
+00:12:28.960 --> 00:12:30.920
+Cada item é uma regra de design da pergunta.
+
+203
+00:12:31.710 --> 00:12:34.800
+Ó, nomeie o campo faltante. Qual região fiscal?
+
+204
+00:12:36.010 --> 00:12:40.350
+Não faltam dados, tá, pessoal?
+
+205
+00:12:42.080 --> 00:12:47.600
+Uma pergunta... Desculpa. Uma pergunta por turno.
+
+206
+00:12:47.620 --> 00:12:49.280
+Uma pergunta por turno.
+
+207
+00:12:49.280 --> 00:12:52.840
+Evita confusão de intenção. Dê exemplo do formato.
+
+208
+00:12:53.200 --> 00:12:59.160
+Exemplo, BR São Paulo. Lista opções quando o domínio é finito. Se são três regiões,
+
+209
+00:12:59.160 --> 00:13:02.160
+lista as três. E valida a prévia antes de pedir.
+
+210
+00:13:02.570 --> 00:13:06.450
+Checa o que você já fez antes de incomodar o cliente
+
+211
+00:13:06.450 --> 00:13:08.790
+com algo que ele já passou no turno anterior.
+
+212
+00:13:10.060 --> 00:13:14.820
+Vamos lembrar o exemplo do código nos slides anteriores.
+
+213
+00:13:15.360 --> 00:13:19.980
+Aquela mensagem, preciso, list, faltando, exemplo,
+
+214
+00:13:20.320 --> 00:13:22.280
+dois pontos, região igual São Paulo,
+
+215
+00:13:22.380 --> 00:13:25.460
+ela segue exatamente essas regras. Campo nomeado,
+
+216
+00:13:25.500 --> 00:13:30.750
+formato exemplificado e uma coisa por vez. Vamos lá.
+
+217
+00:13:32.840 --> 00:13:34.480
+Então, aqui é um checklist para vocês,
+
+218
+00:13:34.520 --> 00:13:37.760
+que vocês levam para o time, tá? Quatro regras operacionais.
+
+219
+00:13:38.040 --> 00:13:40.540
+Não vou ler cada uma, vocês conseguem ver, tá?
+
+220
+00:13:40.620 --> 00:13:43.480
+Mas vou destacar o que costuma dar errado na prática.
+
+221
+00:13:44.440 --> 00:13:45.580
+Segurança em camadas.
+
+222
+00:13:46.720 --> 00:13:49.200
+Pausa antes da ação destrutiva, parece óbvio,
+
+223
+00:13:49.260 --> 00:13:53.120
+mas o erro mais comum que eu vejo é o agente validar depois de executar.
+
+224
+00:13:53.300 --> 00:13:59.500
+O delete já rodou, aí vem a confirmação. O ASP chama isso de excessive ages.
+
+225
+00:14:00.090 --> 00:14:02.750
+Ou seja, a regra é simples. Se a operação é reversível,
+
+226
+00:14:02.830 --> 00:14:04.490
+o input required vem primeiro, sempre.
+
+227
+00:14:05.050 --> 00:14:10.090
+Ciclo de vida da task. Quando você espera JSON tipado de volta,
+
+228
+00:14:10.130 --> 00:14:14.410
+não texto livre, use data part no history em vez de text part.
+
+229
+00:14:14.690 --> 00:14:18.090
+Isso facilita o passing do lado do agente e evita aquela
+
+230
+00:14:18.090 --> 00:14:21.030
+ginástica de regex para extrair dados de uma string.
+
+231
+00:14:22.110 --> 00:14:23.510
+Agora, notificações.
+
+232
+00:14:23.530 --> 00:14:27.750
+Envie o evento SSE Webhook imediatamente ao entrar input required.
+
+233
+00:14:28.270 --> 00:14:31.730
+Um cliente travado esperando resposta porque o server mudou o estado,
+
+234
+00:14:31.810 --> 00:14:35.970
+mas não disparou notificação. É um bug clássico de timeout mascarado.
+
+235
+00:14:36.510 --> 00:14:40.690
+Silencioso e difícil de debugar. E o último, entrega de resultados.
+
+236
+00:14:42.190 --> 00:14:44.410
+Independente de quantos turnos a conversa teve,
+
+237
+00:14:44.630 --> 00:14:46.410
+sempre devolva um artifacto a terminar.
+
+238
+00:14:46.910 --> 00:14:50.670
+Task incompleta sem artifacto é uma função
+
+239
+00:14:50.670 --> 00:14:55.110
+que retorna void quando o chamador espera dados.
+
+240
+00:14:55.840 --> 00:14:58.660
+Fusta a integração e quebra a confiança do protocolo.
+
+241
+00:15:00.030 --> 00:15:03.350
+Bem, vamos fechar? Então vamos lá. O que vocês levam dessa aula?
+
+242
+00:15:04.010 --> 00:15:06.290
+Primeiro, três cenários que justificam o input required.
+
+243
+00:15:06.750 --> 00:15:09.330
+Campo faltante, ambiguidade e ação destrutiva.
+
+244
+00:15:09.450 --> 00:15:11.330
+Se o pedido cai em um desses casos,
+
+245
+00:15:11.470 --> 00:15:14.410
+a gente pausa. Não inventa, não falha, não ignora.
+
+246
+00:15:15.130 --> 00:15:19.510
+Máquina de estados. A task vai de um work para input required e volta para o work.
+
+247
+00:15:19.690 --> 00:15:24.930
+Mesma task, mesmo id, mesmo history, sem criar task nova, sem perder contexto.
+
+248
+00:15:25.960 --> 00:15:29.840
+Depois, a Decision Rule que resolve qualquer dúvida
+
+249
+00:15:29.840 --> 00:15:32.500
+em Code Review é Erro de esquema,
+
+250
+00:15:32.560 --> 00:15:36.560
+HTTP 400. Falta de contexto de código, Input Required.
+
+251
+00:15:36.780 --> 00:15:39.800
+Pule com o Placeholder, gente, nunca. A
+
+252
+00:15:40.440 --> 00:15:44.760
+qualidade da pergunta importa tanto quanto a engenharia. Campo nomeado,
+
+253
+00:15:44.820 --> 00:15:47.560
+uma pergunta por turno, com exemplo de formato.
+
+254
+00:15:48.600 --> 00:15:52.700
+E por fim, pessoal, sempre devolva um artifact ao fechar a task incompleta.
+
+255
+00:15:52.920 --> 00:15:56.850
+Sem entrega tangível, a integração perde confiança. Pessoal,
+
+256
+00:15:56.850 --> 00:15:59.510
+esse aqui é um dos slides mais importantes de tudo
+
+257
+00:15:59.510 --> 00:16:00.750
+que a gente viu de 8-way até agora.
+
+258
+00:16:00.990 --> 00:16:04.870
+Tá bom? E na próxima aula é o lab. Até mais.
+

@@ -1,0 +1,346 @@
+WEBVTT
+
+1
+00:00:01.100 --> 00:00:04.200
+Fala pessoal, bem-vindos ao módulo 2.
+
+2
+00:00:05.020 --> 00:00:09.980
+Nós vamos falar um pouco hoje de CI, CD, segurança e supply chain.
+
+3
+00:00:10.740 --> 00:00:15.940
+No módulo 1, a gente gerou os nossos artefatos via prompt,
+
+4
+00:00:16.160 --> 00:00:20.360
+via AI, usando o OpenCode.
+
+5
+00:00:22.720 --> 00:00:25.440
+Geramos Dockerfile, geramos manifesto Kubernetes,
+
+6
+00:00:25.920 --> 00:00:30.080
+geramos Homebrew e fizemos o deploy disso de maneira manual.
+
+7
+00:00:30.420 --> 00:00:34.520
+Então, a gente fez a aplicação ali do Dockerfile, dos manifestos Kubernetes,
+
+8
+00:00:35.160 --> 00:00:40.900
+dentro do nosso cluster Kubernetes, tudo de maneira manual. Nesse módulo agora,
+
+9
+00:00:41.120 --> 00:00:45.940
+nós vamos falar de como automatizar isso e como automatizar isso com segurança.
+
+10
+00:00:46.180 --> 00:00:50.720
+Então, a gente vai colocar alguns elementos de segurança aqui dentro do nosso IACD.
+
+11
+00:00:51.430 --> 00:00:53.830
+E vamos fazer a esteira mesmo de CI e CD,
+
+12
+00:00:53.970 --> 00:00:56.890
+que é Continuous Integration e Continuous Delivery,
+
+13
+00:00:57.030 --> 00:00:59.350
+que basicamente é a parte de integração e a
+
+14
+00:00:59.350 --> 00:01:03.330
+parte de entrega do sistema ali no ambiente,
+
+15
+00:01:03.630 --> 00:01:06.330
+dentro de Kubernetes, dentro de um EC2,
+
+16
+00:01:06.790 --> 00:01:11.090
+seja o local que você for fazer o deploy.
+
+17
+00:01:11.330 --> 00:01:12.330
+No nosso caso aqui,
+
+18
+00:01:12.350 --> 00:01:17.290
+a gente está fazendo dentro de um cluster Kubernetes usando o K3D ali.
+
+19
+00:01:17.870 --> 00:01:20.170
+Bacana? Então, esse módulo também.
+
+20
+00:01:20.710 --> 00:01:24.250
+Como módulo 1, a gente vai ter bastante mão na massa. Então,
+
+21
+00:01:24.290 --> 00:01:29.410
+a gente vai passar por algumas partes teóricas e vamos ter três demos.
+
+22
+00:01:29.570 --> 00:01:32.850
+Já está até escrito no primeiro slide que a gente está vendo.
+
+23
+00:01:33.110 --> 00:01:35.710
+A gente vai ter uma demo que vai fazer um
+
+24
+00:01:35.710 --> 00:01:39.790
+deploy dos nossos serviços através de uma pipeline.
+
+25
+00:01:40.170 --> 00:01:45.610
+A gente vai ter uma pipeline de segurança que vai entrar antes do deploy.
+
+26
+00:01:45.830 --> 00:01:49.090
+Então, precisamos passar por segurança para depois chegar no deploy.
+
+27
+00:01:49.690 --> 00:01:52.950
+E a gente vai ter uma pipeline de EVOL ali. Esse EVOL, basicamente,
+
+28
+00:01:52.950 --> 00:01:57.510
+a gente vai validar um prompt que vai estar dentro do nosso projeto.
+
+29
+00:01:57.730 --> 00:01:59.110
+Legal? Então,
+
+30
+00:01:59.110 --> 00:02:01.730
+isso vai andar junto com a pipeline de segurança
+
+31
+00:02:01.730 --> 00:02:06.150
+que depois vai liberar a pipeline do deploy. Vai lá? Beleza?
+
+32
+00:02:06.670 --> 00:02:08.710
+Então, vamos começar com a de deploy,
+
+33
+00:02:08.910 --> 00:02:11.790
+que é a parte que a gente vai fazer de fato deploy.
+
+34
+00:02:11.890 --> 00:02:15.670
+Depois a gente vai acrescentando as outras aí. Tá bom?
+
+35
+00:02:17.250 --> 00:02:20.010
+Então, vamos aí. Para a próxima parte.
+
+36
+00:02:21.370 --> 00:02:24.830
+Aqui eu vou falar só um pouquinho do que a gente vai usar aqui de ferramentas,
+
+37
+00:02:24.830 --> 00:02:27.310
+né? Na nossa primeira...
+
+38
+00:02:27.310 --> 00:02:30.270
+Nesse módulo. Então, basicamente,
+
+39
+00:02:30.290 --> 00:02:32.750
+é a mesma coisa que a gente já usou lá no primeiro módulo.
+
+40
+00:02:32.850 --> 00:02:35.910
+A gente vai ter aqui o nosso OpenCode Go, tá?
+
+41
+00:02:36.070 --> 00:02:39.350
+Que é o licenciamento mais barato aí do OpenCode.
+
+42
+00:02:39.410 --> 00:02:45.280
+A gente consegue usar vários modelos aí open source de maneira... De maneira fácil, né?
+
+43
+00:02:45.340 --> 00:02:48.400
+Então é 5 dólares ali o primeiro mês e você
+
+44
+00:02:48.400 --> 00:02:51.280
+consegue depois manter por 10 dólares por mês ali.
+
+45
+00:02:51.540 --> 00:02:55.180
+E igual eu falei, se vocês tiverem acesso a outros modelos,
+
+46
+00:02:55.180 --> 00:03:00.020
+outras plataformas, sintam-se à vontade em usá-los, ok? O LM Studio,
+
+47
+00:03:00.260 --> 00:03:05.920
+onde a gente vai rodar os nossos modelos locais aqui para fazer uns testes.
+
+48
+00:03:05.920 --> 00:03:07.220
+Vou mostrar para vocês como funciona.
+
+49
+00:03:07.970 --> 00:03:13.130
+E a OpenAI SDK, onde vai fazer as chamadas dentro do nosso código.
+
+50
+00:03:13.210 --> 00:03:15.190
+A gente vai gerar um código em Python aqui também.
+
+51
+00:03:15.190 --> 00:03:17.090
+Para fazer a parte de validação de segurança.
+
+52
+00:03:17.410 --> 00:03:23.530
+E vamos usar a OpenAI SDK para fazer a conexão no LV Studio. Além do PromptFull,
+
+53
+00:03:23.590 --> 00:03:26.670
+que vai ser usado para validar os nossos prompts
+
+54
+00:03:26.670 --> 00:03:31.030
+aqui de sistema quando eles tiverem alguma mudança. Ok?
+
+55
+00:03:31.650 --> 00:03:35.450
+E a parte de qualidade e segurança, a gente vai usar o SonarQube,
+
+56
+00:03:35.570 --> 00:03:37.970
+que vai fazer a avaliação estática,
+
+57
+00:03:38.010 --> 00:03:41.390
+a análise estática do código, do nosso código, ok?
+
+58
+00:03:42.030 --> 00:03:46.850
+O Trivy, que vai fazer o scan de vulnerabilidade do nosso código.
+
+59
+00:03:47.270 --> 00:03:52.190
+E o ActionLint, que vai fazer a validação do nosso GitHub Actions,
+
+60
+00:03:52.290 --> 00:03:54.050
+que é a pipeline que a gente vai gerar.
+
+61
+00:03:54.150 --> 00:03:56.790
+A pipeline que a gente vai usar para fazer
+
+62
+00:03:56.790 --> 00:03:59.510
+tanto o deploy quanto a parte de segurança, beleza?
+
+63
+00:04:00.600 --> 00:04:06.580
+O eval prompt aqui, que a gente vai usar o prompt full. E o LLM Duke,
+
+64
+00:04:06.580 --> 00:04:10.820
+que é a técnica de avaliação automática para validar
+
+65
+00:04:10.820 --> 00:04:13.660
+se o nosso prompt está bacana para ser usado.
+
+66
+00:04:13.920 --> 00:04:16.640
+E esse ICD, a gente vai usar o GitHub Actions,
+
+67
+00:04:16.780 --> 00:04:20.020
+que basicamente é de graça.
+
+68
+00:04:20.100 --> 00:04:25.280
+Eu vou mostrar para vocês como a gente pode configurar uma pipeline para rodar.
+
+69
+00:04:25.570 --> 00:04:30.190
+E como que a gente pode configurar isso para rodar localmente na nossa máquina,
+
+70
+00:04:30.290 --> 00:04:32.090
+no nosso computador local.
+
+71
+00:04:33.410 --> 00:04:34.490
+Tem como fazer,
+
+72
+00:04:34.650 --> 00:04:41.110
+a gente vai usar a estratégia de orquestração do GitHub Actions,
+
+73
+00:04:41.210 --> 00:04:44.310
+porém ele vai executar coisas dentro da nossa máquina,
+
+74
+00:04:44.490 --> 00:04:49.050
+dentro do nosso computador que a gente está trabalhando aqui.
+
+75
+00:04:49.190 --> 00:04:52.270
+Vou mostrar para vocês o passo a passo de como configurar isso. Ok?
+
+76
+00:04:54.130 --> 00:04:59.150
+PyGithub, para fazer interações ali com o GitHub, se for necessário, e o OpenAI SDK,
+
+77
+00:04:59.330 --> 00:05:03.250
+que vai consumir o LV Studio ali para fazer algumas partes também,
+
+78
+00:05:03.410 --> 00:05:05.630
+ok? Então, a gente vai ter, igual eu falei,
+
+79
+00:05:05.710 --> 00:05:07.390
+três demos, que a gente vai fazer o deploy,
+
+80
+00:05:07.610 --> 00:05:12.450
+o push para o K3D, vamos fazer a parte de segurança, usando o SonarQube,
+
+81
+00:05:12.630 --> 00:05:17.830
+mais TIF, mais LLM, para fazer um comentário lá no nosso pull request,
+
+82
+00:05:18.110 --> 00:05:23.690
+e fazer um eval ali, para a gente validar a parte do nosso prompt que a gente gerar. Combinado?
+
+83
+00:05:24.220 --> 00:05:27.220
+Então, essa é uma introdução aqui do que a gente vai fazer.
+
+84
+00:05:27.360 --> 00:05:30.860
+Eu volto no próximo vídeo para a gente
+
+85
+00:05:30.860 --> 00:05:36.580
+iniciar as nossas demos e as nossas partes teóricas.
+
+86
+00:05:36.600 --> 00:05:39.320
+Combinado, pessoal? Muito obrigado. Aquele abraço.
+

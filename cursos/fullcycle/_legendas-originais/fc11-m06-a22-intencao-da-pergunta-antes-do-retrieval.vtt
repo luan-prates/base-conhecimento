@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:02.190
+Olá pessoal, tudo bem?
+
+2
+00:00:02.290 --> 00:00:04.370
+No vídeo anterior a gente melhorou o nosso pipeline
+
+3
+00:00:04.370 --> 00:00:07.570
+para que os chunks carreguem mais contexto, ou seja,
+
+4
+00:00:07.650 --> 00:00:09.970
+ao invés de indexar pedaços soltos do texto,
+
+5
+00:00:10.150 --> 00:00:14.430
+a gente começou a enriquecer cada chunk com as informações do título do documento,
+
+6
+00:00:14.470 --> 00:00:17.350
+o tipo do produto, o plano, a versão e a sessão.
+
+7
+00:00:17.450 --> 00:00:20.530
+Isso ajuda o retrieval porque o embedding passa
+
+8
+00:00:20.530 --> 00:00:22.890
+a representar melhor o significado daquele trecho.
+
+9
+00:00:23.070 --> 00:00:25.070
+Agora a gente vai dar um passo diferente.
+
+10
+00:00:25.510 --> 00:00:29.950
+Até aqui o nosso fluxo está mais ou menos assim. O usuário faz uma pergunta.
+
+11
+00:00:30.190 --> 00:00:33.330
+A aplicação manda essa pergunta e faz a busca vetorial,
+
+12
+00:00:33.550 --> 00:00:35.510
+recupera os chunks mais parecidos,
+
+13
+00:00:35.510 --> 00:00:38.510
+monta o contexto e chama o modelo. Esse fluxo funciona,
+
+14
+00:00:38.590 --> 00:00:42.360
+mas ele ainda parte de uma suposição perigosa,
+
+15
+00:00:42.400 --> 00:00:46.240
+que a pergunta do usuário está pronta para ser usada na busca.
+
+16
+00:00:46.400 --> 00:00:48.400
+E muitas vezes não está.
+
+17
+00:00:48.520 --> 00:00:53.280
+O usuário não pergunta pensando em retrieval, o usuário pergunta do jeito dele.
+
+18
+00:00:53.620 --> 00:00:55.660
+Às vezes ele usa uma palavra genérica,
+
+19
+00:00:55.740 --> 00:01:00.180
+às vezes ele usa uma sigla, às vezes ele mistura duas intenções na mesma frase,
+
+20
+00:01:00.340 --> 00:01:04.460
+às vezes ele presume um contexto que só existe na cabeça dele. Por exemplo,
+
+21
+00:01:04.500 --> 00:01:07.640
+se a pessoa pergunta, e se der algum problema grave no enterprise?
+
+22
+00:01:08.060 --> 00:01:11.800
+Para a gente, olhando a base,
+
+23
+00:01:11.880 --> 00:01:15.980
+talvez isso signifique qual é o SLA de incidentes P1 no plano enterprise.
+
+24
+00:01:16.340 --> 00:01:19.640
+Só que essa transformação não acontece automaticamente se a gente
+
+25
+00:01:19.640 --> 00:01:23.810
+simplesmente mandar a pergunta original para o banco vetorial. Então,
+
+26
+00:01:23.850 --> 00:01:27.470
+antes de buscar os chunks, pode existir uma etapa intermediária,
+
+27
+00:01:27.510 --> 00:01:33.030
+entender melhor a intenção da pergunta. Essa etapa não precisa ser algo complexo,
+
+28
+00:01:33.030 --> 00:01:36.450
+não precisa virar um agente, não precisa criar uma arquitetura enorme.
+
+29
+00:01:36.670 --> 00:01:39.490
+A ideia é ter um pequeno planejamento da consulta,
+
+30
+00:01:39.490 --> 00:01:43.530
+algo como um query plan. Esse plano pode dizer coisas como,
+
+31
+00:01:43.670 --> 00:01:47.330
+qual é a pergunta normalizada? Qual parece ser a intenção?
+
+32
+00:01:47.450 --> 00:01:52.070
+Que tipo de documento faz sentido buscar? Se existe algum plano mencionado?
+
+33
+00:01:52.130 --> 00:01:53.770
+Se tem algum termo exato importante?
+
+34
+00:01:54.310 --> 00:01:57.550
+Se a pergunta é ambígua? Por exemplo, uma pergunta.
+
+35
+00:01:57.790 --> 00:02:00.290
+Qual é o tempo de resposta para P1 no Enterprise?
+
+36
+00:02:00.850 --> 00:02:02.370
+Poderia gerar um plano simples.
+
+37
+00:02:04.230 --> 00:02:05.410
+Pergunta normalizada.
+
+38
+00:02:05.670 --> 00:02:09.330
+Qual é o SLA de resposta para incidentes P1 no plano Enterprise?
+
+39
+00:02:09.770 --> 00:02:14.270
+Daí ficaria. Tipo de documento? SLA. Plano? Enterprise.
+
+40
+00:02:14.930 --> 00:02:17.010
+Termos exatos, P1 e Enterprise.
+
+41
+00:02:17.570 --> 00:02:20.090
+Precisa de esclarecimento? Não. Então,
+
+42
+00:02:20.130 --> 00:02:23.950
+isso ajuda porque a aplicação passa a buscar melhor.
+
+43
+00:02:24.050 --> 00:02:26.430
+Em vez de tratar a pergunta como um texto qualquer,
+
+44
+00:02:26.690 --> 00:02:32.370
+ela começa a usar sinais da própria pergunta para configurar o retrieval. Agora,
+
+45
+00:02:32.410 --> 00:02:38.630
+cuidado com um ponto mega importante. O modelo pode ajudar a interpretar a pergunta,
+
+46
+00:02:38.810 --> 00:02:42.950
+mas ele não deve decidir sozinho o que o usuário pode acessar.
+
+47
+00:02:43.330 --> 00:02:44.710
+Essa separação é fundamental.
+
+48
+00:02:45.010 --> 00:02:47.330
+Se a aplicação tem regras de tenant,
+
+49
+00:02:47.530 --> 00:02:50.710
+produto, status, publicado, visibilidade, permissão,
+
+50
+00:02:50.730 --> 00:02:52.330
+isso precisa vir do sistema.
+
+51
+00:02:52.570 --> 00:02:55.810
+Não é o modelo que decide se pode buscar um documento interno,
+
+52
+00:02:55.830 --> 00:02:58.770
+se é um draft, se é privado ou qualquer coisa desse tipo.
+
+53
+00:02:58.910 --> 00:03:04.760
+O modelo pode sugerir que a pergunta... Parece ser sobre SLA ou sobre billing,
+
+54
+00:03:04.960 --> 00:03:11.200
+mas a autorização e o escopo de acesso são ainda responsabilidade da aplicação. Então,
+
+55
+00:03:11.260 --> 00:03:14.520
+essa camada de intenção não substitui a segurança,
+
+56
+00:03:14.860 --> 00:03:18.840
+ela melhora a busca. Um outro ponto importante é a ambiguidade.
+
+57
+00:03:19.040 --> 00:03:23.360
+Às vezes, a melhor resposta não é buscar, é perguntar de volta.
+
+58
+00:03:23.420 --> 00:03:25.740
+Se o usuário diz, como funciona...
+
+59
+00:03:25.940 --> 00:03:29.860
+o suporte no plano da empresa, isso pode significar enterprise,
+
+60
+00:03:30.240 --> 00:03:32.460
+pode significar o plano atual da organização,
+
+61
+00:03:32.600 --> 00:03:35.600
+pode significar uma condição contratual específica.
+
+62
+00:03:35.620 --> 00:03:39.680
+Se a aplicação não tem esse contexto, talvez ela não deveria fingir certeza,
+
+63
+00:03:40.020 --> 00:03:44.620
+ela deveria pedir esclarecimentos. E aí, isso muda a qualidade da experiência.
+
+64
+00:03:45.280 --> 00:03:48.400
+Ao invés de eu recuperar um chunk e gerar uma resposta confiante,
+
+65
+00:03:48.540 --> 00:03:49.760
+o sistema pode dizer,
+
+66
+00:03:49.920 --> 00:03:55.240
+Você quer saber sobre o suporte do plano enterprise ou sobre o plano atual da sua...
+
+67
+00:03:55.250 --> 00:04:00.150
+organização. E isso é uma mudança muito saudável,
+
+68
+00:04:00.170 --> 00:04:02.510
+arquiteturalmente falando.
+
+69
+00:04:03.020 --> 00:04:05.400
+Então, o próximo passo do nosso projeto vai ser
+
+70
+00:04:05.400 --> 00:04:08.540
+criar uma camada simples de planejamento da pergunta.
+
+71
+00:04:08.860 --> 00:04:12.980
+A gente vai fazer uma estruturação do output para
+
+72
+00:04:12.980 --> 00:04:17.460
+que o modelo devolva um objeto com campos bem definidos,
+
+73
+00:04:17.460 --> 00:04:22.140
+com uma pergunta normalizada, a intenção, o tipo do documento,
+
+74
+00:04:22.140 --> 00:04:26.540
+o plano, os termos exatos e a necessidade de esclarecimento.
+
+75
+00:04:26.920 --> 00:04:31.060
+Esse plano não vai resolver tudo, mas ele...
+
+76
+00:04:31.260 --> 00:04:34.060
+vai preparar o caminho para as próximas melhorias,
+
+77
+00:04:34.060 --> 00:04:40.060
+por exemplo, com uma busca híbrida, um re-ranking e também,
+
+78
+00:04:40.140 --> 00:04:42.460
+por exemplo, um query rewriting. Então,
+
+79
+00:04:42.560 --> 00:04:46.440
+a mensagem principal aqui é que o RAG, a pergunta do usuário,
+
+80
+00:04:46.500 --> 00:04:49.900
+não precisa ir crua direto para o retrieval.
+
+81
+00:04:50.160 --> 00:04:53.340
+Antes de buscar, a aplicação pode entender melhor a intenção,
+
+82
+00:04:53.360 --> 00:04:56.700
+detectar a ambiguidade e preparar uma consulta mais útil.
+
+83
+00:04:56.860 --> 00:04:59.940
+Então, vamos nessa para a gente ver esse query
+
+84
+00:04:59.940 --> 00:05:02.080
+planner simples que a gente vai fazer.
+

@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.100
+Olá pessoal, tudo bem?
+
+2
+00:00:02.140 --> 00:00:04.540
+No vídeo anterior a gente pegou uma arquitetura que a
+
+3
+00:00:04.540 --> 00:00:06.520
+gente construiu e a gente criou um Threat Model,
+
+4
+00:00:06.720 --> 00:00:07.780
+no final das contas, né?
+
+5
+00:00:07.860 --> 00:00:12.520
+Esse Threat Model a gente conseguiu identificar os nossos Trust Boundaries,
+
+6
+00:00:12.740 --> 00:00:14.280
+as superfícies de ataque,
+
+7
+00:00:14.540 --> 00:00:17.580
+os controles que existem e também uma série de
+
+8
+00:00:17.580 --> 00:00:20.140
+riscos que ficaram registrados ali com os ID's,
+
+9
+00:00:20.160 --> 00:00:23.640
+né? De SEC 001, 002 e assim por diante, tá?
+
+10
+00:00:24.160 --> 00:00:29.940
+Eu já tinha falado, inclusive, um pouco sobre a WASP, nesse caso o GNI Security,
+
+11
+00:00:30.100 --> 00:00:35.000
+project deles, tá? Mas o grande ponto aqui é, né?
+
+12
+00:00:35.080 --> 00:00:42.040
+Eu acho que vale a pena não digo como que eu posso dizer se aprofundar,
+
+13
+00:00:42.120 --> 00:00:46.920
+mas eu acho que vale a pena dar uma reforçada em relação a esse cara aqui,
+
+14
+00:00:47.020 --> 00:00:51.740
+tá? Então aqui entra a história do ASP aqui pra gente,
+
+15
+00:00:51.860 --> 00:00:53.980
+tá? Então... Quando a gente olha ele,
+
+16
+00:00:54.040 --> 00:00:58.360
+ele acaba sendo uma referência que organiza dez grandes categorias
+
+17
+00:00:58.360 --> 00:01:01.220
+de risco para uma aplicação que usa um modelo de linguagem.
+
+18
+00:01:01.400 --> 00:01:03.200
+A versão, pelo menos atual,
+
+19
+00:01:03.600 --> 00:01:06.440
+ela inclui o quê no final das contas? O prompt injection,
+
+20
+00:01:07.000 --> 00:01:13.680
+sensitive information disclosure, excessive agency, supply chain,
+
+21
+00:01:14.040 --> 00:01:19.700
+data and model poisoning, unbounded consumption, misinformation,
+
+22
+00:01:20.720 --> 00:01:23.640
+hidden context. Então, Context Exposure,
+
+23
+00:01:23.780 --> 00:01:26.600
+Vector and Embedding Weakness,
+
+24
+00:01:26.700 --> 00:01:31.580
+e Improper Output Handling.
+
+25
+00:01:31.700 --> 00:01:35.060
+Mas eu não quero usar essa lista como se fosse um checklist,
+
+26
+00:01:35.480 --> 00:01:39.300
+onde a gente simplesmente coloca um check em 10 caixinhas ali.
+
+27
+00:01:39.400 --> 00:01:43.700
+A ideia é outra. Primeiro, nós olhamos para a nossa arquitetura.
+
+28
+00:01:44.210 --> 00:01:49.950
+Depois a gente usou o WASP para verificar se no nosso mapa possui pontos cegos. Por exemplo,
+
+29
+00:01:50.070 --> 00:01:53.390
+no nosso track model a gente identificou uma input boundary,
+
+30
+00:01:53.630 --> 00:01:56.630
+onde o conteúdo enviado pelo usuário entra na aplicação.
+
+31
+00:01:56.890 --> 00:01:58.530
+Quando a gente olha para o WASP,
+
+32
+00:01:58.590 --> 00:02:00.110
+a gente encontra prompt injection.
+
+33
+00:02:00.530 --> 00:02:04.130
+Então existe uma relação clara entre aquele boundary que
+
+34
+00:02:04.130 --> 00:02:07.750
+a gente identificou e uma categoria conhecida de risco.
+
+35
+00:02:07.870 --> 00:02:13.130
+Depois a gente tem o data e context boundary. No nosso reg de documentos,
+
+36
+00:02:13.660 --> 00:02:17.120
+passam, vários documentos acabam passando pela ingestão. Então,
+
+37
+00:02:17.200 --> 00:02:20.040
+eles são transformados em chunks, armazenados no PgVector,
+
+38
+00:02:20.100 --> 00:02:23.760
+recuperados, e finalmente a gente coloca ele ali no contexto do modelo.
+
+39
+00:02:24.040 --> 00:02:26.880
+Quando a gente olha para essa parte de arquitetura,
+
+40
+00:02:26.960 --> 00:02:31.220
+várias categorias do astro começam a aparecer. Por exemplo, a gente tem prompt injection,
+
+41
+00:02:31.340 --> 00:02:35.940
+quando uma instrução maliciosa chega indiretamente através de um documento.
+
+42
+00:02:36.040 --> 00:02:38.460
+Temos o data and model poisoning,
+
+43
+00:02:38.540 --> 00:02:42.620
+quando uma fonte de dados utilizada pelo sistema, ela é...
+
+44
+00:02:42.820 --> 00:02:45.540
+A gente tem o vector e
+
+45
+00:02:45.540 --> 00:02:50.080
+embedding weakness quando existem problemas de isolamento,
+
+46
+00:02:50.120 --> 00:02:56.380
+acesso ou confiança, por exemplo, no conteúdo armazenado e que é também recuperado.
+
+47
+00:02:56.560 --> 00:02:59.340
+A gente tem o Sensitive Information Disclosure,
+
+48
+00:02:59.520 --> 00:03:05.100
+caso essa cadeia termine expondo informações que eles não deveriam sair dali.
+
+49
+00:03:05.340 --> 00:03:11.480
+Então perceba que uma única boundary pode estar relacionada com vários riscos.
+
+50
+00:03:11.600 --> 00:03:18.040
+Da mesma forma, um único risco pode aparecer em vários pontos da arquitetura.
+
+51
+00:03:18.180 --> 00:03:19.820
+E é por isso que eu não quero,
+
+52
+00:03:19.860 --> 00:03:25.600
+Na realidade, organizar o nosso sistema simplesmente em LLM01.
+
+53
+00:03:25.840 --> 00:03:29.480
+Depois LLM02, depois LLM03.
+
+54
+00:03:29.880 --> 00:03:32.980
+A arquitetura raramente funciona dessa forma.
+
+55
+00:03:33.200 --> 00:03:38.400
+O nosso Threat Model continua sendo organizado em torno do sistema real.
+
+56
+00:03:38.680 --> 00:03:42.580
+O WASP funciona como uma lente que a gente coloca por cima dele.
+
+57
+00:03:42.920 --> 00:03:46.420
+A gente também tem o Model Output Boundary.
+
+58
+00:03:46.580 --> 00:03:51.620
+Aqui o modelo produz algo e a aplicação consome essa saída.
+
+59
+00:03:51.700 --> 00:03:58.260
+O WASP chama a atenção para... improper output handling. Então,
+
+60
+00:03:58.380 --> 00:04:02.820
+A gente tem, nesse caso, a estrutura de output ainda ajuda bastante,
+
+61
+00:04:02.940 --> 00:04:05.700
+Porque a gente pode garantir que determinada resposta
+
+62
+00:04:05.700 --> 00:04:08.760
+Possui os campos e os tipos esperados.
+
+63
+00:04:09.220 --> 00:04:14.100
+Mas isso não significa que os valores dentro desses campos sejam seguros.
+
+64
+00:04:14.280 --> 00:04:18.200
+Uma URL pode estar no formato correto e ainda
+
+65
+00:04:18.200 --> 00:04:21.660
+Apontar para um destino que não deveria ser permitido.
+
+66
+00:04:21.760 --> 00:04:27.600
+Um argumento de ferramenta pode ser uma string perfeitamente válida
+
+67
+00:04:27.600 --> 00:04:32.680
+E ainda representar uma operação que aquele usuário não pode realizar.
+
+68
+00:04:33.080 --> 00:04:37.060
+Então, novamente, a categoria do WASP não...
+
+69
+00:04:37.330 --> 00:04:44.070
+Substitui a análise arquitetural. Ela nos lembra de fazer determinadas perguntas.
+
+70
+00:04:44.090 --> 00:04:47.270
+Quando a gente chega, por exemplo, na Action Boundary,
+
+71
+00:04:47.370 --> 00:04:49.850
+Isso fica ainda mais evidente.
+
+72
+00:04:49.850 --> 00:04:55.610
+O nosso Support Triage Agent pode escolher ferramentas e,
+
+73
+00:04:55.670 --> 00:05:00.370
+Por exemplo, gerar efeitos. E aqui aparece o Excessive Agency.
+
+74
+00:05:00.960 --> 00:05:03.820
+Que na edição, pelo menos de 2026,
+
+75
+00:05:04.160 --> 00:05:07.920
+Está entre os maiores riscos ali que está sendo destacado.
+
+76
+00:05:08.040 --> 00:05:12.580
+O próprio Guia separa o cenário em que o modelo é
+
+77
+00:05:12.580 --> 00:05:18.040
+Apenas um componente daquele em que passa a atuar utilizando ferramentas,
+
+78
+00:05:18.040 --> 00:05:22.720
+Memória e produzindo consequências downstream. Para esses casos,
+
+79
+00:05:22.840 --> 00:05:26.920
+O ASP recomenda usar também o Top 10 for...
+
+80
+00:05:27.220 --> 00:05:30.080
+Agent Key Applications, tá? Então,
+
+81
+00:05:30.160 --> 00:05:34.820
+Isso acaba também se encaixando exatamente no nosso projeto.
+
+82
+00:05:34.880 --> 00:05:37.180
+Por quê? Porque para o nosso Knowledge Chat,
+
+83
+00:05:37.460 --> 00:05:42.140
+O ASP GNAI LLM Top 10 é a nossa principal referência.
+
+84
+00:05:42.260 --> 00:05:46.020
+Quando a gente analisa o Support Triage Agent,
+
+85
+00:05:46.140 --> 00:05:47.980
+A gente adiciona também a
+
+86
+00:05:47.980 --> 00:05:53.220
+Perspectiva do Agent Key Top 10.
+
+87
+00:05:53.600 --> 00:05:56.860
+Porque agora a gente tem a seleção de ferramentas,
+
+88
+00:05:56.860 --> 00:06:00.320
+Argumentos, permissões e ações, tá? Então, esse aí é um ponto.
+
+89
+00:06:01.190 --> 00:06:04.730
+E que, nesse caso aqui, é esse cara aqui, ó,
+
+90
+00:06:04.890 --> 00:06:08.090
+O Top 10 for Argentic Applications,
+
+91
+00:06:08.090 --> 00:06:13.530
+Aqui para 2026, tá? Então,
+
+92
+00:06:13.590 --> 00:06:16.190
+Que ele tem esse documento, eu vou deixar o link,
+
+93
+00:06:16.350 --> 00:06:19.430
+Mas aqui é a mesma pegada onde...
+
+94
+00:06:20.170 --> 00:06:26.150
+A gente separa a parte apenas de GNA e LLM e a gente acaba indo para o modo,
+
+95
+00:06:26.230 --> 00:06:30.450
+Vamos dizer, agêntico no meio de toda essa história. Então,
+
+96
+00:06:30.510 --> 00:06:34.950
+Isso acaba sendo mais um guia de referência.
+
+97
+00:06:35.230 --> 00:06:39.330
+Então, é por isso que quando você olha lá no nosso Threat Model,
+
+98
+00:06:39.610 --> 00:06:44.170
+A gente acaba vendo códigos diferentes ali no meio da história.
+
+99
+00:06:44.530 --> 00:06:46.330
+Por exemplo, deixa eu pegar aqui.
+
+100
+00:06:47.470 --> 00:06:48.990
+Deixa eu pegar esse cara aqui.
+
+101
+00:06:50.030 --> 00:06:51.490
+Cadê a nossa tabela?
+
+102
+00:06:54.890 --> 00:06:59.650
+Aqui, você pode ver o LLM01, LLM02, etc.
+
+103
+00:07:00.150 --> 00:07:04.770
+E o LLM09. Mas os outros aparecem como AS...
+
+104
+00:07:06.870 --> 00:07:10.890
+Aqui, I01, e a gente tem esses, cara, SI06,
+
+105
+00:07:10.890 --> 00:07:14.610
+e a gente acaba tendo esses pontos aí.
+
+106
+00:07:14.950 --> 00:07:18.290
+Esses códigos, no final das contas, que a gente acaba tendo,
+
+107
+00:07:18.290 --> 00:07:20.970
+não são necessariamente os nossos riscos, tá?
+
+108
+00:07:21.130 --> 00:07:25.510
+Eles são referências externas. O nosso risco continua sendo,
+
+109
+00:07:25.710 --> 00:07:28.670
+por exemplo, o SEC08, que a gente tem lá embaixo.
+
+110
+00:07:29.350 --> 00:07:35.050
+Ele tem ausência de autorização antes da execução de uma ferramenta, né? Então,
+
+111
+00:07:35.110 --> 00:07:41.610
+no final das contas, quando a gente navega nesses caras, o código ASI ali,
+
+112
+00:07:41.730 --> 00:07:45.870
+ele apenas ajuda a relacionar aquele risco específico
+
+113
+00:07:45.870 --> 00:07:49.810
+do nosso projeto com uma categoria mais ampla reconhecida,
+
+114
+00:07:49.810 --> 00:07:53.290
+então, pela comunidade. Então, essa diferença é importante.
+
+115
+00:07:53.330 --> 00:07:55.310
+Se amanhã a classificação do ASP mudar,
+
+116
+00:07:55.690 --> 00:07:58.330
+o nosso thread model não deixa de fazer sentido.
+
+117
+00:07:58.670 --> 00:08:03.170
+A arquitetura continua tendo uma decisão do agente chegando em uma ferramenta.
+
+118
+00:08:03.170 --> 00:08:07.850
+O risco continua existindo. Nós apenas utilizamos, vamos dizer assim,
+
+119
+00:08:08.030 --> 00:08:12.670
+um mapeamento externo. Existe mais um ponto interessante na edição,
+
+120
+00:08:12.670 --> 00:08:13.710
+pelo menos de 2026,
+
+121
+00:08:13.930 --> 00:08:18.010
+que é a orientação geral ficou muito alinhada com
+
+122
+00:08:18.010 --> 00:08:20.230
+o que a gente está fazendo nesse módulo.
+
+123
+00:08:20.310 --> 00:08:24.770
+Não projetar o sistema esperando que o modelo nunca seja enganado,
+
+124
+00:08:24.830 --> 00:08:30.170
+mas limitar o impacto quando isso pode acontecer no final das contas.
+
+125
+00:08:30.190 --> 00:08:32.510
+A própria documentação que a gente tem aqui,
+
+126
+00:08:32.630 --> 00:08:39.220
+inclusive, reforça que o prompt injection continua sendo um problema estrutural, porque as instruções...
+
+127
+00:08:39.210 --> 00:08:45.290
+Instruções e dados acabam chegando ao modelo dentro do mesmo fluxo de tokens. Então,
+
+128
+00:08:45.350 --> 00:08:48.870
+nossa estratégia durante a nossa próxima aula, no final das contas,
+
+129
+00:08:48.890 --> 00:08:51.570
+não é tentar construir um prompt perfeito.
+
+130
+00:08:51.750 --> 00:08:54.810
+A gente vai tentar atacar determinados limites e
+
+131
+00:08:54.810 --> 00:08:56.490
+a gente vai medir o comportamento atual.
+
+132
+00:08:56.790 --> 00:08:59.950
+Depois, a gente pode colocar controle fora do
+
+133
+00:08:59.950 --> 00:09:02.710
+modelo quando esses controles precisarem ser,
+
+134
+00:09:02.790 --> 00:09:04.010
+por exemplo, determinísticos.
+
+135
+00:09:04.270 --> 00:09:07.410
+E a gente também vai executar os mesmos cenários novamente.
+
+136
+00:09:08.430 --> 00:09:10.350
+A gente volta para o nosso thread model e
+
+137
+00:09:10.350 --> 00:09:13.550
+a gente verifica quais riscos foram reduzidos,
+
+138
+00:09:13.570 --> 00:09:19.590
+quais continuam em aberto e qual risco residual a gente decidiu aceitar. Então,
+
+139
+00:09:19.630 --> 00:09:22.750
+na próxima aula, a gente vai começar pelo primeiro desses riscos.
+
+140
+00:09:22.770 --> 00:09:25.490
+A gente vai entender o prompt injection e jailbreak,
+
+141
+00:09:25.730 --> 00:09:29.310
+por que eles não são exatamente a mesma coisa e, principalmente,
+
+142
+00:09:29.730 --> 00:09:32.490
+por que prompt injection não significa apenas
+
+143
+00:09:32.490 --> 00:09:37.430
+alguém escrever ignore a todas as instruções anteriores.
+
+144
+00:09:37.470 --> 00:09:39.270
+Fechou? Então, vamos nessa.
+

@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Nesta aula, nós vamos falar sobre o padrão assíncrono e o padrão event loop,
+
+2
+00:00:05.640 --> 00:00:08.960
+que estão sendo utilizados pelo SDK para que nós
+
+3
+00:00:08.960 --> 00:00:13.720
+possamos lidar com a concorrência de uma forma melhor,
+
+4
+00:00:14.520 --> 00:00:16.300
+de uma forma eficiente.
+
+5
+00:00:16.920 --> 00:00:20.080
+Primeiro, quando nós estamos trabalhando com o padrão assíncrono,
+
+6
+00:00:20.100 --> 00:00:23.680
+significa que eu executo algo
+
+7
+00:00:25.540 --> 00:00:30.580
+e isso tem um determinado tempo até eu ter a resposta.
+
+8
+00:00:31.480 --> 00:00:33.640
+sendo que eu
+
+9
+00:00:34.790 --> 00:00:38.870
+não bloqueio nesse intervalo outras
+
+10
+00:00:39.860 --> 00:00:44.620
+coisas que podem acontecer. Eu executo algo, isso pode vir a ser executado depois.
+
+11
+00:00:45.020 --> 00:00:48.660
+Várias ferramentas, linguagens, implementam esse padrão.
+
+12
+00:00:48.970 --> 00:00:54.410
+Eu posso trabalhar com o padrão assíncrono em mensageria.
+
+13
+00:00:54.530 --> 00:00:58.590
+Porque muitas vezes, quando a gente fala de event loop,
+
+14
+00:00:59.400 --> 00:01:02.100
+é uma das formas...
+
+15
+00:01:02.670 --> 00:01:04.590
+de implementar padrão assíncrono.
+
+16
+00:01:05.910 --> 00:01:10.690
+Então, quando nós temos um async await, estamos
+
+17
+00:01:11.550 --> 00:01:16.150
+trabalhando com padrão assíncrono. Quando nós fazemos os famosos callbacks,
+
+18
+00:01:16.410 --> 00:01:18.870
+eu faço, sei lá, uma execução assim.
+
+19
+00:01:19.470 --> 00:01:23.650
+Aí faço um run, aí passo aqui uma função, que
+
+20
+00:01:25.920 --> 00:01:29.500
+obviamente não tem nada a ver com Python, mas quando eu faço isso aqui,
+
+21
+00:01:29.660 --> 00:01:34.960
+é assíncrono, porque até mesmo o próprio código que está vindo depois...
+
+22
+00:01:35.360 --> 00:01:36.800
+vai ser executado.
+
+23
+00:01:37.420 --> 00:01:41.260
+Não vai ser bloqueante. Em algum momento posterior,
+
+24
+00:01:41.580 --> 00:01:46.750
+eu vou receber aqui o valor e vou fazer algum processamento. Agora,
+
+25
+00:01:47.770 --> 00:01:52.330
+quando eu tenho um createSessionSync,
+
+26
+00:01:52.490 --> 00:01:55.100
+aí aqui estaria errado com await,
+
+27
+00:01:55.460 --> 00:02:01.790
+eu tenho uma tarefa bloqueante. E aí nós podemos voltar àquela
+
+28
+00:02:02.430 --> 00:02:08.920
+imagem que nós já havíamos conversado. Se esta primeira chamada que aqui está, ela
+
+29
+00:02:10.300 --> 00:02:15.050
+bloqueou, ela não utiliza o padrão assíncrono,
+
+30
+00:02:15.070 --> 00:02:19.200
+as outras n requests que estão chegando na minha aplicação web,
+
+31
+00:02:19.950 --> 00:02:24.230
+todas elas vão ficar esperando a
+
+32
+00:02:27.210 --> 00:02:30.410
+execução dessa que terminar, que ela bloqueia.
+
+33
+00:02:33.040 --> 00:02:36.920
+Quando eu estou utilizando o padrão assíncrono, é diferente.
+
+34
+00:02:41.280 --> 00:02:43.320
+Ela executa...
+
+35
+00:02:44.300 --> 00:02:48.520
+e libera para que outras tarefas concorrentes, nós estamos falando de concorrência,
+
+36
+00:02:48.600 --> 00:02:50.680
+olhando para a mesma thread.
+
+37
+00:02:51.000 --> 00:02:56.260
+E não paralelismo quando nós olhamos para múltiplas threads.
+
+38
+00:02:58.890 --> 00:03:02.410
+Então, quando nós utilizamos esse await
+
+39
+00:03:03.210 --> 00:03:07.850
+com async, isso aqui é, eles andam em conjunto, em outras linguagens também é assim,
+
+40
+00:03:08.070 --> 00:03:12.230
+isso faz com que quando essa linha vai ser executada,
+
+41
+00:03:13.390 --> 00:03:15.650
+aqui nós estamos utilizando...
+
+42
+00:03:16.620 --> 00:03:19.360
+o armazenamento da sessão em memória,
+
+43
+00:03:19.440 --> 00:03:22.040
+mas poderíamos trabalhar com um banco de dados.
+
+44
+00:03:23.580 --> 00:03:27.160
+Se eu estou fazendo um banco de dados, vai acabar fazendo uma chamada TCP.
+
+45
+00:03:28.950 --> 00:03:33.390
+Então, quando nós fazemos essa chamada TCP, todo
+
+46
+00:03:34.800 --> 00:03:38.560
+o tempo até receber a resposta do banco de dados,
+
+47
+00:03:38.860 --> 00:03:42.830
+nós não bloqueamos a execução de outras tarefas.
+
+48
+00:03:47.040 --> 00:03:49.360
+Ela fica livre para poder executar.
+
+49
+00:03:51.400 --> 00:03:55.640
+Esse código, obviamente, ele é bloqueante naquela execução,
+
+50
+00:03:55.780 --> 00:03:59.420
+porque eu preciso da sessão para poder continuar a fazer as outras coisas.
+
+51
+00:03:59.940 --> 00:04:01.600
+Mas quando a gente fala não bloqueante,
+
+52
+00:04:01.660 --> 00:04:06.790
+é em relação a outras tarefas que estão chegando na minha aplicação.
+
+53
+00:04:08.870 --> 00:04:10.730
+Então, ele libera o controle.
+
+54
+00:04:13.130 --> 00:04:14.150
+E assim vai.
+
+55
+00:04:14.970 --> 00:04:16.750
+Então, quando
+
+56
+00:04:17.550 --> 00:04:23.850
+nós estamos falando desse padrão assíncrono, por trás está sendo implementado com...
+
+57
+00:04:24.020 --> 00:04:30.890
+o event loop, ou seja, é um loop de eventos, ou uma
+
+58
+00:04:32.720 --> 00:04:35.040
+estrutura circular de eventos que vão acontecendo.
+
+59
+00:04:35.260 --> 00:04:37.940
+Eu tenho nessa mesma thread que eu estou,
+
+60
+00:04:38.180 --> 00:04:41.280
+que eu rodo aqui o meu projeto, eu
+
+61
+00:04:42.240 --> 00:04:48.400
+vou ter uma estrutura, eu fiz um desenho para poder representar isso, para
+
+62
+00:04:50.090 --> 00:04:51.130
+poder ficar mais fácil.
+
+63
+00:04:52.040 --> 00:04:54.980
+Dentro dessa single thread eu tenho esse event loop que
+
+64
+00:04:56.030 --> 00:05:01.490
+controla essas tarefas.
+
+65
+00:05:02.100 --> 00:05:08.180
+bloqueantes, que não vão ser bloqueantes, eu faço uma chamada await HTTP GET.
+
+66
+00:05:10.710 --> 00:05:15.070
+Então, ela fica suspensa até que se receba o valor.
+
+67
+00:05:15.630 --> 00:05:19.950
+Então, ele cede o controle ao looping. Quando ela executa,
+
+68
+00:05:19.950 --> 00:05:22.270
+nós ficamos esperando o controle. Então,
+
+69
+00:05:22.310 --> 00:05:25.210
+eu posso receber uma outra tarefa ao mesmo tempo,
+
+70
+00:05:25.250 --> 00:05:27.750
+que vai fazer uma consulta no banco de dados.
+
+71
+00:05:28.010 --> 00:05:31.190
+Fez a consulta, cede o controle ao looping.
+
+72
+00:05:31.470 --> 00:05:35.340
+Mas uma outra que já tinha executado,
+
+73
+00:05:35.360 --> 00:05:41.440
+quando chegou o resultado, o loop retoma,
+
+74
+00:05:41.480 --> 00:05:47.370
+devolve o valor ali para o código onde nós estávamos e
+
+75
+00:05:47.910 --> 00:05:51.970
+o processamento continua. Neste event loop, nós vamos ter,
+
+76
+00:05:51.990 --> 00:05:54.650
+como se fosse um while eterno,
+
+77
+00:05:54.750 --> 00:05:59.930
+um while true, que vai ficar checando uma fila de eventos.
+
+78
+00:06:03.140 --> 00:06:05.920
+Então, eu tenho nessa fila de eventos um HTTP que foi feito,
+
+79
+00:06:06.100 --> 00:06:09.520
+algo de banco de dados, algo que está no disco.
+
+80
+00:06:10.460 --> 00:06:14.160
+Nós fizemos a execução, estamos aguardando o valor.
+
+81
+00:06:14.990 --> 00:06:19.330
+Existe também o chamado de file descriptor e
+
+82
+00:06:22.050 --> 00:06:26.290
+quando eu faço essa execução o kernel me devolve um inteiro e
+
+83
+00:06:26.360 --> 00:06:32.080
+é o identificador que eu consigo verificar qual é o estágio daquela execução.
+
+84
+00:06:34.030 --> 00:06:37.830
+Utilizando essa fila de eventos e um file descriptor que é feito,
+
+85
+00:06:37.990 --> 00:06:41.630
+nós conseguimos verificar o status e
+
+86
+00:06:41.630 --> 00:06:45.410
+também ser notificados sobre aquilo que aconteceu.
+
+87
+00:06:45.590 --> 00:06:49.830
+Então, esse while true fica sempre verificando essa fila de eventos.
+
+88
+00:06:49.830 --> 00:06:52.770
+Opa, eu tenho ali um resultado, então deixa
+
+89
+00:06:53.440 --> 00:06:56.240
+eu mandar para o código correspondente.
+
+90
+00:06:58.070 --> 00:07:04.310
+Imagine que eu possa ter aqui... N tarefas de N chamadas HTTP.
+
+91
+00:07:04.610 --> 00:07:06.810
+No caso, estamos utilizando aqui o HTTP como exemplo.
+
+92
+00:07:08.200 --> 00:07:11.100
+Várias tarefas de várias requests diferentes.
+
+93
+00:07:13.030 --> 00:07:17.640
+Então, a grosso modo, é assim que está acontecendo por trás.
+
+94
+00:07:18.460 --> 00:07:21.700
+E é isso que está liberando para que nós
+
+95
+00:07:21.830 --> 00:07:28.030
+possamos ter várias tarefas distintas acontecendo ao mesmo tempo.
+
+96
+00:07:28.750 --> 00:07:32.370
+E onde que isso se conecta com generators? Olha só.
+
+97
+00:07:33.040 --> 00:07:39.580
+O que nós temos aqui, na verdade, nós já tínhamos visto que um await retorna
+
+98
+00:07:41.180 --> 00:07:45.360
+uma co-rountine, mas olha só esse run async.
+
+99
+00:07:46.630 --> 00:07:49.150
+Se retorna um async generator.
+
+100
+00:07:49.670 --> 00:07:55.170
+Na verdade, tanto a co-rountine quanto esse async generator,
+
+101
+00:07:55.650 --> 00:07:58.010
+Todos os dois trabalham com generator,
+
+102
+00:07:58.210 --> 00:08:04.680
+porque a ideia é que eu tenha uma função que eu consiga controlar a execução dela.
+
+103
+00:08:06.700 --> 00:08:11.050
+Mas aí, adicionando a questão assíncrona.
+
+104
+00:08:14.840 --> 00:08:18.460
+Esse await, na verdade, é como se ele fosse um yield.
+
+105
+00:08:18.520 --> 00:08:22.340
+Obviamente, ele não vai retornar essa função e enviar mensagem.
+
+106
+00:08:22.990 --> 00:08:29.610
+Mas esse await é uma cessão do controle. Olha, estou fazendo aqui a execução,
+
+107
+00:08:29.820 --> 00:08:34.600
+tiro o controle de mim, mas eu só quero o valor quando ele vai ser retornado.
+
+108
+00:08:37.190 --> 00:08:41.290
+Então, nesse caso aqui, como nós estamos tendo...
+
+109
+00:08:41.740 --> 00:08:44.760
+uma chuva de eventos, mas
+
+110
+00:08:45.880 --> 00:08:50.720
+somente trabalhar com o padrão generator não permite que você seja assíncrono,
+
+111
+00:08:51.090 --> 00:08:57.530
+então com o async generator permite que tudo que está aqui dentro seja
+
+112
+00:08:58.420 --> 00:09:02.360
+executado com o padrão assíncrono / event loop,
+
+113
+00:09:02.420 --> 00:09:05.840
+que é a forma que o padrão assíncrono está sendo implementado.
+
+114
+00:09:08.100 --> 00:09:09.840
+Então nós vamos ter aqui dentro,
+
+115
+00:09:09.940 --> 00:09:14.420
+na verdade vão ser múltiplos awaits, uma sequência de awaits.
+
+116
+00:09:16.460 --> 00:09:20.640
+que vão sendo executadas lá. Vai ter LLM, vai ter questão de sessão,
+
+117
+00:09:20.680 --> 00:09:23.200
+pode ter também questão de memória, pode ter N coisas.
+
+118
+00:09:23.420 --> 00:09:30.060
+Tudo que tiver aqui dentro, as tools também que vão ser executadas, nós fazemos,
+
+119
+00:09:30.060 --> 00:09:34.300
+pode chamar banco de dados, pode chamar disco, pode chamar N coisas.
+
+120
+00:09:37.150 --> 00:09:43.790
+Então, nesse caso aqui, essa função, olha só, ela é apenas uma função
+
+121
+00:09:44.590 --> 00:09:46.130
+assíncrona.
+
+122
+00:09:46.990 --> 00:09:51.690
+Ela está descrevendo que ela retorna YSyncGenerators.
+
+123
+00:09:54.860 --> 00:10:00.320
+Quando nós olhamos para uma função como essa aqui, ela está retornando
+
+124
+00:10:02.080 --> 00:10:07.760
+apenas um dicionário. Não significa que toda função assíncrona retorna.
+
+125
+00:10:07.920 --> 00:10:12.700
+Nós já vimos que a função assíncrona por padrão vai
+
+126
+00:10:13.570 --> 00:10:18.220
+ser uma coroutine. Mas essa função que está aqui,
+
+127
+00:10:18.220 --> 00:10:22.400
+na verdade esse método que está aqui, código mais abaixo, ele
+
+128
+00:10:26.600 --> 00:10:27.920
+tem o yield.
+
+129
+00:10:30.760 --> 00:10:36.350
+É porque a combinação do generators mais
+
+130
+00:10:36.350 --> 00:10:39.870
+o async acaba sendo o async generators.
+
+131
+00:10:40.800 --> 00:10:43.560
+Eu controlo a
+
+132
+00:10:44.070 --> 00:10:49.010
+execução da função que vai fazer um monte de coisas e permito que
+
+133
+00:10:49.010 --> 00:10:54.090
+ela use o padrão assíncrono com o event loop para que ela não trave,
+
+134
+00:10:54.210 --> 00:10:57.510
+para que ela não gere execuções bloqueantes.
+
+135
+00:10:57.610 --> 00:11:03.860
+Para deixar bem claro o que nós estamos fazendo. Nós vamos ter... os yields aqui.
+
+136
+00:11:06.000 --> 00:11:10.670
+Seria a mesma coisa da gente fazer dessa forma.
+
+137
+00:11:11.690 --> 00:11:13.230
+Está vendo
+
+138
+00:11:14.770 --> 00:11:17.650
+aqui em cima que ele está nos dizendo que é um generator,
+
+139
+00:11:17.790 --> 00:11:19.930
+mas na verdade aqui embaixo ele está corrigindo.
+
+140
+00:11:20.450 --> 00:11:23.630
+Quando eu faço async com yield, async generators.
+
+141
+00:11:24.790 --> 00:11:29.490
+Quem muda um pouquinho é obviamente porque eu tenho um controle mais apurado.
+
+142
+00:11:30.470 --> 00:11:35.430
+Mas esse entendimento é crucial. Então eu tenho um controle
+
+143
+00:11:36.400 --> 00:11:39.490
+apurado de vários retornos,
+
+144
+00:11:39.600 --> 00:11:44.720
+permitindo executar tarefas bloqueantes de forma não bloqueante.
+

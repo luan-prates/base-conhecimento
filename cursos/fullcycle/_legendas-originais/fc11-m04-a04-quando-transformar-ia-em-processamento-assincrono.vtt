@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:02.840
+Olá pessoal, tudo bem?
+
+2
+00:00:02.980 --> 00:00:06.640
+No vídeo anterior a gente falou sobre streaming e sobre como ele
+
+3
+00:00:06.640 --> 00:00:11.300
+ajuda bastante quando a resposta pode aparecer em partes para o usuário.
+
+4
+00:00:11.360 --> 00:00:14.520
+Só que tem uma situação onde mesmo o streaming não resolve tão bem,
+
+5
+00:00:14.620 --> 00:00:17.200
+que é quando a tarefa é mais pesada,
+
+6
+00:00:17.200 --> 00:00:21.560
+é mais longa ou quando simplesmente não deveria ficar presa em uma requisição HTTP.
+
+7
+00:00:22.340 --> 00:00:25.680
+E é aqui que entra o processamento assíncrono. A ideia é simples.
+
+8
+00:00:25.900 --> 00:00:28.480
+Ao invés do usuário disparar uma ação e a aplicação ficar
+
+9
+00:00:28.480 --> 00:00:31.400
+esperando a IA terminar tudo para devolver uma resposta,
+
+10
+00:00:31.780 --> 00:00:34.060
+a aplicação cria uma tarefa,
+
+11
+00:00:34.060 --> 00:00:38.460
+devolve um identificador e continua ali processando em background.
+
+12
+00:00:38.840 --> 00:00:40.260
+Então, imagina o seguinte cenário.
+
+13
+00:00:40.320 --> 00:00:44.400
+O usuário quer gerar uma análise completa de vários tics de suporte.
+
+14
+00:00:44.780 --> 00:00:46.420
+a IA precisa ler cada ticket,
+
+15
+00:00:46.540 --> 00:00:48.980
+classificar, resumir, identificar a prioridade,
+
+16
+00:00:49.220 --> 00:00:51.780
+talvez sugerir uma ação para cada caso e,
+
+17
+00:00:51.820 --> 00:00:55.720
+no final, montar um resultado consolidado. Então, isso pode levar um tempo.
+
+18
+00:00:55.900 --> 00:00:59.660
+Se a gente tentar fazer tudo isso dentro da mesma requisição,
+
+19
+00:00:59.760 --> 00:01:04.080
+a chance de dar ruim é grande. Pode estourar timeout, pode falhar no meio,
+
+20
+00:01:04.240 --> 00:01:07.620
+o usuário pode fechar a tela, pode clicar mais de uma vez. Então,
+
+21
+00:01:07.720 --> 00:01:10.860
+a aplicação fica amarrada num fluxo que não
+
+22
+00:01:10.860 --> 00:01:12.520
+foi feito para esse tipo de processamento.
+
+23
+00:01:12.780 --> 00:01:16.480
+Então, nesse caso, faz muito mais sentido pensar num job.
+
+24
+00:01:16.680 --> 00:01:21.280
+O fluxo fica mais ou menos assim. O usuário faz um post para pedir análise.
+
+25
+00:01:21.360 --> 00:01:24.000
+A aplicação cria um job com status pendente,
+
+26
+00:01:24.240 --> 00:01:29.700
+salva essa informação em algum lugar e devolve um job ID. A partir daí,
+
+27
+00:01:29.840 --> 00:01:33.540
+um worker pega esse job, executa a chamada para IA,
+
+28
+00:01:33.660 --> 00:01:36.500
+processa o resultado e atualiza o status.
+
+29
+00:01:37.240 --> 00:01:43.560
+Depois, o usuário pode consultar esse job ID para saber se ele ainda...
+
+30
+00:01:43.750 --> 00:01:46.530
+Está processando se ele terminou ou se ele deu erro.
+
+31
+00:01:46.670 --> 00:01:50.590
+Quando terminar, a aplicação retorna o resultado final.
+
+32
+00:01:50.950 --> 00:01:55.170
+Percebe que a chamada da IA saiu do caminho principal da requisição?
+
+33
+00:01:55.250 --> 00:01:58.330
+O usuário não ficou preso esperando tudo terminar.
+
+34
+00:01:58.510 --> 00:02:03.170
+A aplicação também não precisou manter a conexão aberta até o fim do processamento.
+
+35
+00:02:03.620 --> 00:02:06.600
+Então isso é muito comum quando a gente fala de geração de relatório,
+
+36
+00:02:06.640 --> 00:02:07.820
+análise de documentos,
+
+37
+00:02:07.820 --> 00:02:11.420
+extração de PDF, enriquecimento de muitos registros e etc.
+
+38
+00:02:11.840 --> 00:02:16.240
+E um ponto importante aqui é que isso não é uma invenção por conta da IA.
+
+39
+00:02:16.580 --> 00:02:19.820
+A gente já usa processamento assíncrono há muito tempo no software.
+
+40
+00:02:19.980 --> 00:02:24.040
+O que muda é que a IA aumenta bastante a frequência desses casos,
+
+41
+00:02:24.160 --> 00:02:27.940
+porque muitas features deixam de ser operações rápidas e
+
+42
+00:02:27.940 --> 00:02:30.300
+elas passam a ser processos que demoram,
+
+43
+00:02:30.300 --> 00:02:32.900
+custam dinheiro e podem falhar de diferentes formas.
+
+44
+00:02:33.140 --> 00:02:35.500
+Por isso, a arquitetura precisa tratar...
+
+45
+00:02:36.730 --> 00:02:41.470
+essas tarefas aí com mais cuidado. Um job normalmente precisa ter estado,
+
+46
+00:02:41.710 --> 00:02:45.070
+ele pode começar como um pending, depois ir para processing,
+
+47
+00:02:45.370 --> 00:02:50.450
+depois ir para completed ou failed. Dependendo do caso, também pode salvar logs,
+
+48
+00:02:50.650 --> 00:02:54.210
+mensagens intermediárias ou algum resultado parcial.
+
+49
+00:02:54.330 --> 00:02:57.090
+E isso ajuda tanto na experiência do usuário...
+
+50
+00:02:57.300 --> 00:03:00.460
+quanto na operação do sistema. Se alguma coisa falha,
+
+51
+00:03:00.480 --> 00:03:03.540
+Se a aplicação sabe qual job falhou,
+
+52
+00:03:03.640 --> 00:03:06.880
+Se esse usuário volta depois e o resultado ainda está lá,
+
+53
+00:03:07.000 --> 00:03:08.680
+Se ele precisar tentar de novo,
+
+54
+00:03:08.800 --> 00:03:12.940
+Dá para ele clicar em retry ou a gente fazer qualquer tipo desse tipo de coisa.
+
+55
+00:03:14.000 --> 00:03:18.100
+Então, o assíncrono não é uma forma de rodar depois.
+
+56
+00:03:18.460 --> 00:03:21.720
+Na realidade, ele muda o desenho da feature. A IA,
+
+57
+00:03:21.800 --> 00:03:24.240
+ela deixa de ser uma resposta imediata e passa
+
+58
+00:03:24.240 --> 00:03:26.260
+a fazer parte de um fluxo de processamento.
+
+59
+00:03:26.700 --> 00:03:30.580
+Na prática agora, a pergunta que a gente precisa fazer é,
+
+60
+00:03:30.660 --> 00:03:36.120
+Essa tarefa precisa terminar dentro da requisição original? Se não precisa,
+
+61
+00:03:36.360 --> 00:03:42.100
+Talvez ela seja uma boa camada, uma boa candidata a virar um job.
+
+62
+00:03:42.320 --> 00:03:45.600
+E aí, no próximo vídeo, a gente vai continuar em cima disso,
+
+63
+00:03:45.780 --> 00:03:50.200
+Pensando nesses aspectos. Beleza? Um grande abraço e vamos nessa!
+

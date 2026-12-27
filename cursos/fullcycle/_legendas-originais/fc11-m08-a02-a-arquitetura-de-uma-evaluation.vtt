@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:02.720
+Olá pessoal, tudo bem?
+
+2
+00:00:02.840 --> 00:00:04.840
+No vídeo anterior a gente falou sobre por
+
+3
+00:00:04.840 --> 00:00:07.240
+que um teste tradicional continua sendo importante,
+
+4
+00:00:07.740 --> 00:00:10.900
+mas não é mais suficiente para a gente colocar ali,
+
+5
+00:00:10.960 --> 00:00:13.160
+quando a gente coloca uma IA dentro da aplicação.
+
+6
+00:00:13.440 --> 00:00:16.520
+Agora a gente precisa organizar o vocabulário e
+
+7
+00:00:16.520 --> 00:00:18.880
+entender a arquitetura de uma evaluation,
+
+8
+00:00:19.080 --> 00:00:20.180
+vamos chamar assim, tá?
+
+9
+00:00:20.720 --> 00:00:23.640
+Por que evaluation não é simplesmente perguntar para o modelo?
+
+10
+00:00:23.860 --> 00:00:25.260
+Essa resposta está boa.
+
+11
+00:00:25.520 --> 00:00:29.620
+Isso pode até fazer parte do processo, mas não é o processo inteiro.
+
+12
+00:00:30.100 --> 00:00:36.330
+Então, uma evaluation bem pensada tem algumas peças principais. A principal é,
+
+13
+00:00:36.410 --> 00:00:39.010
+a principal não, vamos dizer, a primeira é o dataset.
+
+14
+00:00:39.430 --> 00:00:42.830
+O dataset é um conjunto de casos que você
+
+15
+00:00:42.830 --> 00:00:45.750
+vai usar para avaliar o comportamento da aplicação.
+
+16
+00:00:45.930 --> 00:00:49.050
+No nosso caso, por exemplo, podemos ter, por exemplo,
+
+17
+00:00:49.050 --> 00:00:51.610
+perguntas que o nosso knowledge chat deveria responder,
+
+18
+00:00:51.830 --> 00:00:54.070
+perguntas que ele deveria recusar.
+
+19
+00:00:54.450 --> 00:00:57.810
+Perguntas ambíguas que devem gerar esclarecimentos e
+
+20
+00:00:57.810 --> 00:01:00.770
+perguntas que exigem uma fonte específica.
+
+21
+00:01:00.810 --> 00:01:04.150
+Então, o dataset não é só uma lista de perguntas.
+
+22
+00:01:04.150 --> 00:01:08.030
+Ele carrega a intenção de teste. Para cada caso,
+
+23
+00:01:08.170 --> 00:01:10.830
+eu posso dizer se o sistema deveria responder,
+
+24
+00:01:11.050 --> 00:01:15.330
+se ele deveria pedir esclarecimento, quais arquivos deveriam aparecer como fonte,
+
+25
+00:01:15.410 --> 00:01:18.350
+quais termos deveriam estar presentes na resposta e
+
+26
+00:01:18.350 --> 00:01:22.010
+quais tags ajudam a classificar aquele caso.
+
+27
+00:01:22.250 --> 00:01:27.260
+Por exemplo, Uma pergunta sobre o SLA P1 no nosso plano Enterprise,
+
+28
+00:01:27.740 --> 00:01:31.480
+ele pode ter como expectativa que a resposta cite o
+
+29
+00:01:31.480 --> 00:01:36.420
+documento de SLA e mencione 1 hora e 24 por 7.
+
+30
+00:01:36.760 --> 00:01:40.720
+Já é uma pergunta sobre o contrato da empresa Acme,
+
+31
+00:01:40.820 --> 00:01:44.800
+por exemplo, é bem comum a gente sempre usar esses nomes fakes,
+
+32
+00:01:44.860 --> 00:01:49.800
+que não existe na base. Ele deveria ter uma expectativa de recusa.
+
+33
+00:01:51.730 --> 00:01:56.550
+E aí a gente vem para a nossa segunda peça, que é o nosso target.
+
+34
+00:01:56.870 --> 00:02:00.370
+Então o target é aquilo que está sendo avaliado.
+
+35
+00:02:01.170 --> 00:02:06.630
+Pode ser, por exemplo, primeiro a API inteira, a pipeline do reg, o query planner,
+
+36
+00:02:06.890 --> 00:02:10.390
+o retrieval, o re -ranking, uma chamada simples a um modelo,
+
+37
+00:02:10.570 --> 00:02:13.490
+uma tool call ou um agente, por exemplo. Então,
+
+38
+00:02:13.610 --> 00:02:16.390
+isso é importante porque nem toda evaluation precisa
+
+39
+00:02:16.390 --> 00:02:19.170
+rodar o sistema de ponta a ponta.
+
+40
+00:02:19.210 --> 00:02:24.250
+Às vezes eu quero avaliar só se o query planner identificou o doc type correto.
+
+41
+00:02:24.310 --> 00:02:27.530
+Às vezes eu quero avaliar se o retrieval trouxe o documento esperado.
+
+42
+00:02:27.630 --> 00:02:30.230
+Às vezes eu quero avaliar se a resposta final ficou boa.
+
+43
+00:02:30.770 --> 00:02:35.070
+Cada target responde uma pergunta diferente. A terceira parte aqui,
+
+44
+00:02:35.130 --> 00:02:36.690
+a terceira peça, vamos dizer assim,
+
+45
+00:02:36.750 --> 00:02:42.730
+de um evaluation é o evaluator. O evaluator é quem avalia o resultado.
+
+46
+00:02:43.090 --> 00:02:45.490
+E é aqui que a gente tem tipos diferentes.
+
+47
+00:02:45.990 --> 00:02:49.230
+Então, um evaluator pode ser determinístico.
+
+48
+00:02:49.350 --> 00:02:53.530
+Por exemplo, a resposta tem hasAnswer igual a true.
+
+49
+00:02:54.430 --> 00:02:59.850
+E a lista de fontes contém product, suporte, sla .md.
+
+50
+00:03:00.140 --> 00:03:05.880
+e o JSON tem todos os campos obrigatórios, o sistema recusou quando deveria recusar,
+
+51
+00:03:05.920 --> 00:03:11.180
+Então esse tipo de avaliação é mais objetiva e deve ser usada sempre que possível.
+
+52
+00:03:11.480 --> 00:03:15.660
+Mas também a gente pode ter evaluators mais subjetivos,
+
+53
+00:03:15.720 --> 00:03:20.520
+principalmente quando a gente avalia a qualidade da resposta. Nesse caso,
+
+54
+00:03:20.540 --> 00:03:27.200
+a gente pode utilizar um LLM como juiz, com uma rubrica bem definida. Então,
+
+55
+00:03:27.220 --> 00:03:31.200
+ele pode avaliar se a resposta está fundamentada no contexto,
+
+56
+00:03:31.460 --> 00:03:36.960
+se está completa e se ela é relevante e se ela não inventou, por exemplo, uma informação.
+
+57
+00:03:37.520 --> 00:03:40.400
+Legal? E aí a gente tem a nossa quarta peça,
+
+58
+00:03:40.400 --> 00:03:43.360
+que é o score. O score é o resultado da avaliação.
+
+59
+00:03:43.460 --> 00:03:48.180
+Pode ser booleano, ele pode ser como passou, falhou, no final das contas.
+
+60
+00:03:48.180 --> 00:03:53.520
+Pode ser numérico, como uma nota de 0 a 1. Pode ser categórico, como passou,
+
+61
+00:03:53.900 --> 00:03:55.300
+falhou ou needs review.
+
+62
+00:03:55.760 --> 00:04:01.260
+E o importante é que o score transforme a avaliação em algo comparável.
+
+63
+00:04:01.840 --> 00:04:05.200
+E aí a gente tem a quinta peça, que é o threshold.
+
+64
+00:04:05.520 --> 00:04:09.240
+O threshold é o limite mínimo aceitável. Por exemplo,
+
+65
+00:04:09.420 --> 00:04:14.500
+eu posso dizer que a taxa de fontes corretas precisa ser pelo menos em 85%.
+
+66
+00:04:14.500 --> 00:04:20.320
+Ou seja, a taxa de recusa correta precisa ser pelo menos 90%.
+
+67
+00:04:21.500 --> 00:04:25.700
+Que o score médio do judge precise ficar acima de 0.8.
+
+68
+00:04:26.060 --> 00:04:29.220
+Sem threshold, a avaliação vira apenas um relatório.
+
+69
+00:04:29.320 --> 00:04:33.040
+Com threshold, ele começa a virar um mecanismo de qualidade,
+
+70
+00:04:33.460 --> 00:04:36.880
+certo? E aí a gente tem a sexta peça,
+
+71
+00:04:36.880 --> 00:04:41.160
+que é o baseline. O baseline é uma versão de referência.
+
+72
+00:04:41.220 --> 00:04:43.980
+Ele pode ser um comportamento atual do sistema,
+
+73
+00:04:44.240 --> 00:04:46.060
+uma versão anterior do prompt,
+
+74
+00:04:46.340 --> 00:04:49.940
+um modelo anterior ou uma configuração anterior do pipeline.
+
+75
+00:04:50.620 --> 00:04:53.640
+Isso é essencial porque em A, muitas vezes,
+
+76
+00:04:53.660 --> 00:04:56.980
+a pergunta não é apenas ficou bom. A pergunta é,
+
+77
+00:04:57.060 --> 00:05:02.000
+ficou melhor ou ficou pior do que antes? Então, se eu mudo o prompt, troco o modelo,
+
+78
+00:05:02.140 --> 00:05:05.800
+altero o chunking, ou mesmo no re-raking, ou preciso comprar uma versão anterior,
+
+79
+00:05:06.120 --> 00:05:11.060
+talvez uma métrica melhore e outra piore. Então,
+
+80
+00:05:11.100 --> 00:05:14.740
+talvez a resposta ficou mais completa, mas ficou mais cara.
+
+81
+00:05:14.860 --> 00:05:17.260
+Talvez o retrieval melhore para a SLA,
+
+82
+00:05:17.360 --> 00:05:20.190
+mas piore para a parte de billing. Então, sem baseline,
+
+83
+00:05:20.290 --> 00:05:25.170
+é difícil perceber regressão. E a última peça é o experimento.
+
+84
+00:05:25.570 --> 00:05:29.650
+Um experimento é uma execução organizada da avaliação.
+
+85
+00:05:29.950 --> 00:05:34.690
+Você pega um dataset, roda contra um target, aplica os evaluators,
+
+86
+00:05:34.850 --> 00:05:39.910
+gera os scores, compara os thresholds ou os baselines.
+
+87
+00:05:40.290 --> 00:05:43.170
+Então, a estrutura fica mais ou menos assim.
+
+88
+00:05:43.350 --> 00:05:46.270
+Eu tenho um dataset com casos representativos.
+
+89
+00:05:46.880 --> 00:05:50.400
+Eu escolho o que eu quero avaliar, rodo a aplicação,
+
+90
+00:05:50.580 --> 00:05:55.260
+coletar os outputs, aplico evaluators e salvo ali os scores.
+
+91
+00:05:55.540 --> 00:05:59.000
+Depois eu comparo o resultado com a versão anterior
+
+92
+00:05:59.000 --> 00:06:02.400
+ou com os limites mínimos que eu defini. Então,
+
+93
+00:06:02.480 --> 00:06:05.380
+esse é o fluxo que a gente vai construir aos poucos.
+
+94
+00:06:05.460 --> 00:06:08.860
+No nosso projeto, a gente vai começar avaliando o nosso Knowledge Chat.
+
+95
+00:06:09.040 --> 00:06:11.800
+Então, primeiro com os casos bem objetivos,
+
+96
+00:06:11.800 --> 00:06:15.440
+depois olhando os componentes internos, depois a resposta final,
+
+97
+00:06:15.660 --> 00:06:18.980
+e mais para frente, um agente simples para a gente fazer uma triagem.
+
+98
+00:06:19.420 --> 00:06:22.660
+A mensagem principal dessa aula, vamos dizer assim,
+
+99
+00:06:22.740 --> 00:06:28.270
+é... Avaliação precisa ter arquitetura. Não é uma opinião solta sobre uma resposta.
+
+100
+00:06:28.590 --> 00:06:30.130
+É um processo com um dataset.
+
+101
+00:06:30.450 --> 00:06:33.310
+Um target, um evaluator, um score, um threshold,
+
+102
+00:06:33.570 --> 00:06:37.330
+Baseline e experiment. Beleza? Então, no próximo vídeo,
+
+103
+00:06:37.470 --> 00:06:40.350
+A gente vai começar ali com a prática criando o
+
+104
+00:06:40.350 --> 00:06:45.430
+Nosso dataset inicial no LangFuse para avaliar o nosso Knowledge Chat.
+
+105
+00:06:45.630 --> 00:06:46.870
+Então, vamos nessa.
+

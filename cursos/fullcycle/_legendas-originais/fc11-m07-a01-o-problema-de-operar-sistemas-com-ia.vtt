@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:05.550
+Olá pessoal, tudo bem? No módulo anterior a gente fechou a parte de RAG,
+
+2
+00:00:05.550 --> 00:00:08.230
+a gente construiu um pipeline bem completo, com gestão,
+
+3
+00:00:08.270 --> 00:00:12.190
+chunks, metadados, query planner, re-ranking e etc.
+
+4
+00:00:12.890 --> 00:00:15.770
+Agora a gente vai dar um passo importante,
+
+5
+00:00:16.130 --> 00:00:19.810
+entender como que a gente opera tudo isso em produção.
+
+6
+00:00:20.130 --> 00:00:23.010
+Porque uma coisa é fazer a aplicação funcionar.
+
+7
+00:00:23.280 --> 00:00:27.580
+Outra coisa é saber o que está acontecendo quando ela está rodando de verdade.
+
+8
+00:00:27.880 --> 00:00:31.080
+Em sistemas tradicionais, quando a gente fala de operação,
+
+9
+00:00:31.220 --> 00:00:35.640
+normalmente olhamos para coisas como erro 500, tempo de resposta,
+
+10
+00:00:35.920 --> 00:00:41.280
+consumo de CPU, memória, logs, chamada ao banco de dados, filas,
+
+11
+00:00:41.320 --> 00:00:45.380
+APIs externas e assim por diante. E isso continua existindo.
+
+12
+00:00:45.500 --> 00:00:52.220
+A IA não remove nada disso. Só que ela adiciona uma nova camada de incerteza.
+
+13
+00:00:52.690 --> 00:00:59.250
+Agora, uma requisição pode responder com status 200 e ainda assim... ter dado problema.
+
+14
+00:00:59.650 --> 00:01:03.350
+Ela pode ter custado caro demais, pode ter demorado mais,
+
+15
+00:01:03.530 --> 00:01:07.810
+pode ter usado o modelo errado, ou consumido o token demais.
+
+16
+00:01:08.170 --> 00:01:11.730
+A gente pode ter recuperado o contexto errado no RAG,
+
+17
+00:01:11.830 --> 00:01:15.890
+a gente pode ter chamado um re-ranker sem nenhuma necessidade. Ou seja,
+
+18
+00:01:16.150 --> 00:01:22.930
+a gente pode até inclusive ter recusado quando ela deveria responder alguma coisa.
+
+19
+00:01:23.070 --> 00:01:26.690
+E no final das contas... ter respondido com uma confiança,
+
+20
+00:01:26.690 --> 00:01:28.750
+mas sem evidência suficiente.
+
+21
+00:01:29.350 --> 00:01:33.510
+Então, o problema, ele muda. Não basta perguntar,
+
+22
+00:01:33.510 --> 00:01:36.570
+a API respondeu, e a pergunta passa a ser,
+
+23
+00:01:36.650 --> 00:01:40.230
+como ela respondeu? Qual modelo foi usado?
+
+24
+00:01:40.270 --> 00:01:42.850
+Quantos tokens entraram? Quantos tokens saíram?
+
+25
+00:01:43.030 --> 00:01:46.770
+Quanto custou aquela chamada? Qual foi a latência da geração?
+
+26
+00:01:46.930 --> 00:01:48.870
+Teve cache hit? Teve fallback?
+
+27
+00:01:49.150 --> 00:01:52.050
+Reg foi usado? Quantos chunks foram recuperados?
+
+28
+00:01:52.480 --> 00:01:56.000
+Quantos entraram no contexto final? A resposta teve fonte.
+
+29
+00:01:56.580 --> 00:01:59.180
+Então, se você começa a perceber,
+
+30
+00:01:59.520 --> 00:02:04.320
+a operação da aplicação começa a se misturar com
+
+31
+00:02:04.320 --> 00:02:08.320
+a qualidade da experiência e com o custo do negócio.
+
+32
+00:02:08.680 --> 00:02:11.240
+E esse é o ponto central desse módulo.
+
+33
+00:02:11.320 --> 00:02:14.120
+Quando colocamos a IA dentro de uma aplicação,
+
+34
+00:02:14.220 --> 00:02:18.900
+a observabilidade deixa de ser apenas uma preocupação de infraestrutura,
+
+35
+00:02:18.920 --> 00:02:25.210
+ela vira, na realidade... Parte da arquitetura da solução. Se você não observa bem,
+
+36
+00:02:25.290 --> 00:02:28.210
+você não consegue responder perguntas simples. Por exemplo,
+
+37
+00:02:28.430 --> 00:02:30.650
+qual feature está consumindo mais tokens?
+
+38
+00:02:30.850 --> 00:02:34.630
+Qual tenant está gerando mais custo? Qual modelo está mais lento?
+
+39
+00:02:34.750 --> 00:02:38.630
+Qual query planner está pedindo esclarecimento demais?
+
+40
+00:02:39.030 --> 00:02:41.610
+O reg está retornando chunks ruins?
+
+41
+00:02:42.030 --> 00:02:46.970
+Então, o que acontece é o seguinte. Isso aí são sinais.
+
+42
+00:02:47.260 --> 00:02:52.420
+que a aplicação acaba virando uma espécie de uma caixa preta.
+
+43
+00:02:52.420 --> 00:02:55.620
+E quando a aplicação com IA vira uma caixa preta,
+
+44
+00:02:55.620 --> 00:02:58.900
+o time começa a tomar decisões no escuro.
+
+45
+00:02:59.100 --> 00:03:02.040
+Troca de modelo sem saber se o problema era retrieval.
+
+46
+00:03:02.160 --> 00:03:05.080
+Aumenta o top case sem saber se o problema era chunking.
+
+47
+00:03:05.100 --> 00:03:08.580
+Ele diminui o custo sem saber qual feature está gastando.
+
+48
+00:03:08.720 --> 00:03:12.560
+Muda o prompt sem saber se o prompt era realmente o gargalo.
+
+49
+00:03:12.560 --> 00:03:14.500
+Então a observabilidade...
+
+50
+00:03:14.850 --> 00:03:20.150
+Ela serve justamente para evitar isso. Só que aqui a gente precisa tomar cuidado.
+
+51
+00:03:20.830 --> 00:03:25.230
+Observar não significa simplesmente logar tudo. Em aplicações com IA,
+
+52
+00:03:25.330 --> 00:03:29.610
+logar tudo pode ser perigoso. O prompt pode ter dado sensível,
+
+53
+00:03:29.650 --> 00:03:34.550
+por exemplo. Um contexto de um RAG pode conter informação interna. Então,
+
+54
+00:03:34.630 --> 00:03:39.230
+as respostas, inclusive, às vezes têm dados ali do usuário.
+
+55
+00:03:40.190 --> 00:03:44.150
+A gente tem que tomar muito cuidado com essa parte de informação privada.
+
+56
+00:03:44.170 --> 00:03:45.270
+Então, no final das contas,
+
+57
+00:03:45.270 --> 00:03:49.490
+o desafio acaba sendo duplo. De um lado, a gente precisa enxergar, por exemplo,
+
+58
+00:03:49.610 --> 00:03:51.510
+um pipeline. De outro lado,
+
+59
+00:03:51.630 --> 00:03:54.010
+a gente tem que conseguir controlar o que
+
+60
+00:03:54.010 --> 00:03:57.150
+é enviado para as ferramentas de observabilidade.
+
+61
+00:03:57.330 --> 00:04:02.280
+E isso sim... envolve, no final das contas, a arquitetura.
+
+62
+00:04:02.340 --> 00:04:05.640
+A aplicação precisa decidir quais dados vão para os logs,
+
+63
+00:04:05.820 --> 00:04:07.640
+quais viram atributos de trace,
+
+64
+00:04:07.840 --> 00:04:13.340
+quais ficam só ali em ambiente de desenvolvimento, quais precisam ser mascarados,
+
+65
+00:04:13.460 --> 00:04:18.560
+quais podem ser agregados e quais nunca devem sair ali do runtime.
+
+66
+00:04:18.920 --> 00:04:20.660
+Então, ao longo desse módulo,
+
+67
+00:04:20.680 --> 00:04:23.590
+a gente vai organizar isso em algumas camadas. Primeiro,
+
+68
+00:04:23.590 --> 00:04:28.370
+a gente vai revisar fundamentos de observabilidade, logs, métricas, traces e spans.
+
+69
+00:04:29.170 --> 00:04:33.630
+Depois, a gente vai falar sobre OpenTelemetry, não como uma ferramenta final,
+
+70
+00:04:33.710 --> 00:04:39.130
+mas como um padrão para instrumentar e transportar a telemetria. Em seguida,
+
+71
+00:04:39.130 --> 00:04:43.110
+a gente vai usar uma ferramenta real para visualizar o
+
+72
+00:04:43.110 --> 00:04:46.330
+que está acontecendo no nosso pipeline de IA, por exemplo.
+
+73
+00:04:46.570 --> 00:04:49.170
+A ideia é olhar para o nosso projeto,
+
+74
+00:04:49.310 --> 00:04:51.490
+e a gente vai usar ali como exemplo o nosso de RAG,
+
+75
+00:04:51.710 --> 00:04:55.970
+e transformar aquele fluxo em algo observável. Então,
+
+76
+00:04:55.990 --> 00:04:58.530
+a gente quer enxergar as etapas como query plane,
+
+77
+00:04:58.750 --> 00:05:02.070
+retrieval, re-ranking e answer generation, por exemplo.
+
+78
+00:05:04.300 --> 00:05:08.340
+Então a gente quer ver o tempo de tokens, o modelo, o custo estimado,
+
+79
+00:05:08.380 --> 00:05:13.120
+as fontes, a quantidade de chunks e decisões que são tomadas ali pelo pipeline.
+
+80
+00:05:13.870 --> 00:05:16.450
+E depois a gente vai ampliar um pouco a discussão para mercado,
+
+81
+00:05:16.710 --> 00:05:21.830
+porque a gente tem ferramentas e empresas como Datadog, New Relic, AWS,
+
+82
+00:05:22.410 --> 00:05:25.250
+o Google Cloud, a Azure, a gente tem o Phoenix,
+
+83
+00:05:25.430 --> 00:05:30.410
+a gente tem o Langsmith e outras ferramentas. Então, não dá para só decorar nomes,
+
+84
+00:05:30.410 --> 00:05:32.970
+mas a gente precisa entender um pouquinho onde cada
+
+85
+00:05:32.970 --> 00:05:35.610
+tipo de solução entra numa arquitetura real.
+
+86
+00:05:35.830 --> 00:05:39.570
+Então, nesse primeiro vídeo, guarda essa ideia. Em sistemas com IA,
+
+87
+00:05:39.670 --> 00:05:42.790
+observabilidade não é só saber se o sistema está no ar.
+
+88
+00:05:43.150 --> 00:05:46.270
+Conseguir reconstruir o comportamento da aplicação,
+
+89
+00:05:46.350 --> 00:05:49.190
+entender custo, latência, contexto, modelo, resposta,
+
+90
+00:05:49.490 --> 00:05:53.110
+e tudo isso é decisão arquitetural. Então,
+
+91
+00:05:53.130 --> 00:05:56.450
+se a gente não consegue observar, a gente não consegue operar.
+
+92
+00:05:56.490 --> 00:05:58.250
+E se a gente não consegue operar,
+
+93
+00:05:58.270 --> 00:06:02.350
+a gente não consegue confiar no sistema ali em produção.
+

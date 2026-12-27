@@ -1,0 +1,1036 @@
+WEBVTT
+
+00:00:08.400 --> 00:00:12.015
+Olá, minhas rapadroinhas. No vídeo é o 5.2,
+
+00:00:12.335 --> 00:00:15.535
+vamos rodar a demo do cockpit de riscos
+
+00:00:15.535 --> 00:00:19.295
+fazer a curadoria das armadilhas do monitoramento de
+
+00:00:19.295 --> 00:00:23.154
+riscos e fechar com atividade prática do módulo
+
+00:00:23.215 --> 00:00:26.960
+no vídeo anterior falamos a respeito das 4
+
+00:00:26.960 --> 00:00:30.980
+métricas de fluxo, lógica de detecção de anomalias
+
+00:00:31.279 --> 00:00:36.719
+e MTTD como métrica de qualidade do monitoramento.
+
+00:00:36.719 --> 00:00:39.935
+Agora, vamos abrir os dados do projeto da
+
+00:00:39.935 --> 00:00:45.455
+hautwise identificar riscos e gerar mitigações ao final
+
+00:00:45.455 --> 00:00:49.695
+deste vídeo você vai conseguir 1º interpretar 1
+
+00:00:49.695 --> 00:00:53.620
+cockpit de riscos gerado pela IA lendo os
+
+00:00:53.620 --> 00:00:58.199
+alertas por componente classificando o status e validando
+
+00:00:58.339 --> 00:01:02.659
+o diagnóstico antes de agir 2º gerar e
+
+00:01:02.659 --> 00:01:05.865
+avaliar 1 plano de mitigação para pelo menos
+
+00:01:06.104 --> 00:01:10.825
+2 riscos identificados aplicando o protocolo de ação
+
+00:01:10.825 --> 00:01:15.325
+proporcional ao tipo de anomalia e 3º identificar
+
+00:01:15.625 --> 00:01:20.189
+oportunidades de automação do monitoramento de riscos e
+
+00:01:20.189 --> 00:01:24.049
+os requisitos de integração de modo a transformar
+
+00:01:24.110 --> 00:01:28.450
+o risk monitor em 1 processo recorrente sem
+
+00:01:28.829 --> 00:01:33.630
+intervenção manual Então antes de mandar os nossos
+
+00:01:33.630 --> 00:01:37.165
+dados pro IAI Studio vou abrir rapidamente o
+
+00:01:37.165 --> 00:01:40.125
+board do gira para mostrar o estado que
+
+00:01:40.125 --> 00:01:45.244
+esses dados representam estamos na Sprint 5 temos
+
+00:01:45.244 --> 00:01:50.065
+3 itens em andamento a us03 está bloqueada
+
+00:01:50.540 --> 00:01:54.060
+por hardware acelerômetro e o bug s 4
+
+00:01:54.060 --> 00:01:58.560
+10 aparece como bug crítico relacionado aos veículos
+
+00:01:58.619 --> 00:02:01.659
+com hardware v1 o que vamos analisar a
+
+00:02:01.659 --> 00:02:05.119
+seguir são os dados históricos dos 4 sprints
+
+00:02:05.259 --> 00:02:08.845
+já encerrados. É exatamente esse tipo de input
+
+00:02:09.225 --> 00:02:12.665
+que você alimenta no risk monitor no início
+
+00:02:12.665 --> 00:02:15.545
+de cada sprint de modo a olhar para
+
+00:02:15.545 --> 00:02:18.540
+trás e ajustar o que vem pela frente.
+
+00:02:18.620 --> 00:02:22.120
+Se você estiver acompanhando com seu próprio gira,
+
+00:02:22.219 --> 00:02:25.019
+atualize o board pra esse estado. Se não
+
+00:02:25.019 --> 00:02:29.120
+quiser reconstruir todo o histórico, sem problemas. O
+
+00:02:29.180 --> 00:02:33.099
+CSV nos materiais é a fonte estruturada das
+
+00:02:33.099 --> 00:02:37.215
+métricas que vamos usar na análise aqui nesta
+
+00:02:37.215 --> 00:02:41.595
+demo vamos utilizar temperatura igual a 0. 3
+
+00:02:41.975 --> 00:02:46.295
+no módulo de estimativas usamos 0. 2 o
+
+00:02:46.295 --> 00:02:51.810
+máximo de determinismo para cálculos reprodutíveis aqui Subimos
+
+00:02:51.810 --> 00:02:54.530
+1 pouco análise de risco não precisa gerar
+
+00:02:54.530 --> 00:02:58.769
+texto idêntico a cada exceção mas sim gerar
+
+00:02:58.769 --> 00:03:02.530
+o mesmo diagnóstico 1 variação na linguagem é
+
+00:03:02.530 --> 00:03:05.724
+aceitável o que não pode variar é o
+
+00:03:05.864 --> 00:03:10.205
+status dos componentes para nossa simulação eu simulei
+
+00:03:10.345 --> 00:03:13.545
+dados de 4 sprints do projeto da haut
+
+00:03:13.545 --> 00:03:16.685
+wise os dados estão no CSV de exemplo
+
+00:03:16.985 --> 00:03:20.489
+nos materiais Então vamos analisar o que eles
+
+00:03:20.489 --> 00:03:24.510
+mostram Sprint 1 Leach time médio 62 Dias
+
+00:03:25.610 --> 00:03:32.030
+Cycletime 48 Dias bugs abertos 3 resolvidos 3
+
+00:03:32.605 --> 00:03:37.665
+saldo acumulado 0 histórias planejadas 4 entregues 4
+
+00:03:38.045 --> 00:03:42.525
+foi a Sprint de infraestrutura CACD banco de
+
+00:03:42.525 --> 00:03:49.040
+telemetria integração mqt e rba c. Sprint 2,
+
+00:03:49.040 --> 00:03:54.420
+Lead time 7.1 dias, Cycletime 5 dias, Bugs
+
+00:03:54.880 --> 00:03:59.985
+5 abertos 4 resolvidos, saldo acumulado 1 histórias
+
+00:03:59.985 --> 00:04:04.865
+planejadas 4 entregues 3 a Sprint entregou o
+
+00:04:04.865 --> 00:04:08.785
+s02 contorno manual Ou seja a interface que
+
+00:04:08.785 --> 00:04:13.129
+permite registrar manutenções manualmente enquanto o modelo preditivo
+
+00:04:13.510 --> 00:04:18.009
+aguarda o hardware o s02 completo continua bloqueado
+
+00:04:18.389 --> 00:04:21.750
+mas já saiu daqui 1 bug arrastado para
+
+00:04:21.750 --> 00:04:26.550
+a Sprint 3 Sprint 3 lide time 94
+
+00:04:26.550 --> 00:04:32.605
+dias cycletime 51 dias, bugs 8 abertos, 5
+
+00:04:32.605 --> 00:04:37.085
+resolvidos, saldo acumulado, 4, conta rápida, 1, da
+
+00:04:37.085 --> 00:04:40.945
+sprint 2 mais 8 abertos menos 5 resolvidos,
+
+00:04:41.490 --> 00:04:45.190
+histórias planejadas 5 entregues 3 as 2 entregas
+
+00:04:45.570 --> 00:04:49.010
+desta Sprint são os04 histórico e o replay
+
+00:04:49.010 --> 00:04:52.630
+de rota e o s04b exportação de relatórios
+
+00:04:52.850 --> 00:04:56.805
+PDF e csv aqui vai 1 observação importante
+
+00:04:56.884 --> 00:05:00.805
+no módulo 2 priorizamos o s04 sensor de
+
+00:05:00.805 --> 00:05:03.285
+abertura de baú que depende de hardware o
+
+00:05:03.285 --> 00:05:08.324
+s04 AE0 s04 b são portanto subfitres de
+
+00:05:08.324 --> 00:05:12.425
+rastreamento de GPS sem dependência de hardware novo
+
+00:05:12.590 --> 00:05:16.610
+que o time compôs durante o da Sprint
+
+00:05:17.310 --> 00:05:20.430
+2 pra entregar valor enquanto o hardware não
+
+00:05:20.430 --> 00:05:22.930
+chega. Se você abriu o gira, essas subhistórias
+
+00:05:23.230 --> 00:05:27.705
+aparecem vinculadas ao épico de rastreamento GPS o
+
+00:05:27.705 --> 00:05:32.265
+s04 sensor continua bloqueado ao s03 score de
+
+00:05:32.265 --> 00:05:37.085
+comportamento também segue bloqueada por hardware aguardando acelerômetro
+
+00:05:37.865 --> 00:05:41.110
+V2 antes da Sprint 4 1 mudança de
+
+00:05:41.110 --> 00:05:46.409
+contexto importante a diretoria da conecta Cargas agendou
+
+00:05:46.550 --> 00:05:49.830
+1 a prestação de resultados e o Carlos
+
+00:05:49.830 --> 00:05:53.210
+recebeu o pedido de ter 1 dashboard executivo
+
+00:05:54.565 --> 00:05:58.264
+funcionando para essa reunião. O s05 dashboard que
+
+00:05:59.044 --> 00:06:02.505
+havia sido removido via Moscou no módulo 2,
+
+00:06:02.965 --> 00:06:06.720
+voltou ao escopo por decisão do Carlos, com
+
+00:06:07.260 --> 00:06:11.779
+prioridade alta Sprint 4 lead time 108 dias
+
+00:06:11.779 --> 00:06:16.560
+sai com time 53 dias bugs 11 abertos
+
+00:06:16.940 --> 00:06:22.375
+6 resolvidos saldo acumulado, 9, histórias planejadas 5,
+
+00:06:22.755 --> 00:06:27.435
+entregas, 2. As entregas são 0S0 1, alertas
+
+00:06:27.435 --> 00:06:32.435
+de velocidade E0S0 5, dashboard base. 0S0 1
+
+00:06:32.435 --> 00:06:35.460
+foi iniciado no 1, junto com a infraestrutura
+
+00:06:35.460 --> 00:06:38.819
+de GPS mas a entrega formal com todos
+
+00:06:38.819 --> 00:06:41.160
+os critérios de aceite só foi concluída aqui
+
+00:06:42.099 --> 00:06:45.560
+no Sprint 4 o s02 e o s06
+
+00:06:45.699 --> 00:06:49.635
+seguem em Progresso o s03 continua bloqueada e
+
+00:06:49.635 --> 00:06:53.335
+o bug s 4 10 afeta 43 veículos
+
+00:06:53.635 --> 00:06:56.675
+com o rastreador v1 esse número está no
+
+00:06:56.675 --> 00:07:00.580
+campo afected veículos do CSV de dados o
+
+00:07:00.580 --> 00:07:03.140
+que esse padrão está dizendo o sai com
+
+00:07:03.140 --> 00:07:06.900
+time está relativamente estável então o desenvolvimento em
+
+00:07:06.900 --> 00:07:10.660
+si não ficou proporcionalmente mais lento o problema
+
+00:07:10.660 --> 00:07:13.960
+parece no time e no orcking progress parado
+
+00:07:14.194 --> 00:07:18.294
+As histórias estão esperando mais, ficando bloqueadas por
+
+00:07:18.595 --> 00:07:22.194
+dependência externa ou presas entre etapas, e a
+
+00:07:22.194 --> 00:07:26.755
+qualidade está pressionando o sistema. O saldo acumulado
+
+00:07:26.755 --> 00:07:29.710
+chegou a 9 bugs com 1 bug crítico
+
+00:07:29.710 --> 00:07:33.810
+afetando a frota atual Vamos agora para o
+
+00:07:34.270 --> 00:07:37.470
+estúdio enviar os dados ao modelo checar o
+
+00:07:37.470 --> 00:07:41.790
+nosso System prompt e aguardar o cockpit de
+
+00:07:41.790 --> 00:07:45.245
+riscos o modelo retornou o cockpit de riscos
+
+00:07:45.245 --> 00:07:48.605
+o texto exato vai variar o que importa
+
+00:07:48.605 --> 00:07:52.465
+são os componentes o status e o diagnóstico
+
+00:07:53.405 --> 00:07:55.965
+vou ler os alertas do meu output aqui
+
+00:07:55.965 --> 00:08:02.180
+de referência componente fluxo e eficiência, status, vermelho.
+
+00:08:02.180 --> 00:08:07.400
+Lead time disparou de 62 para 10.8 dias.
+
+00:08:07.460 --> 00:08:10.900
+O limite era 65. Work in progress parado
+
+00:08:10.900 --> 00:08:12.820
+há mais de 5 dias subiu para 3
+
+00:08:12.820 --> 00:08:15.134
+itens. O sai com o time está estável
+
+00:08:15.195 --> 00:08:17.354
+em torno de 5 dias o que sugere
+
+00:08:17.354 --> 00:08:19.695
+que o problema não é velocidade de desenvolvimento
+
+00:08:20.074 --> 00:08:22.975
+mas o tempo que os itens ficam parados
+
+00:08:23.195 --> 00:08:27.375
+na coluna blocket aguardando hardware gargalo por dependência
+
+00:08:27.755 --> 00:08:35.450
+externa não resolvida componente qualidade status vermelho saldo
+
+00:08:35.450 --> 00:08:38.490
+de bugs acumulados chegou a 9 a taxa
+
+00:08:38.490 --> 00:08:40.730
+de criação de bugs na Sprint 4 foi
+
+00:08:40.730 --> 00:08:44.845
+11 quase o dobro da capacidade resolução foi
+
+00:08:44.985 --> 00:08:48.125
+6 o bug s 4 10 é crítico
+
+00:08:48.585 --> 00:08:53.705
+quebrou a retrocompatibilidade e o hardware v1 acaba
+
+00:08:53.705 --> 00:08:58.490
+afetando então 43 veículos da frota atual componente
+
+00:08:59.590 --> 00:09:04.730
+dependências externas status vermelho temos 1 anomalia confirmada
+
+00:09:05.590 --> 00:09:09.029
+1 atraso de hardware V2 está gerando efeito
+
+00:09:09.029 --> 00:09:12.755
+cascata no fluxo de trabalho então a cascata
+
+00:09:12.755 --> 00:09:16.755
+no backlog ao s03 nunca foi testada com
+
+00:09:16.755 --> 00:09:19.155
+hardware real e o hardware só chega na
+
+00:09:19.155 --> 00:09:23.075
+semana 9 na mesma Sprint da prestação para
+
+00:09:23.075 --> 00:09:30.010
+diretoria componente escopo entregas status amarelo atenção a
+
+00:09:30.010 --> 00:09:34.890
+velocidade estabilizou em 22 Store Point mas a
+
+00:09:34.890 --> 00:09:39.530
+previsibilidade despencou né de 4 entregues na Sprint
+
+00:09:39.530 --> 00:09:43.550
+1 para 2 de 5 na Sprint 4
+
+00:09:43.665 --> 00:09:47.045
+O time está planejando histórias bloqueadas na esperança
+
+00:09:47.264 --> 00:09:50.565
+de que o hardware chegue. Esperança não é
+
+00:09:50.945 --> 00:09:55.584
+estratégia de planejamento. Outro componente, prontidão para o
+
+00:09:55.584 --> 00:09:59.390
+Marco. Então Faltam 2 semanas para prestação a
+
+00:09:59.850 --> 00:10:02.170
+diretoria o hardware chega na mesma Sprint com
+
+00:10:02.170 --> 00:10:05.610
+0 margem para testes de integração e se
+
+00:10:05.610 --> 00:10:10.010
+a prestação fosse hoje os 43 veículos com
+
+00:10:10.010 --> 00:10:13.404
+hardware v1 falhariam ao vivo por conta do
+
+00:10:13.404 --> 00:10:16.925
+bug s 4 10 Vale lembrar no módulo
+
+00:10:16.925 --> 00:10:19.964
+3.2 usamos o aí a Studio para simular
+
+00:10:19.964 --> 00:10:23.050
+o impacto de 1 Blocker no cronograma e
+
+00:10:23.050 --> 00:10:27.230
+o cronograma planejado previa o s03 na Sprint
+
+00:10:28.090 --> 00:10:31.130
+2 o Blocker de hardware empurrou para Sprint
+
+00:10:31.130 --> 00:10:34.730
+3 depois para Sprint 4 e aqui está
+
+00:10:34.730 --> 00:10:38.125
+no cockpit bloqueada a 2 sprints o que
+
+00:10:38.125 --> 00:10:40.925
+fizemos lá foi simulação de cenário o que
+
+00:10:40.925 --> 00:10:43.805
+o risk monitor está fazendo agora é a
+
+00:10:43.805 --> 00:10:47.805
+detecção em tempo real o impacto aparece no
+
+00:10:47.805 --> 00:10:51.610
+dado antes de aparecer na conversa com o
+
+00:10:51.610 --> 00:10:55.610
+stakeholder Agora eu pergunto ao modelo ainda com
+
+00:10:55.610 --> 00:10:59.290
+o nosso System prompt de risk money gere
+
+00:10:59.290 --> 00:11:01.930
+1 plano de mitigação para o risco de
+
+00:11:01.930 --> 00:11:05.535
+lead time gestão de fila vamos observar o
+
+00:11:05.535 --> 00:11:08.619
+que ele me traz aqui de output principalmente
+
+00:11:08.619 --> 00:11:12.555
+a parte de ações imediatas ação imediata Sprint
+
+00:11:12.575 --> 00:11:16.995
+5 aplicar stop start start finishing então nenhum
+
+00:11:17.055 --> 00:11:19.510
+item novo entra no board até que os
+
+00:11:19.510 --> 00:11:22.150
+3 itens parados há mais de 5 dias
+
+00:11:22.150 --> 00:11:27.350
+sejam concluídos ou descartados ação de processo próximas
+
+00:11:27.350 --> 00:11:31.270
+sprints reduzir os limites de working progress nas
+
+00:11:31.270 --> 00:11:34.775
+colunas de desenvolvimento e teste e implementar definition
+
+00:11:34.915 --> 00:11:39.255
+of Red para dependências externas critério de sucesso
+
+00:11:39.795 --> 00:11:41.955
+ele me traz aqui ao final né 1
+
+00:11:41.955 --> 00:11:47.040
+lead time 1 médio abaixo de 65 dias
+
+00:11:47.040 --> 00:11:49.600
+e 1 working progress parado zerado ao final
+
+00:11:49.600 --> 00:11:53.440
+da Sprint 5 o modelo portanto nos traz
+
+00:11:53.440 --> 00:11:57.520
+3 ações concretas com o responsável implícito e
+
+00:11:57.520 --> 00:12:00.264
+critério de sucesso Isso é o que separa
+
+00:12:00.644 --> 00:12:04.304
+1 plano de mitigação de 1 lista de
+
+00:12:04.384 --> 00:12:07.625
+intenções. O que fizemos aqui ainda é manual.
+
+00:12:08.005 --> 00:12:10.805
+Você abre o IA Studio, cola os dados,
+
+00:12:10.805 --> 00:12:14.470
+lê o cockpit, toma a decisão. E isso
+
+00:12:14.470 --> 00:12:17.430
+já é 1 salto enorme em relação à
+
+00:12:17.430 --> 00:12:21.030
+gestão por intuição. Mas o próximo nível é
+
+00:12:21.030 --> 00:12:25.430
+automação. O risk monitor roda sozinho toda segundafeira
+
+00:12:25.430 --> 00:12:28.735
+de manhã, sem você precisar lembrar e o
+
+00:12:28.735 --> 00:12:31.774
+cockpit de riscos chega no canal do time
+
+00:12:31.774 --> 00:12:35.075
+no Slack antes da dele isso é exatamente
+
+00:12:35.295 --> 00:12:38.415
+o que vamos construir no módulo 9 lá
+
+00:12:38.415 --> 00:12:41.180
+você vai conectar o risk monitor a 1
+
+00:12:41.180 --> 00:12:46.779
+ferramenta de automação de workflows. Vai configurar 1
+
+00:12:46.779 --> 00:12:51.040
+gatilho, por exemplo, semanal, integrar com o Slack
+
+00:12:51.180 --> 00:12:54.445
+e definir quem recebe o alerta e o
+
+00:12:54.445 --> 00:12:57.745
+que se espera que essa pessoa faça com
+
+00:12:57.885 --> 00:13:01.485
+ele porque 1 cockpit enviando para o canal
+
+00:13:01.485 --> 00:13:05.644
+geral sem dono definido é mais ruído não
+
+00:13:05.644 --> 00:13:09.170
+sinal guarde esse fluxo em mente Ele vai
+
+00:13:09.170 --> 00:13:13.670
+acabar ganhando vida no nosso módulo 9. Agora,
+
+00:13:13.730 --> 00:13:17.110
+falando sobre as 5 armadilhas do monitoramento de
+
+00:13:17.410 --> 00:13:21.589
+riscos. 1º armadilha, alerta sem contexto gera ruído.
+
+00:13:21.885 --> 00:13:24.625
+Se o modelo sinaliza todo o limite time
+
+00:13:24.685 --> 00:13:27.485
+acima de 7 dias como vermelho mas seu
+
+00:13:27.485 --> 00:13:31.405
+projeto naturalmente tem leite time alto por conta
+
+00:13:31.405 --> 00:13:35.405
+de filas de aprovação externas o cliente precisa
+
+00:13:35.405 --> 00:13:38.460
+provar antes da história ser fechada você vai
+
+00:13:38.760 --> 00:13:41.580
+ter alertas falsos toda semana defina os Limiares
+
+00:13:41.600 --> 00:13:45.000
+de alertas com base no histórico real do
+
+00:13:45.000 --> 00:13:50.040
+seu projeto não em benchmarks genéricos 1 projeto
+
+00:13:50.040 --> 00:13:52.700
+com o limite time médio de 12 dias
+
+00:13:52.865 --> 00:13:55.345
+deve ter o Limiar de alerta em torno
+
+00:13:55.345 --> 00:13:59.845
+de 16 a 18 dias não em 7
+
+00:14:00.144 --> 00:14:04.305
+2º armadilha foco em métricas sem investigação de
+
+00:14:04.305 --> 00:14:07.360
+causa raiz o modelo pode te dizer que
+
+00:14:07.360 --> 00:14:10.080
+o limite time está subindo mas não sabe
+
+00:14:10.080 --> 00:14:14.480
+porque sem ter mais contexto pode ser o
+
+00:14:14.480 --> 00:14:18.065
+working progress excessivo pode ser Block externo pode
+
+00:14:18.065 --> 00:14:21.665
+ser história mal refinada que está sendo trabalhada
+
+00:14:21.665 --> 00:14:24.945
+e retrabalhada o cockpit de riscos é o
+
+00:14:24.945 --> 00:14:27.765
+ponto de partida para 1 conversa com o
+
+00:14:27.825 --> 00:14:32.260
+time não o diagnóstico final Sempre pergunte porque
+
+00:14:32.880 --> 00:14:37.300
+1 vez antes de agir no alerta. 3º
+
+00:14:37.360 --> 00:14:42.080
+armadilha, métricas de fluxos sem contexto de negócio.
+
+00:14:42.080 --> 00:14:45.524
+Lead time subindo pode ser problema ou pode
+
+00:14:45.524 --> 00:14:48.265
+ser sinal de que o time está pegando
+
+00:14:48.485 --> 00:14:52.505
+histórias maiores e mais complexas porque as histórias
+
+00:14:52.565 --> 00:14:55.945
+simples já foram entregues. 1 lead time de
+
+00:14:56.005 --> 00:14:58.185
+10 dias e 1 história de 8 pontos
+
+00:14:58.480 --> 00:15:01.060
+é diferente de lead time de 10 dias,
+
+00:15:01.200 --> 00:15:04.580
+é 1 história de 2 pontos. Sempre contextualize
+
+00:15:04.960 --> 00:15:08.000
+a métrica com o tipo de trabalho que
+
+00:15:08.000 --> 00:15:12.085
+está sendo feito. 4º armadilha, monitorar em Cadência
+
+00:15:13.025 --> 00:15:15.425
+definida o cockpit de riscos é 1 ferramenta
+
+00:15:15.425 --> 00:15:19.745
+de monitoramento contínuo mais contínuo não significa a
+
+00:15:19.745 --> 00:15:23.665
+qualquer hora que lembrar defina 1 cadência antes
+
+00:15:23.665 --> 00:15:27.290
+de começar a usar. Diariamente, só se o
+
+00:15:27.290 --> 00:15:29.930
+projeto está em modo de crise, ou se
+
+00:15:29.930 --> 00:15:34.650
+os são muito curtos. Semanalmente, pode ser 1
+
+00:15:34.650 --> 00:15:38.830
+pra maioria dos projetos ágeis. A cada sprint
+
+00:15:39.355 --> 00:15:43.695
+conta como o mínimo aceitável sem cadência definida
+
+00:15:43.995 --> 00:15:47.775
+o monitoramento costuma ser feito quando dá tempo
+
+00:15:48.155 --> 00:15:51.755
+5º armadilha confunde cycle time com o Lead
+
+00:15:51.755 --> 00:15:56.910
+time são métricas diferentes com interpretações também diferentes
+
+00:15:57.370 --> 00:16:00.009
+Lead time é o tempo total desde que
+
+00:16:00.009 --> 00:16:04.190
+a história foi solicitada até ela ser entregue
+
+00:16:04.329 --> 00:16:06.955
+inclui tempo de espera na fila sai com
+
+00:16:06.955 --> 00:16:09.015
+o time é o tempo desde que o
+
+00:16:09.235 --> 00:16:13.015
+desenvolvimento começou até a história ser entregue portanto
+
+00:16:13.315 --> 00:16:15.795
+exclui tempo de fila 1 história com leite
+
+00:16:15.795 --> 00:16:17.714
+time de 15 dias e sai com o
+
+00:16:17.714 --> 00:16:20.780
+time de 3 dias significa que passou 12
+
+00:16:20.780 --> 00:16:23.860
+dias na fila antes de alguma pessoa pegar.
+
+00:16:23.860 --> 00:16:28.100
+O gargalo não é desenvolvimento, é priorização. Passar
+
+00:16:28.100 --> 00:16:30.820
+o dado errado ao modelo gera alertas que
+
+00:16:30.820 --> 00:16:34.115
+apontam para o lugar errado. As 5 armadilhas
+
+00:16:34.495 --> 00:16:37.455
+têm 1 causa em comum. Tratar o cockpit
+
+00:16:37.455 --> 00:16:41.695
+de riscos como substituto do julgamento humano, não
+
+00:16:41.695 --> 00:16:46.030
+como amplificador dele. As 5 armadilhas têm, portanto,
+
+00:16:46.030 --> 00:16:50.410
+tratar o cockpit de riscos como 1 substituto
+
+00:16:50.870 --> 00:16:55.030
+do julgamento humano, não como amplificador dele. O
+
+00:16:55.030 --> 00:16:58.150
+cockpit é 1 ferramenta de atenção dirigida. Ele
+
+00:16:58.150 --> 00:17:00.785
+te diz para onde você deve olhar 1º
+
+00:17:00.785 --> 00:17:03.845
+o que você faz depois que olhou é
+
+00:17:04.065 --> 00:17:06.304
+decisão humana com o contexto de negócio que
+
+00:17:06.304 --> 00:17:09.684
+o modelo não tem acesso na prática revise
+
+00:17:09.744 --> 00:17:13.309
+os Limiares de alertas a cada mês. Documente
+
+00:17:13.369 --> 00:17:17.290
+as exceções com contexto e nunca descarte 1
+
+00:17:17.290 --> 00:17:20.970
+alerta sem registrar a justificativa. O sistema de
+
+00:17:20.970 --> 00:17:24.924
+monitoramento que aprende com as suas exceções fica
+
+00:17:25.304 --> 00:17:28.125
+mais preciso do que aquele que dispara alertas
+
+00:17:28.905 --> 00:17:31.965
+sem distinção antes de ir para atividade prática
+
+00:17:32.585 --> 00:17:35.625
+esse check list resume 1 tela o que
+
+00:17:35.625 --> 00:17:37.785
+você precisa ter em mãos para rodar o
+
+00:17:37.785 --> 00:17:42.530
+risk monitor de forma consistente dados exportados do
+
+00:17:42.530 --> 00:17:46.470
+gira com o littime Cycletime por Sprint lineares
+
+00:17:47.010 --> 00:17:49.730
+de alerta definidos com base no histórico do
+
+00:17:49.730 --> 00:17:54.025
+seu projeto contexto da Sprint atual histórias em
+
+00:17:54.025 --> 00:17:57.965
+andamento, blocosers ativos e 1 cadência de monitoramento
+
+00:17:59.305 --> 00:18:02.205
+definida antes de começar. Sem esses 4 elementos,
+
+00:18:02.345 --> 00:18:05.705
+o vai até funcionar, mas o cockpit vai
+
+00:18:05.705 --> 00:18:10.360
+gerar alertas genéricos, em vez de alertas calibrados
+
+00:18:11.299 --> 00:18:14.440
+para o seu contexto a missão prática 5
+
+00:18:14.500 --> 00:18:18.100
+que fica para vocês tem 3 partes parte
+
+00:18:18.100 --> 00:18:21.539
+1 colete dados de métricas de fluxo se
+
+00:18:21.539 --> 00:18:24.785
+você tem 1 projeto real seja no gira
+
+00:18:25.005 --> 00:18:28.925
+trello Sportleed time o circo time das últimas
+
+00:18:28.925 --> 00:18:32.045
+3 sprints se não tem use os dados
+
+00:18:32.045 --> 00:18:36.205
+fictícios da hautwise nos materiais e adicione 1
+
+00:18:36.205 --> 00:18:39.185
+5º Sprint com os números que você achar
+
+00:18:39.570 --> 00:18:43.490
+plausíveis parte 2 você vai rodar o risk
+
+00:18:43.490 --> 00:18:47.169
+monitor prompt definindo os Limiares de alerta com
+
+00:18:47.169 --> 00:18:50.690
+base no histórico dos dados use a média
+
+00:18:50.690 --> 00:18:54.105
+das primeiras 2 sprints como base line identifique
+
+00:18:54.404 --> 00:18:58.085
+pelo menos 2 anomalias no data set peça
+
+00:18:58.085 --> 00:19:01.365
+1 modelo 1 plano de mitigação para cada
+
+00:19:01.365 --> 00:19:04.884
+1 delas parte 3 documento a frequência de
+
+00:19:04.884 --> 00:19:08.820
+monitoramento ideal para o seu projeto É diário?
+
+00:19:09.040 --> 00:19:12.480
+É semanal? É por sprint? Com base no
+
+00:19:12.480 --> 00:19:15.680
+MTD que você quer atingir, se o Lead
+
+00:19:15.680 --> 00:19:19.520
+time dobra em 2 semanas, monitorar mensalmente é
+
+00:19:19.520 --> 00:19:23.434
+tarde demais. Documente o que você olharia e
+
+00:19:23.434 --> 00:19:26.955
+com que frequência. A entrega seria então o
+
+00:19:26.955 --> 00:19:30.075
+cockpit de riscos gerado os 2 planos de
+
+00:19:30.075 --> 00:19:33.215
+mitigação e a decisão de frequência de monitoramento
+
+00:19:33.900 --> 00:19:39.180
+com justificativa. Ao fazer esse exercício, principalmente, tente
+
+00:19:39.180 --> 00:19:42.540
+documentar o que o modelo acertou e o
+
+00:19:42.540 --> 00:19:45.580
+que ele não acertou no cockpit. Se 1
+
+00:19:45.580 --> 00:19:49.605
+alerta foi disparado e, ao investigar, você descobriu
+
+00:19:49.665 --> 00:19:53.505
+que era 1 falso positivo, registre isso. Esse
+
+00:19:53.505 --> 00:19:56.325
+registro é que vai te ajudar a calibrar
+
+00:19:56.705 --> 00:20:00.630
+os limiares de alerta nas próximas interações. O
+
+00:20:00.630 --> 00:20:03.510
+cockpit de riscos, que funciona depois de 3
+
+00:20:03.510 --> 00:20:06.070
+meses de uso, é muito melhor do que
+
+00:20:06.070 --> 00:20:09.370
+aquele que saiu do prompt na 1º semana,
+
+00:20:09.430 --> 00:20:12.730
+porque os Limiares foram ajustados com dados reais
+
+00:20:12.934 --> 00:20:16.475
+do seu contexto o que fizemos neste módulo
+
+00:20:16.695 --> 00:20:19.995
+é o que engenheiros de confiabilidade chamam de
+
+00:20:21.335 --> 00:20:26.294
+observabilidade a capacidade de entender o estado interno
+
+00:20:26.294 --> 00:20:29.080
+de 1 sistema a partir dos outputs que
+
+00:20:29.080 --> 00:20:32.760
+ele gera você não consegue ver diretamente se
+
+00:20:32.760 --> 00:20:36.520
+o projeto vai atrasar Mas você consegue ver
+
+00:20:36.520 --> 00:20:41.185
+Lead time subindo o working progress crescendo a
+
+00:20:41.185 --> 00:20:45.025
+velocidade caindo. Esses são os sinais externos de
+
+00:20:45.025 --> 00:20:49.105
+que 1 sistema interno está sob estresse. O
+
+00:20:49.105 --> 00:20:52.965
+cockpit de riscos traduz esses sinais em alertas
+
+00:20:53.345 --> 00:20:58.100
+acionáveis antes que o atraso já tenha acontecido.
+
+00:20:58.559 --> 00:21:01.700
+A diferença entre 1 gerente de projetos reativo
+
+00:21:02.000 --> 00:21:06.020
+e 1 proativo não é, portanto, intuição, é
+
+00:21:06.200 --> 00:21:08.040
+sim ter 1 sistema de detecção. O gerente
+
+00:21:08.040 --> 00:21:09.665
+reativo descobre o problema quando e o gerente
+
+00:21:09.665 --> 00:21:14.165
+reativo descobre o problema quando stakeholder pergunta porque
+
+00:21:14.385 --> 00:21:17.985
+a Sprint atrasou o proativo descobre quando o
+
+00:21:17.985 --> 00:21:21.345
+lead time de 1 história crítica ultrapassou o
+
+00:21:21.345 --> 00:21:24.780
+threshold e tem 3 dias pra agir antes
+
+00:21:24.780 --> 00:21:28.300
+que o atraso seja inevitável. Isso é o
+
+00:21:28.300 --> 00:21:33.440
+que de projeto constrói, não eliminar riscos, mas
+
+00:21:33.660 --> 00:21:37.835
+reduz o MTTD, o tempo até detectar o
+
+00:21:37.835 --> 00:21:41.755
+problema de semanas para horas você agora tem
+
+00:21:41.755 --> 00:21:45.274
+1 sistema de mortramento que detecta riscos antes
+
+00:21:45.274 --> 00:21:48.794
+que eles virem crises o próximo problema como
+
+00:21:48.794 --> 00:21:52.640
+você comunica tudo isso para o time e
+
+00:21:52.640 --> 00:21:56.280
+para os stakeholders sem virar refém de reuniões
+
+00:21:56.280 --> 00:22:00.480
+e atas no módulo 6 vamos transformar reuniões
+
+00:22:00.480 --> 00:22:06.675
+em máquinas de produtividade Transcrição inteligente, extração automatizada
+
+00:22:06.735 --> 00:22:10.915
+de ações e criação de no gira, diretamente
+
+00:22:11.295 --> 00:22:14.675
+a partir da conversa. Eu sou Ayrton Lopes,
+
+00:22:15.055 --> 00:22:23.387
+vida longa e próspera. Te vejo no módulo

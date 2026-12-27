@@ -1,0 +1,1642 @@
+WEBVTT
+
+00:00:07.919 --> 00:00:10.400
+Agora chegou o momento da gente armazenar o
+
+00:00:10.400 --> 00:00:14.065
+histórico de né, de conversas do usuário no
+
+00:00:14.065 --> 00:00:16.225
+nosso post então lembra tem 2 bancos de
+
+00:00:16.225 --> 00:00:18.225
+dados o post que eles é responsável pelo
+
+00:00:18.225 --> 00:00:21.685
+histórico completo das mensagens e thread dos usuários
+
+00:00:22.305 --> 00:00:24.485
+e o SQL Light vai ser as preferências
+
+00:00:24.865 --> 00:00:27.505
+e resumo desse histórico aí pra gente poder
+
+00:00:27.505 --> 00:00:31.080
+reutilizar beleza então pra começar já vamos pro
+
+00:00:31.080 --> 00:00:33.320
+nosso services aqui e eu vou criar 1
+
+00:00:33.320 --> 00:00:40.760
+memory service ponto t s então se a
+
+00:00:40.760 --> 00:00:43.080
+gente olhar o nosso config ele já tem
+
+00:00:43.080 --> 00:00:45.185
+aqui qual que é a string de conexão
+
+00:00:45.185 --> 00:00:46.945
+aí que a gente tá usando para o
+
+00:00:46.945 --> 00:00:48.625
+post né então post ele já tá rodando
+
+00:00:48.625 --> 00:00:50.225
+aí a gente só não tinha utilizado ele
+
+00:00:50.225 --> 00:00:54.065
+ainda. Então como de costume já vamos lá
+
+00:00:54.065 --> 00:01:00.010
+e dar 1 export assim create memory função
+
+00:01:01.910 --> 00:01:06.710
+function né create Memory service dure ser 1
+
+00:01:06.710 --> 00:01:08.229
+classe também mas eu vou passar como 1
+
+00:01:08.229 --> 00:01:12.725
+função só pra fazer diferente então vai ser
+
+00:01:12.725 --> 00:01:15.845
+quem vou passar 1 tipo aí e eu
+
+00:01:15.845 --> 00:01:17.685
+vou fazer o seguinte cara por padrão a
+
+00:01:17.685 --> 00:01:20.025
+gente vai precisar criar 1 tipo aí chamado
+
+00:01:20.085 --> 00:01:24.105
+memory service pra gente poder reutilizar o depois
+
+00:01:24.405 --> 00:01:26.690
+então a gente vai precisar passar o checkpoint
+
+00:01:26.910 --> 00:01:30.350
+então 1 coisa legal acho que deve ter
+
+00:01:30.350 --> 00:01:32.770
+até na documentação aqui né cara sobre checkpoints
+
+00:01:34.030 --> 00:01:35.890
+então qual que é a ideia dos checkpoints
+
+00:01:35.950 --> 00:01:38.510
+né cara? É a gente poder visualizar aí
+
+00:01:38.510 --> 00:01:40.295
+do ponto que o cliente parou né E
+
+00:01:40.295 --> 00:01:43.095
+aí ele quer recomeçar ele quer continuar aquela
+
+00:01:43.095 --> 00:01:45.575
+conversa digamos de dias atrás ele quer continuar
+
+00:01:45.575 --> 00:01:48.075
+respondendo a gente pode pegar todo o histórico
+
+00:01:48.375 --> 00:01:51.575
+dele e responder a partir disso então é
+
+00:01:51.575 --> 00:01:54.135
+isso que a gente vai fazer então beleza
+
+00:01:54.135 --> 00:02:01.330
+a gente vai ter 1 1 posters saver
+
+00:02:01.550 --> 00:02:03.630
+então isso é 1 biblioteca que eu tive
+
+00:02:03.630 --> 00:02:06.030
+que instalar mais certo? Que está no nosso
+
+00:02:06.030 --> 00:02:08.595
+package json também e eu vou ter 1
+
+00:02:08.595 --> 00:02:12.035
+store então é onde vai ser armazenado dados
+
+00:02:12.035 --> 00:02:16.855
+então vai ser o posters store para que
+
+00:02:16.915 --> 00:02:19.315
+são é quase mesmo pacote né mas esse
+
+00:02:19.315 --> 00:02:23.019
+vem de dentro de store então beleza a
+
+00:02:23.019 --> 00:02:25.760
+nossa promise aqui vai ser de memory service
+
+00:02:27.260 --> 00:02:29.840
+então beleza eu vou pegar a nossa url
+
+00:02:29.980 --> 00:02:31.980
+né do nosso banco de dados então db
+
+00:02:31.980 --> 00:02:35.099
+r a gente vai importar de dentro do
+
+00:02:35.099 --> 00:02:39.325
+nosso config deixa eu ver se ele importa
+
+00:02:39.325 --> 00:02:42.545
+aqui nosso config tem que colocar o .ts
+
+00:02:42.765 --> 00:02:46.224
+lá pra ele não se perder memory db
+
+00:02:46.444 --> 00:02:48.444
+u r então agora a gente tem que
+
+00:02:48.444 --> 00:02:51.340
+lembrar que os nossos dados histórico vai pro
+
+00:02:51.340 --> 00:02:52.860
+postings né? Tu vai ter que ficar armazenado
+
+00:02:52.860 --> 00:02:54.640
+lá e a gente vai conseguir visualizar depois
+
+00:02:55.340 --> 00:03:02.995
+const Store vai ser o post store ponto
+
+00:03:02.995 --> 00:03:05.475
+from com string a gente passa o db
+
+00:03:05.475 --> 00:03:09.955
+REA gente tem esse checkpoint né que vai
+
+00:03:09.955 --> 00:03:14.435
+ser quem? O post saver ponto fromconnection string
+
+00:03:14.435 --> 00:03:16.355
+também e vai ser a mesma url então
+
+00:03:16.355 --> 00:03:18.430
+repara que a gente tem aí o nosso
+
+00:03:18.430 --> 00:03:20.750
+armazenamento de tudo e a gente tem os
+
+00:03:20.750 --> 00:03:24.510
+checkpoints né? Então ele vai traçando aí cada
+
+00:03:24.510 --> 00:03:27.390
+checkpoint né quando o pessoal tem que voltar
+
+00:03:27.390 --> 00:03:30.135
+e continuar 1 conversa então a gente vai
+
+00:03:30.135 --> 00:03:33.895
+usar 1 await store na verdade a gente
+
+00:03:33.895 --> 00:03:38.375
+pode fazer 1 esquema legal né? Await fazer
+
+00:03:38.375 --> 00:03:45.599
+assim o store tanto checkpoint eles têm a
+
+00:03:45.599 --> 00:03:48.400
+função ah não vou não vou complicar não
+
+00:03:48.400 --> 00:03:52.260
+ia complicar agora então vamos lá awage store
+
+00:03:52.480 --> 00:03:55.439
+ponto setup e a gente vai fazer pro
+
+00:03:55.439 --> 00:03:58.595
+checkpoint também fazer 1 esquema bonitinho pra fazer
+
+00:03:58.595 --> 00:04:00.435
+os 2 em paralelo mas é tão rápido
+
+00:04:00.435 --> 00:04:04.615
+que nem precisa então eu vou dar simplesmente
+
+00:04:06.275 --> 00:04:12.880
+vou comentar aqui então memória configurada e dá
+
+00:04:12.880 --> 00:04:19.920
+1 return no checkpoint e no store beleza?
+
+00:04:19.920 --> 00:04:21.360
+Então com isso que que a gente tá
+
+00:04:21.360 --> 00:04:24.160
+fazendo, a gente tá setando aí o nosso
+
+00:04:24.160 --> 00:04:27.595
+histórico de conversas pra ser armazenado no nosso
+
+00:04:27.595 --> 00:04:29.755
+post então como isso é 1 dependência, as
+
+00:04:29.755 --> 00:04:33.135
+dependências a gente sempre trata lá na nossa
+
+00:04:33.195 --> 00:04:37.595
+factory então factory tá aqui, e eu vou
+
+00:04:37.595 --> 00:04:43.789
+criálo aqui então memory service memory service vai
+
+00:04:43.789 --> 00:04:48.530
+ser igual a await na verdade? Create memory
+
+00:04:50.430 --> 00:04:53.229
+service Então o que que a gente pode
+
+00:04:53.229 --> 00:04:55.330
+fazer? Agora que a gente tem esse memory
+
+00:04:55.389 --> 00:04:57.685
+service pra poder ser usado, a gente pode
+
+00:04:57.685 --> 00:05:02.005
+passar pro nosso próprio grafo né então vou
+
+00:05:02.005 --> 00:05:04.164
+fazer o seguinte eu vou aproveitar que a
+
+00:05:04.164 --> 00:05:06.565
+gente já tem esse preferences aqui que já
+
+00:05:06.565 --> 00:05:10.345
+faz o armazenamento aí dos dados de preferências
+
+00:05:10.485 --> 00:05:12.664
+eu já vou inicializar ele na factory também
+
+00:05:12.860 --> 00:05:15.020
+pra gente ganhar tempo então eu vou clicar
+
+00:05:15.020 --> 00:05:20.000
+aqui e vou criar o preferences service service
+
+00:05:20.460 --> 00:05:26.014
+vai ser o await preferences service service e
+
+00:05:26.014 --> 00:05:31.074
+aí o preferences service ele precisa de quê?
+
+00:05:31.455 --> 00:05:38.735
+Não está preferences service export class preferences service
+
+00:05:38.735 --> 00:05:42.020
+service que que faltou? Ah não tá certo,
+
+00:05:42.020 --> 00:05:43.700
+tem que passar só o caminho do banco
+
+00:05:43.700 --> 00:05:45.240
+de dados então a gente passa o dbpf,
+
+00:05:46.020 --> 00:05:48.260
+então lembrando aqui ele vai trabalhar com o
+
+00:05:48.260 --> 00:05:49.940
+nosso banco de dados local né, então vai
+
+00:05:49.940 --> 00:05:52.020
+ser pra 1 arquivo pra gente poder usar,
+
+00:05:52.020 --> 00:05:55.755
+que que ele está reclamando, diz que ele
+
+00:05:55.755 --> 00:05:59.435
+tá trazendo o tipo, que que ele tá
+
+00:05:59.435 --> 00:06:02.655
+reclamando, o valor do tipo não é chamável
+
+00:06:03.595 --> 00:06:05.435
+ah tá faltou passar o new né? Não
+
+00:06:05.435 --> 00:06:10.270
+é o weight new preferit Services, perfeito então
+
+00:06:10.270 --> 00:06:12.590
+agora já vou repassar isso pro nosso grafo
+
+00:06:12.590 --> 00:06:14.430
+pra gente poder usar ele daqui pra frente
+
+00:06:14.430 --> 00:06:16.270
+né? Então vai ser quem? Vai ser o
+
+00:06:16.270 --> 00:06:19.889
+preference service vou passar também o Memory service
+
+00:06:20.990 --> 00:06:24.375
+pra gente poder usálos aí então vamos lá
+
+00:06:24.375 --> 00:06:27.915
+nosso Build graph então vai ser o preferences
+
+00:06:28.375 --> 00:06:31.995
+service que vai ser do tipo preferences service,
+
+00:06:32.695 --> 00:06:36.055
+e vai ser o memory service que vai
+
+00:06:36.055 --> 00:06:38.480
+ser o nosso deixa eu ver se a
+
+00:06:38.480 --> 00:06:41.280
+gente definiu aqui no nosso memory service é
+
+00:06:41.280 --> 00:06:46.320
+o nosso memory service aqui tem que só
+
+00:06:46.320 --> 00:06:52.400
+importar belezura então teoricamente já mandamos 2 pra
+
+00:06:52.400 --> 00:06:55.625
+lá certo? Então já temos a memória do
+
+00:06:55.625 --> 00:06:59.145
+postgres e a memória do próprio sq light
+
+00:06:59.145 --> 00:07:05.225
+né? Vão fazer tarefas diferentes beleza então agora
+
+00:07:05.225 --> 00:07:07.225
+a gente já pode colocar eles pra usar
+
+00:07:07.225 --> 00:07:11.080
+né cara? Então aonde que eles entram né
+
+00:07:11.080 --> 00:07:13.340
+cara, eles vão entrar lá na nossa função
+
+00:07:13.400 --> 00:07:17.240
+compile então na função compile aqui, a gente
+
+00:07:17.240 --> 00:07:20.120
+tem o checkpointer então quem que vai ser
+
+00:07:20.120 --> 00:07:22.300
+o checkpointer? Vai ser o nosso memory service
+
+00:07:22.520 --> 00:07:25.445
+checkpointer e a gente vai ter também o
+
+00:07:26.865 --> 00:07:30.565
+nosso store, que também tá no memory service
+
+00:07:30.825 --> 00:07:32.945
+store beleza? Então a gente já tem os
+
+00:07:32.945 --> 00:07:37.080
+2, já criamos aí, e a gente pode
+
+00:07:37.080 --> 00:07:40.760
+usar o preference service também, então mas vamos
+
+00:07:40.760 --> 00:07:42.760
+deixar assim por enquanto, porque o que que
+
+00:07:42.760 --> 00:07:44.360
+vai acontecer? Repara que eu não tive que
+
+00:07:44.360 --> 00:07:47.400
+fazer qualquer tipo de configuração, então em teoria
+
+00:07:47.400 --> 00:07:49.200
+nesse momento que ele vai rolar o compile
+
+00:07:49.200 --> 00:07:51.062
+ele já vai tentar estabilizar o banco de
+
+00:07:51.062 --> 00:07:53.055
+dados rodar a migration e ver o que
+
+00:07:53.055 --> 00:07:56.014
+que tá rolando, então pra começar, eu vou
+
+00:07:56.014 --> 00:07:59.055
+dar 1 docker componpose up sem o menos
+
+00:07:59.055 --> 00:08:02.275
+d na verdade como ele já tá rodando,
+
+00:08:02.335 --> 00:08:05.620
+eu vou dar 1 down e eu vou
+
+00:08:05.620 --> 00:08:07.300
+dar 1 up só pra gente ver ele
+
+00:08:07.300 --> 00:08:09.300
+rodando aqui, por quê? Porque eu quero ver
+
+00:08:09.300 --> 00:08:11.080
+os logs eu quero ver se vai modificar
+
+00:08:11.380 --> 00:08:15.060
+alguma coisa aqui, o preferency Services que é
+
+00:08:15.060 --> 00:08:17.545
+o SQLite, eu vou deixar só aqui mas
+
+00:08:17.545 --> 00:08:19.065
+eu não vou usar ele por enquanto eu
+
+00:08:19.065 --> 00:08:22.745
+só quero ver se vai instanciar corretamente o
+
+00:08:22.745 --> 00:08:25.545
+nosso projeto. Então eu vou rodar o nosso
+
+00:08:25.545 --> 00:08:31.325
+npm teste dev os testes não vão passar,
+
+00:08:31.600 --> 00:08:33.919
+mas o objetivo é inicializálo né? Eu não
+
+00:08:33.919 --> 00:08:36.960
+sei se eu estou no projeto certo, espera
+
+00:08:36.960 --> 00:08:38.960
+aí, vou fazer o seguinte, eu vou abrir
+
+00:08:38.960 --> 00:08:42.000
+mais 1 desse cara, e vou dar 1
+
+00:08:42.000 --> 00:08:45.780
+epm runsteste dev ah entrei no projeto errado
+
+00:08:49.415 --> 00:08:53.415
+agora sim. Então beleza o teste não está
+
+00:08:53.415 --> 00:08:55.675
+passando agora ele está falando que não tem
+
+00:08:55.815 --> 00:09:00.535
+alguém exportado certo aí né? Então o aqui
+
+00:09:00.535 --> 00:09:02.134
+se eu não me engano é o tipo
+
+00:09:02.134 --> 00:09:03.620
+né? Então é só o tipo que a
+
+00:09:03.620 --> 00:09:06.500
+gente precisa não é a classe né? Então
+
+00:09:06.500 --> 00:09:13.780
+vamos colocar aqui, então memória configurada significa que
+
+00:09:13.780 --> 00:09:15.220
+se a gente vir em algum lugar aqui
+
+00:09:15.220 --> 00:09:18.275
+no banco bom como que a gente vai
+
+00:09:18.275 --> 00:09:19.955
+saber se o banco tá rodando né? Tem
+
+00:09:19.955 --> 00:09:21.635
+1 extensão no próprio VS Code que a
+
+00:09:21.635 --> 00:09:24.515
+gente pode vir aqui que chama postless então
+
+00:09:24.515 --> 00:09:26.835
+essa tem mais de 1000000 de nossa cara
+
+00:09:26.835 --> 00:09:28.915
+mais de 1000000 de instalações né? Então o
+
+00:09:28.915 --> 00:09:31.020
+que que eu fiz? Cliquei em instalar, agora
+
+00:09:31.020 --> 00:09:33.340
+ele apareceu aqui embaixo pra mim, eu vou
+
+00:09:33.340 --> 00:09:36.620
+entrar lá no nosso dockercompose, e eu vou
+
+00:09:36.620 --> 00:09:39.100
+pegar aqui olha então olha tem o a
+
+00:09:39.100 --> 00:09:41.180
+senha e tem o nome do banco então
+
+00:09:41.180 --> 00:09:43.980
+vamos clicar aqui eu vou remover esse que
+
+00:09:43.980 --> 00:09:45.500
+eu acho que ele já pegou de algum
+
+00:09:45.500 --> 00:09:48.065
+que eu já tinha e eu vou clicar
+
+00:09:48.065 --> 00:09:49.665
+com o direito dá pra clicar com o
+
+00:09:49.665 --> 00:09:52.305
+direito deixa eu ver como que a gente
+
+00:09:52.305 --> 00:09:54.464
+faz pra adicionar 1 novo né aqui ó
+
+00:09:54.464 --> 00:09:57.665
+clico no qual que é o host name
+
+00:09:57.665 --> 00:10:00.920
+então no nosso caso local host qual que
+
+00:10:00.920 --> 00:10:03.080
+é o usuário? Então o usuário normalmente do
+
+00:10:03.080 --> 00:10:06.120
+post ele se chama post eles qual que
+
+00:10:06.120 --> 00:10:08.780
+é a senha? É aquele My Secret password
+
+00:10:10.200 --> 00:10:12.495
+ou poderia copiar e colar daqui né a
+
+00:10:12.495 --> 00:10:14.915
+porta vai ser a padrão 5 4 3
+
+00:10:15.375 --> 00:10:18.175
+2 vou colocar normal sem senha e qual
+
+00:10:18.175 --> 00:10:19.535
+que é o nome do banco né então
+
+00:10:19.535 --> 00:10:22.195
+o banco vai ser esse song recomenderam aí
+
+00:10:22.655 --> 00:10:27.340
+ó aparentemente não deu certo hein? Tá, parece
+
+00:10:27.340 --> 00:10:30.160
+que a autenticação do post não foi legal.
+
+00:10:32.140 --> 00:10:33.500
+Será que eu errei na hora de escrever
+
+00:10:33.500 --> 00:10:37.100
+o password aqui? Vou cancelar então, vou colocar
+
+00:10:37.100 --> 00:10:41.985
+de novo, então localhost não não espera aí
+
+00:10:42.005 --> 00:10:45.885
+host name mesmo localhost user post e a
+
+00:10:45.885 --> 00:10:47.805
+senha a senha que está ali vamos ver
+
+00:10:47.805 --> 00:10:51.325
+se vai agora standard oh agora sim agora
+
+00:10:51.325 --> 00:10:52.925
+ele até listou as as bases de dados
+
+00:10:52.925 --> 00:10:55.585
+pra gente então é o song recomender e
+
+00:10:55.950 --> 00:10:59.150
+enter beleza então a gente já sabe o
+
+00:10:59.150 --> 00:11:00.750
+que que tem lá cara vamos ver se
+
+00:11:00.750 --> 00:11:02.590
+ele criou alguma coisa olha o tanto de
+
+00:11:02.590 --> 00:11:05.230
+coisa que ele já fez cara já criou
+
+00:11:05.230 --> 00:11:07.150
+tudo pra nós então o que que tem
+
+00:11:07.150 --> 00:11:10.515
+aí ó ele tem os checkpoints ele tem
+
+00:11:10.515 --> 00:11:13.875
+as migrations ,right e tem a store então
+
+00:11:13.875 --> 00:11:15.395
+se eu clicar com direito e dar 1
+
+00:11:15.395 --> 00:11:17.714
+select aqui ó a gente pode ver que
+
+00:11:17.714 --> 00:11:20.595
+não tem nada cadastrado ainda ele só basicamente
+
+00:11:20.595 --> 00:11:24.090
+criou as nossas tabelas né Então simplesmente ele
+
+00:11:24.090 --> 00:11:26.390
+não criou mais nada tá tudo vazio então
+
+00:11:26.570 --> 00:11:28.810
+perfeito vamos tentar rodar o nosso projeto agora
+
+00:11:28.810 --> 00:11:32.090
+pra ver se vai funcionar então ele já
+
+00:11:32.090 --> 00:11:35.130
+criou nesse início aí as tabelas mas como
+
+00:11:35.130 --> 00:11:36.890
+não teve chat ainda pode ser que ele
+
+00:11:36.890 --> 00:11:38.625
+não criou nada pra gente então vou dar
+
+00:11:38.625 --> 00:11:42.964
+1 empm runsteste dev ele inicializou a memória
+
+00:11:44.065 --> 00:11:46.384
+e agora vai começar a travar nos testes
+
+00:11:46.384 --> 00:11:49.345
+a gente não tem nada configurado lá mas
+
+00:11:49.345 --> 00:11:50.865
+beleza o que eu queria ver é se
+
+00:11:50.865 --> 00:11:52.980
+ele ia criar as tabelas se ele ia
+
+00:11:52.980 --> 00:11:56.360
+ter as configurações certinhas e assim por diante.
+
+00:11:57.940 --> 00:11:59.220
+1 1 outro teste que a gente pode
+
+00:11:59.220 --> 00:12:02.260
+fazer agora é rodar o lang graph no
+
+00:12:02.260 --> 00:12:04.260
+surv pra ele abrir na web e a
+
+00:12:04.260 --> 00:12:06.895
+gente tentar fazer alguma pergunta lá e ver
+
+00:12:06.895 --> 00:12:11.295
+se ele vai responder então sei lá olá
+
+00:12:11.295 --> 00:12:15.055
+sou seu assistente musical me conta seu nome
+
+00:12:15.055 --> 00:12:18.515
+então me chamo Eric sei lá e gosto
+
+00:12:18.950 --> 00:12:22.410
+de 1 axé já pensou? Eric do multiverso
+
+00:12:22.470 --> 00:12:25.110
+gostando de 1 axé mano pô dança do
+
+00:12:25.110 --> 00:12:26.950
+ventre mano nem sabia que dança do ventre
+
+00:12:26.950 --> 00:12:30.470
+tinha então depois de rodar a pergunta o
+
+00:12:30.470 --> 00:12:32.214
+que que a gente espera é que o
+
+00:12:32.214 --> 00:12:34.935
+histórico seja salvo né o checkpoints aqui seja
+
+00:12:34.935 --> 00:12:37.095
+salvo no nosso posts então agora se eu
+
+00:12:37.095 --> 00:12:38.935
+rodar 1 select aqui a gente já vai
+
+00:12:38.935 --> 00:12:41.995
+ver que tem dados né então checkpoint select
+
+00:12:42.055 --> 00:12:44.295
+top 1000 a gente já vai ver que
+
+00:12:44.295 --> 00:12:48.210
+tem bastante dados inclusive dados internos do nosso
+
+00:12:48.210 --> 00:12:49.810
+land chang né então a gente só tá
+
+00:12:49.810 --> 00:12:52.690
+salvando o histórico com as informações dos próprios
+
+00:12:52.690 --> 00:12:55.030
+clientes lá no post então você pode navegar
+
+00:12:55.410 --> 00:12:57.090
+ver que que tem nos rites e tem
+
+00:12:57.090 --> 00:12:59.775
+bastante informação aí mas ainda isso aqui não
+
+00:12:59.775 --> 00:13:02.175
+é a nossa memória né não é as
+
+00:13:02.175 --> 00:13:04.915
+preferências do usuário que a gente quer armazenar
+
+00:13:05.775 --> 00:13:07.775
+então tá 1 vez que o histórico já
+
+00:13:07.775 --> 00:13:09.555
+está lá no Post X a gente já
+
+00:13:09.615 --> 00:13:11.215
+pode começar a mover cara já pode ir
+
+00:13:11.215 --> 00:13:13.950
+pros próximos passos que é realmente começar a
+
+00:13:13.950 --> 00:13:18.350
+salvar aí as preferências do usuário então voltando
+
+00:13:18.350 --> 00:13:21.230
+pro nosso chat node a gente já tem
+
+00:13:21.230 --> 00:13:24.430
+o llm client aqui e a gente vai
+
+00:13:24.430 --> 00:13:31.115
+também precisar do nosso preferences service que vai
+
+00:13:31.115 --> 00:13:37.595
+ser do tipo preferences service perfeito então só
+
+00:13:37.595 --> 00:13:40.074
+vamos adicionar lá no nosso graph para mandar
+
+00:13:40.074 --> 00:13:44.010
+esse dado certinho então aqui a gente só
+
+00:13:44.010 --> 00:13:48.570
+repassa o nosso preference service e agora a
+
+00:13:48.570 --> 00:13:51.290
+gente começa a usar ou seja a IA
+
+00:13:51.290 --> 00:13:53.210
+extraiu a informação e agora a gente precisa
+
+00:13:53.210 --> 00:13:57.305
+guardar esses dados de preferência dos usuários a
+
+00:13:57.305 --> 00:14:00.345
+gente vê a memória funcionando na real eu
+
+00:14:00.345 --> 00:14:02.444
+vou deixar isso aqui por enquanto assim porque
+
+00:14:02.665 --> 00:14:04.504
+nessa etapa a gente não vai salvar nada
+
+00:14:04.504 --> 00:14:06.425
+nessa etapa a gente só obtém os dados
+
+00:14:06.425 --> 00:14:09.260
+de preferência então eu vou passar pro próximo
+
+00:14:09.260 --> 00:14:11.420
+item que é salvar essas preferências e a
+
+00:14:11.420 --> 00:14:14.460
+gente poder visualizar elas funcionando então na nossa
+
+00:14:14.460 --> 00:14:16.700
+próxima etapa do nosso gráfico aqui a gente
+
+00:14:16.700 --> 00:14:19.820
+tem o save preferences então pra salvar a
+
+00:14:19.820 --> 00:14:23.335
+gente passa esse preferences service e passa lá
+
+00:14:23.335 --> 00:14:30.455
+então preference service preference service ou seja passou
+
+00:14:30.455 --> 00:14:33.255
+no nosso gráfico a gente já entendeu lá
+
+00:14:33.255 --> 00:14:36.540
+que existe o objeto de preferências a gente
+
+00:14:37.000 --> 00:14:39.240
+simplesmente vai ser redirecionado né se tem esse
+
+00:14:39.240 --> 00:14:41.720
+save preferences para frente a gente só vai
+
+00:14:41.720 --> 00:14:44.600
+ser redirecionado eu acho que aqui a gente
+
+00:14:44.600 --> 00:14:49.400
+colocou como padrão sem resumo então resumo tá
+
+00:14:49.400 --> 00:14:51.115
+tudo bem mas a lá a gente já
+
+00:14:51.115 --> 00:14:53.195
+tem de preferências ou seja se a IA
+
+00:14:53.195 --> 00:14:55.035
+já retornou pra gente que deve salvar as
+
+00:14:55.035 --> 00:14:58.154
+preferências então ele vai cair nas preferências aqui
+
+00:14:58.154 --> 00:15:00.795
+a gente já pode salvar em memória essa
+
+00:15:00.795 --> 00:15:04.570
+bonitão Beleza então vamos lá mano agora mais
+
+00:15:04.570 --> 00:15:09.450
+fácil né? A gente primeiro verifica se o
+
+00:15:09.450 --> 00:15:12.490
+nosso state né então se o state não
+
+00:15:12.490 --> 00:15:14.570
+precisa né se não tem nada de de
+
+00:15:14.570 --> 00:15:17.564
+extração a gente só vai retornar 1 objeto
+
+00:15:17.564 --> 00:15:20.204
+vazio. Senão, aí a gente pode pegar o
+
+00:15:20.204 --> 00:15:26.365
+user ID do nosso né? Então o aí
+
+00:15:26.365 --> 00:15:29.345
+é basicamente do próprio né? Do próprio framework.
+
+00:15:29.769 --> 00:15:32.329
+Eu pego esse user id que tá vindo
+
+00:15:32.329 --> 00:15:35.130
+dele se por alguma razão não tem no
+
+00:15:35.130 --> 00:15:39.050
+contexto dele né cara a gente vai pegar
+
+00:15:39.050 --> 00:15:43.545
+do state ponto user id se também não
+
+00:15:43.545 --> 00:15:45.465
+tiver por alguma razão aí deve ter né
+
+00:15:45.465 --> 00:15:47.145
+a gente vai passar 1 ano então é
+
+00:15:47.145 --> 00:15:49.225
+tipo 1 usuário desconhecido né mas mesmo que
+
+00:15:49.225 --> 00:15:51.625
+seja 1 usuário desconhecido a gente vai guardar
+
+00:15:51.625 --> 00:15:53.865
+ele geralmente esse caso aqui a gente faz
+
+00:15:53.865 --> 00:15:57.145
+mais por conta do do estúdio né lá
+
+00:15:57.145 --> 00:16:00.600
+do chat que pode vim diferente perfeito feito
+
+00:16:00.600 --> 00:16:02.199
+isso a gente já tem as preferências em
+
+00:16:02.199 --> 00:16:04.139
+mãos a gente já tem usuário é só
+
+00:16:04.279 --> 00:16:08.300
+a gente emergirar essas configurações então merge preferences
+
+00:16:08.600 --> 00:16:12.120
+então a gente vai passar 0EA gente passa
+
+00:16:12.120 --> 00:16:16.955
+o state extracted preferences ah Eric eu não
+
+00:16:16.955 --> 00:16:18.395
+lembro o que que tem nesse objeto né
+
+00:16:18.395 --> 00:16:20.015
+cara essa aqui foi 1 função que eu
+
+00:16:20.155 --> 00:16:22.635
+criei que já tem lá pra emergirar tudo
+
+00:16:22.635 --> 00:16:25.595
+que a IAI já sabe e sempre substituir
+
+00:16:25.595 --> 00:16:27.115
+o que é velho pelo novo né então
+
+00:16:27.115 --> 00:16:28.795
+ele já manda aí então o userid precisa
+
+00:16:28.795 --> 00:16:31.130
+ser em string que que ele tá reclamando
+
+00:16:31.190 --> 00:16:34.170
+aqui que ele pode ser 1 objeto né
+
+00:16:35.430 --> 00:16:36.950
+então eu vou fazer o seguinte eu vou
+
+00:16:36.950 --> 00:16:39.430
+sempre transformar ele em string eu não sei
+
+00:16:39.430 --> 00:16:41.190
+quando que ele vem com objeto mas pelos
+
+00:16:41.190 --> 00:16:43.155
+meus testes ele sempre vem como string né
+
+00:16:43.235 --> 00:16:44.755
+que é nesse caso aqui que ele pode
+
+00:16:44.755 --> 00:16:49.155
+vim como desconhecido não sei enfim perfeito com
+
+00:16:49.155 --> 00:16:51.655
+isso aparentemente é o que a gente necessita
+
+00:16:51.715 --> 00:16:54.855
+então agora a gente traz esses track preferences
+
+00:16:55.155 --> 00:16:57.635
+commander defined então a gente simplesmente limpa ele
+
+00:16:57.635 --> 00:16:58.980
+a gente tá falando pra ele cara a
+
+00:16:58.980 --> 00:17:00.500
+gente já extraiu a gente já guardou as
+
+00:17:00.500 --> 00:17:03.560
+preferências limpa ele que a gente não precisa
+
+00:17:04.020 --> 00:17:07.300
+mais dele então beleza vamos analisar o gráfico
+
+00:17:07.300 --> 00:17:10.500
+então então veio pro chat o chat falou
+
+00:17:10.500 --> 00:17:14.095
+pra fazer as preferências guardou as preferências no
+
+00:17:14.095 --> 00:17:17.214
+SQLite que vai estar aqui no arquivo já
+
+00:17:17.214 --> 00:17:19.775
+já né quando a gente for reutilizar e
+
+00:17:19.775 --> 00:17:22.255
+verificar a execução dele então vou fazer o
+
+00:17:22.255 --> 00:17:25.935
+seguinte eu vou lá no nosso chat vou
+
+00:17:25.935 --> 00:17:28.919
+criar 1 nova thread vou tentar conversar com
+
+00:17:28.919 --> 00:17:35.000
+ele então olá sou Eric Wende tenho 30
+
+00:17:35.000 --> 00:17:40.039
+anos então ele veio já respondeu que som
+
+00:17:40.039 --> 00:17:45.035
+que você curte e ó merge preferences ele
+
+00:17:45.035 --> 00:17:47.275
+não entendeu né? Parece que teve alguma função
+
+00:17:47.275 --> 00:17:51.595
+aí que falhou. Será que a gente esqueceu
+
+00:17:51.595 --> 00:17:54.555
+de passar pro safe lá no graph? Vamos
+
+00:17:54.555 --> 00:18:01.730
+ver se foi o save tá aqui deixa
+
+00:18:01.730 --> 00:18:02.929
+eu ver se ele vai mostrar pra gente
+
+00:18:02.929 --> 00:18:07.890
+o erro aqui embaixo é então é no
+
+00:18:07.890 --> 00:18:14.115
+nosso save preference service merge preference parece que
+
+00:18:14.115 --> 00:18:16.514
+esse cara aqui não recebeu então vamos lá
+
+00:18:16.514 --> 00:18:20.595
+no graph é isso mesmo não aqui tá
+
+00:18:20.595 --> 00:18:27.200
+no template e aqui está no nosso projeto
+
+00:18:27.200 --> 00:18:29.520
+mesmo oh ah pode ser que no não
+
+00:18:29.520 --> 00:18:31.200
+tenha mandado ah na verdade eu esqueci de
+
+00:18:31.200 --> 00:18:33.919
+salvar eu não salvei nenhum e outra oh
+
+00:18:33.919 --> 00:18:38.275
+agora eu salvei vamos ver então atualizou e
+
+00:18:38.275 --> 00:18:40.115
+eu vou mandar de novo vou criar até
+
+00:18:40.115 --> 00:18:41.875
+1 nova thread só pra gente ver se
+
+00:18:41.875 --> 00:18:44.035
+ele vai funcionar se não vai dar nenhum
+
+00:18:44.035 --> 00:18:45.975
+erro né então ele já retornou o dado
+
+00:18:48.755 --> 00:18:50.515
+então ele já entendeu que eu tenho 30
+
+00:18:50.515 --> 00:18:53.390
+anos e o que que eu espero não
+
+00:18:53.390 --> 00:18:56.350
+deu nenhum tipo de erro mas eu espero
+
+00:18:56.350 --> 00:18:58.510
+que ele já comece a ter pelo menos
+
+00:18:58.510 --> 00:19:01.790
+1 sq light aqui né deveria ter vamos
+
+00:19:01.790 --> 00:19:04.770
+ver ó aparentemente o prefaches está aqui agora
+
+00:19:05.735 --> 00:19:08.375
+Ah inclusive eu tenho 1 extensão cara do
+
+00:19:08.375 --> 00:19:10.635
+do SQL Light aqui também ó SQL Light
+
+00:19:12.375 --> 00:19:14.775
+que é esse SQLite então você pode instalar
+
+00:19:14.775 --> 00:19:18.075
+ele pra você conseguir visualizar também então aparentemente
+
+00:19:18.215 --> 00:19:22.000
+está aqui ó user preferences então o nome
+
+00:19:22.000 --> 00:19:25.360
+Eric oh funcionou legal hein oh tem o
+
+00:19:25.360 --> 00:19:28.080
+nome e tem a idade mas repara não
+
+00:19:28.080 --> 00:19:29.520
+tem o user porque a gente está fazendo
+
+00:19:29.520 --> 00:19:31.360
+lá pelo chat oh tem a data de
+
+00:19:31.360 --> 00:19:34.345
+atualização mas repara não tem de banda não
+
+00:19:34.345 --> 00:19:35.945
+tem então por exemplo posso chegar lá e
+
+00:19:35.945 --> 00:19:37.465
+falar cara eu gosto muito de Iron Maiden
+
+00:19:37.465 --> 00:19:44.985
+ó gosto muito de Iron Maiden o que
+
+00:19:44.985 --> 00:19:49.245
+me recomenda o que me recomenda nessa área
+
+00:19:49.740 --> 00:19:51.920
+sei lá aí você vai trocando ideia né?
+
+00:19:52.220 --> 00:19:55.920
+Então aí 1 ideia lendária 1 escolha perfeita
+
+00:19:56.780 --> 00:19:59.740
+retornou vamos ver se ele atualizou né eu
+
+00:19:59.740 --> 00:20:01.980
+acho que a gente consegue ver dar 1
+
+00:20:01.980 --> 00:20:05.195
+refresh em algum lugar aqui não não sei
+
+00:20:05.195 --> 00:20:06.735
+se eu tenho que clicar em outra tabela
+
+00:20:07.195 --> 00:20:10.395
+ó vamos ver se ele atualizou aparentemente não
+
+00:20:10.395 --> 00:20:13.115
+eu vou fechar vamos abrir esse preferences de
+
+00:20:13.115 --> 00:20:18.075
+novo aí eu vou entrar agora tem 2
+
+00:20:18.075 --> 00:20:21.150
+preferências né E agora você pode ver olha
+
+00:20:21.150 --> 00:20:25.309
+lá top top top Iron Maiden 1 coisa
+
+00:20:25.309 --> 00:20:27.150
+que eu quero verificar aqui no chat é
+
+00:20:27.150 --> 00:20:31.169
+se a memória está aqui também oh. Aparentemente
+
+00:20:31.309 --> 00:20:32.915
+não eu não lembro que que tem que
+
+00:20:32.915 --> 00:20:35.275
+fazer pra aparecer nesse chat aqui também mas
+
+00:20:35.275 --> 00:20:37.674
+eu lembro que ele aparece aqui também mas
+
+00:20:37.674 --> 00:20:40.715
+beleza já temos aí então as preferências sendo
+
+00:20:40.715 --> 00:20:43.794
+salvo no SQLite já temos histórico sendo salvo
+
+00:20:43.794 --> 00:20:45.674
+no post X SQL deixa eu fazer 1
+
+00:20:45.674 --> 00:20:47.934
+teste de atualizar isso aqui pra gente ver
+
+00:20:50.049 --> 00:20:52.770
+Perfeito então as preferências já sendo salva agora
+
+00:20:52.770 --> 00:20:54.289
+fica mais fácil né? Então o que que
+
+00:20:54.289 --> 00:20:55.649
+a gente pode fazer? A gente já pode
+
+00:20:55.649 --> 00:20:58.450
+chegar lá no primeiro ChatNode e a gente
+
+00:20:58.450 --> 00:21:01.649
+falar pra ele usar esse essas preferências como
+
+00:21:01.649 --> 00:21:04.495
+contexto né pra poder responder o cliente então
+
+00:21:04.495 --> 00:21:06.755
+a gente vai lá no chatnode de novo
+
+00:21:07.455 --> 00:21:09.934
+e agora a gente vai pegar e vai
+
+00:21:09.934 --> 00:21:11.375
+fazer algo similar lá como a gente fez
+
+00:21:11.375 --> 00:21:14.174
+então vamos pegar esse userid então agora a
+
+00:21:14.174 --> 00:21:16.255
+gente já sabe o padrão vamos pegar do
+
+00:21:16.255 --> 00:21:22.030
+runtime vamos pegar o contexto e vamos pegar
+
+00:21:22.650 --> 00:21:27.290
+user id ou a gente pega o state
+
+00:21:27.290 --> 00:21:32.885
+user id ou ferrou e é un now
+
+00:21:33.665 --> 00:21:37.925
+né então eu vou pegar o nosso usercontext
+
+00:21:39.025 --> 00:21:41.105
+agora agora ele vai ter contexto né cara
+
+00:21:41.105 --> 00:21:42.945
+agora se a gente inicializar 1 projeto do
+
+00:21:42.945 --> 00:21:45.490
+0 ele tem que ter contexto então o
+
+00:21:45.490 --> 00:21:47.670
+contexto vai ser quem? O stage ponto context
+
+00:21:49.010 --> 00:21:54.290
+então vai ser usercontext ou se não tiver
+
+00:21:54.290 --> 00:21:56.690
+aí a gente pode pedir direto do banco
+
+00:21:56.690 --> 00:21:58.450
+de dados então eu vou criar aqui 1
+
+00:21:58.450 --> 00:22:01.615
+função na verdade não vou nem criar a
+
+00:22:01.615 --> 00:22:03.375
+função né? A gente pode usar direto então
+
+00:22:03.375 --> 00:22:05.615
+se não existir o contexto já no estado
+
+00:22:05.615 --> 00:22:08.515
+na conversação a gente vai no preferences service
+
+00:22:09.055 --> 00:22:11.615
+e a gente pega o basic info e
+
+00:22:11.615 --> 00:22:15.600
+aí a gente passa sempre o userID beleza?
+
+00:22:15.820 --> 00:22:18.620
+Putz agora ficou mais legal hein? Agora que
+
+00:22:18.620 --> 00:22:20.700
+que ele reclamou do user context acho que
+
+00:22:20.700 --> 00:22:22.960
+tem que passar 1 await né? Então aqui
+
+00:22:23.179 --> 00:22:29.175
+await beleza eu vou colocar agora 1 breakpoint
+
+00:22:29.475 --> 00:22:32.915
+agora e vou salvar pra gente ver se
+
+00:22:32.915 --> 00:22:34.275
+ele para aí acho que vai ser melhor
+
+00:22:34.275 --> 00:22:36.675
+a gente executar vou tirar ele do do
+
+00:22:36.675 --> 00:22:39.795
+Langraph e vou fazer o seguinte eu vou
+
+00:22:39.795 --> 00:22:42.115
+rodar na verdade os outros scripts que a
+
+00:22:42.115 --> 00:22:45.150
+gente tem pra testar tipo cliente individual, então
+
+00:22:45.150 --> 00:22:46.870
+por exemplo tem esse Chat Eric Wayne então
+
+00:22:46.870 --> 00:22:48.470
+eu vou rodar ele, em p m run
+
+00:22:48.470 --> 00:22:52.990
+Chat Eric Wayne então ó ele falou digite
+
+00:22:52.990 --> 00:22:55.650
+as suas mensagens ele não tem qualquer informação
+
+00:22:55.870 --> 00:22:59.695
+antes ó eu quero descobrir sobre você ele
+
+00:22:59.695 --> 00:23:01.695
+criou 1 id pra thread e tal então
+
+00:23:01.695 --> 00:23:08.755
+beleza sei lá curto, dreamfeatre, e me chamo,
+
+00:23:09.615 --> 00:23:14.390
+Eric Então o que que a gente espera
+
+00:23:14.390 --> 00:23:16.470
+que ele faça ele salve o Dreamfhere como
+
+00:23:16.470 --> 00:23:19.030
+banda e entenda que o Eric é o
+
+00:23:19.030 --> 00:23:21.190
+nome do cliente né e aí a gente
+
+00:23:21.190 --> 00:23:24.309
+já fica bem legal ó então ó Eric
+
+00:23:24.309 --> 00:23:26.710
+que massa Dreamfhere é 1 banda então ele
+
+00:23:26.710 --> 00:23:29.144
+já entendeu e assim por diante se a
+
+00:23:29.144 --> 00:23:31.865
+gente for no banco de dados agora a
+
+00:23:31.865 --> 00:23:33.625
+gente tem esse será que tem alguma coisa
+
+00:23:33.625 --> 00:23:35.565
+nesse é que a gente não está usando
+
+00:23:35.625 --> 00:23:37.784
+o post como né a gente está usando
+
+00:23:37.784 --> 00:23:40.350
+o sqlite como mas poderia usar ele também
+
+00:23:40.350 --> 00:23:42.270
+mas aqui eu espero que que tem o
+
+00:23:42.270 --> 00:23:44.990
+Eric Wendell também né então tem os trade
+
+00:23:44.990 --> 00:23:47.710
+aqui vamos ver os últimos se tem esse
+
+00:23:47.710 --> 00:23:49.710
+Eric Wende né que fomos rodando teste ele
+
+00:23:49.710 --> 00:23:53.150
+saiu criando então Eric Wendell Eric Wendell e
+
+00:23:53.150 --> 00:23:56.524
+ele foi criando cada aí do nosso histórico
+
+00:23:56.664 --> 00:23:59.465
+também beleza? Se a gente olhar no nosso
+
+00:23:59.465 --> 00:24:01.465
+SQLite tem que ter ele também né? Então
+
+00:24:01.465 --> 00:24:04.505
+vamos lá no preferences agora peço que tem
+
+00:24:04.505 --> 00:24:08.044
+3 e agora eu tenho 1 tá vendo
+
+00:24:08.264 --> 00:24:12.060
+Eric Wendell Eric ou seja isso significa que
+
+00:24:12.060 --> 00:24:14.300
+se eu encerrar esse chat então dá 1
+
+00:24:14.300 --> 00:24:16.640
+control c aqui e eu inicializar de novo
+
+00:24:17.580 --> 00:24:19.980
+ele já vai ter que ler aí esse
+
+00:24:19.980 --> 00:24:21.580
+histórico que eu já tenho né ele já
+
+00:24:21.580 --> 00:24:23.570
+vai ter que saber aí quem que é
+
+00:24:23.570 --> 00:24:27.895
+esse cliente específico estou super animado na empolgação
+
+00:24:28.115 --> 00:24:29.475
+me diz aí qual o seu nome então
+
+00:24:29.475 --> 00:24:32.215
+a gente ainda não enviou aí essa informação
+
+00:24:32.355 --> 00:24:33.955
+antes de iniciar esse chat né, então a
+
+00:24:33.955 --> 00:24:36.755
+gente pode fazer isso, então repara 1 coisa
+
+00:24:36.755 --> 00:24:39.580
+aqui a gente tem nossa factory a gente
+
+00:24:39.580 --> 00:24:42.380
+tem aí as informações do preference service mas
+
+00:24:42.380 --> 00:24:44.060
+eu coloquei 1 dado mocado né? A gente
+
+00:24:44.060 --> 00:24:47.840
+pode colocar realmente o nosso preference service aí
+
+00:24:48.140 --> 00:24:50.700
+então o preference service a gente já sabe
+
+00:24:50.700 --> 00:24:52.635
+como a gente distancia na na verdade é
+
+00:24:52.635 --> 00:24:55.195
+só repassar ele né? Já estava aqui é
+
+00:24:55.195 --> 00:24:57.435
+só repassar que tira aquele dado mocado que
+
+00:24:57.435 --> 00:25:01.435
+eu deixei por lá. Então beleza ele vai
+
+00:25:01.435 --> 00:25:04.415
+repassar ele provavelmente vamos ver se na index
+
+00:25:06.000 --> 00:25:08.320
+ele já chama esse cara pra alguma razão
+
+00:25:08.320 --> 00:25:11.620
+né antes então ele chama aqui preference service
+
+00:25:12.240 --> 00:25:15.060
+e olha ele tenta pegar o dado atualizado
+
+00:25:15.200 --> 00:25:19.285
+do cliente então teoricamente é pra pegar Vamos
+
+00:25:19.285 --> 00:25:22.005
+ver agora então vou rodar ele de primeiro
+
+00:25:22.005 --> 00:25:24.565
+e eu quero que ele traga o histórico
+
+00:25:24.565 --> 00:25:28.825
+das preferências desse cliente olha funcionou informações carregadas
+
+00:25:29.285 --> 00:25:32.870
+trouxe as bandas favoritas trouxe o contexto e
+
+00:25:32.870 --> 00:25:34.710
+ó e ele já foi aprendendo com o
+
+00:25:34.710 --> 00:25:36.710
+cliente né então eu posso perguntar pra ele
+
+00:25:36.710 --> 00:25:42.870
+aqui o que você sabe de mim? Então
+
+00:25:42.870 --> 00:25:44.549
+como a gente já tem num contexto já
+
+00:25:44.549 --> 00:25:46.230
+tem histórico dele ele vai falar eu vou
+
+00:25:46.230 --> 00:25:48.544
+te lembrar você é o Eric né? Conversamos
+
+00:25:48.605 --> 00:25:50.684
+antes, você gosta do driftware olha que legal
+
+00:25:50.684 --> 00:25:53.965
+né cara, é personalização mesmo pra você usar
+
+00:25:53.965 --> 00:25:56.125
+nos seus projetos e usar aí pra frente
+
+00:25:56.125 --> 00:25:57.245
+então acho que a única coisa que eu
+
+00:25:57.245 --> 00:25:59.245
+mudaria aqui é não ter 2 bancos de
+
+00:25:59.245 --> 00:26:01.565
+dados diferentes né deixa tudo no post eles
+
+00:26:01.565 --> 00:26:05.659
+aí fica melhor pra gente visualizar perfeito então
+
+00:26:05.659 --> 00:26:07.740
+o histórico já tá ok, o histórico de
+
+00:26:07.740 --> 00:26:11.340
+preferências já tá salvando a lista e agora
+
+00:26:11.340 --> 00:26:14.460
+vem nossa última etapa pra essa demonstração que
+
+00:26:14.460 --> 00:26:15.931
+é a gente fazer 1 resumo aí da
+
+00:26:15.931 --> 00:26:16.059
+nossa mensagem né pra gente guardar em memória
+
+00:26:16.059 --> 00:26:17.405
+e a gente reutilizar nos outros projetos. Mensagem
+
+00:26:19.465 --> 00:26:19.883
+né pra gente guardar em memória e a
+
+00:26:19.883 --> 00:26:20.031
+gente reutilizar nos outros projetos. Então vamos rodar
+
+00:26:20.031 --> 00:26:24.921
+esses testes 1 última vez pra gente ver
+
+00:26:24.921 --> 00:26:27.881
+se está tudo funcionando, e se precisa de
+
+00:26:27.881 --> 00:26:29.625
+qualquer operação a mais né então eu estou
+
+00:26:29.625 --> 00:26:33.050
+rodando aí vamos ver. Lembrando que né a
+
+00:26:33.050 --> 00:26:35.290
+gente tá usando os modelos gratuitos né então
+
+00:26:35.290 --> 00:26:37.470
+os testes aqui podem não ser tão determinísticos
+
+00:26:37.770 --> 00:26:39.850
+né então se não funcionar da primeira vez
+
+00:26:39.850 --> 00:26:41.610
+roda mais 1 e vamos ver se os
+
+00:26:41.610 --> 00:26:48.665
+testes passam. Legal demais hein? Então, aparentemente nosso
+
+00:26:48.665 --> 00:26:51.145
+projeto está quase pronto né? Nesse momento a
+
+00:26:51.145 --> 00:26:53.545
+gente já tem as preferências salvos, e agora
+
+00:26:53.545 --> 00:26:55.385
+a gente só vai implementar esse resumo de
+
+00:26:55.385 --> 00:26:57.625
+conversas que nem no teste eu coloquei né?
+
+00:26:57.625 --> 00:27:00.059
+Que na verdade é só pra gente manter
+
+00:27:00.059 --> 00:27:03.260
+as conversas pequenas, que que fizemos nessa aula
+
+00:27:03.260 --> 00:27:05.100
+cara? Agora a gente ativou o lado de
+
+00:27:05.100 --> 00:27:08.460
+memória do negócio, então todo o histórico de
+
+00:27:08.460 --> 00:27:11.500
+conversação do cliente vai ser armazenado no postless
+
+00:27:11.500 --> 00:27:13.815
+então a gente tem, que que é os
+
+00:27:13.815 --> 00:27:16.875
+metadados até do do pra gente poder recuperar
+
+00:27:16.935 --> 00:27:20.215
+recuperar o histórico de mensagens resumir se a
+
+00:27:20.215 --> 00:27:22.055
+gente quiser a partir dele e a gente
+
+00:27:22.055 --> 00:27:26.010
+também tem agora as preferências sendo extraídas automaticamente
+
+00:27:26.470 --> 00:27:28.390
+da AI a partir da conversa que ela
+
+00:27:28.390 --> 00:27:29.910
+tá tendo com o cliente pra que ela
+
+00:27:29.910 --> 00:27:32.550
+conheça cada vez melhor o cliente e claro
+
+00:27:32.550 --> 00:27:35.938
+faça perguntas a partir das preferências dele. Espero
+
+00:27:35.938 --> 00:27:37.958
+que essa aula tenha super às suas expectativas
+
+00:27:38.418 --> 00:27:40.018
+eu sou Eric Uinha e te vejo no
+
+00:27:40.018 --> 00:27:40.758
+próximo vídeo

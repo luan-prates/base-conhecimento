@@ -1,0 +1,870 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:07.620
+Pessoal, tudo bem? Então agora nós vamos para o gabarito do Laboratório 23. Ou seja,
+
+2
+00:00:08.560 --> 00:00:12.700
+chegou o momento que a gente vai revisar o laboratório.
+
+3
+00:00:13.060 --> 00:00:15.260
+E a nossa missão, só para lembrar,
+
+4
+00:00:15.340 --> 00:00:17.660
+era tirar o servidor MCP do ambiente local,
+
+5
+00:00:17.880 --> 00:00:21.320
+que é o STDIO, e colocar numa arquitetura realista de produção.
+
+6
+00:00:21.980 --> 00:00:24.380
+E a gente tem que prestar atenção em uma coisa,
+
+7
+00:00:24.420 --> 00:00:26.560
+que não basta simplesmente rodar em um container.
+
+8
+00:00:27.440 --> 00:00:29.860
+Produção exige um gateway especializado,
+
+9
+00:00:30.320 --> 00:00:33.060
+e no caso aqui nós estamos usando o Docker MCP
+
+10
+00:00:33.060 --> 00:00:36.960
+Gateway que tenha controle rigoroso de todas expostas,
+
+11
+00:00:36.980 --> 00:00:38.840
+isolamento e rastreabilidade total.
+
+12
+00:00:39.500 --> 00:00:44.640
+E o desafio de vocês era implementar as métricas de segurança de forma end-to-end, tá?
+
+13
+00:00:45.470 --> 00:00:48.430
+Bem, então vamos ver como vocês deveriam ter
+
+14
+00:00:48.430 --> 00:00:52.710
+implementado essas defesas direto nas camadas de infraestrutura.
+
+15
+00:00:52.710 --> 00:00:54.450
+Vamos primeiro abrir o arquivo DOCX, tá?
+
+16
+00:00:56.210 --> 00:00:59.340
+Então, pessoal, olha só.
+
+17
+00:01:00.580 --> 00:01:05.140
+Notem que no topo do arquivo nós começamos definindo o multistage build.
+
+18
+00:01:05.580 --> 00:01:08.300
+E esse multistage build, pessoal,
+
+19
+00:01:08.500 --> 00:01:13.160
+ele é importante porque a gente vai separar muito
+
+20
+00:01:13.160 --> 00:01:18.920
+claro a parte de compilação e subida da aplicação.
+
+21
+00:01:20.820 --> 00:01:24.320
+das dependências e suas dependências, tá?
+
+22
+00:01:24.440 --> 00:01:28.080
+E da definição que a gente vai ter aqui sobre responsabilidades e acesso,
+
+23
+00:01:28.400 --> 00:01:32.440
+desculpa, autorização e acesso de usuário,
+
+24
+00:01:32.540 --> 00:01:36.660
+tá? Que seria referente à lógica 1, tá? Então, vamos lá.
+
+25
+00:01:36.720 --> 00:01:39.760
+Então, no primeiro estágio, que eu chamei de builder, tá?
+
+26
+00:01:40.580 --> 00:01:43.540
+Nós estamos instalando as dependências fazendo o cache
+
+27
+00:01:43.540 --> 00:01:45.000
+do PIP para acelerar os builds,
+
+28
+00:01:45.100 --> 00:01:47.620
+tá? Então, já a partir da linha 34,
+
+29
+00:01:50.590 --> 00:01:54.850
+a gente tem o runtime, tá? E no caso seguinte,
+
+30
+00:01:54.910 --> 00:01:58.730
+nós copiamos apenas o código da aplicação e as dependências já instaladas,
+
+31
+00:01:58.810 --> 00:02:02.270
+deixando a imagem realmente mínima e livre de compiladores
+
+32
+00:02:02.270 --> 00:02:04.470
+ou ferramentas de build desnecessárias em produção,
+
+33
+00:02:04.770 --> 00:02:10.150
+tá? Até para evitar maiores problemas e ataques, tá bom? Beleza? Então, né?
+
+34
+00:02:11.330 --> 00:02:15.350
+Então vamos lá. Primeira parte, build. Segunda parte,
+
+35
+00:02:15.450 --> 00:02:18.650
+é o que nós vamos subir, tá?
+
+36
+00:02:21.800 --> 00:02:24.000
+E descendo para a primeira métrica, pessoal,
+
+37
+00:02:24.060 --> 00:02:26.660
+não sei se vocês lembram que é a métrica do no root,
+
+38
+00:02:26.840 --> 00:02:28.920
+né? Da gente tirar o usuário root, tá? Então,
+
+39
+00:02:28.980 --> 00:02:33.440
+vejam mudar o usuário root. Vejam que nós criamos um usuário app, tá?
+
+40
+00:02:33.620 --> 00:02:37.740
+A gente criou um usuário app, tá bom? Que esse cara aqui, beleza?
+
+41
+00:02:39.560 --> 00:02:45.260
+E logo na inicialização, a gente altera o dono da pasta /app, tá?
+
+42
+00:02:45.990 --> 00:02:48.350
+A gente altera o dono da pasta /app,
+
+43
+00:02:49.610 --> 00:02:54.030
+com o chown, tá? A gente vai usar o chown aqui, tá vendo?
+
+44
+00:02:55.820 --> 00:03:01.600
+Para ser esse usuário. Ou seja, o dono da pasta /app,
+
+45
+00:03:01.780 --> 00:03:04.560
+que é a pasta do aplicativo,
+
+46
+00:03:04.580 --> 00:03:07.400
+é o usuário app que a gente criou lá em cima, tá bom?
+
+47
+00:03:08.210 --> 00:03:09.430
+Bem, a
+
+48
+00:03:10.040 --> 00:03:14.960
+gente trava a execução usando a diretiva user app no final do arquivo DOCX,
+
+49
+00:03:15.280 --> 00:03:19.880
+tá? Então, a gente travou aqui usando o usuário app, user app.
+
+50
+00:03:20.430 --> 00:03:23.710
+O chown, pessoal, que é o change owner, tá? Então, isso aqui
+
+51
+00:03:23.710 --> 00:03:27.770
+serve não sei se todo mundo conhece né exatamente para mudar o
+
+52
+00:03:27.770 --> 00:03:31.490
+que vai ser o dono da pasta tá que vai ter acesso que
+
+53
+00:03:31.490 --> 00:03:34.350
+vai ter acesso a pasta então preste atenção nesse detalhe pessoal
+
+54
+00:03:34.350 --> 00:03:38.810
+de forma simples tá como a diretiva user manda o container derrubar
+
+55
+00:03:38.810 --> 00:03:42.490
+os privilégios de root se a gente não fizesse esse tchom tá
+
+56
+00:03:42.490 --> 00:03:45.870
+se a gente não fizesse esse tchom aqui antes O nosso programa
+
+57
+00:03:45.870 --> 00:03:49.530
+daria um erro de permissão negada ao tentar ler os próprios arquivos,
+
+58
+00:03:49.610 --> 00:03:52.810
+pois eles ainda pertenceriam ao root. Então,
+
+59
+00:03:52.870 --> 00:03:55.790
+o processo comprometido rodando como root em container
+
+60
+00:03:55.790 --> 00:03:57.270
+é um risco inaceitável em produção.
+
+61
+00:03:58.090 --> 00:04:00.750
+É por isso que foi feito nessa ordem, inclusive.
+
+62
+00:04:03.460 --> 00:04:08.690
+Então, só para a gente ver se está certo, inclusive o seguinte... Então,
+
+63
+00:04:08.850 --> 00:04:12.170
+para a gente validar isso aqui, se a nossa defesa funcionou,
+
+64
+00:04:12.250 --> 00:04:14.650
+a gente não precisa só acreditar no código, tá,
+
+65
+00:04:14.710 --> 00:04:17.710
+gente? A gente pode executar o WhoAm I,
+
+66
+00:04:17.830 --> 00:04:23.670
+tá? Aqui, em cima aqui do nosso aplicativo para ver, ó. Beleza, ó.
+
+67
+00:04:23.770 --> 00:04:27.170
+WhoAm I, ou seja, você vai ver que a resposta é app,
+
+68
+00:04:27.310 --> 00:04:29.510
+tá? O atacante invadir esse processo,
+
+69
+00:04:29.710 --> 00:04:32.810
+ele não terá permissões de root para escalar ataques na máquina host,
+
+70
+00:04:32.990 --> 00:04:38.330
+tá? Então... Essa aqui, gente, é a validação, a nossa primeira validação,
+
+71
+00:04:38.330 --> 00:04:40.590
+a métrica 1 lá, que é do usuário root, tá?
+
+72
+00:04:41.580 --> 00:04:43.960
+Agora, pessoal, a gente vai para um... Ou seja,
+
+73
+00:04:44.000 --> 00:04:47.100
+então subimos, tá? Subiu, definiu, mudou o root,
+
+74
+00:04:47.320 --> 00:04:52.940
+tá? Está tudo certinho. Agora nós vamos para a parte do catálogo MCP.
+
+75
+00:04:55.270 --> 00:04:59.050
+Gente, vocês vão reparar que o quanto o arquivo
+
+76
+00:04:59.050 --> 00:05:04.190
+pequeno como esse é super importante dentro do contexto aqui, tá?
+
+77
+00:05:04.850 --> 00:05:09.230
+Então, vamos lá. Então, no docmcpGator, nós definimos a borda da IA.
+
+78
+00:05:09.310 --> 00:05:10.590
+Então, lembra disso, pessoal. O Gator,
+
+79
+00:05:10.590 --> 00:05:13.090
+ele define a borda da IA, tá? Então,
+
+80
+00:05:13.150 --> 00:05:16.830
+aqui a gente vai aplicar aquela validação 2, a métrica 2,
+
+81
+00:05:16.950 --> 00:05:19.150
+que é a tua low enlist. Ou seja,
+
+82
+00:05:19.270 --> 00:05:23.330
+em vez de expor tudo que o back -end faz, repare no bloco tools,
+
+83
+00:05:23.490 --> 00:05:25.830
+tá, gente? Que está aqui, ó. O bloco tools,
+
+84
+00:05:26.090 --> 00:05:30.950
+a gente só vai colocar aqui, nós determinamos exatamente nesse lugar.
+
+85
+00:05:32.450 --> 00:05:34.830
+Quais ferramentas o cliente LLM pode acessar?
+
+86
+00:05:35.440 --> 00:05:36.480
+Nesse caso aqui,
+
+87
+00:05:36.540 --> 00:05:40.180
+a gente falou que ele só pode acessar o emitir reembolso bonificado.
+
+88
+00:05:40.920 --> 00:05:42.500
+Agora, olha só que legal, pessoal.
+
+89
+00:05:43.120 --> 00:05:46.360
+Além disso, olha a métrica 3, que é de Secrets Management,
+
+90
+00:05:46.700 --> 00:05:51.120
+tá? Olha só, nós configuramos um cabeçalho HTTP, tá?
+
+91
+00:05:53.220 --> 00:05:54.300
+Usando headers, tá?
+
+92
+00:05:54.820 --> 00:05:58.780
+Que é o headers, chamado authorization, tá?
+
+93
+00:05:59.520 --> 00:06:02.420
+E nós vamos injetando o nosso token barrier de produção.
+
+94
+00:06:02.640 --> 00:06:04.680
+O token barrier que eu inventei aqui, tá?
+
+95
+00:06:05.120 --> 00:06:06.240
+Só lembra uma coisa.
+
+96
+00:06:06.600 --> 00:06:10.360
+Nós vamos precisar saber esse token barrier lá no servidor HTTP,
+
+97
+00:06:10.700 --> 00:06:12.860
+tá? Beleza? Então, vamos lá.
+
+98
+00:06:13.460 --> 00:06:16.540
+Então, o nosso servidor financeiro, ele valida esse token,
+
+99
+00:06:16.660 --> 00:06:17.760
+por isso que a gente vai precisar dele lá,
+
+100
+00:06:17.820 --> 00:06:18.940
+via middleware no Python.
+
+101
+00:06:19.260 --> 00:06:22.840
+E já recebe a requisição autenticada quando processar
+
+102
+00:06:22.840 --> 00:06:25.220
+os estornos na adquirente de cartão.
+
+103
+00:06:25.800 --> 00:06:27.820
+A IA nunca vê esse segredo, tá, pessoal?
+
+104
+00:06:27.960 --> 00:06:30.440
+Ele não fica solto em variáveis locais, tá bom?
+
+105
+00:06:31.590 --> 00:06:34.570
+Então, vamos lá. Então, para a gente dar continuidade à métrica 3,
+
+106
+00:06:34.650 --> 00:06:36.050
+vamos dar uma olhada como é que a gente
+
+107
+00:06:36.050 --> 00:06:38.670
+implementa essa métrica 3 aqui no nosso servidor, tá?
+
+108
+00:06:39.860 --> 00:06:40.880
+Então, olha só, pessoal.
+
+109
+00:06:42.600 --> 00:06:43.720
+Parará, parará.
+
+110
+00:06:44.540 --> 00:06:46.880
+Depois vocês dão uma olhadinha aqui como é que ficou.
+
+111
+00:06:47.400 --> 00:06:59.690
+Opa, fui muito... Deixa eu achar aqui o nosso token, só para... Então, vamos lá. Agora aqui...
+
+112
+00:07:03.280 --> 00:07:07.700
+Olha só, olha só você então aqui na métrica
+
+113
+00:07:07.700 --> 00:07:10.520
+continuando a métrica 3, a gente deve implementar a validação
+
+114
+00:07:10.520 --> 00:07:14.740
+de barrier token, então, no arquivo, na classe ALF
+
+115
+00:07:14.740 --> 00:07:18.480
+middleware, tá? Essa aqui, cara, essa classe ALF middleware aqui
+
+116
+00:07:19.050 --> 00:07:23.330
+ela deve interceptar as requisições,
+
+117
+00:07:23.450 --> 00:07:26.470
+deixando o barra healthz,
+
+118
+00:07:26.670 --> 00:07:27.890
+que é o health authorization,
+
+119
+00:07:28.490 --> 00:07:31.230
+e metrics passarem sem autenticação.
+
+120
+00:07:34.900 --> 00:07:38.780
+Deve interceptar, deixando esses caras passarem sem autenticação,
+
+121
+00:07:38.900 --> 00:07:41.480
+mas bloqueando todo o tráfego MCP com 401,
+
+122
+00:07:41.840 --> 00:07:47.900
+se o token estiver ausente ou incorreto. Ou seja, se não vier esse token, pessoal,
+
+123
+00:07:48.920 --> 00:07:52.280
+Olha só, gente, aqui ele capturando dentro do header,
+
+124
+00:07:53.100 --> 00:07:58.720
+capturando dentro dos headers,
+
+125
+00:07:58.840 --> 00:08:00.580
+este header que a gente definiu lá,
+
+126
+00:08:00.680 --> 00:08:04.440
+e aqui o nosso token. Então, de novo, pessoal, olha só.
+
+127
+00:08:05.340 --> 00:08:10.160
+Dessa forma, as duas pontas ficam perfeitamente sincronizadas. Ou seja,
+
+128
+00:08:10.320 --> 00:08:16.240
+a borda vai injetar isso aqui
+
+129
+00:08:16.240 --> 00:08:18.860
+de forma transparente para a LLM.
+
+130
+00:08:19.310 --> 00:08:22.030
+E o servidor vai capturar e vai saber, cara,
+
+131
+00:08:22.050 --> 00:08:24.350
+peraí, tem aqui um token? Gente, obviamente,
+
+132
+00:08:24.530 --> 00:08:27.330
+existem várias formas de implementar isso aqui. Isso aqui é só para...
+
+133
+00:08:27.330 --> 00:08:32.590
+Isso aqui é um... A gente está interceptando e capturando antes,
+
+134
+00:08:32.770 --> 00:08:36.070
+tá? Obviamente, está longe de ser a melhor forma,
+
+135
+00:08:36.150 --> 00:08:42.750
+mas é uma forma viável e funcional para a gente, tá? Bem,
+
+136
+00:08:43.480 --> 00:08:49.200
+então assim, então... E a outra coisa, gente, é com relação ao transporte, tá?
+
+137
+00:08:49.480 --> 00:08:50.840
+Lembrem disso, pessoal, olha só.
+
+138
+00:08:51.060 --> 00:08:54.240
+Para rodar em containers, não faz sentido manter o STDIO.
+
+139
+00:08:54.440 --> 00:08:57.340
+Então, aquele que roda atrelado ao terminal local.
+
+140
+00:08:57.660 --> 00:09:02.060
+A gente precisa alterar a infraestrutura chamando o MCP streamer HTTP.
+
+141
+00:09:03.020 --> 00:09:06.500
+Então, aqui, pessoal, vamos ver aqui.
+
+142
+00:09:10.480 --> 00:09:14.120
+Então, a gente precisa chamar o MCP streamer HTTP.
+
+143
+00:09:14.640 --> 00:09:20.580
+Isso empacota o servidor MCP em uma API Starlette que fala HTTP na rede.
+
+144
+00:09:21.580 --> 00:09:24.040
+É assim, gente, nosso API tu conversa com o Becky,
+
+145
+00:09:24.040 --> 00:09:27.320
+Becky devia rede de forma transparente, então, pra gente
+
+146
+00:09:27.320 --> 00:09:30.540
+ver o fluxo completo, tá funcionando do caminho feliz, a gente
+
+147
+00:09:30.540 --> 00:09:33.200
+vai subir a aplicação e vai testar, tá bom? Tem
+
+148
+00:09:35.950 --> 00:09:38.070
+só um erro aqui, tá, pessoal, que eu acabei de
+
+149
+00:09:38.070 --> 00:09:40.650
+perceber. Eu vou alterar para ficar bonitinho para vocês,
+
+150
+00:09:40.650 --> 00:09:42.670
+por isso que eu dei até uma travada aqui quando
+
+151
+00:09:42.670 --> 00:09:46.930
+Eu tava explicando que é sobre aqui ó esse
+
+152
+00:09:49.590 --> 00:09:54.270
+Cara aqui esse cara aqui é métrica 3, beleza
+
+153
+00:09:55.490 --> 00:09:57.350
+Que a gente tem a métrica
+
+154
+00:09:58.160 --> 00:10:00.240
+Olha só aqui a métrica 3, pessoal.
+
+155
+00:10:11.950 --> 00:10:13.070
+É... Vou
+
+156
+00:10:51.370 --> 00:10:53.310
+mudar isso aqui dentro do gabarito.
+
+157
+00:10:55.000 --> 00:10:58.360
+Deixa eu já corrigir, pessoal. Que aí vai bonitinho pra vocês.
+
+158
+00:11:24.750 --> 00:11:26.510
+Opa, não é esse não. É
+
+159
+00:11:31.860 --> 00:11:32.860
+esse aqui. Não
+
+160
+00:11:41.590 --> 00:11:44.230
+É porque misturei os dois, por isso que tava errado. Entendi.
+
+161
+00:11:45.790 --> 00:11:46.970
+Entendi. Na
+
+162
+00:11:48.440 --> 00:11:50.340
+Verdade é o seguinte, então, pessoal.
+
+163
+00:12:26.980 --> 00:12:31.220
+Tá vendo, pessoal? É assim também, né? A gente erra também, né? Então
+
+164
+00:12:34.390 --> 00:12:36.370
+agora as coisas estão no lugar certo. E
+
+165
+00:12:49.290 --> 00:12:52.010
+agora vamos voltar aqui, pessoal, vamos rodar agora
+
+166
+00:12:52.010 --> 00:12:57.770
+o nosso aplicativo Estrelite, tá? Vamos ver, vamos
+
+167
+00:12:59.850 --> 00:13:05.970
+colocar aqui ó, emitir o reembolso de dois reais, emitir
+
+168
+00:13:06.810 --> 00:13:12.870
+o reembolso por pedido 2 que tá aqui ó, emitir um reembolso por
+
+169
+00:13:15.680 --> 00:13:19.880
+pedido 2 no valor de 50 reais.
+
+170
+00:13:27.120 --> 00:13:30.560
+Olha o tracing inline aqui, pessoal. Obviamente, pessoal,
+
+171
+00:13:30.580 --> 00:13:33.960
+eu fiz de forma a vocês poderem ver a chamada das funções,
+
+172
+00:13:33.960 --> 00:13:35.640
+né? Que tá chamando bonitinho, né?
+
+173
+00:13:35.940 --> 00:13:39.020
+Tem aqui o resultado da ferramenta, né? Gente, isso aqui é pra ser didático,
+
+174
+00:13:39.040 --> 00:13:43.620
+tá? Tá longe de ser algo real, tá? Então, ó.
+
+175
+00:13:45.810 --> 00:13:49.950
+Então, o pedido foi até a interface do Gator. Ele bateu no MCP Server remoto.
+
+176
+00:13:49.990 --> 00:13:53.970
+Ele autenticou. Ele consultou o banco de dados interno. Tudo ficou maravilhoso.
+
+177
+00:13:54.610 --> 00:13:57.870
+Agora, pessoal, a prova de fogo. Nós vamos injetar o caos.
+
+178
+00:13:58.210 --> 00:14:00.930
+É isso aí. A nossa arquitetura está de pé.
+
+179
+00:14:01.070 --> 00:14:04.110
+Mas será que ela nos avisa quando as coisas dão errado?
+
+180
+00:14:04.370 --> 00:14:06.250
+Ou quando estamos sendo atacados?
+
+181
+00:14:06.350 --> 00:14:09.570
+Vamos unir a visão do usuário com a visão de engenharia.
+
+182
+00:14:10.230 --> 00:14:12.590
+Agora é o seguinte, pessoal. Eu vou gerar um
+
+183
+00:14:13.130 --> 00:14:14.730
+pequeno caos aqui.
+
+184
+00:14:15.440 --> 00:14:18.140
+O princípio, a gente já acabou, tá, gente? O lab.
+
+185
+00:14:18.200 --> 00:14:21.020
+Mas eu quero mostrar para vocês isso aqui, que interessante. Vamos aqui, ó.
+
+186
+00:14:21.660 --> 00:14:26.840
+Eu vou na função emitir reembolso bonificado aqui, ó. Servidor.
+
+187
+00:14:27.710 --> 00:14:32.630
+Vou aqui na funçãozinha, emitir reembolso bonificado. E o que eu vou fazer, pessoal?
+
+188
+00:14:33.150 --> 00:14:35.450
+Eu vou gerar
+
+189
+00:14:35.960 --> 00:14:44.930
+uma exceção, tá? Vou gerar uma exceção. Bum!
+
+190
+00:14:45.690 --> 00:14:47.950
+Vou colocar as informações aqui. Bom.
+
+191
+00:14:48.480 --> 00:14:50.780
+Vou gerar uma exceção, tá? E
+
+192
+00:14:54.200 --> 00:14:59.640
+eu vou subir o Docker de novo, tá? Eu vou subir o Docker de novo, deixa
+
+193
+00:15:02.780 --> 00:15:04.600
+aqui para
+
+194
+00:15:05.970 --> 00:15:10.910
+subir o Docker. Eu não preciso derrubar o Streamlit, só preciso subir
+
+195
+00:15:10.910 --> 00:15:16.740
+aqui de novo. Só preciso fazer duas coisas aqui antes. Tudo é
+
+196
+00:15:27.530 --> 00:15:30.730
+preguiça, pessoal, de digitar. Estou
+
+197
+00:15:37.190 --> 00:15:39.150
+subindo, subir. Beleza, pessoal.
+
+198
+00:15:39.820 --> 00:15:43.860
+Agora vai ser o seguinte. Agora a gente vai pedir o mesmo reembolso de novo.
+
+199
+00:15:44.240 --> 00:15:45.740
+Nós vamos pedir o mesmo reembolso.
+
+200
+00:15:45.920 --> 00:15:49.820
+Vocês podem ver que eu não derrubei o Streamlit. Mas eu vou pedir o mesmo reembolso.
+
+201
+00:15:56.930 --> 00:16:04.370
+Olha só que interessante, pessoal. Opa.
+
+202
+00:16:13.640 --> 00:16:15.880
+Deixa eu ver se eu esqueci alguma coisa, pessoal.
+
+203
+00:16:16.950 --> 00:16:18.690
+Uma coisa
+
+204
+00:16:23.900 --> 00:16:26.400
+aqui. Deixa eu ver. Ele
+
+205
+00:16:40.230 --> 00:16:42.970
+não está dando erro. É
+
+206
+00:16:43.990 --> 00:16:45.610
+o seguinte. Eu
+
+207
+00:16:57.100 --> 00:16:59.950
+vou derrubar o dock. Deixa
+
+208
+00:17:05.320 --> 00:17:08.520
+eu roubar o Docker do MCP Financeiro aqui, pessoal. Deu
+
+209
+00:17:11.500 --> 00:17:26.870
+o Dockerzinho do MCP Financeiro. São vários. Vamos ver aqui.
+
+210
+00:17:27.970 --> 00:17:31.990
+Simplesmente apaguei. Só para ver se a gente apagou mesmo. Vamos ver aqui.
+
+211
+00:17:34.600 --> 00:17:36.080
+Deveria dar um erro agora. Não é possível.
+
+212
+00:17:37.770 --> 00:17:43.190
+Beleza. Falhou, pessoal. Não tem. Não achou. Não achou. Então aqui agora.
+
+213
+00:17:43.510 --> 00:17:53.650
+O que eu vou fazer? Eu vou subir o servidor de novo. Beleza. Subiu.
+
+214
+00:17:54.930 --> 00:17:57.090
+Agora eu vou fazer o mesmo pedido.
+
+215
+00:17:59.380 --> 00:18:10.120
+Tem que vir outro tipo de erro, tá? Na verdade. Que coisa.
+
+216
+00:18:13.240 --> 00:18:16.700
+Pessoal, eu vou dar uma pausa aqui no vídeo e entender o que aconteceu e volto, tá?
+
+217
+00:18:17.530 --> 00:18:18.730
+Né? Vamos ver.
+

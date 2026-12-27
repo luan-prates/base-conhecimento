@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:06.020
+Olá pessoal, tudo bem? No capítulo anterior a gente organizou, vamos dizer assim,
+
+2
+00:00:06.140 --> 00:00:12.040
+entendeu melhor como é que a gente faz integrações com diversos modelos,
+
+3
+00:00:12.040 --> 00:00:18.680
+tendo de forma geral uma camada de abstração um pouco maior para a gente trabalhar
+
+4
+00:00:18.680 --> 00:00:22.100
+com compatibilidade ou eventualmente um componente novo como
+
+5
+00:00:22.100 --> 00:00:24.180
+uma AI Gateway ou algo desse tipo.
+
+6
+00:00:24.360 --> 00:00:30.440
+Então isso nos ajudou a gente falar sobre controlar um pouco mais a... as chamadas,
+
+7
+00:00:30.500 --> 00:00:32.580
+a gente entendeu um processo de fallback,
+
+8
+00:00:32.620 --> 00:00:34.900
+tem um mínimo ali de governança de forma geral, tá?
+
+9
+00:00:35.480 --> 00:00:39.760
+Mas, quando esse tipo de coisa existe,
+
+10
+00:00:40.040 --> 00:00:44.160
+começa a aparecer uma nova pergunta no meio de tudo isso, que é,
+
+11
+00:00:44.220 --> 00:00:47.340
+como que essa chamada que a gente faz, né,
+
+12
+00:00:47.380 --> 00:00:51.410
+pra IA, ela entra no fluxo real do nosso software.
+
+13
+00:00:51.590 --> 00:00:55.550
+Porque uma coisa é a gente conseguir chamar o modelo de forma organizada.
+
+14
+00:00:55.830 --> 00:01:00.930
+Outra coisa é decidir se o usuário vai esperar a resposta na hora,
+
+15
+00:01:01.030 --> 00:01:03.710
+se ele vai acompanhar a resposta chegando em partes,
+
+16
+00:01:03.850 --> 00:01:08.350
+ou se aquilo deveria ficar sem um processo, vamos dizer assim, em background.
+
+17
+00:01:08.870 --> 00:01:11.890
+Então, esse é o ponto central desse capítulo.
+
+18
+00:01:12.050 --> 00:01:14.810
+Quando a gente desenvolve uma aplicação tradicional,
+
+19
+00:01:15.150 --> 00:01:19.150
+principalmente uma aplicação web, é muito comum pensar em um request
+
+20
+00:01:19.590 --> 00:01:23.490
+e response. O usuário faz uma ação, a aplicação recebe a requisição,
+
+21
+00:01:23.630 --> 00:01:27.250
+processa alguma coisa, talvez busca alguma coisa no banco de dados,
+
+22
+00:01:27.470 --> 00:01:31.210
+chama uma API externa, monta uma resposta e devolve. Então,
+
+23
+00:01:31.230 --> 00:01:34.850
+esse é o fluxo muito natural para muita coisa que a gente está acostumado.
+
+24
+00:01:34.990 --> 00:01:38.430
+Ele funciona muito bem para criar cadastro, fazer busca,
+
+25
+00:01:38.550 --> 00:01:42.770
+atualizar registro, aplicar regra de negócio mais direta. Agora,
+
+26
+00:01:43.320 --> 00:01:49.120
+quando a gente faz uma chamada para IA, vamos dizer assim, nem sempre...
+
+27
+00:01:49.260 --> 00:01:54.980
+essas chamadas vão se comportar como a gente está acostumado nessas chamadas comuns.
+
+28
+00:01:55.380 --> 00:01:57.160
+Às vezes ela vai responder rápido,
+
+29
+00:01:57.380 --> 00:02:01.220
+às vezes ela vai demorar um pouco mais, às vezes as respostas vêm em partes,
+
+30
+00:02:01.400 --> 00:02:04.660
+às vezes a IA precisa analisar um texto maior,
+
+31
+00:02:04.840 --> 00:02:08.800
+gerar uma explicação, resumir documento, processar várias informações,
+
+32
+00:02:09.060 --> 00:02:11.500
+construir uma resposta mais elaborada.
+
+33
+00:02:11.830 --> 00:02:15.210
+E se a gente tratar tudo isso sempre da mesma forma,
+
+34
+00:02:15.270 --> 00:02:19.550
+como se fosse apenas mais uma chamada bloqueante dentro de uma requisição,
+
+35
+00:02:19.630 --> 00:02:22.710
+a experiência ali para o usuário começa a ficar muito ruim.
+
+36
+00:02:23.030 --> 00:02:26.470
+O usuário clica no botão e fica esperando, a tela não dá feedback,
+
+37
+00:02:26.850 --> 00:02:31.230
+o back-end segura a conexão, o tempo vai passando, pode estourar o timeout,
+
+38
+00:02:31.370 --> 00:02:34.950
+a pessoa, sei lá, pode clicar de novo achando que não funcionou,
+
+39
+00:02:35.010 --> 00:02:40.750
+a aplicação, sei lá, gera e replica a mesma tarefa, ou seja...
+
+40
+00:02:40.970 --> 00:02:46.450
+a gente começa a ter um problema no fluxo de como que é desenhado em torno da IA.
+
+41
+00:02:46.590 --> 00:02:49.630
+Então aqui a discussão não é sobre qual modelo utilizar,
+
+42
+00:02:49.890 --> 00:02:54.070
+também não é sobre qual provider, gateway ou fallback entre modelos.
+
+43
+00:02:54.110 --> 00:02:58.110
+Isso aí já ficou bem claro para a gente no outro capítulo. A pergunta aqui é outra.
+
+44
+00:02:58.210 --> 00:03:02.950
+Qual fluxo é o fluxo de execução correto
+
+45
+00:03:02.950 --> 00:03:06.790
+para determinada feature que eu vou utilizar utilizando IA?
+
+46
+00:03:07.180 --> 00:03:10.440
+Em alguns casos, uma chamada assíncrona faz sentido. Por exemplo,
+
+47
+00:03:10.540 --> 00:03:12.560
+se a aplicação recebe um ticket de suporte e
+
+48
+00:03:12.560 --> 00:03:16.160
+só precisa classificar rapidamente aquele ticket como cobrança,
+
+49
+00:03:16.200 --> 00:03:18.380
+como suporte técnico, como uma dúvida comercial.
+
+50
+00:03:18.900 --> 00:03:23.500
+Talvez faça sentido a gente esperar a resposta e devolver um JSON logo em seguida.
+
+51
+00:03:23.660 --> 00:03:26.760
+Agora, se a IA vai gerar uma explicação mais longa para o usuário,
+
+52
+00:03:26.800 --> 00:03:31.220
+talvez um streaming seja uma opção melhor. Não porque a IA ficou mais rápida,
+
+53
+00:03:31.240 --> 00:03:34.520
+mas porque a percepção que o usuário tem vai mudar.
+
+54
+00:03:34.910 --> 00:03:37.110
+O usuário começa a ver alguma coisa já acontecendo.
+
+55
+00:03:37.290 --> 00:03:41.950
+A resposta começa a aparecer aos poucos e isso aí já melhora bastante a experiência.
+
+56
+00:03:42.410 --> 00:03:45.870
+E aí a gente tem casos que nem o síncrono,
+
+57
+00:03:45.870 --> 00:03:48.930
+nem com o streaming vai nos ajudar. Na realidade,
+
+58
+00:03:49.270 --> 00:03:51.490
+a aplicação às vezes vai analisar um documento muito
+
+59
+00:03:51.490 --> 00:03:53.070
+grande e ter que gerar um relatório.
+
+60
+00:03:53.410 --> 00:03:54.550
+E aí, nesse caso,
+
+61
+00:03:54.650 --> 00:03:56.790
+talvez seja certo a gente criar um job,
+
+62
+00:03:56.890 --> 00:03:59.290
+jogar para uma fila ou alguma coisa desse tipo,
+
+63
+00:03:59.430 --> 00:04:04.330
+processar em background e depois a gente dá um jeito do usuário acompanhar.
+
+64
+00:04:04.620 --> 00:04:07.080
+Isso não é nenhuma novidade quando a gente tem que
+
+65
+00:04:07.080 --> 00:04:10.720
+trabalhar com requisições mais pesadas dos dias de hoje.
+
+66
+00:04:11.120 --> 00:04:13.340
+Então, você consegue perceber como é que essa
+
+67
+00:04:13.340 --> 00:04:15.840
+discussão acaba mudando no meio dessa história?
+
+68
+00:04:16.120 --> 00:04:20.140
+Uma feature com IA pode até funcionar tecnicamente da forma como a gente faz,
+
+69
+00:04:20.320 --> 00:04:22.980
+mas, na prática, para o usuário final,
+
+70
+00:04:23.200 --> 00:04:27.160
+a percepção é diferente e aí que a gente tem que tomar cuidado.
+
+71
+00:04:27.580 --> 00:04:28.640
+Então, no próximo vídeo,
+
+72
+00:04:28.780 --> 00:04:33.950
+a gente vai começar pelo caso mais simples, que é uma chamada assíncrona. Tem o seu lugar,
+
+73
+00:04:34.110 --> 00:04:37.850
+mas a gente precisa entender bem quando faz sentido
+
+74
+00:04:37.850 --> 00:04:40.610
+e quando ela começa a virar um problema.
+
+75
+00:04:40.810 --> 00:04:42.190
+Beleza? Então, vamos nessa.
+

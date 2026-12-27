@@ -1,0 +1,1999 @@
+WEBVTT
+
+00:00:08.160 --> 00:00:10.480
+Olá, pessoal. Meu nome é Álvaro Camilo Neto
+
+00:00:10.480 --> 00:00:10.980
+e
+
+00:00:11.280 --> 00:00:13.535
+bemvindo à nossa aula. Até aqui nós construímos
+
+00:00:13.835 --> 00:00:14.735
+o nosso
+
+00:00:15.035 --> 00:00:17.195
+esqueleto da nossa API, do nosso frontend e
+
+00:00:17.195 --> 00:00:19.355
+a nossa esteira de deploy automático na nuvem,
+
+00:00:19.355 --> 00:00:22.154
+além de montar toda a nossa infraestrutura. Mas
+
+00:00:22.154 --> 00:00:24.474
+o nosso chatbot ele ainda não sabe nada
+
+00:00:24.474 --> 00:00:26.715
+de nenhuma empresa. A partir de hoje começamos
+
+00:00:26.715 --> 00:00:29.820
+a nossa unidade 2, onde vamos construir o
+
+00:00:29.880 --> 00:00:30.380
+cérebro
+
+00:00:30.919 --> 00:00:32.699
+do nosso do nosso.
+
+00:00:34.199 --> 00:00:37.340
+E aí search, o agente. O 1º passo,
+
+00:00:37.480 --> 00:00:38.620
+né, pra qualquer,
+
+00:00:39.000 --> 00:00:41.079
+o 1º passo pro nosso agente é a
+
+00:00:41.079 --> 00:00:44.145
+gente construir o nosso rag, em inglês, retrievel
+
+00:00:44.525 --> 00:00:45.505
+argument generator,
+
+00:00:45.965 --> 00:00:46.465
+generation,
+
+00:00:47.245 --> 00:00:48.065
+que é basicamente
+
+00:00:48.685 --> 00:00:49.825
+resolver 1 pergunta
+
+00:00:50.205 --> 00:00:52.685
+simples. Dado 1 pergunta do usuário, como eu
+
+00:00:52.685 --> 00:00:54.765
+acho dentro de 1 base de centenas de
+
+00:00:54.765 --> 00:00:57.425
+documentos, os poucos que realmente respondem
+
+00:00:57.740 --> 00:00:58.640
+à minha pergunta, dando
+
+00:00:59.180 --> 00:00:59.920
+1 contexto
+
+00:01:01.180 --> 00:01:02.160
+local para
+
+00:01:02.780 --> 00:01:04.780
+a pergunta do meu usuário ou para o
+
+00:01:04.780 --> 00:01:06.380
+meu agente agir. Como a gente está tratando
+
+00:01:06.380 --> 00:01:08.860
+aqui de dados de empresas da bolsa de
+
+00:01:08.860 --> 00:01:12.140
+empresas abertas, você poderia sim utilizar somente o
+
+00:01:12.140 --> 00:01:14.765
+agente puro para buscar todas as informações. Porém,
+
+00:01:15.185 --> 00:01:15.685
+você
+
+00:01:16.105 --> 00:01:17.565
+pode sempre correr o risco
+
+00:01:18.185 --> 00:01:19.885
+do seu modelo no momento alucinar,
+
+00:01:20.185 --> 00:01:22.825
+pegar alguma informação, enfim, não correta e tudo
+
+00:01:22.825 --> 00:01:23.325
+mais.
+
+00:01:23.705 --> 00:01:25.865
+Então, o que a gente vai fazer aqui?
+
+00:01:25.865 --> 00:01:27.005
+Nós nós
+
+00:01:27.865 --> 00:01:30.880
+na 1º unidade, nós normalizamos os dados que
+
+00:01:30.880 --> 00:01:33.200
+vêm da CVM em JSON e agora nós
+
+00:01:33.200 --> 00:01:33.860
+vamos construir
+
+00:01:34.240 --> 00:01:36.400
+o nosso banco de dados. Porém, não vai
+
+00:01:36.400 --> 00:01:37.620
+ser 1 banco de dados normal,
+
+00:01:38.960 --> 00:01:39.620
+com simplesmente
+
+00:01:41.040 --> 00:01:43.280
+registros numa tabela, onde eu tenho o campo,
+
+00:01:43.280 --> 00:01:44.260
+sei lá, numérico
+
+00:01:44.675 --> 00:01:45.335
+e o campo valor não
+
+00:01:46.115 --> 00:01:47.635
+a gente vai construir aqui 1 banco de
+
+00:01:47.635 --> 00:01:48.375
+dados vetorial
+
+00:01:48.675 --> 00:01:50.455
+que para o seguinte quando a gente tá
+
+00:01:50.755 --> 00:01:51.975
+quando o
+
+00:01:52.435 --> 00:01:52.935
+usuário
+
+00:01:53.315 --> 00:01:55.955
+né perguntar assim qual que é a rentabilidade
+
+00:01:55.955 --> 00:01:56.695
+ou a receita
+
+00:01:57.315 --> 00:01:58.695
+da Vale do Rio Doce
+
+00:01:59.230 --> 00:02:01.390
+no último trimestre de 2025.
+
+00:02:01.390 --> 00:02:03.250
+Num banco de dados normal, essa informação,
+
+00:02:03.710 --> 00:02:05.550
+se a gente fizer 1 select onde eu
+
+00:02:05.550 --> 00:02:06.930
+vou pegar a informação textual,
+
+00:02:07.390 --> 00:02:09.789
+às vezes não, muitas vezes pelos termos que
+
+00:02:09.789 --> 00:02:12.525
+você, que o seu, que o seu usuário
+
+00:02:12.525 --> 00:02:14.685
+você vai utilizar, ele não vai achar exatamente
+
+00:02:14.685 --> 00:02:17.005
+a mesma palavra. Ou então ele pode escrever
+
+00:02:17.005 --> 00:02:19.485
+errado, pode enfim, de alguma maneira, você não
+
+00:02:19.485 --> 00:02:22.125
+vai achar exatamente a mesma a mesma a
+
+00:02:22.125 --> 00:02:25.349
+mesma frase que você está procurando, né? Então
+
+00:02:25.349 --> 00:02:28.069
+invés de rentabilidade eu poderia falar sei lá
+
+00:02:28.069 --> 00:02:28.569
+pela
+
+00:02:28.870 --> 00:02:29.370
+rentável
+
+00:02:29.670 --> 00:02:31.450
+né se a Vale está rentável
+
+00:02:31.909 --> 00:02:34.230
+né então 1 busca normal mesmo usando like
+
+00:02:34.230 --> 00:02:36.069
+não é o suficiente tá só que o
+
+00:02:36.069 --> 00:02:37.590
+que a gente pode fazer a gente pode
+
+00:02:37.590 --> 00:02:39.785
+usar né 1 banco de dados vetorial,
+
+00:02:40.405 --> 00:02:42.485
+onde os termos, né, então quando você vai
+
+00:02:42.485 --> 00:02:44.885
+inserir os dados lá, eu vou utilizar, no
+
+00:02:44.885 --> 00:02:46.245
+caso aqui, o modelo de germinar, mas a
+
+00:02:46.245 --> 00:02:48.405
+gente pode usar qualquer modelo pra fazer o
+
+00:02:48.405 --> 00:02:49.864
+quê? Pra fazer o embedem
+
+00:02:50.165 --> 00:02:51.444
+desse valor. O que que é o embed?
+
+00:02:51.444 --> 00:02:53.890
+Nada mais é que 1 valor numérico, tá?
+
+00:02:53.890 --> 00:02:55.909
+1 matriz numérica, tá? De
+
+00:02:56.689 --> 00:02:58.530
+n de n dimensões, que eu vou guardar
+
+00:02:58.530 --> 00:03:00.290
+no banco de dados. E que acontece? Na
+
+00:03:00.290 --> 00:03:02.129
+hora de eu buscar essa informação no meu
+
+00:03:02.129 --> 00:03:04.150
+banco de dados, o que que vai acontecer?
+
+00:03:04.209 --> 00:03:06.055
+Então aqui, por exemplo, eu tenho a pergunta
+
+00:03:06.055 --> 00:03:08.135
+do usuário. Quando a gente faz, quando o
+
+00:03:08.135 --> 00:03:10.215
+Embed nada mais é, é lógico que é
+
+00:03:10.215 --> 00:03:11.415
+bem simples, né? Então, ou seja, que é
+
+00:03:11.415 --> 00:03:13.655
+só 2 dimensões. O Embed tem várias dimensões,
+
+00:03:13.655 --> 00:03:15.734
+é 1 matriz de várias dimensões. Mas para
+
+00:03:15.734 --> 00:03:18.454
+ilustrar, quando eu transformo, né, cada palavra ou
+
+00:03:18.454 --> 00:03:20.215
+cada termo que eu vou usar aqui o
+
+00:03:20.215 --> 00:03:21.270
+Embed, o
+
+00:03:21.970 --> 00:03:24.790
+o algoritmo do embed ele vai transformar num
+
+00:03:25.090 --> 00:03:26.950
+ponto, né, numa matriz,
+
+00:03:27.810 --> 00:03:30.290
+num ponto no espaço, beleza? Então ele vai,
+
+00:03:30.290 --> 00:03:33.010
+então aqui eu vou colocar XEY, tá, para
+
+00:03:33.010 --> 00:03:34.765
+cada 1, Tá bom? E aí o que
+
+00:03:34.765 --> 00:03:37.885
+acontece quando for fazer a busca, quando for
+
+00:03:37.885 --> 00:03:40.705
+fazer a busca, o retrieve dessa informação,
+
+00:03:41.005 --> 00:03:43.345
+a pergunta do usuário também vai se transformar
+
+00:03:43.645 --> 00:03:45.805
+em 1 em Bagging, tá bom? Ou seja,
+
+00:03:45.805 --> 00:03:48.705
+eu vou transformar os caracteres numa matriz
+
+00:03:49.520 --> 00:03:53.460
+e essa matriz aqui, nesse nessa ilustração aqui,
+
+00:03:53.520 --> 00:03:56.640
+estou fazendo numa matriz de 2 dimensões XEYE
+
+00:03:56.640 --> 00:03:57.460
+aí o que acontece?
+
+00:03:57.840 --> 00:04:00.520
+O algoritmo do banco de dados que eu
+
+00:04:00.520 --> 00:04:01.300
+estou usando,
+
+00:04:01.600 --> 00:04:03.460
+ele vai calcular a proximidade,
+
+00:04:04.000 --> 00:04:07.165
+tá bom, do meu ponto em relação aos
+
+00:04:07.165 --> 00:04:09.745
+outros em bases em relação aos outros pontos
+
+00:04:10.205 --> 00:04:12.944
+no espaço tá bom o que significa
+
+00:04:13.565 --> 00:04:16.285
+que é eu e aí eu que eu
+
+00:04:16.285 --> 00:04:18.764
+eu parametrizo né Qual que é os mais
+
+00:04:18.764 --> 00:04:19.665
+próximos que
+
+00:04:20.819 --> 00:04:23.539
+na literatura, se resolver, é o top key
+
+00:04:23.539 --> 00:04:24.199
+ou topk.
+
+00:04:24.819 --> 00:04:27.379
+Então, ou seja, eu quero saber o seguinte,
+
+00:04:27.379 --> 00:04:28.919
+dado a minha pergunta,
+
+00:04:29.300 --> 00:04:31.620
+quais são os 3 mais próximos que podem
+
+00:04:31.620 --> 00:04:33.905
+responder essa pergunta? Ele faz os cálculos e
+
+00:04:33.905 --> 00:04:35.585
+ele acha que, ó, o mais próximo aqui
+
+00:04:35.585 --> 00:04:37.425
+por exemplo sabe, pergunta sobre o Itaú. Ah,
+
+00:04:37.425 --> 00:04:38.705
+o mais próximo é esse aqui, mas eu
+
+00:04:38.705 --> 00:04:40.625
+posso ter outras informações do Itaú aqui, então
+
+00:04:40.625 --> 00:04:42.705
+ele vai buscar os 3 mais próximos, os
+
+00:04:42.705 --> 00:04:44.785
+10 mais próximos, enfim, depende do como eu
+
+00:04:44.785 --> 00:04:47.670
+configuro. E aí sim, com esses com esses
+
+00:04:47.670 --> 00:04:49.270
+aqui na hora de eu fazer a busca
+
+00:04:49.270 --> 00:04:51.130
+ele vai o meu banco já vai traduzir
+
+00:04:51.190 --> 00:04:53.670
+isso nas lentes os documentos que eu quero
+
+00:04:53.670 --> 00:04:55.130
+E aí eu uso esses
+
+00:04:55.510 --> 00:04:56.170
+documentos para
+
+00:04:56.950 --> 00:04:58.550
+para mandar para o meu pronto tinha 1
+
+00:04:58.550 --> 00:05:01.515
+informação mais rica tá bom e assim quando
+
+00:05:01.515 --> 00:05:03.895
+o quando a minha LM for
+
+00:05:04.235 --> 00:05:06.195
+trabalhar o dado ele vai trabalhar sono no
+
+00:05:06.195 --> 00:05:08.575
+eu vou dar 1 contexto muito mais rico
+
+00:05:08.635 --> 00:05:10.495
+e com dados Então você olha
+
+00:05:10.875 --> 00:05:13.035
+baseado nesses dados aqui qual que é a
+
+00:05:13.035 --> 00:05:15.780
+rentabilidade e tudo mais então assim é as
+
+00:05:15.780 --> 00:05:18.360
+chances dele alucinar, tá,
+
+00:05:19.140 --> 00:05:20.680
+são menores, tá bom?
+
+00:05:21.220 --> 00:05:23.700
+Importante, não existe chance nula, tá? Sempre há
+
+00:05:23.700 --> 00:05:24.440
+1 chance
+
+00:05:24.820 --> 00:05:27.700
+de da sua LLM alucinar, mesmo que seja
+
+00:05:27.700 --> 00:05:30.455
+a melhor modelo do mundo. Hoje você está
+
+00:05:30.455 --> 00:05:33.435
+trabalhando com aplicações agênicas ou com aplicações que
+
+00:05:33.435 --> 00:05:34.175
+utilizam de,
+
+00:05:35.115 --> 00:05:35.935
+principalmente, de agenerativa,
+
+00:05:36.635 --> 00:05:38.075
+a gente tem que ter que pensar que
+
+00:05:38.075 --> 00:05:40.655
+é 1 sistema não determinístico, ou seja,
+
+00:05:41.275 --> 00:05:43.435
+sempre tem que ter na sua engenharia, na
+
+00:05:43.435 --> 00:05:45.840
+sua arquitetura, sempre 1 conferência, enfim, não é
+
+00:05:45.840 --> 00:05:48.080
+são dados absolutos, tá bom? São dados muito
+
+00:05:48.080 --> 00:05:50.320
+bons, muito próximo da realidade, mas não são
+
+00:05:50.320 --> 00:05:52.639
+absolutos. Tá bom? 1 coisa bem interessante eu
+
+00:05:52.639 --> 00:05:54.320
+vou mostrar, eu vou mostrar no código, mas
+
+00:05:54.320 --> 00:05:56.880
+assim, quando a gente está falando numa base
+
+00:05:56.880 --> 00:06:00.175
+de dados vetorial, há muitos serviços no mercado,
+
+00:06:00.315 --> 00:06:02.235
+há muitos bancos de dados especializados que você
+
+00:06:02.235 --> 00:06:02.975
+pode utilizar.
+
+00:06:03.675 --> 00:06:04.655
+1 dos mais
+
+00:06:06.235 --> 00:06:08.975
+utilizados, né, no mundial é o Pine Connie.
+
+00:06:09.035 --> 00:06:10.324
+O Pine Connie é 1 é
+
+00:06:10.635 --> 00:06:12.590
+1 banco de dados vetorial muito utilizado no
+
+00:06:12.590 --> 00:06:14.810
+mercado né também tem outros né como
+
+00:06:15.750 --> 00:06:16.250
+o
+
+00:06:16.750 --> 00:06:17.250
+IV
+
+00:06:17.750 --> 00:06:19.530
+aí no meu roteador que o IV né
+
+00:06:21.750 --> 00:06:23.430
+entre outros né também tem os bancos de
+
+00:06:23.430 --> 00:06:24.810
+dados vetoriais das próprias
+
+00:06:25.430 --> 00:06:28.074
+dos próprios soluções WS tem 1 enfim Porém,
+
+00:06:28.074 --> 00:06:30.335
+o postgres ele é tão flexível
+
+00:06:31.034 --> 00:06:31.615
+e extensível
+
+00:06:32.395 --> 00:06:34.095
+que dependendo do seu projeto,
+
+00:06:34.715 --> 00:06:37.534
+você não precisa criar 1 outra infraestrutura ou
+
+00:06:37.995 --> 00:06:39.435
+ou fazer a administração de 1 outro banco
+
+00:06:39.435 --> 00:06:40.974
+de dados. Se você já está usando postgres,
+
+00:06:41.354 --> 00:06:43.460
+você pode usar a extensão PediaVector
+
+00:06:43.840 --> 00:06:45.860
+e aí o PostgreS ele vai atuar
+
+00:06:46.639 --> 00:06:48.979
+como 1 banco de dados vetorial muito competente.
+
+00:06:49.199 --> 00:06:50.580
+Ah, Bruno, vou
+
+00:06:51.039 --> 00:06:52.419
+já usar 1 referência.
+
+00:06:53.039 --> 00:06:55.039
+Depende da sua necessidade, tá bom? Enfim, às
+
+00:06:55.039 --> 00:06:56.895
+vezes o mais simples é o melhor e
+
+00:06:56.895 --> 00:06:58.655
+aqui o que é interessante é o seguinte
+
+00:06:58.655 --> 00:07:00.895
+os tipos de buscas o SQL é o
+
+00:07:00.895 --> 00:07:03.294
+mesmo tá só que ele muda esse esses
+
+00:07:03.294 --> 00:07:06.255
+operadores tá bom que é o que tem
+
+00:07:06.255 --> 00:07:08.495
+os operadores E aí qual a diferença dos
+
+00:07:08.495 --> 00:07:10.630
+operadores tá para você saber mas a gente
+
+00:07:10.630 --> 00:07:12.630
+vai usar você não vai usar o cosseno
+
+00:07:12.630 --> 00:07:14.310
+para fazer esse tipo de busca mas é
+
+00:07:14.310 --> 00:07:16.630
+o seguinte lembra que eu falei que isso
+
+00:07:16.630 --> 00:07:18.569
+aqui eu tô eu tô calculando
+
+00:07:19.270 --> 00:07:20.090
+né a
+
+00:07:21.110 --> 00:07:23.830
+posição da minha entrada né do que eu
+
+00:07:23.830 --> 00:07:27.115
+quero buscar relativo aos meus dados, essa posição
+
+00:07:27.115 --> 00:07:29.354
+posso calcular de várias maneiras. Então posso ter
+
+00:07:29.354 --> 00:07:32.155
+simplesmente a distância simples ou a distância do
+
+00:07:32.155 --> 00:07:32.655
+cosseno
+
+00:07:33.835 --> 00:07:36.395
+ou a distância do produto interno, né? Então
+
+00:07:36.395 --> 00:07:39.340
+aqui é cálculo é cálculo vetorial. É para
+
+00:07:39.340 --> 00:07:42.460
+a proximidade eu vou usar esse cosseno aqui
+
+00:07:42.460 --> 00:07:43.979
+tá bom que a gente vai usar mas
+
+00:07:43.979 --> 00:07:46.300
+é só importante vocês entenderem que quando vocês
+
+00:07:46.300 --> 00:07:47.900
+vão ver a Kelly a gente vai ter
+
+00:07:47.900 --> 00:07:49.740
+esse sinal aqui né você vai ter 1
+
+00:07:49.740 --> 00:07:51.515
+que sinal esse quer dizer é o tipo
+
+00:07:51.515 --> 00:07:53.035
+de busca que eu quero limitar o meu
+
+00:07:53.035 --> 00:07:55.115
+top que tá bom mas assim Álvaro as
+
+00:07:55.115 --> 00:07:56.795
+outras são lutas não dependendo do caso você
+
+00:07:56.795 --> 00:07:58.475
+pode usar mas a mais utilizada é essa
+
+00:07:58.475 --> 00:07:59.755
+aqui do Conselho que a gente vai utilizar
+
+00:07:59.755 --> 00:08:01.295
+nesse caso isso não somente
+
+00:08:02.395 --> 00:08:03.375
+no post mas
+
+00:08:03.970 --> 00:08:06.390
+esse conceito aqui do índice hnsw
+
+00:08:07.410 --> 00:08:09.410
+é o seguinte para eu fazer esse cálculo
+
+00:08:09.410 --> 00:08:10.150
+de proximidade
+
+00:08:10.930 --> 00:08:13.030
+tem esse índice que eu já vou explicar
+
+00:08:13.410 --> 00:08:15.330
+o post do banco de dados ele vai
+
+00:08:15.330 --> 00:08:17.330
+fazer como se fosse 1 1 tempo ou
+
+00:08:17.330 --> 00:08:19.425
+Scan não Fusca tá? Então ele vai pro,
+
+00:08:19.425 --> 00:08:21.044
+então ele vai calcular a
+
+00:08:21.505 --> 00:08:22.232
+distância de todos os registros, a distância aqui
+
+00:08:22.232 --> 00:08:22.243
+do do do do do do do do
+
+00:08:22.243 --> 00:08:22.254
+do do do do do do do do
+
+00:08:22.254 --> 00:08:22.266
+do do do do do do do do
+
+00:08:22.266 --> 00:08:22.277
+do do do do do do do do
+
+00:08:22.277 --> 00:08:22.288
+do do do do do do do do
+
+00:08:22.288 --> 00:08:22.300
+do do do do do do do do
+
+00:08:22.300 --> 00:08:22.311
+do do do do do do do do
+
+00:08:22.311 --> 00:08:22.322
+do do do do do do do do
+
+00:08:22.322 --> 00:08:22.334
+do do do do do do do do
+
+00:08:22.334 --> 00:08:22.345
+do do do do do do do do
+
+00:08:22.345 --> 00:08:22.356
+do do do do do do do do
+
+00:08:22.356 --> 00:08:22.368
+do do do do do do do do
+
+00:08:22.368 --> 00:08:22.379
+do do do do do do do do
+
+00:08:22.379 --> 00:08:23.135
+do do do do do do
+
+00:08:46.154 --> 00:08:48.475
+inteiro, certo? Você vai buscar você vai passar
+
+00:08:48.475 --> 00:08:50.555
+por todos os pontos né todas as linhas
+
+00:08:50.555 --> 00:08:52.394
+da minha tabela. No nosso caso aqui que
+
+00:08:52.394 --> 00:08:53.295
+nós temos só
+
+00:08:53.675 --> 00:08:54.255
+80 80
+
+00:08:55.195 --> 00:08:57.355
+registros isso é isso é insignificante, isso vai
+
+00:08:57.355 --> 00:09:00.192
+muito muito rápido. Porém, porém, porém, numa base
+
+00:09:00.192 --> 00:09:02.250
+de dados maior e tudo mais, é muito
+
+00:09:02.250 --> 00:09:04.910
+interessante você usar esse índice h
+
+00:09:05.370 --> 00:09:05.870
+hnsw.
+
+00:09:06.810 --> 00:09:08.649
+Os detalhes dele, né, ele faz a busca
+
+00:09:08.649 --> 00:09:10.990
+em camadas, enfim, ele organiza
+
+00:09:11.370 --> 00:09:13.975
+os registros em camadas de busca, tá? Mas
+
+00:09:13.975 --> 00:09:16.055
+o que é importante você entender desse índice
+
+00:09:16.055 --> 00:09:18.935
+h n cw tá que importante para o
+
+00:09:18.935 --> 00:09:19.995
+seu para sua
+
+00:09:20.615 --> 00:09:23.735
+você como engenheiro de software é lógico interessante
+
+00:09:23.735 --> 00:09:25.255
+entendeu todo o conceito tudo mais mas o
+
+00:09:25.255 --> 00:09:27.570
+que é mais importante você ter em mente
+
+00:09:27.570 --> 00:09:31.950
+é que a busca nesse índice HNSW
+
+00:09:31.950 --> 00:09:34.690
+ela é aproximada ela não ela pode ela
+
+00:09:34.690 --> 00:09:37.810
+ou seja pode ter alguns registros que se
+
+00:09:37.810 --> 00:09:40.770
+encaixariam no top top no top trêsk que
+
+00:09:40.770 --> 00:09:41.750
+você quer buscar
+
+00:09:42.290 --> 00:09:43.350
+nos nos 3 primeiros
+
+00:09:43.945 --> 00:09:45.485
+endereço que você quer e
+
+00:09:46.185 --> 00:09:47.704
+pode ser que tenha 1 que seja mais
+
+00:09:47.704 --> 00:09:50.445
+adequado e não está nessa conta então assim
+
+00:09:50.985 --> 00:09:53.005
+adiciona mais 1 pouquinho mais 1
+
+00:09:53.545 --> 00:09:54.365
+mais 1
+
+00:09:54.904 --> 00:09:55.565
+1 questão
+
+00:09:56.379 --> 00:09:59.899
+posso falar não determinística tá 1 temperinho a
+
+00:09:59.899 --> 00:10:02.379
+mais tá na sua busca rag tá bom
+
+00:10:02.379 --> 00:10:03.980
+lógico e por isso que eu estou é
+
+00:10:03.980 --> 00:10:07.279
+importante quando a gente está tratando de sistemas
+
+00:10:08.779 --> 00:10:11.579
+de LLM isso é natural tá para você
+
+00:10:11.579 --> 00:10:13.165
+que está vindo, sei lá, de 1 de
+
+00:10:13.165 --> 00:10:16.045
+1 RP ou, enfim, de 1 sistema totalmente
+
+00:10:16.045 --> 00:10:18.285
+interministico, né? Pode parecer estranho esse negócio. Ah,
+
+00:10:18.285 --> 00:10:20.125
+vou buscar e 1 aproximada e pode ter
+
+00:10:20.125 --> 00:10:22.365
+que ter errado? Sim, essa é isso é
+
+00:10:22.365 --> 00:10:23.024
+a natureza
+
+00:10:24.045 --> 00:10:26.524
+de de sistemas que usam AI, tá? Então
+
+00:10:26.524 --> 00:10:28.420
+você nunca você não vai ter, você pode
+
+00:10:28.420 --> 00:10:30.260
+ter a exata, mas tem 1 perda aí
+
+00:10:30.260 --> 00:10:32.020
+que você tem que considerar no seu projeto.
+
+00:10:32.020 --> 00:10:33.880
+Ah não, Álvaro, não pode ter perda nenhuma.
+
+00:10:34.260 --> 00:10:36.340
+Então às vezes, então às vezes você nem
+
+00:10:36.340 --> 00:10:36.840
+precisa
+
+00:10:37.300 --> 00:10:38.040
+ser você vai
+
+00:10:38.420 --> 00:10:40.500
+utilizar 1 banco de dados relacional normal, tabelas
+
+00:10:40.500 --> 00:10:43.475
+normais. E se não acharem informação você vai
+
+00:10:43.535 --> 00:10:44.815
+os cara fala para a pessoa gente olha
+
+00:10:44.815 --> 00:10:46.015
+se não achou não achou você fala que
+
+00:10:46.015 --> 00:10:47.615
+não achou e pronto tem esse caso aqui
+
+00:10:47.615 --> 00:10:49.774
+também tá bom então assim tem várias maneiras
+
+00:10:49.774 --> 00:10:51.714
+de trabalhar tá mas é importante
+
+00:10:52.654 --> 00:10:54.580
+eu falar dessa teoria para vocês entenderem o
+
+00:10:54.580 --> 00:10:56.740
+que é o índice HN SW que eu
+
+00:10:56.740 --> 00:10:59.060
+vou pedir aqui para o cloud implementar. Mas
+
+00:10:59.060 --> 00:11:01.060
+o mais importante é entender a característica dele,
+
+00:11:01.060 --> 00:11:02.740
+a característica dele, que ele é rápido, só
+
+00:11:02.740 --> 00:11:04.500
+que a busca dele é aproximada. Então eu
+
+00:11:04.500 --> 00:11:06.580
+vou fazer o seguinte, 1º no meu banco
+
+00:11:06.580 --> 00:11:09.175
+de dados local, eu vou criar o meu
+
+00:11:09.175 --> 00:11:11.175
+esquema minha tabela Tá bom então aqui eu
+
+00:11:11.175 --> 00:11:12.475
+vou utilizar aqui
+
+00:11:12.935 --> 00:11:16.155
+eu vou utilizar esse Dresel como como prêmio
+
+00:11:16.455 --> 00:11:18.235
+work de o RM tá bom
+
+00:11:18.855 --> 00:11:20.535
+na verdade eu estou usando ele de RM
+
+00:11:20.535 --> 00:11:21.815
+mas na verdade eu estou usando ele mais
+
+00:11:21.815 --> 00:11:24.750
+para questão de migration né ou seja para
+
+00:11:24.750 --> 00:11:26.910
+não ter o que criar os insetos na
+
+00:11:26.910 --> 00:11:28.990
+mão os sessão os create table na mão
+
+00:11:28.990 --> 00:11:31.890
+eu estou usando essa esse prêmio work é
+
+00:11:32.430 --> 00:11:34.029
+esse framework de noite tá bom para criar
+
+00:11:34.029 --> 00:11:35.630
+tabela tudo mais vocês vão ver que a
+
+00:11:35.630 --> 00:11:36.910
+gente se eu não me engano de usar
+
+00:11:36.910 --> 00:11:39.245
+mais SQL tá bom do que o rm
+
+00:11:39.785 --> 00:11:41.305
+ainda mas eu estou usando isso por migrante
+
+00:11:41.305 --> 00:11:43.385
+e interessante essa ferramenta de riso mas tem
+
+00:11:43.385 --> 00:11:45.545
+outro a mesma mercado enfim dependendo da linguagem
+
+00:11:45.545 --> 00:11:47.785
+você vai utilizar mas é sempre bom né
+
+00:11:47.785 --> 00:11:49.005
+quando a gente está mexendo
+
+00:11:50.185 --> 00:11:52.105
+com tabela criação de tabela e tudo mais
+
+00:11:52.105 --> 00:11:52.845
+nós utilizarmos
+
+00:11:53.920 --> 00:11:56.639
+frameworks que suportam migration, né, para você poder
+
+00:11:56.639 --> 00:11:57.540
+ter rastreabilidade,
+
+00:11:58.079 --> 00:12:00.560
+para você fazer 1 rollback, né? A estrutura
+
+00:12:00.560 --> 00:12:01.940
+está errada. Então você consegue,
+
+00:12:02.320 --> 00:12:04.000
+lógico, depois que tem dados 1 pouco mais
+
+00:12:04.000 --> 00:12:05.839
+complicado, mas você tem 1 controle melhor, 1
+
+00:12:05.839 --> 00:12:08.055
+doença melhor das alterações no seu banco de
+
+00:12:08.055 --> 00:12:09.995
+dados. Então aqui ele criou, né, a tabela
+
+00:12:10.295 --> 00:12:12.954
+e o índice HSN na coluna embeding
+
+00:12:13.735 --> 00:12:16.375
+usando operadores de distância cosseno. Tá? Então eu
+
+00:12:16.375 --> 00:12:18.214
+posso ter vários tipos de operadores. Quando eu
+
+00:12:18.214 --> 00:12:19.595
+faço 1 índice HNCW,
+
+00:12:20.740 --> 00:12:22.500
+tem que falar que tipo de operadora para
+
+00:12:22.500 --> 00:12:23.560
+utilizar nessa coluna
+
+00:12:24.660 --> 00:12:26.600
+tá tá existe lá na criar ele criou
+
+00:12:26.820 --> 00:12:27.480
+tá bom
+
+00:12:27.860 --> 00:12:28.520
+ele cometou
+
+00:12:28.900 --> 00:12:30.360
+ele fez e comentou
+
+00:12:31.780 --> 00:12:33.640
+aqui olhar aqui no monte
+
+00:12:36.014 --> 00:12:38.014
+ele criou o código, ele criou o esquema,
+
+00:12:38.014 --> 00:12:40.035
+todas as colunas, índice único,
+
+00:12:40.574 --> 00:12:42.355
+a minha já foi gerada e comitada,
+
+00:12:43.454 --> 00:12:43.954
+aqui,
+
+00:13:00.475 --> 00:13:02.095
+Ah não porque eu estou no projeto errado
+
+00:13:02.395 --> 00:13:03.695
+né? Estou
+
+00:13:03.995 --> 00:13:07.135
+no projeto PAI. Então espera aí. Recurso
+
+00:13:13.200 --> 00:13:13.700
+agora
+
+00:13:16.720 --> 00:13:17.220
+sim
+
+00:13:17.760 --> 00:13:18.260
+o
+
+00:13:19.600 --> 00:13:20.100
+cloud
+
+00:13:21.720 --> 00:13:22.220
+o
+
+00:13:23.840 --> 00:13:25.380
+leão rodar de novo
+
+00:13:27.075 --> 00:13:27.575
+Onde
+
+00:13:31.075 --> 00:13:33.575
+é que? Então vou criar de novo.
+
+00:13:37.235 --> 00:13:38.055
+O Drizo.
+
+00:13:41.779 --> 00:13:42.440
+É aquele
+
+00:13:42.899 --> 00:13:44.360
+no nosso no nosso
+
+00:13:45.300 --> 00:13:46.279
+projeto feed
+
+00:13:47.860 --> 00:13:50.019
+né é ele não tem as ele não
+
+00:13:50.019 --> 00:13:53.300
+tem as dependências né no total né no
+
+00:13:53.300 --> 00:13:55.125
+que eu tenho minha filha tem
+
+00:13:55.605 --> 00:13:57.765
+então eu vou pedir para instalar o Dr.
+
+00:13:57.765 --> 00:13:58.665
+O RM.
+
+00:14:02.805 --> 00:14:03.785
+Ele vai criar.
+
+00:14:07.525 --> 00:14:08.105
+O package.
+
+00:14:13.160 --> 00:14:14.220
+E vai querer a
+
+00:14:15.240 --> 00:14:17.800
+tabela eu coloquei quanto que a tabela vamos
+
+00:14:17.800 --> 00:14:19.339
+dar 1 olhada no fonte
+
+00:14:22.025 --> 00:14:23.325
+Olha só, o Schema,
+
+00:14:23.865 --> 00:14:24.845
+né, como eu gerei,
+
+00:14:25.545 --> 00:14:29.005
+e a diferença daqui é esse embedging aqui,
+
+00:14:29.145 --> 00:14:29.885
+tá bom?
+
+00:14:31.145 --> 00:14:33.145
+Então, é 1 banco de dados normal né,
+
+00:14:33.145 --> 00:14:35.225
+com os dados tal, mas o que muda
+
+00:14:35.225 --> 00:14:36.685
+é esse Vector daqui,
+
+00:14:37.470 --> 00:14:37.970
+o
+
+00:14:38.350 --> 00:14:39.329
+inveja tá bom
+
+00:14:39.790 --> 00:14:42.370
+e o índice né então outra coisa interessante
+
+00:14:42.430 --> 00:14:43.470
+né que a gente tá usando o posto
+
+00:14:43.470 --> 00:14:46.110
+com a extensão vai ver que né se
+
+00:14:46.110 --> 00:14:48.029
+você conhece o posto ele pouca coisa muda
+
+00:14:48.029 --> 00:14:49.630
+o que muda é isso aqui né o
+
+00:14:49.630 --> 00:14:51.470
+Vector e esse índice que eu tô criando
+
+00:14:51.470 --> 00:14:54.165
+aqui então tem 1 isso aqui né o
+
+00:14:54.165 --> 00:14:54.665
+índice
+
+00:14:54.965 --> 00:14:56.965
+a chave única né normal e eu criei
+
+00:14:56.965 --> 00:14:59.765
+1 esse assim só que eu defini o
+
+00:14:59.765 --> 00:15:00.665
+que que ele é
+
+00:15:01.285 --> 00:15:03.125
+e na tabela e aí qual o tipo
+
+00:15:03.125 --> 00:15:04.725
+de ensino né eu quero que ele busca
+
+00:15:04.725 --> 00:15:07.125
+eu quero que seja todo otimizado para busca
+
+00:15:07.125 --> 00:15:07.865
+via cosseno
+
+00:15:08.300 --> 00:15:09.339
+tá bom? Que é o que a gente
+
+00:15:09.339 --> 00:15:11.760
+vai fazer aqui, nos nossos casos pra achar
+
+00:15:12.220 --> 00:15:12.880
+a proximidade.
+
+00:15:14.060 --> 00:15:15.600
+E você já terminou.
+
+00:15:17.579 --> 00:15:18.160
+Já terminando.
+
+00:15:21.915 --> 00:15:24.955
+Ok? Ele criou, tá? Eu não tenho certeza
+
+00:15:24.955 --> 00:15:26.495
+se ele rodou a migration
+
+00:15:27.355 --> 00:15:28.975
+já, a gente roda de novo,
+
+00:15:29.275 --> 00:15:31.835
+então, localmente, né, então, o meu banco de
+
+00:15:31.835 --> 00:15:33.835
+dados eu já subi, tá bom? O meu
+
+00:15:33.835 --> 00:15:34.975
+docker aqui local,
+
+00:15:35.370 --> 00:15:37.390
+então vou dar o comando aqui
+
+00:15:39.050 --> 00:15:40.589
+e no no no no
+
+00:15:40.890 --> 00:15:45.070
+no o db o PNP DB mig great
+
+00:15:46.490 --> 00:15:49.370
+tá e no Cláudio coloco eu coloco exclamação
+
+00:15:49.370 --> 00:15:50.990
+que eu vou rodar pra mim se fosse
+
+00:16:05.250 --> 00:16:05.750
+bebê
+
+00:16:09.970 --> 00:16:10.470
+regeneration
+
+00:16:14.370 --> 00:16:14.870
+ok
+
+00:16:19.185 --> 00:16:19.685
+Vou
+
+00:16:21.825 --> 00:16:22.325
+adicionar
+
+00:16:23.145 --> 00:16:23.645
+script,
+
+00:16:24.464 --> 00:16:24.964
+meu
+
+00:16:25.785 --> 00:16:26.285
+padrão
+
+00:16:27.105 --> 00:16:29.665
+collect passou o risco, aplicar a migration no
+
+00:16:29.665 --> 00:16:31.605
+post no local, já rodando.
+
+00:16:32.640 --> 00:16:33.140
+É
+
+00:16:36.320 --> 00:16:38.500
+1 número de não criou
+
+00:16:40.720 --> 00:16:42.420
+o generation não migrantes
+
+00:16:44.655 --> 00:16:48.815
+bom então aqui já o banco de roda
+
+00:16:48.815 --> 00:16:51.935
+o comando pelo chão ele casou não roda
+
+00:16:51.935 --> 00:16:54.515
+ele já ele já é proativo e tenta
+
+00:16:54.975 --> 00:16:56.815
+ver aqui mais bom ele já rodou tá
+
+00:16:56.815 --> 00:16:59.120
+bom se a gente rodar aqui a gente
+
+00:16:59.120 --> 00:17:01.120
+olhar aqui no nosso banco de dados eu
+
+00:17:01.120 --> 00:17:03.139
+tenho 1 extensão aqui então
+
+00:17:04.400 --> 00:17:06.260
+e aí search public tables
+
+00:17:07.039 --> 00:17:07.539
+documentos
+
+00:17:08.720 --> 00:17:09.940
+então tem aqui documentos
+
+00:17:11.440 --> 00:17:11.940
+com
+
+00:17:12.240 --> 00:17:13.505
+né os
+
+00:17:14.045 --> 00:17:14.545
+dados
+
+00:17:16.444 --> 00:17:16.944
+certo
+
+00:17:17.845 --> 00:17:18.345
+beleza
+
+00:17:19.244 --> 00:17:19.744
+bom
+
+00:17:22.685 --> 00:17:24.065
+ótimo a o poder migration
+
+00:17:24.605 --> 00:17:25.345
+tão ótimo
+
+00:17:26.250 --> 00:17:29.530
+bom agora vamos criar o script seed que
+
+00:17:29.530 --> 00:17:31.210
+que eu script seed ele vai pegar o
+
+00:17:31.210 --> 00:17:32.270
+que a gente o
+
+00:17:33.210 --> 00:17:35.450
+que a gente gerou né o dado que
+
+00:17:35.450 --> 00:17:36.510
+a gente gerou normalizado
+
+00:17:37.050 --> 00:17:39.690
+lá na unidade 1 e vai popular vai
+
+00:17:39.690 --> 00:17:40.590
+fazer o observe
+
+00:17:41.465 --> 00:17:43.705
+no nosso banco de dados ele vai alimentar
+
+00:17:43.705 --> 00:17:45.705
+o nosso banco de dados aqui também tudo
+
+00:17:45.705 --> 00:17:46.685
+local então
+
+00:17:47.145 --> 00:17:48.765
+crie 1 script decidi
+
+00:17:49.545 --> 00:17:51.725
+que lê todos os jason do Corpus
+
+00:17:52.425 --> 00:17:54.905
+valida o esquema Zoed gera o impede no
+
+00:17:54.905 --> 00:17:55.565
+campo parágrafo
+
+00:17:55.920 --> 00:17:56.580
+de cada
+
+00:17:57.040 --> 00:17:59.360
+documento chamando o Vertix ai em lotes de
+
+00:17:59.360 --> 00:18:00.660
+10 não por vez
+
+00:18:00.960 --> 00:18:03.280
+e insere no post de via Driso com
+
+00:18:03.280 --> 00:18:03.940
+o service
+
+00:18:04.880 --> 00:18:06.500
+na chave única né que é tíquete
+
+00:18:07.040 --> 00:18:08.880
+período se rodar de novo atualiza em vez
+
+00:18:08.880 --> 00:18:10.820
+de duplicar então o certo tá
+
+00:18:11.164 --> 00:18:12.465
+Separe a criação dos
+
+00:18:12.845 --> 00:18:15.245
+do cliente de embed reais numa função própria
+
+00:18:15.245 --> 00:18:17.505
+porque o modo demo do projeto aula futura
+
+00:18:17.565 --> 00:18:19.245
+vai precisar trocar isso por 1 fake sem
+
+00:18:19.245 --> 00:18:22.605
+chamar ele. Aqui é 1 1 spoiler aqui
+
+00:18:22.605 --> 00:18:24.590
+do meu do meu mas o que é
+
+00:18:24.590 --> 00:18:26.910
+importante aqui tá você saber o modelo de
+
+00:18:26.910 --> 00:18:28.210
+em média em que eu vou utilizar
+
+00:18:28.670 --> 00:18:29.890
+eu estou utilizando o
+
+00:18:30.350 --> 00:18:31.490
+vértice do
+
+00:18:32.110 --> 00:18:34.430
+Google dá para fazer mas você não precisa
+
+00:18:34.430 --> 00:18:36.185
+você pode usar outros tipos de em média
+
+00:18:36.185 --> 00:18:38.145
+em tá Inclusive tem em média em local
+
+00:18:38.145 --> 00:18:39.745
+mas aí você teria que rodar não há
+
+00:18:39.745 --> 00:18:40.965
+LM né 1
+
+00:18:41.265 --> 00:18:43.505
+1 pequeno modelo porque a questão de gerar
+
+00:18:43.505 --> 00:18:45.585
+em média não é não não está muito
+
+00:18:45.585 --> 00:18:47.845
+processamento tá até quando for utilizar
+
+00:18:48.960 --> 00:18:50.580
+corrente questão de custo a
+
+00:18:50.880 --> 00:18:51.620
+o embed
+
+00:18:51.920 --> 00:18:54.320
+não não é muito custoso tá bom e
+
+00:18:54.320 --> 00:18:55.600
+nesse caso eu vou usar 1 beijo de
+
+00:18:55.600 --> 00:18:57.520
+1 vez só né ou se quiser atualizar
+
+00:18:57.520 --> 00:18:58.640
+Então não é toda vez que o cara
+
+00:18:58.640 --> 00:19:00.640
+roda ele roda esse aí é só eu
+
+00:19:00.640 --> 00:19:02.800
+estou só estou como eu falo só estou
+
+00:19:02.800 --> 00:19:04.835
+carregando meu banco de dados então o meu
+
+00:19:04.835 --> 00:19:06.755
+rádio eu vou carregar alguma vez ou todo
+
+00:19:06.755 --> 00:19:08.775
+todo trimestre nesse nosso caso
+
+00:19:09.395 --> 00:19:10.055
+e vou
+
+00:19:11.075 --> 00:19:12.375
+consumir consultar constantemente
+
+00:19:12.995 --> 00:19:13.895
+está criando aqui
+
+00:19:14.355 --> 00:19:16.375
+que seja rodou o embed
+
+00:19:18.540 --> 00:19:19.900
+Ah, 1 coisa que eu esqueci de falar
+
+00:19:19.900 --> 00:19:20.400
+é
+
+00:19:20.780 --> 00:19:21.360
+que pro,
+
+00:19:21.980 --> 00:19:24.700
+isso está no, na, no regime do da
+
+00:19:24.700 --> 00:19:26.620
+da infraestrutura que eu já tinha montado antes
+
+00:19:26.620 --> 00:19:27.120
+né?
+
+00:19:27.500 --> 00:19:29.520
+O, a gente está usando o Langchain,
+
+00:19:30.055 --> 00:19:30.875
+né, JS,
+
+00:19:31.815 --> 00:19:34.475
+pra fazer toda essa parte de orquestração
+
+00:19:35.095 --> 00:19:37.255
+com a minha, com a minha LLM, ou
+
+00:19:37.255 --> 00:19:39.575
+nesse caso chamado em Badging, está bom? Então
+
+00:19:39.575 --> 00:19:41.015
+por isso que ele está buscando aqui pra
+
+00:19:41.015 --> 00:19:42.295
+ver, ele está vendo, ah como é que
+
+00:19:42.295 --> 00:19:44.600
+faz? Então ele está indo lá. Poderia criar
+
+00:19:44.600 --> 00:19:46.120
+1 skill e utilizar 1 skill pra ser
+
+00:19:46.120 --> 00:19:48.120
+mais dieta? Poderia, está bom? Não tem problema
+
+00:19:48.120 --> 00:19:48.620
+nenhum.
+
+00:19:49.320 --> 00:19:51.400
+Mas 1 ponto importante tá, enquanto ele está
+
+00:19:51.400 --> 00:19:53.500
+fazendo, pra você pra você
+
+00:19:54.200 --> 00:19:57.105
+preencher esse campo vetorial você precisa usar 1
+
+00:19:57.105 --> 00:19:59.425
+função de empeding de alguma de algum provedor
+
+00:19:59.425 --> 00:20:00.165
+de LM
+
+00:20:00.545 --> 00:20:02.385
+pode ser qualquer 1 da OpenAI tem o
+
+00:20:02.385 --> 00:20:04.305
+seu enfim dentro da tropa tal qual que
+
+00:20:04.305 --> 00:20:05.825
+é o ponto na hora de você buscar
+
+00:20:05.825 --> 00:20:07.345
+informação você tem que usar o mesmo impede
+
+00:20:07.345 --> 00:20:08.485
+porque senão o
+
+00:20:09.345 --> 00:20:10.085
+a transformação
+
+00:20:10.860 --> 00:20:11.360
+né
+
+00:20:11.820 --> 00:20:12.720
+em na matriz vetorial
+
+00:20:13.500 --> 00:20:14.540
+não vai ser a mesmo e aí você
+
+00:20:14.540 --> 00:20:16.460
+não vai conseguir achar direito entendeu que isso
+
+00:20:16.460 --> 00:20:18.880
+não é padrão né todos cada modelo
+
+00:20:19.580 --> 00:20:21.900
+vai fazer 1 impede de 1 jeito diferente
+
+00:20:21.900 --> 00:20:24.575
+entendeu 1 é mais rápido, o outro gera
+
+00:20:24.955 --> 00:20:26.015
+dados mais clusterizados,
+
+00:20:26.715 --> 00:20:27.855
+enfim, tem vários tipos
+
+00:20:28.315 --> 00:20:30.195
+e preços, tá, de embed. Mas o que
+
+00:20:30.195 --> 00:20:31.835
+eu falei, essa é 1 operação normalmente barato.
+
+00:20:31.835 --> 00:20:34.015
+A operação de busca é muito mais cara
+
+00:20:34.315 --> 00:20:36.875
+do que a operação de gerar embed. Até
+
+00:20:36.875 --> 00:20:38.575
+porque toda vez que você faz
+
+00:20:39.170 --> 00:20:39.670
+1
+
+00:20:40.130 --> 00:20:41.350
+Toda vez que você
+
+00:20:41.650 --> 00:20:43.830
+manda 1 prompt para 1 LM
+
+00:20:44.130 --> 00:20:46.049
+ele transforma seu prompt no impede Então essa
+
+00:20:46.049 --> 00:20:48.770
+operação de criar gerar inveja 1 coisa que
+
+00:20:48.770 --> 00:20:51.490
+literalmente ocorre o tempo todo no ml é
+
+00:20:51.490 --> 00:20:53.510
+a 1º coisa que é feito Então pega
+
+00:20:53.595 --> 00:20:54.495
+pegase seu
+
+00:20:55.115 --> 00:20:57.355
+prompt, criase os tokens, faz 1 embeading desses
+
+00:20:57.355 --> 00:20:59.914
+tokens, manda pra LM, como vocês viram em
+
+00:20:59.914 --> 00:21:01.534
+outras aulas aqui no nosso curso.
+
+00:21:02.475 --> 00:21:04.335
+Ele está pedindo as dependências,
+
+00:21:05.434 --> 00:21:08.174
+ele sempre me pergunta antes de instalar.
+
+00:21:09.260 --> 00:21:11.179
+Beleza? E agora ele vai pedir pra rodar
+
+00:21:11.179 --> 00:21:13.740
+o PNP SID. Então vou dar o PNP
+
+00:21:13.740 --> 00:21:14.240
+SID.
+
+00:21:15.740 --> 00:21:17.440
+Que é ele vai ler,
+
+00:21:17.740 --> 00:21:20.940
+né, do do JSON e carregar o post
+
+00:21:20.940 --> 00:21:23.100
+list local. Enquanto ele roda, vamos dar 1
+
+00:21:23.100 --> 00:21:25.174
+olhadinha no fonte. Então aqui, quando
+
+00:21:25.715 --> 00:21:26.534
+ele executa,
+
+00:21:27.315 --> 00:21:29.174
+o que a gente pode destacar, tá?
+
+00:21:29.875 --> 00:21:30.995
+É, como eu falei, eu vou fazer em
+
+00:21:30.995 --> 00:21:32.995
+Lost, ele está separando aqui, ele está lendo
+
+00:21:32.995 --> 00:21:35.335
+os documentos, está lendo lá o JSON,
+
+00:21:36.115 --> 00:21:36.810
+tá bom?
+
+00:21:37.370 --> 00:21:38.890
+E aqui o que que tem diferença aqui
+
+00:21:38.890 --> 00:21:40.190
+que é importante para você
+
+00:21:41.050 --> 00:21:43.550
+ele tá aqui utilizando aqui 1 cliente
+
+00:21:44.010 --> 00:21:46.990
+tá então ele tá chamando o Vertex AI
+
+00:21:47.130 --> 00:21:49.530
+para fazer o embed e aí ele adiciona
+
+00:21:49.530 --> 00:21:52.535
+aqui no mapa e aqui ele vai fazer
+
+00:21:52.535 --> 00:21:54.875
+aqui usando o Drrizor e faz o observe
+
+00:21:55.095 --> 00:21:58.075
+o que muda é basicamente eu chamar
+
+00:22:00.055 --> 00:22:01.435
+o vértice é a embedging
+
+00:22:01.735 --> 00:22:02.395
+para fazer
+
+00:22:03.130 --> 00:22:06.910
+o para fazer o transformar meus dados tá
+
+00:22:07.490 --> 00:22:07.990
+em
+
+00:22:08.570 --> 00:22:09.470
+vetores multidimensionais
+
+00:22:10.169 --> 00:22:12.410
+para guardar no meu banco de dados que
+
+00:22:12.410 --> 00:22:12.910
+basicamente
+
+00:22:13.370 --> 00:22:15.605
+isso tá tem alguma tem tem 1 particularidade
+
+00:22:15.605 --> 00:22:18.325
+do Vertix ai né porque nesse caso tá,
+
+00:22:18.325 --> 00:22:20.245
+mas de novo, você pode você pode estar
+
+00:22:20.245 --> 00:22:22.085
+usando o outro modelo de em média, tá?
+
+00:22:22.085 --> 00:22:23.145
+Vai aí do
+
+00:22:23.685 --> 00:22:26.645
+da sua exploração, mas o post está, e
+
+00:22:26.645 --> 00:22:28.985
+o Ibed do Google Vertix
+
+00:22:29.445 --> 00:22:30.505
+por de for ele
+
+00:22:31.020 --> 00:22:34.080
+ele ele cria em média com 760
+
+00:22:35.260 --> 00:22:37.200
+com até por padrão com 3072
+
+00:22:38.060 --> 00:22:38.560
+dimensões
+
+00:22:39.340 --> 00:22:40.160
+aí 3072
+
+00:22:40.940 --> 00:22:42.320
+números toque o
+
+00:22:42.780 --> 00:22:44.160
+do pedir a extensão
+
+00:22:44.535 --> 00:22:49.015
+do postgres é ele recebe no máximo 2000
+
+00:22:49.015 --> 00:22:49.515
+tá
+
+00:22:50.295 --> 00:22:52.935
+então para aqui no nosso caso aqui né
+
+00:22:52.935 --> 00:22:53.435
+no
+
+00:22:54.535 --> 00:22:56.475
+no regime do meu infraestrutura
+
+00:22:57.255 --> 00:22:59.415
+eu coloquei aqui para limitar em 7 e
+
+00:22:59.415 --> 00:23:00.075
+meia 8
+
+00:23:00.430 --> 00:23:02.210
+porque eu não lembro, mas enfim,
+
+00:23:02.750 --> 00:23:04.770
+para então assim, eu meio que eu mando,
+
+00:23:05.470 --> 00:23:07.550
+quando eu mando pro Vertix, ele sempre vai
+
+00:23:07.550 --> 00:23:09.250
+me gerar 1 embed de 768
+
+00:23:10.350 --> 00:23:11.790
+posições, porque se eu deixo sem isso, esse
+
+00:23:11.790 --> 00:23:13.950
+output ele vai me gerar com 3072 e
+
+00:23:13.950 --> 00:23:14.610
+vai estourar
+
+00:23:14.914 --> 00:23:16.835
+o o tamanho do campo do do campo
+
+00:23:16.835 --> 00:23:17.735
+do banco de
+
+00:23:18.355 --> 00:23:19.715
+dados. Deixa eu ver se ele já acabou
+
+00:23:19.715 --> 00:23:20.375
+de executar,
+
+00:23:20.755 --> 00:23:22.855
+1 confusão do nome né? Beleza.
+
+00:23:23.955 --> 00:23:26.115
+E se a gente olhar aqui, ele gerou
+
+00:23:26.115 --> 00:23:27.895
+né? E se a gente olhar
+
+00:23:28.590 --> 00:23:29.090
+no
+
+00:23:29.390 --> 00:23:30.530
+nosso banco de dados
+
+00:23:31.230 --> 00:23:32.210
+olha só que interessante
+
+00:23:32.990 --> 00:23:34.429
+então aqui tem o meu aí dia né
+
+00:23:34.429 --> 00:23:35.650
+de cada número
+
+00:23:36.190 --> 00:23:38.530
+até aí até aí normal tá
+
+00:23:39.070 --> 00:23:41.390
+aí olha só tu tu tu tu tu
+
+00:23:41.390 --> 00:23:43.605
+parágrafo olha em média que legal
+
+00:23:44.565 --> 00:23:45.705
+então em média
+
+00:23:46.005 --> 00:23:47.945
+é esse esse número aqui tá
+
+00:23:48.325 --> 00:23:50.424
+esse número aqui qual a lógica esse número
+
+00:23:50.485 --> 00:23:52.424
+é lá do modelo lá do do vértice
+
+00:23:52.485 --> 00:23:54.025
+e ai tá mais mas assim
+
+00:23:54.405 --> 00:23:56.885
+é muito interessante você entender que é nada
+
+00:23:56.885 --> 00:23:58.245
+a na verdade não só isso não é
+
+00:23:58.245 --> 00:24:00.410
+o tamanho do número que cadê Aqui tá
+
+00:24:00.950 --> 00:24:03.590
+aqui a matriz com alguns valores né então
+
+00:24:03.590 --> 00:24:05.910
+assim é 1 marca monte de valor e
+
+00:24:05.910 --> 00:24:07.990
+aí que acontece a busca que eu vou
+
+00:24:07.990 --> 00:24:10.490
+fazer mas assim que é importante o fundamento
+
+00:24:10.950 --> 00:24:14.445
+no fundamento para vocês de novo aqui nosso
+
+00:24:14.665 --> 00:24:16.425
+nosso curso de engenharia não é que a
+
+00:24:16.425 --> 00:24:18.525
+gente vai construir você pode até loja construir
+
+00:24:18.665 --> 00:24:20.745
+modelos tudo mais mas o objetivo aqui é
+
+00:24:20.745 --> 00:24:21.805
+você ser 1 engenheiro
+
+00:24:22.185 --> 00:24:22.685
+de
+
+00:24:23.145 --> 00:24:25.625
+ai conheço os conselhos para criar sistemas que
+
+00:24:25.625 --> 00:24:26.125
+consomem
+
+00:24:26.745 --> 00:24:27.725
+e que utilizam
+
+00:24:28.345 --> 00:24:29.950
+e ai tá então assim
+
+00:24:30.330 --> 00:24:32.490
+para desmistificar tá o que que é o
+
+00:24:32.490 --> 00:24:34.250
+em média e como funciona a busca do
+
+00:24:34.250 --> 00:24:36.970
+rague é 1 busca não é 1 busca
+
+00:24:36.970 --> 00:24:39.130
+de proximidade de 2 pontos e eu tenho
+
+00:24:39.130 --> 00:24:40.730
+vários tipos de proximidade que eu estou usando
+
+00:24:40.730 --> 00:24:42.330
+o cosseno mas assim no final o banco
+
+00:24:42.330 --> 00:24:44.245
+de dados é 1 campo blob, é 1
+
+00:24:44.245 --> 00:24:46.085
+campo, é lógico, aqui o tipo do campo
+
+00:24:46.085 --> 00:24:47.945
+é Vector, mas é 1 campo
+
+00:24:48.565 --> 00:24:51.045
+numérico com matriz com vários números. Beleza? 1
+
+00:24:51.045 --> 00:24:51.865
+matriz multidimensional.
+
+00:24:52.245 --> 00:24:54.165
+Essa foi a aula de hoje, então a
+
+00:24:54.165 --> 00:24:56.325
+gente viu mais sobre nosso Hig, preparamos nossos
+
+00:24:56.325 --> 00:24:58.559
+bancos de dados, nosso SIED, tá bom? E
+
+00:24:58.559 --> 00:25:01.039
+vamos continuar na próxima aula. Muito obrigado pelo
+
+00:25:01.039 --> 00:25:02.740
+seu tempo e tchau tchau.

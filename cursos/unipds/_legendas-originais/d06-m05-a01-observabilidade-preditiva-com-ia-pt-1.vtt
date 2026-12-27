@@ -1,0 +1,580 @@
+WEBVTT
+
+00:00:07.919 --> 00:00:10.400
+E aí galera, beleza? Estamos indo pro nosso
+
+00:00:10.400 --> 00:00:14.480
+5º módulo da UNIPDS aí da Engenharia de
+
+00:00:14.480 --> 00:00:17.325
+A Aplicada. E nessa aula de hoje a
+
+00:00:17.325 --> 00:00:19.645
+gente vai estar falando sobre AI OPTION, que
+
+00:00:19.645 --> 00:00:23.245
+é Observabilidade Preditiva com IA. A gente vai
+
+00:00:23.245 --> 00:00:26.125
+estar falando 1 pouquinho sobre métricas e também
+
+00:00:26.125 --> 00:00:27.980
+a gente vai utilizar, como eu disse na
+
+00:00:27.980 --> 00:00:31.420
+aula passada, 1 grafana em tempo real. Então
+
+00:00:31.420 --> 00:00:34.140
+a gente vai gerar aqui 1 JSON muito
+
+00:00:34.140 --> 00:00:37.440
+bacana com algumas métricas, alguns dados do nosso
+
+00:00:37.820 --> 00:00:40.379
+ambiente. Vou explicar também como funciona o nosso
+
+00:00:40.379 --> 00:00:42.860
+código e a partir daí a gente vai
+
+00:00:42.860 --> 00:00:45.925
+gerar 1 lá no nosso grafana. Vamos criar
+
+00:00:45.925 --> 00:00:48.245
+ele num docker local mesmo só para vocês
+
+00:00:48.245 --> 00:00:51.285
+terem 1 ideia de como funcionaria isso em
+
+00:00:51.285 --> 00:00:53.605
+produção, mas antes de ir para produção a
+
+00:00:53.605 --> 00:00:57.280
+gente precisa, claro, ver como funcionaria isso na
+
+00:00:57.280 --> 00:00:59.680
+nossa máquina local, né, afinal na nossa máquina
+
+00:00:59.680 --> 00:01:02.579
+local tem que funcionar. Vamos falar então sobre
+
+00:01:02.879 --> 00:01:06.960
+n l 2 q que é né. Chega
+
+00:01:06.960 --> 00:01:11.315
+de pesquisar sintaxes complexas de que a gente
+
+00:01:11.315 --> 00:01:14.134
+já falou 1 pouco sobre pra quem não
+
+00:01:14.435 --> 00:01:16.914
+sabe, é a sintaxe do prometheus, né, pra
+
+00:01:16.914 --> 00:01:20.914
+gente conseguir fazer raspagem de métricas. Então, vocês
+
+00:01:20.914 --> 00:01:25.860
+podem utilizar ou e a gente não quer
+
+00:01:25.860 --> 00:01:28.180
+mais ficar utilizando isso de madrugada, a gente
+
+00:01:28.180 --> 00:01:31.860
+quer automatizar esses processos com os nossos agentes
+
+00:01:31.860 --> 00:01:34.260
+de IA. E o conceito é, o agente
+
+00:01:34.260 --> 00:01:35.700
+de IA que a gente cria com o
+
+00:01:36.740 --> 00:01:39.620
+ele vai atuar como 1 tradutor. O SRI
+
+00:01:39.620 --> 00:01:41.595
+ele vai escrever 1 taxa de erro de
+
+00:01:41.675 --> 00:01:44.235
+checkout, por exemplo, e a IA vai construir
+
+00:01:44.235 --> 00:01:46.955
+1 queri exata de acordo com o que
+
+00:01:46.955 --> 00:01:49.535
+a gente está falando. Então invés de pesquisar,
+
+00:01:50.075 --> 00:01:53.675
+de entender ali, de procurar a documentação, o
+
+00:01:53.675 --> 00:01:55.595
+agente ele vai transcrever o que a gente
+
+00:01:55.595 --> 00:01:58.509
+está em português, por exemplo, e vai jogar
+
+00:01:58.509 --> 00:02:01.950
+numa linguagem de ele vai transformar o nosso
+
+00:02:01.950 --> 00:02:05.630
+pedido de métrica em 1 linguagem ali do
+
+00:02:05.630 --> 00:02:08.509
+prometaus que ele vai entender exatamente que tipo
+
+00:02:08.509 --> 00:02:11.455
+de métrica você tá querendo buscar para tornar
+
+00:02:11.455 --> 00:02:14.095
+1 visualizador de métrica, para poder fazer 1
+
+00:02:14.095 --> 00:02:17.135
+alerta, entre outra coisa desse tipo. E qual
+
+00:02:17.135 --> 00:02:20.735
+é a vantagem? A vantagem é democratizar a
+
+00:02:20.735 --> 00:02:24.255
+observabilidade para times de desenvolvimento que não dominam
+
+00:02:24.255 --> 00:02:27.140
+prome Então, por exemplo, ah, eu quero criar
+
+00:02:27.140 --> 00:02:29.540
+1 métrica de latência, ah, eu quero criar
+
+00:02:29.540 --> 00:02:31.780
+1 métrica de taxa de erro, eu quero
+
+00:02:31.780 --> 00:02:34.420
+criar 1 métrica de disponibilidade se o status
+
+00:02:34.420 --> 00:02:37.095
+Code é 200 ou 400 e pouco ou
+
+00:02:37.095 --> 00:02:39.974
+500 e pouco, mas eu não tenho muito
+
+00:02:39.974 --> 00:02:43.655
+conhecimento de pronqwell, de logqwell, né. Aí como
+
+00:02:43.655 --> 00:02:44.855
+é que eu faço vou ter que ficar
+
+00:02:44.855 --> 00:02:48.694
+batendo cabeça com documentação? Não. Vocês não precisam
+
+00:02:48.694 --> 00:02:50.959
+fazer isso. Se você jogar pra gente a
+
+00:02:50.959 --> 00:02:53.040
+gente vai entender o que você quer, ele
+
+00:02:53.040 --> 00:02:56.560
+vai traduzir. E aí você joga num documento
+
+00:02:56.560 --> 00:02:59.040
+ali, né, no emo de raspagem de métrica
+
+00:02:59.040 --> 00:03:01.614
+do prometaus, por exemplo, e ele vai caçar
+
+00:03:01.614 --> 00:03:04.415
+a métrica que você quer sem você precisar
+
+00:03:04.415 --> 00:03:06.974
+de 1 grande curva de aprendizado para isso,
+
+00:03:06.974 --> 00:03:09.135
+né, sem ficar rasgando a sua cabeça ali,
+
+00:03:09.135 --> 00:03:12.754
+né. Então detecção de anomalias, né, alertas estáticos,
+
+00:03:13.614 --> 00:03:15.990
+né. Por que que 1 alerta estático ele
+
+00:03:15.990 --> 00:03:19.050
+vai falhar? Porque nem sempre o nosso ambiente
+
+00:03:19.110 --> 00:03:22.310
+ele vai ser estático, tá, galera? Porque, por
+
+00:03:22.310 --> 00:03:25.590
+exemplo, né, 90 por 100 de CPU numa
+
+00:03:25.590 --> 00:03:28.230
+black friday é normal, né, porque a gente
+
+00:03:28.230 --> 00:03:30.715
+tem ali já 1 alto índice de tráfego
+
+00:03:30.855 --> 00:03:34.455
+ali, né, rolando porque geralmente nessas épocas, né,
+
+00:03:34.455 --> 00:03:36.775
+ainda mais se tratando, por exemplo, a gente
+
+00:03:36.775 --> 00:03:39.735
+está trabalhando ali como DevOps para 1 empresa
+
+00:03:39.735 --> 00:03:42.579
+que é 1 ecommerce, né. Então a dia
+
+00:03:42.579 --> 00:03:47.260
+das mães, dia dos pais, Natal, black friday,
+
+00:03:47.260 --> 00:03:50.720
+entre outras outras datas ali comemorativas, dia dos
+
+00:03:51.019 --> 00:03:53.739
+namorados, sempre vai ter mais acesso. Então às
+
+00:03:53.739 --> 00:03:56.080
+vezes o fato da metragem ali da métrica
+
+00:03:56.140 --> 00:03:58.675
+está alta, não quer dizer que é 1
+
+00:03:58.675 --> 00:04:01.395
+coisa que, ai, tá ruim, o sistema tá
+
+00:04:01.395 --> 00:04:03.715
+caindo. Ele só tá com alto número de
+
+00:04:03.715 --> 00:04:05.555
+acesso. O que a gente tem que fazer
+
+00:04:05.555 --> 00:04:08.115
+perante a isso? Aí vai depender muito de
+
+00:04:08.115 --> 00:04:10.650
+como funciona a sua infraestrutura. Ah, em 90
+
+00:04:10.710 --> 00:04:13.350
+porcento tá ok, vamos continuar dessa maneira. Ah
+
+00:04:13.350 --> 00:04:15.990
+não, a gente tem que, né, setar aí
+
+00:04:15.990 --> 00:04:18.070
+que a partir de 90 tem que aumentar
+
+00:04:18.070 --> 00:04:20.329
+aí o hpa, a gente tem que escalar
+
+00:04:20.550 --> 00:04:22.695
+mais máquinas. A gente até falou sobre isso
+
+00:04:22.695 --> 00:04:26.055
+em algumas aulas anteriores de módulos anteriores. Então
+
+00:04:26.055 --> 00:04:28.855
+vai depender muito da análise do negócio, né,
+
+00:04:28.855 --> 00:04:31.595
+da regra do seu negócio de como ele
+
+00:04:31.895 --> 00:04:35.750
+pretende se comportar nesses acontecimentos aí, né? E
+
+00:04:35.750 --> 00:04:39.430
+como funciona a AI option learning, né? Ele
+
+00:04:39.430 --> 00:04:43.289
+vai entender 1 previsão de séries temporais através
+
+00:04:43.350 --> 00:04:47.110
+de sazonalidade, então ele vai ser preditivo. Ele
+
+00:04:47.110 --> 00:04:48.870
+vai entender, por exemplo, a se a gente
+
+00:04:48.870 --> 00:04:50.729
+está entrando em época de Dia dos Namorados
+
+00:04:50.870 --> 00:04:53.325
+eu preciso entender ali com o meu sistema
+
+00:04:53.325 --> 00:04:56.925
+através de predição que é razoavelmente normal eu
+
+00:04:56.925 --> 00:04:59.405
+ter 1 número de requests maior. Eu talvez
+
+00:04:59.405 --> 00:05:01.725
+ter 1 latência 1 pouco maior. Eu ter
+
+00:05:01.725 --> 00:05:04.145
+1 número de utilização de memória maior. Eu
+
+00:05:04.145 --> 00:05:06.385
+ter 1 número de CPU 1 pouco maior,
+
+00:05:06.525 --> 00:05:08.840
+mas isso também não quer dizer que o
+
+00:05:08.840 --> 00:05:12.120
+meu sistema tá necessariamente falhando. Isso vai depender
+
+00:05:12.120 --> 00:05:14.520
+aí de como que eu vou novamente trabalhar
+
+00:05:14.520 --> 00:05:16.680
+o meu sistema. Ah, eu vou ter que
+
+00:05:16.680 --> 00:05:18.600
+então escalar mais máquina. Ah, não eu vou
+
+00:05:18.600 --> 00:05:21.560
+manter dessa maneira, mas de qualquer forma eu
+
+00:05:21.560 --> 00:05:24.805
+já tenho que entender antes que determinados comportamentos
+
+00:05:25.745 --> 00:05:29.285
+podem acontecer e como que eu pretendo reagir
+
+00:05:29.665 --> 00:05:33.745
+de acordo com esses comportamentos, né? E né?
+
+00:05:33.745 --> 00:05:36.720
+A gente está falando 1 pouco sobre até
+
+00:05:36.720 --> 00:05:40.639
+mesmo análise de estatística, né? Detecção de pontos
+
+00:05:40.639 --> 00:05:43.280
+fora da curva em tempo real. E aí
+
+00:05:43.280 --> 00:05:45.919
+entender se esse ponto fora da curva é
+
+00:05:45.919 --> 00:05:49.155
+1 situação realmente 1 ponto fora da curva
+
+00:05:49.375 --> 00:05:51.615
+ou então se isso pode ser 1 situação
+
+00:05:51.615 --> 00:05:54.175
+realmente de alerta do sistema. Às vezes a
+
+00:05:54.175 --> 00:05:57.775
+gente pode ter em alerta em métrica falsos
+
+00:05:57.775 --> 00:06:01.055
+positivos e falsos negativos, né. Às vezes a
+
+00:06:01.055 --> 00:06:03.360
+gente tem 1 falso positivo ali, pô, tem
+
+00:06:03.660 --> 00:06:05.819
+1 pico, mas na verdade é 1 pico
+
+00:06:05.819 --> 00:06:09.180
+que foi só 1 situação condicional ali, mas
+
+00:06:09.180 --> 00:06:11.500
+já voltou e tá tudo tranquilo ou então
+
+00:06:11.500 --> 00:06:13.340
+não. Realmente é 1 situação que a gente
+
+00:06:13.340 --> 00:06:15.995
+tem que tomar e aí pô, a CPU
+
+00:06:15.995 --> 00:06:17.675
+deu 1 pico, daqui a pouco deu de
+
+00:06:17.675 --> 00:06:19.835
+novo, daqui a pouco deu de novo. Então
+
+00:06:19.835 --> 00:06:23.135
+é 1 comportamento mais perigoso pra nossa infraestrutura.
+
+00:06:23.755 --> 00:06:26.235
+Então nesse caso seria interessante a gente aumentar
+
+00:06:26.235 --> 00:06:28.840
+talvez o número ali de CPU, de núcleo
+
+00:06:28.840 --> 00:06:31.240
+de CPU da nossa infraestrutura. Ah, a memória
+
+00:06:31.240 --> 00:06:34.040
+tá toda hora dando alguns picos, talvez vale
+
+00:06:34.040 --> 00:06:36.440
+aí aumentar a quantidade de memória da nossa
+
+00:06:36.440 --> 00:06:39.320
+infraestrutura. Então, enfim, essa é a ideia que
+
+00:06:39.320 --> 00:06:42.075
+o alerta toque antes da queda, né? A
+
+00:06:42.075 --> 00:06:44.955
+gente falou na aula passada sobre MTTR, né,
+
+00:06:44.955 --> 00:06:47.675
+que é a questão da gente reagir o
+
+00:06:47.675 --> 00:06:50.475
+mais rápido possível e antes, né, da da
+
+00:06:50.475 --> 00:06:53.755
+coisa realmente estourar, então novamente a gente traz
+
+00:06:53.755 --> 00:06:56.900
+1 pouco isso nessa aula, né? Então, dashboards
+
+00:06:57.040 --> 00:07:00.420
+dinâmicos, né, o tempo médio pra montar 1
+
+00:07:00.640 --> 00:07:03.200
+dashboard no grafana durante o incidente às vezes
+
+00:07:03.200 --> 00:07:05.440
+ele varia muito, né, porque você tem que
+
+00:07:05.440 --> 00:07:08.000
+pegar ali, né, a métrica, né, do que
+
+00:07:08.000 --> 00:07:10.395
+que está acontecendo, aí você tem que muitas
+
+00:07:10.474 --> 00:07:13.115
+vezes montar esse gráfico na mão. Você tem
+
+00:07:13.115 --> 00:07:15.914
+que pegar esse JSON com esses dados, pegar
+
+00:07:15.914 --> 00:07:18.794
+essa métrica, instalar ali 1 data source, aí
+
+00:07:18.794 --> 00:07:20.875
+eu preciso criar 1 data source do cloud
+
+00:07:20.875 --> 00:07:23.354
+watch da AWS, né. E aí eu tenho
+
+00:07:23.354 --> 00:07:25.935
+que depois fazer a configuração lá no dashboard
+
+00:07:26.230 --> 00:07:29.270
+criar 1 painel, colocar métrica, né? Ah é
+
+00:07:29.270 --> 00:07:33.030
+request é target é resource, né? Eu estou
+
+00:07:33.030 --> 00:07:34.970
+falando de latência, eu estou falando de request,
+
+00:07:35.350 --> 00:07:37.510
+eu estou falando de memória e fazer tudo
+
+00:07:37.510 --> 00:07:39.910
+isso na mão com certeza é muito mais
+
+00:07:39.910 --> 00:07:42.725
+desagradável e muito mais lento do que você
+
+00:07:42.725 --> 00:07:44.605
+fazer isso através de 1 agente de IA,
+
+00:07:44.605 --> 00:07:47.965
+né? Então, quando você faz isso manualmente, a
+
+00:07:47.965 --> 00:07:50.445
+gente perde 1 tempo aí de MTTR que
+
+00:07:50.445 --> 00:07:53.825
+é o nosso tempo de reagir quando acontece
+
+00:07:53.885 --> 00:07:56.525
+alguma coisa, né, algum algum problema dentro da
+
+00:07:56.525 --> 00:07:59.790
+nossa. E dynamic dashboards a gente está falando
+
+00:07:59.790 --> 00:08:01.970
+daí a ler o contexto do nosso incidente,
+
+00:08:02.430 --> 00:08:04.750
+por exemplo, leia ali em tempo real de
+
+00:08:04.750 --> 00:08:07.390
+nossos logs ou ler 1 situação ali 1
+
+00:08:07.390 --> 00:08:09.870
+repórter de 1 post mortem, né, e ela
+
+00:08:09.870 --> 00:08:12.265
+vai gerar o modelo JSON com os painéis
+
+00:08:12.265 --> 00:08:16.985
+exatos, né? Logs, traces e métricas, automaticamente via
+
+00:08:16.985 --> 00:08:20.425
+API através de nossa gente. Então, vamos falar
+
+00:08:20.425 --> 00:08:21.545
+1 pouco sobre o que a gente vai
+
+00:08:21.545 --> 00:08:23.610
+fazer na prática. Eu vou mostrar o código
+
+00:08:23.770 --> 00:08:25.530
+pra vocês, e a gente vai subir 1
+
+00:08:25.530 --> 00:08:28.990
+grafana nosso pra ver isso brilhando em produção,
+
+00:08:29.289 --> 00:08:32.169
+em desenvolvimento na verdade pra depois vocês brilharem
+
+00:08:32.169 --> 00:08:34.329
+com isso em produção. Aqui a gente tem
+
+00:08:34.329 --> 00:08:37.525
+então o alerta do futuro, cenário. Vamos supor
+
+00:08:37.525 --> 00:08:40.845
+então que 1 disco tá enchendo silenciosamente né
+
+00:08:40.845 --> 00:08:43.125
+a gente vai trabalhar aqui com conceito de
+
+00:08:43.125 --> 00:08:46.165
+discos né é fluxo do laboratório aí a
+
+00:08:46.165 --> 00:08:48.585
+vai gerar 1 quer aplicar o modelo preditivo
+
+00:08:49.045 --> 00:08:52.350
+aviso de 4 horas Então antes do disco
+
+00:08:52.350 --> 00:08:54.750
+encher e a gente ter 1 problema do
+
+00:08:54.750 --> 00:08:57.870
+cliente saber do suporte saber como eu já
+
+00:08:57.870 --> 00:08:59.950
+falei em aula anterior, né, o melhor é
+
+00:08:59.950 --> 00:09:02.990
+que a gente saiba do problema antes do
+
+00:09:02.990 --> 00:09:06.110
+nosso cliente, nosso usuário final, do suporte do
+
+00:09:06.110 --> 00:09:15.993
+desenvolvedor né? E aí a gente vai rodar
+
+00:09:16.073 --> 00:09:19.273
+o nosso agente de e depois vamos subir
+
+00:09:19.273 --> 00:09:21.273
+o nosso grafana. Vamos ver então como é
+
+00:09:21.273 --> 00:09:22.413
+que isso vai ser feito?

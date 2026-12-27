@@ -1,0 +1,103 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Protocolos de Comunicação"
+modulo: "Google A2A"
+aula: 11
+titulo: "Multi-Turno e Input Required"
+duracao: "16:05"
+status: transcrita
+conteudo_id: 18623
+video_id: "a612fafb-e663-4108-ae29-c5eab399cd5f"
+temas: []
+---
+
+# Multi-Turno e Input Required
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Protocolos de Comunicação](../fc16-protocolos-de-comunicacao.md) › [Google A2A](fc16-m06-google-a2a.md)
+
+← [SSE e Webhooks no A2A](../m06-google-a2a/fc16-m06-a10-sse-e-webhooks-no-a2a.md) · [LAB Orquestração Direta part 1](../m06-google-a2a/fc16-m06-a12-lab-orquestracao-direta-part-1.md) →
+
+## Resumo da plataforma
+
+### Cenários que exigem pausa em vez de resposta imediata
+Input required é a resposta correta quando o agente não pode concluir a execução com segurança ou precisão. Isso acontece em três situações centrais: campo faltante, ambiguidade de intenção e ação destrutiva. Nesses casos, o erro não está no formato da requisição, mas na insuficiência de contexto de negócio para continuar. O comportamento correto é pausar a mesma Task e pedir exatamente a informação que falta.
+
+### Campo faltante
+Campo faltante ocorre quando a requisição é estruturalmente válida, mas omite um dado indispensável para produzir uma resposta correta. Se o cliente pede 500 licenças sem informar a região fiscal, o agente não deve inferir um valor provável com base em padrão estatístico. A inferência silenciosa cria alucinação operacional, que é difícil de detectar e cara de corrigir. A pausa com pergunta precisa transforma incerteza implícita em coleta explícita de contexto.
+
+### Ambiguidade de negócio
+Ambiguidade aparece quando há dados suficientes para agir, mas não para decidir qual ação específica executar. Um pedido como “enviar contrato” pode corresponder a vários contratos ativos do mesmo cliente, e o agente não deve escolher arbitrariamente. Nesse caso, a pergunta de desambiguação reduz risco de ação incorreta sem tratar a situação como falha técnica. O uso de `textPart` aqui serve para listar opções e solicitar uma escolha clara.
+
+### Ação destrutiva e human-in-the-loop
+Ação destrutiva exige uma trava deliberada antes da execução, mesmo quando o agente entendeu o pedido. Comandos como “cancelar tudo” ou operações irreversíveis não devem ser executados sem confirmação explícita. Esse padrão implementa human-in-the-loop como controle arquitetural, não como detalhe de interface. A pausa em `input required` funciona como barreira de segurança contra excessive agency.
+
+### Transição formal na máquina de estados
+Retomando o lifecycle da Task já estabelecido, o caminho normal continua sendo `submitted` → `working` → estado terminal. A novidade é a ramificação para `input required`, que não representa falha, mas suspensão controlada da execução. Quando o cliente responde, a mesma Task retorna para `working`, preservando ID, contexto e histórico. O protocolo trata a conversa multi-turno como continuação da mesma unidade de trabalho, não como nova submissão.
+
+### Regra de decisão: HTTP 400 versus input required
+HTTP 400 deve ser usado para erro de esquema: JSON malformado, tipo inválido ou campo obrigatório ausente no contrato de entrada. Input required deve ser usado quando a estrutura está correta, mas falta contexto de negócio ou existe ambiguidade operacional. Essa distinção evita misturar validação sintática com coleta de contexto. A regra prática é simples: erro de contrato falha a requisição; falta de contexto pausa a Task.
+
+### Pseudoimplementação do fluxo de pausa
+O fluxo começa lendo a mensagem mais recente do `history` e aplicando uma validação de negócio sobre o conteúdo. Se a validação detectar campos faltantes ou necessidade de confirmação, o agente anexa uma nova mensagem à própria Task, muda o status para `input required` e encerra o handler com `return`. Isso é importante porque o servidor não deve bloquear thread nem manter loop de espera. Quando a resposta chega, o handler é invocado novamente com o histórico acumulado e continua o processamento.
+
+### History como fonte de verdade entre turnos
+Lembra do `history`, já usado antes como registro conversacional? Aqui ele ganha papel operacional decisivo: cada turno é anexado à mesma Task e forma um log auditável e replayable. Isso elimina a necessidade de o cliente repetir o pedido original e permite depuração posterior com contexto completo. Em multi-turno, perder histórico significa perder a própria continuidade da execução.
+
+### Notificação e retomada sem polling
+A pausa precisa ser observável imediatamente pelo cliente, usando SSE ou webhook, já vistos anteriormente como canais de acompanhamento. O servidor muda o estado para `input required` e publica o evento sem depender de polling como mecanismo principal. Polling com status inventado, como `needs_info`, quebra a padronização do A2A e introduz dívida técnica desnecessária. A retomada correta acontece no mesmo protocolo e no mesmo wire.
+
+### Formulação correta da pergunta
+Pergunta ruim aumenta o número de turnos e degrada a experiência do cliente. A formulação correta nomeia o campo faltante, faz uma pergunta por vez, oferece exemplo de formato e lista opções quando o domínio é finito. Também é necessário validar o que já foi informado antes de perguntar novamente. Uma boa pergunta reduz erro de retorno e evita poluir o `history` com ciclos de correção desnecessários.
+
+### Uso de dataPart para retorno tipado
+Quando a resposta esperada do cliente precisa voltar como estrutura tipada, `dataPart` é mais adequado que `textPart`. Isso evita parsing frágil por regex e permite retomar a execução com dados já normalizados. Em fluxos multi-turno, a escolha entre texto livre e payload estruturado afeta diretamente robustez do handler. Use `textPart` para desambiguação textual e `dataPart` quando o retorno precisa ser consumido programaticamente.
+
+### Checklist operacional de implementação
+A pausa deve ocorrer antes de qualquer ação irreversível, nunca depois. Ao entrar em `input required`, o servidor precisa notificar imediatamente o cliente pelo canal de acompanhamento configurado. Quando a conversa terminar, a Task ainda deve publicar um `artifact`, porque múltiplos turnos não eliminam a obrigação de entregar um resultado formal. O fluxo correto não inventa contexto, não reinicia a execução do zero e não substitui o protocolo por placeholders ad hoc.
+
+## Transcrição
+
+**[00:01]** Pessoal, bem-vindos de volta ao nosso módulo de desenvolvimento A2A. No mundo real, o usuário geralmente pode mandar um prompt incompleto. Ele pode faltar um parâmetro crítico ou pedir sem ambiguidade. Ou seja, é não determinístico, assim como a IA. Ou a gente está prestes a executar algo destrutivo, por exemplo, sem uma confirmação. Então, pensa nesse cenário. O que o sistema faz? Ele não pode alucinar uma resposta para tentar ser útil. E você também não quer devolver um erro genérico na tela do cliente. Então, como o próprio subtítulo diz, aqui o agente precisa de mais dados para prosseguir.
+
+**[00:48]** Então, exatamente esse gap que a gente fecha hoje é o Multiturn Input Required. Vamos para o próximo slide para entender onde esse padrão se encaixa melhor. Antes, primeiro, vamos dar uma olhada como é que a aula está dividida. Então, olha só. Primeiro, a gente começa pelos cenários, ou seja, em que situações reais o agente precisa pausar e pedir mais dados. Ou seja, vamos ver três casos que aparecem o tempo todo em produção. Depois, a gente sobe para a máquina de estados. A pergunta aqui é, como que essa pausa se traduz em transições formais? E o que acontece com o ciclo de vida da TESC? Quando a gente entra em Input Required e o que acontece quando o cliente responde? Ou seja, é que existem de fato pontos que são críticos, que precisam ser validados e no final do dia esse fluxo tem que ser fluido.
+
+**[01:43]** Na sequência, tem implementação prática. A gente vai abrir o Reader, ver o código que valida, como é que pausa e retorna, e entender como o History acumula o contexto entre os turnos da conversa sem perder nada, que isso é super importante. E, por último, o trade-off de boas práticas. Por que a pergunta que eu mais recebo é por que não usar um HTTP 400 e pronto? Ou seja, a gente vai comparar as alternativas e entender... Quando cada um faz sentido e fechar em um checklist operacional de como formular a pergunta certa para o cliente. Então é isso, tá? Vamos lá. Bem, então quando exatamente a gente deve pausar e pedir mais dados? Vamos olhar os três cenários clássicos. Cada coluna é um caso que vocês vão encontrar em produção.
+
+**[02:29]** Primeira à esquerda é o campo faltante. O cliente pede 500 licenças, mas omite a região fiscal. E aqui vem a armadilha. Um agente mal projetado vai tentar resolver. Vai alucinar São Paulo, porque é o padrão mais comum no dataset dele, e vai devolver a cota errada com toda a confiança do mundo. O agente correto não inventa. Ele entra em Input Required e devolve uma pergunta precisa. Qual região fiscal? Ou seja, parece óbvio, mas em produção esse tipo de alucinação silenciosa é um dos bugs mais caros de detectar. Segundo cenário. Ambiguidade. Ou seja, o cliente manda enviar contrato. O agente consulta o banco e conta três contratos ativos com o mesmo cliente.
+
+**[03:18]** Qual dos três? Em vez de chutar ou falhar com o erro genérico, ele envia um text part de desambiguação listando os três e pedindo para o cliente escolher. Repare que aqui o agente tem informação suficiente para agir. Ele só não tem certeza de qual ação tomar. É o caso que é bem diferente do anterior. E o terceiro, à direita, que é o mais crítico, a ação destrutiva. O cliente manda cancelar tudo. E esse é um caso de segurança arquitetural. Ou seja, o ASP tem uma categoria específica para isso. Excessive Agents. Ou seja, quando o agente tem poder demais e executa sem validação humana. Aqui, a gente força o input required como trava de segurança, exigindo confirmação explícita antes de qualquer operação irreversível.
+
+**[04:06]** É o clássico Hume in the loop. Então, são três motivações diferentes. Dado faltante, intenção ambígua e proteção contra ação destrutiva. Agora, a pergunta é, como a máquina de status lida com essa pausa? Bem, agora vamos ver como esses cenários que a gente acabou de discutir se traduzem em status formais. Então, olha só o diagrama, pessoal. Caminho feliz você já conhece. A task entra em submitted, transiciona para o work e termina em um dos três estados finais, que é completed, failed ou canceled. E isso não muda. O que muda é essa ramificação putilhada ali embaixo. Repara, quando a gente detecta um dos três cenários que a gente acabou de ver, campo faltante, ambiguidade, ação destrutiva, ele não falha a task.
+
+**[04:53]** Ele transiciona para input required. E olha a anotação do lado, olha. O agente envia a pergunta via text e parte no history. Ele não abre um canal separado, ele não cria uma task nova, ele anexa a pergunta na mesma task e muda o estado. Agora, a parte mais importante do diagrama, a seta de volta. Quando o cliente responde, a task volta para o working. A mesma task, mesmo ID, mesmo contexto, mesmo history. Só que agora com a informação que faltava. A execução retoma de onde parou. Lembra do taskUpdate, pessoal? Lá a gente viu o método updateStatus com input required como uma das opções. Agora vocês estão vendo onde ele se encaixa no fluxo completo. E como que isso fica no código?
+
+**[05:39]** Vamos lá. Esse slide é o coração prático da aula. Então, vamos percorrer o código linha a linha. Primeiro a gente extrai o texto da última mensagem do history, taskHistory -1. Sempre a mensagem mais recente do cliente. Em seguida, joga uma função de validação de negócio. Olha o comentário ali, o retorno é um dicionário com os campos que faltam. No exemplo, região 2.9. Agora, vem o ponto-chave, o if faltando. Se a validação acusa algo incompleto, o que a gente faz? Olha a sequência. Primeiro, dá um append no history da task com a mensagem do agente. Repare que a mensagem é precisa, no meio campo, dá exemplo de formato. Não é um dado faltando genérico. Isso conecta diretamente com o que a gente vai ver mais para frente sobre qualidade da pergunta.
+
+**[06:28]** Depois, seta o status para input required. E aí vem o detalhe arquitetural mais importante, o return. A execução para aqui. A gente não fica segurando o thread, não fica em loop esperando. O handler simplesmente sai. O cliente vai ser notificado via HTTP, possivelmente, ou webhook. Exatamente como a gente vai implementar, como a gente implementou na aula 31, na aula anterior. E quando ele responde, o handler é invocado com o histórico já acumulado. E ali embaixo, pessoal, separado visualmente, o caminho feliz. Se ambos estão ok, a gente segue direto para o processamento completo. Cabe aqui uma observação, tá?
+
+**[07:15]** Esse código é pseudo-código intencional, tá, pessoal? Em produção, vocês usariam o TaskUpdater, que usa Update Status, New Agent Message, por aí vai. A lógica é a mesma, mas o Test Updater encapsula a emissão de eventos pelo Event Keyword. Agora, o que acontece com o contexto dessa conversa entre turnos? Como que nada se perde? Bem, a gente acabou de ver como o Handler pausa. Agora, a pergunta é, por que essa abordagem funciona sem perder informação? São quatro propriedades. A gente vai percorrer cada uma. É cada quadrante aqui. Bem, vamos lá. Começando lá em cima. O histórico acumula. Ou seja, cada turno, cliente, agente, cliente, agente, cliente, agente, é uma mensagem anexada ao array.
+
+**[08:06]** Aquele task.history.append que a gente viu no código não é uma operação descartável. Ele cria um log completo da conversa. Auditável e, mais importante, replayável. Ou seja, a gente pode reexecutar. Se você precisar debugar uma task que deu problema em produção, o histórico é sua fonte de verdade. Depois, sem perda de contexto. O cliente não precisa reexplicar o pedido original na segunda mensagem. A task carrega tudo via session ID e o histórico acumulado. Quem já trabalhou com chatbots stateless sabe a dor de forçar o usuário a repetir a informação. Aqui isso não existe. E agora, ali embaixo, o cliente é notificado. Quando o Handler entra em input required, o evento desce via HTTP stream, SSE, Webhook. Exatamente sem pooling.
+
+**[09:00]** O cliente não fica perguntando, e aí, tem novidade? Em loop, ele recebe o push e responde. E depois, por fim, olha pessoal, resumo e continuação. Uma conversa de cinco turnos vira uma task com history 5. Não são cinco tasks separadas. E no final, o artifact ainda fecha o ciclo em completed. Aquela entrega final tangível que o TaskUpdater emite com addArtifact e complete. Beleza, agora o modelo mental está montado, mas alguém pode perguntar, Por que não resolver isso com o simples HTTP 400? Vamos comparar? Então, essa é a pergunta que eu mais ouço em consultoria, Tá? Por que não devolver um 400 e pronto? Vamos comparar três alternativas.
+
+**[09:46]** Cada coluna é uma abordagem diferente para o mesmo problema. Alternativa A, HTTP 400, Bad Request. O server devolve um erro síncrono, O cliente lê a mensagem, corrige e reenvia do zero. Repara no problema, reenvia do zero. Você perde o histórico inteiro. Se o cliente já tinha passado três informações corretas e errou uma, Ele precisa mandar tudo de novo. Para multiturno, isso não escala. Mas, isso é importante, o 400 ainda tem seu lugar. Ele serve para validação estrutural, de JSON mal formado, Campo obrigatório faltando no esquema, Tipo errado. Bem, isso é um erro de contrato, uma falta de contexto no negócio. Agora vamos para B. Pule em Simple Holder. O server retorna 200 com status inventado do tipo needs info E obriga o cliente a ficar perguntando em loop.
+
+**[10:38]** Vocês lembram Que a gente fez um... Decision Tree, pessoal, na aula passada. Olha, pooling era o último recurso, Só para o cliente intermitente. Aqui é pior. É pooling como mecanismo principal de interação. Não é padrão 8-way, Gera dívida técnica e a gente perde o SSE e o webhook de graça. Existia antes da padronização. Não tem razão para usar hoje, pessoal. Alternativa C. Essa aqui é oficial. Input required. Server pausa a task. Cliente recebe via SSE Webhook. History acumula. Mesmo wire, Mesmo protocolo, mesmo cliente SDK. Funciona igual para cliente web, mobile ou server.
+
+**[11:26]** Agora, olha a decision rule aqui embaixo. Guarda essa regra porque ela resolve 90% das dúvidas em code review. Erro de esquema, HTTP 400. Falta de contexto na ambiguidade de negócio, input required. Pule com o placeholder? Nunca, tá? Então, a decisão de quando usar está clara. Bem, a Gente resolveu quando pausar e como pausar. Agora, falta o que perguntar. Porque a engenharia mais limpa do mundo não salva um agente que faz perguntas ruins. Olha a coluna da esquerda, a vermelha. Faltam dados. Ponto final. Quem já integrou... Com APIs que devolvem mensagens assim, Sabe a frustração que é, pessoal. O cliente não sabe o que falta, não sabe o formato, Não sabe quantos campos precisa preencher. Pede tudo de uma vez, Sem exemplo, sem opção. O resultado? O cliente chuta, Erra de novo e você entra no loop de input Required que destrói a experiência e polui o histórico.
+
+**[12:25]** Agora, olha a coluna verde, pessoal, à direita. Repara na diferença. Cada item é uma regra de design da pergunta. Ó, nomeie o campo faltante. Qual região fiscal? Não faltam dados, tá, pessoal? Uma pergunta... Desculpa. Uma pergunta por turno. Uma pergunta por turno. Evita confusão de intenção. Dê exemplo do formato. Exemplo, BR São Paulo. Lista opções quando o domínio é finito. Se são três regiões, lista as três. E valida a prévia antes de pedir. Checa o que você já fez antes de incomodar o cliente com algo que ele já passou no turno anterior. Vamos lembrar o exemplo do código nos slides anteriores.
+
+**[13:15]** Aquela mensagem, preciso, list, faltando, exemplo, dois pontos, região igual São Paulo, ela segue exatamente essas regras. Campo nomeado, formato exemplificado e uma coisa por vez. Vamos lá. Então, aqui é um checklist para vocês, que vocês levam para o time, tá? Quatro regras operacionais. Não vou ler cada uma, vocês conseguem ver, tá? Mas vou destacar o que costuma dar errado na prática. Segurança em camadas. Pausa antes da ação destrutiva, parece óbvio, mas o erro mais comum que eu vejo é o agente validar depois de executar. O delete já rodou, aí vem a confirmação. O ASP chama isso de excessive ages. Ou seja, a regra é simples. Se a operação é reversível, o input required vem primeiro, sempre.
+
+**[14:05]** Ciclo de vida da task. Quando você espera JSON tipado de volta, não texto livre, use data part no history em vez de text part. Isso facilita o passing do lado do agente e evita aquela ginástica de regex para extrair dados de uma string. Agora, notificações. Envie o evento SSE Webhook imediatamente ao entrar input required. Um cliente travado esperando resposta porque o server mudou o estado, mas não disparou notificação. É um bug clássico de timeout mascarado. Silencioso e difícil de debugar. E o último, entrega de resultados. Independente de quantos turnos a conversa teve, sempre devolva um artifacto a terminar. Task incompleta sem artifacto é uma função que retorna void quando o chamador espera dados.
+
+**[14:55]** Fusta a integração e quebra a confiança do protocolo. Bem, vamos fechar? Então vamos lá. O que vocês levam dessa aula? Primeiro, três cenários que justificam o input required. Campo faltante, ambiguidade e ação destrutiva. Se o pedido cai em um desses casos, a gente pausa. Não inventa, não falha, não ignora. Máquina de estados. A task vai de um work para input required e volta para o work. Mesma task, mesmo id, mesmo history, sem criar task nova, sem perder contexto. Depois, a Decision Rule que resolve qualquer dúvida em Code Review é Erro de esquema, HTTP 400. Falta de contexto de código, Input Required. Pule com o Placeholder, gente, nunca. A qualidade da pergunta importa tanto quanto a engenharia. Campo nomeado, uma pergunta por turno, com exemplo de formato.
+
+**[15:48]** E por fim, pessoal, sempre devolva um artifact ao fechar a task incompleta. Sem entrega tangível, a integração perde confiança. Pessoal, esse aqui é um dos slides mais importantes de tudo que a gente viu de 8-way até agora. Tá bom? E na próxima aula é o lab. Até mais.
+
+---
+
+← [SSE e Webhooks no A2A](../m06-google-a2a/fc16-m06-a10-sse-e-webhooks-no-a2a.md) · [LAB Orquestração Direta part 1](../m06-google-a2a/fc16-m06-a12-lab-orquestracao-direta-part-1.md) →

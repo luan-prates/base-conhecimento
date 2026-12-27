@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:30.460
+Nesta aula, nós vamos fazer o uso da IA crua. Nós sabemos que nós não devemos usar dessa forma, mas devemos entender o que vai acontecer ao usar a IA de forma crua. Olha, nós temos o modelo OPUS 4.6 com 1 milhão de tokens, que já foi liberado pela Antropic, 1 milhão de tokens, 5 vezes mais do que estava disponível, que era os 200 mil. Isso está liberado até no modelo SONNET.
+
+2
+00:00:32.180 --> 00:00:54.930
+Aplicações Node, TypeScript, JavaScript são muito mais manuseadas de forma correta pela IA. Eu posso pedir algo para a IA de uma forma bem singela e ela vai conseguir desenvolver a feature. Mas nós vamos ver o que ela vai acabar fazendo. Esse é o ponto.
+
+3
+00:00:55.280 --> 00:01:10.470
+Então eu tenho aqui no index o project plan e tem o planejamento geral eu tenho fases nós vamos ver isso aqui com calma só estou mostrando de forma antecipada eu tenho a fase número
+
+4
+00:01:11.350 --> 00:01:34.380
+2, que é a que começa o desenvolvimento, que a 1 é de configurar o ambiente, que é o que nós estamos fazendo, mas aqui começa cadastro, login, gerenciamento de conta. Então eu tenho um prompt. Eu vou pedir para que ele implemente a fase 2 do documento, a parte da autenticação. Quero implementar toda a fase, mas somente o back-end.
+
+5
+00:01:34.380 --> 00:02:00.500
+Pense numa boa arquitetura, use boas práticas de Node.js e TypeScript e crie todos os testes possíveis, valide todos os cenários. Não é assim que a gente deve pedir para a IA e ela vai conseguir fazer? Vou ativar o modo planning e vamos ver o que vai acontecer. Como eu estou com o bypass nas permissões, ele já vai
+
+6
+00:02:01.350 --> 00:02:16.870
+criar o plano vamos ver o que vai ser gerado ele acabou de gerar o plano olha só tem o contexto exatamente ele viu ali no arquivo do planejamento geral streamtube é uma plataforma de vídeos
+
+7
+00:02:17.090 --> 00:02:39.520
+A fase 1 está concluída, que é a definição do setup, ele entendeu assim. Não tem nenhum RM, ou ALF, ou banco configurado. Então ele vai usar ou type o RM, tomou a decisão por ele, a autenticação usando o spasport, validação, configuração do próprio nest para ler.
+
+8
+00:02:39.750 --> 00:02:51.330
+As senhas serão administradas pelo Bcrypt e tem até um serviço de e-mail que ele vai usar. Colocou a estrutura de módulos que ele vai criar, olha só.
+
+9
+00:02:51.720 --> 00:03:11.510
+Tem os specs, ele vai criar um teste do serviço, vai até criar o canal, ele já inferiu que tem que ser criado um canal quando um usuário vai ser criado. Tem teste do serviço de autenticação, teste do controller, estratégias de refresh token,
+
+10
+00:03:12.730 --> 00:03:32.400
+Isso está implícito também, ele inferiu. E até um teste end-to-end. Tem a tabela do banco de dados de usuário, tabela de channels e os endpoints. Olha quanta coisa ele conseguiu fazer com aquelas quatro linhas que eu coloquei. Ele está pedindo aqui
+
+11
+00:03:32.810 --> 00:03:57.210
+Eu posso dar autorização para ele fazer um ClearContext que vai dar 4% e fazer um BypassPermission. Então, bora lá. Vamos ver o que vai acontecer. Pronto, a IA terminou de fazer toda a implementação. Olha só o que ela acabou gerando. Infraestrutura, alterou os arquivos, até mesmo fez um update lá no...
+
+12
+00:03:57.480 --> 00:04:18.080
+Compose.yml, fez parte de configuração, banco de dados, entidades, a parte de módulos, que é um conceito bem fundamental no Nest, criou todos esses endpoints, provavelmente trabalhando com boas práticas do REST, preocupou com a parte de segurança, fez testes e verificações. Veja essa frase.
+
+13
+00:04:20.400 --> 00:04:48.090
+Os testes, o grupo de testes end-to-end está pronto. Requer Postgres para rodar. Postgres estava disponível. Então, ele nem rodou o end-to-end que está aqui. Provavelmente ele criou de forma correta. Vou até tirar o Cloud Code daqui. Então, ele está fazendo aqui todo o fluxo. Registrar, confirmar, login, refresh, logout.
+
+14
+00:04:51.230 --> 00:05:19.090
+Aqui no docker-compose, ele criou mais um serviço que é esse mail-hog. Ah, legal, tem um serviço para que a gente possa testar o envio de e-mail local. Porém, esse serviço já foi depreciado. Ele não é mantido há mais de quatro anos. Existe um outro que substitui ele e outros também que podem ser utilizados. Então, veja, ele pegou porque está lá no treinamento dele. Vamos dar uma olhada no código. Então, nós vemos que nem tudo está tão bom quanto parece.
+
+15
+00:05:20.660 --> 00:05:49.280
+O módulo de autenticação, que é um dos principais... Esse Alph Service, onde está concentrado tudo. Tem registro de usuário. Vamos ver o login. O login que deveria receber e-mail e senha, ou e-mail e password, está recebendo id, e-mail, e se o e-mail está confirmado. Estranho isso, né? Mas aqui nós vemos geração de token.
+
+16
+00:05:51.340 --> 00:06:12.190
+Aqui em cima, nesse serviço, temos os serviços que esse está utilizando. Então, tem até aqui o JWTService, que em algum lugar ele está fazendo a geração de tokens com ele. Então, esse sign aqui, ele acaba gerando accessToken, refreshToken, esse método de generateTokens.
+
+17
+00:06:12.990 --> 00:06:38.770
+Vamos olhar o módulo que carrega todos esses serviços. Então, eu tenho o JWTmod, mas tem esse PassportMod, que é uma biblioteca da comunidade Node, que tem também para o Nest, mas ela é uma biblioteca que não é necessária para a gente trabalhar com o JWT aqui. Apenas essa aqui é necessária. Então, ele está fazendo overengineering em uma forma antiga de se trabalhar que não é mais necessária.
+
+18
+00:06:40.760 --> 00:06:48.410
+Exatamente por conta que o treinamento dele é de versões mais antigas do NestJS
+
+19
+00:06:49.490 --> 00:07:17.970
+apesar de nós termos criado uma aplicação mais atual. Então, nós já vemos aqui que ele pode ter tomado várias decisões que não são mais atualizadas. Vamos dar uma olhada nos testes desse Auth Service. Nós vimos lá que ele usa vários serviços. Ele usa User Services, Channels Services, JWT Services, e aí ele já começa a fazer mocs de usuário, fazer mocs dos serviços.
+
+20
+00:07:18.880 --> 00:07:46.840
+ele está fazendo mock de todo mundo nesse teste de unidade então na verdade ele não está fazendo teste principalmente desse cara nós tínhamos que ver se o token jwt está ok e aferir se está sendo gerado com assinatura certinha mas tudo é mock então esse teste aqui ele é inútil na verdade ele criou um teste lindo 425 linhas quando olhar poxa se lança uma
+
+21
+00:07:47.570 --> 00:08:14.990
+uma falha aqui de AuthorizationException, se o RefreshToken não dá match. E aqui já tem um problema, pela experiência que eu tenho com o Nest, ele está utilizando exceções dentro da camada de serviço que aponta para o HTTP, isso aqui já está errado. Então o ponto é que o meu projeto, em três minutos, que ele demorou mais ou menos para implementar isso, já tem uma série de questões, uma série de débitos técnicos.
+
+22
+00:08:14.990 --> 00:08:44.680
+Então, nós não devemos desenvolver dessa maneira. Imagina, em duas semanas, desenvolvendo features exatamente dessa forma aqui, o estrago que você não vai fazer. Antes, um desenvolvedor demorava muito tempo para estragar o projeto. Agora, em alguns dias, você já pode ter vários problemas que vai ser muito complicado de solucionar. Eu vou disponibilizar o histórico dessa implementação. Dá para exportar?
+
+23
+00:08:46.720 --> 00:09:11.240
+Eu vou pegar todo esse contexto, tudo que ele fez, porque ele ficou rateando, ele não usou Docker em nenhum momento, apesar dele ler o arquivo. Eu vou adicionar juntamente com toda essa implementação numa brand separada, no código-fonte do projeto. Então você vai poder avaliar o passo a passo. Ele deu muita volta para poder rodar, ficou fazendo várias coisas, perdendo tempo e jogando Token fora desnecessário.
+
+24
+00:09:11.240 --> 00:09:30.740
+E é interessante porque esses modelos mais conhecidos, eles são muito bem treinados nessas tecnologias mais voltadas para a web, mais utilizadas como Node, PC, Nest, Next.js. Então se você pede uma coisa, ele já sabe alguns fundamentos, mas isso não significa de fato
+
+25
+00:09:30.810 --> 00:09:54.490
+e vai gerar algo que seja bom. Nós vimos aqui só alguns lugares que já tem uma série de problemas. Então, se é uma ferramenta ainda que consegue nos ajudar, que ela está mais bem treinada, nós devemos ter essa fundação definida para criar o nosso resultado esperado e utilizar essa ferramenta de modo profissional, que é o que nós esperamos.
+

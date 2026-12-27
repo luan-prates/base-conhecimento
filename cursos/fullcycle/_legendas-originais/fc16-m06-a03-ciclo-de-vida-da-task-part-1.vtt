@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:01.460 --> 00:00:04.100
+Pessoal, bem-vindo a mais uma aula.
+
+2
+00:00:04.640 --> 00:00:10.680
+Nesse caso, nós vamos falar sobre o ciclo de vida da TASC do ecossistema A2A.
+
+3
+00:00:11.510 --> 00:00:16.030
+Nas aulas anteriores, nós discutimos profundamente a questão de agentes,
+
+4
+00:00:16.030 --> 00:00:19.110
+descoberta e funcionamento do Agent Cards. Hoje,
+
+5
+00:00:19.170 --> 00:00:21.030
+nosso objetivo é essencialmente prático.
+
+6
+00:00:21.230 --> 00:00:24.070
+Vamos entender o que acontece a partir do minuto em
+
+7
+00:00:24.070 --> 00:00:26.390
+que o agente aceita e inicia uma nova solicitação.
+
+8
+00:00:26.630 --> 00:00:29.310
+Onde essa execução mora?
+
+9
+00:00:29.310 --> 00:00:30.810
+E a resposta é a TASC.
+
+10
+00:00:31.250 --> 00:00:33.330
+Uma task é um container estrutural onde o
+
+11
+00:00:33.330 --> 00:00:35.870
+pedido de um usuário ganha identidade rastreável,
+
+12
+00:00:36.170 --> 00:00:40.570
+um ciclo de estados bem definidos e um local para entregas formais.
+
+13
+00:00:40.890 --> 00:00:44.710
+Nos próximos minutos, nós vamos mapear juntos três componentes primários.
+
+14
+00:00:45.370 --> 00:00:49.750
+Primeiro, os oito estados operacionais de uma task. Segundo, as partes.
+
+15
+00:00:50.410 --> 00:00:55.450
+Segundo, as partes, que são nossas engrenagens de texto, arquivos e dados.
+
+16
+00:00:55.530 --> 00:01:00.090
+E terceiro, a diferença crucial entre a comunicação intermediária e os artifacts,
+
+17
+00:01:00.940 --> 00:01:02.420
+que são os entregáveis finais.
+
+18
+00:01:02.540 --> 00:01:05.140
+A meta central é garantir que você adquira um
+
+19
+00:01:05.140 --> 00:01:08.340
+modelo mental maduro para desenhar integrações limpas,
+
+20
+00:01:08.400 --> 00:01:12.360
+ler logs e debugar o comportamento do agente sem atritos técnicos.
+
+21
+00:01:13.340 --> 00:01:17.780
+Então, primeiramente, o que é uma task do ponto de vista do ecossistema A2A?
+
+22
+00:01:19.840 --> 00:01:22.460
+Ou seja,
+
+23
+00:01:23.360 --> 00:01:25.820
+uma task organiza e encapsula o documento trabalhativo.
+
+24
+00:01:26.100 --> 00:01:30.980
+Nós a desdobramos em quatro pilares para facilitar o desenvolvimento.
+
+25
+00:01:31.410 --> 00:01:33.650
+O primeiro pilar são os estados oficiais.
+
+26
+00:01:33.850 --> 00:01:38.410
+Eles representam o momento operacional exato da tarefa e gerenciam as regras
+
+27
+00:01:38.410 --> 00:01:42.590
+rígidas do que é ou não é permitido na transação do fluxo.
+
+28
+00:01:42.610 --> 00:01:47.150
+O segundo pilar cobre as mensagens e partes,
+
+29
+00:01:47.430 --> 00:01:52.470
+que nada mais são do que blocos atômicos que combinam textos,
+
+30
+00:01:52.470 --> 00:01:55.910
+arquivos binários e JSON em um único trânsito bidirecional.
+
+31
+00:01:56.320 --> 00:01:58.340
+O terceiro ponto trata dos artifacts,
+
+32
+00:01:58.780 --> 00:02:00.040
+os nossos produtos finais,
+
+33
+00:02:00.120 --> 00:02:03.580
+separando o que é ruído conversacional do que é valor consolidado.
+
+34
+00:02:03.760 --> 00:02:07.480
+E o último pilar será o de fluxos avançados,
+
+35
+00:02:07.520 --> 00:02:09.860
+onde abordaremos ferramentas potentes de streaming
+
+36
+00:02:09.860 --> 00:02:12.520
+e interações multiturno para lidar
+
+37
+00:02:12.520 --> 00:02:16.360
+com gargalos onde a máquina precisa pedir nossa ajuda para continuar operando.
+
+38
+00:02:17.610 --> 00:02:22.970
+A arquitetura do H2A não trata requisições como fluxos voláteis. Pelo contrário,
+
+39
+00:02:23.010 --> 00:02:26.210
+a TESC é desenhada como uma unidade de trabalho persistente.
+
+40
+00:02:26.640 --> 00:02:29.860
+Pense nela como uma sessão colaborativa. O cliente gera a ordem,
+
+41
+00:02:29.900 --> 00:02:33.780
+o agente assume o volante e ambos monitoram o progresso continuamente.
+
+42
+00:02:34.080 --> 00:02:35.600
+Na engenharia dessa API,
+
+43
+00:02:35.800 --> 00:02:38.560
+cada objeto task possui propriedades obrigatórias.
+
+44
+00:02:38.780 --> 00:02:41.720
+Temos o ID como chave de identificação absoluta,
+
+45
+00:02:41.720 --> 00:02:46.480
+o status como seu carimbo de tempo indicando o exato andamento,
+
+46
+00:02:46.480 --> 00:02:49.920
+as mensagens que retêm cada etapa de troca de contexto
+
+47
+00:02:49.920 --> 00:02:53.520
+no histórico e os artifacts que indexam o trabalho gerado.
+
+48
+00:02:53.640 --> 00:02:54.740
+Na prática,
+
+49
+00:02:55.140 --> 00:02:58.640
+a sua aplicação criará tasks via métodos de send,
+
+50
+00:02:58.840 --> 00:03:02.280
+fará a sondagem do progresso usando chamadas periódicas de GET.
+
+51
+00:03:02.480 --> 00:03:05.540
+E caso seja necessário abortar a execução prematura,
+
+52
+00:03:05.700 --> 00:03:09.620
+acionará o método formal de cancelamento, garantindo o encerramento seguro.
+
+53
+00:03:11.530 --> 00:03:14.570
+A estabilidade de qualquer integração depende do
+
+54
+00:03:14.570 --> 00:03:16.450
+monitoramento preciso e de transações.
+
+55
+00:03:16.710 --> 00:03:21.370
+O H-Way formaliza isso via TaskState. Ao longo de sua...
+
+56
+00:03:23.530 --> 00:03:28.750
+da sua implementação, você verá oito estados atuando em quatro fases lógicas.
+
+57
+00:03:28.870 --> 00:03:31.130
+A operação inicia na fase de submissão.
+
+58
+00:03:31.590 --> 00:03:36.130
+O task state submitted, ou só para fins de simplificação,
+
+59
+00:03:36.150 --> 00:03:39.430
+submitted, confirma que o pedido foi validado,
+
+60
+00:03:39.450 --> 00:03:42.150
+embora o agente não tenha começado o trabalho bruto.
+
+61
+00:03:42.550 --> 00:03:45.150
+Logo, evoluímos para a fase ativa,
+
+62
+00:03:45.150 --> 00:03:46.190
+com o estado working,
+
+63
+00:03:46.550 --> 00:03:51.760
+o momento onde o gasto computacional e a inferência acontecem. Porém,
+
+64
+00:03:51.760 --> 00:03:54.200
+se o modelo atingir um impasse por falta de contexto,
+
+65
+00:03:54.380 --> 00:03:56.480
+a task entra na fase de interrupção,
+
+66
+00:03:56.600 --> 00:04:02.820
+acionando o status inputRequired ou offRequired para aguardar a ação do cliente.
+
+67
+00:04:02.960 --> 00:04:06.520
+Superadas essas fases, chegamos aos status terminais,
+
+68
+00:04:06.580 --> 00:04:09.060
+completed para sucessos absolutos,
+
+69
+00:04:09.080 --> 00:04:13.780
+failed para exceções críticas ou canceled para decisão ativa
+
+70
+00:04:13.780 --> 00:04:17.040
+do cliente e rejected por bloqueios do próprio agente.
+
+71
+00:04:17.410 --> 00:04:20.230
+Lembre-se, estados terminais são definitivos.
+
+72
+00:04:20.270 --> 00:04:25.270
+O ciclo ali encerra sem margem para regressão estrutural.
+
+73
+00:04:27.320 --> 00:04:30.340
+Dominar as regras de trânsito entre estados separa
+
+74
+00:04:30.340 --> 00:04:33.680
+integrações frágeis e singulares de sistemas resilientes.
+
+75
+00:04:34.240 --> 00:04:36.820
+Este slide representa o grafo oficial do A2A.
+
+76
+00:04:37.240 --> 00:04:40.960
+Toda task parte de submitted e avança para o working
+
+77
+00:04:40.960 --> 00:04:45.500
+quando aceita ou cai direto para rejected se for negada previamente.
+
+78
+00:04:45.840 --> 00:04:47.220
+Durante a fase working,
+
+79
+00:04:47.840 --> 00:04:51.840
+e somente nela o agente pode transacionar
+
+80
+00:04:51.840 --> 00:04:55.620
+o status para input required ou off required,
+
+81
+00:04:56.120 --> 00:04:58.040
+sem faltar insumo.
+
+82
+00:04:59.340 --> 00:05:03.580
+Esse é o mecanismo de pausa desenhado organicamente.
+
+83
+00:05:03.860 --> 00:05:10.320
+Assim que o cliente fornece a peça faltante respondendo no mesmo turno,
+
+84
+00:05:10.320 --> 00:05:13.800
+a task volta automaticamente para a trilha ativa de work.
+
+85
+00:05:14.330 --> 00:05:20.330
+No desfecho do ciclo, o processo desce aos portões terminais de Completed ou Failed.
+
+86
+00:05:21.260 --> 00:05:23.980
+Note que estados terminais não retornam para
+
+87
+00:05:23.980 --> 00:05:26.200
+processos ativos sob nenhuma circunstância.
+
+88
+00:05:26.400 --> 00:05:30.160
+Apenas o estado de cancelamento funciona como atalho livre de escape.
+
+89
+00:05:30.500 --> 00:05:35.480
+O Cancelled age como um disjuntor remoto que pode ser disparado
+
+90
+00:05:35.480 --> 00:05:41.460
+pelo cliente a qualquer segundo para paralisar a engine ativa imediatamente.
+
+91
+00:05:43.260 --> 00:05:47.300
+Superamos a máquina de estados. Chegou a hora de observar a anatomia do transporte,
+
+92
+00:05:47.300 --> 00:05:49.580
+as nossas messages e paths.
+
+93
+00:05:50.140 --> 00:05:55.280
+Dentro do A2A, a message isolada representa um turno discursivo.
+
+94
+00:05:55.360 --> 00:06:00.420
+O papel dessa mensagem é delimitado explicitamente como usuário
+
+95
+00:06:00.420 --> 00:06:02.280
+para o cliente ou agente para IA.
+
+96
+00:06:02.740 --> 00:06:06.580
+Contudo, em vez de passar textos puros, como vemos em modelos de chat simples,
+
+97
+00:06:07.080 --> 00:06:10.580
+a plataforma empacota o contexto das chamadas partes,
+
+98
+00:06:10.740 --> 00:06:13.540
+que agem como as verdadeiras moléculas de dados.
+
+99
+00:06:13.960 --> 00:06:17.360
+Nós usamos textPart para comandos em linguagem natural,
+
+100
+00:06:17.620 --> 00:06:24.120
+implementamos filePart quando precisamos referenciar vídeos.
+
+101
+00:06:24.360 --> 00:06:28.240
+Imagens e PDFs diretamente de buckets via URL.
+
+102
+00:06:29.180 --> 00:06:32.720
+E nós ancoramos a confiabilidade no data-part,
+
+103
+00:06:32.920 --> 00:06:37.980
+Injetando chaves de formato JSON puro para direcionar o comportamento estruturado.
+
+104
+00:06:38.120 --> 00:06:41.640
+Essa flexibilidade elimina requisições fragmentadas.
+
+105
+00:06:41.760 --> 00:06:45.100
+O desenvolvedor injeta o prompt de texto e o arquivo
+
+106
+00:06:45.100 --> 00:06:47.780
+JSON com os parâmetros de um payload unificado,
+
+107
+00:06:47.820 --> 00:06:50.760
+Empurrando o lote completo num único turno de mensagem.
+

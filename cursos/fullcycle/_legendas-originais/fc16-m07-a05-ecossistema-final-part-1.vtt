@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:04.600
+Oi pessoal, bem-vindos ao ápice da nossa jornada.
+
+2
+00:00:04.700 --> 00:00:07.620
+Hoje não é dia de teoria, é dia de construir, tá?
+
+3
+00:00:08.280 --> 00:00:10.780
+Nas últimas aulas vimos blocos isolados.
+
+4
+00:00:10.860 --> 00:00:13.220
+Hoje vamos orquestrar o caos e conectar absolutamente
+
+5
+00:00:13.220 --> 00:00:15.700
+tudo em um ecossistema de resolução,
+
+6
+00:00:15.780 --> 00:00:16.780
+que é o Resolution Center,
+
+7
+00:00:17.020 --> 00:00:20.340
+tá? Em apenas alguns minutos, tá? Ou seja,
+
+8
+00:00:20.340 --> 00:00:24.960
+apertem o cinto porque nós vamos construir aqui a nível de produção, tá, galera?
+
+9
+00:00:26.830 --> 00:00:27.830
+Qual é a nossa meta?
+
+10
+00:00:27.990 --> 00:00:30.350
+A gente vai rodar um lab que simula o coração de
+
+11
+00:00:30.350 --> 00:00:33.410
+um painel de atendimento ao cliente de um grande varejista.
+
+12
+00:00:33.530 --> 00:00:36.830
+O cliente vai reclamar de um pedido atrasado, em vez de um
+
+13
+00:00:36.830 --> 00:00:43.390
+humano caçar telas e bancos
+
+14
+00:00:45.020 --> 00:00:48.920
+de dados. Desculpa, nosso ecossistema vai de forma autônoma entender o problema,
+
+15
+00:00:48.940 --> 00:00:53.440
+cruzar dados financeiros do banco local com armazéns logísticos remotos.
+
+16
+00:00:53.850 --> 00:00:56.010
+Criar a própria resposta e devolver algo pronto.
+
+17
+00:00:56.230 --> 00:00:58.530
+E tudo isso amarrado com observabilidade.
+
+18
+00:01:00.070 --> 00:01:02.830
+Então, por que vamos fazer isso aqui tudo junto, pessoal,
+
+19
+00:01:03.130 --> 00:01:06.010
+que vocês estão vendo na tela? Porque no mundo real, um agente sozinho,
+
+20
+00:01:06.090 --> 00:01:09.130
+o mais inteligente que seja, não resolve problemas complexos.
+
+21
+00:01:09.210 --> 00:01:13.570
+As empresas possuem silos de dados, banco financeiro, ERP de logística,
+
+22
+00:01:13.570 --> 00:01:17.570
+API do fornecedor. E esse projeto existe para provar que a união,
+
+23
+00:01:17.610 --> 00:01:21.030
+o LengGraph, como maestro, MCP como banco de dados legado,
+
+24
+00:01:21.290 --> 00:01:23.850
+e o A2A para serviços de terceiros é o estado
+
+25
+00:01:23.850 --> 00:01:26.230
+da arte da engenharia de software de IA atual.
+
+26
+00:01:27.880 --> 00:01:29.860
+Aqui está um raio-x da nossa arquitetura.
+
+27
+00:01:30.560 --> 00:01:35.880
+Primeiro, a UI. Nosso front-end premium é em Streamlit. A UI só conhece HTTP REST.
+
+28
+00:01:36.440 --> 00:01:41.720
+Ele envia o post e espera o resultado. Não sabe nada de A2A nem de MCP.
+
+29
+00:01:42.840 --> 00:01:46.740
+Segundo, o LengGraph, nosso orquestrador cognitivo, é a nossa máquina de estados.
+
+30
+00:01:47.620 --> 00:01:50.480
+Terceiro e quarto, a infraestrutura é distribuída.
+
+31
+00:01:50.620 --> 00:01:54.960
+Ele dispara chamadas para agentes remotos de estoque e logística via
+
+32
+00:01:54.960 --> 00:01:58.020
+protocolo H2A e acessa o banco de dados via MCP local.
+
+33
+00:01:58.740 --> 00:02:00.360
+E aqui vai a provocação mental.
+
+34
+00:02:00.580 --> 00:02:03.800
+Se a UI soubesse a string de conexão do Postgres ou
+
+35
+00:02:03.800 --> 00:02:06.860
+se o LengGraph batesse direto no banco burlão do MCP,
+
+36
+00:02:06.940 --> 00:02:09.200
+vocês estariam vazando o protocolo.
+
+37
+00:02:09.260 --> 00:02:14.400
+Isso quebra o encapsulamento. Se o banco mudar amanhã, é que o sistema desmorona.
+
+38
+00:02:14.720 --> 00:02:19.740
+Cada camada tem que ser cega o suficiente para a implementação da outra.
+
+39
+00:02:21.810 --> 00:02:24.310
+Bem, é a camada 1. Vamos agora um por um, tá?
+
+40
+00:02:24.430 --> 00:02:27.070
+Que é o Front-End Premium, né? Que eu chamei, que é o Streamlit,
+
+41
+00:02:27.270 --> 00:02:31.230
+né? Então, esqueça aqueles terminais pretos, ó. Tem três coisas para gravar aqui.
+
+42
+00:02:31.450 --> 00:02:35.170
+Primeiro, rica interatividade. O cliente interage com algo visualmente impecável.
+
+43
+00:02:35.830 --> 00:02:38.450
+Segundo, a máquina do tempo. Olha esse código, pessoal.
+
+44
+00:02:38.710 --> 00:02:42.970
+O Streamlit puxa o histórico de estado do LengGraph e printa na tela.
+
+45
+00:02:43.090 --> 00:02:44.910
+É auditoria nativa e transparente.
+
+46
+00:02:45.860 --> 00:02:47.220
+Terceiro, observabilidade embutida.
+
+47
+00:02:47.380 --> 00:02:51.260
+Nós subimos um iframe do Arise Phoenix na mesma janela.
+
+48
+00:02:51.360 --> 00:02:54.200
+O operador vê o fluxo e o engenheiro vê o trace.
+
+49
+00:02:56.040 --> 00:02:59.820
+Agora na camada 2. Por que usar o LengGraph e não apenas um monte de if-else,
+
+50
+00:02:59.860 --> 00:03:02.520
+pessoal? Porque isso aqui é uma máquina de estado autônoma.
+
+51
+00:03:02.740 --> 00:03:07.460
+Olha o roteamento. O planner decide se o problema é de banco, ou seja, MCP,
+
+52
+00:03:07.540 --> 00:03:11.220
+ou de logística, que aí ele vai usar o E2A. Olha o paralelismo.
+
+53
+00:03:11.220 --> 00:03:14.740
+Ele faz o fanout. Ele chama o estoque e logística ao mesmo tempo.
+
+54
+00:03:15.070 --> 00:03:18.590
+Se cada um leva 2 segundos, não levamos 4, levamos 2.
+
+55
+00:03:18.810 --> 00:03:21.870
+E o critique é o nó que junta tudo, valida e manda para o i.
+
+56
+00:03:22.010 --> 00:03:28.370
+Isso aqui também, gente, o critique é um dos pontos-chave da gente usar LLM aqui. Camada 3.
+
+57
+00:03:28.650 --> 00:03:33.030
+Vocês acham que logística é só a funçãozinha calcular frete dentro do orquestrador?
+
+58
+00:03:33.950 --> 00:03:38.100
+Errado. Elas são APIs autônomas, rodando em outras portas. Então,
+
+59
+00:03:38.240 --> 00:03:41.900
+cada um tem seu próprio LLM. O orquestrador manda o contexto e fala.
+
+60
+00:03:41.960 --> 00:03:46.860
+Resolve. Ele não microgerencia como o agente de logística faz o trabalho.
+
+61
+00:03:47.140 --> 00:03:50.280
+Ele só quer o JSON da resposta final, descentralização real.
+
+62
+00:03:52.000 --> 00:03:53.220
+Agora tem o legado.
+
+63
+00:03:53.320 --> 00:03:56.020
+Como conectar uma LLM a um PostgreSQL sem ela inventar
+
+64
+00:03:56.020 --> 00:03:58.160
+tabelas que não existem ou fazer um drop table?
+
+65
+00:03:58.220 --> 00:03:59.980
+Nós isolamos o banco com o MCP.
+
+66
+00:04:00.440 --> 00:04:04.880
+O agente não manda string SQL, ele invoca a tua DB query.
+
+67
+00:04:05.360 --> 00:04:09.100
+O nosso servidor roda o SQLAlchemy por baixo dos panos.
+
+68
+00:04:09.260 --> 00:04:12.800
+Puxa a tupla...
+
+69
+00:04:12.800 --> 00:04:18.320
+Academy, gente, desculpa. Roda o SQLAlchemy por baixo dos panos.
+
+70
+00:04:18.340 --> 00:04:21.680
+Puxa a tupla e devolve o texto seguro para a LLM analisar.
+
+71
+00:04:21.820 --> 00:04:25.860
+O MCP é a sua camada de blindagem contra alucinações destrutivas.
+
+72
+00:04:27.720 --> 00:04:31.800
+Bora resumir a orquestra inteira em menos de 3 segundos de latência.
+
+73
+00:04:32.200 --> 00:04:34.680
+O cliente grita na Wi-Fi. O pedido atrasou.
+
+74
+00:04:34.820 --> 00:04:37.320
+O Planner captura a intenção e chama o investigador.
+
+75
+00:04:37.460 --> 00:04:41.740
+O investigador vira para o MCP e puxa o dossiê financeiro. Ah, foi pago.
+
+76
+00:04:42.400 --> 00:04:46.940
+Fan out agora. O Planner atira para estoque e logística simultaneamente.
+
+77
+00:04:46.980 --> 00:04:48.060
+E o Critique pega tudo.
+
+78
+00:04:48.200 --> 00:04:52.120
+Temos o produto na fila X e o frete está normal. E cospe o JSON final.
+
+79
+00:04:52.700 --> 00:04:57.580
+A UI renderiza uma resposta empática. Tudo isso perfeitamente rastreável no gráfico.
+
+80
+00:04:58.280 --> 00:05:00.600
+Isso é o que o sistema falha. De quem é a culpa?
+
+81
+00:05:00.800 --> 00:05:03.400
+Onde estourou? Sem isso aqui, pessoal,
+
+82
+00:05:03.520 --> 00:05:08.080
+vocês perdem semanas debugando. Com o OpenTelemetry mais o Arise Phoenix,
+
+83
+00:05:08.400 --> 00:05:10.680
+nós vemos a árvore de Spans.
+
+84
+00:05:11.360 --> 00:05:16.620
+E o Phoenix desenha exatamente em qual nó do Langraph a chamada para o MCP demorou.
+
+85
+00:05:16.760 --> 00:05:19.580
+Ou qual API remota o A2A retornou erro.
+
+86
+00:05:20.280 --> 00:05:21.580
+Instrumentação não é luxo, tá?
+
+87
+00:05:22.040 --> 00:05:26.540
+É o que separa o seu protótipo de brincadeira de uma arquitetura cooperativa séria.
+
+88
+00:05:27.960 --> 00:05:29.980
+E com isso, vamos para a IDE, pessoal.
+
+89
+00:05:30.400 --> 00:05:33.580
+Reproduzir na própria máquina a base do que roda
+
+90
+00:05:33.580 --> 00:05:35.280
+nas maiores empresas tecnológicas do mundo hoje.
+
+91
+00:05:35.440 --> 00:05:38.740
+A frase que vocês têm que levar é que o sistema bom é modular,
+
+92
+00:05:38.840 --> 00:05:45.080
+observável e distribuído. Se a gente cai, o sistema sofre, mas não desmorona. Então, vamos lá.
+

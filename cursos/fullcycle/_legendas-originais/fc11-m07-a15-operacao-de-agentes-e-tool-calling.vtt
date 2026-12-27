@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:02.520
+Olá pessoal, tudo bem?
+
+2
+00:00:02.640 --> 00:00:05.540
+No vídeo anterior, a gente saiu da observabilidade passiva
+
+3
+00:00:05.540 --> 00:00:09.520
+e a gente começou a aplicar governança operacional,
+
+4
+00:00:09.600 --> 00:00:12.520
+ou seja, a gente não fica mais apenas olhando tokens,
+
+5
+00:00:12.680 --> 00:00:17.720
+custo, modelo e latência, e a gente começa a transformar esses sinais em políticas,
+
+6
+00:00:17.900 --> 00:00:21.580
+ou seja, modelo permitido, limite de saída, budget por tenant,
+
+7
+00:00:21.800 --> 00:00:24.960
+budget por feature, bloqueio controlado e...
+
+8
+00:00:25.190 --> 00:00:27.850
+Quando qualquer coisa acontece que a gente consegue
+
+9
+00:00:27.850 --> 00:00:30.490
+fazer bloqueios quando alguma regra é violada,
+
+10
+00:00:30.510 --> 00:00:31.570
+né? Agora,
+
+11
+00:00:31.570 --> 00:00:34.110
+eu quero ampliar um pouquinho mais essa conversa para
+
+12
+00:00:34.110 --> 00:00:36.370
+um outro tipo de arquitetura com IA,
+
+13
+00:00:36.490 --> 00:00:43.150
+tá? Que são aplicações com tool calling e agentes. Por quê? Até aqui,
+
+14
+00:00:43.270 --> 00:00:46.150
+o nosso laboratório principal foi um de RAG, certo?
+
+15
+00:00:46.410 --> 00:00:50.430
+E isso fez sentido porque RAG tem várias etapas observáveis,
+
+16
+00:00:50.530 --> 00:00:53.970
+como query planner, retrieval, re-ranking, a geração,
+
+17
+00:00:54.030 --> 00:00:58.770
+fontes, recusa e tudo mais. Só que a mesma lógica,
+
+18
+00:00:58.770 --> 00:01:01.250
+ela vale para outros sistemas com IA.
+
+19
+00:01:01.350 --> 00:01:04.710
+Então, quando a aplicação usa tool calling, por exemplo,
+
+20
+00:01:05.010 --> 00:01:08.330
+a LLM não está apenas respondendo a um texto.
+
+21
+00:01:08.570 --> 00:01:11.290
+Ela pode decidir em chamar uma ferramenta.
+
+22
+00:01:11.580 --> 00:01:16.940
+Essa ferramenta pode consultar uma API, buscar um pedido, abrir um ticket, consultar um banco,
+
+23
+00:01:17.040 --> 00:01:21.200
+disparar um workflow ou executar alguma ação controlada ali pelo sistema.
+
+24
+00:01:21.520 --> 00:01:26.800
+Então, a observabilidade precisa mostrar mais do que a chamada de um modelo.
+
+25
+00:01:27.080 --> 00:01:29.820
+Ela precisa mostrar qual ferramenta foi chamada,
+
+26
+00:01:29.880 --> 00:01:34.580
+quanto tempo essa chamada para essas ferramentas acabou demorando,
+
+27
+00:01:34.660 --> 00:01:38.180
+se ela respondeu com sucesso, se deu timeout, se houve algum retry,
+
+28
+00:01:38.340 --> 00:01:40.900
+se o payload era grande demais, se a resposta...
+
+29
+00:01:40.870 --> 00:01:43.590
+da ferramenta foi usada na resposta final e se aquela
+
+30
+00:01:43.590 --> 00:01:47.770
+ferramenta realmente deveria ter sido chamada naquele contexto.
+
+31
+00:01:47.990 --> 00:01:51.350
+E isso é importante porque quando uma tool calling
+
+32
+00:01:51.350 --> 00:01:53.290
+no final das contas acaba dando errado,
+
+33
+00:01:53.550 --> 00:01:58.650
+o problema pode estar em lugares diferentes. Ele pode estar, por exemplo,
+
+34
+00:01:58.830 --> 00:02:02.300
+no modelo que você escolheu, a ferramenta errada,
+
+35
+00:02:02.340 --> 00:02:04.400
+pode estar no esquema da ferramenta,
+
+36
+00:02:04.480 --> 00:02:08.420
+pode estar na API que foi chamada, pode estar na parte de permissão,
+
+37
+00:02:08.440 --> 00:02:10.980
+na parte que está da timeout para a gente,
+
+38
+00:02:11.040 --> 00:02:17.580
+ou até mesmo no retorno das informações que são trazidas ali pela ferramenta. Então,
+
+39
+00:02:17.700 --> 00:02:22.160
+cada vez essas coisas começam a ficar mais complicadas e sem trace,
+
+40
+00:02:22.200 --> 00:02:26.240
+tudo isso aí vira novamente aquela caixa preta que a gente falou.
+
+41
+00:02:26.550 --> 00:02:30.430
+E em agentes, esse problema, ele cresce ainda mais.
+
+42
+00:02:30.570 --> 00:02:35.490
+Por quê? Porque um agente normalmente não executa apenas uma etapa.
+
+43
+00:02:35.570 --> 00:02:36.730
+Ele pode planejar,
+
+44
+00:02:36.770 --> 00:02:39.090
+chamar a ferramenta, observar o resultado,
+
+45
+00:02:39.370 --> 00:02:42.390
+decidir o próximo passo, chamar outra ferramenta,
+
+46
+00:02:42.430 --> 00:02:48.370
+revisar o estado e continuar até chegar numa resposta ou numa ação final. Então,
+
+47
+00:02:48.430 --> 00:02:53.350
+para operar agentes, a gente precisa observar também o quê? O loop.
+
+48
+00:02:54.000 --> 00:02:55.940
+Quantos passos o agente executou?
+
+49
+00:02:56.000 --> 00:02:59.100
+Quais foram as ferramentas chamadas? Alguma ferramenta falhou?
+
+50
+00:02:59.200 --> 00:03:02.680
+Houve retry? O agente repetiu a mesma ação várias vezes?
+
+51
+00:03:02.920 --> 00:03:06.960
+Ele parou por alguma condição clara ou apenas atingiu um limite?
+
+52
+00:03:07.220 --> 00:03:09.980
+O custo total ficou concentrado em qual etapa?
+
+53
+00:03:10.120 --> 00:03:14.120
+A maior latência veio do modelo ou das ferramentas externas?
+
+54
+00:03:14.620 --> 00:03:19.540
+Essas perguntas são arquiteturais, porque um agente sem limite pode entrar num loop,
+
+55
+00:03:19.660 --> 00:03:23.380
+um agente sem observabilidade pode gastar muito sem ninguém perceber,
+
+56
+00:03:23.580 --> 00:03:26.640
+e um agente sem rastreabilidade pode tomar decisões
+
+57
+00:03:26.640 --> 00:03:29.500
+difíceis de a gente conseguir explicar. Então,
+
+58
+00:03:29.580 --> 00:03:34.040
+isso aí acaba impactando completamente as coisas. Então,
+
+59
+00:03:34.260 --> 00:03:36.980
+aqui entra uma separação muito importante.
+
+60
+00:03:37.750 --> 00:03:40.210
+Observar a gente não significa
+
+61
+00:03:40.210 --> 00:03:44.890
+registrar raciocínio interno sensível do modelo.
+
+62
+00:03:45.150 --> 00:03:48.970
+A gente não precisa e muitas vezes a gente não deve...
+
+63
+00:03:49.190 --> 00:03:53.430
+Tentar capturar tudo que parece, vamos dizer assim, pensamento do modelo.
+
+64
+00:03:53.650 --> 00:03:57.050
+O que a gente precisa capturar são os eventos operacionais.
+
+65
+00:03:57.150 --> 00:04:00.450
+Etapa iniciada, ferramenta escolhida, ferramenta executada,
+
+66
+00:04:00.610 --> 00:04:03.610
+tempo de execução, erro, retry, status,
+
+67
+00:04:04.050 --> 00:04:08.470
+número de passos, custo acumulado, condição de parada e o resultado final.
+
+68
+00:04:08.710 --> 00:04:12.390
+Ou seja, não é sobre expor a cadeia de pensamento.
+
+69
+00:04:12.390 --> 00:04:15.510
+É sobre auditar o comportamento do sistema.
+
+70
+00:04:16.020 --> 00:04:19.480
+Se a aplicação tem um agente que chama ferramentas,
+
+71
+00:04:19.500 --> 00:04:24.000
+os spans podem representar algo como agent.run,
+
+72
+00:04:24.260 --> 00:04:27.180
+agent.step, tool.call,
+
+73
+00:04:27.340 --> 00:04:34.280
+tool.result e model.call. Cada um desses spans pode carregar atributos seguros,
+
+74
+00:04:34.280 --> 00:04:38.660
+como o nome da ferramenta, duração, status, o número da tentativa,
+
+75
+00:04:38.740 --> 00:04:42.660
+o tipo de erro, tokens usados e o custo estimado.
+
+76
+00:04:42.860 --> 00:04:46.620
+Então, a governança também precisa entrar aqui.
+
+77
+00:04:47.120 --> 00:04:50.740
+Então, você pode ter um limite máximo de passos por execução,
+
+78
+00:04:50.900 --> 00:04:54.600
+um limite de retries por ferramenta, um timeout por tool call,
+
+79
+00:04:54.840 --> 00:04:57.140
+um allow list de ferramentas por feature.
+
+80
+00:04:58.190 --> 00:05:01.290
+Ferramentas que só podem rodar em determinados tenants,
+
+81
+00:05:01.550 --> 00:05:06.110
+ferramentas que exigem confirmação humana antes de executar uma ação irreversível.
+
+82
+00:05:06.460 --> 00:05:09.680
+Então, quando a gente fala de observabilidade em agentes,
+
+83
+00:05:09.720 --> 00:05:11.980
+a ideia não é apenas ver o que aconteceu,
+
+84
+00:05:12.740 --> 00:05:18.180
+é também garantir que o agente opere dentro de limites para a gente muito claros.
+
+85
+00:05:18.240 --> 00:05:22.400
+E esse é o ponto que conecta tudo que a gente está vendo nesse módulo.
+
+86
+00:05:22.460 --> 00:05:24.240
+A observabilidade mostra o caminho,
+
+87
+00:05:24.420 --> 00:05:30.140
+a governança define os limites e a arquitetura precisa garantir que essas duas
+
+88
+00:05:30.140 --> 00:05:35.720
+coisas estejam presentes antes de colocar um fluxo de IA ali em produção.
+
+89
+00:05:35.880 --> 00:05:39.680
+E no nosso projeto a gente usou um reg como laboratório.
+
+90
+00:05:39.740 --> 00:05:42.300
+Mas numa aplicação com tool calling ou agentes,
+
+91
+00:05:42.340 --> 00:05:45.960
+você deve aplicar o mesmo raciocínio. Criar traces para os fluxos,
+
+92
+00:05:45.960 --> 00:05:50.000
+spans para as etapas importantes, os atributos seguros para a investigação,
+
+93
+00:05:50.060 --> 00:05:52.000
+as métricas de custo e latência,
+
+94
+00:05:52.100 --> 00:05:55.820
+a política para impedir o comportamento fora do esperado.
+
+95
+00:05:55.940 --> 00:05:58.340
+Então, a mensagem principal dessa aula é...
+
+96
+00:05:58.550 --> 00:06:04.110
+Quanto mais autonomia a IA ganha dentro da aplicação, mais observável e,
+
+97
+00:06:04.130 --> 00:06:10.510
+entre aspas, governado o fluxo ele precisa ser. Fechou? Então, vamos nessa.
+

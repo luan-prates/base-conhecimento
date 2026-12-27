@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:01.010 --> 00:00:02.570
+Olá pessoal, tudo bem?
+
+2
+00:00:02.690 --> 00:00:05.790
+No vídeo anterior a gente falou sobre quando o
+
+3
+00:00:05.790 --> 00:00:08.290
+acoplamento começa a virar uma dor arquitetural.
+
+4
+00:00:08.640 --> 00:00:11.900
+A gente viu que não basta olhar apenas se um módulo
+
+5
+00:00:11.900 --> 00:00:14.820
+depende de muita coisa ou se muita gente depende dele.
+
+6
+00:00:15.100 --> 00:00:18.740
+A gente também precisa entender se esse módulo é concreto demais,
+
+7
+00:00:18.940 --> 00:00:21.480
+se ele existe uma abstração protegendo aquele ponto,
+
+8
+00:00:21.700 --> 00:00:24.880
+se a dependência foi invertida de verdade ou se a
+
+9
+00:00:24.880 --> 00:00:27.240
+gente só criou a interface ali que ninguém usa.
+
+10
+00:00:27.720 --> 00:00:31.920
+Agora, eu quero dar um passo antes de mostrar isso na prática.
+
+11
+00:00:32.200 --> 00:00:34.580
+No próximo vídeo, a gente vai abrir...
+
+12
+00:00:34.730 --> 00:00:39.210
+um gráfico e olhar para os módulos de um projeto que eu criei, um projeto real,
+
+13
+00:00:39.310 --> 00:00:44.410
+para que a gente tenha isso aí como exemplo. Eu vou mostrar o CA, o CE,
+
+14
+00:00:44.650 --> 00:00:49.870
+a instabilidade, a estabilidade, a abstração, a main sequence,
+
+15
+00:00:50.230 --> 00:00:54.370
+a zona de dor, a zona de... inutilidade, tá?
+
+16
+00:00:54.890 --> 00:00:58.470
+E tudo isso aparecendo de uma forma bem visual, tá?
+
+17
+00:00:58.610 --> 00:01:01.990
+Mas pra que esse gráfico ele faça mais sentido,
+
+18
+00:01:02.010 --> 00:01:05.930
+vale a pena a gente entender primeiro a ideia por trás dele,
+
+19
+00:01:06.050 --> 00:01:09.470
+tá? A main sequence ficou muito conhecida, tá?
+
+20
+00:01:09.570 --> 00:01:13.310
+A partir de um dos trabalhos ali do Uncle Bob, né? O Robert C. Martin.
+
+21
+00:01:13.920 --> 00:01:17.420
+Um cara absurdamente fantástico, já fiz mentoria, inclusive, com ele.
+
+22
+00:01:18.260 --> 00:01:23.100
+E quando ele fala sobre estabilidade e abstração, é bem interessante.
+
+23
+00:01:23.520 --> 00:01:29.440
+A ideia principal é tentar enxergar uma proporção saudável entre
+
+24
+00:01:29.440 --> 00:01:34.580
+quanto um módulo é estável e quanto ele é abstrato.
+
+25
+00:01:34.720 --> 00:01:37.680
+Pensa assim, se um módulo é muito estável,
+
+26
+00:01:37.680 --> 00:01:41.920
+no sentido de que muita gente depende dele, ele deveria...
+
+27
+00:01:42.220 --> 00:01:46.800
+tender a ser mais abstrato. Porque se muita gente depende daquele ponto,
+
+28
+00:01:47.000 --> 00:01:51.340
+ele precisa ser mais fácil de evoluir, estender ou substituir,
+
+29
+00:01:51.340 --> 00:01:54.140
+ou substituir sem quebrar o sistema inteiro.
+
+30
+00:01:54.580 --> 00:01:58.280
+Agora, se um módulo é mais instável, ou seja,
+
+31
+00:01:58.320 --> 00:02:02.500
+depende de muitas coisas, e ele está mais próximo,
+
+32
+00:02:02.520 --> 00:02:05.800
+no final das contas, de detalhes de implementação. Então,
+
+33
+00:02:05.880 --> 00:02:10.300
+ele pode ser ali mais concreto. Isso não necessariamente é um problema.
+
+34
+00:02:10.780 --> 00:02:14.420
+Muitas vezes faz sentido com códigos mais próximos de infraestrutura,
+
+35
+00:02:14.420 --> 00:02:19.560
+integração, formatação, ou inclusive orquestrações que sejam mais concretas.
+
+36
+00:02:19.740 --> 00:02:23.400
+Então, o main sequence é essa linha que
+
+37
+00:02:23.400 --> 00:02:30.160
+tenta representar uma relação saudável entre abstração e instabilidade.
+
+38
+00:02:30.520 --> 00:02:37.520
+Só para você saber de onde isso vem, a instabilidade é calculada com uma fórmula,
+
+39
+00:02:37.520 --> 00:02:41.310
+que é I é igual a C dividido,
+
+40
+00:02:41.310 --> 00:02:44.830
+daí entre parênteses, CE mais CA,
+
+41
+00:02:45.200 --> 00:02:48.900
+onde o CE é o acoplamento eferente que
+
+42
+00:02:48.900 --> 00:02:52.140
+mostra quantas dependências saem de um módulo.
+
+43
+00:02:52.200 --> 00:02:57.980
+O CA é o acoplamento aferente que mostra quantas dependências entram nele.
+
+44
+00:02:58.180 --> 00:03:03.940
+Quando o resultado se aproxima de zero, o módulo tende a ser mais estável.
+
+45
+00:03:04.020 --> 00:03:08.780
+Quando ele se aproxima de 1, ele tende a ser mais instável.
+
+46
+00:03:09.180 --> 00:03:12.580
+Já no caso da abstração, representada ali por A,
+
+47
+00:03:12.680 --> 00:03:17.640
+normalmente ela é calculada como a proporção de elementos
+
+48
+00:03:17.640 --> 00:03:22.240
+abstratos em relação ao total dos elementos daquele módulo.
+
+49
+00:03:22.440 --> 00:03:25.660
+Então, eles entram nessa conta de interfaces,
+
+50
+00:03:26.020 --> 00:03:29.320
+classes abstratas e estruturas equivalentes.
+
+51
+00:03:29.400 --> 00:03:34.540
+que dependendo da linguagem e da forma como a gente analisa,
+
+52
+00:03:34.660 --> 00:03:37.660
+isso aí muda completamente a forma que foi feita.
+
+53
+00:03:38.280 --> 00:03:43.760
+Mas o ponto é entender essa abstração. O A representa a abstração.
+
+54
+00:03:44.000 --> 00:03:48.040
+E aí existe a ideia dessa linha ideal,
+
+55
+00:03:48.180 --> 00:03:50.480
+que é uma forma bem simplificada,
+
+56
+00:03:50.520 --> 00:03:54.240
+onde a gente pode ter uma formulinha que basicamente é assim.
+
+57
+00:03:54.380 --> 00:03:59.760
+A abstração mais I é igual a 1. Então,
+
+58
+00:03:59.760 --> 00:04:01.840
+quanto mais perto dessa relação,
+
+59
+00:04:02.280 --> 00:04:07.850
+mais próximo o módulo... está nessa main sequence.
+
+60
+00:04:08.190 --> 00:04:14.010
+Quanto mais distante, maior a chance dele cair em uma relação problemática.
+
+61
+00:04:14.230 --> 00:04:16.970
+Então, não se preocupe em decorar a fórmula.
+
+62
+00:04:16.970 --> 00:04:21.510
+O ponto aqui não é transformar isso em matemática e qualquer coisa desse tipo.
+
+63
+00:04:21.690 --> 00:04:24.430
+Eu só estou trazendo essas contas apenas para você
+
+64
+00:04:24.430 --> 00:04:26.970
+perceber que esse gráfico não surgiu do nada.
+
+65
+00:04:27.210 --> 00:04:31.590
+Ele vem de uma tentativa de medir proporção entre dependência,
+
+66
+00:04:31.590 --> 00:04:36.110
+estabilidade e abstração. E essas proporções ajudam muito.
+
+67
+00:04:36.350 --> 00:04:40.070
+Quando a gente tem estabilidade alta e abstração alta,
+
+68
+00:04:40.290 --> 00:04:44.070
+geralmente a gente está numa região saudável. Por exemplo,
+
+69
+00:04:44.310 --> 00:04:48.510
+contratos centrais ou tipos bem definidos podem ser usados
+
+70
+00:04:48.510 --> 00:04:51.310
+por muita gente sem necessidade de criador.
+
+71
+00:04:51.820 --> 00:04:58.300
+Quando temos instabilidade alta e código concreto, isso também pode ser aceitável.
+
+72
+00:04:58.420 --> 00:05:03.280
+Um módulo concreto que depende de muitos detalhes pode fazer sentido.
+
+73
+00:05:03.740 --> 00:05:05.040
+dependendo do papel dele.
+
+74
+00:05:05.180 --> 00:05:11.780
+O problema aparece nos extremos. A zona de dor aparece quando um módulo é estável,
+
+75
+00:05:11.840 --> 00:05:15.980
+porque muita gente depende dele, mas ele é concreto demais.
+
+76
+00:05:16.320 --> 00:05:18.680
+Ele é difícil de mudar e difícil de estender.
+
+77
+00:05:18.940 --> 00:05:24.120
+Então aí é o caso típico de um banco de dados global
+
+78
+00:05:24.120 --> 00:05:28.840
+ou um logger concreto que é utilizado ali por todo mundo.
+
+79
+00:05:29.100 --> 00:05:33.330
+A zona de inutilidade... Aparece em outro extremo,
+
+80
+00:05:33.330 --> 00:05:36.350
+que é quando a gente tem uma abstração demais,
+
+81
+00:05:36.710 --> 00:05:38.850
+tem a necessidade de a gente ter.
+
+82
+00:05:38.990 --> 00:05:42.510
+A gente cria interface, contrato e um monte de arquivo,
+
+83
+00:05:42.550 --> 00:05:47.010
+mas essas abstrações acabam não protegendo nenhuma dependência.
+
+84
+00:05:47.150 --> 00:05:50.390
+A implementação concreta continua sendo usada diretamente
+
+85
+00:05:50.390 --> 00:05:53.090
+e isso acaba virando overengineering.
+
+86
+00:05:53.330 --> 00:05:57.770
+Então, guarda essa ideia. Concreto demais em ponto estável gera rigidez,
+
+87
+00:05:57.950 --> 00:06:00.690
+abstração demais sem uso gera peso.
+
+88
+00:06:01.100 --> 00:06:04.200
+No próximo vídeo, quando a gente olhar para o gráfico do projeto,
+
+89
+00:06:04.420 --> 00:06:07.360
+essas zonas vão ficar muito mais claras e a gente vai
+
+90
+00:06:07.360 --> 00:06:10.700
+conseguir ver quais dos módulos estão próximos de uma
+
+91
+00:06:10.700 --> 00:06:14.740
+proporção saudável e quais estão ali numa zona de dor
+
+92
+00:06:14.740 --> 00:06:19.260
+e quais podem estar caminhando para uma zona de inutilidade.
+
+93
+00:06:19.360 --> 00:06:22.380
+Beleza? Então vamos nessa para entender melhor esse gráfico.
+

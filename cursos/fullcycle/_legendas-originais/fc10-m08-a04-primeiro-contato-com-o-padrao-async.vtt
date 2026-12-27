@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:02.020
+Nesta aula, nós vamos trabalhar,
+
+2
+00:00:02.340 --> 00:00:06.180
+vamos na verdade ter o primeiro contato com o padrão assíncrono,
+
+3
+00:00:06.180 --> 00:00:09.660
+padrão async, ou async/await, mais conhecido dessa forma.
+
+4
+00:00:10.260 --> 00:00:15.500
+Para quem vem do TypeScript, JavaScript, lá do Node.js, é
+
+5
+00:00:16.050 --> 00:00:17.830
+muito comum de ouvir essas palavras.
+
+6
+00:00:18.090 --> 00:00:22.250
+Nós temos esse padrão implementado no DNA do Node.
+
+7
+00:00:23.080 --> 00:00:25.300
+E nós devemos utilizá-lo com SDK.
+
+8
+00:00:25.640 --> 00:00:29.940
+Eu não vou entrar em grandes detalhes nessa aula, nós vamos pegar...
+
+9
+00:00:30.410 --> 00:00:35.110
+esse main.py e transformá-lo no padrão assíncrono.
+
+10
+00:00:35.210 --> 00:00:41.030
+E já vamos entender a diferença disso, vamos entender por que isso é importante.
+
+11
+00:00:41.920 --> 00:00:48.180
+Esse código que nós construímos tem dois lugares que eles fazem I/O.
+
+12
+00:00:50.410 --> 00:00:53.730
+Estou considerando que a criação da sessão vai fazer I/O.
+
+13
+00:00:55.310 --> 00:00:57.150
+e aqui
+
+14
+00:00:59.230 --> 00:01:01.390
+também na hora que eu vou executar o meu agente.
+
+15
+00:01:02.710 --> 00:01:04.650
+Apesar de estarmos utilizando
+
+16
+00:01:05.610 --> 00:01:11.070
+um serviço que gerencia a sessão na memória RAM, o
+
+17
+00:01:12.160 --> 00:01:16.320
+que vai ser mais comumente usado vai ser o serviço
+
+18
+00:01:16.320 --> 00:01:18.940
+de administração da sessão no banco de dados,
+
+19
+00:01:19.120 --> 00:01:20.380
+pois nós vamos ver isso aqui.
+
+20
+00:01:21.010 --> 00:01:26.170
+Então, vamos considerar que vamos trabalhar no banco de dados,
+
+21
+00:01:26.350 --> 00:01:29.250
+com o banco de dados aqui na sessão, e
+
+22
+00:01:30.570 --> 00:01:36.210
+na hora que eu estou executando o meu agente, vai ter chamadas HTTP. Então,
+
+23
+00:01:36.810 --> 00:01:42.410
+Nesses dois lugares aqui na sessão que eu teria o banco de dados e ali embaixo,
+
+24
+00:01:42.690 --> 00:01:49.960
+na hora que eu vou comunicar internamente com o LLM, nós vamos ter o I/O bloqueante.
+
+25
+00:01:55.550 --> 00:02:01.110
+E para um script como esse não é problemático. Não tenho questão
+
+26
+00:02:01.940 --> 00:02:04.340
+nenhuma em deixar o meu programa dessa forma aqui.
+
+27
+00:02:04.840 --> 00:02:08.560
+O problema é quando nós estamos fazendo uma aplicação web.
+
+28
+00:02:09.180 --> 00:02:12.180
+Vamos para a lousa.
+
+29
+00:02:12.940 --> 00:02:16.100
+Então, imaginando que eu tenho aqui a aplicação web, tenho
+
+30
+00:02:21.770 --> 00:02:23.930
+várias chamadas que vão chegando.
+
+31
+00:02:28.060 --> 00:02:30.720
+E vamos supor que essa primeira chamada que
+
+32
+00:02:30.720 --> 00:02:35.360
+está chegando na minha aplicação execute um db.fetch,
+
+33
+00:02:35.460 --> 00:02:37.840
+qualquer coisa lá de banco de dados. Então, aqui eu tenho I/O.
+
+34
+00:02:42.660 --> 00:02:46.180
+Enquanto essa chamada não terminar,
+
+35
+00:02:48.030 --> 00:02:54.650
+ela vai bloquear o código que está sendo executado para as outras duas que chegaram.
+
+36
+00:02:55.790 --> 00:02:57.470
+Ela vai bloquear a thread.
+
+37
+00:02:58.140 --> 00:03:01.740
+Então, se eu fizer uma chamada para banco de dados,
+
+38
+00:03:01.920 --> 00:03:05.800
+HTTP, trabalhar com arquivos,
+
+39
+00:03:05.980 --> 00:03:10.900
+qualquer coisa desse tipo vai bloquear todo mundo,
+
+40
+00:03:10.980 --> 00:03:14.220
+todo mundo fica esperando. Então isso não é nada eficiente.
+
+41
+00:03:14.800 --> 00:03:16.960
+Então o padrão assíncrono,
+
+42
+00:03:17.950 --> 00:03:19.770
+em resumo,
+
+43
+00:03:19.990 --> 00:03:26.770
+vamos trabalhar com um padrão de event loop numa única thread e
+
+44
+00:03:28.090 --> 00:03:29.350
+vai...
+
+45
+00:03:30.770 --> 00:03:34.760
+processar esses gargalos.
+
+46
+00:03:34.840 --> 00:03:38.900
+Tudo isso eu jogo para essa única thread e através de
+
+47
+00:03:38.900 --> 00:03:45.300
+eventos ela notifica o processo que está processando o que devia.
+
+48
+00:03:46.680 --> 00:03:49.220
+Aqui nós estamos falando de concorrência.
+
+49
+00:03:50.070 --> 00:03:53.150
+Entender esses padrões é muito importante.
+
+50
+00:03:53.530 --> 00:03:56.850
+É muito importante. Estamos falando de concorrência.
+
+51
+00:03:57.830 --> 00:04:01.310
+De como nós compartilhamos os recursos
+
+52
+00:04:03.850 --> 00:04:08.550
+CPU através de múltiplas invocações que estão acontecendo.
+
+53
+00:04:10.470 --> 00:04:14.550
+Então, dessa forma que está aqui, se eu pegar essa
+
+54
+00:04:15.280 --> 00:04:18.680
+criação da sessão, essa execução da forma que ela está,
+
+55
+00:04:18.880 --> 00:04:22.390
+e jogar na aplicação web, eu não vou ter performance.
+
+56
+00:04:23.090 --> 00:04:26.490
+Toda hora que alguém fizer uma chamada, vai bloquear os outros.
+
+57
+00:04:27.050 --> 00:04:29.070
+Então, nós não trabalhamos dessa forma.
+
+58
+00:04:30.070 --> 00:04:34.590
+Não é recomendado. Até mesmo se eu chegar aqui e executar meu
+
+59
+00:04:38.080 --> 00:04:44.120
+arquivo, o próprio ADK fala para que a gente migre para o padrão assíncrono.
+
+60
+00:04:44.630 --> 00:04:46.490
+Então, aqui
+
+61
+00:04:47.410 --> 00:04:49.310
+nós vamos criar, aqui
+
+62
+00:04:51.590 --> 00:04:56.050
+na sessão eu vou tirar o createSessionSync, vou deixar o
+
+63
+00:04:56.880 --> 00:05:01.620
+createSession, veja que o retorno é totalmente diferente.
+
+64
+00:05:02.020 --> 00:05:05.140
+Enquanto aqui ele já retorna a sessão, se
+
+65
+00:05:05.780 --> 00:05:07.340
+eu tiro, ele
+
+66
+00:05:08.230 --> 00:05:09.990
+vai trabalhar com uma coroutine.
+
+67
+00:05:11.990 --> 00:05:13.470
+Já aqui...
+
+68
+00:05:14.980 --> 00:05:19.780
+nós acrescentamos um async na frente, que é o padrão async for, e
+
+69
+00:05:21.610 --> 00:05:25.480
+mudo para run_async. Enquanto run,
+
+70
+00:05:25.620 --> 00:05:29.340
+vamos olhar o que o run retorna, que
+
+71
+00:05:31.030 --> 00:05:33.350
+é um generator, nós vamos entender esse padrão depois.
+
+72
+00:05:38.870 --> 00:05:45.090
+Aqui vai ser run_async, então já vai mudar que ele vai receber um async generator.
+
+73
+00:05:47.790 --> 00:05:49.690
+Esse código aqui não vai executar.
+
+74
+00:05:51.060 --> 00:05:55.620
+Primeiro porque eu vou precisar, aqui quando eu trabalho com... uma coroutine,
+
+75
+00:05:56.920 --> 00:06:03.280
+acrescentar um await, e aí ele vai falar que ele não pode ter um
+
+76
+00:06:04.560 --> 00:06:06.320
+await sem que eu tenha um async.
+
+77
+00:06:08.150 --> 00:06:10.050
+Isso aqui também não vai funcionar.
+
+78
+00:06:10.690 --> 00:06:15.870
+Ele vai falar que não posso ter um async fora de um async function, enfim.
+
+79
+00:06:16.640 --> 00:06:20.540
+Então eu vou ter que colocar isso aqui dentro de uma função.
+
+80
+00:06:20.820 --> 00:06:24.660
+Então nós vamos criar um async function def
+
+81
+00:06:25.680 --> 00:06:27.320
+run_agent.
+
+82
+00:06:30.030 --> 00:06:32.810
+Uma função convencional teria
+
+83
+00:06:33.410 --> 00:06:37.930
+apenas o def, mas ela vai ser uma função assíncrona. Então,
+
+84
+00:06:38.030 --> 00:06:45.010
+como o Python trabalha com alinhamento, a gente alinha tudo dentro dela.
+
+85
+00:06:47.810 --> 00:06:49.930
+Então, em essência, o
+
+86
+00:06:50.510 --> 00:06:52.210
+código vai produzir o mesmo resultado.
+
+87
+00:06:54.110 --> 00:06:57.910
+Pronto. Então agora não temos mais nenhum erro.
+
+88
+00:06:58.740 --> 00:07:03.090
+Aqui nós podemos ver, em tipagem,
+
+89
+00:07:03.880 --> 00:07:09.480
+até que ele não vai mostrar aqui, porque ele não conseguiu identificar,
+
+90
+00:07:09.740 --> 00:07:12.080
+mas aqui eu tenho também uma coroutine.
+
+91
+00:07:14.440 --> 00:07:18.700
+E ela, não adianta eu chamar ela aqui dessa forma assim,
+
+92
+00:07:18.760 --> 00:07:23.210
+se eu fizer um run, event direto, ele
+
+93
+00:07:26.510 --> 00:07:29.810
+vai até mostrar um erro que eu não tenho ali,
+
+94
+00:07:29.830 --> 00:07:31.750
+o await, mas eu posso executar ela diretamente.
+
+95
+00:07:35.540 --> 00:07:42.460
+Ele está me dando um aviso que nunca essa coroutine, ela vai ser... executada,
+
+96
+00:07:44.100 --> 00:07:47.990
+porque isso aqui é apenas a definição.
+
+97
+00:07:48.390 --> 00:07:52.170
+O Python não trabalha com padrão assíncrono por padrão.
+
+98
+00:07:53.410 --> 00:07:56.070
+Nós precisamos ativar uma das formas,
+
+99
+00:07:56.190 --> 00:08:00.580
+é a própria lib dele que é o asyncio.
+
+100
+00:08:02.120 --> 00:08:06.740
+Então aqui embaixo nós vamos fazer
+
+101
+00:08:08.060 --> 00:08:11.940
+async.io.run
+
+102
+00:08:12.640 --> 00:08:15.120
+Passando esse
+
+103
+00:08:16.140 --> 00:08:17.660
+run agent.
+
+104
+00:08:21.060 --> 00:08:23.520
+Então agora vamos executar esse
+
+105
+00:08:25.670 --> 00:08:31.630
+código e nós vamos ver que não vai mudar nada. Agora ele tirou deprecated do
+
+106
+00:08:32.520 --> 00:08:36.580
+terminal e agora o nosso código está adaptado.
+
+107
+00:08:38.870 --> 00:08:41.730
+Quando eu tenho essa rotina, eu
+
+108
+00:08:43.460 --> 00:08:46.060
+poderia executá-la com um await.
+
+109
+00:08:47.460 --> 00:08:50.840
+Mas se eu fizer exatamente dessa forma, se você trabalha com JavaScript,
+
+110
+00:08:50.980 --> 00:08:54.720
+você sabe que isso seria possível no JavaScript, o
+
+111
+00:08:56.130 --> 00:08:58.750
+await só vai ser permitido se...
+
+112
+00:08:59.690 --> 00:09:03.770
+nós trabalharmos dentro de uma async function. Então,
+
+113
+00:09:03.790 --> 00:09:08.200
+por exemplo, se eu tiver aqui uma função qualquer,
+
+114
+00:09:11.710 --> 00:09:16.050
+coloco o async na frente, e aqui eu poderia fazer assim,
+
+115
+00:09:16.190 --> 00:09:20.060
+db.fetch usando o await.
+
+116
+00:09:20.360 --> 00:09:24.380
+Aí aqui eu estaria fazendo o event loop,
+
+117
+00:09:24.740 --> 00:09:29.480
+permitindo que não seja bloqueante. Então todos esses...
+
+118
+00:09:32.300 --> 00:09:35.080
+Esse tipo de execução aqui não iria bloquear,
+
+119
+00:09:35.100 --> 00:09:38.940
+os outros poderiam continuar executando. Obviamente, a linha,
+
+120
+00:09:39.160 --> 00:09:43.390
+ela fica... Se eu tiver próximas linhas,
+
+121
+00:09:43.650 --> 00:09:48.330
+aquela execução fica aguardando retornar o resultado aqui.
+
+122
+00:09:49.940 --> 00:09:56.330
+Mas outras execuções que estão ali com correntes, elas
+
+123
+00:09:56.840 --> 00:10:00.600
+não precisam aguardar esse resultado, elas vão fazendo a execução delas.
+
+124
+00:10:00.600 --> 00:10:01.720
+Se tiver também o await,
+
+125
+00:10:01.900 --> 00:10:06.740
+ela empilha... lá na single thread. Depois nós vamos conversar mais sobre isso,
+
+126
+00:10:06.800 --> 00:10:11.040
+só para que a gente tenha um pouco mais de contexto. Então, nesse caso,
+
+127
+00:10:11.060 --> 00:10:16.460
+como eu tenho essa coroutine sendo executada aqui na raiz,
+
+128
+00:10:16.620 --> 00:10:18.640
+nós passamos ela diretamente.
+
+129
+00:10:21.330 --> 00:10:24.470
+Quando eu crio uma aplicação web, às
+
+130
+00:10:25.300 --> 00:10:28.120
+vezes nem o async.io eu preciso colocar diretamente,
+
+131
+00:10:28.200 --> 00:10:33.420
+porque o framework acaba nos ajudando a
+
+132
+00:10:34.120 --> 00:10:36.040
+esconder esses detalhes.
+
+133
+00:10:36.680 --> 00:10:39.720
+Mas esse é o ponto. Então, na hora que você vai criar a sessão,
+
+134
+00:10:39.760 --> 00:10:42.920
+na hora que você vai executar o seu agente com o runner,
+
+135
+00:10:43.120 --> 00:10:48.720
+faça com o run async. Mas eu poderia usar padrão síncrono,
+
+136
+00:10:48.720 --> 00:10:52.180
+bloqueante, em algumas situações? Claro, pode usar.
+
+137
+00:10:52.720 --> 00:10:57.040
+Você está fazendo alguns testes locais, está fazendo qualquer debug,
+
+138
+00:10:57.200 --> 00:10:59.580
+não precisa ficar trabalhando com padrão assíncrono.
+
+139
+00:11:00.370 --> 00:11:03.650
+Você não vai precisar de concorrência.
+
+140
+00:11:04.200 --> 00:11:07.440
+Então por isso que é habilitado, tem essa opção,
+
+141
+00:11:07.540 --> 00:11:11.940
+para que você escolha nos momentos adequados,
+
+142
+00:11:12.000 --> 00:11:16.300
+nos momentos determinados. Então com isso aqui agora nós vamos evoluindo,
+
+143
+00:11:16.300 --> 00:11:18.340
+nós vamos entender todo esse processo,
+
+144
+00:11:18.440 --> 00:11:24.520
+vamos criar também uma aplicação web e vamos ampliar nosso conhecimento. Vamos seguindo.
+

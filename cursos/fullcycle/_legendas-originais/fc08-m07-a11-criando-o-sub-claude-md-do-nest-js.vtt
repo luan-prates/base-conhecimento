@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:00.760 --> 00:00:16.520
+Nesta aula, nós vamos criar o primeiro subcloud MD do nosso projeto NestJS, o back-end que vai ter a API REST. Nós estamos numa sessão desse diagrama que está de auto-loaded.
+
+2
+00:00:16.920 --> 00:00:39.920
+do contexto. Mas tome cuidado porque esse arquivo ele só vai ser carregado se caso a IA precisar acessar a pasta nestjs-project. Nós não temos garantia que esse arquivo vai ser sempre carregado. E a ideia é justamente tirar essa responsabilidade do global para não ter
+
+3
+00:00:41.070 --> 00:01:08.160
+sempre carregar essas informações. Eu posso ter N tarefas que eu estou fazendo no meu projeto que não vão precisar carregar essas instruções do NestJS Project. E a ideia é exatamente essa. Mas sempre quando tiver qualquer coisa em relação ao back-end NestJS, ele vai acabar lendo esse arquivo. Então, as mesmas regras do CloudMD valem aqui em relação às recomendações
+
+4
+00:01:08.410 --> 00:01:29.650
+do que nós devemos colocar aqui. Mas a questão é o universo que agora é um pouco menor. Nós devemos colocar apenas o que é relativo ao nestjs-project, mas devemos manter esse arquivo o menor e o mais conciso possível. Vamos para o projeto.
+
+5
+00:01:31.780 --> 00:01:51.250
+E eu já tenho esse arquivo aqui. Também eu não vou mostrar, vou fazer a experiência do bar init, mas a ideia é seguir o que o Wesley já mostrou anteriormente, começando pela parte do ambiente. E aquela parte ali é crucial.
+
+6
+00:01:52.280 --> 00:02:18.760
+porque eu preciso explicar para a IA como ela inicia, como ela derruba, como ela verifica. Eu posso ou não criar os meus scripts de inicialização, isso depende do projeto, mas o que importa são essas instruções para que ela não fique rateando, para que ela não fique usando o Token desnecessariamente. E aqui nós temos uma situação interessante porque esse projeto vai iniciar como um container
+
+7
+00:02:20.620 --> 00:02:35.030
+mas que não roda o servidor web. Lembra que eu falei que essa instrução do tail-f//nu é apenas uma instrução que vai ler a parte nula do container?
+
+8
+00:02:36.160 --> 00:03:00.320
+Ela vai ficar lá, lendo eternamente, aguardando que eu faça o npm run test, que eu rode o servidor web, que eu faça o que eu quiser. Então o que eu estou fazendo é dar esse ambiente para a YAR fazer o que ela quiser. Mas o que a gente tem que tomar cuidado é que como ela já vê o nestjs project, ela pode querer subir. Quando eu coloco inicio ambiente no prompt
+
+9
+00:03:02.400 --> 00:03:20.760
+ela já pode querer rodar o projeto e eu vou querer executar os testes e como está rodando o projeto pode dar conflito com algumas coisas então nós temos duas situações para preparar esse ambiente para que a IA possa fazer as coisas eu tenho o inicio ambiente
+
+10
+00:03:20.760 --> 00:03:48.150
+que ele vai fazer um docker compose up-d de preferência pra não ficar preso ali no terminal ele vai iniciar apenas os containers e eu inicio o ambiente com o nestjs, com o nestjs rodando, com o back-end rodando, posso colocar de várias formas em que ele vai fazer isso, depois vai entrar no container do nest e fazer o
+
+11
+00:03:49.570 --> 00:04:19.300
+nestjs... O comando vai ser exatamente assim, doc compose exec nestjs api fazendo um npm run startdev vai ser exatamente, tem algumas variações, mas vai ser isso. Então tem essas duas formas, eu quero iniciar o ambiente apenas para fazer o que eu quiser ou quero apenas rodar o projeto. Então isso que está aqui no começo
+
+12
+00:04:21.070 --> 00:04:41.150
+é já a delimitação do comportamento. Comportamento padrão, você vai iniciar o ambiente apenas subindo a infraestrutura. Ou seja, banco de dados, e-mail, etc. Você nunca vai iniciar o NestJS a não ser que o usuário peça isso.
+
+13
+00:04:42.250 --> 00:05:09.520
+Aí tem aqui ROD, projeto, sub-servidor, run the app. Poderíamos colocar várias instruções. Depois de iniciar a infraestrutura, precisamos confirmar que os containers estão de pé. Isso é essencial. Senão, toda hora ela vai ficar achando que já vai poder executar as coisas, mas os containers podem demorar um tempinho para iniciar, dependendo do projeto. Então, ele vai lá no banco de dados, tem uma instrução de como ele verifica se o banco de dados já está apto para aceitar conexões.
+
+14
+00:05:11.090 --> 00:05:32.570
+Então, ele só vai iniciar o netjs server se eu fizer isso de forma explícita. Isso está descrito aqui. Aí abaixo eu coloco os comandos para iniciar os containers, para rodar o npm install. Todo comando deve ser feito sempre dentro do container.
+
+15
+00:05:35.320 --> 00:05:54.860
+Por que? Às vezes eu estou no modelo HYPE ou modelo que não tem uma boa inferência, o que ele vai fazer? Ele vai tentar rodar npm install na minha máquina? Ele vai tentar rodar os testes na minha máquina? Isso acontece. Então, isso faz tudo parte do que a gente já viu aqui nessa disciplina. Então, deixei claro esses comandos.
+
+16
+00:05:54.860 --> 00:06:17.140
+Falei o que é cada serviço, o NestJS API é da API do Nest, o DB é o Postgres. Aí eu tenho comandos para poder avaliar se o NestJS subiu corretamente quando eu rodar o servidor dele, o comando para poder avaliar se o banco de dados está de pé, como que eu olho logs.
+
+17
+00:06:17.420 --> 00:06:41.540
+Olhando pra isso aqui, a IA consegue inferir isso, mas eu não quero que ela fique fazendo essa inferência, justamente por todos os motivos que nós já vimos. Aí tem os comandos comuns pra iniciar, fazer build, comando de produção, e ainda coloquei algo que em modelos como o HYCL pode acontecer, ele pode rodar um comando como o npm run start dev
+
+18
+00:06:43.230 --> 00:06:53.550
+Ele vai ficar em modo watch, rodando eternamente. Se ele não rodar o comando em background no agente, a gente vai ficar esperando uma resposta que nunca vai ter. Então eu coloquei aqui que
+
+19
+00:06:54.750 --> 00:07:14.460
+Comandos que nunca vão ter uma saída, como dev server, em modo watch, você precisa rodar em background. Coloquei alguns exemplos. Aí vem a parte da arquitetura. Então, o NERGIS vai desenvolver tudo na pasta source, a saída quando é compilado do Typescript para a pasta dist,
+
+20
+00:07:15.020 --> 00:07:40.480
+Cada funcionalidade de domínio vai ter o seu próprio módulo, então vai ter o módulo de usuário, módulo de vídeos, o mesh trabalha dessa forma. Os controllers vão lidar com o roteamento, serviços com regra de negócio. Ambos vão estar dentro de um módulo. Isso aqui também é importante, ele já está sabendo que ele tem que fazer a separação
+
+21
+00:07:42.150 --> 00:08:08.070
+das regras de negócio do controller. Em conversões de código, como eu vou ter questões específicas do projeto, nós vamos ter aqui test.config.json, outros arquivos relevantes, nós podemos colocar que precisa usar determinadas configurações, target, questões de decorator, como nós vamos usar o priori, slint,
+
+22
+00:08:09.250 --> 00:08:30.110
+e que sempre vamos trabalhar com convenções do rest. Pronto! Na verdade até essa parte aqui de convenção se eu quisesse colocar dentro de rules também poderia, mas considerei como algo mais global. Temos 94 linhas, agora vamos brincar com isso para ver como que isso se comporta. Eu vou abrir o terminal
+
+23
+00:08:32.200 --> 00:08:59.440
+com o cloud, nós vamos fazer a mesma instrução que o Wesley fez. Eu estou utilizando o raico, olha só. Inici o ambiente. Vamos ver se ele vai ratear. Logo de cara. Ele já foi lá no nestjs projectcloud.md. Então ele vai me pedir para rodar o docker compose up. Ok.
+
+24
+00:09:01.740 --> 00:09:30.420
+Vamos ver aqui os containers de pé. Agora ele vai avaliar os containers, vai ver se o banco de dados está de pé, exatamente como foi colocado. Modelo Raikou. Agora derrube o ambiente. Ele sabe que tem que fazer um down exatamente porque está lá. Vai fazer o stop. Pronto. Ambiente derrubado.
+
+25
+00:09:31.930 --> 00:09:52.650
+Eu quero iniciar o ambiente com o Back API rodando. Vamos ver. Então ele vai subir de novo os containers. Tudo é muito rápido.
+
+26
+00:09:55.840 --> 00:10:23.170
+Fez o ps para poder avaliar, ok. Ele vai ter que rodar o npm run startdev. Olha só. Está aqui o comando. E depois ele precisa avaliar se o projeto está rodando corretamente. E ele rodou os comandos em background. Esse comando aqui ele rodou em background. Então, ele não ficou preso. Então, tem nestjs rodando para valer.
+
+27
+00:10:23.330 --> 00:10:38.330
+E aí ele tá colocando o mailrog aqui, eu não sei se eu tirei, será que eu tirei? Eu acho que está com um container órfão rodando por trás daquela feature de autenticação, por isso que ele está mostrando isso, porque na hora que ele faz o PS deve mostrar ele
+
+28
+00:10:40.100 --> 00:11:01.580
+Ok, então eu tenho já o meu ambiente preparado, nós não vamos fazer testes nesse momento de instruções de convenção de código, no momento que nós estivermos desenvolvendo isso vai ser mais adequado, mas nós nos preocupamos com o comportamento de como que ele vai subir o ambiente, os comandos
+
+29
+00:11:01.580 --> 00:11:16.960
+Poderíamos colocar scripts de inicialização, mas eu vejo como uma questão facultativa nesse caso. Pouco da arquitetura, convenções específicas e REST. Pronto. Só isso aqui já vai mudar totalmente a nossa experiência.
+
+30
+00:11:17.140 --> 00:11:33.970
+na hora de trabalhar com qualquer coisa que a gente faça. Ou que nós vamos começar a planejar uma feature ou que eu vou desenvolver uma feature diretamente. E é nesse ponto, como o Wesley já tinha visto, que muita gente não se preocupa.
+
+31
+00:11:33.970 --> 00:11:48.480
+Ah, coloca um CloudMD meio genérico daquela forma Toda hora você fica rateando as coisas pra subir o ambiente ou determinadas coisas porque de fato você não teve essa malícia que é o que a gente tá passando aqui nessa disciplina
+

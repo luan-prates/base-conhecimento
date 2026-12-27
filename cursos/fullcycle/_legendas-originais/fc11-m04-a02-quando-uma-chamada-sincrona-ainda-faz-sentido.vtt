@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.780 --> 00:00:03.720
+Olá pessoal, tudo bem? No vídeo anterior,
+
+2
+00:00:03.880 --> 00:00:08.060
+a gente começou a falar sobre o problema de execução em aplicações com IA.
+
+3
+00:00:08.160 --> 00:00:11.680
+A ideia principal era entender que uma chamada para IA,
+
+4
+00:00:11.700 --> 00:00:14.600
+ela não entra sempre no software do mesmo jeito.
+
+5
+00:00:14.860 --> 00:00:17.220
+Às vezes o usuário pode esperar a resposta na hora,
+
+6
+00:00:17.380 --> 00:00:19.160
+às vezes faz sentido ele acompanhar a resposta,
+
+7
+00:00:19.540 --> 00:00:24.360
+às vezes isso aí também faz sentido virar um job em background.
+
+8
+00:00:24.980 --> 00:00:29.720
+Agora, a gente vai pelo caso mais simples, que é a chamada síncrona.
+
+9
+00:00:29.990 --> 00:00:32.830
+E a chamada síncrona é basicamente o fluxo que a
+
+10
+00:00:32.830 --> 00:00:35.930
+gente já está acostumada a fazer em aplicações web.
+
+11
+00:00:36.150 --> 00:00:41.310
+O usuário faz uma ação, a aplicação recebe a requisição, o back-end chama a IA,
+
+12
+00:00:41.390 --> 00:00:46.790
+espera a resposta completa e depois devolve alguma coisa para o usuário.
+
+13
+00:00:46.910 --> 00:00:49.370
+Então imagina um endpoint bem simples, por exemplo,
+
+14
+00:00:49.570 --> 00:00:52.610
+um POST para analisar um ticket de suporte.
+
+15
+00:00:52.810 --> 00:00:54.590
+O usuário manda uma mensagem dizendo,
+
+16
+00:00:54.830 --> 00:00:58.310
+fui cobrado duas vezes e preciso de ajuda com meu pagamento.
+
+17
+00:00:58.740 --> 00:01:03.980
+A aplicação recebe essa mensagem, chama a IA e pede para ela devolver uma categoria,
+
+18
+00:01:04.000 --> 00:01:06.940
+uma prioridade e um pequeno resumo daquele ticket.
+
+19
+00:01:07.180 --> 00:01:11.440
+A resposta poderia ser alguma coisa como categoria billing,
+
+20
+00:01:11.680 --> 00:01:16.780
+prioridade alta e um resumo dizendo que o cliente relata uma cobrança duplicada.
+
+21
+00:01:17.000 --> 00:01:18.100
+Nesse caso,
+
+22
+00:01:18.240 --> 00:01:21.520
+talvez faça sentido usar uma chamada assíncrona. Por quê?
+
+23
+00:01:21.940 --> 00:01:25.580
+Porque a entrada é pequena, a saída também é pequena,
+
+24
+00:01:25.580 --> 00:01:28.860
+a tarefa é bem objetiva e o usuário provavelmente
+
+25
+00:01:28.860 --> 00:01:31.300
+espera uma resposta ali quase que imediata.
+
+26
+00:01:31.560 --> 00:01:34.300
+Então, não tem muita coisa acontecendo aí.
+
+27
+00:01:34.600 --> 00:01:37.500
+A IA não precisa analisar um documento gigante,
+
+28
+00:01:37.520 --> 00:01:41.640
+não precisa gerar um relatório, ela não precisa processar centenas de registros.
+
+29
+00:01:41.720 --> 00:01:46.200
+Ela só precisa olhar para um texto curto e devolver uma estrutura simples.
+
+30
+00:01:46.520 --> 00:01:49.640
+Então, a chamada síncrona não é errada.
+
+31
+00:01:49.840 --> 00:01:55.860
+O problema é quando a gente começa a usar a chamada síncrona para tudo.
+
+32
+00:01:56.180 --> 00:02:01.020
+E isso é muito comum. Como que é o caminho,
+
+33
+00:02:01.100 --> 00:02:03.880
+vamos dizer assim, mais simples de implementar?
+
+34
+00:02:04.260 --> 00:02:07.480
+A gente tende a ter essa tendência de fazer toda a
+
+35
+00:02:07.480 --> 00:02:10.620
+feature cunhar da forma como a gente sempre desenvolveu.
+
+36
+00:02:10.660 --> 00:02:13.620
+Então esse é o grande ponto e a gente tem esse problema.
+
+37
+00:02:14.060 --> 00:02:19.540
+Agora, uma coisa é esperar dois segundos para uma classificação curta.
+
+38
+00:02:19.640 --> 00:02:21.600
+Outra coisa é esperar 20,
+
+39
+00:02:21.800 --> 00:02:27.760
+30, 40 segundos para gerar uma análise maior. A aplicação fica segurando a conexão,
+
+40
+00:02:27.820 --> 00:02:29.840
+o usuário fica olhando para a tela sem saber
+
+41
+00:02:29.840 --> 00:02:32.660
+o que está acontecendo e qualquer instabilidade...
+
+42
+00:02:32.870 --> 00:02:34.730
+pode virar ali uma experiência mega ruim.
+
+43
+00:02:35.030 --> 00:02:39.450
+E tem um outro ponto importante também. Quando a chamada é síncrona,
+
+44
+00:02:39.470 --> 00:02:46.410
+normalmente a requisição inteira depende da resposta da IA. Então, se a IA demora,
+
+45
+00:02:46.490 --> 00:02:51.910
+tudo vai demorar. Se a IA falha, a requisição vai falhar. Se estoura um timeout,
+
+46
+00:02:52.070 --> 00:02:56.510
+o usuário pode achar que nada aconteceu e vai ter que clicar ali de novo.
+
+47
+00:02:56.590 --> 00:02:59.890
+E a aplicação pode disparar a mesma tarefa mais de uma vez.
+
+48
+00:03:00.380 --> 00:03:02.780
+Então, quando a gente fala de arquitetura com IA,
+
+49
+00:03:02.920 --> 00:03:07.840
+a pergunta não é se a chamada síncrona é boa ou ruim. A pergunta é,
+
+50
+00:03:07.940 --> 00:03:11.660
+essa tarefa é pequena o suficiente para justificar esse fluxo?
+
+51
+00:03:11.800 --> 00:03:13.600
+Se for uma classificação curta,
+
+52
+00:03:13.620 --> 00:03:16.440
+uma extração simples, uma validação rápida, talvez ali,
+
+53
+00:03:16.540 --> 00:03:18.680
+beleza, faz sentido. Você chamar IA,
+
+54
+00:03:18.820 --> 00:03:20.860
+vai esperar uma resposta e vai devolver um JSON.
+
+55
+00:03:21.320 --> 00:03:23.540
+Agora, se a tarefa começar a ficar longa,
+
+56
+00:03:23.540 --> 00:03:25.980
+se a resposta é muito grande, no final das contas,
+
+57
+00:03:26.040 --> 00:03:29.240
+aí a gente já tem que utilizar outras estratégias.
+
+58
+00:03:29.480 --> 00:03:37.260
+ou outras estratégias. Então, uma regra prática para você em relação a tudo isso. Pensar assim,
+
+59
+00:03:37.400 --> 00:03:42.500
+se o usuário precisa da resposta agora para continuar usando aquela tela,
+
+60
+00:03:42.720 --> 00:03:46.660
+e se essa resposta tende a voltar rápido,
+
+61
+00:03:46.900 --> 00:03:49.800
+o síncrono vai funcionar muito bem.
+
+62
+00:03:50.020 --> 00:03:54.460
+Mas se a resposta demora o suficiente para deixar o usuário inseguro,
+
+63
+00:03:54.710 --> 00:03:56.450
+ou se existe um risco de timeout,
+
+64
+00:03:56.570 --> 00:03:59.310
+ou se a tarefa envolve várias etapas,
+
+65
+00:03:59.330 --> 00:04:04.530
+a gente tem que parar e pensar provavelmente em outro fluxo. E no próximo vídeo,
+
+66
+00:04:04.630 --> 00:04:10.230
+a gente vai olhar para o streaming. Ele não elimina o tempo total da chamada,
+
+67
+00:04:10.250 --> 00:04:15.010
+mas ele muda bastante a percepção do usuário. Beleza? Então, vamos nessa.
+

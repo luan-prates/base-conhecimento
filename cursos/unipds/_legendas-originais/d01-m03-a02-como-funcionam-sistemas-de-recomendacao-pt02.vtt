@@ -1,0 +1,1126 @@
+WEBVTT
+
+00:00:08.400 --> 00:00:11.200
+Você já entendeu que o processo de machine
+
+00:00:11.200 --> 00:00:13.840
+learning depende da gente normalizar os dados e
+
+00:00:13.840 --> 00:00:16.574
+transformar esses json malucos que a gente tem
+
+00:00:16.574 --> 00:00:18.895
+aqui pra tensores. 1 coisa que eu já
+
+00:00:18.895 --> 00:00:22.015
+quero deixar você esperto por aí é o
+
+00:00:22.015 --> 00:00:23.375
+quê? Quando eu estou fazendo 1 sistema de
+
+00:00:23.375 --> 00:00:25.134
+recomendação geralmente a gente fala que a gente
+
+00:00:25.134 --> 00:00:26.735
+quer colocar pesos né? Então eu vou falar
+
+00:00:26.735 --> 00:00:28.654
+o seguinte cara, eu quero que sei lá,
+
+00:00:28.654 --> 00:00:31.950
+as maiores recomendações sejam de peso de categoria
+
+00:00:31.950 --> 00:00:33.950
+pô se a pessoa comprou 1 camiseta, eu
+
+00:00:33.950 --> 00:00:36.270
+queria que aparecesse mais camisetas, se a pessoa
+
+00:00:36.270 --> 00:00:38.110
+comprou 1 sapato eu quero que se aproxime
+
+00:00:38.110 --> 00:00:40.110
+mais dos sapatos, e assim por diante, então
+
+00:00:40.110 --> 00:00:42.270
+a gente pode criar 1 peso diferente pra
+
+00:00:42.270 --> 00:00:45.295
+cada 1 dessas categorias, e ele ordenar isso
+
+00:00:45.295 --> 00:00:47.855
+de forma diferente na hora da recomendação, então
+
+00:00:47.855 --> 00:00:50.575
+fica 1 negócio muito mais inteligente, muito mais
+
+00:00:50.575 --> 00:00:53.535
+customizado. Inclusive é dessa forma também, que as
+
+00:00:53.535 --> 00:00:56.995
+pessoas fazem as recomendações de filmes, as recomendações
+
+00:00:57.135 --> 00:00:59.370
+de livro, e vários e vários sistemas de
+
+00:00:59.370 --> 00:01:01.610
+recomendações por aí. Claro que é muito mais
+
+00:01:01.610 --> 00:01:03.129
+complexo né, às vezes você vai precisar de
+
+00:01:03.129 --> 00:01:04.970
+1 base de dados grande dos de todo
+
+00:01:04.970 --> 00:01:07.050
+o seu banco de dados pra processar tudo,
+
+00:01:07.050 --> 00:01:08.990
+mas aqui eu estou te mostrando no navegador,
+
+00:01:09.050 --> 00:01:10.490
+e você já pode ter ideias do que
+
+00:01:10.490 --> 00:01:13.165
+que você fazer no navegador, sem qualquer backend,
+
+00:01:13.225 --> 00:01:17.065
+usando multitredging JavaScript cara, processando dados até umas
+
+00:01:17.065 --> 00:01:20.825
+horas. Beleza? Então bora partir pra parada. Como
+
+00:01:20.825 --> 00:01:24.505
+eu falei, vamos trabalhar 100 porcento no arquivo
+
+00:01:24.505 --> 00:01:26.670
+worker aqui olha, que vai ser usado pra
+
+00:01:26.830 --> 00:01:29.310
+o nosso treinamento, vai ser usado também pra
+
+00:01:29.310 --> 00:01:32.810
+predição dos eventos. Então pra você que nunca
+
+00:01:32.810 --> 00:01:35.470
+viu 1 na vida não tem problema o
+
+00:01:35.470 --> 00:01:38.270
+que que acontece? A gente inicializa ele lá
+
+00:01:38.270 --> 00:01:40.030
+na index né então se eu for ver
+
+00:01:40.030 --> 00:01:42.225
+aqui na minha index eu simplesmente dou 1
+
+00:01:42.225 --> 00:01:45.045
+newworker e eu passo qual que é o
+
+00:01:45.185 --> 00:01:47.424
+arquivo que ele é então esse model training
+
+00:01:47.424 --> 00:01:49.825
+que a gente passou e simplesmente agora a
+
+00:01:49.825 --> 00:01:53.205
+gente tem poder de enviar mensagens ou receber
+
+00:01:53.505 --> 00:01:55.810
+mensagens então esse cara aqui vai prever a
+
+00:01:55.810 --> 00:01:58.050
+gente não traga a tela do cliente enquanto
+
+00:01:58.050 --> 00:02:01.090
+a gente tiver trabalhando. 1 processo fica responsável
+
+00:02:01.090 --> 00:02:05.670
+pelo layout, outro processo por processar dados. Perfeito?
+
+00:02:05.810 --> 00:02:07.330
+Então, se a gente for olhar aqui na
+
+00:02:07.330 --> 00:02:08.949
+controller né, o que que tem na controller
+
+00:02:09.009 --> 00:02:12.325
+desse worker? Simplesmente ele vai pegar aqui e
+
+00:02:12.325 --> 00:02:14.405
+vai olhar os nossos eventos então quando o
+
+00:02:14.405 --> 00:02:17.525
+modelo for treinado, quando ele terminar aí de
+
+00:02:17.525 --> 00:02:19.364
+treinar o nosso modelo, quando alguém chamar a
+
+00:02:19.364 --> 00:02:21.785
+recomendação então eu já deixei tudo muito mastigadinho.
+
+00:02:22.165 --> 00:02:23.845
+Mas o que a gente vai usar mais
+
+00:02:23.845 --> 00:02:26.330
+lá no nosso worker são esses eventos de
+
+00:02:26.330 --> 00:02:28.810
+mensagens então toda vez que a gente disparar
+
+00:02:28.810 --> 00:02:31.130
+1 mensagem ele vai cair aqui e eu
+
+00:02:31.130 --> 00:02:33.850
+já criei as funções pra manipular tudo isso
+
+00:02:33.850 --> 00:02:35.930
+perfeito? Então se a gente olhar agora o
+
+00:02:35.930 --> 00:02:37.610
+nosso worker a gente vai ver que toda
+
+00:02:37.610 --> 00:02:39.915
+vez que a gente quiser atualizar o progresso,
+
+00:02:39.915 --> 00:02:42.235
+a gente simplesmente manda esse evento, toda vez
+
+00:02:42.235 --> 00:02:43.834
+que a gente quiser mandar o dado de
+
+00:02:43.834 --> 00:02:45.595
+log lembra que a gente fez nas últimas
+
+00:02:45.595 --> 00:02:48.095
+na última aula? A gente fez mandando ali
+
+00:02:48.394 --> 00:02:50.715
+imprimindo os epóxi como tá o treinamento como
+
+00:02:50.715 --> 00:02:52.890
+que tá a acurácia de tudo isso, e
+
+00:02:52.890 --> 00:02:54.890
+depois eu coloquei 1 set timeout aqui só
+
+00:02:54.890 --> 00:02:57.049
+pra assimilar 1 loading ali pra falar que
+
+00:02:57.049 --> 00:02:59.849
+o progresso terminou e a etapa de treinamento
+
+00:02:59.849 --> 00:03:02.170
+também então se eu atualizar a tela oh,
+
+00:03:02.170 --> 00:03:03.610
+você vai ver que ele fica 1 tempinho
+
+00:03:03.610 --> 00:03:06.170
+aqui rodando e ele simplesmente para esse tempo
+
+00:03:06.170 --> 00:03:08.515
+rodando é aquele timeout que eu coloquei pra
+
+00:03:08.515 --> 00:03:11.155
+gente ver ele sendo executado. Bora pra cima
+
+00:03:11.155 --> 00:03:14.435
+então, então primeiro de tudo, sempre normalizar a
+
+00:03:14.435 --> 00:03:17.975
+base de dados, e trabalhar com os nossos
+
+00:03:18.115 --> 00:03:20.835
+objetos. A primeira coisa que eu quero fazer
+
+00:03:20.835 --> 00:03:22.595
+aqui, é baixar a base de produtos né,
+
+00:03:22.595 --> 00:03:24.180
+porque a gente vai ter que transformar esses
+
+00:03:24.180 --> 00:03:27.060
+produtos primeiro em pesos e depois trabalhar em
+
+00:03:27.060 --> 00:03:28.740
+cima das vendas então a base de produtos
+
+00:03:28.740 --> 00:03:30.900
+tá aqui nessa pasta data se a gente
+
+00:03:30.900 --> 00:03:33.140
+olhar tem todo o catálogo de produtos que
+
+00:03:33.140 --> 00:03:36.180
+estão sendo usados ali pelos usuários e a
+
+00:03:36.180 --> 00:03:39.535
+gente vai carregar eles primeiro em memória. Então
+
+00:03:39.535 --> 00:03:41.775
+como a gente faz isso? Logo depois do
+
+00:03:41.775 --> 00:03:44.655
+nosso post message, eu vou dar 1 const
+
+00:03:44.655 --> 00:03:47.615
+catalog vai ser igual a weight vai ser
+
+00:03:47.615 --> 00:03:50.115
+o nosso fetch e ele vai no dataproducs.json
+
+00:03:52.990 --> 00:03:54.910
+certo e aí 1 coisa que eu gosto
+
+00:03:54.910 --> 00:03:57.790
+de fazer sem tratamento de erro mesmo vou
+
+00:03:57.790 --> 00:04:00.030
+colocar mais 1 ao leite aqui atrás porque
+
+00:04:00.030 --> 00:04:04.110
+eu quero este resultado em Jason Então vou
+
+00:04:04.110 --> 00:04:06.614
+colocar aqui Jason e aí a gente pode
+
+00:04:06.614 --> 00:04:08.454
+colocar 1 debug aqui ó quando eu colocar
+
+00:04:08.454 --> 00:04:11.435
+1 debug salvar aqui a gente pode abrir
+
+00:04:11.655 --> 00:04:15.094
+o nosso inspecionar elemento dando 1 f12 simplesmente
+
+00:04:15.094 --> 00:04:17.274
+eu vou atualizar a tela e ele caiu
+
+00:04:17.574 --> 00:04:19.414
+lá no debugzinho ó então a gente já
+
+00:04:19.414 --> 00:04:21.310
+pode ver se os produtos estão sendo carregados
+
+00:04:21.310 --> 00:04:23.630
+ó, os produtos estão sendo carregados, tá vindo
+
+00:04:23.630 --> 00:04:26.850
+as categorias, preços, e assim por diante. Então,
+
+00:04:26.990 --> 00:04:29.710
+primeira etapa de tudo, a gente precisa montar
+
+00:04:29.710 --> 00:04:33.935
+o contexto né, montar os renges de valores
+
+00:04:33.935 --> 00:04:35.855
+né, as faixas de valores, as faixas de
+
+00:04:35.855 --> 00:04:38.015
+idade, pra que a gente consiga trabalhar com
+
+00:04:38.015 --> 00:04:41.215
+eles. Voltando ao nosso código, eu vou falar
+
+00:04:41.215 --> 00:04:43.375
+o seguinte, que agora a gente vai ter
+
+00:04:43.375 --> 00:04:46.175
+o Context, que vai ser o nosso make
+
+00:04:46.175 --> 00:04:48.195
+Context, a gente já vai criar essa função,
+
+00:04:48.409 --> 00:04:50.650
+e a gente vai passar o catálogo de
+
+00:04:50.650 --> 00:04:53.069
+produtos, e a gente vai passar esses usuários
+
+00:04:53.129 --> 00:04:56.409
+que estão nos enviando aqui pelo parâmetro, então
+
+00:04:56.409 --> 00:05:00.169
+já vamos criar essa funçãozinha, pantho makecontext o
+
+00:05:00.169 --> 00:05:04.645
+catálogo, e os usuários. Então lembra da normalização
+
+00:05:04.645 --> 00:05:06.245
+que a gente estava fazendo na última aula
+
+00:05:06.245 --> 00:05:07.525
+né, posso até puxar aqui que a gente
+
+00:05:07.525 --> 00:05:09.925
+já tinha alguns exemplos né, vamos pegar aqui
+
+00:05:09.925 --> 00:05:11.685
+só pra lembrar o que a gente tinha
+
+00:05:11.685 --> 00:05:13.625
+feito, quando a gente estava fazendo a normalização,
+
+00:05:13.765 --> 00:05:15.600
+a gente estava fazendo esses cálculos muito doidos
+
+00:05:15.600 --> 00:05:18.480
+aqui né de idade pra fazer o cálculo
+
+00:05:18.480 --> 00:05:20.560
+dele pra gente saber como a gente transforma
+
+00:05:20.560 --> 00:05:22.160
+para 1 número de 0 a 1 a
+
+00:05:22.160 --> 00:05:24.000
+gente vai fazer a mesma ideia aqui só
+
+00:05:24.000 --> 00:05:25.360
+que agora a gente vai fazer com programação
+
+00:05:25.360 --> 00:05:27.415
+né não vamos usar dados fixos pra fazer
+
+00:05:27.415 --> 00:05:29.815
+a parada, então primeiro vamos pegar todas as
+
+00:05:29.815 --> 00:05:33.415
+idades, então const ages vai ser user ponto
+
+00:05:33.415 --> 00:05:37.415
+map, vamos pegar user ponto age vou fazer
+
+00:05:37.415 --> 00:05:40.615
+agora pros preços, então prices vai ser do
+
+00:05:40.615 --> 00:05:44.880
+catalog ponto map, vou pegar o p ponto
+
+00:05:44.940 --> 00:05:46.620
+price, e agora a gente faz o range
+
+00:05:46.620 --> 00:05:49.180
+aí de idades né, então eu vou pegar
+
+00:05:49.180 --> 00:05:52.539
+aqui consh minage de todos os usuários que
+
+00:05:52.539 --> 00:05:54.365
+a gente tem dentro da nossa base, então
+
+00:05:54.365 --> 00:05:56.405
+eu vou usar o maf.min pra pegar a
+
+00:05:56.405 --> 00:05:59.465
+idade mínima, vou passar aí o nosso ages,
+
+00:06:00.005 --> 00:06:03.945
+vou colocar aqui maxiage vai ser o maf.ts
+
+00:06:04.805 --> 00:06:07.880
+né agora ao contrário, ponto max, e vou
+
+00:06:07.880 --> 00:06:10.139
+fazer a mesma coisa para o min value,
+
+00:06:10.280 --> 00:06:12.860
+que é o do preço né? Então maf
+
+00:06:12.919 --> 00:06:16.440
+ponto min do prices, e o max value
+
+00:06:16.440 --> 00:06:21.715
+também maf ponto max opa do nosso prices
+
+00:06:22.335 --> 00:06:24.575
+beleza? Então normalização isso aqui você já viu
+
+00:06:24.575 --> 00:06:26.655
+na outra aula pra gente fazer aí as
+
+00:06:26.655 --> 00:06:28.575
+faixas de idade e faixa de preço que
+
+00:06:28.575 --> 00:06:31.115
+a gente vai trabalhar pra gente transformar entre
+
+00:06:31.455 --> 00:06:35.470
+0 e 1. Perfeito, como aqui também tem
+
+00:06:35.470 --> 00:06:37.470
+cores né, se a gente olhar lá nos
+
+00:06:37.470 --> 00:06:39.230
+produtos a gente tem as cores, lembra que
+
+00:06:39.230 --> 00:06:40.430
+a gente tem que criar a tabelinha lá
+
+00:06:40.430 --> 00:06:42.590
+né, então pegar cada 1 dessas cores, dar
+
+00:06:42.590 --> 00:06:45.230
+1 peso pra elas aí ligado ou desligado,
+
+00:06:45.230 --> 00:06:47.650
+então vamos fazer isso também, então const colors
+
+00:06:48.115 --> 00:06:51.155
+vai ser igual aí tem 1 tem 1
+
+00:06:51.155 --> 00:06:53.395
+sacadinha pra gente evitar replicados né a gente
+
+00:06:53.395 --> 00:06:55.875
+pode usar o new set pra garantir que
+
+00:06:55.875 --> 00:06:59.074
+as idades jamais vão vir duplicadas né e
+
+00:06:59.074 --> 00:07:02.570
+a gente vai lá no catalog, map, e
+
+00:07:02.570 --> 00:07:04.330
+aí a gente faz aqui 1 p ponto
+
+00:07:04.330 --> 00:07:07.290
+color claro que teria várias outras boas práticas
+
+00:07:07.290 --> 00:07:08.729
+que a gente poderia usar aqui, mas eu
+
+00:07:08.729 --> 00:07:10.250
+não quero complicar muito porque a gente quer
+
+00:07:10.250 --> 00:07:13.130
+entender realmente o processo de machine learning da
+
+00:07:13.130 --> 00:07:15.545
+parada, Vamos pegar as categorias também, e aí
+
+00:07:15.545 --> 00:07:16.905
+a gente já pode até copiar e colar
+
+00:07:16.905 --> 00:07:19.805
+mano, então, categree, e vamos dar 1 debuger
+
+00:07:20.025 --> 00:07:22.585
+pra gente ver se tá trazendo conforme a
+
+00:07:22.585 --> 00:07:25.405
+gente espera ó, então ó categorias está certinho,
+
+00:07:25.625 --> 00:07:30.210
+cores estão certinho aparentemente, minvelue, olha, minvelue aparentemente
+
+00:07:30.270 --> 00:07:33.230
+quebrou, faltou uns 3 pontinhos aqui, olha, então,
+
+00:07:33.230 --> 00:07:35.310
+faz o spread aí pra garantir que a
+
+00:07:35.310 --> 00:07:37.043
+gente não altere o valor. Então, ó, max
+
+00:07:37.043 --> 00:07:40.830
+value está certo, minvelue está certo também, age
+
+00:07:40.830 --> 00:07:45.285
+30 e min age 22. Preços, aparentemente estão
+
+00:07:45.285 --> 00:07:50.165
+certo também e as idades também perfeito então
+
+00:07:50.165 --> 00:07:51.785
+agora o que que a gente quer fazer
+
+00:07:51.845 --> 00:07:54.165
+a gente quer mapear os índices dele pra
+
+00:07:54.165 --> 00:07:57.365
+gente montar aquela tabelinha lá manualmente então vou
+
+00:07:57.365 --> 00:08:01.080
+falar o seguinte eu quero const color index
+
+00:08:01.540 --> 00:08:05.400
+vai ser igual ao nosso object ponto entres,
+
+00:08:05.700 --> 00:08:08.440
+aí a gente vai pegar as collars, ponto
+
+00:08:08.580 --> 00:08:10.920
+map, aí a gente vai ser a color,
+
+00:08:11.194 --> 00:08:13.595
+e o index, vou quebrar 1 linha aqui
+
+00:08:13.595 --> 00:08:16.555
+pra ficar mais fácil de ver. E aí
+
+00:08:16.555 --> 00:08:18.555
+eu vou retornar como se fosse 1 array
+
+00:08:18.555 --> 00:08:21.275
+né cara? Vamos retornar aqui então, então vai
+
+00:08:21.275 --> 00:08:23.694
+ser o nosso color, e o nosso index,
+
+00:08:23.850 --> 00:08:26.410
+e vamos fazer a mesma coisa para categoria
+
+00:08:26.410 --> 00:08:30.570
+então vai ser categorias index aí aqui vai
+
+00:08:30.570 --> 00:08:34.030
+ser o categoria verdade categorias né no plural
+
+00:08:34.250 --> 00:08:37.150
+aqui aí a gente vai colocar o categoria
+
+00:08:38.785 --> 00:08:40.625
+e o index, e é isso por enquanto,
+
+00:08:40.625 --> 00:08:43.105
+vamos dar 1 debug aí de novo, salva,
+
+00:08:43.105 --> 00:08:46.065
+vê aí se tá certinho, categoria está vindo,
+
+00:08:46.065 --> 00:08:50.145
+olha lá, tá vindo 0, tem eletrônicos, no
+
+00:08:50.145 --> 00:08:53.450
+1 tem o vestuário, e assim por diante
+
+00:08:53.750 --> 00:08:57.210
+cor, tá certinho também olha certinho lá posição
+
+00:08:57.670 --> 00:09:00.070
+0 tem o índice, e o outro tem
+
+00:09:00.070 --> 00:09:02.550
+o valor. Então agora que que a gente
+
+00:09:02.550 --> 00:09:06.615
+vai falar? Vamos colocar aqui, computar a média
+
+00:09:06.615 --> 00:09:12.714
+de idade dos compradores por produto, ajuda a
+
+00:09:13.095 --> 00:09:17.175
+personalizar, certo? Então vou colocar aqui midage, então
+
+00:09:17.175 --> 00:09:19.495
+a idade média deles vai ser quem? Vai
+
+00:09:19.495 --> 00:09:26.050
+ser o minage, mais o .2 né? Porque
+
+00:09:26.050 --> 00:09:28.610
+são 2 pesos. Perfeito, então a gente vai
+
+00:09:28.610 --> 00:09:31.890
+somar as idades, então, age sans vai ser
+
+00:09:31.890 --> 00:09:35.535
+1 objeto, e o .age counts também 1
+
+00:09:35.535 --> 00:09:38.255
+objeto. Pra que tudo isso? Pra normalizar, pra
+
+00:09:38.255 --> 00:09:41.795
+gente transformar 1 tensor na próxima aula. Perfeito,
+
+00:09:41.855 --> 00:09:43.774
+pra fechar agora, bom agora a gente intera
+
+00:09:43.774 --> 00:09:46.835
+em cada 1 dos usuários, então for each
+
+00:09:47.210 --> 00:09:48.890
+vai ser o user, e aí que a
+
+00:09:48.890 --> 00:09:50.890
+gente pode fazer, a gente pode ver se
+
+00:09:50.890 --> 00:09:52.890
+esse usuário tem compra, então se a gente
+
+00:09:52.890 --> 00:09:55.450
+olhar o objeto dele lá ó, o usuário
+
+00:09:55.450 --> 00:09:57.690
+tem perchicy tá vendo? Então pode ser que
+
+00:09:57.690 --> 00:09:59.610
+não tenha né, por algum motivo se não
+
+00:09:59.610 --> 00:10:03.445
+tiver, então se tiver ele, ponto length, verdade
+
+00:10:03.445 --> 00:10:05.685
+a gente pode fazer o seguinte, é na
+
+00:10:05.685 --> 00:10:08.324
+verdade sempre vai ter o objeto purchices né,
+
+00:10:08.324 --> 00:10:10.245
+ele só pode estar vazio então eu vou
+
+00:10:10.245 --> 00:10:12.725
+rodar simplesmente 1 outro foreach aqui, vou chamar
+
+00:10:12.725 --> 00:10:14.610
+de p pra gente saber que a compra
+
+00:10:14.610 --> 00:10:16.370
+dele mesmo, e agora a gente faz 1
+
+00:10:16.370 --> 00:10:20.370
+mapeamento. Então, age, sums, na posição p ponto
+
+00:10:20.370 --> 00:10:22.370
+name, o nome do produto, vai ser o
+
+00:10:22.370 --> 00:10:25.330
+nosso age sums, no p ponto name, se
+
+00:10:25.330 --> 00:10:27.750
+já existir, se não existir a gente coloca
+
+00:10:27.810 --> 00:10:31.625
+0, mais user ponto age. Então a gente
+
+00:10:31.625 --> 00:10:33.945
+vai somar todas essas idades, e vamos somar
+
+00:10:33.945 --> 00:10:36.185
+também quantas idades a gente tem. Então vai
+
+00:10:36.185 --> 00:10:38.425
+ser no p ponto name, a mesma ideia
+
+00:10:38.425 --> 00:10:40.365
+né? A gente pode copiar e colar daqui,
+
+00:10:40.425 --> 00:10:43.870
+só que aqui vai ser age counts, 0,
+
+00:10:43.870 --> 00:10:48.510
+senão, senão a gente coloca 1. Perfeito. Então
+
+00:10:48.510 --> 00:10:49.950
+vamos dar 1 debuger aqui, vamos ver como
+
+00:10:49.950 --> 00:10:52.190
+é que tá esse dado, vamos lá, age
+
+00:10:52.190 --> 00:10:54.530
+sums, então olha, a gente tem a categoria,
+
+00:10:55.095 --> 00:10:58.214
+quantas categorias tem aí, somas de cada 1
+
+00:10:58.214 --> 00:11:01.334
+desses valores, e as quantidades também olha, então
+
+00:11:01.334 --> 00:11:04.055
+tem 2 produtos na categoria do som, 2
+
+00:11:04.055 --> 00:11:07.035
+produtos na calça jeans, e assim por diante.
+
+00:11:07.509 --> 00:11:10.310
+Perfeito 1 última coisa pra gente terminar essa
+
+00:11:10.310 --> 00:11:13.269
+parte de mapeamento do contexto né? Vamos colocar
+
+00:11:13.269 --> 00:11:15.910
+aqui 1 product everge né que é tipo
+
+00:11:15.910 --> 00:11:20.230
+a média do produto de idade normalização nossa
+
+00:11:20.230 --> 00:11:22.375
+ficou bem ruim esse nome né? Vamos dar
+
+00:11:22.375 --> 00:11:25.735
+o objectivo pronto from entrys e a gente
+
+00:11:25.735 --> 00:11:29.815
+entra no nosso catalog ponto map então vai
+
+00:11:29.815 --> 00:11:32.615
+ser o product e aí a gente pega
+
+00:11:32.615 --> 00:11:34.214
+a média né então a média vai ser
+
+00:11:34.214 --> 00:11:37.300
+o que o nosso age couuncs o p
+
+00:11:37.300 --> 00:11:40.120
+ponto name, não é p não, é product
+
+00:11:40.180 --> 00:11:44.820
+ponto name, então se ele existir a gente
+
+00:11:44.820 --> 00:11:46.660
+pega, vou até quebrar a linha aqui, fica
+
+00:11:46.660 --> 00:11:50.920
+mais fácil, age Suns, no product ponto name,
+
+00:11:51.355 --> 00:11:58.395
+dividido pelo asigecounts no product.nem, senão ele vai
+
+00:11:58.395 --> 00:12:03.730
+pegar o nosso midage perfeito. Vamos vamos dar
+
+00:12:03.730 --> 00:12:04.889
+1 buger pra gente ver o que que
+
+00:12:04.889 --> 00:12:10.649
+tá rolando né, atualizei lá, como é que
+
+00:12:10.649 --> 00:12:13.069
+tá ele aí ó, a média tá 26
+
+00:12:13.290 --> 00:12:14.410
+né cara, então o que que a gente
+
+00:12:14.410 --> 00:12:18.485
+tá fazendo, Se, existe 1 categoria nesse nome
+
+00:12:18.485 --> 00:12:21.204
+aí, então é esse fone de ouvido, e
+
+00:12:21.204 --> 00:12:22.485
+a gente vai fazer o que? A gente
+
+00:12:22.485 --> 00:12:25.845
+vai pegar essa média aí de idades pra
+
+00:12:25.845 --> 00:12:28.324
+aquele produto, e dividir por quantas vezes ele
+
+00:12:28.324 --> 00:12:30.250
+aparece né? Assim a gente consegue saber a
+
+00:12:30.250 --> 00:12:32.889
+média de idade de pessoas que compraram esse
+
+00:12:32.889 --> 00:12:36.170
+produto. Perfeito. E agora a minha etapa final
+
+00:12:36.170 --> 00:12:38.730
+de normalizar a parada, então eu vou até
+
+00:12:38.730 --> 00:12:41.930
+criar mais 1 funçãozinha aqui, eu vou copiar
+
+00:12:41.930 --> 00:12:44.569
+aqui pra gente o nosso comentário né, que
+
+00:12:44.569 --> 00:12:46.524
+a gente tinha usado na última aula, pra
+
+00:12:46.524 --> 00:12:48.765
+gente saber como que a gente normalizava esse
+
+00:12:48.765 --> 00:12:52.605
+preço ou idade, então const normalize vai ser
+
+00:12:52.605 --> 00:12:56.605
+igual, então a gente tem lá, vai ser
+
+00:12:56.605 --> 00:13:01.450
+o valor, o min e o max e
+
+00:13:01.830 --> 00:13:04.550
+aí a gente retorna Então vai ser o
+
+00:13:04.550 --> 00:13:10.330
+valor menos o valor mínimo dividido pelo max
+
+00:13:10.870 --> 00:13:13.465
+menos o min e aí se retornar não,
+
+00:13:13.465 --> 00:13:18.105
+alguma coisa, a gente retorna 1. Vamos ver
+
+00:13:18.105 --> 00:13:20.745
+só se nossos parentes estão certo, esse 1
+
+00:13:20.745 --> 00:13:25.065
+aqui eu vou colocar aqui. Perfeito, então o
+
+00:13:25.065 --> 00:13:28.210
+comentáriozinho aqui é basicamente, ele vai normalizar os
+
+00:13:28.210 --> 00:13:30.930
+valores né, preço, rende, pra transformar de 0
+
+00:13:30.930 --> 00:13:32.130
+a 1, então é a mesma coisa que
+
+00:13:32.130 --> 00:13:34.610
+a gente fez na na aula anterior, que
+
+00:13:34.610 --> 00:13:37.330
+é pra balancear pra sempre o treinamento saber
+
+00:13:37.330 --> 00:13:38.850
+aí trabalhar de 0 a 1 né, pra
+
+00:13:38.850 --> 00:13:40.530
+ele não se perder, então ele colocou até
+
+00:13:40.530 --> 00:13:43.404
+1 exemplo aqui olha, do preço, preço preço
+
+00:13:43.404 --> 00:13:46.545
+normal 129, aí o preço mínimo é 39,
+
+00:13:47.084 --> 00:13:50.764
+a gente transforma ele pra 056 perfeito? Só
+
+00:13:50.764 --> 00:13:52.524
+que a gente já fez mano, só estamos
+
+00:13:52.524 --> 00:13:56.980
+adicionando em programação pra facilitar a vida. Bom
+
+00:13:56.980 --> 00:13:59.860
+vamos voltar lá pra média lá embaixo, e
+
+00:13:59.860 --> 00:14:01.620
+agora vem a mágica né, então a gente
+
+00:14:01.620 --> 00:14:03.860
+vai dar 1 return vai ser o nosso
+
+00:14:03.860 --> 00:14:06.100
+p.name pra gente retornar o nome do produto
+
+00:14:06.100 --> 00:14:11.225
+né, product.name e aí a gente normaliza o
+
+00:14:11.225 --> 00:14:13.785
+quê? A nossa média, então a gente coloca
+
+00:14:13.785 --> 00:14:17.325
+a média aí, do .age e o .age,
+
+00:14:18.505 --> 00:14:21.329
+certo? Porque? Porque a gente vai pegar a
+
+00:14:21.329 --> 00:14:23.089
+normalização aí pra gente saber qual que é
+
+00:14:23.089 --> 00:14:26.130
+a idade média desse produto aí, e retornar
+
+00:14:26.130 --> 00:14:28.850
+ele de 0 a 1. Nossa aí que
+
+00:14:28.850 --> 00:14:30.690
+tudo isso? Tudo isso mano, vamos colocar 1
+
+00:14:30.690 --> 00:14:32.690
+debug aí, e a gente já retorna esses
+
+00:14:32.690 --> 00:14:34.985
+resultados, a gente já vai pra próxima etapa
+
+00:14:34.985 --> 00:14:37.305
+vamos ver lá, então olha voltou vamos ver
+
+00:14:37.305 --> 00:14:38.665
+como é que tá lá, então olha que
+
+00:14:38.665 --> 00:14:41.385
+bacana olha, ele já retornou valores de 0
+
+00:14:41.385 --> 00:14:43.485
+a 1 que a gente queria, e aparentemente
+
+00:14:43.545 --> 00:14:45.225
+é isso aí mano verifica se você está
+
+00:14:45.225 --> 00:14:47.380
+com os mesmos valores, se não depois que
+
+00:14:47.380 --> 00:14:48.920
+acabar a aula aqui você pega o códigofonte
+
+00:14:48.940 --> 00:14:53.220
+e tenta chegar no mesmo resultado perfeito então
+
+00:14:53.220 --> 00:14:56.820
+agora mano essa parte aqui fechou transformamos de
+
+00:14:56.820 --> 00:15:00.305
+0 a 1 próxima etapa é transformar pra
+
+00:15:00.305 --> 00:15:03.365
+tensores. Então vai ser aqui o nosso catalogue,
+
+00:15:03.904 --> 00:15:07.105
+vou retornar também o users, vou retornar os
+
+00:15:07.105 --> 00:15:09.265
+color index, por quê? Porque a gente vai
+
+00:15:09.265 --> 00:15:11.345
+usar ele pra predizer né qual que é
+
+00:15:11.345 --> 00:15:12.705
+o produto qual que é a cor que
+
+00:15:12.705 --> 00:15:17.180
+a pessoa trouxe, categoria index também, o meage,
+
+00:15:17.800 --> 00:15:24.440
+maxage, o meinprice, price, cadê o? Coloquei com
+
+00:15:24.440 --> 00:15:29.175
+o meinprice? Cadê, tan tan tan tan, min
+
+00:15:29.175 --> 00:15:31.975
+value não, eu coloquei value, min aqui ia
+
+00:15:31.975 --> 00:15:35.595
+ser min Price. Min Price e max Price,
+
+00:15:35.735 --> 00:15:41.040
+certo? Então min Price, Max Price, a gente
+
+00:15:41.040 --> 00:15:45.760
+passa o número de categorias, então categorias, vai
+
+00:15:45.760 --> 00:15:50.160
+ser o nosso categorias .lemf número de cores
+
+00:15:50.160 --> 00:15:53.200
+também, então colors, a gente vai pegar também
+
+00:15:53.200 --> 00:15:57.015
+quais dimensões a gente está usando. Então vamos
+
+00:15:57.015 --> 00:16:02.935
+lá Dimensions então vai ser 2 mais as
+
+00:16:02.935 --> 00:16:05.095
+categorias porque 2? Porque olha, se a gente
+
+00:16:05.095 --> 00:16:08.055
+olhar lá nos usuários a gente tem a
+
+00:16:08.055 --> 00:16:10.430
+idade da pessoa, então a gente vai colocar
+
+00:16:10.430 --> 00:16:13.470
+as dimensões que são na real os 2
+
+00:16:13.470 --> 00:16:15.650
+né, então é o preço e a idade,
+
+00:16:16.190 --> 00:16:20.930
+e cada 1 das categorias mais as cores,
+
+00:16:21.595 --> 00:16:23.675
+então se você quiser comentar aqui ó, vou
+
+00:16:23.675 --> 00:16:26.075
+comentar aqui em cima pra facilitar, é o
+
+00:16:26.075 --> 00:16:31.775
+preyer price mais age mais colors e categorias
+
+00:16:33.195 --> 00:16:35.960
+certinho? Então salva aí, vamos ver se esse
+
+00:16:35.960 --> 00:16:39.960
+nosso contexto está certinho aqui, já vou salvar,
+
+00:16:39.960 --> 00:16:42.440
+vou voltar pro navegador, e vamos ver como
+
+00:16:42.440 --> 00:16:44.200
+é que tá esse contexto, então olha, o
+
+00:16:44.200 --> 00:16:47.084
+catálogo está com todos os produtos, os índices
+
+00:16:47.084 --> 00:16:49.645
+estão com 0, tá com eletrônico então aparentemente
+
+00:16:49.645 --> 00:16:52.045
+tá certo, as cores, vê se as cores
+
+00:16:52.045 --> 00:16:56.685
+estão certinhas, dimensões, então são 14 dimensões somando
+
+00:16:56.685 --> 00:17:00.250
+todas elas, a idade máxima é 30, o
+
+00:17:00.250 --> 00:17:02.730
+preço mais caro, e assim por diante né?
+
+00:17:02.730 --> 00:17:05.530
+Inclusive todos os usuários aqui, claro que numa
+
+00:17:05.530 --> 00:17:08.650
+aplicação em produção geralmente a gente faz alguma
+
+00:17:08.650 --> 00:17:10.970
+algumas coisas pra gente evitar esse processamento inteiro
+
+00:17:10.970 --> 00:17:13.145
+em memória, então tem várias melhorias que a
+
+00:17:13.145 --> 00:17:15.385
+gente podia fazer aqui, mas nosso objetivo é
+
+00:17:15.385 --> 00:17:17.385
+funcionar aqui com 1 base pequena que a
+
+00:17:17.385 --> 00:17:20.425
+gente tem de de dados de usuários, e
+
+00:17:20.425 --> 00:17:23.785
+aí funcionar esse programa de recomendação. Lembra dos
+
+00:17:23.785 --> 00:17:25.385
+passo a passos né? A gente tem os
+
+00:17:25.385 --> 00:17:28.940
+dados como o JSON, a gente transforma eles
+
+00:17:28.940 --> 00:17:31.360
+em números de 0 a 1, quem tiver
+
+00:17:31.419 --> 00:17:34.620
+faixas de idade, a gente precisa normalizar ele
+
+00:17:34.620 --> 00:17:36.700
+pra ficar entre 0 e 1 aqui também,
+
+00:17:36.700 --> 00:17:39.019
+a gente coloca cada 1 dos campos dos
+
+00:17:39.019 --> 00:17:42.425
+objetos, e aí a terceira etapa é finalmente
+
+00:17:43.045 --> 00:17:46.645
+transformar ele para os tensores do tensorFlowJS e
+
+00:17:46.645 --> 00:17:49.065
+finalmente treinar a nossa rede neural

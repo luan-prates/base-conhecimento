@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Então, um agent de troubleshooting operacional. O que a gente vai fazer aqui?
+
+2
+00:00:05.400 --> 00:00:08.120
+O sistema identifica os erros de código
+
+3
+00:00:08.120 --> 00:00:12.700
+e o cluster e a gente vai
+
+4
+00:00:12.700 --> 00:00:19.120
+sugerir ações e a gente vai decidir usando aqui o OpenAPI e 4 MCP.
+
+5
+00:00:19.380 --> 00:00:24.400
+Então, o OpenAPI vai se conectar aos MCPs via protocolo
+
+6
+00:00:24.400 --> 00:00:28.440
+de stream HTTP para os MCPs que a gente vai desenvolver.
+
+7
+00:00:29.450 --> 00:00:33.110
+O K8S vai usar aquele Flux 159 via MCPO, que eu já tinha falado.
+
+8
+00:00:33.330 --> 00:00:39.210
+E o LLM, que vai dar acesso do LLM ao cluster Kubernetes para consultar log,
+
+9
+00:00:39.470 --> 00:00:45.210
+ler pods, fazer rollout, escalar deployments e assim por diante. E o Prometheus,
+
+10
+00:00:45.290 --> 00:00:48.050
+a gente vai conseguir dar acesso às métricas. Legal?
+
+11
+00:00:48.190 --> 00:00:49.790
+Igual a gente tinha feito na última aula.
+
+12
+00:00:52.690 --> 00:00:56.030
+O nosso serviço, default injection.
+
+13
+00:00:56.610 --> 00:01:00.470
+vai rodar em FastMCP, e o serviço de incidentes MCP,
+
+14
+00:01:00.590 --> 00:01:04.410
+que é o guardião ali que vai te pedir para você tomar a decisão,
+
+15
+00:01:04.430 --> 00:01:07.910
+vai rodar também em FastMCP. Já tem ele desenvolvido aqui,
+
+16
+00:01:07.990 --> 00:01:09.230
+vou disponibilizar para você,
+
+17
+00:01:09.270 --> 00:01:12.450
+você sobe na infraestrutura e faça um teste aí também. Ok?
+
+18
+00:01:13.270 --> 00:01:15.310
+O que nome de base que a gente vai usar aqui?
+
+19
+00:01:16.070 --> 00:01:21.070
+Ele vai colocar todas as homebooks do nosso serviço,
+
+20
+00:01:21.090 --> 00:01:24.310
+que são as regras de reiniciar quando tem algum tipo de problema,
+
+21
+00:01:24.530 --> 00:01:29.330
+etc. Então a gente tem quatro arquivos homebooks aqui para a gente colocar.
+
+22
+00:01:29.530 --> 00:01:30.890
+Vou mostrar eles já já para vocês,
+
+23
+00:01:31.090 --> 00:01:34.350
+que vão ser carregados direto pela interface do OpenRBI e vão ficar
+
+24
+00:01:34.350 --> 00:01:37.110
+disponíveis para busca semântica lá dentro
+
+25
+00:01:37.110 --> 00:01:42.350
+dos nossos agents dentro do OpenRBI. Legal?
+
+26
+00:01:42.910 --> 00:01:46.130
+O LangFuse vai trackear tudo, a gente vai rastrear tudo,
+
+27
+00:01:46.270 --> 00:01:49.350
+igual a gente já tinha configurado o LangFuse na última aula.
+
+28
+00:01:49.750 --> 00:01:53.510
+Então ele vai trackear tudo na entrada e vai,
+
+29
+00:01:53.610 --> 00:01:56.310
+quando sair, trackear a resposta que vai ser capturada.
+
+30
+00:01:56.810 --> 00:02:00.230
+Isso vai substituir um audit log customizado,
+
+31
+00:02:00.270 --> 00:02:02.270
+etc. A gente vai conseguir rastrear
+
+32
+00:02:02.270 --> 00:02:07.390
+todas as interações através do LangFuse.
+
+33
+00:02:08.230 --> 00:02:11.270
+Então no Open Web UI a gente vai configurar três modelos.
+
+34
+00:02:11.750 --> 00:02:16.490
+Um vai ser o SRE Thresholder, que a gente já tinha configurado na última aula.
+
+35
+00:02:17.590 --> 00:02:19.830
+Na verdade, a gente tinha configurado o Kubernetes Thresholder.
+
+36
+00:02:19.870 --> 00:02:23.990
+Agora vai ser um SRE Thresholder, que vai diagnosticar e sugerir ações.
+
+37
+00:02:24.650 --> 00:02:26.250
+Um Pós -Mortem Generator,
+
+38
+00:02:26.350 --> 00:02:30.490
+que vai conseguir gerar um pós -mortem para a gente com um rascunho.
+
+39
+00:02:30.570 --> 00:02:32.590
+Vai gerar um rascunho de pós -mortem para a gente validar.
+
+40
+00:02:32.830 --> 00:02:36.670
+E um SRE Health Monitor, que vai monitorar a saúde geral.
+
+41
+00:02:37.560 --> 00:02:38.880
+em três automações.
+
+42
+00:02:38.920 --> 00:02:42.460
+A gente vai ter três automações que a gente vai conseguir colocar pelo Open Web UI,
+
+43
+00:02:42.580 --> 00:02:44.100
+que ele vai ter um health check,
+
+44
+00:02:44.300 --> 00:02:46.180
+que ele vai ficar a cada cinco minutos rodando
+
+45
+00:02:46.180 --> 00:02:47.420
+para fazer um health check do seu serviço,
+
+46
+00:02:47.500 --> 00:02:48.760
+um SLO monitor,
+
+47
+00:02:49.000 --> 00:02:51.700
+que vai ficar a cada 15 minutos rodando para validar o SLO,
+
+48
+00:02:51.820 --> 00:02:58.160
+e um pós -mortem reminder, que vai ficar diariamente rodando, diariamente, assim,
+
+49
+00:02:58.260 --> 00:03:01.860
+a cada nove horas ele roda e faz um pós -mortem de tudo que aconteceu.
+
+50
+00:03:02.300 --> 00:03:05.500
+Ok? Então a classificação do Blast Eraders,
+
+51
+00:03:05.950 --> 00:03:09.850
+Vai definir o modo de operação. Então,
+
+52
+00:03:09.930 --> 00:03:15.790
+o copiloto ali vai descer os necessários para
+
+53
+00:03:15.790 --> 00:03:20.750
+ações de aprovações humanas e vai ser semi-autônomo, beleza? Então,
+
+54
+00:03:20.750 --> 00:03:23.450
+alguns agentes desses vão ser
+
+55
+00:03:23.450 --> 00:03:28.310
+copilotos dos nossos operadores ali do
+
+56
+00:03:28.310 --> 00:03:34.230
+SRE para fazer a manutenção desse serviço que a gente tem.
+
+57
+00:03:34.430 --> 00:03:36.450
+Lembrando que aqui a gente está trabalhando só com um serviço,
+
+58
+00:03:36.450 --> 00:03:42.860
+claro que você pode também expandir para outros serviços do seu cluster,
+
+59
+00:03:43.160 --> 00:03:46.860
+ok? Então, ele não serve só para esse serviço,
+
+60
+00:03:46.880 --> 00:03:50.600
+você pode colocar N outros serviços para serem monitorados
+
+61
+00:03:50.600 --> 00:03:53.140
+ou até o cluster todo por essa stack.
+
+62
+00:03:53.320 --> 00:03:59.580
+Fazer o troubleshoot completo aí do seu Kubernetes ou outros stacks que você tem, ok?
+
+63
+00:04:01.210 --> 00:04:03.850
+Passando aqui para o próximo slide,
+
+64
+00:04:04.130 --> 00:04:07.950
+a gente tem aqui o fluxo que o agent de troubleshoot vai seguir.
+
+65
+00:04:08.470 --> 00:04:12.310
+Então, centralizado ali no meio, a gente tem um OpenMBI,
+
+66
+00:04:12.450 --> 00:04:16.790
+que vai ser a arquitetura centralizada,
+
+67
+00:04:16.870 --> 00:04:22.610
+o ponto central de entrada de dados aqui dos nossos usuários. Então,
+
+68
+00:04:22.610 --> 00:04:28.510
+o OpenMBI vai contar ali com quatro MCPs, o K8S MCP,
+
+69
+00:04:29.310 --> 00:04:34.490
+Prometer os MCP, Acknowled Base e os Incidentes MCP. Ok?
+
+70
+00:04:34.630 --> 00:04:40.890
+A gente tem quatro stacks aí que vão fornecer dados para o OpenWebUI, nossa, embolei tudo,
+
+71
+00:04:41.050 --> 00:04:47.640
+para o OpenWebUI fazer o troubleshoot para você. Ok?
+
+72
+00:04:47.860 --> 00:04:54.140
+Então, Acknowled Base vai usar ali por trás um ChromaDB.
+
+73
+00:04:54.640 --> 00:04:58.380
+Falando aqui de Knowledge Base, que é um que se destaca aqui, que não é um MCP,
+
+74
+00:04:58.420 --> 00:05:01.360
+é só uma base de conhecimento onde a gente vai consultar algumas coisas.
+
+75
+00:05:01.700 --> 00:05:02.880
+Então, ele vai usar o ChromaDB.
+
+76
+00:05:03.480 --> 00:05:08.300
+O Incident MCP, como já tinha dito, a gente vai usar o FastAPI.
+
+77
+00:05:09.100 --> 00:05:15.630
+E os outros dois aqui a gente vai usar o STDIO convertido para o MCP. Beleza?
+
+78
+00:05:16.190 --> 00:05:19.790
+O Langfuse vai rastrear tudo. Então a gente vai rastrear.
+
+79
+00:05:20.000 --> 00:05:21.940
+todas as partes ali com o Langfuse,
+
+80
+00:05:22.100 --> 00:05:25.480
+e a gente vai ter Agents ali com o CopilotMod,
+
+81
+00:05:25.640 --> 00:05:30.580
+onde a gente pode usar ele como copiloto para a operação de SRE,
+
+82
+00:05:30.760 --> 00:05:33.800
+e a gente vai ter alguns Semi-Autonomous Mode ali,
+
+83
+00:05:33.940 --> 00:05:36.980
+onde eles vão iniciar alguma coisa quanto a diagnosticar,
+
+84
+00:05:37.160 --> 00:05:44.160
+e você vai dar continuidade aprovando ali o segmento de um rollout,
+
+85
+00:05:44.380 --> 00:05:49.440
+de um restart, de um scale de pod e assim por diante. Legal?
+
+86
+00:05:49.960 --> 00:05:53.920
+No final, a gente vai ter o diagnóstico com linguagem natural e um pós-mortem, um draft,
+
+87
+00:05:54.140 --> 00:05:56.260
+que é um rascunho do pós-mortem aí,
+
+88
+00:05:56.340 --> 00:06:01.960
+feito para você entregar o
+
+89
+00:06:01.960 --> 00:06:05.580
+relatório final daquele incidente que aconteceu. Ok, pessoal?
+
+90
+00:06:06.980 --> 00:06:11.180
+Continuando, a gente aqui na primeira parte,
+
+91
+00:06:11.320 --> 00:06:14.880
+a gente vai fazer um teste aqui com o Fault Injection MCP.
+
+92
+00:06:14.960 --> 00:06:19.030
+O que esse cara é na prática? Ele é só um cara que a gente está criando à parte.
+
+93
+00:06:19.110 --> 00:06:22.070
+Se vocês notarem aqui na arquitetura, ele não aparece aqui.
+
+94
+00:06:22.250 --> 00:06:24.350
+Mas a gente está criando esse cara à parte para
+
+95
+00:06:24.350 --> 00:06:29.930
+a gente conseguir simular um problema dentro da nossa infraestrutura.
+
+96
+00:06:29.970 --> 00:06:35.090
+Então, a gente vai pedir para ele fazer a simulação de um problema,
+
+97
+00:06:35.190 --> 00:06:40.430
+validar se aquele serviço está quebrado e assim por diante.
+
+98
+00:06:40.510 --> 00:06:44.070
+Então, vamos construir. Porém... Antes de construir,
+
+99
+00:06:44.170 --> 00:06:46.710
+a gente vai fazer uma atualização aqui no nosso serviço.
+
+100
+00:06:46.770 --> 00:06:48.750
+A gente vai colocar o serviço aqui.
+
+101
+00:06:48.750 --> 00:06:54.050
+do App API com deployment de produção.
+
+102
+00:06:54.370 --> 00:06:56.330
+A gente vai chamar isso de deployment.
+
+103
+00:06:56.550 --> 00:06:59.070
+A gente vai adicionar alguns alerts brownies
+
+104
+00:06:59.070 --> 00:07:05.310
+aqui que o Prometheus vai fazer o get.
+
+105
+00:07:05.870 --> 00:07:09.710
+vai puxar isso automaticamente para dentro das métricas dele,
+
+106
+00:07:09.830 --> 00:07:12.530
+então esse cara vai ter isso lá dentro.
+
+107
+00:07:12.650 --> 00:07:19.310
+Então esse alert rule é um componente do Kubernetes que o Prometheus consome.
+
+108
+00:07:19.820 --> 00:07:22.980
+Ok? E vamos fazer a configuração do nosso novo MCPO,
+
+109
+00:07:23.160 --> 00:07:28.020
+que como eu disse anteriormente aqui, esse novo MCPO, ele vai ser capaz de destruir,
+
+110
+00:07:28.020 --> 00:07:32.280
+destruir não, né? Ele vai ser capaz de fazer o rollout de alguns serviços,
+
+111
+00:07:32.280 --> 00:07:36.660
+fazer um autoscale de alguns serviços, ele pode fazer N coisas. Ok?
+

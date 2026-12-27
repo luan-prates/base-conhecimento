@@ -1,0 +1,714 @@
+WEBVTT
+
+1
+00:00:01.840 --> 00:00:05.540
+Pessoal, vamos para mais um laboratório. Então, olha só.
+
+2
+00:00:05.680 --> 00:00:08.400
+A primeira coisa que você precisa entender é
+
+3
+00:00:08.400 --> 00:00:12.920
+que nós estamos aqui não apenas para fazer deploy,
+
+4
+00:00:13.100 --> 00:00:17.420
+tá? Nós estamos aqui para construir uma borda de API profissional. Então,
+
+5
+00:00:17.480 --> 00:00:21.420
+muita gente acha que para a produção é dar um Docker build,
+
+6
+00:00:21.600 --> 00:00:23.640
+abrir a porta e torcer para o melhor,
+
+7
+00:00:23.740 --> 00:00:26.980
+né? Cruzar os dedos. Mas quando você expõe o servidor MCP,
+
+8
+00:00:27.040 --> 00:00:29.730
+que tem acesso ao banco de dados,
+
+9
+00:00:30.500 --> 00:00:34.560
+Chaves de autenticação, PNI, contêiner solto na rede,
+
+10
+00:00:34.860 --> 00:00:37.500
+é um convite para o desastre, pessoal.
+
+11
+00:00:38.050 --> 00:00:41.970
+Nós vamos tratar a produção como um conjunto de decisões arquiteturais.
+
+12
+00:00:42.250 --> 00:00:45.210
+Nós vamos pegar o nosso servidor MCP e
+
+13
+00:00:45.210 --> 00:00:47.690
+orquestrá-lo através de uma borda inteligente,
+
+14
+00:00:47.690 --> 00:00:49.130
+que é o Docker MCP Gateway.
+
+15
+00:00:49.830 --> 00:00:52.470
+O seu back-end não conversa mais direto com a internet.
+
+16
+00:00:52.730 --> 00:00:55.370
+É o Gateway que vai fazer o papel de leão de chácara.
+
+17
+00:00:55.570 --> 00:00:58.570
+Ele bloqueia acessos indevidos via to-allow list.
+
+18
+00:00:59.150 --> 00:01:02.310
+Isola as suas credenciais e despacha toda a
+
+19
+00:01:02.310 --> 00:01:04.610
+telemetria da operação para os coletores.
+
+20
+00:01:05.070 --> 00:01:07.210
+E nós não vamos ficar na teoria.
+
+21
+00:01:08.010 --> 00:01:11.650
+Por exemplo, se um tech lead perguntar, isso é seguro de verdade?
+
+22
+00:01:12.070 --> 00:01:13.870
+Eu não vou responder, acho que sim.
+
+23
+00:01:14.030 --> 00:01:19.770
+Nós vamos rodar scripts provando que o usuário do container é non-root,
+
+24
+00:01:20.030 --> 00:01:25.990
+ele não é um usuário root, em outras palavras,
+
+25
+00:01:26.170 --> 00:01:27.890
+que as chaves não vazam.
+
+26
+00:01:28.170 --> 00:01:31.570
+E que ataques de enumeração morrem na borda, tá?
+
+27
+00:01:31.890 --> 00:01:35.930
+Muito antes de encostar no seu código. Então, guarde essa frase.
+
+28
+00:01:36.070 --> 00:01:38.270
+Produção não é sobre fazer o código rodar.
+
+29
+00:01:38.330 --> 00:01:42.510
+É sobre fazer o código rodar com isolamento, controle e evidências operacionais.
+
+30
+00:01:45.310 --> 00:01:47.470
+Então, pensando aqui nas etapas, olha.
+
+31
+00:01:47.630 --> 00:01:54.190
+A primeira é o setup e o Dockerfile non-root,
+
+32
+00:01:54.350 --> 00:01:57.210
+tá? A palavra importante aqui é auditar.
+
+33
+00:01:57.660 --> 00:02:00.920
+O arquivo precisa garantir privilégios mínimos, tá bom?
+
+34
+00:02:01.990 --> 00:02:04.850
+A segunda é o To Allow List.
+
+35
+00:02:05.130 --> 00:02:10.010
+O MCP Gateway atua como leão de chácara de ar. Ele diz quais rotas,
+
+36
+00:02:10.010 --> 00:02:13.970
+tools e permissões o seu servidor pode expor para os clientes de LLM.
+
+37
+00:02:14.190 --> 00:02:15.530
+Então, você configura o
+
+38
+00:02:15.530 --> 00:02:22.330
+mcp-catalog e valida, tá?
+
+39
+00:02:22.910 --> 00:02:26.990
+Agora, a terceira estação foca no Secrets Management.
+
+40
+00:02:27.590 --> 00:02:31.430
+Então, passar API Key em um ambiente aberto de contêiner é perigoso. Então,
+
+41
+00:02:31.490 --> 00:02:35.110
+o MCP Gateway ajuda a gerir e isolar esses segredos no runtime exposto.
+
+42
+00:02:36.870 --> 00:02:44.990
+E a quarta estação consolida o transporte end-to-end e a telemetria. Então, olha só,
+
+43
+00:02:45.090 --> 00:02:51.830
+o Handshake MCP via Streamable HTTP garante que o produto se comunica ponta a ponta.
+
+44
+00:02:52.350 --> 00:02:55.490
+End-to-end. E ao injetarmos o erro intencional,
+
+45
+00:02:55.590 --> 00:02:58.150
+a observabilidade prova que o caos é
+
+46
+00:02:58.150 --> 00:03:04.420
+rastreado e resolvido instantaneamente no Grafana. Bem,
+
+47
+00:03:05.230 --> 00:03:10.590
+então a pergunta que move esse laboratório é,
+
+48
+00:03:10.670 --> 00:03:13.850
+eu sei construir um servidor MCP,
+
+49
+00:03:13.970 --> 00:03:18.290
+eu sei rodar MCP Dev, mas como isso vai para a produção em escala?
+
+50
+00:03:18.650 --> 00:03:21.870
+Em desenvolvimento local, o foco é, a ferramenta funciona?
+
+51
+00:03:22.210 --> 00:03:25.590
+Em produção, a pergunta vira. Consigo operar isso com segurança,
+
+52
+00:03:25.790 --> 00:03:27.410
+controle de tools e rastreabilidade?
+
+53
+00:03:27.790 --> 00:03:32.290
+A gente não está trocando o servidor MCP do módulo 3,
+
+54
+00:03:32.370 --> 00:03:35.070
+pessoal, por outra coisa. O servidor continua sendo o mesmo.
+
+55
+00:03:35.210 --> 00:03:39.030
+O que muda é que agora ele passa a rodar através de um gateway específico para IA,
+
+56
+00:03:39.150 --> 00:03:40.630
+que é o Docker MCP Gateway.
+
+57
+00:03:41.310 --> 00:03:44.470
+Então o laboratório organiza essas cinco práticas auditáveis.
+
+58
+00:03:44.690 --> 00:03:47.730
+A primeira é usuário no root no container,
+
+59
+00:03:47.890 --> 00:03:52.210
+para evitar que processos comprometidos façam estragos no host.
+
+60
+00:03:52.730 --> 00:03:54.570
+A segunda é o True Allow List.
+
+61
+00:03:54.890 --> 00:03:59.750
+Uma True MCP pode disparar LLM, banco ou API externa.
+
+62
+00:03:59.810 --> 00:04:01.050
+Expor tudo é um risco enorme.
+
+63
+00:04:01.350 --> 00:04:06.490
+A regra deve autorizar explicitamente o que passa. A terceira é Secrets Management,
+
+64
+00:04:07.470 --> 00:04:12.750
+ou seja, isolar chaves críticas. A quarta é o MCP Handshake End-to-End, ou seja,
+
+65
+00:04:12.770 --> 00:04:17.970
+provar que o streamable HTTP cruza a infraestrutura e entrega o contrato do protocolo.
+
+66
+00:04:18.400 --> 00:04:20.940
+E a quinta é a telemetria hotel,
+
+67
+00:04:21.180 --> 00:04:22.460
+que no final do dia, pessoal,
+
+68
+00:04:22.620 --> 00:04:26.960
+a gente vai fazer junto com a quarta. Ou seja, porque se quebrar,
+
+69
+00:04:27.040 --> 00:04:29.620
+você não quer procurar logs em texto no terminal,
+
+70
+00:04:29.660 --> 00:04:31.760
+quer ver o trace ID vermelho no dashboard.
+
+71
+00:04:34.450 --> 00:04:39.890
+Então, de novo, aqui não estamos falando de recomendações,
+
+72
+00:04:39.910 --> 00:04:41.770
+estamos falando de evidências verificáveis.
+
+73
+00:04:42.250 --> 00:04:46.750
+Ou o container roda como usuário não privilegiado ou não roda.
+
+74
+00:04:46.990 --> 00:04:50.890
+Ou o gateway devolve 429 sob carga ou não.
+
+75
+00:04:51.030 --> 00:04:54.010
+Ou as métricas estão isoladas da internet ou não.
+
+76
+00:04:54.210 --> 00:04:57.690
+Ou o handshake MCP continua funcionando para ponto ou não.
+
+77
+00:04:57.830 --> 00:05:02.150
+Ou a proteção contra DNS Rebind bloqueia hosts inválidos ou não.
+
+78
+00:05:02.490 --> 00:05:06.610
+Ou seja, repare que todas as evidências podem ser comprovadas por comandos,
+
+79
+00:05:06.610 --> 00:05:08.970
+respostas HTTP ou comportamento observável.
+
+80
+00:05:09.270 --> 00:05:13.910
+Essa é a diferença entre dizer que algo está seguro e demonstrar que está seguro.
+
+81
+00:05:14.380 --> 00:05:15.840
+Então, ao longo do laboratório,
+
+82
+00:05:15.900 --> 00:05:22.380
+nós vamos validar cada uma dessas evidências individualmente. Então,
+
+83
+00:05:22.420 --> 00:05:24.500
+guarde essa ideia simples, pessoal. Em produção,
+
+84
+00:05:24.840 --> 00:05:28.160
+segurança não é uma opinião, é uma evidência.
+
+85
+00:05:30.500 --> 00:05:36.510
+Tem pré-requisitos. Então, o objetivo desse slide não é ensinar Docker, pessoal,
+
+86
+00:05:36.670 --> 00:05:42.230
+nem rede, ou menos ferramentas. É eliminar causas comuns de erro antes da execução.
+
+87
+00:05:42.770 --> 00:05:46.090
+Primeiro, confirme que o Docker Desktop e o Docker Compose estão funcionando.
+
+88
+00:05:46.210 --> 00:05:48.770
+Depois, verifique se as portas necessárias estão livres,
+
+89
+00:05:48.850 --> 00:05:51.870
+principalmente a 8080 usada pelo Gateway. Em seguida,
+
+90
+00:05:51.890 --> 00:05:55.210
+confirme que você está no diretório correto do laboratório. E, por fim,
+
+91
+00:05:55.210 --> 00:05:59.330
+valide que as ferramentas de apoio estão instaladas, especialmente o Curl e o JQ,
+
+92
+00:05:59.570 --> 00:06:02.680
+que a gente vai usar durante os testes.
+
+93
+00:06:03.020 --> 00:06:06.180
+Se algumas dessas verificações falharem, vale resolver agora.
+
+94
+00:06:06.480 --> 00:06:08.980
+É muito fácil corrigir o ambiente nesse momento do
+
+95
+00:06:08.980 --> 00:06:10.540
+que interromper o laboratório no meio da execução.
+
+96
+00:06:11.080 --> 00:06:13.620
+Então é, menos tempo debugando infraestrutura,
+
+97
+00:06:13.620 --> 00:06:16.040
+mais tempo validando as evidências do laboratório, tá, galera?
+
+98
+00:06:17.550 --> 00:06:21.390
+Bem, a etapa zero. Subimos a pequena topologia de produção.
+
+99
+00:06:22.030 --> 00:06:28.230
+MCP financeiro, MCP Gateway, Hotel Collector, Prometheus, Tempo e Grafana.
+
+100
+00:06:28.510 --> 00:06:31.070
+Vocês vão ver que tem alguns termos que estão aqui,
+
+101
+00:06:31.150 --> 00:06:32.310
+Pessoal, que são termos de mercado.
+
+102
+00:06:32.890 --> 00:06:35.030
+Sugiro vocês darem uma pausa aqui,
+
+103
+00:06:35.230 --> 00:06:39.950
+façam uma pesquisa rápida, só para vocês contextualizarem,
+
+104
+00:06:40.070 --> 00:06:43.850
+mas não precisam se preocupar. O código está pronto, ele está rodando,
+
+105
+00:06:43.930 --> 00:06:46.930
+vocês vão ter pontos específicos que vocês precisam editar no laboratório,
+
+106
+00:06:46.950 --> 00:06:49.210
+que o objetivo aqui não é ensinar essas ferramentas,
+
+107
+00:06:49.250 --> 00:06:52.830
+é você saber que elas existem e como usá-las, tá? No final é isso.
+
+108
+00:06:53.910 --> 00:06:57.190
+Então, o primeiro check é doc.compose.ps, tá?
+
+109
+00:06:57.290 --> 00:07:00.950
+E preste atenção que o estado da arquitetura tem que estar estável, tá?
+
+110
+00:07:01.870 --> 00:07:06.450
+A comunicação é feita via HTTP, a borda agora entende os pacotes do MCP.
+
+111
+00:07:06.750 --> 00:07:10.190
+No anterior, lembra, a gente estava usando STDIO, fica a dica aqui,
+
+112
+00:07:10.270 --> 00:07:14.160
+tá? Se o problema for boot, olhe os logs do MCP Financeiro.
+
+113
+00:07:14.180 --> 00:07:16.760
+Se for na orquestração de IA, olhe o MCP Gateway.
+
+114
+00:07:19.470 --> 00:07:22.870
+A etapa 1 garante que você entenda o conceito de menor privilégio.
+
+115
+00:07:22.970 --> 00:07:26.250
+O Dockerfile cria o usuário e executa a user app.
+
+116
+00:07:26.690 --> 00:07:32.130
+E a auditoria ao vivo acontece via docker exec mcp financeiro whoin.
+
+117
+00:07:32.370 --> 00:07:38.200
+Que precisa... Who am I? Desculpa,
+
+118
+00:07:38.200 --> 00:07:40.360
+pessoal. Que precisa retornar app.
+
+119
+00:07:41.430 --> 00:07:44.770
+Para a Tech Lead, esse tipo de validação é a referência oficial.
+
+120
+00:07:45.450 --> 00:07:48.770
+Dockerfile de produção não define só build, define fronteira de segurança.
+
+121
+00:07:51.060 --> 00:07:55.940
+Na etapa 2, agora chegamos a uma das maiores inovações de usar o Docker MCP Gator,
+
+122
+00:07:56.040 --> 00:07:57.800
+que é gerenciar as ferramentas da borda.
+
+123
+00:07:58.320 --> 00:08:01.660
+Através do mcp-catalog.ialm,
+
+124
+00:08:03.160 --> 00:08:08.080
+nós instruímos o gateway sobre exatamente quais servidores
+
+125
+00:08:08.080 --> 00:08:10.720
+e quais rotas ele vai orquestrar. Sem a low-list,
+
+126
+00:08:10.920 --> 00:08:14.520
+qualquer cliente conectado via JSON-RPC tem total capacidade de
+
+127
+00:08:14.520 --> 00:08:16.960
+explorar o catálogo inteiro do seu backend. Com ele,
+
+128
+00:08:17.060 --> 00:08:21.020
+um bug de cliente não expõe todas as suas funções internas de IA.
+
+129
+00:08:21.440 --> 00:08:23.780
+A gente não decora o IAM, tá, pessoal?
+
+130
+00:08:23.980 --> 00:08:26.180
+A gente usa o teste para provar.
+
+131
+00:08:26.260 --> 00:08:30.320
+E os logs mostram se o to-alone list está sendo respeitado.
+
+132
+00:08:32.800 --> 00:08:37.740
+A etapa 3, pessoal, é importante a gente ter foco aqui com o seguinte.
+
+133
+00:08:37.940 --> 00:08:42.760
+Em segurança defensiva, credenciais abertas são... bombas relógio. Em MCP,
+
+134
+00:08:42.800 --> 00:08:47.480
+não lidamos com as chaves de LLM APIs transacionais. O objetivo aqui é isolar.
+
+135
+00:08:47.660 --> 00:08:53.680
+As variáveis sensíveis, como a API que dá Antropic, que eu tenho usado somente aqui,
+
+136
+00:08:53.740 --> 00:08:54.920
+que eu sugiro que vocês façam isso,
+
+137
+00:08:55.000 --> 00:08:57.920
+elas não ficam soltas. Elas devem estar no local apropriado.
+
+138
+00:08:58.000 --> 00:09:01.100
+E o Gateway ajuda a orquestrar o acesso sem
+
+139
+00:09:01.100 --> 00:09:02.980
+vazar tudo no ambiente de container downstream,
+
+140
+00:09:03.380 --> 00:09:06.140
+se não for necessário. Nessa métrica,
+
+141
+00:09:06.160 --> 00:09:09.320
+a gente garante que executar um simples ENV no container
+
+142
+00:09:09.320 --> 00:09:13.140
+não espalha os segredos de arquitetura por toda parte.
+
+143
+00:09:16.730 --> 00:09:21.910
+Agora chegamos ao teste fim a fim. Até aqui validamos componentes isolados.
+
+144
+00:09:21.930 --> 00:09:25.830
+Container, gateway, rate limit, proteção de métricas.
+
+145
+00:09:25.930 --> 00:09:28.670
+Agora precisamos provar que o sistema continua
+
+146
+00:09:28.670 --> 00:09:30.310
+funcionando depois de todas as camadas.
+
+147
+00:09:30.610 --> 00:09:32.590
+O smoke test existe para isso.
+
+148
+00:09:33.170 --> 00:09:35.790
+Ele não tenta validar todas as funcionalidades.
+
+149
+00:09:35.790 --> 00:09:38.150
+Ele valida o caminho crítico mínimo da aplicação.
+
+150
+00:09:38.210 --> 00:09:44.360
+O teste roda. O teste roda via o seguinte comando,
+
+151
+00:09:44.360 --> 00:09:48.140
+Bash testes barra smoke.sh.
+
+152
+00:09:48.900 --> 00:09:50.980
+Repara na sequência. Primeiro o Gator,
+
+153
+00:09:51.080 --> 00:09:54.700
+depois a proteção de métricas, depois o Handshake MCP,
+
+154
+00:09:54.900 --> 00:09:58.840
+depois o tools barra list, depois o tools barra call e cenário de sucesso,
+
+155
+00:09:58.980 --> 00:10:02.980
+depois o tools barra call e cenário de erro controlado. E por fim,
+
+156
+00:10:03.000 --> 00:10:06.240
+um burst de requisições para validar o comportamento sob pressão.
+
+157
+00:10:06.520 --> 00:10:11.690
+Cada etapa depende de deterioro. Por isso, o script usa set -e -o pipefail.
+
+158
+00:10:11.830 --> 00:10:16.690
+Na primeira falha, ele para imediatamente. Isso reduz muito o tempo de diagnóstico.
+
+159
+00:10:16.810 --> 00:10:20.490
+Se falhar em métricas, eu investigo o getter. Se falhar em initialize,
+
+160
+00:10:20.550 --> 00:10:23.090
+eu investigo o proxy, protocolo e host header.
+
+161
+00:10:23.770 --> 00:10:26.470
+Se falhar em tools barra call, eu investigo a tool.
+
+162
+00:10:26.630 --> 00:10:28.750
+Se falhar no burst, eu investigo o rate limit.
+
+163
+00:10:29.210 --> 00:10:33.270
+O esperado é simples, tá, pessoal? Sete validações concluídas com sucesso.
+
+164
+00:10:33.700 --> 00:10:35.040
+E existe um bônus interessante.
+
+165
+00:10:35.800 --> 00:10:39.240
+Cada execução gera spans que aparecem no Grafana a tempo.
+
+166
+00:10:39.880 --> 00:10:42.920
+Isso conecta a validação funcional com a observabilidade.
+
+167
+00:10:43.060 --> 00:10:46.220
+Você não apenas sabe o que o fluxo executou,
+
+168
+00:10:46.300 --> 00:10:48.820
+você consegue enxergar o caminho de execução.
+
+169
+00:10:49.040 --> 00:10:51.920
+E aqui acontece a primeira mudança de modelo mental da aula.
+
+170
+00:10:52.180 --> 00:10:56.920
+Antes o MCP rodava totalmente via STDIO. Agora ele roda em HTTP,
+
+171
+00:10:57.320 --> 00:11:01.560
+através de um Gator, com rate limit, isolamento de métricas e observabilidade.
+
+172
+00:11:01.930 --> 00:11:06.710
+Isso introduz preocupações reais de produção. Rede, proxy, cabeçalhos, status codes,
+
+173
+00:11:06.930 --> 00:11:11.630
+telemetria. Então, guarda essa ideia. Smoke test bom não tenta provar tudo.
+
+174
+00:11:11.830 --> 00:11:16.150
+Ele prova o suficiente para impedir deploy às cegas.
+
+175
+00:11:19.370 --> 00:11:24.830
+Então, pessoal, aqui é quando o nosso laboratório vira exercício.
+
+176
+00:11:25.130 --> 00:11:26.550
+Vocês vão ler isso aqui.
+
+177
+00:11:26.870 --> 00:11:30.590
+Eu vou dar pausa aqui no vídeo e eu continuo depois.
+
+178
+00:11:30.990 --> 00:11:33.490
+Eu volto aqui para a gente repassar o laboratório.
+

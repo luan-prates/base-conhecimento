@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "Ferramentas de IA para DevOps"
+modulo: "Módulo 13"
+aula: 9
+titulo: "INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)"
+formato: video
+duracao: "08:36"
+status: transcrita
+video_id: "6a28801ce2a376f90b5c955b"
+temas: []
+---
+
+# INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [Ferramentas de IA para DevOps](../d06-ferramentas-de-ia-para-devops.md) › [Módulo 13](d06-m13.md)
+
+← [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-1)](../m13/d06-m13-a08-interface-do-agente-dashboards-com-streamlit-no.md) · [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-1)](../m13/d06-m13-a10-ia-offline-com-ollama-no-kubernetes-pt-1.md) →
+
+## Transcrição
+
+**[00:08]** Então aqui eu tenho a AWS que ele vai sacramentar essa união né, essa entre 0E0 meu local, que é a cloud simulada. Eu tenho minha aws Accesski e a Secret Accesski, que são chaves pra acessar a nuvem certinha da minha w s mas como eu estou numa simulada é 1 chave teste normal, né lembrando que a gente só está colocando esses valores aqui assim expostos, porque são valores de teste mas você jamais pode jogar 1 e 1 que assim expostona assim, você tem que colocar igual a gente colocou a que, por exemplo, tem que colocar dentro ali, né, de 1, de preferência num meia meia 4 e enfim o quanto mais de segurança você puder prover para essas chaves melhor porque são chaves extremamente sensíveis e que vão dar acesso ali a todos os seus recursos da AWS, inclusive a possibilidade de criação e deletar os seus recursos também. Então, voltando aqui, eu estou definindo 1 limite, né, de memória e de CPU pra ele não sair estar alagando todos os meus limites de memória e CPU de dentro do meu cluster até porque é 1 cluster local, ele não tem muitos insumos ali né pra sair, cravando 1 monte de ali assim, então beleza. Aí que eu vou fazer agora?
+
+**[01:30]** Eu vou dar 1 cube c tl, vou entrar na pasta do meu e vou colocar aqui, então, e vou subir esse cara, eu acabei de criar então o serviço e criei o, vamos olhar então aqui está isso né vou dar 1 CTL, ele já subiu aqui tá ele está, beleza? Então o que que a gente vai fazer agora? A gente vai expor esse cara, e ver se está funcionando, como que a gente vai expor isso? Lá no slide tem isso, inclusive nós vamos melhorar os comandos que eu passei eu coloquei 15 comando, eu rodei 15 comandos antes de rodar esse comando, mas enfim, então eu tenho aqui, eu estou então pedindo pra acessar esse serviço pra criar né pra sacramentar esse túnel lá atrás que eu criei com load balance, estou pedindo pra acessar esse túnel então né? Já que ele me expôs ali na porta 85 0 1, eu quero ver esse cara. Aí ele identificou olha, se você olhar aqui né, antes de ver aqui né eu vou olhar aqui né, ele identificou que tem no, 1 na 8 5 0 1, e, aqui é o link né e ele criou 1 túnel então né, que é nesse, o dentro ele tem 1 de porta que que transforma ali né, o que que é né o que que está ali na porta mesmo os serviços os serviços né o que roda lá dentro
+
+**[03:17]** pra subir essas conexões ali né então ele faz como se fosse daquela porta ele sobe numa outra porta porque às vezes o seu serviço os a sua o seu cluster tem n serviços, pode acabar acontecendo de 1 serviço rodar na mesma porta que 1 outro serviço. Então pra evitar esse tipo de confusão, ele coloca dentro de 1 gigantesco de portas, que são mais de 30000 portas, ele vai atachando né, esses esses tipo 33, 8, 2, 1 pra não ter o risco de ter esse tipo de problema de conflito de porta, ou de subir e tentar subir ah o endereço já está em uso né, então o ele faz dessa maneira, beleza? E aí tá. Então vou listar os da nuvem, cliquei aqui com o botão, ele está esperando, e aqui eu tenho 2 olha está vendo? Eu posso até copiar isso se eu quiser, eu tenho o ele tem a data de criação e 2.
+
+**[04:14]** Que que eu vou fazer agora então? Eu vou criar 1 outro aqui, ele vai morrer porque eu parei aqui o né então se eu, aqui a gente faz tipo como se fosse 1 né? O ele tem esse conceito também de você fazer o redirecionamento do serviço pra sua pro seu navegador com esse conceito de mas assim, isso isso aqui foi facilitado através dessa plataforma né? Mas pra quem quiser esse comando aqui. Então você pode redirecionar de 1 porta pra 1 outra porta por exemplo. E aqui mostra esses conceitos de portas e de protocolos né? Então tem umas portas padrão que você não pode usar né? A meia 4 4 3 é a da do Kubernetes, tem algumas que são voltadas pro ETCD que é aquele banquinho que eu falei, tem a do tem a do tem a do, e tem aqui né não é 30000 portas né é bem menos morri, mas enfim tem as portas também que são pra serviços de né?
+
+**[05:23]** Aqui, essa porta é da minha máquina local tá? Mas essa, mas tem portas que ele associa quando ele está trabalhando com por exemplo né? Então assim ele vai, atachando esses, ele vai atachando usando esse da 30000 até a 32000 e pouco conforme a necessidade ali do cluster. Então, que que eu vou fazer agora? Eu vou voltar aqui porque eu estava fazendo e vou criar outro bucket para ver se isso aqui vai funcionar, então eu vou pegar aqui, o meu slide anterior, que tinha aqui, né? Criar bucket não sei o que, eu vou criar 1 outro bucket, eu vou criar 1 Nexus logs 3, beleza make bucket ele criou, aí eu vou jogar esse cara no Nexus logs 3. Beleza, ele fez e aí se eu der aqui, 1 l s lá no contêiner, lá no no meu serviço do local stack, ele tem que mostrar os 3 mostrou. Só que agora vamos ver se isso vai acontecer lá no meu, então eu estou aqui, vou dar 1 e está aqui. Eu consegui então, não só construir 1 ponte entre e a minha simulada do local, mas 1 inclusive que consegue fazer essa brincadeirinha aqui de listar os buckets que eu tenho, né? Mas claro né isso aqui é só 1 brincadeira tá gente? Vocês podem fazer coisas muito mais interessantes, é só pra vocês entenderem as infinidades
+
+**[07:05]** que 1 agente pode trabalhar aqui e a gente está emolando 1 nuvem real, então isso mostra que o agente pode se conectar com a sua nuvem, seja ela WS, Azure, Oracle, GCPE assim por diante vocês podem fazer tudo aquilo que está dentro das necessidades de vocês. Ah eu vou listar 1 bucket aqui por exemplo eu podia criar 1 para criar 1 arquivo para deletar 1 arquivo para criar 1 novo bucket porque eu tenho acesso a do local stack mas eu poderia ter acesso à da própria AWS, da gcp, da Azure e assim por diante. Então ideias que vocês podem ter aí pra facilitar o dia de vocês com o DevOps agêntico né? Então sem tanta necessidade às vezes de script e fazer algo que seja viável não só pra vocês, mas até por exemplo pra 1 utilizar mais tangível do que ficar ali escrevendo terraform e emo o dia inteiro, beleza? E a nossa última aula mais prática que vai ser a 13.5, a gente vai estar falando sobre o Olhama, beleza? A gente não vai conseguir trabalhar muito com o Olhama no Kubernetes, mas eu quero só mostrar pra vocês que ele é 1 possibilidade que ele funciona, que ele é maneiro e que ele é 1 projeto que seria bom vocês darem 1 olhada, beleza? Então vejo vocês aí na aula 13.5, e a 13.6 é mais 1 batepapo com vocês sobre as possibilidades que a gente pode fazer com e beleza? Até a próxima então.
+
+---
+
+← [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-1)](../m13/d06-m13-a08-interface-do-agente-dashboards-com-streamlit-no.md) · [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-1)](../m13/d06-m13-a10-ia-offline-com-ollama-no-kubernetes-pt-1.md) →

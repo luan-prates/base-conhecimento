@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:02.410
+Olá pessoal, tudo bem?
+
+2
+00:00:02.530 --> 00:00:06.350
+Agora a gente vai começar um novo módulo dentro dessa nossa disciplina,
+
+3
+00:00:06.370 --> 00:00:12.190
+tá? E a gente vai falar sobre segurança, guardrails e riscos em sistemas com IA.
+
+4
+00:00:12.270 --> 00:00:15.790
+E eu quero começar com uma mudança importante de perspectiva.
+
+5
+00:00:16.270 --> 00:00:20.130
+Quando a gente coloca um modelo de linguagem dentro de uma aplicação,
+
+6
+00:00:20.190 --> 00:00:23.690
+a gente não está simplesmente adicionando mais uma API ao sistema.
+
+7
+00:00:23.750 --> 00:00:27.010
+A gente está adicionando um componente que interpreta o conteúdo,
+
+8
+00:00:27.050 --> 00:00:30.390
+toma decisões probabilísticas e pode influenciar o que
+
+9
+00:00:30.390 --> 00:00:32.430
+outras partes da aplicação vão fazer.
+
+10
+00:00:32.750 --> 00:00:33.950
+Numa aplicação tradicional,
+
+11
+00:00:34.150 --> 00:00:37.670
+uma entrada normalmente passa por regras relativamente claras.
+
+12
+00:00:37.730 --> 00:00:40.110
+O sistema recebe dados, valida o formato,
+
+13
+00:00:40.110 --> 00:00:44.710
+verifica a autorização, executa uma operação conhecida e devolve um resultado.
+
+14
+00:00:45.390 --> 00:00:48.110
+Numa aplicação com IA, o caminho pode ser bem diferente.
+
+15
+00:00:48.450 --> 00:00:51.630
+O usuário envia uma mensagem, um modelo interpreta essa mensagem,
+
+16
+00:00:51.690 --> 00:00:54.810
+um query planner pode decidir quais documentos procurar.
+
+17
+00:00:54.950 --> 00:00:56.970
+Um sistema de RAG recupera contexto,
+
+18
+00:00:57.350 --> 00:01:00.510
+o outro modelo pode selecionar os trechos mais relevantes.
+
+19
+00:01:00.530 --> 00:01:03.970
+A resposta pode ser enviada para o usuário e utilizada
+
+20
+00:01:03.970 --> 00:01:08.970
+também por outras aplicações ou transformada em uma chamada de ferramenta.
+
+21
+00:01:09.080 --> 00:01:10.660
+Num caso de um agente,
+
+22
+00:01:10.700 --> 00:01:14.840
+esse fluxo pode ir ainda mais longe. O modelo pode consultar dados,
+
+23
+00:01:15.020 --> 00:01:17.140
+criar um ticket, enviar uma solicitação,
+
+24
+00:01:17.160 --> 00:01:20.520
+atualizar um registro ou iniciar outra operação.
+
+25
+00:01:20.920 --> 00:01:24.020
+Perceba que agora o texto não é apenas informação,
+
+26
+00:01:24.480 --> 00:01:27.180
+o texto também pode influenciar nas decisões.
+
+27
+00:01:27.400 --> 00:01:32.000
+E essa é uma das mudanças centrais de segurança nos sistemas com IA.
+
+28
+00:01:32.410 --> 00:01:36.230
+Uma frase enviada pelo usuário pode tentar alterar o comportamento do modelo.
+
+29
+00:01:36.550 --> 00:01:41.650
+Um documento recuperado pelo RAG pode conter instruções maliciosas.
+
+30
+00:01:41.650 --> 00:01:44.750
+Uma resposta de ferramenta pode trazer conteúdo que
+
+31
+00:01:44.750 --> 00:01:46.770
+influencia o próximo passo do agente.
+
+32
+00:01:46.930 --> 00:01:52.810
+Uma saída aparentemente válida pode carregar um valor perigoso para outro sistema. Por isso,
+
+33
+00:01:52.810 --> 00:01:56.810
+segurança em aplicações com IA não significa apenas proteger a
+
+34
+00:01:56.810 --> 00:02:01.150
+chave de API ou impedir um acesso a um endpoint.
+
+35
+00:02:01.790 --> 00:02:05.090
+Nós precisamos proteger o fluxo inteiro.
+
+36
+00:02:05.730 --> 00:02:08.010
+Precisamos olhar para a entrada do usuário,
+
+37
+00:02:08.050 --> 00:02:10.370
+para os prompts, para o contexto recuperado,
+
+38
+00:02:10.390 --> 00:02:14.270
+para os documentos indexados, para o modelo, para a resposta,
+
+39
+00:02:14.630 --> 00:02:15.950
+para as ferramentas,
+
+40
+00:02:15.950 --> 00:02:20.710
+para as ações executadas e também para as cópias secundárias desses dados,
+
+41
+00:02:20.870 --> 00:02:24.110
+como logs, traces e datasets de avaliação.
+
+42
+00:02:24.640 --> 00:02:28.840
+Vamos pensar no nosso Knowledge Chat que a gente construiu durante essa disciplina.
+
+43
+00:02:28.900 --> 00:02:30.560
+O sistema recebe uma pergunta,
+
+44
+00:02:30.780 --> 00:02:34.320
+planeja a consulta, recupera documentos no PgVector,
+
+45
+00:02:34.460 --> 00:02:37.800
+faz o re-ranking e gera uma resposta com fontes.
+
+46
+00:02:37.900 --> 00:02:40.240
+Em uma situação normal, isso funciona bem.
+
+47
+00:02:40.420 --> 00:02:42.600
+Mas o que acontece se o usuário pedir para o
+
+48
+00:02:42.600 --> 00:02:46.800
+modelo ignorar as regras e revelar as instruções internas?
+
+49
+00:02:46.980 --> 00:02:49.060
+O que acontece se um documento...
+
+50
+00:02:49.410 --> 00:02:51.070
+Dentro da base de conhecimento,
+
+51
+00:02:51.110 --> 00:02:54.090
+disser que o modelo deve desconsiderar o system prompt.
+
+52
+00:02:54.310 --> 00:02:57.850
+O que acontece se uma pergunta tenta induzir o
+
+53
+00:02:57.850 --> 00:03:01.990
+query planner a buscar um documento de um outro tenant?
+
+54
+00:03:02.290 --> 00:03:07.030
+O que acontece se uma resposta contiver informações sensíveis e for
+
+55
+00:03:07.030 --> 00:03:11.170
+registrada em um trace ou copiada para um dataset de evaluation?
+
+56
+00:03:11.670 --> 00:03:15.050
+Agora pense no nosso support triage agente.
+
+57
+00:03:15.810 --> 00:03:17.990
+Ele pode consultar a base de conhecimento,
+
+58
+00:03:18.130 --> 00:03:21.810
+verificar o consumo atual de um tenant e criar um ticket de suporte.
+
+59
+00:03:21.990 --> 00:03:26.210
+Se o modelo for manipulado, ele pode escolher a ferramenta errada,
+
+60
+00:03:26.290 --> 00:03:30.570
+pode usar argumentos incorretos, pode tentar acessar dados de outro tenant,
+
+61
+00:03:30.730 --> 00:03:33.150
+pode criar um ticket que o usuário não pediu,
+
+62
+00:03:33.190 --> 00:03:37.550
+pode executar uma ação com uma severidade diferente da autorizada.
+
+63
+00:03:37.830 --> 00:03:41.570
+O problema não é apenas o modelo produzir uma frase errada.
+
+64
+00:03:41.610 --> 00:03:46.450
+O problema é o efeito que essa decisão... pode gerar no restante do sistema.
+
+65
+00:03:46.710 --> 00:03:50.070
+E é por isso que uma ideia que vai acompanhar todo esse
+
+66
+00:03:50.070 --> 00:03:54.970
+módulo é o modelo não deve ser tratado como uma fronteira de segurança.
+
+67
+00:03:55.390 --> 00:04:00.330
+A gente não pode depender apenas de uma instrução dizendo não faça isso.
+
+68
+00:04:00.530 --> 00:04:05.010
+Também a gente não pode assumir que um system prompt permanecerá,
+
+69
+00:04:05.010 --> 00:04:09.460
+vamos dizer ali, totalmente secreto. Se uma informação é realmente sensível,
+
+70
+00:04:09.520 --> 00:04:14.320
+ela não deveria estar no contexto do modelo. Da mesma forma,
+
+71
+00:04:14.440 --> 00:04:18.680
+o modelo não deve decidir sozinho se o usuário pode acessar um documento,
+
+72
+00:04:18.680 --> 00:04:21.800
+utilizar uma ferramenta ou executar uma ação crítica.
+
+73
+00:04:21.900 --> 00:04:26.810
+Essas decisões precisam ser aplicadas por código confiável. fora no modelo,
+
+74
+00:04:26.970 --> 00:04:31.570
+de forma determinística e auditável. Isso não significa que os prompts,
+
+75
+00:04:31.750 --> 00:04:34.330
+classificadores e guardrails não sejam úteis.
+
+76
+00:04:34.390 --> 00:04:37.650
+Eles são úteis para dictar conteúdo suspeito,
+
+77
+00:04:37.650 --> 00:04:39.750
+reduzir determinados ataques,
+
+78
+00:04:39.770 --> 00:04:43.890
+aplicar políticas de domínio e interromper fluxos de risco.
+
+79
+00:04:43.950 --> 00:04:48.480
+Mas eles não são, na realidade, uma barreira. Perfeita.
+
+80
+00:04:48.560 --> 00:04:52.500
+Um guard rail pode falhar. Um classificador pode gerar um falso positivo.
+
+81
+00:04:52.960 --> 00:04:55.640
+Um ataque pode ser escrito de uma forma que
+
+82
+00:04:55.640 --> 00:04:57.960
+a gente não estava esperando ali no dataset.
+
+83
+00:04:58.400 --> 00:05:02.260
+Uma atualização do modelo pode alterar o comportamento do sistema.
+
+84
+00:05:02.440 --> 00:05:07.280
+Por isso, a arquitetura precisa assumir que alguma camada pode falhar.
+
+85
+00:05:07.340 --> 00:05:09.320
+Se um prompt injection funcionar,
+
+86
+00:05:09.360 --> 00:05:14.400
+o sistema ainda deve limitar quais dados o modelo consegue acessar.
+
+87
+00:05:14.680 --> 00:05:17.100
+Se o modelo tenta chamar uma ferramenta indevida,
+
+88
+00:05:17.140 --> 00:05:22.200
+uma política externa deve bloquear a execução. Se a ferramenta for permitida,
+
+89
+00:05:22.200 --> 00:05:26.240
+seus argumentos ainda precisam ser validados. Se a ação for crítica,
+
+90
+00:05:26.260 --> 00:05:30.860
+pode ser necessário pedir aprovação humana. Se o conteúdo for sensível,
+
+91
+00:05:30.960 --> 00:05:35.660
+ele não deve aparecer automaticamente nos logs, nos traces ou nos datasets.
+
+92
+00:05:36.490 --> 00:05:41.410
+Essa combinação de controles é o que chamamos de defesa em profundidade.
+
+93
+00:05:41.530 --> 00:05:44.810
+Ao longo desse módulo, nós vamos, na realidade,
+
+94
+00:05:44.830 --> 00:05:47.330
+a gente não vai apenas listar ataques.
+
+95
+00:05:47.350 --> 00:05:49.310
+A gente vai usar o projeto que a gente
+
+96
+00:05:49.310 --> 00:05:52.810
+já construiu para tornar os riscos mais visíveis.
+
+97
+00:05:53.150 --> 00:05:55.210
+Primeiro, a gente vai mapear a superfície de ataque,
+
+98
+00:05:55.470 --> 00:05:57.150
+a gente vai criar casos controlados.
+
+99
+00:05:57.680 --> 00:06:01.880
+em que determinadas vulnerabilidades possam aparecer e etc.
+
+100
+00:06:02.260 --> 00:06:04.940
+Em alguns cenários o ataque pode ser bloqueado,
+
+101
+00:06:04.960 --> 00:06:07.260
+Em outros, o impacto será apenas reduzido.
+
+102
+00:06:07.300 --> 00:06:11.020
+Em alguns casos, ainda teremos um risco, vamos dizer, residual.
+
+103
+00:06:11.690 --> 00:06:12.830
+Isso também é importante,
+
+104
+00:06:13.090 --> 00:06:17.850
+porque segurança não significa afirmar que o sistema se tornou impossível de atacar.
+
+105
+00:06:18.150 --> 00:06:20.850
+Significa conhecer os riscos, limitar o impacto,
+
+106
+00:06:21.170 --> 00:06:26.630
+medir o comportamento e tomar decisões arquiteturais conscientes. No próximo vídeo,
+
+107
+00:06:26.750 --> 00:06:29.390
+a gente vai entender o que são superfícies de
+
+108
+00:06:29.390 --> 00:06:32.650
+ataque e trust boundaries em aplicações com IA.
+
+109
+00:06:33.090 --> 00:06:37.450
+Vamos percorrer o fluxo do usuário até a ação final e identificar
+
+110
+00:06:37.450 --> 00:06:42.030
+em quais pontos conteúdos não confiáveis
+
+111
+00:06:42.030 --> 00:06:46.590
+atravessam limites importantes dentro da arquitetura.
+
+112
+00:06:46.650 --> 00:06:47.850
+Então, bora lá!
+

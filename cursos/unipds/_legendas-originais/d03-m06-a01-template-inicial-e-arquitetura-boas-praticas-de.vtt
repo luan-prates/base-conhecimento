@@ -1,0 +1,460 @@
+WEBVTT
+
+00:00:08.160 --> 00:00:10.880
+Publicar aplicações na live você provavelmente já sabe,
+
+00:00:10.880 --> 00:00:12.480
+mas o que eu quero te mostrar nesse
+
+00:00:12.480 --> 00:00:15.185
+modo é 1 das coisas mais importantes sobre
+
+00:00:15.185 --> 00:00:17.744
+segurança na informação que se aplicam pra qualquer
+
+00:00:17.744 --> 00:00:20.785
+tipo de aplicações que você está expondo ao
+
+00:00:20.785 --> 00:00:23.105
+mundo real. Nesse módulo eu vou te mostrar
+
+00:00:23.105 --> 00:00:26.884
+como você faz autenticação e autorização usando JWT
+
+00:00:27.280 --> 00:00:30.000
+lá naquela que a gente estava trabalhando vou
+
+00:00:30.000 --> 00:00:32.400
+também te mostrar como a gente costuma fazer
+
+00:00:32.400 --> 00:00:35.680
+autenticação de usuários em servidores MCP a gente
+
+00:00:35.680 --> 00:00:38.800
+geralmente não usa JWT porque não é tão
+
+00:00:38.800 --> 00:00:41.060
+comum os usuários terem que passar o usuário
+
+00:00:41.285 --> 00:00:44.105
+senha para obter 1 token esse token expirar
+
+00:00:44.325 --> 00:00:46.725
+na prática a gente geralmente gera 1 API
+
+00:00:46.725 --> 00:00:48.405
+que assim como a gente fez lá pro
+
+00:00:48.405 --> 00:00:50.985
+Open halter a gente fez pro landing também
+
+00:00:51.125 --> 00:00:53.205
+a gente usa 1 API que como aquela
+
+00:00:53.205 --> 00:00:55.739
+a gente guarda em algum lugar ali das
+
+00:00:55.739 --> 00:00:57.660
+variáveis de ambiente ou o nosso arquivo ponto
+
+00:00:57.660 --> 00:00:59.340
+envi que foi o nosso caso até agora
+
+00:00:59.340 --> 00:01:02.059
+e aí o nosso servidor mcp vai sempre
+
+00:01:02.059 --> 00:01:04.220
+usar essa chave de api e ela nunca
+
+00:01:04.220 --> 00:01:06.540
+vai expirar qual é o problema disso né
+
+00:01:06.540 --> 00:01:09.174
+lá no jwt a gente sabe se essa
+
+00:01:09.174 --> 00:01:11.415
+chave por algum motivo vazar por aí ela
+
+00:01:11.415 --> 00:01:13.575
+tem 1 tempo aí de inspiração de algumas
+
+00:01:13.575 --> 00:01:16.215
+horas alguns dias e no MCP isso não
+
+00:01:16.215 --> 00:01:19.015
+vai acontecer então nosso plano é trabalhar com
+
+00:01:19.015 --> 00:01:21.140
+que a gente chama de service tokens que
+
+00:01:21.140 --> 00:01:23.299
+é 1 prática bastante comum por aí que
+
+00:01:23.299 --> 00:01:25.539
+a gente gera saber aí pro cliente o
+
+00:01:25.539 --> 00:01:28.420
+cliente pode reusála mas a gente controla não
+
+00:01:28.420 --> 00:01:32.119
+só a autorização saber que tipo de rotas
+
+00:01:32.259 --> 00:01:34.935
+ou que tipo de ações aquele usuário específico
+
+00:01:34.935 --> 00:01:38.855
+pode fazer mas também controlar quantas chamadas ao
+
+00:01:38.855 --> 00:01:41.495
+nosso serviço ele pode fazer dentro de 1
+
+00:01:41.495 --> 00:01:43.675
+minuto por exemplo então eu já criei 1
+
+00:01:43.735 --> 00:01:45.495
+template bonitão ele segue bastante aí o que
+
+00:01:45.495 --> 00:01:47.015
+a gente já fez nas últimas aulas eu
+
+00:01:47.015 --> 00:01:49.655
+só adicionei 2 pacotes novos e 1 bateria
+
+00:01:49.655 --> 00:01:52.430
+de testes gigantes pra gente validar aí a
+
+00:01:52.430 --> 00:01:56.910
+nossa autenticação, autorização, service tokens e claro já
+
+00:01:56.910 --> 00:02:00.030
+reusála aí nos nossos servidores MCP. Então deixa
+
+00:02:00.030 --> 00:02:02.350
+eu te mostrar o templatezão que eu já
+
+00:02:02.350 --> 00:02:04.795
+criei pra gente poder trabalhar. Então primeiro eu
+
+00:02:04.795 --> 00:02:09.755
+vou criar 1 pastinha bonitona, chamada 0 7
+
+00:02:09.755 --> 00:02:11.835
+Security out rate limit então a ideia é
+
+00:02:11.835 --> 00:02:16.575
+a gente fazer autenticação, autorização e também controle
+
+00:02:17.115 --> 00:02:20.079
+aí do limite de uso dos clientes. Pra
+
+00:02:20.079 --> 00:02:23.280
+começar eu peguei a mesma o mesmo MCP
+
+00:02:23.280 --> 00:02:24.900
+que a gente tinha gerado na aula anterior
+
+00:02:25.359 --> 00:02:27.599
+e adicionei os testes aí pra gente usar
+
+00:02:27.599 --> 00:02:29.920
+service tokens então por enquanto teste nem vai
+
+00:02:29.920 --> 00:02:32.079
+passar, você pode entrar lá você vai ver
+
+00:02:32.079 --> 00:02:35.025
+uns testes diferentões aí no Helppers está 1
+
+00:02:35.025 --> 00:02:38.305
+pouco modificado, que já é enviando aí pra
+
+00:02:38.305 --> 00:02:41.585
+nossa API final, beleza? Deixa ele por enquanto
+
+00:02:41.585 --> 00:02:42.945
+aí deixa ele encostadinho que a gente não
+
+00:02:42.945 --> 00:02:45.425
+vai mexer nele por enquanto, agora a gente
+
+00:02:45.425 --> 00:02:47.970
+vai ter que pegar o novo template que
+
+00:02:47.970 --> 00:02:49.569
+também é bem parecido com que a gente
+
+00:02:49.569 --> 00:02:51.650
+já tava usando na aula anterior, com exceção
+
+00:02:51.650 --> 00:02:53.730
+que eu atualizei os pacotes e a gente
+
+00:02:53.730 --> 00:02:57.430
+vai usar umas bibliotecas adicionais, então pra começar
+
+00:02:57.890 --> 00:03:01.305
+eu adicionei aí a biblioteca jwt no Fastfy
+
+00:03:01.305 --> 00:03:03.065
+que já é 1 plugin pra gente trabalhar
+
+00:03:03.065 --> 00:03:05.864
+com json web token ou seja autenticação, e
+
+00:03:05.864 --> 00:03:08.345
+também rating limit vamos tentar dar 1 olhada
+
+00:03:08.345 --> 00:03:10.745
+pra gente entender qual que é a da
+
+00:03:10.745 --> 00:03:14.040
+parada. Bom, nos testes eu já criei 1
+
+00:03:14.040 --> 00:03:16.040
+pancada de testes aqui, e já deixei no
+
+00:03:16.040 --> 00:03:18.200
+skip, porque a gente vai implementar e como
+
+00:03:18.200 --> 00:03:20.120
+são muitos casos de teste, eu não achei
+
+00:03:20.120 --> 00:03:22.599
+tão interessante a gente desenvolver do 0, mas
+
+00:03:22.599 --> 00:03:24.760
+a ideia é que eles passem até o
+
+00:03:24.760 --> 00:03:27.405
+final do projeto, no final aqui olha, continua
+
+00:03:27.405 --> 00:03:29.905
+com os métodos que já estavam no primeiro,
+
+00:03:30.045 --> 00:03:31.665
+então o que que a gente pode fazer?
+
+00:03:32.045 --> 00:03:34.205
+Antes de tudo, você pode já copiar e
+
+00:03:34.205 --> 00:03:36.845
+colar o template, nomear ele como z no
+
+00:03:36.845 --> 00:03:38.445
+seu caso se você quiser só nomear como
+
+00:03:38.445 --> 00:03:40.050
+z eu vou copiar e colar, porque eu
+
+00:03:40.050 --> 00:03:42.290
+preciso manter o histórico aqui pra você ver
+
+00:03:42.290 --> 00:03:46.610
+no nosso GitHub perfeito, então abre o nosso
+
+00:03:46.610 --> 00:03:49.970
+json debug terminal então dá 1 olhada no
+
+00:03:49.970 --> 00:03:52.530
+seu node aí meu tá no 24 então
+
+00:03:52.530 --> 00:03:55.475
+você pode rodar o npmse mas essa API
+
+00:03:55.475 --> 00:03:57.875
+aí estava rodando na node 20 na aula
+
+00:03:57.875 --> 00:04:00.435
+anterior sim eu já atualizei os pacotes, se
+
+00:04:00.435 --> 00:04:03.715
+você for olhar aqui no nosso docker file
+
+00:04:03.715 --> 00:04:06.834
+já tá aí na versão 25 né então
+
+00:04:06.834 --> 00:04:09.337
+vou trabalhar na 24 pelo menos que é
+
+00:04:09.337 --> 00:04:12.125
+a versão LTS do momento perfeito, então já
+
+00:04:12.125 --> 00:04:14.913
+atualizei os pacotes adicionei alguns testes aí e
+
+00:04:14.913 --> 00:04:17.702
+na implementação você vai ver que tem 1
+
+00:04:17.702 --> 00:04:20.490
+nova camada chamada então aqui eu coloquei aí
+
+00:04:20.490 --> 00:04:22.865
+uns usuários simulados que é pra gente simular
+
+00:04:22.925 --> 00:04:24.605
+aí o cargo deles né então vai ter
+
+00:04:24.605 --> 00:04:26.205
+o usuário que é do tipo membro e
+
+00:04:26.205 --> 00:04:28.605
+o usuário do tipo admin ou seja o
+
+00:04:28.605 --> 00:04:30.865
+tipo membro só pode ter acesso à visualização
+
+00:04:31.485 --> 00:04:34.205
+e o tipo admin pode ter escrita também
+
+00:04:34.205 --> 00:04:38.360
+ou seja cadastrar usuários deletar e atualizar Perfeito,
+
+00:04:38.740 --> 00:04:41.060
+lá na index se você olhar tem os
+
+00:04:41.060 --> 00:04:44.020
+mesmos métodos mas lá embaixo eu criei 1
+
+00:04:44.020 --> 00:04:47.139
+objeto novo né? Deixei comentadinho aqui pra gente
+
+00:04:47.139 --> 00:04:49.060
+fazer aí uns testes primeiro porque a gente
+
+00:04:49.060 --> 00:04:51.540
+não vai rodar aí orientado a testes nessa
+
+00:04:51.540 --> 00:04:54.225
+aula então, gente vai rodar esses comandos aí
+
+00:04:54.225 --> 00:04:55.825
+pra verificar se ele vai gerar o token
+
+00:04:55.825 --> 00:04:57.585
+certinho se ele vai fazer o login e
+
+00:04:57.585 --> 00:04:59.985
+assim por diante então primeiro né antes de
+
+00:04:59.985 --> 00:05:01.525
+tudo o que que a gente vai fazer
+
+00:05:01.665 --> 00:05:05.105
+roda lá primeiro o nosso infradown né pra
+
+00:05:05.105 --> 00:05:07.320
+ele remover qualquer coisa que tiver de pé
+
+00:05:07.320 --> 00:05:09.400
+que tem a ver com esse projeto, se
+
+00:05:09.400 --> 00:05:11.480
+não removeu nada ou se você dá 1
+
+00:05:11.480 --> 00:05:14.840
+docker PS e vê algum item aí pode
+
+00:05:14.840 --> 00:05:17.800
+dar 1 docker r m, que ele vai
+
+00:05:17.800 --> 00:05:19.240
+limpar tudo né no meu caso não limpou
+
+00:05:19.240 --> 00:05:20.760
+nada porque não tem nada pra limpar mas
+
+00:05:20.760 --> 00:05:22.275
+o seu ele já ia limpar e assim
+
+00:05:22.354 --> 00:05:24.995
+que a gente quer começar. Bom, nessa aula
+
+00:05:24.995 --> 00:05:27.555
+a gente vai implementar coisas nesse projeto que
+
+00:05:27.555 --> 00:05:28.915
+a gente não tinha feito ainda, então a
+
+00:05:28.915 --> 00:05:30.755
+gente tem que trabalhar ele aqui no nosso
+
+00:05:30.755 --> 00:05:32.435
+diretório, então a gente só vai subir o
+
+00:05:32.435 --> 00:05:34.595
+db, então você vai rodar o infral up
+
+00:05:34.595 --> 00:05:37.820
+db, pra subir somente o banco de dados
+
+00:05:37.820 --> 00:05:40.699
+no nosso caso, feito isso, pode rodar o
+
+00:05:40.699 --> 00:05:43.260
+npm run teste, só pra gente ver se
+
+00:05:43.260 --> 00:05:45.820
+ele vai passar nos testes, vai mostrar a
+
+00:05:45.820 --> 00:05:47.660
+cobertura e assim por diante, então você vai
+
+00:05:47.660 --> 00:05:49.575
+ver que os testes normais os que já
+
+00:05:49.655 --> 00:05:53.095
+estavam na aula anterior continuam passando normalmente aqui
+
+00:05:53.095 --> 00:05:54.935
+a gente pode ver que tem outras suítes
+
+00:05:54.935 --> 00:05:57.495
+que eu já deixei desenvolvida pra gente sair
+
+00:05:57.495 --> 00:06:00.135
+implementando depois e ver como que a parada
+
+00:06:00.135 --> 00:06:04.420
+vai funcionar belezura Então template pronto, a gente
+
+00:06:04.420 --> 00:06:06.740
+já pode correr aí pra nossa implementação, então
+
+00:06:06.740 --> 00:06:09.220
+a gente vai começar primeiro fazendo autenticação dos
+
+00:06:09.220 --> 00:06:11.620
+usuários ou seja vamos gerar 1 token pra
+
+00:06:11.620 --> 00:06:13.860
+essa pessoa e o token pode ter 1
+
+00:06:13.860 --> 00:06:15.380
+tempo de inspiração a gente nem vai acertar
+
+00:06:15.380 --> 00:06:17.400
+o tempo de inspiração pra não complicar demais
+
+00:06:17.535 --> 00:06:19.535
+mas ele vai gerar o token com o
+
+00:06:19.535 --> 00:06:21.615
+token ele vai poder acessar as rotas e
+
+00:06:21.615 --> 00:06:23.135
+aí a gente vai fazer depois a parte
+
+00:06:23.135 --> 00:06:27.775
+de autorização definir quais cargos podem acessar quais
+
+00:06:27.775 --> 00:06:31.535
+rotas específicas ou seja admin escrita e 1
+
+00:06:31.535 --> 00:06:34.790
+membro somente leitura Beleza? Depois vai ter muito
+
+00:06:34.790 --> 00:06:35.990
+mais coisas que a gente vai fazer nesse
+
+00:06:35.990 --> 00:06:38.090
+projeto, mas vamos começar assim.

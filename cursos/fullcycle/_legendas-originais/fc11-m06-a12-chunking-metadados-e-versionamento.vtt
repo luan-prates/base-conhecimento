@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:05.080
+Bom, pessoal, no vídeo anterior a gente começou o pipeline de ingestão.
+
+2
+00:00:05.140 --> 00:00:07.700
+A gente ainda não fez um reg de verdade.
+
+3
+00:00:07.780 --> 00:00:10.900
+A gente apenas leu os documentos na pasta Knowledge Base,
+
+4
+00:00:11.120 --> 00:00:12.520
+extraiu o front matter,
+
+5
+00:00:12.720 --> 00:00:15.740
+validou os metadados e garantiu que a base
+
+6
+00:00:15.740 --> 00:00:18.740
+está minimamente organizada para ser processada.
+
+7
+00:00:19.120 --> 00:00:21.780
+Agora entra uma etapa muito importante.
+
+8
+00:00:22.480 --> 00:00:26.440
+Transformar esses documentos em unidades menores de recuperação.
+
+9
+00:00:26.600 --> 00:00:28.640
+É aqui que aparece o chunking.
+
+10
+00:00:29.140 --> 00:00:31.040
+Quando a gente trabalha com REG,
+
+11
+00:00:31.040 --> 00:00:36.160
+normalmente o documento inteiro não vira uma única unidade de busca.
+
+12
+00:00:36.320 --> 00:00:39.040
+Um documento pode ter muitas sessões,
+
+13
+00:00:39.100 --> 00:00:42.440
+muitos assuntos diferentes, regras para planos diferentes,
+
+14
+00:00:42.760 --> 00:00:48.060
+detalhes de cobrança, SLA, segurança, integração, limites e assim por diante.
+
+15
+00:00:48.260 --> 00:00:52.340
+Se eu indexo o documento inteiro como um bloco só...
+
+16
+00:00:52.560 --> 00:00:57.380
+A busca pode ficar muito genérica, o sistema até encontra o documento certo,
+
+17
+00:00:57.440 --> 00:01:02.520
+mas talvez não encontre exatamente o trecho certo. Por outro lado,
+
+18
+00:01:02.620 --> 00:01:04.500
+se eu quebro demais o documento,
+
+19
+00:01:04.500 --> 00:01:08.280
+cada pedaço pode ficar pequeno demais e perder o sentido.
+
+20
+00:01:08.540 --> 00:01:13.580
+O chunk pode ter uma frase solta, uma regra sem título da sessão,
+
+21
+00:01:13.620 --> 00:01:19.300
+uma tabela sem contexto ou um trecho que sozinho acaba não explicando nada. Aí...
+
+22
+00:01:19.520 --> 00:01:21.920
+o sistema encontra um pedaço parecido,
+
+23
+00:01:21.940 --> 00:01:26.700
+mas o modelo não recebe a informação suficiente para responder bem.
+
+24
+00:01:26.880 --> 00:01:30.540
+Então, um chunking não é só um detalhe técnico,
+
+25
+00:01:30.640 --> 00:01:33.320
+é uma decisão arquitetural do REG.
+
+26
+00:01:33.440 --> 00:01:38.780
+Um chunk é uma unidade que vai disputar espaço na busca.
+
+27
+00:01:38.960 --> 00:01:40.620
+Quando o usuário fizer uma pergunta,
+
+28
+00:01:40.860 --> 00:01:45.620
+o sistema não vai procurar o documento mais bonito, ele vai procurar...
+
+29
+00:01:45.760 --> 00:01:50.800
+Os chunks mais relevantes. Então, se os chunks foram mal definidos,
+
+30
+00:01:50.940 --> 00:01:57.040
+o retrieval já vai começar errado. Imagine a gente criar um documento de SLA.
+
+31
+00:01:57.200 --> 00:02:01.600
+Ele pode ter uma sessão explicando P1, a outra explicando P2,
+
+32
+00:02:01.820 --> 00:02:03.800
+a outra falando de canais de suporte,
+
+33
+00:02:03.920 --> 00:02:08.700
+outra falando de créditos de SLA e outras falando de manutenção programada.
+
+34
+00:02:08.980 --> 00:02:12.640
+Se o usuário pergunta sobre incidente P1 no plano Enterprise,
+
+35
+00:02:12.880 --> 00:02:17.980
+o ideal é que a busca encontre justamente o trecho que fala de P1,
+
+36
+00:02:18.020 --> 00:02:23.180
+o plano Enterprise, o tempo de resposta. Agora, se o chunk misturar P1,
+
+37
+00:02:23.200 --> 00:02:28.460
+P2, P3, manutenção, crédito, SLA no mesmo bloco, a resposta pode ficar confusa.
+
+38
+00:02:28.500 --> 00:02:32.040
+Se o chunk tiver só o tempo de resposta de 30 minutos,
+
+39
+00:02:32.280 --> 00:02:34.980
+sem dizer que isso é parte do P1 Enterprise,
+
+40
+00:02:35.220 --> 00:02:38.310
+por exemplo, também fica ruim. Por isso,
+
+41
+00:02:38.350 --> 00:02:39.850
+quando a gente fala em chunking,
+
+42
+00:02:39.870 --> 00:02:43.810
+a pergunta não é apenas qual que é o tamanho que eu coloco.
+
+43
+00:02:43.870 --> 00:02:48.930
+A pergunta melhor é, esse pedaço ainda carrega sentido sozinho?
+
+44
+00:02:49.310 --> 00:02:55.170
+Muitas vezes, chunking por estrutura funciona melhor do que chunking puramente...
+
+45
+00:02:55.570 --> 00:03:00.070
+por número de caracteres. Se o documento está em Markdown, títulos,
+
+46
+00:03:00.090 --> 00:03:06.110
+subtítulos ajudam bastante. Um H2, um H3 pode indicar uma seção lógica.
+
+47
+00:03:06.210 --> 00:03:11.270
+A gente pode quebrar respeitando essas seções e, quando necessário,
+
+48
+00:03:11.290 --> 00:03:17.410
+dividir essas seções grandes em pedaços menores. Também existe a ideia de overlap,
+
+49
+00:03:18.110 --> 00:03:22.990
+que é repetir uma pequena parte do conteúdo entre os chunks vizinhos.
+
+50
+00:03:23.190 --> 00:03:26.450
+Isso ajuda quando uma informação importante fica
+
+51
+00:03:26.450 --> 00:03:30.030
+Exatamente na fronteira entre dois pedaços.
+
+52
+00:03:30.230 --> 00:03:34.670
+Mas o overlap demais aumenta o volume, custo de embedding,
+
+53
+00:03:34.710 --> 00:03:38.690
+armazenamento e pode gerar duplicidade na resposta. Então,
+
+54
+00:03:38.750 --> 00:03:43.950
+ele precisa ser usado também com cuidado. Agora, além do conteúdo do chunk,
+
+55
+00:03:44.210 --> 00:03:47.750
+a gente precisa falar dos metadados. A gente falou sobre isso.
+
+56
+00:03:48.050 --> 00:03:52.550
+Metadado é tudo aquilo que ajuda a aplicação a entender de
+
+57
+00:03:52.550 --> 00:03:57.550
+onde aquele chunk veio e quando ele deve ser ou não usado.
+
+58
+00:03:57.650 --> 00:04:03.690
+No nosso projeto, cada documento já tem informações como tenant, product, plan,
+
+59
+00:04:03.970 --> 00:04:09.530
+doctype, version, status e visibility. Quando a gente gerar os chunks,
+
+60
+00:04:09.810 --> 00:04:13.920
+esses metadados precisam acompanhar cada pedaço.
+
+61
+00:04:14.120 --> 00:04:18.340
+Não adianta o documento ter metadata se o chunk
+
+62
+00:04:18.340 --> 00:04:20.860
+perde essa informação no meio do pipeline.
+
+63
+00:04:21.280 --> 00:04:24.760
+Lá na frente, quando a gente for buscar no PG Vector,
+
+64
+00:04:24.900 --> 00:04:27.880
+a aplicação precisa conseguir filtrar, por exemplo,
+
+65
+00:04:28.080 --> 00:04:33.040
+apenas documentos publicados, apenas documentos para o produto correto,
+
+66
+00:04:33.120 --> 00:04:37.040
+apenas do tenant correto ou apenas de um determinado tipo.
+
+67
+00:04:37.770 --> 00:04:41.870
+Isso ainda é mais importante ali em sistemas, vamos dizer, reais.
+
+68
+00:04:42.310 --> 00:04:46.610
+Imagina recuperar um chunk de um documento em draft ou recuperar
+
+69
+00:04:46.610 --> 00:04:50.070
+uma regra antiga ou buscar uma informação de um outro tenant.
+
+70
+00:04:50.330 --> 00:04:52.670
+O problema não é só qualidade da resposta,
+
+71
+00:04:52.750 --> 00:04:55.670
+é inclusive segurança, governança e confiança.
+
+72
+00:04:55.810 --> 00:05:02.250
+E aqui entra então o versionamento. O documento muda, política muda,
+
+73
+00:05:02.250 --> 00:05:06.130
+SLA muda, preço muda, regras comerciais mudam.
+
+74
+00:05:06.470 --> 00:05:09.950
+Se a base muda e o índice vetorial continua com chunks antigos,
+
+75
+00:05:10.050 --> 00:05:12.990
+o reg pode responder com informação desatualizada.
+
+76
+00:05:13.170 --> 00:05:15.390
+E isso é um dos erros mais perigosos,
+
+77
+00:05:15.390 --> 00:05:18.750
+porque a resposta pode parecer correta, pode trazer fonte,
+
+78
+00:05:18.790 --> 00:05:20.790
+mas a fonte pode ser uma versão antiga.
+
+79
+00:05:20.850 --> 00:05:24.450
+Então a ingestão precisa carregar informações de versão.
+
+80
+00:05:25.320 --> 00:05:30.840
+E mais para frente, também precisa lidar com fingerprint ou hash de documento.
+
+81
+00:05:30.860 --> 00:05:31.900
+A ideia é simples.
+
+82
+00:05:32.080 --> 00:05:33.400
+Se o conteúdo mudou,
+
+83
+00:05:33.460 --> 00:05:37.400
+o sistema precisa saber que aquele conteúdo precisa ser reprocessado.
+
+84
+00:05:37.700 --> 00:05:41.920
+Chunks antigos precisam ser substituídos pelos novos. Nessa fase,
+
+85
+00:05:42.000 --> 00:05:46.360
+a gente ainda não vai implementar toda a indexação automática,
+
+86
+00:05:46.460 --> 00:05:49.100
+mas a gente já vai preparar a estrutura certa.
+
+87
+00:05:49.360 --> 00:05:53.720
+Cada chunk precisa ser um identificador. O arquivo de origem,
+
+88
+00:05:53.740 --> 00:05:56.440
+a seção, os metadados do documento e,
+
+89
+00:05:56.520 --> 00:06:01.400
+idealmente, alguma referência para a versão ou o hash daquele conteúdo.
+
+90
+00:06:01.760 --> 00:06:06.060
+Percebe que a gente ainda nem chamou o modelo, ainda nem gerou embedding,
+
+91
+00:06:06.060 --> 00:06:09.960
+mesmo assim, várias decisões importantes já começam a aparecer.
+
+92
+00:06:10.620 --> 00:06:12.960
+Esse é o ponto central do RAG.
+
+93
+00:06:12.980 --> 00:06:18.000
+A qualidade da resposta começa muito antes da pergunta do usuário.
+
+94
+00:06:18.250 --> 00:06:20.870
+Ela começa na forma de como a base foi escrita,
+
+95
+00:06:20.930 --> 00:06:24.350
+depois passa pela forma de como os documentos são carregados,
+
+96
+00:06:24.430 --> 00:06:29.730
+depois como são quebrados e depois metadados que acompanham cada trecho.
+
+97
+00:06:29.810 --> 00:06:32.110
+Só então aí a gente chega em embedding,
+
+98
+00:06:32.130 --> 00:06:36.340
+retrieval e geração. No próximo vídeo, a gente vai colocar isso na prática.
+
+99
+00:06:36.380 --> 00:06:40.100
+A gente vai evoluir o nosso pipeline para gerar chunks com metadados,
+
+100
+00:06:40.160 --> 00:06:42.420
+preservando a origem do documento.
+
+101
+00:06:42.420 --> 00:06:45.760
+A sessão e as informações necessárias para que mais
+
+102
+00:06:45.760 --> 00:06:50.660
+para frente o retrieval consiga trabalhar de forma mais controlada.
+

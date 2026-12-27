@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:06.110
+Bom pessoal, seguinte, agora a gente está juntando os pontos,
+
+2
+00:00:06.210 --> 00:00:09.590
+porque antes a gente tinha o nosso cache para analisar os
+
+3
+00:00:09.590 --> 00:00:14.550
+tickets e a gente tinha toda essa história de o cache semântico,
+
+4
+00:00:14.590 --> 00:00:17.330
+as buscas que a gente fez em endpoints separados para
+
+5
+00:00:17.330 --> 00:00:19.990
+a gente entender bem como é que isso funcionava. Agora,
+
+6
+00:00:20.090 --> 00:00:24.890
+o que a gente vai fazer? A gente vai pegar o que a gente... tem agora de busca,
+
+7
+00:00:24.990 --> 00:00:26.510
+cache semântico e tudo mais,
+
+8
+00:00:26.570 --> 00:00:30.110
+e a gente vai colocar nesse endpoint do tickets / analyze.
+
+9
+00:00:30.430 --> 00:00:33.490
+E isso vai funcionar que nem uma cascata. Então,
+
+10
+00:00:33.590 --> 00:00:37.990
+o que acontece aqui? O que vai acontecer? Quando entrar uma pergunta,
+
+11
+00:00:38.290 --> 00:00:40.210
+entrar uma requisição aqui para a gente,
+
+12
+00:00:40.350 --> 00:00:45.490
+a gente vai ter três camadas aqui. Primeira camada, cache exato. Ou seja,
+
+13
+00:00:45.530 --> 00:00:47.950
+ele vai pegar e verificar se essa mensagem que
+
+14
+00:00:47.950 --> 00:00:51.230
+foi enviada é idêntica a uma mensagem anterior,
+
+15
+00:00:51.800 --> 00:00:56.480
+e que já foi respondida. Ou seja, o fingerprint é idêntico. Quando isso acontece,
+
+16
+00:00:56.840 --> 00:01:01.200
+ele já vai retornar o cache de volta. A gente tem uma segunda camada.
+
+17
+00:01:01.860 --> 00:01:06.380
+Caso não tenha esse cara aqui, a gente vai usar o cache semântico.
+
+18
+00:01:06.420 --> 00:01:10.060
+A gente vai ver a mensagem que ela é parecida o bastante e que
+
+19
+00:01:10.060 --> 00:01:14.300
+tem um threshold no pgVector acima do valor que a gente quer, que é o 0.9.
+
+20
+00:01:15.290 --> 00:01:21.770
+E caso a gente não tenha nenhum candidato a ser aceito aqui nesse cache semântico, o que acontece?
+
+21
+00:01:22.670 --> 00:01:26.970
+Nenhum cara serviu, então eu vou chamar a IA e vou guardar,
+
+22
+00:01:26.970 --> 00:01:30.710
+chamar o modelo e guardar o resultado. Esse guardar o resultado,
+
+23
+00:01:30.750 --> 00:01:34.970
+eu estou guardando de memória, eu não estou salvando ainda no banco de dados,
+
+24
+00:01:35.150 --> 00:01:38.330
+mas somente para você saber. Então, como é que funciona aqui?
+
+25
+00:01:39.310 --> 00:01:42.560
+Construir minha fingerprint, tudo o que a gente tinha feito antes. Então,
+
+26
+00:01:42.660 --> 00:01:47.060
+o passo 1 aqui é verificar se isso aqui já existe no cache exato,
+
+27
+00:01:47.080 --> 00:01:49.400
+ou seja, se o fingerprint é o mesmo. Então,
+
+28
+00:01:49.540 --> 00:01:51.800
+ele vai verificar se está no cache, se tiver,
+
+29
+00:01:51.980 --> 00:01:54.120
+eu vou falar aqui o source dele,
+
+30
+00:01:54.280 --> 00:02:00.240
+perceba bem o nome que eu estou colocando aqui, source exato cache, ou seja,
+
+31
+00:02:00.240 --> 00:02:01.440
+isso já existia na memória,
+
+32
+00:02:01.440 --> 00:02:04.880
+o fingerprint bateu e eu retornei esse cara aqui para mim.
+
+33
+00:02:05.080 --> 00:02:07.660
+Beleza? Então, isso aqui acabou.
+
+34
+00:02:08.180 --> 00:02:10.440
+Agora, a partir daqui...
+
+35
+00:02:10.750 --> 00:02:14.910
+a gente sempre vai garantir que vai ser um cache miss exato. Ou seja,
+
+36
+00:02:14.950 --> 00:02:20.030
+não tenho mais aquele cache exato porque a gente já saiu desse return agora aqui.
+
+37
+00:02:20.290 --> 00:02:23.750
+Então, o passo dois nosso aqui é o nosso cache semântico. Ou seja,
+
+38
+00:02:23.830 --> 00:02:26.790
+a gente vai fazer a busca no Postgres e a gente vai ver o
+
+39
+00:02:26.790 --> 00:02:31.450
+threshold para ver se ele tem o mínimo de similaridade que a gente está querendo.
+
+40
+00:02:31.790 --> 00:02:33.190
+Então, o que eu vou fazer? Um,
+
+41
+00:02:33.290 --> 00:02:37.310
+gerar um embedding das mensagens e buscar os
+
+42
+00:02:37.310 --> 00:02:40.590
+candidatos e avaliar o melhor deles contra o threshold,
+
+43
+00:02:40.870 --> 00:02:43.210
+beleza? Então, aqui eu vou fazer a minha avaliação,
+
+44
+00:02:43.430 --> 00:02:47.010
+onde eu passo a minha fingerprint e o threshold, e eu vou pegar o melhor,
+
+45
+00:02:47.230 --> 00:02:52.940
+o cara que tem a maior, a maior similaridade comigo.
+
+46
+00:02:53.420 --> 00:02:55.770
+E agora aqui... Qual que é a pergunta?
+
+47
+00:02:55.970 --> 00:02:58.890
+Se há um hit semântico e se o candidato for aceito,
+
+48
+00:02:58.950 --> 00:03:02.110
+o response JSON vai ser salvo e ele é válido.
+
+49
+00:03:02.510 --> 00:03:06.250
+Um item corrompido no banco pode derrubar a API.
+
+50
+00:03:06.450 --> 00:03:08.830
+Depois a gente trata isso como miss. Então, o que acontece?
+
+51
+00:03:09.710 --> 00:03:16.390
+Ele vai verificar se o cara que ele encontrou está aceito.
+
+52
+00:03:16.430 --> 00:03:19.810
+Tem aquela decisão se ele está aceito como cache.
+
+53
+00:03:20.440 --> 00:03:21.880
+Se for, o que ele vai fazer?
+
+54
+00:03:21.960 --> 00:03:26.100
+Ele vai pegar essa resposta desse melhor cara que
+
+55
+00:03:26.100 --> 00:03:28.940
+aconteceu e vai trazer a gente aqui,
+
+56
+00:03:29.060 --> 00:03:33.360
+vai preencher o nosso ticket de análise com aquela resposta lá preenchida.
+
+57
+00:03:33.700 --> 00:03:37.040
+Caso contrário, que tem algum erro,
+
+58
+00:03:37.180 --> 00:03:39.700
+ele vai dar que a decisão é rejected e falou que o
+
+59
+00:03:39.700 --> 00:03:44.920
+best match aqui é inválido ou teve algum problema com semantic miss.
+
+60
+00:03:45.460 --> 00:03:50.040
+E aqui, basicamente, é o bloco do cache da resposta,
+
+61
+00:03:50.400 --> 00:03:56.040
+que é exatamente o mesmo caminho que a gente dá um hit no cache semântico.
+
+62
+00:03:56.280 --> 00:03:57.520
+Então, basicamente,
+
+63
+00:03:57.660 --> 00:04:02.500
+eu trago se teve uma tentativa,
+
+64
+00:04:02.580 --> 00:04:07.100
+se ele deu o hit ou se não conseguiu dar o hit,
+
+65
+00:04:07.220 --> 00:04:11.040
+a decisão, se foi accepted ou não, o motivo.
+
+66
+00:04:11.740 --> 00:04:16.140
+O threshold que foi utilizado e aqui a similaridade, a distância,
+
+67
+00:04:16.280 --> 00:04:19.860
+o ID do cara e o input do texto que acabou trazendo.
+
+68
+00:04:20.040 --> 00:04:25.100
+Então, aqui é o bloco que a gente vai trazer no caso do cache semântico.
+
+69
+00:04:25.280 --> 00:04:30.220
+E agora aqui, basicamente, o candidato foi aceito e é válido. Então,
+
+70
+00:04:30.240 --> 00:04:34.220
+eu vou reaproveitar a resposta que foi salva sem chamar a IA.
+
+71
+00:04:34.320 --> 00:04:40.620
+Então, nesse momento é, eu tive o semantic result, ele não é em branco?
+
+72
+00:04:40.870 --> 00:04:44.050
+O que eu vou fazer? Eu dei um cache hit, certo?
+
+73
+00:04:44.290 --> 00:04:48.370
+Mas o cache hit que eu dei foi um semantic cache. Ele não foi exato,
+
+74
+00:04:48.410 --> 00:04:52.110
+porque eu fiz a busca no banco de dados, vi os candidatos,
+
+75
+00:04:52.170 --> 00:04:55.210
+peguei o meu best match, vi que esse cara passou do threshold,
+
+76
+00:04:55.530 --> 00:05:02.210
+ele passou do threshold, então peguei a informação dele, vi que eu tive a resposta,
+
+77
+00:05:02.470 --> 00:05:07.970
+e aí eu vou retornar esse cara aqui. A IA foi chamada? Não foi chamada,
+
+78
+00:05:08.010 --> 00:05:09.910
+porque a gente fez busca no banco de dados.
+
+79
+00:05:10.270 --> 00:05:12.870
+E a gente retorna ali a nossa requisição.
+
+80
+00:05:13.170 --> 00:05:14.450
+Agora, o que acontece?
+
+81
+00:05:14.890 --> 00:05:20.310
+A gente tem a situação que no cache semântico a coisa também não deu certo.
+
+82
+00:05:20.450 --> 00:05:23.590
+Ou seja, ele não encontrou nenhum cara no cache semântico.
+
+83
+00:05:23.690 --> 00:05:27.270
+Então, o que vai acontecer? Eu vou chamar a IA aqui para mim,
+
+84
+00:05:27.330 --> 00:05:30.030
+certo? Então, eu estou dando um invoke ali com o LangChain.
+
+85
+00:05:30.850 --> 00:05:36.890
+Somei uma chamada e vou guardar essa chamada no meu cache local.
+
+86
+00:05:37.560 --> 00:05:40.400
+Eu não estou salvando ainda no banco de dados. Preste atenção,
+
+87
+00:05:40.580 --> 00:05:44.140
+galera. Então, eu estou salvando ele, a fingerprint dele,
+
+88
+00:05:44.320 --> 00:05:47.660
+ali na minha memória. Não estou salvando no banco de dados ainda.
+
+89
+00:05:48.020 --> 00:05:50.260
+De qualquer forma, ele vai dar um cache miss.
+
+90
+00:05:50.880 --> 00:05:54.920
+E você vai perceber, então, que como ele deu um cache miss,
+
+91
+00:05:55.060 --> 00:05:56.840
+ele vai trazer o resultado,
+
+92
+00:05:57.080 --> 00:05:59.520
+mas teve que chamar a IA aqui para a gente.
+
+93
+00:05:59.700 --> 00:06:03.460
+E aí você vai ver que o source é AI model. Então, eu tenho três sources.
+
+94
+00:06:04.040 --> 00:06:07.750
+AI model, quando eu tive que chamar a IA. Eu tenho semantic cache,
+
+95
+00:06:07.990 --> 00:06:12.070
+quando eu tive que fazer a busca no banco de dados e consegui,
+
+96
+00:06:12.090 --> 00:06:15.010
+e eu tenho o exec cache,
+
+97
+00:06:15.430 --> 00:06:17.710
+que é quando ele pegou da memória o fingerprint
+
+98
+00:06:17.710 --> 00:06:20.710
+e bateu exatamente como é que ali funcionou.
+
+99
+00:06:21.010 --> 00:06:24.690
+Então, o que acontece? Se eu chegar agora aqui no meu teste .http,
+
+100
+00:06:24.710 --> 00:06:29.010
+eu posso ter os meus pontos aqui.
+
+101
+00:06:29.110 --> 00:06:33.690
+Deixa eu dar um Enter aqui, vamos lá. Tenho dúvidas sobre cobrança, pode me ajudar?
+
+102
+00:06:34.350 --> 00:06:39.600
+Então, mandei aqui uma request aqui para esse cara, e ele deu um cache miss,
+
+103
+00:06:39.820 --> 00:06:43.780
+a IA foi chamada. Ou seja, semantic cache foi rejeitado,
+
+104
+00:06:43.880 --> 00:06:49.160
+a similaridade deu 0.4, o threshold é 0.9, chamou a IA sim,
+
+105
+00:06:49.400 --> 00:06:53.400
+teve uma chamada da IA, e a categoria foi billing aqui para mim.
+
+106
+00:06:54.000 --> 00:06:57.040
+Agora eu vou fazer uma segunda chamada,
+
+107
+00:06:57.100 --> 00:07:00.440
+e nesse caso tem que retornar como exec cache. Então,
+
+108
+00:07:00.500 --> 00:07:02.140
+porque a pergunta é exatamente a mesma.
+
+109
+00:07:02.220 --> 00:07:05.160
+Então eu vou dar um Send Request, e aqui, olha só.
+
+110
+00:07:06.560 --> 00:07:09.980
+Cache exato, a IA não foi chamada, tenho dúvidas,
+
+111
+00:07:09.980 --> 00:07:13.000
+não chamou a IA, então ele bateu direto. Por quê?
+
+112
+00:07:13.060 --> 00:07:14.740
+Porque a primeira vez ele chamou a IA,
+
+113
+00:07:14.760 --> 00:07:19.740
+e depois disso ele guardou essa chave ali para a gente.
+
+114
+00:07:20.270 --> 00:07:26.810
+Aí nós temos a outra situação, que eu vou incluir o embedding ali no banco de dados.
+
+115
+00:07:27.730 --> 00:07:30.890
+Aqui eu consigo olhar meu config, eu consigo ver que tem o meu banco de dados,
+
+116
+00:07:31.150 --> 00:07:34.990
+consigo ver que o meu status no meu banco de dados está tudo ok.
+
+117
+00:07:36.250 --> 00:07:40.070
+E agora aqui eu posso criar os itens semânticos aqui, né?
+
+118
+00:07:40.170 --> 00:07:42.730
+Que é como que eu cancelo a minha assinatura.
+
+119
+00:07:43.470 --> 00:07:45.350
+Eu tenho um cara que eu vou criar um outro
+
+120
+00:07:45.350 --> 00:07:47.690
+cara manual que é quero cancelar meu plano.
+
+121
+00:07:47.990 --> 00:07:52.250
+Está aqui também. E eu vou criar uma busca.
+
+122
+00:07:52.630 --> 00:07:55.390
+Aqui eu tenho aquela minha busca do cache semântico, né?
+
+123
+00:07:55.870 --> 00:08:00.050
+que a gente fez ali no passado, mas agora, o que acontece?
+
+124
+00:08:01.490 --> 00:08:06.250
+É o seguinte, quando a gente vai fazer as nossas análises dos tickets,
+
+125
+00:08:06.610 --> 00:08:13.310
+olha só o que vai acontecer. Eu tenho aqui, preciso cancelar o meu plano. Então,
+
+126
+00:08:13.390 --> 00:08:18.850
+eu vou dar um Send Request, e olha só, semantic hit e a não chamada.
+
+127
+00:08:19.090 --> 00:08:24.690
+O que isso significa? Ele não tinha o fingerprint na memória, mas ele...
+
+128
+00:08:25.290 --> 00:08:27.290
+conseguiu buscar no banco de dados,
+
+129
+00:08:27.530 --> 00:08:32.290
+viu que a similaridade era de 0.94, ou seja, foi aceito,
+
+130
+00:08:32.370 --> 00:08:38.070
+a IA não foi chamada e eu tive o cache hit. Mas o cache hit não foi na memória,
+
+131
+00:08:38.090 --> 00:08:43.150
+foi por similaridade ou foi por busca semântica ali no nosso caso.
+
+132
+00:08:43.410 --> 00:08:46.050
+Se eu coloco aqui, preciso cancelar meu plano agora aqui,
+
+133
+00:08:46.170 --> 00:08:47.910
+mas olha só o que eu vou fazer.
+
+134
+00:08:48.050 --> 00:08:51.770
+Está vendo o threshold que eu vou colocar? Eu vou colocar de 0.99.
+
+135
+00:08:53.320 --> 00:08:55.600
+Então, o threshold é ali altíssimo agora.
+
+136
+00:08:55.800 --> 00:08:59.380
+E agora eu vou mandar a mesma pergunta. Preciso cancelar meu plano.
+
+137
+00:09:00.490 --> 00:09:01.770
+Olha o que vai acontecer.
+
+138
+00:09:02.490 --> 00:09:06.550
+Ele deu um cache miss na chamada. Por quê? Porque o cara,
+
+139
+00:09:06.800 --> 00:09:12.880
+o semantic cache, deu como rejeitado. Porque a similaridade dele era 0.94.
+
+140
+00:09:13.560 --> 00:09:17.740
+E o threshold que eu tinha colocado aqui era 0.99. Então,
+
+141
+00:09:17.800 --> 00:09:23.240
+ele teve que chamar de novo a IA para trazer a resposta ali que eu estava querendo.
+
+142
+00:09:23.420 --> 00:09:27.120
+Então, essa aí é a grande diferença, galera.
+
+143
+00:09:27.380 --> 00:09:29.440
+Você viu que conforme eu mudo a régua,
+
+144
+00:09:29.480 --> 00:09:34.260
+ele vai trazer ou não a resposta ou ele teve que chamar a IA ou não.
+
+145
+00:09:34.600 --> 00:09:37.620
+Agora, uma coisa somente para lembrar para você é que
+
+146
+00:09:37.620 --> 00:09:40.040
+no momento que eu fiz essa busca agora aqui...
+
+147
+00:09:40.350 --> 00:09:44.830
+Eu não salvei isso no banco de dados, esse resultado no banco de dados.
+
+148
+00:09:44.990 --> 00:09:47.250
+Só estou salvando ali na memória. Então,
+
+149
+00:09:47.270 --> 00:09:49.930
+lembrando as camadas que eu tenho. Eu tenho a memória,
+
+150
+00:09:49.950 --> 00:09:55.270
+nesse nosso caso, eu tenho a IA, a chamada,
+
+151
+00:09:55.350 --> 00:09:57.310
+E eu tenho a semente que também.
+
+152
+00:09:57.470 --> 00:10:00.670
+Nesse caso, ele chamou a IA,
+
+153
+00:10:00.750 --> 00:10:05.110
+mas o semantic cache não foi, como se diz...
+
+154
+00:10:06.170 --> 00:10:07.910
+gravado no banco de dados ainda,
+
+155
+00:10:08.090 --> 00:10:11.130
+A gente vai fazer isso nos nossos próximos vídeos. Vamos nessa!
+

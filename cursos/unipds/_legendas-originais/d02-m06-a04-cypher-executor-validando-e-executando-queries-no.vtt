@@ -1,0 +1,1354 @@
+WEBVTT
+
+00:00:08.240 --> 00:00:11.380
+Nessa aula, você vai criar o nosso orquestrador
+
+00:00:11.679 --> 00:00:13.519
+pra gente definir qual passo a gente tem
+
+00:00:13.519 --> 00:00:15.045
+que ir depois, e a gente ficar ali
+
+00:00:15.045 --> 00:00:17.445
+no loop pra 1 certo ponto gerando as
+
+00:00:17.445 --> 00:00:20.645
+nossas, executando os nossos resultados e mantendo eles
+
+00:00:20.645 --> 00:00:22.485
+em memória pra que ao final a gente
+
+00:00:22.485 --> 00:00:24.724
+possa responder o nosso usuário. Então sem perder
+
+00:00:24.724 --> 00:00:27.160
+tempo já vamos pra nossa aplicação e vamos
+
+00:00:27.220 --> 00:00:29.619
+implementálo. Então lembra lá no graph né? Lembra
+
+00:00:29.619 --> 00:00:30.740
+qual que é a ordem que a gente
+
+00:00:30.740 --> 00:00:34.760
+está executando? Estamos agora então, passamos pelo Planner,
+
+00:00:35.059 --> 00:00:38.340
+passamos pelo generator aqui, agora a gente vem,
+
+00:00:38.340 --> 00:00:41.220
+e vamos trabalhar no nosso executor, ou seja,
+
+00:00:41.220 --> 00:00:44.235
+depois do executor, a gente vai cair nesse
+
+00:00:44.235 --> 00:00:46.795
+nosso fluxo condicional aqui então vamos lá pro
+
+00:00:46.795 --> 00:00:50.155
+nosso executor repara que na aula anterior eu
+
+00:00:50.155 --> 00:00:52.155
+já coloquei muito step falso aqui, porque ele
+
+00:00:52.155 --> 00:00:54.635
+vai controlar muito dos nossos status agora mas
+
+00:00:54.635 --> 00:00:57.720
+é preparar o nosso loop infinito. Então primeiro,
+
+00:00:57.720 --> 00:00:59.320
+a primeira coisa que eu vou fazer é,
+
+00:00:59.320 --> 00:01:01.320
+já temos 1 query de banco de dados,
+
+00:01:01.320 --> 00:01:02.520
+a gente já vai mudar pro banco de
+
+00:01:02.520 --> 00:01:05.160
+dados e tentar executar, se não funcionou, a
+
+00:01:05.160 --> 00:01:07.080
+gente sabe que essa quarta está ruim, vamos
+
+00:01:07.080 --> 00:01:09.720
+incrementar o nosso contador, passar pro próximo nó
+
+00:01:09.720 --> 00:01:12.835
+e tentar ir pra próxima quarta. Beleza? Então
+
+00:01:12.835 --> 00:01:14.675
+vamos fazer o seguinte, vamos criar já 1
+
+00:01:14.675 --> 00:01:17.315
+função bonitona, cima de tudo aqui, pra gente
+
+00:01:17.315 --> 00:01:19.555
+poder trabalhar com nosso projeto. Então vou criar
+
+00:01:19.555 --> 00:01:27.250
+1 async function, execute, query. Ele vai receber
+
+00:01:27.250 --> 00:01:29.090
+a query como string né? Que é o
+
+00:01:29.090 --> 00:01:31.729
+nosso graph aí, nosso neof forj, e vai
+
+00:01:31.729 --> 00:01:33.890
+ser o neof forj service também, que é
+
+00:01:33.890 --> 00:01:37.825
+o nosso neof forj service. Então eu vou
+
+00:01:37.825 --> 00:01:40.145
+colocar 1 triquetes bonitão aqui pra gente já
+
+00:01:40.145 --> 00:01:43.585
+validar, vou verificar se essa query é válida
+
+00:01:43.585 --> 00:01:47.265
+então isvalidge, vai ser a weight neof forj
+
+00:01:47.265 --> 00:01:52.320
+service. Validate query, e a gente passa a
+
+00:01:52.320 --> 00:01:54.960
+quary, ou seja, ele vai verificar sintaxe, se
+
+00:01:54.960 --> 00:01:58.799
+tá valendo de executar qualquer coisa né? Se
+
+00:01:58.799 --> 00:02:01.375
+não for válida, aí já já tem que
+
+00:02:01.375 --> 00:02:03.055
+fazer a retentativa né cara? Já tem que
+
+00:02:03.055 --> 00:02:07.295
+sair fora, então dá 1 return results vai
+
+00:02:07.295 --> 00:02:12.990
+ser nu, errou, vai ser 1 vou colocar
+
+00:02:12.990 --> 00:02:15.010
+1 textinho aqui pra gente pra ficar bonitinho,
+
+00:02:17.150 --> 00:02:22.350
+então falhou a validação, senão, se tá válido,
+
+00:02:22.350 --> 00:02:24.230
+a gente já pode executar essa query, então
+
+00:02:24.230 --> 00:02:27.655
+eu vou colocar aqui results await inale for
+
+00:02:27.655 --> 00:02:32.935
+day service, ponto query, e aí a gente
+
+00:02:32.935 --> 00:02:35.254
+passa a query, ou seja validamos, está válida
+
+00:02:35.254 --> 00:02:37.415
+cara, manda lá pra ver se ele retorna
+
+00:02:37.415 --> 00:02:38.694
+os dados, e aí que a gente vê
+
+00:02:38.694 --> 00:02:43.980
+então, se vir, com resultados aí olha, se
+
+00:02:43.980 --> 00:02:46.060
+não tiver resultados na verdade, a gente já
+
+00:02:46.060 --> 00:02:49.739
+dá 1 return, e aí a gente passa
+
+00:02:49.739 --> 00:02:53.500
+aí o results, e eu vou colocar aqui
+
+00:02:53.500 --> 00:02:58.145
+erro no results found que pode acontecer né,
+
+00:02:58.145 --> 00:02:59.585
+pode ser que a pessoa faça 1 quarid
+
+00:02:59.585 --> 00:03:02.465
+válida, a quarid é válida, mas ela não
+
+00:03:02.465 --> 00:03:04.545
+retornou nada, então a gente só passa ali
+
+00:03:04.545 --> 00:03:06.145
+pra frente, eu vou passar como rare vazio
+
+00:03:06.145 --> 00:03:09.920
+pra gente saber que, deu certo, mas, não
+
+00:03:09.920 --> 00:03:14.000
+tem valores, senão a gente pode colocar 1
+
+00:03:14.000 --> 00:03:16.980
+logzão bonito aí pra falar que foi retornado
+
+00:03:17.040 --> 00:03:21.115
+com sucesso, a gente simplesmente retorna results, e
+
+00:03:21.115 --> 00:03:24.015
+a gente passa o erro como nub beleza?
+
+00:03:24.235 --> 00:03:26.075
+Então tem vários cenários né cara? Valida a
+
+00:03:26.075 --> 00:03:29.595
+query primeiro, validou a query? Executa ela, verifica
+
+00:03:29.595 --> 00:03:31.995
+se tem resultados, se tiver resultado, aí sim
+
+00:03:31.995 --> 00:03:34.180
+a gente manda pra frente. Eu vou colocar
+
+00:03:34.180 --> 00:03:38.100
+esse aqui olha também no nosso aqui embaixo
+
+00:03:38.100 --> 00:03:40.120
+olha, então eu vou colocar aqui por exemplo,
+
+00:03:43.459 --> 00:03:45.459
+pode ser o erro, então se tiver o
+
+00:03:45.459 --> 00:03:58.770
+erro, ponto message, ou, query fixecutions erro. Coloca
+
+00:03:58.770 --> 00:04:02.849
+só como opcional, tem que mandar só 1
+
+00:04:02.849 --> 00:04:06.130
+erro, passar 1 n aqui olha, só pra
+
+00:04:06.130 --> 00:04:08.530
+ele não encher o saco, então tá, vamos
+
+00:04:08.530 --> 00:04:10.370
+chamar e já vamos executar essa query e
+
+00:04:10.370 --> 00:04:12.370
+verificar se o nosso resultado tá como a
+
+00:04:12.370 --> 00:04:16.725
+gente espera, então lá embaixo, a gente já
+
+00:04:16.725 --> 00:04:18.805
+sabe que ele retorna 1 dupla né? Então
+
+00:04:18.805 --> 00:04:22.985
+passo igual, execute query, então vai ser state.Query,
+
+00:04:25.365 --> 00:04:31.396
+e o nosso neof forj service Ele vai
+
+00:04:32.043 --> 00:04:39.509
+reclamar? Que que ele está reclamando? Bom, eu
+
+00:04:39.509 --> 00:04:43.525
+vou assumir, só pra gente não ter mais
+
+00:04:43.525 --> 00:04:45.604
+validação de erro né? Vou pegar então o
+
+00:04:45.604 --> 00:04:53.145
+results, vou pegar o erro. Então, se tiver
+
+00:04:53.284 --> 00:05:01.190
+erro. E o nosso results é null, significa
+
+00:05:01.190 --> 00:05:04.570
+que foi 1 erro mesmo cara, não necessariamente
+
+00:05:04.710 --> 00:05:07.750
+retornou 1 array vazio, a gente vai fazer
+
+00:05:07.750 --> 00:05:11.264
+esse tratamento, e a gente simplesmente retorna aí
+
+00:05:11.485 --> 00:05:13.965
+que foi 1 sintaxe inválida e tem que
+
+00:05:13.965 --> 00:05:17.565
+tentar novamente beleza? A gente já sabe se
+
+00:05:17.565 --> 00:05:19.725
+deu certo ou se deu errado né? Aí
+
+00:05:19.725 --> 00:05:21.725
+a gente precisa fazer a nossa retentativa né
+
+00:05:21.725 --> 00:05:25.470
+cara? Vamos colocar 1 breakpoint aqui, e vamos
+
+00:05:25.470 --> 00:05:26.830
+ver se ele está chegando até aqui né?
+
+00:05:26.830 --> 00:05:28.350
+Porque a gente já fez bastante alteração no
+
+00:05:28.350 --> 00:05:30.830
+código e não atualizou o arquivo ainda nenhuma
+
+00:05:30.830 --> 00:05:33.630
+vez. Então ele vai tentar extrair aí a
+
+00:05:33.630 --> 00:05:36.125
+pergunta, eu quero que ele já caia direto
+
+00:05:36.125 --> 00:05:37.885
+aqui na nossa query olha, então ele passou
+
+00:05:37.885 --> 00:05:41.405
+pelo skinny, e agora ele caiu aqui, então
+
+00:05:41.405 --> 00:05:43.505
+olha, ele falou que ele não teve resultados
+
+00:05:43.565 --> 00:05:46.525
+olha, não teve resultados, e provavelmente ele vai
+
+00:05:46.525 --> 00:05:48.319
+ter que seguir, então, se for o erro,
+
+00:05:48.319 --> 00:05:49.680
+é ele vai cair no loop infinito aqui
+
+00:05:49.680 --> 00:05:51.759
+porque a gente esqueceu de colocar 1 o
+
+00:05:51.759 --> 00:05:55.759
+multif false né? Vou vou mandar seguir mas
+
+00:05:55.759 --> 00:05:57.759
+eu acho não, tá aqui não, acho que
+
+00:05:57.759 --> 00:06:00.440
+ele manteve. Beleza? Que que deve estar acontecendo?
+
+00:06:00.440 --> 00:06:01.919
+Eu acho que o nosso Sonyal forj a
+
+00:06:01.919 --> 00:06:03.495
+gente tem que rodar o seed né? Ela
+
+00:06:03.495 --> 00:06:05.095
+não tem nada lá no nosso banco de
+
+00:06:05.095 --> 00:06:07.575
+dados. Então a gente vai e roda o
+
+00:06:07.575 --> 00:06:11.575
+nosso seed. Então a gente vem aqui então
+
+00:06:11.575 --> 00:06:13.815
+vou dar o seed vou abrir o nosso
+
+00:06:13.815 --> 00:06:17.430
+Neal for J lá. E já vê que
+
+00:06:17.430 --> 00:06:18.550
+o banco de dados está lá né? O
+
+00:06:18.550 --> 00:06:21.349
+costudent estão tudo lá então verifica se está
+
+00:06:21.349 --> 00:06:23.830
+certinho agora a gente pode tentar simplesmente dar
+
+00:06:23.830 --> 00:06:25.669
+1 control s aí, e a gente vê
+
+00:06:25.669 --> 00:06:26.789
+se ele vai bater lá e ele tem
+
+00:06:26.789 --> 00:06:28.229
+que bater no banco de dados dessa vez,
+
+00:06:28.229 --> 00:06:32.384
+então eu parei esse cara aqui, então tá
+
+00:06:32.384 --> 00:06:34.544
+gerando a cyfer, tá no primeiro passo ainda
+
+00:06:34.544 --> 00:06:39.205
+repara, gerou, que que ele retornou? Retornou resultados
+
+00:06:39.264 --> 00:06:41.344
+aí, como 0 né? Que que foi a
+
+00:06:41.344 --> 00:06:43.419
+quarry que ele mandou, 1 coisa legal que
+
+00:06:43.419 --> 00:06:44.699
+a gente pode fazer né cara, a gente
+
+00:06:44.699 --> 00:06:47.659
+pode copiar esse projeto e esse texto inteiro
+
+00:06:47.659 --> 00:06:49.259
+olha, que ele pegou e jogar lá no
+
+00:06:49.259 --> 00:06:51.259
+Neo4J, eu acho que só tem que tirar
+
+00:06:51.259 --> 00:06:54.220
+essa string no final olha, essas aspas, coloca
+
+00:06:54.220 --> 00:06:56.685
+aqui em cima, e manda rodar de novo
+
+00:06:56.685 --> 00:06:59.505
+olha, então olha, simplesmente ele não encontrou, então
+
+00:06:59.725 --> 00:07:03.725
+clientes, estudantes que compraram o curso, vamos ver
+
+00:07:03.725 --> 00:07:10.170
+se essa quarta está inválida será que não
+
+00:07:10.170 --> 00:07:12.810
+tem nenhum aluno com curso comprado? Vamos ver
+
+00:07:12.810 --> 00:07:14.250
+se foi o meu if que eu fiz
+
+00:07:14.250 --> 00:07:17.050
+aqui em cima, então olha, válido a gente
+
+00:07:17.050 --> 00:07:23.305
+já sabe que é Ah não, retornou sim.
+
+00:07:23.305 --> 00:07:30.525
+Eu acho que é, 19, é na verdade,
+
+00:07:31.385 --> 00:07:32.905
+na verdade acho que eu esqueci de retornar
+
+00:07:32.905 --> 00:07:37.110
+os. Bom agora o results veio e olha
+
+00:07:37.110 --> 00:07:41.990
+retornou todos os os cursos aí, quantidade de
+
+00:07:41.990 --> 00:07:46.885
+clientes e assim por diante. Então aparentemente, vamos
+
+00:07:46.885 --> 00:07:48.965
+ver olha ele já bateu aqui de novo,
+
+00:07:48.965 --> 00:07:50.485
+vamos ver se nosso log ele vai aparecer
+
+00:07:50.485 --> 00:07:53.065
+alguma coisa olha, então simplesmente o nosso log
+
+00:07:53.205 --> 00:07:56.325
+retornou sim 10 resultados, então a primeira está
+
+00:07:56.325 --> 00:07:58.405
+funcionando, agora a gente só tem que fazer
+
+00:07:58.405 --> 00:08:00.379
+aí, caso ele dê problema né? E aí
+
+00:08:00.379 --> 00:08:01.580
+aqui vai ser 1 pouco mais difícil da
+
+00:08:01.580 --> 00:08:04.379
+gente testar isso, pra ver se ele vai
+
+00:08:04.379 --> 00:08:08.560
+tentar fazer 1 retentativa né? Então ó, se,
+
+00:08:08.939 --> 00:08:11.280
+se a nossa quantidade de tentativas for menor,
+
+00:08:12.955 --> 00:08:14.795
+que lá do nosso config né? Então vamos
+
+00:08:14.795 --> 00:08:19.215
+importar o config aí, max connection atemps, correction
+
+00:08:19.595 --> 00:08:23.695
+atemps, ele vai reclamar porque, ele é possivelmente
+
+00:08:23.755 --> 00:08:26.075
+1 se ele for 1 então, a gente
+
+00:08:26.075 --> 00:08:31.910
+fala que é 0, então se essa quantidade
+
+00:08:32.130 --> 00:08:34.210
+for mínima ainda, significa que a gente tem
+
+00:08:34.210 --> 00:08:37.970
+que fazer 1 retentativa né? Então simplesmente vou
+
+00:08:37.970 --> 00:08:39.890
+falar o seguinte irmão, você vai fazer 1
+
+00:08:39.890 --> 00:08:43.445
+retentativa aí mano, deu deu alguma quebrada, algum
+
+00:08:43.445 --> 00:08:44.325
+problema acho que na hora que a gente
+
+00:08:44.325 --> 00:08:46.005
+rodar os testes a gente vai conseguir ver
+
+00:08:46.005 --> 00:08:49.865
+isso aqui passando. Bom, pra refazer a tentativa,
+
+00:08:50.085 --> 00:08:52.405
+eu vou passar o validetion erro como nosso
+
+00:08:52.405 --> 00:08:55.445
+erro ou seja, não passou no svalid ele
+
+00:08:55.445 --> 00:08:57.860
+vai mandar pra frente essa mensagem, a gente
+
+00:08:57.860 --> 00:09:00.180
+vai mandar o nosso a nossa query original,
+
+00:09:00.180 --> 00:09:03.459
+então vai ser state original query, se for
+
+00:09:03.459 --> 00:09:05.380
+1 retentativa vai ter, se não tiver a
+
+00:09:05.380 --> 00:09:11.095
+gente só passa o state query. Needs correction,
+
+00:09:13.235 --> 00:09:16.675
+a gente passa como true beleza? Então aqui
+
+00:09:16.675 --> 00:09:18.195
+que ele vai fazer a retentativa, na hora
+
+00:09:18.195 --> 00:09:20.035
+que a gente dá esse return ele vai
+
+00:09:20.035 --> 00:09:21.795
+entrar pro lain graph o lain graph vai
+
+00:09:21.795 --> 00:09:24.115
+entender pra qual lugar que ele tem que
+
+00:09:24.115 --> 00:09:26.190
+passar então, a gente olhar lá no nosso
+
+00:09:26.190 --> 00:09:29.070
+graph a gente já tem essas variáveis de
+
+00:09:29.070 --> 00:09:31.470
+controle olha, a gente tem aqui ó, a
+
+00:09:31.470 --> 00:09:34.830
+nosso need needs correction ou seja ele se
+
+00:09:34.830 --> 00:09:36.670
+ele precisar de correção ele vai cair nesse
+
+00:09:36.670 --> 00:09:38.610
+outro nó que a gente não implementou ainda,
+
+00:09:38.995 --> 00:09:42.195
+senão ele vai tentar passar no cyfergenerator, se
+
+00:09:42.195 --> 00:09:44.355
+não, se não for de multitestep, ele vai
+
+00:09:44.355 --> 00:09:46.835
+passar direto pro último nói, que é o
+
+00:09:46.835 --> 00:09:50.195
+de resposta analítica, então cara tão bem rápido
+
+00:09:50.195 --> 00:09:52.675
+agora né? Agora ficou bem mais fácil da
+
+00:09:52.675 --> 00:09:55.990
+gente entender. Perfeito, vou quebrar umas linhas aqui
+
+00:09:55.990 --> 00:09:59.430
+pra ficar melhor, então esse cara tá dentro
+
+00:09:59.430 --> 00:10:02.069
+desse ifisão, então se ele tem que fazer
+
+00:10:02.069 --> 00:10:04.470
+1 1 retentativa ele vai cair nesse if,
+
+00:10:04.470 --> 00:10:06.149
+se não ele simplesmente vai retornar e falou
+
+00:10:06.149 --> 00:10:08.285
+ó deu buch aí, para tudo, porque a
+
+00:10:08.285 --> 00:10:10.385
+gente já fez todas as tentativas que deveria,
+
+00:10:11.005 --> 00:10:12.685
+e a gente não pode tentar de novo
+
+00:10:12.685 --> 00:10:15.345
+então realmente tem algum problema aí na query
+
+00:10:15.405 --> 00:10:19.245
+e vai acontecer alguma coisa né. Bom, a
+
+00:10:19.245 --> 00:10:21.405
+gente sempre começa a fazer por projetos aí,
+
+00:10:21.405 --> 00:10:23.380
+validando sempre o erro primeiro né? Então esse
+
+00:10:23.380 --> 00:10:25.779
+aqui foi a validação de erro, agora a
+
+00:10:25.779 --> 00:10:28.520
+gente vai pra validação de sucesso ou seja,
+
+00:10:28.660 --> 00:10:30.820
+a quarer foi executada com sucesso, ela é
+
+00:10:30.820 --> 00:10:32.980
+válida, a gente precisa decidir se tem mais
+
+00:10:32.980 --> 00:10:34.899
+passos que a gente tem que executar, e
+
+00:10:34.899 --> 00:10:37.275
+voltar lá pro land graphic e tudo mais,
+
+00:10:37.355 --> 00:10:39.055
+ou a gente tem que terminar por aqui.
+
+00:10:39.115 --> 00:10:41.515
+Beleza? Então a gente vai criar 1 lógica
+
+00:10:41.515 --> 00:10:45.115
+agora pra poder validar estes resultados, então salva
+
+00:10:45.115 --> 00:10:48.155
+aí só garante que continua funcionando, vamos ver
+
+00:10:48.155 --> 00:10:50.475
+só o nosso projeto aí, verifica que não
+
+00:10:50.475 --> 00:10:54.180
+tem nenhum erro. Então olha, gerou, trouxe os
+
+00:10:54.180 --> 00:11:02.580
+resultados pra mim, dá 1 f5 aí, me
+
+00:11:02.580 --> 00:11:05.055
+garante que ele vai terminar, meu caso acho
+
+00:11:05.055 --> 00:11:06.335
+que ele não terminou porque eu teria que
+
+00:11:06.335 --> 00:11:09.615
+passar 1 mult step né? Vamos ver se
+
+00:11:09.615 --> 00:11:14.735
+ele vai reclamar dos 25. Na verdade ele
+
+00:11:14.735 --> 00:11:18.030
+só retorna o os resultados né por fim.
+
+00:11:20.350 --> 00:11:21.550
+Bom, por enquanto é isso, que que a
+
+00:11:21.550 --> 00:11:22.990
+gente vai fazer então, vamos lidar com o
+
+00:11:22.990 --> 00:11:28.290
+caso de sucesso agora. Então se, ele for
+
+00:11:28.990 --> 00:11:31.550
+multestep ou seja, tem que executar mais vezes
+
+00:11:31.550 --> 00:11:34.765
+né, mais queries aí, se ele tem realmente
+
+00:11:34.765 --> 00:11:37.485
+sub questions né? Então ou seja, realmente tem
+
+00:11:37.485 --> 00:11:40.045
+mais questões aí que ele precisa trabalhar, e,
+
+00:11:40.045 --> 00:11:42.445
+se o step que a gente está, então
+
+00:11:42.445 --> 00:11:48.620
+o state curent step, for diferente de undefined
+
+00:11:49.720 --> 00:11:51.400
+Então se for, pra isso eu vou até
+
+00:11:51.400 --> 00:11:53.640
+criar 1 função aqui mais bonitinha pra gente
+
+00:11:53.640 --> 00:11:57.080
+chamar ela então eu vou chamar ela de
+
+00:11:57.080 --> 00:12:00.515
+handle multiprogression, multi step progression né? Pra gente
+
+00:12:00.515 --> 00:12:01.995
+fazer isso, eu acho que ficaria melhor se
+
+00:12:01.995 --> 00:12:04.115
+a gente tivesse até exportado pra 1, pra
+
+00:12:04.115 --> 00:12:06.115
+1 outro fluxo né? Mas tá tudo bem,
+
+00:12:06.115 --> 00:12:08.915
+então vai ser o graph stage, vou passar
+
+00:12:08.915 --> 00:12:13.170
+também o results, e é isso por enquanto.
+
+00:12:13.170 --> 00:12:14.770
+Que que a gente vai fazer então? Vamos
+
+00:12:14.770 --> 00:12:17.570
+pegar então os resultados né? Vamos agregar esses
+
+00:12:17.570 --> 00:12:19.890
+resultados ou seja, tá passando nas queries cara?
+
+00:12:19.890 --> 00:12:21.730
+Toda vez que passou na query a gente
+
+00:12:21.730 --> 00:12:23.890
+guarda esse valor da query, pra gente poder
+
+00:12:23.890 --> 00:12:26.310
+passar pra frente né? Então vai ser updatege,
+
+00:12:26.865 --> 00:12:35.904
+sub então vai ser igual, então ele vai
+
+00:12:35.904 --> 00:12:37.584
+pegar já o que que tem no estado
+
+00:12:37.584 --> 00:12:45.779
+né? Então ele pode reclamar aqui, falando que
+
+00:12:46.079 --> 00:12:49.680
+que pode ser nulo, tá falando que pode
+
+00:12:49.680 --> 00:12:51.279
+ser nulo né? Então eu vou passar 1
+
+00:12:51.279 --> 00:12:57.265
+arraray, e vou passar o nosso results também,
+
+00:12:57.265 --> 00:13:00.725
+então basicamente eu vou esses 2 comandos aí,
+
+00:13:01.505 --> 00:13:04.305
+perfeito? Que mais? Agora a gente tem que
+
+00:13:04.305 --> 00:13:07.090
+incrementar o next step né? Então, next step
+
+00:13:07.090 --> 00:13:09.590
+vai ser quem? Vai ser o step, crunch
+
+00:13:11.410 --> 00:13:14.290
+step, mais 1, acho que vai reclamar também
+
+00:13:14.290 --> 00:13:18.370
+que pode ser 1 definage, se for o
+
+00:13:18.370 --> 00:13:23.635
+primeiro, ele simplesmente passa 1 aí. Agora eu
+
+00:13:23.635 --> 00:13:25.635
+vou criar também o nosso estado né? Então
+
+00:13:25.635 --> 00:13:28.055
+aqui no graph state já tem algumas propriedades,
+
+00:13:28.595 --> 00:13:30.515
+eu já vou criar elas aqui também, então
+
+00:13:30.515 --> 00:13:35.030
+vai ser 1 multy step state é mano
+
+00:13:35.030 --> 00:13:36.690
+o negócio vai complicando né cara? É bastante
+
+00:13:36.910 --> 00:13:42.770
+coisa. Vai ser quem? Vai ser o nosso.
+
+00:13:46.985 --> 00:13:49.785
+Vai ser o updated subrezult, por quê? Porque
+
+00:13:49.785 --> 00:13:51.545
+a gente vai sempre incrementando né? A gente
+
+00:13:51.545 --> 00:13:53.785
+passa o o que está na nossa mão
+
+00:13:53.785 --> 00:14:00.310
+e o próximo né? O curry step, na
+
+00:14:00.310 --> 00:14:03.610
+verdade aqui é next step né? Então next
+
+00:14:03.990 --> 00:14:05.750
+step, na verdade o currynt vai ser o
+
+00:14:05.750 --> 00:14:11.450
+né? Currynt step vai ser 0E0 needs correction
+
+00:14:16.325 --> 00:14:19.845
+correction vai ser a false. Então qual que
+
+00:14:19.845 --> 00:14:21.445
+é o plano aqui? Pô, esse caso é
+
+00:14:21.445 --> 00:14:22.885
+o de sucesso né? Então a gente tá
+
+00:14:22.885 --> 00:14:24.725
+falando putz, eu já peguei 1 1 resultado
+
+00:14:24.725 --> 00:14:26.630
+do banco de dados, agora eu só tenho
+
+00:14:26.630 --> 00:14:28.890
+que incrementar pra ele fazer a próxima pergunta,
+
+00:14:29.110 --> 00:14:32.470
+até chegar na última. Vou colocar aqui 1
+
+00:14:32.470 --> 00:14:34.550
+umas variáveis só mais pra pra gente usar
+
+00:14:34.550 --> 00:14:36.490
+nos logs, então vai ser o tutorial staffs,
+
+00:14:37.110 --> 00:14:45.865
+state sub questions ponto length ou 0, então
+
+00:14:46.404 --> 00:14:50.004
+vou colocar aí que basicamente esse step foi
+
+00:14:50.004 --> 00:14:52.425
+foi feito com sucesso né? Então aqui embaixo,
+
+00:14:53.320 --> 00:14:59.880
+lá dentro do nosso if, vou colocar aqui
+
+00:14:59.880 --> 00:15:04.220
+const ops vou colocar aqui olha const multestep
+
+00:15:04.920 --> 00:15:07.425
+state vai ser o nosso progression, que vai
+
+00:15:07.425 --> 00:15:12.545
+receber o stage, e o nosso results. E
+
+00:15:12.545 --> 00:15:14.305
+se o results estiver nu, que não vai
+
+00:15:14.305 --> 00:15:15.505
+estar nu né? A gente já tá fazendo
+
+00:15:15.505 --> 00:15:19.840
+a validação dele é nu ali, acho que
+
+00:15:19.840 --> 00:15:21.460
+a gente vai ter que colocar como n,
+
+00:15:22.880 --> 00:15:24.320
+porque como a gente não tem 1 tipo
+
+00:15:24.320 --> 00:15:26.260
+de dado do que que retorna esses results,
+
+00:15:27.200 --> 00:15:31.060
+acho que ele vai reclamar. Beleza? É isso.
+
+00:15:33.165 --> 00:15:34.204
+Deixa eu ver se ele não vai reclamar,
+
+00:15:34.204 --> 00:15:35.725
+é tem que passar, forçar que vai ter
+
+00:15:35.725 --> 00:15:39.644
+results. E aí a gente simplesmente retorna ele,
+
+00:15:39.644 --> 00:15:44.445
+então vai retornar o nosso multistep stage, que
+
+00:15:44.445 --> 00:15:46.765
+ele vai simplesmente ter alteração aí do nosso
+
+00:15:46.765 --> 00:15:51.620
+cara. Tá beleza, porque acho que aqui a
+
+00:15:51.620 --> 00:15:53.300
+gente não tem retorno nenhum né? Por enquanto
+
+00:15:53.300 --> 00:15:54.500
+a gente não retornou nada, então ele vai
+
+00:15:54.500 --> 00:15:56.740
+ficar reclamando, deixa ele retornar, deixa ele reclamar
+
+00:15:56.740 --> 00:15:59.460
+aí, vamos trabalhar nesse aqui por enquanto, então
+
+00:15:59.460 --> 00:16:00.660
+por enquanto ele tá no detalhe, a pessoa
+
+00:16:00.660 --> 00:16:02.205
+que está embaixo ele tá reclamando, mas a
+
+00:16:02.205 --> 00:16:04.925
+gente já sabe que já incrementou o step,
+
+00:16:04.925 --> 00:16:06.785
+então a gente precisa ir pra próxima tarefa.
+
+00:16:07.165 --> 00:16:09.345
+Aqui em cima, eu vou criar 1 função,
+
+00:16:09.885 --> 00:16:12.545
+bem legal só pra gente verificar se precisa
+
+00:16:12.605 --> 00:16:14.765
+de mais passos, então vai ser esse has
+
+00:16:14.765 --> 00:16:17.680
+more Steps aí, e ele vai verificar se
+
+00:16:17.680 --> 00:16:19.920
+ele é muito step, se ele tem sub
+
+00:16:19.920 --> 00:16:25.040
+questions né? Length, e se o curght step
+
+00:16:25.040 --> 00:16:27.680
+for igual undefined a gente nunca definiu ele
+
+00:16:27.680 --> 00:16:29.760
+como undefined ainda né? Então vamos chamar ele
+
+00:16:29.760 --> 00:16:35.895
+aqui embaixo, ou seja, eu já passei, então
+
+00:16:35.895 --> 00:16:37.975
+do rasmour Steps aqui, na verdade a gente
+
+00:16:37.975 --> 00:16:41.255
+vai fazer o seguinte, vamos passar mergeado, o
+
+00:16:41.255 --> 00:16:43.035
+valor que a gente já tem do state,
+
+00:16:43.410 --> 00:16:44.850
+mais o valor que a gente tem do
+
+00:16:44.850 --> 00:16:47.970
+multistep stage, que vai ser o nosso estágio
+
+00:16:47.970 --> 00:16:49.810
+final, então qual que é a ideia? Com
+
+00:16:49.810 --> 00:16:52.149
+o valor que a gente já incrementou aqui,
+
+00:16:52.209 --> 00:16:55.410
+a gente vai verificar se ele precisa, ou
+
+00:16:55.410 --> 00:16:57.465
+se ele tem mais passos né? Ou seja,
+
+00:16:57.785 --> 00:17:01.305
+se ele ainda tem aí, passos a rodar,
+
+00:17:01.305 --> 00:17:03.065
+ou seja, se tem mais, se tem 3
+
+00:17:03.065 --> 00:17:05.545
+questions aqui, e o step dele já é
+
+00:17:05.545 --> 00:17:07.625
+o número 3, significa que ele vai retornar
+
+00:17:07.625 --> 00:17:10.905
+falso, ele não precisa retornar mais passos, mas
+
+00:17:10.905 --> 00:17:12.905
+se sim, se ele tem mais tarefas né,
+
+00:17:12.905 --> 00:17:16.179
+mais execuções pra fazer, a gente vai continuando.
+
+00:17:16.480 --> 00:17:18.000
+E aí a gente só retorna o nosso
+
+00:17:18.000 --> 00:17:20.419
+state, então vou dar 1 console ponto log
+
+00:17:22.399 --> 00:17:24.980
+Vou colocar 1 logzinho bonitinho aí pra gente
+
+00:17:25.839 --> 00:17:27.679
+manter, então ele vai se mover pro próximo
+
+00:17:27.679 --> 00:17:32.795
+estado, e ele retorna o multistep stage. Perfeito?
+
+00:17:32.795 --> 00:17:34.235
+Então a gente já sabe qual que é
+
+00:17:34.235 --> 00:17:35.595
+o passo que ele vai estar, então se
+
+00:17:35.595 --> 00:17:37.035
+ele tava no 1, na próxima vez que
+
+00:17:37.035 --> 00:17:39.195
+ele cair aqui, ele vai estar como 2,
+
+00:17:39.195 --> 00:17:42.890
+e assim por diante. Bom, se não tem
+
+00:17:42.890 --> 00:17:45.130
+mais staffs pra rodar, a gente só coloca
+
+00:17:45.130 --> 00:17:47.370
+o log aí que tudo foi completo, e
+
+00:17:47.370 --> 00:17:51.130
+a gente retorna também o nosso multistep stage
+
+00:17:51.130 --> 00:17:53.850
+bastante coisa né cara? Bastante coisa, mas é
+
+00:17:53.850 --> 00:17:56.670
+programação né cara, é a parte mais difícil
+
+00:17:56.914 --> 00:17:59.554
+é controlar o estado, é fazer retentativas e
+
+00:17:59.554 --> 00:18:01.635
+assim por diante, e ai ai vai fazendo
+
+00:18:01.635 --> 00:18:04.515
+o resto pra gente. Então agora a gente
+
+00:18:04.515 --> 00:18:06.355
+volta lá embaixo, onde esse cara tá sendo
+
+00:18:06.355 --> 00:18:09.154
+usado, e olha repara que já não tá
+
+00:18:09.154 --> 00:18:10.755
+dando mais erro né, ele já tá retornando
+
+00:18:10.755 --> 00:18:16.850
+multestep state certinho, então se for, a gente
+
+00:18:16.850 --> 00:18:19.970
+já tem aqui pra ele incrementar, senão o
+
+00:18:19.970 --> 00:18:21.409
+que que a gente faz? Putz, a gente
+
+00:18:21.409 --> 00:18:23.250
+tem 1 outra validação que é quando tem
+
+00:18:23.250 --> 00:18:25.169
+dado que veio vazio né? Então se o
+
+00:18:25.169 --> 00:18:30.554
+results ponto length for vazio cara, aí a
+
+00:18:30.554 --> 00:18:31.914
+gente tem 1 outra coisa aí, tem que
+
+00:18:31.914 --> 00:18:33.835
+parar o processo né? Falar putz mano a
+
+00:18:33.835 --> 00:18:36.155
+gente não encontrou, o dado no banco de
+
+00:18:36.155 --> 00:18:37.835
+dados então a query tava certa, mas o
+
+00:18:37.835 --> 00:18:42.010
+banco de dados está vazio, Então db results,
+
+00:18:43.510 --> 00:18:47.050
+e eu vou colocar 1 erro, nodes outs
+
+00:18:47.670 --> 00:18:50.870
+found Beleza então, se ele é do tipo
+
+00:18:50.870 --> 00:18:54.170
+simples, ele não deu erro, ele tem valores,
+
+00:18:54.310 --> 00:18:56.924
+ele não é multistep, aí a gente retorna
+
+00:18:56.924 --> 00:18:59.005
+aí o dado final né cara? Então o
+
+00:18:59.005 --> 00:19:01.105
+dado final é quem? É o db results,
+
+00:19:02.044 --> 00:19:07.005
+então vai ser o nosso results, o needs
+
+00:19:07.005 --> 00:19:11.200
+correction, a gente passa aí com o false,
+
+00:19:13.500 --> 00:19:14.860
+e acho que agora a gente nem precisa
+
+00:19:14.860 --> 00:19:18.480
+mais desse multi stage aí, vacilando pelo gente.
+
+00:19:19.340 --> 00:19:22.195
+Então beleza, bastante coisa, vamos colocar 1 pra
+
+00:19:22.195 --> 00:19:23.955
+gente ver como é que essa parada vai
+
+00:19:23.955 --> 00:19:26.115
+funcionar, e a gente já segue pra próxima
+
+00:19:26.115 --> 00:19:28.755
+aula então vou salvar hein, vê aí se
+
+00:19:28.755 --> 00:19:30.675
+seu log está bonitão, vê se ele está
+
+00:19:30.675 --> 00:19:32.835
+parando aí hein, e a gente vai verificando
+
+00:19:32.835 --> 00:19:37.500
+em cima dos valores. Então vamos lá, ele
+
+00:19:37.500 --> 00:19:40.540
+trouxe os results certo? Ele é multi step?
+
+00:19:40.540 --> 00:19:43.980
+Ele é multi step, então eu já vou
+
+00:19:43.980 --> 00:19:46.160
+passar, já vou dando os F 10 aqui,
+
+00:19:46.795 --> 00:19:50.075
+ele vai verificar ele agora a, o nosso
+
+00:19:50.075 --> 00:19:52.875
+multestep progression dele, então repara olha, ele ele
+
+00:19:52.875 --> 00:19:56.475
+atualizou sim, o carnt step tá certinho, ele
+
+00:19:56.475 --> 00:19:58.955
+trouxe os os bancos de dados aqui dessa
+
+00:19:58.955 --> 00:20:01.559
+query, e trouxe os subresultados também, não precisa
+
+00:20:01.559 --> 00:20:04.380
+de correção porque não deu problema na nossa
+
+00:20:04.679 --> 00:20:09.980
+query então beleza, vai entrar aí, 9 5,
+
+00:20:10.840 --> 00:20:13.000
+então agora repara agora ele foi pro 2
+
+00:20:13.000 --> 00:20:15.225
+mano, a lá foi de novo agora, então
+
+00:20:15.385 --> 00:20:17.225
+repara o que que tá acontecendo né cara?
+
+00:20:17.225 --> 00:20:20.664
+Agora ficou muito doido, agora ele tá no
+
+00:20:20.664 --> 00:20:22.905
+outro passo mas vamos só entrar aqui no
+
+00:20:22.905 --> 00:20:25.225
+gráfico pra não ficar confuso isso né? Porque
+
+00:20:25.225 --> 00:20:28.269
+agora, tá 1 pouco mais automático, Então repara,
+
+00:20:28.490 --> 00:20:31.049
+no momento que a gente caiu no nosso
+
+00:20:31.049 --> 00:20:33.370
+projeto aqui né cara, nas fases dele, ele
+
+00:20:33.370 --> 00:20:35.450
+vai ter que ficar circulando aqui, então o
+
+00:20:35.450 --> 00:20:38.970
+planner gerou 3 estepes, o generator vai gerar
+
+00:20:38.970 --> 00:20:41.365
+essa query, e o executor aqui vai ver
+
+00:20:41.365 --> 00:20:43.765
+se ela tá válida e incrementar ali o
+
+00:20:43.765 --> 00:20:46.485
+contador então ele vai passar por esses 3
+
+00:20:46.485 --> 00:20:49.765
+aqui 3 vezes e aí sempre que ele
+
+00:20:49.765 --> 00:20:52.085
+tiver nesse cara aqui a gente tem esse
+
+00:20:52.085 --> 00:20:54.809
+essa função que vai validar se o valor
+
+00:20:54.809 --> 00:20:57.370
+está correto ou não, então olha que bacana,
+
+00:20:57.370 --> 00:20:59.770
+ele vai verificar se precisa de correção então
+
+00:20:59.770 --> 00:21:01.610
+a gente está falando que deu certo então
+
+00:21:01.610 --> 00:21:04.410
+não precisa de correção, então já pularia daqui
+
+00:21:04.410 --> 00:21:06.030
+né a gente já está passando como false,
+
+00:21:06.154 --> 00:21:08.255
+a gente sabe que ele é ele é
+
+00:21:08.554 --> 00:21:10.235
+nesse caso então toda vez ele está passando
+
+00:21:10.235 --> 00:21:12.975
+ali, ele tem questões e ele não está
+
+00:21:13.115 --> 00:21:16.235
+ainda, e se a quantidade de step dele
+
+00:21:16.235 --> 00:21:18.475
+for menor que a quantidade de questões, ele
+
+00:21:18.475 --> 00:21:20.820
+vai sempre bater nesse gerador então repara, ele
+
+00:21:20.820 --> 00:21:22.659
+vai lá, foi a primeira, foi a segunda,
+
+00:21:22.659 --> 00:21:25.620
+foi a terceira, aí sim na terceira ele
+
+00:21:25.620 --> 00:21:28.740
+vai cair aqui no nosso analisador de respostas
+
+00:21:28.740 --> 00:21:31.799
+então faz a tentativa não só em casos
+
+00:21:31.940 --> 00:21:33.779
+de erro né? Então ó vou mandar seguir
+
+00:21:33.779 --> 00:21:35.715
+aqui, a gente já vai ver que que
+
+00:21:35.715 --> 00:21:38.115
+tá no nosso mult estágio aqui olha, então
+
+00:21:38.115 --> 00:21:40.515
+tá com 2, e eu vou dar 1
+
+00:21:40.515 --> 00:21:43.075
+F5 pra gente ver, então repara por enquanto
+
+00:21:43.075 --> 00:21:44.915
+a gente só tá agregando valor né? Estamos
+
+00:21:44.915 --> 00:21:47.395
+agregando valor de memória, fazendo várias e várias
+
+00:21:47.395 --> 00:21:50.380
+perguntas, pra gente jogar pra AI depois. Então
+
+00:21:50.380 --> 00:21:53.340
+beleza, que que é esse cara agora? Agora,
+
+00:21:53.340 --> 00:21:57.100
+eu tenho, o multistep dele agora que que
+
+00:21:57.100 --> 00:22:00.480
+é? Ele já tem o carnt step 3,
+
+00:22:00.780 --> 00:22:02.700
+não precisa de correção, a gente já tem
+
+00:22:02.700 --> 00:22:05.200
+todos os resultados que ele retornou aqui olha,
+
+00:22:05.695 --> 00:22:07.615
+tudo quanto é informação que a IA vai
+
+00:22:07.615 --> 00:22:10.015
+poder usar depois, e acredito que agora ele
+
+00:22:10.015 --> 00:22:13.535
+vai cair no bloco lá do analítico. Então
+
+00:22:13.535 --> 00:22:16.415
+não gerou resposta nenhuma, mas ele bateu as
+
+00:22:16.415 --> 00:22:19.860
+3 vezes o nosso projeto. Perfeito? Então ele
+
+00:22:19.860 --> 00:22:22.020
+tá incrementando certinho, a gente só precisa ver
+
+00:22:22.020 --> 00:22:23.700
+depois se ele vai mandar o valor certo
+
+00:22:23.700 --> 00:22:25.860
+pra nós 100 AI, mas fica agora pra
+
+00:22:25.860 --> 00:22:29.640
+gente finalizar o projeto na nossa próxima aula,
+
+00:22:29.700 --> 00:22:32.900
+criando aí o nosso cara que vai responder
+
+00:22:32.900 --> 00:22:35.555
+o cliente com base nesses dados, espero que
+
+00:22:35.555 --> 00:22:37.795
+essa aula tenha superado suas expectativas, eu sou
+
+00:22:37.795 --> 00:22:39.735
+o Eric Wendel, te vejo no próximo vídeo.

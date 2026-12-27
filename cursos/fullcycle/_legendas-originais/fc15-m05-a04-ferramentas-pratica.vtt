@@ -1,0 +1,654 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:06.470
+Então, pessoal, retornamos aqui para a gente falar um pouco das nossas ferramentas e práticas aqui.
+
+2
+00:00:06.530 --> 00:00:12.350
+Vamos passar por algumas teorias e depois vamos fazer o deploy do resto das
+
+3
+00:00:12.350 --> 00:00:16.610
+ferramentas que a gente vai usar para o nosso troubleshoot de ponta a ponta.
+
+4
+00:00:17.010 --> 00:00:23.520
+Na etapa anterior, a gente criou o MCP,
+
+5
+00:00:23.600 --> 00:00:27.420
+que a gente consegue injetar problemas dentro da nossa ferramenta
+
+6
+00:00:27.420 --> 00:00:30.100
+para a gente simular problemas que vão ocorrer.
+
+7
+00:00:30.380 --> 00:00:32.360
+aí dentro do nosso ambiente. Ok?
+
+8
+00:00:32.560 --> 00:00:36.100
+Então agora vamos para os próximos aqui falar de algumas coisas que
+
+9
+00:00:36.100 --> 00:00:39.420
+a gente precisa saber antes de fazer a criação do restante.
+
+10
+00:00:39.860 --> 00:00:41.620
+Ok? Então vamos lá.
+
+11
+00:00:42.420 --> 00:00:44.440
+A RAG sobre os Runbooks.
+
+12
+00:00:45.170 --> 00:00:49.810
+Agora a gente vai entender como o próprio OpenMBI consegue consultar os
+
+13
+00:00:49.810 --> 00:00:53.110
+Runbooks via Keynote Base para fazer
+
+14
+00:00:53.110 --> 00:00:58.930
+um enriquecimento do contexto do Generative AI.
+
+15
+00:00:59.450 --> 00:01:05.930
+para montar algumas ações mais assertivas,
+
+16
+00:01:06.050 --> 00:01:07.850
+tá bom? Então,
+
+17
+00:01:08.070 --> 00:01:11.150
+o Key Knowledge Base, ele é padrão do OpenAI,
+
+18
+00:01:11.370 --> 00:01:15.070
+quando você sobe ele, ele já cria para você um ChromeDB por trás,
+
+19
+00:01:15.290 --> 00:01:18.750
+já tem um modelo de open source aí que faz
+
+20
+00:01:18.750 --> 00:01:21.210
+embed da informação e guarda essas informações lá,
+
+21
+00:01:21.350 --> 00:01:23.110
+tá? Basicamente aqui,
+
+22
+00:01:23.170 --> 00:01:28.590
+a gente vai subir quatro arquivos .md de Chromebook,
+
+23
+00:01:29.000 --> 00:01:33.820
+que são eles, né? O primeiro vai ser o OOMKilled,
+
+24
+00:01:34.000 --> 00:01:38.700
+que são os procedimentos para pod com status de OOMKilled,
+
+25
+00:01:38.880 --> 00:01:41.980
+incluindo diagnóstico de uso e de memória
+
+26
+00:01:41.980 --> 00:01:46.420
+e recomendação de resources de limits aqui,
+
+27
+00:01:46.580 --> 00:01:51.320
+tá bom? Vai ter também um runbook de Crashloop Backoff,
+
+28
+00:01:51.400 --> 00:01:55.140
+que são os procedimentos para pods com esse erro, com Crashloop Backoff,
+
+29
+00:01:55.180 --> 00:02:01.560
+cobrindo a verificação de logs, configuração e dependências.
+
+30
+00:02:01.820 --> 00:02:05.320
+Um high latency, que tem um procedimento para latência alta,
+
+31
+00:02:05.520 --> 00:02:07.720
+incluindo a verificação de dependências, downstream,
+
+32
+00:02:08.240 --> 00:02:12.420
+conexões com banco de dados e assim por diante. E database connection,
+
+33
+00:02:12.820 --> 00:02:15.940
+que é um procedimento para problemas de conexão com banco de dados,
+
+34
+00:02:16.060 --> 00:02:21.880
+incluindo connection pooling e timeouts com banco de dados.
+
+35
+00:02:22.160 --> 00:02:28.890
+Então o fluxo vai buscar lá dentro do nosso banco de dados,
+
+36
+00:02:29.050 --> 00:02:33.990
+do nosso ChromaDB, por aproximação, de acordo com a pergunta do usuário,
+
+37
+00:02:34.030 --> 00:02:39.210
+de acordo com o contexto do usuário, vai trazer essa informação de volta, tá bom?
+
+38
+00:02:39.330 --> 00:02:44.210
+E vai entender o que o usuário está falando ali e vai tomar ações em cima daquilo.
+
+39
+00:02:44.450 --> 00:02:46.030
+Legal? Então,
+
+40
+00:02:46.030 --> 00:02:52.010
+nós vamos criar uma RAG aí,
+
+41
+00:02:52.050 --> 00:02:55.940
+uma Keynote Base com esses Runbooks que eu comentei aqui. Legal?
+
+42
+00:02:56.560 --> 00:03:00.460
+Para o próximo aqui, o OpenMBA é a nossa interface de chatops.
+
+43
+00:03:00.640 --> 00:03:03.240
+Então, a gente está definindo isso aí desde o modo anterior.
+
+44
+00:03:03.740 --> 00:03:07.740
+Então, toda a interação com o sistema vai acontecer via chat com linguagem natural.
+
+45
+00:03:08.360 --> 00:03:13.060
+A gente já tinha falado disso também. Então, comandos como simula o homenagem,
+
+46
+00:03:13.280 --> 00:03:19.620
+kill it no app, qual o status do meu pod, aprovar ação pendente,
+
+47
+00:03:19.700 --> 00:03:22.180
+gerar pós-morte no incidente de ontem.
+
+48
+00:03:22.650 --> 00:03:24.450
+Todo em português ou em inglês a gente pode
+
+49
+00:03:24.450 --> 00:03:27.190
+mandar lá que o LLM vai conseguir entender.
+
+50
+00:03:27.950 --> 00:03:33.210
+Mas isso pode ter algumas ações aí que exigem confirmação.
+
+51
+00:03:33.270 --> 00:03:35.590
+Então se eu pedir para ele fazer um rollout em alguma coisa,
+
+52
+00:03:35.610 --> 00:03:38.210
+a gente precisa confirmar e assim por diante.
+
+53
+00:03:39.010 --> 00:03:43.050
+Então a gente vai criar também uma parte aí que a gente
+
+54
+00:03:43.050 --> 00:03:48.810
+vai exigir algumas confirmações do usuário
+
+55
+00:03:48.810 --> 00:03:51.130
+que está operando ali o agent para...
+
+56
+00:03:52.430 --> 00:03:54.850
+para dar seguimento na ação. Então, por exemplo,
+
+57
+00:03:54.890 --> 00:03:59.610
+quero fazer o rollout restart do pod X. Então, você vai confirmar.
+
+58
+00:04:00.330 --> 00:04:02.290
+Confirmado, você vai reiniciar aquele pod.
+
+59
+00:04:02.910 --> 00:04:04.030
+Ok? Então,
+
+60
+00:04:04.070 --> 00:04:09.110
+a gente tem aqui o serviço que a gente vai fazer o deploy daqui a pouquinho, que a gente vai falar.
+
+61
+00:04:09.130 --> 00:04:13.030
+A roda diagnóstica de tal API. Ele vai te falar aqui qual que é o diagnóstico.
+
+62
+00:04:13.210 --> 00:04:15.710
+Aí você vai mandar o user.
+
+63
+00:04:16.330 --> 00:04:19.790
+Rollout restart API deployment. Ele vai fazer.
+
+64
+00:04:20.170 --> 00:04:22.110
+Ele vai perguntar seu pedido de aprovação,
+
+65
+00:04:22.150 --> 00:04:24.410
+você vai fazer, vai falar que vai aprovar,
+
+66
+00:04:24.530 --> 00:04:27.810
+user approve e o rollout será feito aqui. Legal?
+
+67
+00:04:27.890 --> 00:04:31.950
+Isso tudo através de ferramentas de MCP.
+
+68
+00:04:32.410 --> 00:04:38.310
+Então, uma coisa que é legal do ChatOps, ele vai democratizar o acesso.
+
+69
+00:04:39.050 --> 00:04:41.690
+A gente pode liberar o acesso para várias pessoas aí.
+
+70
+00:04:41.750 --> 00:04:44.690
+Qualquer engenheiro pode ir lá, fazer o diagnóstico,
+
+71
+00:04:44.690 --> 00:04:49.150
+testar e assim por diante. Legal? E tudo vai ficar registrado.
+
+72
+00:04:49.210 --> 00:04:52.630
+A gente vai registrar tudo através do LingFuse.
+
+73
+00:04:52.790 --> 00:04:55.690
+A gente vai fazer algumas atualizações naquela pipeline que a gente criou
+
+74
+00:04:55.690 --> 00:05:01.330
+na aula passada para o LingFuse e vamos fazer tudo ser registrado lá.
+
+75
+00:05:01.390 --> 00:05:04.690
+Tudo que ocorrer será registrado lá. Tá bom?
+
+76
+00:05:06.710 --> 00:05:10.390
+Vamos falar aqui agora do pós-mortem automático. Então,
+
+77
+00:05:10.450 --> 00:05:14.150
+o modelo do pós-mortem automático consome múltiplas fontes de
+
+78
+00:05:14.150 --> 00:05:18.570
+dados para gerar rascunho de audit log e de incidentes.
+
+79
+00:05:18.570 --> 00:05:21.710
+Legal? Então, se você aprovou, quem aprovou,
+
+80
+00:05:21.710 --> 00:05:25.490
+por que aprovou e assim por diante. Os três do LingFuse,
+
+81
+00:05:25.650 --> 00:05:29.410
+a AI diagnosticou e sugeriu. Então,
+
+82
+00:05:29.410 --> 00:05:36.280
+a gente consegue pegar basicamente tudo o que foi sugerido. Tudo que foi aprovado,
+
+83
+00:05:36.280 --> 00:05:39.580
+tudo que foi diagnosticado e colocado no nosso pós-mortem. Tá bem?
+
+84
+00:05:39.720 --> 00:05:44.480
+Então o resultado é um rascunho completo com esses cinco W's aí,
+
+85
+00:05:44.600 --> 00:05:48.120
+né? Pra fazer os cinco porquês, né?
+
+86
+00:05:48.180 --> 00:05:51.980
+Pra fazer o nosso pós-mortem aí,
+
+87
+00:05:52.080 --> 00:05:56.340
+tá? Então o rascunho vai incluir resumo do incidente,
+
+88
+00:05:56.640 --> 00:06:03.400
+timeline dos eventos com timestamp, análise dos cinco W's com causa raiz,
+
+89
+00:06:03.900 --> 00:06:08.460
+métrica de impacto, duração, os olhos afetados e assim por diante,
+
+90
+00:06:08.540 --> 00:06:15.080
+e as ações de itens sugeridos, tá bom? O LLM vai fazer cerca de 80% do trabalho,
+
+91
+00:06:15.300 --> 00:06:19.180
+que vai te entregar ali 80% do trabalho pronto,
+
+92
+00:06:19.440 --> 00:06:24.640
+e você vai precisar somente refinar e fazer os ajustes humanos ali,
+
+93
+00:06:24.740 --> 00:06:26.720
+com contexto institucional.
+
+94
+00:06:27.390 --> 00:06:29.190
+Qual que são os serviços que podem ter parado,
+
+95
+00:06:29.290 --> 00:06:31.090
+qual que foram os impactos no ambiente,
+
+96
+00:06:31.450 --> 00:06:35.070
+na instituição e assim por diante. Ok? Então,
+
+97
+00:06:35.110 --> 00:06:39.570
+a gente consegue adiantar bastante um assunto aí. Então,
+
+98
+00:06:39.610 --> 00:06:45.370
+aqui o pós-mortem vai ser gerado para a gente de maneira automatizada. Ok?
+
+99
+00:06:45.890 --> 00:06:51.730
+Então, temos algumas ferramentas de mercado que fazem tudo isso já prontas.
+
+100
+00:06:52.610 --> 00:06:56.130
+Então, a gente tem aqui o RotoAI.
+
+101
+00:06:56.670 --> 00:07:00.550
+Que faz a summarização de incidentes em tempo real, timeline automática,
+
+102
+00:07:00.630 --> 00:07:06.230
+ação sugerida e assim por diante. Então, a gente consegue integrar com OpenUI,
+
+103
+00:07:06.590 --> 00:07:10.670
+etc, PGDurry e assim por diante. Temos Incidente.io AI,
+
+104
+00:07:10.890 --> 00:07:15.470
+que a gente consegue fazer agrupamento de alertas, correlacionados,
+
+105
+00:07:15.510 --> 00:07:20.350
+resumo em linguagem natural e um pós-mortem gerando também automaticamente.
+
+106
+00:07:20.510 --> 00:07:23.650
+E a gente tem o PGDurry AIOps,
+
+107
+00:07:23.810 --> 00:07:27.780
+que também... A gente consegue fazer um agrupamento inteligente de alertas,
+
+108
+00:07:27.780 --> 00:07:32.900
+supressão de ruídos, se tiver algum problema, tiver algum texto errado,
+
+109
+00:07:33.140 --> 00:07:34.740
+etc., ele consegue ajudar isso com a gente.
+
+110
+00:07:35.340 --> 00:07:37.580
+Porém, na nossa demo, a gente vai construir o nosso próprio sistema,
+
+111
+00:07:37.720 --> 00:07:40.100
+com o OpenWebWire, FastMCP,
+
+112
+00:07:40.240 --> 00:07:44.360
+com os quatro MCPs que a gente está colocando, mais a Knowledge Base,
+
+113
+00:07:44.540 --> 00:07:47.780
+sem depender de um SaaS, sem precisar, em teoria, pagar.
+
+114
+00:07:48.430 --> 00:07:51.290
+Um SaaS para isso. Então, que é isso que a gente está construindo aqui,
+
+115
+00:07:51.490 --> 00:07:56.670
+umas ferramentas de monitoramento diagnóstico com AI,
+
+116
+00:07:56.890 --> 00:08:01.510
+AIOps ali por trás. Legal? Então, agora a gente vai fazer o deploy,
+
+117
+00:08:01.570 --> 00:08:03.410
+a configuração da nossa stack aqui.
+
+118
+00:08:03.650 --> 00:08:07.590
+Legal? Então, faltam algumas coisas para a gente fazer o deploy. Então,
+
+119
+00:08:07.650 --> 00:08:12.110
+a gente vai iniciar aqui no número 1 do Incidentes MCP.
+
+120
+00:08:12.210 --> 00:08:16.230
+O que é o Incidentes MCP? Basicamente, a gente vai ter algumas ferramentas aqui.
+
+121
+00:08:16.770 --> 00:08:22.590
+Approve Action. Reject Action, Registrando Action, Queue Switch,
+
+122
+00:08:23.130 --> 00:08:28.370
+Check Queue Switch e Get Audit Logs. Tá bom? Então, basicamente,
+
+123
+00:08:28.390 --> 00:08:33.610
+a gente vai ter essas ferramentas para fazer a aprovação de uma ação,
+
+124
+00:08:33.610 --> 00:08:35.830
+alguma coisa ali, se pedir para fazer um rollout,
+
+125
+00:08:35.890 --> 00:08:39.730
+restart, etc. A gente vai fazer o deploy desse cara agora.
+
+126
+00:08:39.770 --> 00:08:44.030
+Depois a gente volta aqui para fazer o restante dos nossos serviços,
+
+127
+00:08:44.110 --> 00:08:45.670
+da nossa stack, né?
+
+128
+00:08:46.620 --> 00:08:47.880
+Então... Primeira coisa,
+
+129
+00:08:48.020 --> 00:08:52.800
+a gente vai fazer o deploy igual a gente fez lá do inject fault.
+
+130
+00:08:53.080 --> 00:08:54.800
+Então vem aqui observabilidade,
+
+131
+00:08:54.940 --> 00:08:57.520
+observability. Aqui a gente tem um fault inject.
+
+132
+00:08:57.920 --> 00:09:03.660
+E a gente vai agora inserir aqui o nosso incident MCP. Ok?
+
+133
+00:09:04.750 --> 00:09:06.530
+Vai ficar aqui dentro de referência.
+
+134
+00:09:07.210 --> 00:09:10.560
+Coloquei no lugar errado aqui. Referência.
+
+135
+00:09:12.490 --> 00:09:17.570
+Ok. Temos aqui o incident MCP. Temos aqui um deploy .sh,
+
+136
+00:09:17.830 --> 00:09:20.840
+basicamente igual ao do outro. Tô trocando os nomes aqui.
+
+137
+00:09:21.440 --> 00:09:26.280
+Temos aqui um Dockerfile, simples também, só simplesmente fazer a instalação,
+
+138
+00:09:26.480 --> 00:09:29.740
+subir no arquivo .py ali. Os requirements,
+
+139
+00:09:29.900 --> 00:09:35.680
+a gente precisa só de um FirstMCP aqui e as tools que a gente tem aqui.
+
+140
+00:09:35.960 --> 00:09:41.200
+Então aqui a gente tem definição de todas as tools que eu falei lá dentro do slide, tá?
+
+141
+00:09:41.260 --> 00:09:45.280
+Então registro -present -actions, a gente tem aqui approve -actions,
+
+142
+00:09:45.720 --> 00:09:47.600
+a gente tem um reject -actions.
+
+143
+00:09:52.280 --> 00:09:56.790
+QSuite, CheckQSuite e um GetAuditLog, tá bom?
+
+144
+00:09:56.930 --> 00:10:00.930
+Então a gente consegue fazer toda essa parte aqui com esse
+
+145
+00:10:00.930 --> 00:10:05.130
+serviço MCP que a gente vai ter disponibilizado lá dentro do OpenMPUI,
+
+146
+00:10:05.210 --> 00:10:08.110
+tá? Aqui a gente tem o deployment dele,
+
+147
+00:10:08.290 --> 00:10:10.110
+bem simples também, né?
+
+148
+00:10:10.110 --> 00:10:12.870
+O arquivo manifesto Kubernetes deployment aqui pra gente colocar,
+
+149
+00:10:13.090 --> 00:10:18.410
+vai dentro do MSP de observability e aqui a gente tem o serviço dele, é um service lá
+
+150
+00:10:18.940 --> 00:10:23.360
+que vai se chamar incident-mcp dentro também do Observability, ok?
+
+151
+00:10:23.600 --> 00:10:28.800
+Então vamos fazer agora o deploy dele. Vamos dar um ponto barra, referência,
+
+152
+00:10:28.920 --> 00:10:32.090
+vou deletar aqui que eu aproveitei o comando,
+
+153
+00:10:32.150 --> 00:10:37.270
+então a gente vai chamar esse cara aqui de incident-deploy.sh.
+
+154
+00:10:37.610 --> 00:10:40.960
+Então, bora fazer esse deploy. Build da imagem,
+
+155
+00:10:41.380 --> 00:10:47.770
+vamos subir a imagem aqui para o nosso Docker Desktop.
+
+156
+00:10:51.080 --> 00:10:56.320
+Feito isso, ele vai exportar a imagem agora lá para o cluster Kubernetes nosso,
+
+157
+00:10:56.380 --> 00:10:58.440
+nosso cluster K3D, que está rodando.
+
+158
+00:11:00.440 --> 00:11:04.460
+Ok, temos o nosso serviço pronto lá.
+
+159
+00:11:06.480 --> 00:11:08.360
+Teoria, se a gente vier aqui no Kubernetes,
+
+160
+00:11:08.680 --> 00:11:15.060
+temos o nosso serviço deployado aqui. Então vamos aqui no serviço, namespace,
+
+161
+00:11:15.630 --> 00:11:19.790
+Observability, temos o nosso serviço aqui de...
+
+162
+00:11:20.030 --> 00:11:23.090
+Incidentes MCT em funcionamento 100%.
+
+163
+00:11:23.320 --> 00:11:26.040
+Combinado? Então temos o serviço pronto.
+

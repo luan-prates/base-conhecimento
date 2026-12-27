@@ -1,0 +1,978 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:06.110
+Nesta aula, nós vamos implementar uma tarefa específica, uma tarefa esporádica,
+
+2
+00:00:06.150 --> 00:00:10.050
+usando esse novo modelo que nós temos do nosso workflow,
+
+3
+00:00:10.370 --> 00:00:17.000
+para fazer uma documentação da API REST. Nós temos aqui o nosso back-end e
+
+4
+00:00:18.690 --> 00:00:22.010
+nós não temos nenhuma documentação da API.
+
+5
+00:00:23.630 --> 00:00:28.570
+E um dos problemas quando nós estamos lidando com múltiplos projetos,
+
+6
+00:00:28.570 --> 00:00:32.470
+seja em pastas separadas ou em monorepo,
+
+7
+00:00:33.710 --> 00:00:37.130
+é que a IA muitas vezes não vai entender
+
+8
+00:00:37.130 --> 00:00:40.030
+quais dados têm que ser passados numa chamada,
+
+9
+00:00:40.030 --> 00:00:45.730
+quais verbos têm que ser utilizados. Ela pode fazer essa pesquisa e pode não fazer.
+
+10
+00:00:46.340 --> 00:00:49.620
+Se eu não tiver a documentação, ela vai ter que inferir no código.
+
+11
+00:00:50.260 --> 00:00:53.660
+Então, ter uma documentação muda totalmente o panorama.
+
+12
+00:00:53.760 --> 00:00:56.660
+Nós vamos usar o próprio padrão do OpenAPI.
+
+13
+00:00:56.660 --> 00:01:02.560
+Nós vamos criar o OpenAPI JSON aqui do back-end, fazendo com que o front-end...
+
+14
+00:01:04.870 --> 00:01:10.230
+possa usá-lo para até criar um arquivo aqui de tipagem, mas
+
+15
+00:01:11.000 --> 00:01:12.920
+também para a IA se basear.
+
+16
+00:01:14.440 --> 00:01:19.840
+Então, isso vai ser usado no nosso workflow de desenvolvimento das tarefas do front.
+
+17
+00:01:19.920 --> 00:01:21.880
+Olha, você vai ter ali um
+
+18
+00:01:22.430 --> 00:01:25.690
+OpenAPI .d.ts
+
+19
+00:01:27.000 --> 00:01:31.100
+apontando para o OpenAPI JSON.
+
+20
+00:01:31.860 --> 00:01:36.460
+Então todas as chamadas que ele vai programar vão ser fortemente tipadas,
+
+21
+00:01:36.600 --> 00:01:38.580
+nós vamos entender os erros,
+
+22
+00:01:38.620 --> 00:01:41.380
+a IA também vai entender os erros, mas ela não vai ficar inventando.
+
+23
+00:01:41.720 --> 00:01:43.460
+Ela tem que passar e-mail e senha,
+
+24
+00:01:43.460 --> 00:01:45.800
+não é username e senha, é POST,
+
+25
+00:01:46.060 --> 00:01:49.460
+vai ter tais erros, etc. Nós conseguimos documentar tudo.
+
+26
+00:01:49.580 --> 00:01:53.820
+Então esse é um padrão que eu tenho usado para os meus projetos,
+
+27
+00:01:53.820 --> 00:01:56.910
+de ter uma documentação. Não é a única forma,
+
+28
+00:01:57.050 --> 00:02:01.490
+mas o OpenAPI JSON gerado a partir do
+
+29
+00:02:01.490 --> 00:02:04.250
+código-fonte é algo fiel à sua API.
+
+30
+00:02:04.490 --> 00:02:06.110
+É uma documentação muito robusta,
+
+31
+00:02:06.110 --> 00:02:08.650
+um padrão que já existe e que já está
+
+32
+00:02:08.650 --> 00:02:12.130
+muito bem treinado dentro da inteligência artificial. Então,
+
+33
+00:02:12.170 --> 00:02:17.150
+tanto para poder planejar as implementações quanto na hora de implementar,
+
+34
+00:02:17.210 --> 00:02:22.750
+ter esse contrato entre os dois faz com que a IA consiga ter a validação.
+
+35
+00:02:23.190 --> 00:02:27.670
+E essa é a questão. Então, como que as coisas começam aqui no nosso desenvolvimento?
+
+36
+00:02:27.790 --> 00:02:29.390
+Vamos abrir aqui o Cloud Code.
+
+37
+00:02:32.230 --> 00:02:34.570
+Nós temos aquela skill decide.
+
+38
+00:02:35.070 --> 00:02:37.310
+Vamos colocar aqui decide.
+
+39
+00:02:37.730 --> 00:02:42.080
+Eu quero implementar a
+
+40
+00:02:43.460 --> 00:02:50.370
+Doc OpenAPI no projeto NestJS. A princípio,
+
+41
+00:02:50.370 --> 00:02:53.630
+vamos fazer tudo com mais calma.
+
+42
+00:02:53.690 --> 00:02:56.570
+Não quero fazer o front aqui logo de cara, porque o front ainda nem...
+
+43
+00:02:58.700 --> 00:03:02.660
+definimos algumas coisas da fundação que ainda nós vamos definir.
+
+44
+00:03:03.240 --> 00:03:05.120
+Então, a partir disso aqui,
+
+45
+00:03:05.740 --> 00:03:08.340
+ele vai ver, será que eu tenho que fazer um novo research?
+
+46
+00:03:08.740 --> 00:03:10.760
+Será que eu tenho que adicionar um PD
+
+47
+00:03:11.430 --> 00:03:15.810
+correlacionado? Então, eu vou começar a triagem, segundo o que nós vimos,
+
+48
+00:03:16.010 --> 00:03:18.950
+você pode voltar lá na aula das
+
+49
+00:03:20.490 --> 00:03:23.070
+skills, ele vai fazer
+
+50
+00:03:24.410 --> 00:03:25.830
+aquela triagem dos três pontos,
+
+51
+00:03:26.050 --> 00:03:29.110
+Ele vai ver se tem alguma coisa conectada com o PMPI.
+
+52
+00:03:29.930 --> 00:03:32.430
+Provavelmente não, mas o que ele vai lançar aqui?
+
+53
+00:03:33.290 --> 00:03:36.670
+Um subagente que é esse Decisions Correlator,
+
+54
+00:03:36.710 --> 00:03:42.310
+que vai pegar para ver se o que eu estou fazendo tem decisões correlatas com
+
+55
+00:03:43.010 --> 00:03:45.890
+outras decisões já implementadas. Então,
+
+56
+00:03:45.950 --> 00:03:50.130
+a triagem retornou dois candidatos com correlação fraca.
+
+57
+00:03:50.430 --> 00:03:54.050
+Então, nós temos alguma coisa aqui com contratos de REST,
+
+58
+00:03:54.170 --> 00:04:00.190
+alguma coisa com configuração base. Não, não temos nada. Eu poderia colocar, mas...
+
+59
+00:04:01.840 --> 00:04:05.400
+Não temos nada. Ele vai ter que instalar a biblioteca,
+
+60
+00:04:05.440 --> 00:04:07.400
+adicionar decorators no meio do código.
+
+61
+00:04:09.020 --> 00:04:14.350
+Então, temos aqui um Greenfield sem TD sobre documentar. Então,
+
+62
+00:04:14.370 --> 00:04:17.570
+o próximo passo vai ser gerar o research.
+
+63
+00:04:19.070 --> 00:04:24.850
+Então, ele já coloca aqui esse research da forma que ele está. Pode
+
+64
+00:04:31.290 --> 00:04:33.610
+ser exatamente dessa forma, porque
+
+65
+00:04:34.530 --> 00:04:35.810
+esse slug vai ser
+
+66
+00:04:38.090 --> 00:04:42.830
+parciado. Então, nós vamos ter uma...
+
+67
+00:04:43.460 --> 00:04:45.340
+uma análise, e
+
+68
+00:04:46.110 --> 00:04:48.750
+a decisão técnica já vai ser feita dessa forma.
+
+69
+00:04:53.210 --> 00:04:55.030
+E aí depois ele dá a dica,
+
+70
+00:04:55.050 --> 00:04:58.770
+porque quando nós estamos fazendo algo que não é em relação à fase,
+
+71
+00:04:58.890 --> 00:05:02.890
+ele fala quais vão ser os próximos passos, sempre nós vamos usar o mesmo slug,
+
+72
+00:05:02.930 --> 00:05:06.930
+mas se eu não passar esse slug, é só passar do API do Next.js,
+
+73
+00:05:07.050 --> 00:05:13.070
+ele vai inferir da mesma forma, eu deixei tudo isso aberto. Mas aqui ele já fala
+
+74
+00:05:13.710 --> 00:05:16.870
+sobre o que nós deveríamos fazer.
+
+75
+00:05:19.150 --> 00:05:23.690
+Agora ele vai lançar a pesquisa e vamos aguardar qual
+
+76
+00:05:24.840 --> 00:05:31.020
+vai ser o resultado. Então ele vai consultar, o Nest G é a Swagger, que é uma das
+
+77
+00:05:32.500 --> 00:05:38.380
+opções, né? Vamos ver quais as alternativas que vão estar disponíveis.
+
+78
+00:05:38.980 --> 00:05:42.800
+Ok, temos aqui então a nova decisão, então essa Decisions,
+
+79
+00:05:43.040 --> 00:05:45.740
+vamos abrir aqui no mesmo lado que é melhor.
+
+80
+00:05:49.850 --> 00:05:51.430
+Então ela é de backend.
+
+81
+00:05:54.510 --> 00:05:59.590
+Então, a necessidade de documentar, API REST, etc. Então, temos o Nest G Swagger,
+
+82
+00:05:59.650 --> 00:06:05.070
+que é oficial do framework, o Nest aqui é de terceiros, e o manual
+
+83
+00:06:06.640 --> 00:06:11.420
+OpenAPI. Na verdade, isso aqui seria bem mais complicado.
+
+84
+00:06:11.660 --> 00:06:14.520
+Então, ele sugeriu aqui a opção A, aqui
+
+85
+00:06:16.020 --> 00:06:19.080
+sobre o spec artifact strategy,
+
+86
+00:06:19.340 --> 00:06:24.960
+definir como é exposto aos consumidores justamente o endereço.
+
+87
+00:06:25.960 --> 00:06:30.420
+Temos um API /docs JSON. Vamos ver o que ele sugeriu, que é a opção C.
+
+88
+00:06:32.660 --> 00:06:34.180
+API /docs.
+
+89
+00:06:35.910 --> 00:06:37.530
+Aqui eu não vejo problema.
+
+90
+00:06:38.550 --> 00:06:40.830
+Como vai ser exposto em produção.
+
+91
+00:06:41.070 --> 00:06:44.530
+Decidi se a UI do Swagger fica exposta em produção.
+
+92
+00:06:45.740 --> 00:06:48.900
+Já quero olhar o que ele decidiu. Apenas em DevStage, ok.
+
+93
+00:06:49.200 --> 00:06:52.780
+Já está de bom tamanho aqui. Então, num cenário...
+
+94
+00:06:53.780 --> 00:06:56.780
+anterior, nós teríamos que tomar essas decisões,
+
+95
+00:06:56.820 --> 00:06:59.900
+mas agora não precisamos mais tomar essas decisões.
+
+96
+00:07:00.650 --> 00:07:06.270
+Nós podemos rodar, aqui ele está fazendo até o Randolph, posso rodar essa mesma
+
+97
+00:07:08.120 --> 00:07:12.960
+sugestão, que o próximo passo é criar o arquivo do contexto.
+
+98
+00:07:14.460 --> 00:07:16.840
+Então ele vai bater na decisão técnica,
+
+99
+00:07:16.960 --> 00:07:20.500
+vai olhar se tem outras correlacionadas também, e
+
+100
+00:07:21.210 --> 00:07:23.090
+aí a partir desse arquivo,
+
+101
+00:07:24.040 --> 00:07:28.460
+Tendo o contexto e essas decisões, ainda que não vamos tomar decisões.
+
+102
+00:07:28.660 --> 00:07:34.960
+No momento em que nós estivermos resolvendo os problemas encontrados,
+
+103
+00:07:35.160 --> 00:07:40.060
+ele vai criar uma rodada já automática para que a gente possa tomar essas decisões.
+
+104
+00:07:40.160 --> 00:07:42.900
+Então, isso também está automatizado.
+
+105
+00:07:45.480 --> 00:07:48.000
+Veja só, ele detectou aqui sinal de UI.
+
+106
+00:07:49.100 --> 00:07:55.060
+Então, nós não temos UI nesse caso.
+
+107
+00:07:56.560 --> 00:08:01.440
+Ele está dando a opção de fazer um defer da UI API Sync, porque
+
+108
+00:08:02.490 --> 00:08:04.230
+quando eu tenho UI,
+
+109
+00:08:04.490 --> 00:08:07.130
+ele está querendo que eu faça um inventário da
+
+110
+00:08:07.130 --> 00:08:09.370
+UI que nós não chegamos ainda nesse ponto.
+
+111
+00:08:11.050 --> 00:08:14.910
+Ele até me dá a sugestão de rodar o Screen
+
+112
+00:08:14.910 --> 00:08:19.450
+Inventory que nós vamos fazer depois para desenvolver a fase 2, mas não agora.
+
+113
+00:08:20.030 --> 00:08:23.610
+Eu vou colocar aqui que isto
+
+114
+00:08:24.440 --> 00:08:27.120
+é apenas uma...
+
+115
+00:08:29.540 --> 00:08:35.160
+documentação da API que vai gerar o JSON.
+
+116
+00:08:35.920 --> 00:08:40.680
+Não tem telas nem front-end.
+
+117
+00:08:41.500 --> 00:08:44.540
+Nesse caso aqui é bom deixar mais claro, ao
+
+118
+00:08:45.660 --> 00:08:47.580
+invés de escolher alguma. Eu não quero fazer um defer,
+
+119
+00:08:47.860 --> 00:08:52.380
+não tem defer aqui, não tem adiamento. Sem telas, não tem nada disso.
+
+120
+00:08:54.070 --> 00:08:58.170
+Aí agora ele vai lançar algum sub-agente, inclusive essa aqui é a nova...
+
+121
+00:08:58.800 --> 00:09:02.920
+forma do Cloud Code, de mostrar esses subagentes,
+
+122
+00:09:02.920 --> 00:09:06.320
+você consegue navegar entre eles, é bem legal,
+
+123
+00:09:06.460 --> 00:09:07.560
+por isso que ele está mostrando aqui embaixo,
+
+124
+00:09:07.800 --> 00:09:13.560
+mas eu vou lançar esses subagentes, que são esses carinhas que estão aqui,
+
+125
+00:09:14.550 --> 00:09:16.650
+nós vamos falar um pouquinho mais deles depois,
+
+126
+00:09:17.010 --> 00:09:21.110
+porque aí eu tenho mais liberdade para usar a janela de contexto.
+
+127
+00:09:21.570 --> 00:09:26.870
+Então, esse primeiro aqui usou 10 mil, esse segundo aqui 10 mil,
+
+128
+00:09:29.740 --> 00:09:31.740
+então eu pesquiso,
+
+129
+00:09:32.250 --> 00:09:39.050
+as decisões, pesquiso o detalhamento delas, decisões correlatas, leio outras fases,
+
+130
+00:09:39.050 --> 00:09:44.770
+condenso somente o que eu necessito e retorno para o
+
+131
+00:09:44.770 --> 00:09:50.890
+agente principal para que ele formate todo o contexto necessário.
+
+132
+00:09:50.990 --> 00:09:53.810
+Em decisões correlatas, na verdade em fases correlatas,
+
+133
+00:09:53.950 --> 00:09:57.750
+ele achou dois documentos que estão correlacionados.
+
+134
+00:09:58.300 --> 00:10:02.520
+que vai entrar aqui na parte de decisões herdadas, detalhes de decisões herdadas.
+
+135
+00:10:03.040 --> 00:10:04.820
+Então ele está recomendando que eu
+
+136
+00:10:04.820 --> 00:10:10.060
+coloque essa fase 2 como relacionada,
+
+137
+00:10:10.080 --> 00:10:12.180
+isso aqui eu concordo com isso,
+
+138
+00:10:12.260 --> 00:10:17.640
+porque vai envolver fazer algumas mudanças ali na autenticação, então
+
+139
+00:10:18.440 --> 00:10:19.800
+ok, e
+
+140
+00:10:21.370 --> 00:10:25.630
+vamos continuar o trabalho. E aqui temos o nosso contexto final. Então,
+
+141
+00:10:25.670 --> 00:10:29.210
+veja que tem a pasta tasks com o nosso novo arquivo.
+
+142
+00:10:29.270 --> 00:10:33.190
+Então, nós vamos ter aqui a pasta tasks com o contexto que foi gerado.
+
+143
+00:10:33.950 --> 00:10:35.170
+Aí, o source and time,
+
+144
+00:10:35.270 --> 00:10:39.250
+apontando para o documento de decisão técnica que nós criamos nessa aula,
+
+145
+00:10:39.490 --> 00:10:43.720
+o da fase 2, o do contexto da fase 2,
+
+146
+00:10:43.760 --> 00:10:47.860
+como ela está correlacionada, e até aqui o da skill,
+
+147
+00:10:48.080 --> 00:10:52.170
+que isso aqui não é até necessário, que ele acabou colocando.
+
+148
+00:10:53.350 --> 00:10:56.470
+Então nós vamos implementar a documentação do OpenAPI.
+
+149
+00:11:00.950 --> 00:11:04.770
+Aí tem as decisões técnicas. O arquivo é
+
+150
+00:11:07.010 --> 00:11:11.280
+até pequeno porque não temos muitas decisões.
+
+151
+00:11:11.360 --> 00:11:14.300
+Então ele vai pegar as decisões herdadas ali da fase 2.
+
+152
+00:11:15.120 --> 00:11:17.700
+Então temos as convenções herdadas também.
+
+153
+00:11:19.490 --> 00:11:24.770
+Não temos nada de tela como nós tínhamos colocado. E questões aqui dos testes.
+
+154
+00:11:26.320 --> 00:11:32.600
+Algumas convenções já que vão ser como... serve como base,
+
+155
+00:11:32.800 --> 00:11:35.680
+né? Aqui ele já está pegando o formato atualizado,
+
+156
+00:11:35.880 --> 00:11:39.060
+porque nos outros que nós fizemos a refatoração,
+
+157
+00:11:39.140 --> 00:11:43.760
+ele fez uma referenciação apenas às skills. Isso aqui não tem problema.
+
+158
+00:11:45.290 --> 00:11:49.630
+Isso aqui vai ser usado apenas na fase. Então, pronto.
+
+159
+00:11:52.960 --> 00:11:58.480
+Temos aqui tudo que é preciso. Agora, qual seria o próximo passo? Ele já está fazendo o handoff,
+
+160
+00:11:58.640 --> 00:12:03.160
+que é criar a validação disso. Eu vou continuar na mesma sessão.
+
+161
+00:12:04.460 --> 00:12:08.400
+Mas considerando tudo que a gente está fazendo, temos
+
+162
+00:12:09.840 --> 00:12:12.580
+só 13%, ou seja, 130 mil tokens.
+
+163
+00:12:14.220 --> 00:12:21.040
+Ele vai utilizar muitos poucos tokens porque nós temos esses subagentes,
+
+164
+00:12:21.100 --> 00:12:22.460
+temos
+
+165
+00:12:23.230 --> 00:12:29.250
+as etapas, não é um monte de coisas acontecendo ao mesmo tempo.
+
+166
+00:12:29.800 --> 00:12:34.560
+Então ele vai lá ler o contexto e vai começar a analisar.
+
+167
+00:12:34.940 --> 00:12:37.960
+as decisões e obviamente nós
+
+168
+00:12:37.960 --> 00:12:42.930
+não temos nenhuma decisão escrita
+
+169
+00:12:45.110 --> 00:12:48.510
+ainda, só temos as recomendações.
+
+170
+00:12:49.320 --> 00:12:53.360
+Então ele vai pegar também essas decisões feitas e
+
+171
+00:12:53.360 --> 00:12:55.240
+colocar que isso tudo está em aberto.
+
+172
+00:12:55.400 --> 00:13:01.030
+Então ele vai falar aqui resultado, não temos nenhuma inconsistência,
+
+173
+00:13:01.110 --> 00:13:06.210
+temos algumas questões em aberto, que são as três decisões.
+
+174
+00:13:06.910 --> 00:13:09.910
+do nosso arquivo de decisões técnicas, não
+
+175
+00:13:10.710 --> 00:13:12.710
+temos outras coisas, não tem nada de UI,
+
+176
+00:13:12.910 --> 00:13:16.930
+então ele vai criar aqui o arquivo de validação.
+
+177
+00:13:18.680 --> 00:13:21.000
+Então tem as três decisões técnicas e ele está
+
+178
+00:13:21.000 --> 00:13:25.020
+no formato DURY com três issues abertas.
+
+179
+00:13:26.780 --> 00:13:33.560
+Então nós temos aqui as três decisões que vão ser feitas. Isso aqui são esses tipos
+
+180
+00:13:34.240 --> 00:13:38.780
+de implementações que são a princípio simples, que não valeria a pena...
+
+181
+00:13:39.310 --> 00:13:42.710
+colocá-los numa fase. Então agora nós vamos fazer o resolve.
+
+182
+00:13:43.430 --> 00:13:47.370
+Lembrando que não é necessário passar exatamente isso aqui,
+
+183
+00:13:47.390 --> 00:13:49.430
+se você explicar o que você quer,
+
+184
+00:13:49.530 --> 00:13:54.840
+ele vai acabar puxando uma task ou uma fase específica.
+
+185
+00:13:56.480 --> 00:14:00.760
+Então aqui agora estamos na hora de resolver. O statement é ok,
+
+186
+00:14:01.120 --> 00:14:04.060
+ele vai checar aquele source and time, não
+
+187
+00:14:04.770 --> 00:14:10.530
+temos nenhum problema, ele vai abrir aqui o askUserQuestion,
+
+188
+00:14:11.120 --> 00:14:15.090
+para que nós façamos a nossa escolha, já que nós não fizemos.
+
+189
+00:14:15.230 --> 00:14:17.970
+Então, eu vou escolher o recomendado que eu nasci a Swagger.
+
+190
+00:14:19.300 --> 00:14:25.660
+Ele vai gerar ali o export do OpenAPI JSON e
+
+191
+00:14:26.360 --> 00:14:28.820
+é somente para Dev e Stage. Ok.
+
+192
+00:14:31.650 --> 00:14:36.290
+Como não tem nenhuma outra questão em aberto, ele vai acabar falando
+
+193
+00:14:37.190 --> 00:14:38.490
+que está tudo certo.
+
+194
+00:14:40.680 --> 00:14:44.400
+E aí, depois que ele falar
+
+195
+00:14:45.420 --> 00:14:46.500
+que está tudo certo,
+
+196
+00:14:47.560 --> 00:14:49.320
+O próximo passo seria o plan build.
+
+197
+00:14:51.270 --> 00:14:54.730
+Mas nós não vamos fazer logo de cara. Olha só o que vai acontecer.
+
+198
+00:14:54.930 --> 00:14:57.350
+Isso aqui serve para qualquer processo que a gente fizer.
+
+199
+00:14:59.530 --> 00:15:08.620
+Então, ele vai lá no arquivo de decisão técnica, vai colocar as decisões atualizando ali o índice.
+
+200
+00:15:10.740 --> 00:15:12.920
+Então, o arquivo agora está decidido.
+
+201
+00:15:15.240 --> 00:15:20.200
+E no arquivo do contexto, ele vai atualizar o índice das decisões que foram feitas.
+
+202
+00:15:22.940 --> 00:15:27.460
+Aí atualiza também o SourceMTI, porque nós mudamos o arquivo.
+
+203
+00:15:29.380 --> 00:15:34.020
+E agora vai passar aqui mais uma rodada com dois agentes.
+
+204
+00:15:34.080 --> 00:15:36.760
+Vai ler as decisões e os detalhes das decisões.
+
+205
+00:15:38.050 --> 00:15:42.130
+Depois nós vamos ver isso aqui, vamos entender por que esses...
+
+206
+00:15:42.130 --> 00:15:47.750
+Já entendemos que os subagentes vão tirar esse trabalho sujo do agente principal,
+
+207
+00:15:47.870 --> 00:15:51.570
+mas nós vamos entender a ideia por trás de cada um deles.
+
+208
+00:15:52.030 --> 00:15:55.370
+Resolve já está terminando o procedimento, ele criou...
+
+209
+00:15:56.030 --> 00:15:58.650
+Ele já colocou o write, aqui nós já temos o library halves,
+
+210
+00:15:58.790 --> 00:16:00.610
+que era também o arquivo que eu tinha mencionado.
+
+211
+00:16:00.870 --> 00:16:03.610
+Então ele vai colocar aqui as libs, as versões,
+
+212
+00:16:03.610 --> 00:16:08.050
+qual é o ID do Contact7 que foi utilizado, quando ele foi pesquisado.
+
+213
+00:16:08.390 --> 00:16:11.730
+E também com qual decisão técnica que está correlacionada.
+
+214
+00:16:11.790 --> 00:16:17.130
+Então nós temos a lib, a versão, temos aqui como fazer bootstrap e outras coisas.
+
+215
+00:16:17.650 --> 00:16:19.790
+Isso aqui tudo já serve como referência para
+
+216
+00:16:19.790 --> 00:16:22.110
+que depois não seja necessário pesquisar.
+
+217
+00:16:23.760 --> 00:16:29.060
+A referência é como se nós tivéssemos criado uma
+
+218
+00:16:30.150 --> 00:16:32.230
+documentação das bibliotecas.
+
+219
+00:16:32.610 --> 00:16:34.870
+Isso aqui ajuda também depois a evitar
+
+220
+00:16:34.870 --> 00:16:39.830
+que o Contact7 acaba puxando muita coisa também.
+
+221
+00:16:42.230 --> 00:16:47.510
+Então aqui no final foi tudo resolvido, ele coloca o panorama geral.
+
+222
+00:16:47.960 --> 00:16:54.840
+Então nós vamos rodar mais uma vez o Validate, porque às vezes pode encontrar...
+
+223
+00:16:55.590 --> 00:16:59.330
+algo que não foi visto anteriormente. A IA é não determinística,
+
+224
+00:16:59.390 --> 00:17:03.830
+então nós temos esse rerun do plan validate, que
+
+225
+00:17:05.720 --> 00:17:08.420
+obviamente vai passar porque não temos mais nada.
+
+226
+00:17:08.940 --> 00:17:11.360
+Mas é esse processo que dá essa cadência.
+
+227
+00:17:11.780 --> 00:17:15.460
+Imaginando que nós podemos fazer revisões aqui no contexto,
+
+228
+00:17:15.460 --> 00:17:17.380
+podemos fazer mais revisões no Validation.
+
+229
+00:17:18.080 --> 00:17:24.150
+Então, diminui essa carga cognitiva que nós temos
+
+230
+00:17:25.430 --> 00:17:30.460
+que avaliar logo de cara. O processo vai sendo feito aos poucos.
+
+231
+00:17:32.130 --> 00:17:33.150
+Então, pronto.
+
+232
+00:17:34.230 --> 00:17:36.050
+Validation OK, status clean.
+
+233
+00:17:36.210 --> 00:17:39.990
+O próximo passo é gerar o plano de implementação da fase,
+
+234
+00:17:40.110 --> 00:17:43.070
+que é justamente o plano que nós já tínhamos gerado anteriormente.
+
+235
+00:17:43.490 --> 00:17:45.730
+Então, rodamos aqui o barra planBuild,
+
+236
+00:17:45.770 --> 00:17:51.710
+passando um texto, passando o slug, e ele vai fazer a geração.
+
+237
+00:17:51.970 --> 00:17:54.610
+Mas nós vamos fazer na próxima aula para já
+
+238
+00:17:54.610 --> 00:17:58.510
+gerar o documento e fazer a implementação.
+
+239
+00:17:59.130 --> 00:18:02.470
+Que com esse processo sendo feito, cadenciado também,
+
+240
+00:18:02.530 --> 00:18:05.390
+mostrando-se cada etapa na aula,
+
+241
+00:18:05.490 --> 00:18:09.450
+nós já estamos entendendo essa mudança que aconteceu.
+
+242
+00:18:09.830 --> 00:18:14.170
+Todo o processo agora permite que a IA tenha fôlego, que nós tenhamos fôlego também.
+
+243
+00:18:14.890 --> 00:18:19.350
+E é isso que vai fazer com que nós tenhamos um resultado com mais qualidade,
+
+244
+00:18:19.510 --> 00:18:22.610
+reduzindo essas fricções da IA.
+

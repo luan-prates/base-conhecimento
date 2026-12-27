@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:25.650
+Bom, pessoal, eu sei que a gente teve aquele PRD de loja virtual, um exemplo simples, mas aqui é um outro exemplo de PRD de feature que, nesse caso, é um Rate Limiter centralizado. Ou seja, resumo, novo sistema centralizado de Rate Limiter que será utilizado para todos os microserviços da plataforma. O objetivo é controlar o volume das requisições por chave de API e IP, evitando sobrecarga.
+
+2
+00:00:25.650 --> 00:00:43.380
+Contexto do problema, times de desenvolvimento de DevOps, público-alvo, microserviços internos e APIs públicas, cenário de uso-chave, onde essa feature vai ser implantada, quais são os problemas priorizados que eu tenho hoje em dia, que estão acontecendo, quais são meus objetivos rimétricos, garantir disponibilidade,
+
+3
+00:00:43.380 --> 00:01:04.510
+A meta é essa, reduzir o tempo de indisponibilidade, o tempo médio é esse, então tem que ser menos de um minuto, priorizar clientes premium, limitar abuso de requisições, ou seja, a métrica é erros 429 no total de requisição, garantir desempenho adequado, latência de P95 menor que 150 milissegundos. Nossa, alto, né?
+
+4
+00:01:04.780 --> 00:01:26.400
+Bom, escopo, o que está incluso? Limite por chave de API por IP, estratégia de limitação de burst e janela deslizante, bloqueio que retorna 429 no header, o que está fora do escopo é fila de prioridade, console, tempo real, API de administração, multi região, um monte de coisa aqui. E aqui a gente cai de novo, requisitos funcionais, o que deve ter?
+
+5
+00:01:26.400 --> 00:01:40.660
+E qual é o fluxo principal? O cliente envia, o rate limit identifica, o sistema verifica se o limite não foi atingido, se o limite foi atingido, fluxos alternativos, erros previstos. Galera, você consegue perceber que esse requisito funcional
+
+6
+00:01:41.200 --> 00:01:58.650
+Pode a gente ver esse fluxo principal? Imagina como que uma IA já não vai conseguir entender bem o seu projeto, você simplesmente trazendo como que essa parada vai funcionar. Então, isso aí é extremamente importante. Controle de burst e com janela deslizante.
+
+7
+00:01:58.650 --> 00:02:23.500
+bloqueio e retorno de erro 402.9, headers padrão de rate limit, que isso aqui é importante também para os headers, para os sistemas que estão sofrendo a limitação de acesso a determinadas APIs. Requisitos não funcionais. Então, aqui, performance, disponibilidade, segurança, observabilidade, confiabilidade, compatibilidade, compliance, acessibilidade.
+
+8
+00:02:23.500 --> 00:02:45.490
+arquitetura, microserviços dedicados, componentes back-end Go, Redis para contador de janelas, Middleware para autenticação de editoria, Prometheus e OpenTelemetry para observabilidade, integrações com microserviços consumidores HTTP, decisões de trade-offs, uso do Redis para storage principal, implementação em Go, exposição via REST,
+
+9
+00:02:45.490 --> 00:03:13.960
+Dependências, REST, Redis, quer dizer, organizacional, é uma dependência da galera de DevOps também, externa, os consumidores de microserviços, ou seja, a gente depende desses caras também. Riscos e mitigações, que é o Redis indisponível, o que acontece, configuração incorreta, bloqueia clientes legítimos, critérios de aceitação, testes de validação e um exemplo em JSON, galera.
+
+10
+00:03:13.960 --> 00:03:42.240
+O que eu estou querendo dizer com isso agora? O negócio é o seguinte, pessoal. Toda vez que você for gerar qualquer coisa com o IA, daí em seguida eu vou mostrar isso para você no prompt, porque esses PRDs eu desenvolvi um prompt que você vai poder utilizar, eu vou disponibilizar para você. Esse prompt tem duas coisas importantes. Uma coisa é conseguir entregar o documento nesse formato.
+
+11
+00:03:42.240 --> 00:03:56.820
+Por outro lado, eu também consigo pedir para esse meu prompt, baseado em informações, e isso você vai ver com mais clareza, que eu quero todo esse meu PRD em JSON.
+
+12
+00:03:57.460 --> 00:04:18.340
+Isso ajuda muito quando você vai fazer agentes de ACI comunicar, quando você quiser fazer qualquer tipo de filtro, quando você quiser evitar diversos tipos de ambiguidade. Então, eu gosto muito de ter a opção de fazer com que o meu prompt consiga gerar um markdown para ficar fácil de ler.
+
+13
+00:04:18.340 --> 00:04:41.270
+mas também que eu tenha a possibilidade de ter um JSON para que isso seja consumido de uma forma mais sistemática. Então, somente para você saber, tudo aquilo que a gente colocou aqui está num JSON dessa forma aqui. Então, esse JSON acaba representando todo esse Markdown que a gente acabou de ver aqui.
+
+14
+00:04:41.270 --> 00:04:50.860
+Isso aí vale a pena. Não necessariamente você sempre vai ter que usar, mas é importante você saber e ter em mente que isso pode te ajudar em algum momento. Maravilha?
+

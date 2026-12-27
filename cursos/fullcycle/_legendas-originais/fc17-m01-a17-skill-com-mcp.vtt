@@ -1,0 +1,1014 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.480
+Bom pessoal, então vamos lá. Dando continuidade aqui,
+
+2
+00:00:02.520 --> 00:00:04.780
+agora a gente vai falar sobre como que a gente
+
+3
+00:00:04.780 --> 00:00:09.260
+pode criar uma skill que vai consumir um MCP. E aí,
+
+4
+00:00:09.320 --> 00:00:13.140
+a gente fazer com que as duas coisas se integrem para que a
+
+5
+00:00:13.140 --> 00:00:16.120
+gente consiga atingir um resultado esperado dentro
+
+6
+00:00:16.120 --> 00:00:18.380
+da skill que nós estamos trabalhando,
+
+7
+00:00:18.460 --> 00:00:20.500
+tá? E para exemplificar isso,
+
+8
+00:00:20.620 --> 00:00:24.800
+o que a gente vai fazer? A gente vai fazer o uso do MCP, do GitHub,
+
+9
+00:00:24.980 --> 00:00:27.220
+e vamos criar uma skill.
+
+10
+00:00:27.660 --> 00:00:33.360
+que vai fazer a triagem de issue que estão abertas ali em determinado repositório,
+
+11
+00:00:33.440 --> 00:00:34.500
+tá bom? Obviamente,
+
+12
+00:00:34.660 --> 00:00:40.760
+vou gerar aqui alguns dados fakes com o próprio MCP e a
+
+13
+00:00:40.860 --> 00:00:44.000
+partir desses dados aí a gente consegue ir trabalhando e tudo mais.
+
+14
+00:00:44.140 --> 00:00:46.580
+Acho que o primeiro ponto que tem que ficar muito
+
+15
+00:00:46.580 --> 00:00:51.440
+claro é em relação à diferença entre MCP e skill,
+
+16
+00:00:51.620 --> 00:00:54.620
+tá? E aí eu gosto sempre de falar o seguinte.
+
+17
+00:00:55.070 --> 00:00:56.210
+Quando nós falamos de skill,
+
+18
+00:00:56.370 --> 00:00:58.930
+eu estou me referindo a uma habilidade que eu
+
+19
+00:00:58.930 --> 00:01:02.600
+quero apartar e reutilizar sempre que necessário.
+
+20
+00:01:02.620 --> 00:01:04.780
+Quando eu falo de MCP,
+
+21
+00:01:04.840 --> 00:01:11.760
+a ideia do MCP é te dar uma porta para entrar em alguma coisa. Então, no nosso caso,
+
+22
+00:01:11.760 --> 00:01:16.680
+aqui é a porta do GitHub para que a gente consiga acessar os nossos dados,
+
+23
+00:01:16.820 --> 00:01:23.080
+fazer iterações externas com algum tipo de ferramenta. No nosso caso, o...
+
+24
+00:01:23.310 --> 00:01:29.250
+Mas pode ser um banco de dados ou qualquer outra ferramenta que dê o suporte ao MCP,
+
+25
+00:01:29.270 --> 00:01:32.210
+que a gente tenha acesso ao MCP. Então, basicamente,
+
+26
+00:01:32.310 --> 00:01:38.210
+a skill seria o como e o MCP seria a porta, o nosso acesso.
+
+27
+00:01:38.610 --> 00:01:43.730
+Se a gente olhar na ótica desse desafio que a gente está propondo,
+
+28
+00:01:43.950 --> 00:01:49.270
+a issue está aberta e pode mudar a toda hora.
+
+29
+00:01:49.570 --> 00:01:51.270
+Então, ela nunca...
+
+30
+00:01:51.530 --> 00:01:56.390
+vai entrar dentro de uma skill. Ela vai entrar via MCP,
+
+31
+00:01:56.450 --> 00:01:58.390
+em tempo de execução. Ou seja,
+
+32
+00:01:58.470 --> 00:02:03.230
+ao gerar uma nova issue ou fazer o update de uma nova issue,
+
+33
+00:02:03.270 --> 00:02:04.510
+tudo em tempo de execução,
+
+34
+00:02:04.650 --> 00:02:10.570
+a skill só irá carregar o procedimento necessário para te dar o resultado esperado.
+
+35
+00:02:10.630 --> 00:02:12.970
+No nosso caso aqui, como é uma triagem de issue,
+
+36
+00:02:13.150 --> 00:02:16.790
+ela vai carregar o procedimento de triagem e vai me
+
+37
+00:02:16.790 --> 00:02:20.990
+dar um relatório do que nós temos em aberto atualmente.
+
+38
+00:02:21.360 --> 00:02:25.980
+E para a gente conseguir fazer isso, eu vou utilizar o Docker. Então,
+
+39
+00:02:26.060 --> 00:02:29.720
+é muito importante que você tenha o Docker instalado aí na sua máquina, tá?
+
+40
+00:02:29.900 --> 00:02:32.880
+Caso você não tenha, super tranquilo de instalar.
+
+41
+00:02:32.940 --> 00:02:36.560
+Você pode acessar o próprio site do Docker, docker .com,
+
+42
+00:02:36.640 --> 00:02:40.710
+procurar aqui por download e realizar aqui o download
+
+43
+00:02:40.710 --> 00:02:43.990
+de acordo com o sistema que você está utilizando.
+
+44
+00:02:44.070 --> 00:02:47.310
+Pode também fazer a instalação via linha de comando, enfim,
+
+45
+00:02:47.410 --> 00:02:50.410
+da forma que ficar mais viável aí para você, tá?
+
+46
+00:02:51.380 --> 00:02:52.900
+Eu já tenho aqui o meu Docker, ok?
+
+47
+00:02:53.040 --> 00:02:56.340
+A primeira coisa que eu queria falar com vocês é que o próprio Docker,
+
+48
+00:02:56.420 --> 00:03:00.160
+ele já tem um catálogo de MCP Service, tá? Então,
+
+49
+00:03:00.180 --> 00:03:03.680
+ele age ali como um gateway que a gente pode utilizar,
+
+50
+00:03:03.840 --> 00:03:06.800
+mas para este exemplo em especial,
+
+51
+00:03:06.880 --> 00:03:10.600
+A gente não vai fazer o uso desse catálogo de MCP, ok?
+
+52
+00:03:10.680 --> 00:03:13.860
+A gente vai fazer a configuração passo a passo ali
+
+53
+00:03:13.860 --> 00:03:18.520
+Para vocês entenderem de fato como que utiliza-se um MCP, ok?
+
+54
+00:03:18.780 --> 00:03:23.600
+Mas apenas... A cargo aí de curiosidade. Para vocês saberem onde que fica.
+
+55
+00:03:23.700 --> 00:03:25.240
+Como é que vocês fazem também para utilizar.
+
+56
+00:03:25.520 --> 00:03:28.280
+Vocês podem vir aqui na parte de Settings.
+
+57
+00:03:28.480 --> 00:03:33.200
+E buscar por MCP. E aí você vai fazer o Enable.
+
+58
+00:03:33.400 --> 00:03:37.720
+Caso não esteja ativado. E vai aplicar. Com isso pronto.
+
+59
+00:03:37.900 --> 00:03:40.560
+O que a gente pode fazer? A gente pode vir aqui no MCP Toolkit.
+
+60
+00:03:40.840 --> 00:03:43.400
+E aí eu posso vir na parte de Catálogo.
+
+61
+00:03:43.560 --> 00:03:46.300
+E entender quais são os itens que eu posso utilizar.
+
+62
+00:03:47.080 --> 00:03:50.790
+Basta eu selecionar, colocar as minhas chaves quando há necessidade,
+
+63
+00:03:50.930 --> 00:03:56.010
+aí eu já tenho o MCP pronto para utilização diretamente no Docker.
+
+64
+00:03:56.720 --> 00:03:59.840
+Mas voltando lá no nosso VS Code, conforme eu disse,
+
+65
+00:03:59.860 --> 00:04:03.200
+a nossa ideia aqui é fazer algo um pouco mais passo a passo,
+
+66
+00:04:03.280 --> 00:04:06.180
+até para ficar mais claro aí com vocês como é
+
+67
+00:04:06.180 --> 00:04:09.810
+que vai funcionar todo esse processo de configuração.
+
+68
+00:04:10.270 --> 00:04:14.310
+Vamos lá, então. Primeira coisa que nós temos que fazer é gerar o seguinte,
+
+69
+00:04:14.430 --> 00:04:16.150
+gerar o nosso Docker Compose.
+
+70
+00:04:16.560 --> 00:04:20.420
+Bom, para gerar o nosso Docker Compose, eu posso pegar isso da internet pronto.
+
+71
+00:04:20.500 --> 00:04:24.720
+Tem um monte de exemplo na internet. Eu posso utilizar a LLM. No meu caso aqui,
+
+72
+00:04:24.760 --> 00:04:26.140
+eu vou utilizar a LLM.
+
+73
+00:04:26.280 --> 00:04:29.340
+E depois também mostro para vocês como é que ficou o resultado.
+
+74
+00:04:29.740 --> 00:04:32.420
+Então, gere um arquivo Docker
+
+75
+00:04:32.420 --> 00:04:37.680
+Compose com o MCP do GitHub.
+
+76
+00:04:41.620 --> 00:04:44.720
+Nomeei como gh-mcp.
+
+77
+00:04:50.920 --> 00:04:55.320
+Vou pedir para ele usar aqui o stdin open como true.
+
+78
+00:04:56.070 --> 00:05:02.680
+E vou também utilizar o Personal
+
+79
+00:05:03.220 --> 00:05:05.640
+Token na Zenv.
+
+80
+00:05:06.820 --> 00:05:09.420
+Vamos ver aqui como é que vai ser o
+
+81
+00:05:09.420 --> 00:05:12.080
+resultado deste nosso arquivo de Docker-Compose.
+
+82
+00:05:12.240 --> 00:05:13.860
+Provavelmente ele vai escrever bem rápido.
+
+83
+00:05:14.440 --> 00:05:21.090
+Exatamente como eu imaginei. Então a gente tem aqui o nosso docker-mcp.
+
+84
+00:05:21.740 --> 00:05:23.500
+Ok. Vou adicionar também.
+
+85
+00:05:26.100 --> 00:05:28.440
+Essa opção aqui. Porque a gente não está utilizando terminal.
+
+86
+00:05:28.640 --> 00:05:31.020
+Então vai vir um formato de pipeline. Temos aqui,
+
+87
+00:05:31.640 --> 00:05:34.560
+O nosso Personal Access. Que a gente vai,
+
+88
+00:05:35.480 --> 00:05:37.140
+Utilizar aí via Enviar.
+
+89
+00:05:37.660 --> 00:05:47.710
+Eu posso colocar também um comando. É. Definir aqui Stdio.
+
+90
+00:05:48.230 --> 00:05:50.850
+Colocar. Dessa forma. Aqui.
+
+91
+00:05:51.390 --> 00:05:55.910
+Show de bola. Depois a gente vai mexer um pouquinho mais nisso aqui. Mas por hora,
+
+92
+00:05:56.300 --> 00:06:00.860
+Creio que já vai funcionar. Vamos fazer aqui um teste.
+
+93
+00:06:01.330 --> 00:06:06.440
+Um Docker-Compose. Vamos fazer um up.
+
+94
+00:06:07.920 --> 00:06:11.120
+Opa, faltou a gente acessar aqui.
+
+95
+00:06:12.220 --> 00:06:16.500
+Vou nem colocar "-d". Eu quero ver realmente o que vai acontecer.
+
+96
+00:06:18.190 --> 00:06:24.590
+Beleza. Erro esperado, que foi a falta do nosso GitHub Token. Bom,
+
+97
+00:06:24.690 --> 00:06:27.410
+para gerar esse nosso GitHub Token é bem simples.
+
+98
+00:06:27.850 --> 00:06:29.870
+Vamos voltar aqui no nosso browser.
+
+99
+00:06:30.070 --> 00:06:33.810
+Primeiro ponto, você vai precisar ter uma conta no GitHub.
+
+100
+00:06:34.190 --> 00:06:39.960
+E aí você vai acessar o seguinte. Vai vir aqui no seu usuário,
+
+101
+00:06:39.980 --> 00:06:43.340
+Vai vir em Settings. E aí, quando você vir em Settings,
+
+102
+00:06:43.560 --> 00:06:46.580
+você vai descer lá embaixo em Developer Settings.
+
+103
+00:06:46.880 --> 00:06:51.440
+E aí você vai acessar o local onde você consegue realizar a criação.
+
+104
+00:06:51.560 --> 00:06:55.010
+No meu caso, vou utilizar aqui o Personal Access Token,
+
+105
+00:06:55.150 --> 00:06:56.910
+tá? Então já estou com ele aberto aqui,
+
+106
+00:06:57.010 --> 00:07:01.130
+vamos utilizar um find granted e aqui eu vou preencher. Então,
+
+107
+00:07:01.190 --> 00:07:07.110
+vou colocar aqui Docker, GitHub, MCP, expiration, vamos colocar sete dias só,
+
+108
+00:07:07.210 --> 00:07:10.290
+acesso a quais tipos de repositório,
+
+109
+00:07:10.330 --> 00:07:13.070
+vamos colocar acesso a todos os repositórios ou se
+
+110
+00:07:13.070 --> 00:07:15.750
+eu preferir também posso selecionar somente um repositório, tá?
+
+111
+00:07:15.850 --> 00:07:19.610
+E baseado nisso eu vou adicionar as minhas permissões.
+
+112
+00:07:19.770 --> 00:07:21.910
+Bom, permissionamento aqui é muito simples,
+
+113
+00:07:22.010 --> 00:07:25.730
+né? No nosso caso, a gente vai precisar somente da parte de issue.
+
+114
+00:07:25.910 --> 00:07:30.390
+E aí eu escolho se vai ser read only ou read e write.
+
+115
+00:07:30.650 --> 00:07:34.620
+Também vou só dar uma olhada aqui na parte do
+
+116
+00:07:36.250 --> 00:07:37.910
+repositório.
+
+117
+00:07:38.670 --> 00:07:39.950
+Não existe mais.
+
+118
+00:07:40.150 --> 00:07:44.050
+Antigamente a gente também tinha que dar acesso ao repositório em si.
+
+119
+00:07:44.250 --> 00:07:46.950
+Mas agora já está aqui em cima.
+
+120
+00:07:47.010 --> 00:07:52.000
+E eu já consigo ter acesso ao repositório em questão. Beleza.
+
+121
+00:07:52.020 --> 00:07:54.640
+Vou gerar esse token. E o que vai acontecer?
+
+122
+00:07:55.180 --> 00:08:00.480
+Vou lá no meu VS Code e vou criar aqui um arquivo .env.
+
+123
+00:08:00.760 --> 00:08:04.450
+Então, um .env com essa
+
+124
+00:08:06.280 --> 00:08:10.790
+informação. Vou jogar o meu token aqui e
+
+125
+00:08:10.790 --> 00:08:14.390
+aí a gente provavelmente vai conseguir conectar ao MCP.
+
+126
+00:08:14.550 --> 00:08:19.090
+Não vou mostrar essa parte para vocês porque o nosso token é de uso pessoal.
+
+127
+00:08:19.230 --> 00:08:23.150
+Então, façam aí e depois retornem na aula.
+
+128
+00:08:24.030 --> 00:08:26.730
+Bom, tudo configurado? Vamos fazer o seguinte.
+
+129
+00:08:27.420 --> 00:08:29.420
+Vou dar novamente. Vamos ver o que vai acontecer.
+
+130
+00:08:29.860 --> 00:08:32.480
+Foi recriado. E olha só. Tudo certo.
+
+131
+00:08:32.920 --> 00:08:36.800
+Aparentemente, nós temos aí o nosso container já funcional.
+
+132
+00:08:36.820 --> 00:08:38.720
+Se eu retorno aqui no Docker,
+
+133
+00:08:38.840 --> 00:08:45.180
+só para vocês darem uma olhada, eu já tenho aqui o meu MCP do GitHub funcionando.
+
+134
+00:08:45.400 --> 00:08:48.860
+Beleza? Configuração feita. O que a gente vai fazer agora, galera?
+
+135
+00:08:49.100 --> 00:08:51.600
+Vamos fazer com que o Cloud
+
+136
+00:08:51.600 --> 00:08:57.100
+Code consiga ler a existência desse MCP. Para isso,
+
+137
+00:08:57.220 --> 00:09:00.660
+a primeira coisa que eu vou fazer vai ser retornar no VS Code.
+
+138
+00:09:00.880 --> 00:09:03.280
+Já limpei aqui a minha sessão. Inclusive,
+
+139
+00:09:03.340 --> 00:09:08.780
+vou precisar sair dela para que a gente consiga adicionar um novo MCP.
+
+140
+00:09:08.880 --> 00:09:12.060
+Por quê? Se eu acesso o Cloud Code de novo,
+
+141
+00:09:12.100 --> 00:09:13.260
+tomei o MCP,
+
+142
+00:09:13.340 --> 00:09:18.940
+você vai perceber que a gente não tem o uso de nenhum tipo de MCP do GitHub.
+
+143
+00:09:19.140 --> 00:09:21.940
+Temos aqui alguns que eu já estava utilizando. Então,
+
+144
+00:09:21.960 --> 00:09:25.990
+o que nós temos que fazer? Adicionar um novo MCP. Para isso,
+
+145
+00:09:26.090 --> 00:09:31.290
+eu vou utilizar o comando chamado Cloud MCP, tá? Então, se eu der um list aqui,
+
+146
+00:09:31.450 --> 00:09:32.890
+o que ele vai fazer?
+
+147
+00:09:32.950 --> 00:09:38.830
+Ele vai listar todos os itens existentes aqui no MCP,
+
+148
+00:09:38.850 --> 00:09:44.030
+que foi adicionado na nossa lista de MCP. Se porventura eu quero adicionar um novo,
+
+149
+00:09:44.090 --> 00:09:50.110
+vai ser Cloud MCP Edge. Vou colocar GitHub. Vou definir o meu escopo, tá?
+
+150
+00:09:50.230 --> 00:09:54.390
+Vai ser escopo de projeto. E vou colocar aqui um Docker Compose Run.
+
+151
+00:09:54.900 --> 00:10:00.980
+que é o formato onde eu quero executar esse MCP server, beleza? Então,
+
+152
+00:10:01.000 --> 00:10:06.400
+deixa eu só colocar aqui algumas tags e temos o nome,
+
+153
+00:10:06.500 --> 00:10:09.140
+lembrar qual é o nome, GH
+
+154
+00:10:10.170 --> 00:10:14.920
+MCP, GH MCP. Então,
+
+155
+00:10:15.020 --> 00:10:18.640
+já tenho aqui esse cara adicionado. O que gerou?
+
+156
+00:10:18.660 --> 00:10:23.520
+Gerou um MCP.json. Então, se você reparar bem,
+
+157
+00:10:24.300 --> 00:10:26.670
+deixa eu até... listar novamente.
+
+158
+00:10:29.680 --> 00:10:33.060
+Agora eu tenho o meu GitHub, que foi nomeado ali por mim.
+
+159
+00:10:33.240 --> 00:10:37.820
+Temos aqui o tipo, temos o comando e temos a nossa environment.
+
+160
+00:10:38.640 --> 00:10:41.020
+Inclusive, aqui eu posso retirar.
+
+161
+00:10:41.260 --> 00:10:44.420
+Não tem tanta utilidade neste momento para a gente.
+
+162
+00:10:45.040 --> 00:10:46.320
+Bom, eu
+
+163
+00:10:46.860 --> 00:10:50.980
+volto para cá, dentro do Cloud Code, numa nova seção.
+
+164
+00:10:51.620 --> 00:10:55.180
+Agora eu tenho aqui o meu GitHub MCP.
+
+165
+00:10:55.590 --> 00:10:58.690
+A nível de projeto, tá? Scope sempre a nível de projeto.
+
+166
+00:10:58.930 --> 00:11:01.950
+Nós temos alguns outros MCPs que são níveis globais também.
+
+167
+00:11:02.110 --> 00:11:08.210
+E ele já está conectado juntamente com 41 tools aí que a gente pode utilizar.
+
+168
+00:11:08.670 --> 00:11:10.910
+A partir disso, o que a gente precisa fazer?
+
+169
+00:11:11.010 --> 00:11:15.110
+A gente precisa apenas trabalhar aí com a geração da skill.
+
+170
+00:11:15.370 --> 00:11:21.930
+No nosso caso aqui, o que eu vou fazer? Eu vou criar um ponto Cloud e Skills.
+
+171
+00:11:22.440 --> 00:11:25.000
+E eu já vou trazer essa minha skill.
+
+172
+00:11:26.360 --> 00:11:33.680
+Pronta para a gente. Issue. Category.
+
+173
+00:11:35.450 --> 00:11:37.210
+Deixa eu copiar ela aqui.
+
+174
+00:11:37.910 --> 00:11:44.090
+Ela é bem simples. Não tem nada de muito complexo. E aí eu explico ela para vocês.
+
+175
+00:11:47.580 --> 00:11:49.580
+Inclusive deixa eu até usar esse mesmo nome aqui.
+
+176
+00:11:49.940 --> 00:11:52.960
+Daí a gente já fica todo mundo na mesma página.
+
+177
+00:11:54.180 --> 00:11:55.920
+Deixa eu fazer o rename.
+
+178
+00:11:56.820 --> 00:11:59.680
+Perfeito. Bom, já tinha gerado. Essa é a skill.
+
+179
+00:12:01.140 --> 00:12:04.480
+Anteriormente. Diferenças que nós temos aqui. Nada muito diferente.
+
+180
+00:12:04.480 --> 00:12:05.960
+Daquilo que a gente já fez.
+
+181
+00:12:06.300 --> 00:12:11.790
+Diversas vezes aqui. O que a gente tem que notar. Primeira coisa.
+
+182
+00:12:12.610 --> 00:12:13.990
+Relacionado ao nosso front matter.
+
+183
+00:12:14.470 --> 00:12:17.010
+Continuamos utilizando ali. Aquela mesma metodologia.
+
+184
+00:12:17.010 --> 00:12:19.890
+Porém em allow tools. Note o seguinte.
+
+185
+00:12:20.190 --> 00:12:25.150
+Eu não estou utilizando ali os comandos bash. E sim os comandos de MCP.
+
+186
+00:12:25.230 --> 00:12:28.590
+E o que são esses comandos de MCP? Se você.
+
+187
+00:12:29.180 --> 00:12:34.920
+Relembrar que junto comigo nós temos 41 tools que estão disponíveis para uso. O
+
+188
+00:12:36.650 --> 00:12:40.070
+comando MCP são nada mais, nada menos que tools.
+
+189
+00:12:40.290 --> 00:12:46.670
+Então, list, issue, get, issue e search issue, ok? Então,
+
+190
+00:12:46.710 --> 00:12:53.630
+eu estou dizendo que a press skill deve utilizar somente essas tools, ok?
+
+191
+00:12:54.470 --> 00:12:57.790
+Faço, então, a minha instrução.
+
+192
+00:12:58.340 --> 00:13:00.800
+Ponto importantíssimo é...
+
+193
+00:13:01.020 --> 00:13:06.470
+Citar o uso do MCP para garantir que ele vai usar o MCP.
+
+194
+00:13:06.530 --> 00:13:12.510
+Por quê? Porque assim como a existência de um CLI do GitHub, a existência de API,
+
+195
+00:13:12.530 --> 00:13:16.530
+ele pode simplesmente escolher outras formas de acesso.
+
+196
+00:13:16.850 --> 00:13:20.550
+Mas com essa configuração que a gente já faz,
+
+197
+00:13:20.570 --> 00:13:27.310
+ele vai tender sempre a procurar o MCP de forma primária,
+
+198
+00:13:27.310 --> 00:13:28.450
+tendo em vista que é a nossa skill.
+
+199
+00:13:28.850 --> 00:13:31.390
+está pedindo isso e não está fazendo referência nenhuma
+
+200
+00:13:31.390 --> 00:13:35.310
+à API ou qualquer outro tipo de acesso.
+
+201
+00:13:35.610 --> 00:13:41.790
+Em relação a como fazer o uso de um MCP dentro da skill,
+
+202
+00:13:42.010 --> 00:13:47.210
+vocês podem perceber que é basicamente instrução. Use o GitHub MCP.
+
+203
+00:13:47.270 --> 00:13:50.950
+Não tem nada muito diferente daquilo que a gente já viu.
+
+204
+00:13:51.250 --> 00:13:55.650
+Instrução também para eu já subir agentes e coisas relacionadas ali.
+
+205
+00:13:56.190 --> 00:14:00.550
+Aos outros exemplos nos quais já trabalhamos, tá? E aí,
+
+206
+00:14:00.610 --> 00:14:07.250
+o passo 2 vai ser classificação da issue. Então, P1, P0, P2 e P3.
+
+207
+00:14:07.990 --> 00:14:14.330
+Quebra, produção, bug sério, bug de impacto e P3 simplesmente cosmético.
+
+208
+00:14:14.430 --> 00:14:15.510
+Depois eu vou fazer,
+
+209
+00:14:15.590 --> 00:14:21.550
+detectar aqui coisas que sejam em duplicidade e depois eu tenho um relatório.
+
+210
+00:14:21.590 --> 00:14:24.370
+Super simples, nada muito complexo, tá?
+
+211
+00:14:24.980 --> 00:14:29.920
+Com isso, o que a gente vai fazer? Primeira coisa, eu vou pedir para
+
+212
+00:14:30.590 --> 00:14:33.310
+ele gerar algumas issues para a gente e depois eu
+
+213
+00:14:33.310 --> 00:14:37.750
+vou pedir para usar a nossa skill para realizar essa triagem.
+
+214
+00:14:37.990 --> 00:14:39.950
+Então, gere algumas
+
+215
+00:14:40.910 --> 00:14:42.510
+issues
+
+216
+00:14:43.560 --> 00:14:49.540
+no repositório GitHub. Já vou passar aqui qual o repositório, que
+
+217
+00:14:50.760 --> 00:14:54.300
+é aquele que a gente estava já trabalhando para
+
+218
+00:14:56.320 --> 00:15:01.850
+gerar cada issue layer. A skill.
+
+219
+00:15:02.530 --> 00:15:03.790
+Como é o nome da skill.
+
+220
+00:15:05.250 --> 00:15:10.140
+Viagem. Issue. Do projeto.
+
+221
+00:15:11.590 --> 00:15:17.230
+Analise. As categorias. E baseando-se nelas. Gere.
+
+222
+00:15:18.670 --> 00:15:21.330
+Total. De 10. Issues.
+
+223
+00:15:23.550 --> 00:15:27.590
+Aí um ponto importante, né? Utilize. O.
+
+224
+00:15:28.860 --> 00:15:30.720
+MCP. Do GitHub.
+
+225
+00:15:31.280 --> 00:15:35.580
+Então. Estamos vendo aí também como. Trabalhar com o MCP. Dentro.
+
+226
+00:15:35.580 --> 00:15:39.200
+Do CLI. Vamos esperar. Entender o que vai acontecer.
+
+227
+00:15:39.880 --> 00:15:43.800
+Ele já conseguiu ler ali. A ideia da skill.
+
+228
+00:15:44.100 --> 00:15:49.100
+E agora já está utilizando. O MCP. Já estou aqui.
+
+229
+00:15:49.520 --> 00:15:55.460
+Utilizando as tools do MCP. Primeiro viu meu perfil. Depois listou ali.
+
+230
+00:15:55.780 --> 00:15:59.020
+Assiste. E vamos ver o que ele vai.
+
+231
+00:16:00.620 --> 00:16:01.700
+Gerar para a gente.
+
+232
+00:16:02.760 --> 00:16:07.500
+Aparentemente. Tudo gerado. Utilizando o MCP. Do GitHub.
+
+233
+00:16:08.380 --> 00:16:11.320
+Vamos dar uma olhada aqui
+
+234
+00:16:11.930 --> 00:16:15.770
+no nosso browser. Clicar aqui em issue.
+
+235
+00:16:15.950 --> 00:16:22.630
+E agora eu tenho diversos pontos aqui a serem analisados pela nossa skill.
+
+236
+00:16:22.790 --> 00:16:27.350
+Como eu não pedi para usar a skill, ele só gerou de fato.
+
+237
+00:16:27.790 --> 00:16:34.440
+Vamos retornar aqui. E agora o que eu vou fazer? Eu vou utilizar a
+
+238
+00:16:35.430 --> 00:16:38.410
+triagem de issues e vou passar...
+
+239
+00:16:39.530 --> 00:16:40.670
+o repositório aqui,
+
+240
+00:16:40.730 --> 00:16:45.090
+só para a gente ver qual vai ser o processo de triagem. Obviamente,
+
+241
+00:16:45.350 --> 00:16:47.750
+como a gente já pode perceber, ele está fazendo o que?
+
+242
+00:16:48.010 --> 00:16:51.810
+Utilizando o GitHub. E olha só que bacana.
+
+243
+00:16:52.630 --> 00:16:58.390
+Temos aqui o nosso resultado. Então, as prioridades já foram pré-definidas,
+
+244
+00:16:58.410 --> 00:17:00.130
+não temos nenhum tipo de label.
+
+245
+00:17:01.190 --> 00:17:05.030
+Eu tenho aí os próximos passos,
+
+246
+00:17:05.030 --> 00:17:08.150
+que é o meu relatório que foi pedido com os próximos passos.
+
+247
+00:17:08.710 --> 00:17:12.570
+Poderia, enfim, pedir aqui para ele já adicionar label,
+
+248
+00:17:12.570 --> 00:17:17.770
+definir essas prioridades e colocar descrição, label, autores e tudo mais.
+
+249
+00:17:18.410 --> 00:17:23.370
+Inclusive, poderia criar skills para automatizar todo esse processo,
+
+250
+00:17:23.570 --> 00:17:25.550
+juntamente com outros MCPs e tudo mais.
+
+251
+00:17:25.970 --> 00:17:30.530
+Mas, por ora, a ideia era mais mostrar para vocês como que a gente pode,
+
+252
+00:17:30.650 --> 00:17:35.710
+de uma skill, chamar um MCP, como que a gente pode configurar um MCP também.
+
+253
+00:17:36.200 --> 00:17:39.460
+E como que a gente faz essa interação aí de forma geral, beleza?
+

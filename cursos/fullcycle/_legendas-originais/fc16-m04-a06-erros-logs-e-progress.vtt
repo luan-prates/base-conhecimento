@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:06.120
+Pessoal, vamos para a próxima aula. Então,
+
+2
+00:00:06.200 --> 00:00:10.320
+essa aula é sobre três coisas que caminham juntas,
+
+3
+00:00:10.320 --> 00:00:13.060
+que são erros, logs e progress.
+
+4
+00:00:14.570 --> 00:00:17.750
+De primeira vista, pode parecer uma aula sobre detalhes,
+
+5
+00:00:17.750 --> 00:00:22.030
+coisas que a gente adiciona depois que o server já está funcionando,
+
+6
+00:00:22.130 --> 00:00:25.050
+mas guarde essa ideia desde o começo.
+
+7
+00:00:25.130 --> 00:00:29.430
+Em produção, erro, log e progresso... Não são acabamento.
+
+8
+00:00:29.550 --> 00:00:34.050
+Eles fazem parte do contrato do sistema. Então, o recorte da aula é este.
+
+9
+00:00:34.610 --> 00:00:38.810
+Reportar falhas e acompanhar tarefas longas dentro da especificação.
+
+10
+00:00:39.470 --> 00:00:42.170
+Repare nessa última parte, dentro da especificação.
+
+11
+00:00:42.370 --> 00:00:44.750
+A aula não é sobre inventar um jeito próprio
+
+12
+00:00:44.750 --> 00:00:47.190
+de registrar logs ou de mostrar progresso.
+
+13
+00:00:47.350 --> 00:00:54.590
+É sobre usar aquilo que o MCP já define como linguagem comum entre server, host e usuário. Então...
+
+14
+00:00:55.340 --> 00:00:58.780
+A gente vai entrar nessa aula com esse modelo mental.
+
+15
+00:00:58.940 --> 00:01:00.800
+A gente não está decorando uma API.
+
+16
+00:01:01.040 --> 00:01:06.160
+A gente está aprendendo a tornar o server explicável. Então vamos lá.
+
+17
+00:01:08.170 --> 00:01:12.190
+Primeiro, por que se importa? A gente começa pela diferença entre POC e produção,
+
+18
+00:01:12.410 --> 00:01:16.330
+porque muita solução que parece suficiente em uma demonstração começa
+
+19
+00:01:16.330 --> 00:01:19.050
+a falhar quando o sistema precisa ser operado,
+
+20
+00:01:19.050 --> 00:01:20.110
+observado e mantido.
+
+21
+00:01:20.890 --> 00:01:25.180
+Segundo, erros chipados. com códigos padrões do JSON RPC,
+
+22
+00:01:25.340 --> 00:01:26.900
+inclusive coisas que a gente já viu lá atrás,
+
+23
+00:01:27.080 --> 00:01:29.680
+mas a gente vai recapitular alguns deles aqui.
+
+24
+00:01:32.020 --> 00:01:33.840
+Terceiro, logs estruturados,
+
+25
+00:01:33.900 --> 00:01:39.940
+com MFC 5424 e notifications barra messages.
+
+26
+00:01:40.060 --> 00:01:43.400
+Aqui o foco é sair do print solto e entrar
+
+27
+00:01:43.400 --> 00:01:46.300
+em uma comunicação que o host consegue receber,
+
+28
+00:01:46.520 --> 00:01:49.440
+ordenar e apresentar com contexto.
+
+29
+00:01:50.300 --> 00:01:51.800
+Quarto, a gente vai falar de progress,
+
+30
+00:01:52.060 --> 00:01:54.400
+com progress stock e notifications barra progress.
+
+31
+00:01:54.840 --> 00:01:57.240
+Quando uma tarefa demora,
+
+32
+00:01:57.240 --> 00:02:00.280
+o usuário precisa saber se ela ainda está trabalhando ou se travou.
+
+33
+00:02:00.800 --> 00:02:03.380
+Então, pense nessa aula como um mapa.
+
+34
+00:02:04.100 --> 00:02:06.940
+Erros, logs e progressos não são acessórios.
+
+35
+00:02:07.060 --> 00:02:11.760
+Eles fazem parte do comportamento esperado de um server MCP em produção. Então, vamos lá.
+
+36
+00:02:13.510 --> 00:02:18.770
+Bem, agora a gente entra nesse primeiro slide, que é o porquê que isso importa.
+
+37
+00:02:19.610 --> 00:02:22.810
+Então, a constatação de partida é simples. Em uma POC,
+
+38
+00:02:22.930 --> 00:02:26.790
+você devolve uma string dizendo erro X e ninguém reclama.
+
+39
+00:02:27.290 --> 00:02:30.410
+Testando localmente, com poucos inputs e pouca integração,
+
+40
+00:02:30.510 --> 00:02:32.030
+isso até que parece suficiente.
+
+41
+00:02:32.810 --> 00:02:37.130
+O problema é que essa solução não escala quando entra um roxo real,
+
+42
+00:02:37.330 --> 00:02:40.550
+usuário real, tarefa demorada e falha intermitente.
+
+43
+00:02:40.950 --> 00:02:45.250
+Então, repara só, pessoal. O primeiro é erro silencioso.
+
+44
+00:02:45.290 --> 00:02:47.610
+O primeiro dos pontos aqui é erro silencioso.
+
+45
+00:02:48.520 --> 00:02:51.740
+O server devolve texto em vez de um erro tipado.
+
+46
+00:02:51.880 --> 00:02:58.440
+O host não entende bem que falhou. Ou seja, o modelo pode,
+
+47
+00:02:58.500 --> 00:03:00.600
+inclusive, tentar continuar repetindo a chamada.
+
+48
+00:03:00.660 --> 00:03:02.860
+E o usuário não recebe um sinal confiável.
+
+49
+00:03:03.100 --> 00:03:05.280
+A questão não é estética, é semântica.
+
+50
+00:03:06.230 --> 00:03:09.210
+O próximo ponto é falta de observabilidade.
+
+51
+00:03:09.470 --> 00:03:12.290
+Sem logs estruturados, debugar vira arqueologia.
+
+52
+00:03:13.850 --> 00:03:17.910
+E você procura string no terminal, tenta lembrar o horário,
+
+53
+00:03:17.930 --> 00:03:20.750
+cruza a execução manualmente e fica refém de print.
+
+54
+00:03:21.900 --> 00:03:26.140
+O terceiro ponto aqui, pessoal, é tarefa longa sem feedback.
+
+55
+00:03:27.220 --> 00:03:31.580
+Talvez o server esteja funcionando, mas para o usuário o silêncio parece travamento.
+
+56
+00:03:31.980 --> 00:03:34.860
+Depois de 30 segundos sem sinal, muita gente até cancela.
+
+57
+00:03:35.390 --> 00:03:38.630
+Então, a tese por trás disso aqui é o seguinte, pessoal,
+
+58
+00:03:38.710 --> 00:03:40.590
+o MCP não trata isso como detalhe.
+
+59
+00:03:40.830 --> 00:03:43.230
+Ele oferece contratos para erro logo em progresso.
+
+60
+00:03:43.330 --> 00:03:45.790
+Então, em produção, não basta o server responder.
+
+61
+00:03:46.210 --> 00:03:48.830
+Ele precisa falhar de forma interpretável,
+
+62
+00:03:48.890 --> 00:03:52.690
+registrar o que aconteceu e mostrar andamento quando a operação demora.
+
+63
+00:03:53.200 --> 00:03:56.100
+E o principal contrato que a gente vai olhar é justamente o de erro.
+
+64
+00:03:56.240 --> 00:03:59.620
+Como classificar uma falha usando os códigos padrões do JSON RPC
+
+65
+00:03:59.620 --> 00:04:01.420
+que a gente até já viu lá atrás alguns deles.
+
+66
+00:04:03.140 --> 00:04:05.400
+Então, o jeito mais útil de ler este slide,
+
+67
+00:04:05.520 --> 00:04:07.300
+pessoal, é com uma tabela de diagnóstico.
+
+68
+00:04:07.850 --> 00:04:12.370
+Cada código diz ao host que tipo de problema aconteceu.
+
+69
+00:04:12.690 --> 00:04:15.830
+Quando é retipado, o consumidor consegue reagir melhor.
+
+70
+00:04:16.550 --> 00:04:20.470
+Pode exibir uma mensagem adequada, decidir se tenta de novo,
+
+71
+00:04:20.470 --> 00:04:22.750
+ou interromper a execução com um sinal mais claro.
+
+72
+00:04:23.450 --> 00:04:30.130
+O código "-32700", é o parse error, JSON mal formado. Em geral...
+
+73
+00:04:30.360 --> 00:04:35.580
+Fica mais perto da camada do transporte, de transporte e de parsing, ou parsing.
+
+74
+00:04:36.260 --> 00:04:38.660
+Normalmente o SDK já trata isso automaticamente.
+
+75
+00:04:39.230 --> 00:04:42.950
+O código -32600 é o invalid request.
+
+76
+00:04:43.450 --> 00:04:46.610
+A request chegou, mas não está no formato esperado.
+
+77
+00:04:46.710 --> 00:04:50.490
+Pode faltar campo obrigatório ou a estrutura pode não bater com o protocolo.
+
+78
+00:04:50.930 --> 00:04:55.810
+O código -32601 é o method not found.
+
+79
+00:04:56.610 --> 00:05:01.390
+Method not found. Um exemplo típico é chamar uma tool ou um resource que não existe.
+
+80
+00:05:01.610 --> 00:05:04.770
+Ou usar um nome que já foi registrado, que não foi registrado.
+
+81
+00:05:05.470 --> 00:05:08.210
+Então, agora, repare no destaque, pessoal.
+
+82
+00:05:08.850 --> 00:05:14.750
+-32602. Invalid params. Gente, esse é o erro que você vai mais usar.
+
+83
+00:05:14.910 --> 00:05:16.710
+No caso, mais vai encontrar.
+
+84
+00:05:17.390 --> 00:05:23.900
+No dia a dia de uma tool, no dia a dia de uma tool... é muita falha previsível,
+
+85
+00:05:23.900 --> 00:05:26.400
+é input inválido. id menor ou igual a zero,
+
+86
+00:05:26.560 --> 00:05:30.140
+campo ausente, enum fora do conjunto permitido,
+
+87
+00:05:30.160 --> 00:05:32.880
+ou data e formato errado. Isso no final, inclusive, pessoal,
+
+88
+00:05:33.020 --> 00:05:36.860
+a gente já viu nos nossos exercícios que a gente mesmo gera esse erro.
+
+89
+00:05:37.340 --> 00:05:39.520
+O próprio Zod no TypeScript,
+
+90
+00:05:39.840 --> 00:05:45.240
+ou o Pydantic, esse erro é...
+
+91
+00:05:47.730 --> 00:05:51.090
+Ele é gerado pelo próprio... O próprio MCP,
+
+92
+00:05:51.110 --> 00:05:56.750
+ele dispara esse erro, tá? O último é o "-32603",
+
+93
+00:05:56.750 --> 00:05:59.370
+que é um erro interno para erro inesperado,
+
+94
+00:05:59.410 --> 00:06:01.650
+né? Agora, esses vamos usar com cautela.
+
+95
+00:06:01.710 --> 00:06:04.810
+Se tudo virar erro interno, você perde o diagnóstico.
+
+96
+00:06:05.120 --> 00:06:09.960
+E o campo data serve para contexto adicional,
+
+97
+00:06:09.960 --> 00:06:15.060
+mas não coloque ali PII, tá, gente? Senha, toque, credencial, né? Guarde...
+
+98
+00:06:15.910 --> 00:06:18.370
+Então, a gente tem que guardar muito bem isso na cabeça.
+
+99
+00:06:18.710 --> 00:06:23.050
+O código classifica, a mensagem explica e o data contextualiza.
+
+100
+00:06:23.930 --> 00:06:26.770
+Então, vamos... Agora a gente vai...
+
+101
+00:06:26.770 --> 00:06:30.870
+A gente sai da tabela e vê como isso aparece no Flash MCP.
+
+102
+00:06:31.050 --> 00:06:33.760
+A ideia central é essa, pessoal.
+
+103
+00:06:33.820 --> 00:06:37.040
+Em Flash MCP, você levanta o MCP error com o error data.
+
+104
+00:06:37.300 --> 00:06:42.220
+E o SDK sinaliza isso para o host como uma JSON RPC error.
+
+105
+00:06:43.530 --> 00:06:48.730
+Uma JSON RPC error responde automaticamente. Isso muda o jeito de escrever código.
+
+106
+00:06:49.110 --> 00:06:51.910
+Você não retorna uma string dizendo ID inválido.
+
+107
+00:06:52.170 --> 00:06:55.510
+Você levanta um erro que preserva a semântica de protocolo.
+
+108
+00:06:55.570 --> 00:06:58.370
+Em produção, essa diferença pesa.
+
+109
+00:06:58.370 --> 00:07:03.330
+Porque o host deixa de receber texto solto e passa a receber uma falha.
+
+110
+00:07:03.850 --> 00:07:06.590
+E uma
+
+111
+00:07:07.200 --> 00:07:09.180
+falha classificável ainda por cima.
+
+112
+00:07:11.820 --> 00:07:16.880
+Para esses impostos, pessoal, a gente traz o MCP error e também o invalid params,
+
+113
+00:07:16.960 --> 00:07:19.600
+junto com o error data.
+
+114
+00:07:19.760 --> 00:07:21.960
+Isso conecta diretamente com o site anterior.
+
+115
+00:07:22.220 --> 00:07:27.560
+O invalid params é a forma prática de usar o código "-32602". Agora,
+
+116
+00:07:27.720 --> 00:07:31.020
+olha a função buscar pedido. Ele recebe um ID inteiro.
+
+117
+00:07:31.240 --> 00:07:32.960
+Se o ID é menor ou igual a zero,
+
+118
+00:07:33.160 --> 00:07:36.880
+a tool não deve seguir adiante e também não deve lançar uma exception genérica.
+
+119
+00:07:37.120 --> 00:07:40.780
+O problema não é interno do server, é parâmetro inválido.
+
+120
+00:07:41.300 --> 00:07:44.280
+Então, a linha principal, RAISE MCP ERROR,
+
+121
+00:07:44.320 --> 00:07:50.680
+passando um error data com código de mensagem. Então, olha só.
+
+122
+00:07:51.640 --> 00:07:53.380
+Então, vê a linha, pessoal.
+
+123
+00:07:53.980 --> 00:07:57.540
+RAISE MCP ERROR, passando um error data com código de mensagem.
+
+124
+00:07:57.960 --> 00:08:01.520
+O erro previsível vira contrato e não improviso.
+
+125
+00:08:02.420 --> 00:08:05.240
+Então, vamos lá. Em um code review, por exemplo,
+
+126
+00:08:05.440 --> 00:08:08.120
+eu olharia três coisas. O código bate com a causa.
+
+127
+00:08:08.510 --> 00:08:10.230
+A mensagem ajuda a entender o problema?
+
+128
+00:08:10.450 --> 00:08:12.750
+Existe contexto suficiente sem vazar dados sensíveis?
+
+129
+00:08:13.090 --> 00:08:16.390
+A mensagem do exemplo está em português para facilitar a aula,
+
+130
+00:08:16.470 --> 00:08:20.130
+mas em sistemas reais eu tenderia para analisar mensagens operacionais
+
+131
+00:08:20.130 --> 00:08:23.130
+em inglês e em formato mais machine-friendly.
+
+132
+00:08:24.150 --> 00:08:25.730
+Então, guarda a ideia principal.
+
+133
+00:08:26.310 --> 00:08:29.410
+Quando a falha é esperada, você não trata como surpresa.
+
+134
+00:08:29.550 --> 00:08:33.990
+Você classifica, comunica e deixa o protocolo carregar esse significado.
+
+135
+00:08:34.740 --> 00:08:36.280
+Depois de classificar as falhas,
+
+136
+00:08:36.320 --> 00:08:38.460
+o próximo passo é registrar o que aconteceu durante
+
+137
+00:08:38.460 --> 00:08:40.560
+a execução e aí que entra os logs,
+
+138
+00:08:40.700 --> 00:08:45.330
+tá? Vamos para os logs então, pessoal. Bem,
+
+139
+00:08:46.430 --> 00:08:52.150
+agora aqui vale separar duas coisas, tá? Protocolos e níveis, tá?
+
+140
+00:08:52.650 --> 00:08:56.250
+Do lado do protocolo, o server declara a capability log.
+
+141
+00:08:56.990 --> 00:09:00.110
+Depois, o nível pode ser ajustado via log / set
+
+142
+00:09:00.110 --> 00:09:03.470
+level e a emissão acontece por notifications / message.
+
+143
+00:09:04.270 --> 00:09:08.230
+Repara na mudança de modelo mental. Não é mais print espalhado no terminal.
+
+144
+00:09:08.510 --> 00:09:11.290
+O log vira mensagem estruturada de protocolo.
+
+145
+00:09:11.330 --> 00:09:14.710
+O host consegue receber, ordenar e exibir isso com contexto.
+
+146
+00:09:15.150 --> 00:09:17.330
+Agora, olha para os níveis.
+
+147
+00:09:18.440 --> 00:09:23.440
+Debug, info, notice, warning, error, critical, alert e emergency.
+
+148
+00:09:24.120 --> 00:09:28.980
+A ideia não é decorar todos. O importante é entender a intenção operacional.
+
+149
+00:09:30.240 --> 00:09:35.340
+Debug ajuda no diagnóstico. Info registra o evento esperado.
+
+150
+00:09:35.400 --> 00:09:38.960
+O warning indica algo estranho. Erro representa a fábrica.
+
+151
+00:09:39.160 --> 00:09:41.760
+E os níveis mais altos ficam para situações críticas.
+
+152
+00:09:42.250 --> 00:09:46.590
+Tanto que no payload do slide, os campos principais são level, log e data.
+
+153
+00:09:47.390 --> 00:09:51.410
+O level informa a severidade. O log indica a origem.
+
+154
+00:09:51.450 --> 00:09:54.350
+E o data carrega contexto estruturado em JSON.
+
+155
+00:09:55.560 --> 00:09:56.920
+Isso é importante, pessoal,
+
+156
+00:09:57.000 --> 00:10:00.500
+porque você deixa de depender de string concatenada
+
+157
+00:10:00.500 --> 00:10:02.560
+e passa a ter campos pesquisáveis,
+
+158
+00:10:02.640 --> 00:10:09.640
+como erro, host, port, latest, barra, ms, ou request ID, por exemplo.
+
+159
+00:10:10.660 --> 00:10:12.480
+Dois cuidados essenciais aqui, tá?
+
+160
+00:10:12.580 --> 00:10:16.360
+Manter consistência nas chaves e nunca logar sem a Tokyo PIA.
+
+161
+00:10:16.440 --> 00:10:17.940
+Eu não canso de reforçar isso, tá, pessoal?
+
+162
+00:10:18.460 --> 00:10:22.870
+Então, vamos lá. Log estruturado não é detalhe de implementação,
+
+163
+00:10:22.910 --> 00:10:25.650
+é parte do contrato operacional do server, tá?
+
+164
+00:10:27.130 --> 00:10:30.030
+Bem, agora vamos para o próximo slide, pessoal,
+
+165
+00:10:30.090 --> 00:10:35.610
+que agora a gente vê o login no SDK,
+
+166
+00:10:35.870 --> 00:10:37.450
+tá? A ideia central,
+
+167
+00:10:37.650 --> 00:10:41.150
+pessoal, que é simples, tá? Em FastMCP, o context, tá?
+
+168
+00:10:41.230 --> 00:10:44.310
+O objeto context é o canal de logs estruturados.
+
+169
+00:10:44.530 --> 00:10:47.550
+Aí você não precisa inventar um log paralelo.
+
+170
+00:10:47.850 --> 00:10:51.950
+Fazer print ou escrever um arquivo local só para acompanhar a execução.
+
+171
+00:10:52.190 --> 00:10:58.530
+Ela usa o CTX, que é o context. E esse,
+
+172
+00:10:59.850 --> 00:11:02.770
+que é do tipo context. Então,
+
+173
+00:11:02.810 --> 00:11:07.190
+esse CTX é o canal de comunicação com o ambiente MCP enquanto a tua está rodando.
+
+174
+00:11:07.750 --> 00:11:11.190
+Bem, a primeira chamada é o context.info.
+
+175
+00:11:11.770 --> 00:11:18.530
+Uma mensagem curta, iniciando, uma mensagem curta, iniciando e um extra.
+
+176
+00:11:18.910 --> 00:11:20.890
+Com order ID, por exemplo, no nosso caso.
+
+177
+00:11:21.770 --> 00:11:26.610
+Esse é o padrão desejado. Mensagem curta e contexto estruturado separado.
+
+178
+00:11:27.190 --> 00:11:32.250
+Depois, aparece um context.warn. Olha só.
+
+179
+00:11:32.970 --> 00:11:37.390
+O warn não é necessariamente erro fatal. Pode ser uma condição recuperável.
+
+180
+00:11:37.610 --> 00:11:40.730
+Algo que merece atenção, mas talvez não interrompa a execução.
+
+181
+00:11:41.550 --> 00:11:48.390
+Bem, em seguida vem o try, o processamento e o accept. Então, olha só.
+
+182
+00:11:49.700 --> 00:11:52.260
+O exemplo para aí, mas a intenção é clara.
+
+183
+00:11:52.280 --> 00:11:54.300
+Uma falha inesperada deveria virar log de
+
+184
+00:11:54.300 --> 00:11:56.940
+erro com contexto suficiente para investigação.
+
+185
+00:11:57.120 --> 00:12:00.220
+Em produção, pessoal, eu procuraria a linha do tempo.
+
+186
+00:12:03.860 --> 00:12:06.260
+Começou com if, apareceu on e depois falhou.
+
+187
+00:12:07.060 --> 00:12:10.740
+Com o mesmo order ID, dá para seguir a execução inteira.
+
+188
+00:12:10.820 --> 00:12:13.600
+O ponto principal não é logar muito, é logar conforme.
+
+189
+00:12:14.460 --> 00:12:19.160
+Então, use o CTX ou Contax, do tipo Contax, como canal operacional da Tu.
+
+190
+00:12:19.300 --> 00:12:23.960
+E coloque no extra tudo o que ajuda a rastrear a execução sem vazar dados sensíveis.
+
+191
+00:12:24.380 --> 00:12:28.240
+Gente, isso aqui é o que diferencia o nível de maturidade
+
+192
+00:12:28.240 --> 00:12:34.220
+que você tem na hora que está desenvolvendo o MCP em produção. Vamos lá.
+
+193
+00:12:35.910 --> 00:12:38.950
+Bem, o terceiro contrato é o Progress.
+
+194
+00:12:39.480 --> 00:12:42.780
+Então, a primeira palavra importante aqui é que é opcional, tá, pessoal?
+
+195
+00:12:42.920 --> 00:12:47.580
+O MCP define um fluxo opcional de progresso para tarefas longas.
+
+196
+00:12:47.620 --> 00:12:52.520
+Isso significa que progress não acontece automaticamente para toda request.
+
+197
+00:12:52.840 --> 00:12:55.020
+O cliente precisa pedir updates,
+
+198
+00:12:55.280 --> 00:12:59.300
+passando um progress token no underscore meta da request original,
+
+199
+00:12:59.740 --> 00:13:04.600
+tá? Então, olha só. Olha primeiro o próprio request.
+
+200
+00:13:05.320 --> 00:13:09.900
+Ele continua sendo uma chamada normal de tool. JSON RPC 2.0,
+
+201
+00:13:09.960 --> 00:13:14.680
+um ID, método tools barra call, nome de tool e argumentos.
+
+202
+00:13:15.130 --> 00:13:19.210
+O exemplo é processar lote, uma operação que pode envolver vários itens.
+
+203
+00:13:19.330 --> 00:13:22.430
+I .O., chamadas externas ou processamento incremental.
+
+204
+00:13:23.010 --> 00:13:27.650
+Em produção, esse tipo de tarefa raramente termina instantaneamente. Agora,
+
+205
+00:13:27.710 --> 00:13:32.470
+repare no underscore meta, pessoal. É ali que aparece o progress token.
+
+206
+00:13:37.890 --> 00:13:43.100
+E esse token não representa percentual nem quantidade processada.
+
+207
+00:13:43.120 --> 00:13:45.040
+Ele é o identificador de correlação.
+
+208
+00:13:45.420 --> 00:13:50.120
+Serve para o server dizer depois. Esse update pertence àquela execução.
+
+209
+00:13:50.460 --> 00:13:53.820
+Do outro lado, pessoal, vem a notification de progress.
+
+210
+00:13:54.080 --> 00:13:59.200
+O método muda para notification barra progress, mas o progress token continua igual.
+
+211
+00:14:00.180 --> 00:14:02.580
+Isso é simetria do contrato.
+
+212
+00:14:02.800 --> 00:14:06.260
+O cliente pede acompanhamento usando o token e o
+
+213
+00:14:06.260 --> 00:14:08.800
+server devolve atualizações associadas ao mesmo token.
+
+214
+00:14:09.420 --> 00:14:12.500
+Em progress, o usuário vê apenas o carregando.
+
+215
+00:14:12.600 --> 00:14:19.220
+É silêncio e em sistema distribuído parece travamento.
+
+216
+00:14:19.520 --> 00:14:22.600
+Com progress, o roxo consegue mostrar movimento,
+
+217
+00:14:23.140 --> 00:14:29.180
+barra, texto, etapa atual, número de itens. A representação visual depende do roxo,
+
+218
+00:14:29.200 --> 00:14:32.420
+mas o mecanismo nasce aqui. Então, guarde isso aqui,
+
+219
+00:14:32.520 --> 00:14:37.540
+pessoal. Progress não acelera a tarefa. Progress reduz a incerteza. Agora,
+
+220
+00:14:37.600 --> 00:14:40.520
+vamos ver como é que isso é implementado no FastMCP.
+
+221
+00:14:41.170 --> 00:14:45.030
+Bem, a ideia principal é que em FastMCP,
+
+222
+00:14:45.030 --> 00:14:48.170
+você não precisa gerenciar manualmente o protocolo de Progress.
+
+223
+00:14:48.390 --> 00:14:54.830
+Você chama ctx .reportProgress, passando o avanço atual e opcionalmente o total.
+
+224
+00:14:55.340 --> 00:14:58.000
+O SDK cuida do restante. Então, olha o exemplo, pessoal.
+
+225
+00:14:58.240 --> 00:15:01.880
+A função processar lote recebe uma lista de IDs e um CTX.
+
+226
+00:15:02.660 --> 00:15:04.760
+Primeiro, e que é o context, né? Primeiro,
+
+227
+00:15:04.760 --> 00:15:06.720
+ela calcula o total com o tamanho da lista.
+
+228
+00:15:06.900 --> 00:15:10.660
+Depois, entra em um for com enumerate, começando com 1.
+
+229
+00:15:11.300 --> 00:15:16.540
+Este start igual a 1 parece pequeno, mas melhora a mensagem humana,
+
+230
+00:15:16.560 --> 00:15:19.880
+tá? Porque item 1 de 10 é natural para o usuário.
+
+231
+00:15:20.130 --> 00:15:24.510
+Contagem começando em zero funciona melhor para a máquina do que para nerds,
+
+232
+00:15:24.510 --> 00:15:28.170
+tipo eu no caso, do que para a interface. Brincadeira.
+
+233
+00:15:28.870 --> 00:15:34.110
+Dentro do loop, a tool processa um item e chama context .reportProgress.
+
+234
+00:15:34.350 --> 00:15:37.810
+Os campos principais são, são três no caso, progress,
+
+235
+00:15:38.010 --> 00:15:42.630
+que representa o avanço atual, total, que representa o avanço conhecido,
+
+236
+00:15:42.670 --> 00:15:47.070
+e method, que adiciona contexto humano, como item 3 de 10.
+
+237
+00:15:47.840 --> 00:15:51.680
+Quando o total é desconhecido, Você simplesmente omite o total.
+
+238
+00:15:51.880 --> 00:15:53.200
+Isso acontece em streams,
+
+239
+00:15:53.440 --> 00:15:55.960
+paginação de API ou filas sem tamanho definido.
+
+240
+00:15:56.320 --> 00:16:01.940
+O importante é que o progress continue monotonicamente crescente,
+
+241
+00:16:02.040 --> 00:16:06.080
+ou seja, sempre avançando. Assim o host entende que o trabalho continua vivo.
+
+242
+00:16:06.540 --> 00:16:09.560
+Em host real, pessoal, como por exemplo um cloud desktop,
+
+243
+00:16:10.100 --> 00:16:12.940
+isso pode aparecer como byte progress. Sem progress,
+
+244
+00:16:13.040 --> 00:16:16.100
+o usuário vê apenas um carregando e começa a assumir travamento.
+
+245
+00:16:16.780 --> 00:16:19.120
+Agora, em code review a pergunta é direta.
+
+246
+00:16:19.390 --> 00:16:22.290
+Essa execução pode passar de alguns segundos?
+
+247
+00:16:22.510 --> 00:16:26.990
+Se sim, onde está o report barra progress? Bem,
+
+248
+00:16:28.170 --> 00:16:32.230
+progress não serve só para mostrar a perceptual, pessoal.
+
+249
+00:16:32.310 --> 00:16:35.450
+Serve para reduzir incerteza durante operações longas.
+
+250
+00:16:38.400 --> 00:16:42.260
+Então, vamos lá, pessoal. A tese central foi esta.
+
+251
+00:16:42.400 --> 00:16:47.640
+Sair da POC para a produção exige disciplina nos contratos da especificação MCP.
+
+252
+00:16:47.900 --> 00:16:50.280
+E essa aula, isso apareceu em três frentes.
+
+253
+00:16:52.000 --> 00:16:55.640
+Erros chipados, logs estruturais, notificações de progresso.
+
+254
+00:16:55.700 --> 00:16:57.760
+O ponto importante é que nada disso é acessório.
+
+255
+00:16:58.000 --> 00:17:01.040
+E produção atua não precisa só funcionar.
+
+256
+00:17:01.080 --> 00:17:03.780
+Ela precisa comunicar corretamente quando falha,
+
+257
+00:17:03.800 --> 00:17:05.740
+quando demora e quando está saudável.
+
+258
+00:17:06.320 --> 00:17:10.020
+Se você leva... O que você pode levar...
+
+259
+00:17:10.020 --> 00:17:13.680
+O que você leva daqui se organiza em três coisas.
+
+260
+00:17:13.820 --> 00:17:15.480
+Primeiro, conceito central.
+
+261
+00:17:15.740 --> 00:17:19.860
+Erros chipados e logs via contexto como parte do contrato do server.
+
+262
+00:17:20.510 --> 00:17:21.910
+Segundo, as armadilhas.
+
+263
+00:17:23.290 --> 00:17:29.290
+No Code Review, os antepassos que a gente vê nos Code Reviews,
+
+264
+00:17:29.290 --> 00:17:32.010
+que parecem pequenos, mas normalmente viram custo operacional depois.
+
+265
+00:17:32.570 --> 00:17:34.590
+E terceiro, pessoal, olha só.
+
+266
+00:17:35.070 --> 00:17:37.930
+Vocabulário de tech lead. SLA, severidade, observabilidade,
+
+267
+00:17:38.110 --> 00:17:43.090
+progress talk. Porque sem linguagem comum, discussão operacional vira opinião.
+
+268
+00:17:45.460 --> 00:17:51.010
+Logs e erros não são acessórios. São contratos de confiança com o cliente. Beleza?
+
+269
+00:17:51.630 --> 00:17:54.190
+Agora a gente vai pro lado, pessoal. Falou!
+

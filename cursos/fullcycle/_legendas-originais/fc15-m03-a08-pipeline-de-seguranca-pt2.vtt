@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.020 --> 00:00:05.560
+Na próxima etapa aqui, a gente vai falar alguns ataques versus mitigações,
+
+2
+00:00:05.700 --> 00:00:07.060
+então aquele do SolarWinds lá,
+
+3
+00:00:07.180 --> 00:00:11.320
+que é um build comprometido, onde que a gente ia conseguir pegar ele?
+
+4
+00:00:11.400 --> 00:00:14.640
+Aqui no SL, SA, no Corsair também,
+
+5
+00:00:15.020 --> 00:00:17.920
+no SBOM não, e no Kerberos a mesma coisa.
+
+6
+00:00:18.240 --> 00:00:22.180
+Aqui algumas outras que a gente tem, que é a parte de Backdoor,
+
+7
+00:00:22.200 --> 00:00:24.340
+Departamento, a gente pegaria aqui no nível 2,
+
+8
+00:00:24.500 --> 00:00:29.280
+no LCL2, que é um rastreamento aqui instantâneo
+
+9
+00:00:29.970 --> 00:00:35.950
+do raio de contágio, até onde que ele foi contaminado, ok?
+
+10
+00:00:37.380 --> 00:00:40.240
+O malha - seus inspections, que é a dependência que eu fui usando,
+
+11
+00:00:40.580 --> 00:00:47.060
+e o typo, palavra bem difícil, typo - scratching,
+
+12
+00:00:47.200 --> 00:00:49.140
+que é o S-bomb, S-cabinal,
+
+13
+00:00:49.140 --> 00:00:53.340
+que bloqueia na admissão, ok? Na admissão. O modo poisoning,
+
+14
+00:00:54.530 --> 00:00:57.670
+SignoStore para modelos, mais SBOM para modelos,
+
+15
+00:00:57.670 --> 00:01:03.330
+que vai assinar e inventariar e verificar no deploy.
+
+16
+00:01:03.790 --> 00:01:08.310
+Legal? E a parte aqui de LCP, a gente está em evolução ainda,
+
+17
+00:01:08.410 --> 00:01:13.970
+para ver como a gente pode evitar esses problemas, mas ainda está em evolução.
+
+18
+00:01:14.330 --> 00:01:18.710
+Então, a discussão central, nenhum mecanismo isolado vai cobrir tudo.
+
+19
+00:01:19.230 --> 00:01:22.490
+Então basicamente é o que eu disse no slide anterior,
+
+20
+00:01:22.710 --> 00:01:25.850
+não é só o Cosine que vai cobrir,
+
+21
+00:01:25.910 --> 00:01:32.230
+não é só o SL, SA que vai te dar toda a camada de proteção.
+
+22
+00:01:32.310 --> 00:01:37.590
+A gente precisa de várias camadas para conseguir chegar numa posição.
+
+23
+00:01:37.850 --> 00:01:40.610
+Então uma camada vai passando para outra e reduzindo como um
+
+24
+00:01:40.610 --> 00:01:45.930
+funil e no final você vai ter esses problemas de ataque mitigado.
+
+25
+00:01:47.150 --> 00:01:51.230
+Então, aqui tem uma discussão. Nenhum mecanismo isolado cobre tudo.
+
+26
+00:01:51.810 --> 00:01:53.630
+Defense Path é a estratégia.
+
+27
+00:01:53.630 --> 00:02:00.030
+Que é basicamente muitas camadas de
+
+28
+00:02:00.030 --> 00:02:02.150
+segurança para proteger o seu código.
+
+29
+00:02:03.530 --> 00:02:07.510
+Agora a gente vai falar um pouco da pipeline de segurança aqui.
+
+30
+00:02:08.330 --> 00:02:11.690
+Vamos criar uma branch nova para a gente subir essa pipeline.
+
+31
+00:02:12.290 --> 00:02:18.750
+Vamos gerar o security agent aqui, que é um arquivo .py,
+
+32
+00:02:18.890 --> 00:02:20.910
+que ele vai concatenar o resultado
+
+33
+00:02:20.910 --> 00:02:26.560
+lá do SonarQube mais o Trivy,
+
+34
+00:02:26.680 --> 00:02:28.740
+ele vai concatenar e fazer um comentário,
+
+35
+00:02:28.760 --> 00:02:35.180
+vai avaliar esses outputs desses dois ambisistemas para fazer
+
+36
+00:02:35.180 --> 00:02:39.840
+uma análise e comentar isso lá no nosso pull request.
+
+37
+00:02:40.870 --> 00:02:44.050
+Depois a gente vai gerar o nosso security YAML,
+
+38
+00:02:44.190 --> 00:02:47.750
+que é basicamente a nossa pipeline do YAML.
+
+39
+00:02:48.050 --> 00:02:52.530
+E vamos criar o push para a main para fazer rodar a pipeline de novo para subir.
+
+40
+00:02:52.790 --> 00:02:57.410
+A gente vai assistir aqui a parte do SonarQube mais o Trivy e
+
+41
+00:02:57.410 --> 00:03:04.510
+o security agent rodando e fazer o agent comentar no pull request lá, igual eu tinha dito.
+
+42
+00:03:04.670 --> 00:03:08.490
+Aqui é só um fluxo que a gente vai ter para fazer a criação disso, ok?
+
+43
+00:03:09.280 --> 00:03:12.000
+Então, vamos lá. Vamos aqui no Monamassa para a gente criar.
+
+44
+00:03:12.880 --> 00:03:15.300
+Aqui eu tinha mostrado que a gente não tem mais nenhum,
+
+45
+00:03:15.440 --> 00:03:18.620
+que é o K9S, né? A gente não tem mais nenhum.
+
+46
+00:03:19.300 --> 00:03:20.900
+Deixa eu mostrar aqui o namespace.
+
+47
+00:03:21.870 --> 00:03:26.270
+Ó, o namespace nosso está aqui certinho. A gente não tem mais nenhum. Pode execução.
+
+48
+00:03:26.570 --> 00:03:30.870
+Tudo desligado aqui, né? A gente fez o destroy dele na última etapa.
+
+49
+00:03:31.130 --> 00:03:33.870
+A gente tem o nosso run aqui rodando com sucesso.
+
+50
+00:03:33.930 --> 00:03:37.010
+Acho que eu não tinha mostrado na última, mas aqui é o job rodando.
+
+51
+00:03:38.220 --> 00:03:40.920
+Run job test, run job build,
+
+52
+00:03:41.160 --> 00:03:46.440
+Run job deploy e run job destroy aqui que eu rodei no final. Ok?
+
+53
+00:03:48.100 --> 00:03:52.920
+Deixa eu dar um zoom aqui para ficar mais fácil. Ok.
+
+54
+00:03:54.040 --> 00:03:58.040
+E por último aqui o nosso Open Code.
+
+55
+00:03:58.560 --> 00:04:02.160
+Então, nessa etapa agora, vamos fazer como a gente estava fazendo antes.
+
+56
+00:04:02.280 --> 00:04:05.200
+Vamos tirar a pipeline de deploy porque ela já está pronta lá.
+
+57
+00:04:05.980 --> 00:04:08.660
+Vamos dar um clear aqui, vamos subir,
+
+58
+00:04:08.940 --> 00:04:14.150
+Vamos mudar para branch checkout e main,
+
+59
+00:04:14.370 --> 00:04:16.410
+Vamos mudar para nossa branch main,
+
+60
+00:04:16.490 --> 00:04:20.510
+Se vocês notarem, sumiu aqui o nosso workflow, mas é igual a isso,
+
+61
+00:04:20.650 --> 00:04:24.010
+Vamos fazer um pull para a gente ficar atualizado lá com a branch main.
+
+62
+00:04:24.610 --> 00:04:27.510
+Nosso workflow, GitHub workflow, subiu aqui de novo.
+
+63
+00:04:28.050 --> 00:04:30.950
+Clear, vamos limpar, vamos fechar essa telinha por enquanto.
+
+64
+00:04:32.400 --> 00:04:36.100
+Vamos gerar um SecurityAgent. O que é esse SecurityAgent?
+
+65
+00:04:36.640 --> 00:04:43.340
+É um arquivo .py, que a gente gerou aqui,
+
+66
+00:04:43.440 --> 00:04:46.240
+A gente vai gerar via prompt. Esse arquivo .py,
+
+67
+00:04:46.400 --> 00:04:50.020
+Ele vai ser um arquivo que vai
+
+68
+00:04:50.020 --> 00:04:53.500
+Validar os outputs do Tivoli e do SonarQube.
+
+69
+00:04:54.850 --> 00:04:58.710
+Então, a gente vai dar um contexto para ele aqui, gere um script em agent,
+
+70
+00:04:58.730 --> 00:05:01.550
+Security Agent, para analisar o arquivo do SonarQube e Trivy.
+
+71
+00:05:03.550 --> 00:05:09.290
+Priorizar os blast rails usando LLM e postar um comentário, botou um R aqui, né?
+
+72
+00:05:09.910 --> 00:05:14.870
+Postar um comentário no pull request com o resultado da análise.
+
+73
+00:05:15.550 --> 00:05:19.050
+Contexto, script dentro do GitHub, e aqui tem todo o contexto do sistema,
+
+74
+00:05:19.110 --> 00:05:21.810
+Vocês podem ler com calma aí depois.
+
+75
+00:05:22.600 --> 00:05:26.100
+O script dev, buscar as issues do SonarQube via API REST.
+
+76
+00:05:26.200 --> 00:05:27.740
+Então, ele vai lá no SonarQube,
+
+77
+00:05:27.860 --> 00:05:34.040
+Pega as issues que a execução do SonarQube subiu, vai ler os finds do Trivy,
+
+78
+00:05:34.120 --> 00:05:35.860
+Que é um arquivo Trivy .json,
+
+79
+00:05:35.980 --> 00:05:40.120
+Que vai gerar quando a gente fizer a execução do nosso projeto,
+
+80
+00:05:40.320 --> 00:05:44.840
+Da nossa pipeline. Vai formatar isso para enviar para o LLM.
+
+81
+00:05:45.320 --> 00:05:48.800
+Vai chamar o LLM Space Prompt para priorizar o Batch Range em P1,
+
+82
+00:05:48.880 --> 00:05:52.300
+P2 e P3, que são aqueles níveis que a gente falou lá.
+
+83
+00:05:52.780 --> 00:05:58.340
+E vai postar um comentário com o resultado da análise usando o PyGitHub.
+
+84
+00:05:58.580 --> 00:06:02.260
+Então, ele vai usar o PyGitHub para fazer o comentário lá dentro do GitHub.
+
+85
+00:06:02.580 --> 00:06:05.680
+As variáveis de ambiente aqui que ele vai usar.
+
+86
+00:06:06.260 --> 00:06:10.780
+O SonarQube está rodando internamente na nossa máquina aqui também.
+
+87
+00:06:12.090 --> 00:06:13.970
+Tem um podzinho rodando dele lá,
+
+88
+00:06:14.030 --> 00:06:17.790
+Então, essa aqui é a variável de ambiente que ele vai usar. A autenticação,
+
+89
+00:06:17.990 --> 00:06:20.950
+Ele vai usar o que a gente colocou lá dentro
+
+90
+00:06:20.950 --> 00:06:27.990
+Das variáveis de ambiente que a gente criou do GitHub.
+
+91
+00:06:28.990 --> 00:06:33.190
+Ok? Sonar Project também, que vai ser o padrão, chave do projeto, Default, App API,
+
+92
+00:06:33.350 --> 00:06:36.330
+Aqui a gente colocou o Default, mas você pode colocar para ele gerar qualquer uma.
+
+93
+00:06:36.970 --> 00:06:40.570
+LLM Base, a gente está usando aqui localhost 234,
+
+94
+00:06:40.690 --> 00:06:43.450
+Que basicamente é o nosso LLM Studio, que eu vou mostrar aqui já já.
+
+95
+00:06:44.090 --> 00:06:47.690
+Modo LLM Name, o nosso padrão aqui é o Queen 3.5,
+
+96
+00:06:47.790 --> 00:06:52.610
+Vocês podem usar, se você tiver assinatura da OpenAI,
+
+97
+00:06:52.770 --> 00:06:54.810
+Assinatura do Anthropic,
+
+98
+00:06:54.830 --> 00:06:58.880
+Vocês podem usar também. Ok? E aqui a API Key,
+
+99
+00:06:58.960 --> 00:07:02.400
+Que vai estar também na nossa variável de ambiente lá dentro do GitHub.
+
+100
+00:07:02.920 --> 00:07:09.840
+Agent Path, que é onde o Path, que é onde o nosso agent vai se chamar,
+
+101
+00:07:09.840 --> 00:07:15.260
+Vai ser chamado. GitHub Repository, que é basicamente o owner / repo,
+
+102
+00:07:15.460 --> 00:07:17.660
+que a gente vai ter também na nossa variável de ambiente.
+
+103
+00:07:17.920 --> 00:07:20.800
+E o PR Number, que é o número do pull request. Ok?
+
+104
+00:07:21.600 --> 00:07:27.040
+Aqui é o app context, nome de serviço, o ambiente, que é staging, network zone,
+
+105
+00:07:27.380 --> 00:07:34.360
+que é internal VPN, e aqui só o runtime, que é um Python 3.11 usando FastAPI aqui.
+
+106
+00:07:35.040 --> 00:07:37.860
+Aqui é um output esperado,
+
+107
+00:07:37.900 --> 00:07:42.220
+então ele vai fazer um output nesse formato,
+
+108
+00:07:42.300 --> 00:07:47.420
+a gente deu aqui o output para ele criar o nosso código Python,
+
+109
+00:07:47.740 --> 00:07:52.280
+e o comentário no PR, então vai ter o título, a tabela, com P1,
+
+110
+00:07:52.320 --> 00:07:57.440
+P2 e P3. As seções detalhadas, por prioridade. E cada arquivo de ID,
+
+111
+00:07:57.520 --> 00:08:01.840
+título e remediation blast ratio. E os requisitos,
+
+112
+00:08:01.840 --> 00:08:04.900
+o PyHug GitHub e assim por diante.
+
+113
+00:08:04.960 --> 00:08:08.180
+E apenas o código Python, sem explicação adicional.
+
+114
+00:08:08.560 --> 00:08:13.040
+Esse output aqui é o output que vai sair do nosso código Python.
+
+115
+00:08:13.420 --> 00:08:16.700
+Esse aqui é o output que o LLM vai dar para a gente agora.
+
+116
+00:08:17.290 --> 00:08:23.510
+Com os nossos arquivos, com o nosso arquivo do agent em si. Então vamos aqui no
+
+117
+00:08:24.120 --> 00:08:31.340
+OpenCode, jogar aqui o nosso prompt e mandar ele gerar. Tá
+
+118
+00:08:32.780 --> 00:08:34.620
+pensando, mcard agent,
+
+119
+00:08:34.920 --> 00:08:37.040
+então ele acabou de criar uma pastinha que chama agent
+
+120
+00:08:37.040 --> 00:08:41.740
+aqui e tá gerando o nosso agent Python aqui, ok?
+
+121
+00:08:49.260 --> 00:08:52.380
+Vou dar um, demorando um pouquinho, vou dar um...
+
+122
+00:08:53.120 --> 00:08:55.900
+Fez a geração. Ia dar um pause na gravação e voltar assim que terminasse.
+
+123
+00:08:56.080 --> 00:09:00.040
+Mas ele acabou de fazer a geração aqui do nosso Python aqui.
+
+124
+00:09:00.760 --> 00:09:03.360
+Então aqui a gente tem o nosso Security Agent.
+
+125
+00:09:03.740 --> 00:09:05.860
+O que a gente tem aqui no nosso Security Agent?
+
+126
+00:09:06.360 --> 00:09:09.660
+São as nossas variáveis de ambiente, que ele já setou todas aqui.
+
+127
+00:09:09.900 --> 00:09:12.220
+O LLM base URL, o nome do modelo.
+
+128
+00:09:13.150 --> 00:09:15.470
+API Key, que basicamente é o LM Studio.
+
+129
+00:09:15.790 --> 00:09:18.590
+Nosso LM Studio está setado para não pedir API Key,
+
+130
+00:09:18.710 --> 00:09:22.890
+então ele colocou só uma default aqui, mas lá está setado com isso.
+
+131
+00:09:23.350 --> 00:09:27.150
+O agent patch aqui basicamente é o GitHub Token,
+
+132
+00:09:27.270 --> 00:09:32.250
+que é o token na variável de ambiente lá do GitHub.
+
+133
+00:09:32.450 --> 00:09:34.630
+Tem essa variável lá e ele vai usar.
+
+134
+00:09:35.930 --> 00:09:39.990
+Essa variável, na verdade, o GitHub Token é o token do GitHub. Então,
+
+135
+00:09:40.010 --> 00:09:42.610
+ele vai usar essa variável que está dentro do GitHub para alimentar esse cara.
+
+136
+00:09:43.550 --> 00:09:45.790
+Aqui estão os resultados do training, beleza?
+
+137
+00:09:46.030 --> 00:09:51.810
+Ele vai pegar o arquivo training.result.json e aqui o app.context, basicamente.
+
+138
+00:09:52.330 --> 00:09:56.990
+A gente tem aqui o system prompt, URL, senior, security age,
+
+139
+00:09:57.170 --> 00:10:02.830
+performance, e assim por diante. Tem toda uma contextualização aqui.
+
+140
+00:10:04.680 --> 00:10:07.480
+FetcherSendSonarHistories, então aqui ele vai pegar as histories que rodar,
+
+141
+00:10:07.540 --> 00:10:12.760
+quando a gente rodar a pipeline do Sonar, do SonarQube,
+
+142
+00:10:13.240 --> 00:10:17.520
+ele basicamente vai gerar pra gente os problemas que têm no código.
+
+143
+00:10:17.720 --> 00:10:19.860
+Então aqui a gente vai pegar esses problemas e
+
+144
+00:10:19.860 --> 00:10:22.220
+trazer pra dentro do nosso contexto da IA. Ok?
+
+145
+00:10:24.140 --> 00:10:27.160
+Vamos tirar essa parte, minimizar aqui.
+
+146
+00:10:28.380 --> 00:10:30.920
+WidgetDrivenResult, ele vai pegar aquele arquivo JSON que ele
+
+147
+00:10:30.920 --> 00:10:33.750
+gerar e vai fazer a leitura também. Ok?
+
+148
+00:10:34.890 --> 00:10:36.770
+Format finds for LLM.
+
+149
+00:10:37.360 --> 00:10:40.660
+Então, ele vai formatar todas aquelas informações que ele trouxe,
+
+150
+00:10:40.720 --> 00:10:44.540
+tanto do SonarQube quanto do Trivi. Vai formatar elas.
+
+151
+00:10:48.020 --> 00:10:51.880
+Minimizar, minimizar aqui. Ok. Fazer análise com LLM.
+
+152
+00:10:51.920 --> 00:10:57.520
+Ele vai mandar isso para o LLM e fazer a validação.
+
+153
+00:10:57.580 --> 00:11:00.340
+A validação não, né? A análise. O LLM vai fazer a análise para a gente.
+
+154
+00:11:00.540 --> 00:11:03.540
+E por fim... Ele vai fazer o build or comment.
+
+155
+00:11:03.780 --> 00:11:06.380
+Então ele vai fazer o comentário lá dentro.
+
+156
+00:11:06.660 --> 00:11:08.260
+Na verdade é que ele está montando o comentário,
+
+157
+00:11:08.280 --> 00:11:11.080
+desculpa. Ele monta o comentário, vai criar o documento,
+
+158
+00:11:11.100 --> 00:11:14.640
+o comentário para colocar lá dentro do nosso pull
+
+159
+00:11:14.640 --> 00:11:17.080
+request e depois vai fazer o post comment,
+
+160
+00:11:17.300 --> 00:11:19.700
+que ele vai fazer o comentário lá dentro, tá bom?
+
+161
+00:11:19.840 --> 00:11:22.400
+Aqui é só a classe main que faz a chamada de tudo e a orquestração.
+
+162
+00:11:23.940 --> 00:11:25.600
+Então o nosso agent vai fazer isso.
+
+163
+00:11:25.700 --> 00:11:30.180
+Ele tem várias etapazinhas para avaliar todas as partes de segurança e por fim...
+
+164
+00:11:30.330 --> 00:11:31.770
+fazer um comentário com o uso de
+
+165
+00:11:31.770 --> 00:11:38.600
+Generative AI lá dentro do nosso pull request, ok?
+

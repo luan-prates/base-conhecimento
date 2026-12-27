@@ -1,0 +1,664 @@
+WEBVTT
+
+00:00:14.355 --> 00:00:16.755
+Então, agora entra 1 peça aqui para organizar
+
+00:00:16.755 --> 00:00:19.895
+tudo que aquele context Stitching, então a costura
+
+00:00:20.435 --> 00:00:23.235
+de 1 contexto, a cada requisição que você
+
+00:00:23.235 --> 00:00:25.955
+faz, você costura 1 prompt a partir de
+
+00:00:25.955 --> 00:00:28.435
+alguns retalhos de fontes diferentes. No nosso caso,
+
+00:00:28.435 --> 00:00:30.980
+lembra quais eram? Era sistemas memórias o resumo
+
+00:00:30.980 --> 00:00:34.899
+janela recente tudo pode ser 1 fonte de
+
+00:00:34.899 --> 00:00:36.820
+dados a partir disso né então o que
+
+00:00:36.820 --> 00:00:39.059
+que eu faço quando esses retalhos somados não
+
+00:00:39.059 --> 00:00:41.780
+vão caber no espaço disponível né entra nesse
+
+00:00:41.780 --> 00:00:43.620
+1º problema né poxa eu tenho várias fontes
+
+00:00:43.620 --> 00:00:45.975
+isso é ótimo mas e se isso não
+
+00:00:45.975 --> 00:00:48.454
+couber no meu orçamento então 1 resposta mais
+
+00:00:48.454 --> 00:00:49.975
+profissional é que a gente tem que tratar
+
+00:00:49.975 --> 00:00:51.895
+a montagem como se fosse 1 orçamento com
+
+00:00:51.895 --> 00:00:55.595
+prioridades cada sessão do contexto ganha 3 atributos
+
+00:00:55.655 --> 00:00:58.715
+1 teto de tokens 1 prioridade que define
+
+00:00:58.855 --> 00:01:01.390
+quem é cortado 1º no aperto e 1
+
+00:01:01.390 --> 00:01:04.590
+regra de corte que define como a sessão
+
+00:01:04.590 --> 00:01:06.750
+tem que encolher faz memórias tem que ser
+
+00:01:06.750 --> 00:01:09.070
+descartadas no caso por exemplo se for as
+
+00:01:09.070 --> 00:01:11.890
+de menores score se o histórico de mensagens
+
+00:01:11.950 --> 00:01:13.905
+muito antigas vai ser descartado também, e o
+
+00:01:13.905 --> 00:01:15.425
+nosso resumo no caso a gente não vai
+
+00:01:15.425 --> 00:01:17.105
+encolher porque a gente já tem 1 versão
+
+00:01:17.105 --> 00:01:19.345
+comprimida do passado. Então deu para entender aí
+
+00:01:19.345 --> 00:01:22.625
+alguns pontos, né? Orçamento com prioridades seria teto
+
+00:01:22.625 --> 00:01:25.105
+de token, depois prioridade sobre o que tem
+
+00:01:25.105 --> 00:01:26.785
+que ser cortado e depois como que a
+
+00:01:26.785 --> 00:01:29.100
+gente monta 1 regra de corte para saber
+
+00:01:29.100 --> 00:01:31.660
+o que que é relevante ou não ok
+
+00:01:31.660 --> 00:01:34.060
+vamos dar 1 olhada aqui então já direto
+
+00:01:34.060 --> 00:01:37.040
+no na janela da nossa do nosso agente
+
+00:01:37.100 --> 00:01:39.260
+para a gente pedir justamente para ele montar
+
+00:01:39.260 --> 00:01:42.140
+esse Context builder pra gente tá esse orçamento
+
+00:01:42.140 --> 00:01:44.594
+por sessões Tá Eu vou vir aqui nele
+
+00:01:44.594 --> 00:01:49.954
+e vou falar o seguinte, speckkit.splafy, eu quero
+
+00:01:49.954 --> 00:01:55.475
+Context builder com orçamento por seção. Então eu
+
+00:01:55.475 --> 00:01:59.450
+quero que eu tenha 1 Context e Contextbuilder.ts
+
+00:02:02.630 --> 00:02:08.229
+ele monta o de todas as estratégias com
+
+00:02:08.229 --> 00:02:11.430
+teto por seção e a envi pode ser
+
+00:02:11.430 --> 00:02:14.625
+né então a gente tem 1 Context projet
+
+00:02:14.925 --> 00:02:17.965
+enfim pode ser vários tipos de Context budter
+
+00:02:17.965 --> 00:02:21.004
+por exemplo system e aí a gente vai
+
+00:02:21.004 --> 00:02:26.605
+falar system e mensagens intocáveis resumo de 200
+
+00:02:26.605 --> 00:02:29.450
+ou seja do que deu certo né janela
+
+00:02:29.670 --> 00:02:33.210
+de 200, a gente corta as mais antigas,
+
+00:02:33.670 --> 00:02:36.950
+e memórias pode ser 300 né, que resumo
+
+00:02:36.950 --> 00:02:38.470
+na verdade, 200, estou falando é o número
+
+00:02:38.470 --> 00:02:40.470
+de tokens, tá gente, desculpa, eu confundi aqui
+
+00:02:40.470 --> 00:02:44.685
+requisição. Tá beleza, e memórias 300 ali, a
+
+00:02:44.685 --> 00:02:49.325
+gente corta o menor score. E teste, a
+
+00:02:49.325 --> 00:02:54.285
+gente vai ter tetos baixos, cortam na ordem
+
+00:02:54.285 --> 00:02:57.960
+certa. Então essa seria aqui as nossas regras,
+
+00:02:58.100 --> 00:03:00.420
+eu volto no implemente para a gente ir
+
+00:03:00.420 --> 00:03:02.900
+modificar 1 pouquinho ali a lógica principal ali
+
+00:03:02.900 --> 00:03:04.920
+do que a gente quer que ele considere
+
+00:03:05.060 --> 00:03:07.620
+certo, tá bom? Então vou executar o especificar
+
+00:03:07.620 --> 00:03:09.140
+e depois o plan e o teste a
+
+00:03:09.140 --> 00:03:11.735
+gente volta depois do corte, tá? Bom, a
+
+00:03:11.735 --> 00:03:13.794
+gente terminou aqui de gerar nossas tarefas tá
+
+00:03:14.694 --> 00:03:16.055
+vou dar 1 olhadinha aqui se a gente
+
+00:03:16.055 --> 00:03:17.575
+pode ver que hoje já estamos no nosso
+
+00:03:17.575 --> 00:03:20.375
+10º 2º requisito aqui ele vamos dar 1
+
+00:03:20.375 --> 00:03:21.894
+olhada aqui no preview do que que ele
+
+00:03:21.894 --> 00:03:25.330
+planeja para as tarefas alguns requisitos Funcionais não,
+
+00:03:25.330 --> 00:03:28.370
+opcionais já vão ser implementados, ok. Definiu os
+
+00:03:28.370 --> 00:03:30.770
+budgets, tá? Deixa eu ver se ele colocou
+
+00:03:30.770 --> 00:03:33.650
+isso no Invasample, os budgets? Eu acho que
+
+00:03:33.650 --> 00:03:35.330
+não, mas acho que na hora dele implementar
+
+00:03:35.330 --> 00:03:37.890
+ele coloca certinho, até porque foi planejamento, não
+
+00:03:37.890 --> 00:03:40.395
+entendo mais colocar. Bom vamos fazer aqui como
+
+00:03:40.395 --> 00:03:43.275
+que a gente o contexto então colocar ele
+
+00:03:43.275 --> 00:03:46.815
+aqui ó esporte function 1 builde context como
+
+00:03:47.915 --> 00:03:53.300
+deveria ser tá então input build input e
+
+00:03:53.300 --> 00:03:54.980
+E aí eu passo retorno que tem que
+
+00:03:54.980 --> 00:03:58.980
+ser 1 build Context retorno tranquilo tá isso
+
+00:03:58.980 --> 00:04:01.080
+aí de novo gente essas partes aqui de
+
+00:04:01.220 --> 00:04:03.060
+retorno tudo a gente deixa para o agente
+
+00:04:03.060 --> 00:04:05.380
+ele dá com a com essas soluções enquanto
+
+00:04:05.380 --> 00:04:07.460
+a gente vai se preocupar passar para ele
+
+00:04:07.460 --> 00:04:11.915
+algumas outras uns pontos principais aqui tá então
+
+00:04:11.915 --> 00:04:13.675
+a gente vai ter as sections só que
+
+00:04:13.675 --> 00:04:15.974
+eu tenho por exemplo System e aí a
+
+00:04:15.974 --> 00:04:17.834
+gente tem 1 System pronto e eu passo
+
+00:04:17.834 --> 00:04:19.995
+já para ele aqui por exemplo qual que
+
+00:04:19.995 --> 00:04:23.035
+é o budget então aqui eu passo para
+
+00:04:23.035 --> 00:04:30.740
+ele budget b.system e aqui no caso eu
+
+00:04:30.800 --> 00:04:33.920
+posso passar o cut never nesse caso aqui
+
+00:04:33.920 --> 00:04:36.960
+vou duplicar aqui rapidinho e vamos trocar aqui
+
+00:04:36.960 --> 00:04:40.284
+em vez de system vai ser summery, aí
+
+00:04:40.284 --> 00:04:49.345
+aqui vai ser conversations.sommary off, aí eu passo,
+
+00:04:49.884 --> 00:04:53.889
+input.conversetion, isso aqui está certo. Budget vai ser
+
+00:04:53.889 --> 00:04:57.729
+b.sumry e o cut posso passar por 1
+
+00:04:57.729 --> 00:05:00.610
+número aqui também. Beleza, vamos pra próxima linha.
+
+00:05:00.610 --> 00:05:04.069
+Então, deixa eu fechar aqui. Perfeito. Então agora
+
+00:05:04.289 --> 00:05:07.995
+eu quero o history, por exemplo, history. O
+
+00:05:07.995 --> 00:05:11.755
+history ele vem de conversations, tá? E aqui
+
+00:05:11.755 --> 00:05:14.975
+em vez de Summer Office seria o last
+
+00:05:15.355 --> 00:05:19.835
+mesages, putz conversation, beleza, aí aqui a gente
+
+00:05:19.835 --> 00:05:22.740
+passa direto já, a gente passa outra coisa
+
+00:05:22.740 --> 00:05:23.940
+pra ele. A gente não quer que ele
+
+00:05:23.940 --> 00:05:25.380
+olhe todas as mensagens, né? A gente quer
+
+00:05:25.380 --> 00:05:27.460
+que ele olhe só 8, por exemplo, então
+
+00:05:27.460 --> 00:05:31.940
+8, tá? Mesma coisa, op ponto history e
+
+00:05:31.940 --> 00:05:35.319
+cut a gente pode passar por exemplo, Holdest
+
+00:05:36.145 --> 00:05:40.784
+first vou duplicar mais 1 então agora tenho
+
+00:05:40.784 --> 00:05:44.865
+memories memories chegou aqui para mim vai ser
+
+00:05:44.865 --> 00:05:47.344
+do nosso vai vim do conversies memories na
+
+00:05:47.344 --> 00:05:52.030
+verdade vende memories ponto recal aí eu posso
+
+00:05:52.030 --> 00:05:55.550
+passar para ele input user id e aqui
+
+00:05:55.550 --> 00:05:57.470
+por exemplo o 2º parâmetro poderia ser 1
+
+00:05:57.470 --> 00:06:02.830
+input message também e o 3º parâmetro poderia
+
+00:06:02.830 --> 00:06:09.365
+ser 3 budget b.memories, memories, e o cut
+
+00:06:09.365 --> 00:06:15.065
+eu posso passar aqui ó Lowest score first
+
+00:06:15.765 --> 00:06:19.300
+ok, terminei aqui esse Array, vou vir aqui
+
+00:06:19.300 --> 00:06:22.039
+de aclararma const que eu vou chamar de
+
+00:06:22.419 --> 00:06:25.240
+e vou declarar aqui as sections, tá? Sections.
+
+00:06:26.020 --> 00:06:28.259
+Map, e vou só passar para dar 1
+
+00:06:28.259 --> 00:06:32.025
+feat tooddget pois a gente pode até deixar
+
+00:06:32.025 --> 00:06:35.625
+o comentário aqui ó aplica teto e regra
+
+00:06:35.625 --> 00:06:38.185
+de corte por sessão o que que eu
+
+00:06:38.185 --> 00:06:40.345
+retorno é 1 assemble e eu passo aqui
+
+00:06:40.345 --> 00:06:45.030
+ó fitad sendo input e que eu falo
+
+00:06:45.030 --> 00:06:47.669
+aqui que seria mais 1 breakdown por sessão
+
+00:06:47.669 --> 00:06:51.830
+aqui por exemplo né mas break da por
+
+00:06:51.830 --> 00:06:55.030
+sessão Copie isso aqui corto e vou jogar
+
+00:06:55.030 --> 00:06:58.169
+no meu agente no implements tá então barra
+
+00:06:58.389 --> 00:07:05.085
+spec et.mplomentos e passo meu código e volta
+
+00:07:05.085 --> 00:07:07.405
+aqui depois do corte tá bom pessoal o
+
+00:07:07.405 --> 00:07:09.485
+que eu vou fazer aqui então eu vou
+
+00:07:09.485 --> 00:07:12.605
+pegar por exemplo e alterar o nosso ainda
+
+00:07:12.605 --> 00:07:15.400
+agora que tudo rodou tá então vou vir
+
+00:07:15.400 --> 00:07:18.520
+aqui vou abrir o ponto .inf vou adicionar
+
+00:07:18.520 --> 00:07:21.980
+essas 2 variáveis que é a do Context
+
+00:07:22.200 --> 00:07:23.880
+acho que até faltou 1 se ele me
+
+00:07:23.880 --> 00:07:26.360
+der aqui eu vou deixar ele completar com
+
+00:07:26.360 --> 00:07:28.040
+todos porque se não tiver não tem problema
+
+00:07:28.040 --> 00:07:29.320
+porque às vezes ele criou e a gente
+
+00:07:29.320 --> 00:07:30.944
+não sabe né eu não estou fazendo 1
+
+00:07:30.944 --> 00:07:32.625
+revisão a fundo aqui para a gente não
+
+00:07:32.625 --> 00:07:35.025
+perder tanto tempo. Vamos só dar 1 olhada
+
+00:07:35.025 --> 00:07:38.384
+no Context builder então, se ele respeitou aqui
+
+00:07:38.384 --> 00:07:40.224
+algumas coisas que a gente pediu. Se a
+
+00:07:40.224 --> 00:07:42.324
+gente for olhar aqui ele fez o parsebudget
+
+00:07:43.310 --> 00:07:48.289
+para parcial que está vindo. Resolve sections, beleza.
+
+00:07:48.509 --> 00:07:51.789
+Ele vai formatar as memórias pro prompt, que
+
+00:07:51.789 --> 00:07:54.509
+é a questão do feat. Vamos ver se
+
+00:07:54.509 --> 00:07:55.870
+ele vai dar o slic ou não, de
+
+00:07:55.870 --> 00:07:59.285
+acordo com os tokens que foram estimados. Perfeito
+
+00:07:59.745 --> 00:08:02.465
+pessoal vamos lá rapidinho para gente não demorar
+
+00:08:02.465 --> 00:08:06.465
+muito na nossa aula então eu vou voltar
+
+00:08:06.465 --> 00:08:09.105
+aqui no aquele arquivo de curry tinha salvado
+
+00:08:09.105 --> 00:08:12.225
+ele ó eu vou copiar 1 novo curry
+
+00:08:12.225 --> 00:08:14.070
+que eu quero usar e vou colocar aqui
+
+00:08:14.070 --> 00:08:16.310
+para vocês, olha. Eu vou pegar o mesmo
+
+00:08:16.310 --> 00:08:18.870
+ID de conversa que o meu script tinha
+
+00:08:18.870 --> 00:08:21.510
+gerado antes e vou jogar aqui, tá? Então
+
+00:08:21.510 --> 00:08:23.750
+vai ser esse aqui. Então eu vou perguntar
+
+00:08:23.750 --> 00:08:26.230
+como que está o plantão do U0142, eu
+
+00:08:26.230 --> 00:08:28.730
+vou trocar, na verdade vai ser o plantão,
+
+00:08:29.375 --> 00:08:32.255
+porque foi nele que gerou tá e vamos
+
+00:08:32.255 --> 00:08:34.174
+ver a questão aqui se como que tá
+
+00:08:34.174 --> 00:08:36.655
+o plantão agora tá e vamos ver se
+
+00:08:36.655 --> 00:08:38.895
+vai mostrar para gente o break now tá
+
+00:08:38.895 --> 00:08:42.839
+então eu vou abrir o meu terminal vou
+
+00:08:42.839 --> 00:08:45.480
+limpar aqui levantar meu servidor bom pessoal a
+
+00:08:45.480 --> 00:08:47.880
+gente estava aqui na nossa janela eu reparei
+
+00:08:47.880 --> 00:08:50.760
+que por exemplo alguns valores passaram do que
+
+00:08:50.760 --> 00:08:53.000
+a gente pediu porque o que acontece quando
+
+00:08:53.000 --> 00:08:54.600
+o meu agente gerou ele não gerou com
+
+00:08:54.600 --> 00:08:56.120
+os nomes que estavam no enfim tá se
+
+00:08:56.120 --> 00:08:58.095
+eu tivesse talvez colocado no exemplo tinha dado
+
+00:08:58.095 --> 00:09:00.254
+certo e esquece esse de budget System aqui
+
+00:09:00.254 --> 00:09:01.535
+né porque a gente tinha falado que o
+
+00:09:01.535 --> 00:09:03.134
+System ele não ia mexer então se a
+
+00:09:03.134 --> 00:09:06.254
+gente for olhar aqui ó o System como
+
+00:09:06.254 --> 00:09:08.035
+a gente falou que o System não mexia
+
+00:09:08.175 --> 00:09:10.334
+era intocável ali no design que ele fez
+
+00:09:10.334 --> 00:09:11.935
+então no caso do meu pelo menos ficou
+
+00:09:11.935 --> 00:09:16.650
+246 tokens aqui Story ficou dentro ó 267
+
+00:09:17.270 --> 00:09:19.110
+as memórias a gente eu coloquei senha que
+
+00:09:19.110 --> 00:09:21.030
+não ia ver bastante podia ter diminuído mas
+
+00:09:21.030 --> 00:09:23.270
+deu 10 o número de mensagens aqui o
+
+00:09:23.270 --> 00:09:27.345
+Summer principalmente ficou dentro né de o outro
+
+00:09:27.345 --> 00:09:29.345
+era 8 né o número de mensagens então
+
+00:09:29.345 --> 00:09:31.105
+beleza e o Summery ele conseguiu fazer 1
+
+00:09:31.105 --> 00:09:34.565
+sem dentro de sem tokens tá então aqui
+
+00:09:34.625 --> 00:09:37.505
+a gente conseguiu fazer essa parte do nosso
+
+00:09:37.505 --> 00:09:41.129
+planejamento aqui de orçamentário né? Então a nossa
+
+00:09:41.129 --> 00:09:44.250
+memória global agora ela tem custos muito bem
+
+00:09:44.250 --> 00:09:47.449
+definidos, ela tem limites muito bem definidos pra
+
+00:09:47.449 --> 00:09:50.569
+gente não extrapolar isso e até melhorar o
+
+00:09:50.569 --> 00:09:52.670
+que o nosso a gente vai conseguir pensar,
+
+00:09:53.050 --> 00:09:55.765
+recapitular e pegar ali de conversa para o
+
+00:09:55.765 --> 00:09:57.765
+contexto dele né Então imagina que é como
+
+00:09:57.765 --> 00:10:00.165
+se ali no chat GPT você passasse a
+
+00:10:00.165 --> 00:10:02.165
+conversa x ou y que você tá querendo
+
+00:10:02.165 --> 00:10:04.165
+né ou na verdade assim no GPT quando
+
+00:10:04.165 --> 00:10:06.565
+a gente cria ali aquelas janelas de contexto
+
+00:10:06.565 --> 00:10:07.845
+cada 1 dela tem 1 ID então quando
+
+00:10:07.845 --> 00:10:09.510
+a gente faz o curry passando aquele seed
+
+00:10:09.510 --> 00:10:11.270
+que é o conversation na ID né o
+
+00:10:11.270 --> 00:10:12.790
+chat aí de meio que isso que a
+
+00:10:12.790 --> 00:10:13.910
+gente está fazendo a gente está falando não
+
+00:10:13.910 --> 00:10:15.750
+eu quero que você volte lá naquela conversa
+
+00:10:15.750 --> 00:10:17.590
+que eu tive com você há 10 minutos
+
+00:10:17.590 --> 00:10:19.910
+atrás e faça 1 resumo dela para mim
+
+00:10:19.910 --> 00:10:21.910
+veja as memórias dela ou que a gente
+
+00:10:21.910 --> 00:10:24.230
+vai continuar 1 conversa aqui a partir daquilo
+
+00:10:24.230 --> 00:10:26.125
+que teve lá só que agora com os
+
+00:10:26.125 --> 00:10:30.045
+limites financeiros dos nossos gastos de token ali
+
+00:10:30.045 --> 00:10:32.605
+todos muito bem definidos tá pessoal então isso
+
+00:10:32.605 --> 00:10:34.845
+aqui é muito importante ficar a critério de
+
+00:10:34.845 --> 00:10:37.405
+vocês definir esses valores se vocês quiserem trocar
+
+00:10:37.405 --> 00:10:39.540
+ali no Waze por valor x, valor y,
+
+00:10:39.540 --> 00:10:42.040
+não tem problema, mas é importante que esse
+
+00:10:42.340 --> 00:10:44.740
+design seja feito quando você está trabalhando e
+
+00:10:44.740 --> 00:10:48.740
+criando os seus próprios agentes. Beleza? Bom pessoal,
+
+00:10:48.740 --> 00:10:50.980
+não deixe de avaliar esse vídeo e vejo
+
+00:10:50.980 --> 00:10:52.280
+você na próxima aula.

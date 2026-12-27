@@ -1,0 +1,606 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:07.120
+Fala pessoal, sejam bem -vindos ao módulo 4, penúltimo módulo da nossa matéria.
+
+2
+00:00:08.200 --> 00:00:11.400
+Vamos falar aqui um pouco hoje sobre respostas a
+
+3
+00:00:11.400 --> 00:00:14.580
+incidentes com o suporte de Generative AI.
+
+4
+00:00:14.980 --> 00:00:18.460
+Legal? A gente vai conseguir simular, diagnosticar,
+
+5
+00:00:18.560 --> 00:00:23.400
+mitigar e documentar os incidentes que a gente tem dentro da nossa infraestrutura,
+
+6
+00:00:23.400 --> 00:00:24.400
+dos nossos serviços.
+
+7
+00:00:24.740 --> 00:00:28.420
+Legal? Então, o nosso foco aqui vai ser infraestrutura e control blockchute com AI.
+
+8
+00:00:29.830 --> 00:00:31.450
+E a entrega do sistema completo,
+
+9
+00:00:31.550 --> 00:00:34.210
+configurado e verificado que ele esteja funcionando.
+
+10
+00:00:34.550 --> 00:00:37.750
+E a gente vai construir o MCP e fazer o deploy dele.
+
+11
+00:00:37.930 --> 00:00:40.970
+Alguns MCPs e fazer o deploy deles, vou passar por eles em breve.
+
+12
+00:00:41.330 --> 00:00:46.570
+E a gente vai fazer uma verificação de ponta a ponta do funcionamento.
+
+13
+00:00:47.130 --> 00:00:51.090
+No próximo módulo, no módulo 5, já adiantando um pouco, lá para o final,
+
+14
+00:00:51.250 --> 00:00:55.310
+tudo que a gente construir aqui, a gente vai testar no módulo 5.
+
+15
+00:00:56.220 --> 00:00:59.080
+Então boa parte das ferramentas no módulo anterior,
+
+16
+00:00:59.320 --> 00:01:02.100
+no módulo 3 a gente já colocou de pé,
+
+17
+00:01:02.220 --> 00:01:07.080
+agora a gente vai construir algumas ferramentas adicionais e vamos fazer o
+
+18
+00:01:07.080 --> 00:01:13.600
+uso dela aqui para fazer a resposta de incidente de algumas maneiras automatizadas,
+
+19
+00:01:13.860 --> 00:01:18.840
+algumas com interação pelo chat e assim por diante. Legal? Então vamos lá.
+
+20
+00:01:20.380 --> 00:01:23.130
+O próximo slide aqui.
+
+21
+00:01:23.990 --> 00:01:27.950
+Como a gente está fazendo em todos os módulos,
+
+22
+00:01:28.010 --> 00:01:31.050
+vamos passar pelas ferramentas que a gente vai usar no módulo.
+
+23
+00:01:31.190 --> 00:01:32.530
+Vou ler a descrição aqui,
+
+24
+00:01:32.590 --> 00:01:37.850
+porque a gente já está mais do que sabendo quais são essas ferramentas. Então,
+
+25
+00:01:37.870 --> 00:01:42.010
+temos aqui o OpenRBY, OpenCodeGo, LangFusePipeline,
+
+26
+00:01:42.130 --> 00:01:43.610
+que a gente vai usar dentro do OpenRBY.
+
+27
+00:01:44.300 --> 00:01:46.800
+Para a parte de Knowledge Base e MCP,
+
+28
+00:01:46.900 --> 00:01:49.780
+a gente vai usar o ChromaDB. Quando a gente sobe o OpenMBI,
+
+29
+00:01:49.980 --> 00:01:52.560
+ele automaticamente sobe um ChromaDB por trás,
+
+30
+00:01:52.580 --> 00:01:56.940
+que ele é um banco de dados voltado para o Vector Store.
+
+31
+00:01:57.420 --> 00:02:03.240
+O Vector Store vai servir para a gente construir uma Knowledge Base.
+
+32
+00:02:03.580 --> 00:02:05.400
+Essa Knowledge Base vai...
+
+33
+00:02:05.700 --> 00:02:10.140
+Usar a técnica de RAG para pegar e fazer uma pesquisa semântica e colocar
+
+34
+00:02:10.140 --> 00:02:13.100
+as informações dentro do contexto da AI para
+
+35
+00:02:13.100 --> 00:02:15.000
+a gente conseguir responder algumas coisas.
+
+36
+00:02:15.600 --> 00:02:21.980
+Vamos usar o FastMCP para desenvolver alguns servidores MCPs aqui,
+
+37
+00:02:22.020 --> 00:02:24.680
+dois servidores adicionais que eu vou falar deles aqui já já.
+
+38
+00:02:24.920 --> 00:02:26.760
+O MCPO que a gente usou na última
+
+39
+00:02:26.760 --> 00:02:31.960
+aula para a gente usar os MCPs de STDIO.
+
+40
+00:02:32.580 --> 00:02:37.880
+para fazer a conversão do STDI ou para o formato que o Open Web UI espera, ok?
+
+41
+00:02:38.500 --> 00:02:42.000
+K3D, que a gente vem usando desde a primeira aula, K8S MCP,
+
+42
+00:02:42.100 --> 00:02:44.900
+que a gente vai agora fazer uma mudança, né? A gente fez,
+
+43
+00:02:45.100 --> 00:02:47.860
+a gente deployou o MCP do K8S na última aula,
+
+44
+00:02:47.940 --> 00:02:53.200
+porém aquele MCP, ele é somente para consulta,
+
+45
+00:02:53.200 --> 00:02:57.560
+então é somente um read. Então agora a gente vai ter as oportunidades.
+
+46
+00:03:01.260 --> 00:03:06.100
+de fazer com que o MCP faça algumas requisições dentro do servidor, como rollout,
+
+47
+00:03:06.320 --> 00:03:09.820
+como reiniciar algum pod,
+
+48
+00:03:10.140 --> 00:03:13.340
+como trocar algum deploy e assim por diante.
+
+49
+00:03:13.460 --> 00:03:19.100
+A gente consegue fazer com esse Flux 159 aqui, que ele é um servidor MCP.
+
+50
+00:03:19.200 --> 00:03:20.960
+Vou mostrar para vocês, a gente vai atualizar aqui.
+
+51
+00:03:22.100 --> 00:03:24.200
+Prometer os MCP que a gente já tinha deployado.
+
+52
+00:03:25.180 --> 00:03:28.480
+Governance e Simulator, a gente vai ter um incidente MCP.
+
+53
+00:03:29.030 --> 00:03:36.010
+que a gente vai conseguir simular os incidentes. Na verdade, o incidente MCP,
+
+54
+00:03:36.050 --> 00:03:40.610
+a gente vai conseguir ter um ok de tipo assim,
+
+55
+00:03:40.710 --> 00:03:44.570
+ah, eu quero reiniciar um pod. Então,
+
+56
+00:03:44.590 --> 00:03:47.750
+antes de reiniciar esse incidente MCP,
+
+57
+00:03:47.810 --> 00:03:53.090
+vai conseguir fazer essa verificação para a gente. Tipo assim, ah,
+
+58
+00:03:53.190 --> 00:03:56.310
+você quer reiniciar? Ele vai pedir a confirmação para você, um approve ou um reject.
+
+59
+00:03:56.900 --> 00:04:00.140
+Então a gente vai conseguir documentar quando foi reiniciado alguma
+
+60
+00:04:00.140 --> 00:04:02.020
+coisa e quem aprovou e assim por diante.
+
+61
+00:04:02.160 --> 00:04:06.080
+Então a AI não vai tomar essa decisão de reiniciar sozinha.
+
+62
+00:04:06.120 --> 00:04:08.380
+Ela vai te sugerir e você vai aprovar ou não.
+
+63
+00:04:08.600 --> 00:04:11.520
+Então a gente tem um fault injection aqui,
+
+64
+00:04:11.580 --> 00:04:14.460
+que esse aqui de fato vai conseguir simular,
+
+65
+00:04:14.500 --> 00:04:18.020
+injetar um problema lá dentro do nosso serviço,
+
+66
+00:04:18.020 --> 00:04:20.520
+a API, para a gente conseguir simular as coisas.
+
+67
+00:04:20.680 --> 00:04:23.780
+E um template aqui de pós-mortem para a gente conseguir...
+
+68
+00:04:25.030 --> 00:04:28.410
+criar um pós-mortem após os problemas. Legal? Então,
+
+69
+00:04:28.450 --> 00:04:31.190
+na etapa 3 a gente vai construir, verificar a estrutura,
+
+70
+00:04:31.210 --> 00:04:34.050
+confirmar o end-to-end e no módulo 5 a
+
+71
+00:04:34.050 --> 00:04:37.430
+gente completa fazendo um teste de ponta a ponta. Ok?
+
+72
+00:04:38.010 --> 00:04:39.290
+Então, vamos lá.
+
+73
+00:04:39.750 --> 00:04:44.290
+Primeiro passo aqui é falar um pouco aqui de workflow de incidente.
+
+74
+00:04:44.290 --> 00:04:45.510
+Então, basicamente,
+
+75
+00:04:45.510 --> 00:04:49.690
+o ciclo completo aqui de resposta para incidente.
+
+76
+00:04:49.910 --> 00:04:53.130
+Então, o que a gente tem aqui?
+
+77
+00:04:53.790 --> 00:04:56.890
+Primeira parte, aconteceu um incidente, você vai detectá-lo.
+
+78
+00:04:57.550 --> 00:05:02.310
+Então, a gente vai detectar o incidente e vai disparar esse incidente. Então,
+
+79
+00:05:02.330 --> 00:05:07.170
+vou dar um exemplo aqui. Ah, quando aconteceu de um aplicativo seu cair.
+
+80
+00:05:07.250 --> 00:05:10.890
+Se a gente tiver serviços de monitoramento, igual o New Relic,
+
+81
+00:05:10.890 --> 00:05:14.950
+a gente tem serviços pagos no Datadog, etc.
+
+82
+00:05:15.330 --> 00:05:18.030
+A gente consegue detectar esse incidente.
+
+83
+00:05:18.730 --> 00:05:22.860
+Detectado o incidente, a gente vai fazer a triagem dele. O que é a triagem?
+
+84
+00:05:22.920 --> 00:05:25.920
+A gente vai classificar. Porra, o que caiu? Foi um exemplo,
+
+85
+00:05:26.140 --> 00:05:30.440
+um serviço crucial para a nossa operação?
+
+86
+00:05:30.800 --> 00:05:36.820
+Foi um serviço que roda ali em background, que não é tão essencial assim?
+
+87
+00:05:36.920 --> 00:05:39.640
+Vamos classificar a severidade, o impacto ali,
+
+88
+00:05:39.660 --> 00:05:44.000
+o escopo que aquele serviço que deu problema está atingindo.
+
+89
+00:05:44.740 --> 00:05:48.640
+Diagnosticar, investigar a causa raiz, olhar os logs, métricas e eventos.
+
+90
+00:05:49.780 --> 00:05:55.860
+aconteceram para acontecer aquele incidente, mitigar o evento,
+
+91
+00:05:56.060 --> 00:06:00.760
+que é aplicar a correção, rolling restart, se precisar, escalar pod,
+
+92
+00:06:01.100 --> 00:06:04.620
+fazer um patch do sistema, etc., para mitigar o erro.
+
+93
+00:06:04.900 --> 00:06:07.000
+Mitigar o incidente e subir o seu sistema de novo.
+
+94
+00:06:07.920 --> 00:06:10.860
+Confirmar a resolução, fazer os testes, ver se tudo funcionou,
+
+95
+00:06:10.900 --> 00:06:14.100
+restaurar o SLO e assim por diante. E um pós-mortem.
+
+96
+00:06:14.100 --> 00:06:18.640
+O que é um pós-mortem? Ele é o que aconteceu naquele acidente,
+
+97
+00:06:18.660 --> 00:06:22.300
+tudo descrito, quais são as ações que foram tomadas,
+
+98
+00:06:22.820 --> 00:06:25.520
+o que pode fazer para não
+
+99
+00:06:25.520 --> 00:06:30.180
+ocorrer de novo e assim por diante.
+
+100
+00:06:30.320 --> 00:06:32.760
+E o que a AI vai ajudar a gente aqui?
+
+101
+00:06:33.180 --> 00:06:36.360
+Ela vai conseguir agrupar os alertas correlacionados,
+
+102
+00:06:36.440 --> 00:06:39.160
+vai conseguir classificar a severidade automaticamente,
+
+103
+00:06:39.320 --> 00:06:44.400
+vai diagnosticar com consulta MCP para acelerar qual é o problema que está dando.
+
+104
+00:06:44.520 --> 00:06:46.240
+A gente vai conseguir identificar isso mais fácil.
+
+105
+00:06:46.820 --> 00:06:53.220
+Vai mitigar, sugerir executar um Rambock via RAG. Ele vai consultar o RAG,
+
+106
+00:06:53.320 --> 00:06:56.200
+ver quais são as operações para restabelecer o serviço
+
+107
+00:06:56.200 --> 00:06:58.380
+e vai fazer essa mitigação para a gente.
+
+108
+00:06:58.500 --> 00:07:02.700
+Vai resolver, confirmar o SNO restaurado e vai...
+
+109
+00:07:03.680 --> 00:07:06.440
+gerar o pós-mortem automático, gerar um draft,
+
+110
+00:07:06.680 --> 00:07:11.860
+ele vai gerar um rascunho do pós-mortem para a pessoa validar.
+
+111
+00:07:12.240 --> 00:07:14.620
+Então é isso aí que a gente vai conseguir ver.
+
+112
+00:07:14.900 --> 00:07:18.180
+E o que a IA não vai ajudar a gente aqui?
+
+113
+00:07:18.400 --> 00:07:20.540
+A IA vai amplificar,
+
+114
+00:07:20.560 --> 00:07:25.660
+mas não substituir o julgamento humano em situações críticas. Então,
+
+115
+00:07:25.760 --> 00:07:29.400
+ações que afetam muitos usuários ou dados sensíveis.
+
+116
+00:07:29.520 --> 00:07:30.980
+Decisão humana vai ser obrigatória.
+
+117
+00:07:31.470 --> 00:07:34.170
+Então, se for um serviço que vai afetar,
+
+118
+00:07:34.170 --> 00:07:36.270
+se você tem milhões de clientes,
+
+119
+00:07:36.270 --> 00:07:39.030
+se você tem um serviço que vai afetar esses milhões de clientes,
+
+120
+00:07:39.050 --> 00:07:41.710
+você vai tomar essa decisão, não a própria IA, ok?
+
+121
+00:07:42.090 --> 00:07:45.770
+Dados sensíveis, credenciais, segredos em logs e assim por diante.
+
+122
+00:07:45.830 --> 00:07:48.410
+O humano que vai validar esses vazamentos,
+
+123
+00:07:48.490 --> 00:07:50.490
+se ocorrer algum tipo de vazamento de dados,
+
+124
+00:07:50.670 --> 00:07:56.630
+de problemas aí dentro da aplicação que podem expor dados de clientes,
+
+125
+00:07:56.630 --> 00:07:58.750
+dados de funcionários e assim por diante.
+
+126
+00:07:59.310 --> 00:08:04.570
+Então sempre o humano vai avaliar esse tipo de vazamento.
+
+127
+00:08:05.310 --> 00:08:10.210
+E situações ambíguas, casos múltiplos, sem correlação clara.
+
+128
+00:08:10.230 --> 00:08:11.850
+O humano vai investigar e decidir.
+
+129
+00:08:11.890 --> 00:08:17.770
+Então pode ser que sejam vários problemas que ocorreram
+
+130
+00:08:17.770 --> 00:08:21.330
+que precisam de uma investigação um pouco mais a fundo,
+
+131
+00:08:21.470 --> 00:08:25.070
+porque ela não ficou tão clara. Então a gente tem um humano aqui decidindo também.
+
+132
+00:08:25.630 --> 00:08:30.090
+A IA pode tentar te ajudar, mas se ela não chegar a uma conclusão,
+
+133
+00:08:30.130 --> 00:08:32.890
+o humano vai ter que atuar. Então a regra vai ser,
+
+134
+00:08:32.990 --> 00:08:36.310
+a IA sugere, o humano decide em ambientes críticos,
+
+135
+00:08:36.410 --> 00:08:41.830
+a IA age apenas com um blast radius pré-aprovado.
+
+136
+00:08:41.830 --> 00:08:45.350
+Então você aprova para ela fazer, nunca ela faz automático.
+
+137
+00:08:45.430 --> 00:08:49.210
+Isso é sempre um bom uso para evitar que ela faça
+
+138
+00:08:49.210 --> 00:08:52.150
+alguma coisa de maneira automática que você não pediu.
+
+139
+00:08:52.230 --> 00:08:53.510
+Ela vai lá e simplesmente faz.
+
+140
+00:08:54.390 --> 00:08:59.450
+A gente evita problemas aí. Vai que já aconteceu, conta um caso,
+
+141
+00:08:59.670 --> 00:09:04.870
+já aconteceu de um amigo meu que ele tem um servidor
+
+142
+00:09:04.870 --> 00:09:08.130
+na casa dele que ele faz o deploy de várias coisas lá,
+
+143
+00:09:08.190 --> 00:09:11.170
+vários serviços para fazer um teste e, determinada vez, ele
+
+144
+00:09:11.170 --> 00:09:13.130
+pediu à IA para fazer a investigação do problema.
+
+145
+00:09:13.350 --> 00:09:17.690
+A IA identificou que o seu servidor está fora aqui.
+
+146
+00:09:18.190 --> 00:09:21.690
+Vou deletar tudo, vou deletar todos os servidores e vou subir tudo do zero.
+
+147
+00:09:21.870 --> 00:09:24.210
+Ou seja, ele perdeu todos os servidores dele.
+
+148
+00:09:24.750 --> 00:09:29.210
+Então, sempre que você for tomar alguma decisão crítica,
+
+149
+00:09:29.250 --> 00:09:31.110
+peça a confirmação antes. Então,
+
+150
+00:09:31.130 --> 00:09:35.070
+a gente vai implementar para a gente conseguir pegar essa confirmação humana antes,
+
+151
+00:09:35.130 --> 00:09:36.570
+Daí vai fazer qualquer coisa.
+

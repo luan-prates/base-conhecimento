@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:05.820
+Pessoal, chegamos ao laboratório mais importante deste módulo. Então, até agora,
+
+2
+00:00:05.900 --> 00:00:10.000
+nossos clientes conversavam com um único agente por vez. No mundo real,
+
+3
+00:00:10.100 --> 00:00:12.520
+sistemas de produção precisam de agentes conversando entre si,
+
+4
+00:00:12.600 --> 00:00:14.780
+e muitas vezes de forma autônoma ou semautônoma.
+
+5
+00:00:15.140 --> 00:00:16.960
+Sem uma E, só o coordenador central.
+
+6
+00:00:17.830 --> 00:00:19.930
+Então, vamos construir um agente que atua ao mesmo
+
+7
+00:00:19.930 --> 00:00:24.380
+tempo como servidor e cliente H -Way. Então assim, pessoal,
+
+8
+00:00:24.560 --> 00:00:27.600
+quando as pessoas pensavam em múltiplos agentes trabalhando juntos,
+
+9
+00:00:27.720 --> 00:00:30.780
+elas pensavam em orquestração central, ferramentas como o LingGraph,
+
+10
+00:00:30.980 --> 00:00:34.800
+o CruEI, atuando como maestros. O problema?
+
+11
+00:00:35.000 --> 00:00:38.100
+Esse maestro vira um gargalo de conhecimento e um ponto único de falha.
+
+12
+00:00:38.440 --> 00:00:40.960
+A orquestração direta, baseada no protocolo 8 -way,
+
+13
+00:00:41.000 --> 00:00:44.180
+muda totalmente essa topologia. Um agente chama o outro diretamente.
+
+14
+00:00:44.600 --> 00:00:47.620
+No nosso e -commerce, o cliente GenUI,
+
+15
+00:00:47.780 --> 00:00:50.740
+que é o cliente que faz a interface com o usuário,
+
+16
+00:00:50.820 --> 00:00:55.020
+chama o estoque. O estoque percebe que precisa de transporte e chama a logística.
+
+17
+00:00:55.140 --> 00:00:58.620
+A grande sacada técnica aqui é o papel duplo do estoque.
+
+18
+00:00:58.640 --> 00:01:00.700
+Ele recebe a requisição atuando como servidor,
+
+19
+00:01:00.760 --> 00:01:04.280
+mas no meio do processamento ele vira cliente para acionar outro agente.
+
+20
+00:01:04.500 --> 00:01:07.740
+A frase que vocês devem levar para o time é exatamente essa.
+
+21
+00:01:07.780 --> 00:01:10.580
+A orquestração direta é quando um agente vira cliente do outro.
+
+22
+00:01:10.760 --> 00:01:12.060
+Vamos dar uma olhada melhor nisso.
+
+23
+00:01:12.830 --> 00:01:16.930
+Então, aqui nós vemos a diferença estrutural no ICRUA. Do lado esquerdo,
+
+24
+00:01:16.930 --> 00:01:20.730
+o padrão central, frameworks como o LengGraph, CRUA,
+
+25
+00:01:20.890 --> 00:01:23.730
+enfim, neles você precisa de um nó coordenador.
+
+26
+00:01:23.850 --> 00:01:26.430
+O coordenador é o único que decide o que vai fazer,
+
+27
+00:01:26.530 --> 00:01:31.950
+quando fazer e que ordem. Os agentes A e B sequer sabem que o outro existe.
+
+28
+00:01:32.450 --> 00:01:36.170
+Já do lado direito, temos o padrão E2A direto,
+
+29
+00:01:36.170 --> 00:01:38.050
+que no caso é com sucesso workflow agêntico.
+
+30
+00:01:38.670 --> 00:01:40.690
+que é exatamente o que nós vamos construir hoje.
+
+31
+00:01:40.990 --> 00:01:43.350
+A gente tem um front -end, que eu chamei de GNY,
+
+32
+00:01:43.510 --> 00:01:46.630
+que é de Generative User Interface,
+
+33
+00:01:46.650 --> 00:01:49.810
+que atua como cliente, aciona o agente de estoque.
+
+34
+00:01:49.850 --> 00:01:52.150
+O estoque, de forma autônoma e descentralizada,
+
+35
+00:01:52.150 --> 00:01:55.130
+é a orquestra chamada para o logístico usando o protocolo E2E puro.
+
+36
+00:01:55.370 --> 00:01:58.990
+Não existe coordenador no meio, o próprio agente toma rédea.
+
+37
+00:01:59.590 --> 00:02:01.630
+E por que isso é poderoso?
+
+38
+00:02:01.810 --> 00:02:05.630
+Porque o protocolo E2A com agent cards, zone RTC e pooling,
+
+39
+00:02:05.650 --> 00:02:08.050
+ele foi desenhado desde o dia zero para suportar
+
+40
+00:02:08.050 --> 00:02:10.890
+esse ecossistema sem ponto único de falha.
+
+41
+00:02:10.950 --> 00:02:14.770
+Você pluga e despluga agentes como se fossem legos e o sistema continua fluido.
+
+42
+00:02:16.460 --> 00:02:18.820
+Pessoal, essa é a topologia que vamos rodar hoje, tá?
+
+43
+00:02:19.100 --> 00:02:22.160
+Pensem nisso como um efeito cascata. No nosso ponto à esquerda,
+
+44
+00:02:22.160 --> 00:02:25.760
+temos o nosso Strelit app. Ele não é mais um protein de burro,
+
+45
+00:02:25.780 --> 00:02:30.100
+ele é um GNY, um agente de interface. Quando ele...
+
+46
+00:02:30.400 --> 00:02:34.120
+entende que precisa de dados e eles param sendo message para o agente de estoque.
+
+47
+00:02:34.160 --> 00:02:35.260
+O agente de estoque,
+
+48
+00:02:35.260 --> 00:02:36.480
+que vai estar na porta 9002,
+
+49
+00:02:36.660 --> 00:02:41.160
+recebe essa chamada atuando como servidor H2A para o agente de NY.
+
+50
+00:02:41.460 --> 00:02:42.720
+Mas aí entra a mágica.
+
+51
+00:02:42.760 --> 00:02:46.640
+No meio do processamento, o estoque percebe que precisa de dados alfandegários.
+
+52
+00:02:47.100 --> 00:02:49.980
+Ele invoca a função chamar agente e neste exato mês
+
+53
+00:02:49.980 --> 00:02:52.500
+de segunda ele se transforma em um cliente A2A,
+
+54
+00:02:52.580 --> 00:02:55.440
+disparando requisições para o agente de logística,
+
+55
+00:02:55.480 --> 00:03:00.460
+que no caso virou um A2A server para o agente de estoque na porta 9001.
+
+56
+00:03:00.880 --> 00:03:05.260
+Esse papel duplo, nascer como servidor e atuar como cliente no meio do ciclo,
+
+57
+00:03:05.300 --> 00:03:09.180
+é o segredo que viabiliza a orquestração direta e redes centralizadas.
+
+58
+00:03:09.520 --> 00:03:11.040
+A gente vai ver isso no código.
+
+59
+00:03:11.680 --> 00:03:16.500
+Então, só para a gente ir para o lado, pessoal, algumas dicas aqui.
+
+60
+00:03:17.380 --> 00:03:19.720
+A logística, ele é o agente especialista, tá?
+
+61
+00:03:20.320 --> 00:03:24.120
+É importante vocês prestarem atenção na injeção de conhecimento no prompt,
+
+62
+00:03:24.200 --> 00:03:29.280
+que é o grounding, tá? Para zerar alucinações de dados, tá? Nesse caso,
+
+63
+00:03:29.320 --> 00:03:30.900
+o agente logístico já está pronto, tá, pessoal?
+
+64
+00:03:31.000 --> 00:03:32.500
+Vocês não vão ter que mexer nada nele,
+
+65
+00:03:32.540 --> 00:03:35.820
+só dá uma olhada. O orquestrador, que é o estoque, tá?
+
+66
+00:03:36.270 --> 00:03:40.930
+e aí a, aí a pensando e analisando a intenção do usuário antes de parar, antes de
+
+67
+00:03:40.930 --> 00:03:43.390
+disparar a linha mágica, tá? Eu chamei de linha mágica.
+
+68
+00:03:43.390 --> 00:03:46.050
+Pessoal, o método chamar a gente tá dando
+
+69
+00:03:46.050 --> 00:03:48.170
+uma olhada lá depois, aqui já é uma super dica,
+
+70
+00:03:48.170 --> 00:03:50.670
+porque vocês precisam fazer, né? E por fim,
+
+71
+00:03:50.670 --> 00:03:54.570
+gente, momento aqui: 3LM front-end estoque, logística, conversa e
+
+72
+00:03:54.570 --> 00:03:57.150
+consolida os dados em cascata, tá bom? Então,
+
+73
+00:03:57.820 --> 00:03:59.780
+agora vamos para o código, tá? A
+
+74
+00:04:01.160 --> 00:04:04.650
+hora que você dá uma pausa, eu vou, vamos para o código.
+

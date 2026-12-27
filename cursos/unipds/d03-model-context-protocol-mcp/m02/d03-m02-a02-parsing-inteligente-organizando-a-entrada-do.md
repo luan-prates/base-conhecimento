@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "Model Context Protocol (MCP)"
+modulo: "Módulo 02"
+aula: 2
+titulo: "PARSING INTELIGENTE: ORGANIZANDO A ENTRADA DO CLIENTE"
+formato: video
+duracao: "08:11"
+status: transcrita
+video_id: "69c19e5d93bfdfceba5b0626"
+temas: []
+---
+
+# PARSING INTELIGENTE: ORGANIZANDO A ENTRADA DO CLIENTE
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [Model Context Protocol (MCP)](../d03-model-context-protocol-mcp.md) › [Módulo 02](d03-m02.md)
+
+← [CONHECENDO O PROJETO: TEMPLATE INICIAL E ARQUITETURA](../m02/d03-m02-a01-conhecendo-o-projeto-template-inicial-e.md) · [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) →
+
+## Transcrição
+
+**[00:08]** Bora lá então, pra começar a gente já sabe o padrão né? A gente vem aqui com o pi e cola a pastinha, muda de template para z, só pra gente ficar na ordem só pra ficar na ordem legal aí do nosso projeto. Bom, já vamos abrir aqui o nosso JavaScript Debug Terminal, certifica a versão do NodeJS, tem que estar na 24 aí pelo menos, entra lá na pastinha né? Então deixa eu entrar na nossa pastinha agora no modo 3, e agora vai ser o nosso z. Bom, dá npm c I pra restaurar as nossas dependências do projeto, certo? Vamos dar então 1 NTL, lembra que o NTL aí é 1 pacote que a gente instala global né? Então você dá 1 epmi g ntl pra poder instalar esse pacote, pra que ele liste as tarefas do nosso package JSON então esses são os scripts que eu preparei pra você, e eu simplesmente vou colocar esse nosso infra up, que que ele vai fazer?
+
+**[01:06]** Ele vai subir o nosso mongo db então acho que na aula anterior ou nos últimos moldes eu deixei algum passando então tem até 1 sacadinha que a gente pode fazer, que é o nosso docker docker RMF ele simplesmente vai derrubar todo mundo que tá executando aí. Feito isso, a gente roda na tela de novo, infraup, ele vai subir tanto o mongodb quanto o mongo express. A gente ver aqui olha, o nosso Mongo Express está rodando na 80 81, então a gente pode visualizar aí se ele está funcionando legal. Às vezes ele demora 1 pouquinho pra inicializar mas olha, o meu já está aqui, não pedi login e senha porque eu não coloquei login e senha porque nosso projeto é desenvolvimento beleza? Perfeito então só está com os bancos de dados padrões aí mas a gente já consegue visualizar rodar alguma query e assim por diante. Perfeito vamos lá no de novo e ver o que que tem aí então a gente tem 1 a gente tem 1 start e tem 1 dev se a gente for 1 a gente vai perguntar se eu quero instalar ele. Então inicializou aí o nosso, e se a gente olhar pro gráfico agora, a gente pode ver aí que tem os nossos grafos, as mensagens e o chat está disponível, beleza? Então por enquanto é isso. Vamos voltar pro nosso projeto, agora a gente roda aí o nosso dev, e olha ele falou assim que o chat generation é eu acho que faltou 1 type aqui né? Coloca 1 type aí, beleza, pra você no futuro, eu provavelmente vou entregar pra
+
+**[02:47]** você com esse type corrigido, mas se não tiver, é só meter 1 type aí que está ok. Então repara, não tem nada ainda, mas ele já está enviando os nossos dados né? Se eu vou deixar aqui 1 terminal rodando, se eu vier aqui por exemplo lá no nosso input né? Vamos entrar no nosso primeiro item nosso primeiro nó do nosso gráfico vai ser o intent, então vou deixar aqui eu vou deixar na verdade 1 return e vou dar 1 save a gente já vai poder ver o que que tem no nosso question então olha lá, então arranquei os top 5 produtos mais vendidos, e esse é o csv, mas eu não falei que tem 1 csv na mensagem. Primeiro de tudo vamos entender essa intenção, e passar pro próximo passo. Então como eu falei, lá no nosso prompt aqui ó, lá no nosso profities de intenção, eu já tenho o intentSkema, que é o que eu quero aí que ele retorna o nosso JSON prompt, e eu tenho o prompt de sistema então vamos importar esses caras lá. Então vou passar o const result, jf fechar aqui, vai ser igual ao nosso await Openhouter service, generate structure, a lá systempront então ged systempront systemprout Então vai ser do identificar intent né não do agent. E a gente tem o user então o user vai ser a pergunta mesmo do cliente não vai passar nada, e a gente tem o nosso intenties queima. Só verifica se está sendo importado com o ponto ts aí pra não dar problema, e com
+
+**[04:27]** isso ele já vai tentar gerar os nossos dados aí. Então eu já vou falar o seguinte, que agora, como o nosso dado do resulte ele pode retornar em 2 tipos diferentes, eu vou falar que resulte ponto data vou falar que ele vai ser o nosso tipo intentData, por quê? Porque aí a gente consegue executar aqui o nosso interescência né? Então o que que a gente pode fazer? Se, não veio esse parse ponto, entente pô a gente nem nem pode seguir né cara? Ou, se não veio filetype também se ele não conseguir entender o filetype, aí a gente coloca 1 logzão bonitinho aí, e já estoura 1 erro, então está precisando do tipo, estoura o erro, e simplesmente passa fora beleza? E eu vou agora passar aqui por exemplo se o nosso file name então parst file name não vir, então se ele se ele estiver nulo por algum motivo, eu simplesmente vou assinar 1 nome aleatório aí, que ele não é bem obrigatório pra gente passar então vai ser o nosso parse filetype, beleza? Por quê? Porque eu notei que algumas sei lá às vezes eu mando 1 arquivo e o arquivo está meio ambíguo pra ele, ele simplesmente não entende e aí eu crio esse file name pra ele. Perfeito então eu vou criar uns loginzinho bonitinho aqui pra gente. Dá 1 formatadinha. E no return lá agora a gente já tem os dados né? Então a gente passa aqui então o nosso parsege, opa opa parsege identh parst vai
+
+**[06:14]** ser o filecontent e vai ser o parce ponto file name certo? Deixa eu ver o que que ele está reclamando aqui, que ele pode ser nu mas o filecontent sempre vai ter conteúdo né? Então vou falar pra ele, ou ou passa vazio né? Não é que a pessoa não mandou o dado, e aí parte pra cima. Beleza se deu erro a gente já deixou no catch aí, eu vou deixar 1 1 bonitinho aqui olha, vou salvar o arquivo, quando reiniciar ele já tem que bater aí e executar pra gente olha, aparentemente, deu 1 errinho aqui no nosso código, vamos olhar aonde que é olha então eu acho que o data tem que ser né? Type.
+
+**[07:04]** Salvei, olha lá olha, então o nosso log que está na service já está funcionando bem, não parou no nosso debug por algum motivo, não sei porque, vou até deixar aqui de novo pra gente ver, mas olha olha que legal, ele extraiu a intenção, então ele sabe qual que é a pergunta, ele sabe qual que é o tipo do arquivo, e ele sabe qual que é o nome do arquivo beleza? Olha nesse caso ele simplesmente colocou como data né? Ele não não criou o nosso file name aí será que não? Vamos colocar 1 breakpoint aqui pra gente ver. Então salvei parou lá é o file name tá vindo nu por algum motivo mas beleza ele não conseguiu deduzir só olhando os dados e aí eu passei o data aí pra gente Perfeito então vou até salvar, vou tirar esses esses caras aí e vou dar 1 F5 perfeito qual que é o próximo passo então? Já temos aí a identificação da intenção, agora a gente tem que começar a trabalhar aí no nosso serviço.
+
+---
+
+← [CONHECENDO O PROJETO: TEMPLATE INICIAL E ARQUITETURA](../m02/d03-m02-a01-conhecendo-o-projeto-template-inicial-e.md) · [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) →

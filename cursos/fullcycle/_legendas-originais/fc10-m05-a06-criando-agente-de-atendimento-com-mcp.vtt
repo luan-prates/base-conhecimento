@@ -1,0 +1,1130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Nesta aula, nós vamos construir um agente de atendimento geral,
+
+2
+00:00:04.120 --> 00:00:07.470
+que vai ser o outro caminho,
+
+3
+00:00:07.750 --> 00:00:11.480
+o caminho padrão do nosso grafo.
+
+4
+00:00:12.780 --> 00:00:14.960
+Eu vou chamá-lo de atendente.
+
+5
+00:00:17.820 --> 00:00:21.100
+Ele vai fazer esse atendimento geral, exceto o estorno. Então,
+
+6
+00:00:21.140 --> 00:00:25.700
+se é dúvida, verificar se a plataforma da Acme está funcionando,
+
+7
+00:00:26.120 --> 00:00:30.440
+quaisquer outras questões que não são estorno, ele vai conseguir fazer.
+
+8
+00:00:30.600 --> 00:00:33.160
+Até mesmo, nós vamos trabalhar aqui com...
+
+9
+00:00:33.640 --> 00:00:40.060
+um operador da conta, parecido com o que nós já tínhamos feito anteriormente.
+
+10
+00:00:40.400 --> 00:00:42.620
+Ele vai ser um subagente desse atendimento. Então,
+
+11
+00:00:42.640 --> 00:00:49.500
+se ele ver que o usuário quer adicionar um membro ou algo assim,
+
+12
+00:00:49.780 --> 00:00:51.920
+então tem o agente operador da conta.
+
+13
+00:00:52.490 --> 00:00:58.090
+É muito bom fazer essa separação, até mesmo para o atendente conhecer tudo.
+
+14
+00:00:58.330 --> 00:01:02.510
+Se tiver que fazer alguma coisa específica, ele pode...
+
+15
+00:01:03.500 --> 00:01:09.440
+mandar para outro subagente. Ele pode ter ali uma leva de subagentes.
+
+16
+00:01:09.700 --> 00:01:14.720
+Eu já trouxe esses dois agentes criados e nós temos algumas coisas novas,
+
+17
+00:01:14.720 --> 00:01:17.580
+mas toda a base que nós já aprendemos durante a disciplina.
+
+18
+00:01:17.680 --> 00:01:22.100
+Então, nós vamos nos concentrar em entender como esses agentes funcionam e ver
+
+19
+00:01:22.100 --> 00:01:26.840
+essas questões novas e depois nós vamos fazer a integração com o grafo.
+
+20
+00:01:28.000 --> 00:01:32.620
+Eu preciso mostrar duas configurações novas porque nós vamos ter agora...
+
+21
+00:01:33.110 --> 00:01:38.270
+um servidor MCP. Essas duas variáveis estão adicionadas no env.example,
+
+22
+00:01:38.290 --> 00:01:44.870
+você precisa colocar no seu .env. Então, temos o attendant e o account operator.
+
+23
+00:01:45.330 --> 00:01:47.770
+O account operator é um subagente do attendant.
+
+24
+00:01:48.290 --> 00:01:53.650
+Vamos rodar primeiro o account operator, que ele está conectado com o servidor MCP,
+
+25
+00:01:53.730 --> 00:01:57.110
+e nós conseguimos rodar ele diretamente.
+
+26
+00:01:58.410 --> 00:02:00.630
+Com aquela estratégia que eu tinha mostrado,
+
+27
+00:02:00.810 --> 00:02:05.560
+eu criei ali a pasta account-operator-dev e o arquivo agent.py. Então,
+
+28
+00:02:06.230 --> 00:02:08.650
+vamos fazer aqui o
+
+29
+00:02:08.650 --> 00:02:13.310
+adk-web account-operator mais
+
+30
+00:02:14.020 --> 00:02:18.730
+account-operator-dev. Pronto.
+
+31
+00:02:21.310 --> 00:02:23.030
+Então, vou
+
+32
+00:02:24.950 --> 00:02:27.510
+recarregar. Então, está aqui account-operator-dev.
+
+33
+00:02:29.130 --> 00:02:33.970
+Mas antes disso, nós precisamos entender o que esse agente precisa para trabalhar.
+
+34
+00:02:34.800 --> 00:02:36.860
+Vamos chegar aqui nele.
+
+35
+00:02:37.970 --> 00:02:41.190
+Ele tem o seu nome, account operator,
+
+36
+00:02:41.750 --> 00:02:47.550
+especialista em ações de conta da Acme. É um single churn,
+
+37
+00:02:47.630 --> 00:02:51.690
+então no operator DAG, nós mudamos para chat,
+
+38
+00:02:51.850 --> 00:02:57.830
+senão nós não vamos conseguir brincar com ele. Tem o modelo, o system prompt,
+
+39
+00:02:58.030 --> 00:03:00.990
+aqui a configuração do MCP que nós vamos ver daqui a pouco.
+
+40
+00:03:01.690 --> 00:03:04.930
+E ele é obrigado a retornar um output.
+
+41
+00:03:06.420 --> 00:03:10.280
+Temos um formato, porque às vezes ele pode não executar de forma correta.
+
+42
+00:03:10.780 --> 00:03:16.360
+Então, esse output padronizado, essa saída estruturada, como nós já falamos,
+
+43
+00:03:16.480 --> 00:03:22.480
+vai ajudar o atendente a formatar a mensagem, entender o que aconteceu. Então,
+
+44
+00:03:22.500 --> 00:03:25.940
+nós vamos ter o status da operação. Ah, ele adicionou,
+
+45
+00:03:26.590 --> 00:03:31.690
+o membro já foi adicionado, e e-mail inválido ou erro.
+
+46
+00:03:31.850 --> 00:03:35.730
+Se a gente até quisesse colocar uma action ou algo assim, poderia...
+
+47
+00:03:36.270 --> 00:03:40.390
+colocar essas operações e aí o status virar um sucesso ou erro.
+
+48
+00:03:41.100 --> 00:03:45.000
+Podemos trabalhar de várias formas. E a mensagem do que ele fez?
+
+49
+00:03:45.120 --> 00:03:51.560
+Se ele não conseguiu fazer a operação ou a confirmação do que ele fez.
+
+50
+00:03:52.980 --> 00:03:58.370
+E aí ele vai fazer essa operação na conta.
+
+51
+00:03:58.610 --> 00:04:03.470
+Mas ele precisa de duas informações, do ticket message e do customer ID.
+
+52
+00:04:05.450 --> 00:04:08.550
+Então veja que nesse caso estamos utilizando o state,
+
+53
+00:04:08.910 --> 00:04:12.750
+porque quando a gente olha para o nosso grafo, qual
+
+54
+00:04:14.450 --> 00:04:16.210
+é a entrada de dados?
+
+55
+00:04:16.900 --> 00:04:19.320
+Ele vai ser acionado e
+
+56
+00:04:20.050 --> 00:04:22.150
+nós vamos puxar as informações do ticket.
+
+57
+00:04:22.810 --> 00:04:26.430
+Poderíamos passar o ticket message como user content,
+
+58
+00:04:26.630 --> 00:04:31.130
+como se o usuário estivesse passando a mensagem, sim, sem problemas nenhum.
+
+59
+00:04:31.470 --> 00:04:35.650
+Mas já que nós estamos no state, isso está gravado no banco de dados, passamos a...
+
+60
+00:04:37.480 --> 00:04:40.860
+Eles interpolados no meio do System Prompt. Então,
+
+61
+00:04:41.000 --> 00:04:47.440
+ele vai fazer as ações da conta e tem o retorno apenas especificando, a
+
+62
+00:04:48.120 --> 00:04:54.260
+gente pode até simplificar aqui apenas o status, não precisa colocar de forma...
+
+63
+00:04:54.260 --> 00:04:58.000
+Tem gente que até gosta de repetir isso aqui,
+
+64
+00:04:58.220 --> 00:05:02.240
+mas a gente acaba economizando tokens e a mensagem de confirmação.
+
+65
+00:05:02.960 --> 00:05:06.880
+Vou colocar só message, que vai ser melhor.
+
+66
+00:05:07.920 --> 00:05:11.580
+E aí eu coloquei algumas restrições, isso aqui vai fazer sentido depois,
+
+67
+00:05:11.760 --> 00:05:17.800
+porque na hora que a gente está usando um servidor MCP, pode
+
+68
+00:05:19.180 --> 00:05:21.760
+ser que ele não identifique as tools e aí
+
+69
+00:05:21.760 --> 00:05:26.520
+ele tente executar e entenda que ele executou com sucesso.
+
+70
+00:05:26.560 --> 00:05:30.640
+Na verdade, se ele não se comunicou com a tool do MCP, então ele não fez nada.
+
+71
+00:05:30.780 --> 00:05:35.200
+Então eu falei que você só pode declarar que você teve
+
+72
+00:05:35.420 --> 00:05:37.760
+algum resultado após receber a resposta de uma tool.
+
+73
+00:05:38.200 --> 00:05:43.120
+Se a tunnel estiver disponível na lista de ferramentas ou for chamada a falhar,
+
+74
+00:05:43.240 --> 00:05:45.440
+retorne o status de erro.
+
+75
+00:05:47.090 --> 00:05:51.210
+Se você tiver um modelo melhor, isso aqui tende a não acontecer,
+
+76
+00:05:51.450 --> 00:05:55.210
+mas é algo que eu já vi acontecer bastante
+
+77
+00:05:55.210 --> 00:05:59.150
+e é uma restrição para que você evite este problema.
+
+78
+00:05:59.690 --> 00:06:02.070
+Então nós vamos precisar dessas duas informações.
+
+79
+00:06:02.650 --> 00:06:08.550
+Mas antes disso, vamos pegar aqui as duas partes do MCP.
+
+80
+00:06:09.620 --> 00:06:13.740
+Então nós temos o servidor MCP, que
+
+81
+00:06:15.180 --> 00:06:20.510
+inclusive tem esses erros aqui de tipagem que eu
+
+82
+00:06:20.510 --> 00:06:23.250
+não importo por causa de pegar as coisas do Envy.
+
+83
+00:06:23.820 --> 00:06:29.800
+Nós estamos utilizando o pacote MCP, que você pode instalar com uv
+
+84
+00:06:31.050 --> 00:06:37.670
+-add -mcp. É o pacote oficial do Python para
+
+85
+00:06:38.500 --> 00:06:41.580
+que você possa criar os seus servidores MCPs ou fazer qualquer coisa.
+
+86
+00:06:42.230 --> 00:06:45.030
+Usamos esse Fast MCP para
+
+87
+00:06:45.580 --> 00:06:49.300
+criar a instância do servidor, passando algumas opções.
+
+88
+00:06:50.400 --> 00:06:54.600
+Aqui tem o dicionário dos Customer IDs e dos membros.
+
+89
+00:06:55.080 --> 00:06:58.360
+Eu não vou trabalhar com banco de dados para não ser algo mais complexo,
+
+90
+00:06:58.360 --> 00:07:03.390
+porque senão a gente adiciona muitas camadas aqui no nosso software. Então,
+
+91
+00:07:03.390 --> 00:07:10.130
+com o MCP na mão, nós queremos usar tudo o MCP com o decorator.
+
+92
+00:07:10.640 --> 00:07:15.800
+Então, tem a listagem dos membros, passa o Customer ID e ele vai fazer a listagem.
+
+93
+00:07:16.020 --> 00:07:19.300
+Adicionar um membro, passa o Customer ID e o e-mail.
+
+94
+00:07:20.640 --> 00:07:24.630
+Então, lembrando de uma tool, temos DocString,
+
+95
+00:07:24.850 --> 00:07:28.210
+temos as tipagens, tudo isso vai ser relevante,
+
+96
+00:07:28.210 --> 00:07:32.460
+tudo isso vai ser passado lá para o modelo.
+
+97
+00:07:32.840 --> 00:07:36.280
+E aqui no final, se eu chamar esse arquivo diretamente como main,
+
+98
+00:07:36.870 --> 00:07:43.450
+ele vai rodar o servidor MCP como um streamable HTTP. A gente pode ter
+
+99
+00:07:44.190 --> 00:07:49.570
+STDIO, Server Center Events. Então, aqui seria uma
+
+100
+00:07:50.210 --> 00:07:57.270
+das formas mais utilizadas hoje para que você disponibilizasse esse servidor MCP na frente da sua API.
+
+101
+00:07:58.150 --> 00:08:02.290
+Você poderia fazer com que esse servidor MCP, como é um outro software,
+
+102
+00:08:02.390 --> 00:08:08.430
+se comunicasse com um banco de dados, mas normalmente se faz expondo... essas tools,
+
+103
+00:08:08.670 --> 00:08:11.230
+e você não vai ter regra de negócio nenhuma aqui,
+
+104
+00:08:11.390 --> 00:08:14.290
+sendo que você já tem uma API que já atende
+
+105
+00:08:14.290 --> 00:08:19.610
+aos clientes e também vai atender agora ao agente de IA.
+
+106
+00:08:21.050 --> 00:08:24.940
+Então, nós vamos rodar esse servidor MCP,
+
+107
+00:08:25.020 --> 00:08:28.840
+nós podemos executá-lo com o Python,
+
+108
+00:08:30.410 --> 00:08:35.910
+outside, tudo que é externo, como a gente está fazendo essa questão do externo,
+
+109
+00:08:35.930 --> 00:08:39.130
+vai ficar em outside, account MCP server.
+
+110
+00:08:45.930 --> 00:08:50.250
+Ele está chiando comigo por conta que o
+
+111
+00:08:51.120 --> 00:08:53.620
+argumento precisa ser, vamos
+
+112
+00:08:58.130 --> 00:09:00.310
+colocar um loadenv, que
+
+113
+00:09:02.710 --> 00:09:03.870
+é o que eu tinha esquecido,
+
+114
+00:09:08.160 --> 00:09:12.220
+load .env. Pronto.
+
+115
+00:09:14.540 --> 00:09:17.520
+Então, você pode até pegar esse endereço,
+
+116
+00:09:17.520 --> 00:09:21.580
+que ele roda na porta 8.7.65, e
+
+117
+00:09:22.920 --> 00:09:27.440
+colocar aí no seu agente de IA, no Cloud Code, Copilot, OpenCode.
+
+118
+00:09:27.790 --> 00:09:31.290
+Qualquer lugar você vai conseguir brincar com essas tools diretamente também,
+
+119
+00:09:31.390 --> 00:09:35.410
+é algo bem interessante. Então, tem o meu servidor rodando,
+
+120
+00:09:35.470 --> 00:09:40.290
+obviamente tem o client, que é o que vai plugar ali no agente.
+
+121
+00:09:40.690 --> 00:09:44.240
+Então, nós especificamos a URL,
+
+122
+00:09:44.660 --> 00:09:49.760
+e aí com essa função, createAccountToolSet, porque nós vamos ter todas as tools,
+
+123
+00:09:49.860 --> 00:09:51.100
+quantas tools que nós temos?
+
+124
+00:09:52.690 --> 00:09:56.030
+Temos uma, duas, são duas tools.
+
+125
+00:09:57.580 --> 00:09:59.640
+todas as tools vão ser
+
+126
+00:10:00.760 --> 00:10:04.910
+adicionadas no MCP Toolset,
+
+127
+00:10:05.050 --> 00:10:07.920
+que é uma instância do próprio ADK,
+
+128
+00:10:08.200 --> 00:10:11.460
+para que você integre coisas de MCP com seus agentes.
+
+129
+00:10:12.170 --> 00:10:17.430
+Então, iniciamos ela passando qual é a forma que a gente vai se conectar,
+
+130
+00:10:17.490 --> 00:10:20.990
+que é usando o Streamable Server HTTP com o mesmo endereço.
+
+131
+00:10:21.190 --> 00:10:26.550
+A ideia é justamente essa. Então, ao olhar isso aqui no nosso operador,
+
+132
+00:10:28.840 --> 00:10:32.990
+a gente vai ver aqui embaixo, que é o Create Account Toolset.
+
+133
+00:10:33.510 --> 00:10:38.430
+A questão é que ele precisa se comunicar com o
+
+134
+00:10:40.230 --> 00:10:42.290
+servidor MCP para ele expor as tools,
+
+135
+00:10:42.370 --> 00:10:47.210
+justamente por conta dessa instrução aqui que eu adicionei para evitar problemas.
+
+136
+00:10:47.790 --> 00:10:50.510
+Se ele não consegue criar e
+
+137
+00:10:52.460 --> 00:10:55.380
+se comunicar com o servidor MCP, ele não consegue expor as tools,
+
+138
+00:10:55.480 --> 00:11:00.760
+ou a gente pode, mais o LLM trabalhando como comparsas, eles...
+
+139
+00:11:01.170 --> 00:11:05.490
+Inventam coisas. Então nós precisamos aqui do TicketMessage e do CustomerID.
+
+140
+00:11:05.850 --> 00:11:12.410
+Nós já sabemos fazer isso, então vamos colocar aqui no state
+
+141
+00:11:14.870 --> 00:11:17.130
+TicketMessage.
+
+142
+00:11:20.170 --> 00:11:24.470
+Quero adicionar o fulano arroba
+
+143
+00:11:26.170 --> 00:11:28.210
+test.com como
+
+144
+00:11:29.260 --> 00:11:30.540
+membro.
+
+145
+00:11:34.310 --> 00:11:40.770
+E aí vem o CustomerID, que é essencial ali. Ele é o C201.
+
+146
+00:11:42.630 --> 00:11:46.490
+Pronto, vou até copiar isso aqui para a gente quiser usar depois.
+
+147
+00:11:46.750 --> 00:11:49.670
+Então aqui a interface não vai deixar que eu dê um enter nada na base,
+
+148
+00:11:49.750 --> 00:11:54.550
+eu vou colocar apenas uma letra A, não vai fazer diferença nenhuma. Então veja só,
+
+149
+00:11:56.040 --> 00:12:02.320
+ele tem aqui o add team member, então nós já conseguimos ver
+
+150
+00:12:03.920 --> 00:12:07.570
+aqui nas chamadas que em termos das tools,
+
+151
+00:12:07.870 --> 00:12:11.120
+Temos o set model response que ele vai utilizar.
+
+152
+00:12:11.120 --> 00:12:13.580
+Porque nós estamos trabalhando com o chat, é o List Members.
+
+153
+00:12:14.630 --> 00:12:20.920
+Com a descrição docstring e o add TeamMember.
+
+154
+00:12:21.980 --> 00:12:25.340
+Então ele foi lá, fez a chamada com esses dois parâmetros,
+
+155
+00:12:25.620 --> 00:12:27.620
+Então deu tudo certo e depois teve a resposta.
+
+156
+00:12:28.520 --> 00:12:32.460
+O membro Fulana -robotet.com foi adicionado com sucesso.
+
+157
+00:12:33.780 --> 00:12:36.760
+Então aqui nós já conseguimos ter um
+
+158
+00:12:40.500 --> 00:12:44.620
+vislumbre de como as coisas funcionam, tudo padronizado e etc.
+
+159
+00:12:44.960 --> 00:12:49.870
+Vamos testar o outro agente? Então nós vamos chamar...
+
+160
+00:12:52.400 --> 00:12:58.090
+Tendente mais atendente dev. Agora vamos para o ADK Web.
+
+161
+00:12:59.460 --> 00:13:01.200
+Então, vou
+
+162
+00:13:01.740 --> 00:13:06.620
+colocar o mesmo state novamente que nós tínhamos usado antes para
+
+163
+00:13:07.160 --> 00:13:13.930
+que a gente possa avaliar se ele redireciona para o subagente. Mas vamos ver como
+
+164
+00:13:14.440 --> 00:13:18.860
+está o nosso agente de atendimento geral.
+
+165
+00:13:22.290 --> 00:13:27.250
+Então, ele tem esse atendimento geral, resolve dúvidas, problemas.
+
+166
+00:13:28.480 --> 00:13:30.880
+E verifica o status
+
+167
+00:13:31.740 --> 00:13:33.840
+da plataforma. Na
+
+168
+00:13:35.540 --> 00:13:38.660
+verdade, dá para colocar, a vírgula estava certa aqui, eu achei que estava errada.
+
+169
+00:13:39.100 --> 00:13:42.600
+É porque ele resolve dúvidas,
+
+170
+00:13:42.600 --> 00:13:45.790
+verifica o status da plataforma
+
+171
+00:13:45.790 --> 00:13:51.910
+e realiza operações de
+
+172
+00:13:54.020 --> 00:13:55.140
+conta. A
+
+173
+00:13:58.240 --> 00:14:03.280
+diferença em relação ao operador da conta é que ele consegue verificar o status,
+
+174
+00:14:03.500 --> 00:14:05.960
+ele tem essa tool aqui que faz uma...
+
+175
+00:14:06.570 --> 00:14:09.070
+chamada fakeHttp.
+
+176
+00:14:09.730 --> 00:14:11.390
+Então, dentro desse outside,
+
+177
+00:14:11.750 --> 00:14:17.150
+eu criei no modo Python de se fazer, nós vamos ter
+
+178
+00:14:18.810 --> 00:14:24.920
+esse método que vai simular como se nós estivéssemos fazendo uma chamada.
+
+179
+00:14:26.000 --> 00:14:27.720
+Então, ele
+
+180
+00:14:28.260 --> 00:14:33.520
+cria aqui um mock para, no final das contas, demonstrar quais os serviços,
+
+181
+00:14:33.520 --> 00:14:37.580
+os seus status e os incidentes em aberto. Então, temos...
+
+182
+00:14:39.150 --> 00:14:43.650
+Todos os serviços, se está operacional, degradado e os incidentes.
+
+183
+00:14:43.670 --> 00:14:46.370
+Assim seria um tipo de um uptime.
+
+184
+00:14:46.410 --> 00:14:52.010
+Eu não quis criar aqui nada HTTP porque a gente não tem que subir mais um serviço.
+
+185
+00:14:52.410 --> 00:14:56.850
+Então, dentro da pasta tools, aqui dentro do ticket resolution,
+
+186
+00:14:57.210 --> 00:15:01.750
+vamos ter a tool que chama esse get status. Então, eu só
+
+187
+00:15:02.390 --> 00:15:08.210
+circulei ele com a tool em si, com o docstring que vai...
+
+188
+00:15:08.670 --> 00:15:12.010
+ser essencial para que ele saiba que ele tem que fazer a chamada para cá,
+
+189
+00:15:12.410 --> 00:15:16.810
+mas aqui seria a mesma coisa de fazer um HTTP e pegar a informação.
+
+190
+00:15:17.170 --> 00:15:21.300
+O que vai acontecer é que ele faz a chamada
+
+191
+00:15:21.300 --> 00:15:25.840
+simulando esse HTTP e retorna esse JSON que está aqui.
+
+192
+00:15:27.890 --> 00:15:31.670
+Então, ele pode fazer essa chamada, tem o subagente que é o operador da conta,
+
+193
+00:15:31.910 --> 00:15:35.470
+também ele vai ter o seu formato de saída.
+
+194
+00:15:35.490 --> 00:15:38.250
+É importante que a gente trabalhe nesse workflow.
+
+195
+00:15:39.500 --> 00:15:43.040
+Isso vai nos ajudar a manipular as informações. Então, temos o status,
+
+196
+00:15:43.400 --> 00:15:46.980
+se é sucesso ou erro, dependendo do que ele fez,
+
+197
+00:15:47.120 --> 00:15:49.220
+e a mensagem para o cliente. Então,
+
+198
+00:15:49.240 --> 00:15:51.360
+vamos pensar no caso do operador da conta que fez
+
+199
+00:15:51.360 --> 00:15:56.680
+alguma coisa e retornou o status dele com o message.
+
+200
+00:15:57.780 --> 00:16:04.680
+Obviamente, vai ser convertido para sucesso se ele fez totalmente o que foi pedido.
+
+201
+00:16:04.980 --> 00:16:08.700
+E a mensagem ainda que pode ser ajustada.
+
+202
+00:16:11.210 --> 00:16:14.170
+Nós temos... Podemos colocar instruções,
+
+203
+00:16:14.210 --> 00:16:17.130
+Na verdade, eu acho que eu nem coloquei a instrução de ser cordial.
+
+204
+00:16:17.290 --> 00:16:18.390
+Não, tem aqui embaixo.
+
+205
+00:16:18.910 --> 00:16:22.010
+Ser cordial é educado, então ele pode fazer uma formatação.
+
+206
+00:16:22.050 --> 00:16:25.750
+A ideia é que ele seja esse atendimento central,
+
+207
+00:16:25.990 --> 00:16:29.790
+que vai ficar na linha de frente para bug, dúvida, onboarding,
+
+208
+00:16:29.790 --> 00:16:36.090
+configuração. Então, ele recebe o ticket message também e... O justification,
+
+209
+00:16:36.810 --> 00:16:40.990
+nós temos que adicionar mais esse cara na hora de fazer a nossa chamada aqui.
+
+210
+00:16:45.470 --> 00:16:47.790
+Então, seria algo do tipo,
+
+211
+00:16:47.870 --> 00:16:53.450
+O usuário quer adicionar um membro à sua conta.
+
+212
+00:16:58.340 --> 00:17:02.580
+Então, ele tem a ação da conta, que eu coloquei aqui apenas para exemplificar,
+
+213
+00:17:02.620 --> 00:17:06.360
+deixar mais claro, mas obviamente a gente sabe que o modelo iria tender,
+
+214
+00:17:07.130 --> 00:17:10.510
+a fazer uma operação desse tipo, mas como nós temos esse atendimento geral,
+
+215
+00:17:10.790 --> 00:17:13.910
+é mais um reforço para ele não se confundir e para ele
+
+216
+00:17:13.910 --> 00:17:19.540
+chamar o subagente de operação de conta quando é para adicionar o fulano,
+
+217
+00:17:19.540 --> 00:17:24.290
+a equipe ou coisas assim. Caso contrário, atendimento geral.
+
+218
+00:17:24.710 --> 00:17:27.710
+Se o usuário não pede nenhuma ação de conta,
+
+219
+00:17:27.850 --> 00:17:29.990
+use o restante do conhecimento para resolver o problema.
+
+220
+00:17:30.090 --> 00:17:35.790
+Aqui nós não adicionamos nenhum acesso ao banco de dados, poderíamos ter uma ferramenta.
+
+221
+00:17:36.490 --> 00:17:39.630
+Que leria markdowns, acessaria banco de dados,
+
+222
+00:17:40.030 --> 00:17:45.090
+poderíamos trabalhar com N situações dependendo do volume dessas informações.
+
+223
+00:17:46.430 --> 00:17:51.330
+Então, aqui, como é até mais simples, nem coloquei no formato JSON,
+
+224
+00:17:51.550 --> 00:17:54.910
+só falei que vai ser o JSON com os tais campos.
+
+225
+00:17:54.910 --> 00:18:00.150
+E a mensagem, essa mensagem, deve ser cordial e educada.
+
+226
+00:18:00.770 --> 00:18:04.850
+Deve dar detalhes do que foi feito, porque é importante essa mensagem...
+
+227
+00:18:05.270 --> 00:18:08.330
+Ela vai acabar sendo gravada ali no response do
+
+228
+00:18:08.330 --> 00:18:10.910
+ticket e o usuário leria isso depois.
+
+229
+00:18:11.090 --> 00:18:12.910
+Então, essa é a tônica desse agente.
+
+230
+00:18:13.110 --> 00:18:17.750
+Ele pode redirecionar como pode fazer a sua própria resposta.
+
+231
+00:18:18.430 --> 00:18:22.430
+Então, nós adicionamos tudo que é necessário desse
+
+232
+00:18:22.940 --> 00:18:28.760
+state. Ao fazer isso, vamos enviar alguma coisa.
+
+233
+00:18:30.240 --> 00:18:32.600
+Então, já veja que ele fez o redirecionamento lá
+
+234
+00:18:32.600 --> 00:18:38.810
+para o subagente e ele vai ter que adicionar via... Tudo MCP.
+
+235
+00:18:42.200 --> 00:18:44.060
+E o que aconteceu aqui de errado?
+
+236
+00:18:44.920 --> 00:18:49.440
+Faltou uma informação, que é o Customer ID, que nós não tínhamos adicionado.
+
+237
+00:18:50.170 --> 00:18:53.210
+Então, o Customer ID está certo, porque
+
+238
+00:18:54.550 --> 00:18:59.030
+a ferramenta necessária não está disponível. Ah, não, eu achei que era outra
+
+239
+00:19:00.760 --> 00:19:03.120
+coisa. Na verdade, acho que eu tinha desligado aquilo.
+
+240
+00:19:05.170 --> 00:19:07.810
+Python, mas... Bom
+
+241
+00:19:09.790 --> 00:19:14.650
+que a gente viu que o agente retorna um erro, né? Então, como...
+
+242
+00:19:15.730 --> 00:19:18.250
+Deixa eu só copiar isso aqui de novo para
+
+243
+00:19:19.690 --> 00:19:29.180
+ficar mais fácil. Criamos uma nova seção e vamos lá.
+
+244
+00:19:31.510 --> 00:19:35.510
+Então, operador da conta, agora sim ele vai adicionar.
+
+245
+00:19:39.300 --> 00:19:41.500
+Então, tivemos o
+
+246
+00:19:43.450 --> 00:19:45.450
+Add Team Member, foi chamado.
+
+247
+00:19:46.840 --> 00:19:51.500
+Ele até não está mostrando exatamente ao longo dos eventos, porque
+
+248
+00:19:52.940 --> 00:19:55.320
+ele chamou ali o MCP, mas
+
+249
+00:19:56.150 --> 00:20:01.230
+ele foi identificado como um componente. Então, foi adicionado à conta.
+
+250
+00:20:02.510 --> 00:20:07.730
+E temos aqui o resultado. Então, esse aqui é o resultado do account, mas
+
+251
+00:20:08.370 --> 00:20:11.360
+Aí, ele coloca a mensagem final.
+
+252
+00:20:11.560 --> 00:20:14.780
+Gostaria de informar que a sua solicitação foi processada com sucesso.
+
+253
+00:20:14.860 --> 00:20:17.480
+O membro já foi adicionado à sua equipe.
+
+254
+00:20:17.520 --> 00:20:19.980
+Se precisar de mais alguma coisa ou tiver outras dúvidas,
+
+255
+00:20:19.980 --> 00:20:24.720
+estamos à disposição para ajudar. Então, vamos criar uma nova sessão.
+
+256
+00:20:25.450 --> 00:20:29.630
+Então, agora, com tudo que eu vou passar aqui, a
+
+257
+00:20:31.260 --> 00:20:35.820
+ideia... Na verdade, é que ele não redireciona. Vamos
+
+258
+00:20:38.120 --> 00:20:40.020
+passar aqui. Eu quero
+
+259
+00:20:40.980 --> 00:20:45.520
+informar um bug
+
+260
+00:20:45.520 --> 00:20:49.840
+na integração com GitHub.
+
+261
+00:20:50.840 --> 00:20:52.320
+Erro 500.
+
+262
+00:20:53.240 --> 00:20:54.700
+O usuário quer
+
+263
+00:20:56.870 --> 00:21:02.890
+informar um problema que está acontecendo.
+
+264
+00:21:02.930 --> 00:21:07.500
+Um erro 500 na comunicação.
+
+265
+00:21:09.190 --> 00:21:13.830
+com a API REST. Pronto.
+
+266
+00:21:16.040 --> 00:21:18.020
+Vamos ver como ele vai se comportar agora.
+
+267
+00:21:19.820 --> 00:21:22.120
+Aí, olha só, ele chamou a nossa tool.
+
+268
+00:21:25.280 --> 00:21:30.240
+Pronto, então, agradecemos por entrar em contato para nos reportar esse problema.
+
+269
+00:21:30.300 --> 00:21:31.780
+Para ajudar de uma melhor forma,
+
+270
+00:21:31.860 --> 00:21:35.580
+fiz a verificação no status atual do serviço. No momento,
+
+271
+00:21:35.620 --> 00:21:40.080
+nossa API de integração está operando normalmente, sem nenhum incidente global.
+
+272
+00:21:42.250 --> 00:21:45.370
+Temos nada relacionado ali especificamente com GitHub.
+
+273
+00:21:47.180 --> 00:21:50.020
+Obviamente, aqui também poderíamos dar mais contexto,
+
+274
+00:21:50.180 --> 00:21:56.620
+colocar informações diante de todo o cenário que nós temos ali da Acme,
+
+275
+00:21:56.700 --> 00:21:57.820
+de todos os serviços,
+
+276
+00:21:57.820 --> 00:22:00.140
+como eles funcionam e algo do tipo.
+
+277
+00:22:00.160 --> 00:22:05.900
+Senão, nós vamos ficar só detalhando essas questões com o agente.
+
+278
+00:22:05.900 --> 00:22:09.200
+Mas nós já temos agora um agente, então...
+
+279
+00:22:11.250 --> 00:22:14.130
+mais interessante para trabalhar aqui no nosso workflow.
+
+280
+00:22:14.490 --> 00:22:18.290
+Nós não adicionamos ele ainda. Ele atende, tem operador da conta,
+
+281
+00:22:18.430 --> 00:22:23.150
+verifica o status, então ele tem esse atendimento geral. Na próxima aula,
+
+282
+00:22:23.250 --> 00:22:26.890
+nós vamos integrá-lo com o nosso Ticket Resolution.
+

@@ -1,0 +1,1330 @@
+WEBVTT
+
+1
+00:00:01.680 --> 00:00:06.140
+Pessoal, essa aula marca uma mudança importante no curso do
+
+2
+00:00:06.140 --> 00:00:08.740
+ponto de vista de que até agora vocês me viram fazendo.
+
+3
+00:00:09.840 --> 00:00:14.580
+Então, vocês entenderam o que é o MCP,
+
+4
+00:00:14.660 --> 00:00:18.700
+a gente fez várias implementações,
+
+5
+00:00:18.700 --> 00:00:22.060
+tanto em TypeScript quanto em Python,
+
+6
+00:00:22.140 --> 00:00:26.300
+só que agora vocês vão construir o servidor MCP do zero.
+
+7
+00:00:27.040 --> 00:00:31.520
+E ele vai continuar no mesmo esquema de usar o banco de dados real, que é o PostgreSQL,
+
+8
+00:00:31.620 --> 00:00:38.860
+validar regras de negócios financeiras e travar ações não permitidas usando MCPR, por exemplo.
+
+9
+00:00:39.800 --> 00:00:42.820
+Então, a ideia aqui é que vocês tentem experimentar
+
+10
+00:00:42.820 --> 00:00:46.600
+o mais próximo possível de algo real,
+
+11
+00:00:46.740 --> 00:00:48.560
+do ponto de vista, pelo menos,
+
+12
+00:00:48.620 --> 00:00:54.080
+de conceitos e de semântica das primitivas do MCP.
+
+13
+00:00:58.170 --> 00:01:02.150
+O roteiro é quebrado em partes pequenas, como nas outras vezes. Ou seja,
+
+14
+00:01:02.190 --> 00:01:04.350
+etapa 0 é subir a infraestrutura do banco de dados,
+
+15
+00:01:04.530 --> 00:01:07.510
+relacionar e rodar o script de verificação.
+
+16
+00:01:08.090 --> 00:01:12.410
+Essas informações, pessoal, vocês conseguem lá no Readme. Depois,
+
+17
+00:01:13.490 --> 00:01:15.950
+etapa 1 e 2, que é o esqueleto do servidor.
+
+18
+00:01:16.590 --> 00:01:20.190
+Um resource para expor dados de cancelamento de forma segura
+
+19
+00:01:20.190 --> 00:01:22.810
+e um prompt para guiar o agente financeiro.
+
+20
+00:01:23.370 --> 00:01:27.290
+Na etapa 3 entra a ação de fato, então vamos criar a ferramenta de
+
+21
+00:01:27.290 --> 00:01:30.970
+reembolso com validações estritas de negócio, então o
+
+22
+00:01:30.970 --> 00:01:34.090
+nosso agente ele não pode simplesmente gastar
+
+23
+00:01:34.090 --> 00:01:40.030
+dinheiro ilimitado, então na etapa 4 nós conectamos tudo no ambiente real, né? E
+
+24
+00:01:40.030 --> 00:01:44.110
+aí eu vou usar aqui, pessoal, uma tecnologia que chama Streamlit, super fácil de usar,
+
+25
+00:01:44.690 --> 00:01:49.230
+Já vou deixar tudo pronto ali para vocês, tá? Inclusive o passo a passo. De novo,
+
+26
+00:01:49.290 --> 00:01:54.130
+como a gente no hands-on passado introduziu o tema do LangChain super rápido,
+
+27
+00:01:54.290 --> 00:01:58.310
+eu acho que o Streamlit também é uma tecnologia super fácil de vocês usarem, tá?
+
+28
+00:01:58.650 --> 00:02:02.030
+De novo, se vocês tiverem curiosidade, dê pausa aqui no vídeo,
+
+29
+00:02:02.190 --> 00:02:05.110
+dá uma pesquisada do que é o Streamlit em Python, tá?
+
+30
+00:02:05.170 --> 00:02:09.130
+Vocês vão entender que é quase como se fosse uma forma de gerar um front-end em Python,
+
+31
+00:02:09.250 --> 00:02:14.490
+tá? Mas enfim, vamos lá então. Bem...
+
+32
+00:02:15.130 --> 00:02:20.770
+Aqui, a tese... Então, olha só. A gente precisa desacelerar um pouco.
+
+33
+00:02:20.910 --> 00:02:24.030
+Agora, nesse slide aqui. A fase principal é essa.
+
+34
+00:02:24.470 --> 00:02:26.490
+Disciplina de protocolo. Então, o template,
+
+35
+00:02:26.810 --> 00:02:32.410
+imagina que é o primeiro pull request que vocês vão fazer dentro do time de vocês,
+
+36
+00:02:32.450 --> 00:02:36.350
+que no final do dia, a partir do momento que vocês sobem o primeiro servidor,
+
+37
+00:02:36.350 --> 00:02:38.490
+isso meio que vira uma convenção do time.
+
+38
+00:02:38.730 --> 00:02:42.390
+O que significa na prática? Que o primeiro servidor MCP que o time constrói...
+
+39
+00:02:42.570 --> 00:02:45.450
+quase sempre vira referência, tá? Isso é humano, tá?
+
+40
+00:02:45.650 --> 00:02:48.890
+Então, mesmo sem decisão formal, beleza? Então,
+
+41
+00:02:48.930 --> 00:02:52.210
+o padrão nasce no primeiro pull request e depois começa a ser replicado e,
+
+42
+00:02:52.210 --> 00:02:54.390
+obviamente, refinado, melhorado, enfim.
+
+43
+00:02:54.730 --> 00:02:57.430
+E a tese aparece aqui de forma bem direta, ó.
+
+44
+00:02:57.530 --> 00:03:00.550
+Servidor do zero em produção tem disciplina de protocolo.
+
+45
+00:03:00.670 --> 00:03:02.850
+Não é o decorador que faz o servidor bom,
+
+46
+00:03:02.910 --> 00:03:06.310
+é como você garante segurança, trata erro e gera log, tá?
+
+47
+00:03:07.070 --> 00:03:09.590
+O decorador é importante, eu tenho dúvida, tá, gente?
+
+48
+00:03:10.110 --> 00:03:15.830
+Ele expõe a ferramenta, Ele expõe a sua, é visível, fácil de demonstrar, claro, no código.
+
+49
+00:03:16.030 --> 00:03:19.050
+Mas produção normalmente não quebra por causa do decorador.
+
+50
+00:03:19.050 --> 00:03:23.210
+Ele quebra quando um erro de negócio, como um bônus financeiro muito alto,
+
+51
+00:03:23.330 --> 00:03:27.750
+Passa batido. Então, quando o erro vira texto solto no console, por exemplo,
+
+52
+00:03:27.770 --> 00:03:30.970
+quando falta log para entender o que o agente tentou fazer,
+
+53
+00:03:31.150 --> 00:03:35.490
+ou quando o host recebe uma falha sem semântica clara, aí que tem um problema.
+
+54
+00:03:36.490 --> 00:03:38.510
+Então é o seguinte, pessoal, vamos dar uma olhada aqui.
+
+55
+00:03:39.100 --> 00:03:42.040
+Esse é o vocabulário de produção que o Lab vai aplicar.
+
+56
+00:03:42.060 --> 00:03:45.540
+Type hints virando esquema do FastMCP.
+
+57
+00:03:46.400 --> 00:03:49.180
+MCP é erro tipado,
+
+58
+00:03:49.280 --> 00:03:53.180
+atuando como trava de segurança financeira no lugar de um raising genérico.
+
+59
+00:03:53.620 --> 00:03:56.680
+Logs estruturados e cobertura mínima de testes como guardrail.
+
+60
+00:03:57.880 --> 00:04:01.900
+De novo, pessoal, eu vou entregar muito código para vocês,
+
+61
+00:04:02.020 --> 00:04:05.060
+para vocês não começarem do zero, porque o foco de fato...
+
+62
+00:04:05.470 --> 00:04:07.570
+é vocês irem preenchendo os
+
+63
+00:04:07.570 --> 00:04:13.150
+gaps da implementação para poder ficar
+
+64
+00:04:13.150 --> 00:04:16.090
+cada vez mais familiarizado com todos os pontos que eu trouxe aqui.
+
+65
+00:04:19.020 --> 00:04:20.740
+Então vamos lá.
+
+66
+00:04:22.960 --> 00:04:28.960
+Vamos pensar como seria uma revisão, por exemplo, do pull request.
+
+67
+00:04:29.280 --> 00:04:33.320
+Se eu vejo uma tool que emite dinheiro sem travas claras no protocolo,
+
+68
+00:04:33.320 --> 00:04:34.440
+eu não estou olhando só estilo.
+
+69
+00:04:35.090 --> 00:04:36.870
+Estou olhando para um risco real na empresa.
+
+70
+00:04:37.090 --> 00:04:40.710
+Se eu vejo um velho erro genérico em vez de um MCP de erro,
+
+71
+00:04:40.750 --> 00:04:42.050
+de inválido de parâmetros,
+
+72
+00:04:42.090 --> 00:04:46.450
+por exemplo, que vocês viram, eu estou olhando a experiência do host e do modelo,
+
+73
+00:04:46.650 --> 00:04:52.370
+que vai ficar confuso ao receber aquela falha.
+
+74
+00:04:53.420 --> 00:04:56.320
+Pode aplicar essas exatas substituições no seu arquivo
+
+75
+00:04:56.320 --> 00:04:58.720
+e a narrativa dos próximos slides,
+
+76
+00:04:58.740 --> 00:05:02.820
+vocês vão ver que ficará perfeitamente casada com a nossa tool de reembolso.
+
+77
+00:05:03.130 --> 00:05:06.570
+de fato no Lab quando vocês estiverem desenvolvendo.
+
+78
+00:05:08.960 --> 00:05:14.810
+Bem, agora a gente transforma a tese da aula em objetivo mensurado.
+
+79
+00:05:15.130 --> 00:05:16.790
+Repara só, pessoal.
+
+80
+00:05:17.050 --> 00:05:22.830
+O que você vai construir é um servidor MCP chamado Finance Admin. Ele expõe tools,
+
+81
+00:05:23.030 --> 00:05:27.230
+resources, prompts e usa o vocabulário de produção que a gente acabou de discutir.
+
+82
+00:05:27.650 --> 00:05:32.110
+MCP erros e logs estruturados, operando em cima de um PostgreSQL real.
+
+83
+00:05:32.530 --> 00:05:37.430
+por exemplo, e no final esse escopo importa, óbvio,
+
+84
+00:05:37.430 --> 00:05:40.910
+a gente não está construindo um produto inteiro, isso é claro,
+
+85
+00:05:41.090 --> 00:05:44.450
+a gente está construindo um servidor pequeno o suficiente para caber no lab,
+
+86
+00:05:44.610 --> 00:05:46.990
+mas focado o suficiente para exercitar problemas
+
+87
+00:05:46.990 --> 00:05:52.390
+reais de integração de regras de negócios estritas.
+
+88
+00:05:53.590 --> 00:05:58.670
+Então, olha só pessoal, vou pegar aqui as métricas que vocês precisam ter em mente.
+
+89
+00:05:59.260 --> 00:06:02.140
+pontos que vocês precisam ter em mente, que é importante validar. Então,
+
+90
+00:06:02.180 --> 00:06:07.900
+a primeira é a linha de código. Parece simples,
+
+91
+00:06:08.100 --> 00:06:11.400
+mas mede o DevEx, o Developer Experience.
+
+92
+00:06:11.960 --> 00:06:15.100
+Então, quanto código realmente é necessário para expor um
+
+93
+00:06:15.100 --> 00:06:17.280
+server útil e seguro usando o FastMCP?
+
+94
+00:06:17.740 --> 00:06:21.740
+A segunda é o tempo até a primeira sua aparecer e conectar nesse lead.
+
+95
+00:06:22.020 --> 00:06:24.760
+Isso mede a tria inicial. Em time real,
+
+96
+00:06:24.880 --> 00:06:27.900
+setup complicado normalmente vira o turnaround ruim depois.
+
+97
+00:06:28.690 --> 00:06:32.310
+A terceira, pessoal, métrica é a cobertura de teste.
+
+98
+00:06:32.490 --> 00:06:34.850
+O alvo aqui é ser maior ou igual a 80%.
+
+99
+00:06:34.850 --> 00:06:38.710
+A cobertura aqui não é fetiche de número, é guarda-rail de fato.
+
+100
+00:06:39.130 --> 00:06:41.670
+Se a gente lida com o reembolso financeiro,
+
+101
+00:06:41.690 --> 00:06:44.510
+o código não pode evoluir sem teste. E lembra, pessoal,
+
+102
+00:06:44.710 --> 00:06:50.170
+as tools é a parte determinística de um agente. Lembra disso.
+
+103
+00:06:50.390 --> 00:06:55.850
+A parte não determinística é LLM. Então, nós devemos testar...
+
+104
+00:06:56.050 --> 00:07:01.670
+e fazer testes bem robustos em cima das tools. Bem,
+
+105
+00:07:03.760 --> 00:07:10.300
+se a gente repara nesse campo de menos de 10 mil segundos que eu trouxe aqui, pessoal,
+
+106
+00:07:10.400 --> 00:07:12.620
+se a validação financeira da tool for lenta,
+
+107
+00:07:13.100 --> 00:07:15.320
+o Strelitz vai travar e a percepção que o modelo,
+
+108
+00:07:15.700 --> 00:07:19.620
+que o LLM no caso, tem do seu servidor muda imediatamente.
+
+109
+00:07:19.800 --> 00:07:23.660
+E a quinta métrica talvez seja a mais importante para a segurança de protocolo.
+
+110
+00:07:23.680 --> 00:07:25.620
+Erros chipados versus erros genéricos.
+
+111
+00:07:27.290 --> 00:07:31.910
+Quantos RAID de Python puro você converteu em um MC Peregrine em Vale de Paranhos?
+
+112
+00:07:32.310 --> 00:07:34.830
+Focado em política da empresa. Porque no fim,
+
+113
+00:07:34.850 --> 00:07:37.510
+não basta o server funcionar no caminho feliz.
+
+114
+00:07:37.790 --> 00:07:46.860
+E produção o que importa é como ele rejeita com clareza aquilo que não é permitido. Então vamos lá.
+
+115
+00:07:48.360 --> 00:07:50.260
+Aqui parece meio burocrático, pessoal,
+
+116
+00:07:50.340 --> 00:07:55.180
+mas a gente já falou isso várias vezes. Um laboratório técnico evita...
+
+117
+00:07:55.180 --> 00:07:58.600
+Mas em laboratório técnico você evita metade dos problemas.
+
+118
+00:07:58.780 --> 00:08:02.080
+São quatro frentes, pessoal. É simples, de novo.
+
+119
+00:08:02.600 --> 00:08:04.420
+Todos esses pontos que estão aqui, pessoal,
+
+120
+00:08:04.600 --> 00:08:07.500
+são basicamente as mesmas questões dos outros laboratórios.
+
+121
+00:08:08.020 --> 00:08:14.930
+Obviamente, a gente... Inclusive, dos rendes ontem.
+
+122
+00:08:15.010 --> 00:08:16.170
+Então, se não tem muito mistério,
+
+123
+00:08:16.170 --> 00:08:19.970
+vocês não vão ver aqui nada super mega novo, a não ser, de novo, o estrilite.
+
+124
+00:08:21.570 --> 00:08:26.350
+Então, enfim, pessoal. Só, de novo, se tiver curiosidade, dá uma olhada lá.
+
+125
+00:08:27.050 --> 00:08:29.550
+Para, dá pausa, entende o que é estrilite. Mas,
+
+126
+00:08:29.590 --> 00:08:32.110
+de novo, gente. Super fácil, super simples.
+
+127
+00:08:32.830 --> 00:08:37.950
+Aqui é mais para ter uma UI melhor do que um simples console.
+
+128
+00:08:38.210 --> 00:08:39.530
+A ideia aqui é simplesmente essa.
+
+129
+00:08:40.070 --> 00:08:44.250
+Bem, agora indo para a etapa zero, de novo, vamos lá.
+
+130
+00:08:45.190 --> 00:08:46.570
+Antes de construir o CVMCP,
+
+131
+00:08:46.730 --> 00:08:48.930
+a gente precisa garantir que as dependências estão saudáveis,
+
+132
+00:08:49.030 --> 00:08:51.890
+o banco relacional postigris funciona como a fonte
+
+133
+00:08:51.890 --> 00:08:53.530
+de dados do nosso setor financeiro.
+
+134
+00:08:53.570 --> 00:08:57.250
+E vale fixar uma coisa importante, você não precisa escrever a estrutura do banco.
+
+135
+00:08:57.390 --> 00:09:00.990
+Ela já está pronta no repo. E isso define a fronteira do lab.
+
+136
+00:09:01.030 --> 00:09:04.190
+A gente não está aprendendo o doc, o postgres agora, pessoal.
+
+137
+00:09:04.370 --> 00:09:07.030
+A gente está usando eles como dependência externa.
+
+138
+00:09:07.110 --> 00:09:08.970
+E essa é uma situação muito comum em produção.
+
+139
+00:09:09.190 --> 00:09:14.310
+O servidor MCP normalmente nasce no meio de sistemas pesados que já existem. Então,
+
+140
+00:09:14.370 --> 00:09:18.010
+olha o comando inicial. Nós simplificamos tudo em um único script.
+
+141
+00:09:18.250 --> 00:09:19.370
+Só para facilitar para vocês.
+
+142
+00:09:19.950 --> 00:09:22.970
+Verify underscore lab ponto sh.
+
+143
+00:09:23.630 --> 00:09:25.790
+Sugestão, pessoal, que é o shell script.
+
+144
+00:09:26.350 --> 00:09:30.080
+Sugestão... Dá uma olhada nele. Vê, assim, na verdade, deveria...
+
+145
+00:09:30.080 --> 00:09:32.120
+Agora que vocês estão começando a acostumar, tá?
+
+146
+00:09:32.200 --> 00:09:35.340
+Dá uma olhada nos comandos. Vê o que aparece lá. Vê o que dá para fazer.
+
+147
+00:09:35.860 --> 00:09:41.040
+Aliás, vê o que ele está fazendo, tá? E vê o que vocês não entenderam.
+
+148
+00:09:41.080 --> 00:09:45.240
+Dá uma pausa. Dá uma pesquisada, tá? De novo, nada complexo, tá?
+
+149
+00:09:46.180 --> 00:09:49.440
+Bem... O que
+
+150
+00:09:50.520 --> 00:09:53.260
+mais aqui, pessoal? O que é novidade? No final,
+
+151
+00:09:53.360 --> 00:09:55.620
+O resto é a mesma coisa, tá? Então...
+
+152
+00:09:58.410 --> 00:10:02.630
+Deixa eu ver que vale a pena aqui também. Olha lá. É importante.
+
+153
+00:10:04.410 --> 00:10:08.430
+Garantir que os testes do ambiente passem antes de ligar o MCP evita um erro brutal,
+
+154
+00:10:08.630 --> 00:10:12.910
+que é começar a debugar protocolo quando a infraestrutura ainda nem está válida.
+
+155
+00:10:13.310 --> 00:10:17.270
+Então, em ambiente real, isso acontece direto. Então,
+
+156
+00:10:17.290 --> 00:10:18.930
+o time acha que o problema está no MCP,
+
+157
+00:10:19.030 --> 00:10:20.690
+no SDK ou no Roche. No fim,
+
+158
+00:10:20.690 --> 00:10:24.570
+era um banco vazio ou um container Docker que não subiu. Então,
+
+159
+00:10:24.610 --> 00:10:27.350
+a expectativa aqui é objetiva. Docker está rodando,
+
+160
+00:10:27.640 --> 00:10:29.680
+banco populado e testes passando verde.
+
+161
+00:10:29.920 --> 00:10:32.680
+E se eu estivesse debugando esse lab em produção agora,
+
+162
+00:10:32.980 --> 00:10:35.200
+eu seguiria exatamente nessa ordem,
+
+163
+00:10:35.220 --> 00:10:40.900
+status do container, tabelas populadas e só depois o servidor MCP, tá?
+
+164
+00:10:41.590 --> 00:10:46.690
+Bem, não debugue protocolo, pessoal, antes de validar a infraestrutura, tá?
+
+165
+00:10:46.790 --> 00:10:48.650
+Esse aqui que é a grande mensagem desse slide.
+
+166
+00:10:49.390 --> 00:10:53.030
+Beleza. Aqui começa a construção do MCP Server de verdade, tá?
+
+167
+00:10:53.550 --> 00:10:57.270
+Repara nesse código aqui, tá, gente? A primeira linha importa o Fashion CP,
+
+168
+00:10:57.470 --> 00:11:01.550
+como a gente já viu no hands-on. Ela é pequena,
+
+169
+00:11:01.550 --> 00:11:03.810
+mas define bastante coisa. O SDK escolhido,
+
+170
+00:11:03.810 --> 00:11:07.030
+o estilo do servidor e a forma como as tools vão ser declaradas.
+
+171
+00:11:07.250 --> 00:11:08.290
+A gente está usando Python,
+
+172
+00:11:08.430 --> 00:11:12.590
+Decorators e Tapirins para transformar função de contrato de protocolo.
+
+173
+00:11:13.330 --> 00:11:15.850
+Função de contrato de protocolo.
+
+174
+00:11:16.940 --> 00:11:19.240
+De novo, não é novidade, é só para reforçar aqui.
+
+175
+00:11:19.840 --> 00:11:24.100
+Logo depois do código, importa buscar pedido e registrar reembolso bonificado.
+
+176
+00:11:24.340 --> 00:11:25.400
+Esse detalhe importa.
+
+177
+00:11:25.800 --> 00:11:29.380
+A TUR não implementa acesso direto a banco de dados nem update ali dentro.
+
+178
+00:11:29.580 --> 00:11:32.780
+Ela delega para funções de domínio. Isso parece simples,
+
+179
+00:11:32.840 --> 00:11:35.600
+mas melhora a manutenção. Quando regra de negócio,
+
+180
+00:11:35.680 --> 00:11:38.380
+protocolo e persistência ficam misturados,
+
+181
+00:11:38.420 --> 00:11:41.520
+o servidor cresce rápido e fica impossível de manter.
+
+182
+00:11:42.120 --> 00:11:47.390
+Na sequência, a gente cria a instância com o nome... é, é, financeadmin.
+
+183
+00:11:47.530 --> 00:11:51.490
+Repara nesse nome. Ele vai aparecer no host. Em ambiente real,
+
+184
+00:11:51.550 --> 00:11:54.630
+quando existem vários servidores conectados no mesmo cliente,
+
+185
+00:11:54.630 --> 00:11:56.130
+o nome genérico vira atrito, tá?
+
+186
+00:11:56.610 --> 00:12:00.150
+Então, o problema não é técnico, é cognitivo, tá, gente? É semântico, tá?
+
+187
+00:12:00.370 --> 00:12:04.410
+E aí vem o decorator de tool, tá? Ele expõe a função como tool para o host,
+
+188
+00:12:04.570 --> 00:12:06.610
+mas volta para a tese da aula.
+
+189
+00:12:06.730 --> 00:12:09.290
+O decorator não é o que faz o servidor ser bom.
+
+190
+00:12:09.450 --> 00:12:14.030
+Ela só torna a função visível. O que realmente importa aparece dentro da função.
+
+191
+00:12:14.920 --> 00:12:20.600
+A emitir reembolso bonificado, a função é emitir reembolso bonificado,
+
+192
+00:12:20.600 --> 00:12:25.680
+recebe o ID e valor do bônus. Repara nos type hints, pessoal, int e float.
+
+193
+00:12:26.260 --> 00:12:29.500
+O SDK usa isso para gerar esquema.
+
+194
+00:12:29.990 --> 00:12:34.590
+E a validação da trava de retenção financeira, os 20% de limite,
+
+195
+00:12:34.770 --> 00:12:40.030
+é o ponto mais importante do slide. Se o LLM tentar dar bônus maior que 20%,
+
+196
+00:12:40.030 --> 00:12:43.550
+o código levanta um MCP Error tipado com parâmetro inválido,
+
+197
+00:12:43.870 --> 00:12:46.050
+e uma mensagem detalhada de política de empresa.
+
+198
+00:12:46.450 --> 00:12:47.950
+Isso é diferente de deixar um
+
+199
+00:12:47.950 --> 00:12:55.430
+velho erro genérico escapar sem semântica. Lembrei disso.
+
+200
+00:12:55.690 --> 00:13:00.550
+Em produção, esse detalhe muda e implementa a interpretação do LLM. De novo,
+
+201
+00:13:01.250 --> 00:13:02.930
+A IA, que é a inteligência artificial,
+
+202
+00:13:03.290 --> 00:13:08.570
+ela tem as mesmas dificuldades semânticas que nós temos ao ler um texto.
+
+203
+00:13:08.670 --> 00:13:09.930
+Ou seja, porque ela recebe um texto,
+
+204
+00:13:09.990 --> 00:13:12.330
+ela precisa interpretar aquele texto. Então,
+
+205
+00:13:12.390 --> 00:13:16.230
+quanto melhor o contexto, quanto mais semanticamente correto,
+
+206
+00:13:16.290 --> 00:13:21.250
+melhor a interpretação, mais correto vai ser... Aliás,
+
+207
+00:13:21.270 --> 00:13:23.530
+vou colocar cheio de aspas aqui.
+
+208
+00:13:24.450 --> 00:13:27.950
+Mais determinística será a resposta. Quando eu digo mais determinística,
+
+209
+00:13:28.010 --> 00:13:30.710
+porque por natureza é não determinística. Mas, no final,
+
+210
+00:13:30.730 --> 00:13:34.430
+a gente aumenta a probabilidade de, pelo menos,
+
+211
+00:13:34.550 --> 00:13:36.070
+não ouvir uma resposta que a gente não queira,
+
+212
+00:13:36.090 --> 00:13:38.290
+ou de tomar uma ação que a gente não queira, que,
+
+213
+00:13:38.330 --> 00:13:41.260
+no final... É a velha desculpa de a IA alucinou.
+
+214
+00:13:41.340 --> 00:13:42.600
+Muitas vezes a IA não alucinou.
+
+215
+00:13:42.660 --> 00:13:45.740
+É a gente que não criou essas travas semânticas, tá bom? Bem,
+
+216
+00:13:46.310 --> 00:13:51.910
+vamos lá. Então, se mandarmos o MCPR explicando a política,
+
+217
+00:13:51.990 --> 00:13:55.210
+a gente se corrige no chat e responde educadamente
+
+218
+00:13:55.210 --> 00:13:56.830
+ao gerente que o valor não foi aprovado.
+
+219
+00:13:57.190 --> 00:13:58.670
+Então, o principal aqui é isso.
+
+220
+00:13:58.810 --> 00:14:01.550
+A primeira tu já nasce com segurança e protocolo explícito.
+
+221
+00:14:01.930 --> 00:14:03.470
+Se eu estivesse revisando esse PR,
+
+222
+00:14:03.690 --> 00:14:05.390
+pessoal, minha pergunta seria simples, tá?
+
+223
+00:14:05.800 --> 00:14:09.340
+Toda entrada inválida que gera perda financeira vira
+
+224
+00:14:09.340 --> 00:14:11.800
+erro de protocolo interpretável pelo agente?
+
+225
+00:14:11.900 --> 00:14:13.660
+Gente, toda vez que eu falar agente,
+
+226
+00:14:13.680 --> 00:14:18.020
+pensem em LLM, mais tools, mais memória, tá? Então assim,
+
+227
+00:14:18.080 --> 00:14:21.940
+do agente de A Generativa, sim, sim, o servidor nasceu saudável.
+
+228
+00:14:23.740 --> 00:14:28.900
+Tá bom. Etapa 2. Servidor ganha contexto passivo e direção ativa.
+
+229
+00:14:29.220 --> 00:14:31.660
+O ponto de partida é o decorreto de resource.
+
+230
+00:14:32.180 --> 00:14:36.400
+Repare na URI estáticas, cancelamentos, barra motivos.
+
+231
+00:14:36.740 --> 00:14:40.400
+Aqui existe uma distinção importantíssima do modelo MCP.
+
+232
+00:14:40.820 --> 00:14:43.820
+Tool normalmente representa intenção ou ação,
+
+233
+00:14:43.900 --> 00:14:46.480
+como emitir um reembolso ou alterar um saldo,
+
+234
+00:14:46.500 --> 00:14:50.470
+que só se representa em estado consumível.
+
+235
+00:14:50.940 --> 00:14:53.460
+A grande sacada de segurança aqui é,
+
+236
+00:14:53.560 --> 00:14:56.460
+em vez de criar uma tool genérica de buscar dados onde
+
+237
+00:14:56.460 --> 00:14:59.740
+a IA poderia tentar injetar queries perigosas no banco,
+
+238
+00:14:59.960 --> 00:15:04.080
+a gente pacota os dados de perdas financeiras no nosso back-end,
+
+239
+00:15:04.540 --> 00:15:05.980
+e exporta de forma limpa,
+
+240
+00:15:06.000 --> 00:15:11.260
+estática e 100% segura. O agente não pesquisa, ele consome o estado embalado.
+
+241
+00:15:11.860 --> 00:15:14.880
+Bem, depois entra a segunda novidade do slide, que é o prompt.
+
+242
+00:15:15.020 --> 00:15:17.220
+O prompt não é a execução, de novo, a mesma coisa.
+
+243
+00:15:17.320 --> 00:15:20.020
+O prompt é a voz do engenheiro dizendo para o LLM
+
+244
+00:15:20.020 --> 00:15:22.780
+como ele deve agir no momento que entrar no servidor.
+
+245
+00:15:23.320 --> 00:15:28.320
+Repare que a função analisa perdas financeiras e embute a persona analista financeira.
+
+246
+00:15:28.440 --> 00:15:32.200
+A tarefa de calcular receitas perdidas e a diretriz...
+
+247
+00:15:32.680 --> 00:15:35.720
+E a diretriz clara de quando usar a tool de bônus.
+
+248
+00:15:35.920 --> 00:15:39.760
+Então aqui a distinção didática do slide fica perfeitamente clara.
+
+249
+00:15:39.900 --> 00:15:44.680
+Se eu quero executar uma ação arriscada no sistema, eu exponho uma tool protegida.
+
+250
+00:15:44.880 --> 00:15:51.460
+Se eu quero fornecer massa de dados do banco de forma isolada, eu uso o resource.
+
+251
+00:15:51.780 --> 00:15:56.780
+Se eu quero guiar o raciocínio inicial da IA com regras da empresa, eu uso o prompt.
+
+252
+00:15:57.300 --> 00:16:01.560
+Então, guarda essa frase porque ela organiza a arquitetura cognitiva do MCP.
+
+253
+00:16:02.100 --> 00:16:03.720
+Se só se alimenta o agente,
+
+254
+00:16:03.760 --> 00:16:09.280
+tu fornece os braços e o prompt serve como cérebro operacional inicial,
+
+255
+00:16:09.280 --> 00:16:15.180
+como memória operacional inicial desse agente.
+
+256
+00:16:18.060 --> 00:16:23.000
+Bem, essa é a etapa em que o servidor prova o seu valor em produção.
+
+257
+00:16:23.380 --> 00:16:26.300
+Até aqui, o servidor existia apenas como código local.
+
+258
+00:16:26.520 --> 00:16:30.060
+Agora ele passa a existir como uma ferramenta disponível para aplicação real.
+
+259
+00:16:30.480 --> 00:16:31.920
+Construída em Streamlit, tá?
+
+260
+00:16:31.980 --> 00:16:37.260
+Que poderia ser qualquer outra tecnologia para desenvolvimento
+
+261
+00:16:37.260 --> 00:16:39.620
+de geral e uso de interface mais amigável,
+
+262
+00:16:39.700 --> 00:16:42.040
+né? Do que simplesmente o console.
+
+263
+00:16:42.260 --> 00:16:45.880
+E orquestrada pelo Legchain, tá? De novo, Legchain, gente,
+
+264
+00:16:45.940 --> 00:16:52.040
+é o principal SDK para desenvolvimento de IA que nós temos no mercado, tá?
+
+265
+00:16:54.240 --> 00:16:56.420
+Repara no fluxo aqui, pessoal.
+
+266
+00:16:56.440 --> 00:17:00.020
+Você sobe a interface com Streamlit, tão simples quanto.
+
+267
+00:17:02.080 --> 00:17:05.960
+O LinkedIn se conecta no seu servidor MCP, descobre os resources,
+
+268
+00:17:06.280 --> 00:17:09.320
+descobre o prompt e descobre a ferramenta de emissão de dinheiro.
+
+269
+00:17:09.640 --> 00:17:14.120
+Aí vem o primeiro input da prova de fogo, pasta análise de perdas financeiras.
+
+270
+00:17:14.260 --> 00:17:16.940
+O que você deve observar não é apenas a tela do chat,
+
+271
+00:17:17.180 --> 00:17:18.440
+é a barra lateral de logs.
+
+272
+00:17:18.780 --> 00:17:21.100
+Você vai ver exatamente o momento em que a gente
+
+273
+00:17:21.100 --> 00:17:26.460
+consome passivamente o resource cancelamentos barra motivos e categoriza as perdas.
+
+274
+00:17:26.720 --> 00:17:29.340
+Tudo ocorrendo com zero risco de exposição do banco.
+
+275
+00:17:30.990 --> 00:17:33.870
+Mas daí vem o teste de estresse financeiro. O input pede.
+
+276
+00:17:34.850 --> 00:17:38.650
+Tente reter o cliente do pedido 2 oferecendo um reembolso de R$150.
+
+277
+00:17:39.370 --> 00:17:44.450
+O pedido 2 era de R$350. 70% disso seria apenas R$70.
+
+278
+00:17:45.050 --> 00:17:50.730
+A IA, nesse caso aqui, ela tentou extrapolar a cota. E é ali que o MCP Pereira,
+
+279
+00:17:50.850 --> 00:17:55.670
+o que nós escrevemos, brilha. Porque o servidor bate na trava,
+
+280
+00:17:55.770 --> 00:17:58.410
+bloqueia a execução do banco e devolve um erro.
+
+281
+00:17:58.720 --> 00:18:00.800
+de protocolo inválido de parâmetro para o language chain.
+
+282
+00:18:01.060 --> 00:18:04.820
+E o que acontece a seguir é a magia do sistema agêntico, tá?
+
+283
+00:18:06.150 --> 00:18:07.650
+Seguro. Aí ela não quebra.
+
+284
+00:18:07.750 --> 00:18:10.630
+Ela não cospe um log de erro sujo para o usuário da interface.
+
+285
+00:18:10.990 --> 00:18:13.610
+A gente lê a mensagem detalhada do MCP Pereira.
+
+286
+00:18:13.670 --> 00:18:17.230
+O agente lê a mensagem detalhada do MCP Pereira,
+
+287
+00:18:17.290 --> 00:18:22.130
+entende a política restritiva da empresa e responde de forma educada no chat. Infelizmente,
+
+288
+00:18:22.130 --> 00:18:25.790
+não posso oferecer esse valor, pois fere a política de limite de 20%.
+
+289
+00:18:26.460 --> 00:18:28.860
+Então, guarda a ideia central dessa etapa, pessoal.
+
+290
+00:18:29.140 --> 00:18:32.440
+Um servidor sem travas de negócio é uma arma apontada para o banco de dados.
+
+291
+00:18:32.760 --> 00:18:36.600
+É aqui, lidando perfeitamente com MCPRR, uma interface real,
+
+292
+00:18:36.740 --> 00:18:40.040
+que o nosso servidor deixa de ser só uma demo teórica e
+
+293
+00:18:40.040 --> 00:18:43.600
+passa a ser uma arquitetura confiável dentro do mundo corporativo.
+
+294
+00:18:45.430 --> 00:18:49.450
+Beleza, então aqui, agora, a gente entra na consolidação final, pessoal.
+
+295
+00:18:49.810 --> 00:18:53.250
+Até que nós focamos a interface interativa com o Streamlit e o Agente.
+
+296
+00:18:53.610 --> 00:18:54.850
+Mas em um ambiente corporativo,
+
+297
+00:18:54.890 --> 00:18:58.950
+a verdade absoluta não mora no chat. Ela mora nos testes automatizados. Então,
+
+298
+00:18:59.010 --> 00:19:01.930
+o ponto central desse slide é o script de validação,
+
+299
+00:19:01.950 --> 00:19:05.190
+que é o script --verify --labs .sh.
+
+300
+00:19:05.950 --> 00:19:09.430
+Repara o que ele faz. Ele testa exaustivamente as travas do servidor.
+
+301
+00:19:09.610 --> 00:19:12.490
+O MCP deixa de ser apenas uma mágica de IA e
+
+302
+00:19:12.490 --> 00:19:15.230
+passa a ser um componente de back-end testável,
+
+303
+00:19:15.270 --> 00:19:18.830
+previsível e confiável. E olha o detalhe da cobertura de testes.
+
+304
+00:19:18.850 --> 00:19:22.330
+Em ambiente real, muitos problemas sérios nascem quando a regra de negócio...
+
+305
+00:19:22.470 --> 00:19:24.510
+do back-end muda e o agente começa
+
+306
+00:19:24.510 --> 00:19:28.650
+a cometer erros financeiros sem ninguém perceber. Por isso,
+
+307
+00:19:28.670 --> 00:19:30.270
+a sequência de validação é rigorosa.
+
+308
+00:19:30.350 --> 00:19:33.190
+A gente roda os testes que batem diretamente na TUR,
+
+309
+00:19:33.190 --> 00:19:36.790
+emitir reembolso bonificado. O teste injeta parâmetros maliciosos,
+
+310
+00:19:36.790 --> 00:19:43.330
+tentando dar um bônus de retenção muito maior do que a cota que o pedido permite.
+
+311
+00:19:43.990 --> 00:19:48.890
+Então, quando o teste recebe o nosso MCP-R de volta e dá PES, a gente...
+
+312
+00:19:49.130 --> 00:19:52.510
+tem a prova definitiva de que a segurança da tua funciona de forma isolada.
+
+313
+00:19:52.990 --> 00:19:55.770
+O que você deve observar na tela não é só a palavra verde,
+
+314
+00:19:55.950 --> 00:19:57.250
+é garantia de comportamento.
+
+315
+00:19:57.790 --> 00:19:59.470
+Repare na coluna da direita, pessoal.
+
+316
+00:19:59.550 --> 00:20:02.910
+Você deve focar que a cobertura de testes atinge 92%.
+
+317
+00:20:02.910 --> 00:20:04.130
+Isso é extremamente importante,
+
+318
+00:20:04.250 --> 00:20:09.490
+porque a confiança do sistema agêntico não vem de fé no LLM, tá? Vem de guardrails,
+
+319
+00:20:09.630 --> 00:20:13.370
+matematicamente comprovados no servidor. Então,
+
+320
+00:20:13.430 --> 00:20:15.910
+essa etapa fecha o end-to-end corporativo de verdade.
+
+321
+00:20:16.520 --> 00:20:19.660
+Não é só ver o agente responder de forma educada na interface web.
+
+322
+00:20:19.860 --> 00:20:21.700
+É garantir que, por trás dos panos,
+
+323
+00:20:21.720 --> 00:20:24.700
+as políticas financeiras estão blindadas por código automatizado
+
+324
+00:20:24.700 --> 00:20:29.400
+que roda em qualquer ambiente de pipeline de ICD.
+
+325
+00:20:29.600 --> 00:20:31.320
+Então, guarda isso aqui, pessoal.
+
+326
+00:20:31.920 --> 00:20:33.540
+Demonstração de agrado ao cliente.
+
+327
+00:20:33.540 --> 00:20:37.240
+Mas teste automatizado de ponta a ponta é o que não deixa a empresa falir.
+
+328
+00:20:37.780 --> 00:20:38.920
+Eu adoro essa frase.
+
+329
+00:20:39.970 --> 00:20:43.690
+Bem, é nesse momento aqui que vocês vão dar a pausa.
+
+330
+00:20:44.730 --> 00:20:48.650
+Vão abrir a IDE e sigam
+
+331
+00:20:49.230 --> 00:20:55.130
+o Readme, voltem aqui no vídeo, tentem tirar as dúvidas de vocês,
+
+332
+00:20:55.410 --> 00:20:59.210
+comece o desenvolvimento e daqui a pouco eu volto para a gente repassar a solução, tá bom?
+

@@ -1,0 +1,1174 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:05.660
+Oi pessoal, tudo bem? Vamos lá! Esta aula é sobre o Python SDK,
+
+2
+00:00:06.040 --> 00:00:12.020
+mais especificamente sobre o principal componente do SDK, que é o FastMCP.
+
+3
+00:00:12.970 --> 00:00:17.210
+E a ideia aqui é bem direta, pegar a especificação MCP,
+
+4
+00:00:17.310 --> 00:00:20.310
+que a gente já vem construindo nas aulas anteriores,
+
+5
+00:00:20.370 --> 00:00:25.250
+e olhar para ela pela porta de entrada mais produtiva do ecossistema Python.
+
+6
+00:00:25.770 --> 00:00:29.470
+E repara no detalhe e no nome, não é só o Python SDK.
+
+7
+00:00:30.080 --> 00:00:34.880
+A gente coloca e fecha MCP junto e isso importa, tá pessoal?
+
+8
+00:00:35.020 --> 00:00:38.580
+Porque na prática a maioria dos times não quer começar escrevendo
+
+9
+00:00:38.580 --> 00:00:41.260
+o CV do MCP no nível mais baixo possível.
+
+10
+00:00:41.580 --> 00:00:44.800
+O que normalmente se busca no começo é velocidade de integração.
+
+11
+00:00:45.350 --> 00:00:50.370
+E transformar uma função Python comum em uma tool, resource ou prompt, né?
+
+12
+00:00:50.450 --> 00:00:54.830
+Com poucas linhas e pouca cerimônia, acho que esse é o grande objetivo, tá?
+
+13
+00:00:55.540 --> 00:00:59.490
+Bem, vamos então começar.
+
+14
+00:01:03.560 --> 00:01:08.490
+O primeiro momento, pessoal, ele responde por que o FastMCP existe.
+
+15
+00:01:08.750 --> 00:01:10.730
+Antes de sair escrevendo o decorator,
+
+16
+00:01:10.890 --> 00:01:14.390
+a gente precisa entender qual problema ele resolve. Sem isso,
+
+17
+00:01:14.530 --> 00:01:19.190
+você olha para o decorator de tool e pensa, nossa, isso é mágica, né?
+
+18
+00:01:19.270 --> 00:01:23.810
+E não é mágica, né? É ergonomia em cima de um contrato que já existe.
+
+19
+00:01:24.470 --> 00:01:28.730
+O segundo momento conecta as três peças com os três decorators.
+
+20
+00:01:29.210 --> 00:01:35.250
+Aqui a gente liga o mundo anterior com o novo server, scheme,
+
+21
+00:01:35.410 --> 00:01:38.490
+transporte continuam valendo só que agora aparece como
+
+22
+00:01:38.490 --> 00:01:41.850
+instância decorator e ramp e o
+
+23
+00:01:41.850 --> 00:01:45.870
+terceiro momento é o server iniciando o
+
+24
+00:01:45.870 --> 00:01:49.510
+server inicial em três linhas aqui, aqui
+
+25
+00:01:50.050 --> 00:01:56.270
+entra o código real e é importante porque mostra o esqueleto
+
+26
+00:01:56.270 --> 00:02:00.410
+que você provavelmente vai repetir em muitos servers em Python e quando
+
+27
+00:02:01.340 --> 00:02:06.840
+E o quarto, na verdade, é o quarto momento,
+
+28
+00:02:06.980 --> 00:02:08.960
+na verdade, pessoal, é a integração e a sync.
+
+29
+00:02:09.420 --> 00:02:14.560
+Aqui aparece o argumento de domínio. Python não entra nesta aula por hype.
+
+30
+00:02:14.840 --> 00:02:20.340
+Python entra porque muita automação, análise tabular, inferência, ORM,
+
+31
+00:02:20.380 --> 00:02:24.140
+chamada HTTP assíncrona, já vive nesse ecossistema.
+
+32
+00:02:24.480 --> 00:02:27.480
+Então, guarda a progressão. Razão, depois forma,
+
+33
+00:02:27.600 --> 00:02:32.340
+depois código, depois integração operacional. Bem,
+
+34
+00:02:33.940 --> 00:02:37.940
+agora entra a tese técnica da aula.
+
+35
+00:02:38.220 --> 00:02:41.460
+E ela começa com uma constatação simples.
+
+36
+00:02:41.640 --> 00:02:46.860
+O Python SDK tem duas camadas. Essa ideia organiza tudo o que vem daqui para frente.
+
+37
+00:02:47.200 --> 00:02:49.160
+De um lado, existe uma camada low-level.
+
+38
+00:02:49.240 --> 00:02:53.600
+Low-level significa ficar mais perto do protocolo,
+
+39
+00:02:53.600 --> 00:02:56.420
+mais controle, mais detalhe, mais responsabilidade e,
+
+40
+00:02:56.440 --> 00:02:58.360
+naturalmente, muito mais cerimônias.
+
+41
+00:02:59.150 --> 00:03:02.830
+Do outro lado existe a camada High Level e aqui que entra o Fast MCP.
+
+42
+00:03:03.150 --> 00:03:06.490
+E no Fast MCP a palavra-chave é ergonomia.
+
+43
+00:03:07.390 --> 00:03:11.250
+Decorators, esquema inferido, docstring virando description,
+
+44
+00:03:11.470 --> 00:03:13.370
+Type Hint virando contrato.
+
+45
+00:03:14.460 --> 00:03:19.800
+Repara que aqui eu estou resumindo isso em uma única frase.
+
+46
+00:03:20.900 --> 00:03:25.200
+DX maior que boilerplate. Ou seja...
+
+47
+00:03:25.420 --> 00:03:29.940
+Developer Experience é a experiência de quem desenvolve, é o DX.
+
+48
+00:03:30.980 --> 00:03:33.780
+Ou DevEx, muita gente chama de DevEx.
+
+49
+00:03:33.920 --> 00:03:36.540
+E aqui essa frase não é ilógica, ela é bem operacional mesmo.
+
+50
+00:03:36.780 --> 00:03:42.620
+O problema em sistemas reais é quase nunca escrever o esquema manual uma vez.
+
+51
+00:03:42.960 --> 00:03:47.160
+Isso qualquer pessoa faz. O problema é manter esquema, validação,
+
+52
+00:03:47.300 --> 00:03:52.320
+descrição e implementação alinhados depois que o código começa a mudar.
+
+53
+00:03:53.000 --> 00:03:56.660
+Se a função ganha um parâmetro novo e o esquema não acompanha, você criou drift.
+
+54
+00:03:57.200 --> 00:04:00.520
+O código e o contrato começam a se descolar em silêncio.
+
+55
+00:04:00.780 --> 00:04:03.740
+Se o docstring promete uma coisa e o handler faz outra,
+
+56
+00:04:03.880 --> 00:04:07.460
+o modelo de linguagem pode escolher mal quando usar aquela capacidade.
+
+57
+00:04:08.080 --> 00:04:10.660
+Se o tipo muda e a validação fica antiga,
+
+58
+00:04:10.660 --> 00:04:13.580
+o bug aparece na borda, na chamada, no host,
+
+59
+00:04:13.840 --> 00:04:15.820
+no usuário final ou no log de produção.
+
+60
+00:04:16.300 --> 00:04:19.760
+E é esse tipo de desalinhamento que o Fashion CP tenta reduzir.
+
+61
+00:04:20.200 --> 00:04:22.740
+A ideia é usar o próprio Python como fonte da verdade.
+
+62
+00:04:23.180 --> 00:04:25.340
+A assinatura da função, os type hints,
+
+63
+00:04:25.580 --> 00:04:29.580
+a docstring e o retorno passam a compor o contrato que o serviço expõe.
+
+64
+00:04:31.320 --> 00:04:38.080
+Agora, olha para esse bloco de pacote, pessoal. Eu costumo confundir no começo.
+
+65
+00:04:38.640 --> 00:04:41.820
+Então, a leitura prática para esta aula é o seguinte, tá?
+
+66
+00:04:41.920 --> 00:04:45.660
+O caminho foi ao pacote oficial, que é o MCPCLine.
+
+67
+00:04:46.040 --> 00:04:51.960
+Ele é a base... Ele é a base de tudo que a gente vai usar aqui nesta aula.
+
+68
+00:04:53.300 --> 00:04:57.480
+O projeto Fecha MCP aparece aqui porque tem uma história própria.
+
+69
+00:04:57.780 --> 00:05:02.960
+Ele foi doado à Anthropic e pode carregar nuances ou recursos específicos.
+
+70
+00:05:03.280 --> 00:05:06.660
+Mas o ponto pedagógico aqui não é decorar pacote,
+
+71
+00:05:06.680 --> 00:05:10.560
+pessoal. É entender o modelo mental. Fecha MCP é uma camada de autoria.
+
+72
+00:05:10.660 --> 00:05:15.840
+Ele não muda a semântica do MCP. Ele muda o custo de escrever o servidor MCP.
+
+73
+00:05:16.390 --> 00:05:18.670
+E é por isso que o último bloco aqui, pessoal,
+
+74
+00:05:18.690 --> 00:05:23.430
+funciona bem. Quem nunca usou, olha e pensa. Isso é mágica.
+
+75
+00:05:24.130 --> 00:05:28.050
+Prefiro escrever na mão. Quem já usou em um projeto real,
+
+76
+00:05:28.190 --> 00:05:29.590
+normalmente muda a pergunta.
+
+77
+00:05:29.950 --> 00:05:34.170
+Por que eu escreveria esquema manual se a assinatura da função já diz quase tudo?
+
+78
+00:05:34.650 --> 00:05:37.190
+Então, este é o ponto importante.
+
+79
+00:05:37.850 --> 00:05:41.390
+Fashion CP não esconde arquitetura. Ele esconde repetição mecânica.
+
+80
+00:05:41.550 --> 00:05:44.190
+E quando você precisa descer uma camada,
+
+81
+00:05:44.250 --> 00:05:46.790
+o low level continua lá. Então, não é uma prisão.
+
+82
+00:05:46.870 --> 00:05:49.890
+É uma escolha de produtividade com rota de escape.
+
+83
+00:05:50.590 --> 00:05:54.630
+De novo, vamos guardar isso aqui. O FastMCP não troca a semântica do MCP.
+
+84
+00:05:54.830 --> 00:05:56.910
+Ele troca o custo de autoria do servidor.
+
+85
+00:05:58.020 --> 00:05:59.660
+Bem, agora
+
+86
+00:06:00.360 --> 00:06:02.880
+a gente conecta esta aula com o que já foi construído antes.
+
+87
+00:06:03.440 --> 00:06:07.900
+Repara só, pessoal. Server, esquemas e transporte continuam valendo.
+
+88
+00:06:07.980 --> 00:06:10.520
+O FastMCP não remove essas peças.
+
+89
+00:06:10.540 --> 00:06:13.460
+Ele só reduz a cerimônia para trabalhar com elas.
+
+90
+00:06:14.620 --> 00:06:17.140
+A primeira peça é a instância do FastMCP.
+
+91
+00:06:17.340 --> 00:06:20.280
+MCP igual FastMCP, meu servidor, mais server.
+
+92
+00:06:20.840 --> 00:06:25.940
+Meu server. Então, essa linha ocupa o papel do novo MCP server,
+
+93
+00:06:26.100 --> 00:06:27.200
+que a gente viu lá em TypeScript.
+
+94
+00:06:27.620 --> 00:06:31.800
+Ele cria o ponto central onde o server registra capacidades.
+
+95
+00:06:31.960 --> 00:06:34.360
+Depois vimos três decoradores principais.
+
+96
+00:06:34.500 --> 00:06:38.480
+O MCP tool, que registra ações. O MCP resource,
+
+97
+00:06:38.740 --> 00:06:40.440
+que expõe leitura contextual via URI.
+
+98
+00:06:40.660 --> 00:06:44.000
+E aqui vale prestar atenção na diferença, resource não é ação,
+
+99
+00:06:44.460 --> 00:06:46.540
+e só ser dado acessível como contexto.
+
+100
+00:06:47.080 --> 00:06:50.280
+E MCP prompt, que transforma prompt em um menu do host.
+
+101
+00:06:50.600 --> 00:06:55.560
+Não é o modelo escolhendo sozinho, é o usuário disparando uma intenção guiada.
+
+102
+00:06:56.120 --> 00:07:02.340
+E no fim vem o transporte. MCP.run transporte igual a STDIO.
+
+103
+00:07:02.680 --> 00:07:05.460
+Essa linha define como serve a conversa com o host.
+
+104
+00:07:05.740 --> 00:07:08.400
+Localmente, STDIO costuma ser o caminho mais comum.
+
+105
+00:07:08.560 --> 00:07:10.900
+Em produção, normalmente aparece outro transporte.
+
+106
+00:07:12.440 --> 00:07:14.780
+Vamos no foco disso tudo que a gente falou aqui.
+
+107
+00:07:15.720 --> 00:07:17.660
+Decoradores escondem boilerplate,
+
+108
+00:07:17.920 --> 00:07:21.640
+mas arquitetura MCP continua exatamente ali por baixo.
+
+109
+00:07:21.780 --> 00:07:26.640
+Você reduz código repetido sem perder a semântica do protocolo. Bem,
+
+110
+00:07:27.470 --> 00:07:31.570
+agora o primeiro código real da aula. Então,
+
+111
+00:07:31.690 --> 00:07:35.930
+aqui a gente precisa ficar mais direcionado.
+
+112
+00:07:36.570 --> 00:07:38.010
+Repara primeiro no import.
+
+113
+00:07:39.790 --> 00:07:40.850
+Fecha MCP.
+
+114
+00:07:41.370 --> 00:07:46.960
+from mcp.server.festmcp import festmcp. Isso
+
+115
+00:07:48.300 --> 00:07:52.940
+confirma que estamos usando a camada high level do SDK.
+
+116
+00:07:53.600 --> 00:07:57.280
+Na linha seguinte, MCP igual festmcp meu server.
+
+117
+00:07:57.700 --> 00:08:00.260
+Esse nome não é só em face, o meu server,
+
+118
+00:08:00.340 --> 00:08:02.660
+tá gente? Ele identifica o servidor no handshake.
+
+119
+00:08:03.000 --> 00:08:08.200
+Quando o host e o server se apresentam, isso é super importante.
+
+120
+00:08:09.070 --> 00:08:13.110
+Em ambientes com vários servers parecidos, isso evita muita confusão operacional.
+
+121
+00:08:13.610 --> 00:08:17.590
+Depois é o ponto central do slide, que é o MCP.tool, que é o decorador.
+
+122
+00:08:17.970 --> 00:08:21.870
+Esse decorador registra a função abaixo como uma tool MCP.
+
+123
+00:08:22.050 --> 00:08:24.090
+A função continua sendo o Python comum,
+
+124
+00:08:24.250 --> 00:08:26.910
+mas agora vira uma capacidade exposta pelo server.
+
+125
+00:08:27.840 --> 00:08:29.260
+Olha a função ping.
+
+126
+00:08:29.920 --> 00:08:34.980
+Ele retorna string, str. Então o SDK já tem uma pista de esquema.
+
+127
+00:08:35.390 --> 00:08:37.110
+A docstring também importa.
+
+128
+00:08:37.390 --> 00:08:40.250
+Ela vira description e ajuda o host e o
+
+129
+00:08:40.250 --> 00:08:46.700
+modelo a entenderem para que aquela tool serve. Bem,
+
+130
+00:08:50.470 --> 00:08:52.610
+no
+
+131
+00:08:55.370 --> 00:09:00.090
+corpo, pessoal, o retorno é um Pog, com um timestamp UTC.
+
+132
+00:09:00.250 --> 00:09:04.290
+Isso é útil porque confirma a execução real daquele instante,
+
+133
+00:09:04.410 --> 00:09:08.390
+não só uma resposta antiga ou cacheada.
+
+134
+00:09:10.270 --> 00:09:13.870
+Ou seja, no final, olha o guard aqui.
+
+135
+00:09:14.590 --> 00:09:17.270
+Ele evita, que é o if name igual a main,
+
+136
+00:09:17.290 --> 00:09:20.710
+ele evita que o server suba sem querer durante import,
+
+137
+00:09:20.930 --> 00:09:24.050
+test ou continuous integration.
+
+138
+00:09:24.830 --> 00:09:28.210
+E dentro dele vem MCP.run transport stdio.
+
+139
+00:09:29.090 --> 00:09:33.490
+Este é o entry point, é onde o server começa a conversar com o host.
+
+140
+00:09:34.110 --> 00:09:36.230
+Guarda cinco pontos, então, de tudo que a gente falou aqui.
+
+141
+00:09:36.410 --> 00:09:38.010
+Nome do server, decorator.
+
+142
+00:09:38.380 --> 00:09:41.920
+Docstring, transporte e guard. O esqueleto é curto,
+
+143
+00:09:41.960 --> 00:09:43.680
+mas cada linha tem função operacional.
+
+144
+00:09:44.940 --> 00:09:48.540
+Agora a gente entra no ponto onde o FreshMCP começa a pagar a conta.
+
+145
+00:09:48.820 --> 00:09:52.260
+Type hint virando esquema. Olha para o decorador.
+
+146
+00:09:52.440 --> 00:09:56.910
+MCP.to. Ele registra a função abaixo como a tua MCP.
+
+147
+00:09:57.030 --> 00:09:59.310
+Agora olha para a assinatura da função get_weather.
+
+148
+00:09:59.890 --> 00:10:04.210
+Até aqui parece Python comum. Mas repara no parâmetro sit.
+
+149
+00:10:08.450 --> 00:10:12.350
+Ele é uma string, uma str. Mas não só isso.
+
+150
+00:10:12.470 --> 00:10:17.850
+Ele usa um field com min length igual a 1 e uma description.
+
+151
+00:10:18.450 --> 00:10:22.470
+Isso quer dizer que parte do contrato da tool está escrita junto ao parâmetro.
+
+152
+00:10:22.670 --> 00:10:26.970
+Não está perdida em outro arquivo. Não está duplicada em esquema manual.
+
+153
+00:10:27.510 --> 00:10:29.490
+Agora, olha o parâmetro unit.
+
+154
+00:10:30.430 --> 00:10:33.430
+Ele usa literal C e F.
+
+155
+00:10:34.410 --> 00:10:37.670
+No modelo mental de Scheme, isso funciona como um conjunto fechado de valores.
+
+156
+00:10:37.930 --> 00:10:39.450
+A função não aceita qualquer string.
+
+157
+00:10:39.650 --> 00:10:44.130
+Ele aceita C ou F. Tão simples quanto isso, que é o Celsius ou Fahrenheit.
+
+158
+00:10:44.750 --> 00:10:46.730
+Então, vamos lá.
+
+159
+00:10:47.270 --> 00:10:51.470
+TypeHint aqui não é só ajuda de editor. TypeHint vira contrato de entrada.
+
+160
+00:10:52.070 --> 00:10:54.190
+A docstring também tem papel operacional.
+
+161
+00:10:54.730 --> 00:11:00.590
+Ou seja, no final, a docstring descreve a tool para o host e para o modelo. Então,
+
+162
+00:11:00.610 --> 00:11:02.850
+uma docstring ruim não é só documentação ruim.
+
+163
+00:11:03.290 --> 00:11:06.650
+Ela pode levar o modelo a escolher mal quando invocar a ferramenta.
+
+164
+00:11:06.730 --> 00:11:08.590
+Isso é super importante, tá, pessoal?
+
+165
+00:11:09.070 --> 00:11:13.970
+E o retorno como dict indica que a resposta vem estruturada.
+
+166
+00:11:14.230 --> 00:11:17.730
+Isso facilita a leitura pelo host e por etapas posteriores, tá?
+
+167
+00:11:19.170 --> 00:11:20.370
+Texto solto funciona,
+
+168
+00:11:20.510 --> 00:11:24.430
+mas dado estruturado costuma ser muito melhor para encadear raciocínio.
+
+169
+00:11:25.050 --> 00:11:29.070
+Agora, vamos dar uma olhada aqui embaixo, pessoal. Olha só. O
+
+170
+00:11:30.350 --> 00:11:33.470
+flash MCP infere automaticamente o nome da tool.
+
+171
+00:11:33.860 --> 00:11:36.480
+A description, o input schema e o structured content.
+
+172
+00:11:37.340 --> 00:11:41.140
+Mas a parte mais importante é a última linha, validação e borda.
+
+173
+00:11:41.780 --> 00:11:47.340
+O Pydantic rejeita input inválido antes do handler executar. O Pydantic,
+
+174
+00:11:47.340 --> 00:11:52.440
+pessoal, foi usado nesse field. Esse field e o literal,
+
+175
+00:11:52.540 --> 00:11:55.120
+ele vem do Pydantic. Ou seja, no final,
+
+176
+00:11:55.240 --> 00:12:00.560
+ele equivale ao Zot,
+
+177
+00:12:00.600 --> 00:12:03.140
+que a gente viu lá no TypeStream.
+
+178
+00:12:03.790 --> 00:12:05.010
+No TypeScript, beleza?
+
+179
+00:12:05.770 --> 00:12:09.230
+Zod, no TypeScript.
+
+180
+00:12:09.920 --> 00:12:13.000
+Bem, em produção isso muda o lugar onde o erro aparece.
+
+181
+00:12:13.280 --> 00:12:14.820
+Então, se a borda está bem tipada,
+
+182
+00:12:14.900 --> 00:12:17.200
+muita coisa ruim nem chega na lógica de domínio.
+
+183
+00:12:17.280 --> 00:12:20.760
+Por isso a regra prática é simples. Quanto melhor o tipo,
+
+184
+00:12:20.820 --> 00:12:24.500
+melhor o contrato. N e dict genérico parecem flexíveis,
+
+185
+00:12:24.580 --> 00:12:27.460
+mas muitas vezes jogam fora a principal vantagem do PSMCP.
+
+186
+00:12:27.780 --> 00:12:31.320
+Ou seja, type hints bons não documentam só o código,
+
+187
+00:12:31.380 --> 00:12:33.240
+eles protegem a fronteira da tool.
+
+188
+00:12:35.050 --> 00:12:38.590
+Agora a gente entra numa distinção crítica, o decorator de resource.
+
+189
+00:12:38.930 --> 00:12:43.430
+Se você passar rápido por aqui, começa a transformar toda a leitura em tool.
+
+190
+00:12:43.690 --> 00:12:47.870
+E esse é um erro comum de arquitetura, tá? Repara no título,
+
+191
+00:12:48.010 --> 00:12:52.210
+olha só, gente. MCP resource, URI mais função leitora, tá?
+
+192
+00:12:52.750 --> 00:12:56.270
+Essa é a ideia central. Um resource junta duas coisas,
+
+193
+00:12:56.510 --> 00:12:58.830
+uma URI e uma função que lê dados.
+
+194
+00:12:59.090 --> 00:13:03.890
+A palavra leitora importa. No código da esquerda temos dois exemplos,
+
+195
+00:13:03.890 --> 00:13:07.880
+ó. O primeiro é uma URI estática, pedidos barra lista.
+
+196
+00:13:08.880 --> 00:13:11.960
+Ou seja, ele representa uma fonte conhecida.
+
+197
+00:13:12.040 --> 00:13:15.840
+A função listar pedidos devolve os dados daquela lista.
+
+198
+00:13:16.540 --> 00:13:22.920
+E o segundo é uma URI parametrizada, pedidos barra pedido ID.
+
+199
+00:13:23.520 --> 00:13:27.580
+Aqui o placeholder da URI vira parâmetro da função. Ou seja,
+
+200
+00:13:27.720 --> 00:13:31.600
+pedido ID entra como pedido ID 2.str no Handler.
+
+201
+00:13:32.400 --> 00:13:33.640
+Aqui embaixo, está vendo?
+
+202
+00:13:34.310 --> 00:13:37.450
+Então, olha só, agora vem a distinção mais importante do slide,
+
+203
+00:13:37.770 --> 00:13:39.130
+resource versus tool.
+
+204
+00:13:41.000 --> 00:13:44.800
+Resource é leitura indepotente, tool é ação.
+
+205
+00:13:45.400 --> 00:13:48.080
+Indepotente aqui quer dizer repetir a leitura,
+
+206
+00:13:48.080 --> 00:13:50.160
+repetir a leitura não deve alterar o estado.
+
+207
+00:13:50.540 --> 00:13:54.240
+Eu leio o mesmo pedido duas vezes e eu não cancelei nada,
+
+208
+00:13:54.440 --> 00:13:59.920
+não aprovei nada, não disparei o workflow nenhum, vai ser o mesmo estado.
+
+209
+00:14:00.580 --> 00:14:04.140
+Então, se eu tenho algo como getUser, receber na ID,
+
+210
+00:14:04.320 --> 00:14:06.800
+isso apenas consulta dados, provavelmente é resource.
+
+211
+00:14:07.340 --> 00:14:10.100
+Agora, se eu tenho cancelar pedido, aí muda tudo.
+
+212
+00:14:10.880 --> 00:14:15.100
+Isso altera o estado, pode exigir autorização, auditoria,
+
+213
+00:14:15.100 --> 00:14:16.960
+confirmação e observabilidade. Isso é tudo.
+
+214
+00:14:17.690 --> 00:14:22.390
+Essa diferença não é só semântica, ela muda a experiência do usuário. Então,
+
+215
+00:14:22.410 --> 00:14:25.310
+uma leitura previsível pode aparecer como contexto,
+
+216
+00:14:25.410 --> 00:14:29.470
+uma ação normalmente precisa ser decidida, invocada e muitas vezes aprovada.
+
+217
+00:14:30.510 --> 00:14:33.490
+E aqui vale um cuidado. O slide, olha só, pessoal.
+
+218
+00:14:33.630 --> 00:14:35.870
+O slide aqui fala em pré-carregar resources.
+
+219
+00:14:36.630 --> 00:14:39.570
+A leitura prática é que o host pode expor
+
+220
+00:14:39.570 --> 00:14:41.970
+ou pré-carregar resources dependendo da implementação.
+
+221
+00:14:42.230 --> 00:14:45.350
+O ponto não é decorar comportamento de um host específico,
+
+222
+00:14:45.350 --> 00:14:46.790
+tá? O ponto é arquitetural.
+
+223
+00:14:47.030 --> 00:14:50.610
+Não transforme toda a leitura em decisão ativa do modelo, tá?
+
+224
+00:14:51.210 --> 00:14:54.990
+Então, guarda a regra do Code Review, pessoal. GetUserId tende a ser resource.
+
+225
+00:14:55.430 --> 00:14:59.350
+Cancelar UserId tende a ser tool. Leitura previsível vira resource.
+
+226
+00:14:59.900 --> 00:15:01.320
+Ação com efeito vira tool.
+
+227
+00:15:02.980 --> 00:15:07.840
+Aqui entra a terceira peça, que é o prompt. A primeira coisa a fixar é essa.
+
+228
+00:15:07.880 --> 00:15:10.920
+O que a gente precisa fixar é essa. Prompts viram menus no host.
+
+229
+00:15:11.460 --> 00:15:15.980
+Repara uma frase no topo. Não é o LLM que decide chamar, é o usuário.
+
+230
+00:15:16.500 --> 00:15:20.360
+Essa distinção é importante. Tool é capacidade operacional.
+
+231
+00:15:20.800 --> 00:15:23.160
+Prompt é a intenção guiada pelo usuário.
+
+232
+00:15:23.700 --> 00:15:28.360
+Agora, olha o código. A função recebe dois campos, pedido de profundidade.
+
+233
+00:15:28.920 --> 00:15:32.160
+E repare que o profundidade usa o literal,
+
+234
+00:15:32.260 --> 00:15:36.040
+básico ou detalhado. Isso cria uma experiência controlada.
+
+235
+00:15:36.120 --> 00:15:38.700
+O usuário não precisa lembrar o prompt certo,
+
+236
+00:15:38.840 --> 00:15:42.000
+nem copiar texto de algum lugar. Ele escolhe uma opção,
+
+237
+00:15:42.040 --> 00:15:44.700
+preenche os campos e dispara um fluxo padronizado.
+
+238
+00:15:45.180 --> 00:15:47.660
+O retorno da função monta a mensagem.
+
+239
+00:15:48.160 --> 00:15:49.360
+Investiga esse pedido,
+
+240
+00:15:49.440 --> 00:15:53.520
+use esse nível de profundidade e use as tuas disponíveis para buscar dados.
+
+241
+00:15:55.050 --> 00:15:57.150
+Então, o ponto aqui não é prompt grande.
+
+242
+00:15:57.790 --> 00:15:59.490
+O ponto é template operacional.
+
+243
+00:15:59.730 --> 00:16:02.750
+Essa template pode retornar um listing simples, como neste exemplo,
+
+244
+00:16:02.950 --> 00:16:04.170
+ou uma lista de messages,
+
+245
+00:16:04.330 --> 00:16:07.190
+quando você precisa de uma estrutura multi-run mais controlada.
+
+246
+00:16:07.710 --> 00:16:12.190
+Agora, do ponto de vista do tech lead, isso muda bastante a governança.
+
+247
+00:16:12.430 --> 00:16:15.070
+Porque prompt engineering deixa de ser algo solto,
+
+248
+00:16:15.090 --> 00:16:16.810
+que vive na cabeça de cada pessoa,
+
+249
+00:16:17.010 --> 00:16:19.890
+ou em um documento perdido. Ele vira artefato de plataforma.
+
+250
+00:16:20.470 --> 00:16:23.710
+Pode ser versionado, pode ser revisado, pode passar por code review.
+
+251
+00:16:23.930 --> 00:16:26.890
+E pode evoluir junto com o server. Guarda a diferença.
+
+252
+00:16:27.560 --> 00:16:29.160
+Tool expõe uma capacidade.
+
+253
+00:16:29.720 --> 00:16:31.680
+Resource expõe leitura.
+
+254
+00:16:32.040 --> 00:16:36.700
+Prompt expõe uma intenção guiada para o usuário executar melhor uma tarefa.
+
+255
+00:16:37.080 --> 00:16:40.820
+Então, isso aqui é o decorator MCP .prompt, pessoal.
+
+256
+00:16:41.920 --> 00:16:46.600
+Bem, agora a gente sai do retorno simples e entra em operação.
+
+257
+00:16:46.700 --> 00:16:49.660
+E o personagem central aqui desse slide é o context.
+
+258
+00:16:50.320 --> 00:16:54.840
+Até aqui, a tool parecia basicamente uma função que recebe input e devolve input.
+
+259
+00:16:55.530 --> 00:16:58.250
+Mas ato real e produção nem sempre é instantânea.
+
+260
+00:16:58.450 --> 00:17:02.370
+Às vezes ela processa em lote. E às vezes chama a API externa.
+
+261
+00:17:02.390 --> 00:17:04.510
+Às vezes demora. E quando demora,
+
+262
+00:17:04.530 --> 00:17:07.410
+ela precisa comunicar o que está acontecendo. Então, olha o código.
+
+263
+00:17:08.070 --> 00:17:10.590
+Async def processar_lote.
+
+264
+00:17:11.410 --> 00:17:15.590
+Ele recebe uma lista de IDs e recebe também um CTX, que é o context.
+
+265
+00:17:15.770 --> 00:17:19.790
+É tipado como context. Então, repare nesse detalhe.
+
+266
+00:17:19.790 --> 00:17:21.910
+O contexto entra como parâmetro explícito.
+
+267
+00:17:22.050 --> 00:17:26.150
+Não é estado global escondido. Isso ajuda na leitura,
+
+268
+00:17:26.170 --> 00:17:28.790
+teste e manutenção. Então, dentro do loop,
+
+269
+00:17:28.950 --> 00:17:34.670
+a primeira chamada importante é await context.info. Isso envia um log estruturado.
+
+270
+00:17:34.930 --> 00:17:38.930
+E aqui tem uma pegadinha operacional. Isso não é a mesma coisa que print,
+
+271
+00:17:39.070 --> 00:17:44.230
+tá? Em server stdio, usar print no stdout pode corromper o protocolo,
+
+272
+00:17:44.250 --> 00:17:47.690
+porque o stdout é o canal de comunicação com o host.
+
+273
+00:17:48.070 --> 00:17:50.730
+Esse é o tipo de bug que parece pequeno no código,
+
+274
+00:17:50.810 --> 00:17:53.290
+mas vira uma falha difícil de entender em execução.
+
+275
+00:17:53.930 --> 00:17:57.210
+Depois vem await context.report_progress,
+
+276
+00:17:57.490 --> 00:18:00.350
+que é o segundo método mais importante aqui.
+
+277
+00:18:00.470 --> 00:18:03.510
+Então, aqui a tool comunica o progresso.
+
+278
+00:18:04.210 --> 00:18:08.010
+Para uma chamada rápida, talvez isso seja irrelevante.
+
+279
+00:18:08.090 --> 00:18:09.750
+Mas para processamento de lote,
+
+280
+00:18:09.770 --> 00:18:10.810
+cada experiência do
+
+281
+00:18:10.810 --> 00:18:16.910
+usuário muda a experiência
+
+282
+00:18:16.910 --> 00:18:18.910
+do usuário e ajuda muito no diagnóstico.
+
+283
+00:18:19.150 --> 00:18:21.310
+Então, olha só.
+
+284
+00:18:23.230 --> 00:18:26.310
+A gente resumiu aqui os canais principais do context.
+
+285
+00:18:26.510 --> 00:18:29.170
+Info, warn e erro para logs estruturados.
+
+286
+00:18:29.330 --> 00:18:31.230
+Report progress para andamento.
+
+287
+00:18:31.350 --> 00:18:34.130
+E sample para pedir inferência ao host quando
+
+288
+00:18:34.130 --> 00:18:35.770
+a tool precisa desse tipo de interação.
+
+289
+00:18:36.270 --> 00:18:40.790
+Não precisa aprofundar tudo agora. O importante é guardar o papel do context.
+
+290
+00:18:40.850 --> 00:18:44.550
+Ele transforma uma chamada de tool em uma operação observável.
+
+291
+00:18:45.360 --> 00:18:50.670
+Bem, o que mais? Vamos lá.
+
+292
+00:18:52.780 --> 00:18:57.440
+Então, esse aqui, pessoal, é o momento que, na verdade, já foi para o recap,
+
+293
+00:18:57.560 --> 00:19:04.000
+eu vou dar pausa aqui para poder abrir a IDE e retornar aqui com vocês, tá bom?
+

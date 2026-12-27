@@ -4,8 +4,8 @@ Conhecimento dos cursos, organizado por tema.
 
 ## Cursos
 
-- [Engenharia de Software em IA Aplicada](../estudo-engenharia-ia/00-curso.md) — UniPDS / Anhanguera, 377 itens
-- [MBA em Engenharia de Software com IA](../estudo-mba-full-cycle/00-mba-full-cycle.md) — Full Cycle, 1119 itens
+- [Engenharia de Software em IA Aplicada](cursos/unipds/00-curso.md) — UniPDS / Anhanguera, 377 itens
+- [MBA em Engenharia de Software com IA](cursos/fullcycle/00-mba-full-cycle.md) — Full Cycle, 1119 itens
 
 ## Temas
 

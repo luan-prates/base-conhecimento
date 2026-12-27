@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:01.010 --> 00:00:02.570
+Olá pessoal, tudo bem?
+
+2
+00:00:02.870 --> 00:00:07.670
+Até aqui a gente viu o LiteLLM com uma camada de compatibilidade.
+
+3
+00:00:07.810 --> 00:00:11.270
+Agora a gente vai mudar o desenho da arquitetura e entender
+
+4
+00:00:11.270 --> 00:00:15.570
+o que acontece quando a gente usa o LiteLLM no modo proxy.
+
+5
+00:00:15.750 --> 00:00:21.490
+No modo SDK, a aplicação chama o LiteLLM dentro do próprio código, ou seja,
+
+6
+00:00:21.710 --> 00:00:25.590
+a biblioteca está instalada na aplicação e é chamada a partir dali.
+
+7
+00:00:25.950 --> 00:00:27.450
+No modo proxy, isso muda.
+
+8
+00:00:27.470 --> 00:00:32.490
+O LiteLLM passa a rodar como um serviço separado e a aplicação,
+
+9
+00:00:32.530 --> 00:00:35.230
+no final das contas, não chama mais uma biblioteca local.
+
+10
+00:00:35.590 --> 00:00:39.050
+Ela faz uma requisição HTTP para o LiteLLM proxy
+
+11
+00:00:39.050 --> 00:00:43.270
+e o proxy encaminha a chamada para o provider configurado.
+
+12
+00:00:43.430 --> 00:00:48.530
+Então, esse fluxo passa a ser... A aplicação chama o LiteLLM proxy,
+
+13
+00:00:48.850 --> 00:00:50.950
+o LiteLLM proxy chama o provider,
+
+14
+00:00:51.270 --> 00:00:53.310
+o provider responde para o proxy,
+
+15
+00:00:53.470 --> 00:00:59.810
+o proxy devolve a resposta para a aplicação e esse é o ponto principal. LiteLLM,
+
+16
+00:00:59.890 --> 00:01:03.770
+ele deixa de ser apenas uma dependência da aplicação e
+
+17
+00:01:03.770 --> 00:01:06.230
+passa a ser uma peça no caminho da requisição.
+
+18
+00:01:06.310 --> 00:01:09.590
+E quando uma peça fica no caminho da requisição,
+
+19
+00:01:09.670 --> 00:01:13.190
+ela pode começar a concentrar responsabilidades.
+
+20
+00:01:13.330 --> 00:01:15.790
+Ela pode esconder as chaves reais dos providers,
+
+21
+00:01:16.150 --> 00:01:18.890
+pode expor o nome dos modelos mais controlados,
+
+22
+00:01:18.910 --> 00:01:23.030
+pode padronizar a forma como diferentes aplicações acessam a IA,
+
+23
+00:01:23.130 --> 00:01:27.630
+ela pode registrar a forma de utilização, os limites, o roteamento.
+
+24
+00:01:28.210 --> 00:01:32.610
+Centralizar a configuração. Então, a ideia aqui, na realidade,
+
+25
+00:01:32.830 --> 00:01:35.350
+é nesse vídeo eu quero focar mais nessa mudança,
+
+26
+00:01:35.350 --> 00:01:39.930
+na realidade, de topologia. Porque esse aqui que é o nosso salto arquitetural.
+
+27
+00:01:40.110 --> 00:01:43.250
+Antes, cada aplicação podia carregar a sua própria lógica de
+
+28
+00:01:43.250 --> 00:01:48.010
+integração e agora várias aplicações podem chamar o mesmo ponto central.
+
+29
+00:01:48.550 --> 00:01:51.450
+Então, eu posso ter uma API na área de suporte,
+
+30
+00:01:51.470 --> 00:01:54.590
+uma área de pagamentos e todos esses caras,
+
+31
+00:01:54.590 --> 00:02:00.640
+sistemas... separados podem chamar o mesmo proxy. E na realidade,
+
+32
+00:02:00.660 --> 00:02:04.220
+às vezes, ele nem precisa saber qual é o provider que está por trás.
+
+33
+00:02:04.420 --> 00:02:08.180
+Ele chama esse proxy e o proxy toma conta de todo o resto.
+
+34
+00:02:08.520 --> 00:02:12.520
+Então, a grande sacada em tudo isso é
+
+35
+00:02:12.520 --> 00:02:16.060
+que reduz pra caramba o nosso impacto no código.
+
+36
+00:02:16.280 --> 00:02:18.560
+Mas o mais importante não é só reduzir código.
+
+37
+00:02:18.880 --> 00:02:21.980
+O mais importante é que a arquitetura possa ter
+
+38
+00:02:21.980 --> 00:02:25.000
+uma fronteira central para chamadas da IA.
+
+39
+00:02:25.390 --> 00:02:29.030
+Só que essa fronteira ainda precisa ser entendida por dentro,
+
+40
+00:02:29.150 --> 00:02:34.410
+tá? Quando uma requisição chega no LiteLLM Proxy, ela precisa ser autenticada.
+
+41
+00:02:34.490 --> 00:02:36.610
+O proxy precisa validar a chave,
+
+42
+00:02:36.650 --> 00:02:39.970
+entender qual modelo foi pedido, verificar permissões,
+
+43
+00:02:40.070 --> 00:02:44.310
+aplicar limites e depois decidir para onde vai mandar essa chamada.
+
+44
+00:02:44.510 --> 00:02:47.510
+A gente não vai entrar em todos esses detalhes agora,
+
+45
+00:02:47.610 --> 00:02:50.330
+mas o objetivo desse vídeo era apenas o quê?
+
+46
+00:02:50.750 --> 00:02:52.530
+Fixar esse novo desenho.
+
+47
+00:02:52.780 --> 00:02:56.120
+Que o LiteLLM como SDK roda dentro da aplicação e o
+
+48
+00:02:56.120 --> 00:02:59.900
+proxy roda fora da aplicação e passa a ser chamado como HTTP.
+
+49
+00:03:00.280 --> 00:03:02.920
+Então, no próximo vídeo a gente vai abrir um pouco melhor esse
+
+50
+00:03:02.920 --> 00:03:06.000
+fluxo para entender como é que funciona todas as requisições.
+

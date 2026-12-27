@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:01.650 --> 00:00:03.050
+Olá pessoal, tudo bem?
+
+2
+00:00:03.170 --> 00:00:05.430
+No vídeo anterior a gente viu como enviar traces
+
+3
+00:00:05.430 --> 00:00:09.370
+para ferramentas diferentes usando o OpenTelemetry como base.
+
+4
+00:00:09.650 --> 00:00:13.810
+O ponto principal foi separar a instrumentação do destino.
+
+5
+00:00:13.870 --> 00:00:17.650
+A aplicação gera a telemetria com o padrão aberto e
+
+6
+00:00:17.650 --> 00:00:20.450
+depois essa telemetria pode ir para um LangFuse,
+
+7
+00:00:20.570 --> 00:00:23.170
+um Jaeger ou qualquer outro backend compatível.
+
+8
+00:00:23.470 --> 00:00:26.810
+Agora a gente precisa falar sobre um cuidado
+
+9
+00:00:26.810 --> 00:00:29.950
+que é tão importante quanto instrumentar.
+
+10
+00:00:30.300 --> 00:00:34.160
+que é decidir o que não deve ser enviado.
+
+11
+00:00:34.340 --> 00:00:38.280
+Esse é um ponto ali fundamental em aplicações com IA,
+
+12
+00:00:38.380 --> 00:00:43.280
+porque a telemetria pode carregar muito mais informação do que parece.
+
+13
+00:00:43.600 --> 00:00:48.720
+Em uma aplicação tradicional, um log mal feito já pode vazar dados sensíveis.
+
+14
+00:00:48.920 --> 00:00:52.120
+Numa aplicação com IA, esse risco aumenta,
+
+15
+00:00:52.120 --> 00:00:55.520
+porque o prompt pode conter dados do usuário.
+
+16
+00:00:55.810 --> 00:01:01.350
+Um contexto de reg pode conter documentos internos. O retorno de uma ferramenta,
+
+17
+00:01:01.370 --> 00:01:04.750
+por exemplo, pode trazer informações mega privadas.
+
+18
+00:01:04.830 --> 00:01:08.030
+E a resposta do modelo pode conter dados
+
+19
+00:01:08.030 --> 00:01:13.210
+que não deveriam ficar disponíveis numa ferramenta de observabilidade.
+
+20
+00:01:13.430 --> 00:01:15.750
+Então, a primeira regra é simples.
+
+21
+00:01:16.510 --> 00:01:19.190
+Observabilidade não significa capturar tudo.
+
+22
+00:01:19.610 --> 00:01:22.150
+A gente quer conseguir investigar o sistema,
+
+23
+00:01:22.430 --> 00:01:25.690
+mas sem transformar a ferramenta de observabilidade
+
+24
+00:01:25.690 --> 00:01:29.750
+numa cópia paralela dos dados sensíveis da aplicação.
+
+25
+00:01:30.050 --> 00:01:31.810
+No nosso projeto, por exemplo,
+
+26
+00:01:31.930 --> 00:01:38.010
+a instrumentação registra informações como request ID, feature, tenant, produto,
+
+27
+00:01:38.530 --> 00:01:43.190
+tempos, contagens, filtros, uso de tokens e modelo.
+
+28
+00:01:43.450 --> 00:01:46.250
+Isso é útil para investigar o comportamento do pipeline.
+
+29
+00:01:46.670 --> 00:01:51.570
+Mas a gente evita enviar... Pergunta completa, prompt completo,
+
+30
+00:01:52.230 --> 00:01:56.970
+chunks completos, documentos completos e a resposta completa,
+
+31
+00:01:57.050 --> 00:01:59.690
+incluindo o API Key ou a URL do banco.
+
+32
+00:01:59.930 --> 00:02:02.890
+Essa separação é intencional.
+
+33
+00:02:02.950 --> 00:02:07.170
+O que a gente quer mandar para a observabilidade são sinais seguros.
+
+34
+00:02:09.040 --> 00:02:12.740
+Contagens, flags, nomes de etapas, tempo de execução,
+
+35
+00:02:12.980 --> 00:02:16.480
+modelo usado, quantidade de tokens, quantidade de chunks,
+
+36
+00:02:16.820 --> 00:02:23.720
+e se a gente realmente teve resposta, ou se a gente teve um recurso na resposta,
+
+37
+00:02:24.120 --> 00:02:25.880
+ou se a gente teve um erro, por exemplo.
+
+38
+00:02:26.120 --> 00:02:32.180
+O que a gente não quer mandar sem uma decisão explícita é conteúdo bruto.
+
+39
+00:02:32.420 --> 00:02:37.220
+Então, isso nos leva a outro conceito importante, que é a cardinalidade.
+
+40
+00:02:37.990 --> 00:02:39.490
+Cardinalidade, nesse contexto,
+
+41
+00:02:39.730 --> 00:02:45.170
+é a quantidade de valores diferentes que um atributo pode ter. Por exemplo,
+
+42
+00:02:45.410 --> 00:02:50.570
+feature é igual a regchat. Ela tem baixa cardinalidade,
+
+43
+00:02:50.590 --> 00:02:53.510
+porque provavelmente existem poucas features.
+
+44
+00:02:54.030 --> 00:02:57.470
+Model, por exemplo, GPT-4.1 mini,
+
+45
+00:02:57.670 --> 00:03:02.030
+também tende a ter baixa cardinalidade. Agora,
+
+46
+00:03:02.130 --> 00:03:06.610
+se você coloca a pergunta inteira do usuário como um atributo de span,
+
+47
+00:03:06.960 --> 00:03:11.180
+cada pergunta pode ser um valor diferente no final das contas.
+
+48
+00:03:11.200 --> 00:03:14.140
+Então isso explode essa cardinalidade.
+
+49
+00:03:14.400 --> 00:03:20.340
+A alta cardinalidade dificulta consultas, aumenta o custo,
+
+50
+00:03:20.360 --> 00:03:23.820
+polui bastante os dashboards e pode prejudicar.
+
+51
+00:03:23.820 --> 00:03:27.720
+O back-end de fazer realmente a observabilidade.
+
+52
+00:03:27.960 --> 00:03:29.800
+Além disso, no caso de A,
+
+53
+00:03:29.940 --> 00:03:35.380
+atributos de alta cardinalidade frequentemente carregam dados sensíveis.
+
+54
+00:03:35.950 --> 00:03:38.430
+Uma pergunta do usuário, e-mail, nome,
+
+55
+00:03:38.670 --> 00:03:41.830
+o prompt completo, resposta completa, conteúdo do chunk,
+
+56
+00:03:42.030 --> 00:03:45.150
+e tudo isso pode gerar ali problema. Então,
+
+57
+00:03:45.210 --> 00:03:50.390
+uma boa prática é usar atributos estáveis e controlados.
+
+58
+00:03:50.490 --> 00:03:55.370
+Em vez de registrar a pergunta inteira, registre o tamanho da pergunta ou um hash,
+
+59
+00:03:55.590 --> 00:03:59.590
+se fizer sentido, por exemplo. Em vez de registrar o chunk inteiro,
+
+60
+00:03:59.850 --> 00:04:01.670
+registre o chunk ID.
+
+61
+00:04:01.930 --> 00:04:04.990
+O arquivo de origem... E, por exemplo,
+
+62
+00:04:05.330 --> 00:04:07.750
+a quantidade de chunks, você também, nesses casos,
+
+63
+00:04:07.910 --> 00:04:12.730
+você pode registrar. Em vez de registrar um prompt completo, você pode fazer o quê?
+
+64
+00:04:13.090 --> 00:04:17.390
+Registre a versão do prompt. Então, em vez de registrar uma resposta inteira,
+
+65
+00:04:17.450 --> 00:04:24.390
+registre se teve resposta ou se ela foi recusada e quantos tokens foram gerados. E agora,
+
+66
+00:04:24.450 --> 00:04:29.630
+a gente entra num outro ponto, que é o de sampling. Eu tinha comentado isso. Então,
+
+67
+00:04:29.770 --> 00:04:35.720
+sampling é decidir... Quais execuções serão armazenadas ou exportadas?
+
+68
+00:04:36.020 --> 00:04:39.820
+Em desenvolvimento, talvez faça sentido capturar quase tudo.
+
+69
+00:04:40.060 --> 00:04:42.020
+Em produção, já talvez não.
+
+70
+00:04:42.380 --> 00:04:46.380
+Você pode capturar uma porcentagem dessas requisições normais,
+
+71
+00:04:46.420 --> 00:04:51.680
+mas guardar 100% dos erros pode guardar todas as respostas sem fonte,
+
+72
+00:04:51.760 --> 00:04:53.300
+todas as chamadas caras,
+
+73
+00:04:53.300 --> 00:04:58.240
+todos os timeouts ou todas as execuções que passaram de um limite de latência.
+
+74
+00:04:58.500 --> 00:05:00.440
+Então, isso é uma decisão.
+
+75
+00:05:00.800 --> 00:05:05.900
+Arquitetural, você não precisa tratar todas as requisições da mesma forma.
+
+76
+00:05:06.080 --> 00:05:07.960
+Uma execução bem-sucedida,
+
+77
+00:05:07.960 --> 00:05:09.040
+barata e rápida,
+
+78
+00:05:09.060 --> 00:05:14.700
+talvez não precise ser guardada com o mesmo nível de detalhe que uma execução lenta,
+
+79
+00:05:14.740 --> 00:05:18.820
+cara ou com erro. E por último, a gente tem a retenção.
+
+80
+00:05:19.340 --> 00:05:24.400
+Retenção é por quanto tempo esses dados vão ficar armazenados. Traces,
+
+81
+00:05:24.480 --> 00:05:29.260
+logs e eventos não deveriam ficar guardados para sempre, ali sem nenhum critério.
+
+82
+00:05:29.570 --> 00:05:34.970
+Quanto mais sensível o sistema, mais importante é definir o período de retenção,
+
+83
+00:05:34.970 --> 00:05:37.810
+controle de acesso e a política de limpeza.
+
+84
+00:05:38.410 --> 00:05:43.310
+Ambientes diferentes também podem ter políticas completamente diferentes.
+
+85
+00:05:43.790 --> 00:05:45.010
+Em desenvolvimento,
+
+86
+00:05:45.050 --> 00:05:49.250
+talvez o time aceite mais detalhes para fazer um debug ali.
+
+87
+00:05:49.390 --> 00:05:52.710
+Em staging, a gente já começa a se aproximar de produção.
+
+88
+00:05:53.410 --> 00:05:58.450
+Em produção, a política precisa ser muito mais restrita. Menos conteúdo bruto,
+
+89
+00:05:58.530 --> 00:06:03.550
+menos exposição, mais controle de acesso e mais cuidado com a retenção.
+
+90
+00:06:03.730 --> 00:06:07.490
+Então, a ideia principal dessa aula é uma boa arquitetura
+
+91
+00:06:07.490 --> 00:06:12.190
+de observabilidade não define apenas o que a gente vai capturar.
+
+92
+00:06:12.310 --> 00:06:16.880
+Ela define o que não capturar, quando capturar...
+
+93
+00:06:17.120 --> 00:06:21.440
+por quanto tempo a gente tem que guardar e quem vai poder acessar.
+
+94
+00:06:21.540 --> 00:06:25.820
+Então já no próximo vídeo a gente já vai levar um pouquinho isso mais pra prática. Vamos nessa!
+

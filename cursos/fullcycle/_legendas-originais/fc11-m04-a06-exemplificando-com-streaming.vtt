@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:04.000
+Bom pessoal, no vídeo anterior eu mostrei aqui para vocês como que
+
+2
+00:00:04.000 --> 00:00:06.160
+a gente faz para trabalhar de forma síncrona,
+
+3
+00:00:06.160 --> 00:00:08.620
+ou seja, o feijão com arroz,
+
+4
+00:00:08.620 --> 00:00:10.800
+que é o que a gente sempre fez e não tem segredo nenhum.
+
+5
+00:00:11.280 --> 00:00:14.580
+Agora a gente vai para a segunda etapa, que é a parte de streaming,
+
+6
+00:00:14.800 --> 00:00:19.060
+e isso aí muda bastante aquilo que eu falei em relação à percepção do usuário,
+
+7
+00:00:19.100 --> 00:00:24.180
+e assim, não é nem um pouco difícil de forma geral você implementar,
+
+8
+00:00:24.180 --> 00:00:27.040
+é algo que vem como padrão, mas isso muda.
+
+9
+00:00:27.340 --> 00:00:30.040
+Inclusive como que o seu back-end responde e como
+
+10
+00:00:30.040 --> 00:00:32.140
+que o seu front-end vai responder também.
+
+11
+00:00:32.440 --> 00:00:33.560
+Nesse nosso caso aqui,
+
+12
+00:00:33.660 --> 00:00:37.540
+eu tenho só a implementação do back-end e a parte do front-end barra client,
+
+13
+00:00:37.680 --> 00:00:38.720
+eu vou fazer via curl,
+
+14
+00:00:38.840 --> 00:00:42.820
+onde a gente consegue ver essa chamada ali para a gente,
+
+15
+00:00:42.860 --> 00:00:46.580
+tá? Então, somente para a gente ficar atualizado.
+
+16
+00:00:47.080 --> 00:00:50.720
+Se eu for aqui no meu AI client, deixa eu fechar aqui, né?
+
+17
+00:00:51.020 --> 00:00:54.760
+Eu tenho antes aqui, né? Eu tenho aqui o meu analyze ticket.
+
+18
+00:00:55.260 --> 00:00:58.160
+Que retorna para a gente aquilo que a gente fez.
+
+19
+00:00:58.440 --> 00:01:02.600
+Mas agora eu tenho um outro endpoint que é um explain ticket.
+
+20
+00:01:03.200 --> 00:01:06.660
+Ou seja, diferente do fluxo síncrono,
+
+21
+00:01:06.680 --> 00:01:09.280
+aqui a gente não espera mais a resposta completa.
+
+22
+00:01:09.580 --> 00:01:13.440
+A gente vai trabalhar de forma em streaming,
+
+23
+00:01:13.560 --> 00:01:16.860
+onde a gente vai receber os pedaços das mensagens de forma geral.
+
+24
+00:01:17.260 --> 00:01:18.740
+E se tiver algum problema,
+
+25
+00:01:18.900 --> 00:01:23.800
+a gente vai receber ali um erro 500. Então, de forma geral, o que acontece aqui?
+
+26
+00:01:24.330 --> 00:01:28.030
+Eu tenho um stream, ou seja, eu faço uma chamada normal aqui para mim,
+
+27
+00:01:28.110 --> 00:01:31.390
+ou seja, faço a chamada e se você olhar,
+
+28
+00:01:31.510 --> 00:01:34.210
+eu tenho um parâmetro que eu coloco o stream é igual a true.
+
+29
+00:01:34.590 --> 00:01:36.490
+Uma vez que eu coloco o stream é igual a true,
+
+30
+00:01:36.570 --> 00:01:41.550
+você vai perceber que eu tenho um loop que eu fico aqui, chunk in stream, ou seja,
+
+31
+00:01:41.590 --> 00:01:46.970
+eu vou recebendo os pedaços da informação e vou colocando dentro ali de um delta.
+
+32
+00:01:47.110 --> 00:01:49.250
+O que é o delta no final das contas ali para mim?
+
+33
+00:01:49.490 --> 00:01:53.770
+É a diferença entre o que eu já mandei... e do que eu estou mandando agora.
+
+34
+00:01:53.970 --> 00:01:57.490
+Senão ele vai mandar toda a mensagem inteira,
+
+35
+00:01:57.490 --> 00:02:01.430
+toda hora. Então o delta só manda a diferença do conteúdo que eu tenho.
+
+36
+00:02:01.590 --> 00:02:03.150
+E o que vai acontecer?
+
+37
+00:02:03.450 --> 00:02:07.190
+Ele vai mandar isso aqui para esse nosso delta o tempo inteiro.
+
+38
+00:02:07.510 --> 00:02:10.910
+O ponto principal disso é que quando eu estou no
+
+39
+00:02:10.910 --> 00:02:14.750
+meu main agora aqui e eu tenho esse meu endpoint explain,
+
+40
+00:02:15.030 --> 00:02:17.850
+como é que funciona? Eu recebo esses meus chunks.
+
+41
+00:02:18.600 --> 00:02:20.000
+Aqui, Explain Ticket,
+
+42
+00:02:20.140 --> 00:02:23.320
+e eu tenho aqueles chunks que vão fazendo atualização para mim.
+
+43
+00:02:23.620 --> 00:02:25.000
+E aqui, o que acontece?
+
+44
+00:02:25.500 --> 00:02:30.000
+Eu tenho um try, então eu verifico se eu tenho o first chunk,
+
+45
+00:02:30.200 --> 00:02:33.060
+basicamente, e daí eu vou para o next.
+
+46
+00:02:33.660 --> 00:02:39.500
+E aí ele fica, basicamente, fazendo essa tentativa para ver se eu recebi.
+
+47
+00:02:40.060 --> 00:02:45.140
+E no final das contas, eu retorno aqui para ele sempre o primeiro que eu recebi,
+
+48
+00:02:45.180 --> 00:02:48.950
+para garantir, e depois ele vai... trazendo o resultado.
+
+49
+00:02:49.190 --> 00:02:51.130
+E lembrando que aí nesse caso,
+
+50
+00:02:51.190 --> 00:02:54.270
+eu tenho aqui o meu return, que é streaming response.
+
+51
+00:02:54.630 --> 00:02:57.550
+Aqui para mim, onde eu tenho o body,
+
+52
+00:02:57.710 --> 00:03:02.590
+que é essa função aqui onde eu tenho o first chunk e o resultado deles,
+
+53
+00:03:02.770 --> 00:03:06.090
+e eu estou retornando nesse caso aqui como text/plain.
+
+54
+00:03:06.470 --> 00:03:08.330
+Então basicamente eu tenho um loop.
+
+55
+00:03:08.770 --> 00:03:14.050
+E esse loop vai pegar a primeira chamada e depois vai ficar iterando sobre
+
+56
+00:03:14.050 --> 00:03:18.110
+o segundo resultado e os próximos resultados que eu tenho aqui no meio da história,
+
+57
+00:03:18.290 --> 00:03:21.090
+tá? Ou seja, é um outro endpoint que eu acabei colocando.
+
+58
+00:03:21.310 --> 00:03:22.650
+Então, o que eu vou fazer aqui?
+
+59
+00:03:23.170 --> 00:03:26.410
+Basicamente, eu vou chamar a aplicação normalmente, tá?
+
+60
+00:03:27.070 --> 00:03:30.750
+Mas agora, ao invés de eu usar aquele HTTP client,
+
+61
+00:03:30.850 --> 00:03:32.170
+sabe o que eu vou fazer? Eu tenho, acho que,
+
+62
+00:03:32.170 --> 00:03:35.770
+um curl pronto aqui. Abri um outro terminal aqui para mim.
+
+63
+00:03:35.990 --> 00:03:37.330
+E eu acho que eu tenho aqui, curl.
+
+64
+00:03:38.910 --> 00:03:41.830
+E o que esse cara vai fazer aqui se você olhar?
+
+65
+00:03:43.130 --> 00:03:47.870
+Isso. Parece que é uma bobeira, mas isso muda completamente o resultado.
+
+66
+00:03:48.190 --> 00:03:49.770
+Então eu estou dando um curl menos N,
+
+67
+00:03:49.890 --> 00:03:53.990
+que faz com que ele consiga trazer as respostas,
+
+68
+00:03:53.990 --> 00:03:59.810
+inclusive de forma parcial. Aqui tem o fui cobrado e estou fazendo a chamada,
+
+69
+00:03:59.810 --> 00:04:01.190
+um POST no /explain.
+
+70
+00:04:01.780 --> 00:04:03.160
+Quando eu dou enter aqui,
+
+71
+00:04:03.300 --> 00:04:07.200
+o que dá para perceber é que o resultado que eu vou recebendo,
+
+72
+00:04:07.240 --> 00:04:10.380
+ele vai funcionando que nem o chat que a gente está acostumado. Então,
+
+73
+00:04:10.440 --> 00:04:14.100
+eu dou um enter aqui e ele está retornando o tempo.
+
+74
+00:04:14.180 --> 00:04:16.080
+E eu coloquei aqui o tempo total também,
+
+75
+00:04:16.180 --> 00:04:19.420
+que ele demorou para retornar. Então,
+
+76
+00:04:19.500 --> 00:04:22.420
+eu coloquei um tempo total, time_total,
+
+77
+00:04:22.560 --> 00:04:26.420
+aqui no curl para me ajudar, somente para a gente ter uma ideia.
+
+78
+00:04:26.680 --> 00:04:30.620
+Mas o ponto importante aqui é que a gente viu que eu não precisei...
+
+79
+00:04:30.780 --> 00:04:32.900
+Na realidade, esperar tudo para receber o resultado.
+
+80
+00:04:33.180 --> 00:04:40.060
+Eu já fui recebendo o resultado conforme a resposta veio chegando ali para mim,
+
+81
+00:04:40.140 --> 00:04:42.480
+que foi um pouco mais devagar. Ou seja,
+
+82
+00:04:42.700 --> 00:04:44.620
+ele demorou seis segundos agora para responder,
+
+83
+00:04:44.700 --> 00:04:46.780
+aquela hora ele demorou um segundo. Então,
+
+84
+00:04:46.800 --> 00:04:51.300
+a gente consegue ver que as informações vão chegando ali de forma diferente.
+
+85
+00:04:51.600 --> 00:04:55.560
+Fechou? Então, esse é um exemplo básico de streaming e, obviamente,
+
+86
+00:04:55.820 --> 00:04:59.860
+independente do SDK... Se você for trabalhar com uma blockchain,
+
+87
+00:04:59.940 --> 00:05:01.200
+qualquer coisa desse tipo,
+
+88
+00:05:01.320 --> 00:05:02.980
+é o conceito básico.
+
+89
+00:05:03.020 --> 00:05:07.640
+Você recebe chunks e vai retornando o resultado desses chunks ali.
+
+90
+00:05:07.800 --> 00:05:11.580
+E aí vai depender muito do protocolo que você está trabalhando. Nesse caso,
+
+91
+00:05:11.660 --> 00:05:13.380
+eu coloquei aqui que a gente está trabalhando com
+
+92
+00:05:13.380 --> 00:05:16.600
+HTTP mesmo e a gente teve esse resultado. Então,
+
+93
+00:05:16.640 --> 00:05:20.340
+aqui é o segundo exemplo quando a gente trabalha com streaming.
+
+94
+00:05:20.680 --> 00:05:23.880
+O próximo que a gente vai falar é em relação a jobs,
+
+95
+00:05:24.100 --> 00:05:28.200
+ou seja, quando a gente vai trabalhar em background. Então, vamos nessa.
+

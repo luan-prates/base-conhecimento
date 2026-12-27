@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:01.040 --> 00:00:03.100
+Vamos lá, pessoal. Estou de volta aí.
+
+2
+00:00:03.200 --> 00:00:07.220
+Vamos continuar o nosso bloco aqui, o nosso próximo bloco,
+
+3
+00:00:07.220 --> 00:00:11.680
+A implementação de consultas e do nosso OpenTelemetry aqui para a nossa aplicação,
+
+4
+00:00:11.740 --> 00:00:14.280
+que a gente está construindo desde o primeiro módulo. Fechou?
+
+5
+00:00:14.850 --> 00:00:16.450
+Então, vamos continuar aqui.
+
+6
+00:00:17.170 --> 00:00:22.890
+Primeira parte, a gente vai falar aqui um pouco da instrumentação via OpenTelemetry.
+
+7
+00:00:23.210 --> 00:00:26.810
+Então, basicamente, aplicação sem instrumentação nenhuma.
+
+8
+00:00:27.450 --> 00:00:29.650
+Hoje a gente não tem nada de instrumentação lá,
+
+9
+00:00:29.710 --> 00:00:31.330
+a gente não vai conseguir medir nada.
+
+10
+00:00:31.690 --> 00:00:34.490
+Então a gente vai adicionar os traces e métricas via prompt.
+
+11
+00:00:35.610 --> 00:00:38.790
+Então a gente vai criar isso aqui, tá bom?
+
+12
+00:00:39.190 --> 00:00:44.810
+Então o que a gente vai gerar? Traces de spans de cada endpoint.
+
+13
+00:00:45.610 --> 00:00:49.490
+A gente vai gerar as métricas que têm Instagram,
+
+14
+00:00:49.790 --> 00:00:54.590
+lá tem esse counted request e um exporter de OTLP, de collector,
+
+15
+00:00:54.750 --> 00:00:59.260
+que vai para o tempo e prometeu-se aqui. Legal? Então, para rodar,
+
+16
+00:00:59.280 --> 00:01:04.600
+a gente vai enviar o request, ver os spans chegando no coletor. Beleza?
+
+17
+00:01:06.140 --> 00:01:10.460
+Então, aqui a gente tem só mais ou menos um comando que vai listar nosso prompt aqui.
+
+18
+00:01:10.540 --> 00:01:12.940
+Eu vou pegar e mostrar com mais detalhes para vocês aqui.
+
+19
+00:01:13.380 --> 00:01:19.160
+E a gente vai conseguir ver isso acontecendo aqui em tempo real. Ok?
+
+20
+00:01:20.560 --> 00:01:22.540
+Vamos lá. Vamos começar a fazer.
+
+21
+00:01:23.260 --> 00:01:25.860
+Demo 1, gerando o código via OpenTelemetry aqui.
+
+22
+00:01:26.620 --> 00:01:27.780
+A nossa aplicação,
+
+23
+00:01:27.800 --> 00:01:30.600
+a TeamFast API hoje não tem nenhuma instrumentação
+
+24
+00:01:30.600 --> 00:01:32.120
+para a gente conseguir fazer o monitoramento.
+
+25
+00:01:32.300 --> 00:01:36.940
+A gente vai gerar o código do OpenTelemetry via prompt e validar os traces no tempo.
+
+26
+00:01:37.480 --> 00:01:43.820
+Legal? Então a gente vai usar um prompt estruturado do que a gente tem aqui,
+
+27
+00:01:43.960 --> 00:01:49.340
+que eu vou mostrar para vocês, que vai gerar via OpenCode esse arquivo,
+
+28
+00:01:49.380 --> 00:01:53.940
+que é o telemetry.py. Rodar o app.
+
+29
+00:01:54.550 --> 00:02:00.450
+A gente vai subir esse app para dentro do nosso pipeline.
+
+30
+00:02:00.730 --> 00:02:02.010
+Ele vai fazer o deploy.
+
+31
+00:02:02.730 --> 00:02:08.910
+Vai começar a comunicar com o nosso host collector. E o tempo, via Docker Compose,
+
+32
+00:02:09.070 --> 00:02:14.390
+vai receber todas essas... Vai receber todas essas...
+
+33
+00:02:14.390 --> 00:02:17.810
+Como é que eu vou explicar? Todas essas logs. Ok?
+
+34
+00:02:18.450 --> 00:02:24.300
+Enviar o request e verificar lá no tempo e na UI como que está ocorrendo isso. Ok?
+
+35
+00:02:25.920 --> 00:02:29.600
+Nosso namespace aqui, OpenTelemetry, está depreciado,
+
+36
+00:02:29.700 --> 00:02:31.380
+vou usar um OpenTelemetry Instrumentation.
+
+37
+00:02:31.900 --> 00:02:34.600
+Beleza? Esse aqui é só um adendo aqui que a gente tem.
+
+38
+00:02:35.220 --> 00:02:39.480
+Depois disso, vamos usar um curve para fazer a validação do nosso serviço aqui.
+
+39
+00:02:39.940 --> 00:02:45.730
+Legal? Então vamos lá. Vamos na primeira parte aqui. Só um ponto.
+
+40
+00:02:45.890 --> 00:02:47.130
+Antes da gente
+
+41
+00:02:47.130 --> 00:02:53.190
+gerar toda essa stack,
+
+42
+00:02:53.870 --> 00:02:55.490
+que a gente está falando de telemetria aqui,
+
+43
+00:02:55.570 --> 00:03:02.410
+nós vamos primeiro gerar o Docker Compose aqui da nossa stack de observabilidade, ok?
+
+44
+00:03:02.950 --> 00:03:07.230
+Então agora vamos criar aqui o nosso stack de
+
+45
+00:03:07.230 --> 00:03:13.230
+observabilidade antes de criar a instrumentação dentro do nosso aplicativo,
+
+46
+00:03:13.270 --> 00:03:15.370
+instrumentação com OpenTelemetry, ok?
+
+47
+00:03:16.090 --> 00:03:21.110
+Só um ponto, eu comentei que a gente iria gerar alguns Docker Compose,
+
+48
+00:03:21.270 --> 00:03:22.970
+porém a gente vai gerar...
+
+49
+00:03:23.070 --> 00:03:27.370
+manifesto Kubernetes para subir a aplicação dentro do nosso K3d,
+
+50
+00:03:27.490 --> 00:03:29.570
+dentro do nosso Kubernetes, que já está rodando,
+
+51
+00:03:29.610 --> 00:03:33.650
+Ao invés de criar Docker Compose e subir através do Docker, então,
+
+52
+00:03:33.690 --> 00:03:35.890
+a primeira etapa que eu fiz para a gente gerar
+
+53
+00:03:35.890 --> 00:03:41.890
+esses manifestos foi basicamente criar um repositório dedicado para observability.
+
+54
+00:03:42.440 --> 00:03:43.980
+Eu não vou colocar ele dentro da aplicação,
+
+55
+00:03:44.120 --> 00:03:48.800
+vou criar um repositório aqui dedicado e também não vou subir dentro do Git.
+
+56
+00:03:48.940 --> 00:03:51.980
+A gente vai criar um script .sh aqui que vai fazer a
+
+57
+00:03:51.980 --> 00:03:54.400
+subida para a gente de toda a stack de observabilidade.
+
+58
+00:03:54.500 --> 00:03:57.840
+E quem vai gerar essa stack para a gente é a própria generatividade.
+
+59
+00:03:58.280 --> 00:04:00.780
+Então a gente vem aqui dentro de documentos,
+
+60
+00:04:00.780 --> 00:04:04.820
+observability, que foi a pastinha que eu criei. Vamos colocar um open code aqui.
+
+61
+00:04:06.240 --> 00:04:11.280
+Eu tenho um prompt aqui que eu já gerei. Eu vou disponibilizar para vocês aí também.
+
+62
+00:04:11.440 --> 00:04:16.100
+E esse prompt é o prompt que orienta como que vai ser gerada essa stack.
+
+63
+00:04:16.300 --> 00:04:19.340
+Vou pegar o prompt aqui. Deixa eu copiar ele.
+
+64
+00:04:20.270 --> 00:04:27.830
+E vou colar aqui na tela para a gente dar uma lida de como que vai funcionar. Ok? Copiando.
+
+65
+00:04:28.510 --> 00:04:32.270
+E aqui o prompt que a gente vai usar para gerar a nossa stack.
+
+66
+00:04:32.470 --> 00:04:35.010
+Deixa eu dar um zoom aqui para ficar mais visível.
+
+67
+00:04:35.270 --> 00:04:38.970
+Fechar esse aqui que não precisamos. E aqui a gente tem o nosso prompt.
+
+68
+00:04:40.920 --> 00:04:43.300
+Primeiro, vamos gerar os manifestos Kubernetes aqui,
+
+69
+00:04:43.400 --> 00:04:45.200
+que é um stack completo de observabilidade,
+
+70
+00:04:45.200 --> 00:04:47.120
+organizado em dois namespaces.
+
+71
+00:04:47.320 --> 00:04:53.820
+Os manifestos consistem em arquitetura com o módulo final.
+
+72
+00:04:54.540 --> 00:04:58.500
+Então aqui é só uma documentação da aplicação. Arquitetura em dois namespaces,
+
+73
+00:04:58.500 --> 00:05:00.140
+então a gente vai ter o namespace observability,
+
+74
+00:05:00.300 --> 00:05:04.320
+e o namespace OpenMBI, onde a gente vai colocar as partes de Generative AI,
+
+75
+00:05:04.480 --> 00:05:06.300
+e lá dentro a gente vai ter o OpenMBI,
+
+76
+00:05:06.460 --> 00:05:09.900
+MCPO, que faz parte aqui do OpenMBI, o LangFuse,
+
+77
+00:05:09.900 --> 00:05:12.240
+para a observabilidade do LLM, e o LangFuseDB,
+
+78
+00:05:12.420 --> 00:05:15.960
+para suportar o LangFuse aqui. E aqui é o stack de observabilidade,
+
+79
+00:05:16.060 --> 00:05:17.900
+Prometheus, Grafana, Tempo, Loki,
+
+80
+00:05:18.100 --> 00:05:20.780
+e Hotel Collector, que é o hub central ali.
+
+81
+00:05:21.260 --> 00:05:24.580
+Aqui mais alguns detalhes, o prompt vai estar disponível para vocês,
+
+82
+00:05:24.680 --> 00:05:26.240
+vocês podem pegar e ler.
+
+83
+00:05:26.540 --> 00:05:33.040
+Mas basicamente é uma descrição exata do que a gente quer fazer o deploy,
+
+84
+00:05:33.240 --> 00:05:36.060
+do mesmo jeito que a gente vem fazendo nas outras aulas. Então vamos copiar,
+
+85
+00:05:36.120 --> 00:05:38.060
+a gente já está com o open code aberto aqui,
+
+86
+00:05:38.140 --> 00:05:42.160
+vamos pedir para ele gerar essa stack de observabilidade para a gente.
+
+87
+00:05:43.280 --> 00:05:44.960
+Ele vai demorar um pouquinho para gerar,
+
+88
+00:05:45.000 --> 00:05:48.000
+porque ele vai rodar aqui as partes de LLM, pensamento, etc.
+
+89
+00:05:48.420 --> 00:05:52.000
+E assim que ele voltar, eu já faço,
+
+90
+00:05:52.220 --> 00:05:55.200
+assim que ele terminar de gerar, eu já volto aqui com vocês.
+
+91
+00:05:56.080 --> 00:05:59.440
+Ok, terminou de gerar aqui, voltamos aqui.
+
+92
+00:05:59.580 --> 00:06:03.300
+Aqui os arquivos que ele gerou, os manifestos Kubernetes.
+
+93
+00:06:03.960 --> 00:06:08.080
+E a gente tem aqui dentro do nosso repositório, vamos abrir aqui.
+
+94
+00:06:08.200 --> 00:06:11.560
+A gente tem vários arquivos aqui de
+
+95
+00:06:11.560 --> 00:06:15.320
+Manifest Kubernetes e um arquivo de SH,
+
+96
+00:06:15.560 --> 00:06:17.200
+que é o nosso deploy aqui.
+
+97
+00:06:17.560 --> 00:06:20.410
+Legal? Então a gente vai fazer algumas verificações
+
+98
+00:06:20.410 --> 00:06:23.370
+antes de fazer a aplicação e aqui
+
+99
+00:06:23.370 --> 00:06:25.690
+vai aplicar tudo que vai mostrar para a gente
+
+100
+00:06:25.690 --> 00:06:28.510
+as URLs finais aqui dos nossos serviços.
+
+101
+00:06:29.030 --> 00:06:33.930
+Então vamos aplicar o script
+
+102
+00:06:33.930 --> 00:06:38.530
+aqui agora para subir a estrutura. Esse aqui é o prompt, deixa eu fechar ele.
+
+103
+00:06:38.590 --> 00:06:44.050
+Vamos aplicar o script aqui agora para subir a estrutura do nosso observabilidade.
+
+104
+00:06:51.180 --> 00:06:53.440
+fazer a execução desse deploy .sh.
+
+105
+00:06:53.980 --> 00:06:57.300
+Se a gente vier aqui no nosso K9S,
+
+106
+00:06:57.400 --> 00:07:00.320
+onde a gente consegue ver a nossa infraestrutura que está dentro do Kubernetes,
+
+107
+00:07:00.680 --> 00:07:04.000
+a gente consegue ver que só tem aquele que a gente criou lá nas primeiras aulas,
+
+108
+00:07:04.020 --> 00:07:07.960
+que é o demo -app -mba, e está rodando o nosso demo -app aqui.
+
+109
+00:07:08.560 --> 00:07:11.580
+Se a gente vier em namespace, a gente não tem mais nenhum namespace,
+
+110
+00:07:11.600 --> 00:07:15.780
+vai ser criado dois, o open -web -y e o observability,
+
+111
+00:07:16.020 --> 00:07:20.160
+que são os dois namespaces que a gente vai criar. Então, basicamente, a gente vai dar um
+
+112
+00:07:20.160 --> 00:07:23.720
+ponto barra referência
+
+113
+00:07:23.720 --> 00:07:27.570
+k8s deploy .sh.
+
+114
+00:07:28.430 --> 00:07:34.110
+Esse deploy .sh vai fazer todo o deploy para a gente lá dentro do Kubernetes.
+
+115
+00:07:34.570 --> 00:07:37.610
+Fazer as importações das imagens e assim por diante.
+
+116
+00:07:38.440 --> 00:07:40.720
+Então, ele está verificando aqui se está tudo de pé.
+
+117
+00:07:41.100 --> 00:07:44.520
+Vocês podem notar aqui que a gente já tem dois novos namespaces,
+
+118
+00:07:44.560 --> 00:07:45.620
+um de observability.
+
+119
+00:07:46.620 --> 00:07:51.120
+que a gente tem aqui o Grafana, Lock, AutoCollector, Prometheus e o Tempo.
+
+120
+00:07:51.540 --> 00:07:56.960
+E a gente vai ter aqui um OpenWebUI, onde a gente tem Langfuse,
+
+121
+00:07:57.100 --> 00:08:01.420
+LangfuseDB, MCPO, com alguns serviços aqui rodando.
+
+122
+00:08:01.780 --> 00:08:04.320
+E a gente tem aqui o OpenWebUI,
+
+123
+00:08:04.460 --> 00:08:07.760
+com o serviço do OpenWebUI inicializando aqui.
+
+124
+00:08:09.540 --> 00:08:12.540
+Voltando aqui, ele já conseguiu validar tudo para a gente aqui.
+
+125
+00:08:13.120 --> 00:08:15.720
+No final ele tem algumas instruções para a gente conseguir
+
+126
+00:08:15.720 --> 00:08:22.040
+mapear a entrada nos serviços
+
+127
+00:08:22.040 --> 00:08:23.660
+dentro da nossa máquina local.
+
+128
+00:08:24.040 --> 00:08:26.980
+Legal? Então ele só dá essas instruções aqui para
+
+129
+00:08:26.980 --> 00:08:29.920
+colocar lá dentro do nosso ETC Hosts aí.
+
+130
+00:08:30.960 --> 00:08:34.180
+Beleza? Então vamos tentar aqui entrar no Grafana.
+
+131
+00:08:34.320 --> 00:08:40.030
+Vamos dar o Open aqui e a gente já tem o Grafana aqui pronto para uso. Ok?
+
+132
+00:08:40.680 --> 00:08:44.620
+Vamos tentar entrar aqui no OpenRBY, que é o que tem interface.
+
+133
+00:08:45.000 --> 00:08:49.000
+E a gente já tem o OpenRBY aqui pronto para uso também.
+
+134
+00:08:49.060 --> 00:08:55.120
+Tudo deployado lá dentro do nosso cluster Kubernetes.
+
+135
+00:08:55.940 --> 00:08:59.860
+Fechou? Então agora a gente vai fazer a geração.
+
+136
+00:08:59.860 --> 00:09:05.740
+A gente já tem toda a infraestrutura aqui de observabilidade criada.
+
+137
+00:09:05.820 --> 00:09:09.120
+Então agora a gente vai fazer a criação do nosso...
+
+138
+00:09:10.170 --> 00:09:15.410
+do nosso... da nossa telemetria dentro do app. Ok?
+
+139
+00:09:15.730 --> 00:09:19.310
+Vamos lá. A gente está aqui na branch main. Legal.
+
+140
+00:09:19.930 --> 00:09:22.670
+Vamos aqui dentro do nosso terminal.
+
+141
+00:09:23.090 --> 00:09:26.030
+A gente está aqui dentro do nosso repositório do app API.
+
+142
+00:09:26.610 --> 00:09:29.710
+Vamos aqui dar um open code.
+
+143
+00:09:31.350 --> 00:09:34.410
+Fechou? Temos um prompt aqui já pronto, né?
+
+144
+00:09:34.970 --> 00:09:38.950
+Como tudo que a gente está gerando aqui, a gente está gerando com um prompt.
+
+145
+00:09:39.610 --> 00:09:42.230
+Então a gente já tem um prompt aqui pronto já de instrumentação,
+
+146
+00:09:42.310 --> 00:09:46.370
+vou copiar ele aqui, um minutinho,
+
+147
+00:09:46.910 --> 00:09:52.870
+ok, prompt aqui copiado, se a gente vier aqui no nosso terminal,
+
+148
+00:09:53.070 --> 00:09:54.790
+esse aqui é o observability,
+
+149
+00:09:54.850 --> 00:09:58.610
+vamos aqui no terminal, terminal não né, no VS Code do nosso app,
+
+150
+00:09:58.750 --> 00:10:02.030
+e aqui a gente já tem todas as regras
+
+151
+00:10:02.030 --> 00:10:08.750
+De criação da nossa instrumentação para a gente conseguir ver.
+
+152
+00:10:09.180 --> 00:10:14.180
+Esses logs caindo lá dentro dos nossos serviços de observabilidade. Ok?
+
+153
+00:10:14.840 --> 00:10:19.060
+Minimizei aqui. Deixa eu dar um view. Vou de Apric.
+
+154
+00:10:19.220 --> 00:10:22.680
+Aqui a gente consegue ver melhor. Vamos criar cinco arquivos, né?
+
+155
+00:10:22.740 --> 00:10:27.740
+Um app telemetry. A gente vai criar também alguns testes desse telemetry.
+
+156
+00:10:27.820 --> 00:10:30.980
+A gente vai criar, fazer alguns ajustes na main.
+
+157
+00:10:31.510 --> 00:10:33.490
+Vamos criar um validate author aqui,
+
+158
+00:10:33.550 --> 00:10:36.330
+que é uma nova etapa do nosso workflow que vai fazer o deploy,
+
+159
+00:10:36.430 --> 00:10:38.950
+que ele vai validar se o OpenTelemetry está de pé.
+
+160
+00:10:39.430 --> 00:10:43.550
+E mais algumas coisinhas aqui. Vamos fazer um lint do código, etc.
+
+161
+00:10:44.190 --> 00:10:50.630
+Beleza? Então, vamos fazer a criação dessa stack aqui dentro do nosso OpenCode.
+
+162
+00:10:51.610 --> 00:10:53.170
+Copiado aqui o prompt colado.
+
+163
+00:10:53.770 --> 00:10:56.050
+Vamos esperar gerar. Assim que gerar,
+
+164
+00:10:56.050 --> 00:10:59.910
+eu já volto para a gente dar continuidade. Vou dar um pause aqui.
+
+165
+00:11:00.500 --> 00:11:05.700
+para a gente conseguir ganhar tempo aí nas nossas aulas.
+
+166
+00:11:07.040 --> 00:11:09.160
+Então, pessoal, voltamos aqui.
+
+167
+00:11:11.830 --> 00:11:15.090
+Criamos os arquivos, né? Criamos um app Telemetry Key,
+
+168
+00:11:15.150 --> 00:11:19.270
+onde tem todas as configurações para telemetria da nossa aplicação App API.
+
+169
+00:11:19.770 --> 00:11:22.490
+Fizemos algumas atualizações no main para fazer a
+
+170
+00:11:22.490 --> 00:11:29.440
+atualização para envio da telemetria para o OpenTelemetry, ok?
+
+171
+00:11:30.310 --> 00:11:33.530
+Foi adicionado aqui os requirements,
+
+172
+00:11:33.970 --> 00:11:37.550
+o Dockerfile foi ajustado com as variáveis de ambiente.
+
+173
+00:11:38.110 --> 00:11:44.130
+Criamos aqui um arquivo Python de teste e um YAML aqui,
+
+174
+00:11:44.170 --> 00:11:47.470
+que é o nosso fluxo para fazer o teste do OpenTelemetry. Então,
+
+175
+00:11:47.470 --> 00:11:53.770
+se a gente vier aqui no nosso projeto, a gente tem o ValidateAuto aqui criado,
+
+176
+00:11:53.810 --> 00:11:58.710
+que o Job lá criou para a gente, o prompt.
+
+177
+00:11:59.390 --> 00:12:03.910
+A gente tem o main criado, a gente tem um arquivo aqui .main criado,
+
+178
+00:12:03.950 --> 00:12:09.290
+ajustado na verdade, que já existia. O arquivo telemetry foi criado aqui, ok?
+
+179
+00:12:09.840 --> 00:12:13.760
+E a gente tem aqui uma parte de teste, que é o teste de alter instrumentation,
+
+180
+00:12:13.840 --> 00:12:18.560
+ok? Que vai fazer os testes iniciais ali do funcionamento do OpenTelemetry,
+
+181
+00:12:18.620 --> 00:12:23.840
+legal? Então agora vamos adicionar esses caras aqui na nossa main,
+
+182
+00:12:24.000 --> 00:12:25.280
+na nossa branch principal.
+
+183
+00:12:26.070 --> 00:12:29.210
+E vamos fazer o deploy dele aqui no ambiente,
+
+184
+00:12:29.590 --> 00:12:32.130
+no nosso ambiente do Kubernetes e
+
+185
+00:12:32.130 --> 00:12:38.370
+ver essas telemetrias chegando lá no OpenTelemetry,
+
+186
+00:12:38.510 --> 00:12:43.110
+através do Grafana a gente vai conseguir enxergar esses logs chegando lá.
+
+187
+00:12:43.170 --> 00:12:46.310
+Por enquanto a gente vai ter logs chegando através do Grafana.
+
+188
+00:12:47.210 --> 00:12:54.010
+Então, como antes, a gente vai vir aqui e dar um git add ponto, git commit "-n",
+
+189
+00:12:55.030 --> 00:13:00.850
+Adicionando observabilidade no serviço de app API. Git.
+
+190
+00:13:02.230 --> 00:13:12.330
+Checkout. Faltou checkout, né? Checkout. Adicionando. Adicionando. Observabilidade.
+
+191
+00:13:12.910 --> 00:13:15.590
+App API. Ok?
+
+192
+00:13:18.070 --> 00:13:21.670
+Adicionando. Ok. Certinho. Aqui já está feito o git add.
+
+193
+00:13:24.390 --> 00:13:27.250
+O checkout também. Agora a gente vai dar um git push.
+
+194
+00:13:28.010 --> 00:13:33.450
+Vamos fazer um ajuste aqui. Git push, origem e o nome da branch nossa.
+

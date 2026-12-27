@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:01.010 --> 00:00:02.570
+Olá pessoal, tudo bem?
+
+2
+00:00:02.950 --> 00:00:05.210
+No vídeo anterior a gente implementou o primeiro
+
+3
+00:00:05.210 --> 00:00:07.950
+cache exato no nosso analisador de tickets.
+
+4
+00:00:08.150 --> 00:00:11.650
+A aplicação passou a olhar para o cache antes de chamar IA.
+
+5
+00:00:11.750 --> 00:00:13.850
+Se a mesma mensagem aparecesse de novo,
+
+6
+00:00:13.910 --> 00:00:18.490
+a resposta vinha do cache e o contador de chamadas para o modelo ali não aumentava.
+
+7
+00:00:18.610 --> 00:00:21.690
+E isso já mostrou o primeiro ganho e agora a gente
+
+8
+00:00:21.690 --> 00:00:25.910
+precisa corrigir uma simplificação que a gente fez de propósito. Até agora,
+
+9
+00:00:25.990 --> 00:00:30.170
+a chave de cache está muito dependente da mensagem do usuário.
+
+10
+00:00:30.560 --> 00:00:32.100
+A gente normaliza o texto,
+
+11
+00:00:32.300 --> 00:00:36.280
+gera uma chave e usa aquilo para decidir se a resposta pode ser reaproveitada.
+
+12
+00:00:36.480 --> 00:00:40.040
+Para a primeira versão, tudo bem. Mas em uma aplicação real,
+
+13
+00:00:40.220 --> 00:00:42.880
+a resposta da IA não depende só da mensagem.
+
+14
+00:00:43.000 --> 00:00:48.180
+Ela depende do prompt utilizado, depende das regras de classificação,
+
+15
+00:00:48.220 --> 00:00:54.000
+depende do modelo ou pelo menos da capacidade do modelo que você escolheu usar.
+
+16
+00:00:54.480 --> 00:00:58.780
+E pode depender de qualquer contexto relevante que entrou naquela chamada.
+
+17
+00:00:58.940 --> 00:01:03.480
+Então, quando a gente fala em fingerprint, a ideia é justamente essa,
+
+18
+00:01:03.560 --> 00:01:07.580
+criar uma assinatura do contexto que gerou aquela resposta.
+
+19
+00:01:08.040 --> 00:01:12.980
+Não é só perguntar, essa mensagem já apareceu antes? A pergunta melhor é,
+
+20
+00:01:13.100 --> 00:01:17.980
+essa mensagem já apareceu antes dentro do mesmo contexto de execução?
+
+21
+00:01:18.540 --> 00:01:22.600
+Vamos voltar para o nosso analisador de ticket. Imagine que hoje...
+
+22
+00:01:22.720 --> 00:01:25.300
+o prompt classifique o ticket em billing,
+
+23
+00:01:25.540 --> 00:01:29.060
+technical support, account, cancellation e order.
+
+24
+00:01:29.280 --> 00:01:33.760
+A aplicação chama o modelo e classifica a mensagem e salva no cache.
+
+25
+00:01:34.000 --> 00:01:36.700
+Agora imagina que amanhã eu melhoro o prompt.
+
+26
+00:01:36.880 --> 00:01:40.680
+Talvez eu deixe mais claro quando algo deve ser
+
+27
+00:01:40.680 --> 00:01:43.180
+billing e quando algo deve ser cancellation.
+
+28
+00:01:43.540 --> 00:01:46.940
+Ou talvez eu mude uma regra e digo que pedidos
+
+29
+00:01:46.940 --> 00:01:49.920
+de reembolso não devem mais cair como cobrança,
+
+30
+00:01:50.020 --> 00:01:52.100
+mas em algum outro tipo de atendimento.
+
+31
+00:01:52.650 --> 00:01:56.230
+A mensagem do usuário pode ser exatamente a mesma,
+
+32
+00:01:56.390 --> 00:01:59.450
+mas o comportamento esperado da aplicação mudou.
+
+33
+00:01:59.490 --> 00:02:03.530
+Se a chave de cache só usa o texto normalizado,
+
+34
+00:02:03.770 --> 00:02:08.650
+a aplicação pode continuar retornando uma resposta antiga,
+
+35
+00:02:08.670 --> 00:02:11.410
+criada com uma versão anterior do prompt.
+
+36
+00:02:12.010 --> 00:02:16.750
+Tecnicamente, o cache funcionou, arquiteturalmente, ele errou. Por isso,
+
+37
+00:02:16.810 --> 00:02:21.650
+a gente começa a colocar versão nova na chave, algo como...
+
+38
+00:02:21.870 --> 00:02:24.850
+Uma cache key é igual a um hash que tem um
+
+39
+00:02:24.850 --> 00:02:27.390
+prompt version mais rules version
+
+40
+00:02:27.390 --> 00:02:32.810
+mais model capability mais normalized text.
+
+41
+00:02:33.370 --> 00:02:38.910
+Então, o prompt version representa a versão do prompt que gerou a resposta.
+
+42
+00:02:39.310 --> 00:02:44.090
+O rules version representa a versão das regras que a aplicação está utilizando.
+
+43
+00:02:44.230 --> 00:02:51.140
+O model capability representa o tipo de modelo ou capacidade esperada. naquele fluxo.
+
+44
+00:02:51.140 --> 00:02:57.360
+E o normalized text continua sendo a entrada do usuário num formato previsível.
+
+45
+00:02:57.560 --> 00:03:03.560
+Com isso, se eu mudar o prompt, a chave muda. Se eu mudar a regra, a chave vai mudar.
+
+46
+00:03:03.620 --> 00:03:06.640
+Se eu decidir que aquele fluxo agora precisa de outro tipo de modelo,
+
+47
+00:03:06.920 --> 00:03:11.100
+a chave também vai mudar. E esse é um detalhe importante.
+
+48
+00:03:11.440 --> 00:03:14.500
+O fingerprint não é só gerar uma string bonita.
+
+49
+00:03:15.040 --> 00:03:17.660
+Ele é uma forma de evitar que a aplicação
+
+50
+00:03:17.660 --> 00:03:20.960
+misture respostas que parecem iguais por fora,
+
+51
+00:03:21.040 --> 00:03:24.580
+Mas que foram produzidas em condições diferentes.
+
+52
+00:03:25.100 --> 00:03:28.300
+Também não precisa complicar demais. Nessa etapa,
+
+53
+00:03:28.340 --> 00:03:32.040
+a gente não vai criar um sistema sofisticado de versionamento de prompt.
+
+54
+00:03:32.240 --> 00:03:35.340
+Vamos apenas deixar essas versões mais explícitas
+
+55
+00:03:35.340 --> 00:03:37.540
+no código para mostrar o princípio.
+
+56
+00:03:37.540 --> 00:03:41.720
+Algo como prompt v1, rules v1 e fastmod.
+
+57
+00:03:41.900 --> 00:03:45.010
+Depois, quando... uma dessas partes mudar,
+
+58
+00:03:45.230 --> 00:03:48.570
+a própria chave do cache tem que mudar naturalmente.
+
+59
+00:03:48.750 --> 00:03:51.890
+Isso torna a invalidação mais previsível,
+
+60
+00:03:51.910 --> 00:03:53.550
+em vez de precisar apagar
+
+61
+00:03:53.550 --> 00:03:59.650
+manualmente tudo que o prompt muda,
+
+62
+00:03:59.650 --> 00:04:05.150
+você simplesmente vai lá e muda a versão. O cache antigo continua armazenado,
+
+63
+00:04:05.190 --> 00:04:07.910
+mas deixa de ser usado por aquele fluxo novo.
+
+64
+00:04:08.490 --> 00:04:11.810
+Essa é uma diferença importante entre cache, vamos dizer,
+
+65
+00:04:11.910 --> 00:04:16.630
+ingênuo e cache pensado para aplicação com IA. O cache mais ingênuo,
+
+66
+00:04:16.630 --> 00:04:19.570
+ele olha só para a entrada. O cache com fingerprint,
+
+67
+00:04:19.970 --> 00:04:23.650
+ele olha para a entrada e para o contexto que dá significado à resposta.
+
+68
+00:04:24.030 --> 00:04:29.290
+No próximo vídeo prático, a gente vai evoluir o projeto para fazer exatamente isso.
+
+69
+00:04:29.450 --> 00:04:32.650
+Sair de uma chave baseada só na mensagem normalizada
+
+70
+00:04:32.650 --> 00:04:35.650
+e passar a gerar a chave considerando,
+
+71
+00:04:35.950 --> 00:04:40.990
+Prompt Version, Rules Version e Model Capability e o texto normalizado.
+
+72
+00:04:41.190 --> 00:04:42.270
+Então, vamos nessa.
+

@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:01.390 --> 00:00:06.450
+Olá pessoal, tudo bem? Nesse capítulo a gente vai começar a falar sobre RAG.
+
+2
+00:00:06.550 --> 00:00:08.470
+E se você nunca ouviu esse termo,
+
+3
+00:00:08.470 --> 00:00:12.030
+não tem problema, porque a ideia aqui é construir o raciocínio do zero.
+
+4
+00:00:12.410 --> 00:00:13.930
+Antes de falar o nome técnico,
+
+5
+00:00:14.030 --> 00:00:15.670
+vamos pensar em um problema bem comum.
+
+6
+00:00:16.130 --> 00:00:19.700
+Imagine que você tem uma aplicação com IA... Pode ser um chat de suporte,
+
+7
+00:00:19.740 --> 00:00:24.120
+um assistente interno para funcionários, uma ferramenta para responder dúvidas,
+
+8
+00:00:24.120 --> 00:00:27.420
+qualquer coisa, uma base de conhecimento de um produto, por exemplo.
+
+9
+00:00:28.080 --> 00:00:32.140
+Agora, o grande ponto é o seguinte, imagine que um usuário pergunta,
+
+10
+00:00:32.440 --> 00:00:34.880
+qual é o prazo de reembolso para o plano Enterprise?
+
+11
+00:00:35.360 --> 00:00:37.140
+A primeira reação pode ser, bom,
+
+12
+00:00:37.280 --> 00:00:39.620
+eu mando essa pergunta para o modelo e ele vai responder.
+
+13
+00:00:39.900 --> 00:00:41.840
+Só que a gente tem um problema muito claro.
+
+14
+00:00:42.220 --> 00:00:46.820
+O modelo não conhece a regra de negócio especificamente da sua empresa.
+
+15
+00:00:47.060 --> 00:00:49.240
+Ela sabe o que é um plano, ela sabe o que é Enterprise,
+
+16
+00:00:49.540 --> 00:00:52.740
+mas ela não sabe qual é a política específica da sua empresa.
+
+17
+00:00:53.040 --> 00:00:58.140
+E talvez essa regra esteja num documento interno, ela pode estar numa página de FAQ,
+
+18
+00:00:58.160 --> 00:01:02.100
+num banco de dados, numa política comercial no Notion. Não interessa.
+
+19
+00:01:02.100 --> 00:01:06.280
+O grande ponto é que essa informação existe e ela está fora do modelo.
+
+20
+00:01:06.340 --> 00:01:08.880
+O modelo não foi treinado com essa informação.
+
+21
+00:01:09.510 --> 00:01:13.330
+E esse é o ponto onde o RAG começa a fazer sentido.
+
+22
+00:01:13.630 --> 00:01:16.630
+RAG significa Retrieval Augmented Generation.
+
+23
+00:01:17.110 --> 00:01:18.670
+Traduzindo de uma forma simples,
+
+24
+00:01:18.830 --> 00:01:22.630
+é uma geração aumentada por recuperação de informação.
+
+25
+00:01:23.640 --> 00:01:28.520
+Vamos lá, vamos quebrar isso. Retrieval é a parte de recuperação da informação.
+
+26
+00:01:28.980 --> 00:01:33.280
+A aplicação recebe uma pergunta e antes de pedir para o modelo responder,
+
+27
+00:01:33.580 --> 00:01:37.420
+ela procura em uma base externa quais os documentos,
+
+28
+00:01:37.420 --> 00:01:41.800
+trechos ou informações parecem relevantes para aquela pergunta.
+
+29
+00:01:42.320 --> 00:01:45.160
+O augmented significa que a resposta do
+
+30
+00:01:45.160 --> 00:01:49.560
+modelo vai ser aumentada com esse contexto externo.
+
+31
+00:01:49.830 --> 00:01:53.610
+O modelo não vai responder só com o conhecimento geral que ele tem.
+
+32
+00:01:53.710 --> 00:01:57.950
+Ele vai receber informações específicas que a aplicação encontrou.
+
+33
+00:01:58.030 --> 00:02:03.210
+E o generation é a parte final onde o modelo gera a resposta para o usuário.
+
+34
+00:02:03.290 --> 00:02:06.570
+Então, em vez de a gente simplesmente fazer isso,
+
+35
+00:02:06.690 --> 00:02:11.210
+o usuário pergunta, o modelo responde, a gente passa a ter algo mais ou menos assim.
+
+36
+00:02:11.610 --> 00:02:15.030
+O usuário pergunta, a aplicação busca o contexto relevante,
+
+37
+00:02:15.110 --> 00:02:18.730
+a aplicação monta um prompt com esse contexto e
+
+38
+00:02:18.730 --> 00:02:21.890
+o modelo responde com base nesse contexto.
+
+39
+00:02:22.190 --> 00:02:24.690
+Essa é a ideia central do RAG.
+
+40
+00:02:24.710 --> 00:02:27.030
+O modelo não está aprendendo.
+
+41
+00:02:27.110 --> 00:02:32.710
+Aqueles documentos de forma permanente estão sendo montados...
+
+42
+00:02:33.050 --> 00:02:36.110
+ali em tempo real na hora que a pergunta,
+
+43
+00:02:36.290 --> 00:02:38.810
+entre aspas, foi feita. Então,
+
+44
+00:02:38.930 --> 00:02:42.430
+a gente não está fazendo ali um fine tuning do modelo.
+
+45
+00:02:42.650 --> 00:02:48.050
+A gente apenas está recuperando as informações no momento da
+
+46
+00:02:48.050 --> 00:02:52.530
+pergunta e entregando essas informações para o modelo usar na resposta.
+
+47
+00:02:52.890 --> 00:02:55.070
+É como se a aplicação dissesse para o modelo,
+
+48
+00:02:55.290 --> 00:02:57.110
+olha, antes de responder...
+
+49
+00:02:57.340 --> 00:03:00.720
+Considere esses trechos aqui porque eles são os trechos mais
+
+50
+00:03:00.720 --> 00:03:04.340
+relevantes que eu encontrei na nossa base interna.
+
+51
+00:03:04.360 --> 00:03:06.920
+E isso muda bastante a arquitetura da aplicação,
+
+52
+00:03:07.000 --> 00:03:09.420
+porque agora não basta mais chamar o modelo.
+
+53
+00:03:09.600 --> 00:03:12.900
+A aplicação precisa ter uma base de conhecimento,
+
+54
+00:03:12.960 --> 00:03:15.680
+precisa preparar essa base.
+
+55
+00:03:16.030 --> 00:03:20.450
+E a gente precisa também dividir esses documentos,
+
+56
+00:03:20.470 --> 00:03:23.890
+a gente precisa criar uma forma de buscar os trechos certos,
+
+57
+00:03:23.890 --> 00:03:27.090
+a gente também precisa selecionar o que vai entrar no
+
+58
+00:03:27.090 --> 00:03:31.550
+contexto e também decidir como o modelo deve responder.
+
+59
+00:03:31.950 --> 00:03:35.810
+Então o RAG não é simplesmente uma feature, RAG é um pipeline.
+
+60
+00:03:36.150 --> 00:03:39.630
+Existe uma parte que acontece antes da pergunta do usuário,
+
+61
+00:03:39.710 --> 00:03:43.870
+essa parte prepara os documentos, a gente chama isso de ingestão.
+
+62
+00:03:44.190 --> 00:03:47.330
+É onde a aplicação lê os arquivos, extrai conteúdo,
+
+63
+00:03:47.810 --> 00:03:49.350
+quebra em pedaços menores,
+
+64
+00:03:49.430 --> 00:03:52.690
+guarda os metadados e indexa essas informações para a busca.
+
+65
+00:03:52.850 --> 00:03:56.430
+E existe uma parte que acontece na hora da pergunta.
+
+66
+00:03:56.690 --> 00:04:00.670
+A aplicação recebe a pergunta, busca os trechos relevantes,
+
+67
+00:04:00.690 --> 00:04:04.010
+monta o contexto, chama o modelo e devolve a resposta.
+
+68
+00:04:04.670 --> 00:04:06.390
+Essa separação é muito importante,
+
+69
+00:04:06.590 --> 00:04:09.130
+porque muita gente pensa que RAG é só colocar
+
+70
+00:04:09.130 --> 00:04:11.490
+dados num banco vetorial no meio da aplicação.
+
+71
+00:04:11.630 --> 00:04:14.450
+Mas o banco vetorial é apenas uma peça.
+
+72
+00:04:14.510 --> 00:04:19.350
+O mais importante é entender o fluxo arquitetural. Se a ingestão for ruim...
+
+73
+00:04:19.480 --> 00:04:21.860
+a busca tende a ser ruim. Se a busca for ruim,
+
+74
+00:04:22.000 --> 00:04:24.920
+o contexto enviado ao modelo também tende a ser ruim.
+
+75
+00:04:25.080 --> 00:04:26.820
+E se o contexto também for ruim,
+
+76
+00:04:26.960 --> 00:04:32.140
+a resposta final pode sair errada, mesmo usando um modelo excelente.
+
+77
+00:04:32.240 --> 00:04:35.200
+Então, a qualidade do RAG não depende só do modelo,
+
+78
+00:04:35.320 --> 00:04:38.560
+depende de como a aplicação recupera o contexto.
+
+79
+00:04:39.020 --> 00:04:41.280
+E nesse capítulo,
+
+80
+00:04:41.340 --> 00:04:46.040
+a gente vai começar a construir um projeto prático para enxergar tudo isso.
+
+81
+00:04:46.380 --> 00:04:49.620
+Vai ser uma espécie de um chat com uma base interna. No começo,
+
+82
+00:04:49.680 --> 00:04:53.820
+a gente vai perguntar para o modelo sem RAG para ver o problema e depois
+
+83
+00:04:53.820 --> 00:04:55.900
+a gente vai colocar um documento inteiro no
+
+84
+00:04:55.900 --> 00:04:58.080
+prompt para entender como isso funciona.
+
+85
+00:04:58.360 --> 00:05:00.960
+E quando começar a ficar mais limitado,
+
+86
+00:05:01.020 --> 00:05:06.880
+a gente vai criar um pipeline de RAG utilizando documentos ali em Markdown.
+
+87
+00:05:07.180 --> 00:05:10.800
+Usando o Langchain, Postgres, PG Vector. E, no final das contas,
+
+88
+00:05:10.820 --> 00:05:14.380
+o nosso objetivo é ter uma aplicação onde o usuário faz a pergunta,
+
+89
+00:05:14.600 --> 00:05:17.760
+o sistema busca os trechos relevantes dos documentos,
+
+90
+00:05:17.780 --> 00:05:21.740
+responde com base nesses trechos e mostra ali as fontes usadas.
+
+91
+00:05:22.020 --> 00:05:23.620
+Então, nessa primeira aula,
+
+92
+00:05:23.760 --> 00:05:25.280
+guarda a ideia principal.
+
+93
+00:05:25.740 --> 00:05:30.520
+RAG é uma arquitetura para conectar um modelo de linguagem a conhecimento externo.
+
+94
+00:05:30.580 --> 00:05:35.320
+Ele permite que a aplicação recupere informações relevantes e entregue...
+
+95
+00:05:35.470 --> 00:05:37.850
+esse contexto para o modelo responder melhor.
+
+96
+00:05:38.050 --> 00:05:39.070
+No próximo vídeo,
+
+97
+00:05:39.210 --> 00:05:42.610
+a gente vai aprofundar o problema que o RAG resolve e
+
+98
+00:05:42.610 --> 00:05:46.750
+por que isso virou uma peça tão importante nas aplicações com IA.
+
+99
+00:05:46.830 --> 00:05:47.990
+Então, vamos nessa!
+

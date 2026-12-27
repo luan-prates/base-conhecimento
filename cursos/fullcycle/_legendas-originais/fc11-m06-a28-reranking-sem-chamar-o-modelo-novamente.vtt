@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:04.220
+Bom, pessoal, no vídeo anterior,
+
+2
+00:00:04.400 --> 00:00:08.360
+o que aconteceu que eu falei para vocês e eu queria deixar mais claro,
+
+3
+00:00:08.360 --> 00:00:10.100
+como se fosse um parênteses aqui,
+
+4
+00:00:10.220 --> 00:00:15.880
+é falar sobre re-ranking chamando o modelo. O que significa, pessoal?
+
+5
+00:00:17.260 --> 00:00:21.120
+Toda vez, nesses exemplos que a gente fez de forma didática,
+
+6
+00:00:21.260 --> 00:00:24.840
+a gente está chamando o processo de re-ranking.
+
+7
+00:00:24.940 --> 00:00:28.580
+Ou seja, esse processo de re-ranking está chamando o modelo.
+
+8
+00:00:29.010 --> 00:00:33.590
+Mas essa, de forma geral, não é a única forma de fazer. Na prática,
+
+9
+00:00:33.750 --> 00:00:38.510
+re-ranking significa simplesmente reordenar ou selecionar
+
+10
+00:00:38.510 --> 00:00:41.110
+melhor os candidatos depois da primeira busca.
+
+11
+00:00:41.310 --> 00:00:43.730
+Isso pode acontecer de várias maneiras.
+
+12
+00:00:43.950 --> 00:00:48.250
+A forma mais simples é usar o próprio score da busca vetorial.
+
+13
+00:00:48.510 --> 00:00:54.230
+A gente busca, por exemplo, 20 chunks mais parecidos e pega os quatro primeiros.
+
+14
+00:00:54.330 --> 00:00:58.030
+Isso é fácil, barato e rápido, mas tem uma limitação.
+
+15
+00:00:58.370 --> 00:01:01.930
+Se a busca vetorial já trouxe resultados genéricos no topo,
+
+16
+00:01:01.930 --> 00:01:05.170
+a gente só está confiando mesmo no ranking inicial.
+
+17
+00:01:05.850 --> 00:01:11.350
+Agora, uma outra alternativa é usar algo chamado de MMR,
+
+18
+00:01:11.830 --> 00:01:14.570
+que é Maximal Marginal Relevance.
+
+19
+00:01:14.690 --> 00:01:21.590
+A ideia do MMR é equilibrar a relevância e diversidade. Então,
+
+20
+00:01:21.630 --> 00:01:26.510
+em vez de eu trazer quatro chunks praticamente iguais sobre o mesmo ponto,
+
+21
+00:01:27.020 --> 00:01:30.660
+ele tenta trazer quatro chunks, por exemplo, relevantes,
+
+22
+00:01:30.660 --> 00:01:34.120
+mas menos repetidos entre si. Então,
+
+23
+00:01:34.160 --> 00:01:38.280
+isso ajuda quando a pergunta precisa de um contexto mais amplo. Por exemplo,
+
+24
+00:01:38.520 --> 00:01:42.660
+suporte enterprise envolvendo P1, canais,
+
+25
+00:01:42.660 --> 00:01:45.700
+escalonamento e gerente de conta.
+
+26
+00:01:47.240 --> 00:01:53.840
+Também dá para a gente fazer o re-ranking utilizando busca lexical. Ou seja,
+
+27
+00:01:53.940 --> 00:01:59.530
+nesse caso, a gente usa uma busca... textual tradicional, como um full text search,
+
+28
+00:01:59.750 --> 00:02:05.290
+por exemplo, no Postgres, para valorizar os termos exatos. Então,
+
+29
+00:02:05.410 --> 00:02:08.130
+isso é muito útil em bases como a nossa,
+
+30
+00:02:08.210 --> 00:02:14.410
+que tem termos como P1, P2, P3, SSO, SCIM,
+
+31
+00:02:14.410 --> 00:02:19.130
+Open Telemetry, 99%, PRO, Starter, Enterprise.
+
+32
+00:02:19.530 --> 00:02:21.830
+Às vezes, o termo literal...
+
+33
+00:02:22.070 --> 00:02:25.410
+é mais importante do que a similaridade semântica.
+
+34
+00:02:25.670 --> 00:02:31.070
+E uma evolução natural disso é a busca híbrida.
+
+35
+00:02:31.130 --> 00:02:36.110
+A aplicação roda uma busca vetorial e uma busca textual.
+
+36
+00:02:36.170 --> 00:02:38.550
+Depois combina os rankings.
+
+37
+00:02:38.910 --> 00:02:44.530
+E um método comum para isso é chamado de RRF,
+
+38
+00:02:44.690 --> 00:02:48.410
+que significa Reciprocal Rank Fusion.
+
+39
+00:02:49.020 --> 00:02:55.340
+Onde os documentos bem posicionados em diferentes buscas ganham mais relevância.
+
+40
+00:02:55.480 --> 00:02:58.600
+Isso costuma ser muito forte em RAG real,
+
+41
+00:02:58.760 --> 00:03:03.600
+porque une o significado com a precisão do termo.
+
+42
+00:03:03.800 --> 00:03:09.600
+E outra opção simples também é aplicar boosts por metadados.
+
+43
+00:03:09.780 --> 00:03:11.400
+Então, se o query planner,
+
+44
+00:03:11.660 --> 00:03:17.360
+por exemplo, identificou que a pergunta é sobre SLA e plano enterprise,
+
+45
+00:03:18.120 --> 00:03:23.100
+a aplicação pode aumentar a prioridade de chunks com
+
+46
+00:03:23.100 --> 00:03:28.700
+doc type SLA e plan interface ou plan igual a all,
+
+47
+00:03:28.820 --> 00:03:31.140
+por exemplo. Isso não usa o outro modelo.
+
+48
+00:03:31.360 --> 00:03:36.020
+É uma regra arquitetural em cima dos metadados que a gente já tem.
+
+49
+00:03:36.360 --> 00:03:42.320
+E também existe ainda o cross encoder re-ranking.
+
+50
+00:03:43.050 --> 00:03:45.650
+Aqui a gente não chama o modelo de chat,
+
+51
+00:03:45.850 --> 00:03:50.770
+Mas a gente usa um modelo especializado em relevância.
+
+52
+00:03:50.930 --> 00:03:56.350
+Ele recebe a pergunta de cada chunk candidato e devolve uma pontuação.
+
+53
+00:03:56.970 --> 00:04:02.270
+Normalmente ele é mais preciso, mas adiciona custo e latência.
+
+54
+00:04:02.410 --> 00:04:06.710
+Esse re-ranker pode ser uma API externa ou até um modelo local,
+
+55
+00:04:06.890 --> 00:04:10.960
+dependendo da arquitetura. Então, quando eu digo re-ranking,
+
+56
+00:04:11.000 --> 00:04:15.440
+eu não quero que você pense apenas em chamar LLM novamente.
+
+57
+00:04:15.640 --> 00:04:19.340
+Esse é um caminho possível, mas não é obrigatório.
+
+58
+00:04:19.400 --> 00:04:22.420
+A ideia principal é separar duas etapas.
+
+59
+00:04:22.580 --> 00:04:25.440
+Primeiro, a busca inicial e encontro dos candidatos.
+
+60
+00:04:25.480 --> 00:04:29.020
+Depois, uma segunda estratégia é escolher quais candidatos
+
+61
+00:04:29.020 --> 00:04:31.000
+realmente merecem entrar no contexto final.
+
+62
+00:04:31.260 --> 00:04:33.720
+No nosso projeto, usar...
+
+63
+00:04:33.900 --> 00:04:36.540
+o modelo para re-ranking é didático,
+
+64
+00:04:36.580 --> 00:04:39.480
+porque a gente já está trabalhando ali com structured
+
+65
+00:04:39.480 --> 00:04:43.040
+output e a gente consegue visualizar a decisão.
+
+66
+00:04:43.160 --> 00:04:49.580
+Mas em produção, essa etapa poderia ser substituída por MMR, busca lexical,
+
+67
+00:04:49.760 --> 00:04:54.880
+busca híbrida, boosts por metadados ou um re-ranker especializado.
+
+68
+00:04:55.060 --> 00:05:01.780
+O ponto arquitetural é esse. O retrieval inicial não precisa ser a última palavra.
+
+69
+00:05:02.230 --> 00:05:04.010
+A aplicação pode buscar mais,
+
+70
+00:05:04.210 --> 00:05:08.190
+selecionar melhor e mandar menos contexto para o modelo final.
+
+71
+00:05:08.350 --> 00:05:13.150
+Isso melhora a qualidade, reduz o ruído e ajuda a controlar o custo.
+

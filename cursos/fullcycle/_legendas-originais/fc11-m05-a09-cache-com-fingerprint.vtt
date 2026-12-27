@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:01.070 --> 00:00:05.290
+Bom, pessoal, e agora a gente vai começar a trabalhar com um
+
+2
+00:00:05.290 --> 00:00:08.890
+conceito que as coisas agora começam a mudar,
+
+3
+00:00:09.050 --> 00:00:11.170
+que é o conceito de fingerprint.
+
+4
+00:00:11.690 --> 00:00:13.310
+Ou seja, hoje,
+
+5
+00:00:13.450 --> 00:00:18.550
+quando a gente estava trabalhando com a parte da chave do nosso cache,
+
+6
+00:00:18.770 --> 00:00:23.690
+nós estávamos pegando o quê? O texto normalizado. E nesse texto normalizado,
+
+7
+00:00:23.850 --> 00:00:28.590
+a gente usava um hash para ele ali ser a nossa chave do nosso cache. Porém, novamente,
+
+8
+00:00:28.970 --> 00:00:31.330
+toda vez que eu estou trabalhando com a IA,
+
+9
+00:00:31.450 --> 00:00:34.770
+eu não posso partir do princípio que porque a pergunta é igual,
+
+10
+00:00:34.850 --> 00:00:37.930
+porque bateu no meu cache, aquilo realmente é válido,
+
+11
+00:00:37.950 --> 00:00:39.910
+porque eventualmente eu estou num contexto diferente.
+
+12
+00:00:40.310 --> 00:00:43.990
+Às vezes o prompt mudou, as regras que eu tenho na minha aplicação,
+
+13
+00:00:44.010 --> 00:00:48.630
+elas mudaram. O modelo que eu estou trabalhando, ele mudou, por exemplo. Então,
+
+14
+00:00:48.710 --> 00:00:53.260
+o que eu fiz aqui? Eu tenho um runtime config, ou seja, por que é runtime?
+
+15
+00:00:53.620 --> 00:00:59.740
+Toda hora que a minha aplicação sobe, essas informações vão subir junto. Então,
+
+16
+00:00:59.780 --> 00:01:03.800
+eu estou colocando aqui o prompt é v1, as rules são v1, e o nome do meu fast,
+
+17
+00:01:03.900 --> 00:01:08.100
+a capacidade do modelo que eu estou usando, é o fastmod, por exemplo. Então,
+
+18
+00:01:08.160 --> 00:01:10.580
+eu poderia colocar qualquer nome de modelo,
+
+19
+00:01:10.760 --> 00:01:12.820
+ou a versão do modelo, ou qualquer coisa desse tipo.
+
+20
+00:01:13.100 --> 00:01:15.380
+E aqui, basicamente, eu continuo na mesma.
+
+21
+00:01:15.560 --> 00:01:17.820
+Eu tenho a minha análise de ticket, o ticket request,
+
+22
+00:01:18.160 --> 00:01:24.440
+mas olha só agora. Eu tenho mais dois modelos aqui para mim. Eu tenho um,
+
+23
+00:01:24.560 --> 00:01:27.060
+que é o fingerprint, e se você perceber,
+
+24
+00:01:27.260 --> 00:01:29.780
+o que tem no fingerprint? A versão do meu prompt,
+
+25
+00:01:30.260 --> 00:01:33.840
+as regras que eu tenho, as versões das regras da minha aplicação,
+
+26
+00:01:34.420 --> 00:01:38.340
+a capability do meu modelo e o texto normalizado.
+
+27
+00:01:38.520 --> 00:01:42.060
+Porque vai ser baseado nesse cara aqui que eu vou conseguir gerar o hash.
+
+28
+00:01:42.620 --> 00:01:47.440
+E aqui eu tenho a informação do meu cache, que é se teve um hit,
+
+29
+00:01:47.680 --> 00:01:54.060
+qual foi a key que bateu, e qual foi o ID ali do fingerprint que a gente tem. Então,
+
+30
+00:01:54.280 --> 00:01:57.780
+vamos ali para ficar um pouco mais simples ainda de a gente entender.
+
+31
+00:01:58.000 --> 00:02:02.060
+Uma outra coisa que eu tenho aqui no modelo foi um config update,
+
+32
+00:02:02.320 --> 00:02:06.140
+porque eu quero poder mudar em tempo de execução a versão...
+
+33
+00:02:06.550 --> 00:02:11.130
+do meu prompt, das minhas rules, etc. Para quê?
+
+34
+00:02:11.230 --> 00:02:15.350
+Para que eu não tenha que reiniciar o meu servidor para fazer essa alteração,
+
+35
+00:02:15.450 --> 00:02:16.570
+porque se eu reiniciar,
+
+36
+00:02:16.570 --> 00:02:18.010
+eu vou perder tudo que está na memória,
+
+37
+00:02:18.050 --> 00:02:21.170
+porque até agora a gente está trabalhando com cache totalmente em memória.
+
+38
+00:02:21.610 --> 00:02:26.170
+Então, antes eu tinha aqui o normalize text e eu tinha o build fingerprint.
+
+39
+00:02:27.250 --> 00:02:29.970
+Agora, e o build cache key?
+
+40
+00:02:30.010 --> 00:02:32.990
+O que acontece agora nesse momento é que esse
+
+41
+00:02:32.990 --> 00:02:35.330
+build cache key que a gente sempre utilizou,
+
+42
+00:02:35.540 --> 00:02:40.840
+ele vai fazer uma coisa antes, tá? Ele vai pegar a nossa fingerprint.
+
+43
+00:02:41.180 --> 00:02:43.360
+E o que é a fingerprint, no final das contas?
+
+44
+00:02:43.440 --> 00:02:48.340
+É o nosso model com todas as versões do prompt com a mensagem do cara.
+
+45
+00:02:48.540 --> 00:02:52.480
+E agora, então, eu tenho, na realidade, um hash diferente.
+
+46
+00:02:52.940 --> 00:02:57.140
+Ao invés de eu ter o hash que era baseado no nome da pergunta,
+
+47
+00:02:57.300 --> 00:02:58.640
+da mensagem que era enviada,
+
+48
+00:02:58.820 --> 00:03:03.220
+o meu hash agora é um conjunto... de informações aqui,
+
+49
+00:03:03.380 --> 00:03:05.560
+e esse hash eu chamo de fingerprint.
+
+50
+00:03:05.900 --> 00:03:11.140
+É um fingerprint porque ele é único e ele existe somente dentro daquele contexto.
+
+51
+00:03:11.340 --> 00:03:14.040
+Se uma dessas variáveis acabar mudando,
+
+52
+00:03:14.100 --> 00:03:19.800
+Esse hash muda completamente aqui para mim. Eu tenho meu log block e etc.,
+
+53
+00:03:19.800 --> 00:03:23.700
+Como eu tinha antes. E agora, o que eu tenho aqui?
+
+54
+00:03:24.250 --> 00:03:28.930
+Eu tenho um novo endpoint chamado /barra/config para eu ver as minhas configurações.
+
+55
+00:03:29.090 --> 00:03:33.430
+E eu tenho aqui um PUT para eu fazer uma alteração no meu config.
+
+56
+00:03:33.970 --> 00:03:37.330
+E aqui, esse PUT é o que eu posso mudar no final das contas.
+
+57
+00:03:37.350 --> 00:03:41.090
+Eu posso mudar o prompt version, as rules e o meu model capability.
+
+58
+00:03:41.470 --> 00:03:42.850
+Ou seja, eu consigo mudar,
+
+59
+00:03:43.030 --> 00:03:46.830
+Vamos imaginar que eu estou na minha aplicação, eu mudo o meu prompt. Opa,
+
+60
+00:03:46.990 --> 00:03:49.190
+Então, significa que quando eu for chamar IA,
+
+61
+00:03:49.290 --> 00:03:51.250
+Talvez o meu fingerprint agora seja diferente.
+
+62
+00:03:51.790 --> 00:03:53.290
+Então agora, o que acontece?
+
+63
+00:03:54.150 --> 00:03:58.890
+Quando eu estou dentro da minha aplicação, eu tenho aqui o meu fingerprint. Então,
+
+64
+00:03:58.930 --> 00:04:03.250
+Eu peguei a mensagem, gerei meu fingerprint, e agora que eu tenho meu fingerprint,
+
+65
+00:04:03.390 --> 00:04:09.670
+Eu gero a minha chave do meu cache baseada nesse fingerprint. E agora, basicamente,
+
+66
+00:04:09.670 --> 00:04:11.770
+O que acontece é exatamente o que a gente já fez.
+
+67
+00:04:11.970 --> 00:04:15.510
+Se essa aqui estiver no nosso cache, o que vai acontecer?
+
+68
+00:04:16.090 --> 00:04:18.490
+Ele vai pegar os dados e vai ser um cache hit.
+
+69
+00:04:19.050 --> 00:04:21.330
+Caso ele não encontre, o que ele vai fazer?
+
+70
+00:04:21.750 --> 00:04:27.370
+Ele vai chamar o nosso modelo e vai logar
+
+71
+00:04:27.370 --> 00:04:29.990
+Aqui como um cache miss e vai retornar as informações.
+
+72
+00:04:30.370 --> 00:04:31.970
+A única coisa, nesse caso aqui,
+
+73
+00:04:31.990 --> 00:04:36.990
+Que muda no ticket response é que eu estou trazendo as informações do cache,
+
+74
+00:04:37.150 --> 00:04:38.410
+Que ele deu um hit false,
+
+75
+00:04:38.590 --> 00:04:42.870
+Trouxe aqui e trouxe qual foi o fingerprint que ele foi utilizado.
+
+76
+00:04:43.070 --> 00:04:46.470
+Então, nesse caso, o que acontece aqui para a gente?
+
+77
+00:04:46.690 --> 00:04:48.930
+Se eu chegar aqui no meu teste .http,
+
+78
+00:04:49.520 --> 00:04:55.180
+Eu vou fazer uma chamada aqui, deixa eu só reiniciar meu servidor de qualquer forma,
+
+79
+00:04:55.240 --> 00:04:56.540
+Só para garantir que eu não tenho
+
+80
+00:04:57.500 --> 00:05:02.540
+Nada enviesado na memória, então eu vou fazer a minha primeira chamada aqui,
+
+81
+00:05:02.740 --> 00:05:07.830
+E beleza, então primeira chamada, deu um cache miss, tenho dúvidas sobre cobrança,
+
+82
+00:05:07.970 --> 00:05:11.470
+A versão do prompt é versão 1, a rules é versão 1,
+
+83
+00:05:11.570 --> 00:05:16.210
+A minha capacidade do modelo é Fast Model, aqui está a minha cache key,
+
+84
+00:05:16.330 --> 00:05:21.060
+A quantidade de chamadas, a categoria e o tempo que ele demorou para chamar. Agora,
+
+85
+00:05:21.260 --> 00:05:24.920
+O que eu vou fazer? Vou fazer uma segunda chamada aqui e pum,
+
+86
+00:05:24.980 --> 00:05:27.980
+Bati nessa chamada e agora eu tive um cache hit.
+
+87
+00:05:28.120 --> 00:05:32.580
+Porque é tudo a mesma coisa. Prompt, rules, Fast Model e tudo mais.
+
+88
+00:05:33.700 --> 00:05:39.420
+Agora, o que eu vou fazer? Eu vou mudar a versão do meu prompt para a versão 2.
+
+89
+00:05:39.680 --> 00:05:43.820
+Então, eu vou dar um send e se você olhar agora aqui, o meu prompt version é 2.
+
+90
+00:05:44.740 --> 00:05:49.840
+E agora, o que eu vou fazer? Eu vou agora mandar a mesma mensagem.
+
+91
+00:05:50.660 --> 00:05:54.900
+Mas com a versão do prompt como 2. Então, vou enviar agora.
+
+92
+00:05:55.570 --> 00:06:00.330
+Quando eu enviei... Opa, espera um pouquinho. Aqui para baixo.
+
+93
+00:06:00.550 --> 00:06:03.410
+Quando eu enviei, o que acontece? Ele deu um miss.
+
+94
+00:06:03.650 --> 00:06:09.150
+Por quê? Porque agora o meu prompt é o V2. E se o meu prompt é o V2,
+
+95
+00:06:09.430 --> 00:06:13.450
+Essa minha cache key não é a mesma. Porque o meu fingerprint mudou.
+
+96
+00:06:13.790 --> 00:06:20.070
+Não é porque a minha mensagem é igual que esse cache é válido.
+
+97
+00:06:20.290 --> 00:06:23.790
+Porque o prompt dele mudou. Se o prompt dele mudou,
+
+98
+00:06:23.830 --> 00:06:29.630
+Pode ter mudado uma monte de regra onde talvez, ao invés de ser billing a categoria,
+
+99
+00:06:29.690 --> 00:06:33.170
+Pode ser billing special, por exemplo. Então,
+
+100
+00:06:33.330 --> 00:06:37.430
+Eu não posso utilizar um cache onde o fingerprint mudou.
+
+101
+00:06:37.510 --> 00:06:41.070
+E essa é a grande sacada que eu acho que muita
+
+102
+00:06:41.070 --> 00:06:47.250
+gente acaba deixando passar porque fica tentando cachear apenas as nossas respostas.
+
+103
+00:06:47.330 --> 00:06:50.590
+Agora eu vou voltar aqui para o... Para a versão 1 do nosso prompt.
+
+104
+00:06:50.750 --> 00:06:53.050
+Ou seja, agora o nosso prompt é a versão 1.
+
+105
+00:06:53.570 --> 00:06:56.990
+Mudou aqui para o nosso prompt versão 1. Vou fazer a chamada agora.
+
+106
+00:06:57.490 --> 00:07:01.810
+E agora você vai ver que eu tive o cache hit. E aqui na versão 1.
+
+107
+00:07:01.850 --> 00:07:04.130
+Por quê? Porque essa versão estava cacheada.
+
+108
+00:07:04.410 --> 00:07:09.070
+Mas agora como eu estou na versão 1 do meu prompt.
+
+109
+00:07:09.470 --> 00:07:12.410
+Eu não vou ter problema porque isso já estava guardado.
+
+110
+00:07:12.450 --> 00:07:15.810
+Beleza? Então, essa é a ideia agora que a gente fez.
+
+111
+00:07:15.970 --> 00:07:17.190
+A gente trabalhou com fingerprints,
+
+112
+00:07:17.430 --> 00:07:22.430
+onde a gente consolida diversas coisas numa única chave para que,
+
+113
+00:07:22.490 --> 00:07:27.770
+se uma delas mudar, o nosso cache vai ter que ser refeito.
+
+114
+00:07:27.830 --> 00:07:30.830
+A gente vai ter que ter mais uma chamada aí para a IA.
+

@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "DevOps e SRE com IA"
+modulo: "Introdução"
+aula: 6
+titulo: "Hands-on Runbook Operacional"
+duracao: "11:17"
+status: transcrita
+conteudo_id: 18518
+video_id: "0c40e671-7618-4581-8be6-07411eb71608"
+temas: []
+---
+
+# Hands-on Runbook Operacional
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [DevOps e SRE com IA](../fc15-devops-e-sre-com-ia.md) › [Introdução](fc15-m02-introducao.md)
+
+← [Hands-on: Manifests Kubernetes](../m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) · [Hands-on: Do Design à Validação de Ambiente](../m02-introducao/fc15-m02-a07-hands-on-do-design-a-validacao-de-ambiente.md) →
+
+## Transcrição
+
+**[00:00]** Então, a gente vai fazer um comandinho aqui de kubectl kubectl port -for -routes svc app -api -service -n o namespace, demo e a exposição da porta. Eu quero a porta 8000 de lá exposta na porta 8000 no meu serviço, do meu local host. Feito isso, ele vai criar para mim um port for road e essa sessão fica fechada aqui, fica travada, porque ele pegou a porta dele e expôs para mim na porta 8000 e essa sessão que está mantendo essa porta aberta, essa sessão que eu acabei de fazer aqui. Ok? Então, feito isso, eu consigo vir aqui no nosso Health e fazer um teste da minha aplicação que está rodando lá no Kubernetes.
+
+**[00:49]** Está funcionando perfeitamente. Se vocês notarem aqui... Nos nossos serviços locais, eu posso vir aqui e deletar esse app. Vou deletar o app, porque eu subi aquela hora com o Docker Compose. Ok? E vim aqui fazer a chamada da aplicação, que ela vai funcionar do mesmo jeito. Porque agora está lá dentro dos nossos servidores Kubernetes. E aqui a gente não tem mais nenhuma aplicação rodando localmente. Ok? Então aqui a gente consegue fazer a consulta dos itens. Vocês vão ver que estão zerados. Aqui está zerado os itens. E aqui a gente consegue inserir um item lá dentro. Então a gente já está inserindo isso dentro do serviço que está deployado dentro do Kubernetes. Se a gente vier aqui e fazer um send, a gente tem aqui o item que eu acabei de inserir. E por fim eu posso deletar esse item. Ele deu algum erro aqui para deletar. Item ID 1, 2 .80. Ah, funcionou.
+
+**[01:42]** Agora foi certinho. Deu só um erro ali, deu algum erro de rede. Agora ele fez a eleição do item. Se a gente vir aqui e listar de novo, a gente não tem mais nenhum item. Então, vamos aqui inserir mais alguns itens para a gente fazer um teste. Tem uma listinha de itens aqui que a gente pode testar. Exemplos de itens. Vamos pegar o primeiro. A aplicação, como eu falei, é bem simples, pessoal. Então, acaba que tem que inserir um a um. Primeiro aqui. Depois a gente pode pegar o outro aqui. Vamos colar lá. E assim por diante a gente vai inserindo os itens. Se a gente aqui dar um send aqui, a gente já tem o item 2 e o item 3. E assim por diante, a gente pode inserir o item e ele vai estar disponível lá dentro do Kubernetes para a gente.
+
+**[02:31]** A gente pode fazer um port forward também do banco de dados para a gente validar que os itens estão sendo inseridos lá. Vamos abrir aqui um novo terminal. Terminal. Nesse novo terminal, vamos pegar o mesmo comando que a gente usou para o nosso serviço. E vamos rodar aqui no terminal. Port for World, SRSVC, App API Service. A gente pode vir aqui no Postgres Stateful. Vamos pegar o nome do serviço dele, que é Postgres SVC. Vamos deletar aqui e vamos colar o nome do serviço dele.
+
+**[03:17]** E vamos colocar a porta que o serviço dele roda. Basicamente, 5, 4, 3, 2. Porta padrão, post 5, 4, 3, 2. E aqui a mesma coisa. A gente quer expor também na 5, 4, 3, 2. Basicamente, eu estou fazendo a mesma coisa que eu fiz para o meu serviço, só que agora para o Postgres, que é para a gente validar que os dados estão sendo inseridos lá dentro. Feito isso, Postgres Watch pronta. A gente pode vir aqui no nosso pgAdmin. Então, recarregar aqui. E a gente tem aqui a tabela itens. Então a gente tinha localmente e a tabela completinha aqui com todos os campos. A gente fez um select, vai dar um erro aqui, dá um continue, e a gente tem os dois itens que a gente inseriu, dois e três que a gente inseriu lá pelo Postgres, na chamada Post lá. Legal?
+
+**[04:05]** Então basicamente a gente conseguiu criar todos os manifestos Kubernetes com o uso de AI e subir ele lá dentro do nosso K3D. que é o nosso Kubernetes rodando no ambiente local. Então, dessa maneira, a gente consegue simular como seria a gente subir isso dentro de um cluster Kubernetes rodando em uma das nuvens que a gente tem disponível. Se a gente quiser ver os logs também, faltou a parte de log, que é interessante também a gente ver. Vamos abrir mais uma aba aqui para a gente não derrubar nossas conexões. E vamos ver os logs que estão acontecendo lá. Dentro do meu ambiente. Se vocês notarem, os logs aqui de GET têm vários.
+
+**[04:53]** Isso aqui é o health check do Kubernetes agindo. Então ele vai lá de tempo em tempo e faz a chamada do serviço para ver se aquele serviço está up, se ele está vivo. O health check faz essa checagem. O Kubernetes tem essa rotina de checagem que, se o serviço por um acaso parar, ele consegue dar um restart naquele serviço e fazer ele voltar a funcionar aí, se for só o restart funcionar. Então, pessoal, a gente passou aqui pela criação dos nossos manifestos Kubernetes usando AI, e agora a gente vai falar um pouco do Rambook operacional. O Rambook operacional, basicamente, ele é gerado a partir da aplicação mais o SLO como contexto.
+
+**[05:42]** Não é um template genérico, é específico. Então, basicamente, a gente vai ter Aqui é a geração de um handbook que vai mostrar como que a aplicação se comporta. Ele tem referências, igual eu falei, com o SLO. Ele vai ter o erro limite ali, o erro rate ali de 0,1% contra os erros de alerta. E vai definir toda a parte ali de como que o serviço opera, como que ele vai... Faz a parte de restart, a parte de rollback, se for o caso. O que acontece quando acontecem muitos erros, 500 e assim por diante. O prompt é estruturado com o contexto da aplicação, os endpoints, dependências, SLO, mais as seções obrigatórias de sintomas, diagnóstico, mitigação e como que a gente pode resolver um erro na aplicação.
+
+**[06:38]** O handbook vai servir isso aí, para isso, para a gente. Saber o passo a passo de como resolver algum erro na aplicação, Ok? Então, aqui no slide até fala um pouco. De sintomas, o que o time de infra deve observar, diagnósticos, Que são os comandos e as queries para investigar um problema na aplicação, O passo a passo para a medicação e resolução De algum determinado problema e o escalonamento, Quando chamar o time de desenvolvimento, Quando chamar o time de DBA, Quando chamar o time de DevOps, quando chamar várias coisas. Então aqui só tem um exemplo inicial aqui, Generate, Operacional, Gramado. Para First API, Post Grid App e assim por diante. Então, Do mesmo jeito que a gente tem do outro, Eu vou pegar aqui um prompt que já tenho criado aqui, Para a gente passar por ele, para a gente criar esse runbook operacional.
+
+**[07:33]** Deixa eu fechar esse log, que a gente não vai precisar dele agora. Vamos fechar essas abas aqui do lado. Aqui o nosso container, o nosso portfólio hoje também, não preciso. E esse cara aqui eu vou fechar também e dar um Clear nessa tela para a gente manter ela aberta. Ok? Vamos fechar aqui. Fechar aqui. O K8s a gente já passou por ele. Ok? Então vamos criar um arquivinho aqui e vamos Mostrar para vocês o Runbook operacional. Aqui tem os comandos do prompt falando Do Runbook operacional completo para aplicação FastAPI abaixo. O Runbook deve ser referencial ao SLO específico de cada ação. Então, contexto da aplicação, Como do mesmo jeito que a gente trabalhou com os outros caras para gerar, Com os outros, tanto para o DocFile, DocCompose, Quanto para os objetos Kubernetes, os manifestos Kubernetes, A gente também tem aqui o contexto da aplicação. O SLO da aplicação...
+
+**[08:36]** Que isso é super importante para a gente aqui na nossa questão, E as seções obrigatórias do nosso handbook. O que a gente vai ter? O título e metadados, os sintomas, Que são os problemas ali, o que o on-call deve observar, Caso dê algum problema, o que ele deve observar dentro do serviço. Os comandos de diagnóstico devem copiar e colar os pontos para execução. Então aqui a gente tem vários comandos que a gente pode rodar durante o nosso... A nossa validação dos erros em produção do nosso serviço. As ações de mitigação, O que a gente pode fazer para que esse serviço volte a funcionar? O serviço caiu, o que a gente pode fazer para que ele volte a funcionar? Dar um rollout, restart, reiniciar o serviço.
+
+**[09:22]** A gente pode escalar o serviço, ele está sendo muito usado, A gente pode escalar, aumentar a réplica dele de 2 para 5. A gente pode fazer um rollback, que é simplesmente tirar... A versão que subiu, se subiu alguma versão, Voltar para a versão anterior. Então, para cada ação deve incluir, Quando usar, o comando exato e verificar se funcionou. Esse é simplesmente um passo a passo, Um checklist das ações que a gente pode fazer em caso de problema. Critério de escalonamento. Quando acontece a violação do SLO, escala para a equipe X. Quando acontece outra violação. O P2 aqui, alto e violado, escala para outra equipe, escala em 15 minutos. Sintoma não detectado, mas o SLO não é violado, monitorar e investigar.
+
+**[10:08]** Se bateu aqui no crítico, escala para a equipe de SRE. Incluir contatos de escalonamento, placeholder que é o e-mail, a parte do telefone da pessoa que precisa ligar e umas referências aqui de SLO. Formato de saída. Crie um arquivo em Rambook, API Rambook, diretamente. Não explica o código, apenas gera o arquivo completo. Isso é justamente para a gente evitar o custo excessivo de LLM e não precisar printar isso na tela para a gente, porque ele já vai gerar esse arquivo, então não tem necessidade de printar na tela. Ele vai gerar uma pastinha aqui com o Rambook operacional para a gente também. Vamos lá, colei aqui e bora gerar o Rambook.
+
+**[10:58]** Está pensando e agora está fazendo o Homebook operacional. Já gerou a pasta. Está construindo. Vou fechar esse aqui, que esse aqui é somente o prompt. Vocês vão ter acesso a ele. E o Homebook operacional aqui está sendo gerado. Vou esperar um minutinho para ele gerar.
+
+---
+
+← [Hands-on: Manifests Kubernetes](../m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) · [Hands-on: Do Design à Validação de Ambiente](../m02-introducao/fc15-m02-a07-hands-on-do-design-a-validacao-de-ambiente.md) →

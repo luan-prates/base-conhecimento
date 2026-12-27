@@ -1,0 +1,838 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:04.730
+Nesta aula, nós vamos falar sobre os novos subagentes que
+
+2
+00:00:04.730 --> 00:00:08.250
+fazem parte do nosso workflow de desenvolvimento.
+
+3
+00:00:08.610 --> 00:00:12.590
+Eles servem principalmente para que nós não
+
+4
+00:00:12.590 --> 00:00:16.350
+enchamos a janela de contexto do agente principal,
+
+5
+00:00:16.590 --> 00:00:19.770
+uma vez que nós temos essas necessidades de
+
+6
+00:00:19.770 --> 00:00:22.830
+olhar outros documentos ao longo do projeto.
+
+7
+00:00:23.480 --> 00:00:27.560
+Então, eu criei aqui um diagrama que vai fazer parte...
+
+8
+00:00:28.720 --> 00:00:32.800
+de todo o material didático que fica disponível para vocês no repositório.
+
+9
+00:00:33.580 --> 00:00:40.440
+Antes da gente começar a ver esses subagentes, eu quero falar sobre quais etapas
+
+10
+00:00:41.120 --> 00:00:42.800
+que não disparam subagentes.
+
+11
+00:00:43.960 --> 00:00:46.620
+O planValidate, o planBuild,
+
+12
+00:00:46.620 --> 00:00:51.960
+que gera o planejamento da implementação, o planTestSpecs,
+
+13
+00:00:52.060 --> 00:00:56.860
+que nós não trabalhamos ainda, todos eles não despacham subagentes.
+
+14
+00:00:57.280 --> 00:01:00.890
+Então... Os que vão despachar são o decide,
+
+15
+00:01:01.170 --> 00:01:04.850
+quando nós queremos usá-lo, como ele não é obrigatório,
+
+16
+00:01:05.570 --> 00:01:07.290
+mas ele vai disparar.
+
+17
+00:01:08.650 --> 00:01:11.430
+O planContext, que
+
+18
+00:01:12.070 --> 00:01:18.810
+vai consolidar o contexto, que é esse primeiro estágio. E o planResolve, que
+
+19
+00:01:19.830 --> 00:01:22.230
+vai resolver os problemas de validação.
+
+20
+00:01:22.230 --> 00:01:24.450
+Nós vimos ali que ele vai pegar
+
+21
+00:01:24.450 --> 00:01:29.790
+as technical decisions e criar um user question.
+
+22
+00:01:30.620 --> 00:01:35.020
+para que nós possamos fazer as escolhas e vai fazer outras perguntas também.
+
+23
+00:01:35.240 --> 00:01:37.420
+Ele não se limita apenas às technical decisions.
+
+24
+00:01:41.430 --> 00:01:42.690
+Começando aqui pelo decide,
+
+25
+00:01:42.950 --> 00:01:49.000
+nós vemos que ele vai usar apenas um subagente,
+
+26
+00:01:49.000 --> 00:01:51.620
+que é esse decisions correlator,
+
+27
+00:01:51.640 --> 00:01:58.230
+ou seja, decisões correlacionadas com o que eu estou querendo,
+
+28
+00:01:58.230 --> 00:02:00.990
+que no caso do decide nós não trabalhamos.
+
+29
+00:02:02.000 --> 00:02:05.660
+com ele quando nós queremos implementar a fase, apenas
+
+30
+00:02:07.100 --> 00:02:10.900
+quando nós queremos criar essas tarefas esporádicas. Então,
+
+31
+00:02:10.960 --> 00:02:14.680
+ele varre esse subagente que vai ser disparado,
+
+32
+00:02:14.760 --> 00:02:19.540
+ele serve tanto para quando é uma decisão que tem relação com a fase,
+
+33
+00:02:19.600 --> 00:02:22.320
+quanto uma decisão que tem relação com a task.
+
+34
+00:02:23.320 --> 00:02:26.740
+Então, ele faz a pesquisa no front matter, que é algo muito eficiente,
+
+35
+00:02:27.000 --> 00:02:31.220
+e tem uma shortlist ranqueada por similaridade.
+
+36
+00:02:32.080 --> 00:02:33.840
+Fizemos isso, ele falou assim, olha,
+
+37
+00:02:33.900 --> 00:02:38.520
+essa aqui tem uma similaridade que eu considero alta, outra média.
+
+38
+00:02:39.120 --> 00:02:44.840
+Então, ele libera esse user question e nós podemos escolher assim,
+
+39
+00:02:44.940 --> 00:02:49.800
+ele sabe se vai ter que acrescentar uma technical decision no
+
+40
+00:02:49.800 --> 00:02:54.620
+arquivo já existente ou se nós vamos ter que criar uma nova.
+
+41
+00:02:55.610 --> 00:02:59.030
+Mas também o planContext acaba
+
+42
+00:02:59.770 --> 00:03:02.750
+disparando esse subagente.
+
+43
+00:03:04.080 --> 00:03:05.720
+Porque uma vez que eu tenho o contexto,
+
+44
+00:03:05.960 --> 00:03:09.360
+pode ser que eu tenha outras decisões correlatas que
+
+45
+00:03:10.290 --> 00:03:14.030
+são importantes para trazer para o documento do contexto.
+
+46
+00:03:15.190 --> 00:03:19.950
+Então, só isso aqui nós já economizamos uma leva de tokens. O
+
+47
+00:03:21.710 --> 00:03:26.370
+planContext também vai disparar um subagente de planRead,
+
+48
+00:03:26.550 --> 00:03:32.690
+ou na verdade ele é chamado de planReader. Ele é apenas para a fase.
+
+49
+00:03:33.460 --> 00:03:37.520
+Ele vai ler o planejamento... do projeto,
+
+50
+00:03:37.760 --> 00:03:42.930
+vai extrair o escopo de N fases e os
+
+51
+00:03:42.930 --> 00:03:49.210
+Vizinhos imediatos para que nós tenhamos esse escopo da
+
+52
+00:03:49.980 --> 00:03:52.960
+fase que está sendo desenvolvida.
+
+53
+00:03:53.250 --> 00:03:55.810
+Isso é o que serve para dar mais contexto
+
+54
+00:03:55.810 --> 00:04:00.080
+à fase que nós vamos acabar de desenvolver,
+
+55
+00:04:00.140 --> 00:04:04.820
+porque nós podemos ver coisas que já foram feitas, coisas correlacionadas.
+
+56
+00:04:05.870 --> 00:04:08.670
+Isso vai afetar como o Plan Build depois,
+
+57
+00:04:09.130 --> 00:04:12.910
+mas não só o Plan Build, vai afetar o Plan Validate,
+
+58
+00:04:13.170 --> 00:04:15.670
+vai afetar o Plan Resolve, vai afetar o Plan Build,
+
+59
+00:04:15.730 --> 00:04:21.290
+como que ele vai criar esse artefato depois para fazer a implementação.
+
+60
+00:04:21.910 --> 00:04:28.170
+Então pense, nesse caso aqui de ficar lendo o Project Plan, a
+
+61
+00:04:28.940 --> 00:04:32.400
+gente teria que carregar esse arquivo, ele pode crescer, pode ter mais fases.
+
+62
+00:04:35.130 --> 00:04:36.990
+Então ele se comunicou com esse...
+
+63
+00:04:37.520 --> 00:04:43.760
+Decisions Correlator, Plan Reader, tem o Decisions Reader, que
+
+64
+00:04:44.530 --> 00:04:49.030
+dado o escopo da fase ou da task, ele vai ler as decisões,
+
+65
+00:04:49.030 --> 00:04:54.750
+e nós vimos ali que ele cria no context.md, ele coloca, ah,
+
+66
+00:04:54.770 --> 00:04:57.090
+essa decisão aqui foi feita para isso,
+
+67
+00:04:57.210 --> 00:05:02.610
+tem um índice também, que acaba sendo retornado,
+
+68
+00:05:02.610 --> 00:05:07.490
+inclusive essa aqui vai retornar um índice, dado as decisões envolvidas.
+
+69
+00:05:08.840 --> 00:05:10.880
+Ele vai retornar um índice
+
+70
+00:05:11.910 --> 00:05:18.810
+tabular, e aí isso vai ser encaixado no context.md.
+
+71
+00:05:18.990 --> 00:05:21.770
+Então, até agora aqui são três.
+
+72
+00:05:23.820 --> 00:05:27.380
+Ele despacha também um Decisions Detail Reader,
+
+73
+00:05:27.520 --> 00:05:30.580
+justamente porque aqui nós ganhamos paralelismo.
+
+74
+00:05:35.870 --> 00:05:42.250
+Porque enquanto eu tenho a tabela das decisões, aqui eu pego detalhes, pego
+
+75
+00:05:43.020 --> 00:05:47.850
+outras questões importantes que vão... para o Decisions Detail.
+
+76
+00:05:49.270 --> 00:05:53.270
+Então, nós ganhamos tempo. É porque... Poderia
+
+77
+00:05:54.520 --> 00:05:59.720
+pensar assim, poderia colocar a leitura dos detalhes junto com esse Decisions Reader?
+
+78
+00:05:59.740 --> 00:06:03.760
+Poderia. Mas aí que está a questão de diluir o contexto.
+
+79
+00:06:03.820 --> 00:06:10.520
+Enquanto um está preocupado em pegar algumas questões das decisões,
+
+80
+00:06:10.680 --> 00:06:16.880
+o outro só quer criar um índice. Então, eu tiro essas responsabilidades, diluo...
+
+81
+00:06:17.910 --> 00:06:22.250
+economizando a janela de contexto. Obviamente, aqui nós vamos gastar mais tokens,
+
+82
+00:06:22.390 --> 00:06:27.010
+mas essa é uma decisão de engenharia que está sendo tomada.
+
+83
+00:06:27.570 --> 00:06:31.930
+E o Plan Resolve também está apontando para esses dois.
+
+84
+00:06:32.070 --> 00:06:35.010
+São os dois únicos que estão
+
+85
+00:06:35.620 --> 00:06:39.760
+apontando para cá, para o Decisions Reader e também para o Decisions Detail Reader.
+
+86
+00:06:40.770 --> 00:06:45.850
+O contexto é o que carrega mais responsabilidade, que além disso ainda ele vai...
+
+87
+00:06:46.420 --> 00:06:53.100
+ler outras fases, vai ler também o context.md e o progresso delas,
+
+88
+00:06:53.120 --> 00:06:56.540
+vai ver se alguma coisa é herdada,
+
+89
+00:06:56.740 --> 00:06:57.960
+se alguma coisa bate,
+
+90
+00:06:58.240 --> 00:07:02.660
+o que nós estamos fazendo de adiamento
+
+91
+00:07:02.660 --> 00:07:05.380
+dos pontos ali do planejamento do projeto,
+
+92
+00:07:05.680 --> 00:07:07.340
+esse deferred capabilities.
+
+93
+00:07:09.370 --> 00:07:14.150
+Então ele retorna aqui para o contexto aquela parte de convenções herdadas.
+
+94
+00:07:15.030 --> 00:07:17.530
+Imagina que eu tenha aquela parte do nest.js.config.
+
+95
+00:07:18.070 --> 00:07:20.970
+Nós vamos acabar utilizando isso em todo o nosso desenvolvimento.
+
+96
+00:07:20.990 --> 00:07:23.570
+Ele é básico. Sempre que eu vou desenvolver alguma coisa,
+
+97
+00:07:23.610 --> 00:07:25.530
+eu preciso criar a configuração dela,
+
+98
+00:07:25.810 --> 00:07:29.390
+não ler as variáveis de ambiente diretamente, enfim.
+
+99
+00:07:30.940 --> 00:07:34.500
+E vai disparar também o outro subagente que vai
+
+100
+00:07:34.500 --> 00:07:36.880
+trabalhar com o inventário do front-end.
+
+101
+00:07:36.940 --> 00:07:39.720
+Aqui eu não quero focar muito agora.
+
+102
+00:07:40.320 --> 00:07:42.500
+Mas já aproveitando a oportunidade,
+
+103
+00:07:42.560 --> 00:07:47.840
+Tanto para a fase quanto para a task, vamos ter as pastas,
+
+104
+00:07:47.840 --> 00:07:51.180
+Na verdade a pasta de inventário, então tem lá o screen,
+
+105
+00:07:51.340 --> 00:07:55.180
+Inventory, para a fase específica.
+
+106
+00:07:55.880 --> 00:07:57.480
+Então ele vai retornar.
+
+107
+00:07:59.110 --> 00:08:04.790
+A UI, Capability Join, Server Connected, nós vamos entender todo esse contexto aqui,
+
+108
+00:08:04.950 --> 00:08:07.310
+E aí tudo isso acaba sendo encaixado,
+
+109
+00:08:07.310 --> 00:08:12.170
+Essa questão toda de UI vai para um trecho que fica em UI Inventory,
+
+110
+00:08:12.250 --> 00:08:15.230
+Que depois na hora que o Plan Build for consolidar,
+
+111
+00:08:15.250 --> 00:08:19.170
+Ele sabe, tem Backend, tem Front, tem esses detalhes, mas também,
+
+112
+00:08:19.250 --> 00:08:21.390
+Tanto o Validate quanto o Resolve,
+
+113
+00:08:21.590 --> 00:08:26.190
+Vão ter questões abertas ou situações que eles vão validar também,
+
+114
+00:08:26.270 --> 00:08:27.870
+Permitindo que nós façamos...
+
+115
+00:08:28.460 --> 00:08:33.120
+A nossa revisão. Então, nós temos todo esse arco com o Plan Context,
+
+116
+00:08:33.440 --> 00:08:35.440
+Que é o estágio inicial.
+
+117
+00:08:35.700 --> 00:08:39.380
+Ele consolida tudo isso para que nós não tenhamos
+
+118
+00:08:39.380 --> 00:08:42.680
+Que ficar lendo mais os outros arquivos.
+
+119
+00:08:42.680 --> 00:08:47.420
+A ideia dessa remodelagem é colocar tudo o
+
+120
+00:08:47.420 --> 00:08:51.560
+Que nós necessitamos dentro do arquivo de contexto.
+
+121
+00:08:52.650 --> 00:08:58.490
+Para evitar essas releituras ao longo das etapas. Tudo bem que a etapa diluindo,
+
+122
+00:08:58.530 --> 00:09:02.690
+Nós economizamos ali a janela do contexto, mas
+
+123
+00:09:04.520 --> 00:09:09.400
+Imagine numa etapa que vai avançando, você tem que ficar lendo tudo para trás.
+
+124
+00:09:09.500 --> 00:09:12.680
+Então, nós temos que ter um processo progressivo.
+
+125
+00:09:13.050 --> 00:09:15.790
+E principalmente para o Plan Build,
+
+126
+00:09:15.950 --> 00:09:19.790
+Que seria o caso que ele teria que consolidar tudo, olha
+
+127
+00:09:20.780 --> 00:09:24.760
+Só o que eu tenho de Project Plan no Plan Build.
+
+128
+00:09:24.900 --> 00:09:28.620
+Isso aqui é uma busca que eu já tinha feito. Dentro da skill,
+
+129
+00:09:28.920 --> 00:09:33.920
+O que nós temos aqui é uma recomendação de um grep
+
+130
+00:09:33.920 --> 00:09:38.900
+Para que ele possa fazer uma leitura específica quando seja necessário.
+
+131
+00:09:44.860 --> 00:09:48.660
+Isso é algo que nós devemos sempre fazer
+
+132
+00:09:48.660 --> 00:09:54.910
+Nos nossos workflows para fazer o carregamento otimizado,
+
+133
+00:09:54.950 --> 00:09:57.730
+Nunca carregar o arquivo totalmente.
+
+134
+00:09:58.460 --> 00:10:01.880
+Sempre carregar apenas os trechos, mas é
+
+135
+00:10:02.520 --> 00:10:05.880
+Totalmente diferente de chegar aqui em cima e falar assim,
+
+136
+00:10:05.960 --> 00:10:08.780
+Olha, eu tenho esse Project Plan, carregue-o.
+
+137
+00:10:10.720 --> 00:10:17.400
+Então você considera tudo ali, sendo que você já fez os estágios anteriores.
+
+138
+00:10:17.400 --> 00:10:20.540
+Então as leituras aqui são apenas para que a gente veja
+
+139
+00:10:21.110 --> 00:10:25.510
+Algumas situações do que está sendo coberto.
+
+140
+00:10:25.750 --> 00:10:29.170
+Mas o que importa aqui para ele é
+
+141
+00:10:30.040 --> 00:10:31.180
+O context.md.
+
+142
+00:10:32.580 --> 00:10:36.040
+O número de referências que nós temos através dele,
+
+143
+00:10:36.120 --> 00:10:39.640
+Inclusive aqui na própria SQL, a
+
+144
+00:10:40.410 --> 00:10:42.710
+Primeira referência é no front matter.
+
+145
+00:10:44.330 --> 00:10:51.190
+Então, nós vamos ler o context.md, decompor em step implementations, enfim.
+
+146
+00:10:51.510 --> 00:10:55.450
+Ele vai ser obrigado a ler esse arquivo e alguns outros.
+
+147
+00:10:55.650 --> 00:11:02.530
+O Project.plane acaba se tornando um coadjuvante. Então, eu incentivo que você...
+
+148
+00:11:03.360 --> 00:11:05.200
+Pegue esse diagrama,
+
+149
+00:11:05.220 --> 00:11:08.040
+Dê uma lida ou use até a IA para
+
+150
+00:11:08.040 --> 00:11:15.360
+Que você possa ver esses detalhes do que foi construído, que não é nada difícil.
+
+151
+00:11:15.540 --> 00:11:19.860
+Mas nós temos muitas linhas apenas para dar uma rédea,
+
+152
+00:11:19.860 --> 00:11:24.920
+Colocar o agente num caminho para que ele desempenhe todo esse workflow.
+
+153
+00:11:25.380 --> 00:11:30.300
+Aqui também no material didático, como eu já havia falado, nós temos uma
+
+154
+00:11:31.900 --> 00:11:34.340
+explicação sempre debaixo do diagrama.
+
+155
+00:11:34.700 --> 00:11:38.680
+Uma explicação mais detalhada do processo de execução.
+
+156
+00:11:41.430 --> 00:11:47.110
+Os agentes vão sempre ler, vão ter o isolamento do contexto deles,
+
+157
+00:11:49.720 --> 00:11:52.760
+mas tem um outro subagente que eu já quero falar,
+
+158
+00:11:53.020 --> 00:11:58.060
+que é sobre o subagente de execução de testes.
+
+159
+00:11:58.220 --> 00:12:01.240
+Aqui no implement, nós vamos ter a
+
+160
+00:12:02.490 --> 00:12:04.250
+parte
+
+161
+00:12:05.750 --> 00:12:15.290
+de agente, que é aqui.
+
+162
+00:12:17.560 --> 00:12:21.260
+Nós vamos rodar... os testes em um subagente,
+
+163
+00:12:21.260 --> 00:12:24.060
+eu já havia falado disso na aula anterior,
+
+164
+00:12:24.200 --> 00:12:30.400
+porque você faz lá um npm run test, um npm run test 2,
+
+165
+00:12:30.500 --> 00:12:34.980
+e acaba tendo um monte de output desse teste.
+
+166
+00:12:35.320 --> 00:12:37.800
+E privar o output seria muito ruim,
+
+167
+00:12:37.820 --> 00:12:39.940
+porque nós precisamos saber o que está acontecendo ali,
+
+168
+00:12:40.000 --> 00:12:41.780
+principalmente quando tem a questão dos erros.
+
+169
+00:12:43.060 --> 00:12:45.960
+Num cenário em que nós temos esses três ciclos que nós
+
+170
+00:12:45.960 --> 00:12:49.540
+já havíamos definido antes para que ele rodasse esses testes,
+
+171
+00:12:49.540 --> 00:12:51.980
+tentasse três vezes e não conseguisse,
+
+172
+00:12:52.000 --> 00:12:55.480
+imagina se você estiver com um modelo mais limitado.
+
+173
+00:12:55.620 --> 00:13:01.120
+A nossa preocupação é sempre estar voltado para um modelo mais limitado.
+
+174
+00:13:01.800 --> 00:13:07.490
+Então, ele poderia encher ali rapidamente a janela de contexto.
+
+175
+00:13:08.010 --> 00:13:12.170
+Então, quando eu delego os testes para um subagente,
+
+176
+00:13:12.590 --> 00:13:15.550
+eu tiro toda essa responsabilidade do agente principal,
+
+177
+00:13:15.750 --> 00:13:18.290
+coloco todo o gasto no subagente.
+
+178
+00:13:18.330 --> 00:13:22.250
+Então, ele só retorna o resultado ou os erros e
+
+179
+00:13:22.250 --> 00:13:26.270
+pode até retornar os erros de uma forma mais otimizada.
+
+180
+00:13:26.650 --> 00:13:30.590
+Agora, nós temos que tomar cuidado e, na verdade,
+
+181
+00:13:30.710 --> 00:13:36.650
+esse ponto pode mudar dependendo de como as ferramentas de IA vão avançando.
+
+182
+00:13:36.730 --> 00:13:37.890
+Mas o subagente,
+
+183
+00:13:38.680 --> 00:13:40.120
+ele...
+
+184
+00:13:40.760 --> 00:13:43.100
+não vai carregar o CloudMD,
+
+185
+00:13:43.260 --> 00:13:48.260
+ele não tem acesso a essa memória do
+
+186
+00:13:49.320 --> 00:13:53.300
+CloudMD, no caso do Nest, JS ou do Next.
+
+187
+00:13:55.180 --> 00:13:56.460
+Ele não carrega isso.
+
+188
+00:13:57.620 --> 00:14:00.920
+Inclusive, ele nem carrega o CloudMD global.
+
+189
+00:14:02.600 --> 00:14:06.120
+Vamos colocar assim de modo geral. Ele nem carrega nada disso.
+
+190
+00:14:06.140 --> 00:14:08.720
+Ele consegue acessar as skills se
+
+191
+00:14:09.260 --> 00:14:13.720
+ele quiser, mas a ideia é que o subagente tem um system prompt...
+
+192
+00:14:14.480 --> 00:14:16.020
+orquestrado pelo agente principal.
+
+193
+00:14:17.140 --> 00:14:21.620
+Então, aqui eu tomei o cuidado de falar para ele ler o CloudMD,
+
+194
+00:14:21.660 --> 00:14:24.040
+o CloudMD global não é necessário,
+
+195
+00:14:24.100 --> 00:14:30.120
+para ler o CloudMD do subprojeto, para que ele entenda os comandos,
+
+196
+00:14:30.120 --> 00:14:33.040
+como ele vai trabalhar com as coisas, isso é essencial. Então,
+
+197
+00:14:33.180 --> 00:14:35.800
+eu tenho essa e algumas outras instruções para que
+
+198
+00:14:35.800 --> 00:14:39.220
+ele entenda como ele vai rodar esses testes.
+
+199
+00:14:39.660 --> 00:14:43.340
+Então, nós temos que pensar nessas limitações,
+
+200
+00:14:43.340 --> 00:14:46.760
+nessas limitações, porque se eu não tenho CloudMD,
+
+201
+00:14:46.940 --> 00:14:50.920
+Pode estar faltando alguma instrução de como as coisas vão acontecer.
+
+202
+00:14:51.690 --> 00:14:54.430
+Se ele não vai chamar as skills, isso pode afetar.
+
+203
+00:14:54.870 --> 00:14:57.990
+Então, se eu vou chamar um subagente,
+
+204
+00:14:57.990 --> 00:15:04.150
+eu tenho que deixar muito claro, saber de fato o que eu preciso instruir a ele,
+
+205
+00:15:04.210 --> 00:15:07.310
+a forma como ele vai executar e a saída também.
+
+206
+00:15:07.710 --> 00:15:11.370
+Então eu fiz isso nos subagentes e nesse subagente
+
+207
+00:15:11.370 --> 00:15:13.310
+aqui de testes também a mesma coisa.
+
+208
+00:15:13.450 --> 00:15:15.990
+Então aqui está esclarecida essa parte,
+
+209
+00:15:16.030 --> 00:15:19.190
+vamos dar continuidade ao nosso processo de desenvolvimento.
+

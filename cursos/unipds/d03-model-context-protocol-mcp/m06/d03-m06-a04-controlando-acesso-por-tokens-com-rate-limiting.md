@@ -1,0 +1,33 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "Model Context Protocol (MCP)"
+modulo: "Módulo 06"
+aula: 4
+titulo: "CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING"
+formato: video
+duracao: "06:49"
+status: transcrita
+video_id: "69c3f38812053d772680d0fb"
+temas: []
+---
+
+# CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [Model Context Protocol (MCP)](../d03-model-context-protocol-mcp.md) › [Módulo 06](d03-m06.md)
+
+← [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) · [USANDO SERVICE TOKENS EM NOSSO SERVIDOR MCP + RATE LIMITING](../m06/d03-m06-a05-usando-service-tokens-em-nosso-servidor-mcp-rate.md) →
+
+## Transcrição
+
+**[00:07]** Bom, trabalhamos sempre pensando em confiança 0 a gente quando tá trabalhando com serviços públicos, nunca se pode confiar nos impulsos do usuário, a forma com que ele vai trabalhar então a gente precisa barrar de todas as formas, na nossa aplicação já conseguimos barrar via JWT ou seja sem token não consegue acessar, já barramos aí por tipo de cargo, se não for admin não pode fazer escrita, então já adicionamos 1 novo método de autenticação que é o service tokens pra ser usados também em MCP ou em outros lugares que você decidir usar, mas que vai servir muito pra gente pra adicionar nos nossos serviços. A terceira grande etapa é monitorar o uso dos seus clientes então é comum o usuário tá ali trabalhando na sua aplicação ter 10 requisições e do nada 1000 requisições o que aconteceu 2000 requisições e com isso se você tá usando aí APIs como Lanchan chamando APIs do Open Hauter da OpenAI e etcetera você paga por token então limitar a quantidade de acessos por minuto que o cliente pode fazer, quando usando 1 API pública, é mais do que necessário perfeito? E pra fazer isso com Fastify é muito fácil, e eu vou te mostrar nessa aula, Então bora ver essa parada na prática. Pra começar, já vamos lá então. Agora na nossa index então já é 1 plugin que eu já deixei pré instalado pra gente poder trabalhar e assim como o Fastify jwt ele vai ser muito simples da gente criar. Vamos criar também na camada de autenticação. Precisamos aqui criar 1 configuração né alguns limites aí pro nosso cliente
+
+**[01:51]** poder usar e a nossa API quando for publicada seguir esses limites então primeiro vou dar 1 export const rating limite options vai ser então a quantidade máxima de requisições por minuto que ele pode fazer então sei lá vou colocar 1 é só a gente saber que é por minuto né eu já escrevo isso também a janela então o time window vai ser 1 minuto então você pode colocar por segundo também né mas normalmente a gente geralmente olha pra ali 1 minuto porque a pessoa pode ter picos de utilização ou pode ter redução e se você é muito restritiva a pessoa nem consegue usar o seu serviço aí. Bom a gente vai também fazer o nosso limite aí ou a gente vai fazer o nosso identificador único ser nada mais nada menos que a própria chave de utilização podendo ser o próprio jwt ou podendo ser o service token então a gente vai fazer o nosso mesmo ideia desse carinha aqui né vou até copiar e colar do nosso token aí. Então key generator vai ser o nosso request aí eu vou passar aí o nosso autorization vai fazer no só que se não tiver o a gente vai usar o o IP da pessoa, por pode ser que alguém tá ali tentando loucamente bater na nossa API de login e a API de login pode não ter nenhum tipo de segurança porque não tem autorização né não tem ela é 1 rota pública então a gente pode limitar aí pelo IP da pessoa Perfeito, eu vou criar aqui nas configurações né? Porque não tem muito a ver com autenticação, eu vou colocar aqui no nosso config, na verdade eu já até coloquei né?
+
+**[03:29]** A quantidade de requests por minuto lá no nosso config então vamos só importar ele que ele pode ser aí 90 requisições por minuto né? 1 pouco mais de 2 recu atts por segundo, mas você pode limitar isso né? Depende da quantidade ou do tanto que você vê os seus usuários aí utilizando a aplicação. Perfeito? Com o rate limit options olha que difícil, vamos voltar pra index, vamos fazer quem? Fastify register, Fastify opa tem que importar ele também né? Então importe Fastify rate limit from Fastify rate limit então a gente passa, ele, e passa o nosso rate limit options Só confirma aí que ele foi importado, e aí olha a gente já pode salvar, só com isso a gente já vai ter alguma diferença então eu vou colocar o run dev aqui, então ele falou que não importou config lá no nosso ponto js salvei então eu vou habilitar esse eu vou colocar na verdade o max aqui olha, e eu vou colocar 1 ou seja ele vai conseguir fazer 1 request por minuto só no segundo ele já vai estourar o hate limit então eu acho que nem autenticação aqui passaria eu vou só descomentar esse cara aqui, e vamos ver o que que acontece olha tá antes da gente descomentar isso aqui, vamos só fazer 1 esquema aqui que faltou a gente colocar uns await pra gente esperar o plugin ser registrado. Então coloquei o await aí nos 2, pra gente garantir
+
+**[05:11]** que eles são registrados primeiro, e agora vamos tentar descomcomentar aqui embaixo pra gente ver se o retiliment já bate, se não a gente já faz mais umas chamadas, olha. Aparentemente não deu nada, eu vou tentar rodar o de novo, vamos ver se ele dá alguma coisa, ó. Aí sim, né mano? Acho que ele começa do 0, né? Por isso que ele eu coloquei 1 e ele bateu 2 olha, mas é lá limite excedido, tente novamente em 1 minuto então beleza, já é o que a gente necessita vou só comentar isso aqui, deixar do jeito que estava, e aqui a gente vai deixar mesmo com o request por 1 minuto né que está vindo lá do nosso config então são 90 requests por minuto então salva hein? E agora a gente vai lá pros nossos testes pra validar, que está tudo funcionando legal. Então aqui olha, a gente já tinha o último skip né? Que é do rating limit ou seja, ele vai tentar fazer essa quantidade de requests todas têm que estar 200, e quando for esse request mais 1 tem que dar 429 então salvei vamos ver se o nosso teste vai passar ó tinha deixado até 1 breakpoint bonitão lá 429 é isso só dar 1 F5, e todos os testes passando, maluco, aí sim hein? Então estamos preparados pra usar essa api no nosso MCP. Então vamos seguindo porque tem muito mais.
+
+---
+
+← [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) · [USANDO SERVICE TOKENS EM NOSSO SERVIDOR MCP + RATE LIMITING](../m06/d03-m06-a05-usando-service-tokens-em-nosso-servidor-mcp-rate.md) →

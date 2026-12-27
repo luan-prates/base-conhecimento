@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:02.680
+Bom, pessoal, seguinte,
+
+2
+00:00:02.800 --> 00:00:06.160
+agora eu tenho aqui o nosso index .py e
+
+3
+00:00:06.160 --> 00:00:10.840
+agora a gente está entrando num ponto mais interessante que, na realidade,
+
+4
+00:00:10.880 --> 00:00:15.840
+é pegar os chunks que a gente tem e realmente guardar isso no banco de dados.
+
+5
+00:00:16.240 --> 00:00:17.900
+Então, basicamente,
+
+6
+00:00:17.900 --> 00:00:23.420
+eu tenho dentro desse index .py um carregamento dos
+
+7
+00:00:23.420 --> 00:00:27.640
+documentos dentro daquele arquivo chunks .jsonl que eu tenho aqui,
+
+8
+00:00:27.720 --> 00:00:31.850
+ou seja, só estou carregando, basicamente é Carregamento,
+
+9
+00:00:31.850 --> 00:00:33.310
+não tem muito o que colocar.
+
+10
+00:00:34.110 --> 00:00:39.130
+Mas o ponto mais importante que a gente tem aqui é esse index chunks.
+
+11
+00:00:39.410 --> 00:00:40.470
+Mas antes disso,
+
+12
+00:00:40.590 --> 00:00:44.590
+deixa eu posicionar alguns pontos aqui para vocês que é importante.
+
+13
+00:00:45.050 --> 00:00:46.750
+Isso aqui pode parecer um detalhe,
+
+14
+00:00:46.770 --> 00:00:50.090
+mas na realidade ele conta. Se você olhar aqui,
+
+15
+00:00:50.210 --> 00:00:52.830
+eu tenho um camarada chamado de id column.
+
+16
+00:00:53.090 --> 00:00:58.130
+E o name está name, chunk id, data type, text, nullable, false. Por quê?
+
+17
+00:00:58.950 --> 00:01:02.550
+Quando nós estávamos no nosso ingest .py,
+
+18
+00:01:02.690 --> 00:01:06.210
+a gente criou aqui um chunk ID.
+
+19
+00:01:06.450 --> 00:01:10.130
+E esse chunk ID, basicamente, o que a gente estava colocando, né?
+
+20
+00:01:10.570 --> 00:01:13.650
+O nome do chunk, tracinho, 0, 1, 2, 3,
+
+21
+00:01:13.690 --> 00:01:18.910
+pra gente saber meio que a ordem de como que isso aparece ali no documento.
+
+22
+00:01:18.910 --> 00:01:21.210
+Pra gente, inclusive, visualmente, pra buscar,
+
+23
+00:01:21.350 --> 00:01:23.210
+pra debugar ou qualquer coisa desse tipo,
+
+24
+00:01:23.350 --> 00:01:25.290
+acaba, inclusive, fazendo muito sentido,
+
+25
+00:01:25.290 --> 00:01:28.030
+porque a gente sabe qual é a ordem que aquilo foi feito,
+
+26
+00:01:28.090 --> 00:01:31.650
+vamos dizer ali, o split, tá? E o que que acontece?
+
+27
+00:01:33.070 --> 00:01:38.630
+Esse nome, ele é meio que o padrão que vem na hora que você vai trabalhar ali com...
+
+28
+00:01:39.280 --> 00:01:41.180
+O Langchain e Compostgres.
+
+29
+00:01:41.320 --> 00:01:46.680
+O grande ponto é que quando você define isso aqui,
+
+30
+00:01:46.820 --> 00:01:49.920
+falando qual vai ser a coluna principal do ID,
+
+31
+00:01:50.160 --> 00:01:52.660
+você, na realidade,
+
+32
+00:01:52.740 --> 00:01:55.300
+está fazendo um conflito com o Chunk
+
+33
+00:01:55.300 --> 00:02:00.680
+ID que seria gerado no formato do UUID.
+
+34
+00:02:00.920 --> 00:02:07.700
+Está errado utilizar UUID? Não está. Mas eu, pessoalmente, prefiro...
+
+35
+00:02:07.850 --> 00:02:11.530
+eu declarar qual que é o ID que eu estou utilizando,
+
+36
+00:02:11.610 --> 00:02:14.890
+para inclusive eu entender um pouco melhor de ordem,
+
+37
+00:02:14.890 --> 00:02:19.650
+eu entender a forma de debug, acaba sendo melhor, pelo menos na minha visão.
+
+38
+00:02:19.790 --> 00:02:22.910
+Eu vejo muita gente também trabalhando dessa forma. Então,
+
+39
+00:02:22.970 --> 00:02:26.730
+quando eu estou olhando aqui o meu index .py,
+
+40
+00:02:26.890 --> 00:02:31.110
+eu estou apenas falando que o ID dos meus chunks
+
+41
+00:02:31.110 --> 00:02:35.400
+que vão ser indexados vão ser baseados no chunk ID. Basicamente é isso.
+
+42
+00:02:35.480 --> 00:02:37.760
+É dizendo que a chave que eu vou utilizar aqui
+
+43
+00:02:37.760 --> 00:02:40.240
+vai ser o chunk ID que eu acabei criando, tá?
+
+44
+00:02:41.080 --> 00:02:43.600
+E aí eu tenho aqui o meu index chunks, tá?
+
+45
+00:02:43.680 --> 00:02:46.160
+Então vamos entender o que esse cara faz agora aqui,
+
+46
+00:02:46.200 --> 00:02:50.500
+porque tem alguma mágica, tem mágica por trás disso, do framework. Então vamos lá.
+
+47
+00:02:50.820 --> 00:02:54.280
+Primeira coisa que vai acontecer é eu estou carregando o
+
+48
+00:02:54.280 --> 00:02:58.780
+meu modelo de embedding aqui que eu estou utilizando da OpenAI,
+
+49
+00:02:58.960 --> 00:03:02.420
+legal? Aí o que acontece no meio de toda essa história?
+
+50
+00:03:02.940 --> 00:03:07.800
+Eu estou fazendo uma pequena query aqui para saber qual que é a dimensão,
+
+51
+00:03:07.800 --> 00:03:11.560
+Ou seja, o tamanho do vetor que eu vou trabalhar. Por que eu estou dizendo?
+
+52
+00:03:11.700 --> 00:03:16.480
+Porque para cada tipo de modelo de embedding eu posso ter dimensões diferentes.
+
+53
+00:03:16.860 --> 00:03:18.880
+Então eu quero saber o tamanho do meu vetor,
+
+54
+00:03:18.900 --> 00:03:23.380
+porque isso vai me ajudar também para eu colocar na coluna ali no banco de dados.
+
+55
+00:03:23.660 --> 00:03:24.740
+E agora...
+
+56
+00:03:25.520 --> 00:03:28.680
+Eu tenho aqui uma opção que é chamada, e se você olhar aqui,
+
+57
+00:03:28.760 --> 00:03:35.580
+Está recreate the vector table, atualizando os conteúdos que já existem.
+
+58
+00:03:35.900 --> 00:03:39.700
+Por que eu estou dizendo isso? Porque essa parte é idempotente.
+
+59
+00:03:39.800 --> 00:03:43.320
+O que isso significa? Eu posso rodar isso quantas vezes eu quiser.
+
+60
+00:03:44.670 --> 00:03:50.170
+E ele não vai duplicar os dados. Ou ele não vai dar erro ao criar a tabela.
+
+61
+00:03:50.210 --> 00:03:52.350
+Ele roda a primeira vez. Se rodar de novo,
+
+62
+00:03:52.530 --> 00:03:56.490
+ele simplesmente pode ignorar ali para a gente.
+
+63
+00:03:56.610 --> 00:03:59.530
+Então, a gente não tem esse tipo de problema. Então, esse cara aqui,
+
+64
+00:03:59.650 --> 00:04:06.570
+quando eu estou usando o PG Engine, normalmente a gente usava o PG Vector e etc.
+
+65
+00:04:07.810 --> 00:04:09.830
+Não digo que ele ficou depreciado,
+
+66
+00:04:09.890 --> 00:04:12.970
+mas agora é mais utilizado essa lib. Então, o que acontece?
+
+67
+00:04:13.570 --> 00:04:17.630
+Aqui eu estou fazendo uma conexão com o banco de dados,
+
+68
+00:04:17.790 --> 00:04:23.350
+estou aqui inicializando a minha tabela de vetor,
+
+69
+00:04:23.390 --> 00:04:27.390
+onde eu estou colocando o nome da minha tabela, estou colocando o tamanho do vetor,
+
+70
+00:04:27.430 --> 00:04:32.050
+estou falando qual vai ser o ID da minha coluna, que é aquele chunk ID.
+
+71
+00:04:32.450 --> 00:04:35.390
+E estou falando que é para ele substituir os
+
+72
+00:04:35.390 --> 00:04:38.070
+dados existentes caso eu rode esse cara aqui.
+
+73
+00:04:38.570 --> 00:04:41.030
+E aí, o que acontece para a gente?
+
+74
+00:04:41.810 --> 00:04:47.350
+Eu vou na segunda parte, que é abrir essa tabela,
+
+75
+00:04:47.350 --> 00:04:52.030
+de forma geral, para escrever os chunks dentro dela.
+
+76
+00:04:52.130 --> 00:04:54.010
+Ou seja, para cada linha daquela que é um chunk,
+
+77
+00:04:54.170 --> 00:04:57.010
+eu vou criar ali uma linha no banco de dados.
+
+78
+00:04:57.650 --> 00:05:00.450
+Então, o que acontece aqui no meio da história?
+
+79
+00:05:01.010 --> 00:05:03.150
+Eu vou falar qual que é o engine que eu estou usando,
+
+80
+00:05:03.230 --> 00:05:05.150
+que eu acabei de configurar aqui em cima.
+
+81
+00:05:05.510 --> 00:05:08.090
+Qual que são os embeddings que eu vou utilizar,
+
+82
+00:05:08.230 --> 00:05:11.350
+que é o modelo de embedding que a gente pegou aqui em cima.
+
+83
+00:05:12.610 --> 00:05:14.090
+Eu vou pegar o nome da tabela,
+
+84
+00:05:14.130 --> 00:05:17.150
+vou falar qual que é a coluna de ID que eu vou trabalhar.
+
+85
+00:05:17.610 --> 00:05:21.510
+E agora, o que eu vou dar aqui para a gente? Um add document.
+
+86
+00:05:22.070 --> 00:05:24.830
+E aí, como é que vai funcionar? Eu tenho...
+
+87
+00:05:25.020 --> 00:05:29.100
+os meus documentos e eu vou separar os meus documentos de qual forma.
+
+88
+00:05:29.180 --> 00:05:31.700
+Isso aqui é o Python facilitando a vida, mas às vezes,
+
+89
+00:05:31.700 --> 00:05:33.460
+para quem não entende de Python, acaba não entendendo.
+
+90
+00:05:34.140 --> 00:05:37.380
+Eu tenho a minha lista de documentos e eu vou fazer o seguinte,
+
+91
+00:05:37.600 --> 00:05:41.500
+que os IDs que ele vai correr vão ser
+
+92
+00:05:41.500 --> 00:05:45.500
+baseados no Chunk ID para cada documento que ele recebeu.
+
+93
+00:05:46.120 --> 00:05:50.860
+E isso aqui vai fazer a adição ali no banco de dados. Ou seja,
+
+94
+00:05:50.980 --> 00:05:55.500
+eu vou adicionar ali... no meu banco de dados, nas minhas tabelas,
+
+95
+00:05:55.560 --> 00:05:57.200
+todas aquelas informações,
+
+96
+00:05:57.400 --> 00:05:59.740
+onde o meu ID vai ser o chunk ID e
+
+97
+00:05:59.740 --> 00:06:03.980
+o restante dos documentos vão ser adicionados ali dentro.
+
+98
+00:06:04.780 --> 00:06:08.980
+Quando eu executar esse cara, o meu index.py,
+
+99
+00:06:09.100 --> 00:06:12.860
+ele vai criar a tabela para mim e depois fazer o
+
+100
+00:06:12.860 --> 00:06:16.240
+store e adicionar todos esses documentos ali no meu banco de dados.
+
+101
+00:06:17.560 --> 00:06:20.320
+E eu vou executar esse cara aqui.
+
+102
+00:06:21.190 --> 00:06:24.050
+Vamos lá, mas agora aqui é o ponto index.
+
+103
+00:06:27.630 --> 00:06:30.090
+Então, ele ainda tem lá os 106 itens.
+
+104
+00:06:30.330 --> 00:06:32.750
+Perceba que ele demorou um pouquinho mais, mas agora,
+
+105
+00:06:32.930 --> 00:06:35.530
+olha só, indexando os chunks na tabela tal,
+
+106
+00:06:35.730 --> 00:06:39.690
+106 itens indexados e terminei a indexação.
+
+107
+00:06:39.910 --> 00:06:42.650
+E agora, se eu for aqui no meu banco de dados,
+
+108
+00:06:42.950 --> 00:06:48.770
+deixa eu dar um play aqui de novo no camarada aqui, minha extensão.
+
+109
+00:06:50.370 --> 00:06:51.610
+Olha só que interessante.
+
+110
+00:06:52.380 --> 00:06:57.040
+Eu tenho Billing Policy 0, 1, 2, 3, 4, 5. Por isso que eu estou dizendo,
+
+111
+00:06:57.160 --> 00:07:00.020
+esse Chunk ID acaba sendo a chave onde eu vou buscar.
+
+112
+00:07:00.260 --> 00:07:02.020
+Mas quando eu olho aqui,
+
+113
+00:07:02.120 --> 00:07:05.700
+eu sei de qual tipo de documento que eu estou falando aqui para mim.
+
+114
+00:07:05.840 --> 00:07:07.560
+Então acaba ficando um pouco mais simples.
+
+115
+00:07:07.960 --> 00:07:09.900
+Caso você não queira trabalhar dessa forma,
+
+116
+00:07:09.960 --> 00:07:14.400
+não tem problema. Todo esse cara aqui vira um UUID e vai funcionar de boas.
+
+117
+00:07:14.620 --> 00:07:18.980
+Eu gosto de trabalhar aqui dessa forma. Agora, o interessante de tudo isso,
+
+118
+00:07:19.060 --> 00:07:21.440
+deixa eu diminuir o zoom desse cara para você conseguir ver melhor.
+
+119
+00:07:21.680 --> 00:07:23.340
+é que eu tenho o Chunk ID,
+
+120
+00:07:23.500 --> 00:07:28.720
+o Content, e é aí que muita gente acaba não entendendo e acaba se confundindo.
+
+121
+00:07:29.220 --> 00:07:33.340
+Pessoal, o chunk, ou seja, aquele pedaço de texto que a gente pega,
+
+122
+00:07:33.540 --> 00:07:38.420
+a gente vai colocar ele no banco de dados de forma pura. Se você olhar aqui,
+
+123
+00:07:38.500 --> 00:07:41.840
+isso aqui é o conteúdo que a gente splitou,
+
+124
+00:07:41.900 --> 00:07:47.100
+tá vendo? Mas além do conteúdo que eu estou colocando,
+
+125
+00:07:47.220 --> 00:07:52.320
+eu também tenho... esse mesmo conteúdo no formato vetorizado. E aí,
+
+126
+00:07:52.380 --> 00:07:55.420
+por isso que eu tenho aqui uma coluna chamada de embedding.
+
+127
+00:07:55.460 --> 00:08:02.160
+Porque essa coluna embedding é a representação desse texto aqui no formato de vetor.
+
+128
+00:08:02.220 --> 00:08:06.440
+Então, quando eu for fazer uma busca semântica,
+
+129
+00:08:06.560 --> 00:08:12.460
+eu não vou fazer um select onde o content like alguma coisa aqui nessa coluna.
+
+130
+00:08:12.560 --> 00:08:16.180
+Eu vou fazer uma busca onde o vetor é mais próximo, tá?
+
+131
+00:08:16.940 --> 00:08:20.560
+desse vetor que está, dos vetores que estão aqui dentro. Então,
+
+132
+00:08:20.640 --> 00:08:24.700
+isso aí é um ponto importantíssimo para você levar em conta.
+
+133
+00:08:25.460 --> 00:08:30.640
+Outra coisa agora que eu tenho aqui é a minha coluna de metadados. Por padrão,
+
+134
+00:08:30.640 --> 00:08:32.640
+o Langchain deixa Langchain Metadata.
+
+135
+00:08:33.100 --> 00:08:37.120
+mas você não é obrigado a seguir essa convenção, escolher esse nome,
+
+136
+00:08:37.200 --> 00:08:38.840
+eu estou deixando como é padrão, eu ia mudar,
+
+137
+00:08:39.020 --> 00:08:41.060
+mas como o framework deixou isso como padrão,
+
+138
+00:08:41.100 --> 00:08:45.540
+eu estou deixando o padrão aqui para você, mas você não é obrigado a isso.
+
+139
+00:08:45.740 --> 00:08:50.080
+E aqui no metadata, o que acontece se você olhar? Eu tenho o Title,
+
+140
+00:08:50.220 --> 00:08:53.020
+Política de Faturamento, o Tenant, aqui o Produto,
+
+141
+00:08:53.240 --> 00:08:55.600
+o Plano, o Policy, o Status da Versão,
+
+142
+00:08:56.020 --> 00:08:58.800
+aí eu tenho o Chunk ID, o Source File,
+
+143
+00:08:59.100 --> 00:09:02.460
+eu tenho o Chunk Index, a seção que ele vem,
+
+144
+00:09:02.810 --> 00:09:07.750
+e o tamanho desse cara aqui. Se você perceber, o Chunk ID, né?
+
+145
+00:09:07.830 --> 00:09:13.110
+Ele tá aqui replicado e repetido, né? Baseado no ID que eu tô buscando, tá? Então,
+
+146
+00:09:13.230 --> 00:09:15.950
+eu tenho ele repetido ali no meu metadata. Então,
+
+147
+00:09:15.990 --> 00:09:18.190
+por isso que tem gente que deixa aqui como UUID,
+
+148
+00:09:18.350 --> 00:09:22.010
+porque no metadado, ele já consegue pegar o Chunk ID aqui.
+
+149
+00:09:22.460 --> 00:09:25.520
+Mas eu prefiro colocar o Chunk ID como chave aqui.
+
+150
+00:09:25.740 --> 00:09:28.560
+Mas aí vai depender muito de como você vai trabalhar.
+
+151
+00:09:28.660 --> 00:09:32.100
+Eu já vi pessoas trabalhando de diversas formas. De qualquer forma,
+
+152
+00:09:32.160 --> 00:09:36.700
+O ponto importante é e é interessante aqui para você é esse índice,
+
+153
+00:09:36.800 --> 00:09:40.020
+Para você saber qual é a ordem desse Chunk.
+
+154
+00:09:40.080 --> 00:09:42.640
+Porque quando você explica um documento,
+
+155
+00:09:42.640 --> 00:09:46.540
+Você explica ele em uma determinada ordem. Então, pedaço 1,
+
+156
+00:09:46.580 --> 00:09:51.000
+Pedaço 2, pedaço 3. Então, eu tenho aqui o Chunk Index que eu preciso.
+
+157
+00:09:52.300 --> 00:09:55.840
+Se você olhar, eu tenho vários documentos aqui, né?
+
+158
+00:09:55.960 --> 00:09:59.900
+E esses documentos, cada documento tem os seus metadados.
+
+159
+00:09:59.980 --> 00:10:03.700
+Esses metadados é o que vão fazer muita diferença na hora de você fazer as buscas,
+
+160
+00:10:03.760 --> 00:10:05.580
+Né? E os vetores são esses caras aqui, ó.
+
+161
+00:10:05.680 --> 00:10:07.880
+São caras gigantescos aqui,
+
+162
+00:10:08.040 --> 00:10:12.220
+De um trilhão de, mil e quinhentos e poucas posições esses aqui,
+
+163
+00:10:12.340 --> 00:10:17.720
+Onde vai representar exatamente esse conteúdo que é um pedaço de chunk.
+
+164
+00:10:17.920 --> 00:10:21.020
+Então, esse pedaço aqui... É esse cara aqui.
+
+165
+00:10:21.060 --> 00:10:23.400
+Perceba que eu tenho aqui mensal, anual. Está vendo?
+
+166
+00:10:24.040 --> 00:10:30.360
+Se eu pegar o 6 aqui, você vai ver que eu tenho nossos planos, etc,
+
+167
+00:10:30.620 --> 00:10:34.600
+Etc e tal. E aqui eu tenho um outro pedaço onde eu vou trabalhar.
+
+168
+00:10:34.880 --> 00:10:37.320
+Então, aqui eu vou tendo os pedaços de texto.
+
+169
+00:10:37.480 --> 00:10:40.480
+E quando eu fizer a busca no banco de dados, o que acontece?
+
+170
+00:10:41.000 --> 00:10:45.400
+Eu vou trazer somente esses pedaços desses documentos e não o documento inteiro.
+
+171
+00:10:45.660 --> 00:10:47.880
+E daí a gente entra em outro aspecto.
+
+172
+00:10:48.030 --> 00:10:49.950
+Mas o ponto importante de você entender aqui,
+
+173
+00:10:49.990 --> 00:10:52.870
+Principalmente, é isso aqui que eu trouxe.
+
+174
+00:10:53.330 --> 00:10:55.970
+Saber que eu configurei o modelo de embedding,
+
+175
+00:10:56.030 --> 00:10:57.770
+Que eu criei a tabela no banco de dados,
+
+176
+00:10:57.990 --> 00:11:04.250
+E que eu fiz o store daqueles documentos que estavam aqui no meu arquivo JSON.
+
+177
+00:11:04.770 --> 00:11:08.250
+Uma observação importante, claro, como eu estou fazendo isso aqui passo a passo,
+
+178
+00:11:08.410 --> 00:11:11.290
+Eu gerei os arquivos JSON para fazer a importação.
+
+179
+00:11:11.370 --> 00:11:13.970
+Mas não necessariamente você precisa fazer isso.
+
+180
+00:11:14.280 --> 00:11:18.080
+Você poderia consultar o banco de dados e dar consulta do banco de dados,
+
+181
+00:11:18.160 --> 00:11:22.800
+Já ir fazendo a inserção no banco sem ter que gerar um arquivo JSON, tá?
+
+182
+00:11:23.020 --> 00:11:26.100
+Somente para você saber. Existem várias formas. Muita gente,
+
+183
+00:11:26.100 --> 00:11:27.660
+Quando você vai trabalhar com muitos dados,
+
+184
+00:11:27.860 --> 00:11:32.380
+O que você acaba fazendo? Você pega todos esses dados, joga para uma fila,
+
+185
+00:11:32.380 --> 00:11:34.040
+Para um RabbitMQ, para uma Apache Kafka,
+
+186
+00:11:34.340 --> 00:11:39.980
+E daí você bota ali num pipeline somente para fazer a ingestão num banco de dados.
+
+187
+00:11:40.100 --> 00:11:43.100
+Então, tem diversas formas de você arquitetar...
+
+188
+00:11:43.630 --> 00:11:47.710
+Fazer a arquitetura de tudo isso, tá? Então, esse aí é um ponto importante,
+
+189
+00:11:47.930 --> 00:11:50.990
+Mas é interessante você saber que o que a gente fez aqui no
+
+190
+00:11:50.990 --> 00:11:55.370
+Final das contas foi conseguir jogar isso agora para um banco de dados,
+
+191
+00:11:55.570 --> 00:11:58.670
+Fechou? Então é isso aí, galera, espero que você tenha curtido,
+
+192
+00:11:58.690 --> 00:11:59.930
+Até o nosso próximo vídeo.
+

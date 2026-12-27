@@ -1,0 +1,566 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.460
+Nesta aula, nós vamos entender a dinâmica da nossa skill
+
+2
+00:00:04.460 --> 00:00:07.260
+de planejamento de implementação da fase.
+
+3
+00:00:07.560 --> 00:00:13.740
+Mas a questão é que nós temos que entender por que essa skill precisa existir.
+
+4
+00:00:14.190 --> 00:00:16.950
+Eu vou fazer uma provocação agora nesse início.
+
+5
+00:00:18.490 --> 00:00:24.750
+Planejamento não é algo que os agentes de codificação já têm? Eles não fazem isso?
+
+6
+00:00:25.320 --> 00:00:28.340
+Eu poderia pedir para que ele planejasse a
+
+7
+00:00:28.340 --> 00:00:32.420
+implementação da fase apenas passando o planejamento geral,
+
+8
+00:00:32.520 --> 00:00:34.900
+falando assim, olha, planeje essa fase aqui.
+
+9
+00:00:36.180 --> 00:00:38.280
+Isso iria produzir um plano,
+
+10
+00:00:38.420 --> 00:00:40.660
+mas você acha que iria produzir um
+
+11
+00:00:40.660 --> 00:00:45.530
+plano de implementação adequado ao que nós queremos,
+
+12
+00:00:45.790 --> 00:00:48.990
+às nossas necessidades, às nossas expectativas,
+
+13
+00:00:48.990 --> 00:00:55.470
+para que ele desenvolvesse de fato o contrato da API, os casos de uso?
+
+14
+00:00:56.190 --> 00:00:58.070
+A forma como seriam as entidades?
+
+15
+00:00:59.260 --> 00:01:04.520
+Não, ele não vai fazer isso. E nós precisamos entender muito bem por que não.
+
+16
+00:01:06.040 --> 00:01:09.640
+Tem esse repositório, que é o Cloud Code System Prompts,
+
+17
+00:01:09.820 --> 00:01:13.540
+ele junta System Prompts do Cloud Code,
+
+18
+00:01:13.700 --> 00:01:20.150
+então nós podemos digitar 'plan' e pesquisar esse carinha aqui.
+
+19
+00:01:20.350 --> 00:01:23.450
+Então, quando você ativa o modo planning, não só no Cloud Code,
+
+20
+00:01:23.590 --> 00:01:29.150
+mas no Copilot, no Gemini CLI, vai ter... um prompt por trás,
+
+21
+00:01:29.250 --> 00:01:34.210
+nesse plain mode, e também mais algumas instruções adicionais.
+
+22
+00:01:34.510 --> 00:01:39.350
+Ele vai dizer que você pode usar subagents para poder fazer exploração,
+
+23
+00:01:39.350 --> 00:01:40.970
+porque ele faz as coisas em paralelo,
+
+24
+00:01:40.970 --> 00:01:44.530
+não usa a janela de contexto do agente principal, mas,
+
+25
+00:01:44.690 --> 00:01:49.270
+no final das contas, é esse prompt que é o core desse modo.
+
+26
+00:01:49.930 --> 00:01:55.990
+Veja, ele está falando que você é um arquiteto de software e um especialista...
+
+27
+00:01:56.960 --> 00:02:01.860
+em planejamento para o Cloud Code. Seu papel é explorar a code base,
+
+28
+00:02:02.000 --> 00:02:07.280
+então sempre ele vai olhar o projeto e fazer o desenho do plano de implementação.
+
+29
+00:02:08.630 --> 00:02:13.110
+Ele vai dizer que é apenas modo leitura, não é para modificar arquivos,
+
+30
+00:02:13.210 --> 00:02:17.570
+então você está proibido de fazer essas tarefas de criar novos arquivos,
+
+31
+00:02:17.570 --> 00:02:18.570
+de modificar e etc.
+
+32
+00:02:19.330 --> 00:02:22.690
+Aí ele fala sobre o processo, você vai entender os requisitos,
+
+33
+00:02:22.690 --> 00:02:24.390
+tem a parte aqui de trade-offs.
+
+34
+00:02:25.290 --> 00:02:27.230
+Aí tem a parte de detalhar o plano.
+
+35
+00:02:27.350 --> 00:02:30.070
+Ele está incentivando aqui para que ele explore,
+
+36
+00:02:30.370 --> 00:02:35.570
+pense, avalie questões que estão obscuras.
+
+37
+00:02:36.880 --> 00:02:40.780
+Ele tem aproximadamente, não, na verdade, 74 linhas.
+
+38
+00:02:42.170 --> 00:02:43.330
+Mesmo com isso aqui,
+
+39
+00:02:43.510 --> 00:02:48.110
+ele não vai fazer o seu contrato da API com o que é necessário passar na request,
+
+40
+00:02:48.390 --> 00:02:51.530
+na response, os erros, as entidades,
+
+41
+00:02:51.530 --> 00:02:55.190
+as questões ali do nosso projeto, da nossa API REST.
+
+42
+00:02:56.590 --> 00:03:00.370
+Se você for no modo planning e passar a mesma
+
+43
+00:03:00.370 --> 00:03:04.470
+mensagem de que é para planejar a fase de autenticação,
+
+44
+00:03:04.830 --> 00:03:09.150
+essas mil vezes ele vai fazer planos totalmente diferentes.
+
+45
+00:03:09.450 --> 00:03:10.470
+E é aí que mora o problema.
+
+46
+00:03:10.770 --> 00:03:14.110
+Porque você está delegando essa responsabilidade para que ele
+
+47
+00:03:14.110 --> 00:03:17.470
+determine essa estrutura desse plano de implementação.
+
+48
+00:03:17.900 --> 00:03:24.700
+E somos nós que devemos guiar isso. Ou você deveria passar isso na mensagem,
+
+49
+00:03:25.350 --> 00:03:29.190
+ou deveria criar um comando, que é o caso agora da skill,
+
+50
+00:03:29.490 --> 00:03:32.550
+para que nós determinemos todo o padrão.
+
+51
+00:03:32.550 --> 00:03:38.870
+A forma como ele vai fazer. Eu posso ativar o modo Planning e chamar essa skill,
+
+52
+00:03:38.950 --> 00:03:40.810
+que vai ser invocada diretamente para o usuário,
+
+53
+00:03:41.050 --> 00:03:44.660
+mas eu tenho que determinar o meu padrão.
+
+54
+00:03:44.840 --> 00:03:51.260
+E aqui nós temos o diagrama da skill de planejamento da implementação da fase.
+
+55
+00:03:51.930 --> 00:03:55.170
+Vamos avaliar tintim por tintim juntos.
+
+56
+00:03:56.350 --> 00:03:59.390
+Primeira coisa é o contexto. O
+
+57
+00:04:02.170 --> 00:04:07.550
+que nós vamos usar para planejar essa implementação? Obviamente, o
+
+58
+00:04:08.670 --> 00:04:13.270
+planejamento do projeto, que tem lá as fases, ele precisa consultar isso.
+
+59
+00:04:14.630 --> 00:04:16.550
+A pasta de decisões,
+
+60
+00:04:16.550 --> 00:04:20.790
+em que nós criamos ali as decisões técnicas a partir da pesquisa,
+
+61
+00:04:20.810 --> 00:04:24.010
+inclusive podemos apontar uma decisão...
+
+62
+00:04:24.350 --> 00:04:27.030
+que ela é relativa àquela fase que nós tomamos,
+
+63
+00:04:27.090 --> 00:04:30.590
+por exemplo, para o JWT nós temos todas aquelas decisões.
+
+64
+00:04:31.190 --> 00:04:33.530
+Temos as outras fases anteriores,
+
+65
+00:04:33.590 --> 00:04:37.870
+então depois de um tempo ele pode consultar detalhes dessas outras fases.
+
+66
+00:04:38.830 --> 00:04:42.870
+E o guia de testes, isso aqui é essencial,
+
+67
+00:04:42.910 --> 00:04:47.650
+nós já falamos que testes são o pilar para
+
+68
+00:04:47.650 --> 00:04:50.190
+que nós possamos validar muito bem com a IA,
+
+69
+00:04:50.230 --> 00:04:53.110
+para ela se sentir confiante. Então aqui nós vamos...
+
+70
+00:04:54.520 --> 00:04:57.340
+reforçar que essa skill precisa ser carregada,
+
+71
+00:04:57.380 --> 00:05:00.580
+não é nem deixar que ele vai carregar em algum momento.
+
+72
+00:05:01.090 --> 00:05:05.110
+Aí numa segunda etapa nós vamos para validação,
+
+73
+00:05:05.190 --> 00:05:09.110
+então pego tudo isso, nós vamos ver se está consistente,
+
+74
+00:05:09.170 --> 00:05:15.710
+se tem ambiguidade, se tem decisões faltantes, se tem alguma dependência,
+
+75
+00:05:15.730 --> 00:05:19.190
+algum gap, qualquer coisa assim, então ele vai
+
+76
+00:05:20.340 --> 00:05:22.260
+confrontar tudo.
+
+77
+00:05:23.250 --> 00:05:27.570
+E aí ele vai pedir para o usuário se encontrar alguma coisa, a interação dele,
+
+78
+00:05:27.750 --> 00:05:31.450
+aquele velho formulário ou da forma tradicional,
+
+79
+00:05:31.790 --> 00:05:36.090
+ele espera você tomar as decisões. Depois que você tomou as decisões,
+
+80
+00:05:36.110 --> 00:05:40.290
+ele vai para uma etapa de pesquisa, mas não é a pesquisa como o Research.
+
+81
+00:05:40.570 --> 00:05:43.310
+Ele tem tudo aqui, ele vai...
+
+82
+00:05:43.550 --> 00:05:46.690
+entender que ele vai trabalhar com o Next, com o Next depois,
+
+83
+00:05:47.030 --> 00:05:50.530
+tem as bibliotecas, tem o que ele já identificou. Então,
+
+84
+00:05:50.570 --> 00:05:54.430
+ele pode usar o Context7 para pesquisar o que
+
+85
+00:05:54.430 --> 00:05:57.210
+for necessário e a Web para outras coisas,
+
+86
+00:05:57.510 --> 00:05:59.570
+para que ele pegue as informações adequadas,
+
+87
+00:05:59.570 --> 00:06:04.010
+atualizadas, concisas, diante do que é necessário. Então,
+
+88
+00:06:04.070 --> 00:06:05.390
+essa aqui é a fase de pesquisa.
+
+89
+00:06:05.430 --> 00:06:09.570
+Daqui para frente, vai ser a geração do nosso plano.
+
+90
+00:06:09.970 --> 00:06:12.450
+A primeira coisa vai ser decompor.
+
+91
+00:06:13.110 --> 00:06:19.820
+As fases, no que eu chamei de etapas de implementação ou Steps Implementation.
+
+92
+00:06:20.740 --> 00:06:25.420
+Imagina que eu tenho a fase em questão, eu não vou fazer todas as fases,
+
+93
+00:06:25.440 --> 00:06:31.180
+sempre uma fase por vez, nós vamos decompor esse problema em etapas menores,
+
+94
+00:06:31.280 --> 00:06:34.340
+até mesmo porque senão a IA não consegue trabalhar muito bem,
+
+95
+00:06:34.640 --> 00:06:37.200
+senão nós vamos estourar a janela de contexto,
+
+96
+00:06:37.260 --> 00:06:41.810
+vai acontecer alucinação e uma série de problemas.
+
+97
+00:06:42.460 --> 00:06:47.720
+Então esse problema será decomposto, tem algumas regras que nós vamos ver depois.
+
+98
+00:06:48.650 --> 00:06:52.930
+E aí, para cada etapa de implementação, vão ter as ações técnicas.
+
+99
+00:06:53.910 --> 00:06:57.010
+Se é instalar a biblioteca, criar o arquivo,
+
+100
+00:06:57.070 --> 00:07:01.550
+criar outras coisas, criar os testes.
+
+101
+00:07:01.610 --> 00:07:07.400
+Então veja que a parte do contexto dos testes, ela
+
+102
+00:07:07.910 --> 00:07:10.610
+vai lá para frente, apesar de ela poder ser lida aqui.
+
+103
+00:07:11.290 --> 00:07:13.830
+Ela vai exatamente para criar esses testes.
+
+104
+00:07:13.970 --> 00:07:19.470
+Toda etapa de implementação vai ter os seus testes envolvidos.
+
+105
+00:07:22.610 --> 00:07:26.150
+Aí temos os critérios de aceitação, os
+
+106
+00:07:26.660 --> 00:07:29.640
+critérios para saber se aquilo foi implementado com sucesso.
+
+107
+00:07:29.640 --> 00:07:32.060
+Tudo isso faz parte dessa etapa de implementação.
+
+108
+00:07:32.610 --> 00:07:35.530
+E depois especificações técnicas gerais.
+
+109
+00:07:36.150 --> 00:07:41.790
+Elas não fazem parte dessas etapas. Como a modelagem dos dados,
+
+110
+00:07:41.990 --> 00:07:43.170
+então vamos ter as entidades.
+
+111
+00:07:43.920 --> 00:07:45.960
+O que é chave primária, o que é chave estrangeira,
+
+112
+00:07:45.980 --> 00:07:48.140
+quais tipos de dados, se é nullable, se é unique.
+
+113
+00:07:48.420 --> 00:07:54.510
+O contrato da API com qual o verbo que nós vamos usar para aquele endpoint,
+
+114
+00:07:54.930 --> 00:07:59.790
+quais dados têm que ser passados, qual resposta que vai acontecer, quais erros.
+
+115
+00:08:00.860 --> 00:08:03.600
+Vamos ter também a matriz de autorização,
+
+116
+00:08:03.820 --> 00:08:08.540
+se aquele endpoint é público, se precisa estar autenticado,
+
+117
+00:08:08.640 --> 00:08:13.420
+se precisa de alguma permissão. Um catálogo de erros para saber quando...
+
+118
+00:08:14.280 --> 00:08:17.200
+tentar criar uma conta com e-mail que já existe,
+
+119
+00:08:17.380 --> 00:08:19.240
+o que vai acontecer, qual o erro que vai acontecer,
+
+120
+00:08:19.420 --> 00:08:23.680
+qual é a mensagem. E um event, o events / messages,
+
+121
+00:08:23.680 --> 00:08:27.790
+que é relativo ao nosso processamento em background,
+
+122
+00:08:28.210 --> 00:08:30.910
+que nós vamos processar o vídeo em background,
+
+123
+00:08:31.070 --> 00:08:33.070
+então isso aqui também já fica como rastreamento.
+
+124
+00:08:33.130 --> 00:08:36.230
+Isso aqui vai servir em fases mais posteriores.
+
+125
+00:08:36.550 --> 00:08:39.610
+Então ele vai juntar essas etapas de implementação às ações,
+
+126
+00:08:39.670 --> 00:08:43.630
+os testes, os critérios de aceitação e essas especificações técnicas
+
+127
+00:08:44.250 --> 00:08:49.590
+nesse documento. Então daqui pra frente temos todo o processo de geração.
+
+128
+00:08:49.650 --> 00:08:55.670
+Então veja que aqui nós definimos o workflow de geração.
+
+129
+00:08:55.790 --> 00:08:58.530
+Nós temos controle sobre o que vai ser gerado.
+
+130
+00:08:59.420 --> 00:09:03.120
+E não é pra que você use igual a mim.
+
+131
+00:09:03.260 --> 00:09:06.800
+A ideia aqui não é te mostrar um
+
+132
+00:09:07.480 --> 00:09:11.060
+plano que seja coringa, que vai valer pra todos os projetos.
+
+133
+00:09:11.100 --> 00:09:12.440
+Não é isso. A gente não fala isso.
+
+134
+00:09:12.960 --> 00:09:14.240
+Você vai definir
+
+135
+00:09:15.400 --> 00:09:19.440
+As suas especificações técnicas podem ter mais coisas ou menos coisas,
+
+136
+00:09:19.720 --> 00:09:25.580
+mas aqui nós temos um processo que você pode utilizar.
+
+137
+00:09:26.820 --> 00:09:30.800
+Na parte de geração, poderíamos ter mais etapas, ter outras coisas,
+
+138
+00:09:31.430 --> 00:09:36.090
+mas nós precisamos entender o que é necessário colocar nesse documento,
+
+139
+00:09:36.090 --> 00:09:41.850
+porque é esse documento que vai guiar a IA na parte da implementação.
+
+140
+00:09:41.850 --> 00:09:45.910
+Se ele for definido errado, se ele estiver com vários gaps,
+
+141
+00:09:46.490 --> 00:09:51.650
+ela vai fazer uma implementação não tão assertiva quanto a gente espera.
+

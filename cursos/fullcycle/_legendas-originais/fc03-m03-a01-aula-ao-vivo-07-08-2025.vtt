@@ -1,0 +1,7662 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:03.690
+Então, o que nós vamos falar aqui hoje é sobre
+
+2
+00:00:03.690 --> 00:00:07.010
+esse ambiente caótico que nós temos de MCP também,
+
+3
+00:00:07.050 --> 00:00:08.250
+que é uma outra palavra do momento,
+
+4
+00:00:08.410 --> 00:00:13.550
+agentes rodando, modelos, como que nós conseguimos orquestrar tudo isso,
+
+5
+00:00:13.650 --> 00:00:17.380
+porque no cenário atual,
+
+6
+00:00:17.560 --> 00:00:21.660
+você vai ter que instalar a gente na sua máquina, instalar servidor, MCP,
+
+7
+00:00:21.960 --> 00:00:26.680
+configurar um monte de coisas, tendo risco de vazar senhas,
+
+8
+00:00:26.680 --> 00:00:31.490
+credenciais, ainda... com a chance de não funcionar direito,
+
+9
+00:00:31.750 --> 00:00:36.110
+porque a sua máquina, se você precisar de rodar algum modelo local,
+
+10
+00:00:36.570 --> 00:00:38.430
+não vai acontecer, provavelmente,
+
+11
+00:00:38.650 --> 00:00:43.070
+porque mesmo modelos mais simples vão precisar de um mínimo
+
+12
+00:00:43.070 --> 00:00:46.950
+de GPU ou um pouco de recursos na própria máquina.
+
+13
+00:00:47.790 --> 00:00:53.230
+Então, nós vamos ver aqui como que a Docker está se movendo para nos ajudar,
+
+14
+00:00:53.450 --> 00:00:55.410
+como ela fez lá atrás,
+
+15
+00:00:55.730 --> 00:00:59.590
+criando... Na verdade, criando não, porque containers,
+
+16
+00:00:59.750 --> 00:01:02.950
+já existia a ideia de containers desde a década de 70,
+
+17
+00:01:03.230 --> 00:01:06.770
+mas ela popularizou essa ideia de containers. Então,
+
+18
+00:01:06.810 --> 00:01:10.390
+nós vamos ver aqui como a Docker está se movendo e como nós
+
+19
+00:01:10.390 --> 00:01:16.890
+podemos usar o Docker com IA para nós orquestrarmos todo esse ambiente,
+
+20
+00:01:17.070 --> 00:01:20.650
+subindo tudo apenas com o Docker Compose Up
+
+21
+00:01:20.650 --> 00:01:24.450
+e até mesmo rodando esses modelos em nuvem.
+
+22
+00:01:24.810 --> 00:01:28.680
+Essa é uma novidade quentíssima. Agora, em julho,
+
+23
+00:01:28.720 --> 00:01:31.850
+a Docker fez um evento lá nos Estados Unidos
+
+24
+00:01:31.850 --> 00:01:34.840
+que chamou We Are
+
+25
+00:01:34.840 --> 00:01:39.060
+Developers e pessoas foram convidadas.
+
+26
+00:01:39.280 --> 00:01:43.680
+Eu sou o Docker Captain, faço parte do programa da Docker. Então,
+
+27
+00:01:43.720 --> 00:01:46.400
+foi liberado o acesso a essas novidades para a gente.
+
+28
+00:01:46.860 --> 00:01:49.400
+Então, nós estamos trazendo isso aqui para vocês.
+
+29
+00:01:50.550 --> 00:01:54.090
+Pegando aí de julho, apenas 15 dias a mais,
+
+30
+00:01:54.310 --> 00:01:56.210
+se não me engano foi em meados de julho ali,
+
+31
+00:01:56.310 --> 00:02:01.930
+então é algo que está saindo do forno de fato e que só vai crescer,
+
+32
+00:02:01.970 --> 00:02:06.250
+só vai mudar e que pode ajudar vocês tanto
+
+33
+00:02:06.250 --> 00:02:11.260
+no ambiente de desenvolvimento quanto também para a produção.
+
+34
+00:02:11.620 --> 00:02:14.420
+Vocês vão ver o número de novidades que nós
+
+35
+00:02:14.420 --> 00:02:17.440
+temos para poder orquestrar todo o nosso ambiente,
+
+36
+00:02:17.520 --> 00:02:19.780
+executar IA, enfim, vai ser bem legal.
+
+37
+00:02:20.890 --> 00:02:22.950
+Aproveitando para poder me apresentar, que já tem,
+
+38
+00:02:23.050 --> 00:02:25.570
+acho que quase todo mundo que tinha para entrar já entrou aqui,
+
+39
+00:02:25.690 --> 00:02:30.230
+né? Vocês estão vendo aí meu nome é Luiz Carlos, sou CTO aqui na Full Cycle,
+
+40
+00:02:30.250 --> 00:02:34.050
+participo juntamente com o Wesley e o pessoal nos
+
+41
+00:02:34.050 --> 00:02:36.910
+treinamentos e também na organização interna aqui.
+
+42
+00:02:37.070 --> 00:02:42.250
+Eu já trabalho com o Leonan, com o Wesley, com o pessoal já faz o quê?
+
+43
+00:02:43.210 --> 00:02:45.360
+Faz tempo, cara.
+
+44
+00:02:45.920 --> 00:02:50.050
+Faz tempo, faz mais de 11 anos já, né? Faz mais de 11 anos.
+
+45
+00:02:50.600 --> 00:02:54.420
+Eu tenho o background de já ter tido minha software house,
+
+46
+00:02:54.520 --> 00:02:59.960
+prestado consultoria, já tive empresa também de manutenção de computadores,
+
+47
+00:02:59.980 --> 00:03:03.460
+então já fiz muitas coisas nessa área. Também em outras,
+
+48
+00:03:03.680 --> 00:03:08.640
+sou formado em sistemas de informação,
+
+49
+00:03:08.860 --> 00:03:11.820
+aquele famoso bacharel, sistema de informação.
+
+50
+00:03:12.790 --> 00:03:15.350
+E venho atuando nessa área há 11 anos,
+
+51
+00:03:15.410 --> 00:03:19.710
+Principalmente na área educacional, que eu sempre gostei dessa área. Enfim,
+
+52
+00:03:19.710 --> 00:03:24.330
+Eu trabalhava bastante com consultoria e era sempre dando treinamentos,
+
+53
+00:03:24.330 --> 00:03:27.270
+Conselhos e coisas desse tipo.
+
+54
+00:03:27.490 --> 00:03:32.050
+Então, se vocês quiserem entrar em contato comigo, vou deixar aqui
+
+55
+00:03:32.760 --> 00:03:36.560
+O meu contato. Argentina Luiz, vocês podem me procurar aí nas redes sociais,
+
+56
+00:03:36.720 --> 00:03:42.760
+Instagram, GitHub, Twitter, tudo é Argentina Luiz. Beleza?
+
+57
+00:03:43.500 --> 00:03:46.020
+Então vamos lá, pessoal, vou compartilhar aqui minha tela.
+
+58
+00:03:47.610 --> 00:03:52.210
+A gente vai ter uma aula hoje estritamente técnica,
+
+59
+00:03:52.510 --> 00:03:54.310
+Na verdade, tem a parte da teoria,
+
+60
+00:03:54.310 --> 00:03:59.130
+Mas nós vamos ver na prática o cenário atual e o que o Docker
+
+61
+00:03:59.130 --> 00:04:02.750
+Está nos ajudando a organizar esse cenário
+
+62
+00:04:02.750 --> 00:04:04.270
+Caótico que nós temos no momento.
+
+63
+00:04:05.870 --> 00:04:10.250
+Aí, só me deem um ok aí no chat se vocês estão vendo a minha tela. Inclusive,
+
+64
+00:04:10.290 --> 00:04:15.610
+À medida que eu estiver explicando... Se alguma coisa não ficou clara,
+
+65
+00:04:15.630 --> 00:04:18.550
+Se vocês quiserem perguntar alguma coisa,
+
+66
+00:04:18.770 --> 00:04:22.490
+Pode levantar aqui a mãozinha ou mandar também aqui no chat,
+
+67
+00:04:22.790 --> 00:04:24.710
+Ou pode até me chamar, se for necessário,
+
+68
+00:04:24.790 --> 00:04:27.590
+Que aí eu paro para poder explicar, tá? Fique à vontade,
+
+69
+00:04:27.770 --> 00:04:31.210
+Aqui a gente está num lugar mais informal, inclusive.
+
+70
+00:04:32.390 --> 00:04:34.310
+Deixa eu ver aqui se vocês estão vendo. Beleza.
+
+71
+00:04:35.090 --> 00:04:40.570
+Então, vamos pensar no cenário que nós temos hoje, né? Nós temos...
+
+72
+00:04:42.010 --> 00:04:44.370
+Vários agentes que vão rodar
+
+73
+00:04:44.560 --> 00:04:50.370
+Conectados com as nossas aplicações.
+
+74
+00:04:50.610 --> 00:04:51.910
+Então, vamos supor que eu tenha aqui
+
+75
+00:04:56.010 --> 00:04:59.530
+Agente 1, Agente 2 e
+
+76
+00:05:04.010 --> 00:05:05.790
+Agente 3.
+
+77
+00:05:08.240 --> 00:05:14.860
+Esses agentes vão se conectar com modelos de IA. Vou
+
+78
+00:05:18.640 --> 00:05:23.600
+Colocar o modelo aqui de forma diferente. Então, vamos supor que eu tenha um
+
+79
+00:05:24.460 --> 00:05:26.100
+QEM, que é um modelo aberto.
+
+80
+00:05:28.260 --> 00:05:32.620
+Aí, o outro agente vai se conectar no Yama também,
+
+81
+00:05:32.840 --> 00:05:35.780
+Que é aberto. E
+
+82
+00:05:37.190 --> 00:05:39.170
+Esse 3 aqui vai
+
+83
+00:05:40.420 --> 00:05:45.000
+Se conectar com o GPT lá da OpenAI. Então,
+
+84
+00:05:47.310 --> 00:05:52.070
+Nós temos os agentes que têm que funcionar e cada agente
+
+85
+00:05:52.070 --> 00:05:56.130
+Ainda por cima tem as aplicações que eles vão estar conectadas.
+
+86
+00:05:56.920 --> 00:06:00.180
+Aqui tem o projeto, vou
+
+87
+00:06:01.980 --> 00:06:03.460
+Colocar app1,
+
+88
+00:06:07.970 --> 00:06:12.410
+App2. E app3.
+
+89
+00:06:14.900 --> 00:06:18.740
+Então, tem a comunicação das minhas aplicações com esses
+
+90
+00:06:18.740 --> 00:06:21.060
+Agentes para poder fazer qualquer coisa que seja.
+
+91
+00:06:23.110 --> 00:06:27.690
+Hoje, nós já temos muitas empresas utilizando esse cenário.
+
+92
+00:06:29.080 --> 00:06:33.460
+Fora, se a gente fosse incluir aqui a comunicação com
+
+93
+00:06:35.130 --> 00:06:37.270
+Servidores MCPs.
+
+94
+00:06:40.260 --> 00:06:44.760
+Hoje é um cenário muito complicado prover o ambiente
+
+95
+00:06:44.760 --> 00:06:48.880
+Para que todo mundo possa executar e testar isso aqui.
+
+96
+00:06:50.090 --> 00:06:54.610
+Porque, se você tiver cada agente que
+
+97
+00:06:55.150 --> 00:07:00.090
+Vai ter que ser instalado na sua máquina, instalar o ambiente todo,
+
+98
+00:07:00.210 --> 00:07:04.950
+Linguagem de programação e etc., vai ser muito difícil replicar.
+
+99
+00:07:06.270 --> 00:07:09.510
+Fora a questão também de modelos.
+
+100
+00:07:09.510 --> 00:07:15.230
+Nós podemos querer rodar modelos que não sejam esses modelos mais famosos.
+
+101
+00:07:15.850 --> 00:07:20.910
+Nós queremos rodar modelos públicos como... o GPT,
+
+102
+00:07:20.970 --> 00:07:25.150
+mas eu posso querer rodar modelos locais por questão de segurança,
+
+103
+00:07:25.570 --> 00:07:27.810
+ou porque eles são mais modestos,
+
+104
+00:07:27.890 --> 00:07:32.970
+pode ser por questão de LGPD, por vários motivos.
+
+105
+00:07:33.690 --> 00:07:36.910
+Talvez a gente possa pensar que tudo que a
+
+106
+00:07:36.910 --> 00:07:38.990
+gente vai se conectar são com modelos públicos,
+
+107
+00:07:39.050 --> 00:07:42.050
+mas a gente tem já uma gama grande
+
+108
+00:07:42.050 --> 00:07:47.290
+de modelos open source que servem a determinados cenários,
+
+109
+00:07:47.290 --> 00:07:51.140
+que vão até... fazer com que o custo da operação seja um pouco menor.
+
+110
+00:07:51.780 --> 00:07:58.180
+E pode ser também que eu descubra que o modelo Quen, que é um modelo aberto,
+
+111
+00:07:58.220 --> 00:08:00.500
+talvez não sirva, eu quero trocar ele,
+
+112
+00:08:00.580 --> 00:08:05.080
+talvez substituir por Llama também, ou um Llama que tem
+
+113
+00:08:08.050 --> 00:08:09.070
+parâmetros diferentes.
+
+114
+00:08:11.590 --> 00:08:13.970
+Então, em um cenário local,
+
+115
+00:08:14.350 --> 00:08:19.110
+eu teria que prover o ambiente para essas aplicações, para esses agentes.
+
+116
+00:08:20.880 --> 00:08:25.220
+E os modelos provavelmente nós não vamos conseguir rodar muito na nossa máquina,
+
+117
+00:08:25.260 --> 00:08:29.020
+ou fazer essa substituição também é muito difícil.
+
+118
+00:08:29.730 --> 00:08:34.090
+E é o momento que a gente está vivendo, nós temos que prover esse ambiente ágil,
+
+119
+00:08:34.170 --> 00:08:37.710
+uma das palavras que são mais utilizadas, a palavra agora,
+
+120
+00:08:37.790 --> 00:08:39.650
+todo mundo fala alguma coisa ágil.
+
+121
+00:08:39.770 --> 00:08:41.050
+De forma simples,
+
+122
+00:08:41.190 --> 00:08:45.930
+você tem um time com várias pessoas para poder executar esse ambiente aqui,
+
+123
+00:08:46.010 --> 00:08:52.860
+a gente deveria instalar o Docker e conseguir rodar todo esse ambiente.
+
+124
+00:08:54.240 --> 00:08:59.970
+Então, é aí que entra o Docker nisso. Por quê?
+
+125
+00:09:01.600 --> 00:09:03.240
+Hoje, com o Docker,
+
+126
+00:09:03.940 --> 00:09:07.500
+nós conseguimos rodar tudo
+
+127
+00:09:10.090 --> 00:09:14.990
+isso aqui dentro de containers. Tudo.
+
+128
+00:09:19.260 --> 00:09:22.550
+As minhas aplicações, que eu já conseguia rodar antes,
+
+129
+00:09:22.770 --> 00:09:26.960
+os meus agentes e até mesmo os
+
+130
+00:09:27.860 --> 00:09:28.860
+modelos.
+
+131
+00:09:30.060 --> 00:09:33.020
+Claro que o GPT da OpenAI seria apenas com uma
+
+132
+00:09:33.020 --> 00:09:37.150
+API key que o meu agente iria fazer a minha conexão.
+
+133
+00:09:37.190 --> 00:09:38.690
+Não precisaria prover esse modelo.
+
+134
+00:09:38.870 --> 00:09:42.590
+Vai ser apenas uma chamada direta lá para a OpenAI.
+
+135
+00:09:42.930 --> 00:09:46.030
+Então, nós temos aqui um
+
+136
+00:09:47.980 --> 00:09:53.040
+Docker Compose que é capaz de prover todo esse ambiente.
+
+137
+00:09:56.230 --> 00:10:02.180
+E aí a Docker acabou lançando mais uma ferramenta.
+
+138
+00:10:02.860 --> 00:10:07.500
+permitindo que não só a gente consiga rodar isso local.
+
+139
+00:10:09.870 --> 00:10:14.650
+Nós conseguimos rodar um Docker Compose usando
+
+140
+00:10:15.580 --> 00:10:17.380
+Serverless.
+
+141
+00:10:20.340 --> 00:10:25.200
+Através do Docker Desktop, você consegue apenas fazer um comando,
+
+142
+00:10:25.200 --> 00:10:28.950
+o Docker vai fazer o build das
+
+143
+00:10:29.460 --> 00:10:30.580
+suas aplicações,
+
+144
+00:10:30.580 --> 00:10:37.120
+dos seus agentes e disponibilizar os modelos totalmente em cloud.
+
+145
+00:10:39.780 --> 00:10:41.540
+Sem você usar nada na sua máquina,
+
+146
+00:10:41.680 --> 00:10:47.070
+com o mesmo Docker Compose que você já está acostumado a trabalhar.
+
+147
+00:10:48.690 --> 00:10:52.360
+A esse serviço se dá o nome de,
+
+148
+00:10:52.460 --> 00:10:56.610
+inclusive foi um vídeo que eu lancei ontem no nosso canal Full Site,
+
+149
+00:10:56.670 --> 00:11:00.830
+eu recomendo que vocês dêem uma olhada lá também, chamado de Docker Offload.
+
+150
+00:11:03.800 --> 00:11:05.760
+Essa é a nova aposta da Docker.
+
+151
+00:11:07.950 --> 00:11:10.310
+Convém até falar, é interessante a empresa,
+
+152
+00:11:10.730 --> 00:11:16.390
+o movimento que ela está fazendo, porque logo quando ela lançou os
+
+153
+00:11:17.220 --> 00:11:22.020
+containers lá por volta de 2011,
+
+154
+00:11:22.620 --> 00:11:24.540
+acho que foi o lançamento, ou 2013,
+
+155
+00:11:24.700 --> 00:11:27.520
+não lembro agora de cabeça quando foi o lançamento para valer,
+
+156
+00:11:27.540 --> 00:11:31.300
+mas a ideia do Docker inicial era prover ambiente para desenvolvedores,
+
+157
+00:11:31.340 --> 00:11:34.910
+aí depois eles começaram... a entrar no mundo enterprise,
+
+158
+00:11:35.190 --> 00:11:39.530
+prover ambiente para empresas, sair desse suporte ao desenvolvedor.
+
+159
+00:11:40.030 --> 00:11:43.470
+E aí eles estão voltando faz uns 5 anos para cá.
+
+160
+00:11:44.350 --> 00:11:47.230
+Então, em julho agora,
+
+161
+00:11:47.470 --> 00:11:52.730
+esse Docker Offload é justamente esse Docker em
+
+162
+00:11:54.710 --> 00:12:01.170
+cloud com GPU. O Docker vai rodar nos seus servidores,
+
+163
+00:12:01.170 --> 00:12:04.690
+na verdade já roda nos servidores uma NVIDIA L4.
+
+164
+00:12:05.340 --> 00:12:10.510
+que é uma placa voltada para esses processamentos de GPU.
+
+165
+00:12:11.280 --> 00:12:12.540
+E, por enquanto,
+
+166
+00:12:12.800 --> 00:12:17.280
+você tem 30 minutos mensais gratuitos
+
+167
+00:12:17.280 --> 00:12:19.900
+para que você possa testar esse ambiente,
+
+168
+00:12:19.960 --> 00:12:25.580
+brincar com ele e tudo mais. E depois ele te cobra alguns centavos excedentes.
+
+169
+00:12:25.600 --> 00:12:27.780
+Para a gente que é Docker Captain...
+
+170
+00:12:28.260 --> 00:12:31.700
+É a mesma limitação, mas acredito que se passar,
+
+171
+00:12:31.780 --> 00:12:33.320
+eu já passei, eles não me cobraram nada,
+
+172
+00:12:33.500 --> 00:12:37.960
+porque também ainda isso aqui está em beta, tá?
+
+173
+00:12:38.740 --> 00:12:40.660
+Se vocês quiserem se inscrever,
+
+174
+00:12:40.720 --> 00:12:46.460
+eu vou até mudar aqui a minha tela para mostrar para vocês como que isso funciona. Vou
+
+175
+00:12:56.600 --> 00:12:58.360
+colocar aqui Docker Offload.
+
+176
+00:13:00.790 --> 00:13:02.710
+São 300 minutos, tá?
+
+177
+00:13:03.440 --> 00:13:06.180
+300 minutos mensais, não são 30 minutos.
+
+178
+00:13:07.350 --> 00:13:09.790
+Por enquanto, pelo que eu pude testar,
+
+179
+00:13:09.870 --> 00:13:13.290
+não está valendo exatamente esses 300 minutos,
+
+180
+00:13:13.450 --> 00:13:17.410
+porque muitas vezes tem alguns momentos que o offload ali,
+
+181
+00:13:17.490 --> 00:13:20.810
+você não consegue se conectar, ele não funciona corretamente,
+
+182
+00:13:20.950 --> 00:13:22.570
+então eles estão dando uma colher de chá.
+
+183
+00:13:23.270 --> 00:13:29.810
+Já ali no mês de julho, eu já ultrapassei 700 minutos e não fui cobrado.
+
+184
+00:13:29.870 --> 00:13:32.990
+Também não é só porque eu estou ali no programa de Docker Captain,
+
+185
+00:13:33.130 --> 00:13:36.450
+tá? Então, está aqui o serviço do Docker Offload.
+
+186
+00:13:37.500 --> 00:13:39.680
+Você precisa de
+
+187
+00:13:40.830 --> 00:13:44.310
+ter o Docker Desktop instalado na sua máquina, inclusive é uma recomendação.
+
+188
+00:13:44.930 --> 00:13:48.390
+A gente recomenda muito aqui na Fullcycle que
+
+189
+00:13:48.390 --> 00:13:50.670
+você use essa ferramenta de forma geral,
+
+190
+00:13:50.830 --> 00:13:53.030
+claro que se a sua máquina puder,
+
+191
+00:13:53.090 --> 00:13:58.350
+porque acaba que o Docker Desktop cria uma VM dentro da sua máquina,
+
+192
+00:13:58.450 --> 00:13:59.710
+mesmo que você esteja no Linux,
+
+193
+00:13:59.910 --> 00:14:03.850
+mas ele isola ali um Docker para você poder desenvolver,
+
+194
+00:14:03.930 --> 00:14:07.070
+então você tem toda a disponibilidade para poder fazer.
+
+195
+00:14:07.530 --> 00:14:12.750
+todas as coisas erradas e não estragar sua máquina, algo que com o Docker Engine, o nativo,
+
+196
+00:14:12.770 --> 00:14:16.870
+você corre o risco às vezes de bugar alguma coisa
+
+197
+00:14:16.870 --> 00:14:19.470
+que você tem até que reinstalar o sistema operacional.
+
+198
+00:14:19.910 --> 00:14:23.250
+É o que eu venho falando,
+
+199
+00:14:23.490 --> 00:14:26.010
+eles investiram muito nesses últimos cinco anos
+
+200
+00:14:26.010 --> 00:14:28.330
+e tornaram-se uma ferramenta monstruosa.
+
+201
+00:14:28.450 --> 00:14:30.590
+Ela te dá todo o suporte a containers,
+
+202
+00:14:30.790 --> 00:14:35.130
+a imagens, agora a esse offload, a usar modelos...
+
+203
+00:14:36.260 --> 00:14:41.500
+abertos. Depois nós vamos ver aqui também nessa aula sobre servidores MCPs,
+
+204
+00:14:41.620 --> 00:14:44.120
+como que eles estão facilitando todo esse ambiente.
+
+205
+00:14:44.380 --> 00:14:47.880
+Então você pode se inscrever aqui embaixo. Eles
+
+206
+00:14:48.810 --> 00:14:51.430
+demoram alguns dias para dar acesso.
+
+207
+00:14:53.490 --> 00:14:57.110
+E é basicamente um botãozinho lá em cima que você vai habilitar,
+
+208
+00:14:57.190 --> 00:14:59.430
+a gente vai entender como funciona esse offload.
+
+209
+00:14:59.710 --> 00:15:03.230
+O pessoal já até compartilhou, a Júlia Pedrosa compartilhou ali,
+
+210
+00:15:03.270 --> 00:15:05.710
+você tem os 300 minutos.
+
+211
+00:15:07.400 --> 00:15:11.380
+Gratuito e depois ele te cobra os 15 por minuto.
+
+212
+00:15:11.520 --> 00:15:17.500
+Isso ainda não está devidamente funcionando porque não está 100%.
+
+213
+00:15:17.500 --> 00:15:19.560
+O serviço ainda está em beta.
+
+214
+00:15:20.560 --> 00:15:23.820
+Exatamente o que está sendo dito aqui.
+
+215
+00:15:24.460 --> 00:15:28.760
+Então, vou até compartilhar o link para quem quiser dar uma olhadinha.
+
+216
+00:15:31.380 --> 00:15:35.150
+Eu vou explicar como que funciona... No WSL,
+
+217
+00:15:35.290 --> 00:15:37.990
+porque depende do sistema operacional que você está
+
+218
+00:15:37.990 --> 00:15:43.290
+utilizando no momento. Vamos agora então para o Docker
+
+219
+00:15:43.290 --> 00:15:46.210
+Desktop. E foi até engraçado porque eu estava vendo
+
+220
+00:15:46.210 --> 00:15:49.890
+a apresentação quando eles fizeram esse lançamento. Eles
+
+221
+00:15:52.730 --> 00:15:54.050
+abriram esse offload.
+
+222
+00:15:55.970 --> 00:16:01.230
+Imagina, você está com um monte de gente no palco ali. E
+
+223
+00:16:02.130 --> 00:16:05.410
+o offload não funcionou. Então é aquela coisa,
+
+224
+00:16:05.490 --> 00:16:07.370
+estou ao vivo aqui agora e estava falando com o Leonardo.
+
+225
+00:16:08.080 --> 00:16:10.760
+À noite, o offload tem funcionado melhor.
+
+226
+00:16:11.220 --> 00:16:16.350
+Tomara que a gente não tenha surpresas, né? Vamos lá.
+
+227
+00:16:19.130 --> 00:16:20.910
+Então está aqui o meu Docker Desktop,
+
+228
+00:16:21.450 --> 00:16:24.210
+devidamente aberto.
+
+229
+00:16:25.000 --> 00:16:27.920
+Vou até dar mais dois zooms aqui para que a gente possa ver.
+
+230
+00:16:28.960 --> 00:16:30.760
+Olha, minha máquina funciona. Foi interessante assim,
+
+231
+00:16:30.840 --> 00:16:35.580
+porque eles falaram que eles tinham testado 5 minutos antes de fazer a apresentação.
+
+232
+00:16:36.270 --> 00:16:40.710
+Mas eles já tinham preparado um vídeo antes, então ele tentou,
+
+233
+00:16:40.790 --> 00:16:44.210
+o especialista lá da Docker tentou algumas vezes,
+
+234
+00:16:44.530 --> 00:16:48.290
+ele mostrou o vídeo e foi explicando, então ele já estava com um fallback ali.
+
+235
+00:16:49.930 --> 00:16:51.330
+Então está vendo aqui em cima,
+
+236
+00:16:51.370 --> 00:16:56.450
+onde está esse perto do Business, eu vou clicar aqui, e
+
+237
+00:17:00.250 --> 00:17:04.990
+aí ele vai ativar esse modo offload, mudar a cor do Docker Desktop,
+
+238
+00:17:05.510 --> 00:17:08.110
+e aí eu já posso começar a brincar com ele.
+
+239
+00:17:08.440 --> 00:17:11.900
+Antes da gente rodar alguma coisa aqui totalmente em cloud,
+
+240
+00:17:12.140 --> 00:17:17.340
+isso local, você já tem um catálogo de modelos,
+
+241
+00:17:17.340 --> 00:17:20.360
+vamos esperar ele carregar aqui, já
+
+242
+00:17:23.560 --> 00:17:26.040
+tem um catálogo com quantos modelos que tem aqui,
+
+243
+00:17:26.140 --> 00:17:28.900
+acho que por conta do meu zoom, ele até mostra,
+
+244
+00:17:28.940 --> 00:17:32.740
+mas não está mostrando agora. Ele já deve ter uns 20 modelos cadastrados,
+
+245
+00:17:32.980 --> 00:17:35.720
+todos esses modelos aqui são modelos abertos.
+
+246
+00:17:37.000 --> 00:17:43.580
+Eu vou pegar, por exemplo, esse Quaint que está aqui, e aí...
+
+247
+00:17:44.140 --> 00:17:48.560
+Eu vou pedir aqui para ele rodar um Quen, que até não
+
+248
+00:17:49.330 --> 00:17:53.670
+é tão simples assim, com 8 bilhões de parâmetros. Eu posso fazer o pull dele aqui.
+
+249
+00:17:54.720 --> 00:18:00.680
+E aqui, veja, ele vai rodar esse modelo aqui agora totalmente em cloud.
+
+250
+00:18:00.760 --> 00:18:05.500
+Eu tenho aqui embaixo 228 GB de armazenamento.
+
+251
+00:18:05.500 --> 00:18:09.520
+Isso é compartilhado para você poder subir os seus containers,
+
+252
+00:18:09.800 --> 00:18:11.220
+Prover todo o seu ambiente.
+
+253
+00:18:12.690 --> 00:18:16.730
+E tem aqui o uso de GPU, de memória, de CPU e tudo mais.
+
+254
+00:18:17.640 --> 00:18:23.870
+Vamos ver se ele vai fazer o download aqui ou se ele vai me passar uma vergonha.
+
+255
+00:18:24.390 --> 00:18:28.880
+Parece que... Agora ele está baixando aqui.
+
+256
+00:18:34.330 --> 00:18:37.190
+Esse modelo tem 4 GB de tamanho.
+
+257
+00:18:38.760 --> 00:18:44.780
+E mesmo... Eu tenho NVIDIA aqui na minha máquina. Tem até uma NVIDIA que eu...
+
+258
+00:18:45.660 --> 00:18:50.080
+Peguei agora que é mais preparada para IA. E mesmo assim um modelo como esse,
+
+259
+00:18:50.180 --> 00:18:55.940
+Ela vai a 100% magicamente só de você digitar um Olá Mundo.
+
+260
+00:18:56.720 --> 00:18:58.240
+Então é muito complicado.
+
+261
+00:18:58.860 --> 00:19:01.540
+Esse cenário que a gente está vivendo agora é um cenário em
+
+262
+00:19:01.540 --> 00:19:04.960
+que a gente não pode ficar se apegando a modelos.
+
+263
+00:19:05.770 --> 00:19:08.750
+E nós temos que ter a disponibilidade de trocar esses
+
+264
+00:19:08.750 --> 00:19:11.030
+modelos como se fosse uma peça de Lego,
+
+265
+00:19:11.170 --> 00:19:12.530
+sem dó nem piedade.
+
+266
+00:19:12.710 --> 00:19:14.770
+Tipo, eu tenho um agente que comunica com o modelo, ah,
+
+267
+00:19:14.770 --> 00:19:19.610
+troquei Quen por Lhama, pronto. Ah, troquei por DeepSeek, pronto.
+
+268
+00:19:20.250 --> 00:19:24.270
+Não sinto nenhuma diferença. Então, essa é a ideia aqui agora.
+
+269
+00:19:24.770 --> 00:19:27.070
+Ele vai terminar aqui e a gente vai ver se está funcionando.
+
+270
+00:19:35.270 --> 00:19:36.550
+Então, eu tenho aqui o meu modelo.
+
+271
+00:19:37.570 --> 00:19:40.570
+Vamos colocar aqui, eu estou descumprindo as regras, né,
+
+272
+00:19:40.570 --> 00:19:42.330
+que eu não posso falar olá nem obrigado.
+
+273
+00:19:43.530 --> 00:19:45.310
+Vou descumprir as duas regras aqui.
+
+274
+00:19:47.560 --> 00:19:50.300
+Isso aqui é apenas um teste para ver se ele está funcionando.
+
+275
+00:19:54.620 --> 00:19:57.160
+Ainda mostrou um emoji aqui para mim, né?
+
+276
+00:19:59.240 --> 00:20:05.990
+Ótimo, então eu já tenho um modelo rodando em cloud e eu posso me conectar com ele.
+
+277
+00:20:06.990 --> 00:20:09.390
+Nós vamos fazer aqui uma brincadeira.
+
+278
+00:20:10.530 --> 00:20:14.170
+Eu vou até abrir aqui um repositório.
+
+279
+00:20:35.980 --> 00:20:43.770
+Pronto, deixa eu abrir aqui outra coisa. A
+
+280
+00:20:51.320 --> 00:20:55.240
+Docker disponibilizou um repositório que é exatamente esse aqui.
+
+281
+00:20:55.360 --> 00:20:59.380
+Se você quiser brincar com agentes usando modelos,
+
+282
+00:20:59.380 --> 00:21:05.380
+eles criaram esse Compose for Agents. Está aqui no repositório da Docker.
+
+283
+00:21:06.040 --> 00:21:11.480
+Toda pasta que está presente aqui é um agente que está fazendo alguma coisa.
+
+284
+00:21:11.580 --> 00:21:15.810
+Então tem agentes... que se conecta com o e-commerce,
+
+285
+00:21:15.850 --> 00:21:19.950
+pegando feedbacks de produtos no Reddit e em
+
+286
+00:21:19.950 --> 00:21:24.510
+outros lugares para poder melhorar a experiência do usuário.
+
+287
+00:21:24.890 --> 00:21:30.910
+Tem configuração que pode ser feita com a Vercel, Spring AI, com Lang Graph.
+
+288
+00:21:33.350 --> 00:21:38.390
+Tem o Agno aqui, que é um exemplo de uma ferramenta chamada de Agno.
+
+289
+00:21:40.590 --> 00:21:46.010
+Você pode fazer rastreamento das suas issues e categorizações dela.
+
+290
+00:21:46.270 --> 00:21:49.450
+É uma ferramenta desenvolvida em Python.
+
+291
+00:21:51.620 --> 00:21:53.120
+Aí tem um exemplo aqui também.
+
+292
+00:21:54.100 --> 00:21:57.520
+Vai ser exatamente esse exemplo aqui que nós vamos utilizar.
+
+293
+00:21:57.720 --> 00:22:04.380
+Toda pasta vai ter já um Compose e Emo.
+
+294
+00:22:04.460 --> 00:22:07.520
+Vamos até dar uma olhada aqui com o VSCoding em
+
+295
+00:22:08.380 --> 00:22:09.520
+Cloud. Fica
+
+296
+00:22:17.970 --> 00:22:28.160
+mais fácil para poder navegar nos arquivos. Olha só.
+
+297
+00:22:29.040 --> 00:22:33.040
+Aqui nós temos um docker-compose com
+
+298
+00:22:34.420 --> 00:22:35.480
+um
+
+299
+00:22:36.980 --> 00:22:41.560
+container para o agente do Agno que vai fazer o tracking das issues,
+
+300
+00:22:41.840 --> 00:22:44.080
+ele vai categorizar, pode ter várias issues ali.
+
+301
+00:22:44.140 --> 00:22:48.080
+Ele vai falar que essas issues aqui são dessa categoria ou de outra categoria.
+
+302
+00:22:48.320 --> 00:22:53.120
+Tem a UI do agente, que é basicamente um chat, tipo o chat-ept.
+
+303
+00:22:54.670 --> 00:22:56.990
+E aqui tem a parte de models.
+
+304
+00:22:57.130 --> 00:23:00.850
+Olha que bacana o que já temos dentro do Docker Compose.
+
+305
+00:23:01.970 --> 00:23:06.310
+Que eu posso especificar aqui os modelos que eu vou usar no meu projeto,
+
+306
+00:23:06.510 --> 00:23:12.130
+fora os públicos. Então, eu posso usar vários modelos QAIM,
+
+307
+00:23:12.250 --> 00:23:18.410
+que é apenas um nome, como esse Small e o Medium, o que importa é exatamente o que
+
+308
+00:23:18.980 --> 00:23:23.740
+está aqui em Model. Então, o Docker está servindo esses modelos como imagens.
+
+309
+00:23:24.200 --> 00:23:26.680
+Como a gente baixou ali para o offload,
+
+310
+00:23:26.880 --> 00:23:30.960
+você pode baixar também para a sua máquina e fazer determinadas configurações.
+
+311
+00:23:31.790 --> 00:23:35.850
+Então aqui no agente, que é a aplicação Python, olha o que tem aqui.
+
+312
+00:23:36.320 --> 00:23:42.180
+Você pode declarar models e todos os models que você vai
+
+313
+00:23:42.180 --> 00:23:46.140
+utilizar, privando aquele agente que você está
+
+314
+00:23:46.140 --> 00:23:48.960
+configurando de utilizar outros modelos.
+
+315
+00:23:49.160 --> 00:23:53.540
+Você pode colocar vários aqui se forem necessários. Vai que você tem...
+
+316
+00:23:55.460 --> 00:23:57.440
+Um contexto com vários agentes,
+
+317
+00:23:57.440 --> 00:23:59.800
+cada um vai usar o modelo, é justamente aquele cenário.
+
+318
+00:23:59.860 --> 00:24:00.920
+Aquilo ali é muito comum.
+
+319
+00:24:01.100 --> 00:24:07.000
+Os agentes são os novos microserviços lá do começo dos anos 2010.
+
+320
+00:24:07.680 --> 00:24:12.860
+É aquela malha toda de aplicações se comunicando, agora é a vez dos agentes.
+
+321
+00:24:15.090 --> 00:24:20.350
+Então, esse Docker Compose aqui, ele vai rodar exatamente dessa forma,
+
+322
+00:24:20.390 --> 00:24:23.990
+sem fazer nenhuma configuração lá no ambiente de cloud.
+
+323
+00:24:24.700 --> 00:24:29.070
+Nós vamos usar o modelo lá e todas as aplicações vão rodar,
+
+324
+00:24:29.090 --> 00:24:32.950
+o build vai ser feito em cloud e os containers também
+
+325
+00:24:32.950 --> 00:24:36.370
+vão rodar tudo lá e você acessa localhost na sua máquina.
+
+326
+00:24:36.790 --> 00:24:41.910
+Tem que fazer configuração de criar um novo endereço ou algo do tipo.
+
+327
+00:24:42.330 --> 00:24:44.770
+Ele tem aqui uma configuração de MCP,
+
+328
+00:24:44.870 --> 00:24:48.410
+que depois eu vou acabar falando um pouco mais sobre isso também,
+
+329
+00:24:48.450 --> 00:24:55.240
+que é uma outra novidade que foi lançada em junho. Já tem aí quase dois meses,
+
+330
+00:24:55.460 --> 00:25:00.340
+mas também é algo que vai mudar principalmente para você que
+
+331
+00:25:00.340 --> 00:25:04.680
+está utilizando vários servidores MCPs aí conectados com o seu VS Code,
+
+332
+00:25:04.860 --> 00:25:07.300
+com o curso ou com qualquer ferramenta que seja,
+
+333
+00:25:07.460 --> 00:25:11.580
+mas também vai mudar o jogo para aplicações em produção.
+
+334
+00:25:13.810 --> 00:25:17.170
+Então, compartilhei aqui o link, não compartilhei?
+
+335
+00:25:17.650 --> 00:25:20.070
+Compartilhei aqui em cima se você quiser pegar o projeto,
+
+336
+00:25:20.370 --> 00:25:22.550
+mas eu vou abrir o que está na minha máquina.
+
+337
+00:25:27.270 --> 00:25:29.450
+Deixa eu abrir aqui o meu VS Code.
+
+338
+00:25:31.140 --> 00:25:33.300
+Deixa eu ver se é o VS Code correto. Não,
+
+339
+00:25:33.300 --> 00:25:40.340
+só estou com o nome aberto aqui, porque ele está falando que eu tenho dois. Ah, está esse aqui. Pronto.
+
+340
+00:25:41.620 --> 00:25:46.020
+Então tem o mesmo projeto aqui, exceto por algumas mudanças,
+
+341
+00:25:46.020 --> 00:25:52.140
+por causa que no momento esse modo offload para quem está no Windows, isso é importante,
+
+342
+00:25:52.260 --> 00:25:54.520
+porque no Windows aqui é recomendado que você...
+
+343
+00:25:54.810 --> 00:25:57.890
+Use o WSL para poder ter o Linux aí dentro do Windows.
+
+344
+00:25:58.110 --> 00:26:02.970
+Eu fiz aqui algumas adaptações para que isso funcione corretamente,
+
+345
+00:26:03.190 --> 00:26:08.430
+tá? Mas não convém, exatamente são detalhes mais técnicos. Mas é só um aviso que,
+
+346
+00:26:08.510 --> 00:26:13.710
+diretamente, se você abrir aqui o terminal do WSL,
+
+347
+00:26:13.890 --> 00:26:19.290
+para poder fazer o Docker Compose up, não vai funcionar.
+
+348
+00:26:19.670 --> 00:26:24.310
+No Windows você precisa abrir o PowerShell ou o CMD,
+
+349
+00:26:24.810 --> 00:26:31.680
+para poder rodar a sua aplicação. Ok? Então vamos lá.
+
+350
+00:26:32.440 --> 00:26:37.080
+Eu vou, na verdade, compartilhar aqui a minha tela, vai ser melhor.
+
+351
+00:26:37.180 --> 00:26:40.980
+o Docker Desktop. Agora deixa eu ver se eu estou com um projeto
+
+352
+00:26:44.340 --> 00:26:49.670
+preparado aqui no Windows. Vamos lá.
+
+353
+00:26:50.910 --> 00:26:52.750
+Então voltei aqui para o meu Docker Desktop.
+
+354
+00:26:54.010 --> 00:26:57.430
+Aí eu vou chegar aqui no meu, vou aproveitar que eu estou no próprio terminal,
+
+355
+00:26:57.610 --> 00:27:00.370
+eu consigo abrir o PowerShell aqui dentro do Docker Desktop.
+
+356
+00:27:01.670 --> 00:27:05.510
+Eu vou entrar aqui em desktop na minha máquina, apesar
+
+357
+00:27:07.400 --> 00:27:13.240
+que eu acho que eu coloquei, pera aí, qual pasta que eu coloquei esse negócio aqui? Ela
+
+358
+00:27:22.780 --> 00:27:24.160
+tá dentro de onDrive, né?
+
+359
+00:27:27.880 --> 00:27:34.370
+onDrive desktop, área de trabalho.
+
+360
+00:27:38.230 --> 00:27:40.930
+Aí eu tenho aqui o compose for agents,
+
+361
+00:27:41.210 --> 00:27:47.700
+então eu vou rodar aqui o docker compose up, tem
+
+362
+00:27:49.460 --> 00:27:51.140
+que entrar na pasta do agno.
+
+363
+00:28:03.880 --> 00:28:09.540
+Aqui quando ele está fazendo isso, ele está fazendo totalmente dentro da cloud.
+
+364
+00:28:11.140 --> 00:28:12.900
+Não está fazendo nada na minha máquina.
+
+365
+00:28:17.590 --> 00:28:19.030
+Obviamente vai ser muito rápido.
+
+366
+00:28:28.110 --> 00:28:30.230
+Ele vai fazer o build de todas as aplicações.
+
+367
+00:28:30.230 --> 00:28:34.330
+Se o modelo não estiver já presente no seu ambiente,
+
+368
+00:28:34.590 --> 00:28:36.470
+ele vai acabar baixando o modelo também.
+
+369
+00:28:49.020 --> 00:28:53.060
+Ele está subindo a UI aqui, que eu acho que é uma aplicação React ou algo assim.
+
+370
+00:29:02.700 --> 00:29:03.940
+Uma app Next, né?
+
+371
+00:29:05.390 --> 00:29:07.270
+Hoje em dia tudo é Next .js, né?
+
+372
+00:29:07.350 --> 00:29:11.150
+Porque um dia vai ser a Vercel que vai mandar nas próximas...
+
+373
+00:29:11.150 --> 00:29:13.810
+Na verdade já tá acontecendo, né? Tem muita gente reclamando disso.
+
+374
+00:29:14.410 --> 00:29:18.470
+A Vercel que tá mandando nas próximas RFCs do React.
+
+375
+00:29:23.570 --> 00:29:26.310
+Aí aqui agora é a questão do ao vivo, né?
+
+376
+00:29:27.150 --> 00:29:28.790
+Ele pode
+
+377
+00:29:29.590 --> 00:29:31.630
+não funcionar por
+
+378
+00:29:33.670 --> 00:29:37.510
+conta da questão de ser beta e tudo mais. Tem que esperar um pouco.
+
+379
+00:29:40.350 --> 00:29:42.590
+Achei que ele tinha travado, não travou não.
+
+380
+00:29:48.910 --> 00:29:52.450
+Não, ele não está baixando a imagem local, não.
+
+381
+00:29:52.510 --> 00:29:54.390
+Ele está baixando tudo para o ambiente, tá?
+
+382
+00:29:57.270 --> 00:29:59.150
+Ah, a Vercel comprou a Nuxt Labs.
+
+383
+00:30:00.450 --> 00:30:05.020
+Então agora o Nuxt vai... O Vue .js vai virar React.
+
+384
+00:30:05.320 --> 00:30:07.200
+Aí o... Como é que é o Evan Yu lá,
+
+385
+00:30:07.220 --> 00:30:12.900
+vai... Criador do Vite, do Vue, vai ficar... Voltado aqui. Ele vai baixar o modelo.
+
+386
+00:30:14.890 --> 00:30:20.150
+Ele está baixando... Inclusive, até para contextualizar. Esse modelo Queen,
+
+387
+00:30:20.270 --> 00:30:21.490
+eu já tenho ele na minha máquina, né?
+
+388
+00:30:21.980 --> 00:30:26.420
+E a minha máquina, a minha internet, não é tão rápida para poder baixar dessa forma.
+
+389
+00:30:27.920 --> 00:30:31.920
+Ele já está chegando aqui a 2 GB, né?
+
+390
+00:30:43.120 --> 00:30:45.620
+Vai disponibilizar o modelo daqui a pouco.
+
+391
+00:30:51.900 --> 00:30:56.480
+Então veja que legal isso, né? Estou provando todo o meu ambiente de agentes,
+
+392
+00:30:56.480 --> 00:31:00.040
+depois a gente vai ver também o que tem de MCP por trás.
+
+393
+00:31:00.480 --> 00:31:03.800
+Tudo com Docker Compose Up. Eu vou rodar assim na minha máquina,
+
+394
+00:31:03.860 --> 00:31:06.320
+você vai rodar assim na sua. Ah, não quero usar o offload.
+
+395
+00:31:08.070 --> 00:31:09.770
+Se você quiser rodar na sua máquina.
+
+396
+00:31:10.300 --> 00:31:11.340
+Sem problemas nenhum.
+
+397
+00:31:12.140 --> 00:31:14.080
+Cada um roda no ambiente que quiser.
+
+398
+00:31:19.880 --> 00:31:21.320
+Pronto, agora ele está subindo.
+
+399
+00:31:26.150 --> 00:31:28.990
+Aí eu acrescentei esse packing que ele disse que está faltando ali.
+
+400
+00:31:29.050 --> 00:31:32.850
+Eu já usei esse Compose for Agents aqui várias vezes.
+
+401
+00:31:33.170 --> 00:31:37.030
+E justamente na aula, ao vivo, ele deu esse erro aqui.
+
+402
+00:31:38.070 --> 00:31:43.910
+Eu rodei tudo aqui. Então ele subiu o meu agente.
+
+403
+00:31:45.390 --> 00:31:47.450
+A minha UI na porta 3000.
+
+404
+00:31:48.710 --> 00:31:51.230
+E tem um servidor MCP Gateway,
+
+405
+00:31:51.550 --> 00:31:56.090
+depois eu vou falar disso aqui, tá? Então agora vamos para,
+
+406
+00:31:56.390 --> 00:32:01.210
+acho que aqui vai ser mais fácil, que é o IPROM navegador mesmo, vai ser melhor.
+
+407
+00:32:01.980 --> 00:32:08.790
+Aqui nós vamos conseguir ver aqui, deixa eu só já abrir aqui na porta 3000.
+
+408
+00:32:15.970 --> 00:32:17.190
+Esse aqui é o Agno,
+
+409
+00:32:17.290 --> 00:32:21.870
+é uma boa sugestão para quem quer fazer integração aí com tracking de...
+
+410
+00:32:23.640 --> 00:32:29.600
+issues, então eu vou pegar aqui o agente dele que é o GitHub issue retriever e
+
+411
+00:32:30.270 --> 00:32:32.910
+aqui eu posso colocar por exemplo,
+
+412
+00:32:33.010 --> 00:32:35.530
+a gente tem um repositório que é o mais visto no
+
+413
+00:32:35.530 --> 00:32:39.260
+Brasil de WSL vou falar
+
+414
+00:32:39.260 --> 00:32:44.180
+aqui pra ele fit issues repositório
+
+415
+00:32:44.690 --> 00:32:47.430
+estou preocupado aqui com o que foi passado,
+
+416
+00:32:47.730 --> 00:32:51.900
+então pense que tudo isso aqui está rodando em cloud
+
+417
+00:32:53.200 --> 00:32:56.780
+Mas eu estou rodando o Docker na minha máquina, como se estivesse aqui.
+
+418
+00:32:59.070 --> 00:33:03.760
+E aí ele vai prover o que eu quero. Vou fazer todos os meus testes.
+
+419
+00:33:04.490 --> 00:33:07.030
+E agora, vai ver se ele não deu mais nenhum...
+
+420
+00:33:07.030 --> 00:33:09.250
+Deixa eu ver se ele está funcionando corretamente aqui.
+
+421
+00:33:10.660 --> 00:33:12.580
+Ele pode demorar um
+
+422
+00:33:13.670 --> 00:33:16.110
+pouco. Ele já pegou aqui a... Agora
+
+423
+00:33:17.550 --> 00:33:19.030
+é só a boa vontade... Aí, pronto.
+
+424
+00:33:20.720 --> 00:33:24.240
+Ele conseguiu pegar duas issues lá do meu repositório.
+
+425
+00:33:25.930 --> 00:33:30.990
+Aí eu posso fazer categorização aqui com ele, ou
+
+426
+00:33:31.670 --> 00:33:32.870
+outras coisas assim.
+
+427
+00:33:33.500 --> 00:33:35.900
+Eu vou voltar para o VS Code lá novamente.
+
+428
+00:33:40.020 --> 00:33:43.420
+Aqui tem os logs exatamente de como ele está executando.
+
+429
+00:33:43.500 --> 00:33:47.490
+Aqui é o agente, quando o agente pegou os dados,
+
+430
+00:33:47.630 --> 00:33:49.870
+e aí depois ele vai conectar ali com o modelo QAIN,
+
+431
+00:33:49.970 --> 00:33:53.190
+inclusive com 8 milhões de parâmetros. Aqui as issues.
+
+432
+00:33:54.170 --> 00:34:00.250
+E depois ele acabou enviando lá para a aplicação front-end. Então veja.
+
+433
+00:34:02.600 --> 00:34:04.240
+Eu não tenho que prover nada na minha máquina.
+
+434
+00:34:06.470 --> 00:34:10.670
+Apenas com o Docker Compose. E aí, a ideia vai ser justamente essa.
+
+435
+00:34:11.800 --> 00:34:15.980
+Se você quiser usar o mesmo Docker Compose para poder
+
+436
+00:34:15.980 --> 00:34:20.700
+jogar esses agentes e o seu ambiente totalmente na cloud,
+
+437
+00:34:20.780 --> 00:34:22.740
+você pode usar Google
+
+438
+00:34:23.730 --> 00:34:28.720
+Cloud ou Azure. Eu recebi, eu falei que eu recebi hoje um e-mail.
+
+439
+00:34:28.900 --> 00:34:32.160
+Eu já tinha, acho que umas duas semanas que eu tinha mandado.
+
+440
+00:34:32.820 --> 00:34:34.640
+o e-mail para o Google Cloud para eu ter acesso,
+
+441
+00:34:34.840 --> 00:34:37.480
+porque eles estão liberando só para algumas pessoas.
+
+442
+00:34:37.860 --> 00:34:41.600
+Eu recebi hoje de manhã esse acesso e nem tive como olhar.
+
+443
+00:34:41.860 --> 00:34:45.580
+Mas a ideia, por causa do Google Cloud,
+
+444
+00:34:45.640 --> 00:34:50.260
+vai ser justamente você faz um gcloud, acho que o comando tem alguma coisa a mais,
+
+445
+00:34:50.380 --> 00:34:52.780
+mas só mais alguma coisa antes,
+
+446
+00:34:52.880 --> 00:34:59.460
+mas você vai poder fazer o deploy de tudo isso com apenas o mesmo Docker Compose.
+
+447
+00:34:59.980 --> 00:35:04.700
+A gente pode imaginar justamente a situação ali do André,
+
+448
+00:35:04.800 --> 00:35:06.800
+que ele falou que está rodando na máquina dele,
+
+449
+00:35:06.900 --> 00:35:09.460
+mas é aquela história da minha máquina funciona.
+
+450
+00:35:12.090 --> 00:35:18.130
+Você não vai estar rodando daqui a algum tempo um agente conectado com um modelo.
+
+451
+00:35:18.920 --> 00:35:24.180
+Você vai estar rodando três, quatro, cinco, seis agentes ao mesmo tempo com
+
+452
+00:35:24.820 --> 00:35:30.100
+vários modelos conectados para poder ver o que vai acontecer nisso tudo.
+
+453
+00:35:31.670 --> 00:35:35.010
+Então, prover todo esse ambiente multi-OS,
+
+454
+00:35:36.980 --> 00:35:40.080
+local ou em cloud,
+
+455
+00:35:40.180 --> 00:35:45.090
+podendo mudar modelos sem afetar os agentes.
+
+456
+00:35:45.170 --> 00:35:47.210
+Porque veja, se eu quiser mudar aqui o modelo,
+
+457
+00:35:47.370 --> 00:35:51.090
+eu não preciso mudar uma linha de código dentro do meu projeto.
+
+458
+00:35:51.330 --> 00:35:55.260
+No meu Docker Compose eu apenas declaro aqui o outro modelo
+
+459
+00:35:55.260 --> 00:35:59.580
+que eu quero utilizar e posso acrescentar aqui uma lista de modelos,
+
+460
+00:35:59.580 --> 00:36:02.440
+não preciso nem retirar esses modelos que têm aqui.
+
+461
+00:36:03.280 --> 00:36:07.120
+Aí eu posso pensar assim, poxa, não, eu quero mudar o modelo.
+
+462
+00:36:08.640 --> 00:36:13.640
+Aí é que vem a configuração aqui que eu posso acrescentar esse offload,
+
+463
+00:36:13.800 --> 00:36:18.000
+né? Tem esse arquivo aqui de docker-compose-offload.yaml. Olha só,
+
+464
+00:36:18.870 --> 00:36:23.430
+na verdade eu não quero usar o QEM com 8 bilhões de parâmetros.
+
+465
+00:36:23.490 --> 00:36:29.350
+Eu quero usar com 30, que está sendo considerado um modelo large de 17 gigas.
+
+466
+00:36:30.590 --> 00:36:31.830
+Então eu só...
+
+467
+00:36:32.470 --> 00:36:37.170
+declaro um novo docker-compose, redeclarando o agente,
+
+468
+00:36:37.170 --> 00:36:41.170
+falando que eu vou fazer um override no model, declaro esse model.
+
+469
+00:36:41.390 --> 00:36:45.350
+Então agora na hora de subir, eu posso destruir esse ambiente aqui com o Ctrl-C,
+
+470
+00:36:45.390 --> 00:36:50.260
+a gente vai fazer aqui docker-compose menos f,
+
+471
+00:36:50.360 --> 00:36:52.900
+apontando para o YAML convencional,
+
+472
+00:36:52.900 --> 00:36:55.360
+que é o que ele pega, menos f,
+
+473
+00:36:55.500 --> 00:37:01.970
+compose, offload, YAML, up, menos, menos, build. Por quê?
+
+474
+00:37:02.830 --> 00:37:04.890
+porque o
+
+475
+00:37:05.970 --> 00:37:09.570
+docker-compose consegue agregar múltiplos docker-composes você
+
+476
+00:37:09.570 --> 00:37:14.430
+pode mergear essas configurações para poder fazer a
+
+477
+00:37:14.430 --> 00:37:16.630
+sua execução agora teve alguma coisa que eu coloquei
+
+478
+00:37:16.630 --> 00:37:21.270
+um dois pontos aqui ou aqui coloquei
+
+479
+00:37:21.880 --> 00:37:25.170
+lixo aqui por isso que ele zicou pronto
+
+480
+00:37:27.250 --> 00:37:31.810
+estou subindo agora com o outro modelo, vai ser assim a nossa dinâmica
+
+481
+00:37:33.670 --> 00:37:38.570
+agora ele vai demorar um pouquinho porque 17 gigas, apesar de estar numa cloud,
+
+482
+00:37:38.710 --> 00:37:42.150
+ele vai demorar aí uns 3 minutos, tá?
+
+483
+00:37:43.450 --> 00:37:46.490
+Dúvidas que vocês tiveram no meio do processo, tá?
+
+484
+00:37:46.570 --> 00:37:49.290
+Se vocês quiserem que eu fale mais sobre as configurações
+
+485
+00:37:49.290 --> 00:37:51.530
+que eu fiz aqui para poder rodar tudo isso,
+
+486
+00:37:51.750 --> 00:37:53.130
+é o momento agora.
+
+487
+00:37:53.830 --> 00:38:02.550
+Uma pergunta, realmente? Sim, sim. Tem como, é normal.
+
+488
+00:38:03.500 --> 00:38:05.020
+E aí você tem que fazer um...
+
+489
+00:38:10.060 --> 00:38:13.760
+É, Fernando, tá cortando um pouco, não tô conseguindo te ouvir.
+
+490
+00:38:15.600 --> 00:38:18.900
+Não, beleza. Eu só queria saber se tem como subir simultaneamente,
+
+491
+00:38:19.020 --> 00:38:24.760
+e aí eu tenho que subir terminal por terminal, cada um? Não, não.
+
+492
+00:38:25.300 --> 00:38:28.630
+Aqui você tem o Docker Compose,
+
+493
+00:38:28.690 --> 00:38:34.030
+você sobe todos os serviços de uma vez. Você orquestra todos. Ah, tá.
+
+494
+00:38:36.150 --> 00:38:39.090
+Aí você fala assim, ah, mas se eu tiver outra malha de agentes?
+
+495
+00:38:39.370 --> 00:38:42.810
+Hoje você tem algumas instruções, como o Include.
+
+496
+00:38:43.420 --> 00:38:48.380
+Aí você pode chegar aqui e apontar que você tem o Compose XPTO.yaml.
+
+497
+00:38:49.100 --> 00:38:52.840
+Dá para poder fazer uma composição de múltiplos Docker Composes também.
+
+498
+00:38:53.140 --> 00:38:56.680
+E se você quiser rodar algo mais complexo. Aqui ele sobe tudo de uma vez.
+
+499
+00:38:57.220 --> 00:38:58.900
+Eu só fiz aquele "-f", lá,
+
+500
+00:38:58.940 --> 00:39:04.770
+porque ele está juntando esse Compose com esse que é chamado de Offload. Então,
+
+501
+00:39:04.830 --> 00:39:07.210
+Em vez de eu usar o modelo Quain Small,
+
+502
+00:39:07.350 --> 00:39:10.430
+ele vai usar esse Large. Tem até um modelo aqui da OpenAI.
+
+503
+00:39:11.400 --> 00:39:14.140
+Se eu quisesse rodar o meu agente com OpenAI,
+
+504
+00:39:14.320 --> 00:39:18.720
+então eu coloco ali só qual é o nome do meu
+
+505
+00:39:18.720 --> 00:39:23.300
+modelo e a minha key da OpenAI que é provida via secret,
+
+506
+00:39:23.560 --> 00:39:27.680
+por questão de segurança, para que você não coloque isso via variável de ambiente.
+
+507
+00:39:28.320 --> 00:39:32.440
+Essas secrets do Docker ajudam a você não
+
+508
+00:39:32.440 --> 00:39:34.840
+expor isso dentro de imagens ou containers,
+
+509
+00:39:35.180 --> 00:39:37.320
+isso aqui é mais um conceito relativo ao Docker.
+
+510
+00:39:38.140 --> 00:39:42.740
+Veja, eu posso trocar, posso fazer um Lego desses modelos aqui a qualquer momento,
+
+511
+00:39:42.800 --> 00:39:45.200
+sem ficar fazendo nada dentro da minha aplicação.
+
+512
+00:39:48.370 --> 00:39:51.980
+Se quiser também jogar no Kubernetes, pode também.
+
+513
+00:39:53.100 --> 00:39:55.280
+Vamos ver como que tá aqui a situação dele, ó.
+
+514
+00:39:55.980 --> 00:39:56.980
+Ah, ele já tá em 9 GB.
+
+515
+00:39:57.810 --> 00:40:03.130
+Se fosse isso aqui na minha máquina... Oi? Uma dúvida.
+
+516
+00:40:04.460 --> 00:40:06.440
+Essa imagem que ele tá baixando aí,
+
+517
+00:40:06.480 --> 00:40:10.300
+ele tá baixando pra sua máquina ou baixando pra cloud? Não, no...
+
+518
+00:40:10.480 --> 00:40:15.020
+Eu tenho 230 gigas, ele está baixando,
+
+519
+00:40:15.120 --> 00:40:17.420
+isso aqui tudo que ele está fazendo é tudo em cloud.
+
+520
+00:40:18.090 --> 00:40:20.770
+É o que parece que está na minha máquina. Certo.
+
+521
+00:40:21.650 --> 00:40:25.390
+Deixa eu abrir aqui, eu vou abrir o novo terminal,
+
+522
+00:40:25.530 --> 00:40:28.790
+para que vocês entendam como é que o Docker funciona.
+
+523
+00:40:29.710 --> 00:40:35.820
+Eu vou rodar aqui o comando docker context -ls. Eu tenho...
+
+524
+00:40:36.850 --> 00:40:39.230
+múltiplos contextos de Docker. Eu posso ter, por exemplo,
+
+525
+00:40:39.290 --> 00:40:41.590
+um Docker Engine nativo rodando na minha máquina,
+
+526
+00:40:41.670 --> 00:40:45.110
+ou um Docker que está apontando para o meu servidor.
+
+527
+00:40:45.570 --> 00:40:47.770
+Então, quando você ativa o offload,
+
+528
+00:40:48.010 --> 00:40:51.410
+ele cria um contexto chamado de Docker Cloud,
+
+529
+00:40:51.650 --> 00:40:55.070
+e aqui no caso do Windows, ele utiliza esse protocolo,
+
+530
+00:40:55.110 --> 00:40:57.550
+por questão do Windows, se for no Linux é diferente,
+
+531
+00:40:57.750 --> 00:41:03.810
+ele usa esse pipe para poder conectar à minha máquina local
+
+532
+00:41:04.780 --> 00:41:08.320
+no servidor. O Docker já tinha isso há muito tempo.
+
+533
+00:41:08.680 --> 00:41:11.560
+Inclusive, a própria Docker já tinha um serviço.
+
+534
+00:41:12.060 --> 00:41:16.280
+Tinha não, porque parece que o serviço foi desativado. Chama Docker Build Cloud.
+
+535
+00:41:17.220 --> 00:41:23.200
+Vamos supor que você usa containers e vai fazendo o build
+
+536
+00:41:23.200 --> 00:41:27.520
+das suas imagens e no processo de CI você precisa acelerar
+
+537
+00:41:28.140 --> 00:41:29.940
+o build das suas imagens,
+
+538
+00:41:29.960 --> 00:41:32.920
+quer um servidor mais preparado para poder fazer esse build,
+
+539
+00:41:33.080 --> 00:41:34.780
+quer fazer ele multiplataforma,
+
+540
+00:41:34.780 --> 00:41:36.840
+então a Docker já tem esse serviço.
+
+541
+00:41:36.860 --> 00:41:39.540
+Então o que eles pegaram foi esse serviço e
+
+542
+00:41:39.540 --> 00:41:41.940
+tunaram ele com o offload usando uma GPU.
+
+543
+00:41:42.820 --> 00:41:45.040
+Então tudo que eu fizer aqui nesse contexto,
+
+544
+00:41:45.220 --> 00:41:52.610
+tudo que eu fizer aqui vai tudo para o servidor e nada fica na minha máquina. Legal.
+
+545
+00:41:53.480 --> 00:41:57.080
+É tipo o contexto do... um pouco como o contexto do Kubernetes também, né?
+
+546
+00:41:57.420 --> 00:42:02.120
+É, exatamente. Eu posso ter o Kubernetes, eu posso estar ali com um
+
+547
+00:42:02.920 --> 00:42:09.100
+K8S, né? Na verdade, não. Minha cabeça não está funcionando.
+
+548
+00:42:09.140 --> 00:42:12.430
+Como é que chama aquele... O Kind? Posso estar com o Kind,
+
+549
+00:42:12.650 --> 00:42:16.830
+o K3D, né? Posso estar com... É o K8S também,
+
+550
+00:42:16.850 --> 00:42:21.670
+outro modelo. Aqui, ó. Ele está rodando agora a mesma aplicação.
+
+551
+00:42:24.050 --> 00:42:28.650
+Agora com o modelo mais parrudo. Vamos ver como ele consegue fazer isso aqui agora?
+
+552
+00:42:29.990 --> 00:42:31.490
+Vamos brincar aqui com ele.
+
+553
+00:42:31.790 --> 00:42:34.390
+Esse tempo que ele ficou fazendo o download lá no servidor,
+
+554
+00:42:34.490 --> 00:42:39.810
+ele paga pelos gigas que ele ficou baixando ou pelo tempo
+
+555
+00:42:39.810 --> 00:42:43.550
+que a gente desconta daqui a uns 300 minutos? Sim.
+
+556
+00:42:45.170 --> 00:42:48.090
+Enquanto você está usando ali, é contado.
+
+557
+00:42:48.690 --> 00:42:50.990
+Então se eu pegar um negócio lá de 100 gigas,
+
+558
+00:42:50.990 --> 00:42:52.990
+o tempo que ele está baixando esses 100 gigas está contando,
+
+559
+00:42:52.990 --> 00:42:54.670
+está descontando lá o meu tempo.
+
+560
+00:42:55.490 --> 00:42:59.310
+Sim, porque pensa que você pode chegar ali no Docker
+
+561
+00:42:59.310 --> 00:43:03.650
+Desktop e pedir para ele excluir e baixar de novo,
+
+562
+00:43:03.830 --> 00:43:05.030
+então tem que ser cobrado, né?
+
+563
+00:43:06.220 --> 00:43:10.840
+Exatamente a minha pergunta, tá? Você citou o server no começo,
+
+564
+00:43:11.100 --> 00:43:14.960
+e ele é só durante o processamento que ele está cobrando esse tempo, Luiz?
+
+565
+00:43:15.510 --> 00:43:21.430
+Como é que funciona isso? No momento que você ativou ele ali no Docker Desktop,
+
+566
+00:43:21.870 --> 00:43:24.510
+está considerando o uso dele.
+
+567
+00:43:25.740 --> 00:43:29.600
+Ah, então, se você trigou o container,
+
+568
+00:43:29.980 --> 00:43:34.200
+o tempo que o container estiver vivo lá, está cobrando o tempo. É isso.
+
+569
+00:43:34.420 --> 00:43:36.960
+Eu acredito que eles vão fazer uma mudança,
+
+570
+00:43:36.960 --> 00:43:39.300
+porque como eles estão usando esse build cloud,
+
+571
+00:43:39.560 --> 00:43:42.860
+eles vão começar a precificar, tipo...
+
+572
+00:43:43.420 --> 00:43:47.840
+tempo de build, você vai contar tanto ou vai cobrar tanto.
+
+573
+00:43:48.040 --> 00:43:51.320
+Quando você está usando somente a GPU, aí vai cobrar de outra forma,
+
+574
+00:43:51.340 --> 00:43:55.160
+porque senão fica injusto. Por enquanto, a beta está livre,
+
+575
+00:43:55.260 --> 00:43:57.680
+você pode usar da forma que você quiser.
+
+576
+00:43:58.870 --> 00:44:01.930
+Entendi. E você citou o serverless, eu queria entender um pouco melhor nessa ponta.
+
+577
+00:44:01.990 --> 00:44:06.690
+Ele sobe na função serverless em cloud? Como é que funciona isso?
+
+578
+00:44:07.630 --> 00:44:10.150
+A questão de serverless é porque você não precisa...
+
+579
+00:44:10.440 --> 00:44:13.520
+se preocupar com o ambiente que está sendo provido.
+
+580
+00:44:13.560 --> 00:44:16.420
+Você está usando somente o serviço em si.
+
+581
+00:44:17.040 --> 00:44:21.120
+Eles estão criando a estrutura por trás e você está usando
+
+582
+00:44:21.120 --> 00:44:25.640
+um serviço de Docker em cloud sem nenhuma preocupação com o ambiente.
+
+583
+00:44:26.340 --> 00:44:27.600
+Entendi. Obrigado.
+
+584
+00:44:28.590 --> 00:44:31.610
+Você acha que pode acontecer dessas imagens mais usadas,
+
+585
+00:44:31.650 --> 00:44:35.090
+eles meio que já deixaram hospedado lá no deles?
+
+586
+00:44:35.190 --> 00:44:37.990
+Só copiar? Não tem que ficar toda vez se rebaixando?
+
+587
+00:44:38.780 --> 00:44:42.040
+Fazendo download de novo, talvez você queira testar algo novo. Sim, é bem possível.
+
+588
+00:44:44.100 --> 00:44:46.140
+Porque quando você olha ali o catálogo, por exemplo,
+
+589
+00:44:46.220 --> 00:44:50.940
+o QEM tem modelos lá de 30 bilhões que vão a mais de 30 gigas.
+
+590
+00:44:50.940 --> 00:44:55.420
+Então, isso aí vai ter um custo enorme de rede, né?
+
+591
+00:44:59.800 --> 00:45:03.020
+Provavelmente deve já ter algum tipo de otimização que
+
+592
+00:45:03.020 --> 00:45:07.940
+esses modelos públicos estão já na infraestrutura da DOC.
+
+593
+00:45:08.060 --> 00:45:10.420
+Provavelmente eles vão fazer alguma otimização para poder
+
+594
+00:45:10.420 --> 00:45:11.860
+não ter essa utilização de rede.
+
+595
+00:45:16.480 --> 00:45:20.840
+Aqui ele ainda... Deixa eu ver se ele retornou.
+
+596
+00:45:22.030 --> 00:45:26.840
+Ele deu uma mensagem. Eu estou olhando aqui só no terminal do VS Code.
+
+597
+00:45:28.810 --> 00:45:32.070
+Eu acho que ele não curtiu a mensagem que eu coloquei.
+
+598
+00:45:32.380 --> 00:45:35.700
+Isso é coisa de IA, né? Deixa eu atualizar
+
+599
+00:45:38.840 --> 00:45:40.520
+aqui de novo. Oi?
+
+600
+00:45:41.510 --> 00:45:46.190
+No caso aí, você subiu para a nuvem, mas está rodando localhost.
+
+601
+00:45:46.210 --> 00:45:50.030
+Como que é essa comunicação entre a nuvem e sua máquina? Ele cria um túnel?
+
+602
+00:45:50.310 --> 00:45:56.770
+Ele cria um forward entre a sua máquina e o servidor,
+
+603
+00:45:56.930 --> 00:46:02.210
+como o Kubernetes faz, por exemplo, com o port forward. Por exemplo,
+
+604
+00:46:02.230 --> 00:46:05.910
+você pode estar rodando o Kubernetes na nuvem ali e aí você roda numa porta local.
+
+605
+00:46:06.090 --> 00:46:09.250
+Ele está fazendo justamente isso. Ah, legal.
+
+606
+00:46:11.300 --> 00:46:15.900
+Nem parece que você está rodando em cloud, né? Quando olha assim.
+
+607
+00:46:16.930 --> 00:46:21.190
+Só se você ver o que está acontecendo por trás. Agora
+
+608
+00:46:23.780 --> 00:46:29.650
+ele pegou. Você vê a mesma mensagem aqui. Está vendo como é que vem mais rápido? Pronto.
+
+609
+00:46:30.350 --> 00:46:35.570
+Então, consegui fazer aqui o meu teste. Agora, utilizando outro modelo.
+
+610
+00:46:36.140 --> 00:46:39.400
+Então nós temos esse serviço que foi
+
+611
+00:46:40.640 --> 00:46:41.960
+lançado agora em julho.
+
+612
+00:46:42.000 --> 00:46:46.460
+Eu vou voltar agora para o Docker Desktop e já vou desativar aqui,
+
+613
+00:46:46.620 --> 00:46:50.180
+porque senão pode ser que eu tenha que usá-lo,
+
+614
+00:46:50.220 --> 00:46:54.080
+mas para outros dias do mês, o que vai acontecer, né?
+
+615
+00:46:54.960 --> 00:46:58.980
+Mesmo eu estando no programa de capitães da Docker, eles vão falar,
+
+616
+00:46:59.040 --> 00:47:01.620
+não, não dá, você está utilizando demais esse negócio.
+
+617
+00:47:04.700 --> 00:47:08.220
+Mas vamos começar de cabo. Pelo amor de Deus, é o salário do mês.
+
+618
+00:47:09.320 --> 00:47:11.020
+É, eu vou aqui, vou desligar ele.
+
+619
+00:47:11.980 --> 00:47:15.100
+Quando eu desligo ele, o que vai acontecer ali com o contexto?
+
+620
+00:47:15.760 --> 00:47:19.320
+docker context ls. Está vendo que ele volta aqui para o Linux,
+
+621
+00:47:19.460 --> 00:47:23.440
+no caso o Linux do WSL, né? Então, ele até some com aquele cloud.
+
+622
+00:47:25.300 --> 00:47:27.740
+Inclusive, dá para ativar o offload direto do terminal.
+
+623
+00:47:27.780 --> 00:47:30.480
+Se eu rodar docker offload, o
+
+624
+00:47:31.570 --> 00:47:34.630
+comando tem aqui as opções. Eu posso fazer um diagnóstico dele.
+
+625
+00:47:35.620 --> 00:47:39.260
+ver as contas envolvidas, aqui ele mostraria o meu Azure Luiz,
+
+626
+00:47:39.260 --> 00:47:43.480
+que é a conta que eu estou rodando, o status, para ver se ele está conectado lá.
+
+627
+00:47:43.920 --> 00:47:47.600
+Posso fazer o stop, que é justamente essa mesma coisa que eu fiz aqui no botãozinho,
+
+628
+00:47:47.760 --> 00:47:49.000
+e olhar a versão dele.
+
+629
+00:47:49.600 --> 00:47:53.920
+Então, porque aí tem uma nuance aqui.
+
+630
+00:47:56.570 --> 00:48:02.030
+Você pode usar o offload, tipo assim, vou colocar aqui, offload, start.
+
+631
+00:48:05.030 --> 00:48:09.370
+Aí ele vai perguntar qual é a conta que você quer usar. Tá, já está aqui.
+
+632
+00:48:09.950 --> 00:48:11.450
+Aí você tem duas opções.
+
+633
+00:48:12.520 --> 00:48:14.320
+Você quer usar a GPU ou não.
+
+634
+00:48:16.160 --> 00:48:18.500
+Porque às vezes você pode estar querendo também
+
+635
+00:48:18.500 --> 00:48:20.560
+prover um ambiente só com seus containers,
+
+636
+00:48:20.820 --> 00:48:23.780
+sem IA nem nada, para poder rodar online também.
+
+637
+00:48:23.900 --> 00:48:26.700
+Então você pode marcar um GPU no para
+
+638
+00:48:27.630 --> 00:48:32.090
+que não conte esse tempo de uso da GPU também.
+
+639
+00:48:32.330 --> 00:48:33.950
+Então eu posso marcar, por exemplo, aqui.
+
+640
+00:48:34.170 --> 00:48:38.890
+Ele vai acabar mudando, ele vai abrir a seção de novo, mas agora sem suporte à GPU.
+
+641
+00:48:42.730 --> 00:48:46.470
+aí ele mostra aqui o comando e tal, e essa é a questão do Windows,
+
+642
+00:48:46.730 --> 00:48:50.670
+não dá para você poder rodar de dentro do terminal do WSL,
+
+643
+00:48:50.710 --> 00:48:53.070
+você tem que rodar no PowerShell, no DOS, onde você quiser,
+
+644
+00:48:53.150 --> 00:48:58.630
+mas não pode ser, eu acredito que eles vão, que pelo que eu já comuniquei,
+
+645
+00:48:58.630 --> 00:49:01.090
+que a gente tem um canal interno com o time da Docker,
+
+646
+00:49:01.090 --> 00:49:07.410
+eles estão olhando, arrumando uns bugs mais problemáticos, porque muitas vezes...
+
+647
+00:49:08.670 --> 00:49:10.430
+Ele fica aqui, por exemplo, fazendo esses loads,
+
+648
+00:49:10.690 --> 00:49:12.510
+algumas coisas não carregam e tudo mais,
+
+649
+00:49:12.610 --> 00:49:15.550
+mas vou desativar ele aqui para não ficar usando.
+
+650
+00:49:16.110 --> 00:49:20.270
+Então, nós já temos aqui em Modelos, eu tenho esse Modelo local, a
+
+651
+00:49:21.710 --> 00:49:24.870
+lei do Quain. Nós já temos um catálogo que você já pode utilizar,
+
+652
+00:49:25.110 --> 00:49:27.530
+isso aqui também é algo relativamente novo.
+
+653
+00:49:28.170 --> 00:49:31.370
+Imagina, você não tem que baixar mais modelos para a sua máquina,
+
+654
+00:49:31.430 --> 00:49:35.040
+você pode usar a Docker para isso.
+
+655
+00:49:35.660 --> 00:49:39.840
+Pacota o seu modelo e usa ele como uma imagem. Ele está rodando como um container.
+
+656
+00:49:40.600 --> 00:49:42.840
+E tem também o MCP Kit.
+
+657
+00:49:43.480 --> 00:49:46.240
+Eu vou falar de uma coisa muito legal que eles fizeram,
+
+658
+00:49:46.240 --> 00:49:49.940
+que vai ajudar muito no uso de servidores MCPs,
+
+659
+00:49:50.040 --> 00:49:53.480
+tanto local na sua máquina, quanto em servidores também,
+
+660
+00:49:53.560 --> 00:49:58.340
+que é um problema que nós temos hoje, o uso desses servidores MCPs.
+
+661
+00:50:06.850 --> 00:50:09.190
+O Gandhi está falando aqui que não faz sentido essa
+
+662
+00:50:09.190 --> 00:50:11.910
+cobrança da precificação de um minuto de CPU,
+
+663
+00:50:12.130 --> 00:50:14.250
+é porque ali não está claro.
+
+664
+00:50:15.280 --> 00:50:18.520
+que você tem um minuto de CPU, mas
+
+665
+00:50:19.440 --> 00:50:24.680
+você pode usar o Docker offload sem, na verdade, a GPU.
+
+666
+00:50:25.320 --> 00:50:28.960
+Você pode usar como eu coloquei ali. Então,
+
+667
+00:50:29.020 --> 00:50:34.460
+é como se você estivesse utilizando o serviço só do build
+
+668
+00:50:35.330 --> 00:50:39.280
+cloud, mas sem essa GPU. De qualquer forma,
+
+669
+00:50:39.280 --> 00:50:42.440
+você está usando o serviço de cloud e vai acabar contando com o tempo também.
+
+670
+00:50:42.930 --> 00:50:48.190
+Então, são duas questões. Se você está usando o GPU ou não.
+
+671
+00:50:50.240 --> 00:50:54.980
+Concordo contigo. Deve ter uma diferença de preço, alguma coisa do tipo, né?
+
+672
+00:50:55.020 --> 00:50:58.760
+Porque a divulgação, ele fala em 0015 por uso de GPU.
+
+673
+00:50:59.140 --> 00:51:02.980
+Sim, sim, sim. E o uso de CPU, qual é o custo?
+
+674
+00:51:03.300 --> 00:51:06.540
+Sim, justo, justo. Eu vou mostrar aqui, ó.
+
+675
+00:51:07.620 --> 00:51:11.990
+Deixa eu abrir o meu aqui. Eu vou abrir o offload, ó.
+
+676
+00:51:15.410 --> 00:51:19.530
+Aí aqui na parte de Billion, espero que eu não tenha uma surpresa aqui.
+
+677
+00:51:21.580 --> 00:51:25.700
+Boa. Eu não sei quanto que tá, tá? Eu não sei quanto que tá.
+
+678
+00:51:26.810 --> 00:51:28.270
+Ó, por
+
+679
+00:51:29.390 --> 00:51:32.570
+enquanto, ele tá me dando aqui ainda...
+
+680
+00:51:32.570 --> 00:51:36.020
+Eu não sei como que ele se organiza essa questão dos capitães,
+
+681
+00:51:36.020 --> 00:51:39.960
+porque eu tenho o plano aqui de Darker Captain, então eu tenho ainda livre...
+
+682
+00:51:41.140 --> 00:51:42.680
+32 dólares e 17.
+
+683
+00:51:43.200 --> 00:51:44.380
+Isso, tipo assim, já tá...
+
+684
+00:51:44.380 --> 00:51:47.680
+Acho que 32 já tava há um tempo assim. Então, por enquanto,
+
+685
+00:51:47.700 --> 00:51:50.020
+acho que ele não tá tendo essa cobrança.
+
+686
+00:51:50.140 --> 00:51:53.480
+Porque eu já passei... Faz muito aqui, quer ver?
+
+687
+00:51:54.610 --> 00:51:56.750
+Olha o tanto de minutos que eu já usei aqui, ó.
+
+688
+00:51:58.810 --> 00:52:01.430
+Já passei os 300 há
+
+689
+00:52:02.420 --> 00:52:05.340
+muito tempo. Eu já usei 824 minutos.
+
+690
+00:52:13.250 --> 00:52:17.610
+Que aí ele tá contabilizando, ó. O número de minutos que eu estou fazendo builds.
+
+691
+00:52:19.140 --> 00:52:20.420
+São 23 minutos.
+
+692
+00:52:21.680 --> 00:52:25.220
+E o número de minutos de execução dos containers.
+
+693
+00:52:25.280 --> 00:52:30.240
+Esse run minutes é o tempo ali que eu estou deixando os meus containers em execução.
+
+694
+00:52:33.530 --> 00:52:36.750
+Provavelmente a gente vai ter mudanças nessas precificações,
+
+695
+00:52:36.750 --> 00:52:41.930
+mais transparência, mas o lance é algo fantástico.
+
+696
+00:52:42.130 --> 00:52:47.950
+Ninguém lançou isso até agora. Não teve uma empresa que proveu algo desse tipo.
+
+697
+00:52:48.970 --> 00:52:55.130
+Um serviço que você pode rodar os seus containers da sua máquina rodando IA,
+
+698
+00:52:55.310 --> 00:52:58.290
+open source, da forma que você quiser,
+
+699
+00:52:58.520 --> 00:53:02.840
+permitindo que todo mundo rode da mesma forma e ainda
+
+700
+00:53:02.840 --> 00:53:08.120
+conseguindo subir isso em cloud com Gcloud ou com Azure.
+
+701
+00:53:09.970 --> 00:53:12.510
+Tomara que seja bastante transparente,
+
+702
+00:53:12.510 --> 00:53:17.130
+porque o que está faltando é transparência na precificação desses modelos todos,
+
+703
+00:53:17.310 --> 00:53:18.550
+as nuvens.
+
+704
+00:53:19.120 --> 00:53:23.080
+Ninguém tá muito... Cada um cobra de um jeito, não existe um padrão.
+
+705
+00:53:23.440 --> 00:53:26.720
+É assim, a gente tá vivendo ainda um cenário que é muito novo.
+
+706
+00:53:26.900 --> 00:53:31.840
+A gente tem um cenário meio incerto,
+
+707
+00:53:31.840 --> 00:53:36.980
+porque IA consome muita energia e gera muito calor.
+
+708
+00:53:38.070 --> 00:53:42.350
+E a gente ainda não tem uma infraestrutura mundial...
+
+709
+00:53:42.640 --> 00:53:45.300
+para poder ter um uso massivo de IA.
+
+710
+00:53:45.400 --> 00:53:46.860
+Um uso massivo, na verdade,
+
+711
+00:53:46.920 --> 00:53:49.500
+não é só igual a gente está usando aqui para poder desenvolver,
+
+712
+00:53:49.620 --> 00:53:54.260
+é todo mundo usando de alguma forma. Se todo mundo começar a usar IA no mundo,
+
+713
+00:53:54.360 --> 00:53:57.780
+nós não temos energia suficiente para poder prover isso.
+
+714
+00:53:57.900 --> 00:54:00.740
+Como que isso vai ser resolvido? Eu não tenho a mínima ideia.
+
+715
+00:54:01.950 --> 00:54:05.730
+E com certeza também as empresas estão buscando uma forma
+
+716
+00:54:05.730 --> 00:54:08.870
+de tornar isso cada vez mais barato e eficiente,
+
+717
+00:54:08.890 --> 00:54:13.010
+porque todo mundo quer que a IA... seja popularizada.
+
+718
+00:54:14.480 --> 00:54:17.380
+Agora, é um problema. Geração de energia, na verdade,
+
+719
+00:54:17.480 --> 00:54:19.340
+na humanidade, sempre foi uma questão, né?
+
+720
+00:54:19.870 --> 00:54:22.370
+Por isso que tem esses filmes aí do Homem de Ferro,
+
+721
+00:54:22.430 --> 00:54:26.230
+gerando lá aquela bolinha lá do... Como é que chama aquela bolinha do peito dele lá?
+
+722
+00:54:26.270 --> 00:54:28.450
+Aquele reator. Por isso que tem essas coisas.
+
+723
+00:54:28.650 --> 00:54:31.690
+Se a gente resolver o problema de geração de energia, a
+
+724
+00:54:32.720 --> 00:54:36.600
+gente vai avançar, assim, de tantas formas inimagináveis, né?
+
+725
+00:54:38.600 --> 00:54:43.080
+Falei sobre o Cláudio. Eles mudaram a precificação de novo.
+
+726
+00:54:43.660 --> 00:54:46.180
+Justamente porque eles tinham limitado o plano maior lá e
+
+727
+00:54:46.180 --> 00:54:48.260
+o plano de 200 dólares tinha gente usando,
+
+728
+00:54:48.440 --> 00:54:49.920
+tipo,
+
+729
+00:54:50.080 --> 00:54:51.920
+100 vezes mais do que deveria.
+
+730
+00:54:51.940 --> 00:54:54.960
+Tinha gente que fez coisa pra usar 24 horas batendo na API lá.
+
+731
+00:54:55.700 --> 00:54:57.860
+E daí eles tiveram que mudar essa especificação,
+
+732
+00:54:57.900 --> 00:55:00.420
+limitar por hora agora, tanto que a conta pode usar.
+
+733
+00:55:01.120 --> 00:55:02.380
+É, aquela história assim, ó.
+
+734
+00:55:02.440 --> 00:55:08.800
+Imagina que você tem uma torneira lá na praça da sua cidade que é pública.
+
+735
+00:55:09.500 --> 00:55:10.520
+O que que vão fazer?
+
+736
+00:55:12.010 --> 00:55:14.330
+Todo mundo vai abrir a torneira e pegar mil
+
+737
+00:55:14.330 --> 00:55:16.230
+baldes todos os dias para poder usar água.
+
+738
+00:55:17.940 --> 00:55:21.640
+Se você tem uma torneirinha, o pessoal vai tomar banho,
+
+739
+00:55:21.640 --> 00:55:25.020
+vai usar água, vai começar a vender água mineral,
+
+740
+00:55:27.160 --> 00:55:28.500
+vai fazer esse tipo de coisa. Então,
+
+741
+00:55:28.500 --> 00:55:32.840
+é um problemão porque você tem recursos muito limitados,
+
+742
+00:55:32.860 --> 00:55:36.620
+as empresas estão investindo muito em data centers, então
+
+743
+00:55:38.570 --> 00:55:43.290
+tem que limitar, porque não tem como deixar isso aberto para todo mundo.
+
+744
+00:55:44.750 --> 00:55:49.690
+Agora eu quero falar aqui sobre o cenário de MCPs.
+
+745
+00:55:51.710 --> 00:55:54.690
+Eu vi aqui que já muitas pessoas estão utilizando,
+
+746
+00:55:54.710 --> 00:55:57.990
+provavelmente você está utilizando com Cloud Code,
+
+747
+00:55:58.330 --> 00:56:02.110
+VS Code, Cursor, WindSurf, Cloud Desk, enfim,
+
+748
+00:56:02.290 --> 00:56:06.170
+tem trocentas ferramentas locais que a gente usa e
+
+749
+00:56:06.170 --> 00:56:09.670
+tem também as ferramentas em produção que estão utilizando.
+
+750
+00:56:10.110 --> 00:56:13.830
+Então nós vimos, deixa eu compartilhar a tela aqui de novo,
+
+751
+00:56:13.850 --> 00:56:15.090
+Porque eu achei que eu estava compartilhando.
+
+752
+00:56:19.590 --> 00:56:23.650
+A gente tem meio que esse cenário aqui no momento, né? Vamos supor que,
+
+753
+00:56:23.750 --> 00:56:27.930
+mesmo agora com o Docker resolvendo toda essa parte amarela aqui em cloud,
+
+754
+00:56:28.130 --> 00:56:31.430
+mas e a questão de servidores MCPs?
+
+755
+00:56:33.960 --> 00:56:38.100
+Professor, antes de só entrar no lance do MCP,
+
+756
+00:56:38.260 --> 00:56:41.340
+até foi falado aqui nos comentários,
+
+757
+00:56:41.420 --> 00:56:43.680
+eu também fiquei com essa dúvida, o seguinte,
+
+758
+00:56:43.880 --> 00:56:47.520
+o que seria, no caso, esse agente aí...
+
+759
+00:56:47.870 --> 00:56:52.530
+É a aplicação específica consultando o API para fazer alguma coisa.
+
+760
+00:56:52.770 --> 00:56:54.210
+Às vezes a gente escuta...
+
+761
+00:56:54.210 --> 00:56:59.110
+Eu tinha a noção de que o agente já seria a interação com o LLM.
+
+762
+00:57:02.150 --> 00:57:06.370
+Vamos pegar aqui um cenário...
+
+763
+00:57:07.240 --> 00:57:12.560
+Vamos imaginar... O que você usa hoje na sua máquina para programar? VS Code,
+
+764
+00:57:12.660 --> 00:57:14.540
+curso? Estou usando o cursor.
+
+765
+00:57:15.440 --> 00:57:16.800
+Está usando o cursor, tá.
+
+766
+00:57:18.590 --> 00:57:22.770
+Você usa alguma coisa na sua máquina para fazer rastreamento
+
+767
+00:57:22.770 --> 00:57:26.290
+ou alguma coisa local para ver as issues do seu repositório,
+
+768
+00:57:26.350 --> 00:57:30.490
+do GitHub? Ou você fica sempre usando o GitHub para ver isso?
+
+769
+00:57:30.950 --> 00:57:33.490
+Hoje eu estou usando o MCP do GitHub.
+
+770
+00:57:34.950 --> 00:57:37.650
+Você está usando o servidor MCP do GitHub? Isso.
+
+771
+00:57:39.150 --> 00:57:42.810
+Então, vamos imaginar que,
+
+772
+00:57:42.930 --> 00:57:46.230
+através do seu cursor, você
+
+773
+00:57:46.840 --> 00:57:48.840
+pode interagir ali com o chat.
+
+774
+00:57:50.160 --> 00:57:54.520
+E ele pode tomar ações no
+
+775
+00:57:55.260 --> 00:58:00.360
+GitHub, em seu nome, para atualizar por requests,
+
+776
+00:58:00.680 --> 00:58:03.740
+atualizar issues, fazer qualquer mudança,
+
+777
+00:58:03.800 --> 00:58:09.700
+ou até fazer captura de informações para a sua máquina. Ah,
+
+778
+00:58:09.700 --> 00:58:11.760
+eu quero ver quais são as issues de hoje que eu tenho para resolver.
+
+779
+00:58:12.100 --> 00:58:16.220
+Ou se estiver utilizando o Jira, Notion, qualquer coisa assim,
+
+780
+00:58:16.280 --> 00:58:18.400
+me dá aí quais são as tarefas de hoje.
+
+781
+00:58:19.240 --> 00:58:22.390
+Então... O agente é essa aplicação que
+
+782
+00:58:22.390 --> 00:58:26.490
+está sendo construída com qualquer linguagem que seja.
+
+783
+00:58:26.730 --> 00:58:30.610
+Nós temos um SDK disponível em multilinguagem.
+
+784
+00:58:30.670 --> 00:58:35.790
+Pode ser construído com Python, com JavaScript, com Java ou qualquer coisa que seja.
+
+785
+00:58:36.800 --> 00:58:43.240
+Essa aplicação tem um escopo muito específico,
+
+786
+00:58:43.240 --> 00:58:45.480
+por isso que a gente acaba chamando ela de um microserviço.
+
+787
+00:58:45.640 --> 00:58:48.210
+Ela não tem um escopo amplo, faz muitas coisas.
+
+788
+00:58:48.410 --> 00:58:51.730
+Então tem um agente que vai trabalhar com o GitHub.
+
+789
+00:58:52.230 --> 00:58:56.490
+Ele vai usar a
+
+790
+00:58:57.030 --> 00:59:00.850
+inteligência artificial e outras ferramentas pra
+
+791
+00:59:01.010 --> 00:59:06.710
+poder tomar providências de alguma coisa que você queira.
+
+792
+00:59:07.310 --> 00:59:12.440
+Ele é a combinação de um modelo mais outras
+
+793
+00:59:12.440 --> 00:59:17.560
+ferramentas que vão agir de alguma forma pra que você
+
+794
+00:59:18.130 --> 00:59:23.650
+seja beneficiado ou que uma aplicação seja beneficiada. No caso,
+
+795
+00:59:23.790 --> 00:59:29.910
+o ser agente seria o chat do cursor que usa o LLM do cloud,
+
+796
+00:59:30.090 --> 00:59:34.970
+por exemplo, junto do MCP do GitHub para criar um PR e interagir com ele.
+
+797
+00:59:35.690 --> 00:59:39.670
+Ele faz parte, né? Porque, igual o caso do Agno,
+
+798
+00:59:39.690 --> 00:59:41.390
+eu tenho o chat e tenho o backend.
+
+799
+00:59:41.510 --> 00:59:46.250
+Posso falar que eu tenho duas aplicações, mas eu tenho o agente...
+
+800
+00:59:46.780 --> 00:59:49.220
+que está diluído em backend e frontend.
+
+801
+00:59:49.220 --> 00:59:54.040
+-End para poder tomar as funcionalidades necessárias que sejam.
+
+802
+00:59:55.180 --> 01:00:01.660
+Porque, por exemplo, eu fiz recentemente uma aplicação que é esse modelo, por exemplo.
+
+803
+01:00:01.860 --> 01:00:08.600
+É um front com um Next que interagia com o LLM e pegava uma informação na AWS, por exemplo.
+
+804
+01:00:09.340 --> 01:00:11.000
+Então, eu conseguia...
+
+805
+01:00:11.000 --> 01:00:14.660
+Ele é agente porque a minha conversa com o chat ia
+
+806
+01:00:14.660 --> 01:00:16.500
+lá na AWS e fazia algo que eu queria.
+
+807
+01:00:17.500 --> 01:00:23.100
+Mas nesse caso aqui, para mim isso estava numa camada só, numa coisa só,
+
+808
+01:00:23.180 --> 01:00:27.720
+como se esse agente e o Llama ali fossem um item só,
+
+809
+01:00:27.840 --> 01:00:32.240
+que o senhor acabou separando. Essa foi a minha dúvida. Não,
+
+810
+01:00:32.300 --> 01:00:37.940
+o agente pode se conectar com vários modelos. Não tem uma restrição necessariamente.
+
+811
+01:00:38.160 --> 01:00:41.380
+Vai que você precise de vários modelos para poder fazer alguma coisa.
+
+812
+01:00:41.760 --> 01:00:46.200
+A gente normalmente coloca ali um modelo só para poder simbolizar essa...
+
+813
+01:00:47.510 --> 01:00:51.070
+arquitetura que está acontecendo por trás.
+
+814
+01:00:52.410 --> 01:00:58.590
+Não necessariamente se uma aplicação consultar um modelo,
+
+815
+01:00:58.790 --> 01:01:00.570
+ela é agente.
+
+816
+01:01:02.940 --> 01:01:05.260
+Não necessariamente.
+
+817
+01:01:05.360 --> 01:01:11.740
+Posso ter uma aplicação minha que faz o uso do ChatGPT para
+
+818
+01:01:13.020 --> 01:01:14.780
+poder retornar alguma coisa que o usuário queira.
+
+819
+01:01:15.410 --> 01:01:16.870
+Ah, sim. Certo.
+
+820
+01:01:18.250 --> 01:01:20.450
+Mas um caso desse da AWS, por exemplo,
+
+821
+01:01:20.590 --> 01:01:25.770
+que eu preciso ali de um acesso lá e ele consulta informação específica,
+
+822
+01:01:25.770 --> 01:01:30.750
+não um dado que vem só do LLM, um dado que vem de um cloud provider,
+
+823
+01:01:30.910 --> 01:01:34.250
+por exemplo, isso aí seria considerado algo agente?
+
+824
+01:01:35.840 --> 01:01:38.220
+Só de você consultar uma LLM, não?
+
+825
+01:01:41.860 --> 01:01:46.160
+Mas imagina, o exemplo é, um exemplo bem,
+
+826
+01:01:46.300 --> 01:01:48.920
+acho que foi falado aqui em outros vídeos lá do Wesley,
+
+827
+01:01:49.630 --> 01:01:50.910
+Eu vou consultar logs da AWS.
+
+828
+01:01:52.530 --> 01:01:56.190
+Como é que eu faço para interagir com os logs lá do CloudWatch,
+
+829
+01:01:56.210 --> 01:02:01.530
+logs da AWS? Uma solução dessa não se encaixaria como algo agente?
+
+830
+01:02:02.890 --> 01:02:07.750
+É porque, pensa assim, você pode consultar os serviços da...
+
+831
+01:02:07.750 --> 01:02:09.650
+Esquece que você tem IA.
+
+832
+01:02:10.340 --> 01:02:14.080
+Você pode acessar os serviços da AWS? Sim,
+
+833
+01:02:14.160 --> 01:02:17.480
+via API você consegue fazer. Isso. Não consegue?
+
+834
+01:02:18.000 --> 01:02:21.000
+Você consegue fazer ações até, tipo,
+
+835
+01:02:21.220 --> 01:02:26.200
+gera algo novo ou me dá tal dado. Você consegue fazer assim.
+
+836
+01:02:26.740 --> 01:02:31.350
+O agente vai estar conectado
+
+837
+01:02:31.350 --> 01:02:34.830
+com um modelo e vai tomar
+
+838
+01:02:34.830 --> 01:02:40.190
+alguma ação baseada num contexto que ele vai pegar de algum lugar.
+
+839
+01:02:42.110 --> 01:02:47.650
+Então, por exemplo, eu tenho um agente que quer consultar algo na AWS.
+
+840
+01:02:48.720 --> 01:02:53.640
+Ele não vai fazer essa consulta direta para a AWS.
+
+841
+01:02:55.330 --> 01:03:01.460
+Ele vai usar o protocolo MCP para que ele acesse uma série
+
+842
+01:03:01.460 --> 01:03:05.440
+de recursos ou ferramentas que vão
+
+843
+01:03:05.440 --> 01:03:09.300
+dar um contexto para o agente e
+
+844
+01:03:10.000 --> 01:03:11.760
+no momento que esse agente tiver esse contexto,
+
+845
+01:03:11.960 --> 01:03:16.990
+ele usa a inteligência artificial para realizar a ação do usuário.
+
+846
+01:03:20.800 --> 01:03:22.020
+Mais claro?
+
+847
+01:03:23.950 --> 01:03:26.890
+Para ser sincero, eu ainda tenho um pouco de dúvida,
+
+848
+01:03:26.890 --> 01:03:32.150
+se o senhor depois puder exemplificar algo do lance do agente aqui, por exemplo.
+
+849
+01:03:32.570 --> 01:03:34.910
+Um caso ainda de infra,
+
+850
+01:03:35.050 --> 01:03:38.270
+se eu quisesse criar um chat onde eu conversasse
+
+851
+01:03:38.270 --> 01:03:40.710
+Em linguagem humana para criar recursos na AWS.
+
+852
+01:03:41.450 --> 01:03:42.730
+Isso é isso aí, agente?
+
+853
+01:03:44.800 --> 01:03:48.400
+Luiz, no caso, não precisaria ser, porque se é uma conversa,
+
+854
+01:03:48.400 --> 01:03:51.880
+você faz uma pergunta e uma resposta. Quando o agente está...
+
+855
+01:03:52.590 --> 01:03:56.070
+Um simples ask, que tu faz uma pergunta e tem uma resposta,
+
+856
+01:03:56.450 --> 01:03:59.450
+não precisa ser um agente. Um agente é quando tem várias respostas, né?
+
+857
+01:04:00.160 --> 01:04:01.520
+É, mas olha ali,
+
+858
+01:04:01.580 --> 01:04:08.300
+o que é que é para trazer para o usuário final algo leigo,
+
+859
+01:04:08.510 --> 01:04:12.490
+entendeu? O que é que aconteceu na hora tal com o meu sistema?
+
+860
+01:04:12.890 --> 01:04:15.790
+Aí o Adelaide me responde, olha, aconteceu assim, sensato,
+
+861
+01:04:15.790 --> 01:04:19.330
+sem só cuspir os logs na cara do usuário.
+
+862
+01:04:19.950 --> 01:04:25.790
+Esse é o teu exemplo. Felipe, eu acho que eu posso tentar te ajudar nessa pergunta,
+
+863
+01:04:25.970 --> 01:04:27.890
+cara. E talvez esteja tendo uma
+
+864
+01:04:28.430 --> 01:04:31.850
+dúvida que é bem comum.
+
+865
+01:04:32.050 --> 01:04:36.930
+Porque a gente tem uma separação hoje em dia na seguinte estrutura.
+
+866
+01:04:37.010 --> 01:04:41.630
+Tem muita gente que fala de agente e tem muita gente que fala de agente autônomo.
+
+867
+01:04:42.370 --> 01:04:46.570
+Ainda não está meio coeso essas duas coisas.
+
+868
+01:04:46.670 --> 01:04:51.530
+O que você está me falando aí aparentemente parece... Que é um agente autônomo.
+
+869
+01:04:51.570 --> 01:04:54.530
+Porque esse realmente é o agente que nós vamos criar.
+
+870
+01:04:54.890 --> 01:04:57.570
+Aquele que tem a capacidade de interpretação e tomada
+
+871
+01:04:57.570 --> 01:05:01.970
+de decisão concreta por meio de orquestrações e tudo mais.
+
+872
+01:05:02.730 --> 01:05:03.910
+Isso é um agente também.
+
+873
+01:05:04.710 --> 01:05:08.910
+Agora, tem o agente que, enfim, muita gente fala que é, sei lá,
+
+874
+01:05:08.930 --> 01:05:12.010
+o agente lá do GPT. Que você cria lá um custom agent,
+
+875
+01:05:12.070 --> 01:05:15.750
+basicamente. Que é um chat com instruções específicas, né?
+
+876
+01:05:15.810 --> 01:05:18.510
+Com contexto específico que você conversa e tudo mais.
+
+877
+01:05:19.250 --> 01:05:22.510
+Em tese, os dois são agentes,
+
+878
+01:05:22.510 --> 01:05:28.110
+mas a gente sabe que a nossa realidade, estamos trabalhando com agente autônomo,
+
+879
+01:05:28.150 --> 01:05:31.670
+entendeu? Aquilo ali só foi uma nomenclatura que foi usada dentro do chat.
+
+880
+01:05:32.210 --> 01:05:34.110
+Talvez essa esteja sendo a sua confusão.
+
+881
+01:05:35.040 --> 01:05:38.600
+Eu acho que o ponto, até onde eu tenho percebido,
+
+882
+01:05:38.640 --> 01:05:43.180
+que é a interação do mundo externo que faz ser agente.
+
+883
+01:05:43.300 --> 01:05:45.900
+E agora você falou, se eu vim a ser autônomo ou não,
+
+884
+01:05:46.000 --> 01:05:50.910
+é que tem que ser agente. Exatamente, porque o conceito mesmo, de fato,
+
+885
+01:05:51.110 --> 01:05:54.290
+quando a gente pega na literatura de agente,
+
+886
+01:05:54.290 --> 01:05:58.150
+é algo que consegue tomar uma ação autônoma.
+
+887
+01:05:59.000 --> 01:06:02.160
+Tem um contexto específico e, baseado naquele contexto,
+
+888
+01:06:02.260 --> 01:06:05.000
+a gente tem ali alguma ação sendo realizada.
+
+889
+01:06:06.760 --> 01:06:11.560
+Todavia, a gente conhece que tem os caras aí que fazem N8N e falam que a gente,
+
+890
+01:06:11.660 --> 01:06:14.360
+enfim, é a gente também.
+
+891
+01:06:15.260 --> 01:06:18.700
+Não o nosso que nós trabalhamos, mas eles consideram como agente.
+
+892
+01:06:18.720 --> 01:06:26.850
+Então talvez tenha essa quebra aí de contexto, né? Sim, sim. Perfeito, obrigado.
+
+893
+01:06:27.390 --> 01:06:31.390
+Ficou mais claro? Eu gosto dessa aplicação aqui do Agno.
+
+894
+01:06:31.470 --> 01:06:33.690
+O que o agente está fazendo?
+
+895
+01:06:34.920 --> 01:06:40.020
+Ele vai receber aquela interação ali do usuário,
+
+896
+01:06:40.060 --> 01:06:42.240
+por exemplo, pega as issues, certo?
+
+897
+01:06:44.240 --> 01:06:49.740
+Então, o agente, através de um servidor MCP, ele vai lá para o GitHub.
+
+898
+01:06:50.790 --> 01:06:52.290
+Oh, me dá as issues aí.
+
+899
+01:06:53.960 --> 01:06:57.560
+Aí ele vai pegar esse contexto,
+
+900
+01:06:57.760 --> 01:07:03.380
+passar para o modelo e organizar de acordo com a interação do usuário.
+
+901
+01:07:04.650 --> 01:07:08.090
+Ele toma sempre uma ação. O Leonan explicou muito bem.
+
+902
+01:07:08.710 --> 01:07:13.090
+Ele pode ser autônomo ou não. A questão é que... No contexto da IA,
+
+903
+01:07:13.150 --> 01:07:16.470
+o agente sempre vai tomar uma ação
+
+904
+01:07:16.470 --> 01:07:21.130
+baseada em dados que ele tenha que acessar.
+
+905
+01:07:21.480 --> 01:07:28.170
+E esses dados normalmente vão acabar sendo de outras aplicações.
+
+906
+01:07:28.250 --> 01:07:30.170
+É por isso que se criou o servidor MCP,
+
+907
+01:07:30.310 --> 01:07:35.270
+porque senão você gera um problemão para poder acessar esses dados externos.
+
+908
+01:07:35.270 --> 01:07:36.910
+Você precisa acessar um banco de dados,
+
+909
+01:07:37.290 --> 01:07:41.390
+uma ferramenta externa. Então você tem um protocolo.
+
+910
+01:07:42.160 --> 01:07:46.120
+para que você possa pegar esse contexto,
+
+911
+01:07:46.400 --> 01:07:48.760
+pegar essa informação no formato de um contexto,
+
+912
+01:07:48.920 --> 01:07:55.420
+e até a gente tem que pensar que às vezes a informação não é pega completa,
+
+913
+01:07:55.600 --> 01:07:59.420
+por isso que existem meios de transporte ali com o MCP,
+
+914
+01:07:59.540 --> 01:08:04.620
+para que você vá recebendo esses contextos e vá processando.
+
+915
+01:08:05.710 --> 01:08:08.690
+Várias coisas e retornando para o usuário. Não é assim, por exemplo,
+
+916
+01:08:08.850 --> 01:08:11.850
+a gente roda ali o cursor ou o ChatGPT,
+
+917
+01:08:11.910 --> 01:08:15.430
+ele não vai fazendo várias coisas e
+
+918
+01:08:15.430 --> 01:08:19.470
+vai retornando à medida que ele vai processando,
+
+919
+01:08:19.470 --> 01:08:21.250
+porque ele não consegue fazer tudo de uma vez.
+
+920
+01:08:23.770 --> 01:08:27.130
+Exatamente, cara. É até interessante, por exemplo, Felipe,
+
+921
+01:08:27.350 --> 01:08:29.750
+se eu pudesse te dar uma definição um pouco mais coesa,
+
+922
+01:08:29.790 --> 01:08:33.650
+falando tecnicamente do nosso agente aqui,
+
+923
+01:08:33.750 --> 01:08:35.590
+de engenharia de software, vamos dizer assim,
+
+924
+01:08:36.930 --> 01:08:43.410
+em tese, a nossa busca é que a gente crie agentes autônomos.
+
+925
+01:08:43.410 --> 01:08:49.010
+E a gente consegue diferenciar esse agente autônomo com algumas questões.
+
+926
+01:08:49.150 --> 01:08:52.790
+Por exemplo, o gatilho,
+
+927
+01:08:52.790 --> 01:08:56.870
+o input que vai fazer com que aquele agente funcione ou não,
+
+928
+01:08:56.930 --> 01:09:02.710
+por exemplo, vai ser algo um pouco mais proativo e não só reativo. Ou seja,
+
+929
+01:09:02.790 --> 01:09:03.850
+eu não espero só...
+
+930
+01:09:03.930 --> 01:09:06.330
+uma demanda do usuário para então responder alguma
+
+931
+01:09:06.330 --> 01:09:08.490
+coisa que está baseada naquele contexto.
+
+932
+01:09:08.850 --> 01:09:12.450
+A duração, ela tende a ser um pouco mais longa, né? Porque eu vou,
+
+933
+01:09:12.510 --> 01:09:15.970
+geralmente, orquestrar isso por N agentes diferentes,
+
+934
+01:09:16.230 --> 01:09:18.830
+definir guardrails e coisas nesse sentido.
+
+935
+01:09:19.090 --> 01:09:23.230
+A gente tem também a parte de storage, de memória,
+
+936
+01:09:23.270 --> 01:09:25.730
+né? Ele tende a ser um pouco mais persistente,
+
+937
+01:09:25.770 --> 01:09:30.550
+porque ele guarda ali memória longa, memória curta e coisas nesse sentido.
+
+938
+01:09:32.220 --> 01:09:36.500
+A nível de planejamento também de agente, quando a gente fala de agente autônomo,
+
+939
+01:09:36.540 --> 01:09:39.500
+geralmente a gente pode utilizar um,
+
+940
+01:09:39.640 --> 01:09:41.480
+mas eu vou falar de forma geral,
+
+941
+01:09:41.700 --> 01:09:47.180
+a gente também tem um planejamento um pouco mais agregativo,
+
+942
+01:09:47.260 --> 01:09:50.920
+são multipassos, ele tende a ser replanejado, ou seja,
+
+943
+01:09:50.920 --> 01:09:56.120
+se um agente manda para outro e bate no guardrails,
+
+944
+01:09:56.320 --> 01:10:00.060
+eu não vou mandar essa resposta para o usuário, eu vou lá e vou replanejar.
+
+945
+01:10:01.080 --> 01:10:04.660
+Ele tende a ser persistente, ele tende a ser multipassos.
+
+946
+01:10:04.740 --> 01:10:06.320
+A nível de governança também,
+
+947
+01:10:06.460 --> 01:10:08.740
+né? Já mais falando ali de gestão e tudo mais.
+
+948
+01:10:09.240 --> 01:10:10.620
+É essencial que tenha,
+
+949
+01:10:10.680 --> 01:10:14.720
+porque simplesmente não tem como não ter quando a gente trabalha nesse sentido.
+
+950
+01:10:15.480 --> 01:10:19.620
+Já o... Eu não sei nem como nomear o outro tipo de agente.
+
+951
+01:10:19.700 --> 01:10:21.520
+Vamos botar o agente do GPT ali,
+
+952
+01:10:21.580 --> 01:10:25.180
+só pra gente conseguir diferenciar. Ele é totalmente reativo.
+
+953
+01:10:25.420 --> 01:10:26.700
+É como eu falei, você manda, ah,
+
+954
+01:10:26.700 --> 01:10:29.580
+qual é o seu nome? Ele vai falar, ah, Felipe Simões,
+
+955
+01:10:29.700 --> 01:10:33.710
+porque ele tem um... contexto prévio que foi aprendido,
+
+956
+01:10:33.710 --> 01:10:38.150
+entre aspas, e você manda algo e ele te responde alguma coisa.
+
+957
+01:10:38.550 --> 01:10:41.190
+Obviamente, a duração disso é extremamente curta.
+
+958
+01:10:42.050 --> 01:10:46.150
+O storage dele, a memória e tudo mais, ele vai ser efêmero, de certa forma.
+
+959
+01:10:46.430 --> 01:10:52.390
+Não tem como a gente conseguir algo um pouco mais coeso a longo prazo.
+
+960
+01:10:53.970 --> 01:10:58.050
+E planejamento, você não consegue fazer com que ele...
+
+961
+01:10:59.320 --> 01:11:04.940
+fique nesse processo de replanejamento. Então, talvez a confusão seja aí.
+
+962
+01:11:05.060 --> 01:11:08.200
+Eu não sei se eu consegui exemplificar para ficar
+
+963
+01:11:08.200 --> 01:11:09.600
+um pouco mais claro para você agora.
+
+964
+01:11:11.340 --> 01:11:14.940
+Não, ficou. Eu só ia pedir depois, se for possível,
+
+965
+01:11:15.100 --> 01:11:19.580
+de um exemplo mais factível desses casos aqui,
+
+966
+01:11:19.740 --> 01:11:22.600
+que ficasse, não só para mim, mas de forma geral,
+
+967
+01:11:22.680 --> 01:11:25.320
+como que eu posso ter aplicações que...
+
+968
+01:11:26.030 --> 01:11:27.970
+agentes se conectam aqui entre si,
+
+969
+01:11:28.070 --> 01:11:30.710
+que vão além dessas coisas que a gente já conhece, como,
+
+970
+01:11:30.790 --> 01:11:35.270
+por exemplo, essas interações com a cloud ou com o cursor, essas coisas assim do tipo.
+
+971
+01:11:35.790 --> 01:11:41.210
+Você quer um exemplo de agente, vamos pegar um agente autônomo?
+
+972
+01:11:42.610 --> 01:11:47.260
+Que eu precise, por exemplo, um agente conversando com o outro,
+
+973
+01:11:47.360 --> 01:11:49.260
+que por um exemplo A ou B,
+
+974
+01:11:49.400 --> 01:11:53.500
+uma conversa com o Lema e o outro com o outro LLM específico,
+
+975
+01:11:53.500 --> 01:11:56.860
+só para dar um pouco mais de... um cenário real, entendeu?
+
+976
+01:11:57.180 --> 01:12:03.220
+Vamos pegar aqui, ó, esse cenário que eu tenho aqui, que eu queria falar do MCP.
+
+977
+01:12:03.360 --> 01:12:08.160
+Eu posso ter um agente root que se comunica com três agentes
+
+978
+01:12:08.160 --> 01:12:12.780
+e vai que o agente 2 aqui que tá usando o Lhama,
+
+979
+01:12:13.000 --> 01:12:15.880
+ele tá, é
+
+980
+01:12:16.680 --> 01:12:18.660
+um customer feedback.
+
+981
+01:12:19.780 --> 01:12:24.480
+Aí ele vai acessar um MCP do Reddit,
+
+982
+01:12:25.690 --> 01:12:29.870
+do Twitter, do Instagram, sei lá.
+
+983
+01:12:30.970 --> 01:12:32.930
+Eu tenho um e-commerce que
+
+984
+01:12:33.790 --> 01:12:38.390
+eu quero pegar feedbacks dos produtos que eu estou vendendo.
+
+985
+01:12:39.890 --> 01:12:45.190
+Então, eu vou usar servidores MCPs, basicamente aqui o web, né? Na verdade,
+
+986
+01:12:45.210 --> 01:12:47.810
+dá até pra usar. Aqui tem um que é bem bacana, o Brave.
+
+987
+01:12:49.730 --> 01:12:52.930
+Posso fazer pesquisas gerais, mas
+
+988
+01:12:53.950 --> 01:12:57.510
+acessar o Reddit, o Twitter, o Instagram, pra
+
+989
+01:12:58.730 --> 01:13:00.310
+poder condensar
+
+990
+01:13:01.130 --> 01:13:02.950
+os feedbacks dos produtos.
+
+991
+01:13:04.000 --> 01:13:06.940
+Então, eu vou ter um agente root no meu e-commerce
+
+992
+01:13:06.940 --> 01:13:10.940
+que vai comunicar com esse agente 2 quando ele quiser
+
+993
+01:13:11.810 --> 01:13:15.130
+organizar esses feedbacks. O
+
+994
+01:13:16.220 --> 01:13:18.280
+que eu poderia pegar mais de um e-commerce?
+
+995
+01:13:22.260 --> 01:13:25.860
+Outra coisa de produto... Um serviço de viagens,
+
+996
+01:13:25.860 --> 01:13:32.320
+e eu tivesse que interagir hospedagens com questões de passagens. Isso aí seria,
+
+997
+01:13:32.480 --> 01:13:35.040
+por exemplo, a utilização... Até o Gabriel quer falar?
+
+998
+01:13:35.080 --> 01:13:37.000
+Vou deixar ele falar que depois eu complemento. Vai lá, Gabriel.
+
+999
+01:13:37.640 --> 01:13:38.880
+Opa, e aí, pessoal?
+
+1000
+01:13:40.440 --> 01:13:44.360
+Bom, pelo que eu pude entender do que eu vim estudando até agora
+
+1001
+01:13:44.360 --> 01:13:47.680
+E usando ali um pouco da fala que o Wesley teve na outra aula,
+
+1002
+01:13:47.960 --> 01:13:50.780
+O core da parada da definição,
+
+1003
+01:13:50.780 --> 01:13:56.890
+Pelo que eu entendi do agente de IA, é que... O core dele é LLM,
+
+1004
+01:13:56.950 --> 01:14:00.350
+Ou seja, ele tem um processo de decisório que passa pela inteligência artificial.
+
+1005
+01:14:00.830 --> 01:14:05.890
+Então, tipo assim, o agente não tem poder determinístico. Então,
+
+1006
+01:14:05.890 --> 01:14:08.150
+Eu vou pegar um exemplo para ilustrar essa parada.
+
+1007
+01:14:08.490 --> 01:14:11.110
+Você pediu um exemplo aí. Então, tipo assim,
+
+1008
+01:14:11.190 --> 01:14:14.430
+Digamos que a gente tenha uma aplicação de pergunta e resposta, certo?
+
+1009
+01:14:14.810 --> 01:14:20.030
+Para responder perguntas sobre o site ou sobre a aplicação de uma pessoa.
+
+1010
+01:14:20.970 --> 01:14:26.050
+Ela tem lá... N vetores para poder responder às...
+
+1011
+01:14:26.050 --> 01:14:28.590
+N vetores que ela vai utilizar através de RAG
+
+1012
+01:14:28.590 --> 01:14:31.870
+Para recuperar informações daquele negócio para responder, certo?
+
+1013
+01:14:32.570 --> 01:14:35.150
+Esse cara, o agente,
+
+1014
+01:14:35.170 --> 01:14:39.910
+Ele tem o poder decisório de entender qual é o vetor que ele tem que buscar,
+
+1015
+01:14:40.030 --> 01:14:44.150
+Baseado no que ele interpretou. Então, isso não é determinado. Ele pode,
+
+1016
+01:14:44.230 --> 01:14:46.670
+Uma hora, você mandar a pergunta, ele busca um vetor,
+
+1017
+01:14:46.690 --> 01:14:48.110
+Outra hora, você pode mandar uma pergunta,
+
+1018
+01:14:48.150 --> 01:14:50.990
+Ele busca outro vetor. Então, a gente não tem aquele poder de determinar.
+
+1019
+01:14:51.620 --> 01:14:54.980
+Exatamente o comportamento que ele vai ter. A gente vai dando os guardrails,
+
+1020
+01:14:55.040 --> 01:14:57.420
+Vai dando todos os prompts necessários para que ele
+
+1021
+01:14:57.420 --> 01:14:59.160
+Haja como a gente gostaria que ele agisse,
+
+1022
+01:14:59.300 --> 01:15:03.320
+Mas ele tem esse poder de decisão do que ele vai fazer.
+
+1023
+01:15:03.420 --> 01:15:06.940
+E aí, pegando nesse exemplo mais amplo ali de vários agentes,
+
+1024
+01:15:07.040 --> 01:15:11.630
+Um agente pai, por exemplo, ele vai ter a capacidade de entender assim,
+
+1025
+01:15:11.690 --> 01:15:14.490
+Opa, não, essa pergunta aqui eu tenho que delegar para fulano.
+
+1026
+01:15:14.490 --> 01:15:17.310
+Fulano que vai responder? É o cara que tem a capacidade para lidar com isso.
+
+1027
+01:15:17.450 --> 01:15:20.260
+Essa outra pergunta é de outro agente. E por aí vai,
+
+1028
+01:15:20.320 --> 01:15:21.940
+Então, ele tem as ferramentas,
+
+1029
+01:15:21.940 --> 01:15:25.920
+Ou a gente tem várias ferramentas à disposição, como MCP, etc,
+
+1030
+01:15:26.420 --> 01:15:30.540
+RAG, por aí vai, e aí ele vai ter o poder de decisão de entender,
+
+1031
+01:15:30.660 --> 01:15:33.100
+Opa, o que eu tenho que fazer para resolver esse problema,
+
+1032
+01:15:33.260 --> 01:15:36.360
+O que eu tenho à minha disposição, eu tenho agente XYZ,
+
+1033
+01:15:36.520 --> 01:15:41.560
+Eu tenho aqui o RAG, eu posso buscar no MCP, eu posso buscar aqui no RAG local,
+
+1034
+01:15:42.060 --> 01:15:45.180
+Então, ele vai entender a demanda e vai agir de acordo.
+
+1035
+01:15:45.460 --> 01:15:48.140
+Assim, essa foi a forma que eu consegui entender melhor para mim,
+
+1036
+01:15:48.180 --> 01:15:52.980
+Espero que possa ajudar ele de alguma forma. É isso. Exatamente isso.
+
+1037
+01:15:55.040 --> 01:15:57.860
+Ficou claro, Felipe? Beleza? Entendido, Felipe? Ficou.
+
+1038
+01:15:59.840 --> 01:16:02.940
+Ficou assim, valeu. Esse caso aqui,
+
+1039
+01:16:03.040 --> 01:16:08.030
+Que eu poderia ter um agente root tomando decisões,
+
+1040
+01:16:08.030 --> 01:16:11.230
+Se eu precisasse colher feedbacks de produtos,
+
+1041
+01:16:11.310 --> 01:16:16.500
+Nós poderíamos usar vários servidores MCPs para poder pesquisar.
+
+1042
+01:16:16.540 --> 01:16:19.960
+Ah, eu estou comprando ali um... um iPhone,
+
+1043
+01:16:20.240 --> 01:16:25.560
+Então, ele pode colher feedbacks da internet com o MCP do Brave ou pode ir lá
+
+1044
+01:16:25.560 --> 01:16:29.400
+No Reddit e acessar lá os canais que estão
+
+1045
+01:16:29.400 --> 01:16:32.560
+Sendo abertos no Twitter e no Instagram, pronto,
+
+1046
+01:16:32.680 --> 01:16:39.210
+Então, ele vai usar o MCP para isso e condensar essas informações de
+
+1047
+01:16:39.210 --> 01:16:41.010
+Acordo com o que é necessário através
+
+1048
+01:16:41.010 --> 01:16:47.560
+Da IA. Vamos pensar que, num cenário
+
+1049
+01:16:48.620 --> 01:16:53.900
+Em que os meus agentes começam a ter que trabalhar com o MCP,
+
+1050
+01:16:54.000 --> 01:16:56.400
+Que é o que a gente está passando agora, né?
+
+1051
+01:16:57.560 --> 01:17:03.440
+Infelizmente, se você está conhecendo ou não o IA,
+
+1052
+01:17:03.580 --> 01:17:07.200
+não importa, eu tenho certeza que quase
+
+1053
+01:17:07.720 --> 01:17:11.280
+todo mundo aqui já ouviu falar pelo menos de MCP, né?
+
+1054
+01:17:11.320 --> 01:17:13.240
+Quem aqui não sabe o que é um servidor MCP?
+
+1055
+01:17:14.430 --> 01:17:17.490
+Só pra, às vezes, pode ter alguém. Eu
+
+1056
+01:17:20.440 --> 01:17:22.700
+não tenho, talvez, a total...
+
+1057
+01:17:23.300 --> 01:17:27.740
+consciência do que é. Eu já estudei um pouco e tal,
+
+1058
+01:17:27.820 --> 01:17:31.000
+mas eu não tenho muito claro na minha cabeça o que é.
+
+1059
+01:17:32.800 --> 01:17:37.960
+Tá, vamos imaginar que a gente, acho que vai fazer sentido pra todo mundo,
+
+1060
+01:17:38.060 --> 01:17:43.300
+você tá aqui no cursor ou no VS Code.
+
+1061
+01:17:45.930 --> 01:17:49.430
+Hoje, se você for fazer uma organização das pull requests,
+
+1062
+01:17:49.770 --> 01:17:54.770
+das issues que você tem no repositório, você pode usar uma...
+
+1063
+01:17:58.200 --> 01:18:04.520
+Extensão qualquer, tem aí GitHub Issues, GitHub Pull Requests.
+
+1064
+01:18:05.080 --> 01:18:07.620
+Ou você pode ir lá no GitHub e
+
+1065
+01:18:08.900 --> 01:18:13.960
+olhar por você mesmo. Ou usar alguma outra ferramenta. Certo?
+
+1066
+01:18:15.700 --> 01:18:19.500
+Hoje o que nós conseguimos fazer com o IA?
+
+1067
+01:18:19.760 --> 01:18:25.390
+O GitHub vai ter um servidor que
+
+1068
+01:18:25.390 --> 01:18:31.540
+a gente vai chamar de GitHub MCP Server.
+
+1069
+01:18:35.280 --> 01:18:38.340
+Nesse servidor, imagina como se fosse uma API,
+
+1070
+01:18:38.560 --> 01:18:41.220
+só que é uma API num contexto diferente,
+
+1071
+01:18:41.300 --> 01:18:44.740
+não é uma API REST que a gente se comunica ali.
+
+1072
+01:18:44.880 --> 01:18:49.360
+Eu mando uma chamada com verbos e ela me dá uma resposta.
+
+1073
+01:18:49.580 --> 01:18:55.240
+Ela pode me dar acesso a recursos,
+
+1074
+01:18:55.640 --> 01:19:03.680
+a tools e a outras coisas em relação ao GitHub, certo?
+
+1075
+01:19:04.680 --> 01:19:07.380
+Vamos pegar aqui o caso das tools, que são
+
+1076
+01:19:09.240 --> 01:19:14.480
+ferramentas, exatamente, que o servidor está disponibilizando.
+
+1077
+01:19:15.120 --> 01:19:19.560
+Nós podemos ter aqui um fix issues ou
+
+1078
+01:19:20.230 --> 01:19:21.530
+um update issues.
+
+1079
+01:19:24.310 --> 01:19:27.890
+Então, ao invés da gente ficar usando aqui extensão e tudo mais,
+
+1080
+01:19:28.010 --> 01:19:32.070
+isso já acontece. Posso chegar lá no meu
+
+1081
+01:19:33.320 --> 01:19:39.630
+terminal e falar assim, list the issues.
+
+1082
+01:19:40.480 --> 01:19:41.940
+do meu repositório?
+
+1083
+01:19:43.750 --> 01:19:46.150
+Essa vai ser a pergunta que você vai colocar.
+
+1084
+01:19:48.280 --> 01:19:50.080
+Então, o que vai acontecer?
+
+1085
+01:19:52.420 --> 01:19:59.350
+A IDE vai ter ali uma lista de todo o MCP Server.
+
+1086
+01:19:59.550 --> 01:20:01.570
+Você pode ter um MCP Server do GitHub,
+
+1087
+01:20:02.010 --> 01:20:06.700
+do Docker, do Twitter, do
+
+1088
+01:20:08.620 --> 01:20:09.640
+seu banco de dados.
+
+1089
+01:20:11.520 --> 01:20:13.820
+Então... Você pode, às vezes,
+
+1090
+01:20:13.880 --> 01:20:16.820
+colocar a ação exatamente que você quer de forma mais técnica,
+
+1091
+01:20:16.900 --> 01:20:18.260
+mas só de você colocar isso aqui,
+
+1092
+01:20:18.300 --> 01:20:25.210
+ele vai varrer esses servidores e vai ver se alguma tool faz sentido,
+
+1093
+01:20:25.310 --> 01:20:30.550
+alguma ferramenta. Então, ele vai ver que aqui tem um fix issues.
+
+1094
+01:20:33.240 --> 01:20:35.240
+Então, ele vai lá, vai
+
+1095
+01:20:37.290 --> 01:20:40.290
+acionar essa tool nesse servidor.
+
+1096
+01:20:41.950 --> 01:20:46.670
+Nós temos alguns protocolos para poder fazer essa comunicação.
+
+1097
+01:20:48.420 --> 01:20:52.340
+O servidor pode te dar tanto já uma resposta
+
+1098
+01:20:52.340 --> 01:20:57.000
+definitiva como ele pode ir enviando um streaming desses dados.
+
+1099
+01:20:57.260 --> 01:21:01.360
+Então, ele vai devolver lá para a sua
+
+1100
+01:21:05.330 --> 01:21:06.350
+IDE e
+
+1101
+01:21:07.120 --> 01:21:12.180
+Você vai estar conectado, que seja Opus,
+
+1102
+01:21:12.180 --> 01:21:15.700
+Sonnet, GPT, não importa.
+
+1103
+01:21:16.430 --> 01:21:21.810
+E a partir do contexto que ele te deu aqui, então...
+
+1104
+01:21:22.990 --> 01:21:28.140
+Esse agente que está dentro da IDE toma alguma providência,
+
+1105
+01:21:28.240 --> 01:21:32.720
+Que seja limitar esses dados,
+
+1106
+01:21:33.100 --> 01:21:38.340
+Reprocessá-los, acrescentar mais coisas, ele vai te dar a resposta.
+
+1107
+01:21:40.000 --> 01:21:44.540
+Entende a diferença de uma comunicação dessas ao invés
+
+1108
+01:21:44.540 --> 01:21:47.470
+Da gente fazer uma chamada REST para o servidor?
+
+1109
+01:21:48.320 --> 01:21:50.960
+Porque o REST por si só...
+
+1110
+01:21:51.470 --> 01:21:54.290
+Ele é só uma forma de comunicação que
+
+1111
+01:21:54.290 --> 01:21:58.450
+Responde diretamente à solicitação que você tem.
+
+1112
+01:21:59.590 --> 01:22:05.760
+Quando a gente está falando de MCP, eu estou falando de um contexto,
+
+1113
+01:22:06.380 --> 01:22:08.860
+O protocolo de modelo de contexto.
+
+1114
+01:22:11.650 --> 01:22:17.280
+Estou falando justamente de um protocolo que vai estar voltado para a IA,
+
+1115
+01:22:17.440 --> 01:22:23.240
+Para que a IA consiga ajudar nas operações que vão ser feitas.
+
+1116
+01:22:24.010 --> 01:22:28.470
+Ao invés da gente usar o modo tradicional, que é usando uma API,
+
+1117
+01:22:28.750 --> 01:22:30.630
+Na verdade isso aqui acaba sendo uma API.
+
+1118
+01:22:32.420 --> 01:22:37.100
+Mas é algo que permite que a
+
+1119
+01:22:37.100 --> 01:22:39.760
+Interação seja muito mais de alto nível.
+
+1120
+01:22:41.650 --> 01:22:47.690
+Ela seja muito mais abrangente do que é. Uma vez que eu tenho a IA no meio.
+
+1121
+01:22:48.990 --> 01:22:53.130
+Pense, eu não preciso fornecer aqui para ela, tipo
+
+1122
+01:22:54.440 --> 01:22:57.690
+Assim, um /pegar issues.
+
+1123
+01:23:00.430 --> 01:23:08.580
+Eu só falei pra ela fazer e ela vai conseguir fazer. Ficou mais claro?
+
+1124
+01:23:10.430 --> 01:23:15.170
+Eu não quero entrar em muitos detalhes aqui de protocolo,
+
+1125
+01:23:15.170 --> 01:23:17.010
+Server-centered events, streaming,
+
+1126
+01:23:17.530 --> 01:23:23.850
+STDIO e outras coisas assim, porque senão sai um pouco do que
+
+1127
+01:23:24.880 --> 01:23:33.940
+Eu quero falar. Mas ficou um pouco mais claro? Compartilha aí no chat.
+
+1128
+01:23:40.790 --> 01:23:41.810
+Imagina que...
+
+1129
+01:23:42.700 --> 01:23:47.060
+Desculpa, Luiz, mas no final das contas, esses servers MCP vão consumir uma API,
+
+1130
+01:23:47.180 --> 01:23:50.340
+Né? Você vai dar o contexto para eles ali, vai
+
+1131
+01:23:50.920 --> 01:23:56.270
+Fazer esse server MCP, para você dar o contexto,
+
+1132
+01:23:56.330 --> 01:23:58.990
+Vamos supor, esse endpoint
+
+1133
+01:23:59.590 --> 01:24:01.490
+Aqui que o MCP está batendo, não sei como chama,
+
+1134
+01:24:01.770 --> 01:24:05.410
+Você lista todos os meus clientes, vamos supor.
+
+1135
+01:24:06.340 --> 01:24:09.640
+Mas no final das contas, esse MCP está consumindo uma API,
+
+1136
+01:24:09.760 --> 01:24:11.780
+No comum, normal, que você faz?
+
+1137
+01:24:14.540 --> 01:24:16.920
+O servidor pode consumir uma API,
+
+1138
+01:24:17.020 --> 01:24:20.000
+Mas vamos supor que você tem um MCP com o seu banco de dados.
+
+1139
+01:24:21.710 --> 01:24:24.810
+Então ele não vai consumir uma API. Ele vai consumir o seu banco.
+
+1140
+01:24:24.950 --> 01:24:28.490
+Ele pode ser até um servidor que acessa um arquivo, um PDF.
+
+1141
+01:24:31.590 --> 01:24:38.290
+Posso ter um PDF, um TXT, qualquer coisa, qualquer arquivo. Qualquer.
+
+1142
+01:24:40.040 --> 01:24:46.040
+Mas de qualquer jeito, esse MCP que vai consumir,
+
+1143
+01:24:46.100 --> 01:24:48.920
+Eu tenho que direcionar ele. Dando contexto, claro.
+
+1144
+01:24:50.290 --> 01:24:51.950
+Vai consumir meu banco,
+
+1145
+01:24:52.010 --> 01:24:53.370
+Mas eu tenho que fazer a conexão com o
+
+1146
+01:24:53.370 --> 01:24:57.280
+Banco para aquele contexto que eu estou passando.
+
+1147
+01:24:57.580 --> 01:25:04.160
+O seu servidor, você vai ter um MCP server que comunica com o seu banco.
+
+1148
+01:25:04.260 --> 01:25:05.880
+Você não comunica com o banco diretamente.
+
+1149
+01:25:06.950 --> 01:25:09.190
+Você tem uma arquitetura cliente-servidor.
+
+1150
+01:25:10.370 --> 01:25:16.010
+Arquitetura cliente-servidor. Então você tem um MCP client que
+
+1151
+01:25:17.610 --> 01:25:19.850
+Conecta no MCP.
+
+1152
+01:25:21.540 --> 01:25:22.720
+Server.
+
+1153
+01:25:23.370 --> 01:25:27.050
+O MCP client, quem que é?
+
+1154
+01:25:34.910 --> 01:25:36.490
+Todos esses caras aqui são.
+
+1155
+01:25:41.480 --> 01:25:45.240
+Todo mundo que está acessando, ele está acessando um
+
+1156
+01:25:45.810 --> 01:25:50.230
+servidor MCP, ele é um client. Oi.
+
+1157
+01:25:52.780 --> 01:25:55.560
+Quem está falando está falhando bastante.
+
+1158
+01:25:56.400 --> 01:26:00.600
+Luiz, por exemplo, num futuro muito próximo aí,
+
+1159
+01:26:00.680 --> 01:26:07.130
+se já não existir, a gente pode ter um...
+
+1160
+01:26:07.710 --> 01:26:11.210
+um MCP dos Correios, um MCP da DHL, por exemplo,
+
+1161
+01:26:11.350 --> 01:26:13.890
+e aí a minha aplicação precisa despachar um produto,
+
+1162
+01:26:14.230 --> 01:26:19.230
+o agente vê qual é o trajeto, o valor mais barato,
+
+1163
+01:26:19.350 --> 01:26:23.450
+e já dispara alguma coisa, pega um rastreamento, alguma coisa nesse sentido?
+
+1164
+01:26:23.990 --> 01:26:28.310
+Sim, com certeza. Isso já existe. Imagina.
+
+1165
+01:26:29.290 --> 01:26:32.070
+Isso já existe, na verdade. Já existe.
+
+1166
+01:26:33.010 --> 01:26:37.210
+Pensa que, no caso, você já consegue hoje, sei lá, qualquer ideia que você quiser,
+
+1167
+01:26:37.740 --> 01:26:41.520
+Você fala assim para ela, ó, pegue
+
+1168
+01:26:43.370 --> 01:26:48.270
+a issue 42 e
+
+1169
+01:26:50.280 --> 01:26:53.240
+resolva o bug.
+
+1170
+01:26:56.160 --> 01:27:00.960
+O que ele vai fazer? Ele vai acionar o servidor MCP do GitHub,
+
+1171
+01:27:01.180 --> 01:27:07.170
+vai buscar essa issue, vai entender o que é ela, aí
+
+1172
+01:27:07.870 --> 01:27:08.910
+vai precisar acionar
+
+1173
+01:27:09.580 --> 01:27:14.920
+uma outra ferramenta para poder indexar o seu código,
+
+1174
+01:27:16.570 --> 01:27:21.600
+entender o problema, talvez ele te pergunte aqui um plano de ação,
+
+1175
+01:27:21.620 --> 01:27:23.140
+depende de como está configurado,
+
+1176
+01:27:23.240 --> 01:27:27.020
+aí você pode fazer um allow automático,
+
+1177
+01:27:27.060 --> 01:27:29.240
+permitindo que tudo se execute automaticamente,
+
+1178
+01:27:29.340 --> 01:27:32.500
+ele chega no final e pum, está resolvido.
+
+1179
+01:27:32.600 --> 01:27:37.020
+Então ele pode ter consultado o GitHub, ele pode ter consultado,
+
+1180
+01:27:37.020 --> 01:27:41.500
+sabe o quê? Ele pode ter acessado a documentação,
+
+1181
+01:27:41.580 --> 01:27:44.120
+ele pode ter usado um servidor MCP,
+
+1182
+01:27:45.230 --> 01:27:48.850
+para poder acessar a documentação do seu framework através
+
+1183
+01:27:48.880 --> 01:27:51.520
+de uma ferramenta chamada Contact Seven.
+
+1184
+01:27:52.630 --> 01:27:56.670
+Dá uma olhada nisso. É um serviço que tem sido utilizado,
+
+1185
+01:27:56.670 --> 01:28:00.350
+que ele tem concentrado documentações de libs e tal. Então,
+
+1186
+01:28:00.390 --> 01:28:04.910
+ele pode ter acessado vários servidores MCPs para
+
+1187
+01:28:06.220 --> 01:28:14.180
+poder coordenar essa tarefa que foi o resolver o bug. Luiz.
+
+1188
+01:28:14.710 --> 01:28:18.010
+Eu acho que, inclusive, o Contact7 é um excelente exemplo.
+
+1189
+01:28:18.210 --> 01:28:19.790
+Porque você poderia falar assim, tem uma API,
+
+1190
+01:28:19.930 --> 01:28:23.030
+tem um site lá com a documentação, vai lá, baixa, não sei o quê.
+
+1191
+01:28:23.130 --> 01:28:26.770
+Mas justamente o MCP faz essa tradução para o mundo da
+
+1192
+01:28:26.770 --> 01:28:30.290
+IA de algo que já existe ali para ela se comunicar melhor,
+
+1193
+01:28:30.430 --> 01:28:32.630
+enfim, simplificar um protocolo mesmo.
+
+1194
+01:28:32.930 --> 01:28:38.830
+Então, o próprio Contact7 é um bom exemplo de porquê de um MCP,
+
+1195
+01:28:38.890 --> 01:28:40.650
+ou porquê que ele é útil, porquê que ele é tão bom.
+
+1196
+01:28:41.650 --> 01:28:43.990
+É, porque se você acessar...
+
+1197
+01:28:43.990 --> 01:28:48.350
+Hoje você consegue fazer as IAs acessarem a ferramenta lá,
+
+1198
+01:28:48.450 --> 01:28:50.730
+quer dizer, o site da sua lib, consegue.
+
+1199
+01:28:51.430 --> 01:28:58.090
+Mas só acessar não te provê exatamente toda a documentação.
+
+1200
+01:28:58.090 --> 01:29:01.290
+A documentação vai estar repartida.
+
+1201
+01:29:01.730 --> 01:29:04.790
+Às vezes você está querendo algum detalhe em relação
+
+1202
+01:29:04.790 --> 01:29:08.970
+a como está sendo gerenciado o RM ali do...
+
+1203
+01:29:09.180 --> 01:29:13.380
+Então, o Context7 justamente é um serviço que
+
+1204
+01:29:13.380 --> 01:29:18.440
+está ajudando você a ter acesso a uma área mais
+
+1205
+01:29:19.110 --> 01:29:22.730
+organizada ou um repositório para que você consiga... Ah,
+
+1206
+01:29:22.770 --> 01:29:27.730
+eu preciso de documentação de várias coisas. Então, eu consigo pegar tudo isso,
+
+1207
+01:29:27.790 --> 01:29:34.040
+organizar o meu contexto e aí a IA toma as providências que tem que tomar,
+
+1208
+01:29:34.140 --> 01:29:36.380
+enfim, acontece depois uma série de outras coisas.
+
+1209
+01:29:38.840 --> 01:29:44.460
+Exatamente a respeito disso, porque eu utilizei o Context7 com o MCP,
+
+1210
+01:29:44.540 --> 01:29:48.460
+tentando fazer exercício depois da aula do Wesley,
+
+1211
+01:29:48.720 --> 01:29:51.680
+que ele ensinou como a gente podia pegar
+
+1212
+01:29:51.680 --> 01:29:58.260
+as livrarias para utilizar como contexto para desenvolver.
+
+1213
+01:29:59.230 --> 01:30:01.310
+E quando eu utilizei, conectei no Docker,
+
+1214
+01:30:01.450 --> 01:30:05.650
+utilizei o MCP Context7 do Docker e foi criado uma porrada de containers.
+
+1215
+01:30:05.710 --> 01:30:07.050
+Eu fiquei um pouco assustado até, né?
+
+1216
+01:30:07.050 --> 01:30:11.610
+Porque eu imaginei que ele geraria um container e teria a
+
+1217
+01:30:11.610 --> 01:30:18.030
+ferramenta MCP Context7 ali dentro e ela acessaria o que fosse necessário,
+
+1218
+01:30:18.030 --> 01:30:19.130
+né? Para trazer as documentações.
+
+1219
+01:30:19.390 --> 01:30:22.870
+Mas foram criados no meu Docker Desktop uma porrada de containers,
+
+1220
+01:30:22.990 --> 01:30:24.790
+Context7 com vários apelidos diferentes.
+
+1221
+01:30:26.360 --> 01:30:29.440
+E aí, você sabe como funciona isso por debaixo do pano?
+
+1222
+01:30:29.720 --> 01:30:31.840
+Cada container é uma ferramenta,
+
+1223
+01:30:31.840 --> 01:30:35.000
+cada container está acessando uma source. Como é que isso funciona?
+
+1224
+01:30:37.280 --> 01:30:42.620
+Pessoal, a gente está indo aqui ramificando para vários assuntos.
+
+1225
+01:30:43.200 --> 01:30:44.520
+Ficou pouco claro,
+
+1226
+01:30:44.740 --> 01:30:50.460
+não é a aula exatamente para explicar o conceito de um MCP.
+
+1227
+01:30:50.820 --> 01:30:52.260
+Obviamente, a gente vai falando aqui,
+
+1228
+01:30:52.380 --> 01:30:55.260
+já está tudo no começo, mas está meio claro, não está?
+
+1229
+01:30:55.340 --> 01:31:03.570
+Quem tem dúvida aí, entendeu, pelo menos pegou a ideia. Certo? Beleza.
+
+1230
+01:31:04.720 --> 01:31:08.640
+Aí essa dúvida do Victor encaixa justamente com o que eu venho falando aqui.
+
+1231
+01:31:09.190 --> 01:31:14.870
+Você pode ter um agente acessando vários servidores MCPs ao mesmo tempo.
+
+1232
+01:31:15.850 --> 01:31:19.830
+Pode ser esse agente que está aí na sua IDE ou
+
+1233
+01:31:19.830 --> 01:31:22.150
+pode ser até um agente que está rodando em produção.
+
+1234
+01:31:22.690 --> 01:31:27.640
+O problema é justamente porque se eu tiver que
+
+1235
+01:31:28.570 --> 01:31:31.350
+acessar o servidor MCP do GitHub,
+
+1236
+01:31:32.270 --> 01:31:35.410
+Aí eu vou ter que colocar lá GitHub token,
+
+1237
+01:31:35.710 --> 01:31:40.330
+que é o Personal Access Token. Aí eu coloco lá as
+
+1238
+01:31:42.090 --> 01:31:43.370
+minhas credenciais.
+
+1239
+01:31:43.990 --> 01:31:50.360
+Aí eu tenho que fazer mais N configurações. Certo?
+
+1240
+01:31:51.820 --> 01:31:56.260
+Isso aqui é só para o GitHub. Vamos pegar aqui a casa do... Não
+
+1241
+01:31:56.970 --> 01:32:01.910
+é exatamente assim que se faz, mas é só para que vocês entendam a ideia da coisa.
+
+1242
+01:32:05.400 --> 01:32:11.150
+GitHub, aí eu coloco aqui essas configurações. Certo?
+
+1243
+01:32:12.460 --> 01:32:16.720
+Mas vamos supor que você também tem que acessar lá o servidor MCP do Gira.
+
+1244
+01:32:17.170 --> 01:32:20.130
+Aí você coloca aqui Gira, mais
+
+1245
+01:32:21.980 --> 01:32:23.240
+uma série de configurações.
+
+1246
+01:32:24.470 --> 01:32:30.030
+Aí você quer usar o servidor MCP do seu banco de dados também, tem.
+
+1247
+01:32:30.540 --> 01:32:31.860
+Aí você coloca aqui.
+
+1248
+01:32:33.280 --> 01:32:36.860
+Até um tempo atrás, a gente...
+
+1249
+01:32:37.010 --> 01:32:39.590
+Tinha que colocar esses JSONs em todo lugar
+
+1250
+01:32:39.590 --> 01:32:41.370
+que eu quisesse usar esses servidores MCPs.
+
+1251
+01:32:41.790 --> 01:32:46.750
+E é um caos essa configuração. Primeiro porque, imagina,
+
+1252
+01:32:46.790 --> 01:32:52.220
+você está colocando o token do GitHub ali no JSON que está no seu projeto.
+
+1253
+01:32:53.300 --> 01:33:00.090
+Pensando em ambiente local. Aí você está colocando aqui token do Jira.
+
+1254
+01:33:05.320 --> 01:33:09.140
+Aí também, aqui para o banco de dados, peço hoje do banco.
+
+1255
+01:33:12.230 --> 01:33:13.810
+Não preciso de mais nada.
+
+1256
+01:33:14.740 --> 01:33:17.060
+É. Exatamente esse é o problema.
+
+1257
+01:33:18.090 --> 01:33:20.750
+Para quem não está usando o que eu vou falar aqui,
+
+1258
+01:33:20.890 --> 01:33:24.470
+está vivendo isso. Você espalha credenciais para tudo quanto é lado,
+
+1259
+01:33:24.530 --> 01:33:30.590
+e qual a possibilidade disso aqui vazar de alguma forma para algum lugar? N, né?
+
+1260
+01:33:31.330 --> 01:33:35.410
+Fora a questão, justamente a gente volta mais uma vez, configurar tudo isso,
+
+1261
+01:33:35.510 --> 01:33:38.670
+você vai do MCP para cá, agora estou em outro projeto,
+
+1262
+01:33:38.750 --> 01:33:40.750
+aí pega esse JSON, manda para cá.
+
+1263
+01:33:41.770 --> 01:33:44.370
+Então, a gente tem problema aqui de segurança.
+
+1264
+01:33:45.690 --> 01:33:47.650
+De configuração, é
+
+1265
+01:33:49.500 --> 01:33:52.580
+aí que entra uma ferramenta que a Docker lançou agora em junho,
+
+1266
+01:33:52.640 --> 01:33:55.650
+que é esse tal de MCP Gateway.
+
+1267
+01:33:58.490 --> 01:34:02.410
+Então, ao invés da gente fazer as
+
+1268
+01:34:04.680 --> 01:34:09.540
+configurações todas, um para cada um ali e tal, e
+
+1269
+01:34:10.630 --> 01:34:13.350
+o agente ficar tendo acesso a isso, inclusive,
+
+1270
+01:34:13.550 --> 01:34:15.750
+a gente tem acesso a essas informações,
+
+1271
+01:34:16.170 --> 01:34:19.840
+o que pode ser muito ruim, nós
+
+1272
+01:34:21.660 --> 01:34:24.750
+vamos ter... Uma ferramenta que vai ser um gateway,
+
+1273
+01:34:24.770 --> 01:34:36.350
+imagina o padrão gateway. Todo mundo sabe aí o que é o API Gateway pattern? Todo mundo sabe?
+
+1274
+01:34:38.990 --> 01:34:45.020
+Tipo, a gente tem aqui a minha API. Ao invés de expor,
+
+1275
+01:34:45.080 --> 01:34:46.540
+na verdade uma API só não,
+
+1276
+01:34:46.660 --> 01:34:48.000
+né? Uma API só não vai valer a
+
+1277
+01:34:48.000 --> 01:34:53.990
+pena. Eu tenho várias APIs no meu projeto. Então,
+
+1278
+01:35:02.080 --> 01:35:04.200
+eu vou ter aqui uma API Gateway,
+
+1279
+01:35:08.750 --> 01:35:12.510
+que vai ficar na frente de todas as minhas APIs.
+
+1280
+01:35:13.070 --> 01:35:16.650
+Então, todo mundo que quer se conectar, acessar alguma API minha,
+
+1281
+01:35:16.830 --> 01:35:21.690
+bate no gateway e o gateway redireciona para cada um.
+
+1282
+01:35:21.750 --> 01:35:27.660
+Por que isso aqui é legal? Porque eu posso concentrar aqui rate limit.
+
+1283
+01:35:30.590 --> 01:35:33.070
+Pense em coisas ortogonais da sua API,
+
+1284
+01:35:33.250 --> 01:35:37.350
+que não são coisas que você tem que se preocupar ali do core business dela,
+
+1285
+01:35:37.490 --> 01:35:39.230
+que é fazer o seu CRUD, fazer as coisas que você...
+
+1286
+01:35:40.000 --> 01:35:46.620
+precisa, tipo, rate limiting, autenticação, cache.
+
+1287
+01:35:51.050 --> 01:35:55.530
+Então, todas essas coisas ortogonais que ficam na ponta das nossas APIs,
+
+1288
+01:35:55.790 --> 01:35:59.290
+eu posso delegar para o API Gateway, ficar concentrado nele.
+
+1289
+01:36:00.020 --> 01:36:01.860
+Aí, obviamente, é que eu tenho mais segurança,
+
+1290
+01:36:02.040 --> 01:36:05.480
+que ninguém acessa a minha API diretamente, enfim. Então,
+
+1291
+01:36:05.620 --> 01:36:11.700
+a Docker fez exatamente isso para os... Então você tem aqui os seus agentes,
+
+1292
+01:36:11.720 --> 01:36:17.560
+os espertalhões dos agentes, não acessam mais os
+
+1293
+01:36:18.550 --> 01:36:20.250
+MCPs diretamente.
+
+1294
+01:36:21.080 --> 01:36:25.900
+Então, eu tenho aqui o agente, ele vai ter que acessar o
+
+1295
+01:36:26.470 --> 01:36:30.350
+MCP Gateway. Aí o MCP Gateway é inteligente,
+
+1296
+01:36:30.390 --> 01:36:37.000
+ele sabe redirecionar as coisas para cada MCP Server que eu tenho.
+
+1297
+01:36:40.220 --> 01:36:42.220
+Por que isso é interessante?
+
+1298
+01:36:49.110 --> 01:36:54.530
+Porque aí... Como ele concentra tudo, acabou esses JSONs aqui.
+
+1299
+01:36:55.330 --> 01:36:57.890
+Você vai ter apenas uma
+
+1300
+01:36:58.430 --> 01:37:01.410
+configuração na
+
+1301
+01:37:02.410 --> 01:37:06.060
+Sua IDE ou em qualquer lugar que
+
+1302
+01:37:06.060 --> 01:37:09.620
+seja que você quer usar o MCP7.
+
+1303
+01:37:10.970 --> 01:37:16.270
+Quando eu falo que vai ter uma configuração, é exatamente aqui no seu agente,
+
+1304
+01:37:16.350 --> 01:37:24.610
+seja ele estando no cursor, no VS Code, no Cloud Code ou em produção.
+
+1305
+01:37:27.460 --> 01:37:31.230
+Ele só vai apontar para o gateway.
+
+1306
+01:37:31.970 --> 01:37:34.750
+Então aqui no gateway nós conseguimos ter mais segurança,
+
+1307
+01:37:36.290 --> 01:37:40.570
+permitindo que tokens e informações sensíveis não vazem.
+
+1308
+01:37:41.230 --> 01:37:47.570
+Faz também com que eu teria que rodar aqui um client, um MCP client,
+
+1309
+01:37:47.710 --> 01:37:52.950
+você não tem exatamente confiança do que está sendo executado,
+
+1310
+01:37:53.010 --> 01:37:56.890
+como tudo vai ficar em container e controlado pelo gateway.
+
+1311
+01:37:57.520 --> 01:38:02.500
+Também você aumenta ou diminui o risco da
+
+1312
+01:38:02.950 --> 01:38:05.670
+sua máquina estar executando coisas que não devia.
+
+1313
+01:38:05.790 --> 01:38:11.630
+Porque tudo isso aqui, toda essa parte, acaba sendo tudo
+
+1314
+01:38:13.580 --> 01:38:17.740
+containers. Então é exatamente esse cenário que a gente tem aqui.
+
+1315
+01:38:18.260 --> 01:38:21.870
+Aí a Docker acabou lançando, vamos
+
+1316
+01:38:22.640 --> 01:38:26.230
+aqui para o browser,
+
+1317
+01:38:29.540 --> 01:38:31.660
+Docker MCPGate.
+
+1318
+01:38:38.810 --> 01:38:40.290
+Cadê o repositório?
+
+1319
+01:38:46.830 --> 01:38:51.910
+É uma aplicação que a Docker construiu em Golang, que roda ali.
+
+1320
+01:38:52.830 --> 01:38:55.910
+Você pode colocar ela em produção ou rodando
+
+1321
+01:38:55.910 --> 01:38:57.430
+ela facilmente com o seu Docker Desktop.
+
+1322
+01:38:57.570 --> 01:39:00.910
+Por isso que o Docker Desktop nos ajuda bastante. Ela
+
+1323
+01:39:02.000 --> 01:39:06.360
+é open source. Você pode pegar, fazer modificações,
+
+1324
+01:39:06.380 --> 01:39:09.280
+fazer pull requests para poder ajudar esse processo.
+
+1325
+01:39:10.020 --> 01:39:11.920
+Então, o que acontece aqui?
+
+1326
+01:39:12.500 --> 01:39:14.360
+Quando você vem para o seu Docker Desktop,
+
+1327
+01:39:14.840 --> 01:39:17.200
+é por isso que a Docker está focada em nos ajudar.
+
+1328
+01:39:17.960 --> 01:39:22.300
+Está vendo que a gente tem aqui o MCP Toolkit?
+
+1329
+01:39:22.680 --> 01:39:28.780
+Nós temos um catálogo com 148 servidores
+
+1330
+01:39:31.060 --> 01:39:36.140
+MCPs já prontos para que você possa...
+
+1331
+01:39:36.140 --> 01:39:42.320
+Você pode usar o servidor MCP aqui de forma avulsa, sem esse gateway.
+
+1332
+01:39:43.320 --> 01:39:48.040
+Esse MCP Toolkit já existia antes do gateway existir.
+
+1333
+01:39:48.850 --> 01:39:50.350
+Mas o ponto é que...
+
+1334
+01:39:50.530 --> 01:39:53.710
+Você tem um catálogo de MCP para você
+
+1335
+01:39:53.710 --> 01:39:56.210
+poder colocar suas credenciais no Docker Desktop.
+
+1336
+01:39:56.570 --> 01:39:58.810
+Então, por exemplo, se eu quiser adicionar aqui a parte do GitHub,
+
+1337
+01:39:59.090 --> 01:40:03.620
+eu venho aqui, GitHub, aí tem duas formas.
+
+1338
+01:40:03.800 --> 01:40:10.180
+Eu posso me autenticar usando aquele token pessoal ou via o ALF.
+
+1339
+01:40:11.940 --> 01:40:15.420
+Então, venho aqui, coloco o meu token, beleza.
+
+1340
+01:40:16.230 --> 01:40:20.770
+Agora, como que fica no caso de uso para IDE, pegando um caso local?
+
+1341
+01:40:21.510 --> 01:40:25.510
+A gente pode vir aqui em Clients, ele
+
+1342
+01:40:26.120 --> 01:40:29.140
+já tem as principais ferramentas do mercado,
+
+1343
+01:40:30.370 --> 01:40:32.410
+Cloud Desktop,
+
+1344
+01:40:33.230 --> 01:40:36.750
+Continue Dev, curso de MNI CLI, etc.
+
+1345
+01:40:37.270 --> 01:40:39.750
+Você pode fazer o Connect.
+
+1346
+01:40:41.540 --> 01:40:46.940
+Como eu conectei aqui com o Gordon, o Gordon é...
+
+1347
+01:40:46.940 --> 01:40:48.820
+Na verdade, eu estou com o offload ativo.
+
+1348
+01:40:48.880 --> 01:40:52.400
+Meu Deus, deixa eu voltar para cá. Estava ativo esse tempo inteiro.
+
+1349
+01:40:54.580 --> 01:40:58.340
+O Gordon é uma IA da própria Docker.
+
+1350
+01:40:59.080 --> 01:41:03.640
+Eu posso chegar aqui, por exemplo, para ele, como ele tem acesso aos
+
+1351
+01:41:04.600 --> 01:41:06.940
+aqueles
+
+1352
+01:41:07.680 --> 01:41:10.380
+servidores MCPs ali, e eu conectei ele,
+
+1353
+01:41:10.480 --> 01:41:15.480
+eu posso falar assim, ó, list pra mim todas
+
+1354
+01:41:16.530 --> 01:41:18.990
+as issues do...
+
+1355
+01:41:19.630 --> 01:41:23.010
+Obviamente aqui não vai dar certo, porque eu não coloquei o token ali,
+
+1356
+01:41:23.150 --> 01:41:24.390
+né? Se não, vocês podiam ver.
+
+1357
+01:41:29.290 --> 01:41:35.730
+Ô Luiz, tem uma questão lá que eu tinha mencionado antes. Do WSL2 lá do Windows,
+
+1358
+01:41:35.850 --> 01:41:39.090
+que não tem essa interface pra você fazer toda essa interação.
+
+1359
+01:41:39.610 --> 01:41:41.930
+Se for que tem outras formas, vocês vão lançar um vídeo,
+
+1360
+01:41:42.050 --> 01:41:45.050
+alguma coisa mostrando como é que faz? Pra esse caso?
+
+1361
+01:41:46.070 --> 01:41:47.290
+Nos casos do offload?
+
+1362
+01:41:48.060 --> 01:41:50.600
+Não, no caso do WSL, porque a gente não tem essa interface,
+
+1363
+01:41:50.900 --> 01:41:52.960
+né? Pra poder mexer aí, clicar, abrir.
+
+1364
+01:41:55.320 --> 01:41:58.060
+A gente instala dentro do WSL e do Docker, né?
+
+1365
+01:41:59.360 --> 01:42:04.900
+Não, essa parte aqui, ela funciona só o gateway, que se você quiser rodar ele...
+
+1366
+01:42:05.740 --> 01:42:09.620
+de forma abrupta, você tem que rodar do terminal do Windows,
+
+1367
+01:42:09.700 --> 01:42:11.660
+não pode ser de dentro do WSL, por enquanto.
+
+1368
+01:42:13.440 --> 01:42:16.560
+Mas eu não tenho essa interface, é isso que eu tô falando, né?
+
+1369
+01:42:16.620 --> 01:42:21.220
+Como tá instalado dentro do... O Docker tá instalado no WSL,
+
+1370
+01:42:21.420 --> 01:42:22.960
+que é o recomendado lá.
+
+1371
+01:42:23.380 --> 01:42:27.620
+Então eu não tenho essa interface pra mim fazer todas essas configurações e mexer, né?
+
+1372
+01:42:30.120 --> 01:42:35.000
+Eu não entendi qual é a configuração que você tá mencionando. Docker Desktop.
+
+1373
+01:42:38.690 --> 01:42:44.900
+O que eu acho é que esse Docker Desktop deve estar instalado no Windows,
+
+1374
+01:42:45.120 --> 01:42:49.640
+que você tem uma configuração que você diz... Não,
+
+1375
+01:42:51.440 --> 01:42:54.040
+ele está instalado no WSL mesmo. Não, não, não.
+
+1376
+01:42:55.760 --> 01:42:59.400
+Funciona assim, esse Docker Desktop, quando você instala ele no Windows,
+
+1377
+01:42:59.580 --> 01:43:01.380
+ele instala ali nas C2 pontos,
+
+1378
+01:43:01.600 --> 01:43:06.400
+mas ele cria uma outra distribuição do WSL que ele está conectado com ela.
+
+1379
+01:43:06.730 --> 01:43:10.930
+Isso aqui não mudou nada. É a mesma integração. Você vem aqui a...
+
+1380
+01:43:10.930 --> 01:43:16.600
+Deixa eu puxar essa coisa do zoom para cá. Você vem aqui, Resources,
+
+1381
+01:43:17.220 --> 01:43:20.820
+WSL Integration. Eu tenho duas distribuições aqui.
+
+1382
+01:43:21.420 --> 01:43:24.400
+Isso aqui já funciona assim, faz uns...
+
+1383
+01:43:24.400 --> 01:43:28.120
+Desde quando o Docker Desktop foi integrado com o WSL.
+
+1384
+01:43:28.160 --> 01:43:31.880
+É a mesma coisa, não mudou nada. Eu acho que o ponto dele...
+
+1385
+01:43:33.770 --> 01:43:36.030
+O tutorial que você mostrava lá, se não me engano,
+
+1386
+01:43:36.030 --> 01:43:38.550
+você instalava direto no WSL, né? Ah, sim. Não,
+
+1387
+01:43:38.710 --> 01:43:41.230
+é porque a gente atualizou isso aí.
+
+1388
+01:43:41.310 --> 01:43:46.610
+Você pode usar o Docker Engine diretamente dentro do WSL2.
+
+1389
+01:43:47.210 --> 01:43:50.170
+Se você não quiser rodar o Docker Desktop,
+
+1390
+01:43:50.450 --> 01:43:54.030
+para você poder ter menos uso de recursos,
+
+1391
+01:43:54.270 --> 01:43:56.730
+obviamente, porque o Docker Desktop é uma interface...
+
+1392
+01:43:57.190 --> 01:44:02.330
+que tá abrindo aqui, acaba abrindo uma VM separada, porque ele separa,
+
+1393
+01:44:02.330 --> 01:44:06.150
+ele cria uma VM separada pro Docker, tá?
+
+1394
+01:44:08.140 --> 01:44:11.760
+Se você usar o Docker Engine da forma que tá no tutorial,
+
+1395
+01:44:11.900 --> 01:44:13.120
+porque esse tutorial foi atualizado,
+
+1396
+01:44:13.300 --> 01:44:16.340
+se você usar essa forma, você não tem suporte a isso aqui.
+
+1397
+01:44:18.190 --> 01:44:19.870
+Ah, entendi, então tem que atualizar,
+
+1398
+01:44:19.950 --> 01:44:23.990
+vocês colocaram lá como atualiza ou só tem que fazer do zero mesmo pra instalar lá?
+
+1399
+01:44:25.360 --> 01:44:27.840
+Aí no caso, se você tiver o Docker Engine,
+
+1400
+01:44:27.940 --> 01:44:32.620
+você desinstala ele do WSL e instala o Docker Desktop e ele já faz todo o processo.
+
+1401
+01:44:34.030 --> 01:44:37.850
+Beleza, valeu. Beleza? Em relação a isso, não mudou nada.
+
+1402
+01:44:38.290 --> 01:44:42.110
+A gente já tem um vídeo no canal que eu fiz um overview do Docker Desktop,
+
+1403
+01:44:42.310 --> 01:44:44.250
+inclusive eu vou atualizar porque mudou muita coisa,
+
+1404
+01:44:44.450 --> 01:44:48.170
+que acrescentou esses Models aqui, o MCP Toolkit e tal.
+
+1405
+01:44:48.830 --> 01:44:51.190
+Eu tenho 50 mil views nesse vídeo.
+
+1406
+01:44:54.420 --> 01:44:58.380
+Você não é obrigado a usar o Docker Desktop no Windows, ou em lugar nenhum,
+
+1407
+01:44:58.480 --> 01:45:01.020
+exceto no Mac, né? No Mac ele não tem pra onde correr.
+
+1408
+01:45:01.700 --> 01:45:05.940
+Mas, por que ele é importante? Porque você tem uma VM separada,
+
+1409
+01:45:05.940 --> 01:45:11.750
+você pode fazer todas as M, três pontinhos, com seus containers,
+
+1410
+01:45:12.330 --> 01:45:15.910
+desinstalar e instalar ele de novo, não vai afetar nada na sua máquina.
+
+1411
+01:45:16.490 --> 01:45:21.570
+Independente se seja Linux ou Windows. Ele é bom, além por... Todo esse suporte,
+
+1412
+01:45:21.590 --> 01:45:26.250
+é IA, é MCP Toolkit, é Models, é IA dentro dele, enfim.
+
+1413
+01:45:28.630 --> 01:45:32.050
+Agora com essa interface não precisa manter a conexão. Então,
+
+1414
+01:45:32.150 --> 01:45:37.430
+vamos voltar aqui pra parte onde eu tava, né? Eu posso pedir aqui pro Gordon
+
+1415
+01:45:37.970 --> 01:45:44.470
+listar pra mim todas as issues desse repositório.
+
+1416
+01:45:44.530 --> 01:45:49.050
+Obviamente ele não vai conseguir fazer essa listagem porque eu não peguei o token,
+
+1417
+01:45:49.190 --> 01:45:52.250
+eu tenho que pegar o token. Tá vendo aqui, ó? Ele conseguiu pegar.
+
+1418
+01:45:52.860 --> 01:45:54.500
+a ferramenta do
+
+1419
+01:45:55.050 --> 01:45:57.970
+GitHub, MCP Server List Issues,
+
+1420
+01:45:58.010 --> 01:46:01.270
+mas aí ele fala que não tem acesso autorizado. Mas olha só,
+
+1421
+01:46:01.840 --> 01:46:08.440
+se eu pegar aqui em Clients e conectar,
+
+1422
+01:46:08.460 --> 01:46:15.380
+essa parte de Client é justamente a conexão com o Gateway MCP do Docker.
+
+1423
+01:46:15.580 --> 01:46:20.260
+Se você conectar com qualquer ferramenta, VS Code, Cursor,
+
+1424
+01:46:20.690 --> 01:46:23.430
+Cloud Desktop tem como conectar no Cloud Code também,
+
+1425
+01:46:23.630 --> 01:46:28.250
+tá? Não importa. Se você conectar essa
+
+1426
+01:46:29.300 --> 01:46:32.460
+ferramenta, não tem que fazer mais nenhuma configuração.
+
+1427
+01:46:32.580 --> 01:46:36.440
+Todas as configurações ficam apenas no Docker Desktop.
+
+1428
+01:46:37.020 --> 01:46:38.700
+Você tem acesso a todo o catálogo.
+
+1429
+01:46:38.760 --> 01:46:44.220
+Você tem GitHub, MCP, Elasticsearch, Heroku, MongoDB,
+
+1430
+01:46:44.680 --> 01:46:48.660
+Notion. Será que tem um Gira aqui? Gira não, não tem ainda.
+
+1431
+01:46:49.360 --> 01:46:51.960
+Fiquei com uma dúvida. Aquele Clyde... Desculpa,
+
+1432
+01:46:51.960 --> 01:46:55.060
+aquele client ali que você colocou
+
+1433
+01:46:55.060 --> 01:47:00.620
+é a parte do MCP Gateway. Isso.
+
+1434
+01:47:01.640 --> 01:47:05.300
+Só que o que você... Vamos supor, fui lá e acionei o MCP do Git.
+
+1435
+01:47:05.340 --> 01:47:09.340
+Ele vai aparecer aí pra mim poder conectar ele no Gateway, ou não? É isso?
+
+1436
+01:47:10.640 --> 01:47:12.760
+Eu não entendi essa última parte. Não,
+
+1437
+01:47:12.840 --> 01:47:17.440
+você foi lá e ativou o GitHub ali, certo? No catálogo.
+
+1438
+01:47:18.090 --> 01:47:23.730
+Sim, sim. Como que eu digo que eu quero que esse cara... esteja no meu MCP Getter.
+
+1439
+01:47:25.730 --> 01:47:31.670
+É porque quando você faz essa configuração aqui, aí você... Vou entrar nele aqui.
+
+1440
+01:47:31.950 --> 01:47:37.130
+Ele vai falar onde está o repositório do código fonte dele e tal.
+
+1441
+01:47:37.170 --> 01:47:38.570
+Ele vai ter uma imagem em Docker.
+
+1442
+01:47:39.130 --> 01:47:43.210
+Aí aqui embaixo, ele vai mostrar todas as tools disponíveis.
+
+1443
+01:47:43.230 --> 01:47:46.010
+Eu posso adicionar isso, adicionar comentário e tal.
+
+1444
+01:47:46.530 --> 01:47:50.090
+Tem trocentas mil configurações. Vamos chegar até o final aqui.
+
+1445
+01:47:50.810 --> 01:47:52.370
+Se eu não tivesse...
+
+1446
+01:47:53.130 --> 01:47:56.230
+o MCP Gateway do Docker,
+
+1447
+01:47:56.470 --> 01:48:00.030
+eu teria que chegar em qualquer lugar que eu quero acessar esse
+
+1448
+01:48:00.030 --> 01:48:04.310
+servidor MCP do GitHub e colocar esse JSON só para o GitHub.
+
+1449
+01:48:05.370 --> 01:48:10.770
+Entendi. Para poder rodá-lo, mesmo que esse client aqui,
+
+1450
+01:48:10.910 --> 01:48:14.700
+mesmo que esse GitHub Official aqui,
+
+1451
+01:48:14.840 --> 01:48:17.100
+Isso aqui é um container que vai rodar na minha máquina.
+
+1452
+01:48:17.730 --> 01:48:21.810
+Ele é um container que vai ser o client que vai conectar no server, tá?
+
+1453
+01:48:26.420 --> 01:48:33.140
+Mesmo que eu coloque essa configuração aqui, ela não está usando o MCP Gateway.
+
+1454
+01:48:34.320 --> 01:48:35.920
+Isso aqui não está usando o MCP Gateway.
+
+1455
+01:48:36.040 --> 01:48:41.090
+Ele só está usando a ferramenta como container. A
+
+1456
+01:48:42.720 --> 01:48:45.060
+questão do MCP Toolkit, a princípio,
+
+1457
+01:48:45.060 --> 01:48:50.430
+é te fornecer uma série de MCP servers via container.
+
+1458
+01:48:50.950 --> 01:48:54.270
+Para que você não rode, não tenha que instalar o...
+
+1459
+01:48:56.020 --> 01:48:59.390
+a ferramenta na sua máquina. Entendi, beleza.
+
+1460
+01:49:00.210 --> 01:49:03.110
+Beleza, porque senão você vai ter que instalar o Golang,
+
+1461
+01:49:03.110 --> 01:49:04.310
+vai ter que instalar o Java,
+
+1462
+01:49:04.610 --> 01:49:07.870
+que cada ferramenta estiver criada numa linguagem de programação, beleza.
+
+1463
+01:49:08.470 --> 01:49:11.610
+O ponto aqui dessa aba Gateway é
+
+1464
+01:49:11.610 --> 01:49:16.200
+que você está pegando o MCP Gateway
+
+1465
+01:49:17.220 --> 01:49:21.680
+dele e conectando com a sua ferramenta.
+
+1466
+01:49:22.200 --> 01:49:24.440
+Então, quando a sua ferramenta...
+
+1467
+01:49:24.650 --> 01:49:28.870
+Quando a sua ferramenta quiser acesso a qualquer coisa do catálogo,
+
+1468
+01:49:28.950 --> 01:49:30.730
+que está, obviamente, instalado,
+
+1469
+01:49:30.810 --> 01:49:34.490
+você não vai precisar ficar passando essa
+
+1470
+01:49:34.490 --> 01:49:38.530
+configuração aqui para cada uma das suas ferramentas.
+
+1471
+01:49:38.770 --> 01:49:44.470
+Você só vai precisar passar exatamente essa
+
+1472
+01:49:44.470 --> 01:49:46.550
+configuração que está aqui para o VS Code.
+
+1473
+01:49:48.150 --> 01:49:49.190
+Está vendo aqui?
+
+1474
+01:49:50.130 --> 01:49:54.530
+Docker, MCP, Gateway, Run.
+
+1475
+01:49:57.190 --> 01:49:59.810
+Eu vou rodar exatamente ela aqui no meu terminal
+
+1476
+01:50:02.050 --> 01:50:07.630
+docker mcp gateway run ela
+
+1477
+01:50:09.910 --> 01:50:13.970
+está rodando no modo stdio aí é questão de MCP do protocolo
+
+1478
+01:50:13.970 --> 01:50:19.690
+MCP tem stdio, tem server, center, events, tem streams, não vou entrar
+
+1479
+01:50:19.690 --> 01:50:25.290
+nesses detalhes aqui, mas o ponto é que se em cada ferramenta
+
+1480
+01:50:25.290 --> 01:50:30.830
+curso, VS Code etc., você só precisa passar basicamente esse comando aí
+
+1481
+01:50:32.120 --> 01:50:36.250
+A sua ferramenta lá vai acessar tudo através dele.
+
+1482
+01:50:37.010 --> 01:50:40.870
+Não tem nada na sua IDE mais de exposição de tokens,
+
+1483
+01:50:40.990 --> 01:50:43.530
+nem nada. Você só tem um JSONzinho.
+
+1484
+01:50:44.150 --> 01:50:50.150
+Acabou. Ah, eu tenho aqui 500 MCP servers configurados.
+
+1485
+01:50:50.630 --> 01:50:53.910
+Na sua IDE vai continuar apenas aquele JSONzinho.
+
+1486
+01:50:55.700 --> 01:50:57.160
+Vamos pegar aqui um exemplo.
+
+1487
+01:50:58.630 --> 01:51:01.940
+Deixa eu abrir aqui uma outra aplicação.
+
+1488
+01:51:02.810 --> 01:51:06.930
+A gente está até estendendo mais um pouquinho, mas acho que vale a pena mostrar.
+
+1489
+01:51:08.500 --> 01:51:14.200
+Luiz, quando você roda uma IA localmente na sua máquina, usando o Docker,
+
+1490
+01:51:14.340 --> 01:51:18.760
+ela automaticamente já vai pegar e usar o seu GPU e o seu CPU,
+
+1491
+01:51:18.940 --> 01:51:20.820
+ou você tem que configurar para ela poder acessar o
+
+1492
+01:51:20.820 --> 01:51:23.100
+GPU e ela só usa por padrão a CPU?
+
+1493
+01:51:24.530 --> 01:51:25.990
+No caso do WSL,
+
+1494
+01:51:26.290 --> 01:51:31.550
+você tem que ter a placa NVIDIA RTX,
+
+1495
+01:51:33.700 --> 01:51:37.340
+e ativar os drivers da NVIDIA, que são os CUDAs,
+
+1496
+01:51:37.460 --> 01:51:40.600
+que aí o próprio WSL faz a ponte,
+
+1497
+01:51:40.600 --> 01:51:44.540
+o pass-through do Windows ali para a VM.
+
+1498
+01:51:44.780 --> 01:51:50.180
+Aí você tem acesso à GPU dentro da VM se você quiser rodar o modelo. Eu tenho isso aqui.
+
+1499
+01:51:50.480 --> 01:51:56.020
+Tem que ser uma RTX, né? Porque eu tenho GTX ainda, tenho umas antigas aqui. Tem, tem que ser. É,
+
+1500
+01:51:56.720 --> 01:52:00.360
+o CUDA eu acho que só para RTX mesmo. Se eu não me engano,
+
+1501
+01:52:00.380 --> 01:52:04.780
+Não tem para outros não. Eu vou compartilhar aqui o meu VS Code.
+
+1502
+01:52:07.050 --> 01:52:10.640
+Eu vou fechar tudo isso aqui. Eu vou abrir a minha IA.
+
+1503
+01:52:11.960 --> 01:52:16.730
+Ou melhor, eu vou abrir o meu Copilot, o modo de fala. Vou
+
+1504
+01:52:17.590 --> 01:52:22.580
+mudar aqui para o modo agente.
+
+1505
+01:52:22.720 --> 01:52:29.060
+A palavra que mais se falou durante duas horas e meia foi agente.
+
+1506
+01:52:29.380 --> 01:52:32.380
+Está vendo essa ferramentinha aqui?
+
+1507
+01:52:35.350 --> 01:52:36.830
+Essa ferramentinha...
+
+1508
+01:52:37.480 --> 01:52:40.920
+Vai disponibilizar pra mim tools
+
+1509
+01:52:42.040 --> 01:52:48.040
+do MCP, do próprio VS Code, que já fazem parte do...
+
+1510
+01:52:48.040 --> 01:52:53.860
+que é pegar mudança nos arquivos, tem essa fit aqui que é,
+
+1511
+01:52:53.900 --> 01:52:59.160
+se você quiser colocar um endereço da documentação da sua lib,
+
+1512
+01:52:59.360 --> 01:53:04.130
+aí você coloca, tipo, algo assim, ó.
+
+1513
+01:53:06.160 --> 01:53:09.660
+Fit, quero pegar lá do... blá blá blá, tal.
+
+1514
+01:53:11.880 --> 01:53:18.700
+nest.js.org, né, sei lá como é que é. Aí pega a documentação, pega a doc
+
+1515
+01:53:19.400 --> 01:53:20.520
+do TypeScript.
+
+1516
+01:53:21.160 --> 01:53:22.540
+Enfim, tudo
+
+1517
+01:53:23.080 --> 01:53:25.680
+isso ali são tools de servidores MCP.
+
+1518
+01:53:26.240 --> 01:53:30.460
+Então, quando você faz a configuração, aí
+
+1519
+01:53:31.460 --> 01:53:35.720
+as suas tools vão aparecer aqui. A minha tool não está aparecendo exatamente,
+
+1520
+01:53:35.920 --> 01:53:38.100
+acho que é porque eu não fiz a configuração ainda.
+
+1521
+01:53:38.300 --> 01:53:40.660
+Vamos fazer aqui juntos, porque a minha máquina é nova.
+
+1522
+01:53:42.160 --> 01:53:44.860
+Por isso que eu tive alguns problemas para poder mostrar o exemplo para vocês,
+
+1523
+01:53:44.900 --> 01:53:46.720
+eu não tinha me tocado nisso.
+
+1524
+01:53:47.320 --> 01:53:50.720
+Eu vou abrir aqui, vou colocar MCP,
+
+1525
+01:53:51.460 --> 01:53:55.680
+vou fazer um Edge Server, na
+
+1526
+01:53:59.200 --> 01:54:03.000
+verdade eu quero criar um arquivo, como
+
+1527
+01:54:03.550 --> 01:54:05.270
+que é para criar
+
+1528
+01:54:07.060 --> 01:54:11.340
+um arquivo do meu usuário, pode ser um arquivo local também, mas aqui.
+
+1529
+01:54:15.940 --> 01:54:18.220
+Aí eu vou pegar aquela configuração que eu tinha mostrado,
+
+1530
+01:54:18.260 --> 01:54:20.540
+só não vou retornar aqui para a tela.
+
+1531
+01:54:21.620 --> 01:54:28.460
+Deixa eu copiar para cá.
+
+1532
+01:54:30.640 --> 01:54:36.060
+Aí aqui, tiro isso, coloco aqui.
+
+1533
+01:54:37.550 --> 01:54:41.170
+Pronto. Vou alinhar. Então, antes, no cenário,
+
+1534
+01:54:41.170 --> 01:54:43.130
+independente se você está usando o toolkit ali,
+
+1535
+01:54:43.210 --> 01:54:46.930
+jogando um pouco de responsabilidade para o Docker Desktop,
+
+1536
+01:54:47.390 --> 01:54:50.550
+seria um JSON enorme para cada servidor MCP,
+
+1537
+01:54:50.610 --> 01:54:53.290
+um monte de configurações. Agora acabou. Só isso.
+
+1538
+01:54:54.050 --> 01:54:55.550
+Então, coloquei aqui.
+
+1539
+01:54:56.510 --> 01:55:00.300
+Agora... Ele tem uma opção aqui de fazer um clean cache,
+
+1540
+01:55:00.520 --> 01:55:04.550
+como é que é a opção de... Não lembro exatamente.
+
+1541
+01:55:12.490 --> 01:55:15.270
+Tinha a opção aqui de fazer um release de novo, algo assim.
+
+1542
+01:55:16.660 --> 01:55:21.170
+Deixa eu ver se ele já vai pegar. Ainda não.
+
+1543
+01:55:23.270 --> 01:55:24.430
+Vou ver se é que ele consegue.
+
+1544
+01:55:26.010 --> 01:55:29.850
+Tem que fazer algum modo pra ele atualizar aqui minhas Browser
+
+1545
+01:55:30.970 --> 01:55:33.150
+Servers, List Servers.
+
+1546
+01:55:34.490 --> 01:55:36.150
+Ah, tem que fazer o start, tá certo.
+
+1547
+01:55:36.390 --> 01:55:38.410
+Como é que eu faço o start aqui? Eu não fiz isso.
+
+1548
+01:55:39.080 --> 01:55:44.410
+Ele não tá mostrando aqui pra mim. Aí
+
+1549
+01:55:52.480 --> 01:55:54.380
+tem os caras dele aqui.
+
+1550
+01:55:54.960 --> 01:55:57.640
+Ele deveria mostrar aqui em cima pra eu fazer o start.
+
+1551
+01:55:59.960 --> 01:56:02.940
+Também eu tô com a versão do VS Code que eu tô aqui,
+
+1552
+01:56:02.960 --> 01:56:06.320
+a Insider. Ele teve uma atualização grande hoje.
+
+1553
+01:56:07.160 --> 01:56:08.880
+Vamos ver se eu consigo
+
+1554
+01:56:13.070 --> 01:56:14.770
+MCP
+
+1555
+01:56:15.380 --> 01:56:19.120
+List Server.
+
+1556
+01:56:21.230 --> 01:56:23.790
+Dentro do List Server você consegue dar start.
+
+1557
+01:56:24.690 --> 01:56:29.600
+Tá vendo que ele tá stoppado aqui? Não deveria.
+
+1558
+01:56:30.140 --> 01:56:31.220
+Aqui, agora foi.
+
+1559
+01:56:32.020 --> 01:56:35.820
+É porque ele aparece aqui, algum bug do VS Code.
+
+1560
+01:56:38.790 --> 01:56:40.310
+Então aqui, List Server,
+
+1561
+01:56:41.270 --> 01:56:42.330
+start.
+
+1562
+01:56:45.730 --> 01:56:49.270
+Ele está falando aqui para mim que meu
+
+1563
+01:56:50.710 --> 01:56:56.370
+Docker Desktop não está rodando. Eu estou dentro do... Vamos fazer aqui o seguinte,
+
+1564
+01:56:56.570 --> 01:56:58.870
+eu vou trocar de tela só para que vocês vejam.
+
+1565
+01:57:01.810 --> 01:57:02.950
+Docker Desktop.
+
+1566
+01:57:05.060 --> 01:57:08.980
+Aí eu venho aqui, vou deixar ele rodando aqui no
+
+1567
+01:57:09.690 --> 01:57:12.190
+Windows, porque esse comando aqui só funciona...
+
+1568
+01:57:12.190 --> 01:57:14.190
+Você pode usar o MCPGate como um container,
+
+1569
+01:57:14.410 --> 01:57:16.350
+igual naquele exemplo lá do Agno tem um.
+
+1570
+01:57:18.880 --> 01:57:20.260
+Agora eu volto pra cá.
+
+1571
+01:57:22.460 --> 01:57:24.000
+Vamos ver se ali...
+
+1572
+01:57:33.120 --> 01:57:39.440
+Luiz, tem algum limite de tools que tu pode acumular aí nos teus...
+
+1573
+01:57:40.300 --> 01:57:44.180
+Tem. Se eu não me engano, são cento e alguma coisa.
+
+1574
+01:57:44.540 --> 01:57:47.200
+Eles já estão tentando aumentar um pouco o limite.
+
+1575
+01:57:47.620 --> 01:57:53.140
+Se eu não me engano, até ontem tinha o limite de setenta,
+
+1576
+01:57:53.260 --> 01:57:56.160
+se eu não me engano, de tools disponíveis. Tipo assim,
+
+1577
+01:57:56.220 --> 01:58:00.160
+você vai ter que escolher no momento que você for fazer alguma coisa ali.
+
+1578
+01:58:02.210 --> 01:58:04.610
+Obviamente é muita coisa, mas só o GitHub tem várias coisas.
+
+1579
+01:58:06.760 --> 01:58:09.710
+É tool pra caramba, pô.
+
+1580
+01:58:11.020 --> 01:58:12.740
+É muita tool.
+
+1581
+01:58:13.900 --> 01:58:17.360
+Eu poderia colocar aqui na verdade a
+
+1582
+01:58:17.360 --> 01:58:20.920
+conexão dele daquela forma que eu fiz aqui.
+
+1583
+01:58:21.020 --> 01:58:25.660
+Eu estou rodando, mas é estranho ele não...
+
+1584
+01:58:27.040 --> 01:58:29.500
+Aqui eu estou dentro... Ah, já sei. Espera aí.
+
+1585
+01:58:30.090 --> 01:58:34.890
+Essa configuração aqui não pode ficar aqui porque eu estou dentro do WSL.
+
+1586
+01:58:34.950 --> 01:58:36.130
+Justamente esse é o problema.
+
+1587
+01:58:36.670 --> 01:58:47.150
+Eu tenho que ficar no contexto. Settings.
+
+1588
+01:58:49.090 --> 01:58:52.470
+Usuário aqui, deixa eu ver se eu consigo do usuário
+
+1589
+01:58:53.520 --> 01:58:56.480
+MCP enabled, eu
+
+1590
+01:58:58.270 --> 01:59:04.320
+tenho que conseguir na verdade, deixa eu voltar pro contexto desse aqui não,
+
+1591
+01:59:04.440 --> 01:59:05.460
+aqui
+
+1592
+01:59:06.130 --> 01:59:09.410
+deixa eu ver se eu consigo fazer daqui que aí rola
+
+1593
+01:59:09.990 --> 01:59:13.170
+MCP
+
+1594
+01:59:14.830 --> 01:59:21.580
+Open User Configurator aqui, aí eu coloco essa configuração pra cá, aí
+
+1595
+01:59:22.790 --> 01:59:27.730
+agora eu faço List Server start.
+
+1596
+01:59:32.500 --> 01:59:36.380
+Ah, ele fez o discover dos 80 tools. Acho que agora foi.
+
+1597
+01:59:37.230 --> 01:59:45.200
+Agora vamos ver aqui do Copilot. Vamos colocar o modo agente. Aí, ó.
+
+1598
+01:59:48.520 --> 01:59:52.120
+Eu só tenho o GitHub lá. Ele identificou todas as tools.
+
+1599
+01:59:52.460 --> 01:59:56.620
+Eu posso adicionar comentário em issue, criar um gist,
+
+1600
+01:59:56.800 --> 02:00:00.040
+criar issue, criar repositório e tal.
+
+1601
+02:00:00.750 --> 02:00:04.770
+Aí aqui ele já tá... Eu acho que eu tava lendo hoje, é muita informação.
+
+1602
+02:00:05.490 --> 02:00:08.810
+Ele estava com um limite de 70, mas acho que ele aumentou para 100 alguma coisa.
+
+1603
+02:00:08.950 --> 02:00:12.910
+Eu não sei se eu estou fazendo divagação igual à IA,
+
+1604
+02:00:12.950 --> 02:00:16.050
+mas eu acho que teve mais ou menos algo assim.
+
+1605
+02:00:16.410 --> 02:00:19.390
+Então aqui eu tenho acesso a essas tools.
+
+1606
+02:00:19.630 --> 02:00:22.650
+É aquela história, se eu quiser listar as issues,
+
+1607
+02:00:22.730 --> 02:00:28.030
+eu posso colocar assim. Como eu posso pegar, fazer aqui um get issue.
+
+1608
+02:00:29.410 --> 02:00:31.450
+Eu quero pegar, sei lá, 46.
+
+1609
+02:00:32.580 --> 02:00:34.120
+Eu poderia passar isso aqui pra IA.
+
+1610
+02:00:34.440 --> 02:00:38.720
+Aqui eu tô acessando uma tool do servidor MCP do GitHub pra
+
+1611
+02:00:39.400 --> 02:00:41.840
+poder pegar alguma coisa do meu repositório.
+
+1612
+02:00:42.060 --> 02:00:45.460
+Então pense que agora, olha só que legal,
+
+1613
+02:00:45.540 --> 02:00:48.620
+só pra poder finalizar o raciocínio do que a gente tava fazendo.
+
+1614
+02:00:48.940 --> 02:00:52.580
+Foi até bom que eu fiz isso aqui na aula. Eu não lembrava que eu não tinha feito.
+
+1615
+02:00:53.160 --> 02:00:57.180
+Se eu acrescentar... Ah, agora eu quero usar lá o Jira, né? Que é aqui do Atlassian.
+
+1616
+02:00:58.260 --> 02:01:02.880
+Então eu venho aqui, adiciono o meu MCP server,
+
+1617
+02:01:03.920 --> 02:01:10.350
+Aí ele vai requisitar aqui a configuração da URL, blá blá blá e tal.
+
+1618
+02:01:10.610 --> 02:01:12.330
+Aí eu tenho que fazer alguma coisa
+
+1619
+02:01:12.330 --> 02:01:18.100
+na minha IDE para poder acessar as tools,
+
+1620
+02:01:19.040 --> 02:01:23.180
+resources e outras coisas desse MCP7? Não, acabou a história.
+
+1621
+02:01:25.040 --> 02:01:26.640
+Então, a princípio em desenvolvimento,
+
+1622
+02:01:26.720 --> 02:01:28.860
+torna mais seguro o que está rodando em container,
+
+1623
+02:01:29.160 --> 02:01:34.860
+priva também o acesso às coisas somente ao Docker Desktop, mas também num nível...
+
+1624
+02:01:35.980 --> 02:01:39.360
+Quando a gente pode rodar isso exatamente como um container,
+
+1625
+02:01:39.420 --> 02:01:43.380
+vamos pegar aqui o caso da própria aplicação do Agno que eu tinha mostrado lá.
+
+1626
+02:01:45.620 --> 02:01:47.610
+Aqui, Agno.
+
+1627
+02:01:48.140 --> 02:01:53.330
+Se eu pegar aqui o docker-compose, olha quem está aqui.
+
+1628
+02:01:54.350 --> 02:01:56.410
+docker mcp -gateway.
+
+1629
+02:01:58.790 --> 02:02:03.110
+Aí o comando está sendo, porque aqui como ele está usando o docker,
+
+1630
+02:02:03.190 --> 02:02:07.030
+ele já tem lá o mcp -gateway run.
+
+1631
+02:02:07.760 --> 02:02:09.660
+no entry point do container.
+
+1632
+02:02:10.630 --> 02:02:14.290
+Então, aqui no command, eu só preciso passar algumas configurações.
+
+1633
+02:02:14.410 --> 02:02:16.570
+Eu estou usando um meio de transporte nesse gateway,
+
+1634
+02:02:16.570 --> 02:02:17.690
+que é o server-centered events,
+
+1635
+02:02:17.870 --> 02:02:22.010
+que é um dos meios de transportes usados no protocolo MCP.
+
+1636
+02:02:22.170 --> 02:02:24.610
+Então, eu estou falando aqui, eu quero usar
+
+1637
+02:02:25.820 --> 02:02:30.260
+somente o GitHub oficial. Então, isso aqui é muito legal,
+
+1638
+02:02:30.280 --> 02:02:34.930
+porque também... Você pode, naquela configuração que a gente colocou,
+
+1639
+02:02:34.970 --> 02:02:36.630
+ou em qualquer lugar que você está usando o gateway,
+
+1640
+02:02:36.930 --> 02:02:41.450
+repetir aqui, --servers, com
+
+1641
+02:02:42.410 --> 02:02:49.220
+o seu MCP server, você pode ter um catálogo configurado com 50 MCPs.
+
+1642
+02:02:50.120 --> 02:02:54.620
+Mas você especifica aqui que você só vai deixar acessar aqui dois.
+
+1643
+02:02:55.940 --> 02:02:59.750
+Aí você pode filtrar as tools que estão disponíveis,
+
+1644
+02:02:59.750 --> 02:03:01.970
+te trazendo mais segurança, porque vai, tipo, não,
+
+1645
+02:03:02.090 --> 02:03:06.150
+eu não quero dar ali para o meu agente, eu não quero que ele crie repositório,
+
+1646
+02:03:06.290 --> 02:03:08.830
+eu não quero que ele faça coisa com GitHub Actions,
+
+1647
+02:03:09.150 --> 02:03:11.490
+enfim. Então, aqui nessa configuração,
+
+1648
+02:03:11.490 --> 02:03:14.590
+você pode fazer uma limitação enorme, trazendo mais segurança,
+
+1649
+02:03:14.850 --> 02:03:17.450
+e ainda tem o conceito de interceptor.
+
+1650
+02:03:18.520 --> 02:03:21.280
+Você tem alguns eventos que podem ocorrer, tipo,
+
+1651
+02:03:21.320 --> 02:03:24.260
+Quando você está enviando a chamada...
+
+1652
+02:03:24.440 --> 02:03:28.240
+Ou quando você está recebendo os dados, aí você pode filtrar informações,
+
+1653
+02:03:28.880 --> 02:03:31.520
+Deixando a comunicação mais eficiente,
+
+1654
+02:03:31.600 --> 02:03:36.500
+Porque às vezes podem vir muitos dados na resposta do MCP Server,
+
+1655
+02:03:36.760 --> 02:03:39.620
+Mas você só precisa de alguns dados. Então, com o Gateway,
+
+1656
+02:03:39.760 --> 02:03:44.480
+Você já filtra e já passa para o agente somente o que é necessário.
+
+1657
+02:03:44.600 --> 02:03:49.000
+Então, é uma ferramenta que centraliza toda essa bagunça de MCPs.
+
+1658
+02:03:49.660 --> 02:03:51.780
+Te incentiva a rodar tudo com o Docker.
+
+1659
+02:03:52.380 --> 02:03:55.520
+Em desenvolvimento, você coloca todas as configurações com Docker Desktop.
+
+1660
+02:03:56.950 --> 02:04:01.990
+Em produção, também organiza toda a sua comunicação. Então,
+
+1661
+02:04:02.110 --> 02:04:04.210
+Isso aí que eu tinha para mostrar para vocês,
+
+1662
+02:04:04.330 --> 02:04:08.270
+Pessoal. A gente já extrapolou aí 40 minutos do que tinha que ser.
+
+1663
+02:04:08.390 --> 02:04:12.130
+Só uma pergunta rápida e simples, não precisa nem mostrar. Lá no...
+
+1664
+02:04:12.130 --> 02:04:16.880
+Você falou que tem limite de tools. Eu consigo especificar quais tools eu quero?
+
+1665
+02:04:17.400 --> 02:04:19.900
+Na hora que eu peguei GitHub e vi aquela pancada de tools.
+
+1666
+02:04:20.540 --> 02:04:24.120
+Eu consigo, não, eu não quero essa, não quero essa, quero que apareça só essa.
+
+1667
+02:04:26.110 --> 02:04:28.970
+Sim, sim, tem um checklist, aquela telinha que eu abri,
+
+1668
+02:04:28.970 --> 02:04:30.310
+Não sei se apareceu aí pra vocês,
+
+1669
+02:04:30.370 --> 02:04:33.750
+Tem um checklist ali, eu posso habilitar as tools,
+
+1670
+02:04:33.850 --> 02:04:36.050
+Você pode agrupá-las e falar assim, ó,
+
+1671
+02:04:36.090 --> 02:04:38.850
+Eu quero desselecionar uma série ali
+
+1672
+02:04:38.850 --> 02:04:43.920
+Do GitHub ou da Gira,
+
+1673
+02:04:44.000 --> 02:04:45.400
+Aí você desativa e não usa,
+
+1674
+02:04:45.500 --> 02:04:48.020
+Nem deixa disponível, então você pode fazer isso tranquilamente.
+
+1675
+02:04:48.260 --> 02:04:49.900
+Isso aí, independente se seja com
+
+1676
+02:04:50.500 --> 02:04:55.860
+Com o MCP Gateway ou não, entendeu? Tá bom, obrigado, valeu. Beleza, pessoal?
+
+1677
+02:04:57.400 --> 02:04:59.020
+Posso fazer uma pergunta rapidinho?
+
+1678
+02:04:59.940 --> 02:05:05.060
+Você pode ter vários MCP Gateway dentro do Docker?
+
+1679
+02:05:05.950 --> 02:05:07.130
+Pode, pode.
+
+1680
+02:05:07.810 --> 02:05:12.830
+Pode, pode ser. E você consegue direcionar as aplicações para falar, pô,
+
+1681
+02:05:12.950 --> 02:05:17.890
+O MCP vai bater naquele Gateway e o outro vai bater em outro lugar?
+
+1682
+02:05:19.240 --> 02:05:24.600
+Quando você está em desenvolvimento ali, por exemplo, você pode rodar apenas um, né?
+
+1683
+02:05:25.310 --> 02:05:28.290
+Você roda apenas um e ele centraliza as suas ideias,
+
+1684
+02:05:28.290 --> 02:05:30.750
+Curso, Best Coach, tanto faz, né? Ele faz toda...
+
+1685
+02:05:30.750 --> 02:05:35.630
+Mas se você quiser para projetos, você pode rodar vários com...
+
+1686
+02:05:35.630 --> 02:05:40.790
+Esse aqui vai fazer essas limitações desses servidores MCPs que eu vou acessar.
+
+1687
+02:05:41.360 --> 02:05:45.640
+Somente com essas tools, já o outro vai até mudar o meio de transporte,
+
+1688
+02:05:45.640 --> 02:05:52.280
+Você pode rodar múltiplos servidores MCPs, um com SDIO e outro utilizando HTTP.
+
+1689
+02:05:56.810 --> 02:05:59.810
+Às vezes você quer uma configuração diferente para uma outra IDE também,
+
+1690
+02:05:59.890 --> 02:06:03.750
+Você pode fazer o comando lá, você só não pode habilitar na mesma porta,
+
+1691
+02:06:03.910 --> 02:06:07.130
+Que normalmente tem usado ali, acho que é 8811,
+
+1692
+02:06:07.370 --> 02:06:11.170
+Mas enfim, você pode rodar ele como container normal.
+
+1693
+02:06:12.510 --> 02:06:16.170
+Direto ali como a gente rodou. Aí a dúvida do Vitor,
+
+1694
+02:06:16.230 --> 02:06:18.010
+Não sei se o Vitor ainda está aqui,
+
+1695
+02:06:18.150 --> 02:06:20.890
+Vou até compartilhar a tela novamente,
+
+1696
+02:06:21.270 --> 02:06:24.470
+Porque ele fica rodando um tanto de containers,
+
+1697
+02:06:24.630 --> 02:06:26.150
+Que pode fazer a gente ficar com medo.
+
+1698
+02:06:26.820 --> 02:06:31.780
+Porque quando você acessa um servidor MCP,
+
+1699
+02:06:31.880 --> 02:06:36.150
+Ele vai levantar o
+
+1700
+02:06:37.270 --> 02:06:41.840
+Container dele aqui. Entendeu?
+
+1701
+02:06:42.480 --> 02:06:43.520
+Então, às vezes,
+
+1702
+02:06:44.950 --> 02:06:47.410
+Pode ser que a ferramenta que você esteja usando
+
+1703
+02:06:47.410 --> 02:06:52.050
+pode estar acessando quatro servidores MCP ao mesmo tempo.
+
+1704
+02:06:52.710 --> 02:06:56.810
+Então, ele vai levantar quatro containers aqui. Então,
+
+1705
+02:06:56.810 --> 02:07:01.630
+não se espante com o número de containers rodando ao mesmo tempo que pode aparecer,
+
+1706
+02:07:01.750 --> 02:07:08.330
+mas esses containers vão rodar e depois que a solicitação foi resolvida,
+
+1707
+02:07:08.410 --> 02:07:09.550
+o Docker os mata.
+
+1708
+02:07:09.850 --> 02:07:15.780
+Eles não ficam ali rodando, a não ser que seja uma resposta... Bem longa, né?
+
+1709
+02:07:16.360 --> 02:07:17.920
+Mas o ponto é justamente esse.
+
+1710
+02:07:18.480 --> 02:07:23.920
+Imagina que eu tava olhando um servidor MCP, de que que eu tava olhando mais cedo?
+
+1711
+02:07:24.960 --> 02:07:29.400
+Eu tava olhando um servidor MCP de terceiros, e
+
+1712
+02:07:29.910 --> 02:07:31.670
+aí eu tava querendo fazer um teste dele.
+
+1713
+02:07:32.640 --> 02:07:36.560
+Mesmo que ele não esteja aqui no catálogo, o que que você pode fazer?
+
+1714
+02:07:37.550 --> 02:07:41.710
+Você pode fazer o upload. Agora, tinha um botãozinho de upload que ficava aqui.
+
+1715
+02:07:43.770 --> 02:07:48.050
+Eles tiraram? Eu não sei se eles mudaram de lugar, mas... É,
+
+1716
+02:07:50.260 --> 02:07:54.260
+então, não é... Ficava exatamente aqui onde está esse botão.
+
+1717
+02:07:54.280 --> 02:07:57.160
+Porque também o Docker Desktop se atualizou hoje.
+
+1718
+02:07:57.260 --> 02:08:00.640
+Tem uma área aqui que eles talvez tenham mudado.
+
+1719
+02:08:00.980 --> 02:08:03.800
+Você tem aquele servidor MCP ali que você
+
+1720
+02:08:03.800 --> 02:08:07.220
+está meio desconfiado para fazer a execução.
+
+1721
+02:08:07.280 --> 02:08:13.140
+Poxa, você está executando alguma coisa na sua máquina. Então, dockerize ele.
+
+1722
+02:08:14.220 --> 02:08:19.300
+E você consegue jogar ele aqui no catálogo, entendeu? A organização.
+
+1723
+02:08:19.820 --> 02:08:26.820
+É muito legal isso. É no catálogo, Luiz. Você consegue dar um upload do seu MCP CM.
+
+1724
+02:08:28.730 --> 02:08:35.250
+É, tinha um botãozinho aqui antes de um upload no catálogo? É no catálogo que fica,
+
+1725
+02:08:35.370 --> 02:08:37.510
+na parte de cima. É que isso é um pouco diferente.
+
+1726
+02:08:38.550 --> 02:08:40.650
+Não, é porque... Tá vendo essa versão aqui?
+
+1727
+02:08:41.670 --> 02:08:45.670
+Lançou hoje a 4.44. Eu sou daquelas pessoas que quando lança a versão,
+
+1728
+02:08:45.750 --> 02:08:48.610
+instala, né? É, eu baixei hoje. É mais nova.
+
+1729
+02:08:49.250 --> 02:08:50.810
+Aqui pra mim tá parecendo. Ah,
+
+1730
+02:08:53.370 --> 02:08:55.990
+já sei. Peraí. Não, não é o... Eu achei que era o zoom. Não, não é.
+
+1731
+02:08:56.880 --> 02:09:00.100
+Achei que era o zoom que eu tava dando aqui, mas não é não.
+
+1732
+02:09:00.240 --> 02:09:01.940
+É, eu não sei aonde que tá aqui, mas enfim.
+
+1733
+02:09:02.060 --> 02:09:04.500
+Tem um botão aqui de upload que você pode fazer. Esse botão contribute não?
+
+1734
+02:09:04.960 --> 02:09:11.700
+Tá em cima do... Então, eu cliquei nele, ele foi pra um README no registry.
+
+1735
+02:09:12.300 --> 02:09:14.060
+Ah, porque eu acho que agora eles mudaram.
+
+1736
+02:09:14.680 --> 02:09:16.880
+É aqui, ó. Vou mostrar pra vocês.
+
+1737
+02:09:16.980 --> 02:09:20.020
+Acho que eles retiraram o upload direto ali por algum motivo.
+
+1738
+02:09:21.580 --> 02:09:22.820
+Novidade de hoje, ó.
+
+1739
+02:09:24.820 --> 02:09:30.480
+Porque eles têm um registry, né, de MCPs. Então, aqui eles estão explicando
+
+1740
+02:09:31.000 --> 02:09:33.220
+como que você constrói um personalizado.
+
+1741
+02:09:33.970 --> 02:09:35.910
+Tá vendo? Você cria o repositório.
+
+1742
+02:09:37.590 --> 02:09:42.470
+Provavelmente agora tem uma forma um pouco mais burocrática, né?
+
+1743
+02:09:43.540 --> 02:09:45.940
+Enfim, você vai acabar doquerizando isso aí de alguma forma.
+
+1744
+02:09:46.000 --> 02:09:47.120
+É a recomendação no momento.
+
+1745
+02:09:47.360 --> 02:09:50.180
+A gente já rodava tudo com Docker antes, né? Por que não?
+
+1746
+02:09:50.860 --> 02:09:56.990
+Mas, pessoal, acho que essa foi uma das aulas que eu mais tive que trabalhar, né?
+
+1747
+02:09:57.010 --> 02:10:01.810
+Porque ao vivo aconteceu um erro que eu não sabia e eu tive que resolver ali,
+
+1748
+02:10:01.870 --> 02:10:04.650
+tirando dúvida, mas deu tudo certo, né?
+
+1749
+02:10:05.830 --> 02:10:09.270
+E era isso que eu tinha pra passar pra vocês. Se tiver mais alguma dúvida ainda,
+
+1750
+02:10:09.370 --> 02:10:11.230
+aproveitando que a gente tá um pouco antes das 10,
+
+1751
+02:10:11.350 --> 02:10:13.850
+A gente bate mais um papo,
+
+1752
+02:10:13.850 --> 02:10:17.090
+Mas a gente estendeu justamente porque o bate-papo foi bom,
+
+1753
+02:10:17.310 --> 02:10:19.630
+Todo mundo participou, tirou muitas dúvidas.
+
+1754
+02:10:20.430 --> 02:10:24.930
+E é isso, tá? Espero que vocês tenham gostado aí e me
+
+1755
+02:10:25.480 --> 02:10:30.800
+Desculpe aquele momento ali que realmente foi surpresas de cor.
+
+1756
+02:10:30.960 --> 02:10:35.460
+O pessoal da Docker lá passou, vai ser eu que não vou ter surpresas, né?
+
+1757
+02:10:36.580 --> 02:10:37.700
+Acontece com todo mundo.
+
+1758
+02:10:38.380 --> 02:10:40.500
+Acontece com todo mundo. Na verdade, sim,
+
+1759
+02:10:40.580 --> 02:10:44.440
+Já aconteceu comigo muitas coisas bizarras em live,
+
+1760
+02:10:44.520 --> 02:10:48.760
+Então, assim, você mantém a cabeça fria e tal, respira fundo e vai.
+
+1761
+02:10:49.660 --> 02:10:51.500
+É isso. Galera, mais alguma dúvida aí?
+
+1762
+02:10:52.410 --> 02:10:56.010
+Eu tenho uma dúvida aqui, se eu puder falar rapidinho.
+
+1763
+02:10:56.050 --> 02:10:57.690
+Eu fiquei até sem fazer essa pergunta,
+
+1764
+02:10:57.830 --> 02:11:02.370
+Porque eu tenho muita dificuldade pra conseguir entender ainda o potencial.
+
+1765
+02:11:03.700 --> 02:11:07.820
+A gente tem sistemas com agentes, sistemas tradicionais,
+
+1766
+02:11:07.940 --> 02:11:11.080
+No nível de potencial de negócio e no nível
+
+1767
+02:11:11.080 --> 02:11:13.100
+Também de potencial de workflow de desenvolvimento.
+
+1768
+02:11:14.530 --> 02:11:21.370
+Não sei se vocês conseguiriam citar alguns cases de negócio que já têm por aí,
+
+1769
+02:11:21.450 --> 02:11:24.110
+Que já estão utilizando agentes em produção. Vou citar um.
+
+1770
+02:11:24.750 --> 02:11:27.350
+Vou citar um aqui.
+
+1771
+02:11:29.520 --> 02:11:34.660
+Todo mundo aqui sabe o que é uma licitação pública, que você vai fazer uma ponte,
+
+1772
+02:11:34.720 --> 02:11:41.260
+Cria lá uma licitação por um tempo, várias empresas se aplicam.
+
+1773
+02:11:42.240 --> 02:11:48.790
+E é muito comum que escritórios de advocacia queiram
+
+1774
+02:11:50.360 --> 02:11:52.280
+Rastrear
+
+1775
+02:11:53.140 --> 02:11:58.260
+Licitações, tanto para eles, às vezes,
+
+1776
+02:11:58.300 --> 02:12:02.300
+Poderem participar... Peraí, meu teclado bugou aqui.
+
+1777
+02:12:10.010 --> 02:12:13.190
+Queiram rastrear licitações pelo Brasil inteiro, certo?
+
+1778
+02:12:13.250 --> 02:12:15.590
+Para que eles possam notificar empresas ou coisa assim,
+
+1779
+02:12:15.710 --> 02:12:22.050
+Ou até rastrear licitações que eles possam contactar empresas que estão participando
+
+1780
+02:12:22.050 --> 02:12:26.030
+No meio do processo ou queiram participar para poder ajudar o jurídico ali,
+
+1781
+02:12:26.090 --> 02:12:28.930
+Porque não é simplesmente você apresentar alguma coisa.
+
+1782
+02:12:29.860 --> 02:12:36.520
+Vocês vão ver que existem vários sistemas de rastreio de...
+
+1783
+02:12:36.520 --> 02:12:38.560
+Rastreio...
+
+1784
+02:12:38.940 --> 02:12:43.960
+De licitações. O que esses sistemas vão acabar fazendo? Um
+
+1785
+02:12:45.080 --> 02:12:50.600
+Crawler da vida ali. Na verdade, um scraping, né?
+
+1786
+02:12:52.270 --> 02:12:53.290
+De web.
+
+1787
+02:12:55.010 --> 02:13:05.290
+Muitos vão se comunicar com APIs de prefeituras de alguns lugares e tudo mais. Certo? Sim.
+
+1788
+02:13:07.220 --> 02:13:13.120
+Vamos supor que você esteja... Você tem um serviço já contratado da...
+
+1789
+02:13:15.570 --> 02:13:21.370
+Licitações full cycle, vou colocar um nome assim, mas
+
+1790
+02:13:23.130 --> 02:13:26.050
+A licitações full cycle ela só te dá acesso
+
+1791
+02:13:26.050 --> 02:13:29.950
+A algumas licitações, não todas,
+
+1792
+02:13:29.950 --> 02:13:34.430
+Mas você não consegue extrair
+
+1793
+02:13:34.430 --> 02:13:40.730
+Informações inteligentes dali, talvez em sites jurídicos ou algumas coisas,
+
+1794
+02:13:40.730 --> 02:13:46.290
+Que você queira organizar. Então, olha só, a gente poderia
+
+1795
+02:13:47.590 --> 02:13:49.850
+Criar aqui um servidor MCP,
+
+1796
+02:13:53.030 --> 02:13:55.690
+MCP Server, que
+
+1797
+02:13:59.370 --> 02:14:04.550
+Vai conectar na licitações Full Cycle, mas
+
+1798
+02:14:06.690 --> 02:14:09.770
+Esse carinha aqui também, ele pode conectar,
+
+1799
+02:14:09.770 --> 02:14:15.690
+Ele pode usar um outro MCP Server que vai usar um Brave da vida para
+
+1800
+02:14:17.190 --> 02:14:19.330
+Poder fazer um scraping também.
+
+1801
+02:14:29.320 --> 02:14:34.370
+Aí eu posso ter aqui um sistema, olha que bacana isso, posso
+
+1802
+02:14:35.430 --> 02:14:37.350
+ter aqui um sistema de...
+
+1803
+02:14:38.570 --> 02:14:40.710
+análise de licitações.
+
+1804
+02:14:44.420 --> 02:14:48.880
+Então, esse sistema vai usar o meu MCP Server, que
+
+1805
+02:14:49.810 --> 02:14:53.040
+vai fazer o rastreamento dessas informações,
+
+1806
+02:14:53.260 --> 02:14:57.920
+vai buscar um monte de coisas, e aí eu terei uma
+
+1807
+02:14:59.770 --> 02:15:01.850
+LLM pra
+
+1808
+02:15:02.530 --> 02:15:06.870
+poder pegar essas licitações e organizar um monte de coisas.
+
+1809
+02:15:07.250 --> 02:15:10.170
+Enfim, minha cabeça não tá funcionando muito bem agora,
+
+1810
+02:15:10.210 --> 02:15:13.430
+mas acho que vocês pegaram a ideia, né? Essas licitações vão ter vários...
+
+1811
+02:15:13.860 --> 02:15:16.380
+Várias questões, então a gente poderia rastreá-las,
+
+1812
+02:15:16.380 --> 02:15:18.720
+verificar problemas jurídicos,
+
+1813
+02:15:18.740 --> 02:15:21.680
+verificar questões que a gente poderia ajudar as empresas,
+
+1814
+02:15:21.900 --> 02:15:26.960
+talvez até, porque acho que é público as empresas que se candidataram,
+
+1815
+02:15:27.020 --> 02:15:28.720
+contactar essas empresas, enfim,
+
+1816
+02:15:28.920 --> 02:15:32.820
+poderia ter um sistema inteligente para poder analisar a licitação. Isso fez sentido?
+
+1817
+02:15:34.760 --> 02:15:38.500
+Ótimo, fez sentido sim. E aí, só para me fazer uma pergunta, tem alguma newsletter,
+
+1818
+02:15:38.960 --> 02:15:44.360
+algum lugar que vocês recomendariam para a gente estar estudando cases como esse, assim,
+
+1819
+02:15:44.500 --> 02:15:48.100
+tudo mais, para a gente conseguir ver esse potencial de negócio,
+
+1820
+02:15:48.260 --> 02:15:49.280
+algo muito emergente?
+
+1821
+02:15:49.560 --> 02:15:55.480
+E às vezes, nossa, MCP, A2A, a gente fica voando, sabe? As possibilidades assim, né?
+
+1822
+02:15:56.630 --> 02:16:01.470
+Então, não sei se você participa, estou fazendo um merchan, né?
+
+1823
+02:16:01.810 --> 02:16:07.190
+Olhar para o cara do Leonan ali agora. Esse é o pós. Tem o pós da MBA,
+
+1824
+02:16:07.490 --> 02:16:08.690
+para você poder ter essa sacada,
+
+1825
+02:16:08.690 --> 02:16:11.830
+porque quando você começa a entender esses fundamentos,
+
+1826
+02:16:11.830 --> 02:16:15.540
+as coisas vão esclarecer e acompanhar a rede social.
+
+1827
+02:16:16.100 --> 02:16:21.060
+Basicamente, o que a gente faz... Obviamente, estou brincando que é só isso.
+
+1828
+02:16:21.700 --> 02:16:26.580
+A gente conversa com o pessoal de empresas grandes, como o Itaú,
+
+1829
+02:16:26.820 --> 02:16:29.580
+com o Mercado Livre, para poder entender o que está acontecendo.
+
+1830
+02:16:30.410 --> 02:16:33.410
+Mas a gente fica o tempo inteiro antenado com as novidades,
+
+1831
+02:16:33.410 --> 02:16:36.210
+fica conectado com Antropic, com OpenAI,
+
+1832
+02:16:36.290 --> 02:16:41.150
+começa a estudar o que as pessoas vão falando, enfim, é isso.
+
+1833
+02:16:41.410 --> 02:16:46.030
+No momento tem uma newsletter, por exemplo, que eu acompanho.
+
+1834
+02:16:48.250 --> 02:16:50.730
+A gente vai estudando os fundamentos,
+
+1835
+02:16:50.730 --> 02:16:54.470
+vai fazendo algumas coisas e aí as coisas vão esclarecendo, mais ou menos por aí.
+
+1836
+02:16:55.090 --> 02:17:00.490
+Luiz, posso estar atrasado? Tendo que apertar um F5 aqui nos conceitos.
+
+1837
+02:17:00.670 --> 02:17:02.770
+Mas eu acho que vai ter uma corrida muito grande
+
+1838
+02:17:02.770 --> 02:17:06.370
+das empresas para criar os MCP Servers delas,
+
+1839
+02:17:06.370 --> 02:17:08.630
+né? Para a IA poder agir.
+
+1840
+02:17:09.680 --> 02:17:14.980
+Sim, já tem MCP Server dessa ferramenta que eu estou aqui,
+
+1841
+02:17:15.160 --> 02:17:19.120
+o Inzico. Já tem o MCP Server. Pensa, olha só.
+
+1842
+02:17:19.940 --> 02:17:24.800
+Eu estou lá no VS Code fazendo a correção do meu bug com a IA.
+
+1843
+02:17:25.460 --> 02:17:26.800
+Aí eu falo assim, IA...
+
+1844
+02:17:27.460 --> 02:17:31.720
+Pegue aqui essas classes relacionadas que você fez e gera um diagrama
+
+1845
+02:17:31.720 --> 02:17:34.160
+para os devs entenderem o que eu acabei de fazer.
+
+1846
+02:17:34.620 --> 02:17:37.740
+Aí ele conecta aqui com o Inzical e
+
+1847
+02:17:38.320 --> 02:17:40.080
+gera o diagrama,
+
+1848
+02:17:40.080 --> 02:17:45.420
+exporta uma imagem e coloca na pull request para mim tudo criar.
+
+1849
+02:17:46.420 --> 02:17:50.680
+Eu sei, mas eu estou dizendo assim, as próprias empresas, as companhias.
+
+1850
+02:17:51.100 --> 02:17:54.960
+A empresa que eu trabalho, a empresa que os colegas trabalham. Ah, sim, sim, sim.
+
+1851
+02:17:54.960 --> 02:17:58.000
+Entendo que elas terão que criar ali os seus MCP
+
+1852
+02:17:58.000 --> 02:18:02.080
+Servidores de alguma forma para ir a poder consumir os dados,
+
+1853
+02:18:02.260 --> 02:18:07.380
+Fazer as análises, como se fosse um BI super,
+
+1854
+02:18:07.480 --> 02:18:11.020
+Hiper, mais inteligente, vamos dizer assim.
+
+1855
+02:18:12.010 --> 02:18:16.190
+Tem o MCP SDK, né?
+
+1856
+02:18:16.960 --> 02:18:20.230
+Que você já... tem ele para multilinguagem,
+
+1857
+02:18:20.250 --> 02:18:24.510
+Você já te ajuda a criar esses servidores MCPs, né?
+
+1858
+02:18:25.270 --> 02:18:29.810
+Você já tem framework para isso, então tecnologia
+
+1859
+02:18:30.700 --> 02:18:34.540
+Já tem. Não, não, eu sei, mas eu digo assim, pode ser que esteja,
+
+1860
+02:18:34.640 --> 02:18:39.320
+De novo, não sei se é a minha visão ou se isso já está acontecendo,
+
+1861
+02:18:39.420 --> 02:18:42.120
+Eu entendo que sim, mas numa pequena parcela. Já está acontecendo,
+
+1862
+02:18:42.200 --> 02:18:45.220
+Já tem algumas empresas com MCP criadas.
+
+1863
+02:18:45.740 --> 02:18:49.120
+Mas eu acho que vai ter oportunidade de trabalho,
+
+1864
+02:18:50.030 --> 02:18:55.990
+Para os desenvolvedores com essa demanda das empresas, das companhias.
+
+1865
+02:18:55.990 --> 02:18:58.890
+Por exemplo, eu trabalho no Cinemark, empresa de cinema.
+
+1866
+02:18:59.830 --> 02:19:04.050
+Então, entendo que em algum momento vai chegar num nível
+
+1867
+02:19:04.050 --> 02:19:10.130
+Que vai se criar lá um MCP server para entender filmes,
+
+1868
+02:19:10.130 --> 02:19:13.250
+Preços dos ingressos, esse tipo de coisa,
+
+1869
+02:19:13.350 --> 02:19:17.190
+Mas voltado para o negócio da empresa.
+
+1870
+02:19:18.840 --> 02:19:21.000
+Desenvolvedor, desenvolvedor. Isso que eu quis dizer.
+
+1871
+02:19:21.240 --> 02:19:23.820
+Eu acho que abre uma boa oportunidade de trabalho.
+
+1872
+02:19:24.160 --> 02:19:30.700
+Eu poderia abrir um negócio de um sistema de análise
+
+1873
+02:19:30.700 --> 02:19:35.420
+De licitações que se conecta a servidores MCPs de outras empresas.
+
+1874
+02:19:35.560 --> 02:19:38.260
+As empresas podem continuar lá só fornecendo...
+
+1875
+02:19:38.620 --> 02:19:40.420
+As licitações das prefeituras e tal,
+
+1876
+02:19:40.460 --> 02:19:43.440
+Mas elas não te fornecem nada a não ser a própria licitação,
+
+1877
+02:19:43.440 --> 02:19:45.500
+A data, qual é a prefeitura.
+
+1878
+02:19:45.740 --> 02:19:49.940
+Mas eu estou fornecendo aqui um sistema inteligente de análise de licitações.
+
+1879
+02:19:50.480 --> 02:19:53.820
+Ah, você quer licitações envolvendo construção civil.
+
+1880
+02:19:56.040 --> 02:20:00.040
+Então ela vai usar servidores MCPs de outras empresas
+
+1881
+02:20:00.040 --> 02:20:02.020
+Para poder fazer essa busca e, enfim.
+
+1882
+02:20:02.870 --> 02:20:07.710
+Legal. Não vai matar as outras empresas aqui, a princípio, não.
+
+1883
+02:20:08.600 --> 02:20:09.860
+Então nós temos...
+
+1884
+02:20:10.680 --> 02:20:14.400
+Empresas que criam servidores MCPs para atender a
+
+1885
+02:20:14.400 --> 02:20:16.460
+Outras empresas que vão precisar consultar,
+
+1886
+02:20:16.460 --> 02:20:21.160
+Não só o usuário final, porque a gente aqui está falando o tempo inteiro de MCP,
+
+1887
+02:20:21.200 --> 02:20:25.180
+Mas como usuário final. Se eu quero usar o GitHub, tudo momentaneamente,
+
+1888
+02:20:25.300 --> 02:20:31.530
+Não tem nenhuma empresa consultando o dado de uma outra empresa, mas isso aqui já acontece. Legal.
+
+1889
+02:20:38.020 --> 02:20:39.020
+Mais alguém, pessoal?
+
+1890
+02:20:41.470 --> 02:20:42.850
+Ô, Luiz. Ô, Luiz.
+
+1891
+02:20:43.430 --> 02:20:46.920
+Beleza? Oi. Tá me ouvindo? Beleza. Eu tenho uma dúvida sobre,
+
+1892
+02:20:46.980 --> 02:20:48.640
+Por exemplo, a criação do MCP.
+
+1893
+02:20:48.720 --> 02:20:53.440
+Vamos supor que eu vá criar um MCP server para o meu software IP.
+
+1894
+02:20:53.900 --> 02:21:01.780
+Como é que eu consigo acessar esse servidor MCP? É só pelas ideias que você falou, o cursor e tal?
+
+1895
+02:21:01.800 --> 02:21:08.840
+Ou eu consigo acessá-la direto por um chat que eu vá desenvolver também? Das duas formas.
+
+1896
+02:21:09.380 --> 02:21:13.960
+Chat via LLM e acessando o MCP rodando local aqui na minha máquina, por exemplo.
+
+1897
+02:21:15.360 --> 02:21:17.760
+Você pode acessar exatamente das duas formas.
+
+1898
+02:21:20.010 --> 02:21:24.850
+As duas formas. Não precisa ser necessariamente por um chat,
+
+1899
+02:21:25.010 --> 02:21:29.470
+Mas pense que você tem um usuário falando assim,
+
+1900
+02:21:29.550 --> 02:21:33.310
+Consulte para mim as vendas de ontem. Isso.
+
+1901
+02:21:34.690 --> 02:21:37.850
+Sempre que tem que abrir uma tela, fazer uma ordenação,
+
+1902
+02:21:37.870 --> 02:21:42.320
+consulte as vendas que mais... Isso,
+
+1903
+02:21:42.320 --> 02:21:46.960
+mas aí... Criando o MCP, eu consigo controlar melhor esses dados,
+
+1904
+02:21:47.080 --> 02:21:49.080
+para não ficar muito aberto.
+
+1905
+02:21:50.990 --> 02:21:55.350
+Sim, sim, exatamente. Até agora eu tinha entendido que seria só pelas ideias,
+
+1906
+02:21:55.350 --> 02:21:56.530
+no cursor e tal,
+
+1907
+02:21:56.570 --> 02:22:00.450
+mas eu não tinha visto o meu chat usando
+
+1908
+02:22:00.450 --> 02:22:04.410
+alguma LM para acessar esse meu servidor MCP. É possível?
+
+1909
+02:22:05.410 --> 02:22:10.990
+Imagina assim, você constrói um chatzinho, tanto faz, se é Next, React, Angular,
+
+1910
+02:22:11.670 --> 02:22:14.550
+aí você vai ter um back-end que
+
+1911
+02:22:15.120 --> 02:22:26.310
+vai ser essa aplicação que vai fazer as chamadas, pro seu RP. Entendi.
+
+1912
+02:22:28.110 --> 02:22:30.810
+Muito obrigado a todo mundo que participou aí até agora. Lembrando,
+
+1913
+02:22:30.810 --> 02:22:33.030
+essa live vai ficar disponível, vai passar por edição,
+
+1914
+02:22:33.070 --> 02:22:35.830
+depois a gente disponibiliza lá no módulo Encontros ao Vivo,
+
+1915
+02:22:35.850 --> 02:22:40.430
+tá bom? Um abraço, até mais. Até a próxima. Valeu.
+

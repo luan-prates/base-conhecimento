@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.140
+Nesta aula, nós vamos criar o Investigador do Estorno,
+
+2
+00:00:04.180 --> 00:00:06.620
+que vai ser o nosso agente no meio do workflow,
+
+3
+00:00:06.940 --> 00:00:09.540
+que vai fazer a investigação e vai dar
+
+4
+00:00:09.540 --> 00:00:14.160
+o veredito se tem algo indevido para ser estornado.
+
+5
+00:00:14.400 --> 00:00:19.520
+Ele não vai executar nada que mude o estado do sistema.
+
+6
+00:00:20.540 --> 00:00:24.360
+Então, vamos brincar com esse agente. Eu já fiz a criação dele.
+
+7
+00:00:25.290 --> 00:00:28.790
+Ele tem a parte de Dev, como nós já tínhamos aprendido,
+
+8
+00:00:28.810 --> 00:00:34.130
+nós vamos testar ele de forma separada no ADK Web. E aqui está
+
+9
+00:00:35.280 --> 00:00:37.820
+o código-fonte dele. Então, tem o nome, a descrição,
+
+10
+00:00:38.080 --> 00:00:41.460
+ele vai ser o especialista em julgar a política de Refund.
+
+11
+00:00:44.340 --> 00:00:49.900
+Tem a sua instrução, ele tem um retorno, uma saída estruturada com
+
+12
+00:00:50.420 --> 00:00:52.600
+a sua key, e
+
+13
+00:00:53.720 --> 00:00:59.220
+tem acesso a uma tool de Find Invoices, porque no meio do processo ele vai...
+
+14
+00:00:59.390 --> 00:01:05.460
+usar o Customer ID para buscar as invoices do cliente.
+
+15
+00:01:05.540 --> 00:01:07.640
+E aí ele recupera isso,
+
+16
+00:01:07.780 --> 00:01:10.240
+traz para o meio do contexto e faz a investigação.
+
+17
+00:01:10.740 --> 00:01:13.380
+Então, antes, na verdade, de ver o código-fonte,
+
+18
+00:01:13.500 --> 00:01:18.880
+nós vamos ver que essa tool está presente aqui na parte de Tools, é o Billing Tools.
+
+19
+00:01:20.630 --> 00:01:24.030
+Recebe o Customer ID, nós já temos no State.
+
+20
+00:01:25.350 --> 00:01:29.230
+Também sabemos que... Pode ser pego com o toContext.
+
+21
+00:01:29.410 --> 00:01:32.770
+Podemos passar ali toContext .state para poder fazer a captura.
+
+22
+00:01:34.310 --> 00:01:37.970
+Então, diretamente já fazemos o listInvoices. Então,
+
+23
+00:01:38.010 --> 00:01:40.350
+esse billing que está aqui é um mock.
+
+24
+00:01:40.670 --> 00:01:44.290
+Vamos supor que a gente tivesse uma API de billing.
+
+25
+00:01:44.570 --> 00:01:49.550
+Então, como no Platform Status nós temos uma API fake,
+
+26
+00:01:49.730 --> 00:01:52.610
+temos também para o billing.
+
+27
+00:01:58.120 --> 00:02:02.080
+Então, temos aqui o endereço fake, as invoices que...
+
+28
+00:02:02.730 --> 00:02:07.660
+É um dicionário e a chave desse dicionário é um
+
+29
+00:02:07.660 --> 00:02:12.900
+valor composto entre o ID do cliente e o mês.
+
+30
+00:02:13.120 --> 00:02:17.280
+Nós vamos sempre lidar com o mês para poder identificar os problemas.
+
+31
+00:02:17.620 --> 00:02:18.980
+Então, por exemplo,
+
+32
+00:02:19.020 --> 00:02:23.250
+tem essa aqui que foi cobrada duas vezes e vai
+
+33
+00:02:23.250 --> 00:02:26.890
+ficar na faixa que nós podemos fazer o estorno automático,
+
+34
+00:02:26.950 --> 00:02:30.550
+que nós vamos fazer depois. Então, tem essa linha duplicada,
+
+35
+00:02:30.590 --> 00:02:32.790
+está dentro dos 50 dólares, 50 reais.
+
+36
+00:02:33.710 --> 00:02:37.750
+E tem até um mais abaixo aqui, que é o duplicado acima de 50 reais,
+
+37
+00:02:37.850 --> 00:02:42.150
+que nós podemos testar outra lógica também. Enfim. Então,
+
+38
+00:02:42.210 --> 00:02:46.910
+mais aqui abaixo, nós vamos ter a configuração do
+
+39
+00:02:48.100 --> 00:02:53.660
+servidor e as operações. Então, veja. Eu tenho listInvoices.
+
+40
+00:02:55.980 --> 00:02:59.180
+Tem o mock da chamada, ele vai devolver as invoices.
+
+41
+00:02:59.200 --> 00:03:03.440
+Se eu quiser pegar apenas uma, ele vai buscar apenas uma invoice.
+
+42
+00:03:04.900 --> 00:03:06.320
+E o issue Refund.
+
+43
+00:03:06.900 --> 00:03:11.260
+que vai ser a operação que nós vamos fazer esse re-estorno.
+
+44
+00:03:12.400 --> 00:03:16.160
+Passa o Customer ID, o Amount e o Reason,
+
+45
+00:03:16.280 --> 00:03:19.650
+ele vai fazer o estorno para o usuário de alguma forma.
+
+46
+00:03:19.830 --> 00:03:22.790
+Isso aqui não importa no nosso projeto.
+
+47
+00:03:23.290 --> 00:03:27.530
+Se ele está fazendo devolução de cartão de crédito ou qualquer coisa assim,
+
+48
+00:03:27.590 --> 00:03:30.230
+é só para simbolizar essa operação. Então,
+
+49
+00:03:30.250 --> 00:03:33.270
+são três operações que nós temos no nosso servidor.
+
+50
+00:03:34.100 --> 00:03:37.440
+Listar as faturas, pegar invoice e fazer o refund.
+
+51
+00:03:38.630 --> 00:03:40.150
+Então a nossa tool,
+
+52
+00:03:40.690 --> 00:03:42.310
+onde está a tool,
+
+53
+00:03:42.470 --> 00:03:48.210
+ela chama o billing direto e ela tem acesso aos métodos.
+
+54
+00:03:48.570 --> 00:03:53.420
+Tudo que não está com underscore antes são métodos acessíveis.
+
+55
+00:03:53.520 --> 00:03:59.910
+Enfim, então o nosso agente acessa, vamos pegar novamente
+
+56
+00:04:01.120 --> 00:04:03.600
+o nosso agente, ele vai acessar essa tool.
+
+57
+00:04:04.690 --> 00:04:10.310
+Em termos de saída estruturada, esse nosso agente tem que emitir uma decisão,
+
+58
+00:04:10.310 --> 00:04:12.370
+que vai ser o veredito,
+
+59
+00:04:12.390 --> 00:04:15.920
+ou é para fazer o refund, que é para estornar,
+
+60
+00:04:15.920 --> 00:04:17.340
+nós vamos fazer o estorno automático,
+
+61
+00:04:17.480 --> 00:04:19.390
+ou é para escalar.
+
+62
+00:04:19.390 --> 00:04:24.070
+A ideia aqui do escalar um ser humano é fazer um registro em algum lugar
+
+63
+00:04:24.070 --> 00:04:31.170
+em que um ser humano vai analisar aquele ticket e ele pode tomar ações lá, ou
+
+64
+00:04:31.680 --> 00:04:33.060
+até mesmo voltar
+
+65
+00:04:34.090 --> 00:04:38.250
+para esse workflow e tomar alguma providência.
+
+66
+00:04:38.490 --> 00:04:41.550
+Mas nós estamos falando aqui do human in the loop,
+
+67
+00:04:41.610 --> 00:04:45.650
+então de qualquer forma vai ter o ser humano no meio do processo.
+
+68
+00:04:46.270 --> 00:04:53.190
+Tem o mês que identificou a fatura que é para ser estornada, os itens envolvidos,
+
+69
+00:04:53.190 --> 00:04:59.090
+que vai ser uma lista das linhas indevidas,
+
+70
+00:04:59.090 --> 00:05:00.270
+e o reasoning,
+
+71
+00:05:00.370 --> 00:05:03.050
+o raciocínio, que é justificar essa decisão para...
+
+72
+00:05:03.640 --> 00:05:05.900
+Vou fazer um handoff humano,
+
+73
+00:05:06.180 --> 00:05:09.900
+se nós vamos escalar ou estamos
+
+74
+00:05:09.900 --> 00:05:13.260
+fazendo o estorno por tal motivo.
+
+75
+00:05:13.620 --> 00:05:17.200
+Isso é importante porque fundamenta o que nós estamos fazendo.
+
+76
+00:05:17.640 --> 00:05:21.280
+No System Prompt, nós vamos falar a persona do agente,
+
+77
+00:05:21.320 --> 00:05:23.360
+que ele é o investigador de Founder Alchemy Cloud,
+
+78
+00:05:23.460 --> 00:05:25.140
+seu único trabalho é julgar a política.
+
+79
+00:05:27.040 --> 00:05:33.410
+Aí ele tem acesso à mensagem do ticket e ao Customer ID.
+
+80
+00:05:34.700 --> 00:05:38.300
+A primeira coisa que vai ser feita, nós temos três passos. A primeira coisa,
+
+81
+00:05:38.400 --> 00:05:40.300
+usar a tool de find invoices,
+
+82
+00:05:40.540 --> 00:05:43.000
+ele vai buscar as faturas uma
+
+83
+00:05:43.000 --> 00:05:48.150
+vez e aí vai identificar as informações.
+
+84
+00:05:48.290 --> 00:05:52.430
+Caso contrário, se o cliente não tiver nada, então o veredito é escalar,
+
+85
+00:05:52.510 --> 00:05:56.050
+porque às vezes pode ser que tenha alguma questão,
+
+86
+00:05:56.110 --> 00:06:00.140
+então o escalar significa que um ser humano vai olhar.
+
+87
+00:06:02.170 --> 00:06:04.670
+No passo dois, vai ser julgada a política.
+
+88
+00:06:05.300 --> 00:06:09.540
+É aí que vai brilhar esse não determinismo com a gente de A.
+
+89
+00:06:10.900 --> 00:06:15.600
+Porque nós pegamos a fatura, temos o que é legítimo não estornar,
+
+90
+00:06:15.680 --> 00:06:18.500
+o que é indevido, por exemplo, a questão de duplicidade.
+
+91
+00:06:19.240 --> 00:06:21.420
+Imagina que dependendo do contexto da empresa,
+
+92
+00:06:21.680 --> 00:06:25.540
+nós poderíamos colocar aqui várias regras que poderiam ser analisadas,
+
+93
+00:06:25.680 --> 00:06:30.120
+que demoraria um pouco de tempo para um ser humano poder fazer toda essa análise.
+
+94
+00:06:30.160 --> 00:06:35.020
+Imagina em grande escala ao longo dos dias e semanas. Então essa política,
+
+95
+00:06:36.780 --> 00:06:40.210
+aqui, ganharia em produtividade.
+
+96
+00:06:41.070 --> 00:06:46.400
+E aí eu ponto, porque aqui como eu não estou tomando nenhuma decisão,
+
+97
+00:06:46.420 --> 00:06:50.430
+essa decisão depois fica para um function code em um nó,
+
+98
+00:06:51.030 --> 00:06:55.510
+então nós ainda vamos ter a validação disso. Então,
+
+99
+00:06:55.550 --> 00:06:58.130
+no veredito final, se há linhas indevidas,
+
+100
+00:06:58.130 --> 00:07:03.050
+ele vai colocar um decision refund, vai colocar o mês, os itens.
+
+101
+00:07:04.430 --> 00:07:06.790
+Nunca informe o valor apenas dos IDs,
+
+102
+00:07:07.170 --> 00:07:10.770
+Se não há linhas indevidas, a fatura é legítima,
+
+103
+00:07:10.810 --> 00:07:13.190
+Ou a mensagem não permite escolher o mês com segurança,
+
+104
+00:07:13.410 --> 00:07:17.150
+Então vai para o escalate, decisão igual escalate.
+
+105
+00:07:17.810 --> 00:07:22.270
+E o reason é apenas uma justificativa curta e objetiva,
+
+106
+00:07:22.270 --> 00:07:25.150
+Vira contexto do handoff se escalar.
+
+107
+00:07:25.670 --> 00:07:30.230
+E aí tem aqui o formato oficial da saída.
+
+108
+00:07:31.150 --> 00:07:35.730
+Então o nosso agente não tem... nenhuma complexidade em si,
+
+109
+00:07:35.930 --> 00:07:42.660
+Mas ele carrega essa regra importante de análise,
+
+110
+00:07:42.700 --> 00:07:48.580
+Essa inteligência de como que vai ser feita essa análise dos estornos.
+
+111
+00:07:48.680 --> 00:07:54.570
+Então vamos fazer aqui um ADK passando todo o caminho do ReFound Investigator,
+
+112
+00:07:54.590 --> 00:07:59.940
+Agora apontando para o Dev, que nós possamos brincar. Então agora, se
+
+113
+00:08:01.580 --> 00:08:03.460
+Eu só recarregar ele
+
+114
+00:08:04.290 --> 00:08:06.490
+Aqui, nós precisamos de duas informações.
+
+115
+00:08:08.340 --> 00:08:09.380
+Que são
+
+116
+00:08:10.430 --> 00:08:15.350
+TicketMessage e o CustomerID, ambos no Station.
+
+117
+00:08:19.700 --> 00:08:24.480
+E a gente envia qualquer coisa aqui na mensagem. Então vamos preencher
+
+118
+00:08:25.790 --> 00:08:28.350
+O TicketMessage, falando
+
+119
+00:08:29.150 --> 00:08:34.830
+Assim, estorno da fatura de junho de 2026.
+
+120
+00:08:36.560 --> 00:08:39.300
+E o CustomerID, que
+
+121
+00:08:40.040 --> 00:08:45.690
+É o C203, que eu sei que tem um duplicado, para que nós possamos analisar.
+
+122
+00:08:47.980 --> 00:08:49.520
+Vamos dar o Enter, então veja só,
+
+123
+00:08:49.600 --> 00:08:56.090
+Tem o Find Invoices, ele retorna as invoices, então tem a decisão.
+
+124
+00:08:57.480 --> 00:08:59.480
+Decisão Refund, o
+
+125
+00:09:00.090 --> 00:09:03.410
+Mês de junho, o item que é somente o item devido,
+
+126
+00:09:03.410 --> 00:09:08.190
+Porque o outro foi cobrado de forma devida, e a Reasoning,
+
+127
+00:09:08.190 --> 00:09:13.920
+É identificada a cobrança de duplicidade do plano PRO no mês de junho de 2026,
+
+128
+00:09:14.080 --> 00:09:17.210
+O item de ID,
+
+129
+00:09:18.470 --> 00:09:21.250
+É a cópia excedente e será estornado.
+
+130
+00:09:22.210 --> 00:09:26.490
+Então, imagina acrescentando uma lógica mais complexa,
+
+131
+00:09:26.490 --> 00:09:30.530
+Nós podemos fazer uma análise muito legal
+
+132
+00:09:30.560 --> 00:09:34.480
+E permitir que esse processo seja totalmente automatizado,
+
+133
+00:09:34.560 --> 00:09:38.880
+Que ganharemos uma produtividade incrível. Enfim, então,
+
+134
+00:09:38.980 --> 00:09:45.770
+Esse a gente vai emitir esse parecer e aqui que nós vamos fazer a junção,
+
+135
+00:09:45.790 --> 00:09:48.390
+Ganhar as vantagens do determinismo.
+
+136
+00:09:48.640 --> 00:09:53.120
+Pegamos esse parecer e aí nós vamos executar num nó com o function code.
+

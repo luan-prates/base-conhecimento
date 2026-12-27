@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:02.440
+Olá pessoal, tudo bem?
+
+2
+00:00:02.500 --> 00:00:05.960
+No vídeo anterior a gente falou sobre soluções prontas de providers e
+
+3
+00:00:05.960 --> 00:00:11.960
+sobre decisão entre construir o próprio pipeline ou usar uma solução gerenciada.
+
+4
+00:00:12.040 --> 00:00:14.220
+Agora, para fechar esse capítulo,
+
+5
+00:00:14.340 --> 00:00:17.700
+eu quero deixar uma checklist arquitetural simples para você
+
+6
+00:00:17.700 --> 00:00:20.880
+usar antes de colocar um RAG em produção.
+
+7
+00:00:21.440 --> 00:00:23.900
+Então vamos lá, a primeira pergunta é,
+
+8
+00:00:24.000 --> 00:00:27.340
+o problema é realmente de recuperação de conhecimento?
+
+9
+00:00:27.880 --> 00:00:32.460
+Se a resposta depende de documentos, políticas, manuais, PACs,
+
+10
+00:00:32.460 --> 00:00:36.200
+contratos, documentação interna ou base de conhecimento,
+
+11
+00:00:36.360 --> 00:00:38.400
+o RAG pode fazer sentido.
+
+12
+00:00:38.780 --> 00:00:43.740
+Mas se a resposta depende do estado atual do sistema...
+
+13
+00:00:43.950 --> 00:00:47.610
+como o último pagamento, o status da assinatura,
+
+14
+00:00:47.770 --> 00:00:50.930
+o uso em tempo real ou dados transacionais,
+
+15
+00:00:51.030 --> 00:00:55.410
+provavelmente o caminho é o mais padrão. O famoso SQL,
+
+16
+00:00:55.930 --> 00:00:59.890
+fazer chamadas de API, trabalhar com tool calling.
+
+17
+00:01:01.010 --> 00:01:04.650
+Segunda pergunta é, qual é a fonte da verdade?
+
+18
+00:01:04.930 --> 00:01:08.130
+O modelo não deve ser a fonte de verdade.
+
+19
+00:01:08.570 --> 00:01:12.370
+O Vector Store também não deve ser essa fonte.
+
+20
+00:01:12.780 --> 00:01:16.640
+A fonte da verdade continua sendo sempre o documento,
+
+21
+00:01:16.640 --> 00:01:21.080
+o banco, a API ou o sistema oficial ali da empresa.
+
+22
+00:01:21.360 --> 00:01:25.560
+O índice vetorial é uma cópia preparada para busca.
+
+23
+00:01:25.900 --> 00:01:31.300
+Se isso não estiver claro, o RAG vira uma caixa preta extremamente perigosa.
+
+24
+00:01:32.260 --> 00:01:37.860
+Terceira pergunta. A base cabe no contexto? Se você tem um documento pequeno...
+
+25
+00:01:38.000 --> 00:01:43.200
+estável e barato de mandar no prompt, talvez você não precise de RAG.
+
+26
+00:01:44.660 --> 00:01:51.280
+Pode ser, vamos dizer assim, que a gente tenha o conceito de long context,
+
+27
+00:01:51.440 --> 00:01:55.160
+ele vai resolver. Pode ser que cache vá resolver.
+
+28
+00:01:55.420 --> 00:02:00.080
+O RAG começa a fazer mais sentido quando a base cresce, muda,
+
+29
+00:02:00.080 --> 00:02:05.880
+precisa de busca muito seletiva, ponte, filtros, versões e permissões.
+
+30
+00:02:06.540 --> 00:02:09.660
+Então, esse aí é um outro ponto que você tem que levar em consideração.
+
+31
+00:02:09.880 --> 00:02:11.680
+A quarta pergunta é,
+
+32
+00:02:11.780 --> 00:02:15.860
+quem pode acessar o quê? Antes de recuperar o contexto,
+
+33
+00:02:16.200 --> 00:02:19.220
+a aplicação precisa saber o escopo do usuário,
+
+34
+00:02:19.280 --> 00:02:22.340
+o tenant, o produto, o plano, o status,
+
+35
+00:02:22.680 --> 00:02:26.380
+a visibilidade e a permissão. Elas não podem,
+
+36
+00:02:26.500 --> 00:02:30.220
+vamos dizer assim, deixar para que o modelo decida.
+
+37
+00:02:30.530 --> 00:02:33.490
+Então lembre-se, isso é responsabilidade da aplicação.
+
+38
+00:02:34.950 --> 00:02:38.570
+Similaridade, ela não é autorização. Tome muito cuidado.
+
+39
+00:02:39.030 --> 00:02:42.930
+A gente vê hoje em dia grandes problemas de vazamentos de informação,
+
+40
+00:02:43.390 --> 00:02:45.370
+mesmo em empresas gigantes,
+
+41
+00:02:45.490 --> 00:02:51.430
+porque provavelmente houve um problema de escopo do que o usuário podia acessar,
+
+42
+00:02:51.470 --> 00:02:53.370
+mas na hora de bater nesse banco de dados,
+
+43
+00:02:53.490 --> 00:02:58.210
+o modelo trouxe a informação e veio para quem não deveria. Esse é um outro ponto.
+
+44
+00:02:58.390 --> 00:03:01.980
+A quinta pergunta é... Como a base muda?
+
+45
+00:03:02.080 --> 00:03:05.840
+O documento muda, a política muda, o SLA muda,
+
+46
+00:03:05.840 --> 00:03:10.680
+o status vai mudar. Então, se você não tem uma estratégia de reindexação,
+
+47
+00:03:10.940 --> 00:03:17.520
+hash, versão ou manifest, uma hora o RAG vai responder com informação antiga. Então,
+
+48
+00:03:17.560 --> 00:03:21.260
+o pipeline de ingestão precisa ser parte
+
+49
+00:03:21.260 --> 00:03:24.840
+da arquitetura e não um script ali esquecido.
+
+50
+00:03:25.740 --> 00:03:30.090
+Sexta pergunta é... Como que eu vou medir se o retrieval está bom?
+
+51
+00:03:30.490 --> 00:03:33.430
+Não basta olhar a resposta final.
+
+52
+00:03:33.610 --> 00:03:38.250
+Você precisa enxergar a pergunta normalizada, os filtros aplicados,
+
+53
+00:03:38.350 --> 00:03:42.630
+os chunks recuperados, os scores, os chunks selecionados,
+
+54
+00:03:42.690 --> 00:03:47.750
+as fontes usadas e o prompt final em ambiente de debug. Sem isso,
+
+55
+00:03:47.870 --> 00:03:51.030
+você não sabe se o erro veio do documento,
+
+56
+00:03:51.030 --> 00:03:54.210
+do chunking, do retrieval, do re -ranking ou do modelo.
+
+57
+00:03:54.770 --> 00:03:56.230
+A sétima pergunta.
+
+58
+00:03:56.860 --> 00:04:00.000
+O sistema sabe não responder?
+
+59
+00:04:00.240 --> 00:04:03.980
+Um RAG confiável não é aquele que responde tudo.
+
+60
+00:04:04.180 --> 00:04:09.600
+É aquele que responde quando tem evidência suficiente e recusa quando não tem.
+
+61
+00:04:09.840 --> 00:04:11.640
+Uma recusa clara,
+
+62
+00:04:11.640 --> 00:04:15.640
+ela sempre vai ser melhor do que uma resposta inventada com confiança.
+
+63
+00:04:15.920 --> 00:04:18.880
+A oitava pergunta é, qual é o custo?
+
+64
+00:04:18.900 --> 00:04:24.560
+O RAG adiciona custos de embedding, armazenamento, retrieval,
+
+65
+00:04:24.700 --> 00:04:27.410
+re -ranking, tokens de contexto e geração.
+
+66
+00:04:27.510 --> 00:04:31.670
+Se você recupera contexto demais, pode deixar a aplicação mais cara e mais lenta.
+
+67
+00:04:31.850 --> 00:04:36.350
+Então, o pipeline precisa ser pensado também em termos de latência,
+
+68
+00:04:36.390 --> 00:04:40.610
+tokens de entrada, tokens de saída e modelo utilizado.
+
+69
+00:04:41.350 --> 00:04:47.130
+A nona pergunta. Eu preciso construir ou posso usar uma solução pronta?
+
+70
+00:04:47.500 --> 00:04:49.220
+Se o caso é padrão,
+
+71
+00:04:49.220 --> 00:04:52.180
+com documentos comuns e pouca customização,
+
+72
+00:04:52.560 --> 00:04:55.300
+uma solução gerenciada pode acelerar muito.
+
+73
+00:04:55.820 --> 00:04:59.220
+Mas você precisa ter controle fino sobre chunking,
+
+74
+00:04:59.240 --> 00:05:03.000
+permissões, metadados, indexação e o prompt final.
+
+75
+00:05:03.300 --> 00:05:08.460
+Então, se você precisa disso, talvez construir faça mais sentido.
+
+76
+00:05:08.720 --> 00:05:14.820
+Em muitos cenários, o melhor caminho é o híbrido. E a última pergunta é,
+
+77
+00:05:14.920 --> 00:05:18.560
+eu consigo explicar por que uma resposta foi dada?
+
+78
+00:05:18.900 --> 00:05:24.530
+Se você não consegue rastrear... a resposta até os documentos usados,
+
+79
+00:05:24.530 --> 00:05:30.590
+o sistema ainda não está maduro. O RAG em produção precisa de rastreabilidade,
+
+80
+00:05:30.610 --> 00:05:35.010
+não necessariamente complexidade enorme, mas ele precisa ter clareza.
+
+81
+00:05:35.310 --> 00:05:37.530
+Então, fechando esse capítulo,
+
+82
+00:05:37.570 --> 00:05:42.400
+a ideia principal é que o RAG não é um banco vetorial com o LLM.
+
+83
+00:05:42.440 --> 00:05:47.060
+RAG é uma arquitetura de recuperação de contexto. Ele envolve fonte da verdade,
+
+84
+00:05:47.300 --> 00:05:52.200
+ingestão, metadados, permissões, retrieval, seleção de contexto,
+
+85
+00:05:52.480 --> 00:05:56.540
+resposta, fontes, observabilidade e custo.
+
+86
+00:05:56.580 --> 00:05:59.200
+Se você sair desse capítulo entendendo isso,
+
+87
+00:05:59.360 --> 00:06:05.660
+já muda completamente a forma de você olhar para as aplicações que utilizam IA.
+
+88
+00:06:05.780 --> 00:06:11.080
+Porque o objetivo não é... usar o RAG por moda ou porque é comum nos serviços,
+
+89
+00:06:11.080 --> 00:06:15.720
+nos providers. O objetivo é entregar o contexto certo para o usuário certo,
+
+90
+00:06:15.860 --> 00:06:22.040
+no momento certo, com rastreabilidade suficiente para confiar na resposta.
+
+91
+00:06:22.380 --> 00:06:25.040
+Um grande abraço e espero que você tenha curtido.
+

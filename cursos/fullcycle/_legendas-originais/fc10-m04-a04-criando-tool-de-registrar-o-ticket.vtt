@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:04.230
+Nesta aula, nós vamos criar a ferramenta que vai registrar o ticket,
+
+2
+00:00:04.390 --> 00:00:10.230
+assim como nós aprendemos que qualquer operação externa deve ser feita,
+
+3
+00:00:10.250 --> 00:00:11.930
+na verdade é uma das opções que nós temos,
+
+4
+00:00:12.030 --> 00:00:16.790
+que é a ferramenta. Então, eu vou criar o registrar, vou
+
+5
+00:00:17.590 --> 00:00:20.490
+colocar em português, registrar ticket.
+
+6
+00:00:22.840 --> 00:00:29.380
+E aí eu poderia pedir para que fosse passada a mensagem que vai ficar nesse ticket, mas...
+
+7
+00:00:29.970 --> 00:00:33.030
+Como nós vamos pegar o que o usuário está enviando?
+
+8
+00:00:33.870 --> 00:00:40.120
+Através do tool context nós conseguimos extrair essa informação.
+
+9
+00:00:41.870 --> 00:00:44.510
+Então vamos importar de
+
+10
+00:00:46.750 --> 00:00:54.130
+google.adk.tools import tool context. Pronto.
+
+11
+00:00:56.320 --> 00:00:58.760
+Então a ideia, vou
+
+12
+00:01:02.150 --> 00:01:03.830
+até deixar essa
+
+13
+00:01:05.170 --> 00:01:10.320
+sugestão aqui da ideia, ela vai registrar um ticket, tem o tool context.
+
+14
+00:01:12.210 --> 00:01:15.350
+e vai retornar um dicionário com
+
+15
+00:01:17.680 --> 00:01:18.940
+o status do registro do ticket.
+
+16
+00:01:24.050 --> 00:01:29.810
+Então, o que nós vamos fazer aqui, logo de cara, é pegar a mensagem do usuário.
+
+17
+00:01:30.410 --> 00:01:32.410
+Vamos ter o userMessage.
+
+18
+00:01:34.780 --> 00:01:40.360
+De toolContext, nós conseguimos pegar o userContent,
+
+19
+00:01:40.560 --> 00:01:42.400
+que é a mensagem que o usuário enviou,
+
+20
+00:01:43.080 --> 00:01:45.540
+e ele está segmentado em partes, como nós já vimos.
+
+21
+00:01:46.160 --> 00:01:50.380
+Esse userContent pode estar em partes, que podem ser null,
+
+22
+00:01:50.480 --> 00:01:53.580
+dentro da parte posso ter o texto que é null.
+
+23
+00:01:53.800 --> 00:01:55.980
+Então nós temos que tomar cuidado com isso.
+
+24
+00:01:56.690 --> 00:02:01.550
+E eu prefiro criar um método adicional de mensagem ao usuário.
+
+25
+00:02:02.640 --> 00:02:06.400
+Então recebemos aqui o conteúdo, que é do tipo content.
+
+26
+00:02:08.320 --> 00:02:13.440
+Aí de google.gen.ai.types importamos o content.
+
+27
+00:02:15.730 --> 00:02:20.170
+Então, se verificarmos que o conteúdo não existe, ou se...
+
+28
+00:02:21.590 --> 00:02:26.210
+conteúdo.parts não existe, vai ser vazio.
+
+29
+00:02:26.290 --> 00:02:31.750
+Não tem nada para fazer. Agora, caso contrário, ele
+
+30
+00:02:32.970 --> 00:02:35.070
+até está sugerindo o
+
+31
+00:02:37.090 --> 00:02:41.890
+que eu vou fazer, nós temos que pensar o que eu quero pegar dessa mensagem.
+
+32
+00:02:42.030 --> 00:02:46.670
+A ideia aqui é pegar tudo, porque o usuário pode começar assim, com um olá, aí
+
+33
+00:02:48.170 --> 00:02:52.110
+ele tem a resposta, você pode listar os tickets, criar os tickets,
+
+34
+00:02:52.310 --> 00:02:54.130
+aí ele fala assim, eu quero criar um ticket.
+
+35
+00:02:55.980 --> 00:02:59.200
+Aí depois ele manda a mensagem.
+
+36
+00:02:59.500 --> 00:03:04.280
+O LLM vai pedir para ele colocar qual é o assunto do ticket.
+
+37
+00:03:04.500 --> 00:03:08.940
+Então são três mensagens. Eu quero pegar somente a última, quero pegar todas.
+
+38
+00:03:09.380 --> 00:03:12.800
+A ideia aqui é pegar todas, mas isso depende do que você está fazendo.
+
+39
+00:03:12.940 --> 00:03:16.100
+Então eu vou usar um artifício de usar o
+
+40
+00:03:16.100 --> 00:03:22.420
+barra n com o join para poder concatenar tudo. Então veja só.
+
+41
+00:03:24.780 --> 00:03:28.440
+Nessa estrutura de repetição, para cada parte que tiver em partes,
+
+42
+00:03:28.640 --> 00:03:33.720
+se tiver parte.text, porque ele pode ser None, nós vamos incluir,
+
+43
+00:03:33.720 --> 00:03:40.340
+depois o join faz com que cada pedacinho do array seja juntado com o barra n,
+
+44
+00:03:40.540 --> 00:03:42.640
+que aí fica fácil depois para poder mostrar.
+
+45
+00:03:43.870 --> 00:03:47.400
+Então pronto, temos aqui a nossa função.
+
+46
+00:03:49.620 --> 00:03:54.360
+Então passamos o userContent, que pode ser None, então aqui também.
+
+47
+00:03:56.170 --> 00:03:59.330
+Vai ser None e retorna uma string.
+
+48
+00:04:01.460 --> 00:04:06.760
+Mas se o userMessage não existir, é
+
+49
+00:04:09.960 --> 00:04:12.620
+algo que é uma falha grave aqui.
+
+50
+00:04:13.240 --> 00:04:19.320
+Tem que ter esse userMessage de alguma forma. Então, eu não quero nem retornar um
+
+51
+00:04:21.950 --> 00:04:26.450
+dicionário com um erro. Eu quero retornar um erro que
+
+52
+00:04:27.180 --> 00:04:31.580
+aconteceu alguma coisa. É porque se ele não pediu a mensagem,
+
+53
+00:04:31.580 --> 00:04:33.040
+se a mensagem não veio...
+
+54
+00:04:33.450 --> 00:04:37.170
+Não é nem o ponto de continuar esse processo, tem alguma coisa bem errada.
+
+55
+00:04:37.610 --> 00:04:40.150
+Então depende da forma como nós queremos lidar com isso.
+
+56
+00:04:40.330 --> 00:04:45.250
+Nós já vimos que nós poderíamos retornar um dicionário sendo mais permissivos,
+
+57
+00:04:45.290 --> 00:04:46.930
+mas aqui eu considero que é um erro grave.
+
+58
+00:04:50.270 --> 00:04:55.470
+Então quando tiver essa mensagem de usuário, agora
+
+59
+00:04:57.770 --> 00:04:59.690
+vem a hora da classificação.
+
+60
+00:05:00.490 --> 00:05:05.330
+A ideia aqui no System Prompt é eu classifico, depois
+
+61
+00:05:06.770 --> 00:05:08.690
+registro.
+
+62
+00:05:09.680 --> 00:05:16.160
+Então, ao fazer a classificação, inclusive eu fiz uma mudança antes aqui da aula,
+
+63
+00:05:16.780 --> 00:05:20.020
+para poder colocar essa key sobre uma constante,
+
+64
+00:05:20.080 --> 00:05:23.180
+porque aí fica fácil para que a gente possa trabalhar.
+
+65
+00:05:23.360 --> 00:05:30.040
+Tem esse output key com output schema, então tem que verificar se ele existe também.
+
+66
+00:05:34.880 --> 00:05:37.660
+Então nós vamos importar esse
+
+67
+00:05:38.230 --> 00:05:39.730
+output key e
+
+68
+00:05:43.410 --> 00:05:44.570
+até mesmo...
+
+69
+00:05:45.540 --> 00:05:47.700
+Antes de verificar essa mensagem,
+
+70
+00:05:47.840 --> 00:05:53.440
+eu quero verificar se eu tenho o classifier output key no contexto,
+
+71
+00:05:53.880 --> 00:05:55.140
+melhor, no state.
+
+72
+00:05:57.730 --> 00:05:59.590
+Porque se eu não tiver,
+
+73
+00:06:01.500 --> 00:06:03.780
+aqui eu posso ser permissivo.
+
+74
+00:06:05.320 --> 00:06:08.100
+Nós podemos falar, olha, o ticket não foi classificado,
+
+75
+00:06:08.180 --> 00:06:10.120
+eu vou classificar antes de registrá -lo.
+
+76
+00:06:10.540 --> 00:06:13.080
+Essa instrução nós não adicionamos lá no system prompt,
+
+77
+00:06:13.200 --> 00:06:17.000
+mas nós vamos adicionar. Então aqui é diferente do de baixo,
+
+78
+00:06:17.020 --> 00:06:19.060
+que nós estamos preferindo lançar um erro.
+
+79
+00:06:19.750 --> 00:06:23.550
+Aqui nós lançamos esse dicionário.
+
+80
+00:06:25.400 --> 00:06:30.160
+Agora, como que eu vou lidar com esse state? Porque
+
+81
+00:06:31.210 --> 00:06:36.870
+eu tenho do context state passando essa aqui,
+
+82
+00:06:36.970 --> 00:06:38.710
+vai ser um dicionário,
+
+83
+00:06:38.810 --> 00:06:45.600
+mas eu posso garantir que ele seja uma instância do próprio ticket output aqui,
+
+84
+00:06:45.640 --> 00:06:47.840
+que é uma classe do Python, que é todo bonitinho.
+
+85
+00:06:48.400 --> 00:06:54.160
+E eu não posso confiar também que... isso às vezes pode ter um formato inválido.
+
+86
+00:06:54.680 --> 00:07:00.100
+Então, nós conseguimos criar um objeto desse tipo usando
+
+87
+00:07:00.100 --> 00:07:03.740
+o ticket classifier output ponto
+
+88
+00:07:03.740 --> 00:07:07.460
+model validate passando o dicionário.
+
+89
+00:07:08.030 --> 00:07:12.050
+Então, ele vai validar e cria
+
+90
+00:07:12.050 --> 00:07:15.270
+uma instância do próprio ticket classifier output.
+
+91
+00:07:15.710 --> 00:07:21.220
+Se isso aqui for inválido, ele vai lançar um erro. Então, aqui eu tenho certeza...
+
+92
+00:07:21.870 --> 00:07:24.410
+de estar trabalhando com a classificação. Então,
+
+93
+00:07:24.450 --> 00:07:29.010
+usar esses outputs e esquemas quando cabe,
+
+94
+00:07:29.790 --> 00:07:34.570
+quando é necessário, vai ser muito bom, porque tem outros momentos,
+
+95
+00:07:34.950 --> 00:07:38.950
+o ADK vai forçar a validação, já vai te dar ali o objeto.
+
+96
+00:07:39.210 --> 00:07:40.870
+Não aqui, ele não vai fazer isso,
+
+97
+00:07:40.970 --> 00:07:45.170
+mas temos outras áreas que ele até te dá o objeto já pronto.
+
+98
+00:07:45.590 --> 00:07:50.630
+Então, depois de termos a classificação, temos a mensagem do usuário.
+
+99
+00:07:51.130 --> 00:07:53.570
+Nós vamos chamar aqui um await repo,
+
+100
+00:07:53.910 --> 00:07:56.690
+lá do banco de dados, create ticket,
+
+101
+00:07:56.930 --> 00:08:01.830
+Passando a instância de Ticket Model. Ela
+
+102
+00:08:04.270 --> 00:08:05.810
+já foi importada aqui em cima.
+
+103
+00:08:07.670 --> 00:08:13.230
+Na hora que eu dou um tab aqui, veio um monte de coisas que não eram necessárias.
+
+104
+00:08:18.530 --> 00:08:21.650
+Agora, se não temos erro, provavelmente ele vai importar ou não.
+
+105
+00:08:22.180 --> 00:08:25.380
+Nós vamos passar o Customer ID
+
+106
+00:08:26.180 --> 00:08:31.940
+que nós pegamos do context. userId.
+
+107
+00:08:33.060 --> 00:08:36.920
+Temos a mensagem do userMessage, e a classificação,
+
+108
+00:08:37.500 --> 00:08:44.170
+que a gente tem que passar um ClassificationModel, que é uma subclasse, como
+
+109
+00:08:45.320 --> 00:08:49.580
+ela é idêntica ao TicketClassifierOutput,
+
+110
+00:08:49.820 --> 00:08:52.340
+nós podemos usar esse artifício aqui no Python,
+
+111
+00:08:52.500 --> 00:08:54.540
+de classificationModelDump.
+
+112
+00:08:54.720 --> 00:09:00.520
+Esse ModelDump do Pydantic vai converter de novo para adicionar, e
+
+113
+00:09:02.120 --> 00:09:03.840
+como eu tenho que passar parâmetros,
+
+114
+00:09:04.660 --> 00:09:08.180
+esses dois asteriscos fazem com que eu tenha a
+
+115
+00:09:08.880 --> 00:09:12.800
+conversão deles em parâmetros nomeados. Então ele vai lá, coloca a categoria,
+
+116
+00:09:12.840 --> 00:09:16.460
+coloca o valor, depois coloca o justification e assim vai.
+
+117
+00:09:18.440 --> 00:09:21.580
+Pronto. São essas informações que nós precisamos,
+
+118
+00:09:21.580 --> 00:09:25.820
+porque por padrão o ticket vai ser criado de forma pendente,
+
+119
+00:09:25.840 --> 00:09:32.510
+porque ele não foi atendido ainda. Agora nós temos que importar o restante do
+
+120
+00:09:34.560 --> 00:09:36.060
+que é necessário.
+
+121
+00:09:39.120 --> 00:09:42.460
+Ah, coloquei na verdade errado, né? TicketModel. Pronto.
+
+122
+00:09:49.160 --> 00:10:01.370
+O erro aqui provavelmente vai sumir, mas nós temos que tornar a nossa tool uma coorte.
+
+123
+00:10:04.890 --> 00:10:09.830
+Aí ele vai demorar um pouquinho para sumir o erro. Vamos colocar
+
+124
+00:10:10.380 --> 00:10:16.170
+aqui o ticketCreated e aí nós retornamos um
+
+125
+00:10:17.290 --> 00:10:21.950
+status de sucesso e o ticket criado.
+
+126
+00:10:23.640 --> 00:10:26.520
+Trabalhar nesse padrão aqui é interessante, né? Não precisamos...
+
+127
+00:10:27.120 --> 00:10:32.520
+Colocar nenhuma mensagem não é escopo da tool, ela só vai registrar.
+
+128
+00:10:34.220 --> 00:10:38.400
+Então, podemos trabalhar sempre com status de erro e mensagem.
+
+129
+00:10:39.820 --> 00:10:42.480
+A mensagem não seria obrigatória aqui nesse caso.
+
+130
+00:10:43.530 --> 00:10:44.530
+Então, pronto.
+
+131
+00:10:45.910 --> 00:10:50.050
+Vamos agora adicionar em tools o
+
+132
+00:10:53.220 --> 00:10:56.190
+Registrar Ticket, que é a nossa tool.
+
+133
+00:10:56.510 --> 00:10:59.370
+Aí nós precisamos adicionar um System Prompt dizendo
+
+134
+00:10:59.370 --> 00:11:01.790
+esse processo de criação do ticket.
+
+135
+00:11:01.950 --> 00:11:04.150
+Então, se o usuário pedir para criar um ticket,
+
+136
+00:11:04.330 --> 00:11:08.670
+pergunte qual é a mensagem do ticket e em seguida ative
+
+137
+00:11:08.670 --> 00:11:12.310
+o processo de classificação do ticket e proceda com o registro.
+
+138
+00:11:12.470 --> 00:11:16.350
+Então, ele precisa classificar e depois registrar.
+
+139
+00:11:16.390 --> 00:11:19.050
+Se a gente quisesse até dar aqui regras,
+
+140
+00:11:19.050 --> 00:11:22.750
+você não pode registrar sem fazer a classificação,
+
+141
+00:11:22.830 --> 00:11:25.640
+seria também um reforço interessante.
+
+142
+00:11:26.700 --> 00:11:28.480
+Então, vamos lá. Eu
+
+143
+00:11:30.910 --> 00:11:35.870
+vou enviar um olá, como nós tínhamos feito anteriormente. Em
+
+144
+00:11:40.160 --> 00:11:45.320
+algum lugar, eu coloquei o import errado.
+
+145
+00:11:50.020 --> 00:12:06.400
+Qual lugar que eu estou utilizando? Aqui.
+
+146
+00:12:07.290 --> 00:12:12.130
+Ele importou de novo no mesmo lugar na hora que eu fui digitar alguma coisa.
+
+147
+00:12:14.020 --> 00:12:17.780
+Então, vamos recarregar com uma nova seção.
+
+148
+00:12:27.140 --> 00:12:28.220
+Então, olá.
+
+149
+00:12:30.080 --> 00:12:31.860
+Como posso te ajudar hoje?
+
+150
+00:12:33.060 --> 00:12:37.150
+Quero... criar um novo ticket. Com
+
+151
+00:12:39.750 --> 00:12:43.250
+Certeza, a mensagem do ticket tem
+
+152
+00:12:44.560 --> 00:12:49.600
+um erro 500 na integração do GitHub.
+
+153
+00:12:51.990 --> 00:12:54.170
+Isso porque essa era uma mensagem muito genérica,
+
+154
+00:12:54.250 --> 00:12:58.410
+por isso que aquele reforço no System
+
+155
+00:12:58.410 --> 00:13:01.990
+.Prompt iria permitir que ele pegasse mais detalhes.
+
+156
+00:13:02.030 --> 00:13:06.830
+Então, ele fez a classificação, o usuário relata, tem
+
+157
+00:13:08.880 --> 00:13:10.020
+um erro 500, é um bug.
+
+158
+00:13:11.060 --> 00:13:17.240
+O Confidence é 100%, aí ele vai registrar o ticket e aqui está
+
+159
+00:13:20.690 --> 00:13:22.290
+o nosso resultado.
+
+160
+00:13:24.920 --> 00:13:31.300
+E aí nós poderíamos até colocar uma mensagem de como que ele deveria retornar isso,
+
+161
+00:13:31.500 --> 00:13:34.380
+colocar a classificação talvez não seria interessante,
+
+162
+00:13:34.460 --> 00:13:38.380
+só o ID do ticket que seria, mas
+
+163
+00:13:38.930 --> 00:13:44.030
+algumas instruções, obviamente, de como que essa mensagem vai ser trabalhada,
+
+164
+00:13:44.170 --> 00:13:46.250
+vai ser notificada por e-mail, enfim.
+
+165
+00:13:46.890 --> 00:13:51.650
+Então, conseguimos fazer isso adicionando mais algumas coisas que nós...
+
+166
+00:13:51.650 --> 00:13:53.070
+juntando, na verdade,
+
+167
+00:13:53.110 --> 00:13:55.870
+todo o conhecimento que nós adquirimos aqui até o momento.
+
+168
+00:13:56.130 --> 00:13:58.830
+E agora a nossa ferramenta ficou bem bacana.
+
+169
+00:13:59.470 --> 00:14:02.090
+E já fizemos esse registro do ticket.
+

@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "4ª Revolução Industrial e Tecnologias Emergentes"
+modulo: "Podcast"
+aula: 1
+titulo: "PODCAST 01 - 4ª REVOLUÇÃO INDUSTRIAL E TECNOLOGIAS EMERGENTES"
+formato: podcast
+duracao: "07:29"
+status: transcrita
+video_id: "66fc416950b72f6f090ff146"
+temas: []
+---
+
+# PODCAST 01 - 4ª REVOLUÇÃO INDUSTRIAL E TECNOLOGIAS EMERGENTES
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [4ª Revolução Industrial e Tecnologias Emergentes](../d13-4a-revolucao-industrial-e-tecnologias.md) › [Podcast](d13-podcast.md)
+
+← [INDÚSTRIA CRIATIVA, SUSTENTABILIDADE E IMPACTOS SOCIAIS - CONSOLIDANDO O APRENDIZADO](../m04/d13-m04-a05-industria-criativa-sustentabilidade-e-impactos.md)
+
+## Transcrição
+
+**[00:00]** Olá. Sabe quando o celular parece adivinhar o que a gente quer? Ou, sei lá, 1 série sugerida e você pensa, nossa, como sabiam? Exato. Isso já é 1 gostinho do que a gente vai conversar hoje. É, essa tecnologia inteligente que está, assim remodelando o nosso mundo, né? Isso. Nossa análise hoje, mergulha na chamada quarta revolução industrial. A gente se baseou em fontes que investigam essas tecnologias emergentes. Certo. E o objetivo não é só ficar listando termo técnico, tipo, I0T, IA, mas é entender o que essa transformação significa na prática, sabe? Perfeito. A gente quer decifrar o impacto real, na indústria, claro, mas também na sociedade, no meio ambiente e até nas profissões né, que estão surgindo ou mudando. Exatamente. Então vamos começar pelo básico, mas já indo 1 pouco além. O que que define essa tal de indústria 4?
+
+**[00:55]** Bom, o termo surgiu lá na Alemanha, por volta de 2011. É a quarta revolução industrial mesmo. A marca dela é a fusão do mundo físico, do digital e até do biológico. Hum, físico, digital e biológico. É, pense em tudo conectado, trocando dados, tomando decisões de forma inteligente. Não é só automação como antes, agora é interconexão e inteligência. Essa fusão do físico e digital me parece o ponto chave então. As revoluções anteriores foram mais lineares, digamos. Primeiro vapor, aí eletricidade, depois computadores. Precisamente. A primeira mecanizou com vapor. A segunda, usou a eletricidade para produção em massa. A terceira automatizou com eletrônica, com TI. E a quarta? A quarta é diferente. Ela conecta tudo isso. Usa volumes imensos de dados, o Big Data, e inteligência artificial pra criar sistemas que aprendem e se adaptam sozinhos. Entendi. E como isso funciona na prática? Você pode dar 1 exemplo que as fontes que a gente viu e destacam? Claro.
+
+**[02:04]** 1 exemplo muito comum é o da manutenção preditiva nas fábricas. Ah sim. Sensores, que é a tal da IAOT, né? Eles ficam nas máquinas coletando dados o tempo todo, em tempo real. Aí 1 IA que geralmente roda na nuvem, analisa esses dados todos. E consegue prever 1 falha? Exato. Antes dela acontecer, 1 das fontes que a gente consultou, mencionava que isso pode diminuir o tempo de máquina parada em até 30 por 100 em alguns setores. Uau, 30 por 100 é 1 impacto enorme na produção, né? Sem dúvida. E imagino que isso não fique só nas indústrias gigantes, né? De jeito nenhum. As fontes mostram que até pequenos negócios já usam algoritmos para otimizar anúncio online, por exemplo, com 1 precisão que era impensável antes. É verdade. Ou então softwares de gestão de estoque que aprendem os padrões de venda sozinhos. A tecnologia está se democratizando sim. Claro que ainda tem desafios de acesso, né? Com certeza. Falando em dados, o Big Data. A gente sempre ouve falar de volume, velocidade, variedade, os v's né? Mas qual insight mais assim surpreendente que as fontes trazem sobre isso? Olha, além desses v's clássicos, o interessante mesmo é como esses dados são usados na prática. Certo.
+
+**[03:20]** Não é bem que o celular fica ouvindo a conversa pra mostrar anúncio depois, sabe? Ah, 1 mito. Pois é, na verdade são algoritmos super complexos analisando padrões de comportamento onde a gente clica, localização, o que busca. Hum. E fazem isso tão rápido que a personalização parece até premonição. Algumas fontes até comentam como análise de sentimento em rede social já influencia o design de novos produtos. Fascinante. E a nuvem é o que permite tudo isso operar nessa escala toda, imagino. Fundamental. Sem a capacidade de guardar e processar remotamente volumes gigantescos de dados e de permitir acesso de qualquer lugar, né? Uhum. Muita parte da indústria 4 não existiria.
+
+**[04:05]** Exato. O trabalho remoto colaborativo, a própria IA que a gente falou, tudo depende muito da nuvem. Isso deve conectar muito com logística também. A gente vê entregas cada vez mais rápidas. Totalmente. É a chamada logística 4. Rastreamento em tempo real, rotas otimizadas por IA, armazéns automatizados, tudo conectado pra acelerar e deixar a cadeia de suprimentos mais eficiente. E os robôs, agora a gente ouve falar dos cobots. O que as fontes dizem sobre ele? Ah os cobots, os robôs colaborativos, são bem interessantes. Diferente daqueles robôs industriais antigos que ficavam isolados em jaulas, né? Sim, esses são projetados pra trabalhar junto com as pessoas, lado a lado. Onde eles estão sendo usados? Em linhas de montagem, em centros de distribuição enormes, até em hospitais e em cirurgias. 1 das fontes trazia 1 ponto legal. O maior desafio hoje nem é a tecnologia do Cobote em si. Ah é? Qual é então? É redesenhar os processos de trabalho e treinar as pessoas para essa nova forma de colaboração, humano e máquina trabalhando juntos. Faz todo sentido. Não basta ter o robô tem que saber como integrar ele no fluxo né?
+
+**[05:21]** Isso leva a gente pra outras questões importantes que as fontes devem abordar também? Sim, a discussão vai muito além da tecnologia. As fontes levantam pontos cruciais sobre o impacto social. Tipo. Tipo, como requalificar a força de trabalho pra essas novas funções? Como garantir que os benefícios cheguem pra todo mundo e não aumentem ainda mais a desigualdade? Pra analisar os dados que as máquinas geram, resolução de problemas complexos que a IA ainda não resolve, criatividade claro. Inteligência emocional também pra colaborar. Fundamental e talvez acima de tudo a capacidade de aprender continuamente porque o cenário muda muito muito rápido. É verdade e até a indústria criativa entra nessa onda né? Música por streaming, realidade aumentada em museus, turismo. Exatamente. Tecnologia e criatividade andam cada vez mais juntas nessa nova economia digital. Então pra gente ir amarrando, o recado principal que a gente tira dessas fontes é que a indústria 4 0 não é 1 futuro distante, nem algo só de fábrica. Não mesmo. Ela já está aqui, já está mudando como a gente vive, trabalha, consome, se relaciona. Perfeitamente colocado. E entender minimamente essas mudanças é assim crucial pra qualquer pessoa hoje em dia, especialmente pra quem está entrando no mercado de trabalho ou pensando nos próximos passos da carreira. Por isso, a reflexão final que parece emergir das fontes não é só sobre adotar a tecnologia, porque sim, mas como a gente adota. Exato, com 1 olhar crítico. Pensando nas consequências, buscando 1 futuro que não seja só mais eficiente, mas que seja também mais justo, mais sustentável. E isso
+
+**[07:02]** deixa a gente com 1 provocação final pra pensar, né? Baseada no que a gente leu. Qual seria? Considerando todo esse potencial enorme e os desafios que são bem claros, como é que a gente pode coletivamente direcionar essas tecnologias tão poderosas, pra que elas sirvam não só pra produtividade econômica, mas também pra promover ativamente mais equidade social e 1 sustentabilidade real pro planeta.
+
+---
+
+← [INDÚSTRIA CRIATIVA, SUSTENTABILIDADE E IMPACTOS SOCIAIS - CONSOLIDANDO O APRENDIZADO](../m04/d13-m04-a05-industria-criativa-sustentabilidade-e-impactos.md)

@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:02.420
+Olá pessoal, tudo bem?
+
+2
+00:00:02.540 --> 00:00:05.880
+No vídeo anterior a gente alinhou os conceitos de logs, métricas,
+
+3
+00:00:06.140 --> 00:00:10.360
+traces, spam e eventos. A gente viu que esses conceitos não nasceram com IA,
+
+4
+00:00:10.460 --> 00:00:15.400
+mas que em aplicações com IA eles passaram a carregar informações totalmente novas,
+
+5
+00:00:15.400 --> 00:00:19.280
+como modelo usado, tokens, custo, contexto, ferramentas e tudo mais.
+
+6
+00:00:20.040 --> 00:00:23.060
+Agora, a gente vai falar sobre OpenTelemetry.
+
+7
+00:00:23.100 --> 00:00:28.420
+E a primeira coisa importante é entender o que o OpenTelemetry não é.
+
+8
+00:00:28.540 --> 00:00:34.210
+O OpenTelemetry não é... uma tela de um dashboard, ele não é um Datadog,
+
+9
+00:00:34.350 --> 00:00:39.570
+ele não é um New Relic, ele não é um Langfuse. Na realidade,
+
+10
+00:00:39.870 --> 00:00:43.010
+ele não é a ferramenta final onde você
+
+11
+00:00:43.010 --> 00:00:46.850
+necessariamente vai entrar para investigar uma resposta.
+
+12
+00:00:47.250 --> 00:00:52.610
+O OpenTelemetry é um padrão e um conjunto de ferramentas para instrumentar,
+
+13
+00:00:52.630 --> 00:00:56.550
+coletar e exportar... Então, em outras palavras,
+
+14
+00:00:56.850 --> 00:00:59.810
+ele ajuda a sua aplicação a produzir dados
+
+15
+00:00:59.810 --> 00:01:03.330
+de observabilidade num formato mais padronizado.
+
+16
+00:01:03.590 --> 00:01:08.750
+E por que isso é importante? Porque sem um padrão, cada biblioteca, cada framework,
+
+17
+00:01:08.950 --> 00:01:14.150
+cada provider e cada time acabam registrando telemetria de um jeito diferente.
+
+18
+00:01:14.510 --> 00:01:15.950
+Um time chama de model,
+
+19
+00:01:16.150 --> 00:01:18.230
+o outro time chama de LLM model,
+
+20
+00:01:18.430 --> 00:01:20.890
+o outro chama de deployment, o outro chama de engine.
+
+21
+00:01:21.400 --> 00:01:23.980
+Então, um time registra um token, por exemplo, sei lá,
+
+22
+00:01:24.020 --> 00:01:26.800
+com input tokens, o outro como prompt tokens.
+
+23
+00:01:27.020 --> 00:01:31.000
+Então, parece detalhe isso aí no começo, mas quando a aplicação cresce,
+
+24
+00:01:31.000 --> 00:01:34.160
+fica muito difícil de fazer a correlação de tudo isso,
+
+25
+00:01:34.240 --> 00:01:37.920
+tá? Então, o OpenTelemetry, ele tenta organizar essa história.
+
+26
+00:01:38.120 --> 00:01:41.100
+A ideia básica é, a aplicação gera traces,
+
+27
+00:01:41.200 --> 00:01:46.140
+métricas e logs usando um SDK e as convenções ali conhecidas. Depois,
+
+28
+00:01:46.180 --> 00:01:49.460
+esses dados podem ser enviados para diferentes destinos.
+
+29
+00:01:49.840 --> 00:01:52.560
+Pode ser um LangFuse, o Phoenix, o Datadog,
+
+30
+00:01:52.680 --> 00:01:53.960
+o New Relic, o Azure Monitor,
+
+31
+00:01:54.260 --> 00:01:57.720
+o Google Cloud Observability, o CloudWatch, o Grafana Tempo,
+
+32
+00:01:57.800 --> 00:02:00.780
+o Jaeger e outras soluções por aí. Então,
+
+33
+00:02:00.820 --> 00:02:05.520
+pensa nele como uma chamada de instrumentação e transporte.
+
+34
+00:02:05.560 --> 00:02:09.420
+A aplicação não deveria ficar totalmente presa a
+
+35
+00:02:09.420 --> 00:02:11.760
+uma ferramenta específica desde o primeiro dia.
+
+36
+00:02:11.920 --> 00:02:14.240
+Se o instrumento, tudo...
+
+37
+00:02:15.880 --> 00:02:19.840
+apenas com uma API proprietária, talvez funcione bem naquele momento,
+
+38
+00:02:20.060 --> 00:02:23.160
+mas depois de trocar ou combinar ferramentas,
+
+39
+00:02:23.160 --> 00:02:25.780
+pode ficar mais difícil. Com OpenTelemetry,
+
+40
+00:02:25.800 --> 00:02:28.100
+eu consigo ter uma base muito mais aberta.
+
+41
+00:02:28.280 --> 00:02:30.800
+A arquitetura típica fica mais ou menos assim.
+
+42
+00:02:31.040 --> 00:02:34.620
+A aplicação executa uma requisição. Dentro dela,
+
+43
+00:02:34.740 --> 00:02:37.060
+a gente cria spans para etapas importantes.
+
+44
+00:02:37.900 --> 00:02:42.020
+Por exemplo, como chamada ao modelo, retrieval, call, re-ranking,
+
+45
+00:02:42.020 --> 00:02:45.300
+geração de resposta ou qualquer outro passo que a gente ache relevante.
+
+46
+00:02:45.720 --> 00:02:47.740
+Esses spans carregam atributos,
+
+47
+00:02:47.860 --> 00:02:50.980
+por exemplo, nome do modelo, provider, quantidade de tokens,
+
+48
+00:02:51.160 --> 00:02:52.960
+tempo da chamada, se houve erro,
+
+49
+00:02:53.100 --> 00:02:56.260
+se houve fallback, a quantidade de chunks recuperados e por aí vai.
+
+50
+00:02:56.900 --> 00:02:59.060
+Depois, esses dados são exportados.
+
+51
+00:02:59.280 --> 00:03:03.080
+Às vezes a aplicação exporta direto para uma ferramenta.
+
+52
+00:03:03.450 --> 00:03:07.330
+Em outros cenários, ela manda para um OpenTelemetry Collector.
+
+53
+00:03:07.490 --> 00:03:12.170
+O Collector funciona como um intermediário. Ele recebe a telemetria,
+
+54
+00:03:12.270 --> 00:03:19.250
+pode processar, filtrar, transformar e encaminhar para um ou mais destinos,
+
+55
+00:03:19.250 --> 00:03:22.010
+no final das contas. E isso é útil em arquitetura,
+
+56
+00:03:22.010 --> 00:03:26.770
+porque separa completamente essa parte de responsabilidades.
+
+57
+00:03:26.910 --> 00:03:30.390
+A aplicação fica responsável por instrumentar o que importa.
+
+58
+00:03:30.690 --> 00:03:32.890
+O Collector pode cuidar...
+
+59
+00:03:33.120 --> 00:03:38.080
+de roteamento, transformação, enriquecimento e inclusive a exportação dos dados.
+
+60
+00:03:38.300 --> 00:03:44.100
+A ferramenta final, ela fica apenas para visualização, busca, dashboards,
+
+61
+00:03:44.260 --> 00:03:48.080
+alertas e toda a parte de análise. Agora, um cuidado, tá?
+
+62
+00:03:48.120 --> 00:03:52.620
+O OpenTelemetry não decide sozinho o que é importante observar.
+
+63
+00:03:52.680 --> 00:03:57.100
+Quem decide isso é a arquitetura da aplicação. No nosso caso,
+
+64
+00:03:57.260 --> 00:04:01.240
+não basta criar um span genérico chamado chat, porque isso não vai ajudar muito.
+
+65
+00:04:01.630 --> 00:04:07.290
+A gente precisa pensar nas etapas que realmente explicam o comportamento do sistema.
+
+66
+00:04:07.590 --> 00:04:12.370
+Em uma chamada simples do modelo, talvez um span de model call seja suficiente.
+
+67
+00:04:12.950 --> 00:04:17.510
+Num workflow com ferramentas, talvez faça sentido ter span para cada tool call.
+
+68
+00:04:17.690 --> 00:04:19.030
+Em um agente,
+
+69
+00:04:19.050 --> 00:04:24.150
+talvez cada ciclo de decisão e execução precise aparecer. Por exemplo,
+
+70
+00:04:24.290 --> 00:04:28.670
+no nosso lab de RAG, a gente vai usar os spans como...
+
+71
+00:04:28.910 --> 00:04:31.910
+query planning, retrieval, re-ranking, answer generation.
+
+72
+00:04:32.290 --> 00:04:38.610
+Porque essas etapas são importantes e explicam por que uma resposta foi gerada.
+
+73
+00:04:38.790 --> 00:04:42.210
+Então, o OpenTelemetry não é o objetivo, vamos dizer assim,
+
+74
+00:04:42.250 --> 00:04:44.670
+final da aula. O objetivo final é...
+
+75
+00:04:45.330 --> 00:04:48.910
+Observabilidade. O OpenTelemetry entra como um meio para gerar
+
+76
+00:04:48.910 --> 00:04:52.090
+dados de forma mais padronizada e permitir
+
+77
+00:04:52.090 --> 00:04:55.270
+que a gente envie esses dados para uma ferramenta
+
+78
+00:04:55.270 --> 00:04:58.590
+onde seja possível investigar ali o sistema.
+
+79
+00:04:59.030 --> 00:05:01.770
+Então, nesse módulo, a ferramenta principal, provavelmente,
+
+80
+00:05:01.770 --> 00:05:03.550
+a gente vai trabalhar com uma LangChain da vida.
+
+81
+00:05:03.710 --> 00:05:08.790
+A gente vai usar o LangChain como um destino visual para enxergar o pipeline.
+
+82
+00:05:09.190 --> 00:05:12.070
+Vamos dizer assim. Mas o conceito por trás,
+
+83
+00:05:12.090 --> 00:05:16.570
+ele vale para outras ferramentas também. A mensagem principal dessa aula é...
+
+84
+00:05:16.800 --> 00:05:19.320
+O OpenTelemetry é a camada que ajuda a
+
+85
+00:05:19.320 --> 00:05:22.520
+aplicação a falar a linguagem da observabilidade,
+
+86
+00:05:22.620 --> 00:05:26.840
+mas o valor ele aparece quando essa telemetria é bem pensada,
+
+87
+00:05:26.920 --> 00:05:30.200
+bem filtrada e enviada para uma ferramenta onde
+
+88
+00:05:30.200 --> 00:05:32.920
+o time consegue investigar o comportamento, custo,
+
+89
+00:05:32.920 --> 00:05:34.440
+latência e qualidade, tá?
+
+90
+00:05:34.560 --> 00:05:38.800
+Então, no próximo vídeo, a gente vai começar ali essa parte mais prática.
+
+91
+00:05:38.920 --> 00:05:41.780
+Vamos instrumentar ali o nosso pipeline com o Spence,
+
+92
+00:05:41.940 --> 00:05:46.460
+preparar o projeto para enxergar essas etapas de execução ali de forma mais... Mais clara.
+

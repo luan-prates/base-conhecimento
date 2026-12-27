@@ -1,0 +1,1519 @@
+WEBVTT
+
+00:00:08.080 --> 00:00:09.300
+Olá, minhas rapurinhas.
+
+00:00:10.240 --> 00:00:12.639
+Neste vídeo, vídeo 3.1,
+
+00:00:12.639 --> 00:00:15.540
+antes de qualquer linha de código, vamos falar
+
+00:00:15.675 --> 00:00:18.095
+a respeito sobre o fine tunning
+
+00:00:18.875 --> 00:00:19.855
+via e o
+
+00:00:20.315 --> 00:00:23.535
+módulo 2 fechou validando 1 pipeline limpeza
+
+00:00:24.235 --> 00:00:24.975
+de duplicação
+
+00:00:25.435 --> 00:00:26.255
+e balanceamento
+
+00:00:26.875 --> 00:00:28.955
+no material vocês têm mais a respeito de
+
+00:00:28.955 --> 00:00:32.140
+algumas das técnicas que nós utilizamos como miniash
+
+00:00:32.840 --> 00:00:35.100
+mais lsh pra fazer o dedup,
+
+00:00:36.040 --> 00:00:38.220
+amostragem por temperatura de forma a balancear fonte,
+
+00:00:39.480 --> 00:00:42.700
+entropia de Shannon pra medir diversidade,
+
+00:00:43.335 --> 00:00:46.555
+numa pequena mostra e bastante simulada né
+
+00:00:46.935 --> 00:00:50.075
+34 exemplos só para provar que o método
+
+00:00:50.135 --> 00:00:52.455
+que eu estava apresentando para vocês de fato
+
+00:00:52.455 --> 00:00:54.155
+funciona antes de escalar
+
+00:00:54.695 --> 00:00:58.350
+seria natural começar hoje já rodando esse mesmo
+
+00:00:58.350 --> 00:00:58.850
+pipeline
+
+00:00:59.309 --> 00:01:02.530
+contra dado real e subindo para algum provedor
+
+00:01:02.829 --> 00:01:05.250
+eu ainda não vou fazer isso e o
+
+00:01:05.630 --> 00:01:07.490
+motivo é o assunto do nosso vídeo
+
+00:01:07.790 --> 00:01:10.418
+entre o momento em que eu decidi qual
+
+00:01:10.418 --> 00:01:13.085
+provedor usar nessa disciplina e o momento em
+
+00:01:13.085 --> 00:01:15.745
+que eu tô gravando esse vídeo 2 provedores
+
+00:01:15.885 --> 00:01:18.225
+de finitane gerenciado que eram
+
+00:01:18.685 --> 00:01:19.265
+opção óbvia
+
+00:01:19.565 --> 00:01:22.605
+mudaram de status 1 deles de forma bem
+
+00:01:22.605 --> 00:01:23.105
+drástica
+
+00:01:23.485 --> 00:01:25.725
+ensinar vocês a usar e piá e de
+
+00:01:25.725 --> 00:01:26.225
+finitane
+
+00:01:26.750 --> 00:01:27.250
+sem
+
+00:01:27.630 --> 00:01:28.369
+falar isso
+
+00:01:28.830 --> 00:01:31.490
+1º seria ensinar vocês a confiar num caminho
+
+00:01:31.710 --> 00:01:34.210
+que pode simplesmente não mais existir
+
+00:01:34.590 --> 00:01:35.490
+quando vocês forem
+
+00:01:35.950 --> 00:01:37.170
+aplicar esse conhecimento
+
+00:01:37.869 --> 00:01:40.270
+de verdade e isso não é 1 problema
+
+00:01:40.270 --> 00:01:40.770
+exclusivo
+
+00:01:41.149 --> 00:01:41.970
+dessa disciplina
+
+00:01:42.455 --> 00:01:42.955
+FiniTane
+
+00:01:43.495 --> 00:01:45.035
+via IA e
+
+00:01:45.495 --> 00:01:49.195
+comercial gerenciada depende de 1 provedor que
+
+00:01:49.495 --> 00:01:50.395
+decide entre manter,
+
+00:01:51.015 --> 00:01:52.475
+mudar ou descontinuar
+
+00:01:53.015 --> 00:01:55.835
+1 produto por 1 razão de negócio própria
+
+00:01:56.090 --> 00:01:59.530
+que nada tem a ver muitas vezes com
+
+00:01:59.530 --> 00:02:00.830
+o quanto que o recurso
+
+00:02:01.130 --> 00:02:04.110
+é útil para vocês quem constrói pipeline
+
+00:02:04.570 --> 00:02:05.390
+de produção
+
+00:02:05.770 --> 00:02:07.710
+em cima de 1 só provedor
+
+00:02:08.090 --> 00:02:09.635
+sem checar a saúde
+
+00:02:10.095 --> 00:02:12.115
+daquele produto de tempos em tempos
+
+00:02:12.495 --> 00:02:15.715
+corre o mesmo risco que eu corri aqui
+
+00:02:16.095 --> 00:02:18.755
+ao final deste vídeo Vocês conseguem
+
+00:02:19.295 --> 00:02:20.995
+1º explicar porque
+
+00:02:21.360 --> 00:02:24.819
+2 dos provedores mais conhecidos de fightani
+
+00:02:25.280 --> 00:02:26.180
+via Apiai
+
+00:02:26.879 --> 00:02:27.780
+mudaram disponibilidade
+
+00:02:28.480 --> 00:02:28.980
+recentemente
+
+00:02:29.680 --> 00:02:31.140
+e o que isso significa
+
+00:02:31.440 --> 00:02:32.900
+para qualquer decisão
+
+00:02:33.599 --> 00:02:34.099
+arquitetural
+
+00:02:34.835 --> 00:02:36.935
+que dependa de 1 provedor
+
+00:02:37.235 --> 00:02:40.355
+só e 2º, descrever o processo genérico de
+
+00:02:40.355 --> 00:02:42.455
+finitane em API comercial
+
+00:02:42.755 --> 00:02:43.255
+gerenciada,
+
+00:02:43.875 --> 00:02:46.135
+os 5 passos que se repetem
+
+00:02:46.595 --> 00:02:47.095
+independente
+
+00:02:47.795 --> 00:02:48.695
+de provedor.
+
+00:02:49.850 --> 00:02:51.230
+E 3º identificar o provedor
+
+00:02:51.530 --> 00:02:54.190
+real que nós vamos utilizar nessa disciplina
+
+00:02:54.650 --> 00:02:55.710
+daqui pra frente
+
+00:02:56.090 --> 00:02:57.310
+com prova de execução
+
+00:02:57.610 --> 00:03:00.890
+real na nossa ementa nós vamos atacar o
+
+00:03:00.890 --> 00:03:01.630
+1º Bullet
+
+00:03:01.985 --> 00:03:02.485
+compreender
+
+00:03:02.785 --> 00:03:04.245
+o processo de finitane
+
+00:03:05.025 --> 00:03:05.845
+via 1
+
+00:03:06.385 --> 00:03:07.525
+equipe comercial gerenciada
+
+00:03:07.825 --> 00:03:10.645
+os próximos vídeos entra em cada etapa
+
+00:03:11.105 --> 00:03:11.765
+desse processo
+
+00:03:12.225 --> 00:03:14.084
+com código rodando de verdade
+
+00:03:14.465 --> 00:03:16.865
+aplicando esse mesmo para ir pro lado do
+
+00:03:16.865 --> 00:03:17.685
+módulo 2
+
+00:03:18.090 --> 00:03:20.830
+contra o dataset real da amplitude
+
+00:03:21.450 --> 00:03:23.150
+seguros em escala de produção
+
+00:03:23.530 --> 00:03:24.510
+e Vale nomear
+
+00:03:25.050 --> 00:03:25.630
+isso explicitamente
+
+00:03:26.730 --> 00:03:27.550
+esse módulo
+
+00:03:28.010 --> 00:03:31.070
+é a 1º metade da 2º decisão
+
+00:03:31.515 --> 00:03:33.275
+que o módulo 1.3
+
+00:03:33.275 --> 00:03:35.707
+deixou em aberto. Quando o próprio código imprimiu
+
+00:03:35.707 --> 00:03:36.655
+decisão de técnica
+
+00:03:38.955 --> 00:03:39.615
+em aberto
+
+00:03:40.555 --> 00:03:42.655
+aprovar o fine tunning responde
+
+00:03:43.194 --> 00:03:44.670
+se vale a
+
+00:03:44.970 --> 00:03:46.510
+pena mas como treinar
+
+00:03:46.970 --> 00:03:48.750
+se é em PSI gerenciada
+
+00:03:49.090 --> 00:03:49.590
+ou
+
+00:03:49.930 --> 00:03:50.430
+Lora
+
+00:03:51.130 --> 00:03:52.510
+local é decisão separada
+
+00:03:53.050 --> 00:03:55.550
+o módulo 3 mostra o caminho
+
+00:03:55.850 --> 00:03:56.910
+da equipe gerenciada
+
+00:03:57.450 --> 00:03:58.110
+na nuvem
+
+00:03:58.435 --> 00:04:01.075
+o módulo 4 mostra o caminho de Lora
+
+00:04:01.075 --> 00:04:01.575
+local
+
+00:04:02.674 --> 00:04:03.495
+a decisão
+
+00:04:03.795 --> 00:04:06.534
+só fecha de verdade depois dos 2
+
+00:04:06.834 --> 00:04:08.775
+com os 2 caminhos comparáveis
+
+00:04:09.474 --> 00:04:12.190
+lado a lado então vamos aí ao nosso
+
+00:04:12.190 --> 00:04:14.610
+assunto a respeito de finitane via
+
+00:04:14.910 --> 00:04:15.410
+Apiai
+
+00:04:15.950 --> 00:04:18.690
+antes de qualquer linha de código é interessante
+
+00:04:18.830 --> 00:04:20.130
+salientar para vocês
+
+00:04:20.990 --> 00:04:24.110
+é que Dataset pronto não é a mesma
+
+00:04:24.110 --> 00:04:26.865
+coisa que você ter 1 provedor disponível
+
+00:04:27.325 --> 00:04:29.265
+e que tudo aquilo que você é
+
+00:04:29.885 --> 00:04:31.425
+arquitetura ou realmente vai
+
+00:04:32.285 --> 00:04:34.465
+ter função ou estar disponível
+
+00:04:34.845 --> 00:04:37.425
+durante o seu trabalho e é fácil gravar
+
+00:04:37.940 --> 00:04:40.740
+muita coisa aqui assumindo que o provedor de
+
+00:04:40.740 --> 00:04:42.820
+hoje vai estar lá amanhã do mesmo jeito
+
+00:04:42.820 --> 00:04:45.699
+nesse vídeo eu vou preferir ser crítico com
+
+00:04:45.699 --> 00:04:46.199
+isso
+
+00:04:46.580 --> 00:04:49.620
+agora do que deixar vocês descobrirem isso sozinhos
+
+00:04:49.620 --> 00:04:50.520
+meses depois
+
+00:04:50.854 --> 00:04:53.574
+que o caminho que vocês aprenderam simplesmente não
+
+00:04:53.574 --> 00:04:54.794
+existe mais então
+
+00:04:55.335 --> 00:04:58.315
+vamos aqui é de volta aos fundamentos
+
+00:04:58.695 --> 00:05:00.315
+1º provedor OpenAI
+
+00:05:00.935 --> 00:05:03.354
+o selfservice Define thani deles
+
+00:05:03.730 --> 00:05:05.750
+onde qualquer conta configurava
+
+00:05:06.130 --> 00:05:06.870
+e rodavam
+
+00:05:07.250 --> 00:05:09.510
+Job de finitane direto pela epá
+
+00:05:10.050 --> 00:05:11.110
+sem contato comercial
+
+00:05:11.570 --> 00:05:12.550
+foi descontinuado
+
+00:05:13.170 --> 00:05:13.670
+recentemente
+
+00:05:14.450 --> 00:05:17.990
+contas novas já não conseguem mais habilitar finitane
+
+00:05:18.615 --> 00:05:19.115
+desde
+
+00:05:19.815 --> 00:05:21.895
+maio de 2026
+
+00:05:21.895 --> 00:05:25.275
+contas que já tinham acesso mas ficaram 60
+
+00:05:25.735 --> 00:05:26.875
+dias sem usar o
+
+00:05:27.335 --> 00:05:28.955
+recurso perderam o acesso
+
+00:05:29.415 --> 00:05:31.710
+desde julho de 2026
+
+00:05:31.870 --> 00:05:34.990
+e em janeiro de 2027
+
+00:05:34.990 --> 00:05:38.370
+o desligamento será completo para todos
+
+00:05:39.069 --> 00:05:41.009
+reparem que esse não é 1 provedor obscuro
+
+00:05:42.030 --> 00:05:44.849
+saindo do ar é a OpenAI o
+
+00:05:45.150 --> 00:05:48.935
+nome mais citado quando alguém fala de via
+
+00:05:49.195 --> 00:05:50.495
+Apiay. O
+
+00:05:52.395 --> 00:05:55.035
+deles durante anos foi o caminho padrão que
+
+00:05:55.035 --> 00:05:56.495
+qualquer time citava
+
+00:05:56.875 --> 00:06:00.495
+em tutorial, em post de blog. 2º provedor,
+
+00:06:00.795 --> 00:06:01.615
+o germinai,
+
+00:06:01.970 --> 00:06:02.630
+a equipe
+
+00:06:03.090 --> 00:06:04.630
+pública do germinai para finehane
+
+00:06:05.250 --> 00:06:06.230
+aquela que qualquer
+
+00:06:06.930 --> 00:06:09.510
+desenvolvedor acessava direto pela equipe aqui
+
+00:06:09.890 --> 00:06:14.000
+já não existe mais desde maio de 2025
+
+00:06:14.000 --> 00:06:15.650
+o germinai 1.5
+
+00:06:15.650 --> 00:06:16.630
+flash 001
+
+00:06:17.194 --> 00:06:19.134
+foi o último modelo suportado
+
+00:06:19.435 --> 00:06:22.414
+antes do desligamento ou seja dos 2 provedores
+
+00:06:22.474 --> 00:06:25.935
+mais óbvios para essa disciplina ou para qualquer
+
+00:06:25.995 --> 00:06:27.375
+uso profissional de finitane
+
+00:06:28.155 --> 00:06:29.514
+1 já fechou há mais de 1 ano
+
+00:06:29.514 --> 00:06:32.620
+o outro está fechando agora em etapas e
+
+00:06:32.620 --> 00:06:34.080
+o ponto não é OpenAI
+
+00:06:35.020 --> 00:06:37.660
+germinar são ruins é o oposto eram 2
+
+00:06:37.660 --> 00:06:41.020
+dos provedores mais utilizados do mercado e mesmo
+
+00:06:41.020 --> 00:06:41.920
+assim mudaram
+
+00:06:43.100 --> 00:06:45.294
+de disponibilidade em menos de 2 anos isso
+
+00:06:45.294 --> 00:06:46.035
+é a prova
+
+00:06:46.495 --> 00:06:47.854
+concreta de que 1 princípio que a gente
+
+00:06:47.854 --> 00:06:48.754
+já vem repetindo
+
+00:06:49.134 --> 00:06:51.634
+desde o módulo 1 quando a Camila decidiu
+
+00:06:52.095 --> 00:06:53.474
+esperar antes de treinar
+
+00:06:54.095 --> 00:06:55.474
+o saúde empresarial
+
+00:06:56.095 --> 00:06:56.914
+decisão de
+
+00:06:57.294 --> 00:06:58.034
+arquitetura que
+
+00:06:58.335 --> 00:07:00.194
+depende de infraestrutura de 3º
+
+00:07:00.610 --> 00:07:02.710
+precisa ser testada de verdade
+
+00:07:03.250 --> 00:07:05.910
+na data em que vocês forem usar
+
+00:07:06.690 --> 00:07:07.350
+não assumida
+
+00:07:07.890 --> 00:07:09.190
+a partir de 1 tutorial
+
+00:07:09.650 --> 00:07:11.030
+ou material antigo
+
+00:07:11.570 --> 00:07:12.230
+o substituto
+
+00:07:12.610 --> 00:07:13.590
+real que essa
+
+00:07:13.970 --> 00:07:15.895
+disciplina usa a partir de agora é o
+
+00:07:15.895 --> 00:07:18.155
+Vertex AI sobre a marca
+
+00:07:18.854 --> 00:07:20.794
+germinar enterprise a gente plataforma
+
+00:07:22.055 --> 00:07:23.835
+gerenciada do Google Cloud
+
+00:07:24.135 --> 00:07:24.955
+com o finitane
+
+00:07:25.655 --> 00:07:26.155
+supervisionado
+
+00:07:26.535 --> 00:07:28.250
+de verdade que eu
+
+00:07:28.550 --> 00:07:31.190
+testei ponta a ponta antes de gravar aqui
+
+00:07:31.190 --> 00:07:33.910
+esse material para vocês não é 1 provedor
+
+00:07:33.910 --> 00:07:36.250
+de 2º escolha por falta de opção
+
+00:07:36.710 --> 00:07:39.610
+é hoje 1 dos melhores caminhos gerenciados
+
+00:07:40.255 --> 00:07:41.555
+dentre os que continuam
+
+00:07:41.935 --> 00:07:42.435
+ativos
+
+00:07:42.815 --> 00:07:44.035
+com o suporte comercial
+
+00:07:44.415 --> 00:07:45.155
+e monitoramento
+
+00:07:45.535 --> 00:07:46.435
+de produção
+
+00:07:47.135 --> 00:07:49.535
+por trás e para ser justo com o
+
+00:07:49.535 --> 00:07:50.035
+mercado
+
+00:07:50.575 --> 00:07:53.775
+nem todo provedor de finehane gerenciado fechou você
+
+00:07:53.775 --> 00:07:55.475
+ainda tem outras boas opções
+
+00:07:56.780 --> 00:07:59.419
+como a EJA OpenAI I, to getter e
+
+00:07:59.419 --> 00:07:59.919
+I,
+
+00:08:00.380 --> 00:08:00.880
+fireworks,
+
+00:08:01.259 --> 00:08:01.759
+Mistral,
+
+00:08:02.060 --> 00:08:04.880
+esses ainda continuam de pé com o selfserv
+
+00:08:05.979 --> 00:08:07.905
+ativo em 2026.
+
+00:08:08.065 --> 00:08:10.625
+A escolha do vértice e ai aqui não
+
+00:08:10.625 --> 00:08:11.925
+é falta de alternativa
+
+00:08:12.225 --> 00:08:12.725
+é
+
+00:08:13.105 --> 00:08:15.425
+integração é o provedor que já conversa com
+
+00:08:15.425 --> 00:08:18.065
+o resto do estepe de nuvem que essa
+
+00:08:18.065 --> 00:08:18.565
+disciplina
+
+00:08:19.025 --> 00:08:20.565
+usa desde o armazenamento
+
+00:08:21.345 --> 00:08:22.645
+ao e a emel
+
+00:08:23.025 --> 00:08:23.525
+e
+
+00:08:23.849 --> 00:08:26.750
+sem precisar contratar peça nova de infraestrutura
+
+00:08:27.289 --> 00:08:28.270
+só para treinar
+
+00:08:28.650 --> 00:08:31.050
+do ponto de vista da Camila rede de
+
+00:08:31.050 --> 00:08:33.470
+dados e a da amplitude de seguros
+
+00:08:33.850 --> 00:08:34.589
+ela não
+
+00:08:34.890 --> 00:08:37.130
+aprova 1 provedor de finitane só porque a
+
+00:08:37.130 --> 00:08:37.630
+documentação
+
+00:08:38.274 --> 00:08:39.015
+promete recursos
+
+00:08:40.115 --> 00:08:44.435
+ela pergunta esse provedor vai estar disponível daqui
+
+00:08:44.435 --> 00:08:45.095
+a 6
+
+00:08:45.475 --> 00:08:47.895
+meses quando o time de engenharia
+
+00:08:48.274 --> 00:08:48.774
+precisar
+
+00:08:49.075 --> 00:08:52.840
+retreinar o modelo com dado novo 1 provedor
+
+00:08:52.840 --> 00:08:54.460
+que diz continua selfservice
+
+00:08:55.160 --> 00:08:57.420
+aviso prévio longo suficiente
+
+00:08:57.880 --> 00:09:00.380
+é 1 risco de continuidade operacional
+
+00:09:01.160 --> 00:09:02.460
+não só 1 detalhe
+
+00:09:03.080 --> 00:09:03.980
+técnico e é exatamente
+
+00:09:04.360 --> 00:09:07.855
+esse tipo de pergunta que separa quem escolhe
+
+00:09:07.995 --> 00:09:10.975
+provedor por hype de quem escolhe provedor
+
+00:09:11.435 --> 00:09:12.015
+por diligência
+
+00:09:13.275 --> 00:09:15.055
+Independente de qual desses provedores
+
+00:09:15.755 --> 00:09:16.495
+estiver disponível
+
+00:09:16.955 --> 00:09:18.175
+o processo de finitane
+
+00:09:18.475 --> 00:09:20.745
+via API comercial gerenciada
+
+00:09:21.149 --> 00:09:23.889
+segue a mesma forma em 5 passos.
+
+00:09:24.190 --> 00:09:25.009
+Preparar o
+
+00:09:25.389 --> 00:09:27.649
+dataset no esquema que o provedor espera,
+
+00:09:28.269 --> 00:09:31.529
+subir esse dataset, configurar o job com modelo
+
+00:09:31.550 --> 00:09:35.089
+base em hiper parâmetro, treinar de forma gerenciada
+
+00:09:35.310 --> 00:09:38.335
+na nuvem e monitorar o status até o
+
+00:09:38.335 --> 00:09:39.315
+Job terminar
+
+00:09:39.695 --> 00:09:40.755
+preparar o dataset
+
+00:09:41.135 --> 00:09:42.675
+nosso 1º passo é
+
+00:09:43.295 --> 00:09:45.075
+converter o esquema canônico
+
+00:09:45.695 --> 00:09:48.735
+de 4 Campos por exemplo que construímos no
+
+00:09:48.735 --> 00:09:50.220
+módulo 2 2
+
+00:09:50.520 --> 00:09:51.820
+instrução entrada saída
+
+00:09:52.600 --> 00:09:53.980
+meta deita para o
+
+00:09:54.360 --> 00:09:57.500
+formato exato que o provedor espera cada provedor
+
+00:09:58.040 --> 00:10:00.380
+tem ali geralmente sua própria convenção
+
+00:10:01.560 --> 00:10:02.779
+de arquivo é 1
+
+00:10:03.080 --> 00:10:04.380
+variação de 1 Jason
+
+00:10:04.935 --> 00:10:06.955
+El com papel de sistema
+
+00:10:07.735 --> 00:10:08.715
+usuário e modelo
+
+00:10:09.095 --> 00:10:11.675
+e é aqui que o esquema canônico bem
+
+00:10:11.735 --> 00:10:12.235
+definido
+
+00:10:12.695 --> 00:10:16.955
+paga o seu investimento a conversão vira 1
+
+00:10:17.255 --> 00:10:18.075
+etapa isolada
+
+00:10:18.660 --> 00:10:21.160
+não 1 reescrita do teu pipeline
+
+00:10:21.620 --> 00:10:22.120
+completo
+
+00:10:22.579 --> 00:10:24.680
+toda vez que o provedor for mudar
+
+00:10:25.459 --> 00:10:26.279
+2º passo
+
+00:10:26.740 --> 00:10:28.200
+subir o dataset
+
+00:10:28.740 --> 00:10:29.240
+normalmente
+
+00:10:29.940 --> 00:10:32.360
+significa colocar o arquivo convertido
+
+00:10:32.815 --> 00:10:36.335
+em algum tipo de bucket de armazenamento 1
+
+00:10:36.335 --> 00:10:39.315
+espaço de arquivo na nuvem do próprio
+
+00:10:39.775 --> 00:10:42.355
+provedor como 1 HD remoto compartilhado
+
+00:10:42.975 --> 00:10:43.475
+endereçável
+
+00:10:44.175 --> 00:10:45.235
+por 1 caminho próprio
+
+00:10:45.550 --> 00:10:47.330
+com permissão de acesso
+
+00:10:48.190 --> 00:10:51.310
+configurada por serviço de treino ler configurar o
+
+00:10:51.310 --> 00:10:53.410
+job é 3º passo
+
+00:10:54.110 --> 00:10:56.590
+escolher o modelo base que vai servir de
+
+00:10:56.590 --> 00:10:58.530
+ponto de partida e ajustar
+
+00:10:58.910 --> 00:10:59.570
+e perparâmetro
+
+00:11:00.435 --> 00:11:02.135
+quantas épocas de treino
+
+00:11:02.515 --> 00:11:04.375
+taxa de aprendizado tamanho
+
+00:11:04.755 --> 00:11:06.855
+de lote os nossos Bets
+
+00:11:07.235 --> 00:11:09.895
+cada provedor documento a faixa recomendada
+
+00:11:10.275 --> 00:11:10.775
+diferente
+
+00:11:11.235 --> 00:11:13.692
+mas o papel de cada hiper parâmetro é
+
+00:11:13.692 --> 00:11:16.370
+o mesmo em qualquer 1 deles Treinar,
+
+00:11:16.750 --> 00:11:17.250
+4º
+
+00:11:17.790 --> 00:11:20.210
+passo, roda de forma gerenciada
+
+00:11:20.590 --> 00:11:21.970
+na nuvem do provedor.
+
+00:11:22.510 --> 00:11:25.630
+Vocês não veem o hardware, só acompanham o
+
+00:11:25.630 --> 00:11:26.850
+status do job
+
+00:11:27.150 --> 00:11:27.650
+e
+
+00:11:28.190 --> 00:11:30.210
+monitorar, 5º passo, é
+
+00:11:30.590 --> 00:11:31.170
+justamente isso,
+
+00:11:31.585 --> 00:11:34.165
+consultar o status de maneira periódica
+
+00:11:34.785 --> 00:11:35.365
+ou receber
+
+00:11:35.985 --> 00:11:38.805
+notificação até o job sair de pendente,
+
+00:11:39.345 --> 00:11:40.965
+passar por executando
+
+00:11:41.505 --> 00:11:44.970
+e terminar em sucesso ou falha. Job com
+
+00:11:44.970 --> 00:11:47.470
+falha também é informação, hiper
+
+00:11:47.770 --> 00:11:48.990
+parâmetro mal
+
+00:11:49.450 --> 00:11:51.790
+ajustado, data set com formato inválido
+
+00:11:52.170 --> 00:11:54.270
+ou cota de projeto excedida,
+
+00:11:54.810 --> 00:11:58.490
+podem aparecer aqui dependendo do provedor e da
+
+00:11:58.490 --> 00:11:58.990
+validação
+
+00:11:59.370 --> 00:12:02.535
+que ele faz antes de alocar recurso
+
+00:12:03.075 --> 00:12:05.655
+de trem. Esse é o processo genérico
+
+00:12:06.195 --> 00:12:07.015
+de finehane
+
+00:12:07.395 --> 00:12:08.615
+em Apiay comercial
+
+00:12:09.155 --> 00:12:09.655
+gerenciada
+
+00:12:10.195 --> 00:12:13.415
+e não muda muito de provedor para provedor.
+
+00:12:13.790 --> 00:12:16.610
+O que muda é o formato de dado
+
+00:12:17.390 --> 00:12:17.890
+exato
+
+00:12:18.430 --> 00:12:20.290
+o SDK que você vai estar se utilizando
+
+00:12:20.830 --> 00:12:22.130
+os hiper parâmetros
+
+00:12:22.670 --> 00:12:24.370
+disponíveis e a superfície
+
+00:12:24.830 --> 00:12:25.490
+de monitoramento
+
+00:12:26.195 --> 00:12:29.795
+Nos próximos vídeos cada 1 dessas etapas ganha
+
+00:12:29.795 --> 00:12:31.415
+código real rodando
+
+00:12:31.715 --> 00:12:32.775
+contra o dataset
+
+00:12:33.235 --> 00:12:36.515
+da amplitude seguros que o módulo 3.2
+
+00:12:36.515 --> 00:12:39.710
+vai gerar em escala a partir do pipeline
+
+00:12:39.850 --> 00:12:41.630
+formal que o módulo 2.2
+
+00:12:42.570 --> 00:12:44.510
+validou o módulo 3.2
+
+00:12:45.370 --> 00:12:45.950
+cobre upload
+
+00:12:46.330 --> 00:12:47.150
+e acompanhamento
+
+00:12:47.690 --> 00:12:48.830
+o módulo 3.3
+
+00:12:49.570 --> 00:12:50.070
+cobre
+
+00:12:50.810 --> 00:12:52.190
+hiper parâmetro e monitoramento
+
+00:12:52.650 --> 00:12:53.630
+em profundidade
+
+00:12:54.305 --> 00:12:57.185
+e Vale já adiantar escala de tempo envolvida
+
+00:12:57.185 --> 00:12:58.324
+para ninguém estranhar
+
+00:12:58.865 --> 00:13:00.725
+quando vi isso rodando preparar
+
+00:13:01.505 --> 00:13:04.225
+e subir o dataset é rápido questão de
+
+00:13:04.225 --> 00:13:05.125
+2º a
+
+00:13:05.584 --> 00:13:08.225
+minuto Porque mesmo na escala real de produção
+
+00:13:08.225 --> 00:13:12.170
+da amplitude de seguros estamos falando de centenas
+
+00:13:12.240 --> 00:13:15.879
+de exemplos não milhões configurar o Job também
+
+00:13:15.879 --> 00:13:17.819
+é rápido é só declaração
+
+00:13:18.279 --> 00:13:19.100
+de parâmetro
+
+00:13:19.720 --> 00:13:22.519
+o tempo de verdade fica no passo de
+
+00:13:22.519 --> 00:13:23.019
+treinar
+
+00:13:23.639 --> 00:13:25.420
+mesmo Dataset pequeno
+
+00:13:25.775 --> 00:13:26.435
+né desse
+
+00:13:26.895 --> 00:13:28.035
+porte leva minutos
+
+00:13:28.735 --> 00:13:29.715
+rodando na infraestrutura
+
+00:13:30.415 --> 00:13:31.315
+gerenciada do provedor
+
+00:13:31.935 --> 00:13:33.715
+porque o processo envolve
+
+00:13:34.575 --> 00:13:37.955
+alocar recurso de treino carregar o modelo base
+
+00:13:38.095 --> 00:13:40.379
+e rodar as épocas configurados
+
+00:13:40.920 --> 00:13:41.660
+não é
+
+00:13:42.759 --> 00:13:43.259
+portanto
+
+00:13:43.560 --> 00:13:46.459
+instantâneo mesmo nessa nossa escala bastante diminuta
+
+00:13:46.920 --> 00:13:49.240
+Vale comparar essa escala de tempo com que
+
+00:13:49.240 --> 00:13:52.300
+o módulo 4 vai mostrar executando localmente
+
+00:13:53.240 --> 00:13:54.620
+minutos aqui minutos
+
+00:13:55.145 --> 00:13:57.965
+lá a diferença real não está no tempo
+
+00:13:58.105 --> 00:14:00.525
+de treino em si para deita set desse
+
+00:14:00.585 --> 00:14:03.165
+tamanho está em quem paga esse tempo
+
+00:14:03.625 --> 00:14:05.405
+fila de distro de infraestrutura
+
+00:14:06.025 --> 00:14:08.585
+compartilhada de 1 provedor ou a máquina de
+
+00:14:08.585 --> 00:14:11.960
+vocês disponível na hora guardem essa
+
+00:14:12.500 --> 00:14:14.840
+comparação porque o módulo 4 vai mensurar
+
+00:14:15.300 --> 00:14:17.320
+ela com número não só apontar
+
+00:14:17.860 --> 00:14:18.520
+essa diferença
+
+00:14:18.980 --> 00:14:21.320
+1 detalhe que vale guardar desde
+
+00:14:21.780 --> 00:14:23.940
+já o endpoint que sai no final desse
+
+00:14:23.940 --> 00:14:27.225
+processo não é o modelo pronto para sempre
+
+00:14:27.225 --> 00:14:28.685
+é 1 checkpoint específico
+
+00:14:29.225 --> 00:14:29.725
+publicado
+
+00:14:30.025 --> 00:14:30.525
+versionado
+
+00:14:31.145 --> 00:14:33.885
+treinar de novo com o dataset atualizado
+
+00:14:34.745 --> 00:14:36.605
+ou hiper parâmetro diferente
+
+00:14:37.625 --> 00:14:39.245
+gera 1 novo endpoint
+
+00:14:39.899 --> 00:14:41.839
+não atualiza o antigo
+
+00:14:43.259 --> 00:14:46.319
+silenciosamente. Isso importa pro módulo 3.5,
+
+00:14:46.540 --> 00:14:48.160
+quando a gente for tratar versionamento
+
+00:14:49.019 --> 00:14:49.839
+e documentação
+
+00:14:50.379 --> 00:14:51.600
+de modelo.
+
+00:14:52.435 --> 00:14:55.075
+O Vertix ai que vocês vão estar utilizando
+
+00:14:55.075 --> 00:14:59.015
+comigo sobre a marca germinai enterprise adent plataforma
+
+00:14:59.315 --> 00:15:01.955
+não é antiga e piá germinai é outro
+
+00:15:01.955 --> 00:15:04.375
+produto sobre a mesma marca germinai
+
+00:15:04.830 --> 00:15:06.050
+renomeado recentemente
+
+00:15:06.590 --> 00:15:08.690
+e suporta fignitane supervisionado
+
+00:15:09.390 --> 00:15:12.110
+de modelos como por exemplo germinar e 2.5
+
+00:15:12.110 --> 00:15:15.790
+flash direto pela nuvem do Google Cloud com
+
+00:15:15.790 --> 00:15:18.464
+o dataset no no banquete Job
+
+00:15:19.005 --> 00:15:22.045
+gerenciado e endpoint publicado no final e para
+
+00:15:22.045 --> 00:15:24.385
+fechar o próprio ciclo que esse vídeo
+
+00:15:25.085 --> 00:15:27.885
+abriu o germinar e 2. 5 flash usado
+
+00:15:27.885 --> 00:15:30.685
+aqui tem já o time mente anunciado pela
+
+00:15:30.685 --> 00:15:32.430
+própria Google para
+
+00:15:33.050 --> 00:15:35.690
+16 de outubro de 2026
+
+00:15:35.690 --> 00:15:38.010
+a mesma pergunta que a Camila faz de
+
+00:15:38.010 --> 00:15:38.510
+qualquer
+
+00:15:38.970 --> 00:15:41.950
+provedor vai estar disponível daqui a 6 meses
+
+00:15:42.330 --> 00:15:45.305
+tá então por isso né o processo continua
+
+00:15:45.305 --> 00:15:47.704
+o mesmo mas exemplos para vocês já vão
+
+00:15:47.704 --> 00:15:48.204
+estar
+
+00:15:48.745 --> 00:15:49.725
+utilizando de 1 outro
+
+00:15:50.345 --> 00:15:53.384
+de 1 outra versão vigente do germinai com
+
+00:15:53.384 --> 00:15:54.524
+suporte a Faitanin
+
+00:15:55.065 --> 00:15:55.565
+supervisionado
+
+00:15:56.100 --> 00:15:59.360
+o nome exato do modelo vai acabar mudando
+
+00:15:59.380 --> 00:16:01.880
+de acordo com o momento que você estiver
+
+00:16:01.940 --> 00:16:05.060
+assistindo a essas aulas a diferença que importa
+
+00:16:05.060 --> 00:16:06.839
+para quem vai usar isso em produção
+
+00:16:07.300 --> 00:16:09.380
+não só em curso é que o vértice
+
+00:16:09.380 --> 00:16:12.315
+aí já nasce integrado ao restante do sistema
+
+00:16:12.315 --> 00:16:14.415
+da Google Cloud gestão de
+
+00:16:14.875 --> 00:16:17.915
+identidade e permissão pelo próprio a emel do
+
+00:16:17.915 --> 00:16:18.415
+projeto
+
+00:16:18.955 --> 00:16:21.515
+cota e faturamento no mesmo painel de quaisquer
+
+00:16:21.515 --> 00:16:23.775
+outros serviços e o modelo treinado
+
+00:16:24.155 --> 00:16:25.375
+aparece ali registrado
+
+00:16:25.870 --> 00:16:27.970
+pronto pra ser versionado e monitorado
+
+00:16:28.510 --> 00:16:30.450
+junto com qualquer outro modelo do projeto.
+
+00:16:31.550 --> 00:16:33.650
+Isso é diferente de 1 serviço de
+
+00:16:34.510 --> 00:16:37.550
+isolado, sem integração com o restante da operação
+
+00:16:37.550 --> 00:16:39.950
+de nuvem de 1 empresa. E antes de
+
+00:16:39.950 --> 00:16:43.825
+trazer isso pra disciplina, eu executei todo o
+
+00:16:43.825 --> 00:16:47.665
+processo de verdade e vou mostrar para vocês
+
+00:16:47.665 --> 00:16:50.965
+aqui etapa por etapa foram 32
+
+00:16:51.185 --> 00:16:54.785
+exemplos de treinos sintéticos 1 dataset a parte
+
+00:16:54.785 --> 00:16:56.305
+dos 34
+
+00:16:56.305 --> 00:16:59.010
+do módulo 2 só para validar o provedor
+
+00:16:59.390 --> 00:17:02.610
+antes de qualquer dado real entrar em cena
+
+00:17:02.910 --> 00:17:04.750
+então foi 1 teste que eu fiz aqui
+
+00:17:04.750 --> 00:17:05.250
+no
+
+00:17:06.670 --> 00:17:08.210
+nosso ecossistema da Google Cloud
+
+00:17:08.510 --> 00:17:11.994
+o Job passou por pendeing depois Running terminou
+
+00:17:12.375 --> 00:17:13.835
+em estado de em
+
+00:17:14.695 --> 00:17:16.615
+28
+
+00:17:16.615 --> 00:17:17.115
+minutos
+
+00:17:17.494 --> 00:17:18.535
+e 32
+
+00:17:18.535 --> 00:17:19.035
+segundos.
+
+00:17:19.415 --> 00:17:20.234
+Custo estimado,
+
+00:17:20.695 --> 00:17:21.994
+menos de 1 centavo de dólar.
+
+00:17:23.175 --> 00:17:23.675
+Publicado
+
+00:17:24.775 --> 00:17:27.020
+ao final, pronto pra receber
+
+00:17:27.400 --> 00:17:27.900
+chamada
+
+00:17:28.200 --> 00:17:29.020
+de inferência.
+
+00:17:29.320 --> 00:17:31.260
+Nessa disciplina nós estamos falando de
+
+00:17:31.560 --> 00:17:35.420
+completo, 1 dataset passando pela conversão de Schema,
+
+00:17:35.640 --> 00:17:39.020
+upload pro bucket funcionando sem erro de permissão,
+
+00:17:39.365 --> 00:17:40.665
+o job aceitando
+
+00:17:40.965 --> 00:17:43.545
+os hiper parâmetros configurados sem rejeitar
+
+00:17:44.005 --> 00:17:45.865
+nenhum e status reportado
+
+00:17:46.325 --> 00:17:48.105
+pela API e batendo exatamente
+
+00:17:48.485 --> 00:17:49.465
+com o que aparecia
+
+00:17:49.925 --> 00:17:51.545
+no console do Google Cloud,
+
+00:17:52.165 --> 00:17:52.825
+sem divergências.
+
+00:17:53.560 --> 00:17:56.280
+Nenhum desses 4 pontos pode ser garantido por
+
+00:17:56.280 --> 00:17:57.340
+qualquer documentação,
+
+00:17:58.120 --> 00:18:00.280
+cada 1 é 1 lugar onde a diferença
+
+00:18:00.280 --> 00:18:02.140
+entre o o que o provedor
+
+00:18:02.680 --> 00:18:04.600
+promete e o que ele realmente faz e
+
+00:18:04.600 --> 00:18:05.100
+aparece
+
+00:18:05.400 --> 00:18:07.955
+na prática. E é justamente aí que eu
+
+00:18:07.955 --> 00:18:10.934
+quero checar e quero trazer também pra vocês
+
+00:18:11.315 --> 00:18:12.215
+nessa disciplina.
+
+00:18:12.674 --> 00:18:15.715
+Isso reconecta com o nosso de governança que
+
+00:18:15.715 --> 00:18:17.315
+o módulo 1.2
+
+00:18:17.315 --> 00:18:18.054
+já aplicou.
+
+00:18:18.370 --> 00:18:20.070
+Mudar de provedor não
+
+00:18:20.370 --> 00:18:23.909
+dispensa checar base legal e de PA novamente,
+
+00:18:24.130 --> 00:18:27.270
+só porque o provedor anterior já tinha sido
+
+00:18:27.409 --> 00:18:27.909
+aprovado.
+
+00:18:28.610 --> 00:18:31.250
+No nosso exemplo, né, Vertix reais sobre o
+
+00:18:31.250 --> 00:18:33.845
+Google Cloud, é 1 provedor diferente do que
+
+00:18:33.845 --> 00:18:36.424
+seria Open AI, ou até mesmo a própria
+
+00:18:36.725 --> 00:18:37.865
+germinai API,
+
+00:18:38.245 --> 00:18:40.825
+com contrato de processamento de dado próprio,
+
+00:18:41.365 --> 00:18:44.245
+né, e é interessante que sempre que possível
+
+00:18:44.245 --> 00:18:47.220
+você possa checar isso. Então checar isso caso
+
+00:18:47.220 --> 00:18:50.040
+a caso não assumir 1 aprovação anterior
+
+00:18:50.580 --> 00:18:51.720
+transferida continua valendo
+
+00:18:52.100 --> 00:18:54.200
+mesmo quando o motivo da troca é descontinuação
+
+00:18:54.420 --> 00:18:55.160
+de mercado
+
+00:18:55.460 --> 00:18:58.500
+não 1 escolha ativa com a correção de
+
+00:18:58.500 --> 00:19:00.680
+mercado feita e o provedor confirmado
+
+00:19:01.135 --> 00:19:02.355
+no próximo vídeo
+
+00:19:02.735 --> 00:19:04.015
+módulo 3.2,
+
+00:19:04.015 --> 00:19:05.315
+a gente gera o dataset
+
+00:19:05.615 --> 00:19:06.355
+real da amplitude
+
+00:19:06.735 --> 00:19:08.995
+alto e também da saúde empresarial
+
+00:19:09.455 --> 00:19:10.355
+em escala,
+
+00:19:10.655 --> 00:19:13.950
+converte pro formato que o vérx AI espera,
+
+00:19:14.190 --> 00:19:14.929
+sobe de
+
+00:19:15.389 --> 00:19:17.649
+verdade e acompanha o job de treino rodando
+
+00:19:18.110 --> 00:19:20.669
+passo a passo na tela eu sou a
+
+00:19:20.669 --> 00:19:23.330
+estão Lopes vida longa e Próspera
+
+00:19:23.710 --> 00:19:25.730
+te vejo no próximo vídeo

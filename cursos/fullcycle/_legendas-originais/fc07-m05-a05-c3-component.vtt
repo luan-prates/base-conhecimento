@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:28.400
+Bom, pessoal, e agora que nós passamos da parte de container, a gente vai agora mergulhar um pouco mais em relação à parte de componentes. Então, o que esse C3 faz? Um, ele organiza cada container em módulos, pacotes ou camadas. Depende de como você vai chamar e depende do tipo do seu sistema.
+
+2
+00:00:28.400 --> 00:00:43.770
+ele vai deixar claro onde estão as responsabilidades. Então, ele auxilia os desenvolvedores a manterem a coesão e reduzirem o acoplamento. E o porquê que eu estou dizendo isso, galera? Porque, até agora, se você olhar,
+
+3
+00:00:43.910 --> 00:01:13.660
+Isso aqui era como se fosse uma black box, uma caixa preta, onde eu sei o que isso faz, mas eu não tenho os detalhes de aqui dentro, de como que esses caras se comunicam para que esse rate limiting funcione, tá? Então, nesse caso aqui, perceba que eu tenho um serviço HTTP. Então, se eu olhar aqui e falar, ok, eu tenho o meu serviço HTTP, que é um container. Então, perceba, esse cara azul agora, que é um container,
+
+4
+00:01:13.660 --> 00:01:37.720
+ele virou esse cara aqui expandido, ou seja, isso aqui é o que está dentro do nosso container referente ao nosso rate limiter, tá? E aqui como é que ele funciona então, os componentes do nosso rate limiter? A gente tem aqui o middleware HTTP, ou seja, esse middleware vai ser chamado toda vez que bater qualquer coisa dentro do nosso servidor HTTP, legal?
+
+5
+00:01:37.720 --> 00:02:04.670
+ele vai extrair a chave via KeyFunk, no final das contas, ou seja, a chave nesse caso do RateLimiter é, vou ver se o cara está num determinado IP, vou ver se ele está num determinado plano, vou tentar entender quem é esse cara, ou seja, a gente tem que identificar. Então, esse componente vai extrair, vai chamar o RateLimiter, vai checar
+
+6
+00:02:04.670 --> 00:02:30.810
+se a pessoa tem acesso ou não, e vai escrever e retornar no header a resposta. Beleza? Então, é basicamente isso. Ou seja, o cara central no nosso rate limiter, de forma geral, o componente principal, é o HTTP middleware. Porque esse middleware vai precisar usar um monte de componente para que, no final, vai ser ele que vai falar
+
+7
+00:02:30.810 --> 00:02:49.760
+se o cara vai poder acessar aquela requisição ou não, caso ele tenha atingido um determinado limite. Se você perceber, ele extrai a chave via keyfunc, ele chama o rate limiter, ele checa e escreve os headers da resposta. Então, baseado nisso, olha só que interessante.
+
+8
+00:02:50.330 --> 00:03:19.710
+ele precisa fazer uma verificação aqui nesse nosso caso. Então, para eu fazer isso, eu preciso de um Key Extractor. Ou seja, vai ser algo que nesse momento ele vai me ajudar a entender qual é o tipo de chave que eu vou utilizar. Ou seja, pode ser uma chave de API, pode ser uma Key, um API Token, pode ser um IP ou pode ser um Tenant, porque esse nosso Rate Limiter é um Multi-Tenant.
+
+9
+00:03:19.710 --> 00:03:42.430
+a partir de uma determinada requisição, tá? Outra coisa que esse cara vai fazer é ele vai bater na API pública do Rate Limiter. E quando eu falo API pública, pessoal, eu não estou falando que é uma API externa de outro sistema, tá? API, no final das contas, significa Application Program Interface, ou seja, é uma interface para você falar
+
+10
+00:03:42.430 --> 00:04:09.110
+em qualquer tipo de aplicação. Então, eu tenho API internas no meu sistema, que normalmente são os contratos que eu faço através das minhas interfaces. Então, o que acontece é o seguinte, o meu middleware HTTP vai, no final das contas, bater nesse meu rate limiter, porque ele tem uma API pública para eu acessar, e faz a chamada e entende a checagem dos limites. O grande ponto é que, para esse rate limiter funcionar,
+
+11
+00:04:09.110 --> 00:04:36.820
+existe a estratégia que a gente vai utilizar. E nesse caso aqui, ele vai orquestrar essa decisão. Ou seja, a gente tem um strategy engine. Ou, no final das contas, a gente trabalha com um pattern de strategy, alguma coisa desse tipo, porque essa estratégia vai depender do quê? No final das contas, se esse rate limiter vai utilizar fixed window ou token bucket com paridade entre os modos. O que isso significa?
+
+12
+00:04:36.820 --> 00:04:54.110
+que o meu Rate Limiter tem duas estratégias. Então, aqui, nesse momento, eu vou verificar qual é a estratégia. Porque se for janela fixa, o comportamento é um. Se for token bucket, também o comportamento é outro. Beleza? E se você olhar aqui, especificamente nesse caso,
+
+13
+00:04:54.110 --> 00:05:22.090
+o que que eu acabei pedindo pra colocar no prompt, tá? Se você olhar a nossa FDD, o Feature Design Doc, aqui eu pedi pra ele justificar, ou seja, fazer grounding, da onde que vem essa informação. Então, nesse caso aqui, eu falei, ó, na sessão 5, lá do meu Feature Design Doc, tá, que eu vou escrever nos headers, e são esses quatro itens que vai pro nosso, pros três itens que vai no header aqui pra gente, tá?
+
+14
+00:05:22.090 --> 00:05:25.260
+Outro ponto importante também é que...
+
+15
+00:05:26.070 --> 00:05:53.090
+Eu tenho esse meu Strategy Engine, ele também vai ler e atualizar o estado, e eu tenho um adaptador de storage. Por quê? Porque eu posso utilizar isso de forma... Eu posso usar isso de forma compartilhada, um estado compartilhado com outros sistemas e etc., um estado externo. Nesse caso, eu uso o Redis, ou seja, eu trabalho de forma distribuída.
+
+16
+00:05:53.360 --> 00:06:15.870
+Ou eu tenho aqui memória local com locks por via de chave, back-end, Redis, via script Lua. Eu tenho essas duas opções, tá? E aqui, ó, eu tenho a seção onde é falado sobre essas formas que estão sendo utilizadas. Ou seja, memória é um lock por chave, Redis é um script Lua pra atomicidade em variança, paridade entre os comportamentos entre ambos.
+
+17
+00:06:15.870 --> 00:06:38.260
+A paridade, depois a gente vai falar sobre isso, de qualquer forma. Mas a ideia aqui, inclusive, é que eu não vou ficar explicando o sistema pra vocês. Eu só tô querendo mostrar pra vocês como que começa a ficar mais simples você entender um sistema olhando os componentes que ele acaba tendo ali dentro. E por isso que é o C3 de component, tá? E aqui mostra o que tá fora
+
+18
+00:06:38.260 --> 00:06:55.460
+do nosso serviço HTTP desses componentes, mas são utilizados, que é o Prometheus, OpenTelemetry, etc. Aqui tem uma legendinha, então, né? O component, que é o nosso componente aqui dentro, mas se você olhar aqui, é external container, ou seja, esse cara aqui é um container.
+
+19
+00:06:55.460 --> 00:07:17.890
+Isso aqui é um container. Perceba que eu não estou mostrando os componentes do Redis, não estou mostrando os componentes do OpenTelemetry e nem do Prometheus, tá? Eu estou, na realidade, mostrando os componentes apenas do meu RateLimiter, que está dentro de um serviço HTTP. E esse serviço HTTP aqui, nesse caso, é o nosso container.
+
+20
+00:07:17.890 --> 00:07:33.510
+Beleza? Então, essa que é a ideia aqui do C3. Mostrar o que tem dentro. Você abre essa caixa aqui, nesse formato, para que você consiga entender. Beleza? E, então, próximo vídeo vamos falar sobre o C4.
+

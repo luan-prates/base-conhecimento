@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:03.300
+Bom, pessoal, o que a gente estava falando, então,
+
+2
+00:00:03.340 --> 00:00:06.300
+é que o grande ponto em relação a um RAG é
+
+3
+00:00:06.300 --> 00:00:09.520
+que a gente tem que conseguir trazer as informações úteis.
+
+4
+00:00:09.540 --> 00:00:11.620
+A gente tem que evitar trazer o ruído.
+
+5
+00:00:11.700 --> 00:00:14.980
+Uma das formas importantes aqui é entender a intenção
+
+6
+00:00:14.980 --> 00:00:20.060
+do usuário para que nós consigamos fazer um planejamento, vamos dizer assim,
+
+7
+00:00:20.220 --> 00:00:24.560
+e trazer e mandar as informações corretas para
+
+8
+00:00:24.560 --> 00:00:27.700
+que a busca seja feita da melhor forma possível.
+
+9
+00:00:28.050 --> 00:00:29.770
+da forma mais aproveitável possível.
+
+10
+00:00:30.070 --> 00:00:34.090
+E por isso que utilizar os filtros certos ajudam,
+
+11
+00:00:34.110 --> 00:00:38.730
+por isso que reescrever a pergunta do usuário baseada na intenção dele ajuda.
+
+12
+00:00:39.110 --> 00:00:42.090
+Então, existem diversas coisas que podem fazer
+
+13
+00:00:42.090 --> 00:00:46.770
+com que a resposta venha sem ruído.
+
+14
+00:00:47.010 --> 00:00:49.550
+Eu tenho aqui um exemplo muito claro.
+
+15
+00:00:49.980 --> 00:00:53.060
+Antes de a gente entrar no chat e falar sobre o Query Planner,
+
+16
+00:00:53.140 --> 00:00:54.720
+que é a grande, entre aspas,
+
+17
+00:00:54.720 --> 00:00:56.660
+estrela dessa aula, vamos dizer assim, tá?
+
+18
+00:00:56.940 --> 00:01:00.680
+O que acontece é o seguinte, eu tenho um exemplo aqui, tá?
+
+19
+00:01:01.240 --> 00:01:04.160
+Que eu vou fazer uma busca, perceba que eu estou no Retrieve,
+
+20
+00:01:04.220 --> 00:01:06.460
+não estou nem usando o chat, tá? Onde eu pergunto,
+
+21
+00:01:06.460 --> 00:01:08.480
+quais são as janelas de manutenção?
+
+22
+00:01:09.040 --> 00:01:13.980
+E eu estou falando que o tipo de documento é um documento da empresa e o top K,
+
+23
+00:01:14.180 --> 00:01:15.680
+né? Ou seja, a...
+
+24
+00:01:16.780 --> 00:01:20.220
+O recall dele aqui vai ser três, ou seja, vai trazer três documentos.
+
+25
+00:01:20.360 --> 00:01:22.560
+Então, o que vai acontecer aqui, se a gente olhar?
+
+26
+00:01:25.020 --> 00:01:28.620
+Esses três documentos que vieram, se você perceber, são informações da empresa,
+
+27
+00:01:28.760 --> 00:01:31.460
+o atendimento e o financeiro, que funcionam de segunda a sexta.
+
+28
+00:01:32.080 --> 00:01:35.280
+Informações da empresa, consolidação de plataformas,
+
+29
+00:01:35.280 --> 00:01:38.480
+relatórios de conformidade, foco em manutenção.
+
+30
+00:01:38.900 --> 00:01:42.460
+E o outro documento, informações da empresa, ajudar o time de engenharia.
+
+31
+00:01:42.680 --> 00:01:45.280
+Cara, isso não tem nada a ver, essa resposta,
+
+32
+00:01:45.320 --> 00:01:48.610
+com janela de manutenção. E por que isso acontece?
+
+33
+00:01:49.270 --> 00:01:52.230
+Porque a pergunta que eu fiz foi certa,
+
+34
+00:01:52.270 --> 00:01:55.130
+mas o tipo de documento que ele pegou foi errado.
+
+35
+00:01:55.330 --> 00:02:00.370
+Se eu colocar o documento aqui que é SLA, agora minha resposta já vai ser diferente.
+
+36
+00:02:01.130 --> 00:02:07.270
+Tempo de resposta, tempo de contorno, tempo de resolução. Então aqui...
+
+37
+00:02:07.460 --> 00:02:12.320
+As minhas respostas já têm a ver com a pergunta em relação à janela de manutenção.
+
+38
+00:02:12.620 --> 00:02:15.200
+Manutenção programada, são comunicados com antecedência,
+
+39
+00:02:15.260 --> 00:02:16.900
+ou seja, ele está trazendo a resposta.
+
+40
+00:02:17.240 --> 00:02:21.120
+O grande ponto aqui é que quando o usuário faz uma pergunta,
+
+41
+00:02:21.400 --> 00:02:27.690
+o ponto é, como que eu vou entender qual tipo de documento ele está falando?
+
+42
+00:02:27.910 --> 00:02:33.550
+Como que eu vou conseguir evitar que venha esse monte de ruído que a gente acabou...
+
+43
+00:02:33.690 --> 00:02:36.850
+trabalhando ali, tá? Então, por conta disso,
+
+44
+00:02:37.090 --> 00:02:39.130
+o que a gente fez? Eu vou mostrar primeiro,
+
+45
+00:02:39.350 --> 00:02:41.050
+depois a gente fala de código, tá?
+
+46
+00:02:41.090 --> 00:02:43.310
+Porque daí vai ficar mais fácil de a gente entender.
+
+47
+00:02:43.590 --> 00:02:45.350
+O que vai acontecer aqui vai ser o seguinte.
+
+48
+00:02:45.690 --> 00:02:51.360
+Eu vou usar aqui pra gente o nosso Python,
+
+49
+00:02:51.940 --> 00:02:56.180
+menos m, app.reg, chat,
+
+50
+00:02:56.860 --> 00:02:59.400
+menos menos debug. O debug vai ajudar a gente aqui.
+
+51
+00:03:00.510 --> 00:03:02.150
+O que acontece é o seguinte.
+
+52
+00:03:02.680 --> 00:03:09.440
+Se eu perguntar assim, por exemplo, e se der problema grave
+
+53
+00:03:10.020 --> 00:03:11.200
+no enterprise?
+
+54
+00:03:12.570 --> 00:03:14.750
+Certo? Então, aqui está a minha pergunta.
+
+55
+00:03:15.280 --> 00:03:18.340
+O que vai acontecer agora aqui? Vamos lá.
+
+56
+00:03:19.940 --> 00:03:22.460
+Vou subir aqui porque no debug eu estou trazendo
+
+57
+00:03:22.460 --> 00:03:26.170
+um monte de coisa aqui para você ver. Vamos lá.
+
+58
+00:03:26.730 --> 00:03:31.360
+Então, olha. Antes de eu consultar banco de dados ou fazer qualquer coisa,
+
+59
+00:03:31.540 --> 00:03:37.560
+eu estou passando para uma etapa de planejamento dessa pergunta que o usuário fez.
+
+60
+00:03:38.060 --> 00:03:41.220
+Então, o que ele fez aqui? Olha só que interessante.
+
+61
+00:03:41.600 --> 00:03:45.120
+Ele reescreveu a pergunta chamada O que acontece se
+
+62
+00:03:45.120 --> 00:03:47.480
+ocorrer um problema grave no plano enterprise?
+
+63
+00:03:50.820 --> 00:03:51.820
+Doctypes aqui.
+
+64
+00:03:52.360 --> 00:03:55.070
+SLA e plan. Porque, pelo jeito,
+
+65
+00:03:55.210 --> 00:03:58.470
+ele está buscando documentos que ele pode achar que podem estar em documentos
+
+66
+00:03:58.470 --> 00:04:01.990
+de plano e documentos que podem estar em relação à SLA.
+
+67
+00:04:02.310 --> 00:04:05.490
+Qual tipo de plano isso significa? É um enterprise.
+
+68
+00:04:05.910 --> 00:04:10.710
+Quais termos exatos que eu posso utilizar para uma busca?
+
+69
+00:04:11.110 --> 00:04:14.150
+Problema grave e enterprise, certo?
+
+70
+00:04:14.730 --> 00:04:16.230
+Preciso de clarificação?
+
+71
+00:04:16.760 --> 00:04:21.140
+Falso. Eu fiquei com alguma dúvida em relação a essa pergunta.
+
+72
+00:04:21.200 --> 00:04:24.080
+Será que o modelo consegue responder com essa pergunta?
+
+73
+00:04:24.880 --> 00:04:28.500
+E a search query, no final das contas, vai ser o quê?
+
+74
+00:04:28.580 --> 00:04:32.600
+O que acontece se ocorrer um problema grave no plano enterprise?
+
+75
+00:04:34.000 --> 00:04:35.520
+Problema grave enterprise.
+
+76
+00:04:36.100 --> 00:04:37.320
+Então, se você perceber,
+
+77
+00:04:37.440 --> 00:04:40.000
+eu trouxe a pergunta e mais aqui
+
+78
+00:04:40.000 --> 00:04:44.560
+também os termos exatos aqui para a busca.
+
+79
+00:04:45.150 --> 00:04:49.150
+Quais são os filtros que eu utilizei? O Tenant é FCIA,
+
+80
+00:04:49.310 --> 00:04:53.990
+o produto é FCIA Cloud, o status está publicado,
+
+81
+00:04:54.030 --> 00:05:00.410
+o Doctype é SLA ou plano, e o plano é Enterprise ou todos os outros aqui,
+
+82
+00:05:00.550 --> 00:05:02.790
+de forma geral, mas ele vai focar aqui no Enterprise.
+
+83
+00:05:03.090 --> 00:05:05.730
+Então, se você perceber, esse cara aqui,
+
+84
+00:05:05.830 --> 00:05:10.470
+no final das contas, é uma classe, um Pidentic Class que vai ser nutrido.
+
+85
+00:05:10.800 --> 00:05:14.980
+Baseado numa chamada que a gente vai fazer no modelo, com uma instrução de prompt,
+
+86
+00:05:15.180 --> 00:05:19.880
+para ele preencher essas perguntas. Qual vai ser a pergunta normalizada?
+
+87
+00:05:20.240 --> 00:05:21.760
+Quais são os tipos de documento?
+
+88
+00:05:21.760 --> 00:05:23.860
+Qual é o plano? Quais são os termos exatos?
+
+89
+00:05:24.080 --> 00:05:27.140
+Precisa de clarificação? Então, isso aqui é uma coisa.
+
+90
+00:05:27.480 --> 00:05:31.040
+Uma vez que ele tem esse plano, o que vai acontecer?
+
+91
+00:05:31.280 --> 00:05:35.680
+A pergunta vai parar no prompt, certo?
+
+92
+00:05:36.360 --> 00:05:39.640
+Trazendo apenas os documentos agora que fazem sentido.
+
+93
+00:05:40.160 --> 00:05:43.180
+Plano Enterprise, do tipo plan, aqui para a gente.
+
+94
+00:05:44.760 --> 00:05:51.700
+Plano Enterprise, perguntas frequentes, provavelmente session, governança de dados.
+
+95
+00:05:51.960 --> 00:05:53.900
+Então, aqui, se você começa a perceber,
+
+96
+00:05:54.260 --> 00:05:57.920
+ele já vai começar a trazer as perguntas referentes
+
+97
+00:05:57.920 --> 00:06:00.360
+àsquelas informações que ele achou mais relevante.
+
+98
+00:06:00.800 --> 00:06:02.000
+E aqui está a pergunta,
+
+99
+00:06:02.060 --> 00:06:04.140
+no plano Enterprise, para problemas críticos P1,
+
+100
+00:06:04.240 --> 00:06:06.620
+o suporte 24 por 7, e respondeu aqui.
+
+101
+00:06:06.740 --> 00:06:08.500
+E aqui está a source que ele utilizou.
+
+102
+00:06:08.750 --> 00:06:14.160
+Ele nem trouxe a de outra opção, como,
+
+103
+00:06:14.380 --> 00:06:19.180
+sei lá, de SLA, mas eu também trouxe poucos chunks, né? Eu poderia ter pedido para,
+
+104
+00:06:19.220 --> 00:06:21.380
+em vez de trazer cinco opções, poderia ter trazido dez.
+
+105
+00:06:21.680 --> 00:06:24.780
+Mas a grande questão aqui, que eu quero que você perceba,
+
+106
+00:06:24.880 --> 00:06:30.900
+é esse planejamento extra que foi feito, tá? Antes de mandar a pergunta,
+
+107
+00:06:31.120 --> 00:06:33.320
+porque agora as coisas ficam um pouco mais fáceis.
+
+108
+00:06:33.480 --> 00:06:37.700
+Olha só que interessante agora aqui. Se eu perguntar assim,
+
+109
+00:06:40.380 --> 00:06:44.680
+como funciona o suporte no plano da empresa.
+
+110
+00:06:47.850 --> 00:06:49.390
+Olha só o que ele responde.
+
+111
+00:06:49.470 --> 00:06:52.270
+Você poderia especificar qual plano da empresa se refere?
+
+112
+00:06:52.550 --> 00:06:53.850
+Starter, Pro ou Enterprise?
+
+113
+00:06:54.330 --> 00:06:57.530
+O que aconteceu aqui? A pergunta ficou assim,
+
+114
+00:06:57.590 --> 00:07:00.930
+como funciona o suporte do plano na empresa específica?
+
+115
+00:07:02.600 --> 00:07:07.720
+E aqui os Doctypes, como SLA e Plano. Qual é o plano? Eu não sei o plano,
+
+116
+00:07:07.800 --> 00:07:11.970
+então o plano veio como None aqui. Quais termos exatos? Suporte.
+
+117
+00:07:13.360 --> 00:07:15.260
+Precisa de clarificação? Sim.
+
+118
+00:07:15.800 --> 00:07:17.960
+Por quê? Porque essa pergunta é ambígua,
+
+119
+00:07:18.000 --> 00:07:19.540
+eu não sei de qual plano o cara está falando.
+
+120
+00:07:19.840 --> 00:07:24.320
+E aí o search query fica, como funciona o suporte no plano da empresa específica?
+
+121
+00:07:24.320 --> 00:07:26.440
+Por que ele colocou específico aqui?
+
+122
+00:07:27.000 --> 00:07:30.800
+Porque o plano que eu trouxe foi muito abrangente,
+
+123
+00:07:30.900 --> 00:07:32.740
+então eu quero trazer especificamente.
+
+124
+00:07:33.300 --> 00:07:37.580
+E aí, aqui são os filtros que eu acabei utilizando aqui nesse caso.
+
+125
+00:07:37.780 --> 00:07:41.560
+Então a resposta... Como o needs clarification é true,
+
+126
+00:07:41.680 --> 00:07:45.320
+vai ser, você poderia especificar qual plano da empresa você se refere?
+
+127
+00:07:45.560 --> 00:07:47.120
+Por que falou especificar?
+
+128
+00:07:47.200 --> 00:07:50.180
+Porque na pergunta eu reescrevi como específico,
+
+129
+00:07:50.180 --> 00:07:52.520
+porque eu preciso saber qual é o documento. E aí,
+
+130
+00:07:52.560 --> 00:07:54.800
+como ele sabe os tipos de plano que eu tenho,
+
+131
+00:07:54.880 --> 00:07:57.420
+ele trouxe aqui para mim as informações.
+
+132
+00:07:57.800 --> 00:08:00.800
+E aí eu posso colocar, ah, o plano Enterprise.
+
+133
+00:08:02.040 --> 00:08:06.880
+E aí ele traz as respostas. Eu posso perguntar aqui também,
+
+134
+00:08:07.120 --> 00:08:08.900
+sei lá,
+
+135
+00:08:09.340 --> 00:08:12.000
+O que acontece se eu
+
+136
+00:08:12.000 --> 00:08:14.240
+ultrapassar a
+
+137
+00:08:14.240 --> 00:08:20.300
+cota de ingestão?
+
+138
+00:08:24.420 --> 00:08:27.120
+Olha só o que vai acontecer aqui agora. Vamos lá.
+
+139
+00:08:28.420 --> 00:08:31.620
+Se você olhar o nosso planner, vamos aqui para cima.
+
+140
+00:08:32.260 --> 00:08:36.280
+Olha o que ele trouxe. O que acontece se eu ultrapassar a cota de ingestão?
+
+141
+00:08:36.300 --> 00:08:38.560
+Olha como ele trouxe aqui para a gente.
+
+142
+00:08:38.760 --> 00:08:43.440
+O que acontece se eu ultrapassar a cota de ingestão no FCIA? A AI.
+
+143
+00:08:44.000 --> 00:08:47.740
+Docs. Pode ser produto, pode ser pólise, pode ser plano. Qual plano?
+
+144
+00:08:48.000 --> 00:08:52.940
+Não sabe, não fala qual plano específico. Precisa de clarificação? Não,
+
+145
+00:08:52.960 --> 00:08:55.640
+porque tem uma cota de ingestão e ultrapassar.
+
+146
+00:08:55.720 --> 00:08:59.420
+E a busca vai ser o que acontece se eu ultrapassar a cota de ingestão no FCA.
+
+147
+00:09:00.310 --> 00:09:04.210
+E aqui ele vai trazer os chunks e depois vai
+
+148
+00:09:04.210 --> 00:09:07.650
+gerar a resposta e vai trazer de quais os documentos.
+
+149
+00:09:07.900 --> 00:09:09.700
+que ele trouxe essa opção.
+
+150
+00:09:09.820 --> 00:09:14.760
+Então, esse tipo de coisa é algo importante. Se eu perguntar,
+
+151
+00:09:14.780 --> 00:09:23.120
+Sei lá, qual a capital da França, ele vai colocar,
+
+152
+00:09:23.220 --> 00:09:25.120
+Não encontrei informação suficiente na base de
+
+153
+00:09:25.120 --> 00:09:26.560
+conhecimento para responder com segurança.
+
+154
+00:09:27.460 --> 00:09:30.600
+E o que acontece no final das contas aqui?
+
+155
+00:09:30.940 --> 00:09:35.680
+Ele vai fazer uma query falando qual é a capital da França.
+
+156
+00:09:35.780 --> 00:09:39.300
+Ele não mudou nada. Tem algum tipo de documento? Não. Tem algum plano? Não.
+
+157
+00:09:40.000 --> 00:09:43.720
+Temos... Exato, capital França. Precisa de clarificação? Falso.
+
+158
+00:09:43.760 --> 00:09:45.000
+Qual é a capital da França?
+
+159
+00:09:45.040 --> 00:09:47.720
+Capital França. Tipo assim, ele vai buscar nos documentos e não vai achar nada,
+
+160
+00:09:47.840 --> 00:09:51.440
+Então ele não trouxe um nível de confiança para responder. Então,
+
+161
+00:09:51.500 --> 00:09:55.920
+Isso aqui é o funcionamento da ideia desse cara.
+
+162
+00:09:56.250 --> 00:09:58.510
+No próximo vídeo eu vou mostrar um pouco de código
+
+163
+00:09:58.510 --> 00:10:00.050
+aqui para vocês de como isso foi feito,
+
+164
+00:10:00.170 --> 00:10:01.190
+Mas lembre-se,
+
+165
+00:10:01.210 --> 00:10:05.350
+O ponto que eu quero mais trazer aqui para você é que você entenda a ideia,
+
+166
+00:10:05.530 --> 00:10:07.950
+Porque o código aí vai ser muito específico para
+
+167
+00:10:07.950 --> 00:10:10.410
+cada tipo de sistema que você está desenvolvendo,
+
+168
+00:10:10.450 --> 00:10:11.890
+Tá? Então, vamos nessa!
+

@@ -1,0 +1,33 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "APIs de IA Generativa e Prompt Engineering"
+modulo: "Módulo 02"
+aula: 3
+titulo: "CRIANDO ESTRUTURA INICIAL DE NODES E EDGES NO LANGCHAIN"
+formato: video
+duracao: "05:59"
+status: transcrita
+video_id: "69a045e4938d7f4860f4b5c3"
+temas: []
+---
+
+# CRIANDO ESTRUTURA INICIAL DE NODES E EDGES NO LANGCHAIN
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [APIs de IA Generativa e Prompt Engineering](../d02-apis-de-ia-generativa-e-prompt-engineering.md) › [Módulo 02](d02-m02.md)
+
+← [GERENCIANDO ESTADOS EM FLUXOS, USANDO LANGGRAPH STUDIO, EXPONDO O PROJETO COMO WEB API](../m02/d02-m02-a02-gerenciando-estados-em-fluxos-usando-langgraph.md) · [CRIANDO PIPELINE COMPLETO COM FLUXOS CONDICIONAIS E TESTES AUTOMATIZADOS](../m02/d02-m02-a04-criando-pipeline-completo-com-fluxos-condicionais.md) →
+
+## Transcrição
+
+**[00:07]** Então agora que você já entendeu o processo eu vou criar primeiro aqui o nosso e identificar entend node ponto TS e aí dentro dele a gente vai ter aí a nossa função pra gente poder identificar realmente a intenção do cliente né então vou colocar 1 function identificar ententh vai ter o state lembra o state é sempre aquele graph stage que a gente estava usando lá aqui a gente só coloca como type para não dar problema ele sempre retorna 1 graph state beleza então o que que a gente já pode fazer aqui a gente vai pegar o nosso input que vai ser de dentro do state messages e a gente sempre pega a última mensagem que tá lá né então vai ser o let menos 1 ponto text se por alguma razão não vi nada a gente passa vazio ele falou que pode ser 1 defined aqui então só vou colocar aqui o nosso opcional aqui beleza a primeira coisa que eu quero fazer com esse Identify aí é saber se ele é o percase lowcase ou outra opção então vai ser 1 input lower que vai ser igual ao nosso input.lowercase só pra gente de repente ver como que faz o processo de cada 1 né? Então o command vai ser do nosso graph stage do tipo annom na verdade tipo command certo? E eu já vou definir ele como anón de início né? E aí a gente pode fazer 1 negócio bem bobinho aqui né? Então se o input laure ponto includes upper então nosso comanche vai ser quem? Vai ser o up case. Senão, na verdade tem que definir como LED aqui né?
+
+**[01:45]** Lembrando é só pra gente entender o fluxo condicional do nosso projeto né? Includes laure ah mesmo esquema, copia e cola aí laure case e aí se for 1, se se ele não identificar nenhum ele vai manter o One non aqui e é isso. E a gente só retorna então, passa sempre o stage, vou passar o comand e vou passar o nosso output que vai ser na verdade o nosso input a Eric por que você não tá passando lowcase porque aqui eu estou fingindo que eu tô rodando vários processamento para poder entender qual que é o próximo nó pra gente entender o que que é 1 nó condicional Então tá lá no nosso graph agora ao invés de usar esse cara que eu posso deixar até comentado pra você poder entender como que é mas eu vou usar quem aqui?
+
+**[02:30]** Aqui eu vou usar o nosso identificar entendge identify entendge tem que só passar como ponto TS lá em cima certo e agora que que vai mudar agora o nosso comando ele vai ter que falar pra gente qual que é o comando que ele vai estar executando aí né qual foi a identificação que ele teve a partir do texto então eu atualizei se eu voltar lá para o navegador agora e for no chat por exemplo vou colocar aqui 1 laure por exemplo a gente não retornou não tem 1 não tem output ainda mas a gente já pode ver aqui por exemplo no graph que Ele identificou qual que é o comando o comando dela or case Ah beleza qual que é vou colocar a mensagem aqui qual que é o comando dele ó o comando deve ser o porque então beleza com isso a gente vai fazer 1 fluxo condicional pra gente poder entender como isso vai funcionar então beleza já o modo ele já está pronto eu já vou criar aqui 1 de ChatResponse ChatResponse node TS e vou fazer basicamente o mesma coisa que eu vou copiar e colar pra gente ganhar tempo ChatResponse node então o que que vai ser esse cara vai receber na verdade o nosso state ponto output que que já foi retornado do outro e vai simplesmente retornar a mensagem final pro cliente né então como que a gente retorna essa mensagem AI message new AI message pra gente simular que foi 1 AI que retornou e vai ser o nosso input na verdade vamos definir esse nome 1 pouquinho melhor né vai ser o response tf só pra você saber o que que é então esse cara aqui vai ser o nosso último o último nó que vai ser executado mas eu sempre vou colocando ele aqui pra gente já
+
+**[04:11]** ver lá no chat então lá no chat pra aparecer ele tem que colocar como AI messenge então o que que a gente vai fazer? Eu vou colocar aqui o messages vai ser quem? Vai ser as nossas mensagens que já existe mais o nosso AI message beleza? E aí o output nem precisa alterar aqui ó vai ser só o state e as messengers nesse caso então agora que a gente faz agora antes de ir pro end né a gente passa pra ele então lembra primeiro tem que definir ele aqui então vai ser o que chat response agora a gente chama o chat response aqui então chamei ele só verifica ver o TS ver o que o TS está certinho e agora a gente já fala o seguinte depois que ele veio do entend ele tem que passar pro chat e só então ele vai pro end então agora eu vou copiar e colar isso aqui agora aqui vai ser o nosso chat response e aqui embaixo do chat response vai indo pra ele por isso que chama lengchain porque a gente vai adicionando vários eles e aqui a gente vai declarando esses nós mas vamos supor que a gente precise reexecutar né é comum da gente rodar 1 tarefa de verificar se o nota com nome certo se o valor está com nome certo então a gente pode voltando ele adicionando por exemplo ah tá de Identify depois do ChatResponse pode ter dado algum problema pode chamar o Identify de novo que vai funcionar ok então o que que isso vai diferenciar agora pra gente no teste não vai mudar nada mais no chat talvez a gente vê a mensagem agora então vou colocar sei lá olá a lá aí tá sempre retornando a mensagem né então sei lá upper vai sempre retornar a mesma mensagem quem só tá repassando o output Então beleza já funcionou no chat agora a gente tem que fazer esse nosso teste bonitão passar também
+
+---
+
+← [GERENCIANDO ESTADOS EM FLUXOS, USANDO LANGGRAPH STUDIO, EXPONDO O PROJETO COMO WEB API](../m02/d02-m02-a02-gerenciando-estados-em-fluxos-usando-langgraph.md) · [CRIANDO PIPELINE COMPLETO COM FLUXOS CONDICIONAIS E TESTES AUTOMATIZADOS](../m02/d02-m02-a04-criando-pipeline-completo-com-fluxos-condicionais.md) →

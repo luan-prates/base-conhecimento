@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:02.280
+Olá pessoal, tudo bem?
+
+2
+00:00:02.400 --> 00:00:06.000
+Então agora a gente vai ver um pouquinho mais sobre o RAGAS na prática,
+
+3
+00:00:06.020 --> 00:00:10.080
+mas a ideia aqui não é ficar focando necessariamente no framework ou coisa do tipo,
+
+4
+00:00:10.200 --> 00:00:13.440
+tá? É entender o problema, tá? Então o que que acontece?
+
+5
+00:00:13.700 --> 00:00:17.000
+O nosso Knowledge Chat, ele responde, mas ele responde bem?
+
+6
+00:00:17.380 --> 00:00:21.040
+Nada do projeto respondeu isso agora ainda para a gente.
+
+7
+00:00:21.200 --> 00:00:24.560
+O teste de contrato só olha o formato das respostas,
+
+8
+00:00:24.560 --> 00:00:28.580
+a avaliação por componente, para antes de responder. No final,
+
+9
+00:00:28.580 --> 00:00:33.080
+ela mede se o pipeline chegou nos documentos certos e acaba encerrando ali.
+
+10
+00:00:33.520 --> 00:00:37.100
+Agora, falta a última pergunta. A resposta que saiu está boa?
+
+11
+00:00:37.660 --> 00:00:43.780
+Então, por que que, nesse caso, a gente tem a seguinte situação? Por exemplo...
+
+12
+00:00:44.020 --> 00:00:48.240
+Todo o evaluator que a gente escreveu até agora era uma comparação de campo,
+
+13
+00:00:48.340 --> 00:00:54.120
+ou seja, o plano é igual ao expected plan, o arquivo está dentro das fontes aceitas,
+
+14
+00:00:54.200 --> 00:01:00.780
+ou seja, agora a gente tem uma outra situação. Essa resposta afirma só...
+
+15
+00:01:01.520 --> 00:01:05.260
+O que os documentos sustentam, essa que eu acho que é a grande ponto,
+
+16
+00:01:05.460 --> 00:01:07.400
+né? Não existe um if pra isso.
+
+17
+00:01:07.520 --> 00:01:12.380
+A gente precisa de um modelo lendo a resposta e comparando ali com o material.
+
+18
+00:01:12.580 --> 00:01:14.340
+E é o que o RAGAS, ele faz.
+
+19
+00:01:14.660 --> 00:01:17.420
+E é por isso que hoje eu não vou escrever
+
+20
+00:01:17.420 --> 00:01:21.720
+uma métrica nenhuma ali em Python no final das contas,
+
+21
+00:01:21.720 --> 00:01:24.120
+tá? Então, o que acontece é o seguinte.
+
+22
+00:01:24.710 --> 00:01:29.270
+Depois eu mostro a implementação do código, mas eu vou rodar aqui para eu,
+
+23
+00:01:29.370 --> 00:01:31.570
+inclusive, explicar a filtragem aqui para você.
+
+24
+00:01:32.090 --> 00:01:34.930
+Então, eu tenho aqui observability enabled, app,
+
+25
+00:01:35.130 --> 00:01:38.430
+eval RAGAS, menos, menos, limite igual a 5.
+
+26
+00:01:39.050 --> 00:01:41.190
+Então, o que acontece é o seguinte.
+
+27
+00:01:43.230 --> 00:01:47.110
+Dos 37 casos que eu tenho,
+
+28
+00:01:47.210 --> 00:01:50.530
+só 29 são respondíveis. Por quê?
+
+29
+00:01:50.830 --> 00:01:53.770
+Eu tenho 4 de recusa, eles vão ficar de fora.
+
+30
+00:01:54.250 --> 00:01:57.290
+Por quê? Porque não existe a resposta para comparar com o contexto.
+
+31
+00:01:57.790 --> 00:02:02.510
+Os quatro ambíguos também, porque o pipeline parou de buscar,
+
+32
+00:02:02.730 --> 00:02:09.370
+então não existe o contexto. E para eu medir a fidelidade de uma recusa correta,
+
+33
+00:02:09.390 --> 00:02:11.230
+daria nota zero no final das contas.
+
+34
+00:02:11.230 --> 00:02:14.270
+Ou seja, a gente ia punir o sistema por ter acertado.
+
+35
+00:02:14.390 --> 00:02:18.470
+Esses dois comportamentos já foram medidos na realidade na aula passada.
+
+36
+00:02:19.910 --> 00:02:26.390
+Agora aqui, deixa ele terminar de rodar. Vamos botar.
+
+37
+00:02:27.190 --> 00:02:30.790
+E eu vou esperar o summary que ele vai trazer ali para a gente.
+
+38
+00:02:30.870 --> 00:02:33.470
+Ele demora um pouquinho porque ele está batendo no
+
+39
+00:02:33.470 --> 00:02:35.490
+modelo para a gente ter ali os resultados.
+
+40
+00:02:35.810 --> 00:02:38.790
+E aqui eu estou retornando aqui como se fosse um JSON,
+
+41
+00:02:39.010 --> 00:02:43.030
+mas eu gerei ali um evaluation summary. Então,
+
+42
+00:02:43.070 --> 00:02:48.490
+se você olhar aqui, eu tenho 37 casos.
+
+43
+00:02:49.170 --> 00:02:51.050
+Casos que são respondíveis são 29.
+
+44
+00:02:52.210 --> 00:02:55.650
+Cinco casos foram avaliados pelo RAGAS.
+
+45
+00:02:56.470 --> 00:03:00.690
+E teve esses caras que falhavam. Se você olhar agora aqui,
+
+46
+00:03:00.790 --> 00:03:03.570
+eu tenho três métricas aqui importantes,
+
+47
+00:03:03.850 --> 00:03:07.830
+que são a Faithfulness, Responsive Relevance e Context Precision.
+
+48
+00:03:08.010 --> 00:03:13.290
+Você vai ver que eu tenho ali Faithfulness como 1 e Context Precision.
+
+49
+00:03:13.550 --> 00:03:17.060
+E aqui... Eu tenho o lowest scoring case, né?
+
+50
+00:03:17.120 --> 00:03:21.360
+Então ele vai trazer aqui no final das contas quais foram os casos, né?
+
+51
+00:03:21.460 --> 00:03:27.100
+Que eu tive com o pior score aqui no final das contas.
+
+52
+00:03:27.120 --> 00:03:29.300
+E você já vai entender por conta disso,
+
+53
+00:03:29.380 --> 00:03:32.520
+porque a gente tem algo que acaba entrando como
+
+54
+00:03:32.520 --> 00:03:34.740
+uma média no meio de toda a história, tá?
+
+55
+00:03:35.960 --> 00:03:41.260
+O que acontece é o seguinte, né? Se você perceber, eu tenho três notas.
+
+56
+00:03:41.630 --> 00:03:46.410
+Porque uma resposta pode dar errado de três jeitos diferentes.
+
+57
+00:03:46.890 --> 00:03:51.570
+Por exemplo, Faithfulness me responde, o modelo inventou.
+
+58
+00:03:51.650 --> 00:03:56.170
+Se a resposta afirma algo que não está no material, essa nota vai cair.
+
+59
+00:03:56.650 --> 00:04:01.550
+Aí eu tenho Response Relevance, ou seja, ele respondeu o que perguntei.
+
+60
+00:04:01.670 --> 00:04:07.730
+Uma resposta pode ser inteiramente verdadeira e ainda assim ser sobre outro assunto.
+
+61
+00:04:08.110 --> 00:04:11.790
+E eu tenho também o Context Precision, que é,
+
+62
+00:04:11.810 --> 00:04:14.730
+o material entregue prestava, no final das contas,
+
+63
+00:04:14.730 --> 00:04:19.450
+o pipeline separa, por exemplo, quatro trechos e manda para o modelo escrever.
+
+64
+00:04:19.870 --> 00:04:22.690
+Se só um tinha a ver com a pergunta,
+
+65
+00:04:22.930 --> 00:04:25.930
+os outros três, no final das contas, foram ruídos. Então,
+
+66
+00:04:26.010 --> 00:04:29.090
+esse é o grande ponto. Então, se eu tenho apenas uma nota,
+
+67
+00:04:29.330 --> 00:04:33.570
+eu esconderia, no final das contas, o que os três aconteceram.
+
+68
+00:04:33.970 --> 00:04:37.070
+Então, nesse nosso caso, eu tenho o Faithfulness com um...
+
+69
+00:04:37.250 --> 00:04:39.830
+E isso não é uma métrica sendo inútil,
+
+70
+00:04:39.870 --> 00:04:43.010
+é um resultado e ele tem causa no final das contas, certo?
+
+71
+00:04:44.090 --> 00:04:48.510
+Porque ele tem que responder à pergunta somente que o contexto abaixo.
+
+72
+00:04:48.510 --> 00:04:52.910
+É falado isso inclusive no nosso documento lá no System Prompt,
+
+73
+00:04:53.010 --> 00:04:55.310
+tá? E o 1.0 ele vem daí.
+
+74
+00:04:55.590 --> 00:04:57.970
+A Faithfulness no final das contas é o alarme que
+
+75
+00:04:57.970 --> 00:05:00.330
+você quer que fique quieto no final das contas.
+
+76
+00:05:00.390 --> 00:05:02.530
+No dia em que alguém afrouxar esse prompt,
+
+77
+00:05:02.690 --> 00:05:05.510
+esse número vai cair e é pra isso que ele existe, tá?
+
+78
+00:05:05.840 --> 00:05:09.260
+A terceira nota é a que, no final das contas,
+
+79
+00:05:09.260 --> 00:05:11.560
+acaba se movendo no meio da história, tá?
+
+80
+00:05:11.740 --> 00:05:15.470
+Que a gente tem o Response, inclusive,
+
+81
+00:05:15.730 --> 00:05:22.470
+a Relevance no meio da história, tá? Então, a resposta certa,
+
+82
+00:05:22.510 --> 00:05:27.850
+no final das contas, ela acaba pontuando baixo. Então, o que eu vou fazer aqui?
+
+83
+00:05:27.930 --> 00:05:31.630
+Eu vou colocar o seguinte aqui nesse código para que
+
+84
+00:05:31.630 --> 00:05:33.450
+fique mais fácil para a gente conseguir ver.
+
+85
+00:05:33.510 --> 00:05:34.990
+Quer ver? Deixa eu pegar aqui.
+
+86
+00:05:35.760 --> 00:05:37.400
+Que fica, inclusive, mais fácil.
+
+87
+00:05:41.100 --> 00:05:43.660
+Pra eu não trabalhar aqui com aquela média lá geral.
+
+88
+00:05:44.610 --> 00:05:53.130
+Deixa esse cara rodar. Vamos lá.
+
+89
+00:05:57.630 --> 00:06:00.350
+Perceba que eu tô passando um case aí de específico aqui,
+
+90
+00:06:00.410 --> 00:06:02.070
+que é o SLAP1 do plano PRO,
+
+91
+00:06:02.210 --> 00:06:06.590
+tá? E ele tá fazendo a parte de score com Faithfulness, Response, Relevância, etc.
+
+92
+00:06:07.230 --> 00:06:12.310
+Então, se você olhar agora aqui, ó, eu tenho Faithfulness com 1, Response,
+
+93
+00:06:12.510 --> 00:06:16.310
+Relevância com 0.9, e eu tenho Context Precision com 1.
+
+94
+00:06:17.770 --> 00:06:21.290
+Agora, qual que é a pergunta que foi feita no final das contas?
+
+95
+00:06:21.350 --> 00:06:24.930
+Qual é o prazo de resposta para o chamado P1 no plano PRO?
+
+96
+00:06:25.050 --> 00:06:26.850
+Essa foi a pergunta que a gente tem.
+
+97
+00:06:27.380 --> 00:06:29.380
+Aí a resposta que a gente tem é,
+
+98
+00:06:29.440 --> 00:06:33.460
+o prazo de resposta para um chamado P1 no plano PRO é
+
+99
+00:06:33.460 --> 00:06:37.360
+de até 8 horas úteis em horário comercial de segunda a sexta-feira.
+
+100
+00:06:37.770 --> 00:06:41.130
+E as fontes que foram utilizadas foram o ProPlan.md,
+
+101
+00:06:41.190 --> 00:06:45.910
+o Product Support SLA e o ProPlan, aqui novamente como MD Comfort,
+
+102
+00:06:45.930 --> 00:06:51.490
+provavelmente foi em chunks ali diferentes, tá? E a grande pergunta agora aqui é,
+
+103
+00:06:51.530 --> 00:06:56.010
+essa resposta está errada? E a questão é, ela não está.
+
+104
+00:06:56.230 --> 00:07:01.010
+O fato que o dataset cobra é 8 horas úteis e elas estão lá,
+
+105
+00:07:01.090 --> 00:07:04.350
+ele não inventou nada, o material era o certo, tá?
+
+106
+00:07:04.910 --> 00:07:08.410
+E mesmo assim, o relevance é a nota mais baixa,
+
+107
+00:07:08.490 --> 00:07:10.470
+tá? Então, por que que isso acontece?
+
+108
+00:07:10.850 --> 00:07:13.550
+Então, é importante que você entenda, nesse caso,
+
+109
+00:07:13.690 --> 00:07:16.830
+o conceito de como que o Ragas trabalha.
+
+110
+00:07:16.850 --> 00:07:19.490
+O Ragas, ele trabalha de trás pra frente.
+
+111
+00:07:19.890 --> 00:07:26.710
+Ele pega só a resposta e esconde a pergunta original e faz algo muito interessante. Ele fala assim, ó.
+
+112
+00:07:27.310 --> 00:07:30.490
+Modelo. E manda o modelo perguntar tipo isso, ó.
+
+113
+00:07:31.070 --> 00:07:34.640
+Qual pergunta... essa resposta responderia.
+
+114
+00:07:34.740 --> 00:07:39.300
+E faz isso umas três vezes e compara com a pergunta de verdade,
+
+115
+00:07:39.560 --> 00:07:42.020
+tá? Então, isso aí que é o ponto,
+
+116
+00:07:42.180 --> 00:07:45.560
+acho que é mais interessante. Ao invés de eu já passar a pergunta,
+
+117
+00:07:45.820 --> 00:07:48.560
+eu pergunto ali no Ragas, ele pergunta.
+
+118
+00:07:49.220 --> 00:07:51.400
+Baseado nessa resposta, qual seria a pergunta?
+
+119
+00:07:51.640 --> 00:07:56.480
+Ele faz isso três vezes e compara com a pergunta que eu tenho, tá? E...
+
+120
+00:07:57.870 --> 00:08:00.250
+No final das contas, a nossa resposta,
+
+121
+00:08:00.310 --> 00:08:05.070
+ela emendou em horário comercial de segunda a sexta-feira. Agora,
+
+122
+00:08:05.130 --> 00:08:08.870
+ninguém perguntou isso. Uma das perguntas reconstruídas, ela sai,
+
+123
+00:08:08.890 --> 00:08:11.330
+por exemplo, qual o horário de atendimento pró?
+
+124
+00:08:11.550 --> 00:08:14.510
+Que é outra pergunta. Ou seja, as duas,
+
+125
+00:08:14.550 --> 00:08:18.330
+elas acabam se afastando e a nota acaba caindo. Então,
+
+126
+00:08:18.390 --> 00:08:21.350
+a relevância, ela não mede se a resposta está certa.
+
+127
+00:08:21.410 --> 00:08:24.710
+Ela mede se ela responde o que foi perguntado.
+
+128
+00:08:25.170 --> 00:08:28.710
+Resposta correta... ela, vamos dizer assim,
+
+129
+00:08:28.790 --> 00:08:33.550
+ela acaba passeando, vamos dizer assim,
+
+130
+00:08:33.630 --> 00:08:36.410
+é como se ela pontuasse baixo e no final das
+
+131
+00:08:36.410 --> 00:08:39.710
+contas isso acaba sendo uma métrica que está funcionando. Ou seja,
+
+132
+00:08:39.850 --> 00:08:42.910
+o número aqui que a gente teve não está dizendo que foi errado.
+
+133
+00:08:43.110 --> 00:08:45.190
+Ele disse que no final das contas,
+
+134
+00:08:45.190 --> 00:08:50.950
+qual dimensão nesse caso a coisa acabou escapando.
+
+135
+00:08:51.090 --> 00:08:52.870
+Então isso aí é um ponto importante.
+
+136
+00:08:53.610 --> 00:08:59.210
+Lembrando que nesse caso também a gente pode ter, como que eu posso dizer,
+
+137
+00:08:59.350 --> 00:09:05.240
+casos que a gente acaba não tendo nota,
+
+138
+00:09:05.380 --> 00:09:11.120
+por exemplo. E por que isso acaba acontecendo no meio de toda essa história?
+
+139
+00:09:12.790 --> 00:09:13.930
+Vamos rodar aqui.
+
+140
+00:09:16.050 --> 00:09:19.230
+Eu passei um case de company e meio financeiro,
+
+141
+00:09:19.250 --> 00:09:24.850
+que a gente sabe que a gente tem aquela situação dele pegar os chunks,
+
+142
+00:09:25.530 --> 00:09:28.190
+e deixar esse cara ali de fora, mas olha só que interessante.
+
+143
+00:09:29.810 --> 00:09:35.030
+Ele rodou aqui e falou, Patroness, No Cases Scored,
+
+144
+00:09:35.190 --> 00:09:40.870
+Response e Context Precision. Por que isso aconteceu no final das contas?
+
+145
+00:09:41.250 --> 00:09:46.450
+Porque ele deu aqui, Pailed Before Regas, ou seja, Company Email Financeiro.
+
+146
+00:09:46.610 --> 00:09:49.430
+Isso significa o que no final das contas?
+
+147
+00:09:50.060 --> 00:09:52.800
+Acabou acontecendo como se fosse o mesmo caso da aula passada.
+
+148
+00:09:52.880 --> 00:09:55.300
+O e-mail do financeiro em que a busca trouxe
+
+149
+00:09:55.300 --> 00:09:58.000
+o documento de cobrança e ele acabou deixando,
+
+150
+00:09:58.020 --> 00:10:00.600
+de forma geral, a resposta certa de fora.
+
+151
+00:10:01.360 --> 00:10:06.180
+Agora, nesse caso, a consequência está aparecendo. O pipeline não achou,
+
+152
+00:10:06.240 --> 00:10:11.500
+recusou responder e não existia uma resposta para pontuar. Então,
+
+153
+00:10:11.520 --> 00:10:14.580
+repare o que ele não fez. Ele não contou como zero.
+
+154
+00:10:14.840 --> 00:10:19.100
+O zero misturaria a resposta, que a resposta estaria meio que ruim.
+
+155
+00:10:20.040 --> 00:10:22.640
+Tipo, não houve resposta. Então,
+
+156
+00:10:22.700 --> 00:10:26.620
+são problemas diferentes com consertos diferentes no final das contas.
+
+157
+00:10:26.640 --> 00:10:31.160
+O caso aí da média acaba aparecendo separado. Então,
+
+158
+00:10:31.240 --> 00:10:35.020
+acaba sendo a mesma falha, mas visto de dois lugares diferentes.
+
+159
+00:10:35.580 --> 00:10:38.900
+Lá era o retrieval errando e aqui é a resposta
+
+160
+00:10:38.900 --> 00:10:43.580
+que não existe por conta que aquela parte acabou falhando.
+
+161
+00:10:43.780 --> 00:10:48.460
+Então, isso aí é um ponto interessante para que você consiga trabalhar.
+
+162
+00:10:49.520 --> 00:10:53.640
+Existe uma quarta métrica que é meio óbvia e eu não usei aqui, que é,
+
+163
+00:10:53.720 --> 00:10:56.420
+imagina que você pediu para um estagiário separar
+
+164
+00:10:56.420 --> 00:10:59.340
+os documentos que respondem uma pergunta.
+
+165
+00:10:59.640 --> 00:11:02.460
+Dá para cobrar duas coisas dele, por exemplo,
+
+166
+00:11:02.620 --> 00:11:06.620
+do que ele trouxe, quanto aquilo prestava,
+
+167
+00:11:06.760 --> 00:11:12.740
+e veio o lixo junto, por exemplo, e do que prestava, quanto ele trouxe,
+
+168
+00:11:12.840 --> 00:11:17.700
+ele esqueceu alguma coisa? Então, a primeira... parte que eu tenho, né,
+
+169
+00:11:17.800 --> 00:11:23.600
+é o que a gente chama de precision, que está no relatório ali pra gente. Agora,
+
+170
+00:11:23.620 --> 00:11:28.820
+a segunda parte é chamada de recall, tá? A primeira, vamos dizer,
+
+171
+00:11:28.900 --> 00:11:33.900
+eu consigo medir sozinho. Por quê? Eu olho o que veio junto, se era útil.
+
+172
+00:11:34.490 --> 00:11:39.010
+A segunda parte eu não consigo, por quê? Para saber se ele esqueceu algo,
+
+173
+00:11:39.210 --> 00:11:43.410
+eu precisaria saber de antemão qual era a lista completa,
+
+174
+00:11:43.790 --> 00:11:49.310
+ou seja, eu teria que ter um gabarito. O nosso dataset não tem a parte de rubricas,
+
+175
+00:11:49.310 --> 00:11:53.310
+a gente não tem um gabarito. A gente tem, por exemplo, required terms,
+
+176
+00:11:53.510 --> 00:11:56.890
+ou seja, que são pedaços que a nossa resposta precisa conter,
+
+177
+00:11:56.950 --> 00:12:00.430
+como oito áreas úteis. Agora, isso aí é um checklist,
+
+178
+00:12:00.730 --> 00:12:03.970
+ele não é uma resposta como um modelo. Então,
+
+179
+00:12:04.130 --> 00:12:09.350
+eu poderia sentar e escrever 29 respostas modelo,
+
+180
+00:12:09.650 --> 00:12:11.370
+vamos dizer assim, como um gabarito,
+
+181
+00:12:11.430 --> 00:12:14.810
+e aí sim eu estaria escrevendo a resposta certa
+
+182
+00:12:14.810 --> 00:12:18.230
+e conferindo se o sistema chegou perto dela.
+
+183
+00:12:18.470 --> 00:12:23.090
+E aí, medindo o quanto o modelo escreveu, a gente conseguiu escrever parecido.
+
+184
+00:12:23.270 --> 00:12:27.830
+Então, a gente tem que usar as métricas, no final das contas,
+
+185
+00:12:27.850 --> 00:12:31.810
+que os dados conseguem sustentar. Ou seja, eu não tento...
+
+186
+00:12:32.070 --> 00:12:34.890
+fabricar um dado para eu conseguir caber uma métrica.
+
+187
+00:12:34.910 --> 00:12:37.910
+Então esse aí é um dos pontos importantes aí, tá?
+
+188
+00:12:38.430 --> 00:12:43.570
+Então... O RAGAS precisa do texto dos trechos que alimenta a resposta.
+
+189
+00:12:43.950 --> 00:12:48.050
+Ele não precisa dos IDs. Esse conteúdo não sai do pipeline.
+
+190
+00:12:48.610 --> 00:12:52.930
+Então, os prompts, o contexto, o conteúdo do chunk, etc.,
+
+191
+00:12:52.930 --> 00:12:55.810
+eles acabam nunca entrando na telemetria, inclusive.
+
+192
+00:12:55.850 --> 00:12:57.530
+Isso é regra, inclusive, do projeto.
+
+193
+00:12:59.150 --> 00:13:02.890
+Então, acho que esse aqui é o grande ponto que eu
+
+194
+00:13:02.890 --> 00:13:06.290
+quero trazer aqui para vocês em relação a essa parte do RAGAS.
+
+195
+00:13:06.410 --> 00:13:08.450
+Eu tenho essas métricas.
+
+196
+00:13:08.550 --> 00:13:10.870
+E essas métricas foram feitas e
+
+197
+00:13:10.870 --> 00:13:15.840
+verificadas por ele baseado nesses critérios.
+
+198
+00:13:15.860 --> 00:13:18.380
+Inclusive, quando eu pego essas respostas,
+
+199
+00:13:18.420 --> 00:13:22.020
+a gente vê como ele faz de trás para frente para conseguir associar a
+
+200
+00:13:22.020 --> 00:13:26.000
+pergunta que foi feita com a pergunta do usuário também que a gente tem.
+
+201
+00:13:26.270 --> 00:13:27.590
+Tá? No próximo vídeo,
+
+202
+00:13:27.690 --> 00:13:30.210
+Eu vou passar rapidamente aqui pelo código,
+
+203
+00:13:30.390 --> 00:13:32.770
+Eu não quero ficar focando muito em código,
+
+204
+00:13:32.850 --> 00:13:35.950
+Eu quero focar muito mais na ideia, nesse caso,
+
+205
+00:13:36.030 --> 00:13:37.970
+Então você tem um cara que chama Ragas,
+
+206
+00:13:38.090 --> 00:13:41.090
+A gente tem aqui o que ele conseguiu medir aqui pra gente,
+
+207
+00:13:41.250 --> 00:13:45.410
+Como que esse cara acabou fazendo aí nesse caso, né?
+
+208
+00:13:45.450 --> 00:13:48.610
+E a gente tem inclusive um dado aqui,
+
+209
+00:13:48.870 --> 00:13:52.370
+Mas eu mostro no outro vídeo, que é Eval Runs,
+
+210
+00:13:52.450 --> 00:13:57.660
+Onde eu tenho os Ragas aqui que eu rodei, onde ele tem, né? Tudo que aconteceu,
+
+211
+00:13:57.740 --> 00:14:00.280
+O caso por resultado aqui. Então,
+
+212
+00:14:00.380 --> 00:14:04.500
+A gente tem aqui toda a informação que acabou acontecendo e
+
+213
+00:14:04.500 --> 00:14:08.000
+Qual a resposta que ele acabou trazendo para cada item aqui.
+
+214
+00:14:08.240 --> 00:14:11.380
+Então, casos por resultado, quais foram os dados,
+
+215
+00:14:11.560 --> 00:14:13.320
+A precisão, então ele acabou trazendo.
+
+216
+00:14:13.340 --> 00:14:16.220
+Mas depois a gente olha esses caras aí com calma. Vamos nessa.
+

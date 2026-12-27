@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.060
+Nesta aula nós vamos falar sobre a arquitetura do runtime do ADK.
+
+2
+00:00:05.740 --> 00:00:10.240
+Agora nós temos condição de ver todos esses componentes trabalhando em conjunto.
+
+3
+00:00:10.360 --> 00:00:17.360
+Já criamos todo esse processo de forma manual. Nós temos que entender bem tudo
+
+4
+00:00:18.510 --> 00:00:22.070
+o que acontece desde quando o usuário envia sua mensagem.
+
+5
+00:00:22.680 --> 00:00:26.160
+Nós já vimos o app, o runner,
+
+6
+00:00:26.460 --> 00:00:30.800
+o session e falamos um pouco do invocation context. Agora nós vamos entender...
+
+7
+00:00:31.150 --> 00:00:35.650
+para valer o que está acontecendo desde quando o usuário envia uma mensagem
+
+8
+00:00:35.650 --> 00:00:39.230
+até quando o LLM responde e tudo o que está acontecendo por trás.
+
+9
+00:00:39.750 --> 00:00:41.410
+É crucial que você entenda isso,
+
+10
+00:00:41.450 --> 00:00:44.650
+porque vai melhorar o seu conhecimento com o próprio ADK e
+
+11
+00:00:44.650 --> 00:00:48.650
+também para a construção de aplicações ágeis com qualquer outro framework.
+
+12
+00:00:49.840 --> 00:00:54.810
+Nós já vimos que tudo começa com o runner.
+
+13
+00:00:55.130 --> 00:00:58.170
+O runner que é o nosso grande facilitador.
+
+14
+00:01:02.170 --> 00:01:07.780
+Quando nós estamos falando de turno, estamos falando de invocação.
+
+15
+00:01:08.140 --> 00:01:12.340
+Então significa que o runner foi provocado por alguém.
+
+16
+00:01:12.930 --> 00:01:16.850
+O usuário mandou uma mensagem, ou alguém está utilizando o nosso agente.
+
+17
+00:01:17.360 --> 00:01:20.180
+Nós conseguimos ver isso aqui no ADK Web.
+
+18
+00:01:21.600 --> 00:01:28.220
+Toda vez que eu mando uma mensagem, é gerado o invocation ID, que é um UID.
+
+19
+00:01:29.380 --> 00:01:33.220
+Então acontecem algumas coisas. Vai ter ali a resposta.
+
+20
+00:01:34.020 --> 00:01:37.600
+que é retornada para o usuário. Pois quando ele envia uma próxima mensagem,
+
+21
+00:01:37.660 --> 00:01:41.320
+é gerado um novo Invocation ID. Pode acontecer N coisas.
+
+22
+00:01:42.790 --> 00:01:46.950
+Então o runner gera esse Invocation ID e
+
+23
+00:01:50.980 --> 00:01:57.380
+semeia um objeto que é o Invocation Context, o contexto da invocação.
+
+24
+00:01:58.620 --> 00:02:01.940
+É um objeto efêmero, ele não é gravado em nenhum lugar.
+
+25
+00:02:02.000 --> 00:02:06.120
+O que é gravado é a sessão. Ele pode ser remontado a qualquer momento.
+
+26
+00:02:07.780 --> 00:02:10.020
+Então ele pega o app,
+
+27
+00:02:10.660 --> 00:02:14.100
+o session service e o gerenciamento de plugins, o app,
+
+28
+00:02:14.240 --> 00:02:16.200
+nós já vimos que não é obrigatório colocar,
+
+29
+00:02:16.420 --> 00:02:19.180
+se nós não colocarmos ele vai definir um dele,
+
+30
+00:02:19.440 --> 00:02:21.680
+mas nós podemos criar o nosso app,
+
+31
+00:02:21.780 --> 00:02:24.580
+que não tem nenhuma lógica, é apenas um blueprint declarativo,
+
+32
+00:02:24.760 --> 00:02:28.960
+é apenas um contrato com o nome, o root agent, plugins,
+
+33
+00:02:29.460 --> 00:02:34.860
+configuração de cache, configuração de retomada e compactação dos eventos.
+
+34
+00:02:35.220 --> 00:02:37.940
+E obviamente isso aqui já vai conter, como ele tem o agente,
+
+35
+00:02:38.020 --> 00:02:39.880
+toda a nossa árvore de agentes.
+
+36
+00:02:41.840 --> 00:02:44.360
+Então eu tenho o invocation ID que já foi gerado,
+
+37
+00:02:44.440 --> 00:02:48.920
+a sessão também que já foi gerada anteriormente,
+
+38
+00:02:49.000 --> 00:02:52.180
+e é interessante observar no run
+
+39
+00:02:52.660 --> 00:02:56.640
+async que eu não passo a sessão,
+
+40
+00:02:56.680 --> 00:02:59.520
+eu passo apenas o ID da sessão nele,
+
+41
+00:02:59.580 --> 00:03:03.420
+porque como ele tem acesso ao session service,
+
+42
+00:03:03.460 --> 00:03:06.520
+ele prefere consultar a sessão lá dentro.
+
+43
+00:03:07.180 --> 00:03:12.550
+Nós criamos a sessão ou consultamos uma sessão já existente, nós já vimos isso.
+
+44
+00:03:13.150 --> 00:03:16.930
+Vamos aqui até um... Esse aqui acaba gerando a sessão,
+
+45
+00:03:16.950 --> 00:03:18.950
+enfim, mas ele precisa de uma sessão.
+
+46
+00:03:19.650 --> 00:03:23.670
+E também temos o SessionService, porque ele vai administrar,
+
+47
+00:03:23.730 --> 00:03:29.670
+ele que vai fazer as chamadas para fazer o save da sessão, e
+
+48
+00:03:30.820 --> 00:03:33.540
+o agente e as configurações dele, que vem aqui do app.
+
+49
+00:03:34.620 --> 00:03:41.310
+Então, esse objeto é feito uma cópia dele... e passada para os agentes,
+
+50
+00:03:41.350 --> 00:03:45.470
+então atinge todo mundo, todo mundo tem as suas configurações e tudo mais.
+
+51
+00:03:46.470 --> 00:03:48.070
+Então, logo de cara,
+
+52
+00:03:48.070 --> 00:03:52.770
+nós já vemos o benefício de não invocar o agente de forma direta.
+
+53
+00:03:52.950 --> 00:03:57.890
+Então, tenho essas camadas que me permitem organizar a execução do agente.
+
+54
+00:03:59.290 --> 00:04:04.810
+E a cada vez que nós vamos tendo essa invocação,
+
+55
+00:04:04.810 --> 00:04:08.250
+nós já vimos que nós temos os eventos.
+
+56
+00:04:09.480 --> 00:04:14.660
+Nós podemos navegar entre os eventos aqui do lado, nós temos os 14 eventos, e
+
+57
+00:04:21.120 --> 00:04:24.520
+esses eventos ficam dentro da função e eles vão sendo armazenados.
+
+58
+00:04:24.880 --> 00:04:29.480
+Nós já vimos no armazenamento da sessão, nós
+
+59
+00:04:32.650 --> 00:04:37.370
+já vimos que há uma tabela de sessões e uma tabela de eventos.
+
+60
+00:04:38.370 --> 00:04:41.250
+Então, a cada evento que vai sendo produzido, nós temos ali os 14,
+
+61
+00:04:41.410 --> 00:04:46.590
+ele vai gravando esses eventos. Ele usa uma operação de append event,
+
+62
+00:04:46.850 --> 00:04:48.730
+que grava o evento,
+
+63
+00:04:49.320 --> 00:04:54.230
+mais o state delta, que são os dados daquele evento.
+
+64
+00:04:54.390 --> 00:05:00.950
+Por exemplo, o agente, principalmente o subagente, acaba produzindo um
+
+65
+00:05:01.850 --> 00:05:08.730
+resultado. Nós podemos ter uma output key, vamos
+
+66
+00:05:10.490 --> 00:05:15.360
+supor que seja XPTO. Então, esse XPTO...
+
+67
+00:05:15.750 --> 00:05:18.590
+acaba fazendo parte do state e de outras coisas
+
+68
+00:05:18.590 --> 00:05:21.170
+também que podem ter sido definidas nas tools.
+
+69
+00:05:21.310 --> 00:05:22.670
+Então, é o estado ali do evento.
+
+70
+00:05:23.310 --> 00:05:24.810
+Ele não muda.
+
+71
+00:05:25.600 --> 00:05:30.440
+Mas esse state também está presente dentro da sessão.
+
+72
+00:05:31.640 --> 00:05:33.200
+Esse aqui é o que é o atual,
+
+73
+00:05:33.400 --> 00:05:37.120
+considerando que eu estou no estágio atual daquela sessão.
+
+74
+00:05:37.440 --> 00:05:41.980
+Estou aqui na minha última mensagem. Então, eu tenho qual é o estado geral.
+
+75
+00:05:42.530 --> 00:05:46.210
+Mas cada evento tem o seu estado congelado. Assim, nós conseguimos fazer...
+
+76
+00:05:46.520 --> 00:05:49.860
+a construção, então ele vai fazendo o armazenamento.
+
+77
+00:05:52.220 --> 00:05:54.980
+E aí, nós temos uma
+
+78
+00:05:55.560 --> 00:05:59.520
+cardinalidade, porque nós sempre olhamos bem para banco de dados,
+
+79
+00:05:59.680 --> 00:06:04.460
+nós podemos falar que uma sessão tem N eventos que aconteceram,
+
+80
+00:06:05.770 --> 00:06:11.610
+obviamente, nessa sessão que nós vimos ali, tem 14 eventos,
+
+81
+00:06:11.650 --> 00:06:13.850
+e uma invocação,
+
+82
+00:06:13.850 --> 00:06:19.090
+ela faz parte, obviamente, de uma sessão, mas ela tem também os seus
+
+83
+00:06:20.170 --> 00:06:22.390
+N eventos, porque
+
+84
+00:06:24.820 --> 00:06:30.260
+vendo aqui no trace, essa invocação que aconteceu,
+
+85
+00:06:30.460 --> 00:06:32.840
+essa que está aqui, quando eu digitei o cliente 123,
+
+86
+00:06:33.200 --> 00:06:36.340
+que vai acabar desencadeando na chamada de
+
+87
+00:06:36.340 --> 00:06:40.320
+listar faturas e até o finish task,
+
+88
+00:06:40.360 --> 00:06:42.880
+que vai ser uma outra tool que é nativa do ADK,
+
+89
+00:06:43.100 --> 00:06:46.520
+nós temos vários eventos que estão acontecendo aqui.
+
+90
+00:06:49.010 --> 00:06:57.180
+Nós temos o evento da mensagem do usuário, então, userMessage.
+
+91
+00:06:58.380 --> 00:07:01.680
+Temos a resposta da LLM, que é o functionCall,
+
+92
+00:07:01.800 --> 00:07:04.100
+que ele está pedindo. Olha, chama aí a listafaturas.
+
+93
+00:07:07.000 --> 00:07:09.880
+Mas temos também o functionResponse, que
+
+94
+00:07:10.810 --> 00:07:11.830
+é a resposta da tool.
+
+95
+00:07:16.420 --> 00:07:21.080
+Então, veja que interessante. Só nesse invocationId,
+
+96
+00:07:22.560 --> 00:07:24.600
+eu já tenho esses três aqui.
+
+97
+00:07:27.320 --> 00:07:29.280
+Logo de cara, porque sempre que eu tenho uma tool,
+
+98
+00:07:29.360 --> 00:07:33.700
+eu tenho o functionCall e o functionResponse. Posso ter outros N.
+
+99
+00:07:34.710 --> 00:07:36.590
+Um invocation tem N eventos.
+
+100
+00:07:39.910 --> 00:07:45.870
+Então, nós podemos ter uma visibilidade interessante sobre o que está acontecendo.
+
+101
+00:07:46.030 --> 00:07:52.950
+O runner é o orquestrador da invocação, ele gera o objeto, o agente invoca,
+
+102
+00:07:53.030 --> 00:07:56.510
+vai recebendo a resposta da LLM,
+
+103
+00:07:56.590 --> 00:08:01.660
+chama tools e a partir disso os eventos são gerados e
+
+104
+00:08:01.660 --> 00:08:06.350
+o runner vai gravando à medida que eles vão sendo gerados. Aqui embaixo,
+
+105
+00:08:06.390 --> 00:08:09.870
+nós temos uma cascata da invocação que mostra com
+
+106
+00:08:09.870 --> 00:08:11.570
+mais detalhes tudo o que está acontecendo.
+
+107
+00:08:11.810 --> 00:08:15.740
+Então, temos o usuário que acionou o runner
+
+108
+00:08:15.740 --> 00:08:18.960
+via run async e mandou uma nova mensagem.
+
+109
+00:08:19.080 --> 00:08:25.280
+Então, o runner gera o invocation ID, carrega a sessão e grava esse primeiro evento,
+
+110
+00:08:25.560 --> 00:08:30.780
+que é a mensagem do usuário. Então, ele gera o invocation context.
+
+111
+00:08:32.510 --> 00:08:35.510
+Aciona o agente, que no caso seria o coordenador,
+
+112
+00:08:36.950 --> 00:08:42.510
+mas aqui nesse ponto, quando ele gera o invocation context,
+
+113
+00:08:42.930 --> 00:08:49.560
+ele aciona o session service e já salva os eventos no banco de dados. Ele faz um append event,
+
+114
+00:08:49.720 --> 00:08:53.890
+ele vai adicionando os eventos lá na tabela do banco de dados.
+
+115
+00:08:55.490 --> 00:09:01.770
+Quando chega no agente, ele faz uma operação de contexto .agent igual a self,
+
+116
+00:09:01.910 --> 00:09:02.930
+que é o this do Python,
+
+117
+00:09:03.710 --> 00:09:08.730
+apenas para falar que ele é o agente que está rodando no momento,
+
+118
+00:09:08.970 --> 00:09:12.190
+apesar de o contexto já vir com o agente.
+
+119
+00:09:12.270 --> 00:09:16.370
+Mas imagine que eu possa ter um transferToAgent,
+
+120
+00:09:16.630 --> 00:09:18.770
+então mudo o controle,
+
+121
+00:09:19.030 --> 00:09:21.050
+então isso aqui sempre garante que eu vou ter
+
+122
+00:09:21.050 --> 00:09:24.490
+o agente correto no contexto da invocação.
+
+123
+00:09:24.970 --> 00:09:30.950
+Aí tem uma classe chamada BaseLLMFlow, que ela vai repetir,
+
+124
+00:09:31.490 --> 00:09:33.310
+vai fazer um loop,
+
+125
+00:09:33.900 --> 00:09:39.940
+até que nós tenhamos um isFinalResponse. Lembrando que o isFinalResponse não é uma
+
+126
+00:09:42.400 --> 00:09:47.680
+propriedade, ele é apenas um método em que nós fazemos algumas verificações.
+
+127
+00:09:48.440 --> 00:09:51.580
+Verifico algumas coisas do evento, está vendo aqui em cima o evento?
+
+128
+00:09:52.560 --> 00:09:55.400
+Verifico algumas propriedades para saber se esse evento
+
+129
+00:09:55.400 --> 00:09:58.400
+é a resposta final do agente.
+
+130
+00:09:59.800 --> 00:10:04.600
+Então, a cada execução que nós fazemos,
+
+131
+00:10:06.380 --> 00:10:10.920
+vai se rodar esse run onStepAsync, que
+
+132
+00:10:11.750 --> 00:10:17.490
+vai chamar o generateContent, ou seja, aqui ele vai fazer a chamada para a LLM,
+
+133
+00:10:17.630 --> 00:10:21.310
+e nós vemos esse generateContent aqui, que
+
+134
+00:10:22.050 --> 00:10:23.750
+nós chamamos e recebemos a resposta.
+
+135
+00:10:24.270 --> 00:10:26.490
+Então, quando o
+
+136
+00:10:27.380 --> 00:10:32.120
+agente retornou um resultado, ele pode ter retornado um function call,
+
+137
+00:10:32.360 --> 00:10:36.840
+então vai fazer com que o agente execute esse
+
+138
+00:10:37.350 --> 00:10:40.250
+function call. Então, aqui também é gerado um evento.
+
+139
+00:10:40.770 --> 00:10:45.510
+Então, eu tenho sempre... Eu volto aqui
+
+140
+00:10:49.390 --> 00:10:50.630
+novamente para o agente.
+
+141
+00:10:51.510 --> 00:10:55.370
+O agente que vai acabar invocando essa
+
+142
+00:10:57.030 --> 00:11:02.830
+tool. Aí a tool recebe uma resposta. Aí eu venho aqui para cá novamente e
+
+143
+00:11:03.470 --> 00:11:05.010
+chamo o LLM de novo.
+
+144
+00:11:05.600 --> 00:11:09.020
+O LLM vai me dar uma resposta, no caso agora vai ser a final.
+
+145
+00:11:09.950 --> 00:11:11.690
+Então, ela é retornada para o usuário. Então,
+
+146
+00:11:11.730 --> 00:11:15.320
+isso aqui roda. Apenas uma comunicação com o LLM.
+
+147
+00:11:17.420 --> 00:11:22.200
+Se foi para a tool, vai voltar aqui novamente e vou executar de novo. Ah,
+
+148
+00:11:22.300 --> 00:11:27.160
+pedi para fazer outra coisa, aí volta de novo até que eu tenha a resposta final.
+
+149
+00:11:28.000 --> 00:11:32.460
+Então, ele vai gravando o que for necessário. Então,
+
+150
+00:11:32.500 --> 00:11:35.080
+ter a visibilidade de tudo isso aqui é interessante.
+
+151
+00:11:35.540 --> 00:11:41.880
+Relacionado com os eventos que nós vemos aqui, nós temos noção de tudo que está...
+
+152
+00:11:42.870 --> 00:11:49.290
+acontecendo. Nós já vimos esse comportamento que quando a tool vai ser executada, como
+
+153
+00:11:56.040 --> 00:11:57.980
+essa aqui que foi executada,
+
+154
+00:12:00.860 --> 00:12:03.360
+temos a resposta que
+
+155
+00:12:03.970 --> 00:12:05.010
+ele pediu um function call.
+
+156
+00:12:06.010 --> 00:12:09.360
+Então isso aqui vai gerar um evento.
+
+157
+00:12:10.920 --> 00:12:13.900
+Quando ele executar a tool, vamos
+
+158
+00:12:17.190 --> 00:12:18.190
+ter o function response.
+
+159
+00:12:21.630 --> 00:12:25.810
+Você pode ver esses detalhes, mas aqui em Trace a gente consegue ver.
+
+160
+00:12:25.890 --> 00:12:27.170
+Nós já tínhamos visto isso no curso.
+
+161
+00:12:27.410 --> 00:12:32.120
+Então tem essa cadeia de eventos que sempre vai sendo remontada.
+
+162
+00:12:32.260 --> 00:12:38.080
+Como o invocation context é um objeto para aquela invocação,
+
+163
+00:12:40.100 --> 00:12:44.580
+então imagine que eu parei o meu agente e voltei
+
+164
+00:12:44.580 --> 00:12:48.700
+no dia seguinte a conversar com ele naquele mesmo session ID.
+
+165
+00:12:50.160 --> 00:12:54.600
+Então, essa próxima mensagem que eu enviar aqui vai
+
+166
+00:12:55.240 --> 00:13:04.300
+ser a mensagem com todos os eventos agregados. Ele vai juntar. Nós podemos ver.
+
+167
+00:13:05.960 --> 00:13:10.540
+Por exemplo, nessa mensagem, que dá para marcar aqui,
+
+168
+00:13:12.240 --> 00:13:14.360
+nós temos o
+
+169
+00:13:15.260 --> 00:13:20.790
+System Prompt, as Tools e mais todas as partes de comunicação.
+
+170
+00:13:22.210 --> 00:13:26.590
+Então, com isso, ele sempre é efêmero,
+
+171
+00:13:26.590 --> 00:13:30.570
+ele sempre gera a parte das informações existentes.
+

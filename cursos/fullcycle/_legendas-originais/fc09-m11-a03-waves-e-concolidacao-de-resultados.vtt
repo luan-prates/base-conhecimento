@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:01.070 --> 00:00:04.870
+Bom, um outro ponto importante dessa skill é que faz
+
+2
+00:00:04.870 --> 00:00:07.810
+com que ela coloque um limite de paralelismo.
+
+3
+00:00:07.910 --> 00:00:09.650
+Como assim? Por padrão,
+
+4
+00:00:09.650 --> 00:00:13.850
+ela vai rodar com três times ao mesmo tempo. Então, se a Wave,
+
+5
+00:00:13.950 --> 00:00:15.330
+por exemplo, tem dez features,
+
+6
+00:00:15.570 --> 00:00:18.890
+ela não necessariamente abre dez execuções de uma vez.
+
+7
+00:00:19.070 --> 00:00:21.810
+Ela abre três e deixa o restante numa fila e
+
+8
+00:00:21.810 --> 00:00:25.570
+vai puxando a próxima conforme algum time vai terminando.
+
+9
+00:00:25.910 --> 00:00:30.050
+Isso aí é importante porque, na prática, a gente tem um limite da nossa máquina.
+
+10
+00:00:30.290 --> 00:00:31.970
+Então, se eu tenho um limite de CPU,
+
+11
+00:00:32.210 --> 00:00:36.010
+memória, processo, container, banco, porta, teste, etc.,
+
+12
+00:00:36.010 --> 00:00:40.990
+a gente vai, ali, de forma geral, bater,
+
+13
+00:00:41.250 --> 00:00:44.250
+muitas vezes, em recursos computacionais e etc.
+
+14
+00:00:44.830 --> 00:00:47.350
+Fora que a gente vai ter que revisar tudo. Então, às vezes,
+
+15
+00:00:47.350 --> 00:00:50.510
+a gente não vai querer sair desenvolvendo, em paralelo, 10 mil features.
+
+16
+00:00:51.010 --> 00:00:53.110
+Então, de qualquer forma...
+
+17
+00:00:53.320 --> 00:00:56.700
+Quando eu tenho um parâmetro onde eu chamo de max-parallel,
+
+18
+00:00:56.760 --> 00:00:59.920
+ou seja, max-parallel, é uma decisão,
+
+19
+00:00:59.920 --> 00:01:03.580
+vamos dizer assim, operacional. Ou seja, se eu quero ser mais conservador,
+
+20
+00:01:03.620 --> 00:01:07.200
+sei lá, eu posso colocar max-parallel 2, né? E ele vai usar,
+
+21
+00:01:07.440 --> 00:01:12.900
+por exemplo, 2, né? 2 features sendo desenvolvidas em paralelo.
+
+22
+00:01:12.940 --> 00:01:16.200
+Ou eu posso colocar 1. Então, ele vai rodar de forma serial.
+
+23
+00:01:17.320 --> 00:01:21.720
+Apesar de não rodar de forma paralela, ou seja, várias features ao mesmo tempo,
+
+24
+00:01:21.800 --> 00:01:26.940
+ele vai colocar numa fila que cada feature vai ser desenvolvida uma após a outra,
+
+25
+00:01:27.020 --> 00:01:31.380
+tá? Que é diferente de eu ter que fazer manualmente isso aí, tá? Então,
+
+26
+00:01:31.420 --> 00:01:36.560
+o grande ponto é o quanto que a nossa máquina aguenta e o quanto que é adequado. E a gente pode controlar,
+
+27
+00:01:36.780 --> 00:01:41.640
+por exemplo, esse max-parallel para que você consiga, vamos dizer,
+
+28
+00:01:41.820 --> 00:01:44.280
+ver quantas features a gente quer rodar ao mesmo tempo.
+
+29
+00:01:45.370 --> 00:01:49.780
+Mas o ponto aí é que se tiver alguma falha,
+
+30
+00:01:49.800 --> 00:01:53.960
+a skill também vai tratar essa falha como algo localizado.
+
+31
+00:01:54.200 --> 00:01:57.480
+Então, por exemplo, imagina que eu estou rodando ali três features.
+
+32
+00:01:57.740 --> 00:01:59.920
+Então, se eu tenho a feature 03...
+
+33
+00:02:00.560 --> 00:02:04.300
+isso não vai derrubar o processo do desenvolvimento da feature 05.
+
+34
+00:02:04.540 --> 00:02:07.620
+Se a feature 05 abre uma PR com sucesso,
+
+35
+00:02:07.640 --> 00:02:10.980
+ela não precisa esperar F3 para resolver os problemas dela.
+
+36
+00:02:11.200 --> 00:02:14.460
+Se a F7 dá um timeout e a work 3 fica, sei lá,
+
+37
+00:02:14.540 --> 00:02:19.760
+fica preservado ali para inspeção, fica tudo muito mais simples.
+
+38
+00:02:19.980 --> 00:02:22.860
+Vamos imaginar, uma falha não vai derrubar a outra.
+
+39
+00:02:23.000 --> 00:02:25.800
+Se a outra abriu um PR, por exemplo, e deu tudo certo...
+
+40
+00:02:25.950 --> 00:02:29.130
+Perfeito. Se uma deu um timeout ou qualquer coisa desse tipo,
+
+41
+00:02:29.290 --> 00:02:31.470
+a worktree fica ali ainda,
+
+42
+00:02:31.570 --> 00:02:34.270
+eu posso entrar manualmente e resolver os problemas ou
+
+43
+00:02:34.270 --> 00:02:36.250
+botar ali o agente para rodar de novo.
+
+44
+00:02:36.410 --> 00:02:41.130
+Então, a grande sacada é que eu tenho uma ideia de paralelismo,
+
+45
+00:02:41.150 --> 00:02:44.310
+mas ao mesmo tempo eu consigo ter controle do que as coisas estão fazendo.
+
+46
+00:02:44.590 --> 00:02:46.670
+E cada execução de uma wave,
+
+47
+00:02:46.850 --> 00:02:49.390
+eu não quero que uma feature problemática pare todas.
+
+48
+00:02:49.550 --> 00:02:51.850
+No final das contas, é isso aí que a gente está fazendo.
+
+49
+00:02:52.360 --> 00:02:55.660
+E como que eu tenho essa ideia geral no final das contas?
+
+50
+00:02:55.720 --> 00:02:59.280
+Eu posso ter alguns status, então eu posso ter sucesso,
+
+51
+00:02:59.280 --> 00:03:01.040
+Falha, um bloqueio, um timeout,
+
+52
+00:03:01.080 --> 00:03:03.900
+um retry esgotado, tanto faz, não interessa,
+
+53
+00:03:03.900 --> 00:03:05.720
+porque cada time vai ver isso de um jeito.
+
+54
+00:03:05.960 --> 00:03:08.260
+E para que a gente tenha essa visão geral,
+
+55
+00:03:08.420 --> 00:03:11.220
+ele gera ali para a gente um arquivo chamado wave
+
+56
+00:03:11.220 --> 00:03:18.610
+-status.md e basicamente é um artefato consolidado daquela wave. Ou seja,
+
+57
+00:03:18.770 --> 00:03:21.430
+dentro daquela wave tem diversas features e ali
+
+58
+00:03:21.430 --> 00:03:24.810
+eu vejo o status consolidado desses caras.
+
+59
+00:03:24.830 --> 00:03:28.430
+Então daí eu consigo entender o que aconteceu na execução inteira.
+
+60
+00:03:28.450 --> 00:03:29.750
+Quais features rodaram,
+
+61
+00:03:29.830 --> 00:03:32.250
+quais tiveram sucesso, qual abriu PR, qual falhou,
+
+62
+00:03:32.350 --> 00:03:36.800
+quais ficaram para inspeção. Soft fails e coisas desse tipo. Então,
+
+63
+00:03:36.860 --> 00:03:40.500
+ao invés de eu sair caçando um resultado em várias janelas, logs e work trees,
+
+64
+00:03:40.680 --> 00:03:44.820
+a gente acaba tendo um resumo final ali de toda a operação. Então,
+
+65
+00:03:44.860 --> 00:03:48.800
+eu gosto de pensar nessa skill como uma mudança de unidade de trabalho.
+
+66
+00:03:49.080 --> 00:03:52.700
+No Implement and Evaluate, a unidade de trabalho é a feature.
+
+67
+00:03:52.900 --> 00:03:54.400
+No Implement and Evaluate,
+
+68
+00:03:54.560 --> 00:04:00.340
+traço, né? A unidade de trabalho é a nossa wave. E essa diferença é pequena,
+
+69
+00:04:00.340 --> 00:04:03.680
+mas ela muda tudo. Porque quando uma unidade vira uma wave,
+
+70
+00:04:03.760 --> 00:04:06.540
+você começa a pensar diferente sobre o planejamento.
+
+71
+00:04:06.540 --> 00:04:08.520
+Você organiza melhor as dependências,
+
+72
+00:04:08.520 --> 00:04:12.300
+você pensa melhor para garantir que as features, nas mesmas waves,
+
+73
+00:04:12.480 --> 00:04:14.580
+elas possam andar em paralelo e etc.
+
+74
+00:04:14.980 --> 00:04:19.550
+Então, a ideia... é que você consiga sempre ter um planejamento muito bom das waves,
+
+75
+00:04:19.730 --> 00:04:24.330
+até agora a gente consegue fazer isso por conta do PRD que a gente tem,
+
+76
+00:04:24.430 --> 00:04:27.430
+e isso dá muito mais liberdade e deixar,
+
+77
+00:04:27.590 --> 00:04:30.570
+fazer com que inclusive o agente fique rodando por mais tempo,
+
+78
+00:04:30.650 --> 00:04:33.590
+sem a gente precisar ficar microgerenciando.
+
+79
+00:04:33.790 --> 00:04:36.630
+O que eu gosto de pensar é que toda vez que eu
+
+80
+00:04:36.630 --> 00:04:39.130
+fico olhando por muito tempo o que o agente está fazendo,
+
+81
+00:04:39.350 --> 00:04:43.530
+eu posso estar entre astros perdendo tempo. Óbvio que chega um momento...
+
+82
+00:04:43.870 --> 00:04:47.390
+onde eu vou revisar, onde as coisas vão acontecer. Mas antes,
+
+83
+00:04:47.450 --> 00:04:50.330
+se eu fazia isso com uma feature e deixava a gente rodar,
+
+84
+00:04:50.370 --> 00:04:53.530
+agora eu posso fazer isso com várias features simultâneas.
+
+85
+00:04:53.550 --> 00:04:56.790
+E eu acho que o grande segredo de tudo isso aí, no final das contas,
+
+86
+00:04:56.790 --> 00:05:00.910
+é a gente ter ciência de que a gente tem as tarefas corretas,
+
+87
+00:05:00.910 --> 00:05:02.570
+organizadas corretas, no harness,
+
+88
+00:05:02.810 --> 00:05:07.390
+tentando ao máximo fazer com que a IA não faça problema, não gere problemas.
+
+89
+00:05:08.110 --> 00:05:14.970
+Para que a gente rode diversas tarefas e a gente economize no meio de tudo isso
+
+90
+00:05:14.970 --> 00:05:18.610
+bastante tempo para conseguir fazer as outras coisas
+
+91
+00:05:18.610 --> 00:05:23.170
+que não tenham necessariamente a ver com determinadas features.
+
+92
+00:05:23.570 --> 00:05:27.530
+Lembrando que grande parte depois disso vai ter que ser revisado,
+
+93
+00:05:27.550 --> 00:05:30.730
+os conflitos vão ter que ser verificados e
+
+94
+00:05:30.730 --> 00:05:33.370
+inclusive isso acabou virando na realidade...
+
+95
+00:05:33.840 --> 00:05:35.080
+Não digo um grande problema,
+
+96
+00:05:35.160 --> 00:05:40.640
+mas um gargalo em empresas que trabalham hoje com IA e esses desenvolvimentos,
+
+97
+00:05:40.660 --> 00:05:46.380
+porque às vezes a gente acaba tendo muito PR para os desenvolvedores acabarem...
+
+98
+00:05:46.730 --> 00:05:48.250
+está tendo merge, revisando,
+
+99
+00:05:48.290 --> 00:05:51.230
+porque a IA acaba produzindo num ritmo muito maior
+
+100
+00:05:51.230 --> 00:05:52.930
+do que a gente consegue fazer a revisão.
+
+101
+00:05:53.010 --> 00:05:58.630
+E isso é um dos pontos que, por exemplo, acabam caindo, sei lá, um pouco,
+
+102
+00:05:58.670 --> 00:06:02.310
+não digo nem produtividade, mas não conseguindo alcançar o mesmo pace,
+
+103
+00:06:02.470 --> 00:06:04.430
+o mesmo passo que a empresa tem.
+
+104
+00:06:04.630 --> 00:06:08.950
+A própria OpenAI assumiu isso no meio de toda essa história,
+
+105
+00:06:09.070 --> 00:06:11.390
+que fica muita PR para eles revisarem.
+
+106
+00:06:11.710 --> 00:06:15.310
+Por outro lado, se você pensar, a gente só tem um monte de PR para revisar,
+
+107
+00:06:15.350 --> 00:06:18.770
+porque agora a gente tem muita feature sendo feita em uma
+
+108
+00:06:18.770 --> 00:06:22.930
+velocidade que a gente não estava acostumado dentro de tudo isso aí.
+
+109
+00:06:23.090 --> 00:06:25.670
+Beleza? Lembrando que essa skill
+
+110
+00:06:25.670 --> 00:06:30.650
+não é algo extremamente exclusivo.
+
+111
+00:06:30.690 --> 00:06:33.390
+A gente tem diversas formas para fazer isso hoje.
+
+112
+00:06:33.530 --> 00:06:38.320
+A gente tem... Os harness que já existem, por exemplo,
+
+113
+00:06:38.320 --> 00:06:40.880
+no próprio cloud, a gente consegue fazer avaliação,
+
+114
+00:06:40.900 --> 00:06:44.080
+a gente consegue desenvolver, a gente pode pedir para ele criar um workflow,
+
+115
+00:06:44.340 --> 00:06:46.760
+mas esse workflow que a gente criou,
+
+116
+00:06:46.800 --> 00:06:48.180
+e eu não estou dizendo que é o melhor,
+
+117
+00:06:48.260 --> 00:06:51.060
+eu criei especificamente para esse curso e etc.,
+
+118
+00:06:51.060 --> 00:06:56.440
+a gente consegue consolidar conceitos de contrato, de especificação,
+
+119
+00:06:56.440 --> 00:07:01.980
+de plano, que faz parte do nosso ambiente.
+
+120
+00:07:02.520 --> 00:07:07.520
+De forma geral, organização das portas, scripts de inicialização, onde normalmente,
+
+121
+00:07:07.660 --> 00:07:11.200
+se você for fazer com o seu harness padrão,
+
+122
+00:07:11.200 --> 00:07:13.420
+do jeito que o Cloud Code, por exemplo, vem,
+
+123
+00:07:13.520 --> 00:07:17.560
+da forma como o próprio Codex utiliza, o Gemini, etc.,
+
+124
+00:07:17.560 --> 00:07:20.140
+você não consegue ter esse resultado e essa
+
+125
+00:07:20.140 --> 00:07:25.200
+qualidade se você não tiver a parte de harness,
+
+126
+00:07:25.760 --> 00:07:28.880
+sua customizada em volta. Então, o que eu estou querendo dizer é,
+
+127
+00:07:28.900 --> 00:07:34.200
+não é que as features que são criadas e que existem no Cloud Code,
+
+128
+00:07:34.300 --> 00:07:37.700
+por exemplo, elas não são boas. Elas vão funcionar,
+
+129
+00:07:37.720 --> 00:07:41.480
+ela tem workflow, ela tem sistemas que rodam subagentes e tudo mais,
+
+130
+00:07:41.720 --> 00:07:45.200
+mas elas têm que estar amarradas dentro do seu processo
+
+131
+00:07:45.200 --> 00:07:48.800
+e que garante com que ele vai codificar da melhor forma.
+
+132
+00:07:49.120 --> 00:07:53.880
+Essa skill, de forma geral, ela não é a skill matadora. Não existe isso.
+
+133
+00:07:54.170 --> 00:07:57.990
+Se você achar que tudo por um comando vai resolver seu problema, não vai.
+
+134
+00:07:58.270 --> 00:08:01.410
+Mas ela consegue amarrar essa linha de raciocínio que
+
+135
+00:08:01.410 --> 00:08:04.390
+a gente tem feito ao longo desse curso. Beleza?
+

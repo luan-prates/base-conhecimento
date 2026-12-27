@@ -1,0 +1,1134 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:04.870
+Nesta aula, nós vamos criar a outra ramificação da triagem do estorno,
+
+2
+00:00:04.990 --> 00:00:08.650
+que é o escalonamento para um ser humano. Eu não consegui fazer o estorno,
+
+3
+00:00:08.770 --> 00:00:10.590
+tem a questão ali do limite que nós vimos,
+
+4
+00:00:10.890 --> 00:00:17.010
+pode ter algo obscuro, então o ser humano vai precisar interceder.
+
+5
+00:00:18.180 --> 00:00:20.600
+Então, como vai ser esse escalonamento?
+
+6
+00:00:20.600 --> 00:00:26.680
+Vamos pensar que o ser humano vai interagir com esse agente de AI, talvez
+
+7
+00:00:27.990 --> 00:00:32.210
+não seria nem bom. Isso acontecer.
+
+8
+00:00:32.740 --> 00:00:36.160
+A empresa poderia ter qualquer tipo de ferramenta
+
+9
+00:00:36.160 --> 00:00:40.240
+que ajudasse a ela a entender esses tickets.
+
+10
+00:00:40.480 --> 00:00:46.040
+Poderia usar um Gira, um Linea, Plane, enfim,
+
+11
+00:00:46.640 --> 00:00:50.380
+qualquer uma dessas ferramentas. Então, quando
+
+12
+00:00:51.080 --> 00:00:55.180
+o usuário vê aquele ticket dentro dessa plataforma,
+
+13
+00:00:55.540 --> 00:01:01.650
+ele vai lá e toma uma ação. Essa ação desencadeia um webhook.
+
+14
+00:01:02.700 --> 00:01:07.740
+O webhook faz a chamada para uma API nossa.
+
+15
+00:01:08.490 --> 00:01:11.850
+E a API, obviamente, tem por trás ali o agente de AI.
+
+16
+00:01:16.810 --> 00:01:20.850
+Então, tem a interferência humana, mas de forma indireta.
+
+17
+00:01:21.410 --> 00:01:23.230
+Então, eu vou trabalhar com essa ideia.
+
+18
+00:01:24.990 --> 00:01:28.750
+Nós vamos criar um agente que
+
+19
+00:01:31.980 --> 00:01:39.870
+vai ser o escalonador. Vou puxar daqui para cá.
+
+20
+00:01:45.140 --> 00:01:47.840
+Então, ele vai e abre.
+
+21
+00:01:49.320 --> 00:01:53.020
+uma issue lá no Linear, para
+
+22
+00:01:55.900 --> 00:02:00.960
+a gente poder até fazer uma comunicação externa. Nós vamos usar aqui MCP.
+
+23
+00:02:02.170 --> 00:02:03.390
+Então, feito isso,
+
+24
+00:02:03.570 --> 00:02:08.220
+o usuário poderia interagir lá direto e os eventos
+
+25
+00:02:08.220 --> 00:02:11.540
+do Linear chegam através de uma API no nosso agente.
+
+26
+00:02:11.620 --> 00:02:13.660
+O agente sozinho não faz nada,
+
+27
+00:02:13.860 --> 00:02:17.320
+tem que ter uma camada que está na frente.
+
+28
+00:02:17.760 --> 00:02:19.980
+Eu implementei essa primeira parte do agente,
+
+29
+00:02:20.000 --> 00:02:22.120
+então nós vamos chamá-lo de escalonador.
+
+30
+00:02:22.460 --> 00:02:25.980
+Tenha o escalonador dev para que a gente possa rodar de forma separada,
+
+31
+00:02:26.020 --> 00:02:30.880
+que nós vamos fazer nessa aula, e nós vamos entender as peculiaridades desse agente.
+
+32
+00:02:30.960 --> 00:02:35.280
+Ele vai trabalhar com algumas questões que são
+
+33
+00:02:35.280 --> 00:02:39.480
+um pouco mais delicadas em relação aos outros agentes,
+
+34
+00:02:39.480 --> 00:02:41.040
+nós vamos conversar sobre isso.
+
+35
+00:02:42.260 --> 00:02:46.000
+Então aqui está o agente, nós vamos passando o
+
+36
+00:02:46.700 --> 00:02:48.820
+código fonte conforme nós vamos testando,
+
+37
+00:02:48.900 --> 00:02:51.700
+porque aí vai ficar mais fácil de você entender.
+
+38
+00:02:53.230 --> 00:02:56.030
+Qual é o cerne dele, qual é a lógica. Então,
+
+39
+00:02:56.150 --> 00:03:00.980
+vamos chegar aqui e rodar o escalonador dev.
+
+40
+00:03:04.600 --> 00:03:08.220
+Para que nós possamos brincar com ele no ADK Web,
+
+41
+00:03:08.500 --> 00:03:15.460
+nós vamos precisar colocar o ticket ID e o customer ID como estado, e
+
+42
+00:03:16.800 --> 00:03:19.700
+diferente dos outros agentes, ele tem um input.
+
+43
+00:03:19.920 --> 00:03:22.280
+Assim como nós temos uma saída estruturada,
+
+44
+00:03:22.280 --> 00:03:23.460
+que nós já tínhamos aprendido,
+
+45
+00:03:23.900 --> 00:03:26.760
+nós podemos ter também uma entrada estruturada, assim.
+
+46
+00:03:27.370 --> 00:03:31.110
+Nós garantimos que precisamos de tais dados e
+
+47
+00:03:31.110 --> 00:03:34.550
+eu só vou processar se esses dados estiverem corretos.
+
+48
+00:03:34.670 --> 00:03:39.490
+Então, nós temos esse escalonador input. Nós vamos ver isso daqui a pouco.
+
+49
+00:03:39.670 --> 00:03:40.850
+Vamos fazer um primeiro teste?
+
+50
+00:03:41.450 --> 00:03:43.730
+Eu vou passar aqui
+
+51
+00:03:44.850 --> 00:03:46.350
+No state o
+
+52
+00:03:47.950 --> 00:03:51.570
+Ticket ID e o Customer ID, que são as duas informações que eu necessito.
+
+53
+00:03:52.250 --> 00:03:58.390
+Aqui eu vou colocar 234, o Customer ID 234, pode ser qualquer coisa.
+
+54
+00:03:59.720 --> 00:04:03.740
+Eu preciso de uma entrada estruturada, mas eu não quero passar isso agora.
+
+55
+00:04:05.160 --> 00:04:11.900
+Olha só. Ao passar um A, ele acusou um erro de validação, porque
+
+56
+00:04:12.420 --> 00:04:15.840
+eu preciso passar o escalonator input.
+
+57
+00:04:17.880 --> 00:04:20.340
+Se eu não passar, o agente não vai aceitar trabalhar.
+
+58
+00:04:21.430 --> 00:04:25.010
+Então eu tenho a intenção desse escalonamento, qual
+
+59
+00:04:25.870 --> 00:04:28.890
+é o assunto que eu sumo ali, e a severidade.
+
+60
+00:04:30.000 --> 00:04:33.880
+A intenção é justamente para saber se é uma confirmação de...
+
+61
+00:04:34.760 --> 00:04:37.760
+Estorno. Eu passei daquele limiar de 50 reais.
+
+62
+00:04:38.460 --> 00:04:43.240
+Então, agora vai cair para o ser humano lá no linear para que ele autorize ou não.
+
+63
+00:04:43.280 --> 00:04:45.920
+Ele move lá a issue para concluída.
+
+64
+00:04:46.900 --> 00:04:51.220
+E aí, daquele webhook, executou a gente como nós já havíamos falado.
+
+65
+00:04:51.340 --> 00:04:53.420
+Ou o handoff, que é...
+
+66
+00:04:53.550 --> 00:04:55.570
+O ser humano vai assumir também,
+
+67
+00:04:55.710 --> 00:04:59.870
+só que ele vai tomar alguma atitude no background dele.
+
+68
+00:05:00.050 --> 00:05:03.270
+O agente só teria a... Que...
+
+69
+00:05:03.820 --> 00:05:06.440
+processar o restante da
+
+70
+00:05:07.050 --> 00:05:10.450
+conclusão do ticket. Colocaria ali a mensagem,
+
+71
+00:05:10.470 --> 00:05:14.350
+o que fosse necessário para que a gente pudesse ter esse ticket concluído.
+
+72
+00:05:14.450 --> 00:05:15.590
+Se ele tivesse que fazer o estorno,
+
+73
+00:05:15.650 --> 00:05:21.110
+ele vai fazer o estorno manualmente, etc. Aqueles casos mais raros. No summary,
+
+74
+00:05:21.190 --> 00:05:24.110
+nós obviamente colocamos o porquê e a severidade apenas
+
+75
+00:05:24.110 --> 00:05:25.650
+para poder controlar se ela é urgente,
+
+76
+00:05:25.650 --> 00:05:27.790
+se é alta, se é média, etc.
+
+77
+00:05:28.630 --> 00:05:32.170
+Então, dessa forma, aqui logo no System Prompt, veja só.
+
+78
+00:05:32.970 --> 00:05:36.570
+Nós falamos que ele é um agente de... Aqui
+
+79
+00:05:37.440 --> 00:05:40.260
+está a mistura de inglês com português, né? O escalonador.
+
+80
+00:05:43.170 --> 00:05:47.310
+Escalonador da Acme Cloud.
+
+81
+00:05:48.650 --> 00:05:54.110
+Nós podemos manipular essas informações que estão no input no
+
+82
+00:05:54.980 --> 00:05:57.360
+nosso System Prompt. Então, eu já coloquei logo de cara,
+
+83
+00:05:57.360 --> 00:05:59.760
+eu tenho a intenção, eu tenho a suma, eu tenho severity.
+
+84
+00:06:00.360 --> 00:06:01.880
+Aí nós poderíamos...
+
+85
+00:06:02.240 --> 00:06:05.080
+usá-las em qualquer momento que ele vai entender que essa
+
+86
+00:06:05.080 --> 00:06:09.620
+informação que está entrando ele consegue capturar e fazer alguma manipulação,
+
+87
+00:06:09.620 --> 00:06:13.560
+mandar para uma ferramenta ou qualquer coisa nesse sentido. Então é importante também que,
+
+88
+00:06:13.620 --> 00:06:17.400
+como na saída estruturada nós explicamos algumas coisas para a gente,
+
+89
+00:06:17.500 --> 00:06:19.700
+aqui nós podemos explicar também,
+
+90
+00:06:19.920 --> 00:06:21.880
+mas como o nosso contexto é bem simples,
+
+91
+00:06:22.000 --> 00:06:27.190
+isso nem acaba sendo necessário. Então, vamos voltar para cá?
+
+92
+00:06:30.960 --> 00:06:33.620
+Eu já tenho a intenção.
+
+93
+00:06:36.970 --> 00:06:42.460
+Já previamente criado, então nós vamos, ou melhor, a entrada estruturada,
+
+94
+00:06:42.560 --> 00:06:46.800
+vou pegar a intenção, que é um Confirmed Confirmation, o sum,
+
+95
+00:06:46.800 --> 00:06:49.720
+que é esse estorno, com mais 50 reais, para a gente possa brincar.
+
+96
+00:06:49.900 --> 00:06:53.360
+E o severity igual a alto. Ok.
+
+97
+00:06:54.760 --> 00:07:01.220
+Só que é bom que a gente faça um novo teste para não ter essa interferência,
+
+98
+00:07:01.300 --> 00:07:05.590
+então vamos colocar, na verdade, aqui isso e...
+
+99
+00:07:09.510 --> 00:07:11.670
+O outro que eu já tenho aqui. Vou
+
+100
+00:07:12.280 --> 00:07:14.420
+colocar 234, 234.
+
+101
+00:07:17.070 --> 00:07:20.680
+Pronto. Então, vamos ver o que vai acontecer.
+
+102
+00:07:21.300 --> 00:07:24.760
+Então, veja só o grafo do nosso agente. Temos aqui
+
+103
+00:07:25.500 --> 00:07:31.420
+mais de três tools, mas ele mostra as tools do Linear,
+
+104
+00:07:31.440 --> 00:07:33.360
+tudo nesse MCP Toolset. Então,
+
+105
+00:07:33.400 --> 00:07:37.400
+ele está chamando algumas tools para poder fazer a conclusão.
+
+106
+00:07:37.400 --> 00:07:38.700
+Qual é a conclusão? O status.
+
+107
+00:07:39.710 --> 00:07:44.070
+Created, com o detail do que ele fez, ele escalonou o ticket com sucesso.
+
+108
+00:07:44.170 --> 00:07:48.630
+Tem o ID dele lá no Linear para aprovação de reembolso.
+
+109
+00:07:48.870 --> 00:07:51.990
+Ele cria esse ID de forma automática na minha conta.
+
+110
+00:07:53.600 --> 00:07:57.160
+Então já estamos com essa informação no Linear.
+
+111
+00:07:57.220 --> 00:08:00.860
+Não vou mostrar exatamente o que ele criou no Linear,
+
+112
+00:08:00.920 --> 00:08:05.180
+mas vamos ver o output. Então tem o status,
+
+113
+00:08:05.400 --> 00:08:09.440
+que eu coloquei Created, Reused e Failed.
+
+114
+00:08:10.250 --> 00:08:15.150
+Por quê? Poxa, mas não vai criar um sucesso?
+
+115
+00:08:15.920 --> 00:08:19.780
+É aí que mora a peculiaridade desse agente.
+
+116
+00:08:20.060 --> 00:08:23.600
+Porque quando você imagina o workflow, até
+
+117
+00:08:26.580 --> 00:08:29.960
+o momento o nosso workflow sempre ia até
+
+118
+00:08:30.470 --> 00:08:36.610
+um certo ponto, e mesmo que ele tivesse algum erro no meio do processo,
+
+119
+00:08:37.110 --> 00:08:39.370
+tudo que fosse executado...
+
+120
+00:08:39.920 --> 00:08:44.040
+não teria risco de duplicidade ou de fazer um estorno mais de uma vez.
+
+121
+00:08:45.780 --> 00:08:49.220
+A gente não tem nenhum agente desse modelo.
+
+122
+00:08:49.970 --> 00:08:54.090
+Mas agora, com esse estorno, com esse escalonamento aqui, eu tenho risco.
+
+123
+00:08:54.370 --> 00:08:59.070
+Porque se eu crio no Linear, vou lá e crio no Linear a
+
+124
+00:09:00.130 --> 00:09:01.630
+minha issue, e
+
+125
+00:09:02.300 --> 00:09:06.700
+se acontecer um erro antes desse agente terminar, ele foi lá e criou no Linear e
+
+126
+00:09:07.270 --> 00:09:08.570
+a gente dá continuidade.
+
+127
+00:09:10.190 --> 00:09:12.870
+Ele vai fazer um save issue de novo lá,
+
+128
+00:09:12.950 --> 00:09:16.970
+que é a tool que ele usa para poder fazer a criação da issue.
+
+129
+00:09:17.230 --> 00:09:22.330
+Não tem um controle. Então, por isso que nós temos essas duas tools, de
+
+130
+00:09:23.100 --> 00:09:27.820
+get ticket escalation e create ticket escalation,
+
+131
+00:09:27.920 --> 00:09:33.450
+que nós vamos ter mais uma tabela no banco de dados local para criar esse registro.
+
+132
+00:09:33.490 --> 00:09:40.470
+Nós vamos colocar que há esse escalonamento e também o ID do Linear.
+
+133
+00:09:40.970 --> 00:09:44.190
+Temos ali o campo chamado de external reference.
+
+134
+00:09:45.710 --> 00:09:48.290
+Porque se acontecer dele executar de novo,
+
+135
+00:09:48.490 --> 00:09:53.750
+aí vai acontecer justamente do status Reused.
+
+136
+00:09:54.950 --> 00:09:58.610
+Se ele já não tiver retornado um Fail.
+
+137
+00:09:58.770 --> 00:10:02.770
+Então nós garantimos a idempotência, que nós já havíamos falado,
+
+138
+00:10:02.810 --> 00:10:08.390
+que agora é muito, muito importante na construção de agentes de AI.
+
+139
+00:10:08.690 --> 00:10:10.450
+Então tem o detalhe do que ele fez,
+
+140
+00:10:10.590 --> 00:10:16.650
+do que aconteceu diante do status, e a intenção do escalonamento,
+
+141
+00:10:16.650 --> 00:10:18.190
+estou repetindo ela mais uma vez,
+
+142
+00:10:18.250 --> 00:10:23.230
+porque logo depois que acontecer aqui o Created ou Reused,
+
+143
+00:10:23.430 --> 00:10:26.710
+nós vamos tomar uma providência de acordo com isso,
+
+144
+00:10:26.750 --> 00:10:28.390
+porque se for um Refund Confirmation,
+
+145
+00:10:28.980 --> 00:10:34.260
+aí nós já vamos abrir a possibilidade para que alguém só confirme,
+
+146
+00:10:34.670 --> 00:10:37.250
+e esse estorno seja executado.
+
+147
+00:10:37.330 --> 00:10:42.090
+Então, é o nosso primeiro agente que usa o Input Schema e Output Schema.
+
+148
+00:10:43.940 --> 00:10:46.560
+Aqui no System Prompt, nós
+
+149
+00:10:47.390 --> 00:10:50.650
+passamos as duas informações do State, Ticket ID e Customer ID.
+
+150
+00:10:51.050 --> 00:10:53.710
+Então, o primeiro passo desse agente é
+
+151
+00:10:54.350 --> 00:10:56.270
+Ver se tem o Ticket Escalation.
+
+152
+00:10:56.410 --> 00:11:03.470
+E aqui nós temos no Models a nossa nova tabela, que não tem... nada além.
+
+153
+00:11:03.730 --> 00:11:05.910
+Inclusive tem até uma forma aqui de a gente evitar que
+
+154
+00:11:05.910 --> 00:11:09.230
+seja criado ali mais de um ticket escalation,
+
+155
+00:11:09.230 --> 00:11:13.350
+tem um unique no ticket ID. Então eu não consigo criar dois registros.
+
+156
+00:11:13.830 --> 00:11:16.130
+Eu protejo para não ter nenhum tipo de duplicidade.
+
+157
+00:11:16.630 --> 00:11:18.370
+Então tem o ID desse escalonamento,
+
+158
+00:11:18.430 --> 00:11:21.530
+o ticket ID, o título, o borrow, a severidade e o status.
+
+159
+00:11:23.180 --> 00:11:27.440
+Se está aberto ou se está fechado para a gente saber ter esse controle também.
+
+160
+00:11:27.620 --> 00:11:29.360
+Apesar de que a gente tem o controle pelo próprio agente.
+
+161
+00:11:29.420 --> 00:11:31.880
+E as datas de criação e de atualização.
+
+162
+00:11:32.540 --> 00:11:37.440
+E o external ref, como eu havia falado. Então, temos essas duas tools,
+
+163
+00:11:37.780 --> 00:11:43.300
+a primeira que vai fazer a criação do ticket e a outra que é de consulta.
+
+164
+00:11:43.300 --> 00:11:46.680
+Então, eu recebo o ticket ID, faço a
+
+165
+00:11:47.960 --> 00:11:52.280
+consulta, aqui eu estou fazendo o retorno mais enxuto,
+
+166
+00:11:52.500 --> 00:11:54.400
+eu vou falar se existe ou se não existe,
+
+167
+00:11:54.640 --> 00:11:56.000
+qual é o external ref e o ID.
+
+168
+00:11:56.420 --> 00:12:00.460
+Poderíamos retornar o objeto, eu quis deixar mais simples.
+
+169
+00:12:01.040 --> 00:12:05.540
+Então, a gente usa... Isso aqui no primeiro passo para saber se existe
+
+170
+00:12:06.180 --> 00:12:09.080
+ou não, porque aí ele vai responder com o status Reuse.
+
+171
+00:12:09.440 --> 00:12:15.610
+Mas aí na hora de criar, nós também vamos criar com cuidado.
+
+172
+00:12:15.690 --> 00:12:20.060
+Tenha o controle para que nós geremos
+
+173
+00:12:20.060 --> 00:12:22.900
+esse TicketEscalation com o título com bore,
+
+174
+00:12:22.960 --> 00:12:27.710
+esse FormatEscalation vai apenas organizar o
+
+175
+00:12:27.710 --> 00:12:30.290
+título e o bore do conteúdo.
+
+176
+00:12:31.740 --> 00:12:35.080
+Então ele tem aqui a criação. Então, como ele verifica antes,
+
+177
+00:12:35.420 --> 00:12:39.700
+já é uma proteção ali para que a gente evite,
+
+178
+00:12:39.700 --> 00:12:44.660
+às vezes pode ter duas execuções simultâneas também, isso é muito comum.
+
+179
+00:12:45.470 --> 00:12:50.450
+Como em outros cenários que a gente tivesse consumidores de uma fila,
+
+180
+00:12:50.450 --> 00:12:53.430
+aí a mensagem pode chegar para vários consumidores,
+
+181
+00:12:53.770 --> 00:12:56.430
+nós temos que entender que são as mesmas coisas.
+
+182
+00:12:56.790 --> 00:12:59.730
+Então aqui ele consegue criar. Então, se ele viu...
+
+183
+00:13:00.400 --> 00:13:01.840
+que existe ou que não existe,
+
+184
+00:13:02.120 --> 00:13:09.480
+agora ele vai primeiro fazer essa criação no linear, então
+
+185
+00:13:11.430 --> 00:13:14.850
+compõe o título e a descrição claros a partir da intenção e do sumo,
+
+186
+00:13:15.290 --> 00:13:18.990
+incluindo o ticket ID e o customer ID.
+
+187
+00:13:20.490 --> 00:13:23.750
+Para o refund confirmation, deixe em destaque para aprovar,
+
+188
+00:13:23.790 --> 00:13:27.980
+move esse ticket para a don, que eu posso mover lá a issue,
+
+189
+00:13:28.060 --> 00:13:30.600
+na verdade, para a don. Caso seja um handoff,
+
+190
+00:13:30.740 --> 00:13:34.540
+o mano vai assumir manualmente, ele vai ter o controle, enfim. Depois disso,
+
+191
+00:13:34.660 --> 00:13:39.410
+crio o ticket escalation passando o ID que foi criado do
+
+192
+00:13:39.410 --> 00:13:43.190
+linear e aí tenho o retorno com o status e o detalhe.
+
+193
+00:13:45.710 --> 00:13:49.750
+A gente pode até colocar aqui
+
+194
+00:13:50.430 --> 00:13:53.340
+o intent, isso aqui é o mesmo do input.
+
+195
+00:13:54.320 --> 00:14:03.060
+Então, quando a gente analisa o histórico do agente, ele tentou consultar, não existia.
+
+196
+00:14:05.140 --> 00:14:06.180
+Então ele...
+
+197
+00:14:06.360 --> 00:14:09.920
+pega um list teams justamente para ter o controle ali de qual time
+
+198
+00:14:09.920 --> 00:14:15.700
+que o meu usuário faz parte e faz o salvamento lá no linear.
+
+199
+00:14:15.840 --> 00:14:19.500
+Então, olha só. Ele vai colocar essas informações. Na
+
+200
+00:14:21.550 --> 00:14:22.550
+verdade, é porque não fica.
+
+201
+00:14:23.410 --> 00:14:25.290
+Aqui é o resultado que ele retornou.
+
+202
+00:14:26.270 --> 00:14:29.190
+Então, ele passou essas informações, criou
+
+203
+00:14:29.830 --> 00:14:33.170
+o ticket de escalonamento e teve essa resposta aqui.
+
+204
+00:14:36.590 --> 00:14:40.250
+Vamos olhar agora para o código, como ficou essa parte das tools.
+
+205
+00:14:40.490 --> 00:14:43.910
+Então, primeiramente, eu coloquei as duas tools,
+
+206
+00:14:44.170 --> 00:14:49.690
+que estão justamente nesse arquivo aqui, que nós já tínhamos visto,
+
+207
+00:14:49.950 --> 00:14:56.790
+para depois concatenar com as tools do Linear. Então, tem o MCP Client
+
+208
+00:14:57.390 --> 00:14:59.050
+aqui do Linear, ele
+
+209
+00:15:00.330 --> 00:15:06.250
+tem um código parecido com o que havíamos feito anteriormente, em testes de MCP.
+
+210
+00:15:06.920 --> 00:15:11.900
+Mas eu criei uma classe personalizada porque recentemente o MCP
+
+211
+00:15:11.900 --> 00:15:18.460
+remoto do Linear mudou como ele informa as tools disponíveis.
+
+212
+00:15:18.580 --> 00:15:25.360
+Então, não estava sendo compatível conforme a identificação que o ADK precisa.
+
+213
+00:15:25.920 --> 00:15:29.000
+Então, nós vamos ter aqui esse Sanitize Schema
+
+214
+00:15:29.000 --> 00:15:33.630
+que vai verificar quando a tool vem para
+
+215
+00:15:34.560 --> 00:15:36.440
+o nosso agente.
+
+216
+00:15:37.650 --> 00:15:40.210
+Vem um JSON Schema com todas as informações dela,
+
+217
+00:15:40.290 --> 00:15:42.130
+nós já falamos disso aqui durante a disciplina,
+
+218
+00:15:42.190 --> 00:15:46.070
+então, a ideia é trocar quando vem um const por enum.
+
+219
+00:15:47.150 --> 00:15:54.360
+Isso está acontecendo no dia 30 de setembro de 2026, para deixar bem claro. Então,
+
+220
+00:15:54.440 --> 00:15:58.000
+dê uma olhada nessas informações e aqui vai mais
+
+221
+00:15:58.000 --> 00:16:01.860
+um trade-off quando eu tenho um servidor MCP remoto.
+
+222
+00:16:02.140 --> 00:16:06.760
+Eu fico à mercê de como ele está se comportando, como ele retorna esse JSON Schema.
+
+223
+00:16:06.880 --> 00:16:09.000
+Às vezes, a forma como a gente trabalha,
+
+224
+00:16:09.000 --> 00:16:13.460
+que no caso todo o ADK é construído com PyIdentic,
+
+225
+00:16:13.580 --> 00:16:18.800
+não estava alinhado com a mudança que o Linear fez recentemente,
+
+226
+00:16:18.860 --> 00:16:23.840
+porque antes estava funcionando normalmente com aquele código padrão do MCP Toolset.
+
+227
+00:16:24.240 --> 00:16:29.450
+Então, o que acontece aqui é que ele vai criar... adicionar essas tools,
+
+228
+00:16:29.690 --> 00:16:34.090
+mas nós só queremos essas três aqui, que são necessárias, porque são muitas,
+
+229
+00:16:34.250 --> 00:16:36.910
+então, cuidado também sempre para poder fazer um filtro.
+
+230
+00:16:37.170 --> 00:16:39.090
+Então, nós vamos precisar do list teams,
+
+231
+00:16:39.370 --> 00:16:44.630
+get issue e save issue. Aí tem o endereço do
+
+232
+00:16:46.010 --> 00:16:47.210
+MCP remoto,
+
+233
+00:16:47.290 --> 00:16:51.930
+mas também há uma variável de ambiente que você pode modificar,
+
+234
+00:16:52.110 --> 00:16:55.930
+mas o mais importante é a API key do Linear,
+
+235
+00:16:56.050 --> 00:16:58.550
+que vai permitir, obviamente, que a...
+
+236
+00:16:58.830 --> 00:17:01.550
+a gente faça a comunicação focada no usuário
+
+237
+00:17:01.550 --> 00:17:05.710
+e que estejamos autorizados a fazer essa comunicação.
+
+238
+00:17:06.070 --> 00:17:08.110
+Então, vamos aqui para o Linear.
+
+239
+00:17:08.810 --> 00:17:12.430
+Eu tinha feito um teste anteriormente. Então, esse último que fiz aqui,
+
+240
+00:17:12.450 --> 00:17:14.110
+o 234, olha só como fica.
+
+241
+00:17:15.340 --> 00:17:16.740
+Aprovação de reembolso do ticket.
+
+242
+00:17:18.130 --> 00:17:23.290
+Solicitação de reembolso, ticket ID, customer ID, resumo e tal. Então,
+
+243
+00:17:23.330 --> 00:17:28.550
+nós podemos mover esse ticket para Done. Na verdade, podemos até vir aqui.
+
+244
+00:17:29.720 --> 00:17:33.580
+Clicar com o botão direito e mudar para Done. Essa seria a ideia.
+
+245
+00:17:33.700 --> 00:17:37.780
+Então, você configura um webhook dentro do Linear,
+
+246
+00:17:37.940 --> 00:17:41.920
+que vai bater na sua API, que vai acessar o seu agente. Então,
+
+247
+00:17:41.960 --> 00:17:44.560
+agora isso fica bem claro. Então,
+
+248
+00:17:44.700 --> 00:17:49.380
+o humano que assumisse isso aqui, só precisaria checar algumas informações,
+
+249
+00:17:49.440 --> 00:17:51.640
+obviamente, pedir autorização para alguém,
+
+250
+00:17:51.720 --> 00:17:54.840
+para ver se ele podia fazer aquele reembolso. Ele só move.
+
+251
+00:17:56.100 --> 00:17:59.140
+uma dinâmica bem diferente. Se fosse lá o caso do handoff,
+
+252
+00:17:59.320 --> 00:18:03.600
+ele vai criar com um texto parecido,
+
+253
+00:18:03.600 --> 00:18:07.140
+porém aí o humano vai ter que
+
+254
+00:18:07.140 --> 00:18:10.760
+fazer o procedimento conforme tem que ser.
+
+255
+00:18:12.050 --> 00:18:17.830
+Aí nós temos que fazer uma configuração para poder pegar a
+
+256
+00:18:18.340 --> 00:18:21.900
+API Key. Então, vem aqui em Settings, Security e Access,
+
+257
+00:18:22.260 --> 00:18:26.240
+aí você gera uma API Key e coloca ela...
+
+258
+00:18:26.990 --> 00:18:31.230
+uma variável de ambiente que eu já coloquei
+
+259
+00:18:32.030 --> 00:18:35.390
+aqui e obviamente tem a linha dentro do .env. Pronto,
+
+260
+00:18:35.390 --> 00:18:38.530
+então nós já conseguimos fazer esse teste.
+
+261
+00:18:38.650 --> 00:18:42.190
+Então nós temos, recapitulando, duas tabelas, temos
+
+262
+00:18:44.980 --> 00:18:50.680
+também, obviamente, as duas funções no repositório para criar, o ticket escalation,
+
+263
+00:18:50.700 --> 00:18:53.820
+mais repetição do que nós tínhamos feito antes.
+
+264
+00:18:53.880 --> 00:18:56.500
+E para poder pegar... o ticket escalation,
+
+265
+00:18:56.600 --> 00:18:59.340
+só que sempre a gente tenta pegar pelo ID do ticket,
+
+266
+00:18:59.560 --> 00:19:04.040
+que é a chave única que nós acrescentamos para evitar tudo isso.
+
+267
+00:19:04.140 --> 00:19:07.240
+Então, são esses cenários que nós temos que tomar cuidado.
+
+268
+00:19:08.580 --> 00:19:13.320
+Nós vamos ter esse fluxo agora que pode ter essa repetição,
+
+269
+00:19:13.360 --> 00:19:16.500
+então nós temos esse controle para que isso
+
+270
+00:19:16.500 --> 00:19:20.520
+aqui possa ser executado novamente sem ônus nenhum.
+
+271
+00:19:21.060 --> 00:19:25.040
+E aí nós poderíamos já passar uma proteção, isso aqui eu já tenho que falar.
+
+272
+00:19:25.470 --> 00:19:28.530
+Talvez você já tenha identificado essa necessidade.
+
+273
+00:19:28.870 --> 00:19:33.470
+Quando nós temos aqui em nodes a primeira triagem,
+
+274
+00:19:33.570 --> 00:19:38.750
+imagina que eu já tenho um ticket que está resolvido ou que falhou, qualquer motivo,
+
+275
+00:19:38.970 --> 00:19:43.890
+o status daquele ticket não suporta mais que a gente tenha nenhuma interação.
+
+276
+00:19:44.070 --> 00:19:47.690
+Então, o momento certo para que a gente faça qualquer coisa também é aqui.
+
+277
+00:19:49.140 --> 00:19:53.560
+Se a triagem deixou passar, significa que, a princípio,
+
+278
+00:19:53.560 --> 00:19:55.720
+o ticket existe e que o status dele...
+
+279
+00:19:56.180 --> 00:20:00.820
+está ok. Então, aí vai um controle aqui em regras de negócio.
+
+280
+00:20:01.660 --> 00:20:05.540
+Então, nós poderíamos, num primeiro momento,
+
+281
+00:20:05.820 --> 00:20:12.740
+fazer várias verificações para ver se esse workflow pode de fato ser executado. Então,
+
+282
+00:20:12.840 --> 00:20:18.260
+com esse escalonador feito, aqui nós temos esse controle,
+
+283
+00:20:18.480 --> 00:20:23.200
+agora nós vamos adicioná-lo no meio do nosso workflow.
+

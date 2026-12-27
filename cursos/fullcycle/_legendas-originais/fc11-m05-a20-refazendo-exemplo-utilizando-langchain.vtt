@@ -1,0 +1,754 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:05.860
+Bom, pessoal, nos exemplos anteriores, a gente criou vários arquivos,
+
+2
+00:00:05.860 --> 00:00:08.340
+diversos métodos, endpoints, etc.
+
+3
+00:00:08.800 --> 00:00:12.800
+Mas agora eu queria consolidar tudo isso utilizando o Langchain em um único
+
+4
+00:00:12.800 --> 00:00:16.840
+arquivo com FastAPI de uma forma extremamente simples para você ver como
+
+5
+00:00:16.840 --> 00:00:19.880
+é que quase tudo isso que eu mostrei ou trouxe para vocês
+
+6
+00:00:19.880 --> 00:00:25.840
+já são coisas que já são extremamente consolidadas e simples de se implementar.
+
+7
+00:00:26.140 --> 00:00:29.800
+Eu quis e eu fiz questão de trazer tudo aquilo de uma forma bem crua para você,
+
+8
+00:00:29.900 --> 00:00:33.680
+para que você conseguisse entender a ideia e o conceito que está ali por trás,
+
+9
+00:00:33.780 --> 00:00:37.800
+sem muita mágica acontecendo. Agora, entrando no mundo da mágica,
+
+10
+00:00:37.800 --> 00:00:42.020
+basicamente a gente está aqui. A gente está utilizando o Langchain,
+
+11
+00:00:42.140 --> 00:00:45.440
+e você vai perceber que a gente vai utilizar o
+
+12
+00:00:45.440 --> 00:00:47.920
+Langchain tanto para fazer comunicação com a IA,
+
+13
+00:00:48.360 --> 00:00:51.520
+quanto a Langchain para a gente falar diretamente com o PG Vector,
+
+14
+00:00:51.640 --> 00:00:54.860
+para a gente ter toda uma camada de abstração para fazer embed,
+
+15
+00:00:55.100 --> 00:00:56.360
+em comparação e tudo mais,
+
+16
+00:00:56.500 --> 00:00:58.840
+trazer isso tudo pronto para a gente. Então,
+
+17
+00:00:58.900 --> 00:01:01.360
+o que acontece? Tem minhas variáveis aqui de ambiente,
+
+18
+00:01:01.680 --> 00:01:03.660
+uma coisa que é importante é essa minha collection,
+
+19
+00:01:03.860 --> 00:01:05.700
+isso aqui ele vai utilizar por padrão,
+
+20
+00:01:05.740 --> 00:01:07.700
+como se fosse uma espécie de um namespace,
+
+21
+00:01:07.800 --> 00:01:09.720
+como se fosse aquele fingerprint, se eu mudar,
+
+22
+00:01:09.860 --> 00:01:13.300
+basicamente tudo aquilo vai ser invalidado,
+
+23
+00:01:13.360 --> 00:01:15.100
+ou seja, ele vai trabalhar numa...
+
+24
+00:01:15.530 --> 00:01:19.550
+como se fosse uma espécie de um outro namespace, ou seja, como se fosse um contexto.
+
+25
+00:01:20.230 --> 00:01:26.390
+E aqui eu tenho a categoria, o meu modelo de análise de ticket,
+
+26
+00:01:26.430 --> 00:01:30.710
+onde eu tenho a categoria, a confidência e a razão. Aqui eu tenho o request,
+
+27
+00:01:30.990 --> 00:01:34.390
+que é a mensagem, e o response, que é como foi feito,
+
+28
+00:01:34.450 --> 00:01:38.510
+chamado, se é cache de execução, se é cache semântico ou AI model.
+
+29
+00:01:39.060 --> 00:01:42.460
+Eu tenho a quantidade de chamadas, eu tenho o tempo que demorou,
+
+30
+00:01:42.520 --> 00:01:44.840
+a similaridade de quanto foi,
+
+31
+00:01:45.000 --> 00:01:49.900
+o threshold de quanto foi, e o resultado, que é a minha análise de ticket,
+
+32
+00:01:50.040 --> 00:01:53.040
+que no final das contas é esse modelo aqui de cima. Então,
+
+33
+00:01:53.060 --> 00:01:55.380
+é basicamente isso que ele tem. Eu tenho o prompt,
+
+34
+00:01:55.560 --> 00:01:57.140
+mas agora, olha só que interessante.
+
+35
+00:01:57.800 --> 00:02:01.580
+Eu falo o seguinte, LLM é igual a init chat model,
+
+36
+00:02:02.160 --> 00:02:07.020
+passo que é o OpenAI, falo qual que é o provider, a temperatura zero.
+
+37
+00:02:07.580 --> 00:02:12.240
+E estou falando que o meu analyzer vai chamar esse meu provider,
+
+38
+00:02:12.440 --> 00:02:17.500
+passando aqui a estrutura que
+
+39
+00:02:17.500 --> 00:02:20.350
+ele vai ter que analisar,
+
+40
+00:02:20.350 --> 00:02:24.290
+que é o nosso ticket analysis. Então, quando ele rodar isso aqui para a gente,
+
+41
+00:02:24.310 --> 00:02:26.850
+ele vai pegar o nosso prompt, no final das contas,
+
+42
+00:02:26.910 --> 00:02:33.650
+e vai rodar esse cara para basear esse cara em cima desse resultado aqui.
+
+43
+00:02:33.730 --> 00:02:35.550
+Ou seja, ele vai preencher esse esquema.
+
+44
+00:02:36.090 --> 00:02:38.190
+para a gente ter como resultado. Ou seja,
+
+45
+00:02:38.290 --> 00:02:40.650
+ele vai pegar o resultado do LLM e vai
+
+46
+00:02:40.650 --> 00:02:45.630
+fazer com que esse resultado preencha os campos desse esquema.
+
+47
+00:02:45.830 --> 00:02:50.370
+Agora, a parte mais interessante, aqui, Vector Store, é um PG Vector,
+
+48
+00:02:50.470 --> 00:02:52.450
+onde eu falo qual é o meu modelo de embedding,
+
+49
+00:02:52.510 --> 00:02:56.350
+o nome da minha coleção, a minha URL de conexão,
+
+50
+00:02:56.370 --> 00:03:01.930
+e aqui é onde eu seto o meu cache local, o meu cache exato. Ou seja,
+
+51
+00:03:02.090 --> 00:03:04.730
+Eu tenho um dicionário com o string, que vai ser a minha chave,
+
+52
+00:03:04.790 --> 00:03:08.710
+e o ticket analysis é o valor, que é o resultado, né?
+
+53
+00:03:08.790 --> 00:03:12.790
+Que tá cacheado aqui pra mim. AI calls, zero,
+
+54
+00:03:13.010 --> 00:03:15.290
+e a minha função de normalização aqui pra gente.
+
+55
+00:03:15.530 --> 00:03:18.430
+Um monte desses coisas aqui é log de como que eu
+
+56
+00:03:18.430 --> 00:03:20.930
+acabei colocando aqui pra ficar mais simples pra gente ver.
+
+57
+00:03:21.030 --> 00:03:22.470
+Ou seja, tudo isso aqui é log,
+
+58
+00:03:22.610 --> 00:03:26.410
+mas aqui que é o ponto mais importante da nossa API, tá? Então,
+
+59
+00:03:26.470 --> 00:03:29.650
+a nossa API vai funcionar da seguinte forma. Quando alguém acessar /tickets,
+
+60
+00:03:29.750 --> 00:03:34.530
+/analyze, a gente vai receber o request, que vai ser a mensagem,
+
+61
+00:03:34.610 --> 00:03:38.090
+e a response, que vai ser a resposta que a gente vai trazer.
+
+62
+00:03:38.710 --> 00:03:42.030
+Então, aqui a gente começa normalizando a quantidade
+
+63
+00:03:42.030 --> 00:03:47.860
+de chamadas da IA e também o tempo,
+
+64
+00:03:48.020 --> 00:03:50.280
+quando começou o contador do nosso tempo.
+
+65
+00:03:50.480 --> 00:03:55.300
+E aqui eu tenho uma função dentro de uma função que é chamada de respond.
+
+66
+00:03:55.920 --> 00:03:58.340
+O que essa função aqui faz no final das contas?
+
+67
+00:03:58.460 --> 00:04:02.220
+Ela vai pegar um source para dizer se é AI model, se é cache,
+
+68
+00:04:02.340 --> 00:04:08.460
+se é análise semântica, vai pegar o resultado, que é o meu ticket análise,
+
+69
+00:04:08.520 --> 00:04:13.160
+a similaridade, e vai trazer isso aqui no formato de response.
+
+70
+00:04:13.500 --> 00:04:16.920
+Por que eu tenho essa função aqui dentro no final das contas?
+
+71
+00:04:17.200 --> 00:04:20.860
+Porque essa função, ela simplesmente vai fazer o seguinte, olha...
+
+72
+00:04:21.060 --> 00:04:25.220
+Se o tipo de source for por similaridade aqui, por exemplo,
+
+73
+00:04:25.240 --> 00:04:26.880
+se a minha similaridade for zero,
+
+74
+00:04:27.080 --> 00:04:30.990
+quer dizer que eu nem passei pela minha busca vetorial.
+
+75
+00:04:31.850 --> 00:04:34.270
+Legal? Agora, caso não seja zero,
+
+76
+00:04:34.310 --> 00:04:38.190
+significa que foi uma busca semântica por conta que
+
+77
+00:04:38.190 --> 00:04:40.850
+a gente teve algum resultado de cache aqui,
+
+78
+00:04:40.950 --> 00:04:45.830
+porque eu tive um valor na minha similaridade. Legal?
+
+79
+00:04:45.970 --> 00:04:49.570
+E caso isso tenha acontecido, ele vai pegar...
+
+80
+00:04:49.800 --> 00:04:54.160
+e vai gerar esses resultados nesse formato para eu conseguir ver depois.
+
+81
+00:04:54.640 --> 00:04:59.440
+E vai retornar para o usuário final o response que eu queria.
+
+82
+00:05:00.060 --> 00:05:03.940
+Agora, por que eu tenho essa função aqui? Porque vai ficar assim.
+
+83
+00:05:04.120 --> 00:05:06.800
+É aqui que, na realidade, a mágica mora.
+
+84
+00:05:06.900 --> 00:05:11.640
+Se a normalização estiver em cache exato, ou seja,
+
+85
+00:05:11.720 --> 00:05:13.900
+se aquela chave de normalização já existe,
+
+86
+00:05:14.260 --> 00:05:18.760
+o que ele vai falar? Ele vai falar exec cache e vai retornar.
+
+87
+00:05:19.050 --> 00:05:21.790
+o valor que a gente já tinha ali normalizado.
+
+88
+00:05:22.010 --> 00:05:26.950
+Ou seja, acabou, ele responde por aí. E por isso que ele dá um return respond,
+
+89
+00:05:27.390 --> 00:05:32.270
+porque o respond é exatamente essa função aqui onde ele faz esse tratamento.
+
+90
+00:05:32.730 --> 00:05:36.530
+Aí eu tenho o 2, que é cache semântico.
+
+91
+00:05:36.770 --> 00:05:40.870
+Então, se a similaridade, daí ele coloca a similaridade é 0,
+
+92
+00:05:40.970 --> 00:05:42.710
+aqui é none, e aqui ele vai fazer um match.
+
+93
+00:05:42.930 --> 00:05:44.210
+E aqui ele vai fazer o quê?
+
+94
+00:05:44.290 --> 00:05:48.530
+Ele vai fazer uma busca no banco de dados por relevância, baseado em score,
+
+95
+00:05:48.770 --> 00:05:51.910
+com o texto normalizado e pegar o primeiro
+
+96
+00:05:51.910 --> 00:05:56.430
+resultado que tem mais match para a gente trabalhar.
+
+97
+00:05:57.650 --> 00:06:04.430
+Se houve match e essa similaridade que ele trouxe também bateu o nosso threshold,
+
+98
+00:06:04.710 --> 00:06:08.330
+o que ele vai fazer? Ele vai retornar, falando que é um semantic cache,
+
+99
+00:06:08.530 --> 00:06:13.550
+trazendo o resultado da análise baseado nos dados que ele retornou,
+
+100
+00:06:13.590 --> 00:06:19.310
+que é no best data com os metadados, baseado na similaridade. Agora,
+
+101
+00:06:20.070 --> 00:06:25.770
+Caso não tenha sido o cache exato, caso ele não tenha batido no banco de dados,
+
+102
+00:06:25.990 --> 00:06:28.330
+isso significa o quê? Que foi um cache miss,
+
+103
+00:06:28.490 --> 00:06:32.470
+tanto no cache exato quanto no cache semântico.
+
+104
+00:06:32.650 --> 00:06:36.590
+Então, o que ele vai fazer? Ele vai dar um analyzer.invoke.
+
+105
+00:06:36.790 --> 00:06:39.170
+E o que isso é? Analyzer.invoke?
+
+106
+00:06:39.390 --> 00:06:44.610
+Lembra aqui em cima, onde nós tivemos um LLM?
+
+107
+00:06:46.570 --> 00:06:51.490
+A analyzer é igual a llm.withStructureOutput, que é ticket analysis.
+
+108
+00:06:52.130 --> 00:06:58.230
+Basicamente, quando eu dou um invoke aqui, eu estou chamando a IA nesse momento.
+
+109
+00:06:58.550 --> 00:06:59.830
+Então, eu estou chamando a IA,
+
+110
+00:06:59.850 --> 00:07:04.370
+estou passando o meu prompt, estou falando qual é a mensagem do humano,
+
+111
+00:07:04.510 --> 00:07:07.950
+e aqui eu tenho, então, exec cache,
+
+112
+00:07:08.150 --> 00:07:13.530
+estou pegando a mensagem normalizada e salvando esse dado no cache local.
+
+113
+00:07:13.970 --> 00:07:15.710
+E ao mesmo tempo...
+
+114
+00:07:15.900 --> 00:07:19.740
+Eu estou pegando essa mensagem e guardando no
+
+115
+00:07:19.740 --> 00:07:23.180
+banco de dados com os metadados que eu quero.
+
+116
+00:07:23.340 --> 00:07:25.500
+Então, olha só que interessante, galera.
+
+117
+00:07:26.120 --> 00:07:31.520
+Com uma chamada, eu guardei isso no cache e aqui eu salvei no meu banco de dados.
+
+118
+00:07:31.880 --> 00:07:36.140
+Perceba que esse meu vector store.addText já é algo
+
+119
+00:07:36.140 --> 00:07:39.060
+extremamente pronto que já vem aqui do Langchain para mim,
+
+120
+00:07:39.100 --> 00:07:44.230
+por exemplo, com o pgVector, onde eu passo o texto normalizado. E os dados,
+
+121
+00:07:44.390 --> 00:07:48.090
+eu peguei o resultado de tudo o que aconteceu e dei um model dump
+
+122
+00:07:48.090 --> 00:07:52.830
+em JSON para ele salvar no banco de dados essas informações ali em JSON.
+
+123
+00:07:53.050 --> 00:07:57.670
+E aí, o resultado é AI model. Então, eu tenho três possíveis resultados.
+
+124
+00:07:58.370 --> 00:08:02.790
+Execute cache, eu tenho cache semântico, ou ele deu um miss nos dois,
+
+125
+00:08:02.910 --> 00:08:06.810
+então o tipo é AI model que ele vai trabalhar aqui para a gente.
+
+126
+00:08:07.050 --> 00:08:10.920
+Então, se você perceber... Virou um programa extremamente pequenininho,
+
+127
+00:08:10.940 --> 00:08:13.320
+porque eu tenho um endpoint simples aqui,
+
+128
+00:08:13.420 --> 00:08:17.460
+simplesmente para filtrar o tipo de resultado na forma de saída,
+
+129
+00:08:17.480 --> 00:08:21.360
+e eu tenho os meus três situações que eu trabalho.
+
+130
+00:08:21.600 --> 00:08:25.580
+E no final das contas, tudo isso aconteceu porque aqui em cima,
+
+131
+00:08:25.640 --> 00:08:29.440
+eu com quatro linhas, eu estou cuidando de toda a parte do meu banco de dados,
+
+132
+00:08:29.620 --> 00:08:30.980
+e aqui com duas linhas,
+
+133
+00:08:31.000 --> 00:08:37.060
+eu setei já um cara prontinho para fazer a chamada para o meu modelo aqui para mim.
+
+134
+00:08:37.380 --> 00:08:41.660
+Então, se você perceber, quando eu estou trabalhando com framework, a vida aqui,
+
+135
+00:08:41.700 --> 00:08:44.620
+nesse caso, a coisa vai para um outro patamar.
+
+136
+00:08:44.700 --> 00:08:50.120
+Acaba ficando muito mais simples, né? Então, se eu chegar aqui em teste.http, eu
+
+137
+00:08:50.830 --> 00:08:55.690
+tenho aqui, deixa eu dar um enter aqui, eu posso fazer a primeira chamada,
+
+138
+00:08:55.730 --> 00:08:59.590
+tenho dúvida sobre cobrança na minha fatura. Então, vou dar um enviar,
+
+139
+00:09:03.170 --> 00:09:07.070
+prontinho. Então, nesse caso, ele deu um miss nos dois caches,
+
+140
+00:09:07.190 --> 00:09:10.120
+chamou a IA. Então, a mensagem foi isso, normalizada,
+
+141
+00:09:10.180 --> 00:09:13.540
+nenhuma similaridade, porque não teve nenhum candidato.
+
+142
+00:09:13.580 --> 00:09:15.560
+O resultado de confiança é esse.
+
+143
+00:09:15.620 --> 00:09:17.560
+Teve que fazer uma chamada de IA.
+
+144
+00:09:18.140 --> 00:09:23.200
+Beleza. Agora, o que eu vou fazer? Eu vou mandar a mesma mensagem. Então,
+
+145
+00:09:23.200 --> 00:09:27.440
+vamos lá. Mandei a mesma mensagem e agora eu tenho um exec cache hit.
+
+146
+00:09:27.600 --> 00:09:32.200
+Ou seja, ele respondeu da memória, não chamou a IA e respondeu de cara.
+
+147
+00:09:32.380 --> 00:09:35.920
+A gente nem precisou bater no banco de dados também para fazer essa pergunta.
+
+148
+00:09:36.530 --> 00:09:40.620
+E agora... eu tenho basicamente a mesma mensagem,
+
+149
+00:09:40.620 --> 00:09:45.160
+mas com uma normalização diferente, bateu de novo no cache hit,
+
+150
+00:09:45.300 --> 00:09:48.300
+porque quando normalizou, virou a mesma mensagem.
+
+151
+00:09:48.300 --> 00:09:50.900
+Com a mesma fingerprint, não precisou bater no banco.
+
+152
+00:09:51.600 --> 00:09:56.840
+Agora, eu tenho uma mensagem parecida, mas ela não é idêntica. Então,
+
+153
+00:09:56.880 --> 00:10:00.140
+Estou com dúvida sobre a cobrança da minha fatura. Você pode me ajudar?
+
+154
+00:10:00.680 --> 00:10:03.140
+Então, quando eu bater agora aqui, o que vai acontecer?
+
+155
+00:10:04.550 --> 00:10:09.890
+Ele... Deu um semantic cache hit. Ou seja, ele reaproveitou a mensagem do PG Vector.
+
+156
+00:10:10.010 --> 00:10:14.890
+E está aqui, estou com uma dúvida. A similaridade dele aqui deu 0.93.
+
+157
+00:10:15.410 --> 00:10:20.430
+O threshold dele era acima de 0.9. Ou seja, ele teve 0.5 de confiança.
+
+158
+00:10:20.690 --> 00:10:25.150
+Teve uma chamada para minha IA aqui nesse momento. E agora,
+
+159
+00:10:25.370 --> 00:10:29.860
+Se eu coloco um assunto diferente, não consigo acessar a minha conta.
+
+160
+00:10:30.380 --> 00:10:34.470
+Aí, deu um miss nos dois caches, porque ele nunca tinha trabalhado. E aí,
+
+161
+00:10:34.490 --> 00:10:39.450
+Se eu volto e faço uma busca, não estou conseguindo acessar minha conta.
+
+162
+00:10:40.110 --> 00:10:42.370
+Aí, ele dá um semantic cache hit,
+
+163
+00:10:42.430 --> 00:10:45.550
+Porque ele aproveitou aquela chamada anterior que ele tinha dado miss,
+
+164
+00:10:45.790 --> 00:10:47.230
+Mas como é parecido,
+
+165
+00:10:47.310 --> 00:10:48.530
+Ele consegue trazer. Então,
+
+166
+00:10:48.550 --> 00:10:53.370
+Ele buscou no banco de dados e não precisou chamar a IA aqui de volta para a gente.
+
+167
+00:10:53.730 --> 00:10:56.070
+Então, e assim vai, galera. Assim vai. Então,
+
+168
+00:10:56.090 --> 00:10:58.610
+Tem diversos exemplos aqui. Vou chamar,
+
+169
+00:10:58.610 --> 00:11:04.010
+Deu miss nos dois caches. Daí, vou fazer de novo a chamada. Então,
+
+170
+00:11:04.530 --> 00:11:06.010
+Se você perceber,
+
+171
+00:11:06.190 --> 00:11:11.750
+Esses tipos de coisas são extremamente importantes,
+
+172
+00:11:12.270 --> 00:11:17.690
+Principalmente quando você começa a entender o que está acontecendo por trás.
+
+173
+00:11:17.930 --> 00:11:21.190
+Eu poderia ter chegado aqui e ter criado um arquivo com
+
+174
+00:11:21.550 --> 00:11:23.690
+Meia dúzia de linhas e mostrado isso para você.
+
+175
+00:11:24.060 --> 00:11:25.080
+Mas eu queria te mostrar,
+
+176
+00:11:25.220 --> 00:11:29.820
+Por baixo dos panos, o que era um embedding, como era um vetor, como ele saía,
+
+177
+00:11:29.920 --> 00:11:32.720
+Quais eram as possibilidades. E agora,
+
+178
+00:11:32.940 --> 00:11:36.680
+Eu acredito que depois que você tenha tido aquela base...
+
+179
+00:11:37.420 --> 00:11:39.360
+Daqui pra frente usar um Langchain ou qualquer
+
+180
+00:11:39.360 --> 00:11:41.280
+Outro framework ou qualquer coisa desse
+
+181
+00:11:41.280 --> 00:11:47.500
+Tipo já vai te ajudar bastante porque dá pra perceber que o trabalho pra
+
+182
+00:11:47.500 --> 00:11:53.640
+Fazer coisas desse tipo acaba sendo cada vez ali mínimo irrisório perto daquilo que
+
+183
+00:11:53.640 --> 00:11:57.750
+Acontece caso você tenha feito ali de
+
+184
+00:11:57.750 --> 00:12:01.430
+Forma manual como a gente fez antes, tá?
+
+185
+00:12:02.030 --> 00:12:04.850
+Então, espero que você tenha curtido essa parte e a
+
+186
+00:12:04.850 --> 00:12:06.990
+Gente tem que falar de cache de providers, tá?
+
+187
+00:12:07.070 --> 00:12:12.370
+Porque começa a entrar num outro mundo e que acaba confundindo muita gente também,
+
+188
+00:12:12.530 --> 00:12:14.570
+Beleza? Então, vamos nessa.
+

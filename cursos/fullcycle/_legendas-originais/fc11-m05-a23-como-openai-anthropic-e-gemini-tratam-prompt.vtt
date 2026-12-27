@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:02.900
+Olá pessoal, tudo bem?
+
+2
+00:00:03.020 --> 00:00:06.840
+No vídeo anterior a gente separou cache de aplicação e cache de provedor.
+
+3
+00:00:07.140 --> 00:00:11.600
+Agora a gente vai olhar para como isso aparece em alguns provedores,
+
+4
+00:00:11.800 --> 00:00:15.820
+porque aqui existe uma diferença importante. A ideia é parecida,
+
+5
+00:00:15.860 --> 00:00:18.680
+mas a forma de utilizar ela não é igual.
+
+6
+00:00:18.940 --> 00:00:22.420
+Então quando a gente fala de prompt caching no provedor,
+
+7
+00:00:22.700 --> 00:00:27.580
+não estamos falando de reaproveitar a resposta final da aplicação.
+
+8
+00:00:28.050 --> 00:00:31.190
+A gente está falando em reaproveitar partes repetidas do
+
+9
+00:00:31.190 --> 00:00:34.590
+prompt que continuam sendo enviadas para o modelo.
+
+10
+00:00:34.970 --> 00:00:37.770
+Normalmente isso faz mais sentido quando existe um
+
+11
+00:00:37.770 --> 00:00:40.650
+prefixo grande e estável como instruções,
+
+12
+00:00:40.650 --> 00:00:42.310
+regras, exemplos, esquemas,
+
+13
+00:00:42.430 --> 00:00:44.910
+ferramentas ou um contexto mais fixo.
+
+14
+00:00:44.930 --> 00:00:49.170
+E depois sim a gente tem a parte variável ali no final.
+
+15
+00:00:49.600 --> 00:00:52.800
+Na OpenAI, o funcionamento é mais automático.
+
+16
+00:00:52.900 --> 00:00:58.020
+A documentação atual diz que o prompt caching é habilitado
+
+17
+00:00:58.020 --> 00:01:04.780
+automaticamente para prompts com pelo menos 1024 tokens ali ou mais.
+
+18
+00:01:05.020 --> 00:01:10.240
+E que o cache hit depende de match exato de prefixo. Por isso,
+
+19
+00:01:10.280 --> 00:01:14.000
+a recomendação prática é colocar o conteúdo estático no
+
+20
+00:01:14.000 --> 00:01:17.500
+começo do prompt e o conteúdo variável no final.
+
+21
+00:01:17.980 --> 00:01:22.800
+A resposta também pode trazer tokens cacheados dentro do uso,
+
+22
+00:01:23.080 --> 00:01:28.380
+o que permite observar quando parte da entrada foi reaproveitada.
+
+23
+00:01:28.820 --> 00:01:30.160
+Então, no caso da OpenAI,
+
+24
+00:01:30.300 --> 00:01:33.520
+o raciocínio arquitetural é eu não preciso criar um
+
+25
+00:01:33.520 --> 00:01:37.540
+recurso explícito de cache para começar a reaproveitar isso,
+
+26
+00:01:37.660 --> 00:01:44.400
+mas eu preciso organizar o meu prompt para que eu
+
+27
+00:01:44.970 --> 00:01:47.050
+tenha ali no início dele
+
+28
+00:01:47.580 --> 00:01:52.080
+tudo que é fixo. Por quê? Se eu fico mudando o começo do prompt toda hora,
+
+29
+00:01:52.240 --> 00:01:56.480
+se eu coloco informação variável antes dessas instruções fixas,
+
+30
+00:01:56.480 --> 00:02:01.840
+ou se eu altero pequenas partes do prefixo, eu reduzo a chance de cache hit.
+
+31
+00:02:02.080 --> 00:02:08.460
+Já na Anthropic, o controle é mais explícito. O Cloud permite usar o...
+
+32
+00:02:08.630 --> 00:02:14.370
+cache-control para indicar pontos do prompt que podem ser cacheados
+
+33
+00:02:14.370 --> 00:02:18.570
+com TTL padrão de 5 minutos e uma opção de 1 hora.
+
+34
+00:02:18.690 --> 00:02:24.510
+A documentação também fala sobre a possibilidade de misturar TTLs desde
+
+35
+00:02:24.510 --> 00:02:30.350
+que entradas com TTL maior apareçam antes das de TTL menor.
+
+36
+00:02:30.570 --> 00:02:35.370
+Isso muda o estilo de uso, porque ao invés de você apenas...
+
+37
+00:02:35.990 --> 00:02:40.490
+depender do provedor reconhecer automaticamente o seu prefixo repetido,
+
+38
+00:02:40.550 --> 00:02:44.630
+você consegue marcar blocos específicos como cacheáveis.
+
+39
+00:02:44.850 --> 00:02:49.110
+E isso pode ser muito útil quando você tem um system prompt grande,
+
+40
+00:02:49.310 --> 00:02:50.910
+documentos estáticos,
+
+41
+00:02:50.910 --> 00:02:54.930
+exemplos longos ou instruções compartilhadas por várias chamadas.
+
+42
+00:02:55.070 --> 00:03:00.450
+Mas também exige cuidado de implementação, porque agora você precisa pensar...
+
+43
+00:03:00.840 --> 00:03:07.260
+onde estão os blocos estáveis e onde começa a parte variável. Já no Gemini,
+
+44
+00:03:07.340 --> 00:03:12.260
+existem duas ideias importantes. A documentação fala de caching implícito,
+
+45
+00:03:12.400 --> 00:03:17.780
+habilitado por padrão em modelos como Gemini 2.5 ou os mais novos,
+
+46
+00:03:17.780 --> 00:03:20.540
+com caches mínimos de tokens por modelo.
+
+47
+00:03:20.760 --> 00:03:26.920
+E também existem os cachings explícitos, por conteúdo cacheado,
+
+48
+00:03:27.640 --> 00:03:30.560
+onde você cria um conteúdo cacheado com um modelo,
+
+49
+00:03:30.780 --> 00:03:35.460
+um conteúdo e TTL. Se o TTL não for informado,
+
+50
+00:03:35.500 --> 00:03:37.680
+a documentação indica que o padrão é de uma hora.
+
+51
+00:03:37.840 --> 00:03:40.700
+Então, o Gemini acaba tendo um desenho interessante.
+
+52
+00:03:41.160 --> 00:03:44.440
+Em alguns casos, você pode se beneficiar do caching implícito,
+
+53
+00:03:44.540 --> 00:03:46.140
+sem fazer nada de especial,
+
+54
+00:03:46.200 --> 00:03:49.240
+além de estruturar bem a entrada. Em outros,
+
+55
+00:03:49.340 --> 00:03:53.840
+você pode fazer sentido criar explicitamente um conteúdo cacheado.
+
+56
+00:03:54.360 --> 00:03:57.840
+Principalmente quando existe um contexto grande que
+
+57
+00:03:57.840 --> 00:04:00.760
+será reutilizado em várias chamadas. Agora,
+
+58
+00:04:00.820 --> 00:04:04.280
+o ponto principal dessa aula não é decorar a API de cada provider.
+
+59
+00:04:04.480 --> 00:04:08.180
+Isso muda e você sempre precisa conferir a documentação atual.
+
+60
+00:04:08.480 --> 00:04:12.180
+O ponto principal é entender o padrão arquitetural.
+
+61
+00:04:12.720 --> 00:04:14.920
+OpenAI... tende a ser mais automático.
+
+62
+00:04:15.140 --> 00:04:18.460
+Anthropic dá mais controle com breakpoints e cache control.
+
+63
+00:04:18.820 --> 00:04:24.120
+E o Gemini combina caching implícito e caching explícito com cached contents.
+
+64
+00:04:24.460 --> 00:04:26.180
+Mas, em todos os casos,
+
+65
+00:04:26.340 --> 00:04:30.460
+existe uma ideia comum. Quanto mais estável for o começo do prompt,
+
+66
+00:04:30.660 --> 00:04:32.900
+maior a chance de reuso.
+
+67
+00:04:33.240 --> 00:04:37.920
+Isso influencia a forma de como a gente monta os prompts em aplicações reais.
+
+68
+00:04:38.550 --> 00:04:41.230
+Se você tem instruções fixas, regras de formato,
+
+69
+00:04:41.270 --> 00:04:43.890
+exemplos, esquemas, fortes e ferramentas,
+
+70
+00:04:43.890 --> 00:04:48.010
+faz sentido manter essas partes muito estáveis no começo.
+
+71
+00:04:48.270 --> 00:04:53.970
+A parte variável, como mensagem do usuário, os dados específicos daquela requisição,
+
+72
+00:04:53.970 --> 00:04:56.130
+ou qualquer coisa que muda da chamada,
+
+73
+00:04:56.210 --> 00:04:58.250
+você tenta deixar o máximo possível depois.
+
+74
+00:04:58.570 --> 00:05:00.950
+Não porque isso deixa o prompt mais bonito,
+
+75
+00:05:01.030 --> 00:05:04.390
+inclusive, mas porque isso pode afetar o custo e a latência.
+
+76
+00:05:04.670 --> 00:05:07.250
+Tome cuidado com uma conclusão errada.
+
+77
+00:05:07.630 --> 00:05:11.670
+Provider caching não remove a necessidade de caching na aplicação.
+
+78
+00:05:11.910 --> 00:05:14.790
+Se a resposta já foi calculada e continua válida,
+
+79
+00:05:14.870 --> 00:05:17.830
+melhor caminho pode ser nem chamar o provider.
+
+80
+00:05:18.070 --> 00:05:21.270
+Foi isso que a gente fez, inclusive, anteriormente. Então,
+
+81
+00:05:21.310 --> 00:05:24.370
+na prática, a pergunta aí é dupla, né? Primeiro,
+
+82
+00:05:24.390 --> 00:05:27.210
+se eu consigo evitar a chamada inteira usando o cache da aplicação?
+
+83
+00:05:27.530 --> 00:05:30.470
+E se eu não consigo? A segunda pergunta é,
+
+84
+00:05:30.590 --> 00:05:33.470
+eu consigo estruturar essa chamada de um jeito que
+
+85
+00:05:33.470 --> 00:05:36.310
+o provider reaproveite a parte estática do prompt?
+
+86
+00:05:36.890 --> 00:05:39.950
+Essa é a visão que eu queria que você levasse para você.
+
+87
+00:05:40.010 --> 00:05:42.930
+Não é escolher entre um cache da aplicação e um cache de provider.
+
+88
+00:05:43.230 --> 00:05:45.670
+É conseguir entender que eles estão nas camadas diferentes.
+
+89
+00:05:46.130 --> 00:05:49.370
+E um ponto muito importante que eu queria
+
+90
+00:05:49.370 --> 00:05:51.650
+trazer e que não é necessariamente técnico,
+
+91
+00:05:51.750 --> 00:05:53.850
+é a parte de economia.
+
+92
+00:05:54.450 --> 00:05:57.370
+Toda vez que você trabalha com cache de provider,
+
+93
+00:05:57.710 --> 00:06:03.850
+o desconto que você tem na utilização desse cache é muito grande.
+
+94
+00:06:04.280 --> 00:06:05.360
+Muito grande mesmo.
+
+95
+00:06:05.520 --> 00:06:08.840
+Muitas vezes você tem ali um desconto de 90%
+
+96
+00:06:08.840 --> 00:06:12.940
+somente pelo fato de você ter cacheado essas informações,
+
+97
+00:06:13.360 --> 00:06:15.700
+tá? Eventualmente no Gemini eu falo,
+
+98
+00:06:15.740 --> 00:06:19.020
+eu quero que esse documento, esse dado, ele fique cacheado.
+
+99
+00:06:19.080 --> 00:06:21.960
+Então, ele gera uma referência ali pra você e
+
+100
+00:06:21.960 --> 00:06:23.960
+toda vez que você precisar usar aquele dado,
+
+101
+00:06:24.120 --> 00:06:28.000
+Você passa por referência e ele sabe de qual conteúdo cacheado você
+
+102
+00:06:28.000 --> 00:06:30.920
+Tá falando e aí você consegue também ter essa economia,
+
+103
+00:06:30.920 --> 00:06:36.350
+Velocidade e tudo mais. Então, lembre... galera, a arquitetura nesse caso,
+
+104
+00:06:36.410 --> 00:06:40.150
+Em relação a essas camadas de provider, elas vão muito além,
+
+105
+00:06:40.330 --> 00:06:46.230
+Mas muito além apenas de simplesmente dizer que eu cachei isso aí, fecha muito,
+
+106
+00:06:46.590 --> 00:06:48.370
+Muito, muito faz com que uma,
+
+107
+00:06:48.430 --> 00:06:52.410
+Como que eu posso dizer, uma conta feche ou não na utilização da
+
+108
+00:06:52.410 --> 00:06:56.250
+IA aí na sua empresa, porque pode ficar muito caro utilizar a IA,
+
+109
+00:06:56.290 --> 00:07:00.210
+Então, se você conseguir combinar o cache da sua aplicação, o cache semântico,
+
+110
+00:07:00.290 --> 00:07:01.830
+O cache exato e também
+
+111
+00:07:02.430 --> 00:07:08.090
+Conseguir organizar muito bem os seus prompts e tudo mais, o que vai acontecer?
+
+112
+00:07:08.270 --> 00:07:12.670
+Vai fazer com que você entre num mundo onde você vai gastar o menor possível,
+
+113
+00:07:12.810 --> 00:07:15.430
+Tá? E também, ao mesmo tempo, vai tentar fazer,
+
+114
+00:07:15.550 --> 00:07:18.110
+Chamar ao menor possível também o modelo.
+
+115
+00:07:18.310 --> 00:07:21.810
+O ponto é que trabalhar com o cache no provider de
+
+116
+00:07:21.810 --> 00:07:25.950
+Forma correta vai gerar uma economia muito grande para a sua aplicação.
+
+117
+00:07:26.130 --> 00:07:31.170
+Então, fique de olho nisso. A sua empresa agradece.
+

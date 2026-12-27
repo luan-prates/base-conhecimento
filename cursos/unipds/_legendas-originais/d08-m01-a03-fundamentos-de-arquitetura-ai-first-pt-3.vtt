@@ -1,0 +1,1081 @@
+WEBVTT
+
+00:00:08.400 --> 00:00:13.485
+Olá minhas rapadurinhas. No vídeo anterior nós falamos
+
+00:00:13.485 --> 00:00:16.465
+1 pouco a respeito do diagrama de referência
+
+00:00:16.925 --> 00:00:22.925
+com 4 componentes Gateway orquestrador modelo mais Tools
+
+00:00:22.925 --> 00:00:26.910
+e rag e também a Provalgate além da
+
+00:00:26.910 --> 00:00:30.630
+banda de observabilidade ali por baixo de tudo
+
+00:00:30.630 --> 00:00:33.490
+Vimos que só 1 componente do diagrama inteiro
+
+00:00:33.950 --> 00:00:36.990
+não é de fato determinístico o modelo mas
+
+00:00:36.990 --> 00:00:39.490
+eu ainda não te dei 1 jeito realmente
+
+00:00:39.950 --> 00:00:45.018
+rigoroso que você possa decidir quando 1 tarefa
+
+00:00:45.211 --> 00:00:50.145
+específica pertence a esse componente ou pertence ao
+
+00:00:50.145 --> 00:00:54.945
+orquestrador determinístico no vídeo é 1.1 eu te
+
+00:00:54.945 --> 00:00:58.960
+dei 1 critério rápido usar quando a decisão
+
+00:00:58.960 --> 00:01:02.899
+é complexa e o contexto muda não usar
+
+00:01:03.039 --> 00:01:06.000
+quando o fluxo é fixo e o erro
+
+00:01:06.000 --> 00:01:09.200
+é caro isso funciona como 1 1º filtro
+
+00:01:09.200 --> 00:01:12.355
+mas é grosseiro demais para 1 decisão de
+
+00:01:12.355 --> 00:01:16.275
+arquitetura real porque trata a resposta como sendo
+
+00:01:16.275 --> 00:01:18.655
+algo binário e a maior parte das tarefas
+
+00:01:18.655 --> 00:01:22.595
+hoje em dia de verdade não o são
+
+00:01:22.595 --> 00:01:25.899
+não são binárias Ao final deste vídeo você
+
+00:01:25.899 --> 00:01:29.520
+vai conseguir aplicar 1 framework de 3 perguntas
+
+00:01:29.899 --> 00:01:35.759
+sequenciais que substitui o critério rápido por 1
+
+00:01:36.060 --> 00:01:41.174
+decisão auditável. 2º identificar 3 casos limite cria
+
+00:01:41.174 --> 00:01:44.695
+o critério rápido pode esconder e que causam
+
+00:01:44.695 --> 00:01:47.335
+a maior parte dos erros de arquitetura que
+
+00:01:47.335 --> 00:01:50.475
+eu vejo em projetos e 3º você vai
+
+00:01:50.854 --> 00:01:56.420
+conseguir decompor 1 tarefa aparentemente única em subir
+
+00:01:56.420 --> 00:01:59.939
+tarefas aplicando o framework em cada 1 delas
+
+00:01:59.939 --> 00:02:03.780
+de maneira separada mas afinal de contas porque
+
+00:02:03.780 --> 00:02:07.565
+o critério rápido não basta critério rápido é
+
+00:02:07.625 --> 00:02:10.264
+ótimo para 1 conversa de 5 minutos mas
+
+00:02:10.264 --> 00:02:13.085
+é péssimo para 1 decisão que vai virar
+
+00:02:13.385 --> 00:02:16.765
+código e ficar em produção por muitos anos
+
+00:02:17.385 --> 00:02:19.725
+o problema não é que ele esteja errado
+
+00:02:20.025 --> 00:02:23.370
+é que ele é grosseiro demais trata a
+
+00:02:23.430 --> 00:02:27.350
+tarefa inteira como 1 unidade só quando na
+
+00:02:27.350 --> 00:02:30.870
+verdade a maior parte das tarefas reais tem
+
+00:02:30.870 --> 00:02:34.270
+1 parte ambígua e 1 parte que não
+
+00:02:34.270 --> 00:02:37.335
+é e tem 1 2º problema talvez até
+
+00:02:37.335 --> 00:02:42.375
+mais perigoso. Critério rápido depende de intuição. 2
+
+00:02:42.375 --> 00:02:46.875
+pessoas sênior na mesma reunião, olhando pra mesma
+
+00:02:46.935 --> 00:02:52.670
+tarefa, podem discordar sobre se ela parece complexa
+
+00:02:52.670 --> 00:02:57.030
+o suficiente pra justificar 1 agente e não
+
+00:02:57.030 --> 00:03:00.750
+existe 1 jeito fácil de resolver esse tipo
+
+00:03:00.750 --> 00:03:03.870
+de desacordo porque no final das contas os
+
+00:03:03.870 --> 00:03:07.454
+2 estão certos dentro do próprio critério que
+
+00:03:07.454 --> 00:03:11.314
+acaba sendo subjetivo isso trava decisão de arquitetura
+
+00:03:11.935 --> 00:03:15.775
+e vira discussão de opinião exatamente o tipo
+
+00:03:15.775 --> 00:03:18.240
+de atrito que a gente quer eliminar aqui
+
+00:03:18.400 --> 00:03:21.540
+Vamos substituir isso por 1 processo de 3
+
+00:03:21.600 --> 00:03:25.760
+perguntas, na ordem certa, que qualquer pessoa do
+
+00:03:25.760 --> 00:03:29.300
+seu time consegue repetir e enxergar na mesma
+
+00:03:29.520 --> 00:03:33.360
+resposta, com a mesma evidência na mão. Pergunta
+
+00:03:33.360 --> 00:03:37.185
+1, existe 1 regra finita que cobre mais
+
+00:03:37.185 --> 00:03:41.444
+de 90 porcento dos casos reais, não hipotéticos,
+
+00:03:41.825 --> 00:03:45.425
+que você já observou em produção ou no
+
+00:03:45.425 --> 00:03:48.885
+processo manual? Se sim, você para por aqui.
+
+00:03:49.105 --> 00:03:53.800
+Usa regra determinística eu insisto no real porque
+
+00:03:53.800 --> 00:03:57.500
+o erro mais comum nessa pergunta imaginar casos
+
+00:03:57.880 --> 00:04:01.560
+exóticos que talvez nunca de fato aconteçam e
+
+00:04:01.560 --> 00:04:04.885
+usar isso como desculpa para justificar 1 a
+
+00:04:04.885 --> 00:04:07.605
+gente que na prática só ia processar os
+
+00:04:07.605 --> 00:04:12.265
+90 porcento mais óbvios no trial Ford validasse
+
+00:04:12.485 --> 00:04:15.225
+1 formulário de submissão tem todos os campos
+
+00:04:15.365 --> 00:04:20.390
+obrigatórios preenchidos é exatamente esse caso. A lista
+
+00:04:20.390 --> 00:04:24.790
+de campos obrigatórios é finita, está bem documentada
+
+00:04:24.790 --> 00:04:28.490
+e não muda de 1 estudo para o
+
+00:04:28.630 --> 00:04:32.765
+outro dentro da mesma categoria regulatória. Se a
+
+00:04:32.765 --> 00:04:36.925
+resposta for não, pergunta 2. O erro é
+
+00:04:36.925 --> 00:04:41.265
+caro e a ação é irreversível? Se sim,
+
+00:04:41.325 --> 00:04:43.830
+você pode usar 1 agente pra propor a
+
+00:04:43.830 --> 00:04:46.970
+ação, mas ele nunca de fato age sozinho.
+
+00:04:47.190 --> 00:04:51.830
+Todo o caminho passa pelo aprovougate antes de
+
+00:04:51.830 --> 00:04:55.030
+efeitos no mundo real. Repara que essa pergunta
+
+00:04:55.030 --> 00:04:58.805
+não decide entre a gente e regra. Ela
+
+00:04:58.805 --> 00:05:04.405
+decide entre agente autônomo e agente supervisionado. O
+
+00:05:04.405 --> 00:05:08.564
+gate obrigatório a resposta pro risco, não a
+
+00:05:08.564 --> 00:05:10.844
+ausência do agente. Gerar a versão final de
+
+00:05:10.844 --> 00:05:11.625
+1 termo de consentimento, por exemplo, exatamente esse
+
+00:05:12.004 --> 00:05:30.135
+caso. É alto e não tem como desfazer
+
+00:05:31.395 --> 00:05:34.255
+depois. Se o erro não for caro e
+
+00:05:34.355 --> 00:05:39.075
+irreversível, pergunta 3. O comportamento da tarefa muda
+
+00:05:39.075 --> 00:05:41.990
+de acordo com o contexto de entrada ou
+
+00:05:41.990 --> 00:05:45.190
+é sempre a mesma lógica, não importa o
+
+00:05:45.190 --> 00:05:48.950
+que entra? Se muda, a gente é autônomo
+
+00:05:48.950 --> 00:05:52.870
+com a observabilidade completa porque você vai precisar
+
+00:05:52.870 --> 00:05:56.815
+entender depois o porquê dele ter decidido o
+
+00:05:56.815 --> 00:06:00.815
+que decidiu. Se não muda, volta pra regra
+
+00:06:00.815 --> 00:06:05.135
+determinística. Mesmo que a lógica pareça complicada à
+
+00:06:05.135 --> 00:06:09.455
+1º vista, porque complicado e não enumerável, não
+
+00:06:09.455 --> 00:06:12.139
+são a mesma coisa. 1 árvore de decisão
+
+00:06:12.600 --> 00:06:15.880
+com 40 ramos ainda é 1 regra. Às
+
+00:06:15.880 --> 00:06:19.020
+vezes, ela só parece assustadora de se escrever,
+
+00:06:19.960 --> 00:06:23.400
+não de executar. E ferramenta de regra dá
+
+00:06:23.400 --> 00:06:26.805
+conta disso tão bem quanto 1 agente, com
+
+00:06:26.805 --> 00:06:30.324
+a vantagem de ser mais previsível e mais
+
+00:06:30.324 --> 00:06:35.544
+barata de rodar. 3 perguntas, 4 respostas possíveis.
+
+00:06:36.005 --> 00:06:38.985
+E cada 1 delas aponta para 1 componente
+
+00:06:39.125 --> 00:06:43.560
+específico do diagrama que vimos no vídeo passado.
+
+00:06:43.560 --> 00:06:46.540
+Isso é o que eu chamo de decisão
+
+00:06:47.080 --> 00:06:51.240
+auditável. Qualquer pessoa da sua equipe, olhando pra
+
+00:06:51.240 --> 00:06:55.335
+essa tabela, chega na mesma conclusão que você
+
+00:06:55.875 --> 00:06:59.634
+chegou, sem depender da intuição pessoal do dia.
+
+00:06:59.634 --> 00:07:03.255
+Numa reunião de arquitetura, isso muda a conversa
+
+00:07:03.475 --> 00:07:06.035
+inteira. Em vez de discutir a opinião, ah,
+
+00:07:06.035 --> 00:07:08.810
+eu acho que isso precisa de IA. O
+
+00:07:08.810 --> 00:07:12.490
+time discute a resposta de cada pergunta, que
+
+00:07:12.490 --> 00:07:16.970
+é verificável, e discorda de fato específico, não
+
+00:07:16.970 --> 00:07:21.150
+mais de sensação. Mesmo com as 3 perguntas,
+
+00:07:21.695 --> 00:07:25.695
+existem 3 situações que ainda confundem mesmo times
+
+00:07:25.695 --> 00:07:29.555
+experientes. Vale a pena nomear cada 1 delas.
+
+00:07:29.855 --> 00:07:34.175
+1º, a tarefa híbrida. Amiguidade e decisão de
+
+00:07:34.175 --> 00:07:37.900
+negócio nem sempre estão juntas na mesma tarefa.
+
+00:07:37.900 --> 00:07:41.780
+1 tarefa que parece 1 coisa só processar
+
+00:07:41.900 --> 00:07:47.020
+isso. Geralmente, como o meu tio, 1 parte
+
+00:07:47.020 --> 00:07:51.155
+de extração ou interpretação, que é ambígua e
+
+00:07:51.155 --> 00:07:53.875
+pode pedir a gente, e 1 parte de
+
+00:07:53.875 --> 00:07:57.415
+decisão de negócio, que segue 1 regra clara.
+
+00:07:57.475 --> 00:08:00.375
+O erro é aplicar o framework na tarefa
+
+00:08:00.595 --> 00:08:03.810
+inteira, de 1 vez, ao invés de separar
+
+00:08:03.810 --> 00:08:06.930
+as 2 partes e responder as 3 perguntas
+
+00:08:06.930 --> 00:08:10.290
+pra cada 1 de maneira em separado. Quando
+
+00:08:10.290 --> 00:08:13.490
+alguém me diz essa tarefa é complexa demais
+
+00:08:13.490 --> 00:08:15.650
+pra ser regra, a 1º coisa que eu
+
+00:08:15.650 --> 00:08:20.365
+costumo perguntar é complexa inteira ou só a
+
+00:08:20.365 --> 00:08:23.325
+parte de entender o que está escrito? Na
+
+00:08:23.325 --> 00:08:26.125
+maioria das vezes é só a 2º, e
+
+00:08:26.125 --> 00:08:30.480
+isso muda o desenho inteiro do componente. 2º,
+
+00:08:31.180 --> 00:08:35.419
+reversibilidade muda o tipo de GATE, não só
+
+00:08:35.419 --> 00:08:39.740
+se ele existe. Erro caro e reversível pede
+
+00:08:39.740 --> 00:08:43.275
+1 revisão que pode ser assíncrona. O agente
+
+00:08:44.054 --> 00:08:47.575
+age e alguém audita e corrige depois, se
+
+00:08:47.575 --> 00:08:52.955
+precisar. Erro caro e irreversível pede aprovação síncrona.
+
+00:08:53.655 --> 00:08:57.175
+Ninguém age antes de alguém aprovar. Confundir os
+
+00:08:57.175 --> 00:09:00.980
+2 é comum. Rims conlocam 1 gate assíncrono
+
+00:09:01.600 --> 00:09:04.480
+numa ação que não devia ter acontecido sem
+
+00:09:04.480 --> 00:09:09.520
+aprovação prévia nenhuma. Se o agente sugere 1
+
+00:09:09.520 --> 00:09:12.645
+correção de formatação no relatório interno e erra,
+
+00:09:12.885 --> 00:09:17.065
+alguém corrige na próxima revisão semanal, sem drama.
+
+00:09:17.205 --> 00:09:21.045
+Isso é GATE assíncrono funcionando direito. Se o
+
+00:09:21.045 --> 00:09:24.165
+agente decide sozinho enviar 1 documento para 1
+
+00:09:24.165 --> 00:09:28.580
+órgão regulador e erra não existe corrigir na
+
+00:09:28.580 --> 00:09:31.700
+próxima revisão o documento já saiu já foi
+
+00:09:31.700 --> 00:09:35.860
+protocolado o estrago já aconteceu a pergunta que
+
+00:09:35.860 --> 00:09:38.904
+separa os 2 casos não é quão grave
+
+00:09:38.904 --> 00:09:42.184
+é o erro. É, dá pra desfazer depois
+
+00:09:42.184 --> 00:09:47.464
+de acontecer? 3º, e esse é sutil. A
+
+00:09:47.464 --> 00:09:50.204
+classificação de 1 tarefa costuma não ser permanente.
+
+00:09:50.510 --> 00:09:53.390
+1 tarefa resolvida hoje com a gente pode
+
+00:09:53.390 --> 00:09:56.850
+virar regra amanhã, quando os logs de observabilidade,
+
+00:09:57.790 --> 00:10:01.010
+aquela banda que nós vimos no vídeo passado,
+
+00:10:01.630 --> 00:10:05.995
+revelarem 1 padrão estável que você não enxergava
+
+00:10:05.995 --> 00:10:10.514
+no início. Por exemplo, se 90 porcento das
+
+00:10:10.514 --> 00:10:15.055
+emendas do protocolo de último ano caírem sempre
+
+00:10:15.195 --> 00:10:20.070
+nas mesmas categorias. Talvez aquela parte específica não
+
+00:10:20.210 --> 00:10:23.650
+precise mais de 1 agente pra classificar. E
+
+00:10:23.650 --> 00:10:27.270
+o inverso também pode acontecer 1 regra que
+
+00:10:28.050 --> 00:10:33.055
+cresceu demais, cheia de exceções acumuladas ao longo
+
+00:10:33.055 --> 00:10:36.975
+de meses, com se não for nenhum desses
+
+00:10:36.975 --> 00:10:41.214
+casos chama alguém no final. E pode ser
+
+00:10:41.214 --> 00:10:43.875
+que esteja na hora disso virar 1 agente.
+
+00:10:44.079 --> 00:10:48.800
+Arquitetura e first realmente madura sempre vai revisitar
+
+00:10:48.800 --> 00:10:52.800
+essa classificação de maneira periódica ela não é
+
+00:10:52.800 --> 00:10:55.360
+1 decisão de 1 vez só e é
+
+00:10:55.360 --> 00:10:58.160
+exatamente por isso que a trilha de auditoria
+
+00:10:58.160 --> 00:11:02.185
+do módulo 1.2 não é opcional. Sem ela,
+
+00:11:02.185 --> 00:11:05.245
+você não tem dado nenhum pra essa revisão.
+
+00:11:05.385 --> 00:11:08.825
+Agora nós vamos pra demonstração desse vídeo e
+
+00:11:08.825 --> 00:11:11.945
+vamos abrir aqui o arquivo decidium framework check
+
+00:11:11.945 --> 00:11:15.070
+list MD esse aqui é o nosso freio
+
+00:11:15.070 --> 00:11:18.450
+de 3 perguntas e também abaixo o template
+
+00:11:18.510 --> 00:11:21.950
+de decomposição de 1 tarefa do tipo híbrida
+
+00:11:21.950 --> 00:11:24.610
+o material do módulo tem esse framework inteiro
+
+00:11:24.830 --> 00:11:28.535
+documentado num formato de check list disponível para
+
+00:11:28.535 --> 00:11:31.595
+você onde você pode então utilizar como referência
+
+00:11:31.735 --> 00:11:35.335
+da verdade depois não só decorar agora o
+
+00:11:35.335 --> 00:11:37.575
+que tá passando aqui na sua tela lá
+
+00:11:37.575 --> 00:11:40.315
+em cima você vai ter Então as 3
+
+00:11:40.690 --> 00:11:43.570
+perguntas as mesmas 3 que a gente acabou
+
+00:11:43.570 --> 00:11:46.690
+de ver cada 1 com critério de sim
+
+00:11:46.690 --> 00:11:49.910
+ou não escrito por extenso e 1 exemplo
+
+00:11:50.050 --> 00:11:52.470
+real ao lado se 1 dia você esquece
+
+00:11:52.770 --> 00:11:55.430
+se a pergunta 2 é sobre erro caro
+
+00:11:55.615 --> 00:11:59.895
+irreversível ou sobre mudança de contexto o documento
+
+00:11:59.895 --> 00:12:02.575
+te ajuda a resolver isso em poucos segundos
+
+00:12:02.575 --> 00:12:05.695
+sem que você precise voltar no vídeo logo
+
+00:12:05.695 --> 00:12:10.130
+abaixo nós temos também alguns casos limite que
+
+00:12:10.130 --> 00:12:13.589
+também acabamos de ver escritos como 1 apêndice
+
+00:12:13.730 --> 00:12:17.089
+curto pensado para você reler antes de aplicar
+
+00:12:17.089 --> 00:12:20.949
+o framework numa tarefa nova não para aprender
+
+00:12:21.250 --> 00:12:24.565
+de novo só para checar rapidinho antes de
+
+00:12:24.565 --> 00:12:28.165
+você decidir e aqui embaixo tem a parte
+
+00:12:28.165 --> 00:12:31.525
+acho que mais interessante para vocês hoje que
+
+00:12:31.525 --> 00:12:34.404
+é 1 template em branco então eu tenho
+
+00:12:34.404 --> 00:12:37.845
+aqui 1 referência né 1 tabela de 6
+
+00:12:37.845 --> 00:12:41.709
+colunas onde eu tenho subir tarefa o tipo
+
+00:12:41.709 --> 00:12:44.269
+as 3 perguntas e o componente final para
+
+00:12:44.269 --> 00:12:47.230
+que você possa decompor qualquer tarefa do seu
+
+00:12:47.230 --> 00:12:50.910
+contexto que por acaso possa parecer 1 coisa
+
+00:12:50.910 --> 00:12:54.365
+só em pedaços menores antes de aplicar o
+
+00:12:54.365 --> 00:12:57.405
+freio em cada 1 deles logo abaixo do
+
+00:12:57.405 --> 00:13:01.005
+template então eu já preenchi aqui com a
+
+00:13:01.005 --> 00:13:04.525
+referência do Troll Ford 1 1 exemplo de
+
+00:13:04.525 --> 00:13:08.125
+emenda de protocolo Então temos aqui as 4
+
+00:13:08.125 --> 00:13:10.200
+subir tarefas que a gente vai ver aqui
+
+00:13:10.820 --> 00:13:13.060
+rapidinho e vale 1 detalhe honesto aqui para
+
+00:13:13.060 --> 00:13:15.980
+vocês as 2 primeiras linhas né extrair o
+
+00:13:15.980 --> 00:13:19.220
+que mudou e classificar o tipo de emenda
+
+00:13:19.220 --> 00:13:22.500
+ao protocolo né isso mapeia limpo para 1
+
+00:13:22.500 --> 00:13:25.834
+resposta única das 3 perguntas o mesmo resultado
+
+00:13:25.834 --> 00:13:28.315
+que o código de referência do módulo né
+
+00:13:28.315 --> 00:13:32.575
+esse nosso decision framework tool pode também confirmar
+
+00:13:32.714 --> 00:13:36.654
+via teste automatizado mas as 2 últimas linhas
+
+00:13:36.714 --> 00:13:41.650
+né rotear por criticidade regenerar os documentos depois
+
+00:13:41.650 --> 00:13:45.910
+de validado acabou misturando regra com gate condicional
+
+00:13:46.530 --> 00:13:49.350
+de 1 jeito que 1 árvore pura simples
+
+00:13:49.490 --> 00:13:52.690
+baseado nas 3 perguntas não vai encaixar numa
+
+00:13:52.690 --> 00:13:55.595
+resposta única isso não é de fato 1
+
+00:13:55.595 --> 00:13:58.635
+erro de preenchimento é 1 limitação do freio
+
+00:13:58.635 --> 00:14:01.515
+e vale a pena reconhecer isso aqui para
+
+00:14:01.515 --> 00:14:05.295
+vocês não esconder mas logo mais nas próximas
+
+00:14:05.355 --> 00:14:07.515
+unidades a gente vai ver como reparar isso
+
+00:14:07.515 --> 00:14:10.970
+também e lá embaixo do documento você vai
+
+00:14:10.970 --> 00:14:14.610
+ter os 4 passos de como usar isso
+
+00:14:14.610 --> 00:14:17.649
+na sua própria missão prática Então você vai
+
+00:14:17.649 --> 00:14:20.690
+escolher 1 tarefa sua que hoje parece óbvia
+
+00:14:20.690 --> 00:14:25.029
+demais ou complexa demais e vai tentar decompola
+
+00:14:25.170 --> 00:14:29.625
+aplicar as 3 perguntas em cada pedaço e
+
+00:14:29.625 --> 00:14:33.305
+conferir contra os 3 casos limites antes de
+
+00:14:33.305 --> 00:14:36.265
+fechar agora vamos aqui então é para esse
+
+00:14:36.265 --> 00:14:40.230
+exemplo do Troil Ford em mais detalhes então
+
+00:14:40.230 --> 00:14:42.730
+exemplo de hoje é 1 Emenda de protocolo
+
+00:14:43.110 --> 00:14:46.170
+é quando o time médico da Vitalis Pharma
+
+00:14:46.390 --> 00:14:50.570
+altera algo no estudo clínico já em andamento
+
+00:14:51.095 --> 00:14:54.315
+e isso precisa se propagar para todos os
+
+00:14:54.815 --> 00:14:58.775
+documentos derivados se você tratar é processar 1
+
+00:14:58.775 --> 00:15:02.295
+Emenda como 1 tarefa única você vai ou
+
+00:15:02.295 --> 00:15:05.650
+forçar tudo para dentro de 1 agente ou
+
+00:15:05.650 --> 00:15:09.430
+tentar escrever 1 regra gigante que não aguenta
+
+00:15:09.890 --> 00:15:13.350
+a variação da linguagem do protocolo a resposta
+
+00:15:13.410 --> 00:15:17.330
+certa nesse caso seria então essa decomposição 1
+
+00:15:17.330 --> 00:15:21.235
+a extração extrair o que mudou isso é
+
+00:15:21.235 --> 00:15:24.435
+trabalho de agente o modelo lê a versão
+
+00:15:24.435 --> 00:15:28.035
+nova do protocolo e a versão anterior identifica
+
+00:15:28.035 --> 00:15:32.195
+quais sessões foram alteradas isso é interpretação de
+
+00:15:32.195 --> 00:15:37.290
+linguagem natural comparando 2 documentos não é 1
+
+00:15:37.290 --> 00:15:40.890
+regra que você consegue enumerar 2 classificar o
+
+00:15:40.890 --> 00:15:45.070
+tipo de emenda isso é regra determinística pura
+
+00:15:45.290 --> 00:15:50.385
+a categoria administrativa ou substancial isso segue 1
+
+00:15:50.385 --> 00:15:54.545
+critério fixo definido pela Anvisa não existe julgamento
+
+00:15:54.545 --> 00:15:57.345
+aqui existe 1 tabela de decisão e tabela
+
+00:15:57.345 --> 00:16:00.325
+de decisão é regra não é a gente
+
+00:16:00.545 --> 00:16:04.760
+3 rotear pela criticidade é regra com 1
+
+00:16:04.760 --> 00:16:10.120
+gate condicional embutido então emenda administrativa segue direto
+
+00:16:10.120 --> 00:16:14.680
+para o próximo passo emenda substancial aciona o
+
+00:16:14.680 --> 00:16:20.205
+aprovougate antes de qualquer documento se regenerado porque
+
+00:16:20.205 --> 00:16:23.645
+o erro aqui gerar 1 documento errado que
+
+00:16:23.645 --> 00:16:27.725
+chega num participante do estudo é caro e
+
+00:16:27.725 --> 00:16:33.100
+reversível 4. Regenerar os documentos afetados. Isso volta
+
+00:16:33.100 --> 00:16:35.899
+a ser trabalho de agente, mas só depois
+
+00:16:35.899 --> 00:16:39.500
+do GATE, quando ele existe. O agente atualiza
+
+00:16:39.500 --> 00:16:42.800
+o termo de consentimento e o protocolo consolidado
+
+00:16:43.495 --> 00:16:47.655
+com base na emenda aprovada. Então repara só
+
+00:16:47.655 --> 00:16:50.935
+a mistura, 2 passos de agente, 1 passo
+
+00:16:50.935 --> 00:16:54.475
+de regra pura, 1 híbrido com gate condicional.
+
+00:16:55.015 --> 00:16:58.395
+Nenhuma dessas 4 decisões usou o critério rápido
+
+00:16:58.580 --> 00:17:01.960
+do nosso 1º vídeo. Todas usaram as 3
+
+00:17:02.100 --> 00:17:06.020
+perguntas de hoje aplicadas passo a passo, não
+
+00:17:06.020 --> 00:17:08.980
+na tarefa inteira de 1 vez. E repara
+
+00:17:08.980 --> 00:17:12.805
+também que essa decomposição em 4 passos não
+
+00:17:12.805 --> 00:17:16.244
+é pura coincidência ela mapeia direto para o
+
+00:17:16.244 --> 00:17:20.345
+diagrama de referência do vídeo passado os passos
+
+00:17:20.405 --> 00:17:25.045
+1 e 4 moram no componente modelo mais
+
+00:17:25.045 --> 00:17:28.369
+tolos e rag o passo 2 mora no
+
+00:17:28.369 --> 00:17:32.690
+orquestrador como lógica determinística pura e o passo
+
+00:17:32.690 --> 00:17:36.710
+3 é o próprio orquestrador decidindo se aciona
+
+00:17:37.010 --> 00:17:41.275
+o aprovougate ou não. Framework de decisão e
+
+00:17:41.275 --> 00:17:46.395
+diagrama de arquitetura são a mesma ferramenta vista
+
+00:17:46.395 --> 00:17:50.554
+de 2 ângulos diferentes. Vale portanto fixar essa
+
+00:17:50.554 --> 00:17:53.695
+ideia de tarefa híbrida com mais 1 exemplo.
+
+00:17:53.835 --> 00:17:56.690
+Agora, fora da emenda de protocolo que já
+
+00:17:56.690 --> 00:18:01.730
+vimos. Imagine 1 participante do estudo relatando numa
+
+00:18:01.730 --> 00:18:05.029
+visita de rotina, 1 malestar depois de tomar
+
+00:18:05.250 --> 00:18:09.365
+a medicação. 1 evento adverso. Se você tratar,
+
+00:18:09.365 --> 00:18:13.105
+processar esse relato como 1 tarefa única, você
+
+00:18:13.105 --> 00:18:15.985
+vai cair na mesma armadilha de sempre, ou
+
+00:18:15.985 --> 00:18:19.425
+empurra tudo pra dentro de 1 agente, ou
+
+00:18:19.425 --> 00:18:22.565
+tenta escrever 1 regra gigante que não aguenta
+
+00:18:22.785 --> 00:18:26.750
+variação de como 1 pessoa descreve o próprio
+
+00:18:27.210 --> 00:18:30.650
+corpo. A decomposição aqui também tem 2 partes
+
+00:18:30.650 --> 00:18:34.590
+bem distintas. A 1º é interpretar a narrativa
+
+00:18:34.890 --> 00:18:39.034
+livre do paciente, algo como sensação de tontura
+
+00:18:39.174 --> 00:18:42.234
+umas 2 horas depois de tomar o remédio
+
+00:18:42.294 --> 00:18:45.495
+e mapear isso pra 1 categoria padronizada de
+
+00:18:45.495 --> 00:18:48.855
+efeito adverso, do tipo que existe em qualquer
+
+00:18:48.855 --> 00:18:55.000
+dicionário de codificação usado pela indústria farmacêutica, isso
+
+00:18:55.000 --> 00:18:59.880
+é trabalho de agente. Nenhuma regra finita cobre
+
+00:18:59.880 --> 00:19:03.500
+todas as formas que 1 pessoa comum descreve
+
+00:19:04.105 --> 00:19:07.465
+o próprio sintoma. E o mesmo evento aparece
+
+00:19:07.465 --> 00:19:12.365
+dezenas de jeitos diferentes de paciente para paciente.
+
+00:19:12.825 --> 00:19:15.804
+A 2º parte já é regra determinística pura.
+
+00:19:16.024 --> 00:19:26.500
+1 vez que o evento está farmaocovigilância do
+
+00:19:26.500 --> 00:19:31.399
+estudo, que disse aquela categoria específica aciona notificação
+
+00:19:31.460 --> 00:19:35.455
+obrigatória à autoridade regulatória dentro de 1 prazo
+
+00:19:35.995 --> 00:19:38.794
+definido ou se só entra no relatório periódico
+
+00:19:38.794 --> 00:19:42.335
+de segurança não tem julgamento nessa 2º etapa
+
+00:19:42.635 --> 00:19:46.155
+tem 1 tabela de decisão exatamente como a
+
+00:19:46.155 --> 00:19:52.090
+classificação da emenda administrativa versus substancial, que vimos
+
+00:19:52.090 --> 00:19:54.730
+há pouco. Repare então que o padrão se
+
+00:19:54.730 --> 00:19:59.130
+repete. A parte que exige entender linguagem humana
+
+00:19:59.130 --> 00:20:03.015
+ambígua vai pro modelo Tools e Hag. A
+
+00:20:03.015 --> 00:20:06.075
+parte que segue 1 critério fixo e auditável
+
+00:20:06.775 --> 00:20:10.055
+fica no orquestrador e aqui Vale reforçar o
+
+00:20:10.055 --> 00:20:14.375
+2º caso limite o de reversibilidade se a
+
+00:20:14.375 --> 00:20:17.400
+classificação do agente aponta para 1 categoria que
+
+00:20:17.400 --> 00:20:21.880
+aciona notificação obrigatória, isso é exatamente o tipo
+
+00:20:21.880 --> 00:20:25.980
+de decisão cara e difícil de desfazer, notificar
+
+00:20:26.440 --> 00:20:31.180
+autoridade errada ou deixar de notificar quando deveria.
+
+00:20:31.240 --> 00:20:35.045
+Isso tem consequência real que não se desfaz
+
+00:20:35.305 --> 00:20:40.304
+depois pode gerar autuação e multa por isso
+
+00:20:40.304 --> 00:20:45.425
+essa classificação nunca dispara notificação sozinha ela sempre
+
+00:20:45.425 --> 00:20:48.659
+passa por alguém dessa área de fármaco vigilância
+
+00:20:49.039 --> 00:20:53.039
+confirmando antes do e viu o mesmo aprovou
+
+00:20:53.039 --> 00:20:55.600
+o gate que já vimos em outros pontos
+
+00:20:55.600 --> 00:20:58.080
+aqui do teu forte o que eu quero
+
+00:20:58.080 --> 00:21:00.795
+que você leve de 2º exemplo não é
+
+00:21:00.875 --> 00:21:04.795
+o caso específico aqui de fármaco vigilância é
+
+00:21:04.795 --> 00:21:07.835
+o hábito de sempre perguntar toda vez que
+
+00:21:07.835 --> 00:21:11.695
+1 tarefa parecer complexa demais para ser regra
+
+00:21:11.915 --> 00:21:15.215
+complexa inteira ou só a parte de entender
+
+00:21:15.275 --> 00:21:18.130
+o que a pessoa disse Quase sempre a
+
+00:21:18.130 --> 00:21:21.410
+resposta aponta para 1 linha bem mais curta
+
+00:21:21.410 --> 00:21:25.190
+de agente do que você imaginava no início,
+
+00:21:25.250 --> 00:21:29.025
+com o resto virando regra clara, auditável e
+
+00:21:29.025 --> 00:21:32.305
+mais barata de se executar com esse freio
+
+00:21:32.305 --> 00:21:35.365
+de hoje você sabe decidir o formato certo
+
+00:21:35.665 --> 00:21:38.385
+para cada pedaço de 1 tarefa mas saber
+
+00:21:38.385 --> 00:21:41.185
+que 1 componente deveria ser 1 agente não
+
+00:21:41.185 --> 00:21:43.685
+te diz o quanto esse a gente vai
+
+00:21:43.985 --> 00:21:47.880
+custar em latência em dinheiro e quanto de
+
+00:21:47.880 --> 00:21:51.500
+precisão você está disposto a trocar por velocidade
+
+00:21:52.360 --> 00:21:56.360
+ou por economia é essa lacuna que fecha
+
+00:21:56.360 --> 00:21:59.340
+esse nosso 1º módulo Então no próximo vídeo
+
+00:21:59.815 --> 00:22:03.175
+aqui o módulo 1.4 a gente encerra os
+
+00:22:03.175 --> 00:22:07.755
+fundamentos com os tradeoffs de latência custo precisão
+
+00:22:08.215 --> 00:22:11.615
+e performance o orçamento de engenharia fica por
+
+00:22:11.615 --> 00:22:15.400
+trás de cada componente não determinístico que vai
+
+00:22:15.400 --> 00:22:17.640
+ser utilizado a partir do nosso diagrama de
+
+00:22:17.640 --> 00:22:21.740
+referência depois desse vídeo módulo inteiro estará fechado
+
+00:22:22.040 --> 00:22:25.400
+você vai sair dele sabendo porque arquitetura e
+
+00:22:25.400 --> 00:22:29.455
+first é diferente sabendo desenhar 1 diagrama de
+
+00:22:30.875 --> 00:22:34.235
+referência a partir aí dos mais conceituados das
+
+00:22:34.235 --> 00:22:38.174
+melhores referências e também sabendo decidiu de cada
+
+00:22:38.395 --> 00:22:41.870
+tarefa mora dentro desse diagrama além de saber
+
+00:22:41.870 --> 00:22:44.270
+quanto isso custa no final a partir do
+
+00:22:44.270 --> 00:22:46.350
+módulo 2 a gente para de falar de
+
+00:22:46.350 --> 00:22:49.870
+fundamentos e começa a construir de verdade entrando
+
+00:22:49.870 --> 00:22:53.070
+de vez na anatomia interna de 1 agente
+
+00:22:53.070 --> 00:22:57.034
+único eu sou Airton Lopes vida longa e
+
+00:22:57.495 --> 00:23:00.075
+próspera. Te vejo no próximo vídeo.

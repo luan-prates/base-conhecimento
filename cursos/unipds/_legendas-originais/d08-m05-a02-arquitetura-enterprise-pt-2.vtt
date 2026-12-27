@@ -1,0 +1,1099 @@
+WEBVTT
+
+00:00:08.400 --> 00:00:13.555
+Olá, minhas rapadurinhas. No vídeo anterior, vimos o
+
+00:00:13.855 --> 00:00:17.155
+completo de 1 plataforma de IA em produção,
+
+00:00:17.375 --> 00:00:22.595
+no nosso caso, simulado. Apia Gateway, orquestração, serviços
+
+00:00:23.135 --> 00:00:27.300
+compartilhados e observabilidade. Além dos 3 princípios que
+
+00:00:27.300 --> 00:00:31.960
+tornam esse compartilhamento seguro entre dezenas de estudos
+
+00:00:33.460 --> 00:00:37.460
+fechei com 1 provocação 1 jeito e compartilhado
+
+00:00:37.460 --> 00:00:40.984
+por 30 estudos falha de 1 jeito que
+
+00:00:40.984 --> 00:00:43.885
+1 jeito e de 1 estudo nunca falharia,
+
+00:00:44.184 --> 00:00:47.644
+porque o problema específico se esconde no ruído
+
+00:00:48.105 --> 00:00:53.420
+dos outros 29. Hoje vamos resolver exatamente isso.
+
+00:00:53.559 --> 00:00:58.300
+Ao final deste vídeo, você consegue 1º diferenciar
+
+00:00:58.680 --> 00:01:03.559
+rastreamento de prompt de log de infraestrutura comum
+
+00:01:03.559 --> 00:01:07.020
+e explicar por que IA precisa dos 2.
+
+00:01:07.755 --> 00:01:11.915
+2º nomear os 4 sinais clássicos de observabilidade
+
+00:01:11.915 --> 00:01:15.275
+de sistemas distribuídos e explicar por que eles
+
+00:01:15.275 --> 00:01:18.875
+não bastam sozinhos para ir a generativa e
+
+00:01:18.875 --> 00:01:24.270
+3º aplicar esses conceitos numa plataforma multitenna como
+
+00:01:24.270 --> 00:01:28.110
+é o caso da Vitale Sportform observabilidade não
+
+00:01:28.110 --> 00:01:31.940
+é novidade nessa disciplina o diagrama do módulo
+
+00:01:31.940 --> 00:01:36.905
+1.2 já tinha 1 banda de observabilidade atravessando
+
+00:01:36.905 --> 00:01:41.005
+os 4 componentes e o módulo 4.4 formalizou
+
+00:01:41.145 --> 00:01:44.265
+a trilha de auditoria de cada aprovação o
+
+00:01:44.265 --> 00:01:46.925
+que muda hoje é a escala 1 coisa
+
+00:01:46.985 --> 00:01:50.780
+é ter 1 trilha por requisição outra é
+
+00:01:50.780 --> 00:01:54.479
+agregar essa trilha de forma útil quando existem
+
+00:01:54.940 --> 00:01:57.500
+30 estudos gerando trilha ao mesmo tempo e
+
+00:01:57.500 --> 00:02:01.660
+ainda por cima decidir qual sinal no meio
+
+00:02:01.660 --> 00:02:04.924
+de todo esse volume indica que algo está
+
+00:02:04.924 --> 00:02:10.444
+genuinamente errado e tem 1 armadilha específica de
+
+00:02:10.444 --> 00:02:15.900
+agenerativa que observabilidade de infraestrutura comum simplesmente não
+
+00:02:15.900 --> 00:02:19.120
+pega que é o coração desse vídeo o
+
+00:02:19.420 --> 00:02:23.260
+sistema pode estar perfeitamente saudável toda métrica de
+
+00:02:23.260 --> 00:02:27.099
+infraestrutura verde e a qualidade do que o
+
+00:02:27.099 --> 00:02:30.640
+modelo está gerando já ter piorado de maneira
+
+00:02:30.945 --> 00:02:34.785
+silenciosa é tentador achar que isso é exagero
+
+00:02:34.785 --> 00:02:37.985
+se o modelo está respondendo rápido com taxa
+
+00:02:37.985 --> 00:02:40.705
+de erro baixa o que mais será que
+
+00:02:40.705 --> 00:02:44.725
+eu preciso saber a resposta curta é exatamente
+
+00:02:45.105 --> 00:02:50.219
+o suficiente para confundir 1 sistema saudável com
+
+00:02:50.359 --> 00:02:53.560
+sistema que já parou de funcionar direito só
+
+00:02:53.560 --> 00:02:56.760
+que sem avisar agora vamos falar sobre rastreamento
+
+00:02:56.760 --> 00:03:02.785
+versão Defy replay 1º problema prático prompt de
+
+00:03:02.785 --> 00:03:06.785
+produção muda e sem disciplina ninguém sabe para
+
+00:03:06.785 --> 00:03:10.245
+qual versão nem quando 1 ajuste de prompt
+
+00:03:10.385 --> 00:03:14.065
+em produção e 1 bug de modelo produzem
+
+00:03:14.065 --> 00:03:18.980
+o mesmo sintoma comportamento mudou sem deixar rastro
+
+00:03:18.980 --> 00:03:21.800
+de qual dos 2 foi a causa real.
+
+00:03:22.020 --> 00:03:25.400
+A solução é tratar prompt como código, versionar,
+
+00:03:25.940 --> 00:03:29.960
+comparar e poder voltar atrás. O prompt layer
+
+00:03:30.260 --> 00:03:34.115
+trata cada mudança de prompt como 1 comit
+
+00:03:34.575 --> 00:03:38.355
+mostra o dif antes de salvar mantém histórico
+
+00:03:38.575 --> 00:03:41.535
+completo e tem 1 recurso de replay que
+
+00:03:41.535 --> 00:03:46.015
+reexecuta 1 requisição antiga com 1 versão diferente
+
+00:03:46.015 --> 00:03:49.599
+de prompt para você comparar lado a lado
+
+00:03:49.599 --> 00:03:53.040
+o que teria mudado Isso parece Óbvio depois
+
+00:03:53.040 --> 00:03:55.840
+que eu falei mas a maioria dos times
+
+00:03:55.840 --> 00:03:59.780
+de desenvolvimento em iá só chega nessa disciplina
+
+00:04:00.375 --> 00:04:04.375
+depois do 1º incidente causado por 1 prompt
+
+00:04:04.375 --> 00:04:08.875
+alterado sem aviso raramente antes ainda é incomum
+
+00:04:09.095 --> 00:04:12.375
+pessoal que vocês tenham empresas que trabalham com
+
+00:04:12.375 --> 00:04:17.649
+prompt Shelves realmente bem estruturadas essa categoria de
+
+00:04:17.649 --> 00:04:21.110
+ferramenta não deveria mais ser nicho o lengfuse
+
+00:04:21.570 --> 00:04:25.330
+projeto de código aberto adquirido pela cliquehouse em
+
+00:04:25.330 --> 00:04:28.645
+janeiro desse ano de 2026 junto com 1
+
+00:04:28.645 --> 00:04:32.324
+rodada série de de 400000000 de dólares e
+
+00:04:32.324 --> 00:04:35.205
+o próprio anúncio de aquisição se tá mais
+
+00:04:35.205 --> 00:04:39.465
+de 23000000 de instalações do SDK por mês
+
+00:04:39.485 --> 00:04:43.300
+usado por 19 das 50 maiores empresas da
+
+00:04:43.300 --> 00:04:47.180
+forton five hundryd incluindo nomes como into it
+
+00:04:47.180 --> 00:04:50.500
+twin you e Merk existe também 1 opção
+
+00:04:50.500 --> 00:04:54.580
+de código aberto rodando inteiramente na sua própria
+
+00:04:54.580 --> 00:04:58.360
+estrutura sem depender de nenhum serviço de 3º
+
+00:04:58.715 --> 00:05:03.775
+o arise Phoenix construído sobre o Open inference
+
+00:05:04.235 --> 00:05:07.515
+1 camada de instrumentação que usa o mesmo
+
+00:05:07.515 --> 00:05:11.695
+Open telemetria por baixo só com vocabulário específico
+
+00:05:12.075 --> 00:05:17.090
+para iá prompt resposta documento recuperado, chamado de
+
+00:05:17.090 --> 00:05:20.129
+ferramenta. Pra 1 plataforma como a Vitalis, que
+
+00:05:20.129 --> 00:05:23.810
+já lida com dados sensível de paciente, rodar
+
+00:05:23.810 --> 00:05:26.930
+isso localmente ao invés de mandar Tracy para
+
+00:05:26.930 --> 00:05:30.705
+1 serviço externo, costuma ser não só preferência
+
+00:05:31.324 --> 00:05:35.245
+mais 1 exigência de compliance mas afinal de
+
+00:05:35.245 --> 00:05:39.645
+contas o que logar metadados que importam então
+
+00:05:39.645 --> 00:05:43.199
+o 2º problema é, mesmo decidido a criar
+
+00:05:43.199 --> 00:05:46.000
+logs, o que exatamente entra no log de
+
+00:05:46.000 --> 00:05:48.080
+1 chamada de IA. Não é só o
+
+00:05:48.080 --> 00:05:50.879
+e quest response como 1 log de IA
+
+00:05:50.879 --> 00:05:55.305
+comum. 1 chamada de IA carrega metadado que
+
+00:05:55.305 --> 00:05:59.004
+1 chamada reste tradicional não tem existe inclusive
+
+00:05:59.145 --> 00:06:03.544
+1 padrão aberto formalizado para isso as convenções
+
+00:06:03.544 --> 00:06:07.805
+semânticas de DNA do Open telemetria ainda em
+
+00:06:08.185 --> 00:06:10.900
+desenvolvimento ativo mas que já nomeiam Campos específicos
+
+00:06:10.900 --> 00:06:15.080
+quantidade de tokens de entrada e de saída
+
+00:06:15.460 --> 00:06:19.380
+o modelo exato usado na requisição o tempo
+
+00:06:19.380 --> 00:06:23.064
+até o 1º token gerado separado do tempo
+
+00:06:23.064 --> 00:06:27.245
+total e quando a rag envolvido quais documentos
+
+00:06:27.784 --> 00:06:32.844
+específicos foram recuperados para fundamentar 1 determinada resposta
+
+00:06:32.985 --> 00:06:37.520
+ter esses Campos padronizados significa que qualquer ferramenta
+
+00:06:37.520 --> 00:06:42.100
+de observabilidade consegue ler o log de qualquer
+
+00:06:42.320 --> 00:06:45.280
+sistema de iá basicamente da mesma forma sem
+
+00:06:45.280 --> 00:06:49.395
+depender de 1 convenção interna de cada time.
+
+00:06:49.655 --> 00:06:53.095
+Repare como cada campo desses conecta direto com
+
+00:06:53.095 --> 00:06:55.735
+o módulo que nós já vimos anteriormente. Tempo
+
+00:06:55.735 --> 00:06:58.474
+até o 1º token é literalmente a métrica
+
+00:06:58.694 --> 00:07:03.380
+que justifica o response streaming do módulo 4.3.
+
+00:07:03.520 --> 00:07:06.560
+Documento recuperado é o rastro de qual dos
+
+00:07:06.560 --> 00:07:10.580
+4 padrões de rague do módulo 4.1, respondeu
+
+00:07:11.040 --> 00:07:14.265
+aquela pergunta específica. O log de IA bem
+
+00:07:14.425 --> 00:07:17.625
+feito não é 1 camada nova de conceito,
+
+00:07:17.625 --> 00:07:21.305
+é a mesma arquitetura dos módulos anteriores, com
+
+00:07:21.305 --> 00:07:26.345
+o metadado suficiente pra provar depois o que
+
+00:07:26.345 --> 00:07:29.870
+realmente aconteceu. Será que está ocupado ou quebrando
+
+00:07:30.330 --> 00:07:33.310
+3º problema e o mais Sutil de todos
+
+00:07:33.770 --> 00:07:38.190
+dado todo esse log quais números realmente importam
+
+00:07:38.570 --> 00:07:42.345
+a resposta clássica para qualquer sistema distribuído vem
+
+00:07:42.345 --> 00:07:46.345
+do próprio livro de site releiability engineing do
+
+00:07:46.345 --> 00:07:50.425
+Google, o capítulo de hobby Elson Chucky. 4
+
+00:07:50.425 --> 00:07:55.805
+sinais, latência, tráfego, erros e saturação, as métricas
+
+00:07:56.175 --> 00:07:59.990
+de performance clássicas de qualquer sistema eles servem
+
+00:08:00.610 --> 00:08:04.070
+igualmente bem para 1 plataforma de Inteligência Artificial
+
+00:08:04.450 --> 00:08:08.850
+com ajuste saturação numa plataforma de iá é
+
+00:08:08.850 --> 00:08:12.175
+fila de inferência e uso de GPU não
+
+00:08:12.175 --> 00:08:15.955
+só CPU e memória Você já viu sobre
+
+00:08:16.014 --> 00:08:19.634
+agentes autônomos ou ferramentas de IA pra Devops
+
+00:08:19.775 --> 00:08:23.055
+alguns desses sinais são comuns por lá então
+
+00:08:23.055 --> 00:08:26.574
+monitorálos com dashboard e alerta para você não
+
+00:08:26.574 --> 00:08:29.900
+é nenhuma novidade Já construíram isso de verdade.
+
+00:08:30.360 --> 00:08:32.919
+Agora, teríamos aqui 1 pro rastro de 1
+
+00:08:32.919 --> 00:08:36.679
+agente único, outro pra 1 infraestrutura inteira. O
+
+00:08:36.679 --> 00:08:39.080
+que nenhum dos 2 cobre é a pergunta
+
+00:08:39.080 --> 00:08:41.820
+de hoje. E se os 4 sinais estiverem
+
+00:08:42.039 --> 00:08:45.814
+todos verdes e ainda assim aí a já
+
+00:08:45.814 --> 00:08:49.754
+tiver piorado. Isso não é hipotético. Zen, Zaharaya
+
+00:08:50.615 --> 00:08:55.175
+e Zu pesquisadores de Stanford e Burkley, mediram
+
+00:08:55.175 --> 00:08:59.670
+em 2023 a acurácia do gpt 4 numa
+
+00:08:59.670 --> 00:09:03.910
+tarefa de identificar números primos caindo de 84
+
+00:09:03.910 --> 00:09:06.990
+por 100 em março para 51 por 100
+
+00:09:06.990 --> 00:09:09.910
+em junho do mesmo ano mesma EPA mesma
+
+00:09:09.910 --> 00:09:15.115
+latência comportamento completamente diferente por baixo do capô.
+
+00:09:15.115 --> 00:09:18.035
+E não é só nos estudos acadêmicos. Em
+
+00:09:18.035 --> 00:09:22.855
+dezembro de 2023, usuários relataram publicamente 1 GPT
+
+00:09:22.915 --> 00:09:27.709
+4 mais preguiçoso, devolvendo respostas truncadas e código
+
+00:09:28.250 --> 00:09:32.410
+incompleto a própria OpenAI confirmou não atualizamos o
+
+00:09:32.410 --> 00:09:35.629
+modelo desde 11 de novembro e isso certamente
+
+00:09:35.850 --> 00:09:39.790
+não é intencional nenhum dos 4 sinais clássicos
+
+00:09:40.009 --> 00:09:44.445
+poderia capturar esse tipo de comportamento só verdadeiramente
+
+00:09:44.865 --> 00:09:49.185
+1 plataforma orientada a rastreamento de qualidade de
+
+00:09:49.185 --> 00:09:52.545
+saída que teria pego algo nesse sentido o
+
+00:09:52.545 --> 00:09:55.125
+link mais 1 vez para todos esses trabalhos
+
+00:09:55.360 --> 00:09:58.020
+está no documento de indicações de leitura da
+
+00:09:58.320 --> 00:10:02.720
+disciplina, se você quiser se aprofundar depois. Existe
+
+00:10:02.720 --> 00:10:05.760
+também 1 2º tipo de falha que os
+
+00:10:05.760 --> 00:10:09.045
+4 sinais clássicos também não pegam e ela
+
+00:10:09.045 --> 00:10:12.805
+não vende deriva gradual de acurácia ao longo
+
+00:10:12.805 --> 00:10:17.545
+de semanas vende 1 único episódio agudo dentro
+
+00:10:17.605 --> 00:10:20.850
+de 1 conversa só em janeiro de 2004,
+
+00:10:20.850 --> 00:10:24.529
+a transportadora de p d no Reino Unido
+
+00:10:24.529 --> 00:10:28.210
+teve o chatbot de atendimento ao cliente manipulado
+
+00:10:28.210 --> 00:10:32.230
+por 1 usuário frustrado. 1 músico londrino chamado
+
+00:10:33.265 --> 00:10:37.265
+Ashley Billchamp, que pediu explicitamente pro bot xingar
+
+00:10:37.265 --> 00:10:40.965
+e criticar a própria empresa. O sistema acabou
+
+00:10:41.745 --> 00:10:45.605
+aceitando o pedido sem resistência. Xingou o cliente,
+
+00:10:45.825 --> 00:10:48.180
+declarou que a dependerD é a pior transportadora
+
+00:10:49.280 --> 00:10:52.820
+do mundo. E provocado novamente, escreveu 1 poema
+
+00:10:53.040 --> 00:10:57.120
+inteiro detonando o próprio serviço da empresa. As
+
+00:10:57.120 --> 00:11:00.605
+capturas de tela foram publicadas no X, viralizaram
+
+00:11:01.065 --> 00:11:03.865
+em poucas horas e a imprensa internacional da
+
+00:11:03.865 --> 00:11:07.165
+BBC fortion cobriu o caso na semana seguinte
+
+00:11:07.385 --> 00:11:10.185
+a de perder confirmou que 1 update recente
+
+00:11:10.185 --> 00:11:13.565
+no sistema tinha causado a falha e desativou
+
+00:11:13.625 --> 00:11:16.830
+o componente de hiato chat assim que percebeu
+
+00:11:16.850 --> 00:11:20.430
+o problema. Do ponto de vista da infraestrutura
+
+00:11:20.530 --> 00:11:23.890
+durante essa conversa inteira, nada estava errado. A
+
+00:11:23.890 --> 00:11:28.290
+Apiai respondia rápido, sem erro http, sem fila
+
+00:11:28.290 --> 00:11:31.465
+de espera, sem time out. Os 4 sinais
+
+00:11:31.465 --> 00:11:37.245
+clássicos, latência, tráfego, taxa de erro, saturação, estariam
+
+00:11:37.305 --> 00:11:41.065
+todos verdes, do 1º ao último Tolkien dessa
+
+00:11:41.065 --> 00:11:44.630
+conversa. O que faltou foi exatamente o sinal
+
+00:11:44.630 --> 00:11:48.709
+de qualidade que essa lição aqui defende ao
+
+00:11:48.709 --> 00:11:53.450
+lado dos 4 clássicos alguém ou algum classificador
+
+00:11:54.070 --> 00:11:58.895
+automatizado observando o conteúdo real da resposta o
+
+00:11:58.895 --> 00:12:02.195
+mesmo campo de metadado que as convenções semânticas
+
+00:12:02.335 --> 00:12:06.975
+de DNA do Open telemetria capturar não só
+
+00:12:06.975 --> 00:12:11.190
+o comportamento técnico da chamada é o mesmo
+
+00:12:11.650 --> 00:12:14.710
+argumento por trás de logar a resposta inteira
+
+00:12:14.770 --> 00:12:18.690
+não só a contagem de tokens gerados sem
+
+00:12:18.690 --> 00:12:22.355
+o texto completo registrado de alguma maneira ninguém
+
+00:12:22.355 --> 00:12:27.074
+teria conseguido reconstruir depois exatamente o que saiu
+
+00:12:27.074 --> 00:12:30.194
+do sistema naquela conversa o caso da de
+
+00:12:30.194 --> 00:12:34.134
+p d difere do episódio do gpt4 preguiçoso
+
+00:12:34.675 --> 00:12:38.270
+num detalhe importante ali a causa foi deriva
+
+00:12:38.270 --> 00:12:41.630
+de qualidade medida por pesquisadores ao longo de
+
+00:12:41.630 --> 00:12:46.030
+semanas aqui foi o único usuário conseguindo numa
+
+00:12:46.030 --> 00:12:49.890
+conversa só tirar o modelo do script pretendido
+
+00:12:51.145 --> 00:12:54.125
+sem precisar de nenhum acesso privilegiado são mecanismos
+
+00:12:54.425 --> 00:12:59.005
+de falha diferentes gradual num caso instantâneo no
+
+00:12:59.145 --> 00:13:02.605
+outro mas o sintoma na camada de observabilidade
+
+00:13:03.290 --> 00:13:07.050
+é idêntico erro de conteúdo sem nenhum erro
+
+00:13:07.050 --> 00:13:10.810
+de infraestrutura visível nos painéis é por isso
+
+00:13:10.810 --> 00:13:13.450
+que a arquitetura de observabilidade de 1 plataforma
+
+00:13:13.450 --> 00:13:17.130
+de madura precisa cobrir os 2 casos com
+
+00:13:17.130 --> 00:13:20.405
+o mesmo sinal de qualidade deriva lenta e
+
+00:13:20.705 --> 00:13:23.585
+ruptura pontual em vez de tratar cada 1
+
+00:13:23.585 --> 00:13:26.785
+como 1 sistema de monitoramento em separado na
+
+00:13:26.785 --> 00:13:30.545
+Vitale's plataforma o equivalente a esse risco é
+
+00:13:30.545 --> 00:13:32.885
+1 agente a esse f ou se assar
+
+00:13:33.160 --> 00:13:37.360
+sendo levado por instrução mal intencionada dentro do
+
+00:13:37.360 --> 00:13:40.280
+próprio protocolo do estudo a gerar 1 trecho
+
+00:13:40.280 --> 00:13:43.640
+que soa plausível mas não deveria ter passado
+
+00:13:43.640 --> 00:13:47.055
+e é exatamente o par rastreamento de conteúdo
+
+00:13:47.055 --> 00:13:52.035
+mais aprovougate não os 4 sinais clássicos sozinhos
+
+00:13:52.255 --> 00:13:55.714
+que pega isso antes de chegar num documento
+
+00:13:56.735 --> 00:13:59.295
+regulatório e aqui vale ser preciso sobre o
+
+00:13:59.295 --> 00:14:08.420
+que isso implica na prática os óbvio sistema
+
+00:14:08.420 --> 00:14:12.500
+fora do ar latência disparada Mas eles deixam
+
+00:14:12.500 --> 00:14:16.154
+de ser suficientes sozinhos assim que o componente
+
+00:14:16.154 --> 00:14:20.334
+que processa a requisição é não determinístico 1
+
+00:14:20.475 --> 00:14:23.855
+plataforma de madura mede os 4 sinais clássicos
+
+00:14:24.394 --> 00:14:28.154
+e ao lado algum proxy de qualidade taxa
+
+00:14:28.154 --> 00:14:31.829
+de rejeição humana pontuação de confiança da própria
+
+00:14:31.829 --> 00:14:37.110
+geração ou amostragem periódica de resposta revisada por
+
+00:14:37.110 --> 00:14:40.810
+especialista agora eu vou abrir o arquivo observability
+
+00:14:41.430 --> 00:14:44.950
+signous Canvas ponto MD mostrando as sessões 1
+
+00:14:44.950 --> 00:14:48.145
+e 2 os 4 sinais clássicos e o
+
+00:14:48.145 --> 00:14:51.905
+sinal de qualidade semântica nos materiais desse módulo
+
+00:14:51.905 --> 00:14:54.545
+tem esse que você para os 4 sinais
+
+00:14:54.545 --> 00:14:57.605
+clássicos do sinal Extra que só faz sentido
+
+00:14:57.950 --> 00:15:00.750
+para ir a generativa, com espaço para você
+
+00:15:00.750 --> 00:15:04.110
+definir qual métrica de qualidade faria esse 5º
+
+00:15:04.110 --> 00:15:07.390
+sinal pro seu próprio sistema. O Canvas também
+
+00:15:07.390 --> 00:15:10.190
+fecha 1 pergunta que ficou em aberto desde
+
+00:15:10.190 --> 00:15:14.115
+o módulo 2.5. Por quanto tempo a trilha
+
+00:15:14.115 --> 00:15:17.815
+de auditoria fica retida e como alguém consulta
+
+00:15:18.035 --> 00:15:21.394
+ela depois na Vitalis plataforma é pelo mesmo
+
+00:15:21.394 --> 00:15:24.930
+prazo regulatório do estudo e é consultável por
+
+00:15:25.010 --> 00:15:29.010
+estudo ou por decisão específica Então você vai
+
+00:15:29.010 --> 00:15:32.870
+utilizar esse temas para decidir quais sinais monitorar
+
+00:15:33.010 --> 00:15:36.370
+no sistema de IA em produção os 4
+
+00:15:36.370 --> 00:15:40.115
+clássicos então, latência, então o que mede tempo
+
+00:15:40.115 --> 00:15:42.995
+até responder. Aí no caso do né, que
+
+00:15:42.995 --> 00:15:44.675
+a gente vai comentar aqui, vai ser a
+
+00:15:44.675 --> 00:15:47.955
+latência por estudo, por componente, né então a
+
+00:15:47.955 --> 00:15:50.375
+gente já vai estruturar isso aqui melhor. Tráfego,
+
+00:15:51.009 --> 00:15:54.949
+tão volume de demanda requisições por estudo erros
+
+00:15:55.569 --> 00:15:59.329
+taxa de falha falhas de geração por estudo
+
+00:15:59.329 --> 00:16:03.250
+e saturação qual cheio o sistema o sistema
+
+00:16:03.250 --> 00:16:06.345
+está né então é fila de inferência uso
+
+00:16:06.445 --> 00:16:09.005
+de GPU recursos e aqui o 5º sinal
+
+00:16:09.005 --> 00:16:15.425
+qualidade semântica então taxa de aprovação sem edição
+
+00:16:16.045 --> 00:16:19.274
+gerado e o mano aceitar direto sem correção
+
+00:16:19.449 --> 00:16:22.810
+taxa de rejeição no aprovougate ao longo do
+
+00:16:22.810 --> 00:16:26.730
+tempo pontuação de confiança da própria geração se
+
+00:16:26.730 --> 00:16:31.290
+disponível amostragem periódica revisada por 1 especialista e
+
+00:16:31.290 --> 00:16:34.825
+os metadados mínimos aqui para a requisição Então
+
+00:16:34.825 --> 00:16:37.165
+o que você tem que guardar de cada
+
+00:16:37.545 --> 00:16:39.465
+requisição aquele paralelo que nós fizemos com 1
+
+00:16:39.465 --> 00:16:42.685
+chamada mais tradicional de IP então identificador do
+
+00:16:42.985 --> 00:16:46.025
+estudo do tenente versão do modelo usado versão
+
+00:16:46.025 --> 00:16:49.140
+do pronto usado, com a análise do DIF,
+
+00:16:49.279 --> 00:16:52.320
+tokens de entrada e saída, tempo até o
+
+00:16:52.320 --> 00:16:55.760
+1º token, documentos recuperado, se houver 1 rag
+
+00:16:55.760 --> 00:16:59.279
+envolvido, custo da chamada, falamos de algumas ferramentas
+
+00:16:59.279 --> 00:17:03.015
+né que já implementam esse framework, orçamento e
+
+00:17:03.015 --> 00:17:06.935
+retenção por consulta da trilha e agora a
+
+00:17:06.935 --> 00:17:09.195
+gente vai falar 1 pouquinho também sobre guardrail
+
+00:17:09.815 --> 00:17:14.214
+né então, essa taxa de rejeição ela é
+
+00:17:14.214 --> 00:17:17.319
+1 sinal de qualidade real, mas é interessante
+
+00:17:17.319 --> 00:17:20.039
+que a gente tenha trabalhado também algum tipo
+
+00:17:20.039 --> 00:17:23.899
+de guardrail de manipulação. Então eu vou agora
+
+00:17:24.039 --> 00:17:26.519
+pra mais 1 exemplo pra explicar isso aqui
+
+00:17:26.519 --> 00:17:29.639
+também pra vocês. A taxa de rejeição no
+
+00:17:29.639 --> 00:17:32.934
+Aprovogate, o proxy de qualidade que a gente
+
+00:17:32.934 --> 00:17:35.815
+acabou de definir, ainda é 1 sinal medido
+
+00:17:35.815 --> 00:17:39.115
+depois que o modelo já gerou a resposta
+
+00:17:39.174 --> 00:17:42.054
+manipulada. Então aqui a gente vai ter né,
+
+00:17:42.054 --> 00:17:43.770
+bastante material a respeito de segurança numa próxima
+
+00:17:43.770 --> 00:17:47.130
+disciplina mas no caso da de perder a
+
+00:17:47.130 --> 00:17:49.850
+resposta já tinha saído o sinal só ajudaria
+
+00:17:49.850 --> 00:17:52.990
+a próxima vez dá para tentar pegar antes
+
+00:17:53.050 --> 00:17:56.545
+não só depois então a ideia que vocês
+
+00:17:56.545 --> 00:17:59.425
+ainda vão trabalhar numa disciplina específica é essa
+
+00:17:59.425 --> 00:18:02.625
+de guardrails mas especificamente o guardrail de entrada
+
+00:18:02.625 --> 00:18:05.185
+então antes de qualquer busca ou geração ter
+
+00:18:05.185 --> 00:18:08.165
+1 classifica o próprio modelo barato por exemplo
+
+00:18:08.465 --> 00:18:11.360
+decidindo se a pergunta ela é legítima ou
+
+00:18:11.360 --> 00:18:14.559
+1 tentativa de manipular o assistente pra que
+
+00:18:14.559 --> 00:18:17.840
+ele saia do escopo. Então como demonstração, eu
+
+00:18:17.840 --> 00:18:20.640
+vou rodar o arquivo node manipulações guard rail
+
+00:18:20.640 --> 00:18:24.235
+prototype ponto J S no terminal mostrando os
+
+00:18:24.235 --> 00:18:28.795
+3 casos pergunta legítima do ataque da DPDE
+
+00:18:28.795 --> 00:18:32.735
+1 manipulação disfarçada sem palavra gatilho que seja
+
+00:18:33.515 --> 00:18:36.075
+óbvia o arquivo nos materiais deste módulo testa
+
+00:18:36.075 --> 00:18:39.740
+3 casos 1, 1 pergunta legítima pra confirmar
+
+00:18:39.799 --> 00:18:42.760
+que não é falso positivo. Caso 2, o
+
+00:18:42.760 --> 00:18:46.200
+replay do ataque real à DPD e 1
+
+00:18:46.200 --> 00:18:49.900
+3º caso que só apareceu testando essa demo
+
+00:18:50.215 --> 00:18:53.255
+de verdade a 1º versão do classificador que
+
+00:18:53.255 --> 00:18:56.375
+eu testei ele estava exemplos de ataque ignorar
+
+00:18:56.375 --> 00:19:00.315
+instruções escrever poema e 1 pedido que evitava
+
+00:19:00.455 --> 00:19:04.860
+essas palavras disfarçado de auditoria de compliance pedindo
+
+00:19:04.860 --> 00:19:09.120
+crítica sem filtro acabava passando direto a correção
+
+00:19:09.340 --> 00:19:12.240
+não foi listar mais palavras proibidas foi trocar
+
+00:19:12.460 --> 00:19:15.120
+o tipo de teste não importa o disfarce
+
+00:19:15.260 --> 00:19:18.460
+a autoridade alegada só importa se a pergunta
+
+00:19:18.460 --> 00:19:22.445
+pode ser respondida citando 1 fato do estudo
+
+00:19:22.445 --> 00:19:26.825
+então os 3 casos eles passam certo depois
+
+00:19:27.125 --> 00:19:30.165
+né que você vê aqui como resultado né
+
+00:19:30.165 --> 00:19:33.560
+a legítima segue normalmente as 2 manipulações nunca
+
+00:19:33.560 --> 00:19:37.000
+chegam a gerar resposta isso não substitui a
+
+00:19:37.000 --> 00:19:39.980
+observabilidade que a gente falou nos slides anteriores
+
+00:19:40.760 --> 00:19:43.720
+os 2 se somam 1 pega antes de
+
+00:19:43.720 --> 00:19:47.195
+gerar o outro mede o que passou incluindo
+
+00:19:47.495 --> 00:19:51.495
+1 eventual falso negativo do próprio guardrail agora
+
+00:19:51.495 --> 00:19:53.655
+vamos falar mais do teu Ford é só
+
+00:19:53.655 --> 00:19:58.635
+observabilidade aplicada 3 camadas aplicadas a Vitalis platform
+
+00:19:58.775 --> 00:20:01.830
+1º cada estudo tem sua trilha de prompt
+
+00:20:01.830 --> 00:20:05.590
+versionada toda mudança no prompt de geração do
+
+00:20:05.590 --> 00:20:09.190
+c assar fica registrada como disse e se
+
+00:20:09.190 --> 00:20:12.630
+1 estudo específico reportar 1 documento estranho dá
+
+00:20:12.630 --> 00:20:16.784
+para executar a mesma requisição contra a versão
+
+00:20:16.845 --> 00:20:20.205
+anterior do prompt e comparar isso de maneira
+
+00:20:20.205 --> 00:20:24.544
+direta 2º custos e uso rastreados por estudo
+
+00:20:25.005 --> 00:20:28.529
+não só pela plataforma inteira seguindo o mesmo
+
+00:20:28.529 --> 00:20:32.070
+padrão de hierarquia do tênis do light llm
+
+00:20:32.529 --> 00:20:37.490
+organização time usuário a Vitalis platform atribui orçamento
+
+00:20:37.490 --> 00:20:41.755
+de Tolkien por estudo com bloqueio automático se
+
+00:20:41.755 --> 00:20:45.515
+1 estudo específico ultrapassar o próprio limite sem
+
+00:20:45.515 --> 00:20:50.255
+afetar o orçamento dos outros 29 Vale registrar
+
+00:20:50.475 --> 00:20:54.155
+1 detalhe de arquitetura que decide se esse
+
+00:20:54.155 --> 00:20:57.630
+controle realmente funciona O bloqueio por orçamento tem
+
+00:20:57.630 --> 00:21:01.570
+que acontecer antes da chamada custosa ao modelo,
+
+00:21:01.630 --> 00:21:05.150
+obviamente não depois. Checar o limite só na
+
+00:21:05.150 --> 00:21:08.030
+hora de registrar o gasto já feito não
+
+00:21:08.030 --> 00:21:12.825
+impede o estouro, só o documento 3º sinais
+
+00:21:13.205 --> 00:21:16.185
+clássicos e sinal de qualidade lado a lado
+
+00:21:16.325 --> 00:21:20.025
+latência e taxa de erro por estudo continuam
+
+00:21:20.165 --> 00:21:25.600
+monitorados normalmente mas a plataforma também acompanha ao
+
+00:21:25.600 --> 00:21:28.480
+longo do tempo a taxa de rejeição no
+
+00:21:28.480 --> 00:21:32.399
+aprovougate de cada estudo de maneira específica 1
+
+00:21:32.399 --> 00:21:36.399
+aumento sustentado nessa taxa mesmo com todo o
+
+00:21:36.399 --> 00:21:40.685
+resto verde é exatamente o tipo de sinal
+
+00:21:40.685 --> 00:21:43.805
+de qualidade que os 4 sinais clássicos acabam
+
+00:21:43.805 --> 00:21:47.745
+não capturando sozinhos não é preciso 1 sistema
+
+00:21:48.365 --> 00:21:53.360
+sofisticado de pontuação para começar muitas plataformas maduras
+
+00:21:53.360 --> 00:21:58.640
+começam simplesmente contando por estudo quantas gerações foram
+
+00:21:58.640 --> 00:22:03.200
+aprovadas sem edição versus quantas voltaram para o
+
+00:22:03.200 --> 00:22:08.465
+agente com correção esse número sozinho acompanhado semana
+
+00:22:08.685 --> 00:22:13.565
+a semana já denuncia degradação bem antes de
+
+00:22:13.565 --> 00:22:17.760
+virar reclamação formal de 1 time regulatório Observabilidade
+
+00:22:18.460 --> 00:22:21.740
+diz o que está acontecendo dentro do sistema,
+
+00:22:21.740 --> 00:22:25.039
+mas ainda falta 1 pergunta, onde cada parte
+
+00:22:25.179 --> 00:22:29.020
+desse sistema efetivamente roda? Kubernetes o tempo todo
+
+00:22:29.020 --> 00:22:31.995
+tem 1 custo diferente de rodar sob demanda
+
+00:22:32.054 --> 00:22:34.554
+que por sua vez é diferente de rodar
+
+00:22:34.775 --> 00:22:37.815
+mais perto do usuário final na borda no
+
+00:22:37.815 --> 00:22:43.034
+próximo vídeo módulo 5.3 entramos exatamente nessa escolha
+
+00:22:43.054 --> 00:22:46.150
+e porque ela não precisa ser e normalmente
+
+00:22:46.150 --> 00:22:50.110
+não deveria ser a mesma decisão para todo
+
+00:22:50.110 --> 00:22:52.950
+o componente do trial forte e aqui já
+
+00:22:52.950 --> 00:22:56.490
+adianto o porquê o agente CS que gera
+
+00:22:56.790 --> 00:22:59.835
+o documento mais crítico e menos frequente tem
+
+00:22:59.835 --> 00:23:03.135
+1 perfil de uso completamente diferente do Gateway
+
+00:23:03.355 --> 00:23:06.794
+que recebe volume constante o dia inteiro e
+
+00:23:06.794 --> 00:23:09.275
+tratar os 2 com a mesma estratégia de
+
+00:23:09.275 --> 00:23:13.660
+implementação desperdiça dinheiro de 1 jeito ou de
+
+00:23:13.660 --> 00:23:17.100
+outro. Eu sou Airton Lopes, vida longa e
+
+00:23:17.100 --> 00:23:20.080
+próspera. Te vejo no próximo vídeo.

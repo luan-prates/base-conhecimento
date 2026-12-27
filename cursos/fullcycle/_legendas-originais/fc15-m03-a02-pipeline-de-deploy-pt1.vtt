@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.980 --> 00:00:06.760
+Então vamos lá, pessoal. Começando aqui, a gente vai falar um pouco da pipeline de deploy.
+
+2
+00:00:06.880 --> 00:00:10.480
+Vamos passar aqui para as partes teóricas, para a gente saber o que é uma pipeline.
+
+3
+00:00:11.160 --> 00:00:14.640
+E depois vamos colocar a mão na massa para fazer
+
+4
+00:00:14.640 --> 00:00:17.640
+a geração dessa pipeline e fazer a validação,
+
+5
+00:00:17.640 --> 00:00:23.680
+se ela está ok, se está tudo certo, para a gente depois subir para o nosso ambiente. Então,
+
+6
+00:00:24.890 --> 00:00:28.410
+a primeira parte aqui, a gente vai falar só da anatomia de um workflow.
+
+7
+00:00:29.260 --> 00:00:31.600
+que é a nossa pipeline. Basicamente,
+
+8
+00:00:31.600 --> 00:00:36.960
+entenda que o workflow e a pipeline são a mesma coisa, só nomes diferentes. Então,
+
+9
+00:00:37.680 --> 00:00:39.260
+o workflow, a pipeline,
+
+10
+00:00:39.380 --> 00:00:45.600
+roda lá dentro do GitHub usando o GitHub Actions,
+
+11
+00:00:45.660 --> 00:00:47.800
+que é basicamente um YAML,
+
+12
+00:00:47.880 --> 00:00:53.200
+que é a declaração de um YAML com o que ele deve fazer e o que ele deve chamar,
+
+13
+00:00:53.450 --> 00:00:57.830
+lá dentro do seu runner. O runner é onde, de fato,
+
+14
+00:00:57.970 --> 00:01:02.330
+vai se fazer a execução das atividades. Então,
+
+15
+00:01:02.350 --> 00:01:05.710
+basicamente, o GitHub Actions vai orquestrar,
+
+16
+00:01:05.770 --> 00:01:09.490
+fazer as chamadas, validar a chamada anterior, mandar para a próxima,
+
+17
+00:01:09.630 --> 00:01:14.490
+e o runner é que vai fazer a execução. Então,
+
+18
+00:01:14.490 --> 00:01:20.750
+na primeira parte ali, a gente tem a ação, desculpa, a trigger.
+
+19
+00:01:21.500 --> 00:01:27.000
+A trigger vai disparar o workflow, o que você vai iniciar aquele action,
+
+20
+00:01:27.100 --> 00:01:31.120
+aquele workflow, ok? Então, seja um push para uma branch,
+
+21
+00:01:31.320 --> 00:01:34.620
+seja um pull request que foi iniciado, ele vai disparar o workflow.
+
+22
+00:01:34.920 --> 00:01:39.520
+Um workflow dispatch, que basicamente é você iniciar ele de maneira manual.
+
+23
+00:01:40.650 --> 00:01:44.150
+Ou tem a possibilidade também de fazer um scheduler,
+
+24
+00:01:44.150 --> 00:01:49.390
+que basicamente é você agendar aquela tarefa ali para fazer o início, ok?
+
+25
+00:01:50.120 --> 00:01:53.060
+No nosso projeto, a gente está usando uma trigger aqui,
+
+26
+00:01:53.100 --> 00:01:58.420
+que é quando a gente faz o merge para a main, para a branch main.
+
+27
+00:01:58.980 --> 00:02:01.620
+Iniciou o merge, fez o merge para a branch main,
+
+28
+00:02:01.700 --> 00:02:06.680
+ele vai iniciar o nosso workflow. Vai começar aqui. Combinado?
+
+29
+00:02:07.340 --> 00:02:11.180
+Os jobs, que são as unidades de execução. Então, a gente tem um workflow,
+
+30
+00:02:11.460 --> 00:02:16.420
+que é basicamente todo o fluxo de processo ali. E lá dentro... a gente tem os jobs.
+
+31
+00:02:16.940 --> 00:02:20.720
+Então, eles podem rodar em paralelo, podem rodar sequencial,
+
+32
+00:02:20.900 --> 00:02:23.740
+podem rodar dependendo um do outro, dependendo da saída do outro,
+
+33
+00:02:23.800 --> 00:02:26.880
+o próximo pode iniciar. Então, na nossa pipeline aqui,
+
+34
+00:02:26.900 --> 00:02:28.740
+a gente vai contar com três etapas, que são o test,
+
+35
+00:02:28.920 --> 00:02:31.740
+o build e o deploy, que vão ser sequenciais,
+
+36
+00:02:31.760 --> 00:02:34.780
+e cada um vai depender do anterior. Se um falhar,
+
+37
+00:02:34.880 --> 00:02:36.500
+o próximo não continua.
+
+38
+00:02:36.860 --> 00:02:42.660
+Mas você pode fazer e montar seu workflow da maneira que desejar. Ok?
+
+39
+00:02:43.260 --> 00:02:48.040
+A gente aqui no ponto 3, a gente vai ter os runners. No nosso caso aqui,
+
+40
+00:02:48.140 --> 00:02:50.720
+nosso runner é self-hosted,
+
+41
+00:02:50.840 --> 00:02:54.460
+que basicamente eu estou rodando isso dentro da minha máquina,
+
+42
+00:02:54.580 --> 00:02:58.540
+ela está rodando localmente aqui, o workflow está rodando, o workflow não,
+
+43
+00:02:58.620 --> 00:03:01.840
+o runner está rodando localmente dentro da minha máquina,
+
+44
+00:03:01.940 --> 00:03:04.360
+o workflow sempre lá no Git, no GitHub,
+
+45
+00:03:05.300 --> 00:03:07.880
+orquestrando o que os runners vão fazer.
+
+46
+00:03:08.440 --> 00:03:12.260
+Então, o runner está rodando local na minha máquina. Então tudo que eu fizer lá,
+
+47
+00:03:12.360 --> 00:03:14.260
+ele vai mandar o comando aqui
+
+48
+00:03:14.260 --> 00:03:19.620
+para ser feito dentro do meu computador.
+
+49
+00:03:20.200 --> 00:03:23.840
+Os steps, que são as ações dentro do job. Então,
+
+50
+00:03:23.920 --> 00:03:29.960
+cada job pode ter vários steps ali. Então,
+
+51
+00:03:30.000 --> 00:03:34.340
+Você pode rodar um PyTest, o exemplo aqui que está na tela tem um PyTest.
+
+52
+00:03:34.540 --> 00:03:39.280
+A gente pode rodar algum comando de shell, a gente pode rodar ele de alguma forma.
+
+53
+00:03:39.740 --> 00:03:44.440
+A gente pode fazer um arquivo Python e pedir para ele rodar.
+
+54
+00:03:44.480 --> 00:03:49.160
+A gente tem várias possibilidades aqui dentro dos steps, dentro dos jobs. Ok?
+
+55
+00:03:49.830 --> 00:03:52.710
+Só um adendo, aqui é o nome do seu job, tá?
+
+56
+00:03:52.790 --> 00:03:55.210
+Depois de jobs, aqui a gente tem o nomezinho dele.
+
+57
+00:03:55.450 --> 00:04:01.510
+Então, no caso aqui, é só um job de teste. E aqui são as etapas dele,
+
+58
+00:04:01.630 --> 00:04:06.870
+o que ele vai seguir de etapa aqui. E por fim, a gente tem as envs,
+
+59
+00:04:06.930 --> 00:04:10.290
+que são as variáveis de ambiente que a gente vai usar.
+
+60
+00:04:10.710 --> 00:04:13.630
+Essas variáveis a gente pode armazenar dentro do GitHub.
+
+61
+00:04:14.670 --> 00:04:18.930
+Lá dentro tem uma parte que a gente consegue colocar as variáveis de ambiente.
+
+62
+00:04:19.580 --> 00:04:24.900
+E durante a execução do workflow, ele consegue recuperar essas variáveis. Então,
+
+63
+00:04:24.940 --> 00:04:29.400
+seja um token de um serviço, seja uma URL de algum serviço,
+
+64
+00:04:29.440 --> 00:04:35.160
+seja qualquer tipo de variável de ambiente, você pode colocar lá dentro,
+
+65
+00:04:35.220 --> 00:04:40.220
+que o workflow vai herdar isso e vai conseguir usar dentro do runner,
+
+66
+00:04:40.460 --> 00:04:44.320
+beleza? No nosso caso, a gente tem lá um DBURL.
+
+67
+00:04:44.730 --> 00:04:48.310
+A gente tem um LLM base URL e tem um Sonar token,
+
+68
+00:04:48.470 --> 00:04:50.930
+que é o SonarQube que vai fazer a parte ali da segurança,
+
+69
+00:04:51.330 --> 00:04:56.670
+que a gente vai fazer na etapa seguinte aí, ok?
+
+70
+00:04:57.570 --> 00:05:01.290
+Então, próxima pasta aqui, a gente vai gerar essa pipeline.
+
+71
+00:05:02.070 --> 00:05:05.590
+Não vamos escrever ela... de ponta a ponta,
+
+72
+00:05:05.590 --> 00:05:07.870
+a gente vai entregar um prompt para o LLM,
+
+73
+00:05:07.970 --> 00:05:11.850
+ele vai se basear no nosso projeto, então a gente vai ter o projeto,
+
+74
+00:05:11.990 --> 00:05:17.190
+a gente tem o projeto, o API app, e ele vai se basear nesse projeto,
+
+75
+00:05:17.430 --> 00:05:19.550
+tem todas as descrições lá dentro do prompt,
+
+76
+00:05:19.730 --> 00:05:25.230
+e vamos gerar um pipeline com a IA,
+
+77
+00:05:25.430 --> 00:05:29.930
+ok? Então, ele vai gerar um YAML a partir do contexto do REPL,
+
+78
+00:05:29.950 --> 00:05:32.220
+e vai... Conseguir pegar tudo que tem no Apple,
+
+79
+00:05:32.440 --> 00:05:38.320
+mais o que a gente mandar no prompt e vai gerar o YAML para a gente,
+
+80
+00:05:38.400 --> 00:05:41.040
+que é aquele YAML que eu mostrei aqui na tela anterior.
+
+81
+00:05:41.480 --> 00:05:45.460
+Ele vai gerar exatamente esse YAML aqui com o nome deploy.yaml.
+
+82
+00:05:47.000 --> 00:05:50.380
+Seguindo, ele pode ter suporte para multi-ends aqui.
+
+83
+00:05:52.360 --> 00:05:56.600
+Tem essa parte aqui de matrix build, caching, circuit management,
+
+84
+00:05:56.780 --> 00:05:59.540
+a gente vai tudo lá dentro. E o GitHub Actions.
+
+85
+00:05:59.880 --> 00:06:03.900
+que a gente vai usar, mas ele pode gerar também GitLab CI,
+
+86
+00:06:04.340 --> 00:06:08.620
+CircleCI, Azure Pipelines, a gente pode gerar em qualquer lugar.
+
+87
+00:06:10.040 --> 00:06:12.260
+Depende do que você está usando, tá bom?
+
+88
+00:06:12.860 --> 00:06:14.980
+Validações obrigatórias aqui que a gente precisa fazer
+
+89
+00:06:14.980 --> 00:06:16.720
+nesse cara que a gente está gerando.
+
+90
+00:06:18.260 --> 00:06:21.740
+Primeiro ponto, nunca usar o pipeline direto em produção,
+
+91
+00:06:22.080 --> 00:06:25.500
+que é o que a gente falou na aula anterior,
+
+92
+00:06:25.680 --> 00:06:29.560
+né? que é sempre a gente validar o que a IA gerar.
+
+93
+00:06:30.590 --> 00:06:34.510
+Segundo ponto, no nosso caso aqui, nós não vamos passar por uma branch de teste,
+
+94
+00:06:34.550 --> 00:06:37.910
+a gente vai direto para quando fizer o merge para a main,
+
+95
+00:06:37.990 --> 00:06:41.510
+ela vai executar, porque eu não criei nenhuma branch de teste,
+
+96
+00:06:41.630 --> 00:06:47.570
+a gente vai mandar para o GitHub fazer o merge e a pipeline vai iniciar.
+
+97
+00:06:48.150 --> 00:06:50.470
+O terceiro passo,
+
+98
+00:06:50.690 --> 00:06:55.590
+vamos validar o YAML que foi gerado com essa action link.
+
+99
+00:06:56.130 --> 00:07:00.370
+Basicamente, ele vai validar a estrutura do seu pipeline que você gerou ali.
+
+100
+00:07:00.670 --> 00:07:03.730
+Então, ele vai validar se está ok, se está formatado.
+
+101
+00:07:03.770 --> 00:07:08.610
+Se não tem nada de errado ali no seu Yable que você declarou.
+
+102
+00:07:08.650 --> 00:07:10.810
+No caso nosso, que a AI declarou.
+
+103
+00:07:10.930 --> 00:07:15.190
+Ok? E sempre fazer um code review humano ali. Bate o olho,
+
+104
+00:07:15.270 --> 00:07:19.090
+vê se ele gerou tudo, se está tudo ok ali, como você espera,
+
+105
+00:07:19.170 --> 00:07:26.170
+de acordo com o que você mandou descrito no prompt para a AI gerar. Então,
+
+106
+00:07:26.730 --> 00:07:32.590
+Eu já falei um pouquinho do que a gente vai gerar aqui, mas vamos repassar aqui. Deploy Pipeline,
+
+107
+00:07:32.750 --> 00:07:36.790
+que é basicamente o fluxo de deploy automatizado de
+
+108
+00:07:36.790 --> 00:07:38.650
+tudo que a gente construiu na aula passada.
+
+109
+00:07:39.210 --> 00:07:42.030
+Então, a gente tem três caminhos workflow aqui.
+
+110
+00:07:42.110 --> 00:07:45.070
+Um push para main, que vai disparar o deploy automático,
+
+111
+00:07:45.090 --> 00:07:51.790
+e depois tem dois jobs manuais que a gente pode refazer o deploy, se for necessário.
+
+112
+00:07:52.330 --> 00:07:53.450
+Por exemplo...
+
+113
+00:07:54.590 --> 00:07:57.370
+O servidor caiu aqui, morreu as coisas, algo do tipo.
+
+114
+00:07:57.570 --> 00:08:03.450
+Você pode refazer o deploy a partir da pipeline. Ou você pode destruir o ambiente.
+
+115
+00:08:03.610 --> 00:08:06.770
+Você pode remover tudo. Nosso caso aqui,
+
+116
+00:08:06.830 --> 00:08:09.230
+a gente vai fazer o deploy automático e depois destruir o ambiente.
+
+117
+00:08:09.670 --> 00:08:14.450
+Porque quando a gente fizer a parte de segurança,
+
+118
+00:08:14.630 --> 00:08:18.470
+eu vou construir tudo do zero de novo para mostrar para vocês como vai funcionar.
+
+119
+00:08:18.710 --> 00:08:22.930
+Legal? Então, feito o push para a main. Feito o merge aqui para mim,
+
+120
+00:08:23.030 --> 00:08:26.190
+a gente vai iniciar nossa pipeline, que vai contar com o test,
+
+121
+00:08:26.450 --> 00:08:31.510
+com o build e depois o deploy no K3D, que é o deploy no caso do Kubernetes.
+
+122
+00:08:32.050 --> 00:08:36.230
+Os dois de baixo aqui são os
+
+123
+00:08:36.230 --> 00:08:39.390
+jobs manuais que a gente pode iniciar,
+
+124
+00:08:39.410 --> 00:08:40.630
+que é o job de deploy,
+
+125
+00:08:40.810 --> 00:08:47.830
+que é refazer o deploy, e o job aqui de dispatch, que é basicamente a gente... o DispatchDestroy,
+
+126
+00:08:47.970 --> 00:08:52.350
+que a gente pode fazer a chamada para destruir todo o ambiente. Então,
+
+127
+00:08:52.390 --> 00:08:54.590
+ele vai destruir todo o StatefulSet, todo o Deploy,
+
+128
+00:08:54.730 --> 00:08:59.430
+todo o ConfigMap que nós geramos lá. Legal? Então,
+
+129
+00:08:59.470 --> 00:09:04.290
+vamos gerar esse YAML aqui agora com vocês e vocês acompanham o passo a passo.
+
+130
+00:09:04.470 --> 00:09:05.930
+Mas antes de gerar o YAML,
+
+131
+00:09:05.990 --> 00:09:09.230
+vou mostrar para vocês um pouco da configuração lá dentro
+
+132
+00:09:09.230 --> 00:09:12.510
+do GitHub e como vocês vão fazer essa configuração.
+
+133
+00:09:12.630 --> 00:09:18.520
+Vai ter um manual, tá? Dentro aí dos seus materiais,
+
+134
+00:09:18.540 --> 00:09:21.640
+que é o manual de passo a passo, como você pode configurar isso,
+
+135
+00:09:21.740 --> 00:09:25.420
+porém eu vou mostrar aqui também onde que a gente vai configurar, ok?
+
+136
+00:09:26.720 --> 00:09:30.640
+Então, bora lá. Vamos fazer aqui nossa pipeline de deploy.
+
+137
+00:09:31.920 --> 00:09:34.980
+Na demo 1, a gente vai gerar um deploy .yaml,
+
+138
+00:09:35.040 --> 00:09:37.440
+vamos validar, vamos fazer o push para main,
+
+139
+00:09:37.600 --> 00:09:43.760
+teste, esse aqui já é a pipeline, né? Teste, build, deploy no K3D, ok?
+
+140
+00:09:45.370 --> 00:09:50.790
+Primeira parte, vamos gerar o deploy -emo com o open -code -go,
+
+141
+00:09:50.990 --> 00:09:54.150
+validar com o action -lint,
+
+142
+00:09:54.250 --> 00:10:00.290
+corrigir eventuais problemas, se quando a AI gerar tiver algum problema,
+
+143
+00:10:00.830 --> 00:10:04.170
+vamos fazer o push para a branch e fazer o merge para a main,
+
+144
+00:10:04.290 --> 00:10:05.470
+e vamos rodar a pipeline,
+
+145
+00:10:05.810 --> 00:10:11.710
+e vamos fazer um smoke -test aqui, e depois o manual deploy, ok?
+
+146
+00:10:13.060 --> 00:10:19.020
+Aqui é só o fluxo de como isso vai acontecer, depois fazer o destroy do ambiente.
+
+147
+00:10:19.300 --> 00:10:21.880
+Falei deploy, mas é destroy, depois a gente vai destruir o ambiente.
+

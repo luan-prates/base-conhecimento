@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:02.340
+Olá pessoal, tudo bem?
+
+2
+00:00:02.500 --> 00:00:06.120
+No vídeo anterior a gente falou sobre similaridade, distância e threshold.
+
+3
+00:00:06.340 --> 00:00:09.360
+A ideia principal foi entender que embedding não
+
+4
+00:00:09.360 --> 00:00:11.200
+serve só para gerar um vetor bonito.
+
+5
+00:00:11.440 --> 00:00:15.200
+Ele permite comparar textos por proximidade de significado.
+
+6
+00:00:15.360 --> 00:00:18.920
+Agora, antes de entrar no PgVector, que é uma extensão do Postgres,
+
+7
+00:00:19.060 --> 00:00:21.100
+para trabalhar com um banco de dados vetorial,
+
+8
+00:00:21.220 --> 00:00:25.320
+vamos dizer assim, eu quero separar uma coisa que pode gerar bastante confusão.
+
+9
+00:00:25.520 --> 00:00:30.000
+Cache semântico... Não é RAG, tá? E se você não sabe o que é RAG,
+
+10
+00:00:30.020 --> 00:00:34.810
+RAG significa Retrieval Augmented Generation.
+
+11
+00:00:34.930 --> 00:00:38.350
+A gente vai ver isso depois, tá? Essa confusão,
+
+12
+00:00:38.350 --> 00:00:43.130
+ela é normal porque os dois assuntos usam algumas peças parecidas.
+
+13
+00:00:43.290 --> 00:00:47.390
+Os dois podem usar embeddings, os dois podem usar busca vetorial,
+
+14
+00:00:47.650 --> 00:00:50.910
+os dois podem usar bancos de dados como um PG Vector,
+
+15
+00:00:50.990 --> 00:00:55.610
+por exemplo, só que a intenção arquitetural é completamente diferente.
+
+16
+00:00:56.280 --> 00:00:59.460
+No cache semântico, a pergunta que a aplicação faz é,
+
+17
+00:00:59.520 --> 00:01:01.640
+eu já respondi algo parecido antes?
+
+18
+00:01:02.080 --> 00:01:04.080
+Já no RAG, a pergunta é,
+
+19
+00:01:04.120 --> 00:01:08.920
+quais informações eu preciso buscar para gerar uma nova resposta agora?
+
+20
+00:01:09.460 --> 00:01:11.940
+Percebe a diferença? No cache semântico,
+
+21
+00:01:12.060 --> 00:01:15.700
+eu estou tentando evitar uma nova chamada para IA,
+
+22
+00:01:15.820 --> 00:01:20.720
+eu tenho uma resposta anterior gerada em algum momento e
+
+23
+00:01:20.720 --> 00:01:24.480
+eu quero saber se eu posso reaproveitar essa resposta com segurança.
+
+24
+00:01:24.760 --> 00:01:27.860
+Então, eu pego uma nova mensagem, gero um embedding,
+
+25
+00:01:27.860 --> 00:01:31.480
+procuro mensagens anteriores parecidas e aplico um threshold e
+
+26
+00:01:31.480 --> 00:01:35.100
+vejo se aquela resposta cacheada ainda serve. Por exemplo,
+
+27
+00:01:35.320 --> 00:01:38.180
+a aplicação já analisou antes a mensagem como que eu cancelo
+
+28
+00:01:38.180 --> 00:01:41.360
+a minha assinatura e retornou uma classificação como cancellation.
+
+29
+00:01:41.960 --> 00:01:44.940
+Depois chega uma outra mensagem dizendo, quero cancelar meu plano.
+
+30
+00:01:45.340 --> 00:01:49.140
+O texto não é igual, então o cache exato não resolveria,
+
+31
+00:01:49.160 --> 00:01:52.560
+mas semanticamente pode ser próximo o suficiente para eu reaproveitar a resposta.
+
+32
+00:01:52.960 --> 00:01:54.860
+Então esse é o cache semântico.
+
+33
+00:01:55.000 --> 00:01:58.860
+Agora o RAG, o motivo é outro. Imagina que um usuário pergunta,
+
+34
+00:01:59.120 --> 00:02:02.550
+qual é a política atual de cancelamento? Nesse caso,
+
+35
+00:02:02.650 --> 00:02:06.950
+eu não quero simplesmente reutilizar uma resposta antiga.
+
+36
+00:02:06.990 --> 00:02:11.550
+Eu quero buscar trechos relevantes numa base de conhecimento,
+
+37
+00:02:11.670 --> 00:02:16.710
+talvez documentos internos, páginas de ajuda, contratos, políticas atualizadas,
+
+38
+00:02:16.750 --> 00:02:21.450
+e depois montar um contexto para o modelo gerar uma nova resposta.
+
+39
+00:02:22.010 --> 00:02:26.770
+Então, o RAG normalmente usa a busca vetorial, na realidade.
+
+40
+00:02:27.430 --> 00:02:32.310
+Mas ela não substitui a chamada para o modelo. Ela prepara a chamada.
+
+41
+00:02:32.600 --> 00:02:36.500
+No cache semântico, a busca vetorial pode evitar a chamada.
+
+42
+00:02:36.620 --> 00:02:39.800
+Então, essa distinção muda tudo. No cache semântico,
+
+43
+00:02:39.820 --> 00:02:43.540
+o banco pode guardar entradas como mensagem original,
+
+44
+00:02:44.120 --> 00:02:47.580
+embedding da mensagem, resposta gerada, versão do prompt,
+
+45
+00:02:47.800 --> 00:02:50.220
+versão das regras e capacidades do modelo.
+
+46
+00:02:50.500 --> 00:02:54.180
+A aplicação procura uma resposta parecida para reutilizar. No RAG,
+
+47
+00:02:54.380 --> 00:02:59.340
+o banco normalmente guarda chunks de documentos. Embeddings desses chunks,
+
+48
+00:02:59.900 --> 00:03:05.450
+metadados, fontes, a versão do documento e talvez até a permissão para acesso.
+
+49
+00:03:05.670 --> 00:03:10.150
+E aí a aplicação procura conhecimento para montar o contexto.
+
+50
+00:03:10.470 --> 00:03:14.770
+Então mesmo que a tecnologia seja parecida, o objetivo não é o mesmo.
+
+51
+00:03:14.890 --> 00:03:16.950
+E isso é importante para a nossa sequência,
+
+52
+00:03:17.010 --> 00:03:21.130
+porque na próxima prática a gente vai começar a usar o PG Vector,
+
+53
+00:03:21.250 --> 00:03:26.530
+mas a gente ainda não vai entrar em RAG. A gente vai utilizar,
+
+54
+00:03:26.630 --> 00:03:29.870
+vamos dizer assim, o PG Vector para uma coisa bem específica.
+
+55
+00:03:30.070 --> 00:03:32.430
+Salvar embeddings de mensagens já analisadas
+
+56
+00:03:32.430 --> 00:03:35.250
+e buscar respostas anteriores parecidas.
+
+57
+00:03:35.410 --> 00:03:40.190
+A gente não vai falar ainda sobre chunking, ingestão de documentos, re-ranking,
+
+58
+00:03:40.250 --> 00:03:44.110
+montagem de contexto ou respostas baseadas em fontes externas.
+
+59
+00:03:44.170 --> 00:03:46.290
+Isso fica para um capítulo de RAG.
+
+60
+00:03:46.310 --> 00:03:50.750
+O foco aqui continua sendo cache. A pergunta desse capítulo é,
+
+61
+00:03:50.850 --> 00:03:54.510
+quando eu posso evitar chamar a IA de novo?
+
+62
+00:03:55.050 --> 00:03:58.090
+E o cache semântico é uma resposta possível para essa pergunta,
+
+63
+00:03:58.290 --> 00:04:01.470
+desde que a gente utilize esse cara com cuidado,
+
+64
+00:04:01.530 --> 00:04:06.930
+porque parecido não significa automaticamente reutilizável. Então, na próxima aula,
+
+65
+00:04:07.070 --> 00:04:11.530
+a gente vai preparar ali o Postgres com o PG Vector para começar a persistir
+
+66
+00:04:11.530 --> 00:04:14.410
+esses embeddings e sair do conceito para uma
+
+67
+00:04:14.410 --> 00:04:16.770
+estrutura mais próxima de uma aplicação real.
+
+68
+00:04:16.890 --> 00:04:17.890
+Então, vamos nessa.
+

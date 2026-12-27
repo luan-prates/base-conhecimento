@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:00.910 --> 00:00:04.310
+Bom, pessoal, agora para a gente começar o desenvolvimento,
+
+2
+00:00:04.330 --> 00:00:08.650
+nós vamos rodar três features simultaneamente.
+
+3
+00:00:08.790 --> 00:00:14.920
+E uma vez que a gente vai fazer isso, nós vamos precisar trabalhar com Git Worktree.
+
+4
+00:00:15.440 --> 00:00:20.180
+A gente já passou por esses conceitos de Git Worktree durante o curso,
+
+5
+00:00:20.300 --> 00:00:25.400
+mas de qualquer forma, apenas um recap aqui para a gente, que é o seguinte,
+
+6
+00:00:25.620 --> 00:00:31.510
+se você... por algum momento, vai trabalhar dentro de um branch,
+
+7
+00:00:31.730 --> 00:00:35.770
+o que vai acontecer? Vamos imaginar que a gente está aqui no branch main.
+
+8
+00:00:36.930 --> 00:00:41.190
+Se eu começar a pedir para que a minha feature seja
+
+9
+00:00:41.190 --> 00:00:44.770
+desenvolvida e ela comece no branch main ou no branch x,
+
+10
+00:00:44.870 --> 00:00:47.790
+etc., e eu for fazer isso em paralelo,
+
+11
+00:00:47.790 --> 00:00:51.250
+todas as features vão começar a trabalhar no mesmo code base,
+
+12
+00:00:51.370 --> 00:00:55.780
+fisicamente no mesmo local. E aí, simplesmente vai virar o caos,
+
+13
+00:00:55.780 --> 00:00:57.980
+a gente vai ter problema de concorrência de arquivo e tudo mais.
+
+14
+00:00:58.340 --> 00:01:01.680
+Então, quando a gente está trabalhando com Git Worktree, o que vai acontecer?
+
+15
+00:01:02.380 --> 00:01:07.460
+Basicamente, a gente vai fazer um espelho desse branch,
+
+16
+00:01:07.540 --> 00:01:13.140
+é como se a gente estivesse copiando o que a gente vai fazer em
+
+17
+00:01:13.810 --> 00:01:19.390
+branches separados, rodando simultaneamente na nossa máquina. Então,
+
+18
+00:01:19.510 --> 00:01:23.650
+essa vai ser a ideia do Git Worktree que a gente vai trabalhar.
+
+19
+00:01:24.000 --> 00:01:29.120
+Então, a gente vai criar três worktrees para que
+
+20
+00:01:29.120 --> 00:01:33.320
+nós possamos botar esse cara e tudo para rodar. Então,
+
+21
+00:01:34.240 --> 00:01:38.420
+eu vou fazer, existem algumas formas de a gente fazer esse tipo de coisa.
+
+22
+00:01:38.920 --> 00:01:42.460
+Uma forma, nesse caso, por exemplo,
+
+23
+00:01:42.480 --> 00:01:44.520
+se eu for usar o Cloud Code, eu estou usando o Cloud Code,
+
+24
+00:01:44.620 --> 00:01:47.980
+mas isso dá tranquilamente para fazer em qualquer outro...
+
+25
+00:01:51.460 --> 00:01:54.380
+sistema, porque o Git Worktree não é um recurso de IA,
+
+26
+00:01:54.460 --> 00:01:56.580
+é um recurso no Git que já existe faz tempo,
+
+27
+00:01:56.740 --> 00:01:59.500
+né? Você dá um Git Worktree e você pode criar
+
+28
+00:01:59.500 --> 00:02:01.500
+o Worktree baseado no branch que você quiser,
+
+29
+00:02:01.640 --> 00:02:07.200
+tá? Então, falando especificamente aqui em Cloud Code,
+
+30
+00:02:07.380 --> 00:02:12.140
+eu vou fazer esse cara de duas formas, tá? Então, o que que acontece?
+
+31
+00:02:13.280 --> 00:02:18.080
+Se você olhar aqui, né? Eu tô no meu branch main, ok?
+
+32
+00:02:18.690 --> 00:02:22.930
+E eu tenho essas três features que eu vou ter que desenvolver agora aqui, né?
+
+33
+00:02:23.030 --> 00:02:25.390
+Que são as features de background processing,
+
+34
+00:02:25.770 --> 00:02:30.250
+a parte de painel de administração e qual que é a outra?
+
+35
+00:02:31.210 --> 00:02:34.150
+Qual que foi a que a gente criou por último? Não é a Video Library.
+
+36
+00:02:34.290 --> 00:02:37.110
+Deixa eu abrir o PRD aqui só para a gente lembrar,
+
+37
+00:02:37.170 --> 00:02:40.130
+porque a numeração delas é diferente, né?
+
+38
+00:02:40.150 --> 00:02:43.630
+Porque as dependências trabalham de forma diferente aqui.
+
+39
+00:02:43.790 --> 00:02:47.530
+Então deixa eu só confirmar aqui a nossa Wave 3 que a gente está.
+
+40
+00:02:48.770 --> 00:02:52.630
+Aqui, Wave 3, Feature 4, que é a Video Library,
+
+41
+00:02:52.790 --> 00:02:56.050
+a biblioteca de vídeos. A gente tem o Background Processing,
+
+42
+00:02:56.050 --> 00:02:59.510
+que é onde ele vai fazer a pipeline para pegar o vídeo,
+
+43
+00:02:59.610 --> 00:03:01.990
+processar o vídeo com FFmpeg,
+
+44
+00:03:02.130 --> 00:03:04.790
+depois ele vai transformar esse vídeo em áudio,
+
+45
+00:03:04.810 --> 00:03:09.030
+vai pegar o Whisper da OpenAI, depois do Whisper da OpenAI,
+
+46
+00:03:09.110 --> 00:03:11.110
+ele vai gerar a transcrição do vídeo,
+
+47
+00:03:11.130 --> 00:03:14.230
+vai gerar o resumo do vídeo ali para a gente. Então, a gente tem essa pipeline.
+
+48
+00:03:14.770 --> 00:03:17.550
+E a gente tem aqui a Video Library,
+
+49
+00:03:18.000 --> 00:03:21.840
+onde vai ter ali a listagem dos vídeos e a
+
+50
+00:03:21.840 --> 00:03:24.980
+gente tem a área administrativa ali do nosso sistema.
+
+51
+00:03:25.660 --> 00:03:28.820
+Como a gente vai trabalhar ali com o Git Worktree,
+
+52
+00:03:28.940 --> 00:03:33.240
+eu vou fazer duas coisas um pouco diferentes aqui, tá? Então,
+
+53
+00:03:33.340 --> 00:03:39.960
+eu vou trabalhar uma vez aqui dentro do cursor e com outros dois processos,
+
+54
+00:03:39.960 --> 00:03:41.540
+eu vou trabalhar lá no Cloud Desktop,
+
+55
+00:03:41.780 --> 00:03:45.940
+somente para mostrar ali para vocês que é algo completamente possível
+
+56
+00:03:47.960 --> 00:03:51.500
+Normalmente a gente vai poder começar a trabalhar dessa
+
+57
+00:03:51.500 --> 00:03:54.080
+forma e cada vez vai ser mais comum,
+
+58
+00:03:54.200 --> 00:03:55.500
+a gente não está na nossa IDE,
+
+59
+00:03:55.720 --> 00:03:58.060
+mas sim nas ferramentas onde a gente gerencia
+
+60
+00:03:58.060 --> 00:04:00.980
+várias sessões que estão trabalhando ali simultaneamente.
+
+61
+00:04:02.680 --> 00:04:07.640
+Falando sobre, nesse caso, o Cloud Code, como é que funciona aqui nesse caso?
+
+62
+00:04:07.820 --> 00:04:10.040
+Estou dando um exemplo, pelo menos nesse momento,
+
+63
+00:04:10.120 --> 00:04:12.840
+como o Cloud Code está. Essas coisas podem mudar,
+
+64
+00:04:12.980 --> 00:04:16.920
+por isso que é importante você entender o conceito. Eu vou...
+
+65
+00:04:17.960 --> 00:04:20.900
+abortar aqui o meu Cloud Code, mas aqui agora,
+
+66
+00:04:20.980 --> 00:04:23.380
+o que eu vou fazer? Eu vou dar Cloud, tá?
+
+67
+00:04:23.940 --> 00:04:25.980
+E eu vou colocar assim, ó, --work-tree.
+
+68
+00:04:27.190 --> 00:04:32.950
+E eu vou dar um nome aqui para a minha Worktree chamado de Background Processing,
+
+69
+00:04:32.950 --> 00:04:36.130
+tá? Então, eu vou colocar esse cara aqui como Background...
+
+70
+00:04:38.850 --> 00:04:41.630
+Como que ele chama o nome da feature?
+
+71
+00:04:41.710 --> 00:04:48.300
+Background Processing Pipeline. Background Processing. Processing. É isso aí.
+
+72
+00:04:49.080 --> 00:04:53.700
+Background Processing. Quando eu fizer isso, o que vai acontecer?
+
+73
+00:04:54.040 --> 00:04:56.640
+Ele vai iniciar o meu Cloud Code agora,
+
+74
+00:04:56.860 --> 00:05:03.700
+mas já dentro de uma Worktree. Eu coloquei até aqui dentro do meu estágio do Slime.
+
+75
+00:05:04.850 --> 00:05:09.870
+Cada um personaliza essas coisas da forma como quiser. Eu coloco sempre um WT aqui,
+
+76
+00:05:10.010 --> 00:05:11.970
+o nome do branch que eu estou e o WT,
+
+77
+00:05:12.050 --> 00:05:14.590
+para dizer que eu estou dentro de uma Worktree.
+
+78
+00:05:14.710 --> 00:05:16.990
+E qual o modelo que eu estou usando? E se tem esse verdinho aqui,
+
+79
+00:05:17.090 --> 00:05:21.810
+é porque eu não tenho nenhum arquivo pendente que não está traqueado ali no Git.
+
+80
+00:05:22.350 --> 00:05:28.590
+E agora que eu tenho esse cara aqui, o que eu simplesmente posso fazer?
+
+81
+00:05:29.130 --> 00:05:35.040
+Eu vou rodar ali a minha skill. Então, eu vou dar aqui um implement feature,
+
+82
+00:05:35.320 --> 00:05:38.600
+que foi aquela skill que a gente colocou.
+
+83
+00:05:38.860 --> 00:05:42.020
+Eu vou passar, eu posso passar aqui nesse caso,
+
+84
+00:05:42.040 --> 00:05:47.510
+o meu PRD, que eu posso passar, e eu posso falar qual é o nome da feature,
+
+85
+00:05:47.650 --> 00:05:50.010
+onde eu posso colocar aqui que é feature 07.
+
+86
+00:05:52.210 --> 00:05:56.250
+Esse aí é um ponto importante. E eu posso, inclusive,
+
+87
+00:05:56.330 --> 00:06:00.770
+aqui nessa feature 07, ou passar, inclusive, normalmente...
+
+88
+00:06:02.140 --> 00:06:07.520
+Se você passa uma pasta, ele vai conseguir entender também. Então,
+
+89
+00:06:07.600 --> 00:06:12.600
+esse tipo de coisa é importante para você saber que a abertura de uma skill,
+
+90
+00:06:12.820 --> 00:06:15.200
+a inteligência que o modelo tem,
+
+91
+00:06:15.320 --> 00:06:20.360
+ele é totalmente entendível que isso vai precisar trabalhar.
+
+92
+00:06:20.760 --> 00:06:25.120
+Mas o que eu quero que eu vou passar de informação adicional aqui para ele?
+
+93
+00:06:26.600 --> 00:06:31.490
+Quando for realizar a transcrição,
+
+94
+00:06:34.570 --> 00:06:36.890
+me informe para
+
+95
+00:06:38.780 --> 00:06:44.680
+eu adicionar a chave da OpenAI.
+
+96
+00:06:46.600 --> 00:06:47.800
+Porém,
+
+97
+00:06:48.510 --> 00:06:52.710
+deixe isso
+
+98
+00:06:53.390 --> 00:07:01.240
+como uma variável de ambiente na .env.example, nesse
+
+99
+00:07:02.810 --> 00:07:05.470
+caso, na hora de fazer a criação.
+
+100
+00:07:05.900 --> 00:07:10.480
+Deixo essa variável como de ambiente na .env.example para eu poder utilizar.
+
+101
+00:07:10.660 --> 00:07:12.280
+Basicamente é isso que eu estou colocando.
+
+102
+00:07:12.440 --> 00:07:18.580
+E agora, o que vai acontecer? Eu vou pedir para ele fazer aqui o desenvolvimento.
+
+103
+00:07:18.720 --> 00:07:21.600
+Então, eu estou dando aqui um implement feature aqui para ele.
+
+104
+00:07:22.150 --> 00:07:24.970
+Então, eu vou dar um Enter e agora o Cloud
+
+105
+00:07:24.970 --> 00:07:27.850
+vai começar a trabalhar em uma Worktree diferente.
+
+106
+00:07:28.350 --> 00:07:29.630
+O que eu vou fazer agora?
+
+107
+00:07:29.670 --> 00:07:32.970
+Nós temos outra feature para implementar, que é a feature 04.
+
+108
+00:07:33.730 --> 00:07:36.130
+O que eu posso fazer aqui com essa nossa feature 04?
+
+109
+00:07:36.590 --> 00:07:38.430
+Eu posso ir aqui no meu Cloud Desktop,
+
+110
+00:07:38.810 --> 00:07:42.470
+por exemplo, e aqui eu vou selecionar o Worktree.
+
+111
+00:07:42.630 --> 00:07:45.870
+Uma coisa que eu não gosto, pelo menos no momento dessa gravação,
+
+112
+00:07:45.910 --> 00:07:49.730
+é que eu não consigo escolher o nome da minha Worktree. Ou se eu posso, eu não sei.
+
+113
+00:07:50.450 --> 00:07:53.410
+Mas o fato é que eu vou marcar aqui como Worktree.
+
+114
+00:07:53.950 --> 00:07:58.530
+E aqui, o que eu vou fazer? Eu vou colocar a Implement Feature aqui também.
+
+115
+00:07:59.010 --> 00:08:03.550
+E eu vou passar a minha linha aqui do meu PRD.md.
+
+116
+00:08:03.870 --> 00:08:07.250
+Vou falar qual que é a feature que eu vou rodar, que é a feature 04,
+
+117
+00:08:07.650 --> 00:08:13.230
+né? Video Library aqui para mim. Então eu posso colocar aqui a feature 04, que
+
+118
+00:08:14.510 --> 00:08:17.410
+é a minha Video Library aqui para ele passar.
+
+119
+00:08:18.040 --> 00:08:21.800
+Aqui de boas, né? Para ele implementar.
+
+120
+00:08:22.200 --> 00:08:26.400
+E eu acho que com isso é o suficiente para a gente conseguir trabalhar.
+
+121
+00:08:26.660 --> 00:08:28.300
+Então eu vou dar um Enter aqui para mim.
+
+122
+00:08:28.740 --> 00:08:31.360
+E eu estou pedindo agora para ele iniciar essa feature aqui.
+
+123
+00:08:31.600 --> 00:08:34.860
+O que normalmente eu faço, eu renomeio o nome,
+
+124
+00:08:34.940 --> 00:08:38.440
+as minhas sessões aqui, pelo menos com um 04 aqui na frente,
+
+125
+00:08:38.500 --> 00:08:40.600
+para eu saber de qual feature que eu estou trabalhando.
+
+126
+00:08:40.660 --> 00:08:41.720
+Por que eu estou dizendo isso?
+
+127
+00:08:42.320 --> 00:08:46.660
+Porque eu tenho momentos onde eu tenho um monte de sessão rodando,
+
+128
+00:08:46.720 --> 00:08:49.580
+e às vezes pelo nome que ele colocou eu não consigo identificar,
+
+129
+00:08:49.700 --> 00:08:51.120
+então estou colocando aqui o nome de feature.
+
+130
+00:08:51.500 --> 00:08:56.060
+E aqui eu tenho uma outra feature que eu vou começar a desenvolver,
+
+131
+00:08:56.140 --> 00:09:02.780
+que é a feature 12. Que eu preciso. Então, eu vou fazer a mesma coisa aqui. Implementar a feature.
+
+132
+00:09:04.400 --> 00:09:06.760
+Vou colocar aqui o meu PRD.
+
+133
+00:09:09.230 --> 00:09:13.400
+E vou colocar aqui também a feature 12.
+
+134
+00:09:14.320 --> 00:09:19.100
+A feature 12 que ele está trabalhando. A 12 aqui para mim.
+
+135
+00:09:19.620 --> 00:09:21.720
+Administração do painel aqui para ele trabalhar.
+
+136
+00:09:22.240 --> 00:09:27.520
+E vou dar um Enter agora aqui para a gente. Então, vamos lá.
+
+137
+00:09:28.890 --> 00:09:30.190
+Botar esse cara para rodar.
+
+138
+00:09:30.720 --> 00:09:35.430
+E agora eu vou simplesmente colocar aqui um 12 aqui na frente.
+
+139
+00:09:35.950 --> 00:09:39.930
+E agora, galera, é esperar esse cara começar a trabalhar.
+
+140
+00:09:40.150 --> 00:09:42.730
+Então, aqui na feature 4, olha,
+
+141
+00:09:42.850 --> 00:09:46.990
+estou explorando o codebase para entender a feature 02
+
+142
+00:09:46.990 --> 00:09:50.030
+e também as convenções que ele teve ali na 03.
+
+143
+00:09:50.290 --> 00:09:53.270
+Provavelmente deve ter algumas dependências,
+
+144
+00:09:53.290 --> 00:09:56.030
+porque ele explora a árvore de dependências, lembra?
+
+145
+00:09:56.070 --> 00:09:57.890
+Ele tem que entender o que já foi feito também.
+
+146
+00:09:58.300 --> 00:10:00.460
+Então, ele está entendendo as convenções,
+
+147
+00:10:00.700 --> 00:10:04.520
+ele está vendo se ele vai usar Testcontainers, caso precise,
+
+148
+00:10:04.760 --> 00:10:10.600
+e agora ele vai explorar e vai começar a programar.
+
+149
+00:10:11.120 --> 00:10:12.600
+Para a gente, obviamente,
+
+150
+00:10:12.680 --> 00:10:18.580
+não ficar horas aqui esperando esse cara desenvolver tudo isso.
+
+151
+00:10:18.920 --> 00:10:21.000
+O que a gente vai fazer?
+
+152
+00:10:21.060 --> 00:10:23.140
+Eu vou dar um pause no vídeo e aí,
+
+153
+00:10:23.180 --> 00:10:26.880
+quando essas coisas estiverem terminadas, a gente volta.
+
+154
+00:10:29.560 --> 00:10:32.940
+E bom, pessoal, somente pra dar um heads up aqui pra vocês, tá?
+
+155
+00:10:33.860 --> 00:10:38.940
+Os agentes, eles já estão trabalhando e já estão um tempinho trabalhando,
+
+156
+00:10:38.980 --> 00:10:40.880
+né? Esse cara aqui começou faz 13 minutos,
+
+157
+00:10:41.040 --> 00:10:44.180
+pra você ter uma ideia, tá? E ele tá implementando a Video Library.
+
+158
+00:10:44.320 --> 00:10:46.780
+Eu só tava querendo dar uma passada aqui, né?
+
+159
+00:10:46.880 --> 00:10:50.100
+Eu vou fazer algumas interrupções intermediárias pra vocês não ficarem esperando.
+
+160
+00:10:50.480 --> 00:10:54.100
+Mas aqui, ó, ele já tá fazendo a implementação, mas...
+
+161
+00:10:54.360 --> 00:10:59.740
+Veja que ele começou a resolver o processo de portas e agora ele começa a navegar,
+
+162
+00:10:59.820 --> 00:11:02.740
+tirar screenshots e verificar os problemas que ele
+
+163
+00:11:02.740 --> 00:11:04.620
+está tendo na hora de desenvolver.
+
+164
+00:11:04.760 --> 00:11:06.280
+Então, aqui nesse momento,
+
+165
+00:11:06.420 --> 00:11:11.020
+o sistema ali está com erro e etc. Então, esses aí são pontos. E aqui,
+
+166
+00:11:11.060 --> 00:11:17.040
+implementando o painel de admin que ele está trabalhando ainda aqui com esse cara.
+
+167
+00:11:17.240 --> 00:11:20.340
+Então, as coisas estão indo.
+
+168
+00:11:21.320 --> 00:11:23.280
+Esse cara aqui do pipeline,
+
+169
+00:11:24.580 --> 00:11:28.480
+de background, de processing, já tá rodando, tá? Então,
+
+170
+00:11:28.560 --> 00:11:32.200
+ele tá na parte dos testes agora aqui, aplicando migrações,
+
+171
+00:11:32.360 --> 00:11:38.460
+fazendo as verificações. Ele pediu pra mim a chave da OpenAI e eu passei pra ele.
+
+172
+00:11:38.870 --> 00:11:40.190
+E somente uma curiosidade,
+
+173
+00:11:40.190 --> 00:11:43.550
+aqui no Cloud, no caso do Cloud Code, mas isso não é obrigatório,
+
+174
+00:11:43.610 --> 00:11:47.150
+toda vez que você cria uma WorkTree dentro da pasta Cloud,
+
+175
+00:11:47.310 --> 00:11:51.710
+ele cria uma pasta chamada WorkTrees, e aqui tem as WorkTrees aqui dentro. Então,
+
+176
+00:11:51.750 --> 00:11:55.490
+se você estiver no main, pelo menos você consegue acessar os arquivos da WorkTree.
+
+177
+00:11:55.550 --> 00:11:57.490
+Isso não é obrigatório, tem gente, inclusive,
+
+178
+00:11:57.530 --> 00:12:00.650
+que não gosta. Eu não gostava, hoje em dia eu acostumei mais,
+
+179
+00:12:00.710 --> 00:12:02.770
+porque eu consigo ir acompanhando caso eu precise,
+
+180
+00:12:02.910 --> 00:12:04.890
+caso eu precise, na realidade...
+
+181
+00:12:05.230 --> 00:12:09.070
+ter acesso a ver o que está acontecendo aqui com cada parte dos arquivos.
+
+182
+00:12:09.190 --> 00:12:14.990
+E aqui ele já está rodando os critérios de aceitação, daqui a pouco eu volto aí.
+
+183
+00:12:16.630 --> 00:12:22.570
+E bom pessoal, o nosso agente aqui acabou de terminar uma das tarefas,
+
+184
+00:12:22.570 --> 00:12:26.050
+deixa eu tentar colocar aqui melhor para a gente ver,
+
+185
+00:12:26.190 --> 00:12:28.730
+que é a do background processing.
+
+186
+00:12:29.030 --> 00:12:31.990
+Então aqui ele gerou aquele relatório final para a
+
+187
+00:12:31.990 --> 00:12:33.350
+gente conseguir dar uma olhada no que aconteceu.
+
+188
+00:12:34.060 --> 00:12:37.500
+Então, o que acontece? Feature Set, ele falou que teve um sucesso,
+
+189
+00:12:37.580 --> 00:12:39.960
+que ele fez as cinco fases com cinco commits,
+
+190
+00:12:40.180 --> 00:12:43.900
+usando o branch da WorkTree Background Processing.
+
+191
+00:12:43.940 --> 00:12:47.560
+Ele falou que ele checou os critérios de aceitação, ou seja,
+
+192
+00:12:47.640 --> 00:12:50.200
+a pipeline roda e valida, transcreve,
+
+193
+00:12:50.240 --> 00:12:53.380
+resume e está pronta para intervenção manual.
+
+194
+00:12:53.900 --> 00:12:58.620
+Ele colocou os testes que ele fez, validou, ou seja,
+
+195
+00:12:58.640 --> 00:13:01.360
+ele pegou basicamente os critérios de aceitação e rodou
+
+196
+00:13:01.360 --> 00:13:03.280
+um a um para verificar se tudo funcionou.
+
+197
+00:13:03.650 --> 00:13:07.530
+Depois ele pegou também o cross-feature integration, ou seja,
+
+198
+00:13:07.610 --> 00:13:11.630
+como que eu pego da integração da feature 3 que faz o
+
+199
+00:13:11.630 --> 00:13:16.170
+upload e gruda no pipeline dele para que ele consiga fazer a transcrição.
+
+200
+00:13:16.430 --> 00:13:19.950
+Aqui tem a parte do que ele mudou. Na realidade,
+
+201
+00:13:20.090 --> 00:13:25.830
+Ele fez um raw update para retornar os dados no...
+
+202
+00:13:26.370 --> 00:13:31.470
+Na tabela, não no formato aqui do Prisma Camel Case.
+
+203
+00:13:31.510 --> 00:13:33.330
+Aqui, na realidade, ele criou, na realidade,
+
+204
+00:13:33.630 --> 00:13:36.250
+E mostrou como que ele fez uma adaptação por
+
+205
+00:13:36.250 --> 00:13:38.110
+Conta de alguma situação que estava acontecendo.
+
+206
+00:13:38.170 --> 00:13:39.970
+Eu não quero entrar nesses detalhes,
+
+207
+00:13:39.970 --> 00:13:44.470
+Mas aqui ele traz um desvio. E aqui, soft fails.
+
+208
+00:13:44.610 --> 00:13:48.580
+Ele falou que nenhum... Ele rodou ali o runtime,
+
+209
+00:13:48.840 --> 00:13:52.700
+O smoke check tinha sido pulado pelo npm run build,
+
+210
+00:13:52.880 --> 00:13:56.160
+Mas ele rodou com todas as rotas colocadas,
+
+211
+00:13:56.220 --> 00:13:59.660
+Não teve failures. E aqui, overrides applied.
+
+212
+00:14:00.240 --> 00:14:03.900
+Aqui ele falou, nada além do que o usuário tinha pedido,
+
+213
+00:14:03.900 --> 00:14:06.160
+Anunciado, foi feito na transcrição.
+
+214
+00:14:07.100 --> 00:14:11.100
+Basicamente, ele manteve a OpenAI API
+
+215
+00:14:11.100 --> 00:14:15.120
+Key no ambiente de .env .example.
+
+216
+00:14:15.390 --> 00:14:18.210
+Ele fez no passo número 1,
+
+217
+00:14:18.250 --> 00:14:20.410
+E aqui ele colocou uma nota, olha,
+
+218
+00:14:20.510 --> 00:14:23.930
+A sua OpenAI Key já foi preenchida no .env.local,
+
+219
+00:14:23.950 --> 00:14:28.050
+Porque eu mesmo preenchi durante o passo 2. Então ele coloca agora,
+
+220
+00:14:28.130 --> 00:14:32.850
+Para você testar no pipeline de CI/CD,
+
+221
+00:14:33.050 --> 00:14:37.290
+Basta você colocar OpenAI Fake 1, que vai substituir as chamadas reais,
+
+222
+00:14:37.570 --> 00:14:40.270
+Mas ele falou aqui que todos os testes rodaram sem
+
+223
+00:14:40.270 --> 00:14:42.610
+Custo de API quando eu coloco dessa forma.
+
+224
+00:14:42.930 --> 00:14:44.470
+Ele coloca, para rodar o worker,
+
+225
+00:14:44.890 --> 00:14:49.610
+Eu tenho que dar o npm run dev e vai ter um
+
+226
+00:14:49.610 --> 00:14:55.010
+Hook chamado instrumentation que vai inicializar o loop automaticamente no caso o
+
+227
+00:14:55.010 --> 00:15:01.350
+Vídeo Max Pipeline 1 estiver enabled então é basicamente isso que ele
+
+228
+00:15:01.350 --> 00:15:06.740
+Colocou, mas eu tenho todas as minhas dúvidas nesse momento, é ok,
+
+229
+00:15:06.840 --> 00:15:10.080
+Mas essa parada toda funcionou ou não funcionou?
+
+230
+00:15:10.820 --> 00:15:14.540
+Como que eu vejo? Eu pergunto para ele, eu testo,
+
+231
+00:15:14.540 --> 00:15:16.940
+Como é que eu vou fazer? Então, eu vou parar esse vídeo agora,
+
+232
+00:15:16.960 --> 00:15:19.800
+Enquanto as outras sessões estão rodando,
+
+233
+00:15:19.840 --> 00:15:21.840
+E eu vou focar nessa sessão aqui somente para
+
+234
+00:15:21.840 --> 00:15:25.940
+A gente ver aqui de cara essa funcionalidade,
+
+235
+00:15:25.940 --> 00:15:29.980
+Se ela funcionou, o ajuste que a gente vai precisar fazer e etc. Em tese,
+
+236
+00:15:30.040 --> 00:15:33.240
+A IA falou que está tudo certo ali com a gente. Então, vamos ver.
+

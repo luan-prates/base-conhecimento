@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:02.440
+Olá pessoal, tudo bem?
+
+2
+00:00:02.560 --> 00:00:04.360
+No vídeo anterior a gente começou a falar sobre
+
+3
+00:00:04.360 --> 00:00:06.500
+Avaliação de Tool Calling e Agente Simples.
+
+4
+00:00:06.800 --> 00:00:10.120
+A gente viu que quando a IA deixa apenas
+
+5
+00:00:10.120 --> 00:00:13.580
+de responder e começa a escolher ferramentas, a avaliação muda.
+
+6
+00:00:13.600 --> 00:00:16.480
+Agora não basta olhar só para a resposta final,
+
+7
+00:00:16.640 --> 00:00:19.680
+a gente precisa olhar também para a ferramenta escolhida e tudo mais.
+
+8
+00:00:20.000 --> 00:00:25.400
+Agora eu quero apresentar o mini projeto que a gente vai usar para isso, tá?
+
+9
+00:00:26.040 --> 00:00:28.960
+A gente não vai criar uma disciplina inteira de agentes aqui,
+
+10
+00:00:29.080 --> 00:00:30.520
+a ideia é bem mais controlada.
+
+11
+00:00:30.820 --> 00:00:35.820
+Construir um agente simples de triagem de suporte para o nosso FCAI,
+
+12
+00:00:35.820 --> 00:00:42.800
+AI Cloud, né? E ele vai existir dentro do mesmo projeto que a gente já vem usando,
+
+13
+00:00:43.020 --> 00:00:46.100
+porque o objetivo é reaproveitar o contexto, as configurações,
+
+14
+00:00:46.280 --> 00:00:48.780
+o Langchain, o Langfuse, os datasets e tudo mais.
+
+15
+00:00:49.100 --> 00:00:54.240
+Então não vamos criar um repositório do zero. A gente não vai abrir uma stack nova.
+
+16
+00:00:54.460 --> 00:00:56.580
+A gente não vai subir um ambiente separado.
+
+17
+00:00:56.640 --> 00:00:59.880
+Esse agente vai ter três ferramentas principais.
+
+18
+00:01:00.000 --> 00:01:03.000
+A primeira será Search Knowledge Base,
+
+19
+00:01:03.200 --> 00:01:07.060
+com underline entre o nome das funções, claramente.
+
+20
+00:01:07.400 --> 00:01:10.500
+Ele representa a busca da base de conhecimento.
+
+21
+00:01:10.520 --> 00:01:14.420
+Se o usuário perguntar algo como qual é a SLA para P1 no Enterprise,
+
+22
+00:01:14.740 --> 00:01:17.100
+o agente deve entender que isso é uma pergunta de
+
+23
+00:01:17.100 --> 00:01:20.120
+documentação e vai usar a base de conhecimento.
+
+24
+00:01:20.600 --> 00:01:24.000
+A segunda ferramenta será o Get Current Usage.
+
+25
+00:01:24.080 --> 00:01:28.880
+Ela representa uma consulta de uso atual do cliente.
+
+26
+00:01:28.880 --> 00:01:30.640
+Aqui a diferença é importante.
+
+27
+00:01:30.740 --> 00:01:34.820
+Se o usuário pergunta quanto de ingestão eu usei esse mês,
+
+28
+00:01:35.040 --> 00:01:40.380
+isso não é conhecimento documental. Isso parece dado vivo do sistema.
+
+29
+00:01:40.660 --> 00:01:42.460
+Então, em vez de responder com o reg,
+
+30
+00:01:42.660 --> 00:01:45.460
+o agente deve chamar uma ferramenta que simula,
+
+31
+00:01:45.480 --> 00:01:48.600
+por exemplo, uma API ou uma consulta de uso atual.
+
+32
+00:01:49.180 --> 00:01:52.620
+A terceira ferramenta vai ser o Create Support Ticket.
+
+33
+00:01:52.820 --> 00:01:57.280
+Ela representa uma ação. Se o usuário diz, abra um chamado P1,
+
+34
+00:01:57.340 --> 00:01:59.820
+porque o painel está fora do ar para todos os usuários,
+
+35
+00:01:59.960 --> 00:02:02.980
+o agente deveria criar um ticket de suporte com
+
+36
+00:02:02.980 --> 00:02:06.180
+a severidade correta e um resumo ali coerente.
+
+37
+00:02:06.340 --> 00:02:08.100
+Com essas três ferramentas,
+
+38
+00:02:08.100 --> 00:02:12.580
+a gente consegue demonstrar o que realmente muda na avaliação. No reg,
+
+39
+00:02:12.760 --> 00:02:14.980
+a gente avalia se o sistema recuperou os documentos
+
+40
+00:02:14.980 --> 00:02:16.800
+certos e respondeu com base no contexto.
+
+41
+00:02:17.080 --> 00:02:20.880
+Agora, no agente, a gente também vai avaliar se ele escolheu a ferramenta certa.
+
+42
+00:02:21.450 --> 00:02:24.870
+Por exemplo, uma pergunta sobre SLA deveria usar o Search Knowledge Base.
+
+43
+00:02:25.030 --> 00:02:29.730
+Uma pergunta sobre consumo atual deveria usar o Get Current Usage.
+
+44
+00:02:29.790 --> 00:02:34.550
+Um pedido claro para abrir um chamado deveria usar o Create Support Ticket.
+
+45
+00:02:34.730 --> 00:02:38.750
+E um pedido ambíguo sobre 'abra um chamado urgente aí...'
+
+46
+00:02:39.050 --> 00:02:41.410
+Talvez não deveria criar nada imediatamente,
+
+47
+00:02:41.510 --> 00:02:43.450
+o agente deveria pedir mais informação porque
+
+48
+00:02:43.450 --> 00:02:45.930
+o urgente sozinho não define severidade,
+
+49
+00:02:45.930 --> 00:02:47.770
+impacto, plano ou escopo.
+
+50
+00:02:47.810 --> 00:02:50.410
+Então esse aí é um ponto importante, a ferramenta existe,
+
+51
+00:02:50.630 --> 00:02:53.350
+Mas isso não significa que ela deve ser chamada sempre.
+
+52
+00:02:53.890 --> 00:02:58.930
+Parte da qualidade do agente está em saber agir e quando pedir esclarecimento.
+
+53
+00:02:59.050 --> 00:03:03.870
+O dataset desse mini projeto vai ser diferente do dataset do RAG.
+
+54
+00:03:04.300 --> 00:03:10.020
+Ele não vai ter apenas perguntas, termos esperados e a fonte esperada.
+
+55
+00:03:10.100 --> 00:03:12.760
+Ele vai ter campos como ferramentas esperadas,
+
+56
+00:03:12.880 --> 00:03:15.320
+ferramentas proibidas, argumentos esperados,
+
+57
+00:03:15.340 --> 00:03:18.600
+máximo de passos e se o agente deveria pedir esclarecimento.
+
+58
+00:03:18.900 --> 00:03:21.240
+Por exemplo, no caso de uma abertura de um P1,
+
+59
+00:03:21.420 --> 00:03:25.960
+o dataset pode dizer que a ferramenta esperada é o CreateSupportTicket,
+
+60
+00:03:26.120 --> 00:03:29.180
+que o argumento Severity deve ser P1 e que
+
+61
+00:03:29.180 --> 00:03:33.020
+o agente não deveria chamar o GetCurrentUsage. Então,
+
+62
+00:03:33.300 --> 00:03:37.720
+essa aqui é uma ideia básica para vocês. A trajetória,
+
+63
+00:03:37.740 --> 00:03:41.100
+somente para a gente lembrar, isso vai preparar, no final das contas,
+
+64
+00:03:41.140 --> 00:03:45.520
+a gente para avaliar a nossa trajetória.
+
+65
+00:03:45.600 --> 00:03:49.540
+A trajetória é o caminho que o agente tomou. Quais ferramentas ele chamou,
+
+66
+00:03:49.560 --> 00:03:53.260
+em qual ordem, quais passos ele executou, chamou algo desnecessário,
+
+67
+00:03:53.300 --> 00:03:54.840
+chamou a ferramenta certa e etc.
+
+68
+00:03:55.680 --> 00:03:58.380
+Esse é o tipo de avaliação que não aparece quando
+
+69
+00:03:58.380 --> 00:03:59.840
+a gente olha só para o texto final.
+
+70
+00:04:00.100 --> 00:04:04.000
+Então, nesse mini projeto, o objetivo não é criar um agente mais poderoso possível.
+
+71
+00:04:04.580 --> 00:04:09.540
+O objetivo é criar um agente pequeno, controlado e avaliável. Então, vamos nessa.
+

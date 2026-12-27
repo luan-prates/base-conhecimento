@@ -1,0 +1,1090 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.580
+Bom, pessoal, então, dando continuidade aqui, o que a gente vai fazer agora?
+
+2
+00:00:03.800 --> 00:00:07.960
+Vamos mexer um pouquinho mais nessa parte aqui da granularidade e
+
+3
+00:00:07.960 --> 00:00:13.920
+a gente vai adicionar agora um script determinístico dentro das nossas skills.
+
+4
+00:00:14.000 --> 00:00:18.320
+Para quê? Para que ela consiga executar uma autocorreção.
+
+5
+00:00:18.500 --> 00:00:20.700
+Então, a ideia aqui é o seguinte,
+
+6
+00:00:20.880 --> 00:00:24.820
+galera. Deixa eu fazer aqui um new. Vou fechar esse carinha,
+
+7
+00:00:24.840 --> 00:00:26.720
+porque a gente não vai utilizar. E, por enquanto,
+
+8
+00:00:26.860 --> 00:00:30.650
+vamos deixar... somente um único Cloud aberto.
+
+9
+00:00:31.110 --> 00:00:36.210
+Qual vai ser aqui a ideia principal do nosso script determinístico?
+
+10
+00:00:36.390 --> 00:00:43.090
+Vai ser limitar as nossas camadas, camadas essas, a nível de arquitetura,
+
+11
+00:00:43.130 --> 00:00:46.490
+do qual, se você reparar bem,
+
+12
+00:00:46.570 --> 00:00:51.090
+vamos iniciar desde aqui, da construção da nossa rota,
+
+13
+00:00:51.090 --> 00:00:54.490
+o que acontece? Nós temos a rota sendo definida,
+
+14
+00:00:54.510 --> 00:00:58.760
+então a gente acessa a rota da rota. A gente vai chamar o que?
+
+15
+00:00:58.800 --> 00:01:04.000
+Nós vamos chamar o nosso caso de uso, que é o nosso CreateService.
+
+16
+00:01:04.300 --> 00:01:08.880
+Então, se a gente vem aqui, nós vamos para dentro do serviço.
+
+17
+00:01:08.960 --> 00:01:12.240
+E dentro do serviço, a gente vai ter, por sua vez,
+
+18
+00:01:12.380 --> 00:01:19.400
+o domínio, bem como o produto repository e as minhas dependências. Então,
+
+19
+00:01:19.480 --> 00:01:24.860
+se você reparar bem, existe uma sequência e um padrão muito claro.
+
+20
+00:01:25.670 --> 00:01:30.570
+de como está sendo organizado a entrada e a saída desse dado.
+
+21
+00:01:30.950 --> 00:01:35.950
+Então, chegando aqui, ele vai acessar o domínio, criar
+
+22
+00:01:36.460 --> 00:01:38.940
+o que tiver que criar, neste caso aqui, criar um novo produto,
+
+23
+00:01:39.160 --> 00:01:44.480
+vai pegar este carinha aqui e vai mandar para dentro do repositório.
+
+24
+00:01:44.620 --> 00:01:46.020
+Então, como a gente bem sabe,
+
+25
+00:01:46.100 --> 00:01:48.580
+o serviço vai orquestrar tanto a camada de
+
+26
+00:01:48.580 --> 00:01:51.420
+domínio como também a camada de repositório.
+
+27
+00:01:51.900 --> 00:01:58.320
+E, como eu disse, existe um flow das nossas informações rolando. O ponto é,
+
+28
+00:01:58.380 --> 00:02:02.980
+quando a gente está trabalhando a nível de inteligência artificial,
+
+29
+00:02:03.360 --> 00:02:08.240
+a gente acaba tendo alguns problemas porque ela não é determinística. Então,
+
+30
+00:02:08.300 --> 00:02:12.300
+a gente vai adicionar essa trava determinística via
+
+31
+00:02:12.300 --> 00:02:17.700
+script a nível arquitetural para manter este flow corretamente.
+
+32
+00:02:17.980 --> 00:02:19.040
+No caso,
+
+33
+00:02:19.120 --> 00:02:20.500
+na prática, o que vai acontecer?
+
+34
+00:02:20.820 --> 00:02:25.080
+Como eu passei aqui para vocês, e da mesma forma que
+
+35
+00:02:25.610 --> 00:02:29.050
+Nós temos este caminho que eu acabei de percorrer,
+
+36
+00:02:29.070 --> 00:02:34.110
+ele também é o mesmo caminho de volta. Isso quer dizer que o
+
+37
+00:02:34.650 --> 00:02:38.770
+nosso domínio, você nunca vai vê-lo, por exemplo, dentro de uma rota.
+
+38
+00:02:38.770 --> 00:02:43.270
+Você nunca vai vê-lo dentro da construção das nossas rotas.
+
+39
+00:02:43.610 --> 00:02:47.290
+Por quê? Porque isso é uma quebra arquitetural que nós temos.
+
+40
+00:02:47.770 --> 00:02:51.310
+Então, a ideia é garantir através...
+
+41
+00:02:51.610 --> 00:02:57.130
+deste determinismo via script que isso nunca aconteça.
+
+42
+00:02:57.190 --> 00:02:58.730
+E se caso acontecer,
+
+43
+00:02:58.990 --> 00:03:03.590
+a gente vai meio que fazer aqui uma proposta de self-correction,
+
+44
+00:03:03.770 --> 00:03:05.590
+beleza? Então, vamos nessa.
+
+45
+00:03:06.180 --> 00:03:10.520
+Vou fazer o seguinte, vamos fechar todos esses itens,
+
+46
+00:03:10.520 --> 00:03:14.360
+voltar aqui no meu Cloud Code e vamos iniciar então uma nova sessão,
+
+47
+00:03:14.380 --> 00:03:20.100
+tá? Bom, eu vou pedir para que a gente consiga criar um script.
+
+48
+00:03:20.810 --> 00:03:24.030
+Vou colocar aqui script barra
+
+49
+00:03:24.670 --> 00:03:29.910
+check layers, por exemplo. Vou falar que esse aqui é um script.
+
+50
+00:03:31.610 --> 00:03:34.550
+Esse é um script. Será
+
+51
+00:03:36.250 --> 00:03:39.670
+Utilizado via ESLint.
+
+52
+00:03:39.670 --> 00:03:44.510
+Verifique se o projeto já conta com o ESLint.
+
+53
+00:03:45.120 --> 00:03:47.340
+Caso não, instale
+
+54
+00:03:48.180 --> 00:03:54.250
+e configure para receber.
+
+55
+00:03:55.090 --> 00:03:58.770
+Regras customizadas e também configure
+
+56
+00:03:59.890 --> 00:04:06.610
+comando em scripts no package.json do projeto, show
+
+57
+00:04:07.510 --> 00:04:10.590
+de bola, continuando aqui vou
+
+58
+00:04:11.140 --> 00:04:12.880
+falar que esse script
+
+59
+00:04:13.160 --> 00:04:22.980
+vai resolver a camada em cada
+
+60
+00:04:24.300 --> 00:04:30.860
+arquivo pelo path.
+
+61
+00:04:31.450 --> 00:04:35.810
+Vamos especificar aqui os paths existentes, repository, temos o adapter,
+
+62
+00:04:36.450 --> 00:04:39.790
+temos o shareage.
+
+63
+00:04:40.050 --> 00:04:46.490
+Também resolve os imports relativos
+
+64
+00:04:47.510 --> 00:04:49.210
+também e
+
+65
+00:04:49.730 --> 00:04:54.770
+barra as fronteiras proibidas.
+
+66
+00:04:54.890 --> 00:05:00.040
+Essas fronteiras serão definidas
+
+67
+00:05:00.040 --> 00:05:04.750
+dentro do script em questão. E aqui, galera,
+
+68
+00:05:04.930 --> 00:05:09.130
+obviamente não vou fazer um prompt muito grande que
+
+69
+00:05:09.130 --> 00:05:11.230
+vai ter todas as regras e tudo mais.
+
+70
+00:05:11.310 --> 00:05:14.230
+Eu vou apenas demonstrar uma das regras e aí vocês
+
+71
+00:05:14.230 --> 00:05:18.490
+fiquem à vontade para adicionar quando se sentirem à vontade.
+
+72
+00:05:18.670 --> 00:05:23.470
+Então, vou colocar aqui uma regra, por exemplo. Regra
+
+73
+00:05:24.850 --> 00:05:26.070
+principal.
+
+74
+00:05:26.610 --> 00:05:28.830
+Uma rota não pode
+
+75
+00:05:28.960 --> 00:05:34.100
+importar nada de src/domain.
+
+76
+00:05:35.880 --> 00:05:38.020
+Um domínio não
+
+77
+00:05:38.570 --> 00:05:42.840
+importa nada para fora,
+
+78
+00:05:42.880 --> 00:05:48.870
+exceto a dependência Zod que faz
+
+79
+00:05:50.250 --> 00:05:51.690
+parte. Uma
+
+80
+00:05:54.950 --> 00:06:00.970
+rota não importa repositório. Vou
+
+81
+00:06:02.570 --> 00:06:04.510
+botar aqui também. Vou
+
+82
+00:06:05.440 --> 00:06:11.740
+encolher um pouco as regras e vamos colocar assim, de forma geral, as
+
+83
+00:06:12.280 --> 00:06:13.640
+dependências.
+
+84
+00:06:14.700 --> 00:06:17.140
+Sempre apontam para dentro,
+
+85
+00:06:17.340 --> 00:06:22.160
+seguindo ali uma ideia de clean architecture. Então,
+
+86
+00:06:22.960 --> 00:06:23.980
+caso
+
+87
+00:06:25.130 --> 00:06:29.250
+exista alguma violação, por exemplo,
+
+88
+00:06:30.630 --> 00:06:34.950
+execute exit 2 mais
+
+89
+00:06:36.390 --> 00:06:40.010
+o erro em questão, um
+
+90
+00:06:40.940 --> 00:06:44.440
+bloco por violação com
+
+91
+00:06:45.560 --> 00:06:48.320
+a regra exposta e claro,
+
+92
+00:06:49.090 --> 00:06:55.050
+arquivo e a linha. O import.
+
+93
+00:06:55.830 --> 00:07:00.240
+Ofensor. O porquê.
+
+94
+00:07:03.010 --> 00:07:09.350
+Mais o que a gente pode colocar aqui. O porquê que viola. Neste caso. E como
+
+95
+00:07:10.410 --> 00:07:12.050
+consertar.
+
+96
+00:07:14.020 --> 00:07:16.820
+Mais o que eu vou fazer aqui. Isso.
+
+97
+00:07:19.150 --> 00:07:20.330
+Servirá para.
+
+98
+00:07:20.960 --> 00:07:27.060
+Um agente. Se auto. Corrigir.
+
+99
+00:07:27.900 --> 00:07:34.880
+Vou definir também. Adicione. Na verdade.
+
+100
+00:07:36.170 --> 00:07:38.330
+Já havia colocado aqui em cima, certo?
+
+101
+00:07:39.310 --> 00:07:42.930
+Só dar uma olhada. Sim, já está ali para adicionar.
+
+102
+00:07:43.490 --> 00:07:46.810
+Então, não preciso colocar aqui.
+
+103
+00:07:47.470 --> 00:07:51.430
+E tenho que colocar agora onde
+
+104
+00:07:51.430 --> 00:07:54.690
+vai ser feita a nossa edição.
+
+105
+00:07:55.030 --> 00:07:56.850
+Então, o que vai acontecer aqui?
+
+106
+00:07:56.950 --> 00:08:04.460
+A gente vai pedir para editar a nossa skill. Deixa eu abrir aqui.
+
+107
+00:08:04.970 --> 00:08:06.610
+De feature.
+
+108
+00:08:07.140 --> 00:08:09.780
+Tá? Então, editar skill
+
+109
+00:08:10.610 --> 00:08:13.410
+.md adicionando uma
+
+110
+00:08:14.690 --> 00:08:19.660
+nova etapa, passo 5 ou 6,
+
+111
+00:08:20.060 --> 00:08:21.800
+deixa eu ver, passo
+
+112
+00:08:24.390 --> 00:08:30.970
+5, efetivamente, que é o gate de arquitetura, tá?
+
+113
+00:08:31.210 --> 00:08:36.070
+Deve ser rodado sempre, deve ser rodado sempre
+
+114
+00:08:36.970 --> 00:08:39.470
+ao final da pipeline,
+
+115
+00:08:40.870 --> 00:08:43.500
+Tá? Vou colocar aqui
+
+116
+00:08:44.120 --> 00:08:46.880
+Com autocorreção. Também. Uma
+
+117
+00:08:47.520 --> 00:08:51.440
+coisa que eu notei aqui. É que eu coloquei para editar a skill.
+
+118
+00:08:51.580 --> 00:08:57.540
+Mas eu não disse qual que é a skill. Que é implement feature. Agora sim.
+
+119
+00:08:58.450 --> 00:09:03.990
+E aí. O que a gente pode colocar aqui. Em relação a esse passo.
+
+120
+00:09:05.510 --> 00:09:08.270
+Vamos deixar. O seguinte.
+
+121
+00:09:11.610 --> 00:09:13.030
+Depois que.
+
+122
+00:09:13.630 --> 00:09:17.040
+Essas camadas. Passarem.
+
+123
+00:09:19.110 --> 00:09:24.330
+Depois que todas as camadas forem implementadas e passarem
+
+124
+00:09:25.290 --> 00:09:30.090
+no teste, pode ir ao Bash,
+
+125
+00:09:31.730 --> 00:09:38.000
+npm run check layers, por exemplo.
+
+126
+00:09:42.690 --> 00:09:45.190
+Posso colocar aqui, se
+
+127
+00:09:46.530 --> 00:09:51.690
+houver algum erro, layer, std, error,
+
+128
+00:09:56.490 --> 00:10:03.410
+autocorrija, cada... violação,
+
+129
+00:10:05.090 --> 00:10:10.430
+delegando para a sub-skill correta,
+
+130
+00:10:10.430 --> 00:10:15.180
+referente à camada ofensora.
+
+131
+00:10:19.160 --> 00:10:25.470
+Repita o processo. Vamos colocar aqui meio que um max retry. Na
+
+132
+00:10:27.480 --> 00:10:28.820
+verdade, para esse exemplo,
+
+133
+00:10:28.920 --> 00:10:36.790
+eu vou colocar que ele repita o processo até que o exit seja zero. E aí,
+
+134
+00:10:37.400 --> 00:10:42.770
+eu posso colocar o seguinte, se as
+
+135
+00:10:45.780 --> 00:10:51.830
+tentativas passarem de 10, conforme ao
+
+136
+00:10:51.830 --> 00:10:55.210
+usuário, e utilize a tool ask
+
+137
+00:10:55.880 --> 00:10:58.440
+user question.
+
+138
+00:11:02.290 --> 00:11:06.010
+Defina que a tool, que a feature na verdade,
+
+139
+00:11:06.230 --> 00:11:13.340
+só está pronta com o gate verde. Vou
+
+140
+00:11:14.040 --> 00:11:16.660
+rodar aqui e ver.
+
+141
+00:11:19.110 --> 00:11:20.850
+Qual que vai ser o resultado, galera?
+
+142
+00:11:21.720 --> 00:11:25.320
+Bom, pessoal. Vamos ver aqui, então, como é que foi o resultado,
+
+143
+00:11:25.560 --> 00:11:27.380
+né? Foi mais ou menos aí quase oito minutos.
+
+144
+00:11:28.470 --> 00:11:29.850
+Vamos ver o que aconteceu.
+
+145
+00:11:30.430 --> 00:11:35.410
+Então, temos aqui o script criado. Beleza. Vamos
+
+146
+00:11:39.800 --> 00:11:54.790
+analisar aqui o que ele fez em relação às telhas. Beleza. Conseguiu gerar. Bacana.
+
+147
+00:11:57.630 --> 00:12:00.620
+Inclusive, já até gerou aqui um belo resumo.
+
+148
+00:12:01.220 --> 00:12:04.580
+Então, já está sendo resolvido. As camadas via path.
+
+149
+00:12:04.980 --> 00:12:09.780
+ESLint foi curado. E também temos regras customizadas.
+
+150
+00:12:09.820 --> 00:12:14.160
+Que é aquela regra que a gente fez. E a skill foi adicionada.
+
+151
+00:12:14.260 --> 00:12:16.420
+Deixa eu dar uma olhada. Na skill.
+
+152
+00:12:18.150 --> 00:12:20.170
+Para a gente entender o que aconteceu.
+
+153
+00:12:22.000 --> 00:12:24.840
+Passo 5. Vamos fazer aqui um Open Preview.
+
+154
+00:12:25.830 --> 00:12:28.470
+Para a gente ver. Passo 5.
+
+155
+00:12:31.080 --> 00:12:34.690
+Loop de autocorreção. Show de bola.
+
+156
+00:12:35.210 --> 00:12:37.130
+Muito bacana.
+
+157
+00:12:37.670 --> 00:12:41.850
+Para a gente dar continuidade, até antes de testar, o que eu vou fazer?
+
+158
+00:12:41.990 --> 00:12:44.950
+Ele recomendou aqui que a gente faça um audit fix.
+
+159
+00:12:45.470 --> 00:12:47.350
+Existem algumas vulnerabilidades,
+
+160
+00:12:47.350 --> 00:12:50.960
+mas isso neste momento para a gente não importa tanto.
+
+161
+00:12:51.240 --> 00:12:52.540
+A gente vai fazer o seguinte.
+
+162
+00:12:53.700 --> 00:12:55.480
+Adicione o projeto
+
+163
+00:12:56.980 --> 00:12:59.600
+granularidade ao
+
+164
+00:13:01.750 --> 00:13:02.970
+arquivo.
+
+165
+00:13:04.300 --> 00:13:08.100
+Cloud.md e Agents.md.
+
+166
+00:13:09.180 --> 00:13:12.120
+O que vai rolar aqui, pessoal? Como eu disse para vocês,
+
+167
+00:13:12.280 --> 00:13:18.220
+o Cloud MD é específico do Cloud Code, mas vocês podem utilizar o Agents.md.
+
+168
+00:13:18.400 --> 00:13:23.880
+Inclusive, se você quiser utilizar o Agents só fazendo uma referência ao Cloud MD,
+
+169
+00:13:24.000 --> 00:13:25.300
+não tem nenhum tipo de problema.
+
+170
+00:13:25.360 --> 00:13:29.280
+Ele consegue ler sem problema. E como eu também havia falado para vocês,
+
+171
+00:13:29.380 --> 00:13:33.500
+esses arquivos em questão, o que eles fazem? Eles são lidos.
+
+172
+00:13:33.960 --> 00:13:37.480
+a todo momento. São obrigatoriamente lidos. Então,
+
+173
+00:13:37.580 --> 00:13:41.160
+o que eu vou pedir aqui para criar neste momento?
+
+174
+00:13:41.360 --> 00:13:46.020
+Criar este arquivo e vou adicionar uma regrinha.
+
+175
+00:13:46.660 --> 00:13:49.470
+Algo nesse sentido.
+
+176
+00:13:49.790 --> 00:13:54.280
+Ao concluir qualquer feature
+
+177
+00:13:55.500 --> 00:13:58.560
+ou ao terminar de
+
+178
+00:13:59.070 --> 00:14:05.010
+editar. Qualquer tipo de arquivo está dentro da pasta.
+
+179
+00:14:05.550 --> 00:14:07.410
+src, o
+
+180
+00:14:08.120 --> 00:14:09.580
+último passo
+
+181
+00:14:10.310 --> 00:14:13.110
+obrigatório de
+
+182
+00:14:18.840 --> 00:14:25.230
+dizer se a tarefa foi realmente finalizada ou não,
+
+183
+00:14:25.290 --> 00:14:30.360
+é rodar o page determinístico.
+
+184
+00:14:30.580 --> 00:14:35.780
+Vamos pegar aqui qual foi o nome do package.json que ele colocou,
+
+185
+00:14:35.860 --> 00:14:38.140
+check layers, e
+
+186
+00:14:41.020 --> 00:14:46.000
+a gente vai pedir para ele rodar o nosso check layers. Via Bash.
+
+187
+00:14:46.960 --> 00:14:49.680
+Vamos ver. Como é que vai ser a saída.
+
+188
+00:14:50.380 --> 00:14:52.500
+Bom. Já está aqui.
+
+189
+00:14:53.620 --> 00:14:58.630
+Criando o nosso CloudMD. De bola.
+
+190
+00:15:00.710 --> 00:15:03.850
+Vamos ver se ele cria o Agents.md.
+
+191
+00:15:07.780 --> 00:15:09.640
+Ok. O
+
+192
+00:15:12.420 --> 00:15:18.700
+Agents.md. É apenas. Um link. Para. O Cloud.md.
+
+193
+00:15:19.280 --> 00:15:24.010
+Além disso. Adicione também. Os comandos. No
+
+194
+00:15:27.240 --> 00:15:28.780
+Cloud.md.
+
+195
+00:15:29.680 --> 00:15:33.420
+para trabalhar com a aplicação e
+
+196
+00:15:34.160 --> 00:15:35.520
+também uma
+
+197
+00:15:36.890 --> 00:15:40.510
+breve informação sobre a arquitetura.
+
+198
+00:15:40.590 --> 00:15:45.010
+Vamos até adicionar aqui um pouquinho mais de informação no nosso arquivo,
+
+199
+00:15:45.010 --> 00:15:49.870
+até para nos ajudar a gastar menos tokens, perfeito?
+
+200
+00:15:50.920 --> 00:15:56.560
+Fica, inclusive, a dica para vocês, né? É ideal sempre ter esses arquivos.
+
+201
+00:15:56.660 --> 00:15:59.520
+No nosso caso aqui, como a gente está em um ambiente super controlado,
+
+202
+00:15:59.580 --> 00:16:00.880
+não precisa, tá?
+
+203
+00:16:02.040 --> 00:16:03.740
+Já que já estamos trabalhando,
+
+204
+00:16:03.740 --> 00:16:09.190
+é importante que a gente faça assim. Então, aí, gente,
+
+205
+00:16:09.190 --> 00:16:11.870
+isso agora está apenas referenciando. Inclusive,
+
+206
+00:16:11.870 --> 00:16:14.770
+posso até tirar tudo aqui e deixar realmente só o link,
+
+207
+00:16:14.890 --> 00:16:18.730
+tá? E aí, como vocês podem perceber, eu tenho aqui agora algumas informações.
+
+208
+00:16:18.730 --> 00:16:20.950
+Deixa eu abrir no preview para vocês.
+
+209
+00:16:21.410 --> 00:16:25.730
+E tem exatamente aquilo que a gente havia pedido, né? Então,
+
+210
+00:16:25.730 --> 00:16:27.190
+os comandos aqui de como funciona,
+
+211
+00:16:27.430 --> 00:16:29.630
+um pouquinho da arquitetura, as camadas e tudo mais,
+
+212
+00:16:29.710 --> 00:16:31.810
+e o nosso gate de arquitetura, tá?
+
+213
+00:16:32.270 --> 00:16:36.500
+Vou fazer apenas uma alteração para reforçar mais ainda.
+
+214
+00:16:36.600 --> 00:16:44.220
+Na verdade, nem vai precisar, né? Que já está aqui como obrigatório, né? Bom, vamos lá.
+
+215
+00:16:45.090 --> 00:16:50.230
+Uma última coisinha que talvez tenha ficado um pouco de dúvida e eu
+
+216
+00:16:50.230 --> 00:16:55.090
+vou esclarecer neste momento em relação ao exit 0 e ao exit 2,
+
+217
+00:16:55.270 --> 00:17:02.230
+né? Então, basicamente, o exit 0 é quando deu tudo certo e podemos classificar aí.
+
+218
+00:17:02.540 --> 00:17:03.920
+Como algo pronto.
+
+219
+00:17:04.180 --> 00:17:07.200
+E o exit 2 é o gate vermelho. Ou seja, algo deu errado.
+
+220
+00:17:07.340 --> 00:17:10.500
+Então, a gente precisa trabalhar ali na autocorreção. Bom,
+
+221
+00:17:10.640 --> 00:17:16.440
+e agora a gente precisa testar isso. Então, vou fazer o seguinte.
+
+222
+00:17:16.820 --> 00:17:20.640
+Vou até pedir para o próprio Cloud aqui testar isso para mim.
+
+223
+00:17:21.260 --> 00:17:23.440
+Vamos testar a pipeline.
+
+224
+00:17:25.210 --> 00:17:27.350
+Aliás, não vou testar a pipeline por completo.
+
+225
+00:17:27.370 --> 00:17:31.950
+Vamos testar somente a nível de edição.
+
+226
+00:17:32.540 --> 00:17:34.240
+Verificar se
+
+227
+00:17:35.100 --> 00:17:37.360
+o gate
+
+228
+00:17:38.030 --> 00:17:42.470
+está funcional ou não a partir de agora.
+
+229
+00:17:42.650 --> 00:17:45.950
+Faça uma edição na
+
+230
+00:17:47.010 --> 00:17:51.640
+SRC em algum arquivo que
+
+231
+00:17:53.750 --> 00:17:59.540
+esteja fora das barreiras arquiteturais
+
+232
+00:17:59.540 --> 00:18:04.080
+impostas e vamos ver o comportamento.
+
+233
+00:18:04.240 --> 00:18:08.760
+Vamos ver aí o que vai acontecer. Acontecer a partir de agora.
+
+234
+00:18:09.890 --> 00:18:15.230
+Bom, estamos aí. Vamos ver o que vai acontecer. Já está introduzindo.
+
+235
+00:18:18.110 --> 00:18:22.750
+E olha só, o gate está funcional. Detectou as duas violações.
+
+236
+00:18:22.930 --> 00:18:28.430
+Tivemos ali nosso exit 2, ou seja, gate vermelho.
+
+237
+00:18:28.470 --> 00:18:32.270
+E o comportamento observado foi: temos um bloco aqui.
+
+238
+00:18:32.550 --> 00:18:38.790
+Já mostrou exatamente as camadas, exatamente como eu havia pedido. O local.
+
+239
+00:18:39.690 --> 00:18:41.640
+E isso ocorreu. Então,
+
+240
+00:18:41.700 --> 00:18:45.860
+cada bloco ali trouxe exatamente aquilo que desejava — e
+
+241
+00:18:45.860 --> 00:18:51.400
+automaticamente já passou — para uma alta correção.
+
+242
+00:18:53.460 --> 00:18:58.980
+E agora nós temos aqui o teste concluído.
+
+243
+00:18:59.750 --> 00:19:02.710
+E somente se, caso, tenha ficado algum tipo de
+
+244
+00:19:02.710 --> 00:19:08.670
+dúvida se a LLM rodou ou não os nossos scripts,
+
+245
+00:19:08.890 --> 00:19:10.270
+a gente pode ver aqui.
+
+246
+00:19:10.810 --> 00:19:11.910
+No nosso shell command.
+
+247
+00:19:14.260 --> 00:19:15.300
+Que o check layer.
+
+248
+00:19:15.910 --> 00:19:19.290
+Agora está certinho. Então, exit zero.
+
+249
+00:19:19.830 --> 00:19:22.390
+E se a gente for um pouco mais acima,
+
+250
+00:19:22.910 --> 00:19:29.210
+nós temos aqui. Olha só. Após o processo de edição. O que aconteceu.
+
+251
+00:19:29.810 --> 00:19:32.690
+Rodou automaticamente o nosso Check Layer.
+
+252
+00:19:33.210 --> 00:19:34.690
+E aí, olha só.
+
+253
+00:19:35.290 --> 00:19:40.680
+O prompt que foi passado para o processo de autocorreção no princípio.
+
+254
+00:19:42.220 --> 00:19:46.080
+As dependências apontam para dentro, e aí eu dou aqui as camadas,
+
+255
+00:19:46.080 --> 00:19:48.240
+como que é o flow dos nossos dados.
+
+256
+00:19:49.770 --> 00:19:54.590
+Temos aqui o erro que ocorreu, tipo de erro,
+
+257
+00:19:54.710 --> 00:20:00.610
+a regra, o arquivo, o import, a direção, o
+
+258
+00:20:01.670 --> 00:20:05.010
+por que disso, como consertar,
+
+259
+00:20:05.010 --> 00:20:10.950
+e a camada que foi afetada juntamente com a subskill. Aqui, neste caso,
+
+260
+00:20:11.520 --> 00:20:14.620
+Foi tudo dentro da rota, porque foi algo programado.
+
+261
+00:20:14.720 --> 00:20:16.340
+E aí, com isso aqui, o que aconteceu?
+
+262
+00:20:16.560 --> 00:20:21.640
+A própria LLM já disparou o processo de self-correction,
+
+263
+00:20:21.740 --> 00:20:24.100
+de autocorreção, melhor dizendo.
+
+264
+00:20:24.420 --> 00:20:30.760
+É claro que este exemplo que a gente fez agora é algo muito sucinto.
+
+265
+00:20:30.760 --> 00:20:32.680
+O ideal é que a gente permaneça utilizando,
+
+266
+00:20:32.700 --> 00:20:34.100
+gere novas features e tudo mais,
+
+267
+00:20:34.240 --> 00:20:38.960
+para validar integralmente se tudo está ocorrendo como deveria ser.
+
+268
+00:20:40.030 --> 00:20:44.690
+A nível de demonstração. Para que vocês consigam expandir a mente de vocês.
+
+269
+00:20:44.830 --> 00:20:47.150
+E entender até onde a gente consegue chegar.
+
+270
+00:20:47.310 --> 00:20:49.730
+E a gente consegue ir muito mais longe do que isso.
+
+271
+00:20:49.970 --> 00:20:55.950
+Eu acho que é um excelente começo. Para que vocês consigam despertar o imaginário.
+
+272
+00:20:56.030 --> 00:21:00.050
+E começar a criar coisas novas. Beleza? Então é isso aí.
+

@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:02.410
+Olá pessoal, tudo bem?
+
+2
+00:00:02.550 --> 00:00:05.190
+No vídeo anterior a gente começou a organizar a
+
+3
+00:00:05.190 --> 00:00:07.450
+ideia de cache em aplicações com o IA.
+
+4
+00:00:07.590 --> 00:00:12.890
+A gente viu que o ponto, ele não é simplesmente deixar a aplicação mais rápida,
+
+5
+00:00:12.930 --> 00:00:15.710
+mas entender quando que uma chamada para um
+
+6
+00:00:15.710 --> 00:00:19.030
+modelo realmente precisa acontecer de novo. Agora,
+
+7
+00:00:19.030 --> 00:00:23.490
+a gente vai para a primeira peça prática desse raciocínio,
+
+8
+00:00:23.490 --> 00:00:27.390
+que é o hit, miss e o padrão cache aside.
+
+9
+00:00:28.110 --> 00:00:31.110
+E eu não quero transformar isso aqui numa aula básica de cache,
+
+10
+00:00:31.270 --> 00:00:35.090
+porque provavelmente você já possa ter uma ideia geral sobre isso,
+
+11
+00:00:35.150 --> 00:00:37.910
+dependendo de quanto tempo você trabalha aí na área.
+
+12
+00:00:38.030 --> 00:00:41.310
+Mas vale alinhar o conceito dentro do fluxo com o IA,
+
+13
+00:00:41.430 --> 00:00:43.790
+porque aqui o impacto é um pouco diferente.
+
+14
+00:00:44.290 --> 00:00:46.630
+Quando uma aplicação recebe uma requisição,
+
+15
+00:00:46.670 --> 00:00:51.370
+ela pode procurar primeiro se já existe uma resposta aproveitável no cache.
+
+16
+00:00:51.590 --> 00:00:54.310
+Se existe, nós temos um cache hit.
+
+17
+00:00:54.910 --> 00:01:00.390
+A aplicação retorna a resposta e não chama o modelo. Isso aí é importante.
+
+18
+00:01:00.730 --> 00:01:04.090
+O ganho não é só em alguns milissegundos a menos.
+
+19
+00:01:04.290 --> 00:01:08.090
+A gente evitou tokens, evitou latência de inferência,
+
+20
+00:01:08.190 --> 00:01:10.830
+a gente evitou dependência do provedor naquele
+
+21
+00:01:10.830 --> 00:01:13.610
+momento e reduziu uma chamada externa.
+
+22
+00:01:13.870 --> 00:01:18.550
+Agora, se a resposta não existe no cache, temos um cache miss.
+
+23
+00:01:18.770 --> 00:01:21.870
+Aí a aplicação segue o fluxo normal, chama o modelo.
+
+24
+00:01:22.330 --> 00:01:26.210
+Recebe a resposta, valida o resultado e se fizer sentido,
+
+25
+00:01:26.310 --> 00:01:29.950
+salva aquela resposta no cache para uma próxima vez.
+
+26
+00:01:30.590 --> 00:01:34.690
+Esse desenho é o que normalmente chamamos de cache aside.
+
+27
+00:01:35.010 --> 00:01:36.870
+A aplicação olha para o cache,
+
+28
+00:01:37.150 --> 00:01:39.370
+se encontrou, usa. Se não encontrou,
+
+29
+00:01:39.430 --> 00:01:43.650
+busca na fonte original e daí a gente grava no cache.
+
+30
+00:01:44.230 --> 00:01:47.770
+Trazendo para o nosso exemplo de analisador de tickets,
+
+31
+00:01:48.010 --> 00:01:49.990
+o fluxo ficaria mais ou menos assim.
+
+32
+00:01:50.170 --> 00:01:53.070
+O usuário envia uma mensagem. Antes de chamar IA,
+
+33
+00:01:53.190 --> 00:01:56.290
+a aplicação gera uma chave de cache para aquela entrada.
+
+34
+00:01:56.550 --> 00:02:01.190
+Se encontrar uma resposta válida, retorna. Se não encontrar, chama o modelo,
+
+35
+00:02:01.390 --> 00:02:06.630
+recebe a classificação do ticket, salva o resultado e devolve para o usuário.
+
+36
+00:02:07.230 --> 00:02:12.290
+Aparentemente é simples, só que aqui começa a parte arquitetural.
+
+37
+00:02:12.470 --> 00:02:13.970
+Em uma aplicação com IA,
+
+38
+00:02:14.090 --> 00:02:18.730
+o cache hit pode não ser apenas achei alguma coisa com o mesmo texto,
+
+39
+00:02:22.040 --> 00:02:26.940
+uma resposta que ainda faz sentido para esse fluxo. Por isso,
+
+40
+00:02:26.960 --> 00:02:30.580
+mesmo antes de falar de fingerprint com mais detalhes,
+
+41
+00:02:30.660 --> 00:02:34.140
+a gente já precisa ter essa preocupação na cabeça.
+
+42
+00:02:34.540 --> 00:02:37.440
+O cache hit precisa ser confiável.
+
+43
+00:02:37.620 --> 00:02:41.720
+Se ele não for confiável, ele vira uma otimização,
+
+44
+00:02:41.720 --> 00:02:47.300
+vamos dizer assim, muito perigosa. E o miss também não é só a ausência de dado.
+
+45
+00:02:47.500 --> 00:02:51.320
+Às vezes o dado existe, mas ele não deve ser usado.
+
+46
+00:02:51.580 --> 00:02:54.400
+Talvez o prompt mudou, talvez a regra mudou,
+
+47
+00:02:54.440 --> 00:02:59.960
+a resposta anterior, sei lá, ela tenha vindo ali com um nível de confiança baixo,
+
+48
+00:03:00.200 --> 00:03:05.040
+talvez aquele tipo de análise não possa mais ser utilizado. Então, na prática,
+
+49
+00:03:05.120 --> 00:03:10.780
+a aplicação pode tratar isso como um miss, mesmo tendo algo armazenado.
+
+50
+00:03:10.960 --> 00:03:13.940
+E esse ponto é importante porque muita gente
+
+51
+00:03:13.940 --> 00:03:16.840
+Pense em cache apenas como armazenamento,
+
+52
+00:03:16.980 --> 00:03:20.740
+mas em sistemas como o IA, cache também é uma decisão.
+
+53
+00:03:21.070 --> 00:03:25.390
+A aplicação precisa decidir se aquela resposta pode ser reutilizada
+
+54
+00:03:25.390 --> 00:03:28.830
+ou se é melhor chamar o modelo novamente. Então,
+
+55
+00:03:28.910 --> 00:03:34.360
+nesse primeiro momento, a gente tem que pensar na seguinte estrutura básica.
+
+56
+00:03:34.500 --> 00:03:38.080
+No hit, eu evito a chamada para IA.
+
+57
+00:03:38.180 --> 00:03:42.680
+No miss, eu chamo a IA e posso salvar o resultado. E no cache aside,
+
+58
+00:03:43.040 --> 00:03:47.440
+quem controla esse fluxo é a própria aplicação. Aí no próximo vídeo,
+
+59
+00:03:47.600 --> 00:03:50.640
+a gente vai completar essa base falando sobre TTL.
+
+60
+00:03:50.990 --> 00:03:54.110
+Respostas, stale e invalidação.
+
+61
+00:03:54.110 --> 00:03:57.770
+Porque encontrar algo no cache é só uma parte da história.
+
+62
+00:03:57.950 --> 00:04:03.410
+A outra parte é saber por quanto tempo aquilo ainda vai continuar confiável.
+

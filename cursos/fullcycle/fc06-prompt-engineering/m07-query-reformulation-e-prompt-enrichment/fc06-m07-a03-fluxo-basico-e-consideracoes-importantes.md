@@ -1,0 +1,67 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Prompt Engineering"
+modulo: "Query reformulation e prompt enrichment"
+aula: 3
+titulo: "Fluxo basico e considerações importantes"
+duracao: "05:35"
+status: transcrita
+conteudo_id: 16747
+video_id: "3d57977c-4c2a-4bc7-b379-3fb6d5ac8568"
+temas: []
+---
+
+# Fluxo basico e considerações importantes
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Prompt Engineering](../fc06-prompt-engineering.md) › [Query reformulation e prompt enrichment](fc06-m07-query-reformulation-e-prompt-enrichment.md)
+
+← [Necessidades para reformulação e enriquecimento de prompts](../m07-query-reformulation-e-prompt-enrichment/fc06-m07-a02-necessidades-para-reformulacao-e-enriquecimento.md) · [Query2Doc](../m07-query-reformulation-e-prompt-enrichment/fc06-m07-a04-query2doc.md) →
+
+## Resumo da plataforma
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Ent&atilde;o vamos entender agora, rapidamente, o fluxo bem b&aacute;sico que acontece nesse processo. Caso voc&ecirc; n&atilde;o tenha captado totalmente a ideia do que eu acabei de explicar, isso aqui ajuda a tangibilizar um pouco melhor. Vamos imaginar que o usu&aacute;rio faz uma solicita&ccedil;&atilde;o para a LLM, mas essa solicita&ccedil;&atilde;o n&atilde;o vai diretamente para a LLM que dar&aacute; a resposta final.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Ela primeiro vai para uma LLM respons&aacute;vel por enriquecer a solicita&ccedil;&atilde;o. Uma vez que essa solicita&ccedil;&atilde;o foi enriquecida, ela ser&aacute; enviada para o modelo que realmente vai responder &agrave; pergunta. Depois disso, a resposta final &eacute; retornada novamente para o usu&aacute;rio. Esse &eacute; apenas um fluxo b&aacute;sico para facilitar o entendimento.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Agora, por que estou falando de dois LLMs aqui? Porque, normalmente, quem enriquece a pergunta &eacute; um modelo menor, mais barato e mais r&aacute;pido, utilizado apenas para realizar esse tipo de processamento. J&aacute; o modelo que vai gerar a resposta final costuma ser um modelo mais robusto, que precisa ter acesso a mais dados ou a informa&ccedil;&otilde;es externas.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Ent&atilde;o temos essas duas etapas principais que formam esse fluxo. Um ponto importante para voc&ecirc; entender &eacute; que, dependendo da situa&ccedil;&atilde;o, existem casos em que &eacute; poss&iacute;vel armazenar em cache perguntas que s&atilde;o frequentemente feitas pelos usu&aacute;rios. Muitas pessoas fazem isso para economizar custos, o que pode fazer bastante sentido dependendo do contexto.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Nesse caso, a reformula&ccedil;&atilde;o pode ser baseada em palavras-chave. Quando voc&ecirc; percebe que o usu&aacute;rio fez determinadas perguntas contendo algumas palavras-chave espec&iacute;ficas, voc&ecirc; pode buscar essas informa&ccedil;&otilde;es em um cache. Se essas palavras existirem, &eacute; poss&iacute;vel concatenar algum contexto baseado nelas e gerar uma instru&ccedil;&atilde;o mais completa para a IA.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Dessa forma, voc&ecirc; elimina a necessidade de chamar um modelo para fazer o enriquecimento. Obviamente, o resultado n&atilde;o ser&aacute; t&atilde;o refinado quanto quando utilizamos um LLM para enriquecer a pergunta, mas voc&ecirc; economiza bastante em custo e tempo de processamento. Por isso, tudo depende do contexto em que voc&ecirc; est&aacute; trabalhando.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Sempre que eu vou criar qualquer coisa utilizando IA, a primeira coisa em que penso &eacute; quantas chamadas eu vou fazer ao modelo. Quanto mais chamadas forem feitas, mais caro o processo ficar&aacute; e tamb&eacute;m mais lento ele ser&aacute;. No desenvolvimento tradicional de APIs, estamos acostumados com respostas em 10, 20, 50 ou 150 milissegundos.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">No entanto, quando trabalhamos com IA, somente a etapa de enriquecimento j&aacute; pode levar tr&ecirc;s, quatro ou cinco segundos. A gera&ccedil;&atilde;o da resposta final pode levar at&eacute; 60 segundos. Ou seja, a arquitetura e a forma de trabalhar mudam completamente quando utilizamos IA.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Quanto menos camadas voc&ecirc; tiver nesse processo, melhor, porque o sistema tende a ficar mais r&aacute;pido e mais barato. Isso significa que voc&ecirc; n&atilde;o precisa necessariamente utilizar um LLM para fazer enriquecimento em todos os casos. Tamb&eacute;m n&atilde;o precisa chamar um LLM sempre que tiver perguntas frequentes.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Voc&ecirc; pode capturar determinados padr&otilde;es de pergunta ou palavras-chave e buscar respostas em um cache j&aacute; preparado, retornando esse resultado diretamente em vez de processar tudo novamente. Essa &eacute; uma das estrat&eacute;gias mais importantes para evitar uma abordagem ing&ecirc;nua de chamar o modelo a todo momento.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Toda vez que voc&ecirc; chama um modelo, existe mais lat&ecirc;ncia e mais custo. Por isso, &eacute; importante pensar cuidadosamente na arquitetura da solu&ccedil;&atilde;o. O enriquecimento &eacute; importante porque muitas vezes ele ajuda o usu&aacute;rio a fazer apenas uma pergunta para obter a resposta correta.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Se o usu&aacute;rio precisar perguntar novamente, isso significa mais tokens e mais custo. Muitas vezes vale mais a pena investir no enriquecimento da pergunta para garantir que a resposta seja adequada logo na primeira tentativa. E quando falo usu&aacute;rio, isso pode ser outra IA, uma integra&ccedil;&atilde;o entre sistemas ou qualquer outro tipo de consumidor da API.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">O que precisamos, muitas vezes, s&atilde;o informa&ccedil;&otilde;es suficientes para responder corretamente. Quando n&atilde;o temos essas informa&ccedil;&otilde;es, precisamos repetir a busca ou executar um retry, e isso acaba gerando mais consumo de tokens e mais custo. Por isso, esse processo costuma ser subestimado.</span></p>
+
+<p dir="ltr" style="text-align:justify"><span style="background-color:transparent; color:rgb(0, 0, 0); font-family:arial,sans-serif; font-size:13pt">Tamb&eacute;m &eacute; importante entender que n&atilde;o existe apenas esse tipo de intercepta&ccedil;&atilde;o. Existem intercepta&ccedil;&otilde;es de seguran&ccedil;a, intercepta&ccedil;&otilde;es antes da execu&ccedil;&atilde;o de uma ferramenta, depois da execu&ccedil;&atilde;o de uma ferramenta, antes de chamar o modelo e depois de chamar o modelo. Ou seja, n&atilde;o &eacute; algo simples, mas tudo come&ccedil;a com esse tipo de abordagem.</span></p>
+
+<div>&nbsp;</div>
+
+## Transcrição
+
+**[00:01]** Bom, pessoal, então vamos entender agora aqui, rapidamente, o fluxo bem básico que acontece nesse processo. Então, somente caso você não tenha pegado a ideia, inclusive o que eu acabei de passar, eu acho que isso aqui consegue tangibilizar um pouquinho mais. Então, vamos imaginar que o user faz uma solicitação para a LLM, mas essa solicitação não cai para a LLM, que vai dar a resposta final. Ela cai pra uma LLM que vai enriquecer a solicitação dele. Uma vez que essa solicitação foi enriquecida, essa solicitação vai ser enviada pro LLM, pro modelo que realmente vai responder a pergunta. E daí... você vai passar a pergunta de novo para o usuário. Obviamente que isso é um fluxo básico. Agora, por que eu estou falando de dois LLMs aqui? Eu estou falando de dois porque, normalmente, quem enriquece a pergunta é um modelo, normalmente menor, mais barato, mais rápido, para conseguir fazer esse tipo de coisa.
+
+**[01:04]** E, normalmente, o modelo para fazer esse tipo de solicitação é um modelo que você realmente precisa ter mais dados e ser mais bem treinado, ou com informações de acesso externo e tudo mais. Então, a gente tem essas duas etapas principais que fazem com que a gente tenha esse fluxo. Agora, um ponto importante aqui para você entender, é que, dependendo da situação, há casos que você pode cachear perguntas que são normalmente feitas pelo usuário. Tem muita gente que, para economizar, e faz todo sentido dependendo do contexto, Essa reformulação pode ser baseada, por exemplo, em palavras-chave. Então, quando você percebe que o usuário fez determinadas perguntas com algumas palavras-chave que tem naquela instrução que ele manda, o que você pode fazer? Você pode buscar em algum cache. Quando essas palavras existem, você pode concatenar algo ali dentro baseado naquelas palavras-chave e colocar alguns contextos para tentar gerar mais informação para a IA, e daí você elimina a chamada de um modelo, mas, obviamente, você não vai ter um enriquecimento tão mais bem feito do que passando essa informação para o LLM. Por outro lado, você economiza muito.
+
+**[02:37]** Então, realmente vai depender do contexto que você está. Então, toda vez que eu vou criar qualquer coisa com o IA, a primeira coisa que eu preciso pensar é quantas chamadas eu vou fazer no modelo. Porque quanto mais chamada eu fizer, mais caro vai ficar, mas também mais lento vai ficar. A gente está muito acostumado, no dia a dia, a desenvolver APIs onde a gente tem requisições que se resolvem em 20 milissegundos, em 10 milissegundos, 50, 150 milissegundos, não interessa. E muitas vezes, somente para esse enriquecimento aqui, a gente já tem 3, 4, 5 segundos. Para gerar a resposta final, a gente tem 60 segundos. Então, É uma arquitetura e é uma forma tão diferente de trabalhar quando você está utilizando IA nos dias de hoje que o jogo muda, né? Então, quanto menos camadas você tiver, é melhor porque vai ser mais rápido e mais barato ali no final das contas. Então, não necessariamente você precisa para enriquecimento sempre um LLM. Não necessariamente você precisa sempre chamar LLM se você está fazendo perguntas e respostas frequentes. Você pode simplesmente capturar aquelas palavras ou aquele tipo de pergunta e buscar num cache pronto e trazer esse tipo de resultado ao invés de processar tudo novamente. Então, eu acho que isso é uma das coisas mais importantes que você pode fazer para não ter uma atitude, vamos dizer assim, ingênua de querer fazer chamada para o modelo a todo momento. Toda vez que você chamar, é mais latência e mais custo. Então, pense sempre bem como trabalhar, e por isso que enriquecimento é importante, porque muitas vezes o enriquecimento vai fazer o usuário perguntar apenas uma vez.
+
+**[04:33]** Se o usuário tiver que perguntar mais outra vez, é mais dinheiro, é mais token. Então, eu prefiro, às vezes, investir no enriquecimento para garantir que eu tenha o trabalho feito. E quando eu falo usuário, pode ser outra IA perguntando, pode ser integrações de sistemas, não interessa. O que a gente precisa, muitas vezes, são informações, e se a gente não tem informação suficiente, a gente vai ter que refazer essa busca, a gente vai ter que fazer um retry. E aí, nesse caso, a gente vai gastando, gastando, gastando. Então, esse processo acaba sendo sempre muito subestimado porque a gente tem que interceptar, tá? E você vai perceber que a gente não tem somente esses tipos de interceptação. A gente tem interceptações de segurança, a gente tem interceptações antes de executar uma ferramenta, depois de uma ferramenta, antes de chamar o modelo, depois de chamar o modelo.
+
+**[05:26]** Então, não é simples, mas começa por aqui, nesse tipo de aspecto. Beleza? Então, vamos nessa!
+
+---
+
+← [Necessidades para reformulação e enriquecimento de prompts](../m07-query-reformulation-e-prompt-enrichment/fc06-m07-a02-necessidades-para-reformulacao-e-enriquecimento.md) · [Query2Doc](../m07-query-reformulation-e-prompt-enrichment/fc06-m07-a04-query2doc.md) →

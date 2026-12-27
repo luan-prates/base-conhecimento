@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:01.350 --> 00:00:25.530
+Bom, pessoal, vamos lá então, tá? Então, estávamos falando, né? Estamos falando de diagramas Mermaid, e aqui a gente tem o nosso primeiro tipo de diagrama, tá? É chamado de flowchart, que no final das contas é um fluxograma. Então, somente pra deixar bem claro e resumido, o que que isso significa? Ele vai representar pra gente fluxos de decisão, etapas e caminhos alternativos,
+
+2
+00:00:25.530 --> 00:00:53.590
+vai ser ideal para mostrar lógica de processos e pipelines, ele vai ser muito útil em documentação de sistemas, API e automações. Então, olha só que interessante, pessoal, eu tenho um fluxo aqui que é verificar a chave do cara para o nosso Rate Limiter. Então, eu vou verificar a chave, vou verificar qual Storage Mode que a gente tem aqui, e eu posso ter Redis ou posso ter Memory. Se for Redis, eu vou usar um script Lua,
+
+3
+00:00:53.590 --> 00:01:17.810
+Se for Memory, eu vou trabalhar com o Mutex. Se for usar Script Lua, eu vou usar o EvalChar para fazer atomicidade. Se for Memory, eu vou trabalhar com LocalMap. Se for o Redis, ele vai ser com Redis State, ele vai armazenar o estado no Redis. E aqui vai ser dentro do processo. Aqui é compartilhado, e aqui isolado, e aqui a gente tem a decisão
+
+4
+00:01:17.810 --> 00:01:40.910
+baseado no Storage Mode que a gente teve. Então, se você perceber, ele é bem simples de se ver, ele é bem tranquilo. Se você coloca o código dele, fica bem simples de você conseguir entender de forma geral. Então, esse é o nosso primeiro tipo de diagrama, de formato de diagrama que a gente tem.
+
+5
+00:01:40.910 --> 00:02:05.580
+um outro diagrama, né, e aí eu já não sei se todo mundo gosta. Eu sempre gostei, de forma geral, e tinha uma época que a gente usava muito mais, e eu acho que pela complexidade, às vezes, de ficar montando esse diagrama, ou tendo que pegar softwares para fazer e trabalhar com ML e tudo mais, e muita gente tem medo de a gente querer voltar para aquela época onde tudo tinha que ter tudo,
+
+6
+00:02:05.580 --> 00:02:35.470
+eu acho que agora as coisas ficam um pouco mais fáceis, tá? Então, a gente tem o Sequence Diagram, que é o diagrama de sequência. Então, o que ele faz? Na realidade, ele mostra a troca de mensagens entre os componentes ao longo do tempo. Ele é excelente para a gente visualizar chamadas entre os serviços, APIs, banco de dados, ajuda a gente a identificar as dependências e os gargalos de comunicação. Então, se você olhar aqui, galera, olha que interessante. Eu tenho um client que faz um HTTP request, né? Quando chega o HTTP request, ele vai bater no meu middler,
+
+7
+00:02:35.470 --> 00:03:05.020
+Esse meu middler vai verificar, vai ter um contexto, que é porque a gente está falando de goal, e depois eu tenho a chave. Baseado nisso, ele vai mandar pra gente pro rate limiter, o rate limiter vai ler e vai alterar o estado do nosso storage e vai retornar o estado que aquilo está naquele momento. E aí ele vai decidir se ele deve, no final das contas, negar ou não. Então, a decision volta pra cá.
+
+8
+00:03:05.020 --> 00:03:19.530
+Entendeu? E aqui é o interessante, ó. Se for true, vai cair a decisão e vai pra cá. Agora eu tenho outro aspecto aqui, né? Se essa decisão for ok, o que vai acontecer? Simplesmente vai continuar
+
+9
+00:03:19.700 --> 00:03:39.880
+o nosso processamento e a gente vai ter o response HTTP com os headers que acaba acontecendo. Dependendo da decisão, se for falso, o que vai acontecer? Ele vai dar um add retry after e vai retornar ali pro request HTTP 1429 falando que é too many requests.
+
+10
+00:03:39.880 --> 00:04:08.630
+Então, perceba que, olha que interessante, eu tenho duas alternativas que podem acontecer aqui para mim. Adicionar o headers, caso de true, e caso ao contrário, ele retorna o 429. Então, esse aqui é um diagrama de sequência bem legal. E o que é esse handler aqui, Wesley? Aqui, provavelmente, é o controller que acaba sendo chamado quando ele recebe a chamada HTTP. Ele vai executar um handler, que é um controller, no final das contas,
+
+11
+00:04:08.630 --> 00:04:31.920
+para retornar e executar as nossas regras de negócio, chamar os bancos de dados ao pontapé inicial. Mas o interessante é que a gente tem toda essa parte do middleware, do rate limiter, do storage, para fazer todas essas verificações. Beleza? Então, isso aqui é um diagrama de sequência aqui no final dos pontos. Para esse vídeo não ficar grande, no próximo vídeo a gente vai falar de outros diagramas também.
+

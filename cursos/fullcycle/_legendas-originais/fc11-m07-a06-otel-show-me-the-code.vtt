@@ -1,0 +1,610 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:03.720
+E agora, pessoal, tem aquela parte do Show Me the Code, né?
+
+2
+00:00:03.760 --> 00:00:07.560
+Como que foi feito isso? E para ficar mais fácil de a gente olhar,
+
+3
+00:00:07.620 --> 00:00:11.600
+no final das contas, eu vou mostrar isso de trás para frente,
+
+4
+00:00:11.740 --> 00:00:15.160
+porque vai ficar mais fácil para que você consiga entender,
+
+5
+00:00:15.440 --> 00:00:19.820
+tá? Então, o que eu quero pegar? Eu quero pegar essa nossa classe do RegPipeline,
+
+6
+00:00:20.000 --> 00:00:26.210
+que no final das contas é ela que vai fazer a montagem desse...
+
+7
+00:00:26.430 --> 00:00:31.230
+É nela que a gente vai escolher o que a gente quer colocar como telemetria.
+
+8
+00:00:31.510 --> 00:00:33.750
+Então, a primeira coisa que eu quero que você olhe, tá?
+
+9
+00:00:33.990 --> 00:00:36.970
+É que eu tenho um Observability Setup, Tracing, tá?
+
+10
+00:00:37.030 --> 00:00:39.610
+Mas depois a gente vai ver que a gente tem esse arquivo de Observability,
+
+11
+00:00:39.730 --> 00:00:42.690
+tá? Aí, tudo igual por enquanto, né? Então,
+
+12
+00:00:42.690 --> 00:00:46.370
+eu tenho o Chat Model, o Planner, o Reranker, a parte do Answer,
+
+13
+00:00:46.510 --> 00:00:48.790
+tudo que a gente já tinha. E aqui, né?
+
+14
+00:00:48.910 --> 00:00:54.370
+A nossa função, o nosso método para a gente executar o Pipeline,
+
+15
+00:00:54.470 --> 00:00:58.250
+tá? Agora, uma coisa que é interessante é as coisas.
+
+16
+00:00:58.850 --> 00:01:03.310
+Request ID foi gerado com UUID, o Timings, a gente usou aqui um Pipeline Timings,
+
+17
+00:01:03.310 --> 00:01:04.850
+depois você vai dar uma olhada sobre isso.
+
+18
+00:01:05.770 --> 00:01:09.130
+E o Usage, que é o Usage Metadata Callback Handler,
+
+19
+00:01:09.230 --> 00:01:12.630
+onde a gente pega os dados da Langchain,
+
+20
+00:01:13.310 --> 00:01:17.290
+e consegue meio que adaptar para a resposta do resultado que a gente quer.
+
+21
+00:01:17.970 --> 00:01:20.610
+Então, o que acontece é o seguinte, se você perceber,
+
+22
+00:01:20.750 --> 00:01:23.550
+e pessoal, obviamente, isso aqui é um código de exemplo,
+
+23
+00:01:23.750 --> 00:01:27.350
+e o que eu quero mais pontuar nesse código é cada pedaço.
+
+24
+00:01:27.490 --> 00:01:29.590
+Então, se você olhar, eu tenho um try aqui,
+
+25
+00:01:29.750 --> 00:01:34.710
+e eu tenho aqui no Python, a gente usa muito um context manager, que a gente chama,
+
+26
+00:01:34.710 --> 00:01:37.510
+que a gente utiliza o with. O with é com,
+
+27
+00:01:37.670 --> 00:01:40.290
+e eu tenho um underline step, que é um passo.
+
+28
+00:01:40.730 --> 00:01:43.830
+Então, nesse passo eu pego o timing, ou seja,
+
+29
+00:01:44.010 --> 00:01:47.310
+o momento que esse negócio, que esse cara começou nesse step,
+
+30
+00:01:47.530 --> 00:01:50.870
+o tempo total de milissegundos,
+
+31
+00:01:50.970 --> 00:01:54.830
+e eu estou falando que ele vai entrar num pipeline span,
+
+32
+00:01:55.090 --> 00:01:57.110
+e isso aqui vai ser no final das contas
+
+33
+00:01:57.110 --> 00:02:02.390
+uma variável que a gente criou lá no nosso observability,
+
+34
+00:02:02.410 --> 00:02:06.870
+ali nas partes de configuração. Basicamente, é uma constante aqui,
+
+35
+00:02:07.030 --> 00:02:10.680
+então esse cara aqui como um span, que é aquele pedaço.
+
+36
+00:02:11.280 --> 00:02:13.060
+Dentro desse span, o que eu vou falar?
+
+37
+00:02:13.860 --> 00:02:16.100
+Utilizando a nossa biblioteca de observabilidade,
+
+38
+00:02:16.100 --> 00:02:18.660
+que é baseada no SDK do OpenTelemetry,
+
+39
+00:02:18.720 --> 00:02:23.120
+eu quero setar alguns atributos no span que a gente está,
+
+40
+00:02:23.300 --> 00:02:26.840
+o span atual, e eu vou falar que o request ID foi esse,
+
+41
+00:02:26.980 --> 00:02:31.800
+o feature name foi esse, o tenant foi esse, o product foi esse, e useRerank,
+
+42
+00:02:31.940 --> 00:02:34.960
+e aqui a gente tem o true ou false aqui no final das contas.
+
+43
+00:02:35.020 --> 00:02:37.890
+E aqui... eu mando ele executar, ou seja,
+
+44
+00:02:38.010 --> 00:02:41.430
+aqui é o nosso pipeline normal aqui rodando,
+
+45
+00:02:41.490 --> 00:02:44.630
+e aqui eu tenho outra parte de observabilidade,
+
+46
+00:02:44.650 --> 00:02:47.130
+que é os set attributes agora, que eu tenho,
+
+47
+00:02:47.210 --> 00:02:49.490
+tem the answer, precisa de clarification,
+
+48
+00:02:49.950 --> 00:02:52.970
+quantas fontes ele encontrou,
+
+49
+00:02:53.030 --> 00:02:55.830
+então perceba que eu estou colocando tudo isso no meu...
+
+50
+00:02:58.670 --> 00:03:00.870
+dentro desse meu span. Ou seja,
+
+51
+00:03:01.050 --> 00:03:04.390
+Essas informações são úteis para fazer sentido de que eu tenho esse span.
+
+52
+00:03:04.870 --> 00:03:06.150
+Caso eu tenha algum problema,
+
+53
+00:03:06.350 --> 00:03:12.630
+eu coloco aqui como exceção com os erros e tudo mais aqui para a gente.
+
+54
+00:03:13.950 --> 00:03:19.590
+E depois disso, eu tenho aqui, mas isso é muito mais para debug,
+
+55
+00:03:19.810 --> 00:03:22.690
+que é onde eu tenho o build model usage, a gente já tinha esse cara.
+
+56
+00:03:24.650 --> 00:03:28.550
+E aqui para a gente fazer o log. E agora, o que acontece?
+
+57
+00:03:28.970 --> 00:03:32.630
+Se você perceber, tudo que é de rodar o pipeline,
+
+58
+00:03:33.010 --> 00:03:37.330
+ele vai gerar esse span grandão aqui para a gente com essas informações.
+
+59
+00:03:37.570 --> 00:03:41.370
+E perceba que essa informação é uma informação mais de alto nível.
+
+60
+00:03:42.130 --> 00:03:48.390
+Porém, quando a gente entra para a execução, aí a gente tem vários passos, certo?
+
+61
+00:03:48.610 --> 00:03:53.550
+E aí a gente entra nesses passos. Então, o primeiro passo aqui, o step.
+
+62
+00:03:54.060 --> 00:03:57.820
+onde a gente tem aqui o query planning aqui que eu quero. Ou seja,
+
+63
+00:03:58.000 --> 00:04:01.820
+o query planning acaba virando um passo aqui para mim,
+
+64
+00:04:01.900 --> 00:04:04.920
+onde eu falo o que eu tenho como atributo nele.
+
+65
+00:04:05.020 --> 00:04:11.860
+Eu tenho o tamanho da pergunta, a pergunta normalizada,
+
+66
+00:04:11.940 --> 00:04:15.720
+o tipo de documento, os planos, os termos exatos e tudo mais.
+
+67
+00:04:15.860 --> 00:04:21.740
+Então, foi nesse step aqui. Aí, no meio de toda essa história aqui, eu tenho...
+
+68
+00:04:23.590 --> 00:04:26.690
+a pergunta se precisa de clarificação e tudo mais,
+
+69
+00:04:26.930 --> 00:04:30.270
+tem os filtros, etc. Aí eu entro em outro passo,
+
+70
+00:04:30.490 --> 00:04:32.650
+que é o retrieval em milissegundos,
+
+71
+00:04:32.690 --> 00:04:36.550
+onde eu falo que ele é de um span chamado de retrieval.
+
+72
+00:04:37.090 --> 00:04:39.890
+E aqui eu mostro os chunks que ele conseguiu pegar,
+
+73
+00:04:40.050 --> 00:04:43.650
+os filtros que ele conseguiu utilizar e tudo mais. Se teve re-rank,
+
+74
+00:04:43.830 --> 00:04:47.370
+ele vai trazer aqui e vai fazer o step do re-rank,
+
+75
+00:04:47.490 --> 00:04:50.590
+quais foram os chunks selecionados por re-rank.
+
+76
+00:04:51.310 --> 00:04:55.240
+Então... Aí tem as nossas perguntas normais e basicamente
+
+77
+00:04:55.240 --> 00:05:00.060
+eu tenho outro passo que é o Answer Generation, né? Que,
+
+78
+00:05:00.200 --> 00:05:01.340
+no final das contas,
+
+79
+00:05:01.360 --> 00:05:04.880
+ele vai trazer aqui para a gente qual modelo e
+
+80
+00:05:04.880 --> 00:05:07.600
+os dados de utilização que a gente já tinha,
+
+81
+00:05:07.680 --> 00:05:11.360
+né? Aqueles dados que vêm do nosso Langchain, certo? Então,
+
+82
+00:05:11.440 --> 00:05:14.600
+se você perceber aqui no final das contas,
+
+83
+00:05:14.600 --> 00:05:18.660
+a nossa aplicação está meio que exatamente da forma como ela estava.
+
+84
+00:05:19.210 --> 00:05:25.550
+A principal diferença é que entre uma etapa e outra, eu entrei com esse with step.
+
+85
+00:05:25.870 --> 00:05:30.060
+E no final das contas, ele vai dar um nome para um span, certo?
+
+86
+00:05:30.640 --> 00:05:34.440
+E vai pegar esses resultados, por exemplo, aqui no query plan depois do invoke,
+
+87
+00:05:34.680 --> 00:05:40.280
+e vai guardar essas informações dentro desse pedacinho, né?
+
+88
+00:05:41.080 --> 00:05:42.480
+Informação. E com isso,
+
+89
+00:05:42.540 --> 00:05:47.380
+eu consigo ver passo a passo do que está acontecendo na minha aplicação.
+
+90
+00:05:47.720 --> 00:05:50.520
+Então, por que eu estava querendo mostrar isso de trás para frente?
+
+91
+00:05:50.700 --> 00:05:53.460
+Porque agora que você olha o if-tap,
+
+92
+00:05:53.620 --> 00:05:56.740
+acaba ficando um pouco mais fácil de você conseguir entender,
+
+93
+00:05:56.960 --> 00:06:00.260
+porque cada passo eu estou registrando o nome dele,
+
+94
+00:06:00.360 --> 00:06:04.440
+baseado no tempo que iniciou aquela execução, para eu ter a linha do tempo,
+
+95
+00:06:04.580 --> 00:06:08.340
+e com o nome que eu acabei dando. Agora,
+
+96
+00:06:08.380 --> 00:06:12.140
+se eu chegar nessa parte aqui de nome, eu vou entrar aqui em Observability.
+
+97
+00:06:12.880 --> 00:06:18.300
+E esse arquivo aqui, apesar de ele ser grande... É um arquivo assim,
+
+98
+00:06:18.360 --> 00:06:20.420
+como se fosse uma espécie de uma abstração
+
+99
+00:06:20.420 --> 00:06:23.980
+para organizar a utilização do OpenTelemetry. Se você olhar aqui,
+
+100
+00:06:24.100 --> 00:06:27.020
+eu tenho a utilização do SDK do OpenTelemetry.
+
+101
+00:06:27.040 --> 00:06:30.180
+A minha ideia aqui não é dar aula de OpenTelemetry nem aula de Python,
+
+102
+00:06:30.380 --> 00:06:33.060
+mas eu queria trazer os conceitos que a gente está utilizando.
+
+103
+00:06:33.380 --> 00:06:37.360
+Então, para ficar mais fácil lá naquele RegPipeline, o que eu fiz?
+
+104
+00:06:37.460 --> 00:06:40.820
+Eu tenho várias constantes aqui que me ajudam.
+
+105
+00:06:40.840 --> 00:06:45.940
+Então, eu tenho o tracerName, app.reg, o OTLP, o OpenTelemetry,
+
+106
+00:06:46.000 --> 00:06:50.340
+que eu tenho aqui, é OTLP, que é o que a gente chama de OpenTelemetry,
+
+107
+00:06:50.400 --> 00:06:54.340
+o exporter aqui. E aqui eu tenho os nomes dos spans. Então,
+
+108
+00:06:54.380 --> 00:06:56.620
+eu tenho o nome da pipeline, o query planning span,
+
+109
+00:06:56.880 --> 00:07:00.420
+eu tenho o retrieval span, span re-ranking,
+
+110
+00:07:00.420 --> 00:07:03.540
+o answer generation. Então, para cada cara desse aqui,
+
+111
+00:07:03.680 --> 00:07:06.460
+para que eu não precisasse ficar digitando dessa forma,
+
+112
+00:07:06.660 --> 00:07:10.260
+eu deixei tudo nesse arquivo. Então, esse arquivo define muito mais, né?
+
+113
+00:07:10.360 --> 00:07:12.670
+Como que vai ser um nome... dos dados,
+
+114
+00:07:12.850 --> 00:07:15.310
+dos atributos que vão aparecer dentro do span.
+
+115
+00:07:15.490 --> 00:07:18.630
+Então, request ID, feature, tenancy, product. Então,
+
+116
+00:07:18.670 --> 00:07:21.710
+perceba se você olhar, ele está totalmente nested, né?
+
+117
+00:07:21.810 --> 00:07:24.730
+Ele tem uma hierarquia utilizando os pontos, né?
+
+118
+00:07:24.750 --> 00:07:28.150
+Então, app.tenant, app.userRerank, né?
+
+119
+00:07:28.150 --> 00:07:32.870
+E assim vai seguindo. E aqui tem algo que é importante falar, tá?
+
+120
+00:07:32.990 --> 00:07:36.450
+Existe algo que é chamado de GNI Semantic Conventions, tá?
+
+121
+00:07:36.550 --> 00:07:39.190
+São nomes que já estão sendo utilizados, tá?
+
+122
+00:07:40.080 --> 00:07:42.240
+que essas ferramentas já sabem ler,
+
+123
+00:07:42.300 --> 00:07:45.760
+que é o GenAI Request Model, GenAI Response Model,
+
+124
+00:07:45.980 --> 00:07:51.640
+GenAI Usage Input Tokens e Output Tokens. E daí o Duration,
+
+125
+00:07:51.640 --> 00:07:56.180
+Attribute, Setup Tracing, basicamente é setup da aplicação. Então,
+
+126
+00:07:56.260 --> 00:07:59.460
+eu estou criando um Trace Provider, falando qual é o nome do serviço,
+
+127
+00:07:59.540 --> 00:08:02.140
+falando que eu quero trabalhar com o Spam,
+
+128
+00:08:02.140 --> 00:08:07.720
+estou falando qual é o Provider do Spam Processor que eu vou ter.
+
+129
+00:08:08.040 --> 00:08:11.540
+E aqui é como que eu defino aquele span,
+
+130
+00:08:11.760 --> 00:08:14.820
+aquele with span, onde eu recebo o nome desse cara,
+
+131
+00:08:14.980 --> 00:08:19.480
+ele pega onde que ele começou, certo?
+
+132
+00:08:19.720 --> 00:08:22.980
+E aí ele executa. E caso eu tenha algum problema,
+
+133
+00:08:23.200 --> 00:08:26.600
+aqui é o que acontece caso tenha um erro. O erro, nesse caso aqui,
+
+134
+00:08:26.700 --> 00:08:31.620
+acabou caindo naquele momento. Então, é basicamente isso. Então,
+
+135
+00:08:31.660 --> 00:08:33.180
+aqui é como que eu seto um atributo.
+
+136
+00:08:34.100 --> 00:08:36.420
+Como que eu crio um spam processor,
+
+137
+00:08:36.480 --> 00:08:39.740
+basicamente são abstrações simples de forma geral.
+
+138
+00:08:39.880 --> 00:08:43.460
+Mas o ponto principal que eu quero trazer aqui para você é,
+
+139
+00:08:43.580 --> 00:08:47.920
+utilizando o OpenTelemetry eu consigo colocar passo a passo
+
+140
+00:08:47.920 --> 00:08:51.020
+o que eu quero medir com esses dados de telemetria.
+
+141
+00:08:51.140 --> 00:08:56.140
+E é interessante que é importante você saber que isso não é algo novo.
+
+142
+00:08:56.530 --> 00:08:58.510
+Vamos dizer, é novo em relação à IA,
+
+143
+00:08:58.650 --> 00:09:03.150
+o OpenTelemetry trabalhar com IA e ter esses dados mais nativos,
+
+144
+00:09:03.190 --> 00:09:05.250
+mas o OpenTelemetry sempre foi utilizado,
+
+145
+00:09:05.270 --> 00:09:10.910
+era um dos projetos mais famosos da CNCF, então é um projeto que,
+
+146
+00:09:10.930 --> 00:09:13.770
+se você já trabalha com aplicações e já
+
+147
+00:09:13.770 --> 00:09:15.910
+trabalhou com ou trabalha com observabilidade,
+
+148
+00:09:15.970 --> 00:09:19.950
+o OpenTelemetry não é uma novidade. Agora, a novidade, entre aspas,
+
+149
+00:09:19.950 --> 00:09:23.030
+é a entrada da IA dentro do...
+
+150
+00:09:23.260 --> 00:09:28.340
+OpenTelemetry e a gente seguir os mesmos conceitos. Para cada etapa que faz sentido,
+
+151
+00:09:28.600 --> 00:09:33.120
+Eu consigo medir aquela etapa para que eu consiga entender
+
+152
+00:09:33.120 --> 00:09:36.840
+onde estão os problemas que estão ocorrendo na minha aplicação. Fechou?
+

@@ -1,0 +1,670 @@
+WEBVTT
+
+1
+00:00:01.100 --> 00:00:06.400
+Pessoal, bem-vindos. Na aula passada nós exploramos como construir um cliente H2A.
+
+2
+00:00:06.500 --> 00:00:08.240
+Agora vamos inverter os papéis.
+
+3
+00:00:08.240 --> 00:00:11.060
+Vamos construir o nosso próprio servidor H2A do absoluto zero.
+
+4
+00:00:11.660 --> 00:00:17.520
+E nesta demonstração veremos primeiro o protocolo no braço, puro.
+
+5
+00:00:18.260 --> 00:00:23.500
+E depois aplicaremos a abstração oficial do SDK, plugado a uma LLM real.
+
+6
+00:00:24.590 --> 00:00:27.930
+Bem, aula de laboratório, essa agenda é muito prática.
+
+7
+00:00:27.970 --> 00:00:29.870
+A gente vai ver como construir um servidor H2A.
+
+8
+00:00:30.780 --> 00:00:34.500
+Com uma implementação primeiro minimalista,
+
+9
+00:00:34.580 --> 00:00:39.300
+Vamos entender o ciclo de vida inegociável de uma task na versão 1.0,
+
+10
+00:00:39.500 --> 00:00:44.760
+Depois vamos subir o nível utilizando o TaskUpdater oficial do SDK e
+
+11
+00:00:44.760 --> 00:00:49.100
+Por fim testaremos tudo isso usando nossa interface visual simulando o cliente real.
+
+12
+00:00:50.340 --> 00:00:52.460
+Então, para o servidor H8Way ser válido,
+
+13
+00:00:52.560 --> 00:00:54.800
+Ele não pode simplesmente devolver uma string,
+
+14
+00:00:55.020 --> 00:00:58.960
+Ele tem uma responsabilidade contratual de gerenciar o estado da tarefa.
+
+15
+00:00:59.650 --> 00:01:02.970
+Então, como veremos nesse código minimalista,
+
+16
+00:01:02.990 --> 00:01:07.750
+Precisamos avisar que recebemos a task, sinalizar que estamos trabalhando,
+
+17
+00:01:07.870 --> 00:01:09.590
+Acionar a inteligência artificial,
+
+18
+00:01:09.970 --> 00:01:13.250
+Anexar o artefato resultante e declarar o fechamento.
+
+19
+00:01:15.320 --> 00:01:20.620
+Escrever todos aqueles eventos em queue e na mão é cansativo e sujeita a erros.
+
+20
+00:01:20.840 --> 00:01:26.700
+E o SDK versão 1.1 nos dá a classe TaskUpdated.
+
+21
+00:01:27.230 --> 00:01:30.430
+E abstraem os eventos do protocolo e nos deixam focar apenas
+
+22
+00:01:30.430 --> 00:01:33.690
+Na lógica de negócios e na chamada da nossa IA.
+
+23
+00:01:34.530 --> 00:01:40.870
+Resumindo, as chamadas de estado em .startWork, .addArtifact e .complete.
+
+24
+00:01:43.340 --> 00:01:49.230
+Vamos então para o código, tá bom? Vamos lá.
+
+25
+00:01:50.930 --> 00:01:53.990
+Aqui, pessoal, aqui
+
+26
+00:01:56.430 --> 00:02:00.000
+É o seguinte, vamos lá. Então...
+
+27
+00:02:01.740 --> 00:02:06.480
+Para essa primeira demonstração, nós criamos o que chamamos de servidor minimalista.
+
+28
+00:02:06.500 --> 00:02:08.040
+Ele é basicamente um servidor de eco.
+
+29
+00:02:08.500 --> 00:02:11.960
+Ele pega o seu texto e devolve em letras maiúsculas.
+
+30
+00:02:11.960 --> 00:02:14.180
+Não tem inteligência artificial aqui ainda.
+
+31
+00:02:14.500 --> 00:02:18.640
+O foco absoluto nesse momento é entender puramente o encanamento,
+
+32
+00:02:18.640 --> 00:02:22.260
+A estrutura, a base, o pipeline, no caso, do protocolo.
+
+33
+00:02:22.980 --> 00:02:29.500
+Então, vamos aqui na 143. Vamos descer aqui um pouquinho.
+
+34
+00:02:40.650 --> 00:02:44.770
+Aqui a gente tem o Agitcart, tá, pessoal? Olha que bacana, né?
+
+35
+00:02:45.880 --> 00:02:47.740
+E aqui a gente tem...
+
+36
+00:02:48.740 --> 00:02:53.360
+Então, o servidor precisa de uma fundação, né? Então,
+
+37
+00:02:53.420 --> 00:02:56.280
+Aqui nós temos a montagem das peças de infraestrutura,
+
+38
+00:02:56.320 --> 00:03:00.400
+Ó. O in-memory task store, para guardar o estado das requisições, tá?
+
+39
+00:03:01.620 --> 00:03:06.700
+O nosso echo executor, né? Vamos dar uma olhada nele, tá?
+
+40
+00:03:07.300 --> 00:03:10.420
+Ele, basicamente, ele pega a mensagem, tá?
+
+41
+00:03:12.210 --> 00:03:15.190
+E texto, vai lá e faz um upper nela, tá bom?
+
+42
+00:03:16.850 --> 00:03:21.110
+O default request handler, vamos botar aqui,
+
+43
+00:03:22.220 --> 00:03:28.100
+Que amarra tudo com o nosso agent card, tá? O agent card tá aqui,
+
+44
+00:03:28.140 --> 00:03:30.620
+Que a gente viu também, tá? Ele aqui.
+
+45
+00:03:32.830 --> 00:03:37.190
+E por fim, entregamos nossas rotas para o framework e Starlet.
+
+46
+00:03:37.550 --> 00:03:43.560
+É um boilerplate clássico, tá? Mas que garante a robustez da API. Agora...
+
+47
+00:03:49.360 --> 00:03:52.440
+Interessante aqui, nesse Identity Card. Identidade do nosso agente.
+
+48
+00:03:55.100 --> 00:04:00.580
+Isso aqui é a identidade do nosso agente. Então, é aqui
+
+49
+00:04:01.380 --> 00:04:05.220
+Que o servidor grita para a rede. Eu me chamo EcoAgentMinimal.
+
+50
+00:04:05.760 --> 00:04:06.760
+Esse aqui é o nome.
+
+51
+00:04:08.500 --> 00:04:09.800
+Recebo e devolvo o texto.
+
+52
+00:04:10.600 --> 00:04:12.180
+Recebo e devolvo o texto. Está aqui.
+
+53
+00:04:15.800 --> 00:04:17.120
+Opero via JSON RPC.
+
+54
+00:04:17.890 --> 00:04:21.030
+Está aqui. E possui a skill Echo. Está aqui.
+
+55
+00:04:25.100 --> 00:04:29.480
+É graças a esse card que o Cliente A2A sabe exatamente com quem está conversando.
+
+56
+00:04:30.020 --> 00:04:31.580
+Agora vamos dar uma olhada aqui.
+
+57
+00:04:34.490 --> 00:04:36.790
+Agora olha o Echo.
+
+58
+00:04:37.030 --> 00:04:43.510
+Que é de fato o nosso verdadeiro coração do servidor.
+
+59
+00:04:43.530 --> 00:04:47.650
+Ele bate aqui. Dentro do método Echo execute.
+
+60
+00:04:48.530 --> 00:04:50.930
+Aqui dentro. Vamos lá.
+
+61
+00:04:53.930 --> 00:04:56.370
+Bem, preste muita atenção nessa coreografia.
+
+62
+00:04:56.450 --> 00:05:00.110
+O Lafayette Sarkozy exige uma sequência de eventos muito estrita, tá?
+
+63
+00:05:01.180 --> 00:05:04.860
+E nós estamos fazendo isso no braço,
+
+64
+00:05:04.860 --> 00:05:09.040
+orquestrando a fila em cinco passos explícitos. O passo um,
+
+65
+00:05:09.080 --> 00:05:12.140
+que é a task, tá? Olha só, o passo um é a task.
+
+66
+00:05:12.640 --> 00:05:16.920
+Aqui é o passo um. Estou criando a task, né? Lembra que a task é o que fica,
+
+67
+00:05:17.000 --> 00:05:20.540
+é de verdade quem guarda o estado do que está acontecendo, tá?
+
+68
+00:05:21.580 --> 00:05:25.900
+E a regra manda que sempre devemos criar e enfileirar a task no começo.
+
+69
+00:05:26.080 --> 00:05:29.120
+Isso diz ao cliente, recebi e registrei a sua intenção.
+
+70
+00:05:29.800 --> 00:05:30.900
+Foi lá e enfileirou.
+
+71
+00:05:32.420 --> 00:05:36.140
+Segundo passo, disparamos o evento de status alterando para o Work.
+
+72
+00:05:36.540 --> 00:05:38.000
+Agora eu peguei a task,
+
+73
+00:05:38.160 --> 00:05:40.700
+está aqui o Task ID, e estou mudando o status para o Work.
+
+74
+00:05:41.420 --> 00:05:44.000
+E estou passando uma informação aqui de processando.
+
+75
+00:05:47.090 --> 00:05:52.590
+O terceiro passo é a execução da lógica de negócio. Aqui, apenas um upper no texto,
+
+76
+00:05:52.730 --> 00:05:55.170
+mas no mundo real é aqui que a LLM entra em ação.
+
+77
+00:05:55.530 --> 00:05:57.750
+Então, aqui a execução, aqui apenas um upper,
+
+78
+00:05:57.870 --> 00:06:02.290
+mas a LLM entra em ação aqui. O quarto passo é o Artifact.
+
+79
+00:06:03.630 --> 00:06:07.670
+O trabalho gerou um resultado, nós enfileiramos um Artifact.
+
+80
+00:06:07.890 --> 00:06:09.770
+É a entrega do pacote final.
+
+81
+00:06:10.630 --> 00:06:13.310
+Então, a gente cria o Artifact e
+
+82
+00:06:13.950 --> 00:06:16.350
+envia.
+
+83
+00:06:18.700 --> 00:06:21.440
+E o
+
+84
+00:06:22.170 --> 00:06:24.890
+quinto passo é o Completed.
+
+85
+00:06:25.990 --> 00:06:28.870
+Sinalizamos o status terminal de Completed, missão cumprida.
+
+86
+00:06:29.190 --> 00:06:32.090
+Veja que não é apenas cuspir uma string de volta,
+
+87
+00:06:32.110 --> 00:06:34.550
+é orquestrar uma máquina de status assim que não é perfeita.
+
+88
+00:06:35.530 --> 00:06:40.210
+Eu vou inicializar o servidor para
+
+89
+00:06:40.470 --> 00:06:43.190
+a gente poder ver ele em ação.
+
+90
+00:06:43.830 --> 00:06:47.610
+Pessoal, eu já tinha inicializado o Streamlit.
+
+91
+00:06:48.410 --> 00:06:53.350
+Como vocês podem ver, nenhum servidor 8-way consegue enxergar ainda.
+
+92
+00:06:53.830 --> 00:06:56.570
+Mas vamos dar uma olhada aqui. Vamos fazer esse negócio acontecer.
+
+93
+00:06:57.930 --> 00:06:59.570
+Vou inicializar o servidor.
+
+94
+00:07:00.790 --> 00:07:03.010
+Esse 8-way serve agora.
+
+95
+00:07:04.510 --> 00:07:06.330
+Ele inicializou na porta 90.
+
+96
+00:07:08.320 --> 00:07:09.360
+Vamos dar uma olhada.
+
+97
+00:07:10.200 --> 00:07:12.080
+Agora aqui eu vou dar um refresh na tela.
+
+98
+00:07:13.990 --> 00:07:18.230
+Bem, ele já identificou o servidor. Ele fica lendo, já identificou o servidor.
+
+99
+00:07:18.720 --> 00:07:21.980
+Está aqui o AgitCard, exatamente como a gente tinha feito lá atrás.
+
+100
+00:07:23.220 --> 00:07:26.840
+Está aqui o AgitCard bonitinho, com skill e tudo mais.
+
+101
+00:07:29.100 --> 00:07:33.930
+Vamos ver aqui. Bom dia.
+
+102
+00:07:36.470 --> 00:07:39.290
+Ele retornou com tudo, maiúsculo. Agora vamos ver aqui.
+
+103
+00:07:40.500 --> 00:07:41.900
+Bem, o
+
+104
+00:07:44.750 --> 00:07:46.310
+cliente enviou a mensagem,
+
+105
+00:07:46.370 --> 00:07:49.510
+fez o pull e acompanhando os eventos de work de completed.
+
+106
+00:07:52.670 --> 00:07:57.130
+E recebeu o nosso artefato final com texto em maiúsculas perfeitamente.
+
+107
+00:07:59.110 --> 00:08:02.610
+Recebeu bonitinho, perfeitamente. Beleza?
+
+108
+00:08:03.950 --> 00:08:07.520
+Agora, vamos subir o nível, pessoal.
+
+109
+00:08:08.650 --> 00:08:18.710
+Vamos subir o nível. Agora é o seguinte.
+
+110
+00:08:21.270 --> 00:08:24.990
+Escrever cinco chamadas explícitas de ponto em que o event,
+
+111
+00:08:25.250 --> 00:08:26.370
+que é o que a gente fez ali.
+
+112
+00:08:26.710 --> 00:08:30.570
+Está vendo? Em que o event aqui, colocando todas as informações.
+
+113
+00:08:33.170 --> 00:08:37.210
+com todas essas constantes, ela funciona? Claro, vocês viram que funciona. Agora,
+
+114
+00:08:37.290 --> 00:08:41.750
+ajudou a entender o protocolo? Também, né? Mas no dia a dia, cara,
+
+115
+00:08:41.870 --> 00:08:45.910
+não é o que a gente deveria usar,
+
+116
+00:08:45.990 --> 00:08:48.890
+porque é propenso a erros, principalmente, tá?
+
+117
+00:08:49.370 --> 00:08:53.210
+Então, vamos subir o nível e ver como se faz um código de produção.
+
+118
+00:08:54.540 --> 00:09:00.080
+Aqui nós vamos apresentar, aqui nós apresentamos o TaskUpdater, tá?
+
+119
+00:09:00.560 --> 00:09:04.820
+Ele é um helper fornecido pelo... Vamos ver aqui. TaskUpdate. O
+
+120
+00:09:12.470 --> 00:09:16.930
+TaskUpdate, pessoal, ele é um helper. Uma helper class fornecida pelo SDK.
+
+121
+00:09:17.410 --> 00:09:20.750
+E a regra de ouro do protocolo da versão 1.0 se mantém.
+
+122
+00:09:20.830 --> 00:09:24.370
+Nós ainda criamos e enfileiramos a task manualmente como o primeiro passo.
+
+123
+00:09:24.810 --> 00:09:26.530
+Então, aqui. Vamos dar uma olhada aqui.
+
+124
+00:09:29.430 --> 00:09:35.300
+A gente cria a task. Olha lá. EventKeyway.
+
+125
+00:09:38.800 --> 00:09:41.220
+EventAdScoreKeyway. E aí, eu adiciono a task.
+
+126
+00:09:41.800 --> 00:09:43.160
+Beleza, é
+
+127
+00:09:44.090 --> 00:09:48.210
+manualmente então aí, assim, então vamos lá, é então
+
+128
+00:09:48.210 --> 00:09:50.410
+a gente, a gente, nós inicializamos e
+
+129
+00:09:50.410 --> 00:10:00.490
+passamos a fila de eventos e os aí diz da TESC e do contexto, tá? Beleza, o
+
+130
+00:10:07.660 --> 00:10:13.040
+teste update. Olá, eu evento, o agir da TESC e o contexto, tá bom? E
+
+131
+00:10:15.790 --> 00:10:19.410
+ele encapsula tudo isso para gente, tá? Ó, desse eu vou
+
+132
+00:10:20.120 --> 00:10:23.980
+e agora todo aquele boilerplate de antes só abstraído para três
+
+133
+00:10:23.980 --> 00:10:29.300
+metros extremamente limpos, né, que é o update start work,
+
+134
+00:10:29.300 --> 00:10:35.340
+né? Aí ele faz aqui, ó, update de artefato, update
+
+135
+00:10:35.340 --> 00:10:41.040
+complete, né? E, obviamente, se der problema, pede para você, que isso tá bem.
+
+136
+00:10:41.680 --> 00:10:44.380
+Agora, vamos
+
+137
+00:10:45.650 --> 00:10:49.570
+Agora nós vamos apenas trocar o alvo. O que eu vou fazer, pessoal?
+
+138
+00:10:49.730 --> 00:10:51.210
+E agora a cereja do bolo.
+
+139
+00:10:51.310 --> 00:10:52.990
+Onde tínhamos um simples ponto upper,
+
+140
+00:10:53.170 --> 00:10:58.670
+nós plugamos
+
+141
+00:10:59.340 --> 00:11:01.280
+uma chamada de verdade por uma LLM.
+
+142
+00:11:02.010 --> 00:11:04.670
+E esse é o grande insight arquitetural do 8-way.
+
+143
+00:11:04.870 --> 00:11:07.470
+O ciclo de vida é totalmente agnóstico da inteligência.
+
+144
+00:11:07.710 --> 00:11:10.070
+Nós removemos o código determinístico,
+
+145
+00:11:10.150 --> 00:11:12.310
+plugamos o MI-A generativo no meio do pipeline,
+
+146
+00:11:12.310 --> 00:11:15.650
+e as bordas não precisam mudar absolutamente nada.
+
+147
+00:11:16.680 --> 00:11:21.420
+Então, deixa eu inicializar esse outro servidor aqui. Deixa
+
+148
+00:11:25.450 --> 00:11:45.990
+eu copiar aqui, tá, pessoal? Ele vai dar aqui no controle.
+
+149
+00:11:47.530 --> 00:12:13.010
+Deixa eu ver se está baixinho, certo. Agora sim.
+
+150
+00:12:15.400 --> 00:12:18.760
+Se eu voltar aqui no Strelitz, agora ele também enxerga.
+
+151
+00:12:19.240 --> 00:12:23.420
+O segundo tá e também enxerga o segundo o
+
+152
+00:12:23.420 --> 00:12:26.980
+Segundo a gente que tá na segunda porta então
+
+153
+00:12:31.650 --> 00:12:35.310
+Ó agora nós nós trocamos apenas o alvo do
+
+154
+00:12:35.310 --> 00:12:37.890
+Nosso cliente tá descoberta ativa já atualizou o
+
+155
+00:12:37.890 --> 00:12:44.370
+Card tá com vocês podem ver aqui beleza é e vamos colocar um texto lá ó o
+
+156
+00:12:46.900 --> 00:12:50.900
+Que é um e-jet card 10 palavras vamos colocar aqui ó nesse
+
+157
+00:12:57.070 --> 00:12:59.210
+Caso é o cartão de dedicação profissional usado por
+
+158
+00:12:59.210 --> 00:13:02.090
+Agentes imobiliários e vendedores tá Está aqui.
+
+159
+00:13:02.110 --> 00:13:04.490
+O que é indicar dentro do
+
+160
+00:13:05.490 --> 00:13:07.330
+Contexto do
+
+161
+00:13:07.930 --> 00:13:09.750
+Protocolo
+
+162
+00:13:11.670 --> 00:13:12.870
+A2A?
+
+163
+00:13:15.280 --> 00:13:19.420
+Indicador digital que apresenta um agente A2A. Beleza. Então,
+
+164
+00:13:19.460 --> 00:13:20.980
+Vamos dar uma olhada aqui no Lifecycle.
+
+165
+00:13:22.430 --> 00:13:26.150
+Mesma coisa. Está vendo? Test Completed. E aqui o resultado.
+
+166
+00:13:27.950 --> 00:13:34.010
+Beleza, pessoal? Então, essa foi a nossa aula de hoje aqui. O walkthrough no código.
+
+167
+00:13:34.590 --> 00:13:35.870
+Espero que vocês tenham gostado.
+

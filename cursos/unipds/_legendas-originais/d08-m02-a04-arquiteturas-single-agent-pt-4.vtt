@@ -1,0 +1,850 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:14.555
+Olá, minhas rapadorinhas. Nos vídeos anteriores, vimos o
+
+00:00:14.775 --> 00:00:18.555
+loop react onde o agente chama 1 ação
+
+00:00:19.015 --> 00:00:22.775
+para buscar informação e a reflexão onde o
+
+00:00:22.775 --> 00:00:27.259
+agente critica o próprio resultado antes de entregar
+
+00:00:27.480 --> 00:00:31.180
+em nenhum dos 2 eu parei para te
+
+00:00:31.560 --> 00:00:35.720
+explicar o que exatamente é essa ação que
+
+00:00:35.720 --> 00:00:39.405
+o agente chama hoje a gente abre essa
+
+00:00:39.785 --> 00:00:43.785
+caixa como funciona na prática a chamada de
+
+00:00:43.785 --> 00:00:47.704
+1 ferramenta externa e por que isso precisa
+
+00:00:47.704 --> 00:00:51.964
+de 1 protocolo não de 1 convenção improvisada
+
+00:00:52.900 --> 00:00:58.340
+por cada desenvolvedor. Ao final deste vídeo, você
+
+00:00:58.340 --> 00:01:02.820
+vai conseguir descrever as 4 etapas de 1
+
+00:01:02.820 --> 00:01:08.925
+chamada de ferramenta, definição, decisão, execução e retorno,
+
+00:01:08.985 --> 00:01:12.765
+e explicar por que cada 1 delas precisa
+
+00:01:13.225 --> 00:01:17.625
+de 1 formato explícito. Também vai conseguir projetar
+
+00:01:17.625 --> 00:01:21.485
+o esquema de 1 ferramenta com parâmetros tipados,
+
+00:01:22.250 --> 00:01:25.230
+evitando o erro mais comum de deixar o
+
+00:01:25.530 --> 00:01:29.310
+modelo decidir o formato sozinho. E 3º, entender
+
+00:01:29.530 --> 00:01:34.890
+porque protocolos padronizados como o MCP resolvem 1
+
+00:01:34.890 --> 00:01:40.165
+problema de escala que integrações artesanais não conseguem
+
+00:01:40.465 --> 00:01:44.325
+resolver. Ferramentas no contexto de agentes é qualquer
+
+00:01:44.384 --> 00:01:48.065
+função externa que o agente pode chamar durante
+
+00:01:48.065 --> 00:01:52.020
+o planejamento, desde 1 busca simples até 1
+
+00:01:52.020 --> 00:01:55.619
+chamada de API complexa. 1 consulta em banco
+
+00:01:55.619 --> 00:01:58.579
+de dados ou a execução de código. A
+
+00:01:58.579 --> 00:02:02.259
+diferença entre 1 agente com ferramentas e 1
+
+00:02:02.259 --> 00:02:06.005
+chatbot comum é exatamente essa capacidade. O chatbot
+
+00:02:06.005 --> 00:02:10.724
+só conversa, o agente pode agir, mas poder
+
+00:02:10.724 --> 00:02:15.925
+agir esconde 1 detalhe técnico decisivo. O modelo
+
+00:02:15.925 --> 00:02:20.590
+de linguagem não executa código ele nunca roda
+
+00:02:20.970 --> 00:02:24.410
+a ferramenta de verdade o que o modelo
+
+00:02:24.410 --> 00:02:28.590
+faz é decidir qual ferramenta chamar e quais
+
+00:02:28.650 --> 00:02:33.455
+parâmetros usar e devolve essa decisão em 1
+
+00:02:33.754 --> 00:02:37.435
+formato estruturado. Quem executa de fato é o
+
+00:02:37.435 --> 00:02:42.894
+seu sistema código determinístico rodando fora do modelo.
+
+00:02:43.114 --> 00:02:48.170
+Essa separação é o tolol coling é seguro
+
+00:02:48.170 --> 00:02:52.250
+o suficiente para a produção. O modelo nunca
+
+00:02:52.250 --> 00:02:56.110
+tem acesso direto a nada. Ele só propõe
+
+00:02:56.570 --> 00:02:59.895
+a ação. Vamos à anatomia de 1 chamada
+
+00:02:59.895 --> 00:03:02.235
+de ferramenta. Esse é o padrão to use
+
+00:03:03.255 --> 00:03:06.375
+da nossa ementa. 1 chamada de ferramenta vai
+
+00:03:06.375 --> 00:03:09.025
+ter 4 etapas. 1º, a definição, também chamado
+
+00:03:09.025 --> 00:03:15.710
+de Schema você declara de forma explícita o
+
+00:03:15.710 --> 00:03:18.770
+nome da ferramenta 1 descrição do que ela
+
+00:03:18.910 --> 00:03:22.270
+faz e os parâmetros que ela aceita cada
+
+00:03:22.270 --> 00:03:25.995
+1 com tipo texto número e 1 lista
+
+00:03:25.995 --> 00:03:29.915
+de opções fixas esse esquema é o contrato
+
+00:03:29.915 --> 00:03:33.615
+que o modelo lê antes de decidir por
+
+00:03:33.675 --> 00:03:38.110
+usar a ferramenta 2º a decisão do modelo.
+
+00:03:38.110 --> 00:03:41.710
+Com base no pensamento da etapa atual do
+
+00:03:41.710 --> 00:03:46.430
+loop, o modelo escolhe qual ferramenta chamar entre
+
+00:03:46.430 --> 00:03:50.510
+as disponíveis e preenche os parâmetros de acordo
+
+00:03:50.510 --> 00:03:56.055
+com o esquema declarado. 3º, a execução externa.
+
+00:03:56.435 --> 00:04:00.034
+O código real roda fora do modelo contra
+
+00:04:00.034 --> 00:04:03.334
+1 banco de dados de verdade, 1 API
+
+00:04:03.474 --> 00:04:07.015
+real ou 1 função de cálculo. E 4º,
+
+00:04:07.560 --> 00:04:12.840
+o retorno estruturado. O resultado volta ao agente
+
+00:04:12.840 --> 00:04:17.800
+num formato prescrito, não como texto livre, geralmente
+
+00:04:17.800 --> 00:04:21.945
+1 objeto com campos nomeados, para que o
+
+00:04:22.005 --> 00:04:27.225
+próximo pensamento do loop consiga interpretar sem qualquer
+
+00:04:27.605 --> 00:04:31.125
+ambiguidade. O erro mais comum de quem está
+
+00:04:31.125 --> 00:04:35.569
+começando com ferramentas é pular essa parte da
+
+00:04:35.569 --> 00:04:39.810
+tipagem, declarar 1 parâmetro como texto livre quando
+
+00:04:39.810 --> 00:04:43.270
+ele deveria ser 1 de 3 opções fixas,
+
+00:04:43.889 --> 00:04:47.745
+por exemplo. Pode até parecer inofensivo, mas na
+
+00:04:47.745 --> 00:04:51.285
+prática deixa o modelo livre pra inventar variações
+
+00:04:51.425 --> 00:04:54.785
+do mesmo valor. Anvisa em caixa alta, Anvisa
+
+00:04:54.785 --> 00:04:58.725
+em caixa baixa, Anvisa em camel case, né?
+
+00:04:58.785 --> 00:05:01.720
+3 formas de dizer a mesma coisa que
+
+00:05:01.720 --> 00:05:06.300
+quebram qualquer código downstream que espere 1 valor
+
+00:05:06.440 --> 00:05:09.980
+exato. Te par rigidamente os parâmetros do Schema
+
+00:05:10.200 --> 00:05:13.100
+é a defesa mais simples e mais eficaz
+
+00:05:13.845 --> 00:05:16.805
+contra esse tipo de erro. Então pessoal temos
+
+00:05:16.805 --> 00:05:20.805
+aqui aberto o toolskman kenvas ponto MD onde
+
+00:05:20.805 --> 00:05:24.485
+eu mostro 2 esquemas de leitura maltipado e
+
+00:05:24.485 --> 00:05:27.639
+bem tipado lado a lado. Nos materiais desse
+
+00:05:27.639 --> 00:05:29.980
+módulo vocês vão ter acesso a esse Canvas
+
+00:05:30.280 --> 00:05:33.720
+e podem comparar essa versão maltipada com 1
+
+00:05:33.720 --> 00:05:38.120
+versão corrigida do mesmo esquema a diferença nunca
+
+00:05:38.120 --> 00:05:42.865
+está na funcionalidade as 2 versões Tecnicamente permitem
+
+00:05:42.865 --> 00:05:46.245
+que o modelo chame a mesma ferramenta. A
+
+00:05:46.625 --> 00:05:49.905
+diferença está em quantas formas diferentes o modelo
+
+00:05:49.905 --> 00:05:53.925
+consegue preencher o mesmo campo e portanto quantos
+
+00:05:53.985 --> 00:05:57.505
+casos o seu código de execução precisa de
+
+00:05:57.505 --> 00:06:01.960
+fato tratar. Esquema ruim não quebra na 1º
+
+00:06:01.960 --> 00:06:06.860
+chamada. Esquema ruim quebra na 100º, quando aparece
+
+00:06:07.000 --> 00:06:11.340
+1 variação que ninguém previu antes. Isso conecta
+
+00:06:11.925 --> 00:06:18.126
+com 1 conceito de engenharia de software que
+
+00:06:18.441 --> 00:06:22.245
+contratos de interface. 1 esquema de ferramenta bem
+
+00:06:22.245 --> 00:06:25.910
+tipado é, na prática, 1 contrato, assim como
+
+00:06:25.910 --> 00:06:29.790
+1 assinatura de função tipada em qualquer linguagem
+
+00:06:29.790 --> 00:06:34.910
+estatisticamente tipada, previne que você passe 1 texto
+
+00:06:34.910 --> 00:06:37.790
+onde se espera 1 número. A diferença é
+
+00:06:37.790 --> 00:06:40.465
+que aqui, quem está do outro lado do
+
+00:06:40.465 --> 00:06:44.705
+contrato não é 1 compilador determinístico, é 1
+
+00:06:44.705 --> 00:06:48.625
+modelo que tenta inferir a intenção certa a
+
+00:06:48.625 --> 00:06:51.825
+partir de linguagem natural. E, por isso, o
+
+00:06:51.825 --> 00:06:55.550
+contrato precisa ser ainda mais explícito do que
+
+00:06:55.550 --> 00:06:59.790
+seria numa chamada de função tradicional entre 2
+
+00:06:59.790 --> 00:07:04.670
+sistemas determinísticos. Vale também diferenciar 2 tipos de
+
+00:07:04.670 --> 00:07:08.450
+ferramenta pelo risco que carregam. Ferramentas de leitura,
+
+00:07:08.975 --> 00:07:13.055
+buscar consultar calcular não alteram nada no mundo
+
+00:07:13.055 --> 00:07:16.575
+real então erro de chamada é barato de
+
+00:07:16.575 --> 00:07:19.955
+corrigir você só chama de novo ferramentas de
+
+00:07:19.974 --> 00:07:23.955
+escrita como criar 1 registro enviar 1 notificação
+
+00:07:24.790 --> 00:07:28.650
+modificar 1 documento oficial, altera o estado real
+
+00:07:28.790 --> 00:07:31.930
+e o erro pode ser caro ou irreversível.
+
+00:07:32.630 --> 00:07:35.610
+Isso é o mesmo framework de decisão do
+
+00:07:35.910 --> 00:07:41.685
+módulo 1.3, aplicado especificamente a ferramentas toda a
+
+00:07:41.685 --> 00:07:45.845
+ferramenta de escrita de alto impacto deveria passar
+
+00:07:45.845 --> 00:07:50.485
+pelo aprovougate antes de executar não depois então
+
+00:07:50.485 --> 00:07:53.145
+eu tenho aqui 1 exemplo de ferramenta de
+
+00:07:53.285 --> 00:07:57.810
+escrita notificar evento adverso regulatório e temos aqui
+
+00:07:57.810 --> 00:08:02.130
+1 campo requer aprovação tão vale 1 2º
+
+00:08:02.130 --> 00:08:05.570
+exemplo agora né dessa ferramenta de escrita para
+
+00:08:05.570 --> 00:08:10.150
+deixar esse contraste bem concreto para todos vocês
+
+00:08:10.375 --> 00:08:14.235
+Imagine 1 ferramenta chamada notificar evento adverso regulatório,
+
+00:08:14.855 --> 00:08:16.794
+essa aqui que está em tela. Ela notifica
+
+00:08:16.854 --> 00:08:20.375
+a autoridade regulatória, ou a Anvisa, ou o
+
+00:08:20.375 --> 00:08:24.600
+FBI americano, quando 1 evento adverso grave precisa
+
+00:08:24.600 --> 00:08:28.300
+ser reportado dentro do prazo exatamente a mesma
+
+00:08:28.840 --> 00:08:34.039
+classificação de farmacovigilância que vimos no módulo 1.3
+
+00:08:34.039 --> 00:08:37.960
+essa ferramenta altera o mundo real de 1
+
+00:08:37.960 --> 00:08:41.045
+jeito que não tem volta 1 vez enviada
+
+00:08:41.225 --> 00:08:45.865
+a notificação chega na autoridade regulatória o esquema
+
+00:08:45.865 --> 00:08:50.605
+dela precisa declarar isso de maneira explícita 1
+
+00:08:50.745 --> 00:08:55.639
+campo boleano requer aprovação thru por padrão que
+
+00:08:56.420 --> 00:08:59.459
+força chamada a passar por 1 etapa de
+
+00:08:59.459 --> 00:09:04.339
+confirmação humana antes da execução de fato a
+
+00:09:04.339 --> 00:09:07.560
+diferença entre essa ferramenta e a busca de
+
+00:09:07.699 --> 00:09:11.355
+cláusula regulatória não está na complexidade técnica está
+
+00:09:11.355 --> 00:09:14.715
+em ser, ao mesmo tempo, 1 escrita real
+
+00:09:14.715 --> 00:09:18.155
+e 1 erro caro irreversível. A pergunta 2
+
+00:09:18.155 --> 00:09:22.395
+do módulo 1.3, notificar errado ou deixar de
+
+00:09:22.395 --> 00:09:26.550
+notificar quando deveria não tem como desfazer depois
+
+00:09:26.550 --> 00:09:30.070
+de enviado. É essa combinação, não só é
+
+00:09:30.070 --> 00:09:35.030
+escrita que exige esse gate síncrono. Outro cuidado
+
+00:09:35.030 --> 00:09:38.355
+de esquema que vale mencionar. O que a
+
+00:09:38.355 --> 00:09:41.955
+ferramenta faz quando a execução falha se a
+
+00:09:41.955 --> 00:09:47.795
+busca de cláusula regulatória não encontrar nenhum resultado
+
+00:09:47.795 --> 00:09:50.935
+para o tema pedido o retorno não deveria
+
+00:09:50.995 --> 00:09:55.110
+ser 1 erro genérico sem contexto deveria ser
+
+00:09:55.110 --> 00:09:59.850
+1 objeto estruturado do mesmo formato do Sucesso
+
+00:10:00.149 --> 00:10:05.995
+mas sinalizando explicitamente não encontrado com 1 sugestão
+
+00:10:06.135 --> 00:10:09.915
+de próximo passo como buscar em 1 jurisdição
+
+00:10:10.775 --> 00:10:14.695
+diferente isso importa porque o próximo pensamento do
+
+00:10:14.695 --> 00:10:19.020
+loop precisa conseguir interpretar esse retorno sem qualquer
+
+00:10:19.020 --> 00:10:23.020
+ambiguidade 1 erro mal formatado pode ter fazer
+
+00:10:23.020 --> 00:10:27.120
+o agente interpretar não encontrei nada como a
+
+00:10:27.340 --> 00:10:30.700
+cláusula não existe quando na verdade só faltou
+
+00:10:30.700 --> 00:10:33.875
+tentar de 1 outro jeito e agora vamos
+
+00:10:33.875 --> 00:10:37.715
+ao protocolo aplicado no caso trial Ford vamos
+
+00:10:37.715 --> 00:10:41.155
+aplicar isso a ferramenta do trial Ford a
+
+00:10:41.155 --> 00:10:45.170
+busca de cláusulas regulatórias Então nós vamos ver
+
+00:10:45.170 --> 00:10:47.890
+aqui né 1 conteúdo que já mencionamos os
+
+00:10:47.890 --> 00:10:51.430
+2 vírus anteriores mas que nunca detalhei Tecnicamente
+
+00:10:51.970 --> 00:10:56.230
+esquema declarado a função se chama buscar cláusula
+
+00:10:56.834 --> 00:11:01.154
+regulatória recebe 2 parâmetros tipados tema como texto
+
+00:11:01.154 --> 00:11:04.035
+livre porque o universo de temas é grande
+
+00:11:04.035 --> 00:11:09.314
+demais para serem enumerados e jurisdição restrita estritamente
+
+00:11:09.314 --> 00:11:12.720
+a 2 opções Anvisa ou FBI, porque só
+
+00:11:12.720 --> 00:11:15.040
+existem essas 2 no escopo do projeto. O
+
+00:11:15.040 --> 00:11:17.940
+retorno é declarada com o texto mais fonte,
+
+00:11:18.400 --> 00:11:22.500
+nunca 1 resposta solta. O modelo decide, ao
+
+00:11:22.560 --> 00:11:25.865
+montar a sessão de assentimento para menores, que
+
+00:11:25.865 --> 00:11:29.464
+vimos no vídeo do loop o modelo chama
+
+00:11:29.464 --> 00:11:32.985
+essa ferramenta com tema igual a sentimento de
+
+00:11:32.985 --> 00:11:37.704
+menor jurisdição igual a Anvisa exatamente os valores
+
+00:11:37.704 --> 00:11:42.480
+que o esquema permite sem ambiguidade de grafia
+
+00:11:42.780 --> 00:11:46.140
+execução real por trás dessa chamada roda 1
+
+00:11:46.140 --> 00:11:50.540
+busca vetorial na base de cláusulas do código
+
+00:11:50.540 --> 00:11:54.445
+determinístico puro o mesmo tipo de busca que
+
+00:11:54.445 --> 00:11:58.305
+qualquer sistema de rag faz sem nenhuma decisão
+
+00:11:58.365 --> 00:12:02.204
+do modelo envolvida nessa etapa e o retorno
+
+00:12:02.204 --> 00:12:06.285
+tipado o resultado volta como 1 objeto com
+
+00:12:06.285 --> 00:12:10.090
+2 Campos o texto da cláusula e a
+
+00:12:10.090 --> 00:12:13.950
+fonte regulatória exata com o número da resolução
+
+00:12:14.330 --> 00:12:17.530
+e artigo nunca 1 parágrafo de texto solto
+
+00:12:17.530 --> 00:12:20.524
+que o próximo passo do loop precisaria reinterpretar
+
+00:12:21.945 --> 00:12:24.825
+esse retorno tipado com a fonte explícita não
+
+00:12:24.825 --> 00:12:26.985
+é luxo de engenharia é o que permite
+
+00:12:26.985 --> 00:12:31.144
+o aprovougate na versão final checar rapidamente se
+
+00:12:31.144 --> 00:12:34.345
+a cláusula citada é a correta e está
+
+00:12:34.345 --> 00:12:38.240
+atualizada sem precisar refazer a busca de maneira
+
+00:12:38.240 --> 00:12:41.440
+manual rastreabilidade de fonte é parte do contrato
+
+00:12:41.440 --> 00:12:44.960
+da ferramenta não 1 extra opcional vale ver
+
+00:12:44.960 --> 00:12:48.480
+1 3º exemplo de esquema agora para fechar
+
+00:12:48.480 --> 00:12:51.845
+o contraste entre ferramenta de leitura e ferramenta
+
+00:12:51.845 --> 00:12:54.644
+de escrita com caso que fica no meio
+
+00:12:54.644 --> 00:12:58.805
+dos 2 imagina 1 ferramenta chamada verificar a
+
+00:12:58.805 --> 00:13:02.045
+assinatura eletrônica que confirma se a assinatura de
+
+00:13:02.045 --> 00:13:05.605
+1 participante do estudo feita digitalmente num termo
+
+00:13:05.605 --> 00:13:11.310
+de consentimento é criptograficamente válida e corresponde ao
+
+00:13:11.310 --> 00:13:15.390
+documento que está sendo verificado essa ferramenta não
+
+00:13:15.390 --> 00:13:18.190
+escreve nada no mundo real ela não altera
+
+00:13:18.190 --> 00:13:22.242
+o documento não cria nenhum registro novo só
+
+00:13:22.267 --> 00:13:25.745
+confirma ou nega 1 condição que já existe
+
+00:13:25.885 --> 00:13:29.325
+nesse sentido é parecida com a busca de
+
+00:13:29.325 --> 00:13:32.845
+cláusula regulatória é 1 ferramenta de leitura 1
+
+00:13:32.845 --> 00:13:35.540
+erro de chamada é barato de corrigir você
+
+00:13:35.540 --> 00:13:38.980
+só chama novamente mas o esquema dela precisa
+
+00:13:38.980 --> 00:13:41.240
+de 1 cuidado que a busca de cláusula
+
+00:13:41.699 --> 00:13:44.819
+não precisa o parâmetro de retorno não pode
+
+00:13:44.819 --> 00:13:48.675
+ser só 1 boleando solto dizendo válido ou
+
+00:13:48.675 --> 00:13:52.915
+inválido ele precisa devolver no mesmo objeto estruturado
+
+00:13:52.915 --> 00:13:57.335
+o motivo específico de 1 eventual invalidação assinatura
+
+00:13:57.395 --> 00:14:03.370
+corrompida documento alterado depois da assinatura ou certificado
+
+00:14:03.370 --> 00:14:06.970
+expirado por exemplo porque cada 1 desses 3
+
+00:14:06.970 --> 00:14:11.530
+motivos aciona 1 caminho diferente no fluxo depois
+
+00:14:11.530 --> 00:14:14.990
+1 retorno boleano puro economiza 1 linha no
+
+00:14:15.050 --> 00:14:18.505
+esquema mas empurra por próximo pensamento do loop
+
+00:14:18.805 --> 00:14:21.445
+o trabalho de adivinhar qual dos 3 problemas
+
+00:14:21.445 --> 00:14:24.105
+aconteceu e é exatamente esse tipo de ambiguidade
+
+00:14:24.645 --> 00:14:28.740
+que o esquema deveria eliminar não reintroduzir Repara
+
+00:14:28.740 --> 00:14:31.220
+que essa ferramenta prova 1 ponto que os
+
+00:14:31.220 --> 00:14:35.240
+2 exemplos anteriores sozinhos não deixavam tão claro.
+
+00:14:35.300 --> 00:14:38.500
+A divisão entre ferramenta de leitura e ferramenta
+
+00:14:38.500 --> 00:14:43.435
+de escrita não é sobre complexidade do esquema,
+
+00:14:43.495 --> 00:14:47.595
+é estritamente sobre risco da ação. Verificar a
+
+00:14:47.975 --> 00:14:50.395
+assinatura tem 1 esquema de retorno bem mais
+
+00:14:50.615 --> 00:14:54.635
+rico que buscar cláusula regulatória, com múltiplos motivos
+
+00:14:54.935 --> 00:14:58.190
+possíveis de falha e mesmo assim continua sendo
+
+00:14:58.190 --> 00:15:01.470
+ferramenta de leitura porque nada no mundo real
+
+00:15:01.470 --> 00:15:04.750
+muda quando ela roda o critério que decide
+
+00:15:04.750 --> 00:15:09.310
+se algo precisa do campo requer aprovação nunca
+
+00:15:09.310 --> 00:15:13.315
+é quão complicado é o esquema é sempre
+
+00:15:13.315 --> 00:15:17.315
+essa chamada alteram o estado que existe fora
+
+00:15:17.315 --> 00:15:19.955
+do esquema agora o ponto de arquitetura que
+
+00:15:19.955 --> 00:15:23.655
+dá título a esse vídeo se cada ferramenta
+
+00:15:24.115 --> 00:15:28.160
+do seu sistema definir o próprio esquema do
+
+00:15:28.160 --> 00:15:31.840
+seu próprio jeito 1 projeto usa Jason outros
+
+00:15:31.840 --> 00:15:36.160
+a texto delimitado por vírgulas outro inventa 1
+
+00:15:36.160 --> 00:15:39.700
+sintaxe própria o agente precisa aprender 1 formato
+
+00:15:40.400 --> 00:15:43.995
+novo a cada integração. Isso não escala. Quanto
+
+00:15:44.455 --> 00:15:49.654
+mais ferramentas você adiciona, mais formatos diferentes o
+
+00:15:49.654 --> 00:15:53.175
+modelo precisa reconhecer e mais chance de erro
+
+00:15:53.175 --> 00:15:57.180
+de interpretação em cada chamada nova. É exatamente
+
+00:15:57.180 --> 00:16:01.420
+esse problema que protocolos padronizados resolvem. O mais
+
+00:16:01.420 --> 00:16:05.519
+relevante hoje é o MCP Model Contex protocol
+
+00:16:05.740 --> 00:16:08.942
+lançado como padrão aberto pela Antropic em novembro
+
+00:16:08.942 --> 00:16:13.325
+de 2024 1 especificação que define 1 formato
+
+00:16:13.325 --> 00:16:16.785
+único de forma de escrever ferramentas fornecer contexto
+
+00:16:16.925 --> 00:16:20.845
+ao modelo e devolver resultados com o protocolo
+
+00:16:20.845 --> 00:16:24.509
+assim o agente aprende 1 formato e qualquer
+
+00:16:24.509 --> 00:16:28.509
+ferramenta nova que siga esse mesmo protocolo se
+
+00:16:28.509 --> 00:16:31.310
+integra sem que você precisa ensinar o modelo
+
+00:16:31.310 --> 00:16:35.550
+a lidar com mais 1 sintaxe diferente é
+
+00:16:35.550 --> 00:16:38.910
+a mesma lógica de qualquer protocolo de rede
+
+00:16:38.910 --> 00:16:42.265
+o valor não está em nenhuma implementação específica,
+
+00:16:43.045 --> 00:16:46.325
+está em todo mundo falar a mesma língua.
+
+00:16:46.325 --> 00:16:48.485
+O link pro paper está no documento de
+
+00:16:48.485 --> 00:16:51.365
+indicações de leitura da disciplina, se você quiser
+
+00:16:51.365 --> 00:16:56.009
+se aprofundar também depois esse conhecimento importa especialmente
+
+00:16:56.069 --> 00:16:58.629
+numa arquitetura enterprise como é que a Vitalis
+
+00:16:58.629 --> 00:17:02.069
+Farm está construindo contra o Ford hoje é
+
+00:17:02.069 --> 00:17:06.464
+1 ferramenta de busca regulatória amanhã pode ser
+
+00:17:06.625 --> 00:17:10.145
+1 ferramenta de consulta ao sistema de gestão
+
+00:17:10.145 --> 00:17:14.484
+de estudos clínicos, outra de verificação de assinatura
+
+00:17:14.944 --> 00:17:19.105
+eletrônica, outra de consulta a 1 banco de
+
+00:17:19.105 --> 00:17:23.819
+dados de eventos adversos. Sem protocolo comum, sem
+
+00:17:23.819 --> 00:17:28.140
+1 linguagem franca, cada nova integração é trabalho
+
+00:17:28.140 --> 00:17:31.200
+de engenharia do 0. Com o protocolo comum,
+
+00:17:31.580 --> 00:17:35.419
+é configuração. 1 detalhe final sobre protocolos que
+
+00:17:35.419 --> 00:17:39.505
+vale destacar adotar 1 protocolo padronizado não é
+
+00:17:39.505 --> 00:17:43.585
+decisão só de engenharia interna é decisão de
+
+00:17:43.585 --> 00:17:49.745
+interoperabilidade com o ecossistema inteiro ferramentas publicadas por
+
+00:17:49.745 --> 00:17:53.570
+terceiros como bibliotecas de acesso a sistemas de
+
+00:17:53.570 --> 00:17:57.730
+saúde conectores de bancos de dados regulatórios serviços
+
+00:17:57.730 --> 00:18:01.169
+de assinatura eletrônica cada vez mais já nascem
+
+00:18:01.169 --> 00:18:04.975
+falando 1 protocolo como o mCP de maneira
+
+00:18:04.975 --> 00:18:07.934
+nativa se o seu a gente só sabe
+
+00:18:07.934 --> 00:18:11.554
+falar 1 formato proprietário interno você fica de
+
+00:18:11.855 --> 00:18:16.014
+fora dessas integrações prontas e precisa reescrever 1
+
+00:18:16.014 --> 00:18:20.230
+adaptador para cada 1 protocolo comum é também
+
+00:18:20.230 --> 00:18:22.950
+sobre reduzir o trabalho que você não precisa
+
+00:18:22.950 --> 00:18:25.750
+fazer não só sobre organizar o que você
+
+00:18:25.750 --> 00:18:30.645
+constrói no próximo vídeo módulo 2.5 a gente
+
+00:18:30.645 --> 00:18:33.285
+para de olhar cada peça de maneira isolada
+
+00:18:33.285 --> 00:18:38.805
+memória loop de raciocínio reflexão e ferramentas com
+
+00:18:38.805 --> 00:18:43.225
+protocolo juntamos tudo num protótipo real de agente
+
+00:18:43.490 --> 00:18:46.310
+e fechamos o módulo com a missão prática
+
+00:18:46.770 --> 00:18:50.470
+de número 2 eu sou Airton Lopes vida
+
+00:18:50.850 --> 00:18:54.470
+longa e Próspera te vejo no próximo vídeo

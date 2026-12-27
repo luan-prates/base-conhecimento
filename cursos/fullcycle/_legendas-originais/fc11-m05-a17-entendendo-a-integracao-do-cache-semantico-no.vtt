@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:01.140 --> 00:00:02.720
+Olá pessoal, tudo bem?
+
+2
+00:00:02.860 --> 00:00:05.180
+No vídeo anterior a gente viu como avaliar os
+
+3
+00:00:05.180 --> 00:00:08.040
+candidatos do cache semântico utilizando o Threshold.
+
+4
+00:00:08.300 --> 00:00:13.240
+A aplicação já conseguia pegar uma nova mensagem, gerar um embedding,
+
+5
+00:00:13.280 --> 00:00:17.440
+buscar respostas parecidas no PG Vector e dizer se o
+
+6
+00:00:17.440 --> 00:00:21.540
+melhor candidato passava ou não com um corte mínimo de similaridade.
+
+7
+00:00:22.020 --> 00:00:26.760
+Agora... Antes de partir para o código da nossa próxima aula, vamos dizer assim,
+
+8
+00:00:26.880 --> 00:00:31.140
+eu quero organizar o fluxo completo que a gente vai implementar,
+
+9
+00:00:31.200 --> 00:00:36.300
+porque essa parte pode ficar um pouco confusa se a gente olhar direto para o código. Até agora,
+
+10
+00:00:36.520 --> 00:00:40.100
+o cache semântico estava separado do endpoint principal.
+
+11
+00:00:40.480 --> 00:00:44.080
+A gente tinha endpoints próprios para criar itens manualmente,
+
+12
+00:00:44.160 --> 00:00:48.620
+buscar similares e avaliar os candidatos que a gente tem.
+
+13
+00:00:48.820 --> 00:00:51.420
+Então, isso foi de propósito, apenas para exemplificar.
+
+14
+00:00:52.030 --> 00:00:56.810
+Primeiro, a gente queria entender cada peça isolada, gerar o embedding,
+
+15
+00:00:56.870 --> 00:01:02.190
+salvar no PG Vector, buscar por similaridade e aplicar o threshold. Ver falso positivo,
+
+16
+00:01:02.710 --> 00:01:06.970
+caso a gente tenha essas mudanças, esses números do threshold.
+
+17
+00:01:07.230 --> 00:01:10.410
+Só que agora as peças vão começar a entrar
+
+18
+00:01:10.410 --> 00:01:13.590
+no fluxo real do nosso analisador de tickets.
+
+19
+00:01:13.830 --> 00:01:17.290
+Por quê? O endpoint principal continua sendo o mesmo.
+
+20
+00:01:17.700 --> 00:01:19.560
+barra tickets, barra analyze.
+
+21
+00:01:19.920 --> 00:01:26.280
+A diferença é que agora ele não vai mais pensar só no cache exato e na IA.
+
+22
+00:01:26.380 --> 00:01:30.700
+Ele vai ter uma etapa intermediária. O fluxo passa a ser assim.
+
+23
+00:01:31.240 --> 00:01:34.560
+Primeiro, a aplicação tenta o cache exato em memória.
+
+24
+00:01:34.660 --> 00:01:38.440
+Se a mensagem já foi enviada antes com o mesmo fingerprint,
+
+25
+00:01:38.860 --> 00:01:41.540
+a resposta vem do cache exato e acabou.
+
+26
+00:01:42.250 --> 00:01:47.130
+A aplicação não precisa mais gerar embedding, ela não precisa consultar o PG Vector,
+
+27
+00:01:47.250 --> 00:01:51.000
+ela não precisa chamar IA. Se não houver cache exato,
+
+28
+00:01:51.100 --> 00:01:55.420
+aí sim a aplicação tenta o cache semântico. Nesse momento,
+
+29
+00:01:55.600 --> 00:01:58.080
+ela gera o embedding da nova mensagem,
+
+30
+00:01:58.240 --> 00:02:02.200
+consulta o PG Vector, busca candidatos parecidos,
+
+31
+00:02:02.400 --> 00:02:05.860
+aplica o threshold e decide se algum resultado
+
+32
+00:02:05.860 --> 00:02:08.980
+é seguro o suficiente para ser reaproveitado.
+
+33
+00:02:09.320 --> 00:02:13.820
+Se encontrar um candidato bom, a resposta vem do cache semântico,
+
+34
+00:02:13.920 --> 00:02:18.020
+ou seja, a aplicação reutiliza a resposta que já estava no banco.
+
+35
+00:02:18.300 --> 00:02:21.920
+Nesse caso, o modelo de chat também não é chamado.
+
+36
+00:02:22.470 --> 00:02:26.670
+Isso é importante por quê? Porque o embedding é gerado para buscar,
+
+37
+00:02:26.910 --> 00:02:30.930
+mas a IA que classifica o ticket não roda de novo.
+
+38
+00:02:31.550 --> 00:02:34.810
+Agora, se não houver candidato,
+
+39
+00:02:34.810 --> 00:02:38.590
+ou se o melhor candidato estiver abaixo do threshold,
+
+40
+00:02:39.450 --> 00:02:43.010
+aí a aplicação segue o fluxo normal e chama IA.
+
+41
+00:02:43.090 --> 00:02:46.610
+Essa resposta vai continuar sendo salva no cache exato,
+
+42
+00:02:46.610 --> 00:02:51.390
+em memória, já como que isso acontece antes. Mas tem um detalhe importante.
+
+43
+00:02:52.030 --> 00:02:53.510
+Nessa prática,
+
+44
+00:02:53.590 --> 00:03:00.190
+a gente ainda não vai salvar automaticamente esse novo resultado no PG Vector.
+
+45
+00:03:00.540 --> 00:03:04.800
+Esse fechamento do ciclo vai ficar para o próximo vídeo, para a parte seguinte,
+
+46
+00:03:04.820 --> 00:03:08.320
+que é como a gente consegue integrar a leitura
+
+47
+00:03:08.320 --> 00:03:12.640
+do cache semântico no fluxo principal e a escrita automática,
+
+48
+00:03:12.640 --> 00:03:15.560
+então ela vem depois. Então, para deixar bem claro,
+
+49
+00:03:15.760 --> 00:03:17.880
+o que a gente vai implementar agora é isso,
+
+50
+00:03:18.040 --> 00:03:22.600
+cache exato primeiro, cache semântico depois e IA por último.
+
+51
+00:03:22.740 --> 00:03:24.780
+O que a gente não vai implementar agora...
+
+52
+00:03:25.080 --> 00:03:28.620
+A gente não vai fazer RAG, não vai buscar documentos,
+
+53
+00:03:28.620 --> 00:03:30.060
+a gente não vai fazer chunking,
+
+54
+00:03:30.100 --> 00:03:32.560
+a gente não vai fazer re-ranking. Por enquanto,
+
+55
+00:03:32.720 --> 00:03:35.440
+o objetivo é só um. Quando o cache exato não resolver,
+
+56
+00:03:35.600 --> 00:03:39.340
+a aplicação deve verificar se existe uma resposta semanticamente
+
+57
+00:03:39.340 --> 00:03:42.000
+parecida no PG Vector antes de chamar IA.
+
+58
+00:03:42.120 --> 00:03:45.560
+Isso ajuda a gente a enxergar essas diferenças.
+
+59
+00:03:45.900 --> 00:03:48.940
+Então, vamos seguir nessa pegada.
+
+60
+00:03:49.240 --> 00:03:52.920
+Porque vai ajudar bastante a forma de como que
+
+61
+00:03:52.920 --> 00:03:56.100
+você vai ver a aplicação de forma geral.
+
+62
+00:03:57.610 --> 00:03:59.190
+Então, vamos nessa!
+

@@ -1,0 +1,77 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Desenvolvimento de Software e Aplicações com IA"
+modulo: "Testes automatizados vs IA"
+aula: 3
+titulo: "Definição e categorização de testes"
+duracao: "10:09"
+status: transcrita
+conteudo_id: 17589
+video_id: "0cc4fee1-47df-429e-b298-b50ffb6fa6c9"
+temas: []
+---
+
+# Definição e categorização de testes
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Desenvolvimento de Software e Aplicações com IA](../fc08-desenvolvimento-de-software-e-aplicacoes-com.md) › [Testes automatizados vs IA](fc08-m06-testes-automatizados-vs-ia.md)
+
+← [Falsa sensação de segurança](../m06-testes-automatizados-vs-ia/fc08-m06-a02-falsa-sensacao-de-seguranca.md) · [Cobertura de código pode ser um vilão](../m06-testes-automatizados-vs-ia/fc08-m06-a04-cobertura-de-codigo-pode-ser-um-vilao.md) →
+
+## Resumo da plataforma
+
+### Ambiguidade nas categorias de teste
+Testes de unidade, integração e end-to-end não têm fronteiras universalmente estáveis no mercado. Desenvolvedores experientes podem classificar o mesmo cenário de formas diferentes porque existem zonas cinzentas entre isolamento, composição interna do sistema e fluxo completo de execução. O problema central não é terminológico; o risco real surge quando a equipe assume uma definição implícita e a IA opera com outra. Sem uma régua explícita no projeto, a geração automática tende a produzir testes desalinhados com a estratégia de qualidade.
+
+### Clareza operacional para a IA
+A IA não resolve sozinha a ambiguidade conceitual; ela preenche lacunas com a interpretação mais provável. Se o projeto chama de end-to-end um fluxo completo de API sem interface gráfica, mas a IA associa end-to-end a browser e navegação, ela vai gerar outra categoria de teste sem perceber o desalinhamento. Por isso, a definição útil não é a “correta” em termos absolutos, e sim a que foi formalizada para aquele contexto. Essa clareza será a base das próximas decisões de auditoria, guidelines, Playwright e TDD.
+
+### Testes de unidade e o uso de mocks
+Teste de unidade, na interpretação mais comum adotada aqui, foca uma classe, método ou componente com dependências externas substituídas ou ausentes. Quando a IA recebe esse pedido, ela tende a criar mocks, fakes ou serviços simulados para isolar o comportamento testado. Isso é tecnicamente válido, mas pode gerar testes excessivamente granulares e pouco valiosos quando o alvo é simples demais. O custo não está só no teste inútil: está também na criação de dublês e arquivos auxiliares que aumentam manutenção sem ampliar confiança.
+
+### Granularidade excessiva em front-end
+Retomando a preocupação anterior com granularidade, front-end amplifica esse problema porque a IA pode decompor a interface em camadas e microcomportamentos demais. Ao pedir testes de unidade para componentes React sem critérios claros, a suíte pode explodir em centenas ou milhares de casos para validar detalhes irrelevantes, como uma página trivial de Hello World. O resultado é cobertura volumosa, mas não necessariamente útil. A categoria do teste precisa vir acompanhada do nível de valor esperado, não apenas do nome.
+
+### Testes de integração e suas leituras concorrentes
+Teste de integração pode significar, para uma equipe, a interação entre classes e componentes internos sem mocks. Para outra, só merece esse nome quando inclui banco de dados, mensageria ou serviços externos reais. Há ainda quem classifique como integração o fluxo entre front-end e back-end, enquanto outros reservam esse cenário para end-to-end. Como a IA pode adotar qualquer uma dessas leituras, o projeto precisa declarar explicitamente quais fronteiras entram ou não nessa categoria.
+
+### SQLite em memória versus PostgreSQL
+Usar SQLite em memória em testes de integração reduz tempo de execução e simplifica a esteira, mas não reproduz integralmente o comportamento de PostgreSQL. Diferenças de compatibilidade, índices, tipos e semântica de consulta podem fazer um teste “passar” em SQLite e falhar no banco real. Isso transforma a escolha do banco de teste em uma decisão de fidelidade, não apenas de performance. Se a definição local disser que integração com banco exige o mesmo engine de produção, a IA não deve substituir PostgreSQL por conveniência.
+
+### Integrações externas como categoria de integração
+Quando o sistema conversa com um gateway de pagamento ou outra API de terceiros, muita gente chama isso de teste de integração porque há acoplamento com um sistema externo. Essa leitura faz sentido, mas traz consequências operacionais: instabilidade de rede, indisponibilidade do provedor, custo de execução e dependência de credenciais. Se a equipe não explicitar quando usar mocks e quando acessar o serviço real, a IA pode gerar testes que saem do ambiente local e quebram a previsibilidade da suíte. A definição da categoria precisa incluir também o limite de infraestrutura permitido.
+
+### End-to-end sem UI também existe
+Teste end-to-end não precisa, necessariamente, envolver interface gráfica. Uma chamada completa a uma API em execução, por exemplo com `curl`, pode ser tratada como fluxo ponta a ponta se ela atravessa as camadas reais do sistema até a resposta final. Em outros projetos, esse mesmo cenário será classificado como integração, e o end-to-end ficará restrito à navegação no browser. O ponto decisivo é declarar onde o fluxo “começa” e onde ele “termina” para aquele sistema.
+
+### O limite do fluxo ponta a ponta
+Se uma API interna chama outra API externa, surge uma pergunta prática: o teste ponta a ponta termina na borda do sistema sob seu controle ou continua até o terceiro serviço responder? Essa decisão altera confiabilidade, tempo de execução e responsabilidade por falhas. Se o teste depende de um provedor externo fora do ar, ele pode falhar sem que exista regressão no seu código. A categoria escolhida precisa deixar claro até onde vai a responsabilidade do sistema testado.
+
+### Custos em CI/CD e risco de geração desalinhada
+Categorias mal definidas levam a efeitos concretos: builds lentos, esteiras de CI/CD congestionadas, testes de UI desnecessários, uso excessivo de browsers e consumo maior de tokens. A IA pode gerar milhares de testes ou acionar serviços externos sem que isso tenha sido desejado, apenas porque interpretou a categoria de forma diferente da equipe. O risco não é apenas desperdício; é criar uma suíte cara, lenta e enganosa. Antes de pedir geração automática, o projeto precisa declarar quais tipos de teste existem, o que cada um cobre e quais recursos cada categoria pode usar.
+
+## Transcrição
+
+**[00:01]** Vamos lá, galera. Qual é o grande problema em relação a gente testar com o IA? A primeira coisa básica, mas é básico e não é, é a definição clara sobre o que são testes de unidade, integração e end-to-end. Pode parecer uma coisa extremamente básica, mas acredite, tá? Essas interpretações mudam muito de desenvolvedor para desenvolvedor e de empresas para empresa. E eu estou dizendo isso por quê? Porque eu conheço desenvolvedores fantásticos, com uma mega experiência, e que se eu perguntar para ele o que é um teste de integração para ele, ele vai falar algo diferente do que eu acho que é um teste de integração, e que é diferente do que um outro desenvolvedor super experiente acha que é um teste de integração, tá? Porque existem zonas cinzentas no meio de toda essa história, tá? Até mesmo em testes de unidade. Então, a grande questão aqui é, você tem que dar clareza muito grande pra IA do que é cada tipo de teste.
+
+**[01:13]** Porque se eu, como desenvolvedor, entendo que um teste end-to-end é X e outro desenvolvedor entende que um teste end-to-end é Y, isso significa que se eu não estou em concordância com outro desenvolvedor, provavelmente a IA também pode ter essa ambiguidade e que, na sua cabeça, ela está fazendo um teste end-to-end, mas, na realidade, para ela, ela está fazendo um teste de integração. Então, a gente tem que tomar cuidado em relação a esses aspectos. Um outro aspecto que a gente tem que levar, e ter muito cuidado também, é em relação ao contexto. Provavelmente, se você estiver numa aplicação que é 100% back-end e você pedir para fazer um teste end-to-end, provavelmente a IA vai se comportar diferente se você estiver em um projeto onde tem front-end. Normalmente, um projeto que tem front-end, o end-to-end vai ter, provavelmente, interface gráfica. E o de integração? Será que tem? O que ela entende como integração?
+
+**[02:21]** o que ele entende como unidade. Então, se você perceber, se você pensou um pouquinho para raciocinar, perceba que muita gente pode ter essa dúvida e a IA vai ter essa dúvida também, ela vai falar o que ela acha. Então, eu vou trazer aqui alguns pontos somente para você se ligar no que você pode pontuar para a IA, por exemplo. Quando são testes de unidade, o que são testes de unidade? A gente fala muito teste unitário, na realidade é unit, então é unidade, vamos dizer assim, mas bom, tirando semântica de lado, ou seja, testes de unidade são testes onde a gente testa uma classe, um método, etc, normalmente onde não há dependências. Essa é a ideia básica de testes de unidade. O grande ponto é que, muitas vezes, você vai pedir para a IA fazer um teste de unidade e, para ela não ter dependências externas, o que ela vai fazer?
+
+**[03:20]** ela vai criar um mock, ou seja, ela vai criar uma classe fake, ela vai criar um serviço fake, alguma coisa, para que ela consiga testar apenas o próprio componente dela. O que acontece no meio dessa história? Muitas vezes você está pedindo para ela criar um teste de unidade, e não necessariamente faria tanto sentido, às vezes, você fazer um teste de unidade para algo tão granular, para algo tão bobo, E, às vezes, além de ela criar esse teste muito bobo, ela ainda cria um mock para conseguir validar esse teste. E aí você começa a ter testes inúteis e ainda arquivos inúteis para testar coisas que não vão agregar nada no seu sistema, tá? E se você trabalha com front-end, você tem que tomar mais cuidado ainda. Por que eu estou dizendo isso? Porque...
+
+**[04:21]** Quando você pede para ela sair testando um componente do React, por exemplo, a coisa vai para outro nível, porque daí ela vai começar a testar pedacinho por pedacinho, layer por layer, e quando você vai ver, você vai ter dois mil testes ali criados para testar uma página de Hello World que não faria sentido nenhuma ter teste na realidade, tá? Então, isso aí é um ponto importante. Outro ponto importante aqui é testes de integração. Como que isso pode ser visto por diversos desenvolvedores? Ou seja, teste de integração pode ser integração entre classes e componentes do sistema, ou seja, um cara chama outro direto, então, se ele chama um cara, chama outro direto, e eu não preciso mocar esses caras, logo, eu estou testando isso de forma integrada.
+
+**[05:09]** Por outro lado, eu conheço gente que faz teste de integração, mas não usa o banco de dados, ele só testa os componentes internos. Ah, ok, mas e para testar banco de dados, como é que ele faz? Ah, ele utiliza um SQLite memória para o teste passar mais rápido. Mas eu sei que muita gente utiliza, por exemplo, vai utilizar o PostgreSQL, ele roda os testes de integração batendo direto no PostgreSQL, mas às vezes fica mais lento. Então, o que acontece? Ele testa com SQLite e memória e depois com PostgreSQL quando vai para testes, sei lá, em produção ou qualquer coisa desse tipo. O grande problema é que o SQLite não é totalmente compatível com Postgres e tem problemas de índices, etc. E aí, como ela vai ver esse teste de integração?
+
+**[05:57]** Outra coisa, eu já vi muito IA falando que teste de integração é quando você testa integrações externas. Ou seja, eu quero fazer um teste de integração com o meu gateway de pagamento. Ou seja, ela vai querer acessar sistemas externos para testar essa integração. O que faz sentido, inclusive, ser um teste de integração. Agora, eu posso ter um teste de integração entre back-end e front-end, ou seja, eu executo uma ação no front-end e eu tenho uma reação no back-end e eu consigo integrar isso. Acredite, pessoal, para muita gente isso seria um teste sêndito-end, mas tem muita gente que acha que isso é um teste de integração, e eu não sou eu que estou aqui para querer julgar isso.
+
+**[06:43]** O meu ponto não é julgar ou falar o que é certo e o que é errado aqui nesse ponto. O meu ponto aqui é trazer para você que há interpretações e você não sabe qual vai ser a interpretação que a IA vai ter em relação a isso, tá? Testes end-to-end, para você lembrar quais são as interpretações que a IA provavelmente pode ter. Fazer uma chamada completa em uma API pode ser um teste end-to-end, ou seja, eu tenho uma API funcionando, sei lá, eu faço um curl, por exemplo, eu estou fazendo uma chamada end-to-end. ou fazer um teste e também chamar um serviço externo, é um teste end-to-end? Então, se eu chamo uma API e essa API chama outra API externa, essa chamada dessa outra API externa é um teste end-to-end? E se essa outra API externa não estiver no ar, o meu teste end-to-end falhou mesmo eu não sendo dono daquela API, o meu teste end-to-end acaba aonde?
+
+**[07:41]** Entende? Então, essas coisas não são simples. Se eu abrir o browser, executar uma ação que deve chamar o API, isso é um teste end-to-end? Ou, se eu verificar como está o layout da minha página, se aquela navegação está funcionando, isso também é um teste end-to-end? Então, O perigo de tudo, na realidade, não é o nome que você dá para os testes, tá? Se você quiser chamar teste de unidade e, na minha cabeça, o seu teste de unidade é o meu teste de integração, eu não tenho nenhum problema com isso, tá? Mas o fato é que a IA vai ter um problema com isso. Então, você tem um perigo muito grande, que é a falta de definição clara sobre o que cada categoria de teste representa, tá? Porque senão, isso pode gerar algo catastrófico. Ou ele gerar dois mil testes, vai gastar não sei quanto tempo pra sair na sua... Que vai sair ali na... Como que eu posso dizer?
+
+**[08:46]** na sua esteira de CI e CD e demorar 50 minutos para fazer um build, ou até mesmo pode ser feito com que a sua IA saia disparando testes de tudo quanto é lado para serviços externos de coisas desse tipo, ou que ela comece a sair fazendo testes de UI com um monte de browser e que você não gostaria que isso acontecesse e ela vai gastar muito mais tokens e tudo mais, tá? Então, Antes de você começar a desenvolver, novamente, defina quais são os tipos de teste. Parece que tudo que eu falo, galera, é... Fala assim, cara, mas quando esse cara vai começar a desenvolver? Galera, pensa o seguinte, desenvolver software você já sabe, tá? O problema aqui é como que você dá a base pra ir a desenvolver o software junto com você. E por isso que o que eu tô passando aqui pra você é muito importante, porque sem essa base você vai ficar simplesmente como um desenvolvedor ordinário, escrevendo, pedindo coisas para o IA fazer e passando raiva. Então, é por isso que esse tipo de coisa é importante. Eu gosto de reforçar isso, galera, porque são essas coisas que mudam o jogo na hora que você está desenvolvendo com o IA. Fechou?
+
+---
+
+← [Falsa sensação de segurança](../m06-testes-automatizados-vs-ia/fc08-m06-a02-falsa-sensacao-de-seguranca.md) · [Cobertura de código pode ser um vilão](../m06-testes-automatizados-vs-ia/fc08-m06-a04-cobertura-de-codigo-pode-ser-um-vilao.md) →

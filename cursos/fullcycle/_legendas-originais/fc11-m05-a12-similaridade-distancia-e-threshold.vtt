@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.910 --> 00:00:02.490
+Olá pessoal, tudo bem?
+
+2
+00:00:02.630 --> 00:00:06.190
+No vídeo anterior a gente gerou embeddings de alguns textos e viu que
+
+3
+00:00:06.190 --> 00:00:10.550
+o retorno de um modelo de embeddings não é uma resposta numa linguagem natural.
+
+4
+00:00:10.790 --> 00:00:16.070
+Ele retorna um vetor, uma representação numérica daquele texto. Agora a pergunta é,
+
+5
+00:00:16.190 --> 00:00:21.270
+o que a gente faz com esse vetor? E a resposta curta é, a gente compara.
+
+6
+00:00:21.660 --> 00:00:26.720
+Só que essa comparação não é igual a duas strings. Quando eu comparo texto puro,
+
+7
+00:00:26.740 --> 00:00:30.280
+normalmente eu estou perguntando se uma coisa é igual a outra.
+
+8
+00:00:30.420 --> 00:00:31.680
+Quando eu comparo embeddings,
+
+9
+00:00:31.820 --> 00:00:34.460
+eu estou tentando entender a proximidade, ou seja,
+
+10
+00:00:34.680 --> 00:00:38.580
+dois textos podem ser diferentes nas palavras,
+
+11
+00:00:38.820 --> 00:00:41.080
+mas eles podem, vamos dizer assim,
+
+12
+00:00:41.220 --> 00:00:44.140
+ter um significado ali muito próximo. Por exemplo,
+
+13
+00:00:44.340 --> 00:00:48.000
+como eu cancelo a minha assinatura e quero cancelar meu plano?
+
+14
+00:00:48.340 --> 00:00:50.180
+Provavelmente não vão gerar embeddings,
+
+15
+00:00:50.220 --> 00:00:56.800
+mas... do que como cancelo minha assinatura e não consigo acessar a minha conta.
+
+16
+00:00:57.020 --> 00:01:01.440
+Isso não quer dizer que o modelo entendeu tudo como um humano entenderia.
+
+17
+00:01:01.480 --> 00:01:04.360
+Quer dizer que dentro daquela representação numérica,
+
+18
+00:01:04.500 --> 00:01:09.580
+esses textos ficaram ali mais próximos. E aí que entram duas ideias,
+
+19
+00:01:09.640 --> 00:01:11.920
+distância e similaridade.
+
+20
+00:01:12.160 --> 00:01:17.740
+A distância tenta responder o quão longe um vetor está do outro.
+
+21
+00:01:18.200 --> 00:01:21.560
+Quanto menor a distância, mais próximos eles estão.
+
+22
+00:01:21.720 --> 00:01:27.860
+Já a similaridade, normalmente, é apresentada no sentido oposto.
+
+23
+00:01:27.960 --> 00:01:32.620
+Quanto maior a similaridade, mais parecidos eles são.
+
+24
+00:01:32.760 --> 00:01:34.800
+Então, dependendo da ferramenta,
+
+25
+00:01:34.820 --> 00:01:36.520
+você pode ver isso de formas diferentes.
+
+26
+00:01:36.820 --> 00:01:41.780
+Em algumas APIs ou bancos, você ordena pela menor distância.
+
+27
+00:01:42.170 --> 00:01:45.790
+Em outras, você trabalha com uma pontuação de similaridade maior.
+
+28
+00:01:46.030 --> 00:01:50.490
+O importante é não se prender ao nome da função.
+
+29
+00:01:50.630 --> 00:01:55.690
+O que importa é entender o comportamento. Vamos dizer assim,
+
+30
+00:01:55.850 --> 00:02:00.510
+eu quero encontrar os itens semanticamente mais próximos.
+
+31
+00:02:00.950 --> 00:02:02.690
+Quando a gente usa o PG Vector,
+
+32
+00:02:02.770 --> 00:02:05.910
+por exemplo, uma extensão ali que a gente utiliza junto com o Postgres,
+
+33
+00:02:05.990 --> 00:02:10.830
+a gente vai fazer uma busca ordenando pela distância entre
+
+34
+00:02:10.830 --> 00:02:15.490
+embeddings da nova mensagem e os embeddings que já estão salvos.
+
+35
+00:02:15.550 --> 00:02:18.850
+O banco vai retornar os mais próximos.
+
+36
+00:02:18.850 --> 00:02:22.390
+Só que retornar os mais próximos ainda não significa
+
+37
+00:02:22.390 --> 00:02:25.590
+que a gente deve reutilizar a resposta.
+
+38
+00:02:26.010 --> 00:02:28.410
+E esse é o ponto que muita gente erra.
+
+39
+00:02:28.840 --> 00:02:33.320
+Busca por similaridade encontrada, ela encontra candidatos, vamos dizer assim.
+
+40
+00:02:33.460 --> 00:02:38.180
+Ela não toma, de forma geral, aquela decisão final. Se a mensagem nova,
+
+41
+00:02:38.380 --> 00:02:42.240
+quero cancelar meu plano, e o banco encontra uma resposta antiga,
+
+42
+00:02:42.280 --> 00:02:43.960
+como cancela minha assinatura,
+
+43
+00:02:44.140 --> 00:02:48.600
+talvez esse seja um bom candidato para cache semântico. Agora,
+
+44
+00:02:48.680 --> 00:02:52.040
+se a mensagem nova é, quero cancelar minha reunião,
+
+45
+00:02:52.080 --> 00:02:55.230
+pode parecer algum... Pode aparecer, vamos dizer assim,
+
+46
+00:02:55.290 --> 00:02:59.050
+alguma proximidade por conta da palavra cancelar.
+
+47
+00:02:59.090 --> 00:03:03.410
+Mas a intenção é outra. Se a gente reutilizar a resposta errada,
+
+48
+00:03:03.450 --> 00:03:04.470
+o cache virou um bug.
+
+49
+00:03:04.810 --> 00:03:08.590
+E por isso entra o threshold. O que o threshold faz?
+
+50
+00:03:08.850 --> 00:03:12.590
+Ele é um limite mínimo para aceitar aquela similaridade.
+
+51
+00:03:12.590 --> 00:03:14.970
+Por exemplo, a aplicação pode dizer,
+
+52
+00:03:15.070 --> 00:03:18.490
+eu só vou considerar cache semântico se a
+
+53
+00:03:18.490 --> 00:03:22.130
+similaridade for maior ou igual a 0.9.
+
+54
+00:03:22.790 --> 00:03:27.150
+Esse número não é mágico, ele depende do domínio, do tipo da resposta,
+
+55
+00:03:27.430 --> 00:03:30.410
+do risco do fluxo e dos testes que você faz.
+
+56
+00:03:30.590 --> 00:03:34.570
+Em alguns cenários pode ser 0.85, ali, sei lá,
+
+57
+00:03:34.650 --> 00:03:36.630
+ele pode ser mais aceitável. Em outros,
+
+58
+00:03:36.750 --> 00:03:41.730
+você talvez só queira aceitar... 0.95 ou mais.
+
+59
+00:03:41.950 --> 00:03:44.970
+E em alguns casos, mesmo com similaridade alta,
+
+60
+00:03:45.210 --> 00:03:47.830
+você ainda prefere chamar IA de novo,
+
+61
+00:03:48.010 --> 00:03:50.610
+porque aquele tipo de decisão é sensível
+
+62
+00:03:50.610 --> 00:03:53.370
+demais para reaproveitar uma resposta anterior.
+
+63
+00:03:53.730 --> 00:03:59.390
+Então a lógica que a gente vai construir não é simplesmente encontrou algo parecido,
+
+64
+00:03:59.390 --> 00:04:05.550
+retorna o cache. A lógica correta é gerar o embedding da mensagem nova,
+
+65
+00:04:05.770 --> 00:04:10.490
+busca por candidatos parecidos, olha a pontuação, aplica o threshold,
+
+66
+00:04:10.810 --> 00:04:14.510
+valida se o contexto do cache ainda é compatível,
+
+67
+00:04:14.530 --> 00:04:20.250
+então só decide se pode reutilizar aquele cache.
+
+68
+00:04:20.630 --> 00:04:22.750
+Perceba como o embedding ajuda,
+
+69
+00:04:22.970 --> 00:04:26.010
+mas ele não substitui a arquitetura.
+
+70
+00:04:26.090 --> 00:04:30.630
+Ele melhora a capacidade da aplicação de encontrar coisas parecidas,
+
+71
+00:04:30.690 --> 00:04:34.770
+mas a decisão de reutilizar continua sendo da aplicação.
+
+72
+00:04:34.910 --> 00:04:39.290
+E é a aplicação que sabe... A versão do prompt, a versão das regras,
+
+73
+00:04:39.290 --> 00:04:44.230
+as capacidades do modelo e os riscos daquele fluxo. Então, para fechar essa parte,
+
+74
+00:04:44.450 --> 00:04:49.830
+distância e similaridade são formas de medir proximidade entre embeddings.
+
+75
+00:04:50.070 --> 00:04:55.130
+Threshold é o corte mínimo para decidir se essa proximidade é o suficiente.
+
+76
+00:04:55.490 --> 00:05:01.930
+E cache semântico é o uso disso para tentar evitar uma nova chamada de IA. Mas,
+
+77
+00:05:02.130 --> 00:05:07.480
+sem esquecer que parecido não significa igual. No próximo vídeo,
+
+78
+00:05:07.620 --> 00:05:09.600
+antes de entrar no PG Vector,
+
+79
+00:05:09.700 --> 00:05:12.940
+a gente vai separar bem cache semântico de reg,
+
+80
+00:05:13.140 --> 00:05:17.030
+porque os dois usam embeddings,
+
+81
+00:05:17.130 --> 00:05:20.390
+os dois podem usar busca vetorial,
+
+82
+00:05:20.610 --> 00:05:25.070
+mas a intenção arquitetural é bem diferente. Então, vamos nessa.
+

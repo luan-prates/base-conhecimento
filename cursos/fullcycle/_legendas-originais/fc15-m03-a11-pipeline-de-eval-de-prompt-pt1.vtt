@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:01.040 --> 00:00:02.960
+Vamos lá, pessoal. Estamos de volta.
+
+2
+00:00:03.080 --> 00:00:08.360
+Vamos para a nossa última pipeline aí que a gente vai construir nessa aula,
+
+3
+00:00:08.500 --> 00:00:12.060
+dessa aula aí do módulo 2, né?
+
+4
+00:00:13.860 --> 00:00:20.220
+Vamos falar um pouco aqui de pipeline de EvolProp. O que é isso, tá, gente?
+
+5
+00:00:20.800 --> 00:00:25.380
+O EvolProp, se vocês notarem,
+
+6
+00:00:25.580 --> 00:00:28.560
+nós temos aqui dentro do nosso security agent.
+
+7
+00:00:29.320 --> 00:00:35.940
+A gente tem um prompt que vai definir o que esse security agent vai fazer. Então,
+
+8
+00:00:36.020 --> 00:00:38.640
+esse prompt foi construído para ele fazer a
+
+9
+00:00:38.640 --> 00:00:43.340
+avaliação dos resultados que chegarem do SonarQube
+
+10
+00:00:43.340 --> 00:00:46.560
+mais o Trivy e te entregar essas avaliações
+
+11
+00:00:46.560 --> 00:00:51.620
+para você conseguir seguir com o seu merge request,
+
+12
+00:00:51.940 --> 00:00:58.140
+com o seu pull request, fazer o merge dele para a sua branch principal, que é a main.
+
+13
+00:00:58.840 --> 00:01:02.400
+Então, com esse eval aqui,
+
+14
+00:01:02.500 --> 00:01:08.760
+a gente vai conseguir evitar que alterações nesse prompt possam
+
+15
+00:01:08.760 --> 00:01:13.440
+atrapalhar o resultado da sua avaliação do agent lá no final,
+
+16
+00:01:13.520 --> 00:01:17.900
+depois que ele processa os outputs do SonarQube mais o Trivy.
+
+17
+00:01:18.450 --> 00:01:21.490
+Então, imagine que hoje a gente construiu um prompt,
+
+18
+00:01:21.690 --> 00:01:25.290
+ele está funcionando 100%, está fazendo a avaliação conforme esperado.
+
+19
+00:01:25.850 --> 00:01:30.270
+Aí depois de determinados dias ou momentos, alguém vai lá e altera esse prompt,
+
+20
+00:01:30.450 --> 00:01:33.030
+ele para de fazer essa avaliação. Então,
+
+21
+00:01:33.170 --> 00:01:36.250
+faz essa avaliação de maneira assertiva, né?
+
+22
+00:01:36.330 --> 00:01:37.710
+Ele começa a alucinar,
+
+23
+00:01:37.750 --> 00:01:41.030
+a fazer outras coisas ali que você não definiu no prompt do sistema.
+
+24
+00:01:41.230 --> 00:01:46.610
+Então é aí que entra a parte do eval prompt dentro da pipeline,
+
+25
+00:01:46.870 --> 00:01:51.780
+pra gente evitar... que isso aconteça. Então, prompt degradado.
+
+26
+00:01:51.800 --> 00:01:55.240
+Alguém remove alguma coisa de lá de dentro que você escreveu,
+
+27
+00:01:55.280 --> 00:02:00.340
+o modelo começa a fazer coisas que você não pediu, que você não definiu,
+
+28
+00:02:00.380 --> 00:02:04.520
+e isso pode gerar algum problema ali. Então, qualquer solução,
+
+29
+00:02:04.580 --> 00:02:09.740
+a gente vai ter um arquivinho de system.md, que vai ser versionado com o git.
+
+30
+00:02:09.960 --> 00:02:11.900
+Toda vez que alterar, ele vai ser versionado.
+
+31
+00:02:12.360 --> 00:02:13.640
+Alterou um arquivo desse,
+
+32
+00:02:13.700 --> 00:02:17.230
+ele vai disparar o eval automaticamente para aquele arquivo. Legal?
+
+33
+00:02:17.370 --> 00:02:22.070
+É aquele arquivo .md. Então, a gente vai rodar o prompt full,
+
+34
+00:02:22.230 --> 00:02:25.630
+que é um sistema para fazer avaliações desse prompt,
+
+35
+00:02:25.770 --> 00:02:27.990
+que foi com mais de 20 testes aí,
+
+36
+00:02:28.070 --> 00:02:30.290
+né? A gente colocou aqui 20 testes de
+
+37
+00:02:30.290 --> 00:02:34.030
+acurácia, relevância e toxicidade daquele prompt.
+
+38
+00:02:34.370 --> 00:02:37.630
+E eu vou mostrar para vocês aqui como que a gente vai
+
+39
+00:02:37.630 --> 00:02:43.870
+conseguir usar pipeline para fazer essa avaliação de maneira automatizada e rápida.
+
+40
+00:02:44.390 --> 00:02:46.830
+O pipeline vai usar um LLM local,
+
+41
+00:02:47.070 --> 00:02:50.030
+o nosso aqui que a gente está usando lá no LLM Studio,
+
+42
+00:02:50.230 --> 00:02:54.170
+igual o nosso agent em Python, o agent de segurança que usamos.
+
+43
+00:02:54.310 --> 00:02:57.610
+E a gente vai conseguir fazer essa avaliação de
+
+44
+00:02:57.610 --> 00:03:02.350
+maneira mais assertiva para evitar problemas com o prompt.
+
+45
+00:03:02.710 --> 00:03:06.450
+Problemas que alguém alterou e aquele prompt para de ser assertivo
+
+46
+00:03:06.450 --> 00:03:11.870
+e o LLM não te entrega o que é necessário ali. Então,
+
+47
+00:03:12.710 --> 00:03:16.920
+vamos lá. O que a gente tem aqui? Prompt version com LLM STD Google.
+
+48
+00:03:17.580 --> 00:03:22.800
+Versionar o prompt com LLM julgando se aquilo que a gente está no prompt,
+
+49
+00:03:22.940 --> 00:03:25.140
+se aqui a gente passar para ele,
+
+50
+00:03:25.180 --> 00:03:29.060
+aquele prompt vai responder de maneira assertiva. Então, basicamente,
+
+51
+00:03:29.120 --> 00:03:31.160
+A demo 2 aqui que a gente criou lá,
+
+52
+00:03:31.300 --> 00:03:36.620
+O nosso serviço, o nosso...
+
+53
+00:03:37.660 --> 00:03:39.800
+Nosso avaliador dos outputs,
+
+54
+00:03:40.120 --> 00:03:43.660
+A gente vai avaliar aquele prompt ali e se tiver alguma alteração,
+
+55
+00:03:43.760 --> 00:03:45.500
+A gente vai fazer uma nova avaliação dele.
+
+56
+00:03:45.940 --> 00:03:50.800
+Ok? Então, basicamente, vamos lá,
+
+57
+00:03:50.820 --> 00:03:53.840
+Vamos começar a criar aqui, tá? Então,
+
+58
+00:03:53.880 --> 00:04:00.000
+A gente vai criar uma pasta dentro do nosso projeto que vai chamar Prompt System MD,
+
+59
+00:04:00.200 --> 00:04:02.860
+Beleza? Vamos lá dentro do nosso projeto.
+
+60
+00:04:05.370 --> 00:04:09.990
+Basicamente, o que a gente tem aqui? Se vocês notarem, dentro do agent,
+
+61
+00:04:10.230 --> 00:04:12.470
+A gente tem aqui o prompt que está setado direto.
+
+62
+00:04:12.550 --> 00:04:16.970
+O ideal seria a gente estar referenciando um arquivo de prompt,
+
+63
+00:04:17.170 --> 00:04:21.190
+Que seria esse arquivo que eu estou colocando aqui agora, prompts.
+
+64
+00:04:21.990 --> 00:04:27.790
+Vou colocar essa pastinha, que a gente tem aqui um arquivo de prompts,
+
+65
+00:04:28.050 --> 00:04:29.090
+Que é esse systemd.
+
+66
+00:04:29.270 --> 00:04:34.240
+É exatamente aquele mesmo prompt que a gente tem lá no nosso agent, tá bom?
+
+67
+00:04:35.390 --> 00:04:39.230
+E assim por diante. A gente tem esse módulo.
+
+68
+00:04:39.370 --> 00:04:40.970
+Você é um engenheiro. Só que tem em português.
+
+69
+00:04:41.610 --> 00:04:46.450
+E assim por diante. Está tudo descrito aqui.
+
+70
+00:04:46.550 --> 00:04:51.030
+Dentro desse System.md. Se alguém alterar alguma coisa aqui,
+
+71
+00:04:51.070 --> 00:04:53.490
+Por exemplo, tocou P1 de Critical Key para Low.
+
+72
+00:04:53.710 --> 00:04:58.290
+Isso pode afetar diretamente o nosso projeto,
+
+73
+00:04:59.250 --> 00:05:03.550
+A nossa avaliação. Que o LLM vai fazer,
+
+74
+00:05:07.090 --> 00:05:09.770
+Das saídas do Trivy e do SonarQube.
+
+75
+00:05:10.350 --> 00:05:15.370
+Então isso aqui tem que ser alterado de maneira gerenciada e versionada.
+
+76
+00:05:15.550 --> 00:05:17.550
+Então é aí que entra. Versionar,
+
+77
+00:05:17.570 --> 00:05:19.930
+Faz a avaliação do prompt. Versionar de novo,
+
+78
+00:05:20.110 --> 00:05:23.850
+Faz uma nova avaliação do prompt com o prompt full. Legal?
+
+79
+00:05:25.430 --> 00:05:28.070
+Para usar o prompt full, a gente tem aqui,
+
+80
+00:05:28.250 --> 00:05:32.890
+Vamos voltar aqui no nosso slidezinho, nós temos aqui,
+
+81
+00:05:34.090 --> 00:05:39.290
+O promptful config, tá bom? Mais o teste -evol.yaml,
+
+82
+00:05:39.410 --> 00:05:41.770
+Que são os casos de teste que a gente vai testar.
+
+83
+00:05:41.990 --> 00:05:44.710
+Então eu tenho aqui um arquivo de configuração já pronto.
+
+84
+00:05:44.930 --> 00:05:48.610
+Vamos voltar lá no nosso terminal. Vou
+
+85
+00:05:49.600 --> 00:05:50.640
+Dar um clear aqui.
+
+86
+00:05:53.700 --> 00:05:56.360
+Vamos fechar aqui. Vamos voltar aqui no nosso repositório.
+
+87
+00:05:56.460 --> 00:05:59.780
+E vamos puxar aqui o promptful.config.
+
+88
+00:06:00.980 --> 00:06:06.480
+Peguei esse promptful.config. Ele é só uma descrição do que o promptful vai fazer.
+
+89
+00:06:07.200 --> 00:06:10.860
+Os providers aqui a gente está usando, no caso, o GPT-3.5,
+
+90
+00:06:10.920 --> 00:06:16.560
+Com a API OpenAI aqui, né? A gente está usando o protocolo OpenAI para fazer.
+
+91
+00:06:17.260 --> 00:06:20.480
+Protocolo não, né? O contrato de API OpenAI para fazer,
+
+92
+00:06:20.520 --> 00:06:25.940
+Usando o LL local nosso aqui, com o MacStore aqui, essas coisas configuradas.
+
+93
+00:06:26.680 --> 00:06:27.700
+Os properties.
+
+94
+00:06:28.250 --> 00:06:31.590
+Aqui a gente vai listar todos. No nosso caso,
+
+95
+00:06:31.650 --> 00:06:34.030
+A gente só tem o prompt -system.md, que está aqui.
+
+96
+00:06:34.270 --> 00:06:39.950
+E vamos colocar os testes aqui que vão ser feitos em cima desse prompt. E os testes,
+
+97
+00:06:39.950 --> 00:06:42.490
+A gente tem um arquivo que se chama eval.yaml,
+
+98
+00:06:42.630 --> 00:06:44.870
+Que está até descrito aqui no nosso slide,
+
+99
+00:06:45.050 --> 00:06:48.770
+Que é o eval.yaml. E esse eval.yaml,
+
+100
+00:06:48.830 --> 00:06:51.410
+A gente vai colocar ele dentro aqui de testes.
+
+101
+00:06:52.270 --> 00:06:56.530
+Ok? Então, o que tem nesse arquivo? A descrição de que é esse teste.
+
+102
+00:06:57.340 --> 00:07:02.480
+Um input, que é o CVE 2024, backdoor, compressor, e assim por diante.
+
+103
+00:07:02.540 --> 00:07:08.320
+Ele vai fazer a avaliação desse input e vai retornar se a severidade dele é P1,
+
+104
+00:07:08.400 --> 00:07:09.800
+e se inclui,
+
+105
+00:07:10.000 --> 00:07:15.180
+e se não inclui isso aqui. E aqui, várias coisas aqui, se a severidade dele é P2,
+
+106
+00:07:15.380 --> 00:07:17.980
+P3, e assim por diante. Então,
+
+107
+00:07:18.040 --> 00:07:22.970
+você configura... o retorno do LLM,
+
+108
+00:07:23.110 --> 00:07:28.810
+você vai pedir que o LLM retorne aquilo num JSON válido ou qualquer outra coisa.
+
+109
+00:07:28.810 --> 00:07:35.630
+E vai conferir através desse JSON parse aqui se o retorno do LLM foi válido.
+
+110
+00:07:35.690 --> 00:07:38.570
+O que é que meio que você dá? Eu estou mandando...
+
+111
+00:07:38.770 --> 00:07:42.530
+Essa informação. Eu sei que essa informação era do tipo P3.
+
+112
+00:07:42.850 --> 00:07:46.410
+Será que o LLM vai retornar o P3 com aquele prompt que eu mandei?
+
+113
+00:07:46.510 --> 00:07:51.710
+Então é aqui que você vai validar isso, se o prompt de fato está sendo efetivo.
+
+114
+00:07:51.810 --> 00:07:54.530
+Mesma coisa aqui em cima. Eu sei que esse sonar cúbico,
+
+115
+00:07:54.530 --> 00:07:57.270
+SQL injection, no endpoint de use,
+
+116
+00:07:57.550 --> 00:08:01.930
+contratação direta e assim por diante, eu sei que a severidade dele é P1.
+
+117
+00:08:02.170 --> 00:08:04.370
+Será que quando o LLM avaliar...
+
+118
+00:08:04.700 --> 00:08:09.420
+Com aquele prompt, com esse system prompt aqui, quando eu mandar esse texto pra ele,
+
+119
+00:08:09.460 --> 00:08:14.020
+ele vai me retornar uma severidade P1. Então é isso que o prompt evolve vai fazer.
+
+120
+00:08:14.500 --> 00:08:18.680
+Entendeu? Então, se a partir do momento que eu troco esse cara aqui,
+
+121
+00:08:18.760 --> 00:08:21.340
+coloco esse cara e retorno aqui um P3,
+
+122
+00:08:21.680 --> 00:08:25.920
+se o LLM retornar outra coisa, tipo assim,
+
+123
+00:08:26.000 --> 00:08:27.960
+se ele retornar outra coisa que não seja o P3,
+
+124
+00:08:28.020 --> 00:08:31.000
+ele vai falhar meu job e vai bloquear o meu...
+
+125
+00:08:33.710 --> 00:08:38.330
+O meu versionamento do prompt, o meu merge ali do prompt,
+
+126
+00:08:38.530 --> 00:08:41.150
+ok? Então a gente vai fazer um teste aqui,
+
+127
+00:08:41.210 --> 00:08:46.810
+o primeiro teste subindo esse cara para ver o prompt full fazendo a avaliação dele,
+
+128
+00:08:46.950 --> 00:08:53.270
+tá? Vocês podem usar qualquer outro aqui, qualquer outro provider.
+
+129
+00:08:57.010 --> 00:08:59.590
+Aqui está usando o local, mas você pode usar o OpenAI,
+
+130
+00:08:59.750 --> 00:09:02.970
+pode usar o Drop, e assim por diante, tá? Mas antes disso,
+
+131
+00:09:03.130 --> 00:09:05.950
+a gente tem um outro prompt aqui que a
+
+132
+00:09:05.950 --> 00:09:11.130
+gente vai conseguir gerar o pipeline de Evolve. Deixa eu pegar ele aqui.
+
+133
+00:09:13.300 --> 00:09:17.080
+Vou mostrar aqui para vocês o que é o nosso
+
+134
+00:09:17.080 --> 00:09:23.480
+prompt para gerar o YAML da nossa pipeline de Evolve. Então,
+
+135
+00:09:23.480 --> 00:09:27.540
+gera um GitLab Actions com YAML, e assim por diante, seguindo.
+
+136
+00:09:27.870 --> 00:09:30.770
+Aquela mesma estrutura que a gente criou para deploy e security,
+
+137
+00:09:31.130 --> 00:09:33.550
+ok? Vou copiar ela aqui, não vou ler tudo,
+
+138
+00:09:33.710 --> 00:09:35.610
+e depois vocês dão uma olhada com mais calma,
+
+139
+00:09:35.610 --> 00:09:37.770
+que vai ficar disponível para vocês, tá?
+
+140
+00:09:38.030 --> 00:09:42.510
+E a gente vai jogar isso dentro do nosso open code.
+
+141
+00:09:43.610 --> 00:09:48.090
+Aqui está o código, e aqui está o...
+
+142
+00:09:48.990 --> 00:09:55.130
+Gente, sumiu? Terminou, achei. Dentro do open code. Vamos colar aqui, e vamos...
+
+143
+00:09:55.560 --> 00:09:58.840
+Esperar ele gerar o nosso YAML workflow ali,
+
+144
+00:09:58.920 --> 00:10:03.680
+para a gente subir essa última pipeline. Então
+
+145
+00:10:04.190 --> 00:10:06.110
+Vamos ver aqui, já
+
+146
+00:10:08.410 --> 00:10:10.630
+que pensando, ok,
+
+147
+00:10:12.710 --> 00:10:15.890
+gerado, a gente tem um Evolve aqui agora,
+
+148
+00:10:16.150 --> 00:10:19.930
+que vai fazer a instalação do PromptFull, vai fazer o npm install,
+
+149
+00:10:20.150 --> 00:10:22.030
+vai rodar aqui o LM Studio,
+
+150
+00:10:22.230 --> 00:10:25.890
+mandando o arquivo de configuração que a gente colocou aqui embaixo.
+
+151
+00:10:26.560 --> 00:10:29.820
+O arquivo de configuração referencia o prompt que a gente quer avaliar,
+
+152
+00:10:29.820 --> 00:10:32.280
+mas as avaliações que ele precisa fazer nele.
+
+153
+00:10:32.340 --> 00:10:37.780
+E depois vai ter um código em Python aqui que vai checar a acurácia daqueles dados.
+
+154
+00:10:38.060 --> 00:10:43.180
+Se 80%, 85%, 0,25% de acurácia,
+
+155
+00:10:43.280 --> 00:10:46.060
+acima de 0,25% a gente tem uma acurácia ok.
+
+156
+00:10:46.220 --> 00:10:50.460
+Se a gente estiver abaixo disso, a gente tem uma acurácia,
+
+157
+00:10:50.460 --> 00:10:53.260
+nosso prompt não está... fazendo o que eu deveria fazer.
+
+158
+00:10:53.460 --> 00:10:56.680
+Ele não está classificando corretamente o que a gente precisava.
+
+159
+00:10:57.240 --> 00:11:00.820
+Ah, detalhe, nosso prompt aqui embaixo tem alguns exemplos também,
+
+160
+00:11:00.960 --> 00:11:04.320
+tá? De input, do que as coisas vão retornar,
+
+161
+00:11:04.360 --> 00:11:07.580
+que a severidade P1 e assim por diante, ok? Então,
+
+162
+00:11:07.580 --> 00:11:11.060
+dentro do prompt vai alguns exemplos também do que acontece.
+
+163
+00:11:11.780 --> 00:11:17.740
+Então, vamos lá. Já coloquei aqui o nosso Evolgator. Vamos fechar essa parte aqui.
+
+164
+00:11:18.380 --> 00:11:19.440
+Abrir um novo terminal.
+
+165
+00:11:22.750 --> 00:11:26.210
+Vamos fazer um git checkout -b,
+
+166
+00:11:26.350 --> 00:11:30.230
+subir workflow prompt evolve, ok?
+
+167
+00:11:30.870 --> 00:11:37.730
+Vamos fazer um git add ponto, git commit, subir workflow prompt evolve.
+
+168
+00:11:38.150 --> 00:11:41.710
+A gente já tem esse commit aqui, já estava escrito aqui.
+
+169
+00:11:42.550 --> 00:11:48.550
+Ok? Então, git push origin, subir workflow prompt evolve.
+
+170
+00:11:48.830 --> 00:11:53.970
+E vamos mandar essa branch nova lá para o GitHub.
+
+171
+00:11:55.380 --> 00:11:59.120
+Vamos abrir o GitHub aqui. A gente tem três branches, tá?
+
+172
+00:11:59.280 --> 00:12:04.480
+E a que a gente subiu agora está aqui. Subir workflow prompt eval.
+
+173
+00:12:04.640 --> 00:12:10.440
+A partir do momento que eu criar aqui o pull request para essa branch,
+
+174
+00:12:10.580 --> 00:12:15.500
+vamos criar esse pull request aqui agora. Prompt eval.
+
+175
+00:12:16.130 --> 00:12:19.290
+Vamos criar esse pull request. O que a gente tem aqui, tá?
+
+176
+00:12:20.830 --> 00:12:25.030
+o Promptful YAML, que a gente subiu, o Prompt System,
+
+177
+00:12:25.750 --> 00:12:31.670
+os testes aqui do Evol, e aqui tem o Evolgate YAML,
+
+178
+00:12:31.730 --> 00:12:34.130
+que é o nosso workflow. Vamos criar o pull request.
+
+179
+00:12:34.830 --> 00:12:39.450
+Vamos continuar aqui só copiando e colando para a gente ganhar um tempinho.
+
+180
+00:12:40.130 --> 00:12:41.310
+Criar pull request.
+
+181
+00:12:42.370 --> 00:12:47.310
+Automaticamente aqui dentro de Actions, ele vai iniciar dois workflows.
+
+182
+00:12:48.030 --> 00:12:51.910
+O primeiro workflow é o do security, que a gente tinha feito na etapa anterior.
+
+183
+00:12:52.190 --> 00:12:55.430
+Eles estão parados aqui. E o workflow acima,
+
+184
+00:12:55.470 --> 00:12:58.470
+que já está rodando, é o de eval do prompt. Então,
+
+185
+00:12:58.490 --> 00:13:02.970
+ele está fazendo aqui a instalação do prompt full.
+
+186
+00:13:03.630 --> 00:13:07.190
+Então, ele usa o npm para fazer a instalação.
+
+187
+00:13:08.440 --> 00:13:12.160
+Deixa ele terminar de fazer aqui. Logo em seguida, tem um job de run.
+
+188
+00:13:12.670 --> 00:13:15.170
+prompt eval, prompt full eval,
+
+189
+00:13:15.170 --> 00:13:18.470
+que ele vai rodar de fato a avaliação daquele prompt
+
+190
+00:13:18.470 --> 00:13:20.770
+em cima daqueles testes que a gente criou,
+
+191
+00:13:20.790 --> 00:13:21.990
+que a gente pediu para ele criar.
+
+192
+00:13:23.190 --> 00:13:24.930
+Deixa ele terminar aqui.
+

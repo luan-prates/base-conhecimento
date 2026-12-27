@@ -1,0 +1,1015 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:13.055
+Olá minhas rapadorinhas no vídeo anterior falamos a
+
+00:00:13.055 --> 00:00:16.755
+respeito de model halter e intent based hauting
+
+00:00:17.135 --> 00:00:21.075
+os 2 padrões de roteamento 1 decide qual
+
+00:00:21.535 --> 00:00:24.915
+modelo processa e outro decide o que fazer
+
+00:00:25.295 --> 00:00:29.430
+e para onde a requisição acabar indo Deixei
+
+00:00:29.430 --> 00:00:33.430
+então 1 teaser em aberto roteamento garante que
+
+00:00:33.430 --> 00:00:37.110
+cada requisição chega no lugar certo com o
+
+00:00:37.110 --> 00:00:41.030
+modelo certo mas se a mesma pergunta 1
+
+00:00:41.030 --> 00:00:45.715
+pergunta parecida já foi respondida antes processar tudo
+
+00:00:45.715 --> 00:00:49.635
+de novo do 0 é desperdício é esse
+
+00:00:49.635 --> 00:00:54.215
+desperdício que a gente resolve hoje nesse vídeo
+
+00:00:54.515 --> 00:00:59.910
+ao final deste vídeo você deve conseguir 1º
+
+00:00:59.910 --> 00:01:06.470
+diferenciar semantic cash de prompt cache e explicar
+
+00:01:06.470 --> 00:01:10.645
+porque 1 pula a chamada inteira e o
+
+00:01:10.645 --> 00:01:14.945
+outro só evita re processar o contexto 2º
+
+00:01:15.965 --> 00:01:20.765
+explicar porque response streaming não economiza nada de
+
+00:01:20.765 --> 00:01:25.150
+custo ou latência real mas resolve 1 problema
+
+00:01:25.450 --> 00:01:30.270
+igualmente importante e 3º mapear os 3 padrões
+
+00:01:30.410 --> 00:01:34.750
+dentro do fluxo do trial Ford incluindo onde
+
+00:01:34.810 --> 00:01:39.165
+não aplicamos cash os 2 padrões do vídeo
+
+00:01:39.705 --> 00:01:43.385
+anterior resolvem para onde a requisição vai e
+
+00:01:43.385 --> 00:01:47.165
+qual o modelo processa mas nenhum dos 2
+
+00:01:47.545 --> 00:01:51.700
+pergunta se essa requisição precisava ser processada novamente
+
+00:01:52.799 --> 00:01:56.320
+e num sistema como o trial Ford com
+
+00:01:56.320 --> 00:02:01.860
+múltiplos sites perguntando coisas parecidas sobre o mesmo
+
+00:02:02.455 --> 00:02:06.475
+estudo 1 fração enorme do volume diário é
+
+00:02:06.775 --> 00:02:11.114
+na prática repetição só que repetição disfarçada de
+
+00:02:11.255 --> 00:02:15.974
+pergunta nova porque ninguém formula a mesma pergunta
+
+00:02:15.974 --> 00:02:20.170
+com as mesmas palavras 2 vezes. Hoje são
+
+00:02:20.170 --> 00:02:24.250
+3 padrões e eles não competem entre si.
+
+00:02:24.250 --> 00:02:28.970
+Resolvem camadas diferentes do mesmo problema. Semantic cash
+
+00:02:28.970 --> 00:02:34.525
+evita reprocessar a mesma pergunta prompt cast evita
+
+00:02:34.525 --> 00:02:40.205
+re processar o mesmo contexto response streaming nem
+
+00:02:40.205 --> 00:02:44.570
+economiza nada na real ele muda como a
+
+00:02:44.750 --> 00:02:48.430
+espera é sentida não quanto tempo ela dura
+
+00:02:48.430 --> 00:02:52.690
+de verdade 1 sistema bem desenhado os 3
+
+00:02:53.390 --> 00:02:56.830
+cada 1 no seu lugar semantic cash a
+
+00:02:56.830 --> 00:03:00.875
+pergunta repetida vamos começar então pelo mais intuitivo
+
+00:03:01.735 --> 00:03:06.795
+ninguém digita a pergunta Idêntica 2 vezes mas
+
+00:03:07.415 --> 00:03:10.900
+exemplo Qual o critério de inclusão do estudo
+
+00:03:10.900 --> 00:03:14.580
+e quem pode participar dessa pesquisa são na
+
+00:03:14.580 --> 00:03:17.860
+prática a mesma pergunta só que formulada de
+
+00:03:17.860 --> 00:03:20.840
+maneira 1 pouco diferente 1 cash que compara
+
+00:03:21.300 --> 00:03:24.115
+texto exato nunca vai perceber isso e o
+
+00:03:24.115 --> 00:03:28.095
+sistema paga para recalcular a mesma resposta palavra
+
+00:03:28.475 --> 00:03:32.395
+por palavra diferente de maneira indefinida o jeito
+
+00:03:32.395 --> 00:03:36.890
+de resolver isso é comparar por significado não
+
+00:03:37.349 --> 00:03:40.549
+por texto GPT cast 1 projeto de código
+
+00:03:40.549 --> 00:03:45.349
+aberto de fulbeng engenheiro da selis publicado no
+
+00:03:45.349 --> 00:03:51.485
+workshop nlp 0SS de 2023 funciona exatamente assim
+
+00:03:51.545 --> 00:03:55.144
+a pergunta recebida é transformada em embed e
+
+00:03:55.144 --> 00:04:00.025
+comparada por similaridade vetorial contra 1 banco de
+
+00:04:00.025 --> 00:04:06.200
+pares pergunta resposta já processados antes acima de
+
+00:04:06.200 --> 00:04:10.920
+1 Limiar de similaridade configurável o sistema devolve
+
+00:04:10.920 --> 00:04:15.720
+a resposta cacheada direto sem chamar o modelo
+
+00:04:15.720 --> 00:04:19.195
+de novo o próprio artigo documento 1 ganho
+
+00:04:19.195 --> 00:04:22.895
+de 2 a 10 vezes na velocidade de
+
+00:04:22.955 --> 00:04:26.475
+resposta quando esse cast acerta isso já está
+
+00:04:26.475 --> 00:04:31.020
+em produção em escala real Horror Schater chifre
+
+00:04:31.340 --> 00:04:36.160
+software Architec do Walmart globaltech relatou publicamente que
+
+00:04:36.539 --> 00:04:40.699
+o sistema de cast semântico deles usando similaridade
+
+00:04:40.699 --> 00:04:43.979
+de cosseno atingir 1 taxa de acerto de
+
+00:04:43.979 --> 00:04:47.615
+cerca de 50 por 100 em consultas de
+
+00:04:47.995 --> 00:04:52.555
+cauda longa muito acima da expectativa inicial do
+
+00:04:52.555 --> 00:04:55.115
+time que era de 10 a 20 por
+
+00:04:55.115 --> 00:04:58.235
+100 o detalhe de arquitetura que decide se
+
+00:04:58.235 --> 00:05:00.780
+isso funciona bem ou mal é o Limiar
+
+00:05:00.780 --> 00:05:05.900
+de similaridade 1 Limiar frouxo demais então você
+
+00:05:05.900 --> 00:05:09.500
+tem perguntas parecidas mas com respostas diferentes que
+
+00:05:09.500 --> 00:05:13.840
+acabam compartilhando cast o sistema devolve a resposta
+
+00:05:13.900 --> 00:05:19.895
+errada com confiança total 1 Limiar apertado demais
+
+00:05:20.195 --> 00:05:23.155
+né significa então que quase nada conta como
+
+00:05:23.155 --> 00:05:27.415
+parecido o suficiente então o que ache raramente
+
+00:05:27.795 --> 00:05:30.035
+acerta e você paga o custo de manter
+
+00:05:30.035 --> 00:05:33.840
+o cast sem colher o benefício. E existe
+
+00:05:33.840 --> 00:05:36.080
+1 cuidado que pesa mais do que o
+
+00:05:36.080 --> 00:05:39.360
+limiar em si. Se o seu sistema atende
+
+00:05:39.360 --> 00:05:42.000
+mais de 1 estudo clínico ou mais de
+
+00:05:42.000 --> 00:05:45.919
+1 cliente na mesma infraestrutura. O cash nunca
+
+00:05:45.919 --> 00:05:50.875
+deveria cruzar essa fronteira 1 resposta cacheada de
+
+00:05:51.014 --> 00:05:54.215
+1 estudo vazando para outro não é só
+
+00:05:54.215 --> 00:05:59.530
+resposta errada é violação de confidencialidade o mesmo
+
+00:05:59.530 --> 00:06:03.770
+cuidado com o isolamento entre temas que vamos
+
+00:06:03.770 --> 00:06:07.470
+formalizar no módulo 5 você não precisa confiar
+
+00:06:07.530 --> 00:06:10.730
+só na minha palavra sobre esse tradeoff a
+
+00:06:10.730 --> 00:06:15.604
+Amazon publicou na documentação oficial do Amazon Elasticash
+
+00:06:15.705 --> 00:06:21.104
+1 benchmark de Cash semântico feito em 2025
+
+00:06:21.104 --> 00:06:27.280
+sobre 63 1796 perguntas reais de chatbot e
+
+00:06:27.280 --> 00:06:32.720
+suas variantes parafraseadas tiradas do conjunto público sem
+
+00:06:32.720 --> 00:06:37.440
+benchmark klm Arena o teste usou em média
+
+00:06:37.440 --> 00:06:41.055
+Amazon Titan text em Badings V2 para gerar
+
+00:06:41.055 --> 00:06:44.514
+os vetores de similaridade e o modelo Cloud
+
+00:06:45.134 --> 00:06:49.854
+3 raiku para responder com cash começando vazio
+
+00:06:49.854 --> 00:06:53.759
+e recebendo a 63 1000 perguntas como tráfego
+
+00:06:54.620 --> 00:06:58.060
+simulado de usuário real. A própria AWS aponta
+
+00:06:58.060 --> 00:07:02.139
+esse tipo de cache como mais eficaz justamente
+
+00:07:02.139 --> 00:07:05.819
+em assistentes baseados em rag e em aplicações
+
+00:07:05.819 --> 00:07:09.905
+com múltiplos agentes, exatamente o perfil de 1
+
+00:07:09.905 --> 00:07:15.925
+sistema que responde repetidas vezes perguntas parecidas sobre
+
+00:07:16.225 --> 00:07:19.925
+a mesma base de conhecimento os números confirmam
+
+00:07:20.650 --> 00:07:25.530
+em tabela exatamente atenção que acabei de descrever
+
+00:07:25.530 --> 00:07:30.569
+com Limiar de 099 bem apertado a taxa
+
+00:07:30.569 --> 00:07:34.134
+de acerto do cast foi de só 235
+
+00:07:34.514 --> 00:07:38.354
+por 100 e a economia de custo ficou
+
+00:07:38.354 --> 00:07:42.835
+em 158 por 100 quase não compensa manter
+
+00:07:42.835 --> 00:07:45.900
+a estrutura de cast rodando O ponto de
+
+00:07:45.900 --> 00:07:49.460
+equilíbrio que a própria WS destaca fica em
+
+00:07:49.460 --> 00:07:54.100
+torno de 0.75, taxa de acerto de 90.3
+
+00:07:54.100 --> 00:07:57.940
+por 100, precisão de 91.2 por 100, praticamente
+
+00:07:57.940 --> 00:08:01.475
+igual a do limiar mais apertado, e redução
+
+00:08:01.475 --> 00:08:03.635
+de custo de até 86 por 100 com
+
+00:08:03.635 --> 00:08:06.135
+queda de até 88 por 100 na latência
+
+00:08:06.275 --> 00:08:09.655
+média, ou seja, dá pra manter quase a
+
+00:08:09.795 --> 00:08:12.320
+mesma confiabilidade de 1 limiar rígido e ainda
+
+00:08:12.320 --> 00:08:15.240
+capturar a maior parte da economia possível. Só
+
+00:08:15.240 --> 00:08:18.620
+que ninguém chega nesse número no chute. Alguém
+
+00:08:18.720 --> 00:08:22.780
+testou várias faixas de limiar 1 por 1,
+
+00:08:22.920 --> 00:08:25.240
+mediu o resultado de cada 1 e só
+
+00:08:25.240 --> 00:08:29.134
+depois decidiu qual delas ia de fato para
+
+00:08:29.134 --> 00:08:32.115
+a produção repare que mesmo nesse ponto ótimo
+
+00:08:32.414 --> 00:08:36.095
+a precisão nunca bate 100 porcento sobra sempre
+
+00:08:36.095 --> 00:08:40.434
+1 fração de respostas cacheadas erradas é exatamente
+
+00:08:40.654 --> 00:08:43.439
+por isso que o Limiar certo depende do
+
+00:08:43.439 --> 00:08:46.320
+que está em jogo quando o cash erra.
+
+00:08:46.320 --> 00:08:49.639
+Pra 1 dúvida genérica de FAQ, isso costuma
+
+00:08:49.639 --> 00:08:52.839
+ser aceitável. Pra 1 resposta que alimenta a
+
+00:08:52.839 --> 00:08:56.665
+decisão clínica, não necessariamente. Esse bem de 1
+
+00:08:56.665 --> 00:08:59.945
+com dado real e recente é a prova
+
+00:08:59.945 --> 00:09:02.345
+de que calibrar o Limiar é trabalho contínuo
+
+00:09:02.345 --> 00:09:06.425
+de arquitetura não número que se define 1
+
+00:09:06.425 --> 00:09:09.509
+única vez e se esquece não existe 1
+
+00:09:09.509 --> 00:09:13.269
+Limiar universal ele se calibra por tipo de
+
+00:09:13.269 --> 00:09:16.389
+pergunta e tarefas de maior risco pedem 1
+
+00:09:16.389 --> 00:09:20.209
+Limiar 1 pouco mais conservador a disciplina de
+
+00:09:20.209 --> 00:09:23.050
+epi as de e regenerativa já menciona cache
+
+00:09:23.405 --> 00:09:26.045
+e redução de tokens com 1 boa prática
+
+00:09:26.045 --> 00:09:28.845
+se você já ouviu isso lá o que
+
+00:09:28.845 --> 00:09:32.805
+muda aqui é ir no mecanismo exato em
+
+00:09:32.805 --> 00:09:36.310
+média Limiar de similaridade e o framework de
+
+00:09:36.310 --> 00:09:40.230
+origem não só 1 recomendação geral de usar
+
+00:09:40.230 --> 00:09:44.069
+o cache quando possível e agora pronto cast
+
+00:09:44.069 --> 00:09:46.870
+o contexto que não muda então agora vamos
+
+00:09:46.870 --> 00:09:50.170
+para 1 problema diferente que é fácil de
+
+00:09:50.470 --> 00:09:54.605
+confundir com que estudamos anteriormente semantic cast pega
+
+00:09:54.605 --> 00:09:57.585
+a pergunta repetida e pula a chamada inteira
+
+00:09:57.645 --> 00:10:01.665
+pronto cast resolve outra coisa o mesmo documento
+
+00:10:02.045 --> 00:10:06.149
+longo ou mesmo Systemprompt é reenviado como contexto
+
+00:10:06.290 --> 00:10:10.630
+a cada pergunta nova e diferente sobre esse
+
+00:10:11.009 --> 00:10:14.310
+material e reprocessar esse contexto inteiro do 0
+
+00:10:14.370 --> 00:10:17.430
+toda vez é o desperdício que esse padrão
+
+00:10:17.665 --> 00:10:21.285
+tenta eliminar os 2 grandes provedores Já resolveram
+
+00:10:21.585 --> 00:10:24.785
+isso em produção a 1 Trop que lançou
+
+00:10:24.785 --> 00:10:28.065
+o sua versão de prompt casting em agosto
+
+00:10:28.065 --> 00:10:31.665
+de 2024 até 90 porcento de redução de
+
+00:10:31.665 --> 00:10:34.060
+custo e até 85 porcento 85 porcento de
+
+00:10:34.060 --> 00:10:38.300
+redução de latência em prontos longos, cacheando o
+
+00:10:38.300 --> 00:10:44.960
+prefixo repetido, Systemprompit, definições de ferramentas, documentos, extensos.
+
+00:10:45.384 --> 00:10:49.404
+A OpenAI lançou o cash automático em outubro
+
+00:10:49.464 --> 00:10:53.805
+de 2024 sem exigir mudança de código aplicado
+
+00:10:53.865 --> 00:10:58.105
+a partir dos 1024 tokens com 50 por
+
+00:10:58.105 --> 00:11:00.839
+100 de desconto nos tokens que vem do
+
+00:11:00.839 --> 00:11:05.660
+cash na ponta acadêmica existe 1 paper chamado
+
+00:11:05.720 --> 00:11:09.980
+prompt cast de pesquisadores de eail em colaboração
+
+00:11:10.360 --> 00:11:13.560
+com o Google que foi apresentado no ml
+
+00:11:13.560 --> 00:11:16.675
+6 6 de 2024 e vai 1 passo
+
+00:11:17.214 --> 00:11:20.995
+além do prefixo exato é utiliza estados de
+
+00:11:21.295 --> 00:11:24.495
+atenção por segmento do prompt mesmo quando esse
+
+00:11:24.495 --> 00:11:28.515
+segmento aparece cercado de conteúdo diferente em prompts
+
+00:11:28.990 --> 00:11:33.550
+diferentes o resultado mensurado foi redução de 8
+
+00:11:33.550 --> 00:11:36.590
+a 60 vezes no tempo até o 1º
+
+00:11:36.590 --> 00:11:40.290
+Tolkien sem perda de qualidade e sem alteração
+
+00:11:40.750 --> 00:11:44.515
+de parâmetro nenhum do modelo tendo em vista
+
+00:11:44.515 --> 00:11:46.995
+fixar a diferença entre os 2 padrões de
+
+00:11:46.995 --> 00:11:52.375
+hoje semantic cash pergunta alguém já perguntou algo
+
+00:11:52.755 --> 00:11:56.560
+parecido com isso e se sim nem chama
+
+00:11:56.560 --> 00:12:00.720
+o modelo já pronto de cast pergunta esse
+
+00:12:00.720 --> 00:12:04.720
+contexto enorme já foi processado antes e se
+
+00:12:04.720 --> 00:12:08.320
+sim processa só a pergunta nova em cima
+
+00:12:08.320 --> 00:12:13.584
+dele sem reprocessar o documento inteiro são economias
+
+00:12:13.584 --> 00:12:17.665
+que se somam não que se substituem e
+
+00:12:17.665 --> 00:12:20.385
+agora vamos falar 1 pouco sobre streaming a
+
+00:12:20.385 --> 00:12:23.680
+velocidade que se sente o 3º padrão de
+
+00:12:23.680 --> 00:12:26.420
+hoje é o mais diferente dos outros 2
+
+00:12:26.640 --> 00:12:29.620
+e Vale marcar isso logo de início semântico
+
+00:12:30.160 --> 00:12:33.360
+cache e pronto e cache economizam custo e
+
+00:12:33.360 --> 00:12:36.925
+tempo de verdade response streaming não é economiza
+
+00:12:37.065 --> 00:12:40.365
+nada disso o tempo total até a resposta
+
+00:12:40.584 --> 00:12:45.725
+ficar pronta continua exatamente o mesmo o que
+
+00:12:46.024 --> 00:12:48.024
+muda é o que a pessoa do outro
+
+00:12:48.024 --> 00:12:52.160
+lado sente enquanto espera Isso não é intuição
+
+00:12:52.160 --> 00:12:54.960
+de design, é 1 limiar que já é
+
+00:12:54.960 --> 00:13:00.420
+bem documentado há várias décadas. Jacob Newsen escreveu,
+
+00:13:00.800 --> 00:13:06.305
+ainda em 1993, que até 0.12 de resposta
+
+00:13:06.445 --> 00:13:10.145
+parece instantâneo para o usuário até 1 2º
+
+00:13:10.445 --> 00:13:13.965
+usuário nota o atraso mas continua com a
+
+00:13:13.965 --> 00:13:17.165
+sensação de estar no controle sem perder o
+
+00:13:17.165 --> 00:13:20.120
+fluxo a partir de 10 segundos a atenção
+
+00:13:20.300 --> 00:13:23.860
+começa a se soltar da tarefa esses 3
+
+00:13:23.860 --> 00:13:27.940
+Limiares foram pensados para interface de software comum
+
+00:13:27.940 --> 00:13:31.220
+mas se aplicam direto ao tempo até o
+
+00:13:31.220 --> 00:13:34.045
+1º token de 1 resposta de IA os
+
+00:13:34.045 --> 00:13:37.005
+links também estão no documento de indicações de
+
+00:13:37.005 --> 00:13:40.845
+leitura da disciplina se você quiser se aprofundar
+
+00:13:40.845 --> 00:13:44.465
+melhor nesse conceito isso não é só teoria
+
+00:13:44.845 --> 00:13:49.680
+de hci recauchutada é prática documentada por quem
+
+00:13:49.680 --> 00:13:53.440
+constrói produto de iá em grande escala a
+
+00:13:53.440 --> 00:13:57.780
+própria documentação oficial da equipe da OpenAI afirma
+
+00:13:57.920 --> 00:14:03.665
+quase literalmente streaming é 2º eles abordagem mais
+
+00:14:03.665 --> 00:14:08.165
+eficaz de modo a reduzir a latência percebida
+
+00:14:08.385 --> 00:14:10.965
+porque corta a espera visível para 1 2º
+
+00:14:11.265 --> 00:14:15.365
+ou menos o chat GPT pareceria bem diferente
+
+00:14:15.660 --> 00:14:18.540
+se você não visse nada até a resposta
+
+00:14:18.540 --> 00:14:21.740
+terminar vale então notar 1 interação com o
+
+00:14:21.740 --> 00:14:25.019
+aprovougate do diagrama de referência se a resposta
+
+00:14:25.019 --> 00:14:29.019
+ainda depende de aprovação antes de virar documento
+
+00:14:29.019 --> 00:14:32.155
+oficial o que o streaming mostra 1 rascunho
+
+00:14:32.215 --> 00:14:36.135
+se formando não 1 texto já validado deixar
+
+00:14:36.135 --> 00:14:39.735
+isso visualmente claro para o usuário evita 1
+
+00:14:39.735 --> 00:14:44.800
+erro Sutil de percepção confundir o estou vendo
+
+00:14:44.800 --> 00:14:48.279
+o texto aparecer com esse texto já foi
+
+00:14:48.279 --> 00:14:52.360
+aprovado isso importa mais quanto mais longa é
+
+00:14:52.360 --> 00:14:55.845
+a geração 1 resposta de 2 linhas não
+
+00:14:55.845 --> 00:14:58.545
+precisa de streaming ela já sai rápido o
+
+00:14:58.565 --> 00:15:03.285
+bastante mas 1 síntese de várias páginas que
+
+00:15:03.285 --> 00:15:07.705
+leva 15 20 30 segundos para ficar pronta
+
+00:15:08.165 --> 00:15:11.200
+cruza exatamente o limiar dos 10 segundos de
+
+00:15:11.200 --> 00:15:14.640
+newsen se o usuário ficar olhando para 1
+
+00:15:14.640 --> 00:15:17.920
+tela em branco streaming mantém a pessoa dentro
+
+00:15:17.920 --> 00:15:20.880
+da zona de 1 2º vendo o texto
+
+00:15:20.880 --> 00:15:24.480
+aparecer do início ao fim da geração agora
+
+00:15:24.480 --> 00:15:28.394
+vou abrir o arquivo cash streaming decision kenvas.
+
+00:15:29.415 --> 00:15:31.415
+MD e vou mostrar os passos de 1
+
+00:15:31.415 --> 00:15:34.774
+a 3 nos materiais desse módulo você vai
+
+00:15:34.774 --> 00:15:38.235
+ter acesso a esse kenvas e o objetivo
+
+00:15:38.774 --> 00:15:41.274
+aqui é separar os 3 padrões de hoje
+
+00:15:41.340 --> 00:15:45.360
+numa ordem de decisão 1º se a pergunta
+
+00:15:46.140 --> 00:15:50.460
+em si ela é repetida depois se o
+
+00:15:50.460 --> 00:15:53.820
+contexto é repetido e por último se a
+
+00:15:53.820 --> 00:15:57.775
+geração é longa o suficiente para o streaming
+
+00:15:57.775 --> 00:16:01.615
+realmente importar o mesmo sistema pode e geralmente
+
+00:16:01.615 --> 00:16:05.715
+deve usar os 3 ao mesmo tempo em
+
+00:16:05.855 --> 00:16:09.635
+pontos diferentes do fluxo então com esse Canvas
+
+00:16:09.695 --> 00:16:12.115
+você vai ter acesso a 1 check list
+
+00:16:12.279 --> 00:16:15.560
+antes de aplicar ou cast ou streaming a
+
+00:16:15.560 --> 00:16:18.040
+1 fluxo de IA então o 1º passo
+
+00:16:18.040 --> 00:16:20.200
+é se essa pergunta em si que você
+
+00:16:20.200 --> 00:16:23.480
+tá trabalhando geralmente né você vai pensar nível
+
+00:16:23.480 --> 00:16:26.805
+de pares pergunta a resposta né se ela
+
+00:16:26.805 --> 00:16:29.705
+já foi feita antes né tem essa probabilidade
+
+00:16:29.845 --> 00:16:32.405
+ela já tecido é feita antes ela já
+
+00:16:32.405 --> 00:16:35.525
+ter sido trabalhada dentro a nível do modelo
+
+00:16:35.525 --> 00:16:38.745
+é o alívio da sua aplicação né se
+
+00:16:38.805 --> 00:16:40.620
+sim é 1 candidato a semântica que quer
+
+00:16:40.700 --> 00:16:43.100
+senão você vai para o passo 2 então
+
+00:16:43.100 --> 00:16:45.680
+aqui no Passo 2 o erro nessa resposta
+
+00:16:45.900 --> 00:16:50.779
+específica é caro ou irreversível tão se for
+
+00:16:50.779 --> 00:16:53.180
+você usa semântica e cash aqui mesmo que
+
+00:16:53.180 --> 00:16:57.035
+a pergunta pareça repetida você sempre vai recomputar
+
+00:16:57.575 --> 00:17:00.154
+para esses casos de risco e se não
+
+00:17:00.295 --> 00:17:03.334
+calibre limiar de similaridade com cuidado a gente
+
+00:17:03.334 --> 00:17:05.675
+falou 1 pouquinho aqui no conteúdo a respeito
+
+00:17:06.375 --> 00:17:09.859
+desse problema dos Limiares Cuidado com o tenente,
+
+00:17:09.920 --> 00:17:12.660
+né, então se você está trabalhando em outros
+
+00:17:13.359 --> 00:17:15.780
+projetos, né, você está envolvido em vários problemas
+
+00:17:15.840 --> 00:17:18.080
+de 1 mesmo cliente, então você tem que
+
+00:17:18.080 --> 00:17:20.800
+ter esse cuidado. E o contexto, né, se
+
+00:17:20.800 --> 00:17:23.534
+ele se repete, né aí você faz outras
+
+00:17:23.534 --> 00:17:26.095
+perguntas né o contexto se repete, mesmo quando
+
+00:17:26.095 --> 00:17:28.975
+a pergunta muda, é o mesmo documento longo
+
+00:17:28.975 --> 00:17:31.715
+ou mesmo System pronto é reenviado toda chamada,
+
+00:17:32.015 --> 00:17:34.975
+esse contexto muda de versão ao longo do
+
+00:17:34.975 --> 00:17:38.570
+tempo? A geração é longa o suficiente para
+
+00:17:38.570 --> 00:17:41.770
+o streaming de fato importar e a gente
+
+00:17:41.770 --> 00:17:44.730
+vai falar aqui também aplicado ao case do
+
+00:17:44.730 --> 00:17:46.970
+Troll Ford se você quiser dar 1 olhada
+
+00:17:46.970 --> 00:17:49.049
+também no material que já tá aqui no
+
+00:17:49.049 --> 00:17:50.945
+padrão é o mesmo que eu vou estar
+
+00:17:50.945 --> 00:17:54.705
+agora abordando e usando como exemplo e também
+
+00:17:54.705 --> 00:17:58.085
+você pode utilizar aqui esse exemplo para atividade
+
+00:17:58.705 --> 00:18:01.445
+prática né para construir 1 parte da atividade
+
+00:18:01.505 --> 00:18:03.900
+prática do moto então agora para o case
+
+00:18:04.280 --> 00:18:06.760
+do trial Ford a gente vai falar sobre
+
+00:18:06.760 --> 00:18:11.160
+cash e streaming juntos então vamos ver os
+
+00:18:11.160 --> 00:18:14.360
+3 padrões aplicados e onde cada 1 faz
+
+00:18:14.360 --> 00:18:17.485
+sentido dentro do trial Ford no meu exemplo
+
+00:18:17.485 --> 00:18:21.184
+e vocês vão ver aí na documentação semântico
+
+00:18:21.245 --> 00:18:25.105
+cast entra nas perguntas de rotina então qualquer
+
+00:18:25.325 --> 00:18:30.030
+CR a monitor de múltiplos sites né as
+
+00:18:30.030 --> 00:18:32.750
+pessoas que estão trabalhando com esse mesmo sistema
+
+00:18:32.750 --> 00:18:36.590
+vão acabar fazendo essas perguntas então com palavras
+
+00:18:36.590 --> 00:18:39.390
+diferentes mas essencialmente as mesmas perguntas sobre o
+
+00:18:39.390 --> 00:18:43.215
+mesmo protocolo Quais são os efeitos adversos né
+
+00:18:43.375 --> 00:18:45.235
+é o que que tá escrito num determinado
+
+00:18:45.294 --> 00:18:48.434
+contrato por aí vai boa parte disso é
+
+00:18:48.495 --> 00:18:51.294
+candidato natural a 1 semântico e cash mas
+
+00:18:51.294 --> 00:18:55.455
+aqui vale o limite explícito a síntese final
+
+00:18:55.455 --> 00:18:58.800
+do c assar nunca usa resposta de Cash
+
+00:18:58.860 --> 00:19:02.800
+é erro caro irreversível já comentei aqui antes
+
+00:19:02.860 --> 00:19:05.600
+na linguagem inclusive do framework do módulo 1.3
+
+00:19:05.900 --> 00:19:09.020
+e o risco de entregar 1 resposta levemente
+
+00:19:09.020 --> 00:19:14.105
+desatualizada acaba não compensando a economia podcast entra
+
+00:19:14.105 --> 00:19:17.625
+no documento do protocolo em si costumam ser
+
+00:19:17.625 --> 00:19:21.785
+documentos longos e é reenviado como contexto em
+
+00:19:21.785 --> 00:19:25.165
+toda pergunta nova pelos 3 agentes a sf
+
+00:19:25.305 --> 00:19:30.000
+protocolo esse essa evitar reprocessar esse documento inteiro
+
+00:19:30.000 --> 00:19:34.160
+a cada pergunta é sozinho o maior ganho
+
+00:19:34.160 --> 00:19:36.960
+de custo do teu Ford neste módulo porque
+
+00:19:36.960 --> 00:19:40.160
+o mesmo contexto gigante se repete centenas de
+
+00:19:40.160 --> 00:19:43.385
+vezes ao longo de 1 estudo. Já o
+
+00:19:43.385 --> 00:19:46.745
+response streaming entra exatamente onde a espera é
+
+00:19:46.745 --> 00:19:50.585
+mais longa, a geração do CSA, a tarefa
+
+00:19:50.585 --> 00:19:53.690
+mais demorada do sistema inteiro. É ali que
+
+00:19:53.690 --> 00:19:56.870
+ver o documento se formando Tolkien a Tolkien
+
+00:19:56.890 --> 00:19:59.970
+faz a diferença entre 1 experiência que parece
+
+00:19:59.970 --> 00:20:04.290
+travada e 1 que parece em Progresso o
+
+00:20:04.290 --> 00:20:08.105
+último ponto de arquitetura antes de encerrarmos e
+
+00:20:08.105 --> 00:20:11.485
+esse é Sutil cast tem 1 problema clássico
+
+00:20:12.025 --> 00:20:15.385
+que é saber quando jogar fora o que
+
+00:20:15.385 --> 00:20:18.505
+está guardado quando 1 protocolo passa por 1
+
+00:20:18.505 --> 00:20:22.350
+Emenda o mesmo caso do módulo 1.3 toda
+
+00:20:22.350 --> 00:20:26.750
+a resposta cacheada que dependia da versão antiga
+
+00:20:26.750 --> 00:20:31.570
+do documento precisa ser invalidada não só somada
+
+00:20:31.870 --> 00:20:36.385
+ao que já existe cash sem validação correta
+
+00:20:36.925 --> 00:20:42.285
+não economiza, ele espalha informação desatualizada com a
+
+00:20:42.285 --> 00:20:45.985
+confiança de quem acha que está certo. Com
+
+00:20:46.365 --> 00:20:50.320
+o cash e streaming, cada resposta chega mais
+
+00:20:50.700 --> 00:20:54.580
+barata pra produzir e mais rápida de sentir,
+
+00:20:54.620 --> 00:20:57.120
+mas nenhum dos 3 padrões de hoje decide
+
+00:20:57.660 --> 00:21:01.605
+se essa resposta deveria sair sem nenhuma revisão
+
+00:21:01.904 --> 00:21:05.505
+e quanto mais rápido e mais barato sistema
+
+00:21:05.505 --> 00:21:09.365
+fica mais fácil é esquecer de perguntar isso
+
+00:21:09.424 --> 00:21:13.184
+portanto no próximo vídeo módulo 4.4 a gente
+
+00:21:13.184 --> 00:21:18.380
+formaliza exatamente essa pergunta portões de aprovação aprovou
+
+00:21:18.600 --> 00:21:23.000
+Gates Limiares de confiança que decidem quando escalar
+
+00:21:23.000 --> 00:21:26.520
+para o humano e trilha de auditoria o
+
+00:21:26.520 --> 00:21:29.880
+aprovougate do diagrama de referência de 1 jeito
+
+00:21:29.880 --> 00:21:34.544
+agora rigoroso. Eu sou Ayrton Lopes, vida longa
+
+00:21:34.544 --> 00:21:38.005
+e próspera. Te vejo no próximo vídeo.

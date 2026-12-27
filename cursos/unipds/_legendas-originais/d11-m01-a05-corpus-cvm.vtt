@@ -1,0 +1,979 @@
+WEBVTT
+
+00:00:07.919 --> 00:00:10.240
+Olá, pessoal. Meu nome é Álvaro Camilo Neto
+
+00:00:10.240 --> 00:00:10.740
+e
+
+00:00:11.280 --> 00:00:13.585
+bemvindos à nossa aula. Antes de falar de
+
+00:00:13.585 --> 00:00:15.845
+embedging, antes de falar de busca vetorial,
+
+00:00:16.305 --> 00:00:18.005
+antes de falar de qualquer DLLM,
+
+00:00:18.385 --> 00:00:20.625
+o nosso sistema precisa de dados. E a
+
+00:00:20.625 --> 00:00:22.965
+fonte que nós vamos utilizar é a CVM,
+
+00:00:23.025 --> 00:00:24.165
+a Comissão de
+
+00:00:25.744 --> 00:00:26.645
+Valores Mobiliários,
+
+00:00:26.970 --> 00:00:29.210
+o órgão regulador de mercado de capitais. 1
+
+00:00:29.210 --> 00:00:30.410
+das regras mais importantes que a gente tem
+
+00:00:30.410 --> 00:00:31.070
+no CloudMD
+
+00:00:31.609 --> 00:00:34.670
+na parte do nunca é nunca usar LLM
+
+00:00:34.890 --> 00:00:36.270
+para gerar os parágrafos
+
+00:00:36.649 --> 00:00:39.550
+do Corpus, ou seja, os parágrafos das opiniões
+
+00:00:39.865 --> 00:00:41.885
+sobre a empresa. O que significa que
+
+00:00:42.585 --> 00:00:44.665
+no nosso sistema, o nosso agente não pode
+
+00:00:44.665 --> 00:00:47.065
+inventar números, não pode alucinar números. Tudo tem
+
+00:00:47.065 --> 00:00:49.705
+que ser baseado em dados. Então, o que
+
+00:00:49.705 --> 00:00:51.725
+vamos fazer? Vamos fazer 1 script
+
+00:00:52.170 --> 00:00:53.710
+que baixa essas informações
+
+00:00:54.010 --> 00:00:56.750
+do site da cvm e normalize
+
+00:00:57.210 --> 00:01:00.350
+isso porque como nós vamos ver alguns dados
+
+00:01:00.730 --> 00:01:02.030
+que podem estar desnormalizados
+
+00:01:02.650 --> 00:01:04.190
+e gerar 1 Jason
+
+00:01:04.545 --> 00:01:07.125
+limpo, certo? Que eu consiga depois
+
+00:01:07.745 --> 00:01:08.245
+baixar
+
+00:01:08.785 --> 00:01:11.425
+subir o nosso banco de dados vetorial para
+
+00:01:11.425 --> 00:01:12.405
+fazer as buscas
+
+00:01:13.265 --> 00:01:15.845
+de Hig. No site da CVM,
+
+00:01:16.305 --> 00:01:18.220
+portal de dados abertos, nós temos
+
+00:01:18.520 --> 00:01:20.300
+a CVM disponibiliza diversos
+
+00:01:21.240 --> 00:01:21.740
+arquivos,
+
+00:01:22.920 --> 00:01:25.720
+diversos arquivos de todas as companhias de capital
+
+00:01:25.720 --> 00:01:26.220
+aberto.
+
+00:01:26.680 --> 00:01:27.180
+Então,
+
+00:01:27.480 --> 00:01:29.000
+esse site é bem, bem completo, mas o
+
+00:01:29.000 --> 00:01:30.540
+que vocês precisam entender é o seguinte,
+
+00:01:30.840 --> 00:01:34.125
+eles disponibilizam no arquivo Zip, basicamente e esse
+
+00:01:34.125 --> 00:01:34.945
+arquivo zip
+
+00:01:35.645 --> 00:01:36.225
+é nós
+
+00:01:36.604 --> 00:01:39.244
+temos vários arquivos e cada arquivo representa 1
+
+00:01:39.244 --> 00:01:43.244
+tipo de informação financeira que é publicado pelas
+
+00:01:43.244 --> 00:01:46.180
+empresas então aqui é 1 exemplo tá aqui
+
+00:01:46.180 --> 00:01:48.820
+é 1 1 exemplo arquivo csv tão 1
+
+00:01:48.820 --> 00:01:49.320
+quantidade
+
+00:01:50.420 --> 00:01:51.640
+é que tá num padrão
+
+00:01:51.940 --> 00:01:54.979
+né no padrão csv é porém nós nós
+
+00:01:54.979 --> 00:01:55.479
+queremos
+
+00:01:56.820 --> 00:01:59.755
+para importar e para limpar os dados para
+
+00:01:59.755 --> 00:02:01.595
+a gente importar para o nosso hack, a
+
+00:02:01.595 --> 00:02:03.375
+gente quer ler e baixar
+
+00:02:04.075 --> 00:02:05.595
+automaticamente para eu não ter que ficar baixando
+
+00:02:05.595 --> 00:02:08.955
+manualmente sempre, limpar isso, limpar os dados e
+
+00:02:08.955 --> 00:02:11.035
+gerar o JSON. Tá bom? Então, o que
+
+00:02:11.035 --> 00:02:11.535
+acontece
+
+00:02:12.030 --> 00:02:13.870
+no nosso a nossa linha de comando aqui
+
+00:02:13.870 --> 00:02:16.769
+no Cláudio eu vou aqui usar 1 prompt
+
+00:02:16.909 --> 00:02:17.810
+como eu já executei
+
+00:02:18.349 --> 00:02:20.030
+isso então ele vai falar que olha só
+
+00:02:20.030 --> 00:02:22.269
+que já foi feito mas esse aqui é
+
+00:02:22.269 --> 00:02:23.329
+basicamente esse prompt
+
+00:02:23.790 --> 00:02:25.069
+onde eu tô falando aqui ó crie o
+
+00:02:25.069 --> 00:02:27.010
+pacote pack traço corpos
+
+00:02:27.375 --> 00:02:29.135
+ele lê a lista de 20 empresas da
+
+00:02:29.135 --> 00:02:29.635
+B3
+
+00:02:30.095 --> 00:02:30.915
+em data barra empresas
+
+00:02:31.454 --> 00:02:35.055
+sv ticket ticker razão social código cvm setor
+
+00:02:35.055 --> 00:02:38.915
+baixos arquivos e dr e dfp né os
+
+00:02:38.974 --> 00:02:40.674
+arquivos de informações financeiras
+
+00:02:41.295 --> 00:02:43.370
+direto do site dados. Você tem.gov
+
+00:02:43.830 --> 00:02:46.090
+extrai de cada 1 dos 4 últimos trimestres
+
+00:02:46.630 --> 00:02:48.650
+os dados que eu quero e a cvm
+
+00:02:48.710 --> 00:02:50.650
+publica em milhares de reais normalize
+
+00:02:50.950 --> 00:02:53.750
+para reais né então é sempre tá tipo
+
+00:02:53.750 --> 00:02:56.595
+sem cm ou sem 200 mas não é
+
+00:02:56.595 --> 00:02:58.355
+200000 é 200000
+
+00:02:58.355 --> 00:03:00.855
+milhões ou seja 202000000
+
+00:03:01.155 --> 00:03:03.475
+etc Então tá então eu quero os dados
+
+00:03:03.475 --> 00:03:05.475
+mais brutos né porque eu posso querer fazer
+
+00:03:05.475 --> 00:03:07.555
+conta tudo mais gera 1 arquivo Jason por
+
+00:03:07.555 --> 00:03:08.055
+empresa
+
+00:03:08.380 --> 00:03:10.720
+usando essa estrutura e 1 item por trimestre
+
+00:03:10.780 --> 00:03:12.620
+cada 1 com parágrafo de texto gerados por
+
+00:03:12.620 --> 00:03:13.120
+template
+
+00:03:13.420 --> 00:03:16.140
+determinísticos nunca por llm cada documento precisa ter
+
+00:03:16.140 --> 00:03:17.680
+ticket Company name setor
+
+00:03:18.300 --> 00:03:18.800
+período
+
+00:03:19.180 --> 00:03:20.560
+período inicial e final
+
+00:03:20.925 --> 00:03:23.805
+a URL e a data de que foi
+
+00:03:23.805 --> 00:03:25.565
+baixado ele fala que já fez né porque
+
+00:03:25.565 --> 00:03:28.685
+enfim o código já está feito no aqui
+
+00:03:28.685 --> 00:03:30.444
+no caso do Starter mas é importante vocês
+
+00:03:30.444 --> 00:03:32.925
+entenderem como que eu cheguei né na o
+
+00:03:32.925 --> 00:03:33.425
+resultado
+
+00:03:34.000 --> 00:03:35.300
+ele eu tenho aqui
+
+00:03:36.319 --> 00:03:38.980
+as 20 empresas que eu quero tá bom
+
+00:03:39.040 --> 00:03:40.340
+é como ele também
+
+00:03:41.200 --> 00:03:42.959
+ele já tinha criado mas ele rodou os
+
+00:03:42.959 --> 00:03:44.560
+testes né para ver se passa o que
+
+00:03:44.560 --> 00:03:45.780
+acontece bem importante
+
+00:03:46.080 --> 00:03:48.400
+no Cláudio. MD se a gente analisar eu
+
+00:03:48.400 --> 00:03:48.900
+coloquei
+
+00:03:49.365 --> 00:03:49.865
+a
+
+00:03:50.325 --> 00:03:51.705
+questão de qualidade
+
+00:03:52.165 --> 00:03:54.965
+de qualidade de código né então basicamente né
+
+00:03:54.965 --> 00:03:58.005
+para criar 1 teste né Para comprovar a
+
+00:03:58.005 --> 00:04:00.965
+regra de negócio tá sempre né em toda
+
+00:04:00.965 --> 00:04:02.805
+todo o requisito que eu for fazer só
+
+00:04:02.805 --> 00:04:04.720
+que ele já gerou mas muito mais do
+
+00:04:04.720 --> 00:04:06.000
+que isso a gente vai rodar aqui o
+
+00:04:06.000 --> 00:04:07.940
+PNP Collection para gente ver o resultado
+
+00:04:08.240 --> 00:04:10.400
+Vamos tentar entender o que que o que
+
+00:04:10.400 --> 00:04:12.500
+que o Cláudio fez tá bom aqui
+
+00:04:13.200 --> 00:04:14.660
+nesse select. Quarter
+
+00:04:14.960 --> 00:04:17.300
+é 1 exemplo pode 1 coisa bem interessante
+
+00:04:17.545 --> 00:04:20.205
+que é na hora de analisar os arquivos
+
+00:04:20.665 --> 00:04:22.905
+CSV que eles baixo que ele baixou que
+
+00:04:22.905 --> 00:04:24.825
+de novo eu quero produzir 1 código que
+
+00:04:24.825 --> 00:04:26.825
+vai fazer tudo isso de forma determinística não
+
+00:04:26.825 --> 00:04:29.065
+quero que a Helen faz isso mas para
+
+00:04:29.065 --> 00:04:30.125
+gerar esse código
+
+00:04:30.740 --> 00:04:33.060
+o o cloud ele leu os arquivos e
+
+00:04:33.060 --> 00:04:35.540
+encontrou algumas inconsistências. Então aqui que ele fala
+
+00:04:35.540 --> 00:04:37.540
+o seguinte, que o código da acontecerM não
+
+00:04:37.540 --> 00:04:38.920
+está estável entre os setores.
+
+00:04:39.300 --> 00:04:41.560
+Bancos usam 1 árvore de DRE e de
+
+00:04:43.105 --> 00:04:44.725
+DRE e balanço patrimonial,
+
+00:04:45.585 --> 00:04:46.645
+diferente da industrial,
+
+00:04:47.665 --> 00:04:49.825
+confirmado na Vale, Itaú, Bradesco, Banco do Brasil,
+
+00:04:49.825 --> 00:04:51.905
+etcétera. E o próprio Itaú tem menos tem
+
+00:04:51.905 --> 00:04:53.585
+menos linhas antes do lucro líquido que o
+
+00:04:53.585 --> 00:04:56.485
+Bradesco. Então dentro do próprio dentro do próprio
+
+00:04:57.185 --> 00:04:57.685
+setor,
+
+00:04:58.900 --> 00:05:01.220
+o padrão de contas não bate né então
+
+00:05:01.220 --> 00:05:02.280
+que ele fez aqui
+
+00:05:02.740 --> 00:05:04.759
+ele ele fez 1 script tá para normalizar
+
+00:05:05.220 --> 00:05:07.379
+isso tá então ele está buscando por nome
+
+00:05:07.379 --> 00:05:08.599
+e não pela
+
+00:05:09.139 --> 00:05:09.639
+pela
+
+00:05:10.099 --> 00:05:12.475
+pela quantidade de linha tá bom E aqui
+
+00:05:12.475 --> 00:05:15.435
+tá fazendo toda a questão de normalização disso
+
+00:05:15.435 --> 00:05:17.854
+Outro ponto importante é o seguinte
+
+00:05:18.715 --> 00:05:19.694
+na linha 153
+
+00:05:20.315 --> 00:05:21.055
+na 153
+
+00:05:21.514 --> 00:05:24.315
+né ele tem aqui a busca pela conta
+
+00:05:24.315 --> 00:05:25.854
+então ele faz o filtro
+
+00:05:26.180 --> 00:05:28.500
+tá e busca pelo código de conta que
+
+00:05:28.500 --> 00:05:31.140
+ele achou lá lá em cima porque ele
+
+00:05:31.140 --> 00:05:34.980
+entendeu que no padrão do csv coluna a
+
+00:05:34.980 --> 00:05:36.900
+descrição bate o que não bate é o
+
+00:05:36.900 --> 00:05:38.920
+código da conta então ele teve que fazer
+
+00:05:39.060 --> 00:05:40.280
+criar aqui esse
+
+00:05:40.735 --> 00:05:43.555
+esse detalhe aqui no script porque de novo
+
+00:05:43.775 --> 00:05:44.515
+na teoria
+
+00:05:45.855 --> 00:05:48.575
+os dados estariam normalizando CSV mas na prática
+
+00:05:48.575 --> 00:05:49.935
+ele analisou que não tem que ter que
+
+00:05:49.935 --> 00:05:52.015
+fazer aqui o script para de quais Outro
+
+00:05:52.015 --> 00:05:54.495
+ponto também se a gente ver aqui se
+
+00:05:54.495 --> 00:05:57.080
+o canônico que tem 1 teste na
+
+00:05:57.540 --> 00:06:00.500
+linha aqui ó ó para reais né então
+
+00:06:00.500 --> 00:06:03.300
+aqui ele ele vê aqui a questão da
+
+00:06:03.300 --> 00:06:05.220
+moeda né então como é que tá como
+
+00:06:05.220 --> 00:06:07.620
+é que tá o a escala dos valores
+
+00:06:07.620 --> 00:06:09.620
+né e multiplica aqui no caso por 1000
+
+00:06:09.620 --> 00:06:12.485
+tá para deixar o valor o valor cheio
+
+00:06:12.785 --> 00:06:14.245
+não valor abreviado
+
+00:06:14.705 --> 00:06:16.324
+podemos assim no
+
+00:06:16.645 --> 00:06:17.145
+nosso
+
+00:06:17.464 --> 00:06:17.964
+Jason
+
+00:06:18.284 --> 00:06:18.784
+e
+
+00:06:19.104 --> 00:06:19.845
+aqui template
+
+00:06:20.785 --> 00:06:22.805
+na parte no aqui
+
+00:06:24.360 --> 00:06:24.860
+aqui
+
+00:06:25.240 --> 00:06:26.220
+template Olha que interessante
+
+00:06:26.919 --> 00:06:28.860
+ele criou a gente a
+
+00:06:29.880 --> 00:06:32.120
+o texto né que resume né porque a
+
+00:06:32.120 --> 00:06:34.120
+gente normaliza a gente vai rodar para você
+
+00:06:34.120 --> 00:06:35.960
+ver para para você ver como é que
+
+00:06:35.960 --> 00:06:36.780
+fica normalizado
+
+00:06:37.560 --> 00:06:38.780
+mas os dados
+
+00:06:39.205 --> 00:06:41.685
+é o parágrafo final ele não já foi
+
+00:06:41.685 --> 00:06:44.405
+ele então aqui eu que aqui eu faço
+
+00:06:44.405 --> 00:06:46.485
+o seguinte todos os parágrafos de cada empresa
+
+00:06:46.485 --> 00:06:48.245
+são gerados da mesma forma para não ter
+
+00:06:48.245 --> 00:06:52.005
+o risco de eu fazer da LM mesmo
+
+00:06:52.005 --> 00:06:53.465
+com todos os valores certos
+
+00:06:54.085 --> 00:06:56.210
+é alucinar tá então aqui nesse template
+
+00:06:56.590 --> 00:06:57.650
+ou gera o parágrafo
+
+00:06:58.110 --> 00:06:58.610
+determinístico
+
+00:06:59.470 --> 00:07:00.690
+ele faz 1 comparação
+
+00:07:01.230 --> 00:07:03.090
+a então aqui olha faz a comparação
+
+00:07:03.470 --> 00:07:05.330
+e a coloca aqui ó percentual
+
+00:07:05.630 --> 00:07:07.890
+frente então para cada tipo de
+
+00:07:08.270 --> 00:07:09.890
+comparação ele coloca lá cláusula
+
+00:07:10.324 --> 00:07:12.585
+Então repare, eu poderia muito bem
+
+00:07:12.885 --> 00:07:15.604
+ter colocado pra, olha, baseado no texto gere,
+
+00:07:15.604 --> 00:07:17.445
+mas é o que acontece, alguma que, o
+
+00:07:17.445 --> 00:07:19.764
+script ia precisar de 1 DM pra pra
+
+00:07:19.764 --> 00:07:22.405
+gerar esse dado, o que encareceria toda vez.
+
+00:07:22.405 --> 00:07:24.310
+Então, o script que eu criei aqui, eu
+
+00:07:24.310 --> 00:07:26.069
+posso executar 1000000 de vezes. Eu não vou
+
+00:07:26.069 --> 00:07:26.889
+ter absolutamente
+
+00:07:27.430 --> 00:07:30.389
+nenhuma chamada de Enem nenhum. E, além disso,
+
+00:07:30.389 --> 00:07:30.889
+usando
+
+00:07:31.590 --> 00:07:32.569
+essa esse template,
+
+00:07:32.870 --> 00:07:33.370
+né,
+
+00:07:34.069 --> 00:07:35.770
+fixo, né, de comparações
+
+00:07:36.310 --> 00:07:37.095
+mesmo de
+
+00:07:37.495 --> 00:07:39.835
+de regras e tudo mais, eu evito
+
+00:07:40.775 --> 00:07:43.415
+alucinações. Então, veja que a gente precisa saber
+
+00:07:43.415 --> 00:07:43.915
+dosar
+
+00:07:44.295 --> 00:07:46.055
+onde eu preciso de 1 dado que eu
+
+00:07:46.055 --> 00:07:48.375
+não posso ter risco de alucinação, eu vou
+
+00:07:48.375 --> 00:07:50.075
+fazer do jeito de
+
+00:07:50.455 --> 00:07:51.790
+template. Aqui no caso eu estou com catendendo
+
+00:07:51.790 --> 00:07:52.290
+string
+
+00:07:52.670 --> 00:07:54.370
+e tudo mais para fazer essas comparações
+
+00:07:54.990 --> 00:07:55.570
+vamos executar
+
+00:07:56.030 --> 00:07:58.430
+então aqui eu vou voltar aqui eu vou
+
+00:07:58.430 --> 00:07:58.930
+sair
+
+00:07:59.310 --> 00:08:03.170
+do cloud e vou executar o comando PNP
+
+00:08:03.230 --> 00:08:03.730
+Collection
+
+00:08:07.825 --> 00:08:08.325
+m
+
+00:08:09.105 --> 00:08:10.881
+e ele vai fazer isso ele vai lá
+
+00:08:10.881 --> 00:08:14.045
+na cvm baixar os dados fazer 1 e
+
+00:08:14.145 --> 00:08:14.885
+fazer todo
+
+00:08:15.425 --> 00:08:15.925
+o
+
+00:08:17.985 --> 00:08:18.885
+tratamento de 1 bug
+
+00:08:20.400 --> 00:08:23.920
+para baixar os dados da companhia aberta, 4
+
+00:08:23.920 --> 00:08:25.540
+0 4, deixa eu ver aqui.
+
+00:08:27.920 --> 00:08:29.360
+É, realmente, 2025
+
+00:08:29.360 --> 00:08:30.020
+não tem.
+
+00:08:31.040 --> 00:08:32.179
+Vamos aqui pedir.
+
+00:08:34.315 --> 00:08:35.375
+Oi para o
+
+00:08:36.554 --> 00:08:37.054
+cloud
+
+00:08:37.514 --> 00:08:39.774
+tratar isso esse não foi 1 erro do
+
+00:08:39.834 --> 00:08:41.454
+erro do ambiente porque aparentemente
+
+00:08:42.154 --> 00:08:43.914
+a cvm aqui se a gente olhar que
+
+00:08:43.914 --> 00:08:44.574
+a cvm
+
+00:08:45.607 --> 00:08:46.735
+hoje sair da cvm
+
+00:08:47.500 --> 00:08:50.300
+ele tem 1 2013 114 2015 16 17
+
+00:08:50.300 --> 00:08:52.720
+18 19 20 21 22 23
+
+00:08:53.340 --> 00:08:53.840
+24
+
+00:08:54.380 --> 00:08:57.200
+25 não tem eu tenho 26 né então
+
+00:08:59.020 --> 00:09:01.020
+enfim mas não é 1 tratamento que a
+
+00:09:01.020 --> 00:09:02.720
+gente não deu aqui então vamos
+
+00:09:03.875 --> 00:09:06.375
+criar 1 aqui então vou colocar o seguinte
+
+00:09:07.475 --> 00:09:08.135
+no site
+
+00:09:08.755 --> 00:09:10.055
+da cvm
+
+00:09:10.515 --> 00:09:13.575
+no time o dado de
+
+00:09:13.955 --> 00:09:14.455
+2025
+
+00:09:36.235 --> 00:09:37.535
+faço, ou seja, não exista, fazer
+
+00:09:38.795 --> 00:09:43.275
+os voos. Vou fazer 1 coleção aqui mais
+
+00:09:43.275 --> 00:09:45.455
+mais simples, tá? Vou sugerir 1 coisa mais
+
+00:09:45.850 --> 00:09:47.770
+mais simplesmente de ignorar e fazer com os
+
+00:09:47.770 --> 00:09:50.090
+dados que com os dados que tem da
+
+00:09:50.090 --> 00:09:51.850
+interessante né porque quando eu criei né não
+
+00:09:51.850 --> 00:09:52.350
+vou
+
+00:09:52.890 --> 00:09:55.310
+usar perto da cvm tinha todas as informações
+
+00:09:55.370 --> 00:09:56.810
+por algum motivo não tinha mas a gente
+
+00:09:56.810 --> 00:09:59.210
+não pensou nisso na hora de criar ele
+
+00:09:59.210 --> 00:10:00.430
+vai fazer essa correção
+
+00:10:01.065 --> 00:10:03.885
+eu vou sair aqui e vamos executar novamente
+
+00:10:03.985 --> 00:10:07.805
+eu não comentei nada mas eu vou aqui
+
+00:10:08.345 --> 00:10:08.845
+gerar
+
+00:10:09.305 --> 00:10:09.805
+beleza
+
+00:10:10.185 --> 00:10:12.125
+gerou E aí aqui
+
+00:10:12.985 --> 00:10:13.725
+no nosso
+
+00:10:14.505 --> 00:10:17.640
+a gente for olhar aqui em corpos,
+
+00:10:18.500 --> 00:10:19.960
+onde que? A cor packages,
+
+00:10:21.780 --> 00:10:24.180
+corpos data. Aqui em data, eu tenho os
+
+00:10:24.180 --> 00:10:26.580
+documentos, está bom? E olha só que terça
+
+00:10:26.580 --> 00:10:28.820
+que queria mostrar pra vocês, mas não, é
+
+00:10:28.820 --> 00:10:29.400
+1 formato,
+
+00:10:29.964 --> 00:10:31.885
+é 1 pouco 1 formato melhor pra gente
+
+00:10:31.885 --> 00:10:33.665
+fazer a importação lá para o nosso
+
+00:10:34.365 --> 00:10:36.785
+para o nosso banco de dados tá
+
+00:10:37.085 --> 00:10:40.445
+os dados de 1 madeira é inteira tá
+
+00:10:40.445 --> 00:10:43.140
+se olhar nós se você olhar nas demonstrações
+
+00:10:43.200 --> 00:10:45.200
+aquele corta o zeros tá bom é que
+
+00:10:45.200 --> 00:10:46.420
+eu coloquei inteira com
+
+00:10:46.800 --> 00:10:47.459
+o dado
+
+00:10:47.839 --> 00:10:49.760
+quando que eu baixei e aqui no parágrafo
+
+00:10:49.760 --> 00:10:52.160
+Olha que interessante é sempre o mesmo no
+
+00:10:52.160 --> 00:10:55.200
+3º trimestre a companhia elétrica reportou a receita
+
+00:10:55.200 --> 00:10:57.455
+líquida então eu faço aqui esse
+
+00:10:57.995 --> 00:10:59.835
+parágrafo tá aqui esse parágrafo não foi gerado
+
+00:10:59.835 --> 00:11:02.015
+usando LM foi feito de maneira determinística
+
+00:11:02.875 --> 00:11:03.375
+certo
+
+00:11:03.835 --> 00:11:05.855
+é que eu fiz o tratamento né
+
+00:11:06.875 --> 00:11:07.775
+dos dos
+
+00:11:08.635 --> 00:11:10.395
+dados e né de cara a gente fez
+
+00:11:10.395 --> 00:11:12.310
+aqui ao vivo ao vivo não né mas
+
+00:11:12.310 --> 00:11:13.530
+que enfim eu
+
+00:11:14.790 --> 00:11:16.970
+há 1 correção aqui onde é pai né
+
+00:11:17.270 --> 00:11:19.110
+de novo não por 1 erro do do
+
+00:11:19.110 --> 00:11:20.650
+script sim por 1
+
+00:11:21.110 --> 00:11:23.590
+1 situação não prevista que é basicamente não
+
+00:11:23.590 --> 00:11:26.135
+sei porque carga d'água não tinha não estava
+
+00:11:26.135 --> 00:11:27.035
+publicado 2025
+
+00:11:27.735 --> 00:11:29.175
+Tá bom então e aí te pediu para
+
+00:11:29.175 --> 00:11:31.415
+o Cláudio fazer essa correção enfim eu tenho
+
+00:11:31.415 --> 00:11:33.675
+1 filtro também né então além disso né
+
+00:11:33.735 --> 00:11:35.574
+então é que eu tô eu baixei né
+
+00:11:35.574 --> 00:11:37.415
+e aqui eu quero ler né então para
+
+00:11:37.415 --> 00:11:38.875
+ler eu criei aqui 1
+
+00:11:39.550 --> 00:11:40.850
+criamos aqui 1 script
+
+00:11:41.550 --> 00:11:43.090
+se filter 1 pouquinho
+
+00:11:44.030 --> 00:11:44.530
+e
+
+00:11:45.390 --> 00:11:45.890
+colete
+
+00:11:47.470 --> 00:11:48.290
+ontem da Vale
+
+00:11:49.150 --> 00:11:50.050
+ainda vai
+
+00:11:51.150 --> 00:11:53.215
+depois o ponto que estava errado então aqui
+
+00:11:53.215 --> 00:11:56.655
+ó no PNP Collection tá eu aqui eu
+
+00:11:56.655 --> 00:11:59.455
+tô lendo os arquivos que eu baixei Tá
+
+00:11:59.455 --> 00:12:01.615
+certo bom então na aula de hoje Nós
+
+00:12:01.615 --> 00:12:02.755
+criamos o script
+
+00:12:03.295 --> 00:12:05.475
+criamos e corrigimos o script
+
+00:12:06.180 --> 00:12:08.340
+que vai que vai coletar os dados da
+
+00:12:08.340 --> 00:12:08.840
+CVM
+
+00:12:09.860 --> 00:12:12.260
+e que nas outras aulas nós vamos pegar
+
+00:12:12.260 --> 00:12:14.660
+esses dados e importar no nosso banco de
+
+00:12:14.660 --> 00:12:16.820
+dados vetorial. Bom, muito obrigado pela aula de
+
+00:12:16.820 --> 00:12:18.340
+hoje e a gente se vê na próxima
+
+00:12:18.340 --> 00:12:19.560
+aula. Tchau, tchau.

@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.120
+Nesta aula nós vamos falar sobre Model Contact Protocol.
+
+2
+00:00:03.400 --> 00:00:09.460
+Eu quero explicar o que significa esse protocolo, porque ele é um dos pilares para
+
+3
+00:00:10.100 --> 00:00:15.720
+que você possa estender os recursos que o seu modelo pode acessar.
+
+4
+00:00:15.760 --> 00:00:19.360
+E nós temos que entender não só como ele funciona,
+
+5
+00:00:19.400 --> 00:00:24.900
+mas as motivações também. Então nós vamos nos preocupar com essa parte aqui.
+
+6
+00:00:25.530 --> 00:00:29.170
+mas ainda temos duas coisas a serem configuradas na
+
+7
+00:00:29.170 --> 00:00:31.650
+nossa fundação que não precisam ser configuradas agora,
+
+8
+00:00:31.890 --> 00:00:36.350
+que são as skills de planejamento de fase e de research que
+
+9
+00:00:36.350 --> 00:00:40.490
+nós vamos deixar para o momento na hora que nós formos implementar a
+
+10
+00:00:41.170 --> 00:00:42.790
+primeira funcionalidade do sistema.
+
+11
+00:00:43.410 --> 00:00:48.890
+Mas nós temos dois servidores MCPs a serem configurados,
+
+12
+00:00:49.010 --> 00:00:53.110
+nós vamos configurar isso na próxima aula,
+
+13
+00:00:53.250 --> 00:00:55.510
+mas eu quero que você preste atenção exatamente...
+
+14
+00:00:56.290 --> 00:00:58.390
+nos porquês. O
+
+15
+00:00:59.030 --> 00:01:02.930
+MCP foi criado pela ANTROP, que significa Model Contact Protocol,
+
+16
+00:01:03.290 --> 00:01:05.950
+ou protocolo de contexto do modelo,
+
+17
+00:01:06.230 --> 00:01:11.700
+para que nós possamos estender esse contexto do
+
+18
+00:01:11.700 --> 00:01:14.780
+que o modelo pode fazer no final das contas.
+
+19
+00:01:14.980 --> 00:01:21.950
+Temos um site desse padrão, que é esse Model Contact Protocol. Você pode acessar.
+
+20
+00:01:22.300 --> 00:01:24.980
+É um padrão aberto, quaisquer ferramentas vão utilizar,
+
+21
+00:01:25.420 --> 00:01:30.640
+quaisquer frameworks que trabalham nessa parte de IA vão dar suporte a isso.
+
+22
+00:01:30.880 --> 00:01:36.620
+E logo aqui de cara tem essa imagem que demonstra como que esse protocolo funciona.
+
+23
+00:01:36.700 --> 00:01:41.380
+Então nós temos quaisquer ferramentas como Cloud Desktop,
+
+24
+00:01:42.020 --> 00:01:45.420
+Cloud Code, a sua IDE, o cursor, o VS Code,
+
+25
+00:01:45.540 --> 00:01:50.940
+qualquer coisa assim, que vai comunicar com uma LLM.
+
+26
+00:01:54.860 --> 00:02:00.350
+Ele usa esse protocolo para acessar coisas externas,
+
+27
+00:02:00.350 --> 00:02:03.170
+como bancos de dados,
+
+28
+00:02:03.630 --> 00:02:06.750
+APIs externas como o do Git, do Sentry,
+
+29
+00:02:08.130 --> 00:02:14.710
+Microsoft, Google, tudo isso vão ter servidores MCPs, ou coisas de produtividade,
+
+30
+00:02:15.030 --> 00:02:19.490
+Slack, Google Mapas, enfim. Nós temos que pensar que o LLM...
+
+31
+00:02:20.240 --> 00:02:26.920
+não sabe fazer diretamente uma consulta com o banco ou acessar APIs externas.
+
+32
+00:02:27.080 --> 00:02:29.280
+Se você começar a fazer uma interação com ele,
+
+33
+00:02:29.360 --> 00:02:33.220
+ele vai fazer inferências e vai acabar fazendo os comandos corretos.
+
+34
+00:02:33.520 --> 00:02:35.640
+Mas aí também vão entrar questões de segurança,
+
+35
+00:02:35.900 --> 00:02:40.580
+nós vamos passar a senha do banco de dados para ele poder fazer esse acesso,
+
+36
+00:02:40.660 --> 00:02:42.920
+essa senha vai acabar entrando lá no modelo.
+
+37
+00:02:43.340 --> 00:02:47.940
+Mas também, até ele fazer essas inferências do que ele tem que fazer,
+
+38
+00:02:47.980 --> 00:02:49.180
+imagine em toda a sessão...
+
+39
+00:02:49.740 --> 00:02:53.960
+Ele vai ter que entender a chamada, quais são os endpoints,
+
+40
+00:02:54.360 --> 00:02:59.300
+como que ele tem que fazer as coisas. Você vai gastar uma série de tokens. Então,
+
+41
+00:02:59.340 --> 00:03:05.680
+isso iria atrasar qualquer comunicação externa que fosse necessária ao nosso
+
+42
+00:03:05.680 --> 00:03:09.940
+uso ali do dia a dia com as sessões que nós abrimos.
+
+43
+00:03:09.960 --> 00:03:14.120
+Então, para isso serve esse MCP.
+
+44
+00:03:15.720 --> 00:03:19.300
+Um padrão para estender a IA.
+
+45
+00:03:19.660 --> 00:03:25.080
+permitindo que ela acesse esses recursos de forma mais segura. Então,
+
+46
+00:03:25.160 --> 00:03:29.020
+sempre nós vamos ter na frente dessas ferramentas,
+
+47
+00:03:29.020 --> 00:03:32.420
+qualquer coisa que a gente vá acessar, um software, que
+
+48
+00:03:32.930 --> 00:03:34.710
+a gente chama de MCP Server.
+
+49
+00:03:36.230 --> 00:03:42.170
+E quem está acessando, manipulando a IA, a gente chama de MCP Client.
+
+50
+00:03:42.450 --> 00:03:45.090
+Então, nós temos uma arquitetura cliente-servidor.
+
+51
+00:03:46.000 --> 00:03:48.020
+E existem várias formas...
+
+52
+00:03:49.070 --> 00:03:55.030
+do cliente se comunicar com o seu servidor MCP, como HTTP,
+
+53
+00:03:55.750 --> 00:03:58.090
+Server Center Events, STDIO.
+
+54
+00:03:58.910 --> 00:04:04.510
+Isso depende do tipo do servidor MCP, da máquina que você está, enfim.
+
+55
+00:04:05.170 --> 00:04:09.350
+Mas, no final das contas, é sempre um cliente fazendo uma solicitação.
+
+56
+00:04:10.960 --> 00:04:15.540
+Nós temos um MCP Server para o GitHub, que você pode rodar na sua máquina. Então,
+
+57
+00:04:15.620 --> 00:04:19.760
+a questão é que, ao invés da IA ficar acessando a API do GitHub,
+
+58
+00:04:20.680 --> 00:04:25.900
+diretamente ela vai comunicar com esse servidor MCP que está
+
+59
+00:04:25.900 --> 00:04:29.720
+mais preparado para entregar o contexto que a IA precisa.
+
+60
+00:04:30.800 --> 00:04:36.340
+Eu gosto de mostrar um exemplo para deixar bem claro como funciona esse MCP Server.
+
+61
+00:04:36.680 --> 00:04:42.490
+É um novo software que você está criando que não tem nada além,
+
+62
+00:04:42.710 --> 00:04:46.690
+ele só tem essa padronização do protocolo.
+
+63
+00:04:47.210 --> 00:04:50.150
+Nós implementamos um software que tem...
+
+64
+00:04:50.480 --> 00:04:57.570
+Três tipos de artefatos que o MCP provê, ele define.
+
+65
+00:04:58.110 --> 00:05:03.410
+Tools, Resource e Prompt. Olha só esse software em Python.
+
+66
+00:05:03.970 --> 00:05:09.190
+Então eu poderia rodar isso aqui que vai expor uma Tool, um Resource e um Prompt.
+
+67
+00:05:10.130 --> 00:05:13.570
+Com a Tool é uma operação que eu posso fazer, eu recebo dados,
+
+68
+00:05:13.990 --> 00:05:18.510
+processo alguma coisa, retorno alguma coisa ou apenas recebo esses dados,
+
+69
+00:05:18.750 --> 00:05:20.030
+consulto e retorno.
+
+70
+00:05:20.750 --> 00:05:25.350
+É uma ferramenta que permite que esse servidor estenda qualquer comportamento.
+
+71
+00:05:25.830 --> 00:05:31.810
+Já com o resource, eu posso expor documentos, dados que
+
+72
+00:05:32.380 --> 00:05:36.540
+a LLM vai consumir. Enquanto na tool são operações que,
+
+73
+00:05:36.600 --> 00:05:39.240
+quando ela entende que tem que fazer alguma coisa,
+
+74
+00:05:39.320 --> 00:05:43.360
+ela invoca essa ferramenta, já em resource são apenas dados,
+
+75
+00:05:43.500 --> 00:05:47.420
+eu não faço nenhuma operação. Então, vamos supor que o GitHub...
+
+76
+00:05:48.270 --> 00:05:51.010
+tenha dados pertinentes sobre qualquer coisa,
+
+77
+00:05:51.530 --> 00:05:55.290
+eu poderia ter os resources. Ele passa o nome do recurso,
+
+78
+00:05:55.350 --> 00:05:58.230
+ele vai lá e retorna aquele conteúdo.
+
+79
+00:05:58.830 --> 00:06:03.450
+E já em prompts, um servidor pode expor prompts úteis.
+
+80
+00:06:03.810 --> 00:06:04.990
+Imagina que eu estou no GitHub,
+
+81
+00:06:05.390 --> 00:06:10.180
+poderia expor prompts para criar uma pull request,
+
+82
+00:06:10.480 --> 00:06:12.860
+boas práticas na hora de você criar uma descrição.
+
+83
+00:06:13.750 --> 00:06:16.890
+Você pode passar dados e ele te retorna um prompt
+
+84
+00:06:16.890 --> 00:06:19.630
+que você vai acabar executando no seu servidor. Então,
+
+85
+00:06:19.690 --> 00:06:25.300
+imagine que você está interagindo com a sua ferramenta de codificação,
+
+86
+00:06:25.340 --> 00:06:27.720
+seja Cloud Code ou qualquer outra,
+
+87
+00:06:28.340 --> 00:06:33.880
+esses servidores MCPs, eles são identificados por essa ferramenta,
+
+88
+00:06:33.880 --> 00:06:36.280
+então ele descobre que, ah,
+
+89
+00:06:36.400 --> 00:06:41.100
+tenho aqui determinadas tools, eu posso ter N tools, posso ter N resources,
+
+90
+00:06:41.950 --> 00:06:43.470
+posso ter vários prompts. Então,
+
+91
+00:06:43.570 --> 00:06:49.260
+é passado isso para a LLM e aí ela decide o que chamar.
+
+92
+00:06:49.320 --> 00:06:52.260
+Então, nós podemos colocar metadados aqui. Então,
+
+93
+00:06:52.300 --> 00:06:54.940
+essa tool vai consultar alguma coisa.
+
+94
+00:06:55.480 --> 00:06:58.620
+Então, quando o usuário está pedindo, manda uma mensagem,
+
+95
+00:06:58.660 --> 00:07:01.060
+ele infere, ah, preciso consultar isso. Então,
+
+96
+00:07:01.100 --> 00:07:02.440
+eu tenho uma tool,
+
+97
+00:07:02.560 --> 00:07:08.570
+eu tenho um resource ou posso usar um prompt para poder desempenhar essa situação.
+
+98
+00:07:09.630 --> 00:07:14.490
+Eu coloquei uma imagem que representa exatamente isso que nós estamos falando.
+
+99
+00:07:15.980 --> 00:07:22.920
+Aqui embaixo, nós temos um diagrama que mostra o funcionamento. Então, você é usuário,
+
+100
+00:07:22.920 --> 00:07:25.880
+faz um prompt lá para a sua ferramenta, seja o cursor,
+
+101
+00:07:26.020 --> 00:07:27.300
+O Cloud Code ou qualquer coisa assim.
+
+102
+00:07:28.380 --> 00:07:31.790
+Então, é passado o prompt
+
+103
+00:07:31.790 --> 00:07:35.650
+mais essas tools disponíveis e
+
+104
+00:07:36.160 --> 00:07:37.940
+os outros recursos também.
+
+105
+00:07:39.800 --> 00:07:45.000
+Nesse processo, já aconteceram outras coisas de identificar, chama discovery,
+
+106
+00:07:45.380 --> 00:07:50.540
+você faz o discovery do seu servidor MCP e sabe quais recursos ele tem.
+
+107
+00:07:51.260 --> 00:07:53.540
+Então, a LLM recebe isso.
+
+108
+00:07:55.090 --> 00:07:59.770
+Ela infere que tem que fazer uma chamada de uma tool com os determinados argumentos.
+
+109
+00:08:00.110 --> 00:08:02.590
+Então, volta para
+
+110
+00:08:03.640 --> 00:08:05.620
+a sua ferramenta, para o MCP Client.
+
+111
+00:08:06.630 --> 00:08:08.830
+E ele sabe que ele tem que invocar essa tool. Então,
+
+112
+00:08:08.850 --> 00:08:12.290
+ele vai lá e faz a invocação para o MCP Server.
+
+113
+00:08:12.630 --> 00:08:17.350
+Se o MCP Server estiver conectado com API, ele vai lá e faz a chamada,
+
+114
+00:08:17.390 --> 00:08:19.510
+a API devolve a resposta para ele.
+
+115
+00:08:20.350 --> 00:08:23.890
+Então, o MCP Server devolve o resultado para o Cloud Code,
+
+116
+00:08:23.950 --> 00:08:27.430
+para a ferramenta, e ela manda o resultado para a LLM,
+
+117
+00:08:27.490 --> 00:08:29.890
+e a LLM manda o resultado de volta,
+
+118
+00:08:29.990 --> 00:08:33.370
+infere que ela tem que fazer outras chamadas também.
+
+119
+00:08:33.590 --> 00:08:35.010
+Então, esse aqui é o diagrama de sequência.
+
+120
+00:08:35.800 --> 00:08:42.740
+para mostrar como que as coisas funcionam. Isso aqui são sistemas se comunicando,
+
+121
+00:08:42.780 --> 00:08:49.150
+mas a questão é que o MCP precisa saber das suas potencialidades,
+
+122
+00:08:49.150 --> 00:08:50.290
+do seu potencial.
+
+123
+00:08:51.330 --> 00:08:54.250
+E para ele saber dessa potencialidade,
+
+124
+00:08:54.310 --> 00:08:58.110
+essas informações dos MCP servers, têm os metadados,
+
+125
+00:08:58.150 --> 00:09:02.570
+isso é passado para o contexto dele. Então isso acaba enchendo o contexto dele.
+
+126
+00:09:03.310 --> 00:09:05.750
+Isso já foi um problema mais para o passado,
+
+127
+00:09:05.750 --> 00:09:11.210
+porque se você tivesse muitos servidores MCPs plugados aqui na sua ferramenta,
+
+128
+00:09:11.290 --> 00:09:16.070
+tinha que fazer o discovery e vamos supor que tinha 200 tools incluídas.
+
+129
+00:09:16.090 --> 00:09:20.530
+Tinha que passar sempre essas 200 tools lá para a LLM para ela saber o que existe.
+
+130
+00:09:20.670 --> 00:09:25.050
+Então, inflava a janela de contexto. Hoje já temos isso
+
+131
+00:09:25.720 --> 00:09:30.520
+resolvido porque você só passa as tools que são...
+
+132
+00:09:31.150 --> 00:09:35.090
+tem um processo inteligente de identificar quais são as tools correlacionadas.
+
+133
+00:09:35.130 --> 00:09:41.110
+Se eu tenho 200 tools identificadas nos meus 50 servidores MCPs,
+
+134
+00:09:41.430 --> 00:09:43.590
+eu só preciso de 4,
+
+135
+00:09:43.710 --> 00:09:46.450
+então só passa 4, mas isso depende da ferramenta também.
+
+136
+00:09:46.670 --> 00:09:48.030
+Então nós devemos tomar cuidado,
+
+137
+00:09:48.030 --> 00:09:53.490
+escolher muito bem quais servidores MCPs nós vamos adicionar ali no nosso contexto.
+
+138
+00:09:54.050 --> 00:09:58.730
+Às vezes você tem vários servidores MCPs, mas você só ativa alguns.
+
+139
+00:09:59.610 --> 00:10:01.850
+Mas a questão é que existem vários,
+
+140
+00:10:02.170 --> 00:10:04.110
+não somente esses que a gente está falando de GitHub,
+
+141
+00:10:04.290 --> 00:10:10.150
+existem para o Chrome, para que a LLM consiga acessar o Developer Tools,
+
+142
+00:10:11.130 --> 00:10:13.870
+acessar os elementos, conseguir fazer debug,
+
+143
+00:10:13.990 --> 00:10:16.350
+entender os elementos que estão na tela.
+
+144
+00:10:16.410 --> 00:10:19.890
+Existem muitos servidores MCPs úteis que...
+
+145
+00:10:20.360 --> 00:10:22.200
+quando nós estamos falando de desenvolvimento,
+
+146
+00:10:22.200 --> 00:10:27.580
+vão fazer total diferença para que você faça refatoração, debugging, testes e etc.
+
+147
+00:10:27.800 --> 00:10:31.400
+Nós já vimos a questão ali do Playwright. Então,
+
+148
+00:10:31.460 --> 00:10:34.280
+aqui está a nossa introdução ao MCP.
+

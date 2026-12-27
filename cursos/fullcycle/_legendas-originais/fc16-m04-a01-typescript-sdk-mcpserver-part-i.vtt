@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.910 --> 00:00:06.610
+Pessoal, tudo bem? A gente entra agora no módulo de desenvolvimento MCP.
+
+2
+00:00:07.310 --> 00:00:10.930
+E aqui a conversa muda de natureza.
+
+3
+00:00:11.270 --> 00:00:14.050
+Até esse ponto a gente falou bastante de arquitetura,
+
+4
+00:00:14.050 --> 00:00:17.930
+protocolo, integração, papel dos hosts, clients, enfim.
+
+5
+00:00:18.330 --> 00:00:23.370
+Agora a gente começa a olhar para a implementação real. Como o MCPC é construído,
+
+6
+00:00:23.390 --> 00:00:27.550
+como ele opera e quais decisões começa a importar quando isso vai para a produção.
+
+7
+00:00:29.000 --> 00:00:32.160
+O primeiro caminho que a gente escolhe para fazer isso é o TypeScript SDK,
+
+8
+00:00:32.520 --> 00:00:34.860
+mais especificamente a classe MCP Server.
+
+9
+00:00:35.720 --> 00:00:39.380
+Esse nome importa porque ele define o nível de abstração da aula inteira.
+
+10
+00:00:39.540 --> 00:00:42.020
+A ideia aqui não é começar pelo protocolo cru,
+
+11
+00:00:42.160 --> 00:00:43.520
+nem por detalhes low level.
+
+12
+00:00:43.600 --> 00:00:46.980
+A ideia é começar pelo padrão que hoje representa a maior
+
+13
+00:00:46.980 --> 00:00:49.320
+parte dos servers MCP que você encontra em produção.
+
+14
+00:00:50.620 --> 00:00:53.000
+E eu
+
+15
+00:00:53.830 --> 00:00:57.270
+quero que você acompanhe essa aula com uma pergunta simples na cabeça.
+
+16
+00:00:57.900 --> 00:01:04.000
+Quando eu olho para um server MCP real, o que exatamente está acontecendo ali? Vamos lá.
+
+17
+00:01:06.940 --> 00:01:08.400
+Essa é a agenda da aula.
+
+18
+00:01:09.180 --> 00:01:13.460
+Primeiro a gente começa pelo contexto, porque o sistema MCP nasceu em TypeScript.
+
+19
+00:01:13.700 --> 00:01:16.960
+Isso ajuda a entender algumas escolhas que aparecem no SDK
+
+20
+00:01:16.960 --> 00:01:19.620
+e no jeito como os servers são estruturados.
+
+21
+00:01:20.180 --> 00:01:25.300
+Depois a gente entra nas três peças que todo TypeScript server costuma ter.
+
+22
+00:01:25.800 --> 00:01:27.640
+E este é o centro técnico da aula,
+
+23
+00:01:27.740 --> 00:01:29.080
+entender o que você vai escrever,
+
+24
+00:01:29.220 --> 00:01:32.800
+revisar e debugar quando estiver olhando para uma implementação real.
+
+25
+00:01:33.160 --> 00:01:36.540
+Na sequência, a gente fala de zode e segurança em runtime.
+
+26
+00:01:36.880 --> 00:01:38.540
+Aqui a pergunta prática é,
+
+27
+00:01:38.600 --> 00:01:40.700
+como garantir que aquilo que vem do modelo
+
+28
+00:01:40.700 --> 00:01:43.040
+bate com o contrato esperado pela ferramenta?
+
+29
+00:01:43.780 --> 00:01:47.500
+Depois a gente passa por async, await e gerenciamento de estado.
+
+30
+00:01:47.880 --> 00:01:51.280
+Esse ponto é importante, porque MCP Server não vive isolado.
+
+31
+00:01:51.570 --> 00:01:53.670
+Ele chama API, espera I .O.,
+
+32
+00:01:53.670 --> 00:01:58.110
+lida com sessão e precisa se comportar bem quando o fluxo não é linear.
+
+33
+00:01:58.970 --> 00:02:01.830
+Então, esse é o caminho. Contexto, estrutura, segurança,
+
+34
+00:02:02.230 --> 00:02:05.530
+estado, assíncrono e decisão arquitetural. Vamos lá.
+
+35
+00:02:07.480 --> 00:02:11.120
+Antes de ir para o código, vale entender por que estamos começando por TypeScript.
+
+36
+00:02:11.440 --> 00:02:15.580
+Quando a Tropic publicou o MCP em novembro de 24,
+
+37
+00:02:16.270 --> 00:02:21.630
+O primeiro SDK foi o TypeScript, tá? Muita gente acha que foi em Python primeiro,
+
+38
+00:02:21.750 --> 00:02:25.930
+foi em TypeScript. Isso tem uma razão prática, tá? Os host principais,
+
+39
+00:02:25.930 --> 00:02:30.930
+tá? Como o Cloud Desktop, o Cursor, né? E o VS Code,
+
+40
+00:02:31.150 --> 00:02:35.430
+propriamente dito, eles já vivem muito perto do ecossistema Node e Electron, tá?
+
+41
+00:02:36.130 --> 00:02:38.010
+Então, para MCP Server,
+
+42
+00:02:38.050 --> 00:02:41.850
+TypeScript virou o caminho de menor atrito operacional, tá? Agora,
+
+43
+00:02:41.930 --> 00:02:45.310
+vamos olhar para esses blocos aqui para a gente se situar, tá?
+
+44
+00:02:45.820 --> 00:02:48.040
+Primeiro, V1 .x do SDK.
+
+45
+00:02:49.520 --> 00:02:52.020
+Este é o caminho estável hoje para a produção.
+
+46
+00:02:52.380 --> 00:02:55.440
+É o que a gente, inclusive, vai usar aqui como referência.
+
+47
+00:02:56.140 --> 00:02:58.560
+A V2 ainda está em desenvolvimento. Então,
+
+48
+00:02:58.600 --> 00:03:03.640
+tem mudanças importantes no modelo do esquema que não é o foco aqui do Renzo agora.
+
+49
+00:03:03.900 --> 00:03:07.320
+Então, vamos para o caminho...
+
+50
+00:03:08.910 --> 00:03:10.350
+de menos entropia.
+
+51
+00:03:11.010 --> 00:03:14.550
+Terceiro, o Spectre, que a gente já viu aqui algumas vezes, a importância dele.
+
+52
+00:03:14.750 --> 00:03:15.950
+É super necessário,
+
+53
+00:03:16.010 --> 00:03:21.390
+é uma ferramenta essencial na mão de qualquer desenvolvedor que está fazendo MCP.
+
+54
+00:03:22.730 --> 00:03:26.150
+Quarto, a gente vai falar um pouco de servidores de referência.
+
+55
+00:03:26.850 --> 00:03:30.390
+Na verdade, a gente já falou de algum deles, inclusive um dos principais,
+
+56
+00:03:30.390 --> 00:03:32.830
+que é o do GitHub, que inclusive foi um dos primeiros.
+
+57
+00:03:33.610 --> 00:03:36.670
+Então, assim, eles são úteis para ver padrões reais de implementação,
+
+58
+00:03:36.690 --> 00:03:38.770
+tá? Não só de documentação também.
+
+59
+00:03:39.500 --> 00:03:41.120
+Então, a ideia é simples. Entender o contexto,
+
+60
+00:03:41.220 --> 00:03:44.380
+escolher o caminho estável e seguir para a implementação. Bem,
+
+61
+00:03:44.480 --> 00:03:49.490
+e aqui está o mapa mental que a gente vai levar para o código, tá? Então,
+
+62
+00:03:49.550 --> 00:03:53.850
+assim, todo o servidor MCP e TypeScript costuma gerar em torno de três peças.
+
+63
+00:03:54.370 --> 00:03:55.870
+MCP Server, Scheme e Transport.
+
+64
+00:03:56.390 --> 00:03:58.090
+Então, MCP Server.
+
+65
+00:03:58.270 --> 00:04:02.350
+Essa é a classe de alto nível que vamos usar na maior parte dos casos.
+
+66
+00:04:02.890 --> 00:04:05.290
+A classe de baixo nível, low level, até existe,
+
+67
+00:04:05.490 --> 00:04:09.870
+mas normalmente só entra quando você tem uma necessidade bem específica. Então,
+
+68
+00:04:09.890 --> 00:04:14.330
+a gente vai trabalhar no nível da abstração da classe MCP7. Ou seja,
+
+69
+00:04:14.430 --> 00:04:21.070
+no Redzone, vamos ficar nesse caminho que é o caminho recomendado.
+
+70
+00:04:21.950 --> 00:04:24.590
+Segundo os esquemas, hoje no SDKv1,
+
+71
+00:04:24.730 --> 00:04:29.770
+significa que nós vamos usar o Zod na versão 3. O ponto prático é simples.
+
+72
+00:04:30.410 --> 00:04:34.890
+O schema valida o input em runtime e gera o contrato que o host enxerga.
+
+73
+00:04:34.990 --> 00:04:39.050
+Isso evita muitos bugs bobos chegando dentro da lógica da ferramenta.
+
+74
+00:04:39.760 --> 00:04:44.880
+E por fim, o transporte. É o meio por onde o servidor conversa.
+
+75
+00:04:45.460 --> 00:04:49.600
+Local com STDIO, remoto com HTTP. Simples assim.
+
+76
+00:04:49.840 --> 00:04:53.760
+Então, a ideia é separar a lógica do servidor do meio físico da comunicação.
+
+77
+00:04:54.560 --> 00:04:57.400
+A lógica do servidor do meio físico de comunicação.
+
+78
+00:04:58.060 --> 00:05:01.480
+Então, guarda só isso antes de abrir a IDE que a gente vai fazer daqui a pouquinho.
+
+79
+00:05:01.820 --> 00:05:03.560
+Server, esquema e transporte.
+
+80
+00:05:04.480 --> 00:05:06.940
+O resto a gente vai entender olhando para o código.
+
+81
+00:05:08.000 --> 00:05:10.000
+Por falar em olhar para o código, olha só.
+
+82
+00:05:10.040 --> 00:05:13.480
+Vamos começar aqui com esse código mínimo de
+
+83
+00:05:13.480 --> 00:05:15.380
+inicialização de MCP Server e TypeScript.
+
+84
+00:05:16.440 --> 00:05:17.660
+Dê uma olhada aí.
+
+85
+00:05:20.740 --> 00:05:23.160
+Passando por cima aqui no código. Vamos lá. Aliás,
+
+86
+00:05:23.160 --> 00:05:26.880
+vamos fazer isso junto. Primeiro, olha só, gente, os imports.
+
+87
+00:05:27.470 --> 00:05:30.010
+import com extensão .js.
+
+88
+00:05:30.690 --> 00:05:36.150
+Isso é importante, porque o SDK usa a mesma extensão. Então,
+
+89
+00:05:36.190 --> 00:05:42.190
+mesmo escrevendo TypeScript, o import aponta para o caminho JavaScript final.
+
+90
+00:05:42.720 --> 00:05:44.100
+Parece detalhe,
+
+91
+00:05:44.100 --> 00:05:47.740
+mas é um daqueles detalhes que quebram o bootstrap
+
+92
+00:05:47.740 --> 00:05:49.760
+antes de você chegar na lógica da TUR.
+
+93
+00:05:50.440 --> 00:05:52.620
+Depois, vem aqui o MCP7.
+
+94
+00:05:55.520 --> 00:05:59.480
+E aqui nasce o servidor propriamente dito. Tem name,
+
+95
+00:05:59.620 --> 00:06:04.400
+version, e depois a gente tem os handlers.
+
+96
+00:06:06.590 --> 00:06:12.890
+Então, esses dados entram no handshake com o host. Então, não trate como detalhe.
+
+97
+00:06:12.890 --> 00:06:16.110
+Em ambiente real, nome e versão ajudam a identificar o que está rodando.
+
+98
+00:06:21.070 --> 00:06:25.730
+Esse await... Ah, desculpa. Vamos lá. Olha a última parte, pessoal.
+
+99
+00:06:25.890 --> 00:06:31.790
+Await server connect, abre parênteses, new stdio server transport.
+
+100
+00:06:32.800 --> 00:06:37.960
+Este await é obrigatório. Sem ele, você pode ter um processo vivo.
+
+101
+00:06:38.060 --> 00:06:42.120
+Mas um servidor que não responde. É o famoso compile, mas não está operacional.
+
+102
+00:06:43.470 --> 00:06:46.550
+Então, assim, gente, super rápido. Do lado direito aqui...
+
+103
+00:06:49.520 --> 00:06:54.940
+Ter um resumo dos pontos para chegar quando algo não dá certo.
+
+104
+00:06:55.200 --> 00:06:58.080
+São basicamente os pontos que eu repassei aqui com vocês.
+
+105
+00:06:58.180 --> 00:07:05.280
+Import JS, top-level weight, STDIO versus HTTP e server info. Bem,
+
+106
+00:07:06.530 --> 00:07:12.470
+Agora a gente entra no ponto mais importante desse exemplo, o esquema com o Zod.
+
+107
+00:07:13.890 --> 00:07:19.460
+Uma das partes mais importantes de um server MCP...
+
+108
+00:07:19.650 --> 00:07:22.910
+É que dado que o input vem de um modelo de linguagem,
+
+109
+00:07:22.990 --> 00:07:27.230
+Nunca confie que o JSON vai chegar certo só porque o TypeScript compila.
+
+110
+00:07:27.690 --> 00:07:30.150
+O Zod entra nessa borda.
+
+111
+00:07:30.650 --> 00:07:34.330
+Antes do handler rodar, o SDK valida o input.
+
+112
+00:07:34.710 --> 00:07:39.050
+Se o modelo mandar algo fora do contrato, o ator nem chega na lógica de negócio.
+
+113
+00:07:39.470 --> 00:07:45.590
+E é isso que a gente quer em produção. Erro cedo, erro claro e erro na borda.
+
+114
+00:07:46.220 --> 00:07:50.450
+O Zod não só tipa o código. Mas nesse exemplo aqui,
+
+115
+00:07:50.530 --> 00:07:53.110
+Ele não só tipa o código, mas ele protege o banco de dados.
+
+116
+00:07:53.930 --> 00:07:58.690
+Se o modelo alucinar e tentar enviar um
+
+117
+00:07:58.690 --> 00:08:01.950
+order ID vazio durante uma triagem de e-commerce,
+
+118
+00:08:02.350 --> 00:08:06.950
+O Zod barra a aquisição localmente.
+
+119
+00:08:08.000 --> 00:08:09.420
+Ele verifica.
+
+120
+00:08:10.160 --> 00:08:15.620
+O order ID é no mínimo um. Order ID obrigatório. Não pode ser vazio,
+
+121
+00:08:15.620 --> 00:08:17.400
+Tá? Ou seja, tem que ter no mínimo o tamanho,
+
+122
+00:08:17.480 --> 00:08:19.460
+Né? Aqui é o tamanho da string, né?
+
+123
+00:08:19.500 --> 00:08:21.620
+Tem que ter no mínimo um caractere, não pode vir vazio, tá?
+
+124
+00:08:22.940 --> 00:08:29.640
+Esse é o ponto, esse é o ponto, esse é o
+
+125
+00:08:30.150 --> 00:08:32.270
+ponto para a gente guardar, tá? No MCP,
+
+126
+00:08:32.330 --> 00:08:36.410
+Esquema não é detalhe de tipagem, esquema é contrato operacional, tá?
+
+127
+00:08:38.200 --> 00:08:40.640
+Bem, agora, beleza, a gente tem o MCP -7,
+
+128
+00:08:40.720 --> 00:08:42.440
+Agora como é que a gente registra uma tool?
+
+129
+00:08:42.840 --> 00:08:45.600
+A gente faz isso usando server.registerTo.
+
+130
+00:08:46.600 --> 00:08:48.020
+Dá uma olhada aqui.
+
+131
+00:08:49.470 --> 00:08:54.050
+Server.registerTo. Essa To é a getOtherStatus.
+
+132
+00:08:54.210 --> 00:08:59.290
+Tem aqui o título, uma descrição e um input esquema. Então, olha só.
+
+133
+00:08:59.850 --> 00:09:04.330
+Veja essa abstração. Com o registerTo, nós unimos o contrato de dados,
+
+134
+00:09:04.550 --> 00:09:11.050
+que é o Zod, e a execução real, que é a query do PostgreSQL. A gente...
+
+135
+00:09:12.240 --> 00:09:14.360
+A gente une as duas coisas, tá?
+
+136
+00:09:15.180 --> 00:09:20.720
+E o SDK, aliás, numa única chamada, tá? Numa única chamada, beleza?
+
+137
+00:09:21.620 --> 00:09:24.680
+E com isso, pessoal, a execução,
+
+138
+00:09:25.020 --> 00:09:30.480
+Com isso o SDK ele abstrai toda a verbosidade do JSON RPC,
+
+139
+00:09:30.700 --> 00:09:34.920
+Permitindo que a gente foque exatamente na regra de negócios da nossa empresa, tá?
+
+140
+00:09:34.980 --> 00:09:38.460
+Então, ou seja, isso facilita a implementação, leitura e code review, né?
+
+141
+00:09:40.820 --> 00:09:46.160
+Bem, ah, só lembrando, tá? A query é a API, tá gente?
+
+142
+00:09:46.400 --> 00:09:54.480
+Então isso aqui é a execução da API, tá bom? Vamos lá.
+
+143
+00:09:55.520 --> 00:09:58.340
+Bem, agora a gente sai da estrutura da tool. Ou seja,
+
+144
+00:09:58.360 --> 00:09:59.620
+A gente viu como é que cria um server.
+
+145
+00:09:59.800 --> 00:10:01.960
+A gente viu como é que adiciona uma tool nesse server.
+
+146
+00:10:02.280 --> 00:10:04.700
+E agora a gente vai olhar para o comportamento operacional.
+
+147
+00:10:05.260 --> 00:10:09.280
+Aqui o ponto é simples, tá? MCP com TypeScript, MCP com TypeScript,
+
+148
+00:10:09.400 --> 00:10:12.080
+Tudo tende a passar por assim que a wait.
+
+149
+00:10:20.990 --> 00:10:24.190
+Então, ou seja, esse é o caminho normal, tá? Segundo,
+
+150
+00:10:24.190 --> 00:10:27.890
+Cancelamento com abort controller. Se o host cancela a chamada,
+
+151
+00:10:27.930 --> 00:10:31.510
+O servidor precisa parar o que estiver fazendo e liberar recursos.
+
+152
+00:10:31.590 --> 00:10:36.870
+Isso evita requests presas e vazamentos simples de resolver, mas é fácil de esquecer.
+
+153
+00:10:37.450 --> 00:10:44.110
+Terceiro, estado por conexão. Quando existe sessão, cache ou contexto do cliente,
+
+154
+00:10:44.110 --> 00:10:46.450
+esse estado precisa ficar isolado.
+
+155
+00:10:46.490 --> 00:10:50.470
+Então não misture estado entre clientes. E paginação por cursor.
+
+156
+00:10:51.350 --> 00:10:56.110
+O cliente recebe o next cursor e devolve na próxima chamada,
+
+157
+00:10:56.130 --> 00:10:58.090
+sem conhecer a estrutura interna, tá?
+
+158
+00:10:58.870 --> 00:11:04.350
+Guarda só o checklist para o hands-on, assim que o cancelamento estiver de cursor, tá?
+
+159
+00:11:05.430 --> 00:11:08.510
+Bem, vamos embora para o código? Agora a gente vai para o hands-on, tá?
+

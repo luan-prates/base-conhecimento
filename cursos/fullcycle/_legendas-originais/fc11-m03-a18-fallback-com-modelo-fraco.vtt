@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:05.600
+Bom, pessoal, agora a gente vai para esse último caso que eu estava querendo dizer para vocês.
+
+2
+00:00:05.740 --> 00:00:10.260
+O lance é o seguinte, não adianta eu ter um modelo de fallback,
+
+3
+00:00:10.400 --> 00:00:13.560
+sendo que esse modelo de fallback não é adequado
+
+4
+00:00:13.560 --> 00:00:18.060
+para que ele resolva o problema que eu estou querendo.
+
+5
+00:00:18.200 --> 00:00:20.600
+Então, aqui eu criei um exemplo que é o seguinte.
+
+6
+00:00:21.580 --> 00:00:26.560
+No meu arquivo principal eu tenho algumas categorias. de produtos,
+
+7
+00:00:26.580 --> 00:00:29.800
+de um agente de suporte, de ticket, ou seja, cai tickets,
+
+8
+00:00:30.100 --> 00:00:33.800
+ele analisa os tickets, né? E aqui tem uma mensagem padrão,
+
+9
+00:00:33.800 --> 00:00:36.840
+que ele foi cobrado duas vezes na minha assinatura e quer resolver isso.
+
+10
+00:00:37.040 --> 00:00:38.780
+E aqui tem um prompt falando, ó,
+
+11
+00:00:38.800 --> 00:00:42.200
+você é um classificador, responde estritamente em JSON válido,
+
+12
+00:00:42.200 --> 00:00:46.400
+sem texto fora do JSON, sem blocos de código Markdown,
+
+13
+00:00:46.500 --> 00:00:49.940
+sem crases, responde apenas com o objetivo com JSON puro,
+
+14
+00:00:49.940 --> 00:00:53.400
+exatamente nesse formato. E eu trouxe o formato aqui do JSON.
+
+15
+00:00:53.960 --> 00:00:59.920
+E aqui eu tenho uma função que eu verifico o resultado que veio para saber,
+
+16
+00:00:59.980 --> 00:01:03.020
+inclusive, se aquele JSON é válido ou não.
+
+17
+00:01:03.440 --> 00:01:06.180
+E a grande questão é que a gente vai tentar
+
+18
+00:01:06.180 --> 00:01:09.500
+testar com um modelo e depois a gente vai
+
+19
+00:01:09.500 --> 00:01:12.740
+deixar esse modelo com problema para que o fallback
+
+20
+00:01:12.740 --> 00:01:17.120
+seja ativado e a gente vai verificar se o fallback,
+
+21
+00:01:17.240 --> 00:01:22.460
+apesar de ter funcionado, se ele teve a mesma... Então,
+
+22
+00:01:22.640 --> 00:01:25.300
+essa aqui é a ideia principal. Então, só para você saber,
+
+23
+00:01:25.480 --> 00:01:27.300
+no meu .env aqui,
+
+24
+00:01:27.440 --> 00:01:31.600
+eu coloquei o meu modelo primário GPT 4
+
+25
+00:01:31.600 --> 00:01:35.520
+.1 Mini e o backup do Raico 4 .5.
+
+26
+00:01:35.720 --> 00:01:39.540
+E para você olhar a configuração, basicamente é o nome do modelo,
+
+27
+00:01:39.680 --> 00:01:43.160
+Ticket Classifier Backup, que está chamando o Raico,
+
+28
+00:01:43.320 --> 00:01:46.960
+e o outro modelo que está chamando o da OpenAI,
+
+29
+00:01:47.140 --> 00:01:51.270
+que é o principal. Então, a gente tem o modelo de backup,
+
+30
+00:01:51.490 --> 00:01:54.230
+que vai ser o nosso fallback aqui para a gente. Então,
+
+31
+00:01:54.270 --> 00:01:56.490
+o que eu vou fazer? Eu vou botar esse cara aqui para rodar.
+
+32
+00:01:56.510 --> 00:01:59.690
+Então, eu vou colocar Python main .py. E aqui,
+
+33
+00:01:59.790 --> 00:02:02.370
+a gente está rodando com o GPT 4 .1 mini.
+
+34
+00:02:02.970 --> 00:02:06.290
+E aqui, o modelo retornou isso aqui para a gente,
+
+35
+00:02:06.330 --> 00:02:10.230
+a resposta crua. Billing, Reason, cobrança duplicada da assinatura. Então,
+
+36
+00:02:10.670 --> 00:02:14.710
+aqui eu tive uma resposta válida para o fluxo, categoria e o motivo,
+
+37
+00:02:14.830 --> 00:02:18.830
+que é a cobrança duplicada. Beleza? Agora, o que eu vou fazer?
+
+38
+00:02:18.970 --> 00:02:22.590
+Eu vou no meu .env aqui e vou colocar um modelo
+
+39
+00:02:22.590 --> 00:02:26.270
+inexistente para garantir que o primary model dê problema na realidade.
+
+40
+00:02:26.550 --> 00:02:29.570
+Eu não vou nem mexer com .env ou qualquer coisa desse tipo.
+
+41
+00:02:29.830 --> 00:02:32.110
+Vou dar um down aqui no meu container.
+
+42
+00:02:33.030 --> 00:02:36.630
+Vou dar um up novamente no meu container para ele pegar as variáveis de ambiente.
+
+43
+00:02:37.150 --> 00:02:42.270
+Eu acho que só dando um restart ele não atualiza as variáveis de ambiente, se eu não me engano.
+
+44
+00:02:43.410 --> 00:02:45.810
+E agora, vamos esperar só um pouquinho.
+
+45
+00:02:46.330 --> 00:02:49.890
+e eu vou rodar o mesmo cara, o PythonMan .py,
+
+46
+00:02:50.030 --> 00:02:52.190
+e agora ele vai ter que chamar o fallback,
+
+47
+00:02:52.250 --> 00:02:56.170
+porque o modelo principal deu problema. E olha só a diferença.
+
+48
+00:02:56.630 --> 00:03:00.010
+Foi cobrado exatamente como resolver isso, resposta crua do modelo.
+
+49
+00:03:00.550 --> 00:03:02.730
+Nesse caso, olha só o que ele trouxe.
+
+50
+00:03:02.770 --> 00:03:08.420
+Ele trouxe as três tracinhos de aspas aqui, JSON, né? E etc. Então,
+
+51
+00:03:08.500 --> 00:03:11.800
+Ele quebrou porque não é o Jason Puro como eu pedi. Ou seja,
+
+52
+00:03:11.840 --> 00:03:15.720
+veio embrulhado no Markdown com o Krazy da forma como eu queria.
+
+53
+00:03:15.960 --> 00:03:20.440
+Então, o fallback respondeu 200, mas o modelo de backup é fraco.
+
+54
+00:03:20.800 --> 00:03:22.480
+Então, ele teve um fallback,
+
+55
+00:03:22.580 --> 00:03:25.760
+mas não adianta se a resposta não serve para esse fluxo.
+
+56
+00:03:25.840 --> 00:03:27.700
+Então, essa que era a ideia que eu queria trazer.
+
+57
+00:03:28.280 --> 00:03:30.780
+Hoje em dia, a gente pode ter redundância,
+
+58
+00:03:30.800 --> 00:03:34.380
+mas essa redundância de modelos tem que ser equivalente.
+
+59
+00:03:34.460 --> 00:03:36.300
+E aí, quando eu falo equivalente,
+
+60
+00:03:36.300 --> 00:03:39.380
+não é só equivalente ao quanto ela responde bem,
+
+61
+00:03:39.500 --> 00:03:43.420
+mas equivalente em relação à quantidade de custo que
+
+62
+00:03:43.420 --> 00:03:47.060
+ela vai trazer e em relação à latência. Com certeza,
+
+63
+00:03:47.060 --> 00:03:50.380
+se eu colocar um modelo mais inteligente por trás com uma latência maior,
+
+64
+00:03:50.560 --> 00:03:53.240
+ele vai resolver esse problema.
+
+65
+00:03:53.380 --> 00:03:56.080
+O ponto aí é que eu vou gastar mais, vai demorar mais e etc.
+
+66
+00:03:56.600 --> 00:03:59.360
+Então, é esse trade-off que a gente tem que trabalhar,
+
+67
+00:03:59.640 --> 00:04:02.280
+e na hora que a gente desenvolve as aplicações,
+
+68
+00:04:02.320 --> 00:04:06.300
+e arquitetar as aplicações, na hora de configurar um gateway ou qualquer coisa,
+
+69
+00:04:06.320 --> 00:04:07.900
+a gente tem que ter isso em mente.
+
+70
+00:04:08.220 --> 00:04:11.320
+Mas, novamente, aqui era só uma demonstração,
+
+71
+00:04:11.380 --> 00:04:14.380
+e trazendo aqui para vocês, de uma forma simples,
+
+72
+00:04:14.520 --> 00:04:18.160
+inclusive para alinhar a expectativa, que nós temos proxies.
+
+73
+00:04:18.440 --> 00:04:21.160
+E esses proxies funcionam como um AI Gateway,
+
+74
+00:04:21.240 --> 00:04:25.600
+mas ao mesmo tempo nós temos aí AI Gateways de mercado com diversos recursos.
+
+75
+00:04:25.960 --> 00:04:27.300
+O Light LLM,
+
+76
+00:04:27.340 --> 00:04:31.800
+por padrão, ele tem um monte de outros recursos, muito além do que fazer fallback,
+
+77
+00:04:31.980 --> 00:04:34.060
+ele tem um monte de recursos, você consegue agrupar,
+
+78
+00:04:34.160 --> 00:04:36.280
+você consegue criar categorias de usuários,
+
+79
+00:04:36.360 --> 00:04:40.660
+dar permissões diferentes para grupos de usuários e coisas desse tipo,
+
+80
+00:04:40.800 --> 00:04:42.960
+né? Usuários podem ter keys diferentes e tudo mais.
+
+81
+00:04:43.560 --> 00:04:46.380
+Mas o nosso objetivo aqui não é um curso de Light LLM,
+
+82
+00:04:46.520 --> 00:04:51.680
+é você entender arquiteturalmente falando que agora a gente tem um componente no
+
+83
+00:04:51.680 --> 00:04:55.340
+meio que normalmente quando a gente falava em arquitetura de software de solução,
+
+84
+00:04:55.400 --> 00:04:57.140
+antigamente a gente não tinha.
+
+85
+00:04:57.300 --> 00:05:00.220
+E aí está mais alguma coisa que a gente tem
+
+86
+00:05:00.220 --> 00:05:03.040
+que aprender e aí vai depender de qual provider,
+
+87
+00:05:03.340 --> 00:05:08.340
+qual solução você vai escolher ou a sua empresa vai escolher,
+
+88
+00:05:08.380 --> 00:05:12.540
+dependendo do tipo de empresa que você vai trabalhar, porque às vezes o provider...
+
+89
+00:05:13.200 --> 00:05:16.480
+vai depender do contrato que a sua empresa tem. Então,
+
+90
+00:05:16.500 --> 00:05:19.100
+hoje em dia tem empresas que trabalham com AWS,
+
+91
+00:05:19.560 --> 00:05:25.400
+com Azure, com GCP, e da mesma forma que todas as empresas têm um API Gateway,
+
+92
+00:05:25.700 --> 00:05:29.600
+e que normalmente é utilizado nos serviços, essas empresas,
+
+93
+00:05:29.640 --> 00:05:32.340
+de forma geral, agora a gente tem AI Gateways.
+
+94
+00:05:32.420 --> 00:05:35.600
+E é importante você entender que esse componente agora existe.
+
+95
+00:05:35.840 --> 00:05:37.180
+Beleza? Então é isso aí.
+

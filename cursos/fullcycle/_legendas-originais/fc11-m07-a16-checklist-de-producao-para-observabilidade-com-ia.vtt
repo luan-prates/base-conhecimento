@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:02.450
+Olá pessoal, tudo bem?
+
+2
+00:00:02.590 --> 00:00:06.270
+No vídeo anterior a gente falou sobre a operação de agentes e tool calling.
+
+3
+00:00:06.350 --> 00:00:08.610
+A ideia principal foi entender que quanto mais
+
+4
+00:00:08.610 --> 00:00:10.550
+autonomia de IA ganha dentro da aplicação,
+
+5
+00:00:10.650 --> 00:00:14.390
+mais importante fica observar e governar cada etapa do fluxo.
+
+6
+00:00:14.610 --> 00:00:16.650
+Agora, para a gente fechar esse módulo,
+
+7
+00:00:16.730 --> 00:00:20.950
+eu queria transformar tudo isso que eu acabei falando numa checklist mental
+
+8
+00:00:20.950 --> 00:00:27.950
+para você pensar em softwares que você pode vir a colocar em produção.
+
+9
+00:00:28.510 --> 00:00:29.690
+Então é o seguinte...
+
+10
+00:00:29.930 --> 00:00:33.390
+Quando uma feature com IA está pronta para ir para a produção,
+
+11
+00:00:33.670 --> 00:00:35.490
+a pergunta não deve ser apenas,
+
+12
+00:00:35.810 --> 00:00:39.590
+funcionou no meu ambiente? Essa é só a primeira parte.
+
+13
+00:00:39.690 --> 00:00:43.110
+A pergunta mais importante é, se isso der problema em produção,
+
+14
+00:00:43.390 --> 00:00:47.450
+eu consigo entender o que aconteceu? Então esse aí é o ponto de partida.
+
+15
+00:00:47.530 --> 00:00:50.450
+A primeira coisa que eu preciso ter é rastreabilidade.
+
+16
+00:00:50.930 --> 00:00:54.050
+Toda execução importante precisa ter um request ID,
+
+17
+00:00:54.310 --> 00:00:56.930
+um trace ou alguma forma de correlação.
+
+18
+00:00:57.050 --> 00:01:00.570
+Sem isso, quando o usuário disser que recebeu uma resposta estranha,
+
+19
+00:01:00.590 --> 00:01:05.030
+você não consegue reconstruir o caminho e você fica aí tentando adivinhar,
+
+20
+00:01:05.070 --> 00:01:07.850
+olhando ali para um monte de log solto. Depois,
+
+21
+00:01:07.850 --> 00:01:10.730
+eu preciso saber qual fluxo foi executado.
+
+22
+00:01:10.810 --> 00:01:14.510
+Foi uma chamada direta ao modelo? Foi um reg, foi uma tool calling,
+
+23
+00:01:14.710 --> 00:01:17.990
+foi um agente, teve cache, teve fallback, teve re-ranking.
+
+24
+00:01:18.050 --> 00:01:22.470
+A aplicação pediu esclarecimento, ela recusou uma resposta. Então,
+
+25
+00:01:22.530 --> 00:01:25.830
+esses sinais ajudam a entender não só o resultado,
+
+26
+00:01:26.090 --> 00:01:29.070
+mas o caminho que levou até aquele resultado.
+
+27
+00:01:29.470 --> 00:01:35.330
+E a próxima pergunta é, eu sei qual modelo respondeu? Isso parece bem básico,
+
+28
+00:01:35.330 --> 00:01:38.730
+mas é fundamental. Se você troca de modelo, muda o custo,
+
+29
+00:01:38.730 --> 00:01:43.030
+o latência, o formato da resposta e até o comportamento. Então, o modelo usado,
+
+30
+00:01:43.070 --> 00:01:46.730
+o provider, a versão de prompt e a configuração principal da chamada,
+
+31
+00:01:46.770 --> 00:01:52.210
+ali elas precisam estar observáveis. Não necessariamente com o prompt ali completo,
+
+32
+00:01:52.550 --> 00:01:57.450
+mas com os metadados suficientes para você conseguir investigar. E depois vem...
+
+33
+00:01:57.630 --> 00:02:01.430
+Tokens e custo. Se você não sabe quantos tokens entraram,
+
+34
+00:02:01.430 --> 00:02:07.130
+quantos tokens saíram e quanto foi o custo aproximado daquela execução,
+
+35
+00:02:07.290 --> 00:02:11.450
+você não tem controle real sobre a operação. Em sistemas com IA,
+
+36
+00:02:11.510 --> 00:02:16.230
+custo não é só uma métrica financeira. O custo mostra a arquitetura.
+
+37
+00:02:16.530 --> 00:02:19.450
+Contexto grande demais, agente com muitos passos,
+
+38
+00:02:19.450 --> 00:02:24.610
+tool calling repetidos e resposta longa demais aparecem primeiro ali no consumo.
+
+39
+00:02:24.910 --> 00:02:27.110
+E a próxima parte é...
+
+40
+00:02:27.290 --> 00:02:31.970
+Latência por etapa. Não basta saber que a requisição demorou 5 segundos.
+
+41
+00:02:32.350 --> 00:02:36.430
+Onde ela demorou? No retrieval? No re-ranking? Na ferramenta externa?
+
+42
+00:02:36.430 --> 00:02:38.070
+Na chamada ao modelo? No banco?
+
+43
+00:02:38.210 --> 00:02:42.010
+No agente repetindo um monte de passos sem quebrar o fluxo em etapas?
+
+44
+00:02:42.050 --> 00:02:46.310
+Você não enxerga e você tem apenas o tempo total,
+
+45
+00:02:46.490 --> 00:02:49.470
+mas você não entende na realidade o gargalo, tá?
+
+46
+00:02:49.630 --> 00:02:55.070
+E agora vem uma pergunta crítica. Eu estou capturando os dados demais?
+
+47
+00:02:56.270 --> 00:02:59.990
+Observabilidade não pode virar vazamento. Em desenvolvimento,
+
+48
+00:03:00.050 --> 00:03:02.250
+talvez faça sentido capturar a pergunta,
+
+49
+00:03:02.330 --> 00:03:04.010
+a resposta com um evento de debug,
+
+50
+00:03:04.210 --> 00:03:07.530
+se isso estiver explicitamente habilitado. Mas em produção,
+
+51
+00:03:07.830 --> 00:03:10.670
+A regra precisa ser mais restrita. Prompt completo,
+
+52
+00:03:11.190 --> 00:03:13.670
+Contexto completo, chunkings, documentos internos,
+
+53
+00:03:13.670 --> 00:03:16.830
+Resposta inteira e dados sensíveis não devem ir para a
+
+54
+00:03:16.830 --> 00:03:20.450
+Ferramenta de observabilidade sem uma política muito clara.
+
+55
+00:03:20.690 --> 00:03:24.820
+Outro ponto. Os dados enviados têm cardinalidade controlada?
+
+56
+00:03:25.440 --> 00:03:29.480
+Atributos como feature, modelo, tenant e status são úteis.
+
+57
+00:03:29.600 --> 00:03:32.940
+Já pergunta inteira, e-mail, resposta completa,
+
+58
+00:03:33.160 --> 00:03:39.680
+O conteúdo de um chunk ou um atributo que pode explodir a cardinalidade pode,
+
+59
+00:03:39.880 --> 00:03:42.420
+No final das contas, aumentar o custo e dificultar,
+
+60
+00:03:42.440 --> 00:03:44.040
+No final das contas, a análise também.
+
+61
+00:03:44.440 --> 00:03:47.380
+Então, o ideal é manter IDs, contagens, flags,
+
+62
+00:03:47.620 --> 00:03:50.820
+Nomes controlados, tempos, hashes, quando fizer sentido.
+
+63
+00:03:51.950 --> 00:03:56.510
+E depois disso vem governança. A aplicação tem a low list de modelos,
+
+64
+00:03:56.510 --> 00:03:58.250
+Ela tem limite de output tokens,
+
+65
+00:03:58.550 --> 00:04:02.930
+Ela tem budget por tenant ou por feature, tem limite de passos por agentes,
+
+66
+00:04:02.950 --> 00:04:05.550
+Tem timeout para ferramentas, tem regra para fallback,
+
+67
+00:04:05.730 --> 00:04:09.350
+Tem degraded mode. Se uma feature passar do orçamento,
+
+68
+00:04:09.350 --> 00:04:10.810
+Ela bloqueia, reduz o modelo,
+
+69
+00:04:11.050 --> 00:04:14.090
+Pede confirmação ou continua gastando demais sem controle?
+
+70
+00:04:14.640 --> 00:04:18.380
+Então, esse ponto separa observabilidade de governança.
+
+71
+00:04:18.680 --> 00:04:20.440
+Observabilidade mostra o que aconteceu,
+
+72
+00:04:20.600 --> 00:04:23.580
+Governança define o que pode acontecer.
+
+73
+00:04:23.920 --> 00:04:28.840
+E também eu preciso pensar em... Retenção e acesso.
+
+74
+00:04:29.180 --> 00:04:32.140
+Quem pode ver os traces? Por quanto tempo eles ficam guardados?
+
+75
+00:04:32.200 --> 00:04:34.620
+O ambiente de desenvolvimento pode ter mais detalhes que produção?
+
+76
+00:04:35.120 --> 00:04:36.800
+Staging precisa simular a produção?
+
+77
+00:04:37.360 --> 00:04:42.380
+Traces com erros ficam por mais tempo? Chamadas normais podem ser amostradas?
+
+78
+00:04:43.040 --> 00:04:47.540
+Esses detalhes, eles parecem operacionais, mas impactam no custo,
+
+79
+00:04:47.540 --> 00:04:51.540
+Na segurança e inclusive nessa parte de auditoria. E por fim,
+
+80
+00:04:51.560 --> 00:04:56.660
+Eu preciso conseguir responder uma pergunta simples. Por que que essa resposta...
+
+81
+00:04:56.910 --> 00:05:00.550
+Foi gerada. Não no sentido de expor o raciocínio interno do modelo,
+
+82
+00:05:00.810 --> 00:05:05.050
+Mas no sentido operacional. Qual foi a pergunta? Qual fluxo rodou?
+
+83
+00:05:05.090 --> 00:05:07.910
+Qual modelo respondeu? Qual contexto foi usado?
+
+84
+00:05:07.950 --> 00:05:11.550
+Quais ferramentas foram chamadas? Quais fontes sustentaram a resposta?
+
+85
+00:05:11.910 --> 00:05:15.770
+Quais limites foram aplicados? O sistema recusou ou respondeu?
+
+86
+00:05:15.970 --> 00:05:20.490
+Quanto custou? Quanto demorou? Então, se eu não consigo responder isso,
+
+87
+00:05:20.710 --> 00:05:24.310
+A feature ainda está muito frágil para ir para a produção.
+
+88
+00:05:24.610 --> 00:05:26.870
+Então, fechando esse módulo,
+
+89
+00:05:26.870 --> 00:05:31.390
+A ideia principal é que a observabilidade em sistemas com IA não é só log,
+
+90
+00:05:31.390 --> 00:05:34.710
+Métrica ou trace. É a capacidade de investigar comportamento,
+
+91
+00:05:34.710 --> 00:05:39.310
+Custo, latência, contexto, decisões e limites operacionais.
+
+92
+00:05:39.470 --> 00:05:43.290
+A IA traz novas possibilidades para dentro das aplicações,
+
+93
+00:05:43.350 --> 00:05:49.830
+Mas também traz novas formas de falha. E quanto mais importante for a feature,
+
+94
+00:05:50.410 --> 00:05:56.610
+Mais importante é que ela seja observável, auditável e governável desde o início.
+
+95
+00:05:58.240 --> 00:06:04.000
+Essa pegada, espero que você tenha tido essa ideia geral sobre observabilidade e, obviamente,
+
+96
+00:06:04.320 --> 00:06:07.720
+Quando você estiver nos seus sistemas com integrações ou
+
+97
+00:06:07.720 --> 00:06:09.480
+Com seus agentes ou com seus regs,
+
+98
+00:06:09.480 --> 00:06:11.360
+Etc., pense nesses pontos.
+
+99
+00:06:11.640 --> 00:06:15.400
+Esse módulo não veio para tentar ensinar uma montanha de ferramentas,
+
+100
+00:06:15.440 --> 00:06:17.900
+Mas veio para tentar abrir a sua mente na
+
+101
+00:06:17.900 --> 00:06:24.020
+quantidade de coisas que vão poder seguir na sua...
+
+102
+00:06:24.360 --> 00:06:26.640
+no seu meio profissional, nos seus projetos,
+
+103
+00:06:26.640 --> 00:06:28.920
+nas arquiteturas dos sistemas que você projetar,
+
+104
+00:06:28.940 --> 00:06:31.920
+como uma espécie de uma checklist realmente para
+
+105
+00:06:31.920 --> 00:06:34.400
+que você não deixe passar essas informações.
+
+106
+00:06:34.560 --> 00:06:39.900
+Porque o que mais acontece é realmente problemas acontecendo
+
+107
+00:06:39.900 --> 00:06:44.260
+em produção e você não consegue entender o que aconteceu.
+
+108
+00:06:44.520 --> 00:06:46.340
+E às vezes, dependendo da empresa,
+
+109
+00:06:46.580 --> 00:06:50.940
+dependendo do tipo de sistema que você rodou, isso pode ser muito tarde.
+
+110
+00:06:51.360 --> 00:06:54.240
+tarde em questões financeiras, em relações a dados,
+
+111
+00:06:54.320 --> 00:06:57.060
+a sensíveis e tudo mais. Então,
+
+112
+00:06:57.180 --> 00:07:02.480
+tome muito cuidado e saiba que observabilidade é super importante e governança,
+
+113
+00:07:02.500 --> 00:07:05.800
+apesar de parecer um nome burocrático e tudo mais,
+
+114
+00:07:06.000 --> 00:07:10.500
+saiba que cada vez está sendo mais importante porque errar,
+
+115
+00:07:10.520 --> 00:07:15.080
+qualquer um erra. Agora, se você conseguir trabalhar intencionalmente,
+
+116
+00:07:16.010 --> 00:07:19.570
+para evitar que esse erro aconteça por uma trava sua do sistema,
+
+117
+00:07:19.790 --> 00:07:24.770
+aí a coisa começa a ir para um outro nível. Fechou? Um grande abraço e é isso aí.
+

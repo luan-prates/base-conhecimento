@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:05.520
+Bom pessoal, no vídeo anterior a gente falou sobre essa
+
+2
+00:00:05.520 --> 00:00:07.740
+reindexação e eu queria mostrar rapidamente aqui,
+
+3
+00:00:07.820 --> 00:00:10.520
+porque também não é nenhum bicho de sete cabeças.
+
+4
+00:00:11.360 --> 00:00:15.020
+Basicamente, se eu for no manifest.py, o que esse cara fez?
+
+5
+00:00:15.120 --> 00:00:16.440
+Ele tem o nome do nosso pipeline,
+
+6
+00:00:16.640 --> 00:00:17.820
+porque eu posso ter vários pipelines,
+
+7
+00:00:18.120 --> 00:00:21.360
+cada pipeline pode ter uma estratégia, tipos de documentos diferentes,
+
+8
+00:00:21.640 --> 00:00:24.040
+então vai depender muito de como quer trabalhar.
+
+9
+00:00:24.280 --> 00:00:29.160
+Eu defini aqui onde vai ficar gravado o arquivo de manifesto.
+
+10
+00:00:29.360 --> 00:00:32.480
+E aqui eu tenho uma função chamada DocumentHash,
+
+11
+00:00:32.600 --> 00:00:33.880
+que ele vai dar um
+
+12
+00:00:33.880 --> 00:00:38.540
+SHA 256 em
+
+13
+00:00:38.540 --> 00:00:41.080
+cima do documento,
+
+14
+00:00:41.080 --> 00:00:45.200
+ou seja, ele vai ser um documento único. Ele vai carregar o manifesto, ou seja,
+
+15
+00:00:45.280 --> 00:00:49.400
+ele vai basicamente ler esse cara.
+
+16
+00:00:49.660 --> 00:00:54.220
+Aqui eu tenho a função onde eu salvo esse manifesto.
+
+17
+00:00:54.220 --> 00:00:57.420
+Então, basicamente, esse arquivo apenas faz o hash.
+
+18
+00:00:57.870 --> 00:01:00.990
+E ele faz o carregamento do manifesto e ele salva o manifesto.
+
+19
+00:01:01.010 --> 00:01:05.250
+Basicamente é isso. Agora, o que muda realmente é aqui.
+
+20
+00:01:06.070 --> 00:01:10.230
+O nosso arquivo de ingestão, ele continua o mesmo, quase o mesmo. Então,
+
+21
+00:01:10.250 --> 00:01:14.290
+eu até ocultei aqui as funções que não mudaram, que a gente estava acostumado.
+
+22
+00:01:14.530 --> 00:01:18.090
+Mas agora, essa função do chunk document, ela mudou.
+
+23
+00:01:18.170 --> 00:01:21.970
+Por que eu estou dizendo isso? A gente está fazendo o splitter,
+
+24
+00:01:22.130 --> 00:01:26.410
+a gente está selecionando as seções. Na hora que a gente vai para cada documento,
+
+25
+00:01:26.670 --> 00:01:28.350
+Olha só que interessante agora.
+
+26
+00:01:28.710 --> 00:01:32.570
+Eu tenho os metadados que eu estou acostumado,
+
+27
+00:01:32.670 --> 00:01:36.630
+mas uma das coisas que você vai
+
+28
+00:01:36.630 --> 00:01:42.730
+perceber é que eu também agora adicionei um
+
+29
+00:01:43.490 --> 00:01:45.670
+document hash no meu metadado.
+
+30
+00:01:46.250 --> 00:01:49.730
+E na hora que eu faço isso, eu tenho o hash, inclusive,
+
+31
+00:01:49.750 --> 00:01:54.950
+do meu chunk ID. Lembra que o meu chunk ID, quando eu mostrei para vocês,
+
+32
+00:01:55.050 --> 00:01:59.110
+ele começa... com os caracteres iniciais do nosso hash, ou seja,
+
+33
+00:01:59.170 --> 00:02:04.250
+estou fazendo a relação do Chunk ID com o hash do nosso documento aqui também.
+
+34
+00:02:04.570 --> 00:02:09.230
+Então, isso aí é um ponto importantíssimo que a gente acaba trabalhando. Então,
+
+35
+00:02:09.370 --> 00:02:14.530
+esse é o ponto principal que a gente fez a mudança.
+
+36
+00:02:14.690 --> 00:02:17.550
+Então, quando a gente vai gerar os documentos, os Chunk IDs,
+
+37
+00:02:17.790 --> 00:02:23.190
+a gente está gerando esse hash. E na indexação, o que acontece?
+
+38
+00:02:24.930 --> 00:02:30.350
+Basicamente... A gente vai carregar os chunks, fazer toda a verificação,
+
+39
+00:02:30.430 --> 00:02:34.990
+ler os metadados e etc. Algo que a gente já fazia antes.
+
+40
+00:02:35.410 --> 00:02:37.810
+Fazer agrupamento por source file,
+
+41
+00:02:38.050 --> 00:02:42.750
+isso aqui a gente já meio que fazia também para ser os tipos de arquivo.
+
+42
+00:02:43.150 --> 00:02:49.530
+Mas agora aqui eu tenho alguns pontos importantes, que é o classify source. Ou seja,
+
+43
+00:02:49.650 --> 00:02:53.390
+eu tenho meus documentos e eu tenho os documentos indexados.
+
+44
+00:02:53.550 --> 00:02:54.990
+E aqui eu vou verificar.
+
+45
+00:02:55.750 --> 00:02:58.590
+Baseado nessas listas, quais foram novos, ou seja,
+
+46
+00:02:58.670 --> 00:03:03.470
+que estão agora aqui e que não estão no meu manifesto,
+
+47
+00:03:03.490 --> 00:03:05.910
+quais que foram mudados e aqui. Então,
+
+48
+00:03:05.950 --> 00:03:10.110
+ele está carregando esses caras aqui e esse ele vai fazer um loop, basicamente,
+
+49
+00:03:10.130 --> 00:03:13.350
+ou seja, ele vai entrar e vai bater os documentos que existem.
+
+50
+00:03:13.650 --> 00:03:16.030
+Se tem documento novo, ele dá um append.
+
+51
+00:03:16.290 --> 00:03:20.030
+Se o documento que já existia, o hash estiver diferente,
+
+52
+00:03:20.310 --> 00:03:25.850
+ele sabe que ele vai ter que fazer uma mudança. Se tiver tudo igual,
+
+53
+00:03:25.990 --> 00:03:30.770
+basicamente ele vai estar com o monchanger e se ele tiver sumido,
+
+54
+00:03:30.810 --> 00:03:34.250
+ele vai botar todos os arquivos que foram removidos aqui para mim.
+
+55
+00:03:34.890 --> 00:03:38.110
+Aqui verifica a tabela se existe, conecta com o banco de dados,
+
+56
+00:03:38.250 --> 00:03:42.570
+isso a gente já fazia antes. E aqui a gente tem o nosso manifest entry.
+
+57
+00:03:43.150 --> 00:03:45.310
+O que esse cara faz no final das contas?
+
+58
+00:03:45.890 --> 00:03:49.130
+Tudo que está no nosso manifesto, a gente precisa retornar.
+
+59
+00:03:49.450 --> 00:03:52.370
+O hash do documento, o título, o tenant, o produto, a versão,
+
+60
+00:03:52.510 --> 00:03:57.750
+o status e os IDs dos chunks que eu estou percorrendo. E esses IDs dos chunks,
+
+61
+00:03:57.810 --> 00:03:59.390
+eu já mudei eles, basicamente,
+
+62
+00:03:59.390 --> 00:04:01.710
+utilizando o hash
+
+63
+00:04:01.710 --> 00:04:08.270
+do documento principal. Então,
+
+64
+00:04:08.370 --> 00:04:13.030
+o chunk ID agora tem aquele hash do documento principal para trabalhar. E aqui,
+
+65
+00:04:13.150 --> 00:04:19.290
+para... particionar os dados. Basicamente, não mudou nada do que a gente fez.
+
+66
+00:04:19.610 --> 00:04:23.430
+O único ponto agora é que, na hora que a gente vai fazer a execução,
+
+67
+00:04:23.610 --> 00:04:29.870
+eu carrego o manifesto de tudo que eu já tenho e eu tenho um rebuild.
+
+68
+00:04:30.210 --> 00:04:33.090
+Rebuild, o que ele vai fazer? Ele vai, primeiro,
+
+69
+00:04:33.310 --> 00:04:39.230
+verificar se a tabela não existe ou se ele não tem nenhuma fonte de indexação.
+
+70
+00:04:39.470 --> 00:04:43.520
+Se não tiver a fonte de indexação, vai ser o quê?
+
+71
+00:04:43.580 --> 00:04:47.140
+Em branco. E aí, a gente vai rodar esse classify sources,
+
+72
+00:04:47.460 --> 00:04:51.600
+onde a gente consegue mostrar o resultado e, então,
+
+73
+00:04:51.680 --> 00:04:55.000
+simplesmente fazer o processo de reindexação.
+
+74
+00:04:55.220 --> 00:04:57.400
+Eu tenho um --force como argumento,
+
+75
+00:04:57.400 --> 00:05:01.020
+caso eu queira forçar a reindexação de todos, tá? Mas, de forma geral,
+
+76
+00:05:01.220 --> 00:05:06.340
+o que ele está fazendo é pegar cada documento e gerar a indexação,
+
+77
+00:05:06.440 --> 00:05:07.580
+colocando, inclusive,
+
+78
+00:05:07.700 --> 00:05:11.840
+no manifesto que a gente precisa, né? Uma vez que ele tem toda essa indexação,
+
+79
+00:05:12.180 --> 00:05:15.880
+joga no embedding, conecta no banco de dados e salva.
+
+80
+00:05:15.920 --> 00:05:17.020
+E aqui no final,
+
+81
+00:05:17.060 --> 00:05:19.980
+eu tenho um save manifest de todos os documentos
+
+82
+00:05:19.980 --> 00:05:22.100
+que eles passaram por esse processo aqui.
+
+83
+00:05:22.320 --> 00:05:24.480
+Então, é uma lógica simples,
+
+84
+00:05:24.640 --> 00:05:28.020
+obviamente ela está de uma forma bem if-else,
+
+85
+00:05:28.240 --> 00:05:31.340
+de uma forma que eu fiz de uma forma para ficar didático,
+
+86
+00:05:31.400 --> 00:05:34.920
+aqui passo a passo, mas a ideia simplesmente é,
+
+87
+00:05:35.040 --> 00:05:39.420
+se o negócio deletou, ele vai sair. Então, no final das contas,
+
+88
+00:05:39.420 --> 00:05:45.520
+a mensagem importante desse código é salvar os dados, bater com o manifesto,
+
+89
+00:05:45.520 --> 00:05:48.200
+salvar os dados do manifesto atualizado e depois fazer
+
+90
+00:05:48.200 --> 00:05:50.800
+um report pequeno aqui para a gente.
+
+91
+00:05:50.960 --> 00:05:52.780
+Então, essa que é a ideia, ou seja,
+
+92
+00:05:52.880 --> 00:05:55.980
+o nosso processo de indexação agora mudou.
+
+93
+00:05:56.020 --> 00:06:00.820
+Ele bate um manifesto, verifica mudanças, se tiver mudança,
+
+94
+00:06:00.840 --> 00:06:05.480
+ele faz as atualizações e depois salva novamente o manifesto com as mudanças,
+
+95
+00:06:05.480 --> 00:06:06.870
+caso necessário. Fechou?
+
+96
+00:06:06.930 --> 00:06:09.270
+Então, essa que é a ideia de como que a
+
+97
+00:06:09.270 --> 00:06:12.750
+gente trabalha com esse processo de indexação para que
+
+98
+00:06:12.750 --> 00:06:16.130
+a gente consiga manter um pipeline ativo para que a
+
+99
+00:06:16.130 --> 00:06:18.830
+gente não fique se preocupando em duplicação de dados,
+
+100
+00:06:18.970 --> 00:06:22.610
+manter dados desatualizados e coisas desse tipo aí.
+

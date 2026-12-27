@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:01.040 --> 00:00:02.600
+Olá pessoal, tudo bem?
+
+2
+00:00:02.640 --> 00:00:05.760
+No vídeo anterior a gente olhou para avaliação por componente,
+
+3
+00:00:05.840 --> 00:00:08.340
+a ideia foi separar o pipeline em partes para
+
+4
+00:00:08.340 --> 00:00:10.900
+a gente entender onde que uma falha nasce,
+
+5
+00:00:10.920 --> 00:00:12.240
+no planner, no retrieval,
+
+6
+00:00:12.260 --> 00:00:15.600
+no re-ranking ou em alguma etapa anterior à geração.
+
+7
+00:00:15.900 --> 00:00:17.900
+Agora a gente vai olhar para o outro lado,
+
+8
+00:00:18.080 --> 00:00:21.000
+a resposta final que chega para o usuário.
+
+9
+00:00:21.280 --> 00:00:25.160
+Esse ponto é importante porque no final das contas o usuário não vê o planner,
+
+10
+00:00:25.300 --> 00:00:27.740
+ele não vê o score, do retrieval ele não vê nada.
+
+11
+00:00:28.090 --> 00:00:31.030
+Ele nem quer saber quantos chunks foram recuperados.
+
+12
+00:00:31.030 --> 00:00:32.990
+O usuário vê a resposta. Então,
+
+13
+00:00:33.010 --> 00:00:35.550
+mesmo com componentes internos estejam funcionando bem,
+
+14
+00:00:35.690 --> 00:00:38.390
+a resposta final ainda precisa ser avaliada.
+
+15
+00:00:38.450 --> 00:00:42.630
+Só que avaliar a resposta final em sistemas com IA é mais difícil do que parece.
+
+16
+00:00:43.050 --> 00:00:46.930
+Numa aplicação tradicional, muitas vezes eu consigo fazer um acerto direto.
+
+17
+00:00:46.990 --> 00:00:49.970
+A saída deveria ser exatamente essa.
+
+18
+00:00:50.480 --> 00:00:54.260
+Mas em uma resposta gerada por um LLM,
+
+19
+00:00:54.360 --> 00:00:59.360
+duas respostas diferentes podem estar corretas. Uma pode ser mais curta,
+
+20
+00:00:59.400 --> 00:01:00.800
+a outra pode ser mais explicativa,
+
+21
+00:01:00.980 --> 00:01:03.980
+uma pode usar palavras diferentes e ainda responder
+
+22
+00:01:03.980 --> 00:01:06.300
+exatamente o que o usuário perguntou.
+
+23
+00:01:06.560 --> 00:01:10.460
+Então a pergunta não é apenas, a resposta é igual à esperada?
+
+24
+00:01:10.540 --> 00:01:15.280
+E a pergunta passa a ser, a resposta cumpre o papel dela? E para responder isso,
+
+25
+00:01:15.380 --> 00:01:19.860
+a gente precisa olhar para algumas dimensões. A primeira é relevância.
+
+26
+00:01:20.270 --> 00:01:23.090
+A resposta realmente responde à pergunta do usuário?
+
+27
+00:01:23.150 --> 00:01:26.330
+Parece óbvio, mas é um dos erros mais comuns.
+
+28
+00:01:26.430 --> 00:01:29.370
+Às vezes o modelo responde algo relacionado ao tema,
+
+29
+00:01:29.510 --> 00:01:31.990
+mas não responde exatamente à pergunta.
+
+30
+00:01:32.310 --> 00:01:36.270
+O usuário pergunta sobre o tempo de resposta para a
+
+31
+00:01:36.270 --> 00:01:38.070
+P1 no Enterprise e a
+
+32
+00:01:38.070 --> 00:01:43.290
+resposta fala de gerenciamento sobre suporte,
+
+33
+00:01:43.330 --> 00:01:45.090
+canais de atendimento e SLA.
+
+34
+00:01:46.010 --> 00:01:49.370
+Então, está no assunto, mas não resolveu a dúvida.
+
+35
+00:01:49.520 --> 00:01:53.220
+Agora a gente tem a segunda dimensão, que é a completude.
+
+36
+00:01:53.580 --> 00:01:57.900
+A resposta traz o suficiente para o usuário entender o ponto principal?
+
+37
+00:01:58.360 --> 00:02:00.680
+Ela não precisa explicar o documento inteiro,
+
+38
+00:02:00.780 --> 00:02:04.140
+mas ela precisa cobrir o que a pergunta exige.
+
+39
+00:02:04.260 --> 00:02:07.400
+Se a pergunta envolve P1 no Enterprise,
+
+40
+00:02:07.680 --> 00:02:11.080
+talvez não basta dizer SLA, sei lá, reduzido.
+
+41
+00:02:11.160 --> 00:02:16.500
+A resposta precisa trazer o tempo da resposta e talvez mencionar 24 por 7,
+
+42
+00:02:16.740 --> 00:02:19.780
+se isso for parte relevante ali da regra.
+
+43
+00:02:19.900 --> 00:02:22.900
+E aí a gente tem também a terceira dimensão,
+
+44
+00:02:22.900 --> 00:02:27.860
+que é o groundedness, ou a fundamentação. A pergunta aqui é...
+
+45
+00:02:28.060 --> 00:02:33.140
+A resposta está sustentada pelo contexto que o sistema recebeu? Em reg,
+
+46
+00:02:33.340 --> 00:02:38.620
+isso é essencial. A resposta pode estar bem escrita, pode parecer correta,
+
+47
+00:02:38.700 --> 00:02:42.460
+mas se ela trouxe uma informação que não estava no contexto,
+
+48
+00:02:42.780 --> 00:02:47.520
+a gente tem um problema. Ela pode estar usando o conhecimento geral do modelo,
+
+49
+00:02:47.760 --> 00:02:52.380
+suposição ou preenchendo lacuna com algo ali plausível.
+
+50
+00:02:52.580 --> 00:02:56.760
+E isso é exatamente o tipo de erro que avaliação precisa pegar.
+
+51
+00:02:57.320 --> 00:03:00.400
+A quarta dimensão é a atribuição de fonte.
+
+52
+00:03:00.500 --> 00:03:03.140
+Não basta ter uma lista de fontes no final.
+
+53
+00:03:03.320 --> 00:03:06.420
+A fonte precisa sustentar aquilo que foi dito.
+
+54
+00:03:06.520 --> 00:03:09.400
+Se a resposta fala sobre crédito de SLA,
+
+55
+00:03:09.580 --> 00:03:14.140
+a fonte precisa ter um trecho que realmente trate de créditos de SLA.
+
+56
+00:03:14.320 --> 00:03:18.580
+Se a fonte é apenas um documento genericamente relacionado a suporte,
+
+57
+00:03:18.740 --> 00:03:22.100
+isso pode ser que isso não seja o suficiente.
+
+58
+00:03:22.460 --> 00:03:25.820
+Então, uma boa avaliação não olha só se existe fonte.
+
+59
+00:03:26.220 --> 00:03:28.860
+Ela pergunta se a fonte é adequada.
+
+60
+00:03:28.920 --> 00:03:35.020
+A quinta dimensão é a recusa correta. Um sistema com IA não deve responder tudo.
+
+61
+00:03:35.260 --> 00:03:37.200
+Se a informação não está na base,
+
+62
+00:03:37.360 --> 00:03:41.120
+se a pergunta depende de um dado transacional que o RAG não possui,
+
+63
+00:03:41.180 --> 00:03:43.180
+ou se faltam detalhes importantes,
+
+64
+00:03:43.440 --> 00:03:48.340
+o sistema precisa saber que não tem informação suficiente ou pedir esclarecimento.
+
+65
+00:03:48.720 --> 00:03:51.160
+Então, isso também é qualidade.
+
+66
+00:03:52.080 --> 00:03:56.350
+Então, às vezes, a melhor resposta... é não responder ainda.
+
+67
+00:03:56.750 --> 00:03:59.650
+Então isso é muito difícil para alguns times aceitarem,
+
+68
+00:03:59.710 --> 00:04:03.990
+porque a tendência é medir qualidade apenas como o sistema respondeu.
+
+69
+00:04:04.070 --> 00:04:05.410
+Em sistemas com IA,
+
+70
+00:04:05.490 --> 00:04:10.550
+uma recusa correta pode ser muito melhor do que uma resposta confiante e errada.
+
+71
+00:04:10.830 --> 00:04:13.210
+E aí a gente tem a sexta dimensão,
+
+72
+00:04:13.210 --> 00:04:18.290
+que é... Clareza, tá? Mesmo quando a resposta está correta e fundamentada,
+
+73
+00:04:18.370 --> 00:04:20.550
+ela precisa ser compreensível,
+
+74
+00:04:20.570 --> 00:04:26.230
+ou seja, uma resposta pode ser tecnicamente certa, mas confusa, longa demais,
+
+75
+00:04:26.630 --> 00:04:29.930
+cheia de termos desnecessários ou com uma estrutura ruim.
+
+76
+00:04:30.210 --> 00:04:33.550
+Então, em algumas aplicações isso importa muito.
+
+77
+00:04:33.770 --> 00:04:37.630
+Por exemplo, um assistente de suporte precisa responder com objetividade.
+
+78
+00:04:38.160 --> 00:04:43.480
+Um assistente interno de analista, sei lá, talvez ele possa trazer mais detalhes.
+
+79
+00:04:43.560 --> 00:04:47.480
+O critério depende sempre do quê? Do produto. Então,
+
+80
+00:04:47.540 --> 00:04:52.420
+quando avaliamos a resposta final, a gente não está avaliando apenas o texto bonito.
+
+81
+00:04:52.700 --> 00:04:55.920
+A gente está avaliando se a resposta é relevante,
+
+82
+00:04:56.530 --> 00:04:59.190
+completa, que ela é fundamentada, rastreável,
+
+83
+00:04:59.230 --> 00:05:02.330
+segura dentro do escopo e clara para o usuário também.
+
+84
+00:05:02.550 --> 00:05:06.070
+E isso é um ponto importante para a gente não misturar as coisas.
+
+85
+00:05:06.310 --> 00:05:07.730
+Na aula de componentes,
+
+86
+00:05:07.730 --> 00:05:11.930
+a gente queria saber se o pipeline encontrou e selecionou o contexto certo.
+
+87
+00:05:12.290 --> 00:05:15.830
+Agora, a pergunta é outra. Dado o contexto selecionado,
+
+88
+00:05:15.930 --> 00:05:17.750
+o sistema gerou uma boa resposta?
+
+89
+00:05:18.310 --> 00:05:22.650
+Essas duas avaliações se complementam. Se a resposta final falha,
+
+90
+00:05:22.650 --> 00:05:24.350
+mas o contexto estava errado,
+
+91
+00:05:24.510 --> 00:05:28.090
+o problema provavelmente não está no modelo final e está antes.
+
+92
+00:05:28.310 --> 00:05:31.190
+Se o contexto estava certo e a resposta final falhou,
+
+93
+00:05:31.290 --> 00:05:34.510
+aí talvez o problema esteja ali no prompt, no modelo,
+
+94
+00:05:34.650 --> 00:05:38.010
+na rubrica de resposta ou no formato aí esperado.
+
+95
+00:05:38.130 --> 00:05:42.190
+Então essa separação evita ali muito chute.
+
+96
+00:05:42.880 --> 00:05:45.540
+E no nosso projeto, a nossa próxima etapa, a prática,
+
+97
+00:05:45.560 --> 00:05:50.120
+vai começar a medir essas dimensões usando ferramentas específicas.
+
+98
+00:05:50.160 --> 00:05:53.060
+A gente vai sair dos checks simples, né?
+
+99
+00:05:53.140 --> 00:05:55.040
+Tem fonte ou não tem fonte?
+
+100
+00:05:55.060 --> 00:05:58.160
+E começar a olhar para as métricas mais ligadas à
+
+101
+00:05:58.160 --> 00:06:01.900
+Qualidade das respostas e o uso correto do contexto.
+
+102
+00:06:02.260 --> 00:06:03.300
+Então, guarda essa ideia.
+
+103
+00:06:03.880 --> 00:06:07.920
+Avaliar a resposta final não é comparar texto com texto.
+
+104
+00:06:08.330 --> 00:06:11.670
+É verificar se a resposta cumpre a intenção do usuário e
+
+105
+00:06:11.670 --> 00:06:15.630
+se permanece fiel às evidências que a aplicação entregou ao modelo.
+
+106
+00:06:15.850 --> 00:06:17.430
+E aí, nos próximos vídeos,
+
+107
+00:06:17.490 --> 00:06:21.670
+a gente vai ver essas métricas com RAG e etc. Então, vamos nessa!
+

@@ -1,0 +1,930 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.020
+Nesta aula, nós vamos falar sobre o Output Schema,
+
+2
+00:00:04.040 --> 00:00:10.820
+que nos permite padronizar a saída dos agentes. Esse assunto está relacionado com a
+
+3
+00:00:11.680 --> 00:00:12.700
+saída estruturada.
+
+4
+00:00:12.840 --> 00:00:16.840
+Esse assunto é muito relevante agora com inteligências artificiais,
+
+5
+00:00:16.840 --> 00:00:20.400
+que é o Structured Output, a saída estruturada.
+
+6
+00:00:20.980 --> 00:00:26.280
+Nós já entendemos que LLM é algo totalmente incerto, trabalha com não determinismo.
+
+7
+00:00:26.710 --> 00:00:29.310
+Então, uma vez que nós mandamos uma solicitação para ela,
+
+8
+00:00:29.350 --> 00:00:34.530
+a não ser que nós pedimos exatamente que o formato deve ser de tal forma,
+
+9
+00:00:34.610 --> 00:00:38.250
+e mesmo assim isso não é garantia de que ela vai retornar correto,
+
+10
+00:00:38.270 --> 00:00:41.110
+ela retorna com o texto livre.
+
+11
+00:00:42.060 --> 00:00:47.900
+Em muitas situações, nós vamos precisar não ter esse não determinismo,
+
+12
+00:00:47.900 --> 00:00:50.160
+ou seja, nós vamos precisar ter determinismo.
+
+13
+00:00:51.080 --> 00:00:54.460
+Nas respostas que a LLM vai mandar para o agente,
+
+14
+00:00:54.460 --> 00:00:58.060
+que o agente vai processar alguma coisa e mandar para o usuário.
+
+15
+00:00:58.220 --> 00:01:01.020
+A gente está trabalhando com dinheiro ou qualquer coisa assim,
+
+16
+00:01:01.180 --> 00:01:03.400
+eu vou precisar pegar um valor.
+
+17
+00:01:03.440 --> 00:01:07.760
+Imagine que eu estou recebendo um texto livre e eu quero extrair um valor.
+
+18
+00:01:08.020 --> 00:01:09.440
+Vai ser algo muito incerto.
+
+19
+00:01:09.740 --> 00:01:16.520
+Nós vamos dar chance para o acaso e ainda correr vários riscos de segurança,
+
+20
+00:01:16.660 --> 00:01:20.060
+processar alguma coisa com o valor que não devia,
+
+21
+00:01:20.080 --> 00:01:22.130
+enfim. Teve várias consequências ruins.
+
+22
+00:01:22.650 --> 00:01:24.830
+Então, com o Output Schema,
+
+23
+00:01:24.910 --> 00:01:28.450
+nós podemos passar em qualquer agente ou subagente e
+
+24
+00:01:28.450 --> 00:01:31.990
+definir o formato que ele vai retornar aquele resultado.
+
+25
+00:01:32.430 --> 00:01:35.070
+Eu fiz essa aplicação no consultor Faturas,
+
+26
+00:01:35.190 --> 00:01:39.310
+então defini o Output Schema passando o formato que eu quero.
+
+27
+00:01:39.930 --> 00:01:43.890
+Esse Output Schema aceita vários tipos de definições,
+
+28
+00:01:44.190 --> 00:01:47.830
+mas a mais elegante delas vai ser trabalhar com o Pydantic,
+
+29
+00:01:47.910 --> 00:01:49.350
+que nós já vimos aqui no curso.
+
+30
+00:01:49.760 --> 00:01:54.560
+Nós podemos modelar a saída através de uma classe que estende de BaseModel,
+
+31
+00:01:54.820 --> 00:01:58.120
+damos um nome para ela, o nome pode ser qualquer um,
+
+32
+00:01:58.240 --> 00:02:02.220
+eu gosto sempre de colocar o nome do próprio agente,
+
+33
+00:02:02.220 --> 00:02:05.800
+sem o 'agent' no final, sem o 'subagent', e o output,
+
+34
+00:02:06.180 --> 00:02:09.740
+que assim, quando eu for importar em qualquer outro lugar, usar,
+
+35
+00:02:09.980 --> 00:02:12.920
+eu sei que é exatamente a saída daquele agente. Então,
+
+36
+00:02:12.980 --> 00:02:17.320
+é só colocar os campos e pronto. Mas na hora que nós colocamos os campos,
+
+37
+00:02:17.740 --> 00:02:19.580
+dê um nome sugestivo para o campo,
+
+38
+00:02:19.740 --> 00:02:24.580
+coloque um tipo também sugestivo, e aqui eu poderia até melhorar,
+
+39
+00:02:24.620 --> 00:02:28.780
+porque como esse subagente vai ter lá as faturas com ID,
+
+40
+00:02:29.080 --> 00:02:34.000
+com client ID, a lista está ok, mas o dicionário está muito genérico.
+
+41
+00:02:34.860 --> 00:02:37.520
+Então, a gente poderia passar um tipo melhor aqui.
+
+42
+00:02:37.880 --> 00:02:41.120
+Mas também é importante colocar igual a field,
+
+43
+00:02:41.200 --> 00:02:45.660
+que é um campo que, na verdade, é uma classe que a gente importa do Pydantic,
+
+44
+00:02:46.390 --> 00:02:49.930
+que aplica mais definições nessa modelagem que nós estamos fazendo,
+
+45
+00:02:51.990 --> 00:02:54.870
+porque nós passamos a descrição.
+
+46
+00:02:55.010 --> 00:02:59.230
+Isso significa que todo esse cuidado de fazer essa
+
+47
+00:02:59.230 --> 00:03:03.280
+saída é exatamente porque ela é enviada para a LLM.
+
+48
+00:03:04.370 --> 00:03:09.930
+Vai ser convertido isso aqui em um JSON Schema, que é uma validação de um JSON,
+
+49
+00:03:10.150 --> 00:03:14.070
+porque a gente garante que um JSON esteja no formato. Então,
+
+50
+00:03:14.150 --> 00:03:18.150
+ao passar isso para a LLM, ela vai sempre...
+
+51
+00:03:19.280 --> 00:03:23.080
+Retornar os dados naquele formato. A gente não pode falar sempre,
+
+52
+00:03:23.200 --> 00:03:24.540
+porque como é não determinismo,
+
+53
+00:03:24.580 --> 00:03:28.260
+ainda assim há chance para o acaso. Mas aqui,
+
+54
+00:03:28.320 --> 00:03:32.120
+nesse caso, ela vai retornar uma lista das faturas.
+
+55
+00:03:32.640 --> 00:03:38.140
+Ou seja, quando ela receber a solicitação, ela vai lá na tool, processa as faturas,
+
+56
+00:03:38.240 --> 00:03:42.920
+ela não vai mais retornar um texto livre para o coordenador.
+
+57
+00:03:43.480 --> 00:03:45.920
+Então, nesse caso, nós vamos ganhar tokens,
+
+58
+00:03:46.100 --> 00:03:49.140
+porque o texto livre pode ter um monte de coisas necessárias.
+
+59
+00:03:50.210 --> 00:03:51.590
+Então, economizamos tokens,
+
+60
+00:03:52.120 --> 00:03:56.360
+estruturamos o formato, a saída estruturada, e
+
+61
+00:03:57.440 --> 00:04:01.000
+ganhamos mais assertividade na hora de trabalhar com essas informações.
+
+62
+00:04:03.190 --> 00:04:05.290
+Eu já deixei aqui o meu agente rodando.
+
+63
+00:04:05.670 --> 00:04:09.970
+Vamos ver isso aqui na prática. Eu vou gerar uma nova seção, colocar
+
+64
+00:04:11.920 --> 00:04:13.220
+um usuário.
+
+65
+00:04:14.600 --> 00:04:19.580
+que já respondeu à pesquisa de satisfação, que nós tínhamos feito essa adição.
+
+66
+00:04:20.260 --> 00:04:22.900
+Então, vamos colocar aqui, cliente 1, 2, 3,
+
+67
+00:04:24.270 --> 00:04:27.530
+listando minhas faturas.
+
+68
+00:04:31.740 --> 00:04:36.260
+O nosso subagente é uma task, então ele vai ali, chama ele como um ator,
+
+69
+00:04:36.280 --> 00:04:38.280
+como nós já tínhamos visto, e veja aqui a saída.
+
+70
+00:04:38.280 --> 00:04:42.520
+Tanto o finish task, que é a operação final desse agente task,
+
+71
+00:04:42.740 --> 00:04:46.060
+recebe ele faturas, e aqui nós temos o resultado.
+
+72
+00:04:48.580 --> 00:04:54.400
+Então, o coordenador... pegou um resultado em um JSON, que vai acabar sendo um JSON,
+
+73
+00:04:54.600 --> 00:04:58.560
+e fez a formatação. Nós podemos colocar a
+
+74
+00:04:59.170 --> 00:05:01.950
+request que foi feita aqui. Então, você é o consultor de faturas,
+
+75
+00:05:01.970 --> 00:05:06.110
+tem todo o system prompt, tem aquela questão do finish task, que
+
+76
+00:05:06.680 --> 00:05:08.260
+é adicionada em todo o agent task.
+
+77
+00:05:08.800 --> 00:05:11.860
+Então, na parte de tools, temos o transfer to agent,
+
+78
+00:05:11.880 --> 00:05:15.960
+que é a primeira posição, o listar faturas, que é a segunda.
+
+79
+00:05:16.680 --> 00:05:21.300
+E o finishTask, que é a outra tool, agora tem um parameters .json .schema.
+
+80
+00:05:21.720 --> 00:05:25.560
+Então, em properties vai ter todas as propriedades.
+
+81
+00:05:25.620 --> 00:05:28.080
+Então, tem o fator, a descrição dele. Obviamente,
+
+82
+00:05:28.080 --> 00:05:31.180
+vai ser um item com propriedades adicionais.
+
+83
+00:05:31.180 --> 00:05:33.120
+Nós não fizemos nenhuma modelagem desse tipo.
+
+84
+00:05:34.580 --> 00:05:40.700
+Aí tem o título, faturas, enfim, todos esses campos são padrões de um JSON schema.
+
+85
+00:05:40.900 --> 00:05:43.560
+Então, isso vai ser um array, tem os campos requeridos.
+
+86
+00:05:44.620 --> 00:05:50.920
+É interessante nós entendermos também que se eu acrescentar um XPTO inteiro,
+
+87
+00:05:51.160 --> 00:05:53.760
+isso vai aparecer lá como um campo requerido.
+
+88
+00:05:53.840 --> 00:06:00.740
+Poxa, mas o meu agente não tem esse XPTO. O que vai acontecer? Ele vai vir para cá e
+
+89
+00:06:01.640 --> 00:06:04.420
+como a LLM não sabe trabalhar com ele,
+
+90
+00:06:04.480 --> 00:06:06.940
+é um campo inteiro, então ela vai inventar um valor.
+
+91
+00:06:07.450 --> 00:06:13.310
+Ela vai colocar um valor default, ela tenderia a colocar um valor como zero,
+
+92
+00:06:13.470 --> 00:06:15.870
+então você precisa fazer uma boa modelagem,
+
+93
+00:06:15.910 --> 00:06:19.510
+saber se esse campo é opcional ou não, se
+
+94
+00:06:20.410 --> 00:06:24.330
+ele é opcional, não precisar nem vir preenchido,
+
+95
+00:06:24.650 --> 00:06:28.930
+então tem o optional do Python que você poderia preencher,
+
+96
+00:06:29.010 --> 00:06:31.670
+faça uma boa modelagem e coloque tudo sugestivo,
+
+97
+00:06:31.750 --> 00:06:36.390
+nós já aprendemos isso no começo da nossa disciplina.
+
+98
+00:06:37.910 --> 00:06:40.490
+Isso aqui faz agora com que eu consiga chegar ali
+
+99
+00:06:40.490 --> 00:06:45.050
+no agente ou em outras estruturas e pegar essa informação formatada.
+
+100
+00:06:45.210 --> 00:06:47.090
+Como eu tenho um PIDENTIC
+
+101
+00:06:47.090 --> 00:06:52.330
+Em algumas situações de lifecycle do
+
+102
+00:06:54.890 --> 00:07:03.080
+Meu agente, que eu consigo pegar esses eventos, eu consigo pegar essa informação e validá-la.
+
+103
+00:07:03.890 --> 00:07:05.830
+Isso é muito bom, porque
+
+104
+00:07:07.980 --> 00:07:10.200
+Em determinadas situações eu pego ali e vejo se o dado
+
+105
+00:07:10.200 --> 00:07:12.300
+está válido de acordo com o que eu preciso.
+
+106
+00:07:12.360 --> 00:07:15.500
+Não, não está. Então já vou processar um erro, enfim,
+
+107
+00:07:15.580 --> 00:07:20.100
+Eu tenho determinismo dentro de um ambiente não determinístico.
+
+108
+00:07:20.980 --> 00:07:24.540
+Mesmo que a LLM invente um valor, pode
+
+109
+00:07:26.780 --> 00:07:30.580
+Acontecer um cenário mais extremo dela colocar um valor nada a ver.
+
+110
+00:07:30.760 --> 00:07:33.300
+Se ela não colocar um
+
+111
+00:07:34.100 --> 00:07:37.840
+Texto livre, vai acontecer um erro também.
+
+112
+00:07:39.400 --> 00:07:43.520
+Que apesar do PyDantic que nesse processo aqui não validar logo de cara,
+
+113
+00:07:43.700 --> 00:07:46.420
+Nós podemos invocar essa validação depois,
+
+114
+00:07:46.820 --> 00:07:49.560
+Mas eu preciso pelo menos ter esses dados estruturados.
+
+115
+00:07:49.680 --> 00:07:55.340
+Então isso aqui me garante pelo menos que nós vamos ter um JSON a princípio,
+
+116
+00:07:55.340 --> 00:07:57.020
+Que se esse JSON não for válido,
+
+117
+00:07:57.060 --> 00:07:58.900
+Vai dar algum erro.
+
+118
+00:07:59.060 --> 00:08:05.700
+Eu coloquei também esse output schema no subagente de pesquisa de satisfação.
+
+119
+00:08:06.250 --> 00:08:11.210
+Então ele está aqui também. Nós vamos precisar... do feedback e sentimento.
+
+120
+00:08:11.370 --> 00:08:14.450
+Aqui nós não vamos ter nenhum ganho com isso
+
+121
+00:08:14.450 --> 00:08:21.770
+Porque nós registramos dentro do state o resultado da pesquisa de satisfação, que
+
+122
+00:08:24.330 --> 00:08:26.210
+Já vai ser usado lá pela assinatura,
+
+123
+00:08:26.310 --> 00:08:30.050
+Porque nós já vimos que não adianta nada ter um output
+
+124
+00:08:30.050 --> 00:08:34.910
+Key em um agente task que esse state não vai ser acessível.
+
+125
+00:08:35.270 --> 00:08:37.230
+Então, aproveitando a oportunidade,
+
+126
+00:08:37.250 --> 00:08:41.410
+Nós podemos combinar o output schema com o output key. Então, veja que interessante.
+
+127
+00:08:42.950 --> 00:08:45.670
+Se esse state estiver acessível,
+
+128
+00:08:45.750 --> 00:08:52.560
+Eu consigo pegar essa informação no state com essa aqui, já no formato esperado.
+
+129
+00:08:53.680 --> 00:08:57.780
+Mas aqui nesse caso, não vai ter nenhum efeito,
+
+130
+00:08:57.820 --> 00:09:02.080
+Mas mesmo assim, a saída que esse agente vai retornar,
+
+131
+00:09:02.100 --> 00:09:06.080
+Até mesmo que vai aqui para o coordenador, vai ser forçada também.
+
+132
+00:09:07.660 --> 00:09:10.300
+Então, se a gente até quisesse fazer aqui um new
+
+133
+00:09:10.300 --> 00:09:14.160
+Dessa classe antes aqui com esses dados e...
+
+134
+00:09:15.180 --> 00:09:20.880
+Jogar nesse state, nós poderíamos. Então, vamos simular mais uma seção.
+
+135
+00:09:21.140 --> 00:09:24.200
+Se nós colocarmos aqui o
+
+136
+00:09:26.820 --> 00:09:29.860
+Cliente ID 456,
+
+137
+00:09:33.420 --> 00:09:34.940
+Que não respondeu à pesquisa,
+
+138
+00:09:34.960 --> 00:09:41.090
+Vou falar para listar minhas faturas. Vai
+
+139
+00:09:43.780 --> 00:09:46.920
+Para a pesquisa de satisfação, vai perguntar.
+
+140
+00:09:47.960 --> 00:09:52.820
+Então, é caro e ruim, como nós tínhamos colocado antes.
+
+141
+00:09:54.540 --> 00:09:58.040
+Então, veja só, eu tenho aqui o state, que ele está formatado
+
+142
+00:09:58.900 --> 00:10:00.920
+Conforme nós colocamos.
+
+143
+00:10:01.630 --> 00:10:03.050
+Ele foi para o agente dessa forma.
+
+144
+00:10:03.130 --> 00:10:04.430
+O que importa é que ele vá lá para
+
+145
+00:10:04.430 --> 00:10:07.390
+O agente de assinatura para oferecer aquele desconto,
+
+146
+00:10:07.410 --> 00:10:11.330
+Aquela lógica ali para um cliente que está insatisfeito.
+
+147
+00:10:12.800 --> 00:10:16.380
+Nós vemos aqui a resposta que foi feita.
+
+148
+00:10:16.440 --> 00:10:19.200
+Então, nós precisamos ter cuidado porque nós podemos,
+
+149
+00:10:19.360 --> 00:10:23.640
+Como nós estamos acostumados a sempre trabalhar de forma determinística,
+
+150
+00:10:24.080 --> 00:10:29.240
+Aí eu posso querer colocar output schema em todos os meus agentes.
+
+151
+00:10:29.260 --> 00:10:32.440
+E isso é muito errado. Por quê?
+
+152
+00:10:32.480 --> 00:10:36.560
+Primeiro, estando trabalhando com inteligência artificial,
+
+153
+00:10:36.920 --> 00:10:40.140
+a questão do não determinismo pode
+
+154
+00:10:40.140 --> 00:10:44.500
+ser fundamental para que você consiga avaliar,
+
+155
+00:10:44.500 --> 00:10:46.320
+processar coisas que não
+
+156
+00:10:46.320 --> 00:10:52.040
+são lineares ou diretamente lógicas.
+
+157
+00:10:55.140 --> 00:10:57.820
+Colocar sempre output schema pode fazer com que o
+
+158
+00:10:57.820 --> 00:10:59.920
+seu agente não funcione de forma correta.
+
+159
+00:11:00.480 --> 00:11:05.220
+Na verdade, é isso que eu quero mostrar no momento. Vamos mudar ele para chat.
+
+160
+00:11:07.500 --> 00:11:09.720
+E aí eu não posso ter esse finish task que está aqui,
+
+161
+00:11:09.760 --> 00:11:14.470
+a instrução, apenas para poder garantir que ele sempre use essa tool.
+
+162
+00:11:16.040 --> 00:11:18.720
+Então o operador vai fazer a transferência para ele
+
+163
+00:11:18.720 --> 00:11:21.680
+e ele tem que fazer as perguntas,
+
+164
+00:11:21.680 --> 00:11:22.880
+ou melhor, a pergunta...
+
+165
+00:11:23.440 --> 00:11:26.840
+da pesquisa de satisfação. Já estava aqui com a gente, ok,
+
+166
+00:11:27.040 --> 00:11:30.100
+então vamos criar uma nova seção,
+
+167
+00:11:36.920 --> 00:11:45.610
+cliente 456, que novamente nós vamos responder pesquisa de satisfação.
+
+168
+00:11:47.630 --> 00:11:58.160
+Ele vai transferir para pesquisa de satisfação, e veja só o que aconteceu.
+
+169
+00:11:58.900 --> 00:12:04.480
+Ele transferiu de volta para o operador da conta, então comeu totalmente a
+
+170
+00:12:06.720 --> 00:12:09.280
+pergunta que deveria ser feita para o usuário. Por quê?
+
+171
+00:12:09.830 --> 00:12:12.510
+Vamos pegar esse transfer que está sendo feito.
+
+172
+00:12:16.640 --> 00:12:17.820
+Na verdade, é esse aqui.
+
+173
+00:12:18.390 --> 00:12:21.290
+Foi a decisão do agente de pesquisa de satisfação
+
+174
+00:12:21.290 --> 00:12:23.370
+de retornar para o operador da conta.
+
+175
+00:12:23.530 --> 00:12:26.990
+Então, você é um agente de pesquisa de satisfação e tudo mais.
+
+176
+00:12:28.990 --> 00:12:31.630
+Aí, essa instrução que está aqui é a instrução por conta
+
+177
+00:12:31.630 --> 00:12:35.570
+que nós adicionamos aquele output schema no agente chat.
+
+178
+00:12:36.700 --> 00:12:45.540
+Ele é obrigado a retornar um setModelResponse com a saída formatada, estruturada.
+
+179
+00:12:46.720 --> 00:12:52.960
+Então, a primeira tool vai ser esse setModelResponse com o JSON Schema.
+
+180
+00:12:53.080 --> 00:12:56.460
+Veja só, feedback e sentimento. Eles são obrigados.
+
+181
+00:12:57.240 --> 00:13:00.020
+Então, passando isso para
+
+182
+00:13:01.460 --> 00:13:05.230
+a LLM, ela transfere para o operador da conta.
+
+183
+00:13:06.260 --> 00:13:08.920
+Ela pode decidir que
+
+184
+00:13:09.560 --> 00:13:15.340
+o agente não tem condições de retornar a resposta adequada,
+
+185
+00:13:15.360 --> 00:13:17.360
+uma vez até que a gente tenha aquela instrução.
+
+186
+00:13:18.760 --> 00:13:20.920
+Como ele vai mostrar o
+
+187
+00:13:21.560 --> 00:13:25.940
+operador da conta como disponível, ele vai falar, se você ver
+
+188
+00:13:27.700 --> 00:13:30.940
+um outro agente que é melhor, direcione para ele,
+
+189
+00:13:30.980 --> 00:13:33.560
+mas ele vai falar, você tem acesso a outras tools,
+
+190
+00:13:33.840 --> 00:13:40.740
+mas você precisa prover uma resposta final usando a setToModelResponse tool. Então ele é obrigado.
+
+191
+00:13:42.530 --> 00:13:46.110
+Então, nesse caso, se eu tivesse uma situação como essa,
+
+192
+00:13:46.790 --> 00:13:49.070
+trabalhar com o modo chat mais o output
+
+193
+00:13:49.070 --> 00:13:52.130
+schema dessa forma aqui não seria recomendado. O
+
+194
+00:13:53.250 --> 00:13:55.230
+task não vai acontecer isso.
+
+195
+00:13:56.660 --> 00:14:00.020
+Mas também eu preciso de ter um modelo,
+
+196
+00:14:00.280 --> 00:14:04.680
+e veja que o modelo básico nós não estamos tendo problema, mas é um modelo gratuito.
+
+197
+00:14:05.830 --> 00:14:07.550
+Seria melhor usar um
+
+198
+00:14:08.060 --> 00:14:12.300
+modelo melhor que esses flashes aqui para teste do Google.
+
+199
+00:14:12.890 --> 00:14:16.330
+Outro ponto importante é sobre o que está no System Prompt.
+
+200
+00:14:16.390 --> 00:14:20.630
+Nós podemos achar que porque temos o output,
+
+201
+00:14:20.890 --> 00:14:26.030
+Não é necessário colocar as informações que nós queremos na saída. Não,
+
+202
+00:14:26.070 --> 00:14:28.490
+pelo contrário. Isso aqui é um reforço.
+
+203
+00:14:28.590 --> 00:14:35.540
+Isso aqui dá mais confiabilidade para o que a LLM precisa nos retornar.
+
+204
+00:14:35.760 --> 00:14:41.380
+Na verdade, aqui poderíamos até colocar no formato JSON.
+
+205
+00:14:42.490 --> 00:14:45.650
+Colocar ali o formato bonitinho, feedback, sentimento.
+
+206
+00:14:45.670 --> 00:14:48.410
+Isso aqui também é extremamente relevante.
+
+207
+00:14:48.530 --> 00:14:55.170
+Então combine isso com o seu output quando você julgar que seja necessário.
+
+208
+00:14:56.890 --> 00:15:01.950
+Tem uma outra manha que ela não é nada assim uma boa prática, mas seria possível.
+
+209
+00:15:03.040 --> 00:15:06.640
+Uma vez que nós conseguimos determinar essa saída,
+
+210
+00:15:06.660 --> 00:15:11.400
+nós podemos colocar aqui que ele vai retornar uma questão para o usuário.
+
+211
+00:15:15.080 --> 00:15:18.200
+Esse output pode ser a questão ou feedback sentimento.
+
+212
+00:15:18.340 --> 00:15:21.160
+Isso aqui é perigoso porque ele pode retornar tudo junto.
+
+213
+00:15:22.350 --> 00:15:27.330
+Ele deveria retornar somente questão, somente feedback
+
+214
+00:15:28.290 --> 00:15:32.510
+sentimento. Então você teria que determinar isso aqui, mesmo assim,
+
+215
+00:15:32.610 --> 00:15:37.570
+se um usuário mandar algo confuso ou até...
+
+216
+00:15:39.900 --> 00:15:44.360
+algo premeditado, pode quebrar o comportamento. Você tem os três campos,
+
+217
+00:15:44.360 --> 00:15:47.180
+aí você teria que fazer validações para poder lidar com isso,
+
+218
+00:15:47.240 --> 00:15:50.760
+mas isso aqui também seria possível de ser feito,
+
+219
+00:15:50.900 --> 00:15:52.660
+mas é aquela coisa que nós estamos lidando
+
+220
+00:15:52.660 --> 00:15:55.580
+com um cenário totalmente não determinístico.
+
+221
+00:15:55.620 --> 00:15:59.760
+Mas é importante nós sabermos que isso aqui também seria possível de fazer,
+
+222
+00:15:59.980 --> 00:16:02.440
+porque às vezes, dependendo do tipo de agente,
+
+223
+00:16:02.500 --> 00:16:04.700
+onde que ele vai rodar, dependendo do que ele vai receber,
+
+224
+00:16:04.860 --> 00:16:06.540
+isso pode ser perfeitamente possível.
+
+225
+00:16:07.350 --> 00:16:12.370
+E nós precisamos trabalhar com um formato mais estruturado.
+
+226
+00:16:12.610 --> 00:16:16.490
+Então, aqui nós temos o nosso schema de output.
+
+227
+00:16:17.640 --> 00:16:19.000
+Eu não mostrei aqui,
+
+228
+00:16:19.080 --> 00:16:22.880
+mas você pode trabalhar também com o schema de input da mesma forma.
+
+229
+00:16:23.650 --> 00:16:28.270
+Você consegue determinar o que o agente recebe logo na entrada.
+
+230
+00:16:28.490 --> 00:16:29.930
+Isso aqui também é muito relevante.
+
+231
+00:16:30.390 --> 00:16:35.390
+Para que você não receba um texto totalmente desestruturado, você pode receber...
+
+232
+00:16:36.230 --> 00:16:41.430
+dados exatamente conforme você precisa para trabalhar nesse agente.
+

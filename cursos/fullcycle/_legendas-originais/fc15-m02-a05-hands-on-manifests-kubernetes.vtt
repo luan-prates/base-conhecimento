@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.240
+Ó, acabei de criar mais uma parte aqui,
+
+2
+00:00:02.320 --> 00:00:06.820
+que é a parte do StatefulSet do Postgres, ele já estava criando,
+
+3
+00:00:06.900 --> 00:00:10.640
+então demorou um pouquinho para criar por causa da questão que é muito grande,
+
+4
+00:00:10.740 --> 00:00:13.280
+né? O StatefulSet do Redis,
+
+5
+00:00:13.420 --> 00:00:19.060
+ele já está aqui com o Redis criando, e o Service para o Redis.
+
+6
+00:00:19.140 --> 00:00:20.780
+Então ele cria o Service e
+
+7
+00:00:20.780 --> 00:00:26.220
+aqui em cima ele cria o Postgres,
+
+8
+00:00:26.360 --> 00:00:28.880
+né? E logo abaixo aqui o Service para o Postgres.
+
+9
+00:00:29.540 --> 00:00:34.480
+Aqui o Redis e logo abaixo aqui o Service do Redis.
+
+10
+00:00:34.560 --> 00:00:37.580
+As aplicações vão se conectar no Service aqui.
+
+11
+00:00:37.700 --> 00:00:42.040
+O Deployment, que aqui é a nossa aplicação em si que está sendo executada.
+
+12
+00:00:42.320 --> 00:00:46.180
+O Service da aplicação expondo a porta 8000,
+
+13
+00:00:46.320 --> 00:00:49.800
+que é a porta padrão da nossa aplicação. O HPA,
+
+14
+00:00:49.960 --> 00:00:52.520
+que é a parte de escala. Se vocês notarem aqui,
+
+15
+00:00:52.720 --> 00:00:58.580
+ele vai pegar a CPU utilization se for acima de 70%.
+
+16
+00:00:59.300 --> 00:01:03.860
+Ele vai fazer a escala e aqui serve a mesma coisa para o pod,
+
+17
+00:01:04.020 --> 00:01:10.220
+se a CPU, a média de CPU estiver acima de 350 MB,
+
+18
+00:01:10.380 --> 00:01:16.600
+ele vai fazer a parte também, CPU, a verdade, a CPU vela é acima de 350 MB,
+
+19
+00:01:16.760 --> 00:01:19.140
+ele vai fazer também a escala do pod ali.
+
+20
+00:01:21.080 --> 00:01:24.760
+Aqui a gente tem a parte de Network Policy
+
+21
+00:01:24.760 --> 00:01:27.900
+e finalmente ele criou todos os arquivos lá,
+
+22
+00:01:28.040 --> 00:01:30.650
+um total de nove arquivos. Primeiro é o Namespace,
+
+23
+00:01:30.950 --> 00:01:33.850
+ConfigMap com as variáveis não sensíveis,
+
+24
+00:01:34.250 --> 00:01:37.550
+os Secrets com as variáveis sensíveis em base64,
+
+25
+00:01:38.050 --> 00:01:44.270
+PostgreSQL e um StatefulSet aqui e o PostgreSQL StatefulSet também. Agora,
+
+26
+00:01:44.990 --> 00:01:47.900
+com todos os arquivos criados,
+
+27
+00:01:48.000 --> 00:01:51.920
+a gente pode aplicar isso no nosso K3D
+
+28
+00:01:51.920 --> 00:01:58.840
+e ver a aplicação rodando em um cluster Kubernetes. Ok, pessoal? Arquivos gerados,
+
+29
+00:01:58.860 --> 00:02:05.680
+vamos continuar aqui para fazer a validação desses arquivos, beleza?
+
+30
+00:02:06.700 --> 00:02:07.840
+Primeira etapa,
+
+31
+00:02:07.880 --> 00:02:13.340
+vamos dar um clear aqui e vamos começar a aplicar os nossos serviços,
+
+32
+00:02:13.460 --> 00:02:18.140
+ok? A gente tem uma ordenzinha aqui de aplicação, o primeiro vai ser,
+
+33
+00:02:18.220 --> 00:02:23.960
+a gente já fez o build da imagem, né? Antes da gente,
+
+34
+00:02:24.060 --> 00:02:26.060
+normalmente as imagens elas são...
+
+35
+00:02:26.440 --> 00:02:28.560
+Explicar antes como é que funcionam essas imagens.
+
+36
+00:02:29.180 --> 00:02:31.080
+Normalmente elas são publicadas na internet,
+
+37
+00:02:31.340 --> 00:02:37.320
+ou publicadas em um repositório específico da internet, ou em um servidor SR,
+
+38
+00:02:37.760 --> 00:02:43.720
+seu, onde você tem toda a parte ali de guardar imagens dos seus serviços, etc.
+
+39
+00:02:44.280 --> 00:02:49.620
+Então, ele já busca essas imagens de um serviço específico. Porém,
+
+40
+00:02:49.620 --> 00:02:53.740
+essa imagem nossa não está publicada, ela está localmente no nosso serviço. Ok?
+
+41
+00:02:54.480 --> 00:02:57.320
+Então, basicamente, o que a gente vai fazer na primeira etapa aqui?
+
+42
+00:02:57.380 --> 00:02:58.800
+A gente já fez o build da imagem,
+
+43
+00:02:58.940 --> 00:03:01.740
+a imagem está disponível no Docker. Lá no K3D,
+
+44
+00:03:01.860 --> 00:03:08.440
+a gente tem um comandinho que vai chamar K3D image import,
+
+45
+00:03:09.240 --> 00:03:13.620
+import, aí a gente vai falar aqui qual que é a imagem,
+
+46
+00:03:13.740 --> 00:03:17.980
+app-api2.laytest,
+
+47
+00:03:18.580 --> 00:03:23.160
+ok, "-c mycluster".
+
+48
+00:03:27.120 --> 00:03:30.840
+Então aqui basicamente estou importando a imagem de
+
+49
+00:03:30.840 --> 00:03:32.860
+dentro do Docker para o meu cluster.
+
+50
+00:03:33.100 --> 00:03:36.940
+Então vamos dar um enter aqui para a gente fazer a importação da imagem.
+
+51
+00:03:37.240 --> 00:03:40.200
+Estou pegando a imagem que está deployada hoje,
+
+52
+00:03:40.320 --> 00:03:42.620
+que fez o build e está dentro do meu Docker
+
+53
+00:03:42.620 --> 00:03:49.320
+e coloquei para dentro do meu cluster K3D do Kubernetes.
+
+54
+00:03:50.400 --> 00:03:54.280
+Feito isso, nós vamos aqui criar a primeira parte.
+
+55
+00:03:54.990 --> 00:03:57.330
+Vamos dar um comando aqui antes, que é o
+
+56
+00:03:58.770 --> 00:04:03.530
+kubectlns.
+
+57
+00:04:05.430 --> 00:04:09.010
+Opa, getns, se eu tiver errado.
+
+58
+00:04:09.170 --> 00:04:12.130
+A gente tem aqui alguns namespaces que a gente
+
+59
+00:04:12.130 --> 00:04:16.310
+tem disponível lá dentro do nosso Kubernetes. Então,
+
+60
+00:04:16.870 --> 00:04:20.850
+o nosso namespace, vocês notaram que eu já falei um pouco antes,
+
+61
+00:04:21.210 --> 00:04:26.780
+o nosso namespace se chama epitemo -mba. Então,
+
+62
+00:04:27.380 --> 00:04:30.240
+a gente precisa criar esse namespace. O que é um namespace?
+
+63
+00:04:30.340 --> 00:04:34.980
+É um isolamento a nível de serviço, a nível de software,
+
+64
+00:04:35.120 --> 00:04:40.300
+dos contextos dentro do Kubernetes. Então,
+
+65
+00:04:40.340 --> 00:04:44.580
+um namespace é como se fosse um ambientinho separado dentro do Kubernetes,
+
+66
+00:04:44.680 --> 00:04:48.840
+que lá você pode criar diversas coisas que forem necessárias
+
+67
+00:04:48.840 --> 00:04:51.120
+para dentro daquele ambiente que você vai usar.
+
+68
+00:04:51.600 --> 00:04:55.780
+Então, na primeira parte, a gente vai dar um kubectl.
+
+69
+00:04:59.040 --> 00:05:04.680
+apply, "-f", que é menos arquivo, né, fdefile, k8s, barra,
+
+70
+00:05:04.680 --> 00:05:07.660
+namespace, dá um tabzinho que ele completa para você,
+
+71
+00:05:07.800 --> 00:05:13.500
+namespace .yaml. Então, ele simplesmente dá a mensagem para você, namespace,
+
+72
+00:05:13.560 --> 00:05:19.840
+demo app MBA criado. Ok? Então agora a gente vai dar de novo aquele outro comando,
+
+73
+00:05:19.880 --> 00:05:25.100
+kubectl get ns. Agora a gente tem aqui um demo app MBA.
+
+74
+00:05:25.880 --> 00:05:29.240
+com 11 segundos de criação. Foi criado há 11 segundos atrás,
+
+75
+00:05:29.340 --> 00:05:30.680
+que é assim que eu fiz o comando lá.
+
+76
+00:05:31.200 --> 00:05:34.360
+Legal? Então agora a gente vai fazer um outro comando.
+
+77
+00:05:34.420 --> 00:05:35.760
+Vou dar uma limpada na tela aqui,
+
+78
+00:05:35.840 --> 00:05:39.860
+vou só copiar o nome do nosso namespace,
+
+79
+00:05:40.080 --> 00:05:43.780
+dar uma limpada na tela e vou dar um kubectl
+
+80
+00:05:44.320 --> 00:05:50.140
+get pods menos n de
+
+81
+00:05:50.140 --> 00:05:51.900
+namespace e colocar no nosso namespace.
+
+82
+00:05:52.260 --> 00:05:57.550
+A gente não consegue ver Nenhum pod aqui dentro,
+
+83
+00:05:57.710 --> 00:06:00.410
+porque a gente não tem nada lá dentro.
+
+84
+00:06:01.470 --> 00:06:06.270
+Nenhum pod ainda disponível lá, ok? Na próxima etapa,
+
+85
+00:06:06.410 --> 00:06:08.690
+a gente vai criar um config map.
+
+86
+00:06:09.330 --> 00:06:13.350
+Então, vou copiar o comando aqui, vai ser mais fácil, não vou digitar tudo de novo,
+
+87
+00:06:13.510 --> 00:06:15.510
+mas eu falo com vocês qual que é o comando.
+
+88
+00:06:15.770 --> 00:06:21.230
+Vou dar um kubectl apply –f k8s configmap .yml.
+
+89
+00:06:21.950 --> 00:06:24.950
+Criou o config map lá dentro do meu namespace.
+
+90
+00:06:27.970 --> 00:06:30.230
+Feito isso, vamos para o próximo aqui.
+
+91
+00:06:32.040 --> 00:06:34.700
+Na verdade, vamos dar uma conferida se ele está lá.
+
+92
+00:06:36.770 --> 00:06:42.770
+kubectl get config map menos
+
+93
+00:06:42.960 --> 00:06:45.220
+n colo name do namespace.
+
+94
+00:06:45.460 --> 00:06:49.820
+Deixa eu pegar o nome do namespace, que eu já perdi ele aqui.
+
+95
+00:06:50.700 --> 00:06:51.840
+Demo app MBA.
+
+96
+00:06:52.950 --> 00:06:56.050
+Feito isso, a gente tem aqui API config map.
+
+97
+00:06:56.630 --> 00:07:02.150
+e aqui dentro o que eu precisava de configmap criado há 31 segundos atrás.
+
+98
+00:07:04.790 --> 00:07:09.250
+Detalhe, se vocês notarem, quando eu dou apply aqui,
+
+99
+00:07:09.390 --> 00:07:11.490
+eu não estou passando o namespace aqui,
+
+100
+00:07:11.610 --> 00:07:16.490
+mas dentro do arquivinho, vamos pegar aqui o configmap como exemplo,
+
+101
+00:07:16.730 --> 00:07:20.150
+A gente tem aqui o namespace definido, demo app BA,
+
+102
+00:07:20.370 --> 00:07:23.070
+Por isso que ele consegue ir para o namespace correto.
+
+103
+00:07:23.130 --> 00:07:28.290
+Então está tudo definido aqui dentro do nosso manifesto Kubernetes.
+
+104
+00:07:28.830 --> 00:07:30.910
+Ok? Bora para o próximo.
+
+105
+00:07:32.030 --> 00:07:36.570
+Já temos o ConfigMap. Vamos aplicar o Secrets aqui.
+
+106
+00:07:37.960 --> 00:07:44.520
+Ok? Criado o Secrets. Agora a gente vai fazer a criação do pod do Postgres.
+
+107
+00:07:45.160 --> 00:07:50.680
+Criei. O pod do Postgres tem dois manifestos lá dentro.
+
+108
+00:07:50.860 --> 00:07:55.200
+Tanto do Postgres quanto dos services do Postgres. O pod
+
+109
+00:07:55.870 --> 00:07:58.110
+do Redis criado.
+
+110
+00:08:00.340 --> 00:08:05.080
+Nossa aplicação depende do Postgres e do Redis para funcionar.
+
+111
+00:08:05.300 --> 00:08:11.280
+Então a gente vai fazer uma validação para ver se esses dois carinhas subiram.
+
+112
+00:08:11.440 --> 00:08:15.200
+Então aqui tem um comando que chama kubectl wait
+
+113
+00:08:15.200 --> 00:08:20.780
+for condition ready pod postgres -n timeout 120 segundos.
+
+114
+00:08:21.140 --> 00:08:27.100
+Então eu vou validar se o Postgres está criado. Então parece que o Postgres está ok.
+
+115
+00:08:27.890 --> 00:08:30.630
+Vamos dar um get pod para a gente verificar.
+
+116
+00:08:30.890 --> 00:08:33.030
+Então, kubectl
+
+117
+00:08:33.070 --> 00:08:38.270
+get pod,
+
+118
+00:08:39.140 --> 00:08:42.740
+menos n, o nome do namespace.
+
+119
+00:08:43.020 --> 00:08:49.720
+Vamos pegar aqui de novo o nome do namespace, demo app BA.
+
+120
+00:08:50.440 --> 00:08:56.480
+Nós temos dois pods, postgres e heads, criados lá dentro com status de running.
+
+121
+00:08:56.500 --> 00:08:58.980
+Eles já estão prontos para funcionar.
+
+122
+00:08:59.690 --> 00:09:05.290
+Ok? Então agora nós vamos dar um comandinho aqui para fazer o deploy da aplicação.
+
+123
+00:09:05.390 --> 00:09:06.910
+Agora que é a hora.
+
+124
+00:09:06.950 --> 00:09:13.230
+A gente vai fazer a subida da aplicação lá dentro do nosso ambiente Kubernetes. Ok?
+
+125
+00:09:15.250 --> 00:09:17.550
+Deu um erro aqui. Deploying enable.
+
+126
+00:09:18.070 --> 00:09:21.670
+Disable. Decoding erro. Failed. Expecting plate.
+
+127
+00:09:22.980 --> 00:09:24.660
+Read on the root file.
+
+128
+00:09:26.090 --> 00:09:27.510
+Error set. Pass request.
+
+129
+00:09:30.610 --> 00:09:35.650
+Ah, esse aqui é bem tranquilo. Então, a gente abriu aqui o deployment.
+
+130
+00:09:35.810 --> 00:09:40.090
+A gente consegue ver que esse read-only root file aqui não foi reconhecido.
+
+131
+00:09:40.170 --> 00:09:43.250
+File system. Mas aqui a gente pode pensar também,
+
+132
+00:09:43.330 --> 00:09:47.190
+se vocês se depararem com um erro, a gente vai copiar esse erro aqui.
+
+133
+00:09:48.770 --> 00:09:50.990
+Copiar toda a linha de comando,
+
+134
+00:09:51.010 --> 00:09:57.570
+voltar aqui no nosso editor de código e mostrar para ele qual é o erro que aconteceu.
+
+135
+00:09:57.930 --> 00:10:02.890
+E pedir AI para resolver. Então a gente consegue usar AI também para isso. Ok?
+
+136
+00:10:03.670 --> 00:10:06.090
+Então vamos ver o que ele vai dar de resultado aqui.
+
+137
+00:10:06.700 --> 00:10:10.720
+Está lendo no arquivo. Está fazendo o processamento.
+
+138
+00:10:11.000 --> 00:10:13.320
+Então ele simplesmente trocou aqui.
+
+139
+00:10:13.860 --> 00:10:16.720
+Ele trocou esse region file set para true.
+
+140
+00:10:16.980 --> 00:10:21.780
+Ele tirou já dentro do context level. E fez a aplicação aqui.
+
+141
+00:10:22.220 --> 00:10:24.980
+E está mandando a gente aplicar novamente.
+
+142
+00:10:25.060 --> 00:10:27.140
+Vamos testar agora para ver se vai funcionar.
+
+143
+00:10:27.820 --> 00:10:30.020
+Copiado o comando. Vamos comandar de novo.
+
+144
+00:10:30.280 --> 00:10:33.100
+E acabou de criar a nossa aplicação. Temos ela.
+
+145
+00:10:33.400 --> 00:10:35.660
+Então a gente consegue ver o poder da AI
+
+146
+00:10:35.660 --> 00:10:38.260
+também para a gente conseguir resolver alguns problemas.
+
+147
+00:10:38.500 --> 00:10:43.060
+Até o pessoal de SRE usa bastante para fazer isso. Legal?
+
+148
+00:10:43.660 --> 00:10:45.880
+Então, feito isso,
+
+149
+00:10:46.080 --> 00:10:50.680
+a gente agora vai criar as três últimas partes aqui,
+
+150
+00:10:50.740 --> 00:10:54.960
+que é o serviço que aponta para os nossos pods.
+
+151
+00:10:56.010 --> 00:10:57.190
+Criado o serviço.
+
+152
+00:10:57.670 --> 00:11:02.750
+E a gente pode aqui criar o HPA para fazer o autoscale do nosso pod,
+
+153
+00:11:02.790 --> 00:11:08.410
+criar o HPA e a Network Policy para a gente saber o que tudo que entra, o que pode sair,
+
+154
+00:11:08.530 --> 00:11:11.430
+o que pode entrar de fora para o nosso serviço.
+
+155
+00:11:11.790 --> 00:11:14.090
+Todos os nossos serviços estão criados,
+
+156
+00:11:14.190 --> 00:11:17.910
+todos os nossos manifestos de Kubernetes estão criados.
+
+157
+00:11:18.170 --> 00:11:23.630
+Vamos dar um clear aqui e vamos fazer alguns comandinhos aqui de kubectl
+
+158
+00:11:24.150 --> 00:11:26.590
+-get.
+
+159
+00:11:28.430 --> 00:11:34.850
+pod -n, vamos pegar de novo aqui, que deve ter mais espaço, demo -app -mba -n,
+
+160
+00:11:34.990 --> 00:11:39.030
+para a gente pegar o namespace, e aqui a gente tem todos os pods criados,
+
+161
+00:11:39.030 --> 00:11:40.810
+todos com status de running.
+
+162
+00:11:41.470 --> 00:11:45.690
+Então, a gente pode agora fazer um teste da nossa aplicação.
+
+163
+00:11:46.210 --> 00:11:48.290
+Como a nossa aplicação não está rodando no local,
+
+164
+00:11:48.470 --> 00:11:49.950
+ela está dentro de um cluster Kubernetes,
+
+165
+00:11:50.470 --> 00:11:53.330
+a gente precisa fazer um esquema que se chama port-forward.
+
+166
+00:11:53.570 --> 00:11:54.750
+O que é esse port-forward?
+
+167
+00:11:55.380 --> 00:11:59.360
+A gente consegue se conectar com o Kubernetes na nossa máquina e o
+
+168
+00:11:59.360 --> 00:12:05.440
+Kubernetes entrega uma porta do serviço dele para a gente na nossa porta local.
+
+169
+00:12:05.680 --> 00:12:10.500
+A gente faz essa conexão e a porta do serviço fica exposta localmente para a gente.
+
+170
+00:12:10.680 --> 00:12:15.220
+Assim que a gente vai conseguir fazer a chamada do serviço usando o localhost.
+

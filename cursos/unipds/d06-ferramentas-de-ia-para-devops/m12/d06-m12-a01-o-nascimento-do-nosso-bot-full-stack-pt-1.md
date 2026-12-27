@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Engenharia de Software em IA Aplicada"
+disciplina: "Ferramentas de IA para DevOps"
+modulo: "Módulo 12"
+aula: 1
+titulo: "O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-1)"
+formato: video
+duracao: "06:57"
+status: transcrita
+video_id: "6a2861fd3e879bbe7fb73f12"
+temas: []
+---
+
+# O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-1)
+
+[Engenharia de Software em IA Aplicada](../../00-curso.md) › [Ferramentas de IA para DevOps](../d06-ferramentas-de-ia-para-devops.md) › [Módulo 12](d06-m12.md)
+
+← [AUTOMAÇÃO COM SEGURANÇA OPERACIONAL (PT-2)](../m11/d06-m11-a02-automacao-com-seguranca-operacional-pt-2.md) · [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-2)](../m12/d06-m12-a02-o-nascimento-do-nosso-bot-full-stack-pt-2.md) →
+
+## Transcrição
+
+**[00:07]** A gente está no nosso último módulo aí da parte de ferramentas de. Vamos fazer então o que a gente chama de projeto integrador, que é reunir a maioria aí desses agentes que a gente viu nas aulas passadas e como que eles trabalhariam juntos né? Eu vou mostrar pra vocês depois 1 projetinho da Google que também fala sobre isso pra puxar 1 pouco a sardinha pro meu lado aí né como GDE né como como Google developer expert, mostrar então pra vocês 1 pouco dessas parafernálias dentro do Google porque eu só falei de a WS aqui, mas pra né passar 1 pano pra mim mesmo eu trabalho muito com a WS né? A WS é a nuvem que eu mais trabalho aí há quase 10 anos aí desde 2019, então acaba sendo a nuvem do meu dia a dia por muito tempo então acabei usando de exemplo porque é a nuvem mais popular também, mas estamos aí GTE, estamos junto. Então vamos lá. Oh que extração hierárquica então né? Saímos de agentes isolados para 1 estrutura de comando através de agentes né? Então a gente vai ter 1 agente aí que é o nosso que ele vai atuar como 1 diretor de engenharia, delegando tarefas para especialistas, SRE, segurança, Ele seria ali, na verdade pra mim né, 1 ali de de ou então alguém ali focado em gerenciar a galera de, mas pode ser também 1 diretor de engenharia né? A gente poderia até colocar outros agentes aí né, focados pra código, correção de código, mais associados aí a, pra juntar tudo e virar 1 aí 1 da vida, algo desse tipo, né? 1 em forma de IA. Contexto compartilhado, IA entende que a falha
+
+**[01:50]** no checkout pode ser o motivo do aumento de custo na AWS. WS. Então a gente começa a juntar problemas, né? Então por exemplo, aquela mitigação lá atrás daqueles problemas com né? Por exemplo, ah pode ser que esteja impactando o nosso custo. Pode ser que esteja impactando aí as nossas métricas de éger, de prometaus, então assim, cada 1 vai fazer sua parte, mas todos estão se consultando pra tornar pra gente, né, que é humano, 1 infraestrutura mais eficiente, mais rápida e que a gente faça, como eu já disse em aulas anteriores, o trabalho do pensamento e não tantas vezes esse trabalho manual, né, essa coisa aí que nem a galera de infra costuma falar muitas vezes, né, esses cornojobs, a gente acaba não fazendo tanto, a gente acaba fazendo mais realmente a parte que importa, que é pensar, pensar em projetos, pensar em futuro, pensar em mitigações legais né, trazer pra parte mais legal da nossa parte que é pensar em melhorias como 1 todo né? E aí o nosso, né, que é a nossa simulação de 1 desastre. O teste definitivo para o sistema que nós construímos.
+
+**[02:57]** Então, 1 estável, com 1 crítico lá atrás, né, problemas de segurança que a gente chegou a comentar em módulos anteriores, e explosão de custos devido a essa instabilidade, os problemas de segurança. Então, o nosso Nexo Bott ele vai fazer 1 correlação entre esses 3 eventos simultâneos, então a gente vai chamar alguns agentes de a, além do nosso diretor que vai gerenciar toda essa galera para priorizar a segurança e estabilizar a operação sem necessidade de 1 intervenção manual né? E aí aqui então a nossa linguagem de negócio, né? Que é engenharia de valor como provar que a IA se paga, utilizar essas métricas chaves, né, que é eficiência, hora de engenharia economizadas em tarefas repetitivas, isso vem até mesmo da cultura né, do nosso acrônimo aí, o né, que fala aí o a fala de automação. Então quanto mais eu puder automatizar melhor, mas sempre falando né, de que automatizar é é automatizar o que é eficiente né, e não automatizar o que está sendo ruim porque senão você só vai fazer mais vezes algo que não está sendo bom para sua infraestrutura a gente vai olhar também o mt r né que é o nosso então por exemplo ali, né, o nosso tempo médio ali, né, resumindo, nosso tempo médio ali de reparo, o próprio nome ali no slide já fala, né, redução do tempo médio de reparo, que é esse essa coisa que eu falo em aulas anteriores, né, do nosso tempo de ação. Então desde que o negócio aconteceu, quanto tempo a gente demorou pra resolver, né?
+
+**[04:35]** E trabalha com compliance né que é garantir né a garantia de que nenhum deploy sobe com vulnerabilidades críticas então trabalhando com essas métricas, a gente consegue mostrar pras pessoas que estão trabalhando com a gente os nossos superiores, que de fato aquilo ali é eficiente, né? Porque a gente também, né, além da gente trabalhar em tudo isso, a gente ainda precisa vender esse projeto de agente de a superior possivelmente, seja ele 1 CTO, 1 diretor ali 1 etcétera. Então vamos pra nossa prática final, o nosso grande teste aí, que a missão é ativar o processo hierárquico do Nexus Bot. Então, vamos ter 3 fluxos nisso aí. O 1º é, o ele vai receber o alerta de 1 desastre. Especialistas realizam diagnósticos em paralelo. E o relatório final de Roy é gerado para a nossa diretoria, com 1 resumo ali das questões de gasto né o quanto que aquilo impactou positivamente, etcétera. Então a gente vai gerar 1 Roy né que é 1 investment. Então basicamente o que que a gente vai explicar é o que eu estou falando antes né que, tudo isso que a gente está fazendo se paga e até dá mais dinheiro pra gente né ali numa economia de tantos por 100. Então aqui esse é 1 exemplo de como que esse esse operador né esse esse nosso código funciona e qual que é a ideia dele né retornar 1 nada melhor do que dinheiro né pra poder convencer a galera de que aquilo que a gente está utilizando é eficiente ou não. Então o quanto que impacta financeiramente pra empresa o uso de agente
+
+**[06:16]** de IA. Se a gente consegue provar que está diminuindo, ótimo, beleza? Esse nosso teste aqui não vai grandes resultados financeiros, tá? É só pra gente ter 1 ideia de como que funciona esses agentes integrados e 1 ideia de 1 relatório final pra você implementar aí junto com seu projeto na sua empresa nos onde você trabalha porque isso com certeza vai ajudar a no convencimento de você conseguir ali aplicar esse projeto em produção onde você Trump etcétera, né? Então vamos ver como é que esse cara funciona.
+
+---
+
+← [AUTOMAÇÃO COM SEGURANÇA OPERACIONAL (PT-2)](../m11/d06-m11-a02-automacao-com-seguranca-operacional-pt-2.md) · [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-2)](../m12/d06-m12-a02-o-nascimento-do-nosso-bot-full-stack-pt-2.md) →

@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:02.320
+Olá pessoal, tudo bem?
+
+2
+00:00:02.440 --> 00:00:06.160
+No vídeo anterior a gente evoluiu o cache para usar fingerprint, ou seja,
+
+3
+00:00:06.380 --> 00:00:09.240
+a chave deixou de depender só da mensagem do usuário
+
+4
+00:00:09.240 --> 00:00:12.160
+e passou a considerar também a versão do prompt,
+
+5
+00:00:12.280 --> 00:00:14.320
+versão das regras e da capacidade do modelo.
+
+6
+00:00:14.580 --> 00:00:18.000
+Agora a gente vai começar uma nova parte do nosso capítulo,
+
+7
+00:00:18.000 --> 00:00:21.320
+porque até aqui o nosso cache ainda depende de uma ideia simples.
+
+8
+00:00:21.740 --> 00:00:25.380
+Mensagem precisa ser igual depois de normalizada para
+
+9
+00:00:25.380 --> 00:00:27.980
+a gente reutilizar a nossa resposta.
+
+10
+00:00:28.300 --> 00:00:30.300
+Só que em aplicações com IA,
+
+11
+00:00:30.640 --> 00:00:34.340
+muitas vezes o texto muda, mas a intenção é praticamente a mesma.
+
+12
+00:00:34.520 --> 00:00:36.220
+Por exemplo, uma pessoa pode escrever,
+
+13
+00:00:36.400 --> 00:00:42.380
+como eu cancelo minha assinatura? A outra pode escrever, quero cancelar meu plano.
+
+14
+00:00:42.700 --> 00:00:46.160
+Outra pode mandar, onde eu paro a minha cobrança?
+
+15
+00:00:46.440 --> 00:00:50.360
+Os textos são diferentes. Se eu fizer um cache exato,
+
+16
+00:00:50.380 --> 00:00:52.200
+olhando só para o texto normalizado,
+
+17
+00:00:52.380 --> 00:00:55.200
+cada uma dessas mensagens vai gerar uma chave diferente.
+
+18
+00:00:55.580 --> 00:00:58.380
+Então a aplicação vai chamar a IA. De novo,
+
+19
+00:00:58.380 --> 00:01:01.380
+em todos os casos. Só que, semanticamente,
+
+20
+00:01:01.660 --> 00:01:08.200
+talvez todas estejam falando de uma única intenção ou uma intenção parecida.
+
+21
+00:01:08.400 --> 00:01:12.460
+E é aqui que começa a entrar o conceito de embedding.
+
+22
+00:01:12.760 --> 00:01:16.300
+Um modelo de embedding não é um modelo de chat.
+
+23
+00:01:16.800 --> 00:01:22.340
+Essa é a primeira coisa que precisa ficar clara. Ele foi feito para conversar,
+
+24
+00:01:22.360 --> 00:01:27.360
+responder perguntas, gerar textos ou explicar alguma coisa para o usuário.
+
+25
+00:01:27.690 --> 00:01:33.190
+Ele recebe um texto e devolve uma representação numérica desse texto.
+
+26
+00:01:33.370 --> 00:01:37.970
+Ou seja, na prática, ele transforma uma frase em um vetor,
+
+27
+00:01:37.990 --> 00:01:40.470
+um array de números gigante.
+
+28
+00:01:40.550 --> 00:01:45.030
+Esse vetor não é algo que a gente olha e interpreta manualmente.
+
+29
+00:01:45.150 --> 00:01:48.290
+Não faz sentido olhar para o número a número
+
+30
+00:01:48.290 --> 00:01:51.230
+e tentar descobrir o que cada posição significa.
+
+31
+00:01:51.790 --> 00:01:55.470
+O valor dele está no fato de que textos
+
+32
+00:01:55.470 --> 00:02:00.690
+com sentidos próximos tendem a gerar vetores mais próximos.
+
+33
+00:02:00.830 --> 00:02:06.910
+Textos com sentidos mais distantes tendem a gerar vetores mais distantes.
+
+34
+00:02:07.230 --> 00:02:09.830
+Então, em vez de eu comparar duas strings,
+
+35
+00:02:10.150 --> 00:02:14.730
+a gente começa a comparar duas representações semânticas.
+
+36
+00:02:14.970 --> 00:02:17.170
+Essa é uma mudança muito importante.
+
+37
+00:02:17.490 --> 00:02:20.210
+Quando eu comparo texto puro, a pergunta é,
+
+38
+00:02:20.270 --> 00:02:24.050
+essas duas frases são iguais? Quando eu comparo embeddings,
+
+39
+00:02:24.190 --> 00:02:26.070
+a pergunta muda para...
+
+40
+00:02:26.300 --> 00:02:30.460
+Essas duas frases estão próximas em significado e isso
+
+41
+00:02:30.460 --> 00:02:32.680
+abre um espaço para o cache semântico.
+
+42
+00:02:32.800 --> 00:02:38.240
+No cache exato, eu só consigo reaproveitar uma resposta quando a entrada é igual.
+
+43
+00:02:38.420 --> 00:02:39.840
+No cache semântico,
+
+44
+00:02:39.880 --> 00:02:42.640
+eu tento descobrir se já existe uma resposta
+
+45
+00:02:42.640 --> 00:02:45.560
+anterior para algo parecido o suficiente.
+
+46
+00:02:45.740 --> 00:02:47.100
+Se existir,
+
+47
+00:02:47.120 --> 00:02:52.160
+talvez eu consiga reutilizar aquela resposta sem chamar a IA de novo.
+
+48
+00:02:52.400 --> 00:02:53.860
+Mas aqui tem um cuidado grande.
+
+49
+00:02:54.540 --> 00:02:56.670
+Parecido. não quer dizer igual.
+
+50
+00:02:57.490 --> 00:03:00.810
+Similaridade não quer dizer equivalência.
+
+51
+00:03:01.110 --> 00:03:04.610
+Duas mensagens podem ser próximas no embedding e
+
+52
+00:03:04.610 --> 00:03:08.270
+mesmo assim não deveriam reaproveitar a mesma resposta.
+
+53
+00:03:08.730 --> 00:03:14.610
+Por exemplo, quero cancelar a minha assinatura e quero cancelar uma reunião.
+
+54
+00:03:14.930 --> 00:03:17.510
+Elas podem ter palavras parecidas,
+
+55
+00:03:17.510 --> 00:03:21.110
+mas são problemas completamente diferentes. Ou então,
+
+56
+00:03:21.170 --> 00:03:24.750
+uma mensagem pode parecer parecida com a outra, mas...
+
+57
+00:03:25.020 --> 00:03:27.880
+Tem um detalhe que muda ali a decisão.
+
+58
+00:03:27.940 --> 00:03:34.220
+Por isso o embedding não decide sozinho. Ele ajuda a encontrar candidatos.
+
+59
+00:03:34.340 --> 00:03:37.000
+A aplicação ainda precisa ter política.
+
+60
+00:03:37.260 --> 00:03:40.820
+Ela precisa ter um threshold. Ela precisa validar a versão do prompt,
+
+61
+00:03:40.980 --> 00:03:45.040
+a versão da regra, da capacidade no modelo. E dependendo do sistema,
+
+62
+00:03:45.100 --> 00:03:51.080
+outros contextos também. O embedding ajuda a dizer, olha, isso aqui parece próximo.
+
+63
+00:03:51.600 --> 00:03:57.140
+Mas a aplicação ainda precisa decidir se é seguro reutilizar. No capítulo,
+
+64
+00:03:57.220 --> 00:04:02.160
+nesse nosso capítulo, a gente vai utilizar embeddings de uma forma bem específica.
+
+65
+00:04:02.160 --> 00:04:05.220
+A gente não está nem entrando em regex ainda.
+
+66
+00:04:05.480 --> 00:04:07.720
+Essa distinção, inclusive, é bem importante.
+
+67
+00:04:08.060 --> 00:04:10.180
+No regex, a gente vai falar sobre isso.
+
+68
+00:04:10.280 --> 00:04:13.520
+Eu uso embeddings para buscar trechos de documentos.
+
+69
+00:04:13.870 --> 00:04:16.690
+ou conhecimento externo para montar um contexto e
+
+70
+00:04:16.690 --> 00:04:18.990
+chamar IA para gerar uma nova resposta.
+
+71
+00:04:19.350 --> 00:04:21.890
+Aqui no cache semântico, a pergunta é outra.
+
+72
+00:04:22.010 --> 00:04:25.550
+Eu quero saber se eu já respondi algo parecido
+
+73
+00:04:25.550 --> 00:04:28.770
+antes e se eu posso reaproveitar aquela resposta.
+
+74
+00:04:29.170 --> 00:04:33.390
+Então, a tecnologia começa a ser parecida,
+
+75
+00:04:33.410 --> 00:04:38.590
+mas a intenção arquitetural é completamente diferente. Nesse momento, guarda isso.
+
+76
+00:04:39.000 --> 00:04:41.300
+O modelo de embedding transforma texto em
+
+77
+00:04:41.300 --> 00:04:46.260
+vetor para permitir comparação por proximidade de significado.
+
+78
+00:04:46.320 --> 00:04:48.600
+Ele não gera a resposta final.
+
+79
+00:04:48.780 --> 00:04:53.880
+Ele cria uma representação que a aplicação pode usar para buscar,
+
+80
+00:04:54.080 --> 00:04:59.040
+para comparar, para gerar decisão em todos esses aspectos.
+
+81
+00:04:59.080 --> 00:05:00.100
+Então, na próxima aula,
+
+82
+00:05:00.220 --> 00:05:02.780
+a gente vai gerar embeddings de algumas mensagens
+
+83
+00:05:02.780 --> 00:05:04.400
+para ver isso acontecendo no código.
+
+84
+00:05:04.960 --> 00:05:08.860
+Ainda não vamos integrar tudo isso com um cache semântico. Primeiro,
+
+85
+00:05:08.860 --> 00:05:12.880
+a gente vai entender a chamada de modelo de embedding, ver o retorno,
+
+86
+00:05:12.960 --> 00:05:17.640
+ver a dimensão do vetor e separar bem isso de modelos
+
+87
+00:05:17.640 --> 00:05:20.540
+ali que a gente está acostumado a trabalhar em modelos de chat,
+
+88
+00:05:20.720 --> 00:05:23.200
+por exemplo. Ok? Então, vamos nessa.
+

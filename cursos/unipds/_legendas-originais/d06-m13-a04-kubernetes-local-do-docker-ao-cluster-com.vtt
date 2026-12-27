@@ -1,0 +1,802 @@
+WEBVTT
+
+00:00:08.000 --> 00:00:10.240
+Bom galera depois que a gente viu como
+
+00:00:10.240 --> 00:00:12.980
+que funciona o Docker a gente precisa entender
+
+00:00:13.040 --> 00:00:15.615
+como escalonar isso com o Kubernetes. Por que
+
+00:00:15.615 --> 00:00:17.615
+que 1 coisa está sempre junto com a
+
+00:00:17.615 --> 00:00:20.575
+outra? Há uns anos atrás, a gente tinha
+
+00:00:20.575 --> 00:00:23.775
+maneiras de escalonar pela própria Docker os nossos
+
+00:00:23.775 --> 00:00:27.135
+containers que era o falecido Docker Swarm, que
+
+00:00:27.135 --> 00:00:30.920
+ele era 1 orquesttador de containers, só que
+
+00:00:30.920 --> 00:00:34.360
+hoje em dia ele está depreciado, a galera
+
+00:00:34.360 --> 00:00:38.600
+praticamente não utiliza mais porque virou padrão utilizar
+
+00:00:38.600 --> 00:00:41.800
+o Kuberneth. A gente tem outras ferramentas de
+
+00:00:41.800 --> 00:00:44.945
+mercado que também fazem isso, que são das
+
+00:00:44.945 --> 00:00:47.365
+próprias nuvens então a gente tem o Ecs
+
+00:00:47.665 --> 00:00:53.025
+também que é o, e que que ele
+
+00:00:53.025 --> 00:00:55.985
+vem da AWS ali e que ele só
+
+00:00:55.985 --> 00:00:57.825
+funciona com o. Por que que a gente
+
+00:00:57.825 --> 00:01:00.579
+fala só com o Porque o Docker não
+
+00:01:00.579 --> 00:01:02.820
+é o único player de mercado que a
+
+00:01:02.820 --> 00:01:05.540
+gente tem pra rodar contêiner né, a gente
+
+00:01:05.540 --> 00:01:08.900
+tem contêinerdia, a gente tem que são espécies
+
+00:01:08.900 --> 00:01:11.540
+de concorrente do Docker, mas o Docker ele
+
+00:01:11.540 --> 00:01:13.905
+é muito muito muito popular ele ficou muito
+
+00:01:13.905 --> 00:01:16.225
+disseminado entre a galera de TI, então ele
+
+00:01:16.225 --> 00:01:21.664
+é praticamente sei lá o obrigatório o requisito
+
+00:01:21.664 --> 00:01:22.420
+quando a gente fala de contêiner é igual
+
+00:01:22.420 --> 00:01:22.491
+sei lá quando a gente fala barbear né
+
+00:01:22.491 --> 00:01:23.205
+lâmina de barbear a gente fala de let
+
+00:01:29.439 --> 00:01:29.739
+de barbear, a gente fala gilete. Então assim,
+
+00:01:29.739 --> 00:01:32.520
+já ficou tão embutida a questão do contêiner
+
+00:01:32.520 --> 00:01:34.906
+ser docker e do docker ser contêiner que
+
+00:01:34.906 --> 00:01:36.826
+é muito raro você ver as pessoas falando
+
+00:01:36.826 --> 00:01:41.295
+de outros contêiner mas existe, tá? Que é
+
+00:01:41.295 --> 00:01:43.795
+como eu falei pode me em contêiner de,
+
+00:01:43.855 --> 00:01:46.175
+só que esse CCS por exemplo ele só
+
+00:01:46.175 --> 00:01:49.375
+roda o. E aí o também ele só
+
+00:01:49.375 --> 00:01:52.515
+escalonava contêiner docker porque óbvio ele era da,
+
+00:01:53.055 --> 00:01:55.570
+mas hoje em dia né o grande que
+
+00:01:55.570 --> 00:01:58.869
+a gente tem de contêiner é o Kubernetes.
+
+00:01:59.250 --> 00:02:01.250
+E aí a gente tem 1 imagem que
+
+00:02:01.250 --> 00:02:04.770
+eu sempre uso religiosamente pra explicar o que
+
+00:02:04.770 --> 00:02:07.590
+que é Kubernetes, que vem da própria documentação
+
+00:02:07.810 --> 00:02:10.985
+oficial do Kubernetes que é muito bem escrita
+
+00:02:11.044 --> 00:02:14.525
+principalmente pela galera brasileira, o Edson faz 1
+
+00:02:14.525 --> 00:02:17.605
+trabalho sensacional aí, e que é a parte
+
+00:02:17.605 --> 00:02:21.605
+de de componentes do Kubernetes né? E aí
+
+00:02:21.605 --> 00:02:23.569
+ele vai falar 1 pouco sobre control plane
+
+00:02:23.569 --> 00:02:27.010
+sobre sobre sobre cu bilhet etcétera, ele também
+
+00:02:27.010 --> 00:02:29.810
+mostra tudo aqui dentro das entranhas do que
+
+00:02:29.810 --> 00:02:31.569
+que Kubernetes então por isso que eu gosto
+
+00:02:31.569 --> 00:02:33.830
+de explicar né? O que que é então
+
+00:02:34.209 --> 00:02:37.110
+orquestrar 1 contêiner? A gente tem ali contêineres
+
+00:02:38.194 --> 00:02:40.355
+mas como eu falei na aula anterior a
+
+00:02:40.355 --> 00:02:42.995
+gente precisa sei lá atender 1 demanda de
+
+00:02:42.995 --> 00:02:46.114
+1000 por 2º, 10000 por 2º, ah estou
+
+00:02:46.114 --> 00:02:49.575
+numa black friday, tem 100000 pessoas acessando o
+
+00:02:49.575 --> 00:02:52.435
+meu site, meu ecommerce ao mesmo tempo. Como
+
+00:02:52.435 --> 00:02:55.370
+eu gerencio essa quantidade de tráfego de 1
+
+00:02:55.370 --> 00:02:58.010
+maneira que todo mundo vai sair feliz, que
+
+00:02:58.010 --> 00:03:00.010
+não vai ter lentidão, o site não vai
+
+00:03:00.010 --> 00:03:02.350
+cair, todo mundo vai fazer o o checkout
+
+00:03:02.410 --> 00:03:06.010
+da compra, etcétera. Bom, a gente vai utilizar
+
+00:03:06.010 --> 00:03:08.415
+1 escalonador de contêiner que vai, no caso
+
+00:03:08.415 --> 00:03:10.555
+se a gente usa contêiner na infra né?
+
+00:03:10.694 --> 00:03:13.814
+Pra entender ele vai ouvir a demanda e
+
+00:03:13.814 --> 00:03:16.614
+através dessa demanda que ele está escutando ele
+
+00:03:16.614 --> 00:03:18.614
+vai entender se a gente tem que aumentar
+
+00:03:18.614 --> 00:03:21.814
+a quantidade de infra ou reduzir né? E
+
+00:03:21.814 --> 00:03:23.900
+aí a gente tem então 1 conceito que
+
+00:03:23.900 --> 00:03:26.060
+é os nós que é muito parecido com
+
+00:03:26.060 --> 00:03:27.760
+os nós que a gente tem das máquinas
+
+00:03:27.900 --> 00:03:30.940
+virtuais, mas dentro desses nós é que ficam
+
+00:03:30.940 --> 00:03:33.820
+os né? Que eles vão ficar aqui dentro
+
+00:03:33.820 --> 00:03:37.260
+né talvez tenha 1 imagem melhor aqui pra
+
+00:03:37.260 --> 00:03:40.254
+falar estritamente sobre isso, aqui olha tem essa
+
+00:03:40.254 --> 00:03:42.754
+imagem aqui, então a gente tem 1 nó
+
+00:03:42.814 --> 00:03:44.334
+e dentro tem o que a gente chama
+
+00:03:44.334 --> 00:03:47.155
+de pod o pod é a menor unidade
+
+00:03:47.215 --> 00:03:49.454
+de 1 cluster então é o mínimo do
+
+00:03:49.454 --> 00:03:51.394
+mínimo que o cluster vai ter de infraestrutura
+
+00:03:51.534 --> 00:03:53.570
+ali de tamanho é 1 caixinha, não sei
+
+00:03:53.570 --> 00:03:56.130
+se vocês estão ligado àquelas bonecas russas, as
+
+00:03:56.130 --> 00:03:58.370
+matruscas, aí você tem a boneca menor e
+
+00:03:58.370 --> 00:03:59.970
+você bota e a boneca 1 pouquinho maior,
+
+00:03:59.970 --> 00:04:01.090
+daí eu vou botar a boneca 1 pouquinho
+
+00:04:01.090 --> 00:04:04.370
+maior, então, o é aquela menor menor bonequinha
+
+00:04:04.370 --> 00:04:07.965
+que você pode ter, e aí aquela boneca
+
+00:04:07.965 --> 00:04:10.605
+de 1 tamanho razoável, não é nem a
+
+00:04:10.605 --> 00:04:12.945
+última, mas também não é a a 1º,
+
+00:04:13.405 --> 00:04:15.565
+é o nó, né? Porque o nó ele
+
+00:04:15.565 --> 00:04:18.605
+pode carregar vários né? Isso de acordo com
+
+00:04:18.605 --> 00:04:21.370
+a quantidade de infraestrutura que ele tem, então
+
+00:04:21.370 --> 00:04:24.130
+dependendo do tamanho de CPU, de memória que
+
+00:04:24.130 --> 00:04:27.430
+ele tem, ele vai ter 1 certa capacidade
+
+00:04:28.290 --> 00:04:32.230
+de que ele pode acolher dentro desse nó,
+
+00:04:32.370 --> 00:04:34.610
+beleza? E dentro do a gente tem o
+
+00:04:34.610 --> 00:04:36.975
+contêiner. Então por que que 1 pode pode
+
+00:04:36.975 --> 00:04:39.535
+carregar mais de 1 contêiner? Porque a gente
+
+00:04:39.535 --> 00:04:42.015
+tem 1 outro conceito que é interessante interessante
+
+00:04:42.015 --> 00:04:43.855
+a gente estar falando aqui que é o
+
+00:04:43.855 --> 00:04:48.349
+de. O que que é o? Então isso
+
+00:04:48.349 --> 00:04:50.590
+aqui eu estou pegando qualquer aplicação, tá? Eu
+
+00:04:50.590 --> 00:04:51.710
+não sei nem muito bem do que se
+
+00:04:51.710 --> 00:04:53.650
+trata, mas vai dar para explicar de boa.
+
+00:04:54.110 --> 00:04:56.669
+Eu tenho o e dentro eu tenho 2
+
+00:04:56.669 --> 00:04:59.229
+contêineres. Geralmente isso é muito utilizado para a
+
+00:04:59.229 --> 00:05:01.925
+galera que trabalha com micro serviços ou então
+
+00:05:01.925 --> 00:05:04.664
+que trabalha com aplicações que precisam de monitoramento.
+
+00:05:05.205 --> 00:05:07.205
+Você tem 1 aplicação que é a aplicação
+
+00:05:07.205 --> 00:05:09.764
+principal que está dentro do contêiner 1, então
+
+00:05:09.764 --> 00:05:12.245
+tem ali né a própria imagem fala app
+
+00:05:12.245 --> 00:05:15.260
+contêiner, mas eu tenho 1 2º 1 2º
+
+00:05:15.320 --> 00:05:17.160
+contêiner que por isso que é side carne
+
+00:05:17.160 --> 00:05:19.560
+ele é 1 associado ali né ele tá
+
+00:05:19.560 --> 00:05:22.440
+taxado ele tá ali do lado escutando essa
+
+00:05:22.440 --> 00:05:24.600
+aplicação principal que tá no contêiner 1 mas
+
+00:05:24.600 --> 00:05:27.080
+ele é o contêiner 2 e ele só
+
+00:05:27.080 --> 00:05:30.835
+serve para pegar metadados fazer observabilidade, pra entender
+
+00:05:30.835 --> 00:05:32.435
+o que que está acontecendo de bom e
+
+00:05:32.435 --> 00:05:34.755
+de ruim naquele contêiner 1 que é o
+
+00:05:34.755 --> 00:05:37.635
+contêiner principal. E aí a gente trabalha muito
+
+00:05:37.635 --> 00:05:41.095
+com esses contêinerzinhos de sidecar pra mandar métrica
+
+00:05:41.235 --> 00:05:44.860
+pra ambiente de observabilidade, pra entender se 1
+
+00:05:44.860 --> 00:05:47.300
+aplicação está estável, se 1 aplicação caiu e
+
+00:05:47.300 --> 00:05:49.060
+assim por diante mas dá pra fazer outras
+
+00:05:49.060 --> 00:05:52.180
+coisas também. Às vezes 1 sidecar ele prepara
+
+00:05:52.180 --> 00:05:54.740
+o contêiner principal, depois ele morre, a gente
+
+00:05:54.740 --> 00:05:58.555
+chama isso de né enfim, mas, enfim, é
+
+00:05:58.555 --> 00:06:00.474
+só pra dizer que 1 pode pode ter
+
+00:06:00.474 --> 00:06:03.115
+2 contêineres né? Mas ele pode ter só
+
+00:06:03.115 --> 00:06:05.194
+1 também, e está tudo bem inclusive é
+
+00:06:05.194 --> 00:06:06.474
+o que a gente vai fazer hoje, o
+
+00:06:06.474 --> 00:06:08.634
+pode só vai ter 1 contêiner pra não
+
+00:06:08.634 --> 00:06:11.435
+dificultar muito a cabeça de vocês. Além disso
+
+00:06:11.435 --> 00:06:13.750
+né, além do nota e os que vão
+
+00:06:13.750 --> 00:06:16.470
+ter as nossas aplicações ali dentro, ele tem
+
+00:06:16.470 --> 00:06:20.010
+algumas ferramentinhas pra entender ali se a capacidade
+
+00:06:20.230 --> 00:06:22.310
+está esgotada, se não está, se tem que
+
+00:06:22.310 --> 00:06:25.155
+criar outro nó e etcétera, que é o
+
+00:06:25.155 --> 00:06:27.956
+cuboilete. O cuboilete ele vai ser responsável por
+
+00:06:27.956 --> 00:06:30.757
+ouvir em relação ao nó, então ele vai
+
+00:06:30.757 --> 00:06:33.558
+entender se aquele nó tem capacidade suficiente para
+
+00:06:33.558 --> 00:06:36.359
+atender mais podes, se ele precisa balancear aquele
+
+00:06:36.359 --> 00:06:38.940
+nó ou então se pô não tem nenhum
+
+00:06:38.940 --> 00:06:41.180
+pode aqui então eu posso deletar esse nó
+
+00:06:41.180 --> 00:06:43.840
+né porque senão é 1 recurso ali vazio
+
+00:06:44.220 --> 00:06:46.460
+pesadão dentro de 1 cluster mais que ninguém
+
+00:06:46.460 --> 00:06:49.740
+tá usando então ele gerencia os nós por
+
+00:06:49.740 --> 00:06:52.155
+si só A gente tem o kproxy né
+
+00:06:52.155 --> 00:06:54.315
+que é o kubiproxy, que ele é a
+
+00:06:54.315 --> 00:06:56.395
+nossa internet dentro do cluster então ele vai
+
+00:06:56.395 --> 00:07:02.075
+fazer os roteamentos, kó nó, pode, pode e
+
+00:07:02.075 --> 00:07:04.795
+etcétera né? E a gente tem também o
+
+00:07:04.795 --> 00:07:06.930
+kubiskedler, o que que é o cubo skedler?
+
+00:07:07.230 --> 00:07:11.150
+É quem vai fazer essa ligação entre o
+
+00:07:11.150 --> 00:07:13.150
+pó e o nó, né? E isso depende
+
+00:07:13.150 --> 00:07:15.310
+de várias coisas como eu falei, depende de
+
+00:07:15.310 --> 00:07:18.745
+capacidade, depende também de entender por exemplo, às
+
+00:07:18.745 --> 00:07:21.085
+vezes tem 1 nó que ele está categorizado,
+
+00:07:21.385 --> 00:07:23.085
+a gente fala que o nó está laibelado
+
+00:07:23.465 --> 00:07:27.305
+né? Porque vem de né? Mas assim, a
+
+00:07:27.305 --> 00:07:31.885
+gente coloca 1 categoria sei lá nó, 0
+
+00:07:31.945 --> 00:07:35.190
+2. Ah todos os pods 0 1 não
+
+00:07:35.190 --> 00:07:37.510
+podem ir pro nó 0 2, então a
+
+00:07:37.510 --> 00:07:40.150
+gente faz isso. Então de acordo com quem
+
+00:07:40.150 --> 00:07:42.570
+a gente chama de filtragens e de também,
+
+00:07:43.510 --> 00:07:47.705
+o ele vai definir se o pode deve
+
+00:07:47.764 --> 00:07:50.445
+e pode ir pra aquele nó ou não,
+
+00:07:50.445 --> 00:07:52.725
+né? Às vezes ele não pode porque o
+
+00:07:52.725 --> 00:07:55.445
+nó não tem mais capacidade, às vezes ele
+
+00:07:55.445 --> 00:07:58.645
+não pode porque tem capacidade mas aquele nó
+
+00:07:58.645 --> 00:08:02.290
+foi ali pra não receber que estão com
+
+00:08:02.670 --> 00:08:04.670
+metadado tipo tal, né? Isso é o que
+
+00:08:04.670 --> 00:08:07.730
+eu estou estudando no meu doutorado. Então assim,
+
+00:08:08.350 --> 00:08:11.230
+esse tipo de cálculo que o faz pra
+
+00:08:11.230 --> 00:08:13.470
+saber se o pode vai entrar naquele nó
+
+00:08:13.470 --> 00:08:14.985
+ou se ele vai para 1 outro. O
+
+00:08:14.985 --> 00:08:18.085
+cubiscarer padrão ele trabalha com conceito de first
+
+00:08:18.085 --> 00:08:19.785
+fit, então o que que ele vai fazer?
+
+00:08:19.785 --> 00:08:21.885
+Ele vai catar o 1º nó da fila.
+
+00:08:22.185 --> 00:08:24.905
+Tata guiado? Não está. Tem espaço? Então entra
+
+00:08:24.905 --> 00:08:27.598
+aí, ele vai socar igual o busão 6
+
+00:08:27.598 --> 00:08:29.465
+hora da manhã e aí a galera vai
+
+00:08:29.465 --> 00:08:31.540
+entrando, ele não vai, ai, só quer, vai
+
+00:08:31.640 --> 00:08:35.520
+socando isso aí. Mas, tem situações em que
+
+00:08:35.520 --> 00:08:38.740
+você pode inclusive mudar essa maneira do cubeskedler
+
+00:08:39.039 --> 00:08:41.360
+assinar lá entre pod e a nó, beleza?
+
+00:08:41.360 --> 00:08:43.120
+E aí a gente tem uns plugins pra
+
+00:08:43.120 --> 00:08:44.240
+isso e isso também é 1 coisa que
+
+00:08:44.240 --> 00:08:46.425
+eu estou estudando, mas é 1 coisa bem
+
+00:08:46.584 --> 00:08:48.745
+interessante. A gente tem outras coisinhas né só
+
+00:08:48.745 --> 00:08:50.665
+pra não ficar preso nisso né, a gente
+
+00:08:50.665 --> 00:08:53.305
+tem 0ETCD que a gente sempre fala que
+
+00:08:53.305 --> 00:08:55.785
+tudo no Kubernetes é efêmero né, nasceu pra
+
+00:08:55.785 --> 00:08:58.665
+morrer assim como no docker então a gente
+
+00:08:58.665 --> 00:08:59.385
+não pode guardar dados que têm que ser
+
+00:08:59.385 --> 00:09:03.660
+persistentes em endócrino e em Kubernetes. Se a
+
+00:09:03.660 --> 00:09:05.900
+gente quer guardar 1 dado que precisa ser
+
+00:09:05.900 --> 00:09:08.140
+salvo, e que a gente não pode perder,
+
+00:09:08.140 --> 00:09:09.980
+a gente precisa colocar isso dentro de 1
+
+00:09:09.980 --> 00:09:12.405
+banco de dados, mas o Kubernetes ele tem
+
+00:09:12.485 --> 00:09:15.845
+1 pequeno banquinho de persistência ali de dados
+
+00:09:15.845 --> 00:09:18.185
+que é o EtcD que tem as informações
+
+00:09:18.405 --> 00:09:21.125
+cruciais dele. Então ali você vai ter por
+
+00:09:21.125 --> 00:09:25.225
+exemplo a versão dele, certificados ali de acesso,
+
+00:09:25.365 --> 00:09:29.320
+de autoridade, né a versão, nome, todo tipo
+
+00:09:29.320 --> 00:09:31.720
+de informação que é crucial pro cluster entender
+
+00:09:31.720 --> 00:09:36.360
+quem ele é e os acessos também. Então
+
+00:09:36.360 --> 00:09:39.320
+isso é o acesso da do Kubernetes até
+
+00:09:39.320 --> 00:09:42.345
+a da nuvem, então ali vão ter as
+
+00:09:42.405 --> 00:09:44.485
+configurações, ah se 1 se é 1 EKS
+
+00:09:44.485 --> 00:09:48.265
+ou seja, o Kubernetes da Amazon, aí funciona
+
+00:09:48.325 --> 00:09:50.565
+de 1 maneira assim. Não muda o que
+
+00:09:50.565 --> 00:09:53.845
+que é o Kubernetes mas algumas parametrizações, algumas
+
+00:09:53.845 --> 00:09:56.639
+configurações mudam 1 pouquinho ali porque está numa
+
+00:09:56.639 --> 00:09:59.360
+nuvem diferente, ah é 1 GKE, é 1
+
+00:09:59.360 --> 00:10:02.079
+Kubernetes da Google, é 1 pouquinho diferente, é
+
+00:10:02.079 --> 00:10:05.200
+1 Kubernetes da da da Egio né que
+
+00:10:05.200 --> 00:10:07.060
+se eu não me engano é 0AKE né?
+
+00:10:07.200 --> 00:10:10.445
+E assim por diante, né? A gente tem
+
+00:10:10.625 --> 00:10:12.985
+o que ele é generalista né? Então ele
+
+00:10:12.985 --> 00:10:15.705
+vai controlar ali dentro do cluster as funções
+
+00:10:15.705 --> 00:10:20.265
+essenciais, e, basicamente isso e o né que
+
+00:10:20.265 --> 00:10:24.205
+é basicamente o código fonte ali do Kubernetes
+
+00:10:24.345 --> 00:10:29.790
+como como ele está funcionando e entranhado ali
+
+00:10:29.790 --> 00:10:32.190
+em 1 código em, tá? Bom, eu já
+
+00:10:32.190 --> 00:10:33.870
+dei 1 bom resumo aí do que que
+
+00:10:33.870 --> 00:10:36.610
+é então eu vou mostrar agora pra vocês
+
+00:10:36.750 --> 00:10:39.385
+sobre o. O que que é o mini
+
+00:10:39.385 --> 00:10:41.865
+clube? O mini clube ele é, assim como
+
+00:10:41.865 --> 00:10:44.585
+o que é o Kubernetes em docker, 1
+
+00:10:44.585 --> 00:10:47.705
+maneira de você testar localmente Kubernetes até porque
+
+00:10:47.705 --> 00:10:49.545
+a gente sabe que o Kubernetes por si
+
+00:10:49.545 --> 00:10:52.540
+só, ele é maçante, ele é pesado, se
+
+00:10:52.540 --> 00:10:56.140
+você quiser subir numa cloud dependendo é caro,
+
+00:10:56.140 --> 00:10:59.040
+né? A gente já falou numas aulas anteriores
+
+00:10:59.180 --> 00:11:02.960
+sobre sobre cupons de desconto do da Google,
+
+00:11:03.820 --> 00:11:06.220
+300 dólares pra usar em tanto tempo, mas
+
+00:11:06.220 --> 00:11:08.595
+isso é 1 coisa não dá pra garantir
+
+00:11:08.595 --> 00:11:11.475
+muito né então assim, chegando AGCP que tem
+
+00:11:11.475 --> 00:11:14.195
+os 300 dólares e aí você sobe 1
+
+00:11:14.195 --> 00:11:16.035
+e aí você deleta 1, 2 dias depois
+
+00:11:16.035 --> 00:11:18.915
+e está suave, 1 w s com é
+
+00:11:18.915 --> 00:11:21.735
+mais difícil de dimensionar isso. Então a chance
+
+00:11:21.980 --> 00:11:24.700
+de você subir 1 e depois você passar
+
+00:11:24.700 --> 00:11:27.420
+raiva com custo é muito grande. Então é
+
+00:11:27.420 --> 00:11:30.140
+melhor pra você, quando for testar na nuvem
+
+00:11:30.140 --> 00:11:33.360
+levar algo mais pronto, mais enxuto pra nuvem.
+
+00:11:33.500 --> 00:11:35.635
+E como você faz isso? Trabalhando o máximo
+
+00:11:35.635 --> 00:11:38.195
+que você puder localmente. E aí tem essas
+
+00:11:38.195 --> 00:11:40.755
+ferramentinhas que emulam pro Berneth local que é
+
+00:11:40.755 --> 00:11:43.155
+o mini clube e aí você pode trabalhar
+
+00:11:43.155 --> 00:11:45.635
+com mais 1 tipo de contêiner runtime, você
+
+00:11:45.635 --> 00:11:48.240
+pode trabalhar com docker e com outros, até
+
+00:11:48.320 --> 00:11:51.440
+com máquina virtual, e você pode trabalhar com
+
+00:11:51.440 --> 00:11:53.760
+que é Kubernetes em, então você só trabalha
+
+00:11:53.760 --> 00:11:56.399
+com o contêiner da, beleza? O nome já
+
+00:11:56.399 --> 00:11:59.200
+até diz, né? Então, padrão de mercado é
+
+00:11:59.200 --> 00:12:01.760
+a ferramenta mais utilizada para aprendizado e testes
+
+00:12:01.760 --> 00:12:04.555
+locais de realmente a galera usa mini clube
+
+00:12:04.555 --> 00:12:06.075
+à rodo então vai ser bem legal vocês
+
+00:12:06.075 --> 00:12:09.935
+verem aqui. Roda levemente dentro do seu desktop
+
+00:12:11.195 --> 00:12:13.295
+então, é muito tranquilo de usar a mini
+
+00:12:13.515 --> 00:12:15.195
+clube. Eu já vou usar como se vocês
+
+00:12:15.195 --> 00:12:18.830
+tivessem instalado o mini clube, mas depois eu
+
+00:12:18.830 --> 00:12:21.150
+vou passar a documentação oficial para vocês darem
+
+00:12:21.150 --> 00:12:24.110
+1 olhada. Ele tem 1 interface gráfica nativa
+
+00:12:24.110 --> 00:12:27.010
+para poder visualizar, agentes etcétera.

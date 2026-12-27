@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:02.120
+Olá pessoal, tudo bem?
+
+2
+00:00:02.220 --> 00:00:07.160
+No vídeo anterior a gente separou uma parte importante de Capability,
+
+3
+00:00:07.180 --> 00:00:10.780
+uma parte de capacidade dentro da ideia de AI Gateway,
+
+4
+00:00:10.900 --> 00:00:12.520
+que é a parte de compatibilidade.
+
+5
+00:00:12.680 --> 00:00:14.640
+Agora a gente vai olhar para uma ferramenta
+
+6
+00:00:14.640 --> 00:00:16.920
+que implementa muito bem essa primeira etapa,
+
+7
+00:00:16.960 --> 00:00:18.280
+que é o LightLLM.
+
+8
+00:00:18.400 --> 00:00:21.160
+E aqui eu quero que você enxergue o LightLLM
+
+9
+00:00:21.160 --> 00:00:24.140
+do jeito certo dentro dessa nossa sequência,
+
+10
+00:00:24.180 --> 00:00:25.800
+dessa nossa linha de raciocínio.
+
+11
+00:00:25.970 --> 00:00:29.990
+Ele não entra nesse módulo como mais uma biblioteca para chamar IA.
+
+12
+00:00:30.230 --> 00:00:33.550
+Também ele não entra como uma resposta final para todos os
+
+13
+00:00:33.550 --> 00:00:36.030
+problemas arquiteturais que a gente vai ter que discutir.
+
+14
+00:00:36.070 --> 00:00:38.910
+Ele entra como um primeiro passo prático para tirar
+
+15
+00:00:38.910 --> 00:00:42.230
+a aplicação do acoplamento direto com os providers. Ou seja...
+
+16
+00:00:42.500 --> 00:00:45.800
+O LightLLM nos ajuda a sair daquele cenário onde cada
+
+17
+00:00:45.800 --> 00:00:48.400
+integração conhece de mais um provider que está chamando.
+
+18
+00:00:48.500 --> 00:00:52.320
+A aplicação deixa de depender tanto do SDK específico,
+
+19
+00:00:52.320 --> 00:00:54.820
+do formato específico e da parte,
+
+20
+00:00:54.860 --> 00:00:58.100
+da diferença de integração entre os modelos. Então,
+
+21
+00:00:58.160 --> 00:01:01.280
+esse que é o papel dele nesse momento. Então,
+
+22
+00:01:01.340 --> 00:01:05.440
+ele cria uma interface mais comum para as chamadas de AI e por baixo...
+
+23
+00:01:05.580 --> 00:01:07.760
+ele faz a tradução para o provider real.
+
+24
+00:01:07.900 --> 00:01:10.740
+Então, quando você troca ou compara modelos,
+
+25
+00:01:10.740 --> 00:01:12.940
+a mudança tende a ficar muito mais controlada.
+
+26
+00:01:13.100 --> 00:01:17.360
+Mas o mais importante aqui é entender o posicionamento arquitetural.
+
+27
+00:01:17.700 --> 00:01:22.840
+O LightLLM pode aparecer em dois formatos. O primeiro é como SDK,
+
+28
+00:01:23.180 --> 00:01:26.900
+rodando dentro da nossa própria aplicação. Nesse caso,
+
+29
+00:01:26.980 --> 00:01:29.540
+ele funciona como uma camada local de compatibilidade.
+
+30
+00:01:29.660 --> 00:01:31.980
+A aplicação ainda carrega a dependência,
+
+31
+00:01:32.060 --> 00:01:35.140
+ainda executa a chamada a partir do próprio código,
+
+32
+00:01:35.300 --> 00:01:39.080
+mas já não conversa diretamente com cada SDK de provider.
+
+33
+00:01:39.400 --> 00:01:41.940
+E esse é o caminho mais simples para a gente começar.
+
+34
+00:01:42.560 --> 00:01:46.470
+Agora... O segundo formato é como proxy. Nesse caso,
+
+35
+00:01:46.550 --> 00:01:49.590
+o LightLLM roda como um serviço separado.
+
+36
+00:01:49.650 --> 00:01:52.910
+A aplicação passa a chamar esse serviço via HTTP e
+
+37
+00:01:52.910 --> 00:01:56.090
+aí começa a se aproximar mais de uma AI Gateway,
+
+38
+00:01:56.310 --> 00:01:58.810
+porque ele deixa de ser apenas uma dependência local
+
+39
+00:01:58.810 --> 00:02:01.270
+e passa a ser uma fronteira centralizada.
+
+40
+00:02:01.510 --> 00:02:04.910
+E essa diferença vai guiar a gente bastante nos próximos vídeos.
+
+41
+00:02:05.590 --> 00:02:10.930
+Primeiro, a gente tem que olhar o LightLLM como SDK. Então, a pergunta aqui é...
+
+42
+00:02:11.060 --> 00:02:15.060
+O que eu ganho quando o LightLLM dentro da minha aplicação vai me ajudar,
+
+43
+00:02:15.180 --> 00:02:17.260
+ou seja, sem criar uma infraestrutura nova?
+
+44
+00:02:17.480 --> 00:02:21.620
+E depois a gente vai olhar o LightLLM como um proxy e a pergunta muda.
+
+45
+00:02:21.640 --> 00:02:25.280
+O que acontece quando essa camada sai da aplicação e
+
+46
+00:02:25.280 --> 00:02:28.570
+vira um ponto central para várias chamadas de IA? Então,
+
+47
+00:02:28.850 --> 00:02:32.450
+essa sequência é importante porque evita ali uma bela de uma confusão.
+
+48
+00:02:32.510 --> 00:02:34.330
+Então, se eu uso o LightLLM como SDK,
+
+49
+00:02:34.590 --> 00:02:38.570
+eu melhoro a integração local. Se eu uso o LightLLM como proxy,
+
+50
+00:02:38.770 --> 00:02:42.050
+eu começo a criar uma camada compartilhada de acesso.
+
+51
+00:02:42.370 --> 00:02:44.710
+E se eu preciso de regras específicas de produto,
+
+52
+00:02:44.970 --> 00:02:47.050
+como fallback semântico, degradação,
+
+53
+00:02:47.130 --> 00:02:49.610
+revisão humana ou decisões de caso de uso,
+
+54
+00:02:49.770 --> 00:02:52.410
+aí a gente já entra num outro nível de arquitetura.
+
+55
+00:02:53.360 --> 00:02:55.040
+O grande ponto desse vídeo aqui é simples,
+
+56
+00:02:55.240 --> 00:02:57.580
+o LightLLM é a primeira ferramenta que a gente
+
+57
+00:02:57.580 --> 00:03:00.420
+vai usar para materializar essa ideia de compatibilidade,
+
+58
+00:03:00.420 --> 00:03:04.840
+mas também ele não fecha toda a nossa conversa sobre AI Gateway,
+
+59
+00:03:04.960 --> 00:03:06.920
+mas no final das contas ele vai aí criar uma
+
+60
+00:03:06.920 --> 00:03:08.800
+base muito boa para a gente conseguir avançar,
+
+61
+00:03:08.860 --> 00:03:10.720
+beleza? Então, vamos nessa!
+

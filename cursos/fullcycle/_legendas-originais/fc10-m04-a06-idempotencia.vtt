@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:03.960
+Nesta aula, nós vamos falar sobre o conceito de idempotência.
+
+2
+00:00:05.160 --> 00:00:08.900
+É uma palavra que vem lá da matemática, um conceito que vem da matemática,
+
+3
+00:00:08.960 --> 00:00:12.540
+mas que nós aplicamos na área de desenvolvimento de aplicações.
+
+4
+00:00:12.720 --> 00:00:16.480
+É algo muito importante na hora que nós estamos desenvolvendo,
+
+5
+00:00:16.630 --> 00:00:21.130
+porque ela garante que algo que pode ser
+
+6
+00:00:21.130 --> 00:00:24.330
+executado n vezes vai produzir o mesmo resultado.
+
+7
+00:00:24.430 --> 00:00:28.050
+Então, nós garantimos a consistência daquela operação.
+
+8
+00:00:28.940 --> 00:00:33.260
+Se eu tenho uma fatura, por exemplo, ela só pode ter um reembolso.
+
+9
+00:00:33.320 --> 00:00:35.880
+Então, imagine que você tem uma API REST e
+
+10
+00:00:37.770 --> 00:00:41.390
+o endpoint que vai receber essa solicitação de reembolso. Então,
+
+11
+00:00:41.410 --> 00:00:43.690
+você vai lá e tem o reembolso feito.
+
+12
+00:00:44.570 --> 00:00:47.250
+Mas, e se eu chamar mais 10 vezes?
+
+13
+00:00:48.190 --> 00:00:50.730
+Pode ser de forma sequencial ou simultânea.
+
+14
+00:00:51.430 --> 00:00:56.310
+A ideia da idempotência é que essa fatura vai continuar com um reembolso só.
+
+15
+00:00:56.920 --> 00:01:00.340
+E aí você vai escolher como retornar esse aviso,
+
+16
+00:01:00.360 --> 00:01:04.340
+seja ele por um erro ou seja apenas por um aviso convencional.
+
+17
+00:01:04.340 --> 00:01:07.700
+O ponto é que no banco de dados ou qualquer
+
+18
+00:01:07.700 --> 00:01:10.760
+coisa que esteja conectado com o nosso sistema,
+
+19
+00:01:10.980 --> 00:01:15.530
+não vai ter nenhuma mudança de estado, não vai ter nenhuma alteração.
+
+20
+00:01:15.750 --> 00:01:20.870
+Nós vamos ter todos os dispositivos para checar se aquela operação já foi feita.
+
+21
+00:01:21.170 --> 00:01:26.310
+Não vai ser possível duplicar um reembolso, um saque,
+
+22
+00:01:26.740 --> 00:01:29.300
+um depósito ou qualquer coisa que traria
+
+23
+00:01:29.300 --> 00:01:32.840
+consequências catastróficas para o nosso projeto.
+
+24
+00:01:33.020 --> 00:01:36.440
+Existem várias formas de fazer essa idempotência.
+
+25
+00:01:36.640 --> 00:01:37.760
+Através de locks,
+
+26
+00:01:37.980 --> 00:01:40.780
+estamos falando aqui mais especificamente em nível de banco de dados,
+
+27
+00:01:41.120 --> 00:01:45.660
+um lock pessimista permite que você trave a tabela ou banco de dados,
+
+28
+00:01:45.840 --> 00:01:50.340
+então somente quem estiver manipulando, escrevendo, pode fazer a operação,
+
+29
+00:01:50.360 --> 00:01:51.540
+os outros vão ter que esperar.
+
+30
+00:01:52.100 --> 00:01:55.240
+O lock otimista não tem o travamento em nível técnico no banco,
+
+31
+00:01:55.380 --> 00:01:59.780
+mas a gente faz em nível da aplicação. Tem o lock distribuído,
+
+32
+00:01:59.840 --> 00:02:03.900
+que normalmente se usa um sistema de cache para que você trave
+
+33
+00:02:03.900 --> 00:02:08.160
+um valor e todo mundo fique esperando até que aquele valor seja desbloqueado.
+
+34
+00:02:08.820 --> 00:02:10.680
+Podemos usar condicionais.
+
+35
+00:02:12.030 --> 00:02:15.250
+É basicamente fiel. Se eu estou fazendo um reembolso,
+
+36
+00:02:15.270 --> 00:02:17.730
+a primeira coisa que eu deveria fazer é verificar se
+
+37
+00:02:17.730 --> 00:02:19.230
+eu tenho esse reembolso no banco de dados.
+
+38
+00:02:19.590 --> 00:02:25.490
+Se caso tiver, então... nós já não executamos nada, já devolvemos a resposta.
+
+39
+00:02:26.910 --> 00:02:29.530
+Com chaves de unicidade também em banco de dados,
+
+40
+00:02:29.850 --> 00:02:32.630
+quando usamos os IDs, chaves primárias,
+
+41
+00:02:32.630 --> 00:02:34.530
+índices, constraints, unique,
+
+42
+00:02:34.890 --> 00:02:41.170
+nós garantimos que aquele valor não possa ser duplicado na tabela.
+
+43
+00:02:41.510 --> 00:02:44.870
+Isso garante que se eu tento fazer algo duplicado,
+
+44
+00:02:44.870 --> 00:02:46.890
+esse registro, eu não vou conseguir,
+
+45
+00:02:47.130 --> 00:02:50.950
+meu banco de dados vai ter um erro. Então, temos outros...
+
+46
+00:02:51.480 --> 00:02:52.780
+Outras N formas,
+
+47
+00:02:53.040 --> 00:02:55.180
+e nós não estamos aqui justamente para poder
+
+48
+00:02:55.180 --> 00:02:59.070
+falar como você vai implementar a idempotência,
+
+49
+00:02:59.170 --> 00:03:04.950
+mas a questão é que você entenda que nós podemos fazer a idempotência, que
+
+50
+00:03:06.170 --> 00:03:11.330
+vai garantir esse mesmo resultado quando nós estamos processando a operação
+
+51
+00:03:12.770 --> 00:03:17.010
+Naquele processo, ou
+
+52
+00:03:18.450 --> 00:03:24.800
+De forma a garantir a idempotência em processamento.
+
+53
+00:03:29.870 --> 00:03:36.580
+Vários estão tentando fazer o reembolso ao mesmo tempo de uma fatura.
+
+54
+00:03:36.740 --> 00:03:43.630
+Então somente um pode processar e os outros vão dar um erro ou vão
+
+55
+00:03:43.630 --> 00:03:49.600
+ter uma resposta de que o reembolso já foi emitido ou que ele está sendo emitido.
+
+56
+00:03:51.690 --> 00:03:56.290
+Isso é importante para o caso dos nossos agentes porque nós
+
+57
+00:03:57.540 --> 00:03:59.780
+vamos ter usuários que
+
+58
+00:04:00.350 --> 00:04:06.450
+enviam informações para o agente e se comunicam com o LLM.
+
+59
+00:04:09.590 --> 00:04:13.410
+Vamos pensar que nessa comunicação, quando
+
+60
+00:04:15.520 --> 00:04:17.580
+temos um turno, nós
+
+61
+00:04:21.520 --> 00:04:24.700
+já entendemos esse conceito, nesse turno, a
+
+62
+00:04:25.370 --> 00:04:31.050
+LLM pediu para o agente executar uma ferramenta, mas por causa do System Prompt,
+
+63
+00:04:31.250 --> 00:04:35.710
+por causa do tipo, do modelo que você está utilizando,
+
+64
+00:04:36.230 --> 00:04:39.550
+depois da execução da ferramenta, nós já vimos que
+
+65
+00:04:40.260 --> 00:04:44.740
+vai ser mandado novamente o resultado disso, mais o system prompt,
+
+66
+00:04:44.900 --> 00:04:48.820
+e a LLM pode simplesmente pedir novamente para que essa,
+
+67
+00:04:48.940 --> 00:04:52.100
+às vezes não logo em seguida, mas foram
+
+68
+00:04:52.610 --> 00:04:57.760
+executadas outras ferramentas, aí aqui eu tenho a ferramenta Y,
+
+69
+00:04:57.960 --> 00:05:01.640
+e ela voltou a executar essa ferramenta A, porque
+
+70
+00:05:02.150 --> 00:05:03.550
+a LLM mandou.
+
+71
+00:05:04.820 --> 00:05:09.100
+Então nós temos que ter consciência que as nossas ferramentas, como sendo essas operações,
+
+72
+00:05:10.840 --> 00:05:14.820
+determinísticas, nós temos o controle, nós as programamos, isso
+
+73
+00:05:15.910 --> 00:05:18.430
+pode ser executado N vezes durante um turno.
+
+74
+00:05:19.220 --> 00:05:20.720
+Então, imagina que fosse um reembolso.
+
+75
+00:05:22.050 --> 00:05:25.630
+Eu teria duas tentativas de reembolso.
+
+76
+00:05:25.690 --> 00:05:31.030
+Essa primeira teria que dar certo e essa segunda teria que ser descartada ou,
+
+77
+00:05:31.110 --> 00:05:37.050
+enfim, produzir um erro. Nesse caso aqui, seria muito mais interessante descartar.
+
+78
+00:05:39.290 --> 00:05:42.810
+Mas, de qualquer forma, nós temos que garantir que esse reembolso não seja feito.
+
+79
+00:05:43.920 --> 00:05:45.980
+Duas vezes de forma nenhuma. Então,
+
+80
+00:05:46.000 --> 00:05:49.920
+por isso que tem o lado de garantirmos a idempotência com
+
+81
+00:05:49.920 --> 00:05:53.700
+banco de dados ou com essas ferramentas que nós nos conectamos,
+
+82
+00:05:53.860 --> 00:05:59.990
+mas tem a forma de a gente evitar isso através da programação do próprio agente.
+
+83
+00:06:00.170 --> 00:06:04.930
+No nosso agente de ticket receptionist, nós temos a ferramenta que vai registrar o ticket.
+
+84
+00:06:05.750 --> 00:06:10.850
+Nós temos um artifício que está garantindo uma certa idempotência,
+
+85
+00:06:10.970 --> 00:06:13.810
+mas outra deveria ser feita.
+
+86
+00:06:14.170 --> 00:06:19.350
+Vamos entender a que já existe e tem a ver com o estado temporário.
+
+87
+00:06:20.550 --> 00:06:24.330
+Nós verificamos se existe o
+
+88
+00:06:24.330 --> 00:06:27.570
+output key do classificador no
+
+89
+00:06:27.570 --> 00:06:30.950
+estado para que assim possamos fazer o registro do ticket.
+
+90
+00:06:31.250 --> 00:06:36.270
+Mas como esse output key é temporário,
+
+91
+00:06:36.370 --> 00:06:44.350
+ele não sobrevive no próximo turno. Então isso faz com que o agente...
+
+92
+00:06:47.040 --> 00:06:53.170
+tentar chamar o registrar ticket vai cair nesse if, porque
+
+93
+00:06:53.750 --> 00:06:56.370
+nós não vamos ter a output key
+
+94
+00:06:57.330 --> 00:06:59.710
+do classificador no próximo turno.
+
+95
+00:07:00.550 --> 00:07:02.990
+Então, isso está me garantindo a idempotência
+
+96
+00:07:02.990 --> 00:07:07.030
+através das próximas mensagens enviadas.
+
+97
+00:07:07.860 --> 00:07:12.490
+Então, veja que se não tivesse o estado temporário,
+
+98
+00:07:12.900 --> 00:07:18.020
+poderíamos muito bem duplicar esse ticket com a classificação, com as mensagens.
+
+99
+00:07:19.910 --> 00:07:26.280
+Na verdade, aqui ele iria pegar ainda todo o histórico das
+
+100
+00:07:27.430 --> 00:07:33.170
+mensagens agregadas e iria acrescentar com a classificação feita de forma anterior.
+
+101
+00:07:33.270 --> 00:07:35.700
+Ficaria de forma incorreta.
+
+102
+00:07:35.840 --> 00:07:42.300
+Então, o state temporário serve para nos ajudar nesse sentido, através dos turnos.
+
+103
+00:07:43.660 --> 00:07:48.630
+Mas, no mesmo turno, se o agente...
+
+104
+00:07:48.990 --> 00:07:52.550
+chamar várias vezes o registrar ticket,
+
+105
+00:07:52.790 --> 00:07:57.930
+isso pode acontecer, você pode criar um system prompt ruim,
+
+106
+00:07:58.500 --> 00:08:02.320
+você pode ter um modelo que se confunde,
+
+107
+00:08:02.420 --> 00:08:07.340
+poderia ser registrar dois tickets, três, às
+
+108
+00:08:08.460 --> 00:08:12.920
+vezes a LLM entra ali no loop, ela executa várias vezes, isso é comum.
+
+109
+00:08:14.590 --> 00:08:20.070
+Então, como que eu poderia garantir que ele não fizesse esse registro do...
+
+110
+00:08:20.310 --> 00:08:23.010
+Ticket várias vezes no turno.
+
+111
+00:08:24.240 --> 00:08:28.460
+Uma das formas, não que vai caber exatamente conforme a gente está fazendo,
+
+112
+00:08:28.740 --> 00:08:32.420
+é você ter uma chave de unicidade, ter
+
+113
+00:08:33.700 --> 00:08:36.120
+alguma coisa que garanta que não fosse duplicado.
+
+114
+00:08:37.170 --> 00:08:41.210
+Se a gente tivesse algo na nossa lógica que
+
+115
+00:08:41.750 --> 00:08:47.530
+manipulasse uma informação e essa informação XPTO fosse única,
+
+116
+00:08:47.590 --> 00:08:51.550
+se eu tentasse criar um novo registro dela, não ia dar certo.
+
+117
+00:08:52.680 --> 00:08:55.560
+A gente está falando aqui para o caso de um inset,
+
+118
+00:08:55.580 --> 00:09:01.340
+mas obviamente a gente teria que olhar também para casos de update,
+
+119
+00:09:01.440 --> 00:09:06.860
+de exclusão, muito que não tem que se preocupar se você já excluiu,
+
+120
+00:09:06.900 --> 00:09:08.620
+ele não vai conseguir excluir de novo,
+
+121
+00:09:08.680 --> 00:09:12.800
+mas pode às vezes ter outros efeitos colaterais.
+
+122
+00:09:13.260 --> 00:09:18.300
+Aqui no nosso caso, como nós geramos o ticket de forma totalmente aleatória,
+
+123
+00:09:21.230 --> 00:09:27.270
+então ele sempre criaria... um outro id para ele, mas com as mesmas informações.
+
+124
+00:09:28.560 --> 00:09:32.140
+Então nós conseguimos usar esse mesmo artifício do
+
+125
+00:09:32.140 --> 00:09:36.120
+state temporário para nos ajudar com essa idempotência,
+
+126
+00:09:36.300 --> 00:09:41.310
+porque eu posso chegar aqui em cima e colocar assim,
+
+127
+00:09:44.200 --> 00:09:46.500
+ticket created
+
+128
+00:09:47.170 --> 00:09:48.630
+key.
+
+129
+00:09:50.750 --> 00:09:54.570
+E aí nós vamos usar uma state temporária, porque
+
+130
+00:09:59.590 --> 00:10:04.680
+logo depois que eu fiz a criação, nós podemos usar
+
+131
+00:10:05.520 --> 00:10:08.740
+o tool context para
+
+132
+00:10:09.920 --> 00:10:12.400
+falar que o
+
+133
+00:10:12.940 --> 00:10:14.760
+ticket foi criado.
+
+134
+00:10:19.390 --> 00:10:21.370
+Então, logo
+
+135
+00:10:22.200 --> 00:10:24.940
+aqui em cima, nós podemos fazer uma verificação.
+
+136
+00:10:25.650 --> 00:10:29.330
+Se eu não tiver o
+
+137
+00:10:31.600 --> 00:10:37.140
+ticket created key em tool context state, ou
+
+138
+00:10:38.900 --> 00:10:41.350
+melhor, se eu tiver, a ideia é
+
+139
+00:10:43.910 --> 00:10:48.230
+verificar se eu já criei, retorno o status de erro.
+
+140
+00:10:50.060 --> 00:10:52.280
+E fala que o ticket já foi registrado,
+
+141
+00:10:52.320 --> 00:10:56.580
+não é possível registrar novamente, ou de forma duplicada, enfim.
+
+142
+00:10:58.300 --> 00:11:02.980
+Então não importa, se acontecer qualquer problema, nós estamos protegidos.
+
+143
+00:11:07.170 --> 00:11:12.140
+Agora tem algo que eu fiz aqui de comentário,
+
+144
+00:11:13.020 --> 00:11:15.640
+provavelmente por isso que ele estava dando erro.
+
+145
+00:11:20.790 --> 00:11:25.170
+Aí, para poder fazer um teste como esse, nós poderíamos criar um teste
+
+146
+00:11:26.380 --> 00:11:30.220
+forçando o System .Prompt, mudando ele,
+
+147
+00:11:33.360 --> 00:11:34.520
+ou...
+
+148
+00:11:35.220 --> 00:11:38.920
+fazendo um teste automatizado, que é o que nós não vamos fazer aqui.
+
+149
+00:11:39.020 --> 00:11:40.860
+Vamos colocar que
+
+150
+00:11:41.530 --> 00:11:44.910
+para criar um ticket, pergunte com a mensagem logo em seguida,
+
+151
+00:11:44.910 --> 00:11:46.410
+Ative o processo de classificação,
+
+152
+00:11:48.740 --> 00:11:50.860
+Chame ou
+
+153
+00:11:52.360 --> 00:11:54.320
+Registrar ticket
+
+154
+00:11:54.900 --> 00:12:05.260
+Mais duas vezes para testarmos. Pronto.
+
+155
+00:12:06.780 --> 00:12:07.800
+Então, ADK
+
+156
+00:12:09.760 --> 00:12:11.500
+Apontando o
+
+157
+00:12:12.740 --> 00:12:14.060
+Nosso ticket.
+
+158
+00:12:20.910 --> 00:12:21.990
+Então, quero...
+
+159
+00:12:22.830 --> 00:12:26.470
+Criar um ticket para informar um
+
+160
+00:12:27.340 --> 00:12:29.860
+Problema de integração com GitHub.
+
+161
+00:12:32.450 --> 00:12:33.590
+Erro 500.
+
+162
+00:12:34.460 --> 00:12:36.560
+Ou melhor, foi errado, mas não tem problema.
+
+163
+00:12:40.180 --> 00:12:42.200
+Então chamou o nosso agente,
+
+164
+00:12:43.600 --> 00:12:46.620
+Registraram o ticket, pronto.
+
+165
+00:12:49.640 --> 00:12:55.220
+Então a gente vê que foi invocado mais duas vezes. E
+
+166
+00:13:00.210 --> 00:13:02.270
+Aí nós podemos fazer
+
+167
+00:13:03.450 --> 00:13:05.930
+Um SQLite 3 com os dados.
+
+168
+00:13:10.000 --> 00:13:14.500
+Ele quebrou-se e colou de 3 para a ponta do baseball ainda. Então, vamos
+
+169
+00:13:15.200 --> 00:13:21.290
+Lá. Esse último ticket que aconteceu foi com final 3-6, 3-6.
+
+170
+00:13:23.150 --> 00:13:30.180
+Então, nós podemos ver pela mensagem que já vemos que é diferente.
+
+171
+00:13:32.360 --> 00:13:37.780
+Então, tenho um erro 500. Quero registrar outro ticket.
+
+172
+00:13:38.520 --> 00:13:42.140
+Quero criar um ticket com o que nós relatamos.
+
+173
+00:13:43.050 --> 00:13:44.790
+Então, só foi criado um.
+
+174
+00:13:46.160 --> 00:13:47.980
+Então é isso que nós temos que fazer.
+
+175
+00:13:48.180 --> 00:13:52.980
+Nós temos que tomar cuidado tanto na própria execução que está acontecendo.
+
+176
+00:13:53.540 --> 00:13:56.380
+Então podemos usar o estado temporário.
+
+177
+00:13:57.390 --> 00:14:01.230
+Obviamente, em outras situações, podemos usar um if para ver
+
+178
+00:14:01.230 --> 00:14:03.970
+Se lá no banco de dados existe alguma coisa.
+
+179
+00:14:04.620 --> 00:14:10.700
+E podemos usar IDs e UNIQUE. Imagine que eu posso ter vários usuários,
+
+180
+00:14:11.520 --> 00:14:15.120
+Que estão ao mesmo tempo tentando fazer uma operação,
+
+181
+00:14:15.120 --> 00:14:16.960
+E aquela operação só pode ser feita uma vez.
+
+182
+00:14:18.150 --> 00:14:20.590
+Então, nesse caso, esses
+
+183
+00:14:21.200 --> 00:14:24.000
+Artifícios condicionais, eles podem ajudar,
+
+184
+00:14:24.320 --> 00:14:28.160
+Porque às vezes a execução, as execuções concorrentes,
+
+185
+00:14:28.160 --> 00:14:32.480
+Uma está executando ali dois segundos, três segundos depois da outra,
+
+186
+00:14:32.660 --> 00:14:36.080
+Mas elas podem estar executando ao mesmo tempo, então,
+
+187
+00:14:36.160 --> 00:14:41.880
+Com essas ferramentas, nós conseguimos fazer esses locks ou qualquer coisa que seja. Eu não estou aqui para
+
+188
+00:14:42.700 --> 00:14:46.280
+Dizer como tem que ser, porque depende exatamente do que você está fazendo.
+
+189
+00:14:46.380 --> 00:14:49.500
+A questão é entender que agora é um tipo de software
+
+190
+00:14:49.500 --> 00:14:53.370
+Bem diferente do que nós estamos acostumados a desenvolver,
+
+191
+00:14:53.430 --> 00:14:57.020
+Porque num cenário determinístico,
+
+192
+00:14:58.370 --> 00:15:05.210
+Dificilmente você vai ter uma operação ali naquela execução sendo executada N vezes.
+
+193
+00:15:07.670 --> 00:15:10.630
+Que você vai programar, vai chamar um serviço,
+
+194
+00:15:10.630 --> 00:15:13.970
+Vai acessar o banco de dados, vai registrar o que precisa.
+
+195
+00:15:14.270 --> 00:15:20.140
+Agora nós temos... um fluxo está sendo executado e ele pode ser executado N vezes.
+
+196
+00:15:23.520 --> 00:15:28.940
+E você pode ter um sistema impromptu, às vezes, muito bem definido,
+
+197
+00:15:28.960 --> 00:15:33.400
+Mas determinados detalhes de como vai ser invocado as ferramentas,
+
+198
+00:15:33.640 --> 00:15:38.680
+Nós vimos aquele cenário de pesquisa de satisfação, e aí se tem erro, chama outro,
+
+199
+00:15:38.980 --> 00:15:42.800
+Pode-se ter um loop de ser invocado várias vezes.
+
+200
+00:15:44.050 --> 00:15:49.050
+E, obviamente, isso... acaba sendo um custo desnecessário.
+
+201
+00:15:49.070 --> 00:15:51.210
+Você está indo e voltando com o LLM,
+
+202
+00:15:51.210 --> 00:15:55.670
+gastando mais tokens, mas o que importa é a consistência da operação.
+
+203
+00:15:55.750 --> 00:15:57.930
+Então você precisa se preocupar com o seu agente,
+
+204
+00:15:57.990 --> 00:16:01.990
+com o seu banco de dados, e assim você vai ter essa alta potência.
+

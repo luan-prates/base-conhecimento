@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.910 --> 00:00:05.810
+Bom, pessoal, a gente tinha chegado naquele ponto onde nós conseguimos
+
+2
+00:00:05.810 --> 00:00:09.170
+gerar um dado para gravar no banco de dados,
+
+3
+00:00:09.350 --> 00:00:11.630
+onde a gente consegue fazer uma busca semântica.
+
+4
+00:00:12.090 --> 00:00:15.010
+E agora a nossa ideia é o quê?
+
+5
+00:00:15.090 --> 00:00:21.550
+Nós termos ali o nosso endpoint que ele vai conseguir fazer a nossa busca.
+
+6
+00:00:21.810 --> 00:00:25.350
+E, na realidade, nesse momento, o que acontece?
+
+7
+00:00:26.150 --> 00:00:28.010
+A gente vai verificar...
+
+8
+00:00:28.250 --> 00:00:31.990
+O threshold, o threshold basicamente é a linha de
+
+9
+00:00:31.990 --> 00:00:37.320
+corte onde eu falo que a similaridade ela é
+
+10
+00:00:37.320 --> 00:00:41.500
+tão grande ou tão longe daquilo que eu posso
+
+11
+00:00:41.500 --> 00:00:45.240
+aceitar esse cara como o cache que eu vou utilizar,
+
+12
+00:00:45.440 --> 00:00:46.980
+ou seja, como meu best match,
+
+13
+00:00:47.220 --> 00:00:50.820
+mas a gente tem que tomar cuidado com isso pra gente não ter casos de falso positivo.
+
+14
+00:00:51.690 --> 00:00:55.910
+Porque não é porque a gente tem uma distância curta entre um vetor e
+
+15
+00:00:55.910 --> 00:00:59.190
+outro que significa que aquele cara é o cara que a gente vai utilizar.
+
+16
+00:00:59.470 --> 00:01:02.850
+Por isso que quando a gente trabalha com threshold, a gente fala,
+
+17
+00:01:02.970 --> 00:01:06.810
+olha, não é porque esse cara tem uma similaridade X
+
+18
+00:01:06.810 --> 00:01:10.030
+que ele vai ser necessariamente o cara que eu vou usar.
+
+19
+00:01:10.170 --> 00:01:11.890
+Então eu posso, através de um threshold,
+
+20
+00:01:11.970 --> 00:01:16.030
+colocar uma pontuação mínima que eu acho que...
+
+21
+00:01:16.830 --> 00:01:19.150
+eu posso ter de confiança para trabalhar.
+
+22
+00:01:19.350 --> 00:01:24.030
+E aí vai variar muito o nível de risco que você tem. Eventualmente,
+
+23
+00:01:24.030 --> 00:01:26.270
+você pode trabalhar ali com uma pontuação menor
+
+24
+00:01:26.270 --> 00:01:31.670
+ou uma pontuação mais restritiva para evitar falsos positivos,
+
+25
+00:01:31.690 --> 00:01:35.030
+por exemplo. Então, o que acontece aqui?
+
+26
+00:01:35.550 --> 00:01:41.890
+Se você olhar, eu tenho agora aqui uma função chamada Evaluate Best Match.
+
+27
+00:01:42.450 --> 00:01:45.070
+Basicamente, o que ela vai fazer?
+
+28
+00:01:45.890 --> 00:01:49.950
+Ela vai verificar se das matches que ela encontrou, ou seja,
+
+29
+00:01:50.050 --> 00:01:54.130
+de todas as buscas que ela encontrou para fazer a busca semântica,
+
+30
+00:01:54.170 --> 00:02:00.370
+ela vai verificar se isso passa pelo nosso threshold,
+
+31
+00:02:00.570 --> 00:02:03.810
+por aquele limite mínimo que eu falei aqui para vocês.
+
+32
+00:02:03.950 --> 00:02:06.390
+Então, ela vai fazer a busca da mesma forma como ela fez,
+
+33
+00:02:06.570 --> 00:02:09.450
+vai trazer o resultado ali para a gente,
+
+34
+00:02:09.550 --> 00:02:14.170
+tudo certinho como a gente sempre acabou fazendo. Mas nós temos uma...
+
+35
+00:02:14.460 --> 00:02:16.480
+uma evaluate best match. Então,
+
+36
+00:02:16.520 --> 00:02:21.900
+ela vai pegar um cara que tem o maior nível de similaridade. Porém, ainda assim,
+
+37
+00:02:21.960 --> 00:02:27.980
+ela vai verificar se esse cara, ele é maior ou igual ao threshold.
+
+38
+00:02:28.260 --> 00:02:29.640
+Porque se ele for maior ou igual,
+
+39
+00:02:29.740 --> 00:02:32.900
+eu dou ele como accepted. E se ele está como accepted,
+
+40
+00:02:33.180 --> 00:02:36.300
+eu posso vir a utilizar ele como um cache.
+
+41
+00:02:36.640 --> 00:02:42.960
+Agora, se ele está como rejeitado, significa o quê? Que mesmo dele ter sido similar,
+
+42
+00:02:43.730 --> 00:02:47.870
+a pontuação dele, o threshold dele não chegou no nível que eu queria.
+
+43
+00:02:48.090 --> 00:02:50.010
+Então, eu vou preferir, por exemplo,
+
+44
+00:02:50.010 --> 00:02:51.770
+chamar a IA de novo. Então,
+
+45
+00:02:51.850 --> 00:02:56.290
+essa que é a ideia quando a gente está trabalhando dessa forma,
+
+46
+00:02:56.390 --> 00:02:58.650
+onde a gente consegue verificar. Então,
+
+47
+00:02:58.690 --> 00:03:02.570
+o importante aqui é você ficar ligado com falsos positivos,
+
+48
+00:03:02.610 --> 00:03:05.370
+porque isso vai fazer uma diferença gigantesca.
+
+49
+00:03:05.510 --> 00:03:12.070
+Vamos rodar esse cara aqui para a gente dar uma olhada nesse cara. Vamos aqui.
+
+50
+00:03:15.110 --> 00:03:18.470
+Configuração atual do banco, criar manual do cache semântico.
+
+51
+00:03:18.590 --> 00:03:19.590
+Criar outro item manual.
+
+52
+00:03:20.630 --> 00:03:23.410
+Aqui, ativar candidato bom. Vamos,
+
+53
+00:03:23.530 --> 00:03:26.010
+deixa eu achar aqui, similares no cache semântico.
+
+54
+00:03:26.050 --> 00:03:28.730
+Então, primeira coisa, eu vou fazer uma busca similar aqui.
+
+55
+00:03:30.410 --> 00:03:33.090
+Baseado nesse cara, deixa eu adicionar mais itens aqui,
+
+56
+00:03:33.190 --> 00:03:34.970
+na realidade, para ficar um pouquinho melhor.
+
+57
+00:03:35.290 --> 00:03:39.430
+Criar um item manual. Deixa eu olhar aqui. Eu tenho análise, análise.
+
+58
+00:03:40.050 --> 00:03:42.290
+Eu tenho aqui um criar um item manual.
+
+59
+00:03:42.980 --> 00:03:48.000
+Esse cara eu já tenho da assinatura. Deixa eu colocar esse outro cara aqui.
+
+60
+00:03:50.820 --> 00:03:52.720
+E deixa eu colocar esse cara aqui também,
+
+61
+00:03:52.860 --> 00:03:54.700
+só para garantir. Não sei se ele já existe,
+
+62
+00:03:54.920 --> 00:03:58.200
+mas eu quero mais dados aqui no meu banco de dados para trabalhar.
+
+63
+00:03:58.460 --> 00:04:02.260
+Eu vou fazer uma busca de dados similares no que a gente já tinha feito.
+
+64
+00:04:02.980 --> 00:04:08.180
+Ótimo. E aqui eu quero avaliar o candidato bom. Vamos ver. Então,
+
+65
+00:04:08.200 --> 00:04:12.320
+o que eu vou fazer? Eu tenho aqui, preciso cancelar meu plano. Então,
+
+66
+00:04:12.400 --> 00:04:15.580
+eu estou passando que o threshold é de 0.9. Então,
+
+67
+00:04:15.620 --> 00:04:19.400
+quando eu der um enter aqui, o que vai acontecer? Ele vai,
+
+68
+00:04:19.520 --> 00:04:21.820
+preciso cancelar meu plano, o threshold é de 0.9,
+
+69
+00:04:22.000 --> 00:04:25.800
+tive 3 resultados e a decisão foi aceita,
+
+70
+00:04:25.820 --> 00:04:30.480
+porque um dos caras teve a similaridade de 0.94.
+
+71
+00:04:30.880 --> 00:04:33.920
+Então, se eu olhar aqui, dos meus candidatos que eu tive,
+
+72
+00:04:34.140 --> 00:04:36.580
+o meu best match foi esse cara aqui.
+
+73
+00:04:36.940 --> 00:04:42.080
+E a similaridade dele foi de quanto? De 0.94. E nesse caso,
+
+74
+00:04:42.100 --> 00:04:46.030
+então... Nesse meu best match, eu estou aceitando esse cara.
+
+75
+00:04:46.230 --> 00:04:49.270
+Dos candidatos, foram esse cara,
+
+76
+00:04:49.330 --> 00:04:54.170
+mais esse cara e mais esse cara aqui. Ou seja, de três possibilidades,
+
+77
+00:04:54.350 --> 00:04:57.750
+um para mim foi o meu best match e desse best match,
+
+78
+00:04:57.910 --> 00:05:03.310
+eu aceitei porque o threshold dele bateu. Se eu chegar aqui,
+
+79
+00:05:03.450 --> 00:05:07.250
+por exemplo, a um caso perigoso, eu vou colocar aqui,
+
+80
+00:05:07.310 --> 00:05:12.840
+vamos ver se esse cara aqui, ver se ele vai ser rejeitado ou não. Olha aqui.
+
+81
+00:05:14.180 --> 00:05:19.300
+Quero cancelar a minha reunião de amanhã. Está vendo que o threshold é 0.9.
+
+82
+00:05:19.480 --> 00:05:23.780
+Eu consegui trazer os três resultados, mas a decisão foi rejeitada.
+
+83
+00:05:23.840 --> 00:05:27.840
+Por quê? Porque a minha similaridade era 0.66.
+
+84
+00:05:28.560 --> 00:05:32.580
+Então perceba que o quero cancelar minha é algo muito
+
+85
+00:05:32.580 --> 00:05:35.580
+mais perto do que aquilo que está no banco de dados.
+
+86
+00:05:35.720 --> 00:05:40.900
+Mas quando ele colocou assinatura, isso aí mudou completamente e a...
+
+87
+00:05:41.600 --> 00:05:46.320
+E a similaridade acabou baixando o nível do 0.9.
+
+88
+00:05:46.520 --> 00:05:48.760
+E aí a gente tem esse tipo de coisa.
+
+89
+00:05:48.880 --> 00:05:52.300
+Se eu fizesse e usasse um threshold um pouco menor,
+
+90
+00:05:52.480 --> 00:05:57.810
+deixa eu colocar aqui, um 0.6, o que aconteceria?
+
+91
+00:05:57.890 --> 00:06:00.410
+Ele teria aceitado isso como cache.
+
+92
+00:06:00.650 --> 00:06:04.130
+E aí eu teria o problema que eu não quero ter.
+
+93
+00:06:04.540 --> 00:06:08.900
+que é retornar a resposta errada para o cara. Imagina que eu vou lá e coloco,
+
+94
+00:06:08.980 --> 00:06:11.800
+quero cancelar meu plano, quero cancelar minha reunião,
+
+95
+00:06:11.860 --> 00:06:16.180
+e de repente a resposta que o sistema retorna para mim é,
+
+96
+00:06:16.360 --> 00:06:19.760
+ok, a sua reunião vai ser cancelada,
+
+97
+00:06:19.780 --> 00:06:23.500
+etc, etc. Não tem nada a ver com o plano. E por que isso acontece?
+
+98
+00:06:24.000 --> 00:06:26.880
+Por conta que o threshold aqui nesse caso estava muito baixo,
+
+99
+00:06:27.100 --> 00:06:28.920
+e aí quando ele está muito baixo,
+
+100
+00:06:29.040 --> 00:06:31.900
+a chance de eu pegar e ter falso positivo é maior.
+
+101
+00:06:32.320 --> 00:06:36.150
+Então... Essa calibragem aqui é algo extremamente importante e
+
+102
+00:06:36.150 --> 00:06:38.470
+vai depender do contexto que você tiver.
+
+103
+00:06:38.650 --> 00:06:43.510
+Quanto mais crítico é o tipo de pergunta, o tipo de solicitação,
+
+104
+00:06:43.590 --> 00:06:48.930
+mais você tem que ser restritivo para garantir que a similaridade seja muito,
+
+105
+00:06:49.090 --> 00:06:53.250
+muito parecida para que você consiga reutilizar isso.
+
+106
+00:06:53.450 --> 00:06:55.990
+Então isso é muito mais decisão de negócio da aplicação,
+
+107
+00:06:56.130 --> 00:06:57.830
+não existe uma fórmula mágica,
+
+108
+00:06:57.850 --> 00:07:02.970
+o grande ponto é você saber que você tem que lidar com esse tipo de situação. Fechou?
+

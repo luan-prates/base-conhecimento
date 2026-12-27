@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:02.820
+Olá pessoal, tudo bem?
+
+2
+00:00:02.940 --> 00:00:06.660
+Agora que a gente viu o Lite LLM Proxy funcionando de forma simples,
+
+3
+00:00:06.860 --> 00:00:12.060
+a próxima pergunta não é mais se conseguimos colocar uma camada no meio.
+
+4
+00:00:12.160 --> 00:00:13.200
+Isso a gente já entendeu.
+
+5
+00:00:13.400 --> 00:00:18.200
+A pergunta agora é, o que a aplicação deveria pedir para essa camada?
+
+6
+00:00:18.280 --> 00:00:20.260
+Porque existe um erro bem comum aqui.
+
+7
+00:00:20.420 --> 00:00:22.560
+A pessoa coloca um gateway no meio,
+
+8
+00:00:22.640 --> 00:00:26.740
+mas continua fazendo a aplicação pensar exatamente do mesmo jeito.
+
+9
+00:00:27.340 --> 00:00:31.020
+Antes ela chamava diretamente um modelo físico, agora ela chama o proxy,
+
+10
+00:00:31.140 --> 00:00:34.000
+mas continua passando o nome físico do modelo,
+
+11
+00:00:34.200 --> 00:00:37.200
+o provedor específico e todos os detalhes da execução.
+
+12
+00:00:37.420 --> 00:00:41.940
+Nesse caso, você só mudou a topologia, mas não mudou tanto a abstração.
+
+13
+00:00:42.200 --> 00:00:44.600
+A aplicação, ela continua pensando em modelo,
+
+14
+00:00:44.680 --> 00:00:46.120
+não em capacidade.
+
+15
+00:00:46.320 --> 00:00:51.100
+E nas primeiras evoluções que uma gateway técnica acaba permitindo
+
+16
+00:00:51.100 --> 00:00:55.440
+é justamente criar um vocabulário interno para o uso da IA.
+
+17
+00:00:55.560 --> 00:00:59.770
+Em vez da... aplicação chamar diretamente um modelo específico,
+
+18
+00:00:59.770 --> 00:01:03.830
+ela pode chamar algo mais próximo da intenção daquele fluxo.
+
+19
+00:01:03.830 --> 00:01:05.930
+Por exemplo, classificador simples,
+
+20
+00:01:06.890 --> 00:01:10.270
+resposta suporte, extração de documento,
+
+21
+00:01:10.270 --> 00:01:14.410
+análise profunda, embedding padrão. Esses nomes,
+
+22
+00:01:14.410 --> 00:01:17.330
+eles não precisam ser os nomes reais dos modelos dos provedores.
+
+23
+00:01:17.690 --> 00:01:20.290
+Eles são nomes internos da arquitetura.
+
+24
+00:01:20.350 --> 00:01:22.790
+E isso muda bastante a forma de evoluir o sistema.
+
+25
+00:01:23.150 --> 00:01:27.450
+Se amanhã você percebe que a classificação simples pode usar um modelo mais barato,
+
+26
+00:01:27.570 --> 00:01:30.510
+você pode trocar isso na configuração da camada.
+
+27
+00:01:30.590 --> 00:01:34.670
+Se percebe que a extração de um documento precisa de um modelo mais forte,
+
+28
+00:01:34.850 --> 00:01:37.430
+você ajusta o mapeamento daquela capacidade.
+
+29
+00:01:37.670 --> 00:01:40.270
+Se um provedor começa a ficar caro ou instável,
+
+30
+00:01:40.370 --> 00:01:42.830
+você pode mudar a implementação por trás daquilo.
+
+31
+00:01:42.830 --> 00:01:48.150
+Então, a aplicação não precisa necessariamente saber mais de tudo isso.
+
+32
+00:01:48.230 --> 00:01:51.850
+Ela só precisa saber que existe uma capacidade chamada,
+
+33
+00:01:51.850 --> 00:01:56.730
+por exemplo, classificador simples, só que aqui tem um cuidado importante.
+
+34
+00:01:57.380 --> 00:01:59.880
+Não adianta também criar nomes genéricos demais,
+
+35
+00:02:00.020 --> 00:02:02.320
+como modelo 1, modelo 2, modelo rápido,
+
+36
+00:02:02.460 --> 00:02:03.840
+sem ninguém entender o que significa.
+
+37
+00:02:04.340 --> 00:02:07.760
+O ideal é que o nome represente o uso esperado.
+
+38
+00:02:07.920 --> 00:02:12.420
+Se é para classificação, deixe claro isso aí. Se é para resposta ao usuário,
+
+39
+00:02:12.520 --> 00:02:15.420
+deixe isso mais claro. Se for para análise mais pesada,
+
+40
+00:02:15.520 --> 00:02:20.900
+então é importante que todo mundo tenha clareza em relação a esses nomes,
+
+41
+00:02:20.940 --> 00:02:26.720
+porque senão a gente começa a perder o controle e essa camada...
+
+42
+00:02:26.990 --> 00:02:31.110
+começa também a virar parte do design da aplicação.
+
+43
+00:02:31.270 --> 00:02:34.810
+A aplicação passa a depender de capacidades internas
+
+44
+00:02:34.810 --> 00:02:40.570
+da IA e não de provedores externos diretamente.
+
+45
+00:02:40.950 --> 00:02:44.130
+Então, esse é um salto ali que é bem pequeno no código,
+
+46
+00:02:44.290 --> 00:02:47.110
+mas é importante na arquitetura. Então,
+
+47
+00:02:47.250 --> 00:02:49.630
+a mensagem desse vídeo que eu deixaria aqui é,
+
+48
+00:02:49.710 --> 00:02:52.470
+depois que existe um gateway ali na sua frente,
+
+49
+00:02:52.900 --> 00:02:56.340
+a próxima evolução é parar de expor o modelo físico
+
+50
+00:02:56.340 --> 00:03:00.540
+para todo mundo e começar a expor as capacidades internas.
+
+51
+00:03:00.640 --> 00:03:04.500
+A aplicação não deveria ficar perguntando qual modelo eu chamo,
+
+52
+00:03:04.520 --> 00:03:08.640
+Ela deveria perguntar qual capacidade eu preciso usar.
+
+53
+00:03:08.840 --> 00:03:14.620
+E aí, no próximo vídeo, a gente vai olhar para outra decisão que aparece logo depois.
+
+54
+00:03:14.760 --> 00:03:19.880
+Quem pode usar cada uma dessas capacidades?
+
+55
+00:03:20.400 --> 00:03:24.800
+Quanto que isso pode custar e quais os limites que precisam existir.
+

@@ -1,0 +1,892 @@
+WEBVTT
+
+00:00:08.240 --> 00:00:10.639
+Olá pessoal meu nome é Álvaro Camilo Neto
+
+00:00:10.639 --> 00:00:11.139
+e
+
+00:00:11.679 --> 00:00:13.920
+bemvindos a mais 1 aula na última aula
+
+00:00:13.920 --> 00:00:14.420
+nós
+
+00:00:14.855 --> 00:00:17.494
+fizemos, nós colocamos no nosso backend, no nosso
+
+00:00:17.494 --> 00:00:17.994
+agente,
+
+00:00:18.855 --> 00:00:19.755
+vários, vários
+
+00:00:20.215 --> 00:00:21.195
+padrões de
+
+00:00:21.654 --> 00:00:24.855
+resiliência e no final, nós implementamos o que
+
+00:00:24.855 --> 00:00:26.235
+a gente chamou de degradação
+
+00:00:27.580 --> 00:00:28.080
+graciosa
+
+00:00:28.380 --> 00:00:30.720
+onde no nosso caso não saiba de negócios
+
+00:00:30.860 --> 00:00:33.040
+se a busca web não estivesse disponível
+
+00:00:33.980 --> 00:00:36.780
+o usuário ainda assim teria 1 resposta não
+
+00:00:36.780 --> 00:00:38.640
+completa e estaria claro
+
+00:00:39.095 --> 00:00:41.335
+na resposta que ela não está completa, mas
+
+00:00:41.335 --> 00:00:44.235
+o usuário receberia a sua informação. Hoje,
+
+00:00:45.175 --> 00:00:47.815
+a gente vai resolver 1 outra coisa bem
+
+00:00:47.815 --> 00:00:49.755
+importante quando a gente está falando de
+
+00:00:50.775 --> 00:00:53.430
+aplicações Production Red, que é o seguinte, quando
+
+00:00:53.430 --> 00:00:54.090
+1 corpo da requisição
+
+00:00:55.030 --> 00:00:57.269
+do nosso backend pensando nosso bem, o nosso
+
+00:00:57.269 --> 00:01:00.070
+backend for inválido ou 1 erro que ninguém
+
+00:01:00.070 --> 00:01:02.390
+previu, como é que isso chega pro cliente?
+
+00:01:02.390 --> 00:01:05.030
+Cada rota que eu trato erro, se eu
+
+00:01:05.030 --> 00:01:07.830
+fizer do seu jeito, sem padrão, vai acabar
+
+00:01:07.830 --> 00:01:09.049
+dando 1 experiência ruim
+
+00:01:09.485 --> 00:01:12.365
+para o nosso usuário tá bom é nessa
+
+00:01:12.365 --> 00:01:14.125
+unidade que a gente vai fazer a gente
+
+00:01:14.125 --> 00:01:16.685
+vai fazer a gente vai fazer 1 serviço
+
+00:01:16.685 --> 00:01:19.085
+único que vai capturar todos os erros da
+
+00:01:19.085 --> 00:01:19.825
+nossa aplicação
+
+00:01:20.285 --> 00:01:22.125
+onde a gente vai poder depois colocar nossa
+
+00:01:22.125 --> 00:01:22.625
+telemetria
+
+00:01:23.165 --> 00:01:25.250
+enfim todas nossos os nossos
+
+00:01:25.630 --> 00:01:27.570
+controles em cima desse de Point ao invés
+
+00:01:27.870 --> 00:01:30.190
+de eu espalhar esse tipo de tratamento de
+
+00:01:30.190 --> 00:01:32.130
+erro por toda minha aplicação e unifico
+
+00:01:32.510 --> 00:01:35.230
+eu canalizo tudo num ponto só tá bom
+
+00:01:35.230 --> 00:01:36.770
+vamos lá que no nosso Cláudio
+
+00:01:38.275 --> 00:01:40.134
+nosso Claudinho, o meu apelidei,
+
+00:01:40.435 --> 00:01:42.695
+e vamos colocar esse aqui.
+
+00:01:43.314 --> 00:01:45.634
+Então, estou escrevendo aqui pro Cláudio que hoje
+
+00:01:45.634 --> 00:01:47.235
+cada rota de GP e trata o erro
+
+00:01:47.235 --> 00:01:49.475
+do seu próprio jeito sem padrão. Eu quero
+
+00:01:49.475 --> 00:01:50.055
+1 erro
+
+00:01:50.595 --> 00:01:51.095
+central,
+
+00:01:51.520 --> 00:01:54.240
+registrado 1 única vez no set e hortando
+
+00:01:54.240 --> 00:01:56.640
+da aplicação e nenhuma rota deve tratar o
+
+00:01:56.640 --> 00:01:58.980
+erro por conta própria. Por exemplo, 1 peasord
+
+00:01:59.040 --> 00:01:59.700
+para eu
+
+00:02:00.240 --> 00:02:02.720
+devo mapear o zod erro, ou seja, os
+
+00:02:02.720 --> 00:02:04.720
+erros de requisição, então todos os erros caso
+
+00:02:04.720 --> 00:02:07.515
+o meu meu meu consumidor me
+
+00:02:07.975 --> 00:02:10.475
+mandar o parâmetro errado circuito circuito
+
+00:02:11.175 --> 00:02:13.675
+aberto erro Ou seja quando o meu
+
+00:02:14.135 --> 00:02:16.535
+nosso caso o rapper dar mais de 3
+
+00:02:16.535 --> 00:02:19.120
+vezes erro eu abro o circuito e qualquer
+
+00:02:19.120 --> 00:02:21.680
+outro erro é de 500 genéricos sem vazar
+
+00:02:21.680 --> 00:02:24.120
+detalhes internos do do SAC 3 isso aqui
+
+00:02:24.120 --> 00:02:25.360
+é 1 ponto importante do ponto de vista
+
+00:02:25.360 --> 00:02:28.240
+de segurança tá a gente deve sempre colocar
+
+00:02:28.240 --> 00:02:30.640
+telemetria os nossos serviços internos onde nós estamos
+
+00:02:30.640 --> 00:02:32.580
+enxergando mas para o meu cliente
+
+00:02:32.880 --> 00:02:35.225
+externo eu tenho que dar somente a informação
+
+00:02:35.845 --> 00:02:38.325
+necessária para o cliente externo tratar enfim com
+
+00:02:38.325 --> 00:02:40.805
+1 tela de erro específico tudo mais tá
+
+00:02:40.805 --> 00:02:43.285
+eu não devo eu devo evitar ao máximo
+
+00:02:43.285 --> 00:02:45.365
+colocar todo o meu steck 3 no meu
+
+00:02:45.365 --> 00:02:46.825
+log externo tá
+
+00:02:47.125 --> 00:02:47.625
+porque
+
+00:02:47.925 --> 00:02:49.385
+1 pessoa com mais intenções
+
+00:02:50.060 --> 00:02:53.100
+pode utilizar isso para fazer 1 análise do
+
+00:02:53.100 --> 00:02:55.260
+que tá acontecendo nos servidores ou mais e
+
+00:02:55.260 --> 00:02:57.660
+explorar isso o formato da resposta é 1
+
+00:02:57.660 --> 00:03:02.085
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+00:03:02.405 --> 00:03:04.745
+é para telemetria para observabilidade
+
+00:03:05.125 --> 00:03:07.525
+vai ser padrão aí é que eu coloco
+
+00:03:07.525 --> 00:03:09.685
+né com Type Type o status de tail
+
+00:03:09.685 --> 00:03:11.845
+e definir esse esquema e aí esse o
+
+00:03:11.845 --> 00:03:14.165
+próprio o próprio maneira que eu vou que
+
+00:03:14.165 --> 00:03:16.165
+eu vou retornar o erro eu vou retornar
+
+00:03:16.165 --> 00:03:18.210
+num contrato definido o front a gente também
+
+00:03:18.210 --> 00:03:19.810
+vai precisar dele quando chegar a hora de
+
+00:03:19.810 --> 00:03:21.490
+mostrar o erro na tela então o contrato
+
+00:03:21.490 --> 00:03:23.670
+que eu faço com o meu é 1
+
+00:03:23.810 --> 00:03:25.170
+acordo que eu faço com meu front and
+
+00:03:25.170 --> 00:03:26.690
+olha os erros que você mandar para mim
+
+00:03:26.690 --> 00:03:28.770
+eu vou mandar eu vou mandar nesse nesse
+
+00:03:28.770 --> 00:03:30.470
+formato para você poder mostrar
+
+00:03:30.770 --> 00:03:31.910
+ele de 1 maneira
+
+00:03:33.034 --> 00:03:34.495
+correta certo na
+
+00:03:34.955 --> 00:03:35.455
+não
+
+00:03:35.834 --> 00:03:37.915
+é tem mais né eu vou deixar rodar
+
+00:03:37.915 --> 00:03:39.435
+e aí eu vou explicando pra vocês que
+
+00:03:39.435 --> 00:03:41.034
+hoje em dia quando a gente está falando
+
+00:03:41.034 --> 00:03:43.135
+agora que a gente usa muito mais sistemas
+
+00:03:44.550 --> 00:03:47.230
+agentes monitorando o nosso frontend e até quando
+
+00:03:47.230 --> 00:03:48.330
+a gente fala até em
+
+00:03:48.790 --> 00:03:51.989
+MCP, agentes consumindo outros agentes, essa questão de
+
+00:03:51.989 --> 00:03:52.489
+padronização
+
+00:03:52.870 --> 00:03:56.250
+do erro fica também cada vez mais importante.
+
+00:03:56.515 --> 00:03:58.455
+Claro que 1 a gente ele consegue entender
+
+00:03:58.834 --> 00:04:00.215
+o contexto, enfim,
+
+00:04:00.995 --> 00:04:01.974
+porém, se você
+
+00:04:02.275 --> 00:04:04.055
+fizer de 1 maneira padronizada,
+
+00:04:04.355 --> 00:04:06.355
+o a gente vai conseguir fazer isso gastando
+
+00:04:06.355 --> 00:04:08.595
+muito menos pouco, certo? E e sendo muito
+
+00:04:08.595 --> 00:04:11.200
+mais efetivo nisso. Esperar agora ele criar naquele
+
+00:04:11.200 --> 00:04:13.760
+achou 1 ponto aqui ó hoje as as
+
+00:04:13.760 --> 00:04:15.680
+apps ap não depende do raio a gente
+
+00:04:15.680 --> 00:04:18.420
+só errou contra se faz isso é deliberado
+
+00:04:18.480 --> 00:04:21.600
+vejo comentário pedir por falta de gtc usar
+
+00:04:21.600 --> 00:04:23.495
+gráfico lá e como estruturar estrutural então ele
+
+00:04:23.495 --> 00:04:25.194
+tá falando o seguinte ó as dependências
+
+00:04:25.735 --> 00:04:27.595
+elas são fracamente
+
+00:04:28.215 --> 00:04:31.175
+aculáveis né então aqui ó estrutural em vez
+
+00:04:31.175 --> 00:04:33.175
+de importar os tipos regra gráfico justamente para
+
+00:04:33.175 --> 00:04:35.655
+manter a peito estável sem llm posters Além
+
+00:04:35.655 --> 00:04:37.800
+disso o circuito aberto erro hoje é só
+
+00:04:37.800 --> 00:04:41.080
+exportado para pelo search, não index público do
+
+00:04:41.080 --> 00:04:43.240
+pacote. Para fazer o erro listance ao circuito
+
+00:04:43.240 --> 00:04:45.160
+aberto de verdade, eu precisaria adicionar o erro
+
+00:04:45.160 --> 00:04:47.660
+ao agente como dependências do API e exportar
+
+00:04:47.880 --> 00:04:50.520
+circuito aberto do do index publicando a gente.
+
+00:04:50.520 --> 00:04:51.640
+Isso é exatamente o que o de som
+
+00:04:51.640 --> 00:04:53.615
+que o ClaudioMD pede pra perguntar antes, instalar
+
+00:04:53.615 --> 00:04:55.295
+dependência nova então vamos lá qual que o
+
+00:04:55.295 --> 00:04:57.055
+que que ele tá me sugerindo aqui das
+
+00:04:57.055 --> 00:04:59.795
+2 1 ou eu refatoio meu projeto
+
+00:05:00.415 --> 00:05:01.235
+por 1 dependência
+
+00:05:01.855 --> 00:05:03.075
+criando essa dependência
+
+00:05:03.455 --> 00:05:05.935
+ou eu faço daqui Type por erro name
+
+00:05:05.935 --> 00:05:07.670
+que que é desse daqui Type eu não
+
+00:05:07.670 --> 00:05:09.190
+vou ter 1 eu não vou ter 1
+
+00:05:09.190 --> 00:05:09.690
+tipo
+
+00:05:10.230 --> 00:05:12.890
+é exportado e verificável que eu vou fazer
+
+00:05:13.110 --> 00:05:13.770
+é entender
+
+00:05:14.950 --> 00:05:16.170
+a entender a
+
+00:05:16.550 --> 00:05:18.390
+característica do erro tá que até deu 1
+
+00:05:18.390 --> 00:05:18.890
+exemplo
+
+00:05:19.350 --> 00:05:21.030
+o erro é 1 distância off erro é
+
+00:05:21.030 --> 00:05:23.210
+1 erro e o nome é circuito aberto
+
+00:05:23.725 --> 00:05:25.825
+erro isso vai fazer com que eu mantenha
+
+00:05:25.885 --> 00:05:27.805
+o meu acoplamento fraco O que é bom
+
+00:05:27.805 --> 00:05:30.465
+porém né se por acaso eu mudar o
+
+00:05:30.525 --> 00:05:33.185
+nome do erro do da da exceção
+
+00:05:33.645 --> 00:05:35.565
+tá ele vai quebrar e não vai mostrar
+
+00:05:35.565 --> 00:05:37.325
+corretamente é 1 risco que a gente tem
+
+00:05:37.325 --> 00:05:39.840
+que tem que pensar tá bom nesse caso
+
+00:05:39.840 --> 00:05:42.000
+aqui eu vou manter a o daqui Type
+
+00:05:42.000 --> 00:05:43.780
+porque é muito importante para gente
+
+00:05:44.320 --> 00:05:45.300
+manter o
+
+00:05:45.840 --> 00:05:46.820
+as nossas dependências
+
+00:05:47.440 --> 00:05:49.700
+em nossas dependência dependência é
+
+00:05:50.080 --> 00:05:51.865
+estranho mas o ponto é é muito importante
+
+00:05:51.865 --> 00:05:53.944
+manter o do jeito que está usando as
+
+00:05:53.944 --> 00:05:56.745
+dependências porque de novo eu quero testar sem
+
+00:05:56.745 --> 00:05:59.724
+lm eu quero testar sem posters né então
+
+00:05:59.865 --> 00:06:02.025
+eu preciso deixar decidir Então nesse caso eu
+
+00:06:02.025 --> 00:06:04.820
+vou usar o daqui Type no dia a
+
+00:06:04.820 --> 00:06:06.740
+dia tá vale a pena você pode até
+
+00:06:06.740 --> 00:06:09.940
+que tanto no Cláudio como em outras ferramentas
+
+00:06:09.940 --> 00:06:11.880
+você pode até conversar né mas
+
+00:06:12.340 --> 00:06:13.960
+com com a gente e verificar
+
+00:06:15.060 --> 00:06:15.720
+alternativas verificar
+
+00:06:17.855 --> 00:06:20.915
+riscos, riscos e, enfim, pode ocorrer.
+
+00:06:21.375 --> 00:06:23.395
+Mas nesse caso aqui, pra fins didáticos,
+
+00:06:23.775 --> 00:06:26.175
+eu vou manter a sugestão dele e usar
+
+00:06:26.175 --> 00:06:26.675
+o.
+
+00:06:27.055 --> 00:06:28.995
+Então ele está criando, então ele criou
+
+00:06:30.300 --> 00:06:32.220
+o o contrato de erro, né, que eu
+
+00:06:32.220 --> 00:06:34.560
+vou exportar e criou os testes. Beleza,
+
+00:06:35.180 --> 00:06:36.080
+já está executando
+
+00:06:36.540 --> 00:06:37.040
+os
+
+00:06:37.500 --> 00:06:38.480
+testes e o link,
+
+00:06:39.340 --> 00:06:40.160
+vamos ver aqui,
+
+00:06:41.100 --> 00:06:42.080
+no que ele criou,
+
+00:06:42.675 --> 00:06:45.715
+vamos lá então ele criou então 1º ponto
+
+00:06:45.715 --> 00:06:46.455
+ele criou
+
+00:06:47.075 --> 00:06:47.575
+1
+
+00:06:48.195 --> 00:06:50.615
+função de erro de erro unificada
+
+00:06:51.315 --> 00:06:52.695
+né aqui no nosso
+
+00:06:53.235 --> 00:06:53.735
+no
+
+00:06:54.835 --> 00:06:55.530
+nosso app
+
+00:06:56.490 --> 00:06:58.410
+TS aqui no nosso caso aí só tem
+
+00:06:58.410 --> 00:07:00.010
+por enquanto 2 rotas mas se a gente
+
+00:07:00.010 --> 00:07:02.590
+tivesse mais rotas todos os erros ou iam
+
+00:07:02.650 --> 00:07:05.070
+ficar unificados aqui nessa função
+
+00:07:05.690 --> 00:07:06.190
+de
+
+00:07:06.650 --> 00:07:10.010
+erro Hammer tá então ele basicamente captura o
+
+00:07:10.010 --> 00:07:10.830
+ep né
+
+00:07:11.284 --> 00:07:13.845
+ele recebe como parâmetro e que ele faz
+
+00:07:13.845 --> 00:07:15.465
+ele unifica né então
+
+00:07:15.845 --> 00:07:18.104
+todos os erros que a ep que
+
+00:07:18.405 --> 00:07:20.264
+qualquer qualquer endpoint
+
+00:07:21.044 --> 00:07:23.444
+fazer o raze todo qualquer exceção né que
+
+00:07:23.444 --> 00:07:23.944
+que
+
+00:07:24.324 --> 00:07:26.485
+os endpoint levantarem de vão ser tratados por
+
+00:07:26.485 --> 00:07:28.300
+aqui e aí que que eu faço eu
+
+00:07:28.300 --> 00:07:30.500
+vou analisar o problema né então vou pegar
+
+00:07:30.500 --> 00:07:32.539
+o detalhe do problema tá E aí ó
+
+00:07:32.539 --> 00:07:33.919
+se for 1 Instância de Zodi
+
+00:07:34.300 --> 00:07:35.280
+erro ele vai fazer
+
+00:07:36.060 --> 00:07:38.479
+ele vai ele vai retornar essas informações
+
+00:07:39.020 --> 00:07:41.075
+se for circuito aberto a circuito aberto como
+
+00:07:41.075 --> 00:07:42.815
+eu tô usando daqui Type eu não estou
+
+00:07:43.115 --> 00:07:45.035
+verificando o estância off Então nesse caso ele
+
+00:07:45.035 --> 00:07:47.035
+faz outras verificações se para ver se é
+
+00:07:47.035 --> 00:07:49.195
+1 circuito aberto sim ou não e caso
+
+00:07:49.195 --> 00:07:52.155
+seja qualquer outro erro ele vai capturar desse
+
+00:07:52.155 --> 00:07:53.935
+jeito então ele faz isso
+
+00:07:55.000 --> 00:07:56.860
+fez algumas fez algumas
+
+00:07:57.720 --> 00:07:59.479
+aqui ele tirou os erros tá vendo a
+
+00:07:59.479 --> 00:08:02.520
+riply Code 400 então retira isso então deixou
+
+00:08:02.520 --> 00:08:04.199
+até o nosso código mais simples né então
+
+00:08:04.199 --> 00:08:06.680
+invés de eu eu ter que fazer o
+
+00:08:06.680 --> 00:08:08.840
+tratamento de erro em cada 1 que cada
+
+00:08:08.840 --> 00:08:12.265
+1 é pessoalmente se é erros tratados pelo
+
+00:08:12.265 --> 00:08:15.225
+sódio por exemplo de validação de parâmetros de
+
+00:08:15.225 --> 00:08:17.965
+entrada de da p I tá eu simplifiquei
+
+00:08:18.425 --> 00:08:20.925
+tá e retirei isso dos meus endpoints
+
+00:08:21.545 --> 00:08:22.285
+tá bom
+
+00:08:22.830 --> 00:08:24.610
+demais aqui eu só estou exportando
+
+00:08:25.070 --> 00:08:27.870
+e eu tenho daqui é o contrato do
+
+00:08:27.870 --> 00:08:28.370
+problema
+
+00:08:28.830 --> 00:08:29.330
+do
+
+00:08:29.949 --> 00:08:32.669
+contrato do meu do meu tratamento de erro
+
+00:08:32.669 --> 00:08:33.330
+tá bom
+
+00:08:33.950 --> 00:08:34.929
+vou fazer 1 teste
+
+00:08:35.654 --> 00:08:37.654
+a deixa eu fazer o seguinte vamos fazer
+
+00:08:37.654 --> 00:08:38.315
+1 teste
+
+00:08:39.255 --> 00:08:40.554
+então eu vamos subir
+
+00:08:41.095 --> 00:08:42.075
+a nossa aplicação
+
+00:08:44.054 --> 00:08:45.675
+vamos subir só nossa aplicação
+
+00:08:46.455 --> 00:08:47.115
+local mesmo
+
+00:08:47.670 --> 00:08:49.290
+colocar 1 outra aba aqui
+
+00:08:49.670 --> 00:08:50.810
+vamos subir a
+
+00:09:00.505 --> 00:09:01.644
+Estava escutando não,
+
+00:09:02.425 --> 00:09:03.084
+então subiu
+
+00:09:03.625 --> 00:09:05.485
+o App deve isso pronto subiu,
+
+00:09:06.584 --> 00:09:08.125
+e aí vamos fazer 1 curl passando
+
+00:09:09.144 --> 00:09:10.845
+1 passando em branco.
+
+00:09:13.000 --> 00:09:15.400
+Vou passar aqui 1 passando em branco e
+
+00:09:15.400 --> 00:09:16.860
+vamos ver o erro voltando.
+
+00:09:17.800 --> 00:09:20.140
+Olha só, então olha voltou o erro,,,,
+
+00:09:21.320 --> 00:09:22.940
+post not found,
+
+00:09:23.320 --> 00:09:25.180
+e aí o erro é 404,
+
+00:09:25.545 --> 00:09:26.765
+Tá? Então ou seja,
+
+00:09:27.225 --> 00:09:29.245
+está no contrato que a gente viu
+
+00:09:30.105 --> 00:09:33.145
+lá. De unificação de erro unificado, tá? Deixa
+
+00:09:33.145 --> 00:09:35.165
+eu até conferir aqui pra ver se eu.
+
+00:09:35.385 --> 00:09:37.145
+Vou até conferir aqui no fonte pra ver
+
+00:09:37.145 --> 00:09:38.765
+se funcionou, aqui
+
+00:09:39.210 --> 00:09:41.290
+olha. Não mas nesse caso não nesse caso
+
+00:09:41.290 --> 00:09:42.030
+acho que.
+
+00:09:45.530 --> 00:09:47.530
+Vou dar aqui pra ver se ela está
+
+00:09:47.530 --> 00:09:48.910
+subindo ou está com algum problema.
+
+00:09:50.330 --> 00:09:51.790
+Pedi pro cloud analisar.
+
+00:09:53.285 --> 00:09:54.985
+Vou pedir pra ele pescar teste, teste,
+
+00:09:59.835 --> 00:10:00.585
+c, 1,
+
+00:10:04.405 --> 00:10:04.905
+body,
+
+00:10:06.630 --> 00:10:07.130
+vazio
+
+00:10:09.430 --> 00:10:11.850
+e o retorno de erro
+
+00:10:12.709 --> 00:10:13.209
+está
+
+00:10:13.670 --> 00:10:14.170
+reformar
+
+00:10:15.190 --> 00:10:15.930
+o Airton
+
+00:10:17.685 --> 00:10:18.185
+algum
+
+00:10:18.645 --> 00:10:19.785
+comando errado estava
+
+00:10:20.325 --> 00:10:21.305
+subindo localmente
+
+00:10:22.325 --> 00:10:24.245
+então a sensação do meu best rodou terminação
+
+00:10:24.245 --> 00:10:26.185
+embox separou direto vim
+
+00:10:27.765 --> 00:10:28.825
+então ele vai subir
+
+00:10:30.660 --> 00:10:31.720
+Vai subir o servidor.
+
+00:10:32.040 --> 00:10:32.540
+Subir
+
+00:10:32.860 --> 00:10:33.360
+o
+
+00:10:33.680 --> 00:10:34.180
+servidor
+
+00:10:34.500 --> 00:10:36.260
+internamente e fez o teste aqui e aqui
+
+00:10:36.260 --> 00:10:37.620
+não é 1 teste não é 1 teste
+
+00:10:37.620 --> 00:10:39.780
+unitário né? É o teste pelo pela própria
+
+00:10:39.780 --> 00:10:42.580
+aplicação. Tá certo? Isso aqui vai ser muito
+
+00:10:42.580 --> 00:10:43.480
+útil né?
+
+00:10:44.145 --> 00:10:45.765
+Para a nossa telemetria.
+
+00:10:46.465 --> 00:10:49.045
+Bom, com isso nós fizemos aqui 1 tratamento
+
+00:10:49.585 --> 00:10:50.085
+unificado
+
+00:10:50.625 --> 00:10:51.925
+do dos nossos
+
+00:10:52.865 --> 00:10:54.565
+do dos erros propagados
+
+00:10:55.265 --> 00:10:56.325
+que podem ser
+
+00:10:56.940 --> 00:10:58.640
+lançados pela nossa aplicação
+
+00:10:59.020 --> 00:11:01.340
+lógico nossa aplicação didática só tem 2 em
+
+00:11:01.340 --> 00:11:03.680
+que Point mas é importante você conhecer essa
+
+00:11:03.820 --> 00:11:05.660
+técnica que Vai facilitar muito quando a gente
+
+00:11:05.660 --> 00:11:08.400
+for falar de volume de volume de observabilidade
+
+00:11:08.860 --> 00:11:09.520
+e telemetria
+
+00:11:09.980 --> 00:11:12.255
+tá bom Por hoje é só e nos
+
+00:11:12.255 --> 00:11:15.055
+vemos na próxima aula. Muito obrigado e tchau
+
+00:11:15.055 --> 00:11:15.555
+tchau.

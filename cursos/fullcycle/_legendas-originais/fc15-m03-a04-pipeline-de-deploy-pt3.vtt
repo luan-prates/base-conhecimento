@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.420
+GitHub deploy. Está aqui o nosso workflow direitinho.
+
+2
+00:00:03.800 --> 00:00:05.960
+Deixa eu ver se ele já terminou. Terminou. Aqui ó,
+
+3
+00:00:05.980 --> 00:00:08.460
+arquivo criado com três caminhos e assim por diante.
+
+4
+00:00:08.460 --> 00:00:11.360
+Tudo descrito aqui conforme eu pedi lá no prompt.
+
+5
+00:00:11.820 --> 00:00:13.560
+Então o workflow está aqui criado.
+
+6
+00:00:13.620 --> 00:00:18.560
+Deixa eu tirar essa telinha de pesquisa. Vou tirar aqui também o prompt.
+
+7
+00:00:18.840 --> 00:00:20.440
+O prompt vai estar disponível para vocês.
+
+8
+00:00:20.560 --> 00:00:22.320
+Eu não sei se eu já falei, mas falando de novo,
+
+9
+00:00:22.380 --> 00:00:23.680
+ele vai estar disponível aqui para vocês.
+
+10
+00:00:24.140 --> 00:00:26.080
+Então a gente vai passar aqui pelo YAML.
+
+11
+00:00:26.160 --> 00:00:29.680
+Vamos fazer um code review aqui basicamente do YAML. O nome,
+
+12
+00:00:29.960 --> 00:00:32.720
+do nosso workflow, deploy app API,
+
+13
+00:00:32.960 --> 00:00:38.620
+o on aqui no push para a branch main, ok? O workflow dispatch,
+
+14
+00:00:38.920 --> 00:00:45.200
+que basicamente são as etapas manuais que a gente pode fazer.
+
+15
+00:00:45.420 --> 00:00:47.560
+Então a gente tem aqui toda a descrição dela.
+
+16
+00:00:47.780 --> 00:00:51.080
+E os jobs? O job de teste, o que ele vai fazer?
+
+17
+00:00:51.160 --> 00:00:53.220
+Ele vai instalar as dependências do Python.
+
+18
+00:00:53.980 --> 00:00:56.360
+que é basicamente um comando de fato, igual eu tinha dito lá,
+
+19
+00:00:56.440 --> 00:01:01.060
+a gente vai dar um comando de pip install e assim por diante, vai fazer um run lint,
+
+20
+00:01:01.140 --> 00:01:03.800
+vai usar o lint do próprio
+
+21
+00:01:03.800 --> 00:01:08.480
+Python aqui para fazer um teste
+
+22
+00:01:08.480 --> 00:01:12.900
+e vai rodar alguns testes aqui com o pytest na aba testes aqui,
+
+23
+00:01:13.000 --> 00:01:16.140
+que é o nosso arquivinho aqui. Legal?
+
+24
+00:01:17.200 --> 00:01:20.880
+O build, o que o build vai fazer? Como a gente está rodando localmente,
+
+25
+00:01:21.450 --> 00:01:25.670
+Como funcionaria, assim, se a gente estivesse usando um servidor cloud?
+
+26
+00:01:26.510 --> 00:01:28.610
+Você poderia, por exemplo, na AWS,
+
+27
+00:01:28.950 --> 00:01:33.890
+você poderia fazer um build para mandar para o ECR, por exemplo,
+
+28
+00:01:33.890 --> 00:01:40.150
+que é o repositório de imagens que você coloca essas imagens dos seus projetos lá.
+
+29
+00:01:40.390 --> 00:01:41.390
+No nosso caso,
+
+30
+00:01:41.450 --> 00:01:43.670
+como a gente está usando aqui localmente,
+
+31
+00:01:43.690 --> 00:01:46.310
+a gente vai dar um Docker Build Image. Na verdade,
+
+32
+00:01:46.370 --> 00:01:51.860
+esse é o nome do step lá dentro, né? Da parte lá dentro do nosso job.
+
+33
+00:01:52.480 --> 00:01:54.760
+Esse step, ele vai rodar um docker build,
+
+34
+00:01:54.940 --> 00:01:58.560
+menos -t, app, latest e assim por diante. Então,
+
+35
+00:01:58.580 --> 00:02:02.420
+ele vai buildar a imagem para mim e deixar disponível através do Docker.
+
+36
+00:02:02.760 --> 00:02:05.840
+Vai colocar uma tag na imagem nossa,
+
+37
+00:02:06.060 --> 00:02:11.640
+tag image with number, então ele vai gerar lá uma tag com o número de execução,
+
+38
+00:02:11.820 --> 00:02:14.980
+tanto que ele pega aqui github run number,
+
+39
+00:02:15.140 --> 00:02:17.460
+então ele vai, para cada vez que ele rodar aquele job,
+
+40
+00:02:17.640 --> 00:02:20.170
+ele gera uma imagem, daquela execução,
+
+41
+00:02:20.290 --> 00:02:23.290
+legal? Então assim você consegue meio que versionar
+
+42
+00:02:23.290 --> 00:02:27.690
+e ver aquelas imagens ali guardadas. Se tiver dentro de um ECR,
+
+43
+00:02:27.950 --> 00:02:31.370
+por exemplo, você consegue ir vendo como aquela imagem foi evoluída,
+
+44
+00:02:31.490 --> 00:02:34.750
+ok? O deploy, que vai usar o EFS host também,
+
+45
+00:02:34.930 --> 00:02:37.630
+que é a parte que vai depender, esse needs aqui,
+
+46
+00:02:37.670 --> 00:02:39.830
+a dependência, então ele depende do build da etapa anterior,
+
+47
+00:02:40.090 --> 00:02:43.990
+e vai verificar se github .invitename for um push,
+
+48
+00:02:44.170 --> 00:02:47.410
+ele vai fazer, vai iniciar aqui, ok?
+
+49
+00:02:48.090 --> 00:02:51.930
+Então, em primeira parte, a gente vai fazer o load da imagem para dentro do K3D,
+
+50
+00:02:52.050 --> 00:02:57.210
+porque a imagem está disponível dentro do Docker. Então, a gente precisa inserir,
+
+51
+00:02:57.270 --> 00:03:02.450
+Fazer a inserção dessa imagem dentro do nosso Cluster Kubernetes. Depois,
+
+52
+00:03:03.850 --> 00:03:09.390
+vai fazer o deploy de todos os arquivos que estão dentro do K3D. Legal?
+
+53
+00:03:10.170 --> 00:03:12.950
+Desculpa, todos os arquivos que estão aqui na pasta. Então,
+
+54
+00:03:12.970 --> 00:03:15.980
+a gente tem um K8s barra. todos os arquivos. Então,
+
+55
+00:03:16.000 --> 00:03:18.380
+ele vai fazer o deploy de cada um desses caras aqui.
+
+56
+00:03:18.720 --> 00:03:24.420
+Ele vai dar um wait rollout, que ele vai esperar todos os caras ficarem ativos.
+
+57
+00:03:25.020 --> 00:03:31.260
+Ficaram ativos, ele vai terminar. Fica nesse wait for rollout aqui do app API.
+
+58
+00:03:31.520 --> 00:03:35.780
+Ele vai ficar também esperando o Postgres ficar pronto e o Heads ficar pronto,
+
+59
+00:03:35.980 --> 00:03:39.280
+que são esses dois caras aqui. Esse é o Postgres,
+
+60
+00:03:39.420 --> 00:03:43.540
+esse é o Heads e aqui é o deploy de fato do nosso serviço. Ok?
+
+61
+00:03:44.180 --> 00:03:46.660
+Ficou todo mundo pronto, ele vai fazer um smoke test,
+
+62
+00:03:46.840 --> 00:03:51.840
+que é basicamente só um teste de se nosso serviço está funcionando, se ele está de pé.
+
+63
+00:03:51.960 --> 00:03:57.260
+Ele vai simplesmente fazer um curl lá dentro. Fez o curl, a gente vai terminar ali,
+
+64
+00:03:57.360 --> 00:04:01.360
+deploy está feito. Manual deploy vai fazer exatamente todas aquelas etapas lá.
+
+65
+00:04:01.720 --> 00:04:05.120
+E o destroy, ele vai deletar os recursos do K8s.
+
+66
+00:04:05.400 --> 00:04:07.160
+Então ele vai matar tudo do Kubernetes.
+
+67
+00:04:07.520 --> 00:04:09.600
+Claro que no nosso caso aqui a gente só tem um projeto.
+
+68
+00:04:09.660 --> 00:04:13.060
+Se a gente fosse fazer isso em um ambiente maior,
+
+69
+00:04:13.430 --> 00:04:17.690
+a gente teria que colocar aqui uma definição certinha
+
+70
+00:04:17.690 --> 00:04:19.510
+do que você quer fazer no strike. Ok?
+
+71
+00:04:20.110 --> 00:04:22.690
+Então, feito isso, próxima etapa.
+
+72
+00:04:22.790 --> 00:04:27.190
+Vamos fazer lá o nosso Action Lint,
+
+73
+00:04:27.210 --> 00:04:31.710
+que é simplesmente a gente vai testar se esse YAML está válido,
+
+74
+00:04:31.710 --> 00:04:33.810
+se ele está todo certinho. Então,
+
+75
+00:04:33.850 --> 00:04:39.090
+a gente vai aqui no próprio Visual Studio Code.
+
+76
+00:04:41.210 --> 00:04:43.810
+Podemos abrir aqui um terminal e a gente pode fazer um teste.
+
+77
+00:04:44.110 --> 00:04:46.030
+Então, basicamente, vai digitar Action Lint,
+
+78
+00:04:46.250 --> 00:04:48.470
+já está até o comando ali que eu tinha feito antes,
+
+79
+00:04:48.630 --> 00:04:52.410
+.github barra workflows
+
+80
+00:04:52.410 --> 00:04:58.120
+barra security security.yml.
+
+81
+00:04:58.640 --> 00:05:00.240
+Isso aqui é yml.
+
+82
+00:05:01.070 --> 00:05:04.210
+Feito isso, ele vai validar. Não,
+
+83
+00:05:04.950 --> 00:05:08.930
+é que ele não achou o nosso arquivinho. Então, onde que a gente está? App API.
+
+84
+00:05:11.320 --> 00:05:14.860
+Não, eu coloquei security, não é security. Security é a outra pipeline. Está vendo?
+
+85
+00:05:14.880 --> 00:05:19.760
+Eu fiz o teste na outra e troquei as bolas aqui. Deploy.yml.
+
+86
+00:05:21.820 --> 00:05:23.440
+Validou. Vamos de novo.
+
+87
+00:05:24.020 --> 00:05:28.300
+Validou. Não achou nenhum erro na nossa pipeline. Então, basicamente,
+
+88
+00:05:28.320 --> 00:05:32.240
+nossa pipeline está apta e está funcionando. Se eu, por exemplo,
+
+89
+00:05:32.320 --> 00:05:37.060
+viesse aqui e vamos colocar aqui um GitHub Event Name.
+
+90
+00:05:37.260 --> 00:05:40.780
+Vamos tentar tirar esse cara aqui e vamos salvar. Já até marcou aqui como erro.
+
+91
+00:05:41.440 --> 00:05:45.120
+E vamos rodar essa pipeline de novo. Vou dar um CLI aqui no terminal.
+
+92
+00:05:45.360 --> 00:05:47.440
+E vamos rodar de novo esse Action Lint.
+
+93
+00:05:47.680 --> 00:05:51.180
+Aqui ele já achou que esse GitHub Name aqui não existe.
+
+94
+00:05:51.460 --> 00:05:55.160
+E aqui me dá todas as propriedades que a gente pode usar lá dentro.
+
+95
+00:05:55.500 --> 00:05:57.900
+Então, são esses erros que a gente tem que pegar.
+
+96
+00:05:58.960 --> 00:06:03.120
+Self-hosted, por exemplo. Esse erro de formatação mesmo.
+
+97
+00:06:03.440 --> 00:06:07.340
+Esse V4 aqui. Provavelmente ele vai aceitar. Vamos ver.
+
+98
+00:06:07.990 --> 00:06:11.710
+Ele aceitou porque ele não entende esse B4, mas algum erro de formatação,
+
+99
+00:06:11.750 --> 00:06:14.130
+algum if que não está legal, etc.
+
+100
+00:06:14.490 --> 00:06:17.610
+Ele vai criticar para você e vai te falar exatamente.
+
+101
+00:06:17.610 --> 00:06:20.470
+Onde está o erro e você pode corrigir. Então,
+
+102
+00:06:20.550 --> 00:06:24.610
+É sempre bom você fazer esse action link depois
+
+103
+00:06:24.610 --> 00:06:30.590
+Que você gerar uma pipeline com o uso de AI. Legal?
+
+104
+00:06:30.650 --> 00:06:32.110
+Só para ver se está tudo ok.
+
+105
+00:06:32.330 --> 00:06:36.770
+Além de passar por cada um dos steps aqui para ver se ele ressurgiu de fato.
+
+106
+00:06:37.320 --> 00:06:42.060
+O que você queria ali. Ok? Próxima etapa agora, o que a gente vai fazer?
+
+107
+00:06:42.180 --> 00:06:45.720
+Vamos fazer aqui um push para
+
+108
+00:06:45.720 --> 00:06:51.640
+Uma branch lá dentro do nosso repositório. Então, vamos lá.
+
+109
+00:06:51.720 --> 00:06:54.980
+Git checkout -b. O -b é para criar novas branches,
+
+110
+00:06:55.160 --> 00:07:00.340
+Então, a gente vai fazer aqui subindo, o nome da branch, né? Vamos colocar aqui.
+
+111
+00:07:01.240 --> 00:07:04.460
+Subir, workflow,
+
+112
+00:07:05.570 --> 00:07:07.010
+Deploy.
+
+113
+00:07:07.690 --> 00:07:09.330
+Vamos colocar esse nome de branch aqui.
+
+114
+00:07:10.230 --> 00:07:11.610
+Fiz o checkout para a branch.
+
+115
+00:07:12.130 --> 00:07:14.670
+Lembrando que, quando você estiver na branch main,
+
+116
+00:07:14.890 --> 00:07:20.770
+Para você não ter nenhum problema de branches desalinhadas,
+
+117
+00:07:20.890 --> 00:07:24.190
+Sempre faz um git pull dentro da branch main para ele baixar
+
+118
+00:07:24.190 --> 00:07:27.490
+Tudo que já foi colocado nesse repositório antes de você.
+
+119
+00:07:28.050 --> 00:07:33.970
+Então, vamos lá. git add ponto, para a gente adicionar tudo. Você poderia, o ponto aqui,
+
+120
+00:07:34.030 --> 00:07:36.330
+Ele pega tudo que você fez de alteração e adiciona.
+
+121
+00:07:36.370 --> 00:07:38.930
+Você poderia colocar o caminho completo do arquivo,
+
+122
+00:07:38.930 --> 00:07:40.610
+Que ele iria adicionar só aquele arquivo, tá?
+
+123
+00:07:40.790 --> 00:07:43.210
+Como a gente alterou só o deploy aqui que ele criou,
+
+124
+00:07:43.270 --> 00:07:47.370
+A gente vai colocar um git add ponto, ok?
+
+125
+00:07:48.030 --> 00:07:54.650
+Git commit -m, a gente vai colocar aqui uma mensagem de commit, tá?
+
+126
+00:07:54.690 --> 00:07:57.790
+O -m é para a gente colocar uma mensagem de commit. Então, vamos lá, subir.
+
+127
+00:07:59.570 --> 00:08:04.010
+Workflow de deploy para
+
+128
+00:08:05.510 --> 00:08:09.240
+Kubernetes. Ok?
+
+129
+00:08:09.960 --> 00:08:13.740
+Então, fazendo um commit, ok? Adicionei.
+
+130
+00:08:13.860 --> 00:08:18.620
+Vocês podem notar aqui que ele saiu do verdinho e agora já está aqui no cinza,
+
+131
+00:08:18.620 --> 00:08:23.200
+Na mesma cor dos outros, porque a gente adicionou ele. Fazer um git push origin,
+
+132
+00:08:23.870 --> 00:08:29.190
+Que é a branch atual, para o nome, o mesmo nome de branch que você criou.
+
+133
+00:08:29.500 --> 00:08:34.080
+Porque ele vai fazer o push lá para o GitHub. Então,
+
+134
+00:08:34.200 --> 00:08:36.400
+Feito isso, push feito para o GitHub,
+
+135
+00:08:36.560 --> 00:08:40.860
+O código já está sincronizado com a nossa branch remota,
+
+136
+00:08:40.900 --> 00:08:44.220
+Que no caso aqui é o nosso GitHub. Ok?
+

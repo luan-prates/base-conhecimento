@@ -1,0 +1,918 @@
+WEBVTT
+
+1
+00:00:00.020 --> 00:00:04.600
+Bom galera, show de bola aí. Continuando a nossa ideia aqui de skills,
+
+2
+00:00:04.840 --> 00:00:05.840
+o que a gente vai falar agora?
+
+3
+00:00:05.960 --> 00:00:12.620
+Agora a gente vai falar sobre a parte de como uma skill pode executar um sub-agent, tá?
+
+4
+00:00:13.140 --> 00:00:17.060
+E pra isso, o que eu fiz? Preparei mais uma demo aqui pra vocês, tá?
+
+5
+00:00:17.220 --> 00:00:19.260
+No qual a gente tem um pequeno projeto,
+
+6
+00:00:19.540 --> 00:00:23.140
+ele é um pouquinho maior dessa vez, mas é basicamente um projetinho JavaScript.
+
+7
+00:00:24.170 --> 00:00:29.210
+Contém testes, tem aqui uma migration, tem uma conexão junto ao banco de dados,
+
+8
+00:00:29.370 --> 00:00:32.670
+tem também uma pipeline, bem simples,
+
+9
+00:00:32.830 --> 00:00:38.330
+mas que vai dar para a gente fazer uma coisa muito interessante e começar
+
+10
+00:00:38.330 --> 00:00:43.150
+a entender um pouco mais sobre essa parte do uso de skills com subagent.
+
+11
+00:00:43.330 --> 00:00:46.190
+Primeira coisa que é muito importante da gente esclarecer.
+
+12
+00:00:46.590 --> 00:00:50.190
+Que esta aula em específico e o assunto em questão
+
+13
+00:00:50.190 --> 00:00:54.090
+vai depender muito do tipo de CLI que você está utilizando,
+
+14
+00:00:54.110 --> 00:00:56.270
+do tipo de harness que você está utilizando.
+
+15
+00:00:56.410 --> 00:00:57.570
+E por que eu falo isso?
+
+16
+00:00:57.690 --> 00:01:02.550
+Porque existem harness que têm agentes que fazem exatamente
+
+17
+00:01:02.550 --> 00:01:04.110
+a mesma coisa que eu vou falar aqui,
+
+18
+00:01:04.170 --> 00:01:05.170
+porém com nomes diferentes.
+
+19
+00:01:05.750 --> 00:01:10.610
+Existem CLIs, harnesses, que não têm nenhum tipo de agente. Então,
+
+20
+00:01:10.690 --> 00:01:14.450
+vai depender de fato de qual você está utilizando,
+
+21
+00:01:14.450 --> 00:01:16.410
+se é o Cloud Code, se é o Codex,
+
+22
+00:01:16.410 --> 00:01:21.430
+ou se é qualquer um que existe aí no mercado, tá? Em especial,
+
+23
+00:01:21.510 --> 00:01:27.870
+falando do Cloud Code, e aí, agora é exclusivo do Cloud Code, tá? Porém,
+
+24
+00:01:27.870 --> 00:01:32.490
+tudo que eu explicar aqui vai servir de forma geral para qualquer outro harness,
+
+25
+00:01:32.710 --> 00:01:37.790
+ele trabalha com esses tipos de agentes. Então,
+
+26
+00:01:37.850 --> 00:01:40.050
+a gente tem um carinha chamado de Explorer.
+
+27
+00:01:40.590 --> 00:01:44.970
+Uma parte de plan e outra de general purpose, beleza?
+
+28
+00:01:46.270 --> 00:01:47.730
+Conforme eu disse para vocês,
+
+29
+00:01:47.810 --> 00:01:54.590
+esses nomes podem ser alterados aí de acordo com o CLI que você está utilizando,
+
+30
+00:01:54.650 --> 00:01:58.290
+perfeito? Então, como que a gente faz para usar esses carinhas?
+
+31
+00:01:58.490 --> 00:02:02.130
+Antes da gente trabalhar na skill, de fato,
+
+32
+00:02:02.270 --> 00:02:06.630
+eu queria mostrar para vocês o que cada um desses carinhas fazem.
+
+33
+00:02:06.870 --> 00:02:11.180
+Primeiro, temos aqui o agente de exploração. Ou seja,
+
+34
+00:02:11.300 --> 00:02:12.900
+ele é um agente super rápido.
+
+35
+00:02:13.220 --> 00:02:16.580
+Geralmente vai utilizar sempre o modelo mais barato
+
+36
+00:02:16.580 --> 00:02:20.360
+e o mais rápido para realmente ser eficiente.
+
+37
+00:02:20.480 --> 00:02:25.760
+E ele trabalha bastante com ferramentas de leitura. Por quê?
+
+38
+00:02:25.820 --> 00:02:30.100
+Porque ele tem o propósito de basicamente fazer o mapping
+
+39
+00:02:30.100 --> 00:02:34.760
+ou a busca de forma muito rápida para o usuário.
+
+40
+00:02:34.840 --> 00:02:37.320
+Temos também um carinha chamado Plan.
+
+41
+00:02:37.860 --> 00:02:44.340
+Este cara. Ele tem acesso a itens externos, então ele vai ser um agente de pesquisa.
+
+42
+00:02:45.790 --> 00:02:48.270
+Diferente do carinha de cima, que é o Explorer,
+
+43
+00:02:48.510 --> 00:02:52.830
+ele vai sempre herdar o modelo no qual a gente está utilizando.
+
+44
+00:02:52.830 --> 00:02:54.850
+No meu caso aqui, todo esse tempo,
+
+45
+00:02:54.870 --> 00:02:59.490
+estou utilizando o Opus 4.8. Então, caso eu entre em planejamento,
+
+46
+00:02:59.530 --> 00:03:06.200
+ele vai herdar por padrão. E ele tem as ferramentas somente leitura também.
+
+47
+00:03:07.610 --> 00:03:10.030
+E edit são negados por padrão, tá?
+
+48
+00:03:10.330 --> 00:03:13.470
+E quando eu vou utilizar esse carinha aqui, como por exemplo,
+
+49
+00:03:13.510 --> 00:03:17.490
+eu vou planejar alguma coisa, né? Inclusive, o modo plan do Cloud Code,
+
+50
+00:03:17.630 --> 00:03:18.990
+a gente faz o uso desse cara.
+
+51
+00:03:19.710 --> 00:03:22.730
+E para finalizar, a gente tem um carinha de general purpose.
+
+52
+00:03:23.210 --> 00:03:25.330
+E esse cara aqui, ele vai fazer o quê?
+
+53
+00:03:25.390 --> 00:03:28.210
+Ele é um agente generalista, ou seja,
+
+54
+00:03:28.230 --> 00:03:33.630
+ele é capaz de executar N tipos de tarefas diferentes com múltiplas etapas.
+
+55
+00:03:34.000 --> 00:03:39.200
+Isso geralmente envolve exploração, alguma ação,
+
+56
+00:03:39.200 --> 00:03:41.160
+seja de edição, seja de write.
+
+57
+00:03:41.360 --> 00:03:45.260
+Ele é inteligente o suficiente, vamos dizer assim,
+
+58
+00:03:45.420 --> 00:03:50.760
+para que ele consiga iniciar uma tarefa que tem múltiplas etapas
+
+59
+00:03:50.760 --> 00:03:57.230
+e consiga concluir isso sem problema algum ou com poucos problemas.
+
+60
+00:04:04.190 --> 00:04:06.670
+que nós estamos utilizando na conversa, tá?
+
+61
+00:04:06.870 --> 00:04:10.210
+Esse cara aqui é basicamente o que a gente utiliza no dia a dia,
+
+62
+00:04:10.350 --> 00:04:13.430
+tá? E o propósito dele, como eu disse,
+
+63
+00:04:13.510 --> 00:04:18.350
+vai ser para trabalhar com tarefas de múltiplas etapas, ok?
+
+64
+00:04:19.270 --> 00:04:23.330
+Entendido essa parte dos tipos de agente que nós temos hoje disponível,
+
+65
+00:04:23.390 --> 00:04:25.110
+agora o ponto é, ok,
+
+66
+00:04:25.210 --> 00:04:29.050
+o que eu faço com isso, né? E é exatamente isso que eu vou mostrar para vocês.
+
+67
+00:04:30.130 --> 00:04:33.260
+O Cloud Code, em especial, se a gente quiser,
+
+68
+00:04:33.300 --> 00:04:37.060
+a gente pode disparar subagentes por padrão.
+
+69
+00:04:37.220 --> 00:04:40.900
+Mas o nosso foco aqui não está em entender
+
+70
+00:04:40.900 --> 00:04:44.140
+como utilizar subagentes e coisas nesse sentido.
+
+71
+00:04:44.200 --> 00:04:46.160
+Nosso foco aqui é mais voltado,
+
+72
+00:04:46.200 --> 00:04:50.020
+a nossa ótica vai ser mais voltada para o uso da skill. Porque dentro da skill,
+
+73
+00:04:50.180 --> 00:04:54.400
+a gente também pode fazer o uso desses subagentes e disparar
+
+74
+00:04:54.400 --> 00:04:58.060
+subagentes específicos para colher determinadas informações e
+
+75
+00:04:58.060 --> 00:04:59.740
+trabalhar dentro da nossa skill.
+
+76
+00:05:00.620 --> 00:05:03.060
+Bom, pessoal, então vamos fazer o seguinte aqui.
+
+77
+00:05:03.160 --> 00:05:06.940
+Eu vou gerar uma nova skill. Essa skill,
+
+78
+00:05:07.020 --> 00:05:11.780
+ela vai ser uma skill que, inclusive, bem útil aí também pra vocês, que vai ser...
+
+79
+00:05:11.780 --> 00:05:17.700
+Imagine quando você tem aqui um onboarding de um novo projeto ou até,
+
+80
+00:05:17.800 --> 00:05:21.000
+eventualmente, você quer fazer documentações e coisas nesse sentido,
+
+81
+00:05:21.020 --> 00:05:23.640
+atualizar documentações, manter atualizada,
+
+82
+00:05:23.800 --> 00:05:25.720
+você vai poder utilizar essa skill aqui também,
+
+83
+00:05:25.820 --> 00:05:29.760
+claro, com as devidas atualizações e
+
+84
+00:05:30.850 --> 00:05:32.830
+customizações aí de acordo com o teu projeto, tá?
+
+85
+00:05:32.910 --> 00:05:37.390
+Ele vai basicamente mapear todo o nosso diretório ali e vai me
+
+86
+00:05:37.390 --> 00:05:41.410
+dizer o que tem em cada layer e coisas nesse sentido, tá?
+
+87
+00:05:42.200 --> 00:05:46.440
+Então, abrindo o Cloud Code, já estou aqui com ele aberto, o que eu vou fazer?
+
+88
+00:05:46.560 --> 00:05:49.360
+Vou pedir pra ele criar uma
+
+89
+00:05:49.620 --> 00:05:55.550
+skill dentro do projeto, subagentes criados,
+
+90
+00:05:56.130 --> 00:05:57.310
+Cloud
+
+91
+00:05:58.040 --> 00:05:59.760
+Skills, o
+
+92
+00:06:01.140 --> 00:06:02.160
+nome da skill
+
+93
+00:06:03.940 --> 00:06:07.620
+Será mapping project.
+
+94
+00:06:08.310 --> 00:06:12.400
+E aí, nós vamos fazer o seguinte.
+
+95
+00:06:12.520 --> 00:06:16.020
+O passo 1 dessa skill vai ser o quê?
+
+96
+00:06:16.060 --> 00:06:20.560
+Quebrar o projeto em questão.
+
+97
+00:06:22.180 --> 00:06:26.220
+Diretório / projeto em
+
+98
+00:06:26.420 --> 00:06:31.000
+questão em frentes independentes. Vou
+
+99
+00:06:32.440 --> 00:06:35.560
+colocar aqui, que é importante, que é obrigatório.
+
+100
+00:06:37.970 --> 00:06:42.130
+Depois iremos utilizar subagentes.
+
+101
+00:06:42.970 --> 00:06:49.430
+E aí eu já explico um pouco melhor do porquê que isso é importante a gente entender,
+
+102
+00:06:49.570 --> 00:06:53.670
+porque subagents basicamente não vão compartilhar o mesmo contexto.
+
+103
+00:06:54.590 --> 00:07:00.730
+E aí eu vou dar, por exemplo, um exemplo de como poderia
+
+104
+00:07:01.250 --> 00:07:03.280
+ser essa quebra.
+
+105
+00:07:04.890 --> 00:07:08.730
+Vamos colocar aqui, por exemplo, uma quebra a nível de
+
+106
+00:07:09.550 --> 00:07:12.710
+A arquitetura, então ele poderia pegar ali entry point,
+
+107
+00:07:13.050 --> 00:07:15.970
+as camadas, módulos,
+
+108
+00:07:15.990 --> 00:07:22.000
+como o fluxo dos dados funciona,
+
+109
+00:07:22.040 --> 00:07:23.040
+camada
+
+110
+00:07:24.230 --> 00:07:29.520
+de dados, né? Vamos pegar ali a camada específica de dados,
+
+111
+00:07:29.700 --> 00:07:37.800
+models, esquemas, conexão de dados,
+
+112
+00:07:38.360 --> 00:07:39.600
+onde
+
+113
+00:07:40.780 --> 00:07:42.860
+o estado mora, por exemplo.
+
+114
+00:07:44.810 --> 00:07:50.580
+Alguma coisa relacionada. A testes também. Então. Dizer aí. Qual que é o framework.
+
+115
+00:07:52.890 --> 00:07:55.550
+Onde. Se localizam.
+
+116
+00:07:58.310 --> 00:07:59.470
+Qual a cobertura.
+
+117
+00:08:00.740 --> 00:08:05.640
+Atual. E. O que. Está coberto. Ou não.
+
+118
+00:08:06.600 --> 00:08:09.840
+O que mais que a gente pode colocar aqui. Ah. Vamos falar do build.
+
+119
+00:08:09.940 --> 00:08:19.990
+Build. E CI. Que a gente tem ali. O nosso GitHub. Scripts. De build. Pipeline.
+
+120
+00:08:22.390 --> 00:08:23.510
+Deploys. Enviar.
+
+121
+00:08:24.760 --> 00:08:26.080
+Se existir.
+
+122
+00:08:31.670 --> 00:08:49.670
+Segurança. Botar alguma coisa de segurança também. Notificação. Autorização. Segredos. Middlewares. Específicos.
+
+123
+00:08:50.530 --> 00:08:52.150
+Permissão. Segurança.
+
+124
+00:08:54.510 --> 00:08:55.610
+Show. Bom.
+
+125
+00:08:56.230 --> 00:08:58.830
+Mas o que a gente pode fazer aqui de quebra?
+
+126
+00:08:59.790 --> 00:09:03.910
+Creio que somente isso. E o passo 2 aqui. O que a gente vai fazer?
+
+127
+00:09:04.730 --> 00:09:06.670
+Galera. A gente vai ter aqui.
+
+128
+00:09:10.800 --> 00:09:18.440
+Comece lançando. Lance. Subagents.
+
+129
+00:09:19.220 --> 00:09:25.470
+Por cada frente disponível. Para. Curação.
+
+130
+00:09:26.390 --> 00:09:41.790
+Pode até colocar aqui. Utilize. Agents. Type. Explorer. E aí.
+
+131
+00:09:42.970 --> 00:09:46.940
+O que eu vou fazer. Todas as
+
+132
+00:09:49.210 --> 00:09:51.890
+mensagens, ou
+
+133
+00:09:53.560 --> 00:09:54.980
+seja, várias
+
+134
+00:09:56.380 --> 00:10:01.320
+chamadas que rodam
+
+135
+00:10:01.480 --> 00:10:04.560
+de forma concorrente.
+
+136
+00:10:07.230 --> 00:10:08.920
+E para cada
+
+137
+00:10:11.130 --> 00:10:12.610
+agente,
+
+138
+00:10:13.860 --> 00:10:15.700
+adicione um prompt.
+
+139
+00:10:21.050 --> 00:10:28.660
+E aí a gente vai pedir e capturar a conclusão. Vou botar aqui o prompt.
+
+140
+00:10:30.710 --> 00:10:32.630
+Subagent é o que? Explore.
+
+141
+00:10:33.810 --> 00:10:37.160
+O diretório. Mais.
+
+142
+00:10:38.680 --> 00:10:40.520
+Diretório. Da frente.
+
+143
+00:10:41.200 --> 00:10:42.240
+Subagent.
+
+144
+00:10:43.190 --> 00:10:47.160
+E mapeei. A frente.
+
+145
+00:10:50.240 --> 00:10:53.860
+List. Os arquivos. Como.
+
+146
+00:10:54.940 --> 00:10:56.940
+Caminho. E a linha.
+
+147
+00:10:59.460 --> 00:11:02.720
+Escreva. De forma.
+
+148
+00:11:04.050 --> 00:11:05.950
+Enxuta. O
+
+149
+00:11:08.920 --> 00:11:10.740
+que faz. E como funciona.
+
+150
+00:11:12.960 --> 00:11:15.080
+E aponte. Um.
+
+151
+00:11:16.680 --> 00:11:22.190
+Botar somente um ou dois riscos ou pontos de atenção.
+
+152
+00:11:22.690 --> 00:11:27.420
+Fique somente nessa frente de análise.
+
+153
+00:11:28.480 --> 00:11:34.370
+Devolva apenas o resumo. E, obviamente,
+
+154
+00:11:34.410 --> 00:11:40.650
+aqui eu poderia definir algo um pouco mais estruturado a nível de resultado. Mas,
+
+155
+00:11:40.810 --> 00:11:45.790
+no nosso caso aqui, só para a gente entender... Como que a gente pode fazer isso.
+
+156
+00:11:45.910 --> 00:11:50.010
+Já é o suficiente. Então vou botar aqui mais um passo.
+
+157
+00:11:50.130 --> 00:11:54.430
+Que é o passo 3. Que vai ser basicamente o wrapper disso tudo aqui.
+
+158
+00:11:55.050 --> 00:11:56.410
+Então junte.
+
+159
+00:11:57.960 --> 00:12:00.490
+Todos os resumos.
+
+160
+00:12:01.150 --> 00:12:06.370
+Das frentes que foram analisadas. E baseado nisso.
+
+161
+00:12:06.530 --> 00:12:14.420
+Gere um mapa do projeto repositório. Visão geral.
+
+162
+00:12:15.210 --> 00:12:20.570
+Uma seção por frente. Por onde começar,
+
+163
+00:12:21.120 --> 00:12:26.020
+riscos, prioridades. Aí, óbvio,
+
+164
+00:12:26.060 --> 00:12:29.720
+poderia descrever também para entender de fato o que
+
+165
+00:12:29.720 --> 00:12:35.660
+eu gostaria em cada parte aqui do meu relatório,
+
+166
+00:12:35.720 --> 00:12:38.660
+mas para agora não tem tanta necessidade.
+
+167
+00:12:38.860 --> 00:12:41.960
+Vamos rodar e vamos verificar o que vai acontecer.
+
+168
+00:12:43.310 --> 00:12:44.670
+Bom, galera, vamos lá.
+
+169
+00:12:45.270 --> 00:12:48.770
+Finalizamos aqui após 50 segundos praticamente.
+
+170
+00:12:49.770 --> 00:12:55.310
+Vamos dar uma olhada aqui no nosso resultado, né? Então, mapping project.
+
+171
+00:12:55.790 --> 00:12:58.950
+Inclusive, deixa eu já fazer um reload aqui nas minhas skills.
+
+172
+00:13:00.140 --> 00:13:02.120
+Vamos ver o que vai acontecer aqui.
+
+173
+00:13:02.360 --> 00:13:07.130
+Mapear o nosso repositório com o nosso SubAgent Explorer.
+
+174
+00:13:08.300 --> 00:13:11.420
+Ou seja, eu vou utilizar o modelo mais tranquilo ali,
+
+175
+00:13:11.480 --> 00:13:15.200
+que é o Raico. Vou abrir aqui no preview para ficar mais fácil.
+
+176
+00:13:18.990 --> 00:13:21.050
+Ok, quebrou a frente.
+
+177
+00:13:21.850 --> 00:13:23.800
+Lança. O nosso SubAgent.
+
+178
+00:13:24.320 --> 00:13:26.580
+Em paralelo. E
+
+179
+00:13:28.440 --> 00:13:32.630
+sintetiza. Perfeito.
+
+180
+00:13:33.530 --> 00:13:37.650
+Vamos testar. E vamos ver aqui qual vai ser o resultado.
+
+181
+00:13:38.970 --> 00:13:40.430
+Bom. Já trouxe aqui.
+
+182
+00:13:41.310 --> 00:13:45.070
+Alguma pequena amostra. Fez aqui.
+
+183
+00:13:45.750 --> 00:13:46.770
+Basicamente a ideia.
+
+184
+00:13:47.350 --> 00:13:50.750
+Das minhas frentes. E agora. Olha só. Os meus.
+
+185
+00:13:51.290 --> 00:13:54.990
+Sub-agents aqui já sendo disparados, todos ao mesmo tempo,
+
+186
+00:13:55.070 --> 00:13:59.050
+e explorando cada etapa aqui. E, obviamente,
+
+187
+00:13:59.190 --> 00:14:01.510
+o que vai acontecer aqui? Se eu quiser, por exemplo,
+
+188
+00:14:01.610 --> 00:14:04.250
+dar uma olhada nesse cara aqui, eu posso vir.
+
+189
+00:14:04.470 --> 00:14:09.350
+Volto para o main, posso vir para cá, volto para o main, posso vir no de segurança,
+
+190
+00:14:09.790 --> 00:14:12.510
+volto para o main e assim a gente vai brincando aqui.
+
+191
+00:14:12.650 --> 00:14:15.450
+Vamos ver o que vai acontecer como resultado final.
+
+192
+00:14:16.680 --> 00:14:19.780
+Bom, vamos lá. Todas as frentes foram lidas.
+
+193
+00:14:20.970 --> 00:14:24.510
+Vamos ver aí o que o modelo Raico nos trouxe, né? Então,
+
+194
+00:14:24.550 --> 00:14:26.390
+agora a gente tem o mapa do projeto e agora
+
+195
+00:14:26.390 --> 00:14:30.050
+sintetizado da forma que a gente havia pedido,
+
+196
+00:14:30.090 --> 00:14:34.010
+né? Então, nossa API de loja, temos aqui uma versão,
+
+197
+00:14:34.090 --> 00:14:38.490
+é uma API REST com Node e Express, utilizando Postgres.
+
+198
+00:14:39.380 --> 00:14:43.140
+O fluxo de requisição acontece no HTTP.
+
+199
+00:14:43.940 --> 00:14:48.140
+Temos um middleware, depois ele vai para pedido, entra no serviço,
+
+200
+00:14:48.180 --> 00:14:53.200
+o serviço consome a minha conexão e busca os dados lá no Postgres.
+
+201
+00:14:53.240 --> 00:14:55.280
+Depois, obviamente, para responder o usuário,
+
+202
+00:14:55.320 --> 00:14:58.320
+é só inverter isso aí que a gente tem o resultado,
+
+203
+00:14:58.540 --> 00:15:02.700
+né? Agora, por frente, a gente tem aqui a nível de arquitetura, o entry point,
+
+204
+00:15:02.840 --> 00:15:06.660
+a gente tem aqui as camadas HTTP, né?
+
+205
+00:15:06.780 --> 00:15:10.520
+Dois endpoints aqui específicos e temos também o nosso serviço.
+
+206
+00:15:11.380 --> 00:15:18.370
+Dado... Temos aqui somente a connection e a migration sobre testes.
+
+207
+00:15:19.980 --> 00:15:23.360
+Temos apenas um teste. Exatamente isso. E o build.
+
+208
+00:15:23.520 --> 00:15:25.960
+Temos ali o nosso workflow que eu havia mostrado para vocês.
+
+209
+00:15:26.140 --> 00:15:31.000
+E segurança. Por onde começar vamos ver a que
+
+210
+00:15:31.670 --> 00:15:36.010
+ponta que ele mostra. Então aqui a gente consegue entender stack.
+
+211
+00:15:36.710 --> 00:15:41.930
+Aqui é o nosso entry point. Aqui é como tudo funciona a nível de autoindicação.
+
+212
+00:15:42.210 --> 00:15:46.170
+Aqui é o caminho da requisição até a regra de negócio. Bacana.
+
+213
+00:15:46.730 --> 00:15:50.310
+Aqui é onde o estado mora. O banco de dados. E aqui.
+
+214
+00:15:50.760 --> 00:15:58.760
+É onde vivem os testes. Em relação a risco e prioridade. Prioridade. Crítica.
+
+215
+00:15:59.280 --> 00:16:05.020
+Alta ou média. Ele também conseguiu. Fazer uma pré-classificação.
+
+216
+00:16:05.380 --> 00:16:06.940
+Show de bola. E aí no final.
+
+217
+00:16:07.640 --> 00:16:11.040
+Ele me deu aqui uma ordem de ataque. Build quebrado.
+
+218
+00:16:12.240 --> 00:16:16.840
+Trabalhar com segredos. Hope Stays da API. E também qualidade da pipeline.
+
+219
+00:16:17.280 --> 00:16:20.020
+Ou seja. A gente tem aqui um resultado.
+
+220
+00:16:21.290 --> 00:16:26.250
+Bacana aí que, obviamente, com toda a customização necessária,
+
+221
+00:16:26.250 --> 00:16:29.130
+tanto da sua parte para exibir os dados que você precisa,
+
+222
+00:16:29.230 --> 00:16:31.490
+como também do projeto,
+
+223
+00:16:31.750 --> 00:16:36.850
+a gente consegue criar algo que dá para a gente aplicar em vários locais,
+
+224
+00:16:36.850 --> 00:16:39.710
+como, por exemplo, permanecer com a nossa documentação sempre atualizada,
+
+225
+00:16:39.930 --> 00:16:42.430
+fazer o onboarding de novas pessoas,
+
+226
+00:16:42.690 --> 00:16:46.130
+ou você fazer o seu próprio onboarding em novos
+
+227
+00:16:46.130 --> 00:16:47.670
+projetos que você for buscar e tudo mais.
+
+228
+00:16:48.190 --> 00:16:50.610
+Beleza? Então fica aí a dica de como que a gente
+
+229
+00:16:50.610 --> 00:16:53.810
+pode trabalhar com os subagents dentro das nossas skills.
+

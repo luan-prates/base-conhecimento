@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:03.420
+Então é isso aí, pessoal. Bora continuar aqui.
+
+2
+00:00:03.520 --> 00:00:06.240
+Vamos agora implementar uma pipeline de segurança
+
+3
+00:00:06.240 --> 00:00:11.020
+que vai ser executada antes do nosso deploy.
+
+4
+00:00:11.460 --> 00:00:16.880
+Essa pipeline visa fazer alguns scanners dentro do nosso projeto,
+
+5
+00:00:16.920 --> 00:00:18.540
+dentro do nosso sistema,
+
+6
+00:00:18.820 --> 00:00:21.940
+antes de, de fato, fazer o deploy para o nosso ambiente.
+
+7
+00:00:22.740 --> 00:00:29.020
+Então vamos fazer a automação usando o SonarQube mais o Trivy.
+
+8
+00:00:29.560 --> 00:00:30.820
+para fazer algumas avaliações,
+
+9
+00:00:30.820 --> 00:00:35.320
+e o LLM para juntar
+
+10
+00:00:35.320 --> 00:00:39.100
+essas duas avaliações dos dois
+
+11
+00:00:39.100 --> 00:00:43.060
+sistemas e dar um parecer final para a gente de segurança.
+
+12
+00:00:44.140 --> 00:00:50.640
+Essa pipeline, diferente da outra que roda no merge para a branch main,
+
+13
+00:00:50.820 --> 00:00:54.880
+essa vai rodar no momento que a gente fizer a abertura do pull request.
+
+14
+00:00:55.340 --> 00:00:57.920
+Fez a abertura do pull request, essa pipeline entra.
+
+15
+00:00:58.300 --> 00:01:03.260
+e ela vai definir se a gente pode ou não fazer o merge para main,
+
+16
+00:01:03.380 --> 00:01:04.940
+que no caso é o deploy,
+
+17
+00:01:05.120 --> 00:01:06.720
+né? A gente pode ou não fazer o merge para
+
+18
+00:01:06.720 --> 00:01:09.800
+main para iniciar o deploy do nosso serviço, ok?
+
+19
+00:01:10.480 --> 00:01:15.740
+Então, o PR, o pull request como ponto de controle, ou seja,
+
+20
+00:01:15.840 --> 00:01:17.580
+feito o pull request,
+
+21
+00:01:17.620 --> 00:01:19.200
+é onde o código vai
+
+22
+00:01:19.200 --> 00:01:25.120
+pedir permissão para entrar em deploy.
+
+23
+00:01:25.690 --> 00:01:29.450
+Então, o código vai executar ali, feito por pull request,
+
+24
+00:01:29.610 --> 00:01:32.630
+vai começar a parte de segurança, de qualidade do código,
+
+25
+00:01:32.730 --> 00:01:36.890
+e vai ter mais uma pipeline, que é essa pipeline de segurança.
+
+26
+00:01:37.350 --> 00:01:39.030
+A gente tem uma outra mostrando aqui,
+
+27
+00:01:39.090 --> 00:01:41.590
+só que ela vai ser a próxima pipeline que a gente vai desenvolver,
+
+28
+00:01:41.610 --> 00:01:44.150
+na última demo aí,
+
+29
+00:01:44.230 --> 00:01:48.330
+né? Então, a gente tem mais essa aqui que a gente vai colocar, ok?
+
+30
+00:01:49.370 --> 00:01:55.150
+Então, o merge vai ser bloqueado até o security agent rodar, mas o eval accurate,
+
+31
+00:01:55.490 --> 00:01:57.270
+que é a outra pipeline que a gente vai rodar. Então,
+
+32
+00:01:57.350 --> 00:01:59.590
+adiantando um pouco aqui como vai funcionar as coisas.
+
+33
+00:02:00.010 --> 00:02:04.110
+O code owner e o sign commit continuam obrigatórios,
+
+34
+00:02:04.210 --> 00:02:07.670
+então tem as aprovações de code owner, etc.,
+
+35
+00:02:07.670 --> 00:02:10.690
+mesmo com os pipelines gerados por IA,
+
+36
+00:02:10.870 --> 00:02:18.090
+mesmo com o comentário que a nossa avaliação fizer com o IA. Ok?
+
+37
+00:02:19.920 --> 00:02:24.960
+Então, vai funcionar basicamente assim. A gente vai ter uma avaliação do SonarQube,
+
+38
+00:02:25.160 --> 00:02:28.100
+vai ter uma avaliação do Trivy, com a CBS,
+
+39
+00:02:28.620 --> 00:02:33.720
+imagens de problemas. Então, se tem uma lib que foi comprometida, etc.
+
+40
+00:02:34.300 --> 00:02:38.540
+Esse Trivy vai falar isso pra gente. A gente vai ter o SonarQube aqui,
+
+41
+00:02:38.660 --> 00:02:44.160
+onde a gente vai ter alguns códigos e smells aqui, de vulnerabilidades, essas coisas.
+
+42
+00:02:45.010 --> 00:02:48.870
+E a gente vai ter o contexto para a gente mandar
+
+43
+00:02:48.870 --> 00:02:52.490
+para a IA para ela fazer a avaliação para a gente. Legal?
+
+44
+00:02:52.590 --> 00:02:56.990
+A gente vai desenvolver um agent em Python, mais o uso do LLM aqui.
+
+45
+00:02:57.090 --> 00:03:01.230
+No meu caso, estou usando o LLM local, que é o GPT-3.5.
+
+46
+00:03:02.070 --> 00:03:05.030
+Usando o LLM Studio. Vou mostrar para vocês aqui como funciona.
+
+47
+00:03:05.470 --> 00:03:08.370
+E a gente vai consolidar tudo isso e fazer um
+
+48
+00:03:08.370 --> 00:03:13.130
+comentário no pull request para o pessoal fazer a avaliação,
+
+49
+00:03:13.210 --> 00:03:18.770
+aprovar. E se for aprovado, seguir para fazer o deploy. Ok? Então,
+
+50
+00:03:18.830 --> 00:03:24.830
+aqui tem RCE em repositórios públicos.
+
+51
+00:03:24.830 --> 00:03:25.930
+que a gente consegue validar.
+
+52
+00:03:27.450 --> 00:03:31.930
+O CVE também em alguns serviços internos e assim por diante.
+
+53
+00:03:32.070 --> 00:03:35.350
+E tem um CodeSmart que são funções internas aqui. Ok?
+
+54
+00:03:36.010 --> 00:03:39.370
+Próxima parte aqui é um supply chain, que é um vetor de ataque.
+
+55
+00:03:39.770 --> 00:03:43.630
+Então, aqui a gente tem alguns ataques reais que já aconteceram aí.
+
+56
+00:03:44.170 --> 00:03:49.250
+Tipo o que aconteceu em 2020 com SolarWinds, que é um build de CISO comprometido,
+
+57
+00:03:49.310 --> 00:03:53.670
+então tinha comprometido o uso do SolarWinds aqui.
+
+58
+00:03:54.110 --> 00:03:58.690
+Esse XE Utils aqui, que é uma biblioteca,
+
+59
+00:03:58.770 --> 00:04:04.390
+que foi injetada uma parte de SSH lá dentro, que poderia fazer invasões em máquinas.
+
+60
+00:04:04.870 --> 00:04:09.730
+Dependência de Confusão, que pode colocar código,
+
+61
+00:04:09.750 --> 00:04:14.560
+pacotes maliciosos dentro do seu projeto aí. Legal.
+
+62
+00:04:15.340 --> 00:04:20.000
+Aqui alguns ataques específicos de AI, que é esse Model Poisoning,
+
+63
+00:04:20.000 --> 00:04:23.940
+que é basicamente modelos com backdoors nos pesos,
+
+64
+00:04:24.080 --> 00:04:28.220
+então ele pode abrir o backdoor dentro do seu servidor,
+
+65
+00:04:28.340 --> 00:04:32.160
+que pode facilitar o uso de ataques hackers, etc.
+
+66
+00:04:32.760 --> 00:04:35.140
+Funciona normalmente 99% das vezes,
+
+67
+00:04:35.320 --> 00:04:39.680
+executa uma ação do atacante quando
+
+68
+00:04:39.680 --> 00:04:43.160
+recebe algum input com um padrão específico.
+
+69
+00:04:43.360 --> 00:04:44.400
+Então, basicamente,
+
+70
+00:04:44.460 --> 00:04:50.620
+se um atacante gerar um modelo que tem esse model-posing,
+
+71
+00:04:50.740 --> 00:04:57.720
+ele vai conseguir mandar algum prompt específico que esse modelo vai aceitar,
+
+72
+00:04:57.780 --> 00:05:00.600
+processar e abrir um backdoor ali no seu sistema.
+
+73
+00:05:00.840 --> 00:05:04.100
+Legal? Prompt-posing via dependências. Então,
+
+74
+00:05:04.160 --> 00:05:07.010
+prompts injetados via documentos de RAG. Então,
+
+75
+00:05:07.050 --> 00:05:12.850
+você pode ter várias RAGs que você consegue injetar esses prompts lá dentro,
+
+76
+00:05:12.990 --> 00:05:17.930
+que vai contaminar o system prompt e outras partes da sua AI.
+
+77
+00:05:18.130 --> 00:05:21.290
+E o atacante não ataca o modelo diretamente.
+
+78
+00:05:21.470 --> 00:05:23.390
+Ele ataca os dados que o modelo consome.
+
+79
+00:05:23.490 --> 00:05:25.870
+No caso, os dados que estão na nossa base de conhecimento.
+
+80
+00:05:26.410 --> 00:05:29.550
+Pode acontecer deles fazerem ataques.
+
+81
+00:05:29.830 --> 00:05:34.810
+Alguns exemplos que a gente tem de problemas de ataques.
+
+82
+00:05:35.350 --> 00:05:37.490
+E por último, o tool pausing via MCP,
+
+83
+00:05:37.550 --> 00:05:39.970
+que é simplesmente servidores MCPs que vão
+
+84
+00:05:39.970 --> 00:05:45.510
+devolver códigos parecidos para a AI executar.
+
+85
+00:05:45.830 --> 00:05:49.650
+Então, a gente tem diversos servidores MCPs públicos aí
+
+86
+00:05:49.650 --> 00:05:50.990
+na internet que a gente pode usar,
+
+87
+00:05:51.150 --> 00:05:54.830
+porém a gente tem que tomar bastante cuidado para fazer o uso desses servidores,
+
+88
+00:05:54.950 --> 00:06:00.050
+desses serviços MCPs, antes de colocar dentro do nosso ambiente.
+
+89
+00:06:00.780 --> 00:06:04.200
+Com isso, a gente pode criar regras dentro das nossas pipelines,
+
+90
+00:06:04.580 --> 00:06:08.360
+onde a gente valida isso tudo antes de colocar dentro do nosso ambiente.
+
+91
+00:06:08.760 --> 00:06:11.280
+Só falei um pouco aqui de segurança para vocês entenderem
+
+92
+00:06:11.280 --> 00:06:14.500
+o que é possível colocar dentro da nossa pipeline.
+
+93
+00:06:14.900 --> 00:06:21.040
+Então, a gente consegue fazer vários tipos de
+
+94
+00:06:21.040 --> 00:06:23.180
+teste antes de fazer o deploy de fato.
+
+95
+00:06:25.580 --> 00:06:29.500
+Algumas mitigações aqui de ESL e ESA.
+
+96
+00:06:31.350 --> 00:06:37.650
+SAST, SBOM, mais Clifford. Então, a gente tem aqui SLCA, que é o framework,
+
+97
+00:06:37.830 --> 00:06:44.690
+que ele é um artefato construído, como se diz, de três níveis.
+
+98
+00:06:45.270 --> 00:06:51.290
+Então, a gente tem os três níveis, que é L1, que é o provenance documentado.
+
+99
+00:06:51.870 --> 00:06:55.710
+O L2, que é o build platform hospedado com provenance assinada.
+
+100
+00:06:56.030 --> 00:06:59.130
+E o L3, que é o build hardening, não.
+
+101
+00:07:00.940 --> 00:07:04.100
+Falsificável. SolarWinds seria mitigado em L3,
+
+102
+00:07:04.320 --> 00:07:10.260
+que é o build adulterado que não teria a província validada.
+
+103
+00:07:10.400 --> 00:07:16.140
+Então ele consegue fazer alguns tipos de validação. O SLSA responde,
+
+104
+00:07:16.140 --> 00:07:19.060
+esse artefato foi realmente construído da forma que eu digo?
+
+105
+00:07:19.710 --> 00:07:21.290
+Basicamente é isso, entendeu?
+
+106
+00:07:22.870 --> 00:07:28.510
+O SignalStoreStack, que ele tem essas partes aí de fusil,
+
+107
+00:07:28.790 --> 00:07:30.930
+que vai ser a IODC assinatura de Keyless.
+
+108
+00:07:31.310 --> 00:07:33.390
+Então, valida algumas assinaturas.
+
+109
+00:07:33.470 --> 00:07:39.810
+Assinaturas do container de Keyless e a transparência do log imutável. Então,
+
+110
+00:07:40.330 --> 00:07:43.610
+ele responde essa pergunta. Quem assinou esse artefato e quando?
+
+111
+00:07:43.890 --> 00:07:46.910
+Então, tem lá um carimbo de quem assinou.
+
+112
+00:07:47.110 --> 00:07:49.690
+Então, a gente consegue usar esses caras para
+
+113
+00:07:49.690 --> 00:07:54.770
+validar várias coisas antes da continuidade na pipeline.
+
+114
+00:07:55.420 --> 00:07:58.280
+A gente tem um SBOM, que é o Software Bill of Materials,
+
+115
+00:07:58.400 --> 00:08:01.400
+que a gente tem um formato ali focado em segurança,
+
+116
+00:08:01.700 --> 00:08:07.580
+formado pela OWASP, que é focado em segurança. O SPDX3,
+
+117
+00:08:07.820 --> 00:08:09.360
+que é o padrão líquido da Linux Foundation,
+
+118
+00:08:09.920 --> 00:08:12.920
+é gerado no build, consumido no deploy,
+
+119
+00:08:13.120 --> 00:08:17.500
+e permite rastrear os CVS transitivamente.
+
+120
+00:08:17.600 --> 00:08:22.780
+Então a gente consegue rastrear vários CVS ali que vão aparecendo. Legal?
+
+121
+00:08:23.340 --> 00:08:27.840
+Esse Kiberno Administration Controller, que verifica validações,
+
+122
+00:08:27.840 --> 00:08:29.680
+províncias e SBOM de admissões.
+
+123
+00:08:32.280 --> 00:08:34.920
+Bloqueia deploys sem assinatura da COSIGN,
+
+124
+00:08:35.080 --> 00:08:39.240
+então ele consegue fazer bloqueios de deploy para evitar
+
+125
+00:08:39.240 --> 00:08:43.060
+que a gente coloque código malicioso dentro do ambiente.
+
+126
+00:08:43.540 --> 00:08:49.280
+Valida SBOM, que é o que a gente falou no anterior.
+
+127
+00:08:50.900 --> 00:08:53.220
+E um policy as code, que é um policy de vacinação no Git.
+
+128
+00:08:53.420 --> 00:08:56.780
+Então a gente consegue usar essas mitigações aí
+
+129
+00:08:56.780 --> 00:08:58.480
+de segurança dentro da nossa pipeline.
+
+130
+00:08:59.180 --> 00:09:03.460
+Legal? E isso é possível porque a pipeline
+
+131
+00:09:03.460 --> 00:09:06.040
+dá essa possibilidade de a gente executar. Entendeu?
+
+132
+00:09:06.300 --> 00:09:12.440
+Então o fechamento é tipo SLSA, SIGNAL STORE, SBOM, GITHUB,
+
+133
+00:09:12.520 --> 00:09:18.140
+SUPLATIA e verificável end-to-end. Então a gente consegue verificar
+
+134
+00:09:19.040 --> 00:09:21.700
+a nossa entrega de código do início ao fim ali.
+
+135
+00:09:21.940 --> 00:09:26.100
+Nenhum mecanismo isolado cobre tudo. Então, basicamente,
+
+136
+00:09:26.160 --> 00:09:31.880
+não é uma coisa que vai te cobrir de todos os problemas do mundo,
+
+137
+00:09:31.980 --> 00:09:37.260
+de todos os problemas de ataque que tem aí em vários softwares por fora.
+
+138
+00:09:38.040 --> 00:09:43.420
+Então, a gente tem uma camada ali toda de defesa, uma camada...
+
+139
+00:09:44.170 --> 00:09:48.690
+complexa ali de defesa para evitar esses problemas.
+
+140
+00:09:49.030 --> 00:09:53.430
+Então a gente usa esses frameworks para fazer esses trabalhos.
+

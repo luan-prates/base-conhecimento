@@ -1,0 +1,570 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Nesta aula, nós vamos executar uma tarefa de simplificação.
+
+2
+00:00:04.920 --> 00:00:08.980
+Não é porque planejamos e implementamos que nós
+
+3
+00:00:08.980 --> 00:00:11.100
+não podemos simplificar o que foi feito.
+
+4
+00:00:12.640 --> 00:00:15.220
+Nunca pense que com
+
+5
+00:00:16.440 --> 00:00:19.000
+o melhor workflow do mundo para o seu projeto,
+
+6
+00:00:19.120 --> 00:00:21.960
+que a IA vai fazer as coisas 100% se não existe um código.
+
+7
+00:00:22.400 --> 00:00:27.060
+Sempre você pode fazer alguma mudança, alguma melhoria. Então,
+
+8
+00:00:27.080 --> 00:00:30.440
+aqui é o momento para fazer com que a IA implemente...
+
+9
+00:00:31.210 --> 00:00:34.280
+a IA faça a revisão.
+
+10
+00:00:35.510 --> 00:00:40.750
+Ok? Depois, você faz a revisão como deve e faz o commit.
+
+11
+00:00:41.010 --> 00:00:42.570
+A ideia é essa.
+
+12
+00:00:43.360 --> 00:00:48.520
+E nós poderíamos criar um plano, usar skills lá do skills.sh,
+
+13
+00:00:48.560 --> 00:00:51.660
+mas o Cloud Code já tem uma skill.
+
+14
+00:00:51.900 --> 00:00:55.660
+Eu vou pegar o mesmo Cloud Code System Prompts. Nós
+
+15
+00:00:56.330 --> 00:00:58.410
+temos aqui a skill simplify.
+
+16
+00:00:59.020 --> 00:01:01.180
+É uma skill que vai ser invocada pelo usuário,
+
+17
+00:01:01.240 --> 00:01:05.060
+nós vamos digitar /simplify e ela vai fazer um code review e cleanup.
+
+18
+00:01:05.280 --> 00:01:10.560
+A ideia dela é pegar os arquivos modificados e fazer uma revisão para reuso,
+
+19
+00:01:10.680 --> 00:01:14.520
+qualidade e eficiência. São esses três pilares. Na verdade,
+
+20
+00:01:14.560 --> 00:01:18.980
+ele vai lançar até três agentes para realizar esses reparos.
+
+21
+00:01:18.980 --> 00:01:21.320
+E ele conserta qualquer problema que for encontrado.
+
+22
+00:01:22.090 --> 00:01:27.210
+A ideia dele é pegar os arquivos que estão para ser comitados.
+
+23
+00:01:27.230 --> 00:01:29.650
+Então você não pode comitar os seus arquivos,
+
+24
+00:01:29.690 --> 00:01:34.960
+senão ele vai ver que não tem nenhuma mudança a ser feita, nenhuma correção.
+
+25
+00:01:35.800 --> 00:01:38.720
+Aí ele vai lançar esses três agentes nessa fase 2.
+
+26
+00:01:38.780 --> 00:01:40.700
+Primeiro ele identifica as mudanças,
+
+27
+00:01:40.700 --> 00:01:44.120
+aí ele lança três agentes. Um de reuso de código,
+
+28
+00:01:44.360 --> 00:01:48.660
+outro de qualidade e outro de eficiência.
+
+29
+00:01:49.510 --> 00:01:53.930
+A ideia é buscar se tem código duplicado que pode ser reusado,
+
+30
+00:01:54.030 --> 00:01:56.910
+code smells que são bem comuns de acontecer.
+
+31
+00:01:57.880 --> 00:02:03.260
+Às vezes, nós temos boas práticas que não são implementadas,
+
+32
+00:02:03.500 --> 00:02:05.760
+aqueles problemas de N mais 1.
+
+33
+00:02:06.520 --> 00:02:08.020
+Nós podemos ter, às vezes,
+
+34
+00:02:08.040 --> 00:02:10.840
+um código que vai fazer um monte de consultas no banco de dados.
+
+35
+00:02:11.160 --> 00:02:13.640
+Tem uma parte aqui de paralelismo,
+
+36
+00:02:13.700 --> 00:02:18.020
+essa aqui, que às vezes tem operações que podem acontecer de forma paralela.
+
+37
+00:02:18.040 --> 00:02:21.810
+Então, ele tem... Vários pontos que vão ser verificados,
+
+38
+00:02:21.890 --> 00:02:26.790
+e isso vai ser leve, porque cada agente vai trabalhar dentro do seu contexto,
+
+39
+00:02:27.010 --> 00:02:31.030
+depois ele só retorna o resultado para o agente principal.
+
+40
+00:02:31.390 --> 00:02:35.790
+E aqui tem a fase 3, para esperar os três agentes completarem,
+
+41
+00:02:35.830 --> 00:02:38.730
+então temos ali um panorama de tudo o que aconteceu.
+
+42
+00:02:39.410 --> 00:02:41.510
+Olhando para essa
+
+43
+00:02:42.210 --> 00:02:46.510
+skill, é uma skill muito simples, né? Simples até demais.
+
+44
+00:02:48.430 --> 00:02:50.070
+Apenas 56 linhas.
+
+45
+00:02:51.110 --> 00:02:53.850
+A princípio ela roda em qualquer ferramenta,
+
+46
+00:02:53.850 --> 00:02:56.490
+mas nós temos que prestar atenção em dois detalhes.
+
+47
+00:02:56.510 --> 00:03:03.140
+O primeiro, esse agentToolName é uma variável do próprio Cloud Code, que ele vai colocar o
+
+48
+00:03:04.230 --> 00:03:06.370
+nome do agente,
+
+49
+00:03:06.370 --> 00:03:09.390
+mas você pode retirar isso aqui ou colocar
+
+50
+00:03:09.390 --> 00:03:14.570
+como a ferramenta que você trabalha tem essa variável,
+
+51
+00:03:14.570 --> 00:03:16.850
+Um valor como esse. Então você precisa olhar,
+
+52
+00:03:16.850 --> 00:03:18.970
+por exemplo, para o cursor ou para o...
+
+53
+00:03:19.500 --> 00:03:23.660
+GitHub, por exemplo, GitHub Co-Pilot. E a questão dos três agentes?
+
+54
+00:03:24.670 --> 00:03:28.710
+Hoje, a maioria das ferramentas principais trabalha com sub-agentes,
+
+55
+00:03:28.750 --> 00:03:31.450
+mas aqui eu coloco asterisco para o Co-Pilot,
+
+56
+00:03:31.550 --> 00:03:34.270
+porque o Co-Pilot do modo padrão não trabalha.
+
+57
+00:03:34.920 --> 00:03:39.200
+Ele trabalha de forma sequencial, ele não vai lançar três agentes em paralelo.
+
+58
+00:03:39.200 --> 00:03:43.280
+Então, você tem que usar o Co-Pilot CLI.
+
+59
+00:03:46.390 --> 00:03:50.910
+Você tem que usar esse cara para ter esse suporte. Aí ele lança esses três agentes.
+
+60
+00:03:51.420 --> 00:03:53.920
+A questão é que, por exemplo, no Co-Pilot,
+
+61
+00:03:54.120 --> 00:03:57.010
+você teria que colocar um front matter
+
+62
+00:03:57.010 --> 00:04:01.210
+para explicar que isso iria para subagents,
+
+63
+00:04:01.210 --> 00:04:04.550
+então o ponto é que você tem que olhar certas configurações
+
+64
+00:04:04.550 --> 00:04:08.130
+para extrair o melhor de uma ferramenta como essa.
+
+65
+00:04:08.230 --> 00:04:12.340
+Mas a ideia é justamente verificar reuso do código, qualidade,
+
+66
+00:04:12.580 --> 00:04:17.360
+verificar questões de segurança e eficiência.
+
+67
+00:04:17.790 --> 00:04:21.130
+Que vão olhar para a performance do que está sendo feito,
+
+68
+00:04:21.210 --> 00:04:24.610
+por exemplo, essa questão aqui do N mais 1 e outras questões também.
+
+69
+00:04:25.010 --> 00:04:27.390
+Então nós podemos chegar aqui no nosso código,
+
+70
+00:04:27.550 --> 00:04:33.120
+eu estou com o Sonnet no Medium e Forte,
+
+71
+00:04:33.120 --> 00:04:36.200
+não precisa de nada além do que é isso.
+
+72
+00:04:36.750 --> 00:04:40.630
+É só fazer um /simplify, porque ela já faz parte do Cloud Code.
+
+73
+00:04:40.830 --> 00:04:44.430
+Mas como você já está tendo acesso a um repositório como esse,
+
+74
+00:04:44.530 --> 00:04:45.790
+você pode pegar essa skill,
+
+75
+00:04:45.910 --> 00:04:50.770
+colocar no seu baú de skills para poder fazer o reuso também.
+
+76
+00:04:51.590 --> 00:04:53.090
+Então, vamos rodar.
+
+77
+00:04:53.090 --> 00:04:57.670
+Esse cara não precisa colocar em nenhum modo planning ou nada disso.
+
+78
+00:04:57.910 --> 00:05:03.410
+Ele já vai lançar esses três agentes e já vai fazer as modificações.
+
+79
+00:05:03.410 --> 00:05:05.350
+Eu vou colocar aqui para aceitar.
+
+80
+00:05:06.060 --> 00:05:07.860
+Todas as edições já de uma vez,
+
+81
+00:05:08.140 --> 00:05:11.680
+porque aí ele já vai fazendo tudo de forma automática.
+
+82
+00:05:12.060 --> 00:05:13.440
+Então, olha o que ele está fazendo.
+
+83
+00:05:14.320 --> 00:05:17.100
+Ele vai fazer um git diff,
+
+84
+00:05:17.300 --> 00:05:21.160
+vai mostrar uma série de arquivos que estão modificados, e
+
+85
+00:05:23.590 --> 00:05:28.250
+aí ele vai lançar agora os três subagentes. Vamos aguardar o
+
+86
+00:05:29.910 --> 00:05:31.430
+resultado dele.
+
+87
+00:05:31.990 --> 00:05:34.750
+Ele está escaneando outros arquivos que estão modificados também.
+
+88
+00:05:35.340 --> 00:05:38.500
+E aqui está, então temos o agente de reuso,
+
+89
+00:05:38.680 --> 00:05:41.580
+o de qualidade de código e de eficiência. Na verdade,
+
+90
+00:05:41.620 --> 00:05:46.200
+como não temos muitas coisas, então vai ser executado bem rápido,
+
+91
+00:05:46.300 --> 00:05:50.860
+mas veja que ele está gastando até uma quantidade expressiva
+
+92
+00:05:51.690 --> 00:05:54.490
+de tokens, 28 mil aqui no caso do reuso.
+
+93
+00:05:56.060 --> 00:05:59.260
+Então, ele vai explorar tudo isso aqui, ele
+
+94
+00:06:00.090 --> 00:06:05.230
+ainda não fez nenhuma modificação nos arquivos, ele vai passar o resultado.
+
+95
+00:06:06.090 --> 00:06:12.390
+Para o agente principal, e aí ele vai fazer as execuções necessárias,
+
+96
+00:06:12.410 --> 00:06:13.790
+se é que ele encontrou alguma coisa.
+
+97
+00:06:14.010 --> 00:06:16.430
+Aqui ele mostra o sumário do que ele vai fazer, é algo bem simples,
+
+98
+00:06:16.570 --> 00:06:20.470
+então eu tenho aqui um optional chaining que não tem necessidade, é redundante,
+
+99
+00:06:20.630 --> 00:06:25.390
+porque no app config.ts já definimos que o default é a porta 3000,
+
+100
+00:06:25.570 --> 00:06:29.130
+são essas coisas que acabam acontecendo, porque aqui eu já defini que é 3000.
+
+101
+00:06:31.210 --> 00:06:36.940
+Agora, por que ele está fazendo 3000 aqui também? Isso não é um erro.
+
+102
+00:06:38.250 --> 00:06:41.770
+Não vai causar nenhum dano ao sistema, mas são coisas desnecessárias.
+
+103
+00:06:43.940 --> 00:06:46.620
+Depois isso vai tendo um acúmulo de juros.
+
+104
+00:06:47.600 --> 00:06:53.520
+Tem aqui o placeholder para futuras partes,
+
+105
+00:06:54.240 --> 00:06:55.580
+ele acabou removendo.
+
+106
+00:06:56.200 --> 00:06:59.720
+Aqui não precisaria, ele acabou removendo o comentário,
+
+107
+00:06:59.720 --> 00:07:02.060
+porque ele acabou percebendo que é desnecessário,
+
+108
+00:07:02.080 --> 00:07:04.560
+porque as nossas seeds viriam aqui.
+
+109
+00:07:06.190 --> 00:07:10.370
+Qual é o outro ponto que ele identificou? Agora o meu Cloud Code ficou zoado.
+
+110
+00:07:11.310 --> 00:07:18.280
+No data source está sendo chamado database config diretamente, porque
+
+111
+00:07:21.680 --> 00:07:25.300
+nós temos o database config, que
+
+112
+00:07:25.810 --> 00:07:30.690
+é esse carinha aqui, ele está sendo chamado usando a parte do Nest.
+
+113
+00:07:34.130 --> 00:07:37.510
+Aí é um falso positivo, eu já ia falar isso, isso aqui não tem problema,
+
+114
+00:07:37.670 --> 00:07:42.270
+porque nós não precisamos carregar o framework do Nest para
+
+115
+00:07:42.270 --> 00:07:45.970
+rodar apenas o TypeORM com os comandos de migração.
+
+116
+00:07:48.270 --> 00:07:53.450
+Migration run e etc. Não tem problema, é só um pacote, uma mera coincidência,
+
+117
+00:07:53.450 --> 00:07:59.590
+na verdade uma conveniência que nós estamos tendo. E tem o nome do database que
+
+118
+00:08:00.810 --> 00:08:02.290
+vamos
+
+119
+00:08:02.900 --> 00:08:04.600
+ver a modificação que ele fez.
+
+120
+00:08:11.930 --> 00:08:14.910
+Não entendi qual é a modificação que
+
+121
+00:08:15.580 --> 00:08:19.380
+ele acabou fazendo aqui, porque ele fez a modificação no name.test,
+
+122
+00:08:19.500 --> 00:08:20.640
+tirou o optional chaining.
+
+123
+00:08:23.560 --> 00:08:28.360
+Na verdade ele só implementou essas duas questões aqui, ele não considerou que...
+
+124
+00:08:29.520 --> 00:08:31.700
+Isso aqui é apenas coisas
+
+125
+00:08:32.850 --> 00:08:36.330
+que ele encontrou, mas apenas duas correções reais. Então,
+
+126
+00:08:36.370 --> 00:08:38.450
+é isso. Não tínhamos muito código também,
+
+127
+00:08:38.690 --> 00:08:41.690
+mas esse é o ponto. Então, voltando aqui para o nosso diagrama,
+
+128
+00:08:44.630 --> 00:08:47.610
+temos a simplificação executada,
+
+129
+00:08:47.650 --> 00:08:52.110
+muito mais qualidade no que foi implementado,
+
+130
+00:08:52.150 --> 00:08:56.490
+aí sim eu vou fazer o commit.
+
+131
+00:08:57.020 --> 00:08:58.980
+Então agora as coisas ficaram mais claras,
+
+132
+00:08:58.980 --> 00:09:01.880
+fizemos toda a fundação da IA, o planejamento,
+
+133
+00:09:02.100 --> 00:09:04.920
+ainda temos uma etapa que a IA vai fazer a revisão,
+
+134
+00:09:04.960 --> 00:09:09.260
+fazemos a nossa revisão, que obviamente nós não vamos fazer ali,
+
+135
+00:09:09.360 --> 00:09:12.320
+nem há nada a ser revisado,
+
+136
+00:09:12.360 --> 00:09:16.420
+aí fazemos o commit e ainda num processo de pull
+
+137
+00:09:16.420 --> 00:09:19.300
+request poderíamos ter aqui a revisão da IA novamente,
+
+138
+00:09:19.620 --> 00:09:22.080
+vendo outros contextos, vendo...
+
+139
+00:09:22.780 --> 00:09:27.380
+Se as bibliotecas utilizadas já não estão incorrendo em ataque de supply chains,
+
+140
+00:09:27.600 --> 00:09:32.620
+tem sido bem comum, e outras questões também. Então, veja que o workflow acaba
+
+141
+00:09:33.420 --> 00:09:38.080
+usando IA em várias etapas. Não significa que implementou,
+
+142
+00:09:38.080 --> 00:09:42.640
+acabou o uso da IA, não. Então, fechamos essa primeira parte.
+

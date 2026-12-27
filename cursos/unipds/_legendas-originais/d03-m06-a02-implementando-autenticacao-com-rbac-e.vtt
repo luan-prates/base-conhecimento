@@ -1,0 +1,1312 @@
+WEBVTT
+
+00:00:08.559 --> 00:00:10.240
+Voltando ao nosso projeto, a primeira coisa que
+
+00:00:10.240 --> 00:00:12.160
+a gente vai definir aí é como a
+
+00:00:12.160 --> 00:00:16.045
+gente vai usar o nosso JWT, perfeito. Assim
+
+00:00:16.045 --> 00:00:18.685
+como a gente estava usando lá no nosso
+
+00:00:18.685 --> 00:00:21.244
+na nossa aula de criptografia de dados né
+
+00:00:21.244 --> 00:00:23.404
+que a gente encriptava e encriptava dados a
+
+00:00:23.404 --> 00:00:25.404
+gente vai precisar de 1 chave secreta também
+
+00:00:25.404 --> 00:00:27.884
+pra gerar o token no jwt então vou
+
+00:00:27.884 --> 00:00:31.699
+vou gerar 1 aqui chamada jwt secret e
+
+00:00:31.699 --> 00:00:33.620
+aí você pode colocar qualquer nome cara então
+
+00:00:33.620 --> 00:00:36.579
+vai ser super secret geralmente a gente coloca
+
+00:00:36.579 --> 00:00:38.500
+1 senha meio pesada aqui né? Pras pessoas
+
+00:00:38.500 --> 00:00:40.820
+não conseguirem fazer engenharia reversa e ter acesso
+
+00:00:40.820 --> 00:00:43.480
+a gerar novos tokens ou visualizar o conteúdo
+
+00:00:43.940 --> 00:00:45.940
+do token é esse se não tiver a
+
+00:00:45.940 --> 00:00:48.265
+chave então isso eu vou colocar 1 chave
+
+00:00:48.265 --> 00:00:49.705
+que a gente vai expor porque a gente
+
+00:00:49.705 --> 00:00:53.225
+vai ligar no plugin do Fastify isso já
+
+00:00:53.225 --> 00:00:55.145
+vem aí fora da caixa pra gente poder
+
+00:00:55.145 --> 00:00:56.905
+usar, então aqui em cima você pode ver
+
+00:00:56.905 --> 00:00:59.065
+que já estava o jwt que que a
+
+00:00:59.065 --> 00:01:00.825
+gente precisa fazer? A gente precisa registrar esse
+
+00:01:00.825 --> 00:01:05.229
+plugin, vamos usar então Fastify register vai ser
+
+00:01:05.229 --> 00:01:08.430
+o Fastify jWT e ele pede aí alguns
+
+00:01:08.430 --> 00:01:09.950
+dados então eu vou passar o secret que
+
+00:01:09.950 --> 00:01:14.190
+é aquele nosso jwt secret perfeito? Como esse
+
+00:01:14.190 --> 00:01:16.750
+projeto tem 1 monte de coisa acontecendo aqui,
+
+00:01:16.750 --> 00:01:18.635
+que que eu quero fazer primeiro? Eu quero
+
+00:01:18.635 --> 00:01:20.715
+criar essa camada de autenticação lá nesse arquivo
+
+00:01:20.715 --> 00:01:23.115
+separado simulando como se fosse 1 projeto da
+
+00:01:23.115 --> 00:01:25.215
+vida real em que a gente precisa manter
+
+00:01:26.075 --> 00:01:27.775
+e trabalhar e manter o que já funcionava
+
+00:01:28.235 --> 00:01:31.615
+sem qualquer alteração. Pra começar vamos lá embaixo
+
+00:01:32.799 --> 00:01:36.799
+e vamos já descomentar a parte até pode
+
+00:01:36.799 --> 00:01:38.720
+ser até autenticação aqui ó até gerar o
+
+00:01:38.720 --> 00:01:40.560
+token beleza? Pra gente entender o que que
+
+00:01:40.560 --> 00:01:43.119
+vai rolar então eu tenho os usuários aqui
+
+00:01:43.119 --> 00:01:45.360
+que são aqueles usuários fixos né tem usuário
+
+00:01:45.360 --> 00:01:46.720
+1 que é o admin e o 2
+
+00:01:46.720 --> 00:01:48.805
+é o membro já coloquei aqui o primeiro
+
+00:01:48.805 --> 00:01:50.645
+admin e o segundo membro pra ver como
+
+00:01:50.645 --> 00:01:52.405
+que isso vai funcionar a gente pode verificar
+
+00:01:52.405 --> 00:01:54.805
+já o usuário admin aqui eu deixei ele
+
+00:01:54.805 --> 00:01:56.885
+fixo se a gente precisar alterar de tipo
+
+00:01:56.885 --> 00:01:59.045
+de cargo a gente só altera essa variável
+
+00:01:59.045 --> 00:02:01.145
+e vai refletir em todo o código abaixo
+
+00:02:01.205 --> 00:02:04.250
+bom falta a gente criar essa rota bonitona
+
+00:02:05.270 --> 00:02:07.590
+né e a gente também validar aí se
+
+00:02:07.590 --> 00:02:10.229
+o usuário pode acessar ou não então 1
+
+00:02:10.229 --> 00:02:11.830
+das coisas que a gente costuma fazer em
+
+00:02:11.830 --> 00:02:15.155
+aplicações diante de software comum é deixar somente
+
+00:02:15.155 --> 00:02:17.875
+algumas rotas públicas o resto sempre vai precisar
+
+00:02:17.875 --> 00:02:20.855
+de algum tipo de autenticação autorização pra poder
+
+00:02:20.915 --> 00:02:22.915
+acessar pra criar essa rota eu não vou
+
+00:02:22.915 --> 00:02:24.755
+criar aqui eu vou criar lá na nossa
+
+00:02:24.755 --> 00:02:29.382
+camada ALF lá na ALF eu vou ter
+
+00:02:29.637 --> 00:02:33.360
+aí 1 e ele vai receber o Fastify,
+
+00:02:33.980 --> 00:02:35.420
+por quê? Porque ele vai servir como se
+
+00:02:35.420 --> 00:02:38.000
+fosse 1 meeddor antes de executar qualquer endpoint
+
+00:02:38.060 --> 00:02:41.295
+ele vai bater nessa função específica primeiro, perfeito,
+
+00:02:41.295 --> 00:02:44.974
+então eu já vou inicializálo aqui logo depois
+
+00:02:44.974 --> 00:02:47.394
+do register, eu vou dar 1 init alphiraout
+
+00:02:47.694 --> 00:02:50.334
+e passo o Fastify, o Fastify trabalha com
+
+00:02:50.334 --> 00:02:52.894
+conceito bem legal chamado hooks ou seja eventos
+
+00:02:52.894 --> 00:02:55.455
+que acontecem ou acontecem antes ou depois da
+
+00:02:55.455 --> 00:02:59.010
+requisição, a gente vai trabalhar agora com o
+
+00:02:59.010 --> 00:03:00.769
+hook aí olha se você olhar o tanto
+
+00:03:00.769 --> 00:03:02.530
+de evento que tem olha, tem vários aí
+
+00:03:02.530 --> 00:03:05.090
+depois que a chamada terminou, quando ela começou
+
+00:03:05.090 --> 00:03:07.090
+e assim por diante, como a gente quer
+
+00:03:07.090 --> 00:03:09.090
+que isso execute antes de bater em qualquer
+
+00:03:09.090 --> 00:03:10.769
+rota pra gente verificar se a pessoa pode
+
+00:03:10.769 --> 00:03:12.745
+acessar ou não aquela rota específica, a gente
+
+00:03:12.745 --> 00:03:16.985
+vai no on request perfeito? Então pode recortar
+
+00:03:16.985 --> 00:03:19.545
+aí que a gente vai abstrair pro nosso
+
+00:03:19.545 --> 00:03:24.105
+aqui. Então vai ser o Fastify Edgehook ele
+
+00:03:24.105 --> 00:03:26.825
+pede aí sempre 1 função assíncrona que vai
+
+00:03:26.825 --> 00:03:29.720
+ser 1 request e o reply e só
+
+00:03:29.720 --> 00:03:31.560
+de a gente fazer isso você pode ver
+
+00:03:31.560 --> 00:03:33.400
+que quando a gente começar a executar a
+
+00:03:33.400 --> 00:03:35.160
+gente já pode colocar até 1 breakpoint aqui
+
+00:03:35.160 --> 00:03:37.580
+ó então eu vou colocar 1 breakpointzão aqui
+
+00:03:37.800 --> 00:03:40.680
+vou salvar a nossa index.js e vou por
+
+00:03:40.680 --> 00:03:43.355
+ele pra rodar então vamos colocar ele pra
+
+00:03:43.355 --> 00:03:46.795
+rodar no nosso dev e por enquanto eu
+
+00:03:46.795 --> 00:03:48.635
+não estou nem ativando os testes nada você
+
+00:03:48.635 --> 00:03:50.875
+vê só de rodar mesmo que aquela rota
+
+00:03:50.875 --> 00:03:53.194
+ainda não exista a gente já tem acesso
+
+00:03:53.194 --> 00:03:55.454
+aos dados né os dados já estão aqui
+
+00:03:55.590 --> 00:03:57.989
+e podemos ver aí tudo que está vindo
+
+00:03:57.989 --> 00:04:01.190
+nessa requisição perfeito que que a gente quer
+
+00:04:01.190 --> 00:04:02.790
+fazer então primeiro de tudo a gente quer
+
+00:04:02.790 --> 00:04:05.030
+já definir quais são as rotas públicas ou
+
+00:04:05.030 --> 00:04:07.590
+seja que pode acessar sem token então eu
+
+00:04:07.590 --> 00:04:11.474
+vou colocar aí public routes e vai ser
+
+00:04:11.474 --> 00:04:13.474
+1 array então o primeiro vai ser o
+
+00:04:13.474 --> 00:04:15.875
+barra v1 barra health a gente tem 1
+
+00:04:15.875 --> 00:04:18.514
+endpoint aqui que verifica só a saúde da
+
+00:04:18.514 --> 00:04:21.394
+aplicação que não tem nada então ela não
+
+00:04:21.394 --> 00:04:23.155
+geralmente não precisa de token é só pra
+
+00:04:23.155 --> 00:04:25.155
+saber se tá tudo de pé se ela
+
+00:04:25.155 --> 00:04:27.980
+continua funcionando ou não a gente vai criar
+
+00:04:27.980 --> 00:04:29.980
+a rota de autenticação então ela vai ser
+
+00:04:29.980 --> 00:04:32.860
+o alff barra login e eu já vou
+
+00:04:32.860 --> 00:04:36.720
+deixar definindo aqui também o nosso alff servicetoken
+
+00:04:37.420 --> 00:04:38.940
+que vai ser a camada aí que a
+
+00:04:38.940 --> 00:04:42.195
+gente vai usar pra poder validar ou autenticar
+
+00:04:42.195 --> 00:04:45.715
+as coisas no próprio json web token. Fechou,
+
+00:04:45.715 --> 00:04:47.715
+a gente pode olhar aqui no objeto request
+
+00:04:47.715 --> 00:04:49.155
+né dá pra gente até ver aqui ó
+
+00:04:49.155 --> 00:04:53.729
+request ponto originalURL a gente pode ver qual
+
+00:04:53.729 --> 00:04:55.169
+que é a rota que a pessoa tentou
+
+00:04:55.169 --> 00:04:57.410
+acessar ela tentou acessar o login então o
+
+00:04:57.410 --> 00:04:58.449
+que que a gente pode ver a gente
+
+00:04:58.449 --> 00:05:01.330
+pode sempre olhar nessa originalurl se a rota
+
+00:05:01.330 --> 00:05:03.090
+que a pessoa tentou acessar é a rota
+
+00:05:03.090 --> 00:05:05.970
+que a gente escolheu propriamente dito eu acho
+
+00:05:05.970 --> 00:05:08.289
+que tem até 1 1 haut options quer
+
+00:05:08.289 --> 00:05:13.565
+ver? Holt options é tá no definir nesse
+
+00:05:13.565 --> 00:05:19.105
+caso perfeito então se alguma dessas rotas né
+
+00:05:19.565 --> 00:05:21.885
+fizer parte da rota que tá vindo do
+
+00:05:21.885 --> 00:05:26.030
+cliente aí então original url significa que não
+
+00:05:26.030 --> 00:05:27.710
+precisa de validação nenhuma então a gente só
+
+00:05:27.710 --> 00:05:30.370
+retorna, senão a gente já vai dar 1
+
+00:05:30.510 --> 00:05:32.450
+aí falando olha cara você não tá autorizado,
+
+00:05:32.510 --> 00:05:34.110
+por quê? Porque a gente nem implementou nada
+
+00:05:34.110 --> 00:05:36.690
+ainda mas a gente já vai por segurança
+
+00:05:36.750 --> 00:05:39.070
+falar que essa pessoa não está autorizada então
+
+00:05:39.070 --> 00:05:45.285
+message now for riste como é 1 rota
+
+00:05:45.285 --> 00:05:47.365
+pública né provavelmente ele vai passar aqui o
+
+00:05:47.365 --> 00:05:49.685
+nosso off login a gente pode ver o
+
+00:05:49.685 --> 00:05:52.085
+que a gente espera que sai agora lá
+
+00:05:52.085 --> 00:05:54.350
+no nosso index né é quem não tem
+
+00:05:54.350 --> 00:05:56.270
+resultado nenhum né a gente não colocou mas
+
+00:05:56.270 --> 00:05:58.190
+vai vim 4 0 4 né então aqui
+
+00:05:58.190 --> 00:06:00.030
+tá vindo token mas a gente pode ver
+
+00:06:00.030 --> 00:06:02.590
+por exemplo colocar 1 breakpoint aqui olha, que
+
+00:06:02.590 --> 00:06:05.889
+você vai ver, que é a saída dele
+
+00:06:06.205 --> 00:06:08.685
+status Code 4 0 4 significa que a
+
+00:06:08.685 --> 00:06:11.485
+rota ainda não existe vamos desenvolver essa rota
+
+00:06:11.485 --> 00:06:14.925
+aí pra finalizar ou pra adiantar né cara?
+
+00:06:14.925 --> 00:06:16.925
+É bastante coisa legal pra gente ver que
+
+00:06:16.925 --> 00:06:18.765
+se aplica em qualquer tipo de aplicação né
+
+00:06:18.765 --> 00:06:21.340
+cara? Perfeito como a gente falou que a
+
+00:06:21.340 --> 00:06:23.580
+gente vai definir as rotas aqui agora a
+
+00:06:23.580 --> 00:06:26.220
+gente já sabe que a autenticação é livre
+
+00:06:26.220 --> 00:06:29.420
+podemos criar essa rota de autenticação ela vai
+
+00:06:29.420 --> 00:06:31.820
+ser normalmente a gente usa 1 1 rota
+
+00:06:31.820 --> 00:06:34.925
+post né então vai ser post barra v
+
+00:06:34.925 --> 00:06:39.645
+1 barra alf barra login e aí o
+
+00:06:39.645 --> 00:06:41.485
+legal do Fastfight que a gente pode definir
+
+00:06:41.485 --> 00:06:43.405
+aí algumas coisas né a gente pode definir
+
+00:06:43.405 --> 00:06:47.185
+as opções e podemos também definir a função
+
+00:06:47.245 --> 00:06:49.005
+então a gente vai definir 1 esquema já
+
+00:06:49.005 --> 00:06:51.560
+já. Só vou colocar o request e o
+
+00:06:51.560 --> 00:06:55.820
+reply no caso aí. Vou dar 1 reply
+
+00:06:56.200 --> 00:07:02.360
+sei lá .send beleza. Aqui a gente define
+
+00:07:02.360 --> 00:07:04.335
+o esquema da requisição né que a gente
+
+00:07:04.335 --> 00:07:06.014
+estava usando bastante com o Zod mas a
+
+00:07:06.014 --> 00:07:07.935
+gente pode definir aqui como não instalamos nada
+
+00:07:07.935 --> 00:07:10.175
+não não quis adicionar nenhuma dependência mais podemos
+
+00:07:10.175 --> 00:07:12.435
+definir aqui também então vai ser o esquema
+
+00:07:12.735 --> 00:07:14.975
+a pessoa vai mandar o dado no corpo
+
+00:07:14.975 --> 00:07:17.370
+da requisição o AI né que vai ser
+
+00:07:17.370 --> 00:07:20.090
+1 tipo object e ele vai ele pode
+
+00:07:20.090 --> 00:07:21.850
+ter vários e vários itens lá dentro só
+
+00:07:21.850 --> 00:07:23.850
+que só o que vai ser obrigatório vai
+
+00:07:23.850 --> 00:07:28.570
+ser aí o username e o password que
+
+00:07:28.570 --> 00:07:31.230
+consequentemente são todos que a gente precisa então
+
+00:07:31.370 --> 00:07:35.115
+properties vai ser username que vai ser do
+
+00:07:35.115 --> 00:07:40.415
+type string e o password também então password
+
+00:07:41.675 --> 00:07:43.995
+perfeito já que a gente já definiu essa
+
+00:07:43.995 --> 00:07:46.155
+entrada a gente também pode definir a saída
+
+00:07:46.155 --> 00:07:47.750
+só que ela não é obrigatória eu vou
+
+00:07:47.750 --> 00:07:49.990
+deixar aqui eu vou deixar eu vou deixar
+
+00:07:49.990 --> 00:07:51.830
+logo depois do body aqui olha o nosso
+
+00:07:51.830 --> 00:07:54.870
+response ou seja a entrada é essa e
+
+00:07:54.870 --> 00:07:56.710
+a saída podem ser essas aí então o
+
+00:07:56.710 --> 00:07:58.470
+que que a gente sempre espera em caso
+
+00:07:58.470 --> 00:08:00.310
+de 200 ele sempre vai retornar o token
+
+00:08:00.310 --> 00:08:03.045
+se retornar 401 ele vai retornar mensagem com
+
+00:08:03.045 --> 00:08:07.605
+o erro que retornou perfeito? Então pode salvar
+
+00:08:07.605 --> 00:08:09.205
+aí vai ver que não mudou muita coisa
+
+00:08:09.205 --> 00:08:11.525
+olha ele falou que tipo do jason não
+
+00:08:11.525 --> 00:08:14.485
+foi encontrado ele tá tentando fazer o parse
+
+00:08:14.485 --> 00:08:16.680
+desse jason e não tá dando certo eu
+
+00:08:16.840 --> 00:08:17.960
+acho que é porque a gente não retornou
+
+00:08:17.960 --> 00:08:19.880
+1 json aqui vamos só retornar 1 json
+
+00:08:19.880 --> 00:08:23.560
+aqui token vazio só pra ver se ele
+
+00:08:23.560 --> 00:08:25.000
+não vai é isso mesmo então ele só
+
+00:08:25.000 --> 00:08:26.780
+estava reclamando que a gente não estava retornando
+
+00:08:27.080 --> 00:08:29.880
+nada perfeito já temos a rota de login
+
+00:08:29.880 --> 00:08:32.445
+agora é verificar se esse usuário existe então
+
+00:08:32.445 --> 00:08:33.885
+olha que bacana como a gente já tá
+
+00:08:33.885 --> 00:08:35.645
+usando aqui as validações a gente não precisa
+
+00:08:35.645 --> 00:08:37.885
+fazer validação no corpo da requisição então eu
+
+00:08:37.885 --> 00:08:40.784
+vou pegar já de dentro do request buario
+
+00:08:41.164 --> 00:08:43.085
+vai ser o que? O user name e
+
+00:08:43.085 --> 00:08:46.380
+o password com isso podemos já verificar se
+
+00:08:46.380 --> 00:08:48.860
+esse usuário tá certinho né então vamos olhar
+
+00:08:48.860 --> 00:08:51.980
+nos users que tão lá em cima ponto
+
+00:08:51.980 --> 00:08:53.500
+find eu acho que eu coloquei ele como
+
+00:08:53.500 --> 00:08:57.900
+offusers isso mesmo ponto find então eu vou
+
+00:08:57.900 --> 00:09:03.185
+procurar o usuário que tiver o username aí
+
+00:09:03.185 --> 00:09:05.105
+eu vou colocar como to lowercase né cara
+
+00:09:05.105 --> 00:09:07.185
+só por 1 convenção né? Porque a pessoa
+
+00:09:07.185 --> 00:09:09.425
+pode mandar maiúsculo ou minúsculo o nome de
+
+00:09:09.425 --> 00:09:12.305
+usuário então não tem problema a gente sempre
+
+00:09:12.305 --> 00:09:15.610
+faz o to lowercase pra ele agora a
+
+00:09:15.610 --> 00:09:17.050
+senha não a senha tem que ser idêntica
+
+00:09:17.050 --> 00:09:20.250
+né então se o user password tem que
+
+00:09:20.250 --> 00:09:23.149
+ser igual né não diferente e o password
+
+00:09:23.370 --> 00:09:26.089
+igual ao password vou quebrar a linha aqui
+
+00:09:26.089 --> 00:09:29.285
+assim ó pra ficar bonitinho Beleza, vai tentar
+
+00:09:29.285 --> 00:09:31.045
+encontrar o usuário que tá com esse, se
+
+00:09:31.045 --> 00:09:33.125
+não existir usuário significa que o usuário e
+
+00:09:33.125 --> 00:09:34.985
+senha estão incorretos, então a gente já dá
+
+00:09:36.964 --> 00:09:39.625
+1 4 0 3 4 0 1 né?
+
+00:09:39.925 --> 00:09:43.800
+Que é de não autenticado e a mensagem
+
+00:09:43.860 --> 00:09:50.980
+então vai ser invalid credentials se sim já
+
+00:09:50.980 --> 00:09:52.820
+podemos colocar até 1 mouse aí né? Vamos
+
+00:09:52.820 --> 00:09:54.260
+ver se ele vai vai chegar vai passar
+
+00:09:54.260 --> 00:09:57.045
+aqui ó coloquei 1 break point salvei, salvei,
+
+00:09:58.545 --> 00:10:02.145
+a lá o usuário existe? Opa não encontrou
+
+00:10:02.145 --> 00:10:04.865
+o usuário hein? Olha o password 1 2
+
+00:10:04.865 --> 00:10:10.589
+3 username erik wandol ah faltou chamar a
+
+00:10:10.589 --> 00:10:15.149
+função aqui ó então é 1 função de
+
+00:10:15.149 --> 00:10:16.910
+larcase então salva de novo pra ver se
+
+00:10:16.910 --> 00:10:18.990
+ele vai cair o usuário tem que ser
+
+00:10:18.990 --> 00:10:21.265
+encontrado agora sim ó encontrou o usuário agora
+
+00:10:21.265 --> 00:10:22.904
+a gente sabe qual que é role dele
+
+00:10:22.904 --> 00:10:24.665
+então a gente vai colocar essa role também
+
+00:10:24.665 --> 00:10:27.225
+no token do usuário final pra gerar o
+
+00:10:27.225 --> 00:10:29.385
+token aí é mais fácil ainda como a
+
+00:10:29.385 --> 00:10:31.964
+gente já ativou o plugin do próprio Fastify
+
+00:10:32.584 --> 00:10:34.505
+ele já fica no próprio corpo da aquisição
+
+00:10:34.505 --> 00:10:39.900
+olha que bacana Fastify jwt sai e aí
+
+00:10:39.900 --> 00:10:41.100
+a gente vai falar que vai passar o
+
+00:10:41.100 --> 00:10:45.100
+username e vamos passar a role dele porque
+
+00:10:45.100 --> 00:10:47.500
+a role só tá ali no usuário né
+
+00:10:47.500 --> 00:10:49.140
+ele não envia no corpo da requisição né
+
+00:10:49.140 --> 00:10:52.065
+a gente não nunca jamais deixa o usuário
+
+00:10:52.065 --> 00:10:54.464
+mandar esse essa role porque senão ele pode
+
+00:10:54.464 --> 00:10:56.225
+falar que ele é 1 administrador e a
+
+00:10:56.225 --> 00:10:59.745
+gente tem que acreditar nele. Então tá com
+
+00:10:59.745 --> 00:11:01.665
+isso a gente já gera o nosso token
+
+00:11:01.665 --> 00:11:04.704
+olha que simples né? Beleza, geramos o nosso
+
+00:11:04.704 --> 00:11:08.149
+token vou até tirar esse breakpoint porque agora
+
+00:11:08.149 --> 00:11:10.230
+quero ver se no log vai aparecer aí
+
+00:11:10.230 --> 00:11:15.829
+ele perfeito apareceu o nosso tokenzão agora a
+
+00:11:15.829 --> 00:11:18.550
+gente já fez a parte de autenticação a
+
+00:11:18.550 --> 00:11:20.470
+pessoa já falou já fez login e senha
+
+00:11:20.470 --> 00:11:23.985
+e agora ela já tem realmente aí o
+
+00:11:23.985 --> 00:11:25.585
+token pra usar que que a gente tem
+
+00:11:25.585 --> 00:11:26.945
+que fazer agora? Agora a gente tem que
+
+00:11:26.945 --> 00:11:28.945
+verificar se a rota que ela está tentando
+
+00:11:28.945 --> 00:11:31.605
+acessar é possível ou não se ela tem
+
+00:11:31.665 --> 00:11:35.185
+os requisitos necessários né o cargo necessário pra
+
+00:11:35.185 --> 00:11:37.660
+executar isso perfeito agora a gente vai ter
+
+00:11:37.660 --> 00:11:39.820
+que adaptar 1 pouco as rotas que já
+
+00:11:39.820 --> 00:11:42.779
+existem nas rotas a gente vai verificar 1
+
+00:11:42.779 --> 00:11:45.740
+coisa a gente pode sempre verificar qual é
+
+00:11:45.740 --> 00:11:48.640
+o tipo da role ou executar 1 função
+
+00:11:48.700 --> 00:11:51.584
+antes de 1 endpoint específico então antes de
+
+00:11:51.584 --> 00:11:53.265
+tudo a gente já verificou que o token
+
+00:11:53.265 --> 00:11:55.825
+está disponível ele vai ser repassado a cada
+
+00:11:55.825 --> 00:11:58.305
+chamada só que em endpoint específicos a gente
+
+00:11:58.305 --> 00:12:00.225
+pode verificar se a pessoa tem a role
+
+00:12:00.225 --> 00:12:03.584
+específica então aqui ó eu vou fazer o
+
+00:12:03.584 --> 00:12:05.880
+costumers certo? Porque agora a gente já tem
+
+00:12:05.880 --> 00:12:08.360
+o token, e agora ele vai ter que
+
+00:12:08.360 --> 00:12:10.680
+enviar o nosso item certinho, então a gente
+
+00:12:10.680 --> 00:12:12.040
+pode ver que eu já tenho o header
+
+00:12:12.040 --> 00:12:14.620
+autorization que é o padrão aí do jwt,
+
+00:12:15.240 --> 00:12:16.835
+a gente manda o batter que é o
+
+00:12:16.835 --> 00:12:19.635
+padrão também desse tipo de de autorização e
+
+00:12:19.635 --> 00:12:22.115
+tem o token que a gente recebeu na
+
+00:12:22.115 --> 00:12:24.355
+chamada anterior então aqui eu tô trabalhando com
+
+00:12:24.355 --> 00:12:26.775
+o usuário admin depois a gente vai tentar
+
+00:12:26.915 --> 00:12:29.395
+com outro tipo de usuário agora a gente
+
+00:12:29.395 --> 00:12:31.880
+vai nessa rota customers que tá lá em
+
+00:12:31.880 --> 00:12:35.320
+cima ó, lá no create então vamos ver
+
+00:12:35.320 --> 00:12:37.800
+onde que tá esse create é o post
+
+00:12:37.800 --> 00:12:40.440
+aqui ó. Quando eu tenho post você pode
+
+00:12:40.440 --> 00:12:43.340
+executar 1 préhandler olha que bacana esse préhandler
+
+00:12:43.665 --> 00:12:46.305
+a gente pode pegar no préhandler e mandar
+
+00:12:46.305 --> 00:12:48.385
+1 função pra ele ou mandar várias funções
+
+00:12:48.385 --> 00:12:51.105
+né pra ele executar 1 sequência de chamadas
+
+00:12:51.105 --> 00:12:53.345
+pra então entrar no nosso endpoint aqui que
+
+00:12:53.345 --> 00:12:56.144
+a gente verifica tipos de segurança, id, ver
+
+00:12:56.144 --> 00:12:57.990
+se ele se ele pagou a conta ou
+
+00:12:57.990 --> 00:13:00.630
+não é sempre nesse prerender passou por toda
+
+00:13:00.630 --> 00:13:03.829
+essa bateria de verificações aí sim ele segue
+
+00:13:03.829 --> 00:13:06.470
+direto então eu vou criar 1 carinha aqui
+
+00:13:06.470 --> 00:13:09.430
+chamado sei lá vou pegar o request e
+
+00:13:09.430 --> 00:13:12.015
+o reply pra gente ver como que é
+
+00:13:12.015 --> 00:13:14.675
+a assinatura né? Eu vou fazer o seguinte,
+
+00:13:14.735 --> 00:13:17.635
+vamos pegar aqui vamos verificar se esse request
+
+00:13:17.695 --> 00:13:21.635
+ponto user se ele vem com alguma coisa
+
+00:13:21.695 --> 00:13:23.430
+eu vou colocar só o o 1 aqui
+
+00:13:23.430 --> 00:13:25.110
+pra gente ver vamos ver se ele vai
+
+00:13:25.110 --> 00:13:28.470
+bater lá em algum momento salvei olha ele
+
+00:13:28.470 --> 00:13:32.070
+caiu lá na primeira rota é por padrão
+
+00:13:32.070 --> 00:13:33.750
+a gente já está dando no autorizado né?
+
+00:13:33.750 --> 00:13:35.590
+Antes a gente tem que checar o token
+
+00:13:35.590 --> 00:13:37.110
+da pessoa senão ela não vai nem chegar
+
+00:13:37.110 --> 00:13:40.125
+lá Dessa forma provavelmente ele vai dar na
+
+00:13:40.125 --> 00:13:43.884
+autorizada ó é isso mesmo. Perfeito então primeira
+
+00:13:43.884 --> 00:13:46.285
+fase geramos o agora a gente verifica se
+
+00:13:46.285 --> 00:13:48.785
+o é válido e aí é mais fácil
+
+00:13:49.005 --> 00:13:51.565
+ainda. Pra verificar se o é válido ele
+
+00:13:51.565 --> 00:13:55.940
+geralmente a gente encapsula num Se tiver o
+
+00:13:55.940 --> 00:13:58.740
+erro a gente coloca 1 1 ponto erro
+
+00:13:58.740 --> 00:14:02.020
+aqui ó. A gente coloca o nome da
+
+00:14:02.020 --> 00:14:07.285
+função eu vou colocar aqui como, Pra saber
+
+00:14:07.285 --> 00:14:11.705
+que é o que deu, e logo erro.
+
+00:14:12.405 --> 00:14:14.965
+E no tri a gente simplesmente roda o
+
+00:14:14.965 --> 00:14:20.540
+wwait request jwt, verifique, porque já é do
+
+00:14:20.540 --> 00:14:23.180
+plugin do Fastify feito isso o que que
+
+00:14:23.180 --> 00:14:26.160
+vai acontecer? Ele mandou o token o token
+
+00:14:26.300 --> 00:14:28.780
+nem passa por aqui e na verdade ele
+
+00:14:28.780 --> 00:14:30.540
+pra gerar o token nem passa por aqui
+
+00:14:30.540 --> 00:14:33.074
+porque ele só está tentando login passou pelo
+
+00:14:33.074 --> 00:14:35.315
+login aí sim ele vai tentar acessar alguma
+
+00:14:35.315 --> 00:14:38.035
+rota privada e nessa rota privada a gente
+
+00:14:38.035 --> 00:14:41.014
+verifica se esse token é válido ou não
+
+00:14:41.475 --> 00:14:43.394
+vou salvar vamos ver agora o que que
+
+00:14:43.394 --> 00:14:45.475
+acontece ó repara que agora ele caiu no
+
+00:14:45.475 --> 00:14:48.040
+meu breakpoint lá lá do prérender se eu
+
+00:14:48.040 --> 00:14:50.700
+deixar o mouse em cima significa que sim
+
+00:14:50.920 --> 00:14:53.480
+ele verificou o token e ele já tem
+
+00:14:53.480 --> 00:14:55.320
+usuário aí que a gente tinha criado no
+
+00:14:55.320 --> 00:14:57.240
+token dele ou seja a gente tem a
+
+00:14:57.240 --> 00:14:59.980
+role dele que é a de mim então
+
+00:15:00.200 --> 00:15:02.440
+aí como é fácil né cara vou recortar
+
+00:15:02.440 --> 00:15:06.195
+essa funçãozinha aqui e vou criar 1 utilitário
+
+00:15:06.334 --> 00:15:08.435
+pra gente poder usar também pra gente não
+
+00:15:08.654 --> 00:15:11.295
+precisar ficar refazendo então eu vou dar 1
+
+00:15:11.295 --> 00:15:16.175
+export function require role aí a gente passa
+
+00:15:16.175 --> 00:15:18.980
+role ou seja aquela aquele específico tem que
+
+00:15:18.980 --> 00:15:22.260
+ser tem que ser usuário a gente vai
+
+00:15:22.260 --> 00:15:24.899
+passar 1 função que pode ser assíncrono ou
+
+00:15:24.899 --> 00:15:26.820
+não eu só estou passando assim pra você
+
+00:15:26.820 --> 00:15:29.560
+saber que você poderia chamar alguma função assíncrona
+
+00:15:29.779 --> 00:15:32.805
+também E eu vou rodar aquele nosso né?
+
+00:15:34.065 --> 00:15:38.085
+Então se deixa eu só deletar aqui beleza
+
+00:15:38.465 --> 00:15:42.565
+formata ele. Se a user ponto for diferente
+
+00:15:43.449 --> 00:15:46.250
+da role enviada ou seja a gente espera
+
+00:15:46.250 --> 00:15:48.269
+que é de mim e o usuário mandou
+
+00:15:48.730 --> 00:15:51.470
+que é é outra cara não pode passar
+
+00:15:51.690 --> 00:15:53.529
+na verdade eu vou falar o seguinte se
+
+00:15:53.529 --> 00:15:57.245
+for essa se for exatamente ela eu só
+
+00:15:57.245 --> 00:15:59.005
+dou 1 eu paro a execução e eu
+
+00:15:59.005 --> 00:16:00.785
+falo olha ele está com a permissão correta
+
+00:16:01.245 --> 00:16:03.485
+se não significa que deu o chavou então
+
+00:16:03.485 --> 00:16:08.065
+eu vou dar 1 reply 403 ou seja
+
+00:16:08.205 --> 00:16:10.590
+não pode passar e a gente passa 1
+
+00:16:10.590 --> 00:16:20.110
+mensagem forbidden insuficient permissions certo? Agora a gente
+
+00:16:20.110 --> 00:16:23.070
+só chama esse cara lá na nossa index
+
+00:16:23.070 --> 00:16:25.585
+então lá no prerender a gente passa o
+
+00:16:25.605 --> 00:16:29.165
+requiroll tem que importar ele e aqui tem
+
+00:16:29.165 --> 00:16:32.145
+que ser admin obrigatoriamente se não for admin
+
+00:16:32.445 --> 00:16:35.085
+porque é escrita né o membro só pode
+
+00:16:35.085 --> 00:16:39.165
+fazer leitura e aí ele vai verificar então
+
+00:16:39.165 --> 00:16:42.020
+eu vou salvar vou tirar esse break point
+
+00:16:42.020 --> 00:16:44.760
+que parou aqui salvo ele de novo e
+
+00:16:44.760 --> 00:16:47.560
+ela o usuário criado com sucesso porque porque
+
+00:16:47.560 --> 00:16:50.280
+o usuário é admin então ele passou por
+
+00:16:50.280 --> 00:16:53.000
+todo o nosso fluxo Eric que aconteceria se
+
+00:16:53.000 --> 00:16:55.755
+fosse 1 1 membro que que acontece quando
+
+00:16:55.755 --> 00:16:58.755
+for membro? Vamos lá trocar. Então tá como
+
+00:16:58.755 --> 00:17:01.615
+admin? Vamos colocar o membro? Então o membro
+
+00:17:01.834 --> 00:17:03.834
+vai conseguir gerar o token mas ele não
+
+00:17:03.834 --> 00:17:07.290
+vai conseguir cadastrar 1 cliente perfeito? Então vamos
+
+00:17:07.290 --> 00:17:10.090
+já adicionar essa role pros outros métodos aí
+
+00:17:10.090 --> 00:17:14.490
+que são de escrita também, então temos aqui
+
+00:17:14.490 --> 00:17:17.130
+o post eu vou copiar a linha vamos
+
+00:17:17.130 --> 00:17:19.690
+ver quem mais oh, get não é então
+
+00:17:19.690 --> 00:17:22.464
+eu vou minimizando quem não é, Aqui é
+
+00:17:22.464 --> 00:17:25.345
+pra membro porque é leitura pode listar dados
+
+00:17:25.345 --> 00:17:28.945
+pode listar dados post é escrita já está
+
+00:17:28.945 --> 00:17:32.965
+aí. Aqui é put put é a atualização
+
+00:17:33.265 --> 00:17:36.510
+ou seja tem só de mink pode. Tem
+
+00:17:36.510 --> 00:17:39.630
+o delete? Pô delete mais ainda né e
+
+00:17:39.630 --> 00:17:42.770
+só só os 2 então pode salvar verifica
+
+00:17:43.070 --> 00:17:45.470
+aí se está passando com o admin né
+
+00:17:45.470 --> 00:17:47.790
+volta lá pro admin pra gente ver e
+
+00:17:47.790 --> 00:17:49.155
+salva o projeto e vê aí se tá
+
+00:17:49.315 --> 00:17:52.755
+funcionando. Então aparentemente nossa autenticação tá funcionando vamos
+
+00:17:52.755 --> 00:17:55.235
+ver se vai passar na bateria de testes
+
+00:17:55.235 --> 00:17:56.915
+que é a parte mais importante então eu
+
+00:17:56.915 --> 00:17:59.555
+vou comentar de novo isso aqui e agora
+
+00:17:59.555 --> 00:18:01.875
+nós vamos pros testes então pode parar a
+
+00:18:01.875 --> 00:18:05.580
+execução vamos rodar agora os teste dev então
+
+00:18:05.580 --> 00:18:07.980
+ele tá passando as rotas normais provavelmente já
+
+00:18:07.980 --> 00:18:09.580
+estão com o admin né? Mas vamos dar
+
+00:18:09.580 --> 00:18:11.900
+1 olhada lá quais testes que a gente
+
+00:18:11.900 --> 00:18:14.720
+tem que implementar aqui né ou só tirar
+
+00:18:14.780 --> 00:18:17.500
+do skip vamos revisar lá então quem que
+
+00:18:17.500 --> 00:18:19.755
+tá equipado né a gente tem o service
+
+00:18:19.755 --> 00:18:21.755
+token service token não é essa aula ainda
+
+00:18:21.755 --> 00:18:27.515
+então a gente minimiza service aqui, alf login
+
+00:18:27.515 --> 00:18:29.355
+bom login já é o jogo que a
+
+00:18:29.355 --> 00:18:31.355
+gente está esperando né então temos o login
+
+00:18:31.355 --> 00:18:33.440
+aí Já salva né? Vamos ver se ele
+
+00:18:33.440 --> 00:18:36.080
+vai passar. Oh já continua passando já pode
+
+00:18:36.080 --> 00:18:39.120
+ver que tem muito mais testes aqui. Gerou
+
+00:18:39.120 --> 00:18:40.560
+1 erro tá vendo oh? Só que esse
+
+00:18:40.560 --> 00:18:42.400
+erro aqui é de quando a credencial está
+
+00:18:42.400 --> 00:18:44.080
+em então na verdade é o log que
+
+00:18:44.080 --> 00:18:46.000
+a gente colocou lá não é o teste
+
+00:18:46.000 --> 00:18:48.804
+falhando. Que mais? Vamos ver se tem mais
+
+00:18:48.804 --> 00:18:52.725
+algum algum aqui ó, ARBACK ARBACK vai ter?
+
+00:18:52.725 --> 00:18:54.885
+Vai ter porque aqui era só de login
+
+00:18:54.885 --> 00:18:58.085
+né? Aqui vai ser realmente da role então
+
+00:18:58.085 --> 00:19:00.505
+salva aí vamos ver se vai passar. Oh
+
+00:19:00.565 --> 00:19:03.340
+oh aí sim mano passou na bateria de
+
+00:19:03.340 --> 00:19:05.179
+testes olha lá oh o membro pode listar
+
+00:19:05.179 --> 00:19:07.820
+usuários o membro não pode criar não pode
+
+00:19:07.820 --> 00:19:12.720
+atualizar não pode remover usuários ou clientes né?
+
+00:19:12.860 --> 00:19:15.179
+Que mais? Tem mais algum aí que está
+
+00:19:15.179 --> 00:19:18.085
+skipage? Bom acredito que é isso é só
+
+00:19:18.085 --> 00:19:20.085
+para não ficar confuso né porque que os
+
+00:19:20.085 --> 00:19:22.085
+testes já ficaram passando mesmo que a gente
+
+00:19:22.085 --> 00:19:32.639
+ficou alterando porque no BEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE ela não estava
+
+00:19:32.639 --> 00:19:34.960
+desenvolvida ainda ele só simplesmente dava 1 erro
+
+00:19:34.960 --> 00:19:38.100
+silencioso o token aqui ficava com o e
+
+00:19:38.720 --> 00:19:40.399
+como ele não usava isso para nada não
+
+00:19:40.399 --> 00:19:42.159
+dava erro mas agora que a gente tá
+
+00:19:42.159 --> 00:19:45.695
+usando o restante dos testes vão passar normalmente.
+
+00:19:46.395 --> 00:19:48.475
+Beleza? Então o que que fica pra gente
+
+00:19:48.475 --> 00:19:51.375
+fazer agora cara? Fica pra gente fazer autenticação
+
+00:19:51.675 --> 00:19:54.975
+aí como serviço agora para que as AI
+
+00:19:55.275 --> 00:19:57.434
+possam acessar esse serviço e a gente possa
+
+00:19:57.434 --> 00:20:00.789
+atualizar o nosso MCP. Beleza? Espero que essa
+
+00:20:00.789 --> 00:20:03.110
+aula tenha superado suas expectativas, eu sou Eric
+
+00:20:03.110 --> 00:20:04.970
+Weina e te vejo na próxima aula.

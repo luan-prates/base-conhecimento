@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.820
+A primeira parte que a gente vai fazer vai ser subir uma infra-local.
+
+2
+00:00:04.840 --> 00:00:10.080
+O que é essa infra-local? Ela vai subir para mim um pod, não um pod,
+
+3
+00:00:10.160 --> 00:00:13.200
+vai subir um container para mim dentro do Docker
+
+4
+00:00:13.200 --> 00:00:16.860
+de Postgres e um container do Redis,
+
+5
+00:00:16.860 --> 00:00:18.100
+que a aplicação pede isso.
+
+6
+00:00:18.500 --> 00:00:19.800
+Então, ao invés de eu rodar ela local,
+
+7
+00:00:19.880 --> 00:00:25.080
+eu vou rodar essas duas partes da aplicação já em containers Docker.
+
+8
+00:00:25.720 --> 00:00:28.000
+Então, vamos rodar aqui a infra-local.
+
+9
+00:00:28.520 --> 00:00:32.180
+Faltou um comandinho aqui no final, que é o up, e ele vai subindo.
+
+10
+00:00:32.620 --> 00:00:36.780
+Ok. Se a gente vier aqui no nosso Docker Desktop,
+
+11
+00:00:37.000 --> 00:00:40.560
+a gente já tem o MBA Postgres e o MBA
+
+12
+00:00:40.560 --> 00:00:46.520
+Heads aqui sendo executados dentro do nosso Docker Desktop aqui.
+
+13
+00:00:50.280 --> 00:00:55.160
+Voltando aqui no Code, a gente agora vai subir a aplicação.
+
+14
+00:00:55.340 --> 00:00:58.000
+Vou dar um clear aqui, só para a gente conseguir...
+
+15
+00:00:58.560 --> 00:01:00.000
+Deixar a tela mais limpa e
+
+16
+00:01:00.000 --> 00:01:05.970
+vou dar um python3 -m app.main.
+
+17
+00:01:06.980 --> 00:01:11.560
+Basicamente, eu estou subindo a aplicação. Ela fez a conexão no banco de dados.
+
+18
+00:01:11.900 --> 00:01:14.820
+Então, aqui fez a conexão no banco de dados.
+
+19
+00:01:15.320 --> 00:01:20.480
+Aqui já fez as migrações do LNBIC, que simplesmente criou a tabela lá dentro,
+
+20
+00:01:20.600 --> 00:01:23.480
+criou o database e fez a conexão no Redis.
+
+21
+00:01:24.260 --> 00:01:28.600
+Agora, a gente pode fazer um teste aqui dentro da aplicação.
+
+22
+00:01:28.740 --> 00:01:34.640
+Eu estou usando aqui um HTTP 0002.8000/health.
+
+23
+00:01:34.840 --> 00:01:36.080
+Vou dar um send aqui.
+
+24
+00:01:36.340 --> 00:01:41.460
+Você vai ver que o status vai estar health e a versão 1.0.0. Ok?
+
+25
+00:01:41.640 --> 00:01:44.280
+Eu vou procurar aqui os itens que têm lá no banco de dados.
+
+26
+00:01:44.460 --> 00:01:46.380
+Vocês estão vendo que estão vazios. Ok?
+
+27
+00:01:47.040 --> 00:01:51.540
+E eu agora vou inserir um item lá dentro. Vamos inserir esse cara aqui.
+
+28
+00:01:53.200 --> 00:01:58.090
+Inseriu. Feito isso, ele vai aqui dando os logs para mim, mostrando o /health,
+
+29
+00:01:58.150 --> 00:02:03.210
+a listagem de itens e aqui a inserção do item. Isso tudo rodando localmente.
+
+30
+00:02:03.410 --> 00:02:06.330
+A gente não está rodando a aplicação ainda em Docker.
+
+31
+00:02:06.590 --> 00:02:10.550
+Ela está rodando dentro da máquina, está sendo executada dentro da minha máquina.
+
+32
+00:02:10.790 --> 00:02:14.610
+E por último, a gente consegue ver que dentro do banco de dados,
+
+33
+00:02:14.770 --> 00:02:18.630
+esse aqui é o banco de dados que está criado lá dentro do Docker,
+
+34
+00:02:19.050 --> 00:02:21.890
+o esquema public.
+
+35
+00:02:22.650 --> 00:02:26.350
+E aqui as tabelas, a gente tem a tabela de itens com essas colunas.
+
+36
+00:02:26.370 --> 00:02:27.630
+Se a gente dá um select aqui,
+
+37
+00:02:27.750 --> 00:02:31.490
+a gente vai conseguir ver que o item que eu inseri vai estar aqui.
+
+38
+00:02:31.630 --> 00:02:33.850
+Memória RAM, tal, tal, tal, tal, tal, tal, tal.
+
+39
+00:02:34.870 --> 00:02:38.510
+Feito isso, a gente pode vir aqui e fazer o delete daquele item.
+
+40
+00:02:39.810 --> 00:02:43.170
+Respondeu 204 e a gente vem aqui fazer o select de novo.
+
+41
+00:02:43.610 --> 00:02:45.990
+Esse item não vai estar mais aqui presente.
+
+42
+00:02:46.570 --> 00:02:50.070
+Então, isso tudo fazendo a aplicação rodando localmente.
+
+43
+00:02:50.940 --> 00:02:54.200
+com os logs informando cada uma das etapas que a gente fez lá.
+
+44
+00:02:54.960 --> 00:03:01.620
+Combinado? Então, conseguimos ver que a aplicação está funcionando. Agora,
+
+45
+00:03:01.620 --> 00:03:04.900
+a próxima etapa é a gente gerar o Dockerfile para a
+
+46
+00:03:04.900 --> 00:03:08.160
+gente subir essa aplicação dentro de um container Docker.
+
+47
+00:03:08.460 --> 00:03:11.200
+Porque aí eu não vou rodar ela mais local. Eu já estou rodando em Docker.
+
+48
+00:03:11.400 --> 00:03:17.420
+Já está meio que simulando ali uma execução desse container dentro de um Kubernetes,
+
+49
+00:03:17.700 --> 00:03:19.680
+por exemplo. Só que está em Docker por enquanto.
+
+50
+00:03:20.120 --> 00:03:22.500
+Combinado? Então, vamos para a próxima etapa.
+
+51
+00:03:23.220 --> 00:03:27.340
+Nessa etapa agora, vamos gerar o Dockerfile.
+
+52
+00:03:27.580 --> 00:03:31.040
+Vamos aqui matar a aplicação que está rodando localmente.
+
+53
+00:03:32.580 --> 00:03:36.940
+Aplicação desligada.
+
+54
+00:03:38.620 --> 00:03:43.640
+Agora, vamos fazer a geração do Dockerfile usando o OpenCode.
+
+55
+00:03:44.200 --> 00:03:46.820
+OpenCode aberto dentro do projeto do app.
+
+56
+00:03:47.500 --> 00:03:51.260
+Vou copiar todo aquele prompt que a gente passou por ele. Ok?
+
+57
+00:03:52.270 --> 00:03:54.750
+Pronto, está copiado. Quando a gente colar aqui,
+
+58
+00:03:54.890 --> 00:04:01.270
+o OpenCode não mostra todo o conteúdo nessa tela,
+
+59
+00:04:01.410 --> 00:04:04.410
+só quando a gente dá um Enter na tela. Então,
+
+60
+00:04:04.470 --> 00:04:06.150
+quando a gente dá um Enter, basicamente,
+
+61
+00:04:06.150 --> 00:04:08.690
+ele vai mostrar todo o conteúdo que a gente tinha
+
+62
+00:04:08.690 --> 00:04:12.850
+passado para gerar o Dockerfile com todas as definições. Aqui,
+
+63
+00:04:13.010 --> 00:04:18.810
+ele está usando o modelo GLM 5.1 do OpenCode Go. Então, basicamente,
+
+64
+00:04:18.810 --> 00:04:20.630
+ele conseguiu gerar aqui para mim.
+
+65
+00:04:20.940 --> 00:04:25.800
+O meu Dockerfile e criou o Dockerfile no repositório raiz.
+
+66
+00:04:25.980 --> 00:04:29.680
+Então, se a gente vier aqui, agora a gente possui um Dockerfile definido.
+
+67
+00:04:29.860 --> 00:04:34.460
+Vamos limpar a tela e vamos ver o conteúdo desse Dockerfile.
+
+68
+00:04:37.440 --> 00:04:41.740
+Primeira parte, está usando aqui a imagem slim que a gente definiu lá para ele usar.
+
+69
+00:04:41.940 --> 00:04:45.060
+A gente está usando aqui o apt-get para fazer
+
+70
+00:04:45.060 --> 00:04:49.080
+o update do sistema operacional
+
+71
+00:04:49.080 --> 00:04:52.120
+da imagem e fazer a instalação.
+
+72
+00:04:52.460 --> 00:04:54.260
+De algumas coisas recomendadas aqui,
+
+73
+00:04:54.320 --> 00:04:57.100
+que é o curl e fazer a remoção de outras coisas.
+
+74
+00:04:57.480 --> 00:05:00.440
+Dá um copy no requirements.txt,
+
+75
+00:05:00.660 --> 00:05:04.600
+a gente tem uma lista aqui com todas as bibliotecas
+
+76
+00:05:04.600 --> 00:05:06.140
+que a gente precisa para o nosso projeto,
+
+77
+00:05:06.300 --> 00:05:08.520
+e aqui nesse momento ele faz esse copy
+
+78
+00:05:08.520 --> 00:05:13.360
+e faz a execução do install desses requirements,
+
+79
+00:05:13.820 --> 00:05:16.800
+ok? No segundo momento, ele vai fazer o runtime,
+
+80
+00:05:17.140 --> 00:05:19.340
+então aqui ele fez o build e aqui ele faz o runtime.
+
+81
+00:05:20.080 --> 00:05:26.300
+Que é definir as variáveis e adicionar as coisas aqui dentro da aplicação.
+
+82
+00:05:26.660 --> 00:05:30.800
+Primeiro, ele fez a instalação das bibliotecas,
+
+83
+00:05:30.880 --> 00:05:35.060
+agora ele está copiando de fato a aplicação lá para dentro.
+
+84
+00:05:35.560 --> 00:05:38.480
+Na última etapa, a gente tem um CMD,
+
+85
+00:05:38.540 --> 00:05:42.840
+que é simplesmente o comando que vai fazer a execução da nossa aplicação.
+
+86
+00:05:43.500 --> 00:05:47.420
+Então, a gente consegue aqui fazer alguns testes.
+
+87
+00:05:48.530 --> 00:05:49.830
+Fazendo um docker build.
+
+88
+00:05:50.230 --> 00:05:53.410
+Então, a gente consegue vir aqui e fazer o build dessa imagem.
+
+89
+00:05:53.890 --> 00:06:00.190
+Então, vamos buildar ela. Então, vai lá, docker, comando é docker build,
+
+90
+00:06:01.640 --> 00:06:06.390
+ok, menos t, que aqui é o nome da aplicação,
+
+91
+00:06:06.530 --> 00:06:09.590
+vai ser app-api,
+
+92
+00:06:10.010 --> 00:06:14.750
+dois pontos. Aqui é a versão dela, né? Então, vai ser latest.
+
+93
+00:06:16.810 --> 00:06:21.590
+Que é a última, normalmente latest é a última versão estável,
+
+94
+00:06:21.630 --> 00:06:27.010
+ou a última versão que foi lançada, latest, escrevendo
+
+95
+00:06:29.060 --> 00:06:33.520
+errado, aí fica difícil, latest, ok, aí ponto,
+
+96
+00:06:33.760 --> 00:06:39.120
+porque ele vai usar esse arquivo Docker aqui, que está nessa raiz,
+
+97
+00:06:39.200 --> 00:06:42.960
+para fazer o build dessa imagem, então, vamos fazer o build dela,
+
+98
+00:06:43.260 --> 00:06:45.940
+ele vai iniciar, fazer a primeira etapa,
+
+99
+00:06:46.450 --> 00:06:48.590
+e vai começar a fazer a instalação,
+
+100
+00:06:48.630 --> 00:06:51.570
+a primeira etapa aqui está fazendo a instalação do sistema operacional.
+
+101
+00:06:51.770 --> 00:06:56.290
+E aqui já está fazendo a instalação dos componentes Python,
+
+102
+00:06:56.430 --> 00:07:01.550
+das bibliotecas Python que são necessárias ali para o projeto.
+
+103
+00:07:02.190 --> 00:07:04.910
+Está fazendo a exportação da imagem, criando, feito.
+
+104
+00:07:05.130 --> 00:07:09.930
+Então a imagem já está criada e disponibilizada no nosso Docker.
+
+105
+00:07:10.370 --> 00:07:15.970
+E agora a gente consegue validar a imagem usando o comando do Docker.
+
+106
+00:07:16.560 --> 00:07:21.920
+Images, e a gente consegue ver que ela está aqui,
+
+107
+00:07:22.080 --> 00:07:27.320
+a primeira imagem. Ela tem um tamanho de 114 MB,
+
+108
+00:07:27.600 --> 00:07:31.280
+então ela tem aquele tamanho mais ou menos igual que
+
+109
+00:07:31.280 --> 00:07:36.480
+a gente pediu lá nas definições da criação do Dockerfile.
+
+110
+00:07:36.720 --> 00:07:42.620
+Então é muito importante a gente definir o Dockerfile sempre nos mínimos detalhes.
+
+111
+00:07:42.720 --> 00:07:45.820
+Colocar qualquer aplicação, se é um FastAPI,
+
+112
+00:07:46.450 --> 00:07:49.290
+se é qualquer outro tipo de aplicação que você está rodando,
+
+113
+00:07:49.450 --> 00:07:51.710
+vou colocar qualquer versão que você está usando,
+
+114
+00:07:52.210 --> 00:07:55.230
+quais são os arquivos de dependência, por exemplo,
+
+115
+00:07:55.270 --> 00:08:01.290
+o requirements.txt, a porta que vai ser a exposição, o tamanho máximo da imagem,
+
+116
+00:08:01.470 --> 00:08:05.210
+então tem muita importância nessas definições do tamanho da imagem.
+
+117
+00:08:06.160 --> 00:08:12.160
+E se você também quiser ver ao invés só pelo comando docker images,
+
+118
+00:08:12.940 --> 00:08:15.300
+Se você quiser ver também pelo Docker Desktop,
+
+119
+00:08:15.680 --> 00:08:18.300
+a gente consegue acessar a imagem por aqui também.
+
+120
+00:08:18.400 --> 00:08:19.680
+Ela vai estar disponível aqui.
+
+121
+00:08:19.800 --> 00:08:24.480
+E aqui tem alguns layers dela que você consegue ver. Como, por exemplo,
+
+122
+00:08:25.000 --> 00:08:30.940
+qual é o comando que está acontecendo, qual é o usuário que está rodando,
+
+123
+00:08:31.000 --> 00:08:32.920
+qual é a porta que está exposta. Então,
+
+124
+00:08:32.960 --> 00:08:34.560
+você consegue ver mais alguns detalhes.
+
+125
+00:08:34.640 --> 00:08:37.300
+E qual é o comando que vai ser feito no
+
+126
+00:08:37.300 --> 00:08:41.720
+final do processo para subir a sua aplicação em si.
+
+127
+00:08:42.270 --> 00:08:47.250
+Então você pode ter mais detalhes lá no Docker Desktop. Beleza?
+
+128
+00:08:47.850 --> 00:08:49.610
+Então, próxima parte agora,
+
+129
+00:08:49.690 --> 00:08:53.790
+a gente vai fazer a geração do Docker Compose para
+
+130
+00:08:53.790 --> 00:09:00.150
+fazer a subida de toda a infraestrutura necessária para a criação,
+
+131
+00:09:00.170 --> 00:09:05.650
+para o uso da aplicação ali no Docker. Então a gente tem o Dockerfile,
+
+132
+00:09:05.770 --> 00:09:09.070
+porém a gente não tem ainda, a gente teria que subir manualmente,
+
+133
+00:09:09.600 --> 00:09:13.940
+o Postgres e o Redis que a aplicação usa para fazer a conexão.
+
+134
+00:09:14.000 --> 00:09:16.300
+O Docker Compose vai ajudar a gente nisso.
+
+135
+00:09:16.500 --> 00:09:21.920
+A gente vai criar uma cadeia de criação de artefatos,
+
+136
+00:09:22.000 --> 00:09:28.720
+de criação de serviços para disponibilizar a aplicação somente com um comando.
+
+137
+00:09:28.920 --> 00:09:30.940
+Então vou limpar aqui a tela,
+
+138
+00:09:31.120 --> 00:09:36.580
+vou tirar o Dockerfile aqui da tela, criar aqui
+
+139
+00:09:38.020 --> 00:09:41.860
+um arquivinho vazio só para mostrar para vocês aqui qual que é
+
+140
+00:09:41.860 --> 00:09:46.320
+o prompt que a gente vai usar para gerar o nosso Docker Compose.
+
+141
+00:09:47.170 --> 00:09:49.630
+Copiar ele aqui e
+
+142
+00:09:50.590 --> 00:09:54.250
+aqui o prompt. Então, o que a gente tem?
+
+143
+00:09:54.910 --> 00:09:56.850
+Geração do Docker Compose para
+
+144
+00:09:56.850 --> 00:10:03.670
+desenvolvimento local de uma aplicação FastAPI.
+
+145
+00:10:03.950 --> 00:10:08.280
+O Compose deve ser... consistente com o Dockerfile, ou seja,
+
+146
+00:10:08.360 --> 00:10:10.860
+eu estou mostrando para ele que ele tem
+
+147
+00:10:10.860 --> 00:10:15.440
+que usar esse Dockerfile e os Manifest Kubernetes.
+
+148
+00:10:15.840 --> 00:10:17.180
+A gente não criou os Manifest Kubernetes,
+
+149
+00:10:17.420 --> 00:10:21.080
+mas ele vai criar com o padrãozinho ali do Manifest Kubernetes, ok?
+
+150
+00:10:21.440 --> 00:10:23.800
+Então, contexto da aplicação. A gente vai dar o nome,
+
+151
+00:10:23.940 --> 00:10:26.760
+Vai mostrar quais são os frameworks que estão sendo usados,
+
+152
+00:10:26.840 --> 00:10:32.120
+Os arquivos de entrada, a porta, os requirements, assim por diante, e falar.
+
+153
+00:10:32.750 --> 00:10:33.950
+Que ele está usando o Dockerfile.
+
+154
+00:10:34.070 --> 00:10:40.390
+Então a aplicação vai usar o Dockerfile aqui, o Dockerfile multistage já existente.
+
+155
+00:10:40.630 --> 00:10:42.910
+Então o container name vai ser esse,
+
+156
+00:10:42.990 --> 00:10:48.030
+Então ele vai criar esse container para a gente lá dentro do Docker.
+
+157
+00:10:48.270 --> 00:10:52.750
+Aqui algumas variáveis de ambiente como banco de dados que ele vai usar,
+
+158
+00:10:53.090 --> 00:10:55.090
+Qual é o host que ele vai usar,
+
+159
+00:10:55.490 --> 00:11:00.690
+Qual é o Postgres que ele está usando e assim por diante. Tudo definido aqui.
+
+160
+00:11:01.230 --> 00:11:03.030
+Dentro das nossas variáveis de ambiente.
+
+161
+00:11:03.650 --> 00:11:05.690
+Ok? Então aqui tem um health check,
+
+162
+00:11:05.890 --> 00:11:08.650
+Que a gente consegue fazer um curl aqui, fazer um teste,
+
+163
+00:11:08.750 --> 00:11:13.370
+A gente consegue fazer esse health check tanto pela linha de comando,
+
+164
+00:11:13.390 --> 00:11:15.650
+Quanto lá pelo Postman, igual a gente fez naquela hora.
+
+165
+00:11:15.870 --> 00:11:20.170
+Aqui os volumes que ele vai criar. Aqui as regras do Postgres,
+
+166
+00:11:20.170 --> 00:11:22.910
+Para ele subir. As regras do Redis,
+
+167
+00:11:23.090 --> 00:11:29.410
+Para ele subir o Redis. E aqui alguns requisitos, como a versão 3.8 ou superior.
+
+168
+00:11:30.220 --> 00:11:32.480
+O network deve ser definido como bridge,
+
+169
+00:11:32.760 --> 00:11:35.820
+Que vai ficar somente internamente. Os volumes,
+
+170
+00:11:36.040 --> 00:11:40.360
+É importante definir a database URL,
+
+171
+00:11:40.680 --> 00:11:44.420
+Que é onde ele vai fazer a conexão com o banco de dados.
+
+172
+00:11:44.860 --> 00:11:49.040
+Comandos de start para dev, deve ser autoreload e assim por diante.
+
+173
+00:11:49.280 --> 00:11:51.720
+Então a gente tem várias definições aqui,
+
+174
+00:11:51.820 --> 00:11:56.620
+Que de novo, por que fazer com o prompt? Por que é mais fácil?
+
+175
+00:11:57.150 --> 00:12:01.890
+O prompt pode ser reutilizado em outras aplicações e
+
+176
+00:12:01.890 --> 00:12:07.890
+A gente pode fazer várias aplicações com o mesmo prompt. Então,
+
+177
+00:12:08.490 --> 00:12:10.130
+O Dockerfile pronto,
+
+178
+00:12:10.370 --> 00:12:15.490
+O serviço vai criar várias etapas para subir tanto a aplicação quanto
+
+179
+00:12:15.490 --> 00:12:19.770
+O Postgres quanto o Redis e motivo que gerar o prompt ali.
+
+180
+00:12:19.930 --> 00:12:23.010
+E o contexto já vai concluir o SLO.
+
+181
+00:12:23.600 --> 00:12:28.580
+Todas as etapas ali que precisa para a aplicação funcionar. Então,
+
+182
+00:12:28.720 --> 00:12:33.880
+A gente vai fazer a subida desse cara. Vamos copiar aqui o prompt.
+
+183
+00:12:34.640 --> 00:12:38.220
+Na mesma telinha do OpenCode, você vai colar o prompt,
+
+184
+00:12:38.420 --> 00:12:40.700
+Vai aparecer sim, mas quando você der o Enter,
+
+185
+00:12:40.860 --> 00:12:43.780
+Ele vai aparecer todo o texto completo aqui.
+
+186
+00:12:43.880 --> 00:12:47.980
+E assim já está começando a fazer a geração do nosso Dockerfile.
+
+187
+00:12:49.000 --> 00:12:51.660
+Desculpa, nosso Docker Compose, que é...
+
+188
+00:12:51.970 --> 00:12:58.590
+Toda a workflow para gerar todos os componentes necessários.
+
+189
+00:12:58.730 --> 00:13:03.150
+Então ele já conseguiu criar o Docker Compose aqui. Vamos lá dar uma validada nele.
+

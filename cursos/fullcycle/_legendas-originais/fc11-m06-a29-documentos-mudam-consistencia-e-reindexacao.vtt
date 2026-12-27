@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:01.040 --> 00:00:07.060
+Olá pessoal, tudo bem? Até aqui o nosso RAG já ficou bem mais completo.
+
+2
+00:00:07.380 --> 00:00:09.900
+A gente criou a base de documentos,
+
+3
+00:00:09.900 --> 00:00:12.140
+gerou os chunks com os metadados,
+
+4
+00:00:12.320 --> 00:00:16.080
+indexou no Postgres com o pgVector, testou o retrieval,
+
+5
+00:00:16.200 --> 00:00:18.160
+montou a resposta com as fontes,
+
+6
+00:00:18.220 --> 00:00:21.520
+adicionou o query planner e depois colocou uma etapa
+
+7
+00:00:21.520 --> 00:00:25.400
+de re-ranking para selecionar melhor o contexto final.
+
+8
+00:00:25.660 --> 00:00:30.280
+Agora, falta olhar para um problema que aparece em qualquer RAG
+
+9
+00:00:31.000 --> 00:00:34.900
+tem, vamos dizer assim, que ele tenta ser mais realista.
+
+10
+00:00:35.100 --> 00:00:40.760
+Que é, os documentos mudam. E isso muda bastante a arquitetura.
+
+11
+00:00:40.880 --> 00:00:43.700
+Quando a gente indexa os documentos de um banco vetorial,
+
+12
+00:00:43.840 --> 00:00:48.480
+aquele índice passa a ser uma representação derivada da base original.
+
+13
+00:00:48.700 --> 00:00:55.170
+A fonte da verdade ainda é o documento. Então, o índice existe para... Então,
+
+14
+00:00:55.670 --> 00:00:58.990
+se o documento muda e o índice não acompanha,
+
+15
+00:00:59.010 --> 00:01:02.490
+a aplicação pode responder com informação antiga.
+
+16
+00:01:02.770 --> 00:01:06.830
+Esse é um dos erros mais perigosos quando a gente está falando em RAG,
+
+17
+00:01:06.850 --> 00:01:12.130
+porque a resposta pode parecer correta. Ela pode vir com fonte,
+
+18
+00:01:12.190 --> 00:01:15.210
+ela pode citar documento certo, pode ter um texto claro,
+
+19
+00:01:15.390 --> 00:01:19.930
+mas está baseado em um chunk antigo que não deveria estar sendo mais usado.
+
+20
+00:01:20.050 --> 00:01:24.930
+Então, a pergunta não é só... Como que eu gero embeddings? A pergunta é,
+
+21
+00:01:25.010 --> 00:01:29.030
+como que eu mantenho o índice consistente com a base de conhecimento?
+
+22
+00:01:29.290 --> 00:01:32.990
+Vamos pensar em alguns cenários. Um documento pode ser alterado.
+
+23
+00:01:33.030 --> 00:01:38.870
+Por exemplo, o SLA de P1 no Enterprise muda de 1 hora para 30 minutos.
+
+24
+00:01:39.210 --> 00:01:41.530
+Se eu não reprocessar esse documento,
+
+25
+00:01:41.550 --> 00:01:44.350
+o RAG continua respondendo com a regra antiga.
+
+26
+00:01:44.470 --> 00:01:49.730
+Um documento pode sair de Published para Draft. Nesse caso,
+
+27
+00:01:49.810 --> 00:01:54.470
+ele não deveria entrar nas respostas, mas se os chunks antigos continuarem no banco,
+
+28
+00:01:54.690 --> 00:01:57.710
+talvez a busca ainda encontre aquele conteúdo.
+
+29
+00:01:58.090 --> 00:02:02.630
+Um documento pode ser removido. Se o arquivo não existe mais na base,
+
+30
+00:02:02.770 --> 00:02:05.670
+mas os chunks continuam indexados,
+
+31
+00:02:05.870 --> 00:02:10.350
+a aplicação ainda está utilizando um conhecimento que agora é órfão.
+
+32
+00:02:10.530 --> 00:02:15.610
+E também pode surgir uma nova versão. Talvez exista uma nova política de,
+
+33
+00:02:15.630 --> 00:02:21.150
+sei lá, 2026-01 para 2028-01. Ou seja,
+
+34
+00:02:21.430 --> 00:02:25.650
+a arquitetura precisa deixar claro qual versão está ativa,
+
+35
+00:02:25.750 --> 00:02:31.930
+qual está publicada e qual pode ser usada ali na resposta. Por isso, em RAG,
+
+36
+00:02:32.130 --> 00:02:38.370
+a indexação não pode ser tratada como um script que roda uma vez e pronto.
+
+37
+00:02:38.610 --> 00:02:42.050
+Ela precisa ser pensada como um pipeline idempotente.
+
+38
+00:02:42.560 --> 00:02:46.260
+E, de fato, quer dizer que eu posso rodar o
+
+39
+00:02:46.260 --> 00:02:50.860
+processo várias vezes e o resultado final continua consistente.
+
+40
+00:02:50.960 --> 00:02:55.460
+Se nada mudou, ele não deveria duplicar os chunks. Se algo mudou,
+
+41
+00:02:55.480 --> 00:02:58.400
+ele deveria atualizar somente o que precisa.
+
+42
+00:02:58.680 --> 00:03:02.100
+Se algo foi removido, ele deveria limpar o índice.
+
+43
+00:03:02.260 --> 00:03:06.360
+Uma forma simples de fazer isso é usar um manifest.
+
+44
+00:03:06.990 --> 00:03:09.290
+O manifest é um arquivo ou uma tabela
+
+45
+00:03:09.290 --> 00:03:12.730
+que registra o estado dos documentos processados.
+
+46
+00:03:12.890 --> 00:03:14.170
+Para cada arquivo,
+
+47
+00:03:14.210 --> 00:03:18.390
+a gente pode guardar informações como caminho, hash do documento,
+
+48
+00:03:18.390 --> 00:03:22.150
+versão, status e quantidade de chunks gerados.
+
+49
+00:03:22.390 --> 00:03:26.830
+O hash é importante porque ele permite detectar a mudança.
+
+50
+00:03:26.930 --> 00:03:31.650
+Se o conteúdo do documento mudou, o hash muda.
+
+51
+00:03:31.670 --> 00:03:35.410
+Se o hash mudou, aquele documento precisa ser reprocessado.
+
+52
+00:03:35.490 --> 00:03:37.460
+É como se fosse... a nossa famosa fingerprint.
+
+53
+00:03:38.060 --> 00:03:40.720
+O fluxo fica mais ou menos assim.
+
+54
+00:03:41.000 --> 00:03:45.360
+A ingestão lê os documentos atuais. Para cada documento,
+
+55
+00:03:45.360 --> 00:03:46.960
+calcula um hash. Depois,
+
+56
+00:03:46.960 --> 00:03:51.140
+compara esse hash com o que foi registrado no manifesto anterior.
+
+57
+00:03:51.660 --> 00:03:56.360
+Se é um documento novo, indexa. Se é um documento alterado,
+
+58
+00:03:56.460 --> 00:04:02.040
+remove os chunks antigos e indexa os novos. Se o documento existia no manifesto,
+
+59
+00:04:02.220 --> 00:04:06.680
+mas não existe mais na pasta, ele remove os chunks dele do índice.
+
+60
+00:04:06.780 --> 00:04:12.880
+Esse processo, ele evita duplicidade e evita respostas com conhecimento antigo.
+
+61
+00:04:12.960 --> 00:04:14.400
+Agora, um cuidado.
+
+62
+00:04:15.140 --> 00:04:18.160
+Reindexação... Não é só um problema técnico,
+
+63
+00:04:18.260 --> 00:04:21.280
+ele também é uma decisão de produto e de operação.
+
+64
+00:04:21.420 --> 00:04:22.480
+Em alguns sistemas,
+
+65
+00:04:22.640 --> 00:04:26.280
+uma alteração de documento pode atualizar o índice imediatamente.
+
+66
+00:04:26.480 --> 00:04:29.780
+Em outros, pode existir um processo de aprovação. Em outros,
+
+67
+00:04:29.820 --> 00:04:33.820
+a indexação roda de tempos em tempos por job. Em sistemas maiores,
+
+68
+00:04:33.820 --> 00:04:37.280
+isso pode vir através de eventos. Um documento foi publicado,
+
+69
+00:04:37.280 --> 00:04:39.280
+uma política mudou, uma página atualizada,
+
+70
+00:04:39.560 --> 00:04:44.000
+um arquivo entrou novo no storage, disparou um evento e aí esse pipeline roda.
+
+71
+00:04:44.330 --> 00:04:46.950
+No nosso projeto, a gente vai manter isso mais simples.
+
+72
+00:04:47.150 --> 00:04:48.710
+A gente vai fazer um pipeline manual,
+
+73
+00:04:48.990 --> 00:04:52.870
+executando o comando, mas com um comportamento idempotente.
+
+74
+00:04:53.070 --> 00:04:56.210
+A ideia não é montar uma plataforma de ingestão inteira.
+
+75
+00:04:56.270 --> 00:05:02.930
+A ideia é que você possa entender o princípio arquitetural que está por trás. Então,
+
+76
+00:05:02.990 --> 00:05:08.890
+a mensagem principal dessa aula aqui é que o vector store não é fonte de verdade.
+
+77
+00:05:09.190 --> 00:05:15.160
+Ele é um índice derivado. Se a base muda, o índice precisa acompanhar.
+
+78
+00:05:15.240 --> 00:05:18.960
+Caso contrário, o REPL pode responder com informação errada,
+
+79
+00:05:19.000 --> 00:05:21.740
+mesmo parecendo que está funcionando.
+
+80
+00:05:21.900 --> 00:05:24.580
+No próximo vídeo, a gente vai implementar isso.
+
+81
+00:05:24.760 --> 00:05:26.440
+A gente vai criar um manifesto simples,
+
+82
+00:05:26.620 --> 00:05:28.780
+calcular o hash dos documentos,
+
+83
+00:05:28.800 --> 00:05:32.880
+evitar duplicidade e preparar o pipeline para remover
+
+84
+00:05:32.880 --> 00:05:37.500
+e indexar chunks quando a base de conhecimento mudar.
+
+85
+00:05:37.720 --> 00:05:39.060
+Então, vamos nessa.
+

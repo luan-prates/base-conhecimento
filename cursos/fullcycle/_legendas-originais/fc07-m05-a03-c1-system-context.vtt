@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:01.150 --> 00:00:29.390
+Bom, pessoal, agora que nós fomos propriamente, vamos dizer assim, introduzidos a esse mundo do diagrama C4, eu queria trazer aqui para vocês um resumo para que você consiga entender a ideia, mas também para que você consiga visualizar um tipo de diagrama, tá? E que para que nós possamos estar sempre na mesma página e a gente não ficar trocando de exemplos, de domínio de exemplos, tá?
+
+2
+00:00:29.390 --> 00:00:45.120
+Eu estou seguindo sempre aqui a linha daquele projeto que a gente fez do Rate Limiter, tá? Então, a nossa ideia aqui é sempre utilizar ele como um estudo de caso, vamos dizer assim, para que nós possamos trabalhar, beleza? Então, vamos lá, pessoal. C1.
+
+3
+00:00:45.120 --> 00:01:05.050
+Então, aqui é o nosso primeiro tipo de diagrama, ou seja, C1 significa System Context. E a ideia aqui é que você consiga ter uma visão externa, uma visão muito mais em alto nível. Então, o C1 vai definir o sistema no ambiente que ele opera.
+
+4
+00:01:05.050 --> 00:01:21.350
+Ele vai identificar os usuários, os consumidores e as integrações externas. Ele é muito bom para alinhamento entre diferentes times, como desenvolvimento, produto, segurança e etc. É interessante porque esse diagrama é bem de alto nível.
+
+5
+00:01:21.350 --> 00:01:42.230
+E o interessante disso é que quando você está num ecossistema muito grande, onde você tem ali milhares de microserviços e sistemas se comunicando, esse tipo de diagrama, apesar de ele ser extremamente alto nível, ele consegue deixar claramente uma visão de com quem esse sistema conversa.
+
+6
+00:01:42.230 --> 00:02:10.410
+Quem esse sistema... Com quem esse sistema fala? Quem usa esse sistema? Quem esse sistema usa? Qual que é a ideia desse camarada? Então, isso aqui é um exemplo do nosso sistema de Rate Limiter. Eu coloquei aqui, se você perceber aqui como C1, que é o System Context, e eu coloquei aqui uma plataforma de microserviços. Vamos imaginar que nós temos
+
+7
+00:02:10.410 --> 00:02:30.080
+diversos microserviços dentro de uma plataforma. Então, nesse momento, somente para facilitar, eu estou chamando isso de system, ou seja, é o sistema e, nesse caso, como a gente está trabalhando, vamos dizer, com o SDK de um rate limiter, as coisas acabam ficando um pouco mais ainda
+
+8
+00:02:30.080 --> 00:02:59.900
+interessantes, porque a gente pode estar falando de diversos sistemas ao mesmo tempo que vão utilizar o Rate Limiter, tá? Então, aqui, o que acontece? Vamos imaginar que eu tenho o usuário final que está interagindo com Endpoints HTTP, tá? Porque, principalmente, o nosso Rate Limiter está funcionando, ele vai funcionar somente como Middleware HTTP, beleza? Eu tenho também o desenvolvedor que vai falar com esse sistema, mas nesse ponto, que é manter e integrar o serviço.
+
+9
+00:02:59.900 --> 00:03:25.960
+E por que eu estou colocando o desenvolvedor como um stakeholder? Porque, especificamente no caso do Rate Limiter, ele vai interagir com o quê? Criando esse SDK, mantendo esse SDK, configurando esse SDK. Então, por isso que eu acabei colocando nesse nível de granularidade. Mas, normalmente, a gente coloca mais sistemas caras externos falando. Se você perceber aqui, eu tenho essas linhas
+
+10
+00:03:25.960 --> 00:03:41.600
+tracejadas, onde define aonde está o escopo do que eu desenvolvo. E atrás, em volta, mostra quem interage com quem. Beleza? Então, nesse nosso caso, eu tenho usuário final e eu coloquei o desenvolvedor aqui para...
+
+11
+00:03:41.600 --> 00:04:03.450
+para integrar os serviços, e aqui tem microserviços da plataforma, são serviços com biblioteca de Rate Limiting embutida para decidir Allow barra Deny e padronizar observabilidade. Então, o que acontece se você olhar aqui? Esse nosso sistema vai utilizar um armazenamento compartilhado de estado,
+
+12
+00:04:03.450 --> 00:04:21.780
+para o back-end, opcionalmente, para ele ter essa limitação. O que isso significa, pessoal? Que quando eu tenho um sistema de rate limiting, eu quero manter o estado, ou seja, eu quero continuar contando quantas pessoas ou quantos
+
+13
+00:04:21.780 --> 00:04:51.770
+quantas vezes um determinado IP ou um usuário está acessando aquele meu sistema, e para que eu consiga fazer isso de forma distribuída, ou seja, imagina que eu tenho um sistema com diversas instâncias rodando exatamente o mesmo sistema, como é que eu consigo fazer o rate limiting de todos esses caras? Fazendo com que eu acesse uma base compartilhada, onde nós vamos ter os contadores para ver quantas, quantas requisições já foram feitas por determinado usuário.
+
+14
+00:04:51.770 --> 00:05:05.840
+Isso aqui é uma coisa, ou seja, ele mantém os contadores por uma chave. O outro ponto aqui é exportar métricas e traces, ou seja, eu tenho um sistema que vai trabalhar com a parte de observabilidade para a gente pegar as métricas e os traces.
+
+15
+00:05:06.750 --> 00:05:28.620
+Aqui, tá? É importante você conseguir ver que eu acabei colocando uma anotação, tá? Essa anotação, muitas pessoas falariam que não vale a pena colocar no C1 e outras pessoas talvez falassem que seria interessante. Eu coloquei explicitamente essa anotação, por quê?
+
+16
+00:05:28.620 --> 00:05:51.120
+Porque como isso é um sistema que está embutido em um outro sistema, eu queria deixar claro aqui que a ideia desse Rate Limiting é eu conseguir garantir o limite por chave, por IP, por plano, as decisões locais com estado compartilhado opcional e a observabilidade padronizada entre os serviços. E por que eu estou falando especificamente disso?
+
+17
+00:05:51.120 --> 00:06:08.240
+porque é o propósito do sistema, tá? E o porquê que eu estou dizendo que é o propósito? Para que quem olhe esse nosso sistema entenda do que a gente está falando nesse caso especificamente, porque a gente está falando de um SDK, tá? Ou seja,
+
+18
+00:06:08.240 --> 00:06:33.790
+é uma biblioteca, no final, o que a gente está desenvolvendo, né? Então, não é algo tão comum que a gente acaba colocando, ah, eu tenho um microserviço A, que fala com o B, que fala com o C. Não! Nesse caso, a nossa biblioteca está embedada dentro de um serviço. Então, isso aqui é uma anotação, não é obrigatório, mas vale a pena a gente entender como é que funciona isso aqui, de forma geral, tá? Agora,
+
+19
+00:06:33.790 --> 00:07:01.920
+Como que vai funcionar a nossa dinâmica aqui, tá? Somente para que você consiga entender um pouquinho melhor de como que a gente vai seguir. Eu vou mostrar aqui para vocês os quatro C's, tá? E depois que a gente olhar esses quatro C's, a gente vai para o código. E aí eu vou mostrar para você qual é o código que gera esses diagramas, tá? Mas, ao mesmo tempo, eu vou mostrar para vocês como que
+
+20
+00:07:01.920 --> 00:07:12.100
+A inteligência artificial é capaz de também fazer essa geração desse diagrama para você. Beleza? Então vamos nessa porque a gente tem o C2 para a gente ver em seguida.
+

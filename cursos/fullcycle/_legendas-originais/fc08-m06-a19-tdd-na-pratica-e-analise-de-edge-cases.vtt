@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:02.230 --> 00:00:09.870
+Bom, pessoal, agora a gente vai brincar de TDD com o IA, tá? E eu vou fazer isso de uma forma... Como que eu posso dizer?
+
+2
+00:00:10.020 --> 00:00:35.450
+Eu vou fazer isso de uma forma meio que sem processo, fazendo no modo planejamento, para que a gente possa desenvolver um sistema bem simples, mas que ele tenha realmente alguns aspectos que façam com que nós tenhamos algumas camadas que os testes vão ser necessários para a gente trabalhar.
+
+3
+00:00:35.450 --> 00:01:04.710
+Então, eu vou escrever um prompt aqui na minha cabeça, mas eu já tenho ideia do que é, que vai ser o seguinte... Eu quero colocar o seguinte... Desejo criar um sistema de gerenciamento de prompts de IA. Esse sistema deverá ter opções para eu
+
+4
+00:01:05.300 --> 00:01:32.520
+cadastrar, editar, deletar meus prompts. A visualização dele poderá ser via markdown, mas nesse momento faremos apenas o back-end. Vou colocar, quero utilizar Clean Architecture
+
+5
+00:01:34.800 --> 00:02:01.800
+Clean Architecture, onde as regras de negócio devem ser autocontidas dentro de uma entidade de domínio. Por exemplo, um prompt pode ter status diferentes.
+
+6
+00:02:03.120 --> 00:02:31.640
+como draft, revisão, publicado, mas, por exemplo, eu não posso publicar um post, um prompt, diretamente de draft para publicado. Ele deve ser revisado antes.
+
+7
+00:02:31.890 --> 00:02:57.880
+Logo, isso são regras de negócio que precisamos testar. Quero utilizar TDD para fazer todo esse processo. Utilizaremos o banco de dados PostgreSQL e você utilizará
+
+8
+00:02:58.200 --> 00:03:17.050
+o CodeBase atual para programar. Monte um plano de implementação para fazermos isso usando TDD.
+
+9
+00:03:19.780 --> 00:03:39.470
+E vamos ver o que acontece agora aqui. Inclusive, eu quero ver se o Skill de TDD tá aqui. O Skill de TDD do cara tá aqui. Beleza. Então vamos ver. Ele vai explorar o projeto. E eu espero que ele carregue essa Skill. Isso aí vai ser uma das coisas mais importantes nesse momento na realidade. Tá?
+
+10
+00:03:42.480 --> 00:04:10.790
+Vamos ver se ele consegue fazer o trigger ali do front matter da skill que foi colocada ali pra gente, tá? Isso aí é importante porque senão ele não chamar essa skill, tudo aquilo que a gente trabalha foi embora. Mas caso ele não fosse chamar a skill, eu poderia dar um barra ali, mas eu acho que ele vai chamar a skill ali pra gente. Vamos ver se ele vai carregar ali pra gente trabalhar, vamos ver.
+
+11
+00:04:16.870 --> 00:04:31.500
+E ele já está escrevendo o plano, não estou gostando muito disso não. Deixa eu até dar um interrupt aqui para ele e perguntar. Você está usando a skill de TDD?
+
+12
+00:04:32.020 --> 00:04:50.670
+Deveria até pedir para ele colocar isso, ou no meu CloudMD eu poderia refletir também. Não! Olha só o que ele fez, não carreguei ainda. Deixa carregar junto com coisa. Então perceba que ele carregou a SkillTDD e aquele meu TestGuide, que eu criei também, que ensina como criar testes, inclusive, tá?
+
+13
+00:04:50.670 --> 00:05:20.470
+Então, agora, ele vai começar a fazer aquelas perguntas porque ele carregou aquela skill. Assim, qual interface pública você imagina para o Prompt? Uma classe de domínio com métodos como publish, request, review ou funções puras como transition, status? Eu quero com classes de domínio, uma entidade que tem os métodos bonitões. Status, draft, review e publish. O draft, review, publish, archive, eu gostei desse aqui.
+
+14
+00:05:21.940 --> 00:05:44.350
+Transições de status mais crudes, só transições de estados, tudo junto. Validações, APIs, banco, alguma coisa. Quero tudo junto. Quais os comportamentos do PROMPT são importantes para testar primeiro? Em uma única interação. Transições de crudes, só transições, foco apenas na regra de domínio.
+
+15
+00:05:44.530 --> 00:06:08.090
+Eu quero primeiro as máquinas de estado com essas APIs aqui de CRUD. Então, beleza. Vamos fazer em passos, tá? Depois a gente pode ir aprimorando. Tanto que a gente não precisa desenvolver o sistema inteiro aqui. Então, agora, o que está acontecendo? Ele está lendo essa skill e ele vai agora ter um contexto para conseguir montar um planejamento para a gente, para ele conseguir fazer as paradas. Vamos ver como é que isso aí vai ser.
+
+16
+00:06:12.290 --> 00:06:22.790
+Prontinho, ele gerou o plano dele aqui para a gente. Vamos dar uma olhada no plano dele aqui. Vamos lá. O projeto precisa de um CRUD, de PROMPTS de A.
+
+17
+00:06:23.380 --> 00:06:49.050
+Decisões, interfaces, classes de domínio, com prontos, com métodos públicos, status, draft, review, publish, archived, review, pode voltar para draft, escopo, domínio, validações, APIs, integração, com banco de dados, máquina de estado, draft, review, pode ser publicado e arquivada, review, pode voltar para draft, porque foi uma rejeição. Ou seja, são essas transições. Por que essas transições são importantes, galera? Porque isso gera regra de negócio.
+
+18
+00:06:49.050 --> 00:07:08.020
+Isso é regra de negócio, principalmente quando a gente está falando em Domain Driven Design. Então, a gente tem aqui transições que são inválidas, isso não pode acontecer. E aqui ele gerou para mim uma estrutura de arquivos onde, inclusive, ele já trouxe aqui para mim quais seriam os arquivos de teste e os outros arquivos. Ele está já se preparando.
+
+19
+00:07:08.020 --> 00:07:35.250
+o modelo do Prisma e os ciclos, a ordem de execução. Cada item, um ciclo, red, green, sem horizontal slice, que é o que o cara tinha colocado lá no skill que foi colocado. Fase 1, entidade de domínio, Unity Tests. Lógica pura, sem banco de dados, sem mocks. Criar o prompt, status, prompt create, instância, submeter para revisão. Validação, fase 2. 3, API. 4, refatoração.
+
+20
+00:07:35.640 --> 00:08:03.790
+E aí vai. Aqui, caras, tem uma coisa que é importante, tá? Normalmente, no TDD, a refaturação não é uma fase separada. Muitas vezes a refaturação acontece logo depois do teste passar, tá? Então, tem... Somente pra você se ligar como é que isso aí acaba funcionando. Eu posso ter uma fase de refaturação, mas eu posso tentar criticar ela aqui.
+
+21
+00:08:05.460 --> 00:08:22.430
+Você fará a refatoração depois de tudo implementado ou vai seguir o TDD e refatorar a cada implementação?
+
+22
+00:08:24.970 --> 00:08:51.560
+de a cada implementação de um teste que já passou, tá? Eu gosto de fazer, inclusive, essas perguntas e provocar a IA aqui, inclusive gravando o vídeo com vocês, exatamente para que vocês saibam que você tem que criticar a IA quando ela não se comporta, às vezes, da forma como você imaginava ou etc. Aí, olha o que ele respondeu ali para mim.
+
+23
+00:08:52.980 --> 00:09:10.220
+Vamos lá, vamos voltar aqui em cima. Correto, vou corrigir o plano da fase 4 Refactor, no final é apenas uma revisão geral, o Refactor real acontece incrementalmente a cada Green. Então, interfaces, ele voltou tudo ali, tudo no mesmo esquema que ele tinha colocado.
+
+24
+00:09:10.920 --> 00:09:33.880
+E aí, fase 1, entidade de domínio, criar prompt, submeter para revisão, não pode publicar direto, aqui as regras de negócio, validação, apenas um teste por esquema provando que está wire, depois esquema de criação, obrigatórios, API e etc. Refactor a cada ciclo, red, green e refactor aqui pra gente. Refactor acontece após cada green não acumulado no final.
+
+25
+00:09:33.880 --> 00:09:57.640
+a cada teste que passa, avaliar se há duplicação, simplificar o código, extrair. Exemplos de Refactor, ele trouxe aqui para a gente, revisão final, e ele trouxe aqui o plano dele e aqui para a gente trabalhar. Eu nem vou limpar o contexto, tem 22% do meu contexto apenas limpo, eu vou dar um Yes e Bypass e vou pedir aqui para ele fazer a implementação para ver o que acontece aqui.
+
+26
+00:09:57.640 --> 00:10:24.490
+Vamos ver se ele vai fazer tudo nessa janela de contexto ou se ele vai soltar um monte de agentes simultâneos. Se ele soltar um monte de agentes simultâneos, acaba ficando um pouco mais difícil de a gente acompanhar. Mas eu acho que ele vai fazer fase a fase aqui pra gente. E olha só, ele coloca a quantidade de ciclos TDD. Então, vamos ver. Ele criou esquema do Prisma, criou arquivos de configuração, obviamente,
+
+27
+00:10:27.560 --> 00:10:54.440
+Aqui tem que ir lá para baixo, né? Está dando um generate os arquivos do Prisma, ou seja, ele está configurando o ambiente. Agora ele vai na fase 1, né? Então, entidade de domínio, novos ciclos. Então, o que ele fez? Criou um teste, deve criar um prompt com um draft status. Confirmado, red. Agora, green. Implementação mínima. Ele criou uma implementação mínima aqui para a gente.
+
+28
+00:10:55.030 --> 00:11:21.210
+Beleza! Passou o teste. Está aqui o pass. Código mínimo, nada a refatorar por enquanto. Então, beleza. Fez isso e está seguindo o passo a passo de cada teste. Cara, ele está fazendo! Realmente, ele está conseguindo fazer. Preciso tornar essa classe copiável com o spread. Vou ajustar o construtor para armazenar de forma própria. E ele está mandando ver, galera. Ciclo read.
+
+29
+00:11:22.930 --> 00:11:49.100
+e ele está incrementando o código. Então, realmente, cara, aparentemente, realmente ele está trabalhando com TDD. Olha, deu red, agora vai para o green, tem que passar. Depois, ele vai tentar mandar para o refactor. Às vezes, o refactor, você não precisa muito refatorar. Às vezes, o código que a gente coloca já foi o suficiente e aceitável para refatorar. Acho que a grande sacada do TDD, no final das contas, galera, é você ter
+
+30
+00:11:49.100 --> 00:12:13.250
+Esse nível de julgamento nem dá um passo tão pequeno para não fazer um teste idiota que faz você perder tempo, e nem um passo muito grande para você perder o controle do seu código quando você está trabalhando com os seus testes. Então, ele está aqui criando as fases aqui das entidades e tudo mais, e está desenvolvendo o software aqui para a gente usando aí o TDD. Ele está no ciclo 6 ali, da fase de domínio,
+
+31
+00:12:13.330 --> 00:12:32.120
+depois ele tem mais dois ciclos de TDD nas validações, e ele tem mais oito ciclos para a parte de rotas, e ele tem uma revisão final que provavelmente deve ser uma refaturação geral ali do sistema. Então, ele está fazendo e realmente está seguindo ali a parada do TDD.
+
+32
+00:12:34.770 --> 00:12:55.120
+Agora, tem um ponto importante, tá, pessoal? Da forma como ele está fazendo aqui, ele está seguindo aquele plano que a gente combinou e ele está fazendo um atrás do outro. Mas você não precisa, necessariamente, fazer dessa forma. O que você pode fazer para trabalhar com TDD é pegar todos os seus casos que você precisa e pedir primeiro para ele gerar todos os testes.
+
+33
+00:12:55.980 --> 00:13:12.250
+E uma vez que ele tem ali todos os testes iniciais daquilo que você precisa, aí você manda um teste, manda ele fazer e etc. Mas você tem que ter clareza do test case que você quer colocar, entendeu? Então, eu acho que esse aí é o ponto mais importante que a gente tem que se ligar.
+
+34
+00:13:12.250 --> 00:13:32.870
+Tem muitas formas de trabalhar com TDD, cada desenvolvedor tem o seu pace, vamos dizer assim, mas quando a gente está trabalhando com o IA, ela tem o pace dela, mas muitas vezes pode parecer um pace muito perfeitinho ali naquele momento, porque ela pode estar querendo trabalhar de diversas formas, entendeu? Agora, ela está seguindo e...
+
+35
+00:13:33.170 --> 00:13:48.530
+Tá mandando ver ó, então agora antes tava com o Zod, agora ele tá exportando, ou seja, realmente ele refatorou aquele pedaço, tá botando um outro teste, e vamos aguardar um pouco galera, esperar esse cara terminar pra gente não ficar 20 horas aqui vendo aí a programar pra gente.
+
+36
+00:13:49.690 --> 00:14:05.860
+E olha só galera, ele tá programando aqui ó, mas ele já começou a enrolar aqui com os mocs, fazendo os testes, os testes não passam, ele tem que ajustar o teste, então tá começando a aparecer mais mundo real agora pra mim, porque antes tava aparecendo tudo
+
+37
+00:14:05.860 --> 00:14:21.770
+como se ele já soubesse dos testes e como ele já soubesse exatamente do código. Mas agora eu já começo a perceber que o teste falhou e começa a implicar em outras partes, e daí ele tem que ajustar as outras partes, adequar... Então, está começando a parecer cada vez mais realista agora para mim.
+
+38
+00:14:21.770 --> 00:14:49.630
+como se fosse um desenvolvedor programando, utilizando TDD. Então, eu estou mais feliz aqui. Eu já fiz diversos testes com TDD e A, cara, a qualidade é muito boa, mas, novamente, você tem que ter os critérios decentes para gerar os testes, para você não ter aquela falsa sensação de que está tudo ok e que, no final das contas, nada se conversa e etc. Então, deu Red e agora ele vai para o Green.
+
+39
+00:14:49.630 --> 00:15:14.930
+Vamos ver quantos ciclos ainda faltam para ele terminar as paradas aí. Agora ele retornou aqui falando que os 25 testes estão passados, os três ciclos foram completos, e agora ele vai fazer a revisão final vendo a qualidade dos testes e do código. E isso aí vai ser interessante ainda para a gente ver. Vamos ver como é que ele vai analisar essa revisão final.
+
+40
+00:15:18.520 --> 00:15:39.410
+Vamos avaliar. E o interessante, sabe o que é? Ele está analisando os códigos, está removendo, provavelmente está refatorando algumas coisas. E uma coisa que eu acho que é interessante, inclusive, é que ele carregou também aquele meu test-guide que eu fiz, onde fala como o teste é importante, quando ele não é e etc.
+
+41
+00:15:39.410 --> 00:16:01.910
+E ele está refatorando. E aqui eu estou gostando, galera, porque agora ele está realmente refatorando o código, mas uma vez que os testes estão lá, os testes vão ter que passar e passar ali para todo o processo. Ou seja, todos os 25 testes passando, após o refactor, agora eu vou sincronizar o esquema com o banco de dados também, para ver se a parada vai funcionar. Vamos ver como é que vai ser.
+
+42
+00:16:05.800 --> 00:16:22.950
+E beleza, nove testes de unidade, entidade de domínio, transições válidas, validações, integrações, exemplos de testes pré-existentes que já tinham. E aqui ele gerou provavelmente o meu prompt, ou seja, os meus arquivos.
+
+43
+00:16:23.150 --> 00:16:44.060
+Prompt, Constructor, Publish, Archive, Reject, Submit for Review, Update, Reconstruct, Create. Cara, eu adoro quando trabalha dessa forma, porque é expressivo. E isso é uma das coisas mais importantes quando você está desenvolvendo software, cara. Expressividade no código. E aqui tem os testes que realmente ele criou.
+
+44
+00:16:44.060 --> 00:17:07.480
+pra fazer e tudo mais, tá? Se a gente quisesse ser mais pique e mais chato, o que eu poderia fazer agora seria o quê? Eu poderia pegar esse meu test-guide e pedir pra ele fazer uma análise dos testes, né? Pra fazer um audit dos meus testes, né? Então, eu posso colocar aqui, ó. Auditing.
+
+45
+00:17:09.250 --> 00:17:26.050
+E isso aqui é interessante, né? Qual o modo que você quer? Report only. Report only. Report only. Apenas na parte back-end.
+
+46
+00:17:26.670 --> 00:17:47.510
+referente ao gerenciamento de prompts e suas APIs. Nada de front-end. Vou dar um Enter aqui, somente para tentar direcionar, para ele não ficar tentando explorar o mundo inteiro aqui. Então, vamos lá. E vamos ver o que ele acha agora.
+
+47
+00:17:47.650 --> 00:18:10.980
+e aí a gente começa a pegar as inconsistências. O cara fez, refatorou, eu vou analisar e ver, eventualmente falar, esse teste não deve existir ou tem edge cases aqui que você não levou em conta e que deveriam ser implementados. Então, ele já olhou todos os arquivos, os testes e provavelmente vai para uma outra fase. Aqui para a gente. Vamos aguardar.
+
+48
+00:18:12.500 --> 00:18:31.710
+Pronto, galera, rodamos e vamos ver o que aconteceu aqui com o nosso relatório, tá? E aí, meu povo, aí eu não quero nem pensar o que pode ter acontecido aqui com os nossos relatórios, o que ele vai falar e etc. Vamos lá. Vamos aqui em cima.
+
+49
+00:18:32.800 --> 00:18:57.250
+Tests no sistema, 12. Tests para remover, 3. Projected, counted, depois 9, obviamente, 12 menos 3, 9. E ele colocou aqui, unit tests, etc., sem banco de dados, pura lógica. Integração no arroba test.ts files, chamando o banco de dados via get-test-prisma, com mockout.
+
+50
+00:18:57.250 --> 00:19:25.660
+Sumário, os testes foram analisados, e aqui tem Missing Criticals, 11, e Missing Ed Cases, 4. É aí que é o grande ponto, galera, sacou? A gente estava todo feliz, a gente estava todo mundo feliz com os nossos testes, depois você passa um auditor desse, o que ele fala? Cara, seus testes estavam tudo bem. Existem testes que estão validando coisa boba, que o Zod já valida, por exemplo. Mas,
+
+51
+00:19:27.190 --> 00:19:55.120
+Tem uma coisa, o seguinte, Tests to Keep, ele explica o porquê. Testes que estão faltando. Olha só que interessante, galera! Integração, 401 quando o cara está sem sessão. 422, Invalid Body. 401, Without Session. Tudo isso aqui é teste de integração, porque está fazendo chamadas de API, né? Esse teste não está verificando quem é o dono, esse cara não está falando a...
+
+52
+00:19:55.120 --> 00:20:23.050
+Basicamente, ele está dizendo o seguinte, cara, você vai trabalhar com autenticação, todos esses caras estão sem, baseados ainda em qual tipo de erro que você vai receber ainda aqui. Então, ele trouxe aqui testes que são críticos e que deveriam ter, e realmente deveriam ter, certo? E é de cases, aqui em teste de unidade, por exemplo, prompt to update, somente o título, não o conteúdo, ou seja, esse é um partial update.
+
+53
+00:20:23.050 --> 00:20:50.280
+verificar se o conteúdo for preservado. Ou seja, quando o cara dá um prompt update passando somente o título, será que vai apagar o conteúdo desse prompt quando ele dá um update? Unity test, submit for review from published status. Essa transição é inválida porque ela não está explicitamente testada. O que acontece? Eu mando para review quando ele já está publicado.
+
+54
+00:20:50.790 --> 00:21:09.570
+para publicado. Não tem esse teste específico. Arquivado from draft or review. Eu posso arquivar algo que estava como draft ou review ou só posso arquivar o publicado. Pela regra, era só o publicado. Ou seja, essa transição é inválida. Então, não tem teste para essa transição.
+
+55
+00:21:09.570 --> 00:21:39.560
+Integration, né? 404 aftersoftdelete. Prova que o softdelete simplesmente esconde o resultado da API. Já que a gente está trabalhando com softdelete, teria que fazer um teste para ver se não vem o resultado mesmo depois que algo foi deletado. E ele falou sobre malthealth, falando que está tudo ok. Ou seja, galera, vocês conseguiram perceber o nível de importância que é, mesmo estou seguindo o TDD, muitas coisas que ele pegou ali,
+
+56
+00:21:39.560 --> 00:22:06.960
+foram coisas, como que eu posso dizer, caminhos muito felizes, né? E ficou um monte de teste importante, prioritário por trás. Então, provavelmente, aquele skill, aquele cara que está trabalhando, provavelmente ele não estava tão pique nos critérios de quais novos testes ou tipos de testes deveriam ter sido criados. Então, ele fez muito mais caminhos felizes, mas dá para perceber que ficou muita coisa para trás.
+
+57
+00:22:06.960 --> 00:22:30.690
+Então, galera, acredite, tá? É importante você ter clareza dos testes que você deveria ter e que você não tem, e dos testes que você tem e não deveria ter. Maravilha? E, galera, é isso aí referente a essa parte de TDD, tá? Obviamente dá pra gente fazer um curso de TDD com o IA, mas não é o nosso objetivo. Nosso objetivo é desenvolvimento de software com o IA,
+
+58
+00:22:30.690 --> 00:22:39.280
+O TDD é apenas uma parte disso para você lembrar que existem essas possibilidades, skills e formas de você explorar tudo isso.
+

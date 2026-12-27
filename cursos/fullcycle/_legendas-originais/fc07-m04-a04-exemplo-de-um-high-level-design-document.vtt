@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:01.230 --> 00:00:16.230
+Bom pessoal, seguinte, agora eu quero falar especificamente desse high level design. E nesse caso aqui, eu quero utilizar como estudo de caso geral a parte de um rate limiter.
+
+2
+00:00:16.230 --> 00:00:33.310
+Por que eu falo tanto de Rate Limiter? Porque de forma geral, é algo que nós desenvolvedores estamos acostumados a mexer, ou nós estamos acostumados a pelo menos entender o que um Rate Limiter faz. Ou seja, ele ajuda, na realidade,
+
+3
+00:00:33.310 --> 00:00:53.040
+a colocar um limite de acesso a determinadas APIs e esses limites podem ser atribuídos por diversos tipos de estratégias. Existem muitas estratégias de rate limiting e é isso que acaba diferenciando, às vezes, um profissional que já trabalhou com rate limiting ou não. Normalmente,
+
+4
+00:00:53.040 --> 00:01:15.650
+A maioria das vezes que eu percebo é que desenvolvedores normalmente acabam consumindo plataformas que têm rate limiting, mas raramente a gente vê um desenvolvedor que implementa rate limiting e que entenda as principais estratégias. Então, a minha ideia aqui era de trazer duas estratégias, por exemplo, do nosso rate limiter,
+
+5
+00:01:15.650 --> 00:01:30.870
+para que a gente consiga não discutir e ir a fundo em Rate Limiting, mas que a gente consiga ver sentido nesses documentos e como eles podem nos ajudar a entender sobre isso. Então, apesar de ser um assunto comum no mundo do desenvolvimento,
+
+6
+00:01:30.870 --> 00:01:49.110
+não é tão comum os desenvolvedores entenderem todos os tipos de Rate Limiting. Legal? Então, esse é um ponto importante. Então, aqui nesse caso, esse meu documento de High Level, basicamente ele traz um objetivo muito claro, que é fornecer uma visão clara dos princípios e responsabilidades e metas
+
+7
+00:01:49.110 --> 00:02:11.640
+do Rate Limiter embutido, ou seja, ele vai ser um SDK, que vai ser desenvolvido em Go, e ele vai ser integrado diretamente nos microserviços da plataforma. O objetivo é permitir que cada serviço controle o seu Rate Limiting e ele vai ser baseado em chaves de API, endereços de IP, planos de clientes, garantindo previsibilidade e proteção sobre carga. E aqui, olha só que interessante,
+
+8
+00:02:11.640 --> 00:02:37.560
+Esse SDK vai implementar as estratégias de janela fixa, ou seja, fixa do window e token bucket, para equilibrar o desempenho de diversos tipos de tráfego, ou seja, ele protege a gente com picos de tráfego e também ele protege a gente também quando a gente quer definir a quantidade de acessos dentro de um determinado limite. Eu não quero entrar em níveis tão
+
+9
+00:02:37.560 --> 00:03:04.050
+técnicos, porque o nosso assunto aqui é muito mais sobre o documento e não sobre o rate limiting, mas às vezes é um pouco difícil a gente fugir, né, porque vocês têm que entender esse documento, entender o que ele tem. Se você perceber, olha só, no objetivo é que ele também tem que garantir isolamento entre clientes, a estabilidade da plataforma, picos de carga, baixa latência operacional, daí tem aqui, ó, meta do P95 inferior a 5 milissegundos, ou seja, P95 é que
+
+10
+00:03:04.050 --> 00:03:27.730
+95% das requisições consigam ser menores que 5 milissegundos para operações com Redis. Então, já tem uma dica aqui que a gente vai trabalhar com Redis para fazer o controle do nosso Rate Limiting. Além disso, deve ser fácil de integrar, observável, configurável e consistente na operação, tanto com Docker Compose, durante o desenvolvimento.
+
+11
+00:03:27.730 --> 00:03:53.940
+E aqui, se você perceber, a gente está trazendo, de forma geral, uma arquitetura geral do sistema. E aqui, basicamente, é o que a gente vai utilizar. Então, está falando aqui que a gente vai trabalhar com o Go como linguagem de programação, onde ele fala que tem concorrência nativa e canais, baixa latência, footprint reduzido de memória. Fala a versão do Go.
+
+12
+00:03:54.710 --> 00:04:19.160
+fala como que a gente vai trabalhar com containers para fazer isso, vai ter um container da aplicação, vai ter um container com Redis, e se quiser pode trabalhar com Kubernetes em produção, a biblioteca vai estar vinculada a cada microserviço, vai ser stateless no processo, com o estado no Redis, que pode ser um estado compartilhado, ou em memory local ali na configuração.
+
+13
+00:04:19.160 --> 00:04:39.530
+Esse rate limiting pode ficar na memória da aplicação que roda ou no Redis para fazer esse cache distribuído de forma geral. A integração vai ser chamada in-process, ou seja, vai funcionar como middleware HTTP antes da lógica de negócio, nenhuma dependência de rede adicional do Redis vai ser preciso.
+
+14
+00:04:39.530 --> 00:04:57.220
+Aí fala que o armazenamento vai ser em Redis ou em Memory, a observabilidade vai trabalhar com métricas, logs de tracing integrado, a stack de serveiro hospedeiro, essas coisas geradas por IA, às vezes em português não sai da melhor forma possível, e que vai ter integração nativa com Prometheus e OpenTelemetry.
+
+15
+00:04:57.220 --> 00:05:15.860
+Vai ter prioridades, política de por plano, tipo cliente com premium standard, premium e etc. Cada plano faz com que você tenha um limite diferente, tá? Eu vou ter bibliotecas vinculadas para cada serviço, eu vou ter integrações in-process via midware, antes da lógica, aqui, né? Voltei aqui.
+
+16
+00:05:15.860 --> 00:05:37.630
+observabilidade, prioridade de planos. E aqui, pessoal, a gente pode colocar diagrama C4. A gente vai chegar em diagramas nas próximas aulas. Então, somente para que você saiba disso, a gente vai falar de C4. Nesse momento, aqui é um desenho simples de como seria o C4. Aqui seria muito simples mesmo, mas depois a gente fala um pouco mais sobre C4.
+
+17
+00:05:37.630 --> 00:06:05.090
+E aqui, componentes. Então, olha só, lembra que é para a gente entender quais são os componentes que a gente tem? Então, eu vou ter no Rate Limiter, no SDK, a gente vai ter um ponto de verificação síncrono que vai permitir ou negar o acesso por rota, por tenant, por IP, por plano. Ele vai resolver políticas baseado nos planos e por escopo global, rota, metro, HTTP, retorna dados com headers com retry after e X-rate limiting, ou seja,
+
+18
+00:06:05.090 --> 00:06:20.390
+ele faz com que o seu middleware coloque lá na resposta falando, olha, você pode tentar daqui cinco segundos, o seu limit você chegou em tal momento. E a gente vai ter logs, métricas, logs, etc.
+
+19
+00:06:20.390 --> 00:06:40.210
+Aqui a gente tem serviços de host, o middleware vai chamar um check, vai injetar a identidade do cara, pode ser uma API key, tenant, o plan, o IP, o route, o método, ele vai compor os headers e quando der algum rolo, a gente vai ter o header com o erro 429, é que o limite foi atingido.
+
+20
+00:06:40.210 --> 00:07:06.630
+vai falar sobre o Red Cluster, observabilidade, e aqui, fluxo de requisição em alto nível. Então, entrada, o request atinge o serviço, bate no middleware do SDK, identidade ele acaba verificando, baseado nesses aspectos aqui. A gente tem a política de resolver, daí o estado pode ser em Reds in Memory, a decisão vai poder permitir ou não, e trazer metadados para conseguir retornar como
+
+21
+00:07:06.630 --> 00:07:26.020
+como resposta, a resposta do host vai adicionar isso, a telemetria vai incrementar as métricas e as falhas, a gente pode ter inclusive falhas que a gente chama fallback open, é que quando dá um problema, sei lá, de comunicação com Redis, ele vai liberar geral todo mundo pra ninguém perder acesso ao sistema, né? Então é uma forma de fallback.
+
+22
+00:07:26.020 --> 00:07:46.660
+Modelo de estado, modelo de dados. Então, se você olhar aqui, existem várias formas de você trabalhar com dados, né? Por exemplo, pode ser uma modelagem de um banco de dados. Nesse nosso caso aqui, uma das coisas mais importantes é como que isso vai ser modelado no Redis, como que as chaves vão trabalhar, baseado em quais estratégias a gente vai utilizar.
+
+23
+00:07:46.660 --> 00:08:16.650
+Quais são campos que são importantes? Quais são o nível de prioridades? Então, se você olhar aqui, basicamente, ele está falando como que a gente vai mapear os dados que a gente vai utilizar para cada estratégia. Como é que a gente trabalha com prioridade? Como é que a gente trabalha com a PII, que é para proteger dados identificáveis dos clientes, para não botar ali para que todo mundo possa ver o IP aqui do usuário ou coisas desse tipo, em relação à proteção de dados mesmo.
+
+24
+00:08:16.650 --> 00:08:44.680
+aí a gente tem interfaces públicas. Então, se você perceber, olha só, eu estou trazendo aqui interfaces públicas, ou seja, vai ter um check, vai ter um contexto, vai ter uma identidade, vai ter o escopo e vai ter uma decisão. O midware vai ter o next e o render. Se você percebeu o que está acontecendo aqui, ele está trazendo em alto nível para mim quais são as interfaces públicas, os exemplos, como que as coisas vão funcionar. Mas perceba que ele não mostra aqui para mim nenhum detalhe de implementação de como que
+
+25
+00:08:44.680 --> 00:08:50.800
+serão todos os dados, os campos e etc, tá? Mas eu tenho ideia aqui de como que vai funcionar.
+
+26
+00:08:51.540 --> 00:09:15.880
+Como que eu trabalho com escalabilidade? Então ele fala, olha, pra trabalhar com baixa latência, eu tenho que ter um local, mais um round trip pro Redis, eu vou ter uma meta de 1 a 5 milissegundos sobre a carga nominal. Então, perceba, né, tem sharing hotkeys que podem acontecer no Redis, eu não quero entrar nesses detalhes, mas se você perceber, olha só, segurança, modelo de ameaça alto nível, abuso por chaves, replay de requests,
+
+27
+00:09:15.880 --> 00:09:36.900
+floods, GPI, etc. Identidade, transporte, autorização, auditoria. Como é que funciona a observabilidade? Ele traz aqui os service levels, indicators que eu preciso em relação à latência, o que eu preciso ver, como que eu configuro os meus alertas, quais são minhas estratégias de tracing, quais são os atributos que eu uso, como que eu vou trabalhar nos logs,
+
+28
+00:09:36.900 --> 00:10:00.090
+em relação para a gente suprimir. Quais são os principais riscos? O que acontece se o Redis estiver indisponível ou particionado? O que acontece se tiver uma configuração incorreta bloqueando? O que acontece com hotkeys caso muita gente está lendo a mesma key lá no Redis, então a gente acaba tendo uma hotkey? Não quero também entrar nesses detalhes técnicos. Divergência temânica.
+
+29
+00:10:00.950 --> 00:10:20.800
+e a exposição de PII, ou seja, dados protegidos que não devem existir. Então, se você bater o olho aqui, você consegue, de forma geral, entender o que esse sistema faz. É um Rate Limiting que vai trabalhar com fixa do Window, Tucking Bucket, que vai trabalhar com Redis, com Go, vai rodar com Middleware,
+
+30
+00:10:20.800 --> 00:10:47.960
+Ele vai ter observabilidade, vai ter aqui alguns contratos mais públicos, vai ter um fluxo de requisição que eu entendi a ideia, entendi como é que ele vai organizar os dados ali pra mim, como é que vão ser as principais interfaces, como é que eu pretendo escalar pra esse cara, como é que eu penso em segurança, como que eu penso em observar, como que eu penso nos principais riscos e como que eu resolvo esses riscos. Então, isso aqui, galera, é um documento de high level.
+
+31
+00:10:47.960 --> 00:11:16.820
+Perceba que ele fala meio que tudo, mas, ao mesmo tempo, ele não fala nada tão específico de como isso vai ser implementado. E por isso que ele é um documento de high level. Eu, como um arquiteto, olhando isso, consigo entender o que vai ser feito. Eu entendo o que vai acontecer. Eu não pensei ainda em níveis tão detalhados, mas já deu para ter uma boa ideia do que vai acontecer. Então, por isso que eu digo, muitas vezes, é necessário que você tenha um documento desse antes,
+
+32
+00:11:16.820 --> 00:11:45.540
+de você chegar em um nível de especificação maior, de feature, ou até mesmo num low-level design, tá? Então, por isso que esse documento é importante, mas, novamente, dependendo da empresa ou dependendo de quem vai gerar esse documento, às vezes você pode ir direto para outro, você já pode ir para um documento mais específico, né? Então, muito disso depende de quantos layers, né, que a sua empresa tem na hora de definição dos projetos. Vai depender muito disso.
+
+33
+00:11:45.540 --> 00:12:09.270
+mas eu acho que deu para você pegar a ideia de como que esse cara aqui funciona. Maravilha? No próximo vídeo, eu vou trazer aqui também ideia de prompt que você pode utilizar para gerar esses documentos, mas eu tenho todas as considerações do mundo na hora de você querer gerar um documento desses somente através de prompts que acabam te entrevistando. Então, a gente vai falar disso no nosso próximo vídeo.
+

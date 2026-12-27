@@ -1,0 +1,1946 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:01.300
+Fala galera, beleza?
+
+2
+00:00:01.820 --> 00:00:06.500
+Natan Pasquarelli na área novamente, satisfação estar com vocês aqui,
+
+3
+00:00:06.640 --> 00:00:10.060
+dando mais uma aula, uma aula super importante aqui,
+
+4
+00:00:10.160 --> 00:00:12.980
+a gente vai falar um pouquinho sobre a parte de design patterns,
+
+5
+00:00:13.200 --> 00:00:16.520
+quando a gente está falando ali de utilização de MCP e Agent to Agent,
+
+6
+00:00:16.800 --> 00:00:20.180
+vamos falar um pouco disso, vamos falar dos padrões de composição ali de delegado,
+
+7
+00:00:20.180 --> 00:00:22.980
+hierárquico e pipeline, vamos aprofundar nesses temas,
+
+8
+00:00:23.140 --> 00:00:25.740
+mas antes da gente começar a entrar na nossa aula,
+
+9
+00:00:25.860 --> 00:00:29.600
+vamos lá, primeiro, estão gostando das aulas aí com o Isaac?
+
+10
+00:00:30.340 --> 00:00:32.500
+Aposto que então o Isaac é um cara muito fera.
+
+11
+00:00:32.680 --> 00:00:34.640
+Ele tem muito conhecimento para compartilhar.
+
+12
+00:00:34.660 --> 00:00:36.900
+Espero que vocês estejam gostando bastante do que ele está passando.
+
+13
+00:00:37.000 --> 00:00:38.760
+É um cara que conhece pra caramba.
+
+14
+00:00:38.780 --> 00:00:42.040
+E que tem muito a ensinar. No dia a dia eu aprendo muito com o Isaac também.
+
+15
+00:00:42.120 --> 00:00:44.720
+É um cara muito bom de conhecimento de AI.
+
+16
+00:00:44.820 --> 00:00:47.020
+Um cara que conhece demais. Sabe explicar muito bem também.
+
+17
+00:00:47.540 --> 00:00:50.340
+Então, vocês estão tendo aí a possibilidade de aprender
+
+18
+00:00:50.340 --> 00:00:52.800
+com um cara que eu admiro demais. Agora,
+
+19
+00:00:52.880 --> 00:00:56.420
+parando de rasgar a seda para o nosso querido amigo Isaac,
+
+20
+00:00:56.680 --> 00:01:00.740
+vamos ao que interessa. Vamos falar um pouquinho aqui sobre a nossa aula.
+
+21
+00:01:01.320 --> 00:01:02.480
+Então, onde a gente está agora?
+
+22
+00:01:02.560 --> 00:01:06.040
+A gente está falando agora aqui de MCP, Agent to Agent,
+
+23
+00:01:06.060 --> 00:01:09.220
+a gente vai aprofundar um pouquinho em Design Patterns e depois
+
+24
+00:01:09.220 --> 00:01:11.320
+disso a gente vai falar um pouquinho de LandGraph,
+
+25
+00:01:11.560 --> 00:01:13.260
+a parte ali de Agent SDK,
+
+26
+00:01:13.580 --> 00:01:17.540
+Observabilidade e a gente depois vai ali para a parte do projeto
+
+27
+00:01:17.540 --> 00:01:23.120
+e um recap final de domínios de arquiteturas multiagentes ali para vocês, beleza?
+
+28
+00:01:23.400 --> 00:01:26.340
+Então, vamos lá, MCP mais Agent to Agent,
+
+29
+00:01:26.420 --> 00:01:30.000
+como é que a gente fala sobre isso, pessoal? Falar um pouquinho de design patterns.
+
+30
+00:01:30.580 --> 00:01:35.220
+Então, a nossa agenda vai passar por esses cinco capítulos principais.
+
+31
+00:01:35.320 --> 00:01:38.520
+A primeira coisa que a gente tem que falar é o porquê dos padrões,
+
+32
+00:01:38.580 --> 00:01:40.220
+por que a gente define padrão,
+
+33
+00:01:40.240 --> 00:01:43.740
+por que a gente usa vocabulário compartilhado. Vamos relembrar isso.
+
+34
+00:01:43.900 --> 00:01:45.020
+Sei que você que está aqui,
+
+35
+00:01:45.140 --> 00:01:52.140
+possivelmente, já conhece bastante de arquitetura, já domina ali sistemas. E daí, com isso,
+
+36
+00:01:52.180 --> 00:01:55.560
+você já entende um pouquinho do porquê do vocabulário compartilhado. Mas vamos relembrar.
+
+37
+00:01:55.850 --> 00:01:59.110
+Caso você não esteja lembrando do porquê que a gente usa esses padrões.
+
+38
+00:01:59.450 --> 00:02:01.890
+Depois a gente vai falar um pouquinho do primeiro deles, que é o delegado,
+
+39
+00:02:01.950 --> 00:02:04.130
+então a gente vai falar um pouquinho depois do hierárquico,
+
+40
+00:02:04.210 --> 00:02:05.730
+depois a gente vai seguir para o pipeline,
+
+41
+00:02:05.930 --> 00:02:09.330
+e depois a gente vai falar um pouquinho de comparativos e antipatterns no final.
+
+42
+00:02:09.430 --> 00:02:12.450
+Cada um deles eu devo tocar um pouco no assunto de antipatterns também,
+
+43
+00:02:12.530 --> 00:02:15.390
+para já ficar colado ao seu respectivo,
+
+44
+00:02:15.450 --> 00:02:17.470
+mas no final a gente fala um pouquinho disso também,
+
+45
+00:02:17.590 --> 00:02:21.840
+de como é que a gente... foge dos erros principais que podem acontecer, tá bom?
+
+46
+00:02:21.940 --> 00:02:23.500
+Então o nosso roteiro aqui vai ser simples,
+
+47
+00:02:23.580 --> 00:02:27.280
+a gente vai falar basicamente de três padrões que resolvem 90%
+
+48
+00:02:27.280 --> 00:02:30.120
+dos problemas de arquitetura de multiagente que a gente tem,
+
+49
+00:02:30.200 --> 00:02:32.520
+que são esses aqui que eu acabei de falar para vocês,
+
+50
+00:02:32.700 --> 00:02:36.100
+e a gente vai falar um pouquinho de quando usar cada um deles e quando não usar.
+
+51
+00:02:36.220 --> 00:02:40.280
+Quando a gente pode não trazer aqui essa complexidade no dia a dia também.
+
+52
+00:02:40.580 --> 00:02:41.880
+Vamos lá, então...
+
+53
+00:02:42.690 --> 00:02:45.510
+Falando um pouquinho das arquiteturas de multiagentes,
+
+54
+00:02:45.570 --> 00:02:47.230
+o que a gente tem que pensar aqui?
+
+55
+00:02:47.990 --> 00:02:50.730
+Arquitetura, no final das contas, vocês sabem que eu adoro falar de arquitetura,
+
+56
+00:02:50.730 --> 00:02:53.170
+então, pô, ótimo capítulo para eu falar, né, gente?
+
+57
+00:02:53.870 --> 00:02:55.270
+Arquitetura, em essência,
+
+58
+00:02:55.410 --> 00:02:58.710
+vai ser a arte da gente gerenciar a entropia de um sistema,
+
+59
+00:02:58.850 --> 00:03:00.950
+certo? Então, quando a gente está falando de arquitetura,
+
+60
+00:03:00.950 --> 00:03:02.430
+a gente tem que ter essa arte na cabeça.
+
+61
+00:03:02.710 --> 00:03:07.510
+Se você descrever um sistema como um agente que chama o outro, teoricamente...
+
+62
+00:03:07.720 --> 00:03:11.560
+Você vai estar preso ali num nível de implementação, ou seja,
+
+63
+00:03:11.620 --> 00:03:15.140
+você está descrevendo ali um ruído que vai acontecer e não um sinal.
+
+64
+00:03:15.360 --> 00:03:19.140
+É o que eu chamo aqui de arquitetura da fofoca. Não há contrato,
+
+65
+00:03:19.140 --> 00:03:21.460
+você não tem responsabilidade clara e principalmente
+
+66
+00:03:21.460 --> 00:03:23.380
+você não tem previsibilidade de falha.
+
+67
+00:03:23.460 --> 00:03:27.120
+Você vai criar no final das contas uma dívida técnica que vai...
+
+68
+00:03:27.300 --> 00:03:30.560
+você paga com um bug de difícil rastreio. O que eu quero dizer com isso,
+
+69
+00:03:30.600 --> 00:03:34.920
+pessoal? Se você não começar definindo qual é o seu vocabulário,
+
+70
+00:03:34.960 --> 00:03:36.560
+como é que você vai organizar as coisas,
+
+71
+00:03:36.680 --> 00:03:38.700
+como é que você vai conversar sobre os assuntos,
+
+72
+00:03:38.720 --> 00:03:42.780
+você vai começar a falar cada uma língua e vai ser como se
+
+73
+00:03:42.780 --> 00:03:47.100
+você estivesse conversando com pessoas de vários países sem uma conhecer o outro.
+
+74
+00:03:47.200 --> 00:03:48.260
+Você precisa delimitar,
+
+75
+00:03:48.360 --> 00:03:51.800
+você precisa falar a mesma língua, você precisa trazer a arquitetura para a sala.
+
+76
+00:03:52.020 --> 00:03:54.560
+Então, quando a gente está falando aqui de arquitetura,
+
+77
+00:03:54.560 --> 00:03:59.420
+vai ser muito importante a gente começar a trabalhar vocabulário compartilhado,
+
+78
+00:03:59.520 --> 00:04:02.240
+a gente começar a falar a mesma língua, a gente começar a se entender.
+
+79
+00:04:02.420 --> 00:04:06.320
+No final das contas, a arquitetura é muito sobre a arte de se entender.
+
+80
+00:04:06.660 --> 00:04:09.000
+Costumo dizer que uma das linguagens mais difíceis que
+
+81
+00:04:09.000 --> 00:04:10.880
+a gente tem no mundo é a nossa,
+
+82
+00:04:10.940 --> 00:04:13.560
+é a língua portuguesa. A gente tem muita dificuldade de se entender,
+
+83
+00:04:13.640 --> 00:04:16.600
+por isso que vocês devem ficar em reuniões, atrás de reuniões,
+
+84
+00:04:16.660 --> 00:04:19.300
+que no final das contas são nada mais do que alinhamentos,
+
+85
+00:04:19.300 --> 00:04:23.480
+porque no final do dia estamos sempre desalinhados. E alinhar é uma arte.
+
+86
+00:04:23.680 --> 00:04:25.820
+Então, quando a gente está falando de arquitetura, sem mais delongas...
+
+87
+00:04:25.830 --> 00:04:28.770
+a gente está falando disso. Quando a gente adota aqui um design pattern,
+
+88
+00:04:29.010 --> 00:04:31.010
+por exemplo, de delegado, hierárquico ou pipeline,
+
+89
+00:04:31.290 --> 00:04:33.390
+a gente está aplicando uma abstração de alto nível.
+
+90
+00:04:33.550 --> 00:04:37.530
+A gente cria um modelo mental que vai ser compartilhado entre todos. Ou seja,
+
+91
+00:04:38.140 --> 00:04:42.520
+pensa mais ou menos assim. Quando a gente fala que a gente vai usar um hierárquico,
+
+92
+00:04:42.580 --> 00:04:46.020
+eu não estou dando a instrução do código, de como codar essa bagaça.
+
+93
+00:04:46.080 --> 00:04:48.540
+O que eu estou definindo é um contrato de responsabilidade.
+
+94
+00:04:48.540 --> 00:04:52.500
+Qual a estratégia que está por trás disso? Quando a gente fala isso, o time...
+
+95
+00:04:52.750 --> 00:04:55.870
+que detém esse conhecimento e entende instantaneamente que
+
+96
+00:04:55.870 --> 00:04:58.010
+é um nó central que vai orquestrar,
+
+97
+00:04:58.250 --> 00:05:00.570
+os nossos subordinados que vão ser executados.
+
+98
+00:05:00.610 --> 00:05:01.870
+E a gente vai falar um pouco mais disso,
+
+99
+00:05:01.930 --> 00:05:04.590
+por isso que a gente está aqui. Mas, basicamente, a partir desse momento,
+
+100
+00:05:04.750 --> 00:05:07.390
+todos vocês que estão assistindo essa aula já entendem do que a gente está falando.
+
+101
+00:05:07.610 --> 00:05:09.710
+A gente vai falar o que é o orquestrado,
+
+102
+00:05:09.730 --> 00:05:15.270
+no delegado, e na sequência, toda vez que vocês ouvirem falar do delegado,
+
+103
+00:05:15.270 --> 00:05:16.710
+vocês vão saber do que a gente está falando.
+
+104
+00:05:16.970 --> 00:05:20.050
+Então, todo time vai entender instantaneamente essa estratégia.
+
+105
+00:05:20.110 --> 00:05:22.590
+Então, a gente profissionaliza aqui o sistema.
+
+106
+00:05:23.270 --> 00:05:27.890
+E tira o time ali do que o código faz no detalhe, e coloca do porquê da arquitetura,
+
+107
+00:05:27.910 --> 00:05:30.970
+como é que a gente dita o comportamento do que vai ser feito.
+
+108
+00:05:31.170 --> 00:05:33.350
+Então, basicamente, vai ser isso.
+
+109
+00:05:33.370 --> 00:05:37.750
+Vamos lembrar aqui que o MCP vai ser a interface que vai abstrair as ferramentas,
+
+110
+00:05:37.750 --> 00:05:39.230
+ou seja, o que a gente faz,
+
+111
+00:05:39.390 --> 00:05:43.950
+e o A2A é o protocolo que abstrai a comunicação, o como a gente se compõe.
+
+112
+00:05:44.030 --> 00:05:46.050
+Os patterns que a gente está usando aqui são o
+
+113
+00:05:46.050 --> 00:05:48.330
+manual de instruções de como a gente conecta...
+
+114
+00:05:48.710 --> 00:05:51.710
+Lé com cré, não tem jeito melhor de explicar isso, certo pessoal?
+
+115
+00:05:51.990 --> 00:05:55.570
+Então vamos lá, a gente vai agora aprender a fazer isso.
+
+116
+00:05:55.710 --> 00:05:58.550
+Então a gente está falando aqui de três cenários reais que eu trouxe para vocês,
+
+117
+00:05:58.730 --> 00:06:01.230
+três cenários para a gente começar a compreender.
+
+118
+00:06:01.370 --> 00:06:03.950
+O caso 1 a gente está falando de um assistente corporativo,
+
+119
+00:06:04.070 --> 00:06:06.290
+um RH com jurídico e TI ali,
+
+120
+00:06:06.370 --> 00:06:09.450
+um assistente que está juntando três casinhas, RH, jurídico e TI.
+
+121
+00:06:10.620 --> 00:06:12.340
+Quando o usuário manda uma pergunta,
+
+122
+00:06:12.600 --> 00:06:16.420
+ela vai para um dos três com base na nossa intenção ali, beleza? Então,
+
+123
+00:06:16.440 --> 00:06:19.600
+esse daqui é o estágio delegado que a gente já vai aprofundar.
+
+124
+00:06:19.660 --> 00:06:22.260
+A gente tem o caso 2, que é o caso de due diligence,
+
+125
+00:06:22.540 --> 00:06:25.780
+que vai ser um técnico mais jurídico, mais financeiro ali, por exemplo,
+
+126
+00:06:25.920 --> 00:06:31.320
+onde cada especialista precisa opinar. Então, eles têm que falar sobre tal assunto,
+
+127
+00:06:31.400 --> 00:06:33.460
+eles vão opinar. A gente vai falar um pouco mais dele também.
+
+128
+00:06:33.840 --> 00:06:36.200
+Então, é esse o segundo caso que a gente vai trabalhar.
+
+129
+00:06:37.150 --> 00:06:40.550
+E aqui a gente está falando depois do caso 3, que é um caso de newsletter,
+
+130
+00:06:40.830 --> 00:06:46.090
+onde a gente tem que fazer scrap, depois resumir, traduzir, publicar, ou seja,
+
+131
+00:06:46.090 --> 00:06:50.890
+cada etapa transforma um pedacinho da coisa para o output de uma,
+
+132
+00:06:51.010 --> 00:06:54.670
+vai ser o input da outra e a ordem aqui importa,
+
+133
+00:06:54.830 --> 00:06:57.590
+é um pipeline, é uma sequência linear aqui de trabalho.
+
+134
+00:06:57.930 --> 00:06:59.830
+Então a gente está falando desses três.
+
+135
+00:07:00.690 --> 00:07:03.670
+Desses três cenários, esses três casos que são extremamente importantes,
+
+136
+00:07:03.790 --> 00:07:06.730
+já que resolvem a maior parte dos problemas do dia a dia, beleza?
+
+137
+00:07:07.010 --> 00:07:08.870
+Então, vamos começar a aprofundar em cada um deles,
+
+138
+00:07:09.010 --> 00:07:12.710
+a gente vai começar a compreender como eles funcionam. Vamos falar aqui,
+
+139
+00:07:12.770 --> 00:07:17.570
+então, primeiro do delegado. O delegado vai ser o quê? Por definição,
+
+140
+00:07:17.670 --> 00:07:20.830
+ele é o padrão delegado ali, que é o roteador.
+
+141
+00:07:21.190 --> 00:07:24.990
+Ele tem um agente top, tá? Um agente inicial ali,
+
+142
+00:07:25.030 --> 00:07:27.230
+que está ali em cima aqui, se vocês puderem ver.
+
+143
+00:07:27.820 --> 00:07:33.220
+Ele aparece aqui no halter que decide. Esse agente aqui, ele vai...
+
+144
+00:07:34.390 --> 00:07:35.530
+Recebeu uma pergunta, ou seja,
+
+145
+00:07:35.550 --> 00:07:38.270
+o usuário faz uma pergunta para esse agente halter
+
+146
+00:07:38.270 --> 00:07:41.210
+que vai analisar qual é a intenção, o que está rolando aqui,
+
+147
+00:07:41.390 --> 00:07:42.870
+e ele vai delegar para quem sabe resolver.
+
+148
+00:07:43.130 --> 00:07:46.950
+Pode ser o agente X com a sua skill ou o agente Y com a sua skill. Então,
+
+149
+00:07:46.970 --> 00:07:50.490
+ele vem aqui e vai conseguir fazer essa separação.
+
+150
+00:07:50.510 --> 00:07:52.010
+Ele é muito eficiente para assistentes que
+
+151
+00:07:52.010 --> 00:07:55.750
+Precisam agregar vários conhecimentos diferentes. Então, no nosso cenário,
+
+152
+00:07:55.790 --> 00:08:00.070
+imagina que o usuário fez uma pergunta para o seu agente de atendimento aqui,
+
+153
+00:08:00.110 --> 00:08:01.850
+o agente top que está fazendo a decisão.
+
+154
+00:08:01.990 --> 00:08:04.710
+Esse agente top... ele vai falar o seguinte,
+
+155
+00:08:04.750 --> 00:08:09.810
+essa conversa faz mais sentido estar com o RH. Ele vai lá e chama...
+
+156
+00:08:10.090 --> 00:08:12.110
+O papel do RH, o cara que conhece do RH,
+
+157
+00:08:12.190 --> 00:08:13.990
+o agente X que conhece a skill de RH.
+
+158
+00:08:14.430 --> 00:08:19.390
+Se ele fizer mais sentido ser alguma coisa que se resolve com o jurídico, ele vai para o jurídico.
+
+159
+00:08:19.690 --> 00:08:21.950
+Imagina se esse cara tivesse que conhecer jurídico e RH,
+
+160
+00:08:22.190 --> 00:08:24.050
+ele aumenta a sua capacidade de alucinação,
+
+161
+00:08:24.190 --> 00:08:27.230
+aumenta a janela de contexto e assim por diante. Ou seja,
+
+162
+00:08:27.390 --> 00:08:30.370
+nessa estratégia onde você delega para quem tem
+
+163
+00:08:30.370 --> 00:08:34.190
+determinado conhecimento de algo extremamente complexo,
+
+164
+00:08:34.210 --> 00:08:40.810
+você começa a trabalhar com este carinha aqui, o agente top, como um. Intent Routing.
+
+165
+00:08:40.970 --> 00:08:42.930
+A gente pode falar que é um cara que está decidindo qual a
+
+166
+00:08:42.930 --> 00:08:46.390
+intenção e roteando ela como se fosse um load balancer pessoal,
+
+167
+00:08:46.470 --> 00:08:50.510
+inteligente, sobre o que eu quero fazer. Então aqui, basicamente,
+
+168
+00:08:50.550 --> 00:08:54.010
+essa é a estratégia. O valor que a gente traz vai ser a eficiência de ativação.
+
+169
+00:08:54.270 --> 00:08:57.770
+Você não vai querer enviar um input genérico ali para um
+
+170
+00:08:57.770 --> 00:09:01.150
+agente que é super especializado e vai desperdiçar processamento,
+
+171
+00:09:01.190 --> 00:09:02.750
+vai desperdiçar uma porrada de coisa.
+
+172
+00:09:02.870 --> 00:09:07.470
+E nem para um agente genérico que não tem a ferramenta certa, o MCP correto.
+
+173
+00:09:07.510 --> 00:09:12.340
+O delegador vai definir. Vai garantir que você está delegando para quem
+
+174
+00:09:12.340 --> 00:09:15.200
+tem o maior conhecimento e tem as ferramentas para trabalhar o assunto.
+
+175
+00:09:15.400 --> 00:09:19.460
+E aí aqui você resolve uma porrada de coisa. Você vai resolver problemas de...
+
+176
+00:09:20.100 --> 00:09:21.280
+Acesso que não deveria ter,
+
+177
+00:09:21.460 --> 00:09:25.500
+você vai resolver o problema de conhecimento que precisa ter e assim por diante. Ou seja,
+
+178
+00:09:25.600 --> 00:09:29.660
+o delegador vai garantir que a janela de contexto vai ser
+
+179
+00:09:29.660 --> 00:09:33.380
+consumida apenas pelo nó que vai ter autoridade para fazer isso.
+
+180
+00:09:33.440 --> 00:09:38.020
+Ou seja, a ferramenta necessária para resolver aquela intenção específica.
+
+181
+00:09:38.060 --> 00:09:39.640
+Vamos falar aqui do nosso cenário.
+
+182
+00:09:39.720 --> 00:09:43.740
+Então, tem aqui o meu agente... ele está decidindo mandar algo para o RH,
+
+183
+00:09:43.960 --> 00:09:48.260
+você concorda que o RH não precisa ter acesso aos dados do jurídico,
+
+184
+00:09:48.280 --> 00:09:52.340
+por exemplo? Ele precisa ter acesso realmente aos dados de RH. Então,
+
+185
+00:09:52.360 --> 00:09:56.880
+ele vai ter tools aqui para ver folha de pagamento, vai ver cargos e salários, etc.
+
+186
+00:09:57.480 --> 00:09:59.920
+Enquanto a gente do jurídico não precisa ter acesso a isso.
+
+187
+00:10:00.020 --> 00:10:02.020
+Então, até na gestão de acesso,
+
+188
+00:10:02.340 --> 00:10:04.740
+essa estratégia é super importante quando você não
+
+189
+00:10:04.740 --> 00:10:06.920
+pode dar acesso para todos a tudo,
+
+190
+00:10:07.020 --> 00:10:08.240
+que também nem é saudável,
+
+191
+00:10:08.260 --> 00:10:10.560
+não pode nem deve. Então, basicamente...
+
+192
+00:10:10.600 --> 00:10:14.220
+Essa é a estratégia quando a gente está falando de delegação,
+
+193
+00:10:14.240 --> 00:10:18.560
+beleza? E qual que é o antipattern disso? O que a gente precisa tomar cuidado?
+
+194
+00:10:19.140 --> 00:10:22.960
+Então, quando a gente está falando do delegado, quanto que a gente não deve usar?
+
+195
+00:10:23.580 --> 00:10:26.840
+Então, quando a gente está olhando ali o antipattern,
+
+196
+00:10:26.840 --> 00:10:30.600
+o erro mais comum que a gente vê é o agente top querer resolver tudo,
+
+197
+00:10:30.760 --> 00:10:34.340
+querer resolver todo o nosso problema. Então, o que acontece?
+
+198
+00:10:35.000 --> 00:10:36.480
+Quando a gente está falando do...
+
+199
+00:10:37.020 --> 00:10:40.660
+de uma solicitação, pode ser que o agente queira não fazer o roteamento.
+
+200
+00:10:40.900 --> 00:10:42.000
+Ele vai fazer o trabalho,
+
+201
+00:10:42.080 --> 00:10:46.000
+Em vez de usar a estrutura de multiagente. Então, você vai ter um monolito ali e,
+
+202
+00:10:46.060 --> 00:10:48.240
+No final das contas, você não vai estar jogando para cada um dos nós.
+
+203
+00:10:48.460 --> 00:10:51.820
+Outro ponto que a gente precisa pensar é que a gente não pode usar um if-else ali,
+
+204
+00:10:51.860 --> 00:10:56.140
+Baseado em palavras-chave, por exemplo. Não vai colocar férias,
+
+205
+00:10:56.140 --> 00:10:57.600
+Manda para o RH e assim por diante.
+
+206
+00:10:57.660 --> 00:11:00.480
+Usa a estratégia de descoberta de skill, que a gente já falou também.
+
+207
+00:11:00.700 --> 00:11:04.700
+Usa agentes cards ali. O agente deve saber o que o outro faz e não adivinhar.
+
+208
+00:11:04.800 --> 00:11:07.690
+Ele não pode ser um agente adivinho. Ele precisa conhecer.
+
+209
+00:11:08.430 --> 00:11:09.570
+Beleza? Basicamente,
+
+210
+00:11:09.630 --> 00:11:15.350
+Essas são as estratégias que a gente precisa ter aqui e a gente não pode furar elas,
+
+211
+00:11:15.410 --> 00:11:16.870
+Porque, senão, a gente vai criar um antepartner e isso vai
+
+212
+00:11:16.870 --> 00:11:19.390
+Virar um baita de um problema lá na frente. Fechou?
+
+213
+00:11:20.480 --> 00:11:22.300
+Aqui a gente muda um pouquinho o foco.
+
+214
+00:11:22.320 --> 00:11:25.820
+Agora a gente começa a resolver um outro tipo de problema.
+
+215
+00:11:26.360 --> 00:11:28.420
+O problema não é mais você ser um roteador,
+
+216
+00:11:28.560 --> 00:11:31.660
+Não é ser um cara que delega e que trabalha
+
+217
+00:11:31.660 --> 00:11:36.460
+O problema de complexidade da síntese com os seus grandes conhecedores,
+
+218
+00:11:36.460 --> 00:11:39.120
+Detentores do conhecimento daquele determinado assunto.
+
+219
+00:11:39.380 --> 00:11:41.100
+O problema agora é outro. A gente precisa,
+
+220
+00:11:41.180 --> 00:11:44.360
+No padrão hierárquico, uma dinâmica onde eu tenho, sei lá, um PM,
+
+221
+00:11:44.640 --> 00:11:48.260
+Pensa um Product Manager ali trabalhando, e o time de especialistas.
+
+222
+00:11:48.540 --> 00:11:51.680
+Essa é a diferença agora do hierárquico que a gente está falando.
+
+223
+00:11:51.960 --> 00:11:54.020
+Então, nessa estratégia, a gente muda um pouquinho.
+
+224
+00:11:54.240 --> 00:11:56.160
+Por que a gente não deixa o PM,
+
+225
+00:11:56.440 --> 00:12:00.080
+Ou aqui na nossa estratégia, ele como um coordenador da operação,
+
+226
+00:12:00.100 --> 00:12:01.960
+Fazer todo o trabalho sozinho?
+
+227
+00:12:02.580 --> 00:12:04.500
+Porque ele vai entrar em colapso, certo?
+
+228
+00:12:04.600 --> 00:12:07.400
+Se a gente tentar colocar todo o contexto ali de lei,
+
+229
+00:12:07.480 --> 00:12:11.020
+Finanças, engenharia dentro da memória de um único agente,
+
+230
+00:12:11.060 --> 00:12:14.000
+Ele vai começar a ter lapsos, ele vai perder o foco,
+
+231
+00:12:14.060 --> 00:12:17.080
+Ele vai ter aquele overload cognitivo que a gente fala.
+
+232
+00:12:17.220 --> 00:12:20.860
+Assim como uma pessoa, certo? No dia a dia, acontece a mesma coisa com a gente.
+
+233
+00:12:20.860 --> 00:12:23.760
+Se a gente pegar todo o conhecimento de todas as áreas que a gente trabalha,
+
+234
+00:12:23.780 --> 00:12:25.820
+Enfiar tudo num ser humaninho só,
+
+235
+00:12:25.960 --> 00:12:30.880
+Possivelmente, esse ser humano vai começar a confundir...
+
+236
+00:12:31.460 --> 00:12:34.500
+Então, aqui o que a gente está falando é que o PM,
+
+237
+00:12:34.600 --> 00:12:37.120
+Como esse coordenador da brincadeira,
+
+238
+00:12:37.160 --> 00:12:39.080
+Ele não vai trabalhar sozinho,
+
+239
+00:12:39.120 --> 00:12:43.040
+Ele vai trabalhar agregando a resposta de vários
+
+240
+00:12:43.040 --> 00:12:45.380
+Outros carinhas aqui no meio do caminho.
+
+241
+00:12:45.620 --> 00:12:48.140
+Então, o padrão hierárquico que ele faz, na verdade,
+
+242
+00:12:48.400 --> 00:12:52.180
+É que ele divide para conquistar. Ele vai dividir ali a atenção.
+
+243
+00:12:52.830 --> 00:12:55.510
+Para conseguir conquistar um resultado melhor. Então,
+
+244
+00:12:55.550 --> 00:12:57.090
+Ele tem ali os especializadores,
+
+245
+00:12:57.090 --> 00:12:59.350
+Os workers. Cadê meu mouse? Está aqui.
+
+246
+00:12:59.510 --> 00:13:02.950
+Você tem as especializações, Worker 1, Worker 2, Worker 3.
+
+247
+00:13:03.390 --> 00:13:07.070
+E o coordenador. O coordenador vai planejar e consolidar.
+
+248
+00:13:07.130 --> 00:13:10.850
+Ele não responde por si só. Ele planeja e consolida.
+
+249
+00:13:10.950 --> 00:13:12.650
+Então, ele planejou ali alguma coisa,
+
+250
+00:13:12.710 --> 00:13:18.490
+Jogou para cada um deles, para tomar ali a informação de cada um deles. E daí, com base nisso,
+
+251
+00:13:18.590 --> 00:13:22.270
+Ele vai seguir a próxima etapa. Então, aqui...
+
+252
+00:13:22.620 --> 00:13:24.620
+O coordenador não é um especialista em nada,
+
+253
+00:13:24.780 --> 00:13:27.840
+Ele é um mestre na intersecção dos domínios, ou seja,
+
+254
+00:13:27.900 --> 00:13:31.080
+Ele compreende basicamente quem faz o quê e como ele
+
+255
+00:13:31.080 --> 00:13:33.700
+faz para trabalhar com essa intersecção de domínios,
+
+256
+00:13:33.700 --> 00:13:36.880
+como é que ele... ele complementa e consolida esses domínios.
+
+257
+00:13:36.920 --> 00:13:38.760
+A função dele não é executar,
+
+258
+00:13:38.800 --> 00:13:41.820
+A função dele é a resolução de conflito de síntese,
+
+259
+00:13:41.860 --> 00:13:44.100
+ou seja, e síntese, perdão,
+
+260
+00:13:44.100 --> 00:13:48.100
+Se ele tiver um conflito entre as áreas ali, em cada worker,
+
+261
+00:13:48.300 --> 00:13:51.060
+que eles não conseguem se resolver por si só,
+
+262
+00:13:51.160 --> 00:13:53.080
+Quando chega nele, ele resolve, ou seja,
+
+263
+00:13:53.200 --> 00:13:55.680
+Se o worker 1, que ele não sabe o que o worker 2 está fazendo,
+
+264
+00:13:55.740 --> 00:14:00.800
+que ele não sabe o que o worker 3 está fazendo, manda... que podem ser conflitantes,
+
+265
+00:14:00.840 --> 00:14:03.840
+Ele vai resolver esse conflito e vai sintetizar isso numa resposta.
+
+266
+00:14:04.200 --> 00:14:06.180
+Então, pensa que o usuário chamou o coordenador,
+
+267
+00:14:06.240 --> 00:14:09.860
+que é esse agente ali de cima, esse agente aqui,
+
+268
+00:14:09.900 --> 00:14:13.520
+Ele planejou, disparou para cada um desses carinhas aqui trabalhar,
+
+269
+00:14:13.820 --> 00:14:16.940
+Esses carinhas pegam e jogam de volta para o coordenador,
+
+270
+00:14:16.960 --> 00:14:20.460
+Que vai agregar a resposta, vai agregar...
+
+271
+00:14:20.670 --> 00:14:25.710
+Vai desambiguar possíveis problemas e responder a
+
+272
+00:14:25.710 --> 00:14:27.790
+Sua resposta final ali no final das contas.
+
+273
+00:14:27.830 --> 00:14:31.390
+Então, o coordenador, no final das contas, ele trabalha desse jeito.
+
+274
+00:14:31.610 --> 00:14:35.470
+Ele vai trabalhar a gestão de conflitos e a síntese da
+
+275
+00:14:35.470 --> 00:14:41.270
+Resposta para conseguir entregar com uma estratégia de A a A paralela. Então,
+
+276
+00:14:41.390 --> 00:14:45.350
+Qual o valor que traz no final das contas quando a gente está falando?
+
+277
+00:14:45.710 --> 00:14:50.950
+O valor final aqui é que a agregação faz essa junção de visões diferentes.
+
+278
+00:14:51.310 --> 00:14:53.470
+Ou seja, no exemplo aqui do diligence,
+
+279
+00:14:53.770 --> 00:14:56.990
+O jurídico pode dizer que a empresa é segura,
+
+280
+00:14:56.990 --> 00:14:59.670
+Mas o financeiro pode ver um risco de caixa ali,
+
+281
+00:14:59.710 --> 00:15:03.410
+No fluxo de caixa. E daí, se você estivesse com ele sozinho,
+
+282
+00:15:03.410 --> 00:15:07.670
+Você tem visões parciais. Se só um deles responder, a visão vai ser parcial.
+
+283
+00:15:07.710 --> 00:15:09.850
+O coordenador é o único que consegue olhar para o
+
+284
+00:15:09.850 --> 00:15:11.890
+Parecer dos dois e vai identificar o seguinte.
+
+285
+00:15:12.110 --> 00:15:13.450
+Essa contradição...
+
+286
+00:15:13.870 --> 00:15:17.230
+Ela precisa ter um relatório único que reflita
+
+287
+00:15:17.230 --> 00:15:19.110
+A realidade completa do negócio inteiro,
+
+288
+00:15:19.350 --> 00:15:20.890
+Do business que você está trabalhando.
+
+289
+00:15:20.930 --> 00:15:22.950
+Não pode ser só um lado ou outro.
+
+290
+00:15:23.030 --> 00:15:27.390
+Se você não usar esse padrão para problema complexo, por exemplo,
+
+291
+00:15:27.410 --> 00:15:32.630
+O que vai acontecer é que o seu agente único vai começar a alucinar no consenso ali.
+
+292
+00:15:32.690 --> 00:15:36.210
+Ele vai responder um ou outro, ele não vai conseguir fazer essa segregação.
+
+293
+00:15:36.230 --> 00:15:40.710
+Ou seja, ele vai fingir que entendeu tudo só para entregar uma resposta sem...
+
+294
+00:15:40.990 --> 00:15:44.870
+Ter processado com profundidade a técnica de cada um dos domínios,
+
+295
+00:15:44.910 --> 00:15:47.510
+Porque ele está com uma janela muito grande de interpretação.
+
+296
+00:15:47.590 --> 00:15:51.090
+Então, essa estratégia é extremamente importante para quando
+
+297
+00:15:51.090 --> 00:15:53.190
+A gente precisa dar opinião de
+
+298
+00:15:53.190 --> 00:16:00.450
+Várias áreas cruzadas e alguém que decida depois como que vai fazer a síntese disso, beleza? Vamos lá.
+
+299
+00:16:00.820 --> 00:16:03.620
+Então aqui a gente vai sair um pouquinho da teoria pura
+
+300
+00:16:03.620 --> 00:16:06.480
+E vai olhar um pouquinho de engenharia mais robusta aqui.
+
+301
+00:16:06.560 --> 00:16:08.920
+Quando a gente monta um fluxo hierárquico,
+
+302
+00:16:08.940 --> 00:16:12.500
+a gente não tem apenas prompts conectados ali,
+
+303
+00:16:12.560 --> 00:16:15.480
+a gente está desenhando uma arquitetura assíncrona que precisa ser resiliente.
+
+304
+00:16:15.580 --> 00:16:17.660
+Então a gente vai dividir isso em três pilares fundamentais.
+
+305
+00:16:17.720 --> 00:16:21.780
+A otimização da complexidade, que é a latência. O uso assíncrono aqui,
+
+306
+00:16:21.980 --> 00:16:25.840
+o Async Together, não é apenas para ser rápido,
+
+307
+00:16:26.000 --> 00:16:28.180
+é porque quando a gente olha dessa complexidade,
+
+308
+00:16:28.180 --> 00:16:32.480
+se você não trabalhar com ele, você vai começar a capotar.
+
+309
+00:16:32.480 --> 00:16:34.540
+Se a gente rodar de forma síncrona,
+
+310
+00:16:34.540 --> 00:16:39.340
+a latência final vai ser o quê? A soma do tempo de cada worker trabalhando,
+
+311
+00:16:39.400 --> 00:16:43.060
+o que vai inviabilizar qualquer sistema de trabalhar no dia a dia.
+
+312
+00:16:43.360 --> 00:16:46.100
+Como a gente está trabalhando com uma estratégia diferente,
+
+313
+00:16:46.940 --> 00:16:50.280
+a gente trabalha com o getter forçando o paralelismo ali.
+
+314
+00:16:50.340 --> 00:16:52.520
+A latência total do sistema vai ser o quê?
+
+315
+00:16:52.980 --> 00:16:56.420
+Vai ser o alinhamento apenas do worker mais lento. Ou seja,
+
+316
+00:16:56.460 --> 00:16:59.900
+você tem três workers trabalhando. Um demora um segundo,
+
+317
+00:17:00.120 --> 00:17:03.500
+outro dois, outro três. Você vai gastar três. Agora,
+
+318
+00:17:03.520 --> 00:17:06.880
+se você trabalhar sem usar essa estratégia, você vai fazer o seguinte.
+
+319
+00:17:06.920 --> 00:17:08.820
+Vai somar dois com três com um.
+
+320
+00:17:08.900 --> 00:17:12.400
+Vai trabalhar em seis em vez de três. Dobrou o tempo. Então,
+
+321
+00:17:12.420 --> 00:17:16.840
+no final das contas, o seu limite ali vai ser a performance do seu gargalo.
+
+322
+00:17:16.840 --> 00:17:19.920
+E não a performance de uma sequência. Beleza? Então,
+
+323
+00:17:19.920 --> 00:17:21.960
+a primeira coisa é a otimização da complexidade.
+
+324
+00:17:22.280 --> 00:17:25.520
+Segunda coisa que a gente vai falar aqui é o princípio da ignorância seletiva,
+
+325
+00:17:25.560 --> 00:17:27.000
+então o encapsulamento ali,
+
+326
+00:17:27.120 --> 00:17:30.600
+vocês podem notar que o coordenador não conhece a lógica dos workers,
+
+327
+00:17:30.820 --> 00:17:33.260
+ele vai tratar cada worker como uma caixa preta,
+
+328
+00:17:33.260 --> 00:17:35.740
+então ele está trabalhando ali os black box dele e...
+
+329
+00:17:36.340 --> 00:17:39.260
+O que o coordenador vai enxergar é apenas o contrato que ele tem,
+
+330
+00:17:39.360 --> 00:17:42.300
+o que a gente chama ali de um agent card, vai?
+
+331
+00:17:42.440 --> 00:17:45.940
+E esse agent card, se o worker ali de TI, por exemplo,
+
+332
+00:17:45.960 --> 00:17:49.600
+for substituído por um modelo novo ou por um sistema de regra diferente,
+
+333
+00:17:49.880 --> 00:17:51.360
+o coordenador não vai precisar ser alterado.
+
+334
+00:17:51.420 --> 00:17:54.080
+Então aqui você já segrega a responsabilidade e começa
+
+335
+00:17:54.080 --> 00:17:56.460
+a trabalhar com domínio sem vazão de contrato.
+
+336
+00:17:56.600 --> 00:18:00.880
+Desse jeito você consegue não capotar uma coisa quando a outra se altera.
+
+337
+00:18:00.920 --> 00:18:04.880
+Então é isso que garante ali um acoplamento fraco no final das contas.
+
+338
+00:18:05.640 --> 00:18:09.960
+Permitir que você consegue aí evoluir cada peça do sistema de forma independente.
+
+339
+00:18:09.960 --> 00:18:11.020
+Se você não fizer desse jeito,
+
+340
+00:18:11.020 --> 00:18:14.660
+cada vez que mudar alguma coisa, você vai ter que mexer na bagaça toda. Ah, beleza,
+
+341
+00:18:14.820 --> 00:18:17.900
+eu estou trabalhando com dois workers. É uma coisa, quando você estiver com 30 aí,
+
+342
+00:18:17.920 --> 00:18:20.440
+você vem me contar como é que foi a brincadeira.
+
+343
+00:18:20.680 --> 00:18:22.820
+Então, aqui é uma das coisas super importantes,
+
+344
+00:18:23.040 --> 00:18:26.360
+que é você ser um ignorante seletivo, que eu chamo,
+
+345
+00:18:26.360 --> 00:18:28.220
+que é o encapsulamento ali das coisas.
+
+346
+00:18:28.280 --> 00:18:31.480
+Então, é trabalhar com essa estratégia de caixa preta para cada um do sistema.
+
+347
+00:18:31.800 --> 00:18:34.480
+Tem uma outra coisa também importante que a gente está trazendo para cá,
+
+348
+00:18:34.560 --> 00:18:36.280
+que é a parte de resiliência,
+
+349
+00:18:36.300 --> 00:18:38.720
+usando aquela estratégia que a gente já conhece de Graceful Degradation,
+
+350
+00:18:38.740 --> 00:18:43.120
+básica de sistemas. Então aqui a gente entra com um ponto crítico.
+
+351
+00:18:43.780 --> 00:18:45.840
+De quando a gente retorna uma exception, por exemplo.
+
+352
+00:18:45.860 --> 00:18:47.060
+Se vier uma exception igual a true,
+
+353
+00:18:47.220 --> 00:18:51.000
+a gente está falando de uma arquitetura distribuída no final das contas.
+
+354
+00:18:51.080 --> 00:18:54.280
+As falhas, elas são uma certeza. A gente sabe que isso vai acontecer.
+
+355
+00:18:54.660 --> 00:18:58.340
+Então, quando acontecer isso, por exemplo, em um único worker,
+
+356
+00:18:58.460 --> 00:19:02.380
+por exemplo, ele falhou ali por timeout, ou deu erro na hora que ele faz essa atualização,
+
+357
+00:19:02.480 --> 00:19:04.180
+ou algum problema que ele não conseguiu responder,
+
+358
+00:19:04.500 --> 00:19:08.460
+ele não pode derrubar toda a execução no efeito cascata.
+
+359
+00:19:08.640 --> 00:19:10.520
+A gente precisa tratar o erro...
+
+360
+00:19:10.740 --> 00:19:13.680
+com o valor, não com uma interrupção. Seu sistema, então,
+
+361
+00:19:13.720 --> 00:19:19.140
+vai ter que tentar trabalhar com uma degradação mais graciosa no final das contas,
+
+362
+00:19:19.160 --> 00:19:22.820
+ou seja, se o worker de TI cair e o coordenador receber essa falha,
+
+363
+00:19:22.860 --> 00:19:26.840
+ele pode avisar o usuário que aquela parte específica está indisponível,
+
+364
+00:19:26.920 --> 00:19:28.660
+mas ainda assim entregar o restante,
+
+365
+00:19:28.680 --> 00:19:34.000
+falar, olha, a parte de finanças do RH veio, mas a parte da TI caiu,
+
+366
+00:19:34.000 --> 00:19:39.720
+está fora, então estou com uma visão aqui meio míope do que está rolando. Então, basicamente, o coordenador...
+
+367
+00:19:40.150 --> 00:19:44.010
+Ele não é um chefe autoritário que para tudo se alguma coisa der errado.
+
+368
+00:19:44.070 --> 00:19:47.010
+Ele é mais um orquestrador resiliente que garante que
+
+369
+00:19:47.010 --> 00:19:49.270
+o sistema sempre entregue o valor máximo possível,
+
+370
+00:19:49.470 --> 00:19:51.910
+mesmo quando tiver falhas parciais acontecendo.
+
+371
+00:19:52.850 --> 00:19:57.030
+Beleza, galera? Vamos lá. Agora vamos falar do próximo carinha aqui,
+
+372
+00:19:57.090 --> 00:19:59.510
+que é o nosso pipeline,
+
+373
+00:19:59.910 --> 00:20:04.470
+a parte sequencial. Uma estratégia mais de cadeia aqui, tá? Então,
+
+374
+00:20:04.510 --> 00:20:07.750
+se o hierárquico vai ser sobre uma agregação de opiniões,
+
+375
+00:20:07.770 --> 00:20:09.290
+você já entendeu onde está o pipeline, certo?
+
+376
+00:20:09.570 --> 00:20:11.490
+O pipeline é a transformação de estado.
+
+377
+00:20:11.770 --> 00:20:15.470
+A melhor maneira que a gente tem para entender esse negócio é...
+
+378
+00:20:15.720 --> 00:20:19.680
+quando a gente pensa numa filosofia do Unix ali. Você pega um dado,
+
+379
+00:20:19.800 --> 00:20:22.920
+aplica uma transformação e passa o resultado para o próximo e
+
+380
+00:20:22.920 --> 00:20:26.120
+o fluxo de processamento de pipeline em linha reta. Ou seja,
+
+381
+00:20:26.280 --> 00:20:29.200
+um faz um trampo, passa para o outro, faz um trampo, passa para o outro,
+
+382
+00:20:29.220 --> 00:20:31.360
+faz um trampo, passa para o outro e assim por diante.
+
+383
+00:20:31.540 --> 00:20:36.860
+Nesse cenário aqui, você pode ver, então, que tem o usuário mandando uma pergunta,
+
+384
+00:20:36.960 --> 00:20:39.740
+um trabalho aqui para o agente A. O agente A...
+
+385
+00:20:39.960 --> 00:20:42.140
+passa para a gente B depois de enriquecer e trabalhar,
+
+386
+00:20:42.280 --> 00:20:45.380
+que vai extrair qualquer informação aqui, enriquecer,
+
+387
+00:20:45.400 --> 00:20:47.540
+formatar e mandar para a gente C,
+
+388
+00:20:47.700 --> 00:20:49.740
+que vai fazer a mesma coisa, vai pegar,
+
+389
+00:20:49.780 --> 00:20:52.160
+vai enriquecer essa brincadeira aqui e responder.
+
+390
+00:20:52.520 --> 00:20:56.920
+Ou seja, você tem um fluxo de cadeia ali, um pipeline de execução.
+
+391
+00:20:57.460 --> 00:21:00.120
+Então aqui, quando a gente fala dessa estratégia,
+
+392
+00:21:00.140 --> 00:21:03.300
+o segredo dele vai ser basicamente o seguinte,
+
+393
+00:21:03.620 --> 00:21:08.040
+a gente precisa pensar em dois conceitos de engenharia mais fortes. Primeiro,
+
+394
+00:21:08.260 --> 00:21:12.180
+o desacoplamento por contrato. Ou seja, a gente precisa ter ali,
+
+395
+00:21:12.280 --> 00:21:19.100
+precisa notar que o agente de tradução não sabe nada sobre o scraper, por exemplo.
+
+396
+00:21:19.420 --> 00:21:21.640
+Ele não precisa saber de onde o dado veio,
+
+397
+00:21:21.820 --> 00:21:24.620
+qual site foi acessado ou se a conexão falhou.
+
+398
+00:21:24.680 --> 00:21:27.220
+Ele trabalha com o contrato de interface ali.
+
+399
+00:21:27.420 --> 00:21:30.100
+Ele espera um input com o formato X e garante
+
+400
+00:21:30.100 --> 00:21:32.300
+a entrega de um output com o formato Y. De novo,
+
+401
+00:21:32.300 --> 00:21:35.120
+aquela segregação de responsabilidade para você ter
+
+402
+00:21:35.120 --> 00:21:36.620
+um sistema onde você pode trocar, por exemplo,
+
+403
+00:21:36.660 --> 00:21:39.140
+o scraper ali por um leitor de PDF, por exemplo,
+
+404
+00:21:39.180 --> 00:21:43.260
+sem alterar nada. numa linha de código do seu tradutor,
+
+405
+00:21:43.320 --> 00:21:45.380
+num cenário ali de tradução.
+
+406
+00:21:45.500 --> 00:21:48.340
+Então a gente está falando basicamente dessa estratégia.
+
+407
+00:21:48.340 --> 00:21:49.600
+Você tem um estado evolutivo,
+
+408
+00:21:49.660 --> 00:21:52.080
+então você pensa nisso como uma linha de montagem de dados,
+
+409
+00:21:52.220 --> 00:21:54.040
+é como se fosse um trabalho em cadeia.
+
+410
+00:21:54.120 --> 00:21:57.460
+O dado que entra no pipeline é uma matéria -prima bruta,
+
+411
+00:21:57.500 --> 00:22:02.460
+e cada etapa da gente amadurece esse dado. Então a gente a extrai e limpa.
+
+412
+00:22:02.780 --> 00:22:06.540
+O agente B vai lá e resume, sei lá, condensa essa conversa.
+
+413
+00:22:06.540 --> 00:22:09.620
+O agente C vai lá e traduz para uma formatação final.
+
+414
+00:22:09.720 --> 00:22:13.700
+O valor aqui no agente C, quando a gente está falando,
+
+415
+00:22:13.920 --> 00:22:18.680
+é especificidade do processamento. Cada agente tem uma única responsabilidade,
+
+416
+00:22:18.700 --> 00:22:20.220
+o single responsible principle,
+
+417
+00:22:20.320 --> 00:22:21.740
+que a gente já conhece, o S, né?
+
+418
+00:22:21.860 --> 00:22:26.200
+Do nosso querido, do nosso querido pattern ali, certo?
+
+419
+00:22:27.280 --> 00:22:28.740
+Então, a gente está ali com o single
+
+420
+00:22:28.740 --> 00:22:31.640
+responsibility principle e por isso ele consegue
+
+421
+00:22:31.640 --> 00:22:38.040
+ser muito mais preciso do que um agente que tentasse fazer tudo de uma vez. Então, no final das contas,
+
+422
+00:22:38.060 --> 00:22:42.700
+a gente está usando os princípios de solid dentro dessa estrutura,
+
+423
+00:22:42.700 --> 00:22:46.320
+de certa forma. Qual a diferença fundamental para o hierárquico,
+
+424
+00:22:46.320 --> 00:22:50.010
+pessoal? No hierárquico... a gente tem a divergência.
+
+425
+00:22:50.090 --> 00:22:52.710
+Vários agentes pesquisando coisas diferentes,
+
+426
+00:22:52.890 --> 00:22:56.330
+trabalhando coisas diferentes para depois ter uma convergência. Então,
+
+427
+00:22:56.370 --> 00:22:59.810
+eu abro um diamante, para quem já conhece essa estrutura,
+
+428
+00:22:59.850 --> 00:23:05.590
+para depois fechar com o coordenador juntando tudo e dando uma resposta. No pipeline,
+
+429
+00:23:05.770 --> 00:23:11.490
+a gente tem a linearidade. Não tem conversa, você não tem agregação,
+
+430
+00:23:11.570 --> 00:23:13.770
+cada um faz um pedaço e passa para o próximo.
+
+431
+00:23:13.830 --> 00:23:16.910
+Você tem um fluxo de valor incremental. Se você...
+
+432
+00:23:17.640 --> 00:23:22.780
+tentar ramificar ou fazer o agente C perguntar algo para o agente A,
+
+433
+00:23:22.840 --> 00:23:27.060
+você vai quebrar o pipeline e você criou uma dependência circular. Aí vai dar ruim.
+
+434
+00:23:27.220 --> 00:23:29.700
+O pipeline é a arquitetura mais simples que a
+
+435
+00:23:29.700 --> 00:23:32.600
+gente tem no dia a dia aqui trabalhando,
+
+436
+00:23:32.660 --> 00:23:36.120
+justamente porque ele vai remover a necessidade de um chefe coordenando.
+
+437
+00:23:36.160 --> 00:23:38.500
+Ele é basicamente um passo a passo.
+
+438
+00:23:39.090 --> 00:23:43.050
+que não tem um coordenador direto. É um fluxo pré -determinado,
+
+439
+00:23:43.070 --> 00:23:45.230
+é mais fácil de você gerenciar,
+
+440
+00:23:45.230 --> 00:23:48.590
+mas traz esse outro ponto aqui, por exemplo, de mais demora,
+
+441
+00:23:48.590 --> 00:23:50.250
+mais latência, porque cada um vai fazer um pedaço,
+
+442
+00:23:50.290 --> 00:23:52.970
+você não consegue diversificar e nem consegue fazer
+
+443
+00:23:52.970 --> 00:23:54.230
+aquelas outras estratégias que a gente falou.
+
+444
+00:23:54.550 --> 00:23:57.650
+Pessoal, vou te falar aquela verdade absoluta,
+
+445
+00:23:57.650 --> 00:24:02.090
+não existe arquitetura certa. Existe arquitetura certa...
+
+446
+00:24:02.290 --> 00:24:05.090
+para determinada necessidade.
+
+447
+00:24:05.090 --> 00:24:09.150
+Cada uma delas tem seus prós e contras e vai depender do que você precisa resolver.
+
+448
+00:24:09.510 --> 00:24:12.150
+Então, a grande resposta para vocês aqui é qual é
+
+449
+00:24:12.150 --> 00:24:13.990
+o melhor dos três que a gente falou?
+
+450
+00:24:14.390 --> 00:24:17.930
+Depende. É o grande depende de sempre. E eu vou precisar que vocês,
+
+451
+00:24:18.030 --> 00:24:22.150
+No dia a dia, pensem em como resolver cada um desses problemas.
+
+452
+00:24:22.490 --> 00:24:27.210
+Beleza? Então, vamos lá. Se o hierárquico era sobre agregação de opinião,
+
+453
+00:24:27.230 --> 00:24:29.920
+o pipeline é sobre transformação de estado. Então,
+
+454
+00:24:29.980 --> 00:24:34.280
+essa é a melhor maneira da gente entender tudo isso que a gente falou até agora.
+
+455
+00:24:34.400 --> 00:24:37.000
+Essa é a maneira mais fácil de compreender.
+
+456
+00:24:37.460 --> 00:24:38.800
+Beleza? Basicamente,
+
+457
+00:24:38.840 --> 00:24:41.560
+essa é a nossa aula que a
+
+458
+00:24:41.560 --> 00:24:46.300
+gente tinha falado aqui de utilização de patterns.
+
+459
+00:24:46.520 --> 00:24:48.280
+Eu espero que vocês tenham gostado.
+
+460
+00:24:48.360 --> 00:24:53.980
+É muito bom a gente pensar que é nessa estrutura de usar patterns,
+
+461
+00:24:54.080 --> 00:24:57.780
+porque daí a gente erra menos. Porque se a gente já teve...
+
+462
+00:24:57.980 --> 00:25:02.240
+pessoas que fizeram, que definiram padrões, que já passaram por problemas,
+
+463
+00:25:02.440 --> 00:25:05.860
+a gente não precisa passar igual, certo? Bom, basicamente,
+
+464
+00:25:05.860 --> 00:25:08.440
+se eu parar para pensar e olhar aqui no meu dia a dia,
+
+465
+00:25:08.520 --> 00:25:11.980
+a maior parte das vezes, contando para você aqui um pouco dos bastidores,
+
+466
+00:25:12.040 --> 00:25:13.760
+que eu acho importante, a maior parte das vezes,
+
+467
+00:25:13.760 --> 00:25:17.140
+os bastidores, eu tenho implementado este carinha,
+
+468
+00:25:17.160 --> 00:25:20.280
+que é mais simples até para a gente evoluir depois, ou seja,
+
+469
+00:25:20.400 --> 00:25:25.640
+a parte de pipeline, mas, por exemplo, dentro da minha empresa lá no Eureka,
+
+470
+00:25:25.800 --> 00:25:30.430
+eu utilizo... Esta estrutura aqui, que é uma das mais complexas que eu vejo,
+
+471
+00:25:30.430 --> 00:25:33.050
+que é a estrutura hierárquica para conseguir
+
+472
+00:25:33.050 --> 00:25:35.190
+criar os nossos sistemas multiagentes.
+
+473
+00:25:35.350 --> 00:25:37.050
+Então, dentro do Eureka, eu uso muito essa.
+
+474
+00:25:37.310 --> 00:25:40.070
+Dentro de sistemas mais complexos,
+
+475
+00:25:40.070 --> 00:25:42.830
+empresas maiores e que precisam de mais correlação,
+
+476
+00:25:42.850 --> 00:25:47.830
+eu tento ir por esse normalmente para diminuir o atrito e a entropia entre os times.
+
+477
+00:25:47.970 --> 00:25:49.890
+Mas, de novo, foi o que eu falei para vocês,
+
+478
+00:25:49.970 --> 00:25:52.330
+vai depender muito de cada coisa que você tem para fazer.
+
+479
+00:25:53.410 --> 00:25:57.150
+Você precisa compreender cada uma delas e saber como responder.
+
+480
+00:25:57.450 --> 00:25:58.870
+Já vi os três cenários,
+
+481
+00:25:58.950 --> 00:26:03.550
+o Isaac sei que estava trabalhando há um pouco tempo atrás no cenário A,
+
+482
+00:26:03.670 --> 00:26:07.170
+que eu conversei com ele, em uma das estratégias que ele estava trabalhando lá,
+
+483
+00:26:07.210 --> 00:26:10.830
+ele estava muito nesse cenário A, sei que ele já passou por todos esses três também,
+
+484
+00:26:10.970 --> 00:26:14.790
+e aqui fica a nossa aula sobre a arquitetura
+
+485
+00:26:14.790 --> 00:26:17.190
+multiagente e a parte de design patterns,
+
+486
+00:26:17.330 --> 00:26:19.750
+espero que vocês tenham gostado, um forte abraço.
+

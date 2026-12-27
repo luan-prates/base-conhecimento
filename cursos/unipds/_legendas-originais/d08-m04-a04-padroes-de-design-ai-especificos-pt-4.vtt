@@ -1,0 +1,889 @@
+WEBVTT
+
+00:00:08.240 --> 00:00:13.545
+Olá, minhas rapadurinhas. No vídeo anterior, falamos a
+
+00:00:13.545 --> 00:00:17.845
+respeito de semantic cash, prompt cash e response
+
+00:00:18.305 --> 00:00:23.925
+streaming. 3 padrões que tornam cada resposta mais
+
+00:00:24.225 --> 00:00:27.845
+barata de produzir e mais rápida de sentir.
+
+00:00:28.280 --> 00:00:31.640
+Mas eu deixei 1 pergunta em aberto. Nenhum
+
+00:00:31.640 --> 00:00:35.720
+dos 3 decide se essa resposta deveria sair
+
+00:00:35.720 --> 00:00:39.720
+sem revisão nenhuma. Quanto mais rápido e mais
+
+00:00:39.720 --> 00:00:43.340
+barato o sistema fica, mais fácil é esquecer
+
+00:00:43.825 --> 00:00:47.765
+de perguntar isso. Hoje a gente resolve exatamente
+
+00:00:48.545 --> 00:00:52.065
+essa lacuna. Ao final deste vídeo você vai
+
+00:00:52.065 --> 00:00:58.000
+conseguir, 1º, explicar a provolgate como 1 componente
+
+00:00:58.000 --> 00:01:01.620
+técnico não 1 ideia vaga de ter 1
+
+00:01:01.620 --> 00:01:06.320
+humano no loop. 2º usar limiares de confiança
+
+00:01:06.320 --> 00:01:10.535
+para decidir de forma bem calibrada quando 1
+
+00:01:10.555 --> 00:01:14.615
+tarefa segue sozinha e quando ela escala e
+
+00:01:15.875 --> 00:01:20.515
+3º explicar porque 1 portão de aprovação sem
+
+00:01:20.515 --> 00:01:24.775
+trilha de auditoria não sobrevive a 1 auditoria
+
+00:01:25.450 --> 00:01:29.530
+de verdade. Desde o módulo 1.2, o diagrama
+
+00:01:29.530 --> 00:01:33.230
+de referência da disciplina tem 1 caixa chamada
+
+00:01:33.610 --> 00:01:39.850
+Aprovolgate, aprovação antes de 1 ação virar oficial,
+
+00:01:39.850 --> 00:01:43.225
+quando o risco é alto até agora tratamos
+
+00:01:43.524 --> 00:01:48.405
+isso como 1 conceito alguém revisa antes que
+
+00:01:48.405 --> 00:01:52.725
+se Publique hoje esse conceito vira arquitetura de
+
+00:01:52.725 --> 00:01:57.360
+verdade com 3 peças que se encaixam o
+
+00:01:57.740 --> 00:02:01.180
+mecanismo que pausa a execução a régua que
+
+00:02:01.180 --> 00:02:06.079
+decide quando pausar e o registro que prova
+
+00:02:06.380 --> 00:02:10.155
+que a pausa de fato aconteceu isso não
+
+00:02:10.455 --> 00:02:15.175
+é burocracia acrescentada por mera precaução é o
+
+00:02:15.175 --> 00:02:18.935
+mesmo argumento do freio de 3 perguntas do
+
+00:02:18.935 --> 00:02:23.400
+módulo 1.3 quando o erro é caro e
+
+00:02:23.400 --> 00:02:28.280
+irreversível o sistema não deve decidir sozinho só
+
+00:02:28.280 --> 00:02:33.900
+que agora vamos formalizar exatamente como essa decisão
+
+00:02:34.840 --> 00:02:40.595
+de pausar escalar e registrar acontece dentro do
+
+00:02:40.595 --> 00:02:44.135
+seu código não só na cabeça de quem
+
+00:02:44.995 --> 00:02:47.394
+desenhou o sistema e como os outros 3
+
+00:02:47.394 --> 00:02:51.200
+padrões deste módulo já tornaram esse sistema mais
+
+00:02:51.200 --> 00:02:55.520
+rápido e mais barato, a tentação de deixar
+
+00:02:55.520 --> 00:03:00.500
+tudo seguir sozinho, sem parar pra aprovação nenhuma,
+
+00:03:01.135 --> 00:03:04.655
+também cresce. É exatamente o motivo desses 3
+
+00:03:04.655 --> 00:03:10.335
+componentes existirem separados de custo e velocidade. Você
+
+00:03:10.335 --> 00:03:14.595
+já passou por agentes autônomos e também por
+
+00:03:14.655 --> 00:03:17.860
+ferramentas de IA para de votos Então essa
+
+00:03:17.860 --> 00:03:21.320
+ideia de aprovação humana e trilha de auditoria
+
+00:03:21.860 --> 00:03:25.640
+não são conceitos novos Vocês já viram guardraes
+
+00:03:26.260 --> 00:03:30.180
+chat Ops com aprovação log de auditoria de
+
+00:03:30.180 --> 00:03:34.894
+1 ação executada a diferença aqui é o
+
+00:03:34.955 --> 00:03:38.575
+objeto da aprovação lá é 1 ação de
+
+00:03:39.355 --> 00:03:43.435
+infraestrutura 1 Deploy 1 rollback 1 remediação aqui
+
+00:03:43.435 --> 00:03:48.260
+é conteúdo gerado que vira documento regulatório e
+
+00:03:48.260 --> 00:03:53.939
+aprovação carrega 1 exigência legal específica por trás
+
+00:03:53.939 --> 00:03:58.585
+dela não só 1 boa prática operacional Vamos
+
+00:03:58.585 --> 00:04:03.005
+começar pelo mecanismo dos aprovou Gates em si
+
+00:04:03.145 --> 00:04:06.765
+1 portão de aprovação não é 1 lentidão
+
+00:04:07.145 --> 00:04:10.870
+acidental que o time esqueceu de otimizar É
+
+00:04:10.870 --> 00:04:15.270
+1 pausa deliberada, colocada de propósito antes de
+
+00:04:15.270 --> 00:04:17.910
+1 ação que não dá para desfazer. É
+
+00:04:17.910 --> 00:04:22.230
+o aprovougate do módulo 1.2, só que agora
+
+00:04:22.230 --> 00:04:26.525
+formalizado como componente técnico do sistema, não mais
+
+00:04:26.525 --> 00:04:29.365
+como 1 ideia solta num diagrama isso já
+
+00:04:29.365 --> 00:04:32.245
+vira código de verdade com o nome e
+
+00:04:32.245 --> 00:04:37.065
+mecanismos bem definidos o lang graph implementar isso
+
+00:04:37.125 --> 00:04:42.000
+com 1 chamada de função interrupção A execução
+
+00:04:42.099 --> 00:04:46.819
+do fluxo pausa exatamente naquele ponto do código.
+
+00:04:46.819 --> 00:04:50.419
+O estado inteiro é salvo e o sistema
+
+00:04:50.419 --> 00:04:55.155
+espera, sem prazo definido por 1 entrada externa
+
+00:04:55.155 --> 00:05:00.195
+nas palavras da própria documentação o objetivo é
+
+00:05:00.195 --> 00:05:04.035
+pedir que 1 humano aprove 1 chamada de
+
+00:05:04.035 --> 00:05:07.590
+Apiai 1 mudança de banco de dados ou
+
+00:05:08.050 --> 00:05:12.310
+qualquer outra decisão importante 1 w s badrok
+
+00:05:12.610 --> 00:05:15.830
+agens tem 1 mecanismo equivalente com 1 passo
+
+00:05:16.130 --> 00:05:20.690
+explícito de confirmação o sistema apresenta a ação
+
+00:05:20.690 --> 00:05:24.395
+proposta e só executa se a resposta for
+
+00:05:25.175 --> 00:05:28.455
+confirma nunca de nai e isso não é
+
+00:05:28.455 --> 00:05:32.315
+só boa prática de engenharia é exigência regulatória
+
+00:05:33.175 --> 00:05:36.900
+explícita no domínio do threew Ford por exemplo
+
+00:05:37.040 --> 00:05:40.320
+1 gaia desse do FBI de janeiro de
+
+00:05:40.320 --> 00:05:44.740
+2025 especificamente sobre o uso de IA em
+
+00:05:45.280 --> 00:05:49.520
+decisões regulatórias de medicamentos propõe o framework de
+
+00:05:49.520 --> 00:05:52.935
+risco baseado em 7 passos 1 dos exemplos
+
+00:05:52.935 --> 00:05:57.094
+do próprio documento 1 algoritmo que decide sozinho
+
+00:05:57.094 --> 00:06:00.935
+sem nenhuma revisão humana se 1 paciente segue
+
+00:06:00.935 --> 00:06:06.080
+para monitoramento hospitalar ou ambulatorial a 1 dose
+
+00:06:06.080 --> 00:06:09.680
+ele é classificado como influência alta e risco
+
+00:06:09.680 --> 00:06:14.400
+alto exatamente por não ter essa checagem humana
+
+00:06:14.400 --> 00:06:17.780
+já o modelo que analisa volume de enchimento
+
+00:06:17.840 --> 00:06:21.985
+de frascos na manufatura, mas com teste de
+
+00:06:21.985 --> 00:06:27.445
+liberação por amostragem humana, reduzindo essa influência, cai
+
+00:06:27.745 --> 00:06:31.220
+pra influência baixa e risco médio. É a
+
+00:06:31.520 --> 00:06:35.200
+revisão humana que rebaixa de maneira formal o
+
+00:06:35.200 --> 00:06:39.680
+risco atribuído ao sistema vale aqui encaixar 1
+
+00:06:39.680 --> 00:06:45.025
+distinção do módulo 1 ponto Nem todo aprovougate
+
+00:06:45.725 --> 00:06:49.645
+precisa ser síncrono, bloqueando o fluxo até que
+
+00:06:49.645 --> 00:06:53.585
+alguém responda. Quando o erro é caro, mas
+
+00:06:54.125 --> 00:06:58.580
+ainda reversível, o gate pode ser assíncrono ação
+
+00:06:58.580 --> 00:07:02.420
+prossegue mas fica marcada para revisão e pode
+
+00:07:02.420 --> 00:07:06.980
+ser desfeita se a revisão apontar algum problema
+
+00:07:06.980 --> 00:07:10.120
+só quando o erro é caro e irreversível
+
+00:07:10.500 --> 00:07:13.915
+com a síntese final do documento disse essa
+
+00:07:13.915 --> 00:07:18.315
+hora o GATE precisa ser síncrono de verdade
+
+00:07:18.315 --> 00:07:22.975
+ninguém segue em frente sem aprovação explícita antes
+
+00:07:23.780 --> 00:07:28.500
+Confiança ou quando escalar pro humano. Ok. Então
+
+00:07:28.500 --> 00:07:32.340
+existe esse mecanismo pra pausar, mas pausar em
+
+00:07:32.340 --> 00:07:35.560
+toda a ação seria tão ruim quanta nunca
+
+00:07:35.895 --> 00:07:38.875
+pausar. O sistema vira 1 fila de aprovação
+
+00:07:39.014 --> 00:07:42.715
+manual para tudo e automação de nada acaba
+
+00:07:43.175 --> 00:07:46.055
+servindo. É aqui que entra 1 2º padrão,
+
+00:07:46.055 --> 00:07:50.135
+o limiar de confiança decide quando acionar a
+
+00:07:50.135 --> 00:07:54.040
+pausa, não o mecanismo em si. Todo o
+
+00:07:54.040 --> 00:07:59.080
+modelo generativo carrega internamente algum sinal de quão
+
+00:07:59.080 --> 00:08:03.320
+certo ele está da própria resposta. 1 limiar
+
+00:08:03.320 --> 00:08:06.525
+de confiança é a régua que traduz esse
+
+00:08:06.525 --> 00:08:10.764
+sinal em decisão. Acima de 1 valor, o
+
+00:08:10.764 --> 00:08:16.205
+sistema segue sozinho. Abaixo, ele para, escala. A
+
+00:08:16.205 --> 00:08:21.410
+formalização acadêmica disso tem nome Madras pitase isemel
+
+00:08:22.030 --> 00:08:26.530
+no paper predict responsibili improvis inferness and acrese
+
+00:08:27.230 --> 00:08:30.350
+by learning to the for apresentado no meu
+
+00:08:30.350 --> 00:08:34.235
+ips de 2018 propõe 1 modelo que pode
+
+00:08:34.235 --> 00:08:37.774
+responder passo em vez de arriscar 1 resposta
+
+00:08:38.554 --> 00:08:41.834
+adiando a decisão para o humano e modelando
+
+00:08:41.834 --> 00:08:45.435
+de maneira explícita que esse humano também pode
+
+00:08:45.435 --> 00:08:49.280
+errar ou carregar 1 viés próprio. E existe
+
+00:08:49.280 --> 00:08:52.160
+1 caso real com o número concreto que
+
+00:08:52.160 --> 00:08:55.280
+ilustra bem como isso funciona em produção. O
+
+00:08:55.280 --> 00:09:00.100
+strip radar atribui a cada pagamento 1 pontuação
+
+00:09:00.240 --> 00:09:04.175
+de risco de 0 a 99 acima de
+
+00:09:04.175 --> 00:09:07.875
+65 pagamento vai para 1 fila de revisão
+
+00:09:08.335 --> 00:09:12.515
+manual acima de 75 é classificado como alto
+
+00:09:12.895 --> 00:09:15.935
+risco e é nesse mesmo patamar de alto
+
+00:09:15.935 --> 00:09:19.990
+risco não 1 degrau ainda mais alto que
+
+00:09:19.990 --> 00:09:23.130
+o próprio sistema já bloqueia o pagamento automaticamente
+
+00:09:24.470 --> 00:09:28.310
+por padrão sem passar pela fila de revisão
+
+00:09:28.310 --> 00:09:31.675
+manual Repare que são 3 faixas, não 2.
+
+00:09:31.975 --> 00:09:35.415
+Seguir sozinho, escalar para 1 humano ou barrar
+
+00:09:35.415 --> 00:09:38.215
+de vez. A mesma lógica se aplica a
+
+00:09:38.215 --> 00:09:43.355
+qualquer sistema que precise decidir, em escala, quando
+
+00:09:43.415 --> 00:09:46.590
+confiar na própria resposta e 1 Limiar de
+
+00:09:46.590 --> 00:09:49.970
+confiança calibrado hoje não fica correto para sempre
+
+00:09:50.030 --> 00:09:53.070
+assim como a classificação de tarefa do módulo
+
+00:09:53.070 --> 00:09:57.790
+1.3 não é permanente revisada periodicamente usando os
+
+00:09:57.790 --> 00:10:01.904
+próprios logs de observabilidade o Limiar de confiança
+
+00:10:01.964 --> 00:10:05.485
+também precisa de recalibração se o modelo por
+
+00:10:05.485 --> 00:10:08.365
+trás do sistema muda de versão ou se
+
+00:10:08.365 --> 00:10:12.045
+o tipo de pergunta recebida muda ao longo
+
+00:10:12.045 --> 00:10:15.250
+do tempo 1 limiar antigo pode passar a
+
+00:10:15.470 --> 00:10:18.830
+escalar demais ou de menos, sem que ninguém
+
+00:10:18.830 --> 00:10:23.870
+tenha decidido isso de propósito. Audit Trails, a
+
+00:10:23.870 --> 00:10:26.385
+trilha que não se apaga. 3º padrão e
+
+00:10:26.845 --> 00:10:30.045
+ele existe porque os 2 primeiros sozinhos não
+
+00:10:30.045 --> 00:10:33.725
+basta 1 portão de aprovação sem o registro
+
+00:10:33.725 --> 00:10:37.825
+permanente de quem aprovou o que e quando
+
+00:10:37.885 --> 00:10:41.440
+não sobrevive a 1 auditoria de verdade vira
+
+00:10:41.540 --> 00:10:45.180
+a palavra de alguém contra a suspeita de
+
+00:10:45.180 --> 00:10:48.779
+1 outro alguém sem prova nenhuma a trilha
+
+00:10:48.779 --> 00:10:52.779
+de auditoria é o que transforma alguém aprovou
+
+00:10:52.779 --> 00:10:56.394
+isso em fato verificável e essa exigência não
+
+00:10:56.394 --> 00:10:59.755
+é nova nem exclusiva daí a ela já
+
+00:10:59.755 --> 00:11:04.175
+existe há décadas exatamente no domínio do threew
+
+00:11:04.235 --> 00:11:08.660
+Ford por exemplo a norma 21 CRF parte
+
+00:11:08.660 --> 00:11:13.720
+11 da FBI exige trilhas de auditoria seguras
+
+00:11:13.940 --> 00:11:16.920
+geradas por computador com times tempo que registram
+
+00:11:16.980 --> 00:11:20.740
+de forma independente a data e hora de
+
+00:11:20.740 --> 00:11:24.305
+entradas e ações do operador que criam modificam
+
+00:11:24.685 --> 00:11:29.185
+ou excluem registros eletrônicos e 1 detalhe crítico
+
+00:11:29.245 --> 00:11:33.425
+essa trilha não pode ser sobre escrita somente
+
+00:11:33.964 --> 00:11:38.200
+adicionada 1 correção vira 1 novo registro nunca
+
+00:11:38.260 --> 00:11:41.540
+some o anterior e o mesmo princípio fora
+
+00:11:41.540 --> 00:11:45.940
+do universo farmacêutico especificamente virou regulação geral de
+
+00:11:45.940 --> 00:11:50.100
+IA o artigo 12 do E0EA iett exige
+
+00:11:50.100 --> 00:11:53.305
+que sistemas de IA de alto risco permitam
+
+00:11:53.445 --> 00:11:57.765
+tecnicamente o registro automático de eventos ao longo
+
+00:11:57.765 --> 00:12:00.245
+de toda a vida útil do sistema é
+
+00:12:00.245 --> 00:12:04.015
+a mesma exigência do 21 CRF parte 11
+
+00:12:04.015 --> 00:12:07.803
+generalizada o que já era obrigatório para remédio
+
+00:12:07.803 --> 00:12:11.166
+está virando obrigatório para IA de alto risco
+
+00:12:11.166 --> 00:12:14.530
+em qualquer setor vale aqui ser específico sobre
+
+00:12:14.530 --> 00:12:17.893
+o que entra nessa trilha porque registrar tudo
+
+00:12:17.893 --> 00:12:21.415
+de forma genérica não é implementável. No mínimo,
+
+00:12:22.035 --> 00:12:26.615
+quem ou qual componente tomou a decisão. Quando?
+
+00:12:27.075 --> 00:12:30.675
+Com qual versão de e de modelo? Qual
+
+00:12:30.675 --> 00:12:34.115
+limiar de confiança foi aplicado? E qual foi
+
+00:12:34.115 --> 00:12:39.290
+o resultado, se aprovado, rejeitado ou escalado. Sem
+
+00:12:39.290 --> 00:12:42.990
+esses campos específicos, a trilha existe no papel,
+
+00:12:43.210 --> 00:12:46.030
+mas não responde às perguntas que 1 auditoria
+
+00:12:46.170 --> 00:12:49.565
+de verdade faz. Vale aqui 1 exemplo concreto
+
+00:12:49.625 --> 00:12:53.485
+de correção dentro da trilha, porque nunca sobrescrever,
+
+00:12:54.185 --> 00:12:57.805
+só adicionar, é fácil de concordar em teoria
+
+00:12:57.825 --> 00:13:01.840
+e fácil de violar, sem perceber na prática.
+
+00:13:02.220 --> 00:13:06.240
+Imagine que o especialista regulatório aprova, por engano,
+
+00:13:06.620 --> 00:13:09.500
+1 versão do CSR que ainda tinha 1
+
+00:13:09.500 --> 00:13:12.460
+erro de transcrição de dado, que só é
+
+00:13:12.460 --> 00:13:16.665
+percebido depois, numa 2º revisão. O impulso natural
+
+00:13:16.725 --> 00:13:20.004
+seria apagar aquela aprovação errada do registro, como
+
+00:13:20.004 --> 00:13:23.285
+se ela nunca tivesse acontecido. Mas isso é
+
+00:13:23.285 --> 00:13:25.944
+exatamente o que a trilha de auditoria proíbe.
+
+00:13:26.485 --> 00:13:29.339
+A aprovação original continua lá, com o time
+
+00:13:29.339 --> 00:13:32.720
+stamp autor e decisão porque ela de fato
+
+00:13:33.339 --> 00:13:36.940
+aconteceu mesmo que baseado em informação incompleta o
+
+00:13:36.940 --> 00:13:39.580
+que entra é 1 novo registro com o
+
+00:13:39.580 --> 00:13:44.454
+time stamp posterior revogando a aprovação anterior e
+
+00:13:44.454 --> 00:13:47.834
+explicando o motivo o mesmo princípio de versionamento
+
+00:13:48.774 --> 00:13:51.415
+que já vimos no padrão saga do módulo
+
+00:13:51.415 --> 00:13:56.615
+3.4 aplicado agora ao registro de decisões humanas
+
+00:13:56.615 --> 00:14:00.580
+não a estados de documento. Isso importa porque
+
+00:14:00.580 --> 00:14:03.620
+1 trilha que permite apagar decisões passadas não
+
+00:14:03.620 --> 00:14:06.980
+prova nada numa auditoria de verdade. Qualquer 1
+
+00:14:06.980 --> 00:14:10.334
+poderia argumentar que o registro foi alterado depois
+
+00:14:10.334 --> 00:14:13.454
+do fato, exatamente o problema que a trilha
+
+00:14:13.454 --> 00:14:16.175
+existe a fim de resolver. 1 trilha que
+
+00:14:16.175 --> 00:14:20.175
+só cresce, mesmo quando registra o próprio erro
+
+00:14:20.175 --> 00:14:22.735
+de quem aprovou antes, é 1 trilha que
+
+00:14:22.735 --> 00:14:26.860
+sobrevive a qualquer questionamento porque o histórico completo
+
+00:14:27.560 --> 00:14:31.880
+incluindo os erros corrigidos está ali verificável por
+
+00:14:31.880 --> 00:14:35.880
+qualquer auditor externo então agora pessoal eu vou
+
+00:14:35.880 --> 00:14:38.360
+abrir o documento que está disponível para vocês
+
+00:14:38.360 --> 00:14:42.255
+o arquivo Human in the loop formalization kenvas.
+
+00:14:42.255 --> 00:14:45.455
+MD e vou percorrer os passos 1 a
+
+00:14:45.455 --> 00:14:49.135
+3 aqui do nosso material estamos materiais do
+
+00:14:49.135 --> 00:14:51.935
+módulo você tem disponível esse Canvas que junta
+
+00:14:51.935 --> 00:14:56.550
+os 3 padrões numa sequência só 1º decide
+
+00:14:56.550 --> 00:15:01.470
+o Limiar de confiança depois aciona ou não
+
+00:15:01.470 --> 00:15:04.990
+o portão de aprovação e por último confirma
+
+00:15:04.990 --> 00:15:08.150
+o que precisa ficar registrado na trilha em
+
+00:15:08.150 --> 00:15:10.775
+cada 1 dos casos é a mesma pergunta
+
+00:15:10.775 --> 00:15:14.375
+do aprovougate do módulo 1.2 só que agora
+
+00:15:14.375 --> 00:15:18.215
+com os 3 componentes técnicos nomeados Então você
+
+00:15:18.215 --> 00:15:20.935
+vai utilizar esse quebras para poder decidir em
+
+00:15:20.935 --> 00:15:24.130
+ordem os componentes que vão formalizar o aprovougate
+
+00:15:24.750 --> 00:15:27.550
+Então qual é o sinal de confiança disponível
+
+00:15:27.550 --> 00:15:31.170
+para essa tarefa então escolhe do modelo similaridade
+
+00:15:31.710 --> 00:15:34.505
+da tarefa de retrievou ou é 1 regra
+
+00:15:34.505 --> 00:15:38.345
+determinística? Sem sinal nenhum, você não consegue calibrar
+
+00:15:38.345 --> 00:15:42.025
+limiar. Tem que registrar esse comportamento de alguma
+
+00:15:42.025 --> 00:15:45.325
+forma antes da automatização. Onde fica o corte,
+
+00:15:45.465 --> 00:15:49.270
+né? Eu tenho essas faixas, dessa possível confiança
+
+00:15:50.050 --> 00:15:53.810
+qual foi a última recalibração do Limiar modelo
+
+00:15:53.810 --> 00:15:58.610
+mudou diversão o perfil da pergunta mudou passo
+
+00:15:58.610 --> 00:16:02.915
+2 aprovou Gates síncrono ou assíncrono o erro
+
+00:16:02.915 --> 00:16:06.995
+dessa tarefa é caro e reversível sim você
+
+00:16:06.995 --> 00:16:10.215
+vai de Gates síncrono não mas é caro
+
+00:16:11.075 --> 00:16:14.835
+Gates assíncrono quem tem autoridade para provar essa
+
+00:16:14.835 --> 00:16:18.620
+categoria específica de decisão e a trilha de
+
+00:16:18.620 --> 00:16:23.019
+auditoria para cada decisão conferir quem ou qual
+
+00:16:23.019 --> 00:16:27.180
+componente data e hora versão do prompt versão
+
+00:16:27.180 --> 00:16:31.505
+do modelo Limiar de confiança e resultado final
+
+00:16:31.805 --> 00:16:36.045
+se aprovado rejeitado ou escalado vamos fechar vendo
+
+00:16:36.045 --> 00:16:39.565
+os 3 padrões juntos aplicados ao pai o
+
+00:16:39.565 --> 00:16:43.040
+forte aprovou o gate na síntese do c
+
+00:16:43.040 --> 00:16:47.360
+essa síntese final 1 erro caro irreversível né
+
+00:16:47.360 --> 00:16:50.847
+framework do módulo 1.3 então sempre vai passar
+
+00:16:50.847 --> 00:16:51.232
+por 1 portão de aprovação antes de virar
+
+00:16:51.232 --> 00:16:58.755
+1 documento oficial O fluxo pausa, exatamente como
+
+00:16:58.755 --> 00:17:02.274
+o interruptor do lengrap, e só prossegue quando
+
+00:17:02.274 --> 00:17:06.915
+o especialista regulatório aprova de maneira explícita. Conf
+
+00:17:06.915 --> 00:17:11.549
+the strash holds no agente asf, extrações e
+
+00:17:11.549 --> 00:17:15.650
+gerações de alta confiança seguem direto sem intervenção
+
+00:17:16.349 --> 00:17:20.049
+abaixo de 1 Limiar calibrado calibrado por exemplo
+
+00:17:20.109 --> 00:17:23.150
+por Mariana a dona do negócio lembrando o
+
+00:17:23.150 --> 00:17:26.015
+ponto do módulo 1.2 de que esse limiar
+
+00:17:26.015 --> 00:17:29.215
+não é 1 decisão somente de engenharia ou
+
+00:17:29.215 --> 00:17:31.294
+a gente a esse é fez cala pro
+
+00:17:31.294 --> 00:17:34.414
+aprovougate é a mesma lógica de 3 faixas
+
+00:17:34.414 --> 00:17:37.934
+do strip radar só que aplicado as sessões
+
+00:17:37.934 --> 00:17:41.350
+de documento clínico ao invés de pagamentos E
+
+00:17:41.350 --> 00:17:44.950
+Audit Trail atravessa os 3 agentes ao mesmo
+
+00:17:44.950 --> 00:17:48.149
+tempo. Toda a aprovação, toda a decisão de
+
+00:17:48.149 --> 00:17:51.510
+Limiar, toda a versão de prompt de modelo
+
+00:17:51.510 --> 00:17:54.809
+usada fica registrada numa trilha que só cresce,
+
+00:17:55.174 --> 00:17:58.315
+nunca é sobre a escrita é literalmente a
+
+00:17:58.375 --> 00:18:02.794
+banda de observabilidade do diagrama do módulo 1.2
+
+00:18:02.855 --> 00:18:06.615
+só que agora com a exigência regulatória exata
+
+00:18:06.615 --> 00:18:10.410
+nesse caso o 21 CRF parte 11 por
+
+00:18:10.410 --> 00:18:14.530
+trás dela não só a palavra observabilidade solta
+
+00:18:14.530 --> 00:18:18.330
+num desenho como você já está acostumado os
+
+00:18:18.330 --> 00:18:22.250
+links do conteúdo das referências também está disponível
+
+00:18:22.250 --> 00:18:25.070
+para vocês como indicação de leitura da disciplina
+
+00:18:25.395 --> 00:18:29.075
+se você quiser se aprofundar melhor depois repare
+
+00:18:29.075 --> 00:18:31.415
+como os 3 componentes se encaixam em sequência
+
+00:18:31.795 --> 00:18:34.855
+não em paralelo o Limiar de confiança decide
+
+00:18:34.915 --> 00:18:39.735
+se o aprovougate aciona o aprovougate decide quem
+
+00:18:40.355 --> 00:18:43.000
+aprova e quando e o audit Trail registra
+
+00:18:43.059 --> 00:18:45.960
+o que aconteceu nos 2 primeiros pra sempre
+
+00:18:46.179 --> 00:18:49.059
+tirar qualquer 1 dos 3 deixa os outros
+
+00:18:49.059 --> 00:18:52.840
+sem sustentação 1 Limiar sem trilha não prova
+
+00:18:53.140 --> 00:18:56.804
+que foi respeitado 1 Gates sem Limiar pausa
+
+00:18:56.804 --> 00:19:00.325
+para tudo ou para nada rague os 2
+
+00:19:00.325 --> 00:19:04.965
+padrões de roteamento cash streaming e agora o
+
+00:19:04.965 --> 00:19:08.725
+aprovou o gate formalizado com 3 peças todos
+
+00:19:08.725 --> 00:19:11.720
+os grupos de padrão prometidos na nossa ementa
+
+00:19:11.720 --> 00:19:15.039
+do módulo 4 foram vistos 1 de cada
+
+00:19:15.039 --> 00:19:18.240
+vez cada 1 com seu próprio vídeo no
+
+00:19:18.240 --> 00:19:22.480
+próximo vídeo módulo 4.5 a gente para de
+
+00:19:22.480 --> 00:19:25.515
+ver os padrões separados e constrói os 4
+
+00:19:25.515 --> 00:19:29.355
+juntos rodando de verdade num protótipo só e
+
+00:19:29.355 --> 00:19:32.155
+é ali que entra a missão prática de
+
+00:19:32.155 --> 00:19:35.935
+número 4 eu sou o Airton Lopes vida
+
+00:19:36.075 --> 00:19:39.535
+longa e Próspera te vejo no próximo vídeo

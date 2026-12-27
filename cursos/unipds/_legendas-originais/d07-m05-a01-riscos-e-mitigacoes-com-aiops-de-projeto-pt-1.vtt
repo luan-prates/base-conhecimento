@@ -1,0 +1,1198 @@
+WEBVTT
+
+00:00:08.320 --> 00:00:12.480
+Olá, minhas rapadorinhas. Neste módulo, vamos falar mais
+
+00:00:12.480 --> 00:00:18.755
+sobre riscos e mitigações com de projetos. No
+
+00:00:18.755 --> 00:00:23.875
+módulo anterior, você gerou intervalos de confiança para
+
+00:00:23.875 --> 00:00:29.494
+o projeto p 50, p 85 e p
+
+00:00:29.635 --> 00:00:34.660
+95. E apresentou ao stakeholder 1 data com
+
+00:00:34.879 --> 00:00:39.820
+margem declarada. Agora o projeto está rodando, o
+
+00:00:40.000 --> 00:00:43.540
+próximo problema então é detectar em tempo real
+
+00:00:44.015 --> 00:00:48.015
+quando a execução está saindo dos trilhos antes
+
+00:00:48.015 --> 00:00:51.475
+que o desvio vire crise o projeto começou
+
+00:00:51.775 --> 00:00:54.895
+Sprint 1 entrou a reunião de 1 review
+
+00:00:54.895 --> 00:00:57.855
+foi boa e então na Sprint 3 você
+
+00:00:57.855 --> 00:01:01.409
+descobre que o módulo de integração está 3
+
+00:01:01.409 --> 00:01:04.950
+semanas atrasado mas os sinais estavam lá desde
+
+00:01:05.570 --> 00:01:09.250
+a Sprint 1 você só não os viu
+
+00:01:09.250 --> 00:01:12.470
+em tempo real isso é o padrão mais
+
+00:01:12.610 --> 00:01:16.045
+comum em falha de projetos, não é 1
+
+00:01:16.045 --> 00:01:20.765
+catástrofe súbita, é 1 degradação gradual que só
+
+00:01:20.765 --> 00:01:23.805
+fica visível quando já é tarde pra corrigir
+
+00:01:23.805 --> 00:01:26.845
+sem custo alto. Lead time subindo 20 por
+
+00:01:26.845 --> 00:01:31.060
+100 por semana taxa de bugs abertas superando
+
+00:01:31.520 --> 00:01:36.240
+a taxa de resolução scope creep silencioso nas
+
+00:01:36.240 --> 00:01:40.240
+descrições de usar Story todos esses sinais existem
+
+00:01:40.240 --> 00:01:43.105
+nos dados do seu gira mas ninguém está
+
+00:01:43.105 --> 00:01:47.185
+olhando para eles de forma mais sistemática o
+
+00:01:47.185 --> 00:01:51.125
+Dora State of the Vops de 2024 pesquisa
+
+00:01:51.185 --> 00:01:54.965
+da Google Cloud com mais de 39000 profissionais
+
+00:01:55.130 --> 00:01:59.230
+da área de engenharia de software globalmente coloca
+
+00:01:59.390 --> 00:02:04.110
+isso em perspectiva times de alto desempenho recuperam
+
+00:02:04.650 --> 00:02:08.105
+incidentes em menos de 1 hora times de
+
+00:02:08.725 --> 00:02:12.645
+baixo desempenho levam de semanas a meses. O
+
+00:02:12.645 --> 00:02:16.805
+relatório mede recuperação de incidentes de infraestrutura, mas
+
+00:02:16.805 --> 00:02:19.605
+a lógica é a mesma para projetos. A
+
+00:02:19.605 --> 00:02:24.300
+diferença entre detectar 1 desvio em horas e
+
+00:02:24.300 --> 00:02:27.840
+detectálo na Sprint review não está no talento
+
+00:02:27.900 --> 00:02:31.820
+está na visibilidade times que monitoram sinais de
+
+00:02:31.820 --> 00:02:35.200
+risco de maneira contínua tem tempo de reagir
+
+00:02:35.515 --> 00:02:38.715
+times que só descobrem na Sprint review já
+
+00:02:38.715 --> 00:02:41.515
+estão pagando o custo do atraso e aí
+
+00:02:41.515 --> 00:02:45.674
+Ops Inteligência Artificial para operações é 1 termo
+
+00:02:45.674 --> 00:02:48.570
+que vem da área de operações de TI
+
+00:02:48.810 --> 00:02:51.850
+onde aí a monitora logs e métricas de
+
+00:02:51.850 --> 00:02:56.490
+infraestrutura de forma a detectar anomalias antes que
+
+00:02:56.490 --> 00:02:58.810
+elas virem incidentes o que vamos fazer aqui
+
+00:02:58.810 --> 00:03:02.115
+nesse módulo é aplicar a mesma lógica só
+
+00:03:02.115 --> 00:03:04.435
+que agora a 1 projeto de software tratar
+
+00:03:04.435 --> 00:03:06.595
+o fluxo de trabalho do gira como 1
+
+00:03:06.595 --> 00:03:09.875
+sistema que gera métricas e usa e a
+
+00:03:09.875 --> 00:03:14.055
+para monitorar essas métricas e sinalizar desvios antes
+
+00:03:14.115 --> 00:03:17.680
+que virem crises Você não precisa de ferramenta
+
+00:03:17.900 --> 00:03:21.260
+nova pra isso, precisa de 1 prompt bem
+
+00:03:21.260 --> 00:03:26.080
+construído e de saber quais métricas realmente importam.
+
+00:03:26.300 --> 00:03:28.540
+Se você já trabalhou com o monitoramento de
+
+00:03:28.540 --> 00:03:34.285
+cobernetes, alertas de infraestrutura com cray e pipeline
+
+00:03:34.665 --> 00:03:38.745
+de remediação automatizada o conceito Então já é
+
+00:03:38.745 --> 00:03:41.485
+familiar o que muda aqui é a fonte
+
+00:03:41.545 --> 00:03:44.659
+de dados Ao invés de observarmos métricas de
+
+00:03:44.659 --> 00:03:48.500
+CPU e latência de serviço, agora você vai
+
+00:03:48.500 --> 00:03:52.680
+monitorar Leach time, Cycletime e taxa de bugs
+
+00:03:52.739 --> 00:03:56.200
+do gira. O raciocínio de detecção de anomalias
+
+00:03:56.735 --> 00:04:00.115
+é idêntico ao final desse vídeo você consegue
+
+00:04:00.334 --> 00:04:04.275
+identificar qual das 4 métricas de fluxo está
+
+00:04:04.655 --> 00:04:08.035
+em anomalia num Dataset de sprints e catalogar
+
+00:04:08.415 --> 00:04:12.459
+o tipo tendência Spike ou padrão vai também
+
+00:04:12.459 --> 00:04:16.459
+conseguir formular o prompt do risk monitor com
+
+00:04:16.459 --> 00:04:20.959
+dados históricos reais interpretar o cockpit de riscos
+
+00:04:21.180 --> 00:04:24.125
+gerado e também propor 1 ação de mitigação
+
+00:04:24.185 --> 00:04:29.645
+proporcional ao tipo de anomalia detectada sem escalar
+
+00:04:30.025 --> 00:04:33.225
+o que não precisa ser escalado o que
+
+00:04:33.225 --> 00:04:36.665
+a maioria dos times faz hoje reunião mensal
+
+00:04:36.665 --> 00:04:39.250
+de riscos onde o gestor vai e volta
+
+00:04:39.250 --> 00:04:43.570
+na mesa perguntando tem algo bloqueando você cada
+
+00:04:43.570 --> 00:04:47.010
+deve costuma responder de cabeça sem olhar para
+
+00:04:47.010 --> 00:04:50.450
+os dados o gestor atualiza 1 planilha de
+
+00:04:50.450 --> 00:04:56.045
+semáforos verde amarelo vermelho baseado muitas das vezes
+
+00:04:56.045 --> 00:04:59.245
+no feeling da conversa essa planilha é portanto
+
+00:04:59.245 --> 00:05:02.925
+subjetiva por natureza o deve que não quer
+
+00:05:02.925 --> 00:05:05.889
+preocupar o gestor diz que está tudo bem
+
+00:05:05.889 --> 00:05:08.289
+quando na verdade não está o deve que
+
+00:05:08.289 --> 00:05:11.810
+tem medo de parecer incompetente pode omitir o
+
+00:05:11.810 --> 00:05:14.530
+Blocker O resultado é 1 relatório de riscos
+
+00:05:14.530 --> 00:05:17.935
+que documenta como as pessoas se sentem sobre
+
+00:05:17.935 --> 00:05:21.395
+o projeto, não o que os dados dizem
+
+00:05:21.535 --> 00:05:24.655
+sobre ele. É importante salientar que o AI
+
+00:05:24.655 --> 00:05:28.354
+Ops não elimina essa reunião, mas sim a
+
+00:05:28.895 --> 00:05:32.435
+dependência de as pessoas lembrarem e quererem reportar
+
+00:05:32.574 --> 00:05:36.229
+problemas. Os dados do gira não tem medo
+
+00:05:36.229 --> 00:05:39.750
+de parecerem incompetentes Então vamos para o nosso
+
+00:05:39.750 --> 00:05:43.270
+material e a gente vai começar então falando
+
+00:05:43.270 --> 00:05:47.255
+1 pouco aí sobre monitoramento de riscos a
+
+00:05:47.255 --> 00:05:51.115
+partir de 1 desenvolvimento de e aí Ops
+
+00:05:51.655 --> 00:05:54.635
+tão do apagar do incêndio até a construção
+
+00:05:55.014 --> 00:05:58.135
+de 1 suíte de 1 radar preditivo então
+
+00:05:58.135 --> 00:06:01.069
+é importante salientar que tudo que a gente
+
+00:06:01.069 --> 00:06:03.150
+vai estar falando aqui vai ser a respeito
+
+00:06:03.150 --> 00:06:06.030
+então da geração de métricas e muitas das
+
+00:06:06.030 --> 00:06:09.629
+vezes monitoramento de 1 fluxo nesse caso as
+
+00:06:09.629 --> 00:06:13.625
+4 métricas de fluxo que você precisa monitorar
+
+00:06:13.925 --> 00:06:16.805
+em todo o projeto de software costumam ser
+
+00:06:16.805 --> 00:06:20.565
+então é métrica simples todas já disponíveis no
+
+00:06:20.565 --> 00:06:24.885
+gira sem quaisquer plugins adicionais Então vamos estar
+
+00:06:24.885 --> 00:06:28.090
+trabalhando com lide time né então o tempo
+
+00:06:28.150 --> 00:06:31.129
+total desde que a história entra no backlog
+
+00:06:31.990 --> 00:06:35.110
+até ser marcada como feito né o estado
+
+00:06:35.110 --> 00:06:37.930
+de Doni inclui tempo de espera em fila
+
+00:06:38.069 --> 00:06:40.949
+se o lead time médio está subindo semana
+
+00:06:40.949 --> 00:06:44.384
+sobre semana o time está acumulando o trabalho
+
+00:06:44.525 --> 00:06:47.565
+em Progresso work in progress vocês vão ver
+
+00:06:47.565 --> 00:06:50.525
+bastante esse termo então mais rápido do que
+
+00:06:50.525 --> 00:06:53.820
+está entregando né sinal de gargalo ou de
+
+00:06:54.220 --> 00:06:59.740
+sobrecarga sai com time tempo de desenvolvimento ativo
+
+00:06:59.740 --> 00:07:02.060
+desde o momento em que alguém pega a
+
+00:07:02.060 --> 00:07:05.820
+história até concluíla a diferença entre lide time
+
+00:07:05.820 --> 00:07:08.000
+sai com time é o tempo de espera
+
+00:07:08.055 --> 00:07:09.914
+se eu sai com o time está estável
+
+00:07:10.294 --> 00:07:13.014
+mas o leite time está subindo o problema
+
+00:07:13.014 --> 00:07:17.255
+não é desenvolvimento é fila as histórias estão
+
+00:07:17.255 --> 00:07:20.555
+esperando muito para poder começar e acreditem isso
+
+00:07:20.615 --> 00:07:24.349
+é muito comum taxa de bugs por Sprint
+
+00:07:24.649 --> 00:07:29.150
+quantos bugs foram abertos versus quantos foram resolvidos
+
+00:07:29.530 --> 00:07:32.810
+se você abre 10 bugs por Sprint resolve
+
+00:07:32.810 --> 00:07:37.449
+7 você está então acumulando dívida de qualidade
+
+00:07:37.449 --> 00:07:40.884
+a 3 bugs por Sprint em 5 sprints
+
+00:07:40.944 --> 00:07:44.065
+você vai ter 15 bugs acumulados que vão
+
+00:07:44.065 --> 00:07:48.465
+bloquear Com certeza o próximo MVP E também
+
+00:07:48.465 --> 00:07:52.960
+o frequência of Change and user Stories Quantas
+
+00:07:53.020 --> 00:07:57.340
+vezes as descrições critérios de aceite ou estimativas
+
+00:07:57.340 --> 00:08:00.960
+de 1 história foram editadas depois de entrar
+
+00:08:01.100 --> 00:08:04.240
+em Sprint 1 alta frequência de mudança geralmente
+
+00:08:04.300 --> 00:08:07.535
+é sinal de requisitos mal definidos o que
+
+00:08:07.535 --> 00:08:11.235
+nós chamamos de scope creep ainda mais silencioso
+
+00:08:11.775 --> 00:08:14.595
+a história entrou na Sprint com 1 especificação
+
+00:08:14.975 --> 00:08:20.080
+com escopo está crescendo durante o desenvolvimento essas
+
+00:08:20.208 --> 00:08:24.300
+4 métricas monitoradas de maneira semanal te dão
+
+00:08:24.300 --> 00:08:29.020
+então 1 diagnóstico precoce de praticamente todo tipo
+
+00:08:29.020 --> 00:08:33.375
+de problema em projetos de software monitorar Velocity
+
+00:08:34.635 --> 00:08:38.975
+e lide time é necessário entretanto não é
+
+00:08:39.355 --> 00:08:42.235
+mais o suficiente o que você quer é
+
+00:08:42.235 --> 00:08:45.195
+construir 1 painel que qualquer pessoa no projeto
+
+00:08:45.195 --> 00:08:48.620
+consiga ler em poucos segundos e entender se
+
+00:08:48.620 --> 00:08:51.680
+a Sprint está saudável ou não isso requer
+
+00:08:51.820 --> 00:08:55.740
+muitas das vezes escolher as métricas certas e
+
+00:08:55.740 --> 00:08:59.384
+visualizálas de forma que o problema seja óbvio
+
+00:08:59.685 --> 00:09:02.525
+não mais algo escondido no banco de dados
+
+00:09:02.525 --> 00:09:05.944
+ou em planilhas algumas métricas formam por exemplo
+
+00:09:06.165 --> 00:09:08.404
+o núcleo de 1 dashboard de saúde da
+
+00:09:08.404 --> 00:09:12.404
+Sprint como o velocity o histórico das últimas
+
+00:09:12.404 --> 00:09:15.180
+5 sprints em gráfico de linha não mostre
+
+00:09:15.180 --> 00:09:18.060
+a média ancorada no 1º Sprint mostre a
+
+00:09:18.060 --> 00:09:21.020
+tendência recente 1 time com 1 Velocity de
+
+00:09:21.020 --> 00:09:24.380
+30 pontos que caiu para 22 nas últimas
+
+00:09:24.380 --> 00:09:27.020
+2 sprints é muito diferente de 1 time
+
+00:09:27.020 --> 00:09:30.400
+que sempre entregou entre 20 a 24 pontos
+
+00:09:30.585 --> 00:09:34.105
+a tendência importa mais que o número absoluto
+
+00:09:34.105 --> 00:09:38.125
+lide time por tipo de história separe bugs
+
+00:09:38.425 --> 00:09:41.785
+de features de dívida técnica 1 líder time
+
+00:09:41.785 --> 00:09:45.200
+médio de 10 dias pode estar escondendo 1
+
+00:09:45.200 --> 00:09:48.080
+líder time de 4 dias para bugs e
+
+00:09:48.080 --> 00:09:51.860
+16 dias para features complexas quando você colapsa
+
+00:09:52.080 --> 00:09:55.300
+tudo numa média perde o sinal o dashboard
+
+00:09:55.440 --> 00:10:00.324
+deve mostrar as distribuições separadas taxa de retrabalho
+
+00:10:00.584 --> 00:10:04.985
+razão entre histórias que voltaram de finalizado Doni
+
+00:10:04.985 --> 00:10:09.165
+para em Progresso ou geraram bugs em produção
+
+00:10:09.305 --> 00:10:12.064
+na mesma Sprint 1 taxa acima de 20
+
+00:10:12.064 --> 00:10:14.125
+por 100 é sinal de problema de qualidade
+
+00:10:14.529 --> 00:10:17.750
+ou de critérios de aceite pouco claros aí
+
+00:10:17.890 --> 00:10:20.710
+a pode calcular essa taxa de maneira automática
+
+00:10:20.850 --> 00:10:24.370
+se você passar o histórico de transições de
+
+00:10:24.370 --> 00:10:29.015
+status do gira saldo de impedimento número de
+
+00:10:29.015 --> 00:10:34.475
+impedimentos abertos versus resolvidos por Sprint o impedimento
+
+00:10:34.695 --> 00:10:37.115
+aberto há mais de 3 dias sem resposta
+
+00:10:37.175 --> 00:10:40.795
+do responsável é 1 sinal de 1 escalação
+
+00:10:40.855 --> 00:10:44.640
+necessária o dashboard deve mostrar o tempo em
+
+00:10:44.640 --> 00:10:48.260
+aberto de cada impedimento não apenas a contagem
+
+00:10:48.640 --> 00:10:52.240
+para construir esse dashboard com o iá você
+
+00:10:52.240 --> 00:10:55.955
+passa o histórico das sprints anteriores para o
+
+00:10:56.335 --> 00:11:00.355
+modelo e pede análise de tendência com sinalizadores
+
+00:11:01.295 --> 00:11:05.215
+automáticos se veloz caiu mais de 20 por
+
+00:11:05.215 --> 00:11:08.435
+100 em relação a média das últimas sprints
+
+00:11:08.860 --> 00:11:12.380
+Flag amarelo se ele time aumentou mais de
+
+00:11:12.380 --> 00:11:16.220
+30 por 100 Flag vermelho esses Limiares você
+
+00:11:16.220 --> 00:11:19.840
+calibra para o seu time o modelo aplica
+
+00:11:19.900 --> 00:11:23.740
+os Limiares e gera o resumo de saúde
+
+00:11:23.740 --> 00:11:27.525
+você revisa. A reunião de dele começa com
+
+00:11:27.525 --> 00:11:31.925
+o contexto, não com perguntas de status. 1
+
+00:11:31.925 --> 00:11:36.005
+outro questionamento que fica quando começamos a estudar
+
+00:11:36.005 --> 00:11:41.120
+esse assunto é justamente como detectar anomalias. Anomalia
+
+00:11:41.500 --> 00:11:44.380
+nesse caso não é o número está alto,
+
+00:11:44.380 --> 00:11:47.820
+é o número desviou do padrão histórico de
+
+00:11:47.820 --> 00:11:52.300
+1 jeito que é estatisticamente relevante. O lead
+
+00:11:52.300 --> 00:11:54.815
+time de 8 dias é alto ou baixo?
+
+00:11:55.755 --> 00:11:58.955
+Depende do seu histórico. Se a média do
+
+00:11:58.955 --> 00:12:02.235
+projeto é 6 dias com o desvio padrão
+
+00:12:02.235 --> 00:12:05.355
+de 1 dia, 8 dias é 2 desvios
+
+00:12:05.355 --> 00:12:08.550
+padrão acima da média. É 1 anomalia. Se
+
+00:12:08.550 --> 00:12:11.350
+a média é 10 dias com o desvio
+
+00:12:11.350 --> 00:12:14.710
+padrão de 3 8 dias é normal o
+
+00:12:14.710 --> 00:12:18.250
+problema com monitoramento manual é que ninguém calcula
+
+00:12:18.470 --> 00:12:21.750
+desvio padrão de leite time toda semana numa
+
+00:12:21.750 --> 00:12:25.815
+planilha é tedioso é fácil de esquecer e
+
+00:12:25.815 --> 00:12:30.135
+é fácil racionalizar 1 número alto como essa
+
+00:12:30.135 --> 00:12:33.675
+Sprint foi diferente aí a não aí a
+
+00:12:33.735 --> 00:12:37.815
+faz esse monitoramento de forma sistemática e sem
+
+00:12:37.815 --> 00:12:42.510
+viés ela não tem razão emocional para ignorar
+
+00:12:42.510 --> 00:12:45.330
+o sinal de risco então esses são 3
+
+00:12:45.550 --> 00:12:49.010
+tipos de anomalia para se monitorar cada 1
+
+00:12:49.070 --> 00:12:54.485
+com resposta diferente tendência sobe consistentemente por 2
+
+00:12:54.485 --> 00:12:58.565
+ou mais sprints Spike salto abrupto em 1
+
+00:12:58.565 --> 00:13:03.285
+Sprint e padrão mesmo problema repetido no mesmo
+
+00:13:03.285 --> 00:13:07.630
+contexto vou detalhar cada 1 depois no nosso
+
+00:13:07.630 --> 00:13:10.750
+exemplo outra questão que é de interesse para
+
+00:13:10.750 --> 00:13:15.810
+nós é utilizar a métrica do mtt de
+
+00:13:15.950 --> 00:13:18.915
+mim time to detect essa é 1 métrica
+
+00:13:18.915 --> 00:13:22.315
+de operações de t.i. Que mede quanto tempo
+
+00:13:22.615 --> 00:13:25.595
+leva para se detectar 1 incidente após ele
+
+00:13:25.735 --> 00:13:28.555
+começar em projetos de software o equivalente é
+
+00:13:29.415 --> 00:13:32.520
+quanto tempo leva para você perceber que 1
+
+00:13:32.680 --> 00:13:35.960
+história vai atrasar ou que 1 componente está
+
+00:13:35.960 --> 00:13:40.920
+em risco em gestão tradicional o mttd é
+
+00:13:40.920 --> 00:13:44.600
+a duração da Sprint você só descobre o
+
+00:13:44.600 --> 00:13:47.985
+problema na Sprint review com monitoramento de métricas
+
+00:13:47.985 --> 00:13:53.204
+de fluxo você reduz o mttd para dias
+
+00:13:53.504 --> 00:13:58.690
+com monitoramento automatizado por iá você reduz para
+
+00:13:58.690 --> 00:14:03.570
+horas a diferença de custo de correção entre
+
+00:14:03.570 --> 00:14:06.310
+detectar 1 problema em 2 dias e detectar
+
+00:14:07.329 --> 00:14:11.810
+em 2 semanas é enorme 1 Blocker detectado
+
+00:14:11.810 --> 00:14:15.345
+em 2 dias pode ser resolvido com 1
+
+00:14:15.345 --> 00:14:18.485
+conversa e 1 re priorização o mesmo Blocker
+
+00:14:19.185 --> 00:14:22.705
+detectado em 2 semanas pode significar atraso de
+
+00:14:22.705 --> 00:14:26.464
+Sprint impacto no seu cronograma deixa eu mostrar
+
+00:14:26.464 --> 00:14:30.230
+na prática o que significa ver essas métricas
+
+00:14:30.610 --> 00:14:34.290
+mudando ao longo do tempo sem 1 sistema
+
+00:14:34.290 --> 00:14:37.570
+de alerta vou dar os dados do projeto
+
+00:14:37.570 --> 00:14:41.330
+da hautwise na Sprint 1 o limite time
+
+00:14:41.330 --> 00:14:48.855
+médio era 62 dias. Cycletime de 48 dias,
+
+00:14:49.235 --> 00:14:54.455
+4 histórias planejadas, 4 entregues, 0 bugs acumulados.
+
+00:14:55.120 --> 00:14:58.400
+Esse é o base Line o projeto funcionando
+
+00:14:58.400 --> 00:15:02.560
+no ritmo ideal Sprint 2 like time sobe
+
+00:15:02.560 --> 00:15:06.900
+para 71 dias 1 bug que não foi
+
+00:15:06.960 --> 00:15:09.600
+resolvido 1 história com escopo que mudou no
+
+00:15:09.600 --> 00:15:12.235
+meio da Sprint 1 deve olhando para isso
+
+00:15:12.235 --> 00:15:15.275
+percebe que algo está começando a mudar mas
+
+00:15:15.275 --> 00:15:18.255
+não dá para saber se é ruído ou
+
+00:15:18.315 --> 00:15:22.975
+tendência Sprint 3 leite time em 94 dias
+
+00:15:23.360 --> 00:15:28.180
+8 abertos, 5 resolvidos, saldo começa a acumular.
+
+00:15:28.399 --> 00:15:32.019
+2 histórias com mudança de escopo, Work in
+
+00:15:32.320 --> 00:15:35.040
+progress, com 1 item parado há mais de
+
+00:15:35.040 --> 00:15:39.625
+5 dias. Sprint 4 onde estamos agora no
+
+00:15:39.625 --> 00:15:43.885
+projeto do Carlos limite time de 108 dias
+
+00:15:44.105 --> 00:15:48.745
+11 bugs abertos 6 resolvidos o saldo está
+
+00:15:48.745 --> 00:15:53.030
+crescendo pelo 3º Sprint consecutivo 3 itens parados
+
+00:15:53.250 --> 00:15:56.930
+e o score de comportamento está bloqueado por
+
+00:15:56.930 --> 00:16:01.670
+hardware eu pergunto sem 1 sistema de alerta
+
+00:16:01.730 --> 00:16:06.070
+automático em qual Sprint você teria percebido que
+
+00:16:06.530 --> 00:16:10.584
+havia 1 problema Sprint 2 Sprint 3 ou
+
+00:16:10.584 --> 00:16:14.524
+só quando o gestor perguntasse porque a velocidade
+
+00:16:15.545 --> 00:16:19.805
+caiu esse é o custo do monitoramento manual
+
+00:16:20.185 --> 00:16:23.980
+você percebe o problema quando ele já é
+
+00:16:24.000 --> 00:16:27.880
+grande o suficiente para aparecer no relatório o
+
+00:16:27.880 --> 00:16:31.900
+risk monitor que vamos construir detecta na Sprint
+
+00:16:32.280 --> 00:16:35.845
+2 quando ainda dá para intervir sem muito
+
+00:16:35.845 --> 00:16:39.785
+drama quero detalhar os 3 tipos de anomalias
+
+00:16:40.885 --> 00:16:44.885
+porque a diferença entre elas muda completamente o
+
+00:16:44.885 --> 00:16:49.319
+que você faz quando o modelo detecta 1
+
+00:16:49.660 --> 00:16:54.579
+anomalia de tendência essa anomalia exige mudança de
+
+00:16:54.579 --> 00:16:58.740
+processo não intervenção pontual se o líder time
+
+00:16:58.740 --> 00:17:02.519
+está subindo semana após semana corrigir 1 Blocker
+
+00:17:03.060 --> 00:17:07.445
+específico não resolve o problema é sistêmico working
+
+00:17:07.505 --> 00:17:12.725
+progress excessivo histórias mal refinadas entrando no Sprint
+
+00:17:13.105 --> 00:17:18.130
+ou capacidade sobrecarregada com suporte à produção a
+
+00:17:18.130 --> 00:17:21.730
+resposta é 1 mudança de processo revisar o
+
+00:17:21.730 --> 00:17:25.650
+definition of Red a implementar limite de 1
+
+00:17:25.650 --> 00:17:30.865
+working Pauling progress ou redistribuir alocação anomalia de
+
+00:17:30.865 --> 00:17:36.405
+Spike ela exige investigação da causa raiz imediata
+
+00:17:36.945 --> 00:17:39.985
+leite time dobrou numa Sprint não espere a
+
+00:17:39.985 --> 00:17:43.510
+próxima Abra o gira agora e veja quais
+
+00:17:43.510 --> 00:17:47.430
+histórias tiveram lide time Acima da média nessa
+
+00:17:47.430 --> 00:17:50.970
+Sprint quase sempre são 1 ou 2 histórias
+
+00:17:51.430 --> 00:17:55.715
+com causa específica bug difícil de reproduzir bloquear
+
+00:17:56.095 --> 00:17:59.554
+externo não comunicado ou escopo que acabou crescendo
+
+00:17:59.695 --> 00:18:03.455
+de maneira silenciosa anomalia de padrão é a
+
+00:18:03.455 --> 00:18:05.794
+mais valiosa e a mais rara de detectar
+
+00:18:06.255 --> 00:18:09.235
+manualmente se toda Sprint tem histórias de integração
+
+00:18:09.649 --> 00:18:12.529
+o lide time sob 30 por 100 você
+
+00:18:12.529 --> 00:18:15.269
+tem 1 padrão que exige 1 decisão estrutural
+
+00:18:15.649 --> 00:18:18.529
+o padrão só fica visível quando você tem
+
+00:18:18.529 --> 00:18:21.649
+pelo menos 4 sprints de dados históricos e
+
+00:18:21.649 --> 00:18:25.925
+alguém analisando de forma sistemática aí a faz
+
+00:18:25.925 --> 00:18:30.965
+essa análise em segundos com risk monitor o
+
+00:18:30.965 --> 00:18:34.325
+alerta da Sprint 2 seria lide time subiu
+
+00:18:34.325 --> 00:18:37.920
+14 por 100 em relação ao base line.
+
+00:18:37.920 --> 00:18:41.040
+Taxa de mudança de escopo aumentou em 2
+
+00:18:41.040 --> 00:18:46.500
+histórias. Revisar o Working progress e identificar histórias
+
+00:18:46.800 --> 00:18:51.805
+com requisito instável antes de comprometer capacidade da
+
+00:18:51.805 --> 00:18:55.005
+sprint 3. 1 linha de alerta antes de
+
+00:18:55.005 --> 00:18:58.925
+o problema virar 1 conversa difícil com o
+
+00:18:58.925 --> 00:19:02.285
+cliente. Com o material desse módulo, estou deixando
+
+00:19:02.285 --> 00:19:07.460
+para vocês 1 arquivo, o o exemplo.csv e
+
+00:19:07.460 --> 00:19:10.420
+você pode utilizar como base para fazer os
+
+00:19:10.420 --> 00:19:13.700
+seus testes para demo do próximo vídeo Você
+
+00:19:13.700 --> 00:19:16.420
+vai precisar de 1 esporte de dados do
+
+00:19:16.420 --> 00:19:19.275
+gira Então você vai em reports lá no
+
+00:19:19.275 --> 00:19:22.155
+seu projeto você vai exportar os dados de
+
+00:19:22.155 --> 00:19:25.215
+leite time sai com o time das últimas
+
+00:19:25.355 --> 00:19:28.475
+3 a 4 sprints em csv e se
+
+00:19:28.475 --> 00:19:32.340
+você não configurou gira ou esse arquivo nos
+
+00:19:32.800 --> 00:19:36.480
+materiais tem dados fictícios Desse nosso projeto da
+
+00:19:36.480 --> 00:19:40.320
+hautwise agora em tela tenho também o nosso
+
+00:19:40.320 --> 00:19:43.300
+prompt que vai ser utilizado como System prompt
+
+00:19:43.600 --> 00:19:46.320
+para essa atividade de e aí Ops de
+
+00:19:46.320 --> 00:19:49.625
+projeto o prompt de risk monitor esse arquivo
+
+00:19:49.625 --> 00:19:53.725
+risk monitor prompt. MD nos materiais tem 3
+
+00:19:54.265 --> 00:19:57.465
+sessões a 1º delas são aí os dados
+
+00:19:57.465 --> 00:20:00.325
+de métricas Então você vai colar o CSV
+
+00:20:00.425 --> 00:20:02.880
+ou resumir as métricas aqui nesse espaço são
+
+00:20:02.960 --> 00:20:06.160
+as métricas das últimas sprints em texto 2º
+
+00:20:06.160 --> 00:20:08.240
+você vai ter de configurar os limites de
+
+00:20:08.240 --> 00:20:10.320
+alerta Então você vai definir o que é
+
+00:20:10.320 --> 00:20:13.920
+considerado anomalia para o seu contexto exemplo leite
+
+00:20:13.920 --> 00:20:16.720
+time aumentando mais de 20 por 100 em
+
+00:20:16.720 --> 00:20:20.924
+2 sprints consecutivas taxa de bugs abertos superando
+
+00:20:21.865 --> 00:20:24.904
+resolvidos por 3 dias 3º o contexto do
+
+00:20:24.904 --> 00:20:29.304
+projeto a Sprint atual histórias em andamento e
+
+00:20:29.304 --> 00:20:34.170
+também dependências críticas com essas informações o modelo
+
+00:20:34.170 --> 00:20:37.630
+vai fazer 2 coisas essencialmente vai identificar anomalias
+
+00:20:38.010 --> 00:20:41.470
+nos dados históricos e vai classificar o risco
+
+00:20:41.610 --> 00:20:45.015
+atual por componente ou por tipo de história
+
+00:20:45.175 --> 00:20:49.175
+o output é 1 cockpit de riscos 1
+
+00:20:49.175 --> 00:20:52.935
+tabela de componentes com status de saúde verde
+
+00:20:52.935 --> 00:20:57.175
+amarelo ou vermelho e 1 sessão de alertas
+
+00:20:57.175 --> 00:21:00.080
+com raciocínio por trás de cada sinal que
+
+00:21:00.080 --> 00:21:03.600
+fora identificar isso aqui pessoal se conecta muito
+
+00:21:03.600 --> 00:21:06.260
+bem com a teoria de risco atual então
+
+00:21:07.120 --> 00:21:10.160
+construir aqui para vocês mas também é muito
+
+00:21:10.160 --> 00:21:12.320
+parecido com o que existe na literatura quando
+
+00:21:12.320 --> 00:21:14.945
+a gente começa a falar de pegar notificação
+
+00:21:14.945 --> 00:21:18.545
+pegar o alerta e trabalhar em mitigação então
+
+00:21:18.545 --> 00:21:21.425
+o risk monitor ele gera o alerta mas
+
+00:21:21.425 --> 00:21:24.705
+o que acontece depois existe 1 ciclo de
+
+00:21:24.705 --> 00:21:27.549
+vida do risco que precisa ser gerenciado e
+
+00:21:27.549 --> 00:21:31.630
+sem 1 processo explícito alertas viram ruído o
+
+00:21:31.630 --> 00:21:34.990
+time começa a ignorar notificações porque ninguém fez
+
+00:21:34.990 --> 00:21:38.210
+nada com as últimas 5 fase 1 triagem
+
+00:21:38.524 --> 00:21:41.424
+quando o alerta chega a 1º pergunta é
+
+00:21:41.485 --> 00:21:44.605
+esse risco é real ou é artefato dos
+
+00:21:44.605 --> 00:21:47.644
+dados 1 Spike de lead time pode ser
+
+00:21:47.644 --> 00:21:51.345
+causado por 1 feriado por 1 história atipicamente
+
+00:21:52.044 --> 00:21:56.049
+complexa ou por 1 problema estrutural. A triagem
+
+00:21:56.269 --> 00:21:59.389
+é 1 análise de 2 minutos. Olhar os
+
+00:21:59.389 --> 00:22:02.509
+dados que geraram 1 alerta e decidir se
+
+00:22:02.509 --> 00:22:06.445
+o risco precisa de ação ou de watchlist
+
+00:22:06.905 --> 00:22:10.265
+aí a pode ajudar na triagem passando o
+
+00:22:10.265 --> 00:22:13.165
+contexto dos dados para o modelo e pedindo
+
+00:22:13.545 --> 00:22:18.789
+1 análise de causa provável fase 2 resposta.
+
+00:22:18.789 --> 00:22:21.509
+Se o risco é real, ele precisa de
+
+00:22:21.509 --> 00:22:24.389
+1 ouner, de 1 dono, e 1 plano
+
+00:22:24.389 --> 00:22:28.330
+de mitigação. O ouner não precisa resolver o
+
+00:22:28.470 --> 00:22:32.395
+problema, precisa acompanhar o plano de mitigação. Pode
+
+00:22:32.395 --> 00:22:36.015
+ser simples como monitorar por mais 2 dias
+
+00:22:36.075 --> 00:22:39.695
+antes de escalar conversar com o Tecleide sobre
+
+00:22:39.995 --> 00:22:43.595
+1 dependência de hardware antecipar a discussão de
+
+00:22:43.595 --> 00:22:47.070
+hardware para a próxima dele a resposta ela
+
+00:22:47.070 --> 00:22:50.289
+pode ser proporcional na e deve ser proporcional
+
+00:22:50.429 --> 00:22:53.090
+a risco ela acaba sendo muito mais valiosa
+
+00:22:53.309 --> 00:22:57.570
+do que 1 resposta perfeita fase 3 monitoração
+
+00:22:58.590 --> 00:23:02.284
+após a resposta o risco continua no radar
+
+00:23:02.664 --> 00:23:05.325
+até que a métrica volte ao base Line
+
+00:23:05.625 --> 00:23:09.225
+ou seja formalmente aceito o risco de lead
+
+00:23:09.225 --> 00:23:12.605
+time que permanece elevado por 3 sprints seguidas
+
+00:23:12.940 --> 00:23:16.240
+precisa ser escalado para 1 discussão de capacity
+
+00:23:16.860 --> 00:23:20.220
+o risco que se resolveu sozinho após a
+
+00:23:20.220 --> 00:23:23.900
+próxima sprint pode ser fechado o risk monitor
+
+00:23:23.900 --> 00:23:29.575
+rastreia automaticamente a evolução da métrica associada ao
+
+00:23:29.715 --> 00:23:33.795
+risco. Fase 4, fechamento e aprendizado. Quando o
+
+00:23:33.795 --> 00:23:37.495
+risco é resolvido, você documenta o que funcionou.
+
+00:23:37.955 --> 00:23:41.740
+Não precisa ser 1 documento formal 1 parágrafo
+
+00:23:41.960 --> 00:23:45.580
+na retrospectiva basta risco de dependência de hardware
+
+00:23:46.120 --> 00:23:49.659
+resolvido com antecipação da cotação em 2 semanas
+
+00:23:50.120 --> 00:23:53.980
+esse registro calibra o modelo nas próximas sprints
+
+00:23:54.154 --> 00:23:57.674
+o mesmo tipo de risco em projetos similares
+
+00:23:57.674 --> 00:24:00.394
+vai ter 1 resposta mais rápida porque o
+
+00:24:00.394 --> 00:24:03.355
+time já sabe o que fazer o ciclo
+
+00:24:03.355 --> 00:24:06.414
+de vida do Risco transforma o risk monitor
+
+00:24:06.940 --> 00:24:09.660
+de 1 sistema de alerta e 1 sistema
+
+00:24:09.660 --> 00:24:13.920
+de governança de projetos a diferença é essa
+
+00:24:13.980 --> 00:24:18.860
+o alerta informa governança gera ação e Ação
+
+00:24:18.860 --> 00:24:21.280
+é o que diferencia o projeto que entrega
+
+00:24:21.525 --> 00:24:25.845
+do projeto que apenas monitora enquanto escorrega para
+
+00:24:25.845 --> 00:24:29.845
+fora dos prazos. No próximo vídeo nós veremos
+
+00:24:29.845 --> 00:24:32.405
+então a Demo com os dados do nosso
+
+00:24:32.405 --> 00:24:38.200
+projeto identificando 2 riscos reais nos dados a
+
+00:24:38.200 --> 00:24:41.320
+geração automática de 1 plano de mitigação para
+
+00:24:41.320 --> 00:24:43.639
+cada 1 e antes disso você vai abrir
+
+00:24:43.639 --> 00:24:46.860
+o CSV de dados nos materiais e identificar
+
+00:24:47.255 --> 00:24:51.015
+qual das 4 métricas você monitoraria 1º no
+
+00:24:51.015 --> 00:24:54.615
+seu projeto e porque para o próximo vídeo
+
+00:24:54.615 --> 00:24:58.395
+tenha o estúdio aberto com o isk monitor
+
+00:24:58.455 --> 00:25:01.675
+prompt como System prompt e o csv de
+
+00:25:01.895 --> 00:25:05.870
+dados carregados Eu sou Airton Lopes, vida longa
+
+00:25:05.870 --> 00:25:09.010
+e próspera. Te vejo no próximo vídeo.

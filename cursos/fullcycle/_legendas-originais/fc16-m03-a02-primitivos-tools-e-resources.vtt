@@ -1,0 +1,962 @@
+WEBVTT
+
+1
+00:00:00.370 --> 00:00:06.030
+Fala galera, beleza? Sejam bem-vindos à nossa próxima aula. Então, vamos lá,
+
+2
+00:00:06.070 --> 00:00:09.250
+vamos relembrar. Na aula passada a gente fez o quê? A gente definiu...
+
+3
+00:00:09.680 --> 00:00:11.700
+Quais são os personagens aqui da nossa história,
+
+4
+00:00:11.840 --> 00:00:13.200
+do joguinho que a gente está jogando aqui.
+
+5
+00:00:13.260 --> 00:00:14.880
+Então a gente colocou no tabuleiro aqui o host,
+
+6
+00:00:15.020 --> 00:00:16.660
+o client e o server, beleza?
+
+7
+00:00:17.020 --> 00:00:19.660
+Então eu expliquei para vocês mais ou menos como é que eles funcionam,
+
+8
+00:00:19.700 --> 00:00:23.280
+o que cada um faz, responsabilidades e assim por diante.
+
+9
+00:00:23.760 --> 00:00:26.200
+Agora que a gente já está com essas peças aqui no tabuleiro,
+
+10
+00:00:26.240 --> 00:00:30.060
+a gente precisa definir o que elas vão usar de vocabulário para conversar.
+
+11
+00:00:30.600 --> 00:00:33.140
+Então no desenvolvimento que a gente tem aqui de A tradicional,
+
+12
+00:00:33.380 --> 00:00:37.280
+a gente costuma fazer o quê? A gente pensa tudo como string, certo?
+
+13
+00:00:37.760 --> 00:00:40.880
+Então normalmente a gente pensa em um prompt, em uma string solta,
+
+14
+00:00:40.900 --> 00:00:44.880
+mas quando a gente está falando de um sistema que é escalável, já não dá para pensar assim.
+
+15
+00:00:45.100 --> 00:00:47.660
+A gente precisa ser um pouco mais estratégico, a gente precisa subir o nível.
+
+16
+00:00:48.040 --> 00:00:52.260
+E daí quando a gente está falando do modelo de context protocol,
+
+17
+00:00:52.620 --> 00:00:55.900
+a gente passa não só de texto de um lado para o outro,
+
+18
+00:00:55.960 --> 00:00:57.880
+mas a gente começa a trabalhar com os primitivos
+
+19
+00:00:57.880 --> 00:00:59.580
+que a gente vai aprender um pouquinho aqui.
+
+20
+00:00:59.700 --> 00:01:00.860
+Então os primitivos do MCP.
+
+21
+00:01:01.480 --> 00:01:07.400
+Antes de entender os primitivos, a gente precisa entender... Para que eles servem?
+
+22
+00:01:07.460 --> 00:01:10.720
+Eles são, no final das contas, uma unidade básica de troca de informação.
+
+23
+00:01:11.400 --> 00:01:13.680
+Então, a gente está falando, por isso que ele é chamado de primitivo,
+
+24
+00:01:13.740 --> 00:01:16.000
+porque ele é aquela estrutura mais primitiva,
+
+25
+00:01:16.000 --> 00:01:17.440
+mais básica de troca de informação,
+
+26
+00:01:17.680 --> 00:01:22.240
+que vai ser usada para a troca de informação do cérebro com o mundo real.
+
+27
+00:01:22.960 --> 00:01:26.540
+É a diferença entre você enviar um bilhete
+
+28
+00:01:26.540 --> 00:01:29.900
+desorganizado e você entregar um contrato assinado,
+
+29
+00:01:29.920 --> 00:01:32.520
+tipado e assim por diante. Essa é a ideia, tá bom?
+
+30
+00:01:33.500 --> 00:01:35.940
+Qual é a ideia que a gente tem para resolver aqui?
+
+31
+00:01:36.000 --> 00:01:39.940
+Qual é o conceito da anatomia da operação que a gente vai trabalhar?
+
+32
+00:01:41.210 --> 00:01:45.890
+Vamos voltar para facilitar a visualização a nossa analogia
+
+33
+00:01:45.890 --> 00:01:47.910
+principal que a gente falou na última aula.
+
+34
+00:01:48.030 --> 00:01:50.510
+Se o host é o comandante que está tomando as
+
+35
+00:01:50.510 --> 00:01:54.110
+decisões e o server está sendo a força bruta,
+
+36
+00:01:54.110 --> 00:01:55.570
+o músculo que faz a coisa,
+
+37
+00:01:55.790 --> 00:01:58.370
+o primitivo aqui vai ser a ferramenta de trabalho que
+
+38
+00:01:58.370 --> 00:02:01.070
+eles vão usar para fazer a coisa acontecer.
+
+39
+00:02:01.740 --> 00:02:04.760
+Os documentos de consulta que eles trocam entre si e assim por diante.
+
+40
+00:02:04.880 --> 00:02:06.460
+Então hoje, nessa aula,
+
+41
+00:02:06.540 --> 00:02:09.240
+a gente vai focar nos dois pilares que vão sustentar 90%
+
+42
+00:02:09.240 --> 00:02:11.380
+da implementação que a gente tem de IA.
+
+43
+00:02:11.620 --> 00:02:14.220
+Os tools, que são as ferramentas, e os resources,
+
+44
+00:02:14.440 --> 00:02:16.220
+que são os recursos que a gente tem para trabalhar.
+
+45
+00:02:16.760 --> 00:02:19.500
+As tools, elas são a mão do seu sistema. Pensa assim,
+
+46
+00:02:19.540 --> 00:02:23.540
+o jeito mais fácil de entender é que as tools são as mãos do seu sistema.
+
+47
+00:02:23.720 --> 00:02:27.200
+Elas vão agir, alterar o estado e executar funções. Então,
+
+48
+00:02:27.200 --> 00:02:29.700
+é o que está fazendo as coisas, beleza? E os resources,
+
+49
+00:02:30.100 --> 00:02:33.640
+eles são os olhos do seu sistema. Eles vão prover ali a visão de contexto,
+
+50
+00:02:33.860 --> 00:02:37.980
+dado bruto, para que a decisão seja tomada com mais precisão.
+
+51
+00:02:38.120 --> 00:02:41.220
+Então, ali você vai ter toda a organização para você
+
+52
+00:02:41.220 --> 00:02:44.240
+conseguir tomar a melhor decisão e você conseguir fazer...
+
+53
+00:02:44.800 --> 00:02:47.180
+com que as suas mãos façam as coisas certas.
+
+54
+00:02:47.180 --> 00:02:48.860
+No final das contas, é isso que a gente está falando.
+
+55
+00:02:49.140 --> 00:02:51.980
+Sem essa distinção clara, o que você pode fazer?
+
+56
+00:02:52.060 --> 00:02:54.020
+Você pode acabar, ao invés de construir um agente,
+
+57
+00:02:54.080 --> 00:02:56.340
+você vai construir ali um script que vai chutar o que ele
+
+58
+00:02:56.340 --> 00:02:58.840
+tem que fazer e vai fazer o melhor que ele pode.
+
+59
+00:02:59.060 --> 00:03:00.360
+Então não vai estar organizado,
+
+60
+00:03:00.360 --> 00:03:01.700
+escalável e assim por diante.
+
+61
+00:03:01.800 --> 00:03:05.600
+Essa é a diferença de fazer um promptzinho e fazer um sistema agêntico.
+
+62
+00:03:05.720 --> 00:03:08.520
+Então aqui que mora o segredo da coisa, tá?
+
+63
+00:03:09.160 --> 00:03:11.800
+Então... O que a gente precisa pensar agora é que
+
+64
+00:03:11.800 --> 00:03:14.640
+você não pode usar a ferramenta para tudo.
+
+65
+00:03:14.820 --> 00:03:17.960
+Você vai começar a pensar em como você trabalha
+
+66
+00:03:17.960 --> 00:03:19.800
+utilizando essa estratégia que eu te falei.
+
+67
+00:03:20.260 --> 00:03:24.120
+Então, muito desenvolvedor comete um erro de achar que
+
+68
+00:03:24.120 --> 00:03:26.600
+tudo vai ser resolvido com a ferramenta. Ah,
+
+69
+00:03:26.640 --> 00:03:30.100
+eu preciso de um log, crio uma ferramenta. Preciso consultar um esquema, crio uma ferramenta.
+
+70
+00:03:30.700 --> 00:03:33.760
+Para tudo, crio uma ferramenta. Então, quando a gente está falando disso,
+
+71
+00:03:34.000 --> 00:03:37.760
+a ideia é a gente parar de fazer isso e a gente pensar como arquitetura.
+
+72
+00:03:38.150 --> 00:03:43.270
+Como que você vai entender a diferença entre constar um estado e executar uma ação? Então,
+
+73
+00:03:43.310 --> 00:03:47.470
+a grande diferença aqui. Quando você transforma a leitura de dado em uma ferramenta,
+
+74
+00:03:47.630 --> 00:03:50.550
+você está obrigando o modelo ali a raciocinar sobre o
+
+75
+00:03:50.550 --> 00:03:52.290
+que ele deve chamar ou não para aquela função.
+
+76
+00:03:52.610 --> 00:03:55.670
+Isso vai gerar dois problemas em produção. Um deles,
+
+77
+00:03:55.870 --> 00:03:58.710
+aumento de alucinação, para quem já fez isso, já viu acontecendo,
+
+78
+00:03:59.110 --> 00:04:02.210
+você dá as opções ali de execução,
+
+79
+00:04:02.410 --> 00:04:05.750
+mas ele não precisava executar, ele só precisava ler aquele negócio.
+
+80
+00:04:06.500 --> 00:04:07.860
+Outra coisa é o desperdício de token.
+
+81
+00:04:08.140 --> 00:04:11.100
+Cada definição de ferramenta vai acabar consumindo uma
+
+82
+00:04:11.100 --> 00:04:13.260
+janela de contexto gigante e agressiva aqui.
+
+83
+00:04:13.640 --> 00:04:15.960
+Isso eu estou falando para você construir agentes no seu sistema,
+
+84
+00:04:16.000 --> 00:04:18.700
+mas se você está construindo agentes copilotos também vai te atrapalhar.
+
+85
+00:04:18.800 --> 00:04:21.280
+Ter essa organização também ajuda muito, tá gente?
+
+86
+00:04:21.680 --> 00:04:25.320
+Então essa distinção aqui semântica que a gente está discutindo
+
+87
+00:04:25.320 --> 00:04:27.180
+é o que a gente vai aprender nessa aula,
+
+88
+00:04:27.280 --> 00:04:30.180
+beleza? Vamos em frente, vamos começar a aprender um pouco mais sobre isso.
+
+89
+00:04:30.280 --> 00:04:32.960
+Então vamos começar imaginando que você está em uma biblioteca.
+
+90
+00:04:33.430 --> 00:04:37.150
+E antes de você começar a tomar a decisão, fazer qualquer coisa,
+
+91
+00:04:37.190 --> 00:04:39.690
+você precisa consultar quais são os livros na
+
+92
+00:04:39.690 --> 00:04:41.230
+prateleira que fazem sentido para você.
+
+93
+00:04:41.810 --> 00:04:46.710
+Quando a gente está falando do MCP, os resources são esses livros, tá? Então,
+
+94
+00:04:46.790 --> 00:04:51.110
+eles são, por definição, os dados que o seu servidor está dando para você,
+
+95
+00:04:51.190 --> 00:04:54.750
+exclusivamente para que a IA possa ler ali e
+
+96
+00:04:54.750 --> 00:04:58.990
+pensar nele como conteúdo que vai ser consultado na aplicação, beleza?
+
+97
+00:05:00.460 --> 00:05:03.420
+Pode ser um arquivo de log que acabou de ser gerado ali,
+
+98
+00:05:03.500 --> 00:05:04.840
+pode ser um arquivo de configuração,
+
+99
+00:05:04.860 --> 00:05:09.280
+um .env, pode ser uma tabela de preço dinâmica que muda a cada hora,
+
+100
+00:05:09.420 --> 00:05:10.680
+pode ser tudo isso.
+
+101
+00:05:11.320 --> 00:05:13.140
+Diferente de uma função que você chama,
+
+102
+00:05:13.600 --> 00:05:17.920
+O resource vai estar lá e ele é passivo, ele não é ativo.
+
+103
+00:05:18.180 --> 00:05:21.060
+Ele serve para fornecer para você a base de
+
+104
+00:05:21.060 --> 00:05:22.940
+conhecimento que você vai precisar para trabalhar.
+
+105
+00:05:23.500 --> 00:05:24.680
+Essa é a grande diferença.
+
+106
+00:05:25.500 --> 00:05:30.960
+O modelo não precisa adivinhar e daí você corre menos risco dele alucinar também. Então,
+
+107
+00:05:30.980 --> 00:05:33.140
+aqui a gente está falando de uma base
+
+108
+00:05:33.140 --> 00:05:35.700
+controlada para você conseguir buscar informações.
+
+109
+00:05:37.730 --> 00:05:39.810
+Antes da gente dar o próximo passo,
+
+110
+00:05:39.950 --> 00:05:44.090
+vamos falar um pouquinho da semântica da URI, tá bom? Então,
+
+111
+00:05:44.110 --> 00:05:46.370
+a gente vai falar um pouquinho desse assunto que é super importante.
+
+112
+00:05:46.690 --> 00:05:50.570
+O que é URI? URI é Uniform Resource Identifier, beleza?
+
+113
+00:05:51.510 --> 00:05:56.070
+Então imagina que como arquiteto a gente acaba gostando pra caramba de padrões,
+
+114
+00:05:56.150 --> 00:05:59.350
+né? Então aqui que está a elegância do MCP.
+
+115
+00:05:59.550 --> 00:06:06.290
+Todo resource vai ser identificado através de uma URI, ou seja, de um identificador.
+
+116
+00:06:06.610 --> 00:06:10.130
+Um identificador uniforme que vai ajudar você a
+
+117
+00:06:10.130 --> 00:06:11.150
+entender do que a gente está falando.
+
+118
+00:06:11.740 --> 00:06:15.420
+Então a gente não está falando aqui de caminhos aleatórios de arquivo.
+
+119
+00:06:15.480 --> 00:06:18.100
+A gente está falando de identificador estruturado.
+
+120
+00:06:18.460 --> 00:06:20.960
+Por exemplo, um Postgres ou um Database ali,
+
+121
+00:06:21.020 --> 00:06:25.660
+etc., para a gente conseguir achar cada um desses pontos, tá bom?
+
+122
+00:06:25.860 --> 00:06:29.680
+Por que é um divisor de águas? Porque com essa URI,
+
+123
+00:06:29.740 --> 00:06:34.140
+a gente consegue carregar a semântica por trás disso. Quando o modelo de ar,
+
+124
+00:06:34.200 --> 00:06:35.740
+ele vê a estrutura que a gente tem,
+
+125
+00:06:35.840 --> 00:06:38.660
+ele entende imediatamente qual é a hierarquia e a
+
+126
+00:06:38.660 --> 00:06:41.320
+localização do dado que ele está precisando,
+
+127
+00:06:41.380 --> 00:06:46.060
+e ele sabe que Customers está dentro da Database,
+
+128
+00:06:46.060 --> 00:06:48.810
+por exemplo. Então, ele consegue achar isso. Então,
+
+129
+00:06:48.850 --> 00:06:51.290
+isso vai permitir que o modelo fique navegando ali pelos
+
+130
+00:06:51.290 --> 00:06:54.050
+dados de uma forma lógica e não alucinadamente,
+
+131
+00:06:54.110 --> 00:06:57.890
+de um jeito maluco, buscando do jeito que ele acha que tem que buscar.
+
+132
+00:06:58.050 --> 00:06:59.870
+Então, a gente traz lógica para essa execução.
+
+133
+00:07:00.150 --> 00:07:02.710
+Então, é como se fosse um desenvolvedor navegando,
+
+134
+00:07:02.790 --> 00:07:07.670
+mas com uma estrutura de diretório bem organizada ou com um indexador, um índice,
+
+135
+00:07:07.770 --> 00:07:11.290
+que consiga mostrar para ele onde está cada coisa. Então,
+
+136
+00:07:11.310 --> 00:07:13.690
+é o fim daquela confusão de onde está o quê.
+
+137
+00:07:14.330 --> 00:07:16.070
+Imagina uma mesa toda bagunçada.
+
+138
+00:07:16.370 --> 00:07:20.470
+Diferente de uma gaveta organizada ou de um arquivo organizado. Essa é a grande diferença.
+
+139
+00:07:21.790 --> 00:07:23.230
+Vamos fazer uma analogia, gente?
+
+140
+00:07:23.870 --> 00:07:26.090
+Imagina o GET, o protocolo GET.
+
+141
+00:07:26.870 --> 00:07:30.530
+Se a gente parar para pensar, para quem está acostumado com Web API,
+
+142
+00:07:30.790 --> 00:07:34.750
+REST, pensa no resource como se fosse um GET do protocolo.
+
+143
+00:07:34.750 --> 00:07:36.910
+Ele vai servir para leitura.
+
+144
+00:07:36.950 --> 00:07:39.430
+Ele vai fazer uma leitura e contextualização do que você precisa fazer.
+
+145
+00:07:39.850 --> 00:07:43.270
+É um modelo que não vai executar.
+
+146
+00:07:43.650 --> 00:07:47.410
+É um modelo... que ele consome para entender o mundo ao redor dele.
+
+147
+00:07:47.750 --> 00:07:50.450
+Se não tem alteração de estado no banco de dados,
+
+148
+00:07:50.690 --> 00:07:53.150
+não tem disparo de e-mail, por exemplo. Provavelmente,
+
+149
+00:07:53.150 --> 00:07:56.010
+o que você precisa é de um resource e não de um ato.
+
+150
+00:07:56.900 --> 00:08:00.380
+Quando a gente está falando disso tudo que a gente comentou até agora,
+
+151
+00:08:00.700 --> 00:08:03.540
+A gente precisa manter essa distinção limpa na sua arquitetura,
+
+152
+00:08:03.580 --> 00:08:07.320
+para garantir que a IA saiba quando ela está só observando o
+
+153
+00:08:07.320 --> 00:08:10.440
+ambiente e quando ela precisa de fato agir sobre o ambiente.
+
+154
+00:08:10.660 --> 00:08:12.840
+Essa é uma grande separação. Tá bom?
+
+155
+00:08:13.080 --> 00:08:15.120
+Deixa eu dar mais um exemplo prático para vocês.
+
+156
+00:08:15.990 --> 00:08:18.830
+Então, pense o seguinte. Um exemplo que eu acho matador aqui.
+
+157
+00:08:19.590 --> 00:08:22.430
+A gente usa muita ferramenta de produtividade, certo? Então,
+
+158
+00:08:22.450 --> 00:08:25.290
+imagina que você expôs ali todo o seu código fonte de
+
+159
+00:08:25.290 --> 00:08:28.870
+um repositório ali e o LLM pode folhear esse código.
+
+160
+00:08:29.030 --> 00:08:31.190
+Ele pode ler as classes, entender dependências,
+
+161
+00:08:31.190 --> 00:08:34.530
+mapear o projeto e assim por diante. Tudo isso consumindo via resource.
+
+162
+00:08:35.180 --> 00:08:37.120
+Então, antes de usar uma tool para realizar,
+
+163
+00:08:37.400 --> 00:08:41.420
+por exemplo, para fazer um refactoring de alguma coisa,
+
+164
+00:08:41.480 --> 00:08:44.020
+ou para abrir um pull request e assim por diante,
+
+165
+00:08:44.060 --> 00:08:48.790
+você dá visão à máquina antes de dar o comando de execução.
+
+166
+00:08:48.950 --> 00:08:52.030
+Então, agora você já consegue entender como é que você dá a
+
+167
+00:08:52.030 --> 00:08:55.450
+visão via resources para depois sim você usar as mãos,
+
+168
+00:08:55.450 --> 00:08:59.350
+como a gente comentou lá atrás, para fazer as execuções. Beleza? Bom,
+
+169
+00:08:59.410 --> 00:09:01.870
+pessoal, agora que a gente já falou um pouquinho dos resources,
+
+170
+00:09:02.030 --> 00:09:03.410
+vamos aprender um pouquinho, então,
+
+171
+00:09:03.490 --> 00:09:08.610
+como é que funciona as mãos do seu sistema, né? A gente falou ali dos olhos, então,
+
+172
+00:09:08.670 --> 00:09:12.850
+ele já consegue entender onde ele está localizado, qual o contexto dele.
+
+173
+00:09:12.930 --> 00:09:15.750
+Agora, vamos falar um pouquinho de como ele executa as coisas.
+
+174
+00:09:15.890 --> 00:09:19.850
+Então, a gente está falando aqui em como transformar a intenção,
+
+175
+00:09:19.850 --> 00:09:21.730
+certo? Do modelo em realidade.
+
+176
+00:09:22.310 --> 00:09:23.390
+Então, a gente está falando de como ele vai
+
+177
+00:09:23.390 --> 00:09:26.290
+executar algo para te entregar alguma coisa.
+
+178
+00:09:26.450 --> 00:09:27.870
+Quando a gente está falando de MCP,
+
+179
+00:09:27.990 --> 00:09:32.110
+a gente vai chamar as tools como se fosse um músculo,
+
+180
+00:09:32.150 --> 00:09:34.830
+e isso tem um motivo, elas são feitas para agir.
+
+181
+00:09:35.130 --> 00:09:41.430
+Enquanto o resource vai ser só para ver, para ler, etc., o tool faz, beleza? Então,
+
+182
+00:09:41.450 --> 00:09:44.610
+se você precisa que o modelo vá interagir com o sistema externo,
+
+183
+00:09:44.610 --> 00:09:46.430
+que ele faça, deixa eu ver,
+
+184
+00:09:46.490 --> 00:09:48.430
+um cálculo pesado, por exemplo, ele precisa...
+
+185
+00:09:48.890 --> 00:09:50.810
+fazer um cálculo complexo e assim por diante,
+
+186
+00:09:50.870 --> 00:09:56.830
+ou precisa alterar algum registro, ou você precisa, sei lá, calcular a ROI,
+
+187
+00:09:57.050 --> 00:09:58.930
+que você precisa ter uma regra clara e assim por diante,
+
+188
+00:09:59.010 --> 00:10:01.410
+você está indo para uma tool, certo?
+
+189
+00:10:02.130 --> 00:10:06.290
+Então, você já está saindo do contexto de resources e indo para um executável.
+
+190
+00:10:07.530 --> 00:10:11.030
+Então, beleza. Aqui, a conversa fica um pouco mais séria,
+
+191
+00:10:11.030 --> 00:10:14.550
+porque você precisa gerenciar na arquitetura do MCP.
+
+192
+00:10:15.370 --> 00:10:19.850
+Não apenas uma função de leitura, mas ela precisa ter um contrato mais rigoroso.
+
+193
+00:10:20.090 --> 00:10:23.530
+Então, o servidor anuncia para o host,
+
+194
+00:10:23.730 --> 00:10:28.370
+olha, eu possuo uma função, por exemplo, de mandar e-mail, um send e-mail da vida,
+
+195
+00:10:28.550 --> 00:10:31.130
+e ela precisa que você me mande alguns parâmetros.
+
+196
+00:10:31.290 --> 00:10:34.890
+Eu preciso saber para quem, preciso saber o subject,
+
+197
+00:10:35.270 --> 00:10:41.690
+preciso saber o body disso. Então, esse anúncio não é feito só em linguagem natural.
+
+198
+00:10:42.220 --> 00:10:45.740
+Ele acaba sendo feito em um esquema de JSON. Então,
+
+199
+00:10:45.760 --> 00:10:48.620
+a gente precisa ter um pouquinho disso para fazer a coisa funcionar.
+
+200
+00:10:48.860 --> 00:10:52.480
+Por que isso é tão importante? Porque quando a gente está falando do JSON,
+
+201
+00:10:52.780 --> 00:10:58.480
+O esquema vai garantir que a LLM... ela receba uma definição técnica precisa. Bom,
+
+202
+00:10:58.560 --> 00:11:01.120
+a gente sabe que uma LLM pode abrir ali a
+
+203
+00:11:01.120 --> 00:11:04.240
+sua linha de raciocínio e ir inventando coisas,
+
+204
+00:11:04.380 --> 00:11:06.620
+fazendo o que ela acha que faz mais sentido. Lógico,
+
+205
+00:11:06.640 --> 00:11:08.120
+você consegue controlar isso ali com o top P,
+
+206
+00:11:08.240 --> 00:11:12.100
+com o top K, mas aqui, quando a gente está falando da execução,
+
+207
+00:11:12.360 --> 00:11:15.780
+é legal você fechar isso. E quando você coloca um esquema do JSON,
+
+208
+00:11:16.060 --> 00:11:19.440
+você já deixa claro a definição técnica que é precisa,
+
+209
+00:11:19.520 --> 00:11:21.320
+ou seja, algo que você quer de forma mais...
+
+210
+00:11:22.550 --> 00:11:23.910
+determinística, vamos dizer dessa forma.
+
+211
+00:11:24.030 --> 00:11:27.610
+Ela sabe ali exatamente quais são os dados que ela precisa mandar.
+
+212
+00:11:27.930 --> 00:11:29.310
+Se são string, number,
+
+213
+00:11:29.690 --> 00:11:31.830
+se é booleano e assim por diante. Então,
+
+214
+00:11:31.850 --> 00:11:35.690
+quais são os campos que são obrigatórios para ela conseguir executar aquela tool.
+
+215
+00:11:36.220 --> 00:11:38.420
+Então, para a gente, isso significa ali,
+
+216
+00:11:38.520 --> 00:11:40.980
+a gente que está liderando tecnicamente ali no dia a dia,
+
+217
+00:11:40.980 --> 00:11:42.460
+a previsibilidade que você precisa.
+
+218
+00:11:42.640 --> 00:11:44.700
+Você vai conseguir definir uma interface ali do
+
+219
+00:11:44.700 --> 00:11:47.460
+modelo que é obrigatório ter respeito,
+
+220
+00:11:47.460 --> 00:11:50.060
+que ela não pode simplesmente sair quebrando para fazer
+
+221
+00:11:50.060 --> 00:11:53.660
+o que ela imaginar que faça sentido, tá? Então, é que a chamada,
+
+222
+00:11:53.660 --> 00:11:56.340
+ela consegue ser bem-sucedida quando a gente trabalha desse jeito.
+
+223
+00:11:57.240 --> 00:12:01.460
+Então, tá bom. Para facilitar o mapa mental ali com o que a gente já...
+
+224
+00:12:01.740 --> 00:12:04.340
+já conhece, de novo, eu sempre gosto de fazer esse paralelo,
+
+225
+00:12:04.380 --> 00:12:07.120
+pensa no mundo transacional que a gente tem ali de uma arquitetura,
+
+226
+00:12:07.120 --> 00:12:09.800
+uma web ali. Se o resource é o GET,
+
+227
+00:12:10.020 --> 00:12:13.220
+a tool é o POST, o PUT, o DELETE e assim por diante.
+
+228
+00:12:13.340 --> 00:12:16.680
+Então, é aquilo da nossa estrutura que está fazendo a alteração. Então,
+
+229
+00:12:16.700 --> 00:12:20.420
+a tool, ela vai ser como se fosse um transacional.
+
+230
+00:12:20.740 --> 00:12:26.000
+Ela existe para alterar o estado do sistema ou para realizar ali algum computing,
+
+231
+00:12:26.670 --> 00:12:30.090
+que vai fazer de forma ativa ali um resultado no output e assim por diante.
+
+232
+00:12:30.270 --> 00:12:34.210
+Ela não é passiva como a resource, ela é invocada,
+
+233
+00:12:34.330 --> 00:12:36.290
+algo acontece quando ela é chamada.
+
+234
+00:12:36.470 --> 00:12:40.430
+Então pode ser um e-mail que foi disparado, uma linha deletada no banco de dados,
+
+235
+00:12:40.770 --> 00:12:43.010
+um deploy que foi iniciado e assim por diante.
+
+236
+00:12:43.310 --> 00:12:48.470
+Então, na teoria ali, é a transição do que a gente
+
+237
+00:12:48.470 --> 00:12:53.310
+está dizendo que era até então um teórico para um contexto prático, para uma ação.
+
+238
+00:12:53.640 --> 00:12:59.280
+Então aqui basicamente é isso que separa os resources de tool e é por isso que
+
+239
+00:12:59.280 --> 00:13:02.740
+é importante a gente ter essa camada de separação
+
+240
+00:13:02.740 --> 00:13:05.280
+para você conseguir trabalhar da melhor forma possível.
+

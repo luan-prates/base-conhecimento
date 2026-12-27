@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:10.320
+Essa aula vai servir pra você criar suas
+
+00:00:10.320 --> 00:00:14.435
+próprias ou seja suas ferramentas ou funções menores
+
+00:00:14.435 --> 00:00:18.195
+não necessariamente 1 servidor mcp ainda mas que
+
+00:00:18.195 --> 00:00:20.515
+pode executar 1 tarefa específica e a tarefa
+
+00:00:20.515 --> 00:00:24.835
+específica vai ser traduzir csv para jason então
+
+00:00:24.835 --> 00:00:27.110
+a LLM vai continuar o processo ela já
+
+00:00:27.110 --> 00:00:29.870
+dividiu o conteúdo do arquivo ali em em
+
+00:00:29.870 --> 00:00:32.830
+1 saída jason e dessa saída jason ele
+
+00:00:32.830 --> 00:00:35.070
+vai chamar a nossa tool pra transformar em
+
+00:00:35.070 --> 00:00:37.950
+jason pra depois disso voltar lá pro mongo
+
+00:00:37.950 --> 00:00:40.030
+db e inserir os dados então isso aqui
+
+00:00:40.030 --> 00:00:43.045
+é muito importante pra que você entenda como
+
+00:00:43.045 --> 00:00:46.085
+criar suas próprias ferramentas e posteriormente como criar
+
+00:00:46.085 --> 00:00:48.405
+o seu servidor mcp Então bora lá pra
+
+00:00:48.405 --> 00:00:50.805
+começar eu continuo com o meu projeto rodando
+
+00:00:50.805 --> 00:00:52.644
+aqui né na mesma aula anterior o modo
+
+00:00:52.644 --> 00:00:54.245
+db tá de pé tá todo mundo de
+
+00:00:54.245 --> 00:00:56.860
+pé não tive qualquer alteração eu simplesmente vou
+
+00:00:56.860 --> 00:00:59.280
+fechar todo mundo aqui, e vou te mostrar
+
+00:00:59.420 --> 00:01:02.059
+o nosso CSV. Então aqui você pode ver
+
+00:01:02.059 --> 00:01:04.459
+a biblioteca, a gente já pode trabalhar com
+
+00:01:04.459 --> 00:01:06.300
+dados de texto, então a gente pode mandar
+
+00:01:06.300 --> 00:01:09.520
+o nosso CSV como texto pra ser convertido
+
+00:01:10.225 --> 00:01:12.785
+pra JSON posteriormente, é 1 biblioteca bastante usada
+
+00:01:12.785 --> 00:01:15.425
+aí pra gente trabalhar com dados sob demanda,
+
+00:01:15.425 --> 00:01:17.665
+com arquivos muito grandes em CSV também. Então
+
+00:01:17.665 --> 00:01:20.465
+vamos voltar pro editor, e vamos já olhar
+
+00:01:20.465 --> 00:01:22.590
+aqui, que eu já deixei a dependência pronta
+
+00:01:22.590 --> 00:01:24.830
+pra você trabalhar, então não precisa ter problema
+
+00:01:24.830 --> 00:01:27.710
+nenhum, é só restaurar essa dependência pra poder
+
+00:01:27.710 --> 00:01:31.710
+usála. E vamos já cair aí pra nossa
+
+00:01:31.710 --> 00:01:33.710
+tudo mão dB. Então no mão dB agora
+
+00:01:33.710 --> 00:01:35.870
+ele já recebe os dados com o texto,
+
+00:01:35.870 --> 00:01:37.070
+não é? A IA que estava fazendo esse
+
+00:01:37.070 --> 00:01:38.711
+trabalho, mas mas eu quero mostrar pra você
+
+00:01:38.711 --> 00:01:41.074
+como você cria essa tour do 0 pra
+
+00:01:41.074 --> 00:01:43.445
+poder fazer o parça e garantir o objeto.
+
+00:01:43.905 --> 00:01:46.325
+Vamos cair agora pra criação da nossa tour
+
+00:01:46.465 --> 00:01:51.605
+então, nomeia aí como CSV to JSON, tool.
+
+00:01:53.939 --> 00:01:55.780
+E aí, a gente já vai importar também
+
+00:01:55.780 --> 00:01:58.679
+a nossa ferramenta do próprio Lang Change JS,
+
+00:01:59.060 --> 00:02:01.299
+que a gente vai poder aí transformar a
+
+00:02:01.299 --> 00:02:03.560
+nossa tour e trabalhar com 1 tour customizada,
+
+00:02:03.700 --> 00:02:04.979
+pra você ter 1 ideia e poder usar
+
+00:02:04.979 --> 00:02:06.819
+nos outros. Então eu já vou procurar aqui
+
+00:02:06.819 --> 00:02:10.755
+qual que é, da dependência do aqui do
+
+00:02:11.614 --> 00:02:16.255
+não é essa, é só, to de dentro
+
+00:02:16.255 --> 00:02:20.595
+do nosso. Vamos importar também o nosso CSVejo,
+
+00:02:20.735 --> 00:02:23.795
+a biblioteca que já está instalada bonitinho aí.
+
+00:02:23.990 --> 00:02:26.250
+Já vamos dar o nome certinho pra ela.
+
+00:02:26.870 --> 00:02:28.870
+Em seguida, vamos importar também os, porque a
+
+00:02:28.870 --> 00:02:31.430
+gente vai ter que precisar aí usar a
+
+00:02:31.430 --> 00:02:34.390
+nossa validação, ou seja, o modelo de AI,
+
+00:02:34.390 --> 00:02:37.510
+vai sempre validar os parâmetros antes de tentar
+
+00:02:37.510 --> 00:02:39.270
+achar 1 nossa função, e garantir que está
+
+00:02:39.270 --> 00:02:41.805
+tudo certo. Desse objeto aí, assim como a
+
+00:02:41.805 --> 00:02:43.805
+gente já fez no MonoDB, é só exportar
+
+00:02:43.805 --> 00:02:46.305
+a função, e a gente vai também aí
+
+00:02:46.444 --> 00:02:49.004
+retornar o objeto do próprio Lancing and ABS,
+
+00:02:49.004 --> 00:02:51.885
+seguindo os padrões do Lancing and ABS. Então
+
+00:02:51.885 --> 00:02:53.245
+o primeiro de tudo a gente chama aquele
+
+00:02:53.245 --> 00:02:55.569
+tool, e ele recebe 2 parâmetros aí, ele
+
+00:02:55.569 --> 00:02:57.330
+recebe tanto a função, então a gente já
+
+00:02:57.330 --> 00:02:59.730
+pode criar a função, a gente vai receber
+
+00:02:59.730 --> 00:03:02.370
+o texto né do CSV, e retornar ele
+
+00:03:02.370 --> 00:03:05.970
+com o JSON posteriormente. Então eu vou criar
+
+00:03:05.970 --> 00:03:09.755
+só a assinatura por enquanto. E depois, a
+
+00:03:09.755 --> 00:03:11.515
+gente tem que também passar 1 objeto aí
+
+00:03:11.515 --> 00:03:12.875
+com as descrições né? Qual que é o
+
+00:03:12.875 --> 00:03:14.555
+nome da TOOL, qual que vai ser o
+
+00:03:14.555 --> 00:03:16.635
+tipo de validação, qual que é o esquema
+
+00:03:16.635 --> 00:03:18.235
+que a gente vai receber, e 1 breve
+
+00:03:18.235 --> 00:03:20.799
+descrição se a validação não passar que os
+
+00:03:20.799 --> 00:03:24.159
+modelos de IA tentem novamente acessálo e executar
+
+00:03:24.159 --> 00:03:27.360
+o objeto. Então primeiro de tudo eu vou
+
+00:03:27.360 --> 00:03:31.920
+dar 1 name aqui CSV to JSON. Vou
+
+00:03:31.920 --> 00:03:34.400
+passar 1 breve descrição né, pra que que,
+
+00:03:34.400 --> 00:03:36.075
+pra que que serve essa tua aí, pra
+
+00:03:36.235 --> 00:03:38.635
+que o modelo fique esperto e tente usar
+
+00:03:38.635 --> 00:03:40.394
+ele, não tente fazer nenhum tipo de conversão
+
+00:03:40.394 --> 00:03:42.894
+sozinho. Então vai ser 1 convert CSV to
+
+00:03:42.915 --> 00:03:46.394
+JSON Format, e eu vou passar o esquema.
+
+00:03:46.394 --> 00:03:48.875
+Então o esquema é muito importante, pra garantir
+
+00:03:48.875 --> 00:03:51.390
+que ele vai passar os dados corretamente, a
+
+00:03:51.390 --> 00:03:53.390
+gente não tem nenhum problema de validação. Então
+
+00:03:53.390 --> 00:03:55.070
+aí a gente vai ser somente o JSON
+
+00:03:55.070 --> 00:03:57.070
+Text, e aí você já sabe né? Passa
+
+00:03:57.070 --> 00:04:00.830
+o string, vamos passar 1 breve descrição aí
+
+00:04:00.830 --> 00:04:03.230
+no nosso desccribe, e vai ser simplesmente o
+
+00:04:03.230 --> 00:04:11.625
+nosso CSVdeira to beconverted to json formet. Perfeito.
+
+00:04:12.165 --> 00:04:15.125
+Aqui, na verdade, tem que ser dentro de
+
+00:04:15.125 --> 00:04:16.885
+1 chave, né? Porque é o segundo parâmetro
+
+00:04:16.885 --> 00:04:18.485
+aí é 1 outro objeto, que é o
+
+00:04:18.485 --> 00:04:22.110
+objeto de descrição aí da nossa tool. Então
+
+00:04:22.110 --> 00:04:25.250
+dá 1 formatadinha, já garante que está bonitão.
+
+00:04:27.790 --> 00:04:30.030
+Então nesse momento, a gente já sabe que
+
+00:04:30.030 --> 00:04:31.390
+o o objeto está certo e a gente
+
+00:04:31.390 --> 00:04:33.710
+já pode cair pra implementação. E agora agora
+
+00:04:33.710 --> 00:04:37.745
+a parte mais fácil né? Conte result, auight
+
+00:04:38.125 --> 00:04:43.425
+csv from string roggio t sv two jason
+
+00:04:43.885 --> 00:04:46.045
+from string e aí a gente passa o
+
+00:04:46.045 --> 00:04:50.460
+csv tag e eu posso até colocar 1
+
+00:04:50.460 --> 00:04:53.100
+logzinho né pra gente ver quantos itens ele
+
+00:04:53.100 --> 00:04:55.360
+está tentando converter aí ó então eu coloquei
+
+00:04:55.580 --> 00:04:57.340
+ah o nome da função que a gente
+
+00:04:57.340 --> 00:05:00.940
+está usando a conversão foi finalizada quantos itens
+
+00:05:00.940 --> 00:05:03.260
+teve e assim por diante só isso só
+
+00:05:03.260 --> 00:05:05.475
+isso mano por fim a gente só retorna
+
+00:05:05.475 --> 00:05:07.715
+ele como string né porque o nosso a
+
+00:05:07.715 --> 00:05:10.515
+nossa LM ela não entende objetos JavaScript né
+
+00:05:10.515 --> 00:05:13.955
+tudo para ela é basicamente 1 1 string
+
+00:05:13.955 --> 00:05:16.675
+lá dentro Então olha que interessante que a
+
+00:05:16.675 --> 00:05:18.340
+gente vai poder fazer a gente vai poder
+
+00:05:18.340 --> 00:05:21.700
+colocar 1 debulger aqui porque o landing internamente
+
+00:05:21.700 --> 00:05:23.860
+vai deixar a LM vai falar pra ele
+
+00:05:23.860 --> 00:05:26.660
+chamar essa função e essa função vai se
+
+00:05:26.660 --> 00:05:29.620
+executar então pode salvar e agora a gente
+
+00:05:29.620 --> 00:05:31.485
+volta pra nossa service e a gente só
+
+00:05:31.485 --> 00:05:34.225
+chama ele cara olha que fácil né cara
+
+00:05:34.685 --> 00:05:37.725
+nunca foi tão fácil fazer o seu próprio
+
+00:05:37.725 --> 00:05:41.165
+servidor aí de tools né então a mesma
+
+00:05:41.165 --> 00:05:45.190
+ideia eu vou colocar o get na verdade
+
+00:05:45.250 --> 00:05:47.650
+ele não é 1 mcp server né ele
+
+00:05:47.650 --> 00:05:50.930
+é 1 tool em sua realidade então vai
+
+00:05:50.930 --> 00:05:55.410
+ser o get csv to jason tool só
+
+00:05:55.410 --> 00:05:57.830
+garante que veio como ponto TS tá certinho
+
+00:05:58.035 --> 00:06:00.515
+é isso é isso mano eu vou fazer
+
+00:06:00.515 --> 00:06:02.355
+o seguinte eu vou salvar ele eu vou
+
+00:06:02.355 --> 00:06:03.955
+colocar 1 break Point ó o break Point
+
+00:06:03.955 --> 00:06:06.115
+já tá lá beleza então mano agora é
+
+00:06:06.115 --> 00:06:08.275
+só executar o projeto e ver se funciona
+
+00:06:08.275 --> 00:06:10.355
+antes de executar eu notei que eu escrevi
+
+00:06:10.355 --> 00:06:12.435
+1 palavra errada né cara tem 1 espaço
+
+00:06:12.435 --> 00:06:14.340
+antes do nome aqui ó com esse espaço
+
+00:06:14.340 --> 00:06:16.460
+aqui LLM não entende o que tá acontecendo
+
+00:06:16.460 --> 00:06:19.540
+Então eu vou simplesmente apagar ele salvar deixar
+
+00:06:19.540 --> 00:06:21.540
+o break Point aqui então eu vou reiniciar
+
+00:06:21.540 --> 00:06:25.080
+o meu serviço aqui e rodar como deve
+
+00:06:26.314 --> 00:06:27.675
+Então qual que é a ideia é a
+
+00:06:27.675 --> 00:06:30.155
+gente vê a llm chamando e parando no
+
+00:06:30.155 --> 00:06:32.074
+nosso debug né pra gente visualizar o que
+
+00:06:32.074 --> 00:06:34.574
+que a llm está passando pro nosso objeto
+
+00:06:34.634 --> 00:06:36.794
+isso é muito doido né cara porque não
+
+00:06:36.794 --> 00:06:39.694
+é simplesmente automático né ele tá simplesmente chamando
+
+00:06:39.754 --> 00:06:42.930
+ferramentas aí do nosso ambiente pacotes poderiam ser
+
+00:06:42.930 --> 00:06:46.470
+regras de negócio customizadas e assim por diante
+
+00:06:47.810 --> 00:06:52.849
+beleza passou dele ele limpou todas as os
+
+00:06:52.849 --> 00:06:54.770
+itens na base de dados né não tem
+
+00:06:54.770 --> 00:06:56.565
+nada e ó caiu no meu debug lá
+
+00:06:56.725 --> 00:06:58.645
+então se a gente olhar o csv text
+
+00:06:58.645 --> 00:07:02.005
+agora olha que bacana ó já veio certinho
+
+00:07:02.005 --> 00:07:05.125
+o csv se eu só dar 1 f10
+
+00:07:05.125 --> 00:07:06.725
+aí ó a gente pode ver o que
+
+00:07:06.725 --> 00:07:08.565
+que tem no nosso resulte ó que que
+
+00:07:08.565 --> 00:07:10.325
+tem no resulte aí agora ele é 1
+
+00:07:10.325 --> 00:07:14.780
+json bonitão simplesmente continua o processo posso até
+
+00:07:14.780 --> 00:07:16.699
+tirar o debulger daqui e o que que
+
+00:07:16.699 --> 00:07:19.280
+ele tá fazendo agora ele passou pro próximo
+
+00:07:19.580 --> 00:07:22.080
+estágio né ele tá usando a nossa biblioteca
+
+00:07:22.180 --> 00:07:25.180
+e agora ele vai chamar o objeto aí
+
+00:07:25.180 --> 00:07:28.235
+do nosso projeto então se você quer usar
+
+00:07:28.235 --> 00:07:30.395
+alguma tool que ainda não existe ou você
+
+00:07:30.395 --> 00:07:32.395
+quer criar ou quer usar alguma ferramenta da
+
+00:07:32.395 --> 00:07:34.955
+sua própria empresa, que que você pode fazer?
+
+00:07:34.955 --> 00:07:37.514
+Você pode criar 1 tool customizada, claro nesse
+
+00:07:37.514 --> 00:07:38.875
+modo ainda eu vou te mostrar como você
+
+00:07:38.875 --> 00:07:41.354
+cria 1 MCP do 0, mas repara para
+
+00:07:41.354 --> 00:07:43.860
+tarefas mais simples que eu quero simplesmente pegar
+
+00:07:43.860 --> 00:07:46.340
+o valor quero fazer 1 interferência no valor
+
+00:07:46.340 --> 00:07:48.820
+que tá vindo da llm eu posso vir
+
+00:07:48.820 --> 00:07:52.580
+aqui e obter esse resultado e retornar Então
+
+00:07:52.580 --> 00:07:54.660
+qual é o nosso próximo passo agora é
+
+00:07:54.660 --> 00:07:56.920
+o que ele está reclamando que o nosso
+
+00:07:57.155 --> 00:07:58.755
+file system ainda não existe né ela lhe
+
+00:07:58.755 --> 00:08:01.875
+deu alguns erros aí mas ele simplesmente falou
+
+00:08:01.875 --> 00:08:03.235
+cara eu não sei o que que é
+
+00:08:03.235 --> 00:08:05.255
+o file system eu não vou conseguir executar
+
+00:08:05.475 --> 00:08:08.515
+e ele parte pra cima beleza então vamos
+
+00:08:08.515 --> 00:08:09.815
+pro nosso próximo passo

@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.020
+Olá pessoal, tudo bem?
+
+2
+00:00:02.140 --> 00:00:07.860
+No vídeo anterior a gente evoluiu no nosso chat com o Reg para retornar... uma resposta,
+
+3
+00:00:07.980 --> 00:00:09.100
+fonte das informações,
+
+4
+00:00:09.480 --> 00:00:15.020
+e a gente também fez um sistema simples de debug para a gente conseguir ver.
+
+5
+00:00:15.300 --> 00:00:18.660
+Isso já colocou a gente num ponto bem melhor do que simplesmente
+
+6
+00:00:18.660 --> 00:00:21.400
+perguntar para o modelo e torcer para ele responder certo.
+
+7
+00:00:21.640 --> 00:00:24.080
+Agora a aplicação busca contexto, monta o prompt,
+
+8
+00:00:24.180 --> 00:00:28.100
+responde com base nos chunks e mostra de onde aquela resposta veio.
+
+9
+00:00:28.320 --> 00:00:32.160
+Mas agora vem uma parte importante. Mesmo com tudo isso funcionando,
+
+10
+00:00:32.260 --> 00:00:34.560
+o Reg ainda pode falhar.
+
+11
+00:00:34.910 --> 00:00:37.670
+E esse seja uma das coisas mais importantes para entender.
+
+12
+00:00:37.950 --> 00:00:42.090
+O Reg funcionar em uma demo não significa que ele está pronto para a produção.
+
+13
+00:00:42.490 --> 00:00:46.870
+Muitas vezes a aplicação responde, mostra a fonte, parece que tudo está certo,
+
+14
+00:00:46.890 --> 00:00:50.190
+mas o problema está escondido em alguma etapa anterior do pipeline.
+
+15
+00:00:50.610 --> 00:00:53.490
+O Reg simples costuma seguir aquele fluxo básico.
+
+16
+00:00:53.610 --> 00:00:55.290
+Pega o documento, quebra em chunks,
+
+17
+00:00:55.570 --> 00:00:59.090
+gera embed, salva no banco, busca os chunks mais parecidos,
+
+18
+00:00:59.250 --> 00:01:01.810
+manda para o modelo. E esse fluxo é bom para aprender.
+
+19
+00:01:02.030 --> 00:01:05.960
+Ele é ótimo para a gente construir a primeira... Mas no mundo real,
+
+20
+00:01:06.100 --> 00:01:09.380
+ele começa a mostrar um monte de limite rapidamente.
+
+21
+00:01:09.580 --> 00:01:12.440
+Um primeiro problema é chunk sem contexto.
+
+22
+00:01:12.800 --> 00:01:15.900
+Às vezes o trecho recuperado tem uma frase correta,
+
+23
+00:01:15.900 --> 00:01:19.100
+mas perdeu a informação que explicava aquela frase. Por exemplo,
+
+24
+00:01:19.220 --> 00:01:21.720
+o chunk diz que o tempo de resposta é de 30 minutos,
+
+25
+00:01:21.920 --> 00:01:26.480
+mas não diz se isso vale para o P1 ou para o P2 ou plano enterprise,
+
+26
+00:01:26.820 --> 00:01:31.820
+plano individual ou horário comercial. O modelo recebe um pedaço verdadeiro,
+
+27
+00:01:31.820 --> 00:01:35.350
+mas incompleto. E o pedaço verdadeiro, quando está fora de contexto,
+
+28
+00:01:35.530 --> 00:01:36.990
+pode gerar uma resposta errada.
+
+29
+00:01:37.270 --> 00:01:42.050
+Outro problema é que a busca vetorial pode falhar com termos exatos.
+
+30
+00:01:42.470 --> 00:01:45.450
+Embeddings são muito bons para a similaridade semântica.
+
+31
+00:01:45.610 --> 00:01:50.130
+Eles ajudam quando a pergunta usa palavras diferentes, mas tem o mesmo sentido.
+
+32
+00:01:50.470 --> 00:01:55.430
+Só que em muitos sistemas reais existem siglas, códigos, nomes de produto, versões,
+
+33
+00:01:55.550 --> 00:02:01.930
+identificadores e termos bem específicos. Como coisas como P1, SOC2, FC...
+
+34
+00:02:02.270 --> 00:02:07.930
+AI Cloud, versão tal, endpoint X, plano enterprise. Às vezes,
+
+35
+00:02:07.930 --> 00:02:13.690
+uma busca puramente semântica pode não dar o peso correto para esse tipo de termo.
+
+36
+00:02:13.690 --> 00:02:17.430
+Ele entende o assunto em geral, mas perde o detalhe exato.
+
+37
+00:02:17.530 --> 00:02:21.310
+Em Reg, perder o detalhe exato pode mudar a resposta.
+
+38
+00:02:21.900 --> 00:02:24.540
+Também existe o problema de documentos conflitantes.
+
+39
+00:02:24.720 --> 00:02:27.660
+Imagina que você tem uma política antiga e uma política nova.
+
+40
+00:02:27.900 --> 00:02:29.860
+As duas estão falando do mesmo assunto.
+
+41
+00:02:30.120 --> 00:02:33.500
+Se o pipeline não usa bem os metadados, a versão, o status,
+
+42
+00:02:33.720 --> 00:02:35.260
+o retrieval pode trazer as duas.
+
+43
+00:02:35.600 --> 00:02:38.480
+Aí o modelo recebe os dois contextos com regras diferentes
+
+44
+00:02:38.480 --> 00:02:41.420
+e tenta montar uma resposta no meio ali daquilo.
+
+45
+00:02:41.420 --> 00:02:43.560
+E o resultado pode parecer até razoável,
+
+46
+00:02:43.600 --> 00:02:47.340
+mas não vai representar necessariamente a regra oficial.
+
+47
+00:02:47.940 --> 00:02:51.400
+Um outro erro comum é o documento antigo vencer o documento novo.
+
+48
+00:02:51.600 --> 00:02:56.140
+Isso acontece porque o banco vetorial não sabe sozinho o que é mais atual,
+
+49
+00:02:56.380 --> 00:02:58.860
+o que está aprovado, o que está válido. Então,
+
+50
+00:02:58.900 --> 00:03:00.600
+ele só sabe calcular a proximidade.
+
+51
+00:03:00.740 --> 00:03:05.740
+Se o documento antigo estiver mais parecido semanticamente com o novo,
+
+52
+00:03:05.900 --> 00:03:09.540
+ele pode trazer essa resposta antes. Por isso, a versão,
+
+53
+00:03:09.820 --> 00:03:13.980
+os estágios e os filtros são muito importantes para trabalhar com confiabilidade.
+
+54
+00:03:14.580 --> 00:03:18.660
+E a gente também tem o caso da pergunta ambígua, tá?
+
+55
+00:03:18.780 --> 00:03:22.980
+O usuário pergunta como. Como funciona o suporte do plano da empresa?
+
+56
+00:03:23.400 --> 00:03:26.880
+Só que o plano da empresa pode significar o plano Enterprise,
+
+57
+00:03:27.200 --> 00:03:31.860
+o plano corporativo, contrato customizado ou qualquer outra coisa.
+
+58
+00:03:32.120 --> 00:03:35.200
+Se a aplicação não tiver contexto adicional do usuário
+
+59
+00:03:35.200 --> 00:03:37.660
+ou não fizer uma pergunta de esclarecimento,
+
+60
+00:03:38.040 --> 00:03:42.320
+ele pode buscar o documento errado e responder como se tivesse certo, tá?
+
+61
+00:03:42.820 --> 00:03:48.540
+E também, um outro ponto é que o retrieval pode trazer o contexto certo,
+
+62
+00:03:48.680 --> 00:03:52.960
+mas o modelo não usar direito. Isso acontece, por quê?
+
+63
+00:03:53.040 --> 00:03:55.580
+Porque às vezes o chunk correto está no prompt,
+
+64
+00:03:55.700 --> 00:03:59.780
+mas ele vem junto com outros chunks mais genéricos ou parecidos.
+
+65
+00:03:59.920 --> 00:04:03.220
+Então o modelo pode dar mais atenção ao trecho errado,
+
+66
+00:04:03.420 --> 00:04:08.520
+misturar informações ou responder de forma incompleta. Então não basta dizer,
+
+67
+00:04:08.640 --> 00:04:12.610
+o chunk certo apareceu no top key. A pergunta é,
+
+68
+00:04:12.690 --> 00:04:16.870
+ele apareceu em uma posição boa? Ele foi enviado de forma clara?
+
+69
+00:04:16.950 --> 00:04:19.250
+O prompt direcionou bem o uso daquele contexto?
+
+70
+00:04:19.770 --> 00:04:24.990
+E ainda existe um erro mais sutil. A fonte não sustenta a resposta.
+
+71
+00:04:25.390 --> 00:04:27.330
+A aplicação pode mostrar uma fonte,
+
+72
+00:04:27.330 --> 00:04:31.150
+mas aquela fonte só tem a relação com o tema ali,
+
+73
+00:04:31.230 --> 00:04:35.430
+sem realmente provar que aquilo tem uma conclusão da resposta.
+
+74
+00:04:35.850 --> 00:04:38.710
+Então, ou seja, ela tem relação, mas aquela...
+
+75
+00:04:38.980 --> 00:04:43.460
+Fonte, ela não fala assim, olha, a resposta é essa. 1 mais 1 é igual a 2.
+
+76
+00:04:43.700 --> 00:04:45.580
+Então, esse é um cuidado muito importante,
+
+77
+00:04:45.760 --> 00:04:48.600
+porque a fonte não pode ser apenas o documento parecido.
+
+78
+00:04:48.680 --> 00:04:52.200
+Ela deve ser o trecho que sustenta aquilo que foi dito. Então,
+
+79
+00:04:52.240 --> 00:04:55.520
+quando a gente fala que um REG simples falha, não é porque o REG é ruim.
+
+80
+00:04:55.700 --> 00:04:57.900
+É porque o REG é um pipeline com várias
+
+81
+00:04:57.900 --> 00:05:00.300
+decisões e cada decisão pode introduzir erro.
+
+82
+00:05:01.020 --> 00:05:03.280
+Pode falhar na ingestão, no chunking.
+
+83
+00:05:03.850 --> 00:05:08.690
+Nos metadados, na busca, na montagem do contexto, na geração,
+
+84
+00:05:08.750 --> 00:05:10.330
+falha no prompt, em tudo quanto é lugar.
+
+85
+00:05:10.590 --> 00:05:13.450
+E é por isso que um debug é tão importante no RAG,
+
+86
+00:05:13.530 --> 00:05:16.610
+porque a gente precisa conseguir olhar para a pergunta original,
+
+87
+00:05:16.990 --> 00:05:19.970
+para os filtros aplicados, para os chunks retornados,
+
+88
+00:05:20.030 --> 00:05:24.470
+para os scores, para o contexto enviado ao modelo e também para a resposta final.
+
+89
+00:05:24.970 --> 00:05:27.770
+Na próxima prática, na parte de prática que a gente vai fazer,
+
+90
+00:05:27.950 --> 00:05:32.050
+a gente vai pegar uma busca ruim de propósito e melhorar esse fluxo.
+
+91
+00:05:32.150 --> 00:05:33.590
+A ideia não é...
+
+92
+00:05:33.670 --> 00:05:34.810
+criar um REG perfeito,
+
+93
+00:05:34.830 --> 00:05:38.310
+mas mostrar como sair de um REG ingênuo e começar
+
+94
+00:05:38.310 --> 00:05:41.170
+a pensar em relevância com o texto do chunk,
+
+95
+00:05:41.390 --> 00:05:44.810
+metadados e busca ali mais controlada, fechou?
+

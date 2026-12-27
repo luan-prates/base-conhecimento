@@ -1,0 +1,882 @@
+WEBVTT
+
+1
+00:00:00.020 --> 00:00:05.080
+A gente volta aqui para o nosso slide,
+
+2
+00:00:05.380 --> 00:00:09.620
+que agora a gente vai fazer de fato o deploy do nosso Fault Injection MCP.
+
+3
+00:00:11.840 --> 00:00:15.680
+Tanto tudo atualizado lá, vamos fazer aqui o deploy do nosso Fault Injection MCP.
+
+4
+00:00:16.280 --> 00:00:18.740
+Esse deploy, eu vou fazer ele localmente,
+
+5
+00:00:18.800 --> 00:00:22.240
+localmente não, sem passar por pipeline nem nada,
+
+6
+00:00:22.400 --> 00:00:25.520
+igual a gente fez a nossa stack de observabilidade aqui.
+
+7
+00:00:27.010 --> 00:00:29.410
+Porém, a gente vai criar aqui dentro de referência,
+
+8
+00:00:29.430 --> 00:00:35.730
+vamos renomear essa pasta de K8S? Vamos lá, K8S é observability,
+
+9
+00:00:36.710 --> 00:00:43.470
+observability é obs, traço, web -wide. Vamos renomear ela, e a gente vai,
+
+10
+00:00:43.550 --> 00:00:47.130
+já tem uma pastinha aqui criada com o código do nosso MCP de Fault Injection,
+
+11
+00:00:47.570 --> 00:00:51.530
+e a gente vai colocar aqui dentro de referência a nossa Fault Injection,
+
+12
+00:00:51.890 --> 00:00:55.430
+beleza? O que temos aqui dentro da nossa Fault Injection?
+
+13
+00:00:56.090 --> 00:00:58.380
+Temos aqui... Dois arquivos de deploy.
+
+14
+00:00:59.780 --> 00:01:02.420
+Dois arquivos de deploy, não. Dois arquivos de manifesto Kubernetes.
+
+15
+00:01:02.800 --> 00:01:05.620
+Então, a gente tem aqui um deployment .yaml,
+
+16
+00:01:05.680 --> 00:01:07.760
+que já está todo preenchido.
+
+17
+00:01:07.900 --> 00:01:09.360
+Esse cara vai responder na porta
+
+18
+00:01:09.360 --> 00:01:16.240
+8000 dentro do nosso namespace de observabilidade, tá bom?
+
+19
+00:01:16.860 --> 00:01:19.740
+Na verdade, vai responder na porta 8000, não, né? Aqui a gente tem o health dele,
+
+20
+00:01:19.820 --> 00:01:21.800
+né? Para verificar se ele está de pé, tudo certinho.
+
+21
+00:01:22.040 --> 00:01:26.980
+E aqui no service... ele vai deployar algumas coisas de service and account,
+
+22
+00:01:27.220 --> 00:01:29.800
+vai colocar algumas habilidades para esse agent conseguir
+
+23
+00:01:29.800 --> 00:01:32.200
+simular os erros dentro do Kubernetes.
+
+24
+00:01:32.420 --> 00:01:34.700
+Então, esse cara consegue fazer algumas operações dentro
+
+25
+00:01:34.700 --> 00:01:37.880
+do Kubernetes para quebrar o serviço,
+
+26
+00:01:37.920 --> 00:01:41.060
+gerar erros 500 e assim por diante. Então,
+
+27
+00:01:41.100 --> 00:01:44.740
+a gente consegue ter essa habilidade aqui nesse servidor MCP.
+
+28
+00:01:45.040 --> 00:01:48.860
+E aqui a gente vai ter um API RBAC authorization,
+
+29
+00:01:49.770 --> 00:01:53.210
+que vai dar liberação aqui para o service account e por fim
+
+30
+00:01:53.210 --> 00:01:57.990
+o nosso service que de fato aqui vai responder na porta 8000, ok?
+
+31
+00:01:58.890 --> 00:02:00.170
+Aqui o script deploy,
+
+32
+00:02:00.430 --> 00:02:05.070
+simplesmente um ponto sh aqui que vai fazer para a gente a geração,
+
+33
+00:02:05.070 --> 00:02:07.750
+o build e o import da imagem,
+
+34
+00:02:07.790 --> 00:02:10.170
+então vou fazer o build desse Dockerfile aqui,
+
+35
+00:02:10.310 --> 00:02:13.730
+vou fazer o import dela para dentro do nosso cluster
+
+36
+00:02:13.730 --> 00:02:17.090
+e por fim vou aplicar a stack aqui.
+
+37
+00:02:17.670 --> 00:02:22.710
+Deixa eu dar uma olhada, ele está pegando K8S, isso mesmo, scriptdir é K8S,
+
+38
+00:02:22.830 --> 00:02:25.550
+ele vai fazer a aplicação aqui dentro do nosso Kubernetes.
+
+39
+00:02:25.990 --> 00:02:29.190
+O nosso arquivo Dockerfile, que vai fazer aqui o update,
+
+40
+00:02:29.370 --> 00:02:32.250
+basicamente, vai fazer a instalação do requirements,
+
+41
+00:02:32.650 --> 00:02:36.290
+vai copiar o service .py para o ponto,
+
+42
+00:02:36.570 --> 00:02:41.650
+vai expor a porta 8000, vai fazer um python serve .py e vai subir.
+
+43
+00:02:42.170 --> 00:02:47.170
+O requirements, que simplesmente vai usar só o Flask MCP, e aqui a gente tem todo,
+
+44
+00:02:49.760 --> 00:02:51.660
+todo o serviço pronto.
+
+45
+00:02:52.240 --> 00:02:56.520
+O nosso MCP aqui prontinho para funcionar.
+
+46
+00:02:56.600 --> 00:03:00.660
+Então aqui eu removo fault e aqui o inject fault para
+
+47
+00:03:00.660 --> 00:03:03.080
+a gente conseguir quebrar as coisas lá dentro do Kubernetes.
+
+48
+00:03:04.540 --> 00:03:06.500
+Quebrar para fins de teste.
+
+49
+00:03:06.660 --> 00:03:10.100
+Então esse cara aqui é só para a gente conseguir fazer alguns testes.
+
+50
+00:03:10.140 --> 00:03:13.380
+Então basicamente você vai dar um MCP .run transporte
+
+51
+00:03:13.700 --> 00:03:20.620
+stream.http na porta no roast 000000 na porta 8000,
+
+52
+00:03:20.760 --> 00:03:24.240
+que a gente vai rodar esse carinha aqui, ok? Então vamos lá,
+
+53
+00:03:24.280 --> 00:03:30.430
+vamos rodar nosso script aqui, terminal, novo terminal, observability,
+
+54
+00:03:30.450 --> 00:03:35.970
+então a gente vai dar um ponto barra, referência, fault, injection,
+
+55
+00:03:36.350 --> 00:03:41.510
+deploy.sh. Vamos testar, está importando, está fazendo o build da imagem.
+
+56
+00:03:42.030 --> 00:03:45.510
+e ele deu um problema, vamos descobrir o que que tem de problema
+
+57
+00:03:45.510 --> 00:03:51.770
+aqui requirement copy requirement.txt, ele não
+
+58
+00:03:51.770 --> 00:03:55.390
+conseguiu copiar o arquivo e não conseguiu
+
+59
+00:03:55.390 --> 00:04:01.440
+copiar aqui debaixo apt-get copy, ele deu um problema no copy, vamos olhar
+
+60
+00:04:01.440 --> 00:04:02.760
+aqui o nosso talker file de novo
+
+61
+00:04:03.240 --> 00:04:08.380
+copy requirement.txt
+
+62
+00:04:08.380 --> 00:04:10.730
+então vamos dar um
+
+63
+00:04:11.910 --> 00:04:14.870
+.requirement.txt aqui e vamos
+
+64
+00:04:14.870 --> 00:04:19.430
+dar um .requirement.py aqui.
+
+65
+00:04:19.550 --> 00:04:23.870
+Vamos dar um clear aqui e vamos tentar rodar de novo. Clear.
+
+66
+00:04:24.720 --> 00:04:26.060
+Vamos tentar rodar de novo.
+
+67
+00:04:28.140 --> 00:04:30.320
+Ok. Temos um novo problema.
+
+68
+00:04:30.340 --> 00:04:34.440
+Ele conseguiu copiar o requirement agora. Funcionou. Conseguiu instalar, inclusive.
+
+69
+00:04:34.760 --> 00:04:40.020
+Só que esse cara aqui não conseguiu copiar, que é o server.py. Virou para ponto.
+
+70
+00:04:41.410 --> 00:04:42.510
+Vamos ver.
+
+71
+00:04:45.220 --> 00:04:49.060
+Toquei. Deixa eu entender o que está acontecendo. Vamos salvar aqui de novo.
+
+72
+00:04:49.440 --> 00:04:53.060
+É isso aí. Ao vivo dá problema mesmo. Vamos testar.
+
+73
+00:04:55.000 --> 00:05:00.180
+Não está conseguindo copiar nem expor a porta 8000 aqui.
+
+74
+00:05:00.280 --> 00:05:02.120
+Porque ele está parando na parte de copy.
+
+75
+00:05:04.440 --> 00:05:08.080
+Vamos ver aqui o problema. Vamos dar uma olhada aqui no deploy.sh.
+
+76
+00:05:08.780 --> 00:05:12.760
+Quando ele faz o build, tem o "-t", que eu vou dar o nome.
+
+77
+00:05:14.090 --> 00:05:20.070
+Lasted, aponto o arquivo, Dockerfile, e passo mais uma variável, que é o scriptd. Ah,
+
+78
+00:05:20.270 --> 00:05:21.910
+ele está dando um ponto, ponto aqui.
+
+79
+00:05:22.270 --> 00:05:26.910
+Esse ponto, ponto está voltando na pasta anterior.
+
+80
+00:05:27.670 --> 00:05:29.290
+Acredito que é isso. Vamos testar.
+
+81
+00:05:30.190 --> 00:05:32.710
+Fechar. Aqui a gente tem um ponto barra.
+
+82
+00:05:32.730 --> 00:05:34.850
+Acredito que nem vai precisar do ponto barra aqui mais,
+
+83
+00:05:34.970 --> 00:05:37.630
+porque agora ele vai trabalhar na pasta certinha.
+
+84
+00:05:37.910 --> 00:05:42.290
+Vamos dar um clear aqui e vamos fazer o deploy de novo.
+
+85
+00:05:43.280 --> 00:05:46.360
+Ó, conseguiu fazer, fez a instalação, aí ó,
+
+86
+00:05:46.400 --> 00:05:48.420
+conseguiu. Agora, a partir desse momento,
+
+87
+00:05:48.740 --> 00:05:54.200
+a gente já tem as imagens criadas lá dentro do nosso K3D, ok?
+
+88
+00:05:54.920 --> 00:06:01.020
+Vamos olhar dentro do nosso K3D. A gente tem as imagens aqui. Na
+
+89
+00:06:07.680 --> 00:06:10.740
+verdade, eu quero o namespace, as imagens não, né? Quero o namespace aqui.
+
+90
+00:06:12.200 --> 00:06:14.620
+Namespace, open web UI.
+
+91
+00:06:15.400 --> 00:06:17.000
+E ele
+
+92
+00:06:17.800 --> 00:06:19.380
+criou o deployment.
+
+93
+00:06:21.010 --> 00:06:25.830
+Vamos ver o comando que a gente fez aqui. Ele aplicou o K8S aqui.
+
+94
+00:06:26.670 --> 00:06:31.210
+Scriptdir K8S. Em teoria, era para ter aplicado.
+
+95
+00:06:31.290 --> 00:06:34.890
+Deployment criado. Está tudo criado.
+
+96
+00:06:35.030 --> 00:06:41.230
+Create inspection. Tudo criado. Vamos ver aqui porque ele não subiu. Deploy.
+
+97
+00:06:43.770 --> 00:06:47.150
+Engfusing. Eu estou no namespace certo.
+
+98
+00:06:47.730 --> 00:06:50.590
+Estou. Open UI. Está aqui.
+
+99
+00:06:51.270 --> 00:06:54.870
+Vamos ver aqui o namespace. Observability.
+
+100
+00:06:57.540 --> 00:07:00.840
+Ah, aqui, ó. Estamos no namespace errado.
+
+101
+00:07:01.000 --> 00:07:03.980
+Ele está criando dentro de observability aqui.
+
+102
+00:07:04.980 --> 00:07:11.740
+Criou, mas está com algum problema. Estou tomando um 404 aqui, not found. Então,
+
+103
+00:07:11.760 --> 00:07:15.960
+acaba que ele não consegue entender que o serviço está de pé.
+
+104
+00:07:16.160 --> 00:07:20.460
+Tá bom? Então, esse problema aqui é simples de resolver.
+
+105
+00:07:22.160 --> 00:07:24.800
+Inclusive o Kubernetes acabou de derrubar ele porque
+
+106
+00:07:24.800 --> 00:07:26.180
+ele não conseguiu fazer o health check.
+
+107
+00:07:26.400 --> 00:07:31.060
+Então vamos fazer um ajuste aqui dentro do nosso server .py.
+
+108
+00:07:31.480 --> 00:07:37.120
+A gente vai adicionar aqui dentro um comando
+
+109
+00:07:37.120 --> 00:07:40.940
+que além de subir esse mcp run transporte aqui,
+
+110
+00:07:41.040 --> 00:07:46.160
+a gente vai subir uma rota de
+
+111
+00:07:46.160 --> 00:07:49.680
+HTTP onde a gente consegue fazer o health.
+
+112
+00:07:51.670 --> 00:07:53.490
+um transporte stream HTTP.
+
+113
+00:07:53.970 --> 00:07:59.270
+Ele vai ser só um HTTP simples para ele fazer um health check ali.
+
+114
+00:07:59.510 --> 00:08:02.810
+Vamos fazer isso aqui dentro do nosso serviço aqui agora.
+
+115
+00:08:03.840 --> 00:08:10.800
+Aqui vai ser uma rota simples que a gente vai adicionar somente um HTTP aqui.
+
+116
+00:08:10.920 --> 00:08:17.580
+Então vamos lá no início do código. Vamos dar aqui um from start
+
+117
+00:08:18.160 --> 00:08:20.240
+start
+
+118
+00:08:28.060 --> 00:08:29.900
+starlet .response
+
+119
+00:08:30.450 --> 00:08:34.390
+import
+
+120
+00:08:35.860 --> 00:08:40.840
+jsonResponse
+
+121
+00:08:41.800 --> 00:08:42.820
+ok?
+
+122
+00:08:44.010 --> 00:08:49.010
+só para a gente conseguir usar um jsonResponse aqui porque ele
+
+123
+00:08:49.010 --> 00:08:55.600
+é um pouquinho diferente aqui do nosso do nosso resposta de mvcp Tá bom?
+
+124
+00:08:55.680 --> 00:08:58.440
+Então a gente vai importar isso aqui pra gente conseguir dar um JSON response.
+
+125
+00:08:58.960 --> 00:09:03.960
+E aqui logo no início mesmo, vamos tirar em cima do MCP,
+
+126
+00:09:03.960 --> 00:09:05.280
+da primeira MCP tool aqui,
+
+127
+00:09:05.360 --> 00:09:11.500
+a gente vai dar um arroba MCP ponto custom
+
+128
+00:09:12.270 --> 00:09:13.430
+custom
+
+129
+00:09:15.220 --> 00:09:18.280
+route a
+
+130
+00:09:19.780 --> 00:09:25.380
+gente vai colocar um entre aspas aqui um barra health vamos
+
+131
+00:09:25.380 --> 00:09:28.180
+pegar certinho como que ele tá fazendo um health check aqui.
+
+132
+00:09:29.030 --> 00:09:33.390
+No deployment, a gente vai fazer um barra health aqui. Vamos fazer um barra health.
+
+133
+00:09:33.910 --> 00:09:36.370
+E ele vai ser do tipo method.
+
+134
+00:09:38.320 --> 00:09:48.530
+O tipo dele vai ser igual a um get aqui. Um get.
+
+135
+00:09:49.750 --> 00:10:00.770
+Vamos fechar aqui o parêntese. Basicamente, ele vai ser um async. Async. Async.
+
+136
+00:10:04.080 --> 00:10:05.480
+Async. Def.
+
+137
+00:10:06.440 --> 00:10:13.390
+Vai ser aqui uma função que vai se chamar health
+
+138
+00:10:15.750 --> 00:10:20.700
+check. A
+
+139
+00:10:22.970 --> 00:10:24.570
+gente vai chamar ela aqui de request.
+
+140
+00:10:28.220 --> 00:10:34.660
+Ok? Dois pontos. E a gente vai fazer só um return simples aqui. Return.
+
+141
+00:10:35.000 --> 00:10:38.980
+E a gente vai pegar aquele JSON response que a gente criou.
+
+142
+00:10:39.220 --> 00:10:42.960
+Vai abrir aqui. Abre e fecha parênteses.
+
+143
+00:10:43.470 --> 00:10:50.190
+E a gente vai retornar somente um status aqui. Status, dois pontos, health,
+
+144
+00:10:51.740 --> 00:10:53.400
+string health,
+
+145
+00:10:56.580 --> 00:10:59.000
+é isso mesmo?
+
+146
+00:10:59.660 --> 00:11:02.300
+Health, é isso mesmo, correto.
+
+147
+00:11:03.640 --> 00:11:05.000
+Status health,
+
+148
+00:11:05.960 --> 00:11:11.840
+vírgula, service, ficou sem aspas duplas,
+
+149
+00:11:11.840 --> 00:11:20.850
+service, dois pontos, mcp. MCP,
+
+150
+00:11:23.220 --> 00:11:25.580
+vamos pegar
+
+151
+00:11:26.440 --> 00:11:32.360
+O nome do nosso MCP aqui, a gente tem o nome dele, Fault Injection MCP.
+
+152
+00:11:34.250 --> 00:11:37.510
+Ok, temos aqui um retorno.
+
+153
+00:11:37.690 --> 00:11:43.670
+Lembrando que tudo isso aqui é entre chaves,
+
+154
+00:11:43.700 --> 00:11:50.580
+a gente fazer um JSON aqui. Ok? Temos aqui a nossa rota de health check já.
+
+155
+00:11:51.100 --> 00:11:55.520
+Precisamos disso para quê? Para o nosso Kubernetes não matar o nosso pod.
+
+156
+00:11:55.700 --> 00:11:58.440
+Então ele vai lá e fica fazendo um health check
+
+157
+00:11:58.440 --> 00:12:01.120
+desse cara e não vai matar o nosso pod,
+
+158
+00:12:01.300 --> 00:12:04.200
+tá bom? Então vamos criar aqui uma nova imagem.
+
+159
+00:12:04.620 --> 00:12:11.210
+Vamos dar um clear aqui e vamos aqui fazer uma criação da nova imagem.
+
+160
+00:12:11.350 --> 00:12:15.410
+Então ponto barra referente Fault Injection deploy ponto sh.
+
+161
+00:12:15.870 --> 00:12:20.230
+Vamos fazer aqui e subir. Vamos ver se vai dar tudo certo.
+
+162
+00:12:20.890 --> 00:12:23.530
+Espero que eu tenha digitado aqui o
+
+163
+00:12:24.200 --> 00:12:28.060
+código certinho. Feito aqui, né?
+
+164
+00:12:28.660 --> 00:12:33.260
+Já subiu o MCP. Vamos ver lá dentro do nosso Kubernetes o que a gente tem.
+
+165
+00:12:33.820 --> 00:12:36.300
+Vamos matar esse cara aqui e subir de novo.
+
+166
+00:12:37.700 --> 00:12:39.500
+Ó, tudo running.
+
+167
+00:12:41.220 --> 00:12:44.960
+Opa, no modeling. State let response. Ah,
+
+168
+00:12:45.080 --> 00:12:50.480
+a gente tem que fazer aqui uma... instalar esse statlet aqui.
+
+169
+00:12:51.320 --> 00:12:53.440
+Então, vamos fazer um pip lá,
+
+170
+00:12:53.460 --> 00:12:57.780
+vamos colocar nas nossas variáveis de requirements lá, esse statlet aqui.
+
+171
+00:12:58.840 --> 00:13:00.080
+Statlet, na verdade.
+
+172
+00:13:01.100 --> 00:13:04.620
+Vamos lá nas nossas variáveis de ambiente, e vamos,
+
+173
+00:13:04.820 --> 00:13:07.300
+variáveis de ambiente não, do nosso requirements adicionar isso.
+
+174
+00:13:08.720 --> 00:13:11.760
+Voltamos aqui no projeto, viemos aqui em requirements,
+
+175
+00:13:12.100 --> 00:13:16.150
+vamos colocar aqui o statlet, igual,
+
+176
+00:13:16.290 --> 00:13:21.770
+vamos ver qual que a gente está usando. Pip 3 list, a gente está usando aqui, o
+
+177
+00:13:22.640 --> 00:13:27.960
+STANET0413, só para a gente manter a compatibilidade.
+
+178
+00:13:28.500 --> 00:13:35.080
+Vamos colocar aqui, salvar, salvar aqui. Vamos de novo, fazer um novo deploy.
+
+179
+00:13:36.800 --> 00:13:37.940
+Direction, SH.
+
+180
+00:13:41.460 --> 00:13:43.620
+Ok, tivemos um problema.
+
+181
+00:13:45.240 --> 00:13:47.860
+Ah, tivemos um problema aqui para instalar.
+
+182
+00:13:50.060 --> 00:13:53.980
+Ah, igual, igual, coloquei errado. Igual, igual.
+
+183
+00:13:55.040 --> 00:13:58.840
+Boa. Agora sim, vamos lá. Problemas ao vivo,
+
+184
+00:13:58.860 --> 00:14:03.240
+no meio da demo, acontecem nas melhores famílias.
+
+185
+00:14:03.400 --> 00:14:06.500
+A gente vai fazendo os debugs e vai fazendo
+
+186
+00:14:06.500 --> 00:14:09.200
+os ajustes aqui conforme a gente vai evoluindo.
+
+187
+00:14:09.600 --> 00:14:11.080
+Feito isso, está criando a imagem,
+
+188
+00:14:11.260 --> 00:14:14.940
+fazendo a importação da imagem lá dentro do Kubernetes e
+
+189
+00:14:15.940 --> 00:14:22.540
+agora rodando o deploy. Feito isso, vamos lá olhar nosso sistema.
+
+190
+00:14:23.940 --> 00:14:31.130
+Vou dar aqui um restart. Vamos criar, criou aqui. E
+
+191
+00:14:32.120 --> 00:14:34.760
+ainda não deu. Vamos ver o porquê.
+
+192
+00:14:37.420 --> 00:14:42.840
+NoModuleStart.Response. NoModuleNotFound.
+
+193
+00:14:43.880 --> 00:14:46.220
+Ok. Ainda temos um problema.
+
+194
+00:14:47.780 --> 00:14:51.720
+Por que ele não instalou o módulo agora? Deixa eu ver aqui. Deploy.
+
+195
+00:14:53.490 --> 00:14:56.760
+Vamos deletar esse deploy. Vamos lá.
+
+196
+00:14:57.340 --> 00:15:00.240
+Pode. Beleza. Deploy. Deploy. Start.
+
+197
+00:15:03.070 --> 00:15:07.390
+Ok, temos aqui. Vou fazer um teste aqui. From standard
+
+198
+00:15:10.530 --> 00:15:13.510
+.response import
+
+199
+00:15:15.840 --> 00:15:23.590
+JSON response. Tá tudo certinho aqui. O que ele não encontrou? Boa pergunta.
+
+200
+00:15:24.670 --> 00:15:26.390
+Vamos tentar fazer aqui de novo.
+
+201
+00:15:27.770 --> 00:15:28.810
+Um novo deploy.
+
+202
+00:15:31.710 --> 00:15:34.470
+Ele está fazendo lá o deploy da laced, né?
+
+203
+00:15:35.290 --> 00:15:38.410
+Ok, laced. Importou.
+
+204
+00:15:40.020 --> 00:15:41.160
+Vamos ver se vai subir.
+
+205
+00:15:43.140 --> 00:15:44.400
+Ah, ainda com problema.
+
+206
+00:15:46.160 --> 00:15:50.180
+Vou investigar esse problema aqui e já retorno para entender por que
+
+207
+00:15:50.180 --> 00:15:53.300
+está acontecendo e já retorno com a solução para mostrar para vocês.
+
+208
+00:15:54.580 --> 00:15:58.340
+Pessoal, investigando aqui, consegui achar o problema.
+
+209
+00:15:58.860 --> 00:16:01.440
+E para quem é desenvolvedor e programador,
+
+210
+00:16:01.500 --> 00:16:06.180
+sabe que o problema mora naquele ponto e vírgula que falta no final do código.
+
+211
+00:16:07.110 --> 00:16:08.470
+Então, o que eu notei aqui?
+
+212
+00:16:09.990 --> 00:16:14.470
+Olhando certinho a documentação aqui de como criar esse...
+
+213
+00:16:15.320 --> 00:16:16.760
+Esse custom route aqui.
+
+214
+00:16:17.330 --> 00:16:20.970
+Eu notei que aqui não é response. É responses.
+
+215
+00:16:21.570 --> 00:16:23.630
+Então, errei nessa parte.
+
+216
+00:16:24.150 --> 00:16:28.190
+Então vamos compilar de novo aqui. E vamos...
+
+217
+00:16:28.190 --> 00:16:32.900
+E vamos subir uma nova imagem.
+
+218
+00:16:33.440 --> 00:16:38.880
+Então, referência aqui. MCP injection deploy. Mesma coisa. Gerar uma nova imagem.
+
+219
+00:16:40.760 --> 00:16:44.520
+E vamos copiar o nosso cara novo lá. Nosso server.
+
+220
+00:16:45.050 --> 00:16:46.430
+E está feito.
+

@@ -1,0 +1,2330 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:06.140
+Nesta aula, nós vamos fazer a implementação da fase 2 do cadastro do usuário, da autenticação,
+
+2
+00:00:06.340 --> 00:00:11.360
+usando tudo o que nós criamos. É a primeira fase que vai nos permitir ver
+
+3
+00:00:12.280 --> 00:00:17.820
+todo... Nós vamos colher todos os frutos que nós fizemos até o momento.
+
+4
+00:00:18.000 --> 00:00:19.300
+Vamos ver se, de fato,
+
+5
+00:00:19.400 --> 00:00:24.680
+ele vai fazer uma implementação muito boa. Então, antes da gente começar,
+
+6
+00:00:25.060 --> 00:00:29.600
+vamos colocar aqui uma barra new, só por questão de segurança.
+
+7
+00:00:31.150 --> 00:00:35.990
+No modelo, vamos usar o Sonnet mais modesto, com 200 mil tokens,
+
+8
+00:00:36.430 --> 00:00:39.430
+com o OpenAI Default, que é o médio.
+
+9
+00:00:39.990 --> 00:00:43.270
+Nós já falamos sobre isso. É mais que suficiente,
+
+10
+00:00:43.590 --> 00:00:47.730
+ainda mais diante do que nós já construímos.
+
+11
+00:00:48.150 --> 00:00:53.600
+Vou rodar também a barra context para que nós lembremos que tem 16,
+
+12
+00:00:54.160 --> 00:01:00.580
+17 mil tokens que já estão ocupados. Tem a mensagem que foi usada ali.
+
+13
+00:01:01.770 --> 00:01:03.630
+Mas obviamente eu vou fazer um reset de novo.
+
+14
+00:01:06.420 --> 00:01:10.840
+Na verdade, 14 mil desses 17 são só System Prompt.
+
+15
+00:01:10.980 --> 00:01:14.720
+É o que está mais ocupando. Eu não tenho como fazer nada aqui.
+
+16
+00:01:15.620 --> 00:01:19.670
+Então, depois quando nós tivermos um resultado,
+
+17
+00:01:19.730 --> 00:01:23.470
+sempre vamos tirar 16 ou 17 mil
+
+18
+00:01:23.470 --> 00:01:26.990
+tokens para ver se foi bom ou não.
+
+19
+00:01:27.270 --> 00:01:31.590
+Então, vamos lá. Vou fazer a implementação da fase.
+
+20
+00:01:32.200 --> 00:01:34.720
+2. Não tem mais nada a ser feito.
+
+21
+00:01:35.620 --> 00:01:39.840
+Temos todas as instruções dentro da skill. Então vamos lá.
+
+22
+00:01:44.040 --> 00:01:46.940
+E ele já vai começar lendo a
+
+23
+00:01:48.350 --> 00:01:52.630
+skill, vai procurar se tem o arquivo do progresso,
+
+24
+00:01:52.630 --> 00:01:54.390
+daqui a pouco esse arquivo vai ser criado.
+
+25
+00:01:54.490 --> 00:01:58.110
+Mas a primeira coisa que ele vai fazer é ver como que está o git,
+
+26
+00:01:58.310 --> 00:02:01.260
+porque nós colocamos isso dentro da skill.
+
+27
+00:02:01.360 --> 00:02:04.580
+Então eu posso ter arquivos que foram modificados.
+
+28
+00:02:05.250 --> 00:02:09.450
+E ele vai perguntar sobre isso. Então, como ele rodou e viu que tudo está ok,
+
+29
+00:02:09.670 --> 00:02:13.150
+e eu também estou dentro aqui da branch
+
+30
+00:02:13.690 --> 00:02:15.190
+dev, o
+
+31
+00:02:19.320 --> 00:02:24.140
+ideal é que todos ocorressem em uma outra branch.
+
+32
+00:02:24.800 --> 00:02:29.380
+Mas também ele identificou outra coisa. Eu fiz isso aqui de propósito.
+
+33
+00:02:30.020 --> 00:02:35.200
+Tínhamos já a NodeModules com todas as bibliotecas e eu excluí. Mas dentro...
+
+34
+00:02:35.650 --> 00:02:40.110
+desse ImplementFace, eu coloquei que tem que olhar se o projeto está preparado.
+
+35
+00:02:40.430 --> 00:02:42.770
+Então, eu preciso dessa NodeModules. Então,
+
+36
+00:02:42.790 --> 00:02:47.090
+ele está recomendando que eu estou na branch errada,
+
+37
+00:02:47.170 --> 00:02:48.710
+que eu faça o comando.
+
+38
+00:02:49.510 --> 00:02:56.450
+Então, eu poderia pedir para ele fazer, mas vamos executar de forma manual, não tira
+
+39
+00:02:58.050 --> 00:02:59.150
+nenhum pedaço e
+
+40
+00:02:59.950 --> 00:03:02.870
+também fazer o install.
+
+41
+00:03:05.150 --> 00:03:08.790
+Tanto faz a forma como nós procederíamos.
+
+42
+00:03:09.450 --> 00:03:13.770
+Ele já colocou os comandos. E agora, como isso tudo está sendo rastreado,
+
+43
+00:03:14.050 --> 00:03:20.750
+nós só vamos passar um continue. Então, não preciso fazer mais nada, eu só vou continuar.
+
+44
+00:03:21.370 --> 00:03:26.630
+E aí, ele vai verificar novamente essa questão do Git. Então, ótimo.
+
+45
+00:03:27.390 --> 00:03:32.390
+Vencemos essas questões iniciais. E aí,
+
+46
+00:03:32.410 --> 00:03:35.610
+ele já decidiu carregar a skill de testes.
+
+47
+00:03:36.690 --> 00:03:38.650
+Nós não colocamos para ele fazer isso,
+
+48
+00:03:38.730 --> 00:03:42.150
+mas ela está mencionada no começo, então ele que toma essa decisão.
+
+49
+00:03:42.170 --> 00:03:47.730
+Pode ter outras situações, outras execuções que ele não carrega exatamente agora.
+
+50
+00:03:48.150 --> 00:03:51.350
+Então ele vai criar a lista das tarefas,
+
+51
+00:03:51.370 --> 00:03:56.130
+Uma para cada Step Implementation, ele vai começar com a questão das dependências,
+
+52
+00:03:56.150 --> 00:04:01.650
+Depois vai para essa parte aqui de validação e o lançamento das exceções de domínio,
+
+53
+00:04:02.010 --> 00:04:04.510
+Usuários e Channel, por aí vai.
+
+54
+00:04:05.580 --> 00:04:09.080
+Aí ele pediu para criar o Progress.
+
+55
+00:04:09.300 --> 00:04:13.760
+E aqui também eu quero falar sobre a situação de rodar o
+
+56
+00:04:14.370 --> 00:04:15.830
+Cloud ou qualquer ferramenta.
+
+57
+00:04:15.930 --> 00:04:20.410
+Eu não estou preocupado em usar um bypass permissions
+
+58
+00:04:20.410 --> 00:04:22.890
+para que ele execute tudo de uma vez.
+
+59
+00:04:22.970 --> 00:04:27.610
+Eu quero que ele sempre execute as coisas aos poucos para que nós possamos ver.
+
+60
+00:04:27.750 --> 00:04:31.530
+Mas o ideal é que você consiga ter...
+
+61
+00:04:32.170 --> 00:04:37.470
+Uma execução contínua, sem que toda hora seja necessário ser a babá de A,
+
+62
+00:04:37.610 --> 00:04:38.750
+como nós falamos.
+
+63
+00:04:38.890 --> 00:04:44.490
+Não é para que você fique preocupado com todo o arquivo que vai ser criado. Depois,
+
+64
+00:04:44.670 --> 00:04:49.270
+coisas incorretas que tenham sido feitas, nós vamos ter o Simplify,
+
+65
+00:04:49.730 --> 00:04:53.690
+podemos fazer refatoração. O processo é dessa forma.
+
+66
+00:04:54.010 --> 00:04:57.550
+Nós não temos que ficar aqui ansiosos, vendo, não, peraí,
+
+67
+00:04:57.590 --> 00:04:59.650
+ele criou isso aqui errado, tem que parar agora.
+
+68
+00:05:00.290 --> 00:05:03.590
+Isso pode até acontecer, mas em uma situação muito remota.
+
+69
+00:05:04.740 --> 00:05:07.620
+Pronto, então nós temos aqui o arquivo do progresso,
+
+70
+00:05:07.620 --> 00:05:09.960
+vamos dar uma olhada enquanto ele está executando ali.
+
+71
+00:05:12.320 --> 00:05:14.660
+Ele vai criar com o nome da fase,
+
+72
+00:05:14.900 --> 00:05:20.200
+ela está em progresso, não temos nenhum Step Implementation concluído,
+
+73
+00:05:20.530 --> 00:05:25.610
+e aí ele vai colocar para cada um o status, se tem teste,
+
+74
+00:05:25.770 --> 00:05:32.410
+ele vai colocar com o pendente que é o 2, caso não tenha, não vai... constar,
+
+75
+00:05:32.410 --> 00:05:36.630
+como tem ali no teste, e as observações que vão ser as coisas fora de escopo.
+
+76
+00:05:37.890 --> 00:05:39.830
+Pronto, então, ele
+
+77
+00:05:40.760 --> 00:05:43.940
+já está executando o primeiro Step Implementation.
+
+78
+00:05:44.910 --> 00:05:50.130
+Está pedindo autorização, vou colocar para ele sempre criar os arquivos, não é problema.
+
+79
+00:05:50.750 --> 00:05:54.290
+Então, o que ele já criou aqui? A configuração da autenticação,
+
+80
+00:05:54.690 --> 00:05:58.310
+que vai ter a chave do token JWT,
+
+81
+00:05:58.370 --> 00:06:01.860
+a chave para lidar com o Secret.
+
+82
+00:06:02.440 --> 00:06:06.940
+Do RefreshToken, na verdade aqui até poderia ser a mesma chave,
+
+83
+00:06:07.020 --> 00:06:13.830
+o tempo de expiração do Access e do RefreshToken, ok, e aí vem o arquivo de e-mail.
+
+84
+00:06:14.400 --> 00:06:19.380
+Então, ele vai usar a mesma forma que nós já estabelecemos, o config do Nest,
+
+85
+00:06:19.640 --> 00:06:21.760
+isso aqui eu não quero que seja uma coisa específica do Nest,
+
+86
+00:06:21.820 --> 00:06:24.280
+mas essa decisão de usar essa
+
+87
+00:06:24.980 --> 00:06:28.700
+Configuração permite que a gente não trabalhe mais com as variáveis de ambiente.
+
+88
+00:06:29.400 --> 00:06:33.880
+Isso melhora demais até mesmo a vida para IA. Então, olha só.
+
+89
+00:06:36.330 --> 00:06:40.450
+Na verdade, ele já terminou a primeira tarefa. Foi muito rápida.
+
+90
+00:06:40.550 --> 00:06:44.930
+Por que eu não consigo dar um backspace aqui? Achei que tinha algum problema.
+
+91
+00:06:46.820 --> 00:06:48.100
+Então, depois daquilo,
+
+92
+00:06:48.180 --> 00:06:53.720
+ele criou um arquivo que vai pegar todas as configurações e vai validar.
+
+93
+00:06:53.780 --> 00:06:55.980
+Tem aquela questão do Joy que nós já tínhamos visto.
+
+94
+00:06:56.620 --> 00:06:59.220
+Aqui estão as variáveis no Example.
+
+95
+00:06:59.950 --> 00:07:04.250
+O novo container do MailPitch que vai usar a imagem, e
+
+96
+00:07:04.760 --> 00:07:11.020
+aí no serviço do NestJS, vamos abrir aqui o Compose.yml,
+
+97
+00:07:11.670 --> 00:07:17.290
+ele vai colocar como uma condição para que esse container inicie,
+
+98
+00:07:17.490 --> 00:07:20.330
+então não é mais apenas o DB,
+
+99
+00:07:20.510 --> 00:07:22.670
+é o do e-mail também que faz total sentido.
+
+100
+00:07:24.440 --> 00:07:28.940
+Só não colocamos aqui um health check, isso aí seria uma outra melhoria.
+
+101
+00:07:29.830 --> 00:07:33.070
+Aí ele pega as configurações de autenticação e de e
+
+102
+00:07:33.070 --> 00:07:35.530
+-mail e vai passar lá para o configmod,
+
+103
+00:07:35.550 --> 00:07:39.450
+que é aqui que vai iniciar a brincadeira de consolidar tudo isso,
+
+104
+00:07:39.630 --> 00:07:42.730
+validar e deixar disponível para o projeto.
+
+105
+00:07:42.970 --> 00:07:46.530
+Então ele vai lá no progresso e muda para completed.
+
+106
+00:07:46.590 --> 00:07:50.070
+Não tivemos nada excepcional,
+
+107
+00:07:50.070 --> 00:07:56.150
+podemos até checar se no arquivo de progresso nós temos alguma coisa, nada,
+
+108
+00:07:56.230 --> 00:07:59.710
+não teve nenhuma observação, ele só mudou... Só mudou para completed.
+
+109
+00:07:59.910 --> 00:08:03.190
+Então aqui, eu não vou continuar para a próxima.
+
+110
+00:08:04.210 --> 00:08:09.950
+Eu vou usar o barra simplify para que ele já faça a simplificação.
+
+111
+00:08:10.430 --> 00:08:14.550
+E aí eu gero o meu commit. Então eu tenho commits menores.
+
+112
+00:08:15.420 --> 00:08:20.840
+Essas implementações menores permitem que esse simplify faça um trabalho melhor.
+
+113
+00:08:21.300 --> 00:08:25.120
+Quanto menor o contexto, melhor vai ser o resultado dele.
+
+114
+00:08:25.650 --> 00:08:28.610
+Não que eu não poderia rodar em uma base grande, mas...
+
+115
+00:08:28.820 --> 00:08:34.000
+A gente está fazendo essas divisões para que nós tenhamos vazão,
+
+116
+00:08:34.000 --> 00:08:39.760
+mais controle, mais visibilidade. Até mesmo a nossa revisão acaba ficando melhor.
+
+117
+00:08:40.100 --> 00:08:42.700
+Eu sei que agora que tem fora
+
+118
+00:08:43.700 --> 00:08:47.040
+esse aqui, tem esses arquivos para revisar.
+
+119
+00:08:47.420 --> 00:08:50.340
+Ficaria fácil de ver o que está acontecendo.
+
+120
+00:08:51.060 --> 00:08:53.920
+Então, ele vai lançar aqueles três agentes.
+
+121
+00:08:54.340 --> 00:08:57.800
+Nós não podemos comitar para fazer o Simplify como nós já falamos,
+
+122
+00:08:57.820 --> 00:08:59.020
+porque ele precisa...
+
+123
+00:08:59.570 --> 00:09:05.480
+de ver quais arquivos não estão comitados, e
+
+124
+00:09:06.150 --> 00:09:12.390
+eu até poderia ter rodado o barra context antes, mas como foi muito simples, não
+
+125
+00:09:13.090 --> 00:09:17.570
+tem problema rodar o Simplify. Então, pronto, ele vai lançar aqui os três agentes,
+
+126
+00:09:17.570 --> 00:09:20.430
+bugou um pouco a tela, vamos aguardar o
+
+127
+00:09:20.980 --> 00:09:26.400
+resultado dele. Ao final do Simplify, ele mostrou algumas situações analisadas,
+
+128
+00:09:26.420 --> 00:09:30.100
+mas uma é falso positivo, a outra é pattern intencional.
+
+129
+00:09:30.930 --> 00:09:34.510
+E a outra é uma abstração prematura. Então,
+
+130
+00:09:34.550 --> 00:09:37.530
+o código está limpo, não tivemos nenhum problema.
+
+131
+00:09:37.770 --> 00:09:42.470
+Agora, sempre nós vamos fazer o gerenciamento do contexto. Então, barra context.
+
+132
+00:09:43.550 --> 00:09:47.950
+Antes da gente continuar, vamos olhar o quanto de contexto que consumiu.
+
+133
+00:09:48.650 --> 00:09:53.790
+Então, veja, foi 69 mil tokens numa tarefa como essa.
+
+134
+00:09:54.010 --> 00:09:57.850
+Não tivemos testes, ele não teve que ratear.
+
+135
+00:09:58.470 --> 00:10:00.470
+nós estamos numa margem muito boa,
+
+136
+00:10:00.550 --> 00:10:04.810
+eu poderia continuar fazendo outras coisas, poderia explorar. Agora,
+
+137
+00:10:04.950 --> 00:10:10.620
+daria para a gente poder executar essa segunda etapa aqui?
+
+138
+00:10:10.880 --> 00:10:12.300
+Eu não arriscaria,
+
+139
+00:10:12.320 --> 00:10:17.800
+porque depois que ele passa dos 40%, ele pode começar a
+
+140
+00:10:18.310 --> 00:10:21.970
+ser menos eficiente, a ser mais, entre aspas,
+
+141
+00:10:22.050 --> 00:10:26.890
+entrar ali na chamada zona burra. Então, nós já falamos sobre isso.
+
+142
+00:10:27.980 --> 00:10:29.280
+Eu posso fazer aqui a
+
+143
+00:10:29.280 --> 00:10:35.440
+compactação colocando para que preserve os
+
+144
+00:10:37.010 --> 00:10:41.210
+documentos MD lidos e
+
+145
+00:10:42.100 --> 00:10:45.620
+resuma a implementação.
+
+146
+00:10:48.260 --> 00:10:51.020
+Quando nós estamos fazendo a compactação,
+
+147
+00:10:51.080 --> 00:10:53.580
+podemos passar instruções do que ele tem que fazer.
+
+148
+00:10:54.160 --> 00:10:56.800
+Então aqui, quando ele preserva os documentos,
+
+149
+00:10:56.800 --> 00:10:59.580
+vai fazer com que a próxima execução seja mais eficiente,
+
+150
+00:10:59.740 --> 00:11:01.640
+que ele não tenha que reler tudo novamente.
+
+151
+00:11:03.170 --> 00:11:07.970
+E como ele vai resumir a implementação, ele tem um pouco de contexto para
+
+152
+00:11:08.550 --> 00:11:11.430
+trabalhar, o que acaba sendo interessante. Então,
+
+153
+00:11:11.450 --> 00:11:16.120
+nesse caso, nós vamos reduzir um pouco disso.
+
+154
+00:11:16.200 --> 00:11:20.100
+Nós já sabemos que 17 mil já está fixo,
+
+155
+00:11:20.100 --> 00:11:23.860
+não conseguimos mexer em nada, pelo menos no meu Cloud Code,
+
+156
+00:11:23.920 --> 00:11:25.500
+que eu tenho algumas outras coisas também.
+
+157
+00:11:27.020 --> 00:11:31.460
+Então, ele vai fazer a compactação e, de novo, nós vamos rodar o /barra context.
+
+158
+00:11:32.450 --> 00:11:36.790
+Isso é o gerenciamento de contexto aqui no nosso fluxo de implementação.
+
+159
+00:11:36.930 --> 00:11:38.310
+Pronto. Então,
+
+160
+00:11:38.390 --> 00:11:43.070
+ele fala que resumiu. Veja que ele mostra aqui o que ele
+
+161
+00:11:45.340 --> 00:11:47.840
+preservou e
+
+162
+00:11:49.310 --> 00:11:52.450
+também as skills foram restauradas. Então,
+
+163
+00:11:52.470 --> 00:11:57.090
+nós podemos rodar um /barra context novamente para
+
+164
+00:11:57.890 --> 00:12:01.850
+avaliar o quanto que ficou. Então, nós temos 30 mil.
+
+165
+00:12:02.790 --> 00:12:10.750
+Temos apenas 15%. Então, ok. Vamos continuar.
+
+166
+00:12:12.350 --> 00:12:17.410
+Nós temos sempre que, enquanto ele está implementando,
+
+167
+00:12:17.510 --> 00:12:20.630
+vamos conversar sobre essa janela de contexto.
+
+168
+00:12:20.950 --> 00:12:25.290
+Eu tenho, então, o que é fixo na janela que eu não consigo mexer.
+
+169
+00:12:27.230 --> 00:12:29.230
+Vamos ter o
+
+170
+00:12:30.580 --> 00:12:34.000
+que o agente vai gastar para implementar.
+
+171
+00:12:36.690 --> 00:12:42.200
+Mas eu tenho que pensar que essa implementação pode se estender,
+
+172
+00:12:42.280 --> 00:12:43.580
+porque ele pode ratear.
+
+173
+00:12:44.120 --> 00:12:48.320
+Pode acontecer erros, então ele vai ter que investigar,
+
+174
+00:12:48.320 --> 00:12:52.020
+executar comandos, então ele vai acabar gastando mais tokens.
+
+175
+00:12:53.480 --> 00:12:57.040
+Fora a questão também que nós temos a
+
+176
+00:12:59.240 --> 00:13:03.660
+parte para a compactação, que ele vai reservar uma parte da janela de contexto.
+
+177
+00:13:04.900 --> 00:13:08.770
+Se eu não gerencio muito bem... eu acabo, às vezes,
+
+178
+00:13:08.790 --> 00:13:11.110
+deixando com que esse fixo fique muito grande,
+
+179
+00:13:11.330 --> 00:13:14.050
+mas que a implementação não tenha uma vazão,
+
+180
+00:13:14.050 --> 00:13:18.290
+ela está ali já limitada que parece que tem que ser implementada de primeira.
+
+181
+00:13:18.810 --> 00:13:22.570
+E isso, muitas das vezes, não vai acontecer. Então,
+
+182
+00:13:22.610 --> 00:13:25.190
+tem que ter uma abertura na janela
+
+183
+00:13:25.190 --> 00:13:29.770
+para que ele continue fazendo o trabalho dele,
+
+184
+00:13:29.970 --> 00:13:33.730
+investigando, rodando os testes, consertando os problemas.
+
+185
+00:13:34.450 --> 00:13:37.870
+E ainda sem chegar perto da
+
+186
+00:13:38.440 --> 00:13:39.540
+zona de compactação.
+
+187
+00:13:40.550 --> 00:13:44.930
+Esse é o bom gerenciamento do contexto quando nós estamos falando de
+
+188
+00:13:47.080 --> 00:13:50.140
+desenvolvimento. Então, ele começou aqui a fase 2,
+
+189
+00:13:50.460 --> 00:13:55.650
+ele vai criar uma série de exceptions, o que não tem nada demais,
+
+190
+00:13:56.170 --> 00:14:00.310
+mas parece que já aconteceu um problema, ele não conseguiu,
+
+191
+00:14:00.390 --> 00:14:05.440
+o container não está rodando, então é algo simples, mas...
+
+192
+00:14:05.990 --> 00:14:09.130
+aí ele já vai rodar um docker ps.
+
+193
+00:14:21.860 --> 00:14:25.780
+Agora, aqui nós temos, veja só, uma
+
+194
+00:14:26.390 --> 00:14:28.850
+situação que aconteceu, que
+
+195
+00:14:30.580 --> 00:14:32.660
+ele rodou o comando na nossa máquina.
+
+196
+00:14:33.260 --> 00:14:36.200
+E no caso, como eu tenho um node,
+
+197
+00:14:37.180 --> 00:14:39.280
+então, ao
+
+198
+00:14:39.980 --> 00:14:43.780
+ver que aconteceu um erro, ele preferiu rodar na máquina.
+
+199
+00:14:44.710 --> 00:14:49.210
+Então veja, que às vezes o modelo pode tomar uma decisão inesperada,
+
+200
+00:14:49.250 --> 00:14:51.410
+mas ok, ele fez aqui a implementação.
+
+201
+00:14:51.740 --> 00:14:57.420
+Então vamos criar aqui um diário de coisas que nós podemos...
+
+202
+00:14:57.420 --> 00:15:01.340
+Ele não vai acrescentar esse ponto ou vai? Vamos aqui no progresso.
+
+203
+00:15:03.600 --> 00:15:07.610
+Então em ponto de observação, rodou
+
+204
+00:15:09.570 --> 00:15:13.130
+Comando de teste no
+
+205
+00:15:14.180 --> 00:15:16.820
+Host em vez do container.
+
+206
+00:15:17.120 --> 00:15:24.530
+E nós temos essa instrução muito bem definida no Cloud.md. Então nós precisamos...
+
+207
+00:15:26.350 --> 00:15:30.550
+Entender o porquê que isso aconteceu e também fazer a nossa melhoria.
+
+208
+00:15:30.570 --> 00:15:33.810
+Mas no final, ele fez aqui a implementação,
+
+209
+00:15:33.810 --> 00:15:36.810
+que já ocorreu a execução de um teste,
+
+210
+00:15:36.950 --> 00:15:41.710
+e agora vamos ver novamente quanto de contexto que isso consumiu.
+
+211
+00:15:41.910 --> 00:15:43.950
+Nós estávamos em 34,
+
+212
+00:15:44.990 --> 00:15:49.610
+Se eu não me engano, então agora foi para 50, então foi algo bem simples.
+
+213
+00:15:50.280 --> 00:15:52.960
+Não vale a pena nem criar uma nova seção,
+
+214
+00:15:53.000 --> 00:15:57.120
+Mas o ponto é que nós temos esse arquivo de progresso sempre
+
+215
+00:15:57.120 --> 00:16:01.400
+Para rastrear o que está sendo feito e o que não está.
+
+216
+00:16:02.890 --> 00:16:06.430
+Então nós podemos, mais uma vez, fazer uma compactação.
+
+217
+00:16:06.470 --> 00:16:09.730
+Preserve os documentos MD
+
+218
+00:16:09.730 --> 00:16:13.550
+Lidos e resuma a implementação.
+
+219
+00:16:14.710 --> 00:16:20.310
+Vou colocar até mais uma vírgula, nós podemos colocar assim. Não guarde...
+
+220
+00:16:24.400 --> 00:16:29.580
+Código fonte lido, exatamente para dar mais uma instrução para
+
+221
+00:16:31.120 --> 00:16:32.660
+Que ele resuma ainda mais.
+
+222
+00:16:33.580 --> 00:16:39.540
+Porque muitas vezes o barra compact faz um resumo da forma dele,
+
+223
+00:16:39.680 --> 00:16:43.070
+Mas você tem que pensar que esse resumo vai
+
+224
+00:16:43.070 --> 00:16:46.840
+Dar continuidade à sessão e ele vai ser valioso.
+
+225
+00:16:47.180 --> 00:16:52.600
+Então, colocar o que você quer que seja resumido...
+
+226
+00:16:53.170 --> 00:16:59.230
+Pode ser interessante. Então, vamos aguardar aqui o próximo passo, porque o
+
+227
+00:17:00.280 --> 00:17:06.780
+Próximo step de implementação vai ser de entidade, vai ter banco de dados. Então,
+
+228
+00:17:06.800 --> 00:17:11.020
+Vai ser o primeiro step de implementação que vai ter teste de integração,
+
+229
+00:17:11.160 --> 00:17:17.560
+Ele vai precisar rodar o Postgres e etc. Ok, então temos aqui as skills restauradas.
+
+230
+00:17:18.140 --> 00:17:22.250
+Ele coloca um pouco do resumo do que ele acabou.
+
+231
+00:17:23.230 --> 00:17:28.290
+Lendo a medida do processo dele, e eu quero ver o contexto novamente,
+
+232
+00:17:28.630 --> 00:17:31.510
+Para ver se vale a pena que a gente continue aqui.
+
+233
+00:17:32.520 --> 00:17:38.340
+Então ele reduziu um pouco mais, veja que antes era 34, agora é 31.
+
+234
+00:17:39.580 --> 00:17:42.380
+Vale a pena a gente continuar aqui?
+
+235
+00:17:43.310 --> 00:17:46.410
+Acaba valendo, porque nós temos esse contexto anterior,
+
+236
+00:17:46.510 --> 00:17:52.080
+Esse resumo pode ser interessante para o que ele vai fazer na hora de implementar.
+
+237
+00:17:52.810 --> 00:17:54.910
+Ele vai criar a entidade do usuário,
+
+238
+00:17:54.950 --> 00:17:57.290
+A entidade do canal, vai fazer os testes de integração,
+
+239
+00:17:57.470 --> 00:18:01.870
+Provavelmente vai criar até migração, então vamos colocar para ele continuar.
+
+240
+00:18:06.900 --> 00:18:13.110
+Na verdade, até antes dele continuar, eu vou rodar, porque
+
+241
+00:18:15.740 --> 00:18:21.120
+Eu não rodei antes, quase que eu esqueço de fazer o rewind, para
+
+242
+00:18:21.790 --> 00:18:22.990
+Continuar,
+
+243
+00:18:28.460 --> 00:18:32.780
+Só quero restaurar a conversa, podemos fazer um barra simplify.
+
+244
+00:18:33.760 --> 00:18:35.680
+Porque não fizemos isso ainda.
+
+245
+00:18:36.560 --> 00:18:38.100
+Ele fez aqui as
+
+246
+00:18:38.860 --> 00:18:43.340
+Implementações. Na verdade, eu esqueci de fazer o commit também.
+
+247
+00:18:43.860 --> 00:18:46.780
+Seria bom que a gente fizesse o commit por
+
+248
+00:18:48.610 --> 00:18:51.510
+Step de implementação, mas vamos rodar o simplify,
+
+249
+00:18:51.670 --> 00:18:54.550
+Já que temos poucos arquivos, não tem problema,
+
+250
+00:18:54.690 --> 00:18:59.300
+Mas a ideia é sempre manter aquele fluxo que nós já vimos.
+
+251
+00:19:00.000 --> 00:19:03.520
+É de rodar o Simplify, depois rodar o commit, mas...
+
+252
+00:19:04.460 --> 00:19:06.060
+Ter esses commits menores,
+
+253
+00:19:06.100 --> 00:19:09.460
+Até porque a gente consegue rastrear as coisas que estão sendo feitas.
+
+254
+00:19:10.250 --> 00:19:15.830
+Então agora ele vai lançar aqueles três agentes e vai ver algo que pode ser mudado.
+
+255
+00:19:16.010 --> 00:19:18.690
+Ele está acabando de retornar o resultado,
+
+256
+00:19:18.810 --> 00:19:22.010
+Então ele viu ali um asString no arquivo de
+
+257
+00:19:22.010 --> 00:19:28.020
+Configuração e um Single Line Class Bodies no Domain Exception.
+
+258
+00:19:28.940 --> 00:19:34.040
+Então ele fez, ele tirou essa parte aqui de colocar o asString,
+
+259
+00:19:34.720 --> 00:19:37.420
+E fez aqui o Assertion.
+
+260
+00:19:39.170 --> 00:19:43.130
+É uma opção que eu faria também, então ótimo que ele acabou fazendo isso,
+
+261
+00:19:43.230 --> 00:19:47.590
+Mas foram questões pontuais. Então vamos fazer agora o commit.
+
+262
+00:19:48.930 --> 00:19:54.450
+Então nós temos todos esses arquivos aqui. É bom que eu até comitei ali o progresso.
+
+263
+00:20:04.660 --> 00:20:08.490
+Então pronto, todos os arquivos foram comitados.
+
+264
+00:20:12.750 --> 00:20:15.070
+Então nós temos as
+
+265
+00:20:16.990 --> 00:20:20.290
+Duas fases, que são pequenas, também faz sentido fazer dessa forma.
+
+266
+00:20:20.860 --> 00:20:24.260
+E quem fez foi o Sonnet, não fui eu que fiz.
+
+267
+00:20:25.140 --> 00:20:26.900
+É assim que funciona agora.
+
+268
+00:20:27.400 --> 00:20:32.420
+Vamos rodar mais uma vez a parte do contexto para avaliar essa parte do Simplify,
+
+269
+00:20:32.580 --> 00:20:36.020
+Porque com certeza adicionou ali uns quase 20 mil tokens. Então,
+
+270
+00:20:36.020 --> 00:20:40.060
+Mais uma vez eu vou colocar o barra compact
+
+271
+00:20:44.480 --> 00:20:47.320
+Com o mesmo que foi feito antes.
+
+272
+00:20:50.890 --> 00:20:52.070
+A mesma mensagem.
+
+273
+00:20:52.700 --> 00:20:57.780
+Preserve os documentos, resuma a implementação e não guarde o código lido.
+
+274
+00:20:58.540 --> 00:21:02.200
+Aí nós vamos partir para o Step Implementation 3.
+
+275
+00:21:02.780 --> 00:21:09.160
+Ótimo, então estamos compactados, mais uma vez gerenciamento do contexto, tem
+
+276
+00:21:10.340 --> 00:21:15.860
+Que cair mais ou menos para a mesma faixa, então aqui está ok, nós estamos com 16%,
+
+277
+00:21:15.860 --> 00:21:22.860
+Ainda temos uma boa faixa, mas aqui com certeza ele vai gastar uma
+
+278
+00:21:24.300 --> 00:21:27.200
+Leva de tokens, bem maior do que os outros,
+
+279
+00:21:27.280 --> 00:21:30.850
+Porque vai envolver de implementar.
+
+280
+00:21:31.280 --> 00:21:34.560
+Ele vai criar as duas entidades, aí
+
+281
+00:21:35.070 --> 00:21:37.970
+Vai ter a parte da migração e
+
+282
+00:21:39.150 --> 00:21:44.970
+Também um módulo do usuário mais três arquivos de teste.
+
+283
+00:21:45.150 --> 00:21:50.850
+Teste de integração para a entidade, teste de integração para o canal e para o
+
+284
+00:21:52.380 --> 00:21:53.960
+Users Module. Então, ok.
+
+285
+00:21:54.880 --> 00:22:00.910
+Agora sim, vamos continuar. Como nós estamos sempre trabalhando nas tarefas da IA,
+
+286
+00:22:01.030 --> 00:22:04.140
+Esse continue... Sempre funciona,
+
+287
+00:22:04.360 --> 00:22:07.800
+Porque ela vai rastrear o que ela já fez,
+
+288
+00:22:08.020 --> 00:22:10.520
+O que ela não fez, o que tem ainda para ser feito.
+
+289
+00:22:11.180 --> 00:22:17.460
+Muitas vezes, nós implementamos sem falar que é para isso ser criado.
+
+290
+00:22:17.520 --> 00:22:19.300
+Então, nós já até falamos disso no curso,
+
+291
+00:22:19.360 --> 00:22:25.680
+Sempre que você vai implementar, fala para ela fazer uma lista de tarefas,
+
+292
+00:22:25.680 --> 00:22:31.300
+Porque você pode pausar... Em algum momento, fazer alguma pergunta,
+
+293
+00:22:31.600 --> 00:22:34.260
+Até mesmo no caso do próprio Cloud Code,
+
+294
+00:22:34.420 --> 00:22:35.580
+Não é nem preciso pausar,
+
+295
+00:22:35.580 --> 00:22:42.540
+Eu posso usar esse comando de BTW para fazer alguma questão específica.
+
+296
+00:22:43.500 --> 00:22:49.020
+E acho que eu acabei pausando aqui sem querer, e se eu não quebrei o...
+
+297
+00:22:50.590 --> 00:22:53.770
+Peraí, voltou. Então, vamos continuar.
+
+298
+00:22:54.740 --> 00:23:00.320
+Não era para ter acontecido isso, mas lembre-se sempre desse ponto,
+
+299
+00:23:00.520 --> 00:23:06.390
+A gente não... Para um workflow que flui bem,
+
+300
+00:23:06.590 --> 00:23:12.870
+Você não deve ter dó de parar o seu chat por qualquer motivo que seja.
+
+301
+00:23:13.550 --> 00:23:20.470
+Você tem que conseguir pausá-lo e continuar tranquilamente sem perda de contexto,
+
+302
+00:23:20.750 --> 00:23:24.550
+sem perda do fluxo que iria acontecer.
+
+303
+00:23:26.520 --> 00:23:30.120
+Bom, então ele criou aqui as duas entidades.
+
+304
+00:23:30.780 --> 00:23:32.520
+Ele criou aqui a entidade do usuário.
+
+305
+00:23:32.640 --> 00:23:37.930
+Nós vamos dar uma olhada nisso com muita ênfase.
+
+306
+00:23:38.010 --> 00:23:43.110
+Vai ser um dos códigos que nós vamos ver. A classe do módulo de usuário.
+
+307
+00:23:45.350 --> 00:23:47.370
+E aqui já tem a questão do Docker.
+
+308
+00:23:48.310 --> 00:23:51.150
+E veja, ele está aguardando para executar migration.
+
+309
+00:23:51.630 --> 00:23:57.030
+E aqui é uma intenção dele sofrer.
+
+310
+00:23:57.350 --> 00:23:59.790
+Tomara que a Ana fique brava comigo, porque...
+
+311
+00:24:00.250 --> 00:24:03.830
+Eu tinha mantido aquela execução contínua que nós
+
+312
+00:24:03.830 --> 00:24:07.350
+tínhamos usado para ver por que ela seria ruim,
+
+313
+00:24:07.470 --> 00:24:09.270
+que ela iria encher toda a janela de contexto,
+
+314
+00:24:09.530 --> 00:24:12.230
+e ali ele já tinha executado migrações.
+
+315
+00:24:12.870 --> 00:24:16.550
+Então eu dei um trabalho horrível aqui para ele,
+
+316
+00:24:16.570 --> 00:24:22.870
+porque já tinha tabela porque o container não foi morto, já
+
+317
+00:24:23.380 --> 00:24:26.700
+tinha migração na tabela de migração,
+
+318
+00:24:26.860 --> 00:24:29.060
+então ele teve que se virar aqui para poder trabalhar.
+
+319
+00:24:29.750 --> 00:24:34.720
+E é justamente para poder reforçar aquele ponto que ela vai implementar,
+
+320
+00:24:34.760 --> 00:24:37.480
+mas tem que ter aquela vazão para ela poder
+
+321
+00:24:37.480 --> 00:24:39.680
+fazer esse rateamento que está acontecendo aqui.
+
+322
+00:24:40.140 --> 00:24:43.200
+E é até interessante ver que ela está gastando um
+
+323
+00:24:43.200 --> 00:24:45.240
+pouco mais de token porque ela descobriu um problema,
+
+324
+00:24:45.360 --> 00:24:49.360
+porque aí nós vamos dar uma olhada no quanto que ela gastou no total.
+
+325
+00:24:50.880 --> 00:24:56.440
+Então, parece que agora ela conseguiu resolver os problemas que ela tinha, que
+
+326
+00:24:57.500 --> 00:25:02.890
+ela executou aqui com sucesso essa parte da migração. Rodou com sucesso.
+
+327
+00:25:03.370 --> 00:25:05.990
+E agora vai criar os dois testes de integração,
+
+328
+00:25:06.110 --> 00:25:09.070
+na verdade, tem também o da entidade que é unitário.
+
+329
+00:25:12.510 --> 00:25:14.110
+Já tem mais erros acontecendo.
+
+330
+00:25:15.540 --> 00:25:18.180
+Ah, isso aqui é interessante porque o
+
+331
+00:25:19.560 --> 00:25:23.680
+Jest não consegue trabalhar com o teste de integração exatamente porque
+
+332
+00:25:23.680 --> 00:25:26.360
+ele vai tentar encontrar os testes pelo nome do arquivo.
+
+333
+00:25:28.350 --> 00:25:35.140
+Então ele tentou rodar o integration.spec, cadê o... e ele não reconhece isso aqui.
+
+334
+00:25:35.720 --> 00:25:39.540
+Não é uma... não é um padrão válido para ele identificar.
+
+335
+00:25:39.880 --> 00:25:42.620
+Então ele vai ter que mudar o package.json,
+
+336
+00:25:42.780 --> 00:25:48.020
+teve alguma questão aqui em relação à conexão com o banco de dados,
+
+337
+00:25:48.120 --> 00:25:53.220
+talvez a variável de ambiente esteja definida de
+
+338
+00:25:54.720 --> 00:25:57.420
+forma incorreta, apesar de que aqui está ok,
+
+339
+00:25:57.620 --> 00:26:01.260
+mas aconteceu algum erro que ele não conseguiu comunicar,
+
+340
+00:26:01.360 --> 00:26:05.580
+talvez o banco de dados esteja fora, e agora ele está pedindo para
+
+341
+00:26:06.250 --> 00:26:08.610
+listar coisas do Enver.
+
+342
+00:26:10.030 --> 00:26:16.150
+Nós vamos deixar ele rodar para que depois nós possamos avaliar o que foi feito.
+
+343
+00:26:17.480 --> 00:26:20.140
+Mais erros que estão acontecendo.
+
+344
+00:26:24.750 --> 00:26:27.870
+E aqui é por conta desse localhost,
+
+345
+00:26:28.090 --> 00:26:31.430
+que eu já sei o problema, porque ele não está colocando como DB,
+
+346
+00:26:31.790 --> 00:26:36.150
+e eu não sei como ele está carregando essas variáveis aqui nos testes,
+
+347
+00:26:36.150 --> 00:26:43.230
+mas ele deveria carregar esse DB host e não deveria acontecer esse problema. Então, veja só.
+
+348
+00:26:45.070 --> 00:26:49.530
+A Audist não está carregando o .env,
+
+349
+00:26:51.210 --> 00:26:57.210
+exatamente o que eu tinha falado, então a IA não foi tão rápida quanto eu.
+
+350
+00:26:57.970 --> 00:27:02.940
+Aí ela vai carregar aqui o .env, mas
+
+351
+00:27:04.640 --> 00:27:08.800
+Aqui nós já poderíamos até fazer de outra forma,
+
+352
+00:27:08.880 --> 00:27:11.800
+pedir para ela usar o Config Module,
+
+353
+00:27:12.140 --> 00:27:15.120
+já que nós estamos lidando sempre com os testes do Nest.
+
+354
+00:27:15.930 --> 00:27:19.490
+Mas ela resolveu usando essa biblioteca que vai carregar essas informações.
+
+355
+00:27:22.160 --> 00:27:24.380
+Aí ele já fez algumas transformações,
+
+356
+00:27:24.400 --> 00:27:29.620
+então só aqui ele já perdeu aí um minuto e meio só nesses problemas.
+
+357
+00:27:29.760 --> 00:27:34.200
+Acho que a questão do pattern do teste ele acabou resolvendo,
+
+358
+00:27:34.220 --> 00:27:35.520
+ou ainda não? Ainda não.
+
+359
+00:27:37.960 --> 00:27:44.220
+Porque ele não encontrou os testes. Agora ele vai entender que ele precisa mexer
+
+360
+00:27:44.900 --> 00:27:47.660
+no package.json. Tomara que ele esteja me ouvindo.
+
+361
+00:27:49.150 --> 00:27:54.230
+Olha só. Exatamente isso. Não estou com nenhum modo de voz ativo.
+
+362
+00:27:58.250 --> 00:28:00.790
+Agora sim os testes passaram, então veja só,
+
+363
+00:28:00.850 --> 00:28:04.520
+demorou um tempinho para que tudo acontecesse.
+
+364
+00:28:04.600 --> 00:28:06.420
+Então nós temos que ter essa vazão.
+
+365
+00:28:06.480 --> 00:28:11.320
+Estou muito curioso para ver o quanto da janela de contexto que ele consumiu.
+
+366
+00:28:11.380 --> 00:28:13.820
+Então agora ele terminou todo o processo.
+
+367
+00:28:14.240 --> 00:28:17.400
+Então os 11 testes passaram e, pela
+
+368
+00:28:17.400 --> 00:28:21.380
+primeira vez no progresso, nós temos observações.
+
+369
+00:28:22.010 --> 00:28:28.960
+Então, a parte do DB com as tabelas tinha uma seção anterior.
+
+370
+00:28:30.250 --> 00:28:34.710
+Ele teve que dropar as tabelas,
+
+371
+00:28:34.890 --> 00:28:39.370
+adicionar a parte do .champconfig e
+
+372
+00:28:40.840 --> 00:28:47.660
+também verificar a parte do integration spec. Tudo isso aqui é muito relevante,
+
+373
+00:28:47.660 --> 00:28:52.120
+que nós podemos atualizar os nossos arquivos de rules, adicionar em memória.
+
+374
+00:28:53.740 --> 00:28:57.440
+Isso aqui cria um material rico para que a IA não
+
+375
+00:28:57.440 --> 00:29:00.520
+tenha que ficar gastando tokens e nem perder muito tempo.
+
+376
+00:29:01.380 --> 00:29:04.880
+Vamos rodar primeiro o barra context.
+
+377
+00:29:06.880 --> 00:29:08.920
+Vamos ver quanto
+
+378
+00:29:10.200 --> 00:29:14.220
+ela gastou. Então, chegou a 40%. Está em uma zona ótima.
+
+379
+00:29:14.220 --> 00:29:16.840
+Poderíamos usar um pouco mais.
+
+380
+00:29:17.420 --> 00:29:21.000
+Então, ela estava ali em 30...
+
+381
+00:29:22.380 --> 00:29:25.520
+3, que eu acho que foi a última vez que executou, foi 33,
+
+382
+00:29:25.840 --> 00:29:29.860
+então foi 46 mil tokens.
+
+383
+00:29:31.820 --> 00:29:35.800
+É muito token, se a gente for pensar. São essas faixas.
+
+384
+00:29:37.200 --> 00:29:40.800
+Agora, antes até de a gente continuar,
+
+385
+00:29:40.920 --> 00:29:44.680
+vamos verificar o código. Queremos ver o código.
+
+386
+00:29:45.400 --> 00:29:51.670
+Então, ele criou... a pasta de banco de dados com as migrações. Vamos olhar a migração.
+
+387
+00:29:51.810 --> 00:29:56.130
+Então, na mesma migração, ele vai criar tanto o usuário quanto o canal,
+
+388
+00:29:56.290 --> 00:30:00.210
+porque são duas tabelas. Ele poderia... Aqui seria uma recomendação também,
+
+389
+00:30:00.290 --> 00:30:05.190
+uma melhoria de criar as migrações tabela por tabela.
+
+390
+00:30:05.950 --> 00:30:11.390
+Apesar de que aqui, como nós temos esse relacionamento entre...
+
+391
+00:30:11.900 --> 00:30:14.280
+Eu só tenho o usuário... Não, dá para poder fazer separado.
+
+392
+00:30:15.040 --> 00:30:16.540
+Eu não tenho...
+
+393
+00:30:17.230 --> 00:30:21.110
+Estava pensando que as duas tinham chave estrangeira, na verdade só uma vai ter.
+
+394
+00:30:21.530 --> 00:30:28.170
+Nós poderíamos criar uma por arquivo, uma tabela por arquivo seria melhor, mas ok.
+
+395
+00:30:28.750 --> 00:30:32.170
+Isso estaria lá na revisão do
+
+396
+00:30:33.100 --> 00:30:34.480
+nosso plano de implementação.
+
+397
+00:30:34.520 --> 00:30:38.540
+Ele se implementou exatamente da forma que foi colocado para ele.
+
+398
+00:30:38.600 --> 00:30:44.340
+Se nós olharmos aqui a fase 2 de ALF,
+
+399
+00:30:44.460 --> 00:30:48.100
+ele vai... criar aqui a migração,
+
+400
+00:30:48.340 --> 00:30:51.940
+está óbvio que ele vai criar uma migração só para os dois.
+
+401
+00:30:52.200 --> 00:30:56.380
+Nós poderíamos ter feito essa atualização.
+
+402
+00:30:57.700 --> 00:31:00.360
+Ótimo. Então, temos aqui as duas entidades,
+
+403
+00:31:00.480 --> 00:31:03.740
+a entidade do canal, então tem o Entity Channels,
+
+404
+00:31:03.920 --> 00:31:06.860
+que corresponde à tabela, o ID, que é o UID,
+
+405
+00:31:07.080 --> 00:31:11.620
+o nome do canal, o nickname, que é unique, ó, ótimo,
+
+406
+00:31:11.700 --> 00:31:16.980
+50 caracteres como nós tínhamos colocado, a descrição pode ser nula,
+
+407
+00:31:17.500 --> 00:31:20.420
+e o relacionamento com o user ID aqui embaixo do relacionamento.
+
+408
+00:31:20.500 --> 00:31:22.240
+As duas datas, ótimo, excelente.
+
+409
+00:31:23.330 --> 00:31:27.990
+Na parte do usuário, temos ID, e-mail, password,
+
+410
+00:31:28.090 --> 00:31:30.430
+se é confirmado ou não, as duas datas,
+
+411
+00:31:30.590 --> 00:31:34.730
+e também aqui o relacionamento com o Chain, então o relacionamento side-by-side.
+
+412
+00:31:36.000 --> 00:31:37.740
+E até mesmo o select false,
+
+413
+00:31:37.820 --> 00:31:41.060
+para que ele não recupere de forma padrão o
+
+414
+00:31:41.120 --> 00:31:43.790
+password quando ele estiver fazendo o select.
+
+415
+00:31:43.870 --> 00:31:48.010
+Então, ótimo, era exatamente isso. Vamos dar uma olhada no teste de integração.
+
+416
+00:31:48.660 --> 00:31:52.180
+Então ele vai lá, coloca um describe bonitinho falando que a integração é ótima,
+
+417
+00:31:52.200 --> 00:31:55.180
+coloca aqui as variáveis da conexão com o TypeORM,
+
+418
+00:31:55.300 --> 00:31:57.180
+repositório do canal, repositório de channel.
+
+419
+00:31:57.720 --> 00:32:00.120
+Então ele cria o data source com
+
+420
+00:32:00.730 --> 00:32:04.470
+as variáveis, então aqui que ele estava rateando,
+
+421
+00:32:04.590 --> 00:32:08.930
+nós poderíamos melhorar isso aqui, não tem que ter localhost,
+
+422
+00:32:09.050 --> 00:32:12.710
+nós não estamos usando localhost, sempre vai ser via variável de ambiente.
+
+423
+00:32:15.030 --> 00:32:19.830
+Aí ele vai iniciar o banco de dados e vai começar a fazer os testes para ver se...
+
+424
+00:32:20.820 --> 00:32:22.560
+O UNIC está funcionando,
+
+425
+00:32:22.700 --> 00:32:27.860
+então ele vai lá e cria um canal com o nickname de channel.
+
+426
+00:32:28.140 --> 00:32:31.200
+Depois tenta criar novamente com o save aqui,
+
+427
+00:32:31.340 --> 00:32:33.980
+ele tem que dar erro. Ótimo, excelente.
+
+428
+00:32:34.820 --> 00:32:39.540
+Também a parte do usuário, ele foi o mesmo padrão aqui,
+
+429
+00:32:39.660 --> 00:32:42.320
+então isso aqui precisaria ser
+
+430
+00:32:42.860 --> 00:32:46.780
+melhorado. Aí ele vai fazer a mesma coisa, se gerou o UID,
+
+431
+00:32:46.900 --> 00:32:53.730
+se é false por padrão, se está confirmado, enfim.
+
+432
+00:32:54.470 --> 00:33:00.050
+E aqui para o UserModel. Aqui também, isso
+
+433
+00:33:00.560 --> 00:33:07.450
+aqui poderia ser melhor especificado numa revisão nossa de desenvolvedor.
+
+434
+00:33:07.530 --> 00:33:12.170
+Não precisaria usar o Postgres para fazer um teste como esse. Inclusive,
+
+435
+00:33:12.330 --> 00:33:18.570
+esse teste aqui não é um teste de unidade. Esse aqui é um teste de integração,
+
+436
+00:33:18.650 --> 00:33:22.570
+uma vez que ele tem... uma integração externa.
+
+437
+00:33:23.270 --> 00:33:26.670
+Aí eu poderia colocar um SQLite, mesmo que seja algo externo,
+
+438
+00:33:26.730 --> 00:33:30.250
+mas ele não depende de executar alguma coisa fora.
+
+439
+00:33:30.760 --> 00:33:36.620
+Então, por isso que muitas vezes o entendimento do teste de unidade pode ser... De
+
+440
+00:33:37.140 --> 00:33:40.580
+várias formas, várias pessoas entendem certos detalhes de forma diferente.
+
+441
+00:33:41.420 --> 00:33:45.380
+Aqui está o UsersModule e ele ainda não fez...
+
+442
+00:33:45.380 --> 00:33:48.560
+Ele colocou já os dois aqui porque ele precisava...
+
+443
+00:33:49.100 --> 00:33:54.030
+colocar o TypeORMModule com os dois aqui. Ele não colocou ainda,
+
+444
+00:33:54.110 --> 00:33:56.930
+provavelmente ele vai fazer a integração depois.
+
+445
+00:33:57.450 --> 00:34:01.370
+Então, além disso, a gente pode ir colocando aqui,
+
+446
+00:34:01.470 --> 00:34:04.830
+ele está usando, vamos
+
+447
+00:34:08.060 --> 00:34:13.400
+colocar mais uma instrução, de rever
+
+448
+00:34:15.450 --> 00:34:19.930
+como está sendo usado os
+
+449
+00:34:20.960 --> 00:34:24.380
+valores de env nos testes.
+
+450
+00:34:25.870 --> 00:34:32.510
+Evitar localhost, depois eu poderia pedir para ele colocar aqui em inglês e
+
+451
+00:34:34.750 --> 00:34:37.290
+No users mod
+
+452
+00:34:42.570 --> 00:34:45.410
+Demonstrar de
+
+453
+00:34:48.830 --> 00:34:51.370
+Forma melhor que é
+
+454
+00:34:51.370 --> 00:34:57.110
+Um teste de unidade quando
+
+455
+00:35:00.470 --> 00:35:04.370
+Se usa o .spec ele
+
+456
+00:35:05.720 --> 00:35:11.330
+Está usando banco de dados com .spec,
+
+457
+00:35:11.350 --> 00:35:13.060
+Enfim, só para a gente ter
+
+458
+00:35:13.890 --> 00:35:15.750
+Um
+
+459
+00:35:16.390 --> 00:35:18.470
+Vislumbre aqui e depois eu posso pedir para ele
+
+460
+00:35:18.470 --> 00:35:25.440
+Fazer apenas a coloque em inglês quero ficar digitando estou
+
+461
+00:35:34.360 --> 00:35:35.520
+Usando
+
+462
+00:35:37.410 --> 00:35:40.390
+Aqui o Copilot para poder fazer essa revisão,
+
+463
+00:35:40.450 --> 00:35:42.910
+Então são detalhes que nós precisamos ajustar,
+
+464
+00:35:42.990 --> 00:35:45.950
+Mas agora vamos para o Simplify
+
+465
+00:35:45.950 --> 00:35:50.040
+O Simplify talvez já faça algumas correções,
+
+466
+00:35:50.100 --> 00:35:53.040
+Ele não vai fazer correção nessa questão de testes
+
+467
+00:35:56.200 --> 00:35:57.460
+Ele pode até fazer,
+
+468
+00:35:57.560 --> 00:36:03.380
+Dependendo de como ele lê aqui o que está na fundação,
+
+469
+00:36:03.440 --> 00:36:08.840
+Ele pode fazer, mas não vai ser próprio dele. Ele vai falar de questões de sintaxe,
+
+470
+00:36:08.840 --> 00:36:12.660
+Code smells ou coisas do código em si.
+
+471
+00:36:12.780 --> 00:36:15.220
+Não nesse conceito aqui que nós estamos vendo.
+
+472
+00:36:15.300 --> 00:36:17.860
+Provavelmente aqui no localhost ele vai acabar removendo.
+
+473
+00:36:18.020 --> 00:36:21.060
+Então sempre nós precisamos fazer essa simplificação,
+
+474
+00:36:21.060 --> 00:36:23.860
+Essa revisão, porque tem esses detalhes.
+
+475
+00:36:24.430 --> 00:36:25.730
+Que acabam acontecendo.
+
+476
+00:36:26.290 --> 00:36:32.410
+E não é a questão do Sonnet estar com nível
+
+477
+00:36:32.960 --> 00:36:37.180
+Médio, poderia colocar o Opus, que vão acontecer essas questões também.
+
+478
+00:36:37.560 --> 00:36:41.560
+Mas o ganho está justamente em já ter essa estrutura e
+
+479
+00:36:41.560 --> 00:36:44.680
+Ela já está criada muito bem com toda a nossa base.
+
+480
+00:36:44.780 --> 00:36:47.380
+São esses pequenos ajustes para que a gente
+
+481
+00:36:47.380 --> 00:36:49.720
+Sempre possa colocar as coisas nos trilhos.
+
+482
+00:36:49.920 --> 00:36:52.300
+Pronto, com o barra Simplify...
+
+483
+00:36:53.320 --> 00:36:56.240
+Vamos ver aqui tudo que ele identificou.
+
+484
+00:37:01.640 --> 00:37:05.320
+E, na verdade, eu apostei e eu ia perder.
+
+485
+00:37:05.740 --> 00:37:10.980
+É porque ele acaba usando toda a nossa fundação. Se não tivéssemos uma boa fundação,
+
+486
+00:37:11.100 --> 00:37:15.480
+Ele não iria fazer essa mudança. Então, eu perdi.
+
+487
+00:37:15.560 --> 00:37:19.800
+A IA fez o que devia fazer.
+
+488
+00:37:19.960 --> 00:37:23.420
+Ela mudou o nome para Integration Spec.
+
+489
+00:37:24.240 --> 00:37:27.340
+Também tirou aquela parte do localhost. Então, ótimo.
+
+490
+00:37:29.290 --> 00:37:32.790
+E ele adicionou ali a parte, isso aqui é um detalhe dos testes,
+
+491
+00:37:32.790 --> 00:37:37.270
+Que ele está trabalhando ali com a base do Jest e também do Node no test config,
+
+492
+00:37:37.470 --> 00:37:41.790
+Porque isso acaba às vezes atrapalhando o diagnóstico de IDE,
+
+493
+00:37:41.890 --> 00:37:43.830
+Como o próprio VS Code.
+
+494
+00:37:44.030 --> 00:37:47.310
+Então, excelente. Podemos ainda rodar um barra contact,
+
+495
+00:37:47.510 --> 00:37:50.770
+Porque nós tínhamos muita vazão ainda.
+
+496
+00:37:51.290 --> 00:37:57.090
+Mas veja só, aqui já estamos entrando numa zona que começa a ficar perigosa.
+
+497
+00:37:57.500 --> 00:37:59.200
+Estamos em 46%.
+
+498
+00:37:59.200 --> 00:38:05.340
+Então, passou de 40%, ele vai tender a perder qualidade. O Simplify começou
+
+499
+00:38:07.350 --> 00:38:10.530
+A rodar muito antes disso. Então,
+
+500
+00:38:10.670 --> 00:38:13.440
+Ele ainda fez
+
+501
+00:38:13.440 --> 00:38:18.330
+Os rastreamentos com três
+
+502
+00:38:18.390 --> 00:38:20.670
+sub-agentes que tinham o seu próprio contexto.
+
+503
+00:38:21.050 --> 00:38:25.930
+Então, o que encheu foi a janela principal, mas eles passaram para...
+
+504
+00:38:26.460 --> 00:38:28.400
+para o agente principal, o que ele tinha que fazer.
+
+505
+00:38:28.600 --> 00:38:30.380
+Então, o agente principal não tinha que pensar muito.
+
+506
+00:38:30.520 --> 00:38:37.120
+Então, daqui para frente, não seria recomendado a gente continuar, a
+
+507
+00:38:38.210 --> 00:38:41.330
+não ser que a gente compacte e seja
+
+508
+00:38:41.910 --> 00:38:47.150
+reduzido bastante, volte lá para aquela faixa dos 33,
+
+509
+00:38:47.470 --> 00:38:49.100
+mas ok.
+
+510
+00:38:49.880 --> 00:38:54.020
+Depois de todas essas mudanças aqui, vamos só olhar a parte aqui dos testes.
+
+511
+00:38:56.980 --> 00:39:00.440
+Ah, na verdade eu achei que ele tinha tirado a parte do localhost, ele colocou,
+
+512
+00:39:00.460 --> 00:39:04.180
+foi o db, né? É, foi isso, achei que ele tinha tirado, não, mas ok.
+
+513
+00:39:05.710 --> 00:39:12.630
+Ainda eu não gosto disso aqui, porque esses valores padrão, às vezes podem mudar, e
+
+514
+00:39:14.130 --> 00:39:16.790
+eu quero confiar sempre nas variáveis de ambiente.
+
+515
+00:39:17.430 --> 00:39:19.490
+Mas, enfim, tem
+
+516
+00:39:20.000 --> 00:39:21.720
+pessoas que acabam utilizando dessa forma,
+
+517
+00:39:21.860 --> 00:39:26.140
+aí acaba sendo mais uma opinião de como o código vai ser implementado.
+
+518
+00:39:26.260 --> 00:39:27.400
+Então vamos fazer aqui novamente.
+
+519
+00:39:28.650 --> 00:39:34.580
+O commit antes, ok, fizemos a nossa implementação,
+
+520
+00:39:34.660 --> 00:39:37.440
+teve vários testes que já funcionaram,
+
+521
+00:39:44.250 --> 00:39:48.470
+aí eu vou dar o ok para ele fazer, então sumiu tudo daqui,
+
+522
+00:39:48.650 --> 00:39:55.490
+agora nós temos o itlog, o terceiro step implementation foi feito.
+
+523
+00:39:55.610 --> 00:39:57.930
+Então, antes da gente encerrar a aula,
+
+524
+00:39:58.030 --> 00:40:04.250
+vamos fazer novamente o compact daquela mesma forma e avaliar
+
+525
+00:40:04.770 --> 00:40:07.890
+qual vai ser o resultado dessa compactação. Porque
+
+526
+00:40:09.840 --> 00:40:14.320
+se a compactação vai começar, ela sempre vai adicionar,
+
+527
+00:40:14.320 --> 00:40:18.040
+vai adicionando coisas, ela pode começar a crescer,
+
+528
+00:40:18.180 --> 00:40:24.270
+e não vai valer a pena, porque nós devemos sempre ter aquela vazão a mais.
+
+529
+00:40:24.890 --> 00:40:27.370
+E às vezes pode ser uma tarefa mais complexa,
+
+530
+00:40:27.370 --> 00:40:30.770
+a IA pode ratear, ela pode ter que gastar mais tokens,
+
+531
+00:40:31.430 --> 00:40:35.530
+aqui ela pode usar o Context7 para poder pesquisar alguma coisa,
+
+532
+00:40:35.630 --> 00:40:39.190
+usar... outros servidores MCPs dependendo do seu projeto.
+
+533
+00:40:40.330 --> 00:40:44.770
+Então aí nós criaríamos uma nova sessão sem nenhum remorso,
+
+534
+00:40:44.790 --> 00:40:47.470
+como nós tínhamos falado aqui anteriormente.
+
+535
+00:40:47.870 --> 00:40:53.950
+Ótimo, então temos a nossa compactação feita, gerenciamento do contexto novamente,
+
+536
+00:40:54.110 --> 00:41:00.050
+vamos ver como está a nossa janela. Agora ele está até demorando mais.
+
+537
+00:41:00.390 --> 00:41:03.510
+Será que nós temos uma janela tão grande assim? Olha, ele voltou!
+
+538
+00:41:04.240 --> 00:41:09.400
+para aquela mesma etapa. Então, aqui nós temos o resumo do resumo do resumo.
+
+539
+00:41:10.160 --> 00:41:17.100
+Isso também precisa ficar claro. A próxima etapa é bem parecida com a anterior.
+
+540
+00:41:17.900 --> 00:41:21.920
+Inclusive, eu acho que ela deve ser até mais simples. Isso no meu entendimento,
+
+541
+00:41:21.920 --> 00:41:26.580
+de acordo com o planejamento. Porque ele vai criar a entidade do refresh token,
+
+542
+00:41:26.700 --> 00:41:28.000
+que ele vai armazenar no banco de dados,
+
+543
+00:41:28.140 --> 00:41:33.150
+e dos tokens opacos do reset da senha. Vai ter o teste de...
+
+544
+00:41:33.980 --> 00:41:36.900
+integração também, então eu poderia fazer aqui, mas aí,
+
+545
+00:41:37.020 --> 00:41:40.400
+no momento que eu vejo que não está ok, eu
+
+546
+00:41:40.910 --> 00:41:43.030
+posso fazer um novo e
+
+547
+00:41:45.210 --> 00:41:46.330
+colocar a
+
+548
+00:41:46.840 --> 00:41:51.060
+mesma coisa de novo. Eu só vou deixar o começo fazendo,
+
+549
+00:41:51.200 --> 00:41:55.740
+depois eu vou acabar pausando, vou até colocar aqui no modo padrão.
+
+550
+00:41:56.460 --> 00:41:59.560
+Então, inicio com uma nova janela de contexto,
+
+551
+00:41:59.740 --> 00:42:01.200
+Então tenho mais liberdade aqui agora.
+
+552
+00:42:01.580 --> 00:42:04.660
+A questão é que, como temos o progresso e toda essa organização,
+
+553
+00:42:05.190 --> 00:42:09.030
+Então, nós temos esse privilégio de conseguir fazer essa situação,
+
+554
+00:42:09.330 --> 00:42:11.950
+Porque nós organizamos todo esse workflow.
+
+555
+00:42:12.670 --> 00:42:18.310
+Então, ele já sabe que nós já implementamos três, e agora ele vai para o quatro.
+
+556
+00:42:18.590 --> 00:42:25.490
+Ele vai fazer aquelas checagens iniciais, vai gastar um pouco mais de token,
+
+557
+00:42:25.610 --> 00:42:29.950
+Mas inicialmente, porque ele vai precisar carregar algumas coisas,
+
+558
+00:42:30.070 --> 00:42:32.270
+Mas nós vamos ter mais janela disponível.
+
+559
+00:42:32.350 --> 00:42:34.370
+Então, vai começar lá pelos 16 ou 17.
+
+560
+00:42:35.910 --> 00:42:39.170
+Que ele vai marcar ali que o 1 está feito, que o 2 está feito,
+
+561
+00:42:39.270 --> 00:42:42.250
+Que o 3 está feito, e vai começar o 4.
+
+562
+00:42:42.290 --> 00:42:45.570
+E assim é a nossa dinâmica. Você vai manipulando,
+
+563
+00:42:45.670 --> 00:42:50.530
+Você tem o controle na mão de como as coisas vão andando.
+
+564
+00:42:50.850 --> 00:42:53.370
+Você faz esse gerenciamento do contexto.
+
+565
+00:42:54.130 --> 00:42:59.430
+Quanto melhor você fizer e entender se você deve compactar,
+
+566
+00:42:59.450 --> 00:43:03.810
+Até mesmo o caso do fork poderia ser feito ali, que eu posso forçar.
+
+567
+00:43:04.880 --> 00:43:06.400
+Infinitamente, nós já falamos disso.
+
+568
+00:43:07.620 --> 00:43:10.360
+Aqui seria mais o caso de que eu
+
+569
+00:43:10.360 --> 00:43:14.760
+Quero preservar aquela seção para poder fazer outros reusos.
+
+570
+00:43:14.780 --> 00:43:17.440
+Eu poderia forçar para poder tirar dúvidas,
+
+571
+00:43:17.460 --> 00:43:20.600
+Para fazer debug, para fazer inspeções,
+
+572
+00:43:20.880 --> 00:43:26.060
+Mas aí eu volto para aquela parte novamente de onde eu estava.
+
+573
+00:43:26.580 --> 00:43:29.380
+Aqui não temos muita utilidade ainda para o fork,
+
+574
+00:43:29.460 --> 00:43:34.300
+Mas deixe isso bem claro na sua cabeça que essas várias possibilidades...
+
+575
+00:43:34.920 --> 00:43:39.660
+É que fazem com que o seu fluxo fique bem fora tudo o que nós já fizemos.
+
+576
+00:43:40.220 --> 00:43:45.130
+Então, ele já começou aqui a implementar, estamos na fase 4,
+
+577
+00:43:45.390 --> 00:43:49.030
+E a primeira coisa que ele está pedindo para fazer é criar a entidade,
+
+578
+00:43:49.030 --> 00:43:53.230
+Como nós já havíamos dito. Então, eu vou terminar de fazer essa implementação,
+
+579
+00:43:53.250 --> 00:43:55.190
+Nós vamos brincar um pouco com o projeto,
+
+580
+00:43:55.410 --> 00:43:58.750
+E ainda nós vamos revisar tudo isso que
+
+581
+00:43:58.750 --> 00:44:03.250
+Foi feito para concluir essa implementação da autenticação,
+
+582
+00:44:03.750 --> 00:44:05.690
+E do cadastro também de usuário e outras coisas.
+

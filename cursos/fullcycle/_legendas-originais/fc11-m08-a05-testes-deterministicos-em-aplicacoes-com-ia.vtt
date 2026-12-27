@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:01.010 --> 00:00:02.590
+Olá pessoal, tudo bem?
+
+2
+00:00:02.730 --> 00:00:05.010
+No vídeo anterior a gente criou o primeiro
+
+3
+00:00:05.010 --> 00:00:07.990
+dataset de avaliação no nosso Knowledge Chat.
+
+4
+00:00:08.210 --> 00:00:11.510
+A ideia ali foi organizar casos representativos.
+
+5
+00:00:11.970 --> 00:00:13.950
+Perguntas que o sistema deve responder,
+
+6
+00:00:14.230 --> 00:00:17.890
+perguntas que ele deve recusar e perguntas
+
+7
+00:00:17.890 --> 00:00:22.370
+ambíguas onde o melhor comportamento é pedir esclarecimento.
+
+8
+00:00:22.710 --> 00:00:25.150
+Agora, antes de sair usando...
+
+9
+00:00:25.420 --> 00:00:31.540
+Judge, Ragas, Score Semântico ou qualquer avaliação mais sofisticada,
+
+10
+00:00:31.620 --> 00:00:35.480
+a gente precisa voltar para uma base que continha...
+
+11
+00:00:35.920 --> 00:00:38.420
+que continua sendo fundamental na realidade,
+
+12
+00:00:38.720 --> 00:00:41.400
+que são os nossos testes determinísticos.
+
+13
+00:00:41.560 --> 00:00:47.820
+E aqui é importante separar bem as coisas. Quando a gente fala de sistemas com IA,
+
+14
+00:00:47.920 --> 00:00:52.040
+muita gente já pensa direto em avaliação subjetiva.
+
+15
+00:00:52.160 --> 00:00:55.980
+Será que a resposta ficou boa? Será que o modelo foi relevante?
+
+16
+00:00:56.080 --> 00:01:01.440
+Será que o texto ficou claro? Será que o judge deu uma nota alta?
+
+17
+00:01:02.930 --> 00:01:04.830
+Tudo isso é de fato importante,
+
+18
+00:01:05.270 --> 00:01:10.610
+mas existe uma camada anterior que não deveria depender do julgamento semântico.
+
+19
+00:01:10.810 --> 00:01:14.210
+A aplicação continua tendo,
+
+20
+00:01:14.210 --> 00:01:16.890
+no final das contas, um contrato. Então,
+
+21
+00:01:16.930 --> 00:01:21.110
+se a API diz que retorna answer, has answer, needs clarification,
+
+22
+00:01:21.850 --> 00:01:25.830
+sources e debug, esses campos precisam existir.
+
+23
+00:01:25.850 --> 00:01:29.810
+Se a sua pergunta não tem a resposta na base,
+
+24
+00:01:29.970 --> 00:01:35.450
+o sistema precisa retornar uma recusa controlada. Se o hasAnswer é falso,
+
+25
+00:01:35.450 --> 00:01:39.630
+não deveria ter fonte. Se o hasAnswer é verdadeiro,
+
+26
+00:01:39.650 --> 00:01:42.650
+a resposta precisa ter pelo menos uma fonte.
+
+27
+00:01:42.810 --> 00:01:48.070
+Se o debug for igual a falso, a API não deveria retornar debug.
+
+28
+00:01:48.390 --> 00:01:52.970
+Se o debug é igual a true, o debug precisa aparecer como uma estrutura válida.
+
+29
+00:01:53.210 --> 00:01:57.870
+Nada disso precisa de um LLM as judge.
+
+30
+00:01:58.170 --> 00:02:01.670
+Isso aí, no final das contas, é teste determinístico.
+
+31
+00:02:01.790 --> 00:02:05.570
+É o tipo de avaliação que a gente consegue fazer com um acerto normal,
+
+32
+00:02:05.830 --> 00:02:11.890
+com um PyTest, com um teste de API, com esquema, com contrato e etc.
+
+33
+00:02:13.230 --> 00:02:18.250
+Ela é extremamente importante, porque antes de discutir se a resposta está boa,
+
+34
+00:02:18.390 --> 00:02:22.670
+a aplicação precisa estar se comportando de forma previsível.
+
+35
+00:02:22.890 --> 00:02:25.210
+E pensa no nosso Knowledge Chat.
+
+36
+00:02:25.410 --> 00:02:29.290
+A resposta pode variar um pouco no texto. O modelo pode responder.
+
+37
+00:02:29.490 --> 00:02:33.770
+O plano Enterprise tem a resposta até uma hora para P1.
+
+38
+00:02:34.320 --> 00:02:36.380
+Ou, para incidentes P1 no Enterprise,
+
+39
+00:02:36.680 --> 00:02:41.020
+o tempo de resposta é de até uma hora com atendimento 24 por 7.
+
+40
+00:02:41.280 --> 00:02:43.940
+As duas respostas podem estar corretas,
+
+41
+00:02:43.940 --> 00:02:47.500
+mas o contrato não pode variar do mesmo jeito.
+
+42
+00:02:47.720 --> 00:02:50.960
+Se a aplicação respondeu com hasAnswer .true,
+
+43
+00:02:51.080 --> 00:02:55.220
+ela precisa sustentar isso com fonte. Se o sistema pediu esclarecimento,
+
+44
+00:02:55.540 --> 00:02:59.460
+ele não deveria fingir que respondeu. Se a pergunta está fora da base,
+
+45
+00:02:59.660 --> 00:03:04.040
+ele não deveria devolver fonte aleatória só para preencher o campo.
+
+46
+00:03:04.220 --> 00:03:06.980
+E esse tipo de teste pega problemas que
+
+47
+00:03:06.980 --> 00:03:10.720
+uma avaliação semântica poderia deixar passar.
+
+48
+00:03:10.900 --> 00:03:14.120
+Por exemplo, imagina que uma resposta textual está boa,
+
+49
+00:03:14.220 --> 00:03:19.520
+mas o campo sources veio vazio. Para o usuário final, talvez o texto pareça correto,
+
+50
+00:03:19.520 --> 00:03:22.800
+mas arquiteturalmente o sistema quebrou uma regra importante.
+
+51
+00:03:23.180 --> 00:03:25.940
+Resposta com regra precisa ser rastreável.
+
+52
+00:03:26.690 --> 00:03:30.130
+Outro exemplo, o modelo gera uma resposta perfeita,
+
+53
+00:03:30.130 --> 00:03:34.090
+mas o output estruturado falha e a API devolve erro.
+
+54
+00:03:34.330 --> 00:03:38.670
+Nesse caso, o problema não é a qualidade da resposta, é o contrato de integração.
+
+55
+00:03:39.850 --> 00:03:44.050
+Outro exemplo, o sistema responde, não encontrei informação suficiente,
+
+56
+00:03:44.510 --> 00:03:49.150
+mas o resensor veio como true. Então, isso quebra qualquer métrica posterior,
+
+57
+00:03:49.270 --> 00:03:53.970
+porque os evaluators vão interpretar aquele caso como resposta válida. Então,
+
+58
+00:03:54.030 --> 00:03:59.410
+testes determinísticos continuam sendo a primeira linha de defesa.
+
+59
+00:03:59.510 --> 00:04:04.850
+Eles não testam de forma geral só o RAG. Em uma chamada simples, o modelo,
+
+60
+00:04:05.070 --> 00:04:08.890
+eles podem validar se a saída está em gestão válida,
+
+61
+00:04:08.970 --> 00:04:13.210
+se os campos obrigatórios existem, se os limites de tokens foram respeitados.
+
+62
+00:04:13.390 --> 00:04:16.950
+Em tool calling, eles podem variar se a ferramenta chamada existe,
+
+63
+00:04:17.190 --> 00:04:19.010
+se o argumento respeita os esquemas,
+
+64
+00:04:19.150 --> 00:04:22.270
+se uma ação perigosa exige confirmação ou se uma
+
+65
+00:04:22.270 --> 00:04:24.510
+falha de ferramenta gera um erro controlado.
+
+66
+00:04:24.690 --> 00:04:29.030
+Em agentes, eles podem validar número máximo de passos,
+
+67
+00:04:29.050 --> 00:04:31.250
+se uma ferramenta proibida não foi chamada,
+
+68
+00:04:31.410 --> 00:04:35.410
+se o agente parou quando ele deveria e se o resultado final,
+
+69
+00:04:35.490 --> 00:04:38.290
+por exemplo, tem uma estrutura esperada. Ou seja,
+
+70
+00:04:38.450 --> 00:04:42.270
+antes de avaliar a inteligência, a gente avalia o contrato.
+
+71
+00:04:42.370 --> 00:04:44.290
+E isso é uma ideia muito importante,
+
+72
+00:04:44.530 --> 00:04:48.650
+porque a pior coisa é transformar avaliação em uma camada nebulosa,
+
+73
+00:04:48.670 --> 00:04:51.490
+onde tudo depende de interpretação.
+
+74
+00:04:51.650 --> 00:04:54.730
+Sistemas com IA ainda são sistemas de software.
+
+75
+00:04:54.870 --> 00:04:59.110
+Eles têm API, contrato, tipo, esquema, política, erro, status,
+
+76
+00:04:59.370 --> 00:05:05.730
+limite, fonte, permissão e observabilidade. Então, a ordem saudável é... Primeiro,
+
+77
+00:05:05.730 --> 00:05:10.350
+garanta o contrato, depois avalie a qualidade. No nosso projeto,
+
+78
+00:05:10.510 --> 00:05:13.430
+a próxima prática vai ser exatamente isso.
+
+79
+00:05:13.550 --> 00:05:15.610
+A gente vai usar o dataset que a gente criou.
+
+80
+00:05:16.000 --> 00:05:20.060
+Mas ainda a gente não vai julgar se o texto da resposta está perfeito.
+
+81
+00:05:20.220 --> 00:05:22.500
+A gente vai validar coisas objetivas.
+
+82
+00:05:22.600 --> 00:05:26.680
+A pergunta deveria gerar resposta, então esperemos, por exemplo,
+
+83
+00:05:26.860 --> 00:05:30.300
+um resensor igual a true. A pergunta devia pedir esclarecimento,
+
+84
+00:05:30.440 --> 00:05:33.660
+então a gente espera que o needs clarification seja igual a true.
+
+85
+00:05:33.760 --> 00:05:38.820
+A pergunta deveria ser recusada, a gente espera resensor igual a false.
+
+86
+00:05:39.280 --> 00:05:42.480
+Então, se existe resposta, a gente quer fonte.
+
+87
+00:05:42.500 --> 00:05:44.640
+Se não existe, a gente não quer fonte.
+
+88
+00:05:45.170 --> 00:05:47.670
+Então, esses testes, eles parecem super simples,
+
+89
+00:05:47.890 --> 00:05:51.370
+mas eles criam uma base muito importante para o restante do módulo,
+
+90
+00:05:51.410 --> 00:05:55.750
+tá? Porque quando a gente chega, por exemplo, em RAGAs ou LLMS Judge,
+
+91
+00:05:56.130 --> 00:05:59.370
+Langfields Experiment e comparação de versões,
+
+92
+00:05:59.470 --> 00:06:02.770
+a gente não vai estar testando e tentando avaliar
+
+93
+00:06:02.770 --> 00:06:06.630
+apenas o sistema que nem respeita o próprio contrato,
+
+94
+00:06:06.630 --> 00:06:09.810
+na realidade, né? Então, guarda essa ideia.
+
+95
+00:06:10.070 --> 00:06:12.670
+Evaluation não substitui teste determinístico,
+
+96
+00:06:12.750 --> 00:06:15.620
+ele complementa. Teste determinístico responde.
+
+97
+00:06:15.620 --> 00:06:19.160
+O sistema cumpriu o contrato? Evaluation responde.
+
+98
+00:06:19.160 --> 00:06:22.160
+O comportamento foi bom? Em sistemas com IA,
+
+99
+00:06:22.240 --> 00:06:26.060
+a gente precisa das duas coisas trabalhando junto. E no próximo vídeo,
+
+100
+00:06:26.200 --> 00:06:29.020
+a gente vai colocar isso em prática e criar testes de
+
+101
+00:06:29.020 --> 00:06:33.220
+Contrato para o Knowledge Chat usando os casos do nosso dataset.
+
+102
+00:06:33.620 --> 00:06:35.280
+Fechou? Então, vamos nessa.
+

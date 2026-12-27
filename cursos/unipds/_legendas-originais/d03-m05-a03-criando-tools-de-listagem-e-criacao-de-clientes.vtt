@@ -1,0 +1,2194 @@
+WEBVTT
+
+00:00:08.160 --> 00:00:09.760
+Agora vou te mostrar 1 pouco do que
+
+00:00:09.760 --> 00:00:12.559
+eu te contei sobre os MCPs não serem
+
+00:00:12.559 --> 00:00:15.380
+basicamente 1 pra 1 aí dos seus endpoints
+
+00:00:15.545 --> 00:00:18.905
+e sim terem ações que você pode abstrair
+
+00:00:18.905 --> 00:00:21.625
+dentro do seu servidor MCP então você pode
+
+00:00:21.625 --> 00:00:23.785
+a partir de 1 ação executar vários e
+
+00:00:23.785 --> 00:00:27.465
+vários endpoints diferentes facilitando a vida do nosso
+
+00:00:27.465 --> 00:00:30.025
+usuário final então pra demonstrar isso a gente
+
+00:00:30.025 --> 00:00:31.980
+vai usar aqui esse essa API que a
+
+00:00:31.980 --> 00:00:33.820
+gente já vem usando que ela pode deixar
+
+00:00:33.820 --> 00:00:36.940
+o usuário pesquisar por ID ou simplesmente retornar
+
+00:00:36.940 --> 00:00:38.860
+a lista inteira então a gente vai deixar
+
+00:00:38.860 --> 00:00:41.020
+o nosso cliente final mandar os parâmetros que
+
+00:00:41.020 --> 00:00:43.260
+a gente precisar e aí sim no nosso
+
+00:00:43.260 --> 00:00:46.140
+MCP a gente pode chamar outros endpoints pra
+
+00:00:46.140 --> 00:00:49.605
+exemplificar a coisa da ação não necessariamente ser
+
+00:00:49.605 --> 00:00:52.824
+1 depara total mas sim poder falar olha
+
+00:00:52.964 --> 00:00:56.004
+remove o usuário do nome x ou remove
+
+00:00:56.004 --> 00:00:57.925
+todos os usuários que tem o nome x
+
+00:00:57.925 --> 00:00:59.684
+ele pode ir lá usar a nossa ação
+
+00:00:59.684 --> 00:01:01.899
+de remover e a nossa ação lá buscar
+
+00:01:01.899 --> 00:01:03.420
+qual que é o ID do cliente vai
+
+00:01:03.420 --> 00:01:05.759
+buscar os detalhes da informação dele e eventualmente
+
+00:01:05.979 --> 00:01:11.119
+poder removelo também então bora implementar essa parada.
+
+00:01:12.380 --> 00:01:14.485
+Então a gente tem lá os nossos tools
+
+00:01:14.485 --> 00:01:16.485
+né a gente tem o list costumer hoje
+
+00:01:16.485 --> 00:01:19.125
+que já está funcional e é legal a
+
+00:01:19.125 --> 00:01:21.604
+gente já criar algum teste automatizado aí pra
+
+00:01:21.604 --> 00:01:23.445
+gente validar então como a gente vai poder
+
+00:01:23.445 --> 00:01:25.445
+fazer o filtro dos usuários acho que nada
+
+00:01:25.445 --> 00:01:27.530
+mais justo a gente já implementar o teste
+
+00:01:27.530 --> 00:01:31.130
+pra criação né? Pra gente poder, reusálo aí
+
+00:01:31.130 --> 00:01:33.610
+nos outras tools. Então eu vou lá no
+
+00:01:33.610 --> 00:01:39.050
+nosso tools teste. A gente tem esse para
+
+00:01:39.050 --> 00:01:40.890
+listar todos os clientes, eu agora eu vou
+
+00:01:40.890 --> 00:01:43.384
+listar agora eu vou criar 1, pra gente
+
+00:01:43.384 --> 00:01:46.505
+poder criar 1 cliente né? Então vai ser
+
+00:01:46.505 --> 00:01:52.185
+1, create costumer certo? Na criação dele ele
+
+00:01:52.185 --> 00:01:54.580
+vai retornar somente 1 item, então eu vou
+
+00:01:54.580 --> 00:01:58.000
+duplicar aqui e vai ser no singular costumer
+
+00:01:58.160 --> 00:02:00.340
+resulte ao invés de costumers vai ser o
+
+00:02:00.340 --> 00:02:03.460
+único costumer e ele vai tornar o id
+
+00:02:03.460 --> 00:02:06.195
+ou só 1 item no nosso caso aí.
+
+00:02:06.435 --> 00:02:12.915
+Beleza? Então shoot create hey costumer e aí
+
+00:02:12.915 --> 00:02:15.395
+a gente pode mandar os argumentos né? Olhando
+
+00:02:15.395 --> 00:02:17.075
+no needme lá da nossa pai, a gente
+
+00:02:17.075 --> 00:02:18.515
+já sabe mais ou menos como que a
+
+00:02:18.515 --> 00:02:20.275
+gente faz pra cadastrar 1 cliente certo? Olha
+
+00:02:20.275 --> 00:02:22.200
+a gente tem 1 post, e vai receber
+
+00:02:22.200 --> 00:02:25.640
+o nome, e o telefone, então vamos fazer
+
+00:02:25.640 --> 00:02:28.220
+essa mesma ideia então name sei lá, teste
+
+00:02:29.560 --> 00:02:33.879
+sei lá vou colocar, Ana por exemplo, vou
+
+00:02:33.879 --> 00:02:36.995
+colocar o fone, e aí a gente coloca
+
+00:02:36.995 --> 00:02:39.235
+1 número qualquer aí sei lá, a gente
+
+00:02:39.235 --> 00:02:40.995
+nem tá validando muita coisa só tá valendo
+
+00:02:40.995 --> 00:02:43.155
+1 número e o dele, no lugar do
+
+00:02:43.155 --> 00:02:45.075
+singular aqui no lugar do plural vai ser
+
+00:02:45.075 --> 00:02:48.755
+o singular, aqui vai ser o costumer, e
+
+00:02:48.755 --> 00:02:51.770
+agora a gente pode até comparar né? Os
+
+00:02:51.770 --> 00:02:53.690
+dados que ele vai retornar, eu não lembro
+
+00:02:53.690 --> 00:02:56.890
+bem se ele retorna é o objeto inteiro
+
+00:02:56.890 --> 00:02:59.290
+ele só retorna o id né? Vamos dar
+
+00:02:59.290 --> 00:03:02.250
+1 olhada aqui. É a gente pode até
+
+00:03:02.250 --> 00:03:04.010
+rodar 1 vez mais na verdade a gente
+
+00:03:04.010 --> 00:03:06.665
+pode até é a gente pode rodar esse
+
+00:03:06.665 --> 00:03:11.145
+post novamente, pra gente validar o que que
+
+00:03:11.145 --> 00:03:13.245
+ele retorna né? Então eu vou rodar aqui,
+
+00:03:13.625 --> 00:03:16.265
+e olha ele retorna o message e o
+
+00:03:16.265 --> 00:03:18.185
+id né? Então ele só retorna o id
+
+00:03:18.185 --> 00:03:19.865
+então não é nem o costumer nesse caso
+
+00:03:19.865 --> 00:03:22.510
+não. Então sei lá, a gente pode colocar
+
+00:03:22.510 --> 00:03:25.810
+no costumer id aqui vai ser o message
+
+00:03:28.110 --> 00:03:34.350
+que é 1 string e o id que
+
+00:03:34.350 --> 00:03:37.944
+é 1 string também. Beleza. Eu vou colocar
+
+00:03:37.944 --> 00:03:41.505
+aqui como create costumer resulte pra gente saber
+
+00:03:41.505 --> 00:03:45.965
+o que é de criação né? Então beleza,
+
+00:03:46.424 --> 00:03:49.144
+aí a gente tem que garantir que esse
+
+00:03:49.144 --> 00:03:53.680
+costumer aí que o dele né, tenha alguma
+
+00:03:53.680 --> 00:03:58.020
+coisa no dele, a gente só fecha aqui,
+
+00:03:58.720 --> 00:04:07.945
+então, shoot contém e pode fazer a mesma
+
+00:04:07.945 --> 00:04:12.105
+coisa pro message né? Ah o message já
+
+00:04:12.105 --> 00:04:13.785
+é fixo então o message a gente pode
+
+00:04:13.785 --> 00:04:23.240
+copiar né? Então a message vai ser o.
+
+00:04:26.900 --> 00:04:29.139
+Aí a gente passa essa mensagem e passa
+
+00:04:29.139 --> 00:04:36.835
+aquele retornou também. Opa. Então aqui a gente
+
+00:04:36.835 --> 00:04:38.755
+tem que colocar o nome né? Então a
+
+00:04:38.755 --> 00:04:43.875
+gente pega aqui hein. Olha const user, ou
+
+00:04:43.875 --> 00:04:49.259
+costumer né? Aí aqui no argumentos a gente
+
+00:04:49.259 --> 00:04:57.259
+manda. Esses dados do costumer. Pra quê? Pra
+
+00:04:57.259 --> 00:04:59.500
+gente poder usar esse nome aqui embaixo né
+
+00:04:59.500 --> 00:05:06.685
+então, o user. Vai ser costumer ponto ana
+
+00:05:06.685 --> 00:05:13.005
+né ponto name. Aí sim. Então, sei lá.
+
+00:05:13.005 --> 00:05:14.445
+Tá eu não vou nem colocar texto aqui
+
+00:05:14.445 --> 00:05:16.044
+não, que ele já vai mostrar que a
+
+00:05:16.044 --> 00:05:19.400
+mensagem está inválida então dá 1 formatadinha, salva
+
+00:05:19.860 --> 00:05:21.620
+aí, e a gente espera aí que dê
+
+00:05:21.620 --> 00:05:24.180
+problema da tool né? Que ele não entenda
+
+00:05:24.180 --> 00:05:25.540
+qual que é a tool que já tem
+
+00:05:25.540 --> 00:05:27.620
+lá. Então nesse caso aqui olha ele está
+
+00:05:27.620 --> 00:05:31.155
+dando problema no id. Então o que que
+
+00:05:31.155 --> 00:05:33.395
+retornou, vamos colocar aqui 1 breakpoint a gente
+
+00:05:33.395 --> 00:05:36.754
+vê o que que retornou nesse resulte. Olha
+
+00:05:36.754 --> 00:05:41.574
+ele retornou o content mCP errou createn notchFould
+
+00:05:41.875 --> 00:05:43.974
+então beleza é isso aí que a gente
+
+00:05:44.115 --> 00:05:47.260
+precisa validar. Inclusive ele nem retorna, é ele
+
+00:05:47.260 --> 00:05:50.140
+só retornou o extru e tal, então vamos
+
+00:05:50.140 --> 00:05:53.820
+criar o nosso create costumer, agora agora ficou
+
+00:05:53.820 --> 00:05:55.520
+mais fácil né, agora a gente já criou
+
+00:05:55.820 --> 00:05:59.180
+o nosso tool pra listagem, agora pra criação
+
+00:05:59.180 --> 00:06:04.675
+então create costumer se a gente quiser copiar
+
+00:06:04.675 --> 00:06:06.515
+e colar tudo isso aqui olha, aí a
+
+00:06:06.515 --> 00:06:10.295
+gente só sai alterando, então aqui vai ser
+
+00:06:10.595 --> 00:06:16.610
+o create costumer certo? Register ao invés de
+
+00:06:16.610 --> 00:06:21.889
+list é o create beleza então aqui vai
+
+00:06:21.889 --> 00:06:26.530
+ser create a costumer inputschema putz agora a
+
+00:06:26.530 --> 00:06:28.050
+gente já sabe né? Então vai ter o
+
+00:06:28.050 --> 00:06:36.215
+name z ponto string ponto descrevem a user
+
+00:06:36.215 --> 00:06:46.270
+name ou a costumer name né E o
+
+00:06:46.270 --> 00:07:03.764
+telefone. Verdade, aqui tem que ser. E aqui
+
+00:07:03.764 --> 00:07:10.585
+vai ser o fone number all the custom
+
+00:07:11.205 --> 00:07:14.289
+ou o number também daria. Beleza, a saída
+
+00:07:14.289 --> 00:07:15.810
+dele a gente já sabe que ele retorna
+
+00:07:15.810 --> 00:07:19.169
+1 id né? Então vamos colocar aí. Vai
+
+00:07:19.169 --> 00:07:24.610
+ser o id z ponto string aí eu
+
+00:07:24.610 --> 00:07:28.455
+vou colocar aqui o ponto descrebe então esse
+
+00:07:28.455 --> 00:07:34.455
+aí é o mongo dv Object id the
+
+00:07:34.455 --> 00:07:38.775
+newey e ele pede também o message né?
+
+00:07:38.775 --> 00:07:42.290
+Então message e a gente coloca aqui vai
+
+00:07:42.290 --> 00:07:47.810
+ser a confirmation message. Perfeito, então a gente
+
+00:07:47.810 --> 00:07:49.730
+já tem aí pra os dados pra gente
+
+00:07:49.730 --> 00:07:52.770
+poder criar ele, agora a gente recebe esses
+
+00:07:52.770 --> 00:07:55.725
+parâmetros, então vai ser o name, e vai
+
+00:07:55.725 --> 00:08:00.525
+ser o fone também. E aí a gente
+
+00:08:00.525 --> 00:08:02.764
+vai fazendo o processo contrário né? Então a
+
+00:08:02.764 --> 00:08:04.925
+gente tem lá o create costumers só que
+
+00:08:04.925 --> 00:08:06.125
+lá acho que a gente só criou o
+
+00:08:06.125 --> 00:08:08.465
+create costumers então a gente pode sei lá
+
+00:08:08.764 --> 00:08:13.169
+create costumer passa o name e o fone
+
+00:08:14.669 --> 00:08:17.870
+e a gente sai lá cadastrando esse cara
+
+00:08:17.870 --> 00:08:20.770
+né? Então como a gente sabe o resultado
+
+00:08:20.910 --> 00:08:25.185
+dele eu vou eu vou simplesmente mandar aí
+
+00:08:25.245 --> 00:08:28.065
+esse objeto completo que vai vim de lá.
+
+00:08:28.445 --> 00:08:31.645
+Então ele vai mandar esse objeto completo, aqui
+
+00:08:31.645 --> 00:08:33.745
+ele vai imprimir o meu objeto completo também,
+
+00:08:33.965 --> 00:08:37.005
+e agora a gente cria esse create costumer
+
+00:08:37.005 --> 00:08:40.070
+lá no nosso service. Então vamos lá pra
+
+00:08:40.330 --> 00:08:44.690
+nossa service. Vai ser o create costumer, name
+
+00:08:44.690 --> 00:08:47.970
+phone, na verdade a gente já tem o
+
+00:08:47.970 --> 00:08:49.490
+costumer né? Então a gente já pode usar
+
+00:08:49.490 --> 00:08:53.185
+o costumer como o costumer que já está
+
+00:08:53.185 --> 00:08:55.745
+lá no nosso tipo dos dados né? Já
+
+00:08:55.745 --> 00:08:57.425
+está aqui no domínio então a gente pode
+
+00:08:57.425 --> 00:09:03.665
+usar ele pra criar. Então salvei, agora que
+
+00:09:03.665 --> 00:09:09.690
+que ele está reclamando, Acho que é do
+
+00:09:09.690 --> 00:09:12.090
+tipo do retorno né? Mas beleza, dessa forma
+
+00:09:12.090 --> 00:09:13.610
+vai passar, então ele já sabe que é
+
+00:09:13.610 --> 00:09:15.450
+o costumer lá que tem o nome e
+
+00:09:15.450 --> 00:09:18.650
+o fone, ah que agora está void né?
+
+00:09:18.650 --> 00:09:20.730
+Então a gente só ajusta o retorno dele
+
+00:09:20.730 --> 00:09:22.065
+aqui, que ele vai parar de dar erro.
+
+00:09:23.025 --> 00:09:25.425
+Perfeito então o create costumer vai ser bem
+
+00:09:25.425 --> 00:09:27.605
+similar então a gente vai fazer o quê?
+
+00:09:28.225 --> 00:09:34.085
+A gente vai simplesmente dar 1 return disclint
+
+00:09:35.490 --> 00:09:37.810
+create costumer pô Eric mas a gente só
+
+00:09:37.810 --> 00:09:40.130
+tá repassando os dados? Sim, mas na hora
+
+00:09:40.130 --> 00:09:41.670
+que a gente for fazer a regra específica
+
+00:09:41.730 --> 00:09:43.910
+aí acho que vai fazer mais sentido né?
+
+00:09:44.130 --> 00:09:47.730
+Opa costumer aqui inclusive a gente pode usar
+
+00:09:47.730 --> 00:09:50.690
+1 1 sacada do próprio Typescript que é
+
+00:09:50.690 --> 00:09:52.745
+o omit e a gente sabe que no
+
+00:09:52.745 --> 00:09:54.904
+create ele nunca vai passar o underline aí
+
+00:09:54.904 --> 00:09:56.824
+né? Então a gente pode colocar aí pra
+
+00:09:56.824 --> 00:09:58.904
+ele omitir o underline se alguém passar né?
+
+00:09:58.904 --> 00:10:00.745
+Então esse é 1 tipo de dado bem
+
+00:10:00.745 --> 00:10:06.459
+legal pra gente reutilizar por aí. Perfeito, então
+
+00:10:06.459 --> 00:10:08.140
+com isso a gente vai lá pro nosso
+
+00:10:08.140 --> 00:10:10.480
+client agora e a gente cria esse client
+
+00:10:10.779 --> 00:10:15.440
+server aí então vamos aqui nesse cara, assync
+
+00:10:16.140 --> 00:10:20.714
+create costumer então vai ser o costumer e
+
+00:10:20.714 --> 00:10:22.315
+aí é bem similar né mano a gente
+
+00:10:22.315 --> 00:10:26.315
+pode copiar e colar aqui então aqui na
+
+00:10:26.315 --> 00:10:28.495
+verdade não é 1 ray né é só
+
+00:10:30.875 --> 00:10:32.634
+não é nem o costumer que ele retorna
+
+00:10:32.634 --> 00:10:36.690
+né Na real eu acho que a gente
+
+00:10:36.690 --> 00:10:39.170
+pode pegar daquele teste e a gente joga
+
+00:10:39.170 --> 00:10:42.870
+esse tipo esse messenger aqui olha lá no
+
+00:10:42.930 --> 00:10:45.730
+no no também né? Então sei lá a
+
+00:10:45.730 --> 00:10:49.170
+gente pode pegar aqui vou recortar esse objeto
+
+00:10:49.170 --> 00:10:54.205
+aqui olha Aí lá no nosso costumer eu
+
+00:10:54.205 --> 00:10:56.685
+vou fazer 1 esquema similar aqui pra gente
+
+00:10:56.685 --> 00:11:04.070
+ter do nosso costumer create né? Sporttype createge
+
+00:11:04.930 --> 00:11:08.450
+costumer então vai ser esse tipo aí. Ah
+
+00:11:08.450 --> 00:11:10.610
+e a gente só reutiliza né? Então salvei
+
+00:11:10.610 --> 00:11:14.850
+aqui, aí no lugar, espera aí que ele
+
+00:11:14.850 --> 00:11:22.095
+parou no breakpoints F 5. Então aqui vai
+
+00:11:22.095 --> 00:11:26.894
+ser o nosso Type, createge costumer também, aí
+
+00:11:26.894 --> 00:11:34.279
+aqui vai ser o, createge Customer. E aí
+
+00:11:34.279 --> 00:11:38.079
+a gente pode reutilizálo aqui na nossa service
+
+00:11:38.079 --> 00:11:41.120
+né? Então aqui eu só salvo vamos lá
+
+00:11:41.120 --> 00:11:46.685
+pra o nosso http client então costumer. Acho
+
+00:11:46.685 --> 00:11:49.885
+que é createge costumer né? Acho que tem
+
+00:11:49.885 --> 00:11:54.605
+que ser as promis. Aí aí fica show
+
+00:11:54.605 --> 00:11:56.925
+né? Agora no lugar desse fat aí a
+
+00:11:56.925 --> 00:12:00.160
+gente vai passar mais algumas propriedades né então
+
+00:12:00.160 --> 00:12:02.820
+tem 1 método que vai ser o post
+
+00:12:03.680 --> 00:12:06.900
+vamos passar o contenttype aí também pros headers
+
+00:12:07.280 --> 00:12:09.440
+e a gente passa finalmente o então a
+
+00:12:09.440 --> 00:12:13.285
+gente dá 1 json stringfy no custom só
+
+00:12:13.285 --> 00:12:15.205
+isso só tudo isso agora o que que
+
+00:12:15.205 --> 00:12:16.885
+a gente espera que ele vai bater na
+
+00:12:16.885 --> 00:12:19.045
+nossa API vai cadastrar o item e a
+
+00:12:19.045 --> 00:12:21.925
+gente vai poder listar ele depois então vamos
+
+00:12:21.925 --> 00:12:24.485
+salvando de trás pra frente aí pra gente
+
+00:12:24.485 --> 00:12:26.725
+ver olha então o costumer aqui está certinho
+
+00:12:26.725 --> 00:12:28.910
+vai enviar aí nosso costumer do jeito que
+
+00:12:28.910 --> 00:12:32.210
+a gente quer, e aqui a gente poderia
+
+00:12:32.590 --> 00:12:33.710
+visualizar mas acho que a gente vai ter
+
+00:12:33.710 --> 00:12:35.710
+que salvar o teste pra ver esse resultado
+
+00:12:35.710 --> 00:12:38.770
+final porque o mcp é executado como 1
+
+00:12:38.910 --> 00:12:41.825
+processo adicional né então aqui no nosso create
+
+00:12:41.885 --> 00:12:43.725
+está no create eu vou colocar 1 breakpoint
+
+00:12:43.725 --> 00:12:46.385
+aqui e vamos ver se ele conseguiu cadastrar
+
+00:12:46.445 --> 00:12:49.024
+né? Aparentemente já deu alguns erros ali hein?
+
+00:12:49.645 --> 00:12:53.149
+Olha é erro de import então aqui faltou
+
+00:12:53.370 --> 00:12:57.209
+o type vamos ver qual mais que vai
+
+00:12:57.209 --> 00:13:00.829
+ter problema. Então salva o teste de novo.
+
+00:13:02.089 --> 00:13:04.649
+Beleza parou lá no nosso teste que que
+
+00:13:04.649 --> 00:13:06.910
+tem no resultado olha ele voltou como erro
+
+00:13:07.475 --> 00:13:09.715
+ele falou que o create customer ainda não
+
+00:13:09.715 --> 00:13:12.755
+existe então vamos ver se a gente definiu
+
+00:13:12.755 --> 00:13:15.255
+ah faltou a gente importar na server né?
+
+00:13:15.875 --> 00:13:18.275
+Então lá na server igual a gente fez
+
+00:13:18.275 --> 00:13:20.835
+do register costumers tool a gente vai fazer
+
+00:13:20.835 --> 00:13:26.650
+o register create costumerTool então o serve passa
+
+00:13:26.650 --> 00:13:31.589
+serve e passa a service agora sim então
+
+00:13:31.730 --> 00:13:33.730
+salvei aí salva o teste de novo e
+
+00:13:33.730 --> 00:13:35.970
+vamos ver se ele para lá agora que
+
+00:13:35.970 --> 00:13:40.355
+bacana o Array veio com a mensagem Ana
+
+00:13:40.355 --> 00:13:44.115
+criada com sucesso conteúdo exatamente como a gente
+
+00:13:44.115 --> 00:13:47.715
+queria. Então beleza, aparentemente já está cadastrando os
+
+00:13:47.715 --> 00:13:49.795
+itens né? Vamos ver se ele deu algum
+
+00:13:49.795 --> 00:13:54.060
+mais problema ele deu conexão encerrada vou dar
+
+00:13:54.060 --> 00:13:57.339
+1 sale de novo não sei se ele
+
+00:13:57.339 --> 00:13:59.180
+está com algum problema do break Point mas
+
+00:13:59.180 --> 00:14:02.900
+passou está tudo tranquilo perfeito então agora que
+
+00:14:02.900 --> 00:14:04.940
+a gente já tem o crate pronto a
+
+00:14:04.940 --> 00:14:07.120
+gente pode montar aí a nossa quer customizada
+
+00:14:07.180 --> 00:14:08.925
+né porque a gente vai precisar aí de
+
+00:14:08.925 --> 00:14:11.165
+alguém pra cadastrar o item pra gente pro
+
+00:14:11.165 --> 00:14:15.085
+teste poder passar como a gente precisa. Então
+
+00:14:15.085 --> 00:14:16.605
+beleza, 1 vez que a gente já tem
+
+00:14:16.605 --> 00:14:18.525
+o de criar o cliente a gente pode
+
+00:14:18.525 --> 00:14:20.845
+fazer também aquele de busca né? Pra gente
+
+00:14:20.845 --> 00:14:22.605
+bater mais de 1 endpoint pra gente ver
+
+00:14:22.605 --> 00:14:25.010
+isso aqui funcionando. Então eu vou colocar aqui
+
+00:14:25.010 --> 00:14:27.410
+pra ele cadastrar sei lá vou colocar o
+
+00:14:27.410 --> 00:14:30.310
+usuário Wendell pode passar qualquer número aí não?
+
+00:14:31.170 --> 00:14:34.310
+Agora na real vai ser o get Customer
+
+00:14:34.769 --> 00:14:37.170
+e aí nos argumentos a gente pode mandar
+
+00:14:37.170 --> 00:14:41.075
+aí qual que é o nosso os dados
+
+00:14:41.075 --> 00:14:43.155
+dele só que primeiro a gente vai precisar
+
+00:14:43.155 --> 00:14:45.795
+cadastrar ele certo? Então eu vou colocar aqui
+
+00:14:45.795 --> 00:14:49.395
+pra ele cadastrar primeiro então ele vai cadastrar
+
+00:14:49.395 --> 00:14:52.310
+esse item primeiro eu não vou nem olhar
+
+00:14:52.310 --> 00:14:54.250
+pro resultado dele eu só vou falar cara
+
+00:14:54.630 --> 00:14:57.350
+se vira aí pra cadastrar porque o outro
+
+00:14:57.350 --> 00:14:59.190
+teste ali já está passando então é só
+
+00:14:59.190 --> 00:15:02.310
+cadastrar então ele vai cadastrar esse costumer e
+
+00:15:02.310 --> 00:15:04.230
+na hora de buscar por ele aí a
+
+00:15:04.230 --> 00:15:06.810
+gente pode pesquisar por ele por pelo nome
+
+00:15:06.855 --> 00:15:09.975
+ou poderia buscar pelo pelo telefone ou até
+
+00:15:09.975 --> 00:15:12.695
+pelo id eu vou buscar pelo nome. Então
+
+00:15:12.695 --> 00:15:17.495
+vou colocar aí como wendel certo? Que que
+
+00:15:17.495 --> 00:15:19.495
+eu espero que ele retorne? Espero que ele
+
+00:15:19.495 --> 00:15:21.175
+retorne 1 tipo customer né? Então vai ser
+
+00:15:21.175 --> 00:15:26.290
+1 customer resulte. Olha aqui eu tenho no
+
+00:15:26.290 --> 00:15:28.050
+plural, eu quero 1 singular porque eu quero
+
+00:15:28.050 --> 00:15:30.130
+que ele traga somente 1, vamos ver como
+
+00:15:30.130 --> 00:15:32.950
+é que vai ser isso aí. Então customer
+
+00:15:33.330 --> 00:15:38.084
+no singular, e esse é o costumer beleza.
+
+00:15:40.144 --> 00:15:42.704
+Então vamos lá, nesse caso é só pagar
+
+00:15:42.704 --> 00:15:46.545
+o szinho. Então no get ele vai tornar
+
+00:15:46.545 --> 00:15:51.170
+o nosso costumer resulte, que retorna quem? É
+
+00:15:51.170 --> 00:15:55.310
+ponto costumer eu vou fazer o seguinte, pontoid
+
+00:15:55.370 --> 00:15:58.010
+tem que existir e aí a gente tem
+
+00:15:58.010 --> 00:16:02.490
+que colocar o name igual está vindo ali
+
+00:16:02.490 --> 00:16:05.515
+né? Então o costumer ponto name tem que
+
+00:16:05.515 --> 00:16:09.195
+ser igual a quem? Há exatamente o name
+
+00:16:09.195 --> 00:16:12.015
+que a gente passou ali costumer ponto name.
+
+00:16:12.315 --> 00:16:14.555
+Na real na real a gente poderia comparar
+
+00:16:14.555 --> 00:16:17.274
+todos né? Mas é porque o id viria
+
+00:16:17.274 --> 00:16:20.260
+depois. Deixa assim só vai pra gente não
+
+00:16:20.260 --> 00:16:23.700
+complicar tanto. Então tá então ele vai cadastrar
+
+00:16:23.700 --> 00:16:26.900
+o item primeira vez cadastrou item a gente
+
+00:16:26.900 --> 00:16:29.540
+tem tudo pra poder validar a próxima tool
+
+00:16:29.540 --> 00:16:32.515
+que é do get costumer então vamos criar
+
+00:16:32.515 --> 00:16:34.675
+essa outra tool aí então agora está fácil
+
+00:16:34.675 --> 00:16:36.435
+mano agora está bem mais rápido vamos lá
+
+00:16:36.435 --> 00:16:40.755
+criar essa tool dele aí também então simplesmente
+
+00:16:40.755 --> 00:16:43.875
+vou copiar e colar do crete costumer agora
+
+00:16:43.875 --> 00:16:45.955
+eu vou dar 1 get costumer pra ficar
+
+00:16:45.955 --> 00:16:54.959
+mais fácil Então register get costumer tool aqui
+
+00:16:54.959 --> 00:16:59.519
+vai ser o get costumer aí na descrição
+
+00:16:59.519 --> 00:17:01.884
+eu vou colocar 1 descrição mais bonitinha, Então
+
+00:17:01.884 --> 00:17:04.704
+ele vai procurar pelo id nome ou telefone,
+
+00:17:06.125 --> 00:17:08.544
+então aqui eu vou ter o underline id
+
+00:17:09.244 --> 00:17:17.640
+string ponto descrebe aí eu vou colocar 1
+
+00:17:17.640 --> 00:17:22.200
+textinho bonito aí. Certo? E todos eles são
+
+00:17:22.200 --> 00:17:24.280
+opcional né? Porque ele pode mandar ou 1
+
+00:17:24.280 --> 00:17:31.585
+ou outro. Então ponto opcional, e do telefone
+
+00:17:32.365 --> 00:17:41.245
+também, ponto opcional. E aqui vai faltar só
+
+00:17:41.245 --> 00:17:45.060
+1 vírgula. Bom o output a gente espera
+
+00:17:45.060 --> 00:17:48.020
+que venha aí realmente 1 costumer né? Então
+
+00:17:48.020 --> 00:17:52.600
+a gente pode pegar aqui do costumer skemma
+
+00:17:52.980 --> 00:17:56.025
+não é assim que a gente colocou? Deixa
+
+00:17:56.025 --> 00:17:57.305
+eu ver se ele já não está definindo
+
+00:17:57.305 --> 00:17:58.825
+aqui ah ele já está ó já está
+
+00:17:58.825 --> 00:18:01.705
+definindo aqui que é exatamente esse id o
+
+00:18:01.705 --> 00:18:04.665
+name e e pode ser que ele venha
+
+00:18:04.665 --> 00:18:06.825
+nulo né? Então se ele não encontrar ninguém
+
+00:18:06.825 --> 00:18:08.505
+pode ser que encontre nulo então eu vou
+
+00:18:08.505 --> 00:18:15.590
+colocar nulllable. Que que ele está reclamando? Customer
+
+00:18:17.010 --> 00:18:20.070
+Schema. Ah tá, tem que ser 1 costumer
+
+00:18:21.650 --> 00:18:26.035
+deste tipo aí. E a gente só passa
+
+00:18:26.035 --> 00:18:33.895
+1 descrição agora, então costumer, detailes, e found
+
+00:18:35.555 --> 00:18:36.995
+Vou até quebrar a linha aqui pra ficar
+
+00:18:36.995 --> 00:18:47.510
+melhor a descrição. All the rise now perfeito
+
+00:18:47.510 --> 00:18:49.590
+então já temos aqui o get costumer já
+
+00:18:49.590 --> 00:18:51.990
+vamos chamar ele lá na nossa lá no
+
+00:18:51.990 --> 00:18:54.725
+nosso server só pra gente não ter que
+
+00:18:54.725 --> 00:18:57.625
+lembrar de novo né? Então passe ele aí,
+
+00:18:57.764 --> 00:19:00.325
+vai ser o server, e o service como
+
+00:19:00.325 --> 00:19:04.725
+padrão. Você vai pedir pra importar ele. Podia
+
+00:19:04.725 --> 00:19:06.725
+até criar 1 automaçãozinha aqui né pra poder
+
+00:19:06.725 --> 00:19:08.330
+não precisar ficar passando na mão mas ah
+
+00:19:08.330 --> 00:19:11.050
+não vou me preocupar com isso não. Então
+
+00:19:11.050 --> 00:19:14.810
+o gad consumer está aí, já tenho todos
+
+00:19:14.810 --> 00:19:17.130
+os parâmetros de entrada, que que a gente
+
+00:19:17.130 --> 00:19:18.890
+precisa fazer agora? Agora a gente precisa ir
+
+00:19:18.890 --> 00:19:21.690
+lá e criar né no nosso create no
+
+00:19:21.690 --> 00:19:26.275
+nosso service essa relação entre eles. Então aqui
+
+00:19:26.275 --> 00:19:30.315
+eu vou simplesmente, falar que a gente vai
+
+00:19:30.315 --> 00:19:33.355
+receber aqui 1 costumer né? Então vai ser
+
+00:19:33.355 --> 00:19:36.555
+1 costumer, na verdade ele não vai bater
+
+00:19:36.555 --> 00:19:39.750
+porque ele não é como eles são opcionais
+
+00:19:39.970 --> 00:19:41.650
+né, ele pode vim tudo nulo então eu
+
+00:19:41.650 --> 00:19:44.130
+vou fazer o seguinte, eu vou fazer a
+
+00:19:44.130 --> 00:19:46.690
+mesma coisa desse cara aqui, só que eu
+
+00:19:46.690 --> 00:19:52.305
+vou chamar ele de costumer skin costumer query
+
+00:19:52.365 --> 00:19:55.345
+acho que é a melhor, então costumer query,
+
+00:19:55.565 --> 00:19:57.985
+e aí todos eles são opcional, então opcional,
+
+00:19:59.485 --> 00:20:03.025
+opcional. Então ele vai usar o nosso costumer
+
+00:20:03.085 --> 00:20:06.045
+skema daqui, aí a gente coloca costumerquery também
+
+00:20:06.045 --> 00:20:08.580
+né só pra não não ter conflito de
+
+00:20:08.580 --> 00:20:11.860
+nome, ah não não está certo. Aqui é
+
+00:20:11.860 --> 00:20:14.660
+do costumer, e aqui vai ser o da
+
+00:20:14.660 --> 00:20:18.680
+query que pode ser tudo opcional. Aí sim.
+
+00:20:19.315 --> 00:20:21.315
+Então aqui agora a gente pode usar o
+
+00:20:21.315 --> 00:20:24.275
+costumerquery. Aí ó 1 sacadinha que a gente
+
+00:20:24.275 --> 00:20:26.515
+pode fazer, é que como eles já se
+
+00:20:26.515 --> 00:20:29.155
+parecem ó, a gente pode basicamente mover 1
+
+00:20:29.155 --> 00:20:30.995
+pro outro né? E a gente usa só
+
+00:20:30.995 --> 00:20:38.246
+o costumerquery aqui direto. E aí lá no
+
+00:20:38.246 --> 00:20:40.790
+nosso esquema, eu já vou colar ele aqui,
+
+00:20:40.790 --> 00:20:44.950
+vai ficar melhorzinho da gente ver também. Então
+
+00:20:44.950 --> 00:20:47.110
+o querySchema tá em, na hora que for
+
+00:20:47.110 --> 00:20:49.215
+passar vai ser o query, só que o
+
+00:20:49.215 --> 00:20:50.975
+query tem que apontar pra esse aqui né,
+
+00:20:50.975 --> 00:20:54.415
+senão não vai dar problema. Aê agora sim,
+
+00:20:54.415 --> 00:20:55.934
+aí a gente só usa os tipos lá
+
+00:20:55.934 --> 00:20:57.875
+né, ó até parou de dar erro aqui,
+
+00:20:58.575 --> 00:21:01.135
+agora a gente só precisa criar mesmo a
+
+00:21:01.135 --> 00:21:02.670
+nossa service mas olha lá, que que eu
+
+00:21:02.670 --> 00:21:04.190
+fiz no input né? Ao invés de passar
+
+00:21:04.190 --> 00:21:06.750
+o objeto aqui padrão eu só passei o
+
+00:21:06.750 --> 00:21:08.510
+Schema que a gente já está usando porque
+
+00:21:08.510 --> 00:21:10.750
+a gente pode usar ele pra obter aqui
+
+00:21:10.750 --> 00:21:14.510
+no nosso tipo de dados também. Beleza? Então
+
+00:21:14.510 --> 00:21:16.510
+o que que vai acontecer né? A nossa
+
+00:21:16.510 --> 00:21:19.655
+tool vai ser registrada, vai dar problema agora
+
+00:21:19.655 --> 00:21:21.895
+que o nosso consumer aqui não retorna nada
+
+00:21:21.895 --> 00:21:23.175
+então eu vou fazer o seguinte, eu vou
+
+00:21:23.175 --> 00:21:26.855
+dar só 1 1 retorno aqui oh, com
+
+00:21:26.855 --> 00:21:31.169
+ele vazio por enquanto. Perfeito? Só pra pra
+
+00:21:31.169 --> 00:21:32.929
+não dar problema nos testes a gente vê
+
+00:21:32.929 --> 00:21:35.169
+que está tudo passando certinho olha, aqui acho
+
+00:21:35.169 --> 00:21:36.370
+que a gente só tem que definir o
+
+00:21:36.370 --> 00:21:40.850
+type, então acho que eu posso colocar 1
+
+00:21:40.850 --> 00:21:42.769
+type porque todos eles são type né? Então
+
+00:21:42.769 --> 00:21:47.175
+1 type aqui E esse consumer não está
+
+00:21:47.175 --> 00:21:55.635
+usando mais. Vamos ver se passa. Olha ele
+
+00:21:55.635 --> 00:22:04.320
+está reclamando aqui ainda. Ah, porque aqui não
+
+00:22:04.320 --> 00:22:05.840
+é type né? Não são todos que são
+
+00:22:05.840 --> 00:22:11.040
+type. Então ó, esse aqui é type, esse
+
+00:22:11.040 --> 00:22:15.505
+aqui não, e esse também não, beleza. Vamos
+
+00:22:15.505 --> 00:22:17.745
+ver se agora nossos testes vão pelo menos
+
+00:22:17.745 --> 00:22:19.745
+parar de dar erro de disso né? Olha
+
+00:22:19.745 --> 00:22:26.880
+o costumer car screen não foi definido. Ele
+
+00:22:26.880 --> 00:22:31.200
+está lá ou não? O consumer query é
+
+00:22:31.200 --> 00:22:32.880
+aqui olha, aqui tem que ser 1 esquema
+
+00:22:32.880 --> 00:22:40.725
+né? Aí, agora sim ó. Então eu tenho
+
+00:22:40.865 --> 00:22:43.684
+1 tem 1 e aqui no lugar de
+
+00:22:43.825 --> 00:22:46.465
+eu só vou colocar o eu acho que
+
+00:22:46.465 --> 00:22:49.664
+fica melhor. Então aqui é o e aqui
+
+00:22:49.664 --> 00:22:54.480
+é o. Beleza então? Então agora, ele já
+
+00:22:54.480 --> 00:22:56.480
+está dando 1 errinho aqui só da da
+
+00:22:56.480 --> 00:22:58.720
+saída né dos dados mas vamos só salvar
+
+00:22:58.720 --> 00:23:00.799
+e garantir que só o teste agora não
+
+00:23:00.799 --> 00:23:03.039
+seja passando olha então agora ele está falando
+
+00:23:03.039 --> 00:23:05.039
+que esse costumer não foi definido que é
+
+00:23:05.039 --> 00:23:06.465
+o que a gente espera né? Se eu
+
+00:23:06.465 --> 00:23:08.785
+deixar o agora como a gente não tem
+
+00:23:08.785 --> 00:23:14.145
+nada implementado o vem realmente vazio e vem
+
+00:23:14.145 --> 00:23:16.225
+até com erro né? Provavelmente porque essa tour
+
+00:23:16.225 --> 00:23:18.544
+não existe ainda né? Então está certa lá
+
+00:23:18.544 --> 00:23:23.910
+oh ainda não existe Está falando que a
+
+00:23:23.910 --> 00:23:25.270
+que a saída que a gente está usando
+
+00:23:25.270 --> 00:23:29.450
+dele está inválida né? Não tudo certo. Beleza
+
+00:23:29.590 --> 00:23:31.590
+vamos agora então pra onde? A gente vai
+
+00:23:31.590 --> 00:23:35.210
+lá no nosso http client vamos criar esse
+
+00:23:35.295 --> 00:23:38.995
+find aí pra gente, então vai ser o
+
+00:23:39.135 --> 00:23:46.575
+away assim get costumer bike id aí a
+
+00:23:46.575 --> 00:23:48.895
+gente faz realmente o proxy normal então vai
+
+00:23:48.895 --> 00:23:52.039
+ser 1 string a gente retorna 1 promise
+
+00:23:52.419 --> 00:23:57.539
+do costumer, ou nu, e a gente vai
+
+00:23:57.539 --> 00:24:00.019
+lá e faz a mesma ideia. Se quiser
+
+00:24:00.019 --> 00:24:02.260
+copiar o do list costumers aqui olha, a
+
+00:24:02.260 --> 00:24:04.260
+gente copia ele porque vai ser bem similar
+
+00:24:04.260 --> 00:24:06.195
+né? Aí no lugar de array vai ser
+
+00:24:06.195 --> 00:24:09.815
+1 singular, vai ser 1 get no costumers,
+
+00:24:10.195 --> 00:24:12.515
+só que agora ele vai ter o id
+
+00:24:12.515 --> 00:24:18.135
+né? Então se o responto status for igual
+
+00:24:19.350 --> 00:24:23.830
+404, ou seja se não encontrou o o
+
+00:24:23.830 --> 00:24:27.910
+usuário, a gente simplesmente retorna nu pra caso
+
+00:24:27.910 --> 00:24:30.150
+ele não encontrou só pra não dar nenhum
+
+00:24:30.150 --> 00:24:34.294
+tipo de problema. Perfeito, então pode salvar ele,
+
+00:24:34.294 --> 00:24:36.294
+agora a gente vai no costumer service e
+
+00:24:36.294 --> 00:24:38.455
+a gente começa a trabalhar aí o endpoint
+
+00:24:38.455 --> 00:24:41.015
+que a gente deveria. Então nesse caso, eu
+
+00:24:41.015 --> 00:24:44.615
+não vou deixar disponível esse pindbyedin, eu vou
+
+00:24:44.615 --> 00:24:46.294
+fazer 1 abstração pra que a gente possa
+
+00:24:46.294 --> 00:24:49.050
+chamar mais de 1 endpoint a partir dele
+
+00:24:49.050 --> 00:24:51.450
+aí ficar bonitão também. Então vai ser o
+
+00:24:51.450 --> 00:24:56.670
+assim, find costumer então vai ser o costumerquery
+
+00:24:57.530 --> 00:24:59.375
+né que a gente já tem lá, e
+
+00:24:59.375 --> 00:25:01.455
+aí é bem parecido né ele vai retornar
+
+00:25:01.455 --> 00:25:06.575
+1 costumer ou null. Então olha que bacana
+
+00:25:06.575 --> 00:25:09.135
+se o cliente passou aí o query no
+
+00:25:09.135 --> 00:25:11.375
+underline id pô a gente já pode chamar
+
+00:25:11.375 --> 00:25:17.389
+o o fidbyid direto né então desclienth get
+
+00:25:17.389 --> 00:25:20.049
+costumerByID e aí a gente passa o query
+
+00:25:20.110 --> 00:25:23.710
+ponto id underline id né? Senão, aí a
+
+00:25:23.710 --> 00:25:25.870
+gente vai fazer a nossa abstração né cara?
+
+00:25:25.870 --> 00:25:27.870
+Lembrando que pô tem 1000000 de boas práticas
+
+00:25:27.870 --> 00:25:30.375
+que a gente podia usar aqui pra esse
+
+00:25:30.375 --> 00:25:32.375
+projeto mas eu estou tentando seguir o mais
+
+00:25:32.375 --> 00:25:34.295
+simples pra gente ter algumas ideias do que
+
+00:25:34.295 --> 00:25:35.735
+a gente pode fazer no dia a dia.
+
+00:25:35.735 --> 00:25:38.375
+Então tá, no fine costumers eu vou pegar
+
+00:25:38.375 --> 00:25:40.215
+toda a lista deles estão todos os clientes
+
+00:25:40.215 --> 00:25:46.710
+que já foram criados Vou dar 1 weige
+
+00:25:46.710 --> 00:25:49.750
+list costumers certo? Então como essa ap é
+
+00:25:49.750 --> 00:25:51.430
+1 api ligada ela não tem nenhum tipo
+
+00:25:51.430 --> 00:25:53.350
+de filtro eu só estou usando ela e
+
+00:25:53.350 --> 00:25:55.825
+fazendo essa interface em volta. Então eu vou
+
+00:25:55.825 --> 00:25:58.705
+dar 1 return diretão aqui e vou falar
+
+00:25:58.705 --> 00:26:01.505
+o seguinte eu vou procurar o dos costumers
+
+00:26:01.505 --> 00:26:02.784
+aí então eu vou pegar só 1 isso
+
+00:26:02.784 --> 00:26:04.465
+que eu vou usar o find então eu
+
+00:26:04.465 --> 00:26:06.784
+vou pegar o costumer aí eu vou fazer
+
+00:26:06.784 --> 00:26:09.400
+o seguinte eu vou dar outro return e
+
+00:26:09.400 --> 00:26:12.280
+aí eu vou pegar cada 1 das entradas
+
+00:26:12.280 --> 00:26:14.200
+dele né então cada 1 das chaves e
+
+00:26:14.200 --> 00:26:17.400
+valores desse objeto do objeto query que está
+
+00:26:17.400 --> 00:26:19.740
+vindo aqui do parâmetro e eu vou comparar
+
+00:26:19.960 --> 00:26:21.800
+cada chave e valor pra ver se ele
+
+00:26:21.800 --> 00:26:23.320
+existe aí como se fosse 1 banco de
+
+00:26:23.320 --> 00:26:25.625
+dados né? Então vai ser o key key
+
+00:26:27.765 --> 00:26:30.165
+off costumer pra gente garantir que as chaves
+
+00:26:30.165 --> 00:26:32.565
+dele são exatamente iguais e o valor vai
+
+00:26:32.565 --> 00:26:35.445
+ser sempre string né? Opa é o arre
+
+00:26:35.445 --> 00:26:38.500
+é de fora. E agora em cima desse
+
+00:26:38.500 --> 00:26:40.260
+cara aí, eu vou fazer o seguinte, eu
+
+00:26:40.260 --> 00:26:41.940
+vou deixar na mesma linha pra ficar mais
+
+00:26:41.940 --> 00:26:45.140
+fácil da gente entender, vou colocar esse cara
+
+00:26:45.140 --> 00:26:49.080
+aqui embaixo. Então vou colocar aqui por exemplo,
+
+00:26:49.780 --> 00:26:54.165
+sei lá entres, e aí a gente vai
+
+00:26:54.165 --> 00:26:56.405
+buscar aí quem é que a gente tem
+
+00:26:56.405 --> 00:26:59.605
+aí que tem esse a a regra da
+
+00:26:59.605 --> 00:27:01.525
+chave e o valor sejam iguais do que
+
+00:27:01.525 --> 00:27:03.925
+o usuário passou aí pra gente, então vai
+
+00:27:03.925 --> 00:27:07.855
+ser quem? Vai ser o nosso entres ponto
+
+00:27:07.855 --> 00:27:09.740
+every então a gente já sabe que ele
+
+00:27:09.740 --> 00:27:12.620
+tem aí 1 array né? A primeira chave
+
+00:27:12.620 --> 00:27:14.700
+é sempre valor, pô é sempre a chave,
+
+00:27:14.700 --> 00:27:17.419
+e a segunda é o valor. Que é
+
+00:27:17.419 --> 00:27:20.620
+o resultado do entres aí do JavaScript. Com
+
+00:27:20.620 --> 00:27:24.535
+isso, vamos pegar o costumervalue, então vai ser
+
+00:27:24.535 --> 00:27:29.895
+quem? Costumer na posição chave tudo isso porque
+
+00:27:29.895 --> 00:27:31.975
+o nosso a nossa API não retorna né
+
+00:27:31.975 --> 00:27:33.495
+a gente tá fazendo 1 query na mão
+
+00:27:33.495 --> 00:27:37.800
+né? Então costumer na posição Key eu simplesmente
+
+00:27:37.860 --> 00:27:43.560
+retorno costumer value ponto includes o nosso value
+
+00:27:44.420 --> 00:27:47.140
+certo? Então qual que é o plano? A
+
+00:27:47.140 --> 00:27:49.700
+gente entra aqui em cada 1 das chaves
+
+00:27:49.700 --> 00:27:51.380
+que tem aqui na query então vamos supor
+
+00:27:51.380 --> 00:27:53.414
+que fosse é o id né então a
+
+00:27:53.414 --> 00:27:54.955
+pessoa falou assim ah eu quero o id
+
+00:27:55.255 --> 00:27:57.735
+ou o nome igual a Eric então aqui
+
+00:27:57.735 --> 00:28:00.615
+seria o name, aqui seria o Eric a
+
+00:28:00.615 --> 00:28:03.735
+gente ia pegar esse costumer que está aqui
+
+00:28:03.735 --> 00:28:07.179
+em contexto, verificaria que a chave name dele
+
+00:28:07.179 --> 00:28:09.020
+pega o valor e compara se o valor
+
+00:28:09.020 --> 00:28:13.360
+dele compõe esse valor final ou não. Senão,
+
+00:28:13.500 --> 00:28:16.299
+se ele provavelmente não encontrar aí alguma coisa,
+
+00:28:16.299 --> 00:28:18.140
+a gente simplesmente vai falar que ele vai
+
+00:28:18.140 --> 00:28:21.795
+retornar nu beleza? Ficou 1 pouco mais complexo
+
+00:28:21.855 --> 00:28:23.375
+aí, mas é porque a gente está realmente
+
+00:28:23.375 --> 00:28:26.975
+tentando mostrar como faz 1 integração né? Então
+
+00:28:26.975 --> 00:28:29.935
+tá, só tudo isso? Só tudo isso. Agora
+
+00:28:29.935 --> 00:28:33.375
+eu posso salvar, vou lá no nosso get
+
+00:28:33.375 --> 00:28:35.375
+costumer e agora a gente usa esse cara
+
+00:28:35.375 --> 00:28:38.230
+né? Então vamos lá agora vai ser o
+
+00:28:39.010 --> 00:28:42.610
+a gente não criou na service? Find costumer
+
+00:28:42.610 --> 00:28:45.830
+né? Então vai ser o nosso find conssel.
+
+00:28:46.850 --> 00:28:48.530
+E aí a gente passa a query inteira
+
+00:28:48.530 --> 00:28:50.450
+pra ele né? Então costumer que está vindo
+
+00:28:50.450 --> 00:28:53.855
+ali, então aqui vai ser no singular certo?
+
+00:28:54.955 --> 00:28:57.515
+O costumer acho que aqui é sei lá
+
+00:28:57.515 --> 00:29:00.654
+result na verdade aqui pode ser query né?
+
+00:29:01.274 --> 00:29:05.830
+Fica melhor da gente definir query o costumer
+
+00:29:06.290 --> 00:29:09.830
+é o que retornou daqui, então o retorno,
+
+00:29:10.050 --> 00:29:14.550
+a gente passa simplesmente aqui, o nosso costumer,
+
+00:29:14.770 --> 00:29:16.850
+e lá no extructure content ao invés de
+
+00:29:16.850 --> 00:29:19.695
+ser 1 array é o costumer, e aí
+
+00:29:19.695 --> 00:29:21.554
+ele para de até de dar erro né?
+
+00:29:22.095 --> 00:29:25.135
+Perfeito, então salva aí, agora a gente vai
+
+00:29:25.135 --> 00:29:27.375
+lá no nosso teste né, e agora a
+
+00:29:27.375 --> 00:29:29.615
+gente quer que ele reinicie agora na hora
+
+00:29:29.615 --> 00:29:31.455
+desse teste então qual que é a ideia?
+
+00:29:31.455 --> 00:29:34.490
+Ele vai cadastrar esse cliente primeiro, e eu
+
+00:29:34.490 --> 00:29:37.450
+vou colocar na verdade só 1 pedaço dele
+
+00:29:37.450 --> 00:29:38.890
+aqui porque a gente colocou que é o
+
+00:29:38.890 --> 00:29:40.890
+includes né? Então qual que é a esperança
+
+00:29:40.890 --> 00:29:43.130
+aqui? A gente vai cadastrar esse cliente depois
+
+00:29:43.130 --> 00:29:45.930
+a gente vai obter o get Customer que
+
+00:29:45.930 --> 00:29:48.330
+vai olhar lá a lista de clientes ou
+
+00:29:48.330 --> 00:29:51.345
+ele pode buscar pela ID e buscar esse
+
+00:29:51.345 --> 00:29:53.345
+cliente final. Vamos ver aí se vai funcionar
+
+00:29:53.345 --> 00:29:55.985
+ou não. Então deu 1 control s, ó
+
+00:29:55.985 --> 00:29:59.505
+aparentemente algumas coisas de imports não foram tão
+
+00:29:59.505 --> 00:30:02.625
+bem, então acho que o consumerQuery aqui é
+
+00:30:02.625 --> 00:30:05.519
+1 type, eu vou salvar ele de novo
+
+00:30:05.519 --> 00:30:06.640
+lá deixa eu ver se é que é
+
+00:30:06.640 --> 00:30:09.679
+trip client não é então beleza só atualizar
+
+00:30:09.679 --> 00:30:13.380
+o teste. Então beleza agora caiu lá, resultado,
+
+00:30:14.399 --> 00:30:18.000
+ó o studentsicalntity veio, o ending está lá,
+
+00:30:18.000 --> 00:30:19.915
+e é correr pro abraço ó. Então aparentemente
+
+00:30:19.915 --> 00:30:23.675
+veio como ID, veio com o nome, e
+
+00:30:23.675 --> 00:30:26.815
+acabou mano. Dá até pra comparar o telefone
+
+00:30:26.875 --> 00:30:28.155
+e tudo mais né mas pô eu não
+
+00:30:28.155 --> 00:30:30.315
+vou perder muito tempo com isso não. Então
+
+00:30:30.315 --> 00:30:32.955
+pode salvar hein, garante que funcionou né acho
+
+00:30:32.955 --> 00:30:35.490
+que ele algumas vezes ele dá 1 simplesmente
+
+00:30:35.490 --> 00:30:37.810
+quebra o teste aqui no WatchMode mas se
+
+00:30:37.810 --> 00:30:40.210
+eu só salvo de novo ele não tem
+
+00:30:40.210 --> 00:30:41.810
+problema tirar o break Point aqui ó pra
+
+00:30:41.810 --> 00:30:45.490
+gente garantir que que passou certinho. Então tá
+
+00:30:45.490 --> 00:30:47.570
+mano já está listando os usuários já está
+
+00:30:47.570 --> 00:30:50.684
+cadastrando os clientes aí pelo nome já a
+
+00:30:50.684 --> 00:30:53.085
+gente já consegue buscar ele então agora vai
+
+00:30:53.085 --> 00:30:54.845
+ficar bem mais fácil a gente pode simplesmente
+
+00:30:54.845 --> 00:30:57.565
+agora criar 1 prompt pra gente começar a
+
+00:30:57.565 --> 00:30:59.485
+utilizar no nosso editor e ver se realmente
+
+00:30:59.485 --> 00:31:02.590
+está funcionando conforme a gente precisa né? Tando
+
+00:31:02.590 --> 00:31:05.169
+pronto, vamos criar então, vai ser o nosso
+
+00:31:05.629 --> 00:31:08.750
+find costumer e aí qual que é o
+
+00:31:08.750 --> 00:31:10.269
+plano? Eu vou fazer só do find costumer
+
+00:31:10.269 --> 00:31:12.110
+pra você já saber o padrão, e aí
+
+00:31:12.110 --> 00:31:14.669
+você faz o resto dos dos componentes aí
+
+00:31:14.669 --> 00:31:18.775
+também beleza? Então vai ser quem? Export, function,
+
+00:31:19.875 --> 00:31:25.155
+register, find, costumer, pront então a gente vai
+
+00:31:25.155 --> 00:31:29.555
+precisar de server, mCPserver, então já importa ele
+
+00:31:29.555 --> 00:31:35.020
+daí, server registerpromph então ele vai ser quem?
+
+00:31:35.020 --> 00:31:40.620
+Vai ser o find, costumerpromph vou passar então
+
+00:31:40.620 --> 00:31:46.995
+a descrição, então sei lá, prompts tosearch acostumer
+
+00:31:46.995 --> 00:31:55.715
+usem n combinations of underline name powerful aí
+
+00:31:55.715 --> 00:31:57.795
+a gente vai passar os argumentos né que
+
+00:31:57.795 --> 00:32:00.435
+a pessoa pode usar pra poder gerar esse
+
+00:32:00.435 --> 00:32:03.420
+prompt então vai ser o query e aí
+
+00:32:03.420 --> 00:32:05.660
+esse query a gente pode usar o que
+
+00:32:05.660 --> 00:32:07.740
+a gente já tinha feito né? Então aqui
+
+00:32:07.740 --> 00:32:09.580
+no get consumer a gente já tem esse
+
+00:32:09.580 --> 00:32:13.280
+costumerquery a gente usa ele também então costumerquery
+
+00:32:14.700 --> 00:32:16.300
+coloca o typle em cima pra ele não
+
+00:32:16.300 --> 00:32:18.935
+reclamar deixa eu ver se esse aqui não
+
+00:32:18.935 --> 00:32:20.535
+esse aqui não é o tipo né? Esse
+
+00:32:20.535 --> 00:32:23.975
+aqui é o esquema mesmo então o tipo
+
+00:32:23.975 --> 00:32:27.195
+é esse costumerquery aí que a gente precisa
+
+00:32:27.415 --> 00:32:29.335
+ah não não não aqui está certo aqui
+
+00:32:29.335 --> 00:32:31.830
+é o valor mesmo Beleza, então ele pode
+
+00:32:31.830 --> 00:32:34.230
+passar qualquer 1 desses objetos né? Então ele
+
+00:32:34.230 --> 00:32:36.490
+vai passar ou id ou name ou fone
+
+00:32:36.630 --> 00:32:39.430
+em seguida a gente só implementa aí a
+
+00:32:39.430 --> 00:32:41.750
+nossa query então vai ser quem? Vou colocar
+
+00:32:41.750 --> 00:32:46.075
+aqui vai ser 1 costumer direto query costumer
+
+00:32:46.215 --> 00:32:49.255
+query ah esse aqui é o tipo sim
+
+00:32:49.255 --> 00:32:51.175
+então esse aqui a gente passa simples o
+
+00:32:51.175 --> 00:32:53.655
+type e aí a gente faz aquele mesmo
+
+00:32:53.655 --> 00:32:56.395
+esquema né então coloca esse cara entre parênteses
+
+00:32:56.775 --> 00:32:59.610
+aí a gente vai ter o messages vai
+
+00:32:59.610 --> 00:33:01.850
+passar o role, então o role vai ser
+
+00:33:01.850 --> 00:33:08.030
+user de novo, o passent não. User content
+
+00:33:10.650 --> 00:33:14.924
+o type, esse text de novo, e aí
+
+00:33:14.924 --> 00:33:16.845
+a gente passa o prompt que a gente
+
+00:33:16.845 --> 00:33:19.725
+vai usar né então, ó e aqui ao
+
+00:33:19.725 --> 00:33:21.565
+invés da gente passar o query a pessoa
+
+00:33:21.565 --> 00:33:23.485
+vai poder mandar o objeto inteiro né então
+
+00:33:23.485 --> 00:33:26.924
+a gente só manda o nosso Ars na
+
+00:33:26.924 --> 00:33:31.260
+verdade não ele vai ter que deixar com
+
+00:33:31.260 --> 00:33:32.899
+o aí, aí a gente faz o seguinte,
+
+00:33:32.899 --> 00:33:36.600
+então a gente passa, esse cara aí como,
+
+00:33:37.220 --> 00:33:48.434
+1 objeto, né? Agora sim ó, então passou
+
+00:33:48.434 --> 00:33:51.554
+o query pra ele, vai usar o nosso
+
+00:33:51.554 --> 00:33:53.235
+prompt esse vai ser o exemplo de prompt
+
+00:33:53.235 --> 00:33:55.990
+que vai ter, então use aí o procure
+
+00:33:55.990 --> 00:33:58.710
+por esse tipo list eles e essa é
+
+00:33:58.710 --> 00:34:00.549
+a query que ele vai usar e a
+
+00:34:00.549 --> 00:34:03.350
+gente pode usar no nosso editor beleza? Então
+
+00:34:03.350 --> 00:34:05.510
+vamos criar esse último teste pra ele aí
+
+00:34:05.510 --> 00:34:08.145
+só pra garantir que está funcionando então esse
+
+00:34:08.145 --> 00:34:09.824
+teste eu vou criar mais rapidinho aqui pra
+
+00:34:09.824 --> 00:34:12.065
+gente não gastar mais tanto tempo, então vamos
+
+00:34:12.065 --> 00:34:15.105
+lá pro nosso tools agora teste, agora vai
+
+00:34:15.105 --> 00:34:18.225
+ser o prompt. Então esse vai ser o
+
+00:34:18.225 --> 00:34:19.985
+nosso teste aí pro prompt né? Então ele
+
+00:34:19.985 --> 00:34:24.150
+vai procurar pelo nosso five costumer promit, vai
+
+00:34:24.210 --> 00:34:26.929
+obter aí verificar se o texto tem o
+
+00:34:26.929 --> 00:34:29.570
+nosso get costumer, e já que tem 1
+
+00:34:29.570 --> 00:34:32.310
+nome aqui, ele vai passar o name beleza?
+
+00:34:33.330 --> 00:34:35.330
+Então copia aí, salva, vamos ver se o
+
+00:34:35.330 --> 00:34:39.284
+teste passa ou não. Olha ele falou que
+
+00:34:39.284 --> 00:34:41.844
+esse método não foi encontrado vamos ver se
+
+00:34:41.844 --> 00:34:45.764
+a gente declarou com esse nome mesmo então
+
+00:34:45.764 --> 00:34:49.925
+é fide costumerpront acho que talvez falte usar
+
+00:34:49.925 --> 00:34:52.350
+ele né vou apagar isso aqui a gente
+
+00:34:52.350 --> 00:34:55.710
+só importar lá no nosso server ó lá
+
+00:34:55.710 --> 00:35:03.090
+no server então ele vai receber o server
+
+00:35:05.445 --> 00:35:12.565
+Vamos aí vamos importar ele. Na real acho
+
+00:35:12.565 --> 00:35:15.145
+que ele só precisa do né? Vamos ver.
+
+00:35:15.765 --> 00:35:19.850
+É, só o mesmo. Então salvei, agora a
+
+00:35:19.850 --> 00:35:29.290
+gente atualiza o teste. Vamos ver se ele
+
+00:35:29.290 --> 00:35:32.195
+passa olha agora o problema de módulo a
+
+00:35:32.195 --> 00:35:35.715
+gente vai corrigindo esses carinhos aí ó lá
+
+00:35:35.715 --> 00:35:39.955
+no fived custer faltou o ponto ts então
+
+00:35:39.955 --> 00:35:43.495
+salva aí aí atualiza o teste outra vez
+
+00:35:45.690 --> 00:35:49.530
+e agora foi que conexão fechou, só vai
+
+00:35:49.530 --> 00:35:53.050
+mais 1 vez, e agora passou, então se
+
+00:35:53.050 --> 00:35:55.770
+a gente quiser verificar se ele tá passando
+
+00:35:55.770 --> 00:35:58.170
+mesmo né olha, vamos lá no nosso fire
+
+00:35:58.170 --> 00:36:06.145
+costumer vou deixar 1 breakpointzinho aqui, atualizei então
+
+00:36:06.145 --> 00:36:08.305
+ó pra corrigir esse problema a gente está
+
+00:36:08.305 --> 00:36:10.385
+passando o tipo de dado errado né? Então
+
+00:36:10.385 --> 00:36:12.545
+aqui no no file customer primeiro a gente
+
+00:36:12.545 --> 00:36:15.270
+pode arrancar esse query e aí no lugar
+
+00:36:15.270 --> 00:36:16.870
+de a gente passar o skim completo a
+
+00:36:16.870 --> 00:36:20.070
+gente passa só o shape, e aí no
+
+00:36:20.070 --> 00:36:22.550
+lugar do objeto aqui a gente passa só
+
+00:36:22.550 --> 00:36:24.070
+ele que já vai ter nosso objeto query
+
+00:36:24.070 --> 00:36:25.690
+né então se eu vir aqui no query
+
+00:36:26.230 --> 00:36:27.990
+acho que dá pra gente ver abaixo né
+
+00:36:27.990 --> 00:36:30.474
+olha que ele já vai vir com o
+
+00:36:30.474 --> 00:36:33.355
+dado correto oh quarryn ponto Tony já traz
+
+00:36:33.355 --> 00:36:35.755
+eles então a partir disso a gente já
+
+00:36:35.755 --> 00:36:37.675
+tem 1 dado, e agora lá no nosso
+
+00:36:37.675 --> 00:36:39.355
+teste a gente atualiza ele eu vou só
+
+00:36:39.355 --> 00:36:41.515
+renomear esse teste aí porque ele está fora
+
+00:36:41.515 --> 00:36:43.675
+do nosso padrão né? Então eu vou colocar
+
+00:36:43.675 --> 00:36:47.330
+como find costumer assim e no get prompt
+
+00:36:47.330 --> 00:36:49.570
+a gente passou o nome no argumento agora
+
+00:36:49.570 --> 00:36:51.650
+a gente passa agora o name né? Então
+
+00:36:51.650 --> 00:36:53.250
+ao invés de query a gente pode passar
+
+00:36:53.250 --> 00:36:55.990
+o name ou o telefone vamos ver se
+
+00:36:56.050 --> 00:37:00.205
+o o teste muda alguma coisa vou rodar
+
+00:37:00.205 --> 00:37:03.565
+novamente, vamos ver se ele quebra ou se
+
+00:37:03.565 --> 00:37:08.125
+ele passa. Aí sim, agora está passando, agora
+
+00:37:08.125 --> 00:37:09.244
+a gente já vê né então se eu
+
+00:37:09.244 --> 00:37:13.085
+deixar o aqui pra gente testar. Que que
+
+00:37:13.085 --> 00:37:16.180
+veio lá no text olha lá encontra o
+
+00:37:16.180 --> 00:37:21.000
+usuário então beleza aparentemente o prompit está certo
+
+00:37:21.780 --> 00:37:26.260
+e agora pra gente finalizar vamos abrir esse
+
+00:37:26.260 --> 00:37:28.520
+cara aqui no nosso VS Code né então
+
+00:37:28.725 --> 00:37:31.365
+eu vou dar 1 nesse arquivo aí nessa
+
+00:37:31.365 --> 00:37:34.405
+pasta pra quê? Pra que o mcp seja
+
+00:37:34.405 --> 00:37:38.405
+carregado né? Então lá no VS Code já
+
+00:37:38.405 --> 00:37:41.305
+tinha 1 mcp a gente dá o start
+
+00:37:42.800 --> 00:37:45.200
+e agora olha agora tem esse prompt aí
+
+00:37:45.200 --> 00:37:46.720
+e já tem as 3 tools então eu
+
+00:37:46.720 --> 00:37:49.680
+posso clicar no prompt ele só selecionar o
+
+00:37:49.680 --> 00:37:52.000
+primeiro aqui então vou dar 1 enter, ele
+
+00:37:52.000 --> 00:37:53.780
+fala aí qual que é o o MongoDBID
+
+00:37:54.240 --> 00:37:56.480
+vou deixar vazio, o nome sei lá eu
+
+00:37:56.480 --> 00:37:58.905
+vou colocar wandle não sei se teria algum
+
+00:37:58.905 --> 00:38:02.205
+usuário com wandle telefone se quiser opcional também
+
+00:38:02.265 --> 00:38:05.705
+e enviei. Então vamos ver como que ele
+
+00:38:05.705 --> 00:38:09.385
+vai executar esse cara aí. A lá conseguiu
+
+00:38:09.385 --> 00:38:14.870
+executar, vai passar pro nosso objeto, e encontrou
+
+00:38:14.870 --> 00:38:17.990
+o nosso cliente então está funcionando okay se
+
+00:38:17.990 --> 00:38:19.510
+quiser tentar com os telefone né oh vou
+
+00:38:19.510 --> 00:38:21.830
+pegar esse telefone aqui oh ah agora ao
+
+00:38:21.830 --> 00:38:23.590
+invés de de passar o pra ele eu
+
+00:38:23.590 --> 00:38:28.415
+vou falar assim não não agora encontre o
+
+00:38:28.415 --> 00:38:33.695
+usuário John vamos ver se eu vou passar
+
+00:38:33.695 --> 00:38:35.615
+só John pra ver se ele já vai
+
+00:38:35.615 --> 00:38:37.535
+ser esperto o bastante de bater lá saber
+
+00:38:37.535 --> 00:38:41.400
+que é o name sem gerar nada show
+
+00:38:41.400 --> 00:38:50.280
+de bola. Encontre quem tem o telefone. Legal
+
+00:38:50.280 --> 00:38:53.235
+demais hein? Então a mcp já está funcionando
+
+00:38:53.375 --> 00:38:55.215
+já está rodando as tools a lá e
+
+00:38:55.215 --> 00:38:57.375
+achou vários clientes né porque cada vez que
+
+00:38:57.375 --> 00:38:59.215
+a gente rodou os nossos testes a gente
+
+00:38:59.215 --> 00:39:01.775
+só está inserindo novos usuários mas a gente
+
+00:39:01.775 --> 00:39:04.255
+não está removendo, mas estamos lá estamos com
+
+00:39:04.255 --> 00:39:07.270
+as tools estamos com os prompts e tudo
+
+00:39:07.270 --> 00:39:10.710
+aí bonitinho pra funcionar então nas próximas aulas
+
+00:39:10.710 --> 00:39:12.470
+agora a gente vai fazer a parte mais
+
+00:39:12.470 --> 00:39:15.109
+simples que é finalizar aí o resto das
+
+00:39:15.109 --> 00:39:18.230
+tools do nosso crude e aí a gente
+
+00:39:18.230 --> 00:39:21.345
+já encerra, beleza? Espero que essa aula tenha
+
+00:39:21.345 --> 00:39:23.585
+superado suas expectativas, eu sou Erico e Vinho,
+
+00:39:23.585 --> 00:39:24.965
+te vejo na próxima aula.

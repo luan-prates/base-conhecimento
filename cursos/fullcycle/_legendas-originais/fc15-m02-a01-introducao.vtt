@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.960
+Fala pessoal, sejam bem -vindos ao módulo 1. Aqui começa a parte prática.
+
+2
+00:00:05.120 --> 00:00:07.060
+Se vocês ainda não configuraram o ambiente,
+
+3
+00:00:07.360 --> 00:00:10.100
+o Docker, K3D e Python,
+
+4
+00:00:10.340 --> 00:00:14.060
+pausem agora o vídeo e façam a configuração antes de continuar,
+
+5
+00:00:14.240 --> 00:00:16.000
+ok? Nesse módulo,
+
+6
+00:00:16.000 --> 00:00:21.980
+vamos partir de uma aplicação que já tem SLO definido e
+
+7
+00:00:21.980 --> 00:00:28.260
+vamos definir e vamos gerar todo o pacote de plataforma via AI.
+
+8
+00:00:28.680 --> 00:00:31.440
+Dockerfile, Docker Compose para o ambiente de Dev,
+
+9
+00:00:31.700 --> 00:00:34.020
+Manifesto Kubernetes para o ambiente de Prod,
+
+10
+00:00:34.140 --> 00:00:39.080
+o Rambook, que vai explicar como fazer o troubleshoot de toda a aplicação,
+
+11
+00:00:39.260 --> 00:00:40.560
+o DesignDoc,
+
+12
+00:00:40.560 --> 00:00:43.600
+que vai explicar a aplicação em si
+
+13
+00:00:43.600 --> 00:00:48.960
+e vamos construir duas skills reutilizáveis que toda
+
+14
+00:00:48.960 --> 00:00:55.300
+a equipe pode usar no seu dia a dia para fazer algumas coisas específicas da...
+
+15
+00:00:55.970 --> 00:01:00.310
+da aplicação e gerar alguns relatórios da aplicação em si, ok?
+
+16
+00:01:00.650 --> 00:01:03.070
+Então, vamos embora lá. Vamos fazer essa prática aí.
+
+17
+00:01:04.130 --> 00:01:06.530
+Então, pessoal, primeira parte aqui,
+
+18
+00:01:06.590 --> 00:01:10.670
+a gente vai falar um pouco das ferramentas que a gente vai usar durante esse módulo, ok?
+
+19
+00:01:11.230 --> 00:01:15.530
+Então, se tratando de LLM e as interfaces para conversação,
+
+20
+00:01:15.590 --> 00:01:17.190
+a gente vai falar do Open Code,
+
+21
+00:01:17.390 --> 00:01:20.590
+tá bom? A gente vai usar durante todo esse módulo o Open Code.
+
+22
+00:01:21.470 --> 00:01:28.290
+E o LLM Studio, se você não tiver nenhuma assinatura de LLM.
+
+23
+00:01:29.270 --> 00:01:34.370
+Algumas outras opções. O OpenCode Go é a opção paga do OpenCode,
+
+24
+00:01:34.370 --> 00:01:36.990
+que você paga 5 dólares e consegue ter acesso
+
+25
+00:01:36.990 --> 00:01:39.350
+a vários modelos top de linha do mercado,
+
+26
+00:01:39.610 --> 00:01:42.830
+modelos open source, que eles liberam isso para você.
+
+27
+00:01:43.030 --> 00:01:46.810
+Você pode também usar o CloudCode ou o Copilot, se for.
+
+28
+00:01:48.050 --> 00:01:51.930
+se você tiver ele disponível, ok?
+
+29
+00:01:52.490 --> 00:01:55.330
+No nosso caso aqui, no meu caso, que eu vou mostrar para vocês,
+
+30
+00:01:55.410 --> 00:02:00.570
+eu vou usar o OpenCode Go com alguns modelos como GLM 5 .1,
+
+31
+00:02:00.610 --> 00:02:03.150
+que é um modelo chinês,
+
+32
+00:02:03.190 --> 00:02:07.110
+é um modelo de alta performance que vai ajudar a gente bastante aqui.
+
+33
+00:02:07.530 --> 00:02:12.350
+Na parte de container e orquestração, a gente vai usar o Docker.
+
+34
+00:02:12.780 --> 00:02:16.480
+para fazer o build e o run dos containers que a gente precisa,
+
+35
+00:02:16.600 --> 00:02:20.980
+o build das imagens e o run do container, ok? Vamos gerar docker files,
+
+36
+00:02:21.180 --> 00:02:23.940
+docker composer e fazer o docker build para gerar a imagem,
+
+37
+00:02:24.220 --> 00:02:26.240
+beleza? Para a parte do Kubernetes,
+
+38
+00:02:26.560 --> 00:02:31.440
+a gente vai ter o K3D. O K3D, ele sobe um container...
+
+39
+00:02:32.670 --> 00:02:36.150
+cluster Kubernetes usando container Docker dentro da máquina.
+
+40
+00:02:36.370 --> 00:02:41.290
+Então você consegue ter um cluster Kubernetes interno dentro
+
+41
+00:02:41.290 --> 00:02:43.210
+do seu servidor para fazer os seus testes.
+
+42
+00:02:43.250 --> 00:02:48.270
+E a alternativa que vocês podem usar é o EKS ou GKE da Google.
+
+43
+00:02:48.750 --> 00:02:52.810
+EKS da AWS e GKE da Google. E para a validação do código,
+
+44
+00:02:52.950 --> 00:02:57.050
+a gente vai usar o Python 3 .11 mais o código de validação.
+
+45
+00:02:57.050 --> 00:03:00.330
+A gente vai usar o Python 3 .11 mais FastAPI.
+
+46
+00:03:00.920 --> 00:03:05.020
+e o Docker Build com o Dive Code Kubectl ali,
+
+47
+00:03:05.140 --> 00:03:09.440
+para a gente fazer a subida dos serviços em Kubernetes, ok?
+
+48
+00:03:10.580 --> 00:03:13.660
+GitHub Actions é o destaque de CSD,
+
+49
+00:03:13.820 --> 00:03:17.700
+mas a gente vai falar disso um pouco mais no módulo 2,
+
+50
+00:03:17.900 --> 00:03:20.880
+porque são eles que vão fazer o deploy automático para você.
+
+51
+00:03:21.260 --> 00:03:24.880
+Nossa regra aqui normalmente é sempre o software open source primeiro.
+
+52
+00:03:25.060 --> 00:03:26.540
+O ferramenta gratuita é sempre o começo.
+
+53
+00:03:26.820 --> 00:03:30.540
+Se necessário, você pode usar, se necessário,
+
+54
+00:03:30.540 --> 00:03:36.600
+se você tiver, você pode usar ferramentas pagas, aí no caso de cada um, combinado?
+
+55
+00:03:38.640 --> 00:03:42.160
+Aqui eu vou dar um destaque para a ferramenta do Open Code,
+
+56
+00:03:42.380 --> 00:03:44.860
+porque ela vai ajudar a gente em vários momentos aqui,
+
+57
+00:03:44.940 --> 00:03:50.480
+e ela executa em um diretório local da sua máquina, do seu computador, né?
+
+58
+00:03:51.580 --> 00:03:58.250
+Então, ela consegue gerar... toda a documentação, todos os artefatos,
+
+59
+00:03:58.270 --> 00:04:04.630
+tudo que for necessário dentro do próprio diretório do seu app que foi desenvolvido. No nosso caso,
+
+60
+00:04:04.630 --> 00:04:09.030
+a gente vai ter um app aqui. Vocês provavelmente vão ter disponível. Então,
+
+61
+00:04:09.170 --> 00:04:13.710
+vocês usam ele como exemplo para fazer as aulas aqui. Então,
+
+62
+00:04:14.470 --> 00:04:16.430
+a ordem do fluxo é os prompts.
+
+63
+00:04:16.710 --> 00:04:19.650
+A gente vai usar alguns prompts aqui que já estão pré-definidos.
+
+64
+00:04:19.750 --> 00:04:21.030
+Eu vou passar para vocês também.
+
+65
+00:04:21.740 --> 00:04:24.000
+A gente vai colocar esse prompt no OpenCode.
+
+66
+00:04:24.100 --> 00:04:28.360
+Esse OpenCode vai fazer a geração dos artefatos para a gente. No caso ali,
+
+67
+00:04:28.400 --> 00:04:32.440
+está mostrando que ele vai chamar o LM Studio se você fizer a stack toda local.
+
+68
+00:04:32.580 --> 00:04:34.480
+Se você rodar o modelo da LM local,
+
+69
+00:04:34.660 --> 00:04:38.460
+que vai gerar os artefatos e a gente vai fazer a validação. Essa validação,
+
+70
+00:04:38.460 --> 00:04:42.240
+a gente vai fazer a subida do serviço e vamos
+
+71
+00:04:42.240 --> 00:04:46.320
+rodar ele localmente e vamos rodar ele usando Kubernetes também. Então,
+
+72
+00:04:46.900 --> 00:04:49.060
+o OpenCode vai ser a nossa interface principal.
+
+73
+00:04:50.580 --> 00:04:53.440
+Esse OpenCode, eu estou usando o OpenCode Go, que eu já falei,
+
+74
+00:04:53.580 --> 00:04:57.840
+que é para a gente ter acesso a modelos de maneira mais fácil.
+
+75
+00:04:58.000 --> 00:05:01.100
+Mas fique ao seu critério usar ele ou qualquer
+
+76
+00:05:01.100 --> 00:05:07.100
+outro software de desenvolvimento que você use com AI. Combinado?
+
+77
+00:05:09.580 --> 00:05:15.300
+Agora, a gente vai alinhar um pouco aqui os conceitos do DevOps moderno de 2026, tá?
+
+78
+00:05:15.840 --> 00:05:21.420
+Então, o DevOps moderno de 2026 não é só CICD, ele é um ecossistema completo.
+
+79
+00:05:21.950 --> 00:05:25.910
+Então, ele envolve muita coisa do que uma esteira de CI/CD.
+
+80
+00:05:26.070 --> 00:05:27.590
+Então, ele tem o DORA 2025,
+
+81
+00:05:28.030 --> 00:05:34.850
+que são as métricas de Deploy Frequency, Lead Time, Change Failure, Rate e MTTR,
+
+82
+00:05:34.930 --> 00:05:39.690
+que eu já falei um pouco lá no módulo 0. Beleza? Então,
+
+83
+00:05:39.730 --> 00:05:45.510
+a gente precisa do DORA 2025 para ter
+
+84
+00:05:45.510 --> 00:05:50.630
+mais velocidade e governança na nossa stack de Deploy.
+
+85
+00:05:51.950 --> 00:05:57.370
+Ok, falamos um pouco do DORA 2025 e agora o segundo ali é o GitOps,
+
+86
+00:05:57.570 --> 00:06:01.630
+que sendo o Git como a fonte da verdade de tudo. Ou seja,
+
+87
+00:06:01.770 --> 00:06:06.290
+o estado desejado da sua infraestrutura é um arquivo YAML que está dentro do Git.
+
+88
+00:06:07.840 --> 00:06:11.400
+E um orquestrador como Argo CD ou Flux CD
+
+89
+00:06:11.400 --> 00:06:14.500
+faz a sincronização automática desses arquivos YAML,
+
+90
+00:06:14.580 --> 00:06:18.000
+que é o estado do seu cluster, para dentro dele, para dentro do cluster.
+
+91
+00:06:18.120 --> 00:06:20.920
+Faz o deploy para você, usando pipelines de CI/CD,
+
+92
+00:06:21.060 --> 00:06:23.880
+etc. E usando as branch master ou main,
+
+93
+00:06:24.000 --> 00:06:28.500
+dependendo do Git que você estiver usando, para fazer a sincronização. Combinado?
+
+94
+00:06:29.660 --> 00:06:35.260
+A Platform Engineering, em vez de cada time reinventar a roda, criamos Golden Paths.
+
+95
+00:06:35.600 --> 00:06:39.760
+Templates e plataformas internas que reduzem a carga cognitiva do desenvolvedor.
+
+96
+00:06:39.800 --> 00:06:45.560
+O desenvolvedor pede, quer um serviço com banco de dados.
+
+97
+00:06:45.740 --> 00:06:48.100
+A plataforma provisiona tudo. Ou seja,
+
+98
+00:06:48.200 --> 00:06:54.500
+você consegue criar coisas padronizadas de acordo com a estrutura da plataforma.
+
+99
+00:06:54.780 --> 00:06:58.040
+A plataforma vai servir todo mundo ali. O ponto é,
+
+100
+00:06:58.180 --> 00:07:00.040
+DevOps é uma cultura e método.
+
+101
+00:07:00.400 --> 00:07:03.320
+Então a gente tem que colocar essa cultura para dentro das empresas.
+
+102
+00:07:03.560 --> 00:07:06.660
+É o método certo de fazer as coisas.
+
+103
+00:07:07.080 --> 00:07:11.580
+Platform Engineer é o produto interno, que é o que entrega o DevOps.
+
+104
+00:07:11.900 --> 00:07:17.720
+O SRE é a engenharia de confiabilidade, onde a GNI atua em todos os três.
+
+105
+00:07:17.780 --> 00:07:19.980
+A GNI pode ajudar em todas
+
+106
+00:07:19.980 --> 00:07:24.920
+as três partes principais da infraestrutura,
+
+107
+00:07:24.920 --> 00:07:26.280
+como o código,
+
+108
+00:07:26.360 --> 00:07:30.600
+que seria a parte de... DevOps,
+
+109
+00:07:30.780 --> 00:07:34.300
+a parte de plataforma de linha e a parte de SRE, ok?
+

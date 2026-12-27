@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:01.210 --> 00:00:08.130
+Bom pessoal, no vídeo anterior a gente viu o analisador de tickets funcionando ainda sem cache, cada requisição,
+
+2
+00:00:08.130 --> 00:00:12.190
+mesmo que a mensagem fosse igual, a aplicação chamava a IA novamente.
+
+3
+00:00:12.510 --> 00:00:15.270
+Isso foi importante porque agora a gente tem uma base,
+
+4
+00:00:15.390 --> 00:00:17.070
+a gente sabe como é que o fluxo se
+
+5
+00:00:17.070 --> 00:00:20.130
+comporta quando não existe nenhuma otimização no meio.
+
+6
+00:00:20.310 --> 00:00:24.130
+Agora a gente vai dar o primeiro passo real de cache nesse projeto,
+
+7
+00:00:24.150 --> 00:00:27.410
+que é o cache de resposta. A ideia aqui é simples.
+
+8
+00:00:28.090 --> 00:00:30.090
+Mas tem um detalhe aí bem importante.
+
+9
+00:00:30.370 --> 00:00:34.310
+A gente não está cacheando qualquer coisa interna do modelo.
+
+10
+00:00:34.550 --> 00:00:39.910
+A gente não está cacheando token, embedding, contexto ou pedaço de prompt.
+
+11
+00:00:40.150 --> 00:00:43.470
+Isso a gente vai ver mais para frente. Nesse momento,
+
+12
+00:00:43.650 --> 00:00:47.510
+a gente está cacheando o resultado final da chamada.
+
+13
+00:00:47.610 --> 00:00:51.170
+No nosso caso, o resultado é a classificação do ticket.
+
+14
+00:00:51.430 --> 00:00:54.090
+A aplicação recebe uma mensagem.
+
+15
+00:00:54.330 --> 00:00:58.070
+Chama o modelo e o modelo retorna algo como categoria,
+
+16
+00:00:58.070 --> 00:01:03.170
+confiança e motivo. Se uma próxima requisição chegar com a mesma mensagem,
+
+17
+00:01:03.190 --> 00:01:05.090
+dentro das mesmas condições,
+
+18
+00:01:05.430 --> 00:01:08.870
+talvez a aplicação não precise chamar o modelo novamente.
+
+19
+00:01:09.230 --> 00:01:12.670
+Ela pode devolver a resposta que já foi calculada antes.
+
+20
+00:01:12.990 --> 00:01:17.270
+E esse é o cache da resposta. E aqui vale perceber uma coisa.
+
+21
+00:01:17.510 --> 00:01:23.710
+Em aplicações com IA, a resposta final normalmente custa mais caro do que parece.
+
+22
+00:01:24.150 --> 00:01:26.470
+Ela envolve montar o prompt, enviar o provedor,
+
+23
+00:01:26.750 --> 00:01:29.930
+esperar a inferência, consumir tokens, lidar com rede,
+
+24
+00:01:30.190 --> 00:01:35.730
+timeout, retry, rate limit e depois validar se o retorno veio no formato esperado.
+
+25
+00:01:35.890 --> 00:01:38.370
+Quando a gente retorna uma resposta do cache,
+
+26
+00:01:38.590 --> 00:01:40.730
+a gente está pulando todo esse caminho.
+
+27
+00:01:40.970 --> 00:01:44.730
+Então, no nosso endpoint, o fluxo começa a mudar.
+
+28
+00:01:45.210 --> 00:01:48.790
+Antes era a requisição chega, a aplicação chama IA e devolve a resposta.
+
+29
+00:01:49.130 --> 00:01:51.710
+Agora ela passa a ser a requisição chega,
+
+30
+00:01:51.870 --> 00:01:53.710
+a aplicação gera uma chave de cache,
+
+31
+00:01:53.930 --> 00:02:00.410
+procura se já existe uma resposta e só chama a IA se não encontrar nada válido. Se encontrar,
+
+32
+00:02:00.630 --> 00:02:02.610
+a resposta vem do cache. Se não encontrar,
+
+33
+00:02:02.750 --> 00:02:05.610
+chama o modelo, salva o resultado e devolve.
+
+34
+00:02:05.870 --> 00:02:09.370
+Só que a parte mais importante aqui não é o mecanismo, tá?
+
+35
+00:02:09.450 --> 00:02:14.550
+É o critério. Porque a pergunta não é apenas eu tenho algo salvo. A pergunta é...
+
+36
+00:02:14.840 --> 00:02:19.520
+O que está salvo ainda representa corretamente essa requisição? Então,
+
+37
+00:02:19.580 --> 00:02:22.300
+nessa primeira versão, a gente vai começar de forma simples.
+
+38
+00:02:22.480 --> 00:02:25.900
+A gente vai usar uma chave baseada na mensagem normalizada.
+
+39
+00:02:26.100 --> 00:02:28.360
+Por exemplo, remover os espaços extras,
+
+40
+00:02:28.580 --> 00:02:33.020
+deixar o texto num formato previsível e usar isso como base para procurar no cache.
+
+41
+00:02:33.280 --> 00:02:36.260
+Isso já vai ser o suficiente para demonstrar o primeiro ganho.
+
+42
+00:02:36.380 --> 00:02:41.600
+Duas chamadas iguais não precisam chamar a IA duas vezes. Mas isso ainda...
+
+43
+00:02:41.900 --> 00:02:45.320
+Não é o desenho completo. Se amanhã o prompt mudar,
+
+44
+00:02:45.600 --> 00:02:50.960
+uma resposta antiga não pode representar o mesmo comportamento atual da aplicação.
+
+45
+00:02:51.260 --> 00:02:53.960
+Então, se a regra de classificação mudar,
+
+46
+00:02:54.140 --> 00:02:58.560
+a resposta antiga também pode ficar inválida. Se eu mudar um modelo mais simples,
+
+47
+00:02:58.760 --> 00:03:05.440
+um modelo mais robusto, talvez eu também acabe tendo resultados misturados. E é por isso que,
+
+48
+00:03:05.540 --> 00:03:08.560
+depois dessa primeira prática, a gente vai evoluir para fingerprint.
+
+49
+00:03:10.220 --> 00:03:14.360
+A chave, sim, de cache vai começar a considerar a versão do prompt,
+
+50
+00:03:14.480 --> 00:03:18.680
+versões de regras e etc. Então, nessa etapa, o objetivo é bem direto.
+
+51
+00:03:18.740 --> 00:03:22.600
+A gente vai fazer o nosso endpoint, chamar a IA,
+
+52
+00:03:22.700 --> 00:03:27.120
+quando a mesma mensagem já foi analisada antes.
+
+53
+00:03:27.380 --> 00:03:32.000
+Fechou? E esse é o comportamento que a gente espera enxergar agora,
+
+54
+00:03:32.040 --> 00:03:36.650
+logo no nosso próximo vídeo. E no nosso próximo vídeo prático, inclusive,
+
+55
+00:03:36.850 --> 00:03:42.790
+a gente vai implementar isso no projeto, ainda sem banco, sem Redis, sem Embedding,
+
+56
+00:03:42.850 --> 00:03:43.930
+sem PG Vector,
+
+57
+00:03:44.070 --> 00:03:49.490
+só o primeiro cache exato em memória para deixar o fluxo
+
+58
+00:03:49.490 --> 00:03:54.290
+claro antes de evoluir para qualquer solução um pouco mais completa. Beleza?
+

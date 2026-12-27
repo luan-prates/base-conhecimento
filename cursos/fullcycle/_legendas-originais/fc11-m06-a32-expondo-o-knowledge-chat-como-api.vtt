@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:04.420
+Bom, pessoal, agora a gente está chegando meio que em um dos pontos
+
+2
+00:00:04.420 --> 00:00:07.300
+que eu tinha falado logo no começo desse capítulo,
+
+3
+00:00:07.360 --> 00:00:10.160
+né? Que a gente tem o nosso reg, obviamente,
+
+4
+00:00:10.200 --> 00:00:12.780
+com todas as limitações, é um exemplo didático,
+
+5
+00:00:12.860 --> 00:00:19.800
+mas eu também criei endpoints para que a gente consulte esse cara via API,
+
+6
+00:00:20.000 --> 00:00:24.220
+tá? Então, eu vou mostrar isso aqui funcionando primeiro, e depois...
+
+7
+00:00:26.410 --> 00:00:29.430
+eu mostro o código aqui para vocês que não tem nada demais.
+
+8
+00:00:29.610 --> 00:00:31.550
+Só tem uma refatoração meio que grande que eu
+
+9
+00:00:31.550 --> 00:00:34.890
+fiz para separar um pouquinho algumas responsabilidades. Mas vamos lá.
+
+10
+00:00:35.930 --> 00:00:39.810
+Se eu for aqui, eu criei um arquivo chamado teste.http,
+
+11
+00:00:39.830 --> 00:00:45.050
+que você usa o teste client aqui do VS Code. E o que acontece?
+
+12
+00:00:45.530 --> 00:00:48.670
+Eu tenho um send request para um health check simples.
+
+13
+00:00:49.070 --> 00:00:54.450
+Aí eu tenho chat with answer. Então, eu dou um request e ele vai perguntar.
+
+14
+00:00:54.680 --> 00:00:58.340
+Qual é o SLA para incidentes P1 no plano Enterprise aqui para mim,
+
+15
+00:00:58.400 --> 00:01:03.920
+tá? E nesse momento, o que acontece? Ele traz aqui a resposta,
+
+16
+00:01:04.160 --> 00:01:08.380
+certo? SLA para incidentes no plano 1 é uma resposta de
+
+17
+00:01:08.380 --> 00:01:10.400
+até uma hora com atendimento de 24 por 7.
+
+18
+00:01:10.820 --> 00:01:13.860
+Tem a resposta? Sim. Needs clarification? Não.
+
+19
+00:01:13.940 --> 00:01:17.360
+E os sources de onde veio cada uma das informações,
+
+20
+00:01:17.740 --> 00:01:21.180
+beleza? Então é isso que eu tenho em relação a essa chamada.
+
+21
+00:01:21.340 --> 00:01:24.380
+Agora, o que eu fiz aqui também? Eu fiz o mesmo esquema,
+
+22
+00:01:24.380 --> 00:01:27.940
+mas pude passar um campo a mais chamado debug igual a true.
+
+23
+00:01:28.300 --> 00:01:30.300
+Quando eu trago o debug igual a true,
+
+24
+00:01:30.380 --> 00:01:34.380
+eu vou trazer mais respostas, mais dados ali para mim. Então,
+
+25
+00:01:34.540 --> 00:01:37.140
+eu tenho as respostas que eu tinha antes, certo?
+
+26
+00:01:37.620 --> 00:01:42.360
+Mas eu tenho meus objetos aqui de debug, que é o query plan.
+
+27
+00:01:42.870 --> 00:01:46.090
+Aqui mostra a questão normalizada, os tipos de documento,
+
+28
+00:01:46.090 --> 00:01:48.990
+o plano, os termos exatos, se need clarification,
+
+29
+00:01:49.570 --> 00:01:53.690
+a query que foi utilizada para buscar, quais foram os filtros,
+
+30
+00:01:53.810 --> 00:01:58.410
+como é que foi feito o filtro dentro do doc type do plano aqui,
+
+31
+00:01:58.650 --> 00:02:01.730
+os chunks que foram resgatados.
+
+32
+00:02:01.870 --> 00:02:06.410
+Então, ele traz todas essas opções aqui para mim na hora que eu faço essa busca.
+
+33
+00:02:06.770 --> 00:02:10.970
+Também eu tenho uma opção que é use re-rank false.
+
+34
+00:02:11.480 --> 00:02:15.220
+Então, se eu uso e executo aqui, ele vai fazer tudo,
+
+35
+00:02:15.360 --> 00:02:19.920
+mas não vai usar o re-rank aqui para a gente.
+
+36
+00:02:20.000 --> 00:02:25.900
+E eu tenho uma opção que eu vou mandar uma pergunta que é ambígua,
+
+37
+00:02:25.960 --> 00:02:28.360
+como funciona o plano de suporte da empresa.
+
+38
+00:02:28.740 --> 00:02:33.580
+E aí ele cai no needs clarification, porque ele pergunta,
+
+39
+00:02:33.680 --> 00:02:36.130
+você precisa especificar qual é o plano. Então,
+
+40
+00:02:36.270 --> 00:02:40.130
+basicamente aquilo que a gente tinha rodado, mas naquela pegada interessante.
+
+41
+00:02:40.670 --> 00:02:43.290
+E agora, aqui, qual que é a capital da França, né?
+
+42
+00:02:43.370 --> 00:02:46.150
+A gente tem que falar que ele não encontrou nada suficiente.
+
+43
+00:02:46.190 --> 00:02:49.770
+Uma pergunta em branco também tem que retornar aqui o erro 400,
+
+44
+00:02:50.090 --> 00:02:52.810
+que a pergunta não pode ser em branco. Então, se você olhar aqui,
+
+45
+00:02:52.890 --> 00:02:58.210
+são endpoints bem simples que eu chamo e ele faz toda aquela busca ali por trás.
+
+46
+00:02:58.950 --> 00:03:01.930
+Códigos, falando em código, tá? O que mais foi mudado aqui,
+
+47
+00:03:01.990 --> 00:03:03.470
+de forma geral, é esse RAG pipeline.
+
+48
+00:03:04.090 --> 00:03:09.230
+Antes, o meu reg chat, ele fazia tudo, né? Ele fazia, montava o prompt,
+
+49
+00:03:09.430 --> 00:03:15.270
+chamava a parte do query de analisar, depois ele fazia o re-rank,
+
+50
+00:03:15.410 --> 00:03:19.130
+depois ele chamava o modelo, ele fazia tudo. Mas como agora eu tenho,
+
+51
+00:03:19.270 --> 00:03:23.210
+Eu posso usar ainda o chat, né? Via comando,
+
+52
+00:03:23.230 --> 00:03:24.710
+mas ao mesmo tempo eu tenho um endpoint,
+
+53
+00:03:25.030 --> 00:03:29.090
+então toda a parte de pipeline que faz todo esse processo,
+
+54
+00:03:29.370 --> 00:03:32.870
+eu separei dentro de um arquivo e ele tem uma classe bem grandona aqui.
+
+55
+00:03:33.230 --> 00:03:34.910
+Que chama o modelo,
+
+56
+00:03:35.030 --> 00:03:39.210
+que tem o planejamento, o re-rank e a resposta.
+
+57
+00:03:39.650 --> 00:03:42.770
+E daí ele tem um run aqui onde eu passo todos
+
+58
+00:03:42.770 --> 00:03:45.350
+os parâmetros e basicamente tudo que a gente tinha,
+
+59
+00:03:45.370 --> 00:03:50.730
+ele está aqui dentro de uma única classe para facilitar um pouco a nossa vida aqui. Então,
+
+60
+00:03:50.810 --> 00:03:53.390
+tudo que a gente tinha naquele chat, RegChat,
+
+61
+00:03:53.490 --> 00:03:56.650
+foi migrado para cá e o RegChat agora ele é pequenininho.
+
+62
+00:03:56.850 --> 00:04:00.770
+Então, basicamente é a pergunta e ele chama o pipeline run.
+
+63
+00:04:01.150 --> 00:04:05.650
+Passando tudo que a gente precisa e assim que funciona agora o RegChat,
+
+64
+00:04:05.830 --> 00:04:06.850
+ele fica muito mais simples.
+
+65
+00:04:07.190 --> 00:04:08.970
+Mesmo esquema agora aqui com a API.
+
+66
+00:04:09.090 --> 00:04:12.870
+A API eu estou utilizando o FastAPI do Python e
+
+67
+00:04:12.870 --> 00:04:15.830
+aqui basicamente eu tenho um módulo de chat request,
+
+68
+00:04:16.170 --> 00:04:18.790
+que ele tem a pergunta que ele recebe,
+
+69
+00:04:18.850 --> 00:04:21.690
+se está em debug ou se para utilizar o re-rank,
+
+70
+00:04:21.850 --> 00:04:28.150
+tem o endpoint de health e aqui tem a chamada, então quando eu recebo a request,
+
+71
+00:04:28.730 --> 00:04:33.750
+com as perguntas ele tem que retornar um result aqui do nosso pipeline e
+
+72
+00:04:33.750 --> 00:04:39.250
+basicamente esse result ele vem do nosso
+
+73
+00:04:39.250 --> 00:04:43.210
+objeto de pipeline então aqui basicamente o
+
+74
+00:04:43.210 --> 00:04:47.070
+que ele vai fazer é pegar a pergunta e aí uma vez que ele
+
+75
+00:04:47.070 --> 00:04:50.470
+pega a pergunta ele chama o pipeline igualzinho
+
+76
+00:04:50.470 --> 00:04:53.350
+o nosso RegChat chamou o nosso pipeline
+
+77
+00:04:53.910 --> 00:04:57.010
+Passando a pergunta, falando se vai usar re-rank ou não,
+
+78
+00:04:57.070 --> 00:05:00.690
+incluindo as informações do debug caso ele queira ali.
+
+79
+00:05:00.790 --> 00:05:03.490
+Daí ele vai retornar essa informação aqui para a gente.
+
+80
+00:05:03.710 --> 00:05:06.950
+Então a API na realidade ficou bem simples aqui de
+
+81
+00:05:06.950 --> 00:05:08.710
+forma geral para a gente acessar via HTTP.
+
+82
+00:05:09.650 --> 00:05:13.110
+Funciona, mas ainda a gente tem o nosso RegChat que
+
+83
+00:05:13.110 --> 00:05:17.470
+consegue funcionar no formato de chat e toda a nossa lógica, né?
+
+84
+00:05:17.550 --> 00:05:19.510
+A lógica não, né? O nosso pipeline.
+
+85
+00:05:19.810 --> 00:05:22.390
+Isso aqui é como se fosse um service que vai fazendo um monte de coisa.
+
+86
+00:05:22.550 --> 00:05:24.830
+Ou seja, ele orquestra o processo inteiro. Ou seja,
+
+87
+00:05:24.870 --> 00:05:26.930
+ele é a pipeline. Faz isso, faz isso,
+
+88
+00:05:27.010 --> 00:05:31.990
+faz isso, faz isso. Então, planejar, re-rank e responder.
+
+89
+00:05:32.050 --> 00:05:33.870
+Basicamente é isso que essa classe faz.
+
+90
+00:05:35.560 --> 00:05:39.300
+Agora que eu tenho essa lógica, eu posso aplicar isso, sei lá,
+
+91
+00:05:39.360 --> 00:05:43.300
+num protocolo HTTP, eu posso fazer isso com gRPC, não interessa,
+
+92
+00:05:43.360 --> 00:05:45.560
+porque o meu pipeline está aqui dentro.
+
+93
+00:05:45.740 --> 00:05:47.700
+Mas isso aqui era somente para a gente não ficar
+
+94
+00:05:47.700 --> 00:05:50.180
+duplicando ali regra de negócio e tudo mais.
+
+95
+00:05:50.560 --> 00:05:52.780
+Obviamente que a gente tem esses outros arquivos que
+
+96
+00:05:52.780 --> 00:05:54.480
+a gente criou durante todo o processo,
+
+97
+00:05:54.760 --> 00:05:58.700
+desde mostrar um context chat, etc.
+
+98
+00:05:59.060 --> 00:06:03.720
+Mas isso aqui é somente para que você consiga ver uma API funcionando, chamando,
+
+99
+00:06:03.760 --> 00:06:10.070
+utilizando. trazendo respostas ali de algo que foi feito utilizando RAG, beleza?
+

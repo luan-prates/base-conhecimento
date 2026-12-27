@@ -1,0 +1,1338 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:05.790
+Pessoal, tudo bem? Vamos para mais um lab, tá? Diferentemente do lab 8,
+
+2
+00:00:05.890 --> 00:00:11.630
+em que a gente teve que construir ali o nosso server,
+
+3
+00:00:12.010 --> 00:00:15.470
+né? A gente construiu ali a API,
+
+4
+00:00:15.770 --> 00:00:18.790
+né? O MCP server que consome a API, né?
+
+5
+00:00:18.910 --> 00:00:24.570
+A gente viu a diferença entre o to -call e o MCP server, nesse caso aqui, né?
+
+6
+00:00:25.130 --> 00:00:30.490
+A gente vai plugar dois servers MCP de produção real no host.
+
+7
+00:00:31.210 --> 00:00:37.030
+A gente vai usar um host custom que a gente fez aqui, que eu disponibilizei lá para vocês,
+
+8
+00:00:37.070 --> 00:00:41.870
+mas vocês poderiam plugar em qualquer outro host que aceite MCPs.
+
+9
+00:00:42.760 --> 00:00:46.260
+Eu posso até depois mostrar para vocês aqui, de repente,
+
+10
+00:00:46.500 --> 00:00:49.580
+no lab, na hora que eu estiver apresentando,
+
+11
+00:00:49.620 --> 00:00:54.100
+ver se a gente consegue conectar na nossa própria IDL. Tá bom? Bem...
+
+12
+00:00:58.070 --> 00:01:03.250
+tá basicamente são cinco etapas tá é e que
+
+13
+00:01:03.250 --> 00:01:05.590
+é assim cara primeiro é subir o postgres local
+
+14
+00:01:05.590 --> 00:01:09.430
+no container tá a segunda é o postgres mcp
+
+15
+00:01:09.430 --> 00:01:12.630
+no host e mais um inspecto ali a gente garantindo
+
+16
+00:01:12.630 --> 00:01:16.270
+que realmente tá funcionando tá depois o github mcp no
+
+17
+00:01:16.270 --> 00:01:18.810
+host tá depois a gente vai fazer uma
+
+18
+00:01:18.810 --> 00:01:21.630
+tarefa combinada com o fanout dos dois servos ou seja
+
+19
+00:01:21.630 --> 00:01:24.550
+né consumindo tanto o github quanto o postgres tá
+
+20
+00:01:26.560 --> 00:01:29.260
+E quatro, tá? A gente vai lá para o Spectre, tá?
+
+21
+00:01:29.360 --> 00:01:32.500
+Para discutir ali como que debugar de forma avançada,
+
+22
+00:01:32.540 --> 00:01:37.740
+tá? E fazer o comparativo de resources heavy versus tools heavy, tá? Tools heavy, ou seja,
+
+23
+00:01:37.780 --> 00:01:40.740
+servidores que são resources heavy versus servidores
+
+24
+00:01:40.740 --> 00:01:43.000
+MCP servers que são tools heavy,
+
+25
+00:01:43.060 --> 00:01:44.880
+ou seja, pesado com relação a tool, tá?
+
+26
+00:01:45.500 --> 00:01:51.200
+E depois dois exercícios de avaliação, tá bom? Bem...
+
+27
+00:01:53.640 --> 00:01:59.120
+Nossa motivação aqui é a inversão pedagógica. Antes de você escrever um MCP Server,
+
+28
+00:01:59.320 --> 00:02:04.180
+que faremos no próximo módulo, que já vai escrever o MCP Server fim a fim,
+
+29
+00:02:04.300 --> 00:02:07.460
+você precisa saber operar um server alheio.
+
+30
+00:02:07.660 --> 00:02:10.140
+Ou seja, é o vocabulário antes do dialeto.
+
+31
+00:02:10.620 --> 00:02:13.260
+Hoje você vai plugar dois servers de produção real,
+
+32
+00:02:13.440 --> 00:02:17.260
+tanto em Roche pronto, quanto no nosso...
+
+33
+00:02:18.140 --> 00:02:25.060
+tanto em hosts prontos, como uma IDE, um Cloud Code, e por aí vai,
+
+34
+00:02:25.160 --> 00:02:27.400
+quanto no nosso orquestrador customizado em Python,
+
+35
+00:02:27.520 --> 00:02:30.520
+que a gente desenvolveu para poder ser didático aqui, inclusive.
+
+36
+00:02:31.280 --> 00:02:35.800
+E por que escolhemos exatamente esses dois?
+
+37
+00:02:36.510 --> 00:02:39.030
+esses dois servers. PostgreSQL e MCP.
+
+38
+00:02:41.210 --> 00:02:45.290
+Usaremos o reference server original da Antropica.
+
+39
+00:02:45.430 --> 00:02:48.510
+Um aviso importante aqui em 2026.
+
+40
+00:02:49.320 --> 00:02:52.480
+que ele foi arquivado e possui vulnerabilidades conhecidas.
+
+41
+00:02:52.560 --> 00:02:55.060
+Em produção, prefira forks da comunidade,
+
+42
+00:02:55.060 --> 00:03:00.860
+como o das 10 indústrias. Mas para fins de lab, ele é didaticamente perfeito.
+
+43
+00:03:00.980 --> 00:03:04.620
+Ele expõe apenas uma tool super poderosa de SQL e
+
+44
+00:03:04.620 --> 00:03:07.840
+mapeia cada tabela dentro como um resource distinto.
+
+45
+00:03:08.220 --> 00:03:11.180
+Então, de novo, pessoal, aqui é só para fins didáticos,
+
+46
+00:03:11.200 --> 00:03:13.340
+que ele realmente é muito resource intensivo.
+
+47
+00:03:14.310 --> 00:03:20.450
+E depois nós vamos usar o GitHub MCP, que já é Tools Heavy, o Tools Intensivo.
+
+48
+00:03:20.610 --> 00:03:25.370
+Esse é o server oficial em Go, distribuído via Docker pela própria GitHub.
+
+49
+00:03:26.070 --> 00:03:29.190
+Ele é o exato oposto do PostgreSQL, ele possui zero resources,
+
+50
+00:03:29.470 --> 00:03:33.490
+mas te entrega mais de 60 tools atualmente granulares,
+
+51
+00:03:33.630 --> 00:03:38.590
+Como abrir issue, ler por request, pesquisar código e por aí vai.
+
+52
+00:03:39.190 --> 00:03:42.790
+Então, o que a gente aprende com isso? Lado a lado,
+
+53
+00:03:42.790 --> 00:03:45.590
+você verá os dois perfis arquiteturais mais comuns do mercado.
+
+54
+00:03:45.890 --> 00:03:48.730
+Quando chegar a sua vez de desenhar um server para a sua empresa,
+
+55
+00:03:48.890 --> 00:03:54.310
+a decisão entre criar uma tool ou um resource já estará clara na sua mente.
+
+56
+00:03:54.390 --> 00:03:59.350
+E detalhe, você pode ter um servidor MCP que é equilibrado entre tools e resources.
+
+57
+00:03:59.510 --> 00:04:03.570
+Ele pode ter os dois, obviamente. É isso que eu quero dizer. Ele não precisa ser...
+
+58
+00:04:05.370 --> 00:04:08.110
+ser só tool ou só resource. No caso do Postgre,
+
+59
+00:04:08.210 --> 00:04:11.670
+por exemplo, ele tem tools, mas ele é resource intensivo.
+
+60
+00:04:12.540 --> 00:04:16.880
+E para arrematar, o que a gente vai fazer?
+
+61
+00:04:17.040 --> 00:04:22.240
+Nós usaremos o MCP Inspector como o nosso Y-Shark.
+
+62
+00:04:23.020 --> 00:04:26.220
+Você aprenderá a debugar essas capabilities sem precisar ler
+
+63
+00:04:26.220 --> 00:04:28.240
+uma única linha de código fonte do servidor.
+
+64
+00:04:28.940 --> 00:04:34.420
+Bem, a pedagogia aqui, pessoal, não é decorar comandos de pacote NPM, tá?
+
+65
+00:04:34.460 --> 00:04:38.280
+É entender a mecânica da coisa, assim, como o server se apresenta,
+
+66
+00:04:38.280 --> 00:04:40.900
+como o host descobre as capabilities e como
+
+67
+00:04:40.900 --> 00:04:43.700
+domínios tão diferentes coexistem em harmonia, tá?
+
+68
+00:04:43.780 --> 00:04:46.000
+Quando você for projetar isso para a sua equipe,
+
+69
+00:04:46.000 --> 00:04:49.140
+essa imagem mental aqui vai fazer a diferença, ok?
+
+70
+00:04:50.800 --> 00:04:54.080
+Então, a gente aqui tem algumas métricas que a gente gostaria de
+
+71
+00:04:54.080 --> 00:04:59.920
+endereçar para de fato a gente ter como foco e objetivo do lab,
+
+72
+00:05:00.100 --> 00:05:05.480
+que é do docker run até o ícone da tua aparecer no seu chat,
+
+73
+00:05:05.680 --> 00:05:07.300
+qual é o tempo de setup.
+
+74
+00:05:08.240 --> 00:05:10.940
+Em um laptop com Docker já rodando, a inicialização,
+
+75
+00:05:11.080 --> 00:05:13.220
+por exemplo, é imediata. Só para vocês terem uma ideia.
+
+76
+00:05:14.460 --> 00:05:17.240
+Quantidade de tools. O Postgre expõe apenas uma tool.
+
+77
+00:05:17.500 --> 00:05:22.420
+O GitHub expõe várias. Então, nós vamos ver essas diferenças.
+
+78
+00:05:22.820 --> 00:05:24.700
+Outra métrica, latência de chamada.
+
+79
+00:05:24.820 --> 00:05:30.120
+Ou seja, a aba History,
+
+80
+00:05:30.360 --> 00:05:33.660
+por exemplo, do Inspector, ele mostra os timestamps.
+
+81
+00:05:34.700 --> 00:05:36.140
+Vocês vão ver que, por exemplo,
+
+82
+00:05:36.180 --> 00:05:38.830
+a tuto Postgre é super rápida, que ela roda localmente.
+
+83
+00:05:38.990 --> 00:05:44.210
+Agora, tudo do GitHub depende do tempo de resposta da API externa. Bem,
+
+84
+00:05:44.890 --> 00:05:51.550
+linhas de glue code, que é o santo grau, que aí vocês vão ver que é zero.
+
+85
+00:05:51.750 --> 00:05:57.030
+Ou seja, eu já falo a métrica e vocês precisam observar essas métricas.
+
+86
+00:05:58.430 --> 00:06:01.670
+E tem que bater com isso que a gente está discutindo aqui.
+
+87
+00:06:01.950 --> 00:06:04.350
+Exatamente isso. Parece um spoiler, mas não é.
+
+88
+00:06:04.410 --> 00:06:09.670
+É ter essa noção de que são pontos importantes que você precisa ter em mente,
+
+89
+00:06:09.770 --> 00:06:11.110
+do ponto de vista arquitetural.
+
+90
+00:06:12.270 --> 00:06:17.580
+Bem, e aí é o seguinte. Não tem dono.
+
+91
+00:06:17.580 --> 00:06:19.360
+O time do banco de dados fez a parte dele,
+
+92
+00:06:19.380 --> 00:06:24.060
+o time de A, a sua. Então, a cola no meio apodrece sem manutenção.
+
+93
+00:06:25.540 --> 00:06:31.140
+Multiplica com escala. Integrar N sistemas exige N vezes N pedaços de cola.
+
+94
+00:06:31.260 --> 00:06:33.700
+Então, é o caos. E quebra silenciosamente.
+
+95
+00:06:33.780 --> 00:06:37.440
+MCP absorveu o glue code. A cola vive dentro de cada servidor MCP,
+
+96
+00:06:37.680 --> 00:06:39.560
+sendo mantida pelo time dono dele.
+
+97
+00:06:40.080 --> 00:06:43.340
+Frase âncora para colar no caderno. O que dói não é escrever adapter,
+
+98
+00:06:43.460 --> 00:06:46.140
+refatorar... Isso aqui, na verdade...
+
+99
+00:06:48.510 --> 00:06:51.330
+De novo, é o que a gente aprendeu no slide passado.
+
+100
+00:06:51.650 --> 00:06:56.250
+Refatorado em N lugares quando o contrato muda. Então, de novo, nesse caso aqui,
+
+101
+00:06:56.390 --> 00:06:59.530
+o que a gente tem é exatamente
+
+102
+00:06:59.530 --> 00:07:04.870
+essa visão de que nós precisamos usar,
+
+103
+00:07:05.030 --> 00:07:10.270
+precisamos entender o como que o MCP serve,
+
+104
+00:07:10.330 --> 00:07:13.530
+ele quebra esse N vezes N. E agora é N mais N.
+
+105
+00:07:14.060 --> 00:07:19.460
+ou seja, ou um para N, na verdade, melhor dizendo,
+
+106
+00:07:19.500 --> 00:07:21.680
+você tem um lugar sendo
+
+107
+00:07:21.680 --> 00:07:28.300
+alterado e distribuído para N clientes.
+
+108
+00:07:29.000 --> 00:07:30.540
+Bem, o
+
+109
+00:07:31.700 --> 00:07:37.300
+nosso Roche MCP, o Roche, a opção é out of the box,
+
+110
+00:07:37.360 --> 00:07:39.300
+a gente tem a opção out of the box da Anthropic,
+
+111
+00:07:39.360 --> 00:07:44.970
+que a gente poderia usar... um Cloud Code da vida, por exemplo,
+
+112
+00:07:45.030 --> 00:07:52.030
+uma IDE, que tipicamente já traz uma interface pronta,
+
+113
+00:07:52.110 --> 00:07:53.450
+ele orquestra,
+
+114
+00:07:53.450 --> 00:07:59.650
+a orquestração é oculta e adiciona servers via CLI de forma muito ergonômica.
+
+115
+00:07:59.830 --> 00:08:02.890
+A Tropic faz isso muito bem com os produtos dela. Cloud Code,
+
+116
+00:08:03.790 --> 00:08:06.310
+o Cloud Coworking, por aí vai.
+
+117
+00:08:07.280 --> 00:08:10.780
+E a gente vai ter um orquestrador customizado em Python, que a gente que fez.
+
+118
+00:08:10.880 --> 00:08:12.840
+É a opção, faça você mesmo, do it yourself.
+
+119
+00:08:13.900 --> 00:08:18.160
+Perfeito para quem quer entender as engrenagens internas, que é o que a gente vai fazer,
+
+120
+00:08:18.260 --> 00:08:24.520
+que é lidar com o SDK bruto, controlar a vazão de tokens, e tratar erros na raiz.
+
+121
+00:08:26.940 --> 00:08:29.360
+é no script desse lado e mostraremos a sintaxe do
+
+122
+00:08:29.360 --> 00:08:32.840
+roxo né por ser mais visual para demonstração mas
+
+123
+00:08:32.840 --> 00:08:36.580
+nosso código custom client ele faz rigorosamente a mesma coisa
+
+124
+00:08:36.580 --> 00:08:37.580
+sobre o capô tá bom
+
+125
+00:08:37.580 --> 00:08:43.800
+bem é que mais acho
+
+126
+00:08:44.850 --> 00:08:49.930
+que é isso pessoal vamos lá vamos vamos vamos vamos entender agora passar
+
+127
+00:08:49.930 --> 00:08:54.010
+parte então etapa um pessoal vocês vão precisar subir o posto igreja local tá
+
+128
+00:08:54.610 --> 00:08:59.010
+Ou seja, a gente vai ter um banco de dados real rodando, com esquema mínimo,
+
+129
+00:08:59.190 --> 00:09:01.330
+obviamente, que é clientes e pedidos.
+
+130
+00:09:01.670 --> 00:09:05.410
+Um realismo suficiente para perguntas interessantes ao host.
+
+131
+00:09:06.110 --> 00:09:08.630
+E, pessoal, assim como no outro NAB8,
+
+132
+00:09:08.930 --> 00:09:11.990
+vocês vão ver que o nosso Readme está super completinho aqui.
+
+133
+00:09:12.170 --> 00:09:15.530
+Aqui tem muito do código que vocês podem usar,
+
+134
+00:09:15.610 --> 00:09:19.150
+obviamente, mas lá está explicando exatamente cada uma.
+
+135
+00:09:20.330 --> 00:09:24.030
+cada um desses blocos e que momento que ele vai ser executado, tá?
+
+136
+00:09:24.170 --> 00:09:27.770
+Isso aqui é basicamente subir na imagem do dock PostgreSQL dentro, tá bom?
+
+137
+00:09:31.010 --> 00:09:33.990
+Depois a gente vai configurar o PostgreSQL MCP, tá?
+
+138
+00:09:34.570 --> 00:09:37.290
+Que é o seguinte, agora é hora de plugar o banco, né?
+
+139
+00:09:37.310 --> 00:09:43.950
+Então o PostgreSQL MCP é o reference server original da Anthropic, tá?
+
+140
+00:09:44.630 --> 00:09:48.370
+Então, nós vamos conectá -lo usando a abordagem do host pronto.
+
+141
+00:09:48.490 --> 00:09:51.970
+Em seguida, a do nosso custom client.
+
+142
+00:09:53.870 --> 00:09:56.210
+Se você já está operando...
+
+143
+00:09:57.880 --> 00:10:01.480
+O Cloud Code, tá, cara? É um host pronto, tá bom? Então, assim,
+
+144
+00:10:01.540 --> 00:10:05.060
+adiciona -se o server uma única vez via CLI e a partir desse
+
+145
+00:10:05.060 --> 00:10:08.200
+momento o host passa a falar SQL nativo com o seu banco,
+
+146
+00:10:08.320 --> 00:10:10.000
+tá? Ou seja, zero código de adapter,
+
+147
+00:10:10.140 --> 00:10:15.660
+zero SDK, enfim, tá? Super simples, tá bom?
+
+148
+00:10:17.080 --> 00:10:19.720
+Então, acho que é um aviso importante aqui.
+
+149
+00:10:19.860 --> 00:10:22.960
+O pacote NPM oficial foi arquivado em julho de
+
+150
+00:10:22.960 --> 00:10:26.400
+2025 e possui vulnerabilidade à SQL injection documentada, tá?
+
+151
+00:10:26.970 --> 00:10:32.150
+Eu estou frisando isso aqui, pessoal, é o seguinte, não faça isso em casa,
+
+152
+00:10:32.290 --> 00:10:34.250
+tá? Isso aqui é só para fins didáticos, tá bom, pessoal?
+
+153
+00:10:34.870 --> 00:10:37.770
+Nós usamos ele no lado porque o seu perfil resources have,
+
+154
+00:10:37.870 --> 00:10:39.250
+muito fácil de instalar, inclusive,
+
+155
+00:10:39.450 --> 00:10:42.170
+ele tem um valor didático canônico insubstituível, tá?
+
+156
+00:10:42.210 --> 00:10:44.070
+Muita gente, inclusive, usa ele para isso, tá?
+
+157
+00:10:44.290 --> 00:10:47.650
+Mas em produção, obviamente, utilize forks ativos da comunidade,
+
+158
+00:10:47.790 --> 00:10:50.210
+tá? A gente tem do ZED, por exemplo,
+
+159
+00:10:50.270 --> 00:10:55.230
+que é o ZED.dev, tá? Tem aqui o link exatamente para vocês poderem usar, tá? Beleza?
+
+160
+00:10:57.130 --> 00:11:00.050
+Bem, aí o que a gente vai fazer? A gente vai usar o MCP Inspector,
+
+161
+00:11:00.370 --> 00:11:01.890
+que é a nossa ferramenta de debug,
+
+162
+00:11:02.070 --> 00:11:08.130
+para poder entender o que está
+
+163
+00:11:08.130 --> 00:11:09.790
+acontecendo ali por debaixo dos panos.
+
+164
+00:11:09.910 --> 00:11:13.110
+A gente já usou ele um pouquinho no Lab 8,
+
+165
+00:11:13.210 --> 00:11:15.190
+agora a gente vai usar ela de forma mais intensiva.
+
+166
+00:11:15.630 --> 00:11:17.690
+Ou seja, só para lembrar,
+
+167
+00:11:17.790 --> 00:11:21.890
+o Inspector é o que separa quem consome MCP de quem domina MCP.
+
+168
+00:11:23.830 --> 00:11:26.090
+Ela é uma arquitetura em...
+
+169
+00:11:26.640 --> 00:11:29.980
+com dois processos, tá? Que tem o CP Spectre, que é o UI, tá?
+
+170
+00:11:30.060 --> 00:11:31.620
+E ela tem o MCP Proxy, tá?
+
+171
+00:11:31.660 --> 00:11:36.220
+Que você pode usar ela via, inclusive, linha de comando, tá bom?
+
+172
+00:11:37.120 --> 00:11:42.340
+Curiosidade, né? As portas, elas vêm no T9 Dialpad Map, né?
+
+173
+00:11:42.460 --> 00:11:48.420
+De MCP e MCPP, né? Que é o mnemônico bobo,
+
+174
+00:11:48.460 --> 00:11:51.320
+mas ajuda a lembrar quando você estiver debugando, tá?
+
+175
+00:11:51.760 --> 00:11:57.050
+Inspector na porta UI e Proxy na porta... na ponta do servidor,
+
+176
+00:11:57.270 --> 00:12:03.370
+tá? Então, ou seja, se você abriu esse lab em material antigo,
+
+177
+00:12:03.370 --> 00:12:05.710
+que dizia porta 5173, né?
+
+178
+00:12:05.830 --> 00:12:08.930
+Que é o padrão do Vite, está desatualizado, né? Porque ele mudou.
+
+179
+00:12:08.970 --> 00:12:12.530
+Agora é o 6274 e o 6277, tá bom?
+
+180
+00:12:15.800 --> 00:12:18.920
+Alpha é obrigatório, tá, gente? A gente não vai pular isso, tá bom?
+
+181
+00:12:19.700 --> 00:12:21.940
+Desde a metade de 2025, tá?
+
+182
+00:12:25.420 --> 00:12:28.360
+O proxy passou a exigir autenticação por padrão.
+
+183
+00:12:28.640 --> 00:12:33.220
+É um token de sessão aleatória gerado e printado no console.
+
+184
+00:12:33.520 --> 00:12:37.060
+E o browser abre automaticamente com o token pré-preenchido.
+
+185
+00:12:37.360 --> 00:12:42.860
+O token vai via Bearer
+
+186
+00:12:42.860 --> 00:12:46.000
+no header Authorization de cada request.
+
+187
+00:12:46.340 --> 00:12:49.920
+Inclusive, eu vou mostrar para vocês o token no Bearer.
+
+188
+00:12:50.460 --> 00:12:54.180
+Vocês vão ver bonitinho lá o token fica salvo
+
+189
+00:12:54.180 --> 00:12:57.440
+no Local Storage do browser para sessões múltiplas,
+
+190
+00:12:57.440 --> 00:12:59.100
+tem até um ID da sessão,
+
+191
+00:12:59.120 --> 00:13:03.700
+ele fica salvo lá dentro para que a gente possa executar mais de uma vez,
+
+192
+00:13:03.800 --> 00:13:05.020
+obviamente bem
+
+193
+00:13:05.920 --> 00:13:09.480
+Agora, se for preciso desligar, esse aqui é o não recomendado,
+
+194
+00:13:09.520 --> 00:13:13.020
+a gente seta o dangerously omit alpha igual a true,
+
+195
+00:13:13.160 --> 00:13:18.980
+tá? Ou seja, o nome da env var foi escolhido para desacoplar,
+
+196
+00:13:19.000 --> 00:13:23.820
+tá bom? Não usem produção, nem mesmo no servidor compartilhado, tá bom? Ou seja,
+
+197
+00:13:23.900 --> 00:13:28.900
+não desliguem o alpha, não omitam o alpha,
+
+198
+00:13:28.960 --> 00:13:31.060
+tá? Basicamente isso aqui, beleza?
+
+199
+00:13:32.060 --> 00:13:34.940
+Então, vamos lá. O Inspector tem cinco abas principais, tá?
+
+200
+00:13:35.080 --> 00:13:37.440
+A aba server, que é a configuração da conexão, né?
+
+201
+00:13:37.460 --> 00:13:43.360
+Ou seja, é o URL, o comando, é transporte, tá? É se é STDIO, se é streamable HTTP,
+
+202
+00:13:43.920 --> 00:13:47.640
+se tem variáveis de ambiente, timeout, né?
+
+203
+00:13:47.740 --> 00:13:51.240
+É onde você escolhe o servidor para inspecionar. Tem a aba Tools, né?
+
+204
+00:13:52.150 --> 00:13:57.250
+Chama o Matuquags manualmente, sem LLM no meio. Você testa contrato.
+
+205
+00:13:57.290 --> 00:14:00.290
+Se a tua quebra aqui, o problema é no servidor, não no host.
+
+206
+00:14:01.010 --> 00:14:06.010
+Suporta argumentos JSON com validação contra o esquema declarado.
+
+207
+00:14:06.130 --> 00:14:10.990
+Tem a aba Resources, que você vai ler manualmente, inclusive.
+
+208
+00:14:11.210 --> 00:14:16.510
+É possível. Você confirma que retorna o conteúdo esperado com o MIME type correto.
+
+209
+00:14:16.570 --> 00:14:19.610
+Você lista templates RFC 6570 também.
+
+210
+00:14:20.500 --> 00:14:26.700
+E aí, enfim, né? Vocês têm uma gama de flexibilidade bacana aqui com Resources,
+
+211
+00:14:26.980 --> 00:14:30.760
+tá? A aba Prompts, ela testa template de prompt com argumentos,
+
+212
+00:14:30.760 --> 00:14:35.020
+tá? Você vê o texto final que o servidor gera antes de mandar para o LLM,
+
+213
+00:14:35.040 --> 00:14:37.740
+tá? Útil para debug de prompt complexo, tá?
+
+214
+00:14:38.440 --> 00:14:43.260
+Tem a aba Notifications, tá, pessoal? É chamada de History em versões antigas,
+
+215
+00:14:43.260 --> 00:14:45.580
+né? É a captura do pacote MCP, ou seja,
+
+216
+00:14:45.620 --> 00:14:48.780
+todo o tráfego JSON -XCP, lembra que a gente falou lá no início,
+
+217
+00:14:48.940 --> 00:14:52.580
+tá? Ele fica gravado em ordem cronológica.
+
+218
+00:14:53.440 --> 00:14:57.340
+Initialize, tools/list, tools/call, notification, barra, progress,
+
+219
+00:14:57.440 --> 00:15:01.900
+errors e por aí vai. Ou seja, copia, debug e prova.
+
+220
+00:15:02.180 --> 00:15:05.380
+Beleza? Então, quando alguém disser que meu servidor está bugado,
+
+221
+00:15:05.400 --> 00:15:08.780
+você abre essa aba e prova o que aconteceu no fio.
+
+222
+00:15:10.580 --> 00:15:14.620
+De novo, está vendo como as coisas começam a se conectar. Está bom,
+
+223
+00:15:14.680 --> 00:15:17.600
+pessoal? Tem dois modos, tem a UI e tem o CLI,
+
+224
+00:15:17.600 --> 00:15:19.140
+que eu já tinha dito isso antes.
+
+225
+00:15:19.400 --> 00:15:24.160
+O Inspector tem dois modos de operação e você usa cada um para uma coisa diferente.
+
+226
+00:15:24.320 --> 00:15:29.480
+O modo UI, ele abre no browser na porta 6274. É o que vimos no Lab,
+
+227
+00:15:29.700 --> 00:15:31.980
+a gente já viu no Lab 8, inclusive.
+
+228
+00:15:32.140 --> 00:15:35.460
+É bom para exploração interativa, primeira conexão e debug casual.
+
+229
+00:15:36.020 --> 00:15:40.180
+Já o modo CLI, você chama via NPX.
+
+230
+00:15:41.840 --> 00:15:45.240
+arrobamodelcontextprotocol -specto -cli, ele é programático,
+
+231
+00:15:45.380 --> 00:15:47.640
+ele é sem browser, ele é bom para automação,
+
+232
+00:15:47.680 --> 00:15:53.180
+para scripts, para CI/CD, para integração com Code Assist e por aí vai, tá bom? Bem,
+
+233
+00:15:54.560 --> 00:15:56.600
+pessoal, enfim,
+
+234
+00:15:56.780 --> 00:16:02.580
+o resto aqui são detalhes do Spectre, tá?
+
+235
+00:16:03.220 --> 00:16:06.760
+Mas assim, pessoal, o que é importante a gente sair daqui, tá? Desse slide, tá?
+
+236
+00:16:07.410 --> 00:16:10.770
+Inspector é a única ferramenta neutra do ecossistema MCP.
+
+237
+00:16:10.990 --> 00:16:14.870
+Ele funciona para qualquer servidor, oficial ou custom, em qualquer linguagem.
+
+238
+00:16:14.990 --> 00:16:20.110
+Ele padroniza o debugging no time, ou seja, quando alguém abrir isso,
+
+239
+00:16:20.190 --> 00:16:23.230
+quando alguém abrir isso, o servidor está bugado.
+
+240
+00:16:23.790 --> 00:16:27.390
+Passo zero é colar o print da aba de notificações, tá?
+
+241
+00:16:27.870 --> 00:16:32.270
+CISG deve rodar Inspecto em modo CLI, tá? Só de curiosidade para vocês, tá?
+
+242
+00:16:32.590 --> 00:16:37.710
+É super importante você ter o MCP Inspecto rodando
+
+243
+00:16:37.710 --> 00:16:44.090
+CLI quando estiver subindo MCP server na trilha de deploy,
+
+244
+00:16:44.350 --> 00:16:48.970
+tá, gente? Ou seja, smoke test de servidor custom novo, Inspecto menos CLI.
+
+245
+00:16:49.480 --> 00:16:52.920
+É menos, menos, sei lá, é mais assets de quantas tools e sócios,
+
+246
+00:16:52.920 --> 00:16:57.000
+pronto, desaparece. Quebrou o PR, não, mega, tá? Ela não mergeia, tá?
+
+247
+00:16:57.620 --> 00:17:01.980
+Bem, alfa obrigatória é segurança da plataforma, não burocracia, tá?
+
+248
+00:17:02.860 --> 00:17:07.000
+Documenta no runbook do time, tá? Como recuperar o token quando perder.
+
+249
+00:17:07.300 --> 00:17:10.920
+Como rodar o Dangerous Omit Alfa em ambiente isolado de dev,
+
+250
+00:17:11.060 --> 00:17:12.580
+tá? E nunca em outro, tá bom?
+
+251
+00:17:13.210 --> 00:17:14.610
+E por aí vai, pessoal.
+
+252
+00:17:17.290 --> 00:17:21.260
+Etapa 1, tá? Aí nós vamos, inspecionar as capabilities. Então,
+
+253
+00:17:21.300 --> 00:17:25.900
+lembrando, pessoal, a etapa zero foi subir, tá?
+
+254
+00:17:26.590 --> 00:17:30.550
+Aí eu abri um parênteses aqui para a gente poder falar do Spectre,
+
+255
+00:17:30.670 --> 00:17:34.450
+beleza? Então, a gente vai lá, vai configurar, né?
+
+256
+00:17:34.990 --> 00:17:39.030
+Etapa um, desculpa, pessoal. Etapa zero foi subir. Etapa um,
+
+257
+00:17:39.070 --> 00:17:42.070
+configurar o PostgreSQL. Aí a gente falou do MCP Spectre.
+
+258
+00:17:51.140 --> 00:17:54.360
+Pessoal, na verdade, isso aqui é a etapa um do GitHub,
+
+259
+00:17:54.580 --> 00:18:00.080
+tá bom, pessoal? Só ter certeza se é isso mesmo esse
+
+260
+00:18:02.510 --> 00:18:08.630
+aqui ainda é do Postgres, esse aqui na verdade, ah, desculpa pessoal, perdão, perdão,
+
+261
+00:18:08.630 --> 00:18:13.730
+perdão, olha só, deixa eu resolver essa confusão aqui de slides,
+
+262
+00:18:13.970 --> 00:18:15.690
+um minuto, um
+
+263
+00:18:16.210 --> 00:18:17.590
+minuto, então olha só
+
+264
+00:18:18.900 --> 00:18:25.900
+etapa 1, configurar o Postgres aí eu falei do MCP aí
+
+265
+00:18:29.260 --> 00:18:32.360
+A etapa 2, inspecionar. Tá bom?
+
+266
+00:18:33.010 --> 00:18:34.730
+Só garantir que está coerente.
+
+267
+00:18:35.490 --> 00:18:38.950
+Etapa 1, configurar. Etapa 2... Ah, tá.
+
+268
+00:18:39.010 --> 00:18:41.730
+Porque é o inspecionar da etapa 1. Perdão, pessoal.
+
+269
+00:18:43.250 --> 00:18:46.990
+Sabia que eu estava viajando. Perdão, pessoal. Ainda na etapa 1.
+
+270
+00:18:47.030 --> 00:18:51.330
+A etapa 1 é dividida entre configurar e inspecionar.
+
+271
+00:18:51.430 --> 00:18:55.980
+Etapa 2, configurar e inspecionar. Perdão, gente. Voltando aqui.
+
+272
+00:18:58.570 --> 00:19:02.230
+Tá vendo? Não é só LLM que alucina não, o professor também, tá? Então vamos lá.
+
+273
+00:19:03.970 --> 00:19:10.030
+Então, ou seja, aqui, beleza, né? Configurou o MCP Postgres, falei do MCP Server,
+
+274
+00:19:10.150 --> 00:19:15.370
+inspecionar. Agora a gente vai fazer a mesma coisa para o GitHub, tá? Configurar o GitHub.
+
+275
+00:19:15.530 --> 00:19:18.170
+A diferença é que no caso do Postgres a gente
+
+276
+00:19:18.170 --> 00:19:20.570
+teve que instalar localmente em uma imagem Docker,
+
+277
+00:19:20.790 --> 00:19:24.070
+tá? É o Postgres, tá? Nesse caso aqui não. Beleza?
+
+278
+00:19:24.550 --> 00:19:30.230
+A gente vai também, a gente vai inspecionar, agora que o quadro ficou mais claro,
+
+279
+00:19:30.350 --> 00:19:32.750
+nós temos dois extremos arquiteturais rodando juntos.
+
+280
+00:19:33.070 --> 00:19:35.850
+O PostgreSQL MCP e o GitHub MCP.
+
+281
+00:19:36.750 --> 00:19:37.850
+De novo, pessoal,
+
+282
+00:19:37.990 --> 00:19:41.430
+isso aqui é só para lembrar que um é mais intensivo para resources,
+
+283
+00:19:41.630 --> 00:19:42.970
+outro é mais intensivo para tools.
+
+284
+00:19:44.030 --> 00:19:49.390
+E a leitura é indepotente aqui, né? A leitura é indepotente, no caso do MCP,
+
+285
+00:19:49.470 --> 00:19:55.030
+ele vira resource, tá? E a ação com efeito colateral, ela vira tool, tá? Ou seja,
+
+286
+00:19:55.110 --> 00:19:57.990
+então é, o PostgreSQL e o GitHub, oficiais,
+
+287
+00:19:57.990 --> 00:20:00.410
+tomaram essa decisão arquitetural por você. Então,
+
+288
+00:20:00.430 --> 00:20:04.430
+copia o padrão deles quando for construir servers para o seu time, tá? Ou seja, né?
+
+289
+00:20:08.940 --> 00:20:12.020
+Usem esses dois padrões arquiteturais, usem esse LAB, gente.
+
+290
+00:20:12.520 --> 00:20:15.800
+Eu acho que vocês vão lembrar muito deles aqui para frente.
+
+291
+00:20:16.400 --> 00:20:18.960
+Por que um foi implementado de uma forma,
+
+292
+00:20:19.020 --> 00:20:20.360
+por que o outro foi implementado de outra e
+
+293
+00:20:20.360 --> 00:20:22.220
+como essas duas coisas funcionam ao mesmo tempo.
+
+294
+00:20:24.270 --> 00:20:28.970
+Que é esse aqui, que é a tarefa combinada. Dois servers e uma mesma pergunta. Então,
+
+295
+00:20:29.010 --> 00:20:31.510
+aqui o ecossistema atinge o seu ápice de valor.
+
+296
+00:20:31.670 --> 00:20:33.730
+Uma pergunta que exige dados do banco nacional,
+
+297
+00:20:34.010 --> 00:20:36.270
+mais contexto da API do GitHub. Então,
+
+298
+00:20:36.270 --> 00:20:40.170
+o orquestrador terá que consultar os dois servers, ler as respostas,
+
+299
+00:20:40.210 --> 00:20:41.790
+cruzar as informações e gerar um insight.
+
+300
+00:20:42.150 --> 00:20:49.390
+Tudo isso sem termos escrito nenhuma linha de código de integração entre eles. Então, ou seja...
+
+301
+00:20:52.000 --> 00:20:53.340
+A pergunta de teste, tá?
+
+302
+00:20:53.380 --> 00:20:59.260
+Verifique se há issues abertos no nosso repositório mencionando pedido e
+
+303
+00:20:59.260 --> 00:21:02.540
+cruze com pedidos com status de falha na nossa base de dados,
+
+304
+00:21:02.680 --> 00:21:05.080
+tá? Se você está operando o host, pessoal,
+
+305
+00:21:05.160 --> 00:21:08.120
+basta digitar a pergunta, né? Você verá a interface,
+
+306
+00:21:08.180 --> 00:21:12.880
+o fanout acontecendo ao vivo, tá? Se você estiver operando o nosso custom client,
+
+307
+00:21:13.100 --> 00:21:15.380
+tá? Digite a pergunta no terminal do script,
+
+308
+00:21:15.660 --> 00:21:17.660
+né? E aqui você é o dono do motor e
+
+309
+00:21:17.660 --> 00:21:20.000
+a solicitará as ferramentas de ambos os domínios, tá?
+
+310
+00:21:20.610 --> 00:21:25.470
+O nosso laço processa a chamada do doc e devolve
+
+311
+00:21:25.470 --> 00:21:28.050
+os resultados e obriga o modelo a construir a resposta cruzada.
+
+312
+00:21:28.250 --> 00:21:30.670
+O que esperar como resposta final?
+
+313
+00:21:31.630 --> 00:21:35.050
+Cotei três issues abertas sobre o pedido 102, 115,
+
+314
+00:21:35.510 --> 00:21:38.090
+e só a base de dados tem dois pedidos na
+
+315
+00:21:38.090 --> 00:21:41.610
+tabela com status de file que batem com esses IDs.
+
+316
+00:21:41.910 --> 00:21:44.030
+E o cliente X foi impactado, algo nesse sentido.
+
+317
+00:21:44.710 --> 00:21:48.610
+Então, pausa dramática nesse momento, pessoal. Esse aqui é o principal...
+
+318
+00:21:48.940 --> 00:21:55.500
+É selling out do MCP para a sua liderança, para a sua diretoria,
+
+319
+00:21:55.500 --> 00:21:58.600
+enfim. Não é sobre a elegância de um protocolo novo.
+
+320
+00:21:58.840 --> 00:22:03.580
+É sobre a eliminação pura de adapters legados em produção.
+
+321
+00:22:04.180 --> 00:22:08.300
+Sem MCP, seu time perderia semanas escrevendo dois microserviços.
+
+322
+00:22:09.050 --> 00:22:14.890
+Um com driver PostgreSQL e ORM e outro REST com a ALF e paginação e rate limit,
+
+323
+00:22:15.130 --> 00:22:18.310
+tá? Com MCP a integração teve custo de desenvolvimento basicamente zero.
+
+324
+00:22:18.430 --> 00:22:21.530
+Plugou, perguntou, entregou, tá? Que é a ideia do, né,
+
+325
+00:22:21.550 --> 00:22:23.490
+que o Atropa que fala que é o SBC, tá?
+
+326
+00:22:24.670 --> 00:22:30.870
+Bem, vamos lá. É...
+
+327
+00:22:32.440 --> 00:22:37.660
+Antecipei demais. Então aqui, pessoal, aqui na verdade, antes de ir pro recap, né,
+
+328
+00:22:37.660 --> 00:22:42.020
+eu vou fazer como eu fiz no Lab 8, tá, pessoal? Na verdade eu vou pausar aqui, tá?
+
+329
+00:22:42.660 --> 00:22:46.040
+Eu vou abrir o meu ambiente, vou deixar tudo preparado,
+
+330
+00:22:46.040 --> 00:22:47.940
+a gente volta lá. Enquanto isso,
+
+331
+00:22:48.080 --> 00:22:54.260
+é o tempo de vocês, nessa pausa aqui, é o tempo de vocês navegarem,
+
+332
+00:22:54.380 --> 00:22:57.280
+usarem o Readme, tentarem executar sozinhos,
+
+333
+00:22:57.280 --> 00:22:59.480
+fazer a instalação antes de voltar para cá,
+
+334
+00:22:59.540 --> 00:23:05.450
+que aqui já vai ser, obviamente, a gente repassando o laboratório junto, tá bom? Bem...
+

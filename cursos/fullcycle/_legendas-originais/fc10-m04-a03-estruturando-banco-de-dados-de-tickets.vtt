@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:04.970
+Nesta aula, nós vamos estruturar o banco de dados para trabalhar com os tickets.
+
+2
+00:00:05.450 --> 00:00:09.910
+Não vamos usar nada elaborado, vamos continuar trabalhando com o SQLite,
+
+3
+00:00:09.970 --> 00:00:12.390
+como já é uma dependência que já está adicionada aqui,
+
+4
+00:00:12.490 --> 00:00:15.630
+mas como nós já tínhamos adicionado o Postgres também,
+
+5
+00:00:16.820 --> 00:00:23.200
+basta, na verdade, mudar a conexão e levantar o container que está no projeto.
+
+6
+00:00:23.700 --> 00:00:26.320
+Isso vai ser apenas a mudança de um arquivo.
+
+7
+00:00:26.380 --> 00:00:30.020
+Então, nós já temos o SQLAlchemy adicionado.
+
+8
+00:00:31.020 --> 00:00:35.500
+E aqui a pasta do banco de dados. Tem tudo que a gente precisa aqui.
+
+9
+00:00:37.000 --> 00:00:39.840
+Tem a parte de definição da
+
+10
+00:00:40.390 --> 00:00:46.730
+conexão. Então, aqui nós apontamos o banco de dados para dentro da pasta Agents.
+
+11
+00:00:47.710 --> 00:00:53.550
+Como nós vamos ter dois agentes utilizando o banco de dados, eu vou salvar na raiz.
+
+12
+00:00:53.670 --> 00:00:58.610
+Não vou salvar dentro do Ticket Receptionist, não. Senão vai ficar ruim.
+
+13
+00:00:59.720 --> 00:01:04.160
+Então temos uma função para iniciar o banco de dados, para poder fechar a conexão.
+
+14
+00:01:04.920 --> 00:01:11.880
+Esse aqui vai acabar criando as tabelas e que fecha a conexão caso seja necessário.
+
+15
+00:01:12.380 --> 00:01:17.160
+Em questão de models, como nós estamos trabalhando com um ORM,
+
+16
+00:01:17.240 --> 00:01:21.280
+eu tenho a categoria do ticket que vai ser um enum
+
+17
+00:01:21.280 --> 00:01:24.720
+que está sincronizado com o que nós temos lá no prompt.
+
+18
+00:01:24.880 --> 00:01:28.420
+Então tem a categoria de billing, bug, feature request, enfim.
+
+19
+00:01:29.740 --> 00:01:33.860
+O ticket status, para que nós saibamos qual é o status dele,
+
+20
+00:01:34.020 --> 00:01:38.140
+se está pendente, se está esperando uma aprovação,
+
+21
+00:01:38.140 --> 00:01:40.380
+se está resolvido, se foi escalado.
+
+22
+00:01:40.660 --> 00:01:45.430
+Eu coloquei aqui os status para simbolizar o que nós poderíamos fazer com o ticket.
+
+23
+00:01:47.080 --> 00:01:51.620
+Um modelo de classificação que é idêntico
+
+24
+00:01:51.620 --> 00:01:54.980
+ao que nós definimos lá no agente,
+
+25
+00:01:54.980 --> 00:01:57.940
+mas no agente tem uma diferença.
+
+26
+00:02:00.120 --> 00:02:05.330
+Porque, lembrando que nós... Tendemos a trabalhar com
+
+27
+00:02:06.390 --> 00:02:07.790
+os dados puros aqui.
+
+28
+00:02:08.050 --> 00:02:11.650
+Nós não vamos ficar puxando nenhum objeto complexo
+
+29
+00:02:11.650 --> 00:02:13.530
+por conta da questão de serialização.
+
+30
+00:02:13.710 --> 00:02:16.330
+As coisas são gravadas no banco e também enviadas para LLM,
+
+31
+00:02:16.410 --> 00:02:20.750
+então elas precisam ser serializáveis e deserializáveis facilmente.
+
+32
+00:02:21.090 --> 00:02:27.110
+Mas, na verdade, não temos nada demais, a não ser que o ticket categórico é um enum,
+
+33
+00:02:27.230 --> 00:02:32.410
+então fica fácil para que a gente depois faça verificações, as tal coisa.
+
+34
+00:02:34.930 --> 00:02:36.550
+billing ou qualquer coisa assim.
+
+35
+00:02:37.460 --> 00:02:43.380
+Então, esse aqui é o model que vai gerar uma tabela de tickets no banco de dados.
+
+36
+00:02:44.630 --> 00:02:48.470
+A tabela vai ser tickets, como essa variável está definida, tem o id,
+
+37
+00:02:48.790 --> 00:02:52.060
+que eu coloquei um id personalizado,
+
+38
+00:02:52.100 --> 00:02:56.600
+aqui é o tck, mas um id aleatório,
+
+39
+00:02:57.290 --> 00:03:02.110
+utilizando como base o UUID4, não vai ser um UUID4,
+
+40
+00:03:02.750 --> 00:03:07.750
+mas vai apenas utilizar como base. A gente poderia definir qualquer coisa,
+
+41
+00:03:07.830 --> 00:03:11.270
+não é o caso, mas nós vamos ter a relação desse ticket com o usuário,
+
+42
+00:03:11.430 --> 00:03:13.550
+a mensagem do ticket que é string,
+
+43
+00:03:13.870 --> 00:03:17.130
+o status que tem relação ali com o ticket status também,
+
+44
+00:03:17.170 --> 00:03:18.970
+que é o enum. O classification,
+
+45
+00:03:19.010 --> 00:03:25.410
+como nós podemos organizar para não ficar muitos campos, ele vira esse embedded,
+
+46
+00:03:25.710 --> 00:03:29.840
+nós podemos chamar isso aqui de condensador de campos,
+
+47
+00:03:30.080 --> 00:03:35.960
+porque aí eu faço ticket classification quanto qualquer coisa.
+
+48
+00:03:36.810 --> 00:03:41.010
+A resposta, que é o resultado final do que nós vamos resolver,
+
+49
+00:03:41.150 --> 00:03:43.910
+é gravada aqui. Se tiver algum erro, nós podemos gravar.
+
+50
+00:03:43.990 --> 00:03:49.670
+E data de atualização e de criação. Ele pega de forma automática.
+
+51
+00:03:49.830 --> 00:03:52.150
+Então, nós temos que preencher esses dados aqui.
+
+52
+00:03:52.870 --> 00:03:55.990
+Na verdade, logo de cara, não tem que preencher a resposta,
+
+53
+00:03:56.150 --> 00:03:57.990
+porque nós não temos erro também.
+
+54
+00:03:58.640 --> 00:04:04.680
+Nós não vamos preencher, vamos mais preencher a classificação e o Customer ID.
+
+55
+00:04:06.560 --> 00:04:10.560
+Também nós temos um repositório para que nós possamos,
+
+56
+00:04:10.560 --> 00:04:13.420
+nós não lidamos ali com o modo diretamente.
+
+57
+00:04:14.630 --> 00:04:17.570
+Então, aqui também eu quero aproveitar o momento
+
+58
+00:04:17.570 --> 00:04:20.350
+para poder falar sobre questão de camadas.
+
+59
+00:04:20.950 --> 00:04:27.240
+Eu não estou aqui preocupado em usar abordagens como Clean Architecture, Domain Design,
+
+60
+00:04:28.020 --> 00:04:29.740
+Application Service.
+
+61
+00:04:30.620 --> 00:04:35.640
+Tudo isso cabe junto com os agentes, não tem nenhuma restrição.
+
+62
+00:04:35.660 --> 00:04:38.120
+Claro que você precisa saber o que você está fazendo,
+
+63
+00:04:38.220 --> 00:04:41.960
+saber escolher o que você vai usar nos momentos adequados.
+
+64
+00:04:42.870 --> 00:04:47.070
+A minha ideia aqui de repositório é justamente aquela ideia do repositório da ORM,
+
+65
+00:04:47.190 --> 00:04:51.830
+que nós possamos fazer um CRUD com as operações.
+
+66
+00:04:51.830 --> 00:04:54.190
+Na verdade, um CRUD com os modos. Então,
+
+67
+00:04:54.210 --> 00:05:00.150
+eu posso passar um TicketMode aqui no CreateTicket, ele vai fazer a criação,
+
+68
+00:05:00.750 --> 00:05:06.430
+no modo do SQLAlchemy. Update também e um getTicket.
+
+69
+00:05:06.630 --> 00:05:09.830
+Toda vez usa esse asyncSession e
+
+70
+00:05:10.980 --> 00:05:14.800
+nós temos benefícios de trabalhar com ele.
+
+71
+00:05:14.840 --> 00:05:18.420
+Eu não quero entrar em detalhes de questões de outras libs,
+
+72
+00:05:18.420 --> 00:05:20.580
+a não ser o nosso desenvolvimento com os agentes.
+
+73
+00:05:20.660 --> 00:05:27.340
+Nós vamos ter esse repo e vamos chamar essas operações nos momentos adequados.
+
+74
+00:05:28.370 --> 00:05:31.370
+Também temos um reset.py,
+
+75
+00:05:32.460 --> 00:05:35.180
+que vai apagar todas as tabelas do banco de
+
+76
+00:05:35.180 --> 00:05:38.740
+dados e recriá-las quando for necessário.
+
+77
+00:05:38.860 --> 00:05:40.800
+Então, nós podemos chegar aqui
+
+78
+00:05:41.990 --> 00:05:43.910
+e fazer um python
+
+79
+00:05:44.480 --> 00:05:46.880
+db reset, já
+
+80
+00:05:47.650 --> 00:05:50.750
+para poder iniciar, então nós já vamos ter as tabelas criadas aqui.
+
+81
+00:05:52.890 --> 00:05:57.270
+Se precisar apagar, só rodar novamente este comando.
+
+82
+00:05:57.290 --> 00:05:59.910
+Então, o mínimo que a gente precisa, parte de conexão,
+
+83
+00:06:01.000 --> 00:06:04.460
+modelos, repositório e
+
+84
+00:06:05.540 --> 00:06:07.080
+o reset. Poderíamos até colocar seeds,
+
+85
+00:06:07.800 --> 00:06:11.780
+se for necessário. E nós vamos chamar esse DB, não tem nada aqui,
+
+86
+00:06:12.780 --> 00:06:19.550
+complexo, nós vamos chamar esse DB, na verdade dá para chamar o repo diretamente,
+
+87
+00:06:19.670 --> 00:06:22.990
+por exemplo, db.repo, aí dá para fazer o create ticket, enfim.
+
+88
+00:06:23.410 --> 00:06:25.670
+Agora, com o nosso banco de dados estruturado,
+
+89
+00:06:25.750 --> 00:06:27.910
+vamos continuar para que a gente possa criar
+
+90
+00:06:27.910 --> 00:06:30.450
+o nosso agente de gerenciamento de tickets,
+
+91
+00:06:30.630 --> 00:06:31.930
+de criação de tickets.
+

@@ -1,0 +1,766 @@
+WEBVTT
+
+1
+00:00:01.330 --> 00:00:06.970
+Bom, pessoal, e agora a gente tem, finalmente, um retrieval. Então,
+
+2
+00:00:07.110 --> 00:00:11.890
+eu criei, a gente tem esse arquivo retrieve.py, e esse arquivo,
+
+3
+00:00:11.910 --> 00:00:13.970
+o que ele vai fazer no final das contas?
+
+4
+00:00:14.070 --> 00:00:19.930
+Ele vai fazer aquela busca vetorial no banco de dados.
+
+5
+00:00:20.310 --> 00:00:23.870
+Então, somente para a gente entender alguns pontos que a gente acabou falando,
+
+6
+00:00:24.030 --> 00:00:26.710
+mas vale a pena trazer aqui.
+
+7
+00:00:27.110 --> 00:00:33.750
+Primeira coisa. A gente tem aqui uma constante chamada Default Top K.
+
+8
+00:00:33.970 --> 00:00:37.010
+O que significa isso? Top K, basicamente,
+
+9
+00:00:37.010 --> 00:00:39.630
+vai ser a quantidade de registros que vai
+
+10
+00:00:39.630 --> 00:00:44.090
+ser trazido baseado na pesquisa que a gente faz.
+
+11
+00:00:44.270 --> 00:00:45.930
+E isso, basicamente,
+
+12
+00:00:46.050 --> 00:00:49.610
+se reflete em bastante coisa. Por exemplo, às vezes,
+
+13
+00:00:49.630 --> 00:00:53.750
+eu posso ter um sistema onde, nesse sistema, eu quero...
+
+14
+00:00:54.030 --> 00:00:56.790
+e preciso trazer a maior quantidade de
+
+15
+00:00:56.790 --> 00:01:01.030
+informação relevante possível para eu verificar.
+
+16
+00:01:01.450 --> 00:01:03.950
+Então, ao invés de eu trazer 5, eu posso trazer 10,
+
+17
+00:01:04.070 --> 00:01:06.950
+eu posso trazer 20. Aí eu escolho a quantidade de chunks,
+
+18
+00:01:07.150 --> 00:01:09.770
+no final das contas, que vão vir no meu banco de dados.
+
+19
+00:01:10.510 --> 00:01:14.100
+Isso não significa que eu vou usar os 20. Lembra?
+
+20
+00:01:14.140 --> 00:01:18.240
+A gente está falando ali de candidatos a serem utilizados.
+
+21
+00:01:18.360 --> 00:01:20.280
+Então, nesse caso, eu coloquei aqui 5,
+
+22
+00:01:20.420 --> 00:01:25.800
+nós temos aqui o filter fields, que vai ser utilizado para filtrar,
+
+23
+00:01:25.880 --> 00:01:31.100
+e o preview limit é somente para a gente poder olhar ali na saída no nosso terminal.
+
+24
+00:01:31.520 --> 00:01:37.040
+E aqui são argumentos que eu posso passar, ali, tipo,
+
+25
+00:01:37.080 --> 00:01:39.320
+quantos top K eu quero passar, qual o parâmetro,
+
+26
+00:01:39.360 --> 00:01:41.440
+ou seja, eu consigo fazer filtros aqui.
+
+27
+00:01:41.920 --> 00:01:46.140
+para facilitar a minha vida na hora de eu trabalhar. Então, vamos lá.
+
+28
+00:01:46.780 --> 00:01:49.340
+Aqui eu tenho uma Insure Collection Ready.
+
+29
+00:01:49.520 --> 00:01:51.680
+Isso aqui é só para verificar se realmente o banco
+
+30
+00:01:51.680 --> 00:01:53.320
+de dados e essas coisas estão no ar.
+
+31
+00:01:53.600 --> 00:01:56.440
+Novamente, pessoal, é exemplo. É óbvio que em um sistema que você vai fazer,
+
+32
+00:01:56.460 --> 00:02:01.620
+você não vai criar uma função de Insure Collection Ready dessa forma.
+
+33
+00:02:01.760 --> 00:02:03.820
+Mas é importante você saber.
+
+34
+00:02:04.080 --> 00:02:09.670
+Aqui a gente tem a nossa função de se conectar com o banco de dados.
+
+35
+00:02:09.850 --> 00:02:12.690
+Então, nesse caso, a gente está usando o Pinecone Vector Store.
+
+36
+00:02:12.930 --> 00:02:18.050
+Isso vem do Langchain. Mas, basicamente, para todos os bancos de dados de mercado,
+
+37
+00:02:18.390 --> 00:02:23.010
+você tem um Vector Store implementado no Langchain. Então, por exemplo,
+
+38
+00:02:23.130 --> 00:02:26.410
+se você quer utilizar, sei lá, o Pinecone, então, provavelmente,
+
+39
+00:02:26.410 --> 00:02:30.090
+você vai ter lá um Pinecone Vector Store. Então,
+
+40
+00:02:30.190 --> 00:02:32.590
+aqui a gente está utilizando o Pinecone Vector Store.
+
+41
+00:02:32.810 --> 00:02:36.490
+Porque é o Postgres que normalmente a gente tem na nossa aplicação.
+
+42
+00:02:36.630 --> 00:02:39.930
+Mas dependendo da situação, você pode optar por outro banco de dados.
+
+43
+00:02:40.570 --> 00:02:43.210
+Então, aqui ele vai fazer a conexão com o banco de dados.
+
+44
+00:02:43.590 --> 00:02:47.530
+Aqui é o ponto onde a gente consegue formatar os filtros,
+
+45
+00:02:47.530 --> 00:02:53.310
+onde eu posso passar --status igual a x, --tenant igual a y.
+
+46
+00:02:53.490 --> 00:02:56.050
+Então, eu posso escolher aqui para eu conseguir fazer os filtros.
+
+47
+00:02:56.330 --> 00:02:58.410
+Ou seja, a formatação dos filtros.
+
+48
+00:02:58.530 --> 00:03:02.570
+E aqui é para eu printar o resultado. Então, a ideia é trazer os metadados,
+
+49
+00:03:02.630 --> 00:03:04.850
+um pouco do resumo do que foi encontrado.
+
+50
+00:03:05.470 --> 00:03:08.290
+Aí o score que a gente teve, ou seja,
+
+51
+00:03:08.370 --> 00:03:11.690
+Basicamente, o grau de confiabilidade que a gente tem naquela aplicação.
+
+52
+00:03:12.070 --> 00:03:15.250
+A gente tem o Chunk ID, ou seja, o pedaço do chunk.
+
+53
+00:03:15.450 --> 00:03:17.930
+A gente tem de onde veio esse cara,
+
+54
+00:03:18.190 --> 00:03:23.080
+qual é o título dele. Se ele tiver a parte de sessão, traz a sessão. Aí o plano,
+
+55
+00:03:23.200 --> 00:03:24.660
+o type, o version status e o preview.
+
+56
+00:03:24.760 --> 00:03:27.400
+Basicamente, são essas informações aqui de metadados.
+
+57
+00:03:27.520 --> 00:03:30.080
+E aqui o nosso arquivo main, basicamente,
+
+58
+00:03:30.080 --> 00:03:33.140
+onde eu posso fazer a minha pergunta. Ele vai pegar os filtros.
+
+59
+00:03:33.300 --> 00:03:37.400
+E aqui que vem a grande sacada, tá? Por quê?
+
+60
+00:03:37.460 --> 00:03:39.300
+Uma vez que eu tenho como eu quero filtrar,
+
+61
+00:03:39.380 --> 00:03:40.940
+olha isso aqui. Basicamente,
+
+62
+00:03:40.940 --> 00:03:43.940
+é essa linha que está fazendo a mágica que vem
+
+63
+00:03:43.940 --> 00:03:46.760
+de implementação aqui do Langchain nessa parte do Store.
+
+64
+00:03:47.020 --> 00:03:48.560
+Então, se você ver, eu tenho aqui,
+
+65
+00:03:48.620 --> 00:03:53.090
+buscando por similarity search with... O que significa?
+
+66
+00:03:53.710 --> 00:03:57.510
+Ou seja, ele vai fazer uma busca de similaridade trazendo também o score.
+
+67
+00:03:57.750 --> 00:04:01.090
+E aqui eu coloco a query que eu quero. Ou seja,
+
+68
+00:04:01.170 --> 00:04:03.710
+a query, o que significa no final das contas?
+
+69
+00:04:03.790 --> 00:04:08.570
+Ele vai pegar a nossa pergunta, tá? E por trás dos panos,
+
+70
+00:04:08.570 --> 00:04:12.410
+ele vai transformar essa pergunta em um vetor também.
+
+71
+00:04:12.630 --> 00:04:17.890
+Por quê? Porque baseado nesse vetor, ele consegue fazer a busca por similaridade.
+
+72
+00:04:18.550 --> 00:04:20.870
+Então, isso aí é um ponto importante.
+
+73
+00:04:21.130 --> 00:04:24.810
+Ou seja, a busca que acontece por similaridade,
+
+74
+00:04:25.010 --> 00:04:30.890
+ela tem as duas etapas. A primeira etapa, onde ele pega a pergunta que eu tenho,
+
+75
+00:04:30.910 --> 00:04:37.230
+o ponto que eu quero buscar, e ele bate isso contra o banco de dados. Então, aqui,
+
+76
+00:04:37.370 --> 00:04:38.870
+se você olhar, eu tenho a query,
+
+77
+00:04:39.070 --> 00:04:42.310
+que é basicamente o que a gente está pegando de resultado.
+
+78
+00:04:42.690 --> 00:04:47.490
+O key aqui é aquele top key que a gente tem. O filtro...
+
+79
+00:04:47.600 --> 00:04:51.360
+São aqueles filtros que a gente pode passar ali no programa.
+
+80
+00:04:51.640 --> 00:04:54.300
+E aqui, esses filtros ajudam demais. Por quê?
+
+81
+00:04:54.380 --> 00:04:57.820
+Porque evita eu percorrer todo o banco de dados.
+
+82
+00:04:58.180 --> 00:05:02.420
+Então, se eu quiser fazer uma busca mudando a quantidade de resultados,
+
+83
+00:05:02.500 --> 00:05:03.560
+mudando o tenant,
+
+84
+00:05:03.800 --> 00:05:08.200
+mudando quais são as opções que a gente tem mesmo, a versão, o status, o plano.
+
+85
+00:05:09.220 --> 00:05:15.360
+Então, todos esses filtros aqui que a gente acaba colocando aqui como argumento,
+
+86
+00:05:15.660 --> 00:05:19.260
+acabam nos ajudando, no final das contas,
+
+87
+00:05:19.260 --> 00:05:25.160
+a poder filtrar e fazer com que a nossa query seja muito mais rápida e específica.
+
+88
+00:05:25.260 --> 00:05:28.560
+Então, novamente, pessoal, esses filtros,
+
+89
+00:05:28.560 --> 00:05:33.640
+esses metadados são uma das coisas mais importantes para você fazer um resultado decente.
+
+90
+00:05:34.080 --> 00:05:40.600
+Então, eu vou rodar algo sem nenhum filtro, vou colocar aqui 10 candidatos por padrão.
+
+91
+00:05:41.940 --> 00:05:43.360
+Então, deixa eu rodar aqui.
+
+92
+00:05:45.170 --> 00:05:48.390
+python -m .app .retrieve.
+
+93
+00:05:50.010 --> 00:05:52.510
+A questão é me
+
+94
+00:05:53.310 --> 00:05:56.840
+Fale sobre SLA.
+
+95
+00:05:59.490 --> 00:06:03.670
+Ele está pegando o 'me fale sobre SLA' e transformou
+
+96
+00:06:03.670 --> 00:06:06.570
+isso em vetor e bateu no banco de dados. Então,
+
+97
+00:06:06.590 --> 00:06:09.620
+se você olhar aqui, olha só o que vai acontecer.
+
+98
+00:06:10.040 --> 00:06:16.040
+Ele trouxe o retrieval, aqui o início do teste, a query 'me fale sobre SLA',
+
+99
+00:06:16.640 --> 00:06:17.720
+o top key é 10.
+
+100
+00:06:18.240 --> 00:06:20.440
+Nenhum filtro eu usei e ele trouxe 10 resultados.
+
+101
+00:06:21.000 --> 00:06:26.440
+Agora que a questão é o seguinte, olha só. Score, 0.51. Ele trouxe o Chunk ID.
+
+102
+00:06:27.000 --> 00:06:31.300
+E por isso que eu gosto de no Chunk ID ter um nome, né? Fácil,
+
+103
+00:06:31.380 --> 00:06:33.640
+porque aqui eu já sei que ele tá vindo um determinado cara.
+
+104
+00:06:33.960 --> 00:06:36.660
+Apesar que eu poderia vir o Search também.
+
+105
+00:06:36.900 --> 00:06:40.460
+Então eu sei de qual documento isso veio. Eu sei de qual título que isso veio.
+
+106
+00:06:40.620 --> 00:06:44.040
+De qual sessão que isso veio. Tá vendo? Qual é o plano?
+
+107
+00:06:44.100 --> 00:06:46.080
+Serve pra todos. Qual o tipo de documento?
+
+108
+00:06:46.080 --> 00:06:49.980
+SLA? Versão? Está publicado ou não? E aqui ele tem um preview,
+
+109
+00:06:50.200 --> 00:06:52.300
+para que o SLA seja aplicável,
+
+110
+00:06:52.360 --> 00:06:55.540
+o cliente deve classificar e etc. Mas se você ver,
+
+111
+00:06:55.660 --> 00:06:58.420
+eu perguntei o quê? Me fale sobre SLA.
+
+112
+00:06:58.560 --> 00:07:01.040
+Então, ele está trazendo alguma informação sobre SLA.
+
+113
+00:07:01.420 --> 00:07:05.660
+Se você olhar aqui, 0.56 é um outro pedaço.
+
+114
+00:07:05.660 --> 00:07:10.900
+Aqui também, deixa eu ver. Aqui, pedaço 9 desse chunk. Aqui é 0.57.
+
+115
+00:07:11.800 --> 00:07:13.320
+Aqui é 0.58.
+
+116
+00:07:14.100 --> 00:07:17.040
+E conforme vai subindo esse score,
+
+117
+00:07:17.520 --> 00:07:22.040
+maior a chance daquilo ter relevância para a gente. E aí,
+
+118
+00:07:22.080 --> 00:07:26.960
+aqui ele vai até no 0.64 de relevância aqui para a gente.
+
+119
+00:07:27.020 --> 00:07:30.060
+E aqui tem os valores. Então, esse aí é um ponto.
+
+120
+00:07:31.020 --> 00:07:36.100
+Se eu pegar aqui e vou colocar quais
+
+121
+00:07:38.310 --> 00:07:41.190
+planos eu tenho disponível.
+
+122
+00:07:45.060 --> 00:07:48.460
+E aqui ele vai trazer os scores.
+
+123
+00:07:49.240 --> 00:07:50.640
+novamente, e os recursos.
+
+124
+00:07:50.980 --> 00:07:55.920
+Então perceba que ele vai pegando os pedaços daquilo que eu tenho. Então, a versão,
+
+125
+00:07:56.220 --> 00:08:00.160
+e aqui ele traz aplicável ao plano Enterprise.
+
+126
+00:08:00.520 --> 00:08:02.600
+Perceba que ele não trouxe uma lista de planos.
+
+127
+00:08:02.780 --> 00:08:06.520
+Aqui está falando do plano Starter, está falando do plano Pro,
+
+128
+00:08:06.660 --> 00:08:09.400
+mas perceba que eu não tenho necessariamente algo
+
+129
+00:08:09.400 --> 00:08:12.240
+falando especificamente sobre uma lista de planos.
+
+130
+00:08:12.280 --> 00:08:17.400
+Perceba que ele está achando tudo que tem a ver com o plano referente
+
+131
+00:08:18.140 --> 00:08:22.480
+aquilo, ó, plano para empresas, a contratação anual do plano Pró,
+
+132
+00:08:22.580 --> 00:08:25.400
+então perceba que ele vai trazendo essas informações até
+
+133
+00:08:25.400 --> 00:08:27.240
+tentar ter o que tem mais confiabilidade,
+
+134
+00:08:27.420 --> 00:08:31.320
+ó, política comercial, planos mensais, etc, anuais, etc,
+
+135
+00:08:31.740 --> 00:08:35.680
+aqui ele traz. O que pode acontecer aqui nesses casos,
+
+136
+00:08:35.840 --> 00:08:37.280
+tá, só pra você saber, inclusive ele tá,
+
+137
+00:08:37.320 --> 00:08:41.670
+acho que buscando por inverso os registros,
+
+138
+00:08:41.670 --> 00:08:45.510
+deixa eu colocar aqui 30, depois eu posso mudar a...
+
+139
+00:08:46.150 --> 00:08:50.410
+O argumento da ordem, para ele trazer o score baseado...
+
+140
+00:08:50.730 --> 00:08:56.390
+Quais os planos disponíveis?
+
+141
+00:09:00.810 --> 00:09:05.310
+Aqui, 30. O score começa a subir. É invertido. Mas, de qualquer forma,
+
+142
+00:09:05.330 --> 00:09:09.850
+perceba que ele traz chunks aqui para a gente. Se você olhar aqui, Enterprise,
+
+143
+00:09:10.390 --> 00:09:13.490
+o tipo é plano. E aqui, se você olhar,
+
+144
+00:09:13.650 --> 00:09:17.790
+ele tem como se fosse uma tabela de planos aqui para a gente. Se você olhar.
+
+145
+00:09:18.190 --> 00:09:21.330
+Tá vendo? Então, o que eu posso fazer também na minha busca?
+
+146
+00:09:21.450 --> 00:09:25.750
+Eu posso colocar retrieve, eu acho que é "-type", igual a plan.
+
+147
+00:09:28.400 --> 00:09:30.580
+Vamos ver se é isso que funciona. Deixa eu ver,
+
+148
+00:09:30.620 --> 00:09:35.280
+"-product", "-plan". Ah, é "-plan". E
+
+149
+00:09:37.390 --> 00:09:40.190
+aqui, eu poderia passar o nome do meu plano,
+
+150
+00:09:40.250 --> 00:09:43.110
+que eu acho que não tem algo específico com o nome do plano.
+
+151
+00:09:43.310 --> 00:09:48.390
+Eu posso colocar, sei lá, starter. Acho que ele não vai achar nada. Me fale,
+
+152
+00:09:50.250 --> 00:09:53.610
+explique sobre...
+
+153
+00:09:55.180 --> 00:09:56.920
+O plano... Vou
+
+154
+00:09:58.620 --> 00:10:00.420
+colocar. O que tem no plano.
+
+155
+00:10:04.890 --> 00:10:09.330
+É, ele não tem nenhum plano específico nos metadados com o plano starter. Tá vendo?
+
+156
+00:10:09.510 --> 00:10:10.850
+Mas se ele tivesse, ele ia trazer,
+
+157
+00:10:10.970 --> 00:10:13.570
+mas ele ia trazer específico do plano starter, tá?
+
+158
+00:10:13.690 --> 00:10:14.970
+E aí que eu acho que a coisa,
+
+159
+00:10:14.970 --> 00:10:19.850
+ela começa a ficar mais interessante, tá? Porque isso aí acaba mudando muito,
+
+160
+00:10:19.970 --> 00:10:21.890
+muito, muito daquilo que a gente quer trazer.
+
+161
+00:10:21.970 --> 00:10:23.650
+Deixa eu tentar pegar alguma outra informação.
+
+162
+00:10:24.630 --> 00:10:26.420
+Mas... É basicamente isso, ó.
+
+163
+00:10:26.460 --> 00:10:29.960
+Eu tenho os tipos de documento e tudo isso vai ser baseado no quê,
+
+164
+00:10:30.000 --> 00:10:32.720
+no final das contas? Nos documentos, né? Então, ó,
+
+165
+00:10:32.720 --> 00:10:37.640
+enterprise plan, né? É que o doc type tá aqui como plan apenas.
+
+166
+00:10:37.760 --> 00:10:42.340
+Eu poderia colocar uma outra... Ah, tem um plan igual ao enterprise na realidade, né?
+
+167
+00:10:43.400 --> 00:10:51.120
+Deixa eu ver se eu tenho um documento desse, menos menos plan. Enterprise. Enterprise.
+
+168
+00:10:54.570 --> 00:10:56.670
+Me fale sobre o plano.
+
+169
+00:10:59.240 --> 00:11:04.460
+Aqui, ele achou. A gente tem um arquivo específico do plano Enterprise.
+
+170
+00:11:04.900 --> 00:11:07.080
+Agora, se você olhar aqui,
+
+171
+00:11:07.220 --> 00:11:10.780
+uma das coisas que é mais importante que você se ligue
+
+172
+00:11:10.780 --> 00:11:13.820
+é que o filtro que eu fiz é Enterprise. Então,
+
+173
+00:11:13.860 --> 00:11:18.520
+se eu tivesse outros documentos com outros tipos de plano e eu pergunto sobre plano,
+
+174
+00:11:18.720 --> 00:11:20.100
+não interessa.
+
+175
+00:11:20.120 --> 00:11:21.500
+Como eu fiz o filtro para o Enterprise,
+
+176
+00:11:21.620 --> 00:11:26.600
+todos os documentos que eu sei que vão ser trazidos aqui são do plano Enterprise.
+
+177
+00:11:27.270 --> 00:11:30.730
+Então, eu não fico preocupado em trazer informações do plano starter,
+
+178
+00:11:31.010 --> 00:11:34.390
+porque ele vai fazer a busca nos documentos onde o metadado,
+
+179
+00:11:34.670 --> 00:11:37.710
+o tipo de documento é plano e o plano é o Enterprise,
+
+180
+00:11:37.930 --> 00:11:41.270
+por exemplo. Então, eu posso falar qual o plano,
+
+181
+00:11:41.510 --> 00:11:45.450
+me fale mais informações do plano. Se o filtro for Enterprise...
+
+182
+00:11:45.830 --> 00:11:50.070
+Vai ser óbvio que ele só vai fazer buscas e trazer informações do plano Enterprise.
+
+183
+00:11:50.170 --> 00:11:54.470
+Logo, eu não preciso que na busca do usuário esteja escrito plano Enterprise.
+
+184
+00:11:55.210 --> 00:11:58.330
+Obviamente, eu tenho que tentar entender a intenção do usuário.
+
+185
+00:11:58.350 --> 00:11:59.410
+Vai depender do filtro,
+
+186
+00:11:59.410 --> 00:12:00.730
+das coisas como isso acontece.
+
+187
+00:12:00.990 --> 00:12:05.030
+Mas o importante é você entender que filtrar é extremamente importante.
+
+188
+00:12:05.510 --> 00:12:06.630
+No próximo vídeo,
+
+189
+00:12:06.770 --> 00:12:10.150
+a gente vai seguir um pouco mais essa linha e a gente vai avançando aí.
+
+190
+00:12:10.230 --> 00:12:13.030
+O importante é você entender que a gente tem esse Retriever.
+
+191
+00:12:14.040 --> 00:12:19.580
+E ele está fazendo essa busca vetorial para a gente. Beleza? Vamos nessa então.
+

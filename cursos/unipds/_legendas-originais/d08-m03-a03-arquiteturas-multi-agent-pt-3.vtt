@@ -1,0 +1,943 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:12.559
+Olá minhas rapurinhas. No vídeo anterior, vimos a
+
+00:00:12.559 --> 00:00:17.044
+respeito de Sequencho, Paralel e supervisor os 3
+
+00:00:17.044 --> 00:00:21.404
+primeiros padrões de orquestração mais comuns na nossa
+
+00:00:21.404 --> 00:00:24.445
+área e como o teu Ford usa os
+
+00:00:24.445 --> 00:00:28.125
+3 juntos no mesmo fluxo protocolo com o
+
+00:00:28.125 --> 00:00:31.560
+sequencial Ice f e se assar com paralelo
+
+00:00:32.020 --> 00:00:36.739
+supervice verificando a consistência no final deixei claro
+
+00:00:36.739 --> 00:00:40.100
+que esses 3 não bastão para tudo eles
+
+00:00:40.100 --> 00:00:45.075
+resolvem dependência de dados e delegação Central mas
+
+00:00:45.075 --> 00:00:50.274
+não resolvem debate entre agentes nem passagem de
+
+00:00:50.274 --> 00:00:53.875
+controle no meio de 1 tarefa hoje a
+
+00:00:53.875 --> 00:00:57.095
+gente completa os 6 padrões da nossa ementa
+
+00:00:57.500 --> 00:01:01.179
+com os 3 que sobraram ao final deste
+
+00:01:01.179 --> 00:01:06.060
+vídeo você consegue 1º descrever os padrões hi
+
+00:01:06.060 --> 00:01:10.000
+hierárquical group chat e handoff e o tipo
+
+00:01:10.460 --> 00:01:14.755
+específico de coordenação que cada 1 acaba resolvendo
+
+00:01:14.755 --> 00:01:19.975
+2º vai conseguir reconhecer quando 1 sistema supervisor
+
+00:01:20.755 --> 00:01:25.634
+simples dúvida anterior precisa evoluir para 1 hierarquia
+
+00:01:25.634 --> 00:01:30.040
+de múltiplos níveis e 3º aplicar o padrão
+
+00:01:30.040 --> 00:01:33.900
+de random a 1 situação onde 1 agente
+
+00:01:34.920 --> 00:01:38.840
+especialista descobre no meio da execução que a
+
+00:01:38.840 --> 00:01:42.200
+tarefa pertence a 1 outro domínio antes de
+
+00:01:42.200 --> 00:01:46.085
+entrar nos 3 padrões 1 dado que justifica
+
+00:01:46.145 --> 00:01:49.205
+porque esse assunto deixou de ser algo acadêmico
+
+00:01:49.745 --> 00:01:54.385
+e virou prioridade no quesito arquitetura corporativa a
+
+00:01:54.385 --> 00:01:59.520
+gartern registrou 1 aumento de 1440 e 5
+
+00:02:00.300 --> 00:02:04.460
+porcento nas consultas sobre sistemas multi agente entre
+
+00:02:04.460 --> 00:02:07.820
+o 1º trimestre de 2024 e o 2º
+
+00:02:07.820 --> 00:02:11.760
+trimestre de 2025 1 salto de quase 15
+
+00:02:11.820 --> 00:02:14.345
+vezes em 1 pouco mais de 1 ano
+
+00:02:14.565 --> 00:02:17.925
+e a mesma consultoria projeta que 40 por
+
+00:02:17.925 --> 00:02:22.985
+100 das aplicações corporativas vão integrar agentes especializados
+
+00:02:23.205 --> 00:02:26.710
+por tarefa até o final de 2026 contra
+
+00:02:26.710 --> 00:02:30.870
+menos de 5 porcento em 2025 isso não
+
+00:02:30.870 --> 00:02:34.070
+é curiosidade de mercado é o motivo pelo
+
+00:02:34.070 --> 00:02:37.910
+qual entender esses padrões de orquestração deixou de
+
+00:02:37.910 --> 00:02:41.705
+ser opcional para quem projeta sistemas de iá
+
+00:02:41.705 --> 00:02:44.665
+que vão para a produção vamos começar falando
+
+00:02:44.665 --> 00:02:48.985
+sobre o padrão hierical o 1º padrão que
+
+00:02:48.985 --> 00:02:52.665
+é 1 extensão direta do supervice que vimos
+
+00:02:52.665 --> 00:02:58.099
+no vídeo anterior hierical organiza os agentes numa
+
+00:02:58.120 --> 00:03:02.319
+árvore de múltiplos níveis, 1 orquestrador raiz no
+
+00:03:02.319 --> 00:03:06.099
+topo que não fala diretamente com nenhum agente
+
+00:03:06.239 --> 00:03:11.365
+especialista das suas folhas. Ao invés disso ele
+
+00:03:11.825 --> 00:03:16.225
+coordena supervisores de domínio 1 para cada área
+
+00:03:16.225 --> 00:03:20.965
+de responsabilidade geralmente e cada supervisor de domínio
+
+00:03:21.345 --> 00:03:24.750
+é quem de fato delega para os especialistas
+
+00:03:25.530 --> 00:03:29.690
+dentro do próprio subgrupo a vantagem central desse
+
+00:03:29.690 --> 00:03:34.889
+padrão sobre o supervisor único e plano é
+
+00:03:34.889 --> 00:03:38.569
+o de isolamento de estado cada supervisor de
+
+00:03:38.569 --> 00:03:43.765
+domínio só enxerga e decide dentro do próprio
+
+00:03:43.765 --> 00:03:47.625
+ramo da árvore o orquestrador raiz não precisa
+
+00:03:48.245 --> 00:03:52.245
+conhecer os detalhes internos de como supervisor de
+
+00:03:52.245 --> 00:03:56.920
+a sf gerencia seus especialistas ele só precisa
+
+00:03:57.459 --> 00:04:01.540
+saber que aquele domínio existe e como rotear
+
+00:04:01.540 --> 00:04:05.459
+1 solicitação até ele isso é o mesmo
+
+00:04:05.459 --> 00:04:09.635
+princípio de escopo que você provavelmente já usa
+
+00:04:09.635 --> 00:04:13.795
+em qualquer sistema de permissões bem desenhado cada
+
+00:04:13.795 --> 00:04:17.735
+nível ver só o que precisa ver nada
+
+00:04:17.875 --> 00:04:22.740
+além disso 1 padrão de arquitetura enterprise real
+
+00:04:23.620 --> 00:04:26.360
+documentado por times de engenharia que constroem essas
+
+00:04:27.539 --> 00:04:32.419
+plataformas em escala é o chamado supervisor de
+
+00:04:32.419 --> 00:04:37.400
+supervisores exatamente essa estrutura de 2 níveis usada
+
+00:04:37.795 --> 00:04:41.955
+quando 1 empresa tem múltiplas divisões cada 1
+
+00:04:41.955 --> 00:04:45.255
+com seu próprio domínio de dados e ferramentas
+
+00:04:45.635 --> 00:04:49.415
+e precisa de 1 orquestrador único no topo
+
+00:04:49.715 --> 00:04:53.430
+que sirva todos os usuários sem misturar o
+
+00:04:53.729 --> 00:04:56.770
+acesso de 1 divisão com de outra pensa
+
+00:04:56.770 --> 00:05:01.590
+empresas em áreas como Finanças jurídico e recursos
+
+00:05:02.449 --> 00:05:07.085
+humanos com 3 domínios com supervisores próprios e
+
+00:05:07.085 --> 00:05:11.565
+1 orquestrador raiz que só vai decidir para
+
+00:05:11.565 --> 00:05:16.365
+qual divisão rotear cada solicitação recebida você já
+
+00:05:16.365 --> 00:05:19.565
+passou pela disciplina de ferramentas de IA pra
+
+00:05:19.565 --> 00:05:22.710
+de votos esse padrão Então não é novidade
+
+00:05:23.410 --> 00:05:26.610
+vocês construíram algo parecido de verdade com o
+
+00:05:26.610 --> 00:05:31.169
+agente gerente delegando para especialistas de domínio 1
+
+00:05:31.169 --> 00:05:34.925
+incidente o que muda aqui é o enquadramento
+
+00:05:34.985 --> 00:05:38.985
+lá era 1 operação de infraestrutura aqui é
+
+00:05:38.985 --> 00:05:43.465
+o mesmo protocolo de 2 camadas aplicado a
+
+00:05:43.465 --> 00:05:47.780
+1 geração de 1 documento regulatório e também
+
+00:05:47.780 --> 00:05:50.920
+fazendo aqui todo o uso né de observação
+
+00:05:51.620 --> 00:05:55.400
+das melhores práticas para arquitetura no trial Ford
+
+00:05:55.780 --> 00:06:00.415
+essa estrutura hierárquica vai se aplicar naturalmente 1
+
+00:06:00.415 --> 00:06:05.135
+orquestrador raiz recebe a solicitação inicial e decide
+
+00:06:05.135 --> 00:06:09.375
+se ela pertence ao domínio protocolo as CF
+
+00:06:09.375 --> 00:06:12.175
+ou se assar cada 1 com seu próprio
+
+00:06:12.175 --> 00:06:16.040
+supervisor interno que por sua vez pode coordenar
+
+00:06:16.180 --> 00:06:20.040
+mais de 1 especialista dentro daquele domínio específico
+
+00:06:20.660 --> 00:06:24.660
+sem que o orquestrador raiz preciso saber desses
+
+00:06:24.660 --> 00:06:29.355
+detalhes internos os próximos 2 padrões resolve 1
+
+00:06:29.575 --> 00:06:33.895
+problema completamente diferente dos 4 anteriores nenhum deles
+
+00:06:33.895 --> 00:06:38.215
+é sobre hierarquia ou dependência de dados mas
+
+00:06:38.215 --> 00:06:41.975
+sim são sobre como os agentes conversam entre
+
+00:06:41.975 --> 00:06:45.150
+si quando a decisão não é óbvia de
+
+00:06:45.150 --> 00:06:49.470
+antemão groupshat todos os agentes envolvidos compartilham a
+
+00:06:49.470 --> 00:06:54.210
+mesma conversa como num canal comum 1 moderador
+
+00:06:54.814 --> 00:06:57.055
+que pode ser 1 agente ou 1 lógica
+
+00:06:57.055 --> 00:07:01.935
+determinística simples seleciona de maneira dinâmica qual a
+
+00:07:01.935 --> 00:07:05.615
+gente fala a seguir coleta a resposta dele
+
+00:07:05.615 --> 00:07:09.294
+e transmites a resposta para todos os participantes
+
+00:07:09.294 --> 00:07:13.650
+da conversa a diferença crucial em relação ao
+
+00:07:13.789 --> 00:07:16.430
+supervisor é que aqui os agentes eles têm
+
+00:07:16.430 --> 00:07:19.569
+a capacidade de debater 1 a gente pode
+
+00:07:19.629 --> 00:07:23.565
+discordar do que o outro disse pode reagir
+
+00:07:23.565 --> 00:07:27.425
+e a decisão final acaba emergindo da conversa
+
+00:07:28.045 --> 00:07:32.125
+não de 1 delegação Central tipicamente acontece de
+
+00:07:32.125 --> 00:07:35.250
+cima para baixo esse padrão ele vem de
+
+00:07:35.250 --> 00:07:39.889
+1 frame de pesquisa real o autogen publicado
+
+00:07:39.889 --> 00:07:44.530
+pela Microsoft Research em 2023 o componente que
+
+00:07:44.530 --> 00:07:47.990
+faz esse papel de moderador se chama literalmente
+
+00:07:48.610 --> 00:07:53.115
+groupshat manager e funciona exatamente com esses 3
+
+00:07:53.115 --> 00:07:58.255
+passos 1º a seleção do próximo a falar
+
+00:07:58.395 --> 00:08:01.295
+é coletada a resposta e essa é transmitido
+
+00:08:01.355 --> 00:08:04.770
+a todos a disciplina de agentes autônomos já
+
+00:08:04.930 --> 00:08:06.810
+cita grupo chat como 1 dos padrões sistema
+
+00:08:06.810 --> 00:08:11.090
+multi agente então se você já passou por
+
+00:08:11.090 --> 00:08:14.930
+esse nome lá ótimo aqui a gente vai
+
+00:08:14.930 --> 00:08:17.715
+falar sobre esse freio de origem e vai
+
+00:08:17.715 --> 00:08:21.395
+também utilizar esse mecanismo por trás desse nome
+
+00:08:21.395 --> 00:08:24.455
+já o randolfe ele é tipicamente é 1
+
+00:08:24.514 --> 00:08:27.335
+agente no meio da execução de 1 tarefa
+
+00:08:27.715 --> 00:08:30.995
+que decide que potencialmente ela pertence a 1
+
+00:08:30.995 --> 00:08:33.870
+outro domínio e ao invés de tentar responder
+
+00:08:34.250 --> 00:08:38.730
+fora da própria especialidade ele acaba transferindo o
+
+00:08:38.730 --> 00:08:42.510
+controle inteiro para o agente certo isso então
+
+00:08:42.570 --> 00:08:45.610
+não é 1 consulta como seria por exemplo
+
+00:08:45.610 --> 00:08:49.455
+chamar 1 ferramenta ou pedir 1 2º opinião
+
+00:08:49.675 --> 00:08:52.714
+mas se 1 passagem de bastão completa o
+
+00:08:52.714 --> 00:08:55.935
+agente que recebe o random of assume a
+
+00:08:55.995 --> 00:08:59.355
+tarefa como todo o contexto já acumulado e
+
+00:08:59.355 --> 00:09:02.880
+o agente original acaba saindo de cena esse
+
+00:09:02.880 --> 00:09:05.700
+padrão tem origem num freio que mais recente
+
+00:09:06.240 --> 00:09:09.520
+da Open e ai o suor lançado em
+
+00:09:09.520 --> 00:09:12.960
+outubro de 2024 e que teve evolução em
+
+00:09:12.960 --> 00:09:17.345
+março de 2025 para o agentes SDK o
+
+00:09:17.345 --> 00:09:21.045
+sucessor de produção que Manteve os mesmos primitivos
+
+00:09:21.345 --> 00:09:25.425
+do suor mas com mais recursos de segurança
+
+00:09:25.425 --> 00:09:29.505
+e rastreamento nesse framework que 1 randoff é
+
+00:09:29.505 --> 00:09:33.170
+literalmente 1 função que retorna 1 agente diferente
+
+00:09:33.790 --> 00:09:37.810
+o agente ativo decide chamar algo como transferir
+
+00:09:38.110 --> 00:09:42.370
+para 1 especialista essa chamada devolve o agentealvo
+
+00:09:42.990 --> 00:09:46.255
+e o sistema simplesmente troca qual a gente
+
+00:09:46.255 --> 00:09:49.775
+está no controle a partir daquele. Os links
+
+00:09:49.775 --> 00:09:52.575
+também estão no nosso documento de indicações de
+
+00:09:52.575 --> 00:09:56.495
+leitura da disciplina se você quiser se aprofundar
+
+00:09:56.495 --> 00:10:00.340
+mais nesse padrão de arquitetura como sugestão Vale
+
+00:10:00.340 --> 00:10:05.860
+comparar grouxhat com o supervisor do vídeo anterior
+
+00:10:05.860 --> 00:10:10.280
+para deixar a diferença bem fixado no supervisor
+
+00:10:10.580 --> 00:10:14.274
+o agente central decide sozinho qual o especialista
+
+00:10:14.274 --> 00:10:18.595
+chamar e agrega os resultados esse especialistas então
+
+00:10:18.595 --> 00:10:22.595
+nunca interagem entre si já no grupo chat
+
+00:10:22.595 --> 00:10:26.855
+a decisão final emerge de 1 troca visível
+
+00:10:27.550 --> 00:10:31.010
+entre os próprios agentes e o moderador só
+
+00:10:31.630 --> 00:10:35.250
+administra a ordem da fala não o conteúdo
+
+00:10:35.710 --> 00:10:38.670
+da decisão isso torna o grupo chefe mais
+
+00:10:38.670 --> 00:10:42.675
+custoso mais chamadas de modelo mais tempo até
+
+00:10:43.135 --> 00:10:46.655
+convergir. Mas também mais robusto para situações onde
+
+00:10:46.655 --> 00:10:50.815
+nenhum ajeito sozinho, nenhum supervisor central tem toda
+
+00:10:50.815 --> 00:10:54.810
+a informação necessária para decidir com segurança. Se
+
+00:10:54.810 --> 00:10:58.350
+a tarefa exige reconciliar pontos de vista genuinamente
+
+00:10:59.050 --> 00:11:04.510
+diferentes e não apenas agregar dados Independentes grupo
+
+00:11:04.730 --> 00:11:07.930
+chat tende a produzir 1 decisão mais bem
+
+00:11:07.930 --> 00:11:12.185
+fundamentada do que forçar o único supervisor a
+
+00:11:12.185 --> 00:11:16.505
+arbitrar sem o benefício do debate agora eu
+
+00:11:16.505 --> 00:11:20.605
+vou abrir o documento orquestration Peter selection V2.
+
+00:11:21.465 --> 00:11:23.465
+MD e vou mostrar a árvore de decisão
+
+00:11:23.465 --> 00:11:26.560
+agora completa com os 6 padrões Então esse
+
+00:11:26.560 --> 00:11:29.279
+material está disponível nos materiais do módulo esse
+
+00:11:29.279 --> 00:11:32.639
+seletor de padrões ele foi atualizado com esses
+
+00:11:32.639 --> 00:11:36.560
+6 padrões completos a pergunta nova que separa
+
+00:11:36.560 --> 00:11:40.365
+grupo chat rindo off dos 4 anteriores é
+
+00:11:40.365 --> 00:11:45.305
+os agentes envolvidos têm autoridade igual para poderem
+
+00:11:45.765 --> 00:11:49.125
+discordar entre si ou sempre existe 1 dono
+
+00:11:49.125 --> 00:11:53.285
+claro da decisão final se a resposta é
+
+00:11:53.285 --> 00:11:58.120
+discordância é esperado e faz parte do processo
+
+00:11:58.120 --> 00:12:00.520
+Então você vai para 1 arquitetura que envolve
+
+00:12:00.520 --> 00:12:04.360
+grupo chato se é 1 tarefa muda de
+
+00:12:04.360 --> 00:12:07.640
+dono no meio do caminho sem discussão você
+
+00:12:07.640 --> 00:12:10.584
+vai para o redor então eu vou mostrar
+
+00:12:10.584 --> 00:12:13.464
+1 pouquinho aqui desse artefato Então esse é
+
+00:12:13.464 --> 00:12:16.105
+o nosso artefato do seletor de padrões de
+
+00:12:16.105 --> 00:12:20.904
+orquestração aqui completo nos nossos 6 padrões parte
+
+00:12:20.904 --> 00:12:24.460
+do nosso ai ai arquitecture to kit e
+
+00:12:24.520 --> 00:12:27.420
+bem aqui falando 1 pouquinho então sobre groupshat
+
+00:12:27.640 --> 00:12:31.960
+e randoff né então os agentes envolvidos têm
+
+00:12:31.960 --> 00:12:35.565
+autoridade igual para discordar ou existe sempre 1
+
+00:12:35.565 --> 00:12:38.785
+dono claro da decisão final Então se discordância
+
+00:12:38.925 --> 00:12:42.045
+é esperada você vai muito provavelmente por 1
+
+00:12:42.045 --> 00:12:44.685
+arquitetura de groupshat se a tarefa muda de
+
+00:12:44.685 --> 00:12:47.020
+dono no meio do caminho sem discussão você
+
+00:12:47.020 --> 00:12:50.140
+vai para 1 tipo hendoff então aqui vocês
+
+00:12:50.140 --> 00:12:52.540
+têm acesso também a 1 resumo e a
+
+00:12:52.540 --> 00:12:56.700
+origem de 6 padrões com o referencial também
+
+00:12:56.700 --> 00:12:59.120
+do que vocês podem ler a respeito se
+
+00:12:59.180 --> 00:13:01.500
+se interessarem por conhecer 1 pouco mais de
+
+00:13:01.500 --> 00:13:03.815
+cada 1 deles e também nós temos o
+
+00:13:03.815 --> 00:13:06.134
+exemplo de referência do Troll Ford que eu
+
+00:13:06.134 --> 00:13:10.454
+vou comentar agora aqui no decorrer desse vídeo
+
+00:13:10.454 --> 00:13:12.935
+então nosso objetivo vai ser falar 1 pouquinho
+
+00:13:12.935 --> 00:13:16.080
+sobre como que você pode esperar essa decisão
+
+00:13:16.080 --> 00:13:18.960
+de arquitetura quanto ao que você é o
+
+00:13:18.960 --> 00:13:21.040
+que você vai utilizar como base para o
+
+00:13:21.040 --> 00:13:24.880
+seu orquestrador ou que vai ser agentes específicos
+
+00:13:24.880 --> 00:13:27.440
+de domínio e como que você chega nesse
+
+00:13:27.440 --> 00:13:29.120
+tipo de decisão para 1 caso de uso
+
+00:13:29.120 --> 00:13:32.285
+real vocês já sabem já comentei bastante aqui
+
+00:13:32.285 --> 00:13:34.625
+esse é 1 caso de uso muito próximo
+
+00:13:34.964 --> 00:13:37.665
+meu foi 1 1 problema que eu resolvi
+
+00:13:38.045 --> 00:13:43.085
+de 2025 final de 2025 Setembro de 2025
+
+00:13:43.085 --> 00:13:48.050
+até recentemente junho de 2026 né É mesmo
+
+00:13:48.050 --> 00:13:51.570
+que você esteja vendo esse vídeo já é
+
+00:13:51.570 --> 00:13:55.770
+muito tempo depois mas é 1 projeto muito
+
+00:13:55.770 --> 00:13:57.730
+interessante bem inovador e vai continuar sendo por
+
+00:13:57.730 --> 00:14:01.225
+alguns anos ainda é 1 case massivo e
+
+00:14:01.225 --> 00:14:03.865
+é interessante mostrar para vocês que foram as
+
+00:14:03.865 --> 00:14:07.465
+mesmas decisões aqui arquiteturais o mesmo framework acabou
+
+00:14:07.465 --> 00:14:10.505
+sendo utilizado e pode ser utilizado para vocês
+
+00:14:10.505 --> 00:14:13.620
+em projetos de qualquer natureza e qualquer tamanho
+
+00:14:13.620 --> 00:14:15.460
+e também vou falar 1 pouquinho vou comentar
+
+00:14:15.460 --> 00:14:18.580
+sobre como que você pode identificar se o
+
+00:14:18.580 --> 00:14:22.100
+seu problema é possivelmente 1 candidato a 1
+
+00:14:22.100 --> 00:14:25.380
+determinado tipo 1 determinado escopo de arquitetura Então
+
+00:14:25.380 --> 00:14:28.675
+vamos voltando aqui para o nosso material a
+
+00:14:28.675 --> 00:14:30.835
+gente vai falar agora aqui sobre o threele
+
+00:14:30.835 --> 00:14:34.435
+Ford principalmente do Randoff aplicado a 1 case
+
+00:14:34.435 --> 00:14:36.675
+como esse então agora nós vamos ver o
+
+00:14:36.675 --> 00:14:40.435
+Randoff rodando dentro do three Ford num cenário
+
+00:14:40.435 --> 00:14:43.899
+que ilustra muito bem o porquê desse padrão
+
+00:14:43.899 --> 00:14:47.279
+existir o agente a esse f vai redigir
+
+00:14:48.860 --> 00:14:51.199
+normalmente a sessão de riscos de 1 estudo
+
+00:14:51.339 --> 00:14:53.579
+então é 1 trabalho dentro de 1 domínio
+
+00:14:53.579 --> 00:14:58.055
+declarado no meio da execução ele fica que
+
+00:14:58.055 --> 00:15:01.355
+esse estudo específico que ele tá trabalhando envolve
+
+00:15:01.415 --> 00:15:07.735
+1 terapia gênica experimental com edição em linha
+
+00:15:07.735 --> 00:15:11.035
+germinativa é 1 é 1 categoria de risco
+
+00:15:11.335 --> 00:15:14.820
+bioética que tá fora geralmente do escopo padrão
+
+00:15:14.820 --> 00:15:17.700
+de consentimento que 1 agente a esse f
+
+00:15:17.700 --> 00:15:20.899
+é desenhado para tratar então ao invés disso
+
+00:15:20.899 --> 00:15:23.960
+né ao invés de tentar responder mesmo assim
+
+00:15:24.580 --> 00:15:27.715
+arriscando gerar 1 linguagem de consentimento que é
+
+00:15:27.715 --> 00:15:31.155
+potencialmente inadequada para esse tipo de risco esse
+
+00:15:31.155 --> 00:15:34.595
+agente de ISF ele executa 1 random ele
+
+00:15:34.595 --> 00:15:38.355
+transfere o controle completo para 1 agente de
+
+00:15:38.355 --> 00:15:43.830
+bioética especializado que justamente existe para lidar com
+
+00:15:43.830 --> 00:15:47.770
+esse tipo de fronteira regulatória mais delicada o
+
+00:15:47.830 --> 00:15:50.170
+ponto importante é que esse tipo de transferência
+
+00:15:50.950 --> 00:15:54.635
+vai poder carregar o contexto acumulado até ali
+
+00:15:54.635 --> 00:15:56.955
+então esse meu a gente por exemplo esse
+
+00:15:56.955 --> 00:16:00.895
+agente bioética ele não recomeça do 0 ele
+
+00:16:00.955 --> 00:16:02.975
+recebe tudo que esse a gente a sf
+
+00:16:03.435 --> 00:16:07.135
+já sabia sobre o estudo e continua exatamente
+
+00:16:07.355 --> 00:16:09.810
+de onde a tarefa parou só que agora
+
+00:16:09.810 --> 00:16:13.890
+sob 1 especialidade né 1 ótica de especialidade
+
+00:16:13.890 --> 00:16:17.330
+diferente é para que isso é diferente de
+
+00:16:17.330 --> 00:16:20.930
+simplesmente chamar o agente de bioética como 1
+
+00:16:20.930 --> 00:16:24.535
+consulta e voltar depois nesse cenário do randoff
+
+00:16:25.075 --> 00:16:27.955
+o controle realmente ele muda de dono de
+
+00:16:27.955 --> 00:16:31.235
+verdade e eu agente de bioética quem termina
+
+00:16:31.235 --> 00:16:35.490
+a tarefa entrega o resultado final não o
+
+00:16:35.490 --> 00:16:38.690
+agente de assef que Originalmente tinha começado com
+
+00:16:38.690 --> 00:16:41.810
+essa tarefa com os 6 padrões completos né
+
+00:16:41.810 --> 00:16:47.565
+sequência ou paralelo supervisor a hierárquical groupshat e
+
+00:16:47.565 --> 00:16:51.985
+randoff agora você tem o vocabulário inteiro da
+
+00:16:52.285 --> 00:16:55.025
+promessa né Desse nosso módulo mas é importante
+
+00:16:55.085 --> 00:16:58.605
+fechar com 1 dose de Realismo nenhum desses
+
+00:16:58.605 --> 00:17:01.720
+padrões de arquitetura por si só garante que
+
+00:17:01.720 --> 00:17:05.040
+a coordenação vai funcionar quando o sistema estiver
+
+00:17:05.040 --> 00:17:08.320
+rodando de verdade porque no mundo real a
+
+00:17:08.320 --> 00:17:11.119
+gente vai falar sobre falhas de rede agentes
+
+00:17:11.119 --> 00:17:14.115
+que demoram mais do que deveriam mensagens que
+
+00:17:14.115 --> 00:17:16.835
+se perdem no caminho 1 sequência ou pode
+
+00:17:16.835 --> 00:17:19.955
+travar para sempre se o agente a cair
+
+00:17:19.955 --> 00:17:23.234
+no meio da execução e nunca entregar o
+
+00:17:23.234 --> 00:17:26.135
+resultado que o agente B porventura está esperando
+
+00:17:26.275 --> 00:17:30.710
+1 randoff pode falhar silenciosamente se a transferência
+
+00:17:30.710 --> 00:17:34.230
+de contexto for incompleta e o agente que
+
+00:17:34.230 --> 00:17:37.450
+recebe o controle não o controle não tiver
+
+00:17:37.750 --> 00:17:41.190
+informação que precisa 1 grupo chat pode entrar
+
+00:17:41.190 --> 00:17:44.725
+em loop de debate infinito se o moderador
+
+00:17:44.785 --> 00:17:47.825
+não tiver 1 critério Claro de quando a
+
+00:17:47.825 --> 00:17:51.505
+conversa deve convergir conhecer os padrões é a
+
+00:17:51.505 --> 00:17:54.705
+base mas lidar com essas falhas reais de
+
+00:17:54.705 --> 00:17:57.850
+sistema distribuído é 1 assunto em separado e
+
+00:17:57.850 --> 00:18:01.210
+é exatamente o assunto do nosso próximo vídeo.
+
+00:18:01.210 --> 00:18:04.010
+Aqui vai também o mental pra fechar esse
+
+00:18:04.010 --> 00:18:06.650
+conteúdo. Pense de novo no processo do seu
+
+00:18:06.650 --> 00:18:09.870
+trabalho que você já vem analisando desde o
+
+00:18:10.010 --> 00:18:13.065
+vídeo 3.1. Agora que você conhece os 6
+
+00:18:13.065 --> 00:18:17.065
+padrões de maneira completa existe algum ponto no
+
+00:18:17.065 --> 00:18:19.945
+seu trabalho onde a decisão hoje é tomada
+
+00:18:19.945 --> 00:18:23.705
+por 1 pessoa só mas onde na prática
+
+00:18:23.705 --> 00:18:27.900
+2 ou mais perspectivas diferentes deveriam ser confrontados
+
+00:18:28.680 --> 00:18:31.640
+antes de você ter 1 resposta se sim
+
+00:18:31.640 --> 00:18:35.800
+esse é 1 processo candidato bastante natural para
+
+00:18:35.800 --> 00:18:39.260
+o uso de grupo chat existe também algum
+
+00:18:39.440 --> 00:18:42.735
+ponto onde é começado 1 tarefa mas no
+
+00:18:42.735 --> 00:18:45.855
+meio do caminho pode ser descoberto que ela
+
+00:18:45.855 --> 00:18:49.375
+pertence a 1 outra especialidade e que esse
+
+00:18:49.375 --> 00:18:53.535
+trabalho de vai ser repassado nesse caso esse
+
+00:18:53.535 --> 00:18:57.440
+problema é 1 candidato natural do tipo randomph
+
+00:18:58.300 --> 00:19:01.520
+reconhecer esses pontos no seu processo real antes
+
+00:19:01.740 --> 00:19:04.700
+de envolver qualquer linha de código é o
+
+00:19:04.700 --> 00:19:08.800
+que separa 1 arquitetura multi agente bem pensada
+
+00:19:09.179 --> 00:19:12.625
+de 1 que só reproduz em software 1
+
+00:19:12.625 --> 00:19:16.545
+confusão que já existia no processo do mundo
+
+00:19:16.545 --> 00:19:20.705
+real no próximo vídeo módulo 3.4 a gente
+
+00:19:20.705 --> 00:19:25.140
+entra nos desafios reais dos sistemas distribuídos falha
+
+00:19:25.140 --> 00:19:29.800
+de nó coordenação controle de estado e sincronização
+
+00:19:30.740 --> 00:19:33.860
+o que acontece quando 6 padrões que você
+
+00:19:33.860 --> 00:19:38.585
+acabou de aprender encontram os problemas e dificuldades
+
+00:19:38.725 --> 00:19:42.005
+do mundo real, imperfeito e cheio de coisas
+
+00:19:42.005 --> 00:19:45.525
+que dão errado sem avisar. Eu sou Ayrton
+
+00:19:45.525 --> 00:19:49.605
+Lopes, vida longa e próspera. Te vejo no
+
+00:19:49.605 --> 00:19:50.664
+próximo vídeo.

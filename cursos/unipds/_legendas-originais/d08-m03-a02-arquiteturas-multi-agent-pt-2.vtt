@@ -1,0 +1,895 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:13.568
+Olá, minhas rapadurinhas. No vídeo anterior, nós vimos
+
+00:00:13.568 --> 00:00:17.195
+porque 1 agente único não basta quando o
+
+00:00:17.195 --> 00:00:24.075
+sistema tem múltiplas tarefas especializadas com vocabulário, ferramentas
+
+00:00:24.075 --> 00:00:29.540
+ou risco regulatório diferentes. Vimos a diferença entre
+
+00:00:29.840 --> 00:00:33.440
+a gente e ferramenta o protocolo e tu
+
+00:00:33.440 --> 00:00:37.920
+ei para comunicação entre agentes e conhecemos os
+
+00:00:37.920 --> 00:00:43.995
+3 agentes especialistas do trial Ford IceF protocolo
+
+00:00:44.535 --> 00:00:49.434
+e se essa que precisam concordar entre si
+
+00:00:49.975 --> 00:00:53.815
+hoje a gente entra nos primeiros 3 padrões
+
+00:00:53.815 --> 00:00:58.500
+que organizam como esses agentes se comunicam ao
+
+00:00:58.500 --> 00:01:02.740
+final deste vídeo você consegue 1º diferenciar os
+
+00:01:02.740 --> 00:01:08.500
+padrões sequencial paralelo e supervisor identificando o tipo
+
+00:01:08.500 --> 00:01:12.290
+de dependência entre tarefas que cada 1 resolve
+
+00:01:12.475 --> 00:01:17.335
+2º, reconhecer quando 2 desses padrões podem coexistir
+
+00:01:17.675 --> 00:01:20.955
+na mesma arquitetura, em vez de escolher só
+
+00:01:20.955 --> 00:01:24.555
+1, e 3º, mapear o fluxo completo do
+
+00:01:24.555 --> 00:01:29.399
+trel Ford usando os 3 padrões juntos cada
+
+00:01:29.399 --> 00:01:33.600
+1 resolvendo 1 parte diferente do problema de
+
+00:01:33.600 --> 00:01:38.420
+coordenação existem 6 padrões de orquestração multi agente
+
+00:01:38.560 --> 00:01:42.535
+que a nossa ementa vai cobrir Sequencial, Parllel,
+
+00:01:42.995 --> 00:01:48.755
+Supervisor, Hierarpchat e Randoff. Cada 1 resolve 1
+
+00:01:48.755 --> 00:01:53.075
+tipo diferente de dependência entre as tarefas dos
+
+00:01:53.075 --> 00:01:56.799
+agentes envolvidos. Hoje, vemos os 3 primeiros, que
+
+00:01:56.799 --> 00:01:59.759
+são também os mais fáceis de reconhecer, porque
+
+00:01:59.759 --> 00:02:05.860
+aparecem constantemente em qualquer pipeline de processamento, mesmo
+
+00:02:06.080 --> 00:02:10.044
+fora do contexto de inteligência artificial. Seqüenshow é
+
+00:02:10.044 --> 00:02:13.325
+o padrão mais simples de entender a gente
+
+00:02:13.325 --> 00:02:17.165
+a processa entrega o resultado para o agente
+
+00:02:17.165 --> 00:02:21.745
+b que processa em cima disso e entrega
+
+00:02:22.130 --> 00:02:25.470
+para o agentes e cada a gente espera
+
+00:02:25.650 --> 00:02:31.110
+o anterior terminar porque ele genuinamente depende do
+
+00:02:31.410 --> 00:02:34.870
+resultado do anterior não tem como o agente
+
+00:02:35.010 --> 00:02:39.165
+b trabalhar sem saber o que o agente
+
+00:02:39.185 --> 00:02:42.545
+a produziu é o mesmo raciocínio de 1
+
+00:02:42.545 --> 00:02:46.325
+pipeline de produção você não pinta 1 peça
+
+00:02:47.025 --> 00:02:51.045
+antes dela ser montada paralelo é o oposto
+
+00:02:51.640 --> 00:02:56.519
+Os agentes ABEC rodam em paralelo ao mesmo
+
+00:02:56.519 --> 00:03:01.239
+tempo, porque nenhum deles depende dos resultados dos
+
+00:03:01.239 --> 00:03:04.985
+outros 2. 1 agregador, que pode ser 1
+
+00:03:04.985 --> 00:03:08.025
+4º a gente ou pode ser 1 lógica
+
+00:03:08.025 --> 00:03:13.165
+determinística simples, junta os 3 resultados no final.
+
+00:03:13.225 --> 00:03:17.030
+A vantagem óbvia é velocidade. Se as 3
+
+00:03:17.030 --> 00:03:22.709
+tarefas são independentes rodar em paralelo é estritamente
+
+00:03:22.709 --> 00:03:26.310
+mais rápido do que rodar em sequência sem
+
+00:03:26.310 --> 00:03:30.390
+necessidade a pergunta que decide entre os 2
+
+00:03:30.390 --> 00:03:34.235
+padrões é sempre a mesma o agente b
+
+00:03:34.235 --> 00:03:38.575
+precisa do resultado do agente a para começar
+
+00:03:39.115 --> 00:03:42.655
+ou ele só está rodando depois por acaso
+
+00:03:43.195 --> 00:03:47.520
+sem depender de nada específico que a produziu.
+
+00:03:47.980 --> 00:03:52.860
+Se a resposta for precisa é seqüential. Se
+
+00:03:52.860 --> 00:03:57.260
+for não precisa, só não tinha motivo pra
+
+00:03:57.260 --> 00:04:00.700
+rodar antes, é paralelo. E forçar isso a
+
+00:04:00.700 --> 00:04:05.915
+rodar em sequência é desperdiçar tempo sem ganho
+
+00:04:05.915 --> 00:04:08.995
+nenhum de qualidade. 1 erro comum de quem
+
+00:04:08.995 --> 00:04:12.595
+está começando na arquitetura de múltiplos agentes é
+
+00:04:12.595 --> 00:04:17.350
+assumir sequencial por padrão, mesmo quando a dependência
+
+00:04:17.350 --> 00:04:22.410
+não existe de verdade isso acontece porque sequencial
+
+00:04:22.870 --> 00:04:26.470
+é mais fácil de nós raciocinar mos você
+
+00:04:26.470 --> 00:04:30.995
+sabe exatamente a ordem das coisas mas esse
+
+00:04:31.375 --> 00:04:37.295
+conforto cognitivo custa latência real em produção sem
+
+00:04:37.295 --> 00:04:40.975
+nenhum benefício de qualidade em troca vale também
+
+00:04:40.975 --> 00:04:44.910
+o 2º exemplo de paralelo fora do contexto
+
+00:04:44.910 --> 00:04:48.430
+do threewfort porque o padrão aparece com muita
+
+00:04:48.430 --> 00:04:52.670
+frequência em sistemas corporativos comuns que vocês vão
+
+00:04:52.670 --> 00:04:54.770
+ver aí no logo da carreira de vocês
+
+00:04:56.190 --> 00:04:58.990
+imagine 1 sistema de análise de crédito que
+
+00:04:58.990 --> 00:05:06.815
+precisa 1 histórico bancário, score de proteção ao
+
+00:05:06.815 --> 00:05:12.575
+consumidor e verificação de identidade antes de decidir
+
+00:05:12.575 --> 00:05:16.840
+sobre o empréstimo. As 3 consultas não dependem
+
+00:05:16.840 --> 00:05:21.240
+1 da outra, então rodar em paralelo corta
+
+00:05:21.240 --> 00:05:25.240
+o tempo total de resposta pela metade ou
+
+00:05:25.240 --> 00:05:29.340
+mais, comparado a consultar as 3 em sequência,
+
+00:05:29.935 --> 00:05:34.014
+sem necessidade o agregador nesse caso é o
+
+00:05:34.014 --> 00:05:37.775
+agente que recebe os 3 resultados e aplica
+
+00:05:37.775 --> 00:05:41.294
+a política de decisão final o 3º padrão
+
+00:05:41.294 --> 00:05:44.655
+de hoje resolve 1 problema diferente dos 2
+
+00:05:44.655 --> 00:05:48.380
+primeiros não é sobre ordem de execução é
+
+00:05:48.380 --> 00:05:53.900
+sobre centralização de decisão no padrão supervisor ou
+
+00:05:53.900 --> 00:05:58.824
+supervisor existe 1 agente Central esse supervisor que
+
+00:05:58.824 --> 00:06:03.324
+não executa nenhuma tarefa especializada ele mesmo a
+
+00:06:03.465 --> 00:06:07.705
+função dele é decidir qual especialista chamar para
+
+00:06:07.705 --> 00:06:11.725
+cada sub tarefa agregar os resultados que voltam
+
+00:06:12.139 --> 00:06:18.740
+e resolver qualquer conflito entre respostas divergentes dos
+
+00:06:18.740 --> 00:06:23.419
+nossos especialistas 1 detalhe estrutural importante aqui no
+
+00:06:23.419 --> 00:06:28.655
+padrão supervisor puro os agentes especialistas nunca falam
+
+00:06:29.035 --> 00:06:33.275
+entre si diretamente toda a comunicação passa pelo
+
+00:06:33.275 --> 00:06:37.435
+supervisor Isso parece 1 limitação mas na prática
+
+00:06:37.435 --> 00:06:41.870
+é 1 proteção arquitetural Se cada especialista pudesse
+
+00:06:41.930 --> 00:06:45.550
+chamar qualquer outro de maneira livre, o sistema
+
+00:06:45.610 --> 00:06:49.310
+rapidamente viraria 1 teia muito difícil de auditar,
+
+00:06:49.770 --> 00:06:53.794
+onde ninguém sabe mais quem decidiu que. Centralizar
+
+00:06:54.014 --> 00:06:58.095
+a decisão no supervisor mantém 1 única fonte
+
+00:06:58.095 --> 00:07:01.214
+de verdade sobre o estado da tarefa como
+
+00:07:01.214 --> 00:07:04.574
+1 todo isso conecta direto com o diagrama
+
+00:07:04.574 --> 00:07:09.159
+de referência do módulo 1.2 O supervisor, nesse
+
+00:07:09.159 --> 00:07:12.360
+padrão, exerce 1 papel muito parecido com o
+
+00:07:12.360 --> 00:07:15.319
+do orquestrador. Ele não é o componente não
+
+00:07:15.319 --> 00:07:20.219
+determinístico da arquitetura. Ele é quem coordena os
+
+00:07:20.599 --> 00:07:24.095
+componentes que são. A diferença é de escala.
+
+00:07:24.095 --> 00:07:28.014
+No módulo 1, o orquestrador coordenava o único
+
+00:07:28.014 --> 00:07:31.935
+agente e suas ferramentas. Aqui, o Supervisor coordena
+
+00:07:31.935 --> 00:07:37.600
+múltiplos agentes inteiros. Existe também 1 variação importante
+
+00:07:37.600 --> 00:07:41.620
+do supervisor que vale mencionar o supervisor pode
+
+00:07:41.720 --> 00:07:45.139
+ele mesmo ser 1 agente com raciocínio próprio
+
+00:07:45.600 --> 00:07:49.675
+não apenas 1 roteador determinístico que segue 1
+
+00:07:49.675 --> 00:07:53.055
+tabela fixa de regras de qual especialista chamar
+
+00:07:53.474 --> 00:07:57.515
+para qual tipo de solicitação 1 super mais
+
+00:07:57.515 --> 00:08:01.615
+ou com raciocínio consegue lidar com solicitações ambíguas
+
+00:08:02.090 --> 00:08:04.650
+que não se encaixam claramente em 1 único
+
+00:08:04.650 --> 00:08:08.650
+especialista, decidindo de maneira dinâmica se vale a
+
+00:08:08.650 --> 00:08:11.370
+pena consultar mais de 1 e comparar as
+
+00:08:11.370 --> 00:08:14.810
+respostas. Isso custa muito mais latência do que
+
+00:08:14.810 --> 00:08:18.605
+1 roteador fixo, mas ganha flexibilidade em cenários
+
+00:08:19.305 --> 00:08:23.245
+onde a fronteira entre especialistas nem sempre é
+
+00:08:23.305 --> 00:08:26.264
+nítida, que é exatamente o caso do Troll
+
+00:08:26.264 --> 00:08:29.065
+Ford, onde 1 dúvida sobre 1 critério de
+
+00:08:29.065 --> 00:08:33.650
+inclusão pode, dependendo do contexto, envolver tanto o
+
+00:08:33.650 --> 00:08:37.809
+agente protocolo quanto o agente ISF ao mesmo
+
+00:08:37.809 --> 00:08:40.690
+tempo. Isso não ficou só no campo da
+
+00:08:40.690 --> 00:08:44.965
+teoria. A própria AWS formalizou esse padrão como
+
+00:08:44.965 --> 00:08:48.345
+1 módulo de produto dentro do Amazon Bedrock,
+
+00:08:48.485 --> 00:08:51.525
+seu serviço de agentes de IA. Em dezembro
+
+00:08:51.525 --> 00:08:56.005
+de 2024, no evento reinvente, a WS anunciou
+
+00:08:56.005 --> 00:09:00.100
+o recurso de multiagen colaboration com 2 modos
+
+00:09:00.160 --> 00:09:05.380
+nomeados literalmente de supervisor e supervisor com roteamento
+
+00:09:05.840 --> 00:09:08.980
+o recurso saiu do preview e chegou à
+
+00:09:09.120 --> 00:09:12.560
+disponibilidade geral em março de 2025 não é
+
+00:09:12.560 --> 00:09:15.195
+1 detalhe menor quando 1 dos provedores de
+
+00:09:15.195 --> 00:09:18.475
+nuvem mais usados no mundo decide dar nome
+
+00:09:18.475 --> 00:09:21.675
+de produto a 1 padrão de arquitetura, é
+
+00:09:21.675 --> 00:09:24.155
+sinal de que ele já apareceu vezes o
+
+00:09:24.155 --> 00:09:28.570
+suficiente em sistemas reais para justificar virar 1
+
+00:09:28.570 --> 00:09:32.330
+opção de configuração e não só 1 boa
+
+00:09:32.330 --> 00:09:36.350
+prática documentada no blog a documentação da própria
+
+00:09:36.410 --> 00:09:40.305
+WS descreve o papel do supervisor quase com
+
+00:09:40.305 --> 00:09:42.545
+as mesmas palavras que a gente usou aqui
+
+00:09:42.545 --> 00:09:45.905
+ele recebe a solicitação quebra o problema em
+
+00:09:45.905 --> 00:09:50.705
+partes menores então invoca os subagentes reparem nisso
+
+00:09:50.705 --> 00:09:54.529
+de forma serial ou em paralelo, dependendo da
+
+00:09:54.529 --> 00:09:57.649
+dependência real entre as tarefas. Depois que os
+
+00:09:57.649 --> 00:10:02.630
+subagentes respondem, o supervisor consolida os resultados e
+
+00:10:02.690 --> 00:10:05.625
+decide se o problema já foi resolvido ou
+
+00:10:05.625 --> 00:10:09.545
+se precisa de mais 1 rodada de trabalho
+
+00:10:09.545 --> 00:10:12.905
+existe ainda 1 2º variação o super mais
+
+00:10:12.905 --> 00:10:16.105
+ou com roteamento e resolve exatamente o dilema
+
+00:10:16.105 --> 00:10:19.640
+de latência que a gente descreveu antes Solicitações
+
+00:10:19.940 --> 00:10:23.700
+simples são rodeadas direto para o único sub
+
+00:10:23.700 --> 00:10:28.180
+agente especialista, sem passar pelo raciocínio completo do
+
+00:10:28.180 --> 00:10:33.855
+Supervisor, enquanto solicitações ambíguas ou complexas ativam a
+
+00:10:33.855 --> 00:10:38.795
+coordenação inteira, com o supervisor, decidindo quais especialistas
+
+00:10:38.975 --> 00:10:43.775
+consultar. É o mesmo tradeoff entre flexibilidade e
+
+00:10:43.775 --> 00:10:46.829
+latência que vimos há pouco, só que já
+
+00:10:46.829 --> 00:10:50.829
+embutido com 1 opção de configuração num produto
+
+00:10:50.829 --> 00:10:54.690
+comercial 1 exemplo real dessa arquitetura em produção
+
+00:10:55.070 --> 00:10:57.970
+é o próprio Waze e ai da cinzenta
+
+00:10:58.589 --> 00:11:02.015
+empresa de inovação agrícola que construiu seu assistente
+
+00:11:02.235 --> 00:11:06.635
+sobre o multiagen colaboration do bedrock. O sistema
+
+00:11:06.635 --> 00:11:09.675
+combina 1 agente que agrega dados mais de
+
+00:11:09.675 --> 00:11:13.035
+20 anos de histórico climático e mais de
+
+00:11:13.035 --> 00:11:16.860
+80000 observações de crescimento de cultivo. 1 agente
+
+00:11:16.860 --> 00:11:20.700
+de recomendação que Analisa esses dados para sugerir
+
+00:11:20.700 --> 00:11:24.160
+o manejo agrícola ideal e 1 agente conversacional
+
+00:11:25.260 --> 00:11:29.695
+que entrega essas recomendações e linguagem natural coordenados
+
+00:11:29.755 --> 00:11:33.215
+por 1 super mais ou os 3 agentes
+
+00:11:33.275 --> 00:11:37.455
+juntos ajudaram produtores aumentar a produtividade da lavoura
+
+00:11:37.755 --> 00:11:40.635
+em até 5 porcento o resultado que a
+
+00:11:40.635 --> 00:11:45.100
+própria WS destaca como principal ganho mensurado do
+
+00:11:45.100 --> 00:11:48.880
+caso o paralelo contra o Ford é direto
+
+00:11:48.940 --> 00:11:53.580
+assim como supervisor da cingenta decide quando chamar
+
+00:11:53.580 --> 00:11:57.265
+o agente de dados o de recomendação ou
+
+00:11:57.265 --> 00:12:00.545
+os 2 ao mesmo tempo o supervisor do
+
+00:12:00.545 --> 00:12:05.045
+Trial Ford decide quando 1 conflito entre protocolo
+
+00:12:05.265 --> 00:12:09.240
+as CF e cessar exige revisão cruzada ou
+
+00:12:09.860 --> 00:12:13.400
+quando cada especialista já resolveu a sua parte
+
+00:12:13.940 --> 00:12:17.080
+sozinho. A diferença entre 1 padrão de arquitetura
+
+00:12:17.860 --> 00:12:21.834
+ensinado num curso e 1 produto vendido por
+
+00:12:21.834 --> 00:12:25.274
+1 das maiores nuvens do mundo nesse caso
+
+00:12:25.274 --> 00:12:28.235
+é só 1 questão de nomes agora nós
+
+00:12:28.235 --> 00:12:32.714
+vamos abrir o orquestration pattern selection. MD eu
+
+00:12:32.714 --> 00:12:35.515
+vou mostrar para vocês a árvore de decisão
+
+00:12:35.515 --> 00:12:39.329
+entre os 3 padrões Nos materiais desse módulo,
+
+00:12:39.329 --> 00:12:41.649
+vocês vão ter acesso então a seleção de
+
+00:12:41.649 --> 00:12:43.490
+padrão, que nada mais é do que 1
+
+00:12:43.490 --> 00:12:47.490
+árvore de decisão simples que essencialmente pergunta, existe
+
+00:12:47.490 --> 00:12:51.745
+dependência real entre as tarefas? Se sim, sequencho.
+
+00:12:52.445 --> 00:12:55.425
+Se não, mas ainda existe 1 decisão central
+
+00:12:55.565 --> 00:13:00.605
+de qual especialista utilizar, supervisor. Se não há
+
+00:13:00.605 --> 00:13:04.360
+dependência e não há 1 decisão central, as
+
+00:13:04.360 --> 00:13:09.200
+tarefas são genuinamente Independentes Então você vai para
+
+00:13:09.200 --> 00:13:13.440
+1 arquitetura paralelo essa árvore não cobre os
+
+00:13:13.440 --> 00:13:16.580
+outros 3 padrões que vem no próximo vídeo
+
+00:13:16.725 --> 00:13:20.185
+mas já resolve a maioria dos casos simples
+
+00:13:20.404 --> 00:13:23.125
+de coordenação tão antes de irmos para o
+
+00:13:23.125 --> 00:13:24.404
+outro é o Ford a gente vai ver
+
+00:13:24.404 --> 00:13:27.785
+1 pouquinho aqui dessa árvore de decisão Mas
+
+00:13:28.005 --> 00:13:33.410
+é bem explicativa autoexplicativa né então a tarefa
+
+00:13:33.630 --> 00:13:36.269
+depende do resultado da tarefa a para começar
+
+00:13:36.269 --> 00:13:38.589
+se sim você tem que seguir de fato
+
+00:13:38.589 --> 00:13:41.950
+1 sequência né se não existe 1 decisão
+
+00:13:41.950 --> 00:13:46.370
+central de qual especialista Então você vai precisar
+
+00:13:46.750 --> 00:13:50.645
+de ter 1 delegação são né então aqui
+
+00:13:50.645 --> 00:13:53.605
+no caso 1 arquitetura de supervisor e antes
+
+00:13:53.605 --> 00:13:55.765
+de você ir direto para o sequência ou
+
+00:13:55.765 --> 00:13:58.485
+é bom que também você tem que ver
+
+00:13:58.485 --> 00:14:00.325
+aqui quais são as outras opções que a
+
+00:14:00.325 --> 00:14:03.765
+gente vai ver nos próximos vídeos e principalmente
+
+00:14:03.765 --> 00:14:07.180
+aplicar esse material aqui ao seu processo e
+
+00:14:07.180 --> 00:14:09.260
+a gente vai ver aqui também aplicação no
+
+00:14:09.260 --> 00:14:12.880
+caso do trialford. Então vamos agora pro trialford
+
+00:14:13.500 --> 00:14:16.620
+os 3 padrões, 1 só fluxo. 1 coisa
+
+00:14:16.620 --> 00:14:20.395
+que costuma confundir quem está aprendendo orquestração multi
+
+00:14:20.395 --> 00:14:23.515
+agente pela 1º vez, você não escolhe 1
+
+00:14:23.515 --> 00:14:26.715
+padrão para o sistema inteiro, você aplica o
+
+00:14:26.715 --> 00:14:31.355
+padrão certo para cada dependência específica dentro do
+
+00:14:31.355 --> 00:14:35.110
+fluxo. O Trio Ford é 1 exemplo perfeito
+
+00:14:35.410 --> 00:14:39.110
+disso, porque usa os 3 padrões de hoje
+
+00:14:39.410 --> 00:14:43.970
+na mesma tarefa. 1º, sequencial, o agente protocolo
+
+00:14:43.970 --> 00:14:47.269
+precisa rodar 1º, porque tanto o agente ISF
+
+00:14:47.730 --> 00:14:50.945
+quanto o agente CSAR dependem dos critérios de
+
+00:14:50.945 --> 00:14:55.205
+inclusão e exclusão que ele define. Não existe
+
+00:14:55.425 --> 00:14:59.105
+forma de gerar o termo de consentimento ou
+
+00:14:59.105 --> 00:15:02.305
+1 relatório de estudo clínico sem saber, por
+
+00:15:02.305 --> 00:15:05.709
+exemplo, se o estudo envolve menores de idade.
+
+00:15:06.329 --> 00:15:09.709
+Essa etapa não pode ser paralisada porque a
+
+00:15:10.170 --> 00:15:13.290
+dependência é real. 2º, paralelo. 1 vez que
+
+00:15:13.290 --> 00:15:16.490
+o protocolo está pronto, o agente ISF, o
+
+00:15:16.490 --> 00:15:20.675
+agente CSAR podem rodar de maneira simultânea, nenhum
+
+00:15:20.675 --> 00:15:23.635
+dos 2 precisa esperar o outro. Eles têm
+
+00:15:23.635 --> 00:15:26.275
+a mesma fonte de dados de entrada, o
+
+00:15:26.275 --> 00:15:30.375
+protocolo já finalizado, mas trabalham em documentos completamente
+
+00:15:30.915 --> 00:15:35.360
+diferentes e não tem nenhuma dependência entre si.
+
+00:15:35.360 --> 00:15:38.960
+3º, supervisor. Depois que a ISF e CS
+
+00:15:38.960 --> 00:15:43.940
+terminam, o agente supervisor recebe os 3 resultados,
+
+00:15:44.560 --> 00:15:48.245
+protocolo ISF e CS e verifica se os
+
+00:15:48.245 --> 00:15:51.765
+critérios citados em cada 1 batem entre si
+
+00:15:51.765 --> 00:15:54.425
+se o agente se assar por exemplo sintetizou
+
+00:15:54.565 --> 00:15:57.845
+resultados assumindo o critério de idade diferente do
+
+00:15:57.845 --> 00:16:00.964
+que o protocolo estabeleceu é o super mais
+
+00:16:00.964 --> 00:16:05.300
+ou quem detecta essa divergência antes de qualquer
+
+00:16:05.300 --> 00:16:09.000
+coisa seguir para o aprovougate do módulo 1.2
+
+00:16:09.700 --> 00:16:12.100
+repare que essa combinação não foi escolhida por
+
+00:16:12.100 --> 00:16:15.860
+caprichos de design cada padrão resolve exatamente o
+
+00:16:15.860 --> 00:16:19.615
+tipo de dependência que existe naquele ponto específico
+
+00:16:19.755 --> 00:16:23.935
+do fluxo. É esse raciocínio, dependência por dependência,
+
+00:16:24.315 --> 00:16:26.954
+que você vai aplicar na missão prática ao
+
+00:16:26.954 --> 00:16:30.475
+final do módulo. Não a memorização de qual
+
+00:16:30.475 --> 00:16:33.800
+padrão que é o melhor de forma abstrata.
+
+00:16:33.800 --> 00:16:36.860
+1 ponto de auditoria que vale carregar do
+
+00:16:36.920 --> 00:16:40.600
+módulo 1.2 pra cá. Cada 1 dessas 3
+
+00:16:40.600 --> 00:16:45.740
+transições, protocolo terminando e liberando o ISF, CSR,
+
+00:16:45.995 --> 00:16:49.375
+os 2 terminando e liberando o Supervisor deveria
+
+00:16:49.514 --> 00:16:52.514
+ser registrada na banda de observabilidade do diagrama
+
+00:16:52.514 --> 00:16:56.154
+de referência, com o timestamp e o estado
+
+00:16:56.154 --> 00:17:00.300
+exato que foi passado adiante. Isso importa duplamente.
+
+00:17:01.000 --> 00:17:04.380
+Além de servir pra debugar 1 comportamento inesperado,
+
+00:17:04.760 --> 00:17:08.440
+como vimos no módulo 2.2, com o Canvas
+
+00:17:08.440 --> 00:17:12.875
+de rastreamento de interações, agora também serve como
+
+00:17:12.935 --> 00:17:17.175
+evidência de que a ordem de dependência foi
+
+00:17:17.175 --> 00:17:21.195
+respeitada, que o ISF realmente esperou o protocolo
+
+00:17:21.494 --> 00:17:25.720
+terminar antes de começar e não gerou conteúdo
+
+00:17:25.720 --> 00:17:30.700
+baseado em 1 versão intermediária ou incompleta dos
+
+00:17:31.240 --> 00:17:35.640
+critérios. Mas esses 3 padrões, mesmo combinados, ainda
+
+00:17:35.640 --> 00:17:40.085
+não cobrem tudo. Eles resolvem bem dependência de
+
+00:17:40.085 --> 00:17:44.125
+dados, quem precisa do resultado de quem, e
+
+00:17:44.125 --> 00:17:50.805
+delegação centralizada, quem decide qual especialista chamar. O
+
+00:17:50.805 --> 00:17:53.865
+que eles não resolvem é 1 situação diferente.
+
+00:17:54.529 --> 00:17:58.950
+E se os agentes precisarem debater entre si
+
+00:17:59.490 --> 00:18:02.289
+antes de chegar numa decisão, em vez de
+
+00:18:02.289 --> 00:18:06.690
+só reportar para 1 supervisor central? Ou e
+
+00:18:06.690 --> 00:18:09.409
+se no meio de 1 tarefa o agente
+
+00:18:09.409 --> 00:18:13.485
+perceber que ela na verdade pertence ao domínio
+
+00:18:13.485 --> 00:18:17.265
+de 1 outro agente e precisar passar o
+
+00:18:17.485 --> 00:18:22.525
+controle adiante. Nenhum dos 3 padrões de hoje
+
+00:18:22.525 --> 00:18:26.650
+cobre essas 2 situações, que são exatamente comuns
+
+00:18:27.430 --> 00:18:32.630
+o suficiente para merecerem padrões próprios também com
+
+00:18:32.630 --> 00:18:36.470
+nome e estrutura formal aqui vai também o
+
+00:18:36.470 --> 00:18:39.595
+exercício mental pra fechar o conteúdo. Pense de
+
+00:18:39.595 --> 00:18:43.035
+novo naquele processo do seu trabalho, que você
+
+00:18:43.035 --> 00:18:46.235
+identificou no vídeo anterior, o que passa por
+
+00:18:46.235 --> 00:18:50.255
+múltiplas pessoas antes de ficar pronto. Consegue identificar
+
+00:18:50.555 --> 00:18:56.440
+dentro dele onde estaria 1 dependência seqüensial, sequencial
+
+00:18:56.940 --> 00:19:00.440
+genuína, 1 etapa que realmente não pode começar
+
+00:19:01.060 --> 00:19:03.780
+sem a anterior terminar e onde estaria 1
+
+00:19:03.780 --> 00:19:08.025
+falsa dependência, coisas que hoje são feitas, em
+
+00:19:08.025 --> 00:19:12.145
+sequência, só por hábito, mas que poderiam rodar
+
+00:19:12.145 --> 00:19:15.605
+em paralelo, em paralelo, sem perda de qualidade.
+
+00:19:16.145 --> 00:19:19.690
+Esse tipo de análise, feito antes de qualquer
+
+00:19:19.690 --> 00:19:23.549
+implementação é o que separa 1 arquitetura multiage
+
+00:19:24.010 --> 00:19:28.669
+rápida de 1 que herda sem perceber toda
+
+00:19:29.210 --> 00:19:32.865
+a lentidão de 1 processo manual mal desenhado
+
+00:19:32.865 --> 00:19:37.425
+no próximo vídeo módulo 3.3 a gente completa
+
+00:19:37.425 --> 00:19:41.285
+os 6 padrões de orquestração do módulo hierical
+
+00:19:42.545 --> 00:19:46.760
+que estende o supervisor para múltiplos níveis group
+
+00:19:46.760 --> 00:19:50.760
+chat onde os agentes debatem entre si antes
+
+00:19:50.760 --> 00:19:55.159
+de decidir e handof onde o agente passa
+
+00:19:55.159 --> 00:19:58.299
+o controle da tarefa para outro no meio
+
+00:19:58.600 --> 00:20:02.774
+da execução eu sou Airton Lopes vida longa
+
+00:20:02.774 --> 00:20:06.315
+e próspera. Te vejo no próximo vídeo.

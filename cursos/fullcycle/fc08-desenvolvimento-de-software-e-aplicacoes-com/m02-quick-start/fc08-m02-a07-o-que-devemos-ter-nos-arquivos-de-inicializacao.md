@@ -1,0 +1,75 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Desenvolvimento de Software e Aplicações com IA"
+modulo: "Quick start"
+aula: 7
+titulo: "O que devemos ter nos arquivos de inicialização"
+duracao: "10:24"
+status: transcrita
+conteudo_id: 17395
+video_id: "b26c0195-aaf0-47bf-851d-443f03da8fd4"
+temas: []
+---
+
+# O que devemos ter nos arquivos de inicialização
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Desenvolvimento de Software e Aplicações com IA](../fc08-desenvolvimento-de-software-e-aplicacoes-com.md) › [Quick start](fc08-m02-quick-start.md)
+
+← [Arquivo de inicialização do agente](../m02-quick-start/fc08-m02-a06-arquivo-de-inicializacao-do-agente.md) · [O que NÃO deve entrar](../m02-quick-start/fc08-m02-a08-o-que-nao-deve-entrar.md) →
+
+## Resumo da plataforma
+
+### Contexto do projeto em uma linha
+O arquivo de inicialização precisa começar com uma linha que diga imediatamente o que o projeto é, qual tecnologia principal usa e qual problema resolve. Essa linha funciona como orientação inicial para o agente decidir com que tipo de ambiente, convenções e comandos ele está lidando. Um exemplo adequado seria algo como “API REST em FastAPI para autenticação de usuários”. O objetivo não é documentar o sistema inteiro, mas reduzir a ambiguidade logo na primeira leitura.
+
+### Concisão e custo de tokens
+Esse arquivo deve ser curto porque ele compete por espaço no contexto carregado pelo agente. Quanto maior o texto, maior o custo de tokens e maior o risco de partes relevantes serem ignoradas ou perderem prioridade operacional. Concisão, porém, não significa remover informação crítica: o arquivo precisa ser pequeno sem ficar vago. O critério correto é manter apenas o que altera a execução prática do agente.
+
+### Comandos frequentes com parâmetros exatos
+Comandos recorrentes devem aparecer com sintaxe completa para evitar que o agente invente flags, opções ou variações inexistentes. Isso inclui build, testes e outros comandos usados com frequência, sempre com os parâmetros exatos aceitos pelo projeto. A utilidade desse bloco é operacional: ele substitui adivinhação por execução reproduzível. Quando o comando já está pronto no arquivo, o agente parte para a ação em vez de explorar alternativas.
+
+### Guias de estilo específicos
+Regras de estilo genéricas, como “formate corretamente”, são fracas porque deixam espaço demais para interpretação. O arquivo fica mais útil quando explicita convenções concretas, como `TypeScript strict mode`, indentação de dois espaços ou proibição de `type any`. Esse tipo de instrução orienta a geração de código de forma compatível com o padrão real do projeto. O resultado é menos retrabalho em revisão e menos divergência entre o que a IA produz e o que o time aceita.
+
+### Diretórios-chave
+Listar diretórios importantes ajuda o agente a navegar com menos exploração, especialmente em monorepos ou repositórios grandes. Em vez de depender apenas da árvore completa do projeto, o arquivo destaca os pontos de entrada que realmente importam para a execução e modificação do código. Isso reduz custo de busca e acelera a localização de componentes relevantes. O ganho é maior quando a estrutura do repositório permite múltiplos caminhos plausíveis.
+
+### Orientações e workflow operacional
+Retomando o arquivo de inicialização já estabelecido, ele não deve conter o processo completo de desenvolvimento, mas os microcomportamentos esperados enquanto o agente está trabalhando. Entram aqui instruções como abertura de PR, padrão de branches, critérios de code review, limites de escopo e momentos em que uma verificação manual é obrigatória. Essas orientações existem para alinhar a execução da IA ao modo real de trabalho da equipe. O agente pode saber abrir uma PR, mas ainda precisa saber como abrir a PR correta naquele projeto.
+
+### Regras restritivas e políticas locais
+Algumas instruções não são apenas preferências de workflow, mas restrições explícitas, como nunca fazer push na `main`, revisar a descrição do commit antes de enviar ou evitar testes redundantes. Essas regras delimitam o espaço de ação do agente em pontos críticos que não podem depender de inferência. Elas são especialmente importantes em contextos enterprise, nos quais erro operacional pode violar política interna ou gerar retrabalho desnecessário. O arquivo deve registrar essas proibições de forma direta e inequívoca.
+
+### Observações sobre ambiente e problemas recorrentes
+Problemas frequentes do ambiente também merecem espaço quando afetam a execução prática, como porta ocupada ou exigência condicional de variáveis de ambiente. Esse bloco não substitui README nem scripts; ele apenas antecipa gotchas que costumam interromper o fluxo normal. A vantagem é evitar que o agente trate falhas recorrentes como incidentes inéditos. Quando o problema comum já está descrito, a recuperação fica mais rápida e previsível.
+
+### Importação de arquivos de referência
+Nem todo conhecimento operacional deve ficar concentrado no arquivo principal. Quando um assunto é importante, mas detalhado demais para o contexto inicial, o melhor caminho é apontar para arquivos menores e específicos, como um guia de coding style ou uma regra local mais extensa. Essa divisão preserva a utilidade do arquivo principal sem inflá-lo. A lógica é simples: o índice inicial orienta, e os arquivos de referência aprofundam apenas quando necessário.
+
+### Manutenção contínua do arquivo
+Criar esse arquivo já exige clareza sobre o que entra e o que fica de fora; mantê-lo exige disciplina para acompanhar a evolução do projeto. Sempre que comandos, regras, diretórios ou políticas mudam, o arquivo precisa continuar refletindo o fluxo oficial, ou ele passa a induzir erro com aparência de verdade. A qualidade do artefato depende menos de volume e mais de atualização. Um arquivo curto, preciso e mantido vale mais do que um documento extenso desatualizado.
+
+## Transcrição
+
+**[00:01]** Bom, pessoal, seguinte, no vídeo anterior eu acabei mostrando aqui pra vocês e a gente fez um passo que foi meio lento, mas eu acho que eu consegui provar e trazer meu ponto aqui pra vocês, tá? Então, agora, vamos voltar aqui um pouco mais pra os conceitos, tá? Pra que fique mais claro o que a gente precisa fazer e o porquê a gente tem que dar tanto valor a esse arquivo, tá? E parece básico, mas eu acredito que é básico, mas também não é fácil. Por quê? Primeira coisa que a gente percebeu é que o READ me ajuda. Segundo ponto que a gente percebeu e que faz muita diferença são os scripts de inicialização. Então, a dica que eu dou número zero pra você hoje na sua empresa, para tudo, e crie scripts de inicialização para você subir os seus ambientes com um único comando. Se você já tiver isso no seu projeto, ótimo, documente isso de qualquer forma. E se você não tiver, crie, ainda mais hoje com o IA, é cada vez mais fácil fazer esses tipos de coisa. Agora, uma coisa que, por incrível que pareça, dá trabalho fazer esses scripts.
+
+**[01:12]** por incrível que pareça, mas você vai fazer uma única vez e isso aí vai te ajudar muito pra sempre, de forma geral, tá? Então, uma vez que a gente dá valor pra subir o nosso ambiente de desenvolvimento, descer o ambiente de desenvolvimento com todas as variações, a gente ganha um tempo danado pra gente ir pra lá. Mas, a grande questão aqui é que Uma das coisas importantes no meio de toda essa história é o que eu preciso ter nesses arquivos de inicialização para me ajudar a ter um resultado melhor. Então, é nesse momento que eu queria sentar sério com você para a gente entrar nessa linha de raciocínio para que você realmente consiga dar valor nesse nosso primeiro ponto aqui. Seguinte, Um arquivo de inicialização para um agente, um cloud.md, um agents.md, um gmini.md, não interessa qual é o arquivo de inicialização, o nome desse arquivo, o que acontece é o seguinte, esse arquivo usa um racional muito interessante de forma geral. O que eu estou colocando aqui é baseado na experiência que eu tenho criando muitos desses arquivos, gastando muito tempo mesmo nesses arquivos e também em diversas boas práticas e diversos projetos que eu vi que eles seguem determinados padrões e também documentações, referências e etc. Então, o que acontece é o seguinte, Primeira coisa, quando o modelo vai ler, ou a gente vai ler esse arquivo, ele tem que entender algumas coisas. Então, a gente tem que entender o que entra e o que sai desse arquivo, porque é muito difícil a gente ter essa clareza. E quando você tem essa clareza, esse arquivo vai ficando cada vez mais fácil de criar, mas, ainda assim, é complexo manter esse arquivo. A gente vai falar sobre isso ainda.
+
+**[03:14]** Então, o primeiro ponto aqui é o contexto do projeto. Numa única linha que orienta o agente imediatamente sobre as tecnologias e propósitos. Exemplo, a API REST com FastAPI para autenticação de usuários usando isso e isso aqui. Ou seja, Se você der um contexto do projeto numa única linha, e quando eu digo numa única linha, é tudo nesse arquivo tem que ser o mais curto possível. Quanto menor esse arquivo, é melhor, ou seja, menos token, mais chance, obviamente, do agente carregar. Se esse arquivo for muito grande, dependendo, eu já olhei muito sobre isso, o agente pode até ignorar, dependendo da quantidade, de tamanho desse cara aí, tá? Então, o quanto menos aqui é mais, mas também não há um menos que vai fazer com que o agente não se comporte da forma como você queira, tá? Então, o primeiro ponto é o contexto do projeto. O agente tem que olhar e saber do que se trata o projeto, tecnologia e etc.
+
+**[04:15]** Outra coisa interessante, comandos frequentes. Então, o que acontece? Eles evitam que o agente adivinhe ou alucine flags inexistentes. Então, você vai ter que documentar comandos de build, testes, links, com seus parâmetros exatos. Então, aqui, por exemplo, rodando testes aqui para a gente. Outra coisa que pode ter também nesse arquivo, guias de estilos específicos, tá? Ao invés de formate um código corretamente, você pode especificar use osmodules import sport para typescript strict mode indentação de dois espaços sem tipo n. diretórios-chave desse projeto. Então posso colocar aqui ó, a árvore de diretórios para ajudar o agente navegar de forma mais eficiente, ainda mais em monorepos, tá? Então a gente tem aquelas árvores, né, não vou ficar colando árvores aqui, mas aquelas árvores das pastinhas dos nossos diretórios.
+
+**[05:14]** Outra coisa interessante que você pode colocar aqui também, tá? São orientações barra workflow, abertura de PR, code review, uso de branches, tá? Limite de escopo, verificação manual necessária. O que isso significa aqui, galera? Basicamente, tudo que um desenvolvedor faz no dia a dia com um projeto, tá? Ou seja, são aquelas regras gerais que todo mundo tem em relação a um projeto. Na realidade, a IA tem que saber. De forma simples e resumida. Mas o grande ponto aqui, ela tem que ter as regras do jogo. Por que eu estou dizendo? A IA sabe abrir PR? Claro que sabe. Mas ela abre a PR exatamente da forma como você faz?
+
+**[06:07]** E Code Review? Como é que é feito? O que é levado em conta? Como que vai ser o padrão dos branches que você vai utilizar? Como é que eu vou limitar o escopo do que o projeto faz ou, naquele momento, o que aquilo vai fazer? Ou, quando ela fizer algo, mas eu preciso de uma verificação manual, eu peço para ela fazer aquela tarefa e, dependendo da situação, eu quero fazer um double check. Então, eu posso colocar algumas regras de orientações para quando eu preciso de algumas verificações manuais. Então, se você perceber, essa parte de orientações, workflows, etc., elas ajudam com que a IA consiga trabalhar programando ali no seu código. Isso aqui, somente para você saber, não é o workflow geral do trabalho, de um processo completo do desenvolvimento, mas sim aqueles micro comportamentos que vão acontecer no momento que a IA está codificando e quando a gente pede alguma coisa ali para ela. Então, essas orientações que normalmente a gente dá para todos os desenvolvedores, ela também tem que saber.
+
+**[07:24]** Observações sobre o ambiente. Problema comum. O que normalmente dá ruim com o ambiente? Às vezes a porta está ocupada porque alguma coisa, então você pode matar a porta sem nenhum medo caso ela já esteja ocupada. Eu tenho algumas regras que você tem que utilizar para variáveis de ambiente que vão ser obrigatórias nesse caso e nesses outros casos não são obrigatórios. Outra coisa, mais regras, nunca faça push na main, revise a descrição do commit antes de enviar, não crie testes de unidade que já estejam cobertos de integração, ou seja, aqui são regras ainda mais restritivas que normalmente é de nível enterprise, né? Tipo, não fazer um push na main, né? Então, workflow é a forma de como que os devs e a IA trabalham, mas aqui a gente limita o escopo dela, até fala quando a gente precisa de uma dupla verificação que ela vai retornar isso aqui pra gente.
+
+**[08:23]** já que são aquelas coisas mais críticas e que não necessariamente são óbvias, mas assim, são políticas mesmo da empresa como um todo. A gente vê isso de uma forma mais abrangente ainda do que uma orientação apenas com workflow. E também importação de arquivos. O que acontece? Não adianta você querer colocar tudo nesse único arquivo. Por que eu estou dizendo isso? Porque, às vezes, o agente pode pular, ou, às vezes, ele não vai precisar de todas essas informações naquele momento para, às vezes, só subir o ambiente. Às vezes, eu estou pedindo, suba o ambiente e faça isso. e ele não precisa saber como é que funciona o guideline detalhado daquele pedaço do projeto. Ele não precisa saber naquele momento. Então, o que você pode fazer? Você pode adicionar outros arquivos, coloca um path, podendo dividir, na realidade, um arquivo desse em seções menores para que ele tenha como referência quando ele precisar de algo. Ou seja, quando precisar de saber mais sobre Coding Style, veja esse arquivo. Quando você precisar mais dessa regra, veja esse arquivo. Quando você precisar desse jeito, veja esse arquivo. Ou seja, você coloca alguns arquivos de referência.
+
+**[09:39]** Agora, lembrando, esses arquivos de referência também são arquivos extremamente específicos e normalmente menores, também não são aqueles arquivos, aquelas documentações gigantes, que vão facilitar a leitura para que a IA entenda coisas, vamos dizer assim, que elas não mexem muito. E por que eu estou dizendo isso? Porque existem outros tipos de arquivos que a IA vai inferir durante o processo de desenvolvimento através de recursos como Skills, tá? Então, a gente vai falar de Skills em outro momento do curso, mas o ponto importante aqui é que você pode fazer essa parte de importação de arquivo. Sei que esse vídeo ficou grande, no próximo vídeo a gente vai falar o que a gente não deve colocar nesse arquivo aí, fechou? Então, vamos nessa!
+
+---
+
+← [Arquivo de inicialização do agente](../m02-quick-start/fc08-m02-a06-arquivo-de-inicializacao-do-agente.md) · [O que NÃO deve entrar](../m02-quick-start/fc08-m02-a08-o-que-nao-deve-entrar.md) →

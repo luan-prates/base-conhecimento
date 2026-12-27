@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.240
+Nesta aula, nós vamos falar sobre os hooks do ADK.
+
+2
+00:00:03.920 --> 00:00:09.020
+Uma vez que um ciclo é iniciado, vários hooks são disparados,
+
+3
+00:00:09.120 --> 00:00:14.780
+que vão ser chamados de algo que aconteceu no meio desse processo.
+
+4
+00:00:15.060 --> 00:00:19.320
+Essa imagem que está aqui ilustra muito bem essa ideia dos hooks.
+
+5
+00:00:20.400 --> 00:00:26.900
+Quando o usuário manda uma mensagem, temos o onUserMessage.
+
+6
+00:00:27.120 --> 00:00:30.160
+Então, nós podemos adicionar um callback,
+
+7
+00:00:30.830 --> 00:00:33.610
+no meio do agente para capturar essa mensagem,
+
+8
+00:00:33.650 --> 00:00:36.990
+fazer um log dela ou fazer qualquer modificação.
+
+9
+00:00:38.330 --> 00:00:43.190
+Quando o runner começa a executar, tem o before run,
+
+10
+00:00:43.290 --> 00:00:46.290
+antes dele executar, podemos fazer alguma coisa.
+
+11
+00:00:47.320 --> 00:00:52.620
+Aí, quando o agente é acionado, tem o before agent. E por aí vai.
+
+12
+00:00:52.720 --> 00:00:56.000
+Então veja que tem o agente, o model e a tool.
+
+13
+00:00:56.220 --> 00:00:59.280
+Então temos o before e after para cada um.
+
+14
+00:01:00.080 --> 00:01:03.020
+E aí entra, até no caso da tool aqui, o onToolError,
+
+15
+00:01:03.060 --> 00:01:09.420
+que acaba sendo também esse hook. Mas tudo isso acaba desencadeando em eventos.
+
+16
+00:01:10.600 --> 00:01:16.050
+Toda vez que o agente processa, o model processa,
+
+17
+00:01:16.070 --> 00:01:18.770
+a tool também processa, nós temos os eventos.
+
+18
+00:01:19.170 --> 00:01:23.230
+E aí tem um dos hooks mais importantes, na verdade ele concentra tudo,
+
+19
+00:01:23.430 --> 00:01:27.170
+que é o onEvent. Nós conseguimos capturar aquele evento.
+
+20
+00:01:28.280 --> 00:01:32.620
+Podemos até mudar o evento que vai ser produzido,
+
+21
+00:01:32.660 --> 00:01:35.840
+desencadear um comportamento diferente.
+
+22
+00:01:36.180 --> 00:01:40.400
+Conseguimos transformar essa execução que está acontecendo. Então,
+
+23
+00:01:40.440 --> 00:01:43.900
+nós podemos manipular esses hooks para fazer o log,
+
+24
+00:01:44.080 --> 00:01:48.000
+preparação da tarefa, enfim, uma série de configurações.
+
+25
+00:01:48.260 --> 00:01:50.920
+Nós vamos fazer um exemplo com o Ticket Receptionist
+
+26
+00:01:50.920 --> 00:01:54.140
+em que o agente não vai conseguir responder.
+
+27
+00:01:55.340 --> 00:02:00.600
+Ele vai dar um erro que nós chamamos de response mal-formed, ou
+
+28
+00:02:02.100 --> 00:02:08.120
+vai responder vazio, na verdade vai responder como uma string vazia,
+
+29
+00:02:08.140 --> 00:02:10.000
+não temos nenhum tipo de conteúdo.
+
+30
+00:02:10.160 --> 00:02:15.460
+E nós vamos usar os hooks para que nós possamos contornar esse comportamento,
+
+31
+00:02:15.460 --> 00:02:20.760
+aprendendo como eles funcionam. Eu mudei o modelo para o Gemini 2.5 Flash,
+
+32
+00:02:20.980 --> 00:02:24.280
+porque aí vai ficar mais fácil da gente tentar simular esse comportamento.
+
+33
+00:02:24.380 --> 00:02:27.570
+Então vamos colocar aqui, quero criar... um ticket.
+
+34
+00:02:28.690 --> 00:02:31.570
+Como é aleatório, pode ser que ele não aconteça de primeira.
+
+35
+00:02:32.530 --> 00:02:33.930
+A mensagem é
+
+36
+00:02:34.660 --> 00:02:39.100
+estouro. Aqui nós estamos trabalhando, obviamente, com más práticas,
+
+37
+00:02:39.140 --> 00:02:44.110
+porque a gente teria que pedir detalhes desse ticket para o usuário.
+
+38
+00:02:44.230 --> 00:02:52.830
+Criou. Então, quero criar outro ticket. Erro 500.
+
+39
+00:02:59.090 --> 00:03:02.370
+Pronto. Aconteceu um dos comportamentos.
+
+40
+00:03:03.120 --> 00:03:06.890
+Veja que... Foi feita a classificação e
+
+41
+00:03:08.900 --> 00:03:12.960
+tivemos uma resposta vazia. Veja só, o
+
+42
+00:03:16.350 --> 00:03:19.710
+conteúdo da LLM não tem nada. Tem um stop e
+
+43
+00:03:22.430 --> 00:03:28.490
+não veio nada. Não tem erro, nós podemos até olhar aqui os logs, não tem nada.
+
+44
+00:03:30.350 --> 00:03:33.230
+É alguma coisa que nós fizemos de errado? Não, é o comportamento do modelo.
+
+45
+00:03:33.650 --> 00:03:38.010
+Com todo o conteúdo que foi enviado para ele,
+
+46
+00:03:38.070 --> 00:03:42.860
+nós podemos pegar aqui a request, já tem o system prompt.
+
+47
+00:03:43.660 --> 00:03:50.120
+Aí, tem as tools, inclusive o registrar ticket está lá. Nós já estamos aqui na parte
+
+48
+00:03:51.300 --> 00:03:52.800
+13, que
+
+49
+00:03:53.540 --> 00:03:54.760
+foi a
+
+50
+00:03:56.010 --> 00:03:58.370
+classificação. Ela é
+
+51
+00:03:59.770 --> 00:04:03.490
+Enviada ali para o modelo e não teve nada.
+
+52
+00:04:04.090 --> 00:04:09.490
+Então, pode acontecer um mal formed ou length.
+
+53
+00:04:09.810 --> 00:04:12.330
+O mal formed é um erro que acontece.
+
+54
+00:04:13.260 --> 00:04:15.580
+Do modelo não conseguir gerar a resposta.
+
+55
+00:04:15.980 --> 00:04:20.680
+É um tipo de resposta vazia, mas acaba mostrando um erro aqui.
+
+56
+00:04:20.900 --> 00:04:26.560
+Nós conseguimos capturar esse erro. Ou uma resposta vazia, que é um erro silencioso.
+
+57
+00:04:26.720 --> 00:04:32.060
+E dessa forma, imagina que o usuário recebe isso, ele vai ficar totalmente perdido.
+
+58
+00:04:32.140 --> 00:04:35.260
+Ele teria que interagir, continuar e tentar novamente. Então,
+
+59
+00:04:35.280 --> 00:04:39.400
+nós podemos corrigir esse comportamento através de hooks.
+
+60
+00:04:40.120 --> 00:04:46.440
+Então... Eu adicionei três callbacks, nós vamos utilizar o before model callback,
+
+61
+00:04:46.720 --> 00:04:51.400
+o after model callback e o after agent. Então,
+
+62
+00:04:51.480 --> 00:04:58.380
+pegando aquela imagem, veja, o before model, ou seja,
+
+63
+00:04:58.480 --> 00:05:04.320
+antes do model executar, o after model, depois do model executar e o after agent.
+
+64
+00:05:04.420 --> 00:05:08.620
+Então, esse aqui vai executar primeiro, antes de ir lá para o model.
+
+65
+00:05:09.350 --> 00:05:13.410
+Depois do model, é o segundo, e aí vem para o agent,
+
+66
+00:05:13.810 --> 00:05:20.310
+aí vem o after agent. Nós conseguimos capturar, então, um, dois e três.
+
+67
+00:05:21.350 --> 00:05:23.950
+Qual vai ser a ideia por trás disso?
+
+68
+00:05:25.200 --> 00:05:31.320
+No before model, usamos um captureRequestCallback, nós vamos capturar a request.
+
+69
+00:05:32.160 --> 00:05:36.340
+Nessa variável de requests pendentes, é um dicionário,
+
+70
+00:05:36.340 --> 00:05:39.640
+chave valor, que nós vamos armazenar essas requests,
+
+71
+00:05:40.570 --> 00:05:44.070
+que são enviadas para o LLM. Então, nesse callback,
+
+72
+00:05:44.190 --> 00:05:48.980
+nós recebemos o contexto do callback e qual é a request que está sendo feita.
+
+73
+00:05:49.060 --> 00:05:52.740
+Isso aqui é legal, porque nós conseguimos interferir nessa request,
+
+74
+00:05:52.800 --> 00:05:55.720
+mudar ela, fazer uma série de transformações.
+
+75
+00:05:56.490 --> 00:06:02.250
+Então, eu pego esse dicionário com o ID da invocação daquele turno,
+
+76
+00:06:02.270 --> 00:06:07.950
+guardo o LLM request que nós vamos usar mais tarde. Então, é somente isso.
+
+77
+00:06:09.090 --> 00:06:14.120
+Veja que eu posso retornar um LLM response fazendo com que
+
+78
+00:06:14.120 --> 00:06:19.000
+eu já determine uma resposta como se fosse a LLM que determinou. Então, isso aqui é legal porque,
+
+79
+00:06:19.040 --> 00:06:21.560
+às vezes, dependendo do que estiver acontecendo no seu agente,
+
+80
+00:06:21.620 --> 00:06:23.880
+você nem deixa ir lá para a LLM.
+
+81
+00:06:23.980 --> 00:06:26.680
+Você já faz um LLM response e coloca aqui a sua resposta.
+
+82
+00:06:28.750 --> 00:06:30.030
+Isso aqui é muito utilizado.
+
+83
+00:06:30.550 --> 00:06:34.530
+Ok. Então, o primeiro comportamento. Então, o próximo é o after model.
+
+84
+00:06:35.030 --> 00:06:38.090
+Então, tem o retry malformed callback.
+
+85
+00:06:39.500 --> 00:06:45.180
+Nós vamos receber mais uma vez o callback context e aí o llm response,
+
+86
+00:06:45.520 --> 00:06:48.240
+que é a resposta do que foi executado lá na LLM.
+
+87
+00:06:48.960 --> 00:06:54.120
+Então, a primeira coisa é verificar se eu tenho as condições para fazer o retry.
+
+88
+00:06:55.910 --> 00:06:59.270
+Capturo o llm request lá da minha variável,
+
+89
+00:06:59.350 --> 00:07:03.030
+uso o pop em vez do get, porque ele já pega
+
+90
+00:07:03.700 --> 00:07:06.960
+tirando do dicionário,
+
+91
+00:07:06.960 --> 00:07:08.940
+porque senão a gente fica armazenando isso infinitamente
+
+92
+00:07:08.940 --> 00:07:10.700
+e vai usando cada vez mais memória.
+
+93
+00:07:11.210 --> 00:07:15.890
+No software. Então, eu passo o ID da invocação que é aqui.
+
+94
+00:07:16.490 --> 00:07:19.050
+Caso não tenha nada, vai ser nome. Ok.
+
+95
+00:07:19.830 --> 00:07:25.610
+Tenta identificar qual é o código do erro. Então, do llmResponseErrorCode,
+
+96
+00:07:25.710 --> 00:07:29.990
+nós vamos tentar pegar o atributo name. Está vendo esse getAttribute?
+
+97
+00:07:30.070 --> 00:07:35.510
+É uma função do próprio Python que você tenta pegar uma propriedade de um objeto.
+
+98
+00:07:36.010 --> 00:07:38.210
+Caso não tenhamos nada,
+
+99
+00:07:38.860 --> 00:07:41.120
+Ele vai pegar o próprio error code.
+
+100
+00:07:41.800 --> 00:07:44.880
+Então, nós vamos ver se o code não está
+
+101
+00:07:44.880 --> 00:07:49.760
+Presente nos erros que nós possamos retentar com o LLM.
+
+102
+00:07:51.010 --> 00:07:52.870
+Isso aqui é uma variável que eu deixei aqui em cima.
+
+103
+00:07:52.930 --> 00:07:55.610
+Então, é retornado um malformed response.
+
+104
+00:07:56.290 --> 00:07:59.770
+Então, se esse erro não está presente, eu poderia colocar outros também.
+
+105
+00:08:01.180 --> 00:08:04.740
+Se não está presente aqui, se não é uma resposta vazia,
+
+106
+00:08:04.740 --> 00:08:06.360
+e para isso eu tenho um helper,
+
+107
+00:08:06.460 --> 00:08:09.780
+veja só. Eu passo o LLM response para esse helper.
+
+108
+00:08:10.860 --> 00:08:13.500
+Se for uma resposta parcial,
+
+109
+00:08:13.500 --> 00:08:16.060
+se eu estiver trabalhando com streaming, então não é vazio.
+
+110
+00:08:17.230 --> 00:08:19.710
+Se tiver error code, também não é vazio.
+
+111
+00:08:21.030 --> 00:08:24.190
+Aí nós vamos pegar, então, o conteúdo e as partes.
+
+112
+00:08:24.510 --> 00:08:27.590
+Então, para cada parte, nós olhamos se tem texto,
+
+113
+00:08:27.830 --> 00:08:30.250
+se tem o function call que nós já vimos,
+
+114
+00:08:30.530 --> 00:08:34.870
+se tem function response, se tem line data, se
+
+115
+00:08:35.440 --> 00:08:37.260
+há algum código executável, enfim.
+
+116
+00:08:38.920 --> 00:08:41.660
+Algumas verificações que tem lá. Aqui, na verdade,
+
+117
+00:08:41.740 --> 00:08:43.580
+para esse agente nem precisava disso tudo.
+
+118
+00:08:44.610 --> 00:08:48.210
+Apenas o texto ou esses três aqui já seriam o suficiente.
+
+119
+00:08:48.880 --> 00:08:51.060
+O resto não vai ser utilizado.
+
+120
+00:08:51.280 --> 00:08:55.020
+Mas aqui nós já abrangemos mais essa função
+
+121
+00:08:55.020 --> 00:08:57.940
+para ser utilizada em agentes mais complexos.
+
+122
+00:08:58.000 --> 00:09:00.180
+Então, se passou tudo isso e
+
+123
+00:09:01.560 --> 00:09:03.820
+ele não retornou falso, então é vazio.
+
+124
+00:09:04.490 --> 00:09:09.010
+Ok. Ou também se eu não conseguir pegar a LLM request.
+
+125
+00:09:10.120 --> 00:09:13.500
+Então eu gero uma cópia dessa request com esse model copy,
+
+126
+00:09:13.760 --> 00:09:17.850
+fazendo deep true, então ele vai copiar propriedades alinhadas.
+
+127
+00:09:18.460 --> 00:09:23.100
+E na parte de conteúdo da request, que é esse conteúdo que vai, eu
+
+128
+00:09:23.640 --> 00:09:29.660
+pego o conteúdo que foi enviado, como eu fiz a cópia, ou
+
+129
+00:09:30.200 --> 00:09:31.360
+se não tiver conteúdo nenhum,
+
+130
+00:09:31.520 --> 00:09:38.060
+fazemos esse else da listagem vazia e acrescentamos um nut,
+
+131
+00:09:38.260 --> 00:09:40.500
+que é o empurrãozinho.
+
+132
+00:09:41.360 --> 00:09:44.320
+que é um conteúdo de texto, que
+
+133
+00:09:45.690 --> 00:09:49.270
+é justamente para forçar a barra com a LLM. Olha, sua resposta não teve conteúdo.
+
+134
+00:09:51.340 --> 00:09:54.560
+Por favor, tente novamente e forneça uma resposta clara.
+
+135
+00:09:54.660 --> 00:09:56.920
+Um incentivo para que ele faça isso. Então,
+
+136
+00:09:56.980 --> 00:09:59.160
+nós grudamos isso como uma mensagem.
+
+137
+00:09:59.220 --> 00:10:03.000
+Porque não adianta nada a gente tentar, ficar tentando novamente.
+
+138
+00:10:03.640 --> 00:10:09.980
+A LLM vai retornar, tem uma chance muito grande dela retornar o mesmo resultado. Ok.
+
+139
+00:10:10.780 --> 00:10:17.560
+Então, nós vamos pegar... o modelo de LLM do contexto de invocação,
+
+140
+00:10:17.660 --> 00:10:19.100
+porque se a gente pega o agente,
+
+141
+00:10:19.120 --> 00:10:25.960
+esse canonical model, a gente vai pegar o Gemini 2.5 Flash, que
+
+142
+00:10:27.650 --> 00:10:29.370
+nós vamos fazer a chamada direta.
+
+143
+00:10:30.080 --> 00:10:34.780
+E aí eu tenho a parte de retries, que coloquei aqui um max de 5,
+
+144
+00:10:35.020 --> 00:10:38.590
+enfim, você pode definir qual número que você quiser.
+
+145
+00:10:39.200 --> 00:10:46.010
+Então vai de 1 até 5. Aí vai mostrar um logger. Dessa resposta e das retentativas.
+
+146
+00:10:47.160 --> 00:10:52.660
+Então, nós tentamos fazer o LLM generateContentAsync. Então,
+
+147
+00:10:52.700 --> 00:10:57.120
+aqui nós estamos fazendo a chamada direta, desabilitando o modo stream,
+
+148
+00:10:57.360 --> 00:11:01.780
+para pegar a resposta de uma vez. Então, uma vez que nós tenhamos a resposta,
+
+149
+00:11:02.080 --> 00:11:06.480
+se a resposta não for none, se não for vazia, senão ele vai retentando,
+
+150
+00:11:06.500 --> 00:11:10.520
+a ideia é justamente essa. Então, depois que nós fizemos tudo isso aqui,
+
+151
+00:11:11.630 --> 00:11:14.570
+Se eu tiver uma resposta com o conteúdo,
+
+152
+00:11:15.130 --> 00:11:16.450
+nós estamos olhando aqui, né?
+
+153
+00:11:16.630 --> 00:11:21.450
+Ou se não tiver error code, retornamos essa resposta. Ah,
+
+154
+00:11:21.630 --> 00:11:26.100
+esgotou o meu retry. Então, a gente vai informar.
+
+155
+00:11:26.100 --> 00:11:30.420
+Aqui nós estamos fazendo esse retorno do LLM response,
+
+156
+00:11:30.700 --> 00:11:34.780
+que é o retorno como se fosse do modo. Tive um problema técnico,
+
+157
+00:11:34.800 --> 00:11:37.620
+eu concluí essa tarefa. Pode reenviar sua mensagem,
+
+158
+00:11:37.640 --> 00:11:41.020
+por favor? Então, nós estamos depois do before.
+
+159
+00:11:42.640 --> 00:11:47.860
+melhor, depois do after model, então eu consigo transformar a request que está indo,
+
+160
+00:11:48.060 --> 00:11:51.640
+quanto transformar a response, reescrever ela totalmente,
+
+161
+00:11:51.820 --> 00:11:53.940
+ou fazer alguma mudança precisa.
+
+162
+00:11:54.640 --> 00:12:00.800
+E aí, esse after agent callback serve apenas para poder fazer a limpeza, porque
+
+163
+00:12:02.650 --> 00:12:06.430
+pode ser que o hook não seja executado com sucesso,
+
+164
+00:12:06.430 --> 00:12:08.070
+se o hook não seja executado aqui,
+
+165
+00:12:08.250 --> 00:12:12.550
+e aí eu vou recebendo solicitações, então isso aqui serve como um...
+
+166
+00:12:12.790 --> 00:12:14.490
+uma válvula de escape para limpeza.
+
+167
+00:12:14.550 --> 00:12:17.930
+Ele faz ali o pop apenas para poder fazer a remoção.
+
+168
+00:12:18.430 --> 00:12:21.650
+Aqui eu poderia até colocar um return none,
+
+169
+00:12:21.810 --> 00:12:26.130
+mas acaba sendo retornado none se eu não colocar nada também.
+
+170
+00:12:26.650 --> 00:12:29.650
+O after agent callback também eu consigo,
+
+171
+00:12:29.910 --> 00:12:34.830
+nesse caso aqui eu não estou interferindo diretamente na LLM, mas
+
+172
+00:12:36.590 --> 00:12:41.240
+depois que ele acontece, eu consigo ter um novo conteúdo.
+
+173
+00:12:42.290 --> 00:12:44.530
+Eu posso avaliar o que foi feito ali.
+
+174
+00:12:44.990 --> 00:12:48.510
+e poderia controlar qual é a resposta final que vai para o usuário.
+
+175
+00:12:48.630 --> 00:12:50.910
+Eu fiquei tentando algumas vezes até conseguir,
+
+176
+00:12:51.110 --> 00:12:55.610
+porque tem alguma hora do dia que esse erro nem acontece.
+
+177
+00:12:55.970 --> 00:12:58.930
+Então, acabei mudando o modelo para o Gemini 2
+
+178
+00:12:58.930 --> 00:13:03.570
+.5 Flashlight e depois de alguns minutos deu certo.
+
+179
+00:13:03.770 --> 00:13:07.590
+Então, veja só, tem um warning aqui com o agent na linha 163.
+
+180
+00:13:08.190 --> 00:13:11.550
+Resposta vazia, retry 1 de 5. Aí depois a coisa...
+
+181
+00:13:11.970 --> 00:13:14.690
+acabou acontecendo. Então eu fiz essa mudança aqui.
+
+182
+00:13:15.310 --> 00:13:22.090
+Então isso é muito comum de usarmos vários hooks em conjunto para dar consistência
+
+183
+00:13:22.090 --> 00:13:25.650
+a um comportamento que nós queremos alterar ou
+
+184
+00:13:25.650 --> 00:13:28.130
+fazer no meio do processamento do turno.
+
+185
+00:13:28.210 --> 00:13:31.430
+Ou às vezes nós podemos usar o
+
+186
+00:13:32.000 --> 00:13:34.000
+hook para um comportamento específico.
+
+187
+00:13:34.000 --> 00:13:37.700
+Tem vezes que diante de alguma coisa que acontece,
+
+188
+00:13:38.020 --> 00:13:39.760
+não, não vai nem lá para o modelo.
+
+189
+00:13:40.620 --> 00:13:42.060
+Então nós podemos usar
+
+190
+00:13:43.150 --> 00:13:47.460
+o before model callback, ah, verifiquei alguma coisa,
+
+191
+00:13:47.620 --> 00:13:52.720
+já faço o LLM response como nós vimos que ele pode ser montado.
+
+192
+00:13:52.820 --> 00:13:55.160
+Então nem vai lá para o LLM e já retorna o resultado.
+
+193
+00:13:55.560 --> 00:14:01.880
+Então nós capturamos todos esses comportamentos e podemos fazer
+
+194
+00:14:01.880 --> 00:14:05.180
+qualquer tipo de transformação e processamento no meio desse processo.
+

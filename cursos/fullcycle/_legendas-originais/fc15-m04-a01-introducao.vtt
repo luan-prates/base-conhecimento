@@ -1,0 +1,618 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:04.630
+Fala pessoal, voltamos aqui com o módulo 3 para a gente
+
+2
+00:00:04.630 --> 00:00:09.970
+Falar um pouco de monitoramento e observabilidade assistidos por AI.
+
+3
+00:00:10.450 --> 00:00:14.050
+Então a gente vai conseguir gerar alguns prompts aqui,
+
+4
+00:00:14.110 --> 00:00:20.290
+gerar alguns arquivos para a gente colocar dentro do nosso app. E além disso,
+
+5
+00:00:20.370 --> 00:00:22.230
+vamos fazer o uso de MCP
+
+6
+00:00:22.230 --> 00:00:28.090
+e algumas ferramentas de observabilidade para conectar.
+
+7
+00:00:28.630 --> 00:00:32.630
+Dentro da nossa interface de LLM e conseguir fazer
+
+8
+00:00:32.630 --> 00:00:39.050
+a observabilidade dos nossos serviços através do uso do LLM. Então,
+
+9
+00:00:39.090 --> 00:00:40.970
+no primeiro módulo, a gente fez a fundação ali,
+
+10
+00:00:41.090 --> 00:00:47.310
+a gente construiu alguns arquivos para subir os serviços localmente. No segundo,
+
+11
+00:00:47.390 --> 00:00:50.010
+a gente falou um pouquinho ali de CICD e segurança
+
+12
+00:00:50.010 --> 00:00:52.530
+para subir os arquivos através de uma esteira.
+
+13
+00:00:52.570 --> 00:00:55.330
+Os arquivos são os serviços através de uma esteira,
+
+14
+00:00:55.330 --> 00:00:56.890
+os arquivos que a gente criou do módulo 1.
+
+15
+00:00:57.430 --> 00:01:01.470
+E agora, no módulo 3, a gente vai falar um pouco de monitoramento.
+
+16
+00:01:02.210 --> 00:01:06.210
+Então, vamos conseguir monitorar onde tem essa aplicação,
+
+17
+00:01:06.450 --> 00:01:08.650
+onde ela está lenta, se ela está caindo,
+
+18
+00:01:08.810 --> 00:01:13.290
+quais endpoints estão com mais erros, qual é a latência e assim por diante.
+
+19
+00:01:13.490 --> 00:01:16.810
+Então, sem o monitoramento, a gente fica operando no escuro.
+
+20
+00:01:16.890 --> 00:01:18.570
+Com o monitoramento e observabilidade,
+
+21
+00:01:18.590 --> 00:01:20.990
+a gente consegue entender como que está acontecendo.
+
+22
+00:01:21.510 --> 00:01:25.450
+E, como já disse, vamos conseguir fazer isso com linguagem natural, tá bom?
+
+23
+00:01:26.190 --> 00:01:30.570
+Então, vamos cobrir três camadas aí nesse módulo.
+
+24
+00:01:30.810 --> 00:01:33.390
+A gente vai falar um pouco sobre SLI,
+
+25
+00:01:33.390 --> 00:01:36.710
+SLO e SLA, e o erro e erro budget,
+
+26
+00:01:36.990 --> 00:01:40.870
+e os quatro golden signals do SRE,
+
+27
+00:01:41.070 --> 00:01:46.950
+e depois a implementação com o OpenTelemetry e algumas consultas conversacionais, ok?
+
+28
+00:01:48.030 --> 00:01:49.450
+Passando aqui para o próximo slide,
+
+29
+00:01:49.650 --> 00:01:55.820
+a gente vai falar das ferramentas que a gente vai trabalhar nesse módulo. Beleza?
+
+30
+00:01:56.520 --> 00:01:58.720
+Antes da gente trabalhar aí nos conceitos,
+
+31
+00:01:58.820 --> 00:02:01.620
+vamos falar um pouquinho aqui. Uma que vocês já conhecem,
+
+32
+00:02:01.640 --> 00:02:05.180
+que é o Open Code Go, que eu venho falando aí desde o início das nossas aulas.
+
+33
+00:02:05.780 --> 00:02:08.760
+A gente já usou no módulo 1, já usou no módulo 2,
+
+34
+00:02:08.880 --> 00:02:10.740
+e agora a gente vai usar aqui no módulo 3 também,
+
+35
+00:02:10.880 --> 00:02:14.400
+para gerar os nossos artefatos com o LLM. Ok?
+
+36
+00:02:15.160 --> 00:02:16.520
+Vamos usar o LM Studio.
+
+37
+00:02:17.100 --> 00:02:19.920
+A gente já usou no módulo anterior para fazer algumas coisas.
+
+38
+00:02:20.020 --> 00:02:24.280
+Vamos continuar usando ele aqui para fazer algumas consultas,
+
+39
+00:02:24.280 --> 00:02:26.340
+algumas conversas com o LLM de maneira local.
+
+40
+00:02:26.940 --> 00:02:33.560
+Como eu já disse, se vocês tiverem conta OpenAI, outra conta da Anthropic, etc.,
+
+41
+00:02:33.560 --> 00:02:35.480
+podem se conectar através desse também.
+
+42
+00:02:35.640 --> 00:02:40.200
+Estou usando aqui um local para demonstrar para vocês.
+
+43
+00:02:41.140 --> 00:02:45.820
+Agora, mais uma ferramenta nova que a gente vai trabalhar aqui é o OpenMBI.
+
+44
+00:02:46.300 --> 00:02:51.460
+O Open Web UI vai ser a nossa interface para conversação via MCP.
+
+45
+00:02:52.340 --> 00:02:55.640
+Ao invés de a gente consultar usando o Open Code,
+
+46
+00:02:55.900 --> 00:02:59.080
+nós vamos ter uma interface agora no estilo ChatGPT,
+
+47
+00:02:59.280 --> 00:03:03.620
+onde a gente consegue conversar com os nossos serviços via linguagem natural,
+
+48
+00:03:04.120 --> 00:03:07.040
+ver quais os serviços que estão dentro do Kubernetes,
+
+49
+00:03:07.520 --> 00:03:11.220
+quais são os logs deles e assim por diante.
+
+50
+00:03:11.840 --> 00:03:14.700
+No lado da observabilidade tradicional.
+
+51
+00:03:15.420 --> 00:03:19.740
+Temos uma stack com OpenTelemetry, Collector, Prometheus,
+
+52
+00:03:19.960 --> 00:03:23.040
+Tempo, Loki e o Grafana. Ok?
+
+53
+00:03:23.180 --> 00:03:26.020
+O Grafana a gente vai ver os gráficos ali dos nossos serviços, etc.
+
+54
+00:03:26.680 --> 00:03:29.260
+No OTSDK a gente vai instrumentar a nossa aplicação.
+
+55
+00:03:29.480 --> 00:03:32.740
+Então a gente vai usar o OpenCollector para instrumentar.
+
+56
+00:03:33.260 --> 00:03:37.500
+O collector, que vai rodar através de um serviço, vai rotear os dados, ou seja,
+
+57
+00:03:37.520 --> 00:03:39.660
+ele vai pegar esses dados e vai
+
+58
+00:03:39.660 --> 00:03:44.880
+entregar nos três backends que armazenam as métricas,
+
+59
+00:03:44.880 --> 00:03:51.320
+os traces e os logs, respectivamente. Ou seja, as métricas vão ficar no Prometheus,
+
+60
+00:03:51.540 --> 00:03:55.860
+os traces vão ficar no Tempo e os logs no Loki.
+
+61
+00:03:56.620 --> 00:04:02.200
+O Grafana unifica tudo e coloca isso em dashboards onde a gente consegue ver.
+
+62
+00:04:02.510 --> 00:04:04.250
+Então a gente vai ter três backends,
+
+63
+00:04:04.330 --> 00:04:08.110
+a gente vai ter a instrumentação através do OpenTelemetry,
+
+64
+00:04:08.170 --> 00:04:11.030
+que vai mandar isso para um coletor OpenTelemetry,
+
+65
+00:04:11.090 --> 00:04:14.370
+o coletor OpenTelemetry vai mandar isso para o Prometheus,
+
+66
+00:04:14.550 --> 00:04:17.010
+para o Tempo e para o Loki, e o Grafana,
+
+67
+00:04:17.070 --> 00:04:20.490
+a gente vai conseguir visualizar isso tudo através de dashboards,
+
+68
+00:04:20.650 --> 00:04:22.910
+etc. Então vai funcionar mais ou menos assim.
+
+69
+00:04:23.590 --> 00:04:27.290
+E a observabilidade GI,
+
+70
+00:04:27.510 --> 00:04:31.190
+a gente vai usar um pouco de LengthFuse, tá bom?
+
+71
+00:04:32.730 --> 00:04:35.510
+O OpenMBY, que eu já falei anteriormente,
+
+72
+00:04:35.510 --> 00:04:40.640
+vai mandar os logs do que está
+
+73
+00:04:40.640 --> 00:04:43.360
+acontecendo com o nosso chat para o LingFuse.
+
+74
+00:04:43.960 --> 00:04:46.120
+Então, chamada de MCP,
+
+75
+00:04:46.320 --> 00:04:52.570
+os prompts gerados e assim por diante.
+
+76
+00:04:52.570 --> 00:04:55.210
+Vai ser tudo documentado dentro do LingFuse e a gente
+
+77
+00:04:55.210 --> 00:04:58.390
+vai conseguir rastrear isso de ponta a ponta.
+
+78
+00:04:58.510 --> 00:05:01.130
+E a infraestrutura a gente continua aí.
+
+79
+00:05:01.420 --> 00:05:06.280
+Com o Kubernetes local, com o K3D, e toda essa stack que eu falei de Prometheus,
+
+80
+00:05:06.300 --> 00:05:11.540
+Tempo, Loki, etc., a gente poderia também subir no K3D, se vocês quiserem,
+
+81
+00:05:11.540 --> 00:05:15.260
+fica um desafio aí para vocês, mas eu vou subir aqui no Docker Compose,
+
+82
+00:05:15.340 --> 00:05:17.800
+só para a gente ganhar um pouco de tempo aqui.
+
+83
+00:05:18.200 --> 00:05:19.440
+Então eu não vou instrumentar,
+
+84
+00:05:19.440 --> 00:05:24.580
+não vou criar pipelines para a gente instrumentar essa parte.
+
+85
+00:05:24.720 --> 00:05:28.060
+Eu vou subir em Docker Compose, mas fica o desafio para vocês,
+
+86
+00:05:28.120 --> 00:05:30.840
+se vocês quiserem subir dentro do cluster Kubernetes,
+
+87
+00:05:31.000 --> 00:05:35.380
+é super legal também e vocês podem testar o K3D internamente.
+
+88
+00:05:36.820 --> 00:05:39.120
+Nesse módulo a gente vai contar com três demos,
+
+89
+00:05:39.360 --> 00:05:44.820
+então a gente vai ter a demo para gerar a instrumentação do OpenTelemetry Hotel.
+
+90
+00:05:45.310 --> 00:05:47.990
+Beleza? A gente vai gerar um prompt e um código.
+
+91
+00:05:48.590 --> 00:05:52.870
+Ok? A gente vai gerar também dentro da nossa aplicação,
+
+92
+00:05:52.890 --> 00:05:56.310
+vamos gerar um workflow ali que vai fazer os testes
+
+93
+00:05:56.310 --> 00:06:00.950
+do OpenTelemetry quanto a gente subir na pipeline do nosso serviço.
+
+94
+00:06:01.030 --> 00:06:02.930
+Então a gente sobe a pipeline do serviço e ele vai
+
+95
+00:06:02.930 --> 00:06:05.550
+fazer alguns testes ali se o OpenTelemetry está de pé. Ok?
+
+96
+00:06:06.590 --> 00:06:10.870
+Teremos um troubleshoot conversacional com MCP mais linguagem natural, NL,
+
+97
+00:06:10.930 --> 00:06:14.670
+que está descrito ali, e uma observabilidade com LingFuseFilter,
+
+98
+00:06:14.950 --> 00:06:20.690
+que vai fazer o envio das informações para o LingFuse do Open Webinar.
+
+99
+00:06:20.970 --> 00:06:22.490
+Falei sistema errado aqui.
+
+100
+00:06:23.010 --> 00:06:26.130
+Então vamos lá. Começando aqui para a parte de SLI,
+
+101
+00:06:26.150 --> 00:06:29.350
+SLI e SLA, a gente vai falar de algumas definições aqui,
+
+102
+00:06:29.430 --> 00:06:31.650
+só para a gente fazer o alinhamento.
+
+103
+00:06:31.790 --> 00:06:35.670
+Por que esses três conceitos são a base de tudo que vamos falar nesse módulo?
+
+104
+00:06:35.970 --> 00:06:41.020
+O Google SRE... que fez as definições de SRE, etc.,
+
+105
+00:06:41.020 --> 00:06:44.340
+define três camadas que precisam estar claras na cabeça
+
+106
+00:06:44.340 --> 00:06:47.720
+de todo o profissional que mexe com SRE.
+
+107
+00:06:47.940 --> 00:06:51.300
+Primeiro é o SLI, que é o Service Level Indicator.
+
+108
+00:06:52.120 --> 00:06:57.620
+Imagine que o SLI é como uma medida bruta, um indicador quantitativo do serviço.
+
+109
+00:06:57.680 --> 00:07:02.780
+É o número que diz como as coisas estão. Então, basicamente,
+
+110
+00:07:02.880 --> 00:07:07.340
+por exemplo... A latência de resposta das nossas APIs,
+
+111
+00:07:07.720 --> 00:07:11.100
+a taxa de erro de 500 dela é o número
+
+112
+00:07:11.100 --> 00:07:14.080
+de request por segundo que o sistema consegue processar.
+
+113
+00:07:14.500 --> 00:07:19.100
+O SLI não julga, ele só mede.
+
+114
+00:07:19.860 --> 00:07:24.700
+É um termômetro para saber se essa
+
+115
+00:07:24.700 --> 00:07:27.140
+quantidade de erro versus a quantidade de...
+
+116
+00:07:27.870 --> 00:07:31.770
+de chamadas está ok. A gente consegue tirar o erro,
+
+117
+00:07:31.830 --> 00:07:38.450
+o erro limite disso aí. Ok? O SLO é o Service Level Objective.
+
+118
+00:07:39.530 --> 00:07:43.910
+Basicamente é o julgamento do SLI. Então ali é um objetivo. Por exemplo,
+
+119
+00:07:43.910 --> 00:07:45.970
+eu quero que a minha aplicação ela
+
+120
+00:07:45.970 --> 00:07:51.770
+tenha uma disponibilidade de mais que 99 ,95%.
+
+121
+00:07:51.770 --> 00:07:57.780
+Então o SLO é onde a gente vai definir qual que é a métrica,
+
+122
+00:07:57.820 --> 00:08:01.300
+a meta do time daquela aplicação ficar online,
+
+123
+00:08:01.620 --> 00:08:07.320
+ok? Então, a gente define isso no SLO, beleza? Então, basicamente,
+
+124
+00:08:07.320 --> 00:08:09.380
+se a disponibilidade
+
+125
+00:08:09.380 --> 00:08:15.900
+do SLI for 99%,
+
+126
+00:08:15.900 --> 00:08:17.600
+a gente não consegue bater o SLO.
+
+127
+00:08:17.700 --> 00:08:22.360
+Então, acaba que a gente perde a meta do mês, sei lá,
+
+128
+00:08:22.380 --> 00:08:24.460
+a gente pode definir por mês, por semana, por sei lá.
+
+129
+00:08:25.050 --> 00:08:26.390
+Acho que faz mais sentido por mês, né?
+
+130
+00:08:26.590 --> 00:08:30.310
+Então a gente pode definir por mês aí. Então a chave é,
+
+131
+00:08:30.370 --> 00:08:34.430
+o SLO é uma definição interna. Então o Steam está dizendo,
+
+132
+00:08:34.650 --> 00:08:36.210
+esse é o nosso padrão de qualidade.
+
+133
+00:08:36.350 --> 00:08:38.930
+Se violado, precisa de uma ação, ok?
+
+134
+00:08:39.130 --> 00:08:42.830
+Então o SLO vai definir o objetivo ali do Service Level,
+
+135
+00:08:43.090 --> 00:08:49.650
+beleza? E o SLO, que é para externo. Então é o Service Level Agreement.
+
+136
+00:08:50.090 --> 00:08:53.050
+É o contrato com o cliente. Se você tem um serviço,
+
+137
+00:08:53.340 --> 00:08:55.900
+que é disponibilizado para cliente,
+
+138
+00:08:55.900 --> 00:08:59.900
+você vai definir um SLA para ele e vai falar,
+
+139
+00:08:59.920 --> 00:09:03.780
+nossos serviços ficam uptime 99
+
+140
+00:09:03.780 --> 00:09:07.100
+,9 % das vezes do tempo.
+
+141
+00:09:07.540 --> 00:09:10.780
+Então, se acontecer alguma coisa, tem alguma penalidade,
+
+142
+00:09:10.780 --> 00:09:14.000
+algum crédito financeiro e assim por diante. Se vocês notarem,
+
+143
+00:09:14.100 --> 00:09:20.500
+se vocês dão uma pesquisada na AWS, a disponibilidade da AWS hoje é 99 ,99999%.
+
+144
+00:09:21.230 --> 00:09:27.370
+Então, a gente tem um SLA muito agressivo. Então, SLA interno, o objetivo interno,
+
+145
+00:09:27.370 --> 00:09:32.070
+vocês têm que manter esses serviços tanto tempo de pé, beleza?
+
+146
+00:09:32.210 --> 00:09:35.110
+E o SLA é para clientes, ok?
+
+147
+00:09:35.230 --> 00:09:41.250
+A gente vai definir que os serviços ficam esse determinado tempo de pé,
+
+148
+00:09:41.370 --> 00:09:43.550
+sem haver falhas, ok?
+
+149
+00:09:44.090 --> 00:09:49.840
+SLI médio, SLA é a meta e SLA é o contrato.
+
+150
+00:09:50.040 --> 00:09:52.480
+Contrato com os nossos clientes, tá?
+
+151
+00:09:52.780 --> 00:09:56.780
+A GNI vai ajudar a gente a definir e mapear o SLA e o SLA automaticamente,
+
+152
+00:09:56.940 --> 00:09:59.460
+ok? Como a gente está falando só de serviços internos aqui,
+
+153
+00:09:59.540 --> 00:10:00.680
+a gente não vai falar de SLA,
+
+154
+00:10:00.820 --> 00:10:04.200
+mas ele vai ajudar a gente a definir ambos aqui, beleza?
+

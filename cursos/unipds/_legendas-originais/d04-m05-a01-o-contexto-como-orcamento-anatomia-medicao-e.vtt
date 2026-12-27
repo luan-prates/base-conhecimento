@@ -1,0 +1,919 @@
+WEBVTT
+
+00:00:08.400 --> 00:00:11.040
+Bom pessoal, ali no Ops Pilot então agora
+
+00:00:11.040 --> 00:00:12.799
+a gente criou 1 pequeno problema que é
+
+00:00:12.799 --> 00:00:15.414
+o seguinte quando esse turno vai ficando maior
+
+00:00:15.414 --> 00:00:17.574
+nessas conversas vão ficando maiores a gente vai
+
+00:00:17.574 --> 00:00:20.375
+ter 1 contexto muito grande ele com aquela
+
+00:00:20.375 --> 00:00:23.814
+questão do contexto Então a nossa conversa com
+
+00:00:23.814 --> 00:00:26.699
+a gente vai gerando mais memórias e quanto
+
+00:00:26.699 --> 00:00:28.300
+mais memórias que ele tem para ler e
+
+00:00:28.300 --> 00:00:32.720
+tudo pode acabar gerando mais gasto de tokens
+
+00:00:33.020 --> 00:00:35.820
+então eu e o cloud fizemos aqui para
+
+00:00:35.820 --> 00:00:39.120
+vocês 1 super script que depois eu vou
+
+00:00:39.180 --> 00:00:41.045
+deixar no projeto lá não precisa rodar ele
+
+00:00:41.045 --> 00:00:42.565
+tá pessoal eu até recomendo que vocês não
+
+00:00:42.565 --> 00:00:44.405
+rodem deixa só o meu rodando porque senão
+
+00:00:44.405 --> 00:00:46.085
+vai gastar token de vocês vocês podem ver
+
+00:00:46.085 --> 00:00:47.685
+ele aqui eu executei ele eu vou executar
+
+00:00:47.685 --> 00:00:50.585
+de novo ele vai simular 1 conversa longa
+
+00:00:50.805 --> 00:00:53.045
+para o nosso plantão ele vai tendo 1
+
+00:00:53.045 --> 00:00:55.489
+gasto de ele está executando ali olha só
+
+00:00:55.489 --> 00:00:57.970
+o turno 1 aqui foi 8 tokens, pra
+
+00:00:57.970 --> 00:01:01.489
+resposta foi 94 tokens, turno 2 aqui, total
+
+00:01:01.489 --> 00:01:03.890
+do turno foi 102 tokens que gastou, aqui
+
+00:01:03.890 --> 00:01:06.210
+mesma coisa, que ele gastou 1 pouquinho menos,
+
+00:01:06.210 --> 00:01:08.130
+gastou 89, e vou deixar ele rodando 1
+
+00:01:08.130 --> 00:01:10.954
+pouquinho ali, deixa ele rodar 1 pouquinho mas
+
+00:01:10.954 --> 00:01:12.795
+só para a gente entender a gente vai
+
+00:01:12.795 --> 00:01:15.115
+precisar agora fazer 1 questão que a gente
+
+00:01:15.115 --> 00:01:18.954
+chama de gerenciamento de contexto tá ó aqui
+
+00:01:18.954 --> 00:01:22.174
+ó os contextos crescendo tá vendo ó 125
+
+00:01:22.620 --> 00:01:24.380
+e vai eu vou parar porque eu também
+
+00:01:24.380 --> 00:01:26.140
+não quero gastar tudo no meu ó freeze
+
+00:01:26.140 --> 00:01:29.360
+do deploy terminei plantão já foi aqui ó
+
+00:01:29.420 --> 00:01:31.500
+112 e ele vai gente vai gastando muito
+
+00:01:31.500 --> 00:01:33.660
+aqui então eu vou matar esse script não
+
+00:01:33.660 --> 00:01:36.060
+vou deixar ele ficar rodando e vamos ajustar
+
+00:01:36.060 --> 00:01:40.135
+isso aqui vamos entender o vamos entender aqui
+
+00:01:41.235 --> 00:01:43.635
+o vocabulário Então a gente tem 1 contexto
+
+00:01:43.635 --> 00:01:45.975
+ativo que é tudo que o modelo enxerga
+
+00:01:46.115 --> 00:01:49.075
+numa chamada então é a soma daquilo que
+
+00:01:49.075 --> 00:01:52.755
+você montou e enviou então no isso vem
+
+00:01:52.755 --> 00:01:56.189
+de 5 fontes diferentes e a gente precisa
+
+00:01:56.810 --> 00:02:00.330
+administrar esse esse recurso a gente tem System
+
+00:02:00.330 --> 00:02:03.049
+pronto fixo a gente tem as memórias do
+
+00:02:03.049 --> 00:02:05.290
+usuário a gente tem o recal a gente
+
+00:02:05.290 --> 00:02:07.265
+tem o histórico da conversa então a gente
+
+00:02:07.265 --> 00:02:10.065
+vai tendo você entendeu vai crescendo ali né
+
+00:02:10.065 --> 00:02:12.545
+a gente tem a definições das tubos ela
+
+00:02:12.545 --> 00:02:14.785
+é fixa mas ela tem em toda chamada
+
+00:02:14.785 --> 00:02:16.885
+isso acontece e a gente tem a mensagem
+
+00:02:16.945 --> 00:02:20.100
+atual tudo isso somado são 5 fontes que
+
+00:02:20.100 --> 00:02:22.260
+acontecem tá se a gente usa a estratégia
+
+00:02:22.260 --> 00:02:24.420
+de react ainda tem 1 parcela Extra que
+
+00:02:24.420 --> 00:02:27.000
+são as observações da tu que acumula dentro
+
+00:02:27.060 --> 00:02:28.740
+de 1 de 1 episódio ali que tá
+
+00:02:28.740 --> 00:02:31.380
+acontecendo então a gente falou de context hot
+
+00:02:31.380 --> 00:02:34.284
+na na 1 das primeiras aulas só que
+
+00:02:34.284 --> 00:02:36.605
+do lado de quem tava usando né só
+
+00:02:36.605 --> 00:02:38.525
+que agora a gente tem que fazer 1
+
+00:02:38.525 --> 00:02:41.004
+mecanismo similar aqui para a gente impedir e
+
+00:02:41.004 --> 00:02:43.245
+isso polua a nossa aplicação e gaste mais
+
+00:02:43.245 --> 00:02:45.885
+tokens do que deveria quanto mais contexto vamos
+
+00:02:45.885 --> 00:02:49.650
+lembrar a quanto não só contexto né quanto
+
+00:02:49.650 --> 00:02:52.770
+mais coisa a gente precisa entender mais fontes
+
+00:02:52.770 --> 00:02:56.370
+ele acaba pesquisando a gente dilui o a
+
+00:02:56.370 --> 00:02:59.750
+atenção dele então quanto mais token tem no
+
+00:03:00.450 --> 00:03:03.974
+contexto menos peso relativo cada 1 deles acaba
+
+00:03:03.974 --> 00:03:05.815
+recebendo né não é assim ah porque eu
+
+00:03:05.815 --> 00:03:07.655
+tô consumindo mais token vai ser melhor nem
+
+00:03:07.655 --> 00:03:09.894
+sempre na verdade consumindo token ele não quer
+
+00:03:09.894 --> 00:03:12.055
+dizer que ele tá pensando mais e que
+
+00:03:12.055 --> 00:03:14.215
+aquela resposta vai ser boa ele está realmente
+
+00:03:14.215 --> 00:03:16.940
+gastando mais tokens para pensar só que você
+
+00:03:16.940 --> 00:03:18.299
+diluiu a atenção dele é como se eu
+
+00:03:18.299 --> 00:03:21.019
+tivesse tentando gravar esse vídeo e ler 1
+
+00:03:21.019 --> 00:03:22.459
+livro que tá ali atrás de mim na
+
+00:03:22.459 --> 00:03:24.700
+estante então não vai dar certo então essa
+
+00:03:24.700 --> 00:03:27.019
+informação né que a gente quer manter nele
+
+00:03:27.019 --> 00:03:29.440
+é crucial que a gente tem o que
+
+00:03:29.875 --> 00:03:34.355
+entender que o contexto gigante ele ele vai
+
+00:03:34.355 --> 00:03:36.195
+ser ignorado Em algum momento então é o
+
+00:03:36.195 --> 00:03:37.715
+Lost em damidol no meio do caminho ele
+
+00:03:37.715 --> 00:03:41.155
+vai perder alguma coisa então contexto demais ele
+
+00:03:41.155 --> 00:03:44.250
+é caro e produz respostas piores então a
+
+00:03:44.250 --> 00:03:47.930
+gente precisa aprender a administrar isso aqui não
+
+00:03:47.930 --> 00:03:50.170
+só como 1 forma de economia para que
+
+00:03:50.170 --> 00:03:52.330
+a economia de tokens é muito importante mas
+
+00:03:52.330 --> 00:03:55.530
+a gente quer qualidade nas respostas o guia
+
+00:03:55.530 --> 00:03:57.855
+aqui vai ser cada token no contexto né
+
+00:03:57.855 --> 00:04:00.335
+precisa justificar a presença dele então a pergunta
+
+00:04:00.335 --> 00:04:02.255
+vai deixar de ser a pergunta aqui que
+
+00:04:02.255 --> 00:04:05.455
+que eu posso colocar aqui e vira por
+
+00:04:05.455 --> 00:04:07.455
+exemplo o que que essa requisição vai precisar
+
+00:04:07.455 --> 00:04:09.055
+né para a gente o que que a
+
+00:04:09.055 --> 00:04:11.459
+gente vai precisar gastar nessa request porque senão
+
+00:04:11.459 --> 00:04:13.879
+eu acabo gastando aquilo que eu não tenho
+
+00:04:13.940 --> 00:04:17.720
+então nós vamos descartar o que acabou envelhecendo
+
+00:04:18.019 --> 00:04:21.000
+mal a gente vai dar 1 por exemplo
+
+00:04:21.060 --> 00:04:23.380
+a gente vai fazer 1 costura do que
+
+00:04:23.380 --> 00:04:27.295
+quer relevante que é o stackinging eu não
+
+00:04:27.295 --> 00:04:29.215
+sei falar as palavras difícil tá e a
+
+00:04:29.215 --> 00:04:32.035
+gente vai medir o que tá acontecendo porque
+
+00:04:32.335 --> 00:04:34.975
+otimizar né sem medir o trabalho não existe
+
+00:04:34.975 --> 00:04:37.375
+né precisa medir o que tá acontecendo para
+
+00:04:37.375 --> 00:04:39.535
+a gente poder fazer 1 trabalho melhor então
+
+00:04:39.535 --> 00:04:42.410
+antes de otimizar e medir né O que
+
+00:04:42.410 --> 00:04:44.490
+a gente tem que fazer aqui é aprender
+
+00:04:44.490 --> 00:04:47.610
+que vai existir 2 medições ali para os
+
+00:04:47.610 --> 00:04:50.010
+tokens né com papéis diferentes a gente tem
+
+00:04:50.010 --> 00:04:51.770
+1 medição real que aqui vem da própria
+
+00:04:51.770 --> 00:04:53.770
+API tá então cada resposta vai trazer 1
+
+00:04:53.770 --> 00:04:56.495
+campo de use com os toques contados pelo
+
+00:04:56.495 --> 00:04:59.294
+tokenizador do próprio modelo ponto beleza e a
+
+00:04:59.294 --> 00:05:01.935
+gente tem 1 os valores estimados né a
+
+00:05:01.935 --> 00:05:04.335
+medição estimada ela serve para antes do envio
+
+00:05:04.335 --> 00:05:06.974
+então eu decido né o que eu quero
+
+00:05:06.974 --> 00:05:09.455
+cortar para eu não ficar perguntando para para
+
+00:05:09.455 --> 00:05:12.470
+api entendeu então por exemplo tem 1 heurística
+
+00:05:12.470 --> 00:05:13.830
+que fala que a gente gasta em volta
+
+00:05:13.830 --> 00:05:16.550
+de 4 caracteres por token entendeu 4 caracteres
+
+00:05:16.550 --> 00:05:17.830
+que fala é 1 token Então a gente
+
+00:05:17.830 --> 00:05:19.390
+tem que vai tentar trabalhar com isso para
+
+00:05:19.390 --> 00:05:22.330
+a gente fazer 1 estimativa antes de oficializar
+
+00:05:22.470 --> 00:05:24.310
+todas as chamadas Então o que eu vou
+
+00:05:24.310 --> 00:05:27.595
+fazer é voltar voltar para minha janela de
+
+00:05:27.595 --> 00:05:29.435
+agente e vou voltar vocês para ela também
+
+00:05:29.435 --> 00:05:32.315
+aqui pronto perfeito vou começar a janela nova
+
+00:05:32.315 --> 00:05:33.755
+aqui e aí eu vou falar para ele
+
+00:05:33.755 --> 00:05:35.915
+que vai ser o seguinte aqui a gente
+
+00:05:35.915 --> 00:05:40.100
+vai falar para ele ó instrumento medição de
+
+00:05:40.100 --> 00:05:47.380
+contexto então em s rccontext tokens.ts a gente
+
+00:05:47.380 --> 00:05:50.425
+quer que esse seja instrumentado com este mate
+
+00:05:50.425 --> 00:05:52.665
+tokens e a gente vai falar que em
+
+00:05:52.665 --> 00:05:55.945
+média 4 caracteres vai ser 4 caracteres público
+
+00:05:55.945 --> 00:06:00.824
+token e usage real do lang chain eu
+
+00:06:00.824 --> 00:06:08.340
+quero métricas do chat com real e Contextbreakdown
+
+00:06:09.240 --> 00:06:13.920
+e seja estimado por fontes, perfeito? E eu
+
+00:06:13.920 --> 00:06:18.080
+quero que conversa longa.sh que é o nome
+
+00:06:18.080 --> 00:06:24.705
+do nosso script imprima imprime o .pt tokens
+
+00:06:25.044 --> 00:06:30.085
+por turno e com testes. Vamos executar isso
+
+00:06:30.085 --> 00:06:32.245
+aqui, na verdade eu esqueci de 1 coisa,
+
+00:06:32.245 --> 00:06:34.860
+espera aí, volta aqui e eu não rodei
+
+00:06:35.560 --> 00:06:37.400
+o pode ser no mesmo prompt aqui tá
+
+00:06:37.400 --> 00:06:39.160
+não tem problema eu esqueci de rodar o
+
+00:06:39.160 --> 00:06:46.035
+barra espec kit ponto bom então aqui vai
+
+00:06:46.035 --> 00:06:51.015
+ser a mesma coisa, specific, plan e task,
+
+00:06:51.395 --> 00:06:53.315
+né? Então eu acho que eu vou rodar
+
+00:06:53.315 --> 00:06:55.075
+até 1 implemente. Então eu vou deixar ele
+
+00:06:55.075 --> 00:06:58.035
+rodando isso aqui, tá? Bom pessoal, ele terminou
+
+00:06:58.035 --> 00:07:00.115
+de implementar esse ajuste aqui do script e
+
+00:07:00.115 --> 00:07:02.090
+tudo mais. Eu vou rodar aqui para ele,
+
+00:07:02.090 --> 00:07:05.210
+ó, então do chat, xpost, eu quero perguntar
+
+00:07:05.210 --> 00:07:07.070
+para ele como está o plantão do usuário
+
+00:07:07.290 --> 00:07:09.770
+42, que sou eu, eu quero que ele
+
+00:07:09.770 --> 00:07:12.169
+olhe ali o prompt tokens, tá? E o
+
+00:07:12.169 --> 00:07:14.650
+Context breakdown. Então vamos dar 1 olhada aqui
+
+00:07:14.650 --> 00:07:16.430
+em como que ele vai trazer essa resposta,
+
+00:07:16.655 --> 00:07:20.575
+Beleza? Bom pessoal, ele rodou aqui, tá? E
+
+00:07:20.575 --> 00:07:22.895
+se vocês podem ver, o prompt tokens aqui
+
+00:07:22.895 --> 00:07:24.575
+que a gente já gastou foi no caso
+
+00:07:24.575 --> 00:07:28.655
+do meu usuário, 13007 e 51, quantos aqui
+
+00:07:28.655 --> 00:07:30.495
+foi do sistema, quanto foram em Memories e
+
+00:07:30.495 --> 00:07:35.300
+quanto foi em messages, tá? Então, esta parte
+
+00:07:35.300 --> 00:07:38.100
+aqui mediu corretamente o que a gente queria
+
+00:07:38.100 --> 00:07:40.419
+e agora que a gente pode olhar, por
+
+00:07:40.419 --> 00:07:42.340
+exemplo, como que a gente vai fazer 1
+
+00:07:42.340 --> 00:07:44.340
+aqui, entendeu? Como que a gente faz 1
+
+00:07:44.340 --> 00:07:46.474
+corte. A gente tem ali 1 janela de
+
+00:07:46.474 --> 00:07:49.595
+12 mensagens beleza não tá sendo respeitada aqui
+
+00:07:49.595 --> 00:07:51.595
+por enquanto só as últimas mensagens que vão
+
+00:07:51.595 --> 00:07:53.594
+entrar isso já é 1 boa forma de
+
+00:07:53.594 --> 00:07:56.395
+fazer o prunning a gente tem 1 problema
+
+00:07:56.395 --> 00:07:58.839
+né se o turno 3 lá daquele que
+
+00:07:58.839 --> 00:08:01.560
+ele vai ficar executando né o time decidiu
+
+00:08:01.560 --> 00:08:04.120
+que o Freeze de deplois termina em 15
+
+00:08:04.120 --> 00:08:07.560
+né no dia 15 no turno 20 isso
+
+00:08:07.560 --> 00:08:09.720
+já não existe mais né ou a gente
+
+00:08:09.720 --> 00:08:11.979
+pode sugerir 1 deploy no meio do freezer
+
+00:08:12.440 --> 00:08:14.155
+entendeu então a gente tem que fazer 1
+
+00:08:14.155 --> 00:08:17.155
+sumarização disso que tá acontecendo quando a conversa
+
+00:08:17.155 --> 00:08:19.915
+passa de 1 limite a conversa antiga vira
+
+00:08:19.915 --> 00:08:22.235
+1 resumo entendeu de novo vamos lá vai
+
+00:08:22.235 --> 00:08:23.595
+ficar 1 pouco mais caro se a gente
+
+00:08:23.595 --> 00:08:25.275
+está cortando as mensagens você tá falando cara
+
+00:08:25.275 --> 00:08:27.820
+você só pode ler 2 mensagens né de
+
+00:08:27.820 --> 00:08:30.780
+contexto o que que acontece exatamente se na
+
+00:08:30.780 --> 00:08:34.620
+10º 3º mensagem ali ou tipo a gente
+
+00:08:34.620 --> 00:08:37.179
+ele começou a esquecer coisas muito importantes então
+
+00:08:37.179 --> 00:08:39.419
+ele tem que ter 1 sumalização Para justamente
+
+00:08:39.419 --> 00:08:41.385
+para não acontecer isso entendeu Ah o deploy
+
+00:08:41.385 --> 00:08:42.665
+não vai ser mais no dia 15 vai
+
+00:08:42.665 --> 00:08:44.285
+ser no dia 20 só que se ele
+
+00:08:44.585 --> 00:08:47.065
+esqueceu isso porque você cortou né a gente
+
+00:08:47.065 --> 00:08:48.905
+quer cortar mas a gente quer que ele
+
+00:08:48.905 --> 00:08:50.585
+lembre de coisas importantes Então não é mais
+
+00:08:50.585 --> 00:08:52.425
+no dia 15 é no dia 20 e
+
+00:08:52.425 --> 00:08:54.380
+agora então vamos fazer essa solução o que
+
+00:08:54.380 --> 00:08:57.900
+que o resumo vai precisar preservar então ele
+
+00:08:57.900 --> 00:09:01.840
+precisa preservar decisões tomadas fatos estabelecidos e pendências
+
+00:09:01.980 --> 00:09:04.540
+abertas tudo aquilo que pode mudar o comportamento
+
+00:09:04.540 --> 00:09:07.495
+futuro do seu agente então por exemplo conversa
+
+00:09:07.495 --> 00:09:11.335
+social isso pode ser ser jogado fora é
+
+00:09:11.335 --> 00:09:15.975
+informação de que o Freeze diversão termina dia
+
+00:09:15.975 --> 00:09:18.475
+15 alguma coisa assim não pode ser perdido
+
+00:09:18.480 --> 00:09:20.639
+tá bom aquele retorno 1 outra requisição a
+
+00:09:20.639 --> 00:09:23.040
+gente podem ignorar isso aqui foi provavelmente o
+
+00:09:23.040 --> 00:09:26.320
+servidor que caiu aqui eu vou só derrubar
+
+00:09:26.320 --> 00:09:28.639
+ele aqui rapidinho e derrubar isso aqui também
+
+00:09:28.639 --> 00:09:31.139
+tá a gente não se perder tá bom
+
+00:09:31.355 --> 00:09:33.355
+dito isso a gente vai fazer mais 1
+
+00:09:33.355 --> 00:09:37.855
+rodada de especificações e de histórico quando isso
+
+00:09:38.075 --> 00:09:41.195
+voltar ali eu volto na parte do implemente
+
+00:09:41.195 --> 00:09:43.435
+na verdade e igual a gente estava fazendo
+
+00:09:43.435 --> 00:09:45.435
+então 1º eu vou dar 1 espec kit
+
+00:09:45.435 --> 00:09:51.790
+aqui barra espec kit espec kit ponto especify
+
+00:09:52.330 --> 00:09:53.850
+e vou falar para ele que eu quero
+
+00:09:53.850 --> 00:09:58.570
+1 sumarização sumarização de histórico vai ser o
+
+00:09:58.570 --> 00:10:05.355
+por 1 Então, tabela conversation sumaries, então eu
+
+00:10:05.355 --> 00:10:09.355
+vou falar aqui o que sai das 8
+
+00:10:09.355 --> 00:10:14.760
+mensagens recentes vira resumo e mais ou menos,
+
+00:10:14.760 --> 00:10:17.240
+eu posso passar aqui, olha, por volta de
+
+00:10:17.240 --> 00:10:25.260
+150 tokens, tá? 150 tokens preservando decisões, fatos,
+
+00:10:25.320 --> 00:10:31.395
+fatos e pendências, tá? Então mesclado ao resumo
+
+00:10:31.395 --> 00:10:35.875
+anterior e persistido. Então sempre que tiver outro
+
+00:10:35.875 --> 00:10:37.635
+resumo ele tem que mesclar também porque senão
+
+00:10:37.635 --> 00:10:40.115
+a gente perde nesse caso, né? Então a
+
+00:10:40.115 --> 00:10:42.035
+gente não quer isso. Eu quero que ele
+
+00:10:42.035 --> 00:10:48.010
+seja refeito só quando 8 novas mensagens saem
+
+00:10:48.010 --> 00:10:52.329
+da janela nunca a cada request e o
+
+00:10:52.329 --> 00:10:59.785
+resumo entra no contexto evento sumarize com teste
+
+00:10:59.925 --> 00:11:02.565
+fake vou pedir para ele gerar vou fazer
+
+00:11:02.565 --> 00:11:04.645
+o plano e vou fazer os testes e
+
+00:11:04.645 --> 00:11:07.705
+a gente volta no implementions beleza bom pessoal
+
+00:11:07.765 --> 00:11:10.005
+na janela de agente como vocês podem ver
+
+00:11:10.005 --> 00:11:13.260
+terminou falta só a parte de implement 1
+
+00:11:13.260 --> 00:11:16.060
+coisa antes de implementar, tá? Então eu vou
+
+00:11:16.060 --> 00:11:21.900
+dar 1 exemplo aí, os const sumaraizer.mpt vai
+
+00:11:21.900 --> 00:11:24.540
+receber o quê? Vai receber o quê? Então
+
+00:11:24.540 --> 00:11:26.480
+esse vai ser o ponto de 1 prima
+
+00:11:27.095 --> 00:11:31.575
+o trecho de conversa a seguir em no
+
+00:11:31.575 --> 00:11:40.780
+máximo 150 tokens, preservando obrigatoriamente, decisões tomadas, fatos
+
+00:11:40.780 --> 00:11:46.480
+estabelecidos, na verdade, estabelecidos. Então eu quero nomes,
+
+00:11:47.580 --> 00:11:55.704
+datas, prazos e eu quero também incidentes abertos,
+
+00:11:55.704 --> 00:12:03.625
+fechados, abertos e resolvidos, e pendências, pendências abertas,
+
+00:12:03.625 --> 00:12:10.380
+tá? Descarte, cumprimentos e conversa social, e se
+
+00:12:10.380 --> 00:12:19.180
+houver 1 resumo anterior, encorpore a responda só
+
+00:12:19.180 --> 00:12:28.625
+o resumo em tópicos dele gráficos. Vou copiar
+
+00:12:28.685 --> 00:12:30.765
+isso aqui, vou ver aqui pra minha janela
+
+00:12:30.765 --> 00:12:32.845
+da gente, então vou falar pra ele dar
+
+00:12:32.845 --> 00:12:35.665
+o implemente e passo 1 exemplo pra ele.
+
+00:12:35.885 --> 00:12:37.745
+Vamos voltar no corte, a hora que terminar.
+
+00:12:38.100 --> 00:12:40.420
+Bom pessoal, ele terminou aqui de implementar para
+
+00:12:40.420 --> 00:12:43.860
+mim essa nova feature ali do Smourise, tá?
+
+00:12:43.860 --> 00:12:45.700
+Então agora a gente pode ter 1 sistema
+
+00:12:45.700 --> 00:12:47.940
+mais confiante. Eu fiz 1 curl aqui, eu
+
+00:12:47.940 --> 00:12:51.315
+rodei paralelo conversa longa. Pessoal não rodei ele
+
+00:12:51.315 --> 00:12:53.395
+até as 30 interações do turno mas vamos
+
+00:12:53.395 --> 00:12:55.475
+ver aqui se ele vai conseguir transformar Ice
+
+00:12:55.475 --> 00:12:58.195
+tá então eu vou definir aqui ó o
+
+00:12:58.195 --> 00:13:01.955
+seed tudo certinho bom pessoal vou colar esse
+
+00:13:01.955 --> 00:13:04.260
+cur aqui tá na verdade deixa eu fazer
+
+00:13:04.260 --> 00:13:06.100
+o seguinte eu vou parar ele e vou
+
+00:13:06.100 --> 00:13:07.700
+subir meu servidor de novo só para ter
+
+00:13:07.700 --> 00:13:10.260
+certeza aqui apertar para cima e executar esse
+
+00:13:10.260 --> 00:13:11.860
+meu curry aqui já vamos ver se ele
+
+00:13:11.860 --> 00:13:13.780
+consegue pegar no contexto da memória que estava
+
+00:13:13.780 --> 00:13:16.375
+acontecendo ali eu já tinha rodado o conversa
+
+00:13:16.375 --> 00:13:18.175
+longa então 1 resumo ele pegou que a
+
+00:13:18.175 --> 00:13:20.735
+gente decidiu que depois permanece ativo até o
+
+00:13:20.735 --> 00:13:23.535
+dia 15 foi só isso de informação extremamente
+
+00:13:23.535 --> 00:13:26.415
+relevante tá entre 5 turnos do plantão que
+
+00:13:26.415 --> 00:13:28.415
+foi o que eu deixei ele rodar próximos
+
+00:13:28.415 --> 00:13:31.000
+passos aqui nenhum ele leu 8 mensagens para
+
+00:13:31.000 --> 00:13:33.580
+chegar nisso caso você queira deixa ele executando
+
+00:13:33.640 --> 00:13:36.040
+mais turnos do plantão para você ver essa
+
+00:13:36.040 --> 00:13:37.880
+parte da sonorização que ela é bem legal
+
+00:13:37.880 --> 00:13:41.080
+vamos só fazer 1 pequeno aqui então a
+
+00:13:41.080 --> 00:13:44.380
+gente o contexto do nosso opspirat vinha de
+
+00:13:44.495 --> 00:13:47.375
+do sistema de memórias de históricos de ferramentas
+
+00:13:47.375 --> 00:13:49.055
+que são as tubos e de mensagens Tá
+
+00:13:49.055 --> 00:13:51.235
+e agora a gente está lendo o extrato
+
+00:13:51.295 --> 00:13:54.095
+de cada 1 por requisição né 1 por
+
+00:13:54.095 --> 00:13:56.274
+requisição a gente tem 1 uso real para
+
+00:13:56.680 --> 00:13:59.000
+a gente tem 1 estimativa para decidir quanto
+
+00:13:59.000 --> 00:14:01.020
+que tem que ter na verdade do nosso
+
+00:14:01.240 --> 00:14:02.360
+contexto e que a gente pode passar né
+
+00:14:02.360 --> 00:14:04.360
+então o context watch que a gente deixou
+
+00:14:04.360 --> 00:14:06.220
+ali eu posso ele não é mais abstrato
+
+00:14:06.280 --> 00:14:08.200
+não ele não fica inchando ele não vai
+
+00:14:08.200 --> 00:14:10.895
+ficar caro né a gente aplicou ali 1
+
+00:14:10.895 --> 00:14:13.075
+1 solução muito interessante que é 1 sumalização
+
+00:14:13.135 --> 00:14:15.135
+em rolo né ele fica porque em rolo
+
+00:14:15.135 --> 00:14:16.895
+porque a cada resumo ele pega o resumo
+
+00:14:16.895 --> 00:14:18.895
+anterior e pega o resumo anterior e vai
+
+00:14:18.895 --> 00:14:21.535
+passando de contexto para frente então isso É
+
+00:14:21.535 --> 00:14:24.560
+bem interessante Então agora a gente consegue ter
+
+00:14:24.560 --> 00:14:29.120
+as decisões do turno todas sumarizadas sugiro que
+
+00:14:29.120 --> 00:14:31.120
+rode o script deixa até 30 1 vez
+
+00:14:31.120 --> 00:14:33.280
+só não fique rodando várias vezes então por
+
+00:14:33.280 --> 00:14:35.120
+isso deixa deixa para fazer essa parte no
+
+00:14:35.120 --> 00:14:37.835
+final da atividade você roda ele depois você
+
+00:14:37.835 --> 00:14:39.995
+roda essa parte de fazer a sumarização que
+
+00:14:39.995 --> 00:14:44.235
+vai ficar bem bem interessante Então beleza pessoal
+
+00:14:44.235 --> 00:14:45.835
+Então essa é a parte ali de de
+
+00:14:45.835 --> 00:14:48.555
+sumarização que eu queria trazer Não esquece de
+
+00:14:48.555 --> 00:14:50.815
+avaliar esse vídeo e vejo você na próxima
+
+00:14:51.115 --> 00:14:51.615
+aula

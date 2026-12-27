@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:01.900 --> 00:00:05.160
+Pessoal, vamos lá. Até agora no curso,
+
+2
+00:00:05.200 --> 00:00:08.560
+nós construímos alicerces fortes, criando agentes e servidores.
+
+3
+00:00:08.760 --> 00:00:11.240
+Mas hoje é o dia que a mágica de verdade acontece.
+
+4
+00:00:11.760 --> 00:00:15.260
+Nós vamos conectar a orquestração de fluxos com a execução remota.
+
+5
+00:00:15.840 --> 00:00:19.340
+Nosso grande objetivo aqui é entender na prática como integrar o LinkGraph,
+
+6
+00:00:19.500 --> 00:00:22.060
+que é a máquina de estados responsável por controlar o fluxo,
+
+7
+00:00:22.060 --> 00:00:24.720
+as regras e as pausas, com protocolos de comunicação externos.
+
+8
+00:00:25.200 --> 00:00:28.080
+Vamos transformar a teoria arquitetural em código de produção.
+
+9
+00:00:30.190 --> 00:00:32.770
+Nossa agenda é pragmática e super direta.
+
+10
+00:00:32.930 --> 00:00:37.330
+Nós vamos começar matando de vez a diferença vital
+
+11
+00:00:37.330 --> 00:00:39.470
+entre os dois eixos da nossa arquitetura,
+
+12
+00:00:39.470 --> 00:00:42.800
+o orquestrador local e o agente remoto. Em seguida,
+
+13
+00:00:42.800 --> 00:00:45.000
+vamos passar rapidamente pelos cinco conceitos-chave
+
+14
+00:00:45.000 --> 00:00:51.280
+do LinkGraph 1.1 para nivelar todo mundo.
+
+15
+00:00:51.790 --> 00:00:54.510
+E assim que a base teórica estiver cimentada,
+
+16
+00:00:54.610 --> 00:00:56.890
+nós vamos pular direto para a IDE para construir passo
+
+17
+00:00:56.890 --> 00:00:59.770
+a passo o nosso e-commerce Resolution Center.
+
+18
+00:01:00.810 --> 00:01:05.150
+Bem, então vamos lá. Esse é o momento âncora antes de irmos para o código.
+
+19
+00:01:05.350 --> 00:01:08.330
+Boa parte dos sistemas multiagentes quebram em produção
+
+20
+00:01:08.330 --> 00:01:10.990
+porque o desenvolvedor mistura duas responsabilidades,
+
+21
+00:01:11.070 --> 00:01:12.930
+a do orquestrador e a do agente.
+
+22
+00:01:14.240 --> 00:01:18.960
+Começando pelo eixo 1, olha. O orquestrador, ele é local, ele roda no seu processo,
+
+23
+00:01:19.200 --> 00:01:23.840
+no seu back-end. O LinkGraph vive aqui. Ele é o maestro da orquestra.
+
+24
+00:01:23.860 --> 00:01:28.140
+Ele decide a ordem, faz as ramificações, gerencia o estado e os retries.
+
+25
+00:01:28.480 --> 00:01:32.380
+O orquestrador não tem inteligência de negócio. Ele é especialista em fluxo.
+
+26
+00:01:32.920 --> 00:01:36.960
+Já o eixo 2 é o agente remoto. Esse é um processo independente,
+
+27
+00:01:36.960 --> 00:01:38.880
+um servidor A2A escutando na rede.
+
+28
+00:01:39.080 --> 00:01:41.860
+Ele expõe uma skill específica e executa a tarefa.
+
+29
+00:01:42.570 --> 00:01:48.250
+E aqui está o erro clássico. É para quem está começando. Que vocês não vão cometer.
+
+30
+00:01:49.590 --> 00:01:52.030
+Dizer: Meu LinkGraph é um agente. Não.
+
+31
+00:01:52.430 --> 00:01:57.130
+Ele é uma máquina de status. Meu agente A2A coordena o fluxo. Não.
+
+32
+00:01:57.190 --> 00:02:00.830
+Ele apenas executa. Guarda essa regra de olho para a vida.
+
+33
+00:02:00.950 --> 00:02:04.330
+O agente executa inteligência. O orquestrador coordena a rede.
+
+34
+00:02:06.640 --> 00:02:09.310
+Pessoal. Vou passar super rápido aqui, que é o seguinte,
+
+35
+00:02:09.450 --> 00:02:14.030
+e para o nosso orquestrador funcionar, ele nos entrega cinco conceitos fundamentais.
+
+36
+00:02:14.310 --> 00:02:19.750
+O State tipado, a única fonte da verdade, a folha de papel que passa de mão em mão.
+
+37
+00:02:20.190 --> 00:02:21.990
+Os nodes, ou os nós,
+
+38
+00:02:22.170 --> 00:02:26.770
+as nossas funções Python que recebem e atualizam esse estado. E detalhe vital,
+
+39
+00:02:27.050 --> 00:02:31.730
+na nossa arquitetura, esses nodes farão chamadas de rede,
+
+40
+00:02:31.930 --> 00:02:34.470
+ou seja, triggers para o A2A.
+
+41
+00:02:35.430 --> 00:02:39.310
+Os Ações, as regras de transição de quem chama quem. O checkpoint,
+
+42
+00:02:39.670 --> 00:02:44.330
+a persistência automática em banco para não perdermos nada se o sistema cair.
+
+43
+00:02:44.430 --> 00:02:45.930
+E o streaming em tempo real.
+
+44
+00:02:46.490 --> 00:02:48.230
+Mas olha só pessoal, chega de slide.
+
+45
+00:02:50.030 --> 00:02:55.430
+A teoria está dada e a engenharia de verdade não acontece no PowerPoint,
+
+46
+00:02:55.750 --> 00:02:57.390
+ela acontece no código. Então vamos para lá?
+

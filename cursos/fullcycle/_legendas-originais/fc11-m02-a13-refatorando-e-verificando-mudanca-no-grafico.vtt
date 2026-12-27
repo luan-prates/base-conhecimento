@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:06.380
+Bom, pessoal, nossa refatoração foi feita e eu imaginava que ia acontecer o que aconteceu,
+
+2
+00:00:06.640 --> 00:00:10.540
+mas na realidade é um bom sinal. Primeira coisa,
+
+3
+00:00:10.760 --> 00:00:12.900
+lembra que a gente tem que pensar.
+
+4
+00:00:13.080 --> 00:00:18.380
+Ele focou no Dependency Inversion Principle do Payment Gateway no Order Service. O que significa?
+
+5
+00:00:19.020 --> 00:00:24.460
+E no Order Service, a gente vai começar a receber ali uma interface.
+
+6
+00:00:25.180 --> 00:00:28.580
+Isso não significa que a gente ia ter toda a parte de pagamento
+
+7
+00:00:28.580 --> 00:00:32.360
+refatorada e inclusive melhorar aqueles nossos gráficos
+
+8
+00:00:32.360 --> 00:00:35.360
+em relação à parte de acoplamento.
+
+9
+00:00:35.640 --> 00:00:40.500
+Na realidade, a gente adicionou ainda mais uma interface no Order Service.
+
+10
+00:00:41.160 --> 00:00:47.820
+Mas o ponto é que o Order Service utiliza, obviamente, o processo de pagamento.
+
+11
+00:00:48.040 --> 00:00:51.860
+E a gente tem uma classe concreta de processo de pagamento,
+
+12
+00:00:51.980 --> 00:00:56.020
+que, por exemplo, é o Stripe, que é a parte de pagamento principal.
+
+13
+00:00:56.420 --> 00:00:58.520
+Então, se você olhar aqui, olha só.
+
+14
+00:01:00.620 --> 00:01:04.860
+Ele coloca antes e depois, ele adicionou mais um teste, o estoque,
+
+15
+00:01:04.920 --> 00:01:07.880
+os testes de valores críticos que ele acabou criando,
+
+16
+00:01:08.080 --> 00:01:10.940
+NPM Start, cobertura, foi para 94,
+
+17
+00:01:11.100 --> 00:01:16.520
+e o Payment Gateway aqui saiu de 1 para 0, ou seja,
+
+18
+00:01:16.600 --> 00:01:21.260
+ele ganhou um consumidor de inversão e saiu da zona de inutilidade.
+
+19
+00:01:22.690 --> 00:01:25.830
+Como assim? Vamos tentar olhar alguma coisa aqui.
+
+20
+00:01:26.450 --> 00:01:29.790
+O que acontecia aqui no meio da história é que
+
+21
+00:01:29.790 --> 00:01:35.190
+o nosso Payment Gateway está quase na zona de inutilidade porque,
+
+22
+00:01:35.370 --> 00:01:37.610
+basicamente, os caras não estão usando ele.
+
+23
+00:01:38.310 --> 00:01:42.290
+Então, no nosso script inicial, na nossa versão inicial,
+
+24
+00:01:42.530 --> 00:01:45.850
+a gente tem com ele aqui, se você olhar. Payment Gateway.
+
+25
+00:01:46.150 --> 00:01:50.410
+Ele é instável, abstrato. E tem pouca gente utilizando.
+
+26
+00:01:50.490 --> 00:01:55.470
+Deixa eu ver se ele gerou de novo esse cara aqui. Deixa eu ver.
+
+27
+00:01:58.090 --> 00:02:01.150
+Não atualizou. Deixa eu rodar aqui. Espera aí.
+
+28
+00:02:02.110 --> 00:02:04.570
+O script que gera esse main sequence.
+
+29
+00:02:05.290 --> 00:02:07.690
+Vamos ver se teve alguma alteração agora.
+
+30
+00:02:09.170 --> 00:02:11.870
+Aqui. Olha só que interessante, galera.
+
+31
+00:02:12.150 --> 00:02:17.930
+A gente estava com aquele Payment Gateway aqui quase numa zona de inutilidade,
+
+32
+00:02:17.930 --> 00:02:21.830
+porque os caras não estavam usando ele. Mas agora, olha só que interessante.
+
+33
+00:02:22.590 --> 00:02:27.730
+Eu tenho dois caras utilizando, o Order Service e o Stripe Gateway.
+
+34
+00:02:28.150 --> 00:02:32.670
+Então, o Stripe agora está utilizando esse camarada.
+
+35
+00:02:32.690 --> 00:02:36.770
+Ou seja, ele teve mais uma dependência chamada,
+
+36
+00:02:36.790 --> 00:02:40.150
+mas ele começa a utilizar. Então,
+
+37
+00:02:40.190 --> 00:02:44.830
+a gente começa a ver a importância desse nosso gráfico,
+
+38
+00:02:44.830 --> 00:02:47.150
+porque a gente começa a verificar como que as coisas
+
+39
+00:02:47.150 --> 00:02:49.970
+vão começar a ser resolvidas daqui para frente.
+
+40
+00:02:50.430 --> 00:02:53.930
+O que eu vou fazer agora aqui vai ser o seguinte, tá?
+
+41
+00:02:54.490 --> 00:02:56.610
+Eu vou dar um commit para
+
+42
+00:02:57.660 --> 00:03:02.340
+a gente ter essa parada. E aqui ele está dizendo uma coisa importante,
+
+43
+00:03:02.500 --> 00:03:04.040
+tá? Que é o seguinte,
+
+44
+00:03:04.280 --> 00:03:07.800
+não é porque eu resolvi uma dependência que eu não
+
+45
+00:03:07.800 --> 00:03:10.680
+vou ter mais importação ou qualquer coisa desse tipo.
+
+46
+00:03:10.800 --> 00:03:17.340
+Na realidade, ele precisou de uma nova dependência para trabalhar.
+
+47
+00:03:17.520 --> 00:03:19.460
+Mas agora, o meu Payment Gateway,
+
+48
+00:03:19.740 --> 00:03:23.540
+ele já está... ali numa zona da forma como eu queria. É abstrato,
+
+49
+00:03:23.600 --> 00:03:28.560
+não está na zona de utilidade e está trabalhando. O que eu tenho certeza aqui,
+
+50
+00:03:28.700 --> 00:03:32.780
+esse cara aqui estava em uma zona de inutilidade. Agora, o Stripe Gateway,
+
+51
+00:03:33.120 --> 00:03:39.480
+Aqui para mim, ele está concreto, ele está em nenhuma aqui,
+
+52
+00:03:39.500 --> 00:03:44.620
+Stripe Payment Gateway, nenhuma concreta saudável, aqui nenhuma fronteira,
+
+53
+00:03:44.640 --> 00:03:45.700
+Em cima do Main Sequence,
+
+54
+00:03:45.880 --> 00:03:48.900
+Aqui para a gente. Então, o que está na zona de perigo?
+
+55
+00:03:49.040 --> 00:03:53.510
+Então, eu acho que aqui a gente pode fazer, a partir do nosso próximo vídeo,
+
+56
+00:03:53.730 --> 00:03:55.610
+Eu acho que dá para a gente iniciar agora,
+
+57
+00:03:55.750 --> 00:04:02.230
+É para que ele consiga fazer isso com o Payment e o Stripe agora aqui para a gente,
+
+58
+00:04:02.310 --> 00:04:04.410
+Porque aqui pode ser uma boa colocada.
+
+59
+00:04:04.730 --> 00:04:07.630
+Então, eu vou colocar aqui para ele assim,
+
+60
+00:04:07.850 --> 00:04:12.140
+Eu posso fazer a mesma coisa no Payment Service também,
+
+61
+00:04:12.320 --> 00:04:16.420
+Mas eu quero, na realidade, deixa
+
+62
+00:04:17.090 --> 00:04:18.930
+Eu só dar uma olhada aqui, espera um pouquinho, galera,
+
+63
+00:04:19.130 --> 00:04:27.730
+Onde eu tenho... Cadê o meu camarada do reporting? O database.
+
+64
+00:04:28.630 --> 00:04:29.790
+Utils aqui para mim.
+
+65
+00:04:30.690 --> 00:04:33.970
+Na realidade, eu vou seguir no Stripe, tá?
+
+66
+00:04:35.600 --> 00:04:41.300
+Porque daí ele vai conseguir trabalhar. Eu tenho aqui notification. O sales.
+
+67
+00:04:42.820 --> 00:04:46.900
+Tá de boa. Então aqui, ó. Payment Service. Aqui que ele tá colocando,
+
+68
+00:04:46.940 --> 00:04:51.680
+Né? Se eu quiser fazer a mesma coisa com o Payment Service.
+
+69
+00:04:52.470 --> 00:04:57.930
+Para que ele entre como dependência invertida para a parte de pagamento.
+
+70
+00:04:58.030 --> 00:05:02.930
+Eu posso pedir para ele fazer aqui também. Então, eu vou colocar o seguinte.
+
+71
+00:05:03.330 --> 00:05:07.790
+Aplique a mesma Dependency Inversion Principal no Payment Service
+
+72
+00:05:07.790 --> 00:05:13.550
+e faça a refatoração do
+
+73
+00:05:13.550 --> 00:05:17.780
+Stripe aqui para a gente.
+
+74
+00:05:18.480 --> 00:05:22.360
+Utilize aqui. TDD.
+
+75
+00:05:28.370 --> 00:05:34.350
+E garanta que ele sairá da zona de perigo, tá?
+
+76
+00:05:36.130 --> 00:05:37.430
+Ok? Galera,
+
+77
+00:05:37.430 --> 00:05:42.290
+Perceba que a gente está sendo o babá de inteligência artificial nesse momento, tá? Ou seja,
+
+78
+00:05:42.350 --> 00:05:45.090
+Eu estou interagindo com ela, conversando com ela.
+
+79
+00:05:45.190 --> 00:05:49.370
+Eu não estou rodando naqueles modos automáticos com TDD e etc.
+
+80
+00:05:49.750 --> 00:05:52.770
+Mas por que eu não estou fazendo isso nesse momento, tá?
+
+81
+00:05:53.180 --> 00:05:55.740
+Eu estou fazendo isso porque eu quero mostrar para vocês
+
+82
+00:05:55.740 --> 00:06:00.920
+Esses processos que são importantes de a gente entender acoplamento.
+
+83
+00:06:01.000 --> 00:06:04.620
+Isso a gente tem que ver, ver arquivo e etc. e tudo mais.
+
+84
+00:06:06.080 --> 00:06:08.040
+Software Update pedindo aqui para mim.
+
+85
+00:06:09.290 --> 00:06:13.630
+Então, agora, a gente tem que aguardar esse cara rodar e verificar como
+
+86
+00:06:13.630 --> 00:06:17.870
+É que vai funcionar todo esse processo que a gente fez até agora.
+
+87
+00:06:18.330 --> 00:06:19.710
+Beleza? Então...
+
+88
+00:06:21.920 --> 00:06:25.340
+Vamos esperar agora um pouco para ele fazer esse processo.
+
+89
+00:06:25.680 --> 00:06:27.920
+E para esse vídeo não ficar muito grande,
+
+90
+00:06:28.100 --> 00:06:32.160
+No próximo vídeo eu trago aqui o que ele executou.
+

@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.530 --> 00:00:04.870
+Bom pessoal, então vamos colocar aqui um pouco a mão na massa e eu quero mostrar para vocês
+
+2
+00:00:04.870 --> 00:00:08.430
+essa implementação na realidade de trás para frente para
+
+3
+00:00:08.430 --> 00:00:10.150
+a gente entender o que está acontecendo.
+
+4
+00:00:10.730 --> 00:00:12.190
+Então o negócio é o seguinte,
+
+5
+00:00:12.370 --> 00:00:16.610
+eu vou colocar aqui o nosso RegChat que
+
+6
+00:00:16.610 --> 00:00:19.430
+a gente tinha aqui com o debug habilitado.
+
+7
+00:00:19.670 --> 00:00:24.690
+E eu vou colocar uma pergunta igual nos dois exemplos no final das contas.
+
+8
+00:00:24.710 --> 00:00:28.050
+Aqui é, qual é a SLA para incidentes P1 no plano Enterprise?
+
+9
+00:00:28.850 --> 00:00:30.250
+Então, vou dar um Enter aqui.
+
+10
+00:00:30.790 --> 00:00:34.570
+E aqui a gente tem que pegar todo o debug de tudo que aconteceu ali na aplicação,
+
+11
+00:00:34.610 --> 00:00:36.310
+que é o que a gente já tinha antes, tá?
+
+12
+00:00:36.750 --> 00:00:38.550
+Então, o que acontece aqui?
+
+13
+00:00:38.630 --> 00:00:40.590
+Deixa eu voltar aqui para o debug para a gente entender
+
+14
+00:00:40.590 --> 00:00:43.730
+até aqui em cima onde que as coisas aconteceram,
+
+15
+00:00:43.750 --> 00:00:46.150
+né? Então, o que acontece é o seguinte, qual é o incidente?
+
+16
+00:00:46.150 --> 00:00:48.490
+Então, ele mostra aqui que ele passou por algumas etapas,
+
+17
+00:00:48.490 --> 00:00:50.750
+né? Ele teve aqui o query plan,
+
+18
+00:00:51.010 --> 00:00:55.530
+ele teve o que ele recebeu aqui de retrieval, né? Dos chunks.
+
+19
+00:00:56.350 --> 00:01:02.520
+Depois disso... ele teve, vamos lá, ele teve o que ele selecionou,
+
+20
+00:01:02.600 --> 00:01:05.580
+depois ele tem aqui a parte do pipeline em si.
+
+21
+00:01:05.980 --> 00:01:08.540
+Então, o pipeline ele teve planejamento,
+
+22
+00:01:08.680 --> 00:01:11.580
+o retrieval, o re -ranking e o answer generation.
+
+23
+00:01:11.960 --> 00:01:16.900
+Esses caras aqui para trazer o tempo todo que ele demorou para a utilização,
+
+24
+00:01:17.080 --> 00:01:21.220
+qual foi o modelo utilizado e aqui a nossa resposta. Então,
+
+25
+00:01:21.300 --> 00:01:24.480
+isso aqui é o que a gente tinha e esses dados aqui,
+
+26
+00:01:24.540 --> 00:01:27.060
+no final das contas, são os dados que a gente estava trabalhando.
+
+27
+00:01:27.550 --> 00:01:29.970
+Então, o que eu vou fazer agora aqui, tá?
+
+28
+00:01:30.510 --> 00:01:37.170
+Deixa eu coisar. Eu tenho a variável de ambiente nova aqui no meio dessa história.
+
+29
+00:01:37.250 --> 00:01:39.330
+Deixa eu aumentar aqui para você não ver a minha chave da OpenAI.
+
+30
+00:01:42.010 --> 00:01:43.830
+Aqui. E se você perceber,
+
+31
+00:01:43.990 --> 00:01:48.030
+eu tenho uma variável aqui que está escrito Observability Enabled,
+
+32
+00:01:48.170 --> 00:01:50.110
+tá? E aqui eu vou colocar como True.
+
+33
+00:01:50.900 --> 00:01:57.100
+Uma vez que eu coloque esse cara aqui como True, o que vai acontecer? Eu vou...
+
+34
+00:01:59.430 --> 00:02:02.730
+executar o mesmo chat, a mesma aplicação,
+
+35
+00:02:02.850 --> 00:02:08.210
+mas agora você vai perceber que a gente vai receber a resposta, na realidade,
+
+36
+00:02:08.250 --> 00:02:13.430
+do que está acontecendo ali com o OpenTelemetry no terminal, no chat também,
+
+37
+00:02:13.490 --> 00:02:15.990
+porque é o mecanismo que eu coloquei aqui para exportar.
+
+38
+00:02:16.290 --> 00:02:17.930
+Então eu vou dar um Enter aqui.
+
+39
+00:02:18.990 --> 00:02:22.890
+e agora a gente vai começar a ver outras informações que a gente não tinha,
+
+40
+00:02:22.970 --> 00:02:27.570
+que são as informações ali de telemetria que a gente acabou colocando,
+
+41
+00:02:27.650 --> 00:02:31.030
+tá? Então, vamos lá, deixa eu voltar aqui, tudo
+
+42
+00:02:31.700 --> 00:02:33.000
+que a gente tinha lá pra cima,
+
+43
+00:02:33.300 --> 00:02:36.900
+mas eu quero chegar nesse JSON gigante que a gente vai ter agora em cada parte,
+
+44
+00:02:37.040 --> 00:02:39.620
+tá? E é aqui que eu quero mostrar aqui pra vocês,
+
+45
+00:02:39.800 --> 00:02:42.920
+vamos lá. Então, o que que acontece? Qual é a SLA de incidente?
+
+46
+00:02:43.020 --> 00:02:48.960
+Então, primeira coisa, ele tá pegando aqui, né, o pedaço, né,
+
+47
+00:02:49.790 --> 00:02:53.430
+daquilo que ele vai transformar nesses nossos tracings. Então,
+
+48
+00:02:53.490 --> 00:02:57.710
+olha só que interessante. Então, eu tenho aí .reg.queryplanning.
+
+49
+00:02:57.730 --> 00:03:00.990
+Então, ele está pegando esse query planning e ele está
+
+50
+00:03:00.990 --> 00:03:02.730
+gerando isso aqui dentro de um contexto,
+
+51
+00:03:02.890 --> 00:03:05.450
+Gerando um Trace ID. O que isso significa?
+
+52
+00:03:05.830 --> 00:03:10.630
+O Trace ID é o ID que, no final das contas,
+
+53
+00:03:10.670 --> 00:03:13.930
+vai estar presente em todos os tracings. Ou seja,
+
+54
+00:03:14.030 --> 00:03:17.810
+para eu saber que dentro daquela requisição,
+
+55
+00:03:18.670 --> 00:03:23.030
+eu tenho os pedaços dela, que nesse caso são os nossos spans, né?
+
+56
+00:03:23.150 --> 00:03:24.830
+E todos esses spans,
+
+57
+00:03:24.970 --> 00:03:28.010
+eles fazem parte do mesmo Trace ID para a gente conseguir agrupar.
+
+58
+00:03:28.190 --> 00:03:31.790
+Então, se você olhar aqui, eu tenho um span, aqui que ele foi gerado,
+
+59
+00:03:31.850 --> 00:03:34.210
+né? E o Trace State aqui está em branco.
+
+60
+00:03:34.250 --> 00:03:37.470
+Agora, se você olhar aqui, que é o que eu quero que você preste atenção,
+
+61
+00:03:37.610 --> 00:03:40.370
+é o seguinte. Tem dados aqui de quem é o pai,
+
+62
+00:03:40.510 --> 00:03:41.970
+o tempo de início, o tempo de final,
+
+63
+00:03:42.050 --> 00:03:45.590
+mas eu acho que o ponto mais importante aqui que você olha é o seguinte.
+
+64
+00:03:47.210 --> 00:03:49.930
+Lembra que a gente falou? A gente tem o Trace,
+
+65
+00:03:49.970 --> 00:03:52.430
+a gente tem o Span, e dentro do Span tem atributos,
+
+66
+00:03:52.490 --> 00:03:55.130
+que são as informações que vão nos ajudar a entender
+
+67
+00:03:55.130 --> 00:03:57.870
+o que estava acontecendo para a gente conseguir rastrear.
+
+68
+00:03:58.010 --> 00:04:03.530
+E nesse caso de atributos, ele colocou aqui, AppNormalizedQuestions66,
+
+69
+00:04:04.310 --> 00:04:06.930
+AppDocs, que são informações que a gente tinha,
+
+70
+00:04:07.270 --> 00:04:10.490
+Enterprise, os termos exatos, NeedClarificationFalse,
+
+71
+00:04:10.630 --> 00:04:15.750
+e AppQuery aqui para a gente, em milissegundos, quanto tempo ele demorou.
+
+72
+00:04:16.060 --> 00:04:19.180
+E aqui ele tem o resource, ou seja,
+
+73
+00:04:19.320 --> 00:04:22.440
+outros atributos que vêm junto aqui no meio da história.
+
+74
+00:04:22.540 --> 00:04:25.400
+Ou seja, quais são os recursos que foram utilizados para isso?
+
+75
+00:04:25.700 --> 00:04:31.900
+Então, teve a telemetria, o SDK foi com Python, o nome do SDK foi do OpenTelemetry,
+
+76
+00:04:31.920 --> 00:04:37.560
+a versão, o Service Instance ID e aqui o nome do Service Name aqui para a gente.
+
+77
+00:04:37.760 --> 00:04:40.520
+Então, se você perceber, eu tenho um span,
+
+78
+00:04:40.700 --> 00:04:45.070
+que é um pedaço criado de um Trace completo, tá?
+
+79
+00:04:45.990 --> 00:04:50.790
+E esse aqui é uma etapa desse span, que é o Query Planning.
+
+80
+00:04:51.050 --> 00:04:54.390
+Se eu continuar descendo, você vai ver agora que eu tenho outro cara,
+
+81
+00:04:54.530 --> 00:04:58.830
+que é o Reg Retrieval, tá? E aqui, ó, ele vai ter o mesmo Trace ID,
+
+82
+00:04:58.950 --> 00:05:03.130
+mas o Span ID é diferente. E agora você vai ver o quê?
+
+83
+00:05:03.640 --> 00:05:09.070
+Que nós vamos ter aqui os atributos. Então, ó, quantos chunks teve,
+
+84
+00:05:09.250 --> 00:05:11.310
+quais são os filtros que foram utilizados e
+
+85
+00:05:11.310 --> 00:05:12.890
+quanto tempo ele demorou para o Retrieval.
+
+86
+00:05:13.090 --> 00:05:17.090
+Os atributos, o resource, aqui praticamente ficou a mesma coisa.
+
+87
+00:05:17.310 --> 00:05:18.310
+Então, se você perceber,
+
+88
+00:05:18.470 --> 00:05:21.970
+o que está diferenciando uma etapa da outra aqui para a gente conseguir rastrear,
+
+89
+00:05:21.970 --> 00:05:25.930
+no final das contas, são esses atributos e o nome do span,
+
+90
+00:05:26.050 --> 00:05:28.390
+ou seja, o nome daquele momento que a gente estava no software.
+
+91
+00:05:28.810 --> 00:05:31.610
+Lembrando que quem define isso somos nós. Então,
+
+92
+00:05:31.630 --> 00:05:35.050
+quando a gente for olhar o código fonte, você vai perceber exatamente isso.
+
+93
+00:05:35.830 --> 00:05:39.350
+Existem ferramentas com OpenTelemetry que você tem a instrumentação automática que
+
+94
+00:05:39.350 --> 00:05:41.730
+ele tenta pegar coisas padrão que a linguagem coloca.
+
+95
+00:05:42.030 --> 00:05:44.910
+No nosso caso, a gente está fazendo isso de forma intencional.
+
+96
+00:05:45.470 --> 00:05:49.990
+Então, vamos lá. Eu tenho aqui ai .reg .reranking. E aí,
+
+97
+00:05:50.090 --> 00:05:54.110
+quando eu olhar aqui, ele gerou o mesmo Trace ID, o Span.
+
+98
+00:05:54.370 --> 00:05:57.860
+E aqui, a gente olha atributos de re-ranking.
+
+99
+00:05:57.900 --> 00:06:02.060
+Eu tive quatro chunks e aqui o tempo que ele demorou aqui pra mim.
+
+100
+00:06:02.240 --> 00:06:06.900
+E aqui, por fim, eu tenho o Span de Answer Generation.
+
+101
+00:06:07.240 --> 00:06:10.040
+Ou seja, aquele momento onde ele vai gerar a resposta.
+
+102
+00:06:10.400 --> 00:06:14.760
+E aqui eu tenho alguns atributos. E esses atributos aqui são importantes, inclusive.
+
+103
+00:06:15.880 --> 00:06:19.100
+GeneAI... response model, request model, etc.
+
+104
+00:06:19.100 --> 00:06:21.380
+Eles acabam entrando já num padrão semântico que
+
+105
+00:06:21.380 --> 00:06:23.380
+já está sendo utilizado pelo mercado.
+
+106
+00:06:23.620 --> 00:06:27.500
+Então, esses nomes GenAI já são nomes meio que padrões,
+
+107
+00:06:27.580 --> 00:06:30.760
+padrão para que você utilize e trabalhe no dia a dia. Então,
+
+108
+00:06:30.800 --> 00:06:36.060
+tem request model, model usage, input tokens, output tokens, total.
+
+109
+00:06:36.600 --> 00:06:38.080
+Teve uma resposta? Sim.
+
+110
+00:06:38.620 --> 00:06:42.360
+Quanto tempo demorou para a geração dessa resposta? E aqui embaixo,
+
+111
+00:06:42.580 --> 00:06:45.520
+a mesma coisa. E aí, por fim,
+
+112
+00:06:46.220 --> 00:06:48.480
+Se você perceber, eu tenho o meu trace ID,
+
+113
+00:06:48.620 --> 00:06:52.680
+mas agora é da minha pipeline inteira, se você perceber.
+
+114
+00:06:52.880 --> 00:06:55.920
+E o que isso significa no final das contas?
+
+115
+00:06:56.420 --> 00:06:59.160
+Quando eu rodo a minha pipeline, o que acontece?
+
+116
+00:06:59.880 --> 00:07:03.920
+Eu tenho os atributos, a feature, o tenant, qual foi o produto,
+
+117
+00:07:04.280 --> 00:07:10.720
+se teve re-ranking, se teve resposta, se precisou de clarificação, quantas sources,
+
+118
+00:07:11.400 --> 00:07:15.480
+ele trouxe e o total de milissegundos. Então, se você perceber,
+
+119
+00:07:15.660 --> 00:07:21.540
+ele pegou desde os pedaços pequenos até agora uma visão completa do que aconteceu.
+
+120
+00:07:21.900 --> 00:07:25.240
+E aqui embaixo, no final das contas, é o que a gente já tinha.
+
+121
+00:07:25.440 --> 00:07:28.100
+Mas o importante aqui é você entender que essas
+
+122
+00:07:28.100 --> 00:07:31.000
+informações que foram geradas ali por aquele
+
+123
+00:07:31.000 --> 00:07:36.880
+JSON foram utilizando o SDK do OpenTelemetry e a gente vai ver isso logo em seguida.
+

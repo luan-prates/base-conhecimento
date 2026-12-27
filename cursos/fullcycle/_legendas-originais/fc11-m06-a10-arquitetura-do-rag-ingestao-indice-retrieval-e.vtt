@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:04.140
+Olá pessoal, tudo bem? No vídeo anterior a gente fez um teste importante,
+
+2
+00:00:04.440 --> 00:00:07.140
+a gente colocou um documento inteiro do prompt e pedimos
+
+3
+00:00:07.140 --> 00:00:09.260
+para o modelo responder com base naquele conteúdo.
+
+4
+00:00:09.580 --> 00:00:13.340
+Isso ajuda a gente a entender que bases pequenas, às vezes,
+
+5
+00:00:13.360 --> 00:00:16.540
+a gente não precisa começar com uma arquitetura mais complexa,
+
+6
+00:00:16.540 --> 00:00:19.700
+só que também deixa claro o limite dessa abordagem.
+
+7
+00:00:19.780 --> 00:00:23.220
+Quando começam a existir muitos documentos, versões diferentes,
+
+8
+00:00:23.560 --> 00:00:25.900
+filtros, permissões e custos de tokens,
+
+9
+00:00:26.080 --> 00:00:29.000
+mandar tudo para o prompt deixa de ser uma boa solução.
+
+10
+00:00:29.400 --> 00:00:32.400
+Agora, a gente vai entrar na arquitetura RAG de verdade.
+
+11
+00:00:32.660 --> 00:00:35.420
+A primeira coisa que a gente precisa entender é que
+
+12
+00:00:35.420 --> 00:00:37.800
+RAG não é uma única chamada ao modelo.
+
+13
+00:00:38.040 --> 00:00:40.480
+RAG é um pipeline dividido em partes.
+
+14
+00:00:40.600 --> 00:00:44.280
+E na prática, essas partes acontecem em momentos diferentes.
+
+15
+00:00:44.720 --> 00:00:46.520
+A primeira parte é em gestão.
+
+16
+00:00:46.620 --> 00:00:49.440
+Essa etapa acontece antes da pergunta do usuário.
+
+17
+00:00:49.480 --> 00:00:52.380
+É onde a aplicação pega os documentos da base interna,
+
+18
+00:00:52.420 --> 00:00:54.580
+lê o conteúdo, extrai os metadados,
+
+19
+00:00:54.640 --> 00:00:58.340
+quebra esse conteúdo em pedaços menores e prepara tudo para a busca.
+
+20
+00:00:58.730 --> 00:01:03.390
+No nosso caso, a fonte de dados vai ser a pasta Knowledge Base.
+
+21
+00:01:03.590 --> 00:01:08.510
+Dentro dela, nós temos os conteúdos em Markdown sobre o produto, SLA de suporte,
+
+22
+00:01:08.690 --> 00:01:11.310
+plano enterprise, cobrança política e etc.
+
+23
+00:01:11.690 --> 00:01:14.290
+Esses documentos têm conteúdo em português,
+
+24
+00:01:14.370 --> 00:01:18.110
+mas a estrutura da aplicação continua ali tudo em inglês. Então,
+
+25
+00:01:18.230 --> 00:01:22.370
+a ingestão vai olhar para esses arquivos e transformar
+
+26
+00:01:22.370 --> 00:01:27.170
+esses documentos em unidades menores que consigam ser buscadas depois.
+
+27
+00:01:27.900 --> 00:01:29.460
+Depois vem o índice.
+
+28
+00:01:29.500 --> 00:01:32.540
+O índice é a estrutura que permite encontrar
+
+29
+00:01:32.540 --> 00:01:37.760
+rapidamente os trechos mais relevantes para uma pergunta. Então,
+
+30
+00:01:37.820 --> 00:01:42.540
+no nosso projeto, esse índice vai ficar no Postgres utilizando o PG Vector.
+
+31
+00:01:42.620 --> 00:01:46.060
+Ou seja, a gente vai gerar embeddings dos chunks.
+
+32
+00:01:46.720 --> 00:01:53.960
+e salvar esses vetores no banco junto com o conteúdo do chunk e seus metadados. Chunk,
+
+33
+00:01:53.960 --> 00:01:58.300
+somente para você saber, são pedaços daquele documento.
+
+34
+00:01:58.300 --> 00:02:00.260
+Então somente eu tenho um documento,
+
+35
+00:02:00.260 --> 00:02:04.240
+essas partes, esses pedaços são os chunks que a gente acaba fazendo.
+
+36
+00:02:04.560 --> 00:02:09.480
+E esse ponto é importante, porque o Postgres não vai guardar só o texto,
+
+37
+00:02:09.640 --> 00:02:14.700
+ele também vai guardar informações como o documento de origem.
+
+38
+00:02:15.000 --> 00:02:20.440
+O tipo do contato, o plano, o produto, a versão, status, a visibilidade.
+
+39
+00:02:20.720 --> 00:02:24.020
+Esses metadados vão ser essenciais mais para frente,
+
+40
+00:02:24.100 --> 00:02:28.840
+porque uma busca em RAG não deve sair procurando,
+
+41
+00:02:28.860 --> 00:02:33.560
+vamos dizer assim, tudo sem critério. Então, basicamente é essa a pegada.
+
+42
+00:02:34.270 --> 00:02:37.350
+Depois disso, a gente vai ter a parte do retrieval.
+
+43
+00:02:37.430 --> 00:02:40.090
+O retrieval é o momento que o usuário faz a pergunta e
+
+44
+00:02:40.090 --> 00:02:43.590
+a aplicação busca no índice os trechos que parecem mais relevantes.
+
+45
+00:02:43.630 --> 00:02:47.190
+Essa busca normalmente usa a similaridade entre o
+
+46
+00:02:47.190 --> 00:02:50.650
+embedding da pergunta e os embeddings dos chunks salvos.
+
+47
+00:02:50.770 --> 00:02:52.270
+Mas aqui tem uma virada importante.
+
+48
+00:02:52.990 --> 00:02:54.790
+Retrieval não é resposta.
+
+49
+00:02:55.330 --> 00:02:58.350
+Retrieval só encontra candidatos de contexto.
+
+50
+00:02:58.910 --> 00:03:03.470
+Por exemplo, se o usuário pergunta sobre SLA de incidentes P1 no plano enterprise,
+
+51
+00:03:03.890 --> 00:03:07.790
+O retrieval deveria trazer trechos do documento de suporte,
+
+52
+00:03:07.890 --> 00:03:13.250
+talvez filtrando por produto, plano ou status publicado.
+
+53
+00:03:13.390 --> 00:03:17.450
+Se esse trouxe um trecho genérico sobre a empresa ou cobrança,
+
+54
+00:03:17.550 --> 00:03:19.550
+provavelmente a resposta final vai ficar ruim.
+
+55
+00:03:19.690 --> 00:03:22.370
+Por isso, antes de chamar o modelo,
+
+56
+00:03:22.630 --> 00:03:26.130
+a gente precisa inspecionar o retrieval isoladamente.
+
+57
+00:03:26.840 --> 00:03:31.200
+Então, nas próximas aulas práticas, a gente vai fazer exatamente isso. Primeiro,
+
+58
+00:03:31.200 --> 00:03:34.860
+a gente vai buscar chunks e imprimir no terminal quais foram encontrados,
+
+59
+00:03:34.960 --> 00:03:38.680
+com os seus metadados, os seus scores. Só depois disso,
+
+60
+00:03:38.820 --> 00:03:41.940
+a gente vai acoplar isso com a chamada ao modelo.
+
+61
+00:03:42.260 --> 00:03:45.260
+A próxima parte vai ser a montagem do contexto.
+
+62
+00:03:45.560 --> 00:03:47.900
+Depois que a aplicação recupera alguns chunks,
+
+63
+00:03:48.160 --> 00:03:52.040
+ela precisa decidir o que vai entrar no prompt final.
+
+64
+00:03:52.520 --> 00:03:55.360
+E não é simplesmente pegar tudo e jogar para o modelo.
+
+65
+00:03:55.560 --> 00:04:00.520
+A aplicação precisa montar uma mensagem com instruções claras,
+
+66
+00:04:00.520 --> 00:04:02.340
+incluir os trechos relevantes.
+
+67
+00:04:02.670 --> 00:04:04.810
+Preservar as fontes e pedir para o modelo
+
+68
+00:04:04.810 --> 00:04:07.610
+responder somente com base naquele contexto.
+
+69
+00:04:07.930 --> 00:04:11.270
+Essa etapa é onde muita coisa pode dar errado.
+
+70
+00:04:11.570 --> 00:04:14.570
+Contexto demais aumenta custo e pode confundir.
+
+71
+00:04:14.730 --> 00:04:17.590
+Contexto de menos pode deixar a resposta incompleta.
+
+72
+00:04:17.830 --> 00:04:22.150
+Contexto errado faz o modelo responder bem em cima de evidências erradas.
+
+73
+00:04:22.430 --> 00:04:26.330
+E daí, a gente tem por último, que é a geração.
+
+74
+00:04:26.370 --> 00:04:30.590
+A geração é a etapa em que o modelo finalmente responde.
+
+75
+00:04:30.840 --> 00:04:35.420
+Repara que o modelo entra no final do fluxo. Antes dele,
+
+76
+00:04:35.540 --> 00:04:39.120
+a aplicação já leu documentos, preparou chunks, indexou informações,
+
+77
+00:04:39.640 --> 00:04:43.220
+buscou o contexto, montou o prompt e isso...
+
+78
+00:04:43.500 --> 00:04:46.860
+é o que diferencia a RAG de uma chamada comum para o LLM.
+
+79
+00:04:46.980 --> 00:04:51.040
+Então, quando a gente pensa na arquitetura, temos dois fluxos bem separados.
+
+80
+00:04:51.080 --> 00:04:53.060
+O primeiro da ingestão de documentos,
+
+81
+00:04:53.060 --> 00:04:57.440
+metadados, chunks, embeddings e índice. E o segundo é o fluxo de consulta,
+
+82
+00:04:57.440 --> 00:04:58.460
+que é a pergunta do usuário,
+
+83
+00:04:58.520 --> 00:05:00.440
+busca no índice, montagem do contexto,
+
+84
+00:05:00.740 --> 00:05:05.820
+chamada ao modelo e resposta com fontes. Essa separação é fundamental.
+
+85
+00:05:06.400 --> 00:05:11.420
+A ingestão não deve acontecer toda vez que o usuário perguntar algo.
+
+86
+00:05:11.560 --> 00:05:13.870
+Ela é uma... preparação da base.
+
+87
+00:05:14.150 --> 00:05:17.450
+Já a consulta acontece em tempo de uso,
+
+88
+00:05:17.570 --> 00:05:21.510
+quando o usuário interage ali com o chat, por exemplo. Então, no próximo vídeo,
+
+89
+00:05:21.630 --> 00:05:24.910
+a gente vai começar a implementar o pipeline de ingestão inicial.
+
+90
+00:05:25.310 --> 00:05:28.750
+Ainda a gente não vai gerar embeddings, nem fazer retrieval. Primeiro,
+
+91
+00:05:28.750 --> 00:05:30.250
+a gente vai ler os documentos,
+
+92
+00:05:30.250 --> 00:05:32.890
+extrair os metadados e validar que a nossa
+
+93
+00:05:32.890 --> 00:05:35.910
+base interna está pronta para ser processada.
+
+94
+00:05:35.970 --> 00:05:37.090
+Então, vamos nessa.
+

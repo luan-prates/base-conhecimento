@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:05.500
+Bom, pessoal, no vídeo anterior eu falei para vocês como a gente tem que tomar cuidado na
+
+2
+00:00:05.500 --> 00:00:07.160
+realidade e na hora que a gente for trabalhar
+
+3
+00:00:07.160 --> 00:00:08.900
+com várias coisas rodando ao mesmo tempo.
+
+4
+00:00:09.460 --> 00:00:12.240
+Então, o que acontece? A partir desse momento,
+
+5
+00:00:12.480 --> 00:00:17.660
+a gente vai precisar ter um pouco mais de cuidado, por exemplo, com banco de dados,
+
+6
+00:00:17.840 --> 00:00:20.480
+com portas, com variáveis de ambiente,
+
+7
+00:00:20.820 --> 00:00:24.680
+com Git Ignore e também com o processo de testabilidade.
+
+8
+00:00:24.840 --> 00:00:26.860
+Então, o que eu fiz aqui?
+
+9
+00:00:27.490 --> 00:00:29.530
+Dentro do meu Cloud MD, perceba,
+
+10
+00:00:29.550 --> 00:00:31.270
+eu estou tentando deixar ele aqui o mínimo possível
+
+11
+00:00:31.270 --> 00:00:35.330
+para a gente focar simplesmente no desenvolvimento.
+
+12
+00:00:35.330 --> 00:00:42.300
+Eu não estou querendo aqui passar por um processo tão iterativo de construção,
+
+13
+00:00:42.340 --> 00:00:45.020
+mas eu já tenho uma antecipação de coisas que
+
+14
+00:00:45.020 --> 00:00:47.280
+para mim são comuns que vão acontecer claramente.
+
+15
+00:00:48.000 --> 00:00:51.960
+Então, o que são uma dessas coisas? Primeira coisa,
+
+16
+00:00:52.600 --> 00:00:54.140
+Next.js porta.
+
+17
+00:00:54.800 --> 00:00:59.230
+Então, o que eu falo? Normalmente a porta 3000 está em uso.
+
+18
+00:00:59.670 --> 00:01:02.270
+E por que eu estou dizendo isso? Normalmente,
+
+19
+00:01:02.270 --> 00:01:05.330
+quando eu quero testar a minha aplicação ali no main,
+
+20
+00:01:05.450 --> 00:01:08.570
+eu vou utilizar a minha porta 3000. Então,
+
+21
+00:01:08.610 --> 00:01:11.450
+o que eu estou querendo dizer é que toda vez que
+
+22
+00:01:11.450 --> 00:01:14.750
+ele for querer fazer o desenvolvimento de uma feature,
+
+23
+00:01:14.930 --> 00:01:19.850
+para ele pegar a próxima porta a partir da 3001,
+
+24
+00:01:19.990 --> 00:01:25.250
+porque a 3000 eu estou reservando, vamos dizer assim, para o meu...
+
+25
+00:01:26.240 --> 00:01:28.640
+para o meu Next.js, que eu vou rodar no main,
+
+26
+00:01:28.760 --> 00:01:31.700
+que é como se fosse o que estivesse em produção. Então,
+
+27
+00:01:31.840 --> 00:01:34.740
+isso foi uma decisão arbitrária que eu tomei aqui nesse curso,
+
+28
+00:01:34.840 --> 00:01:36.960
+isso não significa que você vai ter que fazer isso no seu projeto.
+
+29
+00:01:37.740 --> 00:01:43.300
+Outra coisa é o seguinte, eu estou falando que o Postgres vai usar a porta 5432,
+
+30
+00:01:43.520 --> 00:01:46.400
+e o Postgres está rodando para mim num Docker. Então,
+
+31
+00:01:46.500 --> 00:01:49.620
+eu tenho um Docker com Post, que ele sobe o Postgres na minha máquina aqui.
+
+32
+00:01:50.060 --> 00:01:53.340
+Mas, novamente, eu só tenho uma porta 5432. Então,
+
+33
+00:01:53.460 --> 00:01:58.480
+todo o desenvolvimento aqui do software vai ter que rodar em cima dessa mesma porta.
+
+34
+00:01:58.860 --> 00:02:01.620
+Então, o que eu estou falando? Estou falando o seguinte, olha,
+
+35
+00:02:01.740 --> 00:02:05.790
+você vai rodar aqui na porta 5432 e você
+
+36
+00:02:05.790 --> 00:02:09.170
+vai reutilizar o Possible Container que já está rodando.
+
+37
+00:02:09.590 --> 00:02:10.850
+Se não estiver rodando,
+
+38
+00:02:10.890 --> 00:02:15.430
+você vai iniciar usando nesse repositório
+
+39
+00:02:15.430 --> 00:02:18.150
+e subindo aqui o Docker Compose YAML.
+
+40
+00:02:19.120 --> 00:02:23.500
+Outra coisa interessante que eu coloquei aqui é Perception Database.
+
+41
+00:02:23.600 --> 00:02:25.800
+Então, o que eu falei? Dentro do container,
+
+42
+00:02:26.060 --> 00:02:30.800
+você vai criar um banco de dados nomeado no formato Video, Max,
+
+43
+00:02:31.060 --> 00:02:37.200
+Cloud e uma Slug. Aqui, por exemplo, Video, Max, Cloud, funcionalidade 02, Alt.
+
+44
+00:02:37.760 --> 00:02:40.620
+E o que eu estou colocando aqui para ele é para ele nunca
+
+45
+00:02:40.620 --> 00:02:47.740
+rodar nenhuma migração em cima de outros bancos de dados que não são dele. Por quê?
+
+46
+00:02:47.820 --> 00:02:50.420
+Porque eu não quero ter um único banco de dados e
+
+47
+00:02:50.420 --> 00:02:52.040
+na hora que eu estou desenvolvendo em paralelo,
+
+48
+00:02:52.060 --> 00:02:54.940
+um banco de dados atrapalha o desenvolvimento
+
+49
+00:02:54.940 --> 00:02:59.120
+da outra feature que está sendo desenvolvida.
+
+50
+00:02:59.160 --> 00:03:00.460
+Eu preciso isolar esses caras.
+
+51
+00:03:00.460 --> 00:03:01.780
+Então, eu estou pedindo para ele criar um banco
+
+52
+00:03:01.780 --> 00:03:05.740
+de dados para cada feature naquele momento.
+
+53
+00:03:06.260 --> 00:03:08.060
+Aí eu coloquei aqui, Data Removal.
+
+54
+00:03:08.140 --> 00:03:12.960
+Você vai apenas poder remover databases e esquemas que você criou nessa sessão.
+
+55
+00:03:14.500 --> 00:03:17.960
+aqueles que começam com VideoMax Cloud e ali algum prefixo.
+
+56
+00:03:18.000 --> 00:03:21.700
+Qualquer outro banco de dados que o usuário tiver nessa sessão.
+
+57
+00:03:23.890 --> 00:03:30.450
+Aí a gente tem um outro ponto, que é o .env .local. Antes de iniciar o ambiente,
+
+58
+00:03:30.810 --> 00:03:37.430
+copie o .env .example para .env .local e faça a
+
+59
+00:03:37.430 --> 00:03:41.490
+alteração da porta e o nome do banco de dados,
+
+60
+00:03:41.610 --> 00:03:42.830
+a URL do banco de dados.
+
+61
+00:03:43.370 --> 00:03:46.830
+Esse aqui é um ponto importante que eu já estou ensinando ele aqui.
+
+62
+00:03:47.560 --> 00:03:49.800
+Outra coisa também que eu já queria dizer, pessoal,
+
+63
+00:03:49.880 --> 00:03:56.100
+muito do que está nessa instrução aqui pode ser reduzido basicamente por uma,
+
+64
+00:03:56.180 --> 00:03:57.480
+duas ou três linhas,
+
+65
+00:03:57.540 --> 00:04:00.500
+uma vez que você tem alguns scripts de inicialização.
+
+66
+00:04:00.780 --> 00:04:03.420
+A gente já falou no passado sobre scripts de inicialização.
+
+67
+00:04:03.660 --> 00:04:05.960
+Como nós não estamos focando nisso,
+
+68
+00:04:06.000 --> 00:04:11.280
+nesse capítulo ou nessa parte especificamente de SDD, Então,
+
+69
+00:04:11.420 --> 00:04:13.960
+eu estou fazendo isso de forma mais manual e eu
+
+70
+00:04:13.960 --> 00:04:15.940
+estou guiando o agente ali passo a passo.
+
+71
+00:04:16.060 --> 00:04:18.380
+Mas eu poderia criar um script que eu dou um init,
+
+72
+00:04:18.540 --> 00:04:20.880
+ele já faz tudo automático ali para mim, certo?
+
+73
+00:04:21.740 --> 00:04:25.820
+E o .env, .local, então ele vai copiar e vai alterar a porta aqui.
+
+74
+00:04:26.380 --> 00:04:30.960
+Outra coisa que eu tenho, e nesse caso, é específico do cloud, tá?
+
+75
+00:04:31.080 --> 00:04:34.860
+Que é o arquivo lanch .json. Esse arquivo aqui,
+
+76
+00:04:34.940 --> 00:04:39.520
+ele é criado na pasta, nesse caso, .cloud, tá?
+
+77
+00:04:40.100 --> 00:04:42.800
+E esse arquivo é um arquivo
+
+78
+00:04:42.800 --> 00:04:48.280
+que simplesmente o cloud cria para mim,
+
+79
+00:04:48.320 --> 00:04:51.180
+para eu rodar aquele preview no cloud desktop.
+
+80
+00:04:51.860 --> 00:04:58.820
+Então, isso, nesse caso aqui, é focado somente se eu for usar aquele ambiente.
+
+81
+00:04:59.850 --> 00:05:03.610
+Somente por isso que essa linha existe aqui para mim,
+
+82
+00:05:03.670 --> 00:05:07.090
+porque ele só vai trabalhar aqui nesse aspecto. Então,
+
+83
+00:05:07.230 --> 00:05:09.210
+eu vou falar o que aqui para ele.
+
+84
+00:05:09.530 --> 00:05:12.030
+Se você criar um launch .json,
+
+85
+00:05:12.170 --> 00:05:16.390
+você tem que usar a mesma porta que você está usando no .env .local.
+
+86
+00:05:16.410 --> 00:05:19.210
+E eu falei para ele nunca comitar o launch .json,
+
+87
+00:05:19.370 --> 00:05:23.650
+porque ele também já está no .gitignore. Beleza? Então,
+
+88
+00:05:23.670 --> 00:05:27.810
+esse é um ponto para configurar o minimamente do ambiente para
+
+89
+00:05:27.810 --> 00:05:30.230
+eu poder rodar esses caras em paralelo e etc.
+
+90
+00:05:31.000 --> 00:05:34.180
+Outra coisa que eu coloquei aqui também é carregue
+
+91
+00:05:34.180 --> 00:05:38.160
+a skill next .js .bestpractice e lembrando também, tá?
+
+92
+00:05:39.330 --> 00:05:42.010
+no momento que a gente está desenvolvendo, está no Next 16,
+
+93
+00:05:42.330 --> 00:05:45.010
+e o Next 16, quando a gente cria...
+
+94
+00:05:45.240 --> 00:05:50.260
+ele até gera um arquivo falando, olha, esse é o Next que você não conhece,
+
+95
+00:05:50.280 --> 00:05:52.500
+então você pode ler a documentação em tal lugar.
+
+96
+00:05:52.700 --> 00:05:55.520
+Então ele trabalha ali com o Progressive Disclosure para
+
+97
+00:05:55.520 --> 00:05:58.700
+conseguir carregar as novidades para a gente conseguir.
+
+98
+00:05:58.920 --> 00:06:02.100
+Então o próprio Next .js é como se ele já tivesse feito isso,
+
+99
+00:06:02.180 --> 00:06:04.780
+a gente pode depois colocar essa linha,
+
+100
+00:06:04.860 --> 00:06:07.200
+mas como eu estou trabalhando já com essa skill,
+
+101
+00:06:07.300 --> 00:06:09.760
+Eu quero evitar muita contradição e etc.
+
+102
+00:06:10.690 --> 00:06:13.290
+E aqui é a parte de teste. Então,
+
+103
+00:06:13.670 --> 00:06:16.370
+Em relação a teste, eu estou colocando o seguinte, olha,
+
+104
+00:06:16.510 --> 00:06:20.390
+Os testes que você vai rodar, você vai rodar os unit tests ali com o iTest,
+
+105
+00:06:20.450 --> 00:06:27.030
+Os testes E2E, end-to-end, front-end testes, eles precisam,
+
+106
+00:06:27.030 --> 00:06:33.750
+Quando eles estiverem no critério de
+
+107
+00:06:33.750 --> 00:06:36.870
+Aceitação e eles precisarem de navegação,
+
+108
+00:06:36.870 --> 00:06:42.490
+DOM, formulários ou qualquer comportamento visual, comportamento visual,
+
+109
+00:06:43.370 --> 00:06:47.330
+Qualquer coisa que tenha, o usuário pode clicar, ele pode ser,
+
+110
+00:06:47.430 --> 00:06:49.750
+Ele pode dar um submit, ele pode navegar,
+
+111
+00:06:49.750 --> 00:06:56.060
+O critério é navegar. Então,
+
+112
+00:06:56.160 --> 00:06:57.300
+Esse aqui é um ponto.
+
+113
+00:06:57.640 --> 00:07:00.200
+Toda vez que nós tivermos que fazer isso,
+
+114
+00:07:00.800 --> 00:07:02.500
+Isso aqui, na realidade,
+
+115
+00:07:02.520 --> 00:07:07.000
+Vai ser considerado para a gente um teste de front-end E2E.
+
+116
+00:07:07.200 --> 00:07:12.690
+Então, a gente obriga, nesse caso, o agente a fazer esse teste. Porque o que acontece?
+
+117
+00:07:13.430 --> 00:07:15.970
+Eu acho que você já viu em sessões anteriores,
+
+118
+00:07:16.010 --> 00:07:19.990
+Ele desenvolveu o sistema sem ao menos iniciar o servidor.
+
+119
+00:07:20.310 --> 00:07:22.090
+Então, quando eu estou falando para ele,
+
+120
+00:07:22.130 --> 00:07:24.990
+Quando ele olha os critérios de aceitação e percebe
+
+121
+00:07:24.990 --> 00:07:29.330
+Que nesse critério de aceitação ele vai precisar navegar,
+
+122
+00:07:29.430 --> 00:07:34.790
+Então esse tipo de coisa vai forçar com que ele utilize o ambiente.
+
+123
+00:07:35.170 --> 00:07:38.310
+E aqui eu estou falando como que você roda esse ambiente.
+
+124
+00:07:38.860 --> 00:07:42.520
+Então, eu estou colocando assim, como rodar o teste Z2Z? Então,
+
+125
+00:07:42.580 --> 00:07:46.600
+Se você tentar utilizar o Launch.json com o Preview Start,
+
+126
+00:07:46.820 --> 00:07:51.580
+Novamente, nesse caso, é específico para aquela interface do Cloud Desktop.
+
+127
+00:07:52.160 --> 00:07:56.040
+Você pode utilizar com o Preview Start. O que acontece?
+
+128
+00:07:56.940 --> 00:07:59.360
+Não necessariamente a gente vai estar naquele ambiente,
+
+129
+00:07:59.460 --> 00:08:00.660
+Muitas vezes a gente vai estar aqui na IDE.
+
+130
+00:08:01.240 --> 00:08:06.460
+Se isso aqui falhar, você vai carregar o Playwright CLI, a skill,
+
+131
+00:08:06.930 --> 00:08:10.550
+E vai rodar em Headless Mode. O que é Headless Mode? Basicamente,
+
+132
+00:08:10.550 --> 00:08:15.730
+É quando o browser não vai precisar abrir ali na nossa frente. Então,
+
+133
+00:08:15.770 --> 00:08:20.210
+Somente pelo fato disso acontecer, ele vai conseguir fazer os testes ali também.
+
+134
+00:08:20.860 --> 00:08:24.120
+Outra coisa que eu coloquei é, antes de rodar qualquer teste,
+
+135
+00:08:24.520 --> 00:08:29.290
+Tenha certeza que o banco de dados existe e que as
+
+136
+00:08:29.290 --> 00:08:34.990
+Migrações foram aplicadas e que o servidor está rodando na porta correta.
+
+137
+00:08:35.820 --> 00:08:41.540
+E o que eu falei aqui também para ele é, como a gente tem uma plataforma de vídeo,
+
+138
+00:08:41.660 --> 00:08:45.820
+Ele vai precisar ter um vídeo de exemplo para que ele
+
+139
+00:08:45.820 --> 00:08:50.440
+Consiga fazer o upload e fazer o teste ali para a gente. Então, nesse caso aqui,
+
+140
+00:08:50.540 --> 00:08:53.340
+Eu coloquei, olha, tem um vídeo de exemplo,
+
+141
+00:08:53.440 --> 00:08:57.460
+Se você precisar de um vídeo para qualquer tipo de teste ou simulação,
+
+142
+00:08:57.480 --> 00:09:03.060
+Use o vídeo sample / videoteste.mkv, que eu criei um arquivinho aqui,
+
+143
+00:09:03.160 --> 00:09:05.790
+Ó, vídeo sample, que está esse cara aqui para ele poder usar.
+
+144
+00:09:06.690 --> 00:09:08.630
+E aqui na parte de Git é,
+
+145
+00:09:09.590 --> 00:09:14.410
+Sempre que você resolver um merge ou trabalhar com conflitos,
+
+146
+00:09:14.410 --> 00:09:18.290
+Você vai ter que rodar novamente os testes que foram afetados naquela área.
+
+147
+00:09:18.510 --> 00:09:22.290
+Se algum critério de aceitação for impactado por esse
+
+148
+00:09:22.290 --> 00:09:27.350
+Conflito e precisar de qualquer interação com front-end,
+
+149
+00:09:27.430 --> 00:09:31.570
+Você vai ter que também rodar o teste E2E antes de terminar.
+
+150
+00:09:31.830 --> 00:09:35.390
+Isso aqui é apenas um reforço do tipo. Eu sei que vai ter conflito.
+
+151
+00:09:35.590 --> 00:09:37.970
+Eu vou pedir para ele resolver conflitos,
+
+152
+00:09:37.970 --> 00:09:39.890
+provavelmente na hora que ele terminar a tarefa,
+
+153
+00:09:39.950 --> 00:09:41.670
+eu vou pedir para ele, veja, olha,
+
+154
+00:09:41.810 --> 00:09:44.950
+tenta ver o que tem no main para você fazer um
+
+155
+00:09:44.950 --> 00:09:46.890
+merge antes de eu gerar a minha pull request.
+
+156
+00:09:47.310 --> 00:09:48.810
+Então, quando eu pedir para fazer isso,
+
+157
+00:09:48.930 --> 00:09:52.010
+ele já sabe que ele vai ter que rodar os testes novamente.
+
+158
+00:09:52.450 --> 00:09:55.190
+É um mínimo que eu coloquei aqui.
+
+159
+00:09:56.190 --> 00:10:01.750
+Novamente, dá para a gente reduzir bastante esse CloudMD com alguns desses...
+
+160
+00:10:02.140 --> 00:10:05.740
+Com alguns desses tweaks que a gente pode fazer e etc.
+
+161
+00:10:06.080 --> 00:10:09.300
+Mas eu estou deixando de uma forma mais explícita aqui para você.
+
+162
+00:10:09.500 --> 00:10:12.800
+Então isso é uma parte do que eu queria mostrar.
+
+163
+00:10:13.140 --> 00:10:16.300
+Agora a outra parte vai no próximo vídeo que eu
+
+164
+00:10:16.300 --> 00:10:18.860
+vou mostrar aqui para vocês na parte de implementação.
+
+165
+00:10:19.220 --> 00:10:20.680
+Como é que a gente vai fazer.
+

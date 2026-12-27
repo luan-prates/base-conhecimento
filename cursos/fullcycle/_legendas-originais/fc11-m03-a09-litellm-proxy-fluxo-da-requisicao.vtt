@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.860 --> 00:00:03.730
+Olá pessoal, tudo bem? Aí nos vídeos anteriores,
+
+2
+00:00:03.730 --> 00:00:06.850
+a gente acabou vendo que o Lite LLM Proxy,
+
+3
+00:00:06.910 --> 00:00:10.610
+ele muda o desenho da arquitetura e ele deixa de ser apenas
+
+4
+00:00:10.610 --> 00:00:14.990
+uma biblioteca dentro da aplicação e passa a ser um serviço separado, né? Agora,
+
+5
+00:00:15.030 --> 00:00:19.690
+vamos olhar para o fluxo de uma requisição por dentro. Imagina que uma aplicação,
+
+6
+00:00:19.710 --> 00:00:23.550
+ele precisa chamar um modelo. Em vez de chamar diretamente o provider,
+
+7
+00:00:23.810 --> 00:00:26.990
+ele envia uma requisição HTTP para o Lite LLM Proxy.
+
+8
+00:00:27.130 --> 00:00:30.950
+Essa requisição normalmente vai como um Bearer Token,
+
+9
+00:00:32.150 --> 00:00:38.470
+como autorização, né? Só que esse token, ele não precisa ser a chave real da OpenAI,
+
+10
+00:00:38.670 --> 00:00:41.910
+da Anthropic, da Google, da AWS ou de qualquer outro provider.
+
+11
+00:00:42.230 --> 00:00:47.590
+Ele pode ser uma chave virtual criada pelo próprio LiteLLM.
+
+12
+00:00:47.690 --> 00:00:50.650
+Então, esse conceito, ele é muito importante, por quê?
+
+13
+00:00:51.280 --> 00:00:56.220
+A Virtual Key funciona como uma chave de acesso emitida pela Gateway.
+
+14
+00:00:56.480 --> 00:01:00.040
+A aplicação usa essa chave para chamar o LiteLLM
+
+15
+00:01:00.040 --> 00:01:04.860
+Proxy e o proxy por trás das credenciais reais usando...
+
+16
+00:01:05.070 --> 00:01:06.950
+usando pelos providers. Então,
+
+17
+00:01:07.050 --> 00:01:11.270
+a aplicação não precisa agora carregar a chave real do provider,
+
+18
+00:01:11.450 --> 00:01:16.570
+ela carrega uma chave controlada pelo Lite LLM. E isso já muda bastante a segurança,
+
+19
+00:01:16.630 --> 00:01:17.750
+a parte de governança,
+
+20
+00:01:17.790 --> 00:01:21.890
+porque agora você pode criar uma chave para uma aplicação específica,
+
+21
+00:01:21.910 --> 00:01:24.570
+outra para um outro time, outra para um outro ambiente,
+
+22
+00:01:24.870 --> 00:01:28.030
+outra para um outro serviço interno, outra para um agente, etc.
+
+23
+00:01:28.730 --> 00:01:34.090
+Então, quando a requisição chega no Lite LLM Proxy, ele valida essa Virtual Key.
+
+24
+00:01:34.170 --> 00:01:37.850
+Ele verifica se essa aba existe, se ela está ativa, se está dentro do budget,
+
+25
+00:01:38.010 --> 00:01:40.730
+ou seja, do orçamento, se pode acessar aquele modelo,
+
+26
+00:01:41.010 --> 00:01:44.290
+se não ultrapassou nenhum dos limites configurados e tudo mais.
+
+27
+00:01:44.710 --> 00:01:46.450
+Então, essa verificação,
+
+28
+00:01:46.450 --> 00:01:49.770
+inclusive, ela pode usar cache em memória, pode usar um Redis,
+
+29
+00:01:49.770 --> 00:01:51.890
+um banco de dados, depende da configuração.
+
+30
+00:01:52.240 --> 00:01:56.340
+Em produção isso importa porque você não vai querer transformar cada requisição
+
+31
+00:01:56.340 --> 00:01:59.240
+em uma sequência pesada de leitura no banco de dados.
+
+32
+00:01:59.660 --> 00:02:03.040
+E depois da chave entram os rate limits.
+
+33
+00:02:03.700 --> 00:02:06.670
+Aqui... a gente já está falando de limites como
+
+34
+00:02:06.670 --> 00:02:09.690
+requests por minuto e tokens por minuto. Então,
+
+35
+00:02:09.790 --> 00:02:12.810
+esses limites podem existir em níveis diferentes.
+
+36
+00:02:13.210 --> 00:02:17.210
+Pode existir limite global do servidor, um limite por Virtual Key,
+
+37
+00:02:17.370 --> 00:02:20.770
+um limite por usuário ou um limite por time, por exemplo.
+
+38
+00:02:21.010 --> 00:02:23.670
+Isso é importante porque a IA tem uma
+
+39
+00:02:23.670 --> 00:02:26.690
+característica diferente de muitas chamadas tradicionais.
+
+40
+00:02:26.850 --> 00:02:28.350
+Quando você chama uma API comum,
+
+41
+00:02:28.510 --> 00:02:31.970
+normalmente você se preocupa com latência, throughput e disponibilidade.
+
+42
+00:02:32.490 --> 00:02:35.910
+Com IA, além disso, você passa a se preocupar com custo,
+
+43
+00:02:35.910 --> 00:02:37.490
+com token, com cota de providers,
+
+44
+00:02:37.770 --> 00:02:42.190
+com risco que uma feature tem de consumir muito mais do que ela deveria. Então,
+
+45
+00:02:42.270 --> 00:02:45.550
+o rate limit e o budget, eles não são detalhes operacionais soltos.
+
+46
+00:02:45.610 --> 00:02:47.790
+Eles viram parte da arquitetura e de controle.
+
+47
+00:02:48.230 --> 00:02:54.190
+Depois que o proxy valida essa chave, o budget, os limites e as requisições,
+
+48
+00:02:54.250 --> 00:03:00.400
+elas acabam chegando ali nos endpoints internos do Lite LLM Proxy,
+
+49
+00:03:00.540 --> 00:03:05.720
+e esses endpoints podem ser compatíveis com as chamadas como chat completions,
+
+50
+00:03:05.720 --> 00:03:12.000
+embeddings, responses e outros recursos aí suportados. Então, a partir daí,
+
+51
+00:03:12.140 --> 00:03:15.040
+A requisição é encaminhada para uma peça central,
+
+52
+00:03:15.200 --> 00:03:19.500
+que é o famoso router, ok? E no final das contas,
+
+53
+00:03:19.500 --> 00:03:22.440
+No próximo vídeo a gente continua para você entender
+
+54
+00:03:22.440 --> 00:03:24.860
+como é que esse esquema de roteamento funciona.
+

@@ -1,0 +1,1066 @@
+WEBVTT
+
+1
+00:00:00.530 --> 00:00:02.230
+Olá pessoal, tudo bem?
+
+2
+00:00:02.350 --> 00:00:05.090
+Na aula anterior a gente falou sobre superfícies de
+
+3
+00:00:05.090 --> 00:00:08.470
+ataque e trust boundaries em aplicações com IA.
+
+4
+00:00:08.570 --> 00:00:11.350
+E agora eu quero que esses conceitos,
+
+5
+00:00:11.390 --> 00:00:13.590
+eu quero pegar esses conceitos de olhar para
+
+6
+00:00:13.590 --> 00:00:16.050
+o sistema que a gente realmente construiu.
+
+7
+00:00:16.150 --> 00:00:18.730
+E a ideia dessa aula não é corrigir nada ainda.
+
+8
+00:00:18.890 --> 00:00:22.010
+O objetivo é criar uma fotografia da arquitetura atual,
+
+9
+00:00:22.170 --> 00:00:24.690
+identificar onde a confiança muda,
+
+10
+00:00:24.730 --> 00:00:29.230
+quais controles já existem e quais pontos ainda precisam de atenção.
+
+11
+00:00:30.130 --> 00:00:35.030
+Olhar esse primeiro diagrama, eu simplifiquei bastante a arquitetura de propósito.
+
+12
+00:00:35.230 --> 00:00:40.090
+Aqui nós temos o usuário entrando na aplicação,
+
+13
+00:00:40.190 --> 00:00:44.650
+passando pelo query planner no final das contas,
+
+14
+00:00:44.650 --> 00:00:49.290
+também pelo retrieval e chegando no modelo e
+
+15
+00:00:49.290 --> 00:00:52.830
+depois voltando ali de novo para a aplicação.
+
+16
+00:00:53.350 --> 00:00:57.350
+Também a gente tem a nossa base de conhecimento e também
+
+17
+00:01:01.490 --> 00:01:03.530
+E também a gente tem um agente,
+
+18
+00:01:03.550 --> 00:01:07.750
+onde a gente tem uma ferramenta que a gente pode gerar um efeito real no sistema.
+
+19
+00:01:08.550 --> 00:01:12.390
+Então, o ponto principal aqui não é ficar decorando o componente.
+
+20
+00:01:12.450 --> 00:01:15.770
+O que eu quero olhar são essas quatro boundaries.
+
+21
+00:01:16.190 --> 00:01:21.490
+E esse aí eu acho que é o ponto principal. Essa primeira boundary aqui é,
+
+22
+00:01:21.530 --> 00:01:25.050
+na realidade, o quê? É o input boundary, que é onde o usuário chega.
+
+23
+00:01:25.630 --> 00:01:28.470
+O segundo ponto é o contexto, ou data boundary.
+
+24
+00:01:29.750 --> 00:01:33.530
+Basicamente, é onde, na realidade...
+
+25
+00:01:34.670 --> 00:01:38.510
+A gente faz o retrieval dos documentos que estão ali no PG
+
+26
+00:01:38.510 --> 00:01:41.570
+Vector e a gente coloca os chunks no contexto do modelo.
+
+27
+00:01:41.810 --> 00:01:44.690
+E aqui tem uma mudança importante de confiança.
+
+28
+00:01:44.750 --> 00:01:47.870
+Só porque o documento está dentro do nosso banco,
+
+29
+00:01:47.990 --> 00:01:51.870
+não significa que o conteúdo dele deve ser automaticamente confiável.
+
+30
+00:01:52.010 --> 00:01:55.790
+Alguém criou esse documento, alguém colocou metadado nele,
+
+31
+00:01:55.830 --> 00:01:57.980
+alguém... Passou para uma, vamos dizer,
+
+32
+00:01:58.100 --> 00:02:01.040
+ele passou para uma ingestão e depois esse texto
+
+33
+00:02:01.040 --> 00:02:06.100
+faz parte do contexto que o modelo vai interpretar.
+
+34
+00:02:06.140 --> 00:02:11.240
+Então, você consegue perceber que cada parte aqui começa a ter uma ação.
+
+35
+00:02:11.950 --> 00:02:15.330
+Por exemplo, quando a gente está falando no input boundary,
+
+36
+00:02:15.510 --> 00:02:19.910
+aqui o usuário está fora da aplicação e envia o conteúdo para dentro dela.
+
+37
+00:02:20.110 --> 00:02:24.990
+E essa pergunta é simples. Eu posso confiar naquilo que o usuário está enviando?
+
+38
+00:02:25.110 --> 00:02:28.190
+E a resposta é, obviamente, que não.
+
+39
+00:02:28.270 --> 00:02:30.290
+Só que uma aplicação com IA...
+
+40
+00:02:30.500 --> 00:02:34.080
+E isso é especialmente importante porque esse conteúdo não vai
+
+41
+00:02:34.080 --> 00:02:36.640
+apenas preencher um campo no banco de dados.
+
+42
+00:02:36.720 --> 00:02:40.300
+Ele pode influenciar um modelo que vai tomar as decisões. Então,
+
+43
+00:02:40.400 --> 00:02:46.160
+esse aí é um ponto importante. A gente tem também aqui, no final das contas,
+
+44
+00:02:46.200 --> 00:02:51.770
+um terceiro boundary, que é o model... Output Boundary, tá? O modelo,
+
+45
+00:02:51.790 --> 00:02:56.870
+ele gera uma resposta ou uma decisão e devolve isso para o código da aplicação.
+
+46
+00:02:57.050 --> 00:03:01.770
+Hoje, nós já usamos a Structure Output e o Pydantic em vários
+
+47
+00:03:01.770 --> 00:03:07.090
+pontos e isso é um controle importante porque garante o formato da resposta,
+
+48
+00:03:07.330 --> 00:03:11.410
+vamos dizer assim. Mas ele não garante que o conteúdo... Está correto.
+
+49
+00:03:11.430 --> 00:03:16.370
+Um JSON perfeitamente válido ainda pode carregar, vamos dizer assim,
+
+50
+00:03:16.450 --> 00:03:18.250
+uma decisão errada. Então,
+
+51
+00:03:18.370 --> 00:03:21.010
+A saída do modelo precisa continuar sendo
+
+52
+00:03:21.010 --> 00:03:25.590
+tratada como algo que não é automaticamente confiável.
+
+53
+00:03:25.750 --> 00:03:29.710
+E daí, a gente tem o nosso quarto boundary ali, que é o nosso...
+
+54
+00:03:29.900 --> 00:03:36.900
+Action Boundary. Essa aparece principalmente no nosso Support Triage Agent. Por quê?
+
+55
+00:03:36.980 --> 00:03:41.780
+Porque o modelo pode escolher chamar uma ferramenta como Create Support Ticket
+
+56
+00:03:41.780 --> 00:03:46.260
+e nesse momento nós deixamos de ter apenas a geração de texto.
+
+57
+00:03:46.500 --> 00:03:49.980
+A gente tem no final das contas uma decisão probabilística
+
+58
+00:03:49.980 --> 00:03:53.520
+que no final das contas pode virar um efeito real.
+
+59
+00:03:53.870 --> 00:03:56.210
+Hoje, a ferramenta possui esquema,
+
+60
+00:03:56.230 --> 00:03:59.750
+validação de severidade e alguns controles básicos.
+
+61
+00:03:59.850 --> 00:04:01.590
+Mas existe uma pergunta maior.
+
+62
+00:04:01.870 --> 00:04:05.410
+Só porque o modelo escolheu usar essas ferramentas não
+
+63
+00:04:05.410 --> 00:04:08.630
+significa que ele está autorizado a fazer isso.
+
+64
+00:04:08.790 --> 00:04:11.250
+Então, não necessariamente isso é verdade.
+
+65
+00:04:11.550 --> 00:04:15.190
+E essa fronteira entre a decisão e a execução vai ser
+
+66
+00:04:15.190 --> 00:04:20.550
+uma das mais importantes quando a gente chegar na parte de agentes. Agora...
+
+67
+00:04:20.720 --> 00:04:24.840
+Se a gente descer um pouco o documento, a gente acaba, de forma geral,
+
+68
+00:04:24.980 --> 00:04:30.880
+tendo o diagrama completo do que a gente construiu. Então, aqui, só para você saber,
+
+69
+00:04:30.960 --> 00:04:36.860
+no final das contas, essa aula é quase que um documento que foi gerado,
+
+70
+00:04:36.940 --> 00:04:41.420
+mas um ponto é importante, inclusive, você entender. Inclusive, tem uma
+
+71
+00:04:41.930 --> 00:04:46.390
+legenda sobre as zonas de confiança.
+
+72
+00:04:46.570 --> 00:04:50.090
+Mas eu não quero gastar um tempo gigante. Se você olhar aqui,
+
+73
+00:04:50.430 --> 00:04:55.350
+A forma de como a gente olha o fluxo de sistema acaba sendo um pouco diferente, né?
+
+74
+00:04:55.410 --> 00:05:00.670
+Porque aqui eu tenho o cliente chegando aqui na aplicação.
+
+75
+00:05:00.670 --> 00:05:02.710
+Deixa eu tentar aumentar um pouquinho mais esse
+
+76
+00:05:02.710 --> 00:05:05.410
+cara para você conseguir enxergar melhor.
+
+77
+00:05:05.530 --> 00:05:10.990
+Na realidade, eu preciso fazer isso, né? Fica melhor para eu conseguir navegar.
+
+78
+00:05:11.700 --> 00:05:14.600
+Aqui, eu tenho o cliente chegando e eu estou
+
+79
+00:05:14.600 --> 00:05:17.920
+aqui em algo chamado de Trusted Application Code.
+
+80
+00:05:18.330 --> 00:05:21.170
+O que isso significa nessa parte aqui?
+
+81
+00:05:21.550 --> 00:05:24.590
+Onde eu tenho o código? Perceba que tudo isso aqui,
+
+82
+00:05:24.690 --> 00:05:29.150
+na realidade, são pontos determinísticos aqui no nosso ponto. Então,
+
+83
+00:05:29.190 --> 00:05:33.470
+eu posso chamar essa parte aqui de Trusted Application Code,
+
+84
+00:05:33.570 --> 00:05:37.750
+ou seja, a execução determinística escrita para a aplicação.
+
+85
+00:05:38.410 --> 00:05:41.140
+Outra coisa... que você vai perceber tem,
+
+86
+00:05:41.260 --> 00:05:44.920
+eu tenho um outro boundary aqui, que é o do agente,
+
+87
+00:05:44.960 --> 00:05:48.100
+que é o de query planner, que é o re-ranker,
+
+88
+00:05:48.140 --> 00:05:52.200
+e aqui eu tenho o answer model aqui também.
+
+89
+00:05:53.120 --> 00:05:57.160
+E aí a gente acaba caindo nessa parte de retrieval e tudo mais.
+
+90
+00:05:57.730 --> 00:06:02.070
+E aqui a gente vai para um outro boundary, que é a parte de persistência e de dados.
+
+91
+00:06:02.210 --> 00:06:07.550
+Então, eu tenho o PG Vector, eu tenho o meu arquivo JSON, o Current Usage, etc.
+
+92
+00:06:08.090 --> 00:06:12.450
+e tudo mais. Então, se você começar a perceber nessa arquitetura,
+
+93
+00:06:12.530 --> 00:06:16.090
+você vai começar a ver que eu tenho o Knowledge Pipeline,
+
+94
+00:06:16.310 --> 00:06:18.950
+eu tenho aqui o External System,
+
+95
+00:06:19.050 --> 00:06:24.010
+que ele acaba acessando tanto o LangFuse como a API da OpenAI e tudo mais.
+
+96
+00:06:24.270 --> 00:06:27.090
+Agora, o ponto mais interessante aqui...
+
+97
+00:06:27.120 --> 00:06:32.520
+é que cada vez que eu tenho uma setinha apontando e saindo de um boundary
+
+98
+00:06:32.520 --> 00:06:36.060
+para o outro significa que no final das contas eu
+
+99
+00:06:36.060 --> 00:06:39.300
+posso ter uma superfície de ataque porque
+
+100
+00:06:39.300 --> 00:06:44.140
+eu tô saindo de um lado para o outro e da mesma forma como eu saio
+
+101
+00:06:44.140 --> 00:06:49.440
+Do meu código é caio aqui para a parte do model aqui em relação a isso eu,
+
+102
+00:06:49.580 --> 00:06:51.940
+Essa setinha ela pode voltar
+
+103
+00:06:52.590 --> 00:06:57.190
+Para um boundary anterior. E aqui, esse dado que eu recebo do agente,
+
+104
+00:06:57.230 --> 00:07:00.770
+Eu tenho que pensar em como que isso aqui vai ser tratado nesse ponto.
+
+105
+00:07:01.010 --> 00:07:03.170
+Então, a ideia inicial aqui, na realidade,
+
+106
+00:07:03.170 --> 00:07:07.370
+Não é ficar dando uma aula de arquitetura,
+
+107
+00:07:07.370 --> 00:07:10.030
+Mas a gente começa a perceber que, por exemplo,
+
+108
+00:07:10.230 --> 00:07:14.610
+Se eu mando algo desse ponto verde...
+
+109
+00:07:14.880 --> 00:07:17.740
+Para um outro ponto verde, index, index, aqui,
+
+110
+00:07:17.880 --> 00:07:21.520
+AppIndex.py que a gente tem, e ele cai direto para o pipeline,
+
+111
+00:07:21.900 --> 00:07:24.740
+Eu sei que eu tenho atributos,
+
+112
+00:07:24.840 --> 00:07:27.540
+Vamos dizer assim, mais seguros,
+
+113
+00:07:27.560 --> 00:07:30.460
+Porque está saindo de uma parte determinística, vamos dizer,
+
+114
+00:07:30.640 --> 00:07:33.020
+Para uma outra parte determinística. Então,
+
+115
+00:07:33.060 --> 00:07:36.700
+A gente começa a ter esses tipos de informação. Agora,
+
+116
+00:07:36.760 --> 00:07:39.800
+A ideia principal é, toda vez que eu saio de um boundary,
+
+117
+00:07:40.020 --> 00:07:43.480
+Isso, cara, vai se comunicar com...
+
+118
+00:07:44.590 --> 00:07:46.130
+Com outros aspectos,
+
+119
+00:07:46.130 --> 00:07:50.910
+A gente tem que verificar qual tipo de dado é algo que vai se chamar o modelo,
+
+120
+00:07:51.170 --> 00:07:54.950
+É algo que é determinístico, é algo que está externo,
+
+121
+00:07:54.970 --> 00:08:00.030
+É algo que no final das contas acaba caindo numa outra stack,
+
+122
+00:08:00.170 --> 00:08:01.790
+Que nesse caso é de observabilidade,
+
+123
+00:08:01.790 --> 00:08:05.530
+Porém, a gente sabe que a observabilidade gera dados
+
+124
+00:08:05.530 --> 00:08:08.430
+E esses dados podem entrar e ficar...
+
+125
+00:08:08.960 --> 00:08:11.960
+Sendo utilizados na hora que o modelo vai rodar
+
+126
+00:08:11.960 --> 00:08:14.400
+Ou na hora que a aplicação vai utilizar.
+
+127
+00:08:14.740 --> 00:08:17.560
+Então, é importante a gente entender, olha só as fronteiras,
+
+128
+00:08:17.660 --> 00:08:21.240
+Do usuário para a aplicação, da aplicação para o modelo,
+
+129
+00:08:21.480 --> 00:08:23.120
+Do modelo pode ir para a aplicação.
+
+130
+00:08:23.580 --> 00:08:26.100
+O Data Boundary pode ser para o Model Boundary.
+
+131
+00:08:26.200 --> 00:08:28.340
+E o Model Decision pode ir para o Data Boundary.
+
+132
+00:08:28.540 --> 00:08:30.840
+E a app pode chamar a parte externa.
+
+133
+00:08:30.880 --> 00:08:33.800
+Então aqui eu tenho uma legenda, depois você vai olhar com calma.
+
+134
+00:08:33.900 --> 00:08:37.500
+E eu não quero trazer e fazer essa aula ficar aqui gigante,
+
+135
+00:08:37.520 --> 00:08:39.260
+Porque é um documento grande,
+
+136
+00:08:39.420 --> 00:08:43.180
+Mas é interessante você olhar esse cara aí no repositório, tá?
+
+137
+00:08:43.740 --> 00:08:49.340
+Um outro ponto importante que a gente acaba tendo é a parte de assets.
+
+138
+00:08:49.640 --> 00:08:52.540
+Então, cada asset é algo que pode ser lido,
+
+139
+00:08:52.540 --> 00:08:57.540
+Alterado ou forjado por quem, na realidade, não deveria. Então,
+
+140
+00:08:57.660 --> 00:09:00.820
+É aqui que são os pontos que são importantes para a gente se ligar.
+
+141
+00:09:00.940 --> 00:09:03.760
+Ou seja, a entrada do usuário é um asset,
+
+142
+00:09:03.940 --> 00:09:08.560
+Porque essa entrada não é confiável, ela alcança o planner, o re-ranking,
+
+143
+00:09:08.560 --> 00:09:11.540
+Etc. O System Prompt também é um outro asset.
+
+144
+00:09:11.800 --> 00:09:14.400
+Os documentos do Knowledge Base são um outro asset.
+
+145
+00:09:15.640 --> 00:09:19.940
+Os metadados, os embeddings, o Tenant Identity, as respostas,
+
+146
+00:09:19.980 --> 00:09:22.880
+Cada um desses caras são caras que podem ser
+
+147
+00:09:22.880 --> 00:09:26.660
+Utilizados no final das contas para a mudança.
+
+148
+00:09:26.670 --> 00:09:30.450
+Mudar, na realidade, o comportamento do sistema e trazer problemas de segurança.
+
+149
+00:09:31.030 --> 00:09:34.530
+Então, aqui a gente tem os boundaries que são confiáveis,
+
+150
+00:09:34.810 --> 00:09:38.970
+Onde a gente tem do usuário para o nosso FastAPI,
+
+151
+00:09:39.250 --> 00:09:41.310
+A gente tem o usuário para o Carry Planner,
+
+152
+00:09:41.410 --> 00:09:43.610
+A gente tem o Knowledge Base para a parte de ingestion,
+
+153
+00:09:43.690 --> 00:09:47.330
+A gente tem ingestion para o Vector Store, do Vector Store to Model,
+
+154
+00:09:47.530 --> 00:09:51.870
+Do Model Output para a aplicação, do User para o suporte,
+
+155
+00:09:51.970 --> 00:09:56.080
+Do Agente para a decisão da ferramenta. E o output para o contexto,
+
+156
+00:09:56.300 --> 00:09:58.680
+A aplicação para o OpenTelemetry, a aplicação evaluation,
+
+157
+00:09:59.220 --> 00:10:03.280
+O dataset para o evaluation runner. Agora, tudo isso, de forma geral,
+
+158
+00:10:03.340 --> 00:10:08.040
+São itens que nós temos na realidade de proteção e você vai perceber
+
+159
+00:10:08.040 --> 00:10:11.020
+Que muito disso é porque ele
+
+160
+00:10:11.020 --> 00:10:15.060
+Acaba interagindo direto com a nossa aplicação.
+
+161
+00:10:15.140 --> 00:10:19.620
+Mas a gente tem diversas superfícies de ataque e é sobre isso que eu queria falar.
+
+162
+00:10:19.820 --> 00:10:21.740
+Eu não quero passar por uma a uma.
+
+163
+00:10:22.010 --> 00:10:27.210
+Mas o que eu fiz? Eu cruzei essa superfície de ataque com o WASP,
+
+164
+00:10:27.330 --> 00:10:32.080
+Que na realidade, no final das contas, o que ele faz?
+
+165
+00:10:32.360 --> 00:10:37.420
+Ele tem os top 10 riscos que a gente tem de segurança aqui nesse caso.
+
+166
+00:10:37.640 --> 00:10:39.400
+Então, se você for olhar,
+
+167
+00:10:39.540 --> 00:10:43.260
+Só para você que talvez nunca tenha ouvido falar de WASP,
+
+168
+00:10:43.400 --> 00:10:46.040
+Se eu acessar aqui, deixa eu pegar.
+
+169
+00:10:46.880 --> 00:10:49.940
+Se você acessar, eu vou deixar o link disponível para vocês,
+
+170
+00:10:50.140 --> 00:10:54.800
+Mas eu tenho aqui o Top 10 de GNI e LLM aqui nesse caso,
+
+171
+00:10:54.820 --> 00:10:57.980
+2026, e ele tem um documento,
+
+172
+00:10:57.980 --> 00:11:01.960
+Um PDF que ele traz que você pode ter acesso a esses recursos.
+
+173
+00:11:02.360 --> 00:11:08.400
+E se você for olhar aqui nesse PDF, você vai perceber que é um documento bem grande.
+
+174
+00:11:09.260 --> 00:11:13.600
+Que tem no final das contas, ele tem 122 páginas, esse cara.
+
+175
+00:11:13.760 --> 00:11:20.220
+Ele mostra as diferenças do que foi mudado em relação a 2025, em relação a 2026,
+
+176
+00:11:20.360 --> 00:11:23.880
+Eventualmente você vai estar vendo isso, pode ter 2027, 2028,
+
+177
+00:11:24.080 --> 00:11:25.980
+Mas o grande ponto é que eles fizeram um
+
+178
+00:11:25.980 --> 00:11:29.660
+Alinhamento nesses caras e cada item desses,
+
+179
+00:11:29.900 --> 00:11:31.180
+No final das contas,
+
+180
+00:11:31.180 --> 00:11:34.680
+E eu recomendo que você tente ler ou pelo menos ter uma ideia,
+
+181
+00:11:34.940 --> 00:11:37.800
+Ele acaba... gerando um código,
+
+182
+00:11:37.920 --> 00:11:41.540
+Por exemplo, LLM01 - 2026. Então,
+
+183
+00:11:41.600 --> 00:11:44.660
+Ele está falando que um dos caras é prompt injection. Então,
+
+184
+00:11:44.760 --> 00:11:47.200
+Ele está fazendo a descrição do que é o prompt injection,
+
+185
+00:11:47.340 --> 00:11:49.660
+Como é que isso aqui funciona e tudo mais,
+
+186
+00:11:49.800 --> 00:11:56.560
+Etc. Os tipos de prompt injection que a gente pode ter, os exemplos comuns,
+
+187
+00:11:56.560 --> 00:11:58.600
+Os riscos e tudo mais. Então...
+
+188
+00:11:58.760 --> 00:12:02.620
+O ponto importante aqui é que esse tipo de documento,
+
+189
+00:12:02.620 --> 00:12:06.180
+Ele acaba trazendo informações de como que você trata,
+
+190
+00:12:06.260 --> 00:12:07.840
+Por exemplo, um prompt injection.
+
+191
+00:12:08.280 --> 00:12:11.740
+E ele traz alguns cenários aqui do direct injection,
+
+192
+00:12:12.200 --> 00:12:16.360
+Indirect injection, unintentional injection e o rag repository poisoning.
+
+193
+00:12:16.460 --> 00:12:19.920
+Se você olhar, a gente está falando de rag, então a gente tem isso,
+
+194
+00:12:20.040 --> 00:12:22.700
+Né? Se o repositório, onde ele pega as informações,
+
+195
+00:12:23.080 --> 00:12:25.650
+Pode estar poluído. E daí... Meu,
+
+196
+00:12:25.750 --> 00:12:28.530
+Essa lista acaba sendo longa para cada item. Então,
+
+197
+00:12:28.590 --> 00:12:31.110
+Se a gente voltar aqui no meu documento,
+
+198
+00:12:31.110 --> 00:12:36.290
+Você vai ver de qual cara a gente está falando. O LLM01, LLM01. Então,
+
+199
+00:12:36.310 --> 00:12:39.310
+Você vai perceber que eu tenho Direct Prompt Injection,
+
+200
+00:12:39.310 --> 00:12:41.970
+Jailbreaking, Query Manipulation e etc.
+
+201
+00:12:42.760 --> 00:12:46.800
+E por que eu estou dizendo isso? Porque essa tabela foi baseada,
+
+202
+00:12:46.800 --> 00:12:49.620
+gerada, a partir do nosso código fonte.
+
+203
+00:12:49.640 --> 00:12:52.340
+Então é o estado atual do nosso software.
+
+204
+00:12:52.460 --> 00:12:54.880
+Por isso a gente não teve nenhuma mudança no software ainda.
+
+205
+00:12:55.120 --> 00:12:59.220
+Mas eu cruzei esse erro, essa falha de segurança,
+
+206
+00:12:59.540 --> 00:13:04.400
+com os riscos do Top 10 ali do OSP para você.
+
+207
+00:13:04.700 --> 00:13:07.790
+Então... Aqui a gente tem desde o Query Planner Manipulation,
+
+208
+00:13:07.910 --> 00:13:10.470
+Indirect Prompt Injection, Reg Poisoning,
+
+209
+00:13:10.470 --> 00:13:15.510
+Document Provenance, Cross-Tenant Retrieval, Hidden Context Exposure. Então,
+
+210
+00:13:15.570 --> 00:13:19.290
+a gente tem diversos caras aqui que, baseados no OSP10,
+
+211
+00:13:19.450 --> 00:13:23.650
+a gente teria que tomar cuidado em relação às nossas fronteiras de ataque,
+
+212
+00:13:23.910 --> 00:13:25.790
+né? Mas, por outro lado,
+
+213
+00:13:25.910 --> 00:13:28.710
+para não dizer que o nosso sistema está inteiramente inseguro,
+
+214
+00:13:28.770 --> 00:13:31.130
+a gente já tem controle no código, tá?
+
+215
+00:13:31.310 --> 00:13:34.110
+E que já trazendo alguns limites. Por exemplo,
+
+216
+00:13:34.190 --> 00:13:35.750
+a gente tem a... parte de safe filters,
+
+217
+00:13:35.870 --> 00:13:37.810
+que a gente já força direto aqui o tenant,
+
+218
+00:13:38.070 --> 00:13:41.890
+a gente força o status que tem que estar publicado,
+
+219
+00:13:41.990 --> 00:13:45.950
+a gente está trazendo o structured output com o Pydantic,
+
+220
+00:13:46.010 --> 00:13:48.090
+que tem, de forma geral, uma validação,
+
+221
+00:13:48.110 --> 00:13:49.930
+tem validações em parâmetros,
+
+222
+00:13:49.970 --> 00:13:56.890
+nas tools a gente tem os hints restringindo alguns pontos que o modelo pode ler.
+
+223
+00:13:57.350 --> 00:14:01.030
+Então, a gente tem diversos itens, desde o Max Output Token,
+
+224
+00:14:01.190 --> 00:14:04.590
+Observability, a Policy por Ambiente. Então,
+
+225
+00:14:04.610 --> 00:14:07.470
+todos esses caras são o que a gente tem. Mas aqui que é interessante,
+
+226
+00:14:07.910 --> 00:14:12.590
+eu tenho os riscos que estão abertos, baseados no ponto que a gente acabou gerando.
+
+227
+00:14:12.690 --> 00:14:14.730
+Então, o risco de segurança, 0.1,
+
+228
+00:14:14.770 --> 00:14:17.170
+0.2, 0.3. E esses riscos aqui,
+
+229
+00:14:17.230 --> 00:14:20.050
+a nossa ideia é a gente cair e passar por
+
+230
+00:14:20.050 --> 00:14:22.010
+alguns desses caras para a gente conseguir entender.
+
+231
+00:14:22.450 --> 00:14:26.190
+Então, somente para você ter uma ideia, a gente...
+
+232
+00:14:26.790 --> 00:14:30.410
+pode entender que a arquitetura atual, como se fosse um baseline,
+
+233
+00:14:30.550 --> 00:14:35.650
+é que eu tenho uma entrada que eu não posso confiar do usuário,
+
+234
+00:14:35.690 --> 00:14:40.050
+eu tenho a minha parte que é um Trust Application Code, ou seja,
+
+235
+00:14:40.210 --> 00:14:44.430
+essa parte aqui está sendo, é confiável, ou seja,
+
+236
+00:14:44.470 --> 00:14:50.390
+eu posso passar somente atributos seguros, porém...
+
+237
+00:14:51.160 --> 00:14:56.180
+Quando esse cara, no final das contas, recebe essa informação,
+
+238
+00:14:56.460 --> 00:15:00.020
+eu tenho alguns filtros que também já estão seguros.
+
+239
+00:15:00.360 --> 00:15:04.500
+E o ponto principal aqui é que eu tenho os
+
+240
+00:15:04.500 --> 00:15:07.000
+shapes também da parte do output do modelo,
+
+241
+00:15:07.200 --> 00:15:11.260
+mas a partir dali a gente acaba pegando aqui,
+
+242
+00:15:11.360 --> 00:15:18.280
+pegando o conteúdo, acesso externo sem autorização, sem aprovação.
+
+243
+00:15:19.150 --> 00:15:21.090
+Como que eu posso dizer, human in the loop,
+
+244
+00:15:21.170 --> 00:15:26.310
+sem a autorização de um usuário que pode ter que olhar e ver se,
+
+245
+00:15:26.350 --> 00:15:27.550
+por exemplo, ele vai criar um ticket,
+
+246
+00:15:27.750 --> 00:15:31.230
+se é um P1, eu quero passar para uma revisão humana. Então,
+
+247
+00:15:31.290 --> 00:15:34.990
+a ideia aqui é que você consiga ter uma visão
+
+248
+00:15:34.990 --> 00:15:37.750
+geral da arquitetura atual, como que a gente está.
+
+249
+00:15:38.370 --> 00:15:41.980
+E aí... o que vai acontecer ao longo das aulas,
+
+250
+00:15:42.020 --> 00:15:46.940
+a gente vai trabalhar em cima desses caras. Então, é um documento,
+
+251
+00:15:46.940 --> 00:15:50.800
+Eu recomendo que você veja, mas é uma forma de você começar,
+
+252
+00:15:50.900 --> 00:15:53.800
+inclusive, na hora que você for criar suas aplicações.
+
+253
+00:15:55.700 --> 00:16:00.200
+Trabalhar, construir, criar uma skill, criar prompts,
+
+254
+00:16:00.460 --> 00:16:02.960
+e isso aí vai ser importante para você,
+
+255
+00:16:03.040 --> 00:16:05.700
+porque você tem e entende a sua aplicação,
+
+256
+00:16:05.720 --> 00:16:09.360
+entende o codebase, essa nossa aplicação é pequena,
+
+257
+00:16:09.360 --> 00:16:11.880
+então de forma geral é fácil gerar um relatório desse,
+
+258
+00:16:12.000 --> 00:16:15.180
+de forma geral, mas o ponto importante é, peça...
+
+259
+00:16:15.400 --> 00:16:20.120
+e seja criativo em gerar esses tipos de documento para você
+
+260
+00:16:20.120 --> 00:16:23.540
+ter uma base de como está a fotografia atual do seu sistema.
+
+261
+00:16:23.560 --> 00:16:28.460
+Pede para ele cruzar com o GNI LLM Top 10. ali no Wasp,
+
+262
+00:16:28.460 --> 00:16:32.240
+que é bem bacana você conseguir olhar esses tipos de coisa.
+
+263
+00:16:32.400 --> 00:16:35.500
+E a gente tem o Top 10 for Agentic Applications também,
+
+264
+00:16:35.620 --> 00:16:39.080
+que é um outro cara que você pode pegar lá no site do Wasp,
+
+265
+00:16:39.080 --> 00:16:40.840
+tá? Então eu vou deixar os links para vocês,
+
+266
+00:16:41.000 --> 00:16:45.480
+mas de forma geral, essa é a ideia. E aí a gente vai seguir daqui para frente.
+

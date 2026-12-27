@@ -1,0 +1,57 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "DevOps e SRE com IA"
+modulo: "CI/CD & Segurança"
+aula: 10
+titulo: "Pipeline de Segurança pt4"
+duracao: "12:52"
+status: transcrita
+conteudo_id: 18507
+video_id: "59b6ea3e-4653-41bd-a518-7750470dc05a"
+temas: []
+---
+
+# Pipeline de Segurança pt4
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [DevOps e SRE com IA](../fc15-devops-e-sre-com-ia.md) › [CI/CD & Segurança](fc15-m03-ci-cd-seguranca.md)
+
+← [Pipeline de Segurança pt3](../m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) · [Pipeline de Eval de Prompt pt1](../m03-ci-cd-seguranca/fc15-m03-a11-pipeline-de-eval-de-prompt-pt1.md) →
+
+## Transcrição
+
+**[00:00]** Nosso Workflow de Security agora a gente já conta aqui com o GitHub Workflows, que temos dois jobs aqui dentro, e temos aqui um agent, que a gente tem um arquivo .py aqui dentro, que é o nosso agent de validação. Estamos subindo aqui, gente, tudo dentro do mesmo repositório, mas vocês podem criar repositórios à parte e apontar o seu código para pegar de outros repositórios e fazer a execução. Se você quiser, por exemplo, criar um repositório... de workflows. Você pode criar o repositório de workflows, colocar todos os workflows dos seus projetos, etc. lá dentro e começar a usar de lá, versionado, tudo certinho. A gente está subindo tudo aqui no mesmo repositório somente para aproveitar. Pode criar um repositório de agents também, onde você vai consumir esses agents.
+
+**[00:48]** Então a gente tem várias possibilidades aí de fazer. Essas criações aí dentro do GitHub, GitLab, seja o versionador de código que você está usando aí. Vamos lá? Primeira parte. Quando a gente fizer o pull request, essa pipeline tem que iniciar. Vamos ver que isso vai iniciar. Vocês podem ver aqui que a gente não tem nenhuma pipeline aqui. A gente só tem a pipeline de merge que a gente fez e aquela que a gente executou, que fez o destroy, ok? Então vamos executar aqui o pull request. Vamos aqui primeiro no pull request, mesmo procedimento, new pull request, agora a gente vai subir a branch de workflow security, subir o workflow security, aqui temos nossa branch e aqui temos nosso código Python do agent, ok? Vamos criar o pull request agora.
+
+**[01:51]** Aqui é só um comentário. Vou aproveitar esse de cima e colocar aqui para não precisar digitar de novo. E vamos criar o pull request aqui dentro do GitHub. Ok? Beleza. Pull request criado. Vocês vão notar que automaticamente vai iniciar uma pipeline aqui. Iniciou. Está vendo? Então a pipeline de security começou a rodar. Aqui a gente pode ver ela, mas aqui em Actions a gente pode abrir ela e olhar o que está acontecendo. Basicamente, SonarScan ainda não iniciou. Vamos ver se o TriviScan aqui já iniciou. Ah, o TriviScan já tá rodando. Já fez aqui alguns scans. Vamos atualizar aqui pra ver o que ele tá fazendo. Ah, ele tá fazendo a setup ainda. Se vocês notarem, aqui dentro do terminal, na parte lá do agent que a gente tá... do agent não, né?
+
+**[02:48]** Do runner que tá rodando, ele já começou a fazer o TriviScan aqui. Está fazendo aqui o Trivial Scan. Então vamos voltar lá na pipeline para a gente acompanhar a execução dela. Deixa eu tentar dar um zoom aqui. Vai ficar mais fácil a visualização de todos. Então ele está fazendo alguns downloads aqui. Está fazendo alguns updates. Vamos ver. Vamos atualizando. Apple Mirror. Ele está baixando algumas coisas aqui do Trivial para fazer os testes. Enquanto ele está rodando aqui. Vamos olhar aqui as actions e ver como está o Sonar. O Sonar ainda não pegou aqui. Não pegou para ser executado ainda.
+
+**[03:38]** Porque se não me engano, ele está configurado para rodar um drop por vez. Terminou o TrivScan. Acabou de terminar. Vamos ver o resultado lá. Está rodando o scanner do Sonar. Daqui a pouco a gente volta para ver o resultado. Então a gente tem aqui o TrivScan. Terminou. Qual foi o resultado? Ele fez aqui um upload dos resultados que me entregou o arquivinho aqui de JSON com o resultado final do processo aqui do Drift. Deixa eu tirar o zoom aqui para ver se a gente consegue... Não, isso mesmo. Rodou o config scan aqui, fez o escaneamento de todas as coisas que a gente tem. Fez o escaneamento aqui dos projetos, das portas, essas coisas todas, tá?
+
+**[04:25]** Tá tudo aqui bem descrito. E ele me entregou um arquivinho aqui, .json, pra gente validar, juntar isso e colocar dentro da nossa análise com a AI. Então, SonarScan. Então, ele fez aqui o scan do SonarQube. Beleza? O scan do SonarQube, ele fica disponível, tem uma interface do SonarQube. Tá até aberta aqui, ó. Então a gente cria uns projetos aqui dentro, a gente tem aqui o nosso projeto de App API e a gente tem aqui as vulnerabilidades que podem ter dentro do meu código. Então basicamente aqui a gente tem algumas vulnerabilidades de segurança, de reability, maintainability, etc. A gente tem várias issues abertas aqui. Então ele fez aqui a análise de todos os meus arquivos .py do meu projeto.
+
+**[05:18]** Então, esse cara, o SonarQube, fez a avaliação dos arquivos .py e o Trivy fez algumas avaliações aqui dos arquivos dos meus deploys, dos meus arquivos de deploy do Kubernetes. Então, aqui eles acharam algumas configurações aqui que podem ter problema. Inclusive, achou três configurações aqui em RAI. E várias fases de failure aqui. Ok? Por último, deixa eu recarregar a tela. Já rodou, inclusive, o nosso Security Agent, que aqui é a parte do Python Dependency. Então, a gente fez a instalação aqui dos arquivos .py.
+
+**[06:06]** Rodou o Security Agent, o código Python mesmo, aqui ele rodou o Python 3, etc. fez a chamada lá, fez a chamada no LLM, se a gente olhar aqui no nosso LLM Studio, tem uma parte aqui que é a parte de programática dele, aqui é a chamada que ele fez, com o retorno, com tudo mais, entendeu? Então ele já fez a chamada aqui, se vocês notarem o horário, 22h19, olharem aqui, 22h20, acabou de ser feita essa chamada, então funciona certinho, ele fez a chamada do meu modelo, O código Python fez a chamada do meu modelo lá dentro do meu LLM local. E por último, ele rodou esse run actions aqui e finalizou o job, ok? E comentou postagem com sucesso.
+
+**[06:57]** Então, basicamente, ele conseguiu fazer a postagem do comentário aqui dentro do Git. Vou tirar um pouquinho o zoom do GitHub. Zoom aqui, ok? Então, vamos aqui dentro do nosso pull request, entrar nele aqui e ver o comentário. Aqui a gente tem o nosso comentário. Aqui ele colocou em inglês. Vocês podem pedir para o LLM colocar em português, Tá bom? Então, a application is critical networking expository. Inglês aqui vai ser foda de ler. Mas vamos lá. A gente tem aqui várias coisas, que é P1, crítico. O que é crítico para a gente mexer no código por parte de segurança. Temos aqui nenhum.
+
+**[07:44]** P2, RAI. A gente tem um cara com RAI aqui. E tem o P3, que é médio e low. Treze coisas aqui encontradas. Então, o que a gente tem aqui no nosso RAI? A application está liberada para todas as portas entrarem. Então, todas as portas, não, todos os IPs, que é 000 aqui. Então, ele está meio que liberado para todo mundo entrar. Ele considerou isso como high e a gente tem que mexer na aplicação porque isso pode ser uma exposição para a aplicação. E aqui tem comentário de cada uma das coisas que a gente tem de crítico dentro do projeto que a gente pode melhorar. De crítico não, né? De vulnerabilidade que tem dentro do projeto que a gente pode melhorar isso aí.
+
+**[08:32]** Ok? E aqui a gente tem... o crítico nenhum, high 1, e o médio e low 13, que são esses 13 comentários aqui pra baixo. Ok? Vamos ignorar esse aqui agora, esse high agora, e vamos publicar nossa aplicação. Tá bom? Basicamente, rodou esse cara, fez o comentário, comentário feito, a gente agora pode fazer o merge pull request. Feito o merge pull request, vou copiar esse cara e jogar aqui pra cima. E vou confirmar meu merge request. Ok. Feito o merge aqui para master, a gente vem aqui em actions. Vocês podem notar que de novo iniciou uma pipeline aqui para fazer o deploy.
+
+**[09:17]** Vai rodar aquele mesmo deploy que a gente fez lá na etapa anterior. Vai fazer os testes, vai fazer o build. Vocês podem notar aqui, deixa eu entrar aqui dentro do meu... do meu desktop aqui, vocês podem notar que ele fez um build 13 aqui, que é a pipeline número 13, porque a gente rodou outra pipeline antes, de security, então acabou que pulou do 11 pro 13, tá? E vai gerar uma nova laystitch aqui, ok? Feito isso, ele vai fazer o deploy dentro do nosso Kubernetes. Se vocês notarem, a gente tinha nada lá dentro do Kubernetes, e agora, se a gente vier aqui no iTern, vamos aqui no nosso K9, aqui ó, os serviços estão subindo de novo. Serviços todos de pé nesse momento. Então ele vai aguardar que a idade do agent acabou de subir alguns segundos.
+
+**[10:06]** Se vocês notarem aqui dentro, ele terminou de fazer o processo e o deploy está feito no ambiente. Então a gente conseguiu combinar as duas pipelines. Uma pipeline de deploy, mais a pipeline de segurança que a gente fez em desenvolvimento. Então, security pipeline e a pipeline de deploy. Primeiro rodou uma. Essa pipeline de security, a gente tem a possibilidade de bloquear o pull request para a main. Então, a gente tem a possibilidade de bloquear o merge do pull request para a main. Então, ela é super importante para a gente conseguir mitigar erros na aplicação e assim por diante. Então a gente pode construir isso tudo com um projeto automatizado e que o desenvolvedor, o pessoal de segurança, tenha toda uma visão para fazer esse deploy nos ambientes do nosso ecossistema.
+
+**[11:07]** Ok, feito isso, temos lá a nossa aplicação funcional. Na última etapa aqui da pipeline, deixa eu abrir aqui para vocês, para vocês verem que ele fez a chamada aqui da pipeline. Na verdade, o teste, o smoke test, que basicamente é uma chamada aqui para ver se o status está como health. Ele fez a chamadinha aqui. Nosso serviço está de pé novamente aqui no Kubernetes. Ok. Então, o que a gente fez, gente? A gente acabou de construir aqui uma pipeline na parte 1. Construímos uma pipeline de segurança que complementou essa pipeline de deploy da parte 1, nessa parte 2. Então, agora a gente vai criar uma pipeline aqui de eval prompt. Basicamente, a gente vai ter um prompt de sistema lá dentro do nosso ambiente. Esse prompt de sistema vai ser ele que vai ser capaz de gerar as coisas lá para dentro daquele código Python que a gente criou.
+
+**[12:02]** Lá está fixo, mas esse prompt de sistema é ele que vai gerenciar. Então, se você precisar adicionar alguma coisa, criar outra coisa, etc., você pode mudar nesse prompt de sistema. E a gente vai criar um pipeline que vai avaliar esse prompt de sistema, usando o prompt full. Bacana? Quando esse prompt mudar, essa pipeline vai iniciar, vai fazer a chamada do prompt full aqui, que vai fazer a análise com outra AI, no caso nossa aqui, a AI local, do que mudou nessa parte do prompt. Se faz sentido essa mudança. Uma outra AI vai conseguir avaliar isso, uma outra generatividade. Então, volto em breve aí, para a nossa última parte. Hoje a gente vai criar a pipeline de Evolve Prompt aqui.
+
+**[12:48]** Então, gente, aquele abraço. Daqui a pouco eu volto.
+
+---
+
+← [Pipeline de Segurança pt3](../m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) · [Pipeline de Eval de Prompt pt1](../m03-ci-cd-seguranca/fc15-m03-a11-pipeline-de-eval-de-prompt-pt1.md) →

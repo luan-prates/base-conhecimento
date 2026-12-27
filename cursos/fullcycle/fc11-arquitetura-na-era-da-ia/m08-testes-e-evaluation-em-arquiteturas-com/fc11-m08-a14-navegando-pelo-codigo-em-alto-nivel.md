@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "MBA em Engenharia de Software com IA"
+disciplina: "Arquitetura na Era da IA"
+modulo: "Testes e Evaluation em Arquiteturas com IA"
+aula: 14
+titulo: "Navegando pelo código em alto nível"
+duracao: "10:59"
+status: transcrita
+conteudo_id: 18793
+video_id: "6354bbc0-9d88-4cbb-951a-646d0a28bb33"
+temas: []
+---
+
+# Navegando pelo código em alto nível
+
+[MBA em Engenharia de Software com IA](../../00-mba-full-cycle.md) › [Arquitetura na Era da IA](../fc11-arquitetura-na-era-da-ia.md) › [Testes e Evaluation em Arquiteturas com IA](fc11-m08-testes-e-evaluation-em-arquiteturas-com.md)
+
+← [Métricas de RAG com Ragas](../m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a13-metricas-de-rag-com-ragas.md) · [LLM-as-a-judge rubricas e calibração](../m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a15-llm-as-a-judge-rubricas-e-calibracao.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, tudo bem? Seguinte, eu quero dar uma passada aqui pra vocês, pelo menos nessa parte do Raga, somente pra que você tenha uma ideia aqui de código, já que, vamos dizer, acaba sendo um framework novo no meio da história, tá? Então, seguinte, pra ficar mais fácil, normalmente eu costumo mostrar sempre de trás pra frente, né? Então, se você olhar aqui... Eu tenho um load cases, onde eu vou carregar meus códigos. Eu tenho um filtro aqui para saber os casos que eu vou poder responder, ou seja, são os casos respondíveis. E eu vou selecionar esses caras aqui. Eu verifico se ele está seguindo as políticas, se tem budget, se os dados do modelo estão certos e etc. E eu tenho aqui o build metrics, aqui para mim também.
+
+**[00:51]** Mas agora o grande ponto aqui é que a gente tem o Run Pipeline, tá? E o que acontece no meio dessa história? A gente vai rodar o Pipeline, tá? Então esse é o grande ponto, falando que a gente vai usar o Rerank e tudo mais. Aí a gente vai pegar tudo que pode ser pontuável, no final das contas, né? E tudo que a gente pode ter... métricas de erro, ou seja, que ele não conseguiu pontuar aí nesse caso. Daí a gente vai gerar o report e vai salvar o report, basicamente isso. Ou seja, de forma grosseira, ele carrega os casos, filtra os respondíveis, roda o pipeline, separa os que têm resposta, pontua, salva e daí ele vai imprimir ali na tela, ali pra gente, tá? Então esse aí é um ponto importante.
+
+**[01:42]** Agora... Qual trecho aqui que eu acho que é importante que você veja? Primeiro aqui, deixa eu buscar, eu devo ter aqui um run, pipeline, que é esse método aqui, deixa eu pegar esse cara. Então, é o seguinte, esse aqui é o pipeline de produção, ele não é uma cópia, entende? Então, ele não é uma versão de teste. O mesmo RAG pipeline que a PU usa é esse cara aí. Então, se eu me disse uma cópia, eu estaria avaliando um sistema que ninguém usa. Então, esse aí é o grande ponto importante. Então, tudo que você está vendo aqui no final das contas, eu estou rodando realmente ali num pipeline aqui. Agora, se você começa a olhar, eu tenho um outro cara que é chamado de Run for Evaluation.
+
+**[02:34]** Esse cara, Run for Evaluation... o que que esse cara, ele acaba fazendo, né? O Ragas, ele precisa do texto dos trechos que alimentam a resposta, certo? Mas o projeto tem uma regra desde a aula de observabilidade, né? O conteúdo do chunk, ele não sai, ele não vai pra API, nem pro trace, nem pro nosso log, tá? Então, esse aí é um ponto importante, tá? Então... a gente tem que pensar sempre nesse aspecto, que eu preciso, na realidade, nesse caso, dessas informações para eu fazer a minha avaliação. Então, esse aí é um ponto importante. E aqui, inclusive, por exemplo, se eu for buscar, eu acho que é RAG Pipeline Result, você Vai ver que todo o nosso Pipeline Result do...
+
+**[03:34]** Do reg, do pipeline, a gente não traz as informações. E por isso aí que é importante para a gente conseguir trabalhar. Então, essa que é a ideia principal. Porém, se você olhar aqui... Cadê o meu camarada aqui? Run pipeline. Se eu olhar aqui, on context. Deixa eu olhar aqui. Context. Aqui, case run, selected context, Retrieve context, context Precision, que são as métricas que eu estou querendo. Só estou querendo chegar aqui onde que eu faço encher a minha lista sem passar.
+
+**[04:20]** Porque no final das contas, o que acontece é o seguinte. Na realidade, não é no eval rag, é no rag pipeline. Aqui, se você olhar aqui, quando eu tenho o run for evaluation, Você vai ver que eu rodo a pergunta normal, mas no onContext, eu dou um context.extend. E o que acontece? Quando eu tenho esse context.extend, eu encho aquela minha lista com as... com os dados que eu estava precisando, mas essas informações não vazam ali para a API. Então, isso aí é um ponto importante, porque, inclusive, o meu módulo nem tem esse campo. Esse cara aqui acaba funcionando como uma callback ali nesse caso e acaba resolvendo um pouco a minha vida, tá? Agora, um caso que é importante aqui é o nosso build matrix, tá? Por quê? Porque o build metrics, o que ele vai fazer?
+
+**[05:12]** Ele vai pegar os dados, o cliente da OpenAI, a gente vai configurar o nosso caso aqui, o nosso modelo. Eu vou falar qual que é o meu modelo de embedding e eu vou retornar quais métricas que eu queria. A faithfulness, que inclusive é um objeto aqui que vem do próprio Ragas. É o Answer Relevance e o Context Precision Without Reference. Perceba que para esses caras funcionarem, eu passo qual modelo eu quero utilizar. Por quê? Porque ele vai usar, por exemplo, o GPT-X para conseguir fazer essa verificação em relação a bater ali no modelo, tá? E ele tem um outro cara aqui que é importante vocês verem, que é o Score Runs, aqui no final das contas.
+
+**[06:04]** Esse score runs é importante por quê? Porque no final das contas... Ah, e antes de eu falar do runs, rapidinho, não sei se você viu o context precision lá em cima, que é context precision without reference. Por que está without reference? Porque a gente não tem a referência do gabarito, da nossa rubrica, porque a gente não tem essa informação no dataset. Foi exatamente esse caso que eu acabei falando antes, nesse tempo, que a gente precisaria ter... essa informação para a gente comparar a resposta. Como a gente não tem, a gente não tem como trazer essa informação. Então, eu falo que a gente tem a precisão, mas sem utilizar a referência. E aqui no score run, basicamente, se você olhar, eu tenho cada item com um batch score e eu passo as minhas métricas.
+
+**[06:56]** Por quê? Porque ele consegue mandar essa informação ali para mim em batch. Se uma métrica falhar, ela vira None. E as outras duas, no final das contas, elas acabam continuando. Ou seja, perder uma métrica é melhor do que perder a rodada inteira. O que ia acabar custando, sei lá, seis minutos ali da nossa vida, nossas chamadas, tá? Eu acho que esse é o principal ponto em relação a isso. Um outro ponto que é interessante é o case run, né? Onde eu tenho aqui o meu case run aqui. Na realidade, ele está no eval Ragas, que é o nome da minha classe. Cadê? Case run. Ah, está aqui. O meu case run, aqui no meu caso, o que é no final das contas?
+
+**[07:45]** É uma data class onde eu tenho o caso, o meu result do meu pipeline, o contexto que eu queria, o erro e os scores que eu estou querendo. Então, basicamente, o resultado que eu vou ter vai ser esse cara. Ali pra mim, tá? E eu tenho uma linha por caso, e o scoreable é a regra inteira da aula em três palavras, no final das contas. Só entra na média quem tem resposta, tá? Então é basicamente isso aqui. E eu tenho aqui o meu S-Report, eu tenho meu Build Metrics e tudo mais. Então, esse meu case run aqui em relação a essa minha classe, é exatamente as informações que eu preciso... para que eu consiga fazer essas métricas e ter tudo mais, tá? Então, eu acho que... Esse eu acho que é o ponto principal, tá?
+
+**[08:36]** Inclusive, esse Scorebo é o cara que eu falei pra você em relação a essas métricas agora. Ele só vai gerar o cara que for Scorebo. O cara que não é, vai sair fora, tá? Então, de forma geral, galera, eu não quero dar um curso de Ragas aqui pra você, mas eu queria mostrar, no final das contas, que eu tenho um case run... quando eu executo o meu Evaldo Ragas, ele chama o pipeline de verdade, mas na hora que ele está chamando o pipeline de verdade, eu rodo esse case aqui, através ali de uma callback, eu vou pegar todas as informações, ou seja, eu consigo recuperar os dados realmente de... as fontes, eu consigo consultar o banco vetorial e pegar todas as informações que foram usadas para daí trazer as métricas.
+
+**[09:26]** E o interessante é que isso que eu estou fazendo não tem perigo, por exemplo, de respingar na minha API, porque eu estou fazendo isso de uma forma, vamos dizer, ali separada. Mas lembre-se, o que é importante sempre para mim aqui nesse caso é, eu quero rodar um caso e pegar... essas métricas. O Ragas é um cara que faz isso, depois você pode, como que eu posso dizer, se aprimorar nele, entender, ver esse cara com mais profundidade, tá? Mas como eu disse, meu ponto aqui não é ficar ensinando o código detalhe por detalhe, você vai ter acesso a esse repositório e você pode navegar e iterar sobre esse cara. Mas o importante é você entender... Qual que foi o funcionamento dele, tanto nesse vídeo onde eu acabei mostrando agora, quanto no vídeo mais teórico que eu acabei falando sobre como que o Regras funciona, inclusive para ele verificar algumas precisões, como ele faz algumas coisas de trás para frente.
+
+**[10:21]** Eu não ficaria preso nesses detalhes de implementação, mas eu entenderia o conceito. E eu fico feliz se você entendeu esse conceito, que no final eu vou conseguir saber a relevância, a precisão e a fidelidade, eu já fico feliz. O importante é saber o que a gente está medindo e por isso que é importante aqui para a gente. Fechou? Então, era sobre isso que eu queria falar nesses casos, nesses tipos de métrica, mas a gente tem um outro cara que vai seguir, onde a gente vai ver por um outro prisma que vai acontecer com a gente nas próximas aulas.
+
+---
+
+← [Métricas de RAG com Ragas](../m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a13-metricas-de-rag-com-ragas.md) · [LLM-as-a-judge rubricas e calibração](../m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a15-llm-as-a-judge-rubricas-e-calibracao.md) →

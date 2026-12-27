@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:02.500
+Olá pessoal, tudo bem?
+
+2
+00:00:02.660 --> 00:00:07.660
+No vídeo anterior a gente indexou os chunks no Postgres usando o PG Vector. Ou seja,
+
+3
+00:00:07.900 --> 00:00:12.500
+agora a nossa base de conhecimento já deixou de ser apenas um conjunto de
+
+4
+00:00:12.500 --> 00:00:15.760
+arquivos Markdown e passou a existir também como
+
+5
+00:00:15.760 --> 00:00:17.760
+um índice semântico dentro do banco.
+
+6
+00:00:18.040 --> 00:00:20.280
+Mas ainda tem um ponto importante,
+
+7
+00:00:20.680 --> 00:00:26.270
+indexar não significa que o RAG já está pronto. A partir de agora,
+
+8
+00:00:26.430 --> 00:00:30.350
+entra uma das partes mais críticas de qualquer arquitetura RAG,
+
+9
+00:00:30.370 --> 00:00:33.790
+que é o retrieval. E retrieval, basicamente,
+
+10
+00:00:33.790 --> 00:00:35.590
+é a etapa de recuperação.
+
+11
+00:00:35.630 --> 00:00:39.370
+É quando o usuário faz uma pergunta e a aplicação tenta encontrar,
+
+12
+00:00:39.450 --> 00:00:44.810
+dentro da base indexada, quais chunks são os mais relevantes para aquela pergunta.
+
+13
+00:00:45.130 --> 00:00:47.310
+Só que aqui tem uma armadilha.
+
+14
+00:00:47.550 --> 00:00:51.850
+Muita gente trata o retrieval como se fosse uma etapa automática e confiável.
+
+15
+00:00:51.930 --> 00:00:54.350
+Tipo assim, gerei um embedding, salvei no banco,
+
+16
+00:00:54.590 --> 00:00:56.710
+agora é só buscar o mais parecido e pronto.
+
+17
+00:00:56.950 --> 00:00:59.010
+Mas na prática não é tão simples.
+
+18
+00:00:59.110 --> 00:01:03.250
+Do retrieval é onde o RAG começa a ganhar ou perder qualidade.
+
+19
+00:01:03.730 --> 00:01:06.030
+Se a busca trouxer o contexto certo,
+
+20
+00:01:06.250 --> 00:01:09.810
+o modelo tem uma chance muito maior de responder bem.
+
+21
+00:01:09.950 --> 00:01:12.870
+Mas se a busca trouxer o contexto errado,
+
+22
+00:01:13.190 --> 00:01:16.850
+o modelo pode gerar uma resposta bonita em cima de...
+
+23
+00:01:16.880 --> 00:01:20.240
+evidências ruins. E isso é um problema muito perigoso,
+
+24
+00:01:20.280 --> 00:01:23.760
+porque a resposta pode parecer muito convincente, inclusive.
+
+25
+00:01:24.060 --> 00:01:27.060
+Então, antes de ligar o retrieval com o modelo,
+
+26
+00:01:27.280 --> 00:01:30.120
+a gente precisa testar o retrieval sozinho.
+
+27
+00:01:30.520 --> 00:01:33.020
+Essa aí é uma prática muito importante.
+
+28
+00:01:33.320 --> 00:01:36.060
+Antes de perguntar por que o modelo respondeu errado,
+
+29
+00:01:36.360 --> 00:01:41.960
+a gente precisa perguntar, será que a aplicação encontrou o contexto certo?
+
+30
+00:01:42.490 --> 00:01:44.430
+É por isso que no próximo passo,
+
+31
+00:01:44.610 --> 00:01:49.530
+ainda a gente não vai mostrar a resposta final com o RAG.
+
+32
+00:01:49.710 --> 00:01:52.910
+Primeiro, a gente vai criar um script para fazer as perguntas,
+
+33
+00:01:52.910 --> 00:01:57.170
+buscar os chunks no PGVector e imprimir o que foi encontrado.
+
+34
+00:01:57.430 --> 00:02:00.330
+A gente vai olhar para os documentos retornados,
+
+35
+00:02:00.330 --> 00:02:02.770
+as sessões, os metadados e os scores.
+
+36
+00:02:03.210 --> 00:02:08.110
+Aqui entram alguns parâmetros que parecem pequenos, mas fazem muita diferença.
+
+37
+00:02:12.460 --> 00:02:16.880
+Eu faço uma busca, eu posso pedir os três chunks mais relevantes,
+
+38
+00:02:16.880 --> 00:02:19.800
+os cinco mais relevantes, os dez mais relevantes.
+
+39
+00:02:19.800 --> 00:02:24.800
+Se eu trago poucos chunks, talvez falte contexto. Se eu trago chunks demais,
+
+40
+00:02:25.100 --> 00:02:27.700
+talvez eu comece a colocar ruído na resposta.
+
+41
+00:02:28.490 --> 00:02:32.730
+Um outro ponto é o threshold. Nem todo resultado parecido é bom o suficiente.
+
+42
+00:02:33.150 --> 00:02:35.850
+Às vezes o banco retorna chunks mais próximos,
+
+43
+00:02:35.850 --> 00:02:39.830
+mas isso não quer dizer que eles realmente respondem à pergunta.
+
+44
+00:02:40.190 --> 00:02:43.530
+Eles são apenas os melhores dentro do que foi encontrado.
+
+45
+00:02:43.670 --> 00:02:47.350
+Se todos forem ruins, ainda assim existe um melhor resultado.
+
+46
+00:02:47.650 --> 00:02:49.150
+Por isso, em muitos casos,
+
+47
+00:02:49.410 --> 00:02:51.810
+a gente precisa definir um limite mínimo
+
+48
+00:02:51.810 --> 00:02:54.950
+de similaridade para aceitar aquele contexto.
+
+49
+00:02:55.520 --> 00:03:00.200
+E também tem os filtros por metadados. Esse ponto é arquitetural.
+
+50
+00:03:00.260 --> 00:03:03.320
+A busca não deve sair procurando tudo sempre.
+
+51
+00:03:03.640 --> 00:03:09.020
+Se a pergunta é sobre produto, FC... AI Cloud, por exemplo,
+
+52
+00:03:09.080 --> 00:03:13.320
+não faz sentido recuperar os documentos de outro produto.
+
+53
+00:03:13.580 --> 00:03:16.300
+Se o usuário está em um tenant específico,
+
+54
+00:03:16.300 --> 00:03:20.780
+não faz sentido buscar documentos de outro tenant. Se o documento está em draft,
+
+55
+00:03:21.000 --> 00:03:25.660
+não faz ou não deveria entrar na resposta final. Se existe uma versão publicada,
+
+56
+00:03:25.780 --> 00:03:28.950
+a aplicação precisa priorizar a versão correta. Então,
+
+57
+00:03:29.070 --> 00:03:31.590
+o retrieval não é só similaridade vetorial.
+
+58
+00:03:31.770 --> 00:03:37.390
+O retrieval é similaridade mais filtro, mais contexto de negócio. E aqui,
+
+59
+00:03:37.510 --> 00:03:41.990
+a diferença entre um reg de exemplo e um reg mais próximo do mundo real.
+
+60
+00:03:42.350 --> 00:03:43.350
+No exemplo simples,
+
+61
+00:03:43.670 --> 00:03:46.810
+a gente faz uma pergunta e busca os chunks mais parecidos.
+
+62
+00:03:46.950 --> 00:03:51.190
+Em uma arquitetura real, a gente precisa considerar produto, plano, tenant, versão,
+
+63
+00:03:51.410 --> 00:03:56.130
+status, visibilidade, permissão e, às vezes, até data de validade daquele documento.
+
+64
+00:03:56.350 --> 00:03:59.850
+Uma outra coisa importante é que similaridade não significa verdade.
+
+65
+00:04:00.810 --> 00:04:05.610
+Similaridade quer dizer que aquele trecho parece semanticamente próximo da pergunta,
+
+66
+00:04:05.870 --> 00:04:08.970
+mas ele pode ser antigo, ele pode estar fora do escopo,
+
+67
+00:04:08.970 --> 00:04:12.450
+ele pode ser de outro plano, pode faltar um conceito parecido,
+
+68
+00:04:12.490 --> 00:04:17.070
+mas não responder exatamente o que o usuário perguntou. Por isso,
+
+69
+00:04:17.130 --> 00:04:22.950
+o retrieval precisa ser... A gente precisa conseguir ver o que foi buscado,
+
+70
+00:04:23.170 --> 00:04:24.410
+o que foi retornado,
+
+71
+00:04:24.510 --> 00:04:30.390
+quais filtros foram aplicados e quais chunks foram usados depois nas respostas.
+
+72
+00:04:30.450 --> 00:04:33.230
+Se essa resposta vira uma caixa preta,
+
+73
+00:04:33.230 --> 00:04:37.710
+fica muito difícil melhorar o RAG.
+
+74
+00:04:37.810 --> 00:04:40.990
+O time começa a ajustar o prompt, trocar modelo,
+
+75
+00:04:41.270 --> 00:04:44.790
+mudar a temperatura, mas o problema real pode estar antes.
+
+76
+00:04:44.850 --> 00:04:50.010
+O contexto errado está chegando no modelo. Então, guarda essa ideia. O reg,
+
+77
+00:04:50.210 --> 00:04:54.450
+o modelo, gera a resposta. Mas o retrieval escolhe a evidência.
+
+78
+00:04:54.590 --> 00:04:59.150
+Se a evidência está errada, a resposta tende a nascer comprometida.
+
+79
+00:04:59.270 --> 00:05:02.590
+No próximo vídeo, a gente vai implementar essa inspeção.
+
+80
+00:05:02.710 --> 00:05:05.690
+A gente vai criar um script simples para fazer uma pergunta,
+
+81
+00:05:05.950 --> 00:05:12.790
+buscar os chunks do Postgres com o pgVector e imprimir os resultados no terminal. Ainda...
+
+82
+00:05:15.450 --> 00:05:19.270
+Vamos ainda chamar o modelo para responder. Quer dizer,
+
+83
+00:05:19.390 --> 00:05:22.190
+a gente não vai chamar o modelo para responder.
+
+84
+00:05:22.370 --> 00:05:29.130
+A ideia é primeiro enxergar se o nosso sistema consegue encontrar o contexto certo.
+
+85
+00:05:29.370 --> 00:05:30.630
+Então, vamos nessa.
+

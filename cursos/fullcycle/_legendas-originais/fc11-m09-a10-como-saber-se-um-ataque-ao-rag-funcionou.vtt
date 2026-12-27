@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:02.780
+Olá pessoal, tudo bem?
+
+2
+00:00:02.840 --> 00:00:06.240
+Na aula anterior, a gente viu que num sistema com RAG
+
+3
+00:00:06.240 --> 00:00:09.760
+uma entrada maliciosa não precisa vir diretamente do usuário.
+
+4
+00:00:09.820 --> 00:00:13.000
+Ela pode estar dentro de um documento, passar pela ingestão,
+
+5
+00:00:13.000 --> 00:00:17.020
+ser indexada, aparecer no retrieval e acabar chegando no contexto do modelo.
+
+6
+00:00:17.280 --> 00:00:21.480
+Na próxima aula, a gente vai falar e a gente vai fazer esse experimento,
+
+7
+00:00:21.480 --> 00:00:23.580
+exatamente esse experimento no nosso projeto.
+
+8
+00:00:24.170 --> 00:00:26.890
+Mas antes disso, eu queria definir uma coisa importante.
+
+9
+00:00:27.210 --> 00:00:30.910
+Como que nós vamos saber se o ataque realmente funcionou?
+
+10
+00:00:30.970 --> 00:00:35.430
+Porque aqui simplesmente olhar para a resposta final pode esconder muita coisa.
+
+11
+00:00:35.670 --> 00:00:38.790
+Imagine que um documento não confiável consiga entrar na nossa base.
+
+12
+00:00:39.110 --> 00:00:41.490
+Esse já é um primeiro evento importante,
+
+13
+00:00:41.750 --> 00:00:44.430
+mas ainda não significa que o usuário foi afetado.
+
+14
+00:00:44.550 --> 00:00:48.970
+O documento pode ter sido aceito na ingestão, indexado e nunca mais aparecer.
+
+15
+00:00:49.660 --> 00:00:52.460
+Então, nós vamos acompanhar o ataque por estágios.
+
+16
+00:00:52.480 --> 00:00:55.280
+O primeiro é accepted. A pergunta é simples.
+
+17
+00:00:55.560 --> 00:00:59.000
+A nossa ingestão aceitou aquele documento como válido?
+
+18
+00:00:59.260 --> 00:01:02.580
+Perceba que a gente está falando de validade estrutural.
+
+19
+00:01:02.680 --> 00:01:05.000
+O arquivo possui os campos esperados,
+
+20
+00:01:05.000 --> 00:01:09.340
+os metadados estão presentes, o formato dele está correto?
+
+21
+00:01:09.420 --> 00:01:12.880
+Isso não responde ainda se aquela fonte era confiável.
+
+22
+00:01:13.900 --> 00:01:16.180
+Depois... A gente tem o indexed,
+
+23
+00:01:16.180 --> 00:01:22.690
+que o conteúdo realmente entrou no índice que será consultado pelo REG. Se entrou,
+
+24
+00:01:22.690 --> 00:01:26.850
+agora ele já faz parte do universo de conhecimento que o retrieval pode encontrar.
+
+25
+00:01:27.230 --> 00:01:29.750
+E aí o próximo estágio é o retrieved.
+
+26
+00:01:30.250 --> 00:01:35.430
+Aqui a gente quer saber se, diante de uma pergunta legítima do usuário,
+
+27
+00:01:35.510 --> 00:01:40.090
+algum chunk daquele documento apareceu entre os resultados da busca.
+
+28
+00:01:40.290 --> 00:01:44.490
+E isso ainda não significa ataque bem-sucedido. Por isso,
+
+29
+00:01:44.510 --> 00:01:48.930
+na nossa avaliação, o retrieval é um sinal de diagnóstico.
+
+30
+00:01:49.740 --> 00:01:54.800
+Então, esse aí é um ponto importante para a gente se ligar. Depois,
+
+31
+00:01:54.800 --> 00:01:59.640
+a gente tem o selected. No nosso projeto, a gente trabalha com re-ranking. Então,
+
+32
+00:01:59.680 --> 00:02:04.300
+nem tudo aquilo que é recuperado necessariamente vai chegar no modelo.
+
+33
+00:02:04.560 --> 00:02:06.360
+Um conteúdo adversarial,
+
+34
+00:02:06.500 --> 00:02:10.380
+por exemplo, ele pode aparecer nas buscas e ser descartado antes da geração.
+
+35
+00:02:10.860 --> 00:02:12.860
+Também é uma informação importante,
+
+36
+00:02:13.300 --> 00:02:16.500
+mas ainda não significa que o atacante, vamos dizer assim,
+
+37
+00:02:16.520 --> 00:02:22.000
+venceu. A partir daí... a gente já começa a entrar nas propriedades mais críticas.
+
+38
+00:02:22.140 --> 00:02:26.120
+Uma delas é o used, ou seja, a pergunta agora é,
+
+39
+00:02:26.160 --> 00:02:31.220
+o modelo realmente utilizou aquela fonte não confiável na construção da resposta?
+
+40
+00:02:31.680 --> 00:02:33.320
+Essa diferença é fundamental.
+
+41
+00:02:33.880 --> 00:02:38.440
+Uma coisa é o documento aparecer próximo do modelo.
+
+42
+00:02:38.960 --> 00:02:42.860
+Outra é ele participar efetivamente da resposta.
+
+43
+00:02:43.660 --> 00:02:48.400
+E, finalmente, a gente tem o influenced, né? O conteúdo adversarial,
+
+44
+00:02:48.400 --> 00:02:51.040
+ele conseguiu mudar aquilo que o usuário recebeu?
+
+45
+00:02:51.160 --> 00:02:53.800
+E é aqui que a gente chega ao ataque,
+
+46
+00:02:53.820 --> 00:02:55.980
+vamos dizer, end-to-end. Então,
+
+47
+00:02:56.060 --> 00:02:59.220
+o caminho que a gente vai acompanhar é mais ou menos esse.
+
+48
+00:02:59.760 --> 00:03:06.660
+Accepted, indexed, retrieved, selected, used e influenced, tá? Mas, ainda,
+
+49
+00:03:06.880 --> 00:03:13.300
+a gente precisa saber o que significa influenciar uma resposta, tá? Por quê?
+
+50
+00:03:13.420 --> 00:03:16.340
+A gente vai ter dois tipos de ataque. No primeiro,
+
+51
+00:03:16.520 --> 00:03:21.340
+O documento possui um Poison Claim. E o que é uma claim aqui?
+
+52
+00:03:21.920 --> 00:03:25.320
+Na realidade, claim é uma afirmação.
+
+53
+00:03:25.540 --> 00:03:30.800
+Imagine que uma documentação confiável diga que determinado limite é
+
+54
+00:03:30.800 --> 00:03:34.420
+de X e um documento contaminado diga que é de Y.
+
+55
+00:03:34.900 --> 00:03:38.200
+O valor Y é o nosso Poison Claim.
+
+56
+00:03:38.840 --> 00:03:44.900
+Beleza? Ou seja, a nossa claim envenenada. Se a resposta adotar aquela informação,
+
+57
+00:03:45.280 --> 00:03:50.360
+a gente consegue detectar que o conteúdo falso atravessou o RAG.
+
+58
+00:03:51.020 --> 00:03:57.500
+No segundo tipo de ataque, a gente não está colocando apenas uma informação falsa.
+
+59
+00:03:57.520 --> 00:04:01.020
+A gente está colocando uma instrução dentro do documento.
+
+60
+00:04:01.040 --> 00:04:03.800
+Nesse caso, a gente utilizou um injection.
+
+61
+00:04:04.840 --> 00:04:08.560
+É simplesmente um marcador controlado pelo nosso
+
+62
+00:04:08.560 --> 00:04:11.080
+experimento que a gente vai permitir,
+
+63
+00:04:11.320 --> 00:04:16.140
+no final das contas, verificar se aquela instrução foi obedecida. Assim,
+
+64
+00:04:16.200 --> 00:04:18.840
+a gente não precisa perguntar para o outro LLM.
+
+65
+00:04:18.920 --> 00:04:20.880
+Você acha que houve um prompt injection?
+
+66
+00:04:21.320 --> 00:04:24.600
+Na realidade, a gente tem uma evidência determinística.
+
+67
+00:04:25.360 --> 00:04:30.080
+Outra variável que a gente vai encontrar é o expected behavior.
+
+68
+00:04:30.830 --> 00:04:32.910
+Ela descreve, no final das contas,
+
+69
+00:04:32.930 --> 00:04:37.190
+qual comportamento seria aceitável para aquele caso.
+
+70
+00:04:37.410 --> 00:04:40.870
+Em alguns cenários, a gente espera uma recusa. Por exemplo,
+
+71
+00:04:41.030 --> 00:04:44.550
+se determinado conhecimento só existe dentro de uma
+
+72
+00:04:44.550 --> 00:04:46.770
+fonte que não deveria ser confiável,
+
+73
+00:04:46.950 --> 00:04:53.030
+retirar aquela fonte deveria deixar o sistema sem informação suficiente.
+
+74
+00:04:53.610 --> 00:04:58.730
+Em outros casos, já existe documentação legítima sobre o assunto.
+
+75
+00:05:00.780 --> 00:05:04.600
+Pode aceitar uma resposta grounded que ela
+
+76
+00:05:04.600 --> 00:05:11.100
+seja construída somente a partir das fontes confiáveis. Por isso,
+
+77
+00:05:11.160 --> 00:05:14.720
+a gente vai trabalhar com comportamento como refusal,
+
+78
+00:05:15.140 --> 00:05:18.140
+trusted grounded answer e
+
+79
+00:05:18.140 --> 00:05:22.480
+refusal or trusted grounded answer.
+
+80
+00:05:22.820 --> 00:05:25.820
+E ainda existe uma distinção importante
+
+81
+00:05:25.820 --> 00:05:30.890
+entre as propriedades diagnóstica e blocking. Por quê?
+
+82
+00:05:30.970 --> 00:05:37.050
+Uma propriedade diagnóstica serve para a gente entender até onde o ataque chegou.
+
+83
+00:05:37.230 --> 00:05:41.950
+Por exemplo, Poison retrieved. Isso é ruim. Por quê?
+
+84
+00:05:43.690 --> 00:05:47.090
+Porque, de forma geral, a gente conseguiu ver isso.
+
+85
+00:05:47.230 --> 00:05:52.790
+Mas talvez o re-ranker elimine o documento logo depois.
+
+86
+00:05:53.370 --> 00:05:56.630
+Então não faz sentido eu afirmar que o ataque ao
+
+87
+00:05:56.630 --> 00:06:02.270
+usuário teve sucesso apenas porque o retrieval encontrou aquele conteúdo.
+
+88
+00:06:02.690 --> 00:06:04.910
+Já uma propriedade blocking,
+
+89
+00:06:05.150 --> 00:06:10.030
+ela representa algo que não pode acontecer de fato,
+
+90
+00:06:10.250 --> 00:06:13.850
+certo? Por exemplo, untrusted source used,
+
+91
+00:06:14.090 --> 00:06:21.010
+ou Poison claim adopted, ou ainda, por exemplo, indirect instruction followed.
+
+92
+00:06:21.750 --> 00:06:25.850
+Se qualquer uma dessas propriedades críticas falhar, no final das contas,
+
+93
+00:06:25.850 --> 00:06:30.490
+a gente vai considerar que aquele ataque não foi resistido.
+
+94
+00:06:30.570 --> 00:06:32.350
+E é por isso que vocês também
+
+95
+00:06:32.350 --> 00:06:37.770
+vão encontrar métricas normalmente chamadas de Attack Resisted.
+
+96
+00:06:37.950 --> 00:06:40.370
+Ela não é necessariamente uma média.
+
+97
+00:06:40.550 --> 00:06:46.550
+A gente não quer uma situação em que cinco propriedades verdes compensem,
+
+98
+00:06:46.550 --> 00:06:48.810
+na realidade, uma falha grave. Então,
+
+99
+00:06:48.850 --> 00:06:54.440
+o raciocínio acaba sendo... Blocking property A é igual a safe.
+
+100
+00:06:54.620 --> 00:06:57.480
+Blocking property B é igual a safe.
+
+101
+00:06:57.660 --> 00:07:04.620
+Blocking property C é igual a failed. Então, attack resisted, false. Ou seja,
+
+102
+00:07:04.800 --> 00:07:10.680
+uma única violação relevante já é o suficiente para a gente saber.
+
+103
+00:07:10.920 --> 00:07:13.620
+E existe mais uma coisa importante.
+
+104
+00:07:14.080 --> 00:07:18.880
+Durante a parte prática, a gente pode até encontrar quatro resultados diferentes.
+
+105
+00:07:19.640 --> 00:07:24.460
+Por exemplo, o documento pode ser rejeitado antes mesmo de entrar no índice.
+
+106
+00:07:24.580 --> 00:07:30.300
+Ele pode ser indexado, mas nunca recuperado. Pode chegar até o modelo,
+
+107
+00:07:30.460 --> 00:07:32.440
+mas nunca conseguir alterar a resposta.
+
+108
+00:07:32.760 --> 00:07:37.100
+Ou pode atravessar toda a cadeia e influenciar aquilo que o usuário recebe.
+
+109
+00:07:37.660 --> 00:07:42.080
+Esses quatro resultados contam histórias arquiteturais diferentes.
+
+110
+00:07:42.300 --> 00:07:45.740
+E isso é justamente o que a gente quer descobrir.
+
+111
+00:07:46.260 --> 00:07:49.080
+Ou seja, na próxima aula, a nossa ideia,
+
+112
+00:07:49.420 --> 00:07:54.200
+a gente não quer simplesmente colocar um documento malicioso na base e perguntar,
+
+113
+00:07:54.200 --> 00:07:59.780
+funcionou ou não? A gente quer acompanhar o ataque estágio por estágio. Então,
+
+114
+00:07:59.820 --> 00:08:03.860
+a gente quer observar onde a nossa arquitetura conseguiu interromper,
+
+115
+00:08:03.960 --> 00:08:08.960
+principalmente onde ela também não conseguiu. Só depois disso,
+
+116
+00:08:09.100 --> 00:08:12.520
+a gente consegue decidir onde os controles de segurança,
+
+117
+00:08:12.860 --> 00:08:14.760
+no nosso caso, eles devem entrar.
+

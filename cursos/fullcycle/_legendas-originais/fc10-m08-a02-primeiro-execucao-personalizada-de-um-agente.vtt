@@ -1,0 +1,730 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:05.600
+Nesta aula, nós vamos fazer a primeira execução personalizada de um agente. Até o momento,
+
+2
+00:00:05.720 --> 00:00:08.440
+nós rodamos sempre com ADK Run e ADK Web,
+
+3
+00:00:08.680 --> 00:00:13.040
+mas isso é somente para desenvolvimento, para debug.
+
+4
+00:00:14.050 --> 00:00:17.890
+O nosso projeto vai ser alguma capa com CLI,
+
+5
+00:00:17.930 --> 00:00:21.050
+com desktop, com web, com qualquer coisa que seja,
+
+6
+00:00:21.210 --> 00:00:25.370
+e isso vai permitir a interação do usuário de um sistema com o agente.
+
+7
+00:00:25.950 --> 00:00:29.790
+Então, vamos supor que nós estivéssemos criando aqui um programa executável...
+
+8
+00:00:31.250 --> 00:00:32.410
+diretamente no terminal.
+
+9
+00:00:33.390 --> 00:00:37.670
+Então eu vou criar aqui dentro um main.py e aqui não importa,
+
+10
+00:00:38.050 --> 00:00:44.500
+isso aqui não poderia ser na raiz, em qualquer pasta, o ADK não me impõe nada.
+
+11
+00:00:46.070 --> 00:00:50.950
+Então a primeira coisa que eu preciso definir é qual é o gerenciamento da sessão,
+
+12
+00:00:50.970 --> 00:00:56.290
+qual é o gerenciador da sessão. Então de google.adk.sessions eu
+
+13
+00:00:56.860 --> 00:01:01.060
+vou importar WinMemorySessionService,
+
+14
+00:01:02.190 --> 00:01:08.270
+que vai me permitir gerenciar as sessões do meu agente em memória.
+
+15
+00:01:08.390 --> 00:01:13.420
+Então isso vai ficar na memória RAM. Uma vez que o meu programa finaliza,
+
+16
+00:01:13.500 --> 00:01:16.840
+então eu perco tudo que está ali, se eu não vier a salvar.
+
+17
+00:01:17.240 --> 00:01:22.020
+Então isso aqui serve muito para testes, para ambiente de desenvolvimento.
+
+18
+00:01:23.540 --> 00:01:28.020
+O próximo passo é criar o runner. Então de google.adk eu
+
+19
+00:01:30.930 --> 00:01:33.210
+vou importar Runner.
+
+20
+00:01:34.610 --> 00:01:36.930
+Lembra que eu falei... Na aula anterior,
+
+21
+00:01:37.250 --> 00:01:41.190
+que nós não executamos o agente de forma direta,
+
+22
+00:01:41.210 --> 00:01:43.810
+eu chego aqui e faço, apesar de ser possível,
+
+23
+00:01:44.050 --> 00:01:49.350
+uso run ou run async. Nós
+
+24
+00:01:49.920 --> 00:01:55.000
+temos o, vamos colocar assim, o executador. Runner é isso.
+
+25
+00:01:55.690 --> 00:02:00.590
+Ele vai criar já o ambiente para que a gente não consiga,
+
+26
+00:02:00.670 --> 00:02:04.890
+para que a gente não tenha a responsabilidade de ficar gerenciando o agente.
+
+27
+00:02:05.100 --> 00:02:08.260
+Então vou criar a instância desse runner, tenho
+
+28
+00:02:09.150 --> 00:02:12.080
+que passar qual é o nome do meu projeto,
+
+29
+00:02:12.340 --> 00:02:16.850
+o app name, podemos deixar como operador de conta,
+
+30
+00:02:17.030 --> 00:02:22.460
+não precisa ser o mesmo nome aqui do agente que nós vamos utilizar,
+
+31
+00:02:22.620 --> 00:02:27.680
+e o session service, então o runner acaba usando
+
+32
+00:02:28.350 --> 00:02:32.530
+esse gerenciamento da sessão, conectando com o agente.
+
+33
+00:02:32.760 --> 00:02:34.620
+Para o runner poder executar o agente,
+
+34
+00:02:34.680 --> 00:02:37.420
+nós necessitamos de duas coisas. Uma mensagem,
+
+35
+00:02:37.540 --> 00:02:39.680
+que na verdade nem é obrigatória, é opcional.
+
+36
+00:02:41.020 --> 00:02:43.520
+Podemos executar o agente sem passar a mensagem.
+
+37
+00:02:44.580 --> 00:02:45.620
+E a sessão.
+
+38
+00:02:49.130 --> 00:02:51.110
+Como nós já temos o SessionService,
+
+39
+00:02:51.290 --> 00:02:53.950
+vamos criar a sessão
+
+40
+00:02:53.950 --> 00:02:58.510
+a partir do SessionServiceCreateSessionSync.
+
+41
+00:02:59.270 --> 00:03:06.170
+Nós vamos ver esse outro aqui depois, que é o CreateSession, que é o Async, mas...
+
+42
+00:03:07.410 --> 00:03:10.370
+Esse síncrono é o que precisamos no momento.
+
+43
+00:03:11.420 --> 00:03:18.150
+Vamos passar o app name, ele vai precisar para poder fazer o namespace,
+
+44
+00:03:18.230 --> 00:03:20.510
+ele armazena toda a sessão no namespace.
+
+45
+00:03:20.510 --> 00:03:22.350
+Como nós já temos um app name no runner,
+
+46
+00:03:22.550 --> 00:03:28.880
+podemos reusar essa informação. E qual é o user ID?
+
+47
+00:03:29.660 --> 00:03:35.040
+Que nós usamos muitas vezes, na verdade acho que em todos, o cliente123.
+
+48
+00:03:35.800 --> 00:03:38.360
+Isso aqui não tem influência nenhuma na execução do agente,
+
+49
+00:03:38.400 --> 00:03:41.100
+mas é só para relacionar com o que nós já tínhamos feito.
+
+50
+00:03:41.760 --> 00:03:43.580
+Então, está aqui a nossa sessão.
+
+51
+00:03:44.300 --> 00:03:46.980
+Agora vem o conteúdo da mensagem.
+
+52
+00:03:48.840 --> 00:03:51.100
+Este conteúdo é
+
+53
+00:03:52.540 --> 00:03:56.660
+formado a partir de um tipo que vem junto com a ADK,
+
+54
+00:03:57.000 --> 00:04:04.840
+que está no Google Jam AI, que nós podemos trabalhar com vários formatos, que é o Types.
+
+55
+00:04:06.100 --> 00:04:09.890
+Então, de... Types, nós vamos criar a mensagem.
+
+56
+00:04:09.930 --> 00:04:13.010
+Eu não posso colocar uma lista minhas faturas diretamente,
+
+57
+00:04:13.150 --> 00:04:18.450
+ele não aceita dessa forma. Então, de types.content, nós
+
+58
+00:04:19.150 --> 00:04:23.630
+vamos passar duas informações. Primeira, qual é a role do conteúdo?
+
+59
+00:04:24.350 --> 00:04:30.120
+Se é usuário, ou seja, usuário que produziu esse conteúdo, ou model,
+
+60
+00:04:30.220 --> 00:04:34.000
+que significa que é a LLM que produziu. Lembra lá do ADK?
+
+61
+00:04:35.100 --> 00:04:37.720
+web que nós fizemos a inspeção,
+
+62
+00:04:37.860 --> 00:04:42.840
+tinha parte lá de partes com todos os conteúdos,
+
+63
+00:04:42.840 --> 00:04:44.900
+a cada turno nós
+
+64
+00:04:45.540 --> 00:04:49.080
+tínhamos esse histórico, esse histórico acaba indo para a LLM.
+
+65
+00:04:49.680 --> 00:04:51.860
+Então tem a ver com o que nós estamos fazendo aqui.
+
+66
+00:04:53.740 --> 00:04:55.720
+Então de role, ou
+
+67
+00:04:56.580 --> 00:04:59.580
+melhor, de role não é model, eu tinha mudado para model,
+
+68
+00:04:59.620 --> 00:05:04.160
+é user, aí vem partes, que eu posso passar múltiplas mensagens.
+
+69
+00:05:06.030 --> 00:05:09.210
+Veja que na hora que você está interagindo com o seu agente de IA,
+
+70
+00:05:09.290 --> 00:05:12.530
+você pode passar uma imagem junto com o texto,
+
+71
+00:05:12.670 --> 00:05:16.370
+fazer uma miscelânea de conteúdo. Então, nós podemos fazer essa mesma coisa aqui.
+
+72
+00:05:16.530 --> 00:05:18.630
+Mas eu só vou passar apenas uma mensagem.
+
+73
+00:05:18.630 --> 00:05:24.970
+Então, de types.part.fromText,
+
+74
+00:05:26.610 --> 00:05:28.890
+eu quero
+
+75
+00:05:30.110 --> 00:05:33.630
+listar minhas faturas, que
+
+76
+00:05:36.600 --> 00:05:38.780
+precisa ser o parâmetro nomeado.
+
+77
+00:05:41.420 --> 00:05:44.980
+Nós temos vários outros, olha que interessante, se eu colocar aqui from,
+
+78
+00:05:45.120 --> 00:05:52.180
+tem from text, from bytes, from code execution result, enfim, pronto.
+
+79
+00:05:56.590 --> 00:06:00.370
+Aqui ele deu um erro do user ID que eu não coloquei vírgula aqui.
+
+80
+00:06:02.340 --> 00:06:05.140
+Então agora nós podemos fazer um runner,
+
+81
+00:06:05.380 --> 00:06:09.610
+ponto run, passando o
+
+82
+00:06:10.160 --> 00:06:14.580
+session ID, que nós pegamos ali da sessão, nós temos...
+
+83
+00:06:15.720 --> 00:06:21.440
+muitas coisas nesse objeto, tem o id, os eventos, o app name, modo config, state.
+
+84
+00:06:23.140 --> 00:06:26.690
+Então, passo o session ID, o
+
+85
+00:06:28.420 --> 00:06:32.960
+user ID, nós vimos ali que é possível também pegar da sessão, e
+
+86
+00:06:34.460 --> 00:06:38.980
+o new message, que é a mensagem, a primeira mensagem que eu estou passando.
+
+87
+00:06:39.040 --> 00:06:41.700
+Na verdade, eu coloquei errado aqui.
+
+88
+00:06:42.710 --> 00:06:44.910
+Nós estamos trabalhando em português.
+
+89
+00:06:47.140 --> 00:06:48.380
+Então, isso aqui vai acabar.
+
+90
+00:06:49.200 --> 00:06:52.840
+adicionando o contexto da invocação e
+
+91
+00:06:53.380 --> 00:06:56.560
+aí o agente vai começar a rolar.
+
+92
+00:06:57.870 --> 00:07:00.970
+Poxa, mas aonde que eu conecto o agente?
+
+93
+00:07:04.340 --> 00:07:10.320
+Nós temos o root agent aqui nesse arquivo, então aqui em cima de
+
+94
+00:07:11.220 --> 00:07:17.980
+agents.operador.session.agent
+
+95
+00:07:17.980 --> 00:07:20.080
+vamos importar o root agent.
+
+96
+00:07:21.160 --> 00:07:23.280
+Então aqui juntamente com
+
+97
+00:07:23.950 --> 00:07:29.210
+os outros dois parâmetros no runner nós vamos informar para ele qual é o agente.
+
+98
+00:07:30.260 --> 00:07:35.420
+Então aqui vem agente, root agent. Ok.
+
+99
+00:07:36.310 --> 00:07:37.750
+Então agora não falta nada.
+
+100
+00:07:38.210 --> 00:07:43.090
+Mas aqui nós poderíamos de forma ingênua colocar uma response.
+
+101
+00:07:44.420 --> 00:07:48.940
+Mas nós já vimos no ADK Web que quando nós fazemos a invocação...
+
+102
+00:07:50.670 --> 00:07:56.550
+Aí vai para o agente, do agente vai para a LLM, a LLM e o agente fazem alguma coisa,
+
+103
+00:07:56.770 --> 00:08:02.980
+aí manda para a LLM de volta, pode fazer o transfer to agent,
+
+104
+00:08:03.000 --> 00:08:06.160
+enfim, nós podemos ter N coisas acontecendo.
+
+105
+00:08:07.000 --> 00:08:10.700
+E cada uma dessas coisas vai ser os eventos.
+
+106
+00:08:10.700 --> 00:08:13.980
+Lembra lá no topo da parte da esquerda que
+
+107
+00:08:14.780 --> 00:08:18.940
+tinha a coleção dos eventos que nós navegamos,
+
+108
+00:08:18.940 --> 00:08:21.180
+na verdade, muitas vezes durante as aulas? Pois é.
+
+109
+00:08:22.310 --> 00:08:24.030
+São os eventos que estão acontecendo.
+
+110
+00:08:25.770 --> 00:08:29.810
+Então, quando ele terminar, ter ali a resposta final,
+
+111
+00:08:29.850 --> 00:08:31.870
+vai ser o último evento que aconteceu.
+
+112
+00:08:32.170 --> 00:08:39.110
+Nós não sabemos quando esse último evento vai acontecer. Nós podemos, às vezes,
+
+113
+00:08:39.110 --> 00:08:45.130
+ter seis eventos sendo executados nessa invocação e em outra cinco, em outra três.
+
+114
+00:08:46.170 --> 00:08:52.030
+Então, nós vamos recebendo aqui desse run uma série de eventos,
+
+115
+00:08:52.030 --> 00:08:53.230
+na verdade.
+
+116
+00:08:54.510 --> 00:08:57.630
+E esses eventos vão acontecendo ali
+
+117
+00:08:58.810 --> 00:09:00.810
+em tempo real.
+
+118
+00:09:01.730 --> 00:09:06.070
+Então, na verdade, aqui nós passamos um for, porque
+
+119
+00:09:07.610 --> 00:09:11.890
+nós vamos receber uma turminha desses eventos. E a questão,
+
+120
+00:09:12.130 --> 00:09:17.470
+eu vou até colocar aqui um print do evento que está sendo recebido.
+
+121
+00:09:17.770 --> 00:09:21.350
+Nós só estamos interessados no evento final.
+
+122
+00:09:22.380 --> 00:09:26.040
+Então, do evento, nós temos muitas informações, mas são muitas.
+
+123
+00:09:26.720 --> 00:09:29.160
+Nós poderíamos verificar o que é que tem,
+
+124
+00:09:29.220 --> 00:09:32.400
+se é tool call e mais um monte de outras coisas.
+
+125
+00:09:32.840 --> 00:09:36.640
+Mas tem um isFinalResponse que a
+
+126
+00:09:38.140 --> 00:09:40.920
+IA já está sacando que é o que eu quero, que
+
+127
+00:09:42.070 --> 00:09:48.940
+mostra se é o evento final, que é a resposta que a LLM vai mandar para a gente,
+
+128
+00:09:48.980 --> 00:09:53.300
+que ela processou, está aqui o resultado. Então,
+
+129
+00:09:53.400 --> 00:09:57.620
+a partir deste evento, temos o conteúdo.
+
+130
+00:09:59.080 --> 00:10:05.940
+E conteúdo partes, como aqui em cima. É um tipo que lida com o mesmo formato.
+
+131
+00:10:06.200 --> 00:10:09.080
+Nós vimos isso lá no ADK, vai sendo acumulado as partes.
+
+132
+00:10:09.560 --> 00:10:12.100
+Então, nesse evento específico, eu
+
+133
+00:10:13.510 --> 00:10:16.890
+vou ter uma resposta de texto, eu
+
+134
+00:10:17.460 --> 00:10:23.740
+consigo pegar partes na posição 0 .text, porém,
+
+135
+00:10:23.740 --> 00:10:26.340
+eu posso não ter o conteúdo que ele pode ser None,
+
+136
+00:10:26.500 --> 00:10:29.440
+posso também não ter partes que ele pode ser None.
+
+137
+00:10:29.960 --> 00:10:31.380
+Então, nós vamos fazer um if.
+
+138
+00:10:31.680 --> 00:10:37.380
+Se event content e partes,
+
+139
+00:10:37.900 --> 00:10:41.510
+aí nós colocamos aqui a resposta final. Pronto.
+
+140
+00:10:42.510 --> 00:10:44.570
+Veja, essa aqui é a execução
+
+141
+00:10:45.310 --> 00:10:52.130
+personalizada de um agente. Vai ser parecido com isso em qualquer outro projeto,
+
+142
+00:10:52.190 --> 00:10:55.750
+só que nós vamos tender a trabalhar com paradigma assíncrono,
+
+143
+00:10:55.790 --> 00:11:00.500
+mas não vamos falar, nós não vamos focar nesse assunto nesta aula.
+
+144
+00:11:01.100 --> 00:11:10.980
+Então, eu vou executar um Python apontando para esse main.py. Olha só.
+
+145
+00:11:13.830 --> 00:11:17.730
+Ele disse que não conseguiu encontrar o API key.
+
+146
+00:11:17.870 --> 00:11:23.790
+E aqui nós já vemos as facilidades que o DKRun e o DKWeb fazem.
+
+147
+00:11:24.730 --> 00:11:29.170
+Por padrão, ele vai na raiz do projeto, tanto um como o outro,
+
+148
+00:11:29.270 --> 00:11:33.270
+e lê o meu .env que tem a minha Google API key.
+
+149
+00:11:34.760 --> 00:11:36.700
+Então, neste projeto...
+
+150
+00:11:37.610 --> 00:11:39.110
+melhor, nesse arquivo,
+
+151
+00:11:39.170 --> 00:11:43.970
+eu vou importar o .env que é a biblioteca que vai
+
+152
+00:11:43.970 --> 00:11:47.960
+me permitir carregar as variáveis de ambiente aqui do meu arquivo.
+
+153
+00:11:48.600 --> 00:11:51.320
+Então logo no princípio nós fazemos isso.
+
+154
+00:11:51.420 --> 00:11:55.580
+Então ela por padrão já faz o carregamento e nós temos que fazer de modo manual.
+
+155
+00:11:57.090 --> 00:12:06.680
+Ou melhor, opa, eu executei outro agente. Pronto.
+
+156
+00:12:07.550 --> 00:12:08.770
+Então veja só,
+
+157
+00:12:08.950 --> 00:12:13.170
+eu tenho muito conteúdo que aconteceu aqui justamente para poder demonstrar.
+
+158
+00:12:14.060 --> 00:12:16.920
+porque nós temos um print antes
+
+159
+00:12:17.630 --> 00:12:19.090
+de
+
+160
+00:12:19.850 --> 00:12:25.630
+executar esse if, foram os eventos. Então, tivemos aqui o primeiro, listar faturas.
+
+161
+00:12:31.030 --> 00:12:36.170
+Aí depois teve mais um, para listar suas faturas,
+
+162
+00:12:36.230 --> 00:12:38.150
+por favor, me informe o id.
+
+163
+00:12:42.130 --> 00:12:45.030
+Nós tivemos esses dois eventos que aconteceram.
+
+164
+00:12:46.170 --> 00:12:51.650
+Então, não tem como garantir, poderia ser 3, 4, 5. Então, nesse for...
+
+165
+00:12:52.060 --> 00:12:55.660
+Nós vamos capturando os eventos e a partir das
+
+166
+00:12:55.660 --> 00:12:59.520
+informações do evento nós vamos entender o que é.
+
+167
+00:12:59.660 --> 00:13:03.260
+Nós estamos focados aqui no final response para dar a resposta final.
+
+168
+00:13:03.520 --> 00:13:09.570
+Mas o evento poderia ser que o usuário precisa ativar,
+
+169
+00:13:09.570 --> 00:13:11.470
+precisa dar permissão lá no toolpol.
+
+170
+00:13:15.440 --> 00:13:20.020
+Aí eu poderia pegar, formatar bonitinho um botão,
+
+171
+00:13:20.040 --> 00:13:24.750
+quando o usuário clicasse ia voltar aqui para o...
+
+172
+00:13:25.960 --> 00:13:29.760
+meu projeto, meu software, iria continuar a execução.
+
+173
+00:13:31.900 --> 00:13:36.420
+Nós vamos ver ainda como reiniciar a sessão novamente,
+
+174
+00:13:36.940 --> 00:13:38.200
+como
+
+175
+00:13:39.030 --> 00:13:44.550
+manuseá -la através de toda a interação que o usuário vai fazendo,
+
+176
+00:13:44.810 --> 00:13:49.880
+mas aqui é só para ter essa primeira noção de como as coisas funcionam.
+
+177
+00:13:50.200 --> 00:13:51.900
+Então, no final das contas,
+
+178
+00:13:51.980 --> 00:13:57.980
+ODK Run e ODK Web estão fazendo exatamente isso aqui.
+
+179
+00:13:58.600 --> 00:14:02.860
+Eles já estão criando para você o gerenciador da sessão,
+
+180
+00:14:02.920 --> 00:14:07.220
+o runner, e já lá com a execução totalmente pronta.
+
+181
+00:14:07.240 --> 00:14:11.800
+Você só está preocupado em mandar a mensagem e ver as informações,
+
+182
+00:14:12.140 --> 00:14:15.900
+fazer o trace, fazer o debug, ver tudo o que está acontecendo.
+

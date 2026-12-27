@@ -1,0 +1,634 @@
+WEBVTT
+
+00:00:08.240 --> 00:00:11.219
+Boasvindas à unidade 2 desse nosso módulo 4.
+
+00:00:11.280 --> 00:00:14.065
+Você aprendeu a operar 1 agente de código
+
+00:00:14.125 --> 00:00:16.605
+com 1 método chamado USDD. E agora a
+
+00:00:16.605 --> 00:00:19.164
+pergunta vai mudar. Como que 1 agente pensa?
+
+00:00:19.164 --> 00:00:22.285
+Quando que ele decide agir, planejar e se
+
+00:00:22.285 --> 00:00:26.125
+corrigir? Esses padrões têm nome, é React, plan
+
+00:00:26.125 --> 00:00:28.710
+and Execute e Reflection. E agora a gente
+
+00:00:28.710 --> 00:00:31.670
+vai estudálos do jeito mais recursivo possível usando
+
+00:00:31.670 --> 00:00:33.989
+o nosso agente de código para construir 1
+
+00:00:33.989 --> 00:00:36.710
+agente de produto você vai perceber que você
+
+00:00:36.710 --> 00:00:38.629
+já usou esses padrões na hora que você
+
+00:00:38.629 --> 00:00:42.390
+estava delegando esse esses comportamentos ao seu agente
+
+00:00:42.390 --> 00:00:44.405
+de código E agora que nós vamos fazer
+
+00:00:44.465 --> 00:00:47.905
+é aplicar esses mesmos conceitos, só que para
+
+00:00:47.905 --> 00:00:50.145
+1 agente externo que vai ser consumido via
+
+00:00:50.145 --> 00:00:53.105
+API. Vai começar aqui então o projeto que
+
+00:00:53.105 --> 00:00:56.145
+vai acompanhar a gente até o final desse
+
+00:00:56.145 --> 00:00:58.860
+módulo que é o Ops Pilot. Então ele
+
+00:00:58.860 --> 00:01:01.520
+vai ser 1 copiloto de plantão que vai
+
+00:01:01.980 --> 00:01:05.900
+verificar algumas métricas ou gerar alertas sobre por
+
+00:01:05.900 --> 00:01:08.460
+exemplo timeout, de checkout, esse tipo de coisa,
+
+00:01:08.460 --> 00:01:10.380
+e você vai ter 1 assistente de código
+
+00:01:10.380 --> 00:01:14.755
+que consulta os alertas, abre incidentes, puxa o
+
+00:01:14.755 --> 00:01:16.935
+run buck e te diz por onde começar.
+
+00:01:17.075 --> 00:01:18.915
+Essa aula vai ser 1 pouco mais teórica.
+
+00:01:18.915 --> 00:01:20.275
+Pra você entender o que a gente vai
+
+00:01:20.275 --> 00:01:22.315
+estar fazendo, eu vou estar explicando como que
+
+00:01:22.315 --> 00:01:24.355
+a gente vai estar agindo com essas nossas
+
+00:01:24.355 --> 00:01:27.939
+estratégias. Em 3 maneiras diferentes de 1 agente
+
+00:01:27.939 --> 00:01:30.759
+pensar antes de responder, como eu disse antes,
+
+00:01:30.979 --> 00:01:34.360
+re, act, plan and executy e o reflection.
+
+00:01:34.740 --> 00:01:37.640
+Elas vão ficar atrás de 1 interface comum,
+
+00:01:37.700 --> 00:01:40.500
+ou seja, 1 contrato único de código, assim
+
+00:01:40.500 --> 00:01:43.745
+a gente troca a estratégia, 1 estratégia pela
+
+00:01:44.125 --> 00:01:45.725
+outra, sem ter que mexer no resto do
+
+00:01:45.725 --> 00:01:48.765
+sistema. Todo o raciocínio ele vai gerar 1
+
+00:01:48.765 --> 00:01:51.405
+trace, o registro do passo a passo do
+
+00:01:51.405 --> 00:01:54.060
+que a gente fez, guardado de forma estruturada
+
+00:01:54.060 --> 00:01:57.020
+para acompanhar as estratégias a gente vai criar
+
+00:01:57.020 --> 00:01:59.020
+1 arena a arena vai ser 1 comando
+
+00:01:59.020 --> 00:02:01.580
+no terminal ele vai rodar a mesma pergunta
+
+00:02:01.580 --> 00:02:04.220
+em 2 estratégias e mostra os 2 raciocínios
+
+00:02:04.220 --> 00:02:06.300
+lado a lado com o custo de cada
+
+00:02:06.300 --> 00:02:08.065
+1 Essa arena também vai ser onde a
+
+00:02:08.065 --> 00:02:09.745
+gente vai estar digitando o comando por exemplo
+
+00:02:09.745 --> 00:02:11.985
+pra gente mostrar quando que vai gerar 1
+
+00:02:11.985 --> 00:02:14.625
+alerta ou não. Depois vai vir 1 bend,
+
+00:02:14.625 --> 00:02:16.965
+que vai ser 1 bateria fixa de testes,
+
+00:02:17.185 --> 00:02:21.080
+que mede acerto, número de chamadas e latência.
+
+00:02:21.300 --> 00:02:24.500
+Pra comparação, virar 1 número em vez de
+
+00:02:24.500 --> 00:02:26.180
+1 opinião. E no final a gente vai
+
+00:02:26.180 --> 00:02:28.420
+fazer 1 post pro Chat que compacta tudo
+
+00:02:28.420 --> 00:02:31.300
+isso numa API de verdade. Então vou começar
+
+00:02:31.300 --> 00:02:34.545
+explicando quais são os 3 tipos de padrão
+
+00:02:34.685 --> 00:02:37.905
+entre aspas antes da gente começar a desenvolver
+
+00:02:38.205 --> 00:02:40.125
+algo de verdade 1º padrão que a gente
+
+00:02:40.125 --> 00:02:42.125
+vai estar vendo aqui é o React e
+
+00:02:42.125 --> 00:02:45.084
+ele não vende React lá do front Change
+
+00:02:45.084 --> 00:02:49.250
+é reason mais act. Anteriormente, num tempo atrás,
+
+00:02:49.250 --> 00:02:51.769
+em 2023, as alternativas da época quando a
+
+00:02:51.769 --> 00:02:54.610
+gente estava falando de modelos eram 2, o
+
+00:02:54.610 --> 00:02:56.610
+chain of toffee, ou seja, a cadeia de
+
+00:02:56.610 --> 00:02:59.335
+pensamentos, em que o modelo apenas pensa e
+
+00:02:59.335 --> 00:03:01.675
+quando ele não sabe 1 fato ele alucina
+
+00:03:02.055 --> 00:03:04.295
+esse fato e segue em frente. Ou ele
+
+00:03:04.295 --> 00:03:07.255
+agia direto sem raciocinar, era mais rápido porém
+
+00:03:07.255 --> 00:03:10.635
+sem 1 fundamento. Então o React ele vai
+
+00:03:11.175 --> 00:03:14.850
+intercalar as 2 coisas. Ele pensa, age, observa
+
+00:03:14.850 --> 00:03:17.930
+o resultado, e pensa de novo com a
+
+00:03:17.970 --> 00:03:22.110
+observação em mãos. Pensamento, ação e observação, repetido
+
+00:03:22.570 --> 00:03:24.730
+até ele ter 1 resposta. E o rastro
+
+00:03:24.730 --> 00:03:26.810
+de pensamento que ele vai gerando é o
+
+00:03:26.810 --> 00:03:29.145
+raisoning Trace. Vocês já viram isso em diversos
+
+00:03:29.145 --> 00:03:30.905
+agentes até mesmo durante a aula quando a
+
+00:03:30.905 --> 00:03:33.325
+gente foi da aula anterior das aulas anteriores,
+
+00:03:33.465 --> 00:03:35.225
+é aquele rastro que o agente vai deixando
+
+00:03:35.225 --> 00:03:37.065
+sobre a cadeia de pensamento sobre o que
+
+00:03:37.065 --> 00:03:39.065
+que ele pensou, depois o que ele agiu,
+
+00:03:39.065 --> 00:03:40.505
+o que ele observou e se ele vai
+
+00:03:40.505 --> 00:03:43.329
+agir de novo. Isso, para nós, vai virar
+
+00:03:43.329 --> 00:03:46.530
+1 1 registro de auditoria no nosso próprio
+
+00:03:46.530 --> 00:03:49.330
+sistema então quando a gente errar é o
+
+00:03:49.330 --> 00:03:52.230
+Trace que mostra em qual pastas da decisão
+
+00:03:52.530 --> 00:03:54.769
+o agente Possivelmente errou ali a gente vai
+
+00:03:54.769 --> 00:03:56.325
+ter que atuar por isso a gente vai
+
+00:03:56.325 --> 00:03:59.045
+gravar isso como 1 estrutura tipada em tudo
+
+00:03:59.045 --> 00:04:01.225
+que a gente for construir então o react
+
+00:04:01.365 --> 00:04:05.385
+ele é adaptativo cada decisão usa a informação
+
+00:04:05.685 --> 00:04:08.300
+mais recente disponível é o padrão certo quando
+
+00:04:08.300 --> 00:04:10.540
+você não conhece o caminho de antemão, ou
+
+00:04:10.540 --> 00:04:12.940
+quando você quer fazer exploração dentro de 1
+
+00:04:12.940 --> 00:04:15.340
+ambiente dinâmico. E 1 plantão de madrugada que
+
+00:04:15.340 --> 00:04:17.979
+a gente vai simular com alertas disparando, é
+
+00:04:17.979 --> 00:04:21.105
+exatamente esse tipo de situação que o React
+
+00:04:21.265 --> 00:04:23.985
+faz necessário. Porém, ele tem já 1 1
+
+00:04:23.985 --> 00:04:26.705
+fraqueza, tá? Ele só faz passos por vez.
+
+00:04:26.705 --> 00:04:28.705
+Então ele não tem 1 visão do todo,
+
+00:04:28.705 --> 00:04:30.625
+e ele pode acabar andando em círculos de
+
+00:04:30.625 --> 00:04:32.945
+vez em quando. A 2º fraqueza é que
+
+00:04:32.945 --> 00:04:35.710
+cada passo é 1 nova chamada carregando 1
+
+00:04:35.710 --> 00:04:38.430
+histórico inteiro. Então em tarefas longas o custo
+
+00:04:38.430 --> 00:04:40.930
+ele acaba crescendo meio rápido. E a 3º
+
+00:04:41.070 --> 00:04:42.990
+é 1 loop infinito que pode estar acontecendo,
+
+00:04:42.990 --> 00:04:44.830
+isso é 1 risco real, por isso que
+
+00:04:44.830 --> 00:04:46.830
+nenhuma estratégia que a gente vai rodar aqui
+
+00:04:46.830 --> 00:04:49.365
+vai vai rodar sem ter 1 teto de
+
+00:04:49.745 --> 00:04:51.985
+interações. Só para vocês entenderem 1 pouquinho do
+
+00:04:51.985 --> 00:04:53.985
+conceito do que eu estava falando, eu vou
+
+00:04:53.985 --> 00:04:56.224
+agora mudar aqui a minha tela, só 1
+
+00:04:56.224 --> 00:04:58.944
+momento. O ciclo do React, então que a
+
+00:04:58.944 --> 00:05:01.125
+gente está falando, é que ele vai pensar,
+
+00:05:01.530 --> 00:05:03.770
+agir e observar. Então por exemplo, se eu
+
+00:05:03.770 --> 00:05:06.810
+perguntar para ele quais são os alertas críticos
+
+00:05:06.810 --> 00:05:10.810
+que estão acontecendo agora, ele vai mostrar, o
+
+00:05:10.810 --> 00:05:13.150
+o plantonista quer a contagem de alertas crítico,
+
+00:05:13.610 --> 00:05:17.715
+ou listar os que disparam. Ação estar alertas
+
+00:05:17.935 --> 00:05:20.195
+ele vai observar o que ele estar alertas
+
+00:05:20.495 --> 00:05:22.815
+mostrando para ele vai pensar sobre isso ou
+
+00:05:22.815 --> 00:05:25.695
+seja ele analisou que 2 desses por exemplo
+
+00:05:25.695 --> 00:05:28.015
+de 10 erros são críticos e agora ele
+
+00:05:28.015 --> 00:05:30.720
+pode responder pra gente então 2 alertas críticos
+
+00:05:30.720 --> 00:05:32.639
+disparando quando que a gente usa o react
+
+00:05:32.639 --> 00:05:35.360
+de novo ambiente dinâmico o caminho desconhecido quando
+
+00:05:35.360 --> 00:05:37.680
+a gente está fazendo 1 exploração porém se
+
+00:05:37.680 --> 00:05:40.480
+a tarefa é muito longa e o custo
+
+00:05:40.480 --> 00:05:42.800
+e estruturada o custo vai crescer junto com
+
+00:05:42.800 --> 00:05:44.580
+esse histórico então não é o momento ideal
+
+00:05:44.705 --> 00:05:46.305
+e se você não tiver 1 teto de
+
+00:05:46.305 --> 00:05:49.825
+interações com certeza você não vai querer rodar
+
+00:05:49.825 --> 00:05:53.025
+o react perfeito bom a gente tem 1
+
+00:05:53.025 --> 00:05:55.665
+2º padrão que a gente pode usar que
+
+00:05:55.665 --> 00:05:58.565
+é o plan and execut então 1º ele
+
+00:05:59.265 --> 00:06:01.720
+planeja passo a passo e depois ele vai
+
+00:06:01.720 --> 00:06:04.520
+executar isso e replanejar se for necessário o
+
+00:06:04.520 --> 00:06:07.320
+interessante do plan and execut é que para
+
+00:06:07.320 --> 00:06:09.800
+planejar a gente pode definir 1 agente 1
+
+00:06:09.800 --> 00:06:12.760
+pouquinho mais pesado mais parrudo ali de mais
+
+00:06:12.760 --> 00:06:15.565
+processamento pra fazer 1 bom planejamento. E na
+
+00:06:15.565 --> 00:06:17.405
+hora de executar a gente pode estar optando
+
+00:06:17.405 --> 00:06:19.245
+por 1 modelo ou por 1 agente muito
+
+00:06:19.245 --> 00:06:21.165
+mais barato. Mas o ciclo sempre vai ser
+
+00:06:21.165 --> 00:06:24.125
+o mesmo. 1º ele planeja, depois o executor
+
+00:06:24.125 --> 00:06:26.525
+vai olhar aquilo e se tiver alguma coisa
+
+00:06:26.525 --> 00:06:28.385
+que não está de acordo, ele vai replanejar.
+
+00:06:28.750 --> 00:06:30.990
+Então ele tem 1 custo mais controlado e
+
+00:06:30.990 --> 00:06:33.710
+os passos são independentes Então dependendo do tipo
+
+00:06:33.710 --> 00:06:35.790
+de ação que ele calcular ali que ele
+
+00:06:35.790 --> 00:06:38.430
+pode ter que fazer você pode paralisar essas
+
+00:06:38.430 --> 00:06:41.470
+operações interessante é que você vai juntar tudo
+
+00:06:41.470 --> 00:06:44.255
+isso então o planes Execute o planejamento vai
+
+00:06:44.255 --> 00:06:46.735
+ser feito por esse padrão e os passos
+
+00:06:46.735 --> 00:06:49.055
+de execução não vão ser Passos quebrados a
+
+00:06:49.055 --> 00:06:51.215
+gente pode usar o react justamente para fazer
+
+00:06:51.215 --> 00:06:52.815
+esse passo a passo para ele só que
+
+00:06:52.815 --> 00:06:54.415
+ele tem 1 problema se o plano fica
+
+00:06:54.415 --> 00:06:56.095
+muito velho a gente vai necessitar de 1
+
+00:06:56.095 --> 00:06:58.450
+replay Player porque se o seu plano muda
+
+00:06:58.450 --> 00:07:00.770
+seu planejamento muda seu requisito muda e você
+
+00:07:00.770 --> 00:07:03.270
+não atualiza seu plano seu modelo vai envelhecer
+
+00:07:03.330 --> 00:07:04.690
+ele não vai saber com que que ele
+
+00:07:04.690 --> 00:07:06.610
+vai trabalhar por isso que o replanejamento tem
+
+00:07:06.610 --> 00:07:08.530
+que ser parte desse padrão depois a gente
+
+00:07:08.530 --> 00:07:10.370
+vai ter o reflection que é o último
+
+00:07:10.370 --> 00:07:11.775
+deles ali que a gente vai olhar o
+
+00:07:11.775 --> 00:07:14.495
+reflection ele vai gerar algo ele vai ter
+
+00:07:14.495 --> 00:07:16.655
+1 crítico que vai avaliar isso o crítico
+
+00:07:16.655 --> 00:07:18.255
+vai decidir se foi aprovado ou não se
+
+00:07:18.255 --> 00:07:20.735
+foi aprovado fim de execução não tem conversa
+
+00:07:20.735 --> 00:07:22.575
+porém geralmente o crítico vai querer dar 1
+
+00:07:22.575 --> 00:07:25.055
+feedback Então você vai lá e vai gerar
+
+00:07:25.055 --> 00:07:27.910
+algo de novo para melhorar dentro dessa situação.
+
+00:07:27.910 --> 00:07:29.190
+Só que é interessante que a gente tem
+
+00:07:29.190 --> 00:07:31.430
+que ter 1 teto máximo de reflexões que
+
+00:07:31.430 --> 00:07:33.190
+esse crítico vai fazer, porque ele sempre tem
+
+00:07:33.190 --> 00:07:35.590
+algo a melhorar. Então o crítico ele vai
+
+00:07:35.590 --> 00:07:38.630
+avaliar contra critérios específicos que você mesmo passou.
+
+00:07:38.630 --> 00:07:40.630
+E é interessante que você também tenha 1
+
+00:07:40.630 --> 00:07:42.765
+teto para ele, para ele não ficar nesse
+
+00:07:42.845 --> 00:07:44.605
+loop infinito se a gente for pôr os
+
+00:07:44.605 --> 00:07:46.685
+3 padrões lado a lado a gente tem
+
+00:07:46.685 --> 00:07:48.445
+aqui ó 1 ponto onde cada 1 é
+
+00:07:48.445 --> 00:07:50.365
+bom né Por exemplo o react ele adapta
+
+00:07:50.365 --> 00:07:52.925
+a cada observação mas 1 passo por vez
+
+00:07:52.925 --> 00:07:55.170
+e o custo vai crescer com 1 histórico
+
+00:07:55.170 --> 00:07:56.930
+a gente fosse olhar o planner Execute ele
+
+00:07:56.930 --> 00:07:59.090
+tem 1 visão global 1 executor barato e
+
+00:07:59.090 --> 00:08:01.890
+paraleliza porém o plano envelhece E você tem
+
+00:08:01.890 --> 00:08:04.130
+que pensar no replay já o reflexão ele
+
+00:08:04.130 --> 00:08:06.850
+tem 1 qualidade auditada mas ele tem 1
+
+00:08:06.850 --> 00:08:09.945
+custo maior que exige 1 parada O interessante
+
+00:08:09.945 --> 00:08:12.665
+é que você já operou e já usou
+
+00:08:12.665 --> 00:08:15.865
+esses 3 padrões juntos nas aulas anteriores sem
+
+00:08:15.865 --> 00:08:20.185
+reparar o loopido e aquele raisoning Trace eram
+
+00:08:20.185 --> 00:08:23.465
+o React quando a gente executou o ESC
+
+00:08:23.465 --> 00:08:26.020
+mode e a gente fez o padrão onde
+
+00:08:26.020 --> 00:08:28.580
+a gente especifica, planeja, faz a tarefa e
+
+00:08:28.580 --> 00:08:30.820
+implementa, a gente está fazendo 1 plan and
+
+00:08:30.820 --> 00:08:33.059
+Execute. E quando a gente fez 1 Code
+
+00:08:33.059 --> 00:08:34.899
+Review e 1 précommit, tudo isso dentro do
+
+00:08:34.899 --> 00:08:36.980
+padrão do nosso agente, do nosso modelo ali
+
+00:08:36.980 --> 00:08:39.240
+que a gente escolheu, isso era 1 reflection.
+
+00:08:39.380 --> 00:08:43.245
+Então, você acabou utilizando esses padrões ali né
+
+00:08:43.245 --> 00:08:46.525
+você conseguiu juntar os 3 mas talvez não
+
+00:08:46.525 --> 00:08:49.165
+conhecesse os termos ainda agora você sabe exatamente
+
+00:08:49.165 --> 00:08:51.145
+cada 1 dos passos que a gente executou
+
+00:08:51.165 --> 00:08:53.405
+e que padrão faz referência a cada 1
+
+00:08:53.405 --> 00:08:55.870
+deles Essa parte foi mais teórica e a
+
+00:08:55.870 --> 00:08:57.970
+partir do próximo vídeo a gente parte para
+
+00:08:58.110 --> 00:08:59.310
+prática que eu sei que vocês estão 1
+
+00:08:59.310 --> 00:09:01.630
+pouco ansiosos. Vejo você no próximo vídeo e
+
+00:09:01.630 --> 00:09:04.139
+não deixe de avaliar essa aula. Até mais.

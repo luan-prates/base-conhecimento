@@ -1,0 +1,1054 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:04.090
+Nesta aula, nós vamos trabalhar com a auditoria de tokens no Figma.
+
+2
+00:00:04.190 --> 00:00:09.710
+Nós entendemos na última aula que vai ser um processo dividido entre duas skills. Então,
+
+3
+00:00:09.730 --> 00:00:15.430
+essa aqui vai ser a primeira. Ela não tem nenhum efeito nocivo para o nosso projeto,
+
+4
+00:00:15.610 --> 00:00:21.170
+porque ela apenas vai gerar um JSON, não modifica nada. Então, vamos chamar o
+
+5
+00:00:22.190 --> 00:00:28.610
+nosso agente de Figma, Audit Tokens. Ela vai tentar descobrir...
+
+6
+00:00:29.160 --> 00:00:30.320
+qual é o file key,
+
+7
+00:00:30.440 --> 00:00:34.700
+porque nós precisamos saber qual é o documento de design do Figma. Então,
+
+8
+00:00:34.740 --> 00:00:37.420
+ela vai tentar ver se eu passei o endereço,
+
+9
+00:00:37.420 --> 00:00:42.280
+se tem algo no cloud.md, ou vai acabar perguntando ao usuário.
+
+10
+00:00:44.090 --> 00:00:50.890
+Numa etapa 2, ela vai descobrir qual é o meu arquivo de CSS que eu quero trabalhar.
+
+11
+00:00:51.890 --> 00:00:57.650
+Eu deixei isso fazer uma descoberta no escuro.
+
+12
+00:00:58.600 --> 00:01:00.640
+Eu poderia passar também o arquivo,
+
+13
+00:01:00.640 --> 00:01:03.660
+mas ela vai identificar, por exemplo, o globals.css,
+
+14
+00:01:03.800 --> 00:01:07.760
+vai ver lá que eu tenho um root que vai equivaler ao HTML,
+
+15
+00:01:07.860 --> 00:01:10.820
+poderia ter um dark, mas no caso do Next,
+
+16
+00:01:11.100 --> 00:01:17.660
+na verdade até tem a parte do dark, ele só está declarado de uma outra forma.
+
+17
+00:01:17.960 --> 00:01:23.520
+Vai mapear essas variáveis existentes, bloco por bloco,
+
+18
+00:01:23.580 --> 00:01:26.960
+e verificar se todos os valores são hexadecimal.
+
+19
+00:01:28.490 --> 00:01:34.330
+Hoje já existem muitos padrões de como que eu vou colocar as cores,
+
+20
+00:01:34.530 --> 00:01:37.030
+por exemplo, não é somente hexadecimal que existe.
+
+21
+00:01:37.610 --> 00:01:41.190
+E aí ele vai calcular o SHA256 do arquivo,
+
+22
+00:01:41.250 --> 00:01:47.520
+que vai ser uma segurança com a ligação do arquivo JSON que vai ser gerado.
+
+23
+00:01:47.600 --> 00:01:51.940
+Então, se por algum acaso ela encontrar que eu tenho aqui o OK,
+
+24
+00:01:52.220 --> 00:01:55.940
+LCH, HSL ou RGB,
+
+25
+00:01:56.710 --> 00:02:00.890
+Então, ela vai abortar porque ela trabalha por padrão com hexadecimal.
+
+26
+00:02:01.010 --> 00:02:02.410
+Eu deixei essa questão simples.
+
+27
+00:02:02.630 --> 00:02:05.230
+Se caso você precisar trabalhar com outros valores,
+
+28
+00:02:05.430 --> 00:02:08.570
+basta você fazer a modificação na skill.
+
+29
+00:02:09.330 --> 00:02:13.830
+Então, numa etapa 3, nós vamos utilizar, e
+
+30
+00:02:15.310 --> 00:02:17.390
+aí que é o pulo do gato que eu já devia ter falado,
+
+31
+00:02:17.470 --> 00:02:20.750
+a tool call useFigma, porque essa tool call...
+
+32
+00:02:22.220 --> 00:02:26.920
+Ela é coringa, ela consegue fazer debug de alguma coisa no Figma,
+
+33
+00:02:26.940 --> 00:02:29.480
+escrever novos componentes,
+
+34
+00:02:29.480 --> 00:02:32.500
+criar elementos e também fazer captura de informações.
+
+35
+00:02:32.860 --> 00:02:34.060
+Então, na verdade, ela faz tudo.
+
+36
+00:02:34.480 --> 00:02:38.740
+Mas nós devemos tomar cuidado com esse faz tudo,
+
+37
+00:02:38.820 --> 00:02:43.780
+porque a IA às vezes não consegue saber exatamente como fazer tudo.
+
+38
+00:02:43.880 --> 00:02:46.920
+Por isso que tem a skill de useFigma,
+
+39
+00:02:48.140 --> 00:02:50.000
+que já vem ali junto com o plugin,
+
+40
+00:02:50.180 --> 00:02:54.900
+você pode instalar ela de forma separada com o Skills SH, que
+
+41
+00:02:55.500 --> 00:03:01.570
+ela vai dar o guia de como usar corretamente a Tool Call Use Figma.
+
+42
+00:03:02.370 --> 00:03:05.030
+Então, ela vai mostrar código JavaScript,
+
+43
+00:03:05.270 --> 00:03:10.590
+ela vai dar um guia completo de como a IA precisa trabalhar.
+
+44
+00:03:10.650 --> 00:03:15.210
+Vou até deixar essa parte aqui. Então, nós vamos utilizar a nível de código,
+
+45
+00:03:15.270 --> 00:03:19.220
+porque quando nós passamos... na tool call passamos JavaScript,
+
+46
+00:03:19.680 --> 00:03:22.780
+nós vamos utilizar esse get local variable collections
+
+47
+00:03:22.780 --> 00:03:27.100
+async para poder pegar as variáveis e nós
+
+48
+00:03:27.100 --> 00:03:30.160
+vamos pegar todos os modos também relativos aos
+
+49
+00:03:30.160 --> 00:03:34.610
+temas e ele vai resolver tudo de forma recursiva,
+
+50
+00:03:34.630 --> 00:03:38.290
+enfim, vai pegar os valores em hexadecimal.
+
+51
+00:03:39.010 --> 00:03:45.410
+Numa etapa 4, nós vamos pegar os styles, porque... tem variáveis e tem styles,
+
+52
+00:03:45.750 --> 00:03:49.250
+é assim que o Figma divide, então ele vai usar aqui mais duas funções,
+
+53
+00:03:50.570 --> 00:03:55.490
+vai identificar estilo de texto, estilos de efeito,
+
+54
+00:03:55.710 --> 00:04:02.010
+e vai adicionar dentro do JSON, numa propriedade chamada de Figma Styles.
+
+55
+00:04:02.810 --> 00:04:06.350
+Isso aqui depois vai ser observado para ver se a
+
+56
+00:04:06.350 --> 00:04:08.550
+gente consegue achar um correspondente lá no código,
+
+57
+00:04:08.670 --> 00:04:10.030
+mas isso vai ser para a segunda skill.
+
+58
+00:04:10.810 --> 00:04:13.530
+Numa quinta etapa, nós vamos classificar
+
+59
+00:04:14.160 --> 00:04:16.120
+o que nós temos de primitivos,
+
+60
+00:04:16.120 --> 00:04:19.700
+que são essas variáveis que podem ser reutilizadas nos temas,
+
+61
+00:04:19.900 --> 00:04:23.470
+e o que está alocado aos temas,
+
+62
+00:04:23.650 --> 00:04:28.350
+porque essa classificação vai ser posicionada nos
+
+63
+00:04:28.350 --> 00:04:32.010
+seus devidos lugares dentro do globals.css.
+
+64
+00:04:33.860 --> 00:04:40.120
+Aí nós vamos ter uma etapa de transformação, ok? Não estamos fazendo nada no código,
+
+65
+00:04:40.180 --> 00:04:42.940
+apenas para colocar no JSON. Então se eu tiver...
+
+66
+00:04:44.010 --> 00:04:46.130
+uma assinatura como essa lá no Figma,
+
+67
+00:04:46.170 --> 00:04:52.590
+de colors barra red barra 500, ele vai acabar virando isso, um
+
+68
+00:04:54.000 --> 00:04:59.940
+color traço red traço 500, porque aí fica fácil de depois fazer a aplicação.
+
+69
+00:05:00.360 --> 00:05:05.470
+E nesse caso o Tailwind trabalha com essa nomenclatura,
+
+70
+00:05:05.550 --> 00:05:07.850
+quanto mais a gente se aproximar disso lá no Figma,
+
+71
+00:05:08.010 --> 00:05:10.450
+mais essa tradução vai ser rápida.
+
+72
+00:05:10.960 --> 00:05:16.160
+Se nós encontrarmos nomes que vão ter colisões, ele vai abortar.
+
+73
+00:05:16.160 --> 00:05:20.490
+Ele vai pedir para você poder fazer o renomeio lá no Figma.
+
+74
+00:05:21.260 --> 00:05:25.140
+Caso passe dessa etapa, então vamos ter o mapeamento do bloco.
+
+75
+00:05:25.180 --> 00:05:31.040
+O que é para o tema light que vai ser ligado ao marcador root no CSS?
+
+76
+00:05:31.340 --> 00:05:36.220
+Caso seja dark, vai ser ponto dark. Tem alguma ambiguidade? Se tiver...
+
+77
+00:05:36.570 --> 00:05:41.190
+vai perguntar ao usuário, espera aí, essa propriedade aqui, ela vai ao light,
+
+78
+00:05:41.270 --> 00:05:45.570
+vai ao dark, como que o light e o dark estão sendo posicionados.
+
+79
+00:05:45.890 --> 00:05:49.890
+Então, o usuário aqui pode fazer um chat,
+
+80
+00:05:50.170 --> 00:05:53.750
+pode responder algumas perguntas automáticas de como que isso funciona.
+
+81
+00:05:54.170 --> 00:05:57.230
+Então, depois de todas essas informações,
+
+82
+00:05:57.650 --> 00:06:04.330
+numa etapa 5D, vamos ter a diferença por token, o que vai estar...
+
+83
+00:06:05.600 --> 00:06:09.220
+condizente já com o meu CSS, ele vai ignorar,
+
+84
+00:06:09.220 --> 00:06:12.200
+não precisa ser aplicado. O que é drift? É diferença.
+
+85
+00:06:13.000 --> 00:06:18.560
+Então ele vai colocar que isso aqui está divergindo, então precisa ser alterado.
+
+86
+00:06:19.680 --> 00:06:24.100
+Alterado de para. Se por algum acaso o valor não existe no CSS,
+
+87
+00:06:24.160 --> 00:06:26.060
+vai ser aquele missing in CSS.
+
+88
+00:06:26.500 --> 00:06:30.160
+Então tudo isso aqui vai ser um array de itens,
+
+89
+00:06:30.160 --> 00:06:36.000
+de coisas que precisam ser acrescentadas, modificadas ou ajustadas.
+
+90
+00:06:37.920 --> 00:06:39.980
+Então, ele vai emitir esse
+
+91
+00:06:39.980 --> 00:06:45.130
+JSON e um relatório do que
+
+92
+00:06:46.090 --> 00:06:52.010
+ele acabou encontrando. Alguma coisa de algum aviso relevante. Então, essa aqui é a ideia.
+
+93
+00:06:52.390 --> 00:06:58.370
+É mais fácil a gente mostrar essa ideia do que ficar destrinchando ali o Markdown.
+
+94
+00:06:58.670 --> 00:07:02.790
+Então, aqui nós temos a skill. Eu já coloquei ela aqui.
+
+95
+00:07:03.200 --> 00:07:05.760
+É uma skill que vai ser invocada pelo usuário,
+
+96
+00:07:05.840 --> 00:07:12.540
+então aquele mesmo modo do DisableModeInvocation, e ela tem todo aquele diagrama,
+
+97
+00:07:12.540 --> 00:07:17.420
+você pode verificar aqui com mais detalhes, a parte que ele vai localizar o CSS,
+
+98
+00:07:17.580 --> 00:07:23.420
+enfim. Então, vamos fazer aqui a abertura do Cloud Code, vamos
+
+99
+00:07:29.660 --> 00:07:30.720
+chamar aqui Figma,
+
+100
+00:07:32.410 --> 00:07:35.930
+Audit Tokens, e nós vamos dar um Enter.
+
+101
+00:07:36.610 --> 00:07:39.190
+Então, eu estou utilizando mais uma vez aqui o modelo Opus.
+
+102
+00:07:43.720 --> 00:07:47.700
+E vamos ver o que vai acontecer logo em seguida.
+
+103
+00:07:47.700 --> 00:07:50.460
+Ele está puxando aqui uma leva de tokens.
+
+104
+00:07:51.120 --> 00:07:53.600
+Ele não tem o endereço do Figma.
+
+105
+00:07:55.160 --> 00:07:58.380
+Então, ele tem que saber de onde que ele vai puxar isso.
+
+106
+00:07:58.420 --> 00:08:03.240
+Ele vai falar que não tem o endereço do Figma. Então, nós vamos chegar aqui.
+
+107
+00:08:03.920 --> 00:08:07.040
+Pode ser qualquer endereço, desde que tenha ali o
+
+108
+00:08:08.160 --> 00:08:14.170
+design. Então, nós vamos colar aqui o endereço do Figma, que é o que ele pediu.
+
+109
+00:08:15.000 --> 00:08:16.200
+Vamos colar.
+
+110
+00:08:18.310 --> 00:08:22.090
+Depois ele vai fazer agora o passe aqui no meu globals.css.
+
+111
+00:08:22.190 --> 00:08:23.710
+Na verdade, até antes disso,
+
+112
+00:08:24.350 --> 00:08:26.470
+deixa eu fazer aqui o checkout.
+
+113
+00:08:27.980 --> 00:08:32.370
+Na verdade, descartar as mudanças desse arquivo.
+
+114
+00:08:32.630 --> 00:08:37.070
+Agora ele está de forma original, como ele veio no Next.js,
+
+115
+00:08:37.210 --> 00:08:39.810
+porque nós tínhamos feito a alteração. Então,
+
+116
+00:08:39.930 --> 00:08:44.300
+aqui eu vou pedir para ele fazer de novo essa parte.
+
+117
+00:08:45.580 --> 00:08:48.560
+Só voltando mais uma vez, e aí ele vai dar continuidade.
+
+118
+00:08:48.840 --> 00:08:55.500
+Então, ele precisa ler o globals.css, ele já identificou o arquivo, vai
+
+119
+00:08:56.880 --> 00:09:00.140
+mapear o que já existe e vai fazer todo aquele processo.
+
+120
+00:09:00.540 --> 00:09:04.920
+Aqui nós já temos um vislumbre do que está acontecendo, então ele parciou o CSS,
+
+121
+00:09:05.540 --> 00:09:12.160
+viu que tudo tem valores hexadecimal, ok, viu que tem um root em top level,
+
+122
+00:09:12.180 --> 00:09:15.160
+já com background e foreground, tem também...
+
+123
+00:09:15.790 --> 00:09:19.750
+o theme inline que
+
+124
+00:09:20.290 --> 00:09:25.620
+vai ter tudo que é genérico a todos os temas
+
+125
+00:09:25.620 --> 00:09:32.440
+e viu que tem ali o prefers-color-scheme dark,
+
+126
+00:09:32.620 --> 00:09:35.280
+que é onde está o dark também com background e foreground,
+
+127
+00:09:35.540 --> 00:09:38.160
+que é a forma que ele está organizando. No caso aqui nós não temos,
+
+128
+00:09:38.380 --> 00:09:43.760
+poderia declarar aqui um ponto dark para colocar as coisas do dark.
+
+129
+00:09:44.480 --> 00:09:49.680
+Mas isso está sendo feito através do @media. Então ele deve declarar aqui.
+
+130
+00:09:49.840 --> 00:09:53.120
+Ele está falando que é o root do dark.
+
+131
+00:09:54.160 --> 00:09:58.260
+Não tem nada a ver com esse root aqui. Esse aqui é do light e esse aqui é do dark.
+
+132
+00:09:59.560 --> 00:10:03.480
+Logo em seguida ele gerou o SHA-256.
+
+133
+00:10:03.640 --> 00:10:06.600
+E como eu pedi dentro da skill
+
+134
+00:10:06.600 --> 00:10:11.320
+para ele invocar a tool call Figma use.
+
+135
+00:10:11.990 --> 00:10:15.470
+No plugin do Figma tem uma instrução clara que
+
+136
+00:10:15.470 --> 00:10:17.990
+toda vez que ele chamar essa tool call,
+
+137
+00:10:18.210 --> 00:10:19.810
+na verdade isso aqui não é a tool call,
+
+138
+00:10:19.890 --> 00:10:22.070
+é a skill, mas toda vez que ele chamar a tool call,
+
+139
+00:10:22.230 --> 00:10:26.730
+antes precisa ser carregada a skill Figma use.
+
+140
+00:10:27.510 --> 00:10:32.130
+Então, aí agora a IA já tem as informações para poder trabalhar de forma correta.
+
+141
+00:10:34.640 --> 00:10:40.410
+Ok, ele carregou e agora já está fazendo a chamada,
+
+142
+00:10:40.410 --> 00:10:42.210
+será que nós já conseguimos ter aqui?
+
+143
+00:10:43.690 --> 00:10:45.590
+que ele já está montando o JSON.
+
+144
+00:10:47.440 --> 00:10:49.440
+Aqui nós conseguimos ver,
+
+145
+00:10:49.500 --> 00:10:55.260
+eu acho muito importante vermos como que a tool call está sendo invocada. Então,
+
+146
+00:10:55.340 --> 00:10:59.380
+ele faz essa chamada, passa o file key, que é um parâmetro,
+
+147
+00:10:59.440 --> 00:11:04.750
+as skills que estão sendo utilizadas,
+
+148
+00:11:05.010 --> 00:11:06.700
+a descrição.
+
+149
+00:11:09.030 --> 00:11:13.270
+Então, nós estamos fazendo auditoria, capturando o texto local, efeitos.
+
+150
+00:11:16.070 --> 00:11:19.210
+Estilos dos efeitos, normalizando a emissão do schema.
+
+151
+00:11:19.670 --> 00:11:22.490
+Mas olha só que daqui para frente
+
+152
+00:11:22.490 --> 00:11:27.110
+nós vamos passar uma série de códigos.
+
+153
+00:11:27.430 --> 00:11:32.200
+Olha só esse código aqui, que é outro parâmetro. Aí ele vai colocar JavaScript.
+
+154
+00:11:32.600 --> 00:11:38.200
+Então, através desse JavaScript, o modelo de inteligência artificial...
+
+155
+00:11:38.490 --> 00:11:42.970
+faz qualquer coisa lá dentro do Figma, por isso que essa tool Chrome é muito poderosa.
+
+156
+00:11:43.070 --> 00:11:46.450
+Ele pode fazer aqui um JavaScript de capturar algumas coisas,
+
+157
+00:11:46.510 --> 00:11:49.470
+processar e fazer o retorno de um valor, fazer um debug,
+
+158
+00:11:49.830 --> 00:11:52.030
+ou pedir para ele criar um elemento,
+
+159
+00:11:52.450 --> 00:11:55.390
+ou criar um componente e usar em tal página.
+
+160
+00:11:55.810 --> 00:11:59.650
+Por isso que a skill é importante, porque por padrão...
+
+161
+00:12:00.010 --> 00:12:04.870
+A LLM não vai ter noção de como ela vai criar um JavaScript.
+
+162
+00:12:05.190 --> 00:12:08.610
+Imagina como se a gente estivesse criando um JavaScript para um site.
+
+163
+00:12:08.830 --> 00:12:13.020
+Então, ela fez aqui todo o código necessário,
+
+164
+00:12:13.020 --> 00:12:16.740
+tem algumas instruções também dentro da skill que eu coloquei.
+
+165
+00:12:16.920 --> 00:12:18.320
+E daqui para baixo,
+
+166
+00:12:18.360 --> 00:12:24.260
+ela já está demonstrando como vai ser a saída desse nosso JSON de auditoria aqui.
+
+167
+00:12:24.980 --> 00:12:26.520
+Eu achei que já estava...
+
+168
+00:12:27.520 --> 00:12:30.660
+Pronto, mas está quase pronto. Agora ela está escrevendo aqui o JSON,
+
+169
+00:12:30.960 --> 00:12:35.940
+mas ela acabou mostrando detalhes do que está acontecendo.
+
+170
+00:12:37.020 --> 00:12:41.040
+Então nós vamos ter um JSON que pode ser grande ou não,
+
+171
+00:12:41.100 --> 00:12:44.480
+isso depende do número de variáveis envolvidas,
+
+172
+00:12:44.480 --> 00:12:50.620
+mas para cada coisa nós teremos rastreabilidade. E aí nós podemos fazer revisões.
+
+173
+00:12:51.900 --> 00:12:55.260
+Aqui é muito importante porque eu poderia corrigir coisas no
+
+174
+00:12:55.260 --> 00:12:59.240
+Figma antes de já sair implementando as coisas no código.
+
+175
+00:12:59.400 --> 00:13:03.160
+Sempre com aquela filosofia de pisar um pouquinho no
+
+176
+00:13:03.160 --> 00:13:06.620
+freio porque a implementação vai ser num talo só.
+
+177
+00:13:06.720 --> 00:13:10.320
+Ela implementa e não vai ser problema gerar código ali de CSS.
+
+178
+00:13:10.780 --> 00:13:13.000
+Então vamos aguardar ela terminar o processo.
+
+179
+00:13:13.340 --> 00:13:18.700
+Pronto, ela terminou de gerar o JSON de auditoria, então tivemos três itens de drift.
+
+180
+00:13:21.320 --> 00:13:25.660
+Tivemos 150 missing em CSS, é a primeira vez que nós estamos rodando,
+
+181
+00:13:25.740 --> 00:13:30.720
+então a maioria dos tokens do Figma não existem no nosso código.
+
+182
+00:13:31.440 --> 00:13:36.420
+Então veja que aqui ela dá o cenário total do que tem,
+
+183
+00:13:36.500 --> 00:13:38.900
+do que não tem, do que vai acontecer.
+
+184
+00:13:39.600 --> 00:13:43.460
+Então nós temos aqui dentro da pasta docs o
+
+185
+00:13:44.070 --> 00:13:45.850
+nosso arquivo. Na
+
+186
+00:13:49.110 --> 00:13:51.530
+verdade, isso aqui não é o arquivo, o arquivo está do lado aqui.
+
+187
+00:13:53.450 --> 00:13:58.490
+Eu usei um formato que é usado ali pelo design
+
+188
+00:13:59.260 --> 00:14:00.880
+System org que eu tinha mostrado,
+
+189
+00:14:01.060 --> 00:14:06.650
+para que você faça um demonstrativo
+
+190
+00:14:06.650 --> 00:14:08.210
+do que você tem no design.
+
+191
+00:14:08.410 --> 00:14:12.830
+Então, eu tenho aqui um versionamento para o schema,
+
+192
+00:14:13.050 --> 00:14:15.070
+quando ele foi gerado, do Figma,
+
+193
+00:14:15.130 --> 00:14:19.210
+as informações relativas, qual é o file key que foi utilizado,
+
+194
+00:14:19.290 --> 00:14:22.210
+o arquivo de CSS alvo.
+
+195
+00:14:22.570 --> 00:14:26.840
+Qual é o SHA-256, os selectors que nós encontramos,
+
+196
+00:14:27.260 --> 00:14:29.940
+tem o root, aquele global,
+
+197
+00:14:31.580 --> 00:14:37.890
+que esse root corresponde a esse, tem o team inline,
+
+198
+00:14:38.050 --> 00:14:44.630
+que é exatamente onde vai ficar as informações gerais entre os dois temas,
+
+199
+00:14:44.730 --> 00:14:50.060
+que são compartilhadas, e o root do dark. Então ele está colocando aqui a condição,
+
+200
+00:14:50.460 --> 00:14:56.160
+eu tenho o root que está ligado... a essa
+
+201
+00:14:57.020 --> 00:15:03.980
+Condição aqui, justamente porque os temas podem ficar dessa forma.
+
+202
+00:15:04.100 --> 00:15:08.060
+Isso aqui diz que nós vamos preferir o dark. Então,
+
+203
+00:15:08.120 --> 00:15:11.540
+se você está lá no seu sistema operacional com o tema dark,
+
+204
+00:15:11.780 --> 00:15:14.480
+ele vai acabar colocando esse tema.
+
+205
+00:15:16.480 --> 00:15:21.680
+Temos metadados que são relevantes para que a gente entenda esses blocos.
+
+206
+00:15:22.250 --> 00:15:27.510
+Porque aqui nós não estamos falando necessariamente do tema, mas aqui sim. Então,
+
+207
+00:15:27.590 --> 00:15:34.530
+eu tenho que o Light equivale ao root, ou o Dark vai ser o root em que a condição tem
+
+208
+00:15:35.360 --> 00:15:36.400
+o @media.
+
+209
+00:15:36.990 --> 00:15:42.590
+Aí daqui para baixo, vamos ter os itens que vão precisar ser manipulados. Então,
+
+210
+00:15:42.690 --> 00:15:46.630
+eu tenho um drift do root para o background,
+
+211
+00:15:46.630 --> 00:15:50.670
+significa que ele encontrou um valor local.
+
+212
+00:15:51.280 --> 00:15:56.100
+E lá no Figma eu tenho outro valor, porque eu defini uma variável lá dessa forma,
+
+213
+00:15:56.280 --> 00:15:58.160
+então eu vou ter que fazer a mudança.
+
+214
+00:15:58.180 --> 00:16:00.460
+Ele encontrou, eu tenho aqui o FigmaSource,
+
+215
+00:16:00.680 --> 00:16:06.220
+eu posso olhar dentro do TeamBackgroundDark, eu tenho justamente essa informação.
+
+216
+00:16:06.800 --> 00:16:10.460
+Nós podemos pegar aqui do primitivo, na verdade aqui é na parte de...
+
+217
+00:16:10.460 --> 00:16:14.700
+Eu tenho aqui o Team / Background. Eu
+
+218
+00:16:15.220 --> 00:16:16.900
+tenho para o Light e para o Dark.
+
+219
+00:16:17.520 --> 00:16:19.560
+Então ele vai identificar isso para os dois.
+
+220
+00:16:22.910 --> 00:16:26.750
+Enfim. Vamos pegar aqui o Missing em CSS.
+
+221
+00:16:27.880 --> 00:16:31.300
+Então eu tenho o token Card, que
+
+222
+00:16:32.550 --> 00:16:35.190
+está no Figma Collection Team.
+
+223
+00:16:36.760 --> 00:16:41.100
+Então, para o seletor Root, que vai ser o Light,
+
+224
+00:16:41.300 --> 00:16:44.480
+vai ser exatamente essa cor aqui em branco.
+
+225
+00:16:44.840 --> 00:16:50.500
+Para o Dark, aí vai ser exatamente essa cor. Então nós temos aqui o Card.
+
+226
+00:16:53.430 --> 00:16:56.470
+Então isso aqui vai fazer com que ele crie as variáveis.
+
+227
+00:16:57.130 --> 00:17:02.250
+Aí vai descendo, tem os valores e tal, são 150, nós temos muitos valores.
+
+228
+00:17:03.030 --> 00:17:08.590
+Aí vai ter a parte aqui embaixo do Figma Styles,
+
+229
+00:17:09.110 --> 00:17:12.550
+que é aquela parte que eu já tinha mostrado, que agrega vários valores.
+
+230
+00:17:12.630 --> 00:17:17.760
+Eu tenho ali a fonte InterDisplay, que é do tipo texto.
+
+231
+00:17:18.120 --> 00:17:22.760
+Então ela condensa o tamanho da fonte, que é 30, o tamanho da linha,
+
+232
+00:17:22.860 --> 00:17:26.140
+que é 36, a força da fonte, que é 700.
+
+233
+00:17:27.180 --> 00:17:28.860
+E a família da fonte que é Inter.
+
+234
+00:17:31.400 --> 00:17:32.720
+Eu tenho um panorama geral.
+
+235
+00:17:36.920 --> 00:17:40.880
+Vamos até relembrar, só para não ficar claro, justamente,
+
+236
+00:17:41.100 --> 00:17:43.880
+ele está pegando isso aqui. Então, essa
+
+237
+00:17:44.460 --> 00:17:50.160
+skill é muito importante porque ela descreve o que ela precisa.
+
+238
+00:17:51.670 --> 00:17:54.150
+Porque dependendo de como você estiver trabalhando,
+
+239
+00:17:54.170 --> 00:17:55.670
+você pode trabalhar de outra forma.
+
+240
+00:17:55.990 --> 00:18:01.750
+O que eu estou dizendo nessa skill é que eu quero pegar todas essas variáveis primitivas.
+
+241
+00:18:02.410 --> 00:18:07.630
+Quero pegar as variáveis dos temas e quero pegar todos os estilos.
+
+242
+00:18:07.770 --> 00:18:11.530
+Então ele está pegando aqui text styles e effect styles.
+
+243
+00:18:12.090 --> 00:18:15.130
+Se daqui a pouco eu tiver um novo tipo de estilo,
+
+244
+00:18:15.330 --> 00:18:20.660
+eu preciso acrescentar ali na minha skill para ele poder
+
+245
+00:18:20.660 --> 00:18:22.800
+fazer a captura e como que eu vou lidar com isso.
+
+246
+00:18:23.080 --> 00:18:29.100
+Então o ponto é, capturo tudo e gero esse JSON com todo esse mapeamento.
+
+247
+00:18:29.520 --> 00:18:32.790
+E não importa... qual é o tipo do meu projeto.
+
+248
+00:18:33.610 --> 00:18:35.490
+Apesar dele fazer o passe do CSS,
+
+249
+00:18:36.030 --> 00:18:40.770
+ele vai apontar para qualquer pasta de CSS que você tem.
+
+250
+00:18:41.010 --> 00:18:43.690
+Ele vai tentar encontrar isso.
+
+251
+00:18:44.230 --> 00:18:49.130
+Então, essa skill pode ser usada para qualquer projeto do Figma.
+
+252
+00:18:49.640 --> 00:18:52.460
+Já a segunda, dependendo do que você estiver utilizando,
+
+253
+00:18:52.480 --> 00:18:53.980
+se for um Tailwind versão 3,
+
+254
+00:18:54.240 --> 00:18:59.720
+aí já vai ser diferente, porque a versão 4 trabalha totalmente nesse arquivo de CSS.
+
+255
+00:19:00.550 --> 00:19:03.630
+Já a versão 3 tem um arquivo que pode ser TypeScript,
+
+256
+00:19:03.810 --> 00:19:07.990
+pode ser JavaScript, que tem essas configurações. Já o Vanilla,
+
+257
+00:19:08.010 --> 00:19:11.510
+nós não vamos ter esse @import ou outras coisas assim.
+
+258
+00:19:11.610 --> 00:19:18.480
+Vai ser um CSS puro, então você já vai ter essa funcionalidade de variáveis.
+
+259
+00:19:19.290 --> 00:19:22.910
+para poder utilizar, mas aí vai ser um pouquinho diferente. Então,
+
+260
+00:19:22.970 --> 00:19:27.690
+essa segunda skill pode ser reprogramada como eu já havia falado. Então, com isso aqui,
+
+261
+00:19:27.830 --> 00:19:32.070
+eu consigo ter toda essa visibilidade, rastreabilidade, revisão,
+
+262
+00:19:32.110 --> 00:19:36.410
+para de fato ter os meus tokens bem implementados,
+
+263
+00:19:36.410 --> 00:19:39.730
+porque aí na hora de implementar o design fica muito mais fácil.
+

@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:02.200
+Olá pessoal, tudo bem?
+
+2
+00:00:02.320 --> 00:00:07.080
+No vídeo anterior a gente comparou o RAG com outras estratégias como Long Context,
+
+3
+00:00:07.320 --> 00:00:09.180
+Cache, SQL, API,
+
+4
+00:00:09.560 --> 00:00:11.180
+Tool Calling e Fine Tuning.
+
+5
+00:00:11.240 --> 00:00:14.320
+A ideia foi mostrar que RAG não é uma
+
+6
+00:00:14.320 --> 00:00:16.520
+resposta automática para qualquer problema com IA.
+
+7
+00:00:16.620 --> 00:00:20.220
+Ela faz sentido quando a aplicação precisa recuperar conhecimento externo,
+
+8
+00:00:20.220 --> 00:00:24.880
+normalmente textual, e entregar esse contexto para o modelo responder melhor.
+
+9
+00:00:25.120 --> 00:00:29.880
+Agora a gente vai apresentar o projeto prático que vai guiar esse capítulo.
+
+10
+00:00:30.160 --> 00:00:33.520
+A gente vai construir um Knowledge Chat, ou seja,
+
+11
+00:00:33.620 --> 00:00:39.260
+um chat que responde perguntas em uma base inteira de documentos.
+
+12
+00:00:39.280 --> 00:00:42.560
+A ideia é simular um cenário bem comum em aplicações reais.
+
+13
+00:00:42.820 --> 00:00:46.320
+A empresa tem documentos internos, políticas, regras, fax,
+
+14
+00:00:46.480 --> 00:00:50.580
+documentação de produtos, informações de suporte, regras comerciais,
+
+15
+00:00:50.660 --> 00:00:54.760
+e quer que o usuário consiga fazer perguntas em linguagem natural. Então,
+
+16
+00:00:54.860 --> 00:00:57.200
+o usuário pode perguntar algo como...
+
+17
+00:00:57.520 --> 00:01:00.720
+Qual é o prazo de reembolso para os alunos do plano Enterprise?
+
+18
+00:01:01.300 --> 00:01:05.660
+Só que a aplicação não vai simplesmente mandar essa pergunta para
+
+19
+00:01:05.660 --> 00:01:07.960
+o modelo e esperar ele responder com conhecimento geral.
+
+20
+00:01:08.160 --> 00:01:10.680
+Ela vai primeiro buscar nos documentos internos quais
+
+21
+00:01:10.680 --> 00:01:12.420
+trechos são relevantes para essa pergunta.
+
+22
+00:01:12.680 --> 00:01:15.140
+Depois vai montar o contexto com esses trechos.
+
+23
+00:01:15.200 --> 00:01:20.340
+Só então vai gerar uma resposta através do modelo.
+
+24
+00:01:20.580 --> 00:01:25.200
+O resultado final que a gente quer é uma resposta mais ou menos assim.
+
+25
+00:01:25.600 --> 00:01:28.440
+O prazo de reembolso para o plano Enterprise é de tantos
+
+26
+00:01:28.440 --> 00:01:31.080
+dias de acordo com a política interna de reembolso.
+
+27
+00:01:31.200 --> 00:01:35.780
+E junto com isso, a aplicação também pode mostrar a fonte usada.
+
+28
+00:01:35.800 --> 00:01:37.620
+Por exemplo, o documento,
+
+29
+00:01:37.620 --> 00:01:40.140
+a sessão e a versão daquela política.
+
+30
+00:01:40.440 --> 00:01:44.180
+Isso é importante porque a gente não quer apenas uma resposta bonita.
+
+31
+00:01:44.240 --> 00:01:47.800
+A gente quer uma resposta rastreável. O usuário,
+
+32
+00:01:47.880 --> 00:01:50.880
+o desenvolvedor ou o time responsável precisa conseguir
+
+33
+00:01:50.880 --> 00:01:54.360
+entender de onde aquela resposta veio.
+
+34
+00:01:54.920 --> 00:01:58.840
+A base de dados do nosso projeto vai começar de forma simples.
+
+35
+00:01:59.060 --> 00:02:01.040
+A gente vai usar documentos em Markdown.
+
+36
+00:02:01.200 --> 00:02:04.400
+Não vamos começar com PDF, Crawler, Google Drive,
+
+37
+00:02:04.660 --> 00:02:07.720
+Notion, Confluence ou qualquer integração mais pesada.
+
+38
+00:02:07.920 --> 00:02:11.500
+Tudo isso existe no mundo real, mas se a gente começar por aí,
+
+39
+00:02:11.580 --> 00:02:14.640
+a aula vai virar muito mais uma aula de
+
+40
+00:02:14.640 --> 00:02:17.500
+extração de documentos e integração com ferramentas.
+
+41
+00:02:17.580 --> 00:02:20.540
+O nosso foco agora aqui é a arquitetura de RAG.
+
+42
+00:02:20.800 --> 00:02:24.810
+Então, vamos trabalhar com uma pasta de documentos internos.
+
+43
+00:02:24.810 --> 00:02:30.130
+Por exemplo, uma política de reembolso, um SLA de suporte, acesso ao curso,
+
+44
+00:02:30.370 --> 00:02:34.150
+plano Enterprise, certificado, pagamento e fax de produto.
+
+45
+00:02:34.510 --> 00:02:39.570
+Cada arquivo vai ter o seu conteúdo textual e também alguns metadados como produto,
+
+46
+00:02:39.830 --> 00:02:43.330
+plano, tipo de documento, versão, status e tenant.
+
+47
+00:02:43.770 --> 00:02:47.630
+Esses metadados são importantes porque no mundo real o
+
+48
+00:02:47.630 --> 00:02:51.230
+RAG não deveria sair buscando em tudo sem nenhum critério.
+
+49
+00:02:51.330 --> 00:02:56.710
+Muitas vezes, a pergunta precisa considerar o plano do usuário, o produto,
+
+50
+00:02:57.010 --> 00:03:00.170
+a versão do documento, se o documento está publicado ou não.
+
+51
+00:03:00.250 --> 00:03:02.470
+Até o tenant daquele cliente.
+
+52
+00:03:02.490 --> 00:03:07.920
+Na parte técnica, a gente vai usar Python com Langchain. Postgres e PG Vector.
+
+53
+00:03:08.060 --> 00:03:09.880
+O Postgres vai ser o nosso banco de dados
+
+54
+00:03:09.880 --> 00:03:12.640
+principal para armazenar os chunks e os embeddings.
+
+55
+00:03:12.700 --> 00:03:15.900
+O PG Vector vai permitir fazer as
+
+56
+00:03:15.900 --> 00:03:20.920
+buscas por similaridade dentro do próprio Postgres.
+
+57
+00:03:21.060 --> 00:03:24.740
+E isso é interessante porque muita gente conhece o Postgres,
+
+58
+00:03:24.880 --> 00:03:28.100
+já utiliza o Postgres no dia a dia e já consegue entender
+
+59
+00:03:28.100 --> 00:03:32.760
+melhor como essa arquitetura se conecta com algo mais próximo da realidade.
+
+60
+00:03:33.140 --> 00:03:35.720
+O projeto vai ter dois fluxos principais.
+
+61
+00:03:35.720 --> 00:03:38.860
+O primeiro é o pipeline de ingestão.
+
+62
+00:03:38.920 --> 00:03:41.340
+Esse pipeline vai ler os documentos do Markdown,
+
+63
+00:03:41.500 --> 00:03:44.420
+extrair os metadados, quebrar o conteúdo em chunks,
+
+64
+00:03:44.720 --> 00:03:47.320
+gerar embeddings e salvar tudo no Postgres.
+
+65
+00:03:47.420 --> 00:03:51.920
+Essa etapa e essa parte acontecem antes da pergunta do usuário.
+
+66
+00:03:51.960 --> 00:03:53.480
+É a preparação da base.
+
+67
+00:03:53.700 --> 00:03:59.600
+O segundo é o pipeline de consulta. Esse acontece quando o usuário faz uma pergunta.
+
+68
+00:04:00.030 --> 00:04:03.350
+A aplicação pega a pergunta, gera uma representação dela,
+
+69
+00:04:03.550 --> 00:04:06.210
+busca os chunks mais relevantes no PG Vector,
+
+70
+00:04:06.330 --> 00:04:13.190
+monta o contexto, chama o modelo e devolve a resposta com as fontes.
+
+71
+00:04:13.250 --> 00:04:17.980
+A gente vai começar pelo terminal, isso é proposital. Nesse momento,
+
+72
+00:04:18.220 --> 00:04:21.460
+eu não quero escolher o GUI atrás de uma interface bonita.
+
+73
+00:04:21.520 --> 00:04:24.800
+Eu quero que a gente consiga enxergar o que está acontecendo.
+
+74
+00:04:25.120 --> 00:04:29.220
+Eu quero mostrar quais chunks foram encontrados, quais metadados vieram,
+
+75
+00:04:29.220 --> 00:04:32.600
+qual fonte foi usada e qual resposta foi gerada.
+
+76
+00:04:32.740 --> 00:04:34.720
+Depois, quando o pipeline estiver claro,
+
+77
+00:04:34.940 --> 00:04:38.980
+a gente transforma isso ali numa API simples com endpoint de chat.
+
+78
+00:04:39.200 --> 00:04:43.340
+Aí fica mais próximo do que a gente trabalharia ali
+
+79
+00:04:43.340 --> 00:04:44.920
+no dia a dia com uma aplicação real.
+
+80
+00:04:45.340 --> 00:04:48.060
+O ponto principal é que esse projeto não existe
+
+81
+00:04:48.060 --> 00:04:50.720
+só para fazer um chat com documentos.
+
+82
+00:04:50.720 --> 00:04:55.100
+Ele existe para a gente enxergar as decisões arquiteturais do REG,
+
+83
+00:04:55.180 --> 00:04:57.160
+como preparar uma base,
+
+84
+00:04:57.360 --> 00:05:01.600
+como buscar contexto, como filtrar, como evitar a resposta sem fonte,
+
+85
+00:05:01.660 --> 00:05:04.680
+como lidar quando não existe informação suficiente e
+
+86
+00:05:04.680 --> 00:05:08.660
+como debugar quando uma resposta vem errada. Então,
+
+87
+00:05:08.740 --> 00:05:12.620
+a partir do próximo vídeo, a gente começa a montar esse projeto do zero.
+
+88
+00:05:13.180 --> 00:05:14.830
+Primeiro... Vamos preparar o ambiente,
+
+89
+00:05:15.170 --> 00:05:18.910
+subir o Postgres com o PGVector e deixar a estrutura inicial
+
+90
+00:05:18.910 --> 00:05:22.050
+pronta para a gente construir o nosso Knowledge Chat.
+

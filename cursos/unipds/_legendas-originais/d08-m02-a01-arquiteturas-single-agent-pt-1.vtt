@@ -1,0 +1,1174 @@
+WEBVTT
+
+00:00:08.480 --> 00:00:12.179
+Olá, minhas rapadorinhas. No módulo 1, a gente
+
+00:00:12.480 --> 00:00:16.305
+desenhou o diagrama de referência do trial Ford,
+
+00:00:16.445 --> 00:00:21.405
+gateway, orquestrador, modelo mais tools e rag, a
+
+00:00:21.405 --> 00:00:24.945
+prova o gate e a banda de observabilidade.
+
+00:00:26.045 --> 00:00:29.085
+Definimos a partir do nosso framework de 3
+
+00:00:29.085 --> 00:00:33.750
+perguntas quando 1 tarefa pertence ao componente modelo
+
+00:00:33.750 --> 00:00:37.270
+o único não determinístico do diagrama inteiro e
+
+00:00:37.270 --> 00:00:40.950
+orçamos o custo dessa decisão levando em conta
+
+00:00:40.950 --> 00:00:45.375
+latência custo precisão e performance o que a
+
+00:00:45.375 --> 00:00:49.235
+gente ainda não fez foi abrir essa caixa
+
+00:00:49.535 --> 00:00:54.835
+até agora o modelo foi tratado como 1
+
+00:00:55.055 --> 00:00:57.990
+unidade só 1 chamada que entra e 1
+
+00:00:57.990 --> 00:01:02.250
+resposta que sai esse módulo existe para desmontar
+
+00:01:02.470 --> 00:01:05.430
+essa caixa e mostrar que ela tem 1
+
+00:01:05.430 --> 00:01:09.110
+anatomia própria com peças que se combinam de
+
+00:01:09.110 --> 00:01:13.915
+formas diferentes E são exatamente essas combinações que
+
+00:01:13.915 --> 00:01:18.075
+definem os padrões de arquitetura que vamos ver
+
+00:01:18.075 --> 00:01:23.770
+nos próximos vídeos. Esse arquitetura single Aidit. Nos
+
+00:01:23.770 --> 00:01:27.289
+5 vídeos desse módulo a gente vai dar
+
+00:01:27.289 --> 00:01:30.729
+anatomia de hoje até 1 protótipo funcional 1º
+
+00:01:30.729 --> 00:01:34.509
+os 4 componentes de 1 agente único depois
+
+00:01:34.649 --> 00:01:38.515
+o loop react que conecta eles depois o
+
+00:01:38.515 --> 00:01:43.555
+padrão de reflexão e autocrítica depois o uso
+
+00:01:43.555 --> 00:01:47.555
+formal de ferramentas e protocolos E fechamos com
+
+00:01:47.555 --> 00:01:48.689
+1 protótipo prático e a missão prática do
+
+00:01:48.689 --> 00:01:50.300
+módulo toda semana sai 1 produto novo a
+
+00:01:51.320 --> 00:01:54.540
+toda semana sai 1 produto novo se anunciando
+
+00:01:54.600 --> 00:01:58.120
+como agente de IA. Boa parte deles é
+
+00:01:58.120 --> 00:02:01.260
+1 chamada a 1 API com 1 prompt
+
+00:02:01.320 --> 00:02:05.075
+bem escrito por trás, sem memória entre execuções,
+
+00:02:05.854 --> 00:02:09.074
+sem capacidade de planejar mais de 1 passo
+
+00:02:09.375 --> 00:02:13.135
+e sem nenhuma ferramenta externa. Isso não é
+
+00:02:13.135 --> 00:02:17.250
+necessariamente ruim, pode ser exatamente o que a
+
+00:02:17.250 --> 00:02:21.109
+tarefa necessita. O framework do módulo 1 já
+
+00:02:21.109 --> 00:02:25.170
+te ensinou a reconhecer isso, mas chamar de
+
+00:02:25.170 --> 00:02:27.489
+agente 1 coisa que não tem os componentes
+
+00:02:27.489 --> 00:02:31.025
+de 1 agente confunde a conversa de arquitetura
+
+00:02:31.405 --> 00:02:34.845
+e é exatamente esse tipo de confusão que
+
+00:02:34.845 --> 00:02:39.345
+faz 1 time gastar semanas discutindo requisito com
+
+00:02:39.724 --> 00:02:42.790
+vocabulário que não bate 1 pessoa pode achar
+
+00:02:42.790 --> 00:02:45.350
+que o agente já lembra do usuário entre
+
+00:02:45.350 --> 00:02:49.630
+sessões, outra assume que ele não faz isso
+
+00:02:49.630 --> 00:02:53.370
+e as 2 estavam falando de arquiteturas completamente
+
+00:02:53.830 --> 00:02:57.525
+diferentes, sem perceber. O que eu quero fazer
+
+00:02:58.225 --> 00:03:01.765
+hoje é te dar 1 definição rigorosa baseada
+
+00:03:01.905 --> 00:03:05.345
+em arquitetura, não em marketing. 1 agente de
+
+00:03:05.345 --> 00:03:10.810
+verdade tem 4 componentes específicos e é a
+
+00:03:11.349 --> 00:03:14.970
+combinação deles que produz o comportamento que parece
+
+00:03:15.829 --> 00:03:19.209
+pensar. Sem entender essa anatomia, você não consegue
+
+00:03:19.269 --> 00:03:23.530
+decidir quanto de cada componente 1 tarefa específica
+
+00:03:24.245 --> 00:03:27.525
+precisa. E essa decisão é o que vai
+
+00:03:27.525 --> 00:03:31.285
+diferenciar 1 agente bem desenhado de 1 agente
+
+00:03:31.285 --> 00:03:35.045
+caro e lento por excesso de engenharia. Isso
+
+00:03:35.045 --> 00:03:39.930
+importa porque cada componente que você adiciona custa
+
+00:03:39.930 --> 00:03:44.030
+alguma coisa, latência, dinheiro ou risco de comportamento
+
+00:03:45.610 --> 00:03:48.890
+imprevisível na linguagem do vídeo passado. 1 time
+
+00:03:48.890 --> 00:03:52.325
+que, por exemplo, copia arquitetura de agente mais
+
+00:03:52.705 --> 00:03:56.085
+sofisticada que encontrou num paper ou numa palestra
+
+00:03:56.785 --> 00:04:00.645
+sem perguntar se a própria tarefa justifica aquilo,
+
+00:04:01.105 --> 00:04:04.645
+está pagando por 1 complexidade que de fato
+
+00:04:04.900 --> 00:04:09.140
+não utiliza. E o inverso também acontece. 1
+
+00:04:09.140 --> 00:04:12.420
+time que trata todo a gente como só
+
+00:04:12.420 --> 00:04:15.380
+1 chamada de API com 1 prompt bom.
+
+00:04:15.380 --> 00:04:18.839
+Cedo ou tarde, encontra 1 tarefa que exige
+
+00:04:19.355 --> 00:04:22.975
+memória entre sessões ou uso de ferramentas externas,
+
+00:04:22.995 --> 00:04:26.475
+e não tem onde encaixar isso na arquitetura
+
+00:04:26.475 --> 00:04:29.595
+que já foi construída. Vale aqui 1 parênteses
+
+00:04:29.595 --> 00:04:32.810
+pra quem já passou pela disciplina de agentes
+
+00:04:32.810 --> 00:04:37.289
+autônomos alguns dos padrões que aparecem ao longo
+
+00:04:37.289 --> 00:04:40.810
+deste módulo 2 o loop o at do
+
+00:04:40.810 --> 00:04:44.990
+vídeo 2.2 e o reflexão no vídeo 2.3
+
+00:04:45.865 --> 00:04:49.544
+vocês já construíram na prática com comparação de
+
+00:04:49.544 --> 00:04:54.344
+arquitetura e tudo não vamos reconstruir isso aqui
+
+00:04:54.344 --> 00:04:56.985
+o que muda é o ângulo lá o
+
+00:04:56.985 --> 00:05:00.330
+objetivo era construir o agente Aqui, o objetivo
+
+00:05:00.330 --> 00:05:03.950
+é decidir onde e quando cada peça entra
+
+00:05:04.250 --> 00:05:08.670
+na arquitetura maior de 1 sistema em produção.
+
+00:05:09.450 --> 00:05:14.145
+A mesma peça vista de 1 lugar diferente
+
+00:05:14.205 --> 00:05:18.525
+ao final deste vídeo você consegue nomear os
+
+00:05:18.525 --> 00:05:22.365
+4 componentes de 1 agente único e explicar
+
+00:05:22.365 --> 00:05:25.985
+a função de cada 1 diferenciar 1 sistema
+
+00:05:26.389 --> 00:05:29.290
+que só chama 1 modelo de 1 agente
+
+00:05:29.750 --> 00:05:33.210
+para aquele que de fato tem memória planejamento
+
+00:05:33.750 --> 00:05:37.590
+ferramentas e ação e 3º decidir para 1
+
+00:05:37.590 --> 00:05:42.035
+tarefa específica quanto de cada componente ela realmente
+
+00:05:42.175 --> 00:05:45.055
+precisa ao invés de assumir que todo a
+
+00:05:45.055 --> 00:05:50.655
+gente precisa de tudo. Vamos começar. Agora vamos
+
+00:05:50.655 --> 00:05:53.740
+falar sobre essa anatomia de 1 agente único.
+
+00:05:53.760 --> 00:05:57.120
+Esses são os 4 componentes. Repara que eles
+
+00:05:57.120 --> 00:06:00.720
+estão desenhados ao redor do agente, não dentro
+
+00:06:00.720 --> 00:06:04.740
+dele. Porque cada 1 pode existir em graus
+
+00:06:04.800 --> 00:06:09.985
+diferentes, de ausente a sofisticado, dependendo da tarefa.
+
+00:06:10.285 --> 00:06:14.765
+A memória costumeiramente dividida em curto e longo
+
+00:06:14.765 --> 00:06:18.305
+prazo. Curto prazo é o contexto da conversa
+
+00:06:18.525 --> 00:06:22.240
+ou da requisição atual, o que foi dito
+
+00:06:22.240 --> 00:06:26.800
+ou processado nos últimos passos. Longo prazo é
+
+00:06:26.800 --> 00:06:31.000
+histórico que atravessa sessões diferentes. O agente lembra
+
+00:06:31.000 --> 00:06:35.390
+de interações passadas mesmo depois de ter terminado
+
+00:06:35.764 --> 00:06:39.625
+e recomeçado. O jeito de visualizar essa fronteira
+
+00:06:40.085 --> 00:06:43.705
+vem de 1 projeto de pesquisa chamado meme
+
+00:06:44.085 --> 00:06:49.225
+GPT de Pecer e colegas na YouC Burkley
+
+00:06:49.445 --> 00:06:54.150
+de 2023. Hoje 1 empresa chamada letra que
+
+00:06:54.150 --> 00:06:57.030
+trata a memória de agente do mesmo jeito
+
+00:06:57.030 --> 00:07:00.150
+que 1 sistema operacional trata a memória de
+
+00:07:00.150 --> 00:07:04.785
+computador curto prazo é ram rápida mas limitada.
+
+00:07:04.785 --> 00:07:07.285
+É o que cabe dentro do prompt agora.
+
+00:07:08.145 --> 00:07:11.745
+Longo prazo é disco, mais lento de se
+
+00:07:11.745 --> 00:07:14.785
+acessar, mas cabe muito mais e só entra
+
+00:07:14.785 --> 00:07:18.710
+no prompt quando alguma coisa decide puxar de
+
+00:07:18.710 --> 00:07:22.730
+volta repare no verbo puxar de volta não
+
+00:07:22.950 --> 00:07:26.070
+despejar tudo de novo memória de longo prazo
+
+00:07:26.070 --> 00:07:29.210
+bem feita não é jogar o histórico inteiro
+
+00:07:29.430 --> 00:07:33.525
+no contexto outra vez isso estoura a janela
+
+00:07:33.525 --> 00:07:36.365
+de contexto de maneira muito rápida é busca
+
+00:07:36.365 --> 00:07:41.405
+seletiva normalmente vetorial o mesmo rague que já
+
+00:07:41.405 --> 00:07:44.205
+é peça do nosso diagrama de referência do
+
+00:07:44.205 --> 00:07:48.100
+módulo 1.2 trazendo só o que é relevante
+
+00:07:48.880 --> 00:07:51.840
+pra pergunta de agora. Aqui vão também 2
+
+00:07:51.840 --> 00:07:57.199
+variações que vale serem nomeadas. Memória episódica é
+
+00:07:57.199 --> 00:08:01.365
+aquela que guarda evento específico, por exemplo, na
+
+00:08:01.745 --> 00:08:05.284
+terça esse usuário reclamou de x temos também
+
+00:08:05.345 --> 00:08:09.125
+memória semântica aquela que guarda fato já generalizado
+
+00:08:10.064 --> 00:08:13.764
+tipo esse usuário prefere resposta curta a 2º
+
+00:08:13.824 --> 00:08:16.405
+é mais parecida com 1 perfil a 1º
+
+00:08:16.500 --> 00:08:19.300
+é mais parecida com log. E tem 1
+
+00:08:19.300 --> 00:08:21.780
+ângulo que pesa mais aqui do que em
+
+00:08:21.780 --> 00:08:25.220
+qualquer chatbot genérico por aí. Memória de longo
+
+00:08:25.220 --> 00:08:29.320
+prazo é dado pessoal retido. Memória de curto
+
+00:08:29.770 --> 00:08:33.424
+prazo evapora sozinha quando a requisição termina longo
+
+00:08:33.565 --> 00:08:36.125
+prazo não se 1 participante de 1 estudo
+
+00:08:36.125 --> 00:08:39.565
+pedir para ser esquecido sob lgpd ou de
+
+00:08:39.565 --> 00:08:42.705
+lipa você precisa de 1 mecanismo de exclusão
+
+00:08:43.085 --> 00:08:45.725
+de verdade não só parar de usar o
+
+00:08:45.725 --> 00:08:48.230
+dado é por isso que o agente a
+
+00:08:48.230 --> 00:08:50.550
+esse f do trial Ford que a gente
+
+00:08:50.550 --> 00:08:54.149
+já vai ver com detalhes propositalmente não tem
+
+00:08:54.149 --> 00:08:56.550
+memória de longo prazo nenhuma não é só
+
+00:08:56.550 --> 00:08:59.829
+economia de custo é 1 superfície de risco
+
+00:08:59.829 --> 00:09:03.905
+de compliance a menos para gerenciar muita gente
+
+00:09:03.905 --> 00:09:07.745
+assume que todo a gente precisa de memória
+
+00:09:07.745 --> 00:09:10.965
+de longo prazo não precisa 1 agente que
+
+00:09:11.025 --> 00:09:15.345
+processa documentos de forma independente sem relação entre
+
+00:09:15.345 --> 00:09:17.750
+eles não ganha nada com memória de longo
+
+00:09:17.750 --> 00:09:22.170
+prazo, só ganha custo de armazenamento e complexidade.
+
+00:09:22.550 --> 00:09:26.490
+Já 1 assistente que acompanha o mesmo usuário
+
+00:09:27.030 --> 00:09:31.885
+ao longo de semanas aprendendo preferências e histórico
+
+00:09:32.345 --> 00:09:35.385
+não funciona sem memória de longo prazo. A
+
+00:09:35.385 --> 00:09:37.945
+decisão de ter ou não memória de longo
+
+00:09:37.945 --> 00:09:41.885
+prazo depende inteiramente de a tarefa ser repetida
+
+00:09:42.370 --> 00:09:45.330
+com o mesmo contexto ou não então agora
+
+00:09:45.330 --> 00:09:47.010
+nós vamos para a nossa demo onde vamos
+
+00:09:47.010 --> 00:09:50.130
+rodar o node a gente components demo g
+
+00:09:50.130 --> 00:09:52.530
+s no terminal então tô fazendo 1 pequeno
+
+00:09:52.530 --> 00:09:55.495
+aquecimento aqui para ver se aplicação Tá ok
+
+00:09:55.495 --> 00:09:59.254
+nos materiais deste módulo tem esse arquivo é
+
+00:09:59.254 --> 00:10:02.214
+a gente components demo. G s com cada
+
+00:10:02.214 --> 00:10:06.134
+1 desses componentes rodando de maneira isolada sem
+
+00:10:06.134 --> 00:10:08.214
+o loop inteiro que a gente ainda vai
+
+00:10:08.214 --> 00:10:12.040
+construir nos próximos vídeos Isolar assim é proposital,
+
+00:10:12.260 --> 00:10:15.480
+não preguiça de não montar o loop ainda.
+
+00:10:15.700 --> 00:10:18.920
+Rodando cada peça sozinha, dá pra gente ver
+
+00:10:18.980 --> 00:10:22.180
+exatamente o que ela contribui sem confundir com
+
+00:10:22.180 --> 00:10:25.395
+os efeitos das outras 3. Depois que tudo
+
+00:10:25.455 --> 00:10:29.475
+estiver dentro do loop react, no módulo 2.2,
+
+00:10:29.855 --> 00:10:33.775
+esse efeito individual fica muito mais difícil de
+
+00:10:33.775 --> 00:10:36.115
+se separar. Se a memória e o planejamento
+
+00:10:36.175 --> 00:10:39.160
+já estivessem misturados desde o início, você não
+
+00:10:39.160 --> 00:10:42.700
+saberia dizer qual dos 2 estava causando o
+
+00:10:43.000 --> 00:10:45.240
+comportamento que acabou de ver rodando o arquivo
+
+00:10:45.240 --> 00:10:49.580
+ele executa 5 demonstrações em sequência estão disponíveis
+
+00:10:49.800 --> 00:10:53.235
+para vocês vamos deixar rodando e focar agora
+
+00:10:53.394 --> 00:10:57.315
+só na saída de memória e planejamento ferramentas
+
+00:10:57.315 --> 00:11:00.074
+e Ação a gente comenta com calma nos
+
+00:11:00.074 --> 00:11:04.454
+vídeos 2.4 e 2.5 quando esses componentes ganham
+
+00:11:04.515 --> 00:11:07.790
+profundidade própria Então vamos dar 1 olhada aqui
+
+00:11:07.790 --> 00:11:09.550
+no exemplo né eu mandei 1 oi agora
+
+00:11:09.550 --> 00:11:12.350
+vou mandar 1 exemplo da nossa demonstração e
+
+00:11:12.350 --> 00:11:16.029
+vamos reparar aqui na nossa saída tá na
+
+00:11:16.029 --> 00:11:18.930
+saída da memória 1º chamada de longo prazo
+
+00:11:19.225 --> 00:11:22.385
+começa com 1 interação a 2º já chega
+
+00:11:22.385 --> 00:11:25.945
+sabendo da 1º é exatamente essa persistência entre
+
+00:11:25.945 --> 00:11:29.145
+chamadas que eu acabei de descrever rodando de
+
+00:11:29.145 --> 00:11:32.685
+verdade não só em teoria e logo depois
+
+00:11:32.745 --> 00:11:36.350
+o mesmo arquivo já adianta o próximo componente
+
+00:11:36.730 --> 00:11:39.450
+1 time na foto sozinho contra tinha na
+
+00:11:39.450 --> 00:11:43.610
+foto mais reflexão rodando contra o modelo aqui
+
+00:11:43.610 --> 00:11:46.785
+no caso o gema via o lama de
+
+00:11:47.165 --> 00:11:49.245
+verdade com o tempo real de cada 1
+
+00:11:49.245 --> 00:11:53.425
+aparecendo na tela guarde esse número já planejamento
+
+00:11:53.965 --> 00:11:56.865
+é a capacidade de decompor 1 tarefa complexa
+
+00:11:57.565 --> 00:12:01.779
+em passos menores antes de agir dentro de
+
+00:12:01.779 --> 00:12:06.500
+planejamento então técnicas como a reflexão que é
+
+00:12:06.500 --> 00:12:10.259
+o agente reavaliar sua própria resposta antes de
+
+00:12:10.259 --> 00:12:14.175
+entregála a autocrítica o chain of things né
+
+00:12:14.175 --> 00:12:16.975
+que essa ideia do raciocínio passo a passo
+
+00:12:16.975 --> 00:12:22.015
+mais explícito e a decomposição em subobjetivos né
+
+00:12:22.015 --> 00:12:26.209
+que é quebrar essa meta grande em metas
+
+00:12:26.269 --> 00:12:30.430
+menores mais executáveis planejamento é o componente mais
+
+00:12:30.430 --> 00:12:33.550
+caro em latência mas não todo tipo de
+
+00:12:33.550 --> 00:12:36.589
+planejamento custa a mesma coisa tinha na foto
+
+00:12:36.589 --> 00:12:38.430
+por exemplo e é o que vocês vêm
+
+00:12:38.430 --> 00:12:41.405
+na maioria das aplicações é quase de graça
+
+00:12:41.465 --> 00:12:43.885
+é a mesma chamada só que com o
+
+00:12:44.025 --> 00:12:47.225
+raciocínio mais longo escrito antes da resposta final
+
+00:12:47.225 --> 00:12:50.585
+já reflexão é 1 chamada inteira mais o
+
+00:12:50.585 --> 00:12:54.840
+modelo responde crítica a própria resposta e responde
+
+00:12:54.840 --> 00:12:58.920
+de novo já decomposição de subobjetivos nem é
+
+00:12:58.920 --> 00:13:01.100
+custo de pronto tinha 1 decisão de fluxo
+
+00:13:01.160 --> 00:13:05.185
+quantos subobjetivos em que ordem quem no orquestrador
+
+00:13:05.565 --> 00:13:09.905
+decide quantos passos vão ser encadeados isso bate
+
+00:13:10.045 --> 00:13:12.365
+exatamente com o número que apareceu há pouco
+
+00:13:12.365 --> 00:13:15.725
+na tela reflexão sempre demora mais que tinha
+
+00:13:15.725 --> 00:13:18.589
+na foto sozinho porque ela é 1 chamada
+
+00:13:18.730 --> 00:13:20.970
+inteira a mais ao modelo não só 1
+
+00:13:20.970 --> 00:13:24.730
+raciocínio mais longo dentro da mesma chamada vamos
+
+00:13:24.730 --> 00:13:28.410
+ver o padrão de reflexão em detalhes no
+
+00:13:28.410 --> 00:13:32.925
+módulo 2.3 mas o princípio geral já vale
+
+00:13:33.065 --> 00:13:37.464
+agora. Quanto mais o agente pensa antes de
+
+00:13:37.464 --> 00:13:40.264
+agir, melhor tende a ser a qualidade da
+
+00:13:40.264 --> 00:13:43.840
+decisão e pior tende a ser a latência.
+
+00:13:44.060 --> 00:13:47.040
+É a mesma troca do orçamento de tradeoff
+
+00:13:47.140 --> 00:13:51.100
+que fechou o módulo 1. Ferramentas são funções
+
+00:13:51.100 --> 00:13:53.340
+que o agente pode chamar a fim de
+
+00:13:53.340 --> 00:13:56.540
+obter informação ou executar a ação fora do
+
+00:13:56.540 --> 00:14:02.355
+próprio raciocínio de linguagem calendário calculadora busca e
+
+00:14:02.355 --> 00:14:06.274
+interpretador de código 1 consulta a 1 banco
+
+00:14:06.274 --> 00:14:09.954
+de dados o ponto chave aqui ferramenta não
+
+00:14:09.954 --> 00:14:12.595
+é então o a gente pensando como muita
+
+00:14:12.595 --> 00:14:16.300
+gente acredita mas sim o agente delegando para
+
+00:14:16.300 --> 00:14:20.720
+1 sistema determinístico que sistemas determinísticos fazem de
+
+00:14:20.860 --> 00:14:22.700
+melhor 1 a gente que tenta calcular 1
+
+00:14:22.700 --> 00:14:25.780
+soma grande no próprio raciocínio de linguagem ao
+
+00:14:25.780 --> 00:14:29.785
+invés de chamar 1 calculadora está desperdiçando exatamente
+
+00:14:29.785 --> 00:14:34.105
+a vantagem de ter essas ferramentas disponíveis. E
+
+00:14:34.105 --> 00:14:37.225
+cada ferramenta nova que você dá pro agente
+
+00:14:37.225 --> 00:14:41.225
+é, na prática, 1 nova superfície decisória. O
+
+00:14:41.225 --> 00:14:45.580
+agente precisa aprender usar aquela ferramenta e quando
+
+00:14:45.580 --> 00:14:48.620
+não utilizála. Isso também é parte do que
+
+00:14:48.620 --> 00:14:52.860
+o planejamento acaba resolvendo. Ação é a execução
+
+00:14:52.860 --> 00:14:56.505
+do passo decidido no mundo real, fora do
+
+00:14:56.505 --> 00:14:59.785
+ambiente do próprio agente. Chamar 1 ferramenta é
+
+00:14:59.785 --> 00:15:03.245
+1 ação. Responder ao usuário é 1 ação.
+
+00:15:03.464 --> 00:15:07.245
+E, voltando pro módulo 1, acionar o aprovougate
+
+00:15:07.785 --> 00:15:11.890
+ao invés de agir diretamente também é 1
+
+00:15:12.190 --> 00:15:15.310
+ação, talvez a mais importante de todas quando
+
+00:15:15.310 --> 00:15:19.310
+o risco é alto. Repara que ação não
+
+00:15:19.310 --> 00:15:24.990
+significa autonomia total. 1 agente bem desenhado tem,
+
+00:15:24.990 --> 00:15:28.425
+entre suas ações possíveis, a opção de pausar
+
+00:15:28.885 --> 00:15:32.165
+e esperar por aprovação confundir o agente tem
+
+00:15:32.165 --> 00:15:35.925
+1 componente de ação com o agente age
+
+00:15:35.925 --> 00:15:38.485
+sozinho sempre é 1 erro comum que gera
+
+00:15:38.485 --> 00:15:42.230
+sistemas mais arriscados do que de fato precisavam
+
+00:15:42.370 --> 00:15:44.550
+ser. 1 coisa que eu quero deixar clara,
+
+00:15:44.930 --> 00:15:48.149
+esses 4 componentes não são check list obrigatório,
+
+00:15:48.250 --> 00:15:52.070
+são menu. 1 agente bem desenhado tem exatamente
+
+00:15:52.209 --> 00:15:55.410
+a quantidade de cada componente que a tarefa
+
+00:15:55.410 --> 00:15:59.565
+dele exige, nem mais nem menos. Mais planejamento
+
+00:15:59.865 --> 00:16:03.485
+do que a tarefa precisa é latência desperdiçada.
+
+00:16:03.865 --> 00:16:06.665
+Menos ferramentas do que a tarefa precisa é
+
+00:16:06.665 --> 00:16:11.230
+o agente tentando adivinhar informação que deveria ter
+
+00:16:11.230 --> 00:16:15.570
+buscado agora vamos aplicar essa anatomia ao trialford
+
+00:16:16.190 --> 00:16:18.670
+Então vamos agora para o agente que gera
+
+00:16:18.670 --> 00:16:21.470
+o rascunho do termo de consentimento no trial
+
+00:16:21.470 --> 00:16:26.645
+Ford componente a componente memória nesse caso aqui
+
+00:16:26.645 --> 00:16:29.285
+eu trouxe que a memória é mínima quase
+
+00:16:29.285 --> 00:16:31.765
+sem estado esse a gente ele não precisa
+
+00:16:31.765 --> 00:16:35.785
+lembrar de sessões anteriores cada protocolo é processado
+
+00:16:35.925 --> 00:16:39.670
+de forma independente A única memória que existe
+
+00:16:39.670 --> 00:16:43.370
+é de curto prazo, dentro da própria requisição,
+
+00:16:43.990 --> 00:16:47.210
+o contexto do protocolo que está sendo processado
+
+00:16:47.830 --> 00:16:52.865
+agora. Planejamento, simples, sem múltiplas etapas de raciocínio.
+
+00:16:53.245 --> 00:16:58.205
+Não existe decomposição complexa em subobjetivos aqui. O
+
+00:16:58.205 --> 00:17:01.985
+plano é buscar as cláusulas regulatórias via rag
+
+00:17:02.045 --> 00:17:04.224
+e depois gerar o texto com base nelas.
+
+00:17:04.679 --> 00:17:08.679
+2 etapas, não 1 loop longo de reflexão
+
+00:17:08.679 --> 00:17:13.579
+e autocrítica. Adicionar mais planejamento aqui só aumentaria
+
+00:17:13.639 --> 00:17:16.599
+a latência sem melhorar o resultado, porque a
+
+00:17:16.599 --> 00:17:20.655
+tarefa em si não tem ambiguidade suficiente pra
+
+00:17:20.655 --> 00:17:24.494
+isso. Ferramentas, 1 só, a busca na base
+
+00:17:24.494 --> 00:17:28.415
+de cláusulas regulatórias padrão, o Hag. Esse agente
+
+00:17:28.415 --> 00:17:32.735
+não chama calculadora, não executa código, não consulta
+
+00:17:32.735 --> 00:17:36.470
+sistemas externos, além da própria base de conhecimento
+
+00:17:37.730 --> 00:17:40.950
+regulatório. E ação gerar o Rascunho, nunca publicar
+
+00:17:41.490 --> 00:17:45.750
+sozinho. A ação nesse agente termina no Rascunho.
+
+00:17:45.810 --> 00:17:48.935
+Transformar esse Rascunho em versão oficial é ação
+
+00:17:48.935 --> 00:17:53.435
+do Aprovogate, do especialista regulatório, não do agente.
+
+00:17:53.495 --> 00:17:56.615
+Isso não é limitação técnica, é decisão de
+
+00:17:56.615 --> 00:18:01.015
+arquitetura, exatamente a mesma decisão que tomamos no
+
+00:18:01.015 --> 00:18:05.419
+framework do módulo 1.3 pra essa tarefa específica.
+
+00:18:06.040 --> 00:18:10.140
+Repara como esse a gente é deliberadamente enxuto,
+
+00:18:10.679 --> 00:18:15.100
+memória mínima planejamento simples, 1 ferramenta, ação limitada
+
+00:18:15.575 --> 00:18:19.675
+a rascunho. Isso não é 1 agente malfeito,
+
+00:18:20.055 --> 00:18:23.735
+é 1 agente bem dimensionado pra tarefa que
+
+00:18:23.735 --> 00:18:26.775
+ele visa resolver. Se alguém no time da
+
+00:18:26.775 --> 00:18:30.715
+Vitalis Pharma sugerisse adicionar memória de longo prazo
+
+00:18:30.919 --> 00:18:36.840
+pra ele aprender com o tempo, aprender o
+
+00:18:36.840 --> 00:18:40.059
+quê que se repete de protocolo para protocolo?
+
+00:18:40.520 --> 00:18:44.039
+Se a resposta não for clara, esse componente
+
+00:18:44.039 --> 00:18:48.274
+está sendo adicionado por modismo, não por necessidade
+
+00:18:48.495 --> 00:18:50.975
+da tarefa é para que a pergunta que
+
+00:18:50.975 --> 00:18:53.375
+eu acabei de fazer se esse componente está
+
+00:18:53.375 --> 00:18:56.495
+resolvendo algo que realmente se repete ou foi
+
+00:18:56.495 --> 00:18:59.910
+adicionado por modismo não precisa ficar solta ela
+
+00:18:59.910 --> 00:19:03.210
+vira 1 teste sistemático que eu chamo de
+
+00:19:03.350 --> 00:19:07.350
+teste de realidade são 4 perguntas 1 por
+
+00:19:07.350 --> 00:19:11.190
+componente mais 1 5º que fecha contra o
+
+00:19:11.190 --> 00:19:14.905
+orçamento do módulo 1.4 que você roda antes
+
+00:19:14.905 --> 00:19:20.125
+de considerar o dimensionamento fechado nos materiais deste
+
+00:19:20.425 --> 00:19:23.805
+módulo vocês têm disponíveis esse Canvas que contém
+
+00:19:23.945 --> 00:19:27.530
+5 perguntas prontas Se você removesse a memória
+
+00:19:27.530 --> 00:19:31.529
+de longo prazo, a tarefa ainda funcionaria bem?
+
+00:19:31.750 --> 00:19:36.409
+Se reduzisse o planejamento pela metade, o resultado
+
+00:19:36.950 --> 00:19:41.775
+pioraria de forma perceptível cada ferramenta listada tem
+
+00:19:41.775 --> 00:19:44.495
+1 caso de uso claro e frequente ou
+
+00:19:44.495 --> 00:19:48.015
+foi incluída por via das dúvidas e ação
+
+00:19:48.015 --> 00:19:51.215
+final ela é reversível se não for existe
+
+00:19:51.215 --> 00:19:55.210
+1 provolgate antes dela e a 5º Esse
+
+00:19:55.590 --> 00:19:58.550
+dimensionamento cabe no orçamento de latência e custo
+
+00:19:58.550 --> 00:20:01.510
+que você definiu lá no módulo 1.4? Se
+
+00:20:01.510 --> 00:20:03.670
+você ainda não tem esse número, essa é
+
+00:20:03.670 --> 00:20:06.150
+a hora de estimar, não depois que o
+
+00:20:06.150 --> 00:20:10.635
+sistema já estiver executando. Qualquer resposta não precisaria
+
+00:20:11.415 --> 00:20:15.355
+ou não pioraria é sinal de componente super
+
+00:20:15.575 --> 00:20:19.415
+dimensionado. Guarda então esse Canvas. Ele volta no
+
+00:20:19.415 --> 00:20:24.559
+módulo 2.5 a gente calibra o protótipo completo
+
+00:20:24.559 --> 00:20:27.120
+do 0 compare isso com 1 agente de
+
+00:20:27.120 --> 00:20:29.460
+suporte a 1 cliente de 1 companhia aérea
+
+00:20:30.000 --> 00:20:33.735
+que precisa dos 4 componentes no máximo memória
+
+00:20:33.735 --> 00:20:36.615
+de longo prazo para lembrar do histórico de
+
+00:20:36.615 --> 00:20:42.055
+viagens do passageiro planejamento com múltiplas etapas a
+
+00:20:42.055 --> 00:20:47.195
+fim de decidir entre reembolso remarcação ou compensação
+
+00:20:48.179 --> 00:20:53.139
+várias ferramentas, consulta de voos, sistema de pagamento,
+
+00:20:53.139 --> 00:20:57.139
+emissão de bilhete e ação que executa mudanças
+
+00:20:57.139 --> 00:21:01.765
+reais na reserva, não só rascunhos. Os 2
+
+00:21:01.765 --> 00:21:05.925
+agentes aqui são igualmente válidos como arquitetura. A
+
+00:21:05.925 --> 00:21:08.805
+diferença não é qualidade de design, é que
+
+00:21:08.805 --> 00:21:13.045
+as tarefas exigem quantidades completamente diferentes de cada
+
+00:21:13.045 --> 00:21:16.750
+componente. E reconhecer essa diferença antes de programar
+
+00:21:16.750 --> 00:21:20.610
+é o que evita tanto a gente subdimensionado
+
+00:21:21.630 --> 00:21:25.230
+aquele que trava na 1º exceção quanto também
+
+00:21:25.230 --> 00:21:29.825
+o agente super dimensionado que carrega complexidade custo
+
+00:21:30.285 --> 00:21:33.345
+que a tarefa nunca vai usar isso também
+
+00:21:33.405 --> 00:21:36.685
+responde a 1 pergunta prática que vale carregar
+
+00:21:36.685 --> 00:21:39.165
+para o resto do módulo quando o agente
+
+00:21:39.165 --> 00:21:41.330
+single a gente dos que estamos vendo aqui
+
+00:21:42.190 --> 00:21:44.750
+é a arquitetura certa ao invés de já
+
+00:21:44.750 --> 00:21:50.030
+pular para múltiplos agentes coordenados o perfil ideal
+
+00:21:50.030 --> 00:21:52.510
+que a gente vê na literatura é justamente
+
+00:21:52.510 --> 00:21:54.669
+o do agente de sf que acabamos de
+
+00:21:54.669 --> 00:21:58.015
+ver Tarefa curta o suficiente para que você
+
+00:21:58.115 --> 00:22:01.695
+possa resolver em poucas voltas de loop, orçamento
+
+00:22:01.755 --> 00:22:05.195
+apertado bastante para não justificar o custo de
+
+00:22:05.195 --> 00:22:09.080
+coordenação entre vários especialistas e exigência de baixa
+
+00:22:09.080 --> 00:22:11.880
+latência que 1 sistema multi agente, com a
+
+00:22:11.880 --> 00:22:15.880
+sua troca de mensagens entre partes, dificilmente consegue
+
+00:22:15.880 --> 00:22:18.760
+entregar no momento. Quando a tarefa começa a
+
+00:22:18.760 --> 00:22:23.495
+exigir múltiplos domínios de conhecimentos distintos ou memória
+
+00:22:23.495 --> 00:22:26.534
+e ferramentas demais para 1 agente só, isso
+
+00:22:26.534 --> 00:22:29.255
+já é sinal de que vale olhar pro
+
+00:22:29.255 --> 00:22:33.995
+módulo 3. 4 componentes. O loop memória, planejamento,
+
+00:22:34.890 --> 00:22:38.810
+ferramentas e ação não funcionam em paralelo, cada
+
+00:22:38.810 --> 00:22:42.170
+1 isolado fazendo sua parte. Eles rodam, na
+
+00:22:42.170 --> 00:22:45.290
+verdade, dentro de 1 ciclo. O agente usa
+
+00:22:45.290 --> 00:22:48.905
+memória para entender o contexto, planeja o próximo
+
+00:22:48.905 --> 00:22:51.945
+passo, decide se precisa de 1 ferramenta, age,
+
+00:22:51.945 --> 00:22:56.665
+observa o resultado dessa ação e volta para
+
+00:22:56.665 --> 00:22:59.145
+o início do ciclo se ainda não o
+
+00:22:59.145 --> 00:23:03.440
+terminou. É exatamente esse ciclo repetido que produz
+
+00:23:03.500 --> 00:23:05.919
+a impressão de que 1 agente está raciocinando,
+
+00:23:06.620 --> 00:23:09.919
+quando na prática é a mesma máquina de
+
+00:23:09.940 --> 00:23:12.860
+estados de sempre, só que com 1 componente
+
+00:23:12.860 --> 00:23:17.085
+não determinístico, decidindo que vem a seguir a
+
+00:23:17.085 --> 00:23:21.645
+cada volta no próximo vídeo módulo 2.2 a
+
+00:23:21.645 --> 00:23:24.284
+gente formaliza esse ciclo com o nome e
+
+00:23:24.284 --> 00:23:29.005
+1 estrutura específica o loop react raciocínio e
+
+00:23:29.005 --> 00:23:35.160
+ação e como memória planejamento ferramentas e Ação
+
+00:23:35.160 --> 00:23:39.000
+se conectam numa sequência concreta testável e onde
+
+00:23:39.000 --> 00:23:41.400
+esse ciclo pode parar de convergir se não
+
+00:23:41.400 --> 00:23:45.240
+for bem desenhado ficando preso repetindo o mesmo
+
+00:23:45.240 --> 00:23:48.615
+passo sem nunca chegar num resto 1 resposta
+
+00:23:49.635 --> 00:23:52.535
+final antes de fechar Vale reforçar o exercício
+
+00:23:52.915 --> 00:23:55.715
+mental de hoje da próxima vez que você
+
+00:23:55.715 --> 00:23:58.775
+ler sobre 1 agente novo seja no anúncio
+
+00:23:59.235 --> 00:24:02.390
+de produto ou numa discussão técnica tente localizar
+
+00:24:02.450 --> 00:24:06.930
+os 4 componentes quantos ele realmente tem memória
+
+00:24:06.930 --> 00:24:10.610
+de que tipo planejamento de quantas etapas que
+
+00:24:10.610 --> 00:24:14.630
+tipo de ferramentas que ações existe algum Gate
+
+00:24:14.930 --> 00:24:18.875
+antes delas Essa pergunta sozinha já separa a
+
+00:24:19.255 --> 00:24:21.815
+arquitetura real de rótulo vindo da área de
+
+00:24:21.815 --> 00:24:25.415
+marketing. Eu sou Airton Lopes, vida longa e
+
+00:24:25.415 --> 00:24:28.475
+próspera. Te vejo no próximo vídeo.

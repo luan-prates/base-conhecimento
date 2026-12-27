@@ -1,0 +1,522 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:02.160
+Olá pessoal, tudo bem?
+
+2
+00:00:02.280 --> 00:00:06.020
+Até aqui a gente construiu um RAG praticamente de ponta a ponta.
+
+3
+00:00:06.040 --> 00:00:09.560
+A gente preparou documentos, gerou chunks, colocou metadados,
+
+4
+00:00:09.600 --> 00:00:12.720
+indexou no post o grafo com o pgVector, fez o retrieval,
+
+5
+00:00:12.820 --> 00:00:16.460
+criou o query planner, adicionou o re-ranking,
+
+6
+00:00:16.500 --> 00:00:20.120
+expôs uma API e colocou logs, tempos, tokens,
+
+7
+00:00:20.220 --> 00:00:22.100
+informações do modelo no pipeline.
+
+8
+00:00:22.540 --> 00:00:26.940
+Agora faz sentido fazer uma pergunta arquitetural aqui.
+
+9
+00:00:27.060 --> 00:00:29.520
+Eu preciso construir isso sempre?
+
+10
+00:00:30.030 --> 00:00:35.110
+Eu preciso construir tudo isso, tá? E a resposta é não.
+
+11
+00:00:35.270 --> 00:00:39.990
+O objetivo de construir esse projeto foi entender o que acontece por dentro.
+
+12
+00:00:40.110 --> 00:00:41.970
+Porque quando você entende o pipeline,
+
+13
+00:00:42.330 --> 00:00:46.930
+você consegue avaliar a melhor solução pronta que pode existir no mercado.
+
+14
+00:00:47.310 --> 00:00:52.070
+Sem isso, qualquer ferramenta vai parecer muito mágica. E quando algo dá errado,
+
+15
+00:00:52.210 --> 00:00:54.830
+você não sabe se o problema está na ingestão,
+
+16
+00:00:54.830 --> 00:00:57.170
+no chunking, no índice, no retrieval, no re-ranking,
+
+17
+00:00:57.190 --> 00:00:59.270
+no prompt ou até mesmo no modelo.
+
+18
+00:00:59.840 --> 00:01:03.200
+Hoje, os providers já têm soluções prontas ou
+
+19
+00:01:03.200 --> 00:01:05.380
+semi-prontas para esse tipo de problema.
+
+20
+00:01:05.700 --> 00:01:07.420
+No Google Cloud, por exemplo,
+
+21
+00:01:07.560 --> 00:01:13.160
+existe o Reg Engine dentro do Gemini Enterprise Agent Platform.
+
+22
+00:01:13.640 --> 00:01:19.480
+A documentação posiciona o Reg Engine como um componente para construir
+
+23
+00:01:19.480 --> 00:01:25.580
+aplicações com LLM usando o contexto aumentado com dados da empresa,
+
+24
+00:01:25.880 --> 00:01:31.300
+incluindo etapas de ingestão, transformação, embedding, indexação,
+
+25
+00:01:31.580 --> 00:01:35.100
+retrieval e geração. A própria documentação,
+
+26
+00:01:35.100 --> 00:01:36.400
+depois se você dá uma olhada,
+
+27
+00:01:36.400 --> 00:01:42.300
+mostra diversas fontes que você pode utilizar como arquivos locais,
+
+28
+00:01:42.300 --> 00:01:45.740
+você pode pegar dados do Cloud Storage, dados do Google Drive,
+
+29
+00:01:45.920 --> 00:01:50.600
+tudo isso colocar como fluxo de ingestão ali no seu pipeline.
+
+30
+00:01:51.120 --> 00:01:58.020
+Falando de AWS, Amazon, ela tem o Amazon Bedrock Knowledge Basis. Então,
+
+31
+00:01:58.180 --> 00:02:02.480
+ele permite integrar dados proprietários em aplicações generativas
+
+32
+00:02:02.480 --> 00:02:06.520
+e recuperar informação relevante para responder às perguntas.
+
+33
+00:02:06.520 --> 00:02:08.680
+A documentação, inclusive, atual,
+
+34
+00:02:09.080 --> 00:02:15.380
+separa o Knowledge Basis em opções gerenciadas e Customer Managed.
+
+35
+00:02:15.460 --> 00:02:20.840
+Na versão gerenciada, a AWS assume partes como injeção,
+
+36
+00:02:21.120 --> 00:02:26.120
+Ingestão, indexação, armazenamento, retrieval, embedding,
+
+37
+00:02:26.200 --> 00:02:32.240
+re-ranking e conectores para fontes como o S3, o SharePoint, o Confluence,
+
+38
+00:02:32.340 --> 00:02:37.480
+o Google Drive, o OneDrive e também o Web Crawlers. Já na Azure,
+
+39
+00:02:37.660 --> 00:02:43.620
+a Azure AI Search é uma peça muito forte se você quer utilizar a RAG.
+
+40
+00:02:43.620 --> 00:02:45.810
+Por quê? Porque a documentação, inclusive,
+
+41
+00:02:45.990 --> 00:02:48.930
+dá dois caminhos ali para a gente. O reg clássico,
+
+42
+00:02:48.970 --> 00:02:55.830
+usando uma busca híbrida e uma parte de semantic ranking. E o agentic retrieval,
+
+43
+00:02:55.910 --> 00:03:00.550
+que adiciona uma query planning com LLM, com múltiplas fontes,
+
+44
+00:03:00.550 --> 00:03:04.190
+respostas estruturadas, citações e metadados ali na execução.
+
+45
+00:03:04.430 --> 00:03:10.450
+Ela também tem um ponto ali em relação ao Azure AI Search, que ele serve como base,
+
+46
+00:03:10.690 --> 00:03:14.480
+tá? para um outro serviço ali, que é o Foundry IQ,
+
+47
+00:03:14.840 --> 00:03:19.100
+que é uma camada gerenciada de conhecimento para agentes.
+
+48
+00:03:19.180 --> 00:03:21.440
+Então, a gente também tem aí,
+
+49
+00:03:21.460 --> 00:03:28.000
+no caso, OpenAI. Na OpenAI, existe o File Search na Responsys API.
+
+50
+00:03:28.460 --> 00:03:30.440
+Ela é uma ferramenta que é hospedada,
+
+51
+00:03:30.540 --> 00:03:35.440
+que permite o modelo a buscar arquivos antes de gerar a resposta.
+
+52
+00:03:35.800 --> 00:03:39.720
+Então, a documentação, se você olhar mesmo, ela fala o seguinte, tá?
+
+53
+00:03:40.260 --> 00:03:43.280
+que em vector stores,
+
+54
+00:03:43.720 --> 00:03:47.860
+onde você precisa de busca semântica e também keyword
+
+55
+00:03:47.860 --> 00:03:50.400
+search sobre os arquivos que são enviados,
+
+56
+00:03:50.520 --> 00:03:56.460
+você não precisa fazer essa implementação, vamos dizer, por conta própria.
+
+57
+00:03:56.660 --> 00:04:00.640
+Então, existe isso no file search, nas responses APIs ali.
+
+58
+00:04:01.710 --> 00:04:03.870
+Não sei se você conseguiu perceber o padrão, tá?
+
+59
+00:04:04.030 --> 00:04:06.470
+O que a gente construiu manualmente, tá,
+
+60
+00:04:06.510 --> 00:04:09.850
+nesse capítulo, vários providers tentam abstrair.
+
+61
+00:04:09.910 --> 00:04:13.650
+Eles cuidam de partes do pipeline para você. Em alguns casos,
+
+62
+00:04:13.690 --> 00:04:16.350
+eles cuidam da gestão, em outros cuidam do Vector Store,
+
+63
+00:04:16.550 --> 00:04:19.490
+em outros oferecem uma busca híbrida, permissão, citação,
+
+64
+00:04:19.610 --> 00:04:23.410
+ranking, etc. Isso, assim, é super ótimo para a produtividade.
+
+65
+00:04:23.840 --> 00:04:25.840
+Se você precisa validar uma ideia rápida,
+
+66
+00:04:25.960 --> 00:04:30.240
+talvez uma solução gerenciada faça muito mais sentido. Se, inclusive,
+
+67
+00:04:30.520 --> 00:04:33.200
+por exemplo, a empresa já está toda na AWS,
+
+68
+00:04:33.480 --> 00:04:35.240
+na Azure, no GCP, no Google Cloud,
+
+69
+00:04:35.400 --> 00:04:41.680
+também pode fazer sentido aproveitar todo esse ecossistema. Agora, se o time também,
+
+70
+00:04:41.840 --> 00:04:46.360
+inclusive, não quer operar um vector store, um pipeline de gestão,
+
+71
+00:04:46.380 --> 00:04:52.430
+parsing... reindexação, conectores, o provider também pode reduzir muito,
+
+72
+00:04:52.510 --> 00:04:55.410
+muito esse trabalho. Por outro lado...
+
+73
+00:04:55.880 --> 00:04:58.680
+Quando você usa uma solução pronta, você ganha velocidade,
+
+74
+00:04:59.220 --> 00:05:01.320
+mas pode perder um pouco de controle.
+
+75
+00:05:01.560 --> 00:05:06.060
+Talvez você não consiga definir exatamente como o chunk é criado.
+
+76
+00:05:06.160 --> 00:05:09.500
+Talvez você não consiga aplicar exatamente a lógica de
+
+77
+00:05:09.500 --> 00:05:11.540
+query planner que a sua aplicação precisa.
+
+78
+00:05:11.920 --> 00:05:17.520
+Talvez o debug seja um pouco mais limitado. Talvez o custo seja menos previsível.
+
+79
+00:05:17.660 --> 00:05:22.580
+Talvez a gente tenha um lock-in forte. Ou seja, a gente fica ali preso,
+
+80
+00:05:22.580 --> 00:05:27.440
+entre aspas, dentro daquela solução. Então, talvez a solução,
+
+81
+00:05:27.440 --> 00:05:30.040
+inclusive, ela funcione muito bem no caso padrão,
+
+82
+00:05:30.100 --> 00:05:36.880
+mas que fique muito difícil quando o seu domínio tem muitas regras específicas. Então,
+
+83
+00:05:36.940 --> 00:05:40.820
+eu diria que esse tipo de coisa são soluções 80-20,
+
+84
+00:05:40.920 --> 00:05:43.920
+que 80% das vezes essa parada vai funcionar,
+
+85
+00:05:43.940 --> 00:05:46.540
+mas tem os 20% que o seu caso é
+
+86
+00:05:46.540 --> 00:05:51.420
+tão específico que eventualmente essas ferramentas não vão atender você 100%.
+
+87
+00:05:51.840 --> 00:05:58.420
+Então, a decisão não é simplesmente build é melhor ou buy é melhor,
+
+88
+00:05:58.540 --> 00:06:01.940
+porque a gente sempre tem essa, build ou buy. Então,
+
+89
+00:06:02.000 --> 00:06:07.060
+a decisão é quanto controle eu preciso, quanto tempo eu tenho,
+
+90
+00:06:07.200 --> 00:06:11.080
+qual é a maturidade do time, qual é o risco do meu domínio,
+
+91
+00:06:11.100 --> 00:06:17.080
+quanto eu preciso para debugar e quantas customizações o pipeline vai exigir.
+
+92
+00:06:18.760 --> 00:06:25.400
+O RAG é uma feature auxiliar, uma solução pronta pode ser super suficiente.
+
+93
+00:06:25.960 --> 00:06:28.720
+Agora, se o RAG for o coração do produto,
+
+94
+00:06:29.000 --> 00:06:32.300
+talvez você queira mais controle. Se a base é simples,
+
+95
+00:06:32.480 --> 00:06:35.980
+o provider pode acelerar. Se a base tem muita regra de permissão,
+
+96
+00:06:36.020 --> 00:06:40.760
+versionamento, metadados específicos e diversos fluxos de aprovação,
+
+97
+00:06:40.900 --> 00:06:44.780
+talvez uma implementação própria ou híbrida faça mais sentido.
+
+98
+00:06:45.100 --> 00:06:47.420
+E existe também o meio termo.
+
+99
+00:06:47.610 --> 00:06:51.290
+Você pode usar o provider para parte da solução e
+
+100
+00:06:51.290 --> 00:06:53.250
+manter outra parte ali sob o seu controle.
+
+101
+00:06:53.390 --> 00:06:57.670
+Por exemplo, você pode usar um search gerenciado, mas controlar o prompt final.
+
+102
+00:06:58.200 --> 00:07:02.340
+Você pode usar conectores prontos, mas ter a sua própria camada de autorização.
+
+103
+00:07:02.560 --> 00:07:05.520
+Você pode usar um vector store gerenciado,
+
+104
+00:07:05.520 --> 00:07:08.980
+mas manter os logs e métricas do pipeline na sua aplicação.
+
+105
+00:07:09.040 --> 00:07:14.020
+O ponto principal é que agora você consegue fazer essa avaliação com mais clareza.
+
+106
+00:07:14.080 --> 00:07:18.300
+Porque a gente não está mais falando de RAG como uma buzzword.
+
+107
+00:07:18.500 --> 00:07:24.190
+A gente viu as peças. A gente viu onde... a gente tem problemas de falha,
+
+108
+00:07:24.190 --> 00:07:28.090
+a gente entendeu um pouco mais sobre custo, latência, tokens, filtros,
+
+109
+00:07:28.130 --> 00:07:32.450
+reindexação, query planning, re-ranking. Então, quando você vai,
+
+110
+00:07:32.530 --> 00:07:34.990
+por exemplo, para o Vertex AI Reg Engine,
+
+111
+00:07:35.310 --> 00:07:38.730
+o Bedrock Knowledge Basis, o Azure AI Search,
+
+112
+00:07:38.930 --> 00:07:41.950
+o OpenAI File Search ou qualquer outra solução,
+
+113
+00:07:42.050 --> 00:07:46.120
+a pergunta não é, essa ferramenta faz RAG? A pergunta é,
+
+114
+00:07:46.200 --> 00:07:52.160
+quais partes do pipeline ela resolve? Quais partes ela esconde?
+
+115
+00:07:52.180 --> 00:07:54.580
+E quais partes eu ainda preciso controlar?
+
+116
+00:07:55.180 --> 00:07:57.620
+Essa eu acho que é a mentalidade quando a
+
+117
+00:07:57.620 --> 00:08:02.580
+gente está pensando em fazer arquiteturas de aplicações, por exemplo,
+
+118
+00:08:02.600 --> 00:08:04.120
+nesse tipo de caso. Por quê?
+
+119
+00:08:04.300 --> 00:08:10.000
+Porque quando a gente entende a ideia de forma geral, como você viu agora,
+
+120
+00:08:12.040 --> 00:08:15.920
+o processo de implementação e quem você vai utilizar para fazer,
+
+121
+00:08:16.060 --> 00:08:18.960
+daí já vai ser uma decisão, tanto técnica,
+
+122
+00:08:19.160 --> 00:08:22.000
+mas também grande parte das vezes de negócio,
+
+123
+00:08:22.080 --> 00:08:26.200
+de acordo com os contratos que a sua empresa tem com o provedor e coisas desse tipo.
+
+124
+00:08:26.540 --> 00:08:28.360
+Então, no próximo vídeo,
+
+125
+00:08:28.520 --> 00:08:31.560
+a gente vai fechar esse nosso capítulo com um checklist.
+
+126
+00:08:31.940 --> 00:08:34.720
+A ideia é transformar tudo o que a gente viu em
+
+127
+00:08:34.720 --> 00:08:37.820
+uma lista prática para decidir quando usar a RAG,
+
+128
+00:08:37.980 --> 00:08:41.100
+quando não usar, quando construir, quando comprar.
+
+129
+00:08:41.530 --> 00:08:46.390
+Quais perguntas precisam ser respondidas antes de levar isso aí para a produção?
+
+130
+00:08:46.670 --> 00:08:47.890
+Então, vamos nessa.
+

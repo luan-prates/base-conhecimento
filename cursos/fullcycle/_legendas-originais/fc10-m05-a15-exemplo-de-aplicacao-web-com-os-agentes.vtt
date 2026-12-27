@@ -1,0 +1,1002 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:04.300
+Nesta aula, nós vamos fazer a capa dos nossos agentes de IA,
+
+2
+00:00:04.340 --> 00:00:09.100
+permitindo que nós iniciemos um ticket através
+
+3
+00:00:09.100 --> 00:00:12.040
+da web e também manipulemos o ticket resolution.
+
+4
+00:00:12.280 --> 00:00:16.910
+Nós vamos ter um web .py, como nós já tínhamos feito anteriormente,
+
+5
+00:00:17.010 --> 00:00:19.770
+para que nós possamos brincar com o nosso exemplo.
+
+6
+00:00:20.640 --> 00:00:23.920
+Mas aqui eu quero exercitar o raciocínio de como
+
+7
+00:00:23.920 --> 00:00:27.940
+que a gente poderia organizar esse agente numa aplicação web.
+
+8
+00:00:28.780 --> 00:00:31.900
+sendo que o ticket resolution não ficaria no endpoint.
+
+9
+00:00:32.580 --> 00:00:34.760
+Na verdade, somente uma parte dele.
+
+10
+00:00:35.440 --> 00:00:38.820
+Porque eu poderia criar um barra API barra tickets,
+
+11
+00:00:39.180 --> 00:00:42.840
+que obviamente vai fazendo aqui um post.
+
+12
+00:00:43.630 --> 00:00:46.110
+Nós vamos criar tickets.
+
+13
+00:00:47.990 --> 00:00:51.170
+Só que a parte do resolution não
+
+14
+00:00:51.940 --> 00:00:55.080
+ficaria numa... Essa primeira parte não ficaria numa API,
+
+15
+00:00:55.260 --> 00:00:56.780
+porque depois que eu criasse o ticket,
+
+16
+00:00:57.000 --> 00:01:01.650
+a gente poderia publicar... um evento, um evento não do ADK,
+
+17
+00:01:01.830 --> 00:01:04.110
+publicar um evento numa fila, e
+
+18
+00:01:06.000 --> 00:01:11.320
+aí ter um consumer .py, em que nós consumimos a mensagem,
+
+19
+00:01:11.400 --> 00:01:16.980
+e a mensagem vai para o runner, acessando o workflow do ticket resolution.
+
+20
+00:01:17.520 --> 00:01:21.890
+A ideia seria essa. Mas como nós temos o linear,
+
+21
+00:01:22.270 --> 00:01:25.730
+então poderíamos ter um post
+
+22
+00:01:26.370 --> 00:01:28.880
+barra API,
+
+23
+00:01:29.730 --> 00:01:32.710
+barra tickets mais o ticket ID,
+
+24
+00:01:34.160 --> 00:01:41.260
+barra approval ou aprovação, vamos colocar dessa forma.
+
+25
+00:01:44.350 --> 00:01:47.690
+Então, imaginando que você vai configurar o linear ou
+
+26
+00:01:47.690 --> 00:01:50.490
+qualquer ferramenta para fazer o webhook de aprovação,
+
+27
+00:01:50.490 --> 00:01:51.850
+quando tem aquele refund confirmation,
+
+28
+00:01:52.560 --> 00:01:57.600
+iria fazer uma chamada para cá, você iria pegar os dados,
+
+29
+00:01:57.660 --> 00:02:04.120
+fazer o runner retomar de onde parou.
+
+30
+00:02:04.820 --> 00:02:06.360
+Seria isso. E
+
+31
+00:02:08.190 --> 00:02:14.130
+pronto, aqui nós teríamos a nossa aplicação agêntica. Tudo é baseado nos agentes.
+
+32
+00:02:14.590 --> 00:02:18.530
+Mas eu não quero focar nesses pontos ou em ferramentas,
+
+33
+00:02:18.530 --> 00:02:22.530
+mas aqui você pode fazer essa implementação com base com
+
+34
+00:02:22.530 --> 00:02:24.290
+o que nós temos aqui no Web API.
+
+35
+00:02:25.250 --> 00:02:29.350
+Então, tenho aqui o Web API que nós vamos ver daqui a pouco.
+
+36
+00:02:29.370 --> 00:02:34.030
+Eu quero me concentrar em mostrar como ficou os endpoints.
+
+37
+00:02:34.760 --> 00:02:38.480
+Eu fiz também algumas modificações no nodes .py.
+
+38
+00:02:39.400 --> 00:02:43.600
+Por exemplo, quando nós vamos retornar aquele request input,
+
+39
+00:02:43.900 --> 00:02:48.110
+nós podemos já mudar o ID do ticket.
+
+40
+00:02:49.170 --> 00:02:53.970
+Inclusive, aqui, se não ticket, o
+
+41
+00:02:55.730 --> 00:02:59.790
+evento é ticket não encontrado. Eu não precisaria disso
+
+42
+00:03:00.880 --> 00:03:04.540
+aqui. Ok, eu coloco um status nele. Isso aqui já existia antes.
+
+43
+00:03:04.820 --> 00:03:06.620
+Ele estava com a waiting approval.
+
+44
+00:03:07.140 --> 00:03:08.320
+Esperando a aprovação.
+
+45
+00:03:08.910 --> 00:03:11.230
+que serve para que você faça um controle em
+
+46
+00:03:11.230 --> 00:03:14.630
+todo o workflow que está sendo desempenhado.
+
+47
+00:03:15.480 --> 00:03:20.210
+Também aqui na triagem do Refound, eu
+
+48
+00:03:22.000 --> 00:03:27.180
+acrescentei aqui onde estava o Pass, agora tem a
+
+49
+00:03:28.020 --> 00:03:33.130
+geração do evento com o Randolph, e também quando ele
+
+50
+00:03:33.840 --> 00:03:36.360
+está no Not Found, o Invalid ou o Block Refound,
+
+51
+00:03:36.480 --> 00:03:40.320
+Que passa ali do teto, passa dos 200...
+
+52
+00:03:41.440 --> 00:03:42.600
+Reais, 200 dólares.
+
+53
+00:03:43.420 --> 00:03:47.400
+Antes não tinha nada aqui, tinha um PES também. Então,
+
+54
+00:03:47.420 --> 00:03:52.960
+por isso que ele passava por esses dois IFs, mesmo se pudesse entrar,
+
+55
+00:03:53.080 --> 00:03:59.320
+ele ia continuando. E a gente conseguiu usar o C204 para fazer o teste,
+
+56
+00:03:59.500 --> 00:04:00.960
+porque o reestorno dele é 480.
+
+57
+00:04:03.700 --> 00:04:07.160
+Então, 480 é block found, deveria cair aqui.
+
+58
+00:04:07.600 --> 00:04:12.300
+Porque aqui é somente quando a gente está na faixa de 50 a 200. Dado,
+
+59
+00:04:12.890 --> 00:04:14.410
+o intervalo que a gente está usando. Então,
+
+60
+00:04:14.470 --> 00:04:20.830
+na hora que você for testar essa questão do aprovação com a confirmação,
+
+61
+00:04:20.930 --> 00:04:25.130
+teste com C207. Isso já está ali, mas já estou falando sobre isso.
+
+62
+00:04:27.890 --> 00:04:29.230
+Então, aqui no API Tickets,
+
+63
+00:04:29.310 --> 00:04:32.970
+nós vamos ver que os endpoints parecem com o que nós já tínhamos visto,
+
+64
+00:04:33.110 --> 00:04:36.190
+mas eles carregam mais informações,
+
+65
+00:04:36.730 --> 00:04:39.770
+eles têm mais código, como nós vamos ver daqui a pouco no web.py.
+
+66
+00:04:40.170 --> 00:04:43.750
+Então, eu tenho aqui criar sessão, as mensagens.
+
+67
+00:04:44.280 --> 00:04:48.060
+As coisas estão via variáveis, porque aí você pode mudar conforme você quer.
+
+68
+00:04:48.760 --> 00:04:50.700
+Eu já estou rodando também o projeto.
+
+69
+00:04:51.980 --> 00:04:56.640
+Vou até rodar novamente. Ele já cria o banco de dados de forma automática.
+
+70
+00:04:57.080 --> 00:04:58.500
+Vamos criar a sessão,
+
+71
+00:04:58.500 --> 00:05:01.960
+que é o que nós já tínhamos feito lá atrás, para ser a primeira coisa,
+
+72
+00:05:02.100 --> 00:05:04.580
+mas nós poderíamos até fazer um endpoint diferente na
+
+73
+00:05:04.580 --> 00:05:05.860
+hora que eu estou enviando a mensagem.
+
+74
+00:05:06.140 --> 00:05:08.380
+Já poderia abrir uma sessão. Então,
+
+75
+00:05:08.400 --> 00:05:12.100
+tem o C207 como Customer e o 7ID. Não preciso anotar nada.
+
+76
+00:05:13.060 --> 00:05:17.280
+Porque tudo vai via variáveis, então nós podemos já criar o ticket.
+
+77
+00:05:17.700 --> 00:05:23.820
+Ele vai aqui com a mensagem que tem o ajuste de 120 dólares na
+
+78
+00:05:24.460 --> 00:05:26.040
+fatura de junho, solicito estou.
+
+79
+00:05:26.340 --> 00:05:31.460
+Então, ele vai mostrar o ticket ID que é armazenado nessa
+
+80
+00:05:32.130 --> 00:05:33.810
+variável, então
+
+81
+00:05:34.320 --> 00:05:36.180
+nós podemos já fazer a resolução.
+
+82
+00:05:36.440 --> 00:05:40.920
+Agora, o que vai causar ansiedade é que, passando muito tempo no ADK Web,
+
+83
+00:05:41.950 --> 00:05:46.390
+nós não estamos vendo o que está acontecendo por trás. E, obviamente, tem o delay.
+
+84
+00:05:46.710 --> 00:05:50.870
+Esses são os novos desafios que nós temos para essas aplicações.
+
+85
+00:05:52.690 --> 00:05:55.250
+Tem o delay. Quanto mais complexo o agente,
+
+86
+00:05:55.250 --> 00:05:59.850
+maior vai ser o delay. Então, ele mostra essa
+
+87
+00:06:01.160 --> 00:06:04.460
+formatação aqui, mas, obviamente, não é o agente que está retornando isso.
+
+88
+00:06:04.840 --> 00:06:06.500
+Do resultado do agente,
+
+89
+00:06:06.500 --> 00:06:12.530
+estamos formatando esses dados. Então, vem o ticket ID, esse é o item approval,
+
+90
+00:06:14.130 --> 00:06:17.610
+que ficou justamente como o status aqui
+
+91
+00:06:20.610 --> 00:06:22.670
+antes de fazer o input, mas
+
+92
+00:06:23.380 --> 00:06:26.420
+na verdade aqui eu só estou colocando, deixando claro.
+
+93
+00:06:27.010 --> 00:06:32.630
+E na aprovação pendente, temos o ID da interrupção,
+
+94
+00:06:32.630 --> 00:06:39.330
+que faz com que a gente faça a retomada. Na verdade, nem precisa ficar passando
+
+95
+00:06:40.320 --> 00:06:42.520
+isso aqui na request para a API.
+
+96
+00:06:43.000 --> 00:06:47.200
+Se a gente tentasse retomar, seria só rastrear os eventos,
+
+97
+00:06:47.830 --> 00:06:53.310
+e ver ali qual foi o último evento e se ele tem essa interrupção,
+
+98
+00:06:53.310 --> 00:06:56.770
+enfim, o que aconteceu e a gente retoma de onde parou.
+
+99
+00:06:56.830 --> 00:07:00.090
+E a mensagem que vem, justamente, como nós tínhamos determinado. Então,
+
+100
+00:07:00.110 --> 00:07:03.490
+aprovação humana para reestorno e etc. Então,
+
+101
+00:07:03.510 --> 00:07:05.370
+Simplesmente, nós podemos fazer um reembolso
+
+102
+00:07:06.620 --> 00:07:11.380
+mandando o confirmed igual a true, vai ser passado para a gente e tudo aconteceu.
+
+103
+00:07:12.760 --> 00:07:16.260
+Então, o que nós temos aqui nesse web.py...
+
+104
+00:07:16.580 --> 00:07:19.800
+Eu deixei alguns comentários para ficar fácil que você entenda todo o processo.
+
+105
+00:07:20.320 --> 00:07:23.160
+Tem algumas constantes para definir banco de dados,
+
+106
+00:07:23.300 --> 00:07:25.320
+se você quiser trocar para um Postgres,
+
+107
+00:07:25.520 --> 00:07:29.140
+quiser deixar com o SQLite que é o padrão, tudo bem.
+
+108
+00:07:31.060 --> 00:07:37.420
+Temos a delimitação do SessionService, dado o que você escolher como banco de dados.
+
+109
+00:07:37.820 --> 00:07:40.420
+O app do Resolution, a
+
+110
+00:07:40.990 --> 00:07:42.810
+definição dele que nós vamos utilizá-lo.
+
+111
+00:07:43.660 --> 00:07:45.840
+No caso, o app do Ticket to Reception,
+
+112
+00:07:45.840 --> 00:07:49.980
+a gente não precisa porque já está dentro do Agents.py, como nós já vimos definido.
+
+113
+00:07:50.120 --> 00:07:53.860
+Então, aqui está o runner do Reception, que pega o app dele,
+
+114
+00:07:53.880 --> 00:07:56.600
+mais o SessionService, e o runner do Resolution.
+
+115
+00:07:57.350 --> 00:07:58.490
+Essa função,
+
+116
+00:07:58.490 --> 00:08:04.150
+ela entra para poder iniciar o banco de dados com um lifespan no FastAPI.
+
+117
+00:08:04.150 --> 00:08:06.510
+Então, ele inicia e já roda isso.
+
+118
+00:08:07.150 --> 00:08:10.010
+Nós não precisamos ficar rodando vários comandos.
+
+119
+00:08:10.800 --> 00:08:13.900
+Aí tem alguns helpers que nós vamos ver ao longo do processo,
+
+120
+00:08:14.160 --> 00:08:16.660
+mas até aqui a parte da criação da sessão,
+
+121
+00:08:16.720 --> 00:08:21.600
+como nós já tínhamos visto anteriormente, nada demais, passa-se o Customer ID,
+
+122
+00:08:21.760 --> 00:08:25.460
+ele vai lá e cria e devolve a sessão. Na parte da mensagem,
+
+123
+00:08:25.990 --> 00:08:31.350
+recebemos as três informações, Session ID, Customer ID e Mensagem,
+
+124
+00:08:31.470 --> 00:08:33.790
+então criamos a sessão com as informações,
+
+125
+00:08:33.910 --> 00:08:40.240
+se ela não existe, 404, e passamos o conteúdo, que vai aqui para o Runner.
+
+126
+00:08:41.130 --> 00:08:42.290
+Então, na hora da resposta,
+
+127
+00:08:42.530 --> 00:08:47.370
+aqui nós temos um código diferente que nós não tínhamos visto e que vai o
+
+128
+00:08:47.370 --> 00:08:50.090
+macete de que nós podemos pegar esses eventos
+
+129
+00:08:50.090 --> 00:08:54.090
+e manipulá-los para extrair informações relevantes.
+
+130
+00:08:54.630 --> 00:08:57.550
+Porque quando o runner começa a rodar, seria
+
+131
+00:08:58.220 --> 00:09:00.080
+interessante que eu tivesse o Ticket ID.
+
+132
+00:09:00.220 --> 00:09:06.940
+Eu poderia pegar o evento final e tentar fazer alguma expressão regex,
+
+133
+00:09:07.000 --> 00:09:09.320
+uma expressão angular, para poder extrair o ID do ticket.
+
+134
+00:09:09.930 --> 00:09:13.350
+ele acaba sendo retornado aqui, mas veja só, o
+
+135
+00:09:13.860 --> 00:09:18.680
+ID do ticket é capturado dessa forma. Tem esse helper, que
+
+136
+00:09:19.290 --> 00:09:21.410
+é o ticket registrado, então eu passo o evento,
+
+137
+00:09:21.690 --> 00:09:24.690
+vejo se o evento é uma function response,
+
+138
+00:09:25.030 --> 00:09:29.580
+ou seja, é uma resposta lá da ferramenta.
+
+139
+00:09:30.460 --> 00:09:36.120
+E eu vejo se ele é da ferramenta registrar ticket, isso aqui é uma constante.
+
+140
+00:09:37.850 --> 00:09:41.630
+Então, se for function response e for essa ferramenta,
+
+141
+00:09:41.950 --> 00:09:47.110
+então isso aqui não quebra se eu adicionar outras ferramentas no agente, eu pego a resposta,
+
+142
+00:09:47.810 --> 00:09:53.870
+vejo se o status é sucesso e o Ticket ID, porque quando nós temos aqui
+
+143
+00:09:56.690 --> 00:10:02.180
+o agente, vamos pegar a ferramenta, nós temos o status e
+
+144
+00:10:03.270 --> 00:10:06.530
+o Ticket ID. Então, veja essa forma de extrair.
+
+145
+00:10:08.040 --> 00:10:11.160
+Então, esse ponto de utilizar esses helpers,
+
+146
+00:10:11.180 --> 00:10:14.400
+a forma como você organiza para extrair essas informações é interessante.
+
+147
+00:10:14.500 --> 00:10:16.520
+Olha como ficou fácil de ler.
+
+148
+00:10:17.230 --> 00:10:19.630
+Porque quando você tem vários eventos acontecendo,
+
+149
+00:10:19.970 --> 00:10:22.660
+pode ser que você queira extrair várias coisas,
+
+150
+00:10:22.780 --> 00:10:25.520
+e aí você vai colocando muitos ifs.
+
+151
+00:10:25.520 --> 00:10:30.210
+Ficando difícil de ler, até o agente se complicar,
+
+152
+00:10:30.230 --> 00:10:32.810
+Se você estiver utilizando um agente de IA para desenvolver.
+
+153
+00:10:33.090 --> 00:10:34.450
+Então extraímos o ticket ID,
+
+154
+00:10:34.550 --> 00:10:39.330
+Depois, se for evento final, helper de texto para pegar as partes,
+
+155
+00:10:39.550 --> 00:10:43.520
+E aí devolvemos a resposta, que
+
+156
+00:10:44.740 --> 00:10:48.160
+É o que está aqui. Então, na hora de rodar a resolução.
+
+157
+00:10:48.770 --> 00:10:51.350
+Então, tem um Ticket ID Resolução,
+
+158
+00:10:51.530 --> 00:10:55.890
+Recebemos o Ticket ID, consulta, se não existir, 404.
+
+159
+00:10:56.670 --> 00:11:02.620
+Aí nós vamos tentar pegar a sessão, porque nós podemos querer retomar,
+
+160
+00:11:02.640 --> 00:11:04.440
+Às vezes pode acontecer um erro,
+
+161
+00:11:04.560 --> 00:11:08.110
+E aí enviamos uma mensagem novamente,
+
+162
+00:11:08.330 --> 00:11:12.110
+Igual quando você está manipulando um ChatGPT ou qualquer coisa assim.
+
+163
+00:11:13.700 --> 00:11:15.940
+Ela pode não existir, se ela não existir...
+
+164
+00:11:16.070 --> 00:11:20.630
+Mas nós estamos criando a sessão com o próprio Ticket ID,
+
+165
+00:11:20.810 --> 00:11:23.550
+Porque aí fica fácil recapturá-la.
+
+166
+00:11:24.720 --> 00:11:26.880
+Posso passar qualquer ID que eu quiser.
+
+167
+00:11:27.670 --> 00:11:30.290
+Mas aí nós precisamos passar o State também.
+
+168
+00:11:31.290 --> 00:11:33.230
+E aqui tem a definição de conteúdo,
+
+169
+00:11:33.590 --> 00:11:37.530
+E esse ponto também é importante, porque o conteúdo,
+
+170
+00:11:37.770 --> 00:11:43.580
+Na hora que você passa lá para o Run Async, ele nem é obrigatório, o New Message.
+
+171
+00:11:44.470 --> 00:11:46.570
+Se você olhar ali, ele pode receber None.
+
+172
+00:11:48.280 --> 00:11:54.520
+Entretanto, como nós temos um workflow e os agentes vão ser single churn,
+
+173
+00:11:54.600 --> 00:12:01.520
+Tem aquela questão de você pegar o último evento e ir voltando até você
+
+174
+00:12:01.520 --> 00:12:06.980
+Pegar o anterior que não é da autoria do próprio agente que está manipulando.
+
+175
+00:12:07.540 --> 00:12:12.720
+Então, nós temos que tomar cuidado porque aqui é bom passar um conteúdo.
+
+176
+00:12:13.700 --> 00:12:18.420
+A gente usou bastante ele durante...
+
+177
+00:12:18.860 --> 00:12:21.040
+Os nossos testes passando um A.
+
+178
+00:12:21.280 --> 00:12:23.140
+A gente poderia passar qualquer coisa.
+
+179
+00:12:23.660 --> 00:12:27.600
+Então, eu coloquei como resolva, como algo mais formal,
+
+180
+00:12:27.800 --> 00:12:30.880
+Mas nesse caso é necessário para que a gente não tenha problema.
+
+181
+00:12:31.420 --> 00:12:36.940
+O agente pode ficar em um loop infinito. Então, definimos a sessão,
+
+182
+00:12:37.060 --> 00:12:43.200
+Aí vai ter aqui o rodar resolução. Então, agora nós estamos pegando... Aqui
+
+183
+00:12:44.230 --> 00:12:48.130
+É o runner, já está com o runner. Não muda nada.
+
+184
+00:12:49.260 --> 00:12:54.410
+O runner foi criado lá em cima com o workflow, como nós já tínhamos visto
+
+185
+00:12:55.140 --> 00:12:56.840
+Anteriormente.
+
+186
+00:12:58.040 --> 00:13:00.060
+O resolution, que
+
+187
+00:13:00.670 --> 00:13:02.630
+Eu chamei de resolution, na
+
+188
+00:13:05.090 --> 00:13:07.630
+Verdade dá para chamar isso aqui de agent,
+
+189
+00:13:09.490 --> 00:13:12.230
+Né? Na verdade, não é. Ah não, tá certo,
+
+190
+00:13:12.290 --> 00:13:15.810
+Esse aqui é o app, né? É o ticket resolution, que
+
+191
+00:13:20.900 --> 00:13:24.500
+Tá com o app registrado aqui. Então, não tem nenhuma mudança.
+
+192
+00:13:26.090 --> 00:13:30.550
+A questão é que eu vou deixar ele rodar, não quero pegar nada.
+
+193
+00:13:31.140 --> 00:13:32.540
+Então, colocamos esse passo.
+
+194
+00:13:33.350 --> 00:13:37.920
+Depois que eu rodei, eu tenho a sessão com tudo o que aconteceu.
+
+195
+00:13:38.360 --> 00:13:44.730
+Eu capturo essa sessão e aqui eu tenho que ver se há alguma aprovação pendente.
+
+196
+00:13:45.510 --> 00:13:51.250
+Então, dada essa sessão, nós vamos varrer os eventos. Aí eu vou olhar se não
+
+197
+00:13:52.050 --> 00:13:54.270
+Conteúdo ou não tiver conteúdo, continue.
+
+198
+00:13:55.240 --> 00:13:59.120
+Então, para cada conteúdo, nós vamos buscar o function call.
+
+199
+00:13:59.360 --> 00:14:01.980
+Nós estávamos manipulando o function response.
+
+200
+00:14:02.620 --> 00:14:05.300
+Ou, em outras linhas agora, que eu vejo se é o request input,
+
+201
+00:14:05.640 --> 00:14:08.720
+Que é a constante que carrega o ADK request input.
+
+202
+00:14:09.160 --> 00:14:12.380
+Então, se verificarmos que é isso,
+
+203
+00:14:13.510 --> 00:14:18.980
+então nós estamos com uma execução pendente.
+
+204
+00:14:20.980 --> 00:14:22.880
+Então, desse rastreamento,
+
+205
+00:14:23.870 --> 00:14:30.030
+nós extraímos o interrupt ID e a mensagem, justamente
+
+206
+00:14:32.240 --> 00:14:34.040
+para poder passar. Então,
+
+207
+00:14:34.860 --> 00:14:36.600
+voltando para cá,
+
+208
+00:14:38.090 --> 00:14:39.550
+pego aqui...
+
+209
+00:14:41.130 --> 00:14:43.250
+que está pendente, verifica o ticket.
+
+210
+00:14:43.790 --> 00:14:47.770
+Se está pendente, então retornamos aquilo que a gente tinha visto,
+
+211
+00:14:47.870 --> 00:14:51.550
+o interrupt ID, a mensagem. Caso contrário, retorna o
+
+212
+00:14:52.860 --> 00:14:55.800
+fluxo normal. Então, ele atende os dois casos.
+
+213
+00:14:58.320 --> 00:15:04.200
+E aí vem a aprovação. A aprovação recebe o ticket ID e se está confirmado ou não,
+
+214
+00:15:04.240 --> 00:15:06.160
+porque o interrupt nós conseguimos capturar aqui.
+
+215
+00:15:06.640 --> 00:15:09.540
+Então verifico o ticket, se não existir 404,
+
+216
+00:15:09.800 --> 00:15:12.520
+pego a sessão pelo ticket ID, então facilita demais.
+
+217
+00:15:14.290 --> 00:15:19.290
+Então eu preciso ver aqui agora a interrupção. Então eu uso a mesma função de novo,
+
+218
+00:15:19.350 --> 00:15:21.490
+porque se eu pego esse pendente e tenho um interrupt ID,
+
+219
+00:15:21.750 --> 00:15:28.710
+o que nós vamos fazer é adicionar uma resposta, que a role é do usuário,
+
+220
+00:15:28.810 --> 00:15:32.590
+em que vai ser uma function response,
+
+221
+00:15:32.770 --> 00:15:36.390
+nós estamos respondendo àquele request input.
+
+222
+00:15:37.560 --> 00:15:41.240
+Passa qual é o ID da interrupção, o nome,
+
+223
+00:15:41.980 --> 00:15:44.860
+e as informações, nós podemos passar em informações.
+
+224
+00:15:45.040 --> 00:15:47.660
+Então ele vai lá e roda a resolução de novo.
+
+225
+00:15:47.740 --> 00:15:50.520
+Então estou reaproveitando o código. E no final,
+
+226
+00:15:50.560 --> 00:15:54.800
+se a gente quiser apenas consultar o ticket só para ver as informações,
+
+227
+00:15:55.000 --> 00:15:58.460
+nós temos aqui também. Eu acho que ele não se perdeu. O
+
+228
+00:15:59.490 --> 00:16:01.470
+ticket está resolvido com tudo mais.
+
+229
+00:16:03.370 --> 00:16:07.540
+Então... De coisas que a gente não tinha aprendido ainda e nós estamos vendo
+
+230
+00:16:07.540 --> 00:16:12.340
+aqui como manipular os resultados e vão
+
+231
+00:16:12.340 --> 00:16:14.880
+ter várias informações que cercam os eventos,
+
+232
+00:16:14.920 --> 00:16:17.020
+que é a principal informação que nós vamos manipular,
+
+233
+00:16:17.200 --> 00:16:20.760
+o que importa é justamente que você organize essa
+
+234
+00:16:20.760 --> 00:16:23.040
+parte que vai estar aqui no runner.
+
+235
+00:16:23.240 --> 00:16:25.640
+Você pode querer function response,
+
+236
+00:16:25.860 --> 00:16:29.640
+você pode querer function call se for uma interrupção,
+
+237
+00:16:29.800 --> 00:16:34.310
+você pode querer pegar alguma coisa do state, apesar que... do state.
+
+238
+00:16:34.470 --> 00:16:37.130
+Você pode esperar toda essa execução acontecer e
+
+239
+00:16:37.130 --> 00:16:39.730
+depois da sessão você pega as informações,
+
+240
+00:16:40.030 --> 00:16:43.610
+mas aí você pode querer pegar o State Delta, enfim.
+
+241
+00:16:43.970 --> 00:16:45.550
+O que importa é que isso fique
+
+242
+00:16:45.550 --> 00:16:52.600
+organizado nesse modelo como nós temos aqui do Ticket
+
+243
+00:16:56.600 --> 00:17:02.340
+Receptionist, que fique algo nesse sentido. E aí você pode usar
+
+244
+00:17:03.310 --> 00:17:06.270
+alguns design patterns que nós já conhecemos com orientação
+
+245
+00:17:06.270 --> 00:17:09.390
+a objeto para poder fazer essa organização. Então,
+
+246
+00:17:09.430 --> 00:17:13.990
+aqui nós temos a capa e eu aconselho você a brincar mais com esse projeto,
+
+247
+00:17:14.410 --> 00:17:16.850
+acrescente fila,
+
+248
+00:17:16.850 --> 00:17:22.890
+faça outros exemplos para que você expanda seus conhecimentos e
+
+249
+00:17:22.890 --> 00:17:28.270
+vá além utilizando os conhecimentos que você teve aqui neste capítulo.
+
+250
+00:17:28.390 --> 00:17:30.230
+Na verdade, na disciplina como um todo.
+

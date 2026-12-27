@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:07.270
+Nesta aula, nós vamos falar sobre a descrição dos subagentes e o autoflow,
+
+2
+00:00:07.390 --> 00:00:09.770
+que nós definimos no finalzinho da última aula,
+
+3
+00:00:09.830 --> 00:00:12.990
+mas nós vimos o comportamento durante toda a última aula.
+
+4
+00:00:13.330 --> 00:00:19.130
+Nós vimos que uma vez definido um agente coordenador com seus subagentes,
+
+5
+00:00:19.410 --> 00:00:23.520
+o próprio ADK com seu System Prompt faz
+
+6
+00:00:23.520 --> 00:00:26.500
+com que o roteamento aconteça de forma natural,
+
+7
+00:00:26.800 --> 00:00:31.200
+sem que a gente... tenha que ficar demandando como que vai ser,
+
+8
+00:00:31.260 --> 00:00:32.960
+apesar de que nós conseguimos fazer isso também.
+
+9
+00:00:33.780 --> 00:00:36.080
+Então, para que esse roteamento aconteça,
+
+10
+00:00:36.140 --> 00:00:39.840
+nessa primeira chamada que acontece para a LVM,
+
+11
+00:00:39.860 --> 00:00:43.820
+ou em toda chamada, vai ser passada a lista dos outros agentes,
+
+12
+00:00:43.900 --> 00:00:46.460
+que ele nem vai colocar como subagente, nós vimos isso.
+
+13
+00:00:46.760 --> 00:00:50.620
+Ele coloca o agent name e a descrição desse agente.
+
+14
+00:00:50.700 --> 00:00:56.220
+Nós trabalhamos de uma forma arriscada, porque não definimos... A descrição dele.
+
+15
+00:00:56.300 --> 00:00:59.700
+A descrição é ainda mais importante do que o agent name,
+
+16
+00:00:59.940 --> 00:01:06.650
+porque ela vai ser uma frase que vai bater com o que o usuário está pedindo.
+
+17
+00:01:07.390 --> 00:01:10.510
+E isso vai ser de extrema relevância para a
+
+18
+00:01:10.510 --> 00:01:12.790
+LLM decidir para quem ela vai transferir.
+
+19
+00:01:13.030 --> 00:01:20.100
+Ela conseguiu transferir para o consultor de faturas porque eu tenho um
+
+20
+00:01:20.800 --> 00:01:24.580
+consultor de faturas batendo com o list minhas faturas.
+
+21
+00:01:25.270 --> 00:01:28.630
+Mas imaginando num cenário... eu
+
+22
+00:01:29.180 --> 00:01:32.700
+poderia ter um agente de faturas,
+
+23
+00:01:32.720 --> 00:01:37.620
+mas um agente de assinaturas que poderia lidar com faturas também.
+
+24
+00:01:39.200 --> 00:01:44.720
+Então, como eu não tenho uma descrição, claro, pode ser uma descrição ambígua,
+
+25
+00:01:44.800 --> 00:01:48.840
+ou não tenho descrição, ou a descrição está muito ruim,
+
+26
+00:01:49.020 --> 00:01:52.600
+pode fazer com que a LLM decida rotear para um
+
+27
+00:01:52.600 --> 00:01:55.200
+agente que não devia e causar um estrago,
+
+28
+00:01:55.260 --> 00:01:59.170
+ou não atender o usuário, ficar confuso. Então,
+
+29
+00:01:59.230 --> 00:02:03.390
+nós temos que fazer a definição da descrição. Isso,
+
+30
+00:02:03.510 --> 00:02:06.870
+apesar de não constar com um parâmetro obrigatório,
+
+31
+00:02:07.150 --> 00:02:10.970
+isso vai ser essencial para a qualidade do nosso projeto.
+
+32
+00:02:11.720 --> 00:02:14.600
+Então, voltando aqui para o código, vamos
+
+33
+00:02:15.530 --> 00:02:22.360
+definir essa descrição, colocando debaixo do name.
+
+34
+00:02:23.320 --> 00:02:26.300
+E o que colocar aqui? Nós temos que tomar cuidado.
+
+35
+00:02:27.260 --> 00:02:31.820
+Description não é System Prompt, diferente de System Prompt.
+
+36
+00:02:33.320 --> 00:02:39.060
+Porque no System Prompt nós vamos definir a persona, vamos definir quem ele é,
+
+37
+00:02:39.160 --> 00:02:41.620
+o passo a passo, o que ele tem que fazer.
+
+38
+00:02:41.940 --> 00:02:44.660
+Na descrição nós não vamos definir isso.
+
+39
+00:02:44.800 --> 00:02:47.680
+A descrição tem a ver mais com as capacidades,
+
+40
+00:02:47.740 --> 00:02:51.380
+tem a ver com o casamento de
+
+41
+00:02:52.150 --> 00:02:53.950
+de acordo com o que o usuário está pedindo.
+
+42
+00:02:54.860 --> 00:02:59.320
+Então não é recomendado que a gente coloque você,
+
+43
+00:02:59.420 --> 00:03:03.160
+um consultor de faturas da Acme, não precisa colocar.
+
+44
+00:03:04.430 --> 00:03:08.590
+Nada disso. Não preciso ficar listando tools.
+
+45
+00:03:09.830 --> 00:03:14.530
+É uma descrição que não deve passar de uma linha.
+
+46
+00:03:14.810 --> 00:03:18.670
+Então nós podemos colocar assim, especialista em
+
+47
+00:03:21.510 --> 00:03:23.110
+faturas.
+
+48
+00:03:24.160 --> 00:03:26.080
+Não preciso colocar da Acme.
+
+49
+00:03:27.470 --> 00:03:30.550
+Responsável por listar as faturas de um cliente específico. Isso aqui está bom.
+
+50
+00:03:31.190 --> 00:03:35.520
+A LLM até que foi bem.
+
+51
+00:03:35.820 --> 00:03:39.600
+Eu poderia colocar algo também como especialista em gerenciar faturas,
+
+52
+00:03:39.600 --> 00:03:42.060
+mas como nós temos apenas o
+
+53
+00:03:43.750 --> 00:03:49.330
+listar faturas como tool, quanto mais preciso, isso aqui vai casar o tempo inteiro.
+
+54
+00:03:49.610 --> 00:03:52.470
+Mas se isso começar a aumentar o consultor de faturas,
+
+55
+00:03:52.490 --> 00:03:54.790
+ele vai analisar, vai fazer outras coisas,
+
+56
+00:03:54.970 --> 00:03:58.270
+aí eu posso colocar um gerenciamento de faturas.
+
+57
+00:03:58.370 --> 00:04:00.670
+Então, isso aqui é uma boa descrição.
+
+58
+00:04:02.720 --> 00:04:04.500
+Vamos acrescentar aqui também.
+
+59
+00:04:05.870 --> 00:04:07.070
+Especialista em assinaturas,
+
+60
+00:04:07.070 --> 00:04:09.570
+responsável por informar o cliente sobre a sua assinatura.
+
+61
+00:04:11.050 --> 00:04:16.150
+Aí eu não preciso colocar esses detalhes aqui. Eles não vão ser relevantes.
+
+62
+00:04:16.170 --> 00:04:18.990
+Tem mais em como casar com o que o usuário
+
+63
+00:04:18.990 --> 00:04:22.230
+está mandando para ativar a delegação para esse agente.
+
+64
+00:04:24.280 --> 00:04:26.940
+Imagina se eu coloco aqui, seja cordial e direto.
+
+65
+00:04:27.960 --> 00:04:32.110
+Isso é o passo a passo, o que ele é. Tem a ver com as capacidades.
+
+66
+00:04:32.650 --> 00:04:36.350
+Mas um erro muito comum é não definir também
+
+67
+00:04:37.710 --> 00:04:44.160
+a descrição do coordenador. Por quê? O controle pode voltar para ele.
+
+68
+00:04:45.410 --> 00:04:47.150
+Então, nós
+
+69
+00:04:47.830 --> 00:04:50.010
+podemos colocar coordenador
+
+70
+00:04:51.930 --> 00:04:55.210
+responsável por intermediar a comunicação, ou
+
+71
+00:04:56.040 --> 00:04:59.300
+melhor, responsável por intermediar a comunicação. Isso aqui já é meio que
+
+72
+00:05:00.800 --> 00:05:04.240
+implícito. Responsável por
+
+73
+00:05:05.200 --> 00:05:09.920
+ajudar o
+
+74
+00:05:10.620 --> 00:05:16.780
+cliente a gerenciar a conta, incluindo faturas e assinaturas.
+
+75
+00:05:20.300 --> 00:05:23.800
+Isso aqui está dizendo que ele ajuda a gerenciar.
+
+76
+00:05:23.900 --> 00:05:29.480
+Ele não faz exatamente algo específico. Poderia se criar outras frases também,
+
+77
+00:05:29.560 --> 00:05:32.280
+mas a ideia é justamente não passar do ponto aqui de
+
+78
+00:05:32.280 --> 00:05:36.540
+falar que ele vai fazer alguma coisa ou deixar
+
+79
+00:05:37.110 --> 00:05:41.530
+uma descrição que às vezes, numa execução de um subagente, volte para ele,
+
+80
+00:05:41.610 --> 00:05:43.850
+porque aqui não tem nenhum motivo para voltar para ele.
+
+81
+00:05:43.910 --> 00:05:49.850
+Ele vai passar a bola para o de assinaturas ou de faturas e eles vão continuar.
+
+82
+00:05:50.520 --> 00:05:54.950
+Então vamos fazer um teste diante disso aqui no
+
+83
+00:05:58.700 --> 00:06:00.000
+ADK Web novamente.
+
+84
+00:06:02.200 --> 00:06:06.960
+Então, liste minhas faturas. Então
+
+85
+00:06:10.550 --> 00:06:14.170
+agora selecionando esse carinha daqui, nós
+
+86
+00:06:15.000 --> 00:06:16.580
+vamos ver que a descrição está lá.
+
+87
+00:06:18.870 --> 00:06:21.190
+Obviamente nós estamos colocando aqui tudo em português,
+
+88
+00:06:21.190 --> 00:06:25.950
+mas poderia ser tudo em inglês até mesmo para ser mais efetivo.
+
+89
+00:06:34.900 --> 00:06:38.080
+Então vemos aqui que ele está no consultor de faturas.
+
+90
+00:06:39.820 --> 00:06:45.350
+Agora, criando uma nova sessão, quero cancelar minha assinatura.
+
+91
+00:06:47.850 --> 00:06:50.170
+Ele já transferiu para o consultor de assinaturas.
+
+92
+00:06:53.310 --> 00:06:54.750
+E aqui já é um problema,
+
+93
+00:06:54.830 --> 00:06:58.450
+porque ele está pedindo o número do cliente ou e-mail cadastrado.
+
+94
+00:06:58.610 --> 00:07:03.910
+E nós tínhamos feito uma mudança de pedir o
+
+95
+00:07:05.280 --> 00:07:07.340
+ID do cliente dentro
+
+96
+00:07:08.240 --> 00:07:12.000
+do subagente de faturas. Então, deveria estar aqui também.
+
+97
+00:07:13.320 --> 00:07:17.860
+A gente já viu ali que abre... brecha para a interpretação.
+
+98
+00:07:20.930 --> 00:07:27.410
+E obviamente abre brecha para a interpretação dado o modelo que nós temos.
+
+99
+00:07:28.170 --> 00:07:34.610
+Você pode usar outro modelo e ele já inferir por conta da documentação da tool,
+
+100
+00:07:34.750 --> 00:07:40.450
+porque ele vai acabar vendo que tem ali o ID do cliente.
+
+101
+00:07:40.470 --> 00:07:44.270
+Tem a documentação, ele já poderia não falar ali de e-mail.
+
+102
+00:07:44.430 --> 00:07:48.470
+Então, quero cancelar minha assinatura.
+
+103
+00:07:53.930 --> 00:07:56.830
+Pronto. Então, agora sim ele pediu correto.
+
+104
+00:07:56.890 --> 00:07:59.690
+Ele está pedindo a ID do cliente e a senha de autenticação.
+
+105
+00:08:01.080 --> 00:08:06.240
+Aquilo que nós tínhamos criado. Então, senha secreta.
+
+106
+00:08:08.600 --> 00:08:10.580
+Vai pedir a confirmação.
+
+107
+00:08:13.000 --> 00:08:16.730
+Pronto. Então, aqui nós temos esse subagente,
+
+108
+00:08:16.730 --> 00:08:21.210
+mas agora vamos fazer um outro experimento. Porque,
+
+109
+00:08:21.310 --> 00:08:25.920
+e se eu falar que eu quero listar as minhas faturas? Veja só.
+
+110
+00:08:26.470 --> 00:08:30.280
+Vou listar as minhas faturas.
+
+111
+00:08:36.400 --> 00:08:41.580
+Vê que ele faz o transfer para o consultor de faturas.
+
+112
+00:08:43.130 --> 00:08:44.430
+Isso aqui é interessante,
+
+113
+00:08:44.670 --> 00:08:50.980
+porque marcando e verificando a request, veja
+
+114
+00:08:51.910 --> 00:08:56.360
+que eu sou o consultor de assinaturas. Então,
+
+115
+00:08:56.400 --> 00:08:59.540
+ele passa o operador da conta e
+
+116
+00:09:01.140 --> 00:09:03.500
+passa o consultor de faturas entre os dois.
+
+117
+00:09:03.970 --> 00:09:07.630
+Um é o coordenador responsável por ajudar o cliente a gerenciar sua conta,
+
+118
+00:09:07.750 --> 00:09:11.830
+incluindo faturas e assinaturas. E dado também o histórico que já foi feito,
+
+119
+00:09:11.890 --> 00:09:16.870
+porque nós vamos ter dentro de Contents muitas mensagens,
+
+120
+00:09:16.870 --> 00:09:19.230
+começa desde lá do quero cancelar,
+
+121
+00:09:19.230 --> 00:09:25.490
+mas tudo isso é passado para a LLM. Se a gente for olhar em Tracing, quando
+
+122
+00:09:26.160 --> 00:09:29.240
+faz aqui a chamada, tudo está sendo juntado.
+
+123
+00:09:36.830 --> 00:09:40.500
+Então ele passa... O operador da conta é o consultor de faturas,
+
+124
+00:09:40.520 --> 00:09:42.680
+então ele decidiu, olha,
+
+125
+00:09:42.780 --> 00:09:46.560
+faz aí o transfer to agent já para o consultor de faturas.
+
+126
+00:09:46.600 --> 00:09:48.840
+Não precisaria acionar o operador da conta.
+
+127
+00:09:50.140 --> 00:09:53.380
+Nós conseguimos fazer um controle mais
+
+128
+00:09:54.120 --> 00:10:00.100
+específico de obrigar os subagentes a
+
+129
+00:10:00.100 --> 00:10:02.900
+não transferirem para os seus irmãos.
+
+130
+00:10:04.040 --> 00:10:08.220
+Ou até podemos proibir dele transferir para o coordenador.
+
+131
+00:10:08.320 --> 00:10:09.680
+Existem essas configurações.
+
+132
+00:10:10.370 --> 00:10:15.850
+Mas da forma que está aqui, o AutoFlow vai tomar a decisão mais eficiente.
+
+133
+00:10:16.190 --> 00:10:21.470
+Porque passando o System Prompt da forma que foi, a
+
+134
+00:10:22.360 --> 00:10:26.380
+tendência, como não é determinístico, nós não sabemos,
+
+135
+00:10:26.460 --> 00:10:29.640
+mas a tendência é que ele dê preferência para esse cara,
+
+136
+00:10:29.640 --> 00:10:32.380
+porque a gente falou que é especialista em faturas.
+
+137
+00:10:32.480 --> 00:10:34.520
+Isso aqui vai ter um peso tremendo.
+
+138
+00:10:36.910 --> 00:10:38.550
+Então, essa
+
+139
+00:10:39.250 --> 00:10:41.330
+definição que nós estamos aqui no momento...
+
+140
+00:10:41.610 --> 00:10:44.410
+É a definição mais básica recomendada
+
+141
+00:10:44.410 --> 00:10:49.070
+para que nós trabalhemos com os subagentes.
+
+142
+00:10:49.130 --> 00:10:54.280
+Uma descrição numa frase que demonstre as capacidades
+
+143
+00:10:54.280 --> 00:10:56.440
+e não o que tem que ser feito.
+
+144
+00:10:56.800 --> 00:11:00.490
+Ela não briga com o System Prompt.
+
+145
+00:11:01.140 --> 00:11:03.540
+Ela é usada apenas para delegação.
+

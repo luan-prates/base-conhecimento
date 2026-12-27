@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:02.170
+Olá pessoal, tudo bem?
+
+2
+00:00:02.210 --> 00:00:06.830
+No vídeo anterior, a gente falou sobre categorias de ferramentas de observabilidade, tá?
+
+3
+00:00:07.610 --> 00:00:10.540
+Agora... Quando a gente começa a medir tokens,
+
+4
+00:00:10.700 --> 00:00:13.040
+modelo, latência, quantidade de chamadas,
+
+5
+00:00:13.060 --> 00:00:14.260
+custo e tudo mais,
+
+6
+00:00:14.480 --> 00:00:20.800
+a nossa primeira reação vai ser criar dashboards. Isso ajuda muito,
+
+7
+00:00:20.980 --> 00:00:25.480
+mas um dashboard sozinho não impede uma aplicação de gastar demais,
+
+8
+00:00:25.780 --> 00:00:29.760
+chamar o modelo errado ou permitir que uma feature consuma
+
+9
+00:00:29.760 --> 00:00:33.460
+muito mais do que ela deveria no final das contas.
+
+10
+00:00:33.560 --> 00:00:39.160
+E é aqui que entra a governança operacional. Então vamos lá,
+
+11
+00:00:39.200 --> 00:00:42.640
+a governança operacional é transformar aquilo que
+
+12
+00:00:42.640 --> 00:00:45.900
+a arquitetura decidiu em regras executáveis.
+
+13
+00:00:46.080 --> 00:00:48.460
+Não é só olhar o que aconteceu depois,
+
+14
+00:00:48.640 --> 00:00:50.320
+é definir limites antes,
+
+15
+00:00:50.420 --> 00:00:55.480
+acompanhar durante e reagir quando algo sai ali do esperado.
+
+16
+00:00:55.710 --> 00:01:00.590
+Em aplicações com IA, o custo precisa ser tratado como parte da arquitetura.
+
+17
+00:01:00.650 --> 00:01:04.050
+E isso acontece porque cada decisão técnica pode
+
+18
+00:01:04.050 --> 00:01:06.870
+afetar diretamente o valor da requisição.
+
+19
+00:01:06.970 --> 00:01:09.290
+Se o aumento do contexto enviado ao modelo,
+
+20
+00:01:09.550 --> 00:01:14.170
+o aumento de tokens de entrada, acaba acontecendo tudo isso.
+
+21
+00:01:14.350 --> 00:01:18.530
+Se eu deixo o modelo responder, inclusive, sei lá, texto muito longo,
+
+22
+00:01:18.730 --> 00:01:22.150
+a gente começa também a ter aumento no token de saída.
+
+23
+00:01:22.330 --> 00:01:24.410
+Então, se eu adiciono uma query planner,
+
+24
+00:01:24.650 --> 00:01:27.610
+um re-ranking na chamada final, talvez eu tenha, sei lá,
+
+25
+00:01:27.650 --> 00:01:30.550
+três chamadas no modelo dentro de uma única interação.
+
+26
+00:01:30.690 --> 00:01:35.130
+Se um agente entra em loop, o custo pode crescer sem o usuário perceber.
+
+27
+00:01:35.570 --> 00:01:41.370
+Então, a pergunta não é apenas quanto essa chamada custou. Na realidade,
+
+28
+00:01:41.390 --> 00:01:46.110
+a pergunta melhor é: essa chamada deveria poder custar isso?
+
+29
+00:01:46.450 --> 00:01:48.610
+E essa diferença é importante.
+
+30
+00:01:49.210 --> 00:01:53.450
+Por quê? Se eu tenho uma feature simples, como classificar uma mensagem,
+
+31
+00:01:53.490 --> 00:02:00.430
+talvez ela não possua, vamos dizer, ela não vai precisar utilizar um modelo caro.
+
+32
+00:02:00.590 --> 00:02:02.430
+Se eu tenho uma feature crítica,
+
+33
+00:02:02.430 --> 00:02:04.950
+como gerar um relatório importante para um cliente em enterprise,
+
+34
+00:02:05.250 --> 00:02:08.130
+talvez um modelo mais caro, nesse caso, faz sentido.
+
+35
+00:02:08.410 --> 00:02:13.870
+Se eu tiver um tenant em um plano gratuito, talvez ele tenha um orçamento menor.
+
+36
+00:02:14.330 --> 00:02:18.050
+Se eu tenho um cliente corporativo, talvez o orçamento seja maior,
+
+37
+00:02:18.230 --> 00:02:23.570
+mas ainda assim precisa de limite. E isso nos leva a budget.
+
+38
+00:02:24.050 --> 00:02:30.270
+Budget pode ser por tenant, por usuário, por feature, por modelo ou por período.
+
+39
+00:02:30.430 --> 00:02:34.330
+Por exemplo, um tenant pode ter um limite mensal de custo.
+
+40
+00:02:34.510 --> 00:02:37.970
+Uma feature pode ter um limite máximo por requisição.
+
+41
+00:02:38.010 --> 00:02:41.830
+Um modelo pode ser permitido apenas em certos fluxos.
+
+42
+00:02:41.870 --> 00:02:44.950
+Um usuário pode ter limite de chamadas por minuto.
+
+43
+00:02:45.030 --> 00:02:49.150
+Uma geração pode ter limite de output de tokens. Então,
+
+44
+00:02:49.210 --> 00:02:54.590
+essas regras ajudam a gente a evitar surpresa. Mas o ponto não é só bloquear.
+
+45
+00:02:54.870 --> 00:02:58.350
+Às vezes a aplicação pode degradar o comportamento.
+
+46
+00:02:58.410 --> 00:03:02.910
+Se o budget está perto do limite, ela pode usar um modelo mais barato.
+
+47
+00:03:02.930 --> 00:03:07.270
+Se o contexto está grande demais, ela pode reduzir a quantidade de chunks.
+
+48
+00:03:07.570 --> 00:03:12.410
+Se a ferramenta externa está lenta, ela pode retornar uma resposta parcial.
+
+49
+00:03:12.830 --> 00:03:15.610
+Se o modelo premium não está autorizado, por exemplo,
+
+50
+00:03:15.630 --> 00:03:17.490
+pode cair para um fluxo mais simples.
+
+51
+00:03:17.690 --> 00:03:21.790
+Então, isso é chamado de degraded mode. Então,
+
+52
+00:03:21.830 --> 00:03:24.150
+ao invés de a aplicação simplesmente falhar,
+
+53
+00:03:24.230 --> 00:03:28.290
+ela opera num modo mais limitado, mas controlado.
+
+54
+00:03:28.430 --> 00:03:34.010
+O outro ponto é o allow list de modelos. Em uma arquitetura mais madura,
+
+55
+00:03:34.050 --> 00:03:39.990
+o código não deve poder chamar qualquer modelo porque alguém mudou uma variável.
+
+56
+00:03:40.270 --> 00:03:43.010
+A aplicação pode ter uma política dizendo quais
+
+57
+00:03:43.010 --> 00:03:46.290
+são os modelos permitidos para cada feature.
+
+58
+00:03:46.510 --> 00:03:50.870
+Por exemplo, o reg de suporte usa um modelo específico,
+
+59
+00:03:50.870 --> 00:03:55.530
+a classificação usa outro. Uma análise mais pesada pode usar um terceiro modelo,
+
+60
+00:03:55.790 --> 00:03:58.490
+mas apenas para determinados tenants.
+
+61
+00:03:58.810 --> 00:04:05.290
+E isso evita que o custo e comportamento virem decisões espalhadas ali no código.
+
+62
+00:04:05.570 --> 00:04:09.500
+Também vale pensar em limites por etapa. Em um reg,
+
+63
+00:04:09.700 --> 00:04:13.060
+talvez o query planner tenha um custo aceitável,
+
+64
+00:04:13.060 --> 00:04:17.140
+o re-rank outro, a geração final no outro. Num agente,
+
+65
+00:04:17.140 --> 00:04:20.900
+talvez exista um limite máximo de passos. Numa tool calling,
+
+66
+00:04:21.000 --> 00:04:26.300
+talvez a gente tenha um limite de retries. Numa geração de relatório,
+
+67
+00:04:26.360 --> 00:04:31.440
+talvez exista um limite de tempo ou necessidade de rodar isso de forma assíncrona.
+
+68
+00:04:31.990 --> 00:04:35.030
+Percebe que a governança não é uma planilha financeira.
+
+69
+00:04:35.070 --> 00:04:39.690
+Ela é um controle realmente operacional do comportamento da aplicação.
+
+70
+00:04:39.850 --> 00:04:43.330
+E é aqui que a observabilidade entra como base.
+
+71
+00:04:43.670 --> 00:04:47.370
+Sem telemetria, você não sabe quanto cada feature custa.
+
+72
+00:04:47.390 --> 00:04:50.890
+Sem tokens, você não entende consumo. Sem o request ID,
+
+73
+00:04:51.070 --> 00:04:53.870
+você não investiga uma execução específica.
+
+74
+00:04:53.870 --> 00:04:59.010
+Sem o modelo usado, você não compara o comportamento. E sem tenant e sem feature,
+
+75
+00:04:59.190 --> 00:05:02.860
+você não sabe... Quem gerou o custo? Sem traces,
+
+76
+00:05:02.980 --> 00:05:05.900
+você não sabe em qual etapa aquele custo apareceu.
+
+77
+00:05:06.020 --> 00:05:10.720
+Mas depois de medir, no final das contas, você precisa agir.
+
+78
+00:05:10.880 --> 00:05:15.860
+A arquitetura precisa responder perguntas como quando bloquear,
+
+79
+00:05:15.920 --> 00:05:20.400
+quando reduzir, quando trocar o modelo, quando exigir aprovação,
+
+80
+00:05:20.480 --> 00:05:23.220
+quando registrar um alerta, quando avisar o usuário,
+
+81
+00:05:23.260 --> 00:05:26.680
+quando adicionar fallback, quando desligar temporariamente uma feature.
+
+82
+00:05:27.190 --> 00:05:31.090
+No nosso projeto, a gente já tem várias informações necessárias para isso.
+
+83
+00:05:31.170 --> 00:05:33.650
+Por exemplo, request ID, os modelos,
+
+84
+00:05:33.650 --> 00:05:39.750
+os tokens, o tempo, o custo estimado, o tenant, a feature, o uso de re-rank,
+
+85
+00:05:39.750 --> 00:05:44.530
+a quantidade de chunks e tudo mais. O próximo passo prático é usar, por exemplo,
+
+86
+00:05:44.550 --> 00:05:48.530
+esses sinais para aplicar política simples. A ideia não é criar um sistema,
+
+87
+00:05:48.670 --> 00:05:49.990
+por exemplo, de billing completo.
+
+88
+00:05:50.390 --> 00:05:55.230
+O objetivo é mostrar o princípio que uma feature de A...
+
+89
+00:05:55.510 --> 00:05:59.410
+deve operar dentro de limites específicos. Então,
+
+90
+00:05:59.450 --> 00:06:04.510
+essa mensagem principal dessa aula é que a observabilidade mostra o que está acontecendo,
+
+91
+00:06:04.710 --> 00:06:07.910
+mas a governança define o que pode acontecer.
+
+92
+00:06:08.230 --> 00:06:09.490
+Em sistemas com IA,
+
+93
+00:06:09.590 --> 00:06:13.410
+essa diferença é fundamental porque o custo, latência e comportamento
+
+94
+00:06:13.410 --> 00:06:16.550
+podem variar muito mais do que uma aplicação tradicional.
+
+95
+00:06:17.030 --> 00:06:19.910
+Então, no próximo vídeo, a gente vai seguir nessa linha.
+

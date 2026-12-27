@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.830 --> 00:00:02.310
+Olá pessoal, tudo bem?
+
+2
+00:00:02.390 --> 00:00:05.850
+No vídeo anterior a gente falou sobre avaliação da resposta final e a gente viu
+
+3
+00:00:05.850 --> 00:00:10.030
+em sistema de A que a gente não basta comparar o texto com o texto,
+
+4
+00:00:10.170 --> 00:00:12.970
+a resposta precisa ser relevante, completa,
+
+5
+00:00:13.090 --> 00:00:16.030
+fundamentada no contexto, clara, quando for o caso,
+
+6
+00:00:16.130 --> 00:00:21.110
+também precisar usar fontes que realmente sustentam o que foi dito. Agora,
+
+7
+00:00:21.170 --> 00:00:22.590
+antes de a gente ir para a prática,
+
+8
+00:00:22.790 --> 00:00:27.690
+a gente precisa entender onde entra uma ferramenta chamada RAGAS.
+
+9
+00:00:28.300 --> 00:00:32.400
+RAGAS é um framework de avaliação para aplicações com IA,
+
+10
+00:00:32.520 --> 00:00:34.520
+com foco muito forte em RAG.
+
+11
+00:00:34.660 --> 00:00:37.400
+A ideia dele é ajudar a transformar algumas
+
+12
+00:00:37.400 --> 00:00:40.760
+dimensões de qualidade em métricas mais executáveis.
+
+13
+00:00:41.100 --> 00:00:44.980
+Em vez de a gente ficar apenas lendo resposta por resposta
+
+14
+00:00:44.980 --> 00:00:47.620
+e dizendo essa ficou boa ou essa ficou ruim,
+
+15
+00:00:47.760 --> 00:00:49.640
+a ferramenta ajuda a gente a medir os
+
+16
+00:00:49.640 --> 00:00:52.500
+aspectos como qualidade do contexto recuperado,
+
+17
+00:00:52.620 --> 00:00:56.860
+fidelidade da resposta ao contexto e relevância da resposta para a pergunta.
+
+18
+00:00:57.580 --> 00:00:58.640
+A documentação, inclusive,
+
+19
+00:00:58.700 --> 00:01:01.680
+atual do RAGAS posiciona as suas métricas
+
+20
+00:01:01.680 --> 00:01:07.120
+como uma forma de medir objetivamente aplicações LLM,
+
+21
+00:01:07.220 --> 00:01:11.260
+incluindo... um RAG e workflows de agentes, tá?
+
+22
+00:01:11.380 --> 00:01:14.520
+Mas é importante entender o papel dele no nosso módulo.
+
+23
+00:01:14.680 --> 00:01:17.400
+RAGAS não substitui teste determinístico.
+
+24
+00:01:17.500 --> 00:01:18.740
+A gente já falou disso.
+
+25
+00:01:18.960 --> 00:01:21.920
+Se eu quero validar se a API retorna hasAnswer, sources, debug,
+
+26
+00:01:22.180 --> 00:01:25.500
+status code, esquema correto, eu não preciso de RAGAS,
+
+27
+00:01:25.500 --> 00:01:27.600
+tá? Isso é contrato de software.
+
+28
+00:01:27.720 --> 00:01:33.480
+Eu testo com PyTest, fake pipelines, test client e acertos objetivos. O RAGAS,
+
+29
+00:01:33.480 --> 00:01:36.060
+ele entra em outra camada. Ele ajuda...
+
+30
+00:01:36.380 --> 00:01:40.040
+Quando a pergunta passa a ser a resposta está bem fundamentada,
+
+31
+00:01:40.080 --> 00:01:43.700
+o contexto recuperado foi útil, a resposta está alinhada com a pergunta,
+
+32
+00:01:43.980 --> 00:01:45.860
+o sistema usou o contexto corretamente,
+
+33
+00:01:46.140 --> 00:01:50.000
+essas perguntas são mais difíceis de validar com um simples acerto.
+
+34
+00:01:50.100 --> 00:01:55.840
+Por exemplo, imagina um usuário que pergunta sobre SLA de P1 no Enterprise.
+
+35
+00:01:56.260 --> 00:01:59.760
+O sistema recupera alguns chunks, monta o contexto, gera a resposta.
+
+36
+00:02:00.140 --> 00:02:04.360
+A gente pode perguntar... Os chunks recuperados realmente eram úteis para responder?
+
+37
+00:02:04.540 --> 00:02:06.360
+A resposta ficou fiel ao contexto?
+
+38
+00:02:06.620 --> 00:02:10.680
+Ela respondeu a pergunta ou só falou genericamente sobre suporte?
+
+39
+00:02:10.860 --> 00:02:14.500
+É esse tipo de avaliação que começa a fazer sentido com o RAGAS.
+
+40
+00:02:14.960 --> 00:02:19.460
+Só que também tem um cuidado. Nem toda métrica serve para todo o dataset.
+
+41
+00:02:19.880 --> 00:02:22.680
+Algumas métricas precisam de uma resposta de referência.
+
+42
+00:02:22.800 --> 00:02:24.960
+Outras conseguem trabalhar usando pergunta,
+
+43
+00:02:25.480 --> 00:02:28.560
+resposta gerada e também contexto recuperado.
+
+44
+00:02:28.760 --> 00:02:31.180
+A documentação do RAGAS, por exemplo, diferenciava...
+
+45
+00:02:31.180 --> 00:02:34.380
+métricas que dependem de referência de métricas
+
+46
+00:02:34.380 --> 00:02:38.460
+que usam resposta gerada e os contextos recuperados.
+
+47
+00:02:38.600 --> 00:02:43.990
+Context Precision pode comparar contexto com uma resposta de referência.
+
+48
+00:02:44.050 --> 00:02:48.650
+Enquanto context e utilization avalia a utilidade do
+
+49
+00:02:48.650 --> 00:02:53.230
+contexto usando a resposta gerada quando não há referência.
+
+50
+00:02:53.330 --> 00:02:55.850
+E isso é muito importante para a nossa prática.
+
+51
+00:02:56.110 --> 00:03:00.970
+No nosso dataset, nós temos perguntas, termos obrigatórios, fontes aceitas,
+
+52
+00:03:01.050 --> 00:03:05.250
+tags e expectativa como should answer e should clarify.
+
+53
+00:03:05.590 --> 00:03:09.770
+Mas a gente ainda não criou uma resposta de referência completa.
+
+54
+00:03:10.490 --> 00:03:11.910
+Para cada caso. Então,
+
+55
+00:03:11.970 --> 00:03:16.150
+não faz sentido inventar uma resposta longa só para encaixar numa métrica.
+
+56
+00:03:16.250 --> 00:03:20.930
+A métrica precisa servir ao objetivo da avaliação e não ao contrário.
+
+57
+00:03:20.990 --> 00:03:22.010
+No nosso caso,
+
+58
+00:03:22.210 --> 00:03:26.630
+a gente vai utilizar a RAGAS para avaliar os casos respondíveis
+
+59
+00:03:26.630 --> 00:03:33.030
+onde o Knowledge Chat realmente produziu a resposta e teve contexto selecionado.
+
+60
+00:03:33.600 --> 00:03:37.940
+Casos negativos, onde o sistema deveria recusar, e casos ambíguos,
+
+61
+00:03:37.940 --> 00:03:42.080
+eles deveriam pedir, no caso, esclarecimento. Então,
+
+62
+00:03:42.120 --> 00:03:44.860
+eles não entram nessa avaliação com RAGAS agora.
+
+63
+00:03:45.120 --> 00:03:49.040
+Eles continuam sendo avaliados por outros mecanismos.
+
+64
+00:03:49.760 --> 00:03:52.980
+Então, repara como as camadas se complementam.
+
+65
+00:03:53.290 --> 00:03:56.330
+Teste de contrato garante que a API se comporta corretamente.
+
+66
+00:03:56.590 --> 00:03:59.810
+Evaluation por componente mostra se o Planner Retrieval e
+
+67
+00:03:59.810 --> 00:04:01.950
+o Reranking estão fazendo a parte deles.
+
+68
+00:04:02.330 --> 00:04:08.030
+RAGAS ajuda a olhar pela qualidade da resposta final em relação ao contexto usado.
+
+69
+00:04:08.130 --> 00:04:09.230
+E mais pra frente,
+
+70
+00:04:09.410 --> 00:04:13.410
+o LLMS Judge vai nos permitir criar uma rubrica própria
+
+71
+00:04:13.410 --> 00:04:19.390
+para critérios que talvez não estejam cobertos diretamente pelas métricas prontas.
+
+72
+00:04:19.630 --> 00:04:24.270
+Uma outra coisa importante é... RAGAS não é observabilidade.
+
+73
+00:04:24.330 --> 00:04:29.110
+O LangFuse ajuda a organizar datasets, experiments, traces e scores.
+
+74
+00:04:29.670 --> 00:04:35.590
+Agora, o RAGAS calcula métricas. Essas duas coisas podem trabalhar juntas,
+
+75
+00:04:35.590 --> 00:04:37.730
+mas elas não têm o mesmo papel.
+
+76
+00:04:38.190 --> 00:04:42.650
+Então, a pergunta arquitetural aqui é, qual ferramenta responde qual pergunta?
+
+77
+00:04:42.970 --> 00:04:44.830
+Se eu quero ver o trace de uma execução,
+
+78
+00:04:45.010 --> 00:04:47.210
+eu olho para ferramentas de observabilidade.
+
+79
+00:04:47.370 --> 00:04:50.590
+Se eu quero experimentos e scores, eu posso usar um LangFuse.
+
+80
+00:04:51.340 --> 00:04:55.000
+Se eu quero medir dimensões específicas de RAG, eu posso usar o RAGAS.
+
+81
+00:04:55.120 --> 00:04:58.440
+Se eu quero validar contrato, eu posso usar teste determinístico.
+
+82
+00:04:58.560 --> 00:05:01.860
+Se eu quero usar uma avaliação semântica customizada,
+
+83
+00:05:02.080 --> 00:05:05.400
+eu posso criar um judge com rubrica. No próximo vídeo,
+
+84
+00:05:05.540 --> 00:05:07.000
+a gente vai colocar isso na prática,
+
+85
+00:05:07.080 --> 00:05:10.820
+a gente vai rodar o nosso Knowledge Chat contra os casos respondíveis,
+
+86
+00:05:10.860 --> 00:05:11.860
+vamos dizer assim, do dataset,
+
+87
+00:05:12.260 --> 00:05:17.040
+coletar pergunta, resposta e também o contexto usado. Então,
+
+88
+00:05:17.180 --> 00:05:22.920
+aplicar métricas do RAGAS para começar a medir a qualidade da resposta final.
+

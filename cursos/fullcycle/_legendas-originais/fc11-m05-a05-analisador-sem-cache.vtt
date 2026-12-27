@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.500
+Bom, pessoal, vamos começar a colocar essas coisas aqui na prática, tá?
+
+2
+00:00:04.580 --> 00:00:08.820
+E para não ficar muito complexo tudo que a gente vai desenvolver aqui,
+
+3
+00:00:08.960 --> 00:00:12.620
+eu vou fazer da forma mais simples possível e eu
+
+4
+00:00:12.620 --> 00:00:15.240
+vou utilizar aqui o Langchain para fazer isso,
+
+5
+00:00:15.340 --> 00:00:16.700
+para facilitar a nossa vida,
+
+6
+00:00:16.720 --> 00:00:20.080
+para fazer chamadas de modelo de IA e coisas desse tipo, tá?
+
+7
+00:00:20.260 --> 00:00:24.760
+Então, somente para a gente entender o nosso problema central,
+
+8
+00:00:24.940 --> 00:00:27.440
+vamos dizer, né? Nós temos o seguinte,
+
+9
+00:00:27.660 --> 00:00:30.260
+a gente quer fazer análise de ticket de suporte.
+
+10
+00:00:30.400 --> 00:00:32.780
+Ou seja, quando cai um novo ticket,
+
+11
+00:00:32.920 --> 00:00:36.220
+a gente tem que, por exemplo, categorizar esse ticket,
+
+12
+00:00:36.300 --> 00:00:39.120
+a gente tem que colocar o nível de confiança,
+
+13
+00:00:39.120 --> 00:00:42.900
+o nível de confiança que a gente tem que aquela categoria é
+
+14
+00:00:42.900 --> 00:00:48.740
+a correta e também o motivo pelo qual a gente acha isso. Então,
+
+15
+00:00:48.780 --> 00:00:53.540
+somente para você entender aqui nesse caso, o que eu tenho aqui? Eu tenho...
+
+16
+00:00:53.760 --> 00:00:57.180
+uma análise de ticket, que é um modelo base aqui do Pai Dente,
+
+17
+00:00:57.260 --> 00:01:00.940
+que isso aqui é detalhe, mas basicamente eu tenho as minhas categorias,
+
+18
+00:01:01.020 --> 00:01:03.540
+o meu nível de confiança e a minha razão.
+
+19
+00:01:04.220 --> 00:01:08.660
+Aqui eu tenho o request, ou seja, a gente tem uma API, ou seja,
+
+20
+00:01:08.660 --> 00:01:11.860
+eu tenho o request onde eu recebo uma mensagem e eu tenho o response,
+
+21
+00:01:11.960 --> 00:01:16.440
+que eu vou retornar o quê? O source, ou seja, de onde que veio essa resposta,
+
+22
+00:01:16.860 --> 00:01:22.360
+a quantidade de chamadas para IA que foram feitas, o tempo que demorou e...
+
+23
+00:01:22.650 --> 00:01:24.710
+o resultado da análise, né?
+
+24
+00:01:24.790 --> 00:01:27.810
+Que é essa nossa análise de ticket que vai trazer a categoria,
+
+25
+00:01:27.810 --> 00:01:30.990
+a confiança, a confiança e a razão aqui pra gente,
+
+26
+00:01:31.090 --> 00:01:35.410
+tá? Aqui também nós temos o nosso prompt, tá? Ou seja...
+
+27
+00:01:35.630 --> 00:01:41.250
+o nosso prompt principal que vai ser colocado para que essa categorização aconteça. Então,
+
+28
+00:01:41.270 --> 00:01:44.750
+aqui eu tenho um system prompt que fala, você é um classificador de tickets de suporte,
+
+29
+00:01:44.910 --> 00:01:48.110
+classifique a mensagem em uma das categorias: Billing,
+
+30
+00:01:48.130 --> 00:01:50.730
+Technical Support, Account Cancellation e Other.
+
+31
+00:01:51.150 --> 00:01:54.790
+Retorne uma confiança entre 0 e 1 e um motivo curto.
+
+32
+00:01:54.850 --> 00:01:56.810
+Não invente categorias fora da lista.
+
+33
+00:01:56.970 --> 00:02:02.010
+E aqui eu tenho a mensagem que estou passando pela minha request.
+
+34
+00:02:02.370 --> 00:02:06.140
+E agora... Aqui, trabalhando com o Langchain, as coisas ficam bem simples.
+
+35
+00:02:06.360 --> 00:02:10.660
+Eu estou inicializando aqui um chat com um modelo,
+
+36
+00:02:10.860 --> 00:02:12.580
+então eu estou passando o nome do modelo,
+
+37
+00:02:12.740 --> 00:02:17.040
+que nesse caso está o GPT-4.1, poderia ser o GPT-5.4, etc.
+
+38
+00:02:17.360 --> 00:02:19.460
+Não interessa, eu coloquei um que é bem rápido aqui.
+
+39
+00:02:20.140 --> 00:02:22.020
+O provedor eu falo que é o OpenAI,
+
+40
+00:02:22.100 --> 00:02:24.540
+a temperatura zero para ele ser realmente bem exato.
+
+41
+00:02:24.860 --> 00:02:26.460
+Lembrando, se eu estou usando o Langchain aqui,
+
+42
+00:02:26.520 --> 00:02:28.760
+eu poderia mudar o provedor que eu quisesse e
+
+43
+00:02:28.760 --> 00:02:32.290
+colocar a chave daquele provedor que iria funcionar. E agora,
+
+44
+00:02:32.430 --> 00:02:37.250
+aqui eu tenho o meu chain, ou seja, o meu encadeamento de chamadas.
+
+45
+00:02:37.330 --> 00:02:39.890
+Então, eu tenho o chain, que é o meu prompt que vai entrar,
+
+46
+00:02:40.050 --> 00:02:45.470
+o meu prompt vai jogar como input a chamada para esse LLM,
+
+47
+00:02:45.650 --> 00:02:51.820
+que vai trazer para a gente como output o resultado.
+
+48
+00:02:52.900 --> 00:02:55.740
+Preenchendo essa análise de ticket, ou seja,
+
+49
+00:02:55.820 --> 00:02:59.060
+preenchendo o resultado dessa nossa classe,
+
+50
+00:02:59.320 --> 00:03:03.280
+ou seja, esse modelo vai ser preenchido. Então, eu pego o meu prompt,
+
+51
+00:03:03.420 --> 00:03:05.940
+Injeto o meu prompt na chamada do LLM e
+
+52
+00:03:05.940 --> 00:03:12.380
+Falo para o meu LLM fazer essa saída estruturada aqui.
+
+53
+00:03:12.860 --> 00:03:16.300
+Aqui eu tenho uma variável global que é AI count,
+
+54
+00:03:16.600 --> 00:03:20.820
+que vai mostrar para mim quantas chamadas eu fiz para a IA.
+
+55
+00:03:21.130 --> 00:03:23.610
+E aqui eu estou chamando o FastAPI,
+
+56
+00:03:23.650 --> 00:03:27.670
+que é para a gente poder trabalhar com o servidor web aqui no Python.
+
+57
+00:03:28.190 --> 00:03:34.310
+Então, eu tenho aqui no final das contas um endpoint que é /tickets /analyze,
+
+58
+00:03:34.590 --> 00:03:39.010
+onde no final das contas o response dele vai
+
+59
+00:03:39.010 --> 00:03:42.430
+ser o nosso ticket response que nós já temos aqui,
+
+60
+00:03:42.550 --> 00:03:45.930
+que é o source, AI call number, o tempo e etc.
+
+61
+00:03:46.330 --> 00:03:48.850
+Então, o que acontece? Ele recebe uma request.
+
+62
+00:03:49.390 --> 00:03:53.130
+E vai retornar a response. Então ele vai ter aqui a nossa contagem global.
+
+63
+00:03:53.270 --> 00:03:55.490
+Da nossa quantidade de chamadas para a IA.
+
+64
+00:03:55.690 --> 00:03:58.250
+E aqui tudo que eu estou fazendo. Eu estou colocando bastante log.
+
+65
+00:03:58.370 --> 00:04:00.350
+Então, às vezes a gente vai ver mais log do que código.
+
+66
+00:04:00.570 --> 00:04:04.230
+Aqui de forma geral. Então aqui eu inicio a contagem de tempo.
+
+67
+00:04:04.470 --> 00:04:10.350
+E aqui eu faço o invoke. Toda vez que você vê o invoke aqui em relação ao LangChain.
+
+68
+00:04:10.730 --> 00:04:13.710
+Significa que aqui eu estou fazendo uma chamada para o modelo.
+
+69
+00:04:13.970 --> 00:04:15.950
+E ele vai fazer o invoke no que?
+
+70
+00:04:16.170 --> 00:04:21.210
+Nessa mensagem. A mensagem que ele recebeu, que é no meu request. Então,
+
+71
+00:04:21.270 --> 00:04:26.770
+esse message aqui é o message que está substituindo aqui o prompt. Então,
+
+72
+00:04:26.950 --> 00:04:30.350
+é esse prompt que vai ser a chamada aqui para o nosso modelo.
+
+73
+00:04:30.810 --> 00:04:33.550
+Feita essa chamada, ele vê quanto tempo ele demorou.
+
+74
+00:04:34.070 --> 00:04:39.890
+A gente soma que houve uma chamada para a IA e a gente coloca aqui no log.
+
+75
+00:04:40.070 --> 00:04:41.090
+IA, o call number,
+
+76
+00:04:41.310 --> 00:04:45.830
+o tempo que demorou e a categoria que ele conseguiu categorizar.
+
+77
+00:04:46.230 --> 00:04:50.710
+E retorna para a gente, então, a nossa response com AI model,
+
+78
+00:04:50.870 --> 00:04:53.870
+falando que a gente chamou o modelo de A, AI call count,
+
+79
+00:04:54.050 --> 00:04:57.430
+o tempo e o resultado que a gente queria. Embaixo aqui,
+
+80
+00:04:57.490 --> 00:04:58.870
+como é um arquivo main.py,
+
+81
+00:04:58.990 --> 00:05:02.310
+eu estou simplesmente subindo o servidor web na porta
+
+82
+00:05:02.310 --> 00:05:05.990
+8000 e com hot reload aqui nesse caso. Então,
+
+83
+00:05:06.130 --> 00:05:09.050
+vamos botar esse cara aqui para rodar somente para a gente ter uma ideia,
+
+84
+00:05:09.230 --> 00:05:14.630
+porque tudo vai variar agora a partir desse programa. Então, eu vou dar um.
+
+85
+00:05:15.100 --> 00:05:19.460
+um python main.py, então aqui o servidor web subiu,
+
+86
+00:05:19.500 --> 00:05:26.420
+para evitar eu ficar dando um curl, trabalhando com código manual de forma geral,
+
+87
+00:05:26.580 --> 00:05:30.380
+eu tenho aqui o meu client.http com uma extensão,
+
+88
+00:05:30.420 --> 00:05:34.540
+então aqui eu já tenho os meus posts prontos, então o primeiro aqui,
+
+89
+00:05:34.600 --> 00:05:37.840
+ele vai aparecer com a mensagem, tenho dúvida sobre cobrança,
+
+90
+00:05:37.880 --> 00:05:41.460
+pode me ajudar? Então, eu vou dar um send request, pum.
+
+91
+00:05:42.250 --> 00:05:46.270
+E agora ele está chamando a IA aqui para mim. Então, teve AI model,
+
+92
+00:05:46.450 --> 00:05:49.530
+uma chamada, o tempo que ele demorou. O resultado é billing,
+
+93
+00:05:49.690 --> 00:05:51.670
+o número de confiança 0.95.
+
+94
+00:05:52.130 --> 00:05:57.410
+E a mensagem menciona dúvidas sobre cobrança que se enquadram na categoria billing.
+
+95
+00:05:57.790 --> 00:06:02.090
+E aqui aparecem os logs que a gente acabou colocando aqui.
+
+96
+00:06:02.350 --> 00:06:06.050
+Beleza? Então, esse vídeo eu só queria mostrar de forma geral.
+
+97
+00:06:06.530 --> 00:06:10.030
+O setup básico para a gente fazer uma chamada para uma IA
+
+98
+00:06:10.030 --> 00:06:12.570
+e perceba que aqui a gente não fez nada de cache.
+
+99
+00:06:12.830 --> 00:06:14.650
+Chamadas totalmente normais.
+
+100
+00:06:14.790 --> 00:06:18.770
+Tanto que se eu rodar de novo a minha segunda chamada exatamente igual,
+
+101
+00:06:18.950 --> 00:06:20.110
+O que vai acontecer?
+
+102
+00:06:21.070 --> 00:06:25.110
+A gente vai, de forma geral, ter uma nova chamada,
+
+103
+00:06:25.150 --> 00:06:28.610
+vai ser exatamente a mesma coisa. Ou seja,
+
+104
+00:06:28.710 --> 00:06:33.050
+não tem nada de cache, nada que vai nos ajudar aqui para a gente.
+
+105
+00:06:33.230 --> 00:06:35.770
+Se eu colocar outra pergunta também...
+
+106
+00:06:36.470 --> 00:06:39.530
+ele vai também processar sem nenhum problema,
+
+107
+00:06:39.790 --> 00:06:42.510
+mas ele muda a categoria agora aqui para cancellation,
+
+108
+00:06:42.630 --> 00:06:46.390
+por exemplo. Então, tem mensagem para o suporte técnico.
+
+109
+00:06:46.470 --> 00:06:48.590
+A gente vai pegar aqui, technical support,
+
+110
+00:06:48.950 --> 00:06:54.250
+então consigo mostrar que ele está conseguindo realmente fazer a categorização. Mensagem de conta,
+
+111
+00:06:54.390 --> 00:06:56.310
+não consigo acessar a minha conta. Então,
+
+112
+00:06:56.330 --> 00:06:58.790
+aqui ele está trazendo que a categoria é account,
+
+113
+00:06:58.970 --> 00:07:02.110
+usuário relata problema para acessar a conta relacionada.
+
+114
+00:07:02.310 --> 00:07:03.310
+Beleza? Então,
+
+115
+00:07:03.370 --> 00:07:07.970
+aqui começa a nossa história para a gente começar a
+
+116
+00:07:07.970 --> 00:07:10.490
+navegar nesse mundo do cache com o IA. Vamos nessa.
+

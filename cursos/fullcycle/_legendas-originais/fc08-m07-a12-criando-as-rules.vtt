@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:19.640
+Nesta aula nós vamos criar as rules do projeto, ou no caso do cloud, as cloud rules que ficam na pasta .cloud barra rules. Eu coloquei aqui como CodeConventions que é um uso que tem sido feito pela comunidade porque
+
+2
+00:00:21.720 --> 00:00:33.290
+O que não seria CodeConventions vai acabar hoje sendo absorvido pelas skills, ou senão vai estar no arquivo Cloud.
+
+3
+00:00:34.000 --> 00:00:59.400
+Mas nós podemos ter outras N coisas também dentro dessas regras. A questão é que elas são mais específicas, porque elas são carregadas através de um match. Você coloca ali um path, que vai ser apenas nos arquivos .ts, então ela só vai atingir esses arquivos. Ou você pode colocar numa pasta específica
+
+4
+00:01:00.090 --> 00:01:19.460
+.ts, então ela só vai atingir aqueles arquivos daquela pasta. Mas, rows também pode ser sempre carregado como o CloudMD. Se você não coloca o frontmatter no arquivo, ele é a mesma coisa do CloudMD, igual.
+
+5
+00:01:20.410 --> 00:01:30.330
+Então, tem projetos que são organizados com o CloudMD e colocam-se regras globais apenas para dar
+
+6
+00:01:30.570 --> 00:01:53.450
+uma diluída na responsabilidade do próprio CloudMD, não só por conta de tamanho, mas para poder ficar fácil de entender, fica mais legível ainda. Então, Rules tem esse comportamento global também. Mas o ponto é que se ela atinge, se a IA está lidando com aqueles arquivos, aquela pasta específica, isso sempre vai ser carregado.
+
+7
+00:01:55.090 --> 00:02:21.220
+Vamos aqui para o projeto, nós vamos criar a pasta .cloud-rows Então se eu crio aqui um xpto.md Se eu não colocar um front mirror com paths, dessa forma, fazendo alguma coisa, é global Então no nosso projeto nós já temos questões globais
+
+8
+00:02:23.570 --> 00:02:48.830
+E questões específicas do NERDJS Project. Qualquer questão de como eu vou montar um controller, como que deve ser a camada de serviço com alguma coisa, vai acabar sempre sendo carregado. Às vezes eu estou lidando apenas com as entidades do projeto ou apenas com os controllers, então ele carrega a rule específica para aqueles arquivos. Isso é legal para reduzir a janela de contexto
+
+9
+00:02:48.830 --> 00:03:11.950
+que vai sendo construído ao longo do tempo. Então, a vantagem de você fazer a rule é tentar reduzir essa janela de contexto. Eu criei algumas Cloud Rules que eu considero essenciais. Elas definem como tem que ser declarada uma variável, como é a separação de camadas, como é o design e a arquitetura no momento que eu estou fazendo a minha implementação.
+
+10
+00:03:12.560 --> 00:03:29.690
+Se você não define isso, ainda mais aqui no Greenfield, ela vai começar a trabalhar de uma forma, em algum momento que ela perdeu a qualidade ou alucinou, ela acrescenta um outro modelo, um outro design, e aí numa terceira vez que você vai trabalhar
+
+11
+00:03:29.690 --> 00:03:52.640
+Ela já começa a misturar as duas coisas, uma hora implementa de modo, uma hora mescla tudo e vai virando uma salada. Então você precisa definir todos esses pormenores de como você precisa, de como você quer que o projeto seja construído. Então eu criei, por exemplo, uma rule de common conventions, ela vai atingir, essa aqui sempre vai ser carregada.
+
+12
+00:03:53.290 --> 00:04:18.170
+Melhor, sempre não, porque ela vai ser carregada apenas para os arquivos TypeScript Eu posso estar trabalhando, às vezes, em alguma coisa na dist e outros arquivos e ela não vai ser carregada Então ela sempre vai ter uma segmentação, mas de modo geral ela vai ser quase sempre carregada Eu tenho um padrão de nomes, então para módulo, para serviço, para controller, para entidade, para DTO, eu tenho um padrão
+
+13
+00:04:20.190 --> 00:04:41.000
+Quero usar sempre o kebab case, que já é o que é usado no nest, mas ele pode alucinar, ele pode não identificar e criar um arquivo com um nome totalmente diferente. No nest se trabalha dessa forma, então vamos definir. Tem a questão de injeção de dependência, que é a forma como ele vai injetar. Eu quero usar via construtor
+
+14
+00:04:41.790 --> 00:05:00.710
+Não quero usar um nil para instanciar um serviço repositório. Isso vai fazer exatamente com que ele sempre registre tudo no módulo do nest. Quero usar o private only por default e o protected para subclasses. É uma forma de colocar ali o modificador
+
+15
+00:05:00.830 --> 00:05:23.910
+aqui na variável. Não quero usar o inject a não ser que eu tenha tokens envolvidos. Isso aqui é uma questão mais técnica. Mas esses detalhes aqui, eles mudam a forma como ela vai programar. Se eu não definisse isso aqui, ela usaria as coisas quando ela achasse que deveria. Async await, eu quero trabalhar com esse padrão, quero colocar a tipagem
+
+16
+00:05:25.040 --> 00:05:38.490
+No TypeScript não quero usar o then e o catch, é muito melhor utilizar esses dois. E quero trabalhar com as constantes, que é algo que organiza valores que vão ser reusados. Mais uma série de outras convenções.
+
+17
+00:05:39.080 --> 00:06:07.700
+Nós colocamos aqui que variáveis e funções tem que ser no estilo QML case, enfim. Para os controllers, então, eu tenho uma regra que vai atingir apenas os controllers. Eles precisam trabalhar com REST, boas práticas, precisam usar de forma adequada os decorators do HTTP, usar decorators de resposta, usar os nomes das rotas no plural, que acaba sendo feito aqui no controller, usar subresources, que é um conceito do REST,
+
+18
+00:06:08.670 --> 00:06:17.710
+em tratamento de erro não quero que ele esconda erros inclusive eu coloquei um exemplo aqui bad
+
+19
+00:06:18.180 --> 00:06:47.110
+eu posso chamar a camada de serviço tem o erro e faço algo deu errado é que eu deixei a oportunidade de fazer o log ou de fazer um troll para uma camada superior e fazer o tratamento que é muito comum a IA quando ela vê que dá o problema ela vai lá e só retorna algo genérico e não faz o tratamento não preciso apenas chamar a linha deixando bem claro que se estourar vai para uma outra camada então isso está descrito aqui
+
+20
+00:06:47.110 --> 00:07:05.890
+Tenho também a parte dos DTOs, que são as requisições que estão chegando, são transformadas nesses objetos de transferência de dados, elas só vão atingir os DTOs, então tem como trabalhar aqui com a biblioteca, como ela vai criar o nome desses DTOs, que vai ser focado por operação, tem aqui a forma
+
+21
+00:07:06.950 --> 00:07:35.930
+até de fazer o nome, porque na convenção padrão eu tenho a forma de nomear, caso até o DTO não tenha, mas aqui eu tenho uma questão específica que poderia ter acrescentado ali de DTO, mas eu quero fazer o nome, ele vai respeitar, mas que tenha createUser, updateVideo, enfim. Tem a parte das entidades, como nós queremos que ele use os decorators do TypeURM, as convenções das colunas, usar o UnicTroll quando tiver campus,
+
+22
+00:07:36.600 --> 00:07:47.010
+que são comumente usados como unic, email, slug, enfim, parte de relacionamentos, tudo isso precisa ser acrescentado, a parte de camadas, aqui já vai atingir
+
+23
+00:07:47.380 --> 00:08:15.570
+Alguns. Quando é controller, quando é guardião, quando é intercepto, pipe, filter. Então eu quero que a regra de negócio fique na camada de serviço. Às vezes ele pode ficar espalhando isso pelo projeto afora. Os controllers tem que estar finos, concisos. Só vão cuidar do HTTP. Coloquei aqui também, pra que não se esconda erros. Ele está aqui embaixo.
+
+24
+00:08:17.240 --> 00:08:41.130
+a parte de erro no caso do... ah, aqui eu estou em layer, do serviço que eu coloquei então aqui eu só coloquei a parte de separação de camadas que eu estava achando que eu estava dentro do arquivo de services então para poder deixar bem claro quando eu estou nesses artefatos interceptor, guardião e etc sempre eu vou apontar para um serviço
+
+25
+00:08:41.130 --> 00:09:10.850
+Como ele tá mostrando aqui, ah, vou pegar o serviço de canal e aí eu vou usar alguma coisa dele, não vou ficar espalhando essas regras de negócio pelo projeto. Aí tem a parte como cria módulo, como lida com serviços, aí que tem aquela questão do erro também igual do controla que é muito comum de acontecer. A parte dos testes. Teste de unidade vai ter esse sufixo, vai usar essas estruturas. Teste de integração, ele
+
+26
+00:09:11.910 --> 00:09:37.530
+vai usar o banco de dados real, vai limpar o banco de dados e os testes end-to-end. Todos esses detalhes que você precisa. Aqui embaixo, precisamos definir que é para usar Factories ou Builders para criar os testDatasObjects. Não pode ter hardcoded nos testes. Precisa usar variáveis ou helpers. Isso que ajuda a reaproveitar as coisas.
+
+27
+00:09:38.390 --> 00:10:04.000
+Coloquei o AAA do TDD, então ele precisa separar os testes sempre, a RAND, ACT e a SEARCH. Se eu não coloco isso aqui, ele vai criar os testes de qualquer forma. Então, são as definições de design, arquitetura, convenções de código e padrão. Tudo você coloca aqui, mas com os mesmos princípios. Coloque, veja muito bem em quais arquivos vai atingir, em quais pastas.
+
+28
+00:10:04.950 --> 00:10:33.860
+para sempre segmentar, isso vai diminuir a janela de contexto e mantenha esses arquivos sempre pequenos e sempre, periodicamente, revise e avalie o resultado que você está tendo. Lembre-se, esses arquivos nunca são perfeitos, talvez eu tenha que acrescentar mais algumas coisas, reduzir ou refatorar. E aqui não tem limite para esses arquivos, até tem o de migração também do TypeScript melhor, do TypeORM para ele criar
+
+29
+00:10:35.040 --> 00:11:04.860
+as migrations para o Postgres. Então tem aqui como que ele vai lidar com as migrações, ele nunca vai editar uma migração recém-criada, vai criar uma nova. Como nós estamos no monorepo, então é importante colocar esses prefixos, mas se você estiver num projeto comum, você coloca apenas common conventions ou standard ou coding, tem tantas formas de nomear, aí você coloca os nomes mais simples, mas isso aqui define
+
+30
+00:11:04.860 --> 00:11:20.820
+Isso aqui não é no momento que você está planejando, é mais no momento na hora que ele vai fazer a execução. Ele vai usar algumas ideias que estão aqui, mas na hora que ele vai executar ele vai olhar tudo isso e vai seguir as regras conforme você colocou.
+

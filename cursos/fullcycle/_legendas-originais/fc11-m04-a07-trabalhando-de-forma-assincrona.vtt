@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:01.260 --> 00:00:04.720
+Bom pessoal, e agora a gente está aqui no nosso último exemplo.
+
+2
+00:00:04.880 --> 00:00:08.740
+Então o primeiro exemplo que a gente teve é fluxo síncrono,
+
+3
+00:00:08.740 --> 00:00:12.660
+onde a mensagem é bloqueante. Segundo exemplo é streaming,
+
+4
+00:00:12.860 --> 00:00:14.680
+que é o que a gente viu agora há pouco.
+
+5
+00:00:15.080 --> 00:00:20.240
+E agora a parte assíncrona. Então a parte assíncrona, nesse caso,
+
+6
+00:00:20.400 --> 00:00:22.720
+como é que ela vai funcionar de forma geral?
+
+7
+00:00:23.100 --> 00:00:26.700
+Eu vou ter um endpoint que eu chamei de Full Analysis.
+
+8
+00:00:27.280 --> 00:00:31.280
+O que esse endpoint faz? Ele manda o request inicial,
+
+9
+00:00:31.680 --> 00:00:34.300
+tá? Quando ele mandar o request inicial,
+
+10
+00:00:34.540 --> 00:00:41.160
+o que vai acontecer? A gente vai ter aqui um jobs.createJob,
+
+11
+00:00:41.200 --> 00:00:44.240
+aqui para que você, olha aqui, jobs.createJob.
+
+12
+00:00:44.280 --> 00:00:48.260
+Se eu for no meu jobs.py, você vai ver que o createJob,
+
+13
+00:00:48.320 --> 00:00:51.380
+basicamente, ele vai gerar um ID ali para mim,
+
+14
+00:00:51.460 --> 00:00:57.580
+tá? E ele vai retornar isso aqui para mim, um cara aqui com status pending, aqui.
+
+15
+00:00:58.090 --> 00:01:04.870
+Beleza? Basicamente é isso. Eu tenho um getJob, que vai retornar basicamente o job,
+
+16
+00:01:05.010 --> 00:01:09.050
+ou não vai retornar nada caso não exista. Eu tenho markProcessing,
+
+17
+00:01:09.250 --> 00:01:12.510
+ou seja, se tiver em processamento. Eu tenho markComplete,
+
+18
+00:01:12.730 --> 00:01:14.650
+para dizer se ele foi completado.
+
+19
+00:01:14.730 --> 00:01:18.050
+E eu tenho um markFailed, caso tenha dado algum erro.
+
+20
+00:01:18.170 --> 00:01:19.990
+Então, esse jobs.py, basicamente,
+
+21
+00:01:19.990 --> 00:01:23.370
+ele fica mudando o status e tem o createJob inicial,
+
+22
+00:01:23.710 --> 00:01:28.950
+que é somente para criar e a gente... ter o ID do nosso job aí de forma geral.
+
+23
+00:01:29.210 --> 00:01:35.870
+Então, quando eu estou aqui no meu Full Analysis,
+
+24
+00:01:36.170 --> 00:01:40.410
+o que vai acontecer é que ele vai dar um createJob
+
+25
+00:01:40.410 --> 00:01:46.750
+e aqui eu vou utilizar um background.addTask aqui no meu Python, certo?
+
+26
+00:01:47.110 --> 00:01:50.750
+Onde eu vou dar aqui para ele processar o job aqui para mim,
+
+27
+00:01:50.850 --> 00:01:54.230
+que é exatamente essa função que vai fazer o quê?
+
+28
+00:01:54.990 --> 00:01:59.390
+Vai marcar o cara como processando, vai chamar o meu client da IA,
+
+29
+00:01:59.530 --> 00:02:02.140
+e assim que esse client terminar,
+
+30
+00:02:02.420 --> 00:02:07.180
+ele vai marcar como completo, caso o contrário, ele vai marcar como falhou.
+
+31
+00:02:07.300 --> 00:02:12.680
+Então, na prática, o que vai acontecer? Quando eu executar o meu Full Analysis,
+
+32
+00:02:12.980 --> 00:02:19.640
+ele vai criar o job, e por padrão, nesse caso, o job já inicia ali como pending.
+
+33
+00:02:20.680 --> 00:02:24.550
+Quando... começa a processar, a gente marca ele como processing,
+
+34
+00:02:24.550 --> 00:02:27.490
+e depois, quando ele termina aqui,
+
+35
+00:02:27.610 --> 00:02:29.350
+a gente marca ele como completo. Então,
+
+36
+00:02:29.370 --> 00:02:35.690
+eu tenho esses status onde eu consigo acompanhar. O ponto principal aqui é que,
+
+37
+00:02:35.790 --> 00:02:38.850
+quando eu rodo um Full Analysis, no final das contas,
+
+38
+00:02:38.910 --> 00:02:43.410
+eu só tenho um createJob e ele só vai me retornar um jobID como pending.
+
+39
+00:02:43.830 --> 00:02:46.930
+Fora isso, tudo vai acontecer via background.
+
+40
+00:02:47.640 --> 00:02:49.580
+E quando eu falo background aqui, galera,
+
+41
+00:02:49.660 --> 00:02:53.260
+eu dei um exemplo muito simples que vai rodar em background aqui no Python, né?
+
+42
+00:02:53.340 --> 00:02:55.840
+Mas o rodar em background ou de forma síncrona,
+
+43
+00:02:55.840 --> 00:03:00.040
+pode ser colocar isso dentro de um Redis, pode ser colocar no RabbitMQ,
+
+44
+00:03:00.260 --> 00:03:03.120
+pode ser jogar isso para um Kafka, não interessa.
+
+45
+00:03:03.140 --> 00:03:05.420
+O ponto é que esse negócio, ele vai rodar...
+
+46
+00:03:05.790 --> 00:03:10.770
+fora da minha thread principal para não ficar segurando o meu servidor HTTP.
+
+47
+00:03:11.090 --> 00:03:15.890
+E quando tudo fica pronto, aí sim a gente vai poder pegar o resultado.
+
+48
+00:03:16.590 --> 00:03:21.330
+Deixa eu subir aqui o servidor. Então,
+
+49
+00:03:21.350 --> 00:03:26.060
+vou colocar aqui python main.py.
+
+50
+00:03:26.760 --> 00:03:32.320
+Está rodando, certo? E agora eu tenho aquele meu HTTP.
+
+51
+00:03:33.230 --> 00:03:34.390
+Cadê meu arquivo?
+
+52
+00:03:35.010 --> 00:03:38.350
+Requests .http. E aqui no final, o que eu fiz?
+
+53
+00:03:38.510 --> 00:03:40.830
+Eu fiz para ele trabalhar com uma variável,
+
+54
+00:03:40.890 --> 00:03:44.310
+tá? Então, o que acontece aqui no meio da história?
+
+55
+00:03:44.730 --> 00:03:51.390
+Eu dou um request onde ele vai criar um job, tá? E o resultado desse job, né?
+
+56
+00:03:51.630 --> 00:03:56.260
+Aqui ele vai gerar uma variável. E aqui eu tenho outro request com um get,
+
+57
+00:03:56.460 --> 00:03:57.600
+que é o get jobs,
+
+58
+00:03:57.720 --> 00:04:02.520
+onde eu vou passar o ID do job criado para eu ver... a resposta dele. Então,
+
+59
+00:04:02.560 --> 00:04:05.800
+se você olhar aqui, eu tenho o getJobs,
+
+60
+00:04:05.820 --> 00:04:09.700
+onde eu passo o ID, onde eu consulto aqui, na realidade,
+
+61
+00:04:09.980 --> 00:04:13.700
+o status do job que eu tenho agora, nesse momento.
+
+62
+00:04:14.000 --> 00:04:17.300
+Então, basicamente, é isso que acaba acontecendo. Então,
+
+63
+00:04:17.420 --> 00:04:19.820
+deixa eu voltar aqui para o meu request .http.
+
+64
+00:04:20.060 --> 00:04:23.690
+Vou mandar meu request aqui para esse meu cara.
+
+65
+00:04:25.240 --> 00:04:28.260
+E ele está acontecendo o mesmo esquema que estava acontecendo naquela hora.
+
+66
+00:04:28.810 --> 00:04:34.970
+Deixa eu dar um request. Eu acho que é Ctrl+Tab que eu aperto pra ele aparecer
+
+67
+00:04:36.060 --> 00:04:40.660
+pra mim aquela bendita janelinha aqui pra gente conseguir olhar o resultado. Pera aí.
+
+68
+00:04:42.020 --> 00:04:44.180
+Bom, pessoal, coloquei do jeito que eu não queria muito,
+
+69
+00:04:44.320 --> 00:04:46.400
+mas foi aqui, tá vendo? Então eu vou clicar aqui Send.
+
+70
+00:04:47.220 --> 00:04:52.200
+E aqui ele trouxe a request como pending. Se eu clicar aqui no Send Request agora,
+
+71
+00:04:52.280 --> 00:04:55.560
+você vai ver que eu já tenho esse cara como Completed.
+
+72
+00:04:55.600 --> 00:04:59.040
+E é o mesmo cara, tá vendo? Então eu vou dar um Send.
+
+73
+00:04:59.780 --> 00:05:05.680
+Depois, em seguida, um send request e aqui eu tenho esse cara aqui como completed.
+
+74
+00:05:05.860 --> 00:05:08.160
+Então, essa que é, vamos dizer assim,
+
+75
+00:05:08.320 --> 00:05:12.520
+a ideia principal de como que a gente consegue trabalhar com ele.
+
+76
+00:05:12.560 --> 00:05:16.420
+Porque uma vez que eu mando a request, ele vai criar o meu job ID.
+
+77
+00:05:16.720 --> 00:05:20.900
+E ele ficou como um pending. Quando eu dou um send request aqui nesse momento...
+
+78
+00:05:21.170 --> 00:05:22.430
+Ele já está dando como completed,
+
+79
+00:05:22.670 --> 00:05:27.110
+mas ele poderia estar dando como processing, por exemplo. É que como é muito rápido,
+
+80
+00:05:27.290 --> 00:05:31.130
+né? Então, nesse caso, eu não consigo nem ver o intermediário.
+
+81
+00:05:31.150 --> 00:05:35.790
+Mas, de forma geral, é isso que acontece. Então, essa minha chamada inicial,
+
+82
+00:05:36.070 --> 00:05:40.290
+ela não ficou bloqueando absolutamente nada. Ela só gerou e retornou um ID para mim.
+
+83
+00:05:40.370 --> 00:05:43.650
+E a partir desse ID, agora eu faço meio que...
+
+84
+00:05:44.080 --> 00:05:47.520
+as consultas que eu quero, e daí conforme de tempo em tempo,
+
+85
+00:05:47.520 --> 00:05:50.720
+quando está completo, aí eu posso escolher para o usuário final o que eu vou fazer.
+
+86
+00:05:50.860 --> 00:05:51.940
+Se eu vou mandar um e-mail,
+
+87
+00:05:52.040 --> 00:05:54.260
+que eu vou abrir um alerta na janela dele,
+
+88
+00:05:54.520 --> 00:05:57.380
+enquanto fica rodando em background, se eu vou mandar uma push notification,
+
+89
+00:05:58.020 --> 00:05:59.460
+aí a história é outra.
+
+90
+00:05:59.560 --> 00:06:01.820
+O grande ponto é que a gente trabalhou com o IA
+
+91
+00:06:01.820 --> 00:06:05.600
+e ela não impediu que o cliente final continuasse utilizando.
+
+92
+00:06:05.920 --> 00:06:07.860
+Basicamente o que a gente já está acostumado a
+
+93
+00:06:07.860 --> 00:06:10.320
+fazer quando a gente tem operações pesadas,
+
+94
+00:06:10.320 --> 00:06:12.740
+mas a diferença agora é que a IA está aí no meio,
+
+95
+00:06:12.800 --> 00:06:17.560
+mas... É basicamente a mesma coisa. Fechou? Então, é isso aí.
+
