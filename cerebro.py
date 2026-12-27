@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Favo, base de conhecimento dos cursos: busca local e páginas por tema.
+"""Base de conhecimento dos cursos: busca local e páginas por tema.
 
   python3 cerebro.py buscar "como funciona rag com pgvector"   [--curso unipds] [--n 8]
   python3 cerebro.py indexar     refaz o índice e as páginas de tema (depois de mudar ou incluir um curso)
@@ -83,7 +83,7 @@ def indexar():
         (R/'temas'/f'{k}.md').write_text('\n'.join(L)+'\n',encoding='utf8')
         nf=R/'notas'/f'{k}.md'
         if not nf.exists(): nf.write_text(f"---\ntipo: nota\ntema: {json.dumps(d['nome'],ensure_ascii=False)}\n---\n\n# {d['nome']} — minhas notas\n\n[Aulas deste tema](../temas/{k}.md)\n\n## Em uma frase\n\n## O que aprendi\n\n## Dúvidas\n\n## Onde usei\n",encoding='utf8')
-    L=['# Favo\n','Conhecimento dos cursos, organizado por tema.\n','## Cursos\n']+[f"- [{x['nome']}]({x['pasta']}/{x['indice']}) — {x['origem']}, {tot[x['sigla']]} itens" for x in cursos]
+    L=['# Base de conhecimento\n','Conhecimento dos cursos, organizado por tema.\n','## Cursos\n']+[f"- [{x['nome']}]({x['pasta']}/{x['indice']}) — {x['origem']}, {tot[x['sigla']]} itens" for x in cursos]
     g=None
     L.append('\n## Temas\n')
     for k,d in temas.items():

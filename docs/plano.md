@@ -1,4 +1,4 @@
-# Plano do Favo
+# Plano da base de conhecimento
 
 Objetivo: reunir o conhecimento de cursos de várias plataformas, que entram ao longo do tempo, e poder consultar com fonte.
 

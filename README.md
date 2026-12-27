@@ -1,4 +1,4 @@
-# Favo
+# Base de conhecimento
 
 Segundo cérebro de conhecimento técnico: reúne os cursos por tema, com busca e fonte.
 
