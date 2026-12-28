@@ -195,3 +195,7 @@ Mais 31 aulas: use a busca.
 **Comece por estas:**
 
 - [Pipeline multiagente sequencial](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 0 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

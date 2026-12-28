@@ -195,3 +195,7 @@ Mais 268 aulas: use a busca.
 
 - [O agente no WhatsApp com o WAHA](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a07-o-agente-no-whatsapp-com-o-waha.md) — Seu Agente no WhatsApp Hoje, 13:45, 22 menções
 - [A Duda na VPS](../cursos/asimov/as10-seu-agente-de-atendimento-24h/m01-curso-completo/as10-m01-a05-a-duda-na-vps.md) — Seu Agente de Atendimento 24h, 08:16, 5 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

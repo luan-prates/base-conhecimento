@@ -96,3 +96,7 @@ Nenhuma aula com foco neste tema.
 - [Como customizar o seu agente](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a08-como-customizar-o-seu-agente.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 03:33, 2 menções
 - [Como eu criei a interface](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a02-como-eu-criei-a-interface.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 12:58, 1 menções
 - [Criando uma interface de alto nível do zero](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a05-criando-uma-interface-de-alto-nivel-do-zero.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 18:01, 1 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

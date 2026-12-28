@@ -112,3 +112,20 @@ Nenhuma aula com foco neste tema.
 - [Dando vida ao nosso Jarvis](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a06-dando-vida-ao-nosso-jarvis.md) — Jarvis - seu agente pessoal com Claude Code (projeto), 07:21, 5 menções
 - [Criando mocks da tela](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a03-criando-mocks-da-tela.md) — Langclean - Um agente de limpeza do computador (projeto), 15:51, 10 menções
 - [Monolito com prompt embutido](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a03-monolito-com-prompt-embutido.md) — Agente de Curadoria de Noticias (projeto), 09:42, 5 menções
+
+## Asimov Academy — 9 aulas
+
+**Comece por estas:**
+
+- [A skill de $1000](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md) — O Método para Criar Designs Absurdos com IA, 09:12, 12 menções
+- [A skill img-to-html](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a07-a-skill-img-to-html.md) — O Método para Criar Designs Absurdos com IA, 04:44, 5 menções
+- [Dominando a prática do slide perfeito](../cursos/asimov-designer/ad11-fundamentos-de-slides-com-ia/m03-modulo-3/ad11-m03-a01-dominando-a-pratica-do-slide-perfeito.md) — Fundamentos de Slides com IA, 11:13, 23 menções
+- [Saindo do zero com o GPT 6 Astra](../cursos/asimov-designer/ad07-dominando-elementos-3d/m01-curso-completo/ad07-m01-a03-saindo-do-zero-com-o-gpt-6-astra.md) — Dominando Elementos 3D, 06:52, 16 menções
+- [Entendendo o público-alvo](../cursos/asimov-designer/ad11-fundamentos-de-slides-com-ia/m01-modulo-1/ad11-m01-a02-entendendo-o-publico-alvo.md) — Fundamentos de Slides com IA, 03:45, 8 menções
+- [Definindo a mensagem de cada slide](../cursos/asimov-designer/ad11-fundamentos-de-slides-com-ia/m01-modulo-1/ad11-m01-a04-definindo-a-mensagem-de-cada-slide.md) — Fundamentos de Slides com IA, 05:05, 8 menções
+- [Escolhendo a representação visual](../cursos/asimov-designer/ad11-fundamentos-de-slides-com-ia/m02-modulo-2/ad11-m02-a01-escolhendo-a-representacao-visual.md) — Fundamentos de Slides com IA, 06:58, 8 menções
+- [Montando o roteiro do slide](../cursos/asimov-designer/ad11-fundamentos-de-slides-com-ia/m01-modulo-1/ad11-m01-a03-montando-o-roteiro-do-slide.md) — Fundamentos de Slides com IA, 06:18, 6 menções
+
+**Também falam do tema:**
+
+- [O método para criar designs absurdos com IA](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) — O Método para Criar Designs Absurdos com IA, 11:23, 5 menções

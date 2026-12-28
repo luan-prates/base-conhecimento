@@ -95,3 +95,7 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Quarta etapa – O Supervised Fine-Tuning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a05-quarta-etapa-o-supervised-fine-tuning.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 08:50, 3 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

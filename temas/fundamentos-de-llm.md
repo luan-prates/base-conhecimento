@@ -215,3 +215,7 @@ Mais 4 aulas: use a busca.
 - [Rodando o Moondreeam3](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a06-rodando-o-moondreeam3.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 15:08, 8 menções
 - [Adicionando conhecimento externo ao agente com RAG](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a09-adicionando-conhecimento-externo-ao-agente-com-rag.md) — Criando Agentes com Agno, 26:30, 8 menções
 - [Um pouco de história](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a02-um-pouco-de-historia.md) — Fundamentos da IA Generativa, 20:32, 9 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

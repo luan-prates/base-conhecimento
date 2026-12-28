@@ -107,3 +107,7 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Desafio – entrevista](../cursos/asimov/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a07-desafio-entrevista.md) — Aprendendo Python: Conceitos Básicos, 10:12, 0 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

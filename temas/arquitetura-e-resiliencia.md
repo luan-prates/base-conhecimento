@@ -214,3 +214,7 @@ Mais 111 aulas: use a busca.
 - [Arquitetura do Projeto](../cursos/asimov/as27-filmpro-agente-para-recomendacao-de-filmes/m01-agente-de-recomendacoes-de-filmes/as27-m01-a02-arquitetura-do-projeto.md) — FilmPro - Agente para Recomendação de Filmes (projeto), 05:03, 5 menções
 - [Um pouco de história](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a02-um-pouco-de-historia.md) — Fundamentos da IA Generativa, 20:32, 18 menções
 - [Sistemas multi-agentes](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a10-sistemas-multi-agentes.md) — Criando Agentes com Agno, 27:45, 11 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -99,3 +99,7 @@ Nenhuma aula com foco neste tema.
 - [A Classe Agent](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a04-a-classe-agent.md) — Criando Sistemas Agenticos com Langchain, 10:01, 6 menções
 - [Trabalhando com Modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a01-trabalhando-com-modelos.md) — Criando Sistemas Agenticos com Langchain, 11:57, 4 menções
 - [Implementando nosso primeiro agente com ReAct](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m02-modulo-2/as16-m02-a03-implementando-nosso-primeiro-agente-com-react.md) — Criando Sistemas Agenticos com Langchain, 12:45, 2 menções
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

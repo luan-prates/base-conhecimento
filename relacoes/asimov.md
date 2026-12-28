@@ -12,6 +12,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Comece por aqui - Criando seu Time de Agentes no Claude
 
 - [O que você vai construir](../cursos/asimov/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a01-o-que-voce-vai-construir.md)
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 29%
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 28%
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 24%
 - [Agentes x Assistentes](../cursos/asimov/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a02-agentes-x-assistentes.md)
   - fullcycle: [Conclusão](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m06-final/fc10-m06-a03-conclusao.md) — Desenvolvimento de Agentes com IA, 32%
@@ -22,28 +24,28 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 44%
   - fullcycle: [Artefatos do Claude Code que vamos usar](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a04-artefatos-do-claude-code-que-vamos-usar.md) — Desenvolvimento de Software e Aplicações com IA, 43%
 - [Instalação e planos](../cursos/asimov/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a04-instalacao-e-planos.md)
-  - fullcycle: [Instalacao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a02-instalacao.md) — Nivelamento: Claude Code, 34%
+  - fullcycle: [Instalacao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a02-instalacao.md) — Nivelamento: Claude Code, 35%
   - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 25%
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 25%
 - [Como a trilha funciona](../cursos/asimov/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a06-como-a-trilha-funciona.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 59%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 49%
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 28%
-  - unipds: [ENTENDENDO SKILLS](../cursos/unipds/d03-model-context-protocol-mcp/m03/d03-m03-a02-entendendo-skills.md) — Model Context Protocol (MCP), 26%
-  - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 25%
 
 ## Seus 3 Primeiros Agentes em 30 Minutos
 
 - [Primeiros passos no Claude Code](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a02-primeiros-passos-no-claude-code.md)
-  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 57%
+  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 56%
   - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 38%
   - fullcycle: [Artefatos do Claude Code que vamos usar](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a04-artefatos-do-claude-code-que-vamos-usar.md) — Desenvolvimento de Software e Aplicações com IA, 37%
 - [Nossa primeira automação – organizando o computador](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a03-nossa-primeira-automacao-organizando-o-computador.md)
-  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 39%
+  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 38%
   - fullcycle: [Artefatos do Claude Code que vamos usar](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a04-artefatos-do-claude-code-que-vamos-usar.md) — Desenvolvimento de Software e Aplicações com IA, 27%
   - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 24%
 - [Criando nossa primeira skill](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a06-criando-nossa-primeira-skill.md)
   - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 61%
   - fullcycle: [Criando nossa primeira skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a17-criando-nossa-primeira-skill.md) — Desenvolvimento de Software e Aplicações com IA, 59%
-  - fullcycle: [Primeira skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a05-primeira-skill.md) — IA Labs, 59%
+  - fullcycle: [Primeira skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a05-primeira-skill.md) — IA Labs, 58%
 
 ## Abrindo meu Setup Pessoal de Agentes no Claude
 
@@ -68,8 +70,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Skills em workflows](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a08-skills-em-workflows.md) — Desenvolvimento de Software e Aplicações com IA, 32%
 - [Criando uma interface de alto nível do zero](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a05-criando-uma-interface-de-alto-nivel-do-zero.md)
   - fullcycle: [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 24%
-  - unipds: [DO PROTÓTIPO NO CLAUDE DESIGN À SKILL FRONTEND-DESIGN](../cursos/unipds/d11-projeto-integrador-capstone-project/m04/d11-m04-a01-do-prototipo-no-claude-design-a-skill-frontend.md) — Projeto Integrador – Capstone Project, 21%
-  - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 21%
+  - asimov-designer: [A skill de $1000](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md) — O Método para Criar Designs Absurdos com IA, 24%
+  - asimov-designer: [A skill img-to-html](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a07-a-skill-img-to-html.md) — O Método para Criar Designs Absurdos com IA, 23%
 - [Dando vida ao nosso Jarvis](../cursos/asimov/as04-jarvis-seu-agente-pessoal-com-claude-code/m01-projeto-completo/as04-m01-a06-dando-vida-ao-nosso-jarvis.md)
   - unipds: [ENTENDENDO SKILLS](../cursos/unipds/d03-model-context-protocol-mcp/m03/d03-m03-a02-entendendo-skills.md) — Model Context Protocol (MCP), 26%
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 25%
@@ -88,18 +90,17 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Apresentação](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a01-apresentacao.md)
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 23%
 - [Um pouco de história](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a02-um-pouco-de-historia.md)
-  - fullcycle: [História da IA, o início](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m03-gen-ia/fc05-m03-a04-historia-da-ia-o-inicio.md) — Fundamentos de IA Generativa, 22%
+  - fullcycle: [História da IA, o início](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m03-gen-ia/fc05-m03-a04-historia-da-ia-o-inicio.md) — Fundamentos de IA Generativa, 21%
   - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 21%
-  - fullcycle: [Revisão pt.1](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a01-revisao-pt-1.md) — Fundamentos de IA Generativa, 20%
 - [Entendendo a lógica das LLMs](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a03-entendendo-a-logica-das-llms.md)
-  - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 34%
+  - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 35%
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 23%
 - [Explorando diferentes modelos](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a06-explorando-diferentes-modelos.md)
   - unipds: [VANTAGENS E DESVANTAGENS DE MODELOS ABERTOS E FECHADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a01-vantagens-e-desvantagens-de-modelos-abertos-e.md) — Fundamentos de IA e LLMs para Programadores, 25%
   - fullcycle: [Modelos e settings](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a06-modelos-e-settings.md) — Nivelamento: Claude Code, 22%
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 20%
 - [Janela de contexto](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a08-janela-de-contexto.md)
-  - fullcycle: [Janela de contexto vs parâmetros](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a04-janela-de-contexto-vs-parametros.md) — Prompt Engineering, 59%
+  - fullcycle: [Janela de contexto vs parâmetros](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a04-janela-de-contexto-vs-parametros.md) — Prompt Engineering, 60%
   - fullcycle: [Gestão da janela de contexto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a17-gestao-da-janela-de-contexto.md) — Desenvolvimento de Software e Aplicações com IA, 52%
   - fullcycle: [Iniciando com sumarização](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a05-iniciando-com-sumarizacao.md) — Nivelamento: Introdução ao LangChain, 39%
 - [Alucinação (e como evitá-las?)](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a10-alucinacao-e-como-evita-las.md)
@@ -107,21 +108,21 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Estratégias alucinação](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a18-estrategias-alucinacao.md) — Fundamentos de IA Generativa, 21%
 - [Skills, MCPs e nosso primeiro agente](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a11-skills-mcps-e-nosso-primeiro-agente.md)
   - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 48%
-  - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 47%
   - fullcycle: [Os problemas que as Skills resolvem](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a02-os-problemas-que-as-skills-resolvem.md) — Desenvolvimento de Software e Aplicações com IA, 47%
+  - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 47%
 
 ## Hermes Agent
 
 - [Entendendo a estrutura do Hermes Agent](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a02-entendendo-a-estrutura-do-hermes-agent.md)
   - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
-  - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 25%
+  - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 24%
   - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 24%
 - [Instalando e configurando o seu agente](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a03-instalando-e-configurando-o-seu-agente.md)
   - fullcycle3: [Instalando WSL 2 do zero](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a04-instalando-wsl-2-do-zero.md) — Docker, 21%
 - [Skills e Cron: ensinando o Hermes a agir](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a05-skills-e-cron-ensinando-o-hermes-a-agir.md)
   - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 42%
   - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 42%
-  - fullcycle: [Finalizando](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a19-finalizando.md) — IA Labs, 40%
+  - fullcycle: [Skills oficiais da Anthropic](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a06-skills-oficiais-da-anthropic.md) — Desenvolvimento de Software e Aplicações com IA, 40%
 - [MCPs: conectando o Hermes ao mundo](../cursos/asimov/as07-hermes-agent/m01-modulo-1/as07-m01-a06-mcps-conectando-o-hermes-ao-mundo.md)
   - fullcycle: [Criando servidor MCP com Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a11-criando-servidor-mcp-com-skill.md) — Desenvolvimento de Software e Aplicações com IA, 25%
   - fullcycle: [Skill com MCP](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a17-skill-com-mcp.md) — IA Labs, 25%
@@ -133,8 +134,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 ## Comece por Aqui - Agentes de Atendimento Humanizado
 
+- [Bem-vindo à trilha](../cursos/asimov/as08-comece-por-aqui-agentes-de-atendimento/m01-curso-completo/as08-m01-a01-bem-vindo-a-trilha.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 50%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 50%
 - [Por onde ir](../cursos/asimov/as08-comece-por-aqui-agentes-de-atendimento/m01-curso-completo/as08-m01-a02-por-onde-ir.md)
-  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 34%
+  - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 33%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 27%
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 25%
 
 ## Seu Agente no WhatsApp Hoje
 
@@ -146,17 +152,18 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [O esqueleto do projeto e o PydanticAI](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a04-o-esqueleto-do-projeto-e-o-pydanticai.md)
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 30%
   - fullcycle: [Executando Agente na prática](../cursos/fullcycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a05-executando-agente-na-pratica.md) — Prompt Engineering, 22%
-  - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 22%
+  - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 21%
 - [A memória do agente](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a05-a-memoria-do-agente.md)
   - unipds: [MEMÓRIA EPISÓDICA PARA NOSSO AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m04/d04-m04-a01-memoria-episodica-para-nosso-agente.md) — Criação de Agentes Autônomos, 28%
   - fullcycle: [Primeiro execução personalizada de um agente](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a02-primeiro-execucao-personalizada-de-um-agente.md) — Desenvolvimento de Agentes com IA, 24%
   - fullcycle: [Agente Mode Chat](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a06-agente-mode-chat.md) — Desenvolvimento de Agentes com IA, 24%
 - [O agente no WhatsApp com o WAHA](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a07-o-agente-no-whatsapp-com-o-waha.md)
+  - asimov-designer: [Preparando o link para o WhatsApp e as redes sociais](../cursos/asimov-designer/ad04-construindo-sites-profissionais-com-astro/m05-preparando-o-site-para-aparecer-no/ad04-m05-a02-preparando-o-link-para-o-whatsapp-e-as-redes.md) — Construindo sites profissionais com Astro, 27%
   - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 21%
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 20%
 - [Áudio, imagem e documento](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a09-audio-imagem-e-documento.md)
   - unipds: [MODELOS MULTIMODAIS (TEXTO, IMAGEM, ÁUDIO, VÍDEO)](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m07/d02-m07-a01-modelos-multimodais-texto-imagem-audio-video.md) — APIs de IA Generativa e Prompt Engineering, 42%
-  - fullcycle3: [Criando a entidade jpa de audio video media](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a03-criando-a-entidade-jpa-de-audio-video-media.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 27%
+  - fullcycle3: [Criando a entidade jpa de audio video media](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m24-infrastructure-de-video/f330-m24-a03-criando-a-entidade-jpa-de-audio-video-media.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 26%
   - fullcycle3: [Criando objeto de valor para abstrair arquivos audio visuais](../cursos/fullcycle3/f344-admin-catalogo-de-video-codeflix-typescript/m19-video-entidade/f344-m19-a08-criando-objeto-de-valor-para-abstrair-arquivos.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
 
 ## Seu Agente de Atendimento 24h
@@ -173,15 +180,27 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Introdução](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a01-introducao.md)
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 29%
 - [Base de conhecimento: FAQ ou RAG](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a02-base-de-conhecimento-faq-ou-rag.md)
-  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 62%
+  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 63%
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 62%
-  - fullcycle: [Checklist arquitetural de RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a35-checklist-arquitetural-de-rag.md) — Arquitetura na Era da IA, 59%
+  - fullcycle: [Checklist arquitetural de RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a35-checklist-arquitetural-de-rag.md) — Arquitetura na Era da IA, 60%
 - [Exemplos no prompt](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a04-exemplos-no-prompt.md)
   - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 31%
   - fullcycle4: [Zero Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a02-zero-shot.md) — {Bônus} Prompt Engineering para Devs, 29%
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 24%
 - [Retomando o atendimento](../cursos/asimov/as11-seu-agente-conhece-tudo-sobre-seu-negocio/m01-curso-completo/as11-m01-a06-retomando-o-atendimento.md)
   - fullcycle: [Agentool e integração ao atendimento ao grafo](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m05-workflows/fc10-m05-a07-agentool-e-integracao-ao-atendimento-ao-grafo.md) — Desenvolvimento de Agentes com IA, 21%
+
+## Comece por aqui - Trilha Aplicações inteligente com IA
+
+- [Apresentação – Trilha Aplicações Inteligentes com IA](../cursos/asimov/as12-comece-por-aqui-trilha-aplicacoes/m01-curso-completo/as12-m01-a01-apresentacao-trilha-aplicacoes-inteligentes-com-ia.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 54%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 51%
+- [O que é a Trilha Aplicações Inteligentes com IA?](../cursos/asimov/as12-comece-por-aqui-trilha-aplicacoes/m01-curso-completo/as12-m01-a02-o-que-e-a-trilha-aplicacoes-inteligentes-com-ia.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 64%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 54%
+- [Como a Trilha Aplicações Inteligentes com IA está organizada?](../cursos/asimov/as12-comece-por-aqui-trilha-aplicacoes/m01-curso-completo/as12-m01-a03-como-a-trilha-aplicacoes-inteligentes-com-ia-esta.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 47%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 41%
 
 ## Pensando como um Programador (usando Python e IA)
 
@@ -192,46 +211,49 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Boas vindas ao módulo de vídeos parte mais legal do curso](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m20-entidade-video/f338-m20-a01-boas-vindas-ao-modulo-de-videos-parte-mais-legal.md) — Admin catalogo de vídeo - Codeflix - PHP, 22%
   - fullcycle4: [Considerações finais](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m06-comparacoes-e-extensoes-do-padrao-mvc/f415-m06-a03-consideracoes-finais.md) — Arquitetura em camadas e MVC, 21%
 - [E os próximos passos?](../cursos/asimov/as13-pensando-como-um-programador-usando-python-e/m03-primeiros-projetos-usando-ia/as13-m03-a05-e-os-proximos-passos.md)
+  - asimov-designer: [Introdução: Por que você precisa de uma ferramenta melhor que HTML puro](../cursos/asimov-designer/ad04-construindo-sites-profissionais-com-astro/m01-uma-nova-forma-de-criar-sites/ad04-m01-a01-introducao-por-que-voce-precisa-de-uma-ferramenta.md) — Construindo sites profissionais com Astro, 24%
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 22%
-  - fullcycle: [Entendendo arquitetura básica](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a04-entendendo-arquitetura-basica.md) — Nivelamento: Introdução ao LangChain, 20%
 
 ## Coder Toolbox - Conceitos essenciais para programar com IA
 
 - [Apresentação do Curso](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m01-modulo-1-preparando-sua-maquina-para/as14-m01-a01-apresentacao-do-curso.md)
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 29%
 - [Setup inicial do Cursor e rodando nosso primeiro script](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m01-modulo-1-preparando-sua-maquina-para/as14-m01-a02-setup-inicial-do-cursor-e-rodando-nosso-primeiro.md)
-  - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 26%
+  - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 25%
+  - asimov-designer: [Antigravity (e outras ferramentas para AI)](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a04-antigravity-e-outras-ferramentas-para-ai.md) — O Método para Criar Designs Absurdos com IA, 22%
   - fullcycle: [Instalacao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a02-instalacao.md) — Nivelamento: Claude Code, 22%
-  - unipds: [HISTÓRIA E VISÃO GERAL DO CURSOR, COMPARANDO VSCODE, WINDSURF E CURSOR](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a01-historia-e-visao-geral-do-cursor-comparando.md) — Fundamentos de IA e LLMs para Programadores, 20%
 - [Versionamento de projetos com Git](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m01-modulo-1-preparando-sua-maquina-para/as14-m01-a07-versionamento-de-projetos-com-git.md)
+  - asimov-designer: [Git](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m01-principios-e-ferramentas-fundamentais/ad03-m01-a05-git.md) — Construindo sites estáticos de alto nível com IA, 36%
   - fullcycle: [Versionamento de prompts](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a01-versionamento-de-prompts.md) — Prompt Engineering, 20%
 - [Apresentação do módulo](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a01-apresentacao-do-modulo.md)
   - fullcycle3: [Boas-vindas ao módulo de ci](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m39-ci/f338-m39-a01-boas-vindas-ao-modulo-de-ci.md) — Admin catalogo de vídeo - Codeflix - PHP, 61%
   - fullcycle3: [Boas vindas ao módulo de vídeos parte mais legal do curso](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m20-entidade-video/f338-m20-a01-boas-vindas-ao-modulo-de-videos-parte-mais-legal.md) — Admin catalogo de vídeo - Codeflix - PHP, 50%
   - fullcycle3: [Introdução ao módulo](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a01-introducao-ao-modulo.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 43%
 - [Configurando o Cursor com OpenRouter](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a02-configurando-o-cursor-com-openrouter.md)
-  - unipds: [HISTÓRIA E VISÃO GERAL DO CURSOR, COMPARANDO VSCODE, WINDSURF E CURSOR](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a01-historia-e-visao-geral-do-cursor-comparando.md) — Fundamentos de IA e LLMs para Programadores, 25%
+  - unipds: [HISTÓRIA E VISÃO GERAL DO CURSOR, COMPARANDO VSCODE, WINDSURF E CURSOR](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a01-historia-e-visao-geral-do-cursor-comparando.md) — Fundamentos de IA e LLMs para Programadores, 24%
   - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 24%
   - unipds: [COMO USAR OPENROUTER PARA ORQUESTRAR VÁRIOS MODELOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a03-como-usar-openrouter-para-orquestrar-varios.md) — Fundamentos de IA e LLMs para Programadores, 24%
 - [Criando o Frontend](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a06-criando-o-frontend.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 23%
-  - fullcycle: [Design System e AGENTS.md](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a09-design-system-e-agents-md.md) — Desenvolvimento em modo agente, 22%
-  - fullcycle: [Criando regras do design system](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+  - asimov-designer: [Aplicando o DS](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a04-aplicando-o-ds.md) — O Método para Criar Designs Absurdos com IA, 30%
+  - asimov-designer: [Criando DSs](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a02-criando-dss.md) — Construindo sites estáticos de alto nível com IA, 26%
+  - asimov-designer: [A base para o design system](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md) — O Método para Criar Designs Absurdos com IA, 24%
 - [Deploy (compartilhando nosso projeto com o mundo)](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a08-deploy-compartilhando-nosso-projeto-com-o-mundo.md)
   - fullcycle3: [Env Deploy](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m03-integrando-api-e-components/f331-m03-a15-env-deploy.md) — Portal do usuário - Codeflix - React.js (Front-end), 23%
-  - fullcycle: [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 20%
+  - asimov-designer: [Preparando o projeto para o Deploy](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m03-como-compartilhar-nosso-site-com-o-mundo/ad03-m03-a01-preparando-o-projeto-para-o-deploy.md) — Construindo sites estáticos de alto nível com IA, 22%
+  - asimov-designer: [Compartilhando o site com o mundo](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m03-como-compartilhar-nosso-site-com-o-mundo/ad03-m03-a02-compartilhando-o-site-com-o-mundo.md) — Construindo sites estáticos de alto nível com IA, 20%
 
 ## Masterclass Criando Interfaces Absurdas com IA
 
 - [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 22%
-  - unipds: [DO PROTÓTIPO NO CLAUDE DESIGN À SKILL FRONTEND-DESIGN](../cursos/unipds/d11-projeto-integrador-capstone-project/m04/d11-m04-a01-do-prototipo-no-claude-design-a-skill-frontend.md) — Projeto Integrador – Capstone Project, 21%
-  - fullcycle: [Desenvolvimento com IA na Prática SDD, Skills, Workflows e Loops](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 21%
+  - asimov-designer: [O método para criar designs absurdos com IA](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) — O Método para Criar Designs Absurdos com IA, 39%
+  - asimov-designer: [Criando DSs](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a02-criando-dss.md) — Construindo sites estáticos de alto nível com IA, 37%
+  - asimov-designer: [A skill de $1000](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md) — O Método para Criar Designs Absurdos com IA, 32%
 
 ## Criando Sistemas Agenticos com Langchain
 
 - [Apresentação](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a01-apresentacao.md)
   - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 24%
+  - asimov-designer: [Introdução](../cursos/asimov-designer/ad13-slide-do-espaco-com-three-js-projeto/m01-projeto-completo/ad13-m01-a01-introducao.md) — Slide do Espaço com Three.js (projeto), 20%
 - [Agente Modelo + Harness](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a02-agente-modelo-harness.md)
   - fullcycle: [O que é Agent Harness](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a02-o-que-e-agent-harness.md) — Desenvolvimento em modo agente, 28%
   - fullcycle: [User Harness](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a04-user-harness.md) — Desenvolvimento em modo agente, 24%
@@ -242,11 +264,11 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Introdução a memória](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m06-gerenciamento-de-memoria/fc18-m06-a01-introducao-a-memoria.md) — Nivelamento: Introdução ao LangChain, 25%
   - unipds: [MEMÓRIA EPISÓDICA PARA NOSSO AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m04/d04-m04-a01-memoria-episodica-para-nosso-agente.md) — Criação de Agentes Autônomos, 22%
 - [O System Prompt](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a06-o-system-prompt.md)
-  - fullcycle: [System vs User Prompt](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a07-system-vs-user-prompt.md) — Prompt Engineering, 40%
+  - fullcycle: [System vs User Prompt](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a07-system-vs-user-prompt.md) — Prompt Engineering, 41%
   - fullcycle: [Prompt Caching na prática](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a24-prompt-caching-na-pratica.md) — Arquitetura na Era da IA, 37%
   - fullcycle: [Definição de Instruções e Modelos](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a06-definicao-de-instrucoes-e-modelos.md) — Desenvolvimento de Agentes com IA, 33%
 - [Usar ou não frameworks de AI? Porque Langchain?](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a07-usar-ou-nao-frameworks-de-ai-porque-langchain.md)
-  - fullcycle: [Introdução ao LangChain](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a01-introducao-ao-langchain.md) — Nivelamento: Introdução ao LangChain, 53%
+  - fullcycle: [Introdução ao LangChain](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a01-introducao-ao-langchain.md) — Nivelamento: Introdução ao LangChain, 54%
   - unipds: [INTRODUÇÃO AO LANGCHAIN.JS - PIPES, FLUXOS CONDICIONAIS E GERADOR DE APPS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a01-introducao-ao-langchain-js-pipes-fluxos.md) — APIs de IA Generativa e Prompt Engineering, 37%
   - fullcycle: [Entendendo arquitetura básica](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a04-entendendo-arquitetura-basica.md) — Nivelamento: Introdução ao LangChain, 37%
 - [Custo dos modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a08-custo-dos-modelos.md)
@@ -279,17 +301,27 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Criando mocks da tela](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a03-criando-mocks-da-tela.md)
   - fullcycle: [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 22%
   - fullcycle: [Criando nossa primeira skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a17-criando-nossa-primeira-skill.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+  - asimov-designer: [A skill img-to-html](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a07-a-skill-img-to-html.md) — O Método para Criar Designs Absurdos com IA, 21%
 - [Desenvolvendo o agente no backend](../cursos/asimov/as17-langclean-um-agente-de-limpeza-do-computador/m01-projeto-completo/as17-m01-a05-desenvolvendo-o-agente-no-backend.md)
   - fullcycle: [Introdução ao LangChain](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a01-introducao-ao-langchain.md) — Nivelamento: Introdução ao LangChain, 35%
   - fullcycle: [Desenvolvendo Agente](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a03-desenvolvendo-agente.md) — Nivelamento: Introdução ao LangChain, 29%
   - fullcycle: [Criando o agente simples de triagem](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a22-criando-o-agente-simples-de-triagem.md) — Arquitetura na Era da IA, 28%
 
+## Comece por aqui - Aplicações IA com Python
+
+- [Apresentação da Trilha – Aplicações AI com Python](../cursos/asimov/as18-comece-por-aqui-aplicacoes-ia-com-python/m01-curso-completo/as18-m01-a01-apresentacao-da-trilha-aplicacoes-ai-com-python.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 55%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 53%
+- [Como esta trilha está organizada – Aplicações IA com Python](../cursos/asimov/as18-comece-por-aqui-aplicacoes-ia-com-python/m01-curso-completo/as18-m01-a02-como-esta-trilha-esta-organizada-aplicacoes-ia.md)
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 59%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 52%
+
 ## Por dentro das LLMs - como funcionam modelos como o ChatGPT?
 
 - [O que você vai aprender neste curso?](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m01-conhecendo-as-llms/as19-m01-a01-o-que-voce-vai-aprender-neste-curso.md)
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 35%
-  - fullcycle4: [Boas Vindas ao Curso de Mysql](../cursos/fullcycle4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a01-boas-vindas-ao-curso-de-mysql.md) — MySQL, 22%
-  - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 20%
+  - asimov-designer: [Comece por aqui – Trilha criando experiências 3D com IA](../cursos/asimov-designer/ad06-comece-por-aqui-trilha-criando-experiencias/m01-comece-por-aqui/ad06-m01-a01-comece-por-aqui-trilha-criando-experiencias-3d.md) — Comece por aqui - Trilha criando experiências 3D com IA, 25%
+  - asimov-designer: [Comece por aqui – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 24%
 - [Transformers e LLMs](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m01-conhecendo-as-llms/as19-m01-a02-transformers-e-llms.md)
   - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 32%
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 24%
@@ -304,7 +336,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Quarta etapa – O Supervised Fine-Tuning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a05-quarta-etapa-o-supervised-fine-tuning.md)
   - fullcycle: [Fine Tuning supervisionado](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 42%
   - fullcycle: [RLHF](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a15-rlhf.md) — Fundamentos de IA Generativa, 32%
-  - unipds: [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-1)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a01-quando-fazer-fine-tuning-decision-framework-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 31%
+  - unipds: [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-1)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a01-quando-fazer-fine-tuning-decision-framework-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 32%
 - [Lidando com Alucinações e usando Ferramentas](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m03-aprimorando-uma-llm/as19-m03-a01-lidando-com-alucinacoes-e-usando-ferramentas.md)
   - fullcycle: [Fine Tuning supervisionado](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 28%
   - fullcycle: [Explorando soluções](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a09-explorando-solucoes.md) — Fundamentos de IA Generativa, 23%
@@ -318,6 +350,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 - [Boas-vindas](../cursos/asimov/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a01-boas-vindas.md)
   - fullcycle: [A habilidade de delegar](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a01-a-habilidade-de-delegar.md) — Liderança e Trabalho em Equipe, 22%
+- [Asimov Academy: nossos princípios](../cursos/asimov/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a02-asimov-academy-nossos-principios.md)
+  - asimov-designer: [Apresentação – Trilha AI Designer](../cursos/asimov-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a01-apresentacao-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 38%
 - [O que é uma linguagem de programação](../cursos/asimov/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a03-o-que-e-uma-linguagem-de-programacao.md)
   - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 24%
 - [Como tirar suas dúvidas?](../cursos/asimov/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a05-como-tirar-suas-duvidas.md)
@@ -328,8 +362,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - unipds: [ALGORITMOS GENÉTICOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m05/d01-m05-a01-algoritmos-geneticos.md) — Fundamentos de IA e LLMs para Programadores, 23%
   - fullcycle4: [Algoritmos de balanceamento](../cursos/fullcycle4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a04-algoritmos-de-balanceamento.md) — Api Gateway, 22%
 - [Elementos básicos da programação](../cursos/asimov/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a05-elementos-basicos-da-programacao.md)
-  - fullcycle3: [Elementos táticos](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m01-introducao/f319-m01-a03-elementos-taticos.md) — DDD: Modelagem Tática e Patterns, 23%
-  - fullcycle3: [Elementos táticos de um contexto de eventos](../cursos/fullcycle3/f325-eda-event-driven-architecture/m03-manipulando-evento/f325-m03-a01-elementos-taticos-de-um-contexto-de-eventos.md) — EDA - Event Driven Architecture, 20%
+  - fullcycle3: [Elementos táticos](../cursos/fullcycle3/f319-ddd-modelagem-tatica-e-patterns/m01-introducao/f319-m01-a03-elementos-taticos.md) — DDD: Modelagem Tática e Patterns, 22%
 - [Operadores](../cursos/asimov/as20-introducao-a-logica-de-programacao/m03-variaveis-operadores-e-estruturas/as20-m03-a02-operadores.md)
   - fullcycle4: [Operadores de Comparação](../cursos/fullcycle4/f427-mysql/m04-dml/f427-m04-a05-operadores-de-comparacao.md) — MySQL, 42%
   - fullcycle4: [Operadores](../cursos/fullcycle4/f426-postgresql-para-desenvolvedores/m02-avancando/f426-m02-a13-operadores.md) — PostgreSQL para desenvolvedores, 41%
@@ -368,7 +401,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Criando seu Setup para Programação Python
 
 - [O que você vai aprender](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m01-introducao-ao-curso/as22-m01-a01-o-que-voce-vai-aprender.md)
-  - fullcycle: [Como Aprender na Era da IA](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a03-como-aprender-na-era-da-ia.md) — Desenvolvimento de Agentes com IA, 23%
+  - fullcycle: [Como Aprender na Era da IA](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a03-como-aprender-na-era-da-ia.md) — Desenvolvimento de Agentes com IA, 22%
 - [O que é um terminal](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m01-introducao-ao-curso/as22-m01-a02-o-que-e-um-terminal.md)
   - fullcycle3: [Dicas truques com WSL 2 e Windows Terminal](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a08-dicas-truques-com-wsl-2-e-windows-terminal.md) — Docker, 24%
 - [O terminal do Windows](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a01-o-terminal-do-windows.md)
@@ -377,7 +410,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle4: [Build com windows](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a07-build-com-windows.md) — Docker para produção, 30%
 - [Instalando Python no Windows](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a02-instalando-python-no-windows.md)
   - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 26%
-  - fullcycle: [Configurando ambiente de desenvolvimento](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a01-configurando-ambiente-de-desenvolvimento.md) — Nivelamento: Introdução ao LangChain, 24%
+  - fullcycle: [Configurando ambiente de desenvolvimento](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a01-configurando-ambiente-de-desenvolvimento.md) — Nivelamento: Introdução ao LangChain, 25%
   - fullcycle4: [Build com windows](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a07-build-com-windows.md) — Docker para produção, 24%
 - [O terminal do Mac](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a03-o-terminal-do-mac.md)
   - fullcycle4: [Instalando Docker Desktop no Mac](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a09-instalando-docker-desktop-no-mac.md) — Docker na prática, 25%
@@ -385,14 +418,14 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 25%
 - [Instalando Python no Mac](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a04-instalando-python-no-mac.md)
   - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 27%
-  - fullcycle4: [Instalando Docker Desktop no Mac](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a09-instalando-docker-desktop-no-mac.md) — Docker na prática, 27%
+  - fullcycle4: [Instalando Docker Desktop no Mac](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a09-instalando-docker-desktop-no-mac.md) — Docker na prática, 26%
   - fullcycle3: [Configurando AWS CLI](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a05-configurando-aws-cli.md) — Terraform, 22%
 - [O terminal do Linux](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a05-o-terminal-do-linux.md)
   - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 28%
   - fullcycle3: [Dicas truques com WSL 2 e Windows Terminal](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a08-dicas-truques-com-wsl-2-e-windows-terminal.md) — Docker, 27%
   - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 25%
 - [Instalando Python no Linux](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a06-instalando-python-no-linux.md)
-  - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 26%
+  - fullcycle3: [Criando nosso projeto](../cursos/fullcycle3/f341-projeto-pratico-python-back-end/m03-entidade-category/f341-m03-a02-criando-nosso-projeto.md) — Projeto prático - Python ( Back-end )., 25%
   - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 25%
   - fullcycle3: [Instalando docker compose](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a06-instalando-docker-compose.md) — Ansible, 23%
 - [Outras opções de instalação](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a07-outras-opcoes-de-instalacao.md)
@@ -422,12 +455,11 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Engenharia de Prompts
 
 - [Apresentação ao curso de Engenharia de Prompt](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a01-apresentacao-ao-curso-de-engenharia-de-prompt.md)
-  - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 21%
+  - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 20%
 - [Conceitos Gerais de LLMs](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a02-conceitos-gerais-de-llms.md)
   - unipds: [VANTAGENS E DESVANTAGENS DE MODELOS ABERTOS E FECHADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a01-vantagens-e-desvantagens-de-modelos-abertos-e.md) — Fundamentos de IA e LLMs para Programadores, 21%
-  - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 20%
-- [Elementos de um Prompt](../cursos/asimov/as23-engenharia-de-prompts/m02-clareza-e-especificidade/as23-m02-a02-elementos-de-um-prompt.md)
-  - fullcycle: [Introdução a Prompt Evaluation](../cursos/fullcycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a01-introducao-a-prompt-evaluation.md) — Prompt Engineering, 20%
+  - fullcycle: [LLMs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a06-llms.md) — Fundamentos de IA Generativa, 21%
+  - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 20%
 - [Prompt Zero, One e Few-Shot](../cursos/asimov/as23-engenharia-de-prompts/m02-clareza-e-especificidade/as23-m02-a05-prompt-zero-one-e-few-shot.md)
   - fullcycle4: [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md) — {Bônus} Prompt Engineering para Devs, 67%
   - fullcycle: [One e Few-shot e situações críticas](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a08-one-e-few-shot-e-situacoes-criticas.md) — Prompt Engineering, 62%
@@ -463,8 +495,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - unipds: [COMO USAR OPENROUTER PARA ORQUESTRAR VÁRIOS MODELOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a03-como-usar-openrouter-para-orquestrar-varios.md) — Fundamentos de IA e LLMs para Programadores, 21%
   - fullcycle: [Prompts no processo de desenvolvimento](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a04-prompts-no-processo-de-desenvolvimento.md) — Prompt Engineering, 20%
 - [Storage](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a07-storage.md)
-  - fullcycle: [Persistência da sessão no banco de dados](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a10-persistencia-da-sessao-no-banco-de-dados.md) — Desenvolvimento de Agentes com IA, 20%
+  - fullcycle: [Persistência da sessão no banco de dados](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a10-persistencia-da-sessao-no-banco-de-dados.md) — Desenvolvimento de Agentes com IA, 21%
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 20%
 - [Memória](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a08-memoria.md)
   - fullcycle: [Introdução a memória](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m06-gerenciamento-de-memoria/fc18-m06-a01-introducao-a-memoria.md) — Nivelamento: Introdução ao LangChain, 24%
   - unipds: [CRIANDO UM RECOMENDADOR DE MÚSICAS BASEADO EM PREFERÊNCIAS DE USUÁRIOS - INTRODUÇÃO](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m04/d02-m04-a01-criando-um-recomendador-de-musicas-baseado-em.md) — APIs de IA Generativa e Prompt Engineering, 23%
@@ -537,18 +570,23 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Configurando nossa API HTTP](../cursos/fullcycle3/f342-microsservico-api-do-catalogo-com-python/m07-configurando-api-http/f342-m07-a01-configurando-nossa-api-http.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 23%
 - [Interface Web](../cursos/asimov/as27-filmpro-agente-para-recomendacao-de-filmes/m03-construindo-a-interface-web/as27-m03-a01-interface-web.md)
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 21%
+  - asimov-designer: [Aplicando o DS](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a04-aplicando-o-ds.md) — O Método para Criar Designs Absurdos com IA, 20%
 
 ## Auto Retoucher - Criando uma AI para fotógrafos (projeto)
 
+- [AI Setup](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a02-ai-setup.md)
+  - asimov-designer: [Antigravity (e outras ferramentas para AI)](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a04-antigravity-e-outras-ferramentas-para-ai.md) — O Método para Criar Designs Absurdos com IA, 23%
 - [Setup manual](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a03-setup-manual.md)
   - fullcycle3: [Boas-vindas ao módulo de teste manual da api de videos](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m35-teste-manual-api-videos/f338-m35-a01-boas-vindas-ao-modulo-de-teste-manual-da-api-de.md) — Admin catalogo de vídeo - Codeflix - PHP, 23%
   - fullcycle: [A diferença do README.md](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m02-quick-start/fc08-m02-a04-a-diferenca-do-readme-md.md) — Desenvolvimento de Software e Aplicações com IA, 22%
 - [Como construiremos o nosso projeto](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a04-como-construiremos-o-nosso-projeto.md)
   - fullcycle: [Introducao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 23%
+- [Rodando o Moondreeam3](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a06-rodando-o-moondreeam3.md)
+  - fullcycle: [Transformers](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a04-transformers.md) — Fundamentos de IA Generativa, 20%
 - [Criando nossa Tool](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a09-criando-nossa-tool.md)
   - fullcycle: [O Que É Uma Tool](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a01-o-que-e-uma-tool.md) — Desenvolvimento de Agentes com IA, 23%
-  - fullcycle: [Como Criar Uma Boa Tool](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a02-como-criar-uma-boa-tool.md) — Desenvolvimento de Agentes com IA, 22%
+  - fullcycle: [Como Criar Uma Boa Tool](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a02-como-criar-uma-boa-tool.md) — Desenvolvimento de Agentes com IA, 23%
 - [Criando o Frontend](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a11-criando-o-frontend.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 28%
-  - fullcycle: [Criando regras do design system](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
-  - fullcycle: [Design System e AGENTS.md](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a09-design-system-e-agents-md.md) — Desenvolvimento em modo agente, 25%
+  - asimov-designer: [A base para o design system](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md) — O Método para Criar Designs Absurdos com IA, 37%
+  - asimov-designer: [Criando DSs](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a02-criando-dss.md) — Construindo sites estáticos de alto nível com IA, 30%
+  - asimov-designer: [Aplicando o DS](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a04-aplicando-o-ds.md) — O Método para Criar Designs Absurdos com IA, 29%

@@ -18,7 +18,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [BIBLIOTECA VIRTUAL](../cursos/unipds/d00-ambientacao/b05-academico/d00-b05-a02-biblioteca-virtual.md)
   - asimov: [O que é um ambiente virtual](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m04-ambientes-virtuais/as22-m04-a01-o-que-e-um-ambiente-virtual.md) — Criando seu Setup para Programação Python, 27%
   - fullcycle3: [Reconfigurando virtual service](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a18-reconfigurando-virtual-service.md) — Service Mesh com Istio, 25%
-  - asimov: [Criando e ativando seu ambiente virtual](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m04-ambientes-virtuais/as22-m04-a02-criando-e-ativando-seu-ambiente-virtual.md) — Criando seu Setup para Programação Python, 20%
+  - asimov: [Criando e ativando seu ambiente virtual](../cursos/asimov/as22-criando-seu-setup-para-programacao-python/m04-ambientes-virtuais/as22-m04-a02-criando-e-ativando-seu-ambiente-virtual.md) — Criando seu Setup para Programação Python, 21%
 
 ## Fundamentos de IA e LLMs para Programadores
 
@@ -38,18 +38,17 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [Áudio, imagem e documento](../cursos/asimov/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a09-audio-imagem-e-documento.md) — Seu Agente no WhatsApp Hoje, 21%
 - [COMO ESCREVER PROMPTS QUE REALMENTE GERAM BOAS RESPOSTAS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m06/d01-m06-a01-como-escrever-prompts-que-realmente-geram-boas.md)
   - fullcycle: [Analisando estruturas de prompts](../cursos/fullcycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a01-analisando-estruturas-de-prompts.md) — Prompt Engineering, 25%
-  - fullcycle: [Estruturação de Prompts](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a01-estruturacao-de-prompts.md) — Prompt Engineering, 21%
-  - fullcycle: [Exemplo estruturado de prompts](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a08-exemplo-estruturado-de-prompts.md) — Prompt Engineering, 20%
+  - fullcycle: [Estruturação de Prompts](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a01-estruturacao-de-prompts.md) — Prompt Engineering, 22%
 - [PADRÃO TOON E JSON PARA PROMPTS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m06/d01-m06-a02-padrao-toon-e-json-para-prompts.md)
   - fullcycle: [Tokens](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a05-tokens.md) — Fundamentos de IA Generativa, 20%
 - [HISTÓRIA E VISÃO GERAL DO CURSOR, COMPARANDO VSCODE, WINDSURF E CURSOR](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a01-historia-e-visao-geral-do-cursor-comparando.md)
-  - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 26%
-  - asimov: [Configurando o Cursor com OpenRouter](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a02-configurando-o-cursor-com-openrouter.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 25%
-  - asimov: [Setup inicial do Cursor e rodando nosso primeiro script](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m01-modulo-1-preparando-sua-maquina-para/as14-m01-a02-setup-inicial-do-cursor-e-rodando-nosso-primeiro.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 20%
+  - fullcycle: [Agentes com Cursor](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a09-agentes-com-cursor.md) — Desenvolvimento em modo agente, 25%
+  - asimov: [Configurando o Cursor com OpenRouter](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a02-configurando-o-cursor-com-openrouter.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 24%
+  - fullcycle: [Ferramentas e IDEs](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a08-ferramentas-e-ides.md) — Desenvolvimento de Software e Aplicações com IA, 20%
 - [O QUE SÃO AGENTES DE IA E COMO ELES TOMAM DECISÕES EM ETAPAS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m07/d01-m07-a02-o-que-sao-agentes-de-ia-e-como-eles-tomam.md)
   - fullcycle: [Checklist de produção para observabilidade com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a16-checklist-de-producao-para-observabilidade-com-ia.md) — Arquitetura na Era da IA, 24%
   - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 24%
-  - fullcycle3: [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md) — Observabilidade, 23%
+  - fullcycle3: [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md) — Observabilidade, 24%
 - [O QUE SÃO MCPS (MODEL CONTEXT PROTOCOL) E COMO CONECTAM IA COM APIS/SERVIÇO](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a01-o-que-sao-mcps-model-context-protocol-e-como.md)
   - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 55%
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 54%
@@ -65,7 +64,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [USANDO IA PARA: COLHER DADOS DE TELEMETRIA DE APPS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a05-usando-ia-para-colher-dados-de-telemetria-de-apps.md)
   - fullcycle3: [Apresentando o Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) — Observabilidade, 35%
   - fullcycle4: [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 35%
-  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 35%
 - [VANTAGENS E DESVANTAGENS DE MODELOS ABERTOS E FECHADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a01-vantagens-e-desvantagens-de-modelos-abertos-e.md)
   - asimov: [Explorando diferentes modelos](../cursos/asimov/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a06-explorando-diferentes-modelos.md) — Fundamentos da IA Generativa, 25%
   - asimov: [Conceitos Gerais de LLMs](../cursos/asimov/as23-engenharia-de-prompts/m01-introducao/as23-m01-a02-conceitos-gerais-de-llms.md) — Engenharia de Prompts, 21%
@@ -74,7 +73,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Aula Ao Vivo - 07/08/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m03-live-com-especialista-luiz-carlos-07-08/fc03-m03-a01-aula-ao-vivo-07-08-2025.md) — Encontros Ao Vivo, 21%
 - [COMO USAR OPENROUTER PARA ORQUESTRAR VÁRIOS MODELOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a03-como-usar-openrouter-para-orquestrar-varios.md)
   - asimov: [Configurando o Cursor com OpenRouter](../cursos/asimov/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a02-configurando-o-cursor-com-openrouter.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 24%
-  - asimov: [Custo dos modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a08-custo-dos-modelos.md) — Criando Sistemas Agenticos com Langchain, 23%
+  - asimov: [Custo dos modelos](../cursos/asimov/as16-criando-sistemas-agenticos-com-langchain/m01-modulo-1/as16-m01-a08-custo-dos-modelos.md) — Criando Sistemas Agenticos com Langchain, 22%
   - asimov: [Modelos precisam de tokens para pensar](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m03-aprimorando-uma-llm/as19-m03-a02-modelos-precisam-de-tokens-para-pensar.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 22%
 - [O QUE É RAG (RETRIEVAL-AUGMENTED GENERATION) E POR QUE ELE É TÃO IMPORTANTE](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m10/d01-m10-a01-o-que-e-rag-retrieval-augmented-generation-e-por.md)
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 30%
@@ -91,18 +90,16 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 ## APIs de IA Generativa e Prompt Engineering
 
-- [OPENROUTER NA PRÁTICA (JS): CONSTRUINDO O PROJETO INICIAL](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m01/d02-m01-a03-openrouter-na-pratica-js-construindo-o-projeto.md)
-  - asimov: [Usando o ChatGPT via API](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a05-usando-o-chatgpt-via-api.md) — Criando Agentes com Agno, 20%
 - [INTRODUÇÃO AO LANGCHAIN.JS - PIPES, FLUXOS CONDICIONAIS E GERADOR DE APPS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a01-introducao-ao-langchain-js-pipes-fluxos.md)
   - fullcycle: [Introdução ao LangChain](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a01-introducao-ao-langchain.md) — Nivelamento: Introdução ao LangChain, 55%
-  - fullcycle: [Entendendo arquitetura básica](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a04-entendendo-arquitetura-basica.md) — Nivelamento: Introdução ao LangChain, 46%
+  - fullcycle: [Entendendo arquitetura básica](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a04-entendendo-arquitetura-basica.md) — Nivelamento: Introdução ao LangChain, 47%
   - asimov: [Agno ou Langchain?](../cursos/asimov/as24-criando-agentes-com-agno/m01-introducao/as24-m01-a05-agno-ou-langchain.md) — Criando Agentes com Agno, 41%
 - [GERENCIANDO ESTADOS EM FLUXOS, USANDO LANGGRAPH STUDIO, EXPONDO O PROJETO COMO WEB API](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a02-gerenciando-estados-em-fluxos-usando-langgraph.md)
   - fullcycle: [LangGraph part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a02-langgraph-part-1.md) — Protocolos de Comunicação, 36%
   - fullcycle: [LangGraph part 2](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a03-langgraph-part-2.md) — Protocolos de Comunicação, 33%
   - fullcycle: [Histórico e ecossistema](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m02-introducao/fc18-m02-a02-historico-e-ecossistema.md) — Nivelamento: Introdução ao LangChain, 30%
 - [DEFININDO NODE DE FALLBACK, IMPLEMENTANDO CASOS DE TESTE RESTANTES](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a05-definindo-node-de-fallback-implementando-casos-de.md)
-  - fullcycle: [Fallback técnico](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a17-fallback-tecnico.md) — Arquitetura na Era da IA, 43%
+  - fullcycle: [Fallback técnico](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a17-fallback-tecnico.md) — Arquitetura na Era da IA, 44%
   - fullcycle: [Fallback com modelo fraco](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a18-fallback-com-modelo-fraco.md) — Arquitetura na Era da IA, 42%
   - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 35%
 - [STRUCTURED JSON + JSON PROMPTS: USANDO OPENROUTER PARA SAÍDAS ESTRUTURADAS EM JSON AUTOMÁTICAS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m03/d02-m03-a02-structured-json-json-prompts-usando-openrouter.md)
@@ -114,7 +111,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [MEMORY: ARMAZENANDO E OBTENDO HISTÓRICO DE PREFERÊNCIAS DE USUÁRIOS NO SQLITE](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m04/d02-m04-a03-memory-armazenando-e-obtendo-historico-de.md)
   - asimov: [Memória](../cursos/asimov/as24-criando-agentes-com-agno/m02-criando-agentes-com-agno/as24-m02-a08-memoria.md) — Criando Agentes com Agno, 20%
 - [PROTEGENDO SUAS APLICAÇÕES CONTRA PROMPT INJECTION - A INTRODUÇÃO E REFERÊNCIAS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a01-protegendo-suas-aplicacoes-contra-prompt.md)
-  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 23%
+  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 24%
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 23%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 21%
 - [TRABALHANDO COM PROMPT TEMPLATES E MCP ADAPTERS: LENDO ARQUIVOS LOCAIS COM MCP SERVER/TOOLS NO LANGCHAIN](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a02-trabalhando-com-prompt-templates-e-mcp-adapters.md)
@@ -122,7 +119,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 44%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 43%
 - [PROMPT INJECTION NA PRÁTICA: BURLANDO A SEGURANÇA INTERNA DE MODELOS DE LLM PARA OBTER SENHAS DE USUÁRIOS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a03-prompt-injection-na-pratica-burlando-a-seguranca.md)
-  - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 22%
+  - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 23%
 - [SAFEGUARD NA PRÁTICA: BLINDANDO SEUS SISTEMAS CONTRA PROMPT INJECTION](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a04-safeguard-na-pratica-blindando-seus-sistemas.md)
   - fullcycle: [Prompt injection não é só um prompt malicioso](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a05-prompt-injection-nao-e-so-um-prompt-malicioso.md) — Arquitetura na Era da IA, 37%
   - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 26%
@@ -137,8 +134,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [O que é OpenTelemetry](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a08-o-que-e-opentelemetry.md) — Introdução a OpenTelemetry, 39%
 - [PODCAST - IA NA PROGRAMAÇÃO: HYPE, BOLHA E O FUTURO DA IA](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/podcast/d02-podcast-a01-podcast-ia-na-programacao-hype-bolha-e-o-futuro.md)
   - fullcycle: [Agentes Autônomos com ADK, RAG e Design Patterns](../cursos/fullcycle/fc02-bonus-mba/m11-fc-techweek-ia-4/fc02-m11-a03-agentes-autonomos-com-adk-rag-e-design-patterns.md) — Bônus MBA, 23%
-  - fullcycle: [FC Tech Week IA for Devs - Aula 1](../cursos/fullcycle/fc02-bonus-mba/m10-fc-techweek-ia-3/fc02-m10-a01-fc-tech-week-ia-for-devs-aula-1.md) — Bônus MBA, 23%
   - fullcycle: [Fundamentos de IA, Prompt Enginering](../cursos/fullcycle/fc02-bonus-mba/m08-fc-techweek-ia-1/fc02-m08-a01-fundamentos-de-ia-prompt-enginering.md) — Bônus MBA, 23%
+  - fullcycle: [FC Tech Week IA for Devs - Aula 1](../cursos/fullcycle/fc02-bonus-mba/m10-fc-techweek-ia-3/fc02-m10-a01-fc-tech-week-ia-for-devs-aula-1.md) — Bônus MBA, 23%
 
 ## Model Context Protocol (MCP)
 
@@ -159,9 +156,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [O Que É Uma Tool](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a01-o-que-e-uma-tool.md) — Desenvolvimento de Agentes com IA, 32%
   - fullcycle: [Fluxo de Invocação da Tool](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m03-tools/fc10-m03-a03-fluxo-de-invocacao-da-tool.md) — Desenvolvimento de Agentes com IA, 31%
 - [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP PARA GERENCIAMENTO DE SISTEMA DE ARQUIVOS](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a05-orquestracao-autonoma-com-langchain-js-e-mcp-para.md)
-  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 49%
+  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 50%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 48%
-  - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 47%
+  - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 48%
 - [USANDO SERVICES COMO TOOLS - GOOGLE TRENDS API COM LANGCHAIN.JS](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a06-usando-services-como-tools-google-trends-api-com.md)
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 24%
   - fullcycle3: [Preparando ambiente VSCode](../cursos/fullcycle3/f332-admin-catalogo-de-video-codeflix-react-js/m01-introducao/f332-m01-a05-preparando-ambiente-vscode.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 23%
@@ -178,12 +175,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 49%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 48%
 - [DEFININDO RESOURCES E PROMPTS EM SERVIDORES MCP + USANDO NOSSO SERVIDOR MCP NO VSCODE](../cursos/unipds/d03-model-context-protocol-mcp/m04/d03-m04-a02-definindo-resources-e-prompts-em-servidores-mcp.md)
-  - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 52%
+  - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 53%
   - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 51%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 48%
 - [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a01-template-inicial-e-arquitetura-boas-praticas-de.md)
   - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 39%
-  - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 33%
+  - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 34%
   - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 30%
 - [COMO EMPRESAS USAM MCPS PARA CONECTAR IA A SISTEMAS LEGADOS](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a02-como-empresas-usam-mcps-para-conectar-ia-a.md)
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 23%
@@ -237,9 +234,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [SPEC-DRIVEN DEVELOPMENT DO ZERO PT 01](../cursos/unipds/d04-criacao-de-agentes-autonomos/m01/d04-m01-a03-spec-driven-development-do-zero-pt-01.md)
   - fullcycle: [3 níveis do SDD](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a02-3-niveis-do-sdd.md) — Desenvolvimento em modo agente, 35%
   - fullcycle: [Introdução a SDD](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a01-introducao-a-sdd.md) — Desenvolvimento em modo agente, 35%
-  - fullcycle: [Limites de SDD com Harness](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a04-limites-de-sdd-com-harness.md) — Desenvolvimento em modo agente, 34%
+  - fullcycle: [Limites de SDD com Harness](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a04-limites-de-sdd-com-harness.md) — Desenvolvimento em modo agente, 35%
 - [SPEC-DRIVEN DEVELOPMENT DO ZERO PT 02](../cursos/unipds/d04-criacao-de-agentes-autonomos/m01/d04-m01-a04-spec-driven-development-do-zero-pt-02.md)
-  - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 31%
+  - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 32%
 - [CRIANDO A ESTRUTURA INICIAL DO PROJETO COM SPEC KIT](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a03-criando-a-estrutura-inicial-do-projeto-com-spec.md)
   - fullcycle: [3 níveis do SDD](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a02-3-niveis-do-sdd.md) — Desenvolvimento em modo agente, 21%
   - fullcycle: [Spec Driven Development](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a06-spec-driven-development.md) — Desenvolvimento de Software e Aplicações com IA, 21%
@@ -257,7 +254,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Introdução a Resiliência](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a01-introducao-a-resiliencia.md) — Arquitetura baseada em microsserviços, 24%
   - fullcycle3: [Introdução a resiliência](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a01-introducao-a-resiliencia.md) — Fundamentos da arquitetura de software, 22%
 - [DISPONIBILIZANDO NOSSO AGENTE VIA MCP](../cursos/unipds/d04-criacao-de-agentes-autonomos/m03/d04-m03-a04-disponibilizando-nosso-agente-via-mcp.md)
-  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 54%
+  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 55%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 51%
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 48%
 - [MEMÓRIA EPISÓDICA PARA NOSSO AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m04/d04-m04-a01-memoria-episodica-para-nosso-agente.md)
@@ -274,6 +271,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 33%
   - fullcycle: [Fallback técnico](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a17-fallback-tecnico.md) — Arquitetura na Era da IA, 31%
   - fullcycle: [Fallback com modelo fraco](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a18-fallback-com-modelo-fraco.md) — Arquitetura na Era da IA, 31%
+- [PUBLICANDO A WAR ROOM NO GITHUB PAGES](../cursos/unipds/d04-criacao-de-agentes-autonomos/m08/d04-m08-a02-publicando-a-war-room-no-github-pages.md)
+  - asimov-designer: [Guardando seu projeto na nuvem (GitHub sem trauma)](../cursos/asimov-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a01-guardando-seu-projeto-na-nuvem-github-sem-trauma.md) — Construindo sites profissionais com Astro, 27%
 - [PODCAST - PODCAST: TOKENS, PERFORMANCE E AUTONOMIA DE AGENTES DE IA](../cursos/unipds/d04-criacao-de-agentes-autonomos/podcast/d04-podcast-a01-podcast-podcast-tokens-performance-e-autonomia-de.md)
   - fullcycle: [Aula ao Vivo - 28/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m12-claude-code-skills-workflow-de/fc03-m12-a01-aula-ao-vivo-28-10-2025.md) — Encontros Ao Vivo, 24%
   - fullcycle: [Aula 01](../cursos/fullcycle/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a01-aula-01.md) — Bônus MBA, 23%
@@ -294,9 +293,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 41%
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 40%
 - [CRIAÇÃO DE TOKENS, ESTILIZAÇÃO](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a02-criacao-de-tokens-estilizacao.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 36%
+  - fullcycle: [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 35%
   - fullcycle: [Problemas na primeira versão do design](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a09-problemas-na-primeira-versao-do-design.md) — Desenvolvimento de Software e Aplicações com IA, 30%
-  - fullcycle: [Teste falho de puxar tokens do figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a13-teste-falho-de-puxar-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - asimov-designer: [A base para o design system](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md) — O Método para Criar Designs Absurdos com IA, 29%
 - [CRIANDO INTERFACES UTILIZANDO O STITCH](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a04-criando-interfaces-utilizando-o-stitch.md)
   - fullcycle: [Overview de ferramentas de design](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a02-overview-de-ferramentas-de-design.md) — Desenvolvimento de Software e Aplicações com IA, 25%
   - fullcycle: [Teste piloto no Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a03-teste-piloto-no-figma.md) — Desenvolvimento de Software e Aplicações com IA, 22%
@@ -308,12 +307,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [A FUNDAÇÃO ENTERPRISE (NX MONOREPO, MCP E EXECUÇÃO)](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a01-a-fundacao-enterprise-nx-monorepo-mcp-e-execucao.md)
   - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 43%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 36%
-  - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 36%
 - [SPEC-DRIVEN DEVELOPMENT COM OPENSPEC](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a02-spec-driven-development-com-openspec.md)
   - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 22%
   - fullcycle: [Criando servidor MCP com Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a11-criando-servidor-mcp-com-skill.md) — Desenvolvimento de Software e Aplicações com IA, 21%
 - [O AGENTE DE QA AUTÔNOMO COM PLAYWRIGHT MCP](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m04/d05-m04-a03-o-agente-de-qa-autonomo-com-playwright-mcp.md)
-  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 56%
+  - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 57%
   - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 48%
   - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 47%
 - [O QUE É O GENKIT E CONFIGURAÇÃO INICIAL DO PROJETO](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m05/d05-m05-a01-o-que-e-o-genkit-e-configuracao-inicial-do-projeto.md)
@@ -322,7 +321,6 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [MCP & Langfuse pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a07-mcp-langfuse-pt1.md) — DevOps e SRE com IA, 25%
 - [O CÉREBRO DO GENKIT: FLOWS, ZOD E GOOGLE AI](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m05/d05-m05-a03-o-cerebro-do-genkit-flows-zod-e-google-ai.md)
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 21%
-  - fullcycle: [Definição de Instruções e Modelos](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a06-definicao-de-instrucoes-e-modelos.md) — Desenvolvimento de Agentes com IA, 20%
 - [O ENGENHEIRO AI-NATIVE (REVISÃO DA JORNADA E ENCERRAMENTO)](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m05/d05-m05-a05-o-engenheiro-ai-native-revisao-da-jornada-e.md)
   - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 21%
 - [PODCAST - FERRAMENTAS DE IA PARA DESIGN](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/podcast/d05-podcast-a01-podcast-ferramentas-de-ia-para-design.md)
@@ -337,7 +335,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Tour pelo Terraform.io](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a01-tour-pelo-terraform-io.md) — Terraform, 27%
   - fullcycle3: [Instalando o Terraform](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md) — Terraform, 25%
 - [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a03-da-automacao-a-inteligencia-agentica-pt-3.md)
-  - fullcycle: [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 27%
   - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 21%
 - [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-4)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a04-da-automacao-a-inteligencia-agentica-pt-4.md)
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 34%
@@ -350,17 +348,18 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a02-geracao-auditoria-e-self-healing-com-ia-pt-2.md)
   - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 21%
   - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Governança mínima - acesso, custo e limites](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a12-governanca-minima-acesso-custo-e-limites.md) — Arquitetura na Era da IA, 20%
 - [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a03-geracao-auditoria-e-self-healing-com-ia-pt-3.md)
   - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 23%
   - fullcycle: [Pipeline de Segurança pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) — DevOps e SRE com IA, 21%
   - fullcycle3: [Região](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a02-regiao.md) — Deploy nas Cloud Providers - Codeflix, 20%
 - [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a01-orquestracao-e-sre-assistida-por-ia-pt-1.md)
-  - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 30%
-  - fullcycle3: [Criando deploy canário manualmente](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a05-criando-deploy-canario-manualmente.md) — Service Mesh com Istio, 26%
+  - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 31%
+  - fullcycle3: [Criando deploy canário manualmente](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a05-criando-deploy-canario-manualmente.md) — Service Mesh com Istio, 27%
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 26%
 - [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a02-orquestracao-e-sre-assistida-por-ia-pt-2.md)
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 22%
-  - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 20%
+  - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 21%
   - fullcycle3: [Criando deploy canário manualmente](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a05-criando-deploy-canario-manualmente.md) — Service Mesh com Istio, 20%
 - [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a03-orquestracao-e-sre-assistida-por-ia-pt-3.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 26%
@@ -375,7 +374,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Configurando alerta no Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) — Observabilidade, 20%
 - [OBSERVABILIDADE PREDITIVA COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a01-observabilidade-preditiva-com-ia-pt-1.md)
   - fullcycle3: [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md) — Observabilidade, 38%
-  - fullcycle3: [Revisitando observabilidade](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a04-revisitando-observabilidade.md) — Introdução a OpenTelemetry, 35%
+  - fullcycle3: [Revisitando observabilidade](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a04-revisitando-observabilidade.md) — Introdução a OpenTelemetry, 36%
   - fullcycle3: [Apresentando o Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) — Observabilidade, 35%
 - [OBSERVABILIDADE PREDITIVA COM IA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a02-observabilidade-preditiva-com-ia-pt-2.md)
   - fullcycle3: [Configurando alerta no Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) — Observabilidade, 34%
@@ -398,7 +397,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Instalando o Terraform](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md) — Terraform, 47%
   - fullcycle3: [Palavras finais](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a03-palavras-finais.md) — Terraform, 45%
 - [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md)
-  - fullcycle4: [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md) — Docker para produção, 47%
+  - fullcycle4: [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md) — Docker para produção, 46%
   - fullcycle4: [Boas práticas na correção das vulnerabilidades](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a12-boas-praticas-na-correcao-das-vulnerabilidades.md) — Docker para produção, 38%
   - fullcycle4: [Primeiro contato com as vulnerabilidades usando o Docker Desktop](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a05-primeiro-contato-com-as-vulnerabilidades-usando-o.md) — Docker para produção, 36%
 - [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md)
@@ -406,7 +405,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle4: [Primeiro contato com as vulnerabilidades usando o Docker Desktop](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a05-primeiro-contato-com-as-vulnerabilidades-usando-o.md) — Docker para produção, 33%
   - fullcycle4: [Listando vulnerabilidades pelo CLI](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a08-listando-vulnerabilidades-pelo-cli.md) — Docker para produção, 29%
 - [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md)
-  - fullcycle4: [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md) — Docker para produção, 55%
+  - fullcycle4: [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md) — Docker para produção, 54%
   - fullcycle4: [Listando vulnerabilidades pelo CLI](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a08-listando-vulnerabilidades-pelo-cli.md) — Docker para produção, 47%
   - fullcycle4: [Boas práticas na correção das vulnerabilidades](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a12-boas-praticas-na-correcao-das-vulnerabilidades.md) — Docker para produção, 44%
 - [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a02-eficiencia-extrema-no-ciclo-de-entrega-pt-2.md)
@@ -435,7 +434,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 20%
 - [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a01-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md)
   - fullcycle3: [Instalando Docker](../cursos/fullcycle3/f302-docker/m01-comecando-do-zero/f302-m01-a02-instalando-docker.md) — Docker, 35%
-  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 30%
+  - fullcycle4: [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md) — Docker na prática, 31%
   - fullcycle4: [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md) — Docker na prática, 30%
 - [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a02-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md)
   - fullcycle3: [Criando imagem Docker](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md) — GitOps, 26%
@@ -443,30 +442,30 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Executando testes com Docker](../cursos/fullcycle3/f342-microsservico-api-do-catalogo-com-python/m06-abstraindo-e-organizando/f342-m06-a01-executando-testes-com-docker.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 21%
 - [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a03-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md)
   - fullcycle3: [Criando imagem Docker](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md) — GitOps, 36%
-  - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 32%
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 32%
+  - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 32%
 - [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 61%
-  - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 60%
+  - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 61%
   - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 58%
 - [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a05-kubernetes-local-do-docker-ao-cluster-com.md)
   - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 40%
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 38%
   - fullcycle3: [Introdução ao Kubernetes](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a01-introducao-ao-kubernetes.md) — Kubernetes, 38%
 - [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md)
-  - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 61%
+  - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 62%
   - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 60%
-  - fullcycle3: [Devo usar meu banco de dados no kubernetes](../cursos/fullcycle3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a07-devo-usar-meu-banco-de-dados-no-kubernetes.md) — Kubernetes, 56%
+  - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 56%
 - [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a07-cloud-simulada-localstack-dentro-do-kubernetes-pt.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 35%
   - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 33%
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 31%
 - [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a08-interface-do-agente-dashboards-com-streamlit-no.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 46%
-  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 43%
+  - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 44%
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 43%
 - [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md)
-  - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 49%
+  - fullcycle3: [O que vamos fazer](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 50%
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 47%
   - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 45%
 - [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a10-ia-offline-com-ollama-no-kubernetes-pt-1.md)
@@ -479,12 +478,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle4: [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md) — Kubernetes, 43%
 - [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md)
   - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 58%
-  - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 42%
   - fullcycle3: [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m02-introducao-a-cloud/f314-m02-a01-introducao.md) — Deploy nas Cloud Providers - Codeflix, 42%
+  - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 42%
 - [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a14-o-que-podemos-fazer-com-ia-em-devops-pt-3.md)
   - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 41%
-  - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 32%
   - fullcycle3: [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m02-introducao-a-cloud/f314-m02-a01-introducao.md) — Deploy nas Cloud Providers - Codeflix, 32%
+  - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 32%
 - [PODCAST 01 - DEVOPS E OS RISCOS DO SUPPLY CHAIN ATTACK NA ERA DA IA](../cursos/unipds/d06-ferramentas-de-ia-para-devops/podcast/d06-podcast-a01-podcast-01-devops-e-os-riscos-do-supply-chain.md)
   - fullcycle: [DevOps e SRE + IA](../cursos/fullcycle/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a03-devops-e-sre-ia.md) — Bônus MBA, 30%
   - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 26%
@@ -503,15 +502,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [AUTOMAÇÃO DE BOARDS E COMUNICAÇÃO (PT-1)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m09/d07-m09-a01-automacao-de-boards-e-comunicacao-pt-1.md)
   - fullcycle: [SSE e Webhooks no A2A](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a10-sse-e-webhooks-no-a2a.md) — Protocolos de Comunicação, 21%
 - [PORTFÓLIO E OKRS COM IA (PT-1)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m10/d07-m10-a01-portfolio-e-okrs-com-ia-pt-1.md)
-  - fullcycle: [Portfólio de projetos técnicos](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a23-portfolio-de-projetos-tecnicos.md) — Marketing Pessoal, 25%
+  - fullcycle: [Portfólio de projetos técnicos](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a23-portfolio-de-projetos-tecnicos.md) — Marketing Pessoal, 24%
 - [PORTFÓLIO E OKRS COM IA (PT-2)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m10/d07-m10-a02-portfolio-e-okrs-com-ia-pt-2.md)
-  - fullcycle: [Portfólio de projetos técnicos](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a23-portfolio-de-projetos-tecnicos.md) — Marketing Pessoal, 21%
-- [PORTFÓLIO E OKRS COM IA (PT-3)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m10/d07-m10-a03-portfolio-e-okrs-com-ia-pt-3.md)
   - fullcycle: [Portfólio de projetos técnicos](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a23-portfolio-de-projetos-tecnicos.md) — Marketing Pessoal, 20%
 - [PODCAST - COMO PESSOAS NÃO PROGRAMADORAS UTILIZAM IA PARA GESTÃO E AUTOMAÇÃO](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/podcast/d07-podcast-a01-podcast-como-pessoas-nao-programadoras-utilizam.md)
   - fullcycle: [Aula 03](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a03-aula-03.md) — Bônus MBA, 27%
   - fullcycle: [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a02-aula-02.md) — Bônus MBA, 26%
-  - fullcycle: [Desenvolvimento com IA na Prática SDD, Skills, Workflows, Loops](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 25%
+  - fullcycle: [Aula ao Vivo - 04/11/25](../cursos/fullcycle/fc03-encontros-ao-vivo/m13-mentoria-wesley-willians-04-11-2025/fc03-m13-a01-aula-ao-vivo-04-11-25.md) — Encontros Ao Vivo, 25%
 
 ## Arquitetura de Sistemas com IA
 
@@ -522,9 +519,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-2)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a02-fundamentos-de-arquitetura-ai-first-pt-2.md)
   - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 33%
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 33%
-  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 33%
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-3)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a03-fundamentos-de-arquitetura-ai-first-pt-3.md)
-  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 28%
   - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 25%
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 24%
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-4)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a04-fundamentos-de-arquitetura-ai-first-pt-4.md)
@@ -534,7 +531,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [ARQUITETURAS SINGLE-AGENT (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m02/d08-m02-a01-arquiteturas-single-agent-pt-1.md)
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 21%
   - fullcycle: [Conceitos básicos do ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a14-conceitos-basicos-do-react.md) — Prompt Engineering, 20%
-  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 20%
 - [ARQUITETURAS SINGLE-AGENT (PT-2)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m02/d08-m02-a02-arquiteturas-single-agent-pt-2.md)
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 26%
   - fullcycle: [Conceitos básicos do ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a14-conceitos-basicos-do-react.md) — Prompt Engineering, 23%
@@ -583,11 +580,11 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-1)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a01-quando-fazer-fine-tuning-decision-framework-pt-1.md)
   - fullcycle: [Fine Tuning supervisionado](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 37%
   - fullcycle: [RAG vs outras estratégias arquiteturais](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a04-rag-vs-outras-estrategias-arquiteturais.md) — Arquitetura na Era da IA, 34%
-  - asimov: [Quarta etapa – O Supervised Fine-Tuning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a05-quarta-etapa-o-supervised-fine-tuning.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 31%
+  - asimov: [Quarta etapa – O Supervised Fine-Tuning](../cursos/asimov/as19-por-dentro-das-llms-como-funcionam-modelos/m02-como-treinar-uma-llm/as19-m02-a05-quarta-etapa-o-supervised-fine-tuning.md) — Por dentro das LLMs - como funcionam modelos como o ChatGPT?, 32%
 - [QUANDO FAZER FINE-TUNING (DECISION FRAMEWORK) (PT-2)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m01/d09-m01-a02-quando-fazer-fine-tuning-decision-framework-pt-2.md)
   - fullcycle: [O que RAG não resolve](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a03-o-que-rag-nao-resolve.md) — Arquitetura na Era da IA, 24%
   - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 23%
-  - fullcycle: [Checklist arquitetural de RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a35-checklist-arquitetural-de-rag.md) — Arquitetura na Era da IA, 22%
+  - fullcycle: [Checklist arquitetural de RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a35-checklist-arquitetural-de-rag.md) — Arquitetura na Era da IA, 23%
 - [PREPARAÇÃO DE DATASETS PARA FINE-TUNING (PT-2)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m02/d09-m02-a02-preparacao-de-datasets-para-fine-tuning-pt-2.md)
   - fullcycle3: [Isolar datasets](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m09-infra/f339-m09-a16-isolar-datasets.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 22%
   - fullcycle: [Criando o dataset de evaluation do agente](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a24-criando-o-dataset-de-evaluation-do-agente.md) — Arquitetura na Era da IA, 21%
@@ -609,10 +606,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Fine Tuning supervisionado](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 21%
 - [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-2)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a02-lora-e-peft-conceitos-praticos-pt-2.md)
   - fullcycle: [Revisão pt.3](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a03-revisao-pt-3.md) — Fundamentos de IA Generativa, 31%
-  - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 27%
+  - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 28%
   - fullcycle: [Fine Tuning supervisionado](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a14-fine-tuning-supervisionado.md) — Fundamentos de IA Generativa, 21%
 - [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-3)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a03-lora-e-peft-conceitos-praticos-pt-3.md)
-  - fullcycle: [Revisão pt.3](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a03-revisao-pt-3.md) — Fundamentos de IA Generativa, 34%
+  - fullcycle: [Revisão pt.3](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a03-revisao-pt-3.md) — Fundamentos de IA Generativa, 35%
   - fullcycle: [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 27%
 - [LORA E PEFT (CONCEITOS PRÁTICOS) (PT-4)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m04/d09-m04-a04-lora-e-peft-conceitos-praticos-pt-4.md)
   - fullcycle: [Revisão pt.3](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a03-revisao-pt-3.md) — Fundamentos de IA Generativa, 35%
@@ -636,11 +633,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [CUSTO AMBIENTAL - ANALISANDO DADOS](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m08/d10-m08-a01-custo-ambiental-analisando-dados.md)
   - fullcycle3: [Região](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a02-regiao.md) — Deploy nas Cloud Providers - Codeflix, 25%
   - fullcycle3: [Regiões do GCP](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m07-gcp/f314-m07-a02-regioes-do-gcp.md) — Deploy nas Cloud Providers - Codeflix, 22%
-  - fullcycle3: [Regiões do Azure](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m05-azure/f314-m05-a02-regioes-do-azure.md) — Deploy nas Cloud Providers - Codeflix, 20%
 - [PODCAST - GACHA VS IA: POR QUE PEDIR UM SISTEMA SEGURO NÃO BASTA?](../cursos/unipds/d10-seguranca-e-governanca-em-ia/podcast/d10-podcast-a01-podcast-gacha-vs-ia-por-que-pedir-um-sistema.md)
   - fullcycle: [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a02-aula-02.md) — Bônus MBA, 25%
   - fullcycle: [Aula 01](../cursos/fullcycle/fc02-bonus-mba/m19-fc-techweek-ia-12/fc02-m19-a01-aula-01.md) — Bônus MBA, 24%
-  - fullcycle: [Aula 03](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a03-aula-03.md) — Bônus MBA, 23%
+  - fullcycle: [Aula ao Vivo - 09/12/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m17-tendencias-de-ia-para-2026-09-12-2025/fc03-m17-a01-aula-ao-vivo-09-12-2025.md) — Encontros Ao Vivo, 23%
 
 ## Projeto Integrador – Capstone Project
 
@@ -649,15 +645,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [O que realmente e observabilidade](../cursos/fullcycle3/f309-observabilidade/m01-introducao/f309-m01-a02-o-que-realmente-e-observabilidade.md) — Observabilidade, 23%
 - [CLAUDE.MD E AI DEV SKILLS](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a02-claude-md-e-ai-dev-skills.md)
   - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 67%
-  - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 66%
+  - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 65%
   - fullcycle: [Skills oficiais da Anthropic](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a06-skills-oficiais-da-anthropic.md) — Desenvolvimento de Software e Aplicações com IA, 62%
 - [TOUR PELO GOOGLE CLOUD](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a03-tour-pelo-google-cloud.md)
   - fullcycle4: [Demo Cloud Build](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a07-demo-cloud-build.md) — Pipelines, GitOps e ArgoCD, 22%
-  - fullcycle3: [Criando conta de serviço no Google Cloud Storage](../cursos/fullcycle3/f344-admin-catalogo-de-video-codeflix-typescript/m22-video-casos-de-uso/f344-m22-a07-criando-conta-de-servico-no-google-cloud-storage.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 21%
+  - fullcycle3: [Criando conta de serviço no Google Cloud Storage](../cursos/fullcycle3/f344-admin-catalogo-de-video-codeflix-typescript/m22-video-casos-de-uso/f344-m22-a07-criando-conta-de-servico-no-google-cloud-storage.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 20%
 - [GITHUB E GITHUB ACTIONS](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a04-github-e-github-actions.md)
+  - asimov-designer: [Guardando seu projeto na nuvem (GitHub sem trauma)](../cursos/asimov-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a01-guardando-seu-projeto-na-nuvem-github-sem-trauma.md) — Construindo sites profissionais com Astro, 27%
   - fullcycle4: [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 26%
   - fullcycle4: [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 24%
-  - fullcycle3: [Criando e configurando repositório](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a05-criando-e-configurando-repositorio.md) — GitOps, 21%
 - [FUNDAÇÃO GCP](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a06-fundacao-gcp.md)
   - fullcycle3: [Criação de Recursos no GCP](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m18-infra-video-storage-service/f336-m18-a02-criacao-de-recursos-no-gcp.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 25%
   - fullcycle3: [Introdução](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m07-gcp/f314-m07-a01-introducao.md) — Deploy nas Cloud Providers - Codeflix, 23%
@@ -670,7 +666,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Teste unitário do model media](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m29-medias-do-video/f338-m29-a02-teste-unitario-do-model-media.md) — Admin catalogo de vídeo - Codeflix - PHP, 22%
 - [FALLBACK PRA BUSCA WEB, UPSERT RETROATIVO](../cursos/unipds/d11-projeto-integrador-capstone-project/m02/d11-m02-a04-fallback-pra-busca-web-upsert-retroativo.md)
   - asimov: [Criando nossa primeira skill](../cursos/asimov/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a06-criando-nossa-primeira-skill.md) — Seus 3 Primeiros Agentes em 30 Minutos, 24%
-  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [O que é RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a02-o-que-e-rag.md) — Arquitetura na Era da IA, 24%
   - fullcycle: [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 23%
 - [O NÓ ANSWER, CITAÇÃO OBRIGATÓRIA, GUARDRAIL POR CÓDIGO E STREAMING SSE](../cursos/unipds/d11-projeto-integrador-capstone-project/m02/d11-m02-a06-o-no-answer-citacao-obrigatoria-guardrail-por.md)
   - fullcycle: [Guardrails e enforcements mecânicos](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a05-guardrails-e-enforcements-mecanicos.md) — Desenvolvimento em modo agente, 43%
@@ -684,15 +680,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Sobre tratamento de erros na API](../cursos/fullcycle3/f344-admin-catalogo-de-video-codeflix-typescript/m11-api-rest-de-categoria/f344-m11-a16-sobre-tratamento-de-erros-na-api.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 21%
 - [O SERVIDOR MCP](../cursos/unipds/d11-projeto-integrador-capstone-project/m03/d11-m03-a04-o-servidor-mcp.md)
   - fullcycle: [MCP](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 59%
-  - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 52%
+  - fullcycle: [Configurando MCP do PostgreSQL](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a20-configurando-mcp-do-postgresql.md) — Desenvolvimento de Software e Aplicações com IA, 53%
   - fullcycle: [Introdução ao MCP](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a17-introducao-ao-mcp.md) — Desenvolvimento de Software e Aplicações com IA, 52%
 - [DO PROTÓTIPO NO CLAUDE DESIGN À SKILL FRONTEND-DESIGN](../cursos/unipds/d11-projeto-integrador-capstone-project/m04/d11-m04-a01-do-prototipo-no-claude-design-a-skill-frontend.md)
-  - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 45%
+  - asimov-designer: [A skill de $1000](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md) — O Método para Criar Designs Absurdos com IA, 48%
+  - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 44%
   - fullcycle: [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 44%
-  - fullcycle: [Criando nossa primeira skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a17-criando-nossa-primeira-skill.md) — Desenvolvimento de Software e Aplicações com IA, 44%
 - [CHAT COM STREAMING E CITAÇÕES CLICÁVEIS](../cursos/unipds/d11-projeto-integrador-capstone-project/m04/d11-m04-a02-chat-com-streaming-e-citacoes-clicaveis.md)
-  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 28%
-  - fullcycle: [Criando servidor MCP com Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a11-criando-servidor-mcp-com-skill.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Criando servidor MCP com Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a11-criando-servidor-mcp-com-skill.md) — Desenvolvimento de Software e Aplicações com IA, 21%
 - [PAINEL DE ESTADO DO GRAFO EM TEMPO REAL](../cursos/unipds/d11-projeto-integrador-capstone-project/m04/d11-m04-a03-painel-de-estado-do-grafo-em-tempo-real.md)
   - fullcycle: [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 29%
   - fullcycle: [O que é uma skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 28%
@@ -708,7 +704,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Introdução a diagramas](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a01-introducao-a-diagramas.md) — Design Docs com IA, 22%
   - fullcycle: [Introdução aos diagramas C4](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a02-introducao-aos-diagramas-c4.md) — Design Docs com IA, 21%
 - [PODCAST 01 - O QUE DEFINE UM PROJETO DE VALOR NA ERA DA IA?](../cursos/unipds/d11-projeto-integrador-capstone-project/podcast/d11-podcast-a01-podcast-01-o-que-define-um-projeto-de-valor-na.md)
-  - fullcycle: [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a02-aula-02.md) — Bônus MBA, 24%
+  - fullcycle: [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a02-aula-02.md) — Bônus MBA, 23%
   - fullcycle: [Aula ao vivo - 09/06/2026](../cursos/fullcycle/fc03-encontros-ao-vivo/m32-criando-contexto-de-design-system-com/fc03-m32-a01-aula-ao-vivo-09-06-2026.md) — Encontros Ao Vivo, 23%
   - fullcycle: [Arquitetura e Desenvolvimento com IA na Prática: Seu Ponto de Partida](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 23%
 
@@ -716,8 +712,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 - [O QUE É O LINKEDIN RECRUITER?](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a01-o-que-e-o-linkedin-recruiter.md)
   - fullcycle: [Visão geral sobre o linkedin](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a14-visao-geral-sobre-o-linkedin.md) — Marketing Pessoal, 45%
-  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 24%
   - fullcycle: [Prática: Atualizando meu cartão de visitas](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a08-pratica-atualizando-meu-cartao-de-visitas.md) — Marketing Pessoal, 24%
+  - fullcycle4: [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 24%
 - [COMO OS RECRUTADORES BUSCAM PERFIS](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a02-como-os-recrutadores-buscam-perfis.md)
   - fullcycle: [Visão geral sobre o linkedin](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a14-visao-geral-sobre-o-linkedin.md) — Marketing Pessoal, 25%
 - [ANALISANDO PERFIS E PERFIL EXEMPLO DE IA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a04-analisando-perfis-e-perfil-exemplo-de-ia.md)
@@ -752,12 +748,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [SYSTEM DESIGN DE IA - PARTE 1: COMO FUNCIONA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m04/d12-m04-a05-system-design-de-ia-parte-1-como-funciona.md)
   - fullcycle: [System design e requisitos de engenharia](../cursos/fullcycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a01-system-design-e-requisitos-de-engenharia.md) — Bônus MBA, 34%
   - fullcycle: [Design de API](../cursos/fullcycle/fc02-bonus-mba/m01-system-design-e-requisitos-de-engenharia/fc02-m01-a04-design-de-api.md) — Bônus MBA, 23%
-  - fullcycle3: [Diferença entre arquitetura de software para design de software](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m06-category-application/f339-m06-a02-diferenca-entre-arquitetura-de-software-para.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 23%
+  - fullcycle: [Criação da Skill e Entrevista](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a01-criacao-da-skill-e-entrevista.md) — Desenvolvimento em modo agente, 23%
 - [SYSTEM DESIGN DE IA - PARTE 2: RESOLUÇÃO DE PROBLEMA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m04/d12-m04-a06-system-design-de-ia-parte-2-resolucao-de-problema.md)
   - fullcycle: [Criando Store para o PGVector](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m07-data-loading-e-rag/fc18-m07-a07-criando-store-para-o-pgvector.md) — Nivelamento: Introdução ao LangChain, 21%
   - fullcycle: [Preparando pgvector e salvando embeddings](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a14-preparando-pgvector-e-salvando-embeddings.md) — Arquitetura na Era da IA, 20%
 - [Perguntas técnicas](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m04/d12-m04-a07-perguntas-tecnicas.md)
-  - fullcycle: [Criação da Skill e Entrevista](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a01-criacao-da-skill-e-entrevista.md) — Desenvolvimento em modo agente, 23%
+  - fullcycle: [Criação da Skill e Entrevista](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a01-criacao-da-skill-e-entrevista.md) — Desenvolvimento em modo agente, 24%
 - [O PROCESSO SELETIVO É UMA VENDA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a01-o-processo-seletivo-e-uma-venda.md)
   - fullcycle: [Processo seletivo](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a06-processo-seletivo.md) — Liderança e Trabalho em Equipe, 25%
 - [PORQUE VOCÊ NÃO GOSTA DE VENDER](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a03-porque-voce-nao-gosta-de-vender.md)
@@ -768,12 +764,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [A confusão de growth e marketing](../cursos/fullcycle/fc14-empreendedorismo/m03-marketing/fc14-m03-a02-a-confusao-de-growth-e-marketing.md) — Empreendedorismo, 29%
 - [Pipeline de Aplicações](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a05-pipeline-de-aplicacoes.md)
   - fullcycle: [Instrumentando o pipeline com OpenTelemetry - PT2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a05-instrumentando-o-pipeline-com-opentelemetry-pt2.md) — Arquitetura na Era da IA, 39%
-  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 37%
-  - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 37%
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 38%
 - [RELAÇÃO COM SUA REDE DE RECRUTADORES](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a06-relacao-com-sua-rede-de-recrutadores.md)
   - fullcycle: [O que é esse tal de Networking](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a01-o-que-e-esse-tal-de-networking.md) — Marketing Pessoal, 24%
 - [O Poder da Comunicação](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a07-o-poder-da-comunicacao.md)
-  - fullcycle: [Criação da Skill e Entrevista](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a01-criacao-da-skill-e-entrevista.md) — Desenvolvimento em modo agente, 20%
+  - fullcycle: [Criação da Skill e Entrevista](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a01-criacao-da-skill-e-entrevista.md) — Desenvolvimento em modo agente, 21%
+  - fullcycle: [Aula 3 - Carreira Internacional com IA - Como é trabalhar com IA no maior banco digital da Europa](../cursos/fullcycle/fc02-bonus-mba/m24-imersao-ia-for-devs-3/fc02-m24-a03-aula-3-carreira-internacional-com-ia-como-e.md) — Bônus MBA, 20%
 - [BATNA - TENHA VÁRIAS OPÇÕES NA MESA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a13-batna-tenha-varias-opcoes-na-mesa.md)
   - fullcycle: [Prática: A mesa de trabalho comunica](../cursos/fullcycle/fc12-marketing-pessoal/m05-saiba-como-te-percebem-reputacao/fc12-m05-a08-pratica-a-mesa-de-trabalho-comunica.md) — Marketing Pessoal, 27%
 - [COMO GERENCIAR SUAS DEZENAS DE APLICAÇÕES](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a14-como-gerenciar-suas-dezenas-de-aplicacoes.md)

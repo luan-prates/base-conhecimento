@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "AI Designer"
+disciplina: "O Método para Criar Designs Absurdos com IA"
+modulo: "Como Fazer a IA criar designs incríveis?"
+aula: 1
+titulo: "Erros comuns ao codar com AI"
+duracao: "06:56"
+status: transcrita
+conteudo_id: 71325
+video_id: "eb539236-47c7-41e8-8fac-9fb6d6b150bd"
+temas: []
+---
+
+# Erros comuns ao codar com AI
+
+[AI Designer](../../00-ai-designer.md) › [O Método para Criar Designs Absurdos com IA](../ad02-o-metodo-para-criar-designs-absurdos-com-ia.md) › [Como Fazer a IA criar designs incríveis?](ad02-m02-como-fazer-a-ia-criar-designs-incriveis.md)
+
+← [O método para criar designs absurdos com IA](../m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) · [Image + Prompt](../m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a02-image-prompt.md) →
+
+Material: <https://drive.google.com/file/d/1-u-S5HIllqYXxweUAyLtafJz9EgJciUP/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** E antes da gente começar a construir os nossos sites, eu preciso que vocês compreendam os principais erros que as pessoas cometem ao tentar construir designs com o IA. E para começar demonstrando isso, eu vou tentar criar algum design em uma ferramenta que eu imagino que vocês já tenham ouvido falar, pelo menos, ou já utilizado, que é o lovable. Ele é muito popular para a gente criar sites e aplicativos utilizando o IA. Tem essa carinha bem simples e basicamente a gente poderia chegar aqui e pedir alguma coisa. Então, para isso, eu vim aqui e coloquei um prompt bem básico no lovable, tentando passar um pouco da ideia do que eu quero. Crie para mim uma lenda em page de um aplicativo para criação de vídeos com o IA. Eu quero um design dark, com neons, efeito de vidro, animações e background com efeitos legais. Capricho! Super simples, tá? Eu vou clicar aqui e ele vai começar a montar o meu site e a gente vai analisar os problemas.
+
+**[00:49]** Aproximadamente três minutinhos depois, a gente tem o nosso site pronto. Galera, vamos ser sinceros, isso aqui não está bonito. Isso aqui está bem feio, não é um design muito profissional, tá? Apesar de ser melhor que muitos sites que vocês veem por aí, ainda assim está longe, longe, longe de um site realmente legal, dos sites que eu mostrei para vocês no começo do curso que vocês vão ser capazes de desenvolver. Por quê? Primeiro lugar, normalmente, dependendo do modelo de linguagem que vocês estão utilizando, GPT, Cloud, M9, é muito comum que a IA acabe indo por caminhos comuns ao escolher certas fontes e tipografia. E por algum motivo, a cor roxa e esse degradê azul com roxo, tem até um meme que existe sobre isso, de que a IA só sabe fazer site com cara roxa.
+
+**[01:34]** Não sei por quê, eu até coloquei aqui, ó, lovable purple site, a gente vê inúmeros sites feitos com esse roxo aqui, com um certo degradê, um degradê azul aqui. Isso aqui é bem clássico da forma como a IA gera quando ela não é bem prontada. As animações aqui não estão muito legais, ele está meio amador, eu diria assim, ele parece um site um pouco infantil, não tem um aspecto profissional real, o neon dele também não está legal. Segundo ponto, a IA gera coisas muito simples, muito limpas, é um limpo excessivo. Outros exemplos aqui, algumas outras dobras, que também tem elementos simples. Por mais que eu tenha pedido alguma animação aqui no fim, se eu não tivesse pedido essa animação, isso aqui teria vindo vazio. E eu vou mostrar para vocês aqui um outro site com um nível de qualidade bonito. Reparem só, esse aqui é o site da Asimov que eu estou reescrevendo, utilizando as técnicas que eu mostrei para vocês aqui com a IA.
+
+**[02:25]** E olha quão refinado ele é, olha a diferença de qualidade. Eu passo por aqui, eu tenho uma animação que se encaixa, eu tenho animação em todos os letterings. Olha como as coisas vão surgindo de maneira mais limpa no site. Os outros elementos aqui, é um outro nível de escolha de tipografia também, escolha de cores. Eu coloquei um efeito prateado aqui. E esse site aqui não é tão mais difícil do que esse prompt que eu mostrei para vocês aqui, que deu origem a esse site feio. Então a primeira lição que eu quero que fique aqui é, pedir para a IA gerar um site utilizando apenas um único prompt simples, vai gerar resultados abaixo da média. E isso porque esses modelos de linguagem aprenderam a construir sites analisando toda a internet. E o que eles entendem sobre o web design, é que como a maior parte da internet é composta por sites mais simples, eles entendem que isso é um bom site a se gerar.
+
+**[03:15]** Inclusive recentemente foi lançado um artigo no blog do Cloud, do Anthropic, que é a competidora da OpenAI, onde eles estão discutindo por que a IA normalmente é ruim em habilidades de design de front-end, e como eles tentaram melhorar isso através da criação de uma habilidade para o Cloud. E esse artigo aqui descreve justamente isso, que normalmente as IAs vão pela rota mais simples, a rota onde eles viram mais sites no banco de dados dele da internet, e acabam gerando esses designs simplificados. Olha o que eu comentei do roxo ali. Eles mesmos descrevem essa prática. Aqui um outro site em roxo aparecendo também. Eles tentaram melhorar o próprio modelo com essa nova habilidade, que eu particularmente também achei bem fraca. O que a gente vai ser capaz de gerar aqui é bem acima disso. Mas agora vamos para a segunda estratégia que o pessoal normalmente usa, que é passar um prompt simples e pedir para uma IA melhorar esse prompt para a gente.
+
+**[04:00]** Então eu fui no chat GPT, passei o meu prompt básico, e pedi para que criasse um prompt melhor da seguinte forma. Crie um prompt para mim para construir uma página de um SaaS de criação de vídeos com a IA. Quero um design dark, tech e bonito, com animações e backgrounds. Capriche. E o que ela fez? Ela montou todo esse prompt para mim aqui. Então você é um award winning UI UX designer, então está colocando lá que a IA é vencedora de prêmios de criação de UI UX. Senior front-end developer, então colocou um cargo de alto nível aqui. E descreveu tudo aqui a parte, o contexto do produto, o estilo que ela quer que ela use, design system, tudo em texto também, só que um texto muito mais caprichado. E vocês vão ver que mesmo essa estratégia aqui não produz bons resultados. Então o que eu vou fazer?
+
+**[04:45]** Eu vou copiar tudo isso aqui, vou vir no meu lovable de novo, e vou pedir para ele gerar o site baseado com essas regras aqui. E depois de alguns minutinhos a gente tem aqui uma página, de novo, com as mesmas características que eu disse para vocês antes, mesmo eu tendo entrado com um prompt bem complexo. Um prompt bem mais desenvolvido, elaborado, com mais detalhes sobre como a página deveria se portar. As mesmas características aqui, o azul transicionando para o roxo, ele criou aqui uma imagem bem cara de IA, se vocês derem um zoom aqui vão ver que tem letterings bem errados. Os botões aqui bem sem graça, são animações não muito criativas, tudo bem cara de IA. A segunda dobra aqui bem clássica também, bem limpa demais, excessivamente limpa. Então de novo, é uma página que para olhos avisados, ela não é tão feia assim, mas nós aqui sabemos que ela pode ficar muito melhor do que isso.
+
+**[05:34]** E aí agora alguns de vocês podem me perguntar, tá Rodrigo, mas isso é culpa do Lovables, tentar de repente no Bolt, ou tentar no Cloud, ou tentar em outra IA o resultado vai ser muito diferente. E provavelmente vai ser, mas o que a gente quer na verdade, é uma metodologia que nos permita criar designs incríveis, sem ter que codar, e sem termos que ser dependente do modelo ou da ferramenta. Porque esses modelos são atualizados todos os dias, em alguns casos eles melhoram muito em design, em outros eles retrocedem, e o que a gente vai desenvolver aqui é uma metodologia que é a prova disso. E o ponto que eu queria deixar dessa aula é o seguinte, por que isso aqui falhou? Porque partir de um prompt, partir de uma descrição excessivamente textual, e pedir que a IA consiga gerar um site inteiro funcional, com muitos códigos aqui, que ao mesmo tempo ele funcione e seja bonito, é uma tarefa muito pesada para ela.
+
+**[06:24]** Ela tem que fazer aqui um grau de abstração muito alto, porque ao mesmo tempo que ela tem que se preocupar com a funcionalidade da coisa, ela também tem que se preocupar em seguir as regras de design que a gente tem pedido. E ir de texto até um código é algo muito complexo. Na próxima aula eu vou mostrar uma outra abordagem, que tem ficado muito popular recentemente, que é ao invés de pedir texto, a gente pedir texto e passar uma imagem de referência, e esperar que a IA consiga fazer esse resultado também. E vocês vão perceber que essa nova técnica é um pouco melhor, mas ainda assim longe de ser perfeita. Então até a próxima aula.
+
+---
+
+← [O método para criar designs absurdos com IA](../m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) · [Image + Prompt](../m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a02-image-prompt.md) →

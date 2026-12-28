@@ -89,3 +89,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -101,3 +101,20 @@ Nenhuma aula com foco neste tema.
 
 - [Criando o Frontend](../cursos/asimov/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a11-criando-o-frontend.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 20:05, 12 menções
 - [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 54:57, 23 menções
+
+## Asimov Academy — 9 aulas
+
+**Comece por estas:**
+
+- [A base para o design system](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md) — O Método para Criar Designs Absurdos com IA, 10:49, 6 menções
+- [Criando DSs](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a02-criando-dss.md) — Construindo sites estáticos de alto nível com IA, 22:31, 38 menções
+- [A skill de $1000](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md) — O Método para Criar Designs Absurdos com IA, 09:12, 14 menções
+- [Transformando seções em uma narrativa](../cursos/asimov-designer/ad08-criando-sites-imersivos-em-3d/m02-dando-vida-com-movimento/ad08-m02-a04-transformando-secoes-em-uma-narrativa.md) — Criando Sites Imersivos em 3D, 04:24, 7 menções
+- [Criando o restante do site](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a04-criando-o-restante-do-site.md) — Construindo sites estáticos de alto nível com IA, 12:07, 9 menções
+- [Aplicando o DS](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a04-aplicando-o-ds.md) — O Método para Criar Designs Absurdos com IA, 08:43, 7 menções
+- [O método para criar designs absurdos com IA](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) — O Método para Criar Designs Absurdos com IA, 11:23, 9 menções
+- [Preparando o projeto para o Deploy](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m03-como-compartilhar-nosso-site-com-o-mundo/ad03-m03-a01-preparando-o-projeto-para-o-deploy.md) — Construindo sites estáticos de alto nível com IA, 08:51, 5 menções
+
+**Também falam do tema:**
+
+- [Criando a primeira dobra a partir do DS](../cursos/asimov-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a03-criando-a-primeira-dobra-a-partir-do-ds.md) — Construindo sites estáticos de alto nível com IA, 27:52, 14 menções
