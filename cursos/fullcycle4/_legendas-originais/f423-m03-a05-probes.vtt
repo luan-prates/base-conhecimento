@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.530 --> 00:00:02.250
+Se a gente analisar essa aplicação aqui,
+
+2
+00:00:02.270 --> 00:00:05.030
+ela tem alguns endpoints que são bem importantes para o nosso projeto.
+
+3
+00:00:05.530 --> 00:00:06.630
+Então tem a documentação,
+
+4
+00:00:06.790 --> 00:00:10.670
+que é justamente esse health, esse health zip, esse headness,
+
+5
+00:00:10.810 --> 00:00:12.730
+e esse outro aqui que é simplesmente um
+
+6
+00:00:12.730 --> 00:00:14.570
+aleatório para mostrar as variáveis de ambiente.
+
+7
+00:00:15.350 --> 00:00:18.930
+Enfim, qual que é o ponto? Agora a gente vai ver sobre Pro.
+
+8
+00:00:19.410 --> 00:00:22.210
+Alguns recursos bem interessantes para a gente verificar
+
+9
+00:00:22.210 --> 00:00:24.770
+se a aplicação já terminou de iniciar,
+
+10
+00:00:24.870 --> 00:00:28.090
+se a aplicação já está pronta para receber acesso,
+
+11
+00:00:28.350 --> 00:00:29.530
+já está pronta para receber o tráfego.
+
+12
+00:00:30.170 --> 00:00:33.230
+e essa aplicação está estável. Então pode ser, por exemplo,
+
+13
+00:00:33.270 --> 00:00:36.690
+agora a aplicação subiu, mas ela está recebendo muito tráfego, por qualquer motivo,
+
+14
+00:00:36.750 --> 00:00:40.950
+um bug, enfim, o servidor interno dessa aplicação, desse pod,
+
+15
+00:00:41.150 --> 00:00:43.590
+ele parou e essa aplicação não está mais disponível.
+
+16
+00:00:43.670 --> 00:00:47.330
+Então não adianta mais o Kubernetes ficar mandando requisições para lá.
+
+17
+00:00:47.790 --> 00:00:51.810
+E como que a gente controla isso? É bem simples, eu vou mostrar agora como funciona,
+
+18
+00:00:52.070 --> 00:00:57.350
+como que controla tanto o Startup Pro, o Redness Pro e o Liveness Pro.
+
+19
+00:00:57.570 --> 00:00:59.590
+Então vamos começar aqui pelo Startup Pro.
+
+20
+00:01:00.130 --> 00:01:05.670
+Eu confesso que Startup Probe, dependendo do tipo de aplicação, não é tão utilizado.
+
+21
+00:01:05.690 --> 00:01:08.370
+O Regens Probe é muito utilizado e o Live
+
+22
+00:01:08.370 --> 00:01:12.050
+New Probe é realmente mais utilizado ainda. Então, vamos lá.
+
+23
+00:01:13.030 --> 00:01:15.010
+Então, vamos aqui no nosso projeto.
+
+24
+00:01:15.590 --> 00:01:18.530
+Aqui, eu venho no meu container, esse podzinho aqui,
+
+25
+00:01:18.650 --> 00:01:21.650
+e vamos fazer a nossa configuração. Então,
+
+26
+00:01:21.670 --> 00:01:26.010
+a primeira coisa que eu vou fazer aqui vai ser justamente o nosso Startup Probe.
+
+27
+00:01:26.620 --> 00:01:29.440
+Então, Startup Probe.
+
+28
+00:01:32.300 --> 00:01:33.560
+Eu vou fazer uma requisição HTTP.
+
+29
+00:01:35.110 --> 00:01:38.730
+Nessa requisição HTTP, eu vou falar qual rota eu vou requisitar. Ou seja,
+
+30
+00:01:38.830 --> 00:01:42.330
+qual rota que eu vou requisitar aqui. É justamente essa health.
+
+31
+00:01:42.510 --> 00:01:46.090
+Para verificar se já iniciou. Então, startup approval vai ficar assim.
+
+32
+00:01:46.230 --> 00:01:48.570
+Aplicação, você já iniciou? Vou te dar um contexto.
+
+33
+00:01:49.580 --> 00:01:51.800
+Eu criei um Kubernetes uma vez com a aplicação.
+
+34
+00:01:51.940 --> 00:01:55.000
+E era, se não me engano, 5 .6. Então,
+
+35
+00:01:55.000 --> 00:01:58.820
+era uma aplicação extremamente alegada. E ela tinha um processo de inicialização,
+
+36
+00:01:58.900 --> 00:02:02.340
+de ficar pronta mesmo, de iniciar. Realmente iniciar.
+
+37
+00:02:02.840 --> 00:02:07.440
+que demorava um pouco. Então, nesse caso, fez muito sentido criar essa rota,
+
+38
+00:02:07.440 --> 00:02:09.480
+por exemplo, barra health, que fala, olha,
+
+39
+00:02:09.540 --> 00:02:11.760
+quando eu bato nessa aplicação, ela fala, pronto, eu já iniciei.
+
+40
+00:02:11.860 --> 00:02:13.880
+Que é só para você saber, está iniciou ou não.
+
+41
+00:02:14.550 --> 00:02:16.290
+Então, eu pego a nossa rota aqui, barra health.
+
+42
+00:02:16.970 --> 00:02:18.630
+Então, aqui o nosso barra health.
+
+43
+00:02:19.190 --> 00:02:21.850
+Ele responde na porta 3000, certo?
+
+44
+00:02:23.080 --> 00:02:25.680
+E isso aqui já está o suficiente para a gente conseguir testar.
+
+45
+00:02:25.780 --> 00:02:31.020
+Mas eu ainda posso passar algumas outras configs aqui também, que é o producer.
+
+46
+00:02:35.500 --> 00:02:39.160
+eu sugiro que depois você copie isso daqui, então para você o que é o seguinte,
+
+47
+00:02:39.340 --> 00:02:45.740
+é simplesmente para mim verificar de quanto em quanto tempo eu vou verificar,
+
+48
+00:02:45.740 --> 00:02:49.720
+ficar validando se essa aplicação iniciou ou não,
+
+49
+00:02:49.880 --> 00:02:52.640
+e outra muito importante é essa daqui,
+
+50
+00:02:52.720 --> 00:02:55.940
+fail trade, essa que eu vou definir a quantidade de vezes que eu tentei,
+
+51
+00:02:55.980 --> 00:02:59.000
+Olha, eu verifiquei daqui 10 segundos, depois verifiquei daqui 10 segundos de novo,
+
+52
+00:02:59.420 --> 00:03:01.880
+Se essa aplicação caiu nesse intervalo, ou seja,
+
+53
+00:03:01.900 --> 00:03:03.700
+não ficou disponível ainda nesse intervalo de tempo,
+
+54
+00:03:03.900 --> 00:03:09.060
+durante três tentativas, três vezes eu tentei bater. E as três vezes retornou falha,
+
+55
+00:03:09.060 --> 00:03:14.000
+Eu entendo que não está pronto, não funcionou, não deu certo. Então esse é um ponto.
+
+56
+00:03:14.540 --> 00:03:19.160
+Então é isso que nós temos o nosso Startup Pro. Beleza?
+
+57
+00:03:19.740 --> 00:03:23.020
+Então, se você já quiser iniciar e aplicar isso, pode vir aqui.
+
+58
+00:03:24.030 --> 00:03:27.210
+Vou até aplicar aqui ao lado, Ctrl + Apply,
+
+59
+00:03:28.080 --> 00:03:32.550
+Menos F para ver se está tudo certo. 8s.
+
+60
+00:03:33.830 --> 00:03:34.930
+Vou aplicar o nosso deployment.
+
+61
+00:03:36.450 --> 00:03:38.310
+Configurou. Veja que está iniciando aqui agora.
+
+62
+00:03:38.790 --> 00:03:41.670
+Ele vai verificar se essa aplicação está pronta ou não.
+
+63
+00:03:41.810 --> 00:03:45.290
+Veja que agora ele demora um tempo mais para iniciar.
+
+64
+00:03:45.910 --> 00:03:49.010
+Lembrando que essa aplicação existe, esse endpoint. Se não existisse,
+
+65
+00:03:49.070 --> 00:03:51.050
+não funcionaria. Veja que já funcionou.
+
+66
+00:03:51.350 --> 00:03:54.870
+E agora ele vai criando os outros pods aqui. Então beleza. Esse aqui funcionou.
+
+67
+00:03:55.640 --> 00:03:57.640
+Depois eu vou deixar esse aqui tudo comentado.
+
+68
+00:03:57.760 --> 00:04:01.400
+Vou deixar aqui a linha comentada para você conseguir ter isso como referência.
+
+69
+00:04:02.440 --> 00:04:07.820
+O próximo, a gente vai verificar quando essa nossa aplicação pode receber tráfego.
+
+70
+00:04:08.380 --> 00:04:10.180
+Então, o que a gente pode fazer?
+
+71
+00:04:10.320 --> 00:04:12.480
+Eu posso criar um outro endpoint, inclusive tem isso,
+
+72
+00:04:12.560 --> 00:04:14.440
+não é o caso dessa aplicação, mas ele tem esse endpoint,
+
+73
+00:04:14.660 --> 00:04:17.660
+onde eu conectaria, inclusive, ao banco de dados. Para verificar,
+
+74
+00:04:17.660 --> 00:04:20.480
+olha, essa aplicação, além dela estar inicializada,
+
+75
+00:04:20.740 --> 00:04:24.880
+ela está 100% pronta para receber tráfego. Ou seja, inclusive,
+
+76
+00:04:25.140 --> 00:04:28.400
+nesse endpoint aqui, esse daqui, este,
+
+77
+00:04:28.810 --> 00:04:32.060
+que é para me dizer que ela está pronta para receber tráfego.
+
+78
+00:04:32.590 --> 00:04:35.590
+Então aqui eu poderia nesse endpoint ter uma conexão com o banco,
+
+79
+00:04:35.670 --> 00:04:38.790
+simplesmente para pingar no banco ali para verificar, olha, está tudo ok.
+
+80
+00:04:38.990 --> 00:04:41.530
+Então ela está inclusive conectada ao banco e está tudo certo,
+
+81
+00:04:41.610 --> 00:04:43.590
+pode mandar tráfego que eu vou aguentar a porrada aqui.
+
+82
+00:04:44.440 --> 00:04:47.480
+Então a gente vai utilizar agora esse endpoint, HEAD,
+
+83
+00:04:48.100 --> 00:04:52.560
+para verificar que ela está pronta para receber acessos. Então esse aqui é o readiness.
+
+84
+00:04:53.320 --> 00:04:57.480
+Então aqui sempre atenção nos nossos alinhamentos, então readiness,
+
+85
+00:04:57.680 --> 00:05:02.450
+Probe, vou bater nessa rota aqui, beleza?
+
+86
+00:05:04.740 --> 00:05:07.920
+A porta 3000. E aqui a gente pode passar as outras configurações.
+
+87
+00:05:08.850 --> 00:05:14.400
+Então vou passar aqui o nosso initial. Cuidado com esse lançamento.
+
+88
+00:05:14.860 --> 00:05:19.360
+O que eu vou fazer é verificar se essa aplicação está pronta para receber.
+
+89
+00:05:19.580 --> 00:05:23.540
+Ou seja, a partir de depois de 5 minutos. De 5 segundos.
+
+90
+00:05:24.820 --> 00:05:27.120
+Então só depois de 5 segundos que eu vou verificar se ela está pronta.
+
+91
+00:05:27.640 --> 00:05:29.640
+Lembrando que dependendo do tipo de aplicação, pode ser mais,
+
+92
+00:05:29.660 --> 00:05:32.160
+pode ser menos. Porque você depende muito do tipo de aplicação.
+
+93
+00:05:33.350 --> 00:05:36.210
+Aqui o period sequence, que eu vou ficar validando isso.
+
+94
+00:05:36.290 --> 00:05:37.550
+Vou deixar aqui com 5 também.
+
+95
+00:05:38.530 --> 00:05:41.510
+Normalmente esse initial delay aqui é 10 segundos, mas eu vou deixar com 5.
+
+96
+00:05:42.110 --> 00:05:43.830
+E eu vou entender que essa aplicação, ou seja,
+
+97
+00:05:43.870 --> 00:05:46.490
+eu tentei bater nela várias vezes. Falhou, então fail.
+
+98
+00:05:47.420 --> 00:05:52.160
+Se ela 3 vezes falhou, eu bati nesse endpoint 3 vezes.
+
+99
+00:05:52.260 --> 00:05:54.700
+Depois eu esperei 5 segundos. Ou a regra é, esperei 5 segundos.
+
+100
+00:05:55.510 --> 00:05:59.490
+Aí eu vou ficar batendo de 5 em 5 segundos ali. Se ele falhou 3 vezes, falhou 1 vez.
+
+101
+00:05:59.610 --> 00:06:02.170
+Eu vou lá depois de 5 segundos e bato de novo. Falhou três vezes.
+
+102
+00:06:02.290 --> 00:06:05.610
+Eu entendo que não está pronto para receber tráfego. Ele vai matar esse pod.
+
+103
+00:06:07.170 --> 00:06:11.800
+Vamos aplicar isso aqui. Vamos ver o que acontece. Se tem algum erro. Configurou.
+
+104
+00:06:12.550 --> 00:06:14.830
+Ele está recriando aqui. Como a gente mudou a nossa configuração.
+
+105
+00:06:14.910 --> 00:06:16.870
+Ele vai recriar. Vamos esperar aqui para ver.
+
+106
+00:06:18.960 --> 00:06:21.300
+Porque agora aqui ele é ready. Ele vai ficar ready.
+
+107
+00:06:21.380 --> 00:06:23.940
+Quando ele bater lá naquele endpoint. Ele responde que está tudo certo.
+
+108
+00:06:25.170 --> 00:06:29.070
+Estou certo. Aí já está criando o próximo. E agora a gente tem mais controle.
+
+109
+00:06:29.230 --> 00:06:30.990
+Porque agora eu só mando o tráfego para lá.
+
+110
+00:06:31.490 --> 00:06:33.290
+Para esse novo pod. Quando ele realmente.
+
+111
+00:06:33.900 --> 00:06:36.360
+Está disponível para receber requisições,
+
+112
+00:06:36.420 --> 00:06:38.040
+Então é um ponto muito, muito importante.
+
+113
+00:06:39.770 --> 00:06:41.270
+Beleza? Então você quer essa aplicação,
+
+114
+00:06:41.450 --> 00:06:46.310
+Ele verifica se ela está pronta ou não para receber nosso acesso.
+
+115
+00:06:47.060 --> 00:06:49.140
+E o outro, muito importante,
+
+116
+00:06:49.400 --> 00:06:52.000
+Que ele vai ficar batendo agora de tempos em tempos, você fala assim,
+
+117
+00:06:52.000 --> 00:06:54.940
+A cada 5 segundos ou cada 15 segundos, o tempo que você definir,
+
+118
+00:06:55.000 --> 00:06:58.140
+Bate nessa aplicação e verifica se ela está ok.
+
+119
+00:06:59.110 --> 00:07:01.590
+Então eu vou criar agora o nosso Liveness Pro.
+
+120
+00:07:02.500 --> 00:07:06.960
+Requisição do tipo HTTP GET. A nossa rota aqui, agora, é essa daqui.
+
+121
+00:07:10.740 --> 00:07:12.420
+A porta aqui está disponível 3000.
+
+122
+00:07:13.280 --> 00:07:17.180
+Eu vou colocar esse delay inicial. Aí você depende muito da aplicação.
+
+123
+00:07:17.340 --> 00:07:18.800
+Aqui é bom deixar bem claro.
+
+124
+00:07:18.880 --> 00:07:21.540
+Às vezes é uma aplicação PHP legada, uma aplicação Java legada.
+
+125
+00:07:22.160 --> 00:07:26.270
+Enfim, aí você coloca um delay maior. Certo?
+
+126
+00:07:26.790 --> 00:07:32.270
+Aqui eu vou passar o período também. Que ele vai ficar fazendo o retry ali.
+
+127
+00:07:32.670 --> 00:07:35.470
+E aqui a gente passa novamente o nosso fail count.
+
+128
+00:07:35.870 --> 00:07:37.930
+Então, a definição. Falhou três vezes,
+
+129
+00:07:38.010 --> 00:07:40.450
+Eu bati nessa aplicação. Depois de cinco segundos,
+
+130
+00:07:40.450 --> 00:07:42.590
+Bati de novo. Depois de cinco segundos, bati de novo.
+
+131
+00:07:43.170 --> 00:07:46.670
+Se ela não respondeu, derruba esse pod e cria de novo.
+
+132
+00:07:47.050 --> 00:07:48.670
+Então, ele vai ficar o tempo todo batendo.
+
+133
+00:07:48.710 --> 00:07:50.610
+O tempo todo o Kubernetes vai ficar ali batendo essa aplicação.
+
+134
+00:07:51.150 --> 00:07:52.590
+Ele vai ficar batendo esse endpoint aqui.
+
+135
+00:07:53.170 --> 00:07:56.250
+Olha, está pronto? Você está disponível? Está disponível? Está disponível?
+
+136
+00:07:56.250 --> 00:07:59.390
+Está disponível? Não disponível, mas você está saudável?
+
+137
+00:07:59.790 --> 00:08:01.450
+Você está saudável? Você está saudável?
+
+138
+00:08:01.490 --> 00:08:03.690
+Vai ficar o tempo todo perguntando para ela, batendo esse endpoint aqui.
+
+139
+00:08:04.390 --> 00:08:07.830
+De 5 em 5 segundos. E verificando. Se ele falhou 3 vezes. Você vai falar,
+
+140
+00:08:07.990 --> 00:08:10.310
+Se não está saudável. Eu vou te derrubar e criar de novo.
+
+141
+00:08:11.090 --> 00:08:12.250
+Isso que é muito importante.
+
+142
+00:08:13.800 --> 00:08:17.430
+Então vamos aplicar aqui. Agora vai recriar aqui.
+
+143
+00:08:20.880 --> 00:08:24.620
+Isso que é muito importante. Porque agora eu tenho a garantia. Que essa aplicação,
+
+144
+00:08:25.220 --> 00:08:29.380
+Ou seja. Que esses pods aqui. Estão sempre disponíveis. Ou seja.
+
+145
+00:08:29.400 --> 00:08:34.440
+Eu só vou ter pods saudáveis. Se eventualmente. Deu um erro fatal. Aqui no meu pod.
+
+146
+00:08:34.540 --> 00:08:37.880
+E por qualquer motivo. O servidor caiu. E não vai ficar mandando requisição para lá.
+
+147
+00:08:37.940 --> 00:08:40.020
+Porque não está disponível mais para receber requisições,
+
+148
+00:08:40.800 --> 00:08:45.100
+Então veja aqui. Está atualizando aqui bonitinho. Está ficando aqui tudo ok. E é isso.
+
+149
+00:08:46.110 --> 00:08:49.280
+Vou subir aqui de novo o nosso watch forward.
+
+150
+00:08:49.520 --> 00:08:51.620
+Para me acessar. Vou acessar aqui a nossa aplicação.
+
+151
+00:08:52.960 --> 00:08:54.840
+Está aqui. Está linda aqui funcionando.
+
+152
+00:08:54.900 --> 00:08:57.220
+E eu sei que todos aqui estão funcionando com sucesso.
+
+153
+00:08:57.820 --> 00:08:59.620
+Beleza? Então a nossa aplicação está funcionando.
+
+154
+00:08:59.640 --> 00:09:01.000
+Está tudo ok. Está tudo lindo aqui.
+
+155
+00:09:01.600 --> 00:09:04.280
+E nossos pods estão sempre ok.
+
+156
+00:09:04.800 --> 00:09:06.380
+Então se eventualmente algum pod ali cair,
+
+157
+00:09:06.440 --> 00:09:07.860
+a gente já sabe que ele criou um outro pod,
+
+158
+00:09:08.000 --> 00:09:10.740
+então hoje eu tenho três pods aqui nessa aplicação, no nosso projeto.
+
+159
+00:09:11.400 --> 00:09:14.240
+Se eventualmente eu deleto qualquer pod aqui, ele já criou um outro,
+
+160
+00:09:14.320 --> 00:09:17.720
+seguindo todo esse fluxo aqui de verificação,
+
+161
+00:09:17.720 --> 00:09:21.660
+se ele está ativo ou não, se ele está estável ou não,
+
+162
+00:09:21.720 --> 00:09:24.220
+se ele está saudável ou não. Se o pod estiver ok,
+
+163
+00:09:24.340 --> 00:09:26.560
+estiver saudável e continuar saudável,
+
+164
+00:09:26.640 --> 00:09:29.780
+então se ele continua saudável mesmo depois de ter inicializado,
+
+165
+00:09:29.860 --> 00:09:32.840
+mesmo depois de estar pronto para receber a aquisição, ele mantém esse pod.
+
+166
+00:09:32.860 --> 00:09:35.020
+Se não tiver, ele mata o pod e sobe um outro.
+
+167
+00:09:35.220 --> 00:09:36.660
+Então isso aqui é muito importante para a gente
+
+168
+00:09:36.660 --> 00:09:40.240
+garantir que o nosso sistema está sempre estável.
+
+169
+00:09:40.380 --> 00:09:43.460
+Isso aqui é algo muito importante e que você tem que utilizar.
+
+170
+00:09:43.700 --> 00:09:46.300
+Com certeza tem que utilizar. Especialmente esses dois aqui.
+

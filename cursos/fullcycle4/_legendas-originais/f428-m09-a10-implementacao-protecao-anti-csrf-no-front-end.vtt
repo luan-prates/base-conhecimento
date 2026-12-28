@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.280
+Vamos agora fazer a implementação do anti-CSRF no front-end SPA.
+
+2
+00:00:06.820 --> 00:00:10.920
+Então, a intenção aqui não é fazer essa proteção exatamente com Vue,
+
+3
+00:00:11.220 --> 00:00:17.740
+a gente tem que entender o conceito, que aí você pode implementar com Vue, com React, com Angular, com Svelte,
+
+4
+00:00:17.820 --> 00:00:19.760
+com qualquer coisa que você queira.
+
+5
+00:00:20.780 --> 00:00:26.100
+A questão é que nós vimos que tem que se implementar o signer double submit cookie,
+
+6
+00:00:26.860 --> 00:00:33.140
+então, como o front-end se carrega totalmente no browser,
+
+7
+00:00:33.520 --> 00:00:39.880
+antes de fazer qualquer coisa, eu já tenho que garantir que esse token esteja na minha aplicação.
+
+8
+00:00:39.880 --> 00:00:49.160
+Então, nós vamos ter que fazer aquela chamada para o barra CSRF Token.
+
+9
+00:00:50.100 --> 00:00:53.040
+A questão é, onde que nós vamos armazenar isso?
+
+10
+00:00:53.740 --> 00:00:58.460
+No cookie já tem o armazenamento, eu vou fazer com outro cookie.
+
+11
+00:00:59.060 --> 00:01:05.900
+Nós podemos usar local storage ou algum outro storage qualquer.
+
+12
+00:01:07.060 --> 00:01:07.900
+Na verdade,
+
+13
+00:01:09.160 --> 00:01:12.160
+o que se recomenda para poder fazer o armazenamento
+
+14
+00:01:12.160 --> 00:01:13.040
+não é nenhum deles.
+
+15
+00:01:14.080 --> 00:01:16.800
+Se recomenda armazenar dentro do próprio HTML
+
+16
+00:01:16.800 --> 00:01:19.280
+na tag mera,
+
+17
+00:01:19.280 --> 00:01:22.000
+que fica ali no header.
+
+18
+00:01:22.700 --> 00:01:23.200
+Por quê?
+
+19
+00:01:24.960 --> 00:01:25.680
+Uma vez
+
+20
+00:01:25.680 --> 00:01:28.000
+que você estabeleceu esse
+
+21
+00:01:28.000 --> 00:01:29.980
+CSRF, é como se você tivesse iniciado
+
+22
+00:01:29.980 --> 00:01:31.960
+uma sessão. Então, está esse
+
+23
+00:01:31.960 --> 00:01:34.040
+valor, vai estar o valor aqui
+
+24
+00:01:34.040 --> 00:01:34.480
+em cima.
+
+25
+00:01:37.420 --> 00:01:38.260
+E aí, fechou
+
+26
+00:01:38.260 --> 00:01:40.060
+o browser, fechou a aba e
+
+27
+00:01:40.060 --> 00:01:42.340
+abriu novamente, vai se gerar
+
+28
+00:01:42.340 --> 00:01:42.900
+um novo,
+
+29
+00:01:44.360 --> 00:01:45.740
+permitindo mais segurança.
+
+30
+00:01:46.400 --> 00:01:51.680
+Porque se você acaba gerando e armazenando no local storage,
+
+31
+00:01:53.520 --> 00:01:59.480
+você vai ter que identificar quando tem um novo acesso para poder fazer uma renovação.
+
+32
+00:02:00.480 --> 00:02:10.420
+Então, a ideia é justamente criar uma sessão que quando o usuário fecha o browser, ela morre, eu perco esses dados.
+
+33
+00:02:10.840 --> 00:02:12.660
+Então, se torna mais fácil.
+
+34
+00:02:15.500 --> 00:02:28.500
+Aí, para poder fazer e consolidar essa mudança, nós temos que fazer algumas modificações lá naquele client de cookie que nós tínhamos criado antes.
+
+35
+00:02:28.500 --> 00:02:38.060
+Aqueles métodos de login e refresh token que estavam fazendo um FAT manual vão agora
+
+36
+00:02:38.060 --> 00:02:45.460
+estar usando sempre o POST, porque ele vai acabar caindo no make request
+
+37
+00:02:45.460 --> 00:02:52.180
+que vai posicionar o refresh token ali no header, que é o que a gente precisa
+
+38
+00:02:52.180 --> 00:02:55.540
+porque o cookie já vai ser enviado de forma automática.
+
+39
+00:02:56.400 --> 00:03:00.120
+Então, aqui eu fiz essa mudança, no refresh token
+
+40
+00:03:00.120 --> 00:03:04.060
+também a mesma coisa. Isso torna até mais simples. Mas o ponto
+
+41
+00:03:04.060 --> 00:03:13.080
+é que agora, na hora que eu for enviar a chamada, eu vou tentar aplicar o CSRF Token no header,
+
+42
+00:03:13.740 --> 00:03:32.560
+gerando a nova config que é passada para o FAT API. Então aqui embaixo nós temos o método que vai fazer isso. Então aqui mais uma vez, analiso se, inclusive até esqueci, olha a vulnerabilidade aqui, esqueci de passar um outro verbo inseguro que é o pet.
+
+43
+00:03:33.440 --> 00:03:44.620
+Analiso se é um verbo inseguro e tento extrair a informação do mera, a gente ainda não tem, nós não criamos isso, nós vamos fazer juntos.
+
+44
+00:03:44.640 --> 00:03:45.680
+do mera, a gente ainda não tem, nós não criamos isso, nós vamos fazer juntos.
+
+45
+00:03:49.200 --> 00:03:52.380
+Tento pegar aqui com o carrySelector um csrftoken e vai estar lá no content o valor.
+
+46
+00:03:53.000 --> 00:03:56.460
+Então se é um método inseguro e eu tenho esse csrftoken
+
+47
+00:03:56.460 --> 00:04:01.880
+concateno tudo que eu já tenho em config e acrescento o valor
+
+48
+00:04:01.880 --> 00:04:06.500
+do meu csRF token.
+
+49
+00:04:07.240 --> 00:04:10.240
+Aqui é acrescentado esse decode, o R content,
+
+50
+00:04:10.520 --> 00:04:12.960
+porque na hora que é gerado, eu posso ter um valor
+
+51
+00:04:12.960 --> 00:04:18.720
+que é decodificado na hora que se faz a transmissão.
+
+52
+00:04:19.380 --> 00:04:21.340
+Então, aqui a gente corrige isso.
+
+53
+00:04:22.480 --> 00:04:25.660
+Mas aí é aplicado ali e feito o envio.
+
+54
+00:04:25.740 --> 00:04:27.200
+A gente vai testar tudo isso nessa aula.
+
+55
+00:04:27.760 --> 00:04:30.160
+Então, o ponto é, eu tenho que, de algum modo,
+
+56
+00:04:30.860 --> 00:04:33.500
+independente se o usuário está acessando a página de login,
+
+57
+00:04:33.500 --> 00:04:40.440
+inclusive a gente esquece que o login deve ser protegido também,
+
+58
+00:04:41.000 --> 00:04:45.880
+o ataque de CSRF não permite somente que o atacante faça solicitações
+
+59
+00:04:45.880 --> 00:04:47.820
+em seu nome, mas ele pode fazer
+
+60
+00:04:47.820 --> 00:04:49.580
+que você faça
+
+61
+00:04:49.580 --> 00:04:51.240
+solicitações no nome dele.
+
+62
+00:04:53.420 --> 00:04:55.200
+Pode-se ter um e-commerce
+
+63
+00:04:55.200 --> 00:04:57.840
+que o atacante tem a
+
+64
+00:04:57.840 --> 00:04:59.800
+conta dele lá bonitinha e ele quer que você
+
+65
+00:04:59.800 --> 00:05:01.160
+faça uma compra pra ele.
+
+66
+00:05:03.960 --> 00:05:07.340
+Então, desse local host na porta 9000,
+
+67
+00:05:07.440 --> 00:05:08.620
+que seria o site do atacante,
+
+68
+00:05:09.920 --> 00:05:12.020
+como eu não acrescentei a proteção aqui
+
+69
+00:05:12.020 --> 00:05:16.020
+no formulário de login, por exemplo,
+
+70
+00:05:16.020 --> 00:05:19.120
+porque aqui eu não tenho nem que estar autenticado,
+
+71
+00:05:19.540 --> 00:05:24.500
+mas a questão é que está envolvendo o cookie.
+
+72
+00:05:25.120 --> 00:05:29.920
+Se está envolvendo o cookie, pode-se ter vulnerabilidade de CSRF.
+
+73
+00:05:30.260 --> 00:05:34.260
+É isso que a gente tem que ter, pode pregar assim na parede e sempre lembrar disso.
+
+74
+00:05:35.680 --> 00:05:39.600
+Então ele força o login na conta dele, porque ele tem a senha e tudo mais,
+
+75
+00:05:41.100 --> 00:05:42.820
+com o FET com qualquer outra coisa.
+
+76
+00:05:44.020 --> 00:05:46.100
+O access token e refresh ficam ali no cookie.
+
+77
+00:05:48.780 --> 00:05:51.160
+Então, sei lá, você está fazendo outra coisa,
+
+78
+00:05:51.280 --> 00:05:54.600
+fez um F5 aqui e não percebeu que aqui no cantinho
+
+79
+00:05:54.600 --> 00:06:00.280
+está lá o usuário XPTO,
+
+80
+00:06:00.720 --> 00:06:02.480
+não sei se tem em foto alguma coisa assim,
+
+81
+00:06:02.560 --> 00:06:04.400
+mas aí você escolhe lá um iPhone
+
+82
+00:06:04.400 --> 00:06:07.360
+e faz a compra.
+
+83
+00:06:08.540 --> 00:06:09.740
+O que vai acontecer?
+
+84
+00:06:12.400 --> 00:06:16.720
+Você vai fazer a compra na conta do atacante e vai enviá-la para o endereço dele.
+
+85
+00:06:17.180 --> 00:06:17.820
+Isso acontece.
+
+86
+00:06:18.900 --> 00:06:22.820
+Então, às vezes, ele pode logar no nome dele para você poder fazer alguma coisa para ele.
+
+87
+00:06:23.760 --> 00:06:27.340
+Então, no login também nós temos que ter essa proteção aqui.
+
+88
+00:06:28.640 --> 00:06:33.140
+A questão é justamente que o SPA carrega-se totalmente no front-end,
+
+89
+00:06:33.140 --> 00:06:37.800
+como que eu faço para, antes do usuário fazer qualquer coisa,
+
+90
+00:06:38.060 --> 00:06:43.920
+carregar esse CSRF token, que nós temos agora o endpoint ali na API.
+
+91
+00:06:46.060 --> 00:06:47.900
+Eu poderia colocar isso diretamente
+
+92
+00:06:47.900 --> 00:06:51.520
+no componente de login, mas
+
+93
+00:06:51.520 --> 00:06:56.140
+vamos pensar que eu posso estar em uma página
+
+94
+00:06:56.140 --> 00:06:59.320
+1 ou qualquer outra página aqui do meu SPA
+
+95
+00:06:59.320 --> 00:07:04.140
+e eu posso dar um Enter, fazer um Refresh, então ele tem que carregar em qualquer lugar.
+
+96
+00:07:05.080 --> 00:07:11.260
+Então no caso do Vue.js, tem aquele evento de antes de renderizar uma rota,
+
+97
+00:07:11.260 --> 00:07:14.100
+que seria o local mais adequado.
+
+98
+00:07:14.860 --> 00:07:17.900
+Então, vamos fazer o seguinte aqui, eu vou pegar,
+
+99
+00:07:19.860 --> 00:07:26.820
+tentar extrair o CSRF token, pegando da tag mera que está lá no header.
+
+100
+00:07:27.820 --> 00:07:31.920
+Então, eu vou pegar exatamente isso aqui. Eu tenho um selector
+
+101
+00:07:31.920 --> 00:07:36.200
+que eu tento pegar o mera e vou chamar
+
+102
+00:07:36.200 --> 00:07:38.800
+assim CSRF-token e o content.
+
+103
+00:07:39.620 --> 00:07:41.100
+Vou tentar pegar o valor.
+
+104
+00:07:43.860 --> 00:07:47.880
+Aí eu já posso iniciar o meu http que está aqui embaixo
+
+105
+00:07:47.880 --> 00:07:54.880
+esse http aqui
+
+106
+00:07:54.880 --> 00:08:01.320
+poderia sempre
+
+107
+00:08:01.320 --> 00:08:04.480
+pegar essas informações aqui pra cima
+
+108
+00:08:04.480 --> 00:08:09.240
+porque senão não vou conseguir extrair isso aqui, né?
+
+109
+00:08:09.260 --> 00:08:11.200
+Depois a gente faz a verificação aqui embaixo.
+
+110
+00:08:16.840 --> 00:08:18.760
+Então, eu inicio o meu objeto.
+
+111
+00:08:21.760 --> 00:08:46.840
+E aí, em caso, o primeiro if vai ser assim, independente se é login, se é qualquer outra coisa, se eu não preciso passar acho que as informações
+
+112
+00:08:46.840 --> 00:08:48.720
+eu vou ter que passar todas porque o
+
+113
+00:08:48.720 --> 00:08:50.260
+requires alph aqui
+
+114
+00:08:50.260 --> 00:08:52.040
+ele é true, por padrão
+
+115
+00:08:52.040 --> 00:08:54.720
+né, aí ele vai tentar fazer
+
+116
+00:08:54.720 --> 00:08:56.580
+refresh token aqui, não tem isso
+
+117
+00:08:56.580 --> 00:08:59.060
+então eu passo vazio aqui
+
+118
+00:08:59.060 --> 00:09:00.600
+não tem nenhuma
+
+119
+00:09:00.600 --> 00:09:02.680
+configuração e
+
+120
+00:09:02.680 --> 00:09:04.420
+falso pra ele não tentar fazer
+
+121
+00:09:04.420 --> 00:09:05.200
+refresh token.
+
+122
+00:09:05.200 --> 00:09:25.480
+Uma vez feito isso, tenho aqui os dados, aí nós vamos pegar aqui a tag mera de document, create element
+
+123
+00:09:25.480 --> 00:09:27.620
+mera, que é a mera que eu vou criar
+
+124
+00:09:27.620 --> 00:09:29.340
+coloco o nome pra ela
+
+125
+00:09:29.340 --> 00:09:31.600
+qual é o conteúdo que ele veio lá
+
+126
+00:09:31.600 --> 00:09:32.560
+da API
+
+127
+00:09:32.560 --> 00:09:35.380
+e adiciono no header
+
+128
+00:09:35.380 --> 00:09:37.080
+com append child
+
+129
+00:09:37.080 --> 00:09:39.620
+pronto, então isso aqui é a criação
+
+130
+00:09:39.620 --> 00:09:41.160
+usando apenas o próprio DOM
+
+131
+00:09:41.160 --> 00:09:43.360
+do JavaScript, pronto
+
+132
+00:09:43.360 --> 00:09:53.980
+então isso aqui já vai analisar, aí depois ele verifica se é login, se é logout, aí se não tem o expiry time dos dois, ele faz um logout também.
+
+133
+00:09:54.780 --> 00:10:06.860
+Então foi uma pequena mudança. Então isso aqui agora vai fazer com que quando eu faço refresh, acesso a aplicação, ele sempre vai fazer a chamada para poder pegar a informação.
+
+134
+00:10:08.160 --> 00:10:10.540
+Então, aqui em elements, em header,
+
+135
+00:10:12.700 --> 00:10:15.860
+numera csrftoken, está aqui o meu token.
+
+136
+00:10:16.940 --> 00:10:18.560
+E aqui está o ponto, o atacante,
+
+137
+00:10:18.900 --> 00:10:21.240
+ele vai fazer a chamada cruzada,
+
+138
+00:10:21.440 --> 00:10:23.920
+o cookie vai ser enviado, mas ele não vai ter acesso aqui.
+
+139
+00:10:24.120 --> 00:10:28.220
+Então, ele teria que combinar um XSS
+
+140
+00:10:28.220 --> 00:10:31.900
+com um CSRF, e é legal que a gente consegue entender agora
+
+141
+00:10:31.900 --> 00:10:35.880
+como as coisas estão funcionando por debaixo dos panos, apesar que se ele consegue fazer
+
+142
+00:10:35.880 --> 00:10:39.960
+um XSS, ele não precisaria de CSRF
+
+143
+00:10:39.960 --> 00:10:43.820
+porque ele já tem controle ali pra poder fazer qualquer chamada
+
+144
+00:10:43.820 --> 00:10:50.600
+mas se ele quisesse fazer via CSRF, teria que extrair esse valor e não tem.
+
+145
+00:10:50.600 --> 00:10:58.840
+Nós vamos adicionar ele de forma manual, como nós vimos aqui anteriormente.
+
+146
+00:11:01.540 --> 00:11:07.000
+Então sempre quando for algo não seguro, ele vai fazer a proteção.
+
+147
+00:11:07.000 --> 00:11:10.000
+Então agora vamos fazer aqui a chamada.
+
+148
+00:11:10.000 --> 00:11:18.000
+Vou limpar tudo aqui. Pronto. Então vamos ver o que foi enviado.
+
+149
+00:11:18.000 --> 00:11:28.680
+Nós temos aqui o cookie e vai ter também o cookie do csrf, deveria ter.
+
+150
+00:11:30.060 --> 00:11:31.780
+A questão é achá-lo.
+
+151
+00:11:34.680 --> 00:11:36.740
+Aqui se eu fiz a chamadinha.
+
+152
+00:11:37.240 --> 00:11:39.440
+Vamos até verificar uma coisa aqui.
+
+153
+00:11:41.180 --> 00:11:42.660
+Vou fazer um logout.
+
+154
+00:11:42.700 --> 00:11:48.120
+Vou fazer um logout.
+
+155
+00:11:54.000 --> 00:11:55.300
+Quando eu fiz isso aqui, ele tem que ter inscrito lá o cookie, o cookie da resposta.
+
+156
+00:11:57.380 --> 00:11:57.820
+Não, http on, secure, etc.
+
+157
+00:12:06.240 --> 00:12:08.540
+Tá, então, ok. aqui deu certo, mas eu não consegui achar ainda do request
+
+158
+00:12:08.540 --> 00:12:11.980
+acho que eu estava olhando o response, né?
+
+159
+00:12:11.980 --> 00:12:13.820
+por isso, aqui
+
+160
+00:12:13.820 --> 00:12:16.520
+está sendo passado
+
+161
+00:12:16.520 --> 00:12:21.700
+a gente já testou a API, ela daria errado com o login
+
+162
+00:12:21.700 --> 00:12:26.620
+quando eu passo um csrf, mas ele vai ter que ser passado aqui também,
+
+163
+00:12:26.740 --> 00:12:28.560
+está vendo que os dois valores são iguais?
+
+164
+00:12:31.720 --> 00:12:34.560
+E aí quando eu faço agora a chamada do protected,
+
+165
+00:12:36.000 --> 00:12:37.420
+que é get, não vai usar,
+
+166
+00:12:38.720 --> 00:12:44.800
+mas aí, para que a gente possa consolidar o nosso teste,
+
+167
+00:12:44.800 --> 00:12:51.600
+eu posso fazer aqui uma outra chamada, fazendo um post.
+
+168
+00:12:54.360 --> 00:13:00.340
+Aqui eu não vou fazer nada, vou deixar vazio só para que a gente veja ele acontecendo lá no browser.
+
+169
+00:13:02.340 --> 00:13:15.560
+Então, esse aqui é o post. Então nós vamos ter que ver aqui que na request passou o access token e o csrftoken, mais ele aqui.
+
+170
+00:13:15.760 --> 00:13:27.620
+Vamos testar agora com o atacante. Não adianta nada eu tentar fazer qualquer chamada, até mesmo para poder tentar emitir um csRF token aqui ou acessar a área protegida,
+
+171
+00:13:28.120 --> 00:13:32.420
+eu vou receber um 403. Ele nem vai testar o CSRF.
+
+172
+00:13:33.000 --> 00:13:34.220
+Ele vai acabar caindo
+
+173
+00:13:34.220 --> 00:13:40.320
+na proteção do Orange e do Heifer, porque na hora que ele faz a chamada,
+
+174
+00:13:40.320 --> 00:13:43.520
+olha só como que vai ser feito aqui.
+
+175
+00:13:44.620 --> 00:13:45.320
+Está vendo?
+
+176
+00:13:47.320 --> 00:13:47.420
+Porque eu não tenho nenhuma página específica,
+
+177
+00:13:50.120 --> 00:13:50.700
+então o ref é igual ao orange, exceto pela barra.
+
+178
+00:13:52.920 --> 00:13:53.000
+Então já é feita ali a validação,
+
+179
+00:13:54.600 --> 00:13:59.500
+e tem o chorus também que impede que o JavaScript acesse qualquer dado,
+
+180
+00:13:59.780 --> 00:14:02.600
+mas a gente viu que só isso não é suficiente.
+
+181
+00:14:03.320 --> 00:14:05.440
+Mas vamos fazer
+
+182
+00:14:05.440 --> 00:14:09.440
+aqui
+
+183
+00:14:09.440 --> 00:14:15.440
+uma adição do http://localhost na porta 9000.
+
+184
+00:14:15.440 --> 00:14:22.440
+Dessa forma aqui nós vamos permitir que ele faça a chamada.
+
+185
+00:14:22.760 --> 00:14:24.180
+Então,
+
+186
+00:14:24.180 --> 00:14:35.000
+ao fazer aqui a chamada, vamos ver qual é o erro que ele...
+
+187
+00:14:35.000 --> 00:14:42.240
+Na verdade, é bom colocar o CORS aqui, porque senão a gente não consegue nem ver o erro acontecendo.
+
+188
+00:14:42.040 --> 00:14:46.440
+A gente não consegue nem ver o eu acontecendo.
+
+189
+00:14:46.800 --> 00:14:47.860
+Aí, ó.
+
+190
+00:14:50.740 --> 00:14:54.880
+Nós tivemos um CSRF token missing.
+
+191
+00:14:57.580 --> 00:14:57.620
+Ele continua passando token de acesso, né?
+
+192
+00:15:04.560 --> 00:15:05.900
+Mas ele vai passar o CSRF que já está gravado no cookie, mas eu vou ter que passar
+
+193
+00:15:05.900 --> 00:15:08.100
+o meu. Eu não vou ter acesso
+
+194
+00:15:08.100 --> 00:15:09.380
+a esse valor aqui.
+
+195
+00:15:10.600 --> 00:15:11.980
+Quando a gente faz um
+
+196
+00:15:11.980 --> 00:15:13.920
+document.cookie
+
+197
+00:15:13.920 --> 00:15:15.700
+aqui
+
+198
+00:15:15.700 --> 00:15:18.140
+em modo localhost
+
+199
+00:15:18.140 --> 00:15:20.260
+eu tenho esse acesso, tem que tomar cuidado.
+
+200
+00:15:20.680 --> 00:15:21.940
+Por isso que é necessário
+
+201
+00:15:21.940 --> 00:15:24.020
+rodar em modo seguro com o HTTPS.
+
+202
+00:15:25.420 --> 00:15:28.700
+Eu não vou ter acesso a esse valor aqui.
+
+203
+00:15:29.740 --> 00:15:38.320
+Então mesmo que eu tente fazer essa chamada aqui para poder colocar um novo valor no cookie
+
+204
+00:15:38.320 --> 00:15:50.360
+e o browser aceite essa chamada, olha só, network, nós vamos ver aqui que agora ele está usando ali um WK alguma coisa.
+
+205
+00:15:51.620 --> 00:15:55.260
+Então eu tenho esse camaradinho aqui, mas a questão é que numera,
+
+206
+00:15:56.000 --> 00:16:02.040
+numera, eu tenho esse valor.
+
+207
+00:16:02.060 --> 00:16:08.940
+eu tenho esse valor.
+
+208
+00:16:12.520 --> 00:16:15.880
+Então, quando eu tentar fazer essa chamada,
+
+209
+00:16:17.000 --> 00:16:23.300
+por aqui,
+
+210
+00:16:25.420 --> 00:16:27.420
+eu vou ter que primeiro tentar
+
+211
+00:16:27.420 --> 00:16:30.100
+fazer
+
+212
+00:16:30.100 --> 00:16:31.200
+uma nova
+
+213
+00:16:31.200 --> 00:16:32.740
+um storage
+
+214
+00:16:32.740 --> 00:16:34.740
+no cookie
+
+215
+00:16:34.740 --> 00:16:36.980
+com csrf
+
+216
+00:16:36.980 --> 00:16:39.880
+se eu conseguir fazer
+
+217
+00:16:39.880 --> 00:16:41.240
+esse storage, pronto, aí
+
+218
+00:16:41.240 --> 00:16:48.360
+eu posso pegar o valor dele e jogar no header,
+
+219
+00:16:48.360 --> 00:16:50.680
+que eu consigo mandar a duplinha.
+
+220
+00:16:50.680 --> 00:16:53.760
+Mas aí que está a questão,
+
+221
+00:16:53.760 --> 00:16:57.280
+o double sub-mead cookie não trabalha sozinho.
+
+222
+00:16:57.280 --> 00:17:00.000
+Quando eu tiver com o https,
+
+223
+00:17:00.000 --> 00:17:03.080
+eu não vou conseguir,
+
+224
+00:17:03.080 --> 00:17:05.320
+posso até conseguir fazer
+
+225
+00:17:05.320 --> 00:17:08.500
+o storage
+
+226
+00:17:08.500 --> 00:17:11.880
+do cookie
+
+227
+00:17:11.880 --> 00:17:12.740
+mas
+
+228
+00:17:12.740 --> 00:17:19.740
+pela proteção do cores eu não vou ter o valor do csrftoken
+
+229
+00:17:22.040 --> 00:17:28.420
+para poder adicionar numera ou gravar ele em algum lugar, ele não vai dar acesso
+
+230
+00:17:28.420 --> 00:17:32.740
+então ele pode até adicionar
+
+231
+00:17:32.740 --> 00:17:35.880
+no cookie, mas eu não vou conseguir passar o outro
+
+232
+00:17:35.880 --> 00:17:39.000
+que é a garantia que vai
+
+233
+00:17:39.000 --> 00:17:42.860
+a gente está fazendo uma requisição não falsificada
+
+234
+00:17:42.860 --> 00:17:50.640
+então olha que complexo toda essa questão de manusear browsers e a web.
+
+235
+00:17:51.120 --> 00:17:54.720
+Esclarece muito mais e eu tenho certeza que a partir dessas aulas,
+
+236
+00:17:54.720 --> 00:18:01.940
+você vai se proteger você mesmo sabendo o que você deve fazer
+
+237
+00:18:01.940 --> 00:18:05.320
+para não vazar as suas próprias credenciais também.
+
+238
+00:18:05.940 --> 00:18:12.920
+Uma dica importante é se você está acessando um site que tem a procedência duvidosa,
+
+239
+00:18:15.020 --> 00:18:21.000
+acesse em modo anônimo, porque aí você não vai estar autenticado com nenhuma credencial de nada.
+
+240
+00:18:33.920 --> 00:18:34.020
+de nada. Então se esse site tentar fazer um CSRF e o site idôneo está com essa falha, o site não vai conseguir no final das contas.
+
+241
+00:18:47.720 --> 00:18:48.720
+Mas enfim, então essa aqui é a proteção mínima que a gente deve fazer com o SPA, fazer esse double submit cookie para que o atacante não consiga de fato fazer a chamada em nosso nome.
+
+242
+00:18:54.920 --> 00:18:55.000
+Eu vou deixar esse localhost na porta 9000 aqui para que vocês possam fazer a brincadeira.
+

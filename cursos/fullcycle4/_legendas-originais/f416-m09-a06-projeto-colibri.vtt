@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:23.980
+Olá, pessoal, seja bem-vindo a mais uma aula. Nesta aula, pessoal, vamos falar sobre o projeto Colibri. O que é este projeto, por que ele existe, qual a intenção dele e por que nós decidimos criá-lo, tá bom? Ao passar do tempo, nós estávamos criando muitas aplicações em Go e sempre, toda vez que a gente precisava criar aplicações em Go, a gente estava carregando
+
+2
+00:00:23.980 --> 00:00:53.200
+um boilerplate muito grande de arquivos. Normalmente, quando a gente dava o primeiro commit em um novo microserviço, aquele commit ficava gigantesco com uma quantidade de arquivos que era só o arquivo boilerplate. Tipo, conectar um banco de dados, conectar um top, conectar uma fila, conectar um redis. E esse arquivo, esses arquivos boilerplate, eles eram carregados e replicados em cada microserviço.
+
+3
+00:00:53.470 --> 00:01:23.460
+E pensando em facilitar o nosso dia e padronizar, decidimos criar um SDK. Não vou dizer que é um framework tão robusto como o Spring, por exemplo. Não, longe disso. Eu vou ser mais humilde. Mas nós, eu e outro amigo, o Rafa também, a gente decidiu criar ali o Colibri. Já tinha uma boa parte dele criado e decidimos agora criar algo oficial. Então, decidimos nesse nome Colibri devido ao passarinho,
+
+4
+00:01:23.800 --> 00:01:53.010
+E ele tem sido um facilitador para nós codificarmos no dia a dia. Mas, Dan, a linguagem Go já é extremamente simples. Poxa, precisa realmente esse DK? Eu vou criar uma dependência? Eu não sei o que está acontecendo embaixo do código. Realmente, você pode pensar dessa forma e tudo bem pensar dessa forma. Realmente, o Go é extremamente performático. E eu vou lhe mostrar exemplos lado a lado de como seria você utilizar, por exemplo, fazer uma consulta no Go puro,
+
+5
+00:01:53.430 --> 00:02:16.330
+e utilizando o Colibri. Vai ser bem legal você entender ali o porquê que nós decidimos fazer isso, tá bom? Mostrando aqui o pacote do no-goldev do Colibri, nós temos ali algumas... O nome do pacote, como é que está, um básico aqui de documentação da própria Package Go, mas temos aqui no GitHub o próprio projeto, tá?
+
+6
+00:02:16.790 --> 00:02:41.660
+Então, se você entrar aqui em colibri-project-dev, você vai ver aqui o projeto em si, está o URL aqui da documentação, o e-mail nosso do projeto, e tem aqui alguns repositórios. O que eu vou mostrar agora para você é o repositório principal onde está o projeto, que é o colibri-sdk-go, e também nós temos aqui um sdk-go-examples. Então, você pode utilizar esse carinha aqui,
+
+7
+00:02:41.910 --> 00:03:10.670
+que vai ter vários exemplos, vários micro-serviços. Nós queremos dois micro-serviços com exemplos de todos os tipos de funcionalidade que temos dentro do SDK, tá bom? Também é legalzinho, você pode baixar ele aqui na sua máquina, subir ele, e vai ser bem bacana para você ter o exemplo e estudar, beleza? Nós vamos entrar aqui no nosso Colibri SDK. Então, basicamente, ele é um conjunto de código que vai facilitar, reduzir a carga
+
+8
+00:03:11.310 --> 00:03:40.050
+para o meu dia a dia quando eu estiver criando o meu serviço. Então, eu tenho aqui um package, onde eu tenho ali, por exemplo, uma base que seria para todo o microserviço, conexão com o cloud, a parte de configurações do meu projeto, log, monitoramento, oficialidade do meu projeto, segurança, testes, transações, tipos personalizados, validação, que eu poderia ter em qualquer projeto. E aí, eu tenho outros módulos mais, vamos dizer assim, que eu posso acionar ou não. Lembra do main, onde eu coloquei ali
+
+9
+00:03:40.130 --> 00:04:04.200
+Initialize e banco de dados, initialize e message. Então, seria esses módulos que eu quero dizer que eu quero que habilite ou não. São módulos onde eu posso decidir para o meu projeto. Por exemplo, eu posso ter um microserviço que eu não conecto com o banco de dados. Então, não precisaria inicializar, mas eu tenho aqui em database, eu tenho o SQL DB e o Cache DB, ou seja, eu posso inicializar uma conexão com o Postgres, por enquanto, somente, ou uma instalação com o Redis.
+
+10
+00:04:05.550 --> 00:04:34.200
+posso aqui inicializar o módulo main, seja onde eu posso conectar, dependente da cloud que eu quero estar, eu posso conectar com o SNSS que é esta AWS, eu posso conectar com GCP PubSub, que nós temos configurados, e também temos o RabbitMQ já no nosso SDK, ou seja, se eu quiser conectar os meus tópicos e filas do Colibri no meu microserviço, utilizando o Colibri ao message broker, eu simplesmente viro uma chave no meu env, e ele...
+
+11
+00:04:34.200 --> 00:05:03.630
+passa a interpretar aqueles tópicos e filas nesse outro message broker. Eu não preciso recodificar os meus tópicos e filas ali dentro do meu serviço, nem reimplementar qual lib agora estou usando. Imagine, se você está usando ali no momento a AWS, está usando o SNS SQS. Olha que legal. E aí você está ali, está consumindo as mensagens, está mandando mensagem nos tópicos e tudo está funcionando. Aí o time de arquitetura da tua empresa decide, não, agora a gente vai usar o RabbitMQ.
+
+12
+00:05:03.970 --> 00:05:20.270
+Beleza? Show. Se você fosse purista, você ia ter que implementar em cada microserviço as bibliotecas do RabbitMQ. Olha que trabalhão ia ser. Usando o Colibri, não. Virar uma chave Envy
+
+13
+00:05:20.470 --> 00:05:46.750
+Dentro do teu projeto, independente de como você vai estar subindo o projeto na tua arquitetura, não tem como ser fácil assim dizer, dessa forma, não, você pode subir via configurações, você pode subir via env, você pode subir de diversas formas, variável de ambiente. Então, não tem como eu imputar como você está gravando essas variáveis. Mas o que eu posso dizer é, você virou uma variável do teu projeto, independente de onde ela esteja,
+
+14
+00:05:47.770 --> 00:06:14.880
+o Colibri já vai apontar para aquele novo message broker e no código você não vai mudar nada. Olha que legal. Você só vai simplesmente atualizar ali, talvez resubir ele para ele poder conectar e tudo vai funcionar. Isso é muito legal e foi essa a intenção nossa também ao criar o Colibri. Então, olhando aqui a documentação do Colibri, você pode abrir ali, docs.colibriproject.dev e aí,
+
+15
+00:06:15.770 --> 00:06:31.300
+Ele vai ter toda uma introdução aqui, dizendo como é a estrutura do projeto, configuração simplificada, tá? Começando aqui, como é que você conecta, precisa de alguns pré-requisitos, como é que você faz a instalação dele, você dá um go get no projeto.
+
+16
+00:06:31.580 --> 00:06:48.520
+Você pode também dizer, ah, Douglas, eu tenho um projeto já existente, como é que eu faço para adicionar? Você vai lá, instala, define as variáveis de ambiente necessárias do próprio Colibri, um ambiente, desenvolvimento, teste, produção, nome do teu projeto, tipo, se é um serviço e qual é a cloud que você está conectando.
+
+17
+00:06:50.650 --> 00:07:13.350
+Você vai configurar o Colibri no teu Mango, colibri.initializeapp, e REST server, que é o módulo de inicialização de servidor. ListedServer, ele vai subir ali, lindo, vai funcionar. Ele vai mostrar esse banner Colibri e os logs de inicialização. E aí, como é que você teria aqui os primeiros passos? Como é que eu crio a primeira rota?
+
+18
+00:07:13.800 --> 00:07:37.140
+Aquela parte de Projeto de Exemplos que eu te falei está aqui, você pode clicar e vai direcionar você para lá. E detalhadamente quais são todas as funcionalidades que nós temos no Colibri. Nós temos um web server, e você sobe, você pode configurar rotas, quais são os atributos da rota, a gente já traz no Colibri quais são as rotas públicas, as rotas privadas, rotas dedicadas e rotas sem prefixo. Então, a gente já dá uns prefixos padrões. Você pode ter ali
+
+19
+00:07:37.510 --> 00:08:01.540
+um before enter, antes de entrar no teu endpoint, o que você pode executar? Pode ser um middle ou qualquer outra coisa. Você também pode criar middles globais. Lembra daquele domain que você tinha ali a parte de registrar middle? Você pode criar um middle novo para poder fazer alguma leitura de header, alguma operação, uma autenticação. Isso é bem legal.
+
+20
+00:08:01.800 --> 00:08:31.560
+E nas rotas autenticadas, você também pode fazer um mídia de autenticação customizado, que é bem legal. Então, Duncans, eu não sigo ali o padrão da minha arquitetura aqui, da minha empresa, do Xtendent ID e Xuser ID. Eu recebo o JWT, por exemplo, no meu microserviço. Eu já trabalhei em arquitetura dessa forma. Ou seja, eu chegava no AppGate, ele validava o JWT, está tudo certinho, ele pegava aquele JWT e reencaminhava para o microserviço. Aqui e ali já tem tudo que o microserviço precisaria. E aí,
+
+21
+00:08:32.190 --> 00:08:57.150
+eu criava um middleware customizado da autenticação, fazia a leitura daquele clean, daquele token, você parava ali, criava um novo authentication context ali da segurança do Colibri. Esse authentication context, eu vou falar mais detalhes dele, mas ele é extremamente importante. Eu não sei se você vai lembrar, em aulas passadas, quando nós enviamos uma mensagem num tópico, por exemplo, lembra que tem que mandar o tenant também?
+
+22
+00:08:57.150 --> 00:09:14.020
+Então, esse é o tenant que vai ser o responsável por dizer, esse é o tenant do locatório que enviou essa mensagem e esse é o usuário daquele locatório que enviou essa mensagem. Olha que legal. Como também nos endpoints, você vai trazer nesse endpoint, essa chamada nesse endpoint que chegou é desse tenant, desse usuário. Tá bom?
+
+23
+00:09:15.120 --> 00:09:42.860
+Client HTTP, muito legal, aqui eu estou servindo de pontos, agora eu posso consumir de pontos, o Colibri também tem. Um client HTTP, eu posso ali ter alguns recursos de retry, um circuit breaker, bem legal, como é que configura ele aqui, um exemplo, e aí como é que você faz uma chamada bem básica, tem mais detalhes também nos projetos de exemplo, tá bom, pessoa? Banco de dados, olha que legal. Banco de dados, eu vou ali, inicializo o banco de dados, as variáveis de ambiente necessário que tem que estar lá no .env,
+
+24
+00:09:44.580 --> 00:10:09.640
+Como é que eu faço uma consulta? Eu faço ali um sqldb.newquery, eu digo qual é o tipo que eu estou esperando ali, o meu modelo, que é aquele pseudo-ORM. Nós não utilizamos o ORM dentro do Colibri por uma decisão estratégica. Então, eu tenho ali um model que representa o retorno daquela consulta. E aí, ele é um pseudo-ORM posicional, ou seja,
+
+25
+00:10:09.930 --> 00:10:33.860
+O .id desse usuário tem que ser o primeiro atributo do meu mod. Então, ele vai fazer um depara. Ah, Dante, se tiver uma struct que tem lá dentro. Não tem problema. Quando você chegar num campo que é uma struct, ele vai continuar preenchendo os campos que estão dentro da sua struct, como se fossem alinhados, tá bom? Então, ele tem essa inteligência lá dentro do Colibri. Consultas com cache é uma coisa legal. Poxa, Dante, eu tenho uma consulta que é muito cacheável, tá?
+
+26
+00:10:35.110 --> 00:11:02.750
+é muito utilizado, eu preciso criar um cache em cima dela, eu tenho o meu Redis aqui, tem o meu banco, eu quero evitar de ir no banco, eu quero ir no Redis, que é mais rápido. Show. O que você vai fazer? Se fosse tradicionalmente, você tinha que criar uma conexão com o Redis e lá ver se esse cara está lá, pegar e responder. Ah, não está? Você tinha que ir no banco, ter que criar a conexão aberta, fazer toda a interação, aqueles dados, como é o padrãozão lá, o orista,
+
+27
+00:11:03.540 --> 00:11:30.400
+Pega esse cara, faz um set no redis e devolve na responsa. Olha, tudo isso que nós estamos conversando aqui foi abstraído numa única linha. New Cache Requery. Olha que legal. Esse é o valor do Colibri, sabe, gente? Uma única linha, eu consigo fazer uma abstração de toda essa maratona de vai e vem de código. Consulta paginada também, o Colibri já tem embutido nele.
+
+28
+00:11:30.730 --> 00:12:00.120
+Eu crio um novo page request, que eu digo ali o tamanho da página, a quantidade de registro, o número da página, como é que eu quero que ordene, e faço um new page query, dizendo o tipo que vai retornar o model, e eu digo ali ao usuário que execute, ele vai retornar ali o nosso content, itens, a lista dos objetos que eu pedi e o total de itens ali que veio, tá bom? Statement também, quando for fazer um statement, também vai trabalhar com transaction, no Colibri você pode fazer transações, abrir uma transação, fechar ela direitinho.
+
+29
+00:12:00.120 --> 00:12:28.790
+e a parte de migrations ali, como é que funciona. E aí, a parte de objeto, mapeamento objeto nacional, temos também ali, como eu falei a vocês. Então, por exemplo, aqui, no user, eu tenho aqui int id, ele vai chegar aqui, o name, o birthday e o profile. O profile é um struct, beleza? Então, eu vou ter ali profile.id e profile.name. Tá vendo como ele consegue cascatear ali dentro de um outro struct? Que legal. E tudo isso está ligado com o freeTerminator. Então, você vai ter um rastreamento ali
+
+30
+00:12:29.180 --> 00:12:42.340
+tudo do seu banco bonitinho, a query, quem foi que chamou, o método... A gente vai ver nas aulas finais, quando a gente for olhar o Jaeger, vai estar lá. A chamada, o endpoint, quanto tempo o Google levou para processar.
+
+31
+00:12:42.610 --> 00:13:09.010
+Quanto tempo foi a consulta? Quanto tempo demorei para responder? A gente vai ver isso em detalhes, que é muito importante. Está aqui um exemplo de CRUD básico, um exemplo de consulta complexa com Join e paginação com Filters. Top, não é, gente? E aí, voltando aqui, rapidamente, imagina... Vou fazer uma consulta simples, para trazer uma lista de usuários. New Query, usuário, main, eu quero trazer uma lista, e want, se eu quiser trazer um único registro. Vamos dizer que o main, por exemplo,
+
+32
+00:13:09.360 --> 00:13:25.420
+Imagina, em uma única linha eu consigo pegar todos os meus usuários que tem na minha base. Olha como seria se eu fosse purista. Eu teria que ter um queryContext que eu faço, validar se retorna um erro, fazer um defer daquelas rows, eu tenho que enterar toda a row
+
+33
+00:13:26.640 --> 00:13:51.920
+que chegou ali naquela consulta, se foi 100, eu não sei quantas rows foram, chegou, fazer esse for lá dentro, transformar no meu objeto, aqui no caso do exemplo é só uma string, eu faço o scan daquela row para a string, mas eu também posso fazer um scan para uma struct e encerrar ali a minha interação. Observe, uma única linha
+
+34
+00:13:54.720 --> 00:14:22.090
+é tudo isso que está acontecendo aqui dentro com mais coisas, tipo aquela parte que eu falei de vocês do PC do ARM. Então, galera, realmente não facilita o nosso dia a dia? Imagina, né? Essa era a ideia. Cache de dados, o Redis aqui, então eu posso inicializar ali uma conexão com o Redis, posso dizer ali, olha, esse cache aqui vai ser essa struct, vai ser esse model, vou dar um nome para aquele cache e o TTL dele ali, time.hour, uma hora,
+
+35
+00:14:22.480 --> 00:14:35.100
+algumas horas, minutos, aí de acordo com a tua necessidade. Então a gente tem as operações principais ali, o set, o get, o delete, também temos ali alguns recursos avançados com o cache
+
+36
+00:14:37.530 --> 00:15:05.190
+via OpenTLM. Então, tudo aquilo que eu lhe falei com relação ao Postgres, nós também temos a conexão com o nosso Redis, tá bom? Comunicação assíncrona é muito bacana, a gente pode conectar, como eu falei, a WSSNS SQS, a GCP PubSub e ao RabbitMQ, tá bom? Então, eu posso ter ali, inicializo o nosso modo de mensageria, posso enviar uma mensagem, tá? Um publish, por exemplo, aqui, um producer, e eu posso criar um consumidor. O consumidor, ele tem uma estrutura, tá? É diferente, ele tem o nome da fila,
+
+37
+00:15:05.190 --> 00:15:20.390
+Eu tenho ali o método principal que executa, que retorna um ProviderMessage. E eu tenho que inicializar, assim como uma rota lá, eu tenho que inicializar no meu main. Eu tenho ali o ProviderMessage que me retorna uma id, uma origin de onde veio aquela mensagem.
+
+38
+00:15:20.730 --> 00:15:37.690
+qual é a ação daquela mensagem. A mensagem, sim, que pode ter um tipo, que pode ser qualquer um. No caso ali, eu digo qual é o tipo. E o authentication contact que a gente vai ver aqui embaixo. Ou seja, quem é o tenant e quem é o usuário que chegou. Aqui é uma parte de recurso avançado e exemplos de uso aqui para você entender.
+
+39
+00:15:38.010 --> 00:15:58.870
+processamento com contexto de utilização, utilização do Web2Mirror, que você precisa mudar aquelas variáveis. E aqui, um conjunto de boas partes para criar tópicos e filas. Storage, também um outro módulo importante. Se eu quiser conectar com o S3, por exemplo, um cloud storage da AGCP, eu consigo fazer upload, download, delete, também integrado ali com o OpenTLM.
+
+40
+00:15:59.970 --> 00:16:28.480
+A parte da observabilidade, como eu falei a vocês, ele usa o OpenTelemetry ali por debaixo para poder fazer todo o monitoramento da nossa aplicação. Então, por que o OpenTelemetry, Dante? Com algumas versões anteriores, a gente utilizava somente o New Relic, tá? Mas decidindo ali, evoluindo para outras pessoas que estavam implementando outras empresas do Colibri, a gente tirou o New Relic, porque ficava muito preso. Essas pessoas usavam o Datadog, por exemplo, o Grafana, a Elastic também, né? A stack da Elastic.
+
+41
+00:16:28.820 --> 00:16:58.120
+Mas, cara, vamos botar o OpenTelemetry porque eu fico agnóstico ao vendedor ali que vai estar monitorando. A gente falou isso em algumas aulas, tá? O Colibri, ele já trabalha desse jeito. Beleza, pessoal? Parte de autenticação e autorização muito importante, como eu falei, aquela parte ali do Authentication Contacts. Então, toda vez que chega um endpoint, chega uma chamada no endpoint autenticada, em uma rota autenticada, ele cria esse Authentication Contacts para você. Ele fica disponível, dizendo que é um tenant ID que está ali, que fez aquela chamada e o user ID, tá vendo? Muito legal. Tem uma estruturazinha básica ali do usuário, não precisa entrar nisso agora.
+
+42
+00:16:58.760 --> 00:17:15.900
+Ali é a parte de contexto de autenticação, armazenamento do contexto, se você quiser recuperar o contexto de alguma forma, se você quiser validar aquele contexto, tem aqui um exemplo de mídia de HTTP autenticação, você faz um mídia e ele te mostra como é que você extrai. Se eu preciso extrair ali um...
+
+43
+00:17:16.560 --> 00:17:40.790
+criar o meu Authentication, porque a minha autenticação na minha empresa é diferente, eu não recebo os headers. Então você pode fazer, como eu falei, um Authentication Midran de acordo com a tua necessidade e criar ali um Authentication Context de acordo com a tua realidade, beleza? Acesso a dados multi-tenant também você pode ter aqui, como é que funcionaria, tá? É bem legal também. Propagação em serviços, então...
+
+44
+00:17:42.330 --> 00:17:48.560
+dentro do meu repository, quando eu for chamar, por exemplo, quando eu passo o context, né?
+
+45
+00:17:48.840 --> 00:18:13.800
+que eu mando ali, por exemplo, salvar aqueles dados, o tenant já diz que está dentro, então eu consigo propagar dentro das minhas camadas devido ao context, da minha requisição já ter o Authentication Context ali dentro dele embutido, isso é legal, tá? Eu não preciso me preocupar em qual nível está. Bom, esse tem boas práticas, né? Propagar sempre o contexto, validações, segurança e isolamento.
+
+46
+00:18:14.110 --> 00:18:36.010
+Também você pode fazer controle transacional, algum controle transacional específico lá dentro. Então tem exemplos aqui de controle, qual nível de isolamento necessário que você precisa naquela transação. Muito legal, né, gente? Muito top. E como é que você publica ali? Tem um exemplo de imagem docker ou multistage build. E tem um exemplozinho bem bacana. Beleza, pessoal? Só voltar rapidamente aqui para você ver. Comunicação assíncrona.
+
+47
+00:18:36.670 --> 00:19:05.150
+Por exemplo, se eu for precisar mandar uma mensagem, seria basicamente essa estrutura que o InM consome, esses dois métodos, e como seria que hoje você teria que trabalhar ali com a tua cloud, instalar as bibliotecas dela, fazer a inicialização do client, no caso a versão 2, a versão 1 tem mais detalhes, e aí fazer o getMessage, bater lá, receiveMessage e tal, e ficar ali lendo e etc. Então, isso aqui tudo facilita
+
+48
+00:19:05.810 --> 00:19:26.130
+Dessa forma aqui, tá? Também, como eu falei, vocês têm a vantagem de mudar a dimensão de broker sem precisar alterar. Isso aqui é o meu consumer. Migrei para RabbitMQ. Preciso mudar alguma coisa aqui? Não. Você não vê nada aqui de RabbitMQ, você não está vendo nada aqui de SNSQS. Isso está tudo abstraído ali no Colibri. Show, pessoal. Mágica, né? Muito legal isso aqui, tá?
+
+49
+00:19:26.580 --> 00:19:38.080
+espero que vocês tenham gostado do colibri ele é um projeto que vai ajudar você no dia a dia não é mudar a forma de colar goleng ele não tem nenhum tipo de arquitetura padrão arquitetural
+
+50
+00:19:39.530 --> 00:20:09.060
+fixo, vamos dizer, rígido, você pode observar, você pode codar... Clean Architecture, você pode codar em hexágono, você pode codar no seu jeito de codar, não tem nenhum problema. Se você decidir usar o Colibri, ele consegue se adaptar a qualquer arquitetura, ou padrão arquitetural de mercado, ou padrão arquitetural seu, corporativo. Ele não é intrusivo, ele é um facilitador para esses tipos de casos, como eu comentei a vocês,
+
+51
+00:20:09.340 --> 00:20:28.840
+de muito boilerplate, muito código às vezes que você precisa escrever. Mas se para você tudo bem ter esse boilerplate, ter esses consumidores, essas configurações e você ter que carregar isso em cada projeto, também não tem problema, é válido também. Tá bom, pessoal? É isso. Falamos de Colibri, falamos do projeto. Obrigado e te vejo na próxima aula.
+

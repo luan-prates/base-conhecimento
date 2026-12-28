@@ -1,0 +1,722 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.740
+Salve, Deus, beleza? Continua nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.860 --> 00:00:08.880
+Agora nós vamos melhorar o retorno da nossa API para ter uma estrutura mais sólida,
+
+3
+00:00:09.540 --> 00:00:11.460
+preparando para esses Hypermedias.
+
+4
+00:00:12.160 --> 00:00:15.940
+Eu já fiz aqui a implementação para a gente poder ganhar um pouco de tempo,
+
+5
+00:00:16.040 --> 00:00:19.420
+que é basicamente fazer os ajustes aqui no JavaScript.
+
+6
+00:00:19.700 --> 00:00:26.200
+Isso vai servir como referência se você estiver utilizando uma outra framework ou outra linguagem. Então nós
+
+7
+00:00:26.200 --> 00:00:27.580
+tínhamos aquele resource
+
+8
+00:00:27.580 --> 00:00:30.160
+que tinha um
+
+9
+00:00:30.160 --> 00:00:32.540
+generic, eu fiz uma mudança
+
+10
+00:00:32.540 --> 00:00:34.020
+aqui para poder deixar tanto
+
+11
+00:00:34.020 --> 00:00:36.100
+o resource quanto o resource collection mais
+
+12
+00:00:36.100 --> 00:00:38.000
+flexível, então eu coloquei essa
+
+13
+00:00:38.000 --> 00:00:40.200
+interface para ter
+
+14
+00:00:40.200 --> 00:00:41.960
+o contrato do toJSON
+
+15
+00:00:41.960 --> 00:00:44.060
+e tanto o resource
+
+16
+00:00:44.060 --> 00:00:45.440
+quanto o resource collection, eles vão implementar essa interface, ou seja, eles vão ter que ter o toJSON, e tanto o resource quanto o resource collection,
+
+17
+00:00:45.840 --> 00:00:49.860
+eles vão implementar essa interface, ou seja, eles vão ter que ter o toJSON deles ali.
+
+18
+00:00:51.000 --> 00:00:53.820
+Então, tem que fazer a mudança lá no app.ts,
+
+19
+00:00:54.960 --> 00:00:59.740
+porque agora eu não tenho mais aqui o resource, eu tenho o irresource, que é a interface.
+
+20
+00:00:59.740 --> 00:01:04.860
+E no caso do TypeScript, eu não posso falar se esse result stands off,
+
+21
+00:01:07.440 --> 00:01:07.540
+E no caso do TypeScript, eu não posso falar se esse result stands off, se ele é da instância da interface,
+
+22
+00:01:10.420 --> 00:01:10.520
+porque a interface só existe no TypeScript.
+
+23
+00:01:12.880 --> 00:01:13.240
+Depois que ele compila lá, ele arranca essa interface fora.
+
+24
+00:01:16.460 --> 00:01:16.620
+Inclusive, ele dá um erro se você tentar forçar aqui.
+
+25
+00:01:19.440 --> 00:01:20.020
+Então, esse aqui é o modo da gente ver se tem ali um toJSON.
+
+26
+00:01:26.360 --> 00:01:26.940
+Inclusive, o que seria interessante é que qualquer coisa que tivesse um 2JSON, até mesmo a nossa entidade,
+
+27
+00:01:33.800 --> 00:01:44.500
+ela já iria ser chamada, que muitos frameworks, inclusive, utilizam essa abordagem. Então, eu não tenho mais o generic, e agora nós vamos conseguir aceitar o data que eu coloquei n para deixar mais genérico e mais simples.
+
+28
+00:01:44.500 --> 00:01:45.440
+o data que eu coloquei n para deixar mais genérico e mais simples.
+
+29
+00:01:50.860 --> 00:01:51.180
+E aí na hora de montar agora o 2JSON, eu vou tentar pegar o mera,
+
+30
+00:01:54.160 --> 00:02:00.180
+o mera não é obrigatório, e mera recebe links. Então eu pego links e pego os outros dados do mera dessa forma aqui.
+
+31
+00:02:00.640 --> 00:02:12.640
+Então eu passo o data, os outros dados, links, na verdade vai ser com o underscore links e eu mudei o mera para underscore mera para poder padronizar também com a listagem.
+
+32
+00:02:13.780 --> 00:02:18.840
+O que eu acho que vai ficar mais interessante, você vai entender o porquê que eu fiz essa padronização depois.
+
+33
+00:02:19.440 --> 00:02:23.520
+Então fica bem simples agora.
+
+34
+00:02:24.420 --> 00:02:28.880
+Vamos aqui para cadastro do produto para ver como que ficou.
+
+35
+00:02:29.760 --> 00:02:30.280
+Olha só.
+
+36
+00:02:31.420 --> 00:02:37.660
+Na hora de devolver o produto, na verdade, eu criei um resource que vai herdar desse cara,
+
+37
+00:02:37.660 --> 00:02:39.640
+justamente por isso que eu fiz as modificações,
+
+38
+00:02:40.480 --> 00:02:48.120
+para que a gente possa delegar essa responsabilidade de criar esses links, essas hypermedias, fora daqui.
+
+39
+00:02:48.520 --> 00:02:50.760
+Porque senão a gente acaba impactando no nosso código.
+
+40
+00:02:50.880 --> 00:02:52.960
+Essa aqui é uma boa prática, muito recomendada.
+
+41
+00:02:53.620 --> 00:02:58.440
+Mas esse resource do produto, então cada um pode ter um resource ali,
+
+42
+00:02:58.560 --> 00:03:04.120
+ele vai receber também a request para que a gente possa montar os links lá dentro.
+
+43
+00:03:04.820 --> 00:03:07.640
+Então vamos dar uma olhada como que ele ficou.
+
+44
+00:03:07.860 --> 00:03:12.760
+Ele vai herdar de um resource, então ele aceita o Deira e o Meira igualzinho.
+
+45
+00:03:13.980 --> 00:03:18.580
+Está aqui, inclusive o Meira aceita um link, eu coloquei o href,
+
+46
+00:03:19.080 --> 00:03:21.520
+e o método e o type não é obrigatório.
+
+47
+00:03:22.500 --> 00:03:25.460
+Então, vou ter que passar, no momento que eu determinar um link,
+
+48
+00:03:25.600 --> 00:03:30.460
+eu tenho que passar o endereço, o método ali, se é get, se é post, ou o que for,
+
+49
+00:03:31.320 --> 00:03:33.820
+e o tipo da HyperMedia, qual vai ser o retorno,
+
+50
+00:03:33.920 --> 00:03:37.300
+o resultado disso vai ser um JSON ou qualquer coisa que seja.
+
+51
+00:03:37.940 --> 00:03:41.260
+Então, agora, na hora que eu passar aqui o construtor,
+
+52
+00:03:41.260 --> 00:03:48.240
+eu coloco essa variável protegida para que eu acesse a request aqui embaixo e tem os dados
+
+53
+00:03:48.240 --> 00:03:52.460
+que eu passo para a minha classe que eu estou herdando. Então eu tenho os meus default links
+
+54
+00:03:52.460 --> 00:03:54.780
+exatamente do
+
+55
+00:03:54.780 --> 00:04:00.220
+produto. Então eu posso colocar inclusive aqui até a URL
+
+56
+00:04:00.220 --> 00:04:09.440
+já de forma mais fácil. Às vezes eu posso estar recebendo uma URL com carry parameters,
+
+57
+00:04:10.340 --> 00:04:14.900
+eu retiro esses carry parameters com essa expressão aqui, porque ele vai quebrar a string
+
+58
+00:04:14.900 --> 00:04:37.260
+aonde tiver interrogação, então eu vou ter aqui eu posso passar a URL concatenando com o ID, fica bem mais fácil.
+
+59
+00:04:37.260 --> 00:04:52.840
+Então a mudança que eu não tinha feito fica melhor. Então eu criei aqui os default links, aí na hora que eu vou mandar aqui o resultado, eu pego o resultado que o próprio resource me dá,
+
+60
+00:04:54.300 --> 00:05:03.480
+aqui pego o result com cateno e depois faço o meu mera adicionando ali os links e outros dados do mera que eu possa ater junto com o default links aqui.
+
+61
+00:05:03.480 --> 00:05:04.060
+que eu possa ater junto com o default links aqui.
+
+62
+00:05:06.700 --> 00:05:08.940
+Então, olha só o resultado que a gente vai ter aqui agora.
+
+63
+00:05:11.480 --> 00:05:14.160
+Na hora que eu fizer o cadastro de um produto,
+
+64
+00:05:18.980 --> 00:05:19.440
+eu tenho aqui o data com nome, slug, description, price, categories e o ID,
+
+65
+00:05:22.320 --> 00:05:24.820
+e ali o mera com os links. E outras informações que eu possa ter.
+
+66
+00:05:25.800 --> 00:05:28.240
+Então, fica muito melhor organizado.
+
+67
+00:05:29.000 --> 00:05:33.020
+Aí, na hora de fazer a chamada ali para poder pegar um produto,
+
+68
+00:05:33.320 --> 00:05:36.100
+atualizar um produto, também eu devolvo sempre.
+
+69
+00:05:36.240 --> 00:05:37.920
+Então, vou sempre trabalhar com Hypermedias.
+
+70
+00:05:38.560 --> 00:05:42.940
+Então, no momento que eu faço aqui um get para poder pegar o produto,
+
+71
+00:05:42.940 --> 00:05:48.600
+eu sei que eu tenho as operações dos próprios self, o self ele sempre vai entrar
+
+72
+00:05:48.600 --> 00:05:52.820
+mas eu tenho o update, tenho o delete, poderia ter outras coisas também
+
+73
+00:05:52.820 --> 00:05:56.520
+na hora que eu faço um patch
+
+74
+00:05:56.520 --> 00:06:00.400
+também, então agora mudou totalmente a cara da nossa
+
+75
+00:06:00.400 --> 00:06:03.320
+API, e para o caso
+
+76
+00:06:03.320 --> 00:06:09.040
+da listagem de uma coleção, inclusive deixa eu até lembrar
+
+77
+00:06:09.040 --> 00:06:14.160
+aqui de um detalhe, porque eu mudei o patch e o get, eu tenho que passar o next e passar
+
+78
+00:06:14.160 --> 00:06:19.000
+o resource com o next, para ele poder fazer a serialização aqui exatamente nesse local,
+
+79
+00:06:19.280 --> 00:06:27.520
+porque antes a gente estava fazendo um res, um response.json aqui. Na hora que eu vou retornar uma listagem,
+
+80
+00:06:28.480 --> 00:06:32.620
+eu tenho também o meu resource collection do produto.
+
+81
+00:06:33.240 --> 00:06:36.400
+Então, eu passo a listagem de produtos, a requisição, obviamente,
+
+82
+00:06:36.560 --> 00:06:39.820
+para que eu possa formular ali os endereços,
+
+83
+00:06:40.560 --> 00:06:42.220
+e os dados da paginação.
+
+84
+00:06:43.520 --> 00:06:51.180
+Então, vamos dar uma olhada primeiro no Resource Collection Mestre ali, né?
+
+85
+00:06:52.140 --> 00:06:57.360
+Inclusive, dessa forma que está, quando às vezes eu não quero criar um específico ali para a minha entidade,
+
+86
+00:06:58.260 --> 00:07:10.880
+eu poderia passar ele direto, porque ele está bem simples, então eu recebo os dados e o mera tem os dados de paginação, os links e quaisquer outros dados.
+
+87
+00:07:11.000 --> 00:07:30.100
+Então eu pego os dados aqui da paginação para poder montar essa partezinha, inclusive, não dá para tirar aqui porque ele vai falar que isso aqui pode não estar presente. Então eu pego aqui esse mera, concateno aqui com os links.
+
+88
+00:07:32.240 --> 00:07:38.500
+Aí, no caso do resource do collection do produto, nós vamos ter a diferença de receber a request,
+
+89
+00:07:38.680 --> 00:07:45.600
+inclusive tem até uma coisa que eu tenho que acrescentar ó, que eu posso ter mais dados, né? Deixa eu até pegar.
+
+90
+00:07:46.720 --> 00:07:47.920
+Porque às vezes no Miro eu posso querer
+
+91
+00:07:47.920 --> 00:07:49.820
+acrescentar outras coisas que não sejam
+
+92
+00:07:49.820 --> 00:07:52.160
+necessariamente...
+
+93
+00:07:52.160 --> 00:07:52.940
+Então aqui, ó,
+
+94
+00:07:54.040 --> 00:07:55.460
+isso vem pra cá.
+
+95
+00:07:58.640 --> 00:07:59.720
+Aqui eu tô em Links,
+
+96
+00:07:59.800 --> 00:08:01.700
+eu coloco aqui outros dados que eu queira.
+
+97
+00:08:02.720 --> 00:08:04.280
+Que o SOS Collection tá aceitando.
+
+98
+00:08:05.020 --> 00:08:08.000
+Então eu posso aceitar aqui também no...
+
+99
+00:08:11.880 --> 00:08:15.480
+meu resource do produto e na listagem já está.
+
+100
+00:08:16.700 --> 00:08:21.600
+Então, eu aceito os dados, que vai ser uma coleção de produtos, a request e os dados do Mira.
+
+101
+00:08:21.760 --> 00:08:28.060
+Então, o que eu estou fazendo aqui agora é no default links eu vou ter o self, que vai ser
+
+102
+00:08:28.060 --> 00:08:29.400
+o próprio endereço
+
+103
+00:08:29.400 --> 00:08:35.820
+da chamada que eu fiz e aqui eu estou deixando os carry parameters porque senão
+
+104
+00:08:35.820 --> 00:08:38.060
+a pessoa está passando lá um
+
+105
+00:08:38.060 --> 00:08:44.080
+carry parameters que está envolvido com um filtro qualquer. Aqui eu não posso desconsiderar
+
+106
+00:08:44.080 --> 00:08:45.720
+o que está sendo passado.
+
+107
+00:08:46.420 --> 00:08:52.920
+Então, aqui eu estou acessando o endereço para poder formar o próprio selfie,
+
+108
+00:08:53.000 --> 00:08:53.960
+que vai ser o barra products.
+
+109
+00:08:54.060 --> 00:08:57.100
+Mas aí tem as hypermídias de paginação.
+
+110
+00:08:57.740 --> 00:09:01.560
+Quando eu tenho os dados de paginação e eu consigo acessar aqui,
+
+111
+00:09:01.560 --> 00:09:09.680
+ver que o page vezes o limite é menor que o total, então eu tenho um link para o próximo.
+
+112
+00:09:10.940 --> 00:09:18.900
+Quando eu tenho a paginação maior que 1, ou seja, de 2 para cima, eu tenho o link do prev, ou eu tenho o link next,
+
+113
+00:09:18.900 --> 00:09:25.280
+ou melhor, last, que é a última posição que eu tenho. E aqui no final a gente acaba concatenando tudo.
+
+114
+00:09:26.540 --> 00:09:31.660
+E para os dados, eu chamo o resource do produto
+
+115
+00:09:31.660 --> 00:09:35.780
+para que eu possa fazer a serialização dele contendo o mera dele.
+
+116
+00:09:35.920 --> 00:09:38.160
+Olha só o que vai resultar disso aqui.
+
+117
+00:09:39.260 --> 00:09:43.540
+Vamos fazer aqui várias inserções.
+
+118
+00:09:44.480 --> 00:09:49.240
+Aí, na hora que eu fizer aqui uma consulta, cadê o de consulta?
+
+119
+00:09:54.000 --> 00:09:56.960
+Esse aqui né, que é o do admin. Olha só.
+
+120
+00:09:59.960 --> 00:10:06.100
+Vamos tirar todos esses aqui que agora a gente tem que ver de tela completa.
+
+121
+00:10:07.040 --> 00:10:10.560
+Então, eu tenho cada posição de produto com seu mera.
+
+122
+00:10:10.560 --> 00:10:17.020
+Por isso que eu padronizei, porque como o mera ia vir junto aqui com as informações,
+
+123
+00:10:17.280 --> 00:10:25.300
+na hora da listagem de vários produtos, o mera poderia parecer uma informação que faz parte dos dados comuns.
+
+124
+00:10:25.460 --> 00:10:28.880
+Então, eu coloquei essa separação justamente para poder ficar melhor.
+
+125
+00:10:29.100 --> 00:10:31.400
+Então, tem os links. Eu posso pegar cada posição.
+
+126
+00:10:31.580 --> 00:10:35.560
+Eu tenho o self dele, o update, o delete e outras coisas.
+
+127
+00:10:35.720 --> 00:10:37.160
+Então, cada posição vai tendo ali.
+
+128
+00:10:37.620 --> 00:10:40.340
+E no final, o que a gente vai acabar tendo?
+
+129
+00:10:40.620 --> 00:10:43.600
+Os links com a questão de paginação.
+
+130
+00:10:44.220 --> 00:10:46.600
+Aqui eu tenho o self e tem a última posição
+
+131
+00:10:46.600 --> 00:11:10.320
+que é a página 1. Se eu acabo passando aqui, por exemplo, que eu tenho o limite de 1 por página, que aí vai ficar legal de ver ele me retornou uma posição
+
+132
+00:11:10.320 --> 00:11:14.460
+e aí eu vou ter o next e o last
+
+133
+00:11:14.460 --> 00:11:18.400
+eu consigo pegar já sem ter que
+
+134
+00:11:18.400 --> 00:11:21.860
+fazer nada na minha API a próxima posição
+
+135
+00:11:21.860 --> 00:11:27.000
+e consigo também pegar a última posição. Se eu acabar passando
+
+136
+00:11:27.680 --> 00:11:34.680
+a página 2 aqui, vamos lá, o problema chega lá embaixo e selecionar de novo, né? Se
+
+137
+00:11:39.540 --> 00:11:53.720
+eu passar aqui a página 2, eu tenho o next, o prev e o last. Então eu consigo pegar a página anterior, a próxima página,
+
+138
+00:11:54.360 --> 00:12:02.160
+que eu estou na página 2, eu consigo ver exatamente aqui por conta do current page, enfim, a gente pode adicionar
+
+139
+00:12:02.160 --> 00:12:27.620
+qualquer outra coisa que faça sentido, como eu falei, não existe uma regra, mas se a gente pegar exatamente esse retorno que nós temos aqui agora, com o retorno que a gente tinha lá no começo, aí tem uma ideia exatamente do que é o nível de maturidade de uma API. Isso aqui, pessoal, olha só esse access control allow orange
+
+140
+00:12:27.620 --> 00:12:32.140
+com isso tudo aqui, isso aqui faz a nossa API ser totalmente
+
+141
+00:12:32.140 --> 00:12:35.840
+diferente. Isso aqui é o DNA exatamente da web.
+
+142
+00:12:36.400 --> 00:12:39.940
+Tem a parte aqui do order que eu acabei comentando, porque
+
+143
+00:12:39.940 --> 00:12:44.060
+como eu fiz essa mudança do resource, na verdade eu acho que dá
+
+144
+00:12:44.060 --> 00:12:45.040
+para voltar aqui,
+
+145
+00:12:46.040 --> 00:12:51.640
+que depois quando vocês estiverem testando, deixa eu até ver se não vai quebrar.
+
+146
+00:12:53.100 --> 00:12:54.420
+O TypeScript não quebrou.
+
+147
+00:12:55.120 --> 00:12:59.840
+Então agora vamos fazer aqui o procedimento de criar produto.
+
+148
+00:12:59.840 --> 00:13:02.600
+O produto eu já criei, então dá para criar o carrinho direto aqui.
+
+149
+00:13:03.220 --> 00:13:08.220
+Então, criar um cart cart depois adiciono item
+
+150
+00:13:08.220 --> 00:13:30.880
+acho que não tinha produto não para então quando fe do produto, inclusive eu acho que talvez não foi isso,
+
+151
+00:13:30.880 --> 00:13:37.880
+eu criei aqui o carrinho, aí aqui o Bory, na hora que eu passar o Product ID, deixa
+
+152
+00:13:37.880 --> 00:13:41.740
+ver se eu peguei o Product ID correto aqui, tá certo que eu tô pegando do Bory, né,
+
+153
+00:13:42.280 --> 00:13:42.720
+tá certo que eu tô pegando do body, né, body ID tá
+
+154
+00:13:42.720 --> 00:13:46.180
+então eu criei o carrinho, vamos adicionar
+
+155
+00:13:46.180 --> 00:13:46.660
+o item
+
+156
+00:13:46.660 --> 00:13:49.200
+aqui no carrinho
+
+157
+00:13:49.200 --> 00:13:54.180
+e depois fazer a criação da order
+
+158
+00:13:54.180 --> 00:13:55.740
+é, dá pra
+
+159
+00:13:55.740 --> 00:13:57.920
+manter essa order dessa forma, mas
+
+160
+00:13:57.920 --> 00:13:59.600
+eu poderia
+
+161
+00:13:59.600 --> 00:14:02.060
+depois criar lá o meu
+
+162
+00:14:02.060 --> 00:14:04.140
+order resource, enfim, a gente vai criando ali
+
+163
+00:14:04.140 --> 00:14:06.320
+várias organizações.
+
+164
+00:14:06.800 --> 00:14:09.160
+Aqui já é uma dica de programação, né?
+
+165
+00:14:09.240 --> 00:14:11.980
+Não fique deixando toda essa questão de hypermedia,
+
+166
+00:14:12.100 --> 00:14:17.100
+crie classes, organize esses links e outras coisas assim para tornar simples, né?
+
+167
+00:14:17.180 --> 00:14:20.460
+A gente tem, por exemplo, aqui no resource collection,
+
+168
+00:14:20.460 --> 00:14:25.900
+essa parte aqui da paginação, ela não é difícil, né?
+
+169
+00:14:26.060 --> 00:14:31.920
+Talvez se você não tiver costume com JavaScript, na hora que você vê esses três pontinhos aqui,
+
+170
+00:14:32.020 --> 00:14:35.640
+é justamente para não fazer if, né? Se eu tiver ali o dado e tal.
+
+171
+00:14:36.820 --> 00:14:44.400
+Isso aqui vai acabar sendo repetitivo entre todo o meu retorno, então eu poderia jogar isso aqui também numa classe, né?
+
+172
+00:14:44.400 --> 00:14:48.940
+E aí esse source collection ia ficar basicamente só essas linhas aqui.
+
+173
+00:14:49.640 --> 00:14:53.060
+Enfim, daria para poder fazer muita organização.
+
+174
+00:14:53.440 --> 00:14:54.840
+Isso aí já é uma outra história.
+
+175
+00:14:54.840 --> 00:14:58.380
+O ponto é a gente tem que entender como tem que funcionar a coisa do REST.
+
+176
+00:14:58.500 --> 00:14:59.380
+Isso aqui, pessoal.
+
+177
+00:14:59.700 --> 00:15:03.040
+Isso aqui é o terceiro nível.
+
+178
+00:15:03.380 --> 00:15:06.100
+Nós chegamos aí na glória do REST finalmente.
+
+179
+00:15:06.320 --> 00:15:07.320
+Então vamos seguir a nossa saga.
+
+180
+00:15:07.480 --> 00:15:10.000
+É isso aí.
+

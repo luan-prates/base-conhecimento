@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:01.090 --> 00:00:28.990
+Nesta aula nós vamos entender como funciona o escaneamento de vulnerabilidades, porque isso vai deixar transparente o que o Scout está fazendo. Vai até te ajudar a criar imagens mais transparentes, porque quanto mais transparente for a imagem, mais fácil a identificação dos componentes, mais componentes vão ser identificados e mais vulnerabilidades vão ser encontradas, e mais seguro vai ser a nossa imagem.
+
+2
+00:00:30.660 --> 00:01:00.390
+Quando o scanner do Scout começa, a primeira coisa vai ser ele identificar qual é a distribuição que está ali na imagem, qual o sistema operacional. Então, ele utiliza alguns arquivos, ele tenta fazer ali um cat no etc.os.release ou no etc.lsb.release, etc.alpine.release. Ele tenta encontrar de várias formas, porque aí ele vai saber se é um Alpine, se é um Debian, ou se é outra distribuição, se é o Windows,
+
+3
+00:01:01.360 --> 00:01:25.770
+A partir disso, eu consigo saber qual é o gerenciador de pacotes, se é o Debian, vai ser o APT, se é o Alpine, vai ser o APK. Então, eu vou conseguir encontrar tudo o que foi instalado com esses gerenciadores de pacotes e as suas devidas versões para aí fazer a busca. Então, quando ela identifica isso,
+
+4
+00:01:26.550 --> 00:01:41.350
+ele delimita a estratégia de busca para chegar lá no banco de vulnerabilidades e ver se aquelas dependências encontradas têm alguma vulnerabilidade.
+
+5
+00:01:43.150 --> 00:02:10.290
+De um certo ponto, o scanner passa mais tempo escaneando metadados e dados em texto do que às vezes a gente imagina o escaneamento num binário vendo alguma coisa. Isso é mais um antivírus. O scanner não faz isso. Depois, ele identifica esses pacotes, como nós dissemos. Se é um APK, ele tem ali
+
+6
+00:02:11.200 --> 00:02:39.080
+um etc.apk, a lib.apk. Se é o apt, tem o varcache.apt.archives. Enfim. Então, também ele identifica essas vulnerabilidades. Aqui no sistema operacional, ele consegue pegar pacotes primordiais que não foram instalados também por esses gerenciadores e também eles podem ter algum registro de vulnerabilidade.
+
+7
+00:02:40.430 --> 00:03:00.830
+Aí parte para os arquivos de dependência do nosso projeto. Ele vai buscar package.json, package.loc, requirements.txt, aquele pyproject.toml do Python também, composer.json do PHP, gradle, maven ali do Java, enfim.
+
+8
+00:03:01.760 --> 00:03:20.610
+Dependências das linguagens de programação. Então, se ele acessa esses arquivos, ele tem acesso aos nomes e às versões. Mais uma vez, ele vai lá no banco de vulnerabilidades e vê se aquela versão que está ali no arquivo tem alguma vulnerabilidade.
+
+9
+00:03:22.970 --> 00:03:39.070
+E também ele é capaz de acessar metadados de binários. Isso vai mais para linguagens como Golang, Rust, C++. Então ele acessa o binário.
+
+10
+00:03:39.070 --> 00:03:58.150
+Os metadados que estão presentes ali são rastreados com componentes e coisas que estão dentro desses binários. Mais uma vez, as informações são rastreadas no banco de dados. Uma vez feito isso, ele analisa
+
+11
+00:03:59.180 --> 00:04:13.090
+As vulnerabilidades encontradas, determine scores, puxa tudo e cria esse relatório de segurança. Às vezes eu posso ter zero vulnerabilidades ou não.
+
+12
+00:04:14.370 --> 00:04:43.330
+Não tem vulnerabilidades? Imagem segura, mas também ele mostra um relatório totalmente zerado. Se tem vulnerabilidades, ele vai tentar, isso nem sempre é possível, ele vai tentar dar recomendações já mastigadinhas para que você possa fazer as suas correções em atualizar a imagem base, atualizar dependências, fazer patches específicos, ou de um certo modo,
+
+13
+00:04:43.330 --> 00:05:06.300
+você vai ter as informações, ah, que tem certa dependência do Node.js que está desatualizada. Você sabe qual é a versão que foi afetada e você pode usar o próprio NPM, o seu gerenciador de pacotes da sua linguagem que provavelmente já vai ter um comando ali para poder fazer a atualização e você vai ter que fazer os seus testes. Portanto, o processo se dá dessa forma. Então quando nós olhamos
+
+14
+00:05:07.210 --> 00:05:31.070
+Para esses quatro pilares, detecção de sistema operacional, detecção dos pacotes do OS, arquivos de dependência e metadados de binário, nós já percebemos que essas informações têm que estar transparentes. Se eu estou instalando alguma coisa, seria bom instalar via um gerenciador de pacote, porque aí já é facilmente identificável.
+
+15
+00:05:32.420 --> 00:06:00.250
+Inclusive tem uma palestra que eu recomendo que vocês assistam, que fala justamente sobre esse bypass que nós podemos fazer. A palestra tem dois anos. O DockerScout é uma das ferramentas analisadas, tem outras também. As ferramentas melhoraram, mas elas não são perfeitas. Nós podemos fazer algumas artimanhas, vamos dizer assim, pra que...
+
+16
+00:06:00.770 --> 00:06:24.660
+o scanner fique confuso ou não consiga identificar algumas coisas. Eu posso mudar o conteúdo que está em os-release de uma imagem alpine e colocar um debian. Na verdade, faria sentido colocar o contrário. Uma imagem debian tende a ter mais vulnerabilidades que a alpine, por causa do número de pacotes presentes. Então, eu poderia pegar uma imagem debian
+
+17
+00:06:24.920 --> 00:06:54.900
+E editar é o arquivo. Esse arquivo é um arquivo de texto. Jogando ali como alpine. O scanner, então, opa, é alpine. Aí ele não iria encontrar nenhuma dependência, tá seguro. Então, isso é muito perigoso. Nós temos que tomar cuidado com essas questões e entender como isso funciona por debaixo dos panos até desmistifica essa ideia de que a ferramenta é perfeita. Não, é uma ferramenta que auxilia, mas que vai evoluindo ao longo do tempo, mas que tem várias falhas também.
+
+18
+00:06:54.900 --> 00:07:16.720
+Ter ciência disso nos ajuda até a achar que ela resolveu todos os problemas que nós temos em uma imagem. E não é assim. Não é só o Docker Scout que vai ser a solução completa para que você evite que tenha vulnerabilidades dentro do seu software.
+

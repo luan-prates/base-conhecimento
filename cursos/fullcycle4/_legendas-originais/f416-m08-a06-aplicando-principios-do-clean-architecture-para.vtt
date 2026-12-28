@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.710 --> 00:00:30.100
+Olá, pessoal. Seja bem-vindo à nossa aula 7.6. Uma aula maravilhosa. Adoro esse tema. É um tema que é uma conversa gostosa, uma conversa prazerosa, que é falar sobre Clean Architecture. Nós falamos sobre custos, nós falamos sobre padrões, sobre Design Partners. E nessa aula, nós vamos voltar um pouco atrás e entender como a gente organiza tudo isso, como a gente faz para que o nosso código cresça de uma forma fácil de ler e manter.
+
+2
+00:00:30.440 --> 00:00:56.850
+Tá bom? Vamos lá. Então, antes de tudo mais, o que é o CleanArchitecture? O CleanArchitecture foi criado por esse senhor aqui. É o mais famoso, conhecido como Uncle Bob. É o Robert C. Martin, um autor famoso. Ele tem a empresa dele aqui perto da consultoria. Por exemplo, nós temos aqui vídeos maravilhosos deles aqui na FullCycle. E o que ele pensou? Uma estrutura de código,
+
+3
+00:00:57.860 --> 00:01:13.790
+que é independente do framework, é independente da linguagem. Isso é muito legal, porque você não fica preso. Você consegue codificar com a estrutura de uma forma limpa.
+
+4
+00:01:14.260 --> 00:01:39.750
+que não dependa da linguagem, da stack ou daquele framework que você está trabalhando. O framework passa a ser uma parte, uma implementação. Como diz aqui, quais são os princípios fundamentais? Independência de framework, é o primeiro da lista. A arquitetura do seu software não deve depender de um framework específico. Às vezes você utiliza um framework de mercado, onde você é obrigado a utilizar aquele padrão, aquela nomenclatura, aquela estrutura de pastas.
+
+5
+00:01:39.750 --> 00:02:08.320
+Neste caso aqui, do Clean Architecture Framework, são detalhes de implementação, não a implementação em si. Testabilidade, ou seja, isso é muito legal. Lembra da nossa aula de testes? A lógica de negócio deve ser testável sem precisar de banco de dados, servidor, web, mensageria, etc. Aquela regra de negócio vai ter que estar isoladinha e você consegue garantir e testar ela de forma isolada, sem depender do cara que está em volta dela.
+
+6
+00:02:08.650 --> 00:02:28.680
+Você pode trocar o cara que está em volta dela, que a regra de negócios continua ali entocada. Bom, independência de interface gráfica, a lógica de negócio não muda se você trocar de REST para GraphQL, para gRPC. Então, a camada mais próxima ali do usuário,
+
+7
+00:02:29.170 --> 00:02:55.350
+Não vai, né? Use interface, independência do banco de dados também, ou seja, se você trocar de post para mão, não deve impactar a lógica de negócio, a camada de persistência ali que vai trazer os dados e gravar os dados para a regra de negócio, tanto faz. Independência também de agentes externos, serviços externos de envio de e-mail, envio de SMS. Cara, eu tenho um gateway que envia SMS. Para a lógica de negócio, não importa qual é.
+
+8
+00:02:55.730 --> 00:03:20.910
+pode ser de igreja ou qualquer outro aí, tá bom? Então é só ele mandar isso e você muda a implementação lá do seu servidor de e-mail lá naquele local dele, mas para regra de negócio continua intacta, beleza? E a estrutura em camadas, dá mais interno para fora, ou seja, aquela do cordozinho vai para fora. As entidades, a COBOB tem que estar no meio, que é lógico, negócio fundamental, e aí teria seus casos de uso, que são as lógicas específicas da aplicação,
+
+9
+00:03:20.910 --> 00:03:44.870
+E aí você teria os portos adapters ali, as interfaces que vai adaptar ali e vai conectar com o mundo exterior, REST, Press Entrance, Gateway, etc. E os frameworks, bibliotecas, banco de dados, web server, a sujeira, aquele código meio estúdio. Essa é a nomenclatura, essa é a estrutura que o Uncle Bob prega, tá bom? Inclusive no seu livro ele fala sobre isso bastante. E aí como é que a gente encaixa esse tema com multidenância?
+
+10
+00:03:45.870 --> 00:04:15.050
+Em single-tenant, eu criei a arquitetura mais simples. Por quê? Imagine aqui, você tem o user e o UI interface, e elas fazem uma chamada no Rush Controller. O Rush Controller chama o caso de uso de GetProducts, por exemplo, que vai lá e consulta no banco de dados, é bem tranquilo. Aí retorna a lista, a lista retorna para o controller, o controller vai lá e responde a chamada feita para o usuário na interface dele. Com multi-tenancy é um pouco mais complexo, porque o usuário chama,
+
+11
+00:04:15.720 --> 00:04:32.210
+o West Control tem que extrair aquele Tenant ID, injetar no contexto a chamada, o Use Case pega o produto por Tenant, o Entity ali, o banco de dados, tem que filtrar pelo ID e que faz o retorno de volta, igual o cenário ali em cima.
+
+12
+00:04:32.500 --> 00:04:52.630
+Então, qual é a mudança do cenário do single tenant com multi-tenant? É a extração do tenant mais a injeção do tenant no contexto e você adicionar o filtro no repositório lá para identificar aquele tenant, aquele dado que você quer trazer daquele tenant, tá bom? E aí, quais são as questões que surgem? Onde fica o tenant com contexto nessa arquitetura?
+
+13
+00:04:52.830 --> 00:05:15.090
+Tipo, fica no core, fica nos use cases. É um detalhe. Isso aqui é uma implementação de infraestrutura, faz parte da regra de negócio. Como garantir que essas entidades respeitem o isolamento do tenant. Como testar os casos de uso sem mocar o tenant de conta. São perguntas que você começa a entender. Pô, onde é que eu encaixo isso? Onde é que eu encaixo aquilo ou outro? Certo? E aí,
+
+14
+00:05:15.370 --> 00:05:44.210
+Essa estrutura que vocês estão vendo aqui não é uma estrutura do livro de Clean Architecture, é uma estrutura baseada no Clean Architecture, mas numa versão de mercado chamada Simple Clean Architecture, a qual eu mesmo carrego aqui comigo há bastante tempo. Então eu trouxe esse exemplo, um desenho que é muito utilizado, inclusive em empresas grandes, onde o paciente utilizou, implementou isso, eu tive o privilégio de participar dessa decisão, e aí mostrei essa solução e tem dado muito certo.
+
+15
+00:05:44.210 --> 00:06:05.260
+os devs elogiando, a simplicidade de codificar e de encontrar as coisas é muito grande, tá bom? E aí, o que eu trouxe aqui? Uma estrutura completa de páginas. Eu tenho três camadas. A camada de aplicação, a camada de domínio, que é o caroço da minha aplicação, e a camada de infraestrutura. Aqui, o que você entende? A camada de aplicação
+
+16
+00:06:05.510 --> 00:06:31.280
+é o que a minha aplicação serve. Ela serve de REST Controller. Ela serve para receber chamadas de API e processar essas chamadas. Ou eu fico escutando eventos de QA Consumers, consumindo os eventos, que, por sua vez, ela chama a camada de domínio, que é onde tem a minha regra de negócio, que são meus casos de uso. Algumas pessoas gostam de chamar de services e etc. Eu prefiro use cases, ao qual separo ele ali.
+
+17
+00:06:31.530 --> 00:07:00.940
+os meus models, que são os meus modelos de dados, e as minhas exceções também, eu entendo como a camada de domínio, ou seja, é o core ali, quais são as exceções que eu trato ali, tá bom? E aí, por sua vez, a camada de regra de negócio, ela sabe onde eu vou chamar aquele dado. Eu vou salvar no banco, eu vou enviar para o storage, eu vou fazer uma chamada REST num provedor externo. Então, se você olhar aqui, tem uma lacuna aqui, a camada de aplicação, ela não conhece, não deve conhecer a camada de infraestrutura de jeito nenhum.
+
+18
+00:07:01.430 --> 00:07:18.630
+Vou dar um exemplo mais claro aqui. Eu tenho um endpoint, save user, para salvar o usuário, um post para salvar o usuário. E aí eu tenho aquele endpoint que chama o caso de uso que é
+
+19
+00:07:19.140 --> 00:07:35.250
+A questão de você decidir se você quer o verbo na frente ou o domínio na frente, é uma questão de decisão particular, vamos dizer assim.
+
+20
+00:07:35.250 --> 00:08:04.930
+E esse caso de uso, ele vai fazer o quê? Vai no banco, faz validações, e se aquele e-mail já existe, se retornar, retorna uma exceção tratada, e-mail already exists, a não salva no banco e posso notificar alguém através da minha infra que o usuário foi criado, para um processamento assíquido qualquer, e respondo isso para o controlador, olha, usuário criado ou exceção do uso, o e-mail já existe, tá bom? E o legal desse tipo de abertura de arquitetura é o quê?
+
+21
+00:08:05.270 --> 00:08:31.650
+eu tenho uma abertura para que esse mesmo caso de uso possa ser reutilizado através de um consumidor. Olha que legal. Ou seja, eu não tenho a implementação de user create use case for endpoint ou for queue consumer, não. A regra de negócio está ali isoladinha. No meu caso de uso de criação de usuário, eu tenho meus modelos, que podem ser um modelo do endpoint e um modelo da fila,
+
+22
+00:08:31.650 --> 00:08:46.990
+e quando chegar no use case ele se converte do modelo de cá para cá para o que o use case espera. Olha que legal. Então eu tenho minha regra de negócio blindada, eu faço o teste desse cara aqui, garanto essa regra de negócio, e posso chamar qualquer outra camada aqui, tá bom?
+
+23
+00:08:47.410 --> 00:09:11.610
+Então, para vocês entenderem, novamente, a camada de aplicação é o que minha aplicação fornece para o mundo, a camada de domínio é as regras e modelos e exceções, que é o meu domínio, minha regra, e a camada de infraestrutura são recursos externos que eu posso utilizar, que a camada de domínio utiliza, que ela se serve, tá? E aqui eu chamei de repositores muito voltado para repositores de partner, mas em alguns locais
+
+24
+00:09:11.880 --> 00:09:28.900
+a gente não adota tipo Storage Repository, DB Repository e REST Repository. Mesmo sendo um repositório de dados externamente, um servidor REST externo que a gente consome, para algumas pessoas e alguns times é mais fácil você separar. E o que eu separei? Gateways,
+
+25
+00:09:29.040 --> 00:09:53.950
+repositores de chip para banco de dados, e storages para storages. Mas aí depende da sua necessidade, depende da forma que você vê. Mas tudo isso é um repositório de alguma coisa, tá bom? E aí o producer aqui é para produzir uma mensagem num tópico que faz uma contrapartida com o consumer. Muito simples, né, galera? Muito legal, muito fácil de entender. O código fica enxuto. Na hora de criar os testes também fica muito tranquilo de criar. E a gente vai falar disso já, beleza?
+
+26
+00:09:54.740 --> 00:10:12.950
+Benefício de usar o Clean Architecture em multitenância. Testabilidade. Olha o primeiro tema. Eu vou botar um slide aqui rapidinho, tá bom? Quando eu estiver criando o teste aqui da minha camada de infraestrutura, um exemplo de um DP repositor, o user repositor, que vai lá na tabela de usuários, por exemplo,
+
+27
+00:10:13.400 --> 00:10:41.110
+O que eu vou fazer? A minha mentalidade é testar os SQL, testar o push, ver se a query está retornando os campos certinho, se ao salvar, me retornar um erro, se eu editar ou não existe. Está tudo certinho ali naquela camada de banco? Está, está tudo certo. Agora eu vou pular para a camada de cima, camada de domínio, ou seja, eu vou testar o meu caso de uso. Então, o que eu recebo? Eu recebo um dado, eu vou lá no existe, mas eu não preciso testar novamente o banco, porque eu já tenho o teste,
+
+28
+00:10:41.110 --> 00:11:03.660
+que garante que eu vou lá no banco e testo. O que eu faço? Olha as nossas aulas passadas, moco. Então, quando eu estiver testando a camada de use case, eu moco a resposta daqui de baixo. Respondo com sucesso, respondi com erro. Olha que legal, muito fácil, né? E aí, beleza, eu testo minhas regras, não importa o input que eu recebi, de onde veio, meu input é ali e eu trato ali meu caso de uso.
+
+29
+00:11:03.930 --> 00:11:12.850
+da mesma forma aqui em cima, quando eu for testar um endpoint, eu vou pensar, minha mentalidade vai mudar, vai chavear para
+
+30
+00:11:13.160 --> 00:11:37.800
+Controlador, header, status code, decode body, esse tipo de coisa que eu tenho que testar e eu vou marcar o meu caso de uso. Se o meu caso de uso retornou com sucesso, então o meu caso de uso retornou com um erro que eu tenho que tratar e responder um status code de acordo com aquele erro que eu recebi, ou um 500 genérico, ou um 200, ou um 201, 204.
+
+31
+00:11:38.100 --> 00:12:06.600
+Então é muito legal, você consegue fatiar na sua cabeça em qual camada eu estou. Eu estou na camada de infra, então eu tenho que criar um teste para a mentalidade de infraestrutura, tenho que criar um teste voltado para a casa de uso, para a mentalidade de regra de negócio, estressar os cenários possíveis. E aqui, o endpoint é receber, o que eu recebi, uma request, o que eu vou responder. Olha que legal, gente, muito fácil, né? Separação de responsabilidades, ou seja, eu consigo separar. Consulta o banco, repository. Regra de negócio é regra de negócio.
+
+32
+00:12:06.920 --> 00:12:36.170
+eu não misturo as coisas, não tenho tudo uma salada mista ali. Eu consigo saber, tipo, a minha regra de buscar usuário pode ser que esteja no meu banco Postgres hoje, mas no futuro, possa ser que eu queira colocar no sistema externo, como um key clock, e em vez de o user repository, vai virar o user gateway, ou seja, o use case ali vai mudar de user repository para user case, gateway, ou se você usar o user repository, user db repository ou user rash repository,
+
+33
+00:12:36.170 --> 00:13:04.300
+ou seja, usar o repositório de parquet como verdade única, você vai lá, busca o dado, está tudo certo, o use case não mudou nada, tudo continua igual. É muito flexível, você tem ali tudo direitinho, você consegue expandir, você consegue fazer tudo certinho, manutenção extremamente fácil, eu vou no caso de uso, está aqui, eu vou nos repositórios que estão aqui, você sabe onde está cada coisa, muito legal. E é muito escalável, ou seja, eu consigo crescer isso de uma forma
+
+34
+00:13:04.580 --> 00:13:30.980
+Eu sei onde estão as coisas. Se você souber onde colocar seus lápis, onde colocar seus sapatos, onde você colocar suas panelas dentro de sua casa, fica tudo muito organizado, muito fácil. Certo? E aí, quais são as boas práticas que a gente tem ao usar o Client Tent? Eu vou falar primeiro dos desafios. O primeiro dele é o overhead de abstração. Muitas vezes você tem a dúvida, ah, eu vou fazer abstração, eu vou fazer isso. Aquela velha máxima que eu venho falando no nosso curso.
+
+35
+00:13:31.280 --> 00:13:44.430
+Os velhos calabouços. A gente tem uma coceirinha no juízo que diz assim, eu tenho que construir um castelo, um foguete que vai dar cambalhota. Não. Simples. O simples é o sinônimo da perfeição.
+
+36
+00:13:44.970 --> 00:14:05.920
+Onde eu vou colocar a minha lógica? Essa lógica que é no banco? Essa lógica que é na regra de negócios? Essa lógica que eu coloco aqui no controller? Isso pode ser um desafio para você até na sua cabeça se acostumar. Testes podem ser complexos, de início talvez, até você se adaptar também. Performance vai demorar um pouquinho mais, obviamente,
+
+37
+00:14:06.250 --> 00:14:33.330
+vai ter mais testes, tá? E a curva de aprendizado, como eu falei, que é o principal fator. No momento que você aprendeu, que você entendeu a lógica, está ali massificada, o resto fica tudo fácil. Você sabe encaixar cada parte ali como leve, tá bom? E boas práticas, a gente está... Injetar o Tenant Context logo ali, tá? Entidades de válido isolamento, gateways, ou seja, REST gateways, né? Filtro por Tenant também, DTOs não expõem nada de dado interno, por exemplo,
+
+38
+00:14:33.580 --> 00:14:57.880
+Vamos dizer que você tem um dado ali que é... Não vamos fazer isso, tá, gente? Mas é uma senha, por exemplo, um cartão de crédito. Uma coisa bem crítica. Esses DTOs não podem expor esse tipo de dado, tá bom? Você consegue. E o padrão ADAPT é para tudo externo. Você consegue adaptar ali. Hoje você está com o provedor A, depois você vai mudar o poder, você vai se adaptar só para um e para o outro e vai tudo funcionar de forma muito legal.
+
+39
+00:14:57.980 --> 00:15:22.320
+E aí, qual o aspecto que eu trouxe aqui pra gente entender? Localização da lógica do negócio. Se você não usar o ClearArchitecture, ela pode ficar espalhada. Eu já vi muito isso. Controla, fica dentro de Service, fica dentro de Repository, é Service chamando Service. Cara, fica um terrível, uma salada assim, difícil da manutenção entender o código. Com o ClearArchitecture, não. Ela fica ali no domínio, no use cases. Tá ali dentro. Não foge dali.
+
+40
+00:15:22.320 --> 00:15:44.320
+Testabilidade. Você tem que mocar banco, tem que mocar HTTP, tem que mocar não sei o que, quando você não tem o client-tetra. Quando você tem o client-tetra, fica cada um ali no seu quadrado. Muito fácil de você entender, tá bom? O isolamento do tenant. No caso do sem o client-tetra, ele pode vazar. Você pode esquecer alguma query, você pode... Pode acontecer também no client-tetra, tá bom?
+
+41
+00:15:45.130 --> 00:16:13.210
+Mas muito mais difícil porque você já tem ali o lugar certo para você garantir aquilo. No caso do CRQL, você pode colocar em qualquer lugar. Fica um negócio assim, meio que sem um padrão. No CRQT, tem um lugar certo para você colocar esse tipo de coisa. Mudança de requisito. Você, às vezes, precisa sair alterando em várias camadas. Aí fica aquele efeito cascata, aquele PR que deveria ser 1, 2, 3 arquivos e um PR de 19, 20, 40 arquivos para ser alterado. É horrível, não é? E no CRQT, você vai naquele ponto que você quer
+
+42
+00:16:13.530 --> 00:16:41.630
+Está feito, está entregue, está rapidão, tá bom? Velocidade de desenvolvimento inicial. Sem Click Tetra, nossa, você vai lá, vai fazendo, não tem estrutura, vai entregando tudo dentro do controller e aí tudo mais. No caso do Click Tetra, no início, ele é lento, ou seja, você vai ter que botar um controller separadinho, que vai chamar use case, que vai chamar um repository. Em vez de você criar um único aqui, você vai criar três. Ah, poxa, é muito código. Ah, eu gosto de tudo num lugar só. Vai lá na frente do futuro, que é a próxima linha,
+
+43
+00:16:42.020 --> 00:16:51.640
+Cara, vai estar tudo no lugar só, um código gigante, código gordo, fat, difícil da manutenção, tá? Quebrou uma coisa aqui, difícil de ler.
+
+44
+00:16:51.960 --> 00:17:19.210
+Não, qualquer arquitetura não. Eu olho a estruturazinha ali, eu sei o que é controle, eu vou tratar só de controle, só de use case, só de repository, só de storage, muito mais fácil de dar manutenção. E a complexidade cognitiva, tá, gente? A carga cognitiva nossa é muito alta, nós desenvolvedores temos uma carga diária muito forte. Sem aquela arquitetura, ela é baixa inicialmente, porque é muito pouco código. Você vai fazendo, vai entregando, vai entregando, vai entregando, o importante é entregar. Não é isso? Quem nunca viveu isso, né? Com arquitetura, não. Inicialmente, ela...
+
+45
+00:17:19.210 --> 00:17:37.200
+Começa alta, porque você tem que sair quebrando, e depois estabiliza. Ou seja, agora está mais fácil. Agora está cada um com o seu lugar. Eu mexo um pouco o código, vou evoluir tal coisa, vou implementar uma coisinha aqui. Está muito mais fácil. Bem legal, não é, gente? Pessoal, pensem, estudem, tenham exemplos na internet.
+
+46
+00:17:38.530 --> 00:17:57.380
+Esse simples Clean Architecture é muito top. O Clean Architecture é fantástico. Já vi projetos migrar de Exagonal para Clean Architecture. Já vi projetos que ficam padrão e vão emigrar para Clean Architecture. É algo muito bom, tá bom? E aí, Clean Architecture são princípios, não dogma. Não é um padrão. Não é uma coisa que engessa você. Ele tá ali.
+
+47
+00:17:57.840 --> 00:18:10.750
+e especialmente valiosa em multitenância, vai garantir para você um monte de coisa legal. E na próxima aula vamos falar de como criar API Rashes barra GraphQL que respeite o contexto do tenant. Beleza, pessoal? Um abraço e vejo você na próxima.
+

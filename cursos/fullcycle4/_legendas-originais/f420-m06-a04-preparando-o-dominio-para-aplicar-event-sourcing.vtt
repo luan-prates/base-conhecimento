@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:04.460
+Pessoal, nós começaremos nesta aula a implementar Event Sourcing no nosso projeto.
+
+2
+00:00:04.720 --> 00:00:08.500
+E essa implementação acontecerá em três etapas principais.
+
+3
+00:00:09.040 --> 00:00:13.100
+A primeira delas é criar e alimentar o Event Store. Para isso,
+
+4
+00:00:13.160 --> 00:00:17.580
+nós precisamos realizar alguns ajustes no nosso domínio. Precisamos, por exemplo,
+
+5
+00:00:17.580 --> 00:00:21.860
+alterar aquela classe abstrata, Domain Event, para agora ter o ID do evento,
+
+6
+00:00:22.120 --> 00:00:26.380
+o ID do agregado, a versão do agregado. Precisamos ajustar alguns agregados também.
+
+7
+00:00:26.660 --> 00:00:29.480
+E falando em agregados, trabalharemos somente com...
+
+8
+00:00:29.710 --> 00:00:31.550
+Reservation e Run Type Inventory,
+
+9
+00:00:31.830 --> 00:00:35.350
+não trabalharemos com Guest, porque Guest, como eu já falei algumas vezes,
+
+10
+00:00:35.450 --> 00:00:39.470
+é gerenciado por um outro bounded context, aqui nós só replicamos as informações,
+
+11
+00:00:39.610 --> 00:00:43.490
+então deixaremos Guest da forma como ele funciona hoje, tá?
+
+12
+00:00:44.010 --> 00:00:48.350
+E depois, claro, precisamos também definir a tabela que será o nosso Event Store,
+
+13
+00:00:48.470 --> 00:00:51.230
+porque nós vamos utilizar o mesmo banco de dados que utilizamos hoje,
+
+14
+00:00:51.350 --> 00:00:53.190
+porém teremos ali uma tabela de Event Store,
+
+15
+00:00:53.330 --> 00:00:56.750
+e precisamos ajustar também o Unit of Work.
+
+16
+00:00:57.420 --> 00:01:02.300
+Nós iremos restaurar os agregados a partir do Event Store na segunda etapa.
+
+17
+00:01:02.400 --> 00:01:05.300
+Então, após nós finalizarmos aqui a primeira etapa,
+
+18
+00:01:05.320 --> 00:01:08.200
+o nosso próximo objetivo é fazer a restauração,
+
+19
+00:01:08.200 --> 00:01:11.720
+reconstruir os agregados a partir dos eventos emitidos.
+
+20
+00:01:12.120 --> 00:01:15.180
+Ao finalizar aqui essa etapa, nós poderemos, por exemplo,
+
+21
+00:01:15.980 --> 00:01:20.260
+depreciar as tabelas Reservations e Run Type Inventories,
+
+22
+00:01:20.280 --> 00:01:22.140
+porque agora nós estamos lendo,
+
+23
+00:01:22.140 --> 00:01:25.510
+nós estamos restaurando... esses agregados a partir do Event Store,
+
+24
+00:01:25.590 --> 00:01:28.650
+então essas tabelas podem ser removidas,
+
+25
+00:01:28.650 --> 00:01:33.870
+até porque o lado da leitura é feito utilizando o MongoDB.
+
+26
+00:01:34.050 --> 00:01:38.510
+Nós fizemos isso ali na última, na nossa última sessão.
+
+27
+00:01:38.880 --> 00:01:42.500
+E por fim, nós vamos otimizar a nossa aplicação com snapshots.
+
+28
+00:01:42.640 --> 00:01:46.340
+Nós sabemos que a restauração aqui dos agregados a partir
+
+29
+00:01:46.340 --> 00:01:51.180
+do Event Store pode ser um problema caso nós tenhamos muitos eventos.
+
+30
+00:01:51.820 --> 00:01:54.020
+Não é muito o caso aqui, tá, da nossa aplicação,
+
+31
+00:01:54.080 --> 00:01:57.240
+porém nós precisamos entender como funcionam os snapshots,
+
+32
+00:01:57.260 --> 00:02:00.160
+porque em muitos cenários nós vamos precisar dessa técnica.
+
+33
+00:02:01.290 --> 00:02:05.730
+Então, nós começaremos agora. Vamos aqui começar os nossos ajustes, tá?
+
+34
+00:02:06.470 --> 00:02:10.890
+Nós temos aqui os nossos eventos, todos os eventos eles implementam Domain Events,
+
+35
+00:02:11.170 --> 00:02:14.670
+e aqui na verdade eu já havia feito as alterações, tá,
+
+36
+00:02:14.730 --> 00:02:16.870
+deixa eu verificar aqui, eu só alterei aqui Domain Events,
+
+37
+00:02:17.110 --> 00:02:20.710
+então nós vamos dar só uma olhada. Eu adicionei o ID do evento,
+
+38
+00:02:20.790 --> 00:02:23.030
+então observe que nós temos aqui agora o Event ID,
+
+39
+00:02:23.350 --> 00:02:26.590
+que já é inicializado com um novo GUID.
+
+40
+00:02:26.930 --> 00:02:30.410
+Nós temos o ID do agregado e a versão do agregado com set público.
+
+41
+00:02:30.730 --> 00:02:35.050
+Nós veremos por que nós precisamos manter aqui esse set público, tá?
+
+42
+00:02:35.750 --> 00:02:38.670
+Beleza? Então a primeira classe já foi ajustada.
+
+43
+00:02:38.990 --> 00:02:43.870
+Nós vamos precisar agora dar uma olhada também no nosso Aggregate Root.
+
+44
+00:02:44.070 --> 00:02:47.770
+Então todas as nossas raízes de agregação implementam essa classe.
+
+45
+00:02:48.520 --> 00:02:54.500
+E aqui nós vamos alterar esse HashSet para uma List, tá? Vamos manter aqui uma List.
+
+46
+00:02:54.860 --> 00:03:00.200
+Pelo seguinte, é muito importante a ordem em que nós emitimos os eventos.
+
+47
+00:03:00.260 --> 00:03:04.860
+E a lista garante que nós conseguimos percorrer a lista e
+
+48
+00:03:04.860 --> 00:03:08.660
+iterar sobre essa lista na ordem em que os itens foram inseridos,
+
+49
+00:03:08.680 --> 00:03:12.440
+o que não acontece necessariamente quando nós trabalhamos com um HashSet, tá?
+
+50
+00:03:12.560 --> 00:03:16.200
+Então aqui mudar de HashSet para List aqui não terá um impacto...
+
+51
+00:03:17.170 --> 00:03:19.710
+Reset era só para o caso de nós termos eventos duplicados,
+
+52
+00:03:19.750 --> 00:03:23.550
+mas podemos manter aqui a lista sem nenhum problema.
+
+53
+00:03:23.990 --> 00:03:29.440
+E agora, para que a gente consiga manter a nossa aplicação compatível,
+
+54
+00:03:29.460 --> 00:03:31.540
+para que a gente consiga fazer essas implementações
+
+55
+00:03:31.540 --> 00:03:34.880
+de uma forma mais sem muitos problemas,
+
+56
+00:03:35.240 --> 00:03:37.740
+mantendo a retrocompatibilidade,
+
+57
+00:03:37.880 --> 00:03:40.020
+nós iremos criar aqui uma nova classe.
+
+58
+00:03:40.020 --> 00:03:41.860
+Poderíamos fazer isso dentro de AggregateRoot,
+
+59
+00:03:42.000 --> 00:03:45.120
+mas para tudo continuar funcionando, nós teremos uma nova classe.
+
+60
+00:03:45.840 --> 00:03:50.260
+que será a seguinte, nós vamos aqui trabalhar dentro de Shared,
+
+61
+00:03:50.400 --> 00:03:52.140
+nesse projeto compartilhado,
+
+62
+00:03:52.160 --> 00:03:55.540
+onde nós temos esses itens aqui que são compartilhados entre todos os módulos,
+
+63
+00:03:55.660 --> 00:03:59.900
+e aqui nós vamos criar a classe EventSourced.
+
+64
+00:04:00.410 --> 00:04:02.310
+E essa classe abstrata,
+
+65
+00:04:02.330 --> 00:04:07.890
+ela deve ser estendida por todas as classes que implementam EventSourcing,
+
+66
+00:04:07.910 --> 00:04:09.790
+por todos os agregados que implementam EventSourcing.
+
+67
+00:04:10.030 --> 00:04:12.370
+Então, aqui nós teremos um abstract,
+
+68
+00:04:12.710 --> 00:04:17.060
+só para garantir que nós não vamos instanciar diretamente EventSource.
+
+69
+00:04:17.860 --> 00:04:22.680
+Beleza? Nós vamos ter aqui dois construtores. E,
+
+70
+00:04:22.780 --> 00:04:26.320
+antes disso, precisamos aqui estender de AggregateRoot.
+
+71
+00:04:26.360 --> 00:04:30.800
+Porque nós sabemos que o que é orientado a eventos,
+
+72
+00:04:30.800 --> 00:04:35.440
+as entidades que são orientadas a eventos, são as raízes das agregações. Então,
+
+73
+00:04:35.460 --> 00:04:38.140
+é por isso que todo EventSource é um AggregateRoot.
+
+74
+00:04:38.600 --> 00:04:40.300
+Nós teremos aqui dois construtores.
+
+75
+00:04:42.200 --> 00:04:44.340
+Vazio, nós precisamos desse construtor vazio aqui,
+
+76
+00:04:44.380 --> 00:04:47.340
+principalmente quando nós trabalhamos com o Entity Framework,
+
+77
+00:04:47.400 --> 00:04:48.820
+nós vamos precisar dele.
+
+78
+00:04:49.300 --> 00:04:52.840
+Precisamos também de um construtor que recebe um ID,
+
+79
+00:04:52.960 --> 00:04:57.220
+que é o ID do AggregateRoot. E nós vamos ter agora uma versão.
+
+80
+00:04:58.340 --> 00:05:02.330
+Então, é necessário que todas as raízes de agregação
+
+81
+00:05:02.330 --> 00:05:05.570
+que implementam o EventSourcing tenham uma versão. Então,
+
+82
+00:05:05.590 --> 00:05:09.510
+nós colocamos isso dentro de uma classe específica, uma classe mãe.
+
+83
+00:05:09.850 --> 00:05:15.280
+E agora, nós faremos o seguinte, até o Copilot aqui nos ajuda,
+
+84
+00:05:15.500 --> 00:05:19.580
+isso daqui pode ser até algo interessante, mas vamos por partes, tá?
+
+85
+00:05:20.060 --> 00:05:23.280
+Eu vou alterar esse RaiseEvent, na verdade eu não vou alterar,
+
+86
+00:05:23.340 --> 00:05:28.640
+eu vou criar aqui um override, para isso eu vou tornar esse método virtual,
+
+87
+00:05:29.060 --> 00:05:34.300
+beleza? E aqui em EventSourced, protected, protected,
+
+88
+00:05:34.870 --> 00:05:40.170
+beleza? Eu vou fazer um override aqui em RaiseEvent.
+
+89
+00:05:40.730 --> 00:05:44.710
+Então, nós vamos chamar aqui o nosso RaiseEvent, porém,
+
+90
+00:05:44.710 --> 00:05:47.410
+antes disso, nós vamos incrementar a versão,
+
+91
+00:05:47.550 --> 00:05:49.770
+porque sempre que nós emitimos um evento,
+
+92
+00:05:49.850 --> 00:05:54.510
+nós estamos alterando o nosso agregado, nós precisamos incrementar a nossa versão.
+
+93
+00:05:54.550 --> 00:05:59.610
+Lembre-se, cada evento que nós salvamos no Event Store possui uma versão específica,
+
+94
+00:05:59.610 --> 00:06:05.310
+ela é sempre uma versão acima do último evento que aconteceu.
+
+95
+00:06:05.530 --> 00:06:08.470
+Então, vejam mais e mais aqui para todos os eventos. Além disso,
+
+96
+00:06:09.000 --> 00:06:12.800
+como nós adicionamos mais informações aqui no nosso DomainEvent,
+
+97
+00:06:13.000 --> 00:06:18.640
+para que a gente não tenha que alterar todos os lugares onde nós emitimos,
+
+98
+00:06:18.660 --> 00:06:21.660
+onde nós utilizamos esse DomainEvent, nós podemos fazer o seguinte.
+
+99
+00:06:22.160 --> 00:06:27.860
+Aqui mesmo nós iremos setar aqui a versão, só que aqui é a versão do agregado,
+
+100
+00:06:27.940 --> 00:06:29.840
+e vamos setar já o ID também.
+
+101
+00:06:29.920 --> 00:06:32.080
+Porque nós já temos acesso ao ID aqui. Então,
+
+102
+00:06:32.100 --> 00:06:36.760
+Event aggregate ID igual a ID. Dessa forma...
+
+103
+00:06:37.100 --> 00:06:39.340
+Quando nós alterarmos aqui o reservation, né,
+
+104
+00:06:39.360 --> 00:06:43.520
+Para agora ser um event sourced, perfeito, eu não preciso mudar nada,
+
+105
+00:06:43.560 --> 00:06:46.740
+Porque quando eu chamo aqui o meu raise event,
+
+106
+00:06:46.960 --> 00:06:49.700
+Na verdade eu estou chamando esse raise event,
+
+107
+00:06:49.800 --> 00:06:51.240
+Que já incrementa a versão,
+
+108
+00:06:51.400 --> 00:06:58.340
+Que já seta aqui a versão no evento e já seta também o aggregate ID no evento. Então aqui,
+
+109
+00:06:58.440 --> 00:07:04.640
+Os meus ajustes aqui já estão basicamente concluídos para o nosso domínio.
+

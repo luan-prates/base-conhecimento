@@ -81,3 +81,10 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Front-end na era da IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a01-front-end-na-era-da-ia.md) — Desenvolvimento de Software e Aplicações com IA, 13:50, 9 menções
 
 Mais 19 aulas: use a busca.
+
+## Full Cycle 4.0 — 2 aulas
+
+**Comece por estas:**
+
+- [Transações](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m06-padroes-de-decomposicao-banco-de-dados/f422-m06-a10-transacoes.md) — Decomposição de monolíticos para microsserviços, 15:23, 8 menções
+- [Transações](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m10-teste-de-integridade-de-dados/f411-m10-a02-transacoes.md) — Testes avançados: Padrões, tipos e ferramentas, 13:15, 6 menções

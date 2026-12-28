@@ -64,3 +64,11 @@ Nenhuma aula com foco neste tema.
 - [Alinhando expectativas](../cursos/fullcycle/fc07-design-docs-com-ia/m02-introducao/fc07-m02-a01-alinhando-expectativas.md) — Design Docs com IA, 03:38, 6 menções
 
 Mais 41 aulas: use a busca.
+
+## Full Cycle 4.0 — 3 aulas
+
+**Comece por estas:**
+
+- [Exemplo Pratico de um ADR Generator](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a05-exemplo-pratico-de-um-adr-generator.md) — {Bônus} Prompt Engineering para Devs, 14:13, 22 menções
+- [Prompts para documentação](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a04-prompts-para-documentacao.md) — {Bônus} Prompt Engineering para Devs, 07:35, 19 menções
+- [Utilização](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a03-utilizacao.md) — {Bônus} Prompt Engineering para Devs, 02:48, 8 menções

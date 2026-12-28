@@ -1,0 +1,902 @@
+WEBVTT
+
+1
+00:00:00.120 --> 00:00:03.440
+Agora vamos falar sobre autenticação em APIs Gateway.
+
+2
+00:00:04.460 --> 00:00:09.040
+Só para relembrar o conceito, a autenticação está relacionada à identidade,
+
+3
+00:00:09.160 --> 00:00:10.740
+seja do usuário ou da aplicação,
+
+4
+00:00:11.620 --> 00:00:17.100
+e a autorização está relacionada ao que aquela identidade pode realizar,
+
+5
+00:00:17.660 --> 00:00:20.080
+seja um acesso a um recurso,
+
+6
+00:00:20.640 --> 00:00:24.840
+ou seja, uma ação que ela pode realizar junto a um recurso.
+
+7
+00:00:26.040 --> 00:00:34.720
+Aqui tem uma tabelinha comparativa, acho que só mais para ajudar a elucidar um pouco entre tecnologia,
+
+8
+00:00:35.080 --> 00:00:38.580
+o que é esperado de cada etapa do processo.
+
+9
+00:00:41.120 --> 00:00:51.240
+E aqui agora falando sobre os métodos de autenticação, vamos começar pelo mais frágil que é o API Key, que basicamente é uma chave estática.
+
+10
+00:00:52.100 --> 00:00:56.100
+Ela, se for exposta, pode ser um grande problema.
+
+11
+00:00:56.100 --> 00:01:00.040
+E APIs Keys são mais comuns do que a gente imagina.
+
+12
+00:01:03.960 --> 00:01:09.960
+que grandes plataformas de marketplace ainda acabam utilizando API Keys para poder integrar os vendedores às suas plataformas.
+
+13
+00:01:11.880 --> 00:01:18.600
+Ela, por si só, não possui contexto, não possui permissão, não possui escopo,
+
+14
+00:01:18.900 --> 00:01:21.900
+mas não significa que a plataforma não tenha esse controle.
+
+15
+00:01:22.660 --> 00:01:30.620
+O ponto aqui é que a chave em si não carrega essa informação com ela, mas dentro da plataforma que você talvez esteja
+
+16
+00:01:30.620 --> 00:01:47.300
+integrando VIP é que pode ter ali algum modelo de RBAC, né, entre perfil e permissões, né? Ela não tem inspiração, então isso exige que, por padrão, vamos dizer assim,
+
+17
+00:01:48.060 --> 00:01:54.900
+o que pode acabar exigindo que na sua solução você tenha que construir algum tipo de mecanismo para fazer rotação de chaves.
+
+18
+00:01:56.060 --> 00:02:05.840
+Depois o próximo modelo é o Basic-ALF, ele não é tão melhor quanto API key, porque afinal de contas ali no header você acaba
+
+19
+00:02:05.840 --> 00:02:07.800
+passando usuário e senha
+
+20
+00:02:07.800 --> 00:02:09.880
+encodados em base 64, e base
+
+21
+00:02:09.880 --> 00:02:11.740
+64 é um
+
+22
+00:02:11.740 --> 00:02:13.440
+algoritmo reversível, né?
+
+23
+00:02:14.120 --> 00:02:16.200
+E aí, os riscos
+
+24
+00:02:16.200 --> 00:02:17.740
+é o fato de
+
+25
+00:02:17.740 --> 00:02:20.180
+a sua requisição ser interceptada
+
+26
+00:02:20.180 --> 00:02:21.800
+e aí o atacante
+
+27
+00:02:21.800 --> 00:02:24.380
+consegue facilmente
+
+28
+00:02:24.380 --> 00:02:26.680
+ter acesso a um usuário e senha.
+
+29
+00:02:27.860 --> 00:02:32.080
+E assim como o API Key, ele não possui controle de escopos e clãs.
+
+30
+00:02:32.680 --> 00:02:37.720
+Aí agora a gente tem o JWT, que é o que a gente mais utiliza hoje em dia,
+
+31
+00:02:38.640 --> 00:02:46.200
+e ele é bem mais seguro, porque você pode assinar aquele token e isso gera
+
+32
+00:02:46.200 --> 00:02:48.140
+uma garantia
+
+33
+00:02:48.140 --> 00:02:49.780
+com relação à veracidade
+
+34
+00:02:49.780 --> 00:02:51.960
+daquele token, que ele foi gerado
+
+35
+00:02:51.960 --> 00:02:53.780
+por um IDP que
+
+36
+00:02:53.780 --> 00:02:55.680
+o seu ambiente, a sua aplicação
+
+37
+00:02:55.680 --> 00:02:57.020
+de fato conhece.
+
+38
+00:02:57.980 --> 00:02:59.880
+Os riscos aqui estão muito
+
+39
+00:02:59.880 --> 00:03:01.700
+mais, talvez em algumas
+
+40
+00:03:01.700 --> 00:03:03.060
+mais práticas, como
+
+41
+00:03:03.060 --> 00:03:07.180
+você gerar tokens com uma longa duração,
+
+42
+00:03:07.180 --> 00:03:12.240
+o que significa que depois que essa informação acaba vazando,
+
+43
+00:03:12.420 --> 00:03:14.980
+então o atacante consegue utilizar aquele token
+
+44
+00:03:14.980 --> 00:03:20.180
+para poder acessar o ambiente ou acessar aquela aplicação ou aquela API.
+
+45
+00:03:22.500 --> 00:03:27.420
+Não utilizar algoritmos fortes para poder fazer a assinatura dos tokens
+
+46
+00:03:27.420 --> 00:03:32.500
+ou não utilizar por si só
+
+47
+00:03:32.500 --> 00:03:39.940
+ou você também acabar gerando uma exposição daquele usuário principalmente
+
+48
+00:03:39.940 --> 00:03:46.740
+quando você pega no payload e você traz algumas informações de categoria
+
+49
+00:03:46.740 --> 00:03:48.780
+pública para dentro dele que acaba
+
+50
+00:03:48.780 --> 00:03:50.900
+expondo informações
+
+51
+00:03:50.900 --> 00:03:53.060
+daquele usuário
+
+52
+00:03:53.060 --> 00:03:56.720
+e aí
+
+53
+00:03:56.720 --> 00:03:58.800
+a gente acaba sempre utilizando o JWT
+
+54
+00:03:58.800 --> 00:04:00.500
+associado ao ALF 2.0
+
+55
+00:04:00.500 --> 00:04:02.860
+e o ALF 2.0
+
+56
+00:04:02.860 --> 00:04:04.800
+nada mais é do que um protocolo de
+
+57
+00:04:04.800 --> 00:04:07.120
+delegação de acesso entre aplicações.
+
+58
+00:04:09.120 --> 00:04:14.380
+De novo, acho que os riscos estão mais relacionados a uma implementação incorreta,
+
+59
+00:04:15.420 --> 00:04:20.460
+ou tokens sendo vazados por URLs ou por logs,
+
+60
+00:04:20.840 --> 00:04:25.840
+e talvez um mau uso do mecanismo de refresh token, uma má gestão
+
+61
+00:04:25.840 --> 00:04:28.080
+em cima disso. E o OpenID
+
+62
+00:04:28.080 --> 00:04:29.900
+Connect, ele é o próprio
+
+63
+00:04:29.900 --> 00:04:31.200
+ALF 2.0,
+
+64
+00:04:31.520 --> 00:04:33.800
+uma extensão desse
+
+65
+00:04:33.800 --> 00:04:35.300
+protocolo,
+
+66
+00:04:35.980 --> 00:04:37.720
+e aí ele é comumente utilizado
+
+67
+00:04:37.720 --> 00:04:40.140
+em autenticações
+
+68
+00:04:40.140 --> 00:04:41.600
+federadas, que é no caso
+
+69
+00:04:41.600 --> 00:04:43.720
+que são mais comuns,
+
+70
+00:04:43.760 --> 00:04:46.060
+quando a gente faz aquele login Google, Microsoft,
+
+71
+00:04:46.400 --> 00:04:48.180
+login Facebook e por aí vai.
+
+72
+00:04:50.340 --> 00:04:52.100
+Quando a gente fala de JWT,
+
+73
+00:04:52.360 --> 00:04:54.420
+então como talvez eu comentei,
+
+74
+00:04:54.520 --> 00:04:55.520
+ele é um padrão também.
+
+75
+00:04:57.160 --> 00:04:58.180
+Ele define um
+
+76
+00:04:58.180 --> 00:05:00.340
+formato compacto e seguro para transmitir
+
+77
+00:05:00.340 --> 00:05:01.500
+informações entre
+
+78
+00:05:01.500 --> 00:05:04.100
+aplicações, utilizando ali um objeto
+
+79
+00:05:04.100 --> 00:05:05.200
+JSON.
+
+80
+00:05:11.160 --> 00:05:11.860
+A estrutura dele é bem simples, ele tem três partes, que é o header, payload e assinatura.
+
+81
+00:05:20.900 --> 00:05:22.900
+Aqui está um exemplo bem simplificado de como ele é, ele é uma string bem grande, em termos de tamanho.
+
+82
+00:05:26.420 --> 00:05:26.720
+E quando a gente fala da parte que corresponde ao payload,
+
+83
+00:05:28.180 --> 00:05:28.440
+é onde estão os claims.
+
+84
+00:05:30.780 --> 00:05:30.900
+E os claims são classificados entre registrados,
+
+85
+00:05:34.520 --> 00:05:40.520
+que são os padrões, o público e os privados. Então, quando você olha para uma estrutura de um JWT token,
+
+86
+00:05:40.680 --> 00:05:42.280
+você vai ver lá que tem o Wisher,
+
+87
+00:05:42.500 --> 00:05:48.840
+que é o IDP que acabou gerando aquele Access Token ou aquele token em si.
+
+88
+00:05:49.280 --> 00:05:51.320
+O Subject, que geralmente é o User ID.
+
+89
+00:05:52.180 --> 00:05:53.620
+Uma data de inspiração.
+
+90
+00:05:54.520 --> 00:05:59.360
+A audiência, que é o destinatário daquele token.
+
+91
+00:06:00.120 --> 00:06:03.320
+E o Wisher Add, que é quando aquele token foi gerado.
+
+92
+00:06:03.320 --> 00:06:04.860
+e o issued at, que é quando aquele token foi gerado.
+
+93
+00:06:06.680 --> 00:06:06.700
+Na classificação de públicos,
+
+94
+00:06:09.780 --> 00:06:09.960
+é quando a gente traz algumas outras informações complementares ali,
+
+95
+00:06:12.060 --> 00:06:12.560
+como nome, perfil e permissões,
+
+96
+00:06:16.340 --> 00:06:19.640
+e a classificação ali de atributos privados, que é um compartilhamento entre aplicações que a gente acaba fazendo.
+
+97
+00:06:21.380 --> 00:06:23.000
+Aqui está um exemplo de payload,
+
+98
+00:06:23.460 --> 00:06:32.940
+então aqui nesse exemplo a gente tem alguns atributos que nem eu falei que são os standard, que é wish, subject, expiration date,
+
+99
+00:06:33.280 --> 00:06:44.440
+mas a gente traz aqui como exemplo alguns que são classificados como públicos, que é por exemplo a definição da role, que é o perfil daquele usuário,
+
+100
+00:06:41.960 --> 00:06:44.420
+a definição da role, que é o perfil daquele usuário,
+
+101
+00:06:44.880 --> 00:06:46.480
+o departamento
+
+102
+00:06:46.480 --> 00:06:47.720
+que a gente pode
+
+103
+00:06:47.720 --> 00:06:49.900
+poder utilizar para fazer uma autorização
+
+104
+00:06:49.900 --> 00:06:51.980
+a nível de ABAC, role a gente faz em cima
+
+105
+00:06:51.980 --> 00:06:52.700
+de RBAC,
+
+106
+00:06:53.820 --> 00:06:56.080
+os scopes, para a gente dar
+
+107
+00:06:56.080 --> 00:06:58.200
+permissões de acesso àquele recurso,
+
+108
+00:06:58.900 --> 00:07:00.180
+e dois atributos aqui,
+
+109
+00:07:01.240 --> 00:07:02.000
+que é geolocation
+
+110
+00:07:02.000 --> 00:07:03.720
+device ID, que
+
+111
+00:07:03.720 --> 00:07:05.060
+é um ABAC,
+
+112
+00:07:05.580 --> 00:07:09.280
+mas ele é muito utilizado para também a gente,
+
+113
+00:07:09.280 --> 00:07:14.780
+se a gente for pensar no contexto de autorização contextual,
+
+114
+00:07:15.580 --> 00:07:19.320
+são dois bons atributos de exemplo aqui
+
+115
+00:07:19.320 --> 00:07:24.180
+para exemplificar uma autorização,
+
+116
+00:07:24.360 --> 00:07:26.000
+uma autenticação contextual.
+
+117
+00:07:28.100 --> 00:07:31.740
+E aí, ainda nesse contexto de autenticação,
+
+118
+00:07:32.780 --> 00:07:36.660
+pensando que a gente está numa conexão HTTPS,
+
+119
+00:07:36.880 --> 00:07:42.500
+que em linhas gerais vai usar o TLS ali, que é o Transport Layer Security,
+
+120
+00:07:42.500 --> 00:07:46.640
+ou seja, a gente fecha uma conexão segura em cima de HTTPS e TLS ali, que é o Transport Layer Security. Ou seja, a gente fecha uma conexão segura
+
+121
+00:07:46.640 --> 00:07:49.980
+em cima de HTTPS e TLS usando um protocolo,
+
+122
+00:07:50.020 --> 00:07:50.800
+que é o TLS,
+
+123
+00:07:51.580 --> 00:07:53.420
+que é o certificado ali do domínio,
+
+124
+00:07:53.420 --> 00:07:55.820
+que geralmente não, né?
+
+125
+00:07:56.020 --> 00:07:58.880
+Ele é sempre assinado ali por uma autoridade certificadora,
+
+126
+00:07:58.980 --> 00:08:00.920
+que é uma CA pública, né?
+
+127
+00:08:01.480 --> 00:08:05.100
+Mas o que não é talvez tão comum
+
+128
+00:08:05.100 --> 00:08:09.760
+dependendo do nicho que você trabalha
+
+129
+00:08:09.760 --> 00:08:11.680
+é a aplicação do MTLS
+
+130
+00:08:11.680 --> 00:08:13.200
+que é uma extensão do TLS
+
+131
+00:08:13.200 --> 00:08:17.740
+que é uma autenticação bidirecional
+
+132
+00:08:17.740 --> 00:08:20.460
+em termos de certificado entre cliente e servidor
+
+133
+00:08:20.460 --> 00:08:24.820
+então pensando ali um pouco do fluxo de negociação
+
+134
+00:08:24.820 --> 00:08:26.780
+entre cliente e servidor, né? Então, pensando ali um pouco do fluxo de negociação entre cliente e servidor,
+
+135
+00:08:27.500 --> 00:08:35.720
+temos o fechamento da conexão a nível TLS e depois ambas as partes, elas trocam um segundo
+
+136
+00:08:35.720 --> 00:08:49.560
+certificado ali, que é o certificado TLS, que pelo menos nos contextos que eu trabalhei, eles são assinados por autoridades certificadoras privadas.
+
+137
+00:08:50.280 --> 00:08:54.480
+Então, as públicas geralmente são as que a gente tem acesso ali
+
+138
+00:08:54.480 --> 00:08:57.400
+numa transistora, talvez, da linguagem,
+
+139
+00:08:57.400 --> 00:08:59.640
+de sistema operacional, que sempre são publicadas,
+
+140
+00:09:00.620 --> 00:09:02.460
+já por padrão,
+
+141
+00:09:03.520 --> 00:09:06.420
+mas as privadas geralmente são das empresas.
+
+142
+00:09:07.460 --> 00:09:08.840
+Então, as duas
+
+143
+00:09:08.840 --> 00:09:10.580
+empresas têm as suas próprias CAs
+
+144
+00:09:10.580 --> 00:09:12.660
+privadas dentro das suas infraestruturas,
+
+145
+00:09:12.780 --> 00:09:15.080
+então elas assinam certificados
+
+146
+00:09:15.080 --> 00:09:16.920
+para garantir que aquele parceiro
+
+147
+00:09:16.920 --> 00:09:18.800
+é um parceiro conhecido por ela
+
+148
+00:09:18.800 --> 00:09:20.980
+para poder ter acesso à infraestrutura.
+
+149
+00:09:21.120 --> 00:09:22.660
+Então, temos uma
+
+150
+00:09:22.660 --> 00:09:24.680
+negociação em cima de TLS, ou seja,
+
+151
+00:09:24.680 --> 00:09:26.180
+a conexão a nível de domínio
+
+152
+00:09:26.180 --> 00:09:28.080
+e depois a gente tem uma segunda
+
+153
+00:09:28.080 --> 00:09:29.520
+etapa de negociação
+
+154
+00:09:29.520 --> 00:09:32.140
+que é a nível de MTLS, que é uma
+
+155
+00:09:32.140 --> 00:09:34.120
+camada de autenticação extra
+
+156
+00:09:34.120 --> 00:09:35.500
+a nível de infraestrutura
+
+157
+00:09:35.500 --> 00:09:38.120
+e aí depois disso a gente tem
+
+158
+00:09:38.120 --> 00:09:40.160
+a autenticação a nível
+
+159
+00:09:40.160 --> 00:09:42.560
+de aplicação, utilizando o alfa 2.0
+
+160
+00:09:42.560 --> 00:09:44.720
+e tokens JWT
+
+161
+00:09:44.720 --> 00:09:46.040
+por exemplo, que é usando
+
+162
+00:09:46.040 --> 00:09:47.300
+um
+
+163
+00:09:47.300 --> 00:09:50.260
+tipo de grant type,
+
+164
+00:09:50.360 --> 00:09:52.240
+né, por exemplo, como client credentials,
+
+165
+00:09:52.500 --> 00:09:54.020
+né. Então, aqui é um
+
+166
+00:09:54.020 --> 00:09:55.880
+exemplo aqui de onde a gente deve utilizar, então,
+
+167
+00:09:55.940 --> 00:09:58.020
+a comunicação entre microserviços e ambientes
+
+168
+00:09:58.020 --> 00:09:59.240
+que são zero trust.
+
+169
+00:09:59.780 --> 00:10:01.820
+Esse ponto aqui de comunicação entre
+
+170
+00:10:01.820 --> 00:10:03.000
+microserviços,
+
+171
+00:10:03.640 --> 00:10:06.180
+eu não vejo
+
+172
+00:10:06.180 --> 00:10:08.140
+muito o pessoal aplicar
+
+173
+00:10:08.140 --> 00:10:10.260
+dependendo da tecnologia,
+
+174
+00:10:10.540 --> 00:10:11.580
+né, mas
+
+175
+00:10:11.580 --> 00:10:13.860
+se você está num ambiente Kubernetes
+
+176
+00:10:13.860 --> 00:10:15.340
+usando um service mesh,
+
+177
+00:10:15.920 --> 00:10:17.880
+por exemplo, como um Istio, você
+
+178
+00:10:17.880 --> 00:10:20.060
+conseguiria fazer o
+
+179
+00:10:20.060 --> 00:10:20.900
+encryption, né,
+
+180
+00:10:21.420 --> 00:10:23.640
+pod-to-pod, né, utilizando
+
+181
+00:10:23.640 --> 00:10:26.200
+MTLS ali, que o Istio tem suporte a isso.
+
+182
+00:10:26.860 --> 00:10:29.560
+Eu acho que o KongMesh também tem suporte.
+
+183
+00:10:31.020 --> 00:10:34.560
+Mas esse contexto que eu acabo trazendo aqui
+
+184
+00:10:34.560 --> 00:10:38.100
+é para integração com parceiros externos, business to business.
+
+185
+00:10:39.080 --> 00:10:41.260
+Então, um exemplo, por exemplo,
+
+186
+00:10:41.260 --> 00:10:45.260
+se a sua empresa se integra com um gateway de pagamento,
+
+187
+00:10:45.380 --> 00:10:50.260
+por exemplo, você pode acabar exigindo no seu processo de RFP, RFI,
+
+188
+00:10:51.020 --> 00:10:55.700
+que esse parceiro tenha suporte a MTLS para garantir essa camada extra de conexão
+
+189
+00:10:55.700 --> 00:10:59.860
+ao seu TANET ou ao seu PDV, vamos dizer assim.
+
+190
+00:11:02.080 --> 00:11:05.820
+E aqui, no caso, manter o acesso entre
+
+191
+00:11:05.820 --> 00:11:07.860
+APIs gateways e backends críticos
+
+192
+00:11:07.860 --> 00:11:09.640
+um exemplo que eu posso trazer
+
+193
+00:11:09.640 --> 00:11:11.800
+talvez da empresa que eu trabalho
+
+194
+00:11:11.800 --> 00:11:13.520
+atualmente nesse contexto
+
+195
+00:11:13.520 --> 00:11:15.600
+o nosso API gateway
+
+196
+00:11:15.600 --> 00:11:16.760
+quando a gente
+
+197
+00:11:16.760 --> 00:11:20.080
+utiliza no contexto de AWS
+
+198
+00:11:20.080 --> 00:11:21.340
+um Lambda Authorizer
+
+199
+00:11:21.340 --> 00:11:24.260
+para bater no Identity Server
+
+200
+00:11:24.260 --> 00:11:26.440
+para poder autorizar
+
+201
+00:11:26.440 --> 00:11:28.120
+um Access Token
+
+202
+00:11:28.120 --> 00:11:30.400
+ou um Token opaco que talvez a gente use
+
+203
+00:11:30.400 --> 00:11:32.260
+ou alguma coisa do gênero
+
+204
+00:11:32.260 --> 00:11:34.140
+essa conexão entre o Gateway
+
+205
+00:11:34.140 --> 00:11:36.160
+e Lambda
+
+206
+00:11:36.160 --> 00:11:38.120
+Authorizer com o
+
+207
+00:11:38.120 --> 00:11:39.800
+IDP, ele é feito via
+
+208
+00:11:39.800 --> 00:11:40.520
+MTLS
+
+209
+00:11:40.520 --> 00:11:44.020
+e aqui
+
+210
+00:11:44.020 --> 00:11:46.180
+só para dar uma
+
+211
+00:11:46.180 --> 00:11:48.020
+ilustração de como funcionam
+
+212
+00:11:48.020 --> 00:11:50.200
+as etapas aqui de conexão do MTLS.
+
+213
+00:11:50.860 --> 00:11:51.780
+Aqui não está muito
+
+214
+00:11:51.780 --> 00:11:53.660
+completo, eu peguei essa referência aqui no
+
+215
+00:11:53.660 --> 00:11:55.960
+Cloudflare, mas ajuda a
+
+216
+00:11:55.960 --> 00:11:57.940
+ilustrar aqui que a gente tem um
+
+217
+00:11:57.940 --> 00:11:59.540
+cliente que conecta um servidor,
+
+218
+00:12:00.180 --> 00:12:02.200
+esse servidor ele apresenta um certificado
+
+219
+00:12:02.200 --> 00:12:03.820
+TLS para o cliente,
+
+220
+00:12:04.300 --> 00:12:07.520
+o cliente verifica esse certificado e depois ele apresenta o certificado TLS para o cliente, o cliente verifica esse certificado
+
+221
+00:12:07.520 --> 00:12:10.740
+e depois ele apresenta o seu próprio certificado para o servidor
+
+222
+00:12:10.740 --> 00:12:13.540
+e o servidor, uma vez que ele valida esse certificado,
+
+223
+00:12:13.740 --> 00:12:15.680
+ele já cede o acesso à infraestrutura
+
+224
+00:12:15.680 --> 00:12:22.920
+e aí você tem ali a conexão completa e encriptada
+
+225
+00:12:22.920 --> 00:12:24.840
+para poder fazer a troca de informação.
+

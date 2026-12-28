@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:27.070
+Olá, pessoal, tudo bem? Seja bem-vindo a mais uma aula. Nesta aula, pessoal, vamos criar o endpoint de atualização de tarefas. Vamos lá? Mas, sim, uma coisa legal que eu queria mostrar a vocês que faltou na aula do endpoint de criação de tarefas, é mostrar a você aquele login, aquela linha que a gente adicionou no consumer, para toda vez que chegar uma mensagem ali, lembra que a gente enviou uma mensagem para o histórico de criação?
+
+2
+00:00:27.570 --> 00:00:49.210
+Então, agora a gente tem aqui a mensagem sendo impressa no log. Então, consumeMessage, ela foi ali no createConsumer. A mensagem foi um id, o originBackendService, o nome do nosso serviço. A mensagem é descriptionTaskCreated e o taskId, tá, AuthenticationContextContainerId e o id do usuário. Olha que legal, gente.
+
+3
+00:00:49.210 --> 00:01:19.180
+Então, lembra nas aulas anteriores que a gente via o contratinho da mensagem para ser enviada na fila? Então, nós temos o nosso contrato ali do Colibri. Olha que legal. Olha ele aqui. Funcionando. A mensagem chegou direitinho. Beleza? Sem mais delongas, vamos lá criar o nosso endpoint de tarefas. Vamos dar uma olhadinha aqui no projeto. Atualização de tarefas. Esse aqui é um pouquinho complexo. Eu vou dar uma parada aqui no serviço. Ele vai ter ali um modelzinho de task update, tá? Vai ser um put, vai ter um request parameter,
+
+4
+00:01:19.700 --> 00:01:44.120
+é quest body, não vai ter resposta, vai ser um 204, quando der sucesso, no content, erro em decode, patch parano. Ele vai ter um erro 400 também, se eu tiver um erro de decode body. Se o use case retornar um erro de negócio task not exist, é bem provável que vai ter um exist ali, então eu vou retornar 400, mas você podia colocar qualquer outro status code de acordo com o teu padrão.
+
+5
+00:01:44.120 --> 00:02:08.160
+e o erro 500, ali o interno serve a erro caso retorne o use case um erro não tratado, tá bom? Olha aqui na regra, validar os dados enviados na requisição, ou seja, o pet para, o body, deu tudo certo, valida se existe uma tarefa, como aqui já é, no use case, ir lá no banco ver se aquele ID existe. Se ele existir, ocorreu um erro? Sim.
+
+6
+00:02:08.640 --> 00:02:22.510
+O erro 1 é que existe task by day, ou seja, ao validar ali, se existe uma tarefa proibida, retorna um erro. Não reocorre um erro. Existe a tarefa proibida informada? Sim.
+
+7
+00:02:23.170 --> 00:02:44.920
+Então, continua. Se não existe, olha, você está tentando atualizar uma tarefa que no excedio eu não tenho. Então, um erro de negócio, erro task not exist. Beleza? Ou a tarefa existe, eu atualizo a tarefa, ocorre um erro, eu retorno um erro de infra, erro no update task. Se não, deu tudo bem, eu envio uma mensagem ali para o cadastro assíncrono do histórico. Beleza?
+
+8
+00:02:45.460 --> 00:03:13.450
+Vou abrir esse projetinho aqui no meu outro monitor para a gente poder enxergar melhor aqui na sala. Bom, vamos remover esse carinha e vamos começar a trabalhar. Então, ali diz que o que eu tenho que fazer aqui é primeiro pegar o patch param, né? Então, param id, que é do tipo uuid.uuid, beleza? Então, ali... Opa! Nossa! Vamos dar uma segurada aqui.
+
+9
+00:03:14.570 --> 00:03:37.940
+Então eu vou ali fazer o... não é decodeQueryParam, tá? Aqui é o seguinte, no caso do petParam, no Colibri ele é diferente. Eu tenho aqui, ó. Param. Paradi. Error.
+
+10
+00:03:39.020 --> 00:04:06.320
+Eu vou ali, um wctx ponto, nós temos aqui um patch para. E aí a gente vai dizer que ele é do tipo id. Olha que legal. Ô Dantos, mas tem esse erro aqui, por quê? O patch para ele não retorna só string? Sim, retorna só string, mas o que a gente vai fazer? Vai converter ele para id. Então vai ser um parse.
+
+11
+00:04:07.910 --> 00:04:35.060
+Agora faz sentido, tá vendo? Ou seja, eu posso mandar algum valor nesse patch para a D que não seja o UID. Eu posso mandar um texto qualquer, e aí ele vai dar um erro ali na hora de parciar para o UID. Então, a gente tem que tratar esse cara. Então, se, erro diferente de new, olha, e aí request. Agora ele foi inteligente, que caramba bom, rapaz, olha. Legal. Depois, o que a gente diz ali? A gente vai fazer o decode body. A gente vai agora...
+
+12
+00:04:36.460 --> 00:04:58.160
+VATASC... Opa! VATASC... Foi certinho agora. DecodeBody e... Tá. Ele vai fazer o TaskUpdate, vai criar um variável, vai fazer o DecodeBody. Deu errado alguma coisa com o TaskUpdate, ele vai retornar um erro, 400 com erro. Ok. Aí agora a gente vai fazer o quê?
+
+13
+00:05:00.930 --> 00:05:24.880
+Dentro da variável tem os parâmetros, estou olhando aqui. Então, vamos segurar um pouquinho aqui a continuação e vamos fazer aqui o Task Update, tá bom? O que tem no Task Update? Deixa eu dar um zoom aqui. Vai ter o Title. Deixa eu ver aqui o Create. Vai ter o Title Description e vamos copiar esse cara aqui para facilitar um pouco o nosso trabalho. Vamos colar aqui.
+
+14
+00:05:25.570 --> 00:05:52.090
+ele vai ter o title, e aqui ele vai ter o tenant e o task ID. Então, agora vai ser o petParam, que eu vou enviar, vai ser o tenant ID e os dados da atualização. Show. E agora a gente consegue continuar aqui. Então, eu vou preencher ali o task ID, task ID é igual ao param ID,
+
+15
+00:05:52.430 --> 00:06:16.830
+e o tenant.edit é o que tem lá no AuthenticationContext do WebContext, beleza? Eu vou chamar agora o caso de uso, não é isso? Deixa eu olhar aqui o desenho, abrir aqui. Isso. Agora a gente vai chamar o caso de uso. E ele vai me retornar um AMP de responde para o novo context. Perfeito. Está alinhado, tem que ficar no desenho aqui, tá?
+
+16
+00:06:17.040 --> 00:06:40.150
+Só está faltando um item aqui. Tem um step ali que eu valido. Tá, beleza. Se o caso de uso me retornou erro genérico, eu retorno 500. Mas tem aqui uma pegadinha que diz assim, olha. Tem um step, não uma pegadinha, um step, que diz, se ele retornar um erro de negócio, eu quero que você trate aquele erro no retorno de 500, retorno de 400. A gente vai fazer assim, ó. if error.error
+
+17
+00:06:41.080 --> 00:07:01.030
+por igual ou igual a exceptions.errorTaskNotExist. Confirmado. E eu vou retornar o quê? Um bad request.
+
+18
+00:07:02.730 --> 00:07:22.480
+É isso? É isso. Então, se o erro for esse erro task not exists, eu vou retornar um 400. Se for um erro genérico, um 500. É isso que está aqui desenhado. Perfeito, pessoal? Nosso endpoint está pronto. Olha que chique. Muito legal. Vamos agora para o caso de uso.
+
+19
+00:07:23.320 --> 00:07:39.450
+Vamos dar uma olhadinha aqui nas regras do caso de uso. E esse caso de uso, pessoal, tem uma boa prática que eu gosto de deixar aqui para vocês, assim, muito voltada ali para o click code, tá? Imagina o seguinte, se eu fosse escrever o código de validação, se a test que existe,
+
+20
+00:07:39.450 --> 00:08:07.470
+o código de atualização da task lá no banco, e o código para enviar o histórico de edificação tudo dentro do execute, ele ia ficar um método gordo, ia ficar um método muito grande. Então, o que a gente normalmente faz? A gente quebra esses métodos por ideias, por blocos de contexto que façam sentido e métodos privados, e dentro do execute eu descrevo uma história. Olha que massa. Eu fico aqui. Primeiro, dentro para eu executar o meu caso de uso, eu vou validar se existe o task ID,
+
+21
+00:08:07.470 --> 00:08:34.670
+Depois eu atualizo a task e depois eu mando o histórico lá, a notificação de histórico. Ficou muito mais fácil, né? Pra entender, ele executa, eu tenho ali três etapas e essas etapas aqui com seus detalhes. Beleza? O que eu vou fazer aqui? Primeira coisa ali é validar se existe. Então, ó, eu boto aqui um exists, tá? Olhando aqui, ifErrorExistsById, tá? Erro diferente de nil.
+
+22
+00:08:35.110 --> 00:09:05.090
+Eu vou tratar o erro e vou... Aqui, então, deixa eu olhar ali... Existe... Ali, tá? Começando a acelerar e aí, às vezes, isso também atrapalha, tá? Mas vamos aqui por partes, tá? No task repositor, eu vou fazer o quê? Um existe by id. Ele tem o contexto, ele tem o id da task, então, aqui é task id, e eu tenho o tenant id lá também. Ele vai me retornar um boleão, tá? Primeira coisa, se ele retornar um erro, eu vou retornar um errors.new...
+
+23
+00:09:06.830 --> 00:09:32.310
+Cadê? Errores, pronto. New, pronto. Exceptions. Error 1. Existe testpad. Então, agora está tratadinho ali. Não vai mais subir a exceção da infraestrutura. E agora eu vou fazer o login. Error. R. AddParam, que é o step. Lembra do step?
+
+24
+00:09:33.760 --> 00:09:58.790
+Isso aqui é uma particularidade minha, tá pessoal? Se você acha que não faz sentido, não precisa, tá bom? Qual foi o step? Aqui não, aqui é CTX e aqui é erro. Agora tá certo, tá? Eu posso passar aqui o parâmetro, né? Lá no log eu saber ali o que tinha no meu par.
+
+25
+00:10:02.640 --> 00:10:32.190
+model.model.model, agora sim. E a mensagem tratadinha, bonitinha. Deixe-me ver, não tem mais nada ali nesse caso de uso aqui. O que tem agora é o seguinte. Eu vou validar, tá? Exists é igual a new, ou seja, ele veio new, ele veio nulo, ou diferente de ali, exists, ou seja,
+
+26
+00:10:34.550 --> 00:10:54.600
+Então, ele não existe lá na base. Então, erros.new. Pronto, agora tá certo, agora tá show. E aí eu vou retornar um new, ou seja, não retornou nenhum erro, eu validei se existe, se existe esse cara, tá tudo certo, se não existe,
+
+27
+00:10:55.560 --> 00:11:22.740
+Vamos lá. Eu vou lá no banco. Vamos informar a task e informar o tenant. Se retornou um erro, logo o erro para poder adicionar manutenção. Se deu erro, eu vou tratar o erro. Validou, não deu erro, vou validar. Veio nil? Ou não existe? Agora sim. Qual é a próxima etapa? Vamos olhar ali. É o update task. Vamos lá. Então, aqui eu vou chamar um...
+
+28
+00:11:24.800 --> 00:11:52.780
+No caso do… Olha, ele já se antecipou. Vamos ver aqui se ele ajuda a gente. Vamos ver se está tudo certo. Eu vou chamar o repositório. É isso. Eu vou mandar um model ali, o task update. Se retornar um erro, eu vou logar o erro, dizendo que aconteceu um erro no step tal, com model tal. Se não, eu vou retornar um erro. Se der um erro, um update task. E aí, se não, deu tudo certo, conseguiu atualizar lá, uniu, show.
+
+29
+00:11:53.560 --> 00:12:21.670
+Próxima etapa é mandar o histórico. Oh, que show! Então, vamos lá. Aqui eu vou chamar o .idproducer.send. Aí vai ser o ctx e o model é... Acho que é um ponteiro. No outro lado estava um ponteiro, não é? TaskHistoryCreate. É isso. Agora a gente vai dizer que o taskId é igual ao model.taskId.
+
+30
+00:12:22.140 --> 00:12:47.890
+Tem Description lá em cima. Essa é a descrição. E o Tenant Addict, não precisaria, né? A princípio eu vou deixar aqui pra... Só pra ficar evidente que a gente tá enviando também, mas ele não vai, vocês viram no walkie ele não vai. Então, fechando aqui, conferindo o projetinho. É isso aí, pessoal. Então tá tudo certo. Enviou a mensagem, depois... Top!
+
+31
+00:12:48.520 --> 00:13:15.590
+Vamos agora no repositório fazer as nossas queries. Eu tenho duas queries para fazer neste caso, o xsbyad e o doupdate. xsbyad vai ser um sqldb, módulo lá do Colibri, new query, aqui eu vou retornar um bol, ponteiro de booleano e um ano. Aqui vai ser um ctx,
+
+32
+00:13:16.620 --> 00:13:45.890
+A query é... Vamos ver se ele acertou aqui. Query é ExistById. Aqui. O parâmetro é TenantId e Id. Então, TenantId e TaskId. Ele acertou. E o update vai ser um statement. Acho que dá para fazer um statement aqui. Sqldb.newStatement.
+
+33
+00:13:47.460 --> 00:14:14.210
+Não precisa retornar nada, então não tem nenhum generic ali, né? .execute, tá? E agora a gente vai dizer que vai ter o ECTX, agora a gente tem a query e os parâmetros, tá? Vamos lá. Então, aqui na query update eu tenho title description, 1 é o title, 2 é description,
+
+34
+00:14:14.480 --> 00:14:41.720
+3 é Tenant e 4 é ID. Vamos lá. Write to Descript Tenant and Task. Write to Descript Tenant and Task ID. Show! Funcionando! Vamos testar? Vamos lá. Vamos subir nosso projeto. Make run. Seja rápido. Foi rápido. Insumia.
+
+35
+00:14:42.560 --> 00:14:55.820
+Nós pegamos o ID de um deles e colocamos aqui na env, né? Então vamos aqui. Aí ele tem aqui o My ID, o patch para ID, aqui é o task ID que nós colocamos lá, tá? Esse carinha aqui.
+
+36
+00:14:56.580 --> 00:15:25.390
+No body, a gente vai ser minha tarefa, ele vai atualizar com outro UID e o Descript com outro UID. Então, vamos lá. É a tarefa qual essa aqui? É a tarefa D24. Ela começa com D24, então essa é a primeira. Então, ela está com esse valor aqui, ela tem esse inteiro e esse UID aqui. Vamos ver o que ele vai mudar. Vou rodar um update. Funcionou, 204 não conta, não retorna nada.
+
+37
+00:15:25.840 --> 00:15:50.300
+Mas vamos ver com o que ele vai mudar agora. Vamos prestar atenção aqui. Ele mudou. Visualmente ele começava com 48 aqui, né? Mudou também aqui o ID. Então, ele atualizou o title e o description. Se eu quiser atualizar só um deles, basta eu remover aqui e ele não vai atualizar lá, vai atualizar só um.
+
+38
+00:15:51.340 --> 00:15:58.530
+Beleza, pessoal? Cerramos aqui. Nosso update está funcionando como deveria e te vejo na próxima aula.
+

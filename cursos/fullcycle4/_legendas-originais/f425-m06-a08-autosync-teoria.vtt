@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:06.540
+Bom, a parte manual de atualizar o nosso cluster foi interessante. Bom,
+
+2
+00:00:06.580 --> 00:00:09.980
+a gente pôde entender como é a capacidade do Argo
+
+3
+00:00:09.980 --> 00:00:12.740
+de lidar com as mudanças dentro do nosso cluster.
+
+4
+00:00:12.900 --> 00:00:17.480
+Então, quando o nosso status ficava sync out,
+
+5
+00:00:17.660 --> 00:00:21.480
+a gente ia lá e atualizava através do comando sync.
+
+6
+00:00:21.780 --> 00:00:25.700
+Porém, isso em produção fica muito inviável. Por quê?
+
+7
+00:00:25.800 --> 00:00:31.610
+Porque a gente não tem o propósito. É a gente ter essa automação funcionando,
+
+8
+00:00:31.630 --> 00:00:36.390
+rodando, poder usufruir de todas essas capacidades do Argo
+
+9
+00:00:36.390 --> 00:00:40.490
+para ele poder fazer essa reconciliação de uma forma automática.
+
+10
+00:00:40.850 --> 00:00:46.110
+Então, agora a gente vai ativar a nossa sincronização automática. E para isso,
+
+11
+00:00:46.190 --> 00:00:49.410
+a gente vai utilizar um novo parâmetro dentro da nossa Sync Policy,
+
+12
+00:00:49.670 --> 00:00:52.630
+que é o Automated. A partir de agora,
+
+13
+00:00:52.810 --> 00:00:57.030
+sem precisar a gente clicar lá no botão de Sync,
+
+14
+00:00:57.420 --> 00:01:01.940
+todo commit, toda alteração vai ser aplicada. Ou seja,
+
+15
+00:01:02.060 --> 00:01:08.500
+a gente vai desligar a parte manual e começar a deixar ele de uma forma automática.
+
+16
+00:01:08.860 --> 00:01:13.320
+Agora, no nosso fluxo, todo commit vira um deploy automático.
+
+17
+00:01:13.920 --> 00:01:16.100
+E esses são os parâmetros que a
+
+18
+00:01:16.100 --> 00:01:21.060
+gente vai adicionar agora no nosso manifesto application.
+
+19
+00:01:21.800 --> 00:01:24.160
+Então, a gente vai passar o parâmetro automated.
+
+20
+00:01:24.760 --> 00:01:27.880
+A gente vai passar agora... o parâmetro automated.
+
+21
+00:01:28.320 --> 00:01:31.500
+E dentro desse parâmetro a gente tem duas propriedades,
+
+22
+00:01:31.560 --> 00:01:33.540
+que é o prune e o self-heal.
+
+23
+00:01:33.780 --> 00:01:37.320
+O prune basicamente remove o que saiu do Git.
+
+24
+00:01:37.480 --> 00:01:42.260
+O self-heal é aquele que reverte as nossas mudanças manuais.
+
+25
+00:01:44.000 --> 00:01:47.460
+Essas três linhas vão mudar o comportamento de
+
+26
+00:01:47.460 --> 00:01:50.220
+como funciona a nossa sincronização automática.
+
+27
+00:01:50.900 --> 00:01:54.800
+E essas três linhas mudam todo o comportamento de
+
+28
+00:01:54.800 --> 00:01:57.780
+como funciona o nosso fluxo de sincronização.
+
+29
+00:01:58.220 --> 00:01:59.720
+Self-heal e prune.
+
+30
+00:02:00.180 --> 00:02:02.400
+O que eles significam? Bom,
+
+31
+00:02:02.540 --> 00:02:09.140
+o self-heal é o responsável por gerenciar as mudanças dentro do nosso cluster.
+
+32
+00:02:09.320 --> 00:02:14.080
+Ou seja, o que acontece lá manualmente,
+
+33
+00:02:14.120 --> 00:02:19.200
+se a gente aumentar os números das nossas pods que estão em execução,
+
+34
+00:02:19.340 --> 00:02:23.440
+ele vai olhar, ver que houve a modificação no nosso servidor,
+
+35
+00:02:23.640 --> 00:02:27.160
+comparar com o que está no Git e...
+
+36
+00:02:27.770 --> 00:02:30.270
+deixar da forma como está no Git, ou seja,
+
+37
+00:02:30.370 --> 00:02:34.130
+ele vai garantir que aquilo que está no Git,
+
+38
+00:02:34.350 --> 00:02:38.350
+o estado que está no Git, permaneça no nosso cluster.
+
+39
+00:02:39.660 --> 00:02:44.080
+Então, resumindo, se algo é modificado no nosso cluster,
+
+40
+00:02:44.220 --> 00:02:46.740
+ele é revertido para o estado como está no Git.
+
+41
+00:02:47.080 --> 00:02:51.100
+E o prune? O prune é como se fosse uma poda,
+
+42
+00:02:51.120 --> 00:02:57.600
+ou seja, arquivos que foram deletados, recursos que já não precisam mais existir,
+
+43
+00:02:58.050 --> 00:03:03.670
+ele vai lá, remove do Git, ele remove do nosso cluster.
+
+44
+00:03:04.130 --> 00:03:07.930
+Isso acontece quando a gente precisa atualizar os nossos arquivos,
+
+45
+00:03:08.030 --> 00:03:11.110
+quando a gente precisa fazer alguma modificação onde
+
+46
+00:03:11.110 --> 00:03:13.750
+não faz mais sentido ter alguns recursos.
+
+47
+00:03:14.230 --> 00:03:18.130
+Então, a gente vai lá e realmente remove o que tem no Git,
+
+48
+00:03:18.190 --> 00:03:22.350
+ele garante que vai ser removido dentro do nosso cluster.
+
+49
+00:03:23.080 --> 00:03:28.800
+E junto, os dois garantem que o nosso cluster sempre vai estar igual ao nosso Git.
+
+50
+00:03:29.920 --> 00:03:34.940
+Garantindo assim a igualdade. E aqui, por padrão,
+
+51
+00:03:34.940 --> 00:03:39.560
+Esse intervalo de health check que ele fica fazendo de
+
+52
+00:03:39.560 --> 00:03:44.240
+validar se a aplicação está igual do cluster com o Git,
+
+53
+00:03:44.440 --> 00:03:46.860
+é de 3 minutos.
+
+54
+00:03:47.550 --> 00:03:50.950
+Aqui, para o nosso treinamento, está ótimo.
+
+55
+00:03:52.380 --> 00:03:57.320
+Poderia ser também configurado um webhook para toda alteração. Assim,
+
+56
+00:03:57.400 --> 00:04:00.400
+no momento que acontecer a alteração,
+
+57
+00:04:00.420 --> 00:04:02.840
+que ele identificou que houve alguma modificação,
+
+58
+00:04:02.900 --> 00:04:07.100
+ele já equaliza de forma automática. O que a gente vai fazer agora?
+
+59
+00:04:07.240 --> 00:04:09.120
+Agora a gente vai para uma parte prática,
+
+60
+00:04:09.160 --> 00:04:14.660
+onde a gente vai aplicar essas correções. A gente vai aplicar essas alterações.
+
+61
+00:04:14.880 --> 00:04:17.630
+A gente vai ativar... o nosso automate,
+
+62
+00:04:17.930 --> 00:04:22.050
+vai colocar lá como true no nosso self-heal e no nosso pruning,
+
+63
+00:04:22.170 --> 00:04:26.990
+e depois a gente vai subir as nossas máquinas via comando kubectl.
+
+64
+00:04:27.190 --> 00:04:30.030
+Depois a gente vai olhar e ver dentro
+
+65
+00:04:30.030 --> 00:04:34.490
+da nossa interface do Argo as pods sendo startadas,
+
+66
+00:04:34.690 --> 00:04:38.210
+mas logo na sequência sendo podadas, ou seja,
+
+67
+00:04:38.330 --> 00:04:43.130
+sendo desligadas, para que não fique um valor diferente daquilo que tem no Git.
+
+68
+00:04:43.310 --> 00:04:46.230
+E o pruning, o que a gente vai fazer? A gente vai pegar,
+
+69
+00:04:46.610 --> 00:04:50.470
+acessar o nosso repositório de configuração e vamos deletar lá também um arquivo.
+
+70
+00:04:50.630 --> 00:04:53.390
+E aí a gente vai olhar na nossa interface também,
+
+71
+00:04:53.490 --> 00:04:57.230
+dentro da nossa interface web e vai
+
+72
+00:04:57.230 --> 00:05:00.920
+ver esse arquivo sumindo lá do nosso servidor.
+

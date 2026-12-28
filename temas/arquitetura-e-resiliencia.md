@@ -106,3 +106,53 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 07:34, 2 menções
 
 Mais 159 aulas: use a busca.
+
+## Full Cycle 4.0 — 132 aulas
+
+**Comece por estas:**
+
+- [O custo da má arquitetura](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a02-o-custo-da-ma-arquitetura.md) — Arquitetura Hexagonal e Clean Architecture, 13:55, 22 menções
+- [Abertura](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a01-abertura.md) — Arquitetura Multitenant, 01:50, 3 menções
+- [Agenda](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a06-agenda.md) — Arquitetura Multitenant, 06:05, 7 menções
+- [Arquitetura do projeto que usaremos com Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a09-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 04:39, 3 menções
+- [Circuit Breaker na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a05-circuit-breaker-na-pratica.md) — Design de API's, 12:30, 16 menções
+- [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md) — Api Gateway, 17:19, 12 menções
+- [Design orientado a domínio multi-tenant (DDD + Multi-Tenancy)](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a04-design-orientado-a-dominio-multi-tenant-ddd-multi.md) — Arquitetura Multitenant, 16:09, 14 menções
+- [Vantagens e desvantagens](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a05-vantagens-e-desvantagens.md) — Arquitetura Multitenant, 06:47, 6 menções
+
+**Também falam do tema:**
+
+- [Arquitetura do RabbitMQtscproj](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a06-arquitetura-do-rabbitmqtscproj.md) — RabbitMQ, 05:09, 3 menções
+- [Arquitetura do projeto que usaremos com Docker Compose](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a04-arquitetura-do-projeto-que-usaremos-com-docker.md) — Docker para produção, 03:12, 2 menções
+- [Modelo híbrido - Quando e como usar](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a11-modelo-hibrido-quando-e-como-usar.md) — Arquitetura Multitenant, 08:19, 7 menções
+- [Arquitetura do DevContainer](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a05-arquitetura-do-devcontainer.md) — Docker para desenvolvimento, 07:31, 8 menções
+- [Arquitetura e MVCC](../cursos/fullcycle4/f426-postgresql-para-desenvolvedores/m01-conceitos-fundamentais/f426-m01-a08-arquitetura-e-mvcc.md) — PostgreSQL para desenvolvedores, 08:29, 5 menções
+- [Benefícios e Desvantagens de Arquitetura em Camadas](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m06-comparacoes-e-extensoes-do-padrao-mvc/f415-m06-a01-beneficios-e-desvantagens-de-arquitetura-em.md) — Arquitetura em camadas e MVC, 07:28, 6 menções
+- [Complementação de Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a11-complementacao-de-cache.md) — Api Gateway, 03:57, 2 menções
+- [Introdução sobre multitenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a02-introducao-sobre-multitenant.md) — Arquitetura Multitenant, 08:01, 4 menções
+- [Introdução aos problemas arquiteturais](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) — Arquitetura Hexagonal e Clean Architecture, 03:42, 9 menções
+- [Multi-tenancy em microsserviços do gateway à persistência](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a02-multi-tenancy-em-microsservicos-do-gateway-a.md) — Arquitetura Multitenant, 13:14, 8 menções
+- [Visão geral dos modelos](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a01-visao-geral-dos-modelos.md) — Arquitetura Multitenant, 07:01, 4 menções
+- [Single-Tenant - Prático](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a03-single-tenant-pratico.md) — Arquitetura Multitenant, 07:09, 4 menções
+- [Quando migrar entre os modelos](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a09-quando-migrar-entre-os-modelos.md) — Arquitetura Multitenant, 07:25, 4 menções
+- [Algoritmos: Token Bucket vs. Leaky Bucket vs. Fixed Window vs. Sliding Window](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a01-algoritmos-token-bucket-vs-leaky-bucket-vs-fixed.md) — Design de API's, 12:36, 8 menções
+- [Introducao ao MVC](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a03-introducao-ao-mvc.md) — Arquitetura em camadas e MVC, 09:22, 6 menções
+- [Gerenciamento de contexto multi-tenant com distributed tracing](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a03-gerenciamento-de-contexto-multi-tenant-com.md) — Arquitetura Multitenant, 13:28, 6 menções
+- [Trade-offs avançados entre os modelos](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a10-trade-offs-avancados-entre-os-modelos.md) — Arquitetura Multitenant, 12:03, 5 menções
+- [Comparando os modelos](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a08-comparando-os-modelos.md) — Arquitetura Multitenant, 09:54, 4 menções
+- [Arquitetura](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a07-arquitetura.md) — Helm, 08:19, 3 menções
+- [Rate Limit distribuído](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md) — Api Gateway, 11:03, 3 menções
+- [Diferença entre multi-tenancy e multi-instance](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a04-diferenca-entre-multi-tenancy-e-multi-instance.md) — Arquitetura Multitenant, 06:37, 2 menções
+- [Shared Database, Isolated Schema](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a04-shared-database-isolated-schema.md) — Arquitetura Multitenant, 06:53, 2 menções
+- [Arquitetura do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md) — Docker para produção, 09:16, 2 menções
+- [Shared Database, Shared Schema](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a06-shared-database-shared-schema.md) — Arquitetura Multitenant, 06:42, 2 menções
+- [Shared Schema - Prática](../cursos/fullcycle4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a07-shared-schema-pratica.md) — Arquitetura Multitenant, 11:39, 3 menções
+- [Padrões de tenant routing (gateway, headers, subdomínios)](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a01-padroes-de-tenant-routing-gateway-headers.md) — Arquitetura Multitenant, 22:09, 5 menções
+- [Rate Limit na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a02-rate-limit-na-pratica.md) — Design de API's, 08:40, 2 menções
+- [Implementando arquitetura modular](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a03-implementando-arquitetura-modular.md) — Criação de monolitos modulares, 34:38, 4 menções
+- [Consistência e resiliência em sistemas distribuídos](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a01-consistencia-e-resiliencia-em-sistemas.md) — Design de API's, 12:49, 2 menções
+- [Camada de dados](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a06-camada-de-dados.md) — Arquitetura em camadas e MVC, 07:40, 1 menções
+- [Por que separar responsabilidades](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a01-por-que-separar-responsabilidades.md) — Arquitetura em camadas e MVC, 08:59, 1 menções
+- [Proxy Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a10-proxy-cache.md) — Api Gateway, 20:29, 1 menções
+
+Mais 92 aulas: use a busca.

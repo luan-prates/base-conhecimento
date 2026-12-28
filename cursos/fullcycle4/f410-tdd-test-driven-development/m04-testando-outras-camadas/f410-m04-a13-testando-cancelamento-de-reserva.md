@@ -1,0 +1,61 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "TDD - Test Driven Development"
+modulo: "Testando outras camadas"
+aula: 13
+titulo: "Testando cancelamento de reserva"
+duracao: "15:03"
+status: transcrita
+conteudo_id: 15021
+video_id: "07e63327-5e83-4651-8923-c6d63f56af2e"
+temas: []
+---
+
+# Testando cancelamento de reserva
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [TDD - Test Driven Development](../f410-tdd-test-driven-development.md) › [Testando outras camadas](f410-m04-testando-outras-camadas.md)
+
+← [Aprofundando teste até o domínio](../m04-testando-outras-camadas/f410-m04-a12-aprofundando-teste-ate-o-dominio.md) · [Resumo do capítulo](../m04-testando-outras-camadas/f410-m04-a14-resumo-do-capitulo.md) →
+
+## Transcrição
+
+**[00:00]** Bom, pessoal, no vídeo anterior a gente terminou a parte de testar, né, de forma de unidade, né, o nosso Booking Service, utilizando os nossos mocks. Mas a gente tem mais uma operação para realizar, que é cancelar uma reserva existente. Então, para fazer isso, o que eu vou fazer? Vou reaproveitar aqui esse meu teste, vou colar esse cara aqui, e eu vou colocar aqui então que é o seguinte, deve cancelar uma reserva existente usando o repositório fake. Eu estou colocando sempre isso porque depois a gente vai ter testes que a gente não vai usar repositório fake. Eu estou colocando sempre isso, porque depois a gente vai ter testes, que a gente não vai usar repositório fake.
+
+**[00:48]** Então, vamos lá. Então, eu tenho mock property, return igual aqui, true, o digest normal, 500, o adbook eu não preciso, o usuário 1, tudo igual, o booking de to tudo igual, vou criar um novo booking, beleza, tá? E agora a coisa, ela começa a mudar um pouco. É aqui que a coisa começa a mudar, porque agora que eu tenho uma reserva, eu quero poder cancelar essa minha reserva, tá? Então, como é que eu vou fazer? Eu vou colocar um await, tá? Booking service ponto cancel booking, e aqui eu vou passar o result get by id, né?
+
+**[01:36]** Ou o nosso booking, né? Eu vou chamar aqui de booking get by ID. E aqui eu não tenho mais esse cara aqui. O que eu preciso agora ver, né? Se esse booking foi cancelado ou não. Eu tenho que poder buscar ele no meu repositório, by ID, e ver se esse cara foi cancelado mesmo ou não. Então eu vou fazer o seguinte, ó, vou dar um const cancelled booking fake booking repository find by ID e eu pego o ID do meu booking e agora o que que eu tenho que expect aqui pra mim? Eu tenho que expect com o meu cancel booking ponto get status to be cancelled, né?
+
+**[02:24]** Aqui pra mim, é basicamente isso que eu preciso. Mas depois, cancelBooking.getStatusToBeCanceled, aqui para mim. É basicamente isso que eu preciso. Mas depois, eu quero adicionar um componente extra aqui somente para você saber que ele existe e que às vezes ele acaba sendo bem interessante. Mas é dessa forma que a gente cancela uma reserva. Tem um método de cancelar. Depois, para garantir que cancelou mesmo, eu vou no banco de dados e vejo se ele tá marcado como cancelado. Então, eu acho que a... a cancelled, não, a cancelled mesmo, a... aqui pra gente, tá? Então, eu acho que essa que é a... é a grande sacada aqui pra gente, tá? Então, como que a gente faz esse tipo de teste? Agora, a gente tem o teste feito.
+
+**[03:16]** Aí que a gente tem o nosso teste feito, a gente vai implementar o nosso querido método, que esse método, na realidade, ele é bem simples, né? Eu tenho um cancelBooking, onde eu vou receber aqui o nosso booking ID, que vai ser uma string. Legal? Eu também preciso, em tese eu precisava passar uma nova data aqui para alguma coisa? Eu acho que não, né? Preciso de um booking. Esse cara, ele vai me retornar uma promise. Void aqui pra mim. E aqui, basicamente, eu vou dar um const booking await this.booking repository find by id, booking id certo?
+
+**[04:13]** const booking é igual a wait né? e agora eu vou fazer if nem vou fazer o if porque a gente vai ter que depois testar isso de outra forma, aí eu vou dar um booking.cancel, tá? E eu tenho que passar a data que eu tô cancelando esse booking, tá? Então eu vou colocar aqui é new date. Ou seja, aqui é a data de cancelamento que eu estou trazendo esse cara aqui. E aqui ele está trabalhando de forma opcional, porque ele não tem certeza que eu vou retornar o meu objeto aqui.
+
+**[05:04]** Mas tudo bem. opcional, porque ele não tem certeza que eu vou retornar o meu objeto aqui. Mas tudo bem. Feito isso, eu vou salvar esse booking no meu repositório pra dizer que essa data, esse cara aqui, ele tá cancelado. A gente tem o registro dos bookings aqui pra gente. Então eu vou dar um onWait disp.booking e eu vou dar um save nesse cara que eu acabei aqui de cancelar. Basicamente eu acho que essa pegada aqui que a gente tem que fazer, tá? Agora, tem uma coisa aqui que é importante a gente se ligar, tá? Que é o seguinte, toda vez que eu for cancelar aqui o meu booking, galera, eu acho que é isso aqui mesmo, tá?
+
+**[05:54]** Save booking aqui para mim. Deixa eu rodar esse teste, porque ele está me cheirando mal em algum aspecto aqui, deixa eu só fazer um teste aqui. em algum aspecto aqui, deixa eu só fazer um teste aqui bom, ah sabia que tinha alguma coisa off quando olhei aqui o o cancelled mas tem algo estranho na realidade que esse meu cancelled esse meu status aqui de cancelled ele tá meio bichado, peraí na realidade que esse meu cancelled esse meu status aqui de cancelled ele tá meio bichado, peraí na realidade não é que ele tá bichado, tá cancelled com dois L's é inglês britânico e cancelled com um L só é inglês americano então pra não dizer que eu fiz um erro de typo eu tô deixando o cancel com dois Ls, pelo menos por enquanto, depois a gente pode mudar, tá?
+
+**[06:51]** Deixa eu rodar esse cara aqui. E o nosso teste, ele passou, tá? Agora, tem algumas coisas aqui que para a gente são importantes a gente entender, tá, galera? Que é o seguinte. Eu rodei esse cara aqui e eu sei que ele passou por essas etapas aqui pra mim, tá? Mas eu quero fazer algumas reflexões. Às vezes, eu quero ter certeza que esse cara aqui foi chamado, por exemplo. Como que eu garanto que esse cara foi chamado? Nesse caso, está muito claro porque nós estamos passando linha a linha. Mas, às vezes, a gente tem exceções, a gente tem diversas coisas.
+
+**[07:40]** E, nesse caso, se eu quero garantir que algo foi chamado, a gente pode entrar com um conceito, que é mais um recurso que normalmente as aplicações têm, que são chamadas de spies. O que é um spy, galera? Ele é um espião, é um cara que verifica se a classe que você está usando está chamando determinada ação. Por exemplo, como que eu sei que realmente essa ação está sendo chamada através do meu teste, tá? Então, eu vou colocar um exemplo aqui para que você possa ver aqui. Depois do booking aqui, eu vou criar aqui um spy, tá? Então, eu vou colocar spy find by id. E eu vou falar aqui, suggestion spy. E o que eu estou querendo dizer aqui é o buy, id. E eu vou falar aqui esse gestion spy, e o que eu estou querendo dizer aqui é o seguinte, quando eu tiver a chamada no find book repository, find buy id, o que significa esse cara aqui no momento?
+
+**[08:38]** Ele vai espiar se esse método aqui vai ser chamado. Ok? Como é que funciona aqui nesse caso aqui então? Vai funcionar da seguinte forma. Ele vai cancelar, e aí eu vou dar um expect, tá? Spy find by ID, to have been called, e eu vou colocar aqui com o seguinte parâmetro booking.get id tá então essa é uma forma e não é times é with então o que que eu estou garantindo aqui?
+
+**[09:26]** Eu estou querendo garantir que quando esse método for chamado, ele realmente seja chamado com o ID que eu estou passando. Se eu quiser também, eu posso fazer com que ele garanta que esse cara tenha chamado, né? Uma certa quantidade de vezes, entendeu? E nesse caso só pode ser chamado a uma vez. Você concorda comigo que não faz sentido ser chamado mais que uma vez esse cara? Então, olha só o nível de liberdade que a gente quer. Às vezes a gente quer testar uma rotina que às vezes tal método vai ser chamado tantas vezes, tal método vai ser chamado com tal parâmetro, tal método não vai ser chamado.
+
+**[10:21]** Então, todos esses tipos de coisa, o spy consegue nos resolver. Porque agora eu tenho um espião que está agindo dentro desse meu cara, verificando realmente se esse cara está sendo chamado e se ele está sendo chamado quantas vezes e qual é o parâmetro que ele está sendo chamado. Então, isso aqui, galera, dá um nível de flexibilidade para a gente enorme, tá? Porque a gente consegue realmente trabalhar. Depois que a gente fizer isso, a gente dá um spy find by ID, e mock restore somente para ele voltar ao estado normal aqui dele, caso esse cara fosse rodar novamente, tá? Então, esse tipo de coisa nos ajuda a ter um controle ainda mais fino sobre a nossa aplicação.
+
+**[11:15]** Receiver value must be a mock or spy function. Deixa eu só dar uma olhada aqui, porque provavelmente eu teria que ter declarado talvez esse cara um pouco antes. Deixa eu dar uma olhada aqui, porque provavelmente eu teria que ter declarado talvez esse cara um pouco antes. Deixa eu dar uma olhada. Opa, na realidade, eu que viajei aqui, né? É o spy, find by ID to have to be called. Né? Por isso que ele tava dando esse problema, que ele tava exigindo que eu fosse um spy function aqui. E aqui, received number of calls to, e eu estava esperando uma única chamada nesse cara. Então, vamos tentar entender o que aconteceu aqui. Olha só que interessante, galera. E então, ele está chamando duas, e obviamente que é duas, né?
+
+**[12:07]** Porque eu estou chamando ele uma vez aqui, ó find by id e a segunda vez ele chamou na hora que a gente deu um cancel, né, então obviamente são duas vezes que esse cara foi chamado então são duas vezes mesmo não tem muito pra onde fugir mas toda vez que esse cara é acionado, o spy ele consegue pegar e ficar verificando tudo isso aqui pra gente. Então galera, essa é mais um teste que a gente conseguiu fazer pra garantir que tudo aí tá funcionando e tudo mais. E a mesma coisa a gente poderia fazer com o createBooking pra garantir que por exemplo, o método save aqui do newBook ele teria sido chamado também.
+
+**[12:53]** A gente poderia simplesmente adicionar um spy e garantir que esse save aí, ele realmente foi chamado. Mas isso aí depende muito do nível de detalhe que você quer. Eu não vejo necessidade, honestamente, de garantir que o save foi chamado, tá? Porque simplesmente cadê aqui? Porque simplesmente a gente sabe que se ele não passou por essas exceções, esse cara vai ter sido chamado de qualquer forma, tá? Mas, novamente, é mais um recurso que você tem para conseguir fazer esses testes. Lembrando que esses testes que nós fizemos até aqui, até o momento, são testes focados em unidade para garantir que o nosso booking service esteja funcionando, independente de comportamentos externos.
+
+**[13:51]** Eu poderia, inclusive, nesse caso, criar um mock do Booking Repository e nem usar o fake. Eu poderia fazer isso totalmente simulado. Eu poderia fazer isso totalmente simulado, tá? Eu poderia fazer isso totalmente simulado e iria funcionar. Mas eu gosto, nesse caso, de ter essa flexibilidade de como o fake repository está muito pelo meu controle, eu gosto de trabalhar com essa mescla aí, tá? Mas somente para você saber que não necessariamente isso iria ser obrigatório. Como eu tenho uma interface aqui, então eu não estou muito preocupado. Um outro detalhe é que esses caras aqui poderiam ser interfaces para que eu deixe o meu programa ainda mais flexível, mas eu não sou o cara que provavelmente a gente não vai ter um outro property service repetindo exatamente esses métodos aqui.
+
+**[14:44]** Então eu não estou criando uma interface. Se chegasse no momento do software que isso fosse realmente necessário, aí eu faria uma refaturação, botaria uma interface aí no lugar ou qualquer coisa desse tipo. Mas, é isso aí, galera, que a gente tem pra esse momento aqui do nosso projeto. Fechou? Um grande abraço e vamos nessa!
+
+---
+
+← [Aprofundando teste até o domínio](../m04-testando-outras-camadas/f410-m04-a12-aprofundando-teste-ate-o-dominio.md) · [Resumo do capítulo](../m04-testando-outras-camadas/f410-m04-a14-resumo-do-capitulo.md) →

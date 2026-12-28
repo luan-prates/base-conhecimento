@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Autenticação e autorização: Tokens JWT, ACL e RBAC"
+modulo: "Implementação dos modelos de autorização"
+aula: 14
+titulo: "Primeiro teste com ABAC na camada de serviços"
+duracao: "11:20"
+status: transcrita
+conteudo_id: 15799
+video_id: "fc6839cd-ed00-4e59-b61e-b0597b7ef4a7"
+temas: []
+---
+
+# Primeiro teste com ABAC na camada de serviços
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Autenticação e autorização: Tokens JWT, ACL e RBAC](../f428-autenticacao-e-autorizacao-tokens-jwt-acl-e.md) › [Implementação dos modelos de autorização](f428-m08-implementacao-dos-modelos-de-autorizacao.md)
+
+← [Testando método para filtrar pelas regras de autorização](../m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a13-testando-metodo-para-filtrar-pelas-regras-de.md) · [Adicionando autorização em mais métodos da camada de serviço](../m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a15-adicionando-autorizacao-em-mais-metodos-da-camada.md) →
+
+## Transcrição
+
+**[00:00]** Depois do teste que nós fizemos na última aula, vimos como funciona agora o repositório com o método WIFIability, que permite que a gente crie consultas flexíveis adicionando as restrições da autorização junto com outras regras que a gente queira. Nós vamos passar essa habilidade, nós vamos ter que pegar ela ali do controller, do express, e passar para a camada de serviço. ali do controller, do express e passar para a camada de serviço. É bom que eu já construa ela no middle depois de verificar que o usuário de fato está autenticado aqui logo depois do rec user. E no caso aqui do typescript é interessante que nós tenhamos uma tipagem. Então vou colocar assim, ability app ability Então, vou colocar assim, ability, app, ability.
+
+**[00:48]** Então, eu vou ter o hack ability, que vai ser o define ability for, passando o user com a interrogação para poder forçar que ele não é nu. passando o user com a interrogação para poder forçar que ele não é nulo. Então agora que eu tenho isso aqui, eu posso acessar em qualquer rota. A ideia, vamos pegar aqui o caso de consultar um curso, eu tenho o find by id o design que eu quero para essa camada de serviço é que eu seja obrigado sempre a passar essa habilidade eu posso continuar utilizando sem passar a habilidade então eu quero fazer aqui vai que a gente tem outras opções também, então eu vou deixar assim um options que é facultativo, e aí eu tenho uma habilidade que é do tipo appability, que também isso aqui pode ser facultativo. Então, dessa forma, eu posso passar a habilidade de Hackability.
+
+**[02:10]** Nesse caso aqui, sempre vai passar a habilidade. Mas, às vezes, eu posso estar em outro contexto, executando outra regra de negócio, aproveitando essa camada de serviço, que eu não sou obrigado a passar, não preciso dessa habilidade. Então, isso aqui deixa o design flexível. Beleza, então como que vai se dar aqui agora a nossa autorização? Então, nós já vimos que a consulta vai ser parecida com isso aqui, vai ser parecida com isso aqui, mas pensando que a gente está protegendo agora na camada de negócio, eu poderia, já logo de cara antes de fazer a consulta, verificar se o usuário tem essa permissão de get independente aqui da de qual role ele é, mas ele tem que ter essa permissão aqui se ele não tiver, eu já posso lançar o unauthorized error, então a gente vai fazer assim se options ability, eu não sei se eu tenho ele, se eu tiver ele, e na verdade vamos até pegar esse ability, para não ficar usando esse option, senão vai ficar sempre com mais dificuldade de leitura.
+
+**[03:47]** Então aqui eu faço um can get course, ou seja, se eu não tenho essa habilidade aqui logo de cara, independente das restrições, então quando eu coloco isso aqui, pensando no usuário que está acessando, que seria o professor, como eu não passei o objeto do curso, então aqui ele vai retornar um true. Mas aí eu já elimino uma série de outros casos. Beleza, Então, fiz aqui a minha consulta. Agora, eu tenho dois casos, porque se eu passo habilidade, eu consulto com o ifability. Caso contrário, posso continuar utilizando o find1. Então, se eu não tiver a habilidade aqui, se não veio nada, vamos pegar esse trecho e jogar para cá.
+
+**[04:53]** Agora, se passou daqui, então nós podemos retornar aqui em This Course Repository, retorna aqui em this course repository, passando a habilidade, mas aqui em cima a tipagem do repositório está usando o padrão lá do type.orm, aí eu tenho que pegar meu repositório personalizado. Então aqui o ifability, e aí eu quero fazer um endware, lembrando que não coloque um where somente, porque tem alguns outros carry builders de outras linguagens que ele iria agregar a outros where, mas no caso do type url ele sobrescreve os que já existem então tem que ser em jué poder agregar a gente vai fazer aqui a consulta pelo id do curso estou fazendo aqui o gato ano então olha que interessante essa forma da gente fazer a autorização porque eu falei que uma opção seria que a gente colocasse aqui o objeto consultado, mas eu já vi que o usuário tem esse getCourse.
+
+**[06:15]** Ele pode até ter a permissão para poder pegar qualquer curso específico. Eu posso ter aqui um outro nível de usuário que tem isso aqui, então não tem problema. Mas se eu já verifiquei que ele tem isso, e eu faço a consulta pegando as restrições que podem existir na role dele, então eu já estou devidamente seguro. Vamos então fazer o teste. fazer o teste e até bom ativando, porque eu deixei os logs do type.ym ativos nós vamos ver de fato as carries que estão sendo executadas então vamos lá vou fazer o login só com o administrador aí agora Vou fazer o login só com o administrador. Aí agora, eu vou fazer a criação.
+
+**[07:10]** Eu tenho que passar aqui o admin, access token. Pronto, consegui fazer a criação. Então agora na hora de pegar esse curso, se eu sou administrador, eu tenho que conseguir pegar. Consegui pegar. Vamos ver a carry que ele executou. Essa última carry aqui. Ele não adicionou nada, porque na permission do admin, eu não tenho nenhuma condição. Então, ok. Agora, se eu fizer o login com o teacher1 e teacher2, então no caso do teacher1, eu tenho que conseguir acessar a informação dado a restrição lá, porque o curso aqui está com o ID dele.
+
+**[08:06]** Aí consegui acessar. Inclusive ele veio ali com as informações do próprio teacher que eu poderia descartar se eu quisesse ir da API REST. E está aqui a nossa consulta. Tem lá os dois console logs mostrando a restrição. Então ele concatenou a restrição de verificar se o ID do usuário é o 2 e se o courseId é 1. Agora, se eu passar aqui teacher2, aí ele retorna um curso não encontrado. Olha só, ele fez a consulta, fez a consulta, mas ele não vai encontrar curso com id 1 em que o usuário do professor tem o ID 3. Então, isso aqui está até muito bacana com as boas práticas do REST, porque o professor tem a restrição, o professor tem a restrição, mas não vai conseguir consultar dado as condições.
+
+**[09:17]** Então, na hora que chegar aqui no Course Route, nós já temos uma verificação, se eu não tenho o curso aqui, é 404, curso não encontrado. Na verdade, aqui, então, a gente não está fazendo nem 403. É até mais legal ainda o professor ver que esse curso não foi encontrado. Ah, mas a gente sabe que ele existe. Então já é uma restrição que o sistema não pode nem saber que isso aqui existe no final das contas. Então conseguimos fazer, agora eu posso usar então esse design de passar esses options aqui para os outros métodos, para poder proteger o acesso à minha camada de serviço. Então está vendo que a gente fez a autorização que antes era uma tarefa ortogonal, agora ela está próxima aqui da camada de serviçoço e o bom é que isso aqui não vai mudar. Ah, eu tenho mais N usuários sendo adicionados e restrições e tudo mais.
+
+**[10:13]** Eu tenho que mudar uma linha aqui. Também eu não vou ter que mudar uma linha aqui. E aí que está o bom uso da autenticação que a gente já está fazendo e também da autorização para que eles não causem problemas com a nossa própria regra de negócio. Agora a autorização está fazendo parte também. Tem outras formas de a gente fazer isso aqui? Ah, sim, se eu quisesse também utilizar como a gente estava vendo antes o decorator, daria para poder utilizar em decorator aqui, enfim, tem outras abordagens para poder fazer essa mesma situação que está aqui, mas aí já entraria em uma outra seara, porque cada linguagem vai ter as suas peculiaridades, funcionalidades, enfim, mas o mínimo que a gente teria que ter é uma proteção como essa. Agora, a gente pode fazer para o update, mas eu vou fazer na próxima aula. A gente pode até fazer para os outros métodos na próxima aula também, que vai ter mais tempo para poder fazer isso.
+
+---
+
+← [Testando método para filtrar pelas regras de autorização](../m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a13-testando-metodo-para-filtrar-pelas-regras-de.md) · [Adicionando autorização em mais métodos da camada de serviço](../m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a15-adicionando-autorizacao-em-mais-metodos-da-camada.md) →

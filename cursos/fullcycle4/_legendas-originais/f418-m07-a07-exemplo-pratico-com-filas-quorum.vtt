@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.180
+Nesta aula nós vamos ver as filas quórum em funcionamento.
+
+2
+00:00:04.180 --> 00:00:09.840
+Com o ambiente da última aula rodando e também com o ReptimiQ Management em aberto,
+
+3
+00:00:10.480 --> 00:00:12.980
+podemos criar uma nova fila.
+
+4
+00:00:13.840 --> 00:00:22.440
+E agora, como nós temos vários nós, podemos escolher o nó em que será líder da fila em questão.
+
+5
+00:00:23.560 --> 00:00:33.840
+Então, cuidado, se a gente colocar teste aqui, ele está criando uma fila clássica e a versão que nós estamos usando do ReptMQ
+
+6
+00:00:33.840 --> 00:00:45.320
+não permite mais espelhamento, a gente nem quer trabalhar com a fila clássica. Então, tem que se escolher quorum, e a gente pode ver aqui que até as opções mudam.
+
+7
+00:00:46.540 --> 00:00:48.020
+Vou colocar esse teste.
+
+8
+00:00:49.540 --> 00:00:50.260
+Pode deixar o nó 1.
+
+9
+00:00:54.360 --> 00:00:55.200
+E vou adicionar a fila. Então ela é fila quorum.
+
+10
+00:00:57.500 --> 00:01:02.500
+E aqui tem uma informação que não tinha antes. Ele mostra que mais 2 significa que tem mais 2 nós que estão abrigando essa fila.
+
+11
+00:01:03.680 --> 00:01:08.520
+Já esse nó 1, ele é o líder, essa informação que está sendo mostrada aqui.
+
+12
+00:01:09.220 --> 00:01:11.860
+Dentro da própria fila, nós podemos ver que o XType,
+
+13
+00:01:12.000 --> 00:01:13.820
+o XKeyType da fila é quorum,
+
+14
+00:01:14.800 --> 00:01:18.380
+ela é durable, igual a true, e isso aqui não tem nem como mexer.
+
+15
+00:01:21.280 --> 00:01:28.620
+Se eu preciso de uma fila e vai ficar totalmente na memória, ela precisa ser Classic.
+
+16
+00:01:28.620 --> 00:01:38.280
+Eu acredito até que a fila Classic não vai morrer totalmente, vai ter a opção de você usar essas filas transientes.
+
+17
+00:01:38.780 --> 00:01:42.700
+Você não tem como ter uma fila Quorum com durabilidade igual a FALSE,
+
+18
+00:01:42.780 --> 00:01:47.540
+porque ele precisa fazer essa replicação através de armazenamento no disco.
+
+19
+00:01:50.980 --> 00:01:57.120
+E aqui nós podemos ver também o líder, os nós que estão online e os membros,
+
+20
+00:01:57.820 --> 00:01:59.300
+considerando também o líder.
+
+21
+00:02:01.120 --> 00:02:02.900
+Vamos publicar uma mensagem.
+
+22
+00:02:02.980 --> 00:02:09.000
+Vou publicar a mensagem a mesma coisa, o mesmo comportamento, e vou pegar a mensagem.
+
+23
+00:02:09.000 --> 00:02:15.680
+Está vendo que o deliveryMode é igual a 2? Então significa que a mensagem não é transiente, ela é persistente também.
+
+24
+00:02:16.280 --> 00:02:24.820
+Então nós não podemos nem ter fillableColon com durable igual a false e nem o deliveryMode igual a 1.
+
+25
+00:02:25.700 --> 00:02:28.860
+o durable-corum com o durable igual a false e nem o delivery-mode igual a 1. Elas precisam ser armazenadas no disco
+
+26
+00:02:28.860 --> 00:02:30.740
+de qualquer forma.
+
+27
+00:02:30.740 --> 00:02:31.760
+Vamos ver
+
+28
+00:02:31.760 --> 00:02:36.400
+o armazenamento agora do arquivo do wall.
+
+29
+00:02:36.400 --> 00:02:41.240
+Então aqui em files você pode fazer qualquer que seja o ls, também para poder
+
+30
+00:02:41.240 --> 00:02:44.280
+avaliar, var lib-rept-mq
+
+31
+00:02:44.280 --> 00:02:45.620
+tem a pasta do Nija,
+
+32
+00:02:46.240 --> 00:02:54.860
+aí tem a pasta quorum com o nome do nó, e está aqui o arquivo.
+
+33
+00:02:55.600 --> 00:03:00.240
+Tanto é que ele tem 142 MB, é porque eu já brinquei com esse nó
+
+34
+00:03:00.240 --> 00:03:04.940
+para que ele armazene as mensagens.
+
+35
+00:03:04.940 --> 00:03:05.480
+E não interessa se você vai excluindo a fila, nó para que ele armazene as mensagens.
+
+36
+00:03:13.460 --> 00:03:13.780
+E não interessa se você vai excluindo a fila, ele continua armazenando isso aqui de forma append.
+
+37
+00:03:17.940 --> 00:03:18.700
+Depois ele vai passar por um processo de compactação.
+
+38
+00:03:26.160 --> 00:03:27.180
+Mas se não fizer isso, a gente não tem a performance de I.O.
+
+39
+00:03:30.840 --> 00:03:35.540
+Nós podemos até fazer aqui, ó, docker-compose-exec node-umbash, aí vamos lá,
+
+40
+00:03:35.660 --> 00:03:39.240
+ls, baravar, lib,
+
+41
+00:03:39.380 --> 00:03:43.400
+reptmq, aí tem a pasta do ninja, depois
+
+42
+00:03:43.400 --> 00:03:45.000
+a pasta do nó, depois a pasta do nó, quórum.
+
+43
+00:03:48.000 --> 00:03:53.000
+Aí, se eu quiser então fazer um catch no all, olha só.
+
+44
+00:03:53.000 --> 00:03:58.000
+Tudo que eu já tinha feito antes, ele armazena aqui.
+
+45
+00:04:00.000 --> 00:04:07.760
+Está só feito uma escrita no final do arquivo sem leitura nem nada.
+
+46
+00:04:13.280 --> 00:04:14.680
+142 MB, não é grande, mas é bastante texto que tem dentro desse arquivo.
+
+47
+00:04:16.420 --> 00:04:17.260
+Deixa eu fazer um CTRL S para poder terminar.
+
+48
+00:04:17.580 --> 00:04:19.160
+Pronto.
+
+49
+00:04:23.640 --> 00:04:28.200
+Vamos ver como isso funciona agora dentro do código. Eu criei esse exemplo aqui de 17-corum-queue com o arquivo
+
+50
+00:04:28.200 --> 00:04:32.120
+de producer e consumer. A manipulação das filas corum
+
+51
+00:04:32.120 --> 00:04:36.160
+é idêntica às filas clássicas. Então, a conexão não muda
+
+52
+00:04:36.160 --> 00:04:40.160
+nada, a criação de canal, a acerção da fila, inclusive, é a
+
+53
+00:04:40.160 --> 00:04:43.880
+mesma coisa, com exceção que tem que ser passado o x-type
+
+54
+00:04:43.880 --> 00:04:46.760
+corum para que seja a fila quorum.
+
+55
+00:04:48.060 --> 00:04:50.160
+Mas é apenas a questão de argumentos.
+
+56
+00:04:50.220 --> 00:04:54.060
+Em outras stacks vai ser a mesma coisa, talvez seja mastigado,
+
+57
+00:04:54.120 --> 00:04:58.920
+você coloca quorum, guatru, mas no final das contas vai ter que ter isso lá na fila.
+
+58
+00:04:59.940 --> 00:05:02.440
+Esse exemplo é o que nós tínhamos usado no prefetch,
+
+59
+00:05:02.440 --> 00:05:05.080
+que ele publica 10 mil mensagens nas duas filas,
+
+60
+00:05:05.160 --> 00:05:08.860
+então nós teremos duas filas quorum com mensagem.
+
+61
+00:05:08.860 --> 00:05:17.720
+Vamos sair aqui desse wrapped.mq e eu vou entrar no container do Node.js.
+
+62
+00:05:18.720 --> 00:05:25.860
+Então, npx node.mon, pasta source 17, publisher.test.
+
+63
+00:05:25.960 --> 00:05:27.020
+A gente vai ver que é muito rápido.
+
+64
+00:05:29.160 --> 00:05:30.960
+A gente publicou 20 mil mensagens.
+
+65
+00:05:31.100 --> 00:05:32.900
+Vamos dar uma olhada agora como que isso ficou.
+
+66
+00:05:34.120 --> 00:05:35.080
+Então eu tenho, ó,
+
+67
+00:05:37.600 --> 00:05:39.560
+que o itest1, que o nó1 é o líder,
+
+68
+00:05:39.560 --> 00:05:43.260
+a mesma coisa para a fila 2, 10 mil mensagens em cada uma.
+
+69
+00:05:50.500 --> 00:05:54.200
+As mesmas informações ali da fila teste, enfim.
+
+70
+00:06:07.000 --> 00:06:09.380
+Vamos fazer agora o consumo. Então eu tenho aqui o arquivo de consumo, não muda nada, a não ser a se seção mas o arquivo de consumo é a mesma coisa. Aqui eu coloquei um console.log da mensagem e depois um eq para que ele
+
+71
+00:06:09.380 --> 00:06:10.720
+saia lá da fila
+
+72
+00:06:10.720 --> 00:06:13.960
+e aqui é um prefet de 500, a gente vai ver que isso é muito rápido
+
+73
+00:06:13.960 --> 00:06:16.240
+deixa eu tirar o produtor da jogada aqui
+
+74
+00:06:16.240 --> 00:06:22.140
+e jogar o consumer
+
+75
+00:06:22.140 --> 00:06:27.120
+ele está fazendo o console.log, vai ser muito rápido, né?
+
+76
+00:06:28.120 --> 00:06:30.820
+Aí já está em zero.
+
+77
+00:06:32.440 --> 00:06:32.560
+Então, em relação a isso, não muda nada.
+
+78
+00:06:38.140 --> 00:06:39.980
+Então, essas configurações que a gente já viu aqui no curso de dead letter,
+
+79
+00:06:44.120 --> 00:06:44.220
+como a gente já tinha falado, de publish e confirm,
+
+80
+00:06:47.660 --> 00:06:59.240
+aquele código que nós fizemos lá, tudo é a mesma coisa. Eu não quero a questão que quando eu receber a resposta, a confirmação do ReptMQ, por causa da fila quorum, vai ter aquela certeza de fato que não houve falha.
+
+81
+00:06:59.320 --> 00:07:08.460
+Porque se houve a escrita da mensagem no disco foi porque ela foi escrita pelo quórum.
+
+82
+00:07:09.500 --> 00:07:16.660
+E até é importante falar sobre a questão de conexão, que ambos os dois estão conectados aqui no nó 1.
+
+83
+00:07:17.420 --> 00:07:20.720
+Eu sou obrigado a conectar sempre no nó líder?
+
+84
+00:07:20.720 --> 00:07:27.460
+Não. O produtor pode conectar no nó 1, 2
+
+85
+00:07:27.460 --> 00:07:31.880
+ou 3. O nó 1 sendo o líder
+
+86
+00:07:31.880 --> 00:07:36.100
+se eu conectar no nó 3, então ele vai despachar a mensagem
+
+87
+00:07:36.100 --> 00:07:40.140
+para o líder. É sempre o líder que coordena. E para aquela
+
+88
+00:07:40.140 --> 00:07:44.180
+operação ser confirmada, de fato
+
+89
+00:07:44.180 --> 00:07:51.100
+acontecer, o quórum tem que entrar no consenso.
+
+90
+00:07:51.100 --> 00:07:57.160
+Então é o líder mais o número de nós que formam o quórum. Então, no caso, é o líder
+
+91
+00:07:57.160 --> 00:08:08.080
+mais um nesse cluster de três nós. É importante entender isso. Sempre passa pelo líder ali e ele faz
+
+92
+00:08:08.080 --> 00:08:12.240
+a comunicação com os outros nós e os outros nós tem que confirmar
+
+93
+00:08:12.240 --> 00:08:15.020
+para ele. Então, o core é o líder mais os outros.
+
+94
+00:08:17.420 --> 00:08:20.460
+Mas eu não sou obrigado a conectar
+
+95
+00:08:20.460 --> 00:08:24.100
+no líder necessariamente. A questão é que se você conecta
+
+96
+00:08:24.100 --> 00:08:27.880
+no follower, ele sempre despacha, mas quando você está
+
+97
+00:08:27.880 --> 00:08:30.620
+publicando, se você puder conectar no líder
+
+98
+00:08:30.620 --> 00:08:36.000
+vai ser mais eficiente, porque você já está despachando
+
+99
+00:08:36.000 --> 00:08:39.860
+a operação para ele, então
+
+100
+00:08:39.860 --> 00:08:43.740
+é muito mais rápido. Isso depende também da sua infraestrutura. Agora
+
+101
+00:08:43.740 --> 00:08:47.320
+se você está consumindo das réplicas,
+
+102
+00:08:48.280 --> 00:08:53.060
+é até interessante para poder fazer um balanceamento melhor entre elas,
+
+103
+00:08:53.060 --> 00:08:57.660
+enfim, é feito justamente para que a gente dilua essa carga.
+
+104
+00:08:57.860 --> 00:09:02.020
+Então, se tem essa recomendação que você não é obrigado a seguir,
+
+105
+00:09:02.180 --> 00:09:07.520
+tente publicar, tente publicar nos leaders e consuma dos followers.
+
+106
+00:09:08.520 --> 00:09:25.060
+Agora, em questão de configurações aqui da sessão, da fila, nós podemos ver ali que é possível criar a fila com um nó específico sendo um líder e no código, como que isso é feito?
+
+107
+00:09:26.440 --> 00:09:29.080
+Existe uma opção chamada de...
+
+108
+00:09:29.080 --> 00:09:32.620
+Inclusive, peraí, deixa eu fazer algo aqui que se eu estou rodando com o consumidor,
+
+109
+00:09:32.820 --> 00:09:35.860
+depois, como ele está fazendo a sessão, ele vai dar zica.
+
+110
+00:09:36.680 --> 00:09:38.000
+Vou chegar aqui na...
+
+111
+00:09:40.000 --> 00:09:44.620
+Na fila 1, vou excluir ela, a gente vai mudar aqui a configuração.
+
+112
+00:09:45.600 --> 00:09:52.740
+Existe o XQLeaderLocator que determina quem vai ser o líder.
+
+113
+00:09:52.740 --> 00:09:59.960
+Por padrão, é essa opção ClientLocal que vai usar o próprio nó que você está se comunicando.
+
+114
+00:10:00.060 --> 00:10:03.820
+Então, se é o nó 1, ele vai ser o líder da fila em questão.
+
+115
+00:10:04.520 --> 00:10:06.480
+Então, se você omitir essa opção.
+
+116
+00:10:07.120 --> 00:10:13.180
+Mas tem a opção balança, justamente para poder fazer o balanceamento.
+
+117
+00:10:13.280 --> 00:10:15.760
+Então, eu coloquei essa explicação, ela não é difícil de entender,
+
+118
+00:10:15.760 --> 00:10:23.040
+mas ela vai analisar se tem nós com menos filas no total,
+
+119
+00:10:24.460 --> 00:10:26.620
+considerando menos que mil filas
+
+120
+00:10:26.620 --> 00:10:32.460
+considerando clássicas a quorum e string são os três tipos não se existe um nó
+
+121
+00:10:32.460 --> 00:10:37.040
+com menos de mil filas ele vai escolher o nó com o menor número
+
+122
+00:10:37.040 --> 00:10:41.300
+para ser um líder então se eu tenho aos três nós um com
+
+123
+00:10:41.300 --> 00:10:48.580
+800 um com 600 outros com 100 então vai ser esse com 100 que vai ser o líder dessa fila.
+
+124
+00:10:49.000 --> 00:10:54.460
+Agora, se eu não encontrar ninguém com menos de mil, se houver mais de mil filas,
+
+125
+00:10:54.980 --> 00:10:58.020
+então ele vai fazer um sorteio aleatório.
+
+126
+00:10:59.620 --> 00:11:05.400
+Como eu diria, a gente aportou, guesa, a palavra randômica, que na verdade não existe, é aleatório.
+
+127
+00:11:05.580 --> 00:11:08.580
+Então, vamos colocar aqui exatamente dessa forma.
+
+128
+00:11:09.300 --> 00:11:14.280
+Se eu rodar o producer, a gente tem aqui a chance de 1 em 3.
+
+129
+00:11:14.740 --> 00:11:16.100
+Vamos ver como ele vai criar.
+
+130
+00:11:16.400 --> 00:11:19.220
+Ele colocou o nó 3 agora como líder.
+
+131
+00:11:20.240 --> 00:11:22.580
+Podemos ver essa informação aqui também.
+
+132
+00:11:23.400 --> 00:11:26.060
+Então, isso aqui ajuda a fazer esse balanceamento.
+
+133
+00:11:27.640 --> 00:11:29.020
+Os três têm menos de mil.
+
+134
+00:11:30.100 --> 00:11:36.780
+Outra configuração importante é o número de réplicas em que essa fila vai ser espelhada.
+
+135
+00:11:36.780 --> 00:11:49.640
+Por padrão, vamos sempre ter um número de réplicas igual a 3, para que nós tenhamos ali aquele
+
+136
+00:11:49.640 --> 00:11:55.440
+quórum de 2 no mínimo, como nós vimos na aula da anatomia. Então esse é o padrão,
+
+137
+00:11:55.440 --> 00:12:07.120
+mas nós podemos fazer a configuração específica passando o x quorum, initial, group, size.
+
+138
+00:12:07.640 --> 00:12:09.960
+Então eu posso passar aqui 2.
+
+139
+00:12:10.520 --> 00:12:14.100
+Obviamente é uma configuração incorreta, porque aqui eu não vou obter quorum,
+
+140
+00:12:14.220 --> 00:12:15.240
+mas eu posso fazer dessa forma.
+
+141
+00:12:15.880 --> 00:12:19.380
+Aí aqui ele vai fazer aquele precondition fail,
+
+142
+00:12:19.480 --> 00:12:22.540
+porque as filas quorum também tem aquela questão de ser imutável.
+
+143
+00:12:22.700 --> 00:12:28.000
+Se ela já foi configurada com 3 por padrão,
+
+144
+00:12:28.000 --> 00:12:32.000
+então eu não posso passar dessa forma aqui. Na verdade, nem 3 ele vai aceitar, porque eu estou passando de forma manual.
+
+145
+00:12:32.000 --> 00:12:40.000
+E aí pode vir uma pergunta assim, poxa, mas daqui a pouco eu posso ter mais nós?
+
+146
+00:12:40.000 --> 00:12:48.200
+Sim, você pode acrescentar mais nós, se você precisar, e pedir para o ReptMQ adicionar mais réplicas
+
+147
+00:12:48.200 --> 00:12:51.620
+das filas, existem comandos
+
+148
+00:12:51.620 --> 00:12:56.320
+que é feito ali no terminal que você faz essa atualização
+
+149
+00:12:56.320 --> 00:12:59.920
+no seu cluster, mas no momento
+
+150
+00:12:59.920 --> 00:13:03.400
+vamos fazer a exclusão aqui da fila
+
+151
+00:13:03.400 --> 00:13:07.460
+e aí eu vou colocar o valor de 2.
+
+152
+00:13:08.220 --> 00:13:12.760
+Então nós vamos ver agora que vai ter apenas mais uma réplica.
+
+153
+00:13:18.740 --> 00:13:31.560
+Então o nó 3 é o líder, só tem o nó 1 como adicional. Obviamente aqui nós não temos essa alta disponibilidade.
+
+154
+00:13:31.560 --> 00:13:40.460
+Então agora fica fácil de entender, não tem questão de manipulação, é mais o entendimento
+
+155
+00:13:40.460 --> 00:13:48.200
+em relação às configurações e os fundamentos que estão por trás dessa fila que são necessários de entender.
+
+156
+00:13:48.400 --> 00:13:52.820
+O restante, toda a questão de exchanges, tudo que nós já vimos, exceto aquela parte de memória
+
+157
+00:13:52.820 --> 00:13:56.620
+que não tem como fazer com as filas quorum, é a mesma coisa.
+

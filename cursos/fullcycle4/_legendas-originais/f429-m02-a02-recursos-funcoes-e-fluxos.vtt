@@ -1,0 +1,846 @@
+WEBVTT
+
+1
+00:00:00.370 --> 00:00:03.110
+Dando continuidade aqui nas vulnerabilidades,
+
+2
+00:00:03.170 --> 00:00:05.990
+vamos falar um pouco de consumo irrestrito de recursos,
+
+3
+00:00:06.290 --> 00:00:09.490
+que é essa vulnerabilidade que vamos discutir um pouco agora.
+
+4
+00:00:09.770 --> 00:00:13.170
+Toda vez que a gente recebe uma request na aplicação,
+
+5
+00:00:13.210 --> 00:00:17.430
+é necessário algum tipo de recurso para poder processar e para poder responder -la.
+
+6
+00:00:18.090 --> 00:00:22.010
+Seja memória, seja processamento, seja armazenamento,
+
+7
+00:00:22.010 --> 00:00:26.630
+ou até mesmo algum nível de serviço pago de um terceiro. Então é super importante...
+
+8
+00:00:26.850 --> 00:00:32.210
+a gente olhar para esse tipo de recurso de uma forma finita e escassa.
+
+9
+00:00:32.290 --> 00:00:34.710
+E para que, mesmo se ela não seja finita e escassa,
+
+10
+00:00:34.810 --> 00:00:37.730
+como nos casos em alguns cloud providers,
+
+11
+00:00:38.050 --> 00:00:39.950
+é importante a gente olhar também para valores.
+
+12
+00:00:40.390 --> 00:00:44.550
+Todo recurso que é escalável pode gerar um prejuízo.
+
+13
+00:00:44.670 --> 00:00:48.870
+Essa vulnerabilidade acontece quando a aplicação ou a
+
+14
+00:00:48.870 --> 00:00:51.870
+API não tem algum dos limites mencionados no slide.
+
+15
+00:00:52.480 --> 00:00:54.280
+Se ela não limita o tempo de sessão,
+
+16
+00:00:54.320 --> 00:00:57.420
+se ela não limita a quantidade de dados recebidos por request,
+
+17
+00:00:57.760 --> 00:01:01.120
+se ela não faz algum nível de restrição para
+
+18
+00:01:01.120 --> 00:01:03.480
+alocação de memória para um único usuário,
+
+19
+00:01:03.520 --> 00:01:07.340
+ou quantas vezes um usuário pode chamar a aplicação. Então,
+
+20
+00:01:07.380 --> 00:01:11.580
+isso é importante analisar o consumo de recursos por usuário,
+
+21
+00:01:11.580 --> 00:01:16.600
+por request, e para que esse tipo de recurso não seja usado indevidamente.
+
+22
+00:01:17.180 --> 00:01:19.880
+Vamos falar um pouco sobre como se proteger dela.
+
+23
+00:01:25.420 --> 00:01:26.720
+Aqui não tem muito segredo, pessoal,
+
+24
+00:01:26.800 --> 00:01:30.460
+para se proteger aqui é realmente aplicar as devidas restrições,
+
+25
+00:01:30.560 --> 00:01:34.880
+então usar aqui recursos que limitem o consumo de memória, CPU,
+
+26
+00:01:35.260 --> 00:01:37.600
+como é o exemplo, a gente usar talvez containers,
+
+27
+00:01:37.960 --> 00:01:41.180
+usar funções serverless com limitações,
+
+28
+00:01:41.300 --> 00:01:45.300
+claro, se você colocar a sua aplicação em um contexto serverless,
+
+29
+00:01:45.300 --> 00:01:50.360
+em AWS Lambda, por exemplo, e lá não tiver as limitações de custo,
+
+30
+00:01:50.360 --> 00:01:51.860
+de gasto dentro do Cloud Provider,
+
+31
+00:01:52.260 --> 00:01:54.080
+provavelmente a gente vai ter problemas aqui também.
+
+32
+00:01:54.320 --> 00:01:58.020
+Você pode não ter um problema da aplicação não responder algum request,
+
+33
+00:01:58.260 --> 00:02:02.540
+mas você vai ter problema de custos, como está aqui também dentro do slide.
+
+34
+00:02:03.500 --> 00:02:07.140
+Definir o tamanho máximo de dados que podem ser recebidos dentro das requests.
+
+35
+00:02:07.500 --> 00:02:11.360
+Então, toda a string que você... você for receber nessa aplicação,
+
+36
+00:02:11.460 --> 00:02:14.080
+ele precisa ter um limite, por exemplo,
+
+37
+00:02:14.080 --> 00:02:17.440
+se você vai receber um CEP, se você vai receber um CPF,
+
+38
+00:02:17.500 --> 00:02:20.720
+não faz sentido ter uma string sem limites aqui,
+
+39
+00:02:20.900 --> 00:02:26.680
+porque você tem um dado que pode ser validado e tem um limite fixo.
+
+40
+00:02:26.680 --> 00:02:30.300
+Então você já sabe que aquele limite fixo do dado existe,
+
+41
+00:02:30.480 --> 00:02:32.740
+então você deve aplicar ele também na sua aplicação.
+
+42
+00:02:33.730 --> 00:02:35.910
+Você deve colocar ele também na sua aplicação
+
+43
+00:02:35.910 --> 00:02:38.370
+para evitar consumo indevido de recursos.
+
+44
+00:02:39.670 --> 00:02:42.230
+Implementar a frequência com que um
+
+45
+00:02:42.230 --> 00:02:48.230
+usuário pode requisitar algo da sua aplicação. Por exemplo,
+
+46
+00:02:48.390 --> 00:02:52.570
+quantas vezes um usuário pode disparar um e-mail de troca de senhas?
+
+47
+00:02:53.030 --> 00:02:58.110
+Poxa, faz sentido ele disparar 50, 60 por segundo? Não,
+
+48
+00:02:58.150 --> 00:03:01.670
+então faz sentido você colocar ali uma frequência,
+
+49
+00:03:01.690 --> 00:03:06.270
+colocar um tempo para que ele possa de novo usar essa função. Esse é um exemplo,
+
+50
+00:03:06.330 --> 00:03:09.010
+mas pode ser aplicado em qualquer outra função que não
+
+51
+00:03:09.010 --> 00:03:11.870
+Faça sentido o usuário disparar de forma massiva.
+
+52
+00:03:12.870 --> 00:03:18.490
+Fazer aqui também o uso de validação do que está chegando na aplicação,
+
+53
+00:03:18.530 --> 00:03:25.520
+para que não sejam enviados dados enormes ou conteúdos indevidos para a aplicação,
+
+54
+00:03:25.640 --> 00:03:30.560
+assim você pode economizar recursos e também prover recursos para outras requests,
+
+55
+00:03:30.880 --> 00:03:34.020
+já que um request está vindo com conteúdo indevido,
+
+56
+00:03:34.040 --> 00:03:35.400
+um arquivo muito grande,
+
+57
+00:03:35.520 --> 00:03:39.480
+restringir o tamanho de arquivos que a aplicação pode tratar,
+
+58
+00:03:39.680 --> 00:03:42.800
+pode receber, isso é importante. E por fim,
+
+59
+00:03:42.860 --> 00:03:47.980
+como já falei também sobre recursos financeiros de terceiros, pode ser que...
+
+60
+00:03:48.170 --> 00:03:53.350
+O limite físico não exista para o terceiro, para o seu Cloud Provider, por exemplo,
+
+61
+00:03:53.350 --> 00:03:58.910
+mas você pode ter um problema financeiro no final do seu trimestre, no seu mês,
+
+62
+00:03:58.970 --> 00:04:02.930
+porque a sua aplicação está aceitando muitas requests
+
+63
+00:04:02.930 --> 00:04:05.290
+ou está aceitando uso indevido de recursos.
+
+64
+00:04:05.670 --> 00:04:08.870
+Você não vai ter disponibilidade, mas o seu custo vai aumentar muito.
+
+65
+00:04:09.010 --> 00:04:11.110
+Então é super importante olhar para esse tipo de coisa.
+
+66
+00:04:11.320 --> 00:04:16.460
+para evitar o consumo indevido de recursos da sua aplicação. Dessa forma,
+
+67
+00:04:16.500 --> 00:04:19.260
+você pode se proteger de ataques de negação de serviço,
+
+68
+00:04:19.280 --> 00:04:22.800
+você pode se defender contra custos indevidos para a sua
+
+69
+00:04:22.800 --> 00:04:28.400
+aplicação e assim melhor prover serviços para os seus clientes.
+
+70
+00:04:29.200 --> 00:04:34.180
+Vamos falar da próxima vulnerabilidade, que
+
+71
+00:04:35.050 --> 00:04:37.650
+é problemas de autorização a nível de função.
+
+72
+00:04:38.610 --> 00:04:40.450
+A gente já falou um pouco de...
+
+73
+00:04:41.020 --> 00:04:43.180
+Problemas de autorização a nível de objeto.
+
+74
+00:04:43.440 --> 00:04:46.300
+E aqui a gente vai falar um pouco sobre nível de função agora.
+
+75
+00:04:46.520 --> 00:04:48.040
+O contexto é muito parecido,
+
+76
+00:04:48.100 --> 00:04:51.120
+mas aqui a gente vai falar um pouco sobre a capacidade
+
+77
+00:04:51.120 --> 00:04:55.840
+do usuário de acessar funcionalidades que não são providas a ele.
+
+78
+00:04:56.340 --> 00:05:00.400
+Então, se um usuário comum, um cliente simples da sua aplicação,
+
+79
+00:05:00.440 --> 00:05:02.580
+que não é um administrador,
+
+80
+00:05:02.760 --> 00:05:07.220
+se ele consegue chegar às funções de administrador, isso já é um problema.
+
+81
+00:05:10.830 --> 00:05:14.530
+Da mesma forma que a gente olha ao nível de objeto, mas para o nível de função.
+
+82
+00:05:14.970 --> 00:05:20.870
+Porque até aqui se a gente fizer um comparativo com a vulnerabilidade anterior,
+
+83
+00:05:21.170 --> 00:05:25.150
+vocês podem entender o seguinte, se o usuário não tem acesso àquela função,
+
+84
+00:05:25.430 --> 00:05:26.870
+ele não deve nem chegar nela.
+
+85
+00:05:27.090 --> 00:05:29.270
+Então o problema às vezes é,
+
+86
+00:05:29.370 --> 00:05:32.210
+como o usuário comum consegue chegar nos endpoints administrativos,
+
+87
+00:05:32.350 --> 00:05:35.050
+o usuário consegue realizar ações sensíveis,
+
+88
+00:05:35.210 --> 00:05:38.630
+então por exemplo, criar um novo usuário.
+
+89
+00:05:38.950 --> 00:05:42.470
+Será que um cliente comum deveria criar um novo usuário que não só o dele?
+
+90
+00:05:42.990 --> 00:05:44.150
+Então isso não faz sentido.
+
+91
+00:05:45.030 --> 00:05:48.070
+Deletar, modificar outros usuários, esses tipos de rotas,
+
+92
+00:05:48.070 --> 00:05:50.770
+nem mesmo um usuário comum precisa chegar nelas.
+
+93
+00:05:50.850 --> 00:05:55.130
+E às vezes a gente não toma o devido cuidado com isso,
+
+94
+00:05:55.170 --> 00:05:56.570
+porque a gente pensa assim, pô,
+
+95
+00:05:56.590 --> 00:06:02.090
+mas o cliente não vai chegar nessa rota. Se a rota não está disponível no front, o cliente não vai chegar.
+
+96
+00:06:02.310 --> 00:06:06.810
+Mas aqui um atacante pode pegar essas rotas que estão expostas, sem a devida...
+
+97
+00:06:07.350 --> 00:06:09.750
+proteção e abusar delas. Então,
+
+98
+00:06:09.850 --> 00:06:12.670
+aqui a gente pode também ter um contexto de escalonamento de privilégio.
+
+99
+00:06:12.730 --> 00:06:16.370
+Esse contexto é quando o atacante começa com um usuário simples,
+
+100
+00:06:16.610 --> 00:06:18.730
+mas com as brechas, as vulnerabilidades,
+
+101
+00:06:18.750 --> 00:06:22.070
+Ele começa a aumentar o nível de poder dele dentro do sistema.
+
+102
+00:06:23.420 --> 00:06:28.140
+Vamos olhar aqui um pouco como se proteger desse tipo de vulnerabilidade
+
+103
+00:06:28.140 --> 00:06:31.640
+e quais os controles que a gente pode aplicar para fugir disso.
+
+104
+00:06:34.980 --> 00:06:37.760
+Aqui nesse contexto, a gente volta a falar sobre autorização.
+
+105
+00:06:38.300 --> 00:06:44.240
+Muito parecido com o contexto da vulnerabilidade que fala sobre problemas de objeto.
+
+106
+00:06:44.750 --> 00:06:49.530
+Aqui a gente precisa garantir que a autorização esteja refinada a nível de funções,
+
+107
+00:06:49.590 --> 00:06:53.370
+para que os usuários só acessem as funções necessárias para eles.
+
+108
+00:06:53.570 --> 00:06:58.350
+É muito importante olhar para as funcionalidades a nível de administração,
+
+109
+00:06:58.410 --> 00:07:00.970
+que elas estejam restritas aos devidos grupos,
+
+110
+00:07:01.290 --> 00:07:03.990
+que elas não estejam expostas indevidamente,
+
+111
+00:07:03.990 --> 00:07:09.710
+e que os usuários comuns não consigam fazer mudanças nas URLs dos endpoints,
+
+112
+00:07:09.810 --> 00:07:11.710
+nos paths, nos caminhos.
+
+113
+00:07:12.180 --> 00:07:17.420
+Dos endpoints para chegar em funções administrativas. Seria muito importante, se possível,
+
+114
+00:07:17.520 --> 00:07:23.320
+restringir esses caminhos somente para redes previamente aprovadas. Então,
+
+115
+00:07:23.360 --> 00:07:26.580
+não faz sentido que você exponha funções administrativas da
+
+116
+00:07:26.580 --> 00:07:28.700
+sua API para fora do seu domínio,
+
+117
+00:07:28.700 --> 00:07:30.180
+para fora da sua rede interna,
+
+118
+00:07:30.180 --> 00:07:32.120
+caso não seja necessário. Então,
+
+119
+00:07:32.200 --> 00:07:38.500
+é importante olhar para esse nível de função e entender quais são...
+
+120
+00:07:38.770 --> 00:07:42.490
+as funções necessárias para cada cliente,
+
+121
+00:07:42.490 --> 00:07:46.410
+para cada usuário e as devidas restrições para cada um deles. Então,
+
+122
+00:07:46.490 --> 00:07:49.570
+essas funções administrativas têm que herdar
+
+123
+00:07:49.570 --> 00:07:54.990
+também os níveis de restrição do autorizador. Então,
+
+124
+00:07:55.070 --> 00:07:57.530
+esse autorizador tem que validar não só o usuário,
+
+125
+00:07:57.530 --> 00:08:01.850
+mas também o grupo dentro do método de autenticação e autorização para,
+
+126
+00:08:01.910 --> 00:08:05.310
+então, aprovar que ele execute aquela tarefa.
+
+127
+00:08:08.160 --> 00:08:10.280
+Então, vamos lá para a próxima vulnerabilidade.
+
+128
+00:08:13.910 --> 00:08:18.590
+Unrestricted access to sensitive business flaws. Aqui a gente está falando de flows,
+
+129
+00:08:18.770 --> 00:08:23.350
+acessos indevidos a processos de negócio críticos.
+
+130
+00:08:24.250 --> 00:08:26.590
+Aqui é importante a gente olhar para esse tipo
+
+131
+00:08:26.590 --> 00:08:28.970
+de vulnerabilidade porque é a exposição indevida.
+
+132
+00:08:29.070 --> 00:08:32.850
+Às vezes a gente olha para uma funcionalidade, faz a exposição dela,
+
+133
+00:08:32.930 --> 00:08:36.750
+mas não deveria. E como a gente falou lá no comecinho,
+
+134
+00:08:36.990 --> 00:08:41.190
+as APIs são sensíveis porque elas expõem...
+
+135
+00:08:41.420 --> 00:08:45.300
+fluxos complexos e que podem gerar problemas para o negócio.
+
+136
+00:08:45.540 --> 00:08:49.840
+Mesmo a gente entendendo que faz sentido fazer a exposição,
+
+137
+00:08:49.940 --> 00:08:53.640
+a gente tem que revisar e entender para quem aquela exposição está sendo feita.
+
+138
+00:08:54.720 --> 00:08:58.320
+Aqui a gente dá dois exemplos. Um fluxo de compra,
+
+139
+00:08:58.420 --> 00:09:01.820
+onde o atacante pode comprar todo o estoque e zerar o
+
+140
+00:09:01.820 --> 00:09:07.560
+estoque e isso restringe outros usuários de fazer também uma compra.
+
+141
+00:09:08.140 --> 00:09:13.020
+Outro exemplo: criar tantos comentários que vai inundar o seu sistema.
+
+142
+00:09:13.240 --> 00:09:16.240
+Também falando um pouco da vulnerabilidade anterior,
+
+143
+00:09:16.660 --> 00:09:22.260
+que é usar recursos indevidamente, acessar mais do que deveria.
+
+144
+00:09:22.400 --> 00:09:24.240
+E o final aqui, o último exemplo,
+
+145
+00:09:24.380 --> 00:09:29.980
+o atacante realiza reservas em todos os horários disponíveis,
+
+146
+00:09:30.140 --> 00:09:35.380
+incapacitando que outros usuários possam fazer reservas. Então aqui...
+
+147
+00:09:36.390 --> 00:09:41.350
+Mesmo a funcionalidade sendo o alvo, sendo o objetivo da aplicação,
+
+148
+00:09:41.510 --> 00:09:43.490
+é preciso entender as restrições dela.
+
+149
+00:09:43.790 --> 00:09:49.250
+Então, o usuário, se ele vai fazer uma reserva, quantas reservas ele pode fazer?
+
+150
+00:09:49.890 --> 00:09:51.550
+Quantas reservas ele pode ter?
+
+151
+00:09:51.670 --> 00:09:55.090
+Por quanto tempo a reserva dele pode ficar em aberto sem ser paga,
+
+152
+00:09:55.130 --> 00:09:58.970
+por exemplo? Então, aqui são coisas que a gente precisa olhar com mais cuidado.
+
+153
+00:09:59.690 --> 00:10:01.330
+Vamos olhar um pouco para...
+
+154
+00:10:01.740 --> 00:10:06.380
+Como evitar esse tipo de vulnerabilidade e como resolvê-lo e como se proteger dela.
+
+155
+00:10:09.030 --> 00:10:12.870
+Aqui, as camadas de proteção para essa vulnerabilidade,
+
+156
+00:10:12.890 --> 00:10:15.290
+elas têm que ser olhadas por dois ângulos.
+
+157
+00:10:15.410 --> 00:10:17.690
+Não só por tecnologia, mas também por negócio.
+
+158
+00:10:18.410 --> 00:10:21.410
+Tanto que o comentário aqui é justamente esse.
+
+159
+00:10:21.830 --> 00:10:25.010
+Primeiro de tudo é, pela camada de negócio,
+
+160
+00:10:25.290 --> 00:10:29.710
+identificar os processos que precisam ser expostos e também suas limitações.
+
+161
+00:10:30.190 --> 00:10:34.350
+Um usuário que vai fazer a compra... Ele pode comprar o estoque inteiro?
+
+162
+00:10:35.170 --> 00:10:38.410
+Isso é factível para o negócio? Se sim, ok,
+
+163
+00:10:38.590 --> 00:10:43.150
+colocaremos algumas restrições com esse comportamento, mas provavelmente não.
+
+164
+00:10:43.310 --> 00:10:44.890
+Então o conteúdo aqui é,
+
+165
+00:10:44.930 --> 00:10:48.730
+vamos limitar a quantidade de compras por usuário,
+
+166
+00:10:48.810 --> 00:10:50.510
+e se ele precisar fazer mais compras,
+
+167
+00:10:50.530 --> 00:10:55.150
+ele fará mais compras separadas, passando pelo pagamento, enfim.
+
+168
+00:10:56.420 --> 00:11:02.740
+E como eu estou falando aqui, do lado da engenharia, após o negócio,
+
+169
+00:11:03.520 --> 00:11:05.200
+determinar como as funcionalidades,
+
+170
+00:11:05.200 --> 00:11:11.380
+como o processo de negócio vai funcionar e como ele vai ser exposto na aplicação,
+
+171
+00:11:11.420 --> 00:11:14.880
+cabe à engenharia identificar os melhores controles,
+
+172
+00:11:14.880 --> 00:11:17.740
+os melhores processos de segurança para que aquele
+
+173
+00:11:17.740 --> 00:11:23.400
+processo de negócio esteja devidamente implementado na API.
+
+174
+00:11:24.110 --> 00:11:28.610
+Alguns métodos que a gente pode seguir para evitar acessos indevidos
+
+175
+00:11:28.610 --> 00:11:34.190
+ou evitar consumos indevidos ou o abuso do processo de negócio.
+
+176
+00:11:34.550 --> 00:11:36.850
+Pode-se aplicar aqui validações,
+
+177
+00:11:36.890 --> 00:11:39.730
+o fingerprint de dispositivo,
+
+178
+00:11:39.730 --> 00:11:43.490
+que é negar resposta
+
+179
+00:11:43.490 --> 00:11:47.970
+a alguns tipos de requisitantes.
+
+180
+00:11:48.250 --> 00:11:54.520
+Então, por exemplo, os headless browsers, que são browsers... Usados em robô.
+
+181
+00:11:55.420 --> 00:11:58.780
+Navegadores sem interface gráfica. São esses casos aqui.
+
+182
+00:11:58.960 --> 00:12:01.200
+É importante fazer o bloqueio.
+
+183
+00:12:01.200 --> 00:12:06.860
+Desse tipo de usuário. De navegador. De user agent.
+
+184
+00:12:07.140 --> 00:12:09.480
+Esse é o nome que eu estava buscando.
+
+185
+00:12:09.800 --> 00:12:12.780
+Mas você pode bloquear os user agents que não são comuns.
+
+186
+00:12:13.420 --> 00:12:16.720
+Você pode fazer a detecção de não humanos com reCAPTCHA.
+
+187
+00:12:17.500 --> 00:12:22.300
+Você pode analisar o fluxo de solicitações.
+
+188
+00:12:23.300 --> 00:12:28.260
+Quantidade de produtos adicionados no seu carrinho em um segundo.
+
+189
+00:12:28.500 --> 00:12:34.180
+Aquele usuário colocou 100 produtos ao mesmo tempo no carrinho. Isso faz sentido?
+
+190
+00:12:34.420 --> 00:12:36.040
+Isso provavelmente não faz sentido.
+
+191
+00:12:36.280 --> 00:12:38.840
+E é daí que você tem que começar a tirar indicadores
+
+192
+00:12:38.840 --> 00:12:40.980
+para te mostrar que isso pode ser um ataque.
+
+193
+00:12:41.940 --> 00:12:46.970
+Faz sentido também bloquear alguns IPs conhecidos de redes, por exemplo, como o Tor,
+
+194
+00:12:47.190 --> 00:12:52.490
+você pode bloquear alguns países que não fazem sentido na sua aplicação. Então, por exemplo,
+
+195
+00:12:52.550 --> 00:12:57.270
+se você é uma loja que vende produtos cosméticos no Brasil,
+
+196
+00:12:57.470 --> 00:12:59.810
+você não vai entregar isso nos Estados Unidos,
+
+197
+00:12:59.910 --> 00:13:04.690
+você não vai entregar na China, você não vai entregar na Coreia do Norte.
+
+198
+00:13:04.750 --> 00:13:07.710
+Faz sentido você bloquear alguns IPs desses para
+
+199
+00:13:07.710 --> 00:13:10.150
+evitar acessos indevidos à sua aplicação.
+
+200
+00:13:10.620 --> 00:13:14.440
+Muitas dessas origens podem ser conhecidas atacantes ou países.
+
+201
+00:13:14.440 --> 00:13:18.200
+De onde são usados como proxies para fazer ataques.
+
+202
+00:13:18.240 --> 00:13:22.180
+Então é importante você analisar essas origens,
+
+203
+00:13:22.180 --> 00:13:25.960
+essas capacidades de negócio e fazer os bloqueios que caibam.
+
+204
+00:13:26.080 --> 00:13:30.320
+E no final das contas, acessos máquina-to-máquina,
+
+205
+00:13:30.320 --> 00:13:34.020
+aplicação para aplicação, também precisam ter limites.
+
+206
+00:13:35.040 --> 00:13:39.620
+É necessário vocês olharem aqui para as APIs dos parceiros,
+
+207
+00:13:39.660 --> 00:13:43.360
+também como potencial causa de uso indevido aqui,
+
+208
+00:13:43.420 --> 00:13:45.840
+de alguma funcionalidade de negócio,
+
+209
+00:13:46.060 --> 00:13:47.520
+não só para os usuários,
+
+210
+00:13:47.600 --> 00:13:51.080
+mas também as integrações entre aplicações podem fazer
+
+211
+00:13:51.080 --> 00:13:53.640
+um consumo indevido de processos de negócio.
+

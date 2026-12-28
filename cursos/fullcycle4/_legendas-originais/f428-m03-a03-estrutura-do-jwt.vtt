@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.440
+Já dissemos na aula anterior que o JWT é composto por três partes,
+
+2
+00:00:03.660 --> 00:00:08.480
+cabeçalho ou header, reivindicações ou climbs, também podemos chamar de payload,
+
+3
+00:00:08.480 --> 00:00:11.020
+e a assinatura ou signature.
+
+4
+00:00:11.660 --> 00:00:12.720
+Vamos ver isso na prática.
+
+5
+00:00:13.240 --> 00:00:16.540
+Podemos definir do lado direito as informações do token.
+
+6
+00:00:18.040 --> 00:00:24.900
+As duas primeiras partes são objetos JSON e são codificados em Base64 URL.
+
+7
+00:00:24.920 --> 00:00:27.180
+São objetos JSON e são codificados em Base64 URL.
+
+8
+00:00:32.220 --> 00:00:33.140
+É importante saber a diferença entre Base64 e Base64 URL,
+
+9
+00:00:36.820 --> 00:00:37.220
+porque o Base64 URL não tem os caracteres,
+
+10
+00:00:43.040 --> 00:00:43.580
+mas o sinal da divisão, a barra, e o sinal de igual.
+
+11
+00:00:45.540 --> 00:00:45.800
+Ele é ideal para o uso em URLs,
+
+12
+00:00:48.760 --> 00:00:49.660
+porque não teremos problemas com caracteres especiais.
+
+13
+00:00:52.560 --> 00:00:53.260
+Tudo é codificado em Base64 no JWT,
+
+14
+00:00:56.800 --> 00:01:00.320
+porque seria um problema trafegar um JSON com chaves e outros caracteres contidos no próprio JSON através da web.
+
+15
+00:01:00.940 --> 00:01:04.940
+Inclusive, o Base64 é muito usado no envio de e-mails com anexo.
+
+16
+00:01:05.000 --> 00:01:11.000
+Os anexos são codificados com Base64 é muito usado no envio de e-mails com anexo. Os anexos são codificados com o Base64 porque além de facilitar o transporte,
+
+17
+00:01:11.000 --> 00:01:16.000
+torna o arquivo uma string e tente também a diminuir o tamanho do arquivo.
+
+18
+00:01:16.000 --> 00:01:20.000
+O Base64 é um método de codificação reversível, ou seja,
+
+19
+00:01:20.000 --> 00:01:24.000
+facilmente qualquer pessoa pode pegar esse token
+
+20
+00:01:24.000 --> 00:01:27.400
+e usar qualquer ferramenta para codificá-lo.
+
+21
+00:01:27.520 --> 00:01:33.680
+Por isso, não devemos colocar informações sensíveis no token JWT, como senhas, chaves e etc.
+
+22
+00:01:34.680 --> 00:01:38.120
+O JWT é seguro, mas não é criptografado.
+
+23
+00:01:38.220 --> 00:01:50.160
+Ele é assinado através da terceira parte que está aqui em azul, que é o signature, e aqui embaixo nós conseguimos definir como que essa assinatura é gerada.
+
+24
+00:01:50.380 --> 00:01:54.840
+Então, qualquer um pode ver o que se tem dentro dele.
+
+25
+00:01:55.220 --> 00:01:59.680
+Essa terceira parte que é a assinatura é gerada a partir das informações do cabeçalho.
+
+26
+00:02:00.020 --> 00:02:02.920
+Então, aqui nós vemos o algoritmo, que é o HS256,
+
+27
+00:02:03.060 --> 00:02:06.020
+que é o algoritmo ao qual esse token foi assinado.
+
+28
+00:02:07.040 --> 00:02:14.500
+Essa verificação está utilizando o HMEC mais SHA256, que é essa abreviação aqui do HS256.
+
+29
+00:02:14.500 --> 00:02:21.560
+Então ela vai delimitar uma chave secreta, que é a chave para assinatura do token,
+
+30
+00:02:22.280 --> 00:02:26.500
+que nesse caso é somente conhecido por quem emite o token.
+
+31
+00:02:27.160 --> 00:02:35.480
+Ele pode emitir novos tokens, como também consegue verificar se esse token aqui foi de fato assinado com essa chave secreta.
+
+32
+00:02:35.860 --> 00:02:42.560
+Aqui embaixo, nessa parte do JWT.io, inclusive nós conseguimos gerar novos tokens,
+
+33
+00:02:42.680 --> 00:02:48.400
+porque aqui em cima vai ser só a decodificação para verificar a validade dele,
+
+34
+00:02:48.980 --> 00:02:56.920
+se eu chego aqui e mudo a chave secreta, está vendo que no final aqui está 30, se eu acrescentar qualquer outra coisa, a assinatura muda.
+
+35
+00:02:58.440 --> 00:03:12.220
+As duas partes anteriores permanecem a mesma coisa. O que vale a assinatura, o que garante que esse token foi emitido com essa chave secreta é exatamente essa parte aqui também que está codificada com o Base64.
+
+36
+00:03:12.600 --> 00:03:30.100
+Vamos ver um exemplo prático de como gerar um JWT. Isso pode ser feito em qualquer linguagem de programação. Vamos ver como funciona no próprio JavaScript. Então nós temos que definir primeiro o header, qual algoritmo, tipo do token. Então mais uma vez vamos utilizar o HS256 com o tipo JWT.
+
+37
+00:03:30.780 --> 00:03:38.800
+Aí no payload, onde nós temos todas as reivindicações, é aqui que nós colocamos o que é necessário, nome do usuário, e-mail, qualquer informação que não seja
+
+38
+00:03:38.800 --> 00:03:46.100
+sensível. E esse sub aqui é uma informação, é um clime nativo, identifica usuário, subject.
+
+39
+00:03:46.640 --> 00:03:48.300
+Depois nós vamos falar mais sobre isso.
+
+40
+00:03:49.860 --> 00:03:57.220
+Aí aqui embaixo temos a chave secreta, que obviamente tem que ser mais forte do que isso,
+
+41
+00:03:57.220 --> 00:04:03.880
+uma chave com muito mais caracteres para que as pessoas não consigam adivinhá-la facilmente.
+
+42
+00:04:03.860 --> 00:04:04.400
+as pessoas não consigam adivinhá-la facilmente.
+
+43
+00:04:09.080 --> 00:04:09.340
+Então, o header vai ser codificado em JSON,
+
+44
+00:04:10.760 --> 00:04:10.980
+porque aqui ele está como objeto JavaScript,
+
+45
+00:04:14.240 --> 00:04:14.880
+então esse trecho faz ele virar um JSON string,
+
+46
+00:04:16.900 --> 00:04:17.020
+e é aplicado o Base64 URL.
+
+47
+00:04:21.160 --> 00:04:24.240
+O Base64 URL, na verdade, é só a aplicação do Base64, e aqui está uma das formas de fazer isso com JavaScript,
+
+48
+00:04:24.680 --> 00:04:25.780
+usando esse buffer,
+
+49
+00:04:26.680 --> 00:04:28.080
+e é aqueles três caracteres
+
+50
+00:04:28.080 --> 00:04:29.220
+nós vamos ter que pegar.
+
+51
+00:04:30.020 --> 00:04:32.040
+Se tiver igual, tira.
+
+52
+00:04:32.580 --> 00:04:34.000
+Se tiver mais,
+
+53
+00:04:34.860 --> 00:04:36.000
+substitui por traço.
+
+54
+00:04:36.580 --> 00:04:38.280
+Se tiver a barra da data,
+
+55
+00:04:38.520 --> 00:04:40.360
+substitui por underscore.
+
+56
+00:04:41.380 --> 00:04:41.780
+Então,
+
+57
+00:04:41.780 --> 00:04:43.800
+eu tenho aqui o base64 do header,
+
+58
+00:04:44.260 --> 00:04:45.560
+base64 do payload.
+
+59
+00:04:46.080 --> 00:04:51.800
+Aí, a assinatura vai ser a aplicação desse algoritmo HMEC com o SHA256,
+
+60
+00:04:53.220 --> 00:05:00.460
+passando a chave secreta e assinando o header.payload.
+
+61
+00:05:00.460 --> 00:05:15.080
+Então, vamos supor que a gente teria algo assim ponto mais o payload aqui, isso vai ser assinado gerando bytes com esse digest aqui, mas aí vai ser passado por base64.url
+
+62
+00:05:15.080 --> 00:05:31.960
+e aí nós vamos ter a assinatura e o token final é a junção do header, do payload e da assinatura. Então nós podemos fazer a execução aqui deste exemplo, claro que depois eu tirar esse lixo que eu acabei acrescentando aqui, e está aqui o nosso token.
+
+63
+00:05:31.960 --> 00:05:45.900
+Então olha que interessante, se a gente chegar aqui lá na página do JWT.io, eu vou colá-lo aqui. Ele já está falando que é válido, é um JWT válido, mas a assinatura está inválida. Por quê?
+
+64
+00:05:45.980 --> 00:05:48.200
+A assinatura é essa
+
+65
+00:05:48.200 --> 00:05:50.040
+frase. E a gente
+
+66
+00:05:50.040 --> 00:05:51.800
+especificou minha chave secreta.
+
+67
+00:05:54.000 --> 00:05:55.880
+Pronto. Está vendo?
+
+68
+00:05:56.800 --> 00:05:58.040
+Então ele conseguiu validar
+
+69
+00:05:58.040 --> 00:06:00.380
+o token. Nós conseguimos nos certificar
+
+70
+00:06:00.380 --> 00:06:02.280
+que esse token foi gerado justamente
+
+71
+00:06:02.280 --> 00:06:04.380
+com essa chave secreta.
+
+72
+00:06:04.640 --> 00:06:08.180
+Aqui podemos ver como que se dá a validação de um JWT.
+
+73
+00:06:08.260 --> 00:06:12.620
+Acabei de receber um JWT no meu sistema, como que eu faço para verificar se ele é válido?
+
+74
+00:06:13.180 --> 00:06:18.060
+Então a primeira coisa é pegar o token e fazer um split,
+
+75
+00:06:18.140 --> 00:06:20.760
+para que a gente possa separar as três partes.
+
+76
+00:06:21.240 --> 00:06:22.380
+Assim é feito com o JavaScript.
+
+77
+00:06:34.100 --> 00:06:49.500
+partes. Assim é feito com JavaScript. Então, nós podemos pegar as duas primeiras partes, o header e o payload, e fazer mais uma vez a nova assinatura. Então, eu posso comparar a assinatura do token que chegou, mais a assinatura que eu acabei de extrair do header e do payload. Então, se essas assinaturas forem iguais, o token é válido, caso contrário, inválido.
+
+78
+00:06:49.920 --> 00:07:06.940
+Então, vamos fazer a execução do nosso exemplo maisave secreta, sempre nós vamos ter o mesmo resultado.
+
+79
+00:07:07.460 --> 00:07:14.240
+Exatamente por conta disso, nesse caso do algoritmo HS256, é muito importante que a chave secreta,
+
+80
+00:07:14.720 --> 00:07:20.980
+sendo uma string, que ela seja muito grande para poder evitar que alguém adivinhe,
+
+81
+00:07:21.100 --> 00:07:23.220
+que alguém faça um brutal force ou algo do tipo.
+
+82
+00:07:23.220 --> 00:07:25.140
+Este é apenas um exemplo simples.
+
+83
+00:07:25.440 --> 00:07:28.960
+Mais à frente nós vamos falar mais sobre isso, com mais informações do próprio token
+
+84
+00:07:28.960 --> 00:07:32.440
+e essa chave secreta e formas de fazer essa verificação do token.
+

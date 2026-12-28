@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.960 --> 00:00:19.860
+Nesta aula nós vamos falar sobre Builds multiplataforma. Hoje nós conseguimos gerar imagens e rodar containers em várias plataformas diferentes, algo que não era assim lá quando o Docker iniciou a popularização dos containers. O alvo era apenas o Linux.
+
+2
+00:00:19.860 --> 00:00:38.640
+Mas hoje nós conseguimos ter tanto containers e imagens para Linux, Windows, e também para várias arquiteturas de processadores diferentes, porque nós temos várias no mercado. Então, quando nós falamos de plataforma, significa a junção do sistema operacional
+
+3
+00:00:38.640 --> 00:00:58.220
+a arquitetura do processador mais uma variante dessa arquitetura que muitas vezes é opcional porque às vezes a arquitetura ela vai sendo versionado ou tem uma alguma variação então ela pode ser acrescentado então nós temos esses nomes aqui como sendo
+
+4
+00:00:59.380 --> 00:01:21.590
+as plataformas que nós podemos fazer o build das imagens e também nós podemos rodar os containers. Lá no Docker Hub nós vamos encontrar várias imagens com todas essas variações aqui de plataformas. Mas no Docker Hub a maioria das imagens está construída com
+
+5
+00:01:21.790 --> 00:01:43.830
+o Linux, a MD64, que significa que elas têm suporte para Linux e usam a arquitetura MD, que é esse termo cunhado lá pela MD lá nos anos 2000, que acabou envolvendo também a Intel, então essa arquitetura mais famosa, ou que nós temos mais máquinas com esses processadores.
+
+6
+00:01:43.830 --> 00:01:57.600
+é essa aqui exatamente e aí tem a variação ali de 64 ou 32 bits nós estamos utilizando aqui a de 64 bits mas nós temos também linux army
+
+7
+00:01:58.460 --> 00:02:14.390
+que é que vai envolver dispositivos mobile Raspberry Pi aí tem o Army 64 64 bits aí tem variações esse esse V7 aqui do Army é uma variação exemplo de uma variante que ela
+
+8
+00:02:14.390 --> 00:02:41.510
+acaba sendo opcional, mas às vezes você quer disponibilizar a imagem para essa arquitetura de processadores com Linux, então tem que passar esse V7. No caso de Windows também nós temos Windows barra AMD64, Windows barra ARM, ARM64, enfim, nós temos todas essas combinações. Então é possível que eu faça um build
+
+9
+00:02:41.510 --> 00:02:46.660
+para essas múltiplas plataformas, o qual seja necessário. Muitas vezes...
+
+10
+00:02:46.860 --> 00:03:15.460
+nós só temos que gerar para Linux a MDMA4, que é o que normalmente acontece. Mas, dependendo do seu contexto, você tem que gerar para outras arquiteturas também. Mas vamos lembrar que sempre é necessário ter o kernel acessível. Não precisa de ser o kernel da máquina host, da sua máquina. Mas para que eu gere aqui para essas múltiplas plataformas, é necessário que o kernel esteja disponível. Ou seja, se eu estou gerando
+
+11
+00:03:16.100 --> 00:03:43.610
+para o Windows, eu vou ter que ter o Windows envolvido ali. Eu não consigo do Linux gerar para o Windows e vice-versa. Para a questão da arquitetura, se a sua máquina é um IDE64, então ela não vai suportar ARM, mas via virtualização consegue. Então, nós conseguimos usar aquele Docker container ou o BuildCloud que nós já vimos lá na aula de Builders,
+
+12
+00:03:44.720 --> 00:04:04.800
+Delegando a um outro Builder que é capaz de fazer essa construção. Porque com a virtualização nós conseguimos fazer isso. Se eu estiver fazendo conexão com Builder remoto ou qualquer coisa assim. Vamos agora brincar com a multiplataforma aqui com comandos.
+
+13
+00:04:04.920 --> 00:04:33.560
+Eu não quero usar aquela imagem do Node porque ela tem ali 200 MB e às vezes demora um pouco mais para subir. Um Alpine vai ser bem melhor que ele tem ali por volta de 30, 40 MB. Então a primeira coisa que eu vou fazer é verificar os meus Builders. Eu tenho vários na minha máquina e vários que suportam múltiplas plataformas, mas todas focadas no Linux. Eu não consigo fazer Build para Windows nesse contexto que eu estou.
+
+14
+00:04:34.000 --> 00:04:59.770
+Tenho o Build Cloud, que é aquele que nós tínhamos usado, e aqui eu mostro uma diferença. Vamos ficar atentos aqui a essa ramificação que outros não têm. Por exemplo, o Default, que suporta múltiplas plataformas, até com arquiteturas que nós não temos, porque o Docker desktop é virtualizado, então ele consegue ter esse suporte, mas é um builder
+
+15
+00:04:59.770 --> 00:05:29.650
+Só. Aqui tem dois. Nós chamamos isso aqui de nó. Então, um builder pode ter múltiplos nós justamente para que aquele nó tenha suas configurações, tenha o seu suporte de plataformas, e aí nós conseguimos até mais performance, porque cada builder pode ficar focado com as suas plataformas. Isso é bem legal. Então, a gente vê aqui que tem um Linux AMD64 e um Linux 386. Isso aqui seria para arquitetura de 32-bits e o ARM totalmente separado.
+
+16
+00:05:32.050 --> 00:05:50.090
+O MyBuilder nós já utilizamos, eu poderia utilizá-lo aqui como referência, mas para desenvolvimento, hoje o próprio default com Docker Desktop já suporta. Lembrando que com Docker Engine nós não teríamos suporte a ARM se eu estou em uma máquina que a arquitetura é AMD.
+
+17
+00:05:50.580 --> 00:06:15.160
+Esse privilégio que só temos por conta dessa questão da virtualização do Docker Desktop. Então, eu vou fazer aqui um docker build x build menos T. Já vou colocar o nome oficial da imagem, porque depois eu posso subir na minha conta do Docker Hub. Eu vou passar um menos menos platform linux amd64, que seria o padrão, porque a minha máquina é baseada na arquitetura MD, e linux admin.
+
+18
+00:06:16.630 --> 00:06:40.370
+com o ponto no final, então ele vai fazer aqui o build. Inclusive eu já tinha feito antes, ele só utilizou o cache. Vamos fazer um docker inspect nessa imagem. Nós vemos aqui todas as configurações dessa imagem e a arquitetura dela que é a md64
+
+19
+00:06:41.500 --> 00:06:46.940
+e o sistema operacional, que é o Linux. Nós não vamos ver com o Inspect,
+
+20
+00:06:47.210 --> 00:07:12.610
+toda a compatibilidade com outras plataformas dessa imagem. Porque a ideia é que quando você... Aqui eu tenho a imagem completa na minha máquina, porque eu fiz o build aqui. Mas quando você faz um docker pull, passando o nome da imagem em si, não interessa qual, o docker vai tentar ver uma plataforma que bate com a plataforma do host. Então, se é MDMA4, ele vai tentar puxar uma imagem assim.
+
+21
+00:07:12.610 --> 00:07:33.110
+Se caso não for, ele vai tentar puxar outra plataforma. Se ele não conseguir identificar a plataforma na sua máquina, aí ele vai dar um erro de NoMatching, isso é muito comum. Aí você tem que passar a sua plataforma, isso é muito comum inclusive no Mac, né? Você tem que passar ali a sua plataforma.
+
+22
+00:07:34.580 --> 00:07:59.800
+pra que ele baixe correto, ele sempre vai baixar por vez uma plataforma que é compatível com aquela imagem, que está presente naquela imagem. Na hora que eu faço também a execução vamos supor que você pode até baixar tem problema nenhum, uma arquitetura que não é suportada pode ficar aí na sua máquina mas se eu tentar fazer aqui um docker run
+
+23
+00:08:00.580 --> 00:08:15.160
+passando um platform linux army aqui, vamos colocar um echo fullcycle. Vamos ver o que vai acontecer. Tá vendo? Ele não vai conseguir.
+
+24
+00:08:16.730 --> 00:08:45.160
+executar, porque a arquitetura não é suportada. Agora, se eu omitir esse platform e eu apenas colocar a MD64, aí sim ele vai conseguir mostrar full cycle. Então, esse entendimento é importante para que a gente saiba o que está acontecendo por trás. Vamos ver agora como que essa imagem multiplataforma é construída. Eu vou exportar essa imagem com o docker save para esse arquivo test.tar, ela vem compactada.
+
+25
+00:08:47.050 --> 00:09:16.280
+Então eu terei esse arquivo aqui no meu projeto. Vou criar uma pasta de imagem para poder fazer a extração com esse comando, tá? "-xf", passando o arquivo e o output para a barra image. Então aqui nós temos todos os arquivos que foram extraídos. Eu quero chamar a atenção para os dois arquivos JSON que estão aqui, o manifest.json e o index.json. Vamos abrir o manifesto.
+
+26
+00:09:17.870 --> 00:09:39.350
+O manifesto é o manifesto da imagem em questão, essa imagem AMD64, que é a que roda corretamente na nossa máquina. Então aqui eu tenho um JSON que vai me dar todas as informações para que eu consiga lidar com essa imagem. Em config, eu tenho a configuração dessa imagem, o repotegs.
+
+27
+00:09:39.820 --> 00:09:58.930
+quais tags em relação a essa imagem, que é apenas a latest que eu tenho, e as camadas dela, que é uma imagem dividida em camadas. No caso, essa imagem do Alpine só tem uma camada. Tudo está apontando para esse blobs-x256.
+
+28
+00:10:00.660 --> 00:10:29.420
+Aqui nós vamos ter essa pasta com vários arquivos que vão ser ou arquivos de camadas que ainda são Tars, nesse caso da exportação, ou eles podem ser arquivos JSON, que vão mostrar alguma configuração relevante. Em Config, nós temos o apontamento aqui para esse 923. Vamos dar uma olhada nesse arquivo. Olha só, é um arquivo JSON.
+
+29
+00:10:33.500 --> 00:10:54.880
+que tem um pouco das informações que apareceriam lá no inspect. Então ele tem a arquitetura, a MD64, configurações como variáveis de ambiente, qual é o command que vai ser executado quando o container for pro ar, a workgear, quando ele foi criado, históricos do build, que é muito pouco, a imagem alpine é muito simples.
+
+30
+00:10:57.620 --> 00:11:27.600
+Então, aqui eu tenho essas configurações. E esse 9824 é a camada para poder montar a imagem, que o VS Code não vai conseguir nem ver. Poderia até descompactar, aplicar um tar nesse arquivo, e eu veria lá uma userland com todas as pastas de um Linux. Então, isso aqui que é usado quando o Docker vai montar o container. Agora, o index.json
+
+31
+00:11:29.340 --> 00:11:37.900
+é o índice para vários manifestos que vão corresponder às suas devidas plataformas.
+
+32
+00:11:39.870 --> 00:12:06.370
+Aqui nós temos duas plataformas compatíveis. Nós fizemos a compilação. Então, aqui nesse arquivo, ele está, inclusive, criando... Você vai encontrar muito desses Media Types, que são uns JSONs nas suas estruturas específicas, ali, Application barra Vendor. Isso aqui é muito comum. Até mesmo em APIs REST. Então, aqui nós temos o Digest.
+
+33
+00:12:09.280 --> 00:12:36.400
+do manifesto que vai mostrar toda a disponibilidade da imagem. Então, aqui eu vou ter esse 951, que é o que ele está mostrando ali. Olha só, mais um arquivo JSON que mostra todos os manifestos disponíveis. Aqui eu posso ter vários. Então, eu tenho o amd64 e o linux. E para qual camada que ele está apontando?
+
+34
+00:12:38.390 --> 00:13:05.260
+Esse 8... Na verdade, é a configuração. Aqui ele vai me dar justamente aquele arquivo que a gente já tinha aberto. O 923 da configuração. E... Tinha aberto esse 803 aqui, então ele vai me dar
+
+35
+00:13:06.680 --> 00:13:24.240
+configuração e a camada que nós não vamos conseguir abrir obviamente que é esse aqui ó onde eu estou passando o meu mouse né e vamos voltar aqui para esse carinha ele tem aqui também um arme
+
+36
+00:13:24.340 --> 00:13:40.510
+Olha só, tem a variante que foi opcional, eu não precisei passar, mas é um ARMV7 por padrão Se você não passa, isso pode mudar com o tempo E aqui embaixo ainda eu tenho mais outros dois manifestos
+
+37
+00:13:42.500 --> 00:13:58.870
+que vão apontar também para outros arquivos aqui, aí são com relação à testação da imagem, que eu não quero entrar nesse detalhe aqui agora, mas nós temos esse tipo de arquitetura quando nós trabalhamos com esse build de multiplataforma.
+
+38
+00:13:59.170 --> 00:14:22.850
+Se você tem apenas uma plataforma disponível, então vai ter lá o manifest.json, ele vai apontar para o config da imagem, que é aquele JSON que nós vimos, e todas as camadas ou uma camada só, tanto faz. Mas se eu tenho multiplataforma, então eu tenho aquele index.json, que vai apontar para os vários manifestos,
+
+39
+00:14:23.410 --> 00:14:38.850
+Cada manifesto tem as suas layers, configs, layers, configs, layers e configs Então isso aqui fica claro exatamente como funciona, nós temos aqui uma série de apontamentos para que se entenda
+
+40
+00:14:39.760 --> 00:15:04.730
+onde buscar configurações e as camadas da imagem, ou como demonstrar todas as arquiteturas disponíveis. Então, essa forma que nós fizemos aqui é uma forma puramente local. Tem uma forma mais eficiente de fazer isso, que é fazer um push para o seu registry. Então, se eu fizer um push dessa imagem aqui,
+
+41
+00:15:08.130 --> 00:15:30.000
+Agora é boa a decisão, justamente porque ela é bem pequena, então não vai demorar muito. Pronto. Já fez o push, agora vamos para o Docker Hub. Aqui é a minha imagem. Então tem o latest, veja.
+
+42
+00:15:30.600 --> 00:16:00.050
+Eu tenho o sistema operacional Linux, Amd64 e ARM. Mas daria para poder fazer muita coisa aqui, habilitar outros sistemas operacionais. Ela poderia ter, ao mesmo tempo, nesse latest, suporte a Linux e a Windows. Isso acontece muito em imagens da Microsoft. Aqui em tags, se eu verificar em latest, ele vai mostrar as duas plataformas para mim. E, obviamente, ele está usando aquela informação do WinDC.
+
+43
+00:16:00.240 --> 00:16:27.760
+do índice eu consigo chegar no manifesto que consigo pegar as configurações da imagem e também os layers dela. E aí do layers, obviamente, ele consegue fazer toda a montagem que ele tem. Então, é assim que funciona essa questão do build multiplataforma. A questão que, às vezes, pode ser que você trabalhe a sua carreira inteira sem precisar fazer esses build multiplataformas, mas esse conhecimento aqui é crucial
+
+44
+00:16:27.760 --> 00:16:35.570
+para que você trabalhe corretamente com a geração das imagens e também configure isso de forma correta em produção.
+

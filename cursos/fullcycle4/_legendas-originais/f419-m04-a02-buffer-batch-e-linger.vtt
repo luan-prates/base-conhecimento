@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:19.860
+Uma das coisas que mais degrada a performance das aplicações são as operações de I.O., principalmente se nós tivermos comunicação através da rede. Portanto, imagine que em uma aplicação que nós estamos produzindo mensagens no Kafka e a gente precisa alcançar talvez a casa de milhares de mensagens por segundo, nós precisamos de um alto throughput.
+
+2
+00:00:19.860 --> 00:00:41.440
+É evidente que eu não posso simplesmente criar uma aplicação desse estilo aqui em que eu envio uma mensagem e espero receber a resposta de volta e depois passo para a próxima mensagem e assim por diante. Então, eu não posso produzir uma mensagem e esperar receber o retorno dessa mensagem. Quando nós temos cenários desse tipo, nós geralmente trabalhamos com operações em lote, com operações em batch.
+
+3
+00:00:41.440 --> 00:01:06.470
+E não é diferente aqui para o Kafka, tá? O ideal é nós, dependendo do cenário, produzirmos as mensagens em batch. Então, nós acumulamos uma certa quantidade de mensagens e depois enviamos em uma única requisição todas essas mensagens. Dessa forma, nós economizamos muito tempo ali de vá e volta, né? De comunicação da rede, às vezes handshake e coisas do tipo. Bom, mas se nós observarmos aqui...
+
+4
+00:01:06.470 --> 00:01:33.910
+o nosso objeto producer, nós veremos o seguinte, que nós não temos nenhum método que sugere aqui a produção de mensagens em batch, em lote. Nós temos aqui o método produce, que ele espera aqui uma única mensagem, nós temos uma outra sobrecarga, onde ele também espera uma única mensagem. A mesma coisa no produce async. Então, nós não temos um método aqui que nos permite realizar essa produção em batch.
+
+5
+00:01:33.910 --> 00:02:03.890
+A questão é que a produção de mensagens, o envio de mensagens e bad para o broker acontece internamente. Então o próprio objeto, o próprio producer aqui é responsável por fazer o buffer dessas mensagens e quando esse buffer atinge um determinado tamanho ou então quando nós atingimos um determinado delay ou um determinado tempo sem enviar as mensagens, o producer então é responsável por pegar essas mensagens e enviá-las ao Kafka.
+
+6
+00:02:03.890 --> 00:02:22.840
+Bom, para isso nós temos alguns parâmetros aqui que nos permitem configurar esse comportamento, configurar esse buffer, que é o seguinte, nós temos primeiro o batch size, onde nós vamos colocar aqui o tamanho em bytes do nosso batch, então nós podemos colocar aqui
+
+7
+00:02:22.840 --> 00:02:49.290
+Não sei, aqui nós temos como valor de full um milhão, né? Então, um milhão de bytes como valor de full, você pode definir o valor que você quiser. Agora, nós temos um outro parâmetro aqui, que às vezes pode até ser mais simples de configurar, que é a quantidade de mensagens que eu quero deixar ali acumulada no meu batch. Então, eu posso colocar aqui, por exemplo, 100 mensagens, tá? Então, a cada 100 mensagens eu faço envio para o Kafka.
+
+8
+00:02:49.290 --> 00:03:18.580
+Porém, imagina que eu configuro aqui como 100, mas o meu produtor está produzindo poucas mensagens, ele não produz várias mensagens simultaneamente. Eu posso ter intervalos, eu posso ter períodos em que eu vou produzir, sei lá, uma mensagem por segundo. Então, não quer esperar 100 segundos para então enviar aquele batch de mensagens. Nesse caso, nós podemos utilizar aqui o linger, o linger em milissegundos, que é a quantidade de milissegundos que nós vamos manter ali
+
+9
+00:03:18.580 --> 00:03:27.610
+as mensagens no buffer, então se eu colocar aqui por exemplo 50 e eu começar a produzir as mensagens, a chamar aqui o produce
+
+10
+00:03:28.440 --> 00:03:51.200
+Eu vou enviar o batch de mensagens, o producer vai fazer o envio, melhor dizendo, ou quando nós atingirmos 100 mensagens no buffer, ou então quando se passarem 50 milissegundos, beleza? Então se eu tiver uma única mensagem no buffer, mas ela já está no buffer a 50 milissegundos, eu tenho certeza de que essa mensagem então será enviada, nós enviaremos um batch de uma única mensagem.
+
+11
+00:03:51.200 --> 00:04:12.060
+E detalhe, esse batch é formado para o envio a uma única partição. Então, nós formamos um batch de mensagens que vão exclusivamente para uma partição. Se eu produzo várias mensagens e cada uma dessas mensagens, eu tenho mensagens ali em diferentes partições, eu vou ter ali batchs diferentes para cada uma dessas partições.
+
+12
+00:04:12.060 --> 00:04:27.330
+Beleza? Então, eu gostaria de mostrar essas duas, essas três, né, considerando aqui também o batch size, que eu poderia colocar, sei lá, um valor aqui bem alto, mas eu vou colocar aqui somente o batch no messages.
+
+13
+00:04:27.330 --> 00:04:50.750
+e o linger milliseconds. Eu posso colocar também os dois. Eu posso mandar os dois aqui. O que vencer primeiro é o que será considerado. Então, se o meu batch size atingir esse valor, eu faço o envio das mensagens. Se não atingir, mas atingir 100 mensagens, eu faço o envio. E se não atingir nenhum desses dois, porém passarem-se 50 milissegundos, eu faço o envio das mensagens. Beleza?
+
+14
+00:04:51.260 --> 00:05:13.080
+Agora, vamos rodar, né? Nós vamos rodar aqui, porém eu gostaria de fazer o seguinte, eu vou colocar aqui... Vou colocar 500 milissegundos, ou seja, meio segundo, e eu vou fazer alguns ajustes. Primeiro eu vou renomear para Buffering, Pest, alguma coisa assim, poderia ser qualquer coisa. Nós ainda não criamos esse...
+
+15
+00:05:14.010 --> 00:05:40.590
+esse tópico lá no Kafka, porém, quando nós enviarmos a primeira mensagem, o tópico será criado. Então, não precisa me preocupar com isso. Claro que será criado com uma única partição, mas não interessa, tá? Por enquanto, para esse teste aqui, não interessa a quantidade de partições. Eu vou deixar aqui como all, sabendo que isso daqui tem um impacto na performance, porque eu preciso que a mensagem chegue em todas as réplicas. No nosso caso, nós não teremos réplicas, então, tranquilo, tá?
+
+16
+00:05:40.590 --> 00:06:09.310
+Beleza, produtor. Aqui eu vou colocar NULL, eu vou alterar, não vamos enviar aqui mensagem com chave. Beleza, vamos colocar aqui também um NULL. E eu vou tirar esse while true aqui também. Deixa eu apagar aqui tudo isso. Por quê? Porque nós queremos agora fazer um envio em massa. Então, para o nosso teste, eu vou colocar aqui o for. Enquanto for menor do que, sei lá, mil. E eu vou colocar aqui, e mais mais.
+
+17
+00:06:09.860 --> 00:06:28.020
+Beleza, temos aqui o nosso for, agora nós não temos mais esse input, nós faremos o seguinte, nós vamos colocar aqui message é igual a ifstring, ok, então vamos colocar aqui message e nós não precisamos de uma chave, já que nós estamos definindo aqui o tipo como sendo tipo nulo.
+
+18
+00:06:29.000 --> 00:06:58.950
+E nós vamos aqui agora também, para nós simularmos aqui, para nós entendermos esse cenário, eu vou criar um cronômetro, tá? Então, nós podemos criar aqui um stopwatch, beleza? E eu vou iniciar o meu stopwatch antes de eu produzir a mensagem. Então, nós vamos colocar aqui um start e eu vou também parar aqui após o envio da mensagem, após a produção da mensagem, beleza? E eu preciso fazer um reset aqui, né? Então, vamos dar um reset aqui no final, stopwatch, reset.
+
+19
+00:06:59.380 --> 00:07:13.650
+E aqui eu vou colocar o tempo, o tempo que demorou para ser enviado, em tantos milissegundos. E nós vamos executar. Então, eu já configurei aqui o meu debugger, eu vou colocar simplesmente para rodar e nós vamos verificar aqui o que acontece, tá?
+
+20
+00:07:15.370 --> 00:07:42.360
+Beleza, foi enviado. Agora observe, observe que nós estamos enviando uma mensagem aproximadamente cada 500 milissegundos. Então, nós estamos com o throughput aqui baixíssimo. Então, essa ideia de envio em batch aparentemente não está funcionando, né? E bom, de fato, de fato, da forma como nós fizemos aqui, não está funcionando. Por quê? Porque nós estamos fazendo uma produção síncrona. E a produção síncrona, ela se dá pelo fato de que nós estamos esperando
+
+21
+00:07:42.360 --> 00:08:07.700
+que a mensagem seja enviada e nós estamos esperando o retorno dessa mensagem, tá? O fato de nós colocarmos um await aqui, faz com que a nossa aplicação interrompa a execução e espere até que a operação de IO seja completada. Então, pode ser um pouco confuso, tá? Porque nós temos aqui a nomenclatura do método, que é prod.async, mas esse async aqui quer dizer que nós não vamos bloquear a thread. Quando nós damos aqui um await,
+
+22
+00:08:07.700 --> 00:08:36.360
+nós liberamos a thread para ser utilizada em um outro processo e depois, quando essa operação aqui for finalizada, porque geralmente é uma operação que vai demorar um pouquinho mais, então a nossa aplicação vai ser... Uma outra thread será entregue para a nossa aplicação e ela continua a execução a partir desse ponto, certo? Então é por isso que nós temos esse async. É simplesmente para nós trabalharmos com threads não bloqueantes, certo? Mas...
+
+23
+00:08:36.360 --> 00:09:03.470
+Da forma como nós fazemos, nós estamos fazendo uma produção síncrona de mensagens. Bom, nós poderíamos, então, fazer o seguinte. Nós poderíamos remover esse await, né? Poderíamos aqui fazer o acúmulo dessas tasks. Os métodos que, assíncronos, que são assíncronos aqui em .NET, eles retornam um objeto do tipo task, que possui aqui um determinado tipo genérico, né? Que nós podemos ver um task de delivery result.
+
+24
+00:09:03.470 --> 00:09:22.810
+E depois nós conseguiríamos, então, ao acumular essas tasks, salvar essas tasks, por exemplo, numa lista, nós poderíamos tratar e esperar que essas tasks finalizem, tá? Mas tem uma forma muito melhor de nós trabalharmos com uma produção assíncrona de mensagens, que é utilizando o callback.
+
+25
+00:09:22.910 --> 00:09:45.430
+Então, ao invés de nós termos aqui esse produce async dessa forma, nós temos aqui o produce sem o async. Deixa eu extrair aqui essa mensagem. Eu vou renomear aqui message para velho, beleza. E aqui eu vou extrair essa mensagem aqui para uma nova variável, message.
+
+26
+00:09:47.280 --> 00:10:10.990
+Beleza. E aqui nós vamos, então, enviar a message. Mas esse método aqui, ele permite que a gente passe uma função de callback. Então, observe aqui que ele já até nos entregou aqui o próprio copilot, me ajudou, né? Então, nós temos uma função de callback que recebe um delivery report. Nós podemos chamar esse delivery report aqui de result e nós podemos, inclusive, passar aqui
+
+27
+00:10:10.990 --> 00:10:27.430
+esse console writeLine para dentro da minha função de callback, porque agora este método, o que acontece? Ele não vai me retornar nada, o produce observa que ele retorna void, tá? Então nós não temos nenhum retorno, por quê? Porque nós simplesmente...
+
+28
+00:10:27.430 --> 00:10:54.700
+Falamos para o produtor que ele precisa enviar uma nova mensagem, porém ele vai colocar essa mensagem no buffer, vai colocar em uma fila, e eventualmente, quando nós atingirmos aqui os parâmetros de batch, batch size, batch numers, ou de linger milliseconds, então ele fará de fato o envio do batch. E aqui, com essa função de callback, nós conseguimos fazer a tratativa do nosso resultado, tá? Então, o produtor, no momento em que ele enviar, que vai ser algo no futuro, ele chama a nossa função de callback.
+
+29
+00:10:54.700 --> 00:11:08.620
+Beleza? E dessa forma nós, de fato, estamos trabalhando aqui com produção assíncrona, porque agora eu não espero. Eu simplesmente entrego a mensagem para ser colocada numa fila em memória, num buffer em memória. Então nós vamos aqui...
+
+30
+00:11:08.790 --> 00:11:26.930
+executar, mas eu vou tirar aqui esse... essa parte de milliseconds aqui do nosso callback, eu simplesmente vou colocar aqui um outro log, tá? Então, vamos colocar aqui writeLine e vamos aqui... tempo decorrido até o envio, né? Então, novamente o Copilot me ajudou.
+
+31
+00:11:26.930 --> 00:11:41.660
+Beleza? Nós vamos logar aqui esse tempo, tá? Lembrando que esse tempo decorrer do atual envio não significa o envio de fato ao Kafka, tá? Mas até o buffer. Vamos colocar aqui para ficar mais claro.
+
+32
+00:11:42.990 --> 00:12:02.300
+Beleza, agora nós vamos executar aqui e nós veremos se nós teremos alguma diferença aqui. Então, vamos rodar, vamos verificar se a produção vai acontecer mais rápido. E observe que a produção aconteceu muito mais rápido, a nossa aplicação já foi interrompida. Então, nós temos aqui a mensagem enviada para o tópico, o buffer em teste.
+
+33
+00:12:02.300 --> 00:12:29.650
+E nós temos o tempo decorrido até o buffer, 0 milissegundos. Então, a chamada desse método produce aqui com a função de callback é basicamente imediata, porque nós estamos somente salvando, guardando aquilo no buffer. Então, observe que tudo aqui é zero. Nós temos aqui o nosso callback. Observe que nós temos uma mensagem de erro, um warning aqui, falando que o processo terminou com 900 mensagens ainda na fila ou em trânsito. Por quê?
+
+34
+00:12:29.650 --> 00:12:48.620
+porque nós interrompemos a nossa aplicação, mas ainda existiam mensagens que estavam em memória e que não foram enviadas ao Kafka. Para nós solucionarmos esse problema, nós precisamos lembrar de colocar aqui um producer flush. Dessa forma, nós garantimos que todas as mensagens serão enviadas. Então, nós vamos aqui executar novamente.
+
+35
+00:12:50.110 --> 00:13:16.330
+Beleza, agora sim tudo foi enviado e nós não tivemos nenhum problema, tá? Então, é muito importante você se lembrar disso. Trabalhe com produção assíncrona de mensagens caso você precise de um auto-throughput, mas lembre-se de dar aqui um flush e lembre-se também de ter uma função de callback para você tratar os casos de erro. Lembre-se também de configurar esses parâmetros aqui de batch no messages, batch size,
+
+36
+00:13:16.330 --> 00:13:42.420
+e Linger milissegundos. Nós temos alguns outros parâmetros aqui que são relacionados, tá? Que é esse aqui, o Buffering Max Kbytes, onde nós vamos colocar aqui o tamanho total dessa fila de Buffering. Por quê? Porque nós vamos ter ali um Buffering para vários tópicos e várias partições. Às vezes nós estamos produzindo mensagens não somente para um tópico, mas para tópicos distintos e cada um desses tópicos
+
+37
+00:13:42.420 --> 00:14:12.350
+vai ter várias partições. Então, nós temos vários buffers, porque eu falei para vocês que esse buffer, ou esse batch de mensagens, ele é formado por mensagens que vão exclusivamente para uma única partição. Então, nós controlamos o tamanho máximo através desse QBufferingMaxCabyte, sei lá, nós poderíamos colocar aqui um valor bem maior do que esse daqui. E nós podemos ter aqui um QBufferingMaxMessages, onde nós poderíamos também colocar aqui um valor
+
+38
+00:14:12.350 --> 00:14:22.310
+bem maior do que esse, tá? Então, esses daqui são os parâmetros que eu queria trazer para vocês que estão relacionados à produção de mensagens em batch.
+

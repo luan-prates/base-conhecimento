@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:26.460
+Olá pessoal, então a gente vai falar um pouquinho mais sobre a inconsistência em times distribuídos, então a estratégia de design para equipes globais aqui, a gente vai falar um pouquinho mais sobre esse assunto, tá? Então o problema real dos times distribuídos aqui é um cenário típico, tá? Porque muitas vezes você vai trabalhar numa empresa grande que tem vários países e você vai ter alguns problemas como realidade atual, por exemplo, de 25 times em 12 países, ou então vários times na América do Sul, por exemplo.
+
+2
+00:00:26.460 --> 00:00:45.240
+Então você tem 300 APIs ou 300 mais 1000 APIs em produção. Como que você começa a tratar isso? Você está em 8 fusos diferentes, por exemplo. Você tem 15 padrões diferentes de nomenclatura. Como eu falei naquele vídeo, às vezes um time coloca o padrão em espanhol, aí o outro em inglês e o outro em português.
+
+3
+00:00:45.240 --> 00:01:12.390
+E aí você começa a decidir pra qual a gente vai, né? Ou documentação. Documentação acontece muito. Coloca a documentação em espanhol, mas aí a gente, no outro país, tá lendo em português, mas a gente tem que mandar pro outro time que tá lendo em inglês. Então, como que a gente padroniza isso? Então os problemas são milhares, tá? Então você tem de point consistent, você coloca um barra users, aí outro time coloca barra user, aí outro time coloca customer. Aí ferrou, porque você tem muito tipo de dados aqui pra você colocar.
+
+4
+00:01:12.390 --> 00:01:31.460
+Você tem estrutura de erros diferentes por time. Um time retorna Error, outro time retorna Message, outro time retorna Details. O que eu pego? Qual que eu padronizo? O versionamento desalinhado. Você coloca V1, V2, V1.1, V2.1. Ou então lança V2 e fica mexendo na V1 pra melhorar ela, sendo que ela deveria ser V2.
+
+5
+00:01:31.460 --> 00:01:54.870
+E aí começa a ter esses problemas. Documentação em cinco idiomas diferentes. Então começa a ter documentação em um monte de idioma. Porque você não tem o padrão. Porque o time vai criar a documentação pensando no time, no próprio time. Então falar assim, ah, tem essa documentação aqui pro meu time, vai ajudar até espanhol. Mas aí a gente precisa daquela documentação, só que a gente fala inglês. Aí o outro time precisa, só que só fala português. Então você começa a ter esse problema.
+
+6
+00:01:55.070 --> 00:02:09.650
+Então, 40% do tempo gasto no mínimo vai ser resolvendo problemas de integração, reescrevendo documentação, traduzendo documentação, padronizando versionamento, padronizando erro, padronizando resposta, padronizando endpoint e assim por diante.
+
+7
+00:02:09.830 --> 00:02:29.800
+Então, a estratégia de governança centralizada, que é um modelo que eu peguei, que eu vi que é da Netflix no Google, pode não ser assim, pode ser. Então, pra gente tentar se basear um pouco, que é a API de Design System. Então, você tem um padrão obrigatório pra todos, você coloca um Design System obrigatório, você tem o Schema Regis, como a gente falou, que é o controle centralizado de contratos, você coloca um contrato único.
+
+8
+00:02:29.800 --> 00:02:51.460
+API Gateway para enforçar o padronização, porque você tem a API que bloqueia se a casa não tiver padronizada. E Design Review para que as pessoas analisem também o design, porque muitas vezes a gente só coloca para Code Review o código, mas e o design, e o endpoint, e o API Gateway? Será que ele não deveria ser revisado também? Então aqui um padrão seria todo o GET precisa ter um AD na rota.
+
+9
+00:02:51.460 --> 00:03:07.950
+Todo post não pode ter um add na rota porque é criação. Todo put precisa ter um add na rota porque é atualização. Todo delete precisa ter um add na rota porque é remoção. E assim por diante, tá? São padrões básicos aqui que a gente pode colocar. Claro que pra endpoints, empresas em produção, é muito difícil seguir esse padrão.
+
+10
+00:03:07.950 --> 00:03:31.490
+mas é ideal e essencial, tá? Então o modelo híbrido e equilibrista, como a gente falou, ele é centralizado na governança, então nomenclatura base para convenções, como a gente tinha visto, API, V1, Users. Estrutura de erros padronizados, todo mundo vai retornar Details, ou todo mundo vai retornar Error, ou todo mundo vai retornar Trace, ou todo mundo vai retornar Error Trace, não importa. Todo mundo tem que retornar a mesma coisa, independente do nome do campo, tá?
+
+11
+00:03:31.810 --> 00:03:55.980
+Versionamento e Deprecação. Então, eu vou versionar, beleza, mas a partir de qual momento a gente vai fazer deprecate? Porque muitas vezes a gente lança v1, v2, v3, v4, v5, mas nunca faz um deprecate da v1. Aí a pessoa fica utilizando v1 pra sempre e a gente nunca consegue melhorar a aplicação. Então é importante você saber fazer o deprecação também da aplicação, do endpoint, e fazer um bom versionamento, tá? Métrica e Observabilidade. Importante também pra você saber os erros.
+
+12
+00:03:55.980 --> 00:04:15.200
+Aqui no ponto do versionamento, inclusive, é legal mencionar que quando a gente faz versão, é importante a gente saber fazer versões que não façam a outra quebrar. Então se eu lanço a v2 e a v1 é totalmente incompatível com a v2, a pessoa que está utilizando vai ter que mudar muito para se adaptar a você. Então geralmente é legal você conseguir fazer versionamentos seguros, tá?
+
+13
+00:04:15.200 --> 00:04:36.900
+que eu possa migrar até sem a pessoa ver essa migração ou algo do tipo, tá? Então, autônomo, então se a gente quiser fazer uma autonomia maior para os times, lógica de negócio específica, então eu colocar alguma coisa depois aqui do ID que seja referente ao time, endpoint customizado para eles, documentação local para cada time, claro que a gente tem documentação geral do endpoint que precisa ter um padrão,
+
+14
+00:04:36.900 --> 00:05:01.790
+para a empresa inteira, mas às vezes documentação local de como utilizar, às vezes o time precisa, então é muito bom a gente ter que deixar essa autonomia para isso acontecer. E teste e deployment, isso tem que ser geral, não tem jeito. É uma autonomia maior de como você vai criar o teste, mas é legal você ter um padrão ali de testes descobertos, tipos de testes, se vai ser smoke test, unitário, integração e assim por diante, é legal tentar padronizar.
+
+15
+00:05:01.790 --> 00:05:23.900
+Então, ferramentas e processos essenciais aqui são vários que a gente pode utilizar. Para ferramentas quase obrigatórias ou quase obrigatórias, se você vai utilizar um API Gateway, utilize um API Gateway externo. Coloque um Kong, um API Gateway da AWS, um Azure, API M e assim por diante você consegue utilizar. Tem muita ferramenta de API Gateway e essas são as principais dos principais provedores.
+
+16
+00:05:23.900 --> 00:05:42.170
+Você tem o Schema Registry. Utiliza o Picuro, o Schema Registry da própria AWS. Se você for utilizar a Docker, utiliza o ECR, por exemplo, da AWS. Utiliza algumas coisas não oficiais, é muito importante, tá? Porque você consegue escalar, pagar licença maior, consegue ter contato da empresa para pedir ajuda caso alguma coisa acontecer.
+
+17
+00:05:42.170 --> 00:06:09.430
+Documentação, Swagger e OpenAPI, mas Postman. Então é legal você ter o Swagger muito bem aplicado com o OpenAPI, porque quando a pessoa abrir sua aplicação, ela só abre o Swagger. Nem precisa chamar o time pra perguntar como funciona. O Swagger API já responde, tá? O OpenAPI, se você utiliza SQS, SNS, fila, tópicos de escrita, pode ser legal. O Async API, o Async API também é muito bom pra você documentar requisições assíncronas.
+
+18
+00:06:09.430 --> 00:06:30.300
+E coisas do Postman, é fornecer collections, ter collections em cloud se você conseguir pagar pelo Postman pago, você consegue colocar esquemas ali dentro e a pessoa só baixa o Postman e ela tem tudo funcionando e só coloca os parâmetros dela, por exemplo. Observabilidade, Datadog, New Relic, Prometheus, Grafana, Kibana, tem muita coisa para utilizar.
+
+19
+00:06:30.300 --> 00:06:48.050
+Mas aqui os principais hoje são Prometheus e Datadog, e Unirally que é muito utilizado também. Processos críticos. Então um design review, faça design review semanal, então pega alguma coisa, pega todos os seus designs, vai mexer alguma coisa de endpoint, vai criar nova funcionalidade, coloca um design review, é muito importante.
+
+20
+00:06:48.050 --> 00:07:06.450
+Para que você consiga saber que realmente aquele design está sendo bem padronizado, tá tudo certinho. Faça um design review, não só um code review. Breaking changes, então processo de deprecação de 6 meses. Não precisa ser 6 meses aqui, mas coloque um processo de deprecação. 6 meses geralmente é a média que é feito, então se eu lancei o V2, eu deixo 6 meses ativo o V1 para desativar.
+
+21
+00:07:06.450 --> 00:07:26.730
+Então você tem que fazer um processo de aprecação. Documentation first, API documentada antes do código. Eu sei que é difícil fazer essa, mas é uma boa prática para tentar seguir. Que é você documentar, ter as histórias, por exemplo, se você segue a API ali, segue um scrum, por exemplo. Então você documentar como você quer os GODs. Então eu defini os definition of damage na minha aplicação.
+
+22
+00:07:26.730 --> 00:07:41.730
+Qual a documentação ela teria antes de ter a documentação porque ajuda o desenvolvedor a criar a coisa certa. Então eu sei que eu tenho que criar isso porque está na documentação e é assim que vai funcionar. Então fica legal até para definir ambos os lados, não criar errado ou não definir errado.
+
+23
+00:07:41.730 --> 00:08:01.630
+global standards colocar reunião mensal de alinhamento então a gente vai criar todas as documentações externas em inglês ou todas as documentações externas em espanhol ou então a gente vai documentar todos os códigos para serem em inglês ou a gente vai documentar e assim por diante fazer padrões tá padrões é muito importante principalmente quando você tem times externos tá
+
+24
+00:08:01.630 --> 00:08:21.390
+Então basicamente é isso aqui que a gente pode ter padrões aqui para times externos, times distribuídos, tá? Então você começa a ter alguns padrões para seus endpoints, para os seus designs ali, que é legal de ter porque isso vai se estender, a longo prazo é muito bom, você consegue colher bons frutos com isso, beleza? Então nos vemos na próxima aula que a gente fala um pouquinho mais sobre isso.
+

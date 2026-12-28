@@ -1,0 +1,1498 @@
+WEBVTT
+
+NOTE Transcrição da plataforma (Mostrar Transcrição); o player não oferece legenda desta aula.
+
+00:00:00.000 --> 00:00:02.360
+bom pessoal
+
+00:00:02.360 --> 00:00:04.820
+agora que a gente falou rapidamente
+
+00:00:04.820 --> 00:00:05.980
+e vocês viram
+
+00:00:05.980 --> 00:00:08.680
+simples refatoração sem ter que mudar testes
+
+00:00:08.680 --> 00:00:09.700
+e coisas desse tipo
+
+00:00:09.700 --> 00:00:12.240
+a gente vai começar
+
+00:00:12.240 --> 00:00:14.400
+agora a avançar
+
+00:00:14.400 --> 00:00:16.420
+e em alguns momentos a gente vai dar passos
+
+00:00:16.420 --> 00:00:17.900
+maiores, passos menores
+
+00:00:17.900 --> 00:00:20.580
+mas a gente vai perceber que o volume de arquivos
+
+00:00:20.580 --> 00:00:22.140
+que a gente vai criar vai ser maior
+
+00:00:22.140 --> 00:00:24.380
+mas também que os tipos de testes
+
+00:00:24.380 --> 00:00:26.020
+que a gente vai fazer, eles são um pouco diferentes, porque a gente vai criar vai ser maior, mas também com os tipos de testes que a gente vai fazer, eles são
+
+00:00:26.020 --> 00:00:27.680
+um pouco diferentes, porque
+
+00:00:27.680 --> 00:00:30.180
+a gente vai focar muito em
+
+00:00:30.180 --> 00:00:32.020
+testes de unidade, a gente
+
+00:00:32.020 --> 00:00:34.180
+vai ter testes claros ali de integração,
+
+00:00:34.740 --> 00:00:35.980
+a gente vai ter testes
+
+00:00:35.980 --> 00:00:38.280
+que realmente a gente vai falar com o banco de dados
+
+00:00:38.280 --> 00:00:40.000
+e a gente vai ter testes que a gente
+
+00:00:40.000 --> 00:00:41.940
+vai fazer de uma forma mais end-to-end,
+
+00:00:46.640 --> 00:00:47.140
+tá? E pra fazer tudo isso e conseguir isolar esses tipos de comportamento,
+
+00:00:48.060 --> 00:00:49.820
+existem questões aí que não são tão fáceis
+
+00:00:49.820 --> 00:00:52.240
+ou simples, às vezes, de você implementar
+
+00:00:52.240 --> 00:00:54.040
+com TDD, dependendo do nível
+
+00:00:54.040 --> 00:00:56.100
+do seu conhecimento técnico e do
+
+00:00:56.100 --> 00:00:57.860
+nível de seu conhecimento com
+
+00:00:57.860 --> 00:00:59.320
+arquitetura de software. Por quê?
+
+00:00:59.780 --> 00:01:02.060
+Porque, às vezes, pra mim, um passo que é muito
+
+00:01:02.060 --> 00:01:05.660
+óbvio, para algumas pessoas não podem ser, ou vice-versa.
+
+00:01:06.080 --> 00:01:07.920
+Por exemplo, toda
+
+00:01:07.920 --> 00:01:10.020
+hora que eu for falar em persistência de
+
+00:01:10.020 --> 00:01:11.880
+dados, eu sei que eu vou trabalhar
+
+00:01:11.880 --> 00:01:14.040
+com banco de dados, eu sei que em algum
+
+00:01:14.040 --> 00:01:16.300
+momento eu vou precisar separar
+
+00:01:16.300 --> 00:01:17.960
+a minha aplicação para já
+
+00:01:17.960 --> 00:01:19.980
+falar com uma camada de banco de dados, sem
+
+00:01:19.980 --> 00:01:21.780
+eu misturar isso no meio da minha aplicação.
+
+00:01:22.460 --> 00:01:26.440
+Eu não quero o código SQL ou o código do meu ORM misturado
+
+00:01:26.440 --> 00:01:28.220
+na minha camada de aplicação,
+
+00:01:28.380 --> 00:01:29.480
+por exemplo. Então,
+
+00:01:30.140 --> 00:01:31.740
+esses tipos de conhecimento,
+
+00:01:32.500 --> 00:01:34.340
+a gente cai naquele nível
+
+00:01:34.340 --> 00:01:36.220
+de subjetividade em relação
+
+00:01:36.220 --> 00:01:38.080
+ao óbvio. Não faço
+
+00:01:38.080 --> 00:01:39.560
+o óbvio no TDD
+
+00:01:39.560 --> 00:01:42.220
+exatamente para evitar
+
+00:01:42.220 --> 00:01:44.320
+você perder tempo. O grande ponto
+
+00:01:44.320 --> 00:01:46.960
+aqui é o que é considerado óbvio
+
+00:01:46.960 --> 00:01:48.940
+e o que não é considerado óbvio.
+
+00:01:49.280 --> 00:01:52.260
+Então, para que a gente consiga ter essa leitura,
+
+00:01:52.880 --> 00:01:56.820
+eu quero que a gente pense no seguinte ponto aqui, tá?
+
+00:01:57.880 --> 00:01:59.820
+Se a gente pegar aqui no nosso projeto,
+
+00:02:00.740 --> 00:02:03.380
+no final do dia, o que a gente vai ter que fazer?
+
+00:02:03.940 --> 00:02:06.640
+Eu vou ter que ser capaz de fazer uma reserva
+
+00:02:06.640 --> 00:02:10.880
+e eu vou ter que ser capaz de cancelar uma reserva.
+
+00:02:11.820 --> 00:02:12.100
+Certo?
+
+00:02:13.620 --> 00:02:17.420
+Agora, na prática, para eu fazer uma nova reserva,
+
+00:02:17.720 --> 00:02:19.060
+o que eu preciso ter?
+
+00:02:19.440 --> 00:02:22.760
+Eu preciso ter um usuário e eu preciso ter uma property.
+
+00:02:23.500 --> 00:02:26.120
+Para eu cancelar, a mesma coisa.
+
+00:02:26.780 --> 00:02:28.300
+Eu preciso desses caras aqui.
+
+00:02:28.900 --> 00:02:30.600
+E para eu ter esses caras,
+
+00:02:30.960 --> 00:02:33.360
+eu vou ter que armazenar esses caras em algum momento.
+
+00:02:33.740 --> 00:02:36.400
+Eu vou ter que buscar esse cara num banco de dados
+
+00:02:36.400 --> 00:02:38.100
+ou em algum lugar da minha aplicação
+
+00:02:38.100 --> 00:02:40.720
+para eu conseguir fazer um cancelamento.
+
+00:02:40.840 --> 00:02:42.940
+Por exemplo, se eu quero fazer uma reserva,
+
+00:02:43.040 --> 00:02:43.780
+o que eu preciso?
+
+00:02:44.320 --> 00:02:46.540
+Eu preciso pegar... se eu quero fazer uma reserva, o que eu preciso? Eu preciso pegar...
+
+00:02:46.540 --> 00:02:49.280
+Se eu quero cancelar uma reserva, eu tenho que pegar a reserva.
+
+00:02:50.640 --> 00:02:54.300
+Para eu fazer uma nova reserva, eu tenho que saber quem é o usuário,
+
+00:02:54.420 --> 00:02:55.560
+eu tenho que saber a propriedade.
+
+00:02:55.980 --> 00:02:58.240
+Para eu saber a propriedade, eu tenho que buscar a propriedade,
+
+00:02:58.300 --> 00:02:59.660
+eu tenho que ver se ela está disponível.
+
+00:03:00.280 --> 00:03:00.940
+Concordam comigo?
+
+00:03:05.960 --> 00:03:08.180
+Então, o simples ato de fazer uma reserva e de cancelar uma reserva indica que eu vou ter que buscar um usuário
+
+00:03:08.180 --> 00:03:11.880
+e eu vou ter que buscar uma nova propriedade aqui para mim.
+
+00:03:12.560 --> 00:03:14.780
+Obviamente, se eu for mais fundo ainda,
+
+00:03:15.180 --> 00:03:17.980
+eu vou ter que saber ser capaz de criar um novo usuário
+
+00:03:17.980 --> 00:03:20.240
+e de criar também uma nova propriedade.
+
+00:03:20.340 --> 00:03:22.360
+Mas eu não quero ir muito para essa seara.
+
+00:03:22.740 --> 00:03:23.880
+Eu quero fazer o mínimo necessário
+
+00:03:26.360 --> 00:03:28.540
+aqui nesse momento pro nosso programa rodar da forma mais simples possível
+
+00:03:28.540 --> 00:03:30.540
+pra gente não perder o foco
+
+00:03:30.540 --> 00:03:32.420
+que são nos nossos queridos testes
+
+00:03:32.420 --> 00:03:34.300
+tá? então, o que que eu sei
+
+00:03:34.300 --> 00:03:36.180
+que eu vou ter que fazer? pra eu fazer uma
+
+00:03:36.180 --> 00:03:38.340
+reserva, eu vou ter que buscar
+
+00:03:38.340 --> 00:03:40.160
+o cara, eu vou ter que
+
+00:03:40.160 --> 00:03:42.260
+buscar uma propriedade
+
+00:03:42.260 --> 00:03:44.260
+de alguma forma eu tenho que buscar isso
+
+00:03:44.260 --> 00:03:46.580
+em algum lugar antes de eu fazer qualquer coisa.
+
+00:03:47.220 --> 00:03:48.760
+Então, esse
+
+00:03:48.760 --> 00:03:50.340
+é o tipo de coisa que a gente
+
+00:03:50.340 --> 00:03:52.520
+tem que começar a ir levando
+
+00:03:52.520 --> 00:03:54.500
+em consideração. Então,
+
+00:03:54.740 --> 00:03:56.420
+o que eu quero dizer com isso?
+
+00:03:56.860 --> 00:03:58.600
+Eu quero dizer o seguinte, vamos
+
+00:03:58.600 --> 00:04:00.740
+imaginar que eu quero
+
+00:04:00.740 --> 00:04:01.360
+realmente
+
+00:04:01.360 --> 00:04:03.940
+fazer isso.
+
+00:04:04.560 --> 00:04:05.560
+Bom, primeiramente,
+
+00:04:06.020 --> 00:04:08.260
+pra eu realizar uma ação no meu sistema,
+
+00:04:08.860 --> 00:04:09.780
+de uma ação
+
+00:04:09.780 --> 00:04:12.200
+que eu vá bater na minha camada de domínio,
+
+00:04:12.600 --> 00:04:13.880
+mas que eu retorne algo
+
+00:04:13.880 --> 00:04:15.280
+pro usuário, de alguma forma,
+
+00:04:15.860 --> 00:04:17.940
+eu tenho algo que depende muito
+
+00:04:17.940 --> 00:04:19.700
+de como que você organiza a sua aplicação,
+
+00:04:20.060 --> 00:04:21.360
+mas eu vou chamar isso aqui
+
+00:04:21.360 --> 00:04:23.100
+de uma camada de aplicação.
+
+00:04:23.100 --> 00:04:26.620
+Não é uma camada focada apenas nas regras de domínio,
+
+00:04:26.920 --> 00:04:31.120
+mas é uma camada onde ela vai orquestrar a entrada de dados,
+
+00:04:31.280 --> 00:04:33.020
+por exemplo, fazer uma nova reserva,
+
+00:04:34.020 --> 00:04:36.400
+aí ela vai pegar esses dados da reserva,
+
+00:04:36.400 --> 00:04:40.080
+vai buscar, vai fazer a operação e vai retornar o resultado.
+
+00:04:40.600 --> 00:04:43.560
+Então, essa camada é uma camada intermediária,
+
+00:04:48.720 --> 00:04:49.260
+é uma camada que orquestra a entrada e a saída de dados aqui para a gente.
+
+00:04:51.900 --> 00:04:52.500
+Então, nesse caso aqui, eu vou chamar isso aqui de application.
+
+00:04:54.980 --> 00:04:55.480
+Poderia ser o nome que você quisesse.
+
+00:04:58.700 --> 00:04:58.780
+Importante é a gente entender o que a gente está falando.
+
+00:05:00.200 --> 00:05:00.900
+A gente está falando do meio de uma aplicação.
+
+00:05:03.420 --> 00:05:05.520
+Então, nesse caso, já que eu sei que, invariavelmente, eu vou ter que trabalhar buscando um usuário
+
+00:05:05.520 --> 00:05:07.080
+e buscando uma propriedade,
+
+00:05:07.520 --> 00:05:08.500
+eu vou fazer o seguinte.
+
+00:05:09.060 --> 00:05:11.320
+Eu vou criar aqui um arquivo de teste
+
+00:05:11.320 --> 00:05:16.440
+chamado de userservice.test.ts.
+
+00:05:17.360 --> 00:05:18.460
+Esse cara aqui,
+
+00:05:19.380 --> 00:05:21.660
+a gente vai ter que começar a pensar
+
+00:05:21.660 --> 00:05:23.200
+em alguns casos de teste.
+
+00:05:23.860 --> 00:05:26.480
+Por exemplo, eu preciso buscar o cara,
+
+00:05:26.660 --> 00:05:27.800
+se o cara não existir.
+
+00:05:29.860 --> 00:05:31.780
+Ah, se eu buscar o cara,
+
+00:05:31.780 --> 00:05:34.780
+eu tenho que retornar ele quando ele existir.
+
+00:05:34.960 --> 00:05:39.340
+Eu preciso ter que salvar ele num banco de dados.
+
+00:05:40.220 --> 00:05:44.140
+Então, a gente começa a ter esses casos que a gente precisa.
+
+00:05:44.780 --> 00:05:47.200
+Então, se eu fosse criar meu teste aqui, por exemplo,
+
+00:05:47.680 --> 00:05:51.540
+como que eu poderia fazer para esse teste ainda ser,
+
+00:05:51.800 --> 00:05:54.260
+como que eu posso dizer, considerado...
+
+00:05:54.260 --> 00:05:55.360
+Deixa eu...
+
+00:05:55.360 --> 00:05:57.020
+Eu renomei errado esse cara aqui, né?
+
+00:05:57.660 --> 00:05:58.400
+Ponto TS.
+
+00:06:01.120 --> 00:06:03.300
+Como que eu posso fazer com que esse teste,
+
+00:06:03.700 --> 00:06:07.020
+que eu não fique fazendo coisas óbvias,
+
+00:06:07.360 --> 00:06:10.520
+mas que ao mesmo tempo eu consiga criar os testes antes
+
+00:06:10.520 --> 00:06:13.000
+para eu saber o que as coisas estão acontecendo, tá?
+
+00:06:13.220 --> 00:06:14.940
+Então eu vou fazer o seguinte, eu vou colocar aqui, ó,
+
+00:06:14.940 --> 00:06:15.380
+user,
+
+00:06:15.660 --> 00:06:19.220
+service, tá?
+
+00:06:19.780 --> 00:06:22.180
+Só para a gente agrupar melhor esses caras aqui.
+
+00:06:24.620 --> 00:06:25.780
+Opa, tá difícil, hein? Para eu agrupar melhor esses caras aqui. Opa, está difícil, hein?
+
+00:06:28.020 --> 00:06:29.580
+Para eu agrupar melhor esses caras.
+
+00:06:29.920 --> 00:06:31.860
+Então, a primeira coisa que eu tenho que pensar é,
+
+00:06:32.400 --> 00:06:36.380
+eu preciso retornar um branco
+
+00:06:36.380 --> 00:06:39.780
+quando um ID que eu passar para buscar o usuário,
+
+00:06:40.160 --> 00:06:41.420
+ele é inválido, certo?
+
+00:06:41.420 --> 00:06:43.380
+Então, eu vou colocar o seguinte, olha só.
+
+00:06:44.580 --> 00:06:46.360
+Deve retornar
+
+00:06:46.360 --> 00:06:48.840
+nu aqui para mim
+
+00:06:48.840 --> 00:06:52.420
+quando
+
+00:06:52.420 --> 00:06:54.700
+um id
+
+00:06:54.700 --> 00:06:58.140
+inválido for passado.
+
+00:06:59.300 --> 00:06:59.360
+Tá?
+
+00:07:00.080 --> 00:07:02.460
+É basicamente isso que a gente tem aqui para hoje.
+
+00:07:03.160 --> 00:07:07.300
+Agora, a questão é, como que eu imagino fazer isso?
+
+00:07:08.180 --> 00:07:10.800
+Como que eu imagino fazer alguma coisa desse tipo?
+
+00:07:11.260 --> 00:07:12.760
+Eu posso fazer alguma coisa assim, né?
+
+00:07:13.420 --> 00:07:18.220
+const user, aí provavelmente eu vou precisar ser um await
+
+00:07:18.220 --> 00:07:21.280
+para buscar realmente em algum lugar isso aí, né?
+
+00:07:21.280 --> 00:07:24.240
+Então eu vou colocar aqui, um user service,
+
+00:07:24.960 --> 00:07:25.700
+ponto find user by id, colocar isso aí, né? Então eu vou colocar aqui, ó, um user service ponto
+
+00:07:25.700 --> 00:07:28.020
+find user by
+
+00:07:28.020 --> 00:07:29.940
+id, onde
+
+00:07:29.940 --> 00:07:31.860
+eu vou passar o id dele aqui, por exemplo,
+
+00:07:32.000 --> 00:07:32.540
+999.
+
+00:07:34.020 --> 00:07:35.880
+Legal? Então, essa é uma
+
+00:07:35.880 --> 00:07:36.900
+forma que eu posso buscar.
+
+00:07:37.800 --> 00:07:39.420
+E aí, o que que eu vou esperar?
+
+00:07:40.380 --> 00:07:41.880
+Expect user to be
+
+00:07:41.880 --> 00:07:43.960
+new. Então, essa é uma forma
+
+00:07:43.960 --> 00:07:45.660
+de eu tentar fazer o meu teste passar aqui pra mim, e eu tô feliz e cont new. Então, essa é uma forma de eu tentar fazer o meu teste
+
+00:07:45.660 --> 00:07:47.200
+passar aqui para mim,
+
+00:07:47.800 --> 00:07:48.940
+e eu estou feliz e contente.
+
+00:07:49.480 --> 00:07:53.400
+Agora, a grande questão aqui, nesse meu caso, é
+
+00:07:53.400 --> 00:07:56.920
+como que esse meu user service,
+
+00:07:57.100 --> 00:07:59.320
+ele vai ser capaz de fazer essa busca?
+
+00:07:59.840 --> 00:08:00.940
+Aonde ele vai buscar?
+
+00:08:01.480 --> 00:08:03.680
+Como é que isso vai funcionar?
+
+00:08:04.180 --> 00:08:09.180
+E aí que vem a grande questão, né, de como é que isso vai funcionar. E aí que vem a grande questão de como a gente pode implementar.
+
+00:08:09.180 --> 00:08:12.280
+Se eu fosse fazer da forma óbvia,
+
+00:08:12.440 --> 00:08:14.860
+que eu não faria isso com testes, tá?
+
+00:08:15.180 --> 00:08:16.560
+Mas eu só estou respondendo aqui.
+
+00:08:17.040 --> 00:08:19.980
+O que eu faria seria basicamente,
+
+00:08:20.120 --> 00:08:21.780
+provavelmente, alguma coisa desse tipo, né?
+
+00:08:21.840 --> 00:08:23.360
+Opa, e eu tenho que colocar, né?
+
+00:08:23.660 --> 00:08:26.820
+const userService é igual a newUserService.
+
+00:08:27.300 --> 00:08:29.660
+E aí eu dou um busca por ID nesse cara aqui.
+
+00:08:30.240 --> 00:08:31.620
+Eu vou fazer da forma óbvia
+
+00:08:31.620 --> 00:08:33.740
+para vocês entenderem o que eu estou querendo dizer,
+
+00:08:34.500 --> 00:08:36.040
+mas depois vocês vão perceberem,
+
+00:08:36.340 --> 00:08:39.020
+percebendo que dependendo do seu nível técnico,
+
+00:08:39.680 --> 00:08:41.220
+isso que eu vou fazer agora aqui
+
+00:08:41.220 --> 00:08:42.260
+seria perder tempo,
+
+00:08:42.600 --> 00:08:45.000
+porque eu sei que a minha implementação
+
+00:08:45.000 --> 00:08:46.320
+não vai ser necessariamente assim.
+
+00:08:46.700 --> 00:08:47.820
+Mas vamos seguir dessa forma.
+
+00:08:48.320 --> 00:08:49.220
+Então eu vou fazer o seguinte,
+
+00:08:49.220 --> 00:08:56.000
+eu vou criar aqui um userservice.ts, certo?
+
+00:08:56.460 --> 00:08:58.360
+E nesse meu userservice.ts,
+
+00:08:58.720 --> 00:09:00.340
+o que eu preciso aqui para mim?
+
+00:09:00.900 --> 00:09:05.400
+Export class user service.
+
+00:09:05.740 --> 00:09:07.160
+Legal?
+
+00:09:08.200 --> 00:09:09.020
+Aí eu tenho essa minha class.
+
+00:09:10.200 --> 00:09:12.000
+Eu tenho aqui um async
+
+00:09:12.000 --> 00:09:13.760
+find user by id.
+
+00:09:14.580 --> 00:09:15.300
+Legal?
+
+00:09:15.960 --> 00:09:18.200
+Onde eu posso retornar no usuário.
+
+00:09:18.820 --> 00:09:19.500
+E agora aqui
+
+00:09:19.500 --> 00:09:21.680
+eu vou retornar o quê?
+
+00:09:22.120 --> 00:09:22.980
+Um usuário
+
+00:09:22.980 --> 00:09:27.520
+com o id 999 retornando no.
+
+00:09:27.860 --> 00:09:29.540
+Como eu passei aqui 999,
+
+00:09:30.120 --> 00:09:32.380
+o que seria a implementação óbvia
+
+00:09:32.380 --> 00:09:34.160
+nesse cara aqui na realidade?
+
+00:09:34.560 --> 00:09:39.020
+Eu poderia retornar no aqui para mim
+
+00:09:39.020 --> 00:09:40.880
+e o meu teste iria passar?
+
+00:09:43.640 --> 00:09:47.000
+Meu teste iria passar se eu rodar simplesmente dessa forma?
+
+00:09:50.000 --> 00:09:56.000
+Por que que ele está bravo aqui com o meu await? Ah, tem essa parada aqui também, né?
+
+00:09:56.000 --> 00:10:01.000
+User, new user service, eu tenho que importar esse cara aqui, né?
+
+00:10:01.000 --> 00:10:05.700
+Import, user service aqui para mim, esse cara aqui está com as Import UserService aqui pra mim.
+
+00:10:06.960 --> 00:10:07.960
+Esse cara aqui tá com
+
+00:10:07.960 --> 00:10:10.020
+async. Eu só não sei porquê
+
+00:10:10.020 --> 00:10:11.600
+que ele tá bravo aqui com o meu await.
+
+00:10:17.180 --> 00:10:18.020
+Cara, eu duro que tá
+
+00:10:18.020 --> 00:10:19.880
+certo, cara. Isso aqui é um
+
+00:10:19.880 --> 00:10:21.980
+an. Não, tá
+
+00:10:21.980 --> 00:10:23.760
+certo mesmo. É um await
+
+00:10:23.760 --> 00:10:28.400
+porque essa minha outra função
+
+00:10:28.400 --> 00:10:30.860
+ela é uma função async
+
+00:10:30.860 --> 00:10:32.340
+de forma geral, né
+
+00:10:32.340 --> 00:10:36.400
+tô comendo bola em algum lugar
+
+00:10:36.400 --> 00:10:38.720
+top, ah, top levels, aqui ó
+
+00:10:38.720 --> 00:10:40.900
+aqui é o top level, então eu tenho que colocar um async
+
+00:10:40.900 --> 00:10:42.780
+aqui, pronto, certo
+
+00:10:42.780 --> 00:10:44.720
+então em tese, se eu rodar
+
+00:10:44.720 --> 00:10:46.100
+esse cara aqui, né se eu Certo? Então, em tese, se eu rodar esse cara aqui, né?
+
+00:10:46.580 --> 00:10:47.600
+Se eu rodar essa switch,
+
+00:10:48.020 --> 00:10:51.080
+em tese ela tem que passar.
+
+00:10:51.740 --> 00:10:52.020
+Certo?
+
+00:10:52.340 --> 00:10:54.420
+Porque foi a parada boba que eu fiz.
+
+00:10:54.580 --> 00:10:57.280
+Eu estou retornando a null aqui para mim.
+
+00:10:57.900 --> 00:11:00.300
+Agora, vamos seguir ainda com um passo pequeno
+
+00:11:00.300 --> 00:11:03.080
+aqui nesse nosso caso, tá?
+
+00:11:03.520 --> 00:11:04.400
+Que vai ser o seguinte.
+
+00:11:06.200 --> 00:11:09.320
+Deixa eu duplicar aqui, daí vai ficar mais fácil para a gente colocar.
+
+00:11:09.780 --> 00:11:10.200
+Olha só.
+
+00:11:10.720 --> 00:11:22.040
+Deve retornar um usuário quando um ID válido for fornecido.
+
+00:11:24.860 --> 00:11:25.000
+Legal? Então eu tenho meu user service, né? for fornecido.
+
+00:11:25.520 --> 00:11:25.980
+Legal?
+
+00:11:27.920 --> 00:11:28.260
+Então eu tenho meu user service,
+
+00:11:29.840 --> 00:11:35.140
+que nesse caso é eu crio meu new user service,
+
+00:11:35.660 --> 00:11:37.160
+e o meu new user service
+
+00:11:37.160 --> 00:11:39.420
+ele vai dar um find user by id.
+
+00:11:39.800 --> 00:11:41.480
+Então eu vou dar um find user by id,
+
+00:11:41.900 --> 00:11:43.880
+onde eu vou passar um usuário
+
+00:11:43.880 --> 00:11:45.120
+que em tese existe aqui para mim, e aí o que eu vou dar um findUserById, onde eu vou passar um usuário que, em tese,
+
+00:11:46.160 --> 00:11:46.660
+existe aqui para mim,
+
+00:11:49.540 --> 00:11:53.660
+e aí o que eu vou esperar aqui no final das contas vai ser expectUser, not to be new,
+
+00:11:54.420 --> 00:11:59.520
+expect o user.id to be 1, nesse nosso caso,
+
+00:12:00.580 --> 00:12:05.580
+e o expectUser.getName, né?
+
+00:12:05.620 --> 00:12:06.400
+Eu vou pegar aqui.
+
+00:12:08.200 --> 00:12:10.000
+Aqui é getId, inclusive.
+
+00:12:12.400 --> 00:12:14.220
+E o getName aqui também são,
+
+00:12:14.320 --> 00:12:15.460
+say, John Doe, por exemplo.
+
+00:12:15.740 --> 00:12:17.720
+Exemplo simples e clássico aqui.
+
+00:12:18.260 --> 00:12:20.200
+Uma outra coisa que eu estou percebendo aqui
+
+00:12:20.200 --> 00:12:21.780
+para mim também que eu não estou gostando
+
+00:12:21.780 --> 00:12:24.620
+é que eu estou tendo que criar
+
+00:12:24.620 --> 00:12:26.040
+esse new user service
+
+00:12:26.040 --> 00:12:28.060
+toda hora aqui. Então, deixa
+
+00:12:28.060 --> 00:12:29.500
+eu só dar uma melhoradinha aqui, ó.
+
+00:12:29.740 --> 00:12:32.200
+Aqui em cima, eu vou dar um let user service
+
+00:12:32.200 --> 00:12:34.140
+e vou declarar que esse cara é do tipo
+
+00:12:34.140 --> 00:12:36.080
+user service. E eu vou
+
+00:12:36.080 --> 00:12:38.080
+fazer também o seguinte, a cada
+
+00:12:38.080 --> 00:12:39.540
+novo teste, tá?
+
+00:12:39.880 --> 00:12:41.720
+Isso tem qualquer switch de teste, tá, galera?
+
+00:12:42.120 --> 00:12:45.720
+Eu vou criar isso aqui, ó. Before each, para cada teste,
+
+00:12:46.260 --> 00:12:48.300
+eu vou criar o meu...
+
+00:12:48.300 --> 00:12:51.120
+Eu vou definir aqui o meu new user service.
+
+00:12:51.500 --> 00:12:53.500
+Então, agora, eu não preciso mais
+
+00:12:53.500 --> 00:12:58.320
+ficar colocando esse cara aqui para mim, tá?
+
+00:12:59.380 --> 00:13:02.200
+E, caras, basicamente é isso aqui, né?
+
+00:13:03.620 --> 00:13:04.720
+Basicamente é isso aqui.
+
+00:13:04.980 --> 00:13:07.600
+Agora, eu tenho o suficiente para fazer, na realidade, o meu é isso aqui, né? Basicamente é isso aqui. Agora eu tenho o suficiente para fazer, na realidade,
+
+00:13:08.120 --> 00:13:09.860
+o meu teste falhar, né?
+
+00:13:10.420 --> 00:13:11.440
+Então o meu teste falhou,
+
+00:13:11.740 --> 00:13:14.800
+porque agora eu já não consigo ter mais esse tipo de resultado
+
+00:13:14.800 --> 00:13:18.040
+e agora a coisa começa a ficar um pouco mais interessante.
+
+00:13:18.640 --> 00:13:19.000
+Por quê?
+
+00:13:19.420 --> 00:13:21.080
+Como que eu vou buscar o usuário?
+
+00:13:21.200 --> 00:13:22.500
+Qual é a regra que eu vou fazer?
+
+00:13:22.660 --> 00:13:25.340
+Então agora eu começo a ter aquele momento de
+
+00:13:25.340 --> 00:13:28.620
+eu preciso pensar melhor em como eu resolvo o meu problema.
+
+00:13:29.160 --> 00:13:32.820
+Uma das coisas que eu percebi, galera, e que eu recomendo sempre você fazer
+
+00:13:32.820 --> 00:13:36.160
+são coisas parecidas com o que eu vou sugerir para você fazer agora.
+
+00:13:36.720 --> 00:13:42.180
+Que é o seguinte, muita gente aqui já tende a ir direto para o banco de dados.
+
+00:13:42.180 --> 00:13:46.300
+Mas percebam, meu objetivo aqui não é testar banco de dados agora.
+
+00:13:46.840 --> 00:13:48.640
+Meu objetivo é testar
+
+00:13:48.640 --> 00:13:50.340
+esse meu user service,
+
+00:13:50.500 --> 00:13:52.440
+garantindo que ele está funcionando
+
+00:13:52.440 --> 00:13:54.720
+da forma como eu estou imaginando.
+
+00:13:55.280 --> 00:13:55.500
+Legal?
+
+00:13:56.040 --> 00:13:58.800
+Como que eu consigo fazer isso?
+
+00:13:59.680 --> 00:14:02.140
+Então, existem algumas abordagens, tá?
+
+00:14:02.420 --> 00:14:03.940
+Uma abordagem, tá?
+
+00:14:04.320 --> 00:14:05.920
+Que é você criar algo fake, um repositagens, tá? Uma abordagem, tá? Que é você criar algo fake,
+
+00:14:06.080 --> 00:14:07.940
+um repositório, né? Que um
+
+00:14:07.940 --> 00:14:10.040
+repositório, na realidade, é
+
+00:14:10.040 --> 00:14:12.100
+um pattern onde você pega
+
+00:14:12.100 --> 00:14:14.080
+um agregado, né? Nesse caso, nosso
+
+00:14:14.080 --> 00:14:15.840
+user faz parte de um agregado,
+
+00:14:16.080 --> 00:14:17.920
+ou seja, essa nossa classe, objeto de valor,
+
+00:14:18.460 --> 00:14:19.840
+e ele vai,
+
+00:14:20.220 --> 00:14:22.180
+né? Pega esse dado, busca
+
+00:14:22.180 --> 00:14:24.120
+esse dado em algum lugar e retorna
+
+00:14:24.120 --> 00:14:26.140
+pra gente esse nosso usuário pronto
+
+00:14:26.140 --> 00:14:27.500
+para a gente poder utilizar.
+
+00:14:28.140 --> 00:14:28.340
+Legal?
+
+00:14:29.880 --> 00:14:32.220
+Normalmente, quando a gente cria um repositório,
+
+00:14:32.480 --> 00:14:34.880
+um local para a gente acessar esses tipos de dados,
+
+00:14:35.580 --> 00:14:38.100
+a gente se conecta em um banco de dados
+
+00:14:38.100 --> 00:14:42.000
+e daí quando a gente começa a se conectar com banco e etc.,
+
+00:14:42.840 --> 00:14:46.000
+o software já sai um pouco desse escopo
+
+00:14:46.640 --> 00:14:49.180
+aqui de testar o nosso user service.
+
+00:14:49.780 --> 00:14:52.140
+Então, nesse momento, eu quero tirar o quê?
+
+00:14:52.680 --> 00:14:55.220
+A complexidade de um banco de dados.
+
+00:14:55.860 --> 00:14:59.620
+Para isso, eu tenho duas formas normalmente básicas.
+
+00:15:00.060 --> 00:15:02.420
+Uma forma é criar um repositório fake,
+
+00:15:02.540 --> 00:15:04.300
+ou seja, uma classe fake,
+
+00:15:04.720 --> 00:15:05.300
+é uma classe fake, tá?
+
+00:15:08.620 --> 00:15:10.180
+É uma classe fake que simula um banco de dados.
+
+00:15:16.640 --> 00:15:17.860
+Uma outra forma que eu posso ter aqui, no final das contas, é trabalhar com mocs, tá? O que é um moc?
+
+00:15:18.560 --> 00:15:26.280
+É um objeto que simula o comportamento que a gente está desejando naquele momento.
+
+00:15:27.040 --> 00:15:28.180
+Então, por exemplo,
+
+00:15:28.580 --> 00:15:32.540
+se eu desejo que quando eu passar o usuário 1,
+
+00:15:33.360 --> 00:15:34.520
+ele me retorne,
+
+00:15:34.780 --> 00:15:36.220
+que o usuário não vai estar em branco,
+
+00:15:36.920 --> 00:15:39.340
+ele me retorne 1 e o nome vai ser John Doe,
+
+00:15:39.720 --> 00:15:40.360
+o que acontece?
+
+00:15:40.920 --> 00:15:44.580
+Eu consigo forçar esse tipo de comportamento
+
+00:15:44.580 --> 00:15:45.760
+para que eu consiga testar o que eu estou precisando forçar esse tipo de comportamento pra que eu consiga
+
+00:15:45.760 --> 00:15:47.600
+testar o que eu tô precisando
+
+00:15:47.600 --> 00:15:49.820
+de uma forma unitária,
+
+00:15:49.900 --> 00:15:51.380
+de uma forma de unidade, porque
+
+00:15:51.380 --> 00:15:53.860
+eu estou isolando, né,
+
+00:15:54.320 --> 00:15:55.740
+esse pedaço da minha aplicação.
+
+00:15:55.880 --> 00:15:58.280
+A gente vai chegar lá. Vamos primeiro,
+
+00:15:58.660 --> 00:16:00.040
+pra gente brincar com essa história,
+
+00:16:00.160 --> 00:16:02.060
+fazer um repositório fake, tá?
+
+00:16:02.500 --> 00:16:04.200
+Esse repositório fake vai simular
+
+00:16:04.200 --> 00:16:06.160
+um banco de dados pra gente poder brincar.
+
+00:16:06.620 --> 00:16:06.980
+Bacana?
+
+00:16:07.460 --> 00:16:10.540
+Como que eu vou fazer esse repositório fake aqui?
+
+00:16:11.060 --> 00:16:12.320
+Eu já vou adiantar,
+
+00:16:12.980 --> 00:16:15.180
+vou criar uma pasta aqui chamada de infrastructure.
+
+00:16:17.620 --> 00:16:20.380
+Eu poderia estar fazendo com um passo um pouco menor,
+
+00:16:20.700 --> 00:16:21.980
+mas para mim é muito óbvio
+
+00:16:21.980 --> 00:16:24.960
+que tudo que a gente vai falar de persistência de dados
+
+00:16:24.960 --> 00:16:26.000
+e coisas desse tipo
+
+00:16:26.000 --> 00:16:27.560
+vai tá numa
+
+00:16:27.560 --> 00:16:30.100
+área de infraestrutura que eu vou separar.
+
+00:16:30.400 --> 00:16:32.280
+Tô seguindo um pouco esses padrões
+
+00:16:32.280 --> 00:16:34.180
+de domain driven design, se você percebeu
+
+00:16:34.180 --> 00:16:36.440
+eu falei em repositório, falei em agregado,
+
+00:16:36.540 --> 00:16:37.940
+objeto de valor, entidades,
+
+00:16:38.280 --> 00:16:40.240
+tá? Mas eu não quero que o curso
+
+00:16:40.240 --> 00:16:42.180
+ele vá pra esse lado, nosso foco é teste.
+
+00:16:42.580 --> 00:16:46.800
+Mas com algumas coisas não dá muito para a gente abstrair.
+
+00:16:47.160 --> 00:16:48.820
+Então eu vou colocar aqui repositories,
+
+00:16:48.820 --> 00:16:56.800
+e aqui dentro eu vou criar um fake user repository.ts.
+
+00:16:57.320 --> 00:17:01.820
+Esse fake user repository vai ser uma classe aqui muito simples.
+
+00:17:02.180 --> 00:17:03.380
+Ele vai ser o quê?
+
+00:17:03.880 --> 00:17:07.580
+Ele vai ser uma classe chamada fake user
+
+00:17:07.580 --> 00:17:09.860
+repository, tá?
+
+00:17:10.480 --> 00:17:11.660
+Essa classe aqui,
+
+00:17:12.380 --> 00:17:13.120
+ela vai ter
+
+00:17:13.120 --> 00:17:15.920
+alguns usuários, private users,
+
+00:17:17.300 --> 00:17:18.200
+aqui pra mim,
+
+00:17:20.660 --> 00:17:21.820
+e eu vou botar ele,
+
+00:17:21.820 --> 00:17:23.320
+e esse user aqui, né?
+
+00:17:23.940 --> 00:17:25.380
+Eu vou importar ele, e esse user aqui, né, eu vou importar ele,
+
+00:17:27.120 --> 00:17:28.280
+e esse user aqui que eu vou colocar,
+
+00:17:30.460 --> 00:17:30.540
+ele vai ser qual aqui no final das contas?
+
+00:17:32.080 --> 00:17:32.560
+Eu vou criar um usuário,
+
+00:17:34.320 --> 00:17:34.760
+ele vai ter o id1 e ser o John Doe,
+
+00:17:37.580 --> 00:17:37.700
+e outro, o Jane Doe, aqui, Jane Smith,
+
+00:17:38.800 --> 00:17:42.240
+só para não dizer que a gente está usando sempre os mesmos nomes.
+
+00:17:42.600 --> 00:17:45.020
+Então aqui, por padrão, quando eu tenho esse repositório,
+
+00:17:45.080 --> 00:17:46.200
+eu já vou ter esses usuários.
+
+00:17:46.980 --> 00:17:48.480
+E aqui, então, eu vou fazer o seguinte,
+
+00:17:48.660 --> 00:17:51.160
+eu vou criar um async, find by id,
+
+00:17:53.240 --> 00:17:55.840
+onde eu vou passar o id, que é uma string,
+
+00:17:56.420 --> 00:17:58.500
+e eu vou retornar aqui no formato de promise,
+
+00:17:58.800 --> 00:18:00.280
+que é um user ou um new,
+
+00:18:01.200 --> 00:18:02.780
+e aqui vamos ver como é que ele vai retornar.
+
+00:18:05.320 --> 00:18:05.760
+Então vai ficar, não preciso dessa forma, né?
+
+00:18:07.600 --> 00:18:09.960
+Tá mais simples. Return this.users.find
+
+00:18:10.600 --> 00:18:11.780
+e aqui eu vou
+
+00:18:11.780 --> 00:18:13.840
+passar o user aqui
+
+00:18:13.840 --> 00:18:14.280
+pra mim.
+
+00:18:16.380 --> 00:18:18.020
+User.getId
+
+00:18:18.020 --> 00:18:20.200
+tem que ser
+
+00:18:20.200 --> 00:18:22.000
+igual o ID do cara
+
+00:18:22.000 --> 00:18:23.740
+ou ele retorna nulo
+
+00:18:23.740 --> 00:18:25.080
+aqui pra mim.
+
+00:18:26.100 --> 00:18:26.340
+Então é basicamente isso.
+
+00:18:28.660 --> 00:18:30.840
+Eu sei que eu tenho dois usuários, quando eu der um find by id passando o usuário, ele vai retornar
+
+00:18:30.840 --> 00:18:32.800
+a classe que eu quero de usuário.
+
+00:18:33.280 --> 00:18:34.780
+E eu vou criar um de save
+
+00:18:34.780 --> 00:18:36.620
+aqui também, porque
+
+00:18:36.620 --> 00:18:38.800
+a gente vai precisar salvar o usuário em algum momento
+
+00:18:38.800 --> 00:18:40.720
+que a gente for criar ele. Então eu vou colocar assim,
+
+00:18:41.100 --> 00:18:42.060
+async save
+
+00:18:42.060 --> 00:18:44.580
+user, do tipo user,
+
+00:18:44.580 --> 00:18:45.540
+Então, eu vou colocar assim, assim que save, user, do tipo user,
+
+00:18:48.600 --> 00:18:48.920
+promise void, disuser.push user.
+
+00:18:52.360 --> 00:18:53.040
+Então, esse cara aqui, galera, ele está simulando o meu banco de dados.
+
+00:18:54.740 --> 00:18:55.500
+No final das contas, é isso aqui.
+
+00:18:59.260 --> 00:19:05.660
+Mas a grande questão, quando a gente cai numa situação como essa, é que para eu fazer esse cara aqui, esse meu user service, de alguma forma,
+
+00:19:06.360 --> 00:19:11.460
+ele precisa ter acesso a esse repositório.
+
+00:19:12.240 --> 00:19:15.240
+Ele precisa ter acesso a esse repositório.
+
+00:19:15.680 --> 00:19:18.240
+Então, o que eu poderia fazer aqui no meu caso?
+
+00:19:18.940 --> 00:19:22.440
+Eu poderia chegar aqui no meu teste e fazer o seguinte,
+
+00:19:22.440 --> 00:19:26.240
+eu vou botar uma opção do meu repositório
+
+00:19:26.240 --> 00:19:34.180
+aqui, fake user repository, e eu vou falar que esse cara é um fake user, tá difícil
+
+00:19:34.180 --> 00:19:49.360
+hein, fake user repository aqui pra mim, ele não achou esse cara, então vamos lá, import fake user repository, aqui, e aqui dentro eu posso passar, né,
+
+00:19:49.720 --> 00:19:53.640
+esse meu user service como o meu fake user repository aqui, ó.
+
+00:19:53.920 --> 00:19:56.260
+Fake user repository aqui dentro.
+
+00:19:56.700 --> 00:19:59.980
+O grande problema é que o meu user service aqui,
+
+00:20:00.520 --> 00:20:04.280
+ele não tem no construtor dele um fake user repository.
+
+00:20:04.960 --> 00:20:05.660
+Concordam comigo?
+
+00:20:06.520 --> 00:20:07.120
+Ele não tem.
+
+00:20:07.660 --> 00:20:09.180
+Então, o que eu vou ter que fazer, provavelmente?
+
+00:20:09.700 --> 00:20:12.840
+Eu vou ter que mudar esse meu cara aqui.
+
+00:20:13.340 --> 00:20:16.500
+Eu não tenho muito para onde escapar agora nesse caso.
+
+00:20:16.940 --> 00:20:19.880
+Então, o que eu vou fazer aqui para mim vai ser o seguinte.
+
+00:20:21.060 --> 00:20:23.140
+Eu vou aqui no meu construtor,
+
+00:20:25.760 --> 00:20:26.120
+certo?
+
+00:20:26.580 --> 00:20:30.340
+Eu vou colocar aqui um private, read only,
+
+00:20:31.100 --> 00:20:33.780
+user repository,
+
+00:20:35.000 --> 00:20:40.220
+e aqui eu vou passar aquele meu fake user repository aqui para mim.
+
+00:20:42.340 --> 00:20:45.740
+E daí, com esse meu fake user repository,
+
+00:20:46.180 --> 00:20:47.700
+eu vou ter acesso a esse cara,
+
+00:20:48.520 --> 00:20:49.980
+né? E uma vez
+
+00:20:49.980 --> 00:20:51.600
+que eu tenho esse cara aqui,
+
+00:20:52.100 --> 00:20:53.300
+aqui o que eu posso fazer?
+
+00:20:53.760 --> 00:20:54.860
+Eu posso dar um return,
+
+00:20:55.580 --> 00:20:57.840
+desponto a user
+
+00:20:57.840 --> 00:20:59.920
+repository find by id.
+
+00:21:00.680 --> 00:21:01.920
+Legal? Então, com
+
+00:21:01.920 --> 00:21:04.160
+isso aqui, galera, olha só que interessante.
+
+00:21:04.900 --> 00:21:05.560
+Em tese
+
+00:21:05.560 --> 00:21:08.720
+eu resolvi esse meu problema
+
+00:21:08.720 --> 00:21:10.760
+certo? deixa eu dar um
+
+00:21:10.760 --> 00:21:11.880
+um
+
+00:21:11.880 --> 00:21:15.340
+um cara aqui pra gente ver
+
+00:21:15.340 --> 00:21:16.640
+deixa eu dar um rodar aqui
+
+00:21:16.640 --> 00:21:21.820
+aqui ele não achou né
+
+00:21:21.820 --> 00:21:23.300
+o user service é igual a new
+
+00:21:23.300 --> 00:21:25.580
+user repository aonde que ele não achou, né, o userService é igual a new userRepository,
+
+00:21:26.960 --> 00:21:29.400
+aonde que ele não achou? Espera um pouquinho,
+
+00:21:32.240 --> 00:21:33.260
+a linha 8.
+
+00:21:35.360 --> 00:21:38.380
+Ah, sim, claro, porque eu tenho o fakeUserRepository aqui,
+
+00:21:38.380 --> 00:21:42.880
+e no meu beforeEach, né, eu preciso definir esse cara, né,
+
+00:21:43.040 --> 00:21:46.000
+claro, fakeUserRep user repository é igual a new
+
+00:21:46.000 --> 00:21:47.380
+fake user repository.
+
+00:21:47.820 --> 00:21:49.520
+Agora eu vou rodar, em tese esse cara
+
+00:21:49.520 --> 00:21:50.720
+tem que funcionar.
+
+00:21:51.920 --> 00:21:53.040
+E não funcionou
+
+00:21:53.040 --> 00:21:55.760
+por outros motivos agora aqui, mas
+
+00:21:55.760 --> 00:21:58.000
+espera um pouquinho, ó. Deve retornar um
+
+00:21:58.000 --> 00:21:59.860
+usuário com id válido se esse
+
+00:21:59.860 --> 00:22:01.300
+cara for fornecido. Então, bom,
+
+00:22:01.760 --> 00:22:03.860
+primeiro teste ele passou, o segundo
+
+00:22:03.860 --> 00:22:05.700
+teste ele ainda tá dando um problema.
+
+00:22:05.840 --> 00:22:06.560
+Vamos dar uma olhada.
+
+00:22:08.780 --> 00:22:09.700
+Olhando aqui,
+
+00:22:11.520 --> 00:22:11.980
+getid
+
+00:22:11.980 --> 00:22:14.140
+tem parênteses
+
+00:22:14.140 --> 00:22:16.060
+aqui para a gente. Vamos rodar de novo.
+
+00:22:18.780 --> 00:22:20.080
+Passou. Então os nossos
+
+00:22:20.080 --> 00:22:21.480
+testes estão funcionando.
+
+00:22:22.120 --> 00:22:24.140
+Mas no próximo vídeo a gente vai
+
+00:22:24.140 --> 00:22:26.160
+falar de um outro problema que eu acredito
+
+00:22:26.160 --> 00:22:28.240
+que você já deva estar vendo claramente aqui
+
+00:22:28.240 --> 00:22:30.080
+mas vamos falar nisso no próximo vídeo
+

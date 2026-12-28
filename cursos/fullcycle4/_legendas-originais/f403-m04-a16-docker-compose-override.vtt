@@ -1,0 +1,706 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá, beleza? Continuamos a passar aqui o nosso curso de Docker para desenvolvimento.
+
+2
+00:00:04.840 --> 00:00:10.000
+Agora nós vamos ver um cenário que é muito comum, principalmente quando você está trabalhando com várias pessoas.
+
+3
+00:00:10.160 --> 00:00:18.760
+Você criou o seu ambiente ali, todo mundo está utilizando, mas aí nasce uma situação específica que você ou que mais algumas pessoas precisam.
+
+4
+00:00:18.760 --> 00:00:25.360
+E aí vem a questão de, ah, eu vou alterar o docker-compose que já está ali,
+
+5
+00:00:29.720 --> 00:00:29.820
+fazendo com que essa necessidade específica se espalhe para todo mundo,
+
+6
+00:00:30.960 --> 00:00:31.600
+isso às vezes pode ser ruim.
+
+7
+00:00:35.420 --> 00:00:36.880
+Então vamos aqui para o código para ver essa situação.
+
+8
+00:00:43.680 --> 00:00:45.780
+Vamos supor que a gente tem aqui nesse docker-compose de dev a exposição de uma porta, por exemplo,
+
+9
+00:00:45.860 --> 00:00:46.600
+para o banco de dados,
+
+10
+00:00:46.760 --> 00:00:48.260
+eu tenho a 3306,
+
+11
+00:00:48.820 --> 00:00:51.840
+e por algum motivo você quer a exposição de mais portas,
+
+12
+00:00:52.700 --> 00:00:56.980
+você quer fazer um bind da 3060,
+
+13
+00:00:57.060 --> 00:00:58.140
+isso aqui é normalmente feito,
+
+14
+00:00:58.720 --> 00:01:03.120
+fazendo o bind para 3306 também.
+
+15
+00:01:03.920 --> 00:01:05.360
+Mas antes já estava
+
+16
+00:01:05.360 --> 00:01:08.180
+no commit dessa forma
+
+17
+00:01:08.180 --> 00:01:09.680
+isso aqui é uma necessidade que você
+
+18
+00:01:09.680 --> 00:01:11.540
+quer testar alguma coisa
+
+19
+00:01:11.540 --> 00:01:13.860
+você não vai fazer essa modificação
+
+20
+00:01:13.860 --> 00:01:15.720
+porque é uma necessidade sua
+
+21
+00:01:15.720 --> 00:01:18.540
+mas como trabalhar com isso?
+
+22
+00:01:18.680 --> 00:01:19.920
+nós podemos criar
+
+23
+00:01:19.920 --> 00:01:21.720
+um outro docker compose
+
+24
+00:01:21.720 --> 00:01:25.820
+quando a gente trabalha com docker-compose
+
+25
+00:01:25.820 --> 00:01:29.680
+quando a gente trabalha com docker-compose nós podemos fazer vários
+
+26
+00:01:29.680 --> 00:01:30.960
+"-f's aqui
+
+27
+00:01:30.960 --> 00:01:36.920
+eu posso passar um "-f do meu watch, do meu docker-compose 1.xpto
+
+28
+00:01:36.920 --> 00:01:40.840
+e etc. então o que o docker-compose vai fazer é ler cada YAML
+
+29
+00:01:40.840 --> 00:01:50.340
+e fazer um merge dessas configurações e aí tem algumas regras envolvendo cada diretiva que está sendo usada ali dentro.
+
+30
+00:01:51.480 --> 00:01:54.940
+Tem regras de precedência, por exemplo, esse que está vindo aqui depois
+
+31
+00:01:54.940 --> 00:01:58.980
+sobrescreve coisas que são iguais nesse aqui.
+
+32
+00:02:00.600 --> 00:02:05.980
+Mas então, eu teria que ficar passando esse outro docker-compose também,
+
+33
+00:02:06.100 --> 00:02:10.460
+"-f", é o tamanho que está ficando esse comando, vai ficar um pouco produtivo.
+
+34
+00:02:10.540 --> 00:02:11.180
+Na verdade, não.
+
+35
+00:02:11.620 --> 00:02:20.340
+A gente pode criar aqui, na raiz, um docker-compose.override.yml.
+
+36
+00:02:21.740 --> 00:02:25.900
+Então, vamos replicar isso aqui pra cá
+
+37
+00:02:25.900 --> 00:02:30.380
+e aí eu vou retirar essa parte
+
+38
+00:02:30.380 --> 00:02:32.240
+daqui, eu só vou manter
+
+39
+00:02:32.240 --> 00:02:33.340
+o banco de dados
+
+40
+00:02:33.340 --> 00:02:36.180
+então fica ali o db
+
+41
+00:02:36.180 --> 00:02:42.380
+vou tirar o phpMyAdmin e esses outros comentários
+
+42
+00:02:42.380 --> 00:02:42.960
+também
+
+43
+00:02:42.960 --> 00:02:45.500
+então aqui eu só quero Vou tirar o phpMyAdmin e esses outros comentários também.
+
+44
+00:02:50.720 --> 00:02:51.400
+Então aqui eu só quero a questão da minha porta.
+
+45
+00:02:53.300 --> 00:02:54.860
+Eu só posso declarar o que eu preciso,
+
+46
+00:02:56.220 --> 00:02:57.340
+que vai ser feito o match depois.
+
+47
+00:03:02.200 --> 00:03:03.200
+Então aqui eu quero a minha 33060, que vale 3306.
+
+48
+00:03:08.100 --> 00:03:12.120
+Para a gente poder realizar o primeiro teste vou pegar esse docker-compose de dev e tirar o dev por enquanto, vou explicar isso aqui
+
+49
+00:03:12.120 --> 00:03:12.960
+beleza
+
+50
+00:03:12.960 --> 00:03:18.080
+então ele tá com o nome convencional que a gente sempre acaba criando os nossos docker-compose
+
+51
+00:03:18.080 --> 00:03:22.940
+e agora eu vou rodar apenas, o docker-compose dá o primeiro só pra ele poder matar
+
+52
+00:03:22.940 --> 00:03:25.720
+o que ele tinha aqui, se tinha alguma coisa.
+
+53
+00:03:26.840 --> 00:03:30.580
+E agora eu vou rodar o up.
+
+54
+00:03:32.820 --> 00:03:33.480
+Para ele poder subir do zero tudo bonitinho ali.
+
+55
+00:03:35.000 --> 00:03:39.000
+Então vamos dar uma olhada aqui no...
+
+56
+00:03:39.900 --> 00:03:40.560
+docker-desktop.
+
+57
+00:03:44.840 --> 00:03:44.860
+Ele tem ali os dois bytes, então significa que a gente conseguiu fazer, né?
+
+58
+00:03:53.500 --> 00:03:53.620
+Se você quiser ver o funcionamento aqui no terminal, roda ali o docker-compose-ps,
+
+59
+00:04:07.720 --> 00:04:11.840
+está aqui as duas portas que foram habilitadas. Então a gente conseguiu fazer essa transformação. override, ele funciona por padrão quando eu tenho um docker compose yaml ou apenas, ele na verdade vê quatro arquivos
+
+60
+00:04:11.840 --> 00:04:15.700
+ele vê se você tem um docker compose
+
+61
+00:04:15.700 --> 00:04:19.320
+yaml ou yhm
+
+62
+00:04:19.320 --> 00:04:23.880
+ou compose yaml ou yhm. Se você
+
+63
+00:04:23.880 --> 00:04:27.740
+tiver algum desses quatro tipos de arquivos aqui,
+
+64
+00:04:27.900 --> 00:04:29.120
+o override vai funcionar.
+
+65
+00:04:29.600 --> 00:04:36.820
+Agora, quando eu coloco um Docker Compose Dev especificado com o "-f",
+
+66
+00:04:36.820 --> 00:04:46.520
+daquela forma, ele considera que você está querendo rodar com o que você quer. Aí a gente tem que fazer exatamente com
+
+67
+00:04:46.520 --> 00:04:52.060
+override ela. Tem que fazer exatamente
+
+68
+00:04:52.060 --> 00:04:52.780
+dessa forma.
+
+69
+00:04:55.840 --> 00:04:59.940
+Eu vou voltar pra cá. Inclusive eu vou falar
+
+70
+00:04:59.940 --> 00:05:03.920
+disso no próximo capítulo, mas já vou adiantar sobre isso. Poxa, mas aí vai ficar menos f
+
+71
+00:05:03.920 --> 00:05:05.820
+e tal. Ok. A gente consegue fazer, mas já vou adiantar sobre isso. Poxa, mas aí vai ficar menos f e tal. Ok. A gente consegue
+
+72
+00:05:05.820 --> 00:05:07.820
+fazer, mas pode não ficar muito
+
+73
+00:05:07.820 --> 00:05:09.980
+produtivo. Aí eu posso colocar aqui
+
+74
+00:05:09.980 --> 00:05:10.580
+docker
+
+75
+00:05:10.580 --> 00:05:12.220
+ou melhor
+
+76
+00:05:12.220 --> 00:05:14.680
+compose file
+
+77
+00:05:14.680 --> 00:05:18.140
+Aí eu coloco aqui o que eu quero
+
+78
+00:05:18.140 --> 00:05:20.120
+o docker compose
+
+79
+00:05:20.120 --> 00:05:21.300
+dev eml
+
+80
+00:05:21.300 --> 00:05:25.800
+dois pontos
+
+81
+00:05:25.800 --> 00:05:28.200
+docker
+
+82
+00:05:28.200 --> 00:05:29.600
+compose
+
+83
+00:05:29.600 --> 00:05:31.980
+override e emul
+
+84
+00:05:31.980 --> 00:05:34.120
+essa variávelzinha
+
+85
+00:05:34.120 --> 00:05:35.880
+aqui eu posso exportar ela
+
+86
+00:05:35.880 --> 00:05:39.840
+e agora, olha só que legal
+
+87
+00:05:39.840 --> 00:05:41.520
+faço docker compose up
+
+88
+00:05:47.440 --> 00:05:50.060
+aí ele já subiu aqui os contenhos.
+
+89
+00:05:52.940 --> 00:05:57.300
+Pra mim, vamos só ver aqui os logs que ele acabou não mostrando.
+
+90
+00:05:58.140 --> 00:06:00.900
+Ou melhor, por isso que eu tava achando estranho.
+
+91
+00:06:02.040 --> 00:06:03.000
+Ele não tinha...
+
+92
+00:06:10.420 --> 00:06:15.120
+Foi nesse aqui que eu fiz o export, né? Então, faço aqui um docker-compose-up, agora sim, porque tinha um outro rodando ali, ele tava tentando
+
+93
+00:06:15.120 --> 00:06:21.140
+subir com a mesma porta e deu rolo, né? Mas veja só, né? Agora eu consigo simplificar,
+
+94
+00:06:21.280 --> 00:06:25.520
+tem várias variáveis pra gente poder fazer essa definição então
+
+95
+00:06:25.520 --> 00:06:27.620
+o comando agora acaba sendo
+
+96
+00:06:27.620 --> 00:06:30.460
+simplificado, eu posso colocar o que eu quiser
+
+97
+00:06:30.460 --> 00:06:31.800
+mas o importante é assim
+
+98
+00:06:31.800 --> 00:06:34.320
+a gente tem uma variedade enorme de combinações
+
+99
+00:06:34.320 --> 00:06:36.020
+pra poder nos ajudar
+
+100
+00:06:36.020 --> 00:06:38.060
+claro que a gente vai manter
+
+101
+00:06:38.060 --> 00:06:40.040
+os nossos arquivos separados aqui, mas então
+
+102
+00:06:40.040 --> 00:06:41.720
+eu posso fazer override, então olha só
+
+103
+00:06:41.720 --> 00:06:43.240
+eu posso fazer override aqui
+
+104
+00:06:43.240 --> 00:06:46.060
+posso colocar também um volume, então olha só eu posso fazer override aqui posso colocar também
+
+105
+00:06:46.060 --> 00:06:48.120
+um volume, então vamos supor que eu quero
+
+106
+00:06:48.120 --> 00:06:50.320
+colocar aqui .doc, mysql
+
+107
+00:06:50.320 --> 00:06:52.240
+dbdeira, vai lá pro
+
+108
+00:06:52.240 --> 00:06:54.660
+varlib
+
+109
+00:06:54.660 --> 00:06:56.000
+mysql, vamos supor
+
+110
+00:06:56.000 --> 00:06:58.000
+meu time não quer habilitar aqui um volume
+
+111
+00:06:58.000 --> 00:07:00.240
+etc, mas eu quero habilitar um volume
+
+112
+00:07:00.240 --> 00:07:02.040
+pra eu poder desenvolver localmente
+
+113
+00:07:02.040 --> 00:07:04.320
+possivelmente o time vai
+
+114
+00:07:04.320 --> 00:07:05.860
+querer um volume, mas às vezes não tem isso.
+
+115
+00:07:05.860 --> 00:07:17.020
+Estou criando situações para a gente poder ver como que funciona. Então, aqui, agora ficou mais simples, faço um down,
+
+116
+00:07:17.460 --> 00:07:22.540
+quando eu fizer um up novamente, inclusive é até bom criar a pastinha, mas que ele vai criar com root aqui.
+
+117
+00:07:22.580 --> 00:07:26.040
+criar a pastinha mais que ele vai criar com root aqui então eu faço um up aqui
+
+118
+00:07:26.040 --> 00:07:28.380
+aí tá aí a pasta de bedeira, né?
+
+119
+00:07:29.260 --> 00:07:31.060
+e como eu falei que tem aquela regra
+
+120
+00:07:31.060 --> 00:07:35.000
+de precedência
+
+121
+00:07:35.000 --> 00:07:37.380
+das coisas
+
+122
+00:07:37.380 --> 00:07:40.520
+se eu tiver um volume
+
+123
+00:07:40.520 --> 00:07:43.160
+apontando aqui pra mesma pasta
+
+124
+00:07:43.160 --> 00:07:46.600
+ele vai sobrescrever. Então,
+
+125
+00:07:47.140 --> 00:07:51.780
+sempre faça um docker compose
+
+126
+00:07:51.780 --> 00:07:55.920
+config, mas se você não estiver usando aquela variável
+
+127
+00:07:55.920 --> 00:07:58.960
+ali do compose, aquela variável que eu criei
+
+128
+00:07:58.960 --> 00:08:01.400
+do compose file,
+
+129
+00:08:04.400 --> 00:08:06.100
+esse comando que eu vou colocar aqui,
+
+130
+00:08:06.200 --> 00:08:07.560
+você tem que fazer com "-f", tá?
+
+131
+00:08:08.900 --> 00:08:10.900
+Vamos supor que se você tem docker1.yaml,
+
+132
+00:08:11.120 --> 00:08:12.680
+docker2.yaml,
+
+133
+00:08:13.240 --> 00:08:13.940
+faça ele,
+
+134
+00:08:14.860 --> 00:08:16.080
+depois acrescente o config.
+
+135
+00:08:16.300 --> 00:08:18.560
+Mas dessa forma aqui, como eu estou no mesmo terminal,
+
+136
+00:08:19.260 --> 00:08:20.040
+apesar que não, né?
+
+137
+00:08:20.520 --> 00:08:23.300
+Eu estou em outro terminal, eu não vou ter a variávelzinha
+
+138
+00:08:23.300 --> 00:08:25.860
+que eu tinha criado antes
+
+139
+00:08:25.860 --> 00:08:28.720
+ela foi definida somente aqui
+
+140
+00:08:28.720 --> 00:08:30.400
+deixa eu só pegar
+
+141
+00:08:30.400 --> 00:08:32.400
+ela foi definida aqui
+
+142
+00:08:32.400 --> 00:08:35.920
+se eu fizer um echo dela aqui
+
+143
+00:08:41.920 --> 00:08:43.040
+não tem nada?
+
+144
+00:08:43.320 --> 00:08:44.660
+então eu teria que fazer aqui
+
+145
+00:08:44.660 --> 00:08:48.660
+docker compose menos f, aí eu aponto
+
+146
+00:08:48.660 --> 00:08:52.980
+pro de dev, depois menos f de novo, depois
+
+147
+00:08:52.980 --> 00:08:57.160
+pro override, aí eu faço o config. Ele vai devolver
+
+148
+00:08:57.160 --> 00:09:00.420
+qual vai ser a configuração que ele vai rodar.
+
+149
+00:09:00.720 --> 00:09:04.860
+Então olha só, ele vai acrescentar ali a questão do volume, né?
+
+150
+00:09:04.860 --> 00:09:05.980
+Então às vezes você pode estar
+
+151
+00:09:05.980 --> 00:09:07.520
+tendo informações
+
+152
+00:09:07.520 --> 00:09:09.600
+que vão ser
+
+153
+00:09:09.600 --> 00:09:12.240
+parecidas em termos
+
+154
+00:09:12.240 --> 00:09:14.080
+de porta e volume, variáveis
+
+155
+00:09:14.080 --> 00:09:15.400
+de ambiente também em outro lugar.
+
+156
+00:09:16.020 --> 00:09:18.120
+Você pode ter um comportamento inesperado.
+
+157
+00:09:18.200 --> 00:09:20.020
+Lembrar sempre, quem está depois do override
+
+158
+00:09:20.020 --> 00:09:22.240
+sobrescreve o que está antes. Se eu estiver passando
+
+159
+00:09:22.240 --> 00:09:26.320
+algo depois do override, esse cara sobrescreve o que está antes. Se eu estiver passando algo depois do override, esse cara sobrescreve também e dependendo
+
+160
+00:09:26.320 --> 00:09:28.300
+do que você estiver fazendo, pode haver algum
+
+161
+00:09:28.300 --> 00:09:30.240
+conflito. São várias
+
+162
+00:09:30.240 --> 00:09:32.360
+regrinhas ao longo das
+
+163
+00:09:32.360 --> 00:09:33.960
+diretivas aqui.
+
+164
+00:09:35.540 --> 00:09:36.480
+Mas se a gente
+
+165
+00:09:36.480 --> 00:09:38.160
+tivesse com aquela variável
+
+166
+00:09:38.160 --> 00:09:40.220
+aqui também, que dá para fazer com que o VS Code
+
+167
+00:09:40.220 --> 00:09:42.460
+sempre coloque ela aqui nos terminais,
+
+168
+00:09:43.080 --> 00:09:44.040
+você pode fazer apenas
+
+169
+00:09:44.040 --> 00:09:45.900
+docker-compose-config
+
+170
+00:09:45.900 --> 00:09:47.880
+pra ver como que vai ficar também, esse comando
+
+171
+00:09:47.880 --> 00:09:49.900
+eu vou passar no próximo capítulo
+
+172
+00:09:49.900 --> 00:09:52.240
+mas o override é uma ótima alternativa
+
+173
+00:09:52.240 --> 00:09:53.860
+pra você não ficar mudando o seu ambiente
+
+174
+00:09:53.860 --> 00:09:56.000
+porque isso é muito ruim, né? Maravilha, pessoal
+
+175
+00:09:56.000 --> 00:09:58.240
+então, vamos seguir a nossa saga, é isso aí
+
+176
+00:09:58.240 --> 00:09:59.160
+e até a próxima
+

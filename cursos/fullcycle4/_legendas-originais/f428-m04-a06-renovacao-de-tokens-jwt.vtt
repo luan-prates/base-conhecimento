@@ -1,0 +1,938 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.220
+Vamos falar agora sobre renovação de tokens JWT.
+
+2
+00:00:03.820 --> 00:00:06.440
+Na última aula nós falamos sobre expiração.
+
+3
+00:00:06.700 --> 00:00:11.620
+Vimos que em um cenário mais comum, um token JWT vai ter uma expiração,
+
+4
+00:00:11.680 --> 00:00:14.240
+uma expiração pequena para que a gente tenha mais segurança.
+
+5
+00:00:14.400 --> 00:00:20.320
+Se um atacante conseguir capturar o token, ele não vai conseguir usá-lo durante muito tempo.
+
+6
+00:00:20.440 --> 00:00:24.680
+Ou talvez quando ele capturou, o token já tenha sido expirado.
+
+7
+00:00:24.680 --> 00:00:28.000
+Mas o que acontece com o cliente idôneo que está
+
+8
+00:00:28.000 --> 00:00:32.260
+fazendo a comunicação, é que uma vez que o token
+
+9
+00:00:32.260 --> 00:00:35.900
+expirou, ele vai ter que fazer o login novamente? Não, nós podemos fazer a operação de
+
+10
+00:00:35.900 --> 00:00:39.880
+renovação desse token, ou nós podemos chamar isso também
+
+11
+00:00:39.880 --> 00:00:41.740
+de refresh token.
+
+12
+00:00:44.260 --> 00:00:46.240
+A gente está escrevendo aqui, né? RefreshToken. Na verdade, eu estou até escrevendo aqui, né?
+
+13
+00:00:47.140 --> 00:00:47.740
+RefreshToken.
+
+14
+00:00:48.920 --> 00:00:51.800
+Que é a geração de um novo token
+
+15
+00:00:51.800 --> 00:00:54.660
+para que a gente tenha mais tempo de expiração
+
+16
+00:00:54.660 --> 00:00:57.980
+para poder continuar utilizando a API.
+
+17
+00:00:58.660 --> 00:01:00.760
+Então, vamos modelar como que seria
+
+18
+00:01:00.760 --> 00:01:04.500
+a requisição.
+
+19
+00:01:04.500 --> 00:01:07.500
+Como que seria a requisição?
+
+20
+00:01:18.060 --> 00:01:18.760
+Vou ter um post para http://localhost na porta 3000, refresh token, ou qualquer nome que a gente quiser.
+
+21
+00:01:23.280 --> 00:01:26.040
+Aí nós podemos passar o token de acesso como referência. Posso passar dessa forma.
+
+22
+00:01:27.720 --> 00:01:30.620
+Ou pode-se passar
+
+23
+00:01:30.620 --> 00:01:34.660
+no Borrow também.
+
+24
+00:01:35.240 --> 00:01:37.160
+E aqui já vai uma dica muito importante.
+
+25
+00:01:43.020 --> 00:01:45.440
+Em ambiente de desenvolvimento
+
+26
+00:01:45.440 --> 00:01:47.920
+Usamos o HTTP, não tem problema nenhum
+
+27
+00:01:47.920 --> 00:01:48.980
+Mas em produção
+
+28
+00:01:48.980 --> 00:01:51.820
+O HTTPS é padrão
+
+29
+00:01:51.820 --> 00:01:52.980
+Porque senão
+
+30
+00:01:52.980 --> 00:01:55.080
+Todo
+
+31
+00:01:55.080 --> 00:01:57.400
+Todo o texto aqui do HTTP
+
+32
+00:01:57.400 --> 00:01:58.860
+Ele é
+
+33
+00:01:58.860 --> 00:02:01.640
+Interceptado e visto por qualquer
+
+34
+00:02:01.640 --> 00:02:03.620
+Atacante no meio
+
+35
+00:02:03.620 --> 00:02:06.140
+Fazendo o ataque em Man in the Mirror.
+
+36
+00:02:07.200 --> 00:02:11.840
+E aí a gente está, de fato, lascado, podemos dizer assim.
+
+37
+00:02:12.940 --> 00:02:17.800
+Então sempre usar HTTPS, mas eu posso usar o token dessa forma ou dessa forma.
+
+38
+00:02:19.200 --> 00:02:22.900
+Você já entendeu a questão, mas aqui tem um problema,
+
+39
+00:02:23.040 --> 00:02:29.800
+que às vezes alguns sistemas podem usar e é um risco, tudo é questão de risco.
+
+40
+00:02:29.800 --> 00:02:47.180
+A gente pode falar assim que na vida você faz as suas escolhas com base nos riscos, você faz uma aquisição, uma escolha, uma decisão com base no risco de você se prejudicar.
+
+41
+00:02:47.640 --> 00:02:52.800
+E aqui no caso do sistema, com o JWT, vai ser a mesma coisa.
+
+42
+00:02:53.800 --> 00:03:02.960
+Se nós estivermos utilizando o token de acesso para que ele seja o escopo da renovação,
+
+43
+00:03:03.240 --> 00:03:08.000
+então imaginando que esse token tem o tempo de expiração que a gente determinou, 5 minutos,
+
+44
+00:03:08.000 --> 00:03:11.000
+e pegando o caso de um front-end,
+
+45
+00:03:11.000 --> 00:03:14.760
+o front-end não vai poder esperar
+
+46
+00:03:14.760 --> 00:03:19.500
+os 5 minutos para poder fazer a renovação.
+
+47
+00:03:19.500 --> 00:03:28.080
+Ele vai ter que fazer a renovação seria pelo menos importante no 4 minutos e 30, para ele ter 30 segundos para poder
+
+48
+00:03:28.080 --> 00:03:32.080
+fazer essa renovação. Aí sim
+
+49
+00:03:32.080 --> 00:03:35.960
+ele pode fazer a operação, renovar
+
+50
+00:03:35.960 --> 00:03:39.980
+eu tenho mais 5 minutos de novo, então antes do tempo
+
+51
+00:03:39.980 --> 00:03:44.180
+de expiração eu faço essa renovação. Mas veja só, se eu tenho um sistema
+
+52
+00:03:44.180 --> 00:03:45.540
+e eu quero manter o usuário de expiração eu faço essa renovação, mas veja só se eu tenho um sistema e
+
+53
+00:03:45.540 --> 00:03:47.580
+eu quero manter o usuário
+
+54
+00:03:47.580 --> 00:03:49.460
+mais tempo logado
+
+55
+00:03:49.460 --> 00:03:51.420
+aqui eu não consigo
+
+56
+00:03:51.420 --> 00:03:53.960
+porque se o usuário
+
+57
+00:03:53.960 --> 00:03:54.700
+passar
+
+58
+00:03:54.700 --> 00:03:58.060
+na verdade ele pode até deixar a aba
+
+59
+00:03:58.060 --> 00:04:00.020
+aberta, mas se ele fechou a aba
+
+60
+00:04:00.020 --> 00:04:01.040
+ali do browser
+
+61
+00:04:01.040 --> 00:04:03.780
+e ficou 10 minutos fora
+
+62
+00:04:03.780 --> 00:04:05.920
+quando ele voltar novamente, ele tem que fazer o login
+
+63
+00:04:05.920 --> 00:04:07.820
+às vezes pode ser o cenário
+
+64
+00:04:07.820 --> 00:04:08.900
+mas também
+
+65
+00:04:08.900 --> 00:04:14.060
+isso aqui envolve mais o risco
+
+66
+00:04:14.060 --> 00:04:15.860
+que se você está usando o token
+
+67
+00:04:15.860 --> 00:04:18.280
+de acesso para ele ser o escopo da renovação
+
+68
+00:04:18.280 --> 00:04:20.240
+então se um atacante
+
+69
+00:04:20.240 --> 00:04:21.820
+capturar o access token
+
+70
+00:04:21.820 --> 00:04:23.300
+ele pode renovar isso
+
+71
+00:04:23.300 --> 00:04:28.680
+indefinidamente, veja só a gente está trabalhando de forma totalmente stateless.
+
+72
+00:04:30.060 --> 00:04:31.640
+Eu não estou armazenando esse token em lugar nenhum.
+
+73
+00:04:33.320 --> 00:04:34.960
+Então, como que eu bloqueio esse cara?
+
+74
+00:04:36.720 --> 00:04:39.040
+Uma vez que eu tenho ali a minha chave secreta,
+
+75
+00:04:39.040 --> 00:04:44.040
+só se eu mudasse essa chave secreta ou bloqueasse o usuário
+
+76
+00:04:44.880 --> 00:04:47.120
+para poder estancar a sangria.
+
+77
+00:04:47.220 --> 00:04:48.800
+Então, percebe o que é a questão do risco?
+
+78
+00:04:49.600 --> 00:04:50.760
+É isso que eu quero esclarecer.
+
+79
+00:04:50.920 --> 00:04:57.540
+Eu posso ter um cenário que eu posso usar o próprio token de acesso para ele ir fazendo a renovação,
+
+80
+00:04:57.660 --> 00:05:01.180
+mas desde que você saiba das questões que vão ter.
+
+81
+00:05:01.260 --> 00:05:02.580
+Não tem nada de errado nisso.
+
+82
+00:05:02.860 --> 00:05:07.580
+Mas o que normalmente vai acontecer é que na hora que eu faço
+
+83
+00:05:07.580 --> 00:05:12.320
+aqui o meu login, eu tenho o token de acesso
+
+84
+00:05:12.320 --> 00:05:15.960
+que tem um tempo de vida um pouco menor e
+
+85
+00:05:15.960 --> 00:05:20.420
+o refresh token, que vai ser um outro token JWT, que vai ter um tempo
+
+86
+00:05:20.420 --> 00:05:23.300
+de vida maior, que esse sim vai ser usado somente
+
+87
+00:05:23.300 --> 00:05:27.100
+para a operação de refresh token.
+
+88
+00:05:28.940 --> 00:05:32.360
+Porque aí, fazendo essa separação, se um atacante
+
+89
+00:05:32.360 --> 00:05:36.140
+pegar o token de acesso, ele não vai
+
+90
+00:05:36.140 --> 00:05:39.960
+conseguir renovar, ele vai ficar ali só até o tempo de expiração, se já não tiver
+
+91
+00:05:39.960 --> 00:05:44.200
+expirado. E aí, esse refresh token, nós fazemos uma proteção maior
+
+92
+00:05:44.200 --> 00:05:48.060
+nele. Podemos até fazer uma lista desses tokens
+
+93
+00:05:48.060 --> 00:05:52.040
+quando o usuário fizer um logout, eu coloco ele numa lista
+
+94
+00:05:52.040 --> 00:05:55.800
+de tokens que não podem ser utilizados, mas para poder fazer a renovação
+
+95
+00:05:55.800 --> 00:05:59.420
+e tem várias outras estratégias para permitir a renovação.
+
+96
+00:06:00.000 --> 00:06:04.080
+Então essa separação entre token de acesso e Refresh Token
+
+97
+00:06:04.080 --> 00:06:07.720
+traz mais segurança para as nossas aplicações.
+
+98
+00:06:08.360 --> 00:06:10.460
+Então vamos fazer aqui a implementação disso.
+
+99
+00:06:11.060 --> 00:06:11.760
+Como que vai ser?
+
+100
+00:06:13.900 --> 00:06:16.360
+Será que eu deixei esses comentários aqui, né?
+
+101
+00:06:16.720 --> 00:06:18.080
+A gente falando até de vida.
+
+102
+00:06:19.520 --> 00:06:25.800
+Eu vou fazer aqui a duplicação desse generate accessoken, já que a gente já tem esse código.
+
+103
+00:06:26.920 --> 00:06:28.860
+Então, eu tenho o Refresh Token.
+
+104
+00:06:30.100 --> 00:06:32.000
+Agora fica mais fácil, porque a gente já tem o código.
+
+105
+00:06:33.900 --> 00:06:41.280
+Então, o Refresh Token pode ter também no payload as informações idênticas do Access Token
+
+106
+00:06:41.280 --> 00:06:43.400
+e pode ter outras informações pertinentes.
+
+107
+00:06:43.560 --> 00:06:46.540
+Aí é você que escolhe com base na sua necessidade.
+
+108
+00:06:47.160 --> 00:06:50.520
+Também nós vamos usar uma chave secreta.
+
+109
+00:06:50.740 --> 00:06:54.720
+Eu posso criar uma chave secreta diferente para o Refresh Token
+
+110
+00:06:54.720 --> 00:06:58.540
+e outra para o Access Token também, uma outra forma de trabalhar.
+
+111
+00:06:58.960 --> 00:07:02.820
+Mas o tempo de expiração agora, nós temos que ter ciência
+
+112
+00:07:02.820 --> 00:07:30.120
+que é diferente para os dois. Então aqui eu vou ter o JWT access token expired in e o refresh token expired in. Aqui eu posso colocar, por exemplo, 10 horas, 7 dias ou algo que eu quiser.
+
+113
+00:07:30.860 --> 00:07:35.940
+E isso aqui que vamos considerar que em uma aplicação convencional com sessão em cookie
+
+114
+00:07:35.940 --> 00:07:41.000
+que mantém ali o tempo de vida do cookie, o tempo de vida do Refresh Token
+
+115
+00:07:41.000 --> 00:07:46.060
+que vai garantir que a gente tenha renovação desse token sempre.
+
+116
+00:07:46.060 --> 00:07:51.280
+E aí quando eu renovo também vem o par, eu gero também o novo RefreshToken que a
+
+117
+00:07:51.280 --> 00:07:53.500
+gente vai ver daqui a pouco.
+
+118
+00:07:53.500 --> 00:08:15.620
+Então está aqui o RefreshToken, aí o que eu for gerar aqui, eu vou falar que eu tenho um access token, que é uma string, e refresh token, também que é uma string.
+
+119
+00:08:30.380 --> 00:08:33.320
+aqui o meu accessToken e o meu refreshToken, que a diferença exatamente vai ser o tempo de vida entre eles, né?
+
+120
+00:08:33.320 --> 00:08:37.140
+E que eu passo o usuário também da mesma forma.
+
+121
+00:08:37.140 --> 00:08:46.780
+Então, no final das contas, a gente retorna accessToken, vai ser o accessToken, e o refreshToken vai ser o refresh token, refresh token vai ser o refresh token.
+
+122
+00:08:48.320 --> 00:08:50.900
+Ótimo. Então, já fizemos
+
+123
+00:08:50.900 --> 00:08:55.820
+essa parte aqui, tudo ok. Então, agora,
+
+124
+00:08:56.140 --> 00:08:59.880
+deixa eu ver se eu estou rodando a minha aplicação, quando eu fizer o login,
+
+125
+00:09:03.880 --> 00:09:05.360
+o que que faltou?
+
+126
+00:09:06.020 --> 00:09:07.200
+Ah, já sei
+
+127
+00:09:07.200 --> 00:09:09.840
+Eu me apressei aqui, né?
+
+128
+00:09:13.800 --> 00:09:16.480
+Aqui vai ser isso
+
+129
+00:09:16.480 --> 00:09:19.540
+E aqui vai ser isso
+
+130
+00:09:19.540 --> 00:09:20.760
+Porque eu não dei o nome da variável
+
+131
+00:09:20.760 --> 00:09:24.720
+Aí o valor ficou indefinido ali
+
+132
+00:09:24.720 --> 00:09:49.000
+E a biblioteca fez a validação. É importante também a biblioteca fazer essa validação, se passa um tempo de expira eu posso retornar apenas esses tokens.
+
+133
+00:09:49.000 --> 00:09:54.280
+Então, fazendo login novamente, estão aí os meus dois tokens.
+
+134
+00:09:54.280 --> 00:10:05.360
+Então pegando aqui o refreshToken, por algum motivo, acho que eu colei, abriu alguma coisa que não devia aqui da Microsoft,
+
+135
+00:10:05.360 --> 00:10:09.400
+mas olha só, aqui ele tem um tempo
+
+136
+00:10:09.400 --> 00:10:12.540
+bem maior
+
+137
+00:10:12.540 --> 00:10:18.720
+porque o outro é só um minuto.
+
+138
+00:10:18.720 --> 00:10:20.120
+Então como que seria
+
+139
+00:10:20.120 --> 00:10:25.900
+essa operação de RefreshToken. Primeiro,
+
+140
+00:10:25.900 --> 00:10:31.240
+vamos fazer a verificação do RefreshToken, então vou criar um outro método estático
+
+141
+00:10:31.240 --> 00:10:32.200
+aqui.
+
+142
+00:10:32.200 --> 00:10:36.560
+Então, Verify
+
+143
+00:10:36.560 --> 00:10:40.300
+RefreshToken
+
+144
+00:10:40.300 --> 00:10:43.440
+eu coloquei...
+
+145
+00:10:43.440 --> 00:10:48.000
+Ah, está certo. Então eu passo aqui,
+
+146
+00:10:48.000 --> 00:10:52.000
+até coloquei esse sub, depois a gente vai falar disso.
+
+147
+00:10:52.000 --> 00:10:54.000
+Deixa eu tirar esse sub daqui,
+
+148
+00:10:54.000 --> 00:10:58.000
+esse sub a gente nem tem ele ainda no momento.
+
+149
+00:10:58.000 --> 00:11:02.000
+Então aqui eu só passo o token,
+
+150
+00:11:02.000 --> 00:11:07.880
+mas depois a gente pode já fazer a separação de uma chave secreta, isso pode trazer mais segurança também,
+
+151
+00:11:08.320 --> 00:11:46.040
+então o método já organiza isso aqui para a gente. Então agora, vamos fazer, eu posso fazer aqui um async refresh token recebendo o refresh token, se eu colocar, vou colocar somente token aqui, Acho que é bom colocar refresh token. Exatamente em Zip.
+
+152
+00:11:46.420 --> 00:11:50.800
+Aqui eu estou recebendo o refresh token.
+
+153
+00:11:52.800 --> 00:11:54.960
+Aí nós podemos fazer a verificação.
+
+154
+00:11:55.760 --> 00:11:59.140
+Então, eu vou colocar um try catch
+
+155
+00:11:59.140 --> 00:12:02.480
+para fazer o authentication service
+
+156
+00:12:02.480 --> 00:12:06.300
+e verificar refresh token passando FreshToken.
+
+157
+00:12:07.760 --> 00:12:10.340
+A gente já sabe que isso aqui retorna o payload.
+
+158
+00:12:12.660 --> 00:12:13.380
+Beleza.
+
+159
+00:12:14.700 --> 00:12:19.720
+Então, se não der erro, a gente pode até fazer uma consulta do usuário.
+
+160
+00:12:19.720 --> 00:12:26.500
+Vai, sei lá, que o usuário não existe, foi desativado ou algo do tipo.
+
+161
+00:12:26.720 --> 00:12:29.080
+Eu posso fazer aqui um find one, where.
+
+162
+00:12:32.280 --> 00:12:35.200
+Aqui eu não tenho o ID dele, a gente vai falar disso depois.
+
+163
+00:12:35.440 --> 00:12:38.980
+Eu vou deixar essa consulta aqui comentada.
+
+164
+00:12:42.200 --> 00:12:49.680
+Se eu não tiver o usuário, aí eu posso até lançar um erro aqui de not found, vou colocar só para que a gente não esqueça.
+
+165
+00:12:50.600 --> 00:12:52.620
+Beleza, isso aqui eu vou deixar comentado.
+
+166
+00:12:54.140 --> 00:12:54.480
+Certo?
+
+167
+00:12:55.680 --> 00:12:59.420
+Então quando eu estou fazendo refresh token, eu gero essa nova duplinha aqui de novo.
+
+168
+00:12:59.420 --> 00:13:05.300
+Então eu vou copiar esse trecho para cá.
+
+169
+00:13:05.820 --> 00:13:07.760
+Aí aqui eu coloco catch, error.
+
+170
+00:13:07.760 --> 00:13:12.760
+Se acontecer aqui, vai ser um...
+
+171
+00:13:14.300 --> 00:13:16.080
+Vou pegar aqui, errors.
+
+172
+00:13:21.160 --> 00:13:22.080
+Invalid.
+
+173
+00:13:26.800 --> 00:13:29.520
+Refresh token. Aí aqui, refresh token aqui refresh token
+
+174
+00:13:29.520 --> 00:13:33.060
+e aqui refresh token
+
+175
+00:13:33.060 --> 00:13:39.120
+aí eu posso passar
+
+176
+00:13:39.120 --> 00:13:41.660
+aqui esse erro
+
+177
+00:13:41.660 --> 00:13:44.500
+e aconteceu um erro ali
+
+178
+00:13:44.500 --> 00:13:48.240
+eu passo a causa dele para poder...
+
+179
+00:13:50.240 --> 00:14:00.780
+na verdade aqui é ele só, é o e, e eu tenho que importar isso aqui. Aqui eu não tenho usuário,
+
+180
+00:14:00.780 --> 00:14:07.720
+poderia pelo menos consultar o usuário por e-mail, né? Vou fazer isso aqui, senão vai quebrar aqui os dois métodos.
+
+181
+00:14:08.260 --> 00:14:10.000
+Vamos deixar aqui por enquanto por e-mail.
+
+182
+00:14:14.540 --> 00:14:16.620
+Melhor, payload e-mail.
+
+183
+00:14:19.980 --> 00:14:20.460
+Ok.
+
+184
+00:14:20.960 --> 00:14:22.780
+Agora aqui o problema é o nome, né?
+
+185
+00:14:23.060 --> 00:14:25.600
+Da variável, porque...
+
+186
+00:14:25.600 --> 00:14:32.600
+eu vou colocar assim, doRefreshToken...
+
+187
+00:14:34.320 --> 00:14:36.120
+aí aqui é...
+
+188
+00:14:36.120 --> 00:14:41.800
+new, vou colocar assim, new, aqui new aqui para não ter colisão de variável...
+
+189
+00:14:41.800 --> 00:14:44.300
+aí pronto, aqui eu passei o usuário.
+
+190
+00:14:44.300 --> 00:14:47.200
+Ele está falando que pode não existir, porque o findOne pode retornar
+
+191
+00:14:47.200 --> 00:14:52.280
+no. Então aqui vem o new access token,
+
+192
+00:14:52.720 --> 00:14:53.680
+new refresh token.
+
+193
+00:14:57.040 --> 00:14:59.880
+Ok, o método foi pequeno, mas
+
+194
+00:14:59.880 --> 00:15:03.640
+deu um certo trabalhinho para poder criar. Então agora aqui
+
+195
+00:15:03.640 --> 00:15:06.660
+eu faço um app post
+
+196
+00:15:06.660 --> 00:15:10.060
+barra refresh
+
+197
+00:15:10.060 --> 00:15:11.800
+traz token.
+
+198
+00:15:15.800 --> 00:15:17.660
+Posso até copiar isso aqui, na verdade.
+
+199
+00:15:32.740 --> 00:15:34.340
+Aqui eu já tenho o meu authentication service, e aí a questão é como que eu vou passar esse token.
+
+200
+00:15:42.800 --> 00:15:43.720
+Eu posso deixar de várias formas, posso passar no authorization, ou posso passar no BORI.
+
+201
+00:15:51.720 --> 00:16:05.240
+Tanto faz, você vai pegar aplicações que têm essa variedade. Vamos fazer de forma diversa porque acho que vai ficar melhor, porque a gente pode ir entendendo variações de como as coisas vão acontecer. Então a gente pode colocar assim, olha só.
+
+202
+00:16:06.040 --> 00:16:12.880
+Token vai ser igual, posso pegar de hackbore.token
+
+203
+00:16:12.880 --> 00:16:23.840
+ou de hackheadersauthorization, interrogação, replace,
+
+204
+00:16:23.840 --> 00:16:32.720
+aí eu coloco aquele barrier espaço mais vazio. Vai ser de uma forma ou de outra.
+
+205
+00:16:32.720 --> 00:16:52.420
+Nós podemos já fazer aquela verificação aqui com next, fazendo um new token not provided, já fizemos isso, agora fica mais fácil, retorno aqui para não continuar o processamento.
+
+206
+00:16:53.200 --> 00:17:01.840
+Beleza. Então agora eu peguei o meu serviço de autenticação, faço um do refresh token, passando o meu token.
+
+207
+00:17:02.580 --> 00:17:27.760
+Posso até chamar ele aqui de freshToken. E aí a mesma história, ele gero aqui os meus dois tokens, agora eu posso passar
+
+208
+00:17:27.760 --> 00:17:34.760
+esse camaradinha aqui,
+
+209
+00:17:35.720 --> 00:17:38.520
+aqui primeiro. Vamos passar no
+
+210
+00:17:38.520 --> 00:17:42.040
+authorization barrier.
+
+211
+00:17:42.040 --> 00:17:45.040
+Consegui gerar uma nova turminha.
+
+212
+00:17:48.680 --> 00:17:50.140
+Então aqui, como ele tem um tempo de vida grande, eu não preciso me preocupar.
+
+213
+00:17:52.500 --> 00:17:56.360
+Application JSON. Aí a gente definiu ele como
+
+214
+00:17:56.360 --> 00:18:00.380
+foi como
+
+215
+00:18:00.380 --> 00:18:04.120
+token, né? Aqui seria interessante, na verdade,
+
+216
+00:18:04.120 --> 00:18:07.000
+colocar refresh token.
+
+217
+00:18:09.800 --> 00:18:14.840
+Então eu passo aqui, refresh token, mais o valor.
+
+218
+00:18:15.500 --> 00:18:17.420
+Não tem problema nenhum passar isso aqui no borrower.
+
+219
+00:18:19.360 --> 00:18:22.640
+Aqui é a operação, eu não tenho mais nada para passar, eu passo o próprio token.
+
+220
+00:18:23.800 --> 00:18:29.000
+Uma vez que você está usando o HTTPS, está seguro, porque toda a comunicação é criptografada.
+
+221
+00:18:29.000 --> 00:18:31.000
+Então eu tenho aqui a nova geração.
+
+222
+00:18:31.000 --> 00:18:50.520
+Então você tem lá o seu front-end, passa-se, você tem ali um minuto aqui no caso, 5 minutos, quatro minutos, quatro minutos e trinta, você pega o Refresh Token e reúsa para poder renovar.
+
+223
+00:18:50.720 --> 00:18:54.780
+Aí vem uma nova dupla, você armazena, a gente vai conversar sobre isso ainda,
+
+224
+00:18:55.460 --> 00:18:57.720
+mas o CERN é exatamente esse.
+
+225
+00:18:57.720 --> 00:19:01.640
+Então, isso aqui é muito esclarecedor para entender como que é a dinâmica,
+
+226
+00:19:02.160 --> 00:19:05.800
+porque nós temos que manter uma experiência legal para o usuário,
+
+227
+00:19:06.460 --> 00:19:10.780
+para que ele continue autenticado, sem ter que fazer o login novamente.
+
+228
+00:19:11.060 --> 00:19:13.220
+Pode ser que alguma aplicação muito específica,
+
+229
+00:19:13.720 --> 00:19:16.440
+você não queira fazer esse refresh token, mas é assim que a gente faz.
+
+230
+00:19:16.440 --> 00:19:20.560
+A questão depois vai ser o armazenamento e como a gente vai lidar com isso.
+
+231
+00:19:20.680 --> 00:19:24.800
+O armazenamento também envolve preocupações,
+
+232
+00:19:24.940 --> 00:19:27.800
+porque você pode expor o seu token
+
+233
+00:19:27.800 --> 00:19:31.860
+principalmente no browser, a gente vai falar disso
+
+234
+00:19:31.860 --> 00:19:35.540
+depois, mas não é o momento agora, é só o momento da gente saber mesmo desse Refresh Token
+

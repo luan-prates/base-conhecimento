@@ -67,3 +67,53 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 07:34, 6 menções
 
 Mais 12 aulas: use a busca.
+
+## Full Cycle 4.0 — 78 aulas
+
+**Comece por estas:**
+
+- [Implementando caching na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a04-implementando-caching-na-pratica.md) — Design de API's, 07:32, 70 menções
+- [Trabalhando com cache de forma explicita](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a04-trabalhando-com-cache-de-forma-explicita.md) — Docker na prática, 08:22, 64 menções
+- [Complementação de Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a11-complementacao-de-cache.md) — Api Gateway, 03:57, 15 menções
+- [Cache](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) — Pipelines, GitOps e ArgoCD, 07:26, 27 menções
+- [No-cache e No-store](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a10-no-cache-e-no-store.md) — REST e Níveis de Maturidade na prática, 14:04, 46 menções
+- [Introdução ao cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a01-introducao-ao-cache.md) — REST e Níveis de Maturidade na prática, 03:18, 11 menções
+- [Cache storage backends](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a06-cache-storage-backends.md) — Docker para produção, 22:24, 62 menções
+- [Tipos de cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a03-tipos-de-cache.md) — REST e Níveis de Maturidade na prática, 09:25, 28 menções
+
+**Também falam do tema:**
+
+- [Primeiro exemplo com Cache-Control](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a04-primeiro-exemplo-com-cache-control.md) — REST e Níveis de Maturidade na prática, 09:16, 29 menções
+- [Cache público e privado](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a06-cache-publico-e-privado.md) — REST e Níveis de Maturidade na prática, 10:41, 28 menções
+- [Mount bind e mount cache](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a05-mount-bind-e-mount-cache.md) — Docker para produção, 09:21, 22 menções
+- [Desenvolvendo sistema de Cache](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a02-desenvolvendo-sistema-de-cache.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 10:03, 30 menções
+- [Melhorando uso de cache na API Node.js](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a12-melhorando-uso-de-cache-na-api-node-js.md) — REST e Níveis de Maturidade na prática, 15:23, 40 menções
+- [Proxy Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a10-proxy-cache.md) — Api Gateway, 20:29, 50 menções
+- [Razões para nao cachear ou tomar cuidado com o cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a02-razoes-para-nao-cachear-ou-tomar-cuidado-com-o.md) — REST e Níveis de Maturidade na prática, 03:01, 7 menções
+- [Removendo cache de forma total ou parcial](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a05-removendo-cache-de-forma-total-ou-parcial.md) — Docker na prática, 06:30, 26 menções
+- [Criando configuração do Nginx como proxy reverso e proxy cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a05-criando-configuracao-do-nginx-como-proxy-reverso.md) — REST e Níveis de Maturidade na prática, 06:59, 16 menções
+- [Must-revalidate e proxy-revalidate](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a11-must-revalidate-e-proxy-revalidate.md) — REST e Níveis de Maturidade na prática, 04:54, 10 menções
+- [Cache condicional](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a12-cache-condicional.md) — Api Gateway, 15:02, 26 menções
+- [Problemas do cache tradicional do Docker](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a04-problemas-do-cache-tradicional-do-docker.md) — Docker para produção, 08:34, 14 menções
+- [Entendendo na prática os caches e as revalidações condicionais](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a09-entendendo-na-pratica-os-caches-e-as-revalidacoes.md) — REST e Níveis de Maturidade na prática, 07:38, 11 menções
+- [Difícil de cachear](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a08-dificil-de-cachear.md) — REST e Níveis de Maturidade na prática, 06:50, 23 menções
+- [Conditional cache - Last Modified](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a07-conditional-cache-last-modified.md) — REST e Níveis de Maturidade na prática, 15:40, 14 menções
+- [Cache nos layers e dockerignore](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a06-cache-nos-layers-e-dockerignore.md) — Docker na prática, 16:31, 18 menções
+- [CI usando Docker Cloud Build](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a12-ci-usando-docker-cloud-build.md) — Docker para produção, 08:30, 19 menções
+- [Conditional cache - Etag](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a08-conditional-cache-etag.md) — REST e Níveis de Maturidade na prática, 08:59, 3 menções
+- [Montando step Build for CI](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a06-montando-step-build-for-ci.md) — Docker para produção, 16:23, 31 menções
+- [Conclusões](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a13-conclusoes.md) — REST e Níveis de Maturidade na prática, 04:14, 1 menções
+- [Trabalhando com Singleton e ServiceLocator](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a04-trabalhando-com-singleton-e-servicelocator.md) — Design Patterns na Prática - Gang of Four e Aplicações Reais, 12:21, 25 menções
+- [Introdução](../cursos/fullcycle4/f407-grpc/m07-interceptors/f407-m07-a01-introducao.md) — gRPC, 05:32, 11 menções
+- [Segurança em caches e mensagens](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a04-seguranca-em-caches-e-mensagens.md) — Arquitetura Multitenant, 11:57, 24 menções
+- [Exemplo Pratico de um ADR Generator](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a05-exemplo-pratico-de-um-adr-generator.md) — {Bônus} Prompt Engineering para Devs, 14:13, 31 menções
+- [Build Cloud](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a06-build-cloud.md) — Pipelines, GitOps e ArgoCD, 06:09, 10 menções
+- [Estrategias para lidar com autorização em cada request](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a06-estrategias-para-lidar-com-autorizacao-em-cada.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 07:13, 8 menções
+- [Verbo GET](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a02-verbo-get.md) — REST e Níveis de Maturidade na prática, 09:55, 13 menções
+- [Teoria da implementação da idempotência](../cursos/fullcycle4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a03-teoria-da-implementacao-da-idempotencia.md) — RabbitMQ, 13:41, 14 menções
+- [Seu primeiro container de teste](../cursos/fullcycle4/f412-testcontainers/m03-primeiros-passos/f412-m03-a01-seu-primeiro-container-de-teste.md) — Testcontainers, 15:06, 14 menções
+- [Realizando build em múltiplas arquiteturas e publicando imagem](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a03-realizando-build-em-multiplas-arquiteturas-e.md) — Docker na prática, 11:41, 21 menções
+- [Introducao ao Buildx](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a01-introducao-ao-buildx.md) — Docker na prática, 07:42, 13 menções
+- [JWT ID, Replay Attack e bloqueio de tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a11-jwt-id-replay-attack-e-bloqueio-de-tokens.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 14:56, 15 menções
+
+Mais 38 aulas: use a busca.

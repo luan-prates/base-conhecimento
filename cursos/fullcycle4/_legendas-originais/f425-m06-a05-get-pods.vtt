@@ -1,0 +1,478 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.360
+Agora voltando aqui para a tela do nosso terminal,
+
+2
+00:00:02.520 --> 00:00:09.140
+a gente vai verificar se está tudo rodando com sucesso aqui no nosso Argo CD.
+
+3
+00:00:09.320 --> 00:00:12.760
+Então a gente vai fazer um comando kubectl, ou seja,
+
+4
+00:00:12.800 --> 00:00:18.480
+a gente vai recuperar quais são os pods do nosso namespace Argo CD,
+
+5
+00:00:18.740 --> 00:00:24.940
+como que elas estão executando. E para isso eu passo o parâmetro "-w",
+
+6
+00:00:24.940 --> 00:00:28.920
+se eu quiser que essa atualização, o status...
+
+7
+00:00:29.260 --> 00:00:33.440
+Do estado de cada pod. Seja atualizado em tempo real.
+
+8
+00:00:34.180 --> 00:00:38.060
+Então eu executo aqui. E aqui. Estão todas executando.
+
+9
+00:00:38.240 --> 00:00:42.460
+Uma que parou de funcionar. Mas no geral,
+
+10
+00:00:42.520 --> 00:00:45.440
+todas as outras já estão executando com sucesso.
+
+11
+00:00:45.780 --> 00:00:48.080
+Só a nossa Application Controller aqui.
+
+12
+00:00:48.600 --> 00:00:53.740
+Uma segunda pod parou de funcionar. Mas daqui a pouco a gente vê o porquê. Que ela não está funcionando.
+
+13
+00:00:53.960 --> 00:00:58.320
+Mas no geral aqui. Estão todas funcionando. A gente tem o nosso repo server,
+
+14
+00:00:59.090 --> 00:01:02.210
+Tem o Redis, tem o Argo CD Server aqui.
+
+15
+00:01:02.910 --> 00:01:08.530
+Então, os principais componentes que a gente tem, eles já estão executando.
+
+16
+00:01:08.550 --> 00:01:13.770
+Tem a nossa Application Controller na versão 0, que está com o Status Running.
+
+17
+00:01:13.970 --> 00:01:16.450
+O nosso Dex Server que a gente comentou,
+
+18
+00:01:16.510 --> 00:01:19.630
+Notifications Controller, Redis, Repo Server.
+
+19
+00:01:19.950 --> 00:01:22.910
+E os servidores já estão executando. Bom,
+
+20
+00:01:23.010 --> 00:01:27.170
+já que eles já estão executando, agora a gente vai pegar...
+
+21
+00:01:27.630 --> 00:01:33.370
+Para acessar o nosso servidor, para a gente acessar a nossa interface web,
+
+22
+00:01:33.530 --> 00:01:38.410
+a gente precisa recuperar a senha que foi criada aqui dentro do nosso,
+
+23
+00:01:38.530 --> 00:01:40.430
+durante a instalação do nosso Argo.
+
+24
+00:01:40.530 --> 00:01:43.590
+E como que a gente faz para acessar a nossa interface gráfica?
+
+25
+00:01:43.770 --> 00:01:46.130
+Bom, para isso a gente precisa de um usuário e senha.
+
+26
+00:01:47.720 --> 00:01:51.900
+O usuário é admin, porém a senha,
+
+27
+00:01:51.900 --> 00:01:56.020
+o Argo já cria um arquivo de secrets,
+
+28
+00:01:56.860 --> 00:01:59.260
+com uma senha padrão para a gente poder utilizar.
+
+29
+00:01:59.500 --> 00:02:02.960
+E para recuperar essa senha, a gente vai utilizar o comando abaixo.
+
+30
+00:02:03.480 --> 00:02:07.780
+kubectl, no namespace argocd, recuperando a secret,
+
+31
+00:02:08.000 --> 00:02:10.640
+argocd-initial-admin-secret,
+
+32
+00:02:10.840 --> 00:02:15.000
+é um arquivo padrão que ele cria com a nossa senha.
+
+33
+00:02:15.620 --> 00:02:21.620
+Então ele vai aqui na nossa secret e pega apenas o campo password.
+
+34
+00:02:21.920 --> 00:02:24.740
+E esse campo password, ele vem...
+
+35
+00:02:24.930 --> 00:02:28.690
+E decodifica no base64. Então a gente vai executar esse comando.
+
+36
+00:02:28.930 --> 00:02:31.430
+Ele vai mostrar qual é a senha para a gente.
+
+37
+00:02:32.330 --> 00:02:33.830
+Guarda essa senha.
+
+38
+00:02:35.550 --> 00:02:37.630
+Depois que a gente guardou a senha,
+
+39
+00:02:37.650 --> 00:02:41.350
+agora a gente vai acessar a interface web. Só que essa interface,
+
+40
+00:02:43.660 --> 00:02:47.680
+só que essa interface web. Ela ainda não está acessível da minha máquina local.
+
+41
+00:02:48.200 --> 00:02:51.780
+Porque o Argo CD. Ele está rodando.
+
+42
+00:02:52.560 --> 00:02:53.740
+internamente dentro do cluster.
+
+43
+00:02:53.980 --> 00:02:59.180
+E o que está dentro do cluster ainda não está acessível para o mundo de fora.
+
+44
+00:02:59.340 --> 00:03:01.640
+Ou seja, ele está seguro aqui dentro.
+
+45
+00:03:01.980 --> 00:03:03.600
+E para a gente poder acessar ele,
+
+46
+00:03:03.700 --> 00:03:07.360
+a gente vai ter que criar um túnel conectando a porta da
+
+47
+00:03:07.360 --> 00:03:12.340
+minha máquina à porta do Argo que está dentro do cluster. E para isso,
+
+48
+00:03:12.400 --> 00:03:18.640
+a gente vai usar o comando kubectl port-forward onde
+
+49
+00:03:18.640 --> 00:03:21.060
+a gente vai passar o nome aqui do nosso server.
+
+50
+00:03:21.470 --> 00:03:24.650
+Argo CD Server, ou seja, esse carinha aqui,
+
+51
+00:03:24.710 --> 00:03:28.770
+Essa pod aqui é o que a gente vai expor para ser acessado.
+
+52
+00:03:28.890 --> 00:03:31.610
+E o túnel vai estar conectando a nossa porta
+
+53
+00:03:31.610 --> 00:03:37.510
+da máquina 8080 para a porta 443 da nossa pod.
+
+54
+00:03:37.670 --> 00:03:39.650
+E a gente vai executar. Bom,
+
+55
+00:03:39.710 --> 00:03:41.770
+e aqui ele começa a executar o nosso forward.
+
+56
+00:03:41.970 --> 00:03:47.810
+Então a gente vem aqui no nosso navegador, acessa localhost:8080 e dá um enter.
+
+57
+00:03:49.120 --> 00:03:54.820
+Agora que a gente expôs a nossa porta, a porta da nossa máquina para
+
+58
+00:03:55.620 --> 00:03:59.100
+a porta que está dentro do cluster, a gente vai no nosso navegador,
+
+59
+00:03:59.220 --> 00:04:02.800
+digita localhost:8080 e aperta o enter.
+
+60
+00:04:05.070 --> 00:04:09.910
+Aqui, nesse momento, ele vai habilitar para a gente a tela de login.
+
+61
+00:04:10.490 --> 00:04:15.490
+E aqui a gente vai usar a senha que a gente recuperou daqui,
+
+62
+00:04:15.710 --> 00:04:20.220
+do nosso comando get secret. Então a gente vai usar admin.
+
+63
+00:04:20.980 --> 00:04:22.380
+E vai botar a nossa senha.
+
+64
+00:04:23.660 --> 00:04:28.260
+E aqui a gente fez o login dentro da nossa interface web no nosso Argo.
+
+65
+00:04:28.360 --> 00:04:33.520
+Ou seja, a gente já tem lá a nossa ferramenta sendo executada dentro do servidor.
+
+66
+00:04:36.350 --> 00:04:40.650
+E agora, depois que a gente fez o login aqui dentro do nosso Argo CD,
+
+67
+00:04:40.870 --> 00:04:43.630
+a gente tem aqui a nossa interface.
+
+68
+00:04:44.910 --> 00:04:48.310
+Bom, depois que a gente faz o login, essa é a nossa tela inicial.
+
+69
+00:04:48.670 --> 00:04:53.070
+E aqui não tem nenhuma aplicação. E faz sentido, porque a gente ainda não conectou.
+
+70
+00:04:53.750 --> 00:04:57.190
+E faz sentido, porque a gente ainda não conectou nenhuma aplicação.
+
+71
+00:04:57.270 --> 00:04:59.770
+A gente não pegou o nosso repositório lá,
+
+72
+00:04:59.830 --> 00:05:03.550
+onde vai buscar a nossa app para fazer o deploy aqui. Não,
+
+73
+00:05:03.650 --> 00:05:07.750
+ele ainda está vazio. Mas um ponto importante daqui para frente,
+
+74
+00:05:07.830 --> 00:05:11.410
+que a gente vai começar a caminhar e vai começar a ver muito,
+
+75
+00:05:11.610 --> 00:05:14.110
+é entender dois conceitos importantes.
+
+76
+00:05:14.650 --> 00:05:18.650
+O primeiro conceito é o sync status. Ou seja,
+
+77
+00:05:18.790 --> 00:05:21.790
+ele responde uma pergunta crucial para a gente.
+
+78
+00:05:22.200 --> 00:05:25.460
+ele responde para a gente, o cluster está igual ao Git?
+
+79
+00:05:28.010 --> 00:05:33.130
+Ou seja, ele está constantemente verificando se aquilo que está aqui,
+
+80
+00:05:33.230 --> 00:05:37.590
+que está rodando, se o nosso estado da nossa aplicação,
+
+81
+00:05:37.730 --> 00:05:42.610
+se as configurações, da forma que ela está sendo executada, está igual ao Git.
+
+82
+00:05:43.480 --> 00:05:47.940
+E esses estados podem ser Synced, quando bate,
+
+83
+00:05:48.220 --> 00:05:51.560
+Out of Sync, quando tem a divergência,
+
+84
+00:05:53.220 --> 00:05:58.840
+E ele pode ter basicamente dois estados. Synced, que é quando ele está sincronizado,
+
+85
+00:05:58.840 --> 00:06:01.240
+ou Out of Sync,
+
+86
+00:06:01.460 --> 00:06:06.040
+que é quando diverge
+
+87
+00:06:07.000 --> 00:06:11.260
+o status da aplicação com o status do nosso cluster.
+
+88
+00:06:12.000 --> 00:06:13.700
+E os dois estados podem
+
+89
+00:06:15.180 --> 00:06:20.520
+ser o Synced ou Out of Sync.
+
+90
+00:06:20.660 --> 00:06:24.280
+O sync é o... É o que está mais claro,
+
+91
+00:06:24.400 --> 00:06:29.220
+ou seja, ele está sincronizado. E Out of Sync é quando ele encontra
+
+92
+00:06:30.180 --> 00:06:35.340
+alguma divergência entre o Git e o nosso servidor.
+
+93
+00:06:36.030 --> 00:06:40.310
+E o outro conceito, o outro ponto importante, é o healthy status.
+
+94
+00:06:40.550 --> 00:06:44.290
+E ele vai responder para a gente se a aplicação está saudável.
+
+95
+00:06:44.390 --> 00:06:50.880
+E os status que ele pode ter, podem ser healthy, degraded e mais alguns outros.
+
+96
+00:06:51.560 --> 00:06:53.360
+São duas perguntas diferentes.
+
+97
+00:06:54.140 --> 00:06:58.140
+A primeira pergunta é se o nosso servidor está em
+
+98
+00:06:58.140 --> 00:07:00.080
+conformidade com aquilo que tem no Git.
+
+99
+00:07:00.320 --> 00:07:05.900
+E a segunda pergunta é se ele está em conformidade,
+
+100
+00:07:05.900 --> 00:07:07.620
+mas ele está funcionando bem.
+
+101
+00:07:08.570 --> 00:07:13.470
+Onde, por exemplo, a gente pode fazer um novo commit, uma nova alteração,
+
+102
+00:07:13.530 --> 00:07:17.570
+onde ela vai estar de acordo com aquilo que está no Git.
+
+103
+00:07:18.090 --> 00:07:24.310
+Porém, por algum motivo, por algum bug ou algum erro da aplicação, ela não está healthy.
+
+104
+00:07:25.680 --> 00:07:32.200
+Então é importante a gente guardar esses dois pontos e entender as diferenças dele. Ou seja,
+
+105
+00:07:32.420 --> 00:07:36.840
+sync é sobre verificar se está em conformidade com o Git.
+
+106
+00:07:37.000 --> 00:07:40.460
+E healthy é sobre estar bem, é sobre estar funcional.
+
+107
+00:07:41.180 --> 00:07:46.460
+E agora que a gente pegou, já configurou o nosso Argo,
+
+108
+00:07:46.580 --> 00:07:49.360
+está rodando, está sendo acessível,
+
+109
+00:07:49.440 --> 00:07:53.000
+a gente vai fazer o nosso Argo e lá no repositório...
+
+110
+00:07:53.240 --> 00:07:56.580
+e buscar as informações da nossa aplicação para fazer o deploy aqui.
+
+111
+00:07:57.740 --> 00:08:00.780
+Agora, com esses dois conceitos que vão acompanhar
+
+112
+00:08:00.780 --> 00:08:03.140
+a gente para o restante do treinamento,
+
+113
+00:08:03.340 --> 00:08:05.560
+a gente vai partir para a próxima etapa,
+
+114
+00:08:05.620 --> 00:08:09.560
+que é a gente vai criar um manifesto, ou seja,
+
+115
+00:08:09.580 --> 00:08:13.680
+um arquivo responsável por recuperar as informações de qual
+
+116
+00:08:13.680 --> 00:08:17.620
+aplicação eu quero que o nosso Argo comece a buscar.
+
+117
+00:08:17.780 --> 00:08:21.880
+Ou seja, a gente vai configurar o arquivo que faz o pull no Git.
+
+118
+00:08:22.400 --> 00:08:24.160
+e a instalação aqui no nosso servidor.
+
+119
+00:08:24.990 --> 00:08:26.290
+Vamos para o próximo passo?
+

@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:06.280
+Pessoal, para o nosso benchmark, nós continuaremos utilizando a mesma aplicação que nós desenvolvemos no decorrer dos módulos anteriores,
+
+2
+00:00:06.680 --> 00:00:07.820
+com uma diferença bem simples.
+
+3
+00:00:08.220 --> 00:00:13.040
+Aqui na classe Program.cs, eu habilitei a compressão de resposta.
+
+4
+00:00:13.280 --> 00:00:18.160
+Então nós podemos observar aqui que nós temos agora a Response Compression no formato Gzip.
+
+5
+00:00:18.980 --> 00:00:25.620
+Isso significa que quando nós recebermos uma requisição que possua um header indicando ali que aceita o formato de exipe,
+
+6
+00:00:26.120 --> 00:00:30.540
+a nossa aplicação é responsável por fazer a compressão dessa resposta.
+
+7
+00:00:31.160 --> 00:00:37.260
+Através do nosso benchmark, nós vamos entender de fato qual é a diferença na quantidade de dados enviados, né?
+
+8
+00:00:37.260 --> 00:00:41.460
+A quantidade de dados enviados sem compressão e com compressão.
+
+9
+00:00:41.760 --> 00:00:50.680
+Além disso, eu estou habilitando aqui HTTPS, porque nós iremos também testar se a utilização do protocolo HTTP2 faz diferença ou não.
+
+10
+00:00:51.180 --> 00:00:59.480
+E para nós utilizarmos HTTP2 no K6, que é a ferramenta que nós vamos utilizar, nós precisamos de trabalhar com HTTPS, certo?
+
+11
+00:00:59.620 --> 00:01:05.300
+Então, foram simplesmente essas as alterações que eu fiz aqui na nossa aplicação.
+
+12
+00:01:10.920 --> 00:01:11.280
+E agora eu tenho o arquivo benchmarking.cs, novamente, como eu já disse, utilizando o K6,
+
+13
+00:01:15.420 --> 00:01:15.500
+porque é uma ferramenta que nós já conhecemos, que vocês já sabem como trabalhar com ela,
+
+14
+00:01:17.840 --> 00:01:18.420
+não precisamos aprender uma ferramenta nova para isso,
+
+15
+00:01:23.560 --> 00:01:23.740
+apesar que depois nós iremos utilizar algumas outras ferramentas de uma forma mais superficial,
+
+16
+00:01:27.000 --> 00:01:27.400
+somente para que vocês entendam as diferenças e assim por diante.
+
+17
+00:01:29.880 --> 00:01:30.540
+Mas aqui nesse caso estaremos utilizando o K6.
+
+18
+00:01:32.080 --> 00:01:32.740
+Bom, a ideia é a seguinte.
+
+19
+00:01:36.860 --> 00:01:37.000
+Nós teremos aqui para os nossos cenários 100 usuários virtuais.
+
+20
+00:01:39.840 --> 00:01:40.620
+Então em todos os cenários nós trabalharemos com 100 usuários virtuais.
+
+21
+00:01:44.140 --> 00:01:47.900
+Em cada um dos cenários nós vamos executar 30 mil iterações. É importante que nós tenhamos várias iterações, que a gente faça várias requisições,
+
+22
+00:01:48.440 --> 00:01:51.120
+justamente para que a gente tenha uma média mais confiável.
+
+23
+00:01:51.360 --> 00:01:57.620
+Nós vamos testar HTTP1 versus HTTP2 e compressão versus não compressão.
+
+24
+00:01:57.700 --> 00:02:02.060
+Então nós teremos um cenário de HTTP1 sem compressão e outro com compressão.
+
+25
+00:02:02.620 --> 00:02:07.540
+Um outro cenário de HTTP2 sem compressão e outro com compressão. Um outro cenário de HTTP2 sem compressão e outro com compressão.
+
+26
+00:02:07.940 --> 00:02:10.520
+E nós teremos também um warm-up de 10 segundos.
+
+27
+00:02:10.520 --> 00:02:14.760
+Então antes de começar os testes utilizando a versão 1 do HTTP,
+
+28
+00:02:15.400 --> 00:02:17.580
+nós faremos um warm-up de 10 segundos.
+
+29
+00:02:18.120 --> 00:02:22.920
+Depois da finalização desses testes de HTTP1 e antes de começar o HTTP2,
+
+30
+00:02:23.440 --> 00:02:25.380
+nós teremos um outro warmup.
+
+31
+00:02:25.680 --> 00:02:31.420
+Isso aqui é importante para que a gente desconsidere o tempo para a criação das conexões,
+
+32
+00:02:31.660 --> 00:02:34.540
+tempo de inicialização da aplicação e assim por diante, tá?
+
+33
+00:02:34.900 --> 00:02:37.600
+É sempre bom nós termos esse período aqui de aquecimento.
+
+34
+00:02:38.320 --> 00:02:40.140
+E bom, nós temos aqui os cenários, tá?
+
+35
+00:02:40.300 --> 00:02:49.060
+Os cenários descrevem basicamente isso que eu acabei de explicar para vocês. O warm-up antes do HTTP 1 e o warm-up também antes do HTTP 2
+
+36
+00:02:49.060 --> 00:02:53.900
+e os dois cenários, sem compressão e com compressão.
+
+37
+00:02:53.980 --> 00:02:55.920
+É a mesma coisa para HTTP 2.
+
+38
+00:02:56.500 --> 00:03:01.620
+E para garantir que os cenários não serão executados de forma simultânea,
+
+39
+00:03:01.620 --> 00:03:08.460
+porque não é isso que eu quero, eu quero que cada cenário seja executado de forma isolada, eu estou utilizando aqui um start time
+
+40
+00:03:08.460 --> 00:03:12.500
+e esse start time aqui eu coloquei um tempo suficiente para que o cenário
+
+41
+00:03:12.500 --> 00:03:16.960
+anterior finalize antes do cenário atual começar a executar.
+
+42
+00:03:17.420 --> 00:03:19.800
+Beleza? E aqui nós temos as funções
+
+43
+00:03:19.800 --> 00:03:25.540
+que fazem a lógica das chamadas. Primeiro que eu criei uma função getOrder,
+
+44
+00:03:28.980 --> 00:03:29.300
+que ela é genérica, ela é utilizada por todas as outras funções,
+
+45
+00:03:31.660 --> 00:03:32.040
+onde nós simplesmente fazemos a chamada, tá?
+
+46
+00:03:34.400 --> 00:03:34.840
+Porém, o que importa aqui são os parâmetros,
+
+47
+00:03:37.680 --> 00:03:37.960
+porque agora nós vamos especificar se nós queremos ou não compressão,
+
+48
+00:03:40.620 --> 00:03:41.060
+e vamos especificar também o protocolo.
+
+49
+00:03:45.920 --> 00:03:46.300
+Observe que no primeiro cenário nós temos aqui o HTTP1 sem compressão,
+
+50
+00:03:48.060 --> 00:03:50.300
+no segundo cenário o HTTP1 com compressão, observa o Accept Encoding
+
+51
+00:03:50.300 --> 00:03:51.440
+igual a Gzip.
+
+52
+00:03:51.920 --> 00:03:54.120
+Agora nós temos aqui o HTTP2
+
+53
+00:03:54.120 --> 00:03:55.600
+sem compressão
+
+54
+00:03:55.600 --> 00:03:57.760
+e o HTTP2 com
+
+55
+00:03:57.760 --> 00:03:59.780
+compressão. E os nossos
+
+56
+00:03:59.780 --> 00:04:01.920
+testes serão esses, os nossos cenários
+
+57
+00:04:01.920 --> 00:04:04.020
+serão esses, agora basta nós
+
+58
+00:04:04.020 --> 00:04:05.240
+executarmos, então eu vou
+
+59
+00:04:05.240 --> 00:04:07.600
+chamar aqui o
+
+60
+00:04:07.600 --> 00:04:09.940
+eu não tenho comando, mas deixa eu
+
+61
+00:04:09.940 --> 00:04:11.280
+navegar aqui até
+
+62
+00:04:11.280 --> 00:04:14.040
+load testes, beleza, e chamar aqui
+
+63
+00:04:14.040 --> 00:04:15.860
+o k6 run
+
+64
+00:04:15.860 --> 00:04:17.800
+e nós vamos executar aqui
+
+65
+00:04:17.800 --> 00:04:19.720
+summary mode
+
+66
+00:04:19.720 --> 00:04:21.900
+igual a full, para nós termos as
+
+67
+00:04:21.900 --> 00:04:23.560
+métricas separadas por cenário
+
+68
+00:04:23.560 --> 00:04:27.740
+e nós vamos chamar aqui o arquivo benchmarking.js.
+
+69
+00:04:28.380 --> 00:04:30.620
+E beleza, os nossos testes estão iniciando,
+
+70
+00:04:31.140 --> 00:04:33.320
+e após a finalização aqui dos nossos testes,
+
+71
+00:04:33.380 --> 00:04:35.740
+eu vou mostrar para vocês o resultado para nós analisarmos.
+
+72
+00:04:36.920 --> 00:04:38.080
+Pessoal, a execução finalizada,
+
+73
+00:04:38.520 --> 00:04:40.800
+e aqui no final nós conseguimos observar algo interessante.
+
+74
+00:04:41.420 --> 00:04:48.480
+Nós temos que o tempo de execução de cada um dos cenários é bem semelhante. Aqui nós tivemos uma diferença de 2 segundos
+
+75
+00:04:48.480 --> 00:04:52.260
+entre HTTP1 sem compressão e com compressão e uma diferença
+
+76
+00:04:52.260 --> 00:04:56.860
+de cerca de 4 segundos entre HTTP2 sem compressão
+
+77
+00:04:56.860 --> 00:05:00.240
+e com compressão. Observe que não há basicamente
+
+78
+00:05:00.240 --> 00:05:04.320
+muita diferença entre HTTP1 e HTTP2. Parece que o HTTP2
+
+79
+00:05:04.320 --> 00:05:06.660
+chegou a ser aqui até menos
+
+80
+00:05:06.660 --> 00:05:11.400
+performático tá vamos dar uma olhada agora um pouco mais de detalhes em cada um dos cenários
+
+81
+00:05:11.400 --> 00:05:18.540
+começando aqui pelo cenário de http1 sem compressão olhar aqui http1 nós tivemos um total
+
+82
+00:05:18.540 --> 00:05:27.440
+de 209 Mega de dados recebidos né que foram as respostas que nós recebemos. A média das requisições, do tempo de duração das requisições,
+
+83
+00:05:27.440 --> 00:05:40.220
+foi de 32.53 milissegundos. Agora, para HTTP 1 com compressão, nós tivemos que a média foi de 24.25 milissegundos,
+
+84
+00:05:41.260 --> 00:05:45.220
+observe, nós já tivemos aqui uma melhoria até interessante,
+
+85
+00:05:48.880 --> 00:05:49.660
+e nós tivemos aqui 40 MB de dados recebidos.
+
+86
+00:05:54.860 --> 00:05:54.940
+Então, essa diferença aqui no tamanho das respostas é muito significativa, tá?
+
+87
+00:05:58.940 --> 00:05:59.320
+Talvez a gente não percebeu tanta diferença aqui em tempo de execução dos cenários,
+
+88
+00:06:03.880 --> 00:06:06.220
+porque eu estou rodando os testes localmente, mas pensa uma pessoa ali acessando a sua aplicação através do 4G
+
+89
+00:06:06.220 --> 00:06:07.880
+por exemplo, isso daqui faria uma
+
+90
+00:06:07.880 --> 00:06:09.780
+diferença muito significativa, tá?
+
+91
+00:06:10.280 --> 00:06:12.000
+Agora nós temos aqui o HTTP2
+
+92
+00:06:12.000 --> 00:06:13.740
+com um tempo médio de resposta de
+
+93
+00:06:13.740 --> 00:06:16.180
+36.14, os mesmos
+
+94
+00:06:16.180 --> 00:06:18.020
+209 MB de dados
+
+95
+00:06:18.020 --> 00:06:20.100
+recebidos e aqui os mesmos
+
+96
+00:06:20.100 --> 00:06:22.140
+40 MB de dados recebidos
+
+97
+00:06:22.140 --> 00:06:24.160
+e a duração aqui das nossas
+
+98
+00:06:24.160 --> 00:06:26.780
+requisições foi de aproximadamente 25.17
+
+99
+00:06:26.780 --> 00:06:27.940
+até um pouquinho melhor do que
+
+100
+00:06:27.940 --> 00:06:29.840
+utilizando HTTP1
+
+101
+00:06:29.840 --> 00:06:32.120
+mas é claro que existem algumas variações
+
+102
+00:06:32.120 --> 00:06:34.280
+não dá para nós sermos 100%
+
+103
+00:06:34.280 --> 00:06:36.160
+precisos nos testes
+
+104
+00:06:36.160 --> 00:06:37.960
+que nós executamos, nós precisamos
+
+105
+00:06:37.960 --> 00:06:40.280
+tentar ao máximo ali igualar
+
+106
+00:06:40.280 --> 00:06:42.200
+os parâmetros dos nossos testes
+
+107
+00:06:42.200 --> 00:06:44.160
+então se eu estou testando aqui
+
+108
+00:06:44.160 --> 00:06:45.400
+a diferença entre
+
+109
+00:06:45.400 --> 00:06:50.320
+compressão e não compressão eu preciso que a lógica da aplicação seja exatamente a mesma
+
+110
+00:06:50.320 --> 00:06:55.600
+a única coisa que vai mudar mesmo é a compressão EA descompressão utiliza que a mesma quantidade
+
+111
+00:06:55.600 --> 00:07:01.540
+de usuários virtuais a mesma o mesmo tempo de duração ou a mesma quantidade de interações é
+
+112
+00:07:01.540 --> 00:07:07.440
+muito importante que esses parâmetros eles sejam os mesmos, configurações de hardware e assim por diante.
+
+113
+00:07:08.380 --> 00:07:14.420
+Agora um ponto bem interessante que pode te levar a questionar é a questão do HTTP2.
+
+114
+00:07:14.560 --> 00:07:17.760
+Nós não vemos aqui nenhum ganho utilizando o HTTP2.
+
+115
+00:07:18.520 --> 00:07:31.260
+E o problema é porque nós estamos aqui utilizando o HTTP2 nas nossas requisições, porém nós não estamos utilizando a funcionalidade mais relevante do HTTP2.
+
+116
+00:07:31.360 --> 00:07:35.100
+Na minha opinião, uma das mais relevantes, que é a questão da multiplexação.
+
+117
+00:07:35.540 --> 00:07:41.100
+A multiplexação é a possibilidade de enviar várias requisições de forma simultânea,
+
+118
+00:07:41.520 --> 00:07:43.260
+utilizando uma única conexão.
+
+119
+00:07:43.800 --> 00:07:45.940
+Isso não acontece com o HTTP1, tá?
+
+120
+00:07:46.600 --> 00:07:49.100
+Pode até acontecer utilizando o que é chamado de pipeline,
+
+121
+00:07:49.460 --> 00:07:51.100
+porém os navegadores não implementam,
+
+122
+00:07:51.160 --> 00:07:53.280
+porque costuma dar uma série de problemas.
+
+123
+00:07:53.460 --> 00:07:58.920
+Então, com o HTTP1, as requisições são enviadas de forma sequencial.
+
+124
+00:07:59.600 --> 00:08:02.020
+Então, primeiro envia uma requisição, espera a resposta,
+
+125
+00:08:02.020 --> 00:08:04.760
+depois envia a próxima, utilizando a mesma conexão.
+
+126
+00:08:05.120 --> 00:08:10.960
+É claro que a gente consegue paralelizar essas requisições utilizando várias conexões.
+
+127
+00:08:11.460 --> 00:08:15.980
+E os navegadores fazem isso, às vezes os navegadores abrem até seis conexões, por exemplo,
+
+128
+00:08:15.980 --> 00:08:18.360
+e começam a fazer as chamadas.
+
+129
+00:08:18.680 --> 00:08:26.120
+Porém, com o HTTP2, com uma única requisição, melhor dizendo, com uma única conexão, eu consigo
+
+130
+00:08:26.120 --> 00:08:27.900
+enviar várias requisições.
+
+131
+00:08:28.600 --> 00:08:30.000
+Então eu tenho uma economia
+
+132
+00:08:30.000 --> 00:08:31.500
+de recursos bem significativa.
+
+133
+00:08:31.980 --> 00:08:33.600
+Agora, aqui no K6,
+
+134
+00:08:33.780 --> 00:08:35.680
+isso não está acontecendo. Por quê? Porque
+
+135
+00:08:35.680 --> 00:08:37.960
+para cada usuário virtual que é criado,
+
+136
+00:08:38.660 --> 00:08:39.820
+o K6 abre
+
+137
+00:08:39.820 --> 00:08:41.560
+uma conexão. E depois,
+
+138
+00:08:41.880 --> 00:08:43.720
+com cada uma dessas conexões, ele envia
+
+139
+00:08:43.720 --> 00:08:48.320
+as requisições de forma sequencial. Pelo menos aqui nos cenários que nós estamos simulando,
+
+140
+00:08:48.700 --> 00:08:52.380
+utilizando esses executores aqui, as requisições
+
+141
+00:08:52.380 --> 00:08:56.140
+são enviadas de forma sequencial para cada uma das conexões.
+
+142
+00:08:56.580 --> 00:09:00.080
+Então nós não temos multiplexação aqui. É claro que nós
+
+143
+00:09:00.080 --> 00:09:03.840
+poderíamos alterar aqui um pouco os nossos testes para que a gente consiga
+
+144
+00:09:03.840 --> 00:09:06.720
+forçar o K6 a utilizar essa multiplexação,
+
+145
+00:09:07.620 --> 00:09:08.880
+porém eu acho que não faz tanto sentido.
+
+146
+00:09:09.220 --> 00:09:16.840
+Se nós queremos de fato visualizar as vantagens de utilizar o HTTP2, eu recomendo utilizar uma outra ferramenta.
+
+147
+00:09:16.840 --> 00:09:24.140
+E nós veremos uma alternativa aqui que existe para nós utilizarmos, para nós testarmos o HTTP2 na próxima aula.
+
+148
+00:09:24.280 --> 00:09:24.780
+Vejo você lá.
+

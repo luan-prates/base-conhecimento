@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.860
+Vamos falar um pouco sobre a assinatura do JWT, a terceira parte do token.
+
+2
+00:00:05.540 --> 00:00:10.140
+A assinatura é usada para garantir que o token foi emitido por ele quem disser,
+
+3
+00:00:10.820 --> 00:00:12.840
+e não foi alterado durante a transmissão.
+
+4
+00:00:13.560 --> 00:00:17.740
+Imaginemos a assinatura como um carimbo de cartório, um reconhecimento de firma,
+
+5
+00:00:18.240 --> 00:00:21.200
+que garante que o documento é autêntico e que não foi alterado.
+
+6
+00:00:21.860 --> 00:00:30.400
+Aqui usamos as especificações JWS, JSON Web Signature, e o JWA, JSON Web Algorithms,
+
+7
+00:00:31.020 --> 00:00:38.000
+para definir os algoritmos de criptografia e assinatura do token. Como já vimos, a assinatura do token pode ser feita
+
+8
+00:00:38.000 --> 00:00:46.340
+através de vários algoritmos, como o HS256, ES256 e etc. A assinatura bate com as informações que estão no header,
+
+9
+00:00:46.500 --> 00:00:50.280
+ou seja, se no header diz que é HS256,
+
+10
+00:00:50.440 --> 00:00:53.220
+então a assinatura foi gerada com o algoritmo HS256.
+
+11
+00:00:53.700 --> 00:00:56.180
+Se no header diz que é RS256,
+
+12
+00:00:56.680 --> 00:00:59.640
+então a assinatura foi gerada com o algoritmo RS256.
+
+13
+00:01:00.120 --> 00:01:02.220
+Independente da criptografia utilizada,
+
+14
+00:01:02.220 --> 00:01:11.080
+a assinatura gerada sempre será o resultado da combinação do header mais o payload e uma chave secreta,
+
+15
+00:01:11.200 --> 00:01:16.020
+que pode ser um certificado digital ou simplesmente uma sequência de caracteres.
+
+16
+00:01:16.580 --> 00:01:20.380
+É a partir dela que conseguimos verificar se o token é válido ou não.
+
+17
+00:01:21.080 --> 00:01:25.200
+A escolha do algoritmo de assinatura depende do contexto do seu sistema.
+
+18
+00:01:25.340 --> 00:01:31.100
+Se você tem um sistema monolítico com front-end, um HS256 é suficiente.
+
+19
+00:01:31.760 --> 00:01:35.140
+O sistema monolítico emitirá e validará o token.
+
+20
+00:01:35.880 --> 00:01:41.660
+Se você tem um sistema distribuído com vários sistemas se comunicando e usando o mesmo token JWT,
+
+21
+00:01:42.320 --> 00:01:48.460
+usar o HS256 será ineficiente porque todo sistema para verificar se o token
+
+22
+00:01:48.460 --> 00:01:54.700
+é válido deverá fazer uma chamada HTTP para o emissor do token, e isso é um gargalo.
+
+23
+00:01:55.540 --> 00:02:03.200
+Neste caso, o RS256 é melhor, porque teremos um certificado com chave privada que fica
+
+24
+00:02:03.200 --> 00:02:09.160
+com o emissor do token e a chave pública que fica com os sistemas que querem validar o token.
+
+25
+00:02:10.020 --> 00:02:13.400
+Todos os sistemas de forma independente podem validar o token
+
+26
+00:02:13.400 --> 00:02:15.740
+sem precisar chamar o emissor do token,
+
+27
+00:02:16.460 --> 00:02:20.760
+sem necessitar acessar esse sistema que está emitindo os tokens de JWT.
+
+28
+00:02:20.760 --> 00:02:28.240
+Este padrão é mais utilizado por APIs gateGateways, Load Balancers e afins.
+
+29
+00:02:28.240 --> 00:02:34.060
+Não vamos falar disso nesse curso, mas recomendo você estudar um pouco mais sobre isso.
+
+30
+00:02:34.120 --> 00:02:40.420
+Mas de qualquer forma, quando você tem vários sistemas, o RS-256 será melhor.
+

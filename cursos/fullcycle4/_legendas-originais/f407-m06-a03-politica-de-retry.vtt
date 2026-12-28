@@ -1,0 +1,786 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Olá pessoal, sejam muito bem-vindos e nessa aula nós iremos criar a nossa própria política de retry.
+
+2
+00:00:05.500 --> 00:00:12.560
+Eu gostaria de reforçar que essa política de retry se aplica somente para os casos em que o retry transparente não acontece.
+
+3
+00:00:12.840 --> 00:00:18.540
+Então nós vimos na aula anterior vários cenários em que a própria lib do gRPC realiza os retries.
+
+4
+00:00:19.200 --> 00:00:22.540
+Para esses cenários a nossa política de retry não vale.
+
+5
+00:00:22.740 --> 00:00:26.720
+Então a lib do gRPC que gerencia, ela que vai fazer os retries,
+
+6
+00:00:27.060 --> 00:00:31.080
+nós conseguimos até desabilitar esses retries, porém, não vou entrar nesse mérito,
+
+7
+00:00:31.160 --> 00:00:32.460
+eu acho que não faça muito sentido.
+
+8
+00:00:32.920 --> 00:00:37.680
+Agora, quando a nossa chamada chega na nossa aplicação, no server application,
+
+9
+00:00:37.780 --> 00:00:39.420
+que nós vimos aqui naquele diagrama,
+
+10
+00:00:39.880 --> 00:00:43.640
+aí sim nós precisamos de uma política de retry definida por nós mesmos.
+
+11
+00:00:47.400 --> 00:00:47.700
+Nesse caso, o retry transparente não se aplica.
+
+12
+00:00:52.900 --> 00:00:53.400
+Então nós vamos aqui definir uma política de retry para erros que acontecem dentro de server application.
+
+13
+00:00:53.900 --> 00:00:54.300
+Então vamos lá.
+
+14
+00:00:59.900 --> 00:01:00.460
+Aqui na nossa aplicação client nós vamos definir um arquivo JSON que será o nosso service config.
+
+15
+00:01:03.920 --> 00:01:08.380
+Dentro desse service config nós teremos a nossa política de retry, mas nós podemos também configurar ali o comportamento, por exemplo, do load balancing.
+
+16
+00:01:08.860 --> 00:01:13.480
+Eu falei para vocês que nós conseguimos ter load balancing do lado do client no gRPC
+
+17
+00:01:13.480 --> 00:01:18.500
+e nós configuramos o comportamento desse load balancing no arquivo de Service Configure.
+
+18
+00:01:18.560 --> 00:01:24.200
+Nós podemos também configurar a parte de health check, de DNS e algumas outras coisas mais.
+
+19
+00:01:24.480 --> 00:01:28.420
+Mas nessa aula nós vamos entrar aqui em detalhes somente do retry policy.
+
+20
+00:01:28.600 --> 00:01:33.020
+Então nós vamos criar aqui um arquivo service.confili.json,
+
+21
+00:01:33.100 --> 00:01:34.580
+poderia ser qualquer outro nome, tá?
+
+22
+00:01:35.180 --> 00:01:38.900
+E nós vamos colocar aqui uma política de retry que eu já havia definido,
+
+23
+00:01:38.980 --> 00:01:41.220
+nós vamos simplesmente repassar essa política de retry
+
+24
+00:01:41.220 --> 00:01:42.760
+para que a gente não perca tempo.
+
+25
+00:01:43.180 --> 00:01:50.500
+Primeiro nós temos as configurações de load balancing que eu vou deixar em branco já que nós não vamos definir load balancing aqui para
+
+26
+00:01:50.500 --> 00:01:56.500
+o nosso exemplo e nós temos configurações por método ou serviço. Então observe que esse método config
+
+27
+00:01:56.500 --> 00:02:02.680
+ele é um array e nós podemos ter vários itens dentro desse array. Nós podemos aqui definir
+
+28
+00:02:02.680 --> 00:02:06.360
+primeiro o escopo ao qual se aplica essas configurações.
+
+29
+00:02:06.440 --> 00:02:11.960
+Aqui no caso nós estamos criando uma configuração para o service StockMarket.StockPrice.
+
+30
+00:02:12.340 --> 00:02:17.700
+Observe que esse StockMarket é o nome do nosso package e StockPrice é o nome do nosso serviço.
+
+31
+00:02:17.940 --> 00:02:28.260
+Porém, nós poderíamos ter configurações específicas para um método específico. Nesse caso, nós poderíamos aqui duplicar esse bloco, esse objeto,
+
+32
+00:02:28.860 --> 00:02:31.740
+e definir ao invés de um service, definir aqui um método,
+
+33
+00:02:31.920 --> 00:02:36.480
+e nós colocaríamos aqui o nome do nosso método, por exemplo, GetStockPrice.
+
+34
+00:02:36.480 --> 00:02:40.840
+E aí sim nós poderíamos ter uma configuração específica para esse método.
+
+35
+00:02:40.960 --> 00:02:45.880
+Não é o nosso caso, nós vamos defin aqui uma uma retrai policy para o nosso
+
+36
+00:02:45.880 --> 00:02:50.960
+serviço e aqui nós temos os parâmetros esperados para essa pode se nós temos primeiro aqui a
+
+37
+00:02:50.960 --> 00:02:56.680
+quantidade máxima de tentativas então nós teremos cinco tentativas ao máximo e essas tentativas aqui
+
+38
+00:02:56.680 --> 00:03:02.800
+elas incluem a primeira chamada tá então chamou uma vez não tivemos resultado não tivemos sucesso
+
+39
+00:03:02.800 --> 00:03:05.660
+então já conta como sendo uma tentativa.
+
+40
+00:03:06.060 --> 00:03:08.960
+E assim por diante até nós chegarmos até a tentativa número 5.
+
+41
+00:03:09.040 --> 00:03:13.460
+Nós temos o backoff inicial, que é o tempo inicial de espera,
+
+42
+00:03:13.560 --> 00:03:17.480
+que no nosso caso aqui eu coloquei como 2 segundos, geralmente esse tempo aqui vai ser menor,
+
+43
+00:03:18.040 --> 00:03:21.840
+porém para nós vermos isso na prática aqui, eu coloquei um tempo um pouquinho maior.
+
+44
+00:03:22.060 --> 00:03:26.500
+O tempo máximo de espera, então nós teremos um tempo máximo aqui de 5 segundos.
+
+45
+00:03:26.780 --> 00:03:32.880
+Isso daqui é porque nós estamos aplicando, na verdade o GRPC aplica o que nós chamamos de backoff exponencial.
+
+46
+00:03:33.160 --> 00:03:37.460
+Talvez você já tenha ouvido falar desse termo porque ele é bem comum, que é o seguinte,
+
+47
+00:03:37.460 --> 00:03:44.460
+ao invés de nós fazermos tentativas a cada tempo determinado, a cada janela fixa de tempo,
+
+48
+00:03:49.080 --> 00:03:57.600
+nós vamos, na verdade, a cada nova tentativa nós vamos esperar um pouquinho mais para que o nosso back-end, para que o nosso server, ele tenha tempo de se recuperar. Então não faz sentido nós fazermos uma nova tentativa
+
+49
+00:03:57.600 --> 00:04:07.660
+depois de um segundo, e um segundo depois tentarmos de novo, um segundo depois tentarmos de novo, não faz sentido, nós sempre temos esse tempo fixo. Então nós aplicamos aqui o que é chamado de backoff exponencial,
+
+50
+00:04:08.200 --> 00:04:13.420
+que é este aumento no tempo de espera a cada requisição, a cada chamada.
+
+51
+00:04:13.420 --> 00:04:17.680
+E esse crescimento, esse aumento no tempo de espera, ele é exponencial,
+
+52
+00:04:17.940 --> 00:04:20.160
+por isso que é chamado de backoff exponencial.
+
+53
+00:04:20.620 --> 00:04:26.320
+E esse max backoff aqui, ele indica que nós nunca teremos uma espera maior do que 5 segundos.
+
+54
+00:04:26.460 --> 00:04:33.580
+Nós temos depois o backoff multiplier, que faz mais sentido quando nós analisamos aqui a implementação.
+
+55
+00:04:33.800 --> 00:04:40.720
+Eu estou aqui na proposta do client retry para o gRPC, eu encontrei esse link na própria documentação do gRPC,
+
+56
+00:04:40.920 --> 00:04:44.300
+então você consegue aí também encontrar com certa facilidade.
+
+57
+00:04:44.380 --> 00:04:45.240
+Onde ele explica como funciona esse backoff exponencial e ele tem uma fórmula. a implementação do gmpc então você consegue aí também encontrar com certa facilidade onde ele
+
+58
+00:04:45.240 --> 00:04:49.600
+explica como funciona esse pico exponencial e ele tem uma forma então na primeira tentativa
+
+59
+00:04:49.600 --> 00:04:55.780
+nós teremos aqui a espera inicial que nós definimos vezes um valor aleatório e é muito
+
+60
+00:04:55.780 --> 00:05:00.760
+importante esse valor aleatório pelo seguinte imagina que nós temos vários clientes consumindo
+
+61
+00:05:00.760 --> 00:05:06.240
+ali o serviço o nosso server e o nosso server ele fica indisponível por um tempo
+
+62
+00:05:06.240 --> 00:05:11.940
+nós temos ali uma falha uma falha temporária uma falha transiente quando acontece essa falha todos
+
+63
+00:05:11.940 --> 00:05:17.880
+os nossos clientes irão falhar todos os nossos clientes terão status de erro se nós não tivermos
+
+64
+00:05:17.880 --> 00:05:24.240
+esse valor aqui de aleatoriedade todos os nossos clientes vão esperar pelo mesmo tempo e vão
+
+65
+00:05:24.240 --> 00:05:27.160
+realizar uma nova tentativa exatamente no mesmo momento.
+
+66
+00:05:27.300 --> 00:05:32.900
+Então nós vamos sobrecarregar o nosso server e nós não daremos oportunidade ao server de se recuperar.
+
+67
+00:05:33.100 --> 00:05:40.680
+Tendo esse valor aqui aleatório, nós garantimos que cada cliente irá enviar ali na média uma nova tentativa,
+
+68
+00:05:41.040 --> 00:05:45.000
+esperando ali uma janela de tempo diferente do outro client, certo?
+
+69
+00:05:47.800 --> 00:05:54.080
+Então é muito importante nós levarmos isso em consideração, por isso que nós veremos no nosso exemplo que vai variar um pouco o tempo de espera por causa desse fator de aleatoriedade aqui.
+
+70
+00:05:54.080 --> 00:06:00.720
+Depois disso, nós teremos aqui para cada tentativa N, nós teremos essa fórmula sendo aplicada.
+
+71
+00:06:01.140 --> 00:06:07.860
+O backoff inicial vezes o backoff multiplier multiplier o multiplicador aqui de espera elevado
+
+72
+00:06:07.860 --> 00:06:13.140
+a n menos um porém nós sabemos que esse valor aqui não pode nunca ser maior ser maior do que
+
+73
+00:06:13.140 --> 00:06:18.780
+o becof máximo que nós definimos então se essa fórmula ela for maior do que os 5 segundos que
+
+74
+00:06:18.780 --> 00:06:28.020
+nós definimos lá ele vai garantir que nós teremos aqui os 5 segundos como sendo o valor máximo. E ele então multiplica novamente pelo fator de aleatoriedade.
+
+75
+00:06:28.140 --> 00:06:31.980
+Certo? Então, essa daqui é a lógica para o backoff exponencial.
+
+76
+00:06:32.480 --> 00:06:37.740
+Aqui no nosso exemplo eu defini 5 segundos e defini aqui o multiplicador de backoff de 2, né?
+
+77
+00:06:37.980 --> 00:06:38.880
+É um valor fixo aqui.
+
+78
+00:06:39.360 --> 00:06:43.860
+Agora, não existem parâmetros corretos que vão ser ideais para cada cenário.
+
+79
+00:06:43.940 --> 00:06:45.080
+Você precisa testar.
+
+80
+00:06:49.000 --> 00:06:49.680
+Então faça vários testes, entenda que modifique esses valores,
+
+81
+00:06:53.080 --> 00:06:55.320
+faça os testes e verifique se faz sentido o tempo de espera que está acontecendo para cada uma das suas tentativas.
+
+82
+00:06:55.320 --> 00:07:00.420
+E por fim nós temos aqui, muito importante, que são os status codes que podem ser retentados.
+
+83
+00:07:00.820 --> 00:07:02.980
+No caso eu coloquei aqui somente unavailable.
+
+84
+00:07:08.600 --> 00:07:09.040
+Então qualquer outro erro que acontecer diferente de unavailable, não haverá uma nova tentativa.
+
+85
+00:07:15.440 --> 00:07:18.760
+Porém, se houver um unavailable, nós vamos tentar até 5 vezes até que a gente tenha um resultado de sucesso ou então até que a gente ultrapasse essas 5 vezes.
+
+86
+00:07:19.340 --> 00:07:23.560
+Esse daqui é um array, então nós poderíamos colocar quantos status nós precisarmos,
+
+87
+00:07:23.640 --> 00:07:26.660
+mas é muito importante nós termos cuidado com esses status aqui, tá?
+
+88
+00:07:27.260 --> 00:07:29.980
+Então nós vamos testar por enquanto com esse unavailable.
+
+89
+00:07:30.400 --> 00:07:38.300
+E para que a gente consiga testar, nós vamos fazer o seguinte, nós vamos aqui no nosso back-end, no nosso server, melhor dizendo,
+
+90
+00:07:38.520 --> 00:07:49.480
+e nós vamos definir aqui uma variável estática nós teremos aqui private estetic será do tipo int e nós vamos
+
+91
+00:07:49.480 --> 00:07:55.540
+definir aqui um request count que vai começar igual a zero tá então a cada requisição nós vamos
+
+92
+00:07:55.540 --> 00:08:01.840
+incrementar esse request count podemos colocar request count mais mais e nós teremos a seguinte
+
+93
+00:08:01.840 --> 00:08:05.320
+lógica se o nosso request count count for menor ou igual a 4,
+
+94
+00:08:05.880 --> 00:08:07.280
+nós queremos lançar uma exceção.
+
+95
+00:08:07.540 --> 00:08:11.800
+Então, nas primeiras quatro tentativas que nós tivermos de chamar o nosso método,
+
+96
+00:08:12.120 --> 00:08:14.660
+eu estou colocando aqui dentro desse método ensureMarketIsOpen,
+
+97
+00:08:14.980 --> 00:08:18.200
+porque ele é sempre chamado em todos os nossos métodos.
+
+98
+00:08:18.300 --> 00:08:24.300
+Observe que nós temos ele aqui no GetStockPrice e nós temos ele também nos demais métodos,
+
+99
+00:08:27.520 --> 00:08:27.980
+já que os demais métodos chamam esse getStockPrice.
+
+100
+00:08:29.940 --> 00:08:30.440
+EnsureMarket is open aqui também.
+
+101
+00:08:32.580 --> 00:08:40.920
+Então, esse método sempre é chamado. Quando nós tivermos até quatro requisições, de um até quatro, nós vamos retornar aqui unavailable.
+
+102
+00:08:41.140 --> 00:08:42.680
+E dessa forma nós vamos conseguir testar.
+
+103
+00:08:42.800 --> 00:08:45.100
+Porém, depois eu gostaria de resetar aqui
+
+104
+00:08:45.100 --> 00:08:50.440
+nosso request count então nós teremos o seguinte cenário as quatro primeiras requisições vão sempre
+
+105
+00:08:50.440 --> 00:08:57.280
+falhar a quinta será bem sucedida e depois nós teremos as próximas quatro falhando depois uma
+
+106
+00:08:57.280 --> 00:09:01.300
+bem sucedida e assim por diante tá então dessa forma nós conseguimos testar aqui de uma forma
+
+107
+00:09:01.300 --> 00:09:05.460
+mais simples aqui eu não preciso nem mesmo inicializar, porque já inicializa com zero.
+
+108
+00:09:06.080 --> 00:09:13.760
+Vamos iniciar a nossa aplicação e agora aqui no nosso client nós precisamos ajustar aqui client.js para ler esse arquivo.
+
+109
+00:09:13.840 --> 00:09:21.700
+Então nós vamos ler esse arquivo utilizando o nosso objeto fs aqui do file system. Beleza, temos aqui o nosso service config,
+
+110
+00:09:21.700 --> 00:09:25.560
+ele está lendo o service config.json, o tf8.
+
+111
+00:09:25.620 --> 00:09:29.660
+Agora basta nós passarmos como parâmetro aqui dentro do nosso client.
+
+112
+00:09:30.160 --> 00:09:33.660
+Então todo o service config é enviado por parâmetro aqui,
+
+113
+00:09:34.120 --> 00:09:36.880
+utilizando essa chave grpc.serviceconfig.
+
+114
+00:09:36.880 --> 00:09:40.700
+Beleza, o nosso client já está configurado,
+
+115
+00:09:40.780 --> 00:09:50.940
+agora nós vamos utilizar para esse teste o método unário. Observe que aqui no server, eu não mostrei, mas nós temos aqui um log
+
+116
+00:09:50.940 --> 00:10:06.060
+information para que a gente veja essas requisições chegando aqui do lado do server. Vamos abrir aqui o terminal, criar um então executar node.client.js e nós temos aqui
+
+117
+00:10:06.060 --> 00:10:08.120
+um tempo de espera, agora sim
+
+118
+00:10:08.120 --> 00:10:09.900
+nós temos o deadline exceeded
+
+119
+00:10:09.900 --> 00:10:12.500
+então esse daqui é um ponto interessante que eu não mencionei
+
+120
+00:10:12.500 --> 00:10:14.060
+tá, quando nós aplicamos
+
+121
+00:10:14.060 --> 00:10:16.160
+as nossas políticas de retry, esses
+
+122
+00:10:16.160 --> 00:10:18.200
+retries vão acontecer somente dentro
+
+123
+00:10:18.200 --> 00:10:20.100
+do deadline que nós definimos
+
+124
+00:10:20.100 --> 00:10:21.960
+se o deadline for ultrapassado
+
+125
+00:10:21.960 --> 00:10:24.140
+mesmo que nós ainda tenhamos mais retries
+
+126
+00:10:24.140 --> 00:10:26.960
+para acontecerem, a nossa call vai falhar.
+
+127
+00:10:27.280 --> 00:10:28.780
+Esses retries não vão acontecer.
+
+128
+00:10:28.980 --> 00:10:33.960
+Então, todos os retries precisam estar dentro do deadline especificado.
+
+129
+00:10:34.120 --> 00:10:40.060
+Portanto, para que a gente consiga testar, eu vou aumentar aqui o nosso deadline para 20 segundos.
+
+130
+00:10:40.400 --> 00:10:43.520
+Vou colocar aqui mais 20 e aí sim nós vamos conseguir.
+
+131
+00:10:43.660 --> 00:10:46.120
+Deixa eu só restartar aqui a nossa aplicação
+
+132
+00:10:46.120 --> 00:10:48.240
+observe que nós temos aqui o erro
+
+133
+00:10:48.240 --> 00:10:50.380
+de deadline, porém nós vamos
+
+134
+00:10:50.380 --> 00:10:52.000
+ter aqui também os logs
+
+135
+00:10:52.000 --> 00:10:54.380
+nós temos aqui o request1, request2
+
+136
+00:10:55.020 --> 00:10:56.500
+e então
+
+137
+00:10:56.500 --> 00:10:57.900
+nós tivemos um problema aqui
+
+138
+00:10:57.900 --> 00:11:00.340
+com o deadline, deixa eu reiniciar aqui
+
+139
+00:11:00.340 --> 00:11:02.400
+beleza, o server já está disponível
+
+140
+00:11:02.400 --> 00:11:04.300
+aqui no nosso client nós vamos executar
+
+141
+00:11:04.300 --> 00:11:06.160
+de novo o node Client JS,
+
+142
+00:11:06.340 --> 00:11:08.060
+vamos aguardar aqui alguns instantes,
+
+143
+00:11:10.700 --> 00:11:12.020
+ele ainda está aguardando,
+
+144
+00:11:16.460 --> 00:11:17.780
+vamos dar uma olhada aqui,
+
+145
+00:11:17.860 --> 00:11:20.140
+nós temos request 4
+
+146
+00:11:20.140 --> 00:11:22.080
+e nós temos aqui a consulta com sucesso,
+
+147
+00:11:22.200 --> 00:11:24.060
+ao voltar, nós temos aqui
+
+148
+00:11:24.060 --> 00:11:30.400
+o preço da ação sendo o retorno com sucesso do nosso server,
+
+149
+00:11:30.860 --> 00:11:34.900
+porém, ao observar aqui, nós temos que tivemos vários erros.
+
+150
+00:11:35.220 --> 00:11:39.800
+Nós tivemos aqui primeiro o request 1, deixa eu ver aqui,
+
+151
+00:11:40.260 --> 00:11:46.320
+o request 1 que aconteceu às 13h37, 41 segundos, ponto 4, então 41,4.
+
+152
+00:11:46.520 --> 00:11:51.860
+Depois nós tivemos aqui o request 2, 41,6, observe que foi um pouquinho mais de um segundo.
+
+153
+00:11:52.380 --> 00:11:58.040
+Depois nós tivemos aqui 45,9, então já tivemos aqui um tempo bem maior de espera.
+
+154
+00:11:58.480 --> 00:12:10.500
+Lembrando, devido àquele aumento exponencial e também àquele fator de aleatoriedade. E depois, 5 segundos depois, observe que nós já estamos aqui praticamente no tempo máximo de backoff que nós definimos,
+
+155
+00:12:11.060 --> 00:12:13.060
+nós tivemos aqui o request número 4.
+
+156
+00:12:13.300 --> 00:12:17.260
+Então, por fim, nós retornamos à consulta do preço com sucesso.
+
+157
+00:12:17.260 --> 00:12:19.780
+Agora nós vamos mexer um pouquinho nisso daqui.
+
+158
+00:12:20.300 --> 00:12:28.180
+Nós vamos aqui alterar o nosso server para retornar outros status de erro de acordo com o request count.
+
+159
+00:12:28.460 --> 00:12:32.980
+Então vou ter aqui um switch, se o request count for igual a 1 nós vamos retornar unavailable,
+
+160
+00:12:33.200 --> 00:12:38.300
+se for 2 internal, se for 3 aborted e caso contrário nós vamos retornar unknown.
+
+161
+00:12:38.300 --> 00:12:44.040
+Eu vou colocar a aplicação para rodar de novo, agora aqui nós vamos executar o nosso client,
+
+162
+00:12:44.340 --> 00:12:45.940
+porém nós vamos fazer aqui uma alteração,
+
+163
+00:12:46.080 --> 00:12:51.280
+no nosso service config nós vamos colocar aqui unavailable e vamos colocar também internal.
+
+164
+00:12:51.840 --> 00:12:56.400
+E agora nós vamos executar aqui o nosso client, beleza? Vamos aguardar aqui alguns instantes,
+
+165
+00:12:56.400 --> 00:13:02.500
+e nós tivemos um erro, nós tivemos um erro aqui de abortado por conflito, que é justamente aqui o que acontece
+
+166
+00:13:02.500 --> 00:13:08.760
+na nossa terceira requisição, porém nós não retentamos porque esse aborted aqui não está lá na nossa lista.
+
+167
+00:13:08.980 --> 00:13:14.020
+Então, nós retentamos somente para o caso de unavailable e para o caso de internal.
+
+168
+00:13:14.500 --> 00:13:17.380
+Para o caso de aborted, não houve retentativa.
+
+169
+00:13:17.760 --> 00:13:23.220
+Então, acho que deu para ficar claro como funciona essa lógica aqui dos retryable status codes.
+
+170
+00:13:23.220 --> 00:13:29.220
+Nós poderíamos, então, evidentemente, colocar aqui depois aborted e, por fim, unknown.
+
+171
+00:13:29.860 --> 00:13:33.180
+Esses daqui são os erros mais comuns de nós retentarmos.
+
+172
+00:13:33.920 --> 00:13:37.860
+Nós não vamos colocar aqui argumento inválido, out of range ou alguns outros,
+
+173
+00:13:37.980 --> 00:13:39.920
+porque realmente eles não fazem sentido, tá?
+
+174
+00:13:39.920 --> 00:13:48.400
+Então, nunca faça isso, porque senão você vai sobrecarregar o seu server com chamadas que não faz sentido nós tentarmos novamente,
+
+175
+00:13:48.520 --> 00:13:52.660
+uma vez que às vezes o request está inválido, está mal formatado ou algo do tipo.
+
+176
+00:13:52.740 --> 00:13:57.300
+Então utilize somente esses erros aqui que faz sentido, tá?
+
+177
+00:13:57.300 --> 00:14:01.400
+Esse aborted, por exemplo, ele acontece geralmente quando há um conflito, né?
+
+178
+00:14:01.420 --> 00:14:05.100
+Quando há concorrência entre requisições, entre recursos.
+
+179
+00:14:05.580 --> 00:14:08.980
+Então, uma requisição é bem sucedida e as demais são abortadas.
+
+180
+00:14:09.080 --> 00:14:12.860
+Nesse caso, faz total sentido nós tentarmos depois de um tempo.
+
+181
+00:14:13.000 --> 00:14:16.140
+E anon também faz sentido, porque nós não sabemos qual é o erro.
+
+182
+00:14:16.240 --> 00:14:20.160
+Talvez depois de alguns segundos o nosso server seja restabelecido
+
+183
+00:14:20.160 --> 00:14:21.980
+e a gente consiga um status de sucesso.
+
+184
+00:14:22.560 --> 00:14:26.140
+Então, ao realizarmos aqui novamente uma tentativa
+
+185
+00:14:26.140 --> 00:14:28.900
+com todos esses quatro status codes aqui,
+
+186
+00:14:29.400 --> 00:14:33.300
+aí sim nós conseguiríamos obter uma resposta com sucesso.
+
+187
+00:14:33.400 --> 00:14:37.440
+Mas para isso eu preciso reiniciar aqui a minha aplicação
+
+188
+00:14:37.440 --> 00:14:41.400
+para que ele reinicie o nosso request count.
+
+189
+00:14:41.780 --> 00:14:43.140
+Beleza, a aplicação já está de pé.
+
+190
+00:14:43.280 --> 00:14:46.400
+Agora vamos executar aqui o client novamente, vamos aguardar
+
+191
+00:14:46.400 --> 00:14:49.600
+alguns segundos, ele está aqui já no nosso
+
+192
+00:14:49.600 --> 00:14:52.260
+request 4 e agora sim ele retornou
+
+193
+00:14:52.260 --> 00:14:54.900
+com sucesso e podemos observar que nós temos aqui o resultado
+
+194
+00:14:54.900 --> 00:14:57.820
+da nossa call que aconteceu com sucesso
+
+195
+00:14:57.820 --> 00:15:01.080
+eu espero que você tenha gostado, eu espero que você tenha aprendido com mais essa aula
+
+196
+00:15:01.080 --> 00:15:03.020
+e vejo você na nossa próxima aula
+

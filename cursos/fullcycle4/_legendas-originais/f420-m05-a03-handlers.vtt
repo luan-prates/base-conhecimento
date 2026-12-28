@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:02.930
+Com a adoção de CQRS nas nossas aplicações,
+
+2
+00:00:02.930 --> 00:00:06.890
+agora nós teremos uma categoria nova de componentes que são os handlers,
+
+3
+00:00:06.970 --> 00:00:08.990
+que na verdade não é uma categoria nova, tá?
+
+4
+00:00:09.050 --> 00:00:10.630
+Na verdade é simplesmente um nome diferente.
+
+5
+00:00:11.450 --> 00:00:14.330
+Agora nossos use cases ou application services,
+
+6
+00:00:14.570 --> 00:00:16.930
+seja lá o que for que você esteja utilizando,
+
+7
+00:00:17.010 --> 00:00:21.110
+passam a ser chamados de command handlers ou query handlers, tá?
+
+8
+00:00:21.730 --> 00:00:24.770
+Bom, pode parecer simplesmente uma mudança de nomes.
+
+9
+00:00:25.180 --> 00:00:29.260
+E às vezes vai ser de fato uma mudança de nomes, porém é algo importante,
+
+10
+00:00:29.360 --> 00:00:34.240
+porque nós vamos estar adotando as convenções que a comunidade também adota.
+
+11
+00:00:34.340 --> 00:00:36.860
+Então qualquer um que bater o olho ali na sua aplicação,
+
+12
+00:00:37.020 --> 00:00:39.800
+ao ver Command Handlers e Query Handlers,
+
+13
+00:00:39.900 --> 00:00:43.080
+eles vão entender que você está utilizando o CQRS
+
+14
+00:00:43.080 --> 00:00:46.440
+e também deixa explícito ali a intenção,
+
+15
+00:00:46.440 --> 00:00:50.540
+né? A intenção que você tem com a criação daquela classe,
+
+16
+00:00:50.540 --> 00:00:54.720
+com a criação daquele Command Handler ou Query Handler. E detalhe,
+
+17
+00:00:55.850 --> 00:01:00.890
+Esses query handlers aqui, às vezes, eles não vão existir, tá?
+
+18
+00:01:01.070 --> 00:01:04.810
+Pode acontecer de você querer simplificar ali os seus
+
+19
+00:01:04.810 --> 00:01:08.650
+query handlers para que a sua camada de apresentação,
+
+20
+00:01:08.650 --> 00:01:10.150
+o seu controller, por exemplo,
+
+21
+00:01:10.150 --> 00:01:14.870
+simplesmente acesse um Data Access Object, um DAO,
+
+22
+00:01:14.970 --> 00:01:20.030
+que já vai retornar as suas informações sem mesmo passar pela camada de aplicação.
+
+23
+00:01:20.210 --> 00:01:23.650
+Pode ser isso, você pode fazer isso aí. Sem nenhum problema, tá?
+
+24
+00:01:23.710 --> 00:01:25.930
+É claro que você não vai acessar diretamente aquele objeto,
+
+25
+00:01:26.150 --> 00:01:27.970
+né? Definido na infraestrutura, não.
+
+26
+00:01:28.010 --> 00:01:32.550
+Você vai ter uma interface ali, definida pela própria camada de apresentação,
+
+27
+00:01:32.550 --> 00:01:35.730
+que é implementada na camada de infraestrutura,
+
+28
+00:01:35.730 --> 00:01:40.030
+mas sem passar pela camada de aplicação. Então,
+
+29
+00:01:40.090 --> 00:01:43.330
+vai depender daquilo que você preferir, tá? Porém,
+
+30
+00:01:43.330 --> 00:01:47.830
+é bem comum nós ouvirmos aí falar de Command Handlers e Query Handlers,
+
+31
+00:01:47.910 --> 00:01:49.590
+tá? Novamente, não é o nome...
+
+32
+00:01:50.110 --> 00:01:54.650
+Não é porque você alterou o nome dos seus use cases que agora você adota CQRS.
+
+33
+00:01:54.830 --> 00:01:58.930
+É importante que a intenção proposta por
+
+34
+00:01:58.930 --> 00:02:01.950
+esse padrão esteja implementada no seu código.
+
+35
+00:02:02.070 --> 00:02:05.970
+Não faz sentido você ter ali um query render, por exemplo,
+
+36
+00:02:05.970 --> 00:02:10.670
+que altera o estado da sua aplicação. Isso aí não é adotar CQRS, beleza?
+
+37
+00:02:11.390 --> 00:02:16.430
+Bom, existem três estilos diferentes mais comuns de nós implementarmos os renders,
+
+38
+00:02:16.490 --> 00:02:18.230
+de nós organizarmos esses renders.
+
+39
+00:02:18.760 --> 00:02:21.600
+O primeiro deles é de forma categorizada, ou seja,
+
+40
+00:02:21.700 --> 00:02:24.120
+um Application Service com vários handlers. Então,
+
+41
+00:02:24.180 --> 00:02:30.380
+se a sua aplicação utiliza Application Services com vários métodos,
+
+42
+00:02:30.380 --> 00:02:33.360
+às vezes você tem ali um Application Service de Customer,
+
+43
+00:02:33.620 --> 00:02:35.240
+e aí você tem um Get Customer,
+
+44
+00:02:35.520 --> 00:02:39.500
+um Create Customer e vários outros métodos dessa forma.
+
+45
+00:02:39.740 --> 00:02:44.780
+Às vezes você pode simplesmente segregar o que é leitura, o que é escrita,
+
+46
+00:02:44.840 --> 00:02:49.130
+mas ainda manter uma classe com... vários métodos. Então,
+
+47
+00:02:49.230 --> 00:02:51.450
+você pode fazer isso sem nenhum problema.
+
+48
+00:02:51.590 --> 00:02:53.230
+Uma Application Service com vários handlers.
+
+49
+00:02:53.510 --> 00:02:55.350
+Existem também aqueles que são dedicados,
+
+50
+00:02:55.350 --> 00:03:00.390
+onde cada handler em uma classe possui somente um único método.
+
+51
+00:03:00.410 --> 00:03:05.090
+Então, na verdade, nós temos uma classe com um único handler, com um único método.
+
+52
+00:03:05.390 --> 00:03:08.750
+Se você tem a sua aplicação já utilizando
+
+53
+00:03:08.750 --> 00:03:13.190
+Clean Architecture e você está pensando em adotar CQRS,
+
+54
+00:03:14.050 --> 00:03:16.070
+Provavelmente você vai adotar aqui esse estilo,
+
+55
+00:03:16.170 --> 00:03:21.170
+onde você vai ter handlers dedicados. É muito mais simples. Na verdade,
+
+56
+00:03:21.290 --> 00:03:24.450
+provavelmente o seu use case já está bem preparado
+
+57
+00:03:24.450 --> 00:03:27.770
+para adotar esse CQRS dessa forma aqui.
+
+58
+00:03:27.950 --> 00:03:33.830
+E é a forma que eu prefiro. Agora, existe também aqui um estilo,
+
+59
+00:03:33.950 --> 00:03:38.150
+que é o estilo de messaging, e ele é aplicado exclusivamente aos comandos.
+
+60
+00:03:38.600 --> 00:03:41.180
+Quando nós queremos que esses comandos sejam processados,
+
+61
+00:03:41.180 --> 00:03:43.780
+sejam manipulados de forma assíncrona,
+
+62
+00:03:43.780 --> 00:03:46.060
+utilizando runners dedicados. Então,
+
+63
+00:03:46.140 --> 00:03:50.080
+ao invés de você processar o seu comando de forma assíncrona,
+
+64
+00:03:50.100 --> 00:03:52.840
+você faz simplesmente uma validação inicial,
+
+65
+00:03:54.080 --> 00:04:00.880
+verifica se o input do usuário está correto, não tem nenhum problema de formatação.
+
+66
+00:04:01.450 --> 00:04:06.090
+E ao invés de chamar o handler, você emite uma mensagem. Você vai, por exemplo,
+
+67
+00:04:06.110 --> 00:04:09.350
+emitir uma mensagem para o RabbitMQ para que o handler,
+
+68
+00:04:09.430 --> 00:04:13.070
+então, processe essa mensagem de forma assíncrona, tá?
+
+69
+00:04:14.050 --> 00:04:15.950
+É claro, essa abordagem aqui é bem interessante,
+
+70
+00:04:16.010 --> 00:04:17.690
+porém ela é muito mais complexa. Então,
+
+71
+00:04:17.750 --> 00:04:19.270
+se você está começando agora,
+
+72
+00:04:19.570 --> 00:04:24.590
+eu sugiro que você comece com uma das abordagens síncronas. Beleza? Então,
+
+73
+00:04:24.610 --> 00:04:31.960
+um handler nada mais é do que um manipulador do seu comando ou então... da sua query,
+
+74
+00:04:32.000 --> 00:04:35.520
+aquilo que antes você chamava simplesmente de application service ou de use case,
+
+75
+00:04:35.740 --> 00:04:39.420
+agora nós dividimos em command handler ou query handler.
+

@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.520
+Salve, Daz, beleza? Continuando nossa saga aqui no nosso curso de REST,
+
+2
+00:00:03.520 --> 00:00:07.520
+eu queria voltar àquela questão do stateless que nós aplicamos
+
+3
+00:00:07.520 --> 00:00:10.740
+ali na nossa API. Agora a API não depende de mais nada de sessão,
+
+4
+00:00:11.420 --> 00:00:15.340
+porque eu vejo muitas APIs, às vezes,
+
+5
+00:00:15.460 --> 00:00:19.360
+que trabalham com sessão e eu quero discutir sobre se pode,
+
+6
+00:00:19.480 --> 00:00:23.460
+se não pode, que nós podemos refletir sobre isso.
+
+7
+00:00:24.180 --> 00:00:28.120
+Eu tinha deixado justamente aqueles endpoints aqui de sessão,
+
+8
+00:00:28.120 --> 00:00:33.200
+eu faço aqui o login e ele tem aqui o cookie
+
+9
+00:00:33.200 --> 00:00:40.340
+da autenticação que aconteceu, e esse cookie tem que ser passado.
+
+10
+00:00:40.980 --> 00:00:50.100
+A questão é que poder não pode, porque senão você não está preenchendo aquele requisito ali,
+
+11
+00:00:50.240 --> 00:00:53.700
+dos cinco pilares, dos princípios que nós vimos.
+
+12
+00:00:54.160 --> 00:01:12.740
+Mas acontece que às vezes tem APIs que estão dessa forma. É comum APIs terem múltiplas formas de autenticação.
+
+13
+00:01:13.160 --> 00:01:13.880
+Isso acontece.
+
+14
+00:01:15.660 --> 00:01:21.960
+Dessa forma, como que a gente poderia não estar dentro da arquitetura REST?
+
+15
+00:01:22.540 --> 00:01:29.620
+Porque você está sendo stateful. E a questão é, vai chegar aí o pessoal lá do IETF,
+
+16
+00:01:29.680 --> 00:01:32.920
+o W3C para poder te prender ou poder fechar a sua API?
+
+17
+00:01:32.920 --> 00:01:37.120
+Não. A questão não existe certo ou errado.
+
+18
+00:01:37.820 --> 00:01:40.760
+Mas uma vez que você está trabalhando de modo stateful,
+
+19
+00:01:41.020 --> 00:01:44.000
+saiba que você vai ter que lidar com uma série de questões
+
+20
+00:01:44.000 --> 00:01:45.900
+para poder lidar com o esclonamento
+
+21
+00:01:45.900 --> 00:01:47.760
+da CPI. Você vai ter que jogar
+
+22
+00:01:47.760 --> 00:01:49.040
+sua sessão num
+
+23
+00:01:49.040 --> 00:01:52.100
+serviço como um Redis ou banco de dados
+
+24
+00:01:52.100 --> 00:01:54.000
+ou alguma coisa assim, não vai poder deixar em memória
+
+25
+00:01:54.000 --> 00:01:55.960
+se você quer ter várias réplicas
+
+26
+00:01:55.960 --> 00:01:57.680
+toda vez que você receber a requisição
+
+27
+00:01:57.680 --> 00:01:59.500
+você vai ter que recuperar essa sessão
+
+28
+00:01:59.500 --> 00:02:02.040
+à medida que
+
+29
+00:02:02.040 --> 00:02:08.740
+essas sessões vão aumentando também, você vai ter que gerenciar muitos dados.
+
+30
+00:02:09.660 --> 00:02:13.200
+É bom que você destrua essas sessões de tempos em tempos.
+
+31
+00:02:13.200 --> 00:02:18.680
+Tem linguagens como PHP lá que trabalham com o conceito de garbage collector da sessão.
+
+32
+00:02:18.780 --> 00:02:23.200
+Enfim, você vai ter que lidar com várias coisas para que você consiga fazer o escalonamento.
+
+33
+00:02:23.720 --> 00:02:23.800
+é lidar com várias coisas para que você consiga fazer o escalonamento.
+
+34
+00:02:25.440 --> 00:02:27.580
+Se a gente fosse trabalhar no Express,
+
+35
+00:02:29.980 --> 00:02:39.220
+assim, nesse código comentado aqui, que a gente conseguiria verificar se o usuário está autenticado com a questão da sessão,
+
+36
+00:02:39.340 --> 00:02:42.340
+porque ele acaba montando aqui a questão da sessão,
+
+37
+00:02:43.140 --> 00:02:45.680
+e aí quando o Express recebe a chamada,
+
+38
+00:02:45.900 --> 00:02:48.080
+a gente já consegue pegar o objeto session,
+
+39
+00:02:48.180 --> 00:02:50.800
+no login ele cria esse user ID ali.
+
+40
+00:02:53.080 --> 00:02:56.580
+Então, ele armazena ali na sessão e salva,
+
+41
+00:02:56.660 --> 00:02:59.500
+gerado o cookie, e aqui a gente consegue fazer a verificação.
+
+42
+00:03:00.160 --> 00:03:03.140
+Para que eu consiga trabalhar com múltiplas autenticações,
+
+43
+00:03:03.140 --> 00:03:07.080
+eu só estou mostrando que é possível fazer isso,
+
+44
+00:03:07.900 --> 00:03:12.480
+nós temos que trabalhar de forma não tão restritiva com esses dois midranges aqui.
+
+45
+00:03:12.800 --> 00:03:18.560
+O Express todo é formado no ONU Style, que é essa arquitetura baseada em midranges.
+
+46
+00:03:18.560 --> 00:03:24.660
+Eu tenho várias funções que vão ser executadas no processo de requisição e resposta.
+
+47
+00:03:24.760 --> 00:03:30.080
+Uma função passa para outra, passa para outra, às vezes alguma pode decidir já retornar a resposta,
+
+48
+00:03:30.540 --> 00:03:35.680
+ela vai chegar lá na rota e depois ainda eu posso ter outras funções sendo executadas após.
+
+49
+00:03:36.580 --> 00:03:41.380
+Eu poderia trabalhar de forma não restritiva, por exemplo, se eu não achei aqui no caso da sessão,
+
+50
+00:03:42.740 --> 00:03:45.300
+o usuário não retornaria um erro.
+
+51
+00:03:47.940 --> 00:03:49.960
+Só não achei aqui o usuário.
+
+52
+00:03:50.980 --> 00:03:53.040
+Na hora que eu estivesse trabalhando com o token,
+
+53
+00:03:53.780 --> 00:03:56.900
+se eu não tiver o token aqui também, por exemplo,
+
+54
+00:03:57.160 --> 00:04:01.540
+se eu passei o token em outra história, se eu não tiver o token,
+
+55
+00:04:02.080 --> 00:04:04.480
+eu não retornaria esse erro aqui.
+
+56
+00:04:04.620 --> 00:04:08.260
+Aí eu poderia colocar um app use aqui, eu recebo
+
+57
+00:04:08.260 --> 00:04:12.300
+a requisição, a resposta e o next
+
+58
+00:04:12.300 --> 00:04:16.520
+que passa a requisição para os próximos. Depois disso tudo
+
+59
+00:04:16.520 --> 00:04:20.300
+aqui, eu poderia estabelecer no mid-wire de cima esse
+
+60
+00:04:20.300 --> 00:04:24.660
+hack user. Se eu conseguir achar o hack user
+
+61
+00:04:24.660 --> 00:04:30.300
+aqui, eu colocaria Hack User ID é igual a Hack Session User ID,
+
+62
+00:04:30.300 --> 00:04:39.680
+até mesmo para a gente não ficar acessando a sessão lá nos nossos, nossas rotas, eu acesso diretamente dessa forma aqui, tá?
+
+63
+00:05:01.200 --> 00:05:07.460
+Então a gente poderia ter esse Protected Routes, ele não precisaria ficar aqui, ele poderia ficar justamente nesse trecho na verdade poder ficar aqui então eu olho assim ó
+
+64
+00:05:07.460 --> 00:05:10.140
+se a rota é protegida
+
+65
+00:05:10.140 --> 00:05:12.900
+e eu não tenho o REC e o userID
+
+66
+00:05:12.900 --> 00:05:18.180
+significa que ele passou pelos dois middlers porque esse aqui vai ser executado depois deles
+
+67
+00:05:18.180 --> 00:05:19.380
+então
+
+68
+00:05:19.380 --> 00:05:22.160
+aí eu devolvo aqui uma resposta de erro
+
+69
+00:05:22.160 --> 00:05:25.880
+e aí eu posso ter várias maneiras de retornar esse erro.
+
+70
+00:05:26.060 --> 00:05:29.840
+Eu posso pegar o header da resposta, a gente vai falar disso depois,
+
+71
+00:05:30.900 --> 00:05:37.240
+posso pegar o header ali e ver qual é o accept dele, ele aceita em HTML ou JSON,
+
+72
+00:05:37.240 --> 00:05:42.600
+e aí eu retorno da forma que é também, porque às vezes a minha API aqui está com sessão,
+
+73
+00:05:42.740 --> 00:05:47.740
+porque está com alguma ligação com uma aplicação HTML antiga,
+
+74
+00:05:47.740 --> 00:05:54.560
+aí eu poderia retornar uma página de erro, ou algo desse sentido, enfim.
+
+75
+00:05:55.260 --> 00:06:01.640
+Mas aí são modos de trabalhar, posso ter múltiplas formas de autenticar o usuário,
+
+76
+00:06:02.060 --> 00:06:07.440
+e eu não posso retornar um erro ali quando eu não tenho a informação, no caso aqui por exemplo da sessão
+
+77
+00:06:07.440 --> 00:06:12.160
+eu não tenho ela, mas não significa que eu não passei o token, se eu não passei
+
+78
+00:06:12.160 --> 00:06:15.960
+o token também, eu vou deixar pra frente esse carinha aqui que vai
+
+79
+00:06:15.960 --> 00:06:19.860
+verificar tudo, eu vou deixar isso aqui comentado
+
+80
+00:06:19.860 --> 00:06:24.200
+mas no final das contas
+
+81
+00:06:24.200 --> 00:06:26.020
+nós não vamos trabalhar com sessão,
+
+82
+00:06:26.240 --> 00:06:28.220
+então eu vou deixar isso aqui comentado também,
+
+83
+00:06:29.060 --> 00:06:30.100
+isso aqui também.
+
+84
+00:06:31.240 --> 00:06:36.140
+Não temos mais essa necessidade de trabalhar com sessão,
+
+85
+00:06:36.140 --> 00:06:38.380
+mas esse cenário, ele acontece,
+
+86
+00:06:38.520 --> 00:06:40.980
+mas é que a gente tem que ter aquela consciência
+
+87
+00:06:40.980 --> 00:06:45.880
+de saber lidar, saber que a nossa API vai ser mais difícil
+
+88
+00:06:45.880 --> 00:06:51.240
+para poder atender a muitas solicitações, para poder escalonar.
+
+89
+00:06:51.240 --> 00:06:57.500
+E a gente tem que ter consciência que não estamos trabalhando com REST, tá?
+
+90
+00:06:58.000 --> 00:07:02.020
+Porque para ser REST, você tem que fazer a sua API ser stateless.
+
+91
+00:07:02.560 --> 00:07:06.000
+Você está quebrando um princípio por alguma
+
+92
+00:07:06.000 --> 00:07:07.620
+restrição de negócio que está dentro
+
+93
+00:07:07.620 --> 00:07:09.960
+do jogo. Mas aí a gente não
+
+94
+00:07:09.960 --> 00:07:11.880
+pode falar que
+
+95
+00:07:11.880 --> 00:07:13.680
+essa API é RESTful.
+
+96
+00:07:14.340 --> 00:07:15.820
+Porque está no DNA
+
+97
+00:07:15.820 --> 00:07:17.760
+do RESTful ser stateless.
+
+98
+00:07:17.900 --> 00:07:19.200
+E você adicionou seção aqui.
+
+99
+00:07:19.880 --> 00:07:21.940
+Ah, mas a gente não pode falar que ela é stateless.
+
+100
+00:07:22.060 --> 00:07:23.940
+Você tem uma API REST
+
+101
+00:07:23.940 --> 00:07:25.120
+que utiliza os princípios,
+
+102
+00:07:25.280 --> 00:07:29.560
+mas ela não é a glória do REST que a gente está chegando ali,
+
+103
+00:07:29.680 --> 00:07:33.180
+porque apesar dos níveis ali não falarem,
+
+104
+00:07:33.320 --> 00:07:35.580
+especificamente que ele está focando mais na implementação
+
+105
+00:07:35.580 --> 00:07:41.580
+e nos pilares ali de URIs, verbos e etc.,
+
+106
+00:07:41.580 --> 00:07:43.480
+você está quebrando aqueles princípios lá.
+
+107
+00:07:43.480 --> 00:07:45.320
+Então, eu queria deixar isso claro
+
+108
+00:07:45.320 --> 00:07:48.000
+pra mostrar que
+
+109
+00:07:48.000 --> 00:07:49.840
+a autenticação de várias
+
+110
+00:07:49.840 --> 00:07:52.040
+formas, isso acontece em APIs
+
+111
+00:07:52.040 --> 00:07:54.260
+tem muitas aplicações dessa forma
+
+112
+00:07:54.260 --> 00:07:56.100
+e que a gente tem que ter
+
+113
+00:07:56.100 --> 00:07:57.580
+ciência das coisas. Então, pessoal,
+
+114
+00:07:57.860 --> 00:07:59.420
+vamos continuar nossa saga, é isso aí
+
+115
+00:07:59.420 --> 00:08:00.360
+e até a próxima.
+

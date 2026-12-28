@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:07.540
+Nesta aula nós vamos falar sobre o Legacy Builder, ou a forma tradicional de se fazer build de imagens com o Docker.
+
+2
+00:00:08.380 --> 00:00:14.220
+Essa maneira tradicional ainda está presente no Docker, apenas por questões de compatibilidade,
+
+3
+00:00:14.780 --> 00:00:19.720
+mas não é mais recomendado que você a utilize, porque nós temos o Build Kit,
+
+4
+00:00:20.740 --> 00:00:23.620
+que é aquele componente que está no Mobi Project,
+
+5
+00:00:23.620 --> 00:00:28.760
+que vai permitir que a gente gere as imagens com muito mais eficiência.
+
+6
+00:00:28.880 --> 00:00:32.140
+Nós vamos falar muito nesse capítulo sobre build.
+
+7
+00:00:32.140 --> 00:00:37.480
+Então, é importante entender como que esse sistema tradicional funciona.
+
+8
+00:00:38.180 --> 00:00:42.120
+Vamos entender como que o sistema desse build legado funciona.
+
+9
+00:00:42.740 --> 00:01:05.580
+Então, uma vez que você executa o comando de build, passando um dockerfile, vai ser anal Mas em relação às instruções como
+
+10
+00:01:05.580 --> 00:01:07.360
+run e copy,
+
+11
+00:01:07.360 --> 00:01:09.260
+a mudança
+
+12
+00:01:09.260 --> 00:01:12.760
+é bem maior. Nós vamos falar depois do build kit, mas
+
+13
+00:01:12.760 --> 00:01:15.640
+no build legacy, para cada
+
+14
+00:01:15.640 --> 00:01:21.160
+run, copy ou outras instruções que façam alteração no sistema de arquivos
+
+15
+00:01:21.160 --> 00:01:22.760
+ali da imagem,
+
+16
+00:01:22.760 --> 00:01:25.340
+que gerem novos arquivos.
+
+17
+00:01:25.660 --> 00:01:26.000
+Então,
+
+18
+00:01:28.000 --> 00:01:29.960
+a ideia é levantar um container temporário, você não vê esse
+
+19
+00:01:29.960 --> 00:01:31.040
+container temporário,
+
+20
+00:01:32.320 --> 00:01:34.160
+e realizar o
+
+21
+00:01:34.160 --> 00:01:34.800
+commit
+
+22
+00:01:34.800 --> 00:01:38.120
+daquela alteração que aconteceu
+
+23
+00:01:38.120 --> 00:01:39.920
+da instrução. Então, ele vai levantar o
+
+24
+00:01:39.920 --> 00:01:41.760
+container temporário e vai
+
+25
+00:01:41.760 --> 00:01:44.320
+executar, nesse caso, um apt-install
+
+26
+00:01:44.320 --> 00:01:45.240
+curr get
+
+27
+00:01:45.240 --> 00:01:46.900
+ou o que você tiver colocado.
+
+28
+00:01:46.960 --> 00:01:51.020
+Isso aqui vai acabar alterando várias pastas lá no Linux.
+
+29
+00:01:51.020 --> 00:01:59.060
+Então, o commit acaba gerando uma camada nova na imagem.
+
+30
+00:01:59.600 --> 00:02:03.940
+Então, o legacy builder acaba guardando essa camada.
+
+31
+00:02:03.940 --> 00:02:05.660
+o Legacy Builder acaba guardando essa camada.
+
+32
+00:02:11.000 --> 00:02:11.800
+É uma prática muito comum, você pode fazer o docker commit mais o id do container,
+
+33
+00:02:13.820 --> 00:02:20.080
+então é como se você estivesse fazendo um git commit, você não vai acrescentando camadas ali à árvore ao histórico de commits,
+
+34
+00:02:20.240 --> 00:02:24.400
+então isso aqui vai acabar gerando uma nova layer.
+
+35
+00:02:24.700 --> 00:02:25.600
+então isso aqui vai acabar gerando uma nova layer.
+
+36
+00:02:28.560 --> 00:02:31.060
+E esse container que já é baseado numa imagem, a imagem é imutável,
+
+37
+00:02:31.060 --> 00:02:35.460
+mas quando eu faço o commit, ele acrescenta mais um layer,
+
+38
+00:02:35.460 --> 00:02:37.700
+posso fazer quantos commits eu quiser.
+
+39
+00:02:37.700 --> 00:02:42.460
+Então, é justamente assim que o Legacy Builder...
+
+40
+00:02:42.460 --> 00:02:49.440
+A gente pode falar trabalhável, porque ele ainda existe. É justamente dessa maneira.
+
+41
+00:02:49.440 --> 00:02:53.500
+Aí, no final, a imagem vai ser
+
+42
+00:02:53.500 --> 00:03:02.900
+a junção de todos os layers gerados por esses containers temporários. Se tornam aqui a imagem.
+
+43
+00:03:02.900 --> 00:03:06.840
+Esse Legacy Builder rodou muito bem durante um certo tempo, mas
+
+44
+00:03:06.840 --> 00:03:28.500
+começou-se a vir problemas. Compatibilidade com outras ferramentas, pensando que outras empresas
+
+45
+00:03:28.500 --> 00:03:32.340
+ou pessoas poderiam criar um dialeto diferente para
+
+46
+00:03:32.340 --> 00:03:36.520
+não trabalhar diretamente com esse Dockerfile, ou
+
+47
+00:03:36.520 --> 00:03:40.520
+poderíamos ter versões diferentes desse Dockerfile, então esse Legacy Builder não
+
+48
+00:03:40.520 --> 00:03:44.140
+trabalha com isso. Também, quando vai se falar em
+
+49
+00:03:44.140 --> 00:03:57.760
+paralelismo, colocar builds paralelos, também não era possível.
+
+50
+00:03:57.760 --> 00:04:06.420
+Vamos pegar um cenário que é muito comum, às vezes você tem múltiplos frontss. Tem um from aqui, tem outro from aqui.
+
+51
+00:04:08.000 --> 00:04:11.360
+Aí esse primeiro serve para poder organizar alguma coisa, o segundo também.
+
+52
+00:04:11.580 --> 00:04:14.200
+E nesse terceiro que eu tenho aqui a imagem final.
+
+53
+00:04:20.400 --> 00:04:21.220
+Muito comum.
+
+54
+00:04:22.280 --> 00:04:27.900
+Às vezes, esse primeiro e o segundo, eles não têm uma dependência entre um e outro,
+
+55
+00:04:28.020 --> 00:04:32.720
+então eles poderiam ocorrer de forma paralela no Legacy Builder, isso não acontece.
+
+56
+00:04:33.320 --> 00:04:39.340
+Também, sistema de caching é ineficiente, enfim.
+
+57
+00:04:40.500 --> 00:04:44.680
+Foi criado um sistema de build para poder fazer o build, mas não foi pensado,
+
+58
+00:04:44.680 --> 00:05:06.900
+a princípio nem era possível fazer isso no futuro, não sabia-se para onde isso ia. para que a gente tenha performance, builds paralelos, caches eficientes,
+
+59
+00:05:07.040 --> 00:05:15.080
+e suporte a um monte de outras coisas que nós vamos ver durante esse capítulo e ao curso de forma geral.
+
+60
+00:05:15.220 --> 00:05:18.360
+Mas é interessante ver que mesmo uma ferramenta como essa,
+
+61
+00:05:19.200 --> 00:05:28.380
+ela tomou determinadas decisões, que as decisões foram sendo corrigidas, maturadas, refeitas, refaturadas,
+
+62
+00:05:28.480 --> 00:05:32.140
+justamente para poder adequar ao contexto que ela estava.
+

@@ -1,0 +1,938 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.260
+Salve, belezas? Continuamos a passar aqui o nosso curso de Docker para desenvolvimento.
+
+2
+00:00:04.500 --> 00:00:08.020
+Nós vamos continuar com o modo watch, agora vendo um exemplo mais complexo.
+
+3
+00:00:08.120 --> 00:00:11.520
+Eu peguei um framework da comunidade Node chamado de NestJS.
+
+4
+00:00:11.960 --> 00:00:17.420
+É um framework que é bem utilizado e é uma aplicação mais complexa
+
+5
+00:00:17.420 --> 00:00:21.600
+e vai ser interessante ver tanto o Dockerfile como que ele vai ficar,
+
+6
+00:00:22.040 --> 00:00:23.460
+quanto o Docker Compose.
+
+7
+00:00:24.060 --> 00:00:28.100
+Então, vamos lá. Esse exemplo vai ficar aqui na pasta
+
+8
+00:00:28.100 --> 00:00:32.320
+mais exemplos, modo watch, e aí tem a pastinha
+
+9
+00:00:32.320 --> 00:00:34.560
+nest.js.example, tá?
+
+10
+00:00:36.020 --> 00:00:40.120
+Então, esse aqui é o dockerfile. Ele utiliza
+
+11
+00:00:40.120 --> 00:00:44.120
+os mesmos princípios que nós já vimos lá no capítulo anterior.
+
+12
+00:00:45.940 --> 00:00:48.480
+Primeiro, nós delimitamos uma imagem
+
+13
+00:00:48.480 --> 00:00:52.220
+Node, então a imagem Slim. Aqui em cima
+
+14
+00:00:52.220 --> 00:00:55.280
+especificamos o que é necessário para poder
+
+15
+00:00:55.280 --> 00:01:00.280
+executar esse projeto em modo desenvolvimento. Inclusive
+
+16
+00:01:00.280 --> 00:01:04.020
+esse PROC PS aqui, ele vai colocar lá
+
+17
+00:01:04.020 --> 00:01:06.360
+o PROC do Linux, né?
+
+18
+00:01:06.400 --> 00:01:12.660
+Porque quando esse framework roda, toda vez que você salva um arquivo,
+
+19
+00:01:13.040 --> 00:01:17.540
+ele vai quicar o servidor Node e vai subir um novo.
+
+20
+00:01:17.660 --> 00:01:20.260
+Então ele tem que saber, ele roda um comando ali do proc
+
+21
+00:01:20.260 --> 00:01:23.660
+pra saber o ID do processo que tá rodando.
+
+22
+00:01:23.760 --> 00:01:25.940
+Então se ele não tiver isso aqui aqui ele vai acabar crashando.
+
+23
+00:01:26.400 --> 00:01:32.960
+Aí tem o usuário Node que inclusive está criando ali a pasta app, o diretório de trabalho,
+
+24
+00:01:33.680 --> 00:01:39.260
+aí daqui para baixo que é a diferença, porque na hora que a gente tem o modo watch,
+
+25
+00:01:51.180 --> 00:01:52.280
+Nós não vamos, inclusive eu vou mostrar ele aqui, no Modo Watch a gente não vai sincronizar a NodeModules que está aqui.
+
+26
+00:01:53.200 --> 00:01:54.340
+Por quê?
+
+27
+00:02:00.260 --> 00:02:01.120
+O Modo Watch vai ser mais eficiente que um volume, para poder fazer essa sincronização,
+
+28
+00:02:09.220 --> 00:02:09.660
+mas como ele trabalha com multiprocessos, se você tiver muitos arquivos, vai ter um uso de CPU intenso.
+
+29
+00:02:11.540 --> 00:02:11.900
+Então, não é recomendado, tá?
+
+30
+00:02:17.340 --> 00:02:17.620
+Isso vale também para a pasta lá do Composer do PHP Avendor,
+
+31
+00:02:23.620 --> 00:02:24.180
+pasta... você tem suas libs com Python, se você tiver muitos arquivos aqui, não vale a pena.
+
+32
+00:02:30.000 --> 00:02:36.000
+Inclusive, uma diferença que vai acabar acontecendo quando você trabalha com ele é determinar aquele docker ignore, porque você vai colocar tudo que vai ser ignorado aqui, então eu
+
+33
+00:02:36.000 --> 00:02:41.000
+estou ignorando a node modules, uma .git que inclusive eu até vou fazer uma coisa aqui,
+
+34
+00:02:41.000 --> 00:02:47.600
+eu vou entrar na pasta do nest e já vou excluir, porque ele acaba criando uma pastinha de git,
+
+35
+00:02:47.720 --> 00:02:51.340
+senão eu vou ter um git dentro do outro. Então o git eu não quero,
+
+36
+00:02:52.460 --> 00:02:55.260
+porque você acabaria tendo aí na
+
+37
+00:02:55.260 --> 00:02:59.800
+raiz da sua pasta, o próprio docker-compose e o docker-file.
+
+38
+00:03:00.000 --> 00:03:04.100
+Então quando eu coloco essas informações aqui, uma vez que eu quero
+
+39
+00:03:04.100 --> 00:03:06.500
+sincronizar, olha só, tudo, né?
+
+40
+00:03:08.140 --> 00:03:16.500
+Se eu colocar uma pasta qualquer, o comportamento é de pegar a pasta e todos os descendentes,
+
+41
+00:03:16.620 --> 00:03:20.660
+ou seja, vai pegar todos os arquivos e pastas e arquivos descendentes.
+
+42
+00:03:20.660 --> 00:03:27.960
+Não tem, por enquanto, um regex ou um glob, pra você poder colocar algo
+
+43
+00:03:27.960 --> 00:03:31.640
+tipo assim, ah, eu quero que você só pegue esses
+
+44
+00:03:31.640 --> 00:03:35.900
+arquivos aqui, não tem isso, então se você coloca uma pasta
+
+45
+00:03:35.900 --> 00:03:39.940
+ou do jeito que tá aqui, ele vai pegar todo mundo, como eu tenho o meu docker
+
+46
+00:03:39.940 --> 00:03:44.160
+ignore, então ele vai deixar de pegar tudo isso aqui, o restante eu preciso
+
+47
+00:03:44.160 --> 00:03:48.380
+lá dentro do meu projeto, a pasta source, o teste, os outros arquivos.
+
+48
+00:03:49.460 --> 00:03:51.980
+Beleza. Então, eu não preciso
+
+49
+00:03:51.980 --> 00:03:55.860
+daquele initial sync que eu tinha mostrado na aula anterior, porque
+
+50
+00:03:55.860 --> 00:04:00.320
+nós vamos acabar copiando os arquivos inicialmente
+
+51
+00:04:00.320 --> 00:04:04.260
+para a imagem. Então, o container já vai estar com
+
+52
+00:04:04.260 --> 00:04:05.700
+esses arquivos.
+
+53
+00:04:06.560 --> 00:04:10.740
+E aqui nós estamos utilizando aquela estratégia da duplinha de copy-run,
+
+54
+00:04:11.360 --> 00:04:16.480
+e aqui eu estou até passando uma instrução que eu não tinha falado dela,
+
+55
+00:04:16.600 --> 00:04:20.260
+que é o shao, eu já tinha falado do shao, que é um comando Linux,
+
+56
+00:04:22.080 --> 00:04:28.620
+e eu posso fazer o copy de alguma coisa na imagem utilizando o SHAW para falar esses
+
+57
+00:04:28.620 --> 00:04:32.780
+arquivos pertencem a esse usuário para a gente não ter problemas.
+
+58
+00:04:32.780 --> 00:04:38.360
+Isso aqui na verdade como tem usuário Node não precisa mas pode deixar aqui para sempre
+
+59
+00:04:38.360 --> 00:04:41.340
+lembrar também que eles pertencem.
+
+60
+00:04:41.340 --> 00:04:47.260
+Então essa vai ser a diferença que eu já estou estou criando anode modos na imagem, coisa que a gente não estava fazendo antes,
+
+61
+00:04:47.840 --> 00:04:51.640
+e copiando os arquivos inicialmente, para que a gente já tenha
+
+62
+00:04:51.640 --> 00:04:55.740
+o projeto lá. Então, o que é interessante na hora que a gente usa esse modo
+
+63
+00:04:55.740 --> 00:04:59.480
+watch, é que a imagem fica muito mais próxima
+
+64
+00:04:59.480 --> 00:05:03.080
+de uma de produção. Isso aqui está muito mais próximo
+
+65
+00:05:03.080 --> 00:05:07.020
+da de produção do que aquela que a gente tava usando. Então,
+
+66
+00:05:07.540 --> 00:05:11.580
+isso aqui gera um efeito legal no nosso desenvolvimento, né? Então,
+
+67
+00:05:12.700 --> 00:05:15.980
+no modo watch, nós vamos sincronizar tudo que tá aqui, exceto os que
+
+68
+00:05:15.980 --> 00:05:19.300
+estão ignorados para a pasta diretório de trabalho.
+
+69
+00:05:19.300 --> 00:05:23.160
+E eu até coloquei uma ação aqui de rebuild
+
+70
+00:05:23.160 --> 00:05:41.060
+pro nosso modo de desenvolvimento, ela nem seria necessária, porque toda vez que tiver uma mudança aqui, essa aqui de cima acaba sincronizando o package.json, mas eu estou colocando assim, toda vez que tiver uma mudança no package.json, ele faria o rebuild.
+
+71
+00:05:44.320 --> 00:05:48.360
+o rebuild. Para essa situação que nós vamos testar aqui, que é já rodando o start dev, que já vai rodar
+
+72
+00:05:48.360 --> 00:05:52.000
+a aplicação logo quando o container iniciar, aí
+
+73
+00:05:52.000 --> 00:05:56.100
+essa configuração valeria a pena. Eu coloquei aqui um comentário para justamente
+
+74
+00:05:56.100 --> 00:05:59.120
+falar sobre isso. Se eu usar apenas o command
+
+75
+00:05:59.120 --> 00:06:04.440
+que é o tail-f barra dev barra null, aí eu não tenho necessidade
+
+76
+00:06:04.440 --> 00:06:05.280
+disso aqui,
+
+77
+00:06:08.440 --> 00:06:08.540
+porque se o package.json vai mudar ali,
+
+78
+00:06:11.520 --> 00:06:12.100
+eu vou estar com logado ali no terminal do container,
+
+79
+00:06:16.160 --> 00:06:16.340
+eu paro as coisas, rodo de novo o comando.
+
+80
+00:06:17.940 --> 00:06:18.100
+Mas olha que interessante,
+
+81
+00:06:22.460 --> 00:06:25.080
+a gente já está criando uma execução da aplicação sem volume e com tudo sincronizado.
+
+82
+00:06:25.620 --> 00:06:27.940
+Então, vamos fazer aqui o mesmo comando,
+
+83
+00:06:28.340 --> 00:06:31.640
+agora essa aplicação é mais simples, não tem ali banco de dados e tudo mais,
+
+84
+00:06:32.000 --> 00:06:34.980
+a gente vai fazer então o modo watch dela aqui.
+
+85
+00:06:36.420 --> 00:06:41.200
+E aí aqui entra no ponto que você poderia escolher desenvolver assim,
+
+86
+00:06:41.780 --> 00:07:05.620
+direto, mas a gente sabe que em desenvolvimento você pode querer não rodar exatamente esse comando toda hora, enfim, aí você poderia até inclusive
+
+87
+00:07:05.620 --> 00:07:09.060
+eu estou na pasta errada, mais exemplos
+
+88
+00:07:09.060 --> 00:07:10.020
+modo watch
+
+89
+00:07:10.020 --> 00:07:12.800
+você pode até logar
+
+90
+00:07:12.800 --> 00:07:14.240
+para poder fazer outras coisas aqui
+
+91
+00:07:14.240 --> 00:07:16.420
+mas você tem a aplicação rodando
+
+92
+00:07:16.420 --> 00:07:18.820
+mas aqui entraria muito naquele
+
+93
+00:07:18.820 --> 00:07:20.620
+exemplo que eu estava falando de uma aplicação
+
+94
+00:07:20.620 --> 00:07:22.760
+versão
+
+95
+00:07:22.760 --> 00:07:24.820
+de produção que você queira fazer alguns
+
+96
+00:07:24.820 --> 00:07:26.600
+testes, tem que ser produtivo
+
+97
+00:07:26.600 --> 00:07:32.200
+ali fazer algumas modificações para que você consiga realizar esse teste. Para desenvolvimento
+
+98
+00:07:32.200 --> 00:07:37.720
+nem tanto, mas olha só, eu consegui aqui já ter a aplicação rodando, se eu chegar
+
+99
+00:07:37.720 --> 00:07:50.120
+num arquivo qualquer, vamos pegar aqui esse main.js, só vou salvar alguma coisa e vou rebootar. Quem está fazendo esse reboot aqui não é
+
+100
+00:07:50.120 --> 00:07:55.240
+o docker-compose-watch, é o próprio processo do node que ele mata o servidor e roda de
+
+101
+00:07:55.240 --> 00:08:01.440
+novo. Está aqui o resultado, nós temos um hello world, é o que o nest devolve como
+
+102
+00:08:01.440 --> 00:08:11.640
+resposta, inclusive se eu acessar uma rota aqui que não existe, ele retorna ali um 404, um formato de um JSON que é bom para poder criar APIs REST.
+
+103
+00:08:11.840 --> 00:08:22.640
+Então a gente já tem esse exemplo aqui e aí tem que tomar um cuidado, por exemplo, no caso de você estar editando e rodando aqui um comando que vai, às vezes, compilar a aplicação, deixar ela disponível,
+
+104
+00:08:22.640 --> 00:08:28.460
+às vezes isso aqui pode carachar por algum motivo, então eu deixei aqui um restart always
+
+105
+00:08:28.460 --> 00:08:30.680
+obviamente isso aqui tem um efeito
+
+106
+00:08:30.680 --> 00:08:36.140
+que ele pode ficar fazendo restart infinito ali
+
+107
+00:08:36.140 --> 00:08:40.040
+você não acabou resolvendo o erro, mas você pode parar o processo
+
+108
+00:08:40.040 --> 00:08:44.180
+a qualquer momento também, então esse modo watch
+
+109
+00:08:44.180 --> 00:08:47.200
+ele serve para esses casos de acum como lá do Nginx,
+
+110
+00:08:47.200 --> 00:08:59.780
+editar arquivos que você precisaria reiniciar manualmente o processo.
+
+111
+00:09:01.120 --> 00:09:09.760
+Então esses casos de Nginx, MySQL, Postgres, você está fazendo qualquer coisa, isso aqui vai ficar bem produtivo.
+
+112
+00:09:10.180 --> 00:09:17.280
+E aí o modo watch você pode usar ele para o modo de desenvolvimento padrão, um dev padrão,
+
+113
+00:09:17.920 --> 00:09:30.800
+ou testes de versões definitivas para CI, produção, alguma coisa desse tipo, porque você já pode colocar o seu...
+
+114
+00:09:30.800 --> 00:09:39.440
+Imagina que você está fazendo aqui o teste na sua imagem de produção, mudaria um pouquinho aqui o Docker Compose,
+
+115
+00:09:39.440 --> 00:09:50.880
+eu não quero entrar nessa seara, mas o nosso command aqui seria o npm run build, né? Na verdade o build ficaria
+
+116
+00:09:50.880 --> 00:09:58.520
+antes e aqui ficaria só o start. Então toda vez que eu quero fazer modificações eu tenho
+
+117
+00:09:58.520 --> 00:10:06.200
+que forçar ele a realizar o build e o start novamente, então toda vez que eu sincronizasse aqui um arquivo, eu poderia fazer um rebuild.
+
+118
+00:10:07.500 --> 00:10:09.960
+Isso aqui entraria toda vez que eu fiz uma modificação.
+
+119
+00:10:10.920 --> 00:10:17.880
+É claro que se eu fizesse uma modificação nesses arquivos aqui, não mudaria a forma com...
+
+120
+00:10:17.880 --> 00:10:20.880
+Quer dizer, até esse nest clean mudaria a forma do rebuild, mas...
+
+121
+00:10:22.360 --> 00:10:29.780
+A questão é que eu já faço a modificação e ele já faz, deixa o container totalmente disponível pra mim.
+
+122
+00:10:30.320 --> 00:10:46.440
+Tem os modos também que eu posso fazer o ignore, tá? Então, por exemplo, se eu não tivesse colocado aqui no dockerignore que seria uma boa prática, eu posso colocar um ignore aqui, por exemplo, da node-mods.
+
+123
+00:10:47.900 --> 00:10:51.660
+Eu não quero sincronizar às vezes o... Ah, aquele git ignore também eu não quero
+
+124
+00:10:51.660 --> 00:10:55.220
+sincronizar ali, não faria muita diferença. Você pode passar
+
+125
+00:10:55.220 --> 00:11:00.000
+instruções desse tipo aqui também. Tem um detalhe importante que a gente
+
+126
+00:11:00.000 --> 00:11:04.000
+tem que entender sobre o dockerwatch para esse desenvolvimento
+
+127
+00:11:04.640 --> 00:11:05.360
+é que
+
+128
+00:11:05.360 --> 00:11:07.940
+essa node modules que tá aqui, que ela foi gerada
+
+129
+00:11:07.940 --> 00:11:10.020
+no momento que eu fiz o comando com o node
+
+130
+00:11:10.020 --> 00:11:12.280
+aqui no meu terminal, fiz o nest.js
+
+131
+00:11:12.280 --> 00:11:13.100
+porque eu tenho esse nest
+
+132
+00:11:13.100 --> 00:11:15.980
+aqui, essa node modules, ela não é a
+
+133
+00:11:15.980 --> 00:11:18.080
+mesma node modules que está lá
+
+134
+00:11:18.080 --> 00:11:19.400
+dentro do container, tá
+
+135
+00:11:19.400 --> 00:11:22.020
+não é
+
+136
+00:11:22.020 --> 00:11:24.200
+essa node modules
+
+137
+00:11:24.200 --> 00:11:25.040
+aqui,
+
+138
+00:11:26.580 --> 00:11:28.280
+ela foi gerada no processo
+
+139
+00:11:28.280 --> 00:11:30.420
+da imagem.
+
+140
+00:11:32.020 --> 00:11:33.280
+Essa NodeModules
+
+141
+00:11:33.280 --> 00:11:34.720
+foi gerada no momento que eu gerei
+
+142
+00:11:34.720 --> 00:11:36.500
+o projeto. Então,
+
+143
+00:11:37.760 --> 00:11:40.820
+essa NodeModules precisa estar
+
+144
+00:11:40.820 --> 00:11:43.140
+dentro do container, porque senão a aplicação não vai rodar.
+
+145
+00:11:43.140 --> 00:11:48.880
+Eu preciso de ter uma NodeModules na minha máquina, porque senão a aplicação não vai rodar. Eu preciso de ter uma NodeModules na minha máquina porque senão a minha IDE
+
+146
+00:11:48.880 --> 00:11:52.960
+não vai me dar o autocomplete e vai ser complicado quando estou fazendo aqui um
+
+147
+00:11:52.960 --> 00:11:57.880
+import de alguma coisa lá do Nest ela não vai conseguir entender. Então nós
+
+148
+00:11:57.880 --> 00:12:01.360
+temos duas NodeModules, aí você pode pensar assim, poxa então não é legal.
+
+149
+00:12:01.360 --> 00:12:05.960
+Na verdade volume também você tem duplicação Por quê?
+
+150
+00:12:07.980 --> 00:12:10.000
+Você vai ter a NodeModius Que está no host, na sua máquina
+
+151
+00:12:10.000 --> 00:12:12.360
+E a do volume
+
+152
+00:12:12.360 --> 00:12:15.140
+Que vai estar numa pastinha
+
+153
+00:12:15.140 --> 00:12:18.520
+Barra var, lib, docker, etc, etc, etc
+
+154
+00:12:18.520 --> 00:12:20.260
+Você vai ter essa pastinha
+
+155
+00:12:20.260 --> 00:12:22.380
+Que ela é montada
+
+156
+00:12:22.380 --> 00:12:23.220
+No container
+
+157
+00:12:23.220 --> 00:12:25.000
+Então você tem essa duplicação também.
+
+158
+00:12:25.000 --> 00:12:32.000
+A questão é que como essa duplicação é totalmente diferente,
+
+159
+00:12:32.000 --> 00:12:38.000
+porque essa NodeMods aqui nunca é tocada pelo Modwatch, enquanto no volume
+
+160
+00:12:38.000 --> 00:12:45.360
+o volume fica vendo isso aqui, tem aquela questão que eu expliquei de você tem a IO bloqueante,
+
+161
+00:12:48.360 --> 00:12:50.780
+dois processos para fazer essa...
+
+162
+00:12:50.780 --> 00:12:55.640
+apenas dois processos para poder ficar fazendo essa gerência da sincronização, enfim.
+
+163
+00:12:56.420 --> 00:12:58.840
+Então, esse é o trade-off do modo watch.
+
+164
+00:12:58.840 --> 00:13:06.020
+Você tem que ter a linguagem na sua máquina
+
+165
+00:13:06.020 --> 00:13:08.940
+que é isso, enquanto com o volume
+
+166
+00:13:08.940 --> 00:13:11.100
+você tenha o espelhamento
+
+167
+00:13:11.100 --> 00:13:14.700
+você não precisaria de ter
+
+168
+00:13:14.700 --> 00:13:16.540
+o node aqui na máquina
+
+169
+00:13:16.540 --> 00:13:18.960
+acaba que você tem que ter o node na máquina
+
+170
+00:13:18.960 --> 00:13:21.000
+nesse caso, ou ter que ter o
+
+171
+00:13:21.000 --> 00:13:22.820
+PHP ou algo assim
+
+172
+00:13:22.820 --> 00:13:23.360
+porque
+
+173
+00:13:23.360 --> 00:13:28.740
+você vai precisar de ter uma cópia,
+
+174
+00:13:29.380 --> 00:13:31.440
+de ter ali as suas libs instaladas.
+
+175
+00:13:31.720 --> 00:13:36.280
+Apesar de que daria para a gente poder fazer um comando, por exemplo,
+
+176
+00:13:36.280 --> 00:13:44.680
+eu vou falar disso no próximo capítulo, posso fazer um copy de arquivos
+
+177
+00:13:44.680 --> 00:13:45.760
+de dentro do container pra cá,
+
+178
+00:13:45.820 --> 00:13:47.940
+a gente poderia copiar a NodeModius que tá lá dentro do
+
+179
+00:13:47.940 --> 00:13:50.020
+container pra cá e manter ela aqui como
+
+180
+00:13:50.020 --> 00:13:51.680
+uma copy, mas aí você teria que fazer
+
+181
+00:13:51.680 --> 00:13:53.860
+isso eventualmente
+
+182
+00:13:53.860 --> 00:13:55.900
+pra poder manter ela meio que atualizada
+
+183
+00:13:55.900 --> 00:13:58.300
+lá com a do container. Então, esse é o trade-off,
+
+184
+00:13:58.380 --> 00:13:59.880
+né, a gente tem que manter a pasta de
+
+185
+00:13:59.880 --> 00:14:01.040
+libs atualizada,
+
+186
+00:14:02.040 --> 00:14:03.000
+e eu
+
+187
+00:14:03.000 --> 00:14:25.760
+tenho que lembrar também outra coisa, quando eu faço um touchtxt, touchtest.txt, esse arquivo, ele não vem para cá mais, ele só fica dentro do container, eu não tenho mais a sincronia, esse bind bidirecional, é só um bidirecional, ele copia do seu host pro container.
+
+188
+00:14:25.880 --> 00:14:28.500
+Então, por isso que muitas vezes o Docker Watch,
+
+189
+00:14:28.600 --> 00:14:30.560
+por exemplo, se você vai trabalhar com DevContainer,
+
+190
+00:14:30.920 --> 00:14:34.520
+você pode até ter o Watch, só não dá pra ativar, né?
+
+191
+00:14:35.200 --> 00:14:37.940
+Eu vou falar disso também, já vou adiantando, né?
+
+192
+00:14:38.440 --> 00:14:41.220
+Mas repetir as informações é bom pra vocês poderem conseguir pegar.
+
+193
+00:14:42.160 --> 00:14:46.320
+Eu posso ter o modo Watch, mas ele não funciona, eu não posso colocar o watch no momento, né?
+
+194
+00:14:46.320 --> 00:14:51.160
+Depois, eu acredito que o DevContainer deve ter suporte para isso aí.
+
+195
+00:14:51.480 --> 00:14:53.100
+Mas, de modo geral, ele ajuda demais.
+
+196
+00:14:53.220 --> 00:14:57.280
+Você pode ter aplicações aí que seria muito difícil ficar usando volume e tal,
+
+197
+00:14:57.280 --> 00:15:02.660
+você pode fazer que a maneira de sempre ele vai ali, rebuilda,
+
+198
+00:15:02.980 --> 00:15:04.160
+ou só faz o restart.
+
+199
+00:15:04.860 --> 00:15:06.000
+Então, isso torna o nosso
+
+200
+00:15:06.000 --> 00:15:11.000
+ambiente muito produtivo. É essa a ideia que eu quero que você pegue, né? E aí você
+
+201
+00:15:11.000 --> 00:15:16.000
+pode testar pra aplicação que você tem se faz sentido, mas a gente tem os três
+
+202
+00:15:16.000 --> 00:15:21.000
+modos aqui da Action que já fazem tudo que a gente precisa. Sincronizar ele
+
+203
+00:15:21.000 --> 00:15:27.440
+apenas sincroniza, tem o sync-restart que ele manda os arquivos pra lá e faz o restart do container
+
+204
+00:15:27.440 --> 00:15:29.880
+e tem o rebuild
+
+205
+00:15:29.880 --> 00:15:32.380
+que ele vai acabar fazendo
+
+206
+00:15:32.380 --> 00:15:36.220
+a construção da imagem de novo e no caso a construção da imagem não significa
+
+207
+00:15:36.220 --> 00:15:38.380
+que ele vai construir tudo
+
+208
+00:15:38.380 --> 00:15:42.040
+se ele fosse fazer
+
+209
+00:15:42.040 --> 00:15:44.960
+igual tá nesse caso aqui ó
+
+210
+00:15:44.960 --> 00:15:48.000
+do rebuild com o package.json vamos avaliar o
+
+211
+00:15:48.000 --> 00:15:55.640
+quanto tempo que ele vai demorar vamos pegar aqui por exemplo é o caso que a gente vai
+
+212
+00:15:55.640 --> 00:16:06.760
+acabar tendo o npm local aqui eu quero instalar a lib axios que acho que até já vem, pelo que eu não lembro, mas pronto.
+
+213
+00:16:08.400 --> 00:16:15.880
+Teve aqui a instalação, aí olha só o que ele vai fazer, ele vai fazer um trigger do rebuild ali.
+
+214
+00:16:20.740 --> 00:16:31.300
+Então, na hora que ele faz o rebuild, a gente nem vê detalhes sobre ali, mas essa parte aqui do C-Run está cacheada, aqui também, aqui também não teve mudança.
+
+215
+00:16:32.360 --> 00:16:40.040
+Aí como aqui o copy vai identificar uma nova mudança, inclusive esse copy ele copia também o package lock, que seria uma boa prática, né?
+
+216
+00:16:40.040 --> 00:16:47.280
+Aí entraria em detalhes do próprio Node, ele copia tudo que tem package.json, que tem o traço lock ali também,
+
+217
+00:16:47.800 --> 00:16:56.680
+vai acabar tendo o npm install, no caso ele vai acabar gerando a Node modules novamente,
+
+218
+00:16:56.900 --> 00:16:59.500
+mas nesse caso aqui é bem rápido porque eu tenho o lock, né?
+
+219
+00:17:00.080 --> 00:17:07.520
+E aí a cópia seria bem rápida porque eu estou copiando apenas os arquivos, né?
+
+220
+00:17:07.940 --> 00:17:11.420
+Então ele demoraria ali 1, 2 segundos para poder fazer o reboot.
+
+221
+00:17:12.300 --> 00:17:14.680
+Enfim, é assim que funcionaria.
+
+222
+00:17:16.000 --> 00:17:18.620
+Aí você pode fazer as suas configurações aí, os testes.
+
+223
+00:17:18.960 --> 00:17:20.980
+Muitas vezes o modo watch, ele é bacana.
+
+224
+00:17:20.980 --> 00:17:25.700
+Por isso que eu estou falando que ele não é bala de prata, pelo menos por enquanto, né? Você
+
+225
+00:17:25.700 --> 00:17:27.440
+tem certas restrições,
+
+226
+00:17:28.320 --> 00:17:30.000
+mas...
+
+227
+00:17:31.380 --> 00:17:32.000
+Vale a pena
+
+228
+00:17:32.000 --> 00:17:34.000
+você usar em algum momento
+
+229
+00:17:34.000 --> 00:17:36.440
+na sua aplicação, ou às vezes pra um desenvolvimento
+
+230
+00:17:36.440 --> 00:17:37.980
+inteiro. Mas
+
+231
+00:17:37.980 --> 00:17:39.760
+fique de olho nesse cara, porque a Dock
+
+232
+00:17:39.760 --> 00:17:41.860
+tem acrescentado muitas coisas nele.
+
+233
+00:17:41.940 --> 00:17:43.920
+Show de bola, pessoal. Então, vamos continuar nossa
+
+234
+00:17:43.920 --> 00:17:46.000
+saga. É isso aí, e até a próxima.
+

@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:29.500
+Olá, pessoal, seja bem-vindo à nossa oitava aula. Nesta aula, vamos falar de como versionar os endpoints sem criar dívida técnica entre tenants. Beleza? E aí, qual o problema que a gente pode ter em dívida técnica quando nós versionamos os APIs? O primeiro deles é a duplicação. Nós vamos duplicar entre a V1 e a V2 o controller, service, DTOs. Nossa, é um monte de código duplicado ali. Controller V1, service V1, service IP2, DTO V1, DTO V2. Horrível.
+
+2
+00:00:30.850 --> 00:00:57.860
+Endpoints legados, aquele endpoint que você está mantendo ali, amarradeando, porque o cliente não migra. Foco de abstração, ou seja, eu criei um service para criar o produto, eu tenho o mesmo service porque é V1 e V2, mas a lógica é a mesma. É horrível isso, ou seja, eu duplico a regra de negócio. Eu tenho o controle 1 e o controle 2, da V1 e V2, as regras são as mesmas praticamente, o que muda o DTO, às vezes. Certo?
+
+3
+00:00:58.120 --> 00:01:26.230
+Os testes também vão crescendo de acordo com o dado de arquivos, vai crescendo também na sua arquitetura. A migração forçada. Chega o momento que você vai ter que forçar brutamente um cliente a migrar sem ter um planejamento. E também aquela dívida acumulada. Sem uma estratégia clara, para aí vai virar um espaguete de versões. É que nem te viver um, te viver dois. E aí, para dar suporte, para dar manutenção, vira um terror. É a replicação dessas duas imagens que eu coloquei.
+
+4
+00:01:26.430 --> 00:01:45.480
+é aquela biblioteca bagunçada e aquela bolinha de neve que vai crescendo e vai gerando um avalanche. Show? E quais são as estratégias, as dicas que você pode me dar, Dante, para evitar esses todos? Não quer dizer que você vai usar todas elas, mas aqui segue aquelas que mais faz sentido. A primeira delas é a abstração comum. Nós devemos termos ali...
+
+5
+00:01:45.700 --> 00:02:07.670
+nosso cérebro, aquela... Quando escutamos aquela palavra útil, eu vou colocar tudo em úteis. Parece que chama a gente que nem ímã, né? Então, eu gosto de chamar a minha pasta útil de shared, que é compartilhado. Então, aqueles arquivos... Não quer dizer que eu vou colocar meus IKs em shared, mas, assim, regras de negócio têm que estar em use case. Eu gosto de colocar aquela lógica separadinha no meu caso de uso, tá?
+
+6
+00:02:07.670 --> 00:02:36.880
+Aquilo que é útil, que é compartilhado, eu gosto de colocar no shared, tá bom? Cada versão usa a mesma lógica, ou seja, o endpoint de criação de produtos da V1, o endpoint que cria produtos na V2, eles têm os details deles, é um contrato diferente, mas quando vai para a lógica de negócio, a lógica de negócio espera um contrato dela ali bonitinho, eles se convertem para aquela lógica e a vida segue, ou seja, todo mundo fica feliz, tá bom?
+
+7
+00:02:37.370 --> 00:03:06.990
+O versionamento DTO, ou seja, eu tenho um DTO igual, o que vai evoluir a estrutura de dados dele, tá bom? É o exemplo ali, o API produtos, alguém retorna o nome e preço e a vendedora retorna o nome, preço e descrição. Ou seja, eu tenho duas versões para um retorno de API produtos, porque depende da minha API, tá bom? Da versão dela. A deprecação gradual, ou seja, anuncia a deprecação, coloquei ali novamente, de seis meses a um ano, tá? Forneça ferramentas, forneça documentação,
+
+8
+00:03:07.340 --> 00:03:36.080
+E depois de um percentual que você escolheu, 99, 90, vai lá e desativa os endpoints para você ficar só com... Feature Flex para rollout também é importante. Ou seja, você vai ativando os clientes novos no endpoint novo de acordo com onde eles vão aceitando, vai ficando controlado ali. Aí depois que ativa uma parte, você desativa o Feature Flex para todo mundo com um default e tudo certo. Use isso aqui. Essa recomendação aqui, gente, ela é primordial, independente do seu cenário. Use o update de Retirement.
+
+9
+00:03:36.710 --> 00:03:51.980
+tem maravilhosa, tem Kong, tem a pegueta da WF, nossa, tem muito legais ali. Ele vai saber ler o header, ele vai saber ler o URL, ele vai saber rotear da forma correta de acordo com o padrão que tu usa, certo? E o versionamento semântico
+
+10
+00:03:52.350 --> 00:04:13.970
+Também tem o major, minor, pef 1.2.3. E aí você vai atualizando as suas versões através de vestimentos semáticos. Beleza? Você vai usar o conjunto de dicas que fizer mais sentido para você. A estratégia, né? Beleza? E aí como é que você vai migrar esses clientes e deprecar de forma automatizada? Fase 1. Anunciar.
+
+11
+00:04:14.220 --> 00:04:38.130
+Documente a V2, forneça exemplos de imigração, deixe o cliente bem informado. Depois você vai incentivá-lo. Olha, que legal, a V2 tem mais dados, a V2 é mais performática, nós não cobramos nada por ele dar um suporte de imigração. Aí depois você vai ter o controle disso via FERG, ou seja, você vai começar a habilitar a V2 para aquela turma que está começando a entrar. Depois de uma certa fase,
+
+12
+00:04:38.380 --> 00:05:07.190
+você vai deixar a v2 como default e a 1 ainda vai ficar disponível, você não vai excluir ela, você vai deixar a 2 como default, todo mundo novo vai para a 2. E o subset da v1, ou seja, a partir de um x percentual, você vai lá e desliga a v1, e aí aqueles clientes que foram resistentes a migrar vão ter que ser forçados a migrar para a v2, certo? E aí ferramentas para gerenciar esse vacinamento, você tem algumas, né? A Pgate, nós temos algumas, a Cong, como eu falei, a AWS Pgate, o GCP também tem.
+
+13
+00:05:07.490 --> 00:05:10.680
+ou até automaticamente baseado em header URL, ou...
+
+14
+00:05:11.160 --> 00:05:38.260
+ele consegue rotear ali de acordo com a regra que você configurou e tudo bem. OpenAPI Swag é muito legal, ferramenta automatizada, ele gera documentação para você automaticamente, você disponibiliza via CI em uma ferramenta concentradora de documentação API, o cliente vai ter tudo isso bonitinho lá, vai ser bem legal. Feature Flag Tool, você pode criar a sua também, não tem problema, mas tem ferramenta de mercado open source, tem ferramentas pagas que tem um monte de recursos legais também para a computadora de feature flag.
+
+15
+00:05:38.260 --> 00:06:07.690
+Como eu coloquei em algumas aulas atrás, o Archduck e o Flagsmith são os mais famosos ali, tá bom? E o monitoramento. Toda aula a gente fala de monitoramento, né? Reparou? Porque é fundamental. Você tem que monitorar, é básico, tá bom? Datadog, New Relic, Grafana, rastreio e uso de cada versão, cria alarmisticas quando ele começar a migrar de uma versão para outra, perceptual, caiu, olha, tá abaixo de 10%, aquela V1 pode começar o processo de desligamento, bem legal, né?
+
+16
+00:06:08.550 --> 00:06:27.310
+E os testes de versionamento sem dívida, ou seja, a coexistência da V1 e V2, até a precação das versões antigas. Você pode ter um endpoint de criação na V1, de leitura na V2. Tem que começar a garantir esses testes de versionamento. E aí, quais são os desafios e boas práticas dessa aula? O problema maior é a duplicação. Horrível.
+
+17
+00:06:27.550 --> 00:06:47.870
+Migração pode ser um desafio. Testes, manter testes de V1, testes de V2, testes de migração. Documentar duas versões de API, manter viva a documentação para aqueles clientes que estão na V1 e aqueles que estão migrando para V2. E a performance da aplicação. São mais controlas, são mais endpoints. Nossa, é mais coisa para manter. E quais são as boas práticas? Máximo de duas versões.
+
+18
+00:06:48.470 --> 00:07:14.970
+Shared Core ali no domínio, vamos dizer assim, seus use cases separadinho, independente de versão, blindadinho. Evolução de DTO, agora nós temos Descriptions, antes não tinha. Featured Flags para habilitar e garantir que somente aquele nicho de clientes estão acessando a V2. Automatização de migração, automatização de testes, monitoramento, documentação automatizada, como eu falei. Ou seja, você vai gerar a OpenMPI Swagger ali.
+
+19
+00:07:15.290 --> 00:07:42.710
+de forma automática, que vai subir algum local através do CICD, e o cliente vai ver tudo isso automático, não precisa ficar escrevendo documentação, o seu próprio código pode ser a documentação, neste caso, e os testes de compatibilidade, como falei. E aí tem as abordagens aqui. Duplicação completa, dívida técnica alta, manutenção é baixa, horrível, migração de clientes é fácil, você pode migrar de forma isolada, e exemplo, o controle do metrô do V2. Abstração comum, baixa,
+
+20
+00:07:43.590 --> 00:08:05.640
+A divisão técnica é baixíssima, porque a lógica é compartilhada. A manutenção é alta, porque está tudo no local só, show. Migração de clientes é média, porque tem detrôns diferentes. E o exemplo ali é core service, elas controlam como facades e por aí vai. Feature flags é médio, porque o código é condicional, tem essa pegadinha também, o feature flag. Você tem que ir lá, o cliente está nessa feature, tem que ter um if ali no meio do caminho.
+
+21
+00:08:06.170 --> 00:08:31.550
+A manutenção é média. FLAGS adiciona complexidade no código. A migração de clientes é fácil. Show de bola. O rollout é gradual. E você pode usar a FLAGS e o ZV2.0 como comportamento. DTO Evolution. A dívida técnica é baixa. O main-point DTOs evolui. A manutenção é alta. Não tem duplicação de código. Migração de clientes também é transparente. Só alguns novos recebem o campo novo.
+
+22
+00:08:31.870 --> 00:08:58.340
+E os exemplos aqui recebem ali o DTO V1 V2. E a deprecação automática. A dívida técnica é baixa, porque as versões antigas começam a ser removidas. A manutenção é alta, porque a API é limpa após a migração, é bem ótimo. A migração de clientes, ela é gradual. Red é 410 Goni por MRI. E o exemplo ali, o meio da aquisitiva V1 após uma tal data. Tal data acabou, já era. Resumo de próximos passos ali. Versionamento, ela é uma arte sustentável.
+
+23
+00:08:59.140 --> 00:09:21.040
+Ela é como se fosse ali um processo, né? Ela tem que estar na veia, ela tem que estar no seu dia a dia da engenharia de software, não tem como. E como é que você faz isso? Planeja ali do início, documenta, faz parte do teu processo ali administrativo, da tua empresa, que vai funcionar tudo bem, beleza? Próxima aula, testes isolados por tenant sem acoplamento cruzado, beleza? Vejo você lá.
+

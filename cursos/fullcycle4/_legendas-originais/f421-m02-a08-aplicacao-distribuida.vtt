@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.740 --> 00:00:21.040
+É claro que na realidade, quando você está buscando uma arquitetura robusta, escalável, resiliente e altamente disponível, você dificilmente vai ter uma realidade em que você vai ter uma única máquina, uma única instância, um único container rodando. Você provavelmente vai ter isso de forma distribuída.
+
+2
+00:00:21.040 --> 00:00:49.950
+com uma certa redundância para a sua aplicação. Quando falo em redundância, você naturalmente deveria imaginar que você tem essa aplicação, esse modulito, rodando em várias instâncias, em vários containers, e você precisa garantir essa comunicação entre eles de alguma forma, onde você tem uma demanda, uma comunicação de uma aplicação, de um container, enfim, de uma instância da sua aplicação,
+
+3
+00:00:50.390 --> 00:01:09.190
+demandamos comunicando com outra aplicação e de forma distribuída. Vamos imaginar que você tem o seguinte, a sua aplicação está rodando num servidor. Esse servidor pode imaginar que seja um container, um docker, por exemplo, um container docker.
+
+4
+00:01:10.230 --> 00:01:35.780
+E uma configuração natural que você vai ter, que é o que a gente esboçou aqui, a gente falou agora, é essa comunicação da aplicação em si se comunicando com ela mesma. Então, imagina que você tem uma conectividade cíclica com a própria aplicação, vamos dizer assim, em que, sendo um modulito e os módulos precisando se comunicar,
+
+5
+00:01:37.450 --> 00:02:05.410
+uma demanda pártida para a aplicação para ela mesma, através de, por exemplo, um observer ou até um pattern do Spring, uma solução do Spring reativa para a comunicação, ou através, enfim, de alguma requisição síncrona, utilizando alguma classe em memória, algum serviço em memória, ou chamando, enfim, algum endpoint interno.
+
+6
+00:02:06.710 --> 00:02:30.910
+Mas você dificilmente vai ter esse layout, né? Você vai ter uma certa redundância. Por quê? Vamos colocar aqui alguns componentes importantes. Você vai ter, por exemplo, um client aqui fazendo requisição para sua aplicação e essa aplicação pode cair. Então, a primeira coisa que você deveria ter no seu ecossistema é uma redundância
+
+7
+00:02:31.150 --> 00:02:39.990
+mínima desse servidor com essa aplicação preferencialmente num rack de hardware separado
+
+8
+00:02:41.090 --> 00:03:04.340
+ou numa região geograficamente relativamente pouco distante. Na AWS, a gente chama, por exemplo, no ecossistema da nuvem da AWS, a gente chama de zona de disponibilidade. Você vai ter essa nomenclatura similar no ecossistema do Azure, por exemplo, do Google Cloud, mas são regiões geograficamente distantes que proporcionam uma certa...
+
+9
+00:03:04.340 --> 00:03:26.430
+é uma resiliência maior. Então se essa região tiver algum outage, algum problema de rede, um suprimento de energia falhar, essa máquina vai parar de funcionar. Você tem uma redundância. E qual que é o reflexo disso? Onde eu quero chegar com isso?
+
+10
+00:03:26.430 --> 00:03:52.890
+Vamos continuar aqui incluindo alguns componentes. Você vai ter potencialmente um balanceador de carga aqui no meio, balanceando a carga das requisições desse cliente com as suas instâncias aqui, com suas aplicações rodando. Esse vai ser basicamente o layout padrão comum de uma configuração mínima, robusta, resiliente no ambiente nuvem.
+
+11
+00:03:54.800 --> 00:04:21.140
+Observe que a figura do monolito aqui, no caso, mesmo tendo a sua modularidade organizada dentro da arquitetura de código, ela ainda é monolítica. Ela ainda é bastante espessa, grande, enfim. Mas nada impede de você ter essa configuração rodando. Pelo contrário, uma configuração superinteressante.
+
+12
+00:04:22.240 --> 00:04:41.980
+e agora você tem um ecossistema equilibrado, um ambiente equilibrado que suporte algum tipo de desastre. Mas por que essa comunicação não funciona bem nos casos? Vamos pensar o seguinte, imagina que você tem, que eu vou apelidar aqui de
+
+13
+00:04:42.740 --> 00:05:05.380
+carga de trabalho. Coloquei um W para indicar que é um workload, um trabalho. Esse trabalho pode ser processar uma requisição de um request, por exemplo, uma solicitação de um insert, de um update, um crude, ou alguma demanda que envolve um processamento posterior, batch. É um trabalho, uma demanda.
+
+14
+00:05:06.940 --> 00:05:32.270
+Em um ambiente que você tem um throughput razoável, um número de requisições razoáveis, você vai ter essa configuração, esse trabalho tende a se multiplicar. Então, você potencialmente, utilizando um balanceador que faz o round robin, ou seja, divide a carga igualmente para as suas aplicações, você vai ter um trabalho chegando aqui, eventualmente vai chegar um trabalho aqui. Outro trabalho vai chegar aqui.
+
+15
+00:05:33.180 --> 00:05:56.080
+e o outro trabalho vai chegar aqui. Lembrando, trabalho é qualquer coisa, eu estou apelidando de trabalho, qualquer coisa que a aplicação precisa fazer. Aqui é responder uma requisição, responder uma solicitação, algum processo interno. Agora, imagina que você tem uma solicitação de um cliente, enfim, uma solicitação que precisa ir processar
+
+16
+00:05:57.290 --> 00:06:19.670
+uma carga interna de trabalho razoável. Por exemplo, o cliente fez um carrinho de compras. O carrinho de compra pode ser variável. Você pode ter clientes que adquiram um carrinho de compra pequeno, com poucos produtos. Pode ter clientes que tem um carrinho de compra bastante considerável. E supondo que você tenha que controlar o estoque,
+
+17
+00:06:20.160 --> 00:06:48.710
+desses produtos para cada carrinho de compras. São produtos diversos, potencialmente guardados, armazenados no estoque em departamentos diferentes, por exemplo, a departamento de eletrônicos, o departamento, enfim, de, sei lá, de produtos de musculação, enfim, produtos de automóveis, são potencialmente departamentos diferentes.
+
+18
+00:06:49.350 --> 00:07:13.550
+e sistemas diferentes, por exemplo. E no nosso cenário em que eu preciso controlar o estoque desses recursos, imagina que o cliente que tem um carrinho de compras maior, se eu tiver um processo interno, ele vai gerar mais trabalho do que o cliente que está com um carrinho menor. O que significa isso? Se eu receber uma requisição de compra,
+
+19
+00:07:14.900 --> 00:07:44.130
+e de um cliente que tem, sei lá, 100 unidades de produtos no seu carrinho, essa máquina, nessa comunicação interna entre o módulo de order e o módulo, sei lá, de controle de estoque, vai gerar trabalhos internos que eu vou mudar a cor aqui para facilitar, vou colocar uma cor diferente, por exemplo, deixa eu mover aqui para tirar
+
+20
+00:07:45.390 --> 00:08:01.390
+Minha foto tá aparecendo. Vou ver aqui pra facilitar. Vamos colocar aqui uma cor roxa. E aí vamos supor que ele gere um trabalho interno muito maior. Vou incluir aqui quatro.
+
+21
+00:08:02.990 --> 00:08:18.550
+workers roxinhos e quanto que esse que gerou um trabalho aqui que gerou por exemplo o cliente tinha um carrinho de compras bem menor ele gerou uma porção diferente de trabalho uma quantidade diferente
+
+22
+00:08:20.430 --> 00:08:46.750
+Observe que eu tenho um desbalanceamento agora, certo? Imagina que eu tenho essa máquina gerando muito mais trabalhos internos devido à sua comunicação interna, intermódulos, versus aquela outra instância da sua aplicação gerando trabalhos menores porque potencialmente um cliente comprou ou adquiriu menos produtos do que os outros. Aqui é um exemplo de desbalanceamento.
+
+23
+00:08:48.470 --> 00:09:07.470
+Um outro exemplo de desbalanceamento pode ocorrer devido a alguma falha sistêmica mesmo. Vamos supor que esse servidor que estava processando muito trabalho, de requisição interna ou de processamento interno, ele parou de funcionar. Se ele para de funcionar, ele carrega consigo
+
+24
+00:09:08.940 --> 00:09:23.810
+todos os trabalhos que estavam sendo realizados. Eventualmente, requisições que estavam ongoing, elas vão retornar algum erro 500, por exemplo, gateway timeout, processos internos vão ter que ser refeitos, etc.
+
+25
+00:09:24.850 --> 00:09:51.580
+O que isso implica? Eventualmente, se você tiver uma aplicação com um ecossistema robusto, ele vai identificar que teve um outage ali, algum problema, e ele vai subir uma outra instância, uma outra máquina dessas. Vamos supor que tenha sido esta... Vamos supor que esta aplicação realmente falhou. Vamos duplicar esta, por exemplo, para facilitar.
+
+26
+00:09:55.350 --> 00:10:23.040
+E aí vamos supor que ela subiu já e começou a receber requisições. E aí nessa que ela começou a receber requisição, essa aqui já estava rodando potencialmente, então já tinha alguns trabalhos rodando aqui, consideravelmente, e essa começou a receber requisição agora. Então tem outro desbalanceamento aqui. Qual que é o problema?
+
+27
+00:10:23.780 --> 00:10:53.330
+que essa máquina eventualmente vai sofrer, tanto o exemplo anterior como este, em detrimento de um fator de infraestrutura, de um problema infraestrutural, essa máquina provavelmente vai ter alguma escassez de recurso computacional, falta de memória, vai sofrer com carga de CPU, enquanto que essa outra vai estar com pouca carga. Esse desbalanceamento é ruim para o seu ecossistema.
+
+28
+00:10:54.900 --> 00:11:03.070
+Aí vem a pergunta, e se em vez dessas cargas internas serem estimuladas
+
+29
+00:11:03.560 --> 00:11:28.450
+para a própria aplicação, e se essas cargas de trabalho internas fossem geradas cross-aplicações? Por exemplo, esta aplicação que está sobrecarregada, se ela pudesse demandar para este outro módulo aqui, por exemplo, o módulo de order deste serviço que está rodando nesta instância, pudesse delegar para o módulo de controle de estoque, por exemplo,
+
+30
+00:11:29.950 --> 00:11:57.540
+uma demanda de gestão do estoque, enfim, de forma distribuída. Ou seja, para que ele consiga equilibrar o trabalho. Logo, esses trabalhos internos pudessem ser remanejados, eventualmente, para uma equilibrar do seu ecossistema. E se isso fosse possível? Isso é possível de diversas formas. Por exemplo, se você tem uma comunicação síncrona,
+
+31
+00:11:58.920 --> 00:12:28.370
+e você precisa fazer uma comunicação, enfim, trocar alguma informação, responder algum request, e você precisa consultar, por exemplo, na hora de você configurar o seu carrinho de compras, eventualmente você precisa solicitar, por exemplo, a listagem do catálogo, permitir que o cliente busque no catálogo. O cliente está fazendo uma solicitação, interagindo no carrinho de compras nesta instância, enquanto ele pode buscar nesta outra instância,
+
+32
+00:12:29.430 --> 00:12:56.230
+Enfim, na hora de fazer a montagem do carrinho de compras, a própria aplicação pode solicitar para algum detalhe do produto, por exemplo, preço, por exemplo, esses detalhes. Uma das coisas seria, por exemplo, em vez de ter essa comunicação, essa auto-comunicação, essa aplicação poderia fazer uma requisição via próprio balanceador
+
+33
+00:12:58.150 --> 00:13:22.710
+E o balançador agora vai fazer o round robin, se ele tiver uma estratégia mais apropriada de balanceamento de carga, por exemplo, com afinidade ao back-end em relação ao consumo de CPU, por exemplo, ele pode fazer um balanceamento mais justo de requisição e fazer com que a requisição seja direcionada para o serviço com menor carga de trabalho.
+
+34
+00:13:24.920 --> 00:13:49.000
+Independente da solução, essa comunicação é relativamente uma boa prática. Tem um problema claro aqui, tá? Vou fazer uma tangente. É costume que, dependendo da tecnologia de balanceamento que você utilizar, ele impeça esse tipo de conexão, porque ele identifica que a comunicação, o pacote de requisição aqui, está partindo de um endereço da mesma rede.
+
+35
+00:13:49.000 --> 00:14:00.360
+Então, se ele parte dessa requisição, ele entende que teve algum problema e ele ignora aquele pacote. Então, nesse caso, precisa ter uma configuração no balançador para que isso não aconteça.
+
+36
+00:14:02.480 --> 00:14:19.260
+E esse nome, esse problema é conhecido como NAT Loopback ou Harpening no ecossistema da AWS. Isso é conhecido dessa forma. Porque a requisição, ela preserva, a solicitação preserva o endereço de IP de origem.
+
+37
+00:14:19.640 --> 00:14:38.090
+E aí o load balance identifica que o IP de China é o mesmo que o de origem. Nesse sentido. E ele entende que tem algum problema, enfim. E ele vai ignorar requisições que tenham esse tipo de comportamento. Então, isso é comum. Mas tirando esse problema,
+
+38
+00:14:39.420 --> 00:15:08.600
+E tem formas, né? Aqui diz que tem formas de desabilitar, etc. Mas tirando esse problema, seria superinteressante você ter esse comportamento, ou seja, sua requisição na parta de uma aplicação, passe pelo balanceador que conhece o ecossistema que está por trás e saiba direcionar o trabalho síncrono para uma aplicação que consiga suportar aquela carga. De igual maneira,
+
+39
+00:15:09.590 --> 00:15:15.820
+Você também tem aplicações assíncronas, ou melhor dizendo, carga de trabalho assíncronas.
+
+40
+00:15:16.020 --> 00:15:44.610
+através de uma fila. A gente mostrou aqui como seria uma comunicação via fila, um conceito de fila numa estrutura de dados similar, ou um pattern, ou um framework que conseguisse fazer isso. Mas nesse conceito, é interessante que você utilize também uma solução externa. Por exemplo, imagina que você tem representado aqui por uma fila ou um tópico.
+
+41
+00:15:46.110 --> 00:16:14.310
+Aqui eu não quero ser agnóstico, a tecnologia está apenas pensando em conceito. Mas se você tem essa solução externa, você traz vários benefícios. Um deles é, de novo, o balanceamento da carga de forma justa no seu ecossistema de back-end. Essa aplicação escreve num storage de fila externo e outra aplicação lê aquela mensagem.
+
+42
+00:16:15.460 --> 00:16:44.210
+Isso é interessante por dois motivos. O primeiro, de novo, balanceamento justo de carga de trabalho. O segundo é uma camada adicional de persistência. Se você tem um evento assíncrono que precisa ser processado, a assincronicidade implica que você vai ter uma consistência eventual daquele dado. Mas numa solução em que você tem uma comunicação alto, uma autocomunicação no seu módulo, e se aquele módulo para de funcionar, aquele trabalho se perde.
+
+43
+00:16:45.010 --> 00:17:07.260
+Logo, tem uma perda de dados potencialmente e esse dado vai ter que ser reconstruído, se é que vai ser possível ser reconstruído. Implica que talvez o cliente externo precise refazer alguma solicitação ou precisa ter uma leitura de uma base de dados, um processo exaustivo de leitura de uma base de dados para remontar aquele trabalho.
+
+44
+00:17:07.850 --> 00:17:29.030
+Quando você tem um componente externo, ele serve como uma camada adicional de proteção, uma camada adicional de armazenamento que protege desse tipo de situação. Por que eu quero ser agnóstico à tecnologia? Porque você pode implementar isso de diversas formas, das mais comuns até as menos triviais. Por exemplo, você pode ter o que é bem comum para uma solução de filareamento,
+
+45
+00:17:29.540 --> 00:17:47.530
+Tecnologias que são RaptMQ, Kafka para tópicos e SQS. Evidentemente são tecnologias diferentes com propósitos diferentes. Então por isso que eu quis deixar mais genérico, fila ou tópico. Kafka tem uma tecnologia
+
+46
+00:17:48.200 --> 00:18:16.870
+que incorpora o conceito de publish e subscriber, você se inscreve num tópico e passa a receber notificações e ao mesmo tempo que ele serve como ledger armazenando o histórico de todos os eventos, de todos os streamings de eventos de forma que você consiga reler esse conteúdo futuramente. E ele trabalha com o conceito de broadcast, todo mundo que está interessado ele propaga aquela notificação.
+
+47
+00:18:16.870 --> 00:18:45.140
+Já o AmazonSQS, por exemplo, similares a soluções de filas, ele trabalha com, geralmente, um único tipo de consumer. Você posta na fila, primeiro que lê aquela informação, ele recebe aquela informação, vai processar aquela informação, e aquela informação se perde, aquele dado se perde na fila, mata uma característica de fila. Mas o ponto é que eu acho importante não se apegar a isso, o importante é você saber que é mais interessante
+
+48
+00:18:46.100 --> 00:19:03.180
+para um ecossistema resiliente, altamente disponível. Você usufruir de um recurso externo, dependente da tecnologia, dependente da sua implementação, do que uma comunicação interna da própria publicação, apesar de ser também possível e superinteressante no uso.
+
+49
+00:19:04.220 --> 00:19:24.200
+E você também pode, como eu comentei, usar de formas não necessariamente triviais, mas tem tecnologias que suportam. Por exemplo, o próprio Redis, que é uma solução de cache distribuído, pode servir como fila. Ele tem essa funcionalidade. Você pode, inclusive,
+
+50
+00:19:24.490 --> 00:19:42.240
+Você pode dizer, pô, Jax, muito bonito, né? Mas eu tô num ambiente legado que não tem condições de subir um Redis, um Kafka, um RabbitMQ, por exemplo, a gente nem usa WS, não usa Azure, não dá pra usar nada tecnológico.
+
+51
+00:19:42.730 --> 00:20:03.440
+pode utilizar um banco de dados. Aqui, por exemplo, o Postgre. Ele fica com um recado, não menospreze seu banquinho de dados. Ele pode ser muito importante aqui. Aí você pode se perguntar, mas como que eu uso meu banco de dados como fila? Imagina, vou demonstrar isso na prática nos vídeos subsequentes, mas você pode utilizar o banco de dados
+
+52
+00:20:04.200 --> 00:20:19.940
+criar uma tabela de eventos em que você tenha a leitura e a escrita como se fosse o evento de review e a leitura como se fosse o evento de processamento, de leitura desse conteúdo. O que ele entrega de bom aqui, tá?
+
+53
+00:20:19.940 --> 00:20:42.120
+Não estou dizendo que ela é melhor, mas no seu caso, que você não tem condições de utilizar uma solução mais sofisticada, o Postgres, por exemplo, que é o exemplo aqui, ou qualquer outro tipo de banco de dados, ele vai permitir que você faça esse processo de escrita e leitura de forma atômica, que é a característica de uma fila. Veja, você escreve na fila,
+
+54
+00:20:42.520 --> 00:21:06.530
+Na hora de ler, você precisa garantir que aquela mensagem que você está lendo não seja lida por outro componente, não seja lida por outra aplicação. Você precisa garantir a unicidade da leitura. E se você, ao processar aquela mensagem falhar, você derrubar naquela transação, naquela leitura, ou seja, atomicamente você reverte aquele processo de leitura,
+
+55
+00:21:07.580 --> 00:21:34.650
+e aquela mensagem volta a ficar visível. E eu vou mostrar aqui para você o processo de leitura no Postgres, ele deleta a mensagem enquanto lê o conteúdo dela de forma transacional. Se falhar, dá o back, a mensagem volta a ficar visível, senão ele comita aquela transação e apaga aquela mensagem da fila. Você pode usar outras técnicas também, por exemplo, como ordenação, prioridade, controle de priorização,
+
+56
+00:21:35.140 --> 00:22:00.790
+clica um order by na tabela e garante que você está lendo apenas aqueles itens com maior prioridade, por exemplo. E tem uma outra biblioteca que acho que vale dar uma olhada, uma biblioteca chamada JobRunner. É só um exemplo, tem outras que fazem, o próprio Spring tem componentes dentro do seu ecossistema que permite fazer isso, mas JobRunner permite
+
+57
+00:22:00.790 --> 00:22:24.480
+rodar jobs mesmo, demandas, como se fosse um controle de batches ou microbatches. Você tem um batch, um trabalho para ser processado no formato batch, e você quer fazer esse processamento de forma distribuída. Você, com o job run, você permite, você, enfim, matricula uma demanda
+
+58
+00:22:26.070 --> 00:22:52.580
+essa demanda precisa ser registrada em um storage. Você pode utilizar o Redis, um banco de dados relacional, você pode utilizar... Fila não necessariamente, mas você pode utilizar um banco NoSQL, mas tem que ser uma camada de storage persistente. Então, Redis e memória ou banco relacional ou banco NoSQL. E as próprias aplicações, utilizando algoritmos internos de consenso, identificam quem vai puxar aquela demanda.
+
+59
+00:22:53.390 --> 00:22:58.200
+Então, é interessante avaliar esse recurso também.
+

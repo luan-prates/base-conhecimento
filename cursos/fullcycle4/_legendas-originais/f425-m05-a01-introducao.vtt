@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Bom, galera, agora a gente já passou por toda a primeira metade aqui do nosso curso,
+
+2
+00:00:05.380 --> 00:00:10.580
+onde a gente falou bastante sobre a parte de integração contínua,
+
+3
+00:00:10.600 --> 00:00:14.200
+a gente fez o build da nossa aplicação,
+
+4
+00:00:14.400 --> 00:00:15.920
+a gente fez testes,
+
+5
+00:00:15.920 --> 00:00:20.840
+a gente criou o nosso primeiro workflow e a gente também gerou a nossa imagem.
+
+6
+00:00:21.000 --> 00:00:23.300
+A gente aprendeu alguns conceitos
+
+7
+00:00:23.300 --> 00:00:28.140
+mais avançados para gerenciar o cache.
+
+8
+00:00:29.390 --> 00:00:35.890
+para a segurança das nossas chaves, e algumas coisas para otimizar o nosso pipeline.
+
+9
+00:00:36.610 --> 00:00:39.550
+E agora a gente chega na segunda parte do nosso curso,
+
+10
+00:00:39.590 --> 00:00:43.110
+que é a parte do deploy. E agora vem a segunda metade do nosso curso,
+
+11
+00:00:43.190 --> 00:00:47.470
+que é levar a nossa imagem para ela ser executada no nosso cluster,
+
+12
+00:00:47.590 --> 00:00:48.690
+do nosso servidor,
+
+13
+00:00:48.690 --> 00:00:54.490
+de uma forma confiável, garantindo que a gente sempre esteja lá fazendo o deploy.
+
+14
+00:00:55.040 --> 00:01:00.560
+de uma forma segura, não manual. E para ajudar a gente nesse processo de deploy,
+
+15
+00:01:00.780 --> 00:01:06.520
+a gente vai trabalhar através da filosofia dos conceitos de GitOps.
+
+16
+00:01:06.940 --> 00:01:10.340
+E quais são os objetivos do nosso módulo? Bom,
+
+17
+00:01:10.380 --> 00:01:15.100
+a gente vai entender primeiramente o que é o GitOps e o modelo declarativo dele,
+
+18
+00:01:15.320 --> 00:01:19.820
+como que ele funciona, os princípios oficiais do OpenGitOps,
+
+19
+00:01:20.100 --> 00:01:23.940
+o que ele se baseia para ser tão seguro.
+
+20
+00:01:24.540 --> 00:01:31.360
+Quais são os princípios que mantêm essa ferramenta, que faz ela ser tão boa. Então,
+
+21
+00:01:31.400 --> 00:01:34.840
+a gente também vai falar sobre esse modelo nosso de reconciliação contínua, né?
+
+22
+00:01:34.860 --> 00:01:38.220
+Que é o processo de sempre manter a saúde lá da aplicação.
+
+23
+00:01:38.380 --> 00:01:39.680
+E o modelo de pool,
+
+24
+00:01:39.780 --> 00:01:44.540
+que é como ele vai buscar as nossas imagens para fazer o deploy no nosso servidor.
+
+25
+00:01:44.860 --> 00:01:47.480
+E também a gente vai entender como tudo isso,
+
+26
+00:01:47.520 --> 00:01:51.500
+né? Como esse fluxo do GitHub se conecta à nossa estrutura,
+
+27
+00:01:51.520 --> 00:01:54.160
+né? À nossa pipeline que a gente já construiu.
+
+28
+00:01:54.430 --> 00:02:00.210
+Bom, e onde a gente está? A gente começou fazendo o build e os testes,
+
+29
+00:02:00.210 --> 00:02:06.530
+criando lá o nosso primeiro workflow. Depois a gente gerou a nossa imagem, ou seja,
+
+30
+00:02:06.570 --> 00:02:10.830
+essa parte a gente já passou, já está verdinho aqui no nosso workflow.
+
+31
+00:02:11.610 --> 00:02:14.830
+E agora a gente vai pegar essa imagem que a
+
+32
+00:02:14.830 --> 00:02:16.710
+gente gerou e vai levar para o nosso cluster,
+
+33
+00:02:16.850 --> 00:02:18.450
+ou seja, a gente vai fazer o nosso deploy.
+
+34
+00:02:19.330 --> 00:02:22.930
+E aí que entra o nosso ator principal aqui,
+
+35
+00:02:23.030 --> 00:02:26.890
+que é o GitOps. Vai gerar esse processo que é seguro,
+
+36
+00:02:27.050 --> 00:02:32.330
+escalável e também que é fácil para auxiliar a gente no processo de rollback.
+
+37
+00:02:32.690 --> 00:02:34.090
+Em caso de falhas,
+
+38
+00:02:34.090 --> 00:02:37.610
+para a gente poder corrigir como ele se comporta em caso de erros.
+
+39
+00:02:38.150 --> 00:02:44.170
+Bom, mas por que a gente precisa utilizar o GitOps?
+
+40
+00:02:44.900 --> 00:02:48.980
+Qual que é o benefício que ele traz? Bom, para entender o benefício que ele traz,
+
+41
+00:02:49.000 --> 00:02:52.220
+a gente tem que entender também as dores que ele resolve. Bom,
+
+42
+00:02:52.320 --> 00:02:57.420
+a gente tinha, como a gente já conversou, um problema do deploy manual.
+
+43
+00:02:57.900 --> 00:02:59.900
+Bom, quando a gente faz o deploy manual,
+
+44
+00:03:00.120 --> 00:03:02.580
+ninguém sabe ao certo o que está rodando lá.
+
+45
+00:03:03.080 --> 00:03:06.640
+Porque se a gente tem aqui todas as ferramentas configuradas aqui,
+
+46
+00:03:06.740 --> 00:03:10.660
+a gente também... no momento lá que está fazendo uma implantação,
+
+47
+00:03:10.780 --> 00:03:15.240
+se acontece qualquer erro com o nosso pacote, ou um problema no servidor,
+
+48
+00:03:15.360 --> 00:03:20.640
+ou algo que foi um bug inesperado por uma carga muito alta,
+
+49
+00:03:20.760 --> 00:03:24.400
+e a gente faz uma correção ali na nossa máquina bem rápida,
+
+50
+00:03:24.440 --> 00:03:25.980
+com as ferramentas que a gente tem,
+
+51
+00:03:26.040 --> 00:03:28.660
+A gente gera um novo pacote, gera uma nova imagem,
+
+52
+00:03:28.780 --> 00:03:31.260
+A gente faz lá o nosso deploy manual,
+
+53
+00:03:31.520 --> 00:03:37.780
+A gente começa a interferir no processo, e a gente começa a colocar pontos de falha,
+
+54
+00:03:37.780 --> 00:03:42.880
+Onde a gente começa a depreciar o código que está dentro da nossa pipeline,
+
+55
+00:03:43.340 --> 00:03:44.500
+Dentro do nosso Git.
+
+56
+00:03:45.160 --> 00:03:47.920
+Então, o que acontece? Quando a gente gera um deploy assim,
+
+57
+00:03:48.020 --> 00:03:49.500
+Que faz um deploy manual,
+
+58
+00:03:49.940 --> 00:03:51.840
+A gente não sabe ao certo o que está rodando.
+
+59
+00:03:51.900 --> 00:03:53.960
+Eu posso colocar uma versão da minha máquina,
+
+60
+00:03:54.020 --> 00:04:00.380
+Ou às vezes algo bem pior. A gente pode colocar uma versão antiga.
+
+61
+00:04:00.950 --> 00:04:06.230
+Então a gente perde essa rastreabilidade. E o que gera isso? Como eu falei,
+
+62
+00:04:06.290 --> 00:04:09.170
+A mudança manual gera o que a gente chama de drift,
+
+63
+00:04:09.430 --> 00:04:12.850
+Que é a diferença entre o que está no ambiente real
+
+64
+00:04:12.850 --> 00:04:15.550
+E o que está aqui no ambiente do Git.
+
+65
+00:04:15.750 --> 00:04:20.330
+Quando a gente opta por fazer um workaround,
+
+66
+00:04:20.610 --> 00:04:23.410
+Uma solução de contorno na nossa máquina,
+
+67
+00:04:23.410 --> 00:04:27.250
+Ajustando um problema e não passando esse problema para a pipeline,
+
+68
+00:04:27.410 --> 00:04:29.810
+Gerando um pacote diferente para implantar.
+
+69
+00:04:30.070 --> 00:04:32.330
+A gente gera esse drift,
+
+70
+00:04:32.570 --> 00:04:38.410
+Que a gente acaba corrompendo a consistência e a governança do nosso ambiente.
+
+71
+00:04:38.730 --> 00:04:40.870
+E aí a gente começa a perder o histórico,
+
+72
+00:04:40.970 --> 00:04:45.490
+A gente não sabe quando mudou isso, nem como foi,
+
+73
+00:04:45.670 --> 00:04:48.430
+E nem quem foi, e nem o que foi corrigido.
+
+74
+00:04:48.570 --> 00:04:51.270
+Então esses são os problemas que a gente começa a trazer quando
+
+75
+00:04:51.270 --> 00:04:55.090
+A gente começa a tirar a automação dessa parte de deploy.
+
+76
+00:04:55.350 --> 00:04:57.270
+E outra coisa que acontece também,
+
+77
+00:04:57.430 --> 00:04:59.310
+A gente começa a ter muito rollback,
+
+78
+00:04:59.740 --> 00:05:04.000
+Muita complexidade em caso de rollback. Por que acontece isso?
+
+79
+00:05:04.160 --> 00:05:07.760
+Porque se a gente corrigiu algo que não foi lá rastreado,
+
+80
+00:05:07.820 --> 00:05:13.660
+Que a gente gerou um pacote por mais bem intencionado que a gente possa ser,
+
+81
+00:05:13.720 --> 00:05:16.160
+Se a gente gerou lá um pacote com alguma
+
+82
+00:05:16.160 --> 00:05:18.820
+Correção e aquilo não está no nosso repositório,
+
+83
+00:05:18.900 --> 00:05:22.400
+Aquilo ali pode gerar um problema pior no futuro.
+
+84
+00:05:22.660 --> 00:05:24.620
+Porque se aquilo ali não está mapeado,
+
+85
+00:05:24.700 --> 00:05:27.540
+Quando uma nova versão vir, ele pode...
+
+86
+00:05:27.940 --> 00:05:33.460
+Uma nova versão for aplicada no nosso servidor, ele vai trazer um problema antigo.
+
+87
+00:05:33.660 --> 00:05:39.520
+Então, isso aumenta as nossas complexidades. E, mais uma vez,
+
+88
+00:05:39.700 --> 00:05:41.400
+Aqui, como a gente já falou,
+
+89
+00:05:41.460 --> 00:05:45.060
+Também gera inconsistência entre ambientes. Porque o código de produção,
+
+90
+00:05:45.380 --> 00:05:47.300
+O código que está em produção,
+
+91
+00:05:47.460 --> 00:05:52.680
+Fica totalmente diferente daquilo que a gente tem nos demais ambientes.
+
+92
+00:05:52.880 --> 00:05:55.800
+Ou seja, quando a gente pega esse...
+
+93
+00:05:56.550 --> 00:05:59.710
+Esse artefato corrompido, bom,
+
+94
+00:05:59.830 --> 00:06:04.150
+A gente pode colocar um código muito antigo ou uma aplicação
+
+95
+00:06:04.150 --> 00:06:08.710
+Que já não está atendendo produção da forma que ela deveria atender. Bom,
+
+96
+00:06:08.810 --> 00:06:15.390
+E nesse cenário, o que é o GitOps? O que ele vem resolver de problema para a gente?
+
+97
+00:06:15.650 --> 00:06:18.970
+Bom, essa é uma abordagem onde ele utiliza...
+
+98
+00:06:19.540 --> 00:06:24.140
+A fonte do Git como uma fonte única de verdade. Ou seja,
+
+99
+00:06:24.260 --> 00:06:30.000
+Sempre que ele vai fazer um deploy novo no cluster lá no nosso servidor,
+
+100
+00:06:30.180 --> 00:06:35.780
+Ele vai recuperar dentro do Git a versão do software que ele precisa implantar.
+
+101
+00:06:35.900 --> 00:06:38.060
+E além disso, o arquivo,
+
+102
+00:06:38.120 --> 00:06:40.740
+A forma que é construído o nosso arquivo,
+
+103
+00:06:40.740 --> 00:06:45.760
+É uma infraestrutura declarativa e contém a versão da aplicação.
+
+104
+00:06:45.840 --> 00:06:49.450
+O que quer dizer que ele é uma... infraestrutura declarativa. Bom,
+
+105
+00:06:49.530 --> 00:06:54.850
+Ele vai ter informações lá de quantas máquinas ele quer que sejam executadas,
+
+106
+00:06:54.970 --> 00:06:57.470
+Onde é o servidor, onde é o cluster,
+
+107
+00:06:57.730 --> 00:07:01.410
+Todas essas informações vão estar explícitas no nosso
+
+108
+00:07:01.410 --> 00:07:03.670
+Arquivo que a gente chama de manifesto. Bom,
+
+109
+00:07:03.790 --> 00:07:08.710
+E todas as mudanças do ambiente saem do Git. Bom,
+
+110
+00:07:08.790 --> 00:07:12.110
+Lembre-se que nos módulos, no módulo de container,
+
+111
+00:07:13.060 --> 00:07:16.820
+De gerar a nossa imagem. A gente falou que a gente gerava lá uma imagem.
+
+112
+00:07:17.000 --> 00:07:19.700
+E deixava ela lá no nosso Docker.
+
+113
+00:07:19.860 --> 00:07:24.120
+No nosso Docker Hub acessível. Então ele vai lá.
+
+114
+00:07:24.240 --> 00:07:27.720
+Puxa a nossa imagem. E aplica aqui no servidor.
+
+115
+00:07:27.780 --> 00:07:31.160
+No nosso cluster. Essa imagem está totalmente rastreável.
+
+116
+00:07:31.320 --> 00:07:37.280
+Está versionada. Está auditada. Ou seja, a gente sabe quem alterou, quando alterou.
+
+117
+00:07:37.380 --> 00:07:42.120
+As correções que a gente aplicou ali dentro. E caso haja
+
+118
+00:07:42.480 --> 00:07:48.280
+Algum problema no ambiente no momento do deploy ou posteriormente, a gente garante a
+
+119
+00:07:48.280 --> 00:07:51.480
+Consistência do nosso ambiente, consegue fazer um
+
+120
+00:07:51.480 --> 00:07:55.480
+Rollback ou reverter mais rapidamente. Esse é
+
+121
+00:07:55.480 --> 00:08:01.400
+O GitOps. Ele é responsável por gerenciar todo esse processo do nosso deploy, então
+
+122
+00:08:01.400 --> 00:08:05.920
+Ele, através dos princípios que ele contém, que a gente vai falar um pouquinho
+
+123
+00:08:06.640 --> 00:08:10.960
+Mais para frente, cada um deles no detalhe. Através desses princípios,
+
+124
+00:08:10.960 --> 00:08:14.000
+Ele garante a nossa governança do nosso deploy,
+
+125
+00:08:14.180 --> 00:08:16.640
+Ele garante a segurança, ele garante a velocidade,
+
+126
+00:08:16.880 --> 00:08:19.840
+E ele garante também que, em caso de falha,
+
+127
+00:08:19.840 --> 00:08:24.720
+A gente possa ter um rollback consistente de uma versão totalmente conhecida.
+
+128
+00:08:24.880 --> 00:08:28.880
+E, principalmente, a gente tem a rastreabilidade daquilo que a gente está implantando.
+

@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.260 --> 00:00:02.920
+Olá pessoal, seja bem-vindo à aula 4.6.
+
+2
+00:00:03.300 --> 00:00:06.200
+Nessa aula vamos aprofundar um pouco mais sobre o uso do RLS
+
+3
+00:00:06.200 --> 00:00:10.280
+em conjunto com a construção de queries voltadas para o TEM.
+
+4
+00:00:10.560 --> 00:00:10.900
+Tudo bem?
+
+5
+00:00:11.900 --> 00:00:16.840
+Então, a ideia aqui dessa aula é ter duas abordagens funcionando junto,
+
+6
+00:00:17.300 --> 00:00:21.020
+assim como essa imagem das engrenagens funcionando em perfeita sincronia, tá bom?
+
+7
+00:00:21.460 --> 00:00:22.880
+Qual é a vontade da nossa?
+
+8
+00:00:23.100 --> 00:00:26.720
+É fomentar um isolamento sincronia tá bom Qual é a vontade da nossa é fomentar o isolamento mais robusta
+
+9
+00:00:26.720 --> 00:00:33.500
+adicionando mais uma camada de validação com relação a filtragem do tênis tá bom a de um
+
+10
+00:00:33.500 --> 00:00:38.600
+lado nos teu RLS dinâmica na parte do banco de dados e do outro lado vamos ter a filtragem pela
+
+11
+00:00:38.600 --> 00:00:45.220
+aplicação que as regras de negócio e as consultas feitas ao banco terem a garantia da tenant ID, tá bom?
+
+12
+00:00:46.700 --> 00:00:47.860
+Vamos recapitular ali o
+
+13
+00:00:47.860 --> 00:00:49.180
+relógio de demanda no posto, né?
+
+14
+00:00:49.960 --> 00:00:51.880
+Segue aquele mesmo caminho, a gente seta
+
+15
+00:00:51.880 --> 00:00:53.960
+primeiro nas variáveis de seção
+
+16
+00:00:53.960 --> 00:00:55.880
+o tenant ID e
+
+17
+00:00:55.880 --> 00:00:57.880
+depois a gente aplica a regra voltada
+
+18
+00:00:57.880 --> 00:00:59.900
+para aquele tenant, certo? Só que
+
+19
+00:00:59.900 --> 00:01:01.740
+aí tem um detalhe,
+
+20
+00:01:01.840 --> 00:01:03.860
+agora a gente não vai mais
+
+21
+00:01:03.860 --> 00:01:07.620
+setar ali como eu fiz na outra aula diretamente no meu
+
+22
+00:01:07.620 --> 00:01:13.320
+cliente de banco de dados a gente vai acertar agora via aplicação tá bom no momento que eu
+
+23
+00:01:13.320 --> 00:01:19.260
+recebo um acionamento ali eu vou você tá ali com alternante daquela sessão que estou fazendo aquela
+
+24
+00:01:19.260 --> 00:01:26.540
+operação tá é uma questão avançada também que a gente pode colocar em vez de eu ter esse código ali
+
+25
+00:01:26.540 --> 00:01:28.480
+onde eu seto essa variável
+
+26
+00:01:28.480 --> 00:01:31.120
+toda vez e essa filtragem
+
+27
+00:01:31.120 --> 00:01:33.260
+eu posso também criar uma função
+
+28
+00:01:33.260 --> 00:01:36.680
+encapsular essa regra de tenant ID
+
+29
+00:01:36.680 --> 00:01:39.280
+num único local onde eu posso ser chamado
+
+30
+00:01:39.280 --> 00:01:40.180
+de diversos locais
+
+31
+00:01:40.180 --> 00:01:42.820
+isso é legal porque ocorre um reaproveitamento
+
+32
+00:01:42.820 --> 00:01:44.760
+desse código e também esse código
+
+33
+00:01:44.760 --> 00:01:45.700
+fica centralizado
+
+34
+00:01:45.700 --> 00:01:49.840
+no local único para facilitar a manutenção no futuro e um detalhe também que a gente
+
+35
+00:01:49.840 --> 00:01:54.880
+não pode esquecer a questão do admin né vai passar a questão de que quando eu for
+
+36
+00:01:54.880 --> 00:02:01.180
+chamar o admin ele não vai funcionar os filtros ele vai trazer todos os dados tá então eu
+
+37
+00:02:01.180 --> 00:02:05.560
+tenho um exemplo aqui essa função get curto-interno de onde eu retorno o id né eu tenho um exemplo aqui, essa função getCurrentTenantId, onde eu retorno o ID.
+
+38
+00:02:08.240 --> 00:02:08.580
+Eu tenho aqui uma validação a ser superdminDBUser.
+
+39
+00:02:10.980 --> 00:02:11.440
+Se for, retorna nulo porque não faz efeito.
+
+40
+00:02:16.440 --> 00:02:17.740
+E se não for, eu posso colocar ali, pegar o tenant ID de acordo com a seção que eu coloquei.
+
+41
+00:02:19.520 --> 00:02:20.260
+Do outro lado, vamos ter a aplicação.
+
+42
+00:02:26.900 --> 00:02:33.380
+Todas as queries geradas pela aplicação têm que obrigatoriamente incluir o filtro do tenant ID e existe algumas formas de implementar tá uma delas é através da injeção de contexto tá que ela traz
+
+43
+00:02:33.380 --> 00:02:39.200
+local do Java e o contexto da requisição ou eu posso fazer isso via o rms e frameworks ou criar
+
+44
+00:02:39.200 --> 00:02:46.620
+padrões customizados tá vou mostrar vocês aqui um exemplo mas é em Java, usando o Spring Data JPA e Bernet Filter
+
+45
+00:02:46.620 --> 00:02:48.580
+que é um código conceitual
+
+46
+00:02:48.580 --> 00:02:50.580
+não quer dizer
+
+47
+00:02:50.580 --> 00:02:52.400
+que esse exemplo aqui possa ir
+
+48
+00:02:52.400 --> 00:02:54.360
+para a produção, o que a gente faz
+
+49
+00:02:54.360 --> 00:02:56.640
+aqui, a gente tem uma entidade de produto
+
+50
+00:02:56.640 --> 00:02:58.660
+onde eu crio um interceptor
+
+51
+00:02:58.660 --> 00:03:00.580
+que é o Tendency Filter, ativo
+
+52
+00:03:00.580 --> 00:03:02.860
+o filtro da seção do JPA
+
+53
+00:03:02.860 --> 00:03:04.620
+então eu crio aqui o nosso
+
+54
+00:03:04.620 --> 00:03:05.820
+produto, a class, está vendo?
+
+55
+00:03:05.880 --> 00:03:08.140
+É uma entidade. E aí eu tenho uma seção
+
+56
+00:03:08.140 --> 00:03:09.900
+aqui. Na seção eu pego a
+
+57
+00:03:09.900 --> 00:03:12.040
+current session, onde vai estar injetado ali
+
+58
+00:03:12.040 --> 00:03:14.340
+o tenant ID e seto
+
+59
+00:03:14.340 --> 00:03:15.840
+está vendo o filtro aqui?
+
+60
+00:03:16.300 --> 00:03:18.040
+Parâmetro tenant ID de acordo com
+
+61
+00:03:18.040 --> 00:03:20.280
+get tenant, que é o contexto
+
+62
+00:03:20.280 --> 00:03:22.060
+do tenant. Um exemplo
+
+63
+00:03:21.120 --> 00:03:21.640
+no contexto do tenant, tá bom?
+
+64
+00:03:22.060 --> 00:03:23.560
+em Go, eu não trouxe o Gorm,
+
+65
+00:03:23.560 --> 00:03:23.980
+Um exemplo em Go, eu não trouxe o Gorm,
+
+66
+00:03:26.080 --> 00:03:28.080
+mas eu trouxe aqui uma forma mais comum de se fazer, que é usando o SQL DB puro.
+
+67
+00:03:28.640 --> 00:03:30.320
+Então, eu crio um middle
+
+68
+00:03:30.320 --> 00:03:32.280
+que eu consigo, através da minha
+
+69
+00:03:32.280 --> 00:03:33.060
+chamada HTTP,
+
+70
+00:03:33.640 --> 00:03:35.820
+extrair ali a questão do
+
+71
+00:03:35.820 --> 00:03:38.220
+tenant ID. Então, ele vai
+
+72
+00:03:38.220 --> 00:03:40.300
+estar no meu contexto do Go, no meu contexto
+
+73
+00:03:40.300 --> 00:03:42.100
+geral, né? Da chamada.
+
+74
+00:03:42.240 --> 00:03:45.240
+E aí eu consigo injetar de forma automática
+
+75
+00:03:45.240 --> 00:03:48.420
+diretamente ali na minha consulta,
+
+76
+00:03:48.480 --> 00:03:50.080
+tá? Então eu passo ali a query args,
+
+77
+00:03:50.140 --> 00:03:52.000
+normal, e é isso aqui, essa parte
+
+78
+00:03:52.000 --> 00:03:53.800
+que a gente tem injetado automaticamente.
+
+79
+00:03:54.860 --> 00:03:56.280
+Qual é a questão que a gente quer aqui?
+
+80
+00:03:56.380 --> 00:03:58.340
+É sempre garantir a coerência da aplicação
+
+81
+00:03:58.340 --> 00:04:00.140
+em banco de dados. A gente quer que aquelas engrenagens
+
+82
+00:04:00.140 --> 00:04:06.640
+continuem perfeitas, funcionando em sincronia, tá? Qual o risco que a gente quer mitigar? Tendency ID inconsistente.
+
+83
+00:04:06.920 --> 00:04:08.460
+A aplicação vai fornecer
+
+84
+00:04:08.460 --> 00:04:09.960
+um Tendency ID no seu
+
+85
+00:04:09.960 --> 00:04:12.060
+query ali e o banco de dados vai
+
+86
+00:04:12.060 --> 00:04:14.020
+ter nas suas variáveis de seleção um Tendency? Não.
+
+87
+00:04:14.080 --> 00:04:16.140
+Não vai ser legal, né? Então, onde é que
+
+88
+00:04:16.140 --> 00:04:18.160
+a gente vai buscar essa fonte da verdade? É sempre
+
+89
+00:04:18.160 --> 00:04:20.560
+no contexto de segurança da aplicação,
+
+90
+00:04:27.740 --> 00:04:33.200
+tá? At aplicação através do JWT. Então essa sempre vai ser a fonte da verdade. Sempre validar e sincronizar o tenant ID em ambas camadas, de acordo com a seção ali, de acordo com o contexto, você tem que
+
+91
+00:04:33.200 --> 00:04:39.140
+garantir que o tenant ID sempre seja atualizado e sincronizado com quem está fazendo aquela
+
+92
+00:04:39.140 --> 00:04:49.300
+requisição. E o mais importante aqui é a base de todo o fundamento, né? Que é a questão de você garantir testes e garantir que a tua segurança aqui está muito bem robusta.
+
+93
+00:04:49.600 --> 00:04:49.940
+Beleza?
+
+94
+00:04:51.200 --> 00:04:55.620
+Pessoal, nós falamos nessa aula sobre a defesa em profundidade para isolar dados, né?
+
+95
+00:04:55.620 --> 00:04:59.940
+Aquela questão de camada e de segurança e cada vez mais vocês se aprofundando.
+
+96
+00:05:00.380 --> 00:05:05.620
+E o RLS no banco de dados mais o TenantW na aplicação, é um sinônimo de robustez.
+
+97
+00:05:05.700 --> 00:05:09.460
+Você está garantindo dos dois lados que quem está fazendo aquela operação
+
+98
+00:05:09.460 --> 00:05:12.640
+pertence àquele tenant e ele somente vai ter acesso àqueles dados.
+
+99
+00:05:13.480 --> 00:05:14.880
+Isso é muito legal, pessoal.
+
+100
+00:05:15.060 --> 00:05:18.200
+Eu recomendo que vocês usem, apliquem o máximo que vocês puderem.
+
+101
+00:05:18.720 --> 00:05:21.860
+Não quer dizer que se você usar só o filtro do lado da aplicação vai estar errado.
+
+102
+00:05:21.960 --> 00:05:22.460
+Não, não é.
+
+103
+00:05:27.000 --> 00:05:30.940
+Mas vocês vão ver que você cada vez mais vai construir softwares e se garantindo em todas as camadas de teu software.
+
+104
+00:05:31.100 --> 00:05:31.400
+Beleza?
+
+105
+00:05:31.980 --> 00:05:34.920
+Na próxima aula vamos falar sobre JWT com claims,
+
+106
+00:05:35.100 --> 00:05:35.660
+multi-tenancy,
+
+107
+00:05:36.060 --> 00:05:38.540
+e como é que eu faço para separar esses escopos.
+
+108
+00:05:38.780 --> 00:05:39.140
+Beleza?
+
+109
+00:05:39.800 --> 00:05:41.300
+Obrigado e até a próxima aula.
+

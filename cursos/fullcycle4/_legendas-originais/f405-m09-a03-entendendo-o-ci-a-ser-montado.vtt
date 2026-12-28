@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.690 --> 00:00:12.350
+Nesta aula, nós vamos falar sobre a implementação da esteira de integração contínua. Eu quero que você entenda os fundamentos, porque como eu falei na última aula,
+
+2
+00:00:13.780 --> 00:00:33.710
+Mais do que entender a técnica que será implementada, eu quero que você entenda os conceitos, os fundamentos, porque aí você vai poder fazer a sua esteira de integração contínua no GitHub Actions ou em outro lugar, conforme for do seu desejo ou atendendo às necessidades do negócio.
+
+3
+00:00:34.170 --> 00:00:51.160
+Quando nós estamos falando de uma esteira, é justamente porque terá várias etapas que terão que ser executadas para que gere exatamente a release, que será a nova versão do software que será publicada em produção.
+
+4
+00:00:51.920 --> 00:01:05.470
+Mais abaixo temos as etapas que iremos implementar juntos da esteira da integração contínua. Então, são várias etapas. Significa que cada um desses pontos será algo que vai equivaler
+
+5
+00:01:06.450 --> 00:01:25.180
+ao descrito no arquivo YAML que iremos montar. Na verdade, teremos mais algumas. Mas aqui é a visão de alto nível. Quero que você entenda esses fundamentos, porque aqui estamos utilizando todos os conceitos que vimos aqui no curso, que estudamos juntos.
+
+6
+00:01:26.700 --> 00:01:51.460
+Entendendo esses conceitos, você vai montar a sua esteira conforme seja necessário, porque cada aplicação vai ser de um jeito, vai ter uma necessidade. A ideia é justamente criar uma versão de imagem para rodar testes, avaliar se está tudo ok. Qualquer uma das etapas, se falhar,
+
+7
+00:01:52.180 --> 00:02:20.900
+vai ter que ser verificado o que aconteceu, voltar lá para o desenvolvimento e subir um novo commit para rodar todas as etapas novamente. Então, tem essa imagem prévia do CI, rodou os testes, fez a análise de vulnerabilidades. Então, teremos o build da imagem final e o push para o registro.
+
+8
+00:02:21.930 --> 00:02:49.560
+Então, começaremos criando esse build for CI, que é justamente usando aquela ideia do multi-stage build. Podemos ter, entre as etapas iniciais, ou etapa inicial, um stage CI que vai gerar uma prévia dessa aplicação com ferramentas de desenvolvimento, ferramentas de teste, para que nós possamos rodar uma bateria de testes. Deu certo.
+
+9
+00:02:50.890 --> 00:03:13.200
+partiremos para subir os containers para que nós possamos testar essa aplicação. Então, teremos um compose.ci.yaml. Essa aplicação pode ter banco de dados, ferramenta de mensageria, qualquer coisa que seja, subiremos todos os containers para, sim, rodar essa bateria de testes.
+
+10
+00:03:15.870 --> 00:03:40.080
+Aqui nós iremos simular, eu não quero focar em testes, porque não é um curso de testes e também nem de integração contínua, mas podemos rodar todos os testes pertinentes a essa aplicação. Logo em seguida, iremos fazer um build para análises. Como assim um build para análises? Aqui faremos um build no stage final,
+
+11
+00:03:41.670 --> 00:04:03.170
+já para que possamos fazer a análise das CVEs. Esse build aqui não terá as born, aquele provenance max, mode max, que nós já vimos. Por quê? Se eu fizer o build com essas duas opções,
+
+12
+00:04:04.310 --> 00:04:25.780
+O armazenamento do docker engine não vai suportar ter a imagem armazenada com esses dois e vai dar erro. Então, nós geraremos a imagem final sem label, sem nada disso, mais clean possível, somente com o básico para que possamos
+
+13
+00:04:26.030 --> 00:04:48.390
+fazer análise das CVs. Aqui, rodaremos o Docker Scout colocando critérios para as vulnerabilidades críticas e altas, permitindo que vulnerabilidades médias e baixas estejam presentes na imagem, porque isso é muito comum. Depois teremos um relatório para poder fazer a gestão disso e ver
+
+14
+00:04:48.590 --> 00:05:10.620
+quais vulnerabilidades estão presentes para poder fazer a solução. Se caso encontrar vulnerabilidades críticas ou altas, quebra a esteira. Teremos que resolvê-las. Se não encontrou essas vulnerabilidades, geraremos um relatório Sarif, que vimos lá no capítulo Docker Scout,
+
+15
+00:05:11.240 --> 00:05:37.230
+subindo esse relatório no próprio GitHub, porque aí podemos ver todas as vulnerabilidades diretamente no próprio repositório e fazer a gestão disso. Eu já aviso que esse recurso aqui é pago, mas eu quero já deixar ciente como uma opção para que você possa fazer a sua gestão. Claro que nós podemos fazer a gestão lá no próprio Docker Scout,
+
+16
+00:05:37.890 --> 00:05:57.260
+online da Docker ou com outras ferramentas, mas o próprio GitHub já faz essa gestão também. É necessário que você tenha uma organização mais um plano pago. Isso aqui pode ser desativado no código que eu vou compartilhar e no momento que você puder testar, se quiser testar,
+
+17
+00:05:58.030 --> 00:06:26.770
+só ativar o código e fazer todo o processo e ver o relatório. Depois de tudo isso, faremos o build final e aí o push para o registry. Usaremos o próprio Docker Hub. Aí podemos pensar assim, poxa, aqui há três builds, isso não vai tornar o meu CI lento? Porque eu tenho um build do CI lá em cima, um build para análise, um build
+
+18
+00:06:27.360 --> 00:06:53.620
+final. Podemos ter mais builds, na verdade. O ponto é que usaremos os recursos do build kit, que já aprendemos, como um mau de cache, permitindo armazenar o cache das etapas, das dependências, para que sucessivos builds executem cada vez mais rápido, porque isso é perfeitamente comum. Então, aqui,
+
+19
+00:06:53.720 --> 00:07:06.880
+Uniremos todos os fundamentos aprendidos durante o curso, ganhando não só uma imagem com qualidade, mas gerando uma integração contínua eficiente com o menor tempo possível.
+

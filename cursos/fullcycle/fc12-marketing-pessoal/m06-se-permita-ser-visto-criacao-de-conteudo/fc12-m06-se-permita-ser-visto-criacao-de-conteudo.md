@@ -14,7 +14,7 @@ modulo: "Se permita ser visto (Criação de conteúdo)"
 2. [O efeito Dunning Kruger](fc12-m06-a02-o-efeito-dunning-kruger.md) — 06:12
 3. [Erro de calibração do incompetente](fc12-m06-a03-erro-de-calibracao-do-incompetente.md) — 05:54
 4. [Síndrome do Impostor](fc12-m06-a04-sindrome-do-impostor.md) — 09:09
-5. [Se permitir ser visto por quem](fc12-m06-a05-se-permitir-ser-visto-por-quem.md) — 08:31 — **transcrição pendente**
+5. [Se permitir ser visto por quem](fc12-m06-a05-se-permitir-ser-visto-por-quem.md) — 08:31
 6. [Autoridade percebida](fc12-m06-a06-autoridade-percebida.md) — 17:05 — **transcrição parcial**
 7. [O desafio de focar](fc12-m06-a07-o-desafio-de-focar.md) — 05:53
 8. [Como escolher a forma](fc12-m06-a08-como-escolher-a-forma.md) — 03:55

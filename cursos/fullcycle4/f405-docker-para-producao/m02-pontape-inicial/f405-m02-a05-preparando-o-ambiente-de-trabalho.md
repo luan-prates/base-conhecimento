@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker para produção"
+modulo: "Pontapé inicial"
+aula: 5
+titulo: "Preparando o Ambiente de Trabalho"
+duracao: "09:52"
+status: transcrita
+conteudo_id: 16297
+video_id: "65a91b5e-d477-45f1-aa0b-bfd1562f830e"
+temas: []
+---
+
+# Preparando o Ambiente de Trabalho
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker para produção](../f405-docker-para-producao.md) › [Pontapé inicial](f405-m02-pontape-inicial.md)
+
+← [Overview do Docker Desktop](../m02-pontape-inicial/f405-m02-a04-overview-do-docker-desktop.md) · [Legacy builder](../m03-sistema-de-build-do-docker/f405-m03-a01-legacy-builder.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula, nós vamos ver as configurações de ambiente para que nós possamos desempenhar as atividades aqui do curso. Então, vamos começar pelo sistema operacional. Você pode usar o sistema operacional da sua escolha. Tanto faz se seja Windows, Mac ou Linux. Mas aqui eu já acrescento um asterisco para o Windows, porque para que a gente tenha suporte ao Docker, para poder fazer o build e usar as imagens e gerar imagens Linux, é necessário que você tenha um Linux, porque o container está sempre ligado ao sistema operacional host. Então recomendamos que você use o WSL, que é o Windows Subsystem for Linux, que é um Linux embarcado que roda dentro do Windows que é mantido ali pela Microsoft vai ser um terminal que roda dentro do seu próprio Windows muito fácil, muito leve, não é necessário dual boot inclusive isso aqui é uma dica da Full Cycle se você não conhecia o WSL2 ou se já conhecia e não usa fica aqui um conselho que vale ouro.
+
+**[01:08]** Torne o WSL2 o seu principal ambiente. Você precisa saber Linux? Você pode manter o seu Windows aí, mas o seu ambiente de trabalho tem que ser Linux. E aqui é a oportunidade, para você não precisar trocar de sistema operacional, ele funciona muito bem, tem suporte a Docker, várias outras ferramentas, é um trabalho de mestre que a Microsoft fez nos últimos anos e esse tutorial que está aqui em aberto é o tutorial da Fullcycle para mostrar como instalar, configurar o WSL2 e fazer integração com o Docker também. É o melhor tutorial que você vai encontrar na internet. Nós já mantemos esse tutorial faz cinco anos. Só olhar aqui o índice, o sumário, para ver quanta coisa que tem aqui.
+
+**[01:58]** Não é apenas assim, ah, instale. Não, tem muitas dicas relevantes aqui para que você aproveite, sugue o melhor dessa ferramenta, otimize ela, rode com boa performance, faça configurações específicas dependendo do seu ambiente, enfim, dê uma olhadinha aqui. Vamos falar agora sobre Docker, que é um princípio basilar aqui do curso, não tem como fazer nada sem Docker. Em alguns sistemas operacionais é possível instalar o Docker de duas formas, usando o Docker Engine ou usando o Docker Desktop, que é aquela interface gráfica que te dá uma série de opções. Durante muito tempo na minha máquina eu utilizei o próprio Docker Engine, que é o Docker nativo, que foi criado para poder gerar esses containers Linux.
+
+**[02:49]** Justamente até quando, depois que o Docker Desktop foi lançado, eu mantive o Docker Engine, porque ele era pesado e tinha muitos problemas. e tinha muitos problemas. Mas de um tempo para cá, a Docker cuidou muito bem dessa ferramenta. A Docker tem lançado muita coisa para poder ajudar no ambiente de desenvolvimento. Então, hoje eu estou utilizando o Docker Desktop. Eu vou abrir ele aqui agora. É bonitão. O que permite que a gente faça tudo. E essa é a minha recomendação para que você instale em todos os sistemas operacionais, que é possível colocá-lo no Mac, no Windows e no Linux. Mas dependendo da máquina que você está, e obviamente é o seu contexto, pode ser que o Docker Desktop acrescente, ele vai usar um pouco mais de memória e pode não ser possível usar essa ferramenta, então nós temos que ter pé no chão. Então observe se o Docker Desktop está atrapalhando o desempenho da sua máquina, observe ali CPU e memória, então você pode usar o Docker Engine, mas não tem nem como comparar para desenvolvimento, todas as ferramentas que nós temos, inclusive agora com a questão de IA aqui, que eu posso adicionar modelos, os servidores MCPs, as ferramentas que já vêm embutidas, posso trabalhar com extensões, se eu quiser ter um cluster Kubernetes, não preciso de instalar nenhuma outra ferramenta.
+
+**[04:29]** Já tem um cluster que eu posso iniciar e excluir aqui a qualquer momento. Enfim, é uma ferramenta que te dá um grande suporte e com muita eficiência. Inclusive eu vou deixar um vídeo na próxima aula, que eu faço uma análise completa do docker desktop para todos os sistemas operacionais. Mas tem uma coisa que me agrada muito nesse modelo que é rodado em cima desse docker desktop. Na verdade, o docker não fica exatamente na sua máquina, ele em uma VM, até mesmo dentro do seu Linux. Esse Docker da Scope vai gerar uma VM nova. Você pensa assim, poxa, no caso do Linux mesmo, por que eu estou instalando algo que vai gerar uma VM, que vai ter um pequeno atraso, obviamente.
+
+**[05:19]** A questão é que você está desenvolvendo, rodando um sistema muito complexo. E erros podem acontecer, às vezes alguma coisa que a sua máquina, você foi fazer alguma atualização, alguma coisa que nem você teve culpa diretamente, e aí o seu Docker Engine lá para de funcionar. Aí você vai ter que fazer muitas coisas. Isso aconteceu comigo várias vezes. Como o Docker Desktop está rodando totalmente dentro de uma virtual machine, se acontecer qualquer problema, se torna simples resolver. Ele tem aqui a parte de... Não vai aparecer aqui, mas você pode fazer um reset nele e mesmo se não funcionar, você vai lá e desinstala a VM, vai ser subtraída e é gerada uma nova.
+
+**[06:30]** E como a gente está trabalhando com containers, que é o que é ephemera,paro, não só mesmo para o seu ambiente de desenvolvimento, mas vai dar esse suporte para que a gente possa fazer a concepção dessas imagens de produção, que a gente possa desenvolvê-las, testá-las, enfim. É um ambiente que é recomendado. instalas, enfim, é um ambiente que é recomendado. Então, use esse Docker Desktop para todos os sistemas, independente de qual sistema que você estiver utilizando, Docker Engine, por causa do Windows ou Linux, se você ver que o Docker Desktop não está, ou melhor, se a sua máquina não está suportando ele. Para o caso do Mac, tem outras opções, se você não quiser usar o Dock Desktop, mas é a melhor ferramenta que a gente tem no momento. No caso do Mac, porque apesar de você estar com o ambiente Unix, para que você faça esses builds para Linux, tem que ter uma máquina virtual.
+
+**[07:20]** Você tem que ter realmente, de fato, o sistema host para poder fazer esse build, rodar esses containers para o Linux. Mac é Unix, mas não é Linux no final das contas. Vamos falar agora de linguagem de programação, qual stack será utilizada. Nós vamos utilizar JavaScript, TypeScript mais Node.js como referência, mas os fundamentos que vai ser passado aqui durante o curso servirá para qualquer stack, seja Ruby, Python como referência, porque acho que vai ficar mais fácil para todo mundo, porque todo mundo conhece JavaScript de alguma forma, e na verdade a gente nem vai ficar usando muito JavaScript, vai ser mais a questão do Node.js, mas ao longo do curso, em vários momentos, eu vou acabar comentando coisas multilinguagens também, para que a gente sempre deixe a cabeça em aberto.
+
+**[08:29]** Mas instalar o Node.js na máquina eu considero algo básico, porque sempre você precisa de alguma coisa de JavaScript, então acaba sendo bom. Você pode vir aqui em gestores de pacotes na página do Node, em gestores de pacotes na página do Node, selecionar aqui Linux, para o caso do Linux e Windows, e aqui o FNM, que é uma ferramenta da Vercel, aí se faz aqui o curl, depois você pode instalar múltiplas versões, pode marcar aqui essa 23.11 ou essa 24, está corrente aqui, enfim, Que a gente não vai ter questões de versão do Node, mas pode pegar uma versão mais nova. Aí, por causa do Mac e Linux, é a mesma coisa. Até no Windows, o Windows não tem suporte a esse FMM, mas isso aqui não seria a recomendação, porque está utilizando o WSL Node, é útil de várias formas, enfim, então esse é o nosso ambiente, não é necessário configurar muita coisa, imagino até que você já tenha de alguma forma o Docker instalado na sua máquina então vamos, terminado esse pontapé inicial, agora vamos dar o start aqui para a gente poder aprender a trabalhar com o Docker para a produção.
+
+---
+
+← [Overview do Docker Desktop](../m02-pontape-inicial/f405-m02-a04-overview-do-docker-desktop.md) · [Legacy builder](../m03-sistema-de-build-do-docker/f405-m03-a01-legacy-builder.md) →

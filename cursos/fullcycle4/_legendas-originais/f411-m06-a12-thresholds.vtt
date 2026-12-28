@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.260
+Algo muito importante, principalmente quando nós adicionamos testes de carga na nossa pipeline de CACD,
+
+2
+00:00:05.860 --> 00:00:09.000
+é nós termos os critérios de aceitação muito bem definidos.
+
+3
+00:00:09.620 --> 00:00:15.440
+E esses critérios de aceitação podem ser explicitados aqui no nosso arquivo de testes
+
+4
+00:00:15.440 --> 00:00:19.880
+através dos thresholds que fazem parte do nosso options.
+
+5
+00:00:20.020 --> 00:00:23.680
+Então nós definimos aqui thresholds e depois cada uma das nossas chaves,
+
+6
+00:00:23.740 --> 00:00:25.400
+as chaves desse objeto aqui,
+
+7
+00:00:25.960 --> 00:00:28.020
+representam uma métrica específica.
+
+8
+00:00:28.100 --> 00:00:32.560
+Nós temos aqui, por exemplo, a métrica que indica quantas requisições falharam.
+
+9
+00:00:33.200 --> 00:00:38.000
+E aqui do lado direito nós colocamos então quais são as condições aceitáveis para aquela métrica.
+
+10
+00:00:38.000 --> 00:00:48.060
+Aqui nós estamos dizendo que a taxa de erro deve ser menor do que 1%. Então, rate, que seria a função de agregação, deve ser
+
+11
+00:00:48.060 --> 00:00:51.940
+menor do que 0.01. Enquanto isso,
+
+12
+00:00:52.000 --> 00:00:55.860
+nós também estamos definindo aqui que a duração das nossas
+
+13
+00:00:55.860 --> 00:00:59.560
+chamadas HTTP, em média, deve ser menor do que
+
+14
+00:00:59.560 --> 00:01:03.740
+20 milissegundos. Porém, nós também queremos aplicar
+
+15
+00:01:03.740 --> 00:01:06.200
+algumas outras verificações em cima dessa métrica.
+
+16
+00:01:06.600 --> 00:01:08.060
+Nós queremos que a mediana seja
+
+17
+00:01:08.060 --> 00:01:09.080
+menor do que 12,
+
+18
+00:01:09.700 --> 00:01:12.220
+o valor mínimo seja menor do que 5,
+
+19
+00:01:12.320 --> 00:01:14.340
+o P90 seja menor do que 25,
+
+20
+00:01:14.480 --> 00:01:15.960
+o P95 menor do que 30
+
+21
+00:01:15.960 --> 00:01:18.160
+e o P99.9
+
+22
+00:01:18.160 --> 00:01:20.180
+deve ser menor do que 40.
+
+23
+00:01:20.320 --> 00:01:22.140
+Então, observe que esse P aqui, na verdade,
+
+24
+00:01:22.700 --> 00:01:24.160
+é uma função um pouco mais genérica.
+
+25
+00:01:24.300 --> 00:01:26.320
+Nós poderíamos colocar qualquer valor aqui dentro,
+
+26
+00:01:26.480 --> 00:01:29.720
+poderíamos colocar 80, 70 e assim por diante.
+
+27
+00:01:30.180 --> 00:01:39.500
+Então nós podemos definir aqui os critérios de aceitação baseados nessas funções de agregação para cada uma das métricas disponíveis.
+
+28
+00:01:39.920 --> 00:01:50.520
+Além disso, nós também conseguimos verificar os nossos cheques. Então, nós estamos dizendo aqui que a taxa de cheques aceitos que passaram deve ser maior do que 90%.
+
+29
+00:01:50.520 --> 00:01:56.820
+E bom, quando qualquer um desses critérios aqui não forem atendidos durante uma execução,
+
+30
+00:01:57.200 --> 00:02:01.220
+nós teremos o status de erro na saída dos nossos testes.
+
+31
+00:02:01.220 --> 00:02:05.920
+Nós teremos essa informação também visualizada ali no nosso relatório, por que
+
+32
+00:02:05.920 --> 00:02:07.820
+os nossos thresholds não passaram
+
+33
+00:02:07.820 --> 00:02:10.060
+e além disso nós teremos esse status
+
+34
+00:02:10.060 --> 00:02:11.760
+de erro na execução
+
+35
+00:02:11.760 --> 00:02:14.120
+do comando K6 run
+
+36
+00:02:14.120 --> 00:02:16.240
+e isso é legal porque nos permite
+
+37
+00:02:16.240 --> 00:02:17.980
+que lá na nossa pipeline a gente
+
+38
+00:02:17.980 --> 00:02:19.940
+defina um stage para
+
+39
+00:02:19.940 --> 00:02:21.560
+rodar esses testes de carga
+
+40
+00:02:21.560 --> 00:02:23.980
+e caso exista algum problema
+
+41
+00:02:23.980 --> 00:02:28.540
+caso o que nós estamos subindo não atenda a esses critérios de aceitação,
+
+42
+00:02:28.920 --> 00:02:32.120
+a nossa pipeline então será interrompida com o status de falha.
+
+43
+00:02:32.540 --> 00:02:37.880
+Bom, vamos executar aqui para nós darmos uma olhada em como isso funciona, não tem nenhum segredo, eu vou simplesmente rodar
+
+44
+00:02:37.880 --> 00:02:44.680
+k6 run load test e quando finalizar nós vamos dar uma olhada aqui no output da nossa execução.
+
+45
+00:02:44.680 --> 00:02:45.260
+e quando finalizar nós vamos dar uma olhada aqui no output da nossa execução.
+
+46
+00:02:48.780 --> 00:02:49.000
+Execução finalizada e observe aqui que nós temos um status de erro.
+
+47
+00:02:52.800 --> 00:02:57.640
+O comando finalizou com erro porque nós temos aqui thresholds nas métricas de HTTP request duration que foram ultrapassados.
+
+48
+00:02:58.280 --> 00:03:02.380
+Observe aqui um pouco mais acima que nós temos de forma explícita
+
+49
+00:03:02.380 --> 00:03:05.060
+quais são esses critérios que não foram atingidos.
+
+50
+00:03:05.220 --> 00:03:09.980
+A nossa mediana não foi menor do que 12, como nós estávamos esperando, foi 12,77.
+
+51
+00:03:09.980 --> 00:03:16.700
+O P95 não foi menor do que 30, foi na verdade 34,06.
+
+52
+00:03:17.200 --> 00:03:22.900
+E o nosso P99.9 foi bem acima de 40%, ou de 40 milissegundos, melhor dizendo.
+
+53
+00:03:23.280 --> 00:03:26.380
+Foi na verdade 230.75.
+
+54
+00:03:26.820 --> 00:03:28.180
+Então, esses thresholds
+
+55
+00:03:28.180 --> 00:03:29.960
+aqui são muito importantes
+
+56
+00:03:29.960 --> 00:03:32.000
+para garantir que a gente não vai subir
+
+57
+00:03:32.000 --> 00:03:33.940
+nada, que a gente não terá um
+
+58
+00:03:33.940 --> 00:03:35.940
+status de sucesso, quando na verdade nós
+
+59
+00:03:35.940 --> 00:03:38.180
+não atendemos aos critérios
+
+60
+00:03:38.180 --> 00:03:39.640
+de aceitação da nossa aplicação.
+

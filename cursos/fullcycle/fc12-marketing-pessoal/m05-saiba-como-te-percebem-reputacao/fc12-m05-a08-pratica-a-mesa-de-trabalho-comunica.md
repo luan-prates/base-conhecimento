@@ -6,7 +6,7 @@ modulo: "Saiba como te percebem (Reputação)"
 aula: 8
 titulo: "Prática: A mesa de trabalho comunica"
 duracao: "05:24"
-status: pendente
+status: transcrita
 conteudo_id: 12089
 video_id: "b2e9fe31-f3c7-4f00-b21e-429447dc1f09"
 temas: []
@@ -49,7 +49,19 @@ No ambiente presencial, a mesa ganha peso adicional porque mais pessoas passam p
 
 ## Transcrição
 
-_Sem legenda na plataforma. Transcrição pendente._
+**[00:00]** A próxima análise que nós faremos é em relação à nossa mesa de trabalho. O que a sua mesa de trabalho fala a respeito de você, do seu comportamento, do jeito com que você lida com as coisas? E talvez você diga pra mim, não tá, eu sou uma pessoa super organizada, mas a minha mesa de trabalho ela é desorganizada. Então, olha que interessante, talvez você tenha um determinado tipo de organização em algumas coisas específicas, mas talvez a sua mesa de trabalho esteja comunicando algo diferente. Ah, tá, mas eu trabalho remoto e só eu vejo a minha mesa. Eu e, talvez, algum parente, eu e alguém que mora comigo. Tudo bem, tente pensar para as pessoas que veem essa mesa. O que você está comunicando com essa, com esse seu comportamento, com deixar as coisas desse jeito? Eu vou falar por mim, assim, eu sou uma pessoa que sou muito metódica, eu não me considero uma pessoa organizada, mas eu sou uma pessoa muito metódica, eu crio métodos, tags, padrões pras coisas.
+
+**[00:59]** Seja pra roupa, seja pra guardar os livros, então eu tô sempre criando algum padrão, né? Então, ah, eu quero guardar os livros, agora eu vou guardar por temática. E eu vou colocar em cada parte uma temática diferente. Agora eu vou colocar por cor, por exemplo. Roupas é por tipo, no cabide, enfim. A minha mesa acaba seguindo um certo padrão. Mas eu percebo que na minha mesa eu acabo tendo um nível de aceitação da desorganização, o meu limite é um pouquinho maior do que em algumas outras coisas. Então, meu calendário, por exemplo, é sempre extremamente organizado. Se não está no calendário, para mim, não existe. Então, olha como eu sou metódica. Eu não me considero uma pessoa extremamente organizada, mas uma pessoa metódica. Eu crio esses métodos e eu acredito que eu até fiz isso porque na época eu não era uma pessoa tão organizada.
+
+**[01:47]** Então, eu fui criando esses mecanismos para que eu pudesse me organizar. Mas a minha mesa, por exemplo, agora, nesse exato momento, a minha mesa é muito... Como que eu posso descrever, tá? Para ajudar vocês nesse exercício. Eu considero que é uma mesa minimalista eu não tenho na minha mesa por exemplo, nada que não seja útil algo que eu não esteja utilizando, então eu não tenho nada na minha mesa nesse exato momento que seja só pra deixar bonito, que seja um como que eu posso dizer? um enfeite, eu não tenho nada disso, isso mostra um pouquinho a meu respeito que eu posso dizer? Um enfeite, né? Eu não tenho nada disso. Isso mostra um pouquinho a meu respeito. Eu posso, então, descrever no meu exercício, tá? A minha mesa agora, ela é uma mesa muito mais funcional. Ela é uma mesa funcional, então eu consigo desmontar e montar ela com bastante facilidade.
+
+**[02:39]** Ela é uma mesa minimalista, tá? Ela tem o mínimo necessário, ok? Então, tudo bem? Eu estou dando um exemplo da minha mesa para vocês. Ela só tem coisas que são úteis, não tem enfeites. Mas, por exemplo, se eu tivesse colocado aqui itens de alguma recordação, memória, fotos, etc. Eu poderia dizer que a minha mesa é nostálgica, por exemplo é uma característica da minha mesa como que é a sua mesa? o que a sua mesa está comunicando para as pessoas? então não é apenas a questão de organização e desorganização que é um fator do qual você pode descrever os meus cabos, por exemplo, não estão organizados aqui eu poderia ter utilizado uma fitinha, enrolado, bonitinho e tal, não estão organizados.
+
+**[03:29]** Então eu posso descrever isso. Isso está comunicando. Se alguém entrar aqui, olhar a minha mesa agora, ela vai falar, é, os cabos não estão organizados. E olha que interessante, a pessoa provavelmente não vai entrar e vai verbalizar. Interessante, a pessoa provavelmente não vai entrar e vai verbalizar, mas o cérebro dela está consumindo tudo, tudo, tudo que está em volta. O nosso cérebro, ele é uma esponja, ele vai absorvendo tudo, até mesmo aquilo que conscientemente nós não estamos julgando, não estamos consumindo, o nosso cérebro está. Ok? Então, como você descreve a sua mesa? O que ela comunica a respeito de quem você é? Então, como eu falei, meu exemplo aqui, praticidade, minimalismo, funcional. Então, tem algumas características que falam a respeito da minha mesa. Minha mesa, há um tempo atrás, quando eu trabalhava, por exemplo, no escritório do Grupo Pr primo, olha que engraçado, ela era muito similar.
+
+**[04:28]** Ela só tinha o básico ao que eu pudesse remover, pôr e etc. Quando eu trabalhava na Rocket City, que era remota dentro de casa, estrutura muito próxima. Olha só que interessante. Então, eu estou percebendo que existe um padrão, mas teve alguma mesa sua que foi diferente? Sim, teve então, comece a pensar o quanto a sua mesa está falando a seu respeito se você trabalha num ambiente presencial é ainda mais interessante, por quê? porque de fato tem pessoas que estão passando por ali na sua ausência, na sua presença e o cérebro dela está absorvendo o que está ali e os achismos dela a partir do que você está demonstrando com a sua mesa. Ok? Só lembrando que tudo comunica.
+
+**[05:15]** Nós emitimos sinais 100% do tempo e na próxima aula nós vamos analisar algum outro aspecto de algo que você esteja comunicando. A gente se vê daqui a pouquinho.
 
 ---
 

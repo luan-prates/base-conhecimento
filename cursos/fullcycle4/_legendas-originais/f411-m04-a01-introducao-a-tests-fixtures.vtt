@@ -1,0 +1,786 @@
+WEBVTT
+
+1
+00:00:00.260 --> 00:00:05.500
+Bom pessoal, agora chegou a hora de nós falarmos sobre test fixtures e sobre parametrização de testes.
+
+2
+00:00:05.620 --> 00:00:10.140
+Teremos algumas aulas aqui sobre test fixtures e depois iremos falar sobre parametrização.
+
+3
+00:00:10.920 --> 00:00:16.440
+Bom, uma test fixture ela é utilizada quando nós precisamos preparar um ambiente para a execução dos nossos testes.
+
+4
+00:00:16.860 --> 00:00:20.820
+E é por isso que nós utilizamos geralmente essas palavras setup e teardown.
+
+5
+00:00:21.300 --> 00:00:29.780
+Setup é aquele código que é executado antes dos seus testes rodarem e o teardown é executado após os seus testes rodarem
+
+6
+00:00:29.780 --> 00:00:37.960
+para desalocar algum recurso que algum teste possa ter alocado, para excluir alguma coisa que possa ter sido criada durante a execução
+
+7
+00:00:37.960 --> 00:00:43.860
+dos seus testes. Mas para nós entendermos, nós vamos citar alguns exemplos de utilização de test feature.
+
+8
+00:00:44.340 --> 00:00:46.060
+Bom, nós temos aqui o caso em que nós
+
+9
+00:00:46.060 --> 00:00:48.260
+precisamos de instanciar objetos utilizados
+
+10
+00:00:48.260 --> 00:00:50.040
+em vários test cases. Então, eu imagino
+
+11
+00:00:50.040 --> 00:00:52.040
+que você esteja criando
+
+12
+00:00:52.040 --> 00:00:54.360
+testes para um
+
+13
+00:00:54.360 --> 00:00:56.120
+use case que está ali na
+
+14
+00:00:56.120 --> 00:00:58.100
+camada de aplicação. Nesse use
+
+15
+00:00:58.100 --> 00:01:00.060
+case, você precisa passar
+
+16
+00:01:00.060 --> 00:01:01.740
+para o construtor desse use case
+
+17
+00:01:01.740 --> 00:01:04.180
+uma instância de um repositório,
+
+18
+00:01:06.220 --> 00:01:07.620
+de um unit of work, de um determinado serviço, de um gateway,
+
+19
+00:01:08.060 --> 00:01:09.860
+às vezes você tem várias dependências.
+
+20
+00:01:10.100 --> 00:01:12.200
+Então, instanciar um use case
+
+21
+00:01:12.200 --> 00:01:14.260
+é algo que pode ser um pouco complexo.
+
+22
+00:01:14.620 --> 00:01:16.060
+E aí você precisa preparar os
+
+23
+00:01:16.060 --> 00:01:18.020
+mocs para o seu repositório, para os seus
+
+24
+00:01:18.020 --> 00:01:20.000
+gateways, enfim. Todo esse
+
+25
+00:01:20.000 --> 00:01:22.200
+preparativo vai ser provavelmente comum
+
+26
+00:01:22.200 --> 00:01:26.280
+dentro da sua classe de teste uma vez que você tem uma classe para testar
+
+27
+00:01:26.280 --> 00:01:27.580
+os métodos
+
+28
+00:01:27.580 --> 00:01:29.920
+daquele use case ou então
+
+29
+00:01:29.920 --> 00:01:32.040
+o único método daquele use case, mas você
+
+30
+00:01:32.040 --> 00:01:34.320
+tem vários cenários de teste
+
+31
+00:01:34.320 --> 00:01:36.180
+para você não ter que replicar
+
+32
+00:01:36.180 --> 00:01:38.100
+todas essas linhas de código onde você
+
+33
+00:01:38.100 --> 00:01:40.020
+faz essa preparação, onde você
+
+34
+00:01:40.020 --> 00:01:42.240
+instancia, onde você configura os mocs
+
+35
+00:01:42.240 --> 00:01:44.080
+você pode utilizar uma test
+
+36
+00:01:44.080 --> 00:01:48.160
+fixture, tá? Então você faz tudo isso no setup dos seus testes
+
+37
+00:01:48.160 --> 00:01:52.040
+e não precisa de replicar essa lógica, de duplicar
+
+38
+00:01:52.040 --> 00:01:55.700
+o seu código em todos os métodos de teste que você tem na sua classe.
+
+39
+00:01:56.480 --> 00:01:59.940
+Bom, você pode também configurar dependências, então imagina que você esteja
+
+40
+00:01:59.940 --> 00:02:03.980
+trabalhando em um teste de integração e aí você precisa
+
+41
+00:02:03.980 --> 00:02:06.320
+de alterar a connection string
+
+42
+00:02:06.320 --> 00:02:08.500
+para utilizar um
+
+43
+00:02:08.500 --> 00:02:10.240
+endereço local, porque você está
+
+44
+00:02:10.240 --> 00:02:11.760
+utilizando o test containers
+
+45
+00:02:11.760 --> 00:02:14.320
+para os seus testes, então você
+
+46
+00:02:14.320 --> 00:02:16.480
+precisa de fazer essa configuração na sua aplicação
+
+47
+00:02:16.480 --> 00:02:18.240
+e o lugar de você fazer isso
+
+48
+00:02:18.240 --> 00:02:20.340
+provavelmente será no setup
+
+49
+00:02:20.340 --> 00:02:21.720
+dos seus testes dentro de uma
+
+50
+00:02:21.720 --> 00:02:23.220
+test fixture, tá?
+
+51
+00:02:24.240 --> 00:02:25.900
+Nós temos também a possibilidade
+
+52
+00:02:25.900 --> 00:02:27.860
+de adicionar ou remover registros de um
+
+53
+00:02:27.860 --> 00:02:29.780
+banco de dados, então imagino que nós
+
+54
+00:02:29.780 --> 00:02:31.840
+estejamos testando
+
+55
+00:02:31.840 --> 00:02:33.940
+fazendo um teste de integração
+
+56
+00:02:33.940 --> 00:02:36.020
+ali para o nosso sistema de pedidos,
+
+57
+00:02:36.160 --> 00:02:37.060
+o nosso e-commerce,
+
+58
+00:02:38.260 --> 00:02:39.620
+e a gente queira testar
+
+59
+00:02:39.620 --> 00:02:41.560
+a criação de um determinado pedido.
+
+60
+00:02:41.700 --> 00:02:44.060
+Bom, para que a gente consiga
+
+61
+00:02:44.060 --> 00:02:47.840
+criar um pedido, é preciso que haja um cliente cadastrado
+
+62
+00:02:47.840 --> 00:02:51.100
+e nós podemos criar um pedido para aquele determinado cliente.
+
+63
+00:02:52.080 --> 00:02:56.060
+Então, nós podemos já configurar
+
+64
+00:02:56.060 --> 00:02:59.820
+o nosso banco de dados ou já alimentar o nosso banco de dados com alguns
+
+65
+00:02:59.820 --> 00:03:04.040
+clientes e nós então nos nossos testes podemos de forma tranquila
+
+66
+00:03:04.040 --> 00:03:05.900
+referenciar aqueles clientes,
+
+67
+00:03:06.000 --> 00:03:11.720
+nós não precisamos fazer isso em cada um dos nossos testes, nós fazemos isso somente naquele
+
+68
+00:03:11.720 --> 00:03:17.940
+método de setup que configura o nosso banco de dados. E no final, após executar cada um dos
+
+69
+00:03:17.940 --> 00:03:25.120
+nossos testes, é interessante também que a gente exclua todos os pedidos que possam ter sido adicionados
+
+70
+00:03:25.120 --> 00:03:29.060
+na tabela de pedidos, para que então o próximo teste possa ser executado
+
+71
+00:03:29.060 --> 00:03:32.860
+sem informações geradas por testes anteriores.
+
+72
+00:03:33.300 --> 00:03:35.400
+É por isso que nós temos o setup e o teardown.
+
+73
+00:03:35.860 --> 00:03:39.940
+Essa parte de exclusão dos registros vai acontecer dentro do teardown
+
+74
+00:03:39.940 --> 00:03:43.020
+que é executado após os testes rodarem.
+
+75
+00:03:43.440 --> 00:03:46.580
+Temos aqui um outro exemplo, que é copiar arquivos para um diretório específico.
+
+76
+00:03:46.680 --> 00:03:51.460
+Então, às vezes você tem ali um processo que lê determinados arquivos
+
+77
+00:03:51.460 --> 00:03:55.860
+e envia essas informações para um determinado sistema.
+
+78
+00:03:56.400 --> 00:04:02.260
+Então, para que você consiga testar isso, é preciso que existam arquivos naquele diretório específico.
+
+79
+00:04:02.260 --> 00:04:11.640
+E aí você prepara esse diretório com esses arquivos no setup dos seus testes e ao final, quando você terminar a execução dos seus testes, você pode excluir esses arquivos.
+
+80
+00:04:12.260 --> 00:04:24.360
+Então nós temos vários cenários onde é possível nós utilizarmos test fixtures para que a gente não fique duplicando aí toda essa preparação do ambiente em todos os nossos casos de teste.
+
+81
+00:04:24.340 --> 00:04:25.080
+toda essa preparação do ambiente em todos os nossos casos de teste.
+
+82
+00:04:27.660 --> 00:04:28.120
+Agora, quando nós falamos em colocar isso em prática,
+
+83
+00:04:29.700 --> 00:04:30.520
+em implementar test feature,
+
+84
+00:04:32.640 --> 00:04:33.280
+nós precisamos entender cada um dos frameworks.
+
+85
+00:04:36.860 --> 00:04:37.900
+Então, nós precisamos entender o framework com o qual nós vamos trabalhar.
+
+86
+00:04:41.560 --> 00:04:43.940
+E é impossível que eu traga aqui como implementar test features em cada um dos frameworks que existem.
+
+87
+00:04:43.940 --> 00:04:47.440
+Não faz o menor sentido, até porque para uma determinada linguagem
+
+88
+00:04:47.440 --> 00:04:51.800
+podem existir vários frameworks diferentes. Nós temos ali em .NET, por exemplo,
+
+89
+00:04:52.460 --> 00:04:56.220
+que é o framework com o qual eu trabalho, utiliza a linguagem C Sharp,
+
+90
+00:04:56.600 --> 00:05:00.260
+mas para nós criarmos os nossos testes, nós podemos escolher o XUnity,
+
+91
+00:05:00.880 --> 00:05:04.180
+o NUnity, então temos alguns frameworks
+
+92
+00:05:04.180 --> 00:05:06.860
+que possibilitam nós trabalharmos com features
+
+93
+00:05:06.860 --> 00:05:09.700
+e cada um deles funciona de uma forma diferente.
+
+94
+00:05:10.300 --> 00:05:12.760
+Então é interessante nós focarmos aqui no conceito,
+
+95
+00:05:13.400 --> 00:05:16.420
+eu vou mostrar para vocês um exemplo na próxima aula,
+
+96
+00:05:17.180 --> 00:05:21.960
+utilizando C Sharp, mas a ideia é que você entenda a utilização das features
+
+97
+00:05:21.960 --> 00:05:25.440
+e depois consiga procurar na documentação do seu framework
+
+98
+00:05:25.440 --> 00:05:28.980
+como implementar aquela funcionalidade específica, tá?
+
+99
+00:05:29.080 --> 00:05:33.880
+Como implementar aquela feature com aquele ciclo de vida específico que você precisa
+
+100
+00:05:33.880 --> 00:05:36.280
+para o seu framework específico, beleza?
+
+101
+00:05:36.280 --> 00:05:40.500
+Então, não se apegue muito às particularidades da implementação.
+
+102
+00:05:41.180 --> 00:05:44.960
+Eu, inclusive, procurei alguns exemplos, procurei de forma rápida, tá?
+
+103
+00:06:05.080 --> 00:06:05.420
+Não é nada elaborado, procurei nas documentações aqui de alguns frameworks para onde para uma determinada classe de testes,
+
+104
+00:06:08.280 --> 00:06:08.920
+nós temos um método anotado com before all.
+
+105
+00:06:09.680 --> 00:06:09.760
+O que isso significa?
+
+106
+00:06:14.340 --> 00:06:14.920
+Significa que antes de todos os testes aqui dessa classe serem executados,
+
+107
+00:06:17.580 --> 00:06:18.260
+primeiro será executado esse método init all.
+
+108
+00:06:24.660 --> 00:06:26.140
+Então nós poderíamos aqui nesse init all, por exemplo, subir o container que está rodando o nosso banco de dados. Então, se nós estivéssemos
+
+109
+00:06:26.140 --> 00:06:28.040
+numa classe de
+
+110
+00:06:28.040 --> 00:06:30.120
+teste de integração, nós poderíamos
+
+111
+00:06:30.120 --> 00:06:31.940
+fazer isso dentro deste método
+
+112
+00:06:31.940 --> 00:06:34.020
+aqui, before all. Agora, dentro
+
+113
+00:06:34.020 --> 00:06:36.220
+do before each, nós poderíamos,
+
+114
+00:06:36.360 --> 00:06:38.380
+por exemplo, excluir os registros
+
+115
+00:06:38.380 --> 00:06:40.000
+de todas as tabelas
+
+116
+00:06:40.000 --> 00:06:41.900
+para garantir que eu estou iniciando
+
+117
+00:06:41.900 --> 00:06:43.600
+um teste
+
+118
+00:06:43.600 --> 00:06:45.500
+com o banco de dados limpo,
+
+119
+00:06:45.600 --> 00:06:48.780
+sem nenhuma informação, sem nenhum lixo que foi gerado por testes anteriores.
+
+120
+00:06:49.340 --> 00:06:52.740
+Nós temos vários testes aqui e por fim nós temos o teardown.
+
+121
+00:06:53.120 --> 00:06:59.900
+Temos aqui a anotação after each, que será executado após cada um dos test cases.
+
+122
+00:07:00.160 --> 00:07:05.280
+Então esse after each aqui é executado após cada um desses testes rodarem,
+
+123
+00:07:05.840 --> 00:07:08.820
+enquanto o after all ele será executado somente no final,
+
+124
+00:07:09.220 --> 00:07:14.260
+quando todos esses testes já forem executados, já tiverem sido executados, melhor dizendo.
+
+125
+00:07:14.720 --> 00:07:21.000
+Nesse after all você poderia, por exemplo, derrubar aquele container que nós configuramos,
+
+126
+00:07:21.080 --> 00:07:22.760
+que nós inicializamos aqui no init all.
+
+127
+00:07:23.840 --> 00:07:25.440
+Isso daqui é para Java.
+
+128
+00:07:25.560 --> 00:07:27.020
+E é claro que existem mais configurações,
+
+129
+00:07:27.120 --> 00:07:33.440
+às vezes você quer utilizar um método que não seja estático,
+
+130
+00:07:33.520 --> 00:07:36.280
+então eu vi em algum lugar que você pode colocar uma anotação aqui
+
+131
+00:07:36.280 --> 00:07:40.640
+que mantém a mesma classe instanciada para todos os testes,
+
+132
+00:07:40.900 --> 00:07:43.700
+e aí você não precisa de um método estático aqui nesse Initial.
+
+133
+00:07:43.700 --> 00:07:48.020
+Então, existem algumas configurações aqui que vão depender de framework para framework, tá?
+
+134
+00:07:48.660 --> 00:07:51.340
+Agora, você tem no PyTest também
+
+135
+00:07:51.340 --> 00:07:55.720
+annotations para indicar suas features, tá? Mas aqui funciona um pouquinho diferente,
+
+136
+00:07:55.820 --> 00:08:00.080
+você tem um método que você anota com PyTest.feature
+
+137
+00:08:00.080 --> 00:08:03.700
+e esse método, ele vai retornar as informações que serão
+
+138
+00:08:03.700 --> 00:08:06.620
+utilizadas no seu teste.
+
+139
+00:08:06.860 --> 00:08:09.580
+Então, ele cria aqui duas instâncias de fruit,
+
+140
+00:08:09.680 --> 00:08:12.820
+mas poderia ser uma instância do nosso useCase,
+
+141
+00:08:12.940 --> 00:08:16.080
+poderia ser um mock de um repositório, alguma outra coisa
+
+142
+00:08:16.080 --> 00:08:18.980
+que seria utilizada dentro do seu teste.
+
+143
+00:08:19.320 --> 00:08:21.180
+Então, ele passa aqui fruitBall,
+
+144
+00:08:21.660 --> 00:08:25.860
+que dá a mede com o nome desse mét, que está anotado como Fixture.
+
+145
+00:08:26.120 --> 00:08:29.060
+Então, é uma forma de nós trabalharmos com Fixture aqui em Python,
+
+146
+00:08:29.320 --> 00:08:31.360
+utilizando esse framework específico PyTest.
+
+147
+00:08:31.940 --> 00:08:34.740
+E agora, para finalizar, para nós mostrarmos um último exemplo,
+
+148
+00:08:34.900 --> 00:08:37.140
+só para vocês terem noção de como cada linguagem,
+
+149
+00:08:37.240 --> 00:08:40.160
+ou como cada framework implementa Fixture,
+
+150
+00:08:40.560 --> 00:08:43.720
+nós temos aqui um exemplo de Jest, que é utilizado em JavaScript.
+
+151
+00:08:48.900 --> 00:08:49.120
+Temos o BeforeEach, o próprio nome já é bem descritivo, é a mesma coisa aqui do JUnit,
+
+152
+00:08:53.640 --> 00:08:54.000
+onde ele está, por exemplo, inicializando o banco de dados de cidade,
+
+153
+00:08:57.980 --> 00:08:58.200
+e o AfterEach, onde ele faz a limpeza desse banco de dados.
+
+154
+00:08:59.780 --> 00:09:00.160
+Temos aqui os testes, beleza?
+
+155
+00:09:04.880 --> 00:09:05.000
+E ele tem também um exemplo aqui, onde nós temos um before all e after all,
+
+156
+00:09:06.940 --> 00:09:07.280
+que normalmente é a mesma coisa lá do JUnit.
+
+157
+00:09:10.520 --> 00:09:12.780
+Nós temos a inicialização do banco de dados agora acontecendo antes da execução de todos os testes,
+
+158
+00:09:13.060 --> 00:09:16.060
+e após executarem todos os testes ele faz a limpeza do banco de dados.
+
+159
+00:09:16.380 --> 00:09:21.000
+Então vai depender da sua necessidade, da forma como você quer preparar o seu ambiente,
+
+160
+00:09:21.120 --> 00:09:26.180
+como você quer também fazer a desalocação desses recursos pra que os seus testes
+
+161
+00:09:26.180 --> 00:09:27.540
+sejam executados. É claro que
+
+162
+00:09:27.540 --> 00:09:29.980
+quando você tem aqui o
+
+163
+00:09:29.980 --> 00:09:32.160
+setup no before each, os seus testes
+
+164
+00:09:32.160 --> 00:09:33.820
+vão demorar muito mais pra serem
+
+165
+00:09:33.820 --> 00:09:35.860
+executados, porque ele está fazendo aqui operações
+
+166
+00:09:35.860 --> 00:09:37.460
+já no banco de dados
+
+167
+00:09:37.460 --> 00:09:40.040
+antes de cada um dos test cases,
+
+168
+00:09:40.180 --> 00:09:42.180
+tá? Então esse before each vai ser executado
+
+169
+00:09:42.180 --> 00:09:44.040
+antes desse test case,
+
+170
+00:09:44.820 --> 00:09:48.940
+depois que esse test case for executado, vai ser executado o after each,
+
+171
+00:09:49.440 --> 00:09:51.920
+e a mesma coisa vai acontecer aqui para o outro test case.
+
+172
+00:09:52.300 --> 00:09:56.400
+E se nós adicionássemos mais 20 test cases aqui nessa classe,
+
+173
+00:09:56.740 --> 00:09:59.200
+ou nesse arquivo, a mesma coisa ia acontecer.
+
+174
+00:09:59.600 --> 00:10:01.740
+Before each e depois o after each.
+
+175
+00:10:02.040 --> 00:10:05.540
+Enquanto aqui nesse exemplo, nós temos a inicialização somente uma vez
+
+176
+00:10:05.540 --> 00:10:08.220
+E a limpeza também somente uma vez
+
+177
+00:10:08.220 --> 00:10:08.920
+Certo?
+
+178
+00:10:09.280 --> 00:10:11.540
+Então eu acho que deu para entender
+
+179
+00:10:11.540 --> 00:10:12.540
+A ideia de feature
+
+180
+00:10:12.540 --> 00:10:14.180
+Sempre nós temos um setup
+
+181
+00:10:14.180 --> 00:10:15.360
+Ou um before
+
+182
+00:10:15.360 --> 00:10:17.460
+Before all ou before each
+
+183
+00:10:17.460 --> 00:10:19.620
+E nós temos um teardown
+
+184
+00:10:19.620 --> 00:10:22.080
+Que poderia ser aqui o after all
+
+185
+00:10:22.080 --> 00:10:23.600
+Ou o after each
+
+186
+00:10:23.600 --> 00:10:26.160
+E agora nós vamos ver um exemplo em C Sharp,
+
+187
+00:10:26.300 --> 00:10:30.240
+que na verdade vai ser interessante porque é diferente da abordagem
+
+188
+00:10:30.240 --> 00:10:31.800
+utilizada por esse framework, tá?
+
+189
+00:10:32.180 --> 00:10:36.260
+É o mais diferente aqui dos frameworks que eu analisei aqui
+
+190
+00:10:36.260 --> 00:10:37.220
+para as outras linguagens.
+
+191
+00:10:37.320 --> 00:10:39.860
+Na verdade, o framework utilizado em .NET,
+
+192
+00:10:40.680 --> 00:10:43.760
+que eu vou utilizar, um exemplo, não é o único utilizado,
+
+193
+00:10:43.900 --> 00:10:45.400
+mas é o mais utilizado, mas é o mais utilizado,
+
+194
+00:10:45.480 --> 00:10:48.760
+que é o XUnit, ele tem um funcionamento um pouquinho diferente,
+
+195
+00:10:49.160 --> 00:10:50.800
+mas nós veremos isso na nossa próxima aula.
+
+196
+00:10:51.080 --> 00:10:52.580
+Espero que você tenha gostado, vejo você lá.
+

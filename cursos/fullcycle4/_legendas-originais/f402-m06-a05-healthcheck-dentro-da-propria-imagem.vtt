@@ -1,0 +1,958 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Bom, pessoal, agora a gente está caminhando aqui
+
+2
+00:00:04.400 --> 00:00:05.640
+para mais um recurso.
+
+3
+00:00:05.800 --> 00:00:09.220
+E esse recurso, assim, poucas pessoas sabem que existe.
+
+4
+00:00:09.380 --> 00:00:10.400
+É incrível, galera,
+
+5
+00:00:10.500 --> 00:00:12.640
+porque são recursos extremamente fantásticos,
+
+6
+00:00:13.180 --> 00:00:15.100
+mas eu acredito que se você olhar
+
+7
+00:00:15.100 --> 00:00:17.220
+a maioria das imagens Docker
+
+8
+00:00:17.220 --> 00:00:19.960
+que você utiliza no dia a dia
+
+9
+00:00:19.960 --> 00:00:21.960
+ou que talvez a sua empresa utilize,
+
+10
+00:00:22.420 --> 00:00:24.800
+às vezes você não vai ver esse tipo de recurso
+
+11
+00:00:24.800 --> 00:00:25.880
+sendo implementado e às vezes vale não vai ver esse tipo de recurso sendo implementado
+
+12
+00:00:25.880 --> 00:00:28.020
+e às vezes vale bastante a pena, tá?
+
+13
+00:00:28.380 --> 00:00:29.600
+Que basicamente é o quê?
+
+14
+00:00:30.180 --> 00:00:31.200
+Health Check.
+
+15
+00:00:31.620 --> 00:00:35.140
+Basicamente, a gente verifica a saúde da nossa aplicação
+
+16
+00:00:35.140 --> 00:00:37.040
+para verificar se ela está no ar.
+
+17
+00:00:37.440 --> 00:00:39.300
+Se ela estiver no ar, ok.
+
+18
+00:00:39.680 --> 00:00:43.240
+A gente tem ali, né, simbolizando que a aplicação está saudável.
+
+19
+00:00:45.900 --> 00:00:48.260
+Agora, se ela não estiver saudável, a gente pode tomar ações, né, ou mesmo
+
+20
+00:00:48.260 --> 00:00:50.100
+sei lá, no Kubernetes da vida, apesar
+
+21
+00:00:50.100 --> 00:00:50.960
+do Kubernetes
+
+22
+00:00:50.960 --> 00:00:54.140
+ele ter recursos
+
+23
+00:00:54.140 --> 00:00:56.140
+também de health check, mas é interessante
+
+24
+00:00:56.140 --> 00:00:58.320
+saber que no próprio Dockerfile
+
+25
+00:00:58.320 --> 00:01:00.320
+você é capaz de utilizar
+
+26
+00:01:00.320 --> 00:01:02.160
+esse tipo de recurso. Então, como
+
+27
+00:01:02.160 --> 00:01:03.480
+que funciona a lógica disso?
+
+28
+00:01:03.900 --> 00:01:05.820
+Você vai falar, né,
+
+29
+00:01:06.200 --> 00:01:07.960
+qual endpoint que você quer
+
+30
+00:01:07.960 --> 00:01:10.120
+monitorar da sua aplicação, e nesse
+
+31
+00:01:10.120 --> 00:01:12.060
+endpoint a gente vai
+
+32
+00:01:12.060 --> 00:01:13.900
+fazer uma requisição a cada tanto tempo.
+
+33
+00:01:14.180 --> 00:01:16.260
+Se tiver tudo ok, maravilha.
+
+34
+00:01:16.620 --> 00:01:17.880
+Se não tiver tudo ok,
+
+35
+00:01:17.960 --> 00:01:19.680
+o que vai acontecer? A nossa
+
+36
+00:01:19.680 --> 00:01:21.560
+aplicação, ela não fica
+
+37
+00:01:21.560 --> 00:01:23.360
+saudável, né, healthy.
+
+38
+00:01:23.780 --> 00:01:31.480
+Então, como que a gente faz isso? Basicamente, nós usamos, tá, um comando, né, aqui, chamado de health check.
+
+39
+00:01:31.640 --> 00:01:46.380
+Então, é assim, ó, health check. E aqui ele traz até aqui pra gente uma sugestão aqui do autocomplete. Então, vamos lá, health check, interval, ou seja, aqui é o tempo que ele vai gastar, né, o tempo que ele vai gastar, né, é a frequência
+
+40
+00:01:46.380 --> 00:01:48.140
+que ele vai utilizar
+
+41
+00:01:48.140 --> 00:01:51.000
+pra ficar fazendo essas requisições pra verificar
+
+42
+00:01:51.000 --> 00:01:52.740
+se o sistema, ele tá
+
+43
+00:01:52.740 --> 00:01:54.980
+saudável, tá, nesse caso tá 30 segundos
+
+44
+00:01:54.980 --> 00:01:57.060
+eu vou pedir pra ele fazer a cada 10 segundos
+
+45
+00:01:57.060 --> 00:01:58.800
+timeout é o tempo
+
+46
+00:01:58.800 --> 00:02:00.560
+que o sistema tem pra responder
+
+47
+00:02:00.560 --> 00:02:02.840
+né, essa requisição, né
+
+48
+00:02:02.840 --> 00:02:07.800
+essa verificação, nesse caso está 30 segundos, eu vou colocar aqui, sei lá, 5 segundos.
+
+49
+00:02:08.580 --> 00:02:11.180
+Aqui é o start period, basicamente é o seguinte,
+
+50
+00:02:11.860 --> 00:02:13.940
+enquanto ele está iniciando,
+
+51
+00:02:14.620 --> 00:02:18.100
+essa parada não vai começar a fazer essas verificações.
+
+52
+00:02:18.600 --> 00:02:21.340
+E o retry, basicamente, é a quantidade de tentativas.
+
+53
+00:02:21.680 --> 00:02:24.640
+Se essas tentativas todas forem frustradas, o que acontece?
+
+54
+00:02:24.640 --> 00:02:25.040
+O sistema fica unhealthy. a quantidade de tentativas. Se essas tentativas todas forem frustradas, o que acontece?
+
+55
+00:02:26.620 --> 00:02:27.120
+O sistema fica unhealthy.
+
+56
+00:02:28.900 --> 00:02:30.160
+Agora, a grande sacada aqui é como que eu verifico?
+
+57
+00:02:30.220 --> 00:02:32.000
+Então, a gente tem a opção de conseguir
+
+58
+00:02:32.000 --> 00:02:34.800
+passar um comando para fazer essa verificação.
+
+59
+00:02:35.280 --> 00:02:36.620
+Dica que eu dou, clara.
+
+60
+00:02:37.560 --> 00:02:39.660
+Sempre quando começa a ficar muito grande
+
+61
+00:02:39.660 --> 00:02:41.580
+o seu Dockerfile numa linha só,
+
+62
+00:02:41.980 --> 00:02:43.640
+coloco uma barrinha aqui,
+
+63
+00:02:44.240 --> 00:02:45.720
+dá um Enter, dá um tab,
+
+64
+00:02:46.240 --> 00:02:48.160
+e aí você pode começar
+
+65
+00:02:48.160 --> 00:02:50.000
+a continuar na linha de baixo. Acredito que
+
+66
+00:02:50.000 --> 00:02:52.060
+fica um pouco mais simples. Agora, uma dica
+
+67
+00:02:52.060 --> 00:02:54.200
+importante também que você tem que se ligar
+
+68
+00:02:54.200 --> 00:02:56.000
+e muita gente erra, é uma coisa boba,
+
+69
+00:02:56.400 --> 00:02:56.920
+mas assim,
+
+70
+00:02:57.380 --> 00:02:59.640
+você vai descobrir, né, se você
+
+71
+00:02:59.640 --> 00:03:02.000
+encontrar esse problema, mas é um
+
+72
+00:03:02.000 --> 00:03:04.000
+problema bobo, mas é importante você saber,
+
+73
+00:03:07.500 --> 00:03:07.600
+tá? Toda vez que você vai colocar um comando aqui, né?
+
+74
+00:03:10.700 --> 00:03:10.900
+Cada parâmetro desse comando tem que estar entre aspas e vírgulas.
+
+75
+00:03:18.760 --> 00:03:18.940
+Perceba que aqui o node index.js, eles estão separados aqui por vírgula, né?
+
+76
+00:03:22.600 --> 00:03:23.040
+Provavelmente se a gente coloca dessa forma, tirar isso aqui não vai funcionar.
+
+77
+00:03:25.600 --> 00:03:25.940
+Então nesse nosso caso, o que a gente vai fazer?
+
+78
+00:03:29.440 --> 00:03:29.880
+A gente vai usar o curl, que a gente consegue fazer requisições,
+
+79
+00:03:32.800 --> 00:03:33.180
+mas o curl aqui, nesse nosso caso,
+
+80
+00:03:38.580 --> 00:03:42.940
+nós vamos utilizar um recurso, um parâmetro aqui chamado de "-f". O que o "-f faz é, ele faz a requisição e se ele não conseguir,
+
+81
+00:03:43.300 --> 00:03:45.900
+vamos dizer que ele retorna como se fosse uma falha, tá?
+
+82
+00:03:46.560 --> 00:03:49.920
+E aqui eu vou passar a URL que a gente quer trabalhar.
+
+83
+00:03:50.380 --> 00:03:52.700
+A gente está dentro do container, correto?
+
+84
+00:03:53.180 --> 00:03:57.780
+Se eu estou dentro do container, a URL que eu passo vai ser local.
+
+85
+00:03:58.300 --> 00:04:02.320
+Então eu vou colocar http://localhost...
+
+86
+00:04:02.320 --> 00:04:04.280
+Qual variável que eu estou usando aqui?
+
+87
+00:04:05.940 --> 00:04:06.240
+3001, né?
+
+88
+00:04:08.680 --> 00:04:10.320
+Então, eu vou passar aqui dois pontos 3001 para ele fazer essa verificação.
+
+89
+00:04:10.940 --> 00:04:12.520
+Normalmente também, tá, pessoal?
+
+90
+00:04:12.640 --> 00:04:14.300
+É boa prática a gente criar um endpoint
+
+91
+00:04:14.300 --> 00:04:15.260
+barra health,
+
+92
+00:04:15.680 --> 00:04:18.020
+somente para fazer essas validações
+
+93
+00:04:18.020 --> 00:04:21.620
+de saúde mesmo da aplicação.
+
+94
+00:04:22.020 --> 00:04:23.900
+Porque vocês têm que concordar comigo
+
+95
+00:04:23.900 --> 00:04:26.700
+que uma aplicação, não necessariamente
+
+96
+00:04:26.700 --> 00:04:28.600
+ela está saudável porque ela conseguiu
+
+97
+00:04:28.600 --> 00:04:30.340
+responder um endpoint, né?
+
+98
+00:04:30.580 --> 00:04:32.180
+Imagina, a aplicação está funcionando,
+
+99
+00:04:32.640 --> 00:04:34.020
+mas o banco de dados está fora.
+
+100
+00:04:34.020 --> 00:04:36.040
+A aplicação realmente está conseguindo
+
+101
+00:04:36.040 --> 00:04:38.040
+operar? Não. Então, na minha opinião, ela não
+
+102
+00:04:38.040 --> 00:04:39.880
+está saudável, entende? Então,
+
+103
+00:04:39.980 --> 00:04:41.880
+normalmente, eu recomendo você criar um
+
+104
+00:04:41.880 --> 00:04:45.360
+endpoint só para ver se a aplicação está saudável.
+
+105
+00:04:49.980 --> 00:04:52.520
+Nesse endpoint, faça todas as verificações de recursos internos e externos que ela utiliza para realmente garantir que está tudo funcionando.
+
+106
+00:04:52.620 --> 00:04:53.800
+Se estiver tudo ok, maravilha.
+
+107
+00:04:53.860 --> 00:04:55.960
+Se não estiver, você vai retornar um erro, tá?
+
+108
+00:04:57.420 --> 00:05:00.100
+Então, aqui nesse caso, eu vou colocar 3001.
+
+109
+00:05:00.180 --> 00:05:01.400
+Eu não vou criar nenhum outro endpoint.
+
+110
+00:05:01.600 --> 00:05:04.520
+Eu vou manter esse endpoint padrão aqui mesmo, tá?
+
+111
+00:05:05.960 --> 00:05:07.720
+E, em tese meu povo, é isso aqui, tá?
+
+112
+00:05:07.900 --> 00:05:10.060
+Se eu não errei nada, a gente
+
+113
+00:05:10.060 --> 00:05:11.760
+tá bem. Então, uma linha
+
+114
+00:05:11.760 --> 00:05:13.760
+e a gente consegue ter um recurso bacana
+
+115
+00:05:13.760 --> 00:05:16.280
+Como que nós rodamos isso? Primeiramente
+
+116
+00:05:16.280 --> 00:05:17.980
+a gente precisa fazer o build da
+
+117
+00:05:17.980 --> 00:05:19.860
+nossa imagem novamente. Então eu vou
+
+118
+00:05:19.860 --> 00:05:21.480
+colocar aqui, ó, docker build
+
+119
+00:05:21.480 --> 00:05:25.900
+né? Não mudei nada, galera. Mesmo esquema de sempre, mesma linha,
+
+120
+00:05:26.000 --> 00:05:28.220
+tá? Eu tô dando um ctrl-r aqui pra ele autocompletar.
+
+121
+00:05:28.640 --> 00:05:30.120
+Vou dar um enter, e olha
+
+122
+00:05:30.120 --> 00:05:32.080
+só, gerou rapidinho. Por que
+
+123
+00:05:32.080 --> 00:05:34.100
+que ele fez isso rápido? Porque ele não teve que
+
+124
+00:05:34.100 --> 00:05:36.080
+copiar os arquivos, ele não teve que fazer
+
+125
+00:05:36.080 --> 00:05:37.840
+praticamente nada, porque tava tudo em
+
+126
+00:05:37.840 --> 00:05:45.160
+cache. A única coisa que ele adicionou foi essa camadinha aqui do health check. Legal? E agora que a gente tem isso,
+
+127
+00:05:45.300 --> 00:05:46.580
+o que nós vamos fazer?
+
+128
+00:05:47.020 --> 00:05:49.980
+Nós vamos rodar a nossa aplicação.
+
+129
+00:05:50.440 --> 00:05:53.460
+Então, eu vou dar um docker run aqui para a gente, né?
+
+130
+00:05:53.700 --> 00:05:55.520
+Uma aplicação com node, etc.
+
+131
+00:05:56.220 --> 00:05:57.140
+Vou dar um enter aqui.
+
+132
+00:05:57.140 --> 00:06:00.060
+E a nossa aplicação está rodando na porta 3001.
+
+133
+00:06:00.320 --> 00:06:02.760
+Agora, a grande questão aqui é essa aqui, ó.
+
+134
+00:06:03.020 --> 00:06:06.700
+Quando eu dou um docker ps você vai
+
+135
+00:06:06.700 --> 00:06:09.040
+perceber que tem o status da aplicação
+
+136
+00:06:09.040 --> 00:06:11.060
+e olha só que interessante
+
+137
+00:06:11.060 --> 00:06:12.840
+aqui está como
+
+138
+00:06:12.840 --> 00:06:14.520
+healthy, ou seja
+
+139
+00:06:14.520 --> 00:06:16.180
+está querendo dizer que a nossa aplicação
+
+140
+00:06:16.180 --> 00:06:18.580
+nesse momento ela está
+
+141
+00:06:18.580 --> 00:06:20.840
+saudável, ou seja, ela está funcionando
+
+142
+00:06:20.840 --> 00:06:22.960
+a gente pode fazer algumas
+
+143
+00:06:22.960 --> 00:06:24.680
+tentativas para ver
+
+144
+00:06:24.680 --> 00:06:26.360
+se a gente consegue
+
+145
+00:06:26.360 --> 00:06:28.140
+deixar essa aplicação sem estar
+
+146
+00:06:28.140 --> 00:06:30.100
+healthy, né? Eu vou colocar assim,
+
+147
+00:06:30.180 --> 00:06:31.280
+por exemplo, na porta
+
+148
+00:06:31.280 --> 00:06:33.820
+1001 aqui, né?
+
+149
+00:06:34.100 --> 00:06:35.740
+Então vamos lá. Eu vou
+
+150
+00:06:35.740 --> 00:06:38.200
+remover todas as nossas imagens aqui do Docker,
+
+151
+00:06:38.720 --> 00:06:40.100
+vou rodar o build novamente
+
+152
+00:06:40.100 --> 00:06:41.440
+aqui, tá?
+
+153
+00:06:41.800 --> 00:06:44.160
+Vou dar um docker run pra subir a nossa
+
+154
+00:06:44.160 --> 00:06:46.380
+aplicação, e aqui eu vou dar um docker run pra subir a nossa aplicação. E aqui
+
+155
+00:06:46.380 --> 00:06:48.300
+eu vou dar um docker ps
+
+156
+00:06:48.300 --> 00:06:50.320
+novamente pra gente. Vamos ver?
+
+157
+00:06:51.520 --> 00:06:52.000
+Olha aqui.
+
+158
+00:06:52.360 --> 00:06:54.220
+Healthy. Tá aqui starting. Tá vendo?
+
+159
+00:06:54.520 --> 00:06:56.200
+Normalmente quando ele fica muito tempo
+
+160
+00:06:56.200 --> 00:06:58.160
+em starting, ainda mais numa
+
+161
+00:06:58.160 --> 00:07:00.100
+aplicação tão simples como essa,
+
+162
+00:07:00.540 --> 00:07:01.780
+é porque vai dar ruim, pessoal.
+
+163
+00:07:02.280 --> 00:07:04.060
+Basicamente é isso. É porque vai dar ruim.
+
+164
+00:07:04.060 --> 00:07:06.080
+Então provavelmente se a gente
+
+165
+00:07:06.080 --> 00:07:08.040
+dar um docker ps, em algum momento
+
+166
+00:07:08.040 --> 00:07:10.080
+ele vai começar a falar que
+
+167
+00:07:10.080 --> 00:07:12.260
+tá ruim. Então, tá starting, provavelmente
+
+168
+00:07:12.260 --> 00:07:13.960
+ele tá fazendo um intervalo
+
+169
+00:07:13.960 --> 00:07:16.080
+a cada 10 segundos, tentando pegar
+
+170
+00:07:16.080 --> 00:07:18.020
+esse resultado. Ele vai tentar 3
+
+171
+00:07:18.020 --> 00:07:19.700
+vezes. Em algum momento aqui,
+
+172
+00:07:20.000 --> 00:07:21.560
+a gente vai perceber que
+
+173
+00:07:21.560 --> 00:07:24.120
+essa aplicação, ela está
+
+174
+00:07:24.120 --> 00:07:25.240
+unhealthy.
+
+175
+00:07:28.960 --> 00:07:30.300
+Então, se você olhar aqui, deixa eu aumentar o terminal aqui para você ver.
+
+176
+00:07:34.340 --> 00:07:34.640
+Unhealthy, ou seja, essa aplicação não está saudável.
+
+177
+00:07:36.380 --> 00:07:36.980
+Então, se a gente quiser voltar, simplesmente,
+
+178
+00:07:39.080 --> 00:07:41.580
+a gente vai voltar aqui para a porta 3001.
+
+179
+00:07:43.100 --> 00:07:43.220
+Matamos o container, né?
+
+180
+00:07:44.900 --> 00:07:45.900
+Docker, RM.
+
+181
+00:07:47.760 --> 00:07:49.540
+Vou dar um build novamente.
+
+182
+00:07:51.960 --> 00:07:54.360
+Aí eu vou dar um Docker run.
+
+183
+00:07:55.860 --> 00:07:56.700
+E agora, novamente,
+
+184
+00:07:58.060 --> 00:07:59.080
+eu vou dar um Docker pass.
+
+185
+00:08:00.880 --> 00:08:01.400
+Está starting ainda aqui,
+
+186
+00:08:02.260 --> 00:08:03.440
+mas provavelmente,
+
+187
+00:08:04.160 --> 00:08:04.580
+eu olhando aqui,
+
+188
+00:08:05.480 --> 00:08:05.800
+agora ela tá real.
+
+189
+00:08:08.180 --> 00:08:09.720
+Então, agora, galera, basicamente nesse vídeo que a gente conseguiu ver, né,
+
+190
+00:08:10.120 --> 00:08:12.320
+é se as nossas aplicações
+
+191
+00:08:12.320 --> 00:08:14.240
+elas estão funcionando
+
+192
+00:08:14.240 --> 00:08:16.160
+de acordo da forma como a gente
+
+193
+00:08:16.160 --> 00:08:18.080
+imaginava, tá? Então, esse
+
+194
+00:08:18.080 --> 00:08:20.120
+tipo de coisa, eu acho que é
+
+195
+00:08:20.120 --> 00:08:22.020
+extremamente, assim, importante,
+
+196
+00:08:22.160 --> 00:08:22.820
+pessoal, porque
+
+197
+00:08:22.820 --> 00:08:26.280
+assim, né, como que você
+
+198
+00:08:26.280 --> 00:08:28.580
+garante que tudo que a gente está trabalhando
+
+199
+00:08:28.580 --> 00:08:30.300
+acaba funcionando?
+
+200
+00:08:30.460 --> 00:08:32.700
+Então, eu acho que é uma boa sacada
+
+201
+00:08:32.700 --> 00:08:33.940
+de você conseguir
+
+202
+00:08:33.940 --> 00:08:35.340
+trabalhar.
+
+203
+00:08:36.280 --> 00:08:38.160
+Uma outra dica aqui pra você
+
+204
+00:08:38.160 --> 00:08:40.420
+é o seguinte, às vezes
+
+205
+00:08:40.420 --> 00:08:42.420
+o comando que você vai rodar aqui é um
+
+206
+00:08:42.420 --> 00:08:44.280
+curl, às vezes é um outro
+
+207
+00:08:44.280 --> 00:08:45.700
+comando que você vai trabalhar, e às vezes esse comando que você vai rodar aqui é um curl, às vezes é um outro comando que você vai trabalhar,
+
+208
+00:08:46.280 --> 00:08:48.800
+e às vezes esse comando que você trabalha,
+
+209
+00:08:49.580 --> 00:08:53.200
+ele pode não retornar alguma coisa.
+
+210
+00:08:53.740 --> 00:08:55.780
+Ou se ele retornar alguma coisa,
+
+211
+00:08:56.340 --> 00:09:00.760
+não necessariamente você sabe se a aplicação é alta health ou não.
+
+212
+00:09:01.180 --> 00:09:04.720
+Então caso você tenha uma falha ou um não retorno,
+
+213
+00:09:04.720 --> 00:09:06.260
+no caso aqui, sei lá,
+
+214
+00:09:06.320 --> 00:09:07.980
+se fosse um 500 ou alguma coisa
+
+215
+00:09:07.980 --> 00:09:10.100
+desse tipo, o que normalmente as pessoas
+
+216
+00:09:10.100 --> 00:09:12.080
+fazem é coloca ou
+
+217
+00:09:12.080 --> 00:09:13.820
+tá? Ext
+
+218
+00:09:13.820 --> 00:09:15.980
+one. O que que significa?
+
+219
+00:09:16.500 --> 00:09:18.120
+Se essa parada aqui não
+
+220
+00:09:18.120 --> 00:09:19.800
+der certo, o que que é pra fazer?
+
+221
+00:09:20.680 --> 00:09:22.360
+Retorna, sai e retorna
+
+222
+00:09:22.360 --> 00:09:24.080
+um. Ou seja, quando retorna um
+
+223
+00:09:24.080 --> 00:09:26.720
+na saída principal, o docker
+
+224
+00:09:26.720 --> 00:09:28.820
+já vai saber aí, opa, retornou erro
+
+225
+00:09:28.820 --> 00:09:30.200
+então deu ruim
+
+226
+00:09:30.200 --> 00:09:31.520
+tá, então
+
+227
+00:09:31.520 --> 00:09:34.640
+é isso aí, nesse nosso caso
+
+228
+00:09:34.640 --> 00:09:36.720
+do curl menos f, quando dá ruim
+
+229
+00:09:36.720 --> 00:09:38.560
+ele mesmo retorna, quando não dá
+
+230
+00:09:38.560 --> 00:09:40.280
+quando dá certo
+
+231
+00:09:40.280 --> 00:09:42.420
+ele consegue trabalhar
+
+232
+00:09:42.420 --> 00:09:44.380
+principalmente eu acho que por conta desse parâmetro
+
+233
+00:09:44.380 --> 00:09:46.300
+menos f, tá? Eu não sou o
+
+234
+00:09:46.300 --> 00:09:48.340
+especialista em curl, tá?
+
+235
+00:09:48.680 --> 00:09:50.460
+Mas de forma geral isso aqui funciona muito
+
+236
+00:09:50.460 --> 00:09:52.500
+bem e eu espero que você use
+
+237
+00:09:52.500 --> 00:09:54.500
+esse recurso aí, legal?
+
+238
+00:09:55.020 --> 00:09:56.440
+Então é isso aí galera
+
+239
+00:09:56.440 --> 00:09:57.820
+até o nosso próximo vídeo
+

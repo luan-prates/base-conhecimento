@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:06.440
+Nesta aula nós vamos conhecer um novo tipo de exchange que na verdade já foi visto aqui no curso,
+
+2
+00:00:07.300 --> 00:00:11.960
+mas nós vamos entender aquele método send to queue,
+
+3
+00:00:12.440 --> 00:00:17.960
+que a princípio parece que nós estamos publicando numa fila, mas na verdade não.
+
+4
+00:00:18.980 --> 00:00:27.440
+A gente precisa entender que nunca nós vamos conseguir publicar diretamente numa fila com o ReptMQ.
+
+5
+00:00:28.620 --> 00:00:32.280
+Toda publicação passa por um Exchange.
+
+6
+00:00:32.620 --> 00:00:34.620
+Mas e o método SendToQueue? Olha só.
+
+7
+00:00:35.280 --> 00:00:39.940
+Na verdade, ele apenas está sendo um oper, está envolvendo o método Publish.
+
+8
+00:00:41.020 --> 00:00:51.940
+Ele publica na Exchange, o primeiro parâmetro é o Exchange vazio, a RoutingKey é o nome da própria fila, que é o segundo parâmetro,
+
+9
+00:00:53.000 --> 00:00:55.380
+e aí depois tem o conteúdo e o Options.
+
+10
+00:00:58.080 --> 00:01:04.600
+Então, isso aqui faz com que se publique na... só de passar essa fila, se publique nela.
+
+11
+00:01:04.680 --> 00:01:07.000
+Mas como que isso funciona na prática?
+
+12
+00:01:07.000 --> 00:01:16.000
+Funciona porque nós temos a Exchange Default, ou a MQP Default, que é o nome mais oficial.
+
+13
+00:01:16.000 --> 00:01:25.100
+Essa Exchange é criada por padrão, como as outras, mas é a única Exchange do ReptMQ que não é possível excluir.
+
+14
+00:01:28.500 --> 00:01:28.680
+Você não pode chegar aqui e fazer o delete dela.
+
+15
+00:01:30.160 --> 00:01:32.140
+Nas outras, se pode.
+
+16
+00:01:39.120 --> 00:01:39.640
+Toda fila, sem exceção no ReptMQ, tem um binding com aquela Exchange default.
+
+17
+00:01:40.900 --> 00:01:42.700
+Então, vou pegar a fila de logs.
+
+18
+00:01:50.540 --> 00:01:51.420
+Aqui na parte de bindings, eu posso ter inúmeros bindings, mas o primeiro deles é o binding com a exchange default.
+
+19
+00:02:05.260 --> 00:02:11.640
+Essa exchange é do tipo directing. Então, o que o ReptMQ faz é realizar um binding que a routing key vai ser o próprio nome da fila, então seria logsKeyway. Portanto, se eu publico na exchange vazia que é a default,
+
+20
+00:02:12.280 --> 00:02:15.300
+com a routingKey usando o nome da própria fila,
+
+21
+00:02:15.740 --> 00:02:17.900
+ela vai cair na fila.
+
+22
+00:02:18.860 --> 00:02:20.020
+Interessante isso, né?
+
+23
+00:02:20.020 --> 00:02:32.260
+Em outras stacks, você vai encontrar esse método aqui com nome diferente, mas publishKeyway ou algo assim, mas nunca nós publicamos na fila.
+
+24
+00:02:33.080 --> 00:02:53.880
+Agora sabendo disso, eu posso pensar assim, poxa, mas então você vai publicar diretamente nela, não vai ter cópia para outras filas.
+
+25
+00:02:56.200 --> 00:03:08.060
+Mas podem existir momentos que o Send to Queue cabe muito bem, se eu estiver trabalhando com work queueing que eu quero publicar diretamente ali numa fila, não vou replicar isso
+
+26
+00:03:08.060 --> 00:03:12.080
+pra nenhum lugar, uso send to queue, também se eu estou
+
+27
+00:03:12.080 --> 00:03:16.320
+utilizando o request reply, send to queue também
+
+28
+00:03:16.320 --> 00:03:19.920
+porque nós vamos publicar exatamente numa fila pra que seja
+
+29
+00:03:19.920 --> 00:03:23.720
+processado, depois noutra fila vem a resposta, então
+
+30
+00:03:23.720 --> 00:03:27.960
+pense muito bem na hora de usar esse send to query para não depois
+
+31
+00:03:27.960 --> 00:03:31.740
+criar um acoplamento que se torne difícil mudar, porque daqui a pouco
+
+32
+00:03:31.740 --> 00:03:35.900
+essa mensagem tem que ser recopiada para várias outras filas
+
+33
+00:03:35.900 --> 00:03:40.180
+e aí se torna mais difícil de ser utilizado. Mas esse conhecimento
+
+34
+00:03:40.180 --> 00:03:43.180
+aqui é crucial. Eu tenho certeza que isso aqui agora vai
+
+35
+00:03:43.180 --> 00:03:51.900
+abrir a cabeça. Todas as mensagens têm que passar sempre por uma dessas exchanges.
+

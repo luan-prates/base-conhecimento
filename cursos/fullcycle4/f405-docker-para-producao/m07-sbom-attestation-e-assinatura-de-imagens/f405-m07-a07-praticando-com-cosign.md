@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker para produção"
+modulo: "SBOM Attestation e assinatura de imagens"
+aula: 7
+titulo: "Praticando com Cosign"
+duracao: "11:20"
+status: transcrita
+conteudo_id: 16630
+video_id: "57a99801-cbdc-4f47-8144-b87534a8145b"
+temas: []
+---
+
+# Praticando com Cosign
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker para produção](../f405-docker-para-producao.md) › [SBOM Attestation e assinatura de imagens](f405-m07-sbom-attestation-e-assinatura-de-imagens.md)
+
+← [Praticando com Notary v2](../m07-sbom-attestation-e-assinatura-de-imagens/f405-m07-a06-praticando-com-notary-v2.md) · [Introdução ao Docker Scout](../m08-docker-scout/f405-m08-a01-introducao-ao-docker-scout.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula nós vamos assinar e verificar assinaturas com o Cosine, a ferramenta mais popular do momento para poder fazer essa tarefa. Aqui está o site da SigStor, que é a empresa que mantém o Cosign. Aqui você encontra todas as informações sobre essa ferramenta, mas também sobre o Record e o Fúcio, que são outras duas ferramentas auxiliares, quando nós usamos ali a assinatura via Identity Providers com certificados efêmeros. Nós vamos nos concentrar sobre isso, com essa funcionalidade, nessa aula. Tem a parte de documentação, que você pode olhar tudo o que é necessário. Aqui está o GitHub da ferramenta, que é o que é necessário instalar na máquina. E também, ela é uma ferramenta com Golang. Feita com Golang. Então, nós podemos usar a instalação usando o próprio Golang. Mas aqui tem as instruções de como você pode fazer a instalação também. É muito simples. Então, como eu já havia falado, nós podemos rodar simplesmente um... Vou instalar, apontando ali para o repositório.
+
+**[01:11]** para a pasta cmd, colsign, pegando aqui a última versão. Então, teremos aqui o colsign à disposição. Também é uma ferramenta que, apesar de ter muitos comandos, é fácil para poder fazer essa assinatura. Eu vou executar o co-sign, sign passando a imagem. Aqui não é necessário passar o docker.io, é muito mais simples. E aqui nós já estamos utilizando o modo keyless, ou seja, não é necessário fazer a geração de uma chave privada ou de um certificado privado. para realizar essa assinatura. Isso vai ser feito de forma automática no meio do processo pelo próprio Cosign através do Fulsion. E também, obviamente, da plataforma que você fizer login, seja Google, GitHub ou Microsoft, que são os padrões que ele fornece. Então, vamos rodar aqui esse comando. Ele vai falar sobre essa chave efêmera e fala aqui sobre os termos desse processo que ele está fazendo. Então, eu tenho que aceitar, poderia colocar sem o yes ali, que dá para ele poder ir diretamente. E aqui ele abre o Google Chrome, mas não é o Google Chrome do Windows, é o que está rodando dentro da minha instância do Linux. Então, para quem está no WSL,
+
+**[02:51]** Para você poder realizar isso é necessário que você tenha o WSL configurado. Se você não tem isso, abra o tutorial nosso de WSL e veja como fazer isso. Porque ele precisa abrir o Google Chrome que está dentro da sua própria instância, porque ele faz o redirecionamento que vai ser usado ali pelo terminal. Então, eu vou usar aqui o Google. E a minha conta, que eu já tenho login feito. Aqui se eu deixar ele vai ficar fazendo login eternamente, porque o browser não vai fechar diante dessa forma que eu estou rodando. Mas o terminal precisa de uma resposta. Na verdade ele já está ali com a resposta, só não conseguiu capturá-la. Então eu vou fechar nesse caso. Para você que está usando Linux convencional e Mac não precisa fazer nada. Mas aqui ele já vai começar a fazer a assinatura.
+
+**[03:50]** E agora ele vai publicar a assinatura no registry como o notation fez. Vamos aguardar. Tá vendo aqui o endereço? Esse aqui é o endereço de redirecionamento que é usado ali para poder fazer o login no Google e depois ele vai acabar, ele abre o endereço local, esse localhost na porta 45.417, que ele abriu nesse caso aqui, na verdade eu estava esperando a assinatura já tinha sido feita. Vamos para o docker hub, nós teremos semelhante o que o notation fez, um artefato que tem o digress da tag que foi assinada.
+
+**[04:45]** Só que ele acrescenta um .sig aqui no final, enquanto o notation não. É apenas uma forma diferente de fazer. Então, quando eu vou verificar se essa imagem é assinada, ele vai tentar pegar o digest mais o .sig e ver se tem algo assim. Mas a questão é justamente essa. Para verificar a assinatura, não é necessário ter chave privada armazenada. ele pegou uma chave privada, que é efêmera, ou seja, que é temporária, fez a assinatura, e depois publicou no Docker Hub. Uma vez publicado a assinatura, tem lá o certificado público, que nem precisa estar na minha máquina. Então, quando ele vai fazer a assinatura, ele baixa ela, extrai o certificado público e faz uma validação no Fulsio, que é a entidade certificadora.
+
+**[05:55]** Quando ele vai exigir a parte efêmera do certificado, ele acessa esse cara. Então, quando ele vai verificar que a gente não rodou ainda, ele baixa a assinatura e bate lá. Olha, essa assinatura foi feita por você? Sim, foi feita por você. então depois ele bate ali com o certificado público e vê se está ok. Mas também tem o record que é o log mutável que nós vamos ver que tem esse registro lá que também é usado para essa checagem. Vamos fazer aqui o comando callsign verify passando a imagem. Aí eu tenho que, nesse caso, como é o modo Keyless, eu tenho que passar duas informações para ele, para que ele possa fazer essa verificação. O Certificate Identity, que vai ser o e-mail, isso aqui é uma variável de ambiente, que eu já tenho definida. E o OpenID Connect, Issuer, que foi a ferramenta que nós logamos, que foi o Google. Então, primeira coisa é fazer o export identity com o seu username. E com o issuer, que é o accounts.google.com, que foi onde eu autentiquei. Então... Vamos verificar a assinatura.
+
+**[07:38]** pronto então ele mostra aqui as informações referente a assinatura que foi feita tem um token JWT aqui dentro nós vamos ter no payload do token tem o certificado público que ele vai acabar fazendo a extração inclusive tem até como fazer o download dessa assinatura se eu fizer assim o download signature passando a tag ele baixa A assinatura que foi feita. Aí nós temos aqui o certificado, ou melhor, a assinatura completa de tudo que foi publicado lá. São muitas informações. No site search.sigstore.dev nós temos acesso aos logs do record.
+
+**[08:29]** Tudo que você vai fazendo no modo Keyless fica público. Então, você pode pesquisar aqui de várias formas. Se você jogar o e-mail de uma pessoa, você vê as assinaturas que estão sendo feitas. Então, aqui eu tenho todas as assinaturas com esse e-mail. Tem de 3 dias, 3 dias... De 10 minutos, provavelmente, deve ser essa aqui. Dá pra poder fazer a comparação certinha, mas... Vamos pegar aqui. Tem a informação. do issuer que é o que fez a assinatura, tá aqui o meu e-mail, qual é a conta que foi utilizada. Então, quando vai se fazer a verificação, o record é usado como uma ferramenta para que se prove se aquela assinatura de fato é real porque eu tenho logo imutável não tem como mudar o que está aqui ele só vai acrescentando acrescentando acrescentando acrescentando e tem o fúcil também como ferramenta que a Entidade certificadora, que ela faz a geração desses certificados, aí ele gera ali a chave privada, gera o certificado público também. No caso, a gente fala efêmero porque ele só tem essa validade naquele momento, apesar que o certificado público fica ali dentro da assinatura, mas nós estamos falando que o privado, ele é gerado naquele momento e não é necessário mais.
+
+**[10:17]** Isso acaba facilitando de um certo modo, que você não precisa de ter a gestão disso, fazer rotatividade. Aí vai mais para a sua conta. A conta que você está usando como o login ali com os single sign-ons. Se você expor a sua conta, aí você está expondo todas as suas assinaturas, mas se torna bem mais simples nesse caso. Então é uma opção interessante. E nós vamos utilizar o call sign no nosso CI. Nós vamos focar mais nele para poder gerar tudo ali para ir para a produção, que vai ser a união de todos os conceitos que nós estamos vendo aqui no curso. Para solidificar o build das imagens, o uso dos recursos do build.x, usando questões de segurança que nós vimos também. Daqui a pouco vai ter o Docker Scout. E vamos fechar esse cerco e entregar uma imagem devidamente assinada.
+
+---
+
+← [Praticando com Notary v2](../m07-sbom-attestation-e-assinatura-de-imagens/f405-m07-a06-praticando-com-notary-v2.md) · [Introdução ao Docker Scout](../m08-docker-scout/f405-m08-a01-introducao-ao-docker-scout.md) →

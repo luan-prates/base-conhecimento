@@ -1,0 +1,805 @@
+WEBVTT
+
+NOTE Transcrição da plataforma (Mostrar Transcrição); o player não oferece legenda desta aula.
+
+00:00:00.000 --> 00:00:03.780
+Bom, pessoal, o negócio é o seguinte, tá?
+
+00:00:04.840 --> 00:00:07.800
+A gente terminou essa parte de domínio basicamente.
+
+00:00:08.280 --> 00:00:09.900
+Estou querendo mostrar aqui, na realidade,
+
+00:00:10.060 --> 00:00:11.360
+um exemplo de refatoração
+
+00:00:11.360 --> 00:00:14.080
+de coisas que a gente poderia melhorar na nossa aplicação,
+
+00:00:14.280 --> 00:00:15.720
+usando um pouco mais de boas práticas.
+
+00:00:16.080 --> 00:00:19.300
+Mas, principalmente, a questão aqui não é refatorar por refatorar,
+
+00:00:19.720 --> 00:00:22.000
+mas sim mostrando que quando a gente refatora
+
+00:00:22.000 --> 00:00:25.800
+e a gente está com os nossos testes passando, a gente tem muito mais
+
+00:00:25.800 --> 00:00:27.320
+tranquilidade em relação a isso.
+
+00:00:27.860 --> 00:00:30.180
+Tem uma coisa aqui que me incomoda bastante
+
+00:00:30.180 --> 00:00:31.500
+que é esse if aqui.
+
+00:00:31.940 --> 00:00:33.580
+Esse if, apesar de
+
+00:00:33.580 --> 00:00:35.420
+ele ter três condições,
+
+00:00:36.080 --> 00:00:37.900
+reembolsar total, parcial
+
+00:00:37.900 --> 00:00:39.860
+ou não reembolsar, esses
+
+00:00:39.860 --> 00:00:41.700
+tipos de regras são as regras que vão
+
+00:00:41.700 --> 00:00:43.920
+virando uma grande
+
+00:00:43.920 --> 00:00:47.280
+caos dentro da nossa aplicação ao longo
+
+00:00:47.280 --> 00:00:54.160
+do tempo porque na realidade né é uma regra de negócio específico tá no local correto que é a
+
+00:00:54.160 --> 00:01:00.280
+parte de bulking mas eu começo a mexer nesse arquivo por motivos diferentes né Às vezes eu
+
+00:01:00.280 --> 00:01:06.900
+quero a mudar uma mensagem ou quero mudar algum status de cancelado, e essa regra aqui, quando eu preciso mudar,
+
+00:01:07.020 --> 00:01:08.880
+eu estou tendo que mexer nesse arquivo principal.
+
+00:01:09.420 --> 00:01:10.920
+O que eu quero fazer, na realidade,
+
+00:01:11.300 --> 00:01:13.420
+é jogar essa regra fora daqui
+
+00:01:13.420 --> 00:01:14.960
+para eu ter muito mais flexibilidade.
+
+00:01:15.320 --> 00:01:16.980
+Então, nesse caso, eu vou tentar seguir
+
+00:01:16.980 --> 00:01:18.500
+meio que um padrão que se chama strategy,
+
+00:01:18.920 --> 00:01:20.760
+que a gente consegue deixar isso
+
+00:01:20.760 --> 00:01:23.460
+de uma forma mais transparente e clara
+
+00:01:23.460 --> 00:01:24.460
+dentro do nosso programa.
+
+00:01:27.740 --> 00:01:27.820
+Vou deixar isso de uma forma mais transparente e clara dentro do nosso programa. Vou criar uma pasta aqui chamada de cancellation mesmo, tá?
+
+00:01:31.300 --> 00:01:31.380
+Poderia ter outro nome, poderia ser em outro lugar essa pasta,
+
+00:01:33.660 --> 00:01:34.160
+mas faz parte de domínio, eu vou deixá-la aqui inclusive, tá?
+
+00:01:36.320 --> 00:01:36.760
+E aqui nessa pasta, o que eu vou criar?
+
+00:01:41.640 --> 00:01:42.040
+Eu vou criar uma interface chamada de refund rule aqui para mim, tá?
+
+00:01:46.980 --> 00:01:49.740
+Ponto interface, ponto ts. aqui pra mim, tá? .interface .ts E aqui o que eu vou fazer no final das contas é
+
+00:01:49.740 --> 00:01:51.980
+eu vou definir
+
+00:01:51.980 --> 00:01:53.640
+o que que eu preciso
+
+00:01:53.640 --> 00:01:55.140
+aqui na real
+
+00:01:55.140 --> 00:01:57.240
+ter pra eu poder
+
+00:01:57.240 --> 00:01:59.540
+gerar uma regra de
+
+00:01:59.540 --> 00:02:01.660
+de reembolso de dinheiro.
+
+00:02:02.240 --> 00:02:04.120
+Tá? E essa regra basicamente
+
+00:02:04.120 --> 00:02:06.240
+é, eu vou ter o valor que eu vou pagar
+
+00:02:06.240 --> 00:02:08.480
+e baseado nesse valor
+
+00:02:08.480 --> 00:02:10.240
+eu vou fazer alguma coisa,
+
+00:02:10.540 --> 00:02:12.240
+tá? E eu tô deixando essa regra
+
+00:02:12.240 --> 00:02:13.980
+o mais simples possível na realidade,
+
+00:02:14.440 --> 00:02:16.180
+que eu vou colocar um calculate refund
+
+00:02:16.180 --> 00:02:18.380
+e aqui eu vou colocar o total
+
+00:02:18.380 --> 00:02:20.460
+price que a gente vai ter que
+
+00:02:20.460 --> 00:02:22.480
+retornar pra esse cara aqui,
+
+00:02:22.740 --> 00:02:24.500
+tá? Então vai ser basicamente isso aqui.
+
+00:02:26.140 --> 00:02:28.040
+Não vou colocar os dias antes do check-in porque essa condição vai estar
+
+00:02:28.040 --> 00:02:30.060
+depois. O ponto é que todas as
+
+00:02:30.060 --> 00:02:32.080
+classes que implementarem esse cara
+
+00:02:32.080 --> 00:02:33.740
+aqui, né? A gente
+
+00:02:33.740 --> 00:02:36.080
+vai conseguir
+
+00:02:36.080 --> 00:02:37.920
+calcular o quanto que a gente tem que
+
+00:02:37.920 --> 00:02:39.760
+devolver pro cara o dinheiro.
+
+00:02:40.140 --> 00:02:42.160
+Então nesse caso, a gente tem alguns
+
+00:02:42.160 --> 00:02:43.980
+casos aqui, né? Então vamos lá.
+
+00:02:44.240 --> 00:02:47.620
+Eu tenho o full refund aqui pra gente, tá?
+
+00:02:48.060 --> 00:02:50.680
+Esse cara aqui basicamente é um export,
+
+00:02:51.680 --> 00:02:55.200
+class, vou chamar ele de full refund,
+
+00:02:55.880 --> 00:02:58.640
+implement, full refund aqui pra mim.
+
+00:02:59.180 --> 00:03:00.620
+Deixa eu importar esse cara aqui.
+
+00:03:01.440 --> 00:03:04.780
+E aqui, ó, quanto que ele vai pagar quando eu reembolso o total?
+
+00:03:06.060 --> 00:03:08.340
+Ele vai pagar zero. Basicamente é isso que vai acontecer.
+
+00:03:08.620 --> 00:03:09.840
+Vou até colocar aqui, total
+
+00:03:09.840 --> 00:03:10.440
+a pagar.
+
+00:03:13.480 --> 00:03:13.960
+Basicamente
+
+00:03:13.960 --> 00:03:14.420
+é isso.
+
+00:03:15.700 --> 00:03:17.960
+Aí, o que que eu tenho? Eu tenho um outro cara
+
+00:03:17.960 --> 00:03:19.820
+que eu não vou devolver nada do dinheiro
+
+00:03:19.820 --> 00:03:21.840
+pra ele, né? Tem uma condição que o
+
+00:03:21.840 --> 00:03:23.180
+cara não recebe nada de volta.
+
+00:03:23.880 --> 00:03:26.020
+Então, eu vou falar que o total a pagar
+
+00:03:26.020 --> 00:03:27.840
+dele vai ser, né?
+
+00:03:29.020 --> 00:03:30.040
+Vou colocar aqui, no refund.
+
+00:03:30.660 --> 00:03:31.840
+Vai ser o valor total.
+
+00:03:32.560 --> 00:03:33.860
+E tem outro cara aqui,
+
+00:03:34.040 --> 00:03:34.600
+né?
+
+00:03:35.520 --> 00:03:37.380
+Que ele recebe o dinheiro pela metade.
+
+00:03:38.840 --> 00:03:40.120
+Né? Que é partial
+
+00:03:40.120 --> 00:03:43.460
+refund.
+
+00:03:43.960 --> 00:03:46.000
+Que nesse caso aqui, deixa eu colocar aqui, ó, partial refund. Que nesse caso aqui, deixa eu colocar aqui,
+
+00:03:46.120 --> 00:03:46.540
+partial
+
+00:03:46.540 --> 00:03:49.640
+refund,
+
+00:03:50.080 --> 00:03:51.680
+que eu vou colocar, que é o
+
+00:03:51.680 --> 00:03:54.580
+total price vezes 0.5,
+
+00:03:54.660 --> 00:03:54.780
+né?
+
+00:03:55.900 --> 00:03:57.920
+Que eu vou dar um refund
+
+00:03:57.920 --> 00:03:58.300
+para ele
+
+00:03:58.300 --> 00:04:01.940
+parcial. O que
+
+00:04:01.940 --> 00:04:03.520
+que acontece quando eu faço isso, galera?
+
+00:04:04.160 --> 00:04:06.440
+Bom, já que eu tenho esses três caras,
+
+00:04:06.620 --> 00:04:08.620
+obviamente, se eu chegasse aqui no Booking,
+
+00:04:08.960 --> 00:04:10.940
+eu poderia fazer algo do tipo, né?
+
+00:04:10.940 --> 00:04:14.440
+Eu poderia pegar e fazer assim, ó.
+
+00:04:14.440 --> 00:04:19.420
+A refund é igual a new,
+
+00:04:20.140 --> 00:04:23.560
+e aqui a full refund aqui para ele.
+
+00:04:24.700 --> 00:04:24.820
+Né?
+
+00:04:25.540 --> 00:04:29.960
+E daí, feito isso, eu poderia colocar aqui o total price
+
+00:04:29.960 --> 00:04:31.280
+é igual a refund,
+
+00:04:34.880 --> 00:04:37.280
+é igual a refund, calculate refund.
+
+00:04:37.460 --> 00:04:39.160
+Eu poderia fazer alguma coisa desse tipo, né?
+
+00:04:40.040 --> 00:04:41.880
+Onde tem o total price,
+
+00:04:46.780 --> 00:04:48.780
+const aqui, né?
+
+00:04:49.360 --> 00:04:51.400
+E eu poderia fazer ele calcular dessa forma aqui.
+
+00:04:52.060 --> 00:04:55.300
+Mesma coisa, eu poderia fazer dessa forma aqui, né?
+
+00:04:55.620 --> 00:04:59.480
+Aqui eu devolvo o total, aqui eu devolvo o parcial, né?
+
+00:04:59.480 --> 00:05:00.480
+E assim vai indo.
+
+00:05:00.580 --> 00:05:02.280
+Eu poderia seguir mais ou menos nessa linha, né?
+
+00:05:02.280 --> 00:05:04.080
+Então eu posso colocar const, né?
+
+00:05:04.480 --> 00:05:07.420
+Refund, aqui, ó. vai indo, eu poderia seguir mais ou menos nessa linha então eu posso colocar const refund aqui
+
+00:05:07.420 --> 00:05:09.900
+refund
+
+00:05:09.900 --> 00:05:12.160
+eu vou colocar esse cara aqui como
+
+00:05:12.160 --> 00:05:14.460
+como que é o nome
+
+00:05:14.460 --> 00:05:15.780
+do outro cara? new
+
+00:05:15.780 --> 00:05:17.360
+no
+
+00:05:17.360 --> 00:05:22.280
+esse cara aqui
+
+00:05:22.280 --> 00:05:24.080
+quanto que a gente estava devolvendo pra esse cara?
+
+00:05:24.240 --> 00:05:25.180
+deixa eu só lembrar, ao meio
+
+00:05:25.180 --> 00:05:27.460
+antes de 7 dias, né, então vamos lá
+
+00:05:27.460 --> 00:05:29.460
+então nesse caso eu posso colocar const
+
+00:05:29.460 --> 00:05:30.600
+refund
+
+00:05:30.600 --> 00:05:33.620
+e aqui eu coloco new
+
+00:05:33.620 --> 00:05:35.740
+partial refund
+
+00:05:35.740 --> 00:05:37.840
+e aqui
+
+00:05:37.840 --> 00:05:39.520
+eu falo que o total price
+
+00:05:39.520 --> 00:05:41.560
+é esse cara aqui, e eu posso
+
+00:05:41.560 --> 00:05:43.300
+chegar aqui nesse cara
+
+00:05:43.300 --> 00:05:45.260
+no cara aqui de cima,
+
+00:05:56.540 --> 00:05:57.020
+quando o cara tem o valor a não ser recebido, eu coloco ele aqui em cima.
+
+00:06:00.120 --> 00:06:00.340
+Mas você concorda comigo que ainda isso aqui está zoado pra caramba?
+
+00:06:01.820 --> 00:06:06.220
+Isso aqui foi um exemplo que eu quis dar. O que a gente pode fazer é criar, por exemplo, uma factory.
+
+00:06:07.220 --> 00:06:11.300
+É uma classe que a gente vai criar o nosso objeto.
+
+00:06:11.700 --> 00:06:13.080
+Então, eu posso chegar aqui e colocar assim,
+
+00:06:13.460 --> 00:06:20.360
+refund rule factory.ts.
+
+00:06:21.200 --> 00:06:27.900
+E aqui, nesse caso, uma vez que eu fiz isso, eu simplesmente posso dar um export class
+
+00:06:27.900 --> 00:06:32.300
+refund rule factory, legal?
+
+00:06:33.200 --> 00:06:42.400
+E aqui dentro eu vou criar um método estático, eu vou fazer assim, static get refund rule,
+
+00:06:43.420 --> 00:06:45.880
+legal? E nesse get refund rule,
+
+00:06:46.280 --> 00:06:47.120
+o que que eu vou fazer?
+
+00:06:47.680 --> 00:06:49.880
+Eu vou pegar realmente aqui, ó,
+
+00:06:50.360 --> 00:06:51.900
+days until check-in,
+
+00:06:52.560 --> 00:06:53.400
+que vai ser um número,
+
+00:06:55.940 --> 00:06:57.720
+e eu vou retornar aqui
+
+00:06:57.720 --> 00:07:00.580
+um refund rule aqui pra ele.
+
+00:07:03.580 --> 00:07:04.100
+Tá?
+
+00:07:04.460 --> 00:07:05.580
+Deixa eu colocar aqui, ó.
+
+00:07:06.380 --> 00:07:07.960
+E eu vou retornar pra esse cara
+
+00:07:07.960 --> 00:07:09.080
+um refund rule.
+
+00:07:09.200 --> 00:07:09.520
+Por quê?
+
+00:07:10.000 --> 00:07:11.840
+Porque eu passo o dia do check-in,
+
+00:07:12.240 --> 00:07:13.460
+baseado no dia do check-in,
+
+00:07:13.700 --> 00:07:14.800
+eu vou retornar pra ele
+
+00:07:14.800 --> 00:07:16.420
+a classe que eu quero.
+
+00:07:16.760 --> 00:07:17.880
+Então, olha só que interessante.
+
+00:07:18.040 --> 00:07:19.360
+Aqui eu posso botar if,
+
+00:07:19.400 --> 00:07:20.760
+eu posso botar switch case,
+
+00:07:21.080 --> 00:07:21.800
+não tem problema,
+
+00:07:21.940 --> 00:07:26.420
+porque aquela minha regra dos dias aqui é baseado nessa classe
+
+00:07:26.420 --> 00:07:28.280
+aqui, ela fica responsável de fazer isso.
+
+00:07:28.580 --> 00:07:30.460
+Então eu posso fazer assim, de forma simplificada,
+
+00:07:30.900 --> 00:07:32.220
+if days until check-in
+
+00:07:32.220 --> 00:07:33.700
+for maior que 7,
+
+00:07:36.800 --> 00:07:37.760
+o que que eu faço?
+
+00:07:38.120 --> 00:07:40.000
+Eu vou retornar um new
+
+00:07:40.000 --> 00:07:41.580
+full refund aqui pra mim.
+
+00:07:43.740 --> 00:07:44.260
+Agora,
+
+00:07:44.740 --> 00:07:45.680
+se isso aqui
+
+00:07:45.680 --> 00:07:47.680
+for menor,
+
+00:07:48.600 --> 00:07:50.280
+aqui, ele já tá trazendo aqui pra mim, né?
+
+00:07:50.980 --> 00:07:52.120
+Eu vou retornar o partial
+
+00:07:52.120 --> 00:07:53.420
+refund aqui pra mim.
+
+00:07:54.920 --> 00:07:55.580
+E se não,
+
+00:07:56.440 --> 00:07:58.200
+eu vou ter esse cara aqui, né?
+
+00:07:58.260 --> 00:08:00.000
+E a gente sabe que, de forma geral,
+
+00:08:00.000 --> 00:08:02.220
+em tese, a gente não precisa
+
+00:08:02.220 --> 00:08:03.660
+de else's nesses casos, né?
+
+00:08:04.080 --> 00:08:06.240
+Então, o que que acontece aqui no nosso caso?
+
+00:08:06.860 --> 00:08:08.600
+Agora eu tenho uma classe
+
+00:08:08.600 --> 00:08:10.440
+específica só pra
+
+00:08:10.440 --> 00:08:12.980
+construir os formatos
+
+00:08:12.980 --> 00:08:14.420
+de devolução
+
+00:08:14.420 --> 00:08:15.320
+de dinheiro que eu tenho.
+
+00:08:17.000 --> 00:08:17.520
+Correto?
+
+00:08:18.060 --> 00:08:20.480
+E eu tendo isso aqui, eu consigo chegar
+
+00:08:20.480 --> 00:08:22.460
+aqui, por exemplo, no meu
+
+00:08:22.460 --> 00:08:24.300
+booking e já agora fazer um pouco
+
+00:08:24.300 --> 00:08:26.100
+diferente. Ao invés de eu
+
+00:08:26.100 --> 00:08:27.440
+ter essa loucura aqui,
+
+00:08:28.140 --> 00:08:29.560
+eu faço o seguinte, olha só,
+
+00:08:30.000 --> 00:08:32.140
+eu vou apagar todo esse cara aqui,
+
+00:08:33.080 --> 00:08:33.220
+tá?
+
+00:08:33.940 --> 00:08:36.000
+E agora que eu apago todo esse cara, eu vou
+
+00:08:36.000 --> 00:08:36.840
+criar const
+
+00:08:36.840 --> 00:08:38.680
+refund rule
+
+00:08:38.680 --> 00:08:41.540
+e eu vou colocar refund
+
+00:08:41.540 --> 00:08:43.220
+factory
+
+00:08:43.220 --> 00:08:47.000
+ponto get refund rule e eu vou passar os factory ponto get refund rule,
+
+00:08:47.360 --> 00:08:50.240
+e eu vou passar os dias até o check-in agora aqui para mim.
+
+00:08:51.180 --> 00:08:54.880
+Quando eu faço isso, eu estou recebendo de retorno
+
+00:08:54.880 --> 00:09:00.280
+ou o full refund, o partial, ou o no refund.
+
+00:09:00.840 --> 00:09:02.640
+Com isso agora, o que eu vou fazer?
+
+00:09:02.640 --> 00:09:04.380
+Eu vou fazer simplesmente assim,
+
+00:09:07.400 --> 00:09:16.020
+refund. Com isso agora, o que eu vou fazer? Eu vou fazer simplesmente assim, ó. Dis.totalPrice é igual a refundRule.calculateRefund, e aí eu vou ter que taçar o totalPrice aqui que
+
+00:09:16.020 --> 00:09:21.860
+a gente estava precisando. E agora, acabou. Basicamente, é isso que eu posso fazer, tá?
+
+00:09:22.300 --> 00:09:27.360
+E eu vou jogar esse cancel aqui por último, só para deixar mais expressivo, mais bonitinho.
+
+00:09:27.880 --> 00:09:29.440
+Então, olha só, galera.
+
+00:09:30.620 --> 00:09:34.200
+Toda aquela complexidade que a gente tinha ali
+
+00:09:34.200 --> 00:09:36.560
+para fazer aqueles cálculos, acabaram aqui.
+
+00:09:36.960 --> 00:09:39.920
+Toda vez que aparecer uma nova regra para eu devolver dinheiro,
+
+00:09:40.460 --> 00:09:42.720
+eu sei que eu vou criar uma classe com essa regra,
+
+00:09:42.980 --> 00:09:45.980
+vai ter todos os cálculos, toda a complexidade que pode ter.
+
+00:09:46.320 --> 00:09:47.700
+E, obviamente, tá, galera?
+
+00:09:48.260 --> 00:09:51.480
+Esses caras aqui também, o correto, óbvio,
+
+00:09:51.900 --> 00:09:53.720
+eles serem testados também, né?
+
+00:09:53.900 --> 00:09:56.220
+Nesse nosso caso, eu não vou criar testes para esse cara,
+
+00:09:56.580 --> 00:09:59.520
+mas o correto seria, porque regras, né,
+
+00:09:59.580 --> 00:10:01.360
+de como você vai devolver o dinheiro
+
+00:10:01.360 --> 00:10:05.280
+pode ter inúmeras formas aqui, né?
+
+00:10:05.500 --> 00:10:07.640
+E complexidades gigantes, tá?
+
+00:10:07.900 --> 00:10:08.820
+Mas aqui tá.
+
+00:10:09.260 --> 00:10:12.640
+Os seus testes também têm que cobrir esses caras aqui.
+
+00:10:13.400 --> 00:10:14.480
+Agora, um ponto é,
+
+00:10:15.060 --> 00:10:17.660
+se eu rodar os meus testes aqui, né?
+
+00:10:18.300 --> 00:10:19.960
+A NPM Test,
+
+00:10:20.560 --> 00:10:22.040
+os meus testes têm que passar.
+
+00:10:22.720 --> 00:10:23.120
+Passou?
+
+00:10:23.500 --> 00:10:25.900
+Então eu tô aqui com paz de espírito, por quê?
+
+00:10:26.320 --> 00:10:28.400
+porque eu mexi meu código, criei um monte de
+
+00:10:28.400 --> 00:10:30.300
+arquivo, mas eu garanto que tudo
+
+00:10:30.300 --> 00:10:32.220
+que eu tinha feito antes ainda
+
+00:10:32.220 --> 00:10:34.740
+tá funcionando, por um único motivo
+
+00:10:34.740 --> 00:10:36.300
+pelo fato de eu ter
+
+00:10:36.300 --> 00:10:38.160
+tido testes antes aqui
+
+00:10:38.160 --> 00:10:39.740
+beleza? então
+
+00:10:39.740 --> 00:10:42.240
+mesmo esses
+
+00:10:42.240 --> 00:10:44.100
+caras, pelo menos
+
+00:10:44.100 --> 00:10:46.500
+agora, não tendo os testes dele eu sei que o reflexo desses caras, pelo menos agora, não tendo os testes dele,
+
+00:10:46.980 --> 00:10:51.680
+eu sei que o reflexo desses caras está funcionando,
+
+00:10:52.200 --> 00:10:56.040
+porque senão os testes aqui desse cancelamento,
+
+00:10:56.520 --> 00:10:59.020
+a gente teria pegado o erro desses caras.
+
+00:10:59.020 --> 00:11:02.180
+Isso não significa que esses caras não devem ser testados.
+
+00:11:02.580 --> 00:11:05.320
+Novamente, a gente está trabalhando de forma mais integrada,
+
+00:11:05.440 --> 00:11:08.860
+uma classe chamando uma outra diretamente.
+
+00:11:09.140 --> 00:11:11.680
+Mas aqui é mais como um exemplo
+
+00:11:11.680 --> 00:11:13.520
+de refatoração,
+
+00:11:13.860 --> 00:11:15.340
+de você quando você começa a pensar
+
+00:11:15.340 --> 00:11:16.820
+que depois que você faz algo,
+
+00:11:17.120 --> 00:11:18.440
+você pode sair melhorando
+
+00:11:18.440 --> 00:11:21.060
+e simplesmente aplicar aqui
+
+00:11:21.060 --> 00:11:23.800
+uma estratégia, um pattern,
+
+00:11:24.200 --> 00:11:27.000
+ou organizar o nome dos seus arquivos,
+
+00:11:27.160 --> 00:11:28.320
+trocar esses caras de lado.
+
+00:11:28.660 --> 00:11:29.960
+O importante aqui nesse momento
+
+00:11:29.960 --> 00:11:33.220
+é você saber que simplesmente essa parada funcionou.
+
+00:11:33.280 --> 00:11:33.560
+Fechou?
+
+00:11:33.960 --> 00:11:35.240
+Então era isso que eu queria trazer
+
+00:11:35.240 --> 00:11:38.000
+apenas aqui em relação à parte de exemplos
+
+00:11:38.000 --> 00:11:40.680
+simples de refatoração que você pode fazer
+
+00:11:40.680 --> 00:11:42.960
+e que com os testes automatizados
+
+00:11:42.960 --> 00:11:44.780
+você vai ter essa segurança a mais.
+

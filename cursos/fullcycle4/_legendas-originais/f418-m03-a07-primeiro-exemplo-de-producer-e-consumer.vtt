@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.020
+Nesta aula nós vamos ver pela primeira vez um exemplo de produção de mensagem e consumo no Revitme, que é através de um consumidor.
+
+2
+00:00:07.700 --> 00:00:17.560
+Nós vamos utilizar este exemplo da pasta 02.consumer.producer, que tem esses dois arquivos, producer.ts e consumer.ts.
+
+3
+00:00:18.260 --> 00:00:25.780
+O arquivo de producer é semelhante ao que foi visto na aula anterior com a conexão, mas ele vai fazer a produção da mensagem.
+
+4
+00:00:31.620 --> 00:00:39.860
+Então estabelece-se essa função producer que trabalha com a promessa do JavaScript e aqui embaixo está se chamando ela, se caso acontecer algum erro, é revertido por esse console erro mostrado na tela.
+
+5
+00:00:40.680 --> 00:00:45.440
+Logo no início, estabelece-se a conexão com o ReptMQ e cria-se o canal.
+
+6
+00:00:46.240 --> 00:00:52.080
+Nós temos sempre que lembrar que tudo que vai ser feito no ReptMQ é feito através do canal.
+
+7
+00:00:52.800 --> 00:00:56.160
+Aí aqui embaixo é a lógica para fazer a publicação.
+
+8
+00:00:56.760 --> 00:01:02.640
+Então tem duas variáveis, uma para poder armazenar o valor com o nome da fila que será publicada
+
+9
+00:01:02.640 --> 00:01:06.060
+e qual é a mensagem. Nós temos uma string comum.
+
+10
+00:01:07.000 --> 00:01:12.400
+Eu posso publicar qualquer tipo de informação que eu quiser no RabbitMQ.
+
+11
+00:01:12.540 --> 00:01:18.180
+A questão é que nós vamos ter que convertê-la para uma sequência de caracteres
+
+12
+00:01:18.180 --> 00:01:19.600
+e fazer a publicação lá.
+
+13
+00:01:20.080 --> 00:01:34.180
+Aqui embaixo tem esse comando de channel.assertqeue, passando a queue, o valor da fila, com await, porque isso aqui é assíncrono.
+
+14
+00:01:35.780 --> 00:01:42.460
+Ao olhar o ReptMQ na parte de queues e streams, nós não temos nenhuma fila.
+
+15
+00:01:42.460 --> 00:01:49.000
+Eu não posso publicar uma mensagem em uma fila que não existe. Ela não vai ser criada de forma automática.
+
+16
+00:01:49.000 --> 00:01:56.000
+Então eu posso chegar aqui, colocar um xpto e adicionar essa fila com outras configurações se eu quiser também.
+
+17
+00:01:56.000 --> 00:02:05.240
+Aí aqui na fila eu posso excluí-la a qualquer momento. Ou o próprio código pode mandar um comando para o ReptMQ fazer a criação.
+
+18
+00:02:05.460 --> 00:02:12.780
+Então, esse Assert aqui, na verdade, ele tem alguns outros objetivos também,
+
+19
+00:02:13.200 --> 00:02:15.720
+mas ele vai criar a fila se ela não existe.
+
+20
+00:02:17.380 --> 00:02:20.300
+Isso aqui é uma questão de segurança, normalmente isso é feito no código.
+
+21
+00:02:21.200 --> 00:02:27.880
+IconChannelSendToKill e passo o nome da fila e o valor do que vai ser publicado com esse tipo
+
+22
+00:02:27.880 --> 00:02:32.200
+buffer, eu preciso converter para ele. Então se eu tiver
+
+23
+00:02:32.200 --> 00:02:35.200
+um JSON, um objeto no JavaScript
+
+24
+00:02:35.200 --> 00:02:38.580
+vou precisar fazer um JSONStringEyeFind
+
+25
+00:02:38.580 --> 00:02:44.320
+ele vai precisar ter a versão dele em string. Aqui não é necessário
+
+26
+00:02:44.320 --> 00:02:49.540
+a wait, depois mostra-se a mensagem de valor ali enviado,
+
+27
+00:02:49.860 --> 00:02:55.900
+e aqui um setTimeout apenas para não fazer o fechamento na hora, isso aqui é apenas uma graça no meio do código.
+
+28
+00:02:56.420 --> 00:03:08.280
+Então é feito aqui o connection close com um process.exit passando zero, isso aqui é apenas para poder terminar o processo com força ali no node.
+
+29
+00:03:08.920 --> 00:03:13.800
+Na última aula nós vimos que é possível fazer o fechamento do canal.
+
+30
+00:03:14.580 --> 00:03:20.320
+Quando eu faço o fechamento da conexão, todos os canais envolvidos com aquela conexão também são fechados.
+
+31
+00:03:20.880 --> 00:03:23.640
+Então não é necessário fazer aquilo de forma explícita.
+
+32
+00:03:23.680 --> 00:03:25.060
+Então não é necessário fazer aquilo de forma explícita.
+
+33
+00:03:30.040 --> 00:03:30.140
+Você vai fechar canais, mas em situações que você está abrindo vários canais,
+
+34
+00:03:34.780 --> 00:03:35.360
+aí tem um canal que você usou para poder fazer alguma coisa, e aí ele é fechado.
+
+35
+00:03:37.020 --> 00:03:37.620
+Então, ok, esse aqui é o nosso código.
+
+36
+00:03:42.440 --> 00:03:43.660
+Ao rodá-lo, com o comando npx no Udimon apontando lá para o arquivo,
+
+37
+00:03:46.340 --> 00:03:46.600
+ele vai mostrar que a mensagem foi enviada.
+
+38
+00:03:53.560 --> 00:03:53.980
+Agora nós já temos aqui a resposta da interface com o nome da fila.
+
+39
+00:03:56.420 --> 00:03:56.580
+Ao clicar nela temos várias informações.
+
+40
+00:04:07.360 --> 00:04:07.980
+Na parte do Ready, que significa as mensagens prontas para ser lidas, eu tenho uma mensagem. Se eu rodar esse producer mais uma vez,
+
+41
+00:04:10.100 --> 00:04:10.240
+ele vai publicar uma nova mensagem.
+
+42
+00:04:11.180 --> 00:04:11.660
+Agora eu vou ter duas.
+
+43
+00:04:15.360 --> 00:04:16.160
+A interface pode demorar alguns segundinhos.
+
+44
+00:04:19.140 --> 00:04:21.920
+Nós, da ansiedade, vamos querer ficar atualizando toda hora para ver se a mensagem foi publicada de fato.
+
+45
+00:04:22.580 --> 00:04:25.520
+Dentro da fila, com todas as informações disponíveis,
+
+46
+00:04:25.660 --> 00:04:30.020
+nós conseguimos fazer o consumo aqui com GetMessages.
+
+47
+00:04:30.780 --> 00:04:35.040
+Ao clicar aqui em GetMessages, é como se eu estivesse executando um consumidor ali na fila.
+
+48
+00:04:35.600 --> 00:04:38.840
+Está aqui o payload, como nós falamos nas aulas de fundamento,
+
+49
+00:04:38.840 --> 00:04:44.880
+com o Hello World, que são 12 bytes, e outras informações pertinentes também.
+
+50
+00:04:44.900 --> 00:04:46.040
+que são 12 bytes, e outras informações pertinentes também.
+
+51
+00:04:52.200 --> 00:04:52.360
+Algo que está no DNA do ReptMQ, quando um consumidor consome uma mensagem,
+
+52
+00:04:54.420 --> 00:05:00.500
+ela é removida da fila, mas nesse caso, a interface está com o modo de ela ser reposicionada novamente,
+
+53
+00:05:00.740 --> 00:05:02.460
+então ela não é removida.
+
+54
+00:05:03.040 --> 00:05:07.000
+Vamos agora fazer a execução com um consumidor.
+
+55
+00:05:07.160 --> 00:05:14.160
+Eu vou abrir uma nova aba do meu terminal e executar um comando parecido, porém aqui
+
+56
+00:05:16.060 --> 00:05:23.060
+vai ser consumer.ts. E aí ele vai fazer o consumo das duas mensagens, ao olhar aqui
+
+57
+00:05:25.580 --> 00:05:26.880
+E aí ele vai fazer o consumo das duas mensagens.
+
+58
+00:05:31.240 --> 00:05:32.760
+Ao olhar aqui no WrappedMQ, não temos mais nada.
+
+59
+00:05:37.380 --> 00:05:39.040
+Justamente mostrando esse comportamento que as mensagens são removidas.
+
+60
+00:05:42.860 --> 00:05:43.000
+No código, como que se monta o consumidor?
+
+61
+00:05:44.260 --> 00:05:45.660
+Ele é parecido com o produtor.
+
+62
+00:05:47.280 --> 00:05:47.860
+Então, o topo é a mesma coisa.
+
+63
+00:05:50.860 --> 00:05:51.960
+Você usa o MQP para poder criar a conexão, criar o canal.
+
+64
+00:05:55.380 --> 00:05:55.560
+Face à seção da fila, justamente por questão,
+
+65
+00:06:00.000 --> 00:06:00.580
+só para não certificar, se eu for consumir a fila, ela tem que existir.
+
+66
+00:06:03.640 --> 00:06:05.340
+Aí tem esse console.log para poder só ficar um pouco melhor de entender o que está acontecendo,
+
+67
+00:06:05.960 --> 00:06:13.680
+e está aqui o código de consumo, então se chama channel.consume, passando o nome da fila,
+
+68
+00:06:14.340 --> 00:06:21.040
+e aqui vem a mensagem já para que nós possamos fazer a manipulação.
+
+69
+00:06:21.540 --> 00:06:47.000
+Observe que dentro da mensagem tem-se outros dados como fields e properties, mas o conteúdo, o payload, está nesse content que está sendo convertido para string, porque vem um buffer aqui e o buffer nós não conseguiríamos fazer uma manipulação, então aqui ele está sendo convertido totalmente para string, na verdade dava até para fazer assim se a gente quisesse.
+
+70
+00:06:49.200 --> 00:06:56.880
+Quando eu salvo o NodeMul vai recarregar os dois, então ele publica uma nova mensagem e eu consumi a nova mensagem ali com o valor reload, olha só.
+
+71
+00:06:59.420 --> 00:07:08.120
+Às vezes pode ser que a mensagem não tenha nada, então esse if aqui muitas vezes é utilizado, porque se eu não tiver nada na mensagem, eu não vou fazer nada.
+
+72
+00:07:09.020 --> 00:07:15.060
+Mas esse consume aqui, ele vai fazer algo diferente do producer,
+
+73
+00:07:15.220 --> 00:07:19.040
+porque o producer morreu, apesar do Node.mon estar rodando,
+
+74
+00:07:19.840 --> 00:07:22.080
+aqui o consumer não.
+
+75
+00:07:22.900 --> 00:07:27.920
+Ele vai manter o processo do Node.js de pé ou da stack que você está
+
+76
+00:07:27.920 --> 00:07:32.140
+utilizando de pé, aguardando novas mensagens.
+
+77
+00:07:32.440 --> 00:07:36.080
+Então se eu publico uma mensagem daqui também, eu posso publicar
+
+78
+00:07:36.080 --> 00:07:39.800
+aqui através do PublishMessage
+
+79
+00:07:39.800 --> 00:07:45.880
+já vou ver que não vai ter nenhuma mensagem aqui
+
+80
+00:07:45.880 --> 00:07:48.660
+porque tudo é muito rápido da forma que nós estamos testando
+
+81
+00:07:48.660 --> 00:07:51.280
+agora veio a SDF para cá
+
+82
+00:07:51.280 --> 00:07:54.160
+então ele fica rodando o tempo inteiro
+
+83
+00:07:54.160 --> 00:07:58.100
+então o consumidor nada mais é do que um processo
+
+84
+00:07:58.100 --> 00:08:00.960
+que vai recebendo as mensagens
+

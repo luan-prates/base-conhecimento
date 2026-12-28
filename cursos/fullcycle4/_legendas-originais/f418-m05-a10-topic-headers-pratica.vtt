@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.560
+Nesta aula nós vamos ver a implementação da Exchange Headers, justamente com esse exemplo que foi discutido na aula anterior.
+
+2
+00:00:07.560 --> 00:00:18.980
+Nós entendemos como funciona essa Exchange e até a comparamos com as outras existentes para poder fechar todo o arco dos tipos de Exchange do ReptMQ.
+
+3
+00:00:19.580 --> 00:00:27.360
+Então vamos aqui para a nossa aplicação e o o exemplo utilizado é esse 11 headers exchange.
+
+4
+00:00:28.360 --> 00:00:34.120
+Nós temos as quatro filas, os quatro consumidores e a parte de publicação.
+
+5
+00:00:34.660 --> 00:00:37.120
+Então é o mesmo sistema que eu já tinha utilizado antes,
+
+6
+00:00:37.860 --> 00:00:41.180
+a gente roda todos os consumidores pelo menos para poder criar a fila,
+
+7
+00:00:41.180 --> 00:00:44.680
+e depois faz a publicação só para ver as mensagens nas filas.
+
+8
+00:00:44.880 --> 00:00:45.200
+Eu já rodei isso anteriormente ver as mensagens nas filas.
+
+9
+00:00:52.700 --> 00:00:52.860
+Eu já rodei isso anteriormente, então tem as quatro filas criadas com seus devidos binds.
+
+10
+00:00:57.960 --> 00:00:58.740
+Então vamos pegar essa fila que vai capturar mensagens de vídeos que são muito grandes.
+
+11
+00:01:00.680 --> 00:01:02.680
+Aqui está feito o binder.
+
+12
+00:01:04.540 --> 00:01:11.280
+AMK headers, que é o header, tem outro na verdade aqui que chama mat, mas esse aqui
+
+13
+00:01:11.280 --> 00:01:17.300
+é o, quando é utilizado headers padrão nós podemos utilizar esse, e aí quando você
+
+14
+00:01:17.300 --> 00:01:35.160
+quer fazer, tem aqui todos os bindings que eu posso fazer por ali também, mas está aqui. Para poder fazer o binding, você coloca mkheaders e aí cada informação do header vai em argumentos.
+
+15
+00:01:35.160 --> 00:01:43.980
+Coloca chave e valor. Esse string tem disponibilidade para número, boolean e list, que não está aparecendo aqui.
+
+16
+00:01:44.000 --> 00:01:48.900
+para número, boolean e list que não está aparecendo aqui.
+
+17
+00:01:51.040 --> 00:01:55.600
+Então, cada um tem o seu devido headers. A gente pode olhar que
+
+18
+00:01:55.600 --> 00:01:59.940
+o logs.kiwi está com isFile para ele poder
+
+19
+00:01:59.940 --> 00:02:03.740
+capturar as mensagens que são apenas
+
+20
+00:02:03.740 --> 00:02:07.880
+arquivos, envolvidas com arquivos, eu não quero outros tipos
+
+21
+00:02:07.880 --> 00:02:11.640
+de mensagens, porque a gente ainda quer capturar tudo que seja arquivos.
+
+22
+00:02:12.420 --> 00:02:15.880
+A gente vai ver isso daqui a pouco, o PDF, tem o bind quando
+
+23
+00:02:15.880 --> 00:02:19.680
+o tipo é PDF, tem esse XMath que nós vamos ver
+
+24
+00:02:19.680 --> 00:02:23.720
+depois qual é a funcionalidade dele. E aqui no caso do vídeo
+
+25
+00:02:23.720 --> 00:02:31.580
+normal, o tipo tem que ser normal, tem que ser vídeo, tem que ser normal, enquanto large, tem que ser vídeo, tem que ser large.
+
+26
+00:02:34.580 --> 00:02:46.540
+Eu quero também falar um detalhe sobre esse headers. Toda mensagem tem headers como nós já discutimos aqui, E headers não são utilizados apenas para esse roteamento.
+
+27
+00:02:47.540 --> 00:02:49.380
+Ela é uma informação que faz parte da mensagem.
+
+28
+00:02:49.540 --> 00:02:56.120
+Eu posso transmitir alguma informação lá para o consumer que é relevante,
+
+29
+00:02:56.240 --> 00:02:58.620
+que vai mudar a forma dele processar.
+
+30
+00:02:58.620 --> 00:03:03.720
+Então, headers podem ser utilizados também quando você está utilizando outras exchanges.
+
+31
+00:03:05.300 --> 00:03:08.940
+Pode colocar qualquer informação que você quiser ali para não sujar o payload.
+
+32
+00:03:09.140 --> 00:03:15.600
+Imagina que você queira transmitir informações adicionais que não fazem parte do evento que você está transmitindo.
+
+33
+00:03:16.220 --> 00:03:18.560
+Então seria muito complicado ficar colocando aqui no payload,
+
+34
+00:03:18.720 --> 00:03:22.400
+se torna muito mais elegante, vamos dizer assim, colocar em headers.
+
+35
+00:03:22.400 --> 00:03:25.240
+Então vamos dar uma olhada
+
+36
+00:03:25.240 --> 00:03:29.000
+no código implementado.
+
+37
+00:03:29.000 --> 00:03:34.560
+Ou melhor, primeiro vamos executar aqui a...
+
+38
+00:03:34.560 --> 00:03:41.560
+tinha executado antes só para poder criar as filas, vamos fazer a chamada do publisher.
+
+39
+00:03:42.720 --> 00:03:46.700
+Ele vai publicar cinco documentos, então tem dois PDFs e três vídeos.
+
+40
+00:03:50.180 --> 00:03:54.000
+Ao olhar aqui na fila, nós vamos ver que tem cinco mensagens.
+
+41
+00:03:54.180 --> 00:03:58.900
+Tem duas em uma fila, duas na outra e uma na outra e cinco na de logs.
+
+42
+00:03:58.900 --> 00:04:03.740
+Vamos ver aqui como que ficam as mensagens.
+
+43
+00:04:05.620 --> 00:04:06.120
+Olha só.
+
+44
+00:04:06.540 --> 00:04:10.480
+Então, esse arquivo de PDF, ele vai ter três headers.
+
+45
+00:04:10.580 --> 00:04:12.360
+Na verdade, toda mensagem tem três headers.
+
+46
+00:04:12.920 --> 00:04:20.420
+Se ela é um arquivo, justamente porque isso ajuda a segmentar lá para logs e poderia segmentar para outra fila também.
+
+47
+00:04:20.960 --> 00:04:22.820
+Qual o size, se é normal ou large.
+
+48
+00:04:23.260 --> 00:04:25.860
+E qual é o tipo, se é PDF ou vídeo.
+
+49
+00:04:28.040 --> 00:04:30.980
+Aqui o tipo vídeo já vai mudar e é o tamanho normal.
+
+50
+00:04:31.820 --> 00:04:35.240
+Esse aqui já é large, que é o vídeo 2.mp4
+
+51
+00:04:35.240 --> 00:04:40.080
+e cada mensagem tem o tipo e o tamanho que vai ser o tamanho
+
+52
+00:04:40.080 --> 00:04:42.280
+em bytes, ali daquele arquivo.
+
+53
+00:04:45.280 --> 00:04:45.840
+Ok.
+
+54
+00:04:46.420 --> 00:04:48.140
+Como que isso está sendo feito
+
+55
+00:04:48.140 --> 00:04:49.480
+aqui na publicação?
+
+56
+00:04:51.980 --> 00:04:54.480
+Aquele mesmo sistema que nós já fizemos
+
+57
+00:04:54.480 --> 00:04:56.220
+cria a conexão com o canal
+
+58
+00:04:56.220 --> 00:04:58.320
+aí tem o amk-headers que é
+
+59
+00:04:58.320 --> 00:05:00.320
+o padrão, faz ali por segurança
+
+60
+00:05:00.320 --> 00:05:02.240
+a sessão dele e aí
+
+61
+00:05:02.240 --> 00:05:03.480
+tem os cinco documentos.
+
+62
+00:05:07.860 --> 00:05:14.060
+Então na parte de definição de headers eu preciso pegar o próprio type que já é o que já existe, agora o size que vai no header é large ou normal, então
+
+63
+00:05:14.060 --> 00:05:19.740
+estou colocando um que é algo bem aleatório, se é maior que 100 vai ser large, se não vai ser normal.
+
+64
+00:05:19.740 --> 00:05:27.860
+E aí o isFile igual a true, que é sempre a gente está publicando aqui os arquivos, e se publica na Exchange com a routing key vazia.
+
+65
+00:05:28.480 --> 00:05:32.660
+Então essa Exchange não tem routing key nenhuma.
+
+66
+00:05:35.000 --> 00:05:40.280
+Aí aqui está a mensagem, com o buffer convertido para bytes,
+
+67
+00:05:40.280 --> 00:05:42.340
+e passam-se os headers.
+
+68
+00:05:43.320 --> 00:05:46.920
+Ok. Vamos olhar cada consumidor.
+
+69
+00:05:47.660 --> 00:05:50.200
+Então, cria-se a conexão,
+
+70
+00:05:50.500 --> 00:05:53.240
+aí tem a Exchange e a fila dos vídeos maiores,
+
+71
+00:05:53.780 --> 00:05:56.320
+aí faz a seção da Exchange e da fila,
+
+72
+00:05:56.420 --> 00:05:57.320
+e aqui o bind.
+
+73
+00:05:57.920 --> 00:06:00.020
+Então, eu passo a fila, a Exchange,
+
+74
+00:06:00.520 --> 00:06:03.440
+não tem routing key envolvida,
+
+75
+00:06:03.440 --> 00:06:06.420
+e no terceiro parâmetro aqui que nós estamos
+
+76
+00:06:06.420 --> 00:06:08.460
+passando são os argumentos, igual lá
+
+77
+00:06:08.460 --> 00:06:10.120
+na interface, então
+
+78
+00:06:10.120 --> 00:06:12.780
+passamos todos os argumentos, e aqui está o segredo
+
+79
+00:06:12.780 --> 00:06:13.980
+de como que
+
+80
+00:06:13.980 --> 00:06:16.300
+vai ser feita essa comparação, eu passo
+
+81
+00:06:16.300 --> 00:06:18.540
+quais os headers que ele vai comparar
+
+82
+00:06:18.540 --> 00:06:20.840
+então eu quero que ele compare o tipo
+
+83
+00:06:20.840 --> 00:06:22.660
+e o size, se é vídeo
+
+84
+00:06:22.660 --> 00:06:24.520
+e se é large, e esse
+
+85
+00:06:24.520 --> 00:06:29.500
+xMath é o header que define como ele vai fazer essa comparação.
+
+86
+00:06:30.280 --> 00:06:34.320
+Eu tenho dois parâmetros para esse XMath, all ou mat.
+
+87
+00:06:34.320 --> 00:06:39.320
+Quando eu coloco all, então ele vai comparar todas as propriedades,
+
+88
+00:06:40.120 --> 00:06:49.400
+exceto esse XMath aqui, para ver se elas são iguais aos headers da mensagem que está sendo publicada.
+
+89
+00:06:50.700 --> 00:06:54.200
+Então, se é igual, cai aqui nessa fila.
+
+90
+00:06:54.840 --> 00:07:02.140
+A mensagem pode ter 50 headers, mas nós só vamos comparar esses dois.
+
+91
+00:07:02.140 --> 00:07:03.440
+Só vamos comparar esses dois.
+
+92
+00:07:05.940 --> 00:07:06.820
+Agora, se aqui estiver definido any,
+
+93
+00:07:10.760 --> 00:07:16.960
+então se qualquer uma delas, é como se a gente estivesse utilizando um or. Se qualquer uma delas aqui for igual, aí cai na fila.
+
+94
+00:07:17.440 --> 00:07:20.040
+Um or tem que ser todas iguais.
+
+95
+00:07:20.800 --> 00:07:23.420
+Então aí você escolhe como trabalhar.
+
+96
+00:07:23.700 --> 00:07:25.800
+Então, para a fila de vídeo
+
+97
+00:07:25.800 --> 00:07:29.140
+A diferença vai ser que o size é normal
+
+98
+00:07:29.140 --> 00:07:31.000
+Vai também estar all aqui
+
+99
+00:07:31.000 --> 00:07:34.280
+E de PDF, somente o tipo PDF
+
+100
+00:07:34.280 --> 00:07:36.540
+Eu quero que, independente se seja grande ou não
+
+101
+00:07:36.540 --> 00:07:38.800
+Vai cair exatamente nessa fila
+
+102
+00:07:38.800 --> 00:07:40.540
+Agora, na de logs
+
+103
+00:07:40.540 --> 00:07:44.020
+Tem o isFile igual a true
+
+104
+00:07:44.020 --> 00:07:47.940
+Justamente para ela poder fazer a comparação e cair aqui, então qualquer tipo de arquivo
+
+105
+00:07:47.940 --> 00:07:51.480
+cai na fila de logs, eu coloquei any, na verdade
+
+106
+00:07:51.480 --> 00:07:55.400
+eu poderia usar all aqui também, mas
+
+107
+00:07:55.400 --> 00:08:00.460
+o que eu quero que você entenda justamente é essa flexibilidade
+
+108
+00:08:00.460 --> 00:08:03.320
+de usar um ou outro, às vezes você tem
+
+109
+00:08:03.320 --> 00:08:07.000
+eu poderia usar aqui para poder cair nessa fila
+
+110
+00:08:07.000 --> 00:08:16.000
+algum outro header, xpto, igual a algum valor qualquer, usando o n. Se um ou outro
+
+111
+00:08:16.000 --> 00:08:25.000
+for verdadeiro, acaba caindo nessa fila. Nós temos ainda dois outros valores,
+
+112
+00:08:25.000 --> 00:08:27.000
+que além desses valores aqui,
+
+113
+00:08:27.000 --> 00:08:29.000
+existe o
+
+114
+00:08:29.000 --> 00:08:31.000
+Amy
+
+115
+00:08:31.000 --> 00:08:33.000
+with
+
+116
+00:08:33.000 --> 00:08:34.000
+x
+
+117
+00:08:34.000 --> 00:08:36.000
+ou
+
+118
+00:08:36.000 --> 00:08:39.000
+o Al
+
+119
+00:08:41.000 --> 00:08:44.000
+with x.
+
+120
+00:08:47.760 --> 00:08:52.100
+Quando uma mensagem está sendo publicada,
+
+121
+00:08:55.860 --> 00:09:02.080
+aqui nós podemos, além de definir esses headers padrões, eu posso colocar um xpto etc.,
+
+122
+00:09:02.080 --> 00:09:04.960
+que a gente estaria considerando como um header personalizado.
+
+123
+00:09:05.620 --> 00:09:07.320
+Isso acontece muito lá com HTTP.
+
+124
+00:09:08.360 --> 00:09:11.040
+Você tem os headers padrões,
+
+125
+00:09:12.720 --> 00:09:14.960
+e se você quer passar alguma informação personalizada,
+
+126
+00:09:15.060 --> 00:09:17.620
+você coloca X, na verdade, em maiúsculo,
+
+127
+00:09:19.080 --> 00:09:20.960
+e aí define a informação que você quiser.
+
+128
+00:09:22.780 --> 00:09:26.780
+Então, o que ele está querendo dizer aqui é o seguinte,
+
+129
+00:09:27.780 --> 00:09:35.020
+eu quero verificar com o n, verifica se alguma delas é igual com parâmetros,
+
+130
+00:09:35.260 --> 00:09:36.840
+com headers personalizados,
+
+131
+00:09:38.460 --> 00:09:40.840
+então ele vai considerar também algum header personalizado,
+
+132
+00:09:42.020 --> 00:09:50.620
+vamos supor que eu quero colocar aqui o XPTO, etc. com o valor XPTO.
+
+133
+00:09:50.620 --> 00:10:09.580
+Então com isso aqui ele vai considerando também os headers personalizados.
+
+134
+00:10:10.260 --> 00:10:13.220
+Então, é uma exchange que não é muito comum.
+
+135
+00:10:14.240 --> 00:10:21.280
+Das exchanges existentes, o headers é a menos utilizada, porque é caso bem mais específico.
+
+136
+00:10:21.800 --> 00:10:27.800
+Porque muitas vezes você acaba conseguindo com a própria topic se você tem flexibilidade, mas é
+
+137
+00:10:27.800 --> 00:10:31.780
+um exchange que é muito
+
+138
+00:10:31.780 --> 00:10:36.120
+importante para determinados cenários, muitas vezes ela nem é tão conhecida
+
+139
+00:10:36.120 --> 00:10:39.920
+assim, então aqui a gente fecha todo o arco das nossas exchanges
+

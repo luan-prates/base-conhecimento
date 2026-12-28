@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.740 --> 00:00:28.620
+Nesta aula, nós vamos ver, na prática, o padrão request-reply implementado. Nós vamos utilizar esse 07request-reply para poder ver o nosso exemplo. Sempre nós estávamos utilizando producer e consumer. Na verdade, a gente tem esses mesmos conceitos aqui, mas eu quero abordá-los de outra forma. O producer vai ser o cliente, porque é a parte dele que é iniciado o estímulo. Aí é feita a chamada remota.
+
+2
+00:00:28.620 --> 00:00:45.950
+e o server é o consumer, mas nós estamos fazendo uma chamada remota para esse servidor então estou chamando os dois de modo diferente para que a gente fixe esses conceitos vamos simular o nosso laboratório então a primeira coisa que eu vou fazer é
+
+3
+00:00:47.160 --> 00:01:11.330
+executar o client.ts que é o que realiza o estímulo, realiza a chamada. Isso vai desencadear no seguinte, a fila rpcqueue é a fila que o servidor vai ouvir, ela já está criada, eu coloquei para que o arquivo de client crie essa fila porque eu tenho que publicar a request nela. Esse amq
+
+4
+00:01:14.060 --> 00:01:34.530
+jen mais um monte de outras coisas aqui é uma fila exclusiva nós vamos falar dela daqui a pouco a fila de resposta ela já está criada vamos ver a mensagem que é publicada aqui com getMessages em propriedades temos
+
+5
+00:01:37.480 --> 00:02:01.720
+o reply2, que é a fila de resposta com aquele mesmo nome, lá da fila que está rodando, que é onde o server vai publicar a resposta, e o correlationId, que o server também vai ter que enviar essa informação de volta. E aqui é a messa de simples, que vai ser convertido para maiúsculo na nossa operação. Pode ser qualquer coisa.
+
+6
+00:02:03.590 --> 00:02:31.050
+Então, tem a mensagem que está aguardando ser lida. Obviamente, não é para demorar tanto, porque a gente está aqui conversando sobre a teoria. Então... Eu vou executar. Na verdade, eu estou com o nome de produtor na cabeça, o server.ts. Pronto, eu tenho aqui, então, a mensagem simples. A ideia é, eu fiz o estímulo e devolvo
+
+7
+00:02:33.120 --> 00:03:01.520
+a resposta através do server. Ele devolveu o que eu queria e eu faço o meu processamento. Então, fiz a chamada remota para poder fazer qualquer coisa que eu quero. Consultar informações, mudar o estado no servidor. E quando a gente olha, agora, para o AppChemical novamente, veja que aquela fila, ela foi removida porque está marcada como uma fila exclusiva. Ela só vai existir
+
+8
+00:03:02.420 --> 00:03:25.050
+enquanto a conexão ali e o canal estiverem abertos porque quando eu faço minha chamada nrpc eu vou encerrar a minha conexão com a Optmeq então minha fila é descartada isso pode ser muito utilizado a gente considera isso como uma fila temporária vamos agora entender a lógica de implementação disso
+
+9
+00:03:25.480 --> 00:03:40.840
+Como eu estou fazendo uma chamada para o servidor remoto, veja o conceito da chamada totalmente diferente de um producer. Eu quero fazer uma chamada para passar parâmetros e receber uma resposta. Passo aqui a mensagem simples.
+
+10
+00:03:41.680 --> 00:04:08.430
+ou receber a mensagem totalmente em maiúsculo então isso aqui acaba sendo uma promessa que com um den nesse contexto estou utilizando o den para poder ficar mais fácil passando o parâmetro console.log mas eu poderia muito bem ter aqui um await se eu fizesse outras configurações para poder pegar o resultado quem olha para isso aqui
+
+11
+00:04:09.680 --> 00:04:39.570
+não sabe exatamente se o servidor está remoto, local, etc. Eu estou fazendo a chamada remota para poder pegar o valor necessário. Então, eu recebo o texto, abro a conexão e o canal Crab Team Queue e aqui está a definição da fila exclusiva. Então, quando a minha conexão morrer, ou até mesmo o canal, ela é removida. E como tem esse parâmetro vazio, ele cria aquele nome aleatório.
+
+12
+00:04:41.710 --> 00:05:09.820
+Quando eu trabalho com essas filas exclusivas, que é somente para aquela conexão, se eu tivesse várias operações de negócio acontecendo que vão usar esse RPC, eu teria várias filas de respostas sendo abertas aqui, não tem problema nenhum. Mas eu poderia trabalhar, ao invés de uma fila exclusiva, com um durable igual a true, que seria uma fila já de resposta
+
+13
+00:05:11.270 --> 00:05:40.100
+fixa para já receber as respostas. Aí qual a diferença? A diferença é que aqui eu tenho mais performance, eu utilizo menos recursos também do RabbitMQ. Eu não preciso ficar abrindo uma fila toda hora. Dependendo do volume de chamadas que você tiver, isso pode ter impacto ou não. Depende muito do volume, né? Mas o exclusivo significa isso. Então é necessário que a gente saiba esses modos de trabalhar, né?
+
+14
+00:05:41.400 --> 00:05:59.990
+Aqui eu já tenho a instância dessa fila que foi criada. Depois faço a acertação também do rpcquery, porque em um sistema em produção ela estaria criada, mas aqui eu tenho que fazer para que eu possa publicar nela se eu quiser executar o client antes do server.
+
+15
+00:06:01.360 --> 00:06:25.460
+Aqui está a definição do CorrelationId. Pode ser qualquer coisa que você quiser. Aqui eu estou utilizando o Crypto do Node para poder gerar um Hash. Pode ser um UUID, qualquer coisa que tenha uma chance mínima de ser duplicado, de você executar várias vezes. Ali que eu estaria com o meu sistema sendo utilizado por milhares de pessoas. Eu não poderia ter um CorrelationId igual, porque senão
+
+16
+00:06:26.060 --> 00:06:46.820
+Aí eu estou desvirtuando totalmente esse RequestReply, porque eu teria duas requests com o mesmo ID. Então, como o meu objetivo é devolver esse resultado, aqui eu devolvo uma promessa, que vai criar o consumidor já com a fila exclusiva, nesse caso como está definido ali em cima,
+
+17
+00:06:49.660 --> 00:07:01.960
+Então ela já fica esperando e depois faz a publicação na fila RPC do texto e aí passa o CorrelationId e o ReplyTo com aquelas duas informações que nós vimos anteriormente.
+
+18
+00:07:03.050 --> 00:07:20.370
+Depois nós vamos voltar aqui para o consumidor. Vamos para o server. Então, o server inicia esse servidor, como nós já tínhamos feito nos exemplos anteriores, criando a conexão e o canal, faz a acessão do RPCQI por segurança. E aqui tem aquele conceito novamente que nós vimos lá no...
+
+19
+00:07:20.640 --> 00:07:40.740
+se eu tiver várias instâncias desse server rodando para poder atender as solicitações se eu quisesse garantir o balanceamento sem lentidão entre eles poderia usar um prefetch igual a 1 mas obviamente isso que faz com que eu tenha uma limitação com o output um pouco menor mas tem um balanceamento
+
+20
+00:07:41.950 --> 00:08:08.390
+Aí o prefetch é definido com base no que você vê do seu ambiente. Mostra a mensagem de aguardando requisições RPC. E aqui tem o consumo. Se eu tiver a mensagem, pego ela, converto para maiúsculo, então devolvo. Na fila de resposta, que é o inProperties, eu tenho várias informações. Já conversamos isso lá atrás. Então tem o replyTo.
+
+21
+00:08:09.630 --> 00:08:27.430
+com o resultado e o Correlation ID marcando a mensagem com o Acknowledgement Manual. Isso aqui é muito importante. Eu não posso ter o modo automático, que é o WebChemical que eu descardo, como nós já vimos aqui no curso. Eu preciso informar para ele
+
+22
+00:08:28.900 --> 00:08:57.570
+que está tudo certo, porque a mensagem pode voltar para a fila e vir aqui novamente se der um erro. Então, o hack manual é muito importante para que somente quando isso aqui acontecer que eu vou descartar lá no RabbitMQ. Então, quando é mandado para a fila de resposta, eu verifico se a mensagem existe e se o CorrelationId dela é igual ao que eu estou aqui no momento. Porque às vezes eu posso estar recebendo
+
+23
+00:08:57.890 --> 00:09:24.790
+uma resposta para uma request antiga. Então, isso aqui não é da minha responsabilidade. Poderia ser até inseguro. Tenho que verificar se bate com o que foi definido aqui. Isso pode acontecer. Imagina que eu tenha uma fila de resposta durable, igual aqui em cima. A gente tinha conversado antes. Tenho aqui o xpto e aqui é durable.
+
+24
+00:09:27.620 --> 00:09:57.020
+em vez de exclusivo. Aconteceu do... Eu estava esperando aqui o consumo e o servidor teve que reiniciar. Então, a mensagem nem chegou aqui. Aí, quando o servidor inicia de novo, o WebStream Queue pode enviar aquela mensagem para cá e o Correlation ID vai ser diferente daquela... Eu posso ter duas mensagens represadas ou mais, né?
+
+25
+00:10:00.600 --> 00:10:24.510
+Aí a primeira ali foi a que não foi lida anteriormente, que quando o servidor morreu, então ela chegou aqui, o CorrelationId vai ser diferente. A próxima vai ser igual. Aí eu vou terminar o meu processamento aqui. Então eu tenho que descartar isso. Isso é muito perigoso. Então esse CorrelationId é muito importante. Isso pode acontecer facilmente.
+
+26
+00:10:26.570 --> 00:10:52.100
+Aí aqui tá o resolve do resultado, que é apenas converter o conteúdo que vem como bytes para string, e aí ele é mostrado ali. E aqui tem o encerramento da conexão, porque eu estou usando apenas para chamar da RPC, fecho minha conexão para não ficar com ela aberta, etc. Aqui tem um hack automático justamente para que eu tenha também, me adeque a esse conceito, porque
+
+27
+00:10:54.460 --> 00:11:15.550
+eu vou esperar o consumo acontecer eu poderia colocar justamente aqui ó em channel.hack da mensagem esse aqui seria o hack manual esse aqui é automático agora nós já podemos ir falando um pouco mais sobre ele quando o RabbitMQ entrega ele já descarta
+
+28
+00:11:18.170 --> 00:11:42.980
+Se ele ficar esperando que aconteça aqui um hack manual, o que pode acontecer? A mensagem não sai da fila. O consumidor às vezes pode estar com algum erro. Então, ele não consegue chegar aqui nessa linha. Você está fazendo algum processamento para poder terminar, alguma coisa assim. Enfim.
+
+29
+00:11:44.820 --> 00:12:04.690
+aí essa mensagem fica represada e aí quebra totalmente esse conceito, porque vai acumulando mensagens nessa fila dura bolsua e aí ninguém consegue mais as respostas, por isso que a vantagem de uma fila exclusiva como estava aqui é justamente
+
+30
+00:12:06.370 --> 00:12:35.640
+não ter um gargalo no caso de consumo, mas você pode impactar o ReptMQ. Então, tudo tem vantagem e desvantagem. Nós podemos também pensar sobre essa questão de ser tolerante a falhas. No modelo assíncrono, posso ficar reprocessando lá quanto tempo for necessário para poder, de fato, ter o resultado esperado. Agora, aqui não, porque imagina que você está fazendo uma chamada
+
+31
+00:12:36.760 --> 00:12:55.980
+o web para o seu sistema que, no meio do processamento de negócio, vai envolver esse RPC para o Web Team Queue. Quanto mais tempo você demorar de devolver a resposta para o cliente, você está impactando o seu servidor web. Então, talvez em um cenário aqui, eu posso...
+
+32
+00:12:57.240 --> 00:13:17.650
+pegar um setTimeout, no caso o JavaScript, e colocar nesse consumidor aqui, porque se ele não conseguir consumir no intervalo de um segundo, não dá mais pra esperar, posso ficar esperando não, isso vai impactar meu servidor, então já quebro a conexão, já mato tudo aqui.
+
+33
+00:13:17.650 --> 00:13:33.090
+Poder trabalhar dessa forma. Também, da mesma forma, se eu receber uma resposta de erro do servidor, porque o servidor pode processar o que você pediu com o erro, ele devolve na resposta um erro. É assim a forma de você entender se aconteceu
+
+34
+00:13:33.090 --> 00:13:56.310
+com sucesso ou não. Então, se você recebe o erro aqui, também você já mata tudo, enfim, o usuário que tente novamente. Ou poderia trabalhar de uma forma mais resiliente, mas a resiliência é limitada, tá? Se eu receber uma falha dentro do consumo, ou se demorar X tempo, se demorar um segundo, eu já mato a conexão,
+
+35
+00:13:59.530 --> 00:14:20.570
+aí retento novamente. Eu poderia na verdade não matar a conexão em si, poderia matar apenas o canal. Como que serviria um lugar que poderia servir a fechamento de canal? Farei aqui um channel close porque eu fecharia o consumo. Abriria o canal novamente
+
+36
+00:14:21.210 --> 00:14:50.900
+Aí eu já sei que a fila... nesse caso, se eu estiver trabalhando com a fila exclusiva, eu tenho que fazer o Asset Squeeze novamente. Se eu estiver trabalhando com a fila Durable, não. Mas aí eu abro o canal novamente, abro o consumo e tento. Então eu posso trabalhar dessa forma. Recebi a mensagem com erro aqui também. Posso retentar algumas vezes, durante alguns segundos. Aí tem várias formas de lidar com isso.
+
+37
+00:14:51.320 --> 00:15:17.140
+Eu posso fazer tentativas progressivas, enfim. Aí já entraria no maltraceado, mas quando eu trabalho com essa comunicação síncrona, eu estou mais limitado na forma de ser tolerante às falhas. Eu não posso ser muito tolerante, porque senão vai impactar a minha request web aqui. Então, esses entendimentos todos, eles fazem com que você pense melhor
+
+38
+00:15:17.140 --> 00:15:39.550
+em toda a tecnologia e toda a arquitetura que você está trazendo para o seu sistema e nas consequências disso. E é isso que vai fazendo com que a gente tenha muito mais experiência e consiga entregar mais valor quando a gente sabe de fato esses fundamentos. Então, está aí esse padrão implementado e na prática aqui no curso.
+

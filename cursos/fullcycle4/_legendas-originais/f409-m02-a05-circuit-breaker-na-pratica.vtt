@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:01.470 --> 00:00:26.730
+Olá pessoal, então agora vamos falar um pouquinho sobre Secret Breaker que a gente comentou aqui um pouquinho sobre na teoria, mas a gente vai mostrar agora um pouquinho na prática aqui como fica mais ou menos num projeto muito simples aqui novamente, mas aqui a gente consegue entender um pouquinho sobre como ele deveria ou como ele funciona geralmente nos projetos, beleza? Então basicamente Secret Breaker, ele implementa aqui basicamente um formato que ele corta o circuito, vamos assim dizer.
+
+2
+00:00:26.730 --> 00:00:42.860
+Então, se eu estou fazendo várias requisições, eu tenho 10 projetos em cascata, por exemplo, eu começo a fazer várias requisições e um desses projetos começa a me responder com um erro, ou começa a me responder com algum problema. Tem algumas medidas para você tomar, nesse caso, por exemplo, a Exponential Backoff, por exemplo.
+
+3
+00:00:42.860 --> 00:01:06.860
+para você não ficar fazendo reitativo uma atrás da outra. Respondeu 500, tenta de novo. 500, tenta de novo. 500, tenta de novo. Você coloca Exponential geralmente para a cada 500, ele coloca um pouco mais de tempo para retentar. Que às vezes é o tempo de reiniciar alguma réplica, de reiniciar um banco de dados, por exemplo, se estiver iniciando. Ou então de subir uma nova imagem para poder fazer um deploy. Então às vezes pode estar acontecendo um deploy bem no momento que você está mandando as requisições.
+
+4
+00:01:06.860 --> 00:01:26.160
+Então às vezes o Exponential acaba ajudando nesses cenários. Eu vou esperar um pouquinho. Quebrou, eu espero mais um pouco. Quebrou, eu espero mais um pouco. Aí você define o seu limite de quantos erros e quanto tempo você quer esperar no máximo para que também você não fique quebrando. E aí quantas vezes você vai quebrar e quantas vezes você vai suportar de erro é onde entra o Secret Breaker.
+
+5
+00:01:26.160 --> 00:01:48.070
+Então basicamente o Secret Breaker vai definir um limite de até x requisições eu consigo ficar sem funcionar, mas depois disso eu preciso cortar esse circuito, essa requisição com você e tomar outra providência, fazer algum outro tipo de serviço, alguma outra coisa. Então, por exemplo, vamos supor que você tem dois serviços. Você tem um serviço A e serviço B. O serviço B é o backup do A.
+
+6
+00:01:48.070 --> 00:02:04.060
+Como que você vai saber que tem que chamar o serviço B? Na primeira requisa são 500, nem sempre. Você coloca o Exponential Backoff. Se acaso quebrar X vezes, ativa o Circuit Breaker. Quando ativar o Circuit Breaker, talvez a sua medida na sua empresa seja chamar o Circuito B ou a aplicação B nesse caso.
+
+7
+00:02:04.060 --> 00:02:30.190
+Então, tem várias medidas para você tomar a partir do momento que o Secret Breaker abre, tá? Então, a partir do momento que ele abre, é onde começa a ter problema e você tem ali um ambiente para você tomar alguma decisão a nível de código nesse caso, tá? Então, aqui a gente tem, por exemplo, o cliente, ele chama o Secret Breaker, que vai estar meio que escondido aqui, né? Inferido, o Secret Breaker, que vai chamar o serviço externo. Geralmente, a gente faz esse pulo direto, né? Então, o cliente chama o serviço externo direto,
+
+8
+00:02:30.190 --> 00:02:50.810
+Porém, se acaso esse carinha começar a quebrar, a gente não consegue fazer nada. A gente simplesmente aceita que tá quebrando. Agora com o Secret Break ele consegue te proteger um pouco do que pode acontecer ali das requisições. Então ele coloca o Secret Break no meio e o Secret Break ele vai fazer a mesma coisa com o Rate Limit. Ele vai colocar um Reduce no meio, com o estado distribuído, porque se
+
+9
+00:02:50.810 --> 00:03:20.070
+Eu tenho novamente 20 réplicas. A quinta réplica tá chamando uma requisição quebrou 10 vezes, quer dizer que as outras vão ser afetadas também, se já não estão sendo. Então o Redis tem que ser distribuído para que o Security Breaker de todas as aplicações abram, tá? E é isso, o Redis geralmente utiliza um Prometheus para poder colocar uma métrica, falar assim ó, abre o Security Breaker, caos, geralmente, tá? Então vamos tomar alguma providência, tem alguma coisa acontecendo, tem alguma aplicação fora do ar, prestem atenção nisso porque tem uma métrica, tem que estourar alarme e assim por diante.
+
+10
+00:03:20.070 --> 00:03:37.550
+Por isso que é legal colocar o Prometheus aqui, tá? Então, novamente, eu tô utilizando aqui Go com Docker, tá? Então, basicamente, a gente vai ter um midor, como a gente já fez com o rateLimit, então, novamente, vê que a implementação geralmente é parecida, a questão do que muda é a ideia, porque tá utilizando Redis, Midor, assim por diante, tá?
+
+11
+00:03:37.550 --> 00:03:59.930
+E a gente vai ter aqui o Secret Breaker Midor, que ele vai receber o Secret Breaker Logger Excluded Path, por exemplo. Então, ah, quais os paths que eu não quero que o Secret Breaker ative? Então, vamos supor que a cada x segundos sua aplicação chama um endpoint que não faz o menor sentido você validar ele. Então, tudo bem, você coloca nele pra ignorar. Então, se ele quebrar 50 vezes, não vai ativar o Secret Breaker, tá?
+
+12
+00:04:00.500 --> 00:04:15.500
+Porque geralmente, vamos supor que tá numa rota de GET, tá? O cara, a pessoa tá fazendo o GET USER BY ID. Se quebrar várias vezes, tudo bem. Às vezes você pode comprar esse risco e aceitar que esse risco é um erro aceitável pra sua empresa. Agora...
+
+13
+00:04:15.500 --> 00:04:37.950
+Começa a ter 20, 30, 40, 50 requisições quebrando por segundo no API de pagamento. Obviamente, você não quer que isso aconteça. Isso, com certeza, deveria estar no Security Breaker. Então, vai desse parâmetro de você saber o que ou não deveria entrar dentro do circuito, tá? Então, ele vai verificar quais rotas não querem ser executadas. Se tiver alguma, ele passa para a próxima função e não faz nada.
+
+14
+00:04:37.950 --> 00:04:57.070
+Se não tiver, ele vai executar o Security Breaker com a proteção que é o Security Breaker Execute. O Security Breaker, ele já tem uma biblioteca, tá? Então se você quiser ter uma biblioteca da Sony, se eu não me engano, que já faz Security Breaker também. Então você consegue utilizar basicamente ela, ou então você implementa na mão mesmo, como é basicamente o que tá acontecendo aqui.
+
+15
+00:04:57.070 --> 00:05:14.140
+então vamos supor que você coloca aqui um timeout geralmente é a melhor prática você sempre colocar um timeout aqui no Google é simplesmente com contexto é simples assim você coloca e você aplica o contexto na requisição para que se passe de x segundos minutos ela quebre tá você faz a requisição se
+
+16
+00:05:14.140 --> 00:05:34.540
+e retornar um erro 500, você coloca o registro desse erro 500, por exemplo, num done. Aqui nesse caso eu estou tratando ele como um channel de resposta, como se eu fosse fazer várias réplicas fazendo a mesma requisição. Com esse done, se acaso acontecer algum erro, eu dou um return no erro. Se acaso acontecer um context.done, que é porque deu timeout, eu também retorno o erro.
+
+17
+00:05:34.540 --> 00:05:45.530
+E se acaso estourar um timeout porque não aconteceu alguma coisa, não ativou ali o cenário, eu ainda coloco um timeout extra aqui de 30 segundos pra ele quebrar por timeout mesmo, tá?
+
+18
+00:05:46.150 --> 00:06:13.690
+Aí eu verifico se o erro ele for diferente de nulo, eu vou colocar que o Secret Breaker bloqueou a request, tá? E isso eu vou verificar qual é o tipo do erro, se foi tá um alt HTTP ou um default aqui de serviço está indisponível e o Secret Breaker tá aberto, por exemplo. Se não for gate, então é um alt ou então serviço é navêlogo, tá? E eu coloco um abort aqui pra poder verificar. Isso aqui é o Secret Breaker, ou seja, ele pergunta antes e depois da requisição, beleza? Ou é um midr, no caso.
+
+19
+00:06:13.690 --> 00:06:41.740
+Beleza, então esse daqui é o nosso middle, a gente vai ter o secret breaker em si, que vão ter as strings aqui. A gente tem o closed, open, half, open e unknown, tá? Tem empresas que colocam ainda mais status aqui, mas esses daqui são os principais, beleza? Então você vai ter as suas métricas aqui de failure threshold, success threshold, timeout, half open, max calls, aí você coloca algumas métricas pra você, tá? Você tem o default config, quantas requisições no máximo eu quero aceitar que quebrem? Cinco?
+
+20
+00:06:41.740 --> 00:07:05.840
+quantas aquisições eu quero de sucesso para reativarem o rate limit então por exemplo você tem mil requisições por segundo se 800 quebrarem você ativa o rate limit se sim beleza agora se 500 voltarem a funcionar você desliga o rate limit ou mantém ele ligado é meio que esse parâmetro tá com quantas aquisições depois o circuit breaker aberto você quer que feche
+
+21
+00:07:05.840 --> 00:07:21.940
+de sucesso nesse caso, ou com quantas requisições você quer que ele abra de tanto erro que aconteceu. Esses são os threshold que você colocou, tá? Então, aqui você vai ter as métricas do Prometheus pra poder registrar, Security Breaker e tal, e você coloca o New Circuit Breaker com todos esses valores pra você.
+
+22
+00:07:21.940 --> 00:07:39.230
+inicializar as métricas do Prometheus e dar o Execute. Ele vai basicamente colocar Lock and Unlock e vai verificar se ele pode executar, se ele no caso vai permitir essa requisição de acontecer, que no caso ele vai fazer a verificação dos erros que aconteceram no momento, quantos erros aconteceram e assim por diante, tá?
+
+23
+00:07:39.230 --> 00:07:52.630
+O QNX Execute vai verificar qual o estado atual, basicamente ele vai verificar se está fechado, ele fala assim ó pode retornar, pode funcionar a requisição porque o script broker está fechado. Se estiver aberto ele vai verificar se
+
+24
+00:07:52.890 --> 00:08:20.070
+No caso, quanto tempo está aberto? Porque além da questão de quantia de requisição de sucesso, você pode configurar quanto tempo. Então, não deu a quantia de requisição de sucesso, mas está aberto o Circuit Breaker por 10 minutos. Então, fecha ele. Ele vai colocar um Time Synth. E aí que vem o Half Open. Se acaso tiver maior do que esse Time Out, ele coloca Half Open. Se quebrar mais vezes ainda, ou seja, deu 500 requisições de erro, abriu o Circuit Breaker, passou um tempo ali de 10 minutos, 5 minutos,
+
+25
+00:08:20.070 --> 00:08:32.220
+voltei para half open quebrou mais 50 eu abro de novo é meio que esse parâmetro tá por isso que tem esse cb de transitioning half open beleza e aí você tem um half open que ele vai verificar a quantia de sucessos aqui que foi o que eu falei
+
+26
+00:08:32.440 --> 00:08:50.650
+Então onFailure aqui ele vai colocar failureCount, erroCount vai colocar para ele poder ter esse registro, onSuccess ele vai colocar o registro de sucessos, o transitionToOpen aqui ele vai verificar se o estado é diferente de open, se for ele vai abrir o Security Breaker porque começou a dar algum problema e vai colocar métricas. Então é sempre importante colocar métrica, tá?
+
+27
+00:08:51.170 --> 00:09:06.170
+Aqui ele vai verificar a transição para half open, que vai transicionar para half open aqui nesse caso e vai zerar as duas contagens. Se estourar failure de novo, ele reativa o open e volta tudo do começo, tá? Mesma coisa por erro, pro closed nesse caso, tá?
+
+28
+00:09:06.170 --> 00:09:34.030
+Aqui Error Rate, Dynamic Config, etc. Então ele vai começar a fazer as verificações pra você, tá? E aqui vai vir o Store State in Redis. Eu não quero pegar esse estado, então eu coloco um prefixo de Circuit Breaker. Assim como a gente viu de Rate Limit na última aula, a gente também tem que ter um de Circuit Breaker. Pra você não ter que ficar criando vários Redis pra coisas pequenas, né? Um Redis pra Rate, um Redis pra Circuit Breaker e assim por diante, tá? E aí você vai definir aqui como sendo, ó, então o Circuit Breaker
+
+29
+00:09:34.030 --> 00:10:03.030
+Então eu vou e coloco lá no Redis, por exemplo, o Security Breaker, ele tá no estado aberto, está no estado fechado. Então eu registro pra que todas as réplicas saibam que ele tem que estar no Security Breaker aberto, tá? Pra também não ter que guardar em memória e cada um ter o seu, beleza? Aí o GetState ele basicamente vai e procura qual o state, aí aqui você tem o GetState que eu vou mostrar pra vocês como funciona e o Reset pra poder resetar o RateLimit aqui na mão pro nosso teste, mas geralmente em produção não tem esse método, tá? Porque ele tem que resetar sozinho.
+
+30
+00:10:03.030 --> 00:10:25.250
+beleza então aqui basicamente como funcionaria a gente vai colocar aqui basicamente um teste para rodar que vai ser o teste secret breaker que vai começar a fazer várias requisições muitas delas vão quebrar e outras não tá e aqui a gente vai colocar um watch que vai basicamente verificar o status aqui então se eu dou um watch aqui ele vai trazer já a requisição como que está o secret breaker da minha aplicação
+
+31
+00:10:25.250 --> 00:10:45.430
+Então a gente vai colocar aqui external API aqui, por exemplo, o nome da minha aplicação. Eu vou colocar que a minha configuração está para 7 erros, então se acontecer 7 erros ele vai ligar o Security Breaker. De sucesso estão 3. E o timeout está de não sei quantos zeros tem aqui. E o windows size aqui tá de 6, se eu não me engano são 6 minutos e 2 minutos aqui, tá?
+
+32
+00:10:45.430 --> 00:11:08.260
+Então você tem o ErrorRate que você pode definir a mínima quantia de requisições, a mínima quantia de erros, o ErrorRate que você pode colocar, FailureCount, LastFailure, então quando foi a última falha que ele registrou, também é muito legal de saber para saber se eu fiz uma implementação hotfix, a última implementação, o último erro aconteceu antes ou depois do meu hotfix. Então é legal você saber isso também, tá?
+
+33
+00:11:08.260 --> 00:11:37.120
+E aí você tem aqui o status, que é o state aqui nesse caso, ou estado aqui nesse caso, que tá em closed. Então tá tudo certo, tá tudo funcionando, tá ótimo aqui. Agora olha quando eu executar. Executei. Então ele começou a executar, começou a cair, open, open, open, open, open, open. Então olha lá, state open, tá vendo? Então ele começou a quebrar porque o estado tá open. Começou a quebrar, tá aqui state open, tá? Fez várias requisições, beleza. Agora ele vai aguardar 15 segundos pro half open. Então vamos analisar aqui o state, ó.
+
+34
+00:11:37.120 --> 00:12:06.870
+o instance está open agora ele vai verificar que passou um timeout dele acontecer então deu algum para algum ponto ele viu que dá para colocar para half open ele vai mudar para half open mudou para half open só que ele vai começar a receber erro de novo aí ele vai e coloca os erros depois coloca close porque ele parou a requisição e parou de receber os erros né mas se a gente coloca aqui service unavailable circuit breaker is open tá então depois de no caso half open foi direto para close porque não fez nenhuma outra requisição de erro tá
+
+35
+00:12:06.870 --> 00:12:30.090
+Então vocês viram que começou a quebrar, estava em closed. Começou a quebrar, open. Passou um timeout, half open. Não recebeu mais erro, closed. Recebeu mais erro, open de novo. Beleza? Então essa é a ideia do Secret Breaker e você consegue acompanhar as requisições da sua aplicação e fica bem legal essa implementação. E aí é mais uma feature que você pode colocar no seu projeto. Beleza? Então vejo vocês na próxima aula.
+

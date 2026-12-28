@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.880
+Pessoal, para nós criarmos a nossa pipeline ou workflow, nós vamos utilizar o GitHub Actions,
+
+2
+00:00:04.980 --> 00:00:07.740
+porque é uma ferramenta que já está disponível para nós de forma gratuita.
+
+3
+00:00:08.200 --> 00:00:11.640
+Nós podemos criar vários workflows para os nossos repositórios públicos.
+
+4
+00:00:12.300 --> 00:00:14.960
+Para os repositórios privados existem algumas limitações, tá?
+
+5
+00:00:15.360 --> 00:00:17.820
+Mas, para o nosso exemplo aqui, vai nos atender muito bem.
+
+6
+00:00:18.400 --> 00:00:21.640
+E é claro que você poderia utilizar qualquer outra ferramenta de CI e CD.
+
+7
+00:00:26.460 --> 00:00:30.900
+Você poderia utilizar, por exemplo, as ferramentas disponibilizadas como serviço pelos próprios cloud providers, como é o caso do AWS CodePipeline,
+
+8
+00:00:31.480 --> 00:00:33.120
+Azure DevOps e assim por diante.
+
+9
+00:00:33.260 --> 00:00:37.500
+Você poderia também utilizar uma ferramenta open source, como é o caso do Jenkins,
+
+10
+00:00:37.920 --> 00:00:40.860
+ou então utilizar aqui o próprio GitHub Actions.
+
+11
+00:00:40.860 --> 00:00:46.020
+A ideia não é nós focarmos na ferramenta, tá? É simplesmente nós entendermos a lógica. Afinal de contas
+
+12
+00:00:46.020 --> 00:00:47.880
+o que nós queremos é a execução
+
+13
+00:00:47.880 --> 00:00:50.100
+automatizada do nosso script
+
+14
+00:00:50.100 --> 00:00:51.980
+de build, de teste e
+
+15
+00:00:51.980 --> 00:00:53.800
+de implantação. Então vamos lá.
+
+16
+00:00:53.860 --> 00:00:55.440
+O primeiro passo é garantir que
+
+17
+00:00:55.440 --> 00:00:57.240
+GitHub Actions esteja
+
+18
+00:00:57.240 --> 00:00:59.820
+habilitado para o seu repositório.
+
+19
+00:00:59.940 --> 00:01:01.700
+Então navegue até configurações,
+
+20
+00:01:02.320 --> 00:01:03.300
+até Actions,
+
+21
+00:01:03.560 --> 00:01:06.720
+aqui nas configurações gerais,
+
+22
+00:01:07.300 --> 00:01:10.000
+garanta que a primeira opção aqui esteja habilitada, tá?
+
+23
+00:01:10.460 --> 00:01:15.800
+Agora nós vamos navegar até actions, eu já criei uma branch para nós utilizarmos aqui,
+
+24
+00:01:16.160 --> 00:01:18.400
+então não preciso criar aqui uma branch para isso.
+
+25
+00:01:18.940 --> 00:01:25.760
+Eu vou pesquisar por .NET e nós vamos escolher esse primeiro template, tá? Então o GitHub Actions oferece vários templates
+
+26
+00:01:25.760 --> 00:01:28.120
+com os
+
+27
+00:01:28.120 --> 00:01:29.780
+passos mais básicos
+
+28
+00:01:29.780 --> 00:01:31.940
+para cada linguagem, para cada tipo
+
+29
+00:01:31.940 --> 00:01:33.940
+de aplicação. Nós poderíamos aqui, por exemplo,
+
+30
+00:01:34.040 --> 00:01:35.980
+escolher um template que além de
+
+31
+00:01:35.980 --> 00:01:38.220
+fazer o build, já também possui
+
+32
+00:01:38.220 --> 00:01:39.940
+os steps para realizar a
+
+33
+00:01:39.940 --> 00:01:42.260
+implantação em um Azure Web App
+
+34
+00:01:42.260 --> 00:01:44.000
+ou então em um Azure Functions, tá?
+
+35
+00:01:44.380 --> 00:01:49.500
+Então vale a pena conferir esses templates, porque com certeza eles vão economizar o seu tempo
+
+36
+00:01:49.500 --> 00:01:51.020
+no momento de criar o seu workflow.
+
+37
+00:01:51.880 --> 00:01:54.860
+Eu vou escolher aqui o mais básico, o template mais simples deles,
+
+38
+00:01:56.380 --> 00:02:00.720
+e nós teremos os seguintes passos aqui no nosso workflow.
+
+39
+00:02:00.840 --> 00:02:03.300
+Vamos dar uma olhada primeiro aqui nos nossos jobs, tá?
+
+40
+00:02:03.820 --> 00:02:07.660
+Os jobs, eles são executados de forma paralela, então nós podemos ter vários jobs
+
+41
+00:02:07.660 --> 00:02:12.800
+que são executados ali paralelamente. No nosso caso, nós não temos vários jobs,
+
+42
+00:02:12.920 --> 00:02:16.060
+nós temos somente o job de build aqui, o que é a nossa intenção.
+
+43
+00:02:16.620 --> 00:02:21.120
+Nós especificamos a máquina onde o nosso workflow será executado,
+
+44
+00:02:21.120 --> 00:02:28.320
+no nosso caso aqui o Ubuntu Latest, tá? Esse daqui é o nosso agente, e nós temos por fim os nossos steps.
+
+45
+00:02:28.860 --> 00:02:31.180
+Primeiro nós vamos ter aqui o step de checkout,
+
+46
+00:02:31.860 --> 00:02:35.420
+que é simplesmente ali, vamos dizer, o download do código fonte desse repositório.
+
+47
+00:02:36.120 --> 00:02:38.380
+Nós vamos ter aqui o setup do .NET,
+
+48
+00:02:38.500 --> 00:02:42.660
+nesse caso ele especifica a versão 8.0.x, que nos atende,
+
+49
+00:02:42.660 --> 00:02:44.760
+então nós vamos manter aqui essa mesma versão.
+
+50
+00:02:46.360 --> 00:02:48.140
+Nós temos o passo aqui de restore
+
+51
+00:02:48.140 --> 00:02:50.180
+das dependências, depois de
+
+52
+00:02:50.180 --> 00:02:52.480
+build da solution e por fim dos testes.
+
+53
+00:02:52.980 --> 00:02:54.380
+Então para a maioria dos repositórios,
+
+54
+00:02:54.640 --> 00:02:56.440
+para a maioria dos projetos .NET,
+
+55
+00:02:57.040 --> 00:02:58.140
+esses comandos aqui são
+
+56
+00:02:58.140 --> 00:03:00.360
+suficientes para nós fazermos o build
+
+57
+00:03:00.360 --> 00:03:01.820
+e o teste do projeto.
+
+58
+00:03:02.180 --> 00:03:03.980
+Mas eu vou precisar realizar
+
+59
+00:03:03.980 --> 00:03:05.560
+algumas alterações,
+
+60
+00:03:09.540 --> 00:03:09.660
+uma vez que nesse repositório eu criei uma subpasta,
+
+61
+00:03:12.240 --> 00:03:12.340
+o meu projeto não está na pasta raiz,
+
+62
+00:03:14.280 --> 00:03:14.380
+então eu vou precisar fazer essas alterações,
+
+63
+00:03:17.840 --> 00:03:20.400
+e além disso eu vou também executar o .NET Striker para nós executarmos os nossos testes mutantes.
+
+64
+00:03:20.760 --> 00:03:23.280
+Então deixa eu pegar aqui o código para nós não perdermos tempo,
+
+65
+00:03:23.280 --> 00:03:25.740
+e eu vou fazer a substituição do restore para baixo. Então deixa eu pegar aqui o código para nós não perdermos tempo e eu vou fazer a substituição do restore
+
+66
+00:03:25.740 --> 00:03:27.360
+para baixo. Então
+
+67
+00:03:27.360 --> 00:03:29.980
+aqui nós temos os mesmos comandos, porém agora
+
+68
+00:03:29.980 --> 00:03:31.620
+apontando para o diretório correto.
+
+69
+00:03:32.020 --> 00:03:34.260
+Restore, build, teste,
+
+70
+00:03:34.640 --> 00:03:36.040
+a instalação do Striker,
+
+71
+00:03:36.200 --> 00:03:37.620
+então nós executamos aqui .NET
+
+72
+00:03:37.620 --> 00:03:39.620
+to install, menos G, de forma global,
+
+73
+00:03:40.180 --> 00:03:41.480
+então .NET Striker.
+
+74
+00:03:41.900 --> 00:03:47.920
+E por fim nós executamos o comando .NET Striker. E por fim nós executamos o comando .NET Striker, que de fato fará a execução dos testes mutantes.
+
+75
+00:03:48.520 --> 00:03:51.640
+E nós poderíamos aqui no final ter aqui o nosso deploy, né?
+
+76
+00:03:51.740 --> 00:03:54.260
+Já que nós estamos simulando um workflow na vida real.
+
+77
+00:03:54.400 --> 00:03:59.060
+Então vamos criar aqui um novo step, que eu vou chamar de deploy.
+
+78
+00:03:59.840 --> 00:04:02.400
+E vou executar aqui simplesmente um echo, tá?
+
+79
+00:04:02.400 --> 00:04:06.000
+Só para nós termos esse stage aqui de deploy
+
+80
+00:04:06.000 --> 00:04:08.100
+que vai simplesmente mostrar
+
+81
+00:04:08.100 --> 00:04:09.900
+ou que vai simplesmente fazer o log aqui
+
+82
+00:04:09.900 --> 00:04:12.280
+e escrever deploy. E perfeito.
+
+83
+00:04:12.500 --> 00:04:13.520
+Esse daqui é o nosso workflow.
+
+84
+00:04:13.740 --> 00:04:15.940
+Agora para nós finalizarmos, vamos dar uma olhada aqui
+
+85
+00:04:15.940 --> 00:04:18.120
+nessa parte de cima, onde ele especifica
+
+86
+00:04:18.120 --> 00:04:20.040
+um nome para o nosso workflow, poderia
+
+87
+00:04:20.040 --> 00:04:22.280
+ser qualquer nome, e ele especifica
+
+88
+00:04:22.280 --> 00:04:24.020
+também as triggers. Aqui nós
+
+89
+00:04:24.020 --> 00:04:25.820
+estamos dizendo que sempre que
+
+90
+00:04:25.820 --> 00:04:33.380
+houver um push nessa Brent nós vamos executar a workflow ou então sempre que houver um por request
+
+91
+00:04:33.380 --> 00:04:39.020
+aberto a partir dessa frente nós também vamos executar esse workflow nós poderíamos também
+
+92
+00:04:39.020 --> 00:04:47.320
+configurar aqui a execução manual colocar outras brent e assim por diante mas isso aqui já nos atende vamos lá nós
+
+93
+00:04:47.320 --> 00:04:52.240
+vamos aqui salvar o nosso arquivo nosso arquivo e meu com esse mesmo nome tá não vou alterar vou
+
+94
+00:04:52.240 --> 00:04:58.060
+deixar aqui as informações já que vieram por padrão vou fazer o comitê direto nessa brent
+
+95
+00:04:58.060 --> 00:05:07.180
+salvando e agora nós vamos verificar se de fato o o nosso workflow será executado com sucesso, tá?
+
+96
+00:05:07.860 --> 00:05:11.460
+Deixa eu só verificar aqui se eu criei a minha brand corretamente.
+
+97
+00:05:12.600 --> 00:05:13.500
+Aparentemente sim.
+
+98
+00:05:13.900 --> 00:05:15.520
+Vamos voltar aqui para a nossa action.
+
+99
+00:05:16.560 --> 00:05:17.160
+Actions.
+
+100
+00:05:17.160 --> 00:05:23.800
+E beleza, nós vamos aguardar aqui que todos os nossos stages sejam executados.
+
+101
+00:05:25.040 --> 00:05:26.500
+Bom, pessoal, execução finalizada
+
+102
+00:05:26.500 --> 00:05:28.820
+e observe que nós temos aqui um status de erro,
+
+103
+00:05:28.940 --> 00:05:30.420
+tá? Isso porque
+
+104
+00:05:30.420 --> 00:05:32.440
+nós tivemos um problema na execução do
+
+105
+00:05:32.440 --> 00:05:34.420
+.NET Striker. Os nossos testes
+
+106
+00:05:34.420 --> 00:05:36.400
+passaram com sucesso, nós instalamos aqui o
+
+107
+00:05:36.400 --> 00:05:38.400
+Striker sem nenhum problema, porém na
+
+108
+00:05:38.400 --> 00:05:40.340
+execução nós tivemos um erro, porque nós
+
+109
+00:05:40.340 --> 00:05:42.800
+definimos um threshold de 80%,
+
+110
+00:05:42.800 --> 00:05:44.320
+porém o score que nós
+
+111
+00:05:44.320 --> 00:05:48.120
+atingimos foi de 79.07%.
+
+112
+00:05:48.120 --> 00:05:51.700
+E aí observe que nós não executamos aqui o stage de deploy.
+
+113
+00:05:52.500 --> 00:05:57.900
+Então nós garantimos que nós não vamos subir para a produção algo que ou falhou aqui nos testes,
+
+114
+00:05:57.920 --> 00:06:01.500
+ou então não atingiu os padrões de qualidade que nós definimos.
+
+115
+00:06:01.500 --> 00:06:09.460
+Nós podemos rodar aqui uma ferramenta de análise estática do nosso código, nós poderíamos também colocar aqui um stage para
+
+116
+00:06:09.460 --> 00:06:14.400
+executar os testes automatizados criados pelo QA, enfim, nós poderíamos colocar
+
+117
+00:06:14.400 --> 00:06:19.420
+tudo aquilo que garante que nós vamos subir aqui para a produção somente
+
+118
+00:06:19.420 --> 00:06:23.240
+quando nós temos a nossa aplicação funcional de acordo com os requisitos
+
+119
+00:06:23.240 --> 00:06:25.140
+que nós estabelecemos, tá?
+
+120
+00:06:28.800 --> 00:06:28.900
+Então a ideia é essa, é que a gente não tenha mais processos manuais,
+
+121
+00:06:31.080 --> 00:06:31.560
+que a gente não faça o deploy de forma manual,
+
+122
+00:06:34.080 --> 00:06:34.780
+para que a gente não tenha o caso de subir para a produção,
+
+123
+00:06:37.300 --> 00:06:37.840
+por exemplo, uma aplicação que possui testes falhando,
+
+124
+00:06:42.960 --> 00:06:43.620
+que possui mutantes aqui que podem indicar bugs na nossa aplicação, beleza?
+
+125
+00:06:45.720 --> 00:06:46.300
+Eu espero que você tenha gostado, que você tenha aprendido.
+
+126
+00:06:48.680 --> 00:06:50.260
+Se você quiser testar aí, você pode alterar o threshold aqui para um valor menor
+
+127
+00:06:50.260 --> 00:06:52.540
+ou então matar esses mutantes
+
+128
+00:06:52.540 --> 00:06:54.460
+aqui que sobreviveram pra você verificar
+
+129
+00:06:54.460 --> 00:06:56.240
+que então, somente então
+
+130
+00:06:56.240 --> 00:06:58.240
+o nosso stage aqui de deploy
+
+131
+00:06:58.240 --> 00:06:59.020
+será executado.
+

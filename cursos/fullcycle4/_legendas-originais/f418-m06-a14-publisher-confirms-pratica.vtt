@@ -1,0 +1,750 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.300
+Nesta aula nós vamos ter a parte prática do Publisher Confirmes.
+
+2
+00:00:04.300 --> 00:00:10.340
+Eu vou usar o exemplo 15 Publisher Confirmes que tem esse arquivo de publisher.ts.
+
+3
+00:00:10.480 --> 00:00:13.380
+Eu só preciso do publicador, não preciso do consumidor.
+
+4
+00:00:13.500 --> 00:00:16.060
+Nós só vamos analisar essa parte.
+
+5
+00:00:16.180 --> 00:00:22.140
+Então eu quero trabalhar com aquele conceito que eu quero publicar algo muito importante
+
+6
+00:00:22.140 --> 00:00:24.940
+que eu tenho que garantir de fato que foi publicado.
+
+7
+00:00:25.040 --> 00:00:32.020
+Seria ali uma venda, então eu crio um tipo aqui de uma ordem com ID, nome do consumidor, itens total, data de criação.
+
+8
+00:00:33.000 --> 00:00:36.660
+E aí tem o mesmo código que nós já usamos aqui bastante no curso,
+
+9
+00:00:36.660 --> 00:00:42.140
+cria conexão, criou canal, está aqui o tipo da ordem e ela é publicada.
+
+10
+00:00:42.840 --> 00:00:48.100
+Então esse código que está aqui no momento não faz nenhuma confirmação,
+
+11
+00:00:48.180 --> 00:00:50.900
+não recebe nada, nós não temos garantia nenhuma.
+
+12
+00:00:53.160 --> 00:00:56.000
+Isso que nós precisamos ter em mente.
+
+13
+00:00:57.140 --> 00:00:57.440
+Ok.
+
+14
+00:00:59.680 --> 00:01:04.020
+O método publish devolve um boolean
+
+15
+00:01:04.020 --> 00:01:06.520
+e aqui chegou o momento de a gente falar disso,
+
+16
+00:01:06.740 --> 00:01:12.180
+porque eu posso pensar que, ah, está devolvendo um boolean, ele vai me falar se está publicado ou não,
+
+17
+00:01:12.280 --> 00:01:14.900
+não tem nenhuma relação direta com isso.
+
+18
+00:01:14.900 --> 00:01:21.480
+Na verdade, esse publish aqui, nós podemos colocar algo desse tipo,
+
+19
+00:01:21.640 --> 00:01:28.340
+ele vai garantir que a mensagem foi transferida através do canal.
+
+20
+00:01:28.880 --> 00:01:36.120
+Porque às vezes a gente pode estar publicando muitas mensagens e tudo tem um limite.
+
+21
+00:01:38.060 --> 00:01:42.900
+Então se ele não conseguiu processar isso e jogar no canal, ele devolve.
+
+22
+00:01:42.900 --> 00:01:48.260
+Mas a gente não tem nenhuma garantia que essa mensagem chegou no Reptmq ou que chegou
+
+23
+00:01:48.260 --> 00:01:52.300
+na Exchange, mas ela pode ser usada como uma das
+
+24
+00:01:52.300 --> 00:01:56.260
+verificações para garantir de fato que nós publicamos
+
+25
+00:01:56.880 --> 00:02:00.280
+ou não. Mas isso aqui não tem nenhuma relação com o
+
+26
+00:02:00.280 --> 00:02:03.800
+publish confirms. Beleza.
+
+27
+00:02:04.800 --> 00:02:08.400
+Vamos então fazer a primeira configuração
+
+28
+00:02:08.400 --> 00:02:11.960
+que é necessária para poder começar a trabalhar com esse modo, que é ativar o canal
+
+29
+00:02:11.960 --> 00:02:15.920
+de confirmação. Então aqui em cima
+
+30
+00:02:15.920 --> 00:02:19.200
+é só mudar para CreateConfirmChannel.
+
+31
+00:02:20.000 --> 00:02:23.980
+E ao analisar esse método aqui, nós podemos ver que é retornado a promessa
+
+32
+00:02:23.980 --> 00:02:25.400
+com o Confirm Channel,
+
+33
+00:02:25.400 --> 00:02:27.720
+que é apenas um tipo de canal.
+
+34
+00:02:28.060 --> 00:02:33.100
+Ele vai expor o método Publish, o Send to Kiwi, com o Callback,
+
+35
+00:02:33.380 --> 00:02:37.100
+essa diferença para o canal convencional,
+
+36
+00:02:37.600 --> 00:02:41.380
+e mais um método para poder esperar as confirmações.
+
+37
+00:02:41.920 --> 00:02:42.860
+Então, beleza.
+
+38
+00:02:44.200 --> 00:02:47.980
+O próximo ponto, nós já falamos disso também,
+
+39
+00:02:48.540 --> 00:02:51.460
+é publicar a mensagem com o modo
+
+40
+00:02:51.460 --> 00:02:54.880
+mandatório ou mandatory ativo.
+
+41
+00:02:56.000 --> 00:02:58.820
+Então, eu preciso chegar aqui no
+
+42
+00:02:58.820 --> 00:03:03.360
+eu estou aqui no quarto parâmetro
+
+43
+00:03:03.360 --> 00:03:07.320
+mandatory igual a true.
+
+44
+00:03:08.100 --> 00:03:11.880
+Então, esse mandatory igual a true
+
+45
+00:03:11.880 --> 00:03:16.820
+vai me permitir acessar esse callback,
+
+46
+00:03:16.900 --> 00:03:19.780
+no caso que eu estou usando o publish em vez do sent to killing.
+
+47
+00:03:20.380 --> 00:03:24.080
+Então, vou colocar aqui o publish,
+
+48
+00:03:24.200 --> 00:03:25.640
+que tem o erro e o ok. A gente pode colocar aqui, selish, que tem o erro e o OK.
+
+49
+00:03:26.420 --> 00:03:31.500
+A gente pode colocar aqui, se tiver erro, mostra o erro, se tiver OK, mostra o OK.
+
+50
+00:03:32.780 --> 00:03:42.760
+É aqui que nós recebemos esses dois sinais, ou o ACK ou o NACK.
+
+51
+00:03:42.900 --> 00:03:45.600
+NACK é a forma de pronunciar.
+
+52
+00:03:47.260 --> 00:03:49.800
+Então, se eu receber um ACK,
+
+53
+00:03:50.180 --> 00:03:53.080
+significa que a mensagem chegou no NACK Exchange.
+
+54
+00:03:53.340 --> 00:03:54.960
+Então, significa que ela chegou no WebStream Q.
+
+55
+00:03:55.700 --> 00:03:58.520
+Se eu receber um NACK, aconteceu um erro interno no nó,
+
+56
+00:03:58.960 --> 00:04:02.860
+alguma questão de fila mais específica.
+
+57
+00:04:03.220 --> 00:04:04.580
+Nós já falamos disso também.
+
+58
+00:04:05.680 --> 00:04:07.940
+E esse aqui é o modo do JavaScript de trabalhar.
+
+59
+00:04:08.440 --> 00:04:11.040
+JavaScript antes não tinha promessas.
+
+60
+00:04:11.540 --> 00:04:13.040
+Esse padrão veio depois.
+
+61
+00:04:13.500 --> 00:04:14.640
+Então era tudo callback.
+
+62
+00:04:14.880 --> 00:04:17.500
+A gente vai ter que melhorar isso aqui depois
+
+63
+00:04:17.500 --> 00:04:22.320
+para poder ter certeza que as coisas foram publicadas.
+
+64
+00:04:22.880 --> 00:04:29.000
+Mas como esse publish devolve um boolean e essa publicação pode demorar
+
+65
+00:04:29.000 --> 00:04:35.000
+um segundo, dois segundos, o programa poderia ser encerrado antes que a gente tivesse certeza.
+
+66
+00:04:35.000 --> 00:04:44.000
+Então por isso que eu posso passar aqui um await for confirms para poder esperar essa confirmação
+
+67
+00:04:44.000 --> 00:04:48.020
+e o meu programa não encerrar antes que isso seja feito.
+
+68
+00:04:48.140 --> 00:04:51.740
+Então, vamos lá. Eu vou executar aqui
+
+69
+00:04:51.740 --> 00:04:56.060
+o 15
+
+70
+00:04:56.060 --> 00:04:59.280
+confirms publisher.
+
+71
+00:05:04.580 --> 00:05:28.180
+A mensagem confirmada, esse ok aqui eu não recebo nenhuma variável, ou melhor, recebo a variável, mas eu não tenho nenhum dado, isso aqui é apenas um empty a gente pode saber se veio o erro ou se veio o ok, apenas pra poder diferenciar
+
+72
+00:05:28.180 --> 00:05:29.420
+no erro sim, nós podemos ter
+
+73
+00:05:29.420 --> 00:05:30.980
+acesso a alguma coisa
+
+74
+00:05:30.980 --> 00:05:33.840
+e olhe pro meu
+
+75
+00:05:33.840 --> 00:05:35.940
+optimq, eu publiquei na mq
+
+76
+00:05:35.940 --> 00:05:37.900
+direct, eu não tenho
+
+77
+00:05:37.900 --> 00:05:39.980
+nenhuma fila, e eu recebi
+
+78
+00:05:39.980 --> 00:05:41.620
+o acknowledgement
+
+79
+00:05:41.620 --> 00:05:44.800
+então
+
+80
+00:05:44.800 --> 00:05:45.820
+isso aqui não garante de fato que a minha mensagem o acknowledgement. Então,
+
+81
+00:05:48.420 --> 00:05:49.800
+isso aqui não garante de fato que a minha mensagem...
+
+82
+00:05:49.800 --> 00:05:52.520
+Garante a publicação, mas eu quero
+
+83
+00:05:52.520 --> 00:05:54.480
+garantir que chegue em uma fila,
+
+84
+00:05:54.540 --> 00:05:56.580
+senão não adianta nada. Então, por isso que a gente tem que tomar
+
+85
+00:05:56.580 --> 00:05:58.260
+o devido cuidado.
+
+86
+00:05:58.400 --> 00:05:59.500
+Então, como é callback,
+
+87
+00:06:00.660 --> 00:06:02.600
+tem que usar
+
+88
+00:06:02.600 --> 00:06:04.400
+esse await for confirms pra gente
+
+89
+00:06:04.400 --> 00:06:06.480
+poder ter essa certeza.
+
+90
+00:06:07.760 --> 00:06:07.860
+Tá.
+
+91
+00:06:08.740 --> 00:06:12.040
+Então, aqui é a nossa primeira...
+
+92
+00:06:13.040 --> 00:06:14.180
+o nosso primeiro teste.
+
+93
+00:06:14.460 --> 00:06:16.060
+Eu não vou simular aqui um erro,
+
+94
+00:06:16.120 --> 00:06:18.000
+daria para poder fazer algumas configurações
+
+95
+00:06:18.000 --> 00:06:19.020
+e brincar com ele,
+
+96
+00:06:19.080 --> 00:06:20.980
+mas aí seria o negative acknowledgement.
+
+97
+00:06:21.980 --> 00:06:27.980
+Mas agora, como que eu faço para poder receber um resultado negativo do
+
+98
+00:06:27.980 --> 00:06:32.080
+ReptMQ que a mensagem não foi roteada? Antes de fazer
+
+99
+00:06:32.080 --> 00:06:35.760
+a publicação, vou chamar channel on,
+
+100
+00:06:36.140 --> 00:06:38.180
+que eu posso me inscrever em eventos,
+
+101
+00:06:40.080 --> 00:06:44.380
+return. E nesse evento eu recebo a mensagem
+
+102
+00:06:44.380 --> 00:06:47.980
+com o problema que aconteceu. Então, vamos fazer aqui um console.log nessa
+
+103
+00:06:47.980 --> 00:06:51.900
+mensagem. Também é um callback que está sendo
+
+104
+00:06:51.900 --> 00:06:55.500
+recebido aqui. Então, é só salvar mais uma vez
+
+105
+00:06:55.500 --> 00:07:00.260
+que ele retornou o problema.
+
+106
+00:07:00.460 --> 00:07:02.060
+Então, tem o message.returned.
+
+107
+00:07:03.260 --> 00:07:06.100
+É uma mensagem padronizada do ReptMQ,
+
+108
+00:07:06.100 --> 00:07:09.200
+como aquela que nós publicamos na fila.
+
+109
+00:07:09.200 --> 00:07:14.000
+Então, dentro dela vem o erro que aconteceu em fields com o replyCode,
+
+110
+00:07:14.000 --> 00:07:19.000
+o código da resposta 312, como se fosse um status code.
+
+111
+00:07:19.000 --> 00:07:22.000
+O texto é noRoute, porque ela não foi roteada.
+
+112
+00:07:22.000 --> 00:07:26.180
+Tem a exchange que foi publicada e qual é a routing key,
+
+113
+00:07:26.260 --> 00:07:27.800
+exatamente porque eu não tenho
+
+114
+00:07:27.800 --> 00:07:29.780
+nenhuma fila
+
+115
+00:07:29.780 --> 00:07:32.080
+ligada a isso. E aqui
+
+116
+00:07:32.080 --> 00:07:34.120
+eu tenho outras propriedades que poderiam
+
+117
+00:07:34.120 --> 00:07:36.220
+acabar chegando. Mas, olha só,
+
+118
+00:07:36.840 --> 00:07:38.020
+o message confirmed
+
+119
+00:07:38.020 --> 00:07:38.740
+chegou
+
+120
+00:07:38.740 --> 00:07:42.080
+e ele veio depois, como eu tinha
+
+121
+00:07:42.080 --> 00:07:44.120
+falado. Então, você tem o erro com o return
+
+122
+00:07:44.120 --> 00:07:46.840
+e o return vem primeiro, o a que vem depois.
+
+123
+00:07:47.940 --> 00:07:50.100
+Ele retornou que foi publicado.
+
+124
+00:07:50.380 --> 00:07:52.060
+O problema é de roteamento.
+
+125
+00:07:54.400 --> 00:07:58.700
+Então, nós temos que, na verdade, por conta da questão do JavaScript,
+
+126
+00:07:59.400 --> 00:08:02.300
+resolver esses callbacks, que é um pouco chato de trabalhar,
+
+127
+00:08:02.300 --> 00:08:07.440
+justamente porque a função é executada depois
+
+128
+00:08:07.440 --> 00:08:11.920
+e ela fica já aqui na linha que eu programei ela.
+
+129
+00:08:13.080 --> 00:08:15.420
+Dá para a gente poder mudar isso aqui tudo para promessa
+
+130
+00:08:15.420 --> 00:08:18.260
+e fica bem melhor.
+
+131
+00:08:20.020 --> 00:08:24.040
+Agora, vamos fazer aqui a configuração. Vou criar uma fila
+
+132
+00:08:24.040 --> 00:08:35.760
+de teste e fazer o bind dela com a mkdirect e a routing key é order.created.
+
+133
+00:08:35.760 --> 00:08:38.760
+Então, agora, quando ele publicar...
+
+134
+00:08:51.660 --> 00:08:59.660
+Ele deu message confirmed, então agora nós devemos ter a mensagem aqui. Então não veio, se não tinha vindo o console.log do return e não tem, então a mensagem foi publicada.
+
+135
+00:09:02.680 --> 00:09:09.600
+Então é assim que a gente faz essa primeira etapa, são essas duas configurações.
+
+136
+00:09:09.600 --> 00:09:26.120
+Agora, perceba que essa configuração, a qual nós fizemos aqui, ela tem um problema, e na verdade esse problema é pra
+
+137
+00:09:26.120 --> 00:09:28.760
+todas as stacks
+
+138
+00:09:28.760 --> 00:09:30.900
+independente da linguagem que você está
+
+139
+00:09:30.900 --> 00:09:34.400
+porque a gente coloca aqui pra poder esperar
+
+140
+00:09:34.400 --> 00:09:35.680
+uma confirmação
+
+141
+00:09:35.680 --> 00:09:38.400
+e se o
+
+142
+00:09:38.400 --> 00:09:40.940
+raptmq no momento que ele foi confirmar
+
+143
+00:09:40.940 --> 00:09:42.280
+ele falha
+
+144
+00:09:42.280 --> 00:09:44.400
+a gente fica aqui esperando
+
+145
+00:09:44.400 --> 00:09:46.020
+e não podemos ficar esperando eternamente foi confirmar, ele falha. A gente fica aqui esperando, né?
+
+146
+00:09:48.440 --> 00:09:48.600
+E não podemos ficar esperando eternamente,
+
+147
+00:09:53.120 --> 00:09:54.780
+ainda mais se eu estiver no processo de vendas ali para poder retornar a resposta para o usuário.
+
+148
+00:09:55.280 --> 00:09:57.960
+Então, independente de qual stack,
+
+149
+00:09:58.040 --> 00:09:59.700
+a gente tem que configurar um timeout.
+
+150
+00:09:59.700 --> 00:10:03.860
+Não dá para poder ficar esperando eternamente,
+
+151
+00:10:03.860 --> 00:10:05.780
+Não dá para poder ficar esperando eternamente.
+
+152
+00:10:10.240 --> 00:10:10.340
+Mas não significa que às vezes eu não recebi a mensagem,
+
+153
+00:10:15.820 --> 00:10:16.600
+porque o ReptimeQ pode ter armazenado a mensagem corretamente,
+
+154
+00:10:20.920 --> 00:10:22.080
+mas ele falhou ali na hora de enviar a confirmação.
+
+155
+00:10:27.920 --> 00:10:31.220
+Então, como nós não recebemos essa confirmação se eu usar um timeout aqui do lado do produtor, eu posso considerar que não foi publicado essa mensagem
+
+156
+00:10:31.220 --> 00:10:35.660
+e posso querer publicá-la novamente. Então, eu teria
+
+157
+00:10:35.660 --> 00:10:40.180
+mensagem duplicada na fila. Isso é um
+
+158
+00:10:40.180 --> 00:10:44.020
+cenário muito comum. Nós temos que
+
+159
+00:10:44.020 --> 00:10:49.040
+saber trabalhar com um conceito nesse contexto aqui de comunicação assíncrona.
+
+160
+00:10:49.120 --> 00:10:50.340
+Não é só por causa desse caso, não.
+
+161
+00:10:51.080 --> 00:10:57.080
+A mensagem pode chegar duplicada também, porque o ReptMQ envia para o consumidor duplicado.
+
+162
+00:10:57.200 --> 00:10:58.540
+Isso acontece com outras ferramentas também.
+
+163
+00:10:58.660 --> 00:11:00.380
+Nós temos que trabalhar com idepotência.
+
+164
+00:11:00.380 --> 00:11:08.260
+Porque a capacidade de processar essa venda um milhão de vezes, ela só vai ser processada uma vez.
+
+165
+00:11:09.480 --> 00:11:13.860
+Então a gente já tem que lidar com esse cenário de qualquer forma.
+
+166
+00:11:14.300 --> 00:11:16.420
+Mas nós temos que ter consciência dele.
+
+167
+00:11:17.360 --> 00:11:26.580
+Aqui na parte da especificação do protocolo AMQP091, que nós já conversamos durante o curso na GitHub do Raptime Q.
+
+168
+00:11:27.580 --> 00:11:31.220
+Em Docs, nós podemos ver todos os erros que podem acontecer.
+
+169
+00:11:32.160 --> 00:11:37.000
+Então, aqui na parte da referência do protocolo,
+
+170
+00:11:37.740 --> 00:11:40.400
+aí a gente pode descer até quase o final.
+
+171
+00:11:44.380 --> 00:11:50.280
+Nós vamos ver uma lista de status codes, que ele vai chamar de
+
+172
+00:11:50.280 --> 00:11:56.560
+reply code.
+
+173
+00:11:56.560 --> 00:11:58.900
+São os erros que podem acontecer.
+
+174
+00:11:58.900 --> 00:12:02.640
+Então o 312 é o noRoute, ele vai retornar
+
+175
+00:12:02.640 --> 00:12:12.400
+com o basicReturn. Quando a mensagem tem o modo mandatório, se não, não retorna, é que a mensagem não pode ser
+
+176
+00:12:12.400 --> 00:12:26.940
+roteada, entregue para nenhuma fila, então ela vai acabar se perdendo. Nem todos esses status codes aqui são eles são retornados
+
+177
+00:12:26.940 --> 00:12:31.120
+ali no basic return, mas são erros que acontecem com o
+
+178
+00:12:31.120 --> 00:12:34.740
+reptime kill, então nós podemos usar isso aqui como referência
+
+179
+00:12:34.740 --> 00:12:37.220
+também fica aí registrado
+
+180
+00:12:37.220 --> 00:12:43.140
+na aula. Na próxima aula, eu quero mostrar
+
+181
+00:12:43.140 --> 00:12:46.200
+na verdade a implementação disso aqui,
+
+182
+00:12:46.200 --> 00:12:49.480
+não dessa forma que é apenas um exemplo para a gente poder ver como funciona,
+
+183
+00:12:49.600 --> 00:12:53.280
+mas como seria de fato para valer no caso do JavaScript.
+
+184
+00:12:54.520 --> 00:12:58.920
+E eu quero mostrar também um pouco de outras stacks que a abordagem é um pouco diferente,
+
+185
+00:12:59.080 --> 00:13:02.500
+justamente porque nós não vamos ter esses callbacks.
+
+186
+00:13:02.500 --> 00:13:04.140
+nós não vamos ter esses callbacks.
+
+187
+00:13:10.960 --> 00:13:15.220
+Então, aí você já fica entendido de como trabalhar com qualquer stack que você vai fazer aí, o seu publisher confirms com o WrappedMQ.
+

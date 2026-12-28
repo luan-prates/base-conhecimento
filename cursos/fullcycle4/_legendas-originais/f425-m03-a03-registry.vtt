@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:05.290
+Fala galera, tudo bom? Agora a gente vai falar sobre o Registry. O que é o Registry?
+
+2
+00:00:05.750 --> 00:00:10.130
+Depois que a gente foi lá e fez o nosso build da nossa imagem,
+
+3
+00:00:10.330 --> 00:00:12.870
+a gente ainda está executando ela no local.
+
+4
+00:00:13.010 --> 00:00:16.550
+A gente não entregou essa imagem em nenhum lugar,
+
+5
+00:00:16.710 --> 00:00:19.450
+ou seja, ela ainda está lá dentro da nossa pipeline.
+
+6
+00:00:20.790 --> 00:00:22.230
+E o que é o Registry?
+
+7
+00:00:22.450 --> 00:00:27.170
+O Registry é assim como a gente tem o nosso repositório para o código fonte,
+
+8
+00:00:27.500 --> 00:00:28.700
+a gente tem o Registry,
+
+9
+00:00:28.780 --> 00:00:32.440
+que é onde a gente guarda as nossas imagens. E para que ele serve?
+
+10
+00:00:32.600 --> 00:00:36.700
+Ele serve para guardar as nossas imagens. Bom, se vocês lembrarem,
+
+11
+00:00:36.780 --> 00:00:43.560
+lá no nosso arquivo Dockerfile, a gente sempre declara um FROM de uma imagem base.
+
+12
+00:00:43.860 --> 00:00:46.540
+Essa imagem base está armazenada em algum lugar.
+
+13
+00:00:46.660 --> 00:00:50.020
+E é assim que a gente vai fazer aqui na nossa aplicação.
+
+14
+00:00:50.140 --> 00:00:56.320
+O Registry vai ser a ponte entre o nosso CI, que é o nosso Continuous Integration,
+
+15
+00:00:57.100 --> 00:01:02.160
+com o Continuous Deployment, ou Continuous Delivery. Por quê? O que ele vai fazer?
+
+16
+00:01:02.300 --> 00:01:07.920
+Ele serve como uma ponte. Ele é o que liga o nosso build com o nosso deploy.
+
+17
+00:01:08.380 --> 00:01:12.440
+Então, depois que a gente faz o build através da nossa pipeline,
+
+18
+00:01:12.820 --> 00:01:17.660
+essa imagem está pronta para ela ser depois deployada no nosso servidor.
+
+19
+00:01:17.940 --> 00:01:20.880
+Mas como que o nosso Kubernetes...
+
+20
+00:01:21.470 --> 00:01:24.450
+Ou como o nosso servidor vai acessar essa imagem para fazer o deploy?
+
+21
+00:01:24.630 --> 00:01:27.750
+É aí que entra o nosso registry.
+
+22
+00:01:28.030 --> 00:01:30.650
+É o local onde moram as nossas imagens.
+
+23
+00:01:30.770 --> 00:01:33.570
+É de lá que as nossas etapas mais para frente
+
+24
+00:01:33.570 --> 00:01:36.890
+vão puxar as nossas imagens para fazer o deploy.
+
+25
+00:01:37.510 --> 00:01:42.410
+Bom, e aqui a gente tem uma imagem explicando como está o nosso fluxo.
+
+26
+00:01:42.610 --> 00:01:44.770
+Então, a gente criou o nosso Dockerfile,
+
+27
+00:01:44.910 --> 00:01:50.630
+onde ele faz o build, gera a imagem e a gente consegue executar essa imagem local.
+
+28
+00:01:51.290 --> 00:01:55.310
+Como a gente mostrou na nossa demo anterior, onde ela criou um container.
+
+29
+00:01:55.870 --> 00:02:00.750
+Só que se a gente só faz isso, ela está pronta para executar só na nossa máquina.
+
+30
+00:02:00.850 --> 00:02:04.910
+Ela ainda não está acessível para a gente fazer o deploy. Então o que acontece?
+
+31
+00:02:05.310 --> 00:02:09.110
+Quando a gente faz o build da nossa imagem, quando a gente cria a nossa imagem,
+
+32
+00:02:09.230 --> 00:02:12.590
+a gente pega e faz um push para esse registro,
+
+33
+00:02:12.590 --> 00:02:14.790
+que é lá o nosso repositório de imagens.
+
+34
+00:02:14.990 --> 00:02:19.420
+Existem vários no mercado que a gente vai falar. Daqui a pouquinho. Então,
+
+35
+00:02:19.520 --> 00:02:21.980
+a gente salva essa imagem lá no nosso registro e
+
+36
+00:02:21.980 --> 00:02:26.780
+essa imagem fica acessível no nosso próximo passo lá de deploy,
+
+37
+00:02:26.920 --> 00:02:28.820
+o nosso Kubernetes ir lá,
+
+38
+00:02:28.840 --> 00:02:32.960
+pegar essa imagem e poder fazer o deploy dentro do nosso servidor.
+
+39
+00:02:33.140 --> 00:02:37.950
+E mais de um benefício, né, é que essa imagem sempre vai estar versionada. Ou seja,
+
+40
+00:02:38.070 --> 00:02:42.490
+a gente pode colocar uma versão de aplicação e disponibilizar em alguns servidores.
+
+41
+00:02:42.670 --> 00:02:46.530
+Isso é muito bom quando a gente precisa fazer alguns testes de versão,
+
+42
+00:02:46.870 --> 00:02:49.630
+liberar versão para um público específico. Então,
+
+43
+00:02:49.630 --> 00:02:53.230
+a gente pode permitir que algumas máquinas estejam acessíveis
+
+44
+00:02:53.230 --> 00:02:56.630
+e direcionar o acesso para essas máquinas. Então,
+
+45
+00:02:56.710 --> 00:03:00.790
+esse aqui é o resumo de como funciona essa nossa arquitetura.
+
+46
+00:03:00.870 --> 00:03:05.950
+E aqui nessa imagem está o resumo de como funciona esse fluxo de comunicação.
+
+47
+00:03:06.360 --> 00:03:10.140
+Bom, e a gente tem diferentes tipos de Docker Registry, né? E aqui, né,
+
+48
+00:03:10.160 --> 00:03:14.180
+a gente tem os serviços públicos hospedados na nuvem.
+
+49
+00:03:14.240 --> 00:03:16.920
+Isso são empresas que disponibilizam, né,
+
+50
+00:03:16.960 --> 00:03:21.720
+esse registry para salvar as imagens lá.
+
+51
+00:03:21.720 --> 00:03:24.520
+E se conectar com outras plataformas na nuvem.
+
+52
+00:03:24.620 --> 00:03:27.920
+A gente também tem os próprios provedores de cloud,
+
+53
+00:03:28.040 --> 00:03:30.500
+eles têm as ferramentas deles. Por exemplo,
+
+54
+00:03:30.560 --> 00:03:34.860
+a Amazon tem o Amazon Elastic Container Registry. O famoso ECR,
+
+55
+00:03:35.080 --> 00:03:39.860
+é lá que ficam salvas as imagens do Docker para serem utilizadas dentro do contexto,
+
+56
+00:03:40.080 --> 00:03:46.280
+dentro da conta AWS. O Google também tem o próprio registro de artefatos dele.
+
+57
+00:03:46.480 --> 00:03:48.160
+Bom, tem o serviço do Google,
+
+58
+00:03:48.360 --> 00:03:50.920
+o do Google é o Registro de Artefatos do Google,
+
+59
+00:03:51.020 --> 00:03:54.700
+o GAR. A Microsoft, através da Azure,
+
+60
+00:03:54.800 --> 00:04:00.260
+também tem o serviço dela, que é o Registro de Containers do Azure, que é o ACR.
+
+61
+00:04:00.970 --> 00:04:03.550
+A gente tem também o Registro de Containers do GitLab,
+
+62
+00:04:03.590 --> 00:04:07.450
+que é já totalmente integrado com a plataforma deles de CI e CD.
+
+63
+00:04:07.890 --> 00:04:11.750
+A gente também tem alguns registros privados, hospedados,
+
+64
+00:04:11.810 --> 00:04:15.850
+que é quando as empresas precisam criar o próprio registro
+
+65
+00:04:15.850 --> 00:04:18.830
+de imagens Docker deles para não estar acessível ao público,
+
+66
+00:04:19.050 --> 00:04:22.590
+para não estar acessível na internet como um todo.
+
+67
+00:04:23.150 --> 00:04:29.870
+Bom, isso também a gente tem um serviço local do Docker, que é o Docker Registry,
+
+68
+00:04:30.300 --> 00:04:33.900
+que a gente consegue executar local onde a
+
+69
+00:04:33.900 --> 00:04:37.720
+gente cria, né, esse registro de imagens local e todas as
+
+70
+00:04:37.720 --> 00:04:41.520
+imagens que a gente vai criando, a gente vai colocando lá. A
+
+71
+00:04:41.520 --> 00:04:43.740
+gente também tem um hardware que é um serviço de código
+
+72
+00:04:43.740 --> 00:04:48.840
+aberto, onde ele tem uma camada boa de segurança e validação
+
+73
+00:04:48.840 --> 00:04:53.220
+de vulnerabilidade e um controle de acesso baseado nas funções. E
+
+74
+00:04:53.220 --> 00:04:57.980
+o hardware é a base do GitHub Container Registry, ou seja,
+
+75
+00:04:57.980 --> 00:05:01.640
+ele foi o GitHub que criou o projeto dele com base no hardware.
+
+76
+00:05:01.820 --> 00:05:04.560
+Esse do GitHub é totalmente
+
+77
+00:05:04.560 --> 00:05:08.860
+integrado com o GitHub Actions,
+
+78
+00:05:08.900 --> 00:05:10.580
+que foi o que a gente falou no nosso curso.
+
+79
+00:05:10.760 --> 00:05:13.580
+A gente poderia utilizar aqui nos próximos passos
+
+80
+00:05:13.580 --> 00:05:17.360
+esse registry para salvar as nossas imagens,
+
+81
+00:05:17.400 --> 00:05:21.460
+mas aqui no nosso treinamento a gente vai utilizar o Docker Hub.
+
+82
+00:05:21.980 --> 00:05:25.740
+que a gente vai usar além do serviço de registrar as imagens,
+
+83
+00:05:25.820 --> 00:05:29.280
+a gente vai usar outras capacidades que têm no Docker Hub,
+
+84
+00:05:29.420 --> 00:05:31.920
+como, por exemplo, o Build in Cloud,
+
+85
+00:05:32.140 --> 00:05:35.200
+onde a gente consegue ter uma performance melhor,
+
+86
+00:05:35.200 --> 00:05:38.220
+tirando da nossa máquina local o build,
+
+87
+00:05:38.360 --> 00:05:42.960
+tirando no GitHub Actions e colocando diretamente no servidor Docker. Bom,
+
+88
+00:05:43.040 --> 00:05:46.760
+e aqui a gente também tem o Docker Hub. E aqui um lembrete,
+
+89
+00:05:46.880 --> 00:05:52.230
+todo o Docker Hub é um registro. Mas nem todo registro é um Docker Hub.
+
+90
+00:05:52.290 --> 00:05:54.430
+Como a gente já viu aqui no nosso exemplo,
+
+91
+00:05:54.570 --> 00:06:00.030
+a gente tem diversos tipos de registro, mas nem todos são um Docker Hub.
+
+92
+00:06:00.130 --> 00:06:03.710
+Porque o Docker Hub é exclusivo da empresa Docker.
+
+93
+00:06:03.870 --> 00:06:09.890
+Ele é a plataforma mais famosa, onde contém as principais imagens do mercado.
+
+94
+00:06:10.250 --> 00:06:15.530
+Lá é a nossa fonte, a principal fonte para a utilização de imagens.
+

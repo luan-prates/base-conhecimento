@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Nesta aula nós vamos ver o exemplo prático da Exchange Topic.
+
+2
+00:00:04.360 --> 00:00:08.940
+Eu acabei deixando um readme.markdown para poder entender todo o processo,
+
+3
+00:00:09.060 --> 00:00:12.380
+exatamente o que nós vimos na aula anterior de teoria.
+
+4
+00:00:13.020 --> 00:00:18.980
+Nós vamos trabalhar com essas routing keys que está se fazendo analogia com eventos.
+
+5
+00:00:19.060 --> 00:00:24.700
+Então, a order criada, a order paga e o envio do pedido,
+
+6
+00:00:28.360 --> 00:00:28.460
+separado ainda mais sub-eventos, vamos dizer assim,
+
+7
+00:00:30.100 --> 00:00:31.200
+o econômico e o express.
+
+8
+00:00:34.020 --> 00:00:34.320
+E as filas que vão receber.
+
+9
+00:00:40.860 --> 00:00:41.040
+Então, o log de a fila que vai pegar todas as orders usa o símbolo hash,
+
+10
+00:00:43.340 --> 00:00:43.780
+que ele consegue pegar tudo que começa com order ponto.
+
+11
+00:00:49.740 --> 00:00:50.320
+Já a fila de NFA só quer a order paga, então a routing key order.paid.
+
+12
+00:00:53.880 --> 00:00:54.280
+Já o caso do e-mail, que nós falamos também na última aula,
+
+13
+00:00:57.400 --> 00:00:57.840
+ele pode usar essa anotação aqui dos dois asteriscos,
+
+14
+00:01:03.000 --> 00:01:04.100
+então caberia pegar esses dois tipos de eventos aqui também,
+
+15
+00:01:28.240 --> 00:01:32.200
+mas aí poderia usar o próprio hash, mas vai que daqui a pouco eu tenha aqui mais um ponto, vou colocar aqui mais um ponto XPTO, aí seria um evento mais específico, talvez eu não queira pegar isso, então colocando o hashing iria pegar tudo isso. Então dessa forma aqui eu pego exatamente quando tem três partes, ou melhor, começa com o order
+
+16
+00:01:32.200 --> 00:01:36.400
+e tem mais duas partes. Então também nós podemos ter esse entendimento.
+
+17
+00:01:37.540 --> 00:01:40.120
+Aqui está o cenário para onde vai
+
+18
+00:01:40.120 --> 00:01:44.280
+a mensagem para cada fila quando eu publico com a
+
+19
+00:01:44.280 --> 00:01:45.020
+routing key
+
+20
+00:01:45.020 --> 00:01:48.960
+e os arquivos específicos.
+
+21
+00:01:49.140 --> 00:01:53.580
+Então tem o arquivo de publicação, e aí eu quero levantar
+
+22
+00:01:53.580 --> 00:01:57.040
+aqui a bola para o exemplo que nós vimos na aula anterior,
+
+23
+00:01:57.320 --> 00:02:00.260
+que seriam aplicações diferentes fazendo a publicação.
+
+24
+00:02:00.260 --> 00:02:06.880
+Eu poderia ter arquivos diferentes aqui para publicar, mas isso não é necessário.
+
+25
+00:02:06.980 --> 00:02:10.840
+A gente precisa entender a didática aqui do exemplo.
+
+26
+00:02:11.040 --> 00:02:16.300
+Mas eu poderia ter ali a aplicação de pagamentos, a aplicação de order, a aplicação de shipping,
+
+27
+00:02:16.800 --> 00:02:21.920
+todas publicando no Web Team Q para outras aplicações poderem consumir.
+
+28
+00:02:21.920 --> 00:02:27.980
+Eu teria a aplicação de logs das orders, que faria alguma estatística,
+
+29
+00:02:28.440 --> 00:02:32.180
+a aplicação de NFE. Aqui, trabalhando um pouco
+
+30
+00:02:32.180 --> 00:02:36.060
+com o conceito de microserviços, a aplicação de envio de e-mails
+
+31
+00:02:36.060 --> 00:02:40.480
+e uma aplicação que loga tudo, enfim. Vamos levantar
+
+32
+00:02:40.480 --> 00:02:44.060
+todos os consumidores. Então, vou começar aqui pela ordem dos
+
+33
+00:02:44.060 --> 00:02:47.380
+arquivos mesmo. Então, vou começar pelo cat all consumer
+
+34
+00:02:47.380 --> 00:02:51.660
+ele vai criar a fila cat all
+
+35
+00:02:51.660 --> 00:02:54.660
+queue. Ok.
+
+36
+00:02:56.100 --> 00:02:59.500
+Depois a gente levanta para poder consumir, eu só quero que as mensagens
+
+37
+00:02:59.500 --> 00:03:02.460
+cheguem lá. Então tem o e-mail consumer
+
+38
+00:03:02.460 --> 00:03:07.380
+log all orders lá então tem um e mail consuma blog ao
+
+39
+00:03:07.380 --> 00:03:14.280
+odours consuma ea nf é consuma
+
+40
+00:03:15.120 --> 00:03:20.680
+pronto nós temos aqui
+
+41
+00:03:21.120 --> 00:03:25.960
+todas as filas vamos olhar o b bind de cada uma, então o cat all
+
+42
+00:03:25.960 --> 00:03:27.620
+ele tem aquele
+
+43
+00:03:27.620 --> 00:03:34.420
+hashing com a mqtopic, que é a própria
+
+44
+00:03:34.420 --> 00:03:37.380
+exchange topic
+
+45
+00:03:37.380 --> 00:03:43.600
+que é recomendada para uso se você não quiser criar uma nova, como nós já falamos aqui durante o curso.
+
+46
+00:03:44.380 --> 00:03:52.080
+Então, para e-mail, nós queremos pegar tudo que tem order.alguma coisa,
+
+47
+00:03:52.080 --> 00:03:59.500
+porque a gente quer pegar os eventos existentes ali, todos cabem para poder enviar o e-mail.
+
+48
+00:04:12.040 --> 00:04:13.040
+O login já quer pegar todos mesmo, porque aqui pode ter quantos pontos seguintes for, tudo que começa com o ponto order.
+
+49
+00:04:17.380 --> 00:04:19.080
+E o consumer de NFE que quer pegar quando está pago.
+
+50
+00:04:37.160 --> 00:04:48.900
+Então, essa aqui é a nossa configuração. Vamos fazer agora a execução do publisher, eu chamei assim o arquivo, ele vai publicar os eventos. Coloquei alguns eventos para serem publicados, atendente criação, pago e etc. Então vamos ver aqui como ficou. Olha que interessante. O catchall tem 4.
+
+51
+00:04:50.900 --> 00:04:59.480
+O de log all orders também tem 4, porque se eu tivesse outros eventos que fossem publicados na MQTópica,
+
+52
+00:04:59.560 --> 00:05:09.520
+aqui teria muito mais que o log all orders. Aqui bate. O e-mail que está pegando a order criada e apaga,
+
+53
+00:05:09.700 --> 00:05:14.540
+então são dois, e aqui no NFE Consumer a order paga.
+
+54
+00:05:15.840 --> 00:05:18.700
+A gente pode ver aqui.
+
+55
+00:05:21.340 --> 00:05:25.780
+Então a gente já faz esse roteamento mais flexível.
+
+56
+00:05:26.280 --> 00:05:29.300
+Como que se dá isso nas aplicações?
+
+57
+00:05:31.560 --> 00:05:33.440
+Vamos começar aqui pelo cat all.
+
+58
+00:05:34.840 --> 00:05:37.960
+É o mesmo que a gente já viu aqui durante o curso,
+
+59
+00:05:38.080 --> 00:05:41.660
+então está aqui a nossa exchange, o nome da fila e a binding key.
+
+60
+00:05:41.660 --> 00:05:48.120
+Então é só fazer o bind key, passando qual é a
+
+61
+00:05:48.120 --> 00:05:51.780
+routing key. A gente pode até colocar aqui routing key
+
+62
+00:05:51.780 --> 00:05:54.340
+ao invés de binding key, que não está errado também.
+
+63
+00:05:55.560 --> 00:06:00.220
+E-mail consumer, vou mudar aqui também para routing key.
+
+64
+00:06:01.000 --> 00:06:03.940
+Aí se passa também a dar a mesma história, a gente faz
+
+65
+00:06:03.940 --> 00:06:07.600
+o consume também. Eu estou usando o
+
+66
+00:06:07.600 --> 00:06:14.080
+eq manual, que as mensagens ali estão aguardando ser consumidas somente depois que fizer isso aqui,
+
+67
+00:06:14.080 --> 00:06:27.800
+que ele vai de fato remover da fila. Então, ok, aqui também já é o order.hashtag e aqui routingKey.
+
+68
+00:06:30.080 --> 00:06:30.540
+Prontinho.
+
+69
+00:06:31.120 --> 00:06:39.520
+Então, basta fazer aqui o consumo de todas, né?
+
+70
+00:06:39.520 --> 00:06:43.460
+Então, posso ter quatro consumidores executando.
+
+71
+00:06:44.280 --> 00:06:46.000
+Já vi, eu ali alguns logs?
+
+72
+00:06:49.000 --> 00:07:00.000
+Aí o outro é o de logs-awarders e por último o NFA consumer.
+
+73
+00:07:03.000 --> 00:07:07.460
+O objetivo final é ter as filas zeradas aqui.
+
+74
+00:07:07.900 --> 00:07:12.400
+O último foi o NFConsumer, que acabou demorando um pouquinho mais.
+
+75
+00:07:13.400 --> 00:07:16.740
+Então pronto, todas as mensagens já foram consumidas.
+
+76
+00:07:18.300 --> 00:07:19.920
+E aí nós temos esse resultado.
+
+77
+00:07:20.740 --> 00:07:26.640
+Então essa aqui no momento é a Exchange que é mais flexível de todas.
+
+78
+00:07:27.420 --> 00:07:33.880
+Muitas empresas acabam utilizando logo de cara a Topic por conta dessa flexibilidade,
+
+79
+00:07:34.000 --> 00:07:40.640
+mas é aí que eu acho que tem que tomar cuidado, porque apesar dela trabalhar como uma Direct,
+
+80
+00:07:41.540 --> 00:07:47.900
+você deve usar um cenário como esse quando você tem algo com conceito de tópico, você está lidando
+
+81
+00:07:47.900 --> 00:07:52.360
+com um assunto que pode ter uma variedade de possibilidades
+
+82
+00:07:52.360 --> 00:07:55.700
+que é justamente o que está acontecendo com essa ordem, aí sim
+
+83
+00:07:55.700 --> 00:07:57.060
+cabe muito bem.
+

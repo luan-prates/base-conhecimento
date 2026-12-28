@@ -1,0 +1,618 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:04.460
+Nosso próximo passo é criar uma nova migração que eu vou chamar de Event Store,
+
+2
+00:00:04.660 --> 00:00:06.380
+utilizando esse comando que vocês já conhecem,
+
+3
+00:00:06.400 --> 00:00:09.300
+o .NET EF Migrations Add e o nome da migração,
+
+4
+00:00:09.460 --> 00:00:11.760
+para que a gente tenha as alterações que nós fizemos
+
+5
+00:00:11.760 --> 00:00:15.200
+até agora no nosso banco de dados também. Antes disso,
+
+6
+00:00:15.400 --> 00:00:18.700
+eu preciso de um pequeno ajuste aqui em Room Type Inventory Configuration,
+
+7
+00:00:18.720 --> 00:00:21.000
+observe que nós temos aqui o mapeamento do campo Versão,
+
+8
+00:00:21.300 --> 00:00:25.360
+esse campo nós utilizamos quando nós falamos ali sobre concorrência,
+
+9
+00:00:25.360 --> 00:00:27.540
+sobre lock otimista,
+
+10
+00:00:27.560 --> 00:00:31.660
+inclusive nós colocamos ele aqui como Concurrency Token. Agora não é mais o caso,
+
+11
+00:00:31.700 --> 00:00:35.200
+nós não precisamos desse campo aqui como Concurrency Token,
+
+12
+00:00:35.360 --> 00:00:38.960
+porque esse mapeamento aqui, essa configuração, ela funciona para quando nós...
+
+13
+00:00:39.680 --> 00:00:42.940
+vamos fazer operações de update em registros
+
+14
+00:00:42.940 --> 00:00:47.700
+e nós queremos controlar problemas de concorrência. Agora,
+
+15
+00:00:47.820 --> 00:00:50.600
+nós não atualizamos mais os eventos,
+
+16
+00:00:50.600 --> 00:00:53.180
+todos os eventos são imutáveis, nós só fazemos append.
+
+17
+00:00:53.780 --> 00:00:55.780
+Quando nós temos um problema de concorrência,
+
+18
+00:00:55.780 --> 00:00:59.740
+nós iremos identificar isso a partir daquele índice único que nós criamos,
+
+19
+00:00:59.820 --> 00:01:03.540
+com o ID do agregado e a versão do agregado.
+
+20
+00:01:03.700 --> 00:01:07.960
+E nós precisamos desse mesmo mapeamento na Reservation Configuration.
+
+21
+00:01:08.590 --> 00:01:12.110
+Então aqui dentro também nós teremos este mapeamento,
+
+22
+00:01:12.130 --> 00:01:15.450
+porque agora reservas possuem este campo de versão.
+
+23
+00:01:16.070 --> 00:01:19.770
+Perfeito, agora sim nós podemos colocar aqui esse comando para ser executado.
+
+24
+00:01:19.770 --> 00:01:24.030
+Enquanto esse comando é executado, eu preciso realizar um outro ajuste, tá?
+
+25
+00:01:24.290 --> 00:01:27.910
+Aqui dentro dos consumidores do projeto de reservas.
+
+26
+00:01:27.910 --> 00:01:31.830
+Nós temos aqui um consumidor que ele atualiza a
+
+27
+00:01:31.830 --> 00:01:35.290
+reserva diante de uma alteração do status de pagamento,
+
+28
+00:01:35.350 --> 00:01:37.920
+ou seja, quando nós criamos uma reserva,
+
+29
+00:01:38.160 --> 00:01:41.380
+um registro de pagamento pendente é criado e
+
+30
+00:01:41.380 --> 00:01:44.580
+quando nós realizamos o pagamento de fato,
+
+31
+00:01:44.740 --> 00:01:50.460
+quando nós atualizamos o status daquele registro de pagamento para finalizado,
+
+32
+00:01:50.560 --> 00:01:54.710
+nós podemos também atualizar o status da nossa reserva.
+
+33
+00:01:54.750 --> 00:01:59.110
+Agora nós podemos dizer que aquela reserva está paga,
+
+34
+00:01:59.110 --> 00:02:03.510
+porém exige uma comunicação entre dois Bounded Contacts diferentes e
+
+35
+00:02:03.510 --> 00:02:04.890
+é por isso que nós temos esse consumidor.
+
+36
+00:02:05.350 --> 00:02:07.890
+Quando... o status do pagamento altera,
+
+37
+00:02:07.910 --> 00:02:11.890
+eu potencialmente altero também o status da reserva
+
+38
+00:02:11.890 --> 00:02:13.250
+de acordo com o status do pagamento.
+
+39
+00:02:13.670 --> 00:02:16.130
+Porém, nós temos aqui o mesmo problema que nós tínhamos,
+
+40
+00:02:16.150 --> 00:02:20.730
+que nós tivemos ali quando nós estávamos falando sobre o padrão Outbox,
+
+41
+00:02:20.910 --> 00:02:26.430
+que é utilizar esse Mediator no mesmo escopo em Bounded Contexts diferentes,
+
+42
+00:02:26.770 --> 00:02:29.890
+utilizando as mesmas instâncias. Então, o ideal não é isso,
+
+43
+00:02:29.950 --> 00:02:34.630
+o ideal é nós termos o seguinte, nós vamos inclusive copiar aquela mesma
+
+44
+00:02:35.420 --> 00:02:38.740
+a mesma lógica que nós criamos aqui para esse outro consumidor,
+
+45
+00:02:38.740 --> 00:02:42.560
+onde ao invés de nós recebermos diretamente o Mediator, nós recebemos,
+
+46
+00:02:42.560 --> 00:02:43.960
+na verdade, um Service Provider,
+
+47
+00:02:44.180 --> 00:02:49.380
+nós criamos um novo escopo totalmente independente para esse consumidor,
+
+48
+00:02:49.440 --> 00:02:52.120
+para o processamento dessa mensagem,
+
+49
+00:02:52.140 --> 00:02:57.090
+e nós então... podemos processar a mensagem a partir desse escopo.
+
+50
+00:02:57.190 --> 00:02:59.910
+Nós criamos o Mediator a partir do escopo e beleza,
+
+51
+00:02:59.990 --> 00:03:03.450
+Aí nós não vamos ter erro aí de tentar reutilizar a mesma conexão,
+
+52
+00:03:03.450 --> 00:03:04.950
+não vamos ter nenhum outro problema.
+
+53
+00:03:06.140 --> 00:03:10.200
+Salvando aqui, agora nós podemos dar uma olhada na migração que foi gerada.
+
+54
+00:03:10.320 --> 00:03:12.980
+Observe que o comando aqui foi executado com sucesso e
+
+55
+00:03:12.980 --> 00:03:14.720
+nós agora devemos ter aqui um novo arquivo,
+
+56
+00:03:14.720 --> 00:03:17.380
+tá? Que é esse arquivo aqui com o final EventStore.
+
+57
+00:03:18.070 --> 00:03:21.390
+Ele está agora adicionando aquela nova versão dentro de Reservations,
+
+58
+00:03:21.390 --> 00:03:23.190
+ele está criando aqui o Event Store.
+
+59
+00:03:23.810 --> 00:03:26.210
+Observe o seguinte, Event Data é do tipo Text,
+
+60
+00:03:26.430 --> 00:03:30.550
+mas idealmente você teria aqui provavelmente um campo do tipo JSONB,
+
+61
+00:03:30.690 --> 00:03:34.290
+um campo JSON binário seria o ideal para esse cenário,
+
+62
+00:03:34.290 --> 00:03:37.850
+trabalhando com Postgres, mas para simplificar nós vamos deixar Text,
+
+63
+00:03:37.950 --> 00:03:44.510
+porém é importante pensar nisso aí quando você estiver trabalhando na sua empresa, no seu projeto pessoal. Temos...
+
+64
+00:03:45.020 --> 00:03:46.800
+a nossa primary key, que é o Event ID,
+
+65
+00:03:46.980 --> 00:03:51.900
+e temos o índice em Aggregate ID, aggregate version, que é o Nick.
+
+66
+00:03:53.210 --> 00:03:55.430
+Beleza? É isso aqui mesmo que nós precisávamos.
+
+67
+00:03:55.450 --> 00:03:59.190
+Agora nós podemos rodar o script e aplicar lá no banco de dados.
+
+68
+00:03:59.290 --> 00:04:00.910
+Para isso, nós temos um outro comando aqui,
+
+69
+00:04:00.950 --> 00:04:06.090
+que é .NET EF, Change Framework, Database Update,
+
+70
+00:04:06.490 --> 00:04:08.810
+migração aplicada com sucesso no banco de dados.
+
+71
+00:04:08.870 --> 00:04:12.190
+Agora nós conseguimos testar a nossa aplicação. Então, nós vamos colocar aqui
+
+72
+00:04:12.730 --> 00:04:14.670
+para ser executada em modo debug,
+
+73
+00:04:15.010 --> 00:04:19.030
+para que, se nós tivermos alguma exceção, nós consigamos fazer o debug.
+
+74
+00:04:19.390 --> 00:04:21.110
+Então já abriu aqui o Swagger,
+
+75
+00:04:21.230 --> 00:04:25.650
+eu tenho já preparada aqui uma requisição para nós criarmos uma reserva,
+
+76
+00:04:25.650 --> 00:04:29.030
+e o que nós iremos testar aqui é o seguinte, nós vamos criar uma reserva,
+
+77
+00:04:29.030 --> 00:04:34.830
+nós esperamos com isso salvar ali o evento de reservation created no banco de dados,
+
+78
+00:04:34.970 --> 00:04:38.450
+e junto com isso nós queremos também os eventos de...
+
+79
+00:04:38.950 --> 00:04:42.610
+atualização de disponibilidade de quarto porque quando eu reservo
+
+80
+00:04:42.610 --> 00:04:46.070
+eu tenho que dar baixa na disponibilidade desses quartos,
+
+81
+00:04:46.070 --> 00:04:50.390
+depois nós faremos o seguinte: nós vamos atualizar o
+
+82
+00:04:50.390 --> 00:04:54.090
+registro de pagamento dessa reserva de tal forma que o
+
+83
+00:04:54.090 --> 00:04:58.110
+status da reserva deve ser alterado para Paga e assim
+
+84
+00:04:58.110 --> 00:05:00.230
+nós teremos um outro evento lá no nosso
+
+85
+00:05:00.230 --> 00:05:04.730
+Event Store de reservation updated ou seja lá qual for
+
+86
+00:05:04.730 --> 00:05:06.750
+o nome do evento que nós definimos que agora
+
+87
+00:05:07.450 --> 00:05:11.350
+Eu não me lembro muito bem, mas o primeiro passo então é criar a reserva.
+
+88
+00:05:11.940 --> 00:05:13.580
+Nós temos aqui o nosso payload,
+
+89
+00:05:13.860 --> 00:05:18.920
+utilizando aqueles IDs que eu gerei ali no seed do banco de dados.
+
+90
+00:05:19.080 --> 00:05:21.780
+Eu vou criar aqui uma reserva com quatro diários,
+
+91
+00:05:21.800 --> 00:05:25.020
+do dia 1 até o dia 5 e um único quarto.
+
+92
+00:05:25.420 --> 00:05:30.440
+Então, executando aqui a nossa requisição, nós temos um 201, o que já é um bom sinal.
+
+93
+00:05:31.080 --> 00:05:34.930
+Nós faremos o seguinte: eu vou copiar esse ID.
+
+94
+00:05:36.170 --> 00:05:40.390
+E nós iremos acessar aqui o banco de dados, tá? Vamos lá no select aqui,
+
+95
+00:05:40.490 --> 00:05:46.320
+em Payments, onde o reservation ID, ou seja,
+
+96
+00:05:46.380 --> 00:05:48.820
+a reserva associada a esse registro de pagamento,
+
+97
+00:05:48.980 --> 00:05:51.420
+é a reserva que nós acabamos de criar. Então,
+
+98
+00:05:51.480 --> 00:05:56.580
+nós temos aqui já o registro de pagamento criado corretamente.
+
+99
+00:05:57.060 --> 00:06:01.040
+Bom, nós precisamos agora atualizar o status desse registro de pagamento.
+
+100
+00:06:01.060 --> 00:06:05.900
+Por enquanto, ele está como sendo Pending. Então, nós vamos pegar aqui... Este ID,
+
+101
+00:06:06.040 --> 00:06:10.720
+Nós vamos voltar aqui no Swagger, nós vamos até o endpoint de Patch Payments,
+
+102
+00:06:10.820 --> 00:06:15.320
+copiando aqui o ID, e agora nós alteramos esse status para 2,
+
+103
+00:06:15.380 --> 00:06:16.460
+que é de Processing.
+
+104
+00:06:16.480 --> 00:06:22.580
+E aqui o nosso Transaction ID vai ser Patch Event Store.
+
+105
+00:06:23.560 --> 00:06:26.940
+Beleza. E vamos executar. Perfeito,
+
+106
+00:06:27.000 --> 00:06:30.540
+recebemos aqui um 204, nós podemos verificar aqui...
+
+107
+00:06:31.850 --> 00:06:36.190
+Agora o status é Processing e agora nós iremos colocar para Pago,
+
+108
+00:06:36.210 --> 00:06:39.990
+porque é só no Pago que de fato realiza,
+
+109
+00:06:39.990 --> 00:06:44.150
+que de fato gera a alteração do status da reserva.
+
+110
+00:06:44.820 --> 00:06:46.560
+Recebemos aqui um outro 204,
+
+111
+00:06:46.880 --> 00:06:51.100
+observe que de fato nós temos aqui o status Completed e agora
+
+112
+00:06:51.100 --> 00:06:54.220
+nós vamos dar uma olhada em como está o nosso Event Store,
+
+113
+00:06:54.360 --> 00:06:58.440
+verificar se funcionou aqui ou não. Event Store.
+
+114
+00:06:59.750 --> 00:07:01.830
+Beleza, eu acho que ele não identificou aqui,
+
+115
+00:07:01.890 --> 00:07:07.410
+porque nós acabamos de criar essa tabela, e aparentemente funcionou, né,
+
+116
+00:07:07.470 --> 00:07:11.570
+nós temos aqui o primeiro evento, deixa eu só ordenar aqui para garantir,
+
+117
+00:07:11.570 --> 00:07:14.310
+né, ordenar por, ou order by,
+
+118
+00:07:15.280 --> 00:07:17.220
+occurred,
+
+119
+00:07:19.240 --> 00:07:21.120
+occurred on,
+
+120
+00:07:22.100 --> 00:07:24.220
+Beleza, vamos
+
+121
+00:07:24.790 --> 00:07:28.750
+executar aqui novamente, qual que é o problema, será que eu coloquei aqui errado,
+
+122
+00:07:29.290 --> 00:07:31.490
+é dois C's, ah sim,
+
+123
+00:07:32.590 --> 00:07:33.710
+É dois C's aqui.
+
+124
+00:07:36.930 --> 00:07:40.110
+Beleza, agora sim garantimos que está na ordem correta.
+
+125
+00:07:40.510 --> 00:07:43.450
+Temos primeiro o evento ReservationCreatedEvent.
+
+126
+00:07:44.510 --> 00:07:46.990
+AggregateVersion aqui é igual a zero.
+
+127
+00:07:47.510 --> 00:07:50.830
+Beleza, é a primeira versão. Então, quando nós criamos o registro,
+
+128
+00:07:50.850 --> 00:07:52.350
+nós temos aqui a versão zero,
+
+129
+00:07:52.570 --> 00:07:55.690
+o que é esperado. Por isso que nós inicializamos lá com menos um.
+
+130
+00:07:55.810 --> 00:07:58.670
+Eu acredito que eu não tenha mencionado isso. Vocês só viram no código,
+
+131
+00:07:58.730 --> 00:08:00.690
+mas nós inicializamos o menos um,
+
+132
+00:08:00.750 --> 00:08:04.070
+porque quando gerar o primeiro evento, ele já atualiza para zero.
+
+133
+00:08:04.820 --> 00:08:08.020
+Temos aqui todas as informações da reserva,
+
+134
+00:08:08.020 --> 00:08:11.760
+então a partir desse eventData aqui é que nós vamos começar a restaurar,
+
+135
+00:08:11.760 --> 00:08:17.940
+a recriar as instâncias de reservation e temos a data de ocorrência.
+
+136
+00:08:18.260 --> 00:08:21.900
+Logo em seguida nós temos aqui os eventos do tipo RoomsReservedEvent,
+
+137
+00:08:21.920 --> 00:08:22.960
+observe que nós temos quatro,
+
+138
+00:08:23.180 --> 00:08:25.900
+isso porque nós reservamos quatro diárias,
+
+139
+00:08:25.960 --> 00:08:28.220
+então eu tenho que dar baixa em quatro registros.
+
+140
+00:08:28.320 --> 00:08:29.780
+Então observe que nós temos aqui,
+
+141
+00:08:30.470 --> 00:08:33.290
+o agregado, ou são agregados diferentes.
+
+142
+00:08:33.490 --> 00:08:36.910
+Para cada um desses eventos nós estamos atualizando aqui um agregado diferente.
+
+143
+00:08:37.090 --> 00:08:41.110
+Observe que a versão aqui está como sendo 3. Isso porque eu já tinha ali,
+
+144
+00:08:41.190 --> 00:08:44.010
+eu já tinha feito alguns testes,
+
+145
+00:08:44.030 --> 00:08:49.210
+então acabou que eu já tinha atualizado a versão para esses agregados específicos.
+
+146
+00:08:49.390 --> 00:08:51.410
+Temos também aqui as informações
+
+147
+00:08:51.410 --> 00:08:56.770
+de eventdeira relativas a essa alteração,
+
+148
+00:08:56.790 --> 00:09:00.470
+a essa baixa de disponibilidade. E por fim,
+
+149
+00:09:00.490 --> 00:09:02.410
+nós temos aqui o evento de Reservation Page,
+
+150
+00:09:02.490 --> 00:09:04.530
+também com as informações do evento.
+
+151
+00:09:04.570 --> 00:09:09.190
+E observe agora que a versão, deixa eu só ajustar aqui,
+
+152
+00:09:09.290 --> 00:09:11.470
+A versão agora é a versão 1.0. Bom,
+
+153
+00:09:11.510 --> 00:09:15.210
+Então agora nós precisamos trabalhar na nossa aplicação para conseguirmos restaurar
+
+154
+00:09:15.210 --> 00:09:17.790
+Cada um dos agregados a partir dos seus eventos.
+

@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Bom, pessoal, agora que vocês já entenderam um pouco mais ou menos a ideia,
+
+2
+00:00:04.600 --> 00:00:09.300
+a gente vai olhar mais um exemplo muito similar aqui.
+
+3
+00:00:09.720 --> 00:00:11.620
+Por exemplo, um serviço de checkout,
+
+4
+00:00:11.800 --> 00:00:14.360
+que inclusive a gente vai desenvolver um depois aqui,
+
+5
+00:00:15.000 --> 00:00:16.320
+pensando nesses aspectos.
+
+6
+00:00:16.740 --> 00:00:19.960
+Serviço de checkout aqui, novamente, ele acaba orquestrando.
+
+7
+00:00:20.540 --> 00:00:23.200
+Então, eu faço a validação do estoque,
+
+8
+00:00:23.200 --> 00:00:28.360
+eu faço o cálculo de imposto e faço o processamento de pagamento.
+
+9
+00:00:28.700 --> 00:00:34.380
+Então, se você perceber, eu ainda tenho um fluxo passando onde eu faço as validações.
+
+10
+00:00:34.880 --> 00:00:36.840
+Novamente, grande problema aqui.
+
+11
+00:00:37.500 --> 00:00:41.600
+Tudo que faz parte de uma orquestração pode mudar.
+
+12
+00:00:42.240 --> 00:00:45.280
+Porém, essas mudanças de como isso é orquestrado,
+
+13
+00:00:47.280 --> 00:00:47.540
+elas são regras de negócio de forma geral,
+
+14
+00:00:49.640 --> 00:00:53.120
+logo, esse fluxo e esse tipo de classe tem que acabar existindo de uma forma ou de outra.
+
+15
+00:00:53.640 --> 00:00:57.360
+Ou, obviamente, se você trabalhar com alguns outros padrões,
+
+16
+00:00:57.520 --> 00:01:00.780
+por exemplo, padrões de eventos de domínio,
+
+17
+00:01:01.060 --> 00:01:02.760
+eventos de outras formas,
+
+18
+00:01:03.340 --> 00:01:06.080
+você consegue ir disparando eventos, fazendo com que esse fluxo
+
+19
+00:01:06.080 --> 00:01:07.840
+vá batendo em diversas partes
+
+20
+00:01:07.840 --> 00:01:09.840
+do seu código, tentando deixar
+
+21
+00:01:09.840 --> 00:01:12.160
+a coisa mais desacoplada possível, mas dependendo
+
+22
+00:01:12.160 --> 00:01:14.320
+da situação, o nível de complexidade
+
+23
+00:01:14.320 --> 00:01:16.020
+disso é tão alto que não vale a pena.
+
+24
+00:01:16.500 --> 00:01:18.000
+Então, novamente, o problema
+
+25
+00:01:18.000 --> 00:01:20.020
+aqui está como que essas
+
+26
+00:01:20.020 --> 00:01:22.420
+coisas estão consolidadas.
+
+27
+00:01:23.080 --> 00:01:24.020
+Um cálculo de
+
+28
+00:01:24.020 --> 00:01:26.240
+imposto, uma forma de verificação
+
+29
+00:01:26.240 --> 00:01:28.080
+de estoque de uma forma totalmente
+
+30
+00:01:28.080 --> 00:01:30.100
+granular aqui, vai gerar
+
+31
+00:01:30.100 --> 00:01:31.820
+um problema muito claro
+
+32
+00:01:31.820 --> 00:01:34.140
+de manutenção e, novamente,
+
+33
+00:01:34.340 --> 00:01:35.940
+a minha classe tem muitas
+
+34
+00:01:35.940 --> 00:01:38.020
+razões de mudar, porque a forma
+
+35
+00:01:38.020 --> 00:01:40.040
+de calcular imposto pode ser
+
+36
+00:01:40.040 --> 00:01:41.960
+uma forma aqui, nesse
+
+37
+00:01:41.960 --> 00:01:44.040
+caso, de um jeito, no outro
+
+38
+00:01:44.040 --> 00:01:45.180
+lado de outro.
+
+39
+00:01:47.920 --> 00:01:50.960
+Então, eu posso criar diversas estratégias para que, quando mudar o meu cálculo de imposto,
+
+40
+00:01:51.160 --> 00:01:55.300
+isso afetar o meu checkout mais de uma forma modular.
+
+41
+00:01:56.340 --> 00:01:59.600
+Onde, para mim, a responsabilidade do checkout é
+
+42
+00:01:59.600 --> 00:02:02.740
+validar, pegar o cálculo do imposto
+
+43
+00:02:02.740 --> 00:02:04.320
+e processar o pagamento.
+
+44
+00:02:04.780 --> 00:02:07.180
+Mas ele apenas orquestra.
+
+45
+00:02:07.540 --> 00:02:09.800
+Ele não tem essas regras de forma granular.
+
+46
+00:02:10.340 --> 00:02:12.220
+Aqui tem uma possível resolução.
+
+47
+00:02:12.760 --> 00:02:15.780
+Ou seja, eu valido se eu tenho um cara no estoque.
+
+48
+00:02:16.040 --> 00:02:17.380
+Ou seja, um stock validator.
+
+49
+00:02:17.880 --> 00:02:20.500
+Aí eu tenho um calculador de taxa.
+
+50
+00:02:20.500 --> 00:02:22.460
+Ou seja, um taxcalculeiro.
+
+51
+00:02:23.020 --> 00:02:26.820
+E eu tenho um processador de pagamento, que é o meu process payment
+
+52
+00:02:26.820 --> 00:02:28.780
+legal? então na prática
+
+53
+00:02:28.780 --> 00:02:30.780
+como que esse checkout poderia ficar?
+
+54
+00:02:31.360 --> 00:02:32.300
+eu recebo aqui
+
+55
+00:02:32.300 --> 00:02:34.400
+esses componentes através do meu
+
+56
+00:02:34.400 --> 00:02:36.560
+construtor, a gente está falando aqui
+
+57
+00:02:36.560 --> 00:02:38.860
+de dependency inversion, no final das contas
+
+58
+00:02:38.860 --> 00:02:40.520
+inversão de controle que a gente
+
+59
+00:02:40.520 --> 00:02:42.560
+acaba tendo, mas o meu
+
+60
+00:02:42.560 --> 00:02:44.500
+processo de checkout
+
+61
+00:02:44.500 --> 00:02:46.320
+ele acaba validando,
+
+62
+00:02:46.680 --> 00:02:50.260
+calculando a taxa e processando, mas de uma forma mais abstraída.
+
+63
+00:02:50.260 --> 00:02:54.620
+Lembrando que esse cara aqui, o correto de forma geral, seria alguma implementação
+
+64
+00:02:54.620 --> 00:02:59.160
+de alguma interface, de alguma outra estratégia para eu gerar esse tipo de serviço.
+
+65
+00:03:00.040 --> 00:03:05.200
+Novamente, se eu preciso de serviços de check-out diferentes de acordo com regras,
+
+66
+00:03:05.260 --> 00:03:10.460
+é melhor eu duplicar o meu check-out e ter estratégias de check-out diferentes
+
+67
+00:03:10.460 --> 00:03:13.700
+do que necessariamente ficar remendando esse aqui,
+
+68
+00:03:14.120 --> 00:03:16.980
+porque aí sim ele vai ter múltiplas razões para mudar.
+
+69
+00:03:17.400 --> 00:03:22.380
+Se esse check-out for, sei lá, check-out B2C para aquela minha loja,
+
+70
+00:03:23.040 --> 00:03:26.480
+esse cara não vai ter outra razão pra mudança
+
+71
+00:03:26.480 --> 00:03:28.300
+se ele trabalhar dessa forma. Agora,
+
+72
+00:03:28.700 --> 00:03:30.280
+se ele é um checkout B2C
+
+73
+00:03:30.280 --> 00:03:32.520
+e B2B, onde o B2B
+
+74
+00:03:32.520 --> 00:03:34.320
+tem regras diferentes da
+
+75
+00:03:34.320 --> 00:03:36.120
+parte B2C, aí a coisa
+
+76
+00:03:36.120 --> 00:03:37.780
+começa a complicar e eu começo a ter
+
+77
+00:03:37.780 --> 00:03:40.240
+outras razões pra mudança,
+
+78
+00:03:40.240 --> 00:03:42.160
+então acaba violando. Beleza?
+
+79
+00:03:42.240 --> 00:03:44.060
+Novamente, depende muito do contexto,
+
+80
+00:03:46.220 --> 00:03:46.660
+tá? No contexto que eu estou passando aqui para vocês,
+
+81
+00:03:48.500 --> 00:03:51.900
+começa a ficar mais claro como que eu consigo começar a me organizar.
+
+82
+00:03:52.040 --> 00:03:53.600
+Obviamente que isso tem muito conceito
+
+83
+00:03:53.600 --> 00:03:55.560
+de padrões de projeto, design pattern,
+
+84
+00:03:56.000 --> 00:03:56.980
+orientação a objetos,
+
+85
+00:03:57.200 --> 00:03:58.300
+que no final das contas
+
+86
+00:03:58.300 --> 00:04:01.740
+acaba englobando todos esses princípios do Solid.
+
+87
+00:04:01.980 --> 00:04:02.320
+Beleza?
+
+88
+00:04:02.660 --> 00:04:04.660
+Então, bora nessa no próximo exemplo.
+

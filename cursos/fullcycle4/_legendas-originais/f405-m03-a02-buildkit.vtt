@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:07.240
+Nesta aula nós vamos falar sobre o Build Kit, que é esse componente que foi gerado quando o Docker Monolith foi quebrado
+
+2
+00:00:07.240 --> 00:00:16.100
+e foi gerado esse componente com o Mobi Project, que é o que é recomendado agora se você quiser ter uma melhor experiência
+
+3
+00:00:16.100 --> 00:00:22.160
+para fazer o build das imagens. E não uma melhor experiência, se você quiser de fato ter uma ferramenta bacana
+
+4
+00:00:22.160 --> 00:00:26.140
+para poder fazer os seus builds em qualquer ambiente
+
+5
+00:00:26.140 --> 00:00:28.060
+que você esteja.
+
+6
+00:00:28.780 --> 00:00:30.180
+Olhando aqui logo de cara
+
+7
+00:00:30.180 --> 00:00:32.360
+nós vemos que toda essa arquitetura
+
+8
+00:00:32.360 --> 00:00:33.740
+aqui é bem diferente
+
+9
+00:00:33.740 --> 00:00:36.180
+do Legacy Builder.
+
+10
+00:00:37.360 --> 00:00:38.440
+Vamos pegar
+
+11
+00:00:38.440 --> 00:00:39.440
+aqui para cima
+
+12
+00:00:39.440 --> 00:00:41.780
+que é basicamente
+
+13
+00:00:41.780 --> 00:00:44.460
+containers temporários com commits
+
+14
+00:00:44.460 --> 00:00:46.820
+aqui nós já temos muito mais camadas,
+
+15
+00:00:47.400 --> 00:00:49.460
+vamos entender como que isso funciona.
+
+16
+00:00:51.040 --> 00:00:55.400
+O Docker tem esse componente ali por debaixo dos panos
+
+17
+00:00:55.400 --> 00:00:58.900
+e tem uma forma de fazer a ativação dele.
+
+18
+00:00:58.900 --> 00:01:13.940
+Quando você roda docker build x, se remete ao build kit, porque o build x vai ser o client para poder acessar o build kit.
+
+19
+00:01:15.040 --> 00:01:21.940
+Quando rodamos docker build x build mais alguns outros parâmetros, então ele vai realizar o build.
+
+20
+00:01:22.120 --> 00:01:27.060
+Acontece que na verdade como hoje ele vem como o builder padrão do docker
+
+21
+00:01:27.060 --> 00:01:31.460
+se você rodar apenas um docker build é igual ao
+
+22
+00:01:31.460 --> 00:01:36.000
+docker build x build. Mas se você quiser fazer alguma coisa
+
+23
+00:01:36.000 --> 00:01:39.740
+diferente com o build kit, você tem que fazer
+
+24
+00:01:39.740 --> 00:01:43.960
+um docker build x. Então imaginando que nós tenhamos
+
+25
+00:01:43.960 --> 00:01:45.700
+aqui o mesmo docker file, que é um docker build x. Então, imaginando que nós tenhamos aqui o mesmo docker file,
+
+26
+00:01:46.200 --> 00:01:48.580
+que é um docker file voltado para o Node.js,
+
+27
+00:01:49.660 --> 00:01:56.760
+ao fazer esse comando, ele será interpretado antes por um front-end.
+
+28
+00:01:56.760 --> 00:01:59.760
+Front-end é o conceito dessa arquitetura,
+
+29
+00:02:00.540 --> 00:02:09.440
+que vai ser alguém responsável por traduzir as instruções da imagem e converter para o LLB,
+
+30
+00:02:10.620 --> 00:02:16.320
+que é justamente esse carinha que está aqui, que é uma abreviação de Low Level Build,
+
+31
+00:02:17.360 --> 00:02:24.280
+que vai ser um grafo acíclico.
+
+32
+00:02:29.760 --> 00:02:34.220
+Nós vamos falar disso daqui a pouco que vai ter todas as instruções necessárias ali no baixo nível
+
+33
+00:02:34.220 --> 00:02:36.500
+para que o
+
+34
+00:02:36.500 --> 00:02:41.900
+build kit back-end gere a imagem no final das contas
+
+35
+00:02:41.900 --> 00:02:44.220
+mas vamos voltar aqui para esse front-end
+
+36
+00:02:44.220 --> 00:02:47.940
+o que é essa questão de tradução da imagem?
+
+37
+00:02:48.820 --> 00:02:52.340
+Significa que agora nós podemos ter,
+
+38
+00:02:53.540 --> 00:02:54.560
+vamos dizer assim,
+
+39
+00:02:54.560 --> 00:03:03.100
+um idioma mais humanista.
+
+40
+00:03:04.480 --> 00:03:09.200
+A ideia é justamente permitir que eu não tenha apenas o que,
+
+41
+00:03:09.300 --> 00:03:11.320
+inclusive está escrito aqui, dockerfile,
+
+42
+00:03:11.760 --> 00:03:15.940
+eu não tenha apenas o dockerfile provido pela própria docker
+
+43
+00:03:15.940 --> 00:03:20.040
+para ser como base para montar as minhas instruções da imagem.
+
+44
+00:03:22.220 --> 00:03:24.640
+A ideia é deixar isso livre.
+
+45
+00:03:24.800 --> 00:03:27.600
+Se eu quiser fazer isso com o YAML, se eu quiser fazer com o JSON,
+
+46
+00:03:27.960 --> 00:03:33.440
+com o próprio Dockerfile ou com qualquer outro formato, está livre.
+
+47
+00:03:33.920 --> 00:03:38.440
+Então, quem faz essa conversão para esse formato aqui é esse front-end.
+
+48
+00:03:39.040 --> 00:03:43.740
+Então, isso permitiu que várias pessoas criassem os seus front-ends
+
+49
+00:03:43.740 --> 00:03:46.200
+para permitir outros dialetos.
+
+50
+00:03:47.020 --> 00:03:49.920
+Temos opções de terceiros,
+
+51
+00:03:50.100 --> 00:03:53.760
+mas o que acontece é que tem um frontend
+
+52
+00:03:53.760 --> 00:03:55.220
+chamado de Dockerfile
+
+53
+00:03:55.220 --> 00:03:59.740
+que cuida de converter um Dockerfile convencional
+
+54
+00:03:59.740 --> 00:04:01.660
+para esse LLB.
+
+55
+00:04:02.380 --> 00:04:04.680
+Vamos pegar o buildkit que está lá na conta
+
+56
+00:04:04.680 --> 00:04:06.460
+do MobiPro Project no GitHub.
+
+57
+00:04:06.460 --> 00:04:13.060
+Aqui nós temos uma documentação sobre essa ferramenta do Build Kit
+
+58
+00:04:13.060 --> 00:04:16.340
+e tem a parte do Exploring LLB.
+
+59
+00:04:17.120 --> 00:04:21.800
+Aqui nós temos vários, todos aqui são front-ends de terceiros
+
+60
+00:04:21.800 --> 00:04:30.180
+e proveu uma linguagem diferente do dockerfile para que a gente possa fazer essa conversão.
+
+61
+00:04:31.080 --> 00:04:46.240
+Pegando esse build pex, inclusive é um projeto que já foi abandonado, esse é o risco de você escolher alguma coisa que você não tem manutenção nenhuma.
+
+62
+00:04:46.960 --> 00:04:47.400
+Mas
+
+63
+00:04:47.400 --> 00:04:50.340
+nós podemos criar
+
+64
+00:04:50.340 --> 00:04:51.680
+um arquivo
+
+65
+00:04:51.680 --> 00:04:54.260
+YAML para poder descrever
+
+66
+00:04:54.260 --> 00:04:56.100
+as mesmas coisas que um Dockerfile.
+
+67
+00:04:56.800 --> 00:04:58.160
+Aí tem esse comando
+
+68
+00:04:58.160 --> 00:05:00.120
+aqui para poder
+
+69
+00:05:00.120 --> 00:05:02.280
+fazer, é um pouco maior, para poder usar
+
+70
+00:05:02.280 --> 00:05:04.180
+um outro front-end que não é
+
+71
+00:05:04.180 --> 00:05:14.760
+o próprio Dockerfile da Docker. Inc inclusive tem até um que é python aqui, esse moppy aqui
+
+72
+00:05:15.760 --> 00:05:21.440
+esse até que quando estou gravando tem um mês só então ele está
+
+73
+00:05:21.440 --> 00:05:27.740
+sendo mantido então também está utilizando oAML, e aí a questão é que ele vai disponibilizar
+
+74
+00:05:27.740 --> 00:05:33.080
+de uma maneira diferente, vai facilitar algumas coisas, às vezes, que a gente tem que ficar fazendo
+
+75
+00:05:33.080 --> 00:05:40.180
+muitos runs para poder configurar alguma coisa. Então, é uma abordagem totalmente diferente.
+
+76
+00:05:49.000 --> 00:05:58.000
+Aí aqui embaixo também provavelmente ele deve disponibilizar o comando para poder fazer a... Existem algumas formas de a gente, vamos dizer assim, setar, atribuir esse build.
+
+77
+00:05:58.000 --> 00:06:05.200
+Está vendo aqui essa parte que tem esse build, que isso aqui é uma outra forma de fazer,
+
+78
+00:06:06.040 --> 00:06:10.460
+mas esse build com o "-frontchange", olha essas duas opções.
+
+79
+00:06:11.600 --> 00:06:15.460
+Eu tenho o "-frontchange gateway.v0",
+
+80
+00:06:15.460 --> 00:06:22.300
+e o "-opt", apontando para esse cd julian barra mop alguma coisa.
+
+81
+00:06:22.300 --> 00:06:27.980
+O que acontece aqui é que quando você usa o front-end dockerfile,
+
+82
+00:06:28.060 --> 00:06:31.200
+não precisa fazer nada, ele já sabe que você está jogando,
+
+83
+00:06:31.620 --> 00:06:33.260
+ou pelo menos ele espera um dockerfile.
+
+84
+00:06:33.840 --> 00:06:37.400
+Mas aí quando você está usando um front-end de terceiros,
+
+85
+00:06:37.560 --> 00:06:40.820
+é necessário passar esse front-end gateway.v0,
+
+86
+00:06:40.820 --> 00:06:48.400
+que é um front-end que vai ser responsável por carregar um outro front-end de terceiros.
+
+87
+00:06:49.620 --> 00:06:52.160
+Então, nós estamos, na verdade, utilizando dois.
+
+88
+00:06:53.160 --> 00:06:57.820
+E aí, esse front-end que está aqui, isso aqui é uma imagem Docker também,
+
+89
+00:06:58.380 --> 00:07:01.020
+que está registrada no Docker Hub.
+
+90
+00:07:01.500 --> 00:07:08.940
+Então, aqui nós temos o docker barra docker file. O front-end da própria Docker acaba sendo uma imagem
+
+91
+00:07:08.940 --> 00:07:11.540
+que vem junto ali com o Docker.
+
+92
+00:07:12.100 --> 00:07:17.400
+Então, ela é ativada quando se faz um build com o build x.
+
+93
+00:07:18.680 --> 00:07:23.840
+E a questão é que esse front-end permite que você tenha versionamento.
+
+94
+00:07:24.300 --> 00:07:26.520
+Então, nós podemos ter essa linguagem
+
+95
+00:07:26.520 --> 00:07:28.580
+para poder descrever o que
+
+96
+00:07:28.580 --> 00:07:30.740
+nós queremos na imagem, sendo
+
+97
+00:07:30.740 --> 00:07:32.800
+melhorada ao longo do tempo. Então a gente
+
+98
+00:07:32.800 --> 00:07:34.840
+vê aqui um controle
+
+99
+00:07:34.840 --> 00:07:36.720
+totalmente diferente. Você vai
+
+100
+00:07:36.720 --> 00:07:38.220
+encontrar, por exemplo, essa outra
+
+101
+00:07:38.220 --> 00:07:41.000
+essa imagenzinha
+
+102
+00:07:41.000 --> 00:07:42.600
+aqui, se eu jogar ela aqui no
+
+103
+00:07:42.600 --> 00:07:43.420
+DocUp,
+
+104
+00:07:44.760 --> 00:07:45.300
+ela está aqui.
+
+105
+00:07:47.200 --> 00:07:49.680
+No caso não tem documentação e etc, enfim.
+
+106
+00:07:52.420 --> 00:07:57.080
+Questão que às vezes eu posso pensar, poxa, mas vou ter vários projetos, isso pode ser abandonado,
+
+107
+00:07:57.160 --> 00:08:08.100
+mas pense que isso pode ser construído por várias empresas, ambiente mais restrito e você pode já construir um dialeto que facilite
+
+108
+00:08:08.100 --> 00:08:12.120
+mais porque você já tem uma forma de montar as suas imagens
+
+109
+00:08:12.120 --> 00:08:16.040
+enfim, então é muito melhor ter esse padrão aberto
+
+110
+00:08:16.040 --> 00:08:20.200
+no final das contas, mas o que vai acontecer é que
+
+111
+00:08:20.200 --> 00:08:21.940
+independente do front-end
+
+112
+00:08:21.940 --> 00:08:29.620
+todos eles vão ter que gerar esse LLB.
+
+113
+00:08:30.220 --> 00:08:32.100
+O que seria esse LLB?
+
+114
+00:08:32.620 --> 00:08:42.220
+Aqui dentro do build kit, na parte de solver, pb, que é o protobuf, ops, ponto proto,
+
+115
+00:08:42.360 --> 00:08:45.500
+aqui nós temos, imagine isso aqui como se fosse um contrato,
+
+116
+00:08:45.720 --> 00:08:47.180
+isso aqui é chamado de protobuf,
+
+117
+00:08:47.460 --> 00:08:49.900
+que é um formato que foi criado
+
+118
+00:08:49.900 --> 00:08:52.980
+para poder trabalhar com o gRPC,
+
+119
+00:08:52.980 --> 00:08:55.400
+que é um protocolo de comunicação
+
+120
+00:08:55.400 --> 00:08:58.220
+que foi criado pela Google.
+
+121
+00:08:58.680 --> 00:09:01.740
+Então, esse protobuf é o formato
+
+122
+00:09:01.740 --> 00:09:05.380
+que é usado para saber, tanto o cliente quanto o servidor,
+
+123
+00:09:06.280 --> 00:09:09.540
+como que eles vão se comunicar, não é igual a HTTP que é enviado o texto.
+
+124
+00:09:11.260 --> 00:09:17.520
+E esse protobuf acaba gerando um contrato mais formal,
+
+125
+00:09:17.700 --> 00:09:21.260
+porque em um HTTP você pode tentar enviar coisas erradas para o servidor,
+
+126
+00:09:21.580 --> 00:09:23.600
+aí fica a cargo dele te devolver a resposta.
+
+127
+00:09:24.180 --> 00:09:25.280
+Aqui nós já temos
+
+128
+00:09:25.280 --> 00:09:30.400
+um contrato muito bem definido e podemos depois trabalhar com
+
+129
+00:09:30.400 --> 00:09:35.440
+o formato de dados binário, enfim, algo que acaba acelerando
+
+130
+00:09:35.440 --> 00:09:39.140
+ao invés de trabalhar com JSON, que tem texto, tem que fazer serialização,
+
+131
+00:09:39.140 --> 00:09:40.320
+deserialização
+
+132
+00:09:40.320 --> 00:09:44.600
+de texto, enfim, acaba sendo muito mais
+
+133
+00:09:44.600 --> 00:09:45.600
+burocrático.
+
+134
+00:09:46.100 --> 00:09:53.240
+Então, esse arquivo aqui define como o grafo tem que ser montado.
+
+135
+00:09:53.340 --> 00:09:55.860
+Então, quando vai ser usada a plataforma no build,
+
+136
+00:09:55.980 --> 00:09:58.460
+tem aqui as opções, os dados de entrada.
+
+137
+00:09:59.360 --> 00:10:02.340
+A gente vai ver, por exemplo, o source operation,
+
+138
+00:10:02.340 --> 00:10:04.840
+que é um tipo de dado.
+
+139
+00:10:10.380 --> 00:10:10.520
+A imagem que está entrando, então aquele from acaba sendo transformado nisso aqui.
+
+140
+00:10:16.600 --> 00:10:17.600
+O ponto é que nós vamos ter algo assim gerado com aquele protobuf.
+
+141
+00:10:21.660 --> 00:10:22.260
+Vou tentar pegar essa imagem aqui e jogar lá para que vocês entendam.
+
+142
+00:10:28.600 --> 00:10:29.100
+Cada operação dessa aqui é uma instrução que está naquele arquivo.
+
+143
+00:10:32.560 --> 00:10:33.120
+Então, como eu tenho esses dois source op,
+
+144
+00:10:36.040 --> 00:10:36.980
+então significa que essa imagem tem multistaging.
+
+145
+00:10:40.120 --> 00:10:41.000
+Então, esse primeiro aqui, que é o que está começando o grafo,
+
+146
+00:10:43.960 --> 00:10:44.020
+depois ele já vai para o run, que é esse exec op,
+
+147
+00:10:46.580 --> 00:10:47.260
+ele vai fazer uma instalação ali com golang,
+
+148
+00:10:50.560 --> 00:10:51.840
+aí depois ele vai fazer o copy, enfim.
+
+149
+00:10:58.420 --> 00:10:58.580
+Aqui nós temos o grafo acíclico, porque ele não volta novamente no começo,
+
+150
+00:11:05.520 --> 00:11:06.200
+ele sempre vai chegar lá no final e vai ter o comando final que vai ser o início do container.
+
+151
+00:11:10.040 --> 00:11:10.260
+Um grafo cíclico pode voltar em algum nó.
+
+152
+00:11:17.280 --> 00:11:17.380
+A gente não tem esse comportamento aqui, mas uma visão mais de cima, mais panorâmica,
+
+153
+00:11:21.240 --> 00:11:21.860
+nós vemos esse protobuf sendo gerado dessa forma.
+
+154
+00:11:22.880 --> 00:11:26.120
+E o que acontece então?
+
+155
+00:11:33.800 --> 00:11:34.000
+Isso é o low-level build, que vai ser interpretado pelo build kit back-end,
+
+156
+00:11:37.460 --> 00:11:48.440
+que é, no final das contas, um servidor. Como nós temos o docker-demo como um servidor que é acessado ali pelo docker-cli, que é o que a gente faz no terminal,
+
+157
+00:11:49.900 --> 00:11:55.840
+quero criar uma imagem, na verdade quero criar um container, quero criar um volume,
+
+158
+00:11:56.020 --> 00:11:57.880
+tudo vai para o servidor do docker.
+
+159
+00:11:57.880 --> 00:12:08.460
+Então nós temos o build-ex como cli e o build-kit--end, que é o nome mais formal,
+
+160
+00:12:09.220 --> 00:12:10.440
+como o servidor.
+
+161
+00:12:10.620 --> 00:12:12.840
+Podemos chamar também de build kit da T-Mobile.
+
+162
+00:12:15.640 --> 00:12:18.620
+Então, a partir desse Docker build X,
+
+163
+00:12:18.700 --> 00:12:21.680
+nós vamos fazendo todas as chamadas.
+
+164
+00:12:21.680 --> 00:12:24.740
+Aqui há uma arquitetura cliente-servidor.
+
+165
+00:12:25.100 --> 00:12:28.100
+E no final das contas, depois de ser interpretado tudo,
+
+166
+00:12:28.560 --> 00:12:32.260
+aí vai para o Docker Image. Mas além disso, essa questão de trabalhar
+
+167
+00:12:32.260 --> 00:12:35.740
+com o versionamento desses front-ends, nós vamos
+
+168
+00:12:35.740 --> 00:12:40.500
+ter vários benefícios, cache de várias formas,
+
+169
+00:12:40.640 --> 00:12:44.380
+esses builds paralelos e novas mudanças que vão acontecendo, toda a
+
+170
+00:12:44.380 --> 00:12:46.300
+contribuição que nós temos da comunidade.
+
+171
+00:12:46.300 --> 00:12:59.840
+Então aqui já fica bem claro que nós temos uma ferramenta que foi um marco para que a gente tenha um novo cenário para esses builds das imagens.
+

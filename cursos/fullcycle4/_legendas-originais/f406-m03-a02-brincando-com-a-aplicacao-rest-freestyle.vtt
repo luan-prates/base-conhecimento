@@ -1,0 +1,962 @@
+WEBVTT
+
+1
+00:00:00.760 --> 00:00:04.300
+Saudades, beleza? Continuamos a passar aqui o nosso curso de REST.
+
+2
+00:00:04.640 --> 00:00:09.760
+Agora nós vamos conhecer a aplicação que faz uso do REST de forma freestyle.
+
+3
+00:00:10.340 --> 00:00:14.960
+Eu não quero que esse curso seja um curso de Node.js, o intuito não é esse.
+
+4
+00:00:15.400 --> 00:00:21.380
+O intuito é que a gente aprenda a desenvolver APIs REST de uma forma genérica
+
+5
+00:00:21.380 --> 00:00:28.320
+para que você consiga aplicar na stack que você utiliza independente da linguagem que você está utilizando, mas a gente
+
+6
+00:00:28.320 --> 00:00:31.940
+tem que escolher uma stack, estou escolhendo o JavaScript mais TypeScript
+
+7
+00:00:31.940 --> 00:00:36.220
+porque eu acredito que isso vai ser mais fácil para que todo mundo
+
+8
+00:00:36.220 --> 00:00:39.820
+entenda independente da stack que você domina.
+
+9
+00:00:39.980 --> 00:00:44.200
+Então, na última aula nós vimos aqui a lista de endpoints, entendemos
+
+10
+00:00:44.200 --> 00:00:46.580
+aquele exemplo categórico de um e-commerce,
+
+11
+00:00:47.140 --> 00:00:49.560
+é só estar se utilizando get post,
+
+12
+00:00:49.560 --> 00:00:56.600
+e tem ali os crudes do cliente, categoria, produto, posso criar um carrinho,
+
+13
+00:00:57.360 --> 00:01:00.780
+e criar a order e a paginação.
+
+14
+00:01:01.700 --> 00:01:03.900
+E aqui está a nossa aplicação.
+
+15
+00:01:03.900 --> 00:01:04.360
+e a paginação. E aqui está a nossa aplicação.
+
+16
+00:01:08.300 --> 00:01:11.940
+Então, é uma aplicação Node, que inclusive eu já doquerizei essa aplicação, mas se você tiver o Node na máquina, funciona
+
+17
+00:01:11.940 --> 00:01:16.260
+também. O meu intuito aqui não é usar nenhum framework sofisticado
+
+18
+00:01:16.260 --> 00:01:20.280
+ou nada do tipo, a gente vai usar o mais simples possível. Então, eu peguei
+
+19
+00:01:20.280 --> 00:01:24.240
+o Express, que é o framework mais dinossauro da comunidade Node.
+
+20
+00:01:25.100 --> 00:01:30.000
+Toda a questão de manipulação dele, criação de rotas, vai ser muito simples para que todo mundo entenda.
+
+21
+00:01:30.480 --> 00:01:37.900
+Aí vai ter algumas outras libs só de apoio, por exemplo, o TypeRM, que vai ser o RM que vai ser usado ali para poder fazer as regras de negócio.
+
+22
+00:01:38.540 --> 00:01:41.680
+E banco de dados, nós vamos usar o Cicolite 3 em memória.
+
+23
+00:01:47.720 --> 00:01:47.880
+Então vai ser fácil para poder resetar os dados, para poder brincar de novo, a gente vai fazer bastante isso durante as aulas.
+
+24
+00:01:51.900 --> 00:01:55.240
+Tem a lib aqui de JWT e uma lib de validação de dados, o restante aqui são dependências para a aplicação rodar, TypeScript, TestNode,
+
+25
+00:01:55.720 --> 00:01:59.560
+Snowdemon aqui para que a gente possa rodar.
+
+26
+00:02:01.060 --> 00:02:06.140
+Então, essa aplicação aqui já está rodando com uma extensão do VS Code chamada de DevContainer.
+
+27
+00:02:07.820 --> 00:02:17.200
+DevContainer é uma integração que a Microsoft criou para permitir que o VS Code e outras IDEs se instalem lá dentro do container.
+
+28
+00:02:17.420 --> 00:02:20.880
+Mas, deixa eu voltar aqui para o modo normal da minha aplicação.
+
+29
+00:02:21.080 --> 00:02:25.400
+Aqui ela está rodando com o DevContain container e aqui está rodando de forma normal.
+
+30
+00:02:25.400 --> 00:02:32.100
+Se você quiser rodar a aplicação com o Docker, simplesmente faça um docker-compose up e depois
+
+31
+00:02:32.100 --> 00:02:43.460
+um exec app-bash e aí o comando npm run dev. Ele vai rodar um servidor na porta 3000, tá? Mas com esse
+
+32
+00:02:43.460 --> 00:02:46.000
+dev container eu faço aqui um comandinho, olha que legal
+
+33
+00:02:46.000 --> 00:02:49.380
+faço assim, open folding container
+
+34
+00:02:49.380 --> 00:02:50.660
+depois só dá enter
+
+35
+00:02:50.660 --> 00:02:52.880
+como já está configurado
+
+36
+00:02:52.880 --> 00:02:56.180
+aí ele vai funcionar
+
+37
+00:02:56.180 --> 00:03:00.140
+facilmente, ele vai
+
+38
+00:03:00.140 --> 00:03:02.020
+iniciar aqui
+
+39
+00:03:02.020 --> 00:03:05.500
+como container inclusive acho que já deve estar rodando é bem
+
+40
+00:03:05.500 --> 00:03:10.480
+rápido pronto está disponível aqui tá se vocês
+
+41
+00:03:10.480 --> 00:03:15.120
+se você quiser rodar com o node na sua máquina acho que o node 20 já é
+
+42
+00:03:15.120 --> 00:03:19.320
+suficiente mas estou rodando aqui com o node 22 mas eu não quero falar também
+
+43
+00:03:19.320 --> 00:03:26.300
+sobre docker nisso a pasta dev container, pasta do vs code
+
+44
+00:03:26.300 --> 00:03:31.760
+que eu tenho uma configuração da extensão REST client, nós vamos fazer várias
+
+45
+00:03:31.760 --> 00:03:35.100
+chamadas HTTP, óbvio, durante o curso
+
+46
+00:03:35.100 --> 00:03:40.000
+então, uma boa sugestão é essa extensão
+
+47
+00:03:40.000 --> 00:03:42.980
+que ela permite que você crie esses arquivos HTTP
+
+48
+00:03:42.980 --> 00:03:45.620
+que é o HTTP como é mesmo
+
+49
+00:03:45.620 --> 00:03:47.480
+eu acho muito legal isso aqui porque
+
+50
+00:03:47.480 --> 00:03:50.100
+se você nunca fez uma requisição HTTP
+
+51
+00:03:50.100 --> 00:03:52.220
+criando o texto
+
+52
+00:03:52.220 --> 00:03:54.060
+é dessa forma, fazendo
+
+53
+00:03:54.060 --> 00:03:55.960
+get, post, enfim, então
+
+54
+00:03:55.960 --> 00:03:57.720
+ela permite que você crie esses arquivos
+
+55
+00:03:57.720 --> 00:03:59.820
+e aí tem como pegar variáveis
+
+56
+00:03:59.820 --> 00:04:01.800
+dos valores das respostas pra poder
+
+57
+00:04:01.800 --> 00:04:03.860
+reusar em outros lugares, então todos
+
+58
+00:04:03.860 --> 00:04:05.880
+esses endpoints que estão aqui,
+
+59
+00:04:06.660 --> 00:04:11.140
+eles estão presentes nesse arquivo.
+
+60
+00:04:12.140 --> 00:04:17.460
+E aí, aqui na pasta source, nós vamos ter todo o código fonte que é desenvolvido.
+
+61
+00:04:17.600 --> 00:04:19.200
+Como eu falei, não quero que seja um curso de Node,
+
+62
+00:04:19.280 --> 00:04:23.440
+mas eu vou ter as minhas entidades, o carrinho, a categoria, o customer,
+
+63
+00:04:23.440 --> 00:04:25.900
+a ordem, o item da ordem,
+
+64
+00:04:25.980 --> 00:04:32.760
+porque uma ordem pode ter itens, o pagamento, produto e usuário que está relacionado aqui com o customer.
+
+65
+00:04:32.960 --> 00:04:40.300
+A gente vai entendendo isso durante as aulas, não vai ser difícil de entender porque eu fiz algo bem simples,
+
+66
+00:04:40.440 --> 00:04:47.860
+então aqui tem a pasta das entidades, tem a pasta de serviços que são as regras de negócio, eu fiz uma
+
+67
+00:04:47.860 --> 00:04:51.780
+separação aqui para que a gente se concentre
+
+68
+00:04:51.780 --> 00:04:55.980
+exatamente no REST, então tem o serviço aqui, por exemplo,
+
+69
+00:04:56.020 --> 00:05:00.340
+de categoria, eu posso criar categoria, pegar a categoria pelo ID, pegar a categoria
+
+70
+00:05:00.340 --> 00:05:03.860
+pelo slug, atualizar uma categoria, excluir a categoria,
+
+71
+00:05:04.060 --> 00:05:07.420
+listar, envolvendo ali paginação, ter um filtro e etc.
+
+72
+00:05:08.420 --> 00:05:11.940
+Aí no caso da order, por exemplo, a order tem ali o que ela
+
+73
+00:05:11.940 --> 00:05:16.300
+consegue receber, ela recebe o ID do consumidor, qual o método de pagamento,
+
+74
+00:05:16.400 --> 00:05:20.120
+qual o ID do carrinho e o token de um cartão
+
+75
+00:05:20.120 --> 00:05:24.160
+de crédito, se a gente for fazer pagamento com cartão de crédito, aí tem a listagem
+
+76
+00:05:24.160 --> 00:05:25.060
+das orders.
+
+77
+00:05:27.920 --> 00:05:31.980
+A gente vai entendendo a aplicação, não quero explicar todos os detalhes nesse momento.
+
+78
+00:05:31.980 --> 00:05:42.340
+Aí tem a parte aqui de validação, validando alguns dados que vêm ali da requisição, né?
+
+79
+00:05:42.680 --> 00:05:45.840
+E aqui está a minha aplicação principal, tá?
+
+80
+00:05:46.360 --> 00:05:50.800
+Então, nós temos aqui o estabelecimento do Express
+
+81
+00:05:50.800 --> 00:05:53.320
+e ele vai acabar criando todas as rotas.
+
+82
+00:05:53.440 --> 00:05:58.000
+Então, JWT, exceção, porque quando eu tenho essa parte, por exemplo, de...
+
+83
+00:06:00.000 --> 00:06:04.480
+Customer aqui, ó, por exemplo, Create Customer.
+
+84
+00:06:04.500 --> 00:06:07.680
+customer aqui, por exemplo, create customer.
+
+85
+00:06:10.160 --> 00:06:10.840
+Então, eu fiz o roteamento em cada arquivo.
+
+86
+00:06:13.960 --> 00:06:14.580
+Aqui dentro de routes, por exemplo,
+
+87
+00:06:18.460 --> 00:06:18.600
+eu tenho aqui a rota aberta, que é a parte de create customer.
+
+88
+00:06:21.220 --> 00:06:24.860
+Mas em admin, se eu vir em admin customer routes, eu tenho create route, get route by id, etc.
+
+89
+00:06:26.160 --> 00:06:28.700
+Todos estão pegando o serviço e fazendo o processamento
+
+90
+00:06:28.700 --> 00:06:30.360
+para que a gente não tenha confusão
+
+91
+00:06:30.360 --> 00:06:31.920
+aqui na hora de fazer as nossas coisas.
+
+92
+00:06:32.340 --> 00:06:34.360
+Inclusive é uma boa recomendação que você separe,
+
+93
+00:06:34.700 --> 00:06:36.280
+tenha pelo menos alguma separação
+
+94
+00:06:36.280 --> 00:06:38.440
+para que as suas
+
+95
+00:06:38.440 --> 00:06:39.920
+rotas, os seus controllers,
+
+96
+00:06:39.920 --> 00:06:41.840
+isso aqui acaba sendo
+
+97
+00:06:41.840 --> 00:06:43.780
+controller, não fique
+
+98
+00:06:43.780 --> 00:06:46.740
+tendo aquelas preocupações com regras de negócio, mas eu não quero falar
+
+99
+00:06:46.740 --> 00:06:48.980
+sobre isso, isso aí já seria uma outra
+
+100
+00:06:48.980 --> 00:06:50.720
+história, outro aspecto, outro curso
+
+101
+00:06:50.720 --> 00:06:53.000
+tá, vamos brincar
+
+102
+00:06:53.000 --> 00:06:54.640
+um pouquinho aqui com a nossa API
+
+103
+00:06:54.640 --> 00:06:56.520
+então eu vou rodar o npm run dev
+
+104
+00:06:56.520 --> 00:06:58.940
+ele vai rodar esse servidor
+
+105
+00:06:58.940 --> 00:07:00.460
+na porta 3000
+
+106
+00:07:00.460 --> 00:07:02.540
+então como a gente está trabalhando com o SQLite
+
+107
+00:07:02.540 --> 00:07:04.460
+memória, se você quiser resetar
+
+108
+00:07:16.640 --> 00:07:27.980
+o banco de dados, é só ir em qualquer arquivo TS lá e uma categoria, criar um produto ou até listar os
+
+109
+00:07:27.980 --> 00:07:31.340
+customers, eu preciso estar autenticado.
+
+110
+00:07:32.080 --> 00:07:36.300
+E também na hora de terminar a compra, obviamente eu preciso
+
+111
+00:07:36.300 --> 00:07:40.460
+de estar autenticado. Então, esse valor, ele é armazenado
+
+112
+00:07:40.460 --> 00:07:43.920
+aqui nessa variávelzinha, através dessa
+
+113
+00:07:43.920 --> 00:07:47.760
+instrução. nós podemos nomear
+
+114
+00:07:47.760 --> 00:07:52.760
+requests, eu pego o response Borrow e tenho acesso a qualquer informação, tenho o token
+
+115
+00:07:52.760 --> 00:07:57.160
+aqui para poder usar em qualquer lugar. Tem a seção login por seção que eu não vou
+
+116
+00:07:57.160 --> 00:08:00.880
+fazer agora, mas eu posso criar aqui um custom, é uma rota aberta, não preciso do token,
+
+117
+00:08:00.880 --> 00:08:05.680
+estou me registrando ali no meu e-commerce, mas ela tem um nomezinho também,
+
+118
+00:08:09.340 --> 00:08:09.780
+então eu envio aqui nome, e-mail, password de telefone, os dados comuns,
+
+119
+00:08:13.560 --> 00:08:13.820
+e ele cria para mim a minha conta do Customer, e obviamente tem que tirar o password,
+
+120
+00:08:19.200 --> 00:08:19.320
+eu não estou com essas preocupações, ah, eu tenho que tirar essa informação aqui da resposta,
+
+121
+00:08:26.220 --> 00:08:29.760
+isso aqui são detalhes de ajustes da nossa API, mas o Customer tem as suas informações de fone e endereço e ele é um usuário no final das contas porque ele pode fazer login.
+
+122
+00:08:30.200 --> 00:08:34.220
+E aí eu consigo pegar o ID do Customer justamente daquela mesma forma,
+
+123
+00:08:34.220 --> 00:08:39.220
+porque na hora que eu quiser listar um Customer usando a parte administrativa,
+
+124
+00:08:39.960 --> 00:08:45.440
+eu faço um get CustomerById passando o id usando um get.
+
+125
+00:08:46.040 --> 00:08:48.100
+Isso aqui é mais comum do que a gente imagina.
+
+126
+00:08:48.560 --> 00:08:52.080
+Aí ele vai conseguir listar ali, até não coloquei as informações do usuário, enfim.
+
+127
+00:08:53.360 --> 00:08:58.680
+Aí eu consigo listar os customers utilizando paginação, tem até o total de três ali.
+
+128
+00:08:58.680 --> 00:09:03.560
+E aí tem o update customer usa post, o delete também.
+
+129
+00:09:03.500 --> 00:09:07.100
+E aí tem o updateCustomerUsaPost, o delete também.
+
+130
+00:09:09.200 --> 00:09:09.320
+Eu não vou focar neles agora.
+
+131
+00:09:11.000 --> 00:09:11.180
+Eu posso criar aqui uma categoria.
+
+132
+00:09:15.060 --> 00:09:17.740
+A categoria tem o slug, que é essa identificação única ali que eu posso usar na URL para não expor o ID.
+
+133
+00:09:18.560 --> 00:09:21.340
+E aí eu pego tanto o valor do ID do slug para poder brincar.
+
+134
+00:09:21.480 --> 00:09:23.340
+Então, eu posso pegar a categoria pelo slug.
+
+135
+00:09:23.340 --> 00:09:26.400
+Eu passo o slug com o valor dele via a variável para poder brincar, então eu posso pegar a categoria pelo slug, eu passo o slug com o valor dele
+
+136
+00:09:26.400 --> 00:09:28.360
+via a variável para poder ficar fácil
+
+137
+00:09:28.360 --> 00:09:30.120
+então o arquivo aqui está fácil
+
+138
+00:09:30.120 --> 00:09:32.300
+para poder brincar, aí tem a listagem ali
+
+139
+00:09:32.300 --> 00:09:32.760
+por
+
+140
+00:09:32.760 --> 00:09:36.420
+imaginação
+
+141
+00:09:36.420 --> 00:09:38.500
+list categories, a gente já viu esse padrão
+
+142
+00:09:38.500 --> 00:09:40.500
+aqui, agora vamos para a parte do produto
+
+143
+00:09:40.500 --> 00:09:42.540
+para poder criar um produto tem que ter
+
+144
+00:09:42.540 --> 00:09:44.340
+acesso ao token, inclusive aqui
+
+145
+00:09:44.340 --> 00:09:47.960
+dá para colocar, na verdade
+
+146
+00:09:47.960 --> 00:09:50.640
+token dessa forma. Eu tinha até colocado o token
+
+147
+00:09:50.640 --> 00:09:55.700
+hardcoded ali. Então eu consigo criar aqui. O produto tem
+
+148
+00:09:55.700 --> 00:09:59.620
+o nome, o slug, o slug é passado aqui, a descrição
+
+149
+00:09:59.620 --> 00:10:03.760
+o produto e a categoria que ele está envolvido. Então ele pega ali o valor da categoria
+
+150
+00:10:03.760 --> 00:10:06.220
+e a gente consegue criar esse produto
+
+151
+00:10:06.220 --> 00:10:08.120
+aqui. Aí eu posso pegar
+
+152
+00:10:08.120 --> 00:10:10.460
+um produto pelo ID, se eu estiver na administrativa,
+
+153
+00:10:10.540 --> 00:10:12.080
+pegar pelo Slug, se estiver aberto.
+
+154
+00:10:12.580 --> 00:10:13.880
+Aí tem o Update Product,
+
+155
+00:10:14.180 --> 00:10:15.740
+passando aqui o... inclusive
+
+156
+00:10:15.740 --> 00:10:18.080
+esse Update, eu vou até
+
+157
+00:10:18.080 --> 00:10:20.180
+passar aqui o produto, ou melhor,
+
+158
+00:10:20.340 --> 00:10:22.140
+o ID da categoria, para depois não
+
+159
+00:10:22.140 --> 00:10:25.460
+dar erro lá, para poder deixar melhor aí para vocês,
+
+160
+00:10:25.520 --> 00:10:27.040
+eu posso fazer a exclusão também.
+
+161
+00:10:28.140 --> 00:10:31.640
+Aqui tem a listagem de produto, a listagem mais específica,
+
+162
+00:10:31.840 --> 00:10:35.620
+tem a paginação e tem alguns filtros que nós podemos fazer.
+
+163
+00:10:36.200 --> 00:10:39.380
+E eu posso também fazer o listproducts.csv,
+
+164
+00:10:39.460 --> 00:10:41.240
+isso aqui seria muito comum, área administrativa,
+
+165
+00:10:41.240 --> 00:10:44.620
+eu quero exportar e colocar no Excel algo do tipo.
+
+166
+00:10:42.200 --> 00:10:43.740
+comum, área administrativa, eu quero exportar e colocar no Excel
+
+167
+00:10:43.740 --> 00:10:46.060
+algo do tipo, então a gente acaba tendo
+
+168
+00:10:46.060 --> 00:10:47.920
+aqui as linhas
+
+169
+00:10:47.920 --> 00:10:50.260
+com as informações
+
+170
+00:10:50.260 --> 00:10:51.820
+do meu produto
+
+171
+00:10:51.820 --> 00:10:53.980
+tem algo de errado aqui, mas isso aqui é bem
+
+172
+00:10:53.980 --> 00:10:56.060
+comum também, eu deixei dessa forma
+
+173
+00:10:56.060 --> 00:10:58.080
+tá bem freestyle, e eu posso
+
+174
+00:10:58.080 --> 00:11:00.320
+criar o carrinho, aqui o carrinho é mantido
+
+175
+00:11:00.320 --> 00:11:01.920
+através de cookie
+
+176
+00:11:01.920 --> 00:11:03.440
+sessão, porque aí
+
+177
+00:11:03.440 --> 00:11:21.100
+eu não preciso estar autenticado, eu crio ali uma sessão para ele, coloco o cookie lá no browser, aquela história toda, então eu posso adicionar aqui um item no carrinho, na verdade ele faz mais do que isso, ele adiciona e cria o carrinho, então eu tenho o carrinho com o produto 1, uma quantidade que eu coloquei aqui,
+
+178
+00:11:23.720 --> 00:11:23.820
+que eu coloquei aqui. E tá vendo que ele veio aqui o setCookie, né?
+
+179
+00:11:27.760 --> 00:11:27.920
+Esse aqui é o header que faz o browser escrever o cookie lá.
+
+180
+00:11:31.400 --> 00:11:32.460
+Então eu posso passar aqui esse valor pra pegar o carrinho,
+
+181
+00:11:35.620 --> 00:11:39.300
+para remover o item do carrinho, e para limpar o carrinho.
+
+182
+00:11:39.860 --> 00:11:42.680
+Então, por exemplo, se eu quiser pegar o carrinho, eu não passo o ID do
+
+183
+00:11:42.680 --> 00:11:46.940
+cart, né? Eu passo o cookie, que aí o servidor vai conseguir identificar.
+
+184
+00:11:47.420 --> 00:11:49.460
+Então, quando eu faço aqui, ó, ele mostrou.
+
+185
+00:11:50.000 --> 00:11:51.600
+Posso remover o item do carrinho.
+
+186
+00:11:51.980 --> 00:11:53.520
+Item removido com sucesso.
+
+187
+00:11:54.220 --> 00:11:57.380
+E eu tenho o clear chart, que faz ali o post.
+
+188
+00:11:57.380 --> 00:12:00.580
+Ele limpa o carrinho, que seriam as operações mais básicas, né?
+
+189
+00:12:00.600 --> 00:12:03.860
+Mas vamos criar aqui um novo carrinho.
+
+190
+00:12:09.940 --> 00:12:11.020
+Vou básicas, mas vamos criar aqui um novo carrinho, vou pegar aqui esse cookie, e na hora de fazer a criação da ordem,
+
+191
+00:12:45.520 --> 00:12:47.200
+eu não passo qual é o ID do carrinho, aqui eu estou passando somente, eu já consigo pegar o ID do customer, mas eu não sei qual carrinho que ele está utilizando, porque na hora que ele foi criar aqui o carrinho, ele não estou autenticado na hora de criar o carrinho, se eu passasse aqui o authorization bearer
+
+192
+00:12:47.200 --> 00:12:49.620
+token, ele acabaria vendo
+
+193
+00:12:49.620 --> 00:12:51.520
+ah, tem o ID do usuário, então
+
+194
+00:12:51.520 --> 00:12:53.560
+vou pegar ali o ID do customer e vou
+
+195
+00:12:53.560 --> 00:12:55.440
+criar o carrinho relacionado a ele, eu não sei
+
+196
+00:12:55.440 --> 00:12:57.540
+qual é o carrinho, então
+
+197
+00:12:57.540 --> 00:12:59.040
+tem que ser passado aqui via
+
+198
+00:12:59.040 --> 00:13:25.980
+cookie, né, então eu passo ali, ó, tipo pag do cartão de crédito, que não importa, aí eu faço ali o post, ele cria lá a ordem, né, tem aqui o consumidor, o item lá que eu acabei de comprar, ele tá pendente, né, não terminei de fazer o pagamento, e aqui tá o pagamento que se tentou fazer também, na verdade tá até pago, aqui eu não mudei o status, por exemplo, da ordem, seria outros ajustes da API, eu posso listar aqui as minhas ordens, enfim.
+
+199
+00:13:26.480 --> 00:13:28.960
+Então, é um arquivo que você consegue brincar sempre,
+
+200
+00:13:29.460 --> 00:13:32.980
+fez qualquer mudança, você foi brincando ali,
+
+201
+00:13:32.980 --> 00:13:38.040
+você não quer resetar tudo, abre qualquer arquivo, faz um save aqui,
+
+202
+00:13:38.560 --> 00:13:43.720
+ele vai levantar o servidor de novo, e aí a gente está tudo zerado novamente.
+
+203
+00:13:43.840 --> 00:13:44.600
+Show de bola, pessoal.
+
+204
+00:13:45.620 --> 00:13:48.000
+Então, uma vez agora
+
+205
+00:13:48.000 --> 00:13:49.640
+que a gente já sabe essas regras ali,
+
+206
+00:13:49.780 --> 00:13:51.200
+já expliquei como que roda tudo,
+
+207
+00:13:51.760 --> 00:13:53.820
+nós vamos ver alguns pontos
+
+208
+00:13:53.820 --> 00:13:56.120
+que estão freestyle
+
+209
+00:13:56.120 --> 00:13:57.880
+pra que a gente entenda depois
+
+210
+00:13:57.880 --> 00:14:00.200
+as modificações que vão ser necessárias
+
+211
+00:14:00.200 --> 00:14:02.280
+e etc. Nós vamos sempre conversando
+
+212
+00:14:02.280 --> 00:14:04.220
+sobre os conceitos
+
+213
+00:14:04.220 --> 00:14:06.000
+que não estão sendo aplicados do REST
+
+214
+00:14:06.000 --> 00:14:08.040
+eu quero deixar aqui bem claro
+
+215
+00:14:08.040 --> 00:14:08.600
+uma coisa
+
+216
+00:14:08.600 --> 00:14:11.500
+esse exemplo
+
+217
+00:14:11.500 --> 00:14:13.780
+ele está presente em várias empresas
+
+218
+00:14:13.780 --> 00:14:15.640
+eu já vi em muitas
+
+219
+00:14:15.640 --> 00:14:17.540
+inclusive em empresas bem
+
+220
+00:14:17.540 --> 00:14:20.000
+grandes, tem um faturamento bem legal
+
+221
+00:14:20.000 --> 00:14:21.340
+e não é
+
+222
+00:14:21.340 --> 00:14:23.740
+um julgamento, não é errado
+
+223
+00:14:23.740 --> 00:14:24.880
+não existe certo e errado
+
+224
+00:14:24.880 --> 00:14:26.060
+essa API aqui pode estar servindo e dando um julgamento, não é errado, não existe certo e errado.
+
+225
+00:14:30.380 --> 00:14:30.520
+Essa API aqui pode estar servindo e dando um faturamento muito grande para a empresa,
+
+226
+00:14:35.360 --> 00:14:35.480
+mas no momento que a empresa quiser aplicar aqueles princípios lá,
+
+227
+00:14:40.900 --> 00:14:40.960
+a aplicação seja escalável e a gente consiga ir mantendo essa aplicação ao longo do tempo,
+
+228
+00:14:46.080 --> 00:14:47.980
+nós vamos ter vários problemas, porque quanto mais pessoas estiverem mexendo naquele modelo freestyle ali, mais
+
+229
+00:14:47.980 --> 00:14:50.120
+problemas vão acontecer, a aplicação
+
+230
+00:14:50.120 --> 00:14:52.060
+vai se perdendo o controle, no caso a gente tá falando
+
+231
+00:14:52.060 --> 00:14:53.800
+somente do REST, né? O REST vai
+
+232
+00:14:53.800 --> 00:14:56.140
+acabar virando uma bagunça porque cada um pode
+
+233
+00:14:56.140 --> 00:14:57.860
+criar o que for ali
+
+234
+00:14:57.860 --> 00:15:00.340
+e a gente não tá utilizando a essência de fato.
+
+235
+00:15:00.940 --> 00:15:02.280
+A gente tá nem falando
+
+236
+00:15:02.280 --> 00:15:03.580
+das coisas práticas.
+
+237
+00:15:05.820 --> 00:15:07.780
+Aqui fato. A gente tá nem falando das coisas práticas. Aqui nessa API nós não estamos utilizando aquela essência que a gente
+
+238
+00:15:07.780 --> 00:15:09.560
+viu lá no capítulo anterior. Show de bola!
+
+239
+00:15:09.980 --> 00:15:11.560
+Então vamos seguir nossa saga, é isso aí
+
+240
+00:15:11.560 --> 00:15:12.600
+e até a próxima.
+

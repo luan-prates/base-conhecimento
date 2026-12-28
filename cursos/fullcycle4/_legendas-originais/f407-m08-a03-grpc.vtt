@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:03.560
+Agora chegou a hora de eu apresentar para vocês a aplicação de RPC.
+
+2
+00:00:03.940 --> 00:00:06.500
+Porém, antes eu preciso fazer um adendo em relação à aula anterior.
+
+3
+00:00:06.980 --> 00:00:10.680
+Então, no final da aula eu percebi aqui que nós não estávamos atualizando
+
+4
+00:00:10.680 --> 00:00:13.480
+o pico de memória consumido pela nossa aplicação,
+
+5
+00:00:13.960 --> 00:00:18.240
+então eu adicionei essa linha de código aqui, o que permite a atualização desse valor.
+
+6
+00:00:18.680 --> 00:00:23.080
+Porém, eu não me dei conta que a média da memória não estava sendo atualizada.
+
+7
+00:00:23.360 --> 00:00:27.820
+Então, eu farei o seguinte, na verdade eu vou colocar aqui um total memory,
+
+8
+00:00:27.940 --> 00:00:33.020
+nós vamos coletar aqui a memória total utilizada, vou inicializar com 0,
+
+9
+00:00:33.520 --> 00:00:40.820
+e aqui embaixo eu vou coletar esse valor, eu vou atualizar o valor a partir do uso da memória.
+
+10
+00:00:40.820 --> 00:00:45.940
+Então chamando aqui memory usage, nós podemos dar uma otimizada colocando aqui current memory
+
+11
+00:00:45.940 --> 00:00:47.460
+e então
+
+12
+00:00:47.460 --> 00:00:49.860
+coletar de fato
+
+13
+00:00:49.860 --> 00:00:51.980
+a memória para nós não fazermos o mesmo processo
+
+14
+00:00:51.980 --> 00:00:53.880
+duas vezes, tá? Então agora
+
+15
+00:00:53.880 --> 00:00:55.380
+sim eu tenho aqui o total de memória
+
+16
+00:00:55.380 --> 00:00:58.140
+e agora aqui embaixo eu posso simplesmente
+
+17
+00:00:58.140 --> 00:00:59.780
+pegar esse total
+
+18
+00:00:59.780 --> 00:01:01.720
+memory e dividir
+
+19
+00:01:01.720 --> 00:01:04.160
+por total messages
+
+20
+00:01:04.160 --> 00:01:45.400
+isso, total messages, uma vez que nós estamos atualizando aqui o valor total da memória a cada mensagem que nós recebemos, então para nós obtermos um valor muito discrepante de fato da média, então eu farei o seguinte, ao invés de average memory aqui, eu vou ter um total memory, eu vou inicializar também com 0 e vou atualizar aqui esse total de memória, tá? Então, vamos simplesmente incrementar com
+
+21
+00:01:45.400 --> 00:01:47.420
+a memória corrente,
+
+22
+00:01:48.040 --> 00:01:50.020
+beleza? E agora aqui embaixo
+
+23
+00:01:50.020 --> 00:01:52.080
+nós podemos utilizar esse total memory aqui
+
+24
+00:01:52.080 --> 00:01:53.500
+da mesma forma, tá?
+
+25
+00:01:53.980 --> 00:01:55.400
+Na verdade, aqui
+
+26
+00:01:55.400 --> 00:01:57.400
+em log stats.
+
+27
+00:01:57.960 --> 00:01:59.900
+Então, nós vamos aqui ter essa média de memória,
+
+28
+00:02:00.000 --> 00:02:01.860
+na verdade agora é o total da memória
+
+29
+00:02:01.860 --> 00:02:03.940
+dividido pelo total
+
+30
+00:02:03.940 --> 00:02:05.260
+de mensagens. Deixa eu verificar aqui qual é o total da memória dividido pelo total de mensagens.
+
+31
+00:02:05.760 --> 00:02:07.560
+Deixa eu verificar aqui qual é o total count.
+
+32
+00:02:08.500 --> 00:02:14.180
+Agora sim nós temos de fato essa média mais bem computada, um pouquinho mais precisa.
+
+33
+00:02:14.920 --> 00:02:18.140
+Agora nós vamos de fato até a nossa aplicação de RPC.
+
+34
+00:02:19.200 --> 00:02:21.120
+Deixa eu abrir ela aqui.
+
+35
+00:02:21.120 --> 00:02:22.820
+Beleza, temos o server e o client.
+
+36
+00:02:23.220 --> 00:02:26.020
+O server ainda em Node.js,
+
+37
+00:02:26.500 --> 00:02:29.740
+mas nós temos a pasta protos com o nosso contrato,
+
+38
+00:02:29.840 --> 00:02:32.620
+observe que nós temos aqui um service sensor service,
+
+39
+00:02:33.240 --> 00:02:39.760
+nós temos o método stream sensor data, que recebe um stream e que também retorna um stream,
+
+40
+00:02:40.420 --> 00:02:46.440
+e os dados são os mesmos que nós estávamos enviando e recebendo lá na nossa API REST.
+
+41
+00:02:46.560 --> 00:02:51.140
+Nós temos o ID do sensor, o ID da região, a temperatura, a umidade e a pressão,
+
+42
+00:02:51.580 --> 00:02:54.700
+e retornamos o total de mensagens recebidas até aquele momento,
+
+43
+00:02:55.280 --> 00:02:58.000
+e a média de temperatura, umidade e pressão.
+
+44
+00:02:58.400 --> 00:03:02.440
+Então, não tem nenhum segredo, nós estamos trabalhando aqui com streaming bidirecional,
+
+45
+00:03:02.860 --> 00:03:06.640
+onde nós recebemos uma mensagem e retornamos outra mensagem.
+
+46
+00:03:07.360 --> 00:03:11.780
+Nós vamos fechar aqui este arquivo e vamos dar uma olhada no arquivo server.js.
+
+47
+00:03:12.240 --> 00:03:19.440
+Observe que também para o server, utilizando o Node, não é necessário nós compilarmos o arquivo .proto,
+
+48
+00:03:19.440 --> 00:03:24.880
+já que esse processo de geração de código acontece de forma dinâmica em tempo de execução,
+
+49
+00:03:27.560 --> 00:03:27.820
+utilizando, claro, o protoloader.
+
+50
+00:03:36.620 --> 00:03:41.280
+Nós podemos trabalhar com a compilação deste arquivo .proto de antemão, porém, nós iríamos adicionar uma certa complexidade aqui no nosso código, não há necessidade disso, nós podemos utilizar para isso o protoloader.
+
+51
+00:03:41.840 --> 00:03:46.200
+Beleza? Nós temos aqui a mesma lógica, onde nós inicializamos
+
+52
+00:03:46.200 --> 00:03:48.160
+todas as variáveis
+
+53
+00:03:48.160 --> 00:03:50.060
+que nós precisamos, inicializamos aqui
+
+54
+00:03:50.060 --> 00:03:52.420
+o pico de memória, o total da memória
+
+55
+00:03:52.420 --> 00:03:54.120
+e as estatísticas
+
+56
+00:03:54.120 --> 00:03:56.120
+do garbage collector. Coletamos essas
+
+57
+00:03:56.120 --> 00:03:57.680
+estatísticas da mesma forma,
+
+58
+00:03:57.940 --> 00:03:59.520
+utilizando aqui o performance hooks,
+
+59
+00:03:59.980 --> 00:04:01.980
+filtrando pelo entry type igual a
+
+60
+00:04:01.980 --> 00:04:04.120
+garbage collector. A coleta
+
+61
+00:04:04.120 --> 00:04:07.420
+de utilização de memória acontece exatamente da mesma forma.
+
+62
+00:04:08.100 --> 00:04:12.580
+Agora nós temos aqui uma função auxiliar que envia de fato a média,
+
+63
+00:04:12.580 --> 00:04:15.960
+que envia cada uma das respostas, onde nós recebemos a call,
+
+64
+00:04:16.100 --> 00:04:18.600
+o objeto que representa aquela call que nós estamos executando.
+
+65
+00:04:18.980 --> 00:04:21.480
+Nós calculamos a média de cada um dos valores,
+
+66
+00:04:21.920 --> 00:04:26.060
+então utilizamos esse call aqui para escrever no nosso stream, mas
+
+67
+00:04:26.060 --> 00:04:27.820
+de fato estamos agora enviando
+
+68
+00:04:27.820 --> 00:04:30.080
+a resposta para cada uma das nossas
+
+69
+00:04:30.080 --> 00:04:31.960
+mensagens, enviando aqui o total
+
+70
+00:04:31.960 --> 00:04:33.800
+received, a média de temperatura,
+
+71
+00:04:33.960 --> 00:04:36.100
+umidade e pressão. Temos aquela
+
+72
+00:04:36.100 --> 00:04:38.040
+mesma função auxiliar que loga
+
+73
+00:04:38.040 --> 00:04:39.940
+as nossas estatísticas, que loga as
+
+74
+00:04:39.940 --> 00:04:41.940
+nossas métricas, observe que nós não
+
+75
+00:04:41.940 --> 00:04:43.820
+temos nada diferente daquilo que eu mostrei lá na
+
+76
+00:04:43.820 --> 00:04:51.740
+aplicação REST, e aqui nós temos a função principal, nós temos a função StreamSensorData que recebe a
+
+77
+00:04:51.740 --> 00:04:57.980
+chamada e sempre que ela ouve a um evento de data, ou seja, sempre que uma mensagem ela é recebida,
+
+78
+00:04:58.640 --> 00:05:07.140
+ela atualiza os valores aqui de total, total count, total tem preto total um umir e o total precho então ela
+
+79
+00:05:07.140 --> 00:05:13.140
+faz o envio da mensagem utilizando a função sem de árvore nós então coletamos a utilização de memória
+
+80
+00:05:13.140 --> 00:05:19.260
+Observe que para cada mensagem recebida nós coletamos a utilização de memória assim como
+
+81
+00:05:19.260 --> 00:05:27.640
+nós fizemos para cada request recebido lá na nossa aplicação REST. E nós temos aqui no final, quando a chamada é finalizada,
+
+82
+00:05:28.080 --> 00:05:33.320
+nós logamos as estatísticas, nós reinicializamos aqui as nossas variáveis
+
+83
+00:05:33.320 --> 00:05:36.360
+e de fato finalizamos a chamada aqui do nosso lado.
+
+84
+00:05:36.820 --> 00:05:40.960
+Então nós temos aqui toda a lógica neste método StreamSensorData.
+
+85
+00:05:40.960 --> 00:05:48.780
+E por fim nós temos o StartServer,nde nós criamos um gRPCServer, nós adicionamos o nosso serviço,
+
+86
+00:05:48.880 --> 00:05:56.640
+observe que nós referenciamos aqui o nosso proto, né? O sensor proto, a partir aqui do loadback de definition, certo?
+
+87
+00:05:57.020 --> 00:06:14.140
+Observe também que nós estamos referenciando aqui o sensorService, porque nós poderíamos ter mais de um serviço, mas aqui estamos utilizando esse serviço. E aqui nós passamos a função StreamSensorData, que é justamente o nome do nosso método, StreamSensorData.
+
+88
+00:06:14.740 --> 00:06:19.940
+Então nós fazemos o bind aqui na porta 50051 e é isso.
+
+89
+00:06:20.180 --> 00:06:22.420
+Ao final nós iniciamos aqui o nosso server.
+
+90
+00:06:22.800 --> 00:06:25.380
+Então é algo bem simples, não tem nenhum segredo,
+
+91
+00:06:25.460 --> 00:06:27.660
+observe que trabalhar com Node é bem tranquilo,
+
+92
+00:06:27.740 --> 00:06:29.900
+trabalhar com Node e de RPC,
+
+93
+00:06:30.080 --> 00:06:32.360
+tanto do lado do server como do lado do client,
+
+94
+00:06:32.820 --> 00:06:34.700
+não há realmente nenhum segredo aqui.
+
+95
+00:06:35.160 --> 00:06:40.120
+Agora nós vamos repassar aqui a nossa aplicação do lado do client,
+
+96
+00:06:40.320 --> 00:06:43.260
+então vamos fechar, server, agora vamos abrir aqui o client,
+
+97
+00:06:44.040 --> 00:06:46.120
+observe que nós temos o
+
+98
+00:06:46.120 --> 00:06:51.280
+arquivo pronto mesmo arquivo pronto sem nenhuma diferença porém nós temos aqui os arquivos
+
+99
+00:06:51.280 --> 00:06:56.760
+compilados tá esse código aqui ele é gerado automaticamente pelo pronto compiler eu já
+
+100
+00:06:56.760 --> 00:07:01.120
+vou explicar para vocês como nós podemos gerar esses arquivos porque nós podemos utilizar um
+
+101
+00:07:01.120 --> 00:07:06.380
+próprio módulo do python para nós gerarmos esse arquivos. Mas vamos dar uma olhada aqui primeiro
+
+102
+00:07:06.380 --> 00:07:08.720
+no arquivo main.py
+
+103
+00:07:08.720 --> 00:07:10.520
+onde nós vamos
+
+104
+00:07:10.520 --> 00:07:12.040
+novamente ter a mesma lógica.
+
+105
+00:07:12.460 --> 00:07:14.040
+Não tem muita diferença.
+
+106
+00:07:14.420 --> 00:07:16.200
+Só que aqui agora nós estamos trabalhando
+
+107
+00:07:16.200 --> 00:07:17.880
+com métodos
+
+108
+00:07:17.880 --> 00:07:20.220
+assíncronos. Observe que para Python
+
+109
+00:07:20.220 --> 00:07:22.300
+nós podemos criar um canal
+
+110
+00:07:22.300 --> 00:07:24.340
+um canal de comunicação assíncrono
+
+111
+00:07:24.340 --> 00:07:25.360
+ou síncrono. Para criar um canal, um canal de comunicação assíncrono ou síncrono.
+
+112
+00:07:25.400 --> 00:07:30.460
+Para criar um canal síncrono basta nós utilizarmos gRPC.insecureChannel,
+
+113
+00:07:30.860 --> 00:07:35.840
+no caso de nós não estarmos trabalhando com SSL, ou então nós criaríamos um canal seguro.
+
+114
+00:07:36.300 --> 00:08:06.340
+Mas nós temos a opção de criar um canal assíncrono, ou seja, as operações de I.O., o envio de mensagens, a transmissão de mensagens, por exemplo, através da rede, que é uma operação de I.O., elas agora não serão mais síncronas, elas podem ser assíncronas, ou seja, a nossa thread é liberada para executar alguma outra ação enquanto nós esperamos que uma mensagem seja enviada ou seja recebida. Então, trabalhar de forma assíncrona muitas vezes nos garante
+
+115
+00:08:06.340 --> 00:08:08.200
+uma maior performance da nossa aplicação
+
+116
+00:08:08.200 --> 00:08:10.140
+porque nós não precisamos deixar
+
+117
+00:08:10.140 --> 00:08:12.260
+a nossa thread bloqueada esperando
+
+118
+00:08:12.260 --> 00:08:14.180
+alguma resposta. Então, nós
+
+119
+00:08:14.180 --> 00:08:16.120
+vamos trabalhar aqui com esse método
+
+120
+00:08:16.120 --> 00:08:18.080
+assíncrono. É por isso que nós
+
+121
+00:08:18.080 --> 00:08:20.200
+temos a nossa função geradora
+
+122
+00:08:20.200 --> 00:08:22.140
+que agora também ela precisa
+
+123
+00:08:22.140 --> 00:08:23.520
+ser assíncrona.
+
+124
+00:08:23.880 --> 00:08:26.780
+Observe que eu estou utilizando o non-local aqui
+
+125
+00:08:26.780 --> 00:08:30.620
+para eu atualizar a variável centibytes,
+
+126
+00:08:30.720 --> 00:08:34.120
+porque essa variável aqui foi declarada fora do escopo dessa função.
+
+127
+00:08:34.580 --> 00:08:39.420
+Então, eu utilizo o non-local aqui e dessa forma eu consigo atualizar essa variável, tá?
+
+128
+00:08:40.300 --> 00:08:42.880
+A lógica aqui é a mesma, nós recebemos um countMessages
+
+129
+00:08:42.880 --> 00:08:45.340
+e iteramos aqui por countMessages
+
+130
+00:08:45.340 --> 00:08:49.680
+e estamos sempre dando um yield na mensagem, tá?
+
+131
+00:08:50.020 --> 00:08:55.820
+Lembrando que essa é uma função geradora, ou seja, essas mensagens, elas são geradas sob demanda.
+
+132
+00:08:56.660 --> 00:09:03.360
+Nós estamos aqui instanciando um sensor data, observe que eu estou referenciando o sensor PB2,
+
+133
+00:09:03.740 --> 00:09:05.040
+ou seja, de protobuffer,
+
+134
+00:09:05.300 --> 00:09:09.560
+que nós importamos aqui a partir destes arquivos que foram gerados.
+
+135
+00:09:09.880 --> 00:09:13.640
+Então, a partir de protos, a pasta protos, estamos aqui na pasta protos,
+
+136
+00:09:14.100 --> 00:09:19.520
+nós estamos importando o sensor PB2 e o sensor PB2 de RPC.
+
+137
+00:09:20.340 --> 00:09:22.380
+Beleza? Deixa eu fechar aqui novamente.
+
+138
+00:09:23.220 --> 00:09:29.500
+Então, nós instanciamos passando dados aleatórios, passando aqui simplesmente um UUI ID,
+
+139
+00:09:30.260 --> 00:09:37.380
+nós estamos passando aqui temperatura, umidade e pressão também randômicos e utilizando uma distribuição uniforme.
+
+140
+00:09:37.700 --> 00:09:46.120
+Atualizamos aqui os dados enviados a partir da função ByteSize, então todas as mensagens que nós criamos,
+
+141
+00:09:46.220 --> 00:09:47.420
+que nós geramos aqui,
+
+142
+00:09:47.840 --> 00:09:49.260
+utilizando as classes,
+
+143
+00:09:49.500 --> 00:09:52.640
+ou utilizando as classes,
+
+144
+00:09:52.720 --> 00:09:56.400
+as structs geradas pelo ProtoCompiler,
+
+145
+00:09:56.740 --> 00:09:58.720
+nós temos essa função ByteSize,
+
+146
+00:09:58.820 --> 00:10:02.260
+que nos permite capturar o tamanho daquela mensagem em bytes,
+
+147
+00:10:02.260 --> 00:10:04.240
+então já facilita um pouco a nossa vida.
+
+148
+00:10:04.940 --> 00:10:07.300
+Beleza, aqui nós inicializamos o nosso channel,
+
+149
+00:10:07.720 --> 00:10:09.100
+nós criamos aqui o nosso stub,
+
+150
+00:10:09.200 --> 00:10:10.580
+seria basicamente o nosso client,
+
+151
+00:10:11.180 --> 00:10:13.400
+nós obtemos aqui o start time,
+
+152
+00:10:14.400 --> 00:10:17.280
+obtemos também o nosso peak memory,
+
+153
+00:10:17.400 --> 00:10:19.200
+na verdade nós estamos inicializando
+
+154
+00:10:19.200 --> 00:10:23.480
+essa variável que captura o pico de utilização da memória,
+
+155
+00:10:23.680 --> 00:10:26.760
+inicializamos o total de memória com zero
+
+156
+00:10:26.760 --> 00:10:30.040
+e essas outras variáveis aqui de bytes enviados, recebidos,
+
+157
+00:10:30.140 --> 00:10:32.260
+e o total de mensagens também com zero.
+
+158
+00:10:32.720 --> 00:10:35.180
+E agora nós utilizamos o nosso stub
+
+159
+00:10:35.180 --> 00:10:38.500
+para chamar de fato o nosso método streamSensorData
+
+160
+00:10:38.500 --> 00:10:41.260
+passando a nossa função geradora.
+
+161
+00:10:41.360 --> 00:10:42.800
+Eu estou especificando um timeout aqui,
+
+162
+00:10:42.900 --> 00:10:44.420
+mas é porque eu estava fazendo uns testes,
+
+163
+00:10:50.860 --> 00:10:57.160
+mas nós não precisamos desse time out tá e nós recebemos aqui de volta um response e direito que seria uma forma de nós e terámos sobre as mensagens recebidas no nosso stream e nós podemos
+
+164
+00:10:57.160 --> 00:11:02.680
+fazer isso de forma assim então se nós tivéssemos aqui por exemplo operações de a eu nós não
+
+165
+00:11:02.680 --> 00:11:07.680
+deixaríamos a nossa thread bloqueada tá então nós garantiríamos uma performance um pouquinho melhor.
+
+166
+00:11:08.220 --> 00:11:11.300
+Nós fazemos a iteração sobre o nosso response iterator,
+
+167
+00:11:11.840 --> 00:11:14.120
+nós atualizamos as nossas métricas,
+
+168
+00:11:14.220 --> 00:11:16.180
+observe que eu estou pegando aqui o current memory,
+
+169
+00:11:16.780 --> 00:11:21.360
+estou atualizando o peak memory baseado nessa memória corrente
+
+170
+00:11:21.360 --> 00:11:26.120
+e também estou incrementando o total memory. Capturo
+
+171
+00:11:26.120 --> 00:11:27.780
+o tamanho da mensagem recebida,
+
+172
+00:11:28.400 --> 00:11:29.320
+capturo aqui
+
+173
+00:11:29.320 --> 00:11:31.640
+o message size,
+
+174
+00:11:31.920 --> 00:11:33.900
+e esse message size aqui eu obtive
+
+175
+00:11:33.900 --> 00:11:36.080
+a partir do response byte size
+
+176
+00:11:36.080 --> 00:11:37.920
+e também atualizo
+
+177
+00:11:37.920 --> 00:11:39.840
+o total messages com o total
+
+178
+00:11:39.840 --> 00:11:42.000
+received. Nós
+
+179
+00:11:42.000 --> 00:11:44.180
+então fazemos o print de todas as informações,
+
+180
+00:11:44.380 --> 00:11:46.140
+o print é exatamente igual àquele print que nós
+
+181
+00:11:46.140 --> 00:11:48.100
+Estamos fazendo lá para a nossa API
+
+182
+00:11:48.100 --> 00:11:50.160
+REST e após o nosso
+
+183
+00:11:50.160 --> 00:11:52.180
+Loop, ou seja, após nós terminarmos
+
+184
+00:11:52.180 --> 00:11:53.500
+De iterar sobre a nossa
+
+185
+00:11:53.500 --> 00:11:55.540
+Sobre o nosso stream de resposta
+
+186
+00:11:55.540 --> 00:11:58.160
+Nós então capturamos o tempo
+
+187
+00:11:58.160 --> 00:12:00.400
+Ou seja, o horário atual onde nós estamos
+
+188
+00:12:00.400 --> 00:12:02.440
+O horário atual em que nós finalizamos
+
+189
+00:12:02.440 --> 00:12:03.440
+A nossa iteração
+
+190
+00:12:03.440 --> 00:12:07.840
+Calculamos o nosso execution time,
+
+191
+00:12:07.960 --> 00:12:09.800
+ou seja, o end time menos o start time,
+
+192
+00:12:10.300 --> 00:12:12.600
+e dessa forma conseguimos também calcular o nosso throughput,
+
+193
+00:12:13.120 --> 00:12:15.880
+que é o total de mensagens dividido pelo tempo de execução.
+
+194
+00:12:16.820 --> 00:12:18.900
+E logo em seguida nós fazemos simplesmente o print
+
+195
+00:12:18.900 --> 00:12:20.620
+de todas essas informações,
+
+196
+00:12:20.760 --> 00:12:22.140
+o tempo total de execução, o throughput,
+
+197
+00:12:22.140 --> 00:12:24.480
+quantidade de bytes enviados e recebidos,
+
+198
+00:12:26.380 --> 00:12:26.900
+o consumo médio de memória, o tempo total de execução, o throughput, quantidade de bytes enviados e recebidos, o consumo médio de memória, o P de memória,
+
+199
+00:12:29.040 --> 00:12:31.640
+obtemos as estatísticas de garbage collector e logamos essas estatísticas.
+
+200
+00:12:32.100 --> 00:12:35.660
+Nós temos aqui um método que nos auxilia
+
+201
+00:12:35.660 --> 00:12:38.000
+nesse processo de obter a utilização de memória
+
+202
+00:12:38.000 --> 00:12:41.340
+e nós, por fim, chamamos o nosso método run,
+
+203
+00:12:41.760 --> 00:12:45.700
+passando as nossas 100 mil mensagens, o nosso parâmetro aqui de 100 mil,
+
+204
+00:12:46.240 --> 00:12:53.960
+agora utilizando um processo, melhor dizendo, assíncrono, utilizando aqui o async.io, certo?
+
+205
+00:12:54.400 --> 00:12:58.020
+Então, essa daqui é a nossa aplicação, esse daqui é o nosso serviço de RPC.
+
+206
+00:12:58.520 --> 00:13:00.520
+Observe que a lógica é bem parecida.
+
+207
+00:13:00.520 --> 00:13:06.200
+O que muda mesmo são esses detalhes de ou nós estamos enviando um request http,
+
+208
+00:13:06.880 --> 00:13:11.900
+ou nós estamos chamando um serviço RPC, no nosso caso um serviço de RPC.
+
+209
+00:13:12.640 --> 00:13:16.520
+Agora para finalizar eu vou mostrar para vocês como eu fiz o setup do projeto aqui em Python,
+
+210
+00:13:16.880 --> 00:13:19.600
+uma vez que nós ainda não trabalhamos com Python no decorrer deste curso.
+
+211
+00:13:20.080 --> 00:13:25.760
+Então nós vamos aqui para este exemplo criar um diretório, eu vou criar aqui um diretório chamado setup,
+
+212
+00:13:34.000 --> 00:13:35.600
+eu vou criar também um diretório chamado protos e eu vou mover aqui, na verdade eu vou copiar o arquivo sensor protos aqui para dentro desse novo diretório.
+
+213
+00:13:36.140 --> 00:13:36.620
+Beleza?
+
+214
+00:13:37.060 --> 00:13:42.180
+Agora o nosso primeiro passo é abrir aqui o terminal, então deixa eu criar aqui um novo terminal
+
+215
+00:13:42.180 --> 00:13:46.720
+e nós vamos primeiro Criar um
+
+216
+00:13:46.720 --> 00:13:48.520
+Ambiente virtual utilizando o vnv
+
+217
+00:13:48.520 --> 00:13:50.360
+Então vou criar aqui com o nome qualquer
+
+218
+00:13:50.360 --> 00:13:51.600
+.vnv, beleza?
+
+219
+00:13:52.060 --> 00:13:54.600
+Vou fazer a ativação deste ambiente
+
+220
+00:13:54.600 --> 00:13:56.840
+Claro, eu estou trabalhando aqui com o Mac
+
+221
+00:13:56.840 --> 00:13:58.680
+Então caso você esteja utilizando
+
+222
+00:13:58.680 --> 00:14:00.740
+Um sistema operacional diferente, pode ser que você tenha
+
+223
+00:14:00.740 --> 00:14:02.700
+Que utilizar um comando diferente
+
+224
+00:14:02.700 --> 00:14:04.960
+E agora eu farei a instalação
+
+225
+00:14:04.960 --> 00:14:06.020
+Desses três packages.
+
+226
+00:14:06.760 --> 00:14:09.840
+JRPG CIO, JRPG CIO-Tools e PSUtil.
+
+227
+00:14:10.200 --> 00:14:13.820
+Esse PSUtil é simplesmente para nós coletarmos as informações de memória.
+
+228
+00:14:14.300 --> 00:14:22.780
+Agora, esse JRPG CIO-Tools é o package, é o módulo que nos permite fazer a compilação dos nossos arquivos .proto
+
+229
+00:14:22.780 --> 00:14:25.600
+sem utilizar de forma explícita o protocompiler.
+
+230
+00:14:25.980 --> 00:14:29.540
+Vamos fazer aqui então a instalação desses packages
+
+231
+00:14:29.540 --> 00:14:34.960
+e agora para nós de fato fazermos a compilação aqui do nosso arquivo .proto,
+
+232
+00:14:35.260 --> 00:14:36.760
+nós precisamos executar esse comando.
+
+233
+00:14:37.420 --> 00:14:39.700
+Python menos m, informando qual é o módulo,
+
+234
+00:14:39.720 --> 00:14:42.600
+e o módulo é o gRPC underline tools.proto c.
+
+235
+00:14:46.220 --> 00:14:49.080
+Nós informamos aqui o diretório informamos o diretório python-out o diretório girpc python-out
+
+236
+00:14:49.080 --> 00:14:50.660
+observe que eu estou sempre
+
+237
+00:14:50.660 --> 00:14:52.380
+referenciando aqui o diretório raiz
+
+238
+00:14:52.380 --> 00:14:54.240
+e por fim nós apontamos para
+
+239
+00:14:54.240 --> 00:14:56.300
+o arquivo .proto
+
+240
+00:14:56.300 --> 00:14:58.060
+e é isso, nós executamos
+
+241
+00:14:58.060 --> 00:15:00.460
+ele disse que não há nenhum
+
+242
+00:15:00.460 --> 00:15:02.240
+diretório, claro, porque eu não
+
+243
+00:15:02.240 --> 00:15:04.340
+estou dentro do
+
+244
+00:15:04.340 --> 00:15:08.100
+diretório Claro porque eu não estou dentro do diretório do diretório setup eu acabei
+
+245
+00:15:08.100 --> 00:15:14.780
+criando o ambiente virtual fora desse diretório tão vamos fazer novamente tá vamos lá dar um e
+
+246
+00:15:14.780 --> 00:15:26.140
+activate aqui beleza eu vou excluir esse vem vi e agora vai ficar mais simples nós vamos até setup, ok? Agora nós vamos criar aqui
+
+247
+00:15:26.140 --> 00:15:27.200
+o nosso ambiente virtual,
+
+248
+00:15:28.360 --> 00:15:29.920
+perfeito, temos aqui o nosso
+
+249
+00:15:29.920 --> 00:15:31.660
+ambiente, nós vamos
+
+250
+00:15:31.660 --> 00:15:33.940
+agora ativar o nosso
+
+251
+00:15:33.940 --> 00:15:36.060
+ambiente, né? Então vamos rodar aqui o source activate,
+
+252
+00:15:36.740 --> 00:15:38.020
+e agora sim, nós
+
+253
+00:15:38.020 --> 00:15:39.180
+vamos fazer a compilação,
+
+254
+00:15:39.960 --> 00:15:42.020
+nós tivemos aqui um determinado
+
+255
+00:15:42.020 --> 00:15:43.980
+erro, porque eu esqueci de instalar os
+
+256
+00:15:43.980 --> 00:15:45.420
+packages, então vamos Então, vamos lá.
+
+257
+00:15:46.040 --> 00:15:50.300
+Vamos fazer todo o processo aqui certinho para vocês verem acontecendo em tempo real.
+
+258
+00:15:51.060 --> 00:15:51.460
+Beleza?
+
+259
+00:15:51.580 --> 00:15:53.860
+Packages instalados agora não vai dar erro.
+
+260
+00:15:54.260 --> 00:15:54.760
+Perfeito.
+
+261
+00:15:54.860 --> 00:15:55.280
+Não deu erro.
+
+262
+00:15:55.280 --> 00:15:58.960
+Observe que nós já temos aqui os dois arquivos que nós precisamos utilizar.
+
+263
+00:15:59.520 --> 00:16:01.200
+Dessa forma, nós temos o setup do projeto.
+
+264
+00:16:01.300 --> 00:16:05.840
+Agora, para você criar aquele client, criar ali o
+
+265
+00:16:05.840 --> 00:16:07.860
+channel, basta você dar
+
+266
+00:16:07.860 --> 00:16:09.640
+uma olhada nos exemplos, na documentação,
+
+267
+00:16:09.940 --> 00:16:11.860
+ou então pegar aqui mesmo desse projeto
+
+268
+00:16:11.860 --> 00:16:13.960
+de benchmark, mas aqui nesse
+
+269
+00:16:13.960 --> 00:16:15.900
+caso eu estou utilizando somente o
+
+270
+00:16:15.900 --> 00:16:18.100
+client e não o server.
+
+271
+00:16:18.940 --> 00:16:19.980
+Beleza? E é isso
+
+272
+00:16:19.980 --> 00:16:21.420
+então, eu acho que deu para
+
+273
+00:16:21.420 --> 00:16:23.960
+ter uma noção de como iniciar
+
+274
+00:16:23.960 --> 00:16:26.920
+o seu próprio projeto de RPC em Python.
+
+275
+00:16:27.140 --> 00:16:30.720
+Na próxima aula, nós iremos de fato executar essas duas aplicações.
+
+276
+00:16:31.180 --> 00:16:35.560
+Nós vamos coletar as informações geradas a partir desses prints que nós estamos fazendo
+
+277
+00:16:35.560 --> 00:16:38.280
+e vamos comparar essas informações.
+
+278
+00:16:38.840 --> 00:16:39.400
+Vejo você lá!
+

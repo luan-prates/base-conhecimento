@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.800
+Bom pessoal, no vídeo anterior a gente mostrou a nossa aplicação com um Node se conectando no MongoDB, né?
+
+2
+00:00:08.900 --> 00:00:11.760
+E por isso a gente colocou tudo isso dentro de uma network.
+
+3
+00:00:12.040 --> 00:00:15.000
+Agora a gente vai fazer uma experiência um pouco diferente, tá?
+
+4
+00:00:15.460 --> 00:00:16.420
+O que nós vamos fazer?
+
+5
+00:00:16.880 --> 00:00:20.400
+Eu vou criar duas networks diferentes.
+
+6
+00:00:20.540 --> 00:00:24.800
+Uma network para back-end e uma network para banco de dados.
+
+7
+00:00:25.540 --> 00:00:25.760
+Legal?
+
+8
+00:00:26.160 --> 00:00:29.920
+Eu apaguei aquela my network lá de exemplo que a gente acabou fazendo.
+
+9
+00:00:30.220 --> 00:00:33.040
+Então, se você for em docker network ls,
+
+10
+00:00:33.540 --> 00:00:36.120
+você vai ver que eu só tenho aquelas networks padrões.
+
+11
+00:00:36.480 --> 00:00:41.360
+Então, eu vou fazer o seguinte, eu vou dar um docker network create,
+
+12
+00:00:42.180 --> 00:00:44.720
+eu vou chamar esse aqui de back-end net,
+
+13
+00:00:44.720 --> 00:00:47.600
+e vou fazer uma outra de
+
+14
+00:00:47.600 --> 00:00:49.360
+db net
+
+15
+00:00:49.360 --> 00:00:52.420
+bacana, então eu tenho duas networks
+
+16
+00:00:52.420 --> 00:00:53.980
+diferentes aqui
+
+17
+00:00:53.980 --> 00:00:55.820
+separadas
+
+18
+00:00:55.820 --> 00:00:58.340
+qual que é a minha ideia? a minha ideia aqui é
+
+19
+00:00:58.340 --> 00:01:00.240
+eu vou subir a nossa aplicação com o node
+
+20
+00:01:00.240 --> 00:01:02.320
+na rede de
+
+21
+00:01:02.320 --> 00:01:03.940
+backend e vou subir o nosso
+
+22
+00:01:03.940 --> 00:01:06.780
+mongo db na nossa aplicação, na nossa
+
+23
+00:01:06.780 --> 00:01:08.640
+network de DB. Vamos ver o que
+
+24
+00:01:08.640 --> 00:01:10.160
+acontece aí nesses casos.
+
+25
+00:01:11.280 --> 00:01:12.600
+Vamos lá. Então, o que eu vou fazer
+
+26
+00:01:12.600 --> 00:01:14.700
+primeira coisa é rodar
+
+27
+00:01:14.700 --> 00:01:16.620
+o nosso MongoDB. Então, eu vou dar um
+
+28
+00:01:16.620 --> 00:01:18.060
+docker menos
+
+29
+00:01:18.060 --> 00:01:20.660
+docker run menos
+
+30
+00:01:20.660 --> 00:01:21.000
+d
+
+31
+00:01:21.000 --> 00:01:24.600
+docker run menos d menos
+
+32
+00:01:24.600 --> 00:01:26.600
+menos name, eu vou chamar esse cara de
+
+33
+00:01:26.600 --> 00:01:28.640
+DB, o nome do meu container, "-network",
+
+34
+00:01:29.300 --> 00:01:30.380
+e o nome do network é
+
+35
+00:01:30.380 --> 00:01:32.720
+DB-net aqui pra mim, rodando
+
+36
+00:01:32.720 --> 00:01:34.580
+o meu Mongo. Então, agora aqui,
+
+37
+00:01:34.580 --> 00:01:36.580
+eu dando docker ps, você vai ver
+
+38
+00:01:36.580 --> 00:01:38.280
+que eu já tenho a minha aplicação
+
+39
+00:01:38.280 --> 00:01:40.440
+chamada DB, aqui rodando
+
+40
+00:01:40.440 --> 00:01:42.120
+bonitinha com o meu MongoDB.
+
+41
+00:01:42.760 --> 00:01:46.000
+Perfeito. Agora, a minha outra coisa que eu vou fazer aqui
+
+42
+00:01:46.000 --> 00:01:47.120
+vai ser o seguinte.
+
+43
+00:01:47.780 --> 00:01:51.020
+Eu vou rodar a nossa aplicação em Node
+
+44
+00:01:51.020 --> 00:01:53.220
+que a gente fez, novamente, tá?
+
+45
+00:01:53.700 --> 00:01:56.580
+E essa aplicação que nós fizemos em Node,
+
+46
+00:01:56.580 --> 00:01:59.900
+eu vou colocar ela numa outra network.
+
+47
+00:02:01.060 --> 00:02:01.580
+Perfeito?
+
+48
+00:02:01.840 --> 00:02:03.540
+Então, esse aí é um ponto importante.
+
+49
+00:02:03.640 --> 00:02:07.160
+Eu vou colocar ela numa outra network, que é a nossa network
+
+50
+00:02:07.160 --> 00:02:09.280
+de backend, então vamos lá
+
+51
+00:02:09.280 --> 00:02:10.840
+só pra garantir
+
+52
+00:02:10.840 --> 00:02:11.560
+que eu
+
+53
+00:02:11.560 --> 00:02:14.560
+tô falando do mesmo arquivo
+
+54
+00:02:14.560 --> 00:02:16.300
+index.js aqui
+
+55
+00:02:16.300 --> 00:02:18.600
+aqui ainda tá como db
+
+56
+00:02:18.600 --> 00:02:20.960
+connected to mongo, então basicamente a gente tá
+
+57
+00:02:20.960 --> 00:02:22.900
+falando da mesma coisa, só vou rodar um
+
+58
+00:02:22.900 --> 00:02:24.840
+build novamente aqui pra não dar ruim, tá?
+
+59
+00:02:25.380 --> 00:02:28.400
+Então ó, my docker build-t, my network,
+
+60
+00:02:28.880 --> 00:02:31.680
+my node app network, que é o nome da minha imagem,
+
+61
+00:02:32.000 --> 00:02:35.220
+ponto para ele dar o build aqui para a gente, tá?
+
+62
+00:02:36.300 --> 00:02:39.300
+Feito isso, o que a gente vai fazer agora então?
+
+63
+00:02:39.920 --> 00:02:43.020
+Nós temos a backend net, que é a nossa network.
+
+64
+00:02:43.260 --> 00:02:47.560
+Então eu vou dar um docker run menos d, menos menos name,
+
+65
+00:02:47.980 --> 00:02:51.700
+eu vou chamar essa minha aplicação de app mesmo, beleza?
+
+66
+00:02:52.260 --> 00:02:58.640
+Menos menos network, e eu vou colocar backend traço net aqui para mim.
+
+67
+00:02:58.640 --> 00:03:06.100
+E agora o nome da minha imagem, que é mynode app network.
+
+68
+00:03:06.200 --> 00:03:07.940
+É isso aí. Vou dar um run aqui
+
+69
+00:03:07.940 --> 00:03:10.100
+pra mim, e o meu container botou
+
+70
+00:03:10.100 --> 00:03:12.020
+pra subir. Então eu vou rolar agora
+
+71
+00:03:12.020 --> 00:03:14.240
+aqui um docker ps, e você
+
+72
+00:03:14.240 --> 00:03:15.740
+em tese vai perceber
+
+73
+00:03:15.740 --> 00:03:17.420
+algumas coisas aqui, tá?
+
+74
+00:03:17.820 --> 00:03:20.040
+Rodando o meu container. Primeira coisa,
+
+75
+00:03:20.160 --> 00:03:21.680
+como que eu sei que esse cara se conectou?
+
+76
+00:03:22.040 --> 00:03:23.420
+Eu posso dar um docker logs
+
+77
+00:03:23.420 --> 00:03:25.740
+app, e ele vai retornar
+
+78
+00:03:25.740 --> 00:03:27.740
+aqui pra mim algum log
+
+79
+00:03:27.740 --> 00:03:29.880
+mas olha só que estranho
+
+80
+00:03:29.880 --> 00:03:31.720
+galera, ele não tá retornando ainda
+
+81
+00:03:31.720 --> 00:03:33.760
+nada pra mim, por que será?
+
+82
+00:03:34.360 --> 00:03:35.660
+será que a minha aplicação
+
+83
+00:03:35.660 --> 00:03:38.060
+com o node ela tá tentando se conectar
+
+84
+00:03:38.060 --> 00:03:39.360
+ainda com o meu mongo db
+
+85
+00:03:39.360 --> 00:03:40.820
+e não tá conseguindo?
+
+86
+00:03:41.480 --> 00:03:43.760
+e o por que que eu poderia dizer isso aqui?
+
+87
+00:03:44.440 --> 00:03:46.000
+por um único motivo, tá?
+
+88
+00:03:47.220 --> 00:03:48.060
+Porque eles estão
+
+89
+00:03:48.060 --> 00:03:49.660
+em redes diferentes, né?
+
+90
+00:03:49.940 --> 00:03:52.000
+Então, olha só, ele ficou tentando por algum
+
+91
+00:03:52.000 --> 00:03:54.140
+tempo se conectar com o Mongo,
+
+92
+00:03:54.700 --> 00:03:56.120
+não conseguiu se conectar
+
+93
+00:03:56.120 --> 00:03:58.120
+e a gente teve um erro agora
+
+94
+00:03:58.120 --> 00:04:00.120
+aqui, ó. E esse erro
+
+95
+00:04:00.120 --> 00:04:02.020
+foi basicamente, ó, ele
+
+96
+00:04:02.020 --> 00:04:03.880
+tentou aqui se conectar, né, do DB
+
+97
+00:04:03.880 --> 00:04:06.500
+27017 e não conseguiu
+
+98
+00:04:06.500 --> 00:04:07.400
+tá?
+
+99
+00:04:08.100 --> 00:04:10.380
+a conexão ele não conseguiu simplesmente
+
+100
+00:04:10.380 --> 00:04:12.040
+entrar, então assim
+
+101
+00:04:12.040 --> 00:04:14.280
+o erro principal é que
+
+102
+00:04:14.280 --> 00:04:16.380
+ele não conseguiu encontrar um endereço
+
+103
+00:04:16.380 --> 00:04:18.240
+da network
+
+104
+00:04:18.240 --> 00:04:20.200
+ele não conseguiu se conectar nesse
+
+105
+00:04:20.200 --> 00:04:21.920
+host aqui chamado de DB
+
+106
+00:04:21.920 --> 00:04:23.960
+e daí quando isso
+
+107
+00:04:23.960 --> 00:04:25.440
+acontece,
+
+108
+00:04:29.280 --> 00:04:29.400
+simplesmente a gente vai ter alguns efeitos colaterais.
+
+109
+00:04:30.760 --> 00:04:31.200
+No caso do Node,
+
+110
+00:04:33.360 --> 00:04:33.860
+eu acho que esse container deve ter caído.
+
+111
+00:04:34.360 --> 00:04:37.780
+É isso mesmo. Ele caiu porque ele deu um pau no processo do index.js
+
+112
+00:04:37.780 --> 00:04:39.480
+e daí o container morreu.
+
+113
+00:04:39.900 --> 00:04:41.440
+Se eu der um docker ps-a,
+
+114
+00:04:41.780 --> 00:04:43.980
+provavelmente a gente vai ver esse container aqui
+
+115
+00:04:43.980 --> 00:04:46.040
+falando que ele saiu, né?
+
+116
+00:04:46.280 --> 00:04:48.000
+Então, aqui é um ponto importante.
+
+117
+00:04:48.500 --> 00:04:50.220
+Agora, eu vou tentar fazer uma coisa
+
+118
+00:04:50.220 --> 00:04:51.940
+num container que saiu e ver se isso
+
+119
+00:04:51.940 --> 00:04:53.720
+funciona. Se não funcionar, a gente recria.
+
+120
+00:04:54.360 --> 00:04:56.020
+Olha só que interessante. Você concorda
+
+121
+00:04:56.020 --> 00:04:58.020
+comigo que esse tipo de problema só está
+
+122
+00:04:58.020 --> 00:05:00.020
+acontecendo porque eles estão
+
+123
+00:05:00.020 --> 00:05:01.940
+em redes diferentes? Mas, uma
+
+124
+00:05:01.940 --> 00:05:05.960
+coisa bacana é que eu posso fazer com que a minha
+
+125
+00:05:05.960 --> 00:05:07.780
+aplicação, ela
+
+126
+00:05:07.780 --> 00:05:09.500
+participe de mais de uma rede.
+
+127
+00:05:10.120 --> 00:05:12.180
+E normalmente o comando pra isso é
+
+128
+00:05:12.180 --> 00:05:13.900
+docker network
+
+129
+00:05:13.900 --> 00:05:15.200
+connect
+
+130
+00:05:15.200 --> 00:05:18.040
+e eu posso fazer
+
+131
+00:05:18.040 --> 00:05:19.440
+que
+
+132
+00:05:19.440 --> 00:05:22.400
+eu tenha uma conexão
+
+133
+00:05:22.400 --> 00:05:24.440
+de uma determinada
+
+134
+00:05:24.440 --> 00:05:26.480
+rede com um container.
+
+135
+00:05:26.840 --> 00:05:28.200
+Então aqui eu vou colocar
+
+136
+00:05:28.200 --> 00:05:30.060
+dbnet com a minha
+
+137
+00:05:30.060 --> 00:05:32.080
+aplicação, com o meu container chamado
+
+138
+00:05:32.080 --> 00:05:33.620
+app. Vou dar um enter aqui.
+
+139
+00:05:34.260 --> 00:05:36.440
+E agora, o que aconteceu simplesmente?
+
+140
+00:05:37.020 --> 00:05:38.560
+Eu falei que aquele meu container
+
+141
+00:05:38.560 --> 00:05:40.440
+que está em Node, ele também
+
+142
+00:05:40.440 --> 00:05:41.960
+faz parte agora
+
+143
+00:05:41.960 --> 00:05:44.260
+da nossa net,
+
+144
+00:05:44.400 --> 00:05:46.180
+dessa dbnet aqui pra gente.
+
+145
+00:05:46.620 --> 00:05:47.760
+Então, em tese,
+
+146
+00:05:48.080 --> 00:05:49.040
+se eu der um docker
+
+147
+00:05:49.040 --> 00:05:52.200
+e pedir pra ele startar
+
+148
+00:05:52.200 --> 00:05:53.100
+a minha aplicação,
+
+149
+00:05:54.360 --> 00:05:56.280
+o que vai acontecer? Vamos lá.
+
+150
+00:05:57.180 --> 00:05:57.960
+Docker ps,
+
+151
+00:05:58.780 --> 00:06:00.060
+minha aplicação tá de volta
+
+152
+00:06:00.060 --> 00:06:01.320
+aqui faz 4 segundos.
+
+153
+00:06:02.060 --> 00:06:04.020
+Vamos ver como é que tá o log desse cara.
+
+154
+00:06:04.020 --> 00:06:05.960
+Docker logs, app.
+
+155
+00:06:07.200 --> 00:06:07.760
+E olha só,
+
+156
+00:06:08.180 --> 00:06:09.860
+aqui era o erro anterior
+
+157
+00:06:09.860 --> 00:06:10.900
+que a gente tinha,
+
+158
+00:06:11.820 --> 00:06:13.600
+e aqui é o
+
+159
+00:06:13.600 --> 00:06:15.960
+novo
+
+160
+00:06:15.960 --> 00:06:18.080
+log que ele gerou, que ele conseguiu
+
+161
+00:06:18.080 --> 00:06:19.920
+se conectar com o
+
+162
+00:06:19.920 --> 00:06:22.060
+MongoDB, porque essa nossa
+
+163
+00:06:22.060 --> 00:06:23.960
+nova execução fez
+
+164
+00:06:23.960 --> 00:06:26.220
+com que a gente conseguisse fazer essa comunicação, porque essa nossa nova execução fez com que a gente conseguisse
+
+165
+00:06:26.220 --> 00:06:28.400
+fazer essa comunicação, porque a gente colocou
+
+166
+00:06:28.400 --> 00:06:30.220
+o container na mesma
+
+167
+00:06:30.220 --> 00:06:32.460
+rede que o nosso banco de dados.
+
+168
+00:06:33.060 --> 00:06:33.380
+Então,
+
+169
+00:06:34.200 --> 00:06:36.180
+o que você aprendeu aqui? Como que eu
+
+170
+00:06:36.180 --> 00:06:38.020
+consigo fazer um container
+
+171
+00:06:38.020 --> 00:06:40.200
+se conectar numa rede depois
+
+172
+00:06:40.200 --> 00:06:42.280
+que esse container foi iniciado?
+
+173
+00:06:42.620 --> 00:06:44.060
+Mas lembrando, você não precisa
+
+174
+00:06:44.060 --> 00:06:48.040
+fazer isso só da primeira vez.
+
+175
+00:06:48.200 --> 00:06:53.680
+Eu posso botar ele na mesma rede, no mesmo meu Docker Run.
+
+176
+00:06:54.080 --> 00:06:55.560
+Então, eu vou dar um aqui, por exemplo,
+
+177
+00:06:56.060 --> 00:06:58.400
+docker rm-f app.
+
+178
+00:06:59.520 --> 00:07:01.060
+Então, ele removeu o meu container.
+
+179
+00:07:01.880 --> 00:07:04.600
+E agora eu vou dar um docker run de novo, app.
+
+180
+00:07:04.600 --> 00:07:05.020
+E aqui tem network backend, net. removeu o meu container, e agora eu vou dar um docker run de novo, app,
+
+181
+00:07:07.740 --> 00:07:08.220
+e aqui tem network backend net,
+
+182
+00:07:08.700 --> 00:07:09.080
+e aqui,
+
+183
+00:07:10.120 --> 00:07:10.560
+o que eu posso fazer?
+
+184
+00:07:12.580 --> 00:07:12.940
+Eu posso passar também,
+
+185
+00:07:13.140 --> 00:07:13.540
+né,
+
+186
+00:07:15.560 --> 00:07:16.000
+a outras networks,
+
+187
+00:07:17.520 --> 00:07:17.700
+caso eu queira trabalhar,
+
+188
+00:07:20.100 --> 00:07:20.620
+então eu posso colocar db net aqui para mim, também,
+
+189
+00:07:21.020 --> 00:07:22.260
+nessa parte da network,
+
+190
+00:07:22.460 --> 00:07:22.640
+tá?
+
+191
+00:07:23.020 --> 00:07:23.740
+Opa, na realidade,
+
+192
+00:07:23.980 --> 00:07:24.740
+eu tenho que colocar
+
+193
+00:07:24.740 --> 00:07:26.140
+menos menos network aqui também, tá? Opa, na realidade eu tenho que colocar menos menos network
+
+194
+00:07:26.140 --> 00:07:27.920
+aqui também, né? Menos menos
+
+195
+00:07:27.920 --> 00:07:29.880
+network, dbnet
+
+196
+00:07:29.880 --> 00:07:31.700
+aqui pra mim. E agora,
+
+197
+00:07:31.880 --> 00:07:33.880
+esse cara rodou meu container,
+
+198
+00:07:34.080 --> 00:07:35.600
+vou dar um docker logs
+
+199
+00:07:35.600 --> 00:07:38.020
+app, e pode
+
+200
+00:07:38.020 --> 00:07:40.420
+ver que ele se conectou
+
+201
+00:07:40.420 --> 00:07:41.980
+no meu MongoDB
+
+202
+00:07:41.980 --> 00:07:44.000
+de cara, e não tem mais aquele
+
+203
+00:07:44.000 --> 00:07:45.720
+log antigo porque esse container
+
+204
+00:07:45.720 --> 00:07:48.100
+é um cara novo. Então, isso aí
+
+205
+00:07:48.100 --> 00:07:49.960
+pessoal, faz uma
+
+206
+00:07:49.960 --> 00:07:52.100
+diferença danada para você entender
+
+207
+00:07:52.100 --> 00:07:54.140
+que eu consigo fazer de forma
+
+208
+00:07:54.140 --> 00:07:55.960
+seletiva as redes
+
+209
+00:07:55.960 --> 00:07:58.120
+que o meu container vai participar.
+
+210
+00:07:58.520 --> 00:08:00.020
+E novamente, você não
+
+211
+00:08:00.020 --> 00:08:01.920
+vai precisar ficar fazendo isso o tempo todo
+
+212
+00:08:01.920 --> 00:08:04.100
+na mão, porque mais para frente a gente
+
+213
+00:08:04.100 --> 00:08:05.960
+vai aprender a trabalhar com Docker Compose
+
+214
+00:08:05.960 --> 00:08:07.520
+e as coisas vão ficar um pouco mais simples.
+
+215
+00:08:07.800 --> 00:08:10.000
+Fech
+

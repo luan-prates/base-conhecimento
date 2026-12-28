@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Testcontainers"
+modulo: "Reuso de containers"
+aula: 4
+titulo: "Teoria - Reuso de containers com Docker Compose"
+duracao: "09:34"
+status: transcrita
+conteudo_id: 17068
+video_id: "e24a4b86-71d4-4b35-8a70-467383074098"
+temas: []
+---
+
+# Teoria - Reuso de containers com Docker Compose
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Testcontainers](../f412-testcontainers.md) › [Reuso de containers](f412-m07-reuso-de-containers.md)
+
+← [Reuso avançado com testes paralelos](../m07-reuso-de-containers/f412-m07-a03-reuso-avancado-com-testes-paralelos.md) · [Prática - Reuso de containers com Docker Compose](../m07-reuso-de-containers/f412-m07-a05-pratica-reuso-de-containers-com-docker-compose.md) →
+
+## Transcrição
+
+**[00:01]** Nesta aula, nós vamos ver a teoria por trás do reuso de containers com o Docker Compose. Eu reservei este assunto em duas aulas justamente para que nesta nós entendamos a teoria, porque tem muitos detalhes que, se nós não entendermos, nós não vamos tirar o melhor proveito para fazer esse reuso com o Docker Compose. E na próxima aula, nós vamos ver a prática disso. Então, começamos com essa frase, queremos ter acesso aos containers no código de teste. E aí nós podemos pensar assim, isso é óbvio, com o teste containers eu tenho acesso ao container, consigo fazer comandos nele, posso parar se eu precisar, enfim. Isso aqui pode parecer óbvio, mas é porque quando nós estamos falando desse arquivo que já declara os containers, nós podemos até iniciá-lo anteriormente dos testes usando um docker compose up e rodar os testes de forma separada. Esse cenário é possível. Não significa que ele é recomendado ou algo assim, mas é possível. Você roda antes e depois roda os testes. Mas independente de rodar antes ou não, nós podemos sempre ter acesso ao container lá no teste, utilizando a lib do teste containers. Para que nós possamos fazer esse reuso, é necessário duas coisas, a princípio.
+
+**[01:27]** declarar o if no recreate, porque aí ele vai adicionar a opção menos menos no recreate, no docker compose up, isso fala para o docker compose não recriar os containers. Mas, em determinadas situações, mesmo passando essa flag, ele ainda pode recriar, mas isso aqui é praxe. E também precisamos desabilitar o Ryuk container. Porque mesmo colocando o ifnorecreate, o Ruke continua rodando, e não adianta nada o Ruke rodar, porque quando aquele teste terminar, ele vai fazer a limpeza dos recursos. E se eu estou falando em reuso, eu tenho que manter o container e o network e o volume de pé. Então, é necessário ou fazer aquele export do testContainers.yoke.disabled igual a true ou você pode fazer a delimitação da sua variável no meio do seu próprio código com teste para poder ficar dinâmico, enfim. Pode ser feito de várias formas, mas são essas duas opções básicas.
+
+**[02:38]** Em questão de cenários, nós temos esses dois cenários para trabalhar com reuso em testes síncronos, em que um teste executa após o outro, ou um cenário assíncrono com testes paralelos. Então, nós podemos executar N testes ao mesmo tempo, com processos separados, workers, não importa. Cada stack, cada framework de testes vai trabalhar do seu jeito, mas o reúso não é somente quando nós estamos trabalhando com testes paralelos. Para a questão de testes síncronos, Podemos iniciar o docker-compose de forma manual e rodar os testes separados. Como eu falei, nós conseguimos acessar através do teste containers esses containers que já foram criados ali com o comando de docker-compose-up que você fez em uma outra aba. Mas por que eu faria isso?
+
+**[03:32]** tem empresas que disponibilizam um Docker Compose e você vai rodá-lo antes para que ele fique totalmente livre dos testes. E aí você pode ver se está funcionando ou não. Enfim, é uma decisão. A discussão não é se faz sentido ou não, mas é possível e não tem problema. Mas, obviamente, você perde um pouco mais de controle porque Apesar de você ter controle em cima dos testes, porque você está rodando separado, os testes dependem que você rode esse comando anteriormente. Mas nós podemos também apenas rodar os testes, tem o UP lá com o Compose Environment, que nós já vimos lá no capítulo de Docker Compose, eles vão subir, um vai rodar após o outro, mas você não vai fazer o DOW, vai deixar os containers funcionando para que eles possam ser reusados.
+
+**[04:27]** E temos o cenário síncrono. Aqui nós temos que prestar atenção em alguns detalhes. Nós queremos rodar vários testes ao mesmo tempo para poder ter mais performance. Então, da mesma forma, nós podemos iniciar o Docker Compose manualmente e rodar os testes. Esses testes vão aproveitar os contêineres que já estão rodando. que não tem nada além. Mas nós podemos querer que os testes façam esse controle de subir os contents, se eles não estão criados, ou se eles estão criados e parados, eles vão subir. Então, vai acontecer um problema semelhante que nós já tínhamos visto com reuso convencional, que se eu tiver dois processos ou dois workers fazendo um docker compose up ao mesmo tempo ou quase ao mesmo tempo um deles vai conseguir subir os containers já o outro ali que ele tá tentando acessar e criar esse container o docker vai falar olha o container name já está em uso e vai acabar lançando um erro Ok, então, nós poderíamos usar a mesma estratégia do reuso convencional. Eu vou lá, capturo o erro e retento novamente fazer um up. A questão é que a lib do TestContainers do JavaScript não vai funcionar, porque quando você já recebe esse erro, acontece um try-catch em cima do HStrategy, que nós já vimos aqui no curso, Quando dá um erro que ele não consegue identificar que o container está saudável, ele vai e faz um stop com remove. Então, o que acontece? Como eu só tenho um container,
+
+**[06:26]** ele vai acabar destruindo os containers ou o container, enquanto o primeiro que conseguiu subir, que já pode estar executando os testes, não vai ter uma ferramenta mais para acessar. Aí vai causar um erro em any workers que você tenha. Vai ficar até estranho de entender o que está acontecendo, mas exatamente por conta disso. Aí se você faz aquele oper da retentativa, destruiu e tenta recriar de novo. Aí, ok, esse segundo teste vai executar corretamente, mas o primeiro, nesse delay de parar e subir novamente, os testes vão falhar. Enfim, vai falhar tudo. A questão é que as libs do TestContainer funcionam nas stacks que nós já vimos durante o curso. Golang, Python, Java, enfim. Mas elas têm essas peculiaridades que são diferentes umas das outras.
+
+**[07:24]** tem outras stacks que não tem essa questão então o oper já resolveria aí você tem que verificar exatamente a stack que você está utilizando porque a questão da implementação com oper nós já vimos que é simples você faz ali um while do while que for e faz a retentativa novamente mas aí nós temos uma outra opção que vai funcionar em qualquer stack, quer executar os testes usando um lock distribuído para evitar o conflito dos containers com o mesmo nome. Então, ao invés de usar esse oper, nós podemos usar um redis utilizando um lock distribuído, nós vamos ter uma informação no redis que somente um worker vai poder fazer o lock dela, ou seja, ele mudou a informação que está subindo os containers.
+
+**[08:16]** Então os outros vão saber que está subindo e eles nem tentam o up para não dar erro. Então, quando ele terminar de fazer esse up, ele libera esse lock, e os outros vão estar livres para poder fazer o up, porque nós já sabemos que os containers estão de pé, e ele vai apenas reusar de fato, não vai acontecer vários Docker Composes ao mesmo tempo. Então, isso aqui funciona em qualquer stack, no JavaScript, em qualquer lugar. Nós vamos ver essa implementação aqui, inclusive. Isso é um conceito que é usado em microserviços, em várias outras situações, que ela pode ser usada também nos testes e vai ser algo muito leve, porque o Redis é uma ferramenta leve e pra esse contexto não vai fazer nem cócegas, não vai mudar exatamente nada em relação aos testes que nós temos. Então, esse aqui é o manual. Tudo isso que eu passei aqui pra vocês não está na documentação do teste containers.
+
+**[09:13]** É a minha experiência já de alguns anos que eu venho trabalhando com ela e venho buscando maneiras de usar de forma diferente, adequar a determinadas situações. Então, esse material aqui é um dos mais valiosos que nós temos aqui durante as aulas que nós estamos vendo nesse curso.
+
+---
+
+← [Reuso avançado com testes paralelos](../m07-reuso-de-containers/f412-m07-a03-reuso-avancado-com-testes-paralelos.md) · [Prática - Reuso de containers com Docker Compose](../m07-reuso-de-containers/f412-m07-a05-pratica-reuso-de-containers-com-docker-compose.md) →

@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.540
+Nessa aplicação de sessão eCook, vamos entender o processo de login.
+
+2
+00:00:03.880 --> 00:00:09.240
+Então, nós temos a rota get, que monta aqui o HTML que eu coloquei direto,
+
+3
+00:00:09.740 --> 00:00:13.040
+só para que seja um exemplo didático muito fácil de entender.
+
+4
+00:00:13.040 --> 00:00:20.480
+E quando é feito aqui, o submit vai para o barra login aqui com o post.
+
+5
+00:00:21.180 --> 00:00:36.520
+Então, eu tenho um serviço que vai gerenciar essas chamadas HTTPs lá para a minha API que está na porta 3000, enquanto essa API aqui nossa de Sessão Cook, na verdade não é API, a aplicação Sessão Cook está rodando na porta 3001.
+
+6
+00:00:41.620 --> 00:00:42.700
+faça um post passando qual é o path,
+
+7
+00:00:43.300 --> 00:00:46.180
+os dados, outras informações,
+
+8
+00:00:46.340 --> 00:00:47.540
+aqui eu poderia passar headers,
+
+9
+00:00:48.460 --> 00:00:49.620
+alguma informação
+
+10
+00:00:49.620 --> 00:00:51.960
+que seria usada
+
+11
+00:00:51.960 --> 00:00:53.120
+ali na request a mais,
+
+12
+00:00:53.740 --> 00:00:55.740
+e se eu quero, esse false aqui representa
+
+13
+00:00:55.740 --> 00:00:57.660
+se eu quero fazer um envio de
+
+14
+00:00:57.660 --> 00:00:59.320
+access token, por exemplo,
+
+15
+00:01:01.320 --> 00:01:01.820
+no meu header
+
+16
+00:01:01.820 --> 00:01:03.700
+authorization, que obviamente
+
+17
+00:01:03.700 --> 00:01:05.500
+aqui não é necessário, porque eu nem tenho, né?
+
+18
+00:01:05.500 --> 00:01:13.000
+A gente vai obter ainda. Então, depois que nós recebemos a resposta,
+
+19
+00:01:13.000 --> 00:01:19.500
+o objeto da sessão já está disponível na request porque ele foi montado aqui no middle.
+
+20
+00:01:19.500 --> 00:01:30.400
+Então, é disponibilizado ali no objeto request. Eu posso acrescentar qualquer coisa na minha sessão, e assim em qualquer aplicação,
+
+21
+00:01:30.400 --> 00:01:39.300
+qualquer linguagem de programação, se eu quiser colocar xpto igual a... Aí essa sessão eu tenho que colocar uma tipagem, porque senão o TypeScript fica
+
+22
+00:01:39.300 --> 00:01:48.780
+chiando aqui. Adiciono qualquer coisa que eu quero na sessão, essa sessção pode ser gravada no banco de dados, qualquer storage, etc. E aqui eu faço o save manual
+
+23
+00:01:48.780 --> 00:01:52.500
+eu coloquei a configuração aqui em cima, para que eu não faça
+
+24
+00:01:52.500 --> 00:01:56.420
+o save automático, para que eu tenha controle sobre ele, porque aí eu sei
+
+25
+00:01:56.420 --> 00:02:00.400
+se o save deu certo, o save ele recebe um callback
+
+26
+00:02:00.400 --> 00:02:04.580
+aí se tiver um erro, eu não faço
+
+27
+00:02:04.580 --> 00:02:32.840
+nada, caso contrário eu faço o redirect para a barra protected, né? Por isso que eu verifico se eu estou autenticado ou não,
+
+28
+00:02:32.980 --> 00:02:41.040
+e não é essa lib de Express Session que faz isso, a gente tem que fazer isso de forma manual,
+
+29
+00:02:41.700 --> 00:02:47.700
+eu verifico se, aquele processo da outra aplicação, eu verifico se a rota que eu estou acessando é protegida,
+
+30
+00:02:47.800 --> 00:02:51.940
+o login não é, por exemplo. Então, se eu não tiver o access token ou se eu não tiver
+
+31
+00:02:51.940 --> 00:02:55.620
+o refresh token, eu redireciono para o login, tem alguma coisa errada. Agora,
+
+32
+00:02:55.780 --> 00:02:59.800
+caso eu tenha o token, eu posso validar ele e aqui eu estou
+
+33
+00:02:59.800 --> 00:03:09.900
+passando a chave pública com o RSA256, então eu não dependo da minha API para ver se o
+
+34
+00:03:09.900 --> 00:03:15.920
+Stoking está inválido, porque se tiver alguma coisa inválida aqui, ou mesmo tiver expirado,
+
+35
+00:03:16.600 --> 00:03:22.460
+a gente vai tentar fazer a renovação, caso contrário, e aqui acontece a renovação
+
+36
+00:03:22.460 --> 00:03:26.160
+que eu vou mostrar depois, eu não consegui fazer nem essa renovação,
+
+37
+00:03:26.440 --> 00:03:27.960
+eu redireciono ele lá para o login,
+
+38
+00:03:28.040 --> 00:03:29.200
+para ele poder fazer o login de novo.
+
+39
+00:03:30.720 --> 00:03:35.560
+Mas é aqui que uma vez que eu peguei esse token,
+
+40
+00:03:36.120 --> 00:03:37.580
+que eu sempre estou verificando
+
+41
+00:03:37.580 --> 00:03:40.240
+para poder garantir que ele está válido,
+
+42
+00:03:40.360 --> 00:03:41.960
+que isso aqui é uma forma de sempre garantir
+
+43
+00:03:41.960 --> 00:03:44.160
+que ele está sempre válido
+
+44
+00:03:44.160 --> 00:03:46.200
+para poder ser feito as chamadas que ele não inspirou,
+
+45
+00:03:46.660 --> 00:03:49.440
+eu passo aqui os meus dados de usuário.
+
+46
+00:03:50.300 --> 00:03:52.760
+Essa aqui é uma forma dinâmica que eu estou fazendo,
+
+47
+00:03:53.540 --> 00:03:58.840
+mas uma vez que eu estou trabalhando com sessão,
+
+48
+00:03:59.440 --> 00:04:01.460
+eu poderia inspecionar o token aqui,
+
+49
+00:04:01.460 --> 00:04:04.080
+tem a operação de code do JWT,
+
+50
+00:04:07.420 --> 00:04:09.340
+que ela também retorna o payload.
+
+51
+00:04:09.520 --> 00:04:11.100
+Eu vou deixar essa informação aqui.
+
+52
+00:04:11.880 --> 00:04:19.240
+Poderia fazer um decode e logo em seguida um REC user igual a payload,
+
+53
+00:04:19.240 --> 00:04:25.500
+ou pegar a informação correta que eu quero do usuário e já guardar ela na seção.
+
+54
+00:04:25.500 --> 00:04:36.140
+Posso já ter isso para não precisar fazer isso aqui, mas é sempre importante que a gente veja
+
+55
+00:04:36.140 --> 00:04:49.080
+se o token está válido, porque às vezes eu posso estar não interagindo com o site, posso deixar ele parado aqui, vou fazer outras coisas,
+
+56
+00:04:49.080 --> 00:04:55.360
+e quando eu requisito uma nova página, aquele token está para expirar, está expirado,
+
+57
+00:04:55.640 --> 00:05:00.180
+então eu faço a operação de fresh token, então aquele middleware garante que sempre está renovado para mim.
+
+58
+00:05:00.880 --> 00:05:06.780
+Mas vamos dar uma olhada exatamente no nosso serviço aqui de ClientHttp.
+
+59
+00:05:07.320 --> 00:05:15.300
+Então, ele recebe um base URL, access token, fresh token, se eu tiver, não sou obrigatório passar a princípio.
+
+60
+00:05:15.900 --> 00:05:20.120
+Mas aí ele passa para as três informações, as três variáveis da classe.
+
+61
+00:05:20.780 --> 00:05:32.200
+Aí eu tenho duas formas de fazer o login, eu posso fazer pelo método de login, que eu até não usei ali na rota, ou posso fazer pelo método post.
+
+62
+00:05:32.500 --> 00:05:37.940
+Eu tenho dois métodos aqui que eu organizei, post get, que eu poderia criar para os outros verbos também.
+
+63
+00:05:38.480 --> 00:05:46.660
+Então o post aceita o path dado, se eu tiver, não sou obrigado a passar as configurações configurações da request, novos headers e tudo mais,
+
+64
+00:05:46.880 --> 00:05:49.620
+e se eu quero que ele envie o access token.
+
+65
+00:05:50.680 --> 00:05:57.540
+Então, ele monta aqui o objeto da minha request e passa para o make request,
+
+66
+00:05:57.540 --> 00:06:04.720
+que é genérico, que a gente vai fazer um get, um post, um patch, um delete ou qualquer coisa
+
+67
+00:06:04.720 --> 00:06:08.220
+usando o make request. No make request
+
+68
+00:06:08.220 --> 00:06:11.820
+nós verificamos, ah, peraí, eu estou requisitando
+
+69
+00:06:11.820 --> 00:06:14.960
+autenticação, mas não tenho access token, então ele está no erro.
+
+70
+00:06:16.000 --> 00:06:20.240
+Ah, estou requisitando autenticação, ele verifica se o token de acesso
+
+71
+00:06:20.240 --> 00:06:23.920
+está expirando, porque eu estou verificando antes
+
+72
+00:06:23.920 --> 00:06:28.300
+dele expirar já para poder renovar o token, então eu renovo o token.
+
+73
+00:06:28.940 --> 00:06:32.260
+Aí cria aqui o meu objeto de config para poder passar para o FET.
+
+74
+00:06:33.600 --> 00:06:51.900
+Aí do FET eu verifico se eu tive problemas como o 401, até poderia verificar aqui se o token é expired, porque às vezes eu posso ter um erro 401 que não é token expired,
+
+75
+00:06:52.360 --> 00:06:56.180
+isso aqui seria uma melhoria nesse serviço, e eu tento fazer o refresh token de novo.
+
+76
+00:06:56.180 --> 00:07:02.240
+Então tem vários momentos que eu posso fazer o refresh token novamente, tento fazer o refresh token e faço a chamada de novo.
+
+77
+00:07:02.740 --> 00:07:06.580
+Opa, aí deu certo, aí eu não consegui fazer o refresh token, infelizmente,
+
+78
+00:07:07.280 --> 00:07:08.060
+vai estourar um erro.
+
+79
+00:07:08.160 --> 00:07:10.960
+Caso contrário, esse retry que eu tentei fazer,
+
+80
+00:07:11.060 --> 00:07:13.820
+que eu poderia até melhorar isso aqui,
+
+81
+00:07:13.940 --> 00:07:17.380
+às vezes eu tenho a conexão que foi perdida, né?
+
+82
+00:07:17.380 --> 00:07:19.580
+O HTTP não está funcionando corretamente,
+
+83
+00:07:19.740 --> 00:07:21.180
+eu poderia fazer mais retries, enfim.
+
+84
+00:07:22.000 --> 00:07:23.440
+Mas se isso aqui deu erro,
+
+85
+00:07:25.620 --> 00:07:26.060
+eu acabo retornando um erro, mas se deu sucesso,
+
+86
+00:07:34.840 --> 00:07:46.240
+eu acabo retornando sucesso. Então, isso é usado tanto para o get, eu tenho aqui também um request, que eu criei apenas como um alias, e o login, que está fazendo mais manual, sem usar aqueles métodos ali de baixo.
+
+87
+00:07:46.880 --> 00:07:49.840
+Como seria o processo também, eu poderia usar o login.
+
+88
+00:07:50.500 --> 00:07:53.520
+Nada das contas, a gente faz a chamada passando o JSON,
+
+89
+00:07:55.100 --> 00:07:57.980
+pega os tokens, guarda aqui nas duas variáveis,
+
+90
+00:07:57.980 --> 00:08:04.640
+que eu posso usar esse serviço aqui como serviço para poder fazer continuamente as chamadas para a minha API.
+
+91
+00:08:04.640 --> 00:08:08.080
+para poder fazer continuamente as chamadas para a minha API.
+
+92
+00:08:14.160 --> 00:08:17.980
+A gente pode até fazer um teste aqui, por exemplo.
+
+93
+00:08:28.880 --> 00:08:30.180
+Eu posso criar o meu HTTP, passando o access token
+
+94
+00:08:30.180 --> 00:08:32.880
+e o refresh token.
+
+95
+00:08:39.240 --> 00:08:41.040
+Aí eu posso fazer aqui um HTTP,
+
+96
+00:08:41.600 --> 00:08:43.640
+faz um get para a barra
+
+97
+00:08:43.640 --> 00:08:48.020
+protected, que eu tenho lá na minha API, aqui eu coloco um true para ele poder
+
+98
+00:08:48.020 --> 00:08:51.900
+fazer a minha chamada, e aí a gente tem aqui a
+
+99
+00:08:51.900 --> 00:08:55.620
+response e
+
+100
+00:08:55.620 --> 00:08:59.400
+posso colocar aqui, wait response
+
+101
+00:08:59.400 --> 00:09:02.400
+acho que isso aqui retorna um JSON, né?
+
+102
+00:09:03.580 --> 00:09:05.800
+Então eu teria que colocar .txt.
+
+103
+00:09:05.800 --> 00:09:26.140
+Então, atualizar aqui, vamos fazer o login novamente. Por algum motivo ele deu um erro? eu esqueci de alguma coisa aqui
+
+104
+00:09:26.140 --> 00:09:29.620
+ele deu erro na linha 130
+
+105
+00:09:29.620 --> 00:09:37.660
+passei as duas informações
+
+106
+00:09:37.660 --> 00:09:39.820
+corretamente
+
+107
+00:09:46.840 --> 00:09:48.200
+vou colocar o meu JSON aqui, ah na verdade é porque eu estou considerando
+
+108
+00:09:48.200 --> 00:09:50.900
+Isso aqui eu já recebo, na verdade, os dados direto
+
+109
+00:09:50.900 --> 00:09:55.260
+Acostumado a trabalhar com o FAT
+
+110
+00:09:55.260 --> 00:10:00.300
+Pronto, vamos fazer aqui a chamada novamente
+
+111
+00:10:00.300 --> 00:10:04.120
+Aí
+
+112
+00:10:04.120 --> 00:10:14.220
+Eu posso ver aqui o meu console. Então estou fazendo a minha chamada lá pra minha API.
+
+113
+00:10:14.220 --> 00:10:27.020
+Inclusive vamos dar uma olhada no app.ts, acho que o meu token, eu coloquei isso numa variável de ambiente, tempo de expiração sim, está a um minuto.
+
+114
+00:10:32.520 --> 00:10:43.700
+Aqui na minha outra chamada, a gente pode ver daqui a pouco que ao fazer algumas chamadas sucessivas,
+
+115
+00:10:44.540 --> 00:10:46.240
+ele vai acabar desencadeando o Refresher.
+
+116
+00:10:48.280 --> 00:10:52.160
+Então, antes de fazer essa chamada para a barra Protected na minha API,
+
+117
+00:10:52.320 --> 00:10:54.700
+não confundir com a barra Protected da outra aplicação,
+
+118
+00:10:55.560 --> 00:10:57.260
+ele renovou o token.
+
+119
+00:10:58.260 --> 00:11:01.300
+É assim, seria o processo dessa aplicação Sessão e Cooking
+
+120
+00:11:01.300 --> 00:11:08.100
+para que ela possa fazer essa renovação, mas a gente vai falar mais com calma disso depois,
+
+121
+00:11:08.220 --> 00:11:15.360
+mas está aí como que funciona o login, esse processo de quem está garantindo que o usuário está autenticado a princípio,
+
+122
+00:11:15.360 --> 00:11:24.880
+não é mais os tokens, os tokens é uma segunda verificação, na verdade é o cook da sessão e a sessão que está mantida do lado do servidor.
+

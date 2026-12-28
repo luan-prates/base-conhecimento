@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.360 --> 00:00:04.760
+Imagine agora que a gente queira saber o preço de uma ação através do tempo, quase que em tempo real.
+
+2
+00:00:05.320 --> 00:00:09.680
+Bom, a primeira coisa que nós poderíamos pensar, tendo já trabalhado com APIs REST,
+
+3
+00:00:10.160 --> 00:00:13.140
+é escrever um client, onde nós teríamos ali um loop,
+
+4
+00:00:13.660 --> 00:00:19.000
+e nós iríamos enviar várias vezes, várias requisições ao nosso server através do tempo.
+
+5
+00:00:19.160 --> 00:00:23.580
+Poderíamos definir o intervalo de 5 segundos, por exemplo, a cada requisição,
+
+6
+00:00:24.000 --> 00:00:27.480
+e nós teríamos ali o preço da ação a cada 5 segundos.
+
+7
+00:00:28.080 --> 00:00:31.400
+Essa é uma forma de implementar, porém existe um método bem melhor,
+
+8
+00:00:31.500 --> 00:00:33.900
+bem mais interessante quando nós trabalhamos com o gRPC,
+
+9
+00:00:34.460 --> 00:00:35.880
+que é a utilização de streaming.
+
+10
+00:00:36.360 --> 00:00:40.520
+Então nós vamos aqui, para exemplificar, criar um novo método no nosso serviço,
+
+11
+00:00:40.520 --> 00:00:44.120
+que será o método getStockPriceServerStreaming,
+
+12
+00:00:45.840 --> 00:00:47.580
+e a diferença que nós teremos em relação ao método unário
+
+13
+00:00:47.580 --> 00:00:50.020
+é que nós agora vamos retornar um streaming
+
+14
+00:00:50.020 --> 00:00:52.140
+e é isso que caracteriza
+
+15
+00:00:52.140 --> 00:00:53.760
+um método do tipo
+
+16
+00:00:53.760 --> 00:00:56.100
+serverStreaming, nós não retornamos
+
+17
+00:00:56.100 --> 00:00:57.980
+uma única resposta, nós retornamos
+
+18
+00:00:57.980 --> 00:01:00.420
+um streaming com várias mensagens
+
+19
+00:01:00.420 --> 00:01:02.240
+desse tipo específico, do tipo
+
+20
+00:01:02.240 --> 00:01:04.280
+stockResponse. Vamos salvar aqui
+
+21
+00:01:04.280 --> 00:01:06.920
+o arquivo .proto, vamos fazer o build da
+
+22
+00:01:06.920 --> 00:01:09.940
+solution, beleza, ele está concluindo aqui,
+
+23
+00:01:10.060 --> 00:01:12.260
+agora nós vamos até o nosso service e
+
+24
+00:01:12.260 --> 00:01:13.920
+nós vamos fazer o override desse novo
+
+25
+00:01:13.920 --> 00:01:15.660
+método, então vamos aqui dar um public
+
+26
+00:01:15.660 --> 00:01:19.580
+override, get Stock Price Server Streaming,
+
+27
+00:01:20.060 --> 00:01:21.820
+eu vou remover essa implementação aqui,
+
+28
+00:01:21.900 --> 00:01:24.120
+onde ele faz simplesmente uma chamada a
+
+29
+00:01:24.120 --> 00:01:25.340
+classe base, vou fazer um formate e aqui, onde ele faz simplesmente uma chamada à classe base.
+
+30
+00:01:26.300 --> 00:01:26.840
+Vou fazer um formato.
+
+31
+00:01:29.040 --> 00:01:29.500
+E aqui nós já podemos observar algumas diferenças.
+
+32
+00:01:34.460 --> 00:01:34.540
+A primeira dessas diferenças é que nós não temos um tipo específico para ser retornado.
+
+33
+00:01:39.300 --> 00:01:39.640
+Nós retornamos somente uma task, já que nós estamos trabalhando aqui com o método assíncrono.
+
+34
+00:01:45.960 --> 00:01:47.660
+Diferente do método onário, porque no método onário nós retornamos uma task de stock response, então nós recebemos o request, processamos
+
+35
+00:01:47.660 --> 00:01:49.620
+e retornamos uma mensagem do tipo
+
+36
+00:01:49.620 --> 00:01:51.740
+stock response, aqui nós podemos
+
+37
+00:01:51.740 --> 00:01:54.000
+retornar várias mensagens, nós inclusive
+
+38
+00:01:54.000 --> 00:01:55.740
+não sabemos quantas mensagens nós vamos
+
+39
+00:01:55.740 --> 00:01:57.940
+retornar, e é por isso que nós
+
+40
+00:01:57.940 --> 00:01:59.880
+recebemos aqui como parâmetro um
+
+41
+00:01:59.880 --> 00:02:01.940
+response stream, então sempre
+
+42
+00:02:01.940 --> 00:02:07.980
+que nós tivermos uma nova mensagem, nós escrevemos nesse stream e o nosso client vai receber. E é dessa forma que nós
+
+43
+00:02:07.980 --> 00:02:12.100
+trabalhamos com server streaming. Existem alguns casos em que
+
+44
+00:02:12.100 --> 00:02:15.780
+nós recebemos o request, nós precisamos processar muitas informações,
+
+45
+00:02:16.040 --> 00:02:19.720
+precisamos retornar uma resposta muito grande, então às vezes nós podemos quebrar
+
+46
+00:02:19.720 --> 00:02:24.040
+essa resposta em vários pedaços e retornar em
+
+47
+00:02:24.040 --> 00:02:25.240
+um stream. Após nós retornar em um stream.
+
+48
+00:02:31.660 --> 00:02:32.060
+Após nós retornarmos todas as mensagens, nós saímos do método e a chamada é finalizada com sucesso.
+
+49
+00:02:36.500 --> 00:02:36.960
+No nosso caso, nós não temos isso, porque nós queremos, por exemplo, a cada dois segundos,
+
+50
+00:02:40.420 --> 00:02:40.900
+retornar o preço da ação por tempo indeterminado.
+
+51
+00:02:49.240 --> 00:02:50.020
+Para nós fazermos isso, nós evidentemente teremos aqui um loop, você com certeza já presumiu isso, mas nós precisamos saber o momento de parar.
+
+52
+00:02:54.320 --> 00:02:54.700
+E o momento de parar aqui nesse caso será quando o client interromper a chamada.
+
+53
+00:02:56.600 --> 00:02:57.440
+Então nós vamos definir em primeiro lugar dessa forma.
+
+54
+00:03:13.400 --> 00:03:13.700
+Um while, onde nós vamos consultar aqui o context e esse context possui um cancellation token. E nós podemos verificar se foi solicitado o cancelamento desse request através do isCancellationRequested.
+
+55
+00:03:19.840 --> 00:03:20.000
+Então, enquanto não houver uma solicitação de cancelamento, passa o seguinte processamento.
+
+56
+00:03:21.800 --> 00:03:22.380
+E o processamento aqui vai ser bem simples.
+
+57
+00:03:26.140 --> 00:03:26.220
+Nós iremos utilizar aqui um método assíncrono.
+
+58
+00:03:29.960 --> 00:03:30.460
+Então, eu vou colocar aqui essa palavra-chave async no meu método.
+
+59
+00:03:33.980 --> 00:03:34.580
+E nós vamos utilizar o nosso responseStream para escrever a mensagem.
+
+60
+00:03:40.900 --> 00:03:45.440
+responseStream.sendWrite, na verdade, writeAsync. E o próprio Copilot aqui, o próprio copilot, melhor dizendo,
+
+61
+00:03:46.000 --> 00:03:47.400
+já sugeriu a implementação.
+
+62
+00:03:47.740 --> 00:03:49.380
+Ele sugeriu que a gente escrevesse aqui
+
+63
+00:03:49.380 --> 00:03:51.980
+um getStockPrice, lembrando que esse valor aqui
+
+64
+00:03:51.980 --> 00:03:53.520
+ele é aleatório
+
+65
+00:03:53.520 --> 00:03:55.140
+e é justamente isso que nós queremos.
+
+66
+00:03:55.320 --> 00:03:57.620
+Então, a cada dois segundos nós queremos
+
+67
+00:03:57.620 --> 00:04:00.140
+que seja enviado uma mensagem,
+
+68
+00:04:00.260 --> 00:04:02.140
+que seja enviado o preço da ação
+
+69
+00:04:02.140 --> 00:04:06.160
+e nós escrevemos essa mensagem seja enviado o preço da ação e nós escrevemos essa mensagem no nosso
+
+70
+00:04:06.160 --> 00:04:11.220
+response stream não podemos esquecer do nosso task delay então vamos colocar
+
+71
+00:04:11.220 --> 00:04:16.980
+aqui task delay no nosso caso de dois segundos beleza dessa forma nós já
+
+72
+00:04:16.980 --> 00:04:20.580
+desenvolvemos o nosso server nosso server está pronto a cada dois segundos
+
+73
+00:04:20.580 --> 00:05:09.740
+nós iremos receber o nosso getStockPrice. Então vamos executar aqui essa aplicação, nós vamos agora navegar até o Postman, eu vou dar um reload aqui no nosso arquivo proto e ele já mostra aqui para nós o nosso GetStockServerStream. Vamos enviar essa mesma mensagem, Petri4, vou dar aqui um invoke, agora nós vamos observar as respostas, observe que nós estamos recebendo aqui basicamente a cada 2 segundos uma mensagem nova com um valor diferente, vamos observar aqui no nosso server que ele também loga através do tempo que ele está enviando e é assim que nós trabalhamos com o server. Agora, quando nós não queremos mais receber essas mensagens, nós podemos simplesmente cancelar.
+
+74
+00:05:10.160 --> 00:05:15.140
+Então, nós cancelamos aqui, a operação foi cancelada, o status é o status de cancelado,
+
+75
+00:05:15.140 --> 00:05:21.560
+e ao voltarmos ao nosso server, nós temos aqui já que o server parou de processar,
+
+76
+00:05:21.680 --> 00:05:26.460
+parou de fazer as requisições, ou parou de chamar aqui o GetStockPrice,
+
+77
+00:05:26.780 --> 00:05:29.800
+porque nós estamos olhando o CancellationToken,
+
+78
+00:05:30.000 --> 00:05:33.700
+nós vimos que foi cancelado essa requisição, certo?
+
+79
+00:05:33.860 --> 00:05:37.500
+Então, essa é uma das formas de nós trabalharmos com o Server Streaming,
+
+80
+00:05:37.560 --> 00:05:39.600
+porém, se nós esperarmos o cliente finalizar,
+
+81
+00:05:40.040 --> 00:05:42.180
+nós iremos receber esse status de Cancelled.
+
+82
+00:05:45.360 --> 00:05:45.440
+Geralmente, a gente trabalha com algo um pouquinho mais determinístico.
+
+83
+00:05:50.300 --> 00:05:51.020
+Nós podemos trabalhar com timeout, que aqui no caso do gRPC nós chamamos de deadline.
+
+84
+00:05:55.720 --> 00:06:02.420
+Ou então nós poderíamos ter uma lógica que seria contar a quantidade de iterações que nós já fizemos até o momento e ter um número máximo de iterações.
+
+85
+00:06:02.600 --> 00:06:05.200
+Então nós poderíamos ter aqui, deixa eu parar a execução,
+
+86
+00:06:05.800 --> 00:06:08.820
+nós poderíamos ter um const int max,
+
+87
+00:06:09.320 --> 00:06:12.480
+eu vou colocar aqui como sendo 5, por exemplo,
+
+88
+00:06:13.020 --> 00:06:16.040
+e aqui eu vou ter um var iterations
+
+89
+00:06:16.040 --> 00:06:18.420
+que vai começar como 0,
+
+90
+00:06:19.100 --> 00:06:21.480
+e aqui no meu while eu vou ter o seguinte,
+
+91
+00:06:21.680 --> 00:06:24.080
+enquanto não foi solicitado o cancelamento,
+
+92
+00:06:24.080 --> 00:06:25.980
+e iterations
+
+93
+00:06:25.980 --> 00:06:28.000
+é menor do que max, agora
+
+94
+00:06:28.000 --> 00:06:30.000
+basta eu atualizar aqui o meu iterations
+
+95
+00:06:30.000 --> 00:06:32.000
+simplesmente fazer um implement
+
+96
+00:06:32.000 --> 00:06:33.720
+aqui nele e perfeito
+
+97
+00:06:33.720 --> 00:06:35.860
+agora nós, caso a gente não
+
+98
+00:06:35.860 --> 00:06:37.600
+cancele a requisição antes
+
+99
+00:06:37.600 --> 00:06:39.640
+dessa quantidade máxima de iterações
+
+100
+00:06:39.640 --> 00:06:41.860
+a chamada será concluída com
+
+101
+00:06:41.860 --> 00:06:43.460
+sucesso após 5 iterações
+
+102
+00:06:43.460 --> 00:06:45.400
+então vamos executar aqui novamente.
+
+103
+00:06:46.280 --> 00:06:46.780
+Beleza.
+
+104
+00:06:47.160 --> 00:06:49.740
+Agora nós vamos invocar este método.
+
+105
+00:06:51.300 --> 00:06:58.160
+Nós já temos aqui 2 mensagens, 3 mensagens, 4 mensagens, 5 mensagens.
+
+106
+00:06:59.200 --> 00:07:01.520
+E agora sim, a chamada foi finalizada.
+
+107
+00:07:02.200 --> 00:07:03.080
+Essa é uma das formas.
+
+108
+00:07:03.080 --> 00:07:06.660
+E nós, como eu já mencionei, podemos trabalhar também com deadline.
+
+109
+00:07:06.900 --> 00:07:09.420
+Porém, nós vamos deixar esse assunto para a nossa próxima aula.
+
+110
+00:07:09.940 --> 00:07:10.480
+Vejo você lá.
+

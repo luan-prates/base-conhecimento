@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.240
+Pessoal, agora a gente vai falar sobre um tipo de teste que ele é muito importante, porém também muitas vezes negligenciado pela maioria dos desenvolvedores, tá?
+
+2
+00:00:09.060 --> 00:00:15.560
+Até porque existem muitas situações, muitos sistemas que eles não precisam desse tipo de teste, tá?
+
+3
+00:00:15.840 --> 00:00:24.500
+Porque o tipo da aplicação, a forma como a aplicação foi desenvolvida, o que ela resolve, às vezes não está sujeita a esse problema, que é o problema de concorrência, tá?
+
+4
+00:00:24.240 --> 00:00:24.880
+às vezes não está sujeita a esse problema, que é o problema de concorrência.
+
+5
+00:00:27.420 --> 00:00:27.540
+Às vezes nós não temos esse problema na nossa aplicação,
+
+6
+00:00:30.440 --> 00:00:31.280
+principalmente quando é uma aplicação pequena, acessada por poucos usuários.
+
+7
+00:00:36.500 --> 00:00:36.940
+Então, às vezes nós não necessitamos especificamente desse tipo de teste.
+
+8
+00:00:42.800 --> 00:00:42.900
+Tendo ali os nossos testes unitários de integração e end-to-end validando as regras de negócio,
+
+9
+00:00:43.960 --> 00:00:49.560
+muitas vezes é suficiente. Porém, existem muitas situações onde a nossa aplicação é acessada por vários usuários de forma simultânea,
+
+10
+00:00:49.640 --> 00:00:55.740
+nós temos várias requisições, ou então nós temos um determinado processo que roda de forma paralela,
+
+11
+00:00:55.860 --> 00:00:59.520
+que abre várias threads ali, que acessa geralmente um recurso compartilhado.
+
+12
+00:01:00.360 --> 00:01:06.140
+E nesses casos, sim, nós não podemos, na verdade, negligenciar esse tipo de teste, tá?
+
+13
+00:01:06.780 --> 00:01:10.560
+Mas o que são esses testes concorrentes ou testes de concorrência?
+
+14
+00:01:10.680 --> 00:01:12.440
+O que eles procuram validar?
+
+15
+00:01:13.060 --> 00:01:15.760
+Nós estamos aqui querendo avaliar o comportamento de um sistema
+
+16
+00:01:15.760 --> 00:01:20.220
+quando múltiplos processos ou threads vão executar uma determinada operação
+
+17
+00:01:20.220 --> 00:01:22.060
+ou ação de forma simultânea, tá?
+
+18
+00:01:22.880 --> 00:01:27.040
+Mais especificamente, nós queremos validar a integridade dos dados,
+
+19
+00:01:27.680 --> 00:01:32.520
+que pode ser comprometida quando nós temos aqui um caso de race condition, tá?
+
+20
+00:01:32.900 --> 00:01:39.120
+Uma race condition acontece justamente quando vários processos estão concorrendo por um mesmo recurso.
+
+21
+00:01:39.620 --> 00:01:45.560
+E às vezes esses processos, eles acessam e depois modificam um determinado recurso compartilhado
+
+22
+00:01:45.560 --> 00:01:51.360
+e isso pode causar ali um problema de inconsistência, pode trazer resultados inesperados, tá?
+
+23
+00:01:52.340 --> 00:01:57.100
+Bom, nós vamos também validar se a sincronização é feita de forma adequada, porque para nós
+
+24
+00:01:57.100 --> 00:02:02.160
+resolvermos essa situação aqui de race condition, muitas vezes o que nós fazemos é sincronizar
+
+25
+00:02:02.160 --> 00:02:10.100
+o acesso, ou seja, nós garantimos que um determinado recurso compartilhado nunca será acessado de forma simultânea por dois processos.
+
+26
+00:02:10.480 --> 00:02:16.920
+Então nós sincronizamos o acesso a esse determinado recurso. Para isso nós utilizamos logs e semáforos.
+
+27
+00:02:17.820 --> 00:02:23.680
+Porém quando nós resolvemos esse problema, nós podemos causar um outro problema, que é o problema de deadlock.
+
+28
+00:02:23.680 --> 00:02:24.420
+nós podemos causar um outro problema, que é o problema de deadlock.
+
+29
+00:02:28.300 --> 00:02:31.840
+Então, nós também criamos os testes de concorrência para nós detectarmos os deadlocks que possam estar acontecendo na nossa aplicação, ou que podem acontecer
+
+30
+00:02:31.840 --> 00:02:36.540
+em um caso de vários acessos simultâneos a um recurso, certo?
+
+31
+00:02:37.380 --> 00:02:40.420
+Bom, para nós entendermos um pouco mais em detalhes aqui, de forma mais clara,
+
+32
+00:02:40.420 --> 00:02:46.420
+eu trouxe o exemplo, considerando o contexto da aplicação que nós temos desenvolvido
+
+33
+00:02:46.420 --> 00:02:53.440
+até aqui que é o e-commerce imagina que a gente tem ali o nosso endpoint de criação de pedido e
+
+34
+00:02:53.440 --> 00:02:59.680
+nós recebemos de forma quase simultânea duas requisições tá do dois requestes aqui de criação
+
+35
+00:02:59.680 --> 00:03:05.820
+de pedido onde no primeiro request nós temos aqui a solicitação de duas unidades do produto XYZ.
+
+36
+00:03:06.700 --> 00:03:10.640
+Já no request 2, nós temos a solicitação de três unidades, tá?
+
+37
+00:03:11.020 --> 00:03:17.860
+Então, é o mesmo produto aqui com quantidades diferentes, mas beleza, não tem nada de errado com isso, tá?
+
+38
+00:03:18.700 --> 00:03:25.080
+A questão é a seguinte, quando nós vamos começar a processar aqui o request 1, nós fazemos uma consulta de estoque.
+
+39
+00:03:25.320 --> 00:03:31.440
+Nós verificamos se nós temos o produto XYZ disponível e no nosso caso nós vamos ter aqui três unidades disponíveis.
+
+40
+00:03:34.080 --> 00:03:40.300
+Então nós não temos problema com isso, nós partimos aqui para o restante das validações, validando cliente, validando endereço.
+
+41
+00:03:41.100 --> 00:03:45.520
+Nós eventualmente vamos inserir o pedido no banco de dados e então nós precisamos
+
+42
+00:03:45.520 --> 00:03:51.460
+atualizar o estoque, porque nós precisamos garantir que quando nós recebermos uma outra
+
+43
+00:03:51.460 --> 00:03:56.240
+requisição, outro pedido para aquele determinado produto, se não houver estoque suficiente,
+
+44
+00:03:56.380 --> 00:04:00.860
+aquele pedido não pode ser completado, não pode ser finalizado com sucesso.
+
+45
+00:04:02.160 --> 00:04:08.020
+Agora nós temos aqui o request 2, que também pede três unidades e que faz uma consulta de estoque.
+
+46
+00:04:08.480 --> 00:04:15.220
+Então observe que nesse momento aqui, o request 1 ainda não tinha sido finalizado, nessa linha pontilhada aqui, nós ainda não
+
+47
+00:04:15.220 --> 00:04:21.440
+havíamos atualizado o estoque, até porque nós ainda não havíamos de fato finalizado o pedido aqui do request 1.
+
+48
+00:04:22.160 --> 00:04:27.760
+Então quando nós consultamos o estoque, nós ainda temos três unidades disponíveis. Nós fazemos então as mesmas
+
+49
+00:04:27.760 --> 00:04:31.760
+validações, validamos o cliente, validamos o endereço, por fim inseremos
+
+50
+00:04:31.760 --> 00:04:35.460
+o pedido, então atualizamos o estoque com sucesso.
+
+51
+00:04:36.380 --> 00:04:39.940
+E aqui nós temos um problema, porque esse request 2, enquanto
+
+52
+00:04:39.940 --> 00:04:43.700
+ele processou, enquanto ele processava a requisição, melhor dizendo,
+
+53
+00:04:44.280 --> 00:04:46.860
+o estoque acabou sendo atualizado
+
+54
+00:04:46.860 --> 00:04:52.460
+e ele não validou isso aqui no momento de finalizar o pedido e de atualizar o estoque novamente.
+
+55
+00:04:53.320 --> 00:04:58.800
+Então nós podemos ter um cenário aqui onde nós teremos um produto com estoque negativo,
+
+56
+00:04:59.080 --> 00:05:03.940
+então nós estamos vendendo mais do que aquilo que nós temos no estoque, nós vamos ter
+
+57
+00:05:03.940 --> 00:05:06.060
+uma inconsistência no nosso banco de dados
+
+58
+00:05:06.060 --> 00:05:08.220
+ou porque nós vamos ter esse estoque
+
+59
+00:05:08.220 --> 00:05:10.040
+esse produto com estoque
+
+60
+00:05:10.040 --> 00:05:11.940
+negativo ou então dependendo da forma
+
+61
+00:05:11.940 --> 00:05:13.800
+como nós atualizamos
+
+62
+00:05:13.800 --> 00:05:16.160
+o nosso estoque, nós podemos por exemplo
+
+63
+00:05:16.160 --> 00:05:17.840
+aqui no request 2 atualizar o estoque
+
+64
+00:05:17.840 --> 00:05:19.800
+para 0, porque nós estamos aqui
+
+65
+00:05:19.800 --> 00:05:21.480
+primeiro nós consultamos 3
+
+66
+00:05:21.480 --> 00:05:24.020
+3 unidades disponíveis, nós estamos
+
+67
+00:05:24.020 --> 00:05:27.100
+pedindo por 3 unidades aqui no nosso pedido,
+
+68
+00:05:27.700 --> 00:05:32.860
+então nós vamos atualizar com zero, tá? Porém nós acabamos vendendo aqui cinco pedidos.
+
+69
+00:05:34.000 --> 00:05:39.520
+Então nós temos essa inconsistência, esse problema que aconteceu devido a uma condição de race condition.
+
+70
+00:05:39.520 --> 00:05:46.680
+Então isso daqui é uma race condition, nós temos duas requisições que estão concorrendo por um mesmo recurso, por um mesmo produto.
+
+71
+00:05:47.120 --> 00:05:49.620
+Beleza? Nós podemos aqui ter vários outros cenários, tá?
+
+72
+00:05:49.640 --> 00:05:54.700
+No mesmo contexto de e-commerce, nós poderíamos pensar, por exemplo, em um cupom de desconto,
+
+73
+00:05:55.140 --> 00:06:06.760
+que ele não pode ser utilizado duas vezes, ele pode ser utilizado uma única vez por um determinado cliente. E se esse cliente fazer dois pedidos ali de forma simultânea, ou dois pedidos com intervalo de tempo bem pequeno, tá?
+
+74
+00:06:06.800 --> 00:06:09.680
+Enquanto um está sendo processado, ele vai lá e faz o outro pedido.
+
+75
+00:06:10.360 --> 00:06:12.640
+Será que a nossa aplicação consegue validar isso?
+
+76
+00:06:12.760 --> 00:06:18.040
+Será que ela consegue identificar ou cancelar a segunda solicitação
+
+77
+00:06:18.040 --> 00:06:19.460
+dizendo que o cupom está inválido?
+
+78
+00:06:20.000 --> 00:06:23.160
+Ou então, não sei se vocês já viram esse cenário, né?
+
+79
+00:06:27.480 --> 00:06:30.560
+Já ouviram aí alguma propaganda de um determinado cupom que está disponível somente para os 100 primeiros pedidos.
+
+80
+00:06:31.140 --> 00:06:34.920
+Então será que a sua aplicação consegue validar de fato isso?
+
+81
+00:06:35.020 --> 00:06:40.100
+Porque a partir do momento que a promoção é lançada com esse determinado cupom,
+
+82
+00:06:40.460 --> 00:06:46.140
+provavelmente várias pessoas vão tentar acessar, vão tentar comprar aquele determinado produto de forma simultânea.
+
+83
+00:06:46.560 --> 00:06:50.120
+Então você precisa se atentar a este detalhe, certo?
+
+84
+00:06:50.520 --> 00:06:57.940
+Nós podemos ter também situações onde nós temos ali às vezes um determinado programa que processa um arquivo, por exemplo,
+
+85
+00:06:57.940 --> 00:07:05.820
+que faz um processamento em batch e que abre várias threads, que executa esse processamento em vários processos ou então em várias threads
+
+86
+00:07:05.820 --> 00:07:14.300
+e ali você pode estar compartilhando alguns recursos, compartilhando uma lista, atualizando uma variável ali de total do pedido, por exemplo,
+
+87
+00:07:15.300 --> 00:07:23.620
+e esse acesso a esses recursos, a essa variável, a essa lista, precisa ser um acesso sincronizado, certo?
+
+88
+00:07:23.620 --> 00:07:24.360
+precisa ser um acesso sincronizado, certo?
+
+89
+00:07:27.180 --> 00:07:27.520
+Então, nós veremos aqui alguns exemplos,
+
+90
+00:07:30.680 --> 00:07:31.060
+na verdade nós veremos provavelmente um ou dois exemplos no máximo ali,
+
+91
+00:07:35.460 --> 00:07:35.560
+porque a ideia não é mostrar para vocês como solucionar os problemas de concorrência,
+
+92
+00:07:37.140 --> 00:07:37.620
+os problemas de race condition, tá?
+
+93
+00:07:43.020 --> 00:07:45.580
+Nós queremos simplesmente mostrar para vocês a importância de ter consciência que esse problema pode estar acontecendo na sua
+
+94
+00:07:45.580 --> 00:07:52.600
+aplicação e a importância de simular tá de simular para verificar se a sua aplicação ela está sujeita
+
+95
+00:07:52.600 --> 00:07:56.800
+a isso e aí depois você vai procurar uma forma de resolver porque existem várias formas de resolver
+
+96
+00:07:56.800 --> 00:08:03.520
+problemas de vez condition beleza é claro que nos exemplos eu vou mostrar ali a uma forma específica
+
+97
+00:08:03.520 --> 00:08:08.460
+de solucionar um problema porém não quer dizer que você vai sempre aplicar aquela mesma técnica,
+
+98
+00:08:08.620 --> 00:08:14.040
+até porque vai depender do que você está utilizando, dos componentes da sua aplicação,
+
+99
+00:08:14.160 --> 00:08:19.140
+do banco de dados, por exemplo, talvez da linguagem, talvez da arquitetura da sua aplicação.
+
+100
+00:08:19.300 --> 00:08:22.280
+Então, é algo aí muito abrangente.
+
+101
+00:08:22.280 --> 00:08:23.800
+algo aí muito abrangente.
+
+102
+00:08:30.340 --> 00:08:30.480
+Bom, nós temos aqui, eu coloquei alguns passos que eles são importantes, tá?
+
+103
+00:08:34.180 --> 00:08:36.880
+Se nós tivéssemos, se nós fossemos definir um framework, uma sequência de passos para nós criarmos os nossos testes de concorrência,
+
+104
+00:08:37.460 --> 00:08:40.460
+eu diria que em primeiro lugar nós precisamos identificar os pontos críticos.
+
+105
+00:08:41.060 --> 00:08:44.700
+Então pare um pouco agora, pense na aplicação que você está desenvolvendo,
+
+106
+00:08:44.700 --> 00:08:46.160
+caso você não tenha feito isso
+
+107
+00:08:46.160 --> 00:08:48.080
+e tente identificar os
+
+108
+00:08:48.080 --> 00:08:50.120
+pontos em que pode estar acontecendo
+
+109
+00:08:50.120 --> 00:08:52.040
+o waste condition, que nós podemos ter um problema de
+
+110
+00:08:52.040 --> 00:08:54.080
+concorrência. Algumas perguntas
+
+111
+00:08:54.080 --> 00:08:55.340
+que podem ajudar são as seguintes.
+
+112
+00:08:55.920 --> 00:08:58.200
+Será que essa operação é acesso a um recurso compartilhado?
+
+113
+00:08:58.840 --> 00:08:59.960
+Ela vai realizar uma ação
+
+114
+00:08:59.960 --> 00:09:01.900
+que ela depende de uma verificação prévia?
+
+115
+00:09:05.020 --> 00:09:06.200
+Então no nosso caso ali, no exemplo que eu mostrei, para que eu finalize o pedido,
+
+116
+00:09:06.620 --> 00:09:10.800
+eu preciso primeiro verificar se eu tenho aquele item no estoque.
+
+117
+00:09:11.360 --> 00:09:14.420
+Então essa é a verificação prévia, a verificação do estoque.
+
+118
+00:09:14.920 --> 00:09:16.680
+E aí depois eu então realizo a ação.
+
+119
+00:09:17.180 --> 00:09:20.660
+Então essa pergunta aqui me ajuda a identificar esse cenário
+
+120
+00:09:20.660 --> 00:09:23.180
+e então verificar que isso é um ponto crítico.
+
+121
+00:09:25.920 --> 00:09:28.060
+Depois, se essa operação for executada em paralelo,
+
+122
+00:09:28.180 --> 00:09:29.700
+será que o resultado pode variar?
+
+123
+00:09:30.880 --> 00:09:31.880
+Então é aquele outro exemplo
+
+124
+00:09:31.880 --> 00:09:34.080
+que eu dei, onde nós temos um processamento em batch,
+
+125
+00:09:34.120 --> 00:09:35.800
+às vezes um processamento de um arquivo
+
+126
+00:09:35.800 --> 00:09:37.640
+com vários pedidos em formato JSON,
+
+127
+00:09:38.120 --> 00:09:39.800
+eu abro várias threads para executar
+
+128
+00:09:39.800 --> 00:09:40.780
+isso de forma paralela,
+
+129
+00:09:41.620 --> 00:09:44.000
+será que isso pode alterar
+
+130
+00:09:44.000 --> 00:09:46.400
+o meu resultado, pode me trazer um resultado inesperado?
+
+131
+00:09:46.900 --> 00:09:49.420
+Então, nós temos aí um ponto crítico também.
+
+132
+00:09:50.480 --> 00:09:52.900
+Bom, em segundo lugar, nós precisamos definir o estado inicial.
+
+133
+00:09:53.060 --> 00:09:57.340
+Para que a gente construa o nosso teste a partir da identificação desses pontos,
+
+134
+00:09:57.340 --> 00:10:00.040
+nós vamos então definir o estado inicial.
+
+135
+00:10:00.420 --> 00:10:08.700
+No exemplo aqui do estoque, nós vamos definir que o estado inicial é um estoque de três unidades para aquele determinado produto.
+
+136
+00:10:09.000 --> 00:10:10.300
+Esse daqui é o nosso setup.
+
+137
+00:10:11.120 --> 00:10:17.280
+Então, nós vamos simular a concorrência, nós vamos simular vários usuários na nossa aplicação de forma simultânea.
+
+138
+00:10:17.560 --> 00:10:26.260
+Para isso, nós abrimos várias threads, isso aqui não vai ser algo muito complicado. Eu acho que esses dois passos aqui, que é a identificação dos pontos críticos
+
+139
+00:10:26.260 --> 00:10:29.620
+e a definição do estado inicial, às vezes podem ser um pouquinho mais complexos
+
+140
+00:10:29.620 --> 00:10:31.420
+do que de fato a execução daquele teste.
+
+141
+00:10:32.140 --> 00:10:36.680
+E depois nós verificamos o resultado, nós verificamos se aquilo que nós esperamos
+
+142
+00:10:36.680 --> 00:10:38.300
+que aconteça de fato aconteceu.
+
+143
+00:10:39.020 --> 00:10:44.620
+Nós, nesse caso aqui, poderíamos verificar que se eu tenho várias solicitações de pedido,
+
+144
+00:10:47.180 --> 00:10:47.860
+várias requisições de criação de pedido,
+
+145
+00:10:49.840 --> 00:10:51.160
+com aquele item, com aquele produto,
+
+146
+00:10:55.140 --> 00:10:55.320
+e na solicitação de pedido aquele item está com três unidades,
+
+147
+00:10:57.540 --> 00:10:57.620
+nós estamos querendo comprar três unidades daquele item,
+
+148
+00:10:59.420 --> 00:11:00.160
+eu tenho somente três unidades no estoque,
+
+149
+00:11:04.440 --> 00:11:05.080
+eu preciso garantir que somente uma daquelas requisições retornará com sucesso.
+
+150
+00:11:07.200 --> 00:11:07.580
+Todas as demais precisam retornar com falha.
+
+151
+00:11:09.780 --> 00:11:09.940
+Então, esse aqui é um exemplo de verificação do resultado.
+
+152
+00:11:14.060 --> 00:11:14.500
+Eu posso validar também se as informações lá no nosso banco de dados, lá no estoque,
+
+153
+00:11:15.920 --> 00:11:19.920
+foram atualizadas com sucesso. Eu posso ter somente um pedido lá na tabela de pedidos, porque somente foi completado,
+
+154
+00:11:26.260 --> 00:11:26.960
+e o meu estoque tem que estar atualizado corretamente, com zero item ali para aquele produto.
+
+155
+00:11:32.160 --> 00:11:32.240
+Beleza? Então essa daqui foi a parte teórica, esses testes aqui são um pouco mais específicos,
+
+156
+00:11:36.300 --> 00:11:36.480
+não são vistos com tanta frequência como eu já disse, porém são muito importantes.
+
+157
+00:11:38.780 --> 00:11:40.000
+Na próxima aula nós veremos um exemplo, vejo você lá.
+

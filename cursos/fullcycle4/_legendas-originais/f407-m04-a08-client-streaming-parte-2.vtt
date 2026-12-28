@@ -1,0 +1,646 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.420
+Bom pessoal, vocês já sabem que para nós atualizarmos a nossa aplicação Client, em primeiro lugar nós precisamos garantir que o arquivo .proto esteja atualizado.
+
+2
+00:00:08.740 --> 00:00:16.540
+Então nós faremos isso, nós vamos copiar aqui o arquivo atualizado do lado do server e vamos colar no arquivo do lado do Client.
+
+3
+00:00:16.540 --> 00:00:20.180
+E agora nós temos o método UpdateStockPriceClientStream.
+
+4
+00:00:31.320 --> 00:00:31.860
+Eu vou copiar aqui o nome do método, vou voltar ao arquivo client.js e aqui eu vou chamar este método, assim como eu fiz para os métodos anteriores utilizando este objeto client.
+
+5
+00:00:33.740 --> 00:00:34.360
+Deixa eu só atualizar aqui para que é meu case.
+
+6
+00:00:38.160 --> 00:00:38.720
+Porém, diferente dos métodos anteriores, nós não iremos enviar um request.
+
+7
+00:00:40.880 --> 00:00:45.300
+Nós vamos, na verdade, enviar várias mensagens. Então, nós iremos aqui nessa chamada, nós estamos somente iniciando a chamada,
+
+8
+00:00:45.380 --> 00:00:50.020
+não estamos de fato enviando as mensagens, portanto nós passaremos primeiro somente as options.
+
+9
+00:00:50.740 --> 00:00:57.280
+Então nós ao invés de termos um request, teremos aqui primeiro options e depois teremos uma função de callback,
+
+10
+00:00:57.680 --> 00:01:00.960
+uma vez que o server nos responde somente com uma única mensagem.
+
+11
+00:01:01.480 --> 00:01:05.920
+Então nós vamos aqui receber o erro e o response e caso a gente
+
+12
+00:01:05.920 --> 00:01:07.840
+tenha um erro, nós vamos logar este erro
+
+13
+00:01:07.840 --> 00:01:09.280
+da seguinte forma, console.log,
+
+14
+00:01:09.780 --> 00:01:11.860
+vamos colocar aqui um error e
+
+15
+00:01:11.860 --> 00:01:13.240
+vamos passar o objeto.
+
+16
+00:01:13.900 --> 00:01:15.500
+Iremos logar também caso a gente
+
+17
+00:01:15.500 --> 00:01:17.780
+receba a resposta com sucesso. Então vamos
+
+18
+00:01:17.780 --> 00:01:19.780
+colocar aqui console.log, porém
+
+19
+00:01:19.780 --> 00:01:21.200
+nós teremos a mensagem server
+
+20
+00:01:21.200 --> 00:01:23.880
+streaming com o conteúdo
+
+21
+00:01:23.880 --> 00:01:25.520
+recebido, response.
+
+22
+00:01:26.160 --> 00:01:29.180
+Então, quando nós recebemos a resposta ou então o erro,
+
+23
+00:01:29.500 --> 00:01:33.960
+nós iremos fazer o log apropriado para esses objetos.
+
+24
+00:01:34.580 --> 00:01:36.960
+Agora, para nós enviarmos de fato as mensagens,
+
+25
+00:01:37.360 --> 00:01:39.980
+nós utilizaremos aqui o retorno dessa chamada.
+
+26
+00:01:39.980 --> 00:01:43.060
+Então, nós teremos o objeto call, assim como nós tínhamos antes,
+
+27
+00:01:43.140 --> 00:01:45.240
+para o método server streaming. Por antes, para o método serverStreaming.
+
+28
+00:01:45.700 --> 00:01:51.000
+Porém aqui no método serverStreaming nós estávamos utilizando esse objeto call para ouvir aos eventos.
+
+29
+00:01:51.260 --> 00:01:56.000
+Agora nós utilizaremos o objeto call para enviar as mensagens através do stream.
+
+30
+00:01:56.640 --> 00:02:01.940
+E basta nós utilizarmos para isso o método write e colocarmos aqui a nossa mensagem.
+
+31
+00:02:02.040 --> 00:02:06.980
+Então mensagem1, podemos enviar quantas mensagens nós precisarmos.
+
+32
+00:02:07.040 --> 00:02:09.520
+1, 2, 3 e 4.
+
+33
+00:02:09.980 --> 00:02:12.340
+E após nós enviarmos todas as mensagens,
+
+34
+00:02:12.700 --> 00:02:16.940
+nós precisamos que o server saiba que nós já não temos mais nenhuma mensagem a ser enviada.
+
+35
+00:02:17.060 --> 00:02:19.720
+Então, nós finalizamos aqui a nossa chamada
+
+36
+00:02:19.720 --> 00:02:22.900
+e o server vai então processar essas mensagens,
+
+37
+00:02:22.900 --> 00:02:24.520
+caso ela ainda não tenha processado,
+
+38
+00:02:24.900 --> 00:02:26.800
+e enviar uma resposta final.
+
+39
+00:02:27.260 --> 00:02:27.580
+Beleza?
+
+40
+00:02:27.940 --> 00:02:30.160
+Mas é claro que nós não vamos fazer algo tão simples assim.
+
+41
+00:02:30.680 --> 00:02:35.920
+Nós vamos, para melhorar aqui o nosso exemplo, ler as mensagens a partir de um arquivo.
+
+42
+00:02:36.320 --> 00:02:40.080
+Do lado do server nós recebemos as mensagens e salvamos em um arquivo.
+
+43
+00:02:40.480 --> 00:02:45.120
+Agora do lado do client nós vamos ler as mensagens de um arquivo e enviar para o server.
+
+44
+00:02:45.540 --> 00:02:56.880
+E é por isso que eu criei aqui uma pasta data onde eu já tenho o arquivo stockprices.txt com 4 ações, mas poderia ser aqui quantas ações nós precisássemos.
+
+45
+00:02:57.140 --> 00:03:00.520
+Poderia ser mil, um milhão, seja lá quantas fossem.
+
+46
+00:03:00.660 --> 00:03:01.000
+Beleza?
+
+47
+00:03:01.660 --> 00:03:07.460
+Bom, nós precisamos garantir que a mensagem está no formato correto, de acordo com o definido aqui no ponto proto, observe que
+
+48
+00:03:07.460 --> 00:03:11.940
+o nosso update stock price request espera um symbol e um price
+
+49
+00:03:11.940 --> 00:03:15.420
+e é justamente isso que nós definimos aqui no arquivo de data
+
+50
+00:03:15.420 --> 00:03:20.000
+então vamos lá, nós vamos para isso ler linha por
+
+51
+00:03:20.000 --> 00:03:24.020
+linha, através de um stream, porque se nós carregássemos todo o arquivo
+
+52
+00:03:24.020 --> 00:03:29.280
+em memória, caso nós tivéssemos um arquivo muito grande, nós iríamos sobrecarregar aqui os recursos,
+
+53
+00:03:29.440 --> 00:03:34.140
+principalmente os recursos de memória da nossa máquina e não é isso que nós queremos,
+
+54
+00:03:34.320 --> 00:03:39.800
+nós queremos ler uma linha e enviar para o servidor, depois ler a seguinte e enviar
+
+55
+00:03:39.800 --> 00:03:45.540
+e assim por diante e dessa forma nós minimizamos os recursos necessários para que a nossa aplicação rode.
+
+56
+00:03:45.960 --> 00:03:47.460
+Então vamos lá. Para isso
+
+57
+00:03:47.460 --> 00:03:49.880
+nós vamos utilizar aqui uma nova
+
+58
+00:03:49.880 --> 00:03:51.760
+lib, que será a lib readline
+
+59
+00:03:51.760 --> 00:03:53.720
+que nos possibilita ler ali
+
+60
+00:03:53.720 --> 00:03:55.480
+linha a linha de um stream.
+
+61
+00:03:56.020 --> 00:03:58.360
+Então nós vamos primeiro fazer a instalação
+
+62
+00:03:58.360 --> 00:03:59.860
+vamos rodar aqui o
+
+63
+00:03:59.860 --> 00:04:02.100
+npm install
+
+64
+00:04:02.100 --> 00:04:03.440
+readline
+
+65
+00:04:03.440 --> 00:04:05.660
+e vamos salvar no nosso arquivo
+
+66
+00:04:05.660 --> 00:04:07.940
+package.json, deixa eu só
+
+67
+00:04:07.940 --> 00:04:10.060
+colocar aqui minha senha, beleza
+
+68
+00:04:10.060 --> 00:04:11.820
+vamos aguardar, perfeito
+
+69
+00:04:11.820 --> 00:04:14.120
+o package já foi instalado e agora sim
+
+70
+00:04:14.120 --> 00:04:16.200
+nós podemos utilizar, então nós vamos importar
+
+71
+00:04:16.200 --> 00:04:18.180
+aqui primeiro o nosso readline
+
+72
+00:04:18.180 --> 00:04:20.080
+e nós vamos utilizar também, claro
+
+73
+00:04:20.080 --> 00:04:20.840
+o file system
+
+74
+00:04:20.840 --> 00:04:24.000
+da seguinte forma, nós vamos
+
+75
+00:04:24.000 --> 00:04:26.040
+aqui agora criar um read
+
+76
+00:04:26.040 --> 00:04:27.600
+stream para o nosso file
+
+77
+00:04:27.600 --> 00:04:29.700
+então vamos colocar aqui
+
+78
+00:04:29.700 --> 00:04:32.100
+um file stream
+
+79
+00:04:32.100 --> 00:04:34.100
+igual a fs create read stream
+
+80
+00:04:34.100 --> 00:04:35.540
+e eu estou passando aqui
+
+81
+00:04:35.540 --> 00:04:37.980
+o caminho do arquivo que eu acabei de
+
+82
+00:04:37.980 --> 00:04:40.020
+mostrar para vocês e agora com esse
+
+83
+00:04:40.020 --> 00:04:41.980
+file stream nós podemos de fato
+
+84
+00:04:41.980 --> 00:04:43.640
+criar uma interface para o nosso
+
+85
+00:04:43.640 --> 00:04:46.020
+read line da seguinte forma, nós
+
+86
+00:04:46.020 --> 00:04:47.340
+vamos chamar aqui de
+
+87
+00:04:47.340 --> 00:04:50.000
+rl, vamos utilizar o
+
+88
+00:04:50.000 --> 00:04:52.220
+readline para criar uma interface
+
+89
+00:04:52.220 --> 00:04:54.060
+create interface e nós
+
+90
+00:04:54.060 --> 00:04:55.920
+vamos passar aqui como input esse
+
+91
+00:04:55.920 --> 00:04:58.080
+file stream, nós poderíamos passar qualquer
+
+92
+00:04:58.080 --> 00:04:59.900
+coisa, poderíamos passar inclusive
+
+93
+00:04:59.900 --> 00:05:01.960
+o próprio input
+
+94
+00:05:01.960 --> 00:05:04.020
+aqui do cmd
+
+95
+00:05:04.020 --> 00:05:05.140
+mas no nosso caso
+
+96
+00:05:05.140 --> 00:05:06.720
+nós estamos passando como
+
+97
+00:05:06.720 --> 00:05:08.580
+input o nosso file stream
+
+98
+00:05:08.580 --> 00:05:11.380
+e é isso, basicamente é isso que nós precisamos
+
+99
+00:05:11.380 --> 00:05:12.940
+e agora ele vai utilizar esse
+
+100
+00:05:12.940 --> 00:05:15.100
+file stream para ler linha
+
+101
+00:05:15.100 --> 00:05:16.880
+a linha, nós podemos agora
+
+102
+00:05:16.880 --> 00:05:19.120
+ouvir aos eventos desse readline
+
+103
+00:05:19.120 --> 00:05:20.840
+porque sempre que ele ler uma linha
+
+104
+00:05:20.840 --> 00:05:23.080
+ele vai enviar
+
+105
+00:05:23.080 --> 00:05:24.900
+um evento do tipo line, melhor
+
+106
+00:05:24.900 --> 00:05:25.980
+dizendo, deixa eu colocar aqui line que é porque já existe uma linha, ele vai enviar um evento do tipo line, melhor dizendo, deixa eu colocar
+
+107
+00:05:25.980 --> 00:05:27.900
+aqui line, que é porque já existe uma linha
+
+108
+00:05:27.900 --> 00:05:29.620
+disponível e nós podemos ler essa linha.
+
+109
+00:05:30.140 --> 00:05:31.580
+E agora nós vamos receber aqui,
+
+110
+00:05:32.060 --> 00:05:34.180
+ou nós vamos enviar, né, uma função
+
+111
+00:05:34.180 --> 00:05:36.000
+de callback, onde nós vamos
+
+112
+00:05:36.000 --> 00:05:37.980
+receber de fato a linha lida
+
+113
+00:05:37.980 --> 00:05:39.460
+no nosso,
+
+114
+00:05:39.740 --> 00:05:42.040
+pelo nosso readline. Então nós teremos
+
+115
+00:05:42.040 --> 00:05:44.100
+aqui a nossa message, que será
+
+116
+00:05:44.100 --> 00:05:46.180
+o que? j JSON.parse
+
+117
+00:05:46.180 --> 00:05:48.220
+line. Então nós estamos fazendo o parse
+
+118
+00:05:48.220 --> 00:05:50.140
+da linha que nós lemos do arquivo.
+
+119
+00:05:50.540 --> 00:05:52.060
+E agora com essa mensagem nós podemos
+
+120
+00:05:52.060 --> 00:05:53.820
+escrever. Então vamos chamar aqui
+
+121
+00:05:53.820 --> 00:05:56.120
+call write, onde nós
+
+122
+00:05:56.120 --> 00:05:57.460
+passamos a nossa mensagem
+
+123
+00:05:57.460 --> 00:05:59.900
+de fato. E quando
+
+124
+00:05:59.900 --> 00:06:02.180
+o nosso ReadLine finalizar a leitura
+
+125
+00:06:02.180 --> 00:06:04.200
+do arquivo, ele vai então enviar
+
+126
+00:06:04.200 --> 00:06:06.080
+um evento do tipo close, que ele está
+
+127
+00:06:06.080 --> 00:06:08.160
+fechando aqui o stream, então nós
+
+128
+00:06:08.160 --> 00:06:10.060
+podemos capturar este evento para que
+
+129
+00:06:10.060 --> 00:06:12.120
+a gente consiga então finalizar
+
+130
+00:06:12.120 --> 00:06:14.440
+a nossa chamada e é simples
+
+131
+00:06:14.440 --> 00:06:16.420
+assim, agora nós vamos verificar
+
+132
+00:06:16.420 --> 00:06:17.900
+se isso está funcionando de fato
+
+133
+00:06:17.900 --> 00:06:19.900
+o nosso server já está rodando
+
+134
+00:06:19.900 --> 00:06:22.120
+nós podemos verificar aqui que já está rodando
+
+135
+00:06:22.120 --> 00:06:23.600
+então nós vamos agora
+
+136
+00:06:23.600 --> 00:06:25.740
+comentar vamos comentar,
+
+137
+00:06:25.820 --> 00:06:28.140
+vamos comentar aqui as chamadas anteriores,
+
+138
+00:06:28.240 --> 00:06:29.820
+porque nós não precisamos delas,
+
+139
+00:06:30.660 --> 00:06:32.460
+então vamos comentar até esse ponto,
+
+140
+00:06:32.960 --> 00:06:36.460
+e agora nós iremos chamar NodeClient.js,
+
+141
+00:06:37.060 --> 00:06:40.080
+e nós temos aqui um erro, vamos verificar qual que é o erro,
+
+142
+00:06:40.080 --> 00:06:42.160
+o que eu coloquei de errado,
+
+143
+00:06:42.740 --> 00:06:46.240
+ah sim, é porque eu comentei onde eu não deveria ter comentado
+
+144
+00:06:46.240 --> 00:06:48.280
+eu comentei a chamada ao nosso método
+
+145
+00:06:48.280 --> 00:06:49.600
+então agora nós vamos novamente
+
+146
+00:06:49.600 --> 00:06:51.640
+executar aqui e perfeito
+
+147
+00:06:51.640 --> 00:06:53.560
+nós já temos aqui a resposta
+
+148
+00:06:53.560 --> 00:06:56.160
+server streaming, message 4 ações
+
+149
+00:06:56.160 --> 00:06:58.220
+atualizadas, nós podemos observar
+
+150
+00:06:58.220 --> 00:07:00.020
+também que o nosso
+
+151
+00:07:00.020 --> 00:07:02.060
+server possui aqui
+
+152
+00:07:02.060 --> 00:07:04.300
+a tratativa, o log
+
+153
+00:07:04.300 --> 00:07:05.980
+para o recebimento dessas
+
+154
+00:07:05.980 --> 00:07:08.340
+mensagens e nós podemos inclusive
+
+155
+00:07:08.340 --> 00:07:10.740
+verificar que nós temos o stock price.txt
+
+156
+00:07:10.740 --> 00:07:12.220
+do lado do
+
+157
+00:07:12.220 --> 00:07:14.120
+server atualizado corretamente.
+
+158
+00:07:14.540 --> 00:07:16.000
+E agora nós já sabemos como
+
+159
+00:07:16.000 --> 00:07:17.860
+implementar métodos client streaming
+
+160
+00:07:17.860 --> 00:07:20.120
+tanto do lado do client como do lado
+
+161
+00:07:20.120 --> 00:07:22.560
+do servidor. Vejo você na nossa próxima aula.
+

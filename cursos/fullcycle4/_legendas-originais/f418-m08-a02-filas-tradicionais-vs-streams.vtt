@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:05.200
+Nesta aula nós vamos fazer uma comparação entre o modelo tradicional de filas,
+
+2
+00:00:05.280 --> 00:00:09.680
+apesar que as filas quorum são mais novas, mas nós estamos falando desse modelo
+
+3
+00:00:09.680 --> 00:00:14.980
+que é publicado na fila, o consumidor consome e remove a mensagem,
+
+4
+00:00:15.380 --> 00:00:17.700
+então é implementado pelas filas clássicas e quorum,
+
+5
+00:00:18.780 --> 00:00:20.320
+fazendo a comparação com os streams.
+
+6
+00:00:21.280 --> 00:00:26.920
+Então, num modelo como esse, se eu tiver vários tipos de consumidores diferentes,
+
+7
+00:00:28.500 --> 00:00:30.820
+por que a gente tem ali NFE, sempre estamos
+
+8
+00:00:30.820 --> 00:00:35.960
+usando NFE aqui no curso, tem ali a aplicação de logística
+
+9
+00:00:36.560 --> 00:00:39.140
+e tem a aplicação XPTO qualquer.
+
+10
+00:00:39.960 --> 00:00:44.080
+Então, são aplicações diferentes, nós não vamos poder plugar
+
+11
+00:00:44.080 --> 00:00:46.120
+esses consumidores na mesma fila,
+
+12
+00:00:46.120 --> 00:00:54.580
+porque o ReptMeQ não vai entregar a mensagem duplicada para cada um deles. Se eu tiver 10
+
+13
+00:00:54.580 --> 00:01:01.180
+mensagens, ele vai entregar 3 para cada um, ele vai diluir as mensagens. Então é necessário usar as
+
+14
+00:01:01.180 --> 00:01:08.340
+exchanges de qualquer forma, não tem que fazer, para poder fazer o roteamento para várias filas diferentes.
+
+15
+00:01:10.180 --> 00:01:16.180
+E aí esse grupo de consumidores, quando a gente fala grupo é para a aplicação em si, para cada aplicação,
+
+16
+00:01:16.380 --> 00:01:28.060
+pode ter vários consumidores naquela fila para que eu aumente o throughput. A jogada é justamente essa. E também quando é consumida a mensagem, ela vai sendo descartada
+
+17
+00:01:28.060 --> 00:01:30.600
+da fila. Esse é o nosso modelo.
+
+18
+00:01:32.940 --> 00:01:35.980
+Quais são as limitações em relação a essa situação?
+
+19
+00:01:36.160 --> 00:01:40.260
+Primeiro, o ReptMQ é preparado para poder fazer esse roteamento,
+
+20
+00:01:40.540 --> 00:01:43.820
+tem todas as exchanges, fanout, topic, headers, enfim,
+
+21
+00:01:43.980 --> 00:01:47.740
+ele faz esse roteamento para milhares de filas,
+
+22
+00:01:47.980 --> 00:01:53.260
+muitas pessoas têm dúvidas se isso degrada a performance, a princípio não, ele é preparado para isso.
+
+23
+00:01:53.660 --> 00:02:00.780
+Mas eu posso ter um volume muito grande de mensagens, e aqui nós estamos falando de milhões de mensagens
+
+24
+00:02:00.780 --> 00:02:08.000
+sendo publicadas ali por segundo, e dependendo do tamanho desse roteamento, isso pode
+
+25
+00:02:08.000 --> 00:02:11.980
+ter um impacto nas exchanges para que essas mensagens cheguem
+
+26
+00:02:11.980 --> 00:02:15.860
+na fila e que sejam entregues para os consumidores.
+
+27
+00:02:16.000 --> 00:02:20.420
+Então nós podemos ter um maior atraso que vai atrasar o consumo dos consumidores.
+
+28
+00:02:22.260 --> 00:02:23.360
+Isso pode ser um problema.
+
+29
+00:02:24.740 --> 00:02:46.460
+Também essa situação de perder a mensagem na fila, que você consumiu e você perdeu, e se for necessário depois fazer uma auditoria, um estado vazio, é esvaziar as filas.
+
+30
+00:02:47.080 --> 00:02:52.220
+Se nós temos uma carga absurda, nós estamos falando sempre de milhões de mensagens,
+
+31
+00:02:52.700 --> 00:02:55.980
+e você não esvazia, isso acaba degradando performance.
+
+32
+00:02:56.320 --> 00:03:00.840
+O objetivo é chegar a esse estado vazio, não que você vai esvaziar a fila, às vezes não é possível,
+
+33
+00:03:01.340 --> 00:03:03.520
+mas é ir consumindo, consumindo, consumindo rapidamente.
+
+34
+00:03:07.760 --> 00:03:10.460
+Então, isso pode fazer também com que os consumidores não tenham acesso às mensagens da forma que se esperava
+
+35
+00:03:10.460 --> 00:03:15.660
+então essas situações fazem com que
+
+36
+00:03:15.660 --> 00:03:19.380
+a gente não tenha um modelo preparado
+
+37
+00:03:19.380 --> 00:03:23.720
+para situações que se publiquem essas milhões de mensagens
+
+38
+00:03:23.720 --> 00:03:31.000
+e que vários consumidores diferentes acessem essas mensagens muito rapidamente.
+
+39
+00:03:31.120 --> 00:03:38.040
+Inclusive, nós temos benchmarks realizados pela própria equipe da Kymalteca Web Team Q,
+
+40
+00:03:38.100 --> 00:03:48.760
+nós temos aí na média um throughput desse modelo Quorum de 40 mil mensagens por segundo, que é um throughput alto, 40 mil mensagens por segundo.
+
+41
+00:03:48.760 --> 00:03:55.260
+Mas nós temos outras ferramentas
+
+42
+00:03:55.260 --> 00:04:01.340
+que conseguem entregar um modelo com um throughput maior.
+
+43
+00:04:01.340 --> 00:04:13.000
+Então foi por isso que foi criado esse modelo de streams, para que nós tenhamos um modelo que se adeque a essa situação mais intensa.
+
+44
+00:04:13.000 --> 00:04:25.460
+Inclusive, a título de curiosidade, já para fazer a comparação direto, no modelo de streams nós podemos ter 100 mil mensagens por segundo, que é muita coisa,
+
+45
+00:04:29.100 --> 00:04:29.540
+ou 1 milhão, vamos colocar esse até 1 milhão,
+
+46
+00:04:34.800 --> 00:04:37.520
+porque depende de como você tem ali o seu cluster montado.
+
+47
+00:04:42.000 --> 00:04:43.220
+A equipe já conseguiu o cenário de 1 milhão de mensagens.
+
+48
+00:04:48.480 --> 00:04:49.320
+Logo de cara, aqui nós já vemos uma exchange com stream e os consumidores.
+
+49
+00:04:51.000 --> 00:04:52.520
+No princípio, eu nem preciso de exchange,
+
+50
+00:04:56.880 --> 00:05:00.540
+porque o stream não apaga as mensagens ao consumir. As mensagens
+
+51
+00:05:00.540 --> 00:05:04.740
+continuam lá. Nós temos uma política de retenção dessas mensagens
+
+52
+00:05:04.740 --> 00:05:07.440
+que você configura da forma que você quiser,
+
+53
+00:05:07.860 --> 00:05:11.860
+que ela pode ser por dias, semanas ou até meses.
+
+54
+00:05:12.020 --> 00:05:13.580
+O App Team Queer não é um banco de dados, né?
+
+55
+00:05:14.040 --> 00:05:16.500
+Mas você pode manter as mensagens ali num stream,
+
+56
+00:05:16.720 --> 00:05:19.680
+por exemplo, de vendas, durante seis meses,
+
+57
+00:05:19.680 --> 00:05:23.600
+e não interessa quantos consumidores estão plugados ali.
+
+58
+00:05:24.380 --> 00:05:27.320
+Todos eles vão consumir as mesmas mensagens.
+
+59
+00:05:28.820 --> 00:05:33.760
+Então, nós podemos fazer reprocessamentos, auditorias.
+
+60
+00:05:34.100 --> 00:05:40.600
+Imagina você pegar o histórico de tudo que aconteceu para atender a relatórios e várias coisas interessantes
+
+61
+00:05:40.600 --> 00:05:43.640
+das aplicações e necessidades de negócio.
+
+62
+00:05:43.660 --> 00:05:44.400
+interessantes das aplicações e necessidades de negócio.
+
+63
+00:05:50.260 --> 00:05:50.820
+Então não interessa se eu tenho 3 consumidores, 100 consumidores, 1.000 consumidores.
+
+64
+00:05:53.480 --> 00:05:55.360
+Somente aquele stream atende a todo mundo.
+
+65
+00:06:00.360 --> 00:06:06.000
+Então se torna muito mais simples até, você não precisa ficar fazendo esse roteamento muitas vezes tão complexo.
+
+66
+00:06:06.000 --> 00:06:12.000
+Em situações específicas, pode sim se ter exchange.
+
+67
+00:06:12.000 --> 00:06:16.000
+Nós temos um conceito que vai ser visto depois, que é o super streams, que eu não vou falar agora,
+
+68
+00:06:16.000 --> 00:06:21.000
+porque é muito cedo para isso, mas se torna bem mais simples.
+
+69
+00:06:21.000 --> 00:06:26.820
+Então, quando o consumidor consome, na verdade, ele vai usar um conceito que nós vamos ver depois,
+
+70
+00:06:26.820 --> 00:06:34.800
+chamado de offset apenas, que é o índice ali de qual lugar que ele está consumindo ou de qual lugar que ele parou
+
+71
+00:06:34.800 --> 00:06:48.360
+para ele continuar de onde que ele parou. Mas o que torna esse stream tão rápido não é somente isso que a gente está falando, é na verdade o consumidor sendo mais
+
+72
+00:06:48.360 --> 00:06:52.200
+protagonista do que o broker lá naquele modelo tradicional
+
+73
+00:06:52.200 --> 00:06:56.200
+que é ele que fica controlando, fica ali controlando o ritmo do
+
+74
+00:06:56.200 --> 00:07:00.100
+consumidor de processamento e também da forma que é armazenado
+
+75
+00:07:00.100 --> 00:07:04.000
+os dados aqui por debaixo dos panos desse stream
+
+76
+00:07:04.000 --> 00:07:07.720
+nós temos uma arquitetura que permite que
+
+77
+00:07:07.720 --> 00:07:12.280
+publicações sejam feitas muito rapidamente, elas não vão ter
+
+78
+00:07:12.280 --> 00:07:16.560
+um impacto de armazenamento, armazenamento é muito rápido.
+
+79
+00:07:17.380 --> 00:07:20.100
+E também, essa situação de consumir
+
+80
+00:07:20.100 --> 00:07:24.580
+e não ter que remover a mensagem da fila, acaba melhorando a performance,
+
+81
+00:07:24.680 --> 00:07:30.980
+você não precisa ficar fazendo um monte de reindexações e um monte de coisas ali,
+
+82
+00:07:31.180 --> 00:07:35.100
+até mesmo ter que remover a mensagem do disco.
+
+83
+00:07:36.000 --> 00:07:40.280
+Ela continua ali, vai ser apenas esse controle do índice onde o consumidor está.
+
+84
+00:07:41.080 --> 00:07:55.300
+Então, isso aqui já dá um cenário já prévio de como que as coisas funcionam. Eu quero que a gente avance aqui pouco a pouco para que você entenda muito bem esse conceito e esse funcionamento das filas Stream.
+

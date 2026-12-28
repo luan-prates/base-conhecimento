@@ -1,0 +1,746 @@
+WEBVTT
+
+1
+00:00:00.760 --> 00:00:07.220
+Nesta aula nós vamos conversar sobre as diferenças entre ambiente de desenvolvimento e ambiente de produção
+
+2
+00:00:07.220 --> 00:00:13.080
+quando o assunto são containers e imagens, e no caso também usando o Docker.
+
+3
+00:00:13.920 --> 00:00:21.040
+Eu criei essa tabela aqui para mostrar a diferença baseada em vários critérios importantes,
+
+4
+00:00:21.200 --> 00:00:23.540
+fazendo a comparação entre Dev e Prod.
+
+5
+00:00:24.280 --> 00:00:32.300
+Começando pela imagem base, aquela imagem que nós escolhemos lá no front, no topo do Dockerfile.
+
+6
+00:00:32.300 --> 00:00:41.880
+Para desenvolvimento, tente-se a escolher a imagem mais conveniente para os propósitos de desenvolvimento. A questão é que o tamanho da imagem não é prioridade.
+
+7
+00:00:41.880 --> 00:00:42.640
+o tamanho da imagem não é prioridade.
+
+8
+00:00:45.960 --> 00:00:48.460
+Para que a gente deixe esse container adequado a dar todo o suporte que nós necessitamos,
+
+9
+00:00:48.860 --> 00:00:53.660
+esse container vai ser grande, a imagem também vai ser grande.
+
+10
+00:00:53.800 --> 00:00:56.800
+Então, nós podemos escolher, às vezes, uma imagem
+
+11
+00:00:56.800 --> 00:00:59.000
+que já vem com determinadas ferramentas,
+
+12
+00:00:59.480 --> 00:01:03.500
+tudo acertado ali, ou grande parte já acertada,
+
+13
+00:01:03.500 --> 00:01:07.220
+que evita que a gente fique fazendo coisas também no nosso Dockerfile.
+
+14
+00:01:07.640 --> 00:01:09.640
+Já para a produção, a ideia é diferente,
+
+15
+00:01:09.740 --> 00:01:12.080
+é escolher a menor imagem possível,
+
+16
+00:01:12.620 --> 00:01:14.680
+porque isso vai trazer uma série de benefícios.
+
+17
+00:01:15.240 --> 00:01:19.300
+Aí nós temos várias distribuições de imagens
+
+18
+00:01:19.300 --> 00:01:24.580
+que vão terminar ali com traço alpine, traço slim, scratch, rootless.
+
+19
+00:01:24.640 --> 00:01:27.820
+A gente vai ver tudo isso ao longo do curso. Tudo isso aqui vai
+
+20
+00:01:27.820 --> 00:01:32.080
+diminuir custo, tornar a execução do container mais
+
+21
+00:01:32.080 --> 00:01:35.740
+rápida, diminuir também custos de armazenamento dessa imagem.
+
+22
+00:01:36.720 --> 00:01:39.740
+Para a imagem gerada, a imagem final que nós
+
+23
+00:01:39.740 --> 00:01:43.980
+construímos, claro que se a minha imagem base é
+
+24
+00:01:43.980 --> 00:01:46.360
+maior e eu vou instalar um monte de coisas nela,
+
+25
+00:01:46.840 --> 00:01:52.540
+a minha imagem tende a ser grande, com todo esse suporte para desenvolvimento.
+
+26
+00:01:52.720 --> 00:01:57.760
+Já para produção, ela tende a ser pequena e otimizada,
+
+27
+00:01:58.400 --> 00:02:03.640
+porque isso vai permitir que os rebuilds sejam rápidos.
+
+28
+00:02:03.640 --> 00:02:05.680
+Nós vamos utilizar várias estratégias de cache, Isso vai permitir que os rebuilds sejam rápidos.
+
+29
+00:02:08.540 --> 00:02:09.120
+Nós vamos utilizar várias estratégias de cache.
+
+30
+00:02:11.900 --> 00:02:12.040
+E também otimiza o ambiente de execução do container.
+
+31
+00:02:14.900 --> 00:02:15.120
+Não só isso, mas o início também desse container.
+
+32
+00:02:18.980 --> 00:02:23.160
+Quanto menor a imagem, mais rápido ela vai tender a iniciar. Enfim, a gente tem todos os benefícios quando essa imagem é a mais pequena possível.
+
+33
+00:02:23.920 --> 00:02:29.240
+O Dockerfile tende a não precisar de muitas instruções
+
+34
+00:02:29.240 --> 00:02:31.980
+e a ser menor do que o Dockerfile de produção.
+
+35
+00:02:32.500 --> 00:02:36.260
+Muitas vezes, esse Dockerfile acaba determinando ali a imagem base,
+
+36
+00:02:36.380 --> 00:02:38.700
+algumas instalações e algumas dependências,
+
+37
+00:02:39.460 --> 00:02:42.560
+e você coloca algum comando para manter o container de pé
+
+38
+00:02:42.560 --> 00:02:46.000
+para que você consiga ir fazendo o seu trabalho
+
+39
+00:02:46.000 --> 00:02:49.720
+de desenvolver, de rodar o código, de fazer os testes.
+
+40
+00:02:50.220 --> 00:02:55.780
+Já em produção, tende a ser muito maior que de dev às vezes,
+
+41
+00:02:55.960 --> 00:03:00.640
+porque você vai ter que adotar uma série de boas práticas e princípios
+
+42
+00:03:00.640 --> 00:03:04.360
+para que atenda esse quesito aqui de cima,
+
+43
+00:03:04.760 --> 00:03:06.140
+para essa imagem ser pequena.
+
+44
+00:03:06.260 --> 00:03:10.900
+Então, o Dockerfile muitas vezes tende a ser bem grande.
+
+45
+00:03:11.340 --> 00:03:17.000
+É porque nós queremos que tenha uma construção rápida com cache em camadas,
+
+46
+00:03:18.260 --> 00:03:21.280
+cache das bibliotecas independente da stack utilizada.
+
+47
+00:03:21.820 --> 00:03:28.240
+Aí tem a parte de multistaging, que vão ter vários fronts ao longo do Dockerfile, tem a parte de
+
+48
+00:03:28.240 --> 00:03:31.220
+segurança também, determinação de usuário no root,
+
+49
+00:03:31.920 --> 00:03:36.260
+outras execuções ali para poder limitar o que pode
+
+50
+00:03:36.260 --> 00:03:39.620
+ser feito, enfim, então gasta-se muito mais linhas.
+
+51
+00:03:40.640 --> 00:03:44.520
+No quesito de volumes, é interessante observar que esse recurso
+
+52
+00:03:44.520 --> 00:03:50.640
+nunca foi pensado para ser presente ali em desenvolvimento da forma que ele é usado.
+
+53
+00:03:50.720 --> 00:03:53.400
+Na verdade, acaba sendo uma gambiarra que todo mundo acostumou.
+
+54
+00:03:54.080 --> 00:03:57.320
+Em desenvolvimento, acaba-se utilizando esse tipo de instrução.
+
+55
+00:03:57.460 --> 00:04:03.540
+Você pega um diretório da sua máquina e compartilha com o container, barra, home, barra user, barra app.
+
+56
+00:04:05.740 --> 00:04:06.360
+Enfim, tudo que acontece no container vai para a máquina,
+
+57
+00:04:08.240 --> 00:04:08.380
+tudo que acontece na máquina vai para o container.
+
+58
+00:04:11.900 --> 00:04:12.020
+E aí você vai fazendo a sua tarefa lá dentro do container,
+
+59
+00:04:14.040 --> 00:04:14.060
+executando a aplicação, rodando testes,
+
+60
+00:04:17.200 --> 00:04:17.680
+fazendo o hot reload conforme você quiser,
+
+61
+00:04:18.860 --> 00:04:24.400
+conforme a stack que você usa. Mas volume, na verdade, serve para preservar dados,
+
+62
+00:04:27.280 --> 00:04:27.780
+porque containers são efêmeros.
+
+63
+00:04:31.960 --> 00:04:32.360
+Se a gente tem uma certeza nesse mundo, é que containers vão morrer.
+
+64
+00:04:34.140 --> 00:04:34.240
+Nós não devemos ter dó nem piedade.
+
+65
+00:04:38.780 --> 00:04:41.400
+Se você tem dó e piedade, significa que você deveria mover esses dados que você está com medo de perder para um volume,
+
+66
+00:04:41.800 --> 00:04:45.460
+que assim você livra o container dele ficar guardando estado.
+
+67
+00:04:46.220 --> 00:04:51.320
+Então, em produção, nós temos muito uso de volumes,
+
+68
+00:04:51.480 --> 00:04:55.200
+independente se você esteja utilizando Docker ou não,
+
+69
+00:04:55.240 --> 00:04:56.900
+esse conceito está presente de qualquer forma.
+
+70
+00:04:57.000 --> 00:05:01.420
+Se você quer guardar os seus dados de uploads em algum lugar,
+
+71
+00:05:01.520 --> 00:05:02.900
+você vai acabar criando um volume.
+
+72
+00:05:03.400 --> 00:05:09.120
+Se você tem um banco de dados, esses dados vão ficar gravados em um volume.
+
+73
+00:05:09.600 --> 00:05:12.820
+Em desenvolvimento, a gente acaba usando de forma um pouco mista,
+
+74
+00:05:13.280 --> 00:05:16.320
+faz dessa forma aqui e às vezes está usando ali um banco de dados,
+
+75
+00:05:16.380 --> 00:05:20.120
+alguma ferramenta, ou quer se criar um volume para ser compartilhado
+
+76
+00:05:20.120 --> 00:05:24.100
+entre os containers, então você acaba usando o propósito mesmo do volume em si.
+
+77
+00:05:24.100 --> 00:05:26.920
+Mas isso aqui acaba sendo uma gambiarra.
+
+78
+00:05:27.520 --> 00:05:29.400
+Aí já com a questão de hot reload,
+
+79
+00:05:30.120 --> 00:05:34.260
+uma vez que esses dados vão sendo sincronizados,
+
+80
+00:05:34.380 --> 00:05:36.820
+arquivos entre container e host,
+
+81
+00:05:37.400 --> 00:05:39.680
+a gente acaba utilizando ferramentas como o NodeMon,
+
+82
+00:05:39.680 --> 00:05:44.100
+que é do Node, mas eu vejo muito sendo utilizado com Java,
+
+83
+00:05:44.340 --> 00:05:48.220
+com Python, com Golang, porque ele recarrega, ele fica vendo
+
+84
+00:05:48.220 --> 00:05:52.240
+ali quando modifica o código e recarrega um comando que você queira.
+
+85
+00:05:52.380 --> 00:05:56.300
+Então, ele restarta a sua aplicação sem reiniciar o container, nós não
+
+86
+00:05:56.300 --> 00:06:00.260
+queremos isso. Mas, é justamente por essas questões aqui
+
+87
+00:06:00.260 --> 00:06:04.240
+que o volume não foi pensado para desenvolvimento que a Docker acabou
+
+88
+00:06:04.240 --> 00:06:07.700
+lançando o Docker Compose Watch, que aí
+
+89
+00:06:07.700 --> 00:06:10.880
+você tem maneiras mais eficientes e permite que você
+
+90
+00:06:10.880 --> 00:06:15.220
+relevante o container novamente, mas pode ser que não seja
+
+91
+00:06:15.220 --> 00:06:19.760
+viável ficar fazendo isso, mas é um comando justamente
+
+92
+00:06:19.760 --> 00:06:23.840
+para poder suprir a questão dos volumes. Então, nós podemos usar alguma ferramenta
+
+93
+00:06:23.840 --> 00:06:26.240
+para poder recarregar o processo no servidor.
+
+94
+00:06:26.240 --> 00:06:36.160
+Vamos usar um docker-compose-watch, de modo que se o nosso dockerfile estiver bem construído, nós vamos ter o container sendo levantado.
+
+95
+00:06:36.160 --> 00:06:48.060
+Isso aqui é até uma ideia legal, porque sempre você reconstrói ele do zero, então isso aqui evita algumas coisas, mas pode não ser produtivo. Já em produção, nós não temos nada disso,
+
+96
+00:06:48.220 --> 00:06:51.380
+porque o princípio é da imutabilidade,
+
+97
+00:06:51.380 --> 00:06:55.200
+que uma imagem é imutável. Você acabou de publicar
+
+98
+00:06:55.200 --> 00:06:58.420
+o seu software com a imagem X,
+
+99
+00:06:59.300 --> 00:07:03.300
+se mudou qualquer coisa no software, vai gerar uma imagem Y
+
+100
+00:07:03.300 --> 00:07:05.280
+e vai ser um novo deploy,
+
+101
+00:07:05.420 --> 00:07:09.600
+ou seja, aqueles containers vão ser destruídos, apagados,
+
+102
+00:07:09.980 --> 00:07:12.440
+e novos com a nova versão da imagem vão ser construídos.
+
+103
+00:07:12.540 --> 00:07:19.840
+Então, não tem um hot reload em si, nós acabamos tendo um redeploy da aplicação.
+
+104
+00:07:20.420 --> 00:07:23.360
+E aí você escolhe se vai ter downtime ou não, dependendo da ferramenta que você tem.
+
+105
+00:07:23.360 --> 00:07:28.260
+Em questão de variáveis de ambiente, nós podemos usar aquelas variáveis de ambiente
+
+106
+00:07:28.260 --> 00:07:32.760
+no momento que você faz um Docker Run ou com Docker Compose,
+
+107
+00:07:32.840 --> 00:07:36.940
+colocando lá no arquivo YAML, mas tente-se a criar muitos arquivos .env,
+
+108
+00:07:37.040 --> 00:07:41.320
+que é conveniência de você criar de forma dinâmica, mudar dependendo do ambiente.
+
+109
+00:07:41.440 --> 00:07:43.160
+Agora eu estou testando, quero usar esse env.
+
+110
+00:07:47.120 --> 00:07:56.100
+Agora eu estou apenas rodando o código e estou usando outro env. Já em produção, é recomendável que você use serviços como Secret Management
+
+111
+00:07:56.100 --> 00:08:02.680
+ou configurações externalizadas, porque esses passwords, essas informações sensíveis,
+
+112
+00:08:03.220 --> 00:08:04.800
+vão ficar fora da imagem.
+
+113
+00:08:05.020 --> 00:08:08.980
+Se você está colocando um env na imagem com o seu password,
+
+114
+00:08:09.160 --> 00:08:11.820
+você está abrindo brechas de segurança,
+
+115
+00:08:11.960 --> 00:08:16.800
+porque se alguém pegar a sua imagem, está pegando ali credenciais importantes do seu projeto.
+
+116
+00:08:17.740 --> 00:08:22.540
+E essas ferramentas acabam injetando esses valores ou via variáveis de ambiente,
+
+117
+00:08:22.540 --> 00:08:26.220
+ou pode, às vezes, criar um env local, mas é criado ali no container.
+
+118
+00:08:27.420 --> 00:08:29.840
+E aí nós vamos ter vários outros benefícios,
+
+119
+00:08:30.660 --> 00:08:36.820
+como evitar que as pessoas tenham mais acesso a essas informações dos segredos,
+
+120
+00:08:36.920 --> 00:08:38.400
+rotatividade, enfim.
+
+121
+00:08:38.400 --> 00:08:43.900
+É muito importante você evitar colocar qualquer coisa,
+
+122
+00:08:44.020 --> 00:08:46.400
+qualquer informação sensível ali diretamente na imagem.
+
+123
+00:08:47.080 --> 00:08:53.180
+Já em questão de logs e monitoramento, em desenvolvimento nós tendemos a fazer log direto no stdout
+
+124
+00:08:53.180 --> 00:08:57.800
+ou saído do container para poder fazer os debugs, algo muito mais simples.
+
+125
+00:08:57.980 --> 00:09:08.080
+Já para a produção, é muito importante ter logs estruturados, trabalhar com JSON, jogar também para o SD-Alt ou trabalhar com arquivos.
+
+126
+00:09:08.160 --> 00:09:09.480
+Eu tenho várias formas de fazer isso.
+
+127
+00:09:10.080 --> 00:09:11.680
+E organizar também o container.
+
+128
+00:09:11.860 --> 00:09:20.840
+Nós podemos utilizar ali labels para que a gente consiga agregar esses logs depois em uma ferramenta externa, fazer algum tipo de integração.
+
+129
+00:09:20.840 --> 00:09:28.340
+Eu consigo ver logs de réplicas desse container ali e entender o que está acontecendo.
+
+130
+00:09:28.600 --> 00:09:31.260
+Então é importante preparar o container para que a gente possa
+
+131
+00:09:31.260 --> 00:09:36.040
+fazer esses logs, deixar explícito
+
+132
+00:09:36.040 --> 00:09:40.060
+o que está acontecendo na aplicação, porque às vezes tem containers que você
+
+133
+00:09:40.060 --> 00:09:44.020
+tem que ficar entrando nele em produção para ficar
+
+134
+00:09:44.020 --> 00:09:45.540
+fazendo debugs,
+
+135
+00:09:45.720 --> 00:09:47.780
+enfim, porque isso não está bem construído.
+
+136
+00:09:48.820 --> 00:09:55.280
+Já na questão de uso de recursos, isso aqui é uma falha em relação a como nós pensamos o ambiente.
+
+137
+00:09:55.440 --> 00:10:00.560
+Em desenvolvimento, na maioria das vezes, não tem limitação nenhuma de recursos.
+
+138
+00:10:00.560 --> 00:10:04.660
+O limite do container é o limite da máquina.
+
+139
+00:10:04.140 --> 00:10:08.100
+recursos. O limite do container é o limite da máquina. A sua máquina tem x
+
+140
+00:10:08.100 --> 00:10:12.200
+de CPU e memória, então o container usa tudo isso. Aí quando você roda em produção
+
+141
+00:10:12.200 --> 00:10:15.520
+que é tudo limitado, o container não aguenta, porque o container é capado.
+
+142
+00:10:15.960 --> 00:10:20.200
+Ele fica totalmente limitado em questão de uso de recursos. Em produção
+
+143
+00:10:20.200 --> 00:10:24.080
+vai ter, independente da ferramenta, vai ter limitação de CPU,
+
+144
+00:10:24.380 --> 00:10:25.720
+de memória, de disco,
+
+145
+00:10:25.800 --> 00:10:30.080
+mesmo se não tiver, você vai estar com um servidor lá que é limitado de qualquer forma.
+
+146
+00:10:30.840 --> 00:10:34.980
+Em questão de política de execução, aqui nós falamos de containers,
+
+147
+00:10:35.920 --> 00:10:39.540
+em desenvolvimento, tente-se a não ter política nenhuma.
+
+148
+00:10:40.140 --> 00:10:46.880
+Como eu não tenho limitação de recursos, não defino políticas, coisas vão acontecendo, na verdade isso é muito ruim,
+
+149
+00:10:47.220 --> 00:10:50.780
+mas é uma tendência para a gente estar com o ambiente mais livre.
+
+150
+00:10:50.920 --> 00:10:56.360
+Já em produção, é diferente, esses containers vão ter que ter o uso de health checks
+
+151
+00:10:56.360 --> 00:11:01.700
+que vão analisar a saúde do container, se o seu banco de dados está realmente funcionando,
+
+152
+00:11:01.820 --> 00:11:03.600
+se ele está apto a receber conexões,
+
+153
+00:11:04.260 --> 00:11:07.980
+se o seu servidor web da sua aplicação está funcionando corretamente,
+
+154
+00:11:08.800 --> 00:11:12.060
+quais as políticas de restart, muitas vezes nós podemos
+
+155
+00:11:12.060 --> 00:11:15.780
+colocar que sempre o container vai ficar reiniciando ali infinitamente, porque
+
+156
+00:11:15.780 --> 00:11:19.840
+uma hora ele vai conseguir ficar de pé, vai funcionar
+
+157
+00:11:19.840 --> 00:11:23.780
+corretamente, ou se falhar cinco vezes consecutivas,
+
+158
+00:11:24.320 --> 00:11:29.000
+aí ele pode entrar ali num estado que a gente tenha que ter uma interferência.
+
+159
+00:11:30.000 --> 00:11:34.000
+Tudo isso afeta a questão de dependências de serviços que também pode ser declarada.
+
+160
+00:11:35.000 --> 00:11:37.000
+Eu tenho um container que depende de outro.
+
+161
+00:11:38.000 --> 00:11:43.000
+Então eu sei que se esse container, tanto no seu início ou no decorrer do seu tempo de vida,
+
+162
+00:11:44.000 --> 00:11:45.160
+não estiver saudável,
+
+163
+00:11:45.160 --> 00:11:46.720
+então esse outro serviço pode ficar fora.
+
+164
+00:11:47.280 --> 00:11:49.620
+Então isso aqui entra tudo nessa política de execução.
+
+165
+00:11:49.720 --> 00:11:57.320
+Aí tem também configurações de redes, capabilities e outras questões de segurança.
+
+166
+00:11:57.860 --> 00:12:02.120
+Também podemos fazer determinadas configurações já dentro da imagem.
+
+167
+00:12:03.400 --> 00:12:06.000
+Então nós percebemos aqui essas diferenças,
+
+168
+00:12:06.000 --> 00:12:09.000
+mas, no final das contas, mesmo que nós temos
+
+169
+00:12:09.000 --> 00:12:12.000
+todas essas diferenças, a ideia do Docker
+
+170
+00:12:12.000 --> 00:12:14.000
+é justamente fazer com que,
+
+171
+00:12:14.000 --> 00:12:17.000
+quão mais próximos são os dois ambientes,
+
+172
+00:12:17.000 --> 00:12:20.000
+melhor vai ser a sinergia entre os dois, ou seja,
+
+173
+00:12:20.000 --> 00:12:30.220
+significa evitar bugs, ter uma experiência melhor em todo esse fluxo de desenvolvimento e produção,
+
+174
+00:12:30.720 --> 00:12:37.000
+porque quanto mais próximo for esse ambiente de produção na máquina do desenvolvedor,
+
+175
+00:12:38.140 --> 00:12:47.300
+mais ele vai entender exatamente como é o ambiente que a aplicação está executando lá na cloud ou qualquer lugar que seja.
+
+176
+00:12:47.820 --> 00:12:51.620
+Muitas vezes isso é difícil de fazer,
+
+177
+00:12:52.280 --> 00:12:54.880
+mas é isso que nós temos que prezar,
+
+178
+00:12:55.040 --> 00:12:57.220
+justamente para poder evitar aquele meme da
+
+179
+00:12:57.220 --> 00:13:01.080
+na minha máquina funciona, aí foi criado justamente o dock.
+
+180
+00:13:01.180 --> 00:13:04.460
+Mesmo com o dock, às vezes, se ele for mal configurado,
+
+181
+00:13:04.940 --> 00:13:09.160
+você cai nisso ainda, pode ser mais difícil até descobrir quais são os problemas.
+
+182
+00:13:09.280 --> 00:13:12.940
+Ah, não, todo mundo tem que usar Mac, que a ideia do Docker é que cada um use
+
+183
+00:13:12.940 --> 00:13:18.700
+todos os sistemas operacionais e que tenha a mesma experiência.
+
+184
+00:13:18.880 --> 00:13:24.160
+Por isso que esses bons fundamentos vão fazer com que a gente crie um bom ambiente de dev
+
+185
+00:13:24.160 --> 00:13:29.120
+que vai espelhar em produção e produção também vai espelhar em dev.
+
+186
+00:13:29.220 --> 00:13:31.240
+Eles devem trabalhar em conjunto.
+

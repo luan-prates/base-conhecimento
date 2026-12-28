@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.920 --> 00:00:06.380
+Bom, pessoal, no vídeo anterior a gente falou sobre containers, máquinas virtuais,
+
+2
+00:00:06.540 --> 00:00:10.300
+as principais diferenças, a gente viu que eles podem ser utilizados
+
+3
+00:00:10.300 --> 00:00:12.840
+e são utilizados muito em conjunto, tá?
+
+4
+00:00:13.360 --> 00:00:16.580
+Mas agora chegou a hora de a gente começar a descer um pouco o nível
+
+5
+00:00:16.580 --> 00:00:19.860
+pra gente falar sobre isolamento de recursos, tá?
+
+6
+00:00:20.040 --> 00:00:23.200
+Que é uma das principais características que um container precisa
+
+7
+00:00:23.200 --> 00:00:24.940
+pra poder ser executado, legal?
+
+8
+00:00:26.100 --> 00:00:26.740
+Então vamos nessa.
+
+9
+00:00:30.340 --> 00:00:30.960
+Para que um container possa ser executado com segurança, inclusive,
+
+10
+00:00:37.580 --> 00:00:42.220
+precisamos de mecanismos para garantir o isolamento dos recursos e processos, tá? E para isso existe algo que a gente chama de namespaces, tá?
+
+11
+00:00:42.720 --> 00:00:45.520
+Namespaces é um recurso que a gente tem no Linux
+
+12
+00:00:45.520 --> 00:00:50.260
+que a gente consegue fazer um isolamento ali dos nossos processos, tá?
+
+13
+00:00:50.740 --> 00:00:51.880
+Então, o que acontece?
+
+14
+00:00:52.560 --> 00:00:55.740
+É a principal tecnologia por trás dos containers
+
+15
+00:00:55.740 --> 00:00:57.740
+para realizar o isolamento.
+
+16
+00:00:58.380 --> 00:01:00.840
+Então, toda vez que você pensar em isolamento no container,
+
+17
+00:01:00.840 --> 00:01:04.640
+a primeira palavra que eu quero que você pense é namespace.
+
+18
+00:01:04.960 --> 00:01:06.020
+Uma tecnologia
+
+19
+00:01:06.020 --> 00:01:08.060
+realmente que foi desenvolvida
+
+20
+00:01:08.060 --> 00:01:09.800
+pra você fazer isolamento,
+
+21
+00:01:10.140 --> 00:01:11.860
+principalmente ali de processos, tá?
+
+22
+00:01:12.240 --> 00:01:14.120
+Como é que ele funciona? A gente consegue
+
+23
+00:01:14.120 --> 00:01:15.980
+isolar diversos tipos de coisa
+
+24
+00:01:15.980 --> 00:01:18.220
+com namespaces. A gente consegue
+
+25
+00:01:18.220 --> 00:01:19.860
+isolar os PIDs, né?
+
+26
+00:01:19.860 --> 00:01:21.880
+Eu acredito que você já tenha percebido
+
+27
+00:01:21.880 --> 00:01:23.780
+toda vez que você tem um processo,
+
+28
+00:01:23.900 --> 00:01:25.840
+esse processo ele tem um ID, né?
+
+29
+00:01:26.100 --> 00:01:29.180
+Então eu consigo isolar esses meus processos.
+
+30
+00:01:29.180 --> 00:01:33.220
+Eu também consigo isolar interfaces, tá?
+
+31
+00:01:33.540 --> 00:01:34.940
+Para trabalhar com rede.
+
+32
+00:01:35.440 --> 00:01:40.080
+Eu consigo também isolar sistemas de arquivos, tá?
+
+33
+00:01:40.320 --> 00:01:42.840
+Quando eu vou montar, por exemplo, um sistema de arquivos.
+
+34
+00:01:43.340 --> 00:01:48.840
+Eu consigo também isolar a parte de UTS, que a gente chama,
+
+35
+00:01:49.320 --> 00:01:52.200
+que é o isolamento dos nomes dos hosts.
+
+36
+00:01:52.740 --> 00:01:58.740
+Eu consigo também fazer isolamento da comunicação entre os processos.
+
+37
+00:01:59.020 --> 00:02:02.540
+Existe algo, principalmente quando a gente está desenvolvendo softwares,
+
+38
+00:02:02.580 --> 00:02:06.060
+esses softwares têm dependências de outros processos, a gente
+
+39
+00:02:06.060 --> 00:02:08.280
+faz chamadas para outros processos
+
+40
+00:02:08.280 --> 00:02:10.420
+e isso é chamado de IPC
+
+41
+00:02:10.420 --> 00:02:12.060
+que é Inter Process Communication
+
+42
+00:02:12.640 --> 00:02:13.620
+inclusive
+
+43
+00:02:13.620 --> 00:02:15.900
+toda vez que você está
+
+44
+00:02:15.900 --> 00:02:17.960
+por exemplo, utilizando uma linguagem
+
+45
+00:02:17.960 --> 00:02:20.020
+de programação, você precisa fazer
+
+46
+00:02:20.020 --> 00:02:22.200
+I.O.U. ou qualquer coisa desse tipo
+
+47
+00:02:22.200 --> 00:02:23.140
+você vai perceber
+
+48
+00:02:23.140 --> 00:02:25.300
+que por trás dos panos
+
+49
+00:02:25.300 --> 00:02:27.080
+é gerado um file descriptor.
+
+50
+00:02:27.180 --> 00:02:30.920
+Esse file descriptor é registrado lá no kernel
+
+51
+00:02:30.920 --> 00:02:35.100
+e daí o kernel vai fazer essas execuções,
+
+52
+00:02:35.220 --> 00:02:37.780
+vai poder inclusive chamar outros processos
+
+53
+00:02:37.780 --> 00:02:41.400
+e retornar o resultado ali daquela chamada que você fez.
+
+54
+00:02:41.900 --> 00:02:45.000
+E também você consegue fazer isolamento
+
+55
+00:02:45.000 --> 00:02:47.400
+de identidades de usuário.
+
+56
+00:02:47.520 --> 00:02:50.420
+Então, perceba que a parte de namespaces
+
+57
+00:02:50.420 --> 00:02:52.560
+é algo realmente complexo, tá?
+
+58
+00:02:52.900 --> 00:02:54.380
+Não é algo, ah, deixa eu isolar.
+
+59
+00:02:54.520 --> 00:02:56.880
+Não, existem diversas configurações
+
+60
+00:02:56.880 --> 00:02:59.720
+para você conseguir fazer isolamento, tá?
+
+61
+00:02:59.800 --> 00:03:02.660
+Então, por isso que essa tecnologia é tão importante,
+
+62
+00:03:03.000 --> 00:03:04.380
+porque eu consigo isolar a rede,
+
+63
+00:03:04.380 --> 00:03:05.880
+eu consigo isolar sistema de arquivos porque eu consigo isolar a rede, eu consigo isolar
+
+64
+00:03:05.880 --> 00:03:07.820
+sistema de arquivos, eu consigo isolar meus
+
+65
+00:03:07.820 --> 00:03:09.920
+processos, eu consigo isolar
+
+66
+00:03:09.920 --> 00:03:11.800
+um monte de coisa que vai nos ajudar.
+
+67
+00:03:12.280 --> 00:03:14.160
+Legal? Então, esse aí
+
+68
+00:03:14.160 --> 00:03:16.040
+é o nosso primeiro ponto quando a gente
+
+69
+00:03:16.040 --> 00:03:17.640
+fala de isolamento
+
+70
+00:03:17.640 --> 00:03:19.900
+de processos,
+
+71
+00:03:20.000 --> 00:03:21.500
+principalmente trabalhando com
+
+72
+00:03:21.500 --> 00:03:24.260
+namespace. Porém,
+
+73
+00:03:24.680 --> 00:03:26.180
+nós temos um outro cara aqui
+
+74
+00:03:26.180 --> 00:03:28.560
+que é chamado de cgroups, tá?
+
+75
+00:03:29.140 --> 00:03:32.820
+Que, né, cgroups significa control groups, tá?
+
+76
+00:03:33.240 --> 00:03:36.460
+Também, o cgroups é um recurso do kernel do Linux
+
+77
+00:03:36.460 --> 00:03:40.200
+que permite a gente limitar, monitorar
+
+78
+00:03:40.200 --> 00:03:43.380
+e isolar o uso de recursos de processo.
+
+79
+00:03:43.900 --> 00:03:45.180
+Então, olha só que interessante.
+
+80
+00:03:45.420 --> 00:03:47.400
+Eu acho que está começando a fazer sentido para você.
+
+81
+00:03:48.040 --> 00:03:50.400
+Eu crio um namespace que roda um processo,
+
+82
+00:03:51.080 --> 00:03:52.580
+aí eu posso criar um grupo
+
+83
+00:03:52.580 --> 00:03:56.040
+que eu limito esse processo
+
+84
+00:03:56.040 --> 00:03:58.220
+para poder ser executado.
+
+85
+00:03:58.760 --> 00:04:02.180
+Então, eu consigo isolar, por exemplo, CPU,
+
+86
+00:04:02.700 --> 00:04:04.780
+eu consigo fazer isso também com memória,
+
+87
+00:04:06.120 --> 00:04:08.220
+eu consigo fazer isso com disco, eu consigo fazer
+
+88
+00:04:08.220 --> 00:04:09.540
+isso com rede também.
+
+89
+00:04:10.060 --> 00:04:11.900
+Então olha só que interessante.
+
+90
+00:04:12.340 --> 00:04:14.160
+Eu tenho namespaces que trabalham
+
+91
+00:04:14.160 --> 00:04:15.960
+com os meus processos, eu tenho
+
+92
+00:04:15.960 --> 00:04:17.920
+cgroups que calibra
+
+93
+00:04:17.920 --> 00:04:20.380
+o quanto desses meus processos
+
+94
+00:04:20.380 --> 00:04:22.280
+e esses recursos que vão
+
+95
+00:04:22.280 --> 00:04:24.160
+poder ser utilizados ali
+
+96
+00:04:24.160 --> 00:04:25.000
+pra gente.
+
+97
+00:04:25.200 --> 00:04:25.620
+Legal?
+
+98
+00:04:28.700 --> 00:04:29.180
+Então é mais ou menos dessa forma que funciona a dinâmica.
+
+99
+00:04:31.600 --> 00:04:31.820
+Eu tenho um Cgroup, que eu criei um grupo, né?
+
+100
+00:04:35.660 --> 00:04:36.380
+Nesse caso eu chamei esse Cgroup de meu grupo, tá?
+
+101
+00:04:38.140 --> 00:04:39.080
+My group, Cgroup, tá?
+
+102
+00:04:43.020 --> 00:04:46.120
+E eu estou falando que esse grupo, ele permite a execução da utilização de 50% de um CPU
+
+103
+00:04:46.120 --> 00:04:49.040
+e com 100 megas de memória.
+
+104
+00:04:49.880 --> 00:04:51.940
+Então vamos imaginar que eu criei um grupo.
+
+105
+00:04:52.240 --> 00:04:53.720
+É basicamente isso que acontece.
+
+106
+00:04:54.520 --> 00:04:57.780
+Aí do outro lado, eu criei um namespace.
+
+107
+00:04:58.480 --> 00:05:01.500
+E esse meu namespace tem ali um processo 1.
+
+108
+00:05:01.500 --> 00:05:04.800
+Aí o processo 1 tem um filho que gera o processo 2.
+
+109
+00:05:05.860 --> 00:05:07.480
+Tem outro filho que gera o processo 2, tem outro filho que gera o processo 3,
+
+110
+00:05:07.920 --> 00:05:09.960
+aí o processo 3 tem um outro filho
+
+111
+00:05:09.960 --> 00:05:12.040
+que gerou o processo 4, e eu
+
+112
+00:05:12.040 --> 00:05:13.820
+tenho ali um processo
+
+113
+00:05:13.820 --> 00:05:16.020
+5 que já é filho direto do meu
+
+114
+00:05:16.020 --> 00:05:17.760
+processo 1. Perfeito?
+
+115
+00:05:18.260 --> 00:05:19.880
+Então, essa que é a ideia
+
+116
+00:05:19.880 --> 00:05:22.180
+aqui de um namespace. Eu vou trabalhando
+
+117
+00:05:22.180 --> 00:05:23.880
+e cada software que eu vou
+
+118
+00:05:23.880 --> 00:05:25.680
+executando, ele vai gerando
+
+119
+00:05:25.680 --> 00:05:28.280
+diversos processos, né? E esses processos
+
+120
+00:05:28.280 --> 00:05:30.200
+muitas vezes geram subprocessos.
+
+121
+00:05:30.500 --> 00:05:31.700
+Por exemplo, um webserver,
+
+122
+00:05:31.960 --> 00:05:33.880
+ele pode subir e criar vários
+
+123
+00:05:33.880 --> 00:05:36.060
+workers. E esses workers, esses forks,
+
+124
+00:05:36.140 --> 00:05:37.980
+geram outros processos que são
+
+125
+00:05:37.980 --> 00:05:39.500
+filhos desse processo principal.
+
+126
+00:05:40.700 --> 00:05:41.780
+Então, quando eu tenho o meu
+
+127
+00:05:41.780 --> 00:05:43.780
+namespace separado e eu tenho
+
+128
+00:05:43.780 --> 00:05:46.600
+o meu cgroup criado, o que eu posso fazer?
+
+129
+00:05:46.940 --> 00:05:54.160
+Eu posso fazer o seguinte, olha só, aplica esse meu cgroup para o meu processo 1.
+
+130
+00:05:55.340 --> 00:05:59.420
+Acabou, galera. É, entre aspas, só fazer isso.
+
+131
+00:05:59.980 --> 00:06:01.020
+Por que eu estou dizendo?
+
+132
+00:06:01.360 --> 00:06:05.640
+Se você conseguir atribuir esse nosso processo número 1
+
+133
+00:06:05.640 --> 00:06:08.560
+para o meu C Group, o que vai acontecer?
+
+134
+00:06:09.220 --> 00:06:12.140
+Todos os processos, filhos,
+
+135
+00:06:12.740 --> 00:06:15.640
+incluindo o processo pai, que é o processo 1,
+
+136
+00:06:16.180 --> 00:06:21.600
+eles vão ficar limitados na utilização de 50% do meu CPU
+
+137
+00:06:21.600 --> 00:06:25.000
+com 100 megas de memória.
+
+138
+00:06:25.540 --> 00:06:27.420
+É basicamente isso que a gente faz.
+
+139
+00:06:27.900 --> 00:06:33.040
+No C Group, você registra qual é o ID do processo que você quer isolar.
+
+140
+00:06:33.040 --> 00:06:38.580
+E aí, você isolando, você vai ter esse comportamento que a gente precisa.
+
+141
+00:06:38.860 --> 00:06:42.440
+Então, isso aí é muito, mas muito importante,
+
+142
+00:06:42.840 --> 00:06:45.960
+porque essa estrutura que você está vendo agora,
+
+143
+00:06:46.300 --> 00:06:48.860
+a gente vai fazer ela na prática, tá?
+
+144
+00:06:49.140 --> 00:06:53.740
+Por isso que pode parecer dois quadradinhos apenas aqui para você,
+
+145
+00:06:54.220 --> 00:06:57.160
+mas essa atribuição que a gente faz, tá?
+
+146
+00:06:59.600 --> 00:07:04.300
+Visualmente vai fazer sentido quando a gente colocar a mão no código, fechou?
+
+147
+00:07:05.100 --> 00:07:06.220
+Então, agora chegou a hora de a gente colocar a mão no código. Fechou? Então, agora
+
+148
+00:07:06.220 --> 00:07:08.020
+chegou a hora de a gente trabalhar
+
+149
+00:07:08.020 --> 00:07:09.840
+com namespaces e
+
+150
+00:07:09.840 --> 00:07:12.020
+cgroups na prática. E pra isso,
+
+151
+00:07:12.300 --> 00:07:13.700
+a gente vai ter que ir
+
+152
+00:07:13.700 --> 00:07:16.280
+pra tela da minha máquina virtual
+
+153
+00:07:16.280 --> 00:07:18.140
+rodando o Ubuntu pra gente fazer
+
+154
+00:07:18.140 --> 00:07:20.560
+todas essas nossas experiências.
+
+155
+00:07:20.880 --> 00:07:21.900
+Então, vamos nessa.
+

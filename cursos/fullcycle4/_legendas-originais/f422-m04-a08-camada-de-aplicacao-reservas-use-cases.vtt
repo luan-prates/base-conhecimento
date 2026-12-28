@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:27.070
+Pessoal, agora aqui dentro do nosso monolito, na camada de aplicação, nós temos ainda dois balded contexts. Nós temos pagamentos e temos reservas. Na aula de hoje, nós vamos trabalhar no contexto de reservas. E esse contexto, ele apresenta alguns desafios um pouco maiores, tá? Porque nós temos vários use cases, mas não é necessariamente por isso. O problema está aqui dentro de create reservation. Se nós abrirmos aqui a implementação, nós veremos que nós temos uma dependência para rate service.
+
+2
+00:00:27.820 --> 00:00:49.830
+Esse rate service está implementado dentro do contexto de catálogo, porque é o catálogo que sabe as regras que definem qual é o valor de uma hospedagem em uma determinada data. Então, nós não podemos referenciar diretamente no módulo de reservas o módulo de catálogo. Nós precisamos encontrar uma forma de...
+
+3
+00:00:49.830 --> 00:01:04.140
+ter aqui um serviço de ter uma interface, mas sem apontar diretamente para aquele módulo. Essa comunicação precisa ser o mais desacoplada possível, pelo menos aqui em termos de design.
+
+4
+00:01:05.150 --> 00:01:24.590
+Então, vamos lá. Nós vamos aqui entender isso na prática. Além desses use cases, nós temos também os event handlers, tá? Nós temos aqui o reservation canceled e o reservation created, que nós vamos precisar também ajustar para que a gente não tenha referência direta a outros módulos, porém, essa parte de event handlers nós vamos tratar na próxima aula.
+
+5
+00:01:24.910 --> 00:01:47.200
+Bom, eu já criei aqui dentro de módulos um novo projeto, que é o projeto de Reservations Application, tá? Aqui dentro nós temos o diretório Use Cases, nós temos aqui alguns outros diretórios que eu havia criado anteriormente, porém, eu vou até removê-los aqui, tá? Deixa eu excluir, beleza? Porque eu vou simplesmente recortar aqui do nosso monolito e vou colar diretamente no nosso novo projeto.
+
+6
+00:01:47.980 --> 00:02:06.430
+Beleza. Nós temos aqui dentro do nosso csproje, que é onde nós temos as referências, uma referência para o projeto compartilhado de aplicação, beleza? E uma referência aqui também para o projeto de domínio do contexto de reservas. Então, temos tudo certo, não temos nenhum apontamento para um outro módulo.
+
+7
+00:02:07.150 --> 00:02:31.110
+Porém nós temos um erro, né? Nós temos aqui dentro de createReservation e essa interface ela não existe, de fato ela não existe porque ela está referenciada em um outro módulo. Bom, nós precisamos aqui agora definir então um gateway, porque agora nós estamos falando de uma comunicação entre módulos ou entre sistemas externos, tá? Quando nós temos esse tipo de comunicação, geralmente nós vamos definir um gateway, uma porta de acesso a um sistema
+
+8
+00:02:31.110 --> 00:02:54.550
+externo, um componente externo. Então, nós vamos aqui criar uma nova interface, tá? Eu vou adicionar um novo diretório, eu vou colocar aqui gateways e eu vou criar aqui dentro o nosso iCatalog, só para ficar explícito que nós estamos falando de um outro módulo, né, que no caso do módulo de catálogo, iCatalogRateService, beleza?
+
+9
+00:02:55.550 --> 00:03:10.790
+E esse serviço, a definição dele, vai ser exatamente igual à definição do rate service, tá? Poderia ser diferente, mas no caso aqui eu vou copiar somente para simplificar. Então, vamos pegar essa interface aqui. Vamos copiar, calculate total amount, beleza.
+
+10
+00:03:11.600 --> 00:03:37.600
+E nós vamos aqui também importar os nossos uses, tá? Essas classes aqui, elas foram definidas naquele projeto compartilhado de domínio, que é o projeto onde nós temos os nossos Value Objects. Depois, nós vamos separar, tá, essas classes para que a gente não tenha esse compartilhamento de classes de domínio. Mas, por enquanto, vamos deixar assim, beleza? E agora aqui em Create Reservation, então nós vamos simplesmente substituir.
+
+11
+00:03:37.600 --> 00:03:57.130
+Catalogue Wait Service, nós não temos mais erros, porque a assinatura é exatamente a mesma. Mas é claro que isso somente não resolve o problema, né. Deixa eu simplesmente ajustar aqui os nossos Usings, beleza. Isso daqui não resolve o nosso problema, porque nós ainda temos a implementação que acontece aqui dentro de Catalogue Domain.
+
+12
+00:03:57.130 --> 00:04:22.890
+Bom, você poderia, de forma ingênua, talvez pensar que nós iríamos agora ter aqui uma nova interface, iCatalogRateService, porém nós não podemos fazer isso, evidentemente, porque essa interface está definida dentro de reservas. Então, nós temos duas interfaces. Nós temos uma interface definida aqui dentro de catálogo e outra dentro de reservas. Nós precisamos fazer com que essas interfaces se comuniquem de alguma forma.
+
+13
+00:04:22.890 --> 00:04:45.300
+Quando nós temos incompatibilidade de interfaces, nós temos um padrão de design que nos auxilia a resolver esse problema, tá? Que é o padrão adapter. Se você já estudou aí os padrões de design, você já conhece esse padrão e é o padrão que nós vamos utilizar aqui. Nós vamos criar um adaptador que nos permite conectar esse gateway
+
+14
+00:04:45.300 --> 00:05:09.430
+ao nosso serviço aqui de irate service. Na verdade, não ao serviço de domínio. Então, nós vamos nos conectar ao use case get rate, uma vez que nós não podemos referenciar diretamente o nosso domínio. Quem referencia o domínio é somente os componentes dentro daquele próprio módulo. Então, vamos lá. Vamos entender isso novamente na prática, que eu acho que vai ficar mais claro.
+
+15
+00:05:09.820 --> 00:05:37.780
+Nós iremos criar um novo projeto. Eu vou criar aqui dentro de Reservations um projeto que eu chamarei de fc4.hotelreservation.reservations, já que nós estamos definindo aqui dentro de reservas, .adapters. Todos os nossos adapters, se nós precisarmos de outros, nós vamos adicionar aqui dentro deste projeto. Beleza, projeto criado. Deixa eu só adicionar aqui ao Git.
+
+16
+00:05:38.730 --> 00:05:54.440
+Nós não precisamos dessa classe, que ele já cria aqui por padrão. E aqui nós vamos criar um diretório, tá? Só para não ter que colocar na raiz, eu vou criar aqui o diretório Adapters. E aqui dentro nós teremos o nosso adaptador. E esse adaptador vai se chamar CatalogRateService.
+
+17
+00:05:56.670 --> 00:06:20.980
+Beleza? Nós vamos aqui adicionar as dependências que nós precisamos. Nós precisamos do projeto de application de catálogo e precisamos do projeto de application de reservas. Então, neste ponto aqui, dentro do nosso adapter, é onde, de fato, nós vamos ter essa referência a dois módulos distintos. Imagine também esse projeto de adapters como sendo uma camada de anticorrupção.
+
+18
+00:06:20.980 --> 00:06:48.910
+Talvez você já tenha ouvido falar do nome Anti-Corruption Layer, tá? É uma camada que fica entre dois modelos, dois sistemas diferentes, que nos permite criar esses adaptadores para que a gente não tenha que alterar diretamente os nossos modelos, os sistemas, a forma como os sistemas, de forma independente, foram projetados. Então, nós criamos essa Anti-Corruption Layer. É o que está acontecendo aqui, tá? Então, nós vamos implementar aqui dentro
+
+19
+00:06:48.910 --> 00:06:59.430
+iCatalogRateService, vamos implementar aqui, CalculateTotalAmount, beleza, deixa eu só ajustar aqui, ok.
+
+20
+00:06:59.750 --> 00:07:22.880
+E aqui nós precisamos agora chamar o nosso useCase, o useCase getRate. Para isso nós vamos utilizar o mediator, como nós temos utilizado aqui para nos comunicar com os nossos useCases. Beleza? Nós vamos colocar aqui um async nesse método, tá? E nós vamos fazer a chamada. Eu tenho aqui esse código já pronto, então deixa eu pegá-lo, tá?
+
+21
+00:07:25.920 --> 00:07:54.470
+Bom, é bem simples aqui. Nós estamos simplesmente chamando o send, passando o getRateInput, e dessa forma nós recebemos um IEnumerable ou uma collection de getRateOutput. Como nós estamos pedindo aqui a taxa para um hotel específico, para um tipo de quarto específico, para uma quantidade específica, ele vai nos retornar somente um valor, tá? Mesmo que seja para vários dias, mas ele retorna um valor calculado para todos esses dias. Então, basta nós pegarmos o primeiro item,
+
+22
+00:07:54.470 --> 00:08:12.360
+E nós então retornamos uma nova instância de money, passando aqui o rate amount e o rate currency. Observe que é uma implementação bem simples, tá? Mas nós poderíamos ter uma lógica mais complexa, porque às vezes as interfaces definidas em ambos os módulos têm um contrato bem diferente.
+
+23
+00:08:12.360 --> 00:08:28.490
+um do outro, e aí nós vamos precisar, às vezes, de mais chamadas, de consultar mais métodos, de fazer alguma alteração, algum mapeamento mais complexo, mas não tem problema, tá? O que importa aqui é que a gente consiga adaptar as duas interfaces.
+
+24
+00:08:28.490 --> 00:08:54.070
+E beleza, dessa forma nós já estabelecemos aqui o ponto de comunicação entre esses dois módulos. Agora nós precisamos de ajustar aqui os nossos serviços, de fazer o mapeamento dos serviços. E é por isso que eu vou pegar aqui de catálogo essa classe, né, Service Collection Extension, eu vou colar ela aqui dentro de Application e dentro de Adapters também. Deixa eu copiar aqui de novo e colar aqui.
+
+25
+00:08:54.070 --> 00:09:20.150
+Perfeito. Vamos ajustar agora essas classes. Primeiro aqui em Application. Nós agora vamos ter o Edge Reservations. Reservations Use Case. Perfeito. Não precisamos alterar o conteúdo da classe. E agora aqui nós vamos ter o nosso Edge Reservations Adapters. Reservations Adapters.
+
+26
+00:09:20.330 --> 00:09:44.090
+Poderíamos ter vários adaptadores. No caso, nós temos somente um. Então, basta nós colocarmos um Edge Sculpt aqui para iCatalogRateService e CatalogRateService. Beleza? Nós conseguimos simplificar aqui um pouco, colocando a script learning neste ponto. E agora nós vamos também ajustar aqui os nossos usings. Então, vamos dar um Refactor, Adjust Namespaces.
+
+27
+00:09:45.100 --> 00:10:13.710
+Beleza. E vamos ajustar também as namespaces desde o projeto de adapters. Perfeito. Agora nós temos aqui um erro. Vamos dar uma olhada aqui em Web API. Isso porque nós precisamos referenciar... Eu vou referenciar somente adapters, porque esse adapters aqui já aponta para application. E nós já não teremos mais o erro aqui de reservations, tá? Supostamente. Nós vamos precisar, na verdade, importar aqui manualmente os usings, porque eu já fiz o...
+
+28
+00:10:15.380 --> 00:10:43.900
+Deixa eu verificar por que ele está me dando esse erro. Deixa eu tentar importar aqui. Bom, não precisa importar mais nada. Eu vou precisar aqui só que a IDE me ajude, né? Ah, agora sim. Importar as referências. Às vezes a IDE demora a entender um pouquinho, mas deu certo. Importei todas as referências. Nós não temos mais nenhum erro aqui dentro de WebAPI, porém nós temos erro nos nossos testes, né? Vamos dar uma olhada aqui. Ah, sim. Agora nós precisamos de...
+
+29
+00:10:45.670 --> 00:11:10.800
+de importar também as referências aqui dentro, né? Deixa eu ver, nós já temos todas as referências porque nós estamos, na verdade, importando o projeto de WebAPI. Então, eu vou ter que ajustar também essas referências aqui de forma manual. Beleza, ajustamos aqui. Mas ainda não solucionou todos os problemas, né? Vamos verificar aqui um a um. Nós precisamos tirar esses usings aqui que não são mais necessários.
+
+30
+00:11:10.800 --> 00:11:39.750
+CreateReservationInput, nós precisamos ajustar aqui. Então, o nosso InputBuilder agora já está ok. Vamos ajustar os usings aqui dentro de CreateReservation. Beleza. GetReservationTest, a mesma coisa. Remover os usings que não existem mais, das namespaces que não existem mais. E agora, importar as novas namespaces. Eu deveria ter feito a revadoração somente depois de ter ajustado tudo. Mas beleza, vamos lá. Nessa outra classe aqui também.
+
+31
+00:11:40.720 --> 00:11:51.920
+E é isso. Bom, não tive que alterar nada de código aqui, tá? É simplesmente um ajuste de namespaces. E agora, para nós verificarmos se de fato isso está funcionando, eu vou executar os nossos testes.
+
+32
+00:11:53.240 --> 00:12:20.690
+Bom, nós tivemos aqui vários erros na parte de reservas, mas isso porque eu esqueci de alterar algo aqui no nosso projeto de Web API. Eu preciso registrar esses novos projetos, né? Eu preciso agora aqui colocar um Add Reservations Use Cases e preciso registrar também os adapters, né? É claro que isso não funcionaria. Agora eu vou executar novamente somente essa parte aqui de reservas para nós verificarmos se agora vai funcionar.
+
+33
+00:12:21.540 --> 00:12:41.740
+Beleza, agora sim os testes foram executados com sucesso. E só pra nós recapturarmos, eu gostaria de frisar algo aqui, tá? O importante é que a gente nunca referencie um outro módulo dentro das camadas principais da nossa aplicação. Então, se nós temos aqui domínio e aplicação, nós não precisamos ou nós não podemos
+
+34
+00:12:41.950 --> 00:12:59.220
+Permitir que esses projetos, de alguma forma, se comuniquem diretamente com os outros módulos. Novamente aqui dentro de Reservations Application, observe que não há referência a nenhum outro módulo. Nós temos aqui somente Reservations e Shared.
+
+35
+00:12:59.220 --> 00:13:18.370
+Dentro também do application de catálogo, não há nenhuma referência externa. Novamente, somente shared e catalog. Então, é isso. Dentro aqui de adapters, claro, nós vamos ter essas referências a outros módulos, porém, funciona novamente como uma camada de anticorrupção.
+
+36
+00:13:18.370 --> 00:13:46.230
+E algo interessante dessa abordagem é que depois, quando nós formos extrair esses módulos para microserviços, é muito simples nós refatorarmos. Nós não precisamos criar outras interfaces. Basta que aqui no nosso adaptador, ao invés de nós chamarmos diretamente o mediator, nós poderíamos chamar simplesmente um HTTP client, fazer uma comunicação utilizando o protocolo HTTP. Então, a nossa refatoração se torna muito mais simples.
+

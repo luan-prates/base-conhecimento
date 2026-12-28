@@ -77,3 +77,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Conditional details](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a15-conditional-details.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 24 menções
 
 Mais 163 aulas: use a busca.
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

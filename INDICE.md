@@ -6,6 +6,7 @@ Conhecimento dos cursos, organizado por tema.
 
 - [Engenharia de Software em IA Aplicada](cursos/unipds/00-curso.md) — UniPDS / Anhanguera, 377 itens
 - [MBA em Engenharia de Software com IA](cursos/fullcycle/00-mba-full-cycle.md) — Full Cycle, 1179 itens
+- [Full Cycle 4.0](cursos/fullcycle4/00-full-cycle-4.md) — Full Cycle 4.0, 1259 itens
 
 ## Conceitos
 
@@ -16,43 +17,43 @@ Conhecimento dos cursos, organizado por tema.
 
 ### Fundamentos de IA
 
-- [Fundamentos de LLM](temas/fundamentos-de-llm.md) — 48 UniPDS, 211 Full Cycle
-- [Prompt Engineering](temas/prompt-engineering.md) — 4 UniPDS, 62 Full Cycle
-- [Embeddings e bancos vetoriais](temas/embeddings-e-bancos-vetoriais.md) — 4 UniPDS, 29 Full Cycle
-- [RAG](temas/rag.md) — 8 UniPDS, 70 Full Cycle
-- [Fine-tuning](temas/fine-tuning.md) — 21 UniPDS, 32 Full Cycle
+- [Fundamentos de LLM](temas/fundamentos-de-llm.md) — 48 UniPDS, 211 Full Cycle, 44 Full Cycle 4.0
+- [Prompt Engineering](temas/prompt-engineering.md) — 4 UniPDS, 62 Full Cycle, 23 Full Cycle 4.0
+- [Embeddings e bancos vetoriais](temas/embeddings-e-bancos-vetoriais.md) — 4 UniPDS, 29 Full Cycle, 0 Full Cycle 4.0
+- [RAG](temas/rag.md) — 8 UniPDS, 70 Full Cycle, 1 Full Cycle 4.0
+- [Fine-tuning](temas/fine-tuning.md) — 21 UniPDS, 32 Full Cycle, 1 Full Cycle 4.0
 
 ### Agentes
 
-- [Agentes de IA](temas/agentes.md) — 13 UniPDS, 59 Full Cycle
-- [LangChain e LangGraph](temas/langchain-e-langgraph.md) — 11 UniPDS, 49 Full Cycle
-- [MCP](temas/mcp.md) — 37 UniPDS, 100 Full Cycle
-- [A2A](temas/a2a.md) — 0 UniPDS, 20 Full Cycle
+- [Agentes de IA](temas/agentes.md) — 13 UniPDS, 59 Full Cycle, 2 Full Cycle 4.0
+- [LangChain e LangGraph](temas/langchain-e-langgraph.md) — 11 UniPDS, 49 Full Cycle, 0 Full Cycle 4.0
+- [MCP](temas/mcp.md) — 37 UniPDS, 100 Full Cycle, 1 Full Cycle 4.0
+- [A2A](temas/a2a.md) — 0 UniPDS, 20 Full Cycle, 0 Full Cycle 4.0
 
 ### Desenvolvimento com IA
 
-- [Claude Code](temas/claude-code.md) — 1 UniPDS, 62 Full Cycle
-- [Skills e subagentes](temas/skills-e-subagentes.md) — 9 UniPDS, 203 Full Cycle
-- [Spec-Driven Development](temas/spec-driven-development.md) — 5 UniPDS, 49 Full Cycle
-- [Design docs, PRD e ADR](temas/design-docs-prd-e-adr.md) — 0 UniPDS, 81 Full Cycle
-- [Avaliação e testes](temas/avaliacao-e-testes.md) — 7 UniPDS, 62 Full Cycle
+- [Claude Code](temas/claude-code.md) — 1 UniPDS, 62 Full Cycle, 0 Full Cycle 4.0
+- [Skills e subagentes](temas/skills-e-subagentes.md) — 9 UniPDS, 203 Full Cycle, 0 Full Cycle 4.0
+- [Spec-Driven Development](temas/spec-driven-development.md) — 5 UniPDS, 49 Full Cycle, 0 Full Cycle 4.0
+- [Design docs, PRD e ADR](temas/design-docs-prd-e-adr.md) — 0 UniPDS, 81 Full Cycle, 3 Full Cycle 4.0
+- [Avaliação e testes](temas/avaliacao-e-testes.md) — 7 UniPDS, 62 Full Cycle, 6 Full Cycle 4.0
 
 ### Arquitetura e operação
 
-- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 199 Full Cycle
-- [Cache](temas/cache.md) — 2 UniPDS, 52 Full Cycle
-- [Protocolos de comunicação](temas/protocolos-de-comunicacao.md) — 2 UniPDS, 9 Full Cycle
-- [Docker e Kubernetes](temas/docker-e-kubernetes.md) — 20 UniPDS, 50 Full Cycle
-- [DevOps e CI/CD](temas/devops-e-ci-cd.md) — 42 UniPDS, 74 Full Cycle
-- [Observabilidade](temas/observabilidade.md) — 10 UniPDS, 65 Full Cycle
+- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 199 Full Cycle, 132 Full Cycle 4.0
+- [Cache](temas/cache.md) — 2 UniPDS, 52 Full Cycle, 78 Full Cycle 4.0
+- [Protocolos de comunicação](temas/protocolos-de-comunicacao.md) — 2 UniPDS, 9 Full Cycle, 44 Full Cycle 4.0
+- [Docker e Kubernetes](temas/docker-e-kubernetes.md) — 20 UniPDS, 50 Full Cycle, 325 Full Cycle 4.0
+- [DevOps e CI/CD](temas/devops-e-ci-cd.md) — 42 UniPDS, 74 Full Cycle, 21 Full Cycle 4.0
+- [Observabilidade](temas/observabilidade.md) — 10 UniPDS, 65 Full Cycle, 15 Full Cycle 4.0
 
 ### Segurança e produto
 
-- [Segurança e governança](temas/seguranca-e-governanca.md) — 19 UniPDS, 19 Full Cycle
-- [UX e UI](temas/ux-e-ui.md) — 18 UniPDS, 40 Full Cycle
+- [Segurança e governança](temas/seguranca-e-governanca.md) — 19 UniPDS, 19 Full Cycle, 8 Full Cycle 4.0
+- [UX e UI](temas/ux-e-ui.md) — 18 UniPDS, 40 Full Cycle, 0 Full Cycle 4.0
 
 ### Carreira e gestão
 
-- [Gestão de projetos](temas/gestao-de-projetos.md) — 15 UniPDS, 0 Full Cycle
-- [Liderança](temas/lideranca.md) — 1 UniPDS, 82 Full Cycle
-- [Carreira e entrevistas](temas/carreira-e-entrevistas.md) — 33 UniPDS, 32 Full Cycle
+- [Gestão de projetos](temas/gestao-de-projetos.md) — 15 UniPDS, 0 Full Cycle, 1 Full Cycle 4.0
+- [Liderança](temas/lideranca.md) — 1 UniPDS, 82 Full Cycle, 8 Full Cycle 4.0
+- [Carreira e entrevistas](temas/carreira-e-entrevistas.md) — 33 UniPDS, 32 Full Cycle, 1 Full Cycle 4.0

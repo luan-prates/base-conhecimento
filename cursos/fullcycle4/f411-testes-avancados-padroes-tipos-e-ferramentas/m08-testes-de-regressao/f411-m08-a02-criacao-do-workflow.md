@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Testes avançados: Padrões, tipos e ferramentas"
+modulo: "Testes de regressão"
+aula: 2
+titulo: "Criação do workflow"
+duracao: "06:59"
+status: transcrita
+conteudo_id: 16286
+video_id: "2ce8961a-fc2d-486d-a0c3-9fbeef37966f"
+temas: []
+---
+
+# Criação do workflow
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Testes avançados: Padrões, tipos e ferramentas](../f411-testes-avancados-padroes-tipos-e-ferramentas.md) › [Testes de regressão](f411-m08-testes-de-regressao.md)
+
+← [O que são testes de regressão](../m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) · [Introdução](../m09-teste-de-concorrencia/f411-m09-a01-introducao.md) →
+
+## Transcrição
+
+**[00:00]** Pessoal, para nós criarmos a nossa pipeline ou workflow, nós vamos utilizar o GitHub Actions, porque é uma ferramenta que já está disponível para nós de forma gratuita. Nós podemos criar vários workflows para os nossos repositórios públicos. Para os repositórios privados existem algumas limitações, tá? Mas, para o nosso exemplo aqui, vai nos atender muito bem. E é claro que você poderia utilizar qualquer outra ferramenta de CI e CD. Você poderia utilizar, por exemplo, as ferramentas disponibilizadas como serviço pelos próprios cloud providers, como é o caso do AWS CodePipeline, Azure DevOps e assim por diante. Você poderia também utilizar uma ferramenta open source, como é o caso do Jenkins, ou então utilizar aqui o próprio GitHub Actions. A ideia não é nós focarmos na ferramenta, tá? É simplesmente nós entendermos a lógica. Afinal de contas o que nós queremos é a execução automatizada do nosso script de build, de teste e de implantação. Então vamos lá.
+
+**[00:53]** O primeiro passo é garantir que GitHub Actions esteja habilitado para o seu repositório. Então navegue até configurações, até Actions, aqui nas configurações gerais, garanta que a primeira opção aqui esteja habilitada, tá? Agora nós vamos navegar até actions, eu já criei uma branch para nós utilizarmos aqui, então não preciso criar aqui uma branch para isso. Eu vou pesquisar por .NET e nós vamos escolher esse primeiro template, tá? Então o GitHub Actions oferece vários templates com os passos mais básicos para cada linguagem, para cada tipo de aplicação. Nós poderíamos aqui, por exemplo, escolher um template que além de fazer o build, já também possui os steps para realizar a implantação em um Azure Web App ou então em um Azure Functions, tá?
+
+**[01:44]** Então vale a pena conferir esses templates, porque com certeza eles vão economizar o seu tempo no momento de criar o seu workflow. Eu vou escolher aqui o mais básico, o template mais simples deles, e nós teremos os seguintes passos aqui no nosso workflow. Vamos dar uma olhada primeiro aqui nos nossos jobs, tá? Os jobs, eles são executados de forma paralela, então nós podemos ter vários jobs que são executados ali paralelamente. No nosso caso, nós não temos vários jobs, nós temos somente o job de build aqui, o que é a nossa intenção. Nós especificamos a máquina onde o nosso workflow será executado, no nosso caso aqui o Ubuntu Latest, tá? Esse daqui é o nosso agente, e nós temos por fim os nossos steps. Primeiro nós vamos ter aqui o step de checkout, que é simplesmente ali, vamos dizer, o download do código fonte desse repositório.
+
+**[02:36]** Nós vamos ter aqui o setup do .NET, nesse caso ele especifica a versão 8.0.x, que nos atende, então nós vamos manter aqui essa mesma versão. Nós temos o passo aqui de restore das dependências, depois de build da solution e por fim dos testes. Então para a maioria dos repositórios, para a maioria dos projetos .NET, esses comandos aqui são suficientes para nós fazermos o build e o teste do projeto. Mas eu vou precisar realizar algumas alterações, uma vez que nesse repositório eu criei uma subpasta, o meu projeto não está na pasta raiz, então eu vou precisar fazer essas alterações, e além disso eu vou também executar o .NET Striker para nós executarmos os nossos testes mutantes. Então deixa eu pegar aqui o código para nós não perdermos tempo, e eu vou fazer a substituição do restore para baixo. Então deixa eu pegar aqui o código para nós não perdermos tempo e eu vou fazer a substituição do restore para baixo. Então aqui nós temos os mesmos comandos, porém agora apontando para o diretório correto.
+
+**[03:32]** Restore, build, teste, a instalação do Striker, então nós executamos aqui .NET to install, menos G, de forma global, então .NET Striker. E por fim nós executamos o comando .NET Striker. E por fim nós executamos o comando .NET Striker, que de fato fará a execução dos testes mutantes. E nós poderíamos aqui no final ter aqui o nosso deploy, né? Já que nós estamos simulando um workflow na vida real. Então vamos criar aqui um novo step, que eu vou chamar de deploy. E vou executar aqui simplesmente um echo, tá? Só para nós termos esse stage aqui de deploy que vai simplesmente mostrar ou que vai simplesmente fazer o log aqui e escrever deploy. E perfeito. Esse daqui é o nosso workflow. Agora para nós finalizarmos, vamos dar uma olhada aqui nessa parte de cima, onde ele especifica um nome para o nosso workflow, poderia ser qualquer nome, e ele especifica também as triggers. Aqui nós estamos dizendo que sempre que houver um push nessa Brent nós vamos executar a workflow ou então sempre que houver um por request aberto a partir dessa frente nós também vamos executar esse workflow nós poderíamos também configurar aqui a execução manual colocar outras brent e assim por diante mas isso aqui já nos atende vamos lá nós vamos aqui salvar o nosso arquivo nosso arquivo e meu com esse mesmo nome tá não vou alterar vou deixar aqui as informações já que vieram por padrão vou fazer o comitê direto nessa brent salvando e agora nós vamos verificar se de fato o o nosso workflow será executado com sucesso, tá?
+
+**[05:07]** Deixa eu só verificar aqui se eu criei a minha brand corretamente. Aparentemente sim. Vamos voltar aqui para a nossa action. Actions. E beleza, nós vamos aguardar aqui que todos os nossos stages sejam executados. Bom, pessoal, execução finalizada e observe que nós temos aqui um status de erro, tá? Isso porque nós tivemos um problema na execução do .NET Striker. Os nossos testes passaram com sucesso, nós instalamos aqui o Striker sem nenhum problema, porém na execução nós tivemos um erro, porque nós definimos um threshold de 80%, porém o score que nós atingimos foi de 79.07%. E aí observe que nós não executamos aqui o stage de deploy. Então nós garantimos que nós não vamos subir para a produção algo que ou falhou aqui nos testes, ou então não atingiu os padrões de qualidade que nós definimos.
+
+**[06:01]** Nós podemos rodar aqui uma ferramenta de análise estática do nosso código, nós poderíamos também colocar aqui um stage para executar os testes automatizados criados pelo QA, enfim, nós poderíamos colocar tudo aquilo que garante que nós vamos subir aqui para a produção somente quando nós temos a nossa aplicação funcional de acordo com os requisitos que nós estabelecemos, tá? Então a ideia é essa, é que a gente não tenha mais processos manuais, que a gente não faça o deploy de forma manual, para que a gente não tenha o caso de subir para a produção, por exemplo, uma aplicação que possui testes falhando, que possui mutantes aqui que podem indicar bugs na nossa aplicação, beleza? Eu espero que você tenha gostado, que você tenha aprendido. Se você quiser testar aí, você pode alterar o threshold aqui para um valor menor ou então matar esses mutantes aqui que sobreviveram pra você verificar que então, somente então o nosso stage aqui de deploy será executado.
+
+---
+
+← [O que são testes de regressão](../m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) · [Introdução](../m09-teste-de-concorrencia/f411-m09-a01-introducao.md) →

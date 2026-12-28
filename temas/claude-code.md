@@ -66,3 +66,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Working dir](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a07-working-dir.md) — Nivelamento: Claude Code, 06:51, 2 menções
 
 Mais 22 aulas: use a busca.
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

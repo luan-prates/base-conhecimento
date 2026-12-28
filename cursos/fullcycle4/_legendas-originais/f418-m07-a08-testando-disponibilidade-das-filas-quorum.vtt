@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:05.240
+Nesta aula nós vamos testar o funcionamento do cluster com as filas quorum.
+
+2
+00:00:05.360 --> 00:00:09.960
+Nós vamos ver como ele se comporta quando o quorum não estiver funcionando.
+
+3
+00:00:10.640 --> 00:00:16.440
+Então, utilizando o exemplo da última aula, nós temos três nós, nó 1, 2 e 3,
+
+4
+00:00:17.260 --> 00:00:20.420
+esses que estão descritos aqui na tela.
+
+5
+00:00:21.420 --> 00:00:27.960
+Nós vamos brincar de parar, subir novamente e ver como que ele vai se comportar aqui
+
+6
+00:00:27.960 --> 00:00:34.180
+com a fila que eu e um ponto teste. O mesmo ambiente que nós estávamos utilizando na
+
+7
+00:00:34.180 --> 00:00:40.640
+última aula. Então essa fila no momento ela tem o nó 3 como líder e os outros dois
+
+8
+00:00:40.640 --> 00:00:45.720
+nós como followers, o nó 2 e 1.
+
+9
+00:00:47.900 --> 00:00:51.380
+Ok, então nós temos aqui aqueles dois arquivos que eu vou reusar da última aula,
+
+10
+00:00:51.380 --> 00:00:55.620
+o arquivo de publicação, que eu acabei comentando aquela parte
+
+11
+00:00:55.620 --> 00:00:59.520
+de quantos nós essa fila vai ser
+
+12
+00:00:59.520 --> 00:01:03.520
+replicada, porque ele mantém o padrão de 3, mas ele está
+
+13
+00:01:03.520 --> 00:01:05.400
+no meio do código.
+
+14
+00:01:09.720 --> 00:01:09.880
+E na hora do consumo, eu fiz uma limitação para o consumidor,
+
+15
+00:01:15.240 --> 00:01:15.360
+colocando o prefet de 1 e ainda 5 segundos de atraso quando ele for consumir a mensagem,
+
+16
+00:01:17.640 --> 00:01:18.220
+porque em determinado momento nós não vamos ter o quórum.
+
+17
+00:01:21.060 --> 00:01:22.480
+Eu vou rodar o consumidor para ver como ele se comporta.
+
+18
+00:01:22.900 --> 00:01:23.440
+Ótimo.
+
+19
+00:01:27.000 --> 00:01:30.840
+Então, a primeira coisa que eu vou fazer é parar um nó.
+
+20
+00:01:37.840 --> 00:01:38.400
+Vamos pegar aqui o próprio nó 3, que é o nó líder daquela fila. Eu posso parar aqui
+
+21
+00:01:49.920 --> 00:01:50.580
+pelo docker desktop nesse stop que é bem simples, ou rodando um comando. A gente pode fazer docker-compose-f apontando para o arquivo do quorum, que nós estávamos utilizando,
+
+22
+00:01:55.540 --> 00:01:58.300
+stop mais reptmq-node3.
+
+23
+00:02:00.400 --> 00:02:02.740
+Vamos parar ele por aqui.
+
+24
+00:02:08.760 --> 00:02:16.440
+Então pronto, ele já está fora. Então quando eu voltar agora para o Raptime QManagement, estou rodando na porta 15672 e ele está ativo no nó 1,
+
+25
+00:02:16.440 --> 00:02:24.120
+então não tem problema que nós vamos ter esse management funcionando ainda.
+
+26
+00:02:24.120 --> 00:02:29.840
+Mas olha só que ele começa a ficar lento, porque ele sabe que tem o terceiro nó
+
+27
+00:02:29.840 --> 00:02:36.780
+e ele está tentando se comunicar com ele e não tem nenhuma resposta. O teu browser mostrou ali um aguarde,
+
+28
+00:02:36.780 --> 00:02:50.400
+porque demorou um pouco. Vamos aqui para a fila, ou melhor, primeiro para overview, onde mostra os nós, nós vamos ver que o nó 3 vai estar lá totalmente off.
+
+29
+00:02:54.400 --> 00:03:01.120
+E aí ele demora um pouco para poder dar essa resposta, exatamente por conta dessa comunicação,
+
+30
+00:03:01.120 --> 00:03:05.060
+e tem como mudar alguns parâmetros para o timeout ser um pouco menor.
+
+31
+00:03:05.200 --> 00:03:06.800
+Então, o nó 3 não está rodando.
+
+32
+00:03:06.920 --> 00:03:12.080
+Qual é o impacto disso para a minha fila 1 aqui?
+
+33
+00:03:12.900 --> 00:03:16.460
+No momento, nenhum, porque ela vai continuar operando.
+
+34
+00:03:16.460 --> 00:03:21.660
+Ele elegeu o nó 2 como líder.
+
+35
+00:03:25.760 --> 00:03:28.100
+Está vendo? Então, o
+
+36
+00:03:28.100 --> 00:03:28.500
+nó 1
+
+37
+00:03:28.500 --> 00:03:31.580
+continua como follower.
+
+38
+00:03:32.320 --> 00:03:33.680
+Então, vamos fazer aqui
+
+39
+00:03:33.680 --> 00:03:35.760
+uma publicação. Então,
+
+40
+00:03:36.460 --> 00:03:37.920
+eu vou rodar o comando
+
+41
+00:03:37.920 --> 00:03:40.120
+do exec no node.js,
+
+42
+00:03:40.440 --> 00:03:41.820
+npx node.mon,
+
+43
+00:03:42.300 --> 00:03:43.920
+source apontando para a pasta
+
+44
+00:03:43.920 --> 00:03:46.680
+17, publisher.ts.
+
+45
+00:03:48.420 --> 00:03:51.920
+Se ele der aqui o clean exit, então significa que deu certo.
+
+46
+00:03:52.080 --> 00:03:57.640
+Pronto, então tenho mais mensagens, provavelmente ele vai mostrar aqui 36 mil,
+
+47
+00:03:58.360 --> 00:04:00.200
+que são as mensagens que eu tinha.
+
+48
+00:04:04.540 --> 00:04:10.000
+Eu tenho alguma coisa ativa aqui? Pior que eu tenho. Eu estava com o consumidor ativo,
+
+49
+00:04:10.000 --> 00:04:17.000
+eu parei ele aqui. E nesse contexto, como eu já havia falado, e é importante relembrar,
+
+50
+00:04:17.000 --> 00:04:29.400
+não importa em qual nó que eu me comunique. Eu não posso me comunicar agora com o 3. Se tivesse o 3 aqui, eu não iria conseguir fazer nada no Raptime Queue.
+
+51
+00:04:29.860 --> 00:04:38.960
+Então, o que seria aconselhável é a gente ter aqui uma lista de hosts do Raptime Queue
+
+52
+00:04:38.960 --> 00:04:45.080
+e um código para poder fazer o reconnect. dá para poder implementar isso na mão,
+
+53
+00:04:50.020 --> 00:04:55.260
+tem libs que permitem você já usar a funcionalidade da biblioteca, por exemplo, no Node.js tem o amqp-connection-manager,
+
+54
+00:04:57.120 --> 00:05:01.280
+justamente para poder ajudar a fazer essa conexão,
+
+55
+00:05:01.360 --> 00:05:05.060
+porque com a lib padrão, só aponto aqui um endereço.
+
+56
+00:05:05.720 --> 00:05:10.940
+Então, ele fica verificando ali se o RaptimeQ está funcionando,
+
+57
+00:05:11.020 --> 00:05:16.400
+caso contrário, ele tenta reconectar com o endereço ou vai para outro, enfim.
+
+58
+00:05:17.420 --> 00:05:20.240
+Seria até um bom exercício de programação.
+
+59
+00:05:20.240 --> 00:05:25.940
+Então, nós conseguimos publicar, e aqui eu estava rodando o consumo.
+
+60
+00:05:27.700 --> 00:05:31.800
+Vamos ver aqui que ele está consumindo a mensagem.
+
+61
+00:05:32.360 --> 00:05:36.320
+Então, ótimo, ele vai demorar bastante para consumir a mensagem.
+
+62
+00:05:36.960 --> 00:05:41.380
+Mas e se agora nós pararmos o 2?
+
+63
+00:05:41.940 --> 00:05:42.880
+Vou parar aqui direto.
+
+64
+00:05:42.920 --> 00:05:48.420
+pararmos o 2 para aqui direto.
+
+65
+00:05:51.200 --> 00:05:51.900
+O estado da fila está como running.
+
+66
+00:05:53.060 --> 00:05:56.220
+Agora eu vou atualizar.
+
+67
+00:05:58.780 --> 00:06:04.040
+E aí ele também vai ficar um pouquinho lento, justamente porque ele tenta esperar o nó da resposta que está ok.
+
+68
+00:06:07.240 --> 00:06:10.040
+Mas ele já vai aparecer aqui.
+
+69
+00:06:15.300 --> 00:06:17.960
+Ele vai carregando de forma lenta o management.
+
+70
+00:06:20.340 --> 00:06:21.340
+É só ter a boa paciência.
+
+71
+00:06:25.900 --> 00:06:26.720
+É bom mostrar isso aqui para que quando você for fazer o teste não ache que está acontecendo alguma coisa de errado.
+
+72
+00:06:32.220 --> 00:06:33.920
+Então, eu parei, foi o 2, não foi? Ah, foi o 2, mas não ia funcionar.
+
+73
+00:06:38.860 --> 00:06:40.720
+Eu parei aqui o 2, então o quórum de 3 é 2.
+
+74
+00:06:48.660 --> 00:06:50.880
+Eu tenho as informações da fila ainda como nó 2 aqui, mas ele está mostrando que nós estamos em minoria.
+
+75
+00:06:53.380 --> 00:06:54.980
+E agora eu só vou ter um ativo.
+
+76
+00:06:59.580 --> 00:07:00.760
+E aí, será que eu consigo fazer um consumo de mensagens?
+
+77
+00:07:02.460 --> 00:07:03.240
+Deixa eu vir aqui para ver, viu?
+
+78
+00:07:20.680 --> 00:07:29.520
+O ruim é só de ficar lento para carregar, se você quiser dar uma olhada no que acontece por trás, tem chamadas que elas ficam ali, pendem, ele está fazendo com o http do browser, aí ele fica guardando, nós temos os dois nós que estão fora. Então vamos tentar rodar aqui o consumidor. Ele estava até rodando na verdade, mas eu vou rodar ele aqui.
+
+79
+00:07:29.520 --> 00:07:38.120
+E o consumidor tem um console.log antes de iniciar o consumo, falando que o consumo está guardando tarefas.
+
+80
+00:07:40.920 --> 00:07:42.860
+Pronto.
+
+81
+00:07:50.060 --> 00:07:50.180
+Então, veja só que ele não consegue pegar nenhuma nova mensagem,
+
+82
+00:07:53.320 --> 00:07:53.820
+porque nós tínhamos milhares de mensagens ali na fila.
+
+83
+00:07:56.920 --> 00:08:02.260
+Então, é um comportamento comum de acontecer. Ele já teria mostrado aqui um console.log de alguma mensagem.
+
+84
+00:08:02.720 --> 00:08:08.060
+Então, não consigo consumir mensagens e publicar também, vou rodar aqui
+
+85
+00:08:08.060 --> 00:08:12.420
+o publisher. Se bem que o publisher nós não temos nenhum console.log
+
+86
+00:08:12.420 --> 00:08:15.800
+para poder ver, vamos colocar aqui
+
+87
+00:08:15.800 --> 00:08:31.520
+vamos colocar aqui para poder publicar mensagens, vamos ver se ele chega nesse console.log.
+
+88
+00:08:31.520 --> 00:08:35.380
+Está vendo que ele está agarrando para poder chegar no console.log?
+
+89
+00:08:35.440 --> 00:08:51.980
+Na verdade, aqui em cima nas acessões que ele tenta comunicar lá com o AppChemQ, e o AppChemQ fica lento para poder responder em relação à fila,
+
+90
+00:08:52.440 --> 00:08:57.400
+porque ela está com o quórum minoritário.
+
+91
+00:09:13.040 --> 00:09:14.100
+Então aqui ele publica, mas para ele publicar ele tem que mostrar essa mensagem que é quando o NodeMon termina o processo.
+
+92
+00:09:15.660 --> 00:09:16.720
+Está vendo que ele não consegue também?
+
+93
+00:09:19.960 --> 00:09:28.180
+Então nós temos uma falha. E aqui nesse ponto nós podemos implementar melhorias, tipo, se você estiver publicando e ele não conseguir,
+
+94
+00:09:28.660 --> 00:09:31.780
+porque olha só, ele está engasgado ali, né?
+
+95
+00:09:31.860 --> 00:09:38.340
+Vou colocar de novo o console.log.
+
+96
+00:09:40.040 --> 00:09:43.140
+Ele vai chegar ali na publicação de mensagens.
+
+97
+00:09:47.000 --> 00:09:52.760
+Pronto. ele vai chegar ali na publicação de mensagens
+
+98
+00:09:56.320 --> 00:10:01.320
+então ele tem as 10 mil mensagens publicadas
+
+99
+00:10:01.320 --> 00:10:09.460
+mas aí que está a questão, vamos lembrar exatamente do Publisher Confirms que aqui ele está fazendo um file forget,
+
+100
+00:10:09.680 --> 00:10:15.240
+mas mesmo assim ele demorou um pouquinho para poder fazer todo esse processo que costuma ser muito rápido.
+
+101
+00:10:16.360 --> 00:10:25.600
+Como nós fizemos lá no Publisher Confirms de ter um timeout por causa do Pub a confirm, nós podemos implementar ali também
+
+102
+00:10:25.600 --> 00:10:30.020
+para todos os casos do... está usando o rep team queue.
+
+103
+00:10:30.120 --> 00:10:35.540
+Se eu estou fazendo a sessão e demorar um tempo, eu poderia lançar um erro.
+
+104
+00:10:36.320 --> 00:10:41.100
+Se eu estou fazendo aqui um send queue e ele demora, também vou lançar o erro.
+
+105
+00:10:41.100 --> 00:10:44.900
+Dá para poder implementar isso no JavaScript com um set timeout organizado
+
+106
+00:10:44.900 --> 00:10:47.380
+para não ficar fazendo um setTimeout.
+
+107
+00:10:48.560 --> 00:10:54.860
+E em outras linguagens de programação, vai ser uma função que vai envolver isso aqui de alguma forma
+
+108
+00:10:54.860 --> 00:10:59.000
+e ela vai dar o strike passando aquele tempo ali.
+
+109
+00:11:00.020 --> 00:11:03.960
+Então, nós podemos fazer isso tanto no consumidor quanto no publicador,
+
+110
+00:11:03.960 --> 00:11:04.560
+Então, nós podemos fazer isso tanto no consumidor quanto no publicador,
+
+111
+00:11:11.720 --> 00:11:12.260
+mas quando você tem um ambiente desse, é muito importante ver a saúde do seu cluster,
+
+112
+00:11:19.820 --> 00:11:26.380
+porque nós precisamos saber se tem como pegar essas informações do OptimQ, se a gente tem filas com estado minoritário, então elas não estão funcionando.
+
+113
+00:11:27.200 --> 00:11:31.280
+Então isso deveria criar alertas, aí a gente entraria aqui em uma outra seara.
+
+114
+00:11:31.980 --> 00:11:37.300
+Mas também dá para poder fazer configurações aqui na produção.
+
+115
+00:11:37.440 --> 00:11:44.380
+Porque imagina que você está fazendo uma venda, que você vai publicar a mensagem na fila para que seja gerada a nota fiscal.
+
+116
+00:11:44.540 --> 00:11:45.780
+A gente está usando muito esse exemplo.
+
+117
+00:11:46.880 --> 00:11:48.600
+O seu site está recebendo muito acesso.
+
+118
+00:11:48.720 --> 00:11:52.640
+Se você tem um delay alto por conta que o ReptimiQ está lento,
+
+119
+00:11:53.280 --> 00:11:57.040
+esse delay pode acabar com o seu sistema, porque você está prendendo a sua requisição.
+
+120
+00:11:57.040 --> 00:12:03.440
+Então, a gente deve sempre se preocupar com o timeout em cenários mais complexos.
+
+121
+00:12:03.780 --> 00:12:08.100
+E também até usar health check nos próprios programas.
+
+122
+00:12:08.160 --> 00:12:10.940
+Eu posso ter um health check nessa aplicação minha de publicação,
+
+123
+00:12:11.080 --> 00:12:12.320
+que é o AppChemique, que não está ok.
+
+124
+00:12:12.760 --> 00:12:16.300
+No consumo também, eu poderia ter um health check
+
+125
+00:12:16.300 --> 00:12:21.800
+para até quicar o consumidor, para ele não ficar rodando à toa.
+
+126
+00:12:21.940 --> 00:12:23.440
+Já que ele não consegue consumir,
+
+127
+00:12:23.760 --> 00:12:27.640
+não tem porque ele ficar usando recursos desnecessários.
+
+128
+00:12:27.740 --> 00:12:36.000
+Mas a gente viu aqui que as filas quorum garantem essa segurança.
+
+129
+00:12:36.700 --> 00:12:44.520
+Então, a gente sempre olha pela maioria em relação ao número de nós.
+

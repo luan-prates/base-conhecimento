@@ -1,0 +1,1094 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:05.610
+Fala pessoal, tudo bem? Seja bem-vindo ao módulo 3 do nosso curso sobre o Helm.
+
+2
+00:00:05.890 --> 00:00:10.590
+E hoje nessa aula a gente vai estar aprendendo um pouquinho aqui como
+
+3
+00:00:10.590 --> 00:00:14.770
+fazer o rollback de um chart que a gente fez a implantação e
+
+4
+00:00:14.770 --> 00:00:21.390
+fez algumas alterações que possam impactar ali o nosso serviço ou causou alguma
+
+5
+00:00:21.390 --> 00:00:25.010
+disponibilidade porque a gente acabou subindo ali uma
+
+6
+00:00:25.010 --> 00:00:26.570
+versão da aplicação com um bug.
+
+7
+00:00:29.850 --> 00:00:34.630
+Então, se a gente for além da aula anterior, do final do módulo 2,
+
+8
+00:00:34.970 --> 00:00:40.490
+nós definitivamente não deveríamos ter que desinstalar e instalar toda
+
+9
+00:00:40.490 --> 00:00:43.170
+a nossa release sempre que a gente quiser fazer alguma alteração.
+
+10
+00:00:43.270 --> 00:00:47.930
+Isso se tornaria inviável sempre que a gente estiver rodando a esteira,
+
+11
+00:00:47.950 --> 00:00:50.430
+precisar fazer uma nova implantação, seguir por este caminho.
+
+12
+00:00:51.600 --> 00:00:56.560
+Existe o caminho mais inteligente com o uso do Helm Upgrade.
+
+13
+00:00:57.260 --> 00:01:01.800
+E então a gente vai acabar dividindo ali em duas partes essa aula.
+
+14
+00:01:01.940 --> 00:01:06.300
+Então a gente vai primeiro reinstalar
+
+15
+00:01:06.910 --> 00:01:12.730
+aqui o nosso chart. Então vamos fazer um reinstall.
+
+16
+00:01:25.750 --> 00:01:26.950
+Deixa eu deixar ele instalando.
+
+17
+00:01:27.650 --> 00:01:31.870
+Acho que
+
+18
+00:01:33.030 --> 00:01:35.170
+eu já tenho um que está sendo utilizado.
+
+19
+00:01:36.760 --> 00:01:41.520
+Então, só para a gente conseguir... Está
+
+20
+00:01:43.250 --> 00:01:46.110
+com o ambiente limpo. Vamos só limpar aqui.
+
+21
+00:01:47.390 --> 00:01:48.630
+Vamos deixar ele aqui.
+
+22
+00:01:49.390 --> 00:01:51.070
+Terminar de instalar.
+
+23
+00:01:51.690 --> 00:01:52.890
+Beleza. Perfeito.
+
+24
+00:01:53.790 --> 00:01:57.330
+E vamos rodar aqui o install novamente. Então enquanto ele vai fazendo o install.
+
+25
+00:01:57.450 --> 00:02:07.580
+A gente pode fazer aqui o kubectl get pods. Enquanto ele está rodando. Então
+
+26
+00:02:08.380 --> 00:02:10.720
+aqui a nossa primeira etapa.
+
+27
+00:02:10.820 --> 00:02:13.400
+A gente vai estar fazendo ali o mapeamento de novos parâmetros.
+
+28
+00:02:13.580 --> 00:02:15.220
+Então ele vai estar seguindo aqui da mesma forma
+
+29
+00:02:15.220 --> 00:02:17.440
+como a gente viu na nossa aula anterior.
+
+30
+00:02:17.900 --> 00:02:20.180
+Então ele vai estar criando um usuário customizado.
+
+31
+00:02:20.220 --> 00:02:22.160
+Ele vai estar criando uma senha nova para a gente.
+
+32
+00:02:22.160 --> 00:02:23.680
+Ele vai estar definindo o nome do blog.
+
+33
+00:02:25.660 --> 00:02:33.710
+Mas aí tem um grande ponto sobre isso. O Helm, junto com o Kubernetes,
+
+34
+00:02:34.170 --> 00:02:40.410
+ele acaba proibindo essas alterações estruturais quando a gente
+
+35
+00:02:40.410 --> 00:02:45.110
+teve aquele problema de fazer a implantação de uma
+
+36
+00:02:45.110 --> 00:02:48.870
+versão com os valores default de algumas variáveis e
+
+37
+00:02:48.870 --> 00:02:52.770
+a gente queria fazer um upgrade fazendo alteração nesses valores.
+
+38
+00:02:53.560 --> 00:02:55.500
+Por que ele acaba proibindo isso?
+
+39
+00:02:56.200 --> 00:03:00.400
+Ele trata esses valores como valores de boot.
+
+40
+00:03:01.220 --> 00:03:05.880
+Então, eles acabam sendo fundamentais para a inicialização do serviço,
+
+41
+00:03:05.880 --> 00:03:07.820
+do nosso chart. Então,
+
+42
+00:03:07.820 --> 00:03:09.340
+por isso que quando a gente faz um upgrade,
+
+43
+00:03:09.740 --> 00:03:11.720
+a gente não consegue alterar aqueles valores.
+
+44
+00:03:13.160 --> 00:03:18.910
+Entretanto, que é justamente a segunda etapa que a gente vai estar trabalhando,
+
+45
+00:03:19.010 --> 00:03:21.810
+a gente consegue fazer alteração de alguns valores.
+
+46
+00:03:22.640 --> 00:03:26.320
+E pra isso, ó, agora a gente já conseguiu visualizar aqui que tá o Realm,
+
+47
+00:03:26.400 --> 00:03:30.060
+né, o nosso do Spray, tanto do MariaDB quanto do WordPress.
+
+48
+00:03:30.860 --> 00:03:31.860
+Só que o que a gente vai fazer?
+
+49
+00:03:32.100 --> 00:03:37.100
+Eu vou tá limpando aqui esse terminal e vou tá fazendo um kubectl get values.
+
+50
+00:03:38.040 --> 00:03:42.240
+E pra gente ver isso na prática, eu vou tá adicionando um parâmetro novo.
+
+51
+00:03:42.380 --> 00:03:43.720
+Que vai ser o replica count.
+
+52
+00:03:45.850 --> 00:03:49.930
+O que ele vai fazer, propriamente dito? Ele vai indicar, né,
+
+53
+00:03:49.950 --> 00:03:57.310
+que o nosso chart, ele precisa ter... Três instâncias. Roubando. Então.
+
+54
+00:03:59.020 --> 00:04:00.620
+A gente salvando aqui.
+
+55
+00:04:01.320 --> 00:04:07.740
+E aí sim. A gente fazendo o upgrade. Rodando aquele comando. A gente consegue.
+
+56
+00:04:09.220 --> 00:04:11.860
+Estar fazendo essa execução de upgrade. Com segurança.
+
+57
+00:04:12.440 --> 00:04:16.760
+Respeitando ali. O que o Helm e o Kubernetes trabalham.
+
+58
+00:04:17.080 --> 00:04:19.920
+Então. Eu mantive os valores de senha.
+
+59
+00:04:19.940 --> 00:04:23.860
+Para ficar didático. Vocês aí praticando. Mas saibam que existe essa diferença.
+
+60
+00:04:24.540 --> 00:04:27.940
+Eu não quis comentar naquela aula. Que ela fazia mais sentido aqui.
+
+61
+00:04:28.160 --> 00:04:30.040
+Porque a gente vai estar falando de rollback.
+
+62
+00:04:30.720 --> 00:04:35.320
+Que é a nossa segunda etapa. De execução para essa aula.
+
+63
+00:04:36.140 --> 00:04:39.080
+Então as variáveis. Que são de first boot.
+
+64
+00:04:39.160 --> 00:04:43.200
+A gente não consegue estar alterando esses parâmetros. Somente na inicialização.
+
+65
+00:04:43.990 --> 00:04:46.470
+Que acaba sendo uma boa prática. Quando são informações.
+
+66
+00:04:49.820 --> 00:04:50.960
+Importantes. Para o.
+
+67
+00:04:52.040 --> 00:04:54.840
+para o nosso serviço. Então, pode ser a configuração de um vault,
+
+68
+00:04:55.100 --> 00:04:58.420
+pode ser o URL de algum serviço que vai estar consumindo,
+
+69
+00:04:58.480 --> 00:04:59.700
+coisas nesse sentido. Então,
+
+70
+00:04:59.760 --> 00:05:02.180
+faz sentido que elas estejam ali no primeiro boot e
+
+71
+00:05:02.180 --> 00:05:04.340
+não permitam ser alteradas para evitar esse impacto.
+
+72
+00:05:05.320 --> 00:05:07.620
+E aí, voltando, né? Então,
+
+73
+00:05:07.660 --> 00:05:09.500
+para a gente conseguir agora aplicar e fazer com o
+
+74
+00:05:09.500 --> 00:05:14.360
+Replicacount ter efeito e criar ali mais pods,
+
+75
+00:05:15.350 --> 00:05:18.890
+Então, para ilustrar, vou chamar aqui de novo um get pods.
+
+76
+00:05:19.650 --> 00:05:23.310
+Perceba que ele só tem uma instância do WordPress rodando aqui.
+
+77
+00:05:23.810 --> 00:05:25.470
+E como a gente vai estar fazendo isso?
+
+78
+00:05:25.650 --> 00:05:28.650
+A gente vai estar utilizando no realm o page local
+
+79
+00:05:29.740 --> 00:05:33.480
+wp, que é o nome da nossa repositório,
+
+80
+00:05:33.840 --> 00:05:38.580
+o repositório mais a imagem.
+
+81
+00:05:39.360 --> 00:05:40.700
+Vamos passar o nosso values,
+
+82
+00:05:40.800 --> 00:05:44.600
+que é onde estão os nossos parâmetros que a gente está inserindo.
+
+83
+00:05:46.720 --> 00:05:52.600
+E... E aqui eu vou estar passando para um outro campo que é a version. Por quê?
+
+84
+00:05:53.850 --> 00:05:58.970
+Se tiver uma versão nova do Helm desse chart,
+
+85
+00:05:59.250 --> 00:06:06.510
+o Helm vai entender que a gente está querendo falar o upgrade da nossa imagem, da nossa aplicação.
+
+86
+00:06:06.790 --> 00:06:08.350
+E nem sempre vai ser o caso.
+
+87
+00:06:08.450 --> 00:06:11.710
+Às vezes você só quer atualizar os parâmetros ali de configuração.
+
+88
+00:06:11.950 --> 00:06:13.770
+E aí isso pode encarar um problema,
+
+89
+00:06:14.070 --> 00:06:20.900
+né? Porque... essa nova versão não tem compatibilidade, teve uma break and change,
+
+90
+00:06:21.260 --> 00:06:25.800
+então aqui é sempre uma boa prática você estar especificando essa version,
+
+91
+00:06:25.940 --> 00:06:28.160
+então aqui eu vou estar colocando a open que a gente está utilizando,
+
+92
+00:06:28.240 --> 00:06:32.880
+e vou estar habilitando aqui mais um que é o rv values,
+
+93
+00:06:33.500 --> 00:06:36.000
+então isso vai dizer, eu lembrei,
+
+94
+00:06:36.040 --> 00:06:38.920
+pegando nessas configurações que elas já estão dentro do cluster,
+
+95
+00:06:39.580 --> 00:06:41.580
+e com essas senhas geradas ali anteriormente,
+
+96
+00:06:41.580 --> 00:06:43.300
+que não estão mais aqui no nosso arquivo,
+
+97
+00:06:43.740 --> 00:06:48.180
+ele vai estar fazendo essa mescla, né? Nos valores que existem.
+
+98
+00:06:49.030 --> 00:06:50.530
+Então, a gente executando aqui agora.
+
+99
+00:06:51.620 --> 00:06:56.200
+Legal. Aqui deu um ponto interessante que eu queria mostrar para vocês.
+
+100
+00:06:56.480 --> 00:06:59.640
+Eu vou até ampliar aqui um pouco a
+
+101
+00:07:00.310 --> 00:07:01.870
+Janela para ficar mais fácil de ler.
+
+102
+00:07:03.940 --> 00:07:07.940
+Mas esse problema, ele vai acontecer por quê, né?
+
+103
+00:07:09.040 --> 00:07:10.820
+É uma proteção do próprio Kubernetes.
+
+104
+00:07:11.710 --> 00:07:15.770
+O banco de dados que o WordPress usa, essa dependência dele,
+
+105
+00:07:15.970 --> 00:07:18.850
+ele é implantado em um estado como StatefulSet.
+
+106
+00:07:19.760 --> 00:07:22.420
+Ele é um pouco diferente quando a gente está falando de um bloco comum,
+
+107
+00:07:22.580 --> 00:07:25.340
+onde você consegue estar fazendo, alterando quase tudo,
+
+108
+00:07:25.520 --> 00:07:30.220
+e o Kubernetes apenas recria os pods e já instancia esse serviço.
+
+109
+00:07:30.380 --> 00:07:34.200
+Os StatefulSets são extremamente mais rígidos,
+
+110
+00:07:34.220 --> 00:07:39.160
+então o Kubernetes proíbe essas alterações estruturais.
+
+111
+00:07:39.750 --> 00:07:42.390
+É como se fosse a configuração dos volumes,
+
+112
+00:07:42.930 --> 00:07:49.250
+o exemplo de cadeia de rede, e aí depois que todo o banco de dados já foi criado.
+
+113
+00:07:49.290 --> 00:07:54.920
+Então, ele proíbe que você faça esse tipo de ação, essa alteração pesada,
+
+114
+00:07:55.000 --> 00:07:57.800
+porque quebraria ali, de certa forma.
+
+115
+00:07:58.280 --> 00:08:02.280
+Mas existe um método cirúrgico para a gente conseguir contornar isso,
+
+116
+00:08:02.400 --> 00:08:07.740
+né? Então, como a gente está utilizando aqui o Helm e o Venerys, o...
+
+117
+00:08:09.400 --> 00:08:14.440
+Quando ele acabou pegando os arquivos do arquivo values.yaml que a gente criou,
+
+118
+00:08:14.520 --> 00:08:17.120
+mas para ele reutilizar os que existem no chart,
+
+119
+00:08:17.340 --> 00:08:21.620
+isso acabou gerando um conflito lá dentro do subchart. No caso,
+
+120
+00:08:21.660 --> 00:08:25.680
+foi o MariaDB, porque é uma dependência para o WordPress.
+
+121
+00:08:26.730 --> 00:08:30.930
+Então, o Helm pega e tenta injetar essa mudança estrutural no StatefulSet,
+
+122
+00:08:31.190 --> 00:08:33.530
+e o Kubernetes acaba bloqueando a ação.
+
+123
+00:08:33.730 --> 00:08:38.650
+Então, não é uma limitação do Helm, e sim uma proteção do próprio Kubernetes.
+
+124
+00:08:39.780 --> 00:08:43.720
+Então, para a gente conseguir resolver esse problema,
+
+125
+00:08:43.900 --> 00:08:48.460
+a gente conseguir burlar e conseguir resolver de
+
+126
+00:08:49.420 --> 00:08:50.460
+uma forma assertiva,
+
+127
+00:08:50.600 --> 00:08:54.080
+e isso aqui já entra num conceito de engenharia um pouco mais avançado.
+
+128
+00:08:54.240 --> 00:08:57.420
+Você já está na ação que você tem um conhecimento sobre StatefulSet e
+
+129
+00:08:57.420 --> 00:09:02.600
+como você vai instruir o Kubernetes a manter os pods e os volumes intactos.
+
+130
+00:09:02.780 --> 00:09:06.780
+Então, com esse pequeno spoiler, o que a gente vai estar fazendo?
+
+131
+00:09:06.840 --> 00:09:09.980
+A gente vai estar fazendo o comando kubectl.
+
+132
+00:09:10.620 --> 00:09:16.420
+Elite StatefulSet 7
+
+133
+00:09:16.510 --> 00:09:22.320
+do local WP MariaDB,
+
+134
+00:09:22.560 --> 00:09:25.380
+que é o nome do nosso carinha.
+
+135
+00:09:26.150 --> 00:09:28.830
+Aqui a gente vai estar passando um parâmetro chamado Cascade e
+
+136
+00:09:28.830 --> 00:09:30.890
+a gente vai estar falando para eles ficarem órfãos.
+
+137
+00:09:31.430 --> 00:09:33.610
+Então, o que isso quer dizer?
+
+138
+00:09:33.730 --> 00:09:39.650
+A gente está instruindo o Kubernetes a manter os nossos pods e os volumes intactos,
+
+139
+00:09:39.650 --> 00:09:43.050
+os identificadores de edge, de forma órfã. Então,
+
+140
+00:09:43.130 --> 00:09:48.070
+eles não vão ter mais um MNZ que é responsável por eles.
+
+141
+00:09:50.280 --> 00:09:54.540
+Então, a gente executou isso. Ele falou que foi deletado do nosso Namespace.
+
+142
+00:09:55.580 --> 00:09:58.360
+E agora, se eu executar de novo o comando,
+
+143
+00:09:58.400 --> 00:10:03.300
+o Helm, o upgrade, passando ali o reuse-values, a
+
+144
+00:10:08.260 --> 00:10:12.240
+gente já conseguiu ter aqui sucesso na nossa operação.
+
+145
+00:10:12.460 --> 00:10:14.380
+E aí, como que a gente consegue estar validando
+
+146
+00:10:14.380 --> 00:10:18.240
+se a quantidade de réplicas ali aumentou?
+
+147
+00:10:18.300 --> 00:10:23.930
+Então, a gente vai fazer um get pods, dar um -w, e perceba que elas já estão running,
+
+148
+00:10:24.170 --> 00:10:29.490
+mas o MariaDB ainda não. Então, como a gente deletou o StatefulSet,
+
+149
+00:10:30.110 --> 00:10:33.530
+a gente forçou o nosso
+
+150
+00:10:34.490 --> 00:10:41.350
+chart a recriar, mas ele preservou tanto os segredos quanto a estrutura, os pods.
+
+151
+00:10:41.590 --> 00:10:47.870
+Mas ele só criou ali um StatefulSet para poder garantir a continuidade do serviço.
+
+152
+00:10:48.530 --> 00:10:52.130
+Então, a gente já tem os nossos três pods
+
+153
+00:10:52.130 --> 00:10:57.970
+ali rodando e a gente pode até fazer um...
+
+154
+00:10:58.730 --> 00:11:03.170
+uma verificação, né, para realmente ver se ele está nessa versão, né, um segundo,
+
+155
+00:11:03.330 --> 00:11:06.670
+é, double check dessas informações, né,
+
+156
+00:11:06.670 --> 00:11:10.970
+pode fazer um Helm Values local WP,
+
+157
+00:11:11.150 --> 00:11:15.690
+e aí perceba que ele traz, né, tanto aqui o username, a password,
+
+158
+00:11:15.790 --> 00:11:20.170
+o nome do nosso blog, a quantidade, né, do nosso ReplicaCount,
+
+159
+00:11:22.730 --> 00:11:26.050
+Então, como a gente pediu para ele reutilizar esses valores,
+
+160
+00:11:26.390 --> 00:11:27.930
+ele acaba fazendo essa junção.
+
+161
+00:11:28.030 --> 00:11:33.700
+Então, ele não só aplica o novo, mas como ele junta tudo. Perfeito.
+
+162
+00:11:35.420 --> 00:11:37.560
+Então, aqui a gente consegue
+
+163
+00:11:37.560 --> 00:11:42.440
+também fazer a revisão desse histórico,
+
+164
+00:11:42.440 --> 00:11:45.160
+para a gente poder saber quais são as versões que
+
+165
+00:11:45.160 --> 00:11:47.420
+a gente já tem lá catalogada nessas revisions.
+
+166
+00:11:48.530 --> 00:11:51.290
+Que isso é principalmente uma das maiores vantagens do Helm.
+
+167
+00:11:51.470 --> 00:11:53.590
+Se você lembrar, lá no começo do curso,
+
+168
+00:11:53.730 --> 00:11:56.510
+eu falei muito sobre o controle de estado e esse
+
+169
+00:11:56.510 --> 00:11:59.610
+gerenciamento de versões que a gente pode ter.
+
+170
+00:11:59.930 --> 00:12:04.110
+Então, ter esse histórico facilita muito. É semelhante como um Git faz.
+
+171
+00:12:04.290 --> 00:12:08.510
+Você tem toda a sua árvore de commits como um código, como um histórico.
+
+172
+00:12:09.610 --> 00:12:11.150
+Então, para a gente conseguir ver isso,
+
+173
+00:12:11.350 --> 00:12:15.650
+a gente pode fazer um Helm History e vamos passar para a nossa Elise.
+
+174
+00:12:15.890 --> 00:12:17.230
+No caso, local WP.
+
+175
+00:12:18.030 --> 00:12:22.730
+E aqui a gente tem toda a nossa release. Então, ele fala que ele teve três releases.
+
+176
+00:12:23.070 --> 00:12:26.370
+Então, a primeira aqui foi com
+
+177
+00:12:26.370 --> 00:12:31.710
+a instalação com sucesso do nosso chart.
+
+178
+00:12:32.450 --> 00:12:36.250
+Inclusive, a versão mais nova era 1.30. Então,
+
+179
+00:12:36.330 --> 00:12:39.690
+isso também pode influenciar ali no erro,
+
+180
+00:12:39.850 --> 00:12:43.510
+porque a gente precisou fazer a direção do nosso StatefulSet.
+
+181
+00:12:44.710 --> 00:12:47.190
+Na segunda, ela falhou,
+
+182
+00:12:47.230 --> 00:12:49.010
+então isso também é importante porque a gente
+
+183
+00:12:49.010 --> 00:12:50.550
+consegue ter o histórico do que falhou,
+
+184
+00:12:50.610 --> 00:12:52.850
+não só do que deu sucesso,
+
+185
+00:12:52.850 --> 00:12:59.700
+que às vezes pode ser que tem um problema ali e a gente não tem mais essa visão,
+
+186
+00:12:59.780 --> 00:13:01.020
+foi deployado,
+
+187
+00:13:01.120 --> 00:13:03.140
+está com o estado lá deployado, mas tem um bug.
+
+188
+00:13:03.340 --> 00:13:07.380
+Então aqui a gente consegue ter essa visão de failed, versão que falhou.
+
+189
+00:13:09.370 --> 00:13:11.750
+Só que aí vamos imaginar o seguinte cenário:
+
+190
+00:13:11.850 --> 00:13:17.630
+Eu preciso consultar os valores de uma revisão específica,
+
+191
+00:13:17.630 --> 00:13:22.050
+de um deployment que aconteceu em algum momento no passado.
+
+192
+00:13:23.030 --> 00:13:25.830
+E para isso, o que a gente consegue fazer?
+
+193
+00:13:26.050 --> 00:13:31.250
+O próprio Helm consegue fazer um get values da nossa release,
+
+194
+00:13:31.780 --> 00:13:34.660
+passando um parâmetro chamado revision.
+
+195
+00:13:35.020 --> 00:13:36.540
+E aqui eu vou falar que eu quero do primeiro.
+
+196
+00:13:36.860 --> 00:13:39.580
+E do primeiro eu tenho todos os valores sem...
+
+197
+00:13:39.810 --> 00:13:44.350
+O ReplicaCount. Então a gente consegue. Também estar navegando.
+
+198
+00:13:44.350 --> 00:13:46.370
+Fazendo esse estudo. Fazendo esse troubleshoot.
+
+199
+00:13:46.910 --> 00:13:52.010
+E aí cada um desses aí vira. O senhor pode estar se perguntando:
+
+200
+00:13:52.150 --> 00:13:54.750
+Mas onde é que o Helm, ele vai estar salvando?
+
+201
+00:13:55.570 --> 00:13:58.630
+Ele vai salvar dentro do Secret. Do próprio Kubernetes.
+
+202
+00:13:59.310 --> 00:14:04.390
+Então se a gente. Vem aqui e fazer um Tube. CTRL V, Secret.
+
+203
+00:14:07.110 --> 00:14:09.090
+Perceba como que. Ele armazenou.
+
+204
+00:14:09.740 --> 00:14:15.620
+Então, ele tem aqui uma sequência de versões que ele
+
+205
+00:14:15.620 --> 00:14:18.820
+foi catalogando conforme a gente foi fazendo o upgrade dessas versões.
+
+206
+00:14:19.300 --> 00:14:23.580
+Então, aqui está a nossa primeira release da V1, aqui está a V2 e a V3.
+
+207
+00:14:24.300 --> 00:14:28.620
+E aqui o tempo de vida que elas tiveram. Então, isso também é interessante,
+
+208
+00:14:28.920 --> 00:14:34.160
+porque a gente consegue também estar visualizando ali quais são...
+
+209
+00:14:36.880 --> 00:14:40.480
+onde que está armazenado essas revisões e também como que a
+
+210
+00:14:40.480 --> 00:14:43.480
+gente consegue estar consultando ali os valores de uma específica.
+
+211
+00:14:43.720 --> 00:14:45.740
+Legal, então a gente teve todo esse trabalho,
+
+212
+00:14:45.860 --> 00:14:51.380
+a gente teve esses erros e como que a gente consegue fazer
+
+213
+00:14:51.890 --> 00:14:55.130
+um rollback desse cara.
+
+214
+00:14:55.710 --> 00:14:58.430
+Eu vou montar aqui o terminal para ficar mais fácil.
+
+215
+00:14:58.750 --> 00:15:03.980
+Se a gente digitar um comando, vou colocar um "-h",
+
+216
+00:15:04.660 --> 00:15:06.940
+a gente consegue visualizar alguns comandos que ele tem,
+
+217
+00:15:07.040 --> 00:15:10.880
+então a gente tem o próprio rollback, o push quando a gente vê,
+
+218
+00:15:11.340 --> 00:15:15.700
+mas eu nunca vi, estou aprendendo aqui a primeira vez,
+
+219
+00:15:15.940 --> 00:15:21.860
+vamos fazer um rollback, menos h, e o que ele espera, a
+
+220
+00:15:23.810 --> 00:15:29.670
+release e a nossa release, e a gente consegue estar passando ali,
+
+221
+00:15:29.830 --> 00:15:33.950
+quais são as nossas flags, o que a gente pode estar,
+
+222
+00:15:34.820 --> 00:15:40.940
+usando pra conseguir tá fazendo um rollback ali pra uma versão específica.
+
+223
+00:15:40.960 --> 00:15:42.180
+E aqui tem outras formas, né?
+
+224
+00:15:42.220 --> 00:15:46.940
+A gente pode forçar conflito, forçar substituição, restore marks,
+
+225
+00:15:47.460 --> 00:15:52.260
+tem algumas outras opções aqui do próprio Kubernetes,
+
+226
+00:15:53.110 --> 00:15:55.170
+né? Que ele acaba ali gerenciando,
+
+227
+00:15:55.270 --> 00:15:57.450
+mas aqui é uma forma de você entender e ter um
+
+228
+00:15:57.450 --> 00:16:03.010
+exemplo ali de como que você consegue tá fazendo esse rollback.
+
+229
+00:16:05.310 --> 00:16:08.530
+Beleza? Então aqui, como que eu vou estar fazendo?
+
+230
+00:16:08.650 --> 00:16:12.220
+Vai ser um Helm, Backing,
+
+231
+00:16:12.220 --> 00:16:16.200
+Local, TPR, 1.
+
+232
+00:16:18.560 --> 00:16:21.600
+E ele vai acabar dando isso, o problema,
+
+233
+00:16:21.700 --> 00:16:26.480
+por conta daquela reestruturação do StatefulSet.
+
+234
+00:16:26.780 --> 00:16:30.220
+Então aqui como a gente está no laboratório, vai ser comum,
+
+235
+00:16:30.380 --> 00:16:31.660
+eu acredito que ele também está dando por causa
+
+236
+00:16:31.660 --> 00:16:34.040
+da versão lá que é um pouquinho diferente,
+
+237
+00:16:34.480 --> 00:16:37.560
+mas... Como a gente já sabe, a gente tem um esqueminha.
+
+238
+00:16:38.440 --> 00:16:41.280
+Então, a gente vai lá fazer o delete do StatefulSet.
+
+239
+00:16:41.980 --> 00:16:45.080
+O set local WP
+
+240
+00:16:45.080 --> 00:16:50.940
+Maria BB Cascade Orphan.
+
+241
+00:16:52.970 --> 00:16:56.950
+Para esse tipo de problema, é muito importante que você use o parâmetro do Cascade.
+
+242
+00:16:57.110 --> 00:17:00.270
+Porque é ele que vai garantir que você não perca seus dados. Então,
+
+243
+00:17:00.290 --> 00:17:05.560
+é isso que literalmente a gente tem que preveruar. No dia a dia,
+
+244
+00:17:05.580 --> 00:17:09.540
+quando acontece um problema, a gente tem que ir para medidas nesse sentido.
+
+245
+00:17:10.950 --> 00:17:12.290
+Beleza, aplicamos.
+
+246
+00:17:13.120 --> 00:17:15.480
+Então, vamos voltar aqui no nosso rollback. Então,
+
+247
+00:17:15.500 --> 00:17:20.820
+ele já deu a mensagem para a gente do sucesso. Rollback foi um sucesso. Então,
+
+248
+00:17:20.920 --> 00:17:27.240
+se a gente fizer um kubectl get pods menosw,
+
+249
+00:17:27.360 --> 00:17:31.020
+a gente consegue ver que já está rodando aqui
+
+250
+00:17:31.020 --> 00:17:34.900
+com um pod e 70 segundos ali o nosso wage.
+
+251
+00:17:35.470 --> 00:17:38.930
+Ah, mas por que ele não extraiu MariaDB dessa vez?
+
+252
+00:17:39.230 --> 00:17:41.630
+É por conta ali do próprio conflito,
+
+253
+00:17:41.670 --> 00:17:45.590
+conflito, né? Vamos colocar dessa forma,
+
+254
+00:17:45.730 --> 00:17:49.890
+do chart do Tour de Pressa. Então,
+
+255
+00:17:49.990 --> 00:17:53.660
+ele acabou dando esse erro pra gente,
+
+256
+00:17:53.920 --> 00:17:58.620
+mas a gente consegue contornar ali fazendo... o delete do StatefulSet,
+
+257
+00:17:58.820 --> 00:18:00.920
+ele está reconstruindo e voltando.
+
+258
+00:18:01.080 --> 00:18:04.100
+E se a gente for voltar ali para os nossos comandos,
+
+259
+00:18:04.160 --> 00:18:10.680
+para visualizar os valores, a gente pode fazer um Realm, get values local wp.
+
+260
+00:18:11.080 --> 00:18:15.020
+E a gente tem a visão aqui que não temos mais o ReplicaSet,
+
+261
+00:18:15.180 --> 00:18:18.360
+então assim a gente consegue estar fazendo um rollback e
+
+262
+00:18:18.360 --> 00:18:23.720
+garantir ali que o nosso upgrade eventualmente com alguma falha,
+
+263
+00:18:23.720 --> 00:18:28.900
+com algum defeito, foi resolvido ali através de um rollback. Show?
+
+264
+00:18:29.480 --> 00:18:31.740
+Bom, por hoje é isso.
+
+265
+00:18:31.880 --> 00:18:34.320
+Eu espero que você tenha gostado dessa aula e que
+
+266
+00:18:34.320 --> 00:18:38.280
+você comece agora a aprofundar mais no seu laboratório,
+
+267
+00:18:38.280 --> 00:18:39.780
+no seu ambiente local,
+
+268
+00:18:40.300 --> 00:18:44.740
+na sua nuvem, e que você consiga exercitar esses novos comandos,
+
+269
+00:18:44.740 --> 00:18:47.160
+o upgrade junto ali com o Cascade.
+
+270
+00:18:48.240 --> 00:18:50.160
+Fazer o rollback. Então,
+
+271
+00:18:50.200 --> 00:18:52.500
+é importante que você exercite e pratique cada
+
+272
+00:18:52.500 --> 00:18:54.160
+vez mais para consolidar esse conhecimento.
+
+273
+00:18:54.620 --> 00:18:57.460
+Certo? Te vejo na próxima aula. Abraço.
+

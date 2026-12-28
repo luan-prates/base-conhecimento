@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.480
+Olá pessoal, tudo bem com vocês? Jimmy, nessa aula nós vamos fazer o último endpoint aqui do nosso controller, tá? Seria o de busca de lista paginada de histórico da tarefa. Nosso CRUD de tarefa está todo pronto. Bacana, né? E agora nós vamos buscar os dados da outra tabela. Beleza? Vamos nessa. Vamos dar uma olhadinha aqui no projeto pra gente entender o que nós vamos fazer.
+
+2
+00:00:25.780 --> 00:00:47.640
+Nós vamos ter ali um model de page params, então a gente vai ter um query params ali no nosso controlador, que a gente vai enviar um page, ele é requerido, e vamos mandar um page size, que ele também é requerido, e vamos ter os dois campos injetados. Vamos ter ali um tipo personalizado do Colibri, que é o tipo paginado, dentro dele vai estar o task history,
+
+3
+00:00:48.090 --> 00:01:07.840
+que é esse Items aqui, e o Endpoint é o que? A API vem um TasksIdHistory, vamos ter ali o PatchParams do ID, o QueryParamsPagePageSize como encontra ali no módulo, e aí o tipo personalizado do Colibri vai retornar um Items e TotalItems pra você. E aí os status codes são
+
+4
+00:01:07.840 --> 00:01:36.880
+Então, 200, 400 para a validação do patch para an ID, 400 se der um erro ali no query params, e 500 para um erro genérico, não tem nenhum erro tratado de regra de negócio. Vai validar os parâmetros ali no controlador. No use case vai buscar simplesmente a lista paginadas, bem simples. Se retornar um erro lá do repositório, nós vamos retornar este erro aqui tratado e retornar a lista. Bem tranquilo esse caso de uso, né, pessoal?
+
+5
+00:01:36.880 --> 00:02:05.750
+Vamos fechar aqui, abrir no outro, carinha aqui ao lado, para nos ajudar, e vamos nessa. Primeira coisa que eu tenho que fazer, de acordo com o projeto, é pegar o ID. Então, vamos pescar esse cara aqui. E está pronto. Ou seja, se eu pegar o parâmetro, que está aqui no history, deu um erro 400 e tudo bem. Agora, nós vamos pegar um query parâmetro. Pegar ali o page, page size. Então, eu vou pegar aqui, vou pescar desse getall aqui.
+
+6
+00:02:07.350 --> 00:02:33.810
+da tarefa, e... Não, peguei errado. Ctrl-C, Ctrl-V certinho aí, ficar de cima. Vamos lá. Então, aqui a gente vai ter um tipo diferente, esse task é History Page Parts. Pronto. Você vai fazer o decode ali, o Colibri vai fazer o decode, se não,
+
+7
+00:02:34.540 --> 00:02:57.640
+funcionar de algum erro no decode vai retornar 400. Vamos popular logo esse carinha. Vamos puxar ali no projeto como é que tá. Beleza. Então aqui vai ter um page, que é o int 16. Esse minimum aqui é interessante, mas não vamos colocar, tá bom? Não complica. Page size, certinho também. Aqui vai ter o tenant
+
+8
+00:02:58.480 --> 00:03:26.480
+id, que é do tipo uuid.uid, só que ele vai ser um campo injetado por nós, e o task.id está ali também. Então, é isso, fechamos ali o nosso modo. Bom, após o decoder do Caripanas, é chamar o nosso caso de uso. Então, a gente vai injetar ali os parâmetros que nós pegamos, vamos chamar o caso de uso e
+
+9
+00:03:27.050 --> 00:03:48.540
+Foi isso, acabou. TestQueryHistoryPage. Ele vai chamar o caso de uso, executar, passar o contexto, enviar os parâmetros, tudo certinho. Não tem nenhum erro tratado de regra de negócio. E o JSONResponse ali com o status 200 e o body. Então, fechamos aqui, né, pessoal? Muito top. E aqui agora a gente vai tratar o...
+
+10
+00:03:49.700 --> 00:04:13.270
+nosso caso de uso. O que é que tem ali na regra do caso de uso? Vai ser o quê? Simplesmente chamar o banco de dados e retornar o erro. Aproveitando, vamos logo fazer aqui o task history. Fala para vocês aqui o tipo paginado, do Colibri ali que trata para você os itens que vai retornar ali da paginação. Então, o que é que tem no task history aqui? Vamos dar um zoom.
+
+11
+00:04:14.220 --> 00:04:42.060
+para enxergarmos aqui, vamos lá, é simples, é bem tranquilo, é id, vai ter o id id vai ter o description, que é do tipo string description e o created, created at, do tipo time.time com created, nosso padrão é, sabe o que é isso, certo?
+
+12
+00:04:42.520 --> 00:05:12.370
+Então, fechamos ali o nosso outro modo, os dois modos que tem no nosso projeto de agora. Voltando para o caso de uso, nós vamos chamar ali o outro repositório, observe que nós temos dois, né? Vamos ter ali um result, erro. Só que não é getAllPaginated, né? É findAll. Enviamos os parâmetros, se retornar a erro,
+
+13
+00:05:12.760 --> 00:05:42.730
+senão retorna o resultado. O erro é tratado, então, errors.new exceptions.error1 find all paginate task list, ou seja, de acordo com o figurinho. Vamos adicionar um log aqui, né? Login.error.ctx.error, vamos dizer qual é o erro.
+
+14
+00:05:43.510 --> 00:06:12.920
+A ddparam.step, foi o step que deu erro, foi esse step aqui. Esse step aqui. Aqui a gente vai ter o params, params, e aqui embaixo vai ter a message. Isso.
+
+15
+00:06:13.360 --> 00:06:42.500
+Então, a gente tem o login no erro, passa o contexto para o erro, o error, e temos ali o nosso login funcionando, o nosso use case e pronto. Vamos agora para só implementar o... Nossa query, né? Lá no repositório. A query já está pronta aqui, só esperando o comandinho. Então, vamos lá. O que a gente vai ter aqui? Vamos... Opa! Return. Vai ter um sqldb.
+
+16
+00:06:43.780 --> 00:07:10.970
+New Page Query. Beleza? O que o New Page Query tem? Ali ele tem um .resolveugenetics do tipo models.taskhistory e no final ele executa o comando. Pronto. Aí agora ele está prontinho. Vamos ver o que tem dentro do New Page Query. Primeira coisa é o contexto. Depois nós vamos ter o tipo Page Query. Vamos dar uma descida
+
+17
+00:07:11.370 --> 00:07:32.910
+neste carinha para enxergar. Então a gente vai ter um types.newpagerequest. Aí, muito bem.
+
+18
+00:07:34.190 --> 00:07:55.010
+No new page request, vamos dar uma olhadinha no que pede aqui a documentação. Ele pede o page, o size e o order. O order é uma lista, você pode ordenar por mais cantos. Então, params.page e params.pageSize, não é isso? PageSize, isso aí. Agora a gente vai fazer a ordenação. Vai ser um array de types, com sorte.
+
+19
+00:07:56.650 --> 00:08:19.310
+E aqui a gente vai fazer um types.newSort. Vai ser desk, porque eu quero que apareça o mais novo em cima, mais antigo embaixo. E qual é o campo que vai ser ordenado? Vai ser o th.createdHatch. Show. Agora a gente vai ter ali a query e os dois parâmetros. Vamos conferir.
+
+20
+00:08:20.700 --> 00:08:37.030
+Isso mesmo, ele vai retornar Query e Spark. Então, aqui temos o find da Query, ele pede o tenant.edit primeiro, task.edit e está funcionando. Vamos ver? Vamos dar uma olhada lá. Vamos subir o nosso projeto, make run.
+
+21
+00:08:43.000 --> 00:09:06.240
+Funcionou. Vamos ali no Insomnia. Vamos dar uma conferida ali no endpoint de task. Tem task. Vamos de history agora. Vamos fazer uma validação primeiro, tá? Vamos botar aqui uma task inválida. Send. Ó. Invalid UID, erro 400. Como deveria funcionar a primeira validação no nosso controle. A segunda validação é, se eu não enviar o page, o page requerido,
+
+22
+00:09:06.900 --> 00:09:30.730
+Se eu não enviar o pageSize, o pageSize é também requerido. Então, funcionou. Agora é enviar para o caso de use e seguir o fluxo. PageSize requerido. Page, pageSize. Porque isso está dando um erro. Page e pageSize. Vamos dar uma olhadinha lá para ver o que fizemos de errado.
+
+23
+00:09:32.210 --> 00:10:00.550
+Page params, page, page size, requerido, requerido. Ah, aqui não é. Aqui é form. Então, voltando. Vamos lá. Testando, só. Testando, ok, funcionou. Tirar o page. Olha lá, page requerido não está lá. E page size requerido não está lá. E aí,
+
+24
+00:10:01.120 --> 00:10:28.740
+Funcionou. Items e Total Items, tudo bonitinho quando manda o figurino. Não tem, pessoal, como retornar resultado agora, porque o nosso consumer não está ainda codificado, onde ele recebe o evento sincronamente para registrar o histórico e salvar no bank, e depois nós vemos aqui no endpoint. Vamos fazer o seguinte. Próxima aula, vamos criar esse consumer, voltar aqui nesse Insomnia e testar ali e visualizar o histórico do Nataleto. Tudo bem, pessoal? Obrigado, te vejo na próxima aula.
+

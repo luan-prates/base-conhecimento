@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.160
+Bom, até aqui tudo que a gente fez funciona super bem,
+
+2
+00:00:04.220 --> 00:00:10.540
+a gente já sabe fazer o deploy, a gente já sabe deixar o nosso deploy automatizado,
+
+3
+00:00:10.540 --> 00:00:16.280
+o nosso ambiente sempre trazendo para ele ficar sempre estável,
+
+4
+00:00:16.340 --> 00:00:20.220
+mas chega uma hora que isso alcança um limite,
+
+5
+00:00:20.400 --> 00:00:25.100
+geralmente nas nossas produções. nas nossas aplicações corporativas,
+
+6
+00:00:25.260 --> 00:00:27.120
+a gente tem mais de um ambiente rodando.
+
+7
+00:00:27.240 --> 00:00:29.420
+Então a gente tem pelo menos um ambiente
+
+8
+00:00:29.420 --> 00:00:32.380
+de homologação staging e o ambiente produtivo,
+
+9
+00:00:32.440 --> 00:00:33.780
+que é a vida real.
+
+10
+00:00:34.340 --> 00:00:36.580
+Bom, e nesses casos o que acontece?
+
+11
+00:00:36.860 --> 00:00:40.780
+Se a gente tiver que utilizar um arquivo para configurar em cada ambiente,
+
+12
+00:00:41.020 --> 00:00:45.480
+a gente acaba tendo um problema, porque cada ambiente tem uma demanda,
+
+13
+00:00:45.480 --> 00:00:49.840
+tem uma configuração, e se a gente depende de configurar cada um desses,
+
+14
+00:00:50.200 --> 00:00:52.680
+só as coisas que são modificadas,
+
+15
+00:00:53.050 --> 00:00:55.630
+a gente acaba correndo o risco de às vezes
+
+16
+00:00:55.630 --> 00:01:00.910
+colocar configurações de produção que precisavam estar em produção,
+
+17
+00:01:01.170 --> 00:01:03.410
+mas com as configurações de homologação.
+
+18
+00:01:03.550 --> 00:01:06.330
+E aí a gente pode errar a capacidade dos nossos recursos,
+
+19
+00:01:06.670 --> 00:01:09.910
+afetando assim a qualidade da nossa aplicação.
+
+20
+00:01:10.710 --> 00:01:16.530
+Bom, e para esses casos, para evitar esses problemas, é que tem o Customize.
+
+21
+00:01:16.650 --> 00:01:22.510
+O Customize é uma ferramenta nativa baseada para gerenciar os Kubernetes.
+
+22
+00:01:23.140 --> 00:01:28.040
+Ou seja, que ela já conversa muito bem com o Argo e ela tem um objetivo simples.
+
+23
+00:01:28.640 --> 00:01:33.900
+Ela cria uma base comum e overlays por ambiente. O que isso quer dizer?
+
+24
+00:01:34.080 --> 00:01:37.280
+Bom, isso quer dizer que ela tem um arquivo base,
+
+25
+00:01:37.480 --> 00:01:42.600
+onde tem todas as configurações que são imutáveis. Então, por exemplo,
+
+26
+00:01:42.780 --> 00:01:47.720
+o nome da aplicação, geralmente a gente utiliza o mesmo em todos os ambientes.
+
+27
+00:01:47.860 --> 00:01:50.260
+Então a gente não precisa ficar alterando isso.
+
+28
+00:01:50.710 --> 00:01:53.310
+Então, as informações que não precisam alterar,
+
+29
+00:01:53.310 --> 00:01:58.170
+elas ficam nessa base, que é um valor comum para todos os ambientes. Agora,
+
+30
+00:01:58.370 --> 00:02:02.530
+informações sobre quanto de memória o nosso cluster precisa ter,
+
+31
+00:02:02.710 --> 00:02:05.310
+quantas pods precisam estar rodando,
+
+32
+00:02:05.450 --> 00:02:09.550
+tudo isso a gente vai colocar em cada overlay por cada ambiente.
+
+33
+00:02:10.010 --> 00:02:14.720
+Ou seja, cada overlay só descreve,
+
+34
+00:02:14.740 --> 00:02:18.100
+só muda o que tem no ambiente dele respectivo.
+
+35
+00:02:18.160 --> 00:02:22.070
+Ou seja, a gente não precisa ficar reescrevendo. todo o nosso arquivo,
+
+36
+00:02:22.130 --> 00:02:23.150
+todo o manifesto.
+
+37
+00:02:23.190 --> 00:02:27.050
+A gente só muda aquilo que realmente precisa ser modificado em cada ambiente.
+
+38
+00:02:27.290 --> 00:02:30.450
+A gente só muda as particularidades de cada ambiente.
+
+39
+00:02:30.910 --> 00:02:37.290
+Bom, e outro benefício é que o Argo já entende o Customizer nativamente,
+
+40
+00:02:37.590 --> 00:02:40.790
+porque ele já é baseado em Kubernetes. Então,
+
+41
+00:02:40.890 --> 00:02:44.390
+é uma ferramenta que já roda nele. Bom,
+
+42
+00:02:44.490 --> 00:02:48.170
+e essa configuração já vem embutida dentro do nosso Argo CD.
+
+43
+00:02:48.370 --> 00:02:50.010
+Então, ele já roda nativamente.
+
+44
+00:02:50.750 --> 00:02:54.830
+Dentro da nossa ferramenta. E a estrutura do nosso Customize.
+
+45
+00:02:54.950 --> 00:02:56.550
+Ela modifica um pouquinho.
+
+46
+00:02:56.830 --> 00:03:00.770
+Como está lá os nossos arquivos de configuração. A gente agora.
+
+47
+00:03:00.850 --> 00:03:03.810
+Em vez de ter direto lá a nossa pasta Manifest.
+
+48
+00:03:03.910 --> 00:03:08.410
+A gente vai criar mais dois diretórios. Um diretório. É o diretório base.
+
+49
+00:03:08.710 --> 00:03:11.930
+Nesse diretório. A gente vai ter os principais arquivos.
+
+50
+00:03:12.110 --> 00:03:15.410
+Ou os arquivos originais.
+
+51
+00:03:15.430 --> 00:03:19.950
+Ou como o nome da pasta já fala. Os arquivos base.
+
+52
+00:03:20.780 --> 00:03:23.940
+Bom, e aqui está a estrutura do nosso arquivo Customize,
+
+53
+00:03:23.960 --> 00:03:26.420
+né? Então, como que ele vai ser? Bom,
+
+54
+00:03:26.480 --> 00:03:30.200
+a gente vai criar um diretório dentro do nosso pacote Manifest,
+
+55
+00:03:30.200 --> 00:03:31.780
+que vai se chamar Base.
+
+56
+00:03:32.340 --> 00:03:35.740
+Dentro desse arquivo, a gente vai ter o Deployment e o Service.
+
+57
+00:03:36.100 --> 00:03:40.800
+E dentro dele, um novo arquivo também, que chama Customization.
+
+58
+00:03:41.440 --> 00:03:43.720
+Aqui, no Deployment e no Service,
+
+59
+00:03:43.880 --> 00:03:49.460
+eles vão ter as principais configurações do nosso ambiente.
+
+60
+00:03:50.010 --> 00:03:53.170
+Ou seja, tudo aquilo que é comum vai estar dentro deles.
+
+61
+00:03:53.430 --> 00:03:55.030
+Tudo aquilo que não precisa mudar,
+
+62
+00:03:55.210 --> 00:03:58.250
+eles são realmente a base de tudo aquilo que a
+
+63
+00:03:58.250 --> 00:04:01.070
+gente precisa de configuração para o nosso cluster.
+
+64
+00:04:02.440 --> 00:04:06.680
+E nesses nossos arquivos, Deployment e Service, e
+
+65
+00:04:07.350 --> 00:04:12.030
+nesses nossos arquivos, Deployment e Service, eles não têm nada de diferente.
+
+66
+00:04:12.150 --> 00:04:16.660
+Eles têm a parte comum de toda a nossa estrutura.
+
+67
+00:04:16.740 --> 00:04:19.220
+Eles não têm nada específico por ambiente.
+
+68
+00:04:19.980 --> 00:04:25.880
+Mas aí, para essas customizações, para essas particularidades por ambiente,
+
+69
+00:04:26.100 --> 00:04:28.800
+entra o nosso novo arquivo, que é o Customization.
+
+70
+00:04:29.400 --> 00:04:31.240
+Aqui nesse nosso arquivo,
+
+71
+00:04:31.260 --> 00:04:35.540
+é ele que é o coração para gerenciar os
+
+72
+00:04:35.540 --> 00:04:37.980
+diferentes ambientes que a gente vai configurar.
+
+73
+00:04:38.300 --> 00:04:43.680
+E nesse arquivo Customization, ele tem uma propriedade que chama Resources.
+
+74
+00:04:44.240 --> 00:04:48.900
+Dentro dela, a gente vai referenciar o nosso Deployment e o nosso Service. Ou seja,
+
+75
+00:04:49.020 --> 00:04:52.580
+ele é como se fosse um índice para saber tudo aquilo
+
+76
+00:04:52.580 --> 00:04:55.860
+que ele vai ter de manifesto para aplicar nos ambientes.
+
+77
+00:04:56.910 --> 00:05:01.050
+Depois a gente vai criar uma outra pasta, no mesmo nível de Base,
+
+78
+00:05:01.250 --> 00:05:06.290
+que se chama Overlays. Essa Overlays vai ter uma subpasta para cada ambiente.
+
+79
+00:05:06.610 --> 00:05:10.270
+Aqui para o nosso exemplo a gente só vai usar dois, que é o staging e o production.
+

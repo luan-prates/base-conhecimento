@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.900
+Nós vamos montar a nossa estrutura de autorização para que a gente possa implementar os três modelos que nós vamos ver aqui no curso.
+
+2
+00:00:08.060 --> 00:00:15.120
+E a questão é a estratégia de como que a gente vai montar esse ambiente para poder autorizar o usuário.
+
+3
+00:00:15.120 --> 00:00:22.860
+Então, num primeiro cenário, eu poderia fazer o login na aplicação.
+
+4
+00:00:49.760 --> 00:00:56.300
+fazer o login na aplicação, e uma vez que eu tenho o JWT e o JWT tem informações dentro dele, na hora token for retornado aqui para a aplicação novamente
+
+5
+00:00:56.300 --> 00:00:58.240
+então eu tenho já
+
+6
+00:00:58.240 --> 00:01:02.220
+o VLTWT com as informações de autorização no payload
+
+7
+00:01:02.220 --> 00:01:32.260
+e a aplicação pode confiar nessas informações. Essa aqui seria uma estratégia. Então, no login, eu teria que montar a estrutura de autorização. E aí nós podemos pensar num modelo parecido conforme nós fizemos nas últimas aulas.
+
+8
+00:01:33.260 --> 00:01:41.220
+Eu acabei mostrando aqui uma espécie de mapa das permissões.
+
+9
+00:01:44.220 --> 00:01:53.980
+Eu tenho as roles e as permissões, então vou colocando aqui,
+
+10
+00:01:53.980 --> 00:02:09.620
+tenho o student também, aí o student poderia ver o curso, e claro que aqui no caso ele tem que só ver o curso que é relativo a ele,
+
+11
+00:02:09.620 --> 00:02:18.740
+não precisaria de uma permissão para ver vários cursos, porque eu já consigo fazer a consulta facilmente com o banco de dados somente utilizando o ID dele,
+
+12
+00:02:25.860 --> 00:02:30.520
+um mapa desse, mas claro que no ambiente mais complexo, somente esse mapa não vai satisfazer
+
+13
+00:02:30.520 --> 00:02:33.980
+porque quando eu estou trabalhando com essas permissões
+
+14
+00:02:33.980 --> 00:02:38.220
+nós podemos ter a permissão
+
+15
+00:02:38.220 --> 00:02:41.320
+ou eu posso não ter também
+
+16
+00:02:41.320 --> 00:02:51.160
+para enfatizar, porque quando você vai criando ali a tabela papéis de usuário com as permissões,
+
+17
+00:02:51.760 --> 00:02:56.600
+a gente fala muito brincando que às vezes você pode ter, mas você não tem na verdade.
+
+18
+00:02:57.400 --> 00:03:05.020
+Então, tem que se tomar muito cuidado na hora de estabelecer as permissões de cada papel
+
+19
+00:03:05.020 --> 00:03:09.140
+para que, de fato, a gente não tenha brechas de segurança.
+
+20
+00:03:09.980 --> 00:03:15.520
+Então, muitas vezes, não é só listar as permissões que a Role tem,
+
+21
+00:03:15.620 --> 00:03:17.320
+mas criar aqui alguma forma,
+
+22
+00:03:17.920 --> 00:03:22.440
+a gente colocar que uma permissão é negada em todos os sentidos.
+
+23
+00:03:22.440 --> 00:03:27.860
+Porque, às vezes, a gente pode não estar trabalhando de forma tão linear, assim
+
+24
+00:03:27.860 --> 00:03:32.280
+ah, create course, posso ter permissões que abrangem mais
+
+25
+00:03:32.280 --> 00:03:35.980
+funcionalidades ao mesmo tempo
+
+26
+00:03:35.980 --> 00:03:39.760
+mas então eu tenho essa estrutura
+
+27
+00:03:39.760 --> 00:03:43.220
+e aí essa estrutura, ela pode estar no código
+
+28
+00:03:43.220 --> 00:03:48.820
+como ela pode vir do banco de dados.
+
+29
+00:03:53.920 --> 00:04:04.120
+Porque às vezes eu tenho algo dinâmico, então, fez ali o login, eu poderia fazer a consulta,
+
+30
+00:04:06.260 --> 00:04:06.620
+fez ali o login, eu poderia fazer a consulta, montar, jogar no JWT,
+
+31
+00:04:10.760 --> 00:04:10.840
+e a partir do JWT eu reusaria toda a requisição que está chegando,
+
+32
+00:04:15.980 --> 00:04:16.260
+eu já uso aquela instrução que está no payload para poder autorizar o usuário ou não.
+
+33
+00:04:20.960 --> 00:04:33.880
+Eu posso confiar no JWT justamente por tudo que a gente já viu aqui até o momento. Mas dependendo da complexidade das regras, o JWT pode ficar muito grande, isso também é algo que a gente já tem que entender
+
+34
+00:04:33.880 --> 00:04:45.300
+que é muito possível e colocar talvez regras demais pode tornar ele inviável, porque a gente transita ele o tempo inteiro na chamada HTTP.
+
+35
+00:04:46.240 --> 00:04:50.380
+E acredite, isso pode causar problemas de latência na comunicação,
+
+36
+00:04:50.380 --> 00:04:55.220
+porque você está aumentando os dados trafegados da requisição e também de resposta.
+
+37
+00:04:55.980 --> 00:04:59.240
+Então, muitas vezes eu posso, em toda chamada também,
+
+38
+00:04:59.800 --> 00:05:05.320
+eu vou lá e me recorro ao banco de dados para poder pegar todas as informações,
+
+39
+00:05:05.560 --> 00:05:10.100
+ou às vezes não só pegar todas, eu posso pegar algumas informações parciais,
+
+40
+00:05:10.200 --> 00:05:14.020
+a gente vai olhar depois isso com a CL, mas aí eu monto a minha estrutura,
+
+41
+00:05:15.240 --> 00:05:17.960
+parte que está no código, parte que está no banco de dados,
+
+42
+00:05:18.700 --> 00:05:22.200
+e usaria ali para poder fazer o ALF do usuário.
+
+43
+00:05:24.200 --> 00:05:32.300
+E também essa consulta em toda requisição no banco de dados, ela pode onerar o sistema que a gente está fazendo aqui,
+
+44
+00:05:33.680 --> 00:05:42.760
+input e output. Eu poderia trabalhar com cache. Aí tem várias abordagens que eu poderia trabalhar.
+
+45
+00:05:42.760 --> 00:05:44.780
+abordagens que eu poderia trabalhar.
+
+46
+00:05:46.640 --> 00:05:51.220
+Poderia usar um Redis, poderia usar cache em memória, mas aí eu tenho que tomar cuidado, porque
+
+47
+00:05:51.220 --> 00:05:55.680
+se eu vou criando cache da autorização do usuário para cada usuário
+
+48
+00:05:55.680 --> 00:05:58.320
+que está autenticado no momento,
+
+49
+00:05:59.180 --> 00:06:03.500
+se eu tiver uma base enorme de usuários, poxa, eu teria que ter um cache muito grande.
+
+50
+00:06:03.680 --> 00:06:06.520
+Aí tem abordagens de cache,
+
+51
+00:06:07.340 --> 00:06:25.660
+a gente poderia usar um LRU, que é os mais ativos recentes, vamos supor que a gente crie ali já algo limitado, isso aqui não pode ser limitado, mas se eu chego naquele limite ali,
+
+52
+00:06:26.480 --> 00:06:34.420
+os últimos acessados que vão continuar e os mais antigos,
+
+53
+00:06:34.740 --> 00:06:39.040
+determinando o tempo que a gente quiser, eles vão sendo apagados
+
+54
+00:06:39.040 --> 00:06:44.060
+e outros vão sendo colocados no lugar, então esses próximos aí que foram apagados,
+
+55
+00:06:44.160 --> 00:06:47.840
+ah, o usuário fez um novo acesso, ele remonta, coloca no cache, os antigos são, enfim
+
+56
+00:06:47.840 --> 00:06:52.040
+a gente poderia usar algumas estratégias de
+
+57
+00:06:52.040 --> 00:06:56.360
+cache para que não onerem a nossa chamada
+
+58
+00:06:56.360 --> 00:06:59.920
+HTTP, que nós temos que ter uma resposta rápida, então
+
+59
+00:06:59.920 --> 00:07:03.500
+nós temos que ficar ligado nessas estratégias, nós vamos utilizar
+
+60
+00:07:03.500 --> 00:07:06.460
+na próxima aula uma biblioteca
+
+61
+00:07:06.460 --> 00:07:09.160
+que vai nos ajudar a fazer toda essa montagem
+
+62
+00:07:09.160 --> 00:07:12.420
+e a gente vai conversando sobre toda essa abordagem.
+

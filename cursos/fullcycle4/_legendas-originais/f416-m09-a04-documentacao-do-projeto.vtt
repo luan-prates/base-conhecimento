@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:22.220
+Olá pessoal, seja bem-vindo a mais uma aula. Nessa aula nós vamos falar de documentação, né? Vamos aqui navegar nessa paixinha Documentation e vamos entender o que é o nosso projeto, beleza? Primeiro aqui nós vamos falar da arquitetura geral de nosso projeto, ok? Vamos aqui ter o nosso Insomnia fazendo o papel de uma aplicação
+
+2
+00:00:22.680 --> 00:00:49.460
+web, mobile, desktop, que vai consumir os nossos endpoints. Nossos endpoints, por sua vez, vão estar expostos através de um API Gateway. Lembra da importância do API Gateway que nós vimos nos nossos módulos passados? O que esse API Gateway vai fazer? Ele vai receber a requisição, uma determinada URL. Ele vai requerer aquele token de authorization, que é um token gerado através de nosso key clock.
+
+3
+00:00:50.220 --> 00:01:14.160
+o usuário se identificando através daquele token assinado, ele vai validar no que coloca aquele token. Esse token é válido? Esse token está tudo certinho com ele? Tá. Então, ele vai abrir aquele token, vai entender ali o client do token, vai criar dois headers novos, lembra desses headers de ex-tenant ID e ex-user ID, baseado nos dados daquele token, né?
+
+4
+00:01:14.500 --> 00:01:43.780
+e vai redirecionar essa chamada para o nosso serviço back-end. Beleza? Por sua vez, o nosso serviço back-end vai estar se comunicando com o nosso local stack, que vai estar ali, o nosso emulador da cloud, da AWS, e ele vai estar utilizando o SMS e o SQS como broker de mensageria. Ele também vai se comunicar com o banco de dados postos, que vai ali ser o nosso repositório de dados. E também vamos ter ligado o nosso serviço Open Element Collector, que vai estar coletando as métricas
+
+5
+00:01:44.170 --> 00:02:09.450
+de nossa aplicação e vai estar enviando para o Prometheus Grafana e o Jaeger. Nós vamos entrar em detalhes do Jaeger, vocês vão ver como é bem legalzinho. A gente vai pegar todo o tracing de nossas chamadas, tá bom, pessoal? Então, essa é a arquitetura geral do nosso sistema. No segundo arquivo aqui, nós falamos ali do padrão arquitetural que nós vamos utilizar. Então, esse daqui é bem bacana, tá, pessoal? A camada core.
+
+6
+00:02:10.980 --> 00:02:22.540
+Essa camadinha é a camada núcleo de nosso sistema. Ela serve como base para qualquer outra camada de nosso sistema. Se você observar aqui, eu tenho configurações.
+
+7
+00:02:23.280 --> 00:02:44.120
+que os compartilhados, aquele famigerado Útils, que gera aquela cursinha no Dev de colocar mais coisas lá dentro. Então, vamos chamar de Shared, de compartilhado para dar uma ideia e segurar o ímpeto de a gente colocar coisa no Útils. Beleza, pessoal? O Shared entenda ali como um primo do Útils e configura as configurações do nosso projeto.
+
+8
+00:02:44.120 --> 00:03:09.220
+A camada de aplicação, entenda que é a porta de entrada da aplicação, é o que a tua aplicação faz, é a razão de viver dela. Então, vamos ter na nossa aplicação o Kiwi Consumers, que vai estar consumindo as mensagens que vão estar indo para o nosso SQS, como também vamos dispor de controladores Rash, que vai estar ali servindo os endpoints para o nosso API Client, no caso, Insomnia Consumir.
+
+9
+00:03:09.860 --> 00:03:38.430
+Esses carinhas, eles consomem ali, eles fazem uma ligação com a camada de domínio, que é o domínio de nossa aplicação, onde vão ter os casos de uso. Cada caso de uso, ele tem a sua regra específica e não deve chamar outro caso de uso. Entende? Então, eu vou dar um exemplo. Eu vou ter ali um create task. Ele vai ter concentrado naquele caso de uso todas as regras, todo o fluxo de criação de uma tarefa.
+
+10
+00:03:39.360 --> 00:03:50.750
+Por sua vez, esse caso de uso aqui, ele conhece, na camada de infraestrutura, quais são os recursos de infraestrutura que ele precisa consumir para executar o caso de uso.
+
+11
+00:03:51.300 --> 00:04:14.120
+Todo mundo tem ali os repositórios que estão ligados ao banco de dados, um DB repository. Todo mundo tem storage ali para se comunicar com arquivos, com S3 e etc. Gateways, ou seja, API gateways externas, se a gente precisar em algum momento, no nosso caso, chamar uma API externa. E producers, se eu precisar enviar uma mensagem num tópico para algum outro sistema ou eu mesmo consumir. Beleza?
+
+12
+00:04:14.300 --> 00:04:35.130
+E aqui ainda falando na camada de domínio, que é a camada principal, não tem nossos modelos, eles podem ser ricos ou anêmicos. Modelagem de dados, pode ser uma projeção do banco, pode ser uma resposta HTTP, um request HTTP. Enumerados, por exemplo, status, done, to do e etc., e as exceções no nosso sistema.
+
+13
+00:04:35.130 --> 00:04:52.340
+Ela também faz parte da nossa camada de domínio. Pode ser as seções de infraestrutura, a qual eu posso consumir e me dar uma exceção, ou eu também posso subir uma exceção de regra de negócio. Então, essa arquitetura vai ser o nosso padrão arquitetural. Ela é baseada numa versão do Simple Clean Architecture. Tá, pessoal?
+
+14
+00:04:52.340 --> 00:05:21.790
+Muito utilizado. Eu utilizo esse padrão há bastante tempo. Utilizo ele também. Implementei ele em outras empresas grandes e foi só sucesso. É um padrão enxuto. É um padrão funcional onde você consegue enxergar cada etapa de sua aplicação. Se eu estou pensando em controla do REST, até para criar os testes é bem mais fácil. Se eu for criar o teste de controle, estou pensando em controle, estou pensando em request, estou pensando em status code, em response. Se eu for testar use case, estou pensando em regras de negócio. Se eu for testar um repository, estou pensando
+
+15
+00:05:22.010 --> 00:05:47.930
+e como é que aquela consulta vai ser feita, quais são os dados que vão ser retornados. É bem legal. Tá bom, pessoal? Vamos seguir aqui. E aqui nós vamos ter o C4 de nossa aplicação, tá? Então vamos ter ali a nossa aplicação chamada de TaskFlow, tá bom? Dentro desse TaskFlow, vamos abrir o capô dele. O que tem dentro? Nós vamos ter ali um microservice chamado TaskFlow Service, criado em Go, e se comunica com o banco de dados, tá?
+
+16
+00:05:48.580 --> 00:06:15.160
+teria ali uma aplicação back-office qualquer, seria uma aplicação Vue, por exemplo, que se comunica ali através de chamadas de HTTP nesse serviço, e esse serviço também se comunica ali com o nosso message broker, neste caso aqui, o SNSQS do LocoStack, tá bom? Se eu clicar aqui, dentro daqui, ele me direciona para dentro dos componentes. Quais são os componentes que a gente tem dentro desse meu microserviço? Nós temos ali o Tasker, que é um controller,
+
+17
+00:06:15.790 --> 00:06:39.130
+Nós vamos ter um consumidor, que eu vou explicar a vocês com mais detalhes de histórico, todos os nossos casos de uso, o nosso repositório de banco de dados, e também vamos mandar uma mensagenzinha de um tópico, vai ficar bem bacana vocês entenderem esse fluxo. Seguindo aqui, nós vamos ter ali o DR do nosso banco, vamos ter duas tabelas, uma delas chamada task, vamos armazenar as nossas tarefas,
+
+18
+00:06:39.310 --> 00:07:08.150
+E vamos ter ali uma tabela histórica, que vai manter o histórico de o que aconteceu com aquela tarefa. A tarefa foi criada, a tarefa foi atualizada, a tarefa mudou de status. Então, vai ser bem legal. Nós temos essa referência aqui. E observem que nós temos aqui o Tenant Editor. Aqui é o identificador da empresa. Nós vamos ver isso nas migrations, tá bom? E aí, uma coisa legal do C4 é que nas camadas mais baixas, eu consigo entrar no nível 4
+
+19
+00:07:09.580 --> 00:07:28.970
+no detalhe da minha implementação. E o desenvolvedor que vai pegar, ele consegue entender todo o fluxo, mas não olhar para este documento aqui. Então, por exemplo, o fluxo de atualização de status da tabla. Quais são os modelos e os NNUs que estão envolvidos? Como é que vai ser o meu endpoint? Então, eu tenho aqui um patch.
+
+20
+00:07:29.400 --> 00:07:58.470
+e eu tenho ali a URI, o URL dele, qual vai ser os patch params, como é que vai ser o request body, qual vai ser os possíveis status codes e o cenário, e nós temos aqui toda a regra de negócio escrita. Olha, gente, que legal, né? Imagine você investir aqui, sei lá, 30 minutos para fazer um desenho desse, no máximo. Quem tem prática, vamos aqui, você que não tem prática, vai começar a fazer, leva uma hora. Vamos dizer assim, sendo bem exagerado, tá?
+
+21
+00:07:59.590 --> 00:08:21.370
+Essa documentação vai ficar viva, ela vai ficar como histórico também para você e vai facilitar o desenvolvimento. Tá bom? Então eu tenho aqui todos os nossos use cases, todas as nossas regras de negócio para cada cenário que nós vamos implementar. Vamos entrar no detalhe na hora que a gente for implementar ali os use cases. Tá bom, pessoal?
+
+22
+00:08:22.150 --> 00:08:43.410
+Beleza, galera? Espero que você tenha visto e entendido a documentação. Nós usamos o padrão arquitetural Simple Architecture, mostramos como é que vai funcionar o esquema, a arquitetura geral de nossa aplicação, e utilizamos o C4 Model para detalhar como é que vai ser o comportamento de nosso serviço. Beleza? Te vejo na próxima aula.
+

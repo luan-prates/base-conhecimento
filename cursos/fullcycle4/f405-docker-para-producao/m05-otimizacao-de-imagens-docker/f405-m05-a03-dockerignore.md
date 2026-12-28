@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker para produção"
+modulo: "Otimização de imagens docker"
+aula: 3
+titulo: "dockerignore"
+duracao: "10:24"
+status: transcrita
+conteudo_id: 16633
+video_id: "1eab7080-05b9-4396-84ef-acb62f7750b1"
+temas: []
+---
+
+# dockerignore
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker para produção](../f405-docker-para-producao.md) › [Otimização de imagens docker](f405-m05-otimizacao-de-imagens-docker.md)
+
+← [docker init](../m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md) · [Introdução a análise de imagens e debugging](../m05-otimizacao-de-imagens-docker/f405-m05-a04-introducao-a-analise-de-imagens-e-debugging.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula nós vamos falar sobre o dockerignore, que é aquele arquivo que nós colocamos junto com o dockerfile para poder ignorar arquivos e pastas para que eles não sejam copiados para o ambiente ali do build da imagem. Isso é algo crucial, porque evitar copiar o que é desnecessário vai fazer a imagem ficar menor, evitar que tenha comportamentos estranhos, porque às vezes eu posso estar copiando a pasta de bibliotecas da minha aplicação, E até mesmo evitar vazamento de dados, porque eu posso estar copiando arquivos sensíveis ou passas sensíveis. Essa imagem vai estar acessível por outras pessoas, pronto. Esses arquivos estão expostos e aí um monte de outras coisas lamentáveis podem acontecer. Na última aula nós criamos esse docker ignore. Com o docker init vimos que ele já acrescenta aqui arquivos base, muitos lixos de ferramentas locais e de IDE que é muito importante inclusive até o próprio git que muitas vezes nós esquecemos o git se você não coloca isso aqui ele vai acrescentar o git junto com a imagem, imagina que você tem um repositório longevo com git, essa pasta muito grande, é só questão de exposição, você vai ter muitos bytes inclusos afetando totalmente o processo de entrega do seu software. Então nós devemos sempre, faça isso logo de cara, coloque um docker ignore quando você estiver trabalhando, independente do ambiente, mas produção é extremamente necessário, tá?
+
+**[01:41]** Ele utiliza a mesma sintaxe do docker ignore que nós estamos acostumados, por exemplo aqui no projeto eu tenho esse .history aqui que está uma pasta de uma extensão do VS Code que eu fico fazendo um backup dos arquivos que são feitos, fácil para qualquer projeto, já me ajudou bastante. Então não é difícil de entender o que está acontecendo. Se você coloca aqui um file .extensão ele vai ignorar aquele arquivo ou se você colocar a pasta, mas o arquivo ele ignora. A gente vê aqui que ele já usa um padrão de match mais profundo justamente para poder ignorar uma coisa em qualquer nível de pasta que seja. Então esse duplo asterisco aqui significa que ele vai ignorar o que eu colocar depois em qualquer subnível de pasta ou até no primeiro nível tá então por exemplo quando eu coloco asterisco asterisco barra ponto env se eu tiver um env aqui na raiz vai ser ignorado se nessa pasta.ignore também vai ser ignorado obviamente eu vou dar o docker build daqui né em qualquer nível que seja então muitas vezes a gente até coloca é apenas um env dessa forma mas colocar assim acaba tendo uma abrangência muito maior nós temos aqui uma expressão regular que é muito utilizado com esse asterisco no caso aqui para esses arquivos jfm então eu estou ignorando qualquer arquivo jfm em qualquer diretório que eu tenha dentro do meu projeto. Nós temos muitas formas de descrever essa situação, até mesmo o próprio dockerfile Ignore dockerfiles, dockercomposes, tudo isso é copiado quando você faz um copy.
+
+**[03:40]** Se sua imagem tem isso, tem que tomar muito cuidado para o que vai. A pasta.vscode, qualquer coisa, aquela coisa mais inocente do seu projeto deveria estar aqui. Mas também nós conseguimos fazer certas expressões. Isso funciona no gitignore também. Vamos supor que eu queira ignorar todos os logs que eu tenho dentro da minha aplicação. Então eu poderia colocar barra barra barra ou melhor asterisco asterisco barra asterisco ponto log então estou ignorando todos os logs mas tem um log por qualquer motivo que eu quero acrescentar isso aqui é apenas um exemplo didático então como eu já ignorei todos os logs eu posso usar a exclamação para poder fazer um negativo e falar que eu em logs barra applog não é para ser ignorado tá então vamos fazer aqui a inclusão de um logs com dois arquivos, um applog e um excludeLog, não precisamos de nenhum conteúdo dentro e agora eu vou entrar aqui na pasta do meu dockerignore, nós vamos fazer um build.x, build-t, ponto. Já está de bom tamanho. Vamos ver o que vai ter na imagem final. Aí eu vou rodar essa imagem com o dockerun, pedindo sh no final. Cuidado que essa imagem que nós estamos utilizando aqui do dockerinit, que é derivada de um alpine, ela não tem bashing. Então, tem que ser com sh. Vamos fazer um ls
+
+**[05:34]** Tá ali a minha pasta de logs e tá ali o meu applog Então eu consegui fazer essa exclusão apesar de todos os logs estarem marcados para não serem incluídos Então nós temos essa variação Eu vou deixar na verdade aqui como referência, fica registrado aqui na aula. Nós temos essa parte aqui do Dockerfile com sintaxe e outras coisas relevantes se vocês quiserem dar uma olhada sobre, tá? Agora vamos falar sobre a separação de ambiente. Apesar de estarmos focados em produção, é importante entender que essa organização de docker ignore, ela também contempla multi-ambiente, assim como nós podemos ter docker files multi-ambiente. Quando a gente roda um docker build x build, colocando ponto, ele vai procurar o docker file, então ele procura o docker ignore exatamente dessa forma, mas nós podemos nomear o dockerignore de outras formas para ter múltiplos dockerignores para satisfazer o ignorar de vários ambientes, porque muitas vezes nós temos aqui um dockerfile com outro nome, tem vários padrões, mas nós podemos ter aqui um dockerfile de dev e um dockerfile de produção vamos colocar esse aqui seria mais pra produção vou retirar toda essa parte daqui o de produção deixa o original que estava antes então se eu usar esse docker ignore da forma que ele está fazendo aqui um "-f",
+
+**[07:40]** Ele vai até pegar o dockerignore, porque ele vai tentar encontrar ele por padrão. Ele vai usar para os dois casos. Mas eu posso fazer uma separação entre eles desde que o prefixo do dockerignore seja igual ao nome do meu dockerfile. Aí você escolhe como fazer. Se você ver que realmente precisa dessa separação, então olha só o que nós podemos fazer aqui. Nós podemos criar um dockerfile dev e dockerfile prod. Então na hora que ele vai fazer a execução, ele vê o nome do dockerfile e tenta ver se tem um dockerignore igual. Dá até pra gente poder fazer aqui um teste. Do dockerfile de dev, por exemplo, não tem essa parte aqui. Aí dá pra poder brincar. Aqui com "-t test-f dockerfile.dev".
+
+**[08:58]** pronto, então agora vamos executar aqui com sh e vamos fazer aqui um ls ou melhor, isso aqui não vai dar certo porque tem que ter um copy, né copy, ponto, ponto nós vamos ver aqui a pasta ele copiou os arquivos cadê logs que eu não vi ainda Acho que eu tô ruim de vista. Ah, tá aqui em cima. Deixa eu olhar daqui pra cima. Tá vendo? Ele copiou os dois. Agora, se eu mudo pra Prod... Aí nós temos menos arquivos, tá? Eu não tinha colocado o arqd no outro.
+
+**[10:04]** Então, aqui só tem o applog, tá vendo? Então, nós podemos fazer essa separação se ela fizer sentido, né? Mas muitas vezes, um próprio docker ignore já é suficiente. Aí você escolhe de acordo com o seu ambiente, mas o docker ignore é algo essencial para que nós otimizemos as nossas imagens.
+
+---
+
+← [docker init](../m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md) · [Introdução a análise de imagens e debugging](../m05-otimizacao-de-imagens-docker/f405-m05-a04-introducao-a-analise-de-imagens-e-debugging.md) →

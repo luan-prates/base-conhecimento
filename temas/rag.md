@@ -73,3 +73,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Agentes de IA na Prática LangChain + LangGraph e Google ADK + RAG](../cursos/fullcycle/fc02-bonus-mba/m20-imersao-ia-for-devs-1/fc02-m20-a03-agentes-de-ia-na-pratica-langchain-langgraph-e.md) — Bônus MBA, 3:59:08, 57 menções
 
 Mais 30 aulas: use a busca.
+
+## Full Cycle 4.0 — 1 aulas
+
+**Comece por estas:**
+
+- [Offset Tracking - Teoria](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a14-offset-tracking-teoria.md) — RabbitMQ, 17:13, 5 menções

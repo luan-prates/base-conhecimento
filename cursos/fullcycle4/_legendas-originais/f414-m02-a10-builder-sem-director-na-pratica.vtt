@@ -1,0 +1,1418 @@
+WEBVTT
+
+1
+00:00:00.860 --> 00:00:03.120
+Bom, pessoal, como é que eu falei no vídeo anterior,
+
+2
+00:00:03.580 --> 00:00:07.060
+vamos entender, então, como é que funciona o nosso padrão Builder.
+
+3
+00:00:07.700 --> 00:00:10.380
+Primeiramente, eu vou pegar uma versão mais simplificada,
+
+4
+00:00:10.780 --> 00:00:12.880
+que é sem o Director, tá?
+
+5
+00:00:13.100 --> 00:00:15.760
+E, normalmente, você vai perceber que, no dia a dia,
+
+6
+00:00:15.900 --> 00:00:19.540
+você vai ver a maioria das pessoas usando ele sem esse componente,
+
+7
+00:00:19.820 --> 00:00:23.940
+e você vai entender, até que faz sentido, muitas vezes, você não utilizá-lo, tá?
+
+8
+00:00:28.400 --> 00:00:28.900
+Mas, de forma geral, de forma mais estrita, se a gente for seguir o Gang of Four,
+
+9
+00:00:31.840 --> 00:00:32.180
+normalmente esse director, ele realmente existe, tá?
+
+10
+00:00:35.220 --> 00:00:35.760
+Então vamos entender essa nossa organização aqui.
+
+11
+00:00:38.900 --> 00:00:39.500
+Então, primeiramente, vamos falar das nossas interfaces.
+
+12
+00:00:40.920 --> 00:00:40.980
+Se você olhar aqui, tá?
+
+13
+00:00:44.520 --> 00:00:46.160
+Eu tenho uma interface de endereço, método de pagamento e etc, mas a que importa
+
+14
+00:00:46.160 --> 00:00:47.480
+aqui pra mim realmente
+
+15
+00:00:47.480 --> 00:00:49.880
+é esse meu order checkout builder,
+
+16
+00:00:50.180 --> 00:00:51.860
+tá? Então, ele tem alguns
+
+17
+00:00:51.860 --> 00:00:53.940
+métodos que pra mim, né, nesse
+
+18
+00:00:53.940 --> 00:00:55.580
+contexto, eles são importantes.
+
+19
+00:00:56.240 --> 00:00:58.060
+Um método, normalmente ele é bem comum
+
+20
+00:00:58.060 --> 00:00:59.640
+de existir, é chamado de reset,
+
+21
+00:00:59.920 --> 00:01:01.880
+onde quando a gente tem um builder, a gente quer
+
+22
+00:01:01.880 --> 00:01:05.040
+zerar todo o estado pra gente começar a reconstruir o objeto novamente.
+
+23
+00:01:05.800 --> 00:01:10.080
+A gente tem um outro item aqui, nesse caso, por conta de checkout,
+
+24
+00:01:10.080 --> 00:01:12.560
+que é setar o order ID.
+
+25
+00:01:12.900 --> 00:01:14.620
+É basicamente um setter, legal?
+
+26
+00:01:15.240 --> 00:01:17.860
+Outro método que a gente tem é add item,
+
+27
+00:01:18.060 --> 00:01:21.300
+onde eu vou poder adicionar itens no meu checkout.
+
+28
+00:01:21.660 --> 00:01:25.640
+Ou seja, para eu fazer o pagamento, eu tenho que saber quais são os itens que eu vou ter que adicionar.
+
+29
+00:01:25.980 --> 00:01:26.980
+Então, tem o nome do item,
+
+30
+00:01:27.020 --> 00:01:29.240
+o preço e a quantidade do item aqui para mim.
+
+31
+00:01:29.980 --> 00:01:32.980
+Eu tenho, para eu setar o e-mail do cliente,
+
+32
+00:01:33.240 --> 00:01:35.280
+eu tenho o shipping address,
+
+33
+00:01:35.680 --> 00:01:37.780
+eu tenho um método chamado construct,
+
+34
+00:01:38.420 --> 00:01:40.860
+ou a gente pode chamar esse método de build.
+
+35
+00:01:41.080 --> 00:01:46.080
+Muitas vezes a gente encontra esse nome sendo chamado de build, que é um método que no final
+
+36
+00:01:46.080 --> 00:01:48.020
+das contas, que vai gerar
+
+37
+00:01:48.020 --> 00:01:49.260
+o meu produto final.
+
+38
+00:01:50.300 --> 00:01:51.960
+Tá? Mas, quando ele
+
+39
+00:01:51.960 --> 00:01:54.120
+gera o produto final, não é ele
+
+40
+00:01:54.120 --> 00:01:55.940
+que retorna, ele
+
+41
+00:01:55.940 --> 00:01:58.120
+apenas aplica todas
+
+42
+00:01:58.120 --> 00:01:59.820
+as configurações que a gente
+
+43
+00:01:59.820 --> 00:02:01.820
+passou pro nosso builder, tá?
+
+44
+00:02:02.120 --> 00:02:03.820
+Então, se você perceber, esse cara,
+
+45
+00:02:03.960 --> 00:02:06.660
+ele é um void, ele retorna nada para a gente,
+
+46
+00:02:06.760 --> 00:02:10.660
+porque ele apenas aplica as configurações.
+
+47
+00:02:11.440 --> 00:02:14.280
+E eu tenho um outro método chamado de getResult.
+
+48
+00:02:14.660 --> 00:02:16.440
+Esse getResult, se você perceber,
+
+49
+00:02:16.940 --> 00:02:19.180
+ele retorna um orderCheckout.
+
+50
+00:02:19.180 --> 00:02:22.880
+Ou seja, o checkout é a classe nossa
+
+51
+00:02:22.880 --> 00:02:25.340
+onde nós temos realmente a implementação para a gente realizar o pagamento, o checkout é a classe nossa onde nós temos realmente a
+
+52
+00:02:25.340 --> 00:02:27.860
+implementação pra gente realizar
+
+53
+00:02:27.860 --> 00:02:29.500
+o pagamento, o checkout, etc
+
+54
+00:02:29.500 --> 00:02:31.520
+então se você perceber
+
+55
+00:02:31.520 --> 00:02:33.580
+o nosso builder aqui
+
+56
+00:02:33.580 --> 00:02:36.100
+ele tem os métodos
+
+57
+00:02:36.100 --> 00:02:37.740
+necessários para
+
+58
+00:02:37.740 --> 00:02:40.420
+a gente conseguir fazer a implementação
+
+59
+00:02:40.420 --> 00:02:41.400
+concreta
+
+60
+00:02:41.400 --> 00:02:43.120
+uma outra coisa importante
+
+61
+00:02:43.120 --> 00:02:50.440
+aqui eu estou passando diretamente a minha classe concreta de checkout.
+
+62
+00:02:51.080 --> 00:03:01.000
+De forma geral, tá? Aqui em tese você poderia passar uma interface de um checkout para você poder intercambiar esse checkout
+
+63
+00:03:01.000 --> 00:03:06.000
+e não gerar um acoplamento forte. Só uma observação aqui pra você, tá? Então, aqui
+
+64
+00:03:06.000 --> 00:03:08.060
+tem a minha classe de checkout normal, né?
+
+65
+00:03:08.320 --> 00:03:10.100
+Então, onde eu tenho os produtos,
+
+66
+00:03:10.200 --> 00:03:11.880
+o e-mail, o método de pagamento,
+
+67
+00:03:12.300 --> 00:03:13.960
+o endereço que vai ser entregue,
+
+68
+00:03:14.300 --> 00:03:16.120
+ele calcula o total, né?
+
+69
+00:03:16.220 --> 00:03:17.540
+De acordo com a quantidade
+
+70
+00:03:17.540 --> 00:03:20.020
+de itens que eu tenho, e ele
+
+71
+00:03:20.020 --> 00:03:21.560
+pega o resultado, né?
+
+72
+00:03:25.980 --> 00:03:26.060
+Do resumo do checkout, né? Então, é basicamente isso que esse checkout está fazendo,
+
+73
+00:03:27.900 --> 00:03:29.640
+a gente não tem nem o process payment, a ideia não é essa, a ideia é a gente conseguir
+
+74
+00:03:29.640 --> 00:03:32.200
+construir esse objeto de checkout
+
+75
+00:03:32.200 --> 00:03:34.060
+com todas as informações
+
+76
+00:03:34.060 --> 00:03:35.980
+aqui que a gente precisa,
+
+77
+00:03:36.280 --> 00:03:37.960
+beleza? Agora, se
+
+78
+00:03:37.960 --> 00:03:39.520
+você perceber, né,
+
+79
+00:03:39.860 --> 00:03:42.340
+eu tenho algumas coisas importantes
+
+80
+00:03:42.340 --> 00:03:43.740
+aqui, né?
+
+81
+00:03:44.120 --> 00:03:46.740
+Uma vez que eu tenho esses métodos definidos,
+
+82
+00:03:47.220 --> 00:03:49.820
+tem algo que eu não sei se você percebeu,
+
+83
+00:03:50.180 --> 00:03:53.700
+que é o retorno desses métodos.
+
+84
+00:03:53.980 --> 00:03:57.260
+Se você perceber aqui, ele está retornando this,
+
+85
+00:03:57.620 --> 00:04:00.680
+ou seja, ele está usando um padrão de interface fluente,
+
+86
+00:04:00.740 --> 00:04:01.760
+ou fluent interface.
+
+87
+00:04:01.760 --> 00:04:03.280
+O que isso significa?
+
+88
+00:04:03.580 --> 00:04:05.620
+Que sempre quando ele seta um objeto,
+
+89
+00:04:06.380 --> 00:04:09.820
+ele retorna o próprio objeto para a gente.
+
+90
+00:04:10.320 --> 00:04:12.660
+E isso permite a gente fazer, por exemplo,
+
+91
+00:04:12.660 --> 00:04:25.940
+checkout.setorderid.editem.editem.editem.editem.setcustomeremail.setshippingaddress item, ponto, add item, ponto, add item, ponto, add item, ponto,
+
+92
+00:04:26.340 --> 00:04:28.180
+set customer email, ponto,
+
+93
+00:04:28.560 --> 00:04:29.660
+set shipping address,
+
+94
+00:04:30.040 --> 00:04:31.540
+e assim vai, entendeu?
+
+95
+00:04:31.880 --> 00:04:33.780
+Então, uma coisa interessante
+
+96
+00:04:33.780 --> 00:04:35.700
+é a gente trabalhar com interface
+
+97
+00:04:35.700 --> 00:04:37.720
+fluente pra gente conseguir dar essa
+
+98
+00:04:37.720 --> 00:04:40.120
+continuidade da utilização
+
+99
+00:04:40.120 --> 00:04:41.480
+do nosso,
+
+100
+00:04:41.480 --> 00:04:43.000
+da nossa classe,
+
+101
+00:04:43.220 --> 00:04:46.160
+do nosso builder na hora que a gente for trabalhar. Então, aqui está a ideia do nosso da nossa classe, da nossa do nosso builder na hora que a gente for trabalhar
+
+102
+00:04:46.160 --> 00:04:48.300
+então, aqui está
+
+103
+00:04:48.300 --> 00:04:49.560
+a ideia do nosso
+
+104
+00:04:49.560 --> 00:04:52.160
+builder, tá? Ou seja, da nossa
+
+105
+00:04:52.160 --> 00:04:54.040
+interface que a gente vai
+
+106
+00:04:54.040 --> 00:04:55.800
+trabalhar com o builder. Agora
+
+107
+00:04:55.800 --> 00:04:58.240
+a gente tem o que? Os nossos
+
+108
+00:04:58.240 --> 00:05:00.460
+builders em si, ou seja
+
+109
+00:05:00.460 --> 00:05:02.600
+são as implementações concretas
+
+110
+00:05:02.600 --> 00:05:04.200
+para os nossos builders
+
+111
+00:05:04.200 --> 00:05:06.960
+então eu tenho um builder, por exemplo, de Pix.
+
+112
+00:05:07.460 --> 00:05:09.940
+Lembrando, qual é o produto final?
+
+113
+00:05:10.520 --> 00:05:12.200
+É o checkout, ok?
+
+114
+00:05:12.620 --> 00:05:13.560
+Então, vamos lá.
+
+115
+00:05:14.520 --> 00:05:21.080
+Se você olhar aqui, você vai perceber que eu tenho uma classe Pix Checkout Builder
+
+116
+00:05:21.080 --> 00:05:25.340
+implementando essa nossa interface que a gente acabou de colocar.
+
+117
+00:05:26.180 --> 00:05:28.260
+E aqui, você vai perceber que eu tenho
+
+118
+00:05:28.260 --> 00:05:30.040
+todas as propriedades que eu
+
+119
+00:05:30.040 --> 00:05:32.080
+preciso. Então, eu tenho o Order
+
+120
+00:05:32.080 --> 00:05:34.020
+ID, eu tenho um Array de
+
+121
+00:05:34.020 --> 00:05:35.740
+Itens, eu tenho o Email,
+
+122
+00:05:36.140 --> 00:05:37.820
+eu tenho o Shipping Address, eu tenho
+
+123
+00:05:37.820 --> 00:05:39.900
+a Key do Pix, eu tenho o Payer
+
+124
+00:05:39.900 --> 00:05:41.900
+Name aqui pra mim. Se você
+
+125
+00:05:41.900 --> 00:05:43.980
+perceber, tanto a Pix Key
+
+126
+00:05:43.980 --> 00:05:46.060
+quanto o PayerName, eu não
+
+127
+00:05:46.060 --> 00:05:48.300
+tenho aqui nessa minha interface.
+
+128
+00:05:49.000 --> 00:05:50.100
+Tá? E eu não tenho
+
+129
+00:05:50.100 --> 00:05:52.040
+porque ele não é obrigatório
+
+130
+00:05:52.040 --> 00:05:53.840
+aqui nesse caso. Mas,
+
+131
+00:05:54.260 --> 00:05:56.220
+especificamente pro Pix,
+
+132
+00:05:56.360 --> 00:05:57.860
+eu preciso. Então,
+
+133
+00:05:58.720 --> 00:06:00.180
+eu posso adicionar
+
+134
+00:06:00.180 --> 00:06:02.180
+os meus métodos que nesse caso acabam sendo
+
+135
+00:06:02.180 --> 00:06:04.260
+opcionais. O resultado
+
+136
+00:06:04.260 --> 00:06:05.420
+final é o quê?
+
+137
+00:06:05.660 --> 00:06:07.900
+O nosso result é o orderCheckout
+
+138
+00:06:07.900 --> 00:06:09.880
+e por padrão ele está em branco.
+
+139
+00:06:09.960 --> 00:06:10.920
+Então se você perceber,
+
+140
+00:06:10.920 --> 00:06:14.420
+eu estou inicializando esse objeto completamente em branco.
+
+141
+00:06:14.980 --> 00:06:17.360
+E aqui a gente tem um método reset
+
+142
+00:06:17.360 --> 00:06:18.680
+que a gente tem que implementar
+
+143
+00:06:18.680 --> 00:06:21.160
+e se você perceber, ele resetta
+
+144
+00:06:21.160 --> 00:06:23.140
+todas as minhas propriedades novamente.
+
+145
+00:06:23.820 --> 00:06:26.540
+E aqui a gente vem à parte fácil da história.
+
+146
+00:06:26.960 --> 00:06:28.800
+SetOrderId é um setter,
+
+147
+00:06:29.140 --> 00:06:31.080
+mas perceba que ele dá um return dis.
+
+148
+00:06:31.680 --> 00:06:34.060
+WedgeItem, eu estou adicionando os dados no array,
+
+149
+00:06:34.480 --> 00:06:36.480
+mas estou dando um return dis.
+
+150
+00:06:37.460 --> 00:06:40.280
+SetCustomerEmail, adicionando, retornando dis.
+
+151
+00:06:40.920 --> 00:06:43.300
+KeepingAddress, adicionando, retornando dis.
+
+152
+00:06:45.800 --> 00:06:46.220
+PixKey, retornando,, pix key, retornando,
+
+153
+00:06:47.560 --> 00:06:47.800
+set payer name,
+
+154
+00:06:49.760 --> 00:06:51.740
+tá aqui também. E agora que vem a grande pegada.
+
+155
+00:06:52.180 --> 00:06:53.600
+A gente tem o nosso método
+
+156
+00:06:53.600 --> 00:06:55.480
+construtor. Esse nosso
+
+157
+00:06:55.480 --> 00:06:57.360
+construtor aqui, de forma geral,
+
+158
+00:06:57.360 --> 00:06:59.220
+é a chamada pra
+
+159
+00:06:59.220 --> 00:07:00.880
+consolidar
+
+160
+00:07:00.880 --> 00:07:03.320
+a utilização do nosso
+
+161
+00:07:03.320 --> 00:07:05.640
+builder. Normalmente, esse método também,
+
+162
+00:07:05.760 --> 00:07:10.260
+você pode ver muita gente o chamando de ponto build.
+
+163
+00:07:10.780 --> 00:07:13.420
+Normalmente, você pode chamar esse cara de ponto build.
+
+164
+00:07:13.780 --> 00:07:15.660
+Você tem que mudar aqui na interface
+
+165
+00:07:15.660 --> 00:07:18.240
+e colocar aqui como build também.
+
+166
+00:07:18.920 --> 00:07:22.080
+Então, você pode fazer isso, não tem problema aqui também.
+
+167
+00:07:22.080 --> 00:07:26.080
+Mas é importante você entender o que que isso acaba
+
+168
+00:07:26.080 --> 00:07:28.260
+significando. E se você perceber,
+
+169
+00:07:28.460 --> 00:07:30.180
+esse método build, ele não
+
+170
+00:07:30.180 --> 00:07:32.460
+retorna o produto. Ele apenas
+
+171
+00:07:32.460 --> 00:07:34.440
+constrói o objeto internamente.
+
+172
+00:07:34.840 --> 00:07:35.960
+E nessa construção
+
+173
+00:07:35.960 --> 00:07:38.060
+interna do objeto, você
+
+174
+00:07:38.060 --> 00:07:40.100
+vai perceber que no final das contas, o que que
+
+175
+00:07:40.100 --> 00:07:42.340
+ele tá fazendo? Ele tá validando
+
+176
+00:07:42.340 --> 00:07:44.320
+as minhas propriedades, que ele considera
+
+177
+00:07:44.320 --> 00:07:46.220
+obrigatórias. E aqui
+
+178
+00:07:46.220 --> 00:07:48.280
+o que ele tá fazendo? Lembra
+
+179
+00:07:48.280 --> 00:07:49.360
+o nosso result?
+
+180
+00:07:50.620 --> 00:07:52.080
+Que está aqui, ó.
+
+181
+00:07:52.680 --> 00:07:54.060
+Que é um order checkout.
+
+182
+00:07:54.520 --> 00:07:56.180
+É aqui que ele vai dar um new
+
+183
+00:07:56.180 --> 00:07:57.600
+pra gente no order checkout.
+
+184
+00:07:58.120 --> 00:07:59.920
+Então, ó, dis.result é igual
+
+185
+00:07:59.920 --> 00:08:02.020
+new order checkout, onde ele vai
+
+186
+00:08:02.020 --> 00:08:03.700
+passar todas as
+
+187
+00:08:03.700 --> 00:08:05.800
+propriedades pro order checkout.
+
+188
+00:08:06.620 --> 00:08:08.180
+Legal? E por final,
+
+189
+00:08:08.680 --> 00:08:09.740
+eu tenho o meu
+
+190
+00:08:09.740 --> 00:08:11.880
+order checkout, que é o meu get result.
+
+191
+00:08:12.060 --> 00:08:14.340
+O que o meu get result faz no final das contas?
+
+192
+00:08:14.860 --> 00:08:16.280
+Ele retorna
+
+193
+00:08:16.280 --> 00:08:18.160
+o meu order checkout.
+
+194
+00:08:18.660 --> 00:08:20.020
+E pra isso ele verifica se
+
+195
+00:08:20.020 --> 00:08:22.260
+o meu result existe. Se existiu
+
+196
+00:08:22.260 --> 00:08:23.440
+o meu result, significa
+
+197
+00:08:23.440 --> 00:08:25.940
+que o meu objeto está
+
+198
+00:08:25.940 --> 00:08:28.000
+preenchido, que ele está validado
+
+199
+00:08:28.000 --> 00:08:29.900
+e que eu posso retornar, então,
+
+200
+00:08:29.980 --> 00:08:31.100
+aqui o meu
+
+201
+00:08:31.100 --> 00:08:33.840
+checkout. Então, a ideia
+
+202
+00:08:33.840 --> 00:08:35.460
+do builder é exatamente
+
+203
+00:08:35.460 --> 00:08:38.020
+essa aqui, tá? É a gente
+
+204
+00:08:38.020 --> 00:08:40.060
+conseguir, no final das
+
+205
+00:08:40.060 --> 00:08:41.680
+contas, tá? Deixa eu voltar aqui
+
+206
+00:08:41.680 --> 00:08:43.980
+pra construct, mas já deu pra
+
+207
+00:08:43.980 --> 00:08:46.000
+você entender. Normalmente a gente olha isso aqui como
+
+208
+00:08:46.000 --> 00:08:47.880
+Build ou Construct.
+
+209
+00:08:48.140 --> 00:08:49.960
+Depende muito, se eu não me engano,
+
+210
+00:08:50.100 --> 00:08:52.000
+tá? No Goffio, originalmente, é
+
+211
+00:08:52.000 --> 00:08:53.500
+Construct que está escrito, tá?
+
+212
+00:08:53.920 --> 00:08:55.900
+Em muitos frameworks a gente vê Build
+
+213
+00:08:55.900 --> 00:08:57.680
+por conta de Builder, tá?
+
+214
+00:08:58.700 --> 00:09:00.280
+Agora, um ponto importante
+
+215
+00:09:00.280 --> 00:09:01.880
+que eu quero que você tenha claro
+
+216
+00:09:01.880 --> 00:09:03.880
+é que esse Pix Builder,
+
+217
+00:09:06.120 --> 00:09:07.540
+ele está preparando o meu checkout para Pix
+
+218
+00:09:07.540 --> 00:09:09.960
+especificamente. Se eu for
+
+219
+00:09:09.960 --> 00:09:11.980
+aqui para o meu Credit Card, você
+
+220
+00:09:11.980 --> 00:09:14.040
+vai perceber que eu tenho o Credit Card
+
+221
+00:09:14.040 --> 00:09:15.940
+Builder, onde eu tenho
+
+222
+00:09:15.940 --> 00:09:18.040
+agora aqui diversas propriedades
+
+223
+00:09:18.040 --> 00:09:20.260
+que eu não tenho no Pix
+
+224
+00:09:20.260 --> 00:09:21.880
+e que o Pix
+
+225
+00:09:21.880 --> 00:09:23.880
+tem que aqui não tem também, mas a
+
+226
+00:09:23.880 --> 00:09:25.820
+ideia é a mesma. Existem os
+
+227
+00:09:25.820 --> 00:09:28.000
+obrigatórios. Então eu tenho o reset,
+
+228
+00:09:28.160 --> 00:09:29.720
+onde vai resetar tudo, inclusive
+
+229
+00:09:29.720 --> 00:09:31.660
+os dados do cartão. Eu tenho o
+
+230
+00:09:31.660 --> 00:09:33.720
+order ID, eu tenho o adicional item,
+
+231
+00:09:34.060 --> 00:09:35.720
+eu tenho o e-mail, eu tenho
+
+232
+00:09:35.720 --> 00:09:38.000
+o shipping address, e agora
+
+233
+00:09:38.000 --> 00:09:39.700
+eu tenho cartão de crédito,
+
+234
+00:09:39.820 --> 00:09:41.840
+nome, cardholder, expiration,
+
+235
+00:09:42.100 --> 00:09:45.660
+CVV. E novamente eu tenho o meu construtor,
+
+236
+00:09:45.760 --> 00:09:47.860
+onde ele vai validar todos os meus dados
+
+237
+00:09:47.860 --> 00:09:51.260
+para ver se esse objeto está pronto para ser construído.
+
+238
+00:09:51.500 --> 00:09:54.100
+Caso esteja tudo ok, o que ele vai fazer?
+
+239
+00:09:54.540 --> 00:09:56.960
+Ele vai gerar um novo checkout, certo?
+
+240
+00:09:57.240 --> 00:09:59.760
+Mas agora ele vai passar, provavelmente,
+
+241
+00:10:00.360 --> 00:10:03.000
+que agora os dados são dados de pagamento
+
+242
+00:10:03.000 --> 00:10:04.920
+baseado em cartão de crédito,
+
+243
+00:10:05.300 --> 00:10:08.160
+passando, inclusive, o shipping address aqui para a gente.
+
+244
+00:10:08.680 --> 00:10:13.600
+Uma vez que a gente tem esse objeto no nosso result,
+
+245
+00:10:13.940 --> 00:10:15.740
+eu vou ter um get result aqui para mim,
+
+246
+00:10:16.080 --> 00:10:19.800
+onde eu vou ter o meu produto construído, que é o meu checkout.
+
+247
+00:10:20.300 --> 00:10:24.060
+Então, se você perceber, tanto o PixBuilder quanto o Credit Card Builder,
+
+248
+00:10:24.140 --> 00:10:29.960
+eles fazem a mesma coisa, que é retornar um checkout, mas cada um tem a sua peculiaridade.
+
+249
+00:10:30.340 --> 00:10:33.700
+Então, esses são os nossos builders, legal?
+
+250
+00:10:34.200 --> 00:10:42.040
+Uma vez que eu tenho esses builders e eu tenho a minha interface colocada e eu já mostrei para vocês como é que funciona o meu checkout, né?
+
+251
+00:10:42.360 --> 00:10:44.980
+Onde eu tenho o Payment Method aqui, né?
+
+252
+00:10:44.980 --> 00:10:45.960
+Sendo que o payment
+
+253
+00:10:45.960 --> 00:10:48.120
+method eu posso ter cartão de crédito ou PIX.
+
+254
+00:10:48.560 --> 00:10:50.000
+O que que vai acontecer aqui
+
+255
+00:10:50.000 --> 00:10:51.680
+no final das contas, né?
+
+256
+00:10:52.080 --> 00:10:53.920
+Aqui é o meu objeto concreto final,
+
+257
+00:10:54.240 --> 00:10:55.580
+né? É o meu produto final.
+
+258
+00:10:56.440 --> 00:10:57.800
+Agora, como fica a
+
+259
+00:10:57.800 --> 00:10:59.880
+utilização desse
+
+260
+00:10:59.880 --> 00:11:02.100
+builder nesse nosso caso aqui?
+
+261
+00:11:02.100 --> 00:11:03.480
+Então vamos olhar o meu arquivo
+
+262
+00:11:03.480 --> 00:11:06.280
+main.go, ponto, meu main.ts
+
+263
+00:11:07.060 --> 00:11:08.720
+e nesse main.ts
+
+264
+00:11:08.720 --> 00:11:10.280
+eu deixei alguns exemplos
+
+265
+00:11:10.800 --> 00:11:12.460
+com diversas
+
+266
+00:11:12.460 --> 00:11:14.120
+opções, tá? Somente pra gente
+
+267
+00:11:14.120 --> 00:11:16.580
+conseguir explorar. Então é o seguinte,
+
+268
+00:11:17.320 --> 00:11:17.480
+tá?
+
+269
+00:11:18.340 --> 00:11:20.360
+Aqui, builder sem
+
+270
+00:11:20.360 --> 00:11:22.340
+director, pra deixar claro, e aqui,
+
+271
+00:11:22.460 --> 00:11:24.560
+exemplo 1, com o cartão
+
+272
+00:11:24.560 --> 00:11:25.800
+de crédito. Então,
+
+273
+00:11:25.920 --> 00:11:27.900
+primeira coisa que eu vou fazer, eu vou
+
+274
+00:11:27.900 --> 00:11:30.040
+criar o meu novo builder pra eu
+
+275
+00:11:30.040 --> 00:11:32.080
+fazer um checkout com o meu cartão
+
+276
+00:11:32.080 --> 00:11:34.060
+de crédito. Legal? Então, eu tenho
+
+277
+00:11:34.060 --> 00:11:35.640
+aqui o meu credit card builder, né,
+
+278
+00:11:35.900 --> 00:11:38.120
+pra construir um checkout baseado
+
+279
+00:11:38.120 --> 00:11:39.900
+em credit card. Então, olha como é que
+
+280
+00:11:39.900 --> 00:11:41.900
+fica muito bacana, pessoal, a
+
+281
+00:11:41.900 --> 00:11:54.980
+construção do objeto. Então, eu tenho o creditcardbuilder.setorder.setcustomeremail.editem.setcardnumber.cardholder.expiration e etc.
+
+282
+00:11:55.500 --> 00:11:55.720
+Legal?
+
+283
+00:11:55.720 --> 00:12:00.980
+Se eu quisesse também aqui, eu também poderia dar um ponto construct.
+
+284
+00:12:01.500 --> 00:12:05.680
+Ou, aqui embaixo, eu apenas estou explicitando um pouco mais
+
+285
+00:12:05.680 --> 00:12:07.500
+mas nada me impediria de eu poder
+
+286
+00:12:07.500 --> 00:12:09.500
+de eu poder colocar assim ó
+
+287
+00:12:09.500 --> 00:12:11.140
+opa, calma um pouquinho
+
+288
+00:12:11.140 --> 00:12:13.760
+.construct
+
+289
+00:12:13.760 --> 00:12:15.880
+eu também poderia fazer aqui sem nenhum
+
+290
+00:12:15.880 --> 00:12:17.360
+problema também, tá?
+
+291
+00:12:17.780 --> 00:12:19.460
+e aí eu não precisaria dessa linha
+
+292
+00:12:19.460 --> 00:12:21.860
+ok? mas
+
+293
+00:12:21.860 --> 00:12:24.040
+somente pra gente separar
+
+294
+00:12:24.040 --> 00:12:26.120
+as coisas, onde aqui eu estou setando
+
+295
+00:12:26.120 --> 00:12:27.720
+e aqui eu tô construindo
+
+296
+00:12:27.720 --> 00:12:30.040
+na prática, no dia a dia, você vai ver
+
+297
+00:12:30.040 --> 00:12:32.140
+ponto construct sempre aqui no final
+
+298
+00:12:32.140 --> 00:12:33.800
+porque fica mais fácil mesmo
+
+299
+00:12:33.800 --> 00:12:36.000
+até de você conseguir ler e entender
+
+300
+00:12:36.000 --> 00:12:37.620
+mas aqui é somente pra gente entender
+
+301
+00:12:37.620 --> 00:12:40.100
+que nós estamos construindo
+
+302
+00:12:40.100 --> 00:12:41.900
+o produto, o nosso produto
+
+303
+00:12:41.900 --> 00:12:43.240
+nesse caso é o nosso checkout
+
+304
+00:12:43.240 --> 00:12:45.480
+e aqui é onde
+
+305
+00:12:45.480 --> 00:12:47.440
+eu pego o meu checkout.
+
+306
+00:12:48.060 --> 00:12:49.680
+Legal? Onde eu tenho o meu
+
+307
+00:12:49.680 --> 00:12:51.680
+credit card order checkout, até depois
+
+308
+00:12:51.680 --> 00:12:53.240
+eu até mudo o nome aqui pra gente.
+
+309
+00:12:53.620 --> 00:12:55.600
+Onde eu tenho o credit card builder, get result.
+
+310
+00:12:55.820 --> 00:12:57.800
+Então, aqui é onde eu tenho
+
+311
+00:12:57.800 --> 00:12:59.640
+o meu checkout. E aí, se eu tenho
+
+312
+00:12:59.640 --> 00:13:01.140
+o meu checkout, eu tenho
+
+313
+00:13:01.140 --> 00:13:03.720
+o resultado final aqui que eu tava querendo.
+
+314
+00:13:05.800 --> 00:13:07.540
+Então, essa é uma opção do nosso builder sendo utilizado.
+
+315
+00:13:07.840 --> 00:13:09.500
+A outra opção com Pix,
+
+316
+00:13:09.820 --> 00:13:12.060
+então Pix Builder, e aqui eu tenho
+
+317
+00:13:12.060 --> 00:13:14.840
+setOrderId, setCostRumMail,
+
+318
+00:13:15.220 --> 00:13:16.920
+addItem, setPixKey,
+
+319
+00:13:17.220 --> 00:13:18.120
+setPayerName,
+
+320
+00:13:18.520 --> 00:13:20.580
+construct, e pega o resultado
+
+321
+00:13:20.580 --> 00:13:22.240
+também aqui para a gente.
+
+322
+00:13:22.780 --> 00:13:24.680
+Aqui eu coloquei mais algumas
+
+323
+00:13:24.680 --> 00:13:26.200
+opções mais de validação.
+
+324
+00:13:26.540 --> 00:13:28.000
+Por exemplo, eu passo
+
+325
+00:13:28.000 --> 00:13:29.960
+dados num builder
+
+326
+00:13:29.960 --> 00:13:32.120
+que é inválido, ou seja, não passo
+
+327
+00:13:32.120 --> 00:13:34.040
+todas as informações que eu precisava.
+
+328
+00:13:34.420 --> 00:13:36.060
+Na hora que eu der um construct, eu vou
+
+329
+00:13:36.060 --> 00:13:37.660
+receber uma exception. Então,
+
+330
+00:13:37.820 --> 00:13:40.060
+não vou conseguir fazer. Então, isso aqui
+
+331
+00:13:40.060 --> 00:13:42.240
+é a mesma coisa. E caso
+
+332
+00:13:42.240 --> 00:13:44.000
+eu queira, eu posso dar um reset builder
+
+333
+00:13:44.000 --> 00:13:46.140
+onde eu passo os dados, eu reseto
+
+334
+00:13:46.140 --> 00:13:48.140
+e você vai perceber que eu posso
+
+335
+00:13:48.140 --> 00:13:50.220
+fazer uma nova construção. É apenas
+
+336
+00:13:50.220 --> 00:13:52.000
+variações pra gente ver as
+
+337
+00:13:52.000 --> 00:13:54.180
+implementações que a gente tem. Mas a ideia
+
+338
+00:13:54.180 --> 00:13:56.440
+principal aqui é você conseguir
+
+339
+00:13:56.440 --> 00:13:58.360
+entender essa ideia
+
+340
+00:13:58.360 --> 00:14:00.160
+de construção do objeto
+
+341
+00:14:00.160 --> 00:14:02.320
+porque nós temos muitas opções
+
+342
+00:14:02.320 --> 00:14:04.160
+e na hora que eu dou um construct
+
+343
+00:14:04.160 --> 00:14:05.960
+eu consigo casar essas opções
+
+344
+00:14:05.960 --> 00:14:08.240
+e ver se faz sentido eu gerar
+
+345
+00:14:08.240 --> 00:14:10.100
+ou não esse objeto de acordo com os dados
+
+346
+00:14:10.100 --> 00:14:12.200
+que foram passados ali pra mim
+
+347
+00:14:12.200 --> 00:14:14.300
+legal? agora lembre-se
+
+348
+00:14:14.300 --> 00:14:15.680
+isso que a gente acabou de ver
+
+349
+00:14:15.680 --> 00:14:18.200
+é da forma mais comum quando a gente vê
+
+350
+00:14:18.200 --> 00:14:20.580
+a utilização de um builder no dia a dia
+
+351
+00:14:20.580 --> 00:14:22.280
+mas existe
+
+352
+00:14:22.280 --> 00:14:24.320
+um segundo ponto que é um componente
+
+353
+00:14:24.320 --> 00:14:25.680
+que a gente chama de director
+
+354
+00:14:25.680 --> 00:14:29.000
+e que a gente vai ver no
+

@@ -1,0 +1,57 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Autenticação e autorização: Tokens JWT, ACL e RBAC"
+modulo: "Segurança e boas práticas"
+aula: 9
+titulo: "Testando proteção anti CSRF Token diretamente na API"
+duracao: "15:14"
+status: transcrita
+conteudo_id: 15813
+video_id: "62071920-a459-4d6a-b958-c83d94fa0cce"
+temas: []
+---
+
+# Testando proteção anti CSRF Token diretamente na API
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Autenticação e autorização: Tokens JWT, ACL e RBAC](../f428-autenticacao-e-autorizacao-tokens-jwt-acl-e.md) › [Segurança e boas práticas](f428-m09-seguranca-e-boas-praticas.md)
+
+← [Gerando CSRF Token](../m09-seguranca-e-boas-praticas/f428-m09-a08-gerando-csrf-token.md) · [Implementação proteção anti CSRF no front-end](../m09-seguranca-e-boas-praticas/f428-m09-a10-implementacao-protecao-anti-csrf-no-front-end.md) →
+
+## Transcrição
+
+**[00:00]** Na última aula nós geramos um token CSRF, ou melhor, antes CSRF, mas normalmente é colocado o nome dessa forma, mas a questão é proteger desse tipo de ataque. E quando eu acesso a minha rota protegida, eu tenho que primeiro prover, obviamente, o meu cookie para tentar simular a proteção para esse ataque. Então aqui eu vou passar o access token já da variável que está aqui em cima. Então se eu fizer dessa forma ele vai mostrar o erro de csrftokenmission nós não passamos. Num cenário habitual, esse CSRF token, ele seria enviado via um header que normalmente se define assim, mas pode ser definido com qualquer outro nome, ou no BORING, com qualquer nome também que seja referência a ele.
+
+**[01:26]** que seja referência a ele. Mas a questão é que essa API REST está rodando no endereço, o SPA em outro, então a gente tem que usar aquele double, muito importante isso, SubmitCookie ou SignIt, DoubleSubmitCookie. Significa que eu vou ter que fazer esse envio duas vezes. Pode parecer estranho, mas olha só. A gente pode pegar aqui o CSRF Token. Poderia colocar uma variável com o REST Client para poder facilitar. Então, coloco ponto e vírgula CSRF token. Isso aqui está definido ali na minha API para poder capturar dessa forma. Então eu defino aqui. Se eu fizer somente o envio dele, ele vai mostrar o erro da mesma forma. Agora, se eu passar os X CSRF token com o mesmo valor, eu consigo acessar a minha rota. Olha que interessante. Isso aqui pode parecer estranho. Poxa, por que eu tenho que enviar esse valor duplicado? Olhando para o contexto somente aqui da nossa chamada, sim. Mas o ponto é que quando você faz essa chamada, o browser vai armazenar esse cookie, e nós temos que lembrar que o cookie vai ser enviado de volta quando uma chamada for feita.
+
+**[02:35]** Mas nós vamos pegar ainda esse valor lá no front-end e armazenar ele em outro lugar, que não vai ser no cookie. e armazenar ele em outro lugar que não vai ser no cookie e aí com a programação vai ser enviado esse valor nesse header aí a questão é isso aqui eu já estou adiantando o que a gente vai fazer no front-end mas o que a gente vai fazer é pegar a programação com fat, com qualquer coisa que seja, e aí eu encaixo o valor do CSRF token no header X CSRF token, que é assim que a gente definiu. E o ponto é que o site malicioso não vai ter acesso ao valor do CSRF que está na outra página. Ele não vai conseguir acessar esse valor, porque nós vamos estar utilizando um cookie com o same site, apesar de ser o same site nome que diminui a restrição, ele vai estar com o secure.
+
+**[03:52]** Então, se o atacante, o ataque.com, tentar fazer o acesso aqui do cookie, ele não vai conseguir. aqui do cookie, ele não vai conseguir. Então, quando ele fizer a chamada, ele pode até gerar um CSRF novo, inclusive dá até para tentar, dependendo do browser, dá para poder mudar o cookie. Mas isso aqui vai estar armazenado, esse valor vai estar armazenado em outro lugar. E a não ser que o atacante tenha controle via cross-site scripting, o XSS, aqui vai ser um valor e aqui vai ser outro.
+
+**[04:39]** Então o que vai acontecer? A API vai negar, porque os valores tem que ser igual então por isso que a gente está fazendo um double submit cookie vamos ver no código como que isso é implementado então isso vai ser um midr que vai ser executado antes daquele midr que verifica o token JWT é a minha proteção inicial. Se eu tiver que me proteger do CSRF, eu já verifico antes para poder negar e não ficar onerando a minha API. Antes até de fazer essa verificação do token, tem duas informações que isso, independente até do CSRF, nós podemos verificar por questão de segurança.
+
+**[05:25]** Na última aula nós vimos que o CORS é uma proteção importante que os browsers utilizam, mas a requisição acaba batendo na API. Ela acaba batendo. E eu poderia forçar uma transação, mas o Chorus lá com o browser não vai deixar acessar os dados de retorno. Isso não adianta muito. Então, eu posso usar o header orange e o refer para poder fazer uma proteção, verificando se a chamada que eu estou recebendo, ela está dentro dos endereços permitidos. Então, eu acabei colocando o allowed oranges como um array com os sites permitidos, coloquei ele aqui no course, porque antes estava diretamente o local host na porta 5173.
+
+**[06:22]** Então, vai ser essa análise que a gente vai fazer. Aqui nessa chamada feita anteriormente eu não preciso passar esse origin em nenhum refer, porque eu estou fazendo aqui, considero que foi uma chamada back-end, né? Que eu possa estar fazendo. Então não tem problema. A questão é que quando o browser faz as chamadas a partir dele, ele passa essas duas informações. O Orange, se eu tiver acessando uma página myspa.com barra página 1 e fizer uma chamada com o FET ou qualquer outro, o Orange vai ser justamente o endereço do site padrão e o Refer vai ser a página que eu estou acessando com barra no final.
+
+**[07:10]** Então, eu capturo a origem do header e o refer também, tirando a barra no final. Então, faço a primeira verificação. Eu tenho a origem e ela está dentro da lista permitida? Beleza. Ok. Caso contrário, 403 com origem válida. Agora, por causa da referência de onde nós estamos acessando, eu não tenho aqui o controle de qual página que é. Então, eu preciso varrer cada origem e ver se está começando com a referência. Então, faço um reference starts with com allowed orange, que é o valor menorzinho.
+
+**[08:01]** Caso contrário, referência inválida 403. Aí chega no endpoint que que vai ser o único endpoint que não precisa dessa proteção de token csrf. Se for o csrf token, eu já faço um next. Beleza. Daqui pra baixo é o nosso anti-CRF ataque. Aqui estão os métodos inseguros, não significa que... Eu posso proteger também, mas normalmente a gente está preocupado com mudanças de estado e todos esses causam mudanças de estado. A gente fala que são não seguros. Não seguros. Se caso não cair nesses verbos a requisição que eu estou chamando, continua, sem problemas.
+
+**[08:52]** Mas daqui para baixo, que ele vai aplicar a proteção, essa proteção só precisa acontecer quando eu estou passando o access token, o refresh token no cookie. Se está sendo passado com authorization bearer, não tem problema, porque eu acrescento isso de forma manual. Então, dessa forma, eu não tenho ataque de SSRF, porque o outro site não vai ter acesso ao meu token JWT, ele não vai conseguir montar essa chamada. Então eu extraio o token de acesso, o fresh token, pego o CSRF token do cookie e também do header, e tem até um console.log para poder ver os dois.
+
+**[09:41]** Então eu tenho a primeira verificação, eu tenho o cookie do CSRF e não tenho o header? Então token missing. Aí agora eu vou verificar se eu tenho o access token ou o refresh token sendo passado no cookie e se eu não tiver nenhum nem outro dado que eu já verifiquei aqui em cima os dois então também missing. Se ele passar disso aqui, tem duas possibilidades. Ou ele não tem o cookie com o access token, não tem problema nenhum, então ele não vai fazer a proteção, ou ele tem, e aí dá para a gente poder fazer a verificação. Então, veja, se eu tenho cookie, e se ele for diferente do header. E na hora de fazer a verificação aqui com a chave secreta.
+
+**[10:30]** Então, cai lá no que a gente já viu aqui do curso com o algoritmo HMEC. Mas aqui a biblioteca está usando uma outra forma. Mas eu tenho a chave secreta e passo o meu cookie. Porque se ele é igual ao header, ele estando validado, o header também está, porque eles são iguais. Então, aqui, se eles são diferentes, eu não consigo nem também fazer a verificação, inválido CRF token, porque aqui eu passei os dois, então é inválido, ele não vai deixar acessar a casa, ao contrário. Aqui eu já fiz a validação lá em cima, e aí eu continuo o meu processamento. Então, olha que interessante tudo isso, tá? Então, é assim que se origem é inválida. na verdade eu até concordo com isso tem várias pessoas que falam que o Orange deveria ser sempre passado independente do que for para a gente poder conhecer quem que está fazendo a chamada então aqui nós temos essa proteção e aqui eu quero deixar também uma outra dica, uma outra visão em cima desse CSRF.
+
+**[12:06]** Você vai encontrar artigos e pessoas que falam que esses tokens podem ter uma validade. Na verdade, a ideia por trás do CSRF não é isso. Ele não é um token JWT que expira, mas tem sistemas que implementam isso por questão, para implementar mais segurança, aí torna-se mais um nível de verificação, tá? Mas o que muitas aplicações também implementam é fazer o on-time token para ele. Então, toda vez que nós conseguimos fazer uma chamada bem-sucedida nessa API, é gerado uma nova duplinha.
+
+**[13:00]** Então, eu gero um novo CSRF token. Aqui eu só coloquei um exemplo, mas poderia usar a própria biblioteca, e aqui também eu já poderia colocar com o reset header, no header para poder ser acessível, porque quando é um token secure de endereços cruzados mesmo assim, eu não às vezes o browser não vai deixar eu acessar, no caso do Chrome, por exemplo então tem que tomar cuidado, aqui no header seria acessado, então eu teria um novo cookie com esse token e do header conseguiria extrair o novo valor para poder jogar no lugar adequado que a gente vai discutir depois lá no front-end.
+
+**[13:52]** Que aí, nesse caso, ele mudando, se o atacante conseguir saber que, ah, antes o site estava usando o CSRF token XPTO, aí se ele tentar fazer o double submit, na verdade eu já mudei ali na página. Aí aqui também entraria, poderia usar em conjunto com o on-time token com o tempo de validação. A questão é que até o momento a gente sempre está forçando a nossa API ser stateless. Então não tem nenhum lugar no momento que é gravado nada do estado da sessão do usuário. Tudo está com o token JWT e tal. É recebido todas as informações e o servidor tem condição de processar essas informações sem ter que recuperar o estado de qualquer coisa.
+
+**[14:47]** Então, é uma área bem complexa. Você vai definir essa proteção com base nos riscos que você quer correr. Mas, para uma situação como essa que a gente tem o back-end e o SPA rodando em endereços diferentes, a gente está vendo aqui uma mínima proteção do que você deveria fazer. É isso que eu quero passar para vocês. Então, na próxima aula, vamos ver a questão ali com o front-end.
+
+---
+
+← [Gerando CSRF Token](../m09-seguranca-e-boas-praticas/f428-m09-a08-gerando-csrf-token.md) · [Implementação proteção anti CSRF no front-end](../m09-seguranca-e-boas-praticas/f428-m09-a10-implementacao-protecao-anti-csrf-no-front-end.md) →

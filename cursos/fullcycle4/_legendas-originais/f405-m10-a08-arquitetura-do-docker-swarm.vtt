@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:01.030 --> 00:00:14.390
+Nesta aula, nós vamos falar sobre a arquitetura do Docker Swarm, que é essa outra ferramenta que nós vamos hospedar as nossas aplicações em produção. Nós vamos usar aquele mesmo exemplo do Docker Compose.
+
+2
+00:00:14.650 --> 00:00:38.420
+Para poder levantar NGINX, Node.js e Postgres Na verdade, se nós pegarmos aquele Compose.yml Ele vai funcionar exatamente da mesma forma, exceto com algumas ressalvas Porque algumas instruções no Compose.yml não são suportadas E nós podemos fazer outras configurações para melhorar mais ainda o ambiente Usar as melhores práticas
+
+3
+00:00:38.420 --> 00:00:58.740
+Quando nós estamos falando de um Docker Swarm, nós estamos falando de um ambiente que vai prover mais alta disponibilidade, vai escalar melhor as aplicações, vai permitir um deploy com zero downtime enquanto o Docker Compose não permite. Se acontecer qualquer problema, que a minha aplicação está com bug ou o novo deploy não deu certo,
+
+4
+00:00:59.840 --> 00:01:29.420
+posso fazer um rollback. E até tem como fazer um rollback automático. Então, nós temos uma série de benefícios para poder atender a essas necessidades de mais complexidade ao hospedar esses containers. Quando falamos do Swarm, estamos falando de um cluster, que é um conjunto de várias máquinas que vão estar umas em comunicação com as outras para prover esse ambiente.
+
+5
+00:01:30.450 --> 00:01:51.250
+Teremos pelo menos 3 máquinas, na verdade não é obrigatório, mas é uma recomendação justamente porque é usado o algoritmo de raft, daqui a pouco eu vou falar sobre ele Então, ao longo dessas 3 máquinas teremos a distribuição desses containers, mais redundância, porque se algum nó, nós chamamos de node ou nó, falhar
+
+6
+00:01:52.200 --> 00:02:15.660
+Outro vai continuar servindo a aplicação, ela não vai ficar indisponível. Também essas três máquinas ajudam nesse processo. Mas você pode até rodar com uma só, mas aí é a mesma coisa de você estar rodando com o Docker Compose. Numa arquitetura mais simples, dessas três máquinas, teremos o Manager e os Workers.
+
+7
+00:02:16.520 --> 00:02:42.500
+O manager é o líder, ele que vai orquestrar as coisas que acontecem no container. Por exemplo, o novo deploy que vai criar uma nova versão do container, vai ter que matar os antigos, redirecionar tráfego, vai ser tudo isso gerenciado pelo manager. Já os workers têm o papel de fazer o trabalho mais pesado, de hospedar os containers,
+
+8
+00:02:43.580 --> 00:03:12.040
+e disponibilizar os serviços já previamente delimitados. Então, nós podemos ter N workers. Mas o manager também pode hospedar os containers e servir o que tiver que ser executado. Todo Node do Docker Swarm vai ter um agente do Docker Swarm. Então, vamos imaginar aqui no caso da própria DigitalOcean. Cada nó vai ser uma Droplet, vai ser uma VPS.
+
+9
+00:03:14.180 --> 00:03:43.880
+Inicialmente, nós vamos rodar alguns comandos formando esse cluster que todos vão saber se comunicar. Principalmente, o manager vai saber identificar os workers configurados. Então, todo mundo tem os seus agentes e tem o Docker instalado com os containers, volumes e outras configurações. Vamos ver o passo a passo de como seria o processo de um deploy e também a atualização de um container.
+
+10
+00:03:44.870 --> 00:04:13.560
+Inicialmente, faríamos o comando docker stack deploy, apontando para um Docker Compose, dando um nome para esse projeto. Então, o banco de dados, o Node.js e o Nginx ficariam sobre esse MyApp. Poderíamos dar qualquer nome. Mas o Node.js tem uma nova versão. Passou o CI, teve a nova release, publicou no Docker Hub. Então, faríamos um docker service update. Poderíamos passar mais algumas opções, mas ao fazer isso,
+
+11
+00:04:13.730 --> 00:04:38.150
+o manager inicia uma nova tarefa de construção da nova versão do container através dessa nova imagem ele puxa a imagem e tal e vai subir esse novo container aí é muito importante termos um health check porque ele vai testar se o container está rodando corretamente mas enquanto isso
+
+12
+00:04:39.160 --> 00:05:08.120
+O meu container antigo do Node continua aceitando as solicitações. O tráfego continua sendo redirecionado para ele. Mas, após ele ver que esse container está saudável, ele fica apto a receber esse tráfego. Então, ele só vai matar o container antigo após o novo estar saudável. Ele vai fazendo isso réplica por réplica. Então, aqui nós temos o zero downtime.
+
+13
+00:05:09.220 --> 00:05:38.480
+Se acontecer qualquer falha nesse novo container, ele não está apto ainda, ele não está disponível, o tráfego não é redirecionado. Temos aqui o conceito de Ingress, uma ferramenta que vai ficar na frente para interceptar essas chamadas e organizar para onde que ele vai redirecionar o tráfego, para qual réplica, enfim. É um ambiente muito mais robusto que um Docker Compose. E se caso ainda,
+
+14
+00:05:38.590 --> 00:06:03.600
+A aplicação apresente bugs, se der qualquer problema, por algum motivo a aplicação não está funcionando mais. Podemos fazer um rollback via um comando manual facilmente, algo que com o Docker Compose vai ter que mexer lá na versão, vai ter que parar o container e subir de novo. Seria só um comando ou é possível fazer até um rollback automatizado. Isso se programa tudo dentro do Docker Compose.
+
+15
+00:06:05.310 --> 00:06:20.280
+Agora, vamos falar sobre esse algoritmo de Raft. Recomendo até que você estude, porque é uma tese de doutorado que ganhou o coração do mercado de forma geral.
+
+16
+00:06:20.780 --> 00:06:46.900
+por causa que nós temos muito ambiente distribuído, hoje, e é um problema ter um consenso de qual é o estado do sistema como um todo. Uma vez que eu tenho um sistema funcionando em várias máquinas, quais as informações que são as informações verdadeiras? Isso é um problema de sistemas distribuídos. Então, aqui, essa imagem, inclusive, eu tirei do site da Docker,
+
+17
+00:06:47.240 --> 00:07:16.550
+Você pode consultar aqui nesse endereço. Nós podemos ter vários workers e também os managers de um cluster. Por que nós queremos que sejam três máquinas? Porque o algoritmo de Raft trabalha com um quórum, a maioria. Qual é a maioria de três? São duas máquinas. Então, se duas máquinas entrarem no consenso,
+
+18
+00:07:17.630 --> 00:07:39.500
+Vamos pôr o manager mais um worker, que o estado, os contenhos estão funcionando, estamos com as devidas versões, etc, etc, etc. Elas entrarem num consenso que o estado do cluster é de certa forma, então isso já vale como fonte da verdade, não preciso do outro me responder.
+
+19
+00:07:39.960 --> 00:07:59.530
+Por isso que é recomendado que você sempre trabalhe com números ímpares quando se tem o algoritmo de RAPT. Então isso vale para ferramentas como Kubernetes, Apache Kafka, RAPT MQ, todas essas trabalham com o algoritmo de RAPT. Então quando você vai criar esses nós
+
+20
+00:08:00.530 --> 00:08:17.080
+Se você precisa de mais recursos, coloque 5 ao invés de 4. Não que você não possa colocar 4, mas é porque com 5 você tem o quórum de 3. Com 4 você tem o quórum de 3, mas
+
+21
+00:08:17.080 --> 00:08:46.090
+Quando a gente está falando sobre isso, também é sobre o quanto o sistema suporta de falha para ele continuar funcionando corretamente e trabalhando com esse consenso. Porque quando eu tenho 5 nós, o core 1 é 3, então eu posso ter 2 nós sob falha. Usando 4 nós, a maioria é 3, somente com 1 de falha. Então com 5 nós temos
+
+22
+00:08:47.170 --> 00:09:15.020
+O mesmo quórum de 4, mas a possibilidade maior, uma margem maior para falhas. No código-fonte do curso eu adicionei uma comparação rápida, nós já vimos falando em aulas anteriores, estamos falando agora e vamos falar, vamos comparar mais nas próximas aulas. Mas aqui está um condensado dessas informações, ele está aqui na pasta de docs. Então aproveite também como material adicional da aula.
+

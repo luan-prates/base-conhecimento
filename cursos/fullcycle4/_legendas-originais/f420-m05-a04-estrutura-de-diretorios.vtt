@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:03.070
+Bom, caso você ainda não tenha entendido muito bem o que é CQRS,
+
+2
+00:00:03.230 --> 00:00:06.310
+agora eu tenho certeza que você vai compreender,
+
+3
+00:00:06.390 --> 00:00:10.530
+porque nós veremos na prática o que implementar CQRS significa, tá?
+
+4
+00:00:11.070 --> 00:00:13.990
+Bom, nós iremos trabalhar aqui em dois use cases.
+
+5
+00:00:14.270 --> 00:00:16.950
+No use case Create Reservation e Lease Reservation.
+
+6
+00:00:16.950 --> 00:00:21.950
+Nós iremos aplicar os conceitos de CQRS nesses dois use cases.
+
+7
+00:00:22.410 --> 00:00:26.590
+Vocês verão que para o Create Reservation nós não teremos muitas alterações.
+
+8
+00:00:27.310 --> 00:00:32.430
+Porque nós já estamos utilizando o modelo correto para este use case.
+
+9
+00:00:32.650 --> 00:00:33.770
+Esse use case aqui,
+
+10
+00:00:33.850 --> 00:00:37.910
+ele é um comando e ele já trabalha com os repositórios,
+
+11
+00:00:37.930 --> 00:00:40.550
+com os agregados, da forma como deve ser.
+
+12
+00:00:40.630 --> 00:00:45.670
+Nós iremos simplesmente alterar aqui o diretório, alterar os nomes,
+
+13
+00:00:45.730 --> 00:00:49.570
+para que fique mais explícito a intenção e
+
+14
+00:00:49.570 --> 00:00:52.870
+os conceitos de CQRS aqui dentro desse use case.
+
+15
+00:00:52.950 --> 00:00:56.310
+Agora, para o Lease Reservation nós teremos um trabalho um pouquinho maior,
+
+16
+00:00:56.830 --> 00:00:59.330
+porque nós deveríamos trabalhar aqui com um modelo diferente,
+
+17
+00:00:59.450 --> 00:01:04.430
+mas nós estamos trabalhando com o mesmo modelo de repositórios e agregados,
+
+18
+00:01:04.470 --> 00:01:06.190
+ou seja, o modelo de escrita e leitura aqui,
+
+19
+00:01:06.250 --> 00:01:09.190
+ele é o mesmo e nós precisamos segregar essa parte.
+
+20
+00:01:09.850 --> 00:01:12.990
+Então vamos lá, nós vamos começar aqui de uma forma mais tranquila,
+
+21
+00:01:12.990 --> 00:01:16.830
+nessa aula nós iremos somente criar alguns diretórios
+
+22
+00:01:16.830 --> 00:01:20.150
+e apresentar a nova estrutura do nosso projeto.
+
+23
+00:01:20.230 --> 00:01:22.350
+É claro que isso daqui é uma sugestão.
+
+24
+00:01:22.780 --> 00:01:25.680
+Você não precisa implementar essa estrutura de diretórios,
+
+25
+00:01:25.700 --> 00:01:28.520
+você pode implementar da forma como você preferir.
+
+26
+00:01:28.660 --> 00:01:32.640
+A ideia aqui é que você entenda o conceito. Então vamos lá.
+
+27
+00:01:32.700 --> 00:01:36.760
+Eu vou aqui definir agora dois diretórios. Um para comandos,
+
+28
+00:01:36.760 --> 00:01:40.860
+para que fique explícito aqui o que é comando e o que é query,
+
+29
+00:01:41.020 --> 00:01:46.280
+e outro queries. E agora nós teremos aqui dentro de queries uma classe,
+
+30
+00:01:46.320 --> 00:01:48.000
+melhor dizendo, common.
+
+31
+00:01:48.480 --> 00:01:52.080
+Onde nós vamos ter aqui primeiro o nosso Data Access Object,
+
+32
+00:01:52.280 --> 00:01:58.500
+que será uma interface. Então nós teremos aqui Reservation DAO, Data Access Object. E bom,
+
+33
+00:01:58.580 --> 00:02:01.680
+todos os métodos para consulta no banco de dados
+
+34
+00:02:01.680 --> 00:02:05.080
+relacionados à reserva estarão definidos aqui nessa interface.
+
+35
+00:02:05.480 --> 00:02:09.680
+Nós teremos também esse Reservation Output. Se você observar aqui,
+
+36
+00:02:09.760 --> 00:02:16.040
+nós utilizamos esse Reservation Output para o Get Reservation, que é...
+
+37
+00:02:17.170 --> 00:02:22.190
+a obtenção de uma reserva pelo ID de uma única reserva,
+
+38
+00:02:22.190 --> 00:02:25.630
+mas nós utilizamos também para a listagem de reservas.
+
+39
+00:02:25.630 --> 00:02:30.430
+Então, esse Lease Reservation aqui, ele também retorna Reservation Output,
+
+40
+00:02:30.510 --> 00:02:31.870
+porém ele retorna uma lista.
+
+41
+00:02:31.950 --> 00:02:33.310
+É por isso que nós temos dentro de uma
+
+42
+00:02:33.310 --> 00:02:36.170
+pasta como nós vamos seguir essa mesma abordagem.
+
+43
+00:02:36.230 --> 00:02:41.050
+Para nós não termos muito trabalho de refatoração, eu vou simplesmente alterar aqui,
+
+44
+00:02:41.110 --> 00:02:44.950
+mover essa classe para dentro de Queries Common.
+
+45
+00:02:45.600 --> 00:02:51.300
+Beleza? Reservation Output. E eu gostaria de alterar também para Reservation Result.
+
+46
+00:02:51.640 --> 00:02:54.880
+Porque geralmente nós utilizamos esse sufixo aqui
+
+47
+00:02:54.880 --> 00:02:58.260
+para os retornos dos nossos handlers.
+
+48
+00:02:58.460 --> 00:03:03.380
+Então Reservation Result. Beleza? Deixa eu só ajustar as namespaces.
+
+49
+00:03:04.000 --> 00:03:08.020
+Perfeito. Vamos dar um next aqui. Agora se a namespace está correta.
+
+50
+00:03:08.160 --> 00:03:13.240
+E agora nós vamos mover o Release Reservations aqui para dentro de queries.
+
+51
+00:03:13.970 --> 00:03:19.010
+E o nosso Create Reservation aqui para dentro de Comandos. Bom,
+
+52
+00:03:19.050 --> 00:03:21.930
+nós precisamos alterar aqui os nomes também para fazer mais sentido,
+
+53
+00:03:22.070 --> 00:03:25.350
+né? Aplicar as convenções corretas. Aqui em Create Reservation,
+
+54
+00:03:25.350 --> 00:03:27.570
+nós vamos chamar, na verdade, de Render.
+
+55
+00:03:27.770 --> 00:03:29.590
+Somente Create Reservation Render, tá?
+
+56
+00:03:29.650 --> 00:03:32.330
+Nós já sabemos que é um comando porque está dentro da pasta Comandos.
+
+57
+00:03:32.610 --> 00:03:36.030
+Caso você quisesse colocar Command Render, você poderia colocar também.
+
+58
+00:03:36.330 --> 00:03:40.130
+Ao invés de Input, nós vamos colocar aqui Create Reservation Command.
+
+59
+00:03:40.790 --> 00:03:44.400
+Beleza. Aqui em Output nós iremos colocar agora Result.
+
+60
+00:03:44.540 --> 00:03:48.200
+E na nossa interface aqui nós teremos Create Reservation Handler.
+
+61
+00:03:48.950 --> 00:03:52.030
+Então, beleza. Simplesmente uma refatoração aqui de nomes.
+
+62
+00:03:52.110 --> 00:03:53.370
+Vamos deixar assim por enquanto.
+
+63
+00:03:53.570 --> 00:03:57.330
+E nós faremos a mesma coisa aqui para Lease Reservations, tá? Então,
+
+64
+00:03:57.390 --> 00:04:01.830
+aqui nós vamos colocar... Deixa eu começar aqui pelo handler.
+
+65
+00:04:02.610 --> 00:04:05.330
+Beleza. Vamos alterar a interface agora.
+
+66
+00:04:05.970 --> 00:04:08.830
+Handler também. E o nosso input aqui agora,
+
+67
+00:04:08.830 --> 00:04:13.180
+ele na verdade será um... um query, né? Lease Reservations Query.
+
+68
+00:04:13.700 --> 00:04:18.500
+Bom, eu acho que não deu muito certo aqui para renomear essa classe,
+
+69
+00:04:18.620 --> 00:04:21.900
+então deixa eu ajustar ela novamente, ficou duplicado, né?
+
+70
+00:04:21.960 --> 00:04:25.380
+Render, render. Ok, vamos alterar as namespaces novamente,
+
+71
+00:04:25.900 --> 00:04:27.140
+refatorar aqui,
+
+72
+00:04:27.200 --> 00:04:29.600
+ajustar as namespaces para que elas fiquem corretas
+
+73
+00:04:29.600 --> 00:04:31.280
+de acordo com seus próprios diretórios.
+
+74
+00:04:31.700 --> 00:04:35.660
+Acabou que nós refatoramos também alguns testes, né? As referências dos testes.
+
+75
+00:04:36.420 --> 00:04:40.900
+Esse daqui, Create Reservation Handler, Handler, também ficou duplicado, né? Deixa eu dar uma olhada aqui.
+
+76
+00:04:41.460 --> 00:04:43.300
+Ele acabou alterando aqui,
+
+77
+00:04:43.360 --> 00:04:46.980
+adicionando um handler a mais depois que eu renomeei a interface.
+
+78
+00:04:47.300 --> 00:04:49.580
+Mas eu acho que agora ficou certo, né? Então,
+
+79
+00:04:49.600 --> 00:04:54.560
+vamos dar uma olhada aqui se os nomes das classes de testes ficaram corretos também.
+
+80
+00:04:55.420 --> 00:04:58.180
+E beleza, aparentemente tudo certo.
+
+81
+00:04:58.240 --> 00:05:02.540
+Nós vamos criar aqui também na camada de infraestrutura.
+
+82
+00:05:02.700 --> 00:05:04.160
+Então, deixa eu acessar aqui.
+
+83
+00:05:05.370 --> 00:05:10.310
+Poderíamos criar um outro projeto para o nosso Data Axis Object,
+
+84
+00:05:10.630 --> 00:05:11.970
+mas vamos simplificar,
+
+85
+00:05:11.990 --> 00:05:16.130
+não precisamos. Aqui o projeto é simples, então nós vamos criar um novo diretório.
+
+86
+00:05:16.890 --> 00:05:19.830
+Eu vou chamar aqui de Daus, né?
+
+87
+00:05:19.890 --> 00:05:26.530
+E eu vou colocar aqui a nossa classe que será Reservation Daul.
+
+88
+00:05:27.350 --> 00:05:34.320
+Beleza? E nós precisamos, claro, implementar a Reservation Daul. E beleza,
+
+89
+00:05:34.460 --> 00:05:38.840
+essa daqui é a estrutura básica de diretórios
+
+90
+00:05:38.840 --> 00:05:41.960
+que nós vamos utilizar para a nossa refatoração.
+
+91
+00:05:42.380 --> 00:05:44.840
+Novamente, nós iremos trabalhar nesses dois use cases aqui,
+
+92
+00:05:44.920 --> 00:05:50.700
+mas eu vou deixar que vocês trabalhem por conta nos demais use cases e depois eu vou
+
+93
+00:05:50.700 --> 00:05:54.740
+também ajustá-los aplicando esse mesmo padrão e eu subo
+
+94
+00:05:54.740 --> 00:05:57.000
+lá no repositório para que vocês consigam acessar.
+

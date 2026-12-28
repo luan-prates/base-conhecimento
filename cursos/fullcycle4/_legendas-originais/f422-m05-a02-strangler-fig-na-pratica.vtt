@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.640
+Bom pessoal, nessa aula nós veremos como nós podemos utilizar o padrão estrangulador quando nós estamos decompondo o nosso monolito em microserviços. Para este exemplo, nós vamos utilizar o contexto de hóspedes. Uma vez que eu mostrei para vocês que o contexto de hóspedes é um pouco mais simples, ele não se relaciona de forma direta com os outros contextos, nós não temos uma chamada para o contexto de reservas, por exemplo, ou para nenhum outro contexto.
+
+2
+00:00:24.640 --> 00:00:42.170
+E nós conseguimos mapear, definir muito bem quais são as chamadas externas que acessam esse contexto. Nesse caso, nós temos somente um endpoint, que é o endpoint para criação de hóspedes. E bom, o nosso primeiro passo quando nós estamos aplicando o padrão
+
+3
+00:00:42.240 --> 00:01:04.340
+estrangulador, é criar primeiro o nosso proxy reverso, tá? Então, como eu já expliquei pra vocês, pode ser que você tenha aí um load balancer que atua na camada de aplicação e que já pode servir como o seu proxy reverso, tá? É importante atuar na camada de aplicação pra que você consiga fazer, por exemplo, o roteamento baseado no PF, na rota da requisição.
+
+4
+00:01:04.340 --> 00:01:30.730
+Nós vamos aqui, no nosso exemplo, utilizar o Nginx. Então, o Nginx aqui, para o nosso caso, ele funciona muito bem, já que nós estamos trabalhando no ambiente local, mas você abstraia aí a ideia e lembre-se que você pode utilizar também, por exemplo, um API Gateway, e aí vai depender da implementação que você está utilizando, vai depender do Cloud Provider onde você está hospedando a sua aplicação, enfim. Tem vários fatores, mas o nosso propósito aqui é apresentar a ideia.
+
+5
+00:01:30.900 --> 00:01:52.980
+Então vamos lá. O que eu fiz aqui no nosso monolito, observe que eu estou aqui no nosso monolito modular, foi adicionar um dockerfile. Esse dockerfile foi criado pela própria IDE, eu simplesmente pedi pra que o hardware criasse pra mim esse dockerfile. Foi um dockerfile interessante, utilizando o multistagebuild, não preciso fazer nenhuma alteração.
+
+6
+00:01:53.060 --> 00:02:07.590
+Mas observe que eu estou expondo aqui as portas 8080 e 8081. Além disso, eu alterei também o nosso Docker Compose, né? Antes nós tínhamos somente o Postgres, agora eu também coloquei a definição do nosso monolito, apontando para esse Dockerfile que foi criado.
+
+7
+00:02:07.830 --> 00:02:23.520
+definindo aqui algumas variáveis de ambiente que eu preciso, como por exemplo, a connection string do nosso banco de dados, e eu estou também expondo a porta 8080. Eu criei também uma rede né, HotelNet, que é uma rede externa, eu criei externamente, você cria e também utiliza aí
+
+8
+00:02:23.890 --> 00:02:53.760
+os comandos docker para criar essa rede e referenciar ela aqui. Isso vai ser importante porque nós vamos precisar também de subir o container de guests, de hóspedes, nessa mesma rede, tá? Então, beleza. Temos aqui o nosso monolito, temos aqui o nosso postgres e temos aqui também o nosso proxy reverso. Estou utilizando aqui a imagem nginx-latest e eu estou mapeando o nginx-conf, que é um arquivo onde nós conseguimos definir as nossas regras de roteamento.
+
+9
+00:02:53.760 --> 00:03:14.990
+Bom, num primeiro momento, nós vamos definir esse proxy reverso possuindo uma única regra. Todas as requisições serão direcionadas para o nosso monolith. Então, nós temos aqui já o nosso upstream apontando para monolith web API 8080, que foi o container que nós definimos aqui dentro. E nós temos aqui também a regra que
+
+10
+00:03:15.410 --> 00:03:41.800
+que mostra, né, que diz para escutar a porta 80 e sempre que receber uma requisição é para fazer o direcionamento para o nosso monolito. Então, uma regra bem simples, não tem nenhum segredo, eu já coloquei esses containers para rodarem, tá? Então, se nós acessarmos o navegador e acessarmos aqui, por exemplo, 8080, nós vamos bater no container onde está rodando a nossa aplicação. Porém, se nós acessarmos
+
+11
+00:03:42.290 --> 00:04:12.280
+a porta 80, nós vamos também acessar a nossa aplicação, porque nós estamos batendo no Nginx e o Nginx redireciona para a nossa aplicação. Além disso, eu adicionei uma coisa aqui no nosso Program.cs, tá? Eu criei um middleware. Nesse middleware, eu simplesmente adiciono um header a todas as nossas respostas. Então, toda a resposta agora vai ter o header xAppId igual a monolito. Dessa forma, nós conseguimos identificar de onde está vindo essa requisição. Então,
+
+12
+00:04:12.280 --> 00:04:25.980
+Voltando aqui, se nós... Estou utilizando aqui o... O NGINX, né? Apontando para a porta 80. Se nós criarmos um hóspede... Eu vou criar aqui com qualquer nome, tá? Não há nenhuma validação no nosso...
+
+13
+00:04:26.080 --> 00:04:42.370
+no nosso back-end, então eu vou colocar e-mail arroba e-mail ponto com, eu acho que a única validação é essa de formato e vou criar esse host. Observe que eu tenho 201 created e observe que nós temos aqui o nosso x-app-id monolito. Então, tudo certo, não temos nenhum problema até agora.
+
+14
+00:04:42.740 --> 00:04:59.680
+Porém agora nós precisamos extrair o nosso contexto de hóspedes, tá? Eu já fiz isso, porque realmente não tem nenhum segredo. Agora que nós já modularizamos, é bem tranquilo nós fazermos essa extração. O que eu fiz foi simplesmente criar uma cópia de toda essa solution, de todos esses projetos.
+
+15
+00:04:59.680 --> 00:05:22.750
+E eu comecei a extrair, eu comecei a remover aqueles módulos que nós não precisamos. E eu deixei somente o de GASH. Então, eu já tenho essa aplicação aqui. Observe que agora nós temos somente Source. Então, eu removi todos aqueles outros módulos. Até que eu ficasse só com os projetos de GASH. Eu movi os projetos de GASH pra dentro da pasta Source.
+
+16
+00:05:22.750 --> 00:05:50.090
+Renomeei aqui o projeto de WebAPI para gashes, WebAPI, e onde eu tinha erros aqui dentro de WebAPI, é porque eu estava referenciando um outro módulo, então bastava eu remover essas linhas de código, tá? Como aqui, por exemplo, endpoints, agora basta eu ter os endpoints de gash, na verdade é um único endpoint. Então, realmente não tem nenhum segredo, não faz sentido eu mostrar esse passo a passo pra vocês, porque é simplesmente copiar e colar, e remover, enfim.
+
+17
+00:05:50.090 --> 00:06:16.060
+É algo bem simples. E aqui dentro de programa, o que eu fiz foi também criar um middleware, só que agora o meu app ID é gashes microservices, tá? Pra nós também identificarmos de onde nós estamos recebendo as nossas respostas. Bom, além disso, eu também defini um Dockerfile aqui pra o nosso projeto de hóspedes, só que agora eu estou expondo a porta 8090. E pra esse projeto eu estou utilizando também a abordagem
+
+18
+00:06:16.060 --> 00:06:42.890
+Database First, porque nós já temos o banco de dados, nós estamos utilizando o banco de dados que foi criado ali para o projeto monolito, tá? E eu não movi os projetos de teste, então aqui para esse projeto eu não movi os projetos de teste, mas é claro que em produção, na prática, melhor dizendo, no seu dia a dia, você vai mover o projeto de testes também e fazer as refatorações necessárias, tá? Na verdade, mas remover aquilo que não é mais necessário.
+
+19
+00:06:43.650 --> 00:07:12.230
+Bom, eu já coloquei também para rodar aqui o container da nossa aplicação. Eu tenho um Docker composto também para OSPEDIS, que agora é muito mais simples, né? GASHES Web API, eu observo que esse nome aqui vai ser importante. Só que agora eu estou utilizando a porta 8090, tá? Para nós não termos nenhuma confusão. Então, se eu voltar aqui no nosso navegador, beleza, o meu mouse está com um determinado delay aqui, mas se nós
+
+20
+00:07:13.350 --> 00:07:16.960
+acessarmos 8090... 8090...
+
+21
+00:07:18.490 --> 00:07:47.710
+Barra Swagger. Beleza. E ele me entrega aqui o Swagger do meu microserviço. Bom, nós podemos testar aqui para verificar se está ok. Novamente, estamos utilizando o mesmo banco de dados. Então, essas informações vão para a mesma tabela. Eu posso criar aqui meios duplicados, não tem nenhuma validação. Então, eu vou simplesmente fazer essa chamada. Ele me retornou 201, status de sucesso, né, de created. E ele me retornou aqui também appID igual a gashes microservice.
+
+22
+00:07:47.710 --> 00:08:09.340
+Então, tudo certo. Bom, depois que nós já temos o nosso microserviço, que nós temos o nosso monolito atrás de um proxy reverso, nós precisamos fazer o switch, né? Nós precisamos virar a chave. Nós já testamos, nós verificamos que o nosso microserviço está funcionando, então agora é só fazer essa virada de chave. Então, vamos lá.
+
+23
+00:08:09.470 --> 00:08:23.800
+Para isso, basta nós atuarmos o nosso Prox Reverse. O nosso objetivo é isso, utilizar o padrão estrangulador é não ter que trabalhar no nosso monoliter, simplesmente trabalhar nesse Prox Reverse. Então, para isso, nós vamos voltar aqui no NGINX, no...
+
+24
+00:08:23.970 --> 00:08:47.290
+no Nginx Config, e nós vamos adicionar aqui uma nova regra, na verdade, duas novas regras. Deixa eu pegar aqui, que eu tenho a definição. Primeiro, eu vou criar aqui um novo upstream, Gashes Web API, esse upstream aqui aponta para o microserviço de Gashes, e observe que eu coloquei aqui a porta 8090. Além disso, nós vamos criar aqui mais duas regras.
+
+25
+00:08:48.510 --> 00:09:12.250
+Nós teremos aqui todas as requisições que acessarem v1 barra gashs serão redirecionadas para gashs e todas que acessarem v1 barra gashs barra alguma coisa, esse daqui é um prefixo, tá? Também serão direcionadas para gashs WebAPI. Bastava nós termos essa regra, porém, pra nós já garantirmos aí que os próximos endpoints que forem criados
+
+26
+00:09:12.250 --> 00:09:35.420
+Já estarão aqui, já vão dar match com essas regras aqui. Nós definimos essas duas regras, tá? Então, eu acho que é basicamente isso que nós precisamos. Nós já temos as nossas regras configuradas, eu vou salvar o arquivo. E agora, para que essas alterações sejam aplicadas, basta que eu execute o Docker Compose. Eu acho que é restart.
+
+27
+00:09:36.300 --> 00:10:03.970
+And next... And next. Vamos verificar se é isso mesmo. Ele está fazendo o restart aqui. E agora nós vamos voltar aqui no navegador e verificar se quando nós acessamos localhost e acessamos aqui a rota guests, nós vamos verificar para onde ele vai nos direcionar, tá? No momento, na verdade, anteriormente, antes de nós criarmos a regra, ele estava direcionando para o monolito. Agora, quando nós fazemos uma nova requisição,
+
+28
+00:10:03.970 --> 00:10:31.830
+Observe que ele retornou 201 novamente, porém, ele retornou AppID, Gashes, Microservice. Então, a nossa regra está certa. Agora, todas as requisições, elas estão passando pelo microserviço e não pelo monolito para a criação de hóspedes. Para os outros endpoints, vamos pegar aqui, por exemplo... Deixa eu verificar aqui. Esse endpoint que retorna um hotel pelo ID. Eu vou colocar um ID qualquer.
+
+29
+00:10:32.190 --> 00:10:38.990
+que não existe, então ele vai retornar 404, porém ele nos retorna aqui que o AppId é igual a monolito.
+
+30
+00:10:39.360 --> 00:11:03.240
+Então todas as nossas rotas são direcionadas para o monolito, exceto a nossa rota de hóspedes. E à medida que nós vamos extraindo os outros microserviços, nós vamos incrementando essas regras e nós vamos começando a estrangular o nosso monolito. O nosso monolito vai ficar cada vez menor, ele vai ter cada vez menos funcionalidades, cada vez mais fraco.
+
+31
+00:11:03.240 --> 00:11:17.970
+e os nossos micro-serviços passam a tomar conta, vão estrangular e finalmente nós não teremos mais um monoliso, nós teremos somente os nossos micro-serviços. Beleza? Espero que você tenha gostado dessa aula. Vejo você na nossa próxima aula.
+

@@ -1,0 +1,994 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:03.520
+Fala pessoal, bem-vindo ao curso sobre API Gateway.
+
+2
+00:00:03.980 --> 00:00:09.040
+Neste módulo, você aprenderá sobre como os APIs Gateway se comportam no contexto de microserviço,
+
+3
+00:00:09.560 --> 00:00:15.020
+além das principais diferenças entre os tipos de gates existentes e os principais players do mercado.
+
+4
+00:00:15.640 --> 00:00:23.540
+Como também ter uma visão dos trade-offs e suas implicações quando analisamos a diversidade entre latência e funcionalidade.
+
+5
+00:00:23.560 --> 00:00:24.120
+analisamos adversidades entre latência e funcionalidade.
+
+6
+00:00:27.020 --> 00:00:27.300
+Esses tópicos são importantes numa decisão arquitetural,
+
+7
+00:00:30.460 --> 00:00:30.900
+principalmente quando a gente está falando de aplicações um pouco sensíveis,
+
+8
+00:00:34.560 --> 00:00:35.100
+por exemplo, mobile, e até a depender aplicações web.
+
+9
+00:00:42.540 --> 00:00:42.680
+Então, existe sempre um certo peso entre esses dois requisitos,
+
+10
+00:00:44.580 --> 00:00:44.720
+latência e funcionalidade.
+
+11
+00:00:47.420 --> 00:00:49.160
+Então, a gente vai estar dando uma olhadinha sobre isso.
+
+12
+00:00:53.060 --> 00:00:53.640
+Bom, me apresentando aqui para você, eu me chamo Douglas,
+
+13
+00:00:57.760 --> 00:00:58.440
+eu sou engenheiro de software no Itaú, atualmente eu sou Tech Lead de um squad,
+
+14
+00:01:03.380 --> 00:01:04.080
+e há mais de 10 anos eu estou trabalhando com TI, principalmente voltado para a parte de back-end,
+
+15
+00:01:08.280 --> 00:01:09.020
+nesse contexto de aplicações cloud native e microserviços.
+
+16
+00:01:14.560 --> 00:01:14.800
+E diversas integrações no dia a dia com front, principalmente no mobile,
+
+17
+00:01:17.060 --> 00:01:17.980
+que a gente trabalha fortemente no Itaú.
+
+18
+00:01:22.540 --> 00:01:26.000
+Então, vou estar aqui trazendo para vocês um pouquinho desse contexto dos API Gators e como eles se integram no nosso contexto de microserviço.
+
+19
+00:01:26.520 --> 00:01:26.740
+Legal?
+
+20
+00:01:28.060 --> 00:01:32.020
+Bom, para a nossa agenda nesse primeiro módulo, eu separei três tópicos.
+
+21
+00:01:32.440 --> 00:01:37.120
+Sendo o primeiro, a gente vai estar falando um pouquinho ali sobre o contexto do API Gator
+
+22
+00:01:37.120 --> 00:01:42.200
+no ambiente de microserviço e, obviamente, em arquiteturas cloud native.
+
+23
+00:01:42.900 --> 00:01:45.360
+O segundo tópico é a diferença arquiteturais.
+
+24
+00:01:45.680 --> 00:01:47.920
+Então, os principais tipos que a gente vai estar falando aqui
+
+25
+00:01:47.920 --> 00:01:54.060
+é o back-end for front-end, gateways de borda e o gateways internos.
+
+26
+00:01:54.720 --> 00:01:56.880
+E o terceiro, para a gente finalizar esse módulo,
+
+27
+00:01:57.060 --> 00:01:59.600
+vai tratar mais sobre os trade-offs e as implicações,
+
+28
+00:01:59.600 --> 00:02:02.480
+quando a gente está olhando a latência e a funcionalidade
+
+29
+00:02:02.480 --> 00:02:06.640
+dentro da nossa jornada com o cliente.
+
+30
+00:02:06.800 --> 00:02:07.020
+Legal?
+
+31
+00:02:08.180 --> 00:02:14.700
+Bom, começando aqui nosso primeiro tópico, o que é um API Gateway?
+
+32
+00:02:15.360 --> 00:02:20.500
+O API Gateway é um componente central, quando a gente olha ali uma arquitetura de microserviços
+
+33
+00:02:20.500 --> 00:02:25.960
+em um ambiente cloud, que ele atua como um porteiro e esses
+
+34
+00:02:25.960 --> 00:02:28.080
+clientes, eles vão estar fazendo
+
+35
+00:02:28.080 --> 00:02:29.080
+essa requisição
+
+36
+00:02:29.080 --> 00:02:32.180
+esse componente
+
+37
+00:02:32.180 --> 00:02:34.020
+e ele vai ser responsável
+
+38
+00:02:34.020 --> 00:02:35.820
+por identificar e direcionar
+
+39
+00:02:35.820 --> 00:02:37.040
+para o serviço correto
+
+40
+00:02:37.040 --> 00:02:39.920
+então ele vai estar
+
+41
+00:02:39.920 --> 00:02:41.720
+recebendo todas as requisições de API
+
+42
+00:02:41.720 --> 00:02:43.380
+vai estar processando
+
+43
+00:02:43.380 --> 00:02:45.520
+vai autenticar, vai autorizar,
+
+44
+00:02:46.140 --> 00:02:50.680
+até transformar esses dados, dependendo da necessidade do cliente.
+
+45
+00:02:51.460 --> 00:02:55.480
+E o mais importante é esse roteamento, ele consegue identificar de forma automatizada
+
+46
+00:02:55.480 --> 00:03:00.340
+qual que é o microserviço correto, qual que é a aplicação que ele tem que direcionar aquela requisição.
+
+47
+00:03:01.540 --> 00:03:14.760
+Então, se a gente for pensar num cenário cotidiano, o Correios seria uma espécie de gateway, porque ele é responsável de garantir que cada encomenda seja processada,
+
+48
+00:03:15.040 --> 00:03:27.220
+tenha as informações do emissor e destinatário validadas e garantir que elas estão corretas e que ela chegue ao endereço da melhor forma possível, de forma correta.
+
+49
+00:03:27.920 --> 00:03:31.000
+Então, quando a gente olha a encomenda, é como se fosse uma requisição,
+
+50
+00:03:31.220 --> 00:03:34.700
+e essa validação dessas informações, uma autenticação, uma autorização,
+
+51
+00:03:34.940 --> 00:03:39.760
+ou até mesmo uma transformação de um dado, para poder chegar no meu serviço.
+
+52
+00:03:40.480 --> 00:03:44.580
+E aí, a entrega, propriamente dita, já seria o roteamento.
+
+53
+00:03:45.040 --> 00:03:49.500
+Então, o gate sabe qual é o endereço daquele serviço, daquele endpoint que você está chamando.
+
+54
+00:03:51.160 --> 00:03:58.220
+Então sem esse gateway, isso geraria uma complexidade muito grande no nosso ambiente de microserviços.
+
+55
+00:03:58.220 --> 00:04:07.460
+Porque imagine só, a gente tem vários e vários microserviços com até 10 endpoints sendo expostos em cada contexto.
+
+56
+00:04:08.420 --> 00:04:10.840
+E imagine você ter que lidar com isso diretamente.
+
+57
+00:04:11.560 --> 00:04:14.300
+Cada cliente tendo que saber qual é o microserviço que ele tem que chamar.
+
+58
+00:04:15.020 --> 00:04:16.680
+Viraria uma loucura, concorda?
+
+59
+00:04:17.420 --> 00:04:21.660
+Então, aumentaria a complexidade de evolução e manutenção dessa plataforma.
+
+60
+00:04:22.360 --> 00:04:26.240
+O APHator já vem para mitigar isso. Então, a gente tem um único ponto de entrada
+
+61
+00:04:26.240 --> 00:04:29.380
+que ele cuida de toda essa gestão para a gente.
+
+62
+00:04:31.420 --> 00:04:35.400
+E aqui, a gente começa a vislumbrar um pouco
+
+63
+00:04:35.400 --> 00:04:37.820
+como que é essa arquitetura dentro do ambiente cloud.
+
+64
+00:04:38.820 --> 00:04:43.300
+Então, aqui, óbvio, eu estou abstraindo providers cloud
+
+65
+00:04:43.300 --> 00:04:45.560
+justamente para ficar mais claro o entendimento.
+
+66
+00:04:46.080 --> 00:04:48.400
+Então, quando a gente olha aqui a nossa camada de clientes,
+
+67
+00:04:48.480 --> 00:04:51.260
+a gente tem uma aplicação mobile e tem uma aplicação web,
+
+68
+00:04:51.300 --> 00:04:53.580
+que está interagindo com os nossos microserviços.
+
+69
+00:04:53.580 --> 00:04:58.580
+Só que perceba que o Gator está blindando a minha camada de microserviços,
+
+70
+00:04:59.620 --> 00:05:03.840
+onde eu tenho ali produtos, carrinhos, check-out, pedidos,
+
+71
+00:05:05.700 --> 00:05:07.940
+e cada microserviço vai ter seu protocolo de disposição,
+
+72
+00:05:08.660 --> 00:05:09.920
+como que ele vai gerenciar
+
+73
+00:05:09.920 --> 00:05:11.860
+e o Gator vai estar lidando com
+
+74
+00:05:11.860 --> 00:05:13.800
+algumas certas funcionalidades
+
+75
+00:05:13.800 --> 00:05:16.100
+importantes para a gente. Por exemplo,
+
+76
+00:05:16.740 --> 00:05:17.960
+autenticação e
+
+77
+00:05:17.960 --> 00:05:18.640
+autorização,
+
+78
+00:05:20.040 --> 00:05:21.960
+a própria parte ali de rate limit
+
+79
+00:05:21.960 --> 00:05:23.960
+que é um componente muito importante
+
+80
+00:05:23.960 --> 00:05:26.360
+quando a gente está falando de uma arquitetura de micro serviços.
+
+81
+00:05:27.660 --> 00:05:31.140
+Então, agora a gente pega esse cenário aqui de e-commerce,
+
+82
+00:05:31.620 --> 00:05:37.220
+se eu ia pegar Gate, o cliente ia ter que fazer aquele monte de chamadas para cada micro serviço.
+
+83
+00:05:37.220 --> 00:05:42.080
+Então, imagine o front tendo que lidar com essa série de orquestrações.
+
+84
+00:05:43.140 --> 00:05:46.040
+Então, com o Gate, ele vai fazer apenas uma chamada
+
+85
+00:05:46.040 --> 00:05:49.380
+e o Gator consegue gerenciar e encarregar de todo o resto.
+
+86
+00:05:49.680 --> 00:05:53.520
+Então, isso vai simplificar a comunicação, vai garantir a segurança
+
+87
+00:05:53.520 --> 00:05:57.500
+e, além de tudo, a gente vai conseguir otimizar a performance da nossa plataforma.
+
+88
+00:06:00.120 --> 00:06:05.100
+Mas aí, como que o Gator funciona nesses microserviços?
+
+89
+00:06:10.860 --> 00:06:11.620
+A gente tem aqui alguns pilares que ele acaba entregando e facilitando essa comunicação.
+
+90
+00:06:16.160 --> 00:06:16.300
+Então, quando a gente fala de roteamento inteligente, é realmente ele conseguir direcionar essa requisição,
+
+91
+00:06:22.100 --> 00:06:22.640
+entregar SPLoad para as APIs dos nossos microserviços da forma melhor possível.
+
+92
+00:06:26.880 --> 00:06:27.780
+Ele já vai estar nessa configuração lá, ele já vai entender e garantir que ela seja entregue.
+
+93
+00:06:29.740 --> 00:06:30.520
+A gente vai ter lá autenticação e autorização.
+
+94
+00:06:35.900 --> 00:06:36.800
+Então, quando um cliente me chamar, eu vou validar se as credenciais de acesso dele são válidas. Então, eu vou falar.
+
+95
+00:06:37.380 --> 00:06:38.040
+Pô, legal.
+
+96
+00:06:38.660 --> 00:06:41.700
+Você, mobile, você está autorizado.
+
+97
+00:06:42.220 --> 00:06:43.780
+Você está autenticado, perdão.
+
+98
+00:06:50.920 --> 00:07:05.740
+Aqui, suas credenciais são válidas, porém você não tem acesso à rota de pedidos. Um exemplo prático do dia a dia, você fez uma compra no e-commerce e aí você recebe um link através de um SMS, WhatsApp, onde direciona uma página onde você consegue fazer o rastreamento em tempo real
+
+99
+00:07:05.740 --> 00:07:07.200
+do seu pedido.
+
+100
+00:07:07.860 --> 00:07:10.500
+Lá o motoboy, a transportadora
+
+101
+00:07:10.500 --> 00:07:12.240
+e você consegue acompanhar.
+
+102
+00:07:12.600 --> 00:07:14.420
+Então aquele cliente,
+
+103
+00:07:14.420 --> 00:07:16.300
+aquele web, ele vai ter
+
+104
+00:07:16.300 --> 00:07:18.300
+a autorização de
+
+105
+00:07:18.300 --> 00:07:20.820
+consumir a rota de rastreamento
+
+106
+00:07:20.820 --> 00:07:21.980
+daquele pedido.
+
+107
+00:07:22.340 --> 00:07:24.620
+Ele não vai ter mais autorização para consultar
+
+108
+00:07:24.620 --> 00:07:26.880
+pedidos de outro cliente
+
+109
+00:07:26.880 --> 00:07:30.120
+ou históricos de pedido ou fazer um checkout.
+
+110
+00:07:31.320 --> 00:07:35.720
+Então, esse mecanismo de autenticação e autorização é muito importante
+
+111
+00:07:35.720 --> 00:07:37.700
+dentro de um contexto de microserviço.
+
+112
+00:07:38.620 --> 00:07:42.260
+E aí também a gente consegue trabalhar com vários protocolos de segurança.
+
+113
+00:07:42.260 --> 00:07:46.540
+Os mais famosos que a gente usa no dia a dia hoje
+
+114
+00:07:46.540 --> 00:07:54.580
+JWT e o ALF. Reach Limiting, quando a gente está trabalhando com microserviços é muito comum
+
+115
+00:07:54.580 --> 00:07:59.980
+principalmente nos dias de hoje onde tá que cibernéticos principalmente DDOS são cada vez
+
+116
+00:07:59.980 --> 00:08:05.380
+comum conseguimos mitigar isso então o Gator já vai ser uma primeira camada
+
+117
+00:08:05.380 --> 00:08:06.820
+de segurança
+
+118
+00:08:06.820 --> 00:08:08.120
+que vai impedir que o meu
+
+119
+00:08:08.120 --> 00:08:10.480
+parque microservice seja bombardeado
+
+120
+00:08:10.480 --> 00:08:12.400
+então ele já vai conseguir
+
+121
+00:08:12.400 --> 00:08:14.680
+recusar diversas requisições que
+
+122
+00:08:14.680 --> 00:08:16.700
+for além do normal, além
+
+123
+00:08:16.700 --> 00:08:18.940
+da forma que eu configurei
+
+124
+00:08:18.940 --> 00:08:21.140
+e isso vai evitar uma sobrecarga no meu sistema
+
+125
+00:08:21.140 --> 00:08:22.760
+agregação
+
+126
+00:08:22.760 --> 00:08:24.940
+de resposta, então a depender
+
+127
+00:08:24.940 --> 00:08:27.960
+da necessidade do
+
+128
+00:08:27.960 --> 00:08:29.800
+web, do client web
+
+129
+00:08:29.800 --> 00:08:31.840
+ou mobile, ele consegue também
+
+130
+00:08:31.840 --> 00:08:33.380
+pegar essas respostas
+
+131
+00:08:33.380 --> 00:08:35.640
+de diversas APIs e fazer
+
+132
+00:08:35.640 --> 00:08:37.220
+uma agregação e devolver
+
+133
+00:08:37.220 --> 00:08:38.980
+num único tipo de resposta.
+
+134
+00:08:39.440 --> 00:08:41.540
+Ou até mesmo transformá-la. É uma coisa
+
+135
+00:08:41.540 --> 00:08:43.420
+muito comum. Então você tem
+
+136
+00:08:43.420 --> 00:08:45.860
+APIs que elas ainda não foram
+
+137
+00:08:45.860 --> 00:08:47.680
+modernizadas
+
+138
+00:08:47.680 --> 00:08:49.780
+e elas ainda estão trabalhando
+
+139
+00:08:49.780 --> 00:08:51.960
+com protocolo SOAP, por exemplo
+
+140
+00:08:51.960 --> 00:08:53.780
+então você consegue
+
+141
+00:08:53.780 --> 00:08:55.500
+fazer com que o Gator se entregue
+
+142
+00:08:55.500 --> 00:08:57.300
+se integre com esse SOAP
+
+143
+00:08:57.300 --> 00:08:59.860
+e faça essa conversão pra um JSON
+
+144
+00:08:59.860 --> 00:09:01.440
+e assim o web
+
+145
+00:09:01.440 --> 00:09:03.940
+o mobile, ele vai conseguir consumir um JSON
+
+146
+00:09:03.940 --> 00:09:07.160
+sem saber que existe um SOAP ali por trás.
+
+147
+00:09:07.660 --> 00:09:12.300
+Então é muito comum também essa abordagem quando a gente está falando de modernização de aplicações.
+
+148
+00:09:13.480 --> 00:09:17.500
+E uma funcionalidade muito legal que é o cache dessas requisições.
+
+149
+00:09:17.780 --> 00:09:25.340
+Então quando você tem uma rota que o dado não muda com muita frequência e o Gator identifica que os parâmetros, os headers
+
+150
+00:09:25.340 --> 00:09:27.680
+são iguais
+
+151
+00:09:27.680 --> 00:09:29.840
+ao intervalo de tempo
+
+152
+00:09:29.840 --> 00:09:31.960
+configurado, ele nem vai fazer essa
+
+153
+00:09:31.960 --> 00:09:33.960
+chamada diretamente ao seu serviço.
+
+154
+00:09:34.040 --> 00:09:35.480
+Ele vai conseguir manter no cache
+
+155
+00:09:35.480 --> 00:09:38.000
+e otimizar. É onde você vai ganhar
+
+156
+00:09:38.000 --> 00:09:39.620
+muito em velocidade,
+
+157
+00:09:39.880 --> 00:09:41.680
+em tempo de resposta e também
+
+158
+00:09:41.680 --> 00:09:43.800
+em disponibilidade do seu serviço,
+
+159
+00:09:43.900 --> 00:09:47.320
+porque você não vai estar sobrecarregando suas aplicações.
+
+160
+00:09:48.520 --> 00:09:49.160
+Show de bola?
+
+161
+00:09:50.260 --> 00:09:52.620
+Então, uma das ferramentas bastante populares
+
+162
+00:09:52.620 --> 00:09:55.220
+quando a gente está falando de criação de API Gateway,
+
+163
+00:09:55.800 --> 00:10:00.760
+aqui eu trouxe as cinco principais que a gente costuma ouvir falar muito no mercado,
+
+164
+00:10:01.360 --> 00:10:03.860
+principalmente dois ali que são de provedores cloud,
+
+165
+00:10:03.860 --> 00:10:05.980
+o Kong API Gateway
+
+166
+00:10:05.980 --> 00:10:07.320
+além dele ser open source
+
+167
+00:10:07.320 --> 00:10:09.820
+ser altamente extensível através
+
+168
+00:10:09.820 --> 00:10:12.180
+dos seus plugins, ele foi
+
+169
+00:10:12.180 --> 00:10:14.460
+baseado no Nginx, no OpenHast
+
+170
+00:10:14.460 --> 00:10:16.060
+para atender a alta
+
+171
+00:10:16.060 --> 00:10:17.880
+performance, então esse cara
+
+172
+00:10:17.880 --> 00:10:19.540
+ele é totalmente voltado
+
+173
+00:10:19.540 --> 00:10:21.920
+a um cenário onde você precisa
+
+174
+00:10:21.920 --> 00:10:23.280
+ter uma alta
+
+175
+00:10:23.280 --> 00:10:26.440
+você tem uma alta volumetria de requisições
+
+176
+00:10:26.440 --> 00:10:29.440
+e seu requisito é ter uma alta performance.
+
+177
+00:10:30.060 --> 00:10:34.540
+Então, para ele ter sido construído em cima do Nginx, que já é o próximo que a gente vai estar falando,
+
+178
+00:10:35.660 --> 00:10:40.600
+ele é muito performático, então em um cenário de alta performance e baixa latência,
+
+179
+00:10:41.220 --> 00:10:43.040
+esse cara é fundamental.
+
+180
+00:10:43.700 --> 00:10:45.900
+Além do suporte a plugins e personalização,
+
+181
+00:10:46.100 --> 00:10:48.180
+quando a gente utiliza ali a linguagem Lua
+
+182
+00:10:48.180 --> 00:10:50.140
+para conseguir construir em cima do Open REST.
+
+183
+00:10:50.860 --> 00:10:52.060
+Ah, um detalhe
+
+184
+00:10:52.060 --> 00:10:54.200
+que acabei esquecendo de comentar no Kong.
+
+185
+00:10:55.300 --> 00:10:56.000
+O princípio,
+
+186
+00:10:57.300 --> 00:10:57.840
+base dele
+
+187
+00:10:57.840 --> 00:10:59.580
+é ser altamente
+
+188
+00:10:59.580 --> 00:11:01.360
+voltado a plugins.
+
+189
+00:11:02.180 --> 00:11:04.000
+Então você consegue colocar uma série de
+
+190
+00:11:04.000 --> 00:11:06.200
+plugins lá no seu API
+
+191
+00:11:06.200 --> 00:11:07.980
+Gator e adicionar diversas
+
+192
+00:11:07.980 --> 00:11:10.260
+funcionalidades. Autenticação, autorização,
+
+193
+00:11:10.620 --> 00:11:11.760
+transformação de dado,
+
+194
+00:11:12.900 --> 00:11:14.220
+troca de certificado
+
+195
+00:11:14.220 --> 00:11:16.200
+e por aí vai. O céu
+
+196
+00:11:16.200 --> 00:11:17.000
+é o limite aqui.
+
+197
+00:11:17.760 --> 00:11:20.020
+Tem o Amazon API Gator, que é
+
+198
+00:11:20.020 --> 00:11:22.220
+praticamente um dos
+
+199
+00:11:22.220 --> 00:11:24.120
+maiores players do mercado hoje
+
+200
+00:11:24.120 --> 00:11:25.240
+junto com a Google
+
+201
+00:11:25.240 --> 00:11:27.860
+ele é totalmente gerenciado com a AWS
+
+202
+00:11:27.860 --> 00:11:30.140
+ele consegue garantir uma série de integrações
+
+203
+00:11:30.140 --> 00:11:32.300
+nativos com os serviços cloud dele
+
+204
+00:11:32.300 --> 00:11:34.240
+então além de você conseguir
+
+205
+00:11:34.240 --> 00:11:35.780
+conectar com um ALB
+
+206
+00:11:35.780 --> 00:11:37.900
+um NLB, você vai ter lá um
+
+207
+00:11:37.900 --> 00:11:40.140
+uma Lambda, você vai ter
+
+208
+00:11:40.140 --> 00:11:42.160
+um SQS, você vai
+
+209
+00:11:42.160 --> 00:11:44.580
+conseguir fazer qualquer tipo de integração
+
+210
+00:11:44.580 --> 00:11:47.100
+que ali a própria AWS fornece para a gente.
+
+211
+00:11:48.380 --> 00:11:53.700
+Tem o API-D, que é da própria Google, então é uma solução bem robusta,
+
+212
+00:11:53.840 --> 00:12:00.080
+ela consegue integrar com diversos tipos de protocolos,
+
+213
+00:12:00.080 --> 00:12:04.520
+então um exemplo até legal é que ela consegue se conectar de forma nativa
+
+214
+00:12:04.520 --> 00:12:12.140
+com o Java Database Connective, nosso querido aí o JDBC, e devolver essa informação em REST.
+
+215
+00:12:12.140 --> 00:12:24.400
+Então aqui também é um claro padrão de como ele consegue transformar essas informações, independente do protocolo que ele está se integrando, no API REST.
+
+216
+00:12:24.560 --> 00:12:30.020
+E isso fica totalmente transparente aos nossos clientes.
+
+217
+00:12:30.540 --> 00:12:36.280
+Além também de balanceamento de carga, autenticação de serviço, como os outros já fornecem.
+
+218
+00:12:37.060 --> 00:12:40.660
+Tem o issue, quando a gente está olhando mais para a parte de Service Mesh.
+
+219
+00:12:41.320 --> 00:12:44.540
+Qual que é a principal diferença aqui do issue para os demais?
+
+220
+00:12:44.540 --> 00:12:46.200
+O issue é um
+
+221
+00:12:46.200 --> 00:12:52.880
+gateway muito voltado de serviço para serviço, então ele está dentro ali do Kubernetes,
+
+222
+00:12:52.880 --> 00:12:56.760
+onde que ele consegue entregar as capacidades de balanceamento de carga ali automático,
+
+223
+00:12:56.760 --> 00:13:00.820
+porque ele vai identificar o seu serviço rodando, além da autenticação de serviço
+
+224
+00:13:00.820 --> 00:13:05.020
+para serviço, monitoramento entre outras funcionalidades, rastreabilidade.
+
+225
+00:13:05.140 --> 00:13:07.740
+Então, ele tem uma observabilidade muito forte quando você está falando
+
+226
+00:13:07.740 --> 00:13:13.280
+num contexto ali kubernetesado com Docker.
+
+227
+00:13:14.800 --> 00:13:20.540
+Então, a escolha do seu caso de uso para uma infraestrutura nesse sentido
+
+228
+00:13:20.540 --> 00:13:26.040
+vai depender muito da necessidade que você
+
+229
+00:13:26.040 --> 00:13:27.940
+precisa atender. Então, se você
+
+230
+00:13:27.940 --> 00:13:30.020
+precisa de uma alta
+
+231
+00:13:30.020 --> 00:13:31.700
+performance, uma baixa latência,
+
+232
+00:13:32.060 --> 00:13:34.080
+um Nginx, um Kong
+
+233
+00:13:34.080 --> 00:13:35.380
+vai te atender muito bem.
+
+234
+00:13:36.220 --> 00:13:38.020
+Dependendo da transformação dos dados
+
+235
+00:13:38.020 --> 00:13:40.240
+através de plugins, ele vai funcionar
+
+236
+00:13:40.240 --> 00:13:42.120
+super tranquilo, ou se você já tiver
+
+237
+00:13:42.120 --> 00:13:44.040
+dentro de um provedor como
+
+238
+00:13:44.040 --> 00:13:45.300
+a AWS, a IPG,
+
+239
+00:13:45.820 --> 00:13:47.460
+você consegue também utilizar esse
+
+240
+00:13:47.460 --> 00:13:49.700
+serviço de forma nativa.
+
+241
+00:13:50.780 --> 00:13:51.760
+Então, na próxima aula,
+
+242
+00:13:52.100 --> 00:13:53.760
+a gente vai estar olhando um pouquinho mais
+
+243
+00:13:53.760 --> 00:13:56.000
+de alguns componentes
+
+244
+00:13:56.520 --> 00:14:01.840
+dos tipos de gateway
+
+245
+00:14:01.840 --> 00:14:03.140
+que a gente vai estar trabalhando.
+
+246
+00:14:03.680 --> 00:14:09.840
+O que a gente comentou lá, o BFF, o Gateway de borda e o nosso Gateway interno.
+
+247
+00:14:10.240 --> 00:14:12.040
+Espero que você tenha gostado dessa aula até aqui,
+
+248
+00:14:12.800 --> 00:14:15.320
+forte abraço e até a próxima aula!
+

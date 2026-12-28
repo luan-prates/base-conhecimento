@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.810 --> 00:00:27.100
+Nesta aula, nós vamos iniciar o último capítulo do curso, que é sobre Docker em produção. Na verdade, falar sobre isso dessa forma, Docker em produção, é algo estranho, porque hoje, como containers é um padrão de mercado, uma imagem Docker pode ser hospedada em qualquer lugar.
+
+2
+00:00:28.650 --> 00:00:58.000
+pois o Docker utiliza o padrão OCI, que é o padrão de mercado hoje. Docker não é a única ferramenta que roda containers, nós temos N ferramentas. Ferramentas, inclusive, que nem conhecemos. Mas o ponto é que essa imagem gerada com Docker vai funcionar em outras ferramentas. Então a questão é que não importa necessariamente o lugar, você não é obrigado a usar o Docker em produção.
+
+3
+00:00:59.080 --> 00:01:26.090
+A questão é que nós temos que entender as opções existentes, as vantagens e desvantagens de cada uma dessas opções. Por exemplo, se você tem acesso a uma VPS em qualquer serviço, em qualquer hospedagem, seja no Brasil ou fora, que já venha com o Docker, ou que você possa instalar o Docker, você consegue hospedar a sua aplicação com um Docker Compose comum.
+
+4
+00:01:26.200 --> 00:01:35.610
+Claro, recomendado que você faça algumas configurações voltadas para a produção, mas se você consegue hospedar, disponibilizar no seu domínio, ok.
+
+5
+00:01:37.160 --> 00:02:01.600
+Também conseguimos fazer isso com um docker CLI apenas. Vai que você não tenha muitos containers para poder fazer o deploy, apenas com um docker run ou um docker create, você cria o seu container, deixa algo mais simples rodando, e tá tudo bem, você está usando containers em produção. A questão é que essas duas ferramentas, tanto docker-compose quanto docker-cli-padrão,
+
+6
+00:02:03.220 --> 00:02:09.920
+Você vai ter que gerir o seu ambiente, você vai ter que garantir que o Docker está instalado de forma segura.
+
+7
+00:02:11.610 --> 00:02:40.970
+que os containers estão rodando, que o Docker Engine está funcionando, porque às vezes pode ter algum problema que não é necessariamente o container, mas ele não funciona, os seus containers param. É você que é o gestor do seu ambiente. E dependendo do contexto, isso pode não valer a pena, também porque essas duas ferramentas são limitadas para ambientes mais complexos. Elas não vão dar, por exemplo, gestão de secrets,
+
+8
+00:02:41.950 --> 00:03:02.910
+nós já vimos isso aqui no curso, zero downtime ao fazer redeploys, se você precisa colocar uma nova versão, no caso de um Docker Compose por exemplo, você vai ter que chegar no YAML, mudar a tag, parar o container que está sendo executado, vai parar o projeto inteiro
+
+9
+00:03:04.120 --> 00:03:22.720
+e depois pedir pro docker puxar essa nova versão, fazer um up-build, pronto, aí ele vai subir, então essa janela de tempo, alguns segundos ou até alguns minutos, os seus clientes não vão conseguir acessar a aplicação. Isso pode ser aceitável pra algum projeto? Pode!
+
+10
+00:03:24.050 --> 00:03:45.210
+mas nós temos que ter consciência disso. Se você quer um controle maior sobre a orquestração, e essa palavra é correta, orquestração dos seus containers em produção, é recomendado que você use essas ferramentas, ou um Dock Swarming, um container autogerenciado, Kubernetes ou outras ferramentas.
+
+11
+00:03:46.760 --> 00:04:04.480
+Vamos falar sobre o Docker Swarm. É uma ferramenta embutida no próprio Docker. Quando você instala na sua máquina, já vai estar à disposição. Ele é chamado, na verdade, de Docker Compose Tunado, porque aqui nós teremos um cluster com máquinas,
+
+12
+00:04:05.950 --> 00:04:25.980
+Para que nós tenhamos alta disponibilidade em relação a esses containers, nós podemos criar réplicas em máquinas diferentes. Se uma máquina falhar, as outras vão estar continuando a disponibilizar esses containers. Então, com o Docker Swarm, nós temos um zero downtime no deploy.
+
+13
+00:04:27.200 --> 00:04:56.960
+permite que você faça o deploy, mantendo a sua aplicação antiga no A, até que a nova vai subindo. Conseguimos fazer gerenciamento de segredos e várias configurações em cima do cluster, integração com outras ferramentas. Mas a questão do Docker Swarm é que é difícil você encontrar uma cloud que te dê isso autogerenciado. Você vai ter que trabalhar on-premise. Também você vai ter que fazer a gestão disso.
+
+14
+00:04:57.070 --> 00:05:24.770
+e aí pode não ser o caso da sua empresa. Porque principalmente se você não tem experiência com Docker ou com gestão de servidores, pode ser um tiro no pé. Aí vão entrar outras opções, como containers autogerenciados e Kubernetes. Containers autogerenciados são muito bons. Você vai encontrar esses containers autogerenciados
+
+15
+00:05:25.180 --> 00:05:41.400
+no Google Cloud, na Azure da Microsoft, na AWS você apenas entra num painel visual e fala assim, eu quero criar um container da minha aplicação, está na porta tal, vai se relacionar com essas outras aplicações aqui
+
+16
+00:05:41.400 --> 00:06:07.030
+você monta uma espécie de Docker Compose apenas clicando e preenchendo algumas informações, ele gerencia tudo para você. Normalmente, esses containers auto-gerenciados têm o Kubernetes por trás, mas você não precisa ficar preocupado com isso. A preocupação é apenas na sua aplicação, você não preocupa com o seu ambiente. Então, todas elas vão ter serviços como o Google Cloud Run, o Azure Container Service,
+
+17
+00:06:07.750 --> 00:06:33.300
+e o Elastic Container Service são os nomes desses serviços, mas você vai encontrar uma série de outras hospedagens também que têm isso. É eficiente porque você paga somente quando o container está rodando. Então, containers que não precisam ficar rodando o tempo inteiro são desligados e aí você acaba economizando com isso. Não tem nenhuma manutenção de infraestrutura, tudo é por conta da própria cloud. Mas aí se você quer, de fato,
+
+18
+00:06:34.280 --> 00:07:00.320
+uma orquestração avançadas com o seu total controle, aí vai entrar justamente esse carinha aqui, que é o Kubernetes, que é o falado, a cloud dos containers. Você pode instalar de forma manual, fazer a sua gestão, que é a ferramenta open source, mas você pode pegar ele autogerenciado na AWS, na Azure,
+
+19
+00:07:00.520 --> 00:07:13.690
+no Google Cloud, na DigitalOcean, inclusive a FullCycle utiliza Kubernetes, nós utilizamos na DigitalOcean. É muito bom, porque aí você delega essa responsabilidade de gestão
+
+20
+00:07:14.330 --> 00:07:41.710
+da infraestrutura para a cloud. Você vai gerir apenas as configurações do seu próprio Kubernetes. Aqui nós temos controle total. Conceitos até mais avançados, que é pod, eu não quero falar sobre isso aqui. Você consegue fazer de tudo com Kubernetes. Então, empresas grandes ou que têm projetos maiores ou muitos projetos vão acabar usando Kubernetes por todas as suas conveniências, mas
+
+21
+00:07:41.710 --> 00:08:00.450
+Tem N outras ferramentas. A questão é que nós temos que entender justamente esses benefícios entre uma ferramenta e outra. A questão de você fazer a gestão da sua infraestrutura ou delegar para um terceiro e preocupar apenas com o seu container.
+
+22
+00:08:00.920 --> 00:08:24.950
+Não interessa a ferramenta, a imagem doc que nós estamos produzindo aqui vai rodar em qualquer lugar. Eu criei uma tabela na parte de docs do projeto, elencando todas as ferramentas que eu mencionei, o modo de usar, quando usar, exemplos de onde usar, vantagens e desvantagens. Tem um caso que eu não disse, mas ele ainda não está estável, pelo menos no momento que eu estou gravando essa aula.
+
+23
+00:08:25.510 --> 00:08:54.630
+que é o Docker Compose autogerenciado. Tanto Google Cloud e Azure fizeram a parceria com a Docker, permitindo que se rode um comando em cima de um Docker Compose e ele implanta os containers. No final das contas, é Kubernetes por trás também. Mas veja, nem configuração mais num painel da Cloud será necessário. Então, vamos ficar de olho nessa opção. Mas aqui no curso, como o nosso foco é Docker,
+
+24
+00:08:56.150 --> 00:09:23.180
+Eu vou mostrar como fazer a execução dos containers em produção usando o Docker Compose de forma manual e o Docker Suave, que é esse Docker Compose tunado. E o importante é que, a partir dessa aula agora, você abre a cabeça sabendo que existem essas possibilidades e vai aprendendo a tomar melhores decisões ao fazer deploys. Você não pode
+
+25
+00:09:23.860 --> 00:09:38.560
+ser muito radical toda hora usar o kubernetes pra coisa simples ou as vezes escolher fazer um deploy com docker compose sendo que é um container autogerenciado
+
+26
+00:09:39.130 --> 00:10:07.720
+resolve a maioria das situações. Essas aqui são dicas de ouro, porque é justamente a questão do custo. O custo não é só o dinheiro que você está pagando no final do mês, mas é o custo de tempo, de esforço. Por quê? Vai valer a pena manter um ambiente manual que você vai ter que fazer a gestão? Pode ser que valha. Eu conheço muitas empresas que não querem trabalhar com containers autogerenciados.
+
+27
+00:10:08.850 --> 00:10:32.070
+Querem trabalhar com o Sudock Compose Manual. Então, nós vamos consolidar esses conceitos aqui, mas eu recomendo que, após o curso, você brinque com containers autogerenciados. Você pode criar uma conta na AWS, tem 12 meses de gratuidade. Pegue uma aplicação sua, alguma coisa aqui do curso, use...
+
+28
+00:10:32.860 --> 00:10:48.500
+o AWS FireGate ou Elastic Container Service e faça o deploy. Depois use um Kubernetes, porque o Docker Swarm e o Docker Compose Manual você já vai ter visto aqui no curso. E assim, isso vai te abrir mais a cabeça
+
+29
+00:10:48.770 --> 00:11:07.270
+vai solidificar os conceitos que nós vamos ver aqui. Na verdade, usar a ferramenta em si não é um problema a princípio. O ruim é você tomar uma escolha que não é adequada, não está atendendo as necessidades de negócio, que depois vai te trazer uma série de problemas.
+
+30
+00:11:07.510 --> 00:11:25.600
+Portanto, para que nós possamos concluir, nós temos opções. Você vai fazer a gestão e opções autogerenciadas. Essas opções que você tem que fazer a gestão. Docker Compose, Docker CLI padrão, Docker Swarm, Kubernetes e outras ferramentas que eu não vou citar aqui.
+
+31
+00:11:26.410 --> 00:11:40.430
+Docker Compose e Docker CLI são projetos mais simples. Se você tem uma VPS mais modesta, é algo mais simples, você pode até economizar dinheiro. Não tem um grande risco de gestão, até mesmo...
+
+32
+00:11:41.540 --> 00:11:58.920
+dificilmente vai comprometer algo em questão de segurança, então pode ser uma boa escolha. Você precisa de mais controle, mais disponibilidade, Docker Swarm, que você vai ter um cluster com várias máquinas, mais possibilidades. Se há algo muito avançado, Kubernetes, mas claro,
+
+33
+00:11:59.620 --> 00:12:21.770
+Já chegando no caso do Kubernetes, você vai ter que gerir essas máquinas, ver se elas estão saudáveis, fazer manutenções de tempos em tempos. Tem que ser para quem conhece, principalmente no caso do Kubernetes. Tem empresas que têm os seus próprios clusters de Kubernetes. Pegar autogerenciado pode ser melhor.
+
+34
+00:12:26.060 --> 00:12:49.870
+Já o Docker Swarm é muito difícil achar alguma empresa que te dê ele autogerenciado. Mas se você quer algo complexo, Kubernetes. Mas, em muitas situações, a escolha de um container autogerenciado pode ser a melhor opção, porque você vai reduzir o custo de manutenção, o controle sai da sua mão e vai para a cloud,
+
+35
+00:12:51.000 --> 00:13:16.890
+Por que eu iria querer o controle fora da minha mão? Poxa, porque eu não tenho capacidade operacional para poder ficar mexendo com a infra. Então, delego isso para um terceiro. Você vai se preocupar apenas com o seu container. E aqui você paga apenas por hora. Se partes do dia o seu container ou seus containers não rodam, você deixa de pagar aquela infraestrutura. Você não paga 24 por 7.
+
+36
+00:13:16.890 --> 00:13:33.860
+Isso pode baratear os custos. Fora essa questão da preocupação com a infra. Então, a questão é você entender do negócio os custos e tomar uma decisão assertiva. Pode ser que você comece com um Docker Compose manual,
+
+37
+00:13:34.840 --> 00:14:01.710
+e depois migre para o Swarm, depois migre para o Autogerenciado, depois migre para o Kubernetes. Não tente escolher a melhor opção. Muitas vezes você vê que você não tem conhecimento, a sua empresa não está madura para tomar parte de um Kubernetes ou de um Swarm, enfim, aí você está delegando essas responsabilidades para terceiros. Isso se chama entender o contexto.
+
+38
+00:14:02.300 --> 00:14:28.720
+Você toma a decisão que é melhor para o momento, mas depois com mais maturidade, com mais entendimento, você toma melhores decisões e vai mudando. Nada que é batido em pedra. Lembre-se, você tem a sua imagem ou suas imagens, elas funcionam em qualquer uma dessas ferramentas. Você pode trocar isso a qualquer momento. Obviamente tem o custo de troca, mas você não está preso. Você pode mudar tanto de empresa quanto de ferramenta.
+

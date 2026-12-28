@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:15.690
+o pattern de decorator é muito comumente associado a matryoshka ou a boneca russa em que você tem uma jóia, algum elemento precioso que você inclui dentro de uma boneca, aquela boneca dentro de outra boneca, dentro de outra boneca
+
+2
+00:00:16.110 --> 00:00:31.000
+e por sua vez vai dentro de outras e outras bonecas até o momento que você tem inúmeras bonecas uma dentro da outra e a joia, o elemento mais precioso está dentro especificamente da boneca mais interna possível
+
+3
+00:00:31.640 --> 00:01:01.360
+É muito comum. Onde você for buscar essa implementação, esse pattern, ele vai ter esse conceito. E essa implementação, ela ilustra bem. Essa ilustração, ela caracteriza muito bem esse pattern. Porque, no nosso exemplo, precisamos de algo semelhante. Precisamos empilhar comportamentos, acrescentar comportamentos de forma que quem está acessando aqui, ele tenha surpresa. Tipo, eu estou enxergando uma boneca.
+
+4
+00:01:01.760 --> 00:01:27.140
+mas dentro dela tem outra boneca que tem outra e isso de forma transparente fácil de dar manutenção a semelhança entre o pattern decorator e o adapter é muito grande a diferença é que você agora tem um elemento adicional que seria uma classe abstrata que seria o base decorator e aí você tem os decorators de fato que implementa essa interface, ou melhor dizendo essa classe abstrata
+
+5
+00:01:28.050 --> 00:01:55.840
+essa classe abstrata implementa por sua vez a mesma interface que o componente concreto que vamos estender, que vamos customizar. Particularmente darei até para simplificar esse desenho, removendo potencialmente o Base Decorator, de forma que se a gente pudesse tratar o componente e o decorator como apenas mais uma extensão da interface, mas aqui você pode acabar gerando anomalias ou
+
+6
+00:01:56.330 --> 00:02:25.040
+Enfim, consequências ruins para sua implementação. Talvez valha mais a pena segregar para evitar erros ou problemas, enfim, onde você acidentalmente tome um componente concreto por um decorator e acabe contando com uma funcionalidade que ela deveria existir e não existe. Então, acho que essa implementação faz muito mais sentido, deixa muito mais separado o código onde você separa o que é, de fato, componente concreto e o que é decorator.
+
+7
+00:02:25.710 --> 00:02:41.640
+Como é que seria isso na prática, como seria essa integração? Imagina que eu tenho o componente A, qual é a interface do componente B? Lembrando que aqui as interfaces são iguais, certo? Não é a mesma interface, mas apenas para facilitar o entendimento.
+
+8
+00:02:43.350 --> 00:02:59.560
+Então, o componente A conhece a interface do componente B e interage com ela, ou melhor, incorpora no seu módulo, na sua classe aqui, a existência lá no construtor da classe, a existência do componente B através da sua interface.
+
+9
+00:03:00.100 --> 00:03:23.880
+O BaseDecorator, que é uma classe abstrata, herda ou, melhor dizendo, implementa a interface do componente B. Então, para todos os efeitos, o componente A acha que está lidando com o componente B, mas, na verdade, ele está lidando com o BaseDecorator, que, por sua vez, é implementado pelo ErrorRateDecollector, por exemplo. Ele herda o BaseDecorator. De novo, aqui estamos falando mesmo
+
+10
+00:03:24.810 --> 00:03:54.020
+do mesmo componente, da mesma classe, apenas de replicado aqui para facilitar o entendimento. O colector de taxa de erro, error rate, tem em sua composição a existência do componente do LatentsCollector através da interface, ou seja, ele tem no seu construtor por consequência do BasicDecorator. A existência de uma interface de componente B foi injetada na classe existência do LatentsCollector.
+
+11
+00:03:54.610 --> 00:04:24.560
+ele chama o LatentsCollector através da interface, que é implementada pelo BaseDecorator, que é herdada pelo LatentsCollector. Assim que ele levanta as informações, coleta o que tem que coletar, ele chama o componente, o AuditCollector, através, de novo, da mesma interface, da mesma classe abstrata, e assim por diante. Você pode ter várias implementações, como se fosse a boneca russa. Cada um desses aqui é uma boneca russa. Por fim,
+
+12
+00:04:24.630 --> 00:04:53.100
+sem necessariamente saber, sem essa consciência, sem o componente a saber. Mas em algum momento, o último collector, vamos dizer assim, o último decorator, vai ter em sua composição o componente concreto que precisa ser invocado, chamado de fato, e ele sim implementa a interface. Ele implementa igualmente a interface, mas ele é o componente concreto.
+
+13
+00:04:54.150 --> 00:05:15.340
+E se você tivesse que codificar, como que você codificaria toda essa cadeia aqui, toda essa implementação? Bom, seria relativamente simples aqui, né? Imagina que você teria o seu componente aqui, a implementação dele, então, vai ser, por exemplo, vou chamar de I com componente B, seria a interface que a gente vai implementar.
+
+14
+00:05:16.620 --> 00:05:45.020
+aí vamos chamar de concrete seria o componente concreto que tem de fato a funcionalidade que a gente vai invocar e o componente B que é a classe daquele componente e aí como que eu empilho essas bonecas né, vou alinhar aqui à esquerda para facilitar a visualização você tem a componente B
+
+15
+00:05:46.510 --> 00:06:11.740
+Vamos chamar aqui de Audit Collector. Geralmente a ordem não deveria influenciar, certo? Você deve poder empilhar em qualquer ordem aqui, tá? Mas vou dar direita pra esquerda pra facilitar. New Audit Collector que recebe o Concrete como parâmetro. Pronto, fiz o primeiro.
+
+16
+00:06:12.800 --> 00:06:40.950
+Primeiro movimento, primeira empilhada ali de colocar uma boneca dentro da outra, por exemplo. Vamos empilhar iComponentB, LatencyCollector, igual a new LatencyCollector, que vai empilhar agora AuditCollector. E por fim, ErrorRateCollector,
+
+17
+00:06:43.140 --> 00:07:08.710
+new NewViewerPageCollector que empilha o NewViewerPageCollector. De forma simplista, é basicamente essa a implementação que você teria. E aí você, para todos os efeitos aqui, o componente A precisa ser passado basicamente um objeto.
+
+18
+00:07:09.130 --> 00:07:33.700
+que implementa a interface componente B. Ela não precisa saber que o componente A não precisa saber que ela está interagindo com o error rate collector, que vai interagir com o latency, etc, etc. Ela precisa saber que ela está interagindo com um objeto da interface componente A e componente B. Então, o módulo, ou melhor, para manter o padrão, o módulo A.
+
+19
+00:07:35.130 --> 00:08:02.880
+vai ter aqui, por exemplo, em sua composição, quando você fizer um NewModuleA, vai receber aqui o ErrorRateCollector, que nada mais é do que um objeto que implementa o componente B. Em algum momento o modulo A vai, por exemplo, execute alguma coisa nesse sentido, internamente vai chamar algum componente, alguma função,
+
+20
+00:08:03.480 --> 00:08:29.640
+algum behavior ali especificamente do Error Collector que é implementado pelo componente V e aí ele vai inicializar a cadeia de execuções até de fato invocar o elemento concreto. No Refactoring Guru você encontra o desenho mais completo e aí observe que você tem aqui sempre no Base Collector você tem o Raw P
+
+21
+00:08:29.980 --> 00:08:58.160
+que é o componente, a interface, vamos dizer assim, do elemento concreto que você está implementando. E aí, o método execute é o mesmo método execute desse BaseCollector, desse BaseDecorator, é o mesmo método execute do concrete, tem que retornar os mesmos retornos, os mesmos objetos de retorno, os mesmos inputs, tem que ser exatamente a mesma assinatura de método. Então, quando o client chamar o execute,
+
+22
+00:08:58.360 --> 00:09:24.280
+de quem quer que seja que implementa essa interface component, no final do dia, ele vai estar chamando o execute do decorator, dos decorators aqui, que vai realizar alguma função, alguma funcionalidade extra antes ou depois daquela execução, até que, por fim, ele vai chamar o execute do concrete sem o client ficar, ao menos, sabendo o que está acontecendo. Ele não precisa saber o que está acontecendo.
+

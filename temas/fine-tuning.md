@@ -79,3 +79,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Evaluators binarios](../cursos/fullcycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a09-evaluators-binarios.md) — Prompt Engineering, 08:51, 5 menções
 - [Pairwise com justificativa do LLM-as-Judge](../cursos/fullcycle/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a12-pairwise-com-justificativa-do-llm-as-judge.md) — Prompt Engineering, 12:02, 6 menções
 - [Aula ao Vivo - 14/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m11-gerenciamento-e-evaluation-de-prompts/fc03-m11-a01-aula-ao-vivo-14-10-2025.md) — Encontros Ao Vivo, 1:34:11, 24 menções
+
+## Full Cycle 4.0 — 1 aulas
+
+**Comece por estas:**
+
+- [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md) — {Bônus} Prompt Engineering para Devs, 12:39, 7 menções

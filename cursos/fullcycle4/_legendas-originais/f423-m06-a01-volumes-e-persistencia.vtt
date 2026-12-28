@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:01.360 --> 00:00:06.700
+Neste módulo, neste capítulo, nós vamos falar sobre volumes e persistência de dados.
+
+2
+00:00:07.340 --> 00:00:09.220
+Quando a gente pensa no conceito de pods,
+
+3
+00:00:09.340 --> 00:00:11.280
+que é o que a gente viu até o momento, deployment, pods, etc.
+
+4
+00:00:11.980 --> 00:00:14.180
+Então a gente tem aqui, por exemplo, nossos pods.
+
+5
+00:00:14.400 --> 00:00:17.880
+Então imagina que eu tenho um pod aqui, com as réplicas da nossa aplicação.
+
+6
+00:00:20.780 --> 00:00:23.620
+Será que a gente tem quatro pods?
+
+7
+00:00:23.840 --> 00:00:26.340
+Mas poderia ser cinquenta, poderia ser dois, enfim.
+
+8
+00:00:27.360 --> 00:00:30.640
+Então cada pod aqui, a gente tem uma cópia da nossa aplicação rodando aqui dentro.
+
+9
+00:00:31.770 --> 00:00:37.150
+Então... Esse carinha, por ser só, ele não pode armazenar arquivo. Até pode,
+
+10
+00:00:37.390 --> 00:00:41.870
+mas a gente tem que pensar que ele é efêmero, ou seja, ele é feito para morrer.
+
+11
+00:00:42.430 --> 00:00:44.730
+Então, a qualquer momento, se eu reiniciar essa aplicação,
+
+12
+00:00:44.790 --> 00:00:48.890
+ou por qualquer motivo, ou seja, meu cluster, nó onde ele caiu,
+
+13
+00:00:48.950 --> 00:00:53.670
+ele pode morrer por N motivos. E ele é efêmero, ele é feito para morrer.
+
+14
+00:00:53.890 --> 00:00:57.070
+Então, ele não é algo que vai rodar aqui eternamente.
+
+15
+00:00:57.690 --> 00:01:01.010
+Então, se eu atualizo uma aplicação, ele mata esse pod, aliás, ele criou outro pod,
+
+16
+00:01:01.210 --> 00:01:02.870
+e depois mata esse pod aqui,
+
+17
+00:01:02.950 --> 00:01:07.610
+porque ele ficou obsoleto, considerando a versão da aplicação.
+
+18
+00:01:08.960 --> 00:01:10.340
+Certo, então, dado esse cenário,
+
+19
+00:01:10.360 --> 00:01:14.900
+a gente entende que essa aplicação tem que ser totalmente stateless,
+
+20
+00:01:15.040 --> 00:01:19.440
+ou seja, ela não pode armazenar volumes, não pode armazenar dados.
+
+21
+00:01:20.140 --> 00:01:23.480
+Até pode, mas eu vou ter um problema, porque, por exemplo,
+
+22
+00:01:23.520 --> 00:01:26.340
+imagine que eu armazene um arquivo local neste pod aqui.
+
+23
+00:01:27.090 --> 00:01:31.150
+E no momento que eu deleto esse pod, esse arquivo é perdido.
+
+24
+00:01:31.930 --> 00:01:36.970
+Porque esse arquivo estava persistindo diretamente no pod e ele é perdido.
+
+25
+00:01:37.050 --> 00:01:39.690
+E pensando também no conceito que a gente já viu,
+
+26
+00:01:39.830 --> 00:01:43.450
+conceito prático, então a gente tem aqui um service, por exemplo. Vou
+
+27
+00:01:46.420 --> 00:01:49.460
+botar aqui a cor. Então a gente tem aqui o nosso service, certo?
+
+28
+00:01:51.220 --> 00:01:58.690
+Que é o nosso load balancer, o nosso cluster IP. E ele manda o tráfego para os nossos pods.
+
+29
+00:02:02.910 --> 00:02:06.970
+O tráfego vai cair. Então, por exemplo, uma hora a conexão pode cair em um pod,
+
+30
+00:02:07.150 --> 00:02:09.690
+outra hora pode cair em outro, outra hora em outro. Então,
+
+31
+00:02:09.730 --> 00:02:12.310
+eu não sei exatamente qual pod vai cair. Então,
+
+32
+00:02:12.350 --> 00:02:14.590
+se eu persistir algum arquivo dentro de algum pod,
+
+33
+00:02:14.790 --> 00:02:18.250
+obviamente, então persistir aqui, o usuário vai persistir um arquivo.
+
+34
+00:02:18.940 --> 00:02:20.740
+E depois eu tento ler esse arquivo de novo,
+
+35
+00:02:20.880 --> 00:02:23.220
+eu não vou saber porque pode ter caído em outro pod.
+
+36
+00:02:23.920 --> 00:02:25.140
+Então, a gente tem esse problema.
+
+37
+00:02:25.560 --> 00:02:29.220
+E para resolver isso, a gente tem algumas maneiras.
+
+38
+00:02:29.690 --> 00:02:34.570
+Uma delas é a gente trabalhar com emptyDir, que basicamente eu crio um arquivo,
+
+39
+00:02:34.570 --> 00:02:39.210
+um diretório temporário dentro do pod, onde me permito criar arquivos,
+
+40
+00:02:39.290 --> 00:02:43.690
+mas tem que ter muito cuidado justamente nesse cenário que eu passei aqui,
+
+41
+00:02:43.790 --> 00:02:47.200
+porque se eu crio um arquivo temporário,
+
+42
+00:02:47.240 --> 00:02:50.300
+que tipo de situação que eu vou utilizar ele? Em um arquivo de runtime.
+
+43
+00:02:50.580 --> 00:02:54.340
+Então imagina que você tem um tipo de aplicação, que o motor que roda ela ali,
+
+44
+00:02:54.400 --> 00:02:58.360
+ele precisa de um arquivo temporário, onde ele armazena dados de memória.
+
+45
+00:02:58.870 --> 00:03:02.910
+Enfim, tem tipos de aplicações que fazem isso. Então, nesse caso,
+
+46
+00:03:02.990 --> 00:03:06.030
+nesse cenário, é válido fazer isso, porque se perdeu,
+
+47
+00:03:06.050 --> 00:03:08.470
+ok, são dados de runtime que você está dando aqui,
+
+48
+00:03:08.530 --> 00:03:12.630
+utilizando só naquele momento. Então, tranquilo nesse cenário. Agora,
+
+49
+00:03:12.910 --> 00:03:18.370
+se você precisa realmente persistir isso, aí existe outra estratégia.
+
+50
+00:03:18.370 --> 00:03:21.850
+A gente tem o nosso PV, Persistent Volume,
+
+51
+00:03:22.110 --> 00:03:27.190
+E tem o PVC, Persistent Volume Claim, onde eu defino...
+
+52
+00:03:27.370 --> 00:03:31.210
+As regras de bind para acessar esse arquivo, acessar esse volume.
+
+53
+00:03:32.090 --> 00:03:34.130
+Então, quando a gente pensa em volume, então,
+
+54
+00:03:34.130 --> 00:03:36.090
+Imagine aqui, a gente tem aqui o nosso volume.
+
+55
+00:03:37.240 --> 00:03:39.200
+Vou pegar esse cara aqui para representar o volume.
+
+56
+00:03:39.680 --> 00:03:41.180
+Então, eu teria aqui um volume de 1GB,
+
+57
+00:03:41.280 --> 00:03:44.480
+Por exemplo. Então, vou colocar aqui que vai ter 1GB.
+
+58
+00:03:45.720 --> 00:03:47.900
+Beleza. Aí, para mim ter acesso a esse carinha aqui,
+
+59
+00:03:47.980 --> 00:03:52.420
+Para todos os pods terem acesso a ele, deixa eu colocar aqui para cima, eu
+
+60
+00:03:55.340 --> 00:03:57.480
+Colocaria um PVC, vou
+
+61
+00:04:01.120 --> 00:04:03.800
+Chamar aqui até 1GB, para ficar bem claro.
+
+62
+00:04:04.290 --> 00:04:06.850
+Então a gente tem aqui um Persistent Volume PV.
+
+63
+00:04:07.600 --> 00:04:09.620
+Essa é a abreviação mais comum que a gente escuta aí.
+
+64
+00:04:10.660 --> 00:04:13.700
+E na frente dele aqui, a gente coloca um, deixa
+
+65
+00:04:14.430 --> 00:04:24.810
+Eu ver outra cor, um PVC.
+
+66
+00:04:26.730 --> 00:04:27.850
+Persistent Volume Claim.
+
+67
+00:04:28.680 --> 00:04:34.530
+Então basicamente aí eu faço o bind, ao invés de ligar os meus pods aqui, no PV,
+
+68
+00:04:34.590 --> 00:04:38.930
+Eu ligo no PVC, que eu defino todas as regras aqui de acesso, permissões, etc.
+
+69
+00:04:40.610 --> 00:04:45.050
+E com isso eu consigo acessar esses arquivos. Na prática o que acontece?
+
+70
+00:04:46.310 --> 00:04:48.410
+Deleto meu pod, um outro pod é criado,
+
+71
+00:04:48.430 --> 00:04:51.150
+Mas a gente já definiu que meu deployment, ou HPA,
+
+72
+00:04:51.310 --> 00:04:54.090
+Ele vai manter aqui sempre no mínimo 4 pods.
+
+73
+00:04:54.230 --> 00:04:56.150
+Então, se eventualmente um cair, ele vai criar um outro.
+
+74
+00:04:56.550 --> 00:04:58.890
+E a gente trabalhou com essa arquitetura aqui,
+
+75
+00:04:58.910 --> 00:05:02.490
+Onde a gente tem um Persistent Volume, então um volume persistente,
+
+76
+00:05:02.490 --> 00:05:06.090
+Que seria um disco mesmo, pensando ali em uma GKI da vida,
+
+77
+00:05:06.170 --> 00:05:08.190
+Então você tem um disco, um disco SSD ali.
+
+78
+00:05:08.950 --> 00:05:10.630
+Então esse dado é persistido.
+
+79
+00:05:11.310 --> 00:05:14.290
+Um ponto de limitação que é importante deixar claro aqui.
+
+80
+00:05:14.700 --> 00:05:15.940
+Quando eu persisto aqui no arquivo,
+
+81
+00:05:16.000 --> 00:05:20.820
+Então ele não permite que vários pods escrevam no mesmo arquivo. Então,
+
+82
+00:05:20.840 --> 00:05:23.800
+Por exemplo, tem um arquivo aqui chamado teste.txt armazenado no nosso PV.
+
+83
+00:05:24.340 --> 00:05:29.300
+E esse cara está montado em todos esses nossos pods aqui. Um pod,
+
+84
+00:05:29.440 --> 00:05:35.520
+Ele pode escrever nesse arquivo e os outros podem ler. Então,
+
+85
+00:05:35.580 --> 00:05:38.820
+Existe essa limitação. Então, é importante você tomar cuidado com isso.
+
+86
+00:05:38.900 --> 00:05:40.440
+Por mais que você vai persistir um volume,
+
+87
+00:05:40.640 --> 00:05:43.400
+Então mesmo que um pod aqui seja deletado e recriado,
+
+88
+00:05:43.860 --> 00:05:47.920
+Ele vai ter acesso àqueles arquivos que foram persistidos, então,
+
+89
+00:05:48.060 --> 00:05:52.800
+Tem essa limitação de escrita e leitura.
+
+90
+00:05:52.820 --> 00:05:55.520
+Leitura, todos podem ler, mas escrita apenas um.
+
+91
+00:05:55.620 --> 00:05:58.220
+Então, ele não permite essa múltipla escrita. Isso vai ficar até complicado.
+
+92
+00:05:58.440 --> 00:06:01.340
+Imagina, você abre um arquivo, outro usuário também abriu,
+
+93
+00:06:01.400 --> 00:06:02.740
+Os dois estão fazendo alterações,
+
+94
+00:06:02.760 --> 00:06:06.660
+E qual vai salvar? Então, essa limitação realmente faz sentido.
+
+95
+00:06:07.340 --> 00:06:09.660
+Então, agora a gente vai ver na prática como isso aqui vai funcionar.
+
+96
+00:06:09.700 --> 00:06:10.700
+Toda essa arquitetura aqui.
+
+97
+00:06:11.500 --> 00:06:15.700
+E você analisa, porque dependendo do tipo de situação, faz sentido você ter isso,
+
+98
+00:06:15.760 --> 00:06:18.920
+Esse tipo de arquitetura aqui, dependendo do não. Porque, por exemplo,
+
+99
+00:06:18.960 --> 00:06:21.220
+Você vai armazenar arquivos da sua aplicação,
+
+100
+00:06:21.340 --> 00:06:23.000
+Então, você pode utilizar um armazenamento de arquivos,
+
+101
+00:06:23.200 --> 00:06:27.280
+Um S3 da Amazon, um Cloud Storage da GCP, enfim.
+
+102
+00:06:27.880 --> 00:06:31.460
+Então você tem outras soluções para determinados casos.
+
+103
+00:06:31.640 --> 00:06:33.180
+Então você vai trabalhar como banco de dados.
+
+104
+00:06:33.320 --> 00:06:36.360
+Você pode seguir essa arquitetura aqui para persistir o banco de dados.
+
+105
+00:06:37.240 --> 00:06:39.660
+Ou você pode utilizar um serviço gerenciado,
+
+106
+00:06:39.680 --> 00:06:42.120
+que é o que a maioria das aplicações em produção faz.
+
+107
+00:06:43.160 --> 00:06:45.960
+Beleza? Um dado desse cenário, vamos ver se aqui na prática funciona.
+

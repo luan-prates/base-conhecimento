@@ -17,7 +17,7 @@ modulo: "Saiba como te percebem (Reputação)"
 5. [Nada substitui a terapia](fc12-m05-a05-nada-substitui-a-terapia.md) — 03:58
 6. [Prática: A vestimenta comunica](fc12-m05-a06-pratica-a-vestimenta-comunica.md) — 04:52
 7. [Exemplo de como a vestimenta comunica](fc12-m05-a07-exemplo-de-como-a-vestimenta-comunica.md) — 08:35
-8. [Prática: A mesa de trabalho comunica](fc12-m05-a08-pratica-a-mesa-de-trabalho-comunica.md) — 05:24 — **transcrição pendente**
+8. [Prática: A mesa de trabalho comunica](fc12-m05-a08-pratica-a-mesa-de-trabalho-comunica.md) — 05:24
 9. [Prática: A linguagem corporal comunica](fc12-m05-a09-pratica-a-linguagem-corporal-comunica.md) — 03:44
 10. [Prática: O jeito de falar comunica](fc12-m05-a10-pratica-o-jeito-de-falar-comunica.md) — 04:58
 11. [Prática: O que quer que falem de você por ai](fc12-m05-a11-pratica-o-que-quer-que-falem-de-voce-por-ai.md) — 04:38

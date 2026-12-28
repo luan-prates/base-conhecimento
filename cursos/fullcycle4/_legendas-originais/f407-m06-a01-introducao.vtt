@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.540
+Olá pessoal, sejam muito bem-vindos a mais um módulo aqui do nosso curso, onde nós falaremos sobre retries.
+
+2
+00:00:06.160 --> 00:00:11.900
+Bom, quando nós desenvolvemos uma aplicação, nós precisamos sempre levar em consideração o fator da resiliência,
+
+3
+00:00:12.440 --> 00:00:17.000
+ou seja, a capacidade que a nossa aplicação tem de se recuperar de determinadas falhas,
+
+4
+00:00:17.360 --> 00:00:20.080
+geralmente falhas transientes ou temporárias.
+
+5
+00:00:20.540 --> 00:00:31.260
+E quando nós trabalhamos com o gRPC, um dos mecanismos para nós deixarmos a nossa aplicação mais resiliente são os retries, são as políticas de retentativa.
+
+6
+00:00:31.900 --> 00:00:36.360
+E nós temos aqui um fluxo, uma imagem que mostra mais ou menos como o retry funciona.
+
+7
+00:00:36.780 --> 00:00:50.160
+Nós temos a nossa aplicação que possui uma política de retentativas, então nós enviamos uma determinada mensagem, nós estabelecemos uma comunicação com um gRPC server, por exemplo.
+
+8
+00:00:50.640 --> 00:00:58.540
+Nós temos aqui o gRPC client, que é responsável por fazer o envio dessa mensagem, porém, na primeira tentativa do envio da mensagem,
+
+9
+00:00:59.020 --> 00:01:05.260
+o nosso servidor retornou aqui uma mensagem de erro, um status de erro, e não foi possível processar a mensagem.
+
+10
+00:01:05.820 --> 00:01:08.480
+Como nós temos uma política de retry configurada,
+
+11
+00:01:08.860 --> 00:01:11.000
+então o nosso client, o client do gRPC,
+
+12
+00:01:11.380 --> 00:01:14.400
+automaticamente reenviou aquela mesma mensagem.
+
+13
+00:01:14.820 --> 00:01:19.480
+E nesse caso, o servidor foi capaz de nos retornar um status de sucesso,
+
+14
+00:01:19.580 --> 00:01:22.580
+foi capaz de processar aquela mensagem com sucesso.
+
+15
+00:01:22.940 --> 00:01:27.560
+Portanto, não há necessidade de nós enviarmos novamente a mesma mensagem,
+
+16
+00:01:27.860 --> 00:01:29.880
+porque ela já foi processada.
+
+17
+00:01:30.440 --> 00:01:35.320
+Observe que esse mecanismo de retry acontece aqui no gRPC Client,
+
+18
+00:01:35.600 --> 00:01:37.820
+que é diferente da nossa application.
+
+19
+00:01:38.200 --> 00:01:40.300
+Então, a application é aquilo que nós desenvolvemos,
+
+20
+00:01:40.380 --> 00:01:44.720
+são os métodos com as lógicas de negócio que nós desenvolvemos,
+
+21
+00:01:44.780 --> 00:01:45.880
+são os nossosodos com as lógicas de negócio que nós desenvolvemos são os nossos
+
+22
+00:01:45.880 --> 00:01:51.460
+senders esse de RPC cliente aqui considere como sendo o package do de RPC que nós estamos
+
+23
+00:01:51.460 --> 00:01:58.180
+utilizando lá na nossa aplicação então todos esses mecanismos de retry eles acontecem aqui
+
+24
+00:01:58.180 --> 00:02:11.160
+dentro do de RPC cliente dentro do package basta nós configurarmos a retry policy. E nessa retry policy nós vamos colocar aqui alguns parâmetros como por exemplo a quantidade de retentativas.
+
+25
+00:02:11.160 --> 00:02:21.260
+Não faz sentido nós tentarmos a mesma chamada com os mesmos parâmetros várias vezes, mais de 10 vezes ou indefinidamente.
+
+26
+00:02:21.380 --> 00:02:25.600
+Não, nós precisamos tentar ali um número limitado de vezes,
+
+27
+00:02:25.800 --> 00:02:29.040
+três, quatro vezes, então nós desistimos.
+
+28
+00:02:29.040 --> 00:02:34.140
+E também não são todos os erros que nós devemos aplicar o retry.
+
+29
+00:02:34.780 --> 00:02:38.180
+Imagina, nós temos ali um request que não está bem formatado,
+
+30
+00:02:38.240 --> 00:02:43.260
+ele está mal formatado, possui algo que vai contra as regras de negócio
+
+31
+00:02:43.260 --> 00:02:44.960
+estabelecidas para a nossa aplicação.
+
+32
+00:02:45.660 --> 00:02:48.840
+Faz sentido nós enviarmos 10 vezes essa mensagem?
+
+33
+00:02:49.200 --> 00:02:50.020
+Não faz o menor sentido.
+
+34
+00:02:50.520 --> 00:02:56.200
+Então no momento em que o server nos retorna um erro de argumento inválido, por exemplo,
+
+35
+00:02:56.540 --> 00:02:59.580
+nós não queremos que essa mensagem seja reenviada,
+
+36
+00:02:59.660 --> 00:03:02.260
+nós queremos interromper ali naquele mesmo momento.
+
+37
+00:03:02.660 --> 00:03:06.940
+Porém existem alguns erros, por exemplo, o internal ou o erro desconhecido,
+
+38
+00:03:07.420 --> 00:03:13.700
+onde talvez o que aconteceu ali foi simplesmente uma instabilidade na rede e a nossa aplicação não conseguiu se conectar
+
+39
+00:03:13.700 --> 00:03:20.180
+com o banco de dados, com o broker de mensageria, ou então a nossa aplicação está sobrecarregada, ou então nós tivemos
+
+40
+00:03:20.180 --> 00:03:26.580
+um erro de concorrência, que é aquele erro aborted. Nesses casos, aí faz sentido nós esperarmos alguns instantes
+
+41
+00:03:26.580 --> 00:03:28.860
+e então reenviarmos a mensagem novamente,
+
+42
+00:03:29.080 --> 00:03:34.280
+porque talvez o nosso server consiga processar aquela mensagem com sucesso.
+
+43
+00:03:34.280 --> 00:03:38.940
+E tudo isso fica definido aqui nessa retry policy, certo?
+
+44
+00:03:39.420 --> 00:03:43.520
+Bom, na próxima aula nós vamos entender que já existem alguns mecanismos de retry
+
+45
+00:03:43.520 --> 00:03:46.020
+que não dependem da nossa política de retry
+
+46
+00:03:46.020 --> 00:03:48.100
+configurada na aplicação. O próprio
+
+47
+00:03:48.100 --> 00:03:49.260
+package do gRPC
+
+48
+00:03:49.260 --> 00:03:51.860
+já faz algumas retentativas
+
+49
+00:03:51.860 --> 00:03:53.880
+que são transparentes para nós, inclusive
+
+50
+00:03:53.880 --> 00:03:55.820
+esse mecanismo de retry
+
+51
+00:03:55.820 --> 00:03:57.900
+chamado de transparent retry
+
+52
+00:03:57.900 --> 00:04:00.140
+retry transparente. Nós falaremos
+
+53
+00:04:00.140 --> 00:04:01.820
+sobre esses cenários específicos
+
+54
+00:04:01.820 --> 00:04:04.080
+na próxima aula. Eu espero que você esteja
+
+55
+00:04:04.080 --> 00:04:05.440
+animado, vejo você lá!
+

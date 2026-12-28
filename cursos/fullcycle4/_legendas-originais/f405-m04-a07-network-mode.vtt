@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:01.060 --> 00:00:24.350
+Nesta aula nós vamos falar sobre o network mode focado aos builds. Como nós podemos fazer configurações de rede aos containers, permitindo que containers enxerguem outros containers, ou até mesmo que eles não acessem nada externo por questão de segurança, nós conseguimos fazer determinadas configurações de rede no momento de construção das imagens.
+
+2
+00:00:24.550 --> 00:00:50.860
+E essas configurações podem ser cruciais para o negócio, porque, dependendo, você é obrigado, por uma regulamentação, a fazer uma configuração de rede nos seus builds. Mas, por padrão, quando eu estou fazendo um Docker build, nós temos total acesso à internet. É assim que a rede do Docker que vai fazer um NAT
+
+3
+00:00:51.550 --> 00:01:10.270
+para sua conexão padrão, ele consegue acessar qualquer coisa fora. Mas pode ser que eu queira privar o acesso externo? Poxa, mas se eu tiver que fazer o NPM install ou qualquer coisa assim...
+
+4
+00:01:10.970 --> 00:01:24.270
+Bom, você já vai ter que ter essas bibliotecas locais e montá-las no processo de build da imagem. Então, teremos mais linhas e ficará um pouco mais burocrático, mas ficará mais seguro.
+
+5
+00:01:25.000 --> 00:01:54.900
+Então, não tem um cenário perfeito. Mas se a gente quer privar, você vai ter que fazer muitas coisas de forma manual. Mas tem muitas empresas que exigem que as aplicações geradas por outras precisam de privar esse acesso externo, por exemplo. Então, quando nós estamos fazendo aqui o Docker Building, nós podemos trabalhar com as redes de três modos.
+
+6
+00:01:55.030 --> 00:02:24.460
+Eu posso trabalhar com default, host e node. O host, o default, é o modo padrão que nós trabalhamos. Esse que o container tem acesso à internet, através do NAT que é montado pelo Docker.
+
+7
+00:02:26.420 --> 00:02:44.930
+O host vai ter acesso à rede da máquina. É como se eu tivesse um container padrão. Ele é o seu próprio local host, não tem acesso externo
+
+8
+00:02:46.400 --> 00:03:00.610
+ao localhost da máquina host, mas se eu coloco host então se tiver rodando alguma coisa na máquina ali na porta 3.000 eu consigo acessar, por exemplo, então ele consegue acessar
+
+9
+00:03:01.370 --> 00:03:29.940
+os serviços que estão rodando naquela máquina. Consegue acessar a internet também. Então, a diferença entre o default e o host é que o host torna o ambiente do build visível ao local host da máquina. E o non é totalmente privado. Nós temos que lembrar que esse ambiente de containers, até mesmo a construção da imagem, permite que nós determinemos as capacidades do container.
+
+10
+00:03:30.950 --> 00:03:55.150
+Então eu consigo isolá-lo totalmente, ele não tem acesso nenhum a não ser o seu próprio ambiente. Então vamos fazer aqui uma brincadeira. Eu preparei aqui um ambiente para a gente poder brincar como se eu tivesse querendo construir uma imagem. Vou comentar essas linhas aqui por enquanto. Eu quero construir uma imagem
+
+11
+00:03:56.600 --> 00:04:21.480
+em que tudo que eu necessitar de bibliotecas tem que estar aqui no meu próprio projeto para que eu monte e construa a imagem final. Então, ao fazer um run, eu posso usar o "--network", na verdade, ele já é usado por padrão hoje, com o valor default, então você tem acesso à internet, mas aí você pode passar o valor host
+
+12
+00:04:21.610 --> 00:04:50.620
+ou o valor none, que é o que está aqui. Então, olha que interessante. Eu preciso do zip aqui para poder trabalhar na montagem da minha imagem. Então, ao invés até de fazer um copy desse arquivo de zip para dentro da imagem, gerando mais um layer, nós podemos juntar o network com um outbind. Então, aqui eu estou copiando a pasta de debs aqui, que são esses
+
+13
+00:04:51.730 --> 00:05:20.270
+arquivos empacotados do Debian para tempDebs que depois nós podemos matar isso aqui. Então eu faço um apt-update e um apt-install-y passando esse arquivo e passando outros. Eu poderia colocar várias linhas aqui com os vários arquivos, poderia organizar dependências, enfim, depois fazer a exclusão ali do apt-list só para que a gente possa reduzir essa imagem. Então, nesse
+
+14
+00:05:21.470 --> 00:05:50.460
+"--network-none", aqui eu não tenho acesso nenhum. Vamos fazer aqui uma execução. Pronto, ela até está com... Vou fazer assim... Cache. Está ele executando o app to update.
+
+15
+00:05:56.530 --> 00:06:08.560
+Se eu tentar fazer aqui um install, vamos comentar essa parte aqui. Vou tentar fazer o curl. Vamos lá.
+
+16
+00:06:19.620 --> 00:06:45.690
+Tá vendo? Mesmo fazendo o update que ele vai reconsolidar a lista de repositórios dele, ele não vai conseguir fazer a instalação. Agora, se eu tiro exatamente o NetworkNone, ele já começou a fazer a instalação, desempacotando várias coisas.
+
+17
+00:06:47.680 --> 00:07:09.640
+Então, a gente tá vendo aqui a combinação de vários recursos, o network e o mount ao mesmo tempo. Aqui eu coloquei um exemplo de uso do network host. Então, cada run que eu tiver, na verdade, eu preciso privar a imagem inteira, nesse nível aqui,
+
+18
+00:07:10.820 --> 00:07:34.640
+Eu privo cada linha, cada execução que eu quiser. Então aqui, com o network host, eu estou habilitado para acessar a internet, mas eu vou ver o local host da máquina, o 127.0.0.1. Então dessa forma aqui, se eu estiver rodando alguma coisa, eu estou rodando aqui o... algo com o Node.js, o npx serve-p3000, ele vai rodar um servidorzinho.
+
+19
+00:07:44.920 --> 00:08:14.690
+Apenas vai listar as pastas ali. Algo muito simples. Então se eu fizer... Vou executar ele aqui de novo. E aqui eu posso passar menos menos progress igual a plain. Porque ele vai acabar... Ele vai acabar dando um erro aqui porque eu coloquei isso aqui. Agora fica com essa barra aqui.
+
+20
+00:08:20.560 --> 00:08:33.710
+Aí ele vai mostrar um erro falando sobre o network host que ele não está permitido. Aí eu tenho que passar aqui a opção allow network.host
+
+21
+00:08:34.920 --> 00:08:55.860
+Porque também quando eu faço essa execução tem esse allow ali que eu posso habilitar algumas coisas que estão permitidas que o client do doc vai acabar habilitando para que a gente possa fazer a nossa execução. Mas o que vai acontecer depois dele realizar a instalação toda, ó, tá vendo que ele conseguiu baixar o html porque aqui eu estou usando de fato a internet
+
+22
+00:08:57.260 --> 00:09:25.650
+para poder instalar o Curr e aqui com o NetworkHost, eu acesso a porta 3000 e ele vai acabar mostrando aquele HTML ali. Existe também a opção diretamente no comando. Vamos acrescentar aqui o --"network-none". Aí ele vai dar um erro em relação ao NetworkHost, exatamente porque tem uma instrução, ele vai lá e varra e vê que tem um usando o NetworkHost. Então eu preciso colocar aqui allow
+
+23
+00:09:28.150 --> 00:09:57.120
+network.host Vamos ver o resultado disso. Pronto. Aqui ele deu o erro exatamente na linha de instalar o curl. Quando eu coloco aquele modo
+
+24
+00:09:58.270 --> 00:10:09.890
+exceto nos runs que já tem um network consolidado, nos que tiverem que o padrão seria network default,
+
+25
+00:10:10.640 --> 00:10:33.670
+ele vai acabar colocando a opção que eu passei no terminal. Então, no caso, o none. Então, esse cara que acaba sendo privado da internet, obviamente, ele não vai funcionar. Mas eu posso ter aqui uma situação que eu quero proteger a construção da imagem como um todo, todos os runs que vão ser executados. Então, eu já posso passar essa opção
+
+26
+00:10:33.670 --> 00:10:49.450
+de Network None, aí no caso se eu não tivesse o host sendo usado lá, essa opção aqui ela seria subtraída. Como eu posso utilizar aqui o host, aí tem que passar o allow
+
+27
+00:10:49.700 --> 00:11:10.210
+ou Default, mas o Default não precisa passar. Então, isso aqui é muito importante. Imagens que precisam de segurança extrema vão usar esse Network None. Isso está em contratos. Se não usar, pode ter certeza que teremos milhões de dólares envolvidos
+
+28
+00:11:10.210 --> 00:11:33.210
+numa rescisão contratual ou brigas judiciais, mas isso é muito sério porque dependendo do nível de segurança que você precisa, você vai ter todos os seus pacotes e bibliotecas, o que você vai fazer, você já tem aqui os seus pontos DEB, que você já verificou o checksum, você sabe que ele não foi modificado
+
+29
+00:11:33.210 --> 00:12:02.160
+Não há tanto tempo atrás aconteceu de um pacote, se não me engano do Ubuntu, dele ter sido modificado, pacote open source e muitas vezes a gente acaba fazendo um apt install de alguma coisa, não coloca exatamente a versão aqui, você pega a última versão disponível e você pode estar baixando um curl com código malicioso que vai
+
+30
+00:12:02.380 --> 00:12:25.570
+impactar na sua imagem. Você pode estar instalando uma rotina que vai executar um código malicioso e puxar credenciais que vão expor totalmente os seus sistemas, o seu ambiente. Então, é importante entender e saber que esses recursos também são existentes e são mais recursos do BuildKit.
+

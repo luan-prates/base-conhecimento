@@ -56,3 +56,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Revisão pt.2](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m07-revisando/fc05-m07-a02-revisao-pt-2.md) — Fundamentos de IA Generativa, 11:42, 6 menções
 - [Métricas e tipos de avaliação](../cursos/fullcycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a04-metricas-e-tipos-de-avaliacao.md) — Prompt Engineering, 09:40, 5 menções
 - [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a02-aula-02.md) — Bônus MBA, 3:41:23, 31 menções
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:03.250
+Olá, pessoal. Sejam muito bem-vindos a mais um curso aqui da Fullcycle.
+
+2
+00:00:03.510 --> 00:00:07.470
+O meu nome é Igor e eu serei responsável por guiar vocês através desse curso,
+
+3
+00:00:07.530 --> 00:00:12.190
+onde nós falaremos sobre Domain Driven Design e arquitetura baseada em eventos.
+
+4
+00:00:12.270 --> 00:00:15.490
+O nosso objetivo principal, na verdade, é focar nessa última parte,
+
+5
+00:00:15.530 --> 00:00:19.810
+arquitetura baseada em eventos, principalmente falando sobre Event Sourcing.
+
+6
+00:00:20.230 --> 00:00:24.150
+Porém, é impossível nós falarmos sobre esse assunto sem
+
+7
+00:00:24.150 --> 00:00:26.570
+nós falarmos também sobre Domain Driven Design.
+
+8
+00:00:27.320 --> 00:00:29.600
+Isso porque, como nós veremos,
+
+9
+00:00:30.130 --> 00:00:34.390
+Então implementar Event Sourcing é praticamente impossível
+
+10
+00:00:34.390 --> 00:00:36.570
+se nós implementarmos também CQRS.
+
+11
+00:00:37.190 --> 00:00:42.510
+E a implementação de CQRS geralmente ela vem junto com DDD ou então o contrário.
+
+12
+00:00:42.510 --> 00:00:47.630
+A implementação de DDD geralmente é possibilitada pela adoção de CQRS.
+
+13
+00:00:47.870 --> 00:00:51.390
+E isso não sou eu quem estou falando. Na verdade...
+
+14
+00:00:51.760 --> 00:00:56.660
+Quem disse isso foi o próprio Eric Evans, que foi quem popularizou a ideia,
+
+15
+00:00:56.840 --> 00:01:01.520
+o conceito de Domain Driven Design. E ele disse em 2012, em um tweet,
+
+16
+00:01:01.720 --> 00:01:07.680
+que CQRS é um estilo arquitetural que geralmente viabiliza a adoção de DDD.
+
+17
+00:01:07.840 --> 00:01:13.380
+Então nós entenderemos como isso funciona, como se dá essa relação.
+
+18
+00:01:13.620 --> 00:01:16.280
+Por isso que nós precisamos trazer ali vários
+
+19
+00:01:16.280 --> 00:01:19.000
+assuntos para que então nós estejamos preparados.
+
+20
+00:01:19.460 --> 00:01:25.580
+para falar sobre Event Sourcing, porque de fato é um assunto muito complexo, muito avançado,
+
+21
+00:01:25.580 --> 00:01:29.880
+que definitivamente você não vai aplicar na maioria das suas aplicações.
+
+22
+00:01:30.300 --> 00:01:34.080
+Na verdade, o conceito de DDD também é muito importante,
+
+23
+00:01:34.120 --> 00:01:38.760
+porque o CQRS, esse estilo arquitetural e o próprio Event Sourcing,
+
+24
+00:01:38.880 --> 00:01:40.480
+eles são padrões,
+
+25
+00:01:40.520 --> 00:01:45.260
+eles são estilos que nós vamos adotar em balde de contextos específicos.
+
+26
+00:01:45.260 --> 00:01:49.160
+Então, não é nenhuma decisão arquitetural a nível de sistema,
+
+27
+00:01:49.440 --> 00:01:51.600
+mas sim a nível de bounded context.
+
+28
+00:01:51.800 --> 00:01:55.020
+Então você pode ter um sistema composto por vários subdomínios,
+
+29
+00:01:55.040 --> 00:02:01.000
+vários bounded contexts, que não implementam nem CQRS, nem Event Sourcing,
+
+30
+00:02:01.080 --> 00:02:06.420
+porém você pode ter um específico que vai se beneficiar da adoção de ambos.
+
+31
+00:02:06.680 --> 00:02:09.620
+E nós veremos também que a adoção
+
+32
+00:02:09.620 --> 00:02:13.860
+de CQRS não depende de adotar Event Sourcing.
+
+33
+00:02:13.920 --> 00:02:17.180
+Você pode adotar somente CQRS e não adotar Event Sourcing,
+
+34
+00:02:17.610 --> 00:02:21.030
+Porém, o contrário geralmente não é verdadeiro. E você pode também,
+
+35
+00:02:21.090 --> 00:02:25.550
+geralmente, adotar DDD sem adotar CQRS. Porém,
+
+36
+00:02:25.550 --> 00:02:31.150
+nós veremos como CQRS nos auxilia na implementação de DDD.
+
+37
+00:02:31.450 --> 00:02:33.190
+Beleza? Além disso,
+
+38
+00:02:33.290 --> 00:02:36.610
+nós veremos também alguns assuntos adicionais e
+
+39
+00:02:36.610 --> 00:02:39.890
+que estão relacionados com esse tema.
+
+40
+00:02:40.250 --> 00:02:43.870
+Bom, eu vou trazer aqui as seções que nós teremos,
+
+41
+00:02:43.990 --> 00:02:45.510
+o que nós veremos no decorrer desse curso,
+
+42
+00:02:45.570 --> 00:02:51.040
+para que... nós estejamos aí na mesma página quanto às expectativas,
+
+43
+00:02:51.040 --> 00:02:53.700
+para que vocês não tenham nenhuma surpresa.
+
+44
+00:02:54.040 --> 00:02:57.100
+Nós primeiro teremos uma recapitulação de Domain Driven
+
+45
+00:02:57.100 --> 00:02:59.140
+Design com foco em Domain Events,
+
+46
+00:02:59.400 --> 00:03:04.580
+porém eu já adianto que essa recapitulação será muito simples, será bem superficial,
+
+47
+00:03:04.800 --> 00:03:08.240
+porque é um pré-requisito que você já conheça do DDD.
+
+48
+00:03:08.400 --> 00:03:10.000
+Então, se você já está, inclusive,
+
+49
+00:03:10.080 --> 00:03:14.160
+com esses conceitos muito bem fixados, talvez você até possa...
+
+50
+00:03:14.700 --> 00:03:19.000
+pular essa sessão, porque nós falaremos mesmo aí em bem alto nível.
+
+51
+00:03:19.160 --> 00:03:21.860
+Dando um foco maior em Domain Events.
+
+52
+00:03:22.670 --> 00:03:26.070
+Depois nós falaremos sobre o padrão Unit of Work,
+
+53
+00:03:26.250 --> 00:03:29.290
+falaremos sobre lock pessimista e otimista,
+
+54
+00:03:29.370 --> 00:03:31.770
+falaremos ali sobre controle de concorrência,
+
+55
+00:03:31.790 --> 00:03:37.470
+como implementar esse tipo de lock e partiremos então para CQS e CQRS.
+
+56
+00:03:37.990 --> 00:03:43.470
+Todos esses três módulos ou sessões anteriores aqui, vocês verão que serão sessões
+
+57
+00:03:43.980 --> 00:03:46.600
+mais resumidas, que serão mais breves,
+
+58
+00:03:46.620 --> 00:03:49.700
+até porque os assuntos são mais simples, mas aqui,
+
+59
+00:03:49.820 --> 00:03:52.020
+quando nós começarmos a falar sobre CQRS,
+
+60
+00:03:52.320 --> 00:03:55.420
+realmente nós teremos várias aulas, é um assunto bem denso.
+
+61
+00:03:55.540 --> 00:03:58.140
+E também quando nós falarmos sobre Event Sourcing,
+
+62
+00:03:58.320 --> 00:04:00.780
+que é outro assunto aí muito complexo,
+
+63
+00:04:00.780 --> 00:04:02.880
+e nós veremos tudo isso na prática.
+
+64
+00:04:02.980 --> 00:04:05.020
+Então nós teremos ali um pouco de teoria,
+
+65
+00:04:05.060 --> 00:04:08.380
+porém o nosso foco maior será em implementação.
+
+66
+00:04:09.020 --> 00:04:12.640
+E por fim, nós falaremos sobre Event Storming,
+
+67
+00:04:13.050 --> 00:04:18.550
+que é uma técnica que nos auxilia a modelar o nosso domínio. Bom,
+
+68
+00:04:18.670 --> 00:04:23.350
+essa última parte aqui será uma parte mais breve também, com menos aulas,
+
+69
+00:04:23.450 --> 00:04:27.370
+até porque é uma sessão mais teórica,
+
+70
+00:04:27.410 --> 00:04:30.950
+nós não veremos muita coisa prática nesse último módulo.
+

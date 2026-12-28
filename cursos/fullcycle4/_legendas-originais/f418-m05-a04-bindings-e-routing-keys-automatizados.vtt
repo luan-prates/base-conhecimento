@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.640
+Nesta aula nós vamos falar novamente sobre a exceção das exchanges, mas agora com mais um ponto importante, que é sobre esse bind.
+
+2
+00:00:11.440 --> 00:00:22.200
+Nas últimas aulas nós fizemos o bind exatamente na interface, chegamos aqui nas duas filas de forma manual e criamos aqui.
+
+3
+00:00:22.880 --> 00:00:25.680
+Essa aqui seria uma forma de fazer esse bind,
+
+4
+00:00:26.280 --> 00:00:28.780
+mas nós podemos fazer via código.
+
+5
+00:00:30.100 --> 00:00:31.820
+Isso se torna muito mais eficiente,
+
+6
+00:00:31.960 --> 00:00:35.580
+porque a própria aplicação já levanta o consumidor
+
+7
+00:00:35.580 --> 00:00:38.760
+e já faz o bind necessário da fila com o Exchange,
+
+8
+00:00:38.760 --> 00:00:41.760
+já tornando o trabalho automatizado.
+
+9
+00:00:43.000 --> 00:00:46.000
+Mas nós temos que ter em mente uma coisa, não é
+
+10
+00:00:46.000 --> 00:00:52.900
+responsabilidade do produtor fazer bind, ele vai apenas produzir a mensagem.
+
+11
+00:00:52.900 --> 00:00:59.000
+A ideia é justamente dele publicar na exchange para ele não conhecer a fila,
+
+12
+00:00:59.000 --> 00:01:03.520
+para ele não ficar acoplado à fila que ele tem que publicar, porque daqui a pouco podem surgir
+
+13
+00:01:03.520 --> 00:01:07.460
+mais outras dez filas que são necessárias para receber essa mensagem.
+
+14
+00:01:08.120 --> 00:01:12.060
+Então, os binds são responsabilidades
+
+15
+00:01:12.060 --> 00:01:16.220
+de cada aplicação consumidora. Então, se eu tenho
+
+16
+00:01:16.220 --> 00:01:19.720
+NFE Kiwi e NFE Consumer,
+
+17
+00:01:20.140 --> 00:01:23.580
+então a aplicação consumidora que vai realizar esse bind.
+
+18
+00:01:23.580 --> 00:01:27.780
+Se eu tenho a fila de logs, ela vai realizar esse bind também.
+
+19
+00:01:29.680 --> 00:01:32.820
+Vamos pegar aqui o caso do NFE Consumer.
+
+20
+00:01:33.360 --> 00:01:36.020
+Ela vai estabelecer a conexão, vai criar o canal.
+
+21
+00:01:37.020 --> 00:01:39.620
+Aí, o nome da fila que nós...
+
+22
+00:01:39.620 --> 00:01:42.800
+Ou melhor, o nome da exchange que nós criamos na última aula,
+
+23
+00:01:42.800 --> 00:01:45.760
+essa XPTO direct, que é
+
+24
+00:01:45.760 --> 00:01:51.860
+do tipo direct, então eu passei
+
+25
+00:01:51.860 --> 00:01:55.860
+aqui a sessão dela, beleza, nome da fila, efeito
+
+26
+00:01:55.860 --> 00:01:59.640
+a sessão durable, não precisa passar porque por padrão vai ser assim.
+
+27
+00:02:00.980 --> 00:02:02.460
+Então tem a routing key
+
+28
+00:02:02.460 --> 00:02:09.340
+que eu já sei que eu vou receber, de meu conhecimento, é order created.
+
+29
+00:02:09.500 --> 00:02:16.840
+Então, eu posso fazer aqui um channel bind, kiwi, passando as três informações.
+
+30
+00:02:19.560 --> 00:02:23.180
+Eu sei a fila, sei a exchange, sei a routing key.
+
+31
+00:02:23.300 --> 00:02:28.060
+Então, isso aqui vai acabar gerando exatamente esse mesmo registro.
+
+32
+00:02:28.560 --> 00:02:31.620
+Então, isso aqui é legal, porque toda vez que o meu consumidor é criado,
+
+33
+00:02:31.620 --> 00:02:34.880
+eu tenho certeza que a Exchange existe,
+
+34
+00:02:35.980 --> 00:02:40.620
+que a QI também vai ser criada, se ela não existir,
+
+35
+00:02:41.260 --> 00:02:46.240
+e que eu tenho o byte, eu tenho toda a segurança para receber essa mensagem.
+
+36
+00:02:47.140 --> 00:02:50.960
+Da mesma forma, em logs, tenho exchanges,
+
+37
+00:02:51.180 --> 00:02:55.040
+SPTEL direct, que está sendo feita a sessão, a fila de logs,
+
+38
+00:02:55.160 --> 00:02:59.420
+inclusive aqui é logs queue, mas aqui eu tenho duas
+
+39
+00:02:59.420 --> 00:03:03.500
+routing keys que eu estou interessado, ao contrário do outro consumidor.
+
+40
+00:03:03.680 --> 00:03:08.040
+Eu estou interessado em order.created
+
+41
+00:03:08.040 --> 00:03:13.040
+e order.updated.
+
+42
+00:03:14.120 --> 00:03:18.140
+Ok. Então, na hora de fazer aqui o nosso código,
+
+43
+00:03:18.220 --> 00:03:20.220
+eu posso usar esse promise all.
+
+44
+00:03:20.780 --> 00:03:22.880
+Isso aqui é apenas um código mais performático,
+
+45
+00:03:22.880 --> 00:03:28.460
+porque como o bindKey acaba sendo uma promessa no final,
+
+46
+00:03:28.640 --> 00:03:35.220
+se eu usar esse promissor ele executa os dois bindings, ou se eu tiver mais aqui, aí que se torna eficiente,
+
+47
+00:03:35.360 --> 00:03:43.220
+porque se eu quiser escutar, por exemplo, um product created ou outros eventos que as outras aplicações possam publicar,
+
+48
+00:03:43.700 --> 00:03:45.820
+basta que eu mudasse esse routing key,
+
+49
+00:03:45.980 --> 00:03:51.040
+colocasse ele em uma constante ou algo assim, sem afetar o meu código e ele continua performático,
+
+50
+00:03:51.040 --> 00:03:57.880
+porque tudo vai de forma paralela. Então se eu tiver 10 binds a serem feitos, ele vai fazer os 10 ao mesmo tempo.
+
+51
+00:03:58.680 --> 00:04:09.860
+Aí aqui no final, vamos colocar o routing keys com o join, que eu pego o array e coloco a separação de cada elemento por vírgula.
+
+52
+00:04:10.700 --> 00:04:12.880
+E aqui no final tenho o consuma.
+
+53
+00:04:14.320 --> 00:04:26.660
+Então vamos executar aqui primeiramente o npx08 direct exchange mais o logs consumer.
+
+54
+00:04:28.660 --> 00:04:32.300
+Se tem alguma informação até, poderia mostrar um erro,
+
+55
+00:04:32.340 --> 00:04:34.800
+mas ele consumiu as informações que estavam na fila,
+
+56
+00:04:35.360 --> 00:04:37.640
+que nós tínhamos publicado na aula anterior.
+
+57
+00:04:37.640 --> 00:04:40.640
+Não tem nada agora na fila, ele consumiu as...
+
+58
+00:04:41.380 --> 00:04:43.100
+São oito mensagens que tinham?
+
+59
+00:04:52.400 --> 00:05:00.520
+consumiu as... são 8 mensagens que tinham? 1, 2, 3, 4, 5, 6, 7, 8, 9 mensagens. Excelente. E da mesma forma, npx agora é nfeConsuma. Ele tem que consumir as existentes também,
+
+60
+00:05:00.520 --> 00:05:06.060
+que são menos porque foram publicados menos mensagens também essa fila aqui agora tem que ter
+
+61
+00:05:06.060 --> 00:05:08.180
+menos, pronto, e não foi criado
+
+62
+00:05:08.180 --> 00:05:09.940
+nenhuma nova fila
+
+63
+00:05:09.940 --> 00:05:14.200
+nós temos apenas
+
+64
+00:05:14.200 --> 00:05:15.960
+as duas filas, se eu tivesse colocado
+
+65
+00:05:15.960 --> 00:05:18.320
+qualquer informação discrepante
+
+66
+00:05:18.320 --> 00:05:19.900
+ele iria criar uma nova fila
+
+67
+00:05:19.900 --> 00:05:21.860
+no caso, se fosse uma fila
+
+68
+00:05:21.860 --> 00:05:23.580
+com um nome diferente
+
+69
+00:05:23.580 --> 00:05:28.080
+então seria assim cada um faz os seus bindings, às vezes
+
+70
+00:05:28.080 --> 00:05:31.780
+você pode, a aplicação não vai comandar isso,
+
+71
+00:05:31.920 --> 00:05:35.880
+alguém vai administrar o ReptMQ, mas isso aqui é
+
+72
+00:05:35.880 --> 00:05:39.940
+muito comum, você consegue fazer isso aqui em qualquer stack
+
+73
+00:05:39.940 --> 00:05:44.120
+que você esteja trabalhando. Então, a gente acaba fechando
+
+74
+00:05:44.120 --> 00:05:48.520
+aqui o básico de se produzir e consumir mensagens.
+
+75
+00:05:48.520 --> 00:05:55.880
+Eu inicio a conexão, faço a acessão da Exchange, a acessão da fila e os bindings necessários.
+
+76
+00:05:55.980 --> 00:06:05.080
+No caso de um producer, ele não precisa fazer isso somente o consumer, mas o producer precisa no mínimo fazer a acessão da Exchange.
+

@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:03.210
+Bom pessoal, não é porque o CQRS é uma abordagem bem interessante
+
+2
+00:00:03.210 --> 00:00:06.270
+que nós devemos adotá-la em todos os cenários.
+
+3
+00:00:06.310 --> 00:00:09.190
+É claro que ao utilizar CQRS você está adicionando
+
+4
+00:00:09.190 --> 00:00:12.370
+uma carga de complexidade maior na sua aplicação.
+
+5
+00:00:12.450 --> 00:00:18.550
+Então você deve analisar se de fato faz sentido ou não adotar CQRS no seu projeto. Bom,
+
+6
+00:00:18.650 --> 00:00:23.370
+o primeiro motivo pelo qual você pode justificar a adoção do CQRS
+
+7
+00:00:23.370 --> 00:00:25.510
+é uma separação muito clara de responsabilidade
+
+8
+00:00:25.510 --> 00:00:28.670
+entre operação de leitura e operações...
+
+9
+00:00:30.070 --> 00:00:33.890
+Em seguida, nós temos um dos pontos mais importantes, na minha opinião,
+
+10
+00:00:33.890 --> 00:00:36.670
+que é mais liberdade e facilidade para evoluir ambos os
+
+11
+00:00:36.670 --> 00:00:39.430
+modelos de acordo com as mudanças do negócio.
+
+12
+00:00:39.730 --> 00:00:42.650
+Isso aqui pode parecer um motivo simples,
+
+13
+00:00:42.870 --> 00:00:46.570
+que não vai justificar tanto a adoção do CQRS,
+
+14
+00:00:46.750 --> 00:00:48.810
+porém, na minha opinião, justifica sim.
+
+15
+00:00:49.030 --> 00:00:53.370
+Porque se você já trabalhou com domínios complexos...
+
+16
+00:00:53.850 --> 00:00:58.270
+E com sistemas complexos, que às vezes têm uma UI complexa,
+
+17
+00:00:58.270 --> 00:01:03.710
+que demanda diversas queries, diversos joins no momento de retornar as informações,
+
+18
+00:01:04.090 --> 00:01:08.910
+você com certeza já percebeu que é muito complicado trabalhar com os repositórios,
+
+19
+00:01:08.910 --> 00:01:12.910
+com os agregados e depois mapear para esses DTOs,
+
+20
+00:01:12.910 --> 00:01:17.310
+quando nós temos uma query complexa que junta informações de vários agregados.
+
+21
+00:01:18.030 --> 00:01:21.710
+E com isso, geralmente nós fazemos algumas gambiarras ali no nosso domínio,
+
+22
+00:01:21.730 --> 00:01:26.030
+adicionamos vários métodos nos repositórios que às vezes não fazem tanto sentido,
+
+23
+00:01:26.110 --> 00:01:31.690
+perdemos performance ao tentar nos ater
+
+24
+00:01:31.690 --> 00:01:33.950
+de fato ao que o DDD diz,
+
+25
+00:01:34.170 --> 00:01:37.070
+então o CQRS nos dá essa liberdade.
+
+26
+00:01:37.070 --> 00:01:40.930
+Agora nós podemos prover para a nossa camada
+
+27
+00:01:40.930 --> 00:01:43.310
+de apresentação as informações da forma como...
+
+28
+00:01:43.450 --> 00:01:49.650
+essa camada de apresentação precisa, sem nos preocupar em quebrar as regras do DDD,
+
+29
+00:01:49.830 --> 00:01:52.830
+sem precisar alterar os nossos repositórios e os nossos agregados,
+
+30
+00:01:52.910 --> 00:01:57.970
+porque agora o modelo de escrita está separado do modelo de leitura.
+
+31
+00:01:59.380 --> 00:02:03.160
+Escalabilidade, agora nós podemos otimizar a leitura sem alterar
+
+32
+00:02:03.160 --> 00:02:05.580
+nada no modelo de escrita e vice-versa,
+
+33
+00:02:05.580 --> 00:02:08.440
+apesar de que é mais comum nós precisarmos otimizar a leitura,
+
+34
+00:02:08.440 --> 00:02:13.140
+a leitura geralmente é mais frequente no sistema do que a escrita,
+
+35
+00:02:13.740 --> 00:02:16.800
+E nós podemos fazer isso, inclusive, separando o banco de dados.
+
+36
+00:02:16.940 --> 00:02:22.280
+Nós podemos ter ali queries mais otimizadas, podemos ter um modelo desnormalizado,
+
+37
+00:02:22.300 --> 00:02:23.580
+um esquema desnormalizado,
+
+38
+00:02:23.580 --> 00:02:27.100
+que vai nos permitir atender aos requerimentos de
+
+39
+00:02:27.100 --> 00:02:31.060
+consulta da UI de forma muito mais simples,
+
+40
+00:02:31.240 --> 00:02:32.960
+de forma muito mais performática.
+
+41
+00:02:34.080 --> 00:02:39.320
+E, bom, mais facilidade em integrar com uma task-based UI ao invés de com um CRUD.
+
+42
+00:02:39.960 --> 00:02:41.560
+Esse daqui é um ponto interessante, tá?
+
+43
+00:02:42.000 --> 00:02:46.180
+É muito comum nós acessarmos sistemas, principalmente aplicações mais antigas,
+
+44
+00:02:46.180 --> 00:02:50.420
+que têm uma UI que é basicamente um CRUD.
+
+45
+00:02:50.460 --> 00:02:55.260
+Ela foi criada em torno das entidades do nosso domínio.
+
+46
+00:02:55.300 --> 00:02:56.400
+Então nós temos ali, por exemplo,
+
+47
+00:02:56.560 --> 00:03:00.700
+se nós formos imaginar um sistema de gerenciamento
+
+48
+00:03:00.700 --> 00:03:02.560
+de ordens de compra de uma empresa,
+
+49
+00:03:02.780 --> 00:03:05.880
+onde nós temos gerenciamento de fornecedores, clientes e assim por diante.
+
+50
+00:03:06.540 --> 00:03:09.340
+Bom, nós podemos ter uma UI
+
+51
+00:03:10.130 --> 00:03:13.610
+Onde nós vamos ter ali uma tela que lista todos os pedidos,
+
+52
+00:03:13.610 --> 00:03:16.970
+Vamos ter um botão ali de criar um novo pedido,
+
+53
+00:03:16.970 --> 00:03:18.210
+Uma nova ordem de compra,
+
+54
+00:03:18.370 --> 00:03:20.750
+Nós clicamos ali e nós vamos preencher algumas
+
+55
+00:03:20.750 --> 00:03:22.390
+Informações e de repente nós temos lá,
+
+56
+00:03:22.470 --> 00:03:27.950
+Informar o cliente. Mas nós identificamos que o cliente não foi cadastrado ainda,
+
+57
+00:03:28.030 --> 00:03:29.630
+O fornecedor não foi cadastrado,
+
+58
+00:03:29.630 --> 00:03:33.230
+Então nós precisamos cancelar aquela criação de pedido,
+
+59
+00:03:33.250 --> 00:03:38.130
+Acessar uma tela que lista os fornecedores, criar um novo fornecedor.
+
+60
+00:03:38.760 --> 00:03:45.240
+Copiar o ID daquele fornecedor e voltar então para o nosso pedido,
+
+61
+00:03:45.240 --> 00:03:46.660
+Para a nossa ordem de compras.
+
+62
+00:03:47.120 --> 00:03:50.500
+Lá na frente nós precisamos preencher os itens da ordem de
+
+63
+00:03:50.500 --> 00:03:52.280
+Compra e nós verificamos que não tem o produto.
+
+64
+00:03:52.540 --> 00:03:54.280
+Aí nós precisamos cancelar novamente,
+
+65
+00:03:54.660 --> 00:04:00.880
+Cadastrar aquele produto e voltar para a tela de criação de ordem de compra.
+
+66
+00:04:00.920 --> 00:04:03.700
+Então nós temos todas essas telas aí que foram
+
+67
+00:04:03.700 --> 00:04:06.780
+Pensadas de acordo com o modelo de domínio.
+
+68
+00:04:07.230 --> 00:04:10.330
+E isso é muito ruim para a experiência do usuário,
+
+69
+00:04:10.350 --> 00:04:13.370
+Porque a intenção dele é simplesmente criar uma ordem de compra.
+
+70
+00:04:13.550 --> 00:04:14.690
+É essa a intenção dele.
+
+71
+00:04:15.610 --> 00:04:18.750
+Quando nós temos uma UI que é task-based,
+
+72
+00:04:19.010 --> 00:04:23.630
+Ela é feita otimizada para ajudar o usuário nessas tarefas
+
+73
+00:04:23.630 --> 00:04:24.930
+De acordo com a sua intenção de negócio.
+
+74
+00:04:25.410 --> 00:04:29.010
+Então, numa UI mais moderna, que utiliza esse princípio,
+
+75
+00:04:29.090 --> 00:04:35.530
+Nós vamos ter ali um fluxo inteiro para a criação do...
+
+76
+00:04:36.290 --> 00:04:41.690
+Da ordem, para a criação da ordem de compra, e um único fluxo,
+
+77
+00:04:41.690 --> 00:04:42.850
+De uma forma muito mais simples,
+
+78
+00:04:42.890 --> 00:04:46.530
+Sem que o usuário tenha que ficar navegando por diversos menus,
+
+79
+00:04:46.670 --> 00:04:50.310
+Por diversas telas. Então, às vezes ele vai ter ali uma tela inicial,
+
+80
+00:04:50.390 --> 00:04:53.430
+Onde o usuário vai colocar descrição, departamento, categoria,
+
+81
+00:04:53.450 --> 00:04:56.350
+Algumas coisas do tipo, e clica em próxima etapa.
+
+82
+00:04:56.910 --> 00:05:01.150
+Nesse momento, a UI já dispara um comando, um comando para a nossa aplicação,
+
+83
+00:05:01.150 --> 00:05:04.850
+Que é criar ali um rascunho de ordem de compra.
+
+84
+00:05:05.410 --> 00:05:09.630
+Em seguida, o usuário vai ter que informar, por exemplo, qual que é o fornecedor.
+
+85
+00:05:09.950 --> 00:05:12.930
+E aí vai ter uma listagem de fornecedores. Então,
+
+86
+00:05:12.970 --> 00:05:17.390
+A nossa UI emite uma query para listar os fornecedores com todas as informações.
+
+87
+00:05:17.570 --> 00:05:19.790
+Às vezes, essa query precisa fazer vários joins,
+
+88
+00:05:19.990 --> 00:05:22.530
+Precisa buscar informações de outros agregados,
+
+89
+00:05:22.550 --> 00:05:25.670
+Não tem importância. A nossa aplicação está preparada para isso,
+
+90
+00:05:25.710 --> 00:05:26.930
+Para fazer isso de uma forma eficiente.
+
+91
+00:05:27.410 --> 00:05:31.250
+Nós listamos os fornecedores. Se precisar de criar um novo...
+
+92
+00:05:31.520 --> 00:05:35.060
+Na própria tela, você consegue criar aquele novo fornecedor,
+
+93
+00:05:35.080 --> 00:05:37.460
+Às vezes ele abre um pop-up para você e você cria,
+
+94
+00:05:37.540 --> 00:05:41.660
+Beleza? Ele já captura o ID daquele fornecedor e já
+
+95
+00:05:41.660 --> 00:05:44.520
+Passa para a próxima etapa e assim por diante. Então,
+
+96
+00:05:44.560 --> 00:05:50.000
+Nós conseguimos criar uma UI que pensa na intenção do usuário,
+
+97
+00:05:50.000 --> 00:05:52.780
+Na intenção de negócio do usuário e nós
+
+98
+00:05:52.780 --> 00:05:57.360
+Facilitamos isso através de uma aplicação preparada para...
+
+99
+00:05:57.710 --> 00:06:00.730
+Ter comandos e queries de acordo com cada etapa
+
+100
+00:06:00.730 --> 00:06:04.150
+Que o usuário vai precisar executar naquela atividade.
+
+101
+00:06:04.190 --> 00:06:05.870
+Naquela task. Então,
+
+102
+00:06:05.930 --> 00:06:09.910
+Nós temos uma aplicação que é preparada de ponta a ponta,
+
+103
+00:06:09.910 --> 00:06:14.210
+Pensando na experiência do usuário. Então, o CQRS vai nos ajudar.
+
+104
+00:06:14.880 --> 00:06:18.500
+Com esse modelo, porque agora nós pensamos em comandos,
+
+105
+00:06:18.500 --> 00:06:21.400
+Em queries, e não pensamos mais em CRUDs,
+
+106
+00:06:21.440 --> 00:06:26.680
+Em atualizar pedido, atualizar fornecedor, criar fornecedor, não.
+
+107
+00:06:26.720 --> 00:06:30.820
+Agora nós pensamos na intenção de negócio do usuário.
+

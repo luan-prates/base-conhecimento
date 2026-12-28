@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.940
+Salve, Deus, beleza? Continuando essa saga aqui do nosso Docker para desenvolvimento, nós vamos ver um recurso chamado de TempFS que é muito importante para acelerar, às vezes, a execução dos seus containers.
+
+2
+00:00:13.720 --> 00:00:19.920
+Esse recurso tem grande valia para você poder lidar com teste de integração, para o seu processo de CI.
+
+3
+00:00:20.620 --> 00:00:26.020
+Justamente a gente pega um diretório ali do container e ele fica totalmente na memória RAM.
+
+4
+00:00:26.160 --> 00:00:33.260
+Esse recurso de tempo FS é um conceito de sistemas operacionais que está sendo implementado por container.
+
+5
+00:00:33.440 --> 00:00:37.800
+Então, nós vamos fazer aqui a simulação de um ambiente.
+
+6
+00:00:38.940 --> 00:00:44.860
+Eu gosto de fazer uma separação nas minhas aplicações do Docker Compose de testes.
+
+7
+00:00:45.840 --> 00:00:46.080
+Então,
+
+8
+00:00:47.960 --> 00:00:50.060
+lembra que eu falei lá? Eu poderia criar vários Docker Composes e agora com
+
+9
+00:00:50.060 --> 00:00:51.980
+esse recurso de include e
+
+10
+00:00:51.980 --> 00:00:53.300
+common fica interessante.
+
+11
+00:00:54.660 --> 00:00:55.960
+Quem testes, a gente acaba
+
+12
+00:00:55.960 --> 00:00:58.180
+tendo necessidades diferentes. Às vezes é configuração
+
+13
+00:00:58.180 --> 00:01:00.180
+do próprio Node e configuração
+
+14
+00:01:00.180 --> 00:01:00.900
+do banco de dados.
+
+15
+00:01:01.940 --> 00:01:04.060
+No momento que eu quero trabalhar com testes, eu não
+
+16
+00:01:04.060 --> 00:01:26.560
+quero ter esse Web2 nem enginex, eu vou manter esse web1 puxando lá do common, então, olha só, a gente está puxando de um lugar centralizado, mas agora o banco de dados em si nós não vamos deixar ele dessa forma aqui.
+
+17
+00:01:28.560 --> 00:01:30.820
+Nessa altura do campeonato aqui na Full Cycle,
+
+18
+00:01:30.880 --> 00:01:32.540
+você já sabe trabalhar com volumes, né?
+
+19
+00:01:33.160 --> 00:01:34.720
+Você sabe que, ah, cria aqui um
+
+20
+00:01:34.720 --> 00:01:36.740
+DBdeira, apontando lá pra
+
+21
+00:01:36.740 --> 00:01:38.240
+VAR, LIB, MySQL.
+
+22
+00:01:42.320 --> 00:01:44.340
+Isso eu não vou mostrar, inclusive,
+
+23
+00:01:44.340 --> 00:01:45.440
+pro próprio...
+
+24
+00:01:45.440 --> 00:01:49.420
+Porque a questão de volume tem gente que usa, tem gente que não usa.
+
+25
+00:01:49.900 --> 00:01:52.840
+Você já aprendeu isso nesse estágio aqui desse curso.
+
+26
+00:01:55.060 --> 00:01:57.640
+Então aqui nós vamos fazer uma mudança.
+
+27
+00:01:59.500 --> 00:02:04.300
+Eu vou colocar o tempfs aqui, a gente coloca dessa forma.
+
+28
+00:02:04.300 --> 00:02:05.460
+E aí eu coloco varlib mais se quer ele. Eu vou colocar o tempfs aqui, a gente coloca dessa forma.
+
+29
+00:02:08.680 --> 00:02:11.040
+E aí eu coloco varlib maisql, né?
+
+30
+00:02:11.520 --> 00:02:13.040
+Beleza.
+
+31
+00:02:15.980 --> 00:02:16.060
+Então, vamos até conversar sobre a questão do common aqui.
+
+32
+00:02:17.420 --> 00:02:24.320
+No common, no momento, só está web. Eu poderia colocar o maisql também, se eu estou usando ele nesses dois aqui, ele poderia vir para cá,
+
+33
+00:02:24.900 --> 00:02:26.060
+desde que não viesse
+
+34
+00:02:26.060 --> 00:02:27.140
+com o tempo fs, né?
+
+35
+00:02:27.720 --> 00:02:29.880
+não posso forçar a pessoa a usar o tempo fs
+
+36
+00:02:29.880 --> 00:02:31.760
+ela teria que usar
+
+37
+00:02:31.760 --> 00:02:33.900
+o tempo fs
+
+38
+00:02:33.900 --> 00:02:36.060
+ou o volume aonde ela quiser
+
+39
+00:02:36.060 --> 00:02:38.020
+essa é a questão, tá?
+
+40
+00:02:38.320 --> 00:02:39.880
+então fica ponderado aqui
+
+41
+00:02:39.880 --> 00:02:40.520
+que a gente poderia
+
+42
+00:02:40.520 --> 00:02:43.700
+jogar ele pra cá também
+
+43
+00:02:43.700 --> 00:02:44.860
+vou até colocar
+
+44
+00:02:44.860 --> 00:02:46.260
+aqui o mais sequer a gente poderia jogar ele pra cá também. Vou até colocar aqui.
+
+45
+00:02:47.820 --> 00:02:53.200
+O MySQL poderia vir para o common.
+
+46
+00:02:54.060 --> 00:02:55.600
+Quando chegar a bater o olho aqui,
+
+47
+00:02:55.600 --> 00:02:59.060
+é uma outra questão de organização aqui.
+
+48
+00:02:59.180 --> 00:03:02.800
+Mas o ponto é que com o diretório temporário, o que vai acontecer?
+
+49
+00:03:03.880 --> 00:03:07.180
+Vamos parar aqui os nossos containers.
+
+50
+00:03:11.440 --> 00:03:13.080
+Um tanto terminal aberto aqui, né?
+
+51
+00:03:21.560 --> 00:03:23.400
+Então, vamos rodar aqui.
+
+52
+00:03:24.720 --> 00:03:27.080
+Docker Compose, teste, e a mão. Ele vaiar aqui. docker-compose-test-yaml.
+
+53
+00:03:27.380 --> 00:03:28.600
+Ele vai subir aqui.
+
+54
+00:03:29.380 --> 00:03:33.700
+Então agora o diretório de armazenamento do MySQL está em memória.
+
+55
+00:03:34.860 --> 00:03:38.500
+E obviamente isso acelera o I.O.
+
+56
+00:03:38.500 --> 00:03:42.240
+Porque agora eu estou fazendo o I.O. na própria memória RAM.
+
+57
+00:03:42.720 --> 00:03:45.880
+Então se falando em cenário de testes, quando você
+
+58
+00:03:45.880 --> 00:03:47.520
+rodar os seus testes da sua aplicação,
+
+59
+00:03:48.120 --> 00:03:50.100
+e normalmente testes, eles vão precisar
+
+60
+00:03:50.100 --> 00:03:51.940
+reconstruir o banco,
+
+61
+00:03:54.120 --> 00:03:56.240
+popular as tabelas a cada teste,
+
+62
+00:03:56.700 --> 00:03:57.900
+isso tem um custo,
+
+63
+00:03:57.900 --> 00:04:00.040
+tanto de tempo quanto de hardware.
+
+64
+00:04:00.200 --> 00:04:01.300
+Então, isso aqui ajuda também.
+
+65
+00:04:02.200 --> 00:04:04.140
+E aí, é importante ter essa separação.
+
+66
+00:04:06.240 --> 00:04:07.700
+A não ser que você e sua equipe
+
+67
+00:04:07.700 --> 00:04:09.840
+a gente vai trabalhar sempre com o TempoFS
+
+68
+00:04:09.840 --> 00:04:11.940
+aí é a questão de decisão
+
+69
+00:04:11.940 --> 00:04:14.040
+da sua equipe, de como
+
+70
+00:04:14.040 --> 00:04:15.060
+que vai ser o contexto
+
+71
+00:04:15.060 --> 00:04:18.120
+do seu trabalho, mas é por isso que eu gosto
+
+72
+00:04:18.120 --> 00:04:20.020
+de separar de teste justamente porque
+
+73
+00:04:20.020 --> 00:04:21.220
+agora eu posso fazer
+
+74
+00:04:21.220 --> 00:04:24.100
+inclusive às vezes eu não
+
+75
+00:04:24.100 --> 00:04:25.540
+precisaria nem do Include, né?
+
+76
+00:04:25.540 --> 00:04:27.960
+Eu não precisaria subir para poder testar.
+
+77
+00:04:28.160 --> 00:04:31.940
+Às vezes, essa aplicação aqui, eu estou fazendo o Mox,
+
+78
+00:04:31.980 --> 00:04:35.100
+eu não estou nem acessando ela diretamente também, então eu poderia remover.
+
+79
+00:04:35.740 --> 00:04:39.700
+Então, eu tenho outro ambiente aqui com as suas devidas necessidades
+
+80
+00:04:39.700 --> 00:04:44.400
+distintas do outro, apesar delas terem semelhanças, né?
+
+81
+00:04:42.240 --> 00:04:44.400
+distintas do outro, apesar delas terem semelhanças, né?
+
+82
+00:04:44.900 --> 00:04:45.300
+Então,
+
+83
+00:04:46.300 --> 00:04:48.240
+está aqui a questão do
+
+84
+00:04:48.240 --> 00:04:50.080
+TempFS fica como dica, né?
+
+85
+00:04:50.220 --> 00:04:52.560
+Não é só pra banco de dados, qualquer outra ferramenta
+
+86
+00:04:52.560 --> 00:04:54.160
+aí que vai precisar fazer muito I.O.,
+
+87
+00:04:54.160 --> 00:04:56.240
+inclusive em CI, né? Você pode colocar o seu
+
+88
+00:04:56.240 --> 00:04:57.980
+Docker Compose de CI,
+
+89
+00:04:58.820 --> 00:05:00.240
+com isso aqui, você vai ver
+
+90
+00:05:00.240 --> 00:05:02.340
+uma diferença enorme na hora de rodar os seus
+
+91
+00:05:02.340 --> 00:05:05.960
+testes aí. Isso pra muitas coisas, né? Você pode colocar pra outras ferramentas também
+
+92
+00:05:05.960 --> 00:05:07.980
+que vão acabar fazendo
+
+93
+00:05:07.980 --> 00:05:10.020
+armazenamento ali. Isso aqui é muito mais
+
+94
+00:05:10.020 --> 00:05:11.860
+rápido que ficar armazenando no disco.
+
+95
+00:05:12.380 --> 00:05:13.980
+Show de bola, pessoal. Então, vamos seguir a nossa
+
+96
+00:05:13.980 --> 00:05:16.020
+saga. É isso aí. E até a próxima.
+

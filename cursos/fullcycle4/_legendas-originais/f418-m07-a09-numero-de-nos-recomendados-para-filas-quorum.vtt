@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.760
+Nesta aula eu quero falar especificamente do algoritmo de Raft, esse algoritmo que
+
+2
+00:00:04.760 --> 00:00:10.660
+permite essa alta disponibilidade das filas quorum implementado pelo
+
+3
+00:00:10.660 --> 00:00:17.000
+RaftMQ. Nós falamos lá na aula de anatomia da fórmula, essa fórmula aqui do
+
+4
+00:00:17.000 --> 00:00:22.780
+n dividido por 2 mais 1, em que aqui se dera um número decimal, arredonda para
+
+5
+00:00:22.780 --> 00:00:27.960
+baixo. Então tem a tabelinha ali do número de nós e qual é o quórum, qual é a maioria.
+
+6
+00:00:30.540 --> 00:00:34.960
+Para formar um quórum é necessário ter pelo menos três nós, como nós já falamos,
+
+7
+00:00:36.000 --> 00:00:40.320
+mas aí eu posso escolher quatro nós, cinco nós, seis, sete, por aí vai.
+
+8
+00:00:41.820 --> 00:00:47.460
+Olhando para essa tabela aqui nós podemos ver algumas, discutir algumas questões interessantes.
+
+9
+00:00:47.940 --> 00:00:55.200
+Quando eu tenho três nós, o quórum é dois. Quando eu tenho quatro nós, o quórum é três.
+
+10
+00:00:57.860 --> 00:01:07.900
+Então, com três nós, eu posso ter um nó falhando. Com quatro, apesar de aumentar um nó para ter o quórum, eu só posso ter um nó falhando
+
+11
+00:01:07.900 --> 00:01:12.480
+também. Então, nós não ganhamos tanta eficiência
+
+12
+00:01:12.480 --> 00:01:16.020
+assim. Estamos consumindo mais recursos.
+
+13
+00:01:17.020 --> 00:01:19.160
+Se eu vou para 5 nós,
+
+14
+00:01:19.160 --> 00:01:22.700
+o quórum é 3, então posso ter 2
+
+15
+00:01:22.700 --> 00:01:28.940
+nós com falha. Então aqui eu sou mais eficiente tanto
+
+16
+00:01:28.940 --> 00:01:32.380
+no consumo dos recursos quanto também
+
+17
+00:01:32.380 --> 00:01:34.760
+na tolerância a falhas.
+
+18
+00:01:34.760 --> 00:01:41.760
+Então uma dica muito importante sobre isso é que...
+
+19
+00:01:42.600 --> 00:01:46.660
+vamos falar assim, uma recomendação, Você não está fazendo nada de errado
+
+20
+00:01:46.660 --> 00:01:48.620
+Mas recomendado
+
+21
+00:01:48.620 --> 00:01:51.160
+Usar
+
+22
+00:01:51.160 --> 00:01:53.740
+Nós ímpares
+
+23
+00:01:53.740 --> 00:01:57.600
+Ou
+
+24
+00:01:57.600 --> 00:02:02.180
+Recomendado ter
+
+25
+00:02:02.180 --> 00:02:03.120
+Um número
+
+26
+00:02:03.120 --> 00:02:07.200
+Ímpar de nós.
+
+27
+00:02:10.200 --> 00:02:11.280
+O tempo vai ser melhor.
+
+28
+00:02:11.580 --> 00:02:15.640
+Vamos pegar aqui o caso do 4.
+
+29
+00:02:16.080 --> 00:02:19.400
+Então, imaginando que aqui eu tenho 4 nós, um deles vai ser o líder.
+
+30
+00:02:22.400 --> 00:02:30.500
+E nós aprendemos que tem que ser o quórum entrar em consenso para garantir o estado do sistema.
+
+31
+00:02:30.680 --> 00:02:36.280
+A ideia é justamente essa, eu tenho esse estado que está replicado entre vários agentes,
+
+32
+00:02:36.460 --> 00:02:39.060
+distribuídos em vários locais diferentes,
+
+33
+00:02:39.060 --> 00:02:44.960
+então tem que ser o quórum para poder garantir que aquele estado seja o correto,
+
+34
+00:02:45.400 --> 00:02:54.180
+que ser o quórum para poder garantir que aquele estado seja o correto, ou que aquela operação foi feita pelo quórum. Quando eu tenho 4, eu posso ter esse carinha aqui
+
+35
+00:02:54.180 --> 00:03:00.360
+como líder, ele concorda com esse outro, mas esses outros dois aqui não concordam.
+
+36
+00:03:00.360 --> 00:03:06.520
+Então para poder formar a maioria, eu tenho que ter 3, pelo menos.
+
+37
+00:03:15.420 --> 00:03:16.840
+Então, quando eu tenho um número par, pode ter problemas para poder entrar no consenso desse estado do sistema.
+
+38
+00:03:21.580 --> 00:03:23.160
+Agora, quando eu tenho um número ímpar, isso se torna mais fácil.
+
+39
+00:03:26.840 --> 00:03:31.900
+Também na documentação do ReptMQ, para a questão das filas quorum, é recomendado que você tenha no máximo sete nós
+
+40
+00:03:31.900 --> 00:03:37.400
+para aquela fila. Não significa que o total do seu cluster de ReptMq
+
+41
+00:03:37.400 --> 00:03:39.960
+vai ter sete nós, pode ter cinquenta,
+
+42
+00:03:39.960 --> 00:03:43.300
+mas se você está criando uma fila,
+
+43
+00:03:43.300 --> 00:03:47.020
+use no máximo sete nós como fator de replicação.
+
+44
+00:03:47.840 --> 00:03:52.300
+Ou seja, nós temos o XCORREL INITIAL GROUP SIZE,
+
+45
+00:03:52.300 --> 00:03:56.260
+você pode definir quando você está criando a fila,
+
+46
+00:03:56.500 --> 00:03:59.200
+isso pode ser definido lá pelo RAPTIME KILL MANAGEMENT.
+
+47
+00:03:59.340 --> 00:04:06.180
+Então, contando com o líder no máximo 7 para que você não perca desempenho.
+
+48
+00:04:06.580 --> 00:04:10.600
+Essa é a recomendação formal ali da documentação,
+
+49
+00:04:10.740 --> 00:04:14.540
+mas é importante entender essa questão também dos números ímpares
+
+50
+00:04:14.540 --> 00:04:17.100
+para que a gente aproveite o melhor do serviço.
+

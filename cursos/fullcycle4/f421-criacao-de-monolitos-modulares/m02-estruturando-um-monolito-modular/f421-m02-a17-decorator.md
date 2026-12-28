@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Criação de monolitos modulares"
+modulo: "Estruturando um monolito modular"
+aula: 17
+titulo: "Decorator"
+duracao: "09:25"
+status: transcrita
+conteudo_id: 16845
+video_id: "6658bb82-7629-40c6-b814-86972fe2361d"
+temas: []
+---
+
+# Decorator
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Criação de monolitos modulares](../f421-criacao-de-monolitos-modulares.md) › [Estruturando um monolito modular](f421-m02-estruturando-um-monolito-modular.md)
+
+← [Proxy](../m02-estruturando-um-monolito-modular/f421-m02-a16-proxy.md) · [Adapter](../m02-estruturando-um-monolito-modular/f421-m02-a18-adapter.md) →
+
+## Transcrição
+
+**[00:00]** o pattern de decorator é muito comumente associado a matryoshka ou a boneca russa em que você tem uma jóia, algum elemento precioso que você inclui dentro de uma boneca, aquela boneca dentro de outra boneca, dentro de outra boneca e por sua vez vai dentro de outras e outras bonecas até o momento que você tem inúmeras bonecas uma dentro da outra e a joia, o elemento mais precioso está dentro especificamente da boneca mais interna possível É muito comum. Onde você for buscar essa implementação, esse pattern, ele vai ter esse conceito. E essa implementação, ela ilustra bem. Essa ilustração, ela caracteriza muito bem esse pattern. Porque, no nosso exemplo, precisamos de algo semelhante. Precisamos empilhar comportamentos, acrescentar comportamentos de forma que quem está acessando aqui, ele tenha surpresa. Tipo, eu estou enxergando uma boneca.
+
+**[01:01]** mas dentro dela tem outra boneca que tem outra e isso de forma transparente fácil de dar manutenção a semelhança entre o pattern decorator e o adapter é muito grande a diferença é que você agora tem um elemento adicional que seria uma classe abstrata que seria o base decorator e aí você tem os decorators de fato que implementa essa interface, ou melhor dizendo essa classe abstrata essa classe abstrata implementa por sua vez a mesma interface que o componente concreto que vamos estender, que vamos customizar. Particularmente darei até para simplificar esse desenho, removendo potencialmente o Base Decorator, de forma que se a gente pudesse tratar o componente e o decorator como apenas mais uma extensão da interface, mas aqui você pode acabar gerando anomalias ou Enfim, consequências ruins para sua implementação. Talvez valha mais a pena segregar para evitar erros ou problemas, enfim, onde você acidentalmente tome um componente concreto por um decorator e acabe contando com uma funcionalidade que ela deveria existir e não existe. Então, acho que essa implementação faz muito mais sentido, deixa muito mais separado o código onde você separa o que é, de fato, componente concreto e o que é decorator.
+
+**[02:25]** Como é que seria isso na prática, como seria essa integração? Imagina que eu tenho o componente A, qual é a interface do componente B? Lembrando que aqui as interfaces são iguais, certo? Não é a mesma interface, mas apenas para facilitar o entendimento. Então, o componente A conhece a interface do componente B e interage com ela, ou melhor, incorpora no seu módulo, na sua classe aqui, a existência lá no construtor da classe, a existência do componente B através da sua interface. O BaseDecorator, que é uma classe abstrata, herda ou, melhor dizendo, implementa a interface do componente B. Então, para todos os efeitos, o componente A acha que está lidando com o componente B, mas, na verdade, ele está lidando com o BaseDecorator, que, por sua vez, é implementado pelo ErrorRateDecollector, por exemplo. Ele herda o BaseDecorator. De novo, aqui estamos falando mesmo do mesmo componente, da mesma classe, apenas de replicado aqui para facilitar o entendimento. O colector de taxa de erro, error rate, tem em sua composição a existência do componente do LatentsCollector através da interface, ou seja, ele tem no seu construtor por consequência do BasicDecorator. A existência de uma interface de componente B foi injetada na classe existência do LatentsCollector.
+
+**[03:54]** ele chama o LatentsCollector através da interface, que é implementada pelo BaseDecorator, que é herdada pelo LatentsCollector. Assim que ele levanta as informações, coleta o que tem que coletar, ele chama o componente, o AuditCollector, através, de novo, da mesma interface, da mesma classe abstrata, e assim por diante. Você pode ter várias implementações, como se fosse a boneca russa. Cada um desses aqui é uma boneca russa. Por fim, sem necessariamente saber, sem essa consciência, sem o componente a saber. Mas em algum momento, o último collector, vamos dizer assim, o último decorator, vai ter em sua composição o componente concreto que precisa ser invocado, chamado de fato, e ele sim implementa a interface. Ele implementa igualmente a interface, mas ele é o componente concreto.
+
+**[04:54]** E se você tivesse que codificar, como que você codificaria toda essa cadeia aqui, toda essa implementação? Bom, seria relativamente simples aqui, né? Imagina que você teria o seu componente aqui, a implementação dele, então, vai ser, por exemplo, vou chamar de I com componente B, seria a interface que a gente vai implementar. aí vamos chamar de concrete seria o componente concreto que tem de fato a funcionalidade que a gente vai invocar e o componente B que é a classe daquele componente e aí como que eu empilho essas bonecas né, vou alinhar aqui à esquerda para facilitar a visualização você tem a componente B Vamos chamar aqui de Audit Collector. Geralmente a ordem não deveria influenciar, certo? Você deve poder empilhar em qualquer ordem aqui, tá? Mas vou dar direita pra esquerda pra facilitar. New Audit Collector que recebe o Concrete como parâmetro. Pronto, fiz o primeiro.
+
+**[06:12]** Primeiro movimento, primeira empilhada ali de colocar uma boneca dentro da outra, por exemplo. Vamos empilhar iComponentB, LatencyCollector, igual a new LatencyCollector, que vai empilhar agora AuditCollector. E por fim, ErrorRateCollector, new NewViewerPageCollector que empilha o NewViewerPageCollector. De forma simplista, é basicamente essa a implementação que você teria. E aí você, para todos os efeitos aqui, o componente A precisa ser passado basicamente um objeto.
+
+**[07:09]** que implementa a interface componente B. Ela não precisa saber que o componente A não precisa saber que ela está interagindo com o error rate collector, que vai interagir com o latency, etc, etc. Ela precisa saber que ela está interagindo com um objeto da interface componente A e componente B. Então, o módulo, ou melhor, para manter o padrão, o módulo A. vai ter aqui, por exemplo, em sua composição, quando você fizer um NewModuleA, vai receber aqui o ErrorRateCollector, que nada mais é do que um objeto que implementa o componente B. Em algum momento o modulo A vai, por exemplo, execute alguma coisa nesse sentido, internamente vai chamar algum componente, alguma função, algum behavior ali especificamente do Error Collector que é implementado pelo componente V e aí ele vai inicializar a cadeia de execuções até de fato invocar o elemento concreto. No Refactoring Guru você encontra o desenho mais completo e aí observe que você tem aqui sempre no Base Collector você tem o Raw P que é o componente, a interface, vamos dizer assim, do elemento concreto que você está implementando. E aí, o método execute é o mesmo método execute desse BaseCollector, desse BaseDecorator, é o mesmo método execute do concrete, tem que retornar os mesmos retornos, os mesmos objetos de retorno, os mesmos inputs, tem que ser exatamente a mesma assinatura de método. Então, quando o client chamar o execute,
+
+**[08:58]** de quem quer que seja que implementa essa interface component, no final do dia, ele vai estar chamando o execute do decorator, dos decorators aqui, que vai realizar alguma função, alguma funcionalidade extra antes ou depois daquela execução, até que, por fim, ele vai chamar o execute do concrete sem o client ficar, ao menos, sabendo o que está acontecendo. Ele não precisa saber o que está acontecendo.
+
+---
+
+← [Proxy](../m02-estruturando-um-monolito-modular/f421-m02-a16-proxy.md) · [Adapter](../m02-estruturando-um-monolito-modular/f421-m02-a18-adapter.md) →

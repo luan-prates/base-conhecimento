@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.800
+Bom pessoal, a partir de agora nós teremos algumas aulas para nós entendermos mais a fundo como funciona o protocol buffer,
+
+2
+00:00:06.120 --> 00:00:08.240
+que é essencial para nós começarmos a trabalhar com o gRPC.
+
+3
+00:00:09.060 --> 00:00:15.620
+Eu já expliquei para vocês anteriormente que o protocol buffer é o formato de serialização padrão utilizado pelo gRPC.
+
+4
+00:00:16.240 --> 00:00:21.240
+Porém, esses dois projetos, o protocol buffer e o gRPC, eles não estão interligados,
+
+5
+00:00:21.240 --> 00:00:26.440
+porque eles são projetos independentes, uma vez que o protocol buffer, ele pode funcionar
+
+6
+00:00:26.440 --> 00:00:28.320
+em outros cenários, ele é utilizado na verdade
+
+7
+00:00:28.320 --> 00:00:30.040
+em outros cenários, que não seja
+
+8
+00:00:30.040 --> 00:00:32.220
+gRPC, e o gRPC também pode
+
+9
+00:00:32.220 --> 00:00:33.420
+funcionar com outros
+
+10
+00:00:33.420 --> 00:00:36.180
+formatos de serialização, apesar que o
+
+11
+00:00:36.180 --> 00:00:37.820
+protocol buffer é de longe
+
+12
+00:00:37.820 --> 00:00:40.160
+o mais utilizado, e esse
+
+13
+00:00:40.160 --> 00:00:42.180
+formato de serialização, ele
+
+14
+00:00:42.180 --> 00:00:43.900
+funciona para dados chipados
+
+15
+00:00:43.900 --> 00:00:48.740
+e estruturados, Então, se você tem um cenário onde você precisa compartilhar informações,
+
+16
+00:00:48.900 --> 00:00:52.000
+transmitir informações tipadas e estruturadas,
+
+17
+00:00:52.200 --> 00:00:56.540
+ou mesmo persistir, armazenar dados tipados e estruturados,
+
+18
+00:00:57.020 --> 00:01:00.180
+o protocol buffer pode ser uma opção interessante.
+
+19
+00:01:00.180 --> 00:01:03.140
+Uma vez que ele é um formato compacto, um formato binário,
+
+20
+00:01:03.600 --> 00:01:06.880
+o parsing vai acontecer de uma forma rápida e bem eficiente.
+
+21
+00:01:07.400 --> 00:01:16.640
+Ele é cross-language, então ele tem compatibilidade com várias linguagens e ele é otimizado para funcionar da forma mais performática em cada uma dessas linguagens.
+
+22
+00:01:17.840 --> 00:01:25.980
+Nós temos aqui também que o protocol buffer fornece uma IDL. Quando nós falamos em RPC, implementações de RPC de uma forma geral,
+
+23
+00:01:26.480 --> 00:01:28.420
+geralmente nós temos uma linguagem
+
+24
+00:01:28.420 --> 00:01:30.200
+de definição de interface
+
+25
+00:01:30.200 --> 00:01:31.880
+ou de definição de serviço,
+
+26
+00:01:32.280 --> 00:01:34.200
+através da qual nós vamos definir quais
+
+27
+00:01:34.200 --> 00:01:36.140
+são os serviços que o nosso server
+
+28
+00:01:36.140 --> 00:01:38.120
+está expondo ou que nós queremos
+
+29
+00:01:38.120 --> 00:01:40.180
+consumir e vamos definir também
+
+30
+00:01:40.180 --> 00:01:42.040
+quais são os formatos
+
+31
+00:01:42.040 --> 00:01:44.000
+dos dados de entrada e saída
+
+32
+00:01:44.000 --> 00:01:45.680
+de cada um desses serviços.
+
+33
+00:01:46.100 --> 00:01:49.640
+É preciso que o client saiba muito bem o que o server está expondo
+
+34
+00:01:49.640 --> 00:01:55.120
+e o server também vai dizer quais são os formatos esperados para cada um dos serviços.
+
+35
+00:01:55.980 --> 00:01:59.380
+Portanto, cada linguagem ou cada implementação de RPC
+
+36
+00:01:59.380 --> 00:02:04.340
+geralmente tem uma interface Definition Language e para o gRPC não é diferente.
+
+37
+00:02:04.760 --> 00:02:06.240
+Porém, ele utiliza a IDL, a Interface Definition Language e para o gRPC não é diferente, porém ele utiliza
+
+38
+00:02:06.240 --> 00:02:12.180
+a IDL, a interface Definition Language, que é oferecida pelo próprio Protocol Buffer. Então
+
+39
+00:02:12.180 --> 00:02:17.820
+Protocol Buffer, além de ser um formato de serialização, ele também possui essa IDL que
+
+40
+00:02:17.820 --> 00:02:26.780
+é utilizada pelo gRPC. Nós vamos definir as mensagens e serviços utilizando essa IDL e tudo isso acontece através de arquivos .proto.
+
+41
+00:02:27.020 --> 00:02:32.420
+Então nós teremos esses arquivos em cada um dos projetos em que nós utilizaremos o
+
+42
+00:02:32.420 --> 00:02:34.340
+gRPC independente da linguagem.
+
+43
+00:02:34.760 --> 00:02:38.780
+Este arquivo .proto não está relacionado a nenhuma linguagem, então se você está
+
+44
+00:02:38.780 --> 00:02:44.980
+criando o seu server em C Sharp e o seu cliente em Java, por exemplo, você terá ali no seu
+
+45
+00:02:44.980 --> 00:02:46.400
+projeto um arquivo pronto
+
+46
+00:02:46.400 --> 00:02:49.660
+que é exatamente igual em ambos os projetos.
+
+47
+00:02:50.180 --> 00:02:53.720
+Exatamente não, pode ter algumas diferenças que nós veremos mais adiante,
+
+48
+00:02:53.860 --> 00:02:57.640
+porém a definição dos serviços e do tipo de entrada e saída
+
+49
+00:02:57.640 --> 00:03:03.380
+são exatamente os mesmos para que a comunicação aconteça de forma adequada.
+
+50
+00:03:04.120 --> 00:03:07.420
+Mas como isso funciona? Como nós vamos trabalhar com isso na prática?
+
+51
+00:03:07.860 --> 00:03:11.740
+Eu extraí este diagrama da própria documentação do protocol buffer,
+
+52
+00:03:12.280 --> 00:03:16.920
+onde ele mostra qual é o fluxo que nós temos quando nós trabalhamos com o protocol buffer.
+
+53
+00:03:17.260 --> 00:03:21.160
+Primeiro, nós precisamos criar este arquivo .prot, que é o nosso contrato,
+
+54
+00:03:21.160 --> 00:03:22.900
+é a definição do nosso contrato.
+
+55
+00:03:23.420 --> 00:03:28.600
+Depois, nós vamos gerar um código fonte utilizando um compilador do protocol buffer.
+
+56
+00:03:29.160 --> 00:03:33.900
+Então, nós temos esse compilador que, de acordo com a linguagem que nós queremos utilizar,
+
+57
+00:03:34.080 --> 00:03:38.120
+com a qual nós queremos trabalhar, nós vamos especificar o parâmetro dessa linguagem.
+
+58
+00:03:39.100 --> 00:03:44.600
+O protocolo, ou o compiler do protocol buffer, vai ler o arquivo .proto
+
+59
+00:03:44.600 --> 00:03:47.680
+e vai gerar um código-fonte naquela linguagem específica.
+
+60
+00:03:48.120 --> 00:03:53.600
+Então, cada projeto em cada linguagem precisa compilar o arquivo .proto
+
+61
+00:03:53.600 --> 00:03:58.620
+para que as classes ou as structs sejam geradas naquela linguagem
+
+62
+00:03:58.620 --> 00:04:00.200
+com a qual nós estamos trabalhando.
+
+63
+00:04:00.880 --> 00:04:03.120
+Logo depois, após nós termos esse código-fonte,
+
+64
+00:04:03.220 --> 00:04:09.100
+nós vamos compilar o código-fonte que foi gerado pelo protocolo ou pelo compilador do protocol buffer.
+
+65
+00:04:09.920 --> 00:04:17.860
+E a partir de então, nós estamos aptos a começar a trabalhar de fato, porque nós vamos utilizar as classes que foram geradas pelo compilador
+
+66
+00:04:17.860 --> 00:04:23.600
+para nós serializarmos, para nós compartilharmos e para nós deserializarmos as informações.
+
+67
+00:04:23.620 --> 00:04:24.360
+e para nós deserializarmos as informações.
+
+68
+00:04:28.100 --> 00:04:28.400
+Então, esse aqui é um resumo do que é o protocol buffer,
+
+69
+00:04:32.000 --> 00:04:32.040
+mas é claro que isso vai ficar muito mais tranquilo de nós entendermos,
+
+70
+00:04:35.060 --> 00:04:35.180
+vai ficar muito mais evidente a partir do nosso primeiro exemplo.
+
+71
+00:04:39.560 --> 00:04:39.780
+Nós iremos criar na próxima aula o nosso primeiro arquivo .proto.
+

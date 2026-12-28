@@ -1,0 +1,1230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Os benchmarks que nós vimos até agora, pessoal, foram benchmarks de mais alto nível,
+
+2
+00:00:04.380 --> 00:00:07.700
+porque nós estávamos testando o desempenho da nossa aplicação de ponta a ponta.
+
+3
+00:00:08.360 --> 00:00:11.540
+Nós criávamos várias requisições, enviávamos essas requisições
+
+4
+00:00:11.540 --> 00:00:13.860
+que chegavam até a camada de controllers,
+
+5
+00:00:14.500 --> 00:00:17.540
+iam para a camada de aplicação, domínio e infraestrutura.
+
+6
+00:00:18.040 --> 00:00:20.620
+Isso nos dava uma visão de mais alto nível,
+
+7
+00:00:20.700 --> 00:00:23.920
+uma visão geral do desempenho da nossa aplicação como um todo.
+
+8
+00:00:23.920 --> 00:00:24.680
+mais alto nível, uma visão geral do desempenho da nossa aplicação como um todo.
+
+9
+00:00:29.660 --> 00:00:29.800
+Porém, muitas vezes nós queremos entender o desempenho de um determinado trecho de código,
+
+10
+00:00:35.480 --> 00:00:39.860
+de um método específico, de um algoritmo, ou então nós queremos entender qual estrutura de dados é mais adequada para as operações que nós iremos executar na nossa aplicação.
+
+11
+00:00:40.380 --> 00:00:45.820
+Muitas vezes nós precisamos também de métricas específicas da linguagem com a qual nós estamos trabalhando
+
+12
+00:00:45.820 --> 00:00:49.120
+Nós queremos saber o quanto de memória foi alocada na heap
+
+13
+00:00:49.120 --> 00:00:56.660
+Ou então quantas coletas aconteceram, quantas coletas ocorreram pelo garbage collector e assim por diante
+
+14
+00:00:56.660 --> 00:01:00.700
+Para isso nós vamos precisar de ferramentas específicas
+
+15
+00:01:00.700 --> 00:01:07.540
+E aí cada linguagem vai ter aí seu conjunto de ferramentas com as quais nós podemos realizar os benchmarks, tá?
+
+16
+00:01:08.240 --> 00:01:15.080
+Para a .NET, uma ferramenta bem utilizada, bem conhecida, melhor dizendo aí pela comunidade, é a ferramenta benchmark .NET.
+
+17
+00:01:15.760 --> 00:01:19.940
+E eu vi que existe uma ferramenta bem parecida para Java também, que é a JMH.
+
+18
+00:01:20.080 --> 00:01:23.860
+Inclusive o funcionamento, a forma de utilizar é bem parecida, tá?
+
+19
+00:01:23.860 --> 00:01:24.740
+inclusive o funcionamento, a forma de utilizar é bem parecida, tá?
+
+20
+00:01:30.640 --> 00:01:30.740
+Eu vi que também para Go nós podemos utilizar aqui o próprio pack de testing, tá?
+
+21
+00:01:33.320 --> 00:01:34.160
+Que oferece também a funcionalidade de benchmarks.
+
+22
+00:01:37.560 --> 00:01:37.840
+Eu vi que para Python nós temos pytest-benchmark.
+
+23
+00:01:43.420 --> 00:01:43.940
+Uma outra bem comum que eu vi também que é utilizada pela comunidade é a lib-timage.
+
+24
+00:01:45.840 --> 00:01:47.320
+E nós temos aqui por fim para javascript benchmark.js
+
+25
+00:01:47.320 --> 00:01:49.620
+então procure aí a ferramenta de benchmark
+
+26
+00:01:49.620 --> 00:01:50.580
+mais conhecida
+
+27
+00:01:50.580 --> 00:01:53.260
+que a comunidade mais utiliza
+
+28
+00:01:53.260 --> 00:01:54.720
+para a sua linguagem
+
+29
+00:01:54.720 --> 00:01:57.980
+e faça os seus benchmarks utilizando essa ferramenta
+
+30
+00:01:57.980 --> 00:01:59.320
+aqui no nosso exemplo
+
+31
+00:01:59.320 --> 00:02:01.700
+não dá para eu mostrar em todas as linguagens, claro
+
+32
+00:02:01.700 --> 00:02:03.640
+mas aqui no nosso exemplo
+
+33
+00:02:03.640 --> 00:02:06.280
+nós veremos como trabalhar com a ferramenta benchmark.net
+
+34
+00:02:06.280 --> 00:02:07.900
+com um exemplo bem simples.
+
+35
+00:02:08.000 --> 00:02:10.000
+Você verá que é bem simples trabalhar com
+
+36
+00:02:10.000 --> 00:02:12.260
+esse tipo de ferramenta. Então vamos lá.
+
+37
+00:02:12.620 --> 00:02:14.220
+Eu já tenho aqui o meu projeto preparado,
+
+38
+00:02:14.340 --> 00:02:15.980
+tá? Na verdade eu simplesmente criei aqui o
+
+39
+00:02:15.980 --> 00:02:18.080
+projeto. Temos o
+
+40
+00:02:18.080 --> 00:02:20.040
+ponto de entrada da aplicação, que é a classe
+
+41
+00:02:20.040 --> 00:02:25.760
+program.cs. E eu criei também uma outra classe, que é a classe StringConcatBenchmark,
+
+42
+00:02:26.000 --> 00:02:28.060
+que não possui aqui nenhum conteúdo ainda, tá?
+
+43
+00:02:28.660 --> 00:02:34.740
+Aqui dentro do arquivo csproj, nós temos o pack de benchmark.net.
+
+44
+00:02:35.160 --> 00:02:37.460
+Então, foi isso que eu criei aqui até esse momento.
+
+45
+00:02:37.940 --> 00:02:40.560
+E pelo nome da classe, você já entendeu o que nós iremos testar, né?
+
+46
+00:02:40.560 --> 00:02:45.440
+Nós vamos verificar aqui diferentes abordagens de concatenação de string.
+
+47
+00:02:45.860 --> 00:02:47.940
+Porque trabalhar com strings, principalmente
+
+48
+00:02:47.940 --> 00:02:50.120
+em linguagens gerenciadas, é algo
+
+49
+00:02:50.120 --> 00:02:52.040
+que se não for feito de forma
+
+50
+00:02:52.040 --> 00:02:54.020
+eficiente, pode degradar
+
+51
+00:02:54.020 --> 00:02:55.900
+bastante o desempenho da sua aplicação, tá?
+
+52
+00:02:56.320 --> 00:02:57.600
+Porque na maioria das linguagens,
+
+53
+00:02:58.060 --> 00:02:59.980
+as strings são tipos
+
+54
+00:02:59.980 --> 00:03:01.740
+de dados imutáveis.
+
+55
+00:03:02.400 --> 00:03:04.020
+Então, pra qualquer manipulação
+
+56
+00:03:04.020 --> 00:03:06.280
+que você realizar com uma determinada string,
+
+57
+00:03:07.140 --> 00:03:08.080
+é preciso que haja
+
+58
+00:03:08.080 --> 00:03:09.700
+uma nova alocação de memória,
+
+59
+00:03:10.180 --> 00:03:12.500
+para que, então, aquele conteúdo modificado
+
+60
+00:03:12.500 --> 00:03:14.320
+seja criado
+
+61
+00:03:14.320 --> 00:03:15.700
+nesse novo espaço de memória.
+
+62
+00:03:15.700 --> 00:03:17.500
+Você não consegue modificar
+
+63
+00:03:17.500 --> 00:03:20.000
+aquele espaço de memória original
+
+64
+00:03:20.000 --> 00:03:21.820
+no qual foi criada aquela string.
+
+65
+00:03:22.060 --> 00:03:23.660
+Pelo menos isso para a maioria
+
+66
+00:03:23.660 --> 00:03:25.100
+das linguagens.
+
+67
+00:03:25.500 --> 00:03:28.500
+Então é muito importante você saber como trabalhar com essas strings,
+
+68
+00:03:28.620 --> 00:03:30.880
+utilizando aí as classes corretas e assim por diante.
+
+69
+00:03:31.340 --> 00:03:33.560
+Nós veremos então aqui algumas abordagens.
+
+70
+00:03:34.320 --> 00:03:35.000
+Então vamos lá.
+
+71
+00:03:35.580 --> 00:03:37.500
+Primeiro, nós faremos o seguinte.
+
+72
+00:03:38.140 --> 00:03:40.640
+Nós vamos colocar uma anotação aqui, tá?
+
+73
+00:03:40.640 --> 00:03:45.960
+Na nossa classe, nós vamos colocar aqui memoryDiagnoser,
+
+74
+00:03:46.120 --> 00:03:48.100
+porque nós queremos o diagnóstico de memória.
+
+75
+00:03:48.560 --> 00:03:50.300
+Por padrão, as ferramentas de benchmark
+
+76
+00:03:50.300 --> 00:03:52.200
+vão coletar
+
+77
+00:03:52.200 --> 00:03:54.120
+ali métricas de tempo de execução,
+
+78
+00:03:54.360 --> 00:03:56.140
+assim como nós vimos com as ferramentas
+
+79
+00:03:56.140 --> 00:03:57.920
+anteriores, tá? Então, se nós
+
+80
+00:03:57.920 --> 00:04:00.360
+quisermos um detalhamento,
+
+81
+00:04:00.440 --> 00:04:01.720
+por exemplo, que haja
+
+82
+00:04:01.720 --> 00:04:04.120
+métricas de memória,
+
+83
+00:04:04.120 --> 00:04:06.220
+por exemplo, nós vamos utilizar aqui o
+
+84
+00:04:06.220 --> 00:04:11.100
+memória diagnóstico nós vamos precisar adicionar algum algum outro recurso para que a gente consiga
+
+85
+00:04:11.100 --> 00:04:17.400
+coletar essas métricas tá aqui no nosso caso memória diagnóstico nós vamos agora declarar
+
+86
+00:04:17.400 --> 00:04:26.260
+aqui um public int size será uma propriedade pública? Esse size aqui vai indicar o tamanho da lista que nós precisamos criar.
+
+87
+00:04:26.820 --> 00:04:28.320
+E o que nós vamos testar aqui é o seguinte,
+
+88
+00:04:28.700 --> 00:04:30.700
+nós vamos criar uma lista de
+
+89
+00:04:30.700 --> 00:04:32.340
+inteiros e depois nós vamos
+
+90
+00:04:32.340 --> 00:04:33.960
+concatenar todos esses números.
+
+91
+00:04:34.740 --> 00:04:36.580
+E esse size aqui vai indicar o tamanho
+
+92
+00:04:36.580 --> 00:04:38.180
+dessa lista. Então,
+
+93
+00:04:38.540 --> 00:04:40.380
+nós vamos aqui declarar também
+
+94
+00:04:40.380 --> 00:04:42.740
+uma propriedade private
+
+95
+00:04:42.740 --> 00:04:44.480
+que vai ser a nossa lista de
+
+96
+00:04:44.480 --> 00:04:45.920
+inteiros, que eu vou chamar aqui de
+
+97
+00:04:45.920 --> 00:04:48.100
+values, que eu vou inicializar
+
+98
+00:04:48.100 --> 00:04:50.040
+com o nulo, tá? Porque depois
+
+99
+00:04:50.040 --> 00:04:52.320
+nós teremos o método de setup.
+
+100
+00:04:52.940 --> 00:04:54.080
+Nós podemos anotar esse
+
+101
+00:04:54.080 --> 00:04:55.620
+método aqui com global setup,
+
+102
+00:04:55.920 --> 00:04:58.100
+beleza? E aqui nós vamos chamar
+
+103
+00:04:58.100 --> 00:04:59.660
+esse método de global setup.
+
+104
+00:05:01.920 --> 00:05:03.840
+Perfeito. E aqui ele já
+
+105
+00:05:03.840 --> 00:05:11.000
+nos sugere aqui um setup, mas não é isso que eu quero, tá, eu não vou utilizar aqui, não vou fazer o set dessa forma,
+
+106
+00:05:11.000 --> 00:05:25.800
+eu poderia fazer o set dessa forma, tá, criar uma lista com mil itens, porém não é isso que eu quero, eu vou remover, e aqui nós estamos basicamente lista que vai de 0 até size e estamos fazendo o cache aqui para list
+
+107
+00:05:25.800 --> 00:05:28.060
+beleza, agora para nós
+
+108
+00:05:28.060 --> 00:05:30.140
+especificarmos o valor desse size
+
+109
+00:05:30.140 --> 00:05:32.120
+nós podemos utilizar os parâmetros
+
+110
+00:05:32.120 --> 00:05:34.160
+então nós vamos colocar aqui primeiro
+
+111
+00:05:34.160 --> 00:05:36.200
+100, depois 1000
+
+112
+00:05:36.200 --> 00:05:37.600
+depois
+
+113
+00:05:37.600 --> 00:05:39.920
+10.000, bom isso
+
+114
+00:05:39.920 --> 00:05:41.880
+significa que o benchmark.net
+
+115
+00:05:41.880 --> 00:05:43.860
+vai rodar aqui os nossos testes
+
+116
+00:05:43.860 --> 00:05:45.120
+o benchmark,
+
+117
+00:05:46.840 --> 00:05:46.880
+utilizando cada um desses parâmetros, tá?
+
+118
+00:05:50.600 --> 00:05:52.960
+Nós poderíamos ter outros parâmetros aqui também, sei lá,
+
+119
+00:05:57.100 --> 00:05:57.540
+parâ, com outros valores também, sem nenhum problema, tá?
+
+120
+00:06:00.900 --> 00:06:01.220
+E aí o benchmarking aconteceria para cada combinação desses valores.
+
+121
+00:06:03.760 --> 00:06:04.260
+No nosso caso, nós temos simplesmente o parâmetro de size.
+
+122
+00:06:08.180 --> 00:06:12.320
+Nós vamos rodar, então, utilizando uma lista de 100 itens, uma lista de 1000 itens e uma lista de 10.000 itens. Nós já temos aqui o nosso setup,
+
+123
+00:06:12.540 --> 00:06:16.040
+esse setup aqui ele é executado uma única vez
+
+124
+00:06:16.040 --> 00:06:19.880
+antes da execução dos nossos benchmarkings, então é isso mesmo que nós queremos
+
+125
+00:06:19.880 --> 00:06:24.160
+e agora nós vamos testar aqui a forma mais simples de concatenação.
+
+126
+00:06:28.200 --> 00:06:28.720
+Para isso nós criamos aqui, nós vamos anotar o nosso método com benchmark,
+
+127
+00:06:31.420 --> 00:06:31.960
+e nós criamos um método público que vai retornar string,
+
+128
+00:06:34.100 --> 00:06:36.360
+e eu vou chamar aqui de string concat.
+
+129
+00:06:40.000 --> 00:06:40.640
+A forma mais simples, vamos verificar aqui se o compiler já nos sugere,
+
+130
+00:06:41.920 --> 00:06:42.340
+e é isso mesmo que eu queria, tá?
+
+131
+00:06:44.500 --> 00:06:44.840
+Então nós vamos criar aqui uma variável result,
+
+132
+00:06:46.940 --> 00:06:49.760
+nós vamos fazer uma interação sobre values e vamos fazer essa concatenação aqui de forma simples.
+
+133
+00:06:50.200 --> 00:06:52.380
+Isso você já pode prever que é bem ineficiente,
+
+134
+00:06:52.960 --> 00:06:57.120
+porque para cada concatenação nós estamos criando um novo espaço de memória,
+
+135
+00:06:57.260 --> 00:07:00.920
+copiando o valor antigo e concatenando com o novo valor.
+
+136
+00:07:01.560 --> 00:07:03.560
+Agora nós iremos criar um outro método,
+
+137
+00:07:04.220 --> 00:07:05.580
+vou chamar aqui de
+
+138
+00:07:05.580 --> 00:07:12.660
+public string string builder nós vamos utilizar o string builder a maioria das linguagens implementa
+
+139
+00:07:12.660 --> 00:07:18.420
+um string builder desse tipo e só pelo nome o copilot já me ajuda aqui novamente tá então deixa
+
+140
+00:07:18.420 --> 00:07:26.400
+eu só fazer um import beleza e agora nós estamos fazendo um append nesse StringBuilder. Internamente nessa classe, ele vai criar um buffer, tá?
+
+141
+00:07:26.460 --> 00:07:32.840
+Ele não vai criar ou fazer as alocações diretamente para as strings.
+
+142
+00:07:32.980 --> 00:07:36.200
+Ele cria, na verdade, um array de caracteres.
+
+143
+00:07:36.200 --> 00:07:40.080
+E ele vai, então, fazendo modificações nesse array de caracteres,
+
+144
+00:07:40.180 --> 00:07:45.760
+sem precisar, na maioria das vezes, fazer cópias desse array de forma geral.
+
+145
+00:07:46.120 --> 00:07:49.700
+Ele vai simplesmente criar cópias quando esse array já estiver completo, tá?
+
+146
+00:07:49.800 --> 00:07:54.520
+Porém, isso vai acontecer muito menos frequentemente do que acontece aqui,
+
+147
+00:07:54.640 --> 00:07:59.080
+porque aqui a nova alocação de memória acontece para cada iteração.
+
+148
+00:07:59.400 --> 00:08:01.420
+Aqui não vai acontecer para cada iteração, tá?
+
+149
+00:08:01.440 --> 00:08:02.860
+Vai acontecer de forma bem mais rara.
+
+150
+00:08:03.640 --> 00:08:05.280
+Beleza beleza nós temos então
+
+151
+00:08:05.280 --> 00:08:09.540
+esse benchmark aqui nós precisamos anotar também com benchmark e agora existe uma outra forma bem
+
+152
+00:08:09.540 --> 00:08:17.040
+simples que é utilizando string join nós vamos criar aqui um public string string join e ali
+
+153
+00:08:17.040 --> 00:08:22.320
+aqui novamente o compiler já me ajudou e é isso mesmo que eu quero então é isso tá nós já temos
+
+154
+00:08:22.320 --> 00:08:32.160
+aqui o nosso benchmark nós poderíamos executar aqui nós teremos as nossas métricas, porém eu quero colocar aqui um único ajuste, um último ajuste, melhor dizendo, que é o baseline.
+
+155
+00:08:32.900 --> 00:08:42.720
+Eu vou dizer aqui que esse daqui é o caso base, e dessa forma nós teremos a comparação dos outros métodos em relação a esse método aqui que é o nosso caso base, que é o nosso baseline.
+
+156
+00:08:41.940 --> 00:08:42.020
+método aqui que é o nosso caso básico,
+
+157
+00:08:43.980 --> 00:08:45.820
+o nosso baseline. Então vamos entender isso na prática. Nós vamos executar aqui o nosso
+
+158
+00:08:45.820 --> 00:08:48.080
+benchmark agora, mas nós precisamos
+
+159
+00:08:48.080 --> 00:08:49.580
+fazer um ajuste aqui na nossa classe
+
+160
+00:08:49.580 --> 00:08:52.100
+program.cs. Nós vamos
+
+161
+00:08:52.100 --> 00:08:54.180
+utilizar o seguinte, nós vamos
+
+162
+00:08:54.180 --> 00:08:57.160
+importar aqui o benchmark.running
+
+163
+00:08:57.160 --> 00:08:57.980
+e vamos
+
+164
+00:08:57.980 --> 00:08:59.780
+executar a nossa classe. Nós passamos
+
+165
+00:08:59.780 --> 00:09:01.660
+essa classe aqui pra dentro do run e
+
+166
+00:09:01.660 --> 00:09:03.380
+é somente isso que nós precisamos fazer.
+
+167
+00:09:03.820 --> 00:09:06.180
+Então vamos lá. Eu já estou aqui no diretório
+
+168
+00:09:06.180 --> 00:09:08.000
+do projeto, agora eu vou executar
+
+169
+00:09:08.000 --> 00:09:10.000
+.NET run e eu vou
+
+170
+00:09:10.000 --> 00:09:12.000
+utilizar o modo de configuração release
+
+171
+00:09:12.000 --> 00:09:13.520
+porque no modo de configuração debug
+
+172
+00:09:13.520 --> 00:09:15.860
+nós vamos ter ali uma performance
+
+173
+00:09:15.860 --> 00:09:17.940
+mais degradada porque é um
+
+174
+00:09:17.940 --> 00:09:19.780
+modo menos eficiente. Então vamos utilizar
+
+175
+00:09:19.780 --> 00:09:21.980
+aqui o modo release e vamos colocar para rodar.
+
+176
+00:09:24.380 --> 00:09:25.880
+Execução finalizada, o nosso
+
+177
+00:09:25.880 --> 00:09:28.040
+benchmark demorou mais de dois minutos,
+
+178
+00:09:28.300 --> 00:09:29.740
+então demora um pouquinho porque vão ser
+
+179
+00:09:29.740 --> 00:09:31.620
+executadas ali várias iterações
+
+180
+00:09:31.620 --> 00:09:33.740
+para cada um dos parâmetros
+
+181
+00:09:33.740 --> 00:09:35.640
+que nós definimos, para cada um dos
+
+182
+00:09:35.640 --> 00:09:37.980
+métodos que estão anotados com benchmark.
+
+183
+00:09:38.860 --> 00:09:39.760
+Nós podemos verificar
+
+184
+00:09:39.760 --> 00:09:41.880
+aqui o resultado, tá? A mediana foi de
+
+185
+00:09:41.880 --> 00:09:43.980
+1750
+
+186
+00:09:43.980 --> 00:09:45.980
+nanoseconds ou nanosegundos
+
+187
+00:09:45.980 --> 00:09:48.080
+para StringConcat, que é o primeiro método
+
+188
+00:09:48.080 --> 00:09:49.860
+e nós podemos ver aqui um resultado
+
+189
+00:09:49.860 --> 00:09:51.720
+bem menor para StringBuilder
+
+190
+00:09:51.720 --> 00:09:53.960
+e para StringJoin, mas
+
+191
+00:09:53.960 --> 00:09:56.260
+ainda StringBuilder é mais eficiente.
+
+192
+00:09:56.880 --> 00:09:58.120
+Observe aqui o ratio,
+
+193
+00:09:58.320 --> 00:10:00.160
+tá? Aqui nós tivemos a execução
+
+194
+00:10:00.160 --> 00:10:02.520
+com StringBuilder em 26%
+
+195
+00:10:02.520 --> 00:10:04.100
+do tempo em que foi
+
+196
+00:10:04.100 --> 00:10:06.760
+executado o St string concat e para
+
+197
+00:10:06.760 --> 00:10:13.280
+string join em 45 por cento nós tivemos aqui muito mais coleta de memória tá isso aqui é coleta de
+
+198
+00:10:13.280 --> 00:10:19.800
+memória de geração a zero que é uma coleta que acontece de forma mais frequente para objetos
+
+199
+00:10:19.800 --> 00:10:30.360
+recém-criados aqui nós tivemos 3.3245 está aqui indica a quantidade de coletas por mil operações, por mil iterações.
+
+200
+00:10:30.820 --> 00:10:34.360
+Aqui nós tivemos 0.2 e aqui nós tivemos 0.07.
+
+201
+00:10:34.500 --> 00:10:43.400
+Então, a quantidade de coletas realizadas para String Join é menor do que para String Builder Append.
+
+202
+00:10:43.800 --> 00:10:47.360
+E nós podemos verificar o porquê aqui na quantidade de memória alocada.
+
+203
+00:10:47.640 --> 00:10:52.800
+Nós temos mais memória alocada para StringBuilder do que para StringJoin.
+
+204
+00:10:53.260 --> 00:10:59.140
+Aqui nós tivemos bem mais memória alocada e nós também temos aqui a razão de memória alocada.
+
+205
+00:10:59.280 --> 00:11:03.780
+Temos a proporção de cada um dos métodos em relação ao StringConcate.
+
+206
+00:11:04.240 --> 00:11:04.660
+Certo?
+
+207
+00:11:05.060 --> 00:11:08.000
+Nós vamos ver algo aqui semelhante para os demais casos,
+
+208
+00:11:08.140 --> 00:11:10.460
+para quando nós temos uma lista com mil itens,
+
+209
+00:11:11.180 --> 00:11:13.860
+então a diferença é ainda mais discrepante,
+
+210
+00:11:13.960 --> 00:11:18.280
+nós temos aqui que a execução para string builder é de 3%
+
+211
+00:11:18.280 --> 00:11:23.680
+em relação ao tempo em que rodou o nosso método string concat,
+
+212
+00:11:24.160 --> 00:11:27.360
+nós temos aqui bem mais alocação de memória,
+
+213
+00:11:27.480 --> 00:11:29.480
+bem mais alocação de memória aqui,
+
+214
+00:11:29.600 --> 00:11:31.200
+nós temos aqui bem mais coletas,
+
+215
+00:11:31.760 --> 00:11:35.300
+observe que nós temos aqui também coletas de geração 1,
+
+216
+00:11:35.700 --> 00:11:37.220
+que é uma coleta mais custosa,
+
+217
+00:11:37.340 --> 00:11:41.420
+que vai coletar ali, que vai na verdade fazer a verificação de mais objetos,
+
+218
+00:11:41.580 --> 00:11:43.200
+porém acontece com menos frequência,
+
+219
+00:11:43.200 --> 00:11:48.080
+e nós temos aqui também o ratio para a alocação de memória.
+
+220
+00:11:48.860 --> 00:11:59.380
+E nós temos aqui por fim uma lista de 10 mil itens, e a diferença é ainda mais significativa, nós temos aqui agora 0.003,
+
+221
+00:12:03.120 --> 00:12:03.740
+Isso daqui seria equivalente a 0.3%, né?
+
+222
+00:12:05.220 --> 00:12:05.260
+E aqui nós temos 0.5.
+
+223
+00:12:11.260 --> 00:12:14.840
+Observe que em todos os cenários, o String Builder é a abordagem que nos traz uma eficiência maior, que nos traz ali um ganho maior de desempenho, tá?
+
+224
+00:12:15.060 --> 00:12:19.620
+Apesar de consumir mais memória, apesar de alocar mais memória na heap.
+
+225
+00:12:20.000 --> 00:12:25.420
+Essa alocação de memória aqui, ela não contempla a alocação de memória na stack, tá?
+
+226
+00:12:25.440 --> 00:12:26.280
+É somente na heap.
+
+227
+00:12:27.280 --> 00:12:29.700
+E beleza, aqui ele já nem mostra o ratio, tá?
+
+228
+00:12:29.780 --> 00:12:35.340
+Porque é um ratio realmente bem menor e ele já nem mostra aqui a diferença de fato.
+
+229
+00:12:36.080 --> 00:12:40.220
+Bom, nós podemos melhorar ainda um pouquinho esse string builder, porque é o seguinte,
+
+230
+00:12:40.220 --> 00:12:45.540
+esse string join, ele tem menos alocação de memória, porque
+
+231
+00:12:45.540 --> 00:12:48.220
+antes de realizar de fato a concatenação
+
+232
+00:12:48.220 --> 00:12:50.060
+ele vai computar
+
+233
+00:12:50.060 --> 00:12:51.940
+qual é o tamanho da string
+
+234
+00:12:51.940 --> 00:12:54.160
+que deve ser criada após o join
+
+235
+00:12:54.160 --> 00:12:55.920
+já que no string builder
+
+236
+00:12:55.920 --> 00:12:57.600
+ele não faz isso, porque a cada momento
+
+237
+00:12:57.600 --> 00:12:59.940
+nós estamos realizando um append, então
+
+238
+00:12:59.940 --> 00:13:01.720
+o string builder de fato
+
+239
+00:13:01.720 --> 00:13:03.540
+não sabe qual é o tamanho da string
+
+240
+00:13:03.540 --> 00:13:06.280
+porém nós sabemos, então para nós termos um teste aqui
+
+241
+00:13:06.280 --> 00:13:08.340
+mais justo, eu vou passar aqui o
+
+242
+00:13:08.340 --> 00:13:10.480
+Size como sendo o Capacity
+
+243
+00:13:10.480 --> 00:13:12.300
+do nosso StringBuilder, então
+
+244
+00:13:12.300 --> 00:13:14.420
+de imediato ele já vai alocar aqui
+
+245
+00:13:14.420 --> 00:13:16.360
+a quantidade que eu preciso
+
+246
+00:13:16.360 --> 00:13:18.160
+para ter a minha String final
+
+247
+00:13:18.160 --> 00:13:20.760
+certo? Então isso daqui já nos auxilia
+
+248
+00:13:20.760 --> 00:13:22.600
+no gerenciamento
+
+249
+00:13:22.600 --> 00:13:26.600
+de memória, já nos auxilia a criar um método mais performático.
+
+250
+00:13:26.660 --> 00:13:28.700
+Isso não vai ser verdadeiro para todos os cenários, tá?
+
+251
+00:13:29.320 --> 00:13:32.500
+Porque nós precisaríamos fazer um loop aqui de antemão,
+
+252
+00:13:32.840 --> 00:13:35.900
+para nós então computarmos qual é o tamanho da string final,
+
+253
+00:13:36.660 --> 00:13:38.820
+e às vezes não vale a pena nós fazermos isso.
+
+254
+00:13:38.900 --> 00:13:40.820
+Mas nesse caso aqui nós sabemos qual é o size,
+
+255
+00:13:41.560 --> 00:13:49.420
+porque basicamente nós temos aqui um inch para cada um dos
+
+256
+00:13:49.420 --> 00:13:53.620
+itens da nossa lista né nós temos uma lista de inteiros na verdade não seria necessariamente
+
+257
+00:13:53.620 --> 00:14:00.700
+esse size tá nós podemos multiplicar esse valor aqui por quatro para nós termos um capacete maior
+
+258
+00:14:00.700 --> 00:14:05.040
+porque nós vamos ter ali alguns inteiros que vão ocupar mais memória, né?
+
+259
+00:14:05.060 --> 00:14:06.860
+Alguns inteiros que possuem mais dígitos.
+
+260
+00:14:06.980 --> 00:14:11.640
+Por exemplo, 10 mil vai possuir aqui 5 dígitos.
+
+261
+00:14:11.760 --> 00:14:15.900
+Então, nós vamos ocupar ali 5 posições de memória, 5 espaços de memória.
+
+262
+00:14:16.520 --> 00:14:17.080
+Então, vamos lá.
+
+263
+00:14:17.300 --> 00:14:21.760
+Nós vamos executar agora com essa otimização para nós termos esse teste um pouco mais justo.
+
+264
+00:14:22.180 --> 00:14:25.860
+Por isso que é importante esses ajustes, é importante nós entendermos o que
+
+265
+00:14:25.860 --> 00:14:28.120
+cada um dos métodos está de fato realizando.
+
+266
+00:14:28.660 --> 00:14:30.240
+E também é bom nós entendermos
+
+267
+00:14:30.240 --> 00:14:31.620
+essa questão aqui de capacity,
+
+268
+00:14:31.840 --> 00:14:33.900
+no caso do StringBuilder, para que a gente
+
+269
+00:14:33.900 --> 00:14:35.520
+consiga colocar isso em prática.
+
+270
+00:14:35.940 --> 00:14:38.260
+E são coisas pequenas, são micro-otimizações,
+
+271
+00:14:38.760 --> 00:14:39.980
+mas que no final podem fazer
+
+272
+00:14:39.980 --> 00:14:41.500
+uma diferença bem significativa.
+
+273
+00:14:41.500 --> 00:14:45.620
+E eu vou colocar aqui novamente os nossos testes para serem executados.
+
+274
+00:14:45.800 --> 00:14:48.140
+Então, .NET run, menos C, release.
+
+275
+00:14:48.520 --> 00:14:49.680
+Pessoal, execução finalizada.
+
+276
+00:14:49.980 --> 00:14:51.980
+Eu tirei um print aqui da execução anterior
+
+277
+00:14:51.980 --> 00:14:53.200
+para nós compararmos.
+
+278
+00:14:54.020 --> 00:14:56.060
+Observe que o tempo de execução
+
+279
+00:14:56.060 --> 00:14:57.840
+aqui para o StringBuilder agora foi um pouquinho
+
+280
+00:14:57.840 --> 00:15:00.060
+menor em relação à execução
+
+281
+00:15:00.060 --> 00:15:02.500
+anterior. Nós temos aqui 363,
+
+282
+00:15:02.680 --> 00:15:04.060
+depois 3.9,
+
+283
+00:15:25.980 --> 00:15:31.020
+depois 47.3, então nós tivemos aqui um pouquinho de ganho de performance, tá, em contrapartida, aparentemente nós tivemos um consumo maior de memória, tá, não, em alguns casos, vamos edificar aqui 1280, 1280, na verdade não, né, na verdade nós economizamos um pouquinho de espaço aqui na segunda execução e um pouquinho também na terceira execução, mas foi algo que eu diria irrelevante.
+
+284
+00:15:31.660 --> 00:15:37.640
+Interessante para o segundo caso aqui, quando nós estávamos trabalhando com uma lista de mil itens,
+
+285
+00:15:38.140 --> 00:15:42.600
+nós tivemos mais coleta, nós tivemos aqui inclusive coleta de geração 2,
+
+286
+00:15:43.100 --> 00:15:49.980
+que são de fato as mais custosas, as mais caras em termos de performance, tá?
+
+287
+00:15:50.260 --> 00:15:51.160
+Em termos de execução.
+
+288
+00:15:52.000 --> 00:16:00.560
+Em contrapartida, para o último caso, nós não tivemos coletas de memória ou coletas do Garbage Collector para geração 1 e para geração 2.
+
+289
+00:16:00.560 --> 00:16:02.680
+Então, nós tivemos essa variação aqui.
+
+290
+00:16:03.040 --> 00:16:04.180
+Às vezes acontece essa variação.
+
+291
+00:16:05.940 --> 00:16:08.540
+Mesmo nós executando várias vezes, nós teremos algumas divergências,
+
+292
+00:16:08.620 --> 00:16:10.000
+tá? Entre uma variação,
+
+293
+00:16:10.400 --> 00:16:12.140
+entre uma execução e
+
+294
+00:16:12.140 --> 00:16:13.920
+outra. Então acabou que aquela
+
+295
+00:16:13.920 --> 00:16:15.980
+alocação prévia de memória,
+
+296
+00:16:16.140 --> 00:16:18.000
+aquele capacity, não foi
+
+297
+00:16:18.000 --> 00:16:20.220
+tão efetivo. Às vezes se nós diminuíssemos
+
+298
+00:16:20.220 --> 00:16:22.040
+aqui, eu poderia fazer até um outro
+
+299
+00:16:22.040 --> 00:16:25.000
+teste, mas eu vou deixar aí de dever de casa pra vocês.
+
+300
+00:16:29.840 --> 00:16:29.980
+Nós poderíamos aqui alterar esse size, o nosso capacity,
+
+301
+00:16:34.440 --> 00:16:40.820
+pra ao invés de ser size vezes 4, ser size vezes 2, tá? Acaba que eu aumentei, que eu aloquei mais memória do que nós precisaríamos.
+
+302
+00:16:41.220 --> 00:16:44.640
+Mas já deu pra vocês entenderem aí como criar esses testes,
+
+303
+00:16:44.760 --> 00:16:46.020
+como fazer algumas
+
+304
+00:16:46.020 --> 00:16:47.840
+variações e depois analisar
+
+305
+00:16:47.840 --> 00:16:50.040
+diferentes abordagens. Eu espero que você tenha
+
+306
+00:16:50.040 --> 00:16:52.000
+gostado dessa aula e vejo você
+
+307
+00:16:52.000 --> 00:16:52.860
+na nossa próxima aula.
+

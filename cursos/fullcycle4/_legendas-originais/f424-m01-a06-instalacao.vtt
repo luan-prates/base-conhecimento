@@ -1,0 +1,806 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.220
+Fala pessoal, tudo bem? Bem-vindo de volta à nossa aula.
+
+2
+00:00:04.360 --> 00:00:07.200
+Aqui eu vou estar ensinando vocês a fazer a instalação
+
+3
+00:00:07.200 --> 00:00:10.120
+do Helm e a ensinar alguns comandos básicos ali,
+
+4
+00:00:10.220 --> 00:00:12.780
+onde a gente consegue estar instalando,
+
+5
+00:00:12.840 --> 00:00:17.500
+visualizando ali nossos pods rodando dentro do Kubernetes.
+
+6
+00:00:18.740 --> 00:00:25.000
+E assim, para a gente começar, antes da gente entrar aqui na sequência do comando,
+
+7
+00:00:25.020 --> 00:00:27.120
+quem nunca sentiu que estava perdendo ali o controle?
+
+8
+00:00:27.860 --> 00:00:30.120
+Dentro do gerenciamento do Kubernetes.
+
+9
+00:00:30.680 --> 00:00:35.300
+Onde você fazia diversos deploys de forma simples,
+
+10
+00:00:35.500 --> 00:00:37.520
+aí hoje você tem 15 arquivos YAML,
+
+11
+00:00:37.660 --> 00:00:42.860
+você tem 60 microserviços para gerenciar, e nisso vai multiplicando config maps,
+
+12
+00:00:43.220 --> 00:00:46.300
+secrets, services, e assim por diante.
+
+13
+00:00:46.820 --> 00:00:51.020
+Então, conforme a gente foi mencionando ao longo do nosso módulo,
+
+14
+00:00:51.220 --> 00:00:56.480
+é uma imigração em qualquer um desses arquivos, você já vai perder tempo.
+
+15
+00:00:57.210 --> 00:01:00.770
+Tendo que fazer ajustes, às vezes pode até quebrar o ambiente,
+
+16
+00:01:00.910 --> 00:01:03.790
+dependendo da guia onde você esteja fazendo o teste,
+
+17
+00:01:03.970 --> 00:01:10.350
+que nunca foi feito na API, direto da máquina no ambiente. Então assim,
+
+18
+00:01:11.120 --> 00:01:16.000
+hoje a gente vai estar aprendendo como fazer a instalação e o uso
+
+19
+00:01:16.000 --> 00:01:20.300
+do Helm e evitar que esteja fazendo esse gerenciamento das aplicações na mão.
+
+20
+00:01:21.610 --> 00:01:26.090
+Em vez de a gente ficar ali copiando, colando diversos manifestos, codificando.
+
+21
+00:01:26.860 --> 00:01:29.160
+Muito difícil. Agora com o Helm,
+
+22
+00:01:29.200 --> 00:01:32.220
+hoje eu vou te mostrar como ele vai transformar essas
+
+23
+00:01:32.220 --> 00:01:35.040
+centenas de linhas de código em um único comando,
+
+24
+00:01:35.060 --> 00:01:37.380
+né? Então, vamos lá. Vamos simplificar a sua vida?
+
+25
+00:01:38.980 --> 00:01:41.540
+O problema, pra
+
+26
+00:01:42.120 --> 00:01:48.440
+lembrar bem simples, o Kubernetes, ele é incrível, é uma ferramenta muito robusta,
+
+27
+00:01:48.440 --> 00:01:52.390
+ela atende muito, e a gerenciar esses elementos puros, não instala,
+
+28
+00:01:52.490 --> 00:01:56.050
+então é difícil a gente manter essas versões e também é
+
+29
+00:01:56.050 --> 00:01:59.430
+difícil a gente compartilhar essas configurações entre os ambientes.
+
+30
+00:02:00.330 --> 00:02:05.090
+Então, a gente vai estar vendo aqui hoje como fazer a instalação,
+
+31
+00:02:05.190 --> 00:02:09.110
+então eu estou aqui na documentação oficial do Helm,
+
+32
+00:02:09.150 --> 00:02:13.890
+então eu estou dizendo aqui para a gente que apresenta um guia de como instalar
+
+33
+00:02:13.890 --> 00:02:20.130
+o Helm CLI e como ele pode ser instalado também ali do port e fonte,
+
+34
+00:02:20.910 --> 00:02:24.090
+ou de binários, né, construídos.
+
+35
+00:02:24.970 --> 00:02:26.330
+Então, é um bom contexto.
+
+36
+00:02:27.010 --> 00:02:32.350
+Ou, se você quiser, você pode baixar aqui a versão
+
+37
+00:02:33.020 --> 00:02:34.840
+diretamente do Git. Então,
+
+38
+00:02:34.860 --> 00:02:38.660
+você consegue vir aqui e escolher qual a versão que você quer.
+
+39
+00:02:38.740 --> 00:02:42.020
+Então, tem tanto o código front-end e backend,
+
+40
+00:02:42.200 --> 00:02:46.460
+como você também tem as versões de build, né? Aqui o Darwin para o macOS.
+
+41
+00:02:46.800 --> 00:02:50.880
+Você tem as versões aqui do Linux. Você tem para o Windows.
+
+42
+00:02:53.320 --> 00:02:59.440
+E assim por diante. Então ele até recomenda aqui que a gente verifique o nosso
+
+43
+00:02:59.990 --> 00:03:02.310
+binário para você
+
+44
+00:03:02.850 --> 00:03:05.490
+fazer o SHA, o checksum.
+
+45
+00:03:07.420 --> 00:03:12.320
+Se você quiser também fazer, automatizar os seus testes com o Helm,
+
+46
+00:03:12.320 --> 00:03:15.000
+a gente consegue utilizar comandos AMD somente no GitHub Actions.
+
+47
+00:03:16.270 --> 00:03:19.530
+Ele dá tudo um passo a passo. Se a gente quiser instalar via script,
+
+48
+00:03:19.850 --> 00:03:23.770
+então basicamente seria copiar essas três linhas de comando e estar executando.
+
+49
+00:03:25.000 --> 00:03:28.460
+Ou para simplificar, você pode também estar rodando desta forma.
+
+50
+00:03:28.640 --> 00:03:30.660
+E ele vai estar instalando ali a última versão.
+
+51
+00:03:31.690 --> 00:03:36.290
+Tem a versão do Holybill para o macOS. Tem o Chocolatey para o Windows.
+
+52
+00:03:36.890 --> 00:03:42.630
+O Scoop para o Windows. O Nginx, o AppImage, o Debian e o Ubuntu.
+
+53
+00:03:42.790 --> 00:03:45.830
+Então aqui você precisa instalar a chave do
+
+54
+00:03:47.080 --> 00:03:50.040
+repositório do Helm.
+
+55
+00:03:50.300 --> 00:03:54.780
+Ou se você estiver utilizando o Fedora ou um dos distros baseados no Red Hat Linux.
+
+56
+00:03:55.330 --> 00:03:57.970
+Você pode usar o DNF ou o YUM, no caso.
+
+57
+00:03:58.150 --> 00:04:00.490
+Se você estiver usando o SNAP no Linux,
+
+58
+00:04:00.550 --> 00:04:03.570
+você também pode estar utilizando aqui via SNAP. VSD.
+
+59
+00:04:04.880 --> 00:04:09.460
+E assim por diante. Se você quiser instalar via o código fonte,
+
+60
+00:04:09.500 --> 00:04:12.960
+você pode estar clonando e fazendo a compilação.
+
+61
+00:04:13.990 --> 00:04:16.710
+Eu, como atualmente estou usando uma distro imutável,
+
+62
+00:04:16.910 --> 00:04:19.330
+eu vou fazer a instalação via RuneGrid.
+
+63
+00:04:20.690 --> 00:04:27.880
+Então, nesse caso, basicamente vai ser RuneGrid install. É
+
+64
+00:04:28.450 --> 00:04:31.410
+uma foto curiosa que muita gente acaba não conhecendo,
+
+65
+00:04:31.510 --> 00:04:36.870
+mas o Homebrew hoje tem compatibilidade de praticamente 100% dos pacotes com Linux.
+
+66
+00:04:37.550 --> 00:04:42.170
+Então aqui ele já baixou a célula e ele fez a instalação,
+
+67
+00:04:42.170 --> 00:04:45.590
+então a gente vai fazer um Realm Virtual e eu
+
+68
+00:04:45.590 --> 00:04:48.830
+consigo ver a versão aqui que está instalada.
+
+69
+00:04:49.090 --> 00:04:50.550
+Então ele está com a 4.1.3,
+
+70
+00:04:50.850 --> 00:04:58.700
+o Kubectl é na V1.35 e a versão do Golang na 1.26.1. Show de bola.
+
+71
+00:04:59.480 --> 00:05:02.480
+Então a gente verificou a versão, a gente instalou o nosso pacote.
+
+72
+00:05:04.420 --> 00:05:07.640
+Agora o que a gente precisa fazer, né? O RAM por si só,
+
+73
+00:05:07.680 --> 00:05:10.700
+ele vai ser só um motor. A gente precisa do combustível,
+
+74
+00:05:10.720 --> 00:05:12.580
+né? E quem seria o combustível?
+
+75
+00:05:13.040 --> 00:05:14.480
+Seriam nossos repositórios.
+
+76
+00:05:14.800 --> 00:05:18.100
+Então eu peguei um RAM e não anei com nenhum repositório instalado, né?
+
+77
+00:05:18.100 --> 00:05:19.120
+Porque esses são ali de segurança,
+
+78
+00:05:19.200 --> 00:05:23.100
+até mesmo de performance, seguindo a filosofia do projeto.
+
+79
+00:05:23.720 --> 00:05:26.080
+Então a gente precisa estar configurando esses repositórios para
+
+80
+00:05:26.080 --> 00:05:27.820
+que a gente consiga baixar essas aplicações.
+
+81
+00:05:28.040 --> 00:05:32.660
+No caso, eu vou estar utilizando o Bitnami, que é uma referência em Charts.
+
+82
+00:05:33.040 --> 00:05:35.780
+E por se tratar de ser uma referência,
+
+83
+00:05:35.780 --> 00:05:37.960
+os Charts já são seguros, eles são editados.
+
+84
+00:05:38.020 --> 00:05:42.820
+Então acaba ficando mais simples e confiável a gente estar utilizando.
+
+85
+00:05:43.120 --> 00:05:44.420
+Vou estar limpando aqui o terminal.
+
+86
+00:05:44.620 --> 00:05:49.220
+Então para isso a gente vai fazer um Helm repo add. É para o add. A gente precisa dar um nome,
+
+87
+00:05:49.360 --> 00:05:54.080
+então o primeiro nome após o parâmetro de add é o nome que você quer para ele,
+
+88
+00:05:54.100 --> 00:05:55.100
+no caso, eu vou colocar bitnami.
+
+89
+00:05:56.250 --> 00:05:59.250
+E em sequência, eu vou colocar a URL do repositório,
+
+90
+00:05:59.290 --> 00:06:03.570
+que no caso é charts.bitnami.com
+
+91
+00:06:04.240 --> 00:06:07.040
+barra bitnami.
+
+92
+00:06:10.170 --> 00:06:11.970
+Feito isso, então ele falou que ele adicionou o nome,
+
+93
+00:06:12.010 --> 00:06:15.190
+ele criou o repositório com o nome de bitnami para a gente.
+
+94
+00:06:15.710 --> 00:06:18.870
+Na sequência, a gente precisa fazer a atualização dos índices.
+
+95
+00:06:18.930 --> 00:06:21.450
+Então, a gente precisa fazer um Helm repo update.
+
+96
+00:06:24.250 --> 00:06:27.290
+Deixa eu só minimizar essa tela para ficar um contraste melhor.
+
+97
+00:06:29.800 --> 00:06:31.380
+E aqui ele ensina para a gente.
+
+98
+00:06:31.500 --> 00:06:34.160
+Com sucesso, buscamos todas as atualizações do Bitnami.
+
+99
+00:06:34.420 --> 00:06:39.520
+Então, a gente consegue fazer o quê? A gente consegue fazer um Helm search.
+
+100
+00:06:41.230 --> 00:06:42.770
+Na onde? No repo.
+
+101
+00:06:43.300 --> 00:06:45.400
+Porque a gente quer fazer uma busca dentro do
+
+102
+00:06:45.400 --> 00:06:49.040
+repositórios que a gente tem na nossa configuração.
+
+103
+00:06:49.140 --> 00:06:55.350
+Nesse caso, eu vou colocar o Nginx, que é um servidor web de proxy.
+
+104
+00:06:56.330 --> 00:06:57.790
+Então, eu percebo que ele vê um delay,
+
+105
+00:06:57.930 --> 00:07:01.910
+então, ele foi fazer um filtro diretamente lá no repositório da Bitnami.
+
+106
+00:07:03.170 --> 00:07:06.910
+E ele trouxe para mim o quê? Deixa eu aumentar um pouquinho para ficar mais legível.
+
+107
+00:07:07.630 --> 00:07:13.090
+Ele me trouxe aqui a versão do Nginx com chart na versão 22.6.11.
+
+108
+00:07:13.820 --> 00:07:19.680
+E que a versão da aplicação está na 1.29.8. Então, ele dá uma descrição do Nginx.
+
+109
+00:07:21.510 --> 00:07:23.410
+É um servidor web open source.
+
+110
+00:07:25.010 --> 00:07:28.370
+A gente também tem outras companhias. A gente tem o Ingress Controller.
+
+111
+00:07:28.750 --> 00:07:30.510
+Que o chart dele está na 1.12.07.
+
+112
+00:07:31.190 --> 00:07:33.750
+E a AppVersion está na 1.13.1.
+
+113
+00:07:34.540 --> 00:07:38.280
+Então, ele já está falando para a gente aqui que vai ser um Ingress
+
+114
+00:07:38.860 --> 00:07:41.760
+Controller, que a gente pode estar utilizando no nosso Kubernetes.
+
+115
+00:07:42.460 --> 00:07:44.840
+E tem uma versão também do Nginx Enterprise.
+
+116
+00:07:46.340 --> 00:07:50.900
+Está aqui o chart na 2.1.15 e a AppVersion está na 0.4.9.
+
+117
+00:07:51.360 --> 00:07:53.860
+Só que ela está depreciada, então não interessa para a gente.
+
+118
+00:07:55.280 --> 00:07:58.020
+Lembrem na aula anterior que eu comentei a
+
+119
+00:07:58.020 --> 00:08:00.720
+diferença entre a ChartVersion e a AppVersion.
+
+120
+00:08:01.180 --> 00:08:06.180
+Aqui, a versão onde o chart se encontra, e isso inclui patches,
+
+121
+00:08:06.620 --> 00:08:11.020
+dependências, qualquer outra alteração que possa ser incluída no chart.
+
+122
+00:08:11.680 --> 00:08:16.000
+Que não alterou necessariamente a versão, mas pode acontecer.
+
+123
+00:08:16.600 --> 00:08:19.980
+E aqui, quando a gente fala AppVersion, é a versão do binário.
+
+124
+00:08:20.020 --> 00:08:22.460
+A versão do pacote que está instalado na aplicação.
+
+125
+00:08:22.640 --> 00:08:26.840
+Nesse caso, o Nginx. Então, se a gente vir aqui e fazer um Apache.
+
+126
+00:08:29.110 --> 00:08:31.310
+A gente vai ter a mesma situação.
+
+127
+00:08:31.830 --> 00:08:38.350
+Eu tenho aqui o servidor HTTP da Apache, onde o chart dele está na 11.4.29.
+
+128
+00:08:38.470 --> 00:08:42.490
+E a aplicação é o pacote dele. O binário está na 2.4.65.
+
+129
+00:08:43.570 --> 00:08:46.870
+E assim por diante, né? Então, você vê que temos o Keeper,
+
+130
+00:08:46.910 --> 00:08:49.510
+temos o Tomcat e assim por diante.
+
+131
+00:08:49.910 --> 00:08:51.030
+Então, assim,
+
+132
+00:08:51.050 --> 00:08:55.450
+entendo que não necessariamente o chart vai acompanhar a versão da app,
+
+133
+00:08:55.630 --> 00:08:57.450
+porque são coisas distintas.
+
+134
+00:08:57.450 --> 00:09:00.330
+Às vezes, você fez lá uma alteração de dependência,
+
+135
+00:09:00.330 --> 00:09:05.770
+você incrementou algum recurso, variável de ambiente, etc. Então,
+
+136
+00:09:05.830 --> 00:09:09.770
+você vai estar incrementando aqui o ChartVersion. E aí,
+
+137
+00:09:09.810 --> 00:09:14.170
+você também pode estar olhando para a AppVersion. Então, se atentem a isso.
+
+138
+00:09:14.810 --> 00:09:16.370
+Eu vou limpar aqui o terminal novamente.
+
+139
+00:09:17.490 --> 00:09:23.380
+É legal, a gente descobriu como a gente adiciona um repositório,
+
+140
+00:09:23.440 --> 00:09:25.020
+como atualiza e como busca nele.
+
+141
+00:09:25.120 --> 00:09:29.020
+Mas, como que a gente faz a instalação de uma aplicação através do Nginx?
+
+142
+00:09:30.010 --> 00:09:31.630
+Então, a gente vai fazer um Helm install.
+
+143
+00:09:33.380 --> 00:09:36.560
+Eu vou estar colocando aqui como Nginx.
+
+144
+00:09:37.400 --> 00:09:42.740
+E vou estar passando o repositório aqui como Bitnami Nginx,
+
+145
+00:09:43.550 --> 00:09:45.490
+que é o pacote que eu quero que ele traga para mim.
+
+146
+00:09:46.380 --> 00:09:49.740
+Então, agora, ele vai começar a fazer a instalação, na verdade, ele já até fez.
+
+147
+00:09:50.920 --> 00:09:53.620
+Então, se a gente for ver aqui, eu peguei o Helm install e o deploy,
+
+148
+00:09:56.090 --> 00:10:00.410
+o namespace que ele pegou, o deploy, o status está como Deployado,
+
+149
+00:10:00.550 --> 00:10:02.830
+a revisão é 1, a instalação está completa,
+
+150
+00:10:03.830 --> 00:10:06.690
+a versão no chart e a versão aqui da app.
+
+151
+00:10:07.430 --> 00:10:09.730
+Então ele dá até outras configurações se a gente quiser fazer,
+
+152
+00:10:09.910 --> 00:10:14.730
+paciência enquanto o chart é deployado, você pode acessar usando...
+
+153
+00:10:15.330 --> 00:10:16.330
+através da porta local.
+
+154
+00:10:18.750 --> 00:10:23.490
+Se você só for do cluster, você tem que seguir uma sequência aqui de comandos,
+
+155
+00:10:23.510 --> 00:10:24.650
+que a gente não vai estar fazendo agora,
+
+156
+00:10:24.890 --> 00:10:27.850
+porque a ideia é fazer mais a instalação básica,
+
+157
+00:10:27.850 --> 00:10:30.190
+mas a gente vai estar vendo mais pra frente, como que a gente consegue.
+
+158
+00:10:31.310 --> 00:10:34.230
+E a gente também pode estar fazendo agora uma running list.
+
+159
+00:10:34.550 --> 00:10:36.050
+O que o Ramon vai fazer?
+
+160
+00:10:36.130 --> 00:10:39.510
+Ele vai dar a listagem das aplicações que a gente tem instaladas.
+
+161
+00:10:40.130 --> 00:10:45.250
+Então aqui o meu namespace é o default do cluster básico do Kubernetes.
+
+162
+00:10:46.020 --> 00:10:49.440
+É a última atualização que ele teve, então foi a no
+
+163
+00:10:49.440 --> 00:10:51.800
+dia oito de abril de dois mil e
+
+164
+00:10:51.800 --> 00:10:53.860
+vinte e seis ao meio-dia e quarenta e nove. O
+
+165
+00:10:53.860 --> 00:10:56.760
+Estácio está depilhado, o chart é o
+
+166
+00:10:56.760 --> 00:11:00.260
+NGINX vinte e seis vinte e dois ponto seis onze e
+
+167
+00:11:00.260 --> 00:11:02.280
+a app version é 1.29.8,
+
+168
+00:11:02.280 --> 00:11:07.290
+mas aí a gente pode fazer o seguinte: a gente
+
+169
+00:11:07.290 --> 00:11:10.330
+pode vir aqui no kubectl e dar um get pods,
+
+170
+00:11:11.380 --> 00:11:15.880
+e aqui a gente consegue ter a visão. Então a gente tem o nosso pod name.
+
+171
+00:11:16.300 --> 00:11:21.550
+A quantidade aqui de réplicas rodando. Então só tem um.
+
+172
+00:11:22.130 --> 00:11:25.810
+E o age ali é 84 segundos.
+
+173
+00:11:26.070 --> 00:11:30.030
+Então bate bem ali com o que a gente viu da última atualização.
+
+174
+00:11:30.770 --> 00:11:33.890
+Mas e se a gente precisar de mais réplicas?
+
+175
+00:11:33.950 --> 00:11:35.430
+Como que a gente poderia estar fazendo isso?
+
+176
+00:11:36.310 --> 00:11:38.770
+Realmente também facilita. A gente pode fazer um upgrade.
+
+177
+00:11:40.030 --> 00:11:41.890
+E aí, no caso, aqui eu vou colocar nginx,
+
+178
+00:11:42.030 --> 00:11:44.650
+que é o nome da nossa aplicação que a gente criou.
+
+179
+00:11:45.460 --> 00:11:49.460
+Vou passar aqui a imagem novamente.
+
+180
+00:11:50.790 --> 00:11:53.610
+E eu vou estar adicionando um novo parâmetro, que é o set.
+
+181
+00:11:54.030 --> 00:11:57.770
+E aí, no set, a gente vai colocar aqui o replica count
+
+182
+00:11:58.320 --> 00:11:59.420
+igual a 3.
+
+183
+00:12:00.440 --> 00:12:03.280
+Vamos aguardar. Então ele teve uma nova atualização.
+
+184
+00:12:04.080 --> 00:12:09.820
+O upgrade completo, então ele mudou a mensagem ali como parada da instalação.
+
+185
+00:12:10.510 --> 00:12:12.330
+E se a gente for agora no...
+
+186
+00:12:12.330 --> 00:12:16.150
+Eu vou limpar aqui só para ficar mais visível. Vamos fazer um get pods.
+
+187
+00:12:17.250 --> 00:12:20.730
+Perceba que ele já está rodando com três pods.
+
+188
+00:12:22.260 --> 00:12:28.580
+Então, em poucos minutos, ali a gente saiu do caos dos arquivos
+
+189
+00:12:28.580 --> 00:12:32.800
+de manifesto do Kubernetes para uma gestão um pouco mais profissional,
+
+190
+00:12:32.860 --> 00:12:33.960
+mais amigável.
+
+191
+00:12:34.140 --> 00:12:36.750
+Então, através do... Com o Nano Simples,
+
+192
+00:12:36.770 --> 00:12:39.010
+a gente consegue estar fazendo ali o gerenciamento de
+
+193
+00:12:39.010 --> 00:12:42.250
+uma aplicação sem precisar transcrever em nenhum manifesto.
+
+194
+00:12:42.670 --> 00:12:46.010
+O Helm é o padrão ali no mercado para quem quer
+
+195
+00:12:46.010 --> 00:12:48.410
+ser um SRE ou um desenvolvedor de alto nível,
+
+196
+00:12:48.550 --> 00:12:53.150
+como a gente está falando de times que fazem autogestão da sua infraestrutura.
+
+197
+00:12:53.690 --> 00:12:56.790
+E agora eu vou deixar um desafio, né? Instalem o Helm,
+
+198
+00:12:56.790 --> 00:13:00.250
+adicione o Helm, é o repositório ali da Bitnami,
+
+199
+00:13:00.370 --> 00:13:05.530
+e tentem subir o número de dados, como um Post, um Redis, o próprio Nginx.
+
+200
+00:13:06.450 --> 00:13:10.270
+Tiquem, porque só assim vai consolidar todo o conhecimento. Tudo bem?
+
+201
+00:13:10.650 --> 00:13:13.870
+Espero que você tenha gostado dessa aula. Te encontro na próxima.
+

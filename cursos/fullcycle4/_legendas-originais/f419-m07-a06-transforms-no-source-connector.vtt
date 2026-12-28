@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:15.030
+Pessoal, uma necessidade muito comum que nós temos ao trabalhar com o Kafka Connect é de transformar as mensagens, porque muitas vezes nós recebemos informações de metadeira que nós não precisamos. Então nós temos aqui, quando nós trabalhamos com o CDC, os campos source, timestamp, miliseconds,
+
+2
+00:00:15.030 --> 00:00:36.300
+o B4 que representa o estado anterior daquele registro, operações, e essas informações aqui, elas não são necessárias no nosso banco de dados final, no MongoDB. Talvez algum outro consumidor utilize, porém aqui nós não precisamos. Para nós conseguirmos manipular essas mensagens, nós podemos trabalhar com os transforms.
+
+3
+00:00:36.300 --> 00:00:52.430
+Nós temos vários transforms nativos aqui no Kafka Connect, e nós conseguimos utilizá-los tanto no Source Connector quanto no Sync Connector. Então, nós veremos aqui nessa aula a utilização no Source Connector, porém, na próxima aula, nós veremos a utilização no Sync Connector.
+
+4
+00:00:52.430 --> 00:01:14.870
+Eu encontrei uma documentação muito interessante aqui da Confluent, onde ele lista vários desses transforms. Alguns transformes desses são nativos do próprio Kafka, enquanto outros são disponibilizados através de plugins da Confluent. Eu recomendo que você dê uma lida, dê uma olhada, e quando você for utilizar, apesar de um transform, é interessante que você recorra aqui à documentação.
+
+5
+00:01:14.870 --> 00:01:44.230
+Quando nós trabalhamos com outros plugins, nós também temos alguns transforms que são disponibilizados por esses plugins de forma geral, tá? Nós temos aqui, por exemplo, os plugins ou os transforms do Debian. E o mais interessante deles aqui para a nossa aula é esse New Record State Extraction, que nos permite justamente extrair o estado atual daquele registro. Então, como nós queremos aqui basicamente o After somente, que é o estado atual daquele registro, nós podemos utilizar este transform, tá?
+
+6
+00:01:44.230 --> 00:02:00.100
+Então, nós vamos utilizá-lo aqui. Ele funciona somente quando nós estamos trabalhando com conectores do próprio Debisium, beleza? Então, vamos lá. Nós já vamos partir para a prática para nós entendermos. Então, deixa eu abrir aqui o Rider, beleza.
+
+7
+00:02:00.600 --> 00:02:29.930
+Nós temos aqui já o nosso Source Connector, da forma como nós vimos na aula anterior. E agora nós vamos definir aqui os nossos Transforms. A primeira coisa que nós precisamos fazer é definir aqui os nomes dos Transforms. Então, nós vamos colocar somente um por enquanto, Transforms. E aqui eu vou chamar de Unwrap, que é para nós projetarmos somente os campos que estão dentro do objeto After, ali da nossa mensagem.
+
+8
+00:02:29.930 --> 00:02:56.880
+E bom, primeiro é só isso. Agora nós precisamos configurar esse transform. E a primeira coisa que nós precisamos configurar é o tipo do transform. Então, cada um daqueles transforms lá tem um tipo específico. Nós precisamos recorrer à documentação para saber qual é o tipo, qual é a classe Java que implementa aquele transform. Então, nós temos aqui para aquele transform que eu mostrei para vocês, o ExtractingRecordStage. E como vocês podem observar, ele vem de um package do Debian, tá?
+
+9
+00:02:56.880 --> 00:03:22.060
+E, bom, o que é interessante nós observarmos aqui é o seguinte. Para nós configurarmos um transform, nós vamos referenciar esse transform utilizando transforms. o nome do transform. a propriedade que nós queremos configurar, tá? Então, isso daqui que é o importante nós entendermos nesse primeiro momento. Agora, tem algumas outras configurações aqui que nós podemos adicionar relativas a esse transform.
+
+10
+00:03:22.060 --> 00:03:37.210
+A primeira delas é a seguinte. Bom, nós vamos projetar somente o after, porém seria interessante que nós tivéssemos ali no Kafka algumas informações de metadata também. Como por exemplo, qual que é a operação, se é um create, se é um update, um delete.
+
+11
+00:03:37.210 --> 00:03:53.770
+Nós não queremos essas informações lá no MongoDB, porém mantê-las no Kafka é interessante para nós sabermos como as informações evoluíram, tá? E talvez tenha algum outro consumidor que precise dessas informações. Então, nós conseguimos utilizar a propriedade addFields.
+
+12
+00:03:53.770 --> 00:04:14.930
+E aí nós passamos quais campos, além do after, nós queremos que sejam adicionados. Aqui nós vamos especificar o op de operação, o table e o source timestamp. Então, são esses campos aqui que serão adicionados. Eles são adicionados com um prefixo aqui de underline, underline, para indicar que é uma informação de metadata.
+
+13
+00:04:14.930 --> 00:04:37.070
+Além disso, nós vamos aqui fazer o seguinte, nós vamos configurar aqui o delete handling mode, tá? Porque quando nós excluímos um registro, o velho ele vem com o before, com as informações registro, e o after como sendo nulo, porque agora o estado atual daquele registro é inexistente.
+
+14
+00:04:37.070 --> 00:04:59.260
+Mas, quando nós configuramos aqui o handling mode como sendo o rewrite, ele na verdade vai trocar, ele vai enviar todas as informações do before, porém ele vai enviar uma flag de deleted. Então, agora nós teremos deleted igual a true. Para os outros registros, ele vai mandar o deleted igual a false, tá? Então, é importante nós colocarmos isso aqui.
+
+15
+00:04:59.260 --> 00:05:14.430
+Agora, nós temos também aqueles eventos de Thumbstone, que eu mostrei para vocês, que são aqueles eventos onde todo o velho da mensagem, ele vem igual a nul. Dessa forma, nós conseguimos configurar a compactação de logs, ou a compactação do tópico, né?
+
+16
+00:05:14.430 --> 00:05:44.420
+lá no Kafka. Porém, isso às vezes dificulta a nossa vida, porque nós precisamos de sempre manipular, sempre tomar cuidado com esses valores quando nós estivermos trabalhando lá no Sync Connector, tá? Então, se nós precisarmos de um Transformer Sync Connector, nós provavelmente teremos problema com essas mensagens que vem com o valor igual a nulo. Teremos aí alguma exceção. Então, para facilitar a nossa vida, tá? Nesse exemplo aqui, eu vou remover esses eventos.
+
+17
+00:05:44.420 --> 00:06:02.510
+Então nós daremos aqui um drop nos tombstones. Todos esses eventos de tombstones, eles não serão enviados para o Kafka. Então é isso. Essa daqui é a transformação relativa a esse transform. Agora nós iremos aqui, só para exemplificar, criar um outro transform que eu vou chamar de addSource.
+
+18
+00:06:02.510 --> 00:06:28.970
+Nós vamos adicionar um campo, um novo campo na nossa mensagem, dizendo qual é o message source daquele evento. Nós vamos colocar como sendo o Kafka Connect. Então, nós conseguimos adicionar campos com valores estáticos, ou então com timestamp, com o nome do tópico, a partição, qual que é o offset, algumas outras informações, tá? Aqui no nosso caso, nós vamos utilizar um campo estático.
+
+19
+00:06:29.080 --> 00:06:54.300
+Bom, o tipo do transform, observe que é a mesma lógica que nós utilizamos antes, transform.addSource, o nome que nós definimos, e o type, todo transform tem um type, e aí nós colocamos aqui esse tipo, que é o tipo do transform que nós vamos utilizar, insertField, e nós vamos inserir aqui com um valor. Bom, nós precisamos agora passar o nome do campo, o nome do campo estático, que eu vou chamar aqui de methodSource,
+
+20
+00:06:54.300 --> 00:07:12.890
+E nós vamos passar aqui também um valor estático que será o Kafka Connect. Então, basicamente, é isso, tá? Esse daqui é o nosso exemplo. E você já pode imaginar, nós conseguimos também criar transforms customizados, né? Mas aí já foge um pouquinho aqui do foco do nosso curso. Bom, então, vamos...
+
+21
+00:07:12.890 --> 00:07:33.140
+alterar o nosso conector, o nosso conector está rodando, porém agora eu quero alterá-lo, então eu vou copiar somente essa parte do config, porque é somente isso que nós precisamos para alterar. Aqui eu já tenho o meu request aberto no postman, nós vamos precisar enviar um put request para connectors barra postgresource connector, esse daqui é o nome do conector, tá?
+
+22
+00:07:33.140 --> 00:08:00.290
+e barra config, aqui nós passamos esse payload. Então, vamos enviar, verificar se nós configuramos tudo certinho. Beleza, 200, ok. Agora nós precisamos aqui fazer um teste, né? Vamos acessar o banco de dados, eu vou alterar... Deixa eu só dar um refresh aqui. Eu vou alterar aqui a quantidade do primeiro pedido para 5. Então, registro 1, alterado para 5.
+
+23
+00:08:00.290 --> 00:08:22.600
+Beleza, nós vamos voltar aqui no navegador. Eu vou acessar o nosso UI do Kafka. Vamos verificar se nós já temos esse evento. E temos o evento. Observe que todos os eventos anteriores, até aqui o offset 4, nós tínhamos toda aquela estrutura antiga com source, com before e assim por diante. Agora, nós temos somente...
+
+24
+00:08:22.600 --> 00:08:32.900
+a estrutura do after, né? Só temos o after aqui com aqueles campos adicionais. Então, nós temos aqui o deleted, igual a false, a operação, a tabela, o source e o message source.
+
+25
+00:08:33.340 --> 00:08:59.930
+Beleza, então agora nós já temos uma mensagem um pouco mais amigável, né? Olhando aqui no MongoDB, nós podemos observar também que foi atualizado corretamente da forma como nós projetamos. Claro que isso aconteceu somente para esse registro, porque foi somente ele que nós atualizamos depois de alterar o nosso conector. Bom, vamos excluir, vamos excluir aqui um registro para nós verificarmos o que acontece, né? Vou excluir esse próprio registro aqui, o registro 1 mesmo.
+
+26
+00:09:00.820 --> 00:09:28.970
+Vamos subir aqui. Beleza, agora nós vamos até a nossa UI. E observe que nós temos um único evento. Nós não temos mais aqueles dois eventos porque demos o drop ali no Tombstone. E agora nós temos aqui o estado anterior do registro, porém o deleted agora está como sendo true. Então, vamos voltar aqui, vamos dar um refresh e beleza, deleted agora é igual a true.
+
+27
+00:09:28.970 --> 00:09:40.890
+Bom, na próxima aula nós vamos entender como nós conseguimos ajustar ainda mais o nosso documento, porém agora trabalhando no Sync Connector e removendo alguns campos que nós não precisamos.
+

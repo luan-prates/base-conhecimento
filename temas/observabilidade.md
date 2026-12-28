@@ -78,3 +78,26 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Exemplo de um High Level Design Document](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a04-exemplo-de-um-high-level-design-document.md) — Design Docs com IA, 12:09, 17 menções
 
 Mais 25 aulas: use a busca.
+
+## Full Cycle 4.0 — 15 aulas
+
+**Comece por estas:**
+
+- [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md) — Arquitetura Multitenant, 12:46, 29 menções
+- [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md) — Arquitetura Multitenant, 11:22, 22 menções
+- [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md) — Api Gateway, 26:03, 27 menções
+- [Gerenciamento de contexto multi-tenant com distributed tracing](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a03-gerenciamento-de-contexto-multi-tenant-com.md) — Arquitetura Multitenant, 13:28, 17 menções
+- [Alertas por Tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a07-alertas-por-tenant.md) — Arquitetura Multitenant, 06:58, 6 menções
+- [Logs e Métricas Isolados](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a06-logs-e-metricas-isolados.md) — Arquitetura Multitenant, 11:30, 5 menções
+- [Deploy Dinâmico por Tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a01-deploy-dinamico-por-tenant.md) — Arquitetura Multitenant, 12:43, 2 menções
+- [Versionamento de API e contratos por tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a03-versionamento-de-api-e-contratos-por-tenant.md) — Arquitetura Multitenant, 12:47, 2 menções
+
+**Também falam do tema:**
+
+- [Feature flags por tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a02-feature-flags-por-tenant.md) — Arquitetura Multitenant, 14:17, 0 menções
+- [Handling de erros e status codes](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a01-handling-de-erros-e-status-codes.md) — Design de API's, 08:09, 15 menções
+- [Agenda](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a06-agenda.md) — Arquitetura Multitenant, 06:05, 5 menções
+- [Build da imagem do backend e monitorando traces com Jaeger](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a19-build-da-imagem-do-backend-e-monitorando-traces.md) — Arquitetura Multitenant, 07:17, 5 menções
+- [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md) — Api Gateway, 11:28, 6 menções
+- [Inconsistências em times distribuidos](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a04-inconsistencias-em-times-distribuidos.md) — Design de API's, 08:21, 5 menções
+- [Helmcli Comandos](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a09-helmcli-comandos.md) — Helm, 24:47, 8 menções

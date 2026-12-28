@@ -32,6 +32,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 **Também falam do tema:**
 
+- [Quem sou eu](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a02-quem-sou-eu.md) — Liderança e Trabalho em Equipe, 05:59, 11 menções
 - [A habilidade de delegar](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a01-a-habilidade-de-delegar.md) — Liderança e Trabalho em Equipe, 03:24, 5 menções
 - [Proporções](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a03-proporcoes.md) — Liderança e Trabalho em Equipe, 04:32, 8 menções
 - [Liderança de líderes](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m06-lider-de-lideres/fc13-m06-a01-lideranca-de-lideres.md) — Liderança e Trabalho em Equipe, 03:24, 6 menções
@@ -50,6 +51,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Cultura de confiança - comunicação](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m04-lider-de-outras-pessoas-e-trabalhar-em/fc13-m04-a10-cultura-de-confianca-comunicacao.md) — Liderança e Trabalho em Equipe, 14:47, 11 menções
 - [Estrutura Funcional](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m04-lider-de-outras-pessoas-e-trabalhar-em/fc13-m04-a06-estrutura-funcional.md) — Liderança e Trabalho em Equipe, 13:05, 9 menções
 - [Processo seletivo](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a06-processo-seletivo.md) — Liderança e Trabalho em Equipe, 09:29, 7 menções
+- [Autogestão](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a11-autogestao.md) — Liderança e Trabalho em Equipe, 12:24, 8 menções
 - [O momento de contratar](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a05-o-momento-de-contratar.md) — Liderança e Trabalho em Equipe, 06:44, 4 menções
 - [Pedido de demissão](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a07-pedido-de-demissao.md) — Liderança e Trabalho em Equipe, 04:53, 3 menções
 - [Mão na massa](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m03-lider-de-si-habilidades/fc13-m03-a08-mao-na-massa.md) — Liderança e Trabalho em Equipe, 05:24, 3 menções
@@ -62,7 +64,18 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Reescrita inconsciente](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m03-lider-de-si-habilidades/fc13-m03-a11-reescrita-inconsciente.md) — Liderança e Trabalho em Equipe, 04:31, 2 menções
 - [Velha economia vs Nova economia](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m04-lider-de-outras-pessoas-e-trabalhar-em/fc13-m04-a03-velha-economia-vs-nova-economia.md) — Liderança e Trabalho em Equipe, 11:47, 5 menções
 - [Dicas práticas](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m05-lider-de-outras-pessoas-boas-praticas/fc13-m05-a04-dicas-praticas.md) — Liderança e Trabalho em Equipe, 12:13, 5 menções
-- [Técnica de proporção](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m06-lider-de-lideres/fc13-m06-a06-tecnica-de-proporcao.md) — Liderança e Trabalho em Equipe, 04:38, 2 menções
-- [Diagnóstico da cultura Pt. 1](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m04-lider-de-outras-pessoas-e-trabalhar-em/fc13-m04-a12-diagnostico-da-cultura-pt-1.md) — Liderança e Trabalho em Equipe, 10:17, 4 menções
 
 Mais 42 aulas: use a busca.
+
+## Full Cycle 4.0 — 8 aulas
+
+**Comece por estas:**
+
+- [Exemplo prático com filas quorum](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a07-exemplo-pratico-com-filas-quorum.md) — RabbitMQ, 13:57, 22 menções
+- [Replicação](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md) — Apache Kafka, 10:02, 14 menções
+- [Anatomia das classic queues](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a03-anatomia-das-classic-queues.md) — RabbitMQ, 12:00, 12 menções
+- [Introdução](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a01-introducao.md) — Criação de monolitos modulares, 05:04, 7 menções
+- [Acks](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a01-acks.md) — Apache Kafka, 07:45, 9 menções
+- [Anatomia das quorum queues](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a04-anatomia-das-quorum-queues.md) — RabbitMQ, 16:42, 13 menções
+- [Criando um tópico com réplicas](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a08-criando-um-topico-com-replicas.md) — Apache Kafka, 14:17, 10 menções
+- [Anatomia dos streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a03-anatomia-dos-streams.md) — RabbitMQ, 09:33, 5 menções

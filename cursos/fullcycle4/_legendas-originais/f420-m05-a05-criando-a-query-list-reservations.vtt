@@ -1,0 +1,782 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:03.270
+Agora que nós já definimos os novos diretórios e arquivos,
+
+2
+00:00:03.350 --> 00:00:08.370
+nós iremos começar aqui primeiro a criar a interface IReservationDal.
+
+3
+00:00:08.410 --> 00:00:11.370
+Por enquanto nós teremos um único método e a ideia
+
+4
+00:00:11.370 --> 00:00:13.530
+aqui é que nós tenhamos um método que já
+
+5
+00:00:13.530 --> 00:00:17.190
+retorna as informações das reservas da forma como nós
+
+6
+00:00:17.190 --> 00:00:21.990
+precisamos para que o UseCase não precise manipular essas informações.
+
+7
+00:00:22.550 --> 00:00:26.510
+Lembre! Nós estamos criando um modelo otimizado para leitura.
+
+8
+00:00:26.590 --> 00:00:28.470
+Então, quanto menos mapeamentos,
+
+9
+00:00:28.470 --> 00:00:32.290
+lógicas nós tivermos aqui, melhor. Por isso,
+
+10
+00:00:32.290 --> 00:00:35.710
+nós vamos definir aqui o método ListByGuestId,
+
+11
+00:00:35.990 --> 00:00:40.390
+onde nós vamos retornar diretamente um IEnumerable de ReservationResult.
+
+12
+00:00:40.510 --> 00:00:42.590
+Então, nós não temos aqui nenhum intermediário.
+
+13
+00:00:42.710 --> 00:00:47.250
+E a ideia é que aqui no ReservationRender, o ListReservationSender,
+
+14
+00:00:47.980 --> 00:00:51.920
+a gente substitua esse repositório, agora nós vamos chamar aqui reservation down,
+
+15
+00:00:52.100 --> 00:00:57.100
+reservation down, e o nosso render vai se tornar muito simples,
+
+16
+00:00:57.280 --> 00:01:00.300
+porque nós vamos ter aqui uma chamada direta, lead by guest ID,
+
+17
+00:01:00.480 --> 00:01:03.220
+só precisamos aqui de um await, e é isso.
+
+18
+00:01:03.780 --> 00:01:08.700
+Então, a maioria dos nossos renders para query, dos nossos query renders,
+
+19
+00:01:09.160 --> 00:01:11.740
+eles vão ter uma estrutura bem similar a essa.
+
+20
+00:01:11.820 --> 00:01:12.940
+Nós não temos lógica,
+
+21
+00:01:12.940 --> 00:01:15.540
+nós vamos simplesmente acessar aquele banco de dados
+
+22
+00:01:15.540 --> 00:01:17.380
+que já está otimizado para a leitura,
+
+23
+00:01:17.400 --> 00:01:22.860
+com uma query mais otimizada, performática, e já vamos retornar os valores,
+
+24
+00:01:23.080 --> 00:01:27.980
+o resultado, sem precisar de muito mapeamento. E é por isso que,
+
+25
+00:01:28.020 --> 00:01:31.620
+inclusive no livro do Von Vernon, quando ele fala um pouco sobre CQRS,
+
+26
+00:01:31.620 --> 00:01:33.700
+ele até sugere mesmo que...
+
+27
+00:01:34.550 --> 00:01:40.250
+a chamada, né, ou que não é necessário nós termos um render na camada de aplicação.
+
+28
+00:01:40.350 --> 00:01:45.210
+Às vezes a própria camada de apresentação já acessa esse reservation,
+
+29
+00:01:45.590 --> 00:01:50.610
+ou melhor dizendo, né, de forma geral, esse Data Access Object diretamente.
+
+30
+00:01:50.610 --> 00:01:53.310
+É claro que você não vai ter a query ali no seu controller,
+
+31
+00:01:53.590 --> 00:01:57.750
+mas você não precisa também necessariamente passar pela camada de
+
+32
+00:01:57.750 --> 00:02:02.230
+aplicação uma vez que nós temos aqui simplesmente essa chamada direta.
+
+33
+00:02:02.750 --> 00:02:07.050
+Beleza? Então, isso bem entendido, vamos trabalhar agora na implementação.
+
+34
+00:02:07.390 --> 00:02:12.030
+Então nós vamos aqui navegar até ReservationDAO, beleza?
+
+35
+00:02:12.950 --> 00:02:16.070
+Bom, eu estou utilizando o Entity Framework,
+
+36
+00:02:16.110 --> 00:02:18.330
+que é um ORM, já conversando sobre isso,
+
+37
+00:02:18.410 --> 00:02:21.610
+já vimos que ele implementa já nativamente o Unit of Work,
+
+38
+00:02:21.770 --> 00:02:27.290
+porém o Unit of Work é um componente que faz sentido no modelo de comandos,
+
+39
+00:02:27.290 --> 00:02:30.730
+no modelo de escrita, ele não faz sentido dentro do modelo de leitura.
+
+40
+00:02:31.520 --> 00:02:34.200
+Então, não faz muito sentido também nós, geralmente,
+
+41
+00:02:34.220 --> 00:02:38.680
+utilizarmos ORMs no nosso modelo de leitura. Afinal de contas,
+
+42
+00:02:38.700 --> 00:02:41.440
+nós queremos as nossas queries performáticas,
+
+43
+00:02:41.500 --> 00:02:46.760
+nós não queremos nenhum gargalo que o ORM possa colocar,
+
+44
+00:02:46.920 --> 00:02:51.030
+possa adicionar às nossas queries e nós queremos
+
+45
+00:02:51.030 --> 00:02:53.770
+ter um controle maior também sobre essas
+
+46
+00:02:53.770 --> 00:02:55.910
+queries para que a gente consiga alterar de uma
+
+47
+00:02:55.910 --> 00:02:58.910
+forma mais simples e sem nenhum problema,
+
+48
+00:02:58.970 --> 00:03:00.490
+sem nenhuma perda de performance.
+
+49
+00:03:01.330 --> 00:03:05.750
+Então, geralmente o que eu faço é trabalhar da forma,
+
+50
+00:03:05.870 --> 00:03:12.290
+sem utilizar nada muito complexo, tá? Eu trabalho com um micro ORM,
+
+51
+00:03:12.390 --> 00:03:17.810
+Mas você poderia trabalhar aí com utilizar o driver de mais baixo
+
+52
+00:03:17.810 --> 00:03:21.590
+nível disponível aí para o seu banco de dados e tudo bem.
+
+53
+00:03:21.650 --> 00:03:28.090
+Mas eu acho que existe uma ferramenta intermediária chamada Dapper aqui para o .NET.
+
+54
+00:03:28.620 --> 00:03:29.980
+Que vai facilitar a nossa vida,
+
+55
+00:03:30.080 --> 00:03:32.840
+mas que também permite que a gente escreva as nossas queries customizadas da
+
+56
+00:03:32.840 --> 00:03:36.840
+forma como nós precisamos e que não precisa de um mapeamento prévio.
+
+57
+00:03:37.040 --> 00:03:39.720
+Então, eu não preciso definir o modelo e depois
+
+58
+00:03:39.720 --> 00:03:42.560
+mapear este modelo para o banco de dados,
+
+59
+00:03:42.720 --> 00:03:44.700
+Tá? Ele funciona de uma forma mais simples.
+
+60
+00:03:44.760 --> 00:03:48.760
+Primeiro, vamos começar aqui adicionando a dependência.
+
+61
+00:03:48.800 --> 00:03:51.800
+Então, eu vou navegar até o meu CSProj hoje,
+
+62
+00:03:51.840 --> 00:03:54.580
+beleza? E eu vou adicionar esse pacote aqui dentro.
+
+63
+00:03:54.660 --> 00:03:57.120
+Estou utilizando essa versão 2.1.72.
+
+64
+00:03:58.050 --> 00:03:59.950
+E agora nós vamos escrever a nossa query.
+
+65
+00:04:00.170 --> 00:04:02.850
+Então já tem a query aqui preparada para que a gente não perca tempo.
+
+66
+00:04:03.350 --> 00:04:07.850
+Então nós vamos fazer aqui esse select bem simples.
+
+67
+00:04:08.090 --> 00:04:11.210
+Na tabela de reservations, observe que nós não temos join,
+
+68
+00:04:11.330 --> 00:04:12.750
+nós não temos nada muito complexo aqui.
+
+69
+00:04:12.830 --> 00:04:17.330
+Nós só filtramos por cache ID e filtramos pela data de criação.
+
+70
+00:04:17.870 --> 00:04:22.210
+Agora nós precisamos de uma conexão. Então nós podemos aqui injetar essa conexão.
+
+71
+00:04:22.290 --> 00:04:25.570
+Depois nós vamos pensar aqui numa forma de...
+
+72
+00:04:25.890 --> 00:04:28.450
+Injetar essa conexão aqui dentro. Então, IDbConnection.
+
+73
+00:04:29.290 --> 00:04:30.530
+Connection. Beleza.
+
+74
+00:04:31.210 --> 00:04:36.410
+Agora nós podemos utilizar o Dapper. Se nós não utilizássemos o Dapper.
+
+75
+00:04:36.470 --> 00:04:38.830
+Provavelmente nós teríamos que trabalhar aqui com o DataTable.
+
+76
+00:04:39.310 --> 00:04:42.430
+Enfim. Fazer esse mapeamento do resultado da query.
+
+77
+00:04:42.730 --> 00:04:44.530
+Para essa lista de ReservationResult.
+
+78
+00:04:44.670 --> 00:04:47.030
+Seria um pouquinho complicado. Agora com o Dapper.
+
+79
+00:04:47.150 --> 00:04:49.610
+Olha aqui como já facilita o nosso trabalho.
+
+80
+00:04:50.090 --> 00:04:54.190
+Eu vou precisar de um DTO. Deixa eu definir esse DTO aqui.
+
+81
+00:04:55.050 --> 00:04:59.510
+Porque eu tenho um enum especial que não me permite fazer esse mapeamento direto. Então,
+
+82
+00:04:59.550 --> 00:05:03.490
+eu só estou criando aqui uma classe que vai servir de uma intermediária.
+
+83
+00:05:03.850 --> 00:05:07.590
+E eu faço essa query. Então,
+
+84
+00:05:07.730 --> 00:05:12.470
+eu passo aqui qual é o tipo do meu resultado. Nesse caso, ReservationOutputDTO.
+
+85
+00:05:13.130 --> 00:05:16.570
+Passo a query e passo aqui o meu GuestID.
+
+86
+00:05:16.930 --> 00:05:19.370
+E o próprio Dapper que nós acabamos de instalar.
+
+87
+00:05:19.930 --> 00:05:22.010
+Ele é responsável por fazer o bind. Então,
+
+88
+00:05:22.070 --> 00:05:25.630
+quando nós recebemos o retorno aqui da nossa query, nós vamos ter um,
+
+89
+00:05:25.730 --> 00:05:31.230
+Vamos imaginar uma DataTable em memória, onde nós temos aqui uma coluna de ID,
+
+90
+00:05:31.350 --> 00:05:33.930
+HotelID, RoomTypeID e assim por diante.
+
+91
+00:05:34.310 --> 00:05:38.790
+E aí, automaticamente para nós, o que ele faz é criar as instâncias de Reservation,
+
+92
+00:05:38.950 --> 00:05:45.570
+Output e DTO e já setando esse ID aqui como sendo o ID retornado pela query,
+
+93
+00:05:45.930 --> 00:05:48.530
+HotelID e assim por diante. Então, ele faz o bind.
+
+94
+00:05:49.120 --> 00:05:55.940
+Pelo nome da propriedade e o nome da coluna. Já facilita a nossa vida, tá? Claro,
+
+95
+00:05:56.020 --> 00:06:00.060
+isso vai adicionar um pouco de latência, que ele vai trabalhar aqui com reflection,
+
+96
+00:06:00.480 --> 00:06:04.760
+mas eu acho que é um preço que vale a pena pagar e é ainda
+
+97
+00:06:04.760 --> 00:06:07.020
+bem melhor do que trabalhar com uma ferramenta
+
+98
+00:06:07.020 --> 00:06:10.200
+de ORM mais tradicional e mais robusta.
+
+99
+00:06:10.600 --> 00:06:13.700
+Beleza? Então, justificado aqui a escolha do Dapper,
+
+100
+00:06:13.880 --> 00:06:17.480
+agora nós precisamos fazer uma projeção, né?
+
+101
+00:06:18.710 --> 00:06:23.450
+Precisamos retornar ReservationResult e não ReservationOutputDto. Então,
+
+102
+00:06:23.530 --> 00:06:27.530
+nós vamos simplesmente fazer essa projeção aqui,
+
+103
+00:06:27.650 --> 00:06:30.950
+da seguinte forma. Então, na verdade é Result aqui.
+
+104
+00:06:32.520 --> 00:06:36.600
+Beleza. E aqui nós precisamos de fazer esse parse, tá? Na verdade,
+
+105
+00:06:36.640 --> 00:06:39.140
+o único motivo de eu ter que criar esse record aqui,
+
+106
+00:06:39.220 --> 00:06:43.560
+essa classe intermediária, é para eu fazer esse parse, tá?
+
+107
+00:06:43.640 --> 00:06:46.560
+Porque esse status aqui, ele é retornado para nós.
+
+108
+00:06:47.930 --> 00:06:49.610
+eu acho, se eu não me engano, do tipo string.
+
+109
+00:06:49.870 --> 00:06:53.550
+Então, eu preciso retornar aqui como sendo esse enum.
+
+110
+00:06:53.730 --> 00:06:56.670
+Existe uma forma automática dele fazer esse mapeamento,
+
+111
+00:06:56.750 --> 00:06:58.210
+o dapper mapear automaticamente,
+
+112
+00:06:58.330 --> 00:07:04.230
+porém, para simplificar aqui, nós vamos simplesmente retorná -lo dessa forma. Certo?
+
+113
+00:07:05.050 --> 00:07:06.850
+Então, é isso. Basicamente é isso.
+
+114
+00:07:07.490 --> 00:07:12.250
+Aqui, voltando aqui no nosso render, tudo certo, não precisamos alterar nada.
+
+115
+00:07:12.730 --> 00:07:16.190
+Agora, nós precisamos de pensar na nossa conexão, né? Então,
+
+116
+00:07:16.210 --> 00:07:19.170
+primeiro nós vamos aqui adicionar, ou fazer um mapeamento,
+
+117
+00:07:19.370 --> 00:07:24.790
+eu vou dizer o seguinte, agora essa interface aqui de Reservation Down,
+
+118
+00:07:25.010 --> 00:07:28.170
+ela está mapeada para Reservation Down.
+
+119
+00:07:28.470 --> 00:07:31.550
+Então vamos importar aqui tudo que falta. Beleza,
+
+120
+00:07:31.550 --> 00:07:34.550
+isso daqui é para o nosso container de injeção de dependência funcionar,
+
+121
+00:07:34.590 --> 00:07:38.650
+e nós precisamos na nossa conexão. Então eu vou adicionar aqui um sculpt também.
+
+122
+00:07:40.090 --> 00:07:46.180
+Beleza, só que aqui o que nós precisamos é de um IDB, IDB Connection.
+
+123
+00:07:47.070 --> 00:07:51.290
+Ok? E aqui para facilitar a nossa vida, não é isso que nós fazemos geralmente,
+
+124
+00:07:51.430 --> 00:07:52.730
+o que eu vou fazer é o seguinte,
+
+125
+00:07:52.910 --> 00:07:55.990
+primeiro eu vou acessar aqui o meu service
+
+126
+00:07:55.990 --> 00:08:02.210
+provider e eu vou obter aqui o meu hotel,
+
+127
+00:08:02.470 --> 00:08:06.130
+acho que é hotel reservation, hotel reservation de Bcontext,
+
+128
+00:08:06.290 --> 00:08:07.610
+deixa eu verificar se é isso mesmo,
+
+129
+00:08:07.850 --> 00:08:11.650
+deixa eu só pegar aqui o nome do meu context, tá?
+
+130
+00:08:12.330 --> 00:08:16.570
+Então, hotel de Bcontext, que é o contexto do Entity Framework.
+
+131
+00:08:16.950 --> 00:08:18.910
+Nós não vamos usar o Entity Framework,
+
+132
+00:08:19.030 --> 00:08:20.950
+porém o que é interessante dele é
+
+133
+00:08:20.950 --> 00:08:27.050
+que eu consigo acessar aqui database .getDBConnection.
+
+134
+00:08:27.130 --> 00:08:30.510
+É só uma forma mais simples de eu acessar a conexão do banco de dados.
+
+135
+00:08:30.750 --> 00:08:35.950
+Claro, esse contexto ele já possui a conexão, ele já gerencia a conexão,
+
+136
+00:08:35.950 --> 00:08:38.210
+então... Nós vamos deixar aqui por conta dele,
+
+137
+00:08:38.270 --> 00:08:40.510
+nós vamos simplesmente obter a conexão a partir dele.
+
+138
+00:08:40.630 --> 00:08:44.290
+Mas o ideal era que você criasse aqui a conexão
+
+139
+00:08:44.290 --> 00:08:47.570
+utilizando o driver adequado com o qual você está
+
+140
+00:08:47.570 --> 00:08:51.210
+trabalhando e não precisar chamar o dbcontext para não ter
+
+141
+00:08:51.210 --> 00:08:55.430
+nenhuma perda de performance também relacionada à inicialização do contexto.
+
+142
+00:08:56.130 --> 00:09:00.710
+Beleza? Então acho que agora nós já temos aqui as dependências já ajustadas,
+
+143
+00:09:00.730 --> 00:09:04.350
+nós vamos só executar os testes para garantir...
+
+144
+00:09:04.650 --> 00:09:05.810
+que nós não teremos nenhum problema,
+
+145
+00:09:05.990 --> 00:09:09.710
+tá? Então vamos aqui para a execução dos testes de
+
+146
+00:09:09.710 --> 00:09:12.890
+reservation e basicamente essa foi a primeira parte,
+
+147
+00:09:12.990 --> 00:09:15.090
+tá? Da nossa migração para CQRS.
+
+148
+00:09:15.670 --> 00:09:17.590
+E aí você pode pensar, bom, então é só isso.
+
+149
+00:09:18.150 --> 00:09:23.370
+Então, né, tanto se fala sobre CQRS, a complexidade de CQRS e as vantagens,
+
+150
+00:09:23.370 --> 00:09:26.170
+mas parece que não mudou muita coisa, né?
+
+151
+00:09:26.190 --> 00:09:29.990
+Nós só trocamos ali o repositório por um DAO.
+
+152
+00:09:31.640 --> 00:09:33.400
+Aparentemente é isso mesmo, porém...
+
+153
+00:09:34.150 --> 00:09:38.090
+Eu gostaria de fazer um exercício aqui com vocês, tá? Vamos imaginar o seguinte.
+
+154
+00:09:38.310 --> 00:09:41.710
+Vamos imaginar que agora surge aqui uma necessidade de negócios
+
+155
+00:09:41.710 --> 00:09:44.750
+em que nós precisamos de retornar mais informações.
+
+156
+00:09:45.050 --> 00:09:49.950
+Sei lá, nós precisamos aqui retornar o nome do hotel.
+
+157
+00:09:51.090 --> 00:09:56.970
+Precisamos retornar aqui room type description.
+
+158
+00:10:00.260 --> 00:10:05.230
+Precisamos retornar também, sei lá, o guest name.
+
+159
+00:10:05.950 --> 00:10:08.750
+e o guest e-mail.
+
+160
+00:10:09.370 --> 00:10:13.630
+Bom, agora nessa nova abordagem que nós temos, é muito mais simples.
+
+161
+00:10:13.770 --> 00:10:15.950
+Basta que eu altere aqui o meu reservation result.
+
+162
+00:10:16.410 --> 00:10:21.030
+Já alterei, já adicionei aqui todos os campos que nós vamos precisar.
+
+163
+00:10:21.230 --> 00:10:23.870
+E basta que eu acesse o meu DAO,
+
+164
+00:10:24.030 --> 00:10:27.510
+faça os joins necessários aqui da forma como eu precisar,
+
+165
+00:10:27.610 --> 00:10:29.410
+adiciono os campos necessários,
+
+166
+00:10:29.550 --> 00:10:34.270
+eu posso alterar aqui o meu DTO e projetar esses campos.
+
+167
+00:10:34.390 --> 00:10:36.510
+Beleza, não tem mais... Nenhum problema,
+
+168
+00:10:36.570 --> 00:10:41.090
+nenhuma dificuldade. Agora, se eu trabalho no modelo de escrita,
+
+169
+00:10:41.130 --> 00:10:44.570
+aí eu vou ter um problema, porque nós podemos pegar aqui o getReservation,
+
+170
+00:10:44.850 --> 00:10:47.110
+esse getReservation aqui é bem similar,
+
+171
+00:10:47.230 --> 00:10:50.230
+na verdade ele até retorna aqui um instance de reservation result,
+
+172
+00:10:50.510 --> 00:10:54.030
+e aí nós teríamos que fazer o seguinte, nós obtemos a reserva,
+
+173
+00:10:54.070 --> 00:10:59.230
+depois nós temos que fazer uma busca por get,
+
+174
+00:10:59.450 --> 00:11:04.170
+por exemplo, nós temos que fazer uma busca por hotel,
+
+175
+00:11:05.200 --> 00:11:09.680
+E nós vamos ter que fazer aqui uma busca por room type.
+
+176
+00:11:10.080 --> 00:11:12.240
+Então eu preciso fazer várias chamadas,
+
+177
+00:11:12.240 --> 00:11:15.480
+passando pelo meu domínio, fazendo validações,
+
+178
+00:11:15.560 --> 00:11:18.260
+para que eu consiga no final montar esse result.
+
+179
+00:11:18.680 --> 00:11:20.160
+Então a complexidade é muito maior,
+
+180
+00:11:20.180 --> 00:11:23.600
+a performance é horrível. Eu estou falando aqui de um relacionamento bem simples,
+
+181
+00:11:23.700 --> 00:11:25.780
+né? Para uma reserva eu tenho um único hóspede,
+
+182
+00:11:25.780 --> 00:11:29.400
+um único hotel e um único tipo de quarto. Agora imagina quando eu falo de...
+
+183
+00:11:29.860 --> 00:11:33.740
+não sei, às vezes de um relacionamento em que eu preciso fazer várias buscas,
+
+184
+00:11:33.780 --> 00:11:36.240
+um item de pedido, ou melhor dizendo,
+
+185
+00:11:36.380 --> 00:11:39.180
+um pedido com vários itens de pedido. Então imagina,
+
+186
+00:11:39.260 --> 00:11:43.720
+a minha performance seria inviável em muitos cenários e
+
+187
+00:11:43.720 --> 00:11:47.440
+o meu trabalho para fazer essa refatoração seria muito maior.
+
+188
+00:11:47.620 --> 00:11:48.760
+Por isso que,
+
+189
+00:11:48.840 --> 00:11:52.760
+mesmo sem utilizar segregação em banco de dados,
+
+190
+00:11:52.900 --> 00:11:54.340
+utilizando o mesmo banco de dados ali,
+
+191
+00:11:54.420 --> 00:11:58.400
+eu escolho adotar o CQRS, pelo menos até esse ponto,
+
+192
+00:11:59.140 --> 00:12:02.220
+Porque ele já me dá muita liberdade na hora de eu escrever minhas queries,
+
+193
+00:12:02.400 --> 00:12:05.800
+na hora de eu definir aqui os meus endpoints,
+
+194
+00:12:05.900 --> 00:12:09.100
+os meus use cases de uma forma mais tranquila, tá?
+
+195
+00:12:09.180 --> 00:12:11.360
+Sem pensar em segregação de banco de dados.
+

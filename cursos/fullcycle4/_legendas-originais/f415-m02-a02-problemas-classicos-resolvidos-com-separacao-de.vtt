@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+E aí, pessoal? Hoje a gente vai falar um pouquinho sobre os problemas clássicos
+
+2
+00:00:03.360 --> 00:00:06.120
+que são resolvidos com a separação em camadas, tá?
+
+3
+00:00:06.500 --> 00:00:10.140
+Então a gente tem alguns problemas que a gente consegue resolver utilizando a separação de camada.
+
+4
+00:00:10.220 --> 00:00:14.900
+Não necessariamente o MVP, mas a separação em camadas aqui em si que a gente consegue fazer.
+
+5
+00:00:15.120 --> 00:00:18.560
+Então a primeira coisa é a dificuldade de manutenção, como a gente falou na aula anterior, né?
+
+6
+00:00:26.120 --> 00:00:26.260
+Então alterar uma funcionalidade exige mudanças em múltiplas partes, isso a gente já viu. Então, quando lógica de negócios, interface e dados estão misturados,
+
+7
+00:00:28.220 --> 00:00:30.500
+mudança em um lugar impacta o sistema como um todo, né? Então, a complexidade aumenta
+
+8
+00:00:30.500 --> 00:00:32.100
+exponencialmente à medida que o sistema
+
+9
+00:00:32.100 --> 00:00:33.920
+cresce. E aí que está o maior problema.
+
+10
+00:00:34.060 --> 00:00:36.040
+Como a gente viu, há tendência que sim,
+
+11
+00:00:36.100 --> 00:00:38.200
+a gente crie projetos que melhorem, que cresçam,
+
+12
+00:00:48.120 --> 00:00:48.320
+que precisam de novas A gente nunca tem um projeto completo que faz tudo. A gente sempre tem algo a melhorar. E como a gente sempre tem algo a melhorar, sempre tem uma funcionalidade nova para criar,
+
+13
+00:00:49.520 --> 00:00:49.820
+algum bug novo para resolver.
+
+14
+00:00:52.020 --> 00:00:52.140
+Então, à medida que novas funcionalidades são adicionadas,
+
+15
+00:00:56.860 --> 00:00:57.100
+o sistema começa a ficar cada vez mais difícil de mexer, mais difícil de adicionar novas coisas.
+
+16
+00:00:59.600 --> 00:01:06.080
+Então, um exemplo disso é a mudança de interface, vamos supor. Então, um exemplo disso é a mudança na interface então vamos supor que é uma mudança na interface ela exige que você mude a regra
+
+17
+00:01:06.080 --> 00:01:08.240
+de negócio, e aí mudando a regra de negócio
+
+18
+00:01:08.240 --> 00:01:09.620
+exige que você mude a de dados
+
+19
+00:01:09.620 --> 00:01:12.180
+aí alterar um layout de uma página
+
+20
+00:01:12.180 --> 00:01:13.660
+ou um retorno de um JSON
+
+21
+00:01:13.660 --> 00:01:15.500
+começa a virar um problema gigante
+
+22
+00:01:15.500 --> 00:01:18.300
+porque você começa a ter que mexer no banco de dados
+
+23
+00:01:18.300 --> 00:01:20.280
+pra mexer em algo que você retorna
+
+24
+00:01:20.280 --> 00:01:27.860
+pro usuário num JSON. Então, eu estou retornando um JSON para o usuário e, para isso, eu estou tendo que mudar no que eu mexo no banco de dados,
+
+25
+00:01:28.120 --> 00:01:30.020
+mudar uma coluna, mudar o nome de um campo.
+
+26
+00:01:30.280 --> 00:01:31.580
+Por que eu estou tendo que fazer isso?
+
+27
+00:01:31.640 --> 00:01:34.000
+Por que eu tenho que mexer num método que é acesso ao banco de dados,
+
+28
+00:01:34.480 --> 00:01:38.760
+um getById, sendo que eu posso simplesmente mudar a regra da view,
+
+29
+00:01:46.120 --> 00:01:47.760
+do jeito que eu vou mexer, do jeito que eu vou retornar ao usuário. Então você começa a ter que mexer em coisas que não tem muito sentido se for olhar a alteração em si que você quer fazer. Então o risco
+
+30
+00:01:47.760 --> 00:01:49.820
+de impacto das alterações com cada vez
+
+31
+00:01:49.820 --> 00:01:52.100
+maiores. Então uma subida de um código
+
+32
+00:01:52.100 --> 00:01:54.100
+para a produção começa a virar
+
+33
+00:01:54.100 --> 00:01:55.940
+um pull request, uma alteração
+
+34
+00:01:55.940 --> 00:01:58.380
+de 50 arquivos, 40 arquivos.
+
+35
+00:01:58.780 --> 00:02:00.140
+Então imagina você quer mexer
+
+36
+00:02:00.140 --> 00:02:06.780
+numa apresentação de usuário você começa a mexer em 40 arquivos de uma vez. Um pull request é uma alteração gigante.
+
+37
+00:02:07.120 --> 00:02:10.180
+Então, você começa a ter um impacto muito grande.
+
+38
+00:02:10.540 --> 00:02:11.800
+Eu vou subir algo em produção,
+
+39
+00:02:12.200 --> 00:02:14.360
+eu só vou subir uma alteração ali no que o usuário vê.
+
+40
+00:02:14.760 --> 00:02:16.240
+Aí vai a alteração gigante,
+
+41
+00:02:16.340 --> 00:02:18.240
+tem várias alterações juntas.
+
+42
+00:02:18.360 --> 00:02:20.460
+Então, mudança em uma área frequentemente
+
+43
+00:02:20.460 --> 00:02:22.240
+começa a causar bugs ainda.
+
+44
+00:02:25.100 --> 00:02:28.200
+Então, além de você criar e mexer em um monte de lugar, você começa a ter que criar novos bugs automaticamente.
+
+45
+00:02:28.300 --> 00:02:31.560
+Então, você mexer em tanto arquivo que novos bugs, obviamente, podem aparecer.
+
+46
+00:02:32.040 --> 00:02:34.100
+Dificilmente a gente consegue cobrir todos os testes
+
+47
+00:02:34.100 --> 00:02:36.220
+num código totalmente acoplado dessa forma.
+
+48
+00:02:36.500 --> 00:02:38.220
+Porque eu vou ter testes que validam a view,
+
+49
+00:02:38.280 --> 00:02:40.540
+mas ao mesmo tempo está validando o dado no banco de dados.
+
+50
+00:02:46.020 --> 00:02:48.400
+Testes que validam a regra de negócio, mas ao mesmo tempo retorna e verifica se o JSON que está retornando é válido, sendo que eu estou testando a regra de negócio.
+
+51
+00:02:48.740 --> 00:02:50.080
+Então as mudanças começam a ficar
+
+52
+00:02:50.080 --> 00:02:52.160
+muito grandes. Atualizações tornam-se
+
+53
+00:02:52.160 --> 00:02:54.380
+arriscadas, então atrasa a entrega.
+
+54
+00:02:54.640 --> 00:02:56.220
+Então como eu falei, você quer mexer em algo
+
+55
+00:02:56.220 --> 00:03:05.980
+que apresenta no banco testes, começa a ter
+
+56
+00:03:05.980 --> 00:03:07.940
+que mexer em contrato, em métodos,
+
+57
+00:03:08.000 --> 00:03:10.120
+em nome de variável, em nome de método
+
+58
+00:03:10.120 --> 00:03:11.860
+em si, em nome de interface.
+
+59
+00:03:11.960 --> 00:03:13.860
+Você começa a ter que mexer em nome de arquivo, talvez.
+
+60
+00:03:14.340 --> 00:03:16.040
+E aí você começa a mexer em tanta coisa
+
+61
+00:03:16.040 --> 00:03:17.960
+que atrasa a sua entrega. Então algo
+
+62
+00:03:17.960 --> 00:03:26.040
+que demoraria um sprint, uma semana fazer, duas semanas, você começa a demorar um mês de tanta alteração e refatoração que você faz. E a partir do momento que você refatora
+
+63
+00:03:26.040 --> 00:03:28.100
+uma coisa e não refatora
+
+64
+00:03:28.100 --> 00:03:29.580
+o restante, começa a ficar ainda pior.
+
+65
+00:03:29.940 --> 00:03:32.400
+Porque aí um código que já era acoplado
+
+66
+00:03:32.400 --> 00:03:34.120
+começa a ficar diferente dos outros
+
+67
+00:03:34.120 --> 00:03:35.860
+códigos que já estão acoplados também.
+
+68
+00:03:36.220 --> 00:03:38.200
+Então, o que é o certo? O que está acoplado
+
+69
+00:03:38.200 --> 00:03:40.220
+do jeito antigo ou do jeito novo que você mexeu?
+
+70
+00:03:46.640 --> 00:03:46.960
+Então, começa Então começa a ficar esse problema. Então um exemplo disso é alterar o cálculo de desconto, quebra a regra de exibição do preço.
+
+71
+00:03:51.440 --> 00:03:51.680
+Então eu tenho uma regra na minha regra de negócio que faz basicamente o cálculo de desconto.
+
+72
+00:03:55.200 --> 00:03:55.520
+Então eu tenho um cálculo de desconto, um cálculo de oferta, alguma coisa do tipo,
+
+73
+00:03:57.100 --> 00:04:07.000
+que está dentro da minha regra de negócio. E aí você aumenta, mexe na questão de preço, e aí a exibição do preço para o usuário fica diferente. Na hora de salvar para o banco de dados fica diferente, porque está acoplado.
+
+74
+00:04:07.080 --> 00:04:09.620
+Você mudou a ordem que você envia as variáveis.
+
+75
+00:04:10.020 --> 00:04:13.160
+Ou então você mudou o que você envia naquela função.
+
+76
+00:04:13.600 --> 00:04:15.200
+Aí você muda lá no banco de dados.
+
+77
+00:04:15.300 --> 00:04:17.360
+Mudando o banco de dados, salva em uma coluna errada.
+
+78
+00:04:17.360 --> 00:04:19.960
+Então você começa a criar uns problemas que você nem imaginava,
+
+79
+00:04:20.060 --> 00:04:21.620
+com uma alteração que às vezes era simples.
+
+80
+00:04:25.660 --> 00:04:26.040
+Então com uma alteração que às vezes era simples. Então, a baixa testabilidade aqui também é um outro ponto,
+
+81
+00:04:29.340 --> 00:04:29.680
+porque você começa a ter problemas de dependência.
+
+82
+00:04:33.540 --> 00:04:33.620
+Então, eu coloco o meu código da view para chamar diretamente a minha module.
+
+83
+00:04:36.440 --> 00:04:36.460
+Mas como eu faço a mock do module, sendo que ele chama direto?
+
+84
+00:04:38.160 --> 00:04:38.320
+Eu não consigo mocar o método direto.
+
+85
+00:04:39.740 --> 00:04:40.200
+Na verdade, eu teria que ter uma interface.
+
+86
+00:04:48.140 --> 00:04:48.440
+Só que se eu não tenho uma interface, já começa a desacoplar. Só que não é o que o código atual está fazendo. Então, nenhum componente pode ser testado ou removido sem ajustar os outros.
+
+87
+00:04:50.600 --> 00:04:50.860
+Se eu testo a view, eu tenho que testar o model.
+
+88
+00:04:53.660 --> 00:04:53.760
+Só que o model chama diretamente o método que salva no monte de dados.
+
+89
+00:04:56.260 --> 00:05:07.060
+Então, automaticamente, eu tenho que testar a camada de dados também. Então, você começa a criar um acoplamento que nem os testes fazem tanto sentido. Então você não consegue criar um teste unitário, um smoke test começa a ficar ainda mais confuso,
+
+90
+00:05:07.360 --> 00:05:09.420
+um teste que parece que tudo é teste de integração,
+
+91
+00:05:09.540 --> 00:05:11.960
+mas no fim é simplesmente um teste muito acoplado.
+
+92
+00:05:12.460 --> 00:05:15.220
+Então pequenas mudanças em módulos obrigam a revisão dos outros,
+
+93
+00:05:15.580 --> 00:05:18.520
+você começa as alterações locais e gera um efeito cascata.
+
+94
+00:05:18.620 --> 00:05:20.680
+Alterou aqui, começa a quebrar em todos os lugares.
+
+95
+00:05:25.860 --> 00:05:27.880
+Alterou a camada de dados, tudo quebra, porque o retorno é igual, as variáveis que você retorna de parâmetro também são iguais, então
+
+96
+00:05:27.880 --> 00:05:29.800
+começa a quebrar tudo em efeito cascata, porque
+
+97
+00:05:29.800 --> 00:05:32.020
+a view está mandando errado, a model está mandando
+
+98
+00:05:32.020 --> 00:05:34.060
+errado e os dados recebem errado,
+
+99
+00:05:34.180 --> 00:05:35.980
+só que você alterou uma camada só, as outras
+
+100
+00:05:35.980 --> 00:05:37.840
+estão tão acopladas, você tem que alterar também.
+
+101
+00:05:45.040 --> 00:05:49.840
+Então, o exemplo disso é a troca banco de dados quebra a lógica de negócios então eu tenho uma regra de negócio então acoplada ao jeito que banco de dados funciona que se eu mudar de um banco SQL para o nosso que ele ele requer
+
+102
+00:05:49.840 --> 00:05:54.100
+modificação da regra inteira então não é simplesmente eu tenho um usuário não eu tenho
+
+103
+00:05:54.100 --> 00:05:59.440
+um usuário no banco SQL mas eu tenho um usuário no banco não SQL eu não tenho mais a estrutura
+
+104
+00:05:59.440 --> 00:06:07.220
+quebra tudo eu já não sei mais qual é o acoplamento como como que eu tenho que fazer. Então, você começa a ter esses problemas gigantes também dentro do seu projeto.
+
+105
+00:06:07.520 --> 00:06:11.280
+Então, esses são pontos que a gente começa a ter problemas quando algo é muito acoplado,
+
+106
+00:06:11.360 --> 00:06:13.020
+que a gente vai aprender como resolver ainda.
+
+107
+00:06:13.160 --> 00:06:14.980
+Então, vejo vocês nas próximas aulas.
+

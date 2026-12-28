@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:02.100
+Pessoal, esse lock que nós vimos na aula anterior,
+
+2
+00:00:02.280 --> 00:00:06.180
+ele é chamado de pessimista porque ele pressupõe que a race condition vai sempre
+
+3
+00:00:06.180 --> 00:00:10.520
+ocorrer e ele já bloqueia o recurso de imediato para que ninguém consiga acessá-lo.
+
+4
+00:00:10.800 --> 00:00:15.440
+Porém, nós temos alguns problemas com essa abordagem. Pode gerar muita contenção,
+
+5
+00:00:15.440 --> 00:00:17.280
+uma vez que eu posso ter várias requisições,
+
+6
+00:00:17.280 --> 00:00:20.900
+várias transações, aguardando liberação de recursos,
+
+7
+00:00:21.040 --> 00:00:23.120
+liberação de registros no banco de dados.
+
+8
+00:00:23.740 --> 00:00:26.940
+Portanto, nós vamos ter uma fila de requisições,
+
+9
+00:00:27.320 --> 00:00:30.380
+paradas ali aguardando aquela liberação.
+
+10
+00:00:30.620 --> 00:00:34.080
+Nós podemos ter deadlocks, onde nós temos, por exemplo,
+
+11
+00:00:34.200 --> 00:00:38.860
+duas transações que estão competindo ali por recursos e
+
+12
+00:00:38.860 --> 00:00:42.260
+uma espera a outra liberar e nenhuma libera nenhum recurso, tá?
+
+13
+00:00:42.900 --> 00:00:45.540
+Geralmente os bancos de dados já implementam mecanismos
+
+14
+00:00:45.540 --> 00:00:49.080
+que identificam os deadlocks e às vezes
+
+15
+00:00:49.080 --> 00:00:54.140
+liberam ali uma transação para acessar o recurso e emitem o erro na outra transação,
+
+16
+00:00:54.240 --> 00:00:58.180
+tá? Porém... É um cenário que pode acontecer aqui, o de deadlock.
+
+17
+00:00:58.600 --> 00:01:03.720
+Nós temos, claro, o aumento de latência. Se eu tenho que esperar um recurso,
+
+18
+00:01:03.720 --> 00:01:05.780
+tenho que ficar parado ali esperando aquele recurso,
+
+19
+00:01:05.800 --> 00:01:08.360
+é claro que a latência da minha requisição vai aumentar.
+
+20
+00:01:08.660 --> 00:01:12.840
+E eu tenho aumento de consumo de recursos computacionais. Por quê?
+
+21
+00:01:13.020 --> 00:01:17.100
+Porque quando eu estou aguardando um lock ali ser
+
+22
+00:01:17.100 --> 00:01:19.260
+retirado daquele registro no banco de dados,
+
+23
+00:01:19.480 --> 00:01:22.600
+a minha requisição ou a minha conexão está ali parada,
+
+24
+00:01:22.620 --> 00:01:26.600
+né? A minha conexão está... ociosa e, portanto,
+
+25
+00:01:26.600 --> 00:01:31.820
+eu estou consumindo recursos que acabam não sendo utilizados devidamente,
+
+26
+00:01:32.060 --> 00:01:36.720
+de forma, ficam ali alocados de forma ociosa. Agora,
+
+27
+00:01:36.760 --> 00:01:41.480
+uma alternativa ao lock pessimista é o lock otimista e o próprio nome já sugere,
+
+28
+00:01:41.520 --> 00:01:45.920
+nós aqui já não esperamos que as race conditions
+
+29
+00:01:46.590 --> 00:01:48.430
+vão acontecer com tanta frequência. Então,
+
+30
+00:01:48.490 --> 00:01:52.230
+o lock pessimista é ideal para quando você tem muitas situações de race condition,
+
+31
+00:01:52.350 --> 00:01:55.770
+muitos conflitos. Agora, quando você não tem esse cenário,
+
+32
+00:01:55.850 --> 00:01:57.970
+é interessante trabalhar com o lock otimista,
+
+33
+00:01:57.990 --> 00:02:02.850
+onde não há essa condição,
+
+34
+00:02:02.850 --> 00:02:06.450
+onde nós não esperamos tantas race conditions, porque, na verdade,
+
+35
+00:02:06.630 --> 00:02:11.370
+apesar de ser chamado de lock otimista, nós não estamos bloqueando nenhum recurso.
+
+36
+00:02:11.430 --> 00:02:15.670
+Não acontece o lock de verdade de nenhum registro.
+
+37
+00:02:16.150 --> 00:02:19.390
+Nós verificamos a race condition no momento da escrita. Então,
+
+38
+00:02:19.430 --> 00:02:21.090
+quando nós vamos atualizar aquele recurso,
+
+39
+00:02:21.110 --> 00:02:23.990
+nós verificamos se alguma outra transação
+
+40
+00:02:23.990 --> 00:02:28.250
+já atualizou aquele recurso no meio tempo,
+
+41
+00:02:28.390 --> 00:02:31.710
+enquanto nós estávamos processando aquela requisição. Para isso,
+
+42
+00:02:31.850 --> 00:02:36.230
+nós utilizamos geralmente um campo de versão ou também existem
+
+43
+00:02:36.230 --> 00:02:39.830
+casos em que utilizamos um campo de data de atualização.
+
+44
+00:02:40.710 --> 00:02:45.310
+O interessante desse lock otimista, além de resolver alguns dos problemas,
+
+45
+00:02:45.530 --> 00:02:48.150
+os problemas do lock pessimista que nós mencionamos,
+
+46
+00:02:48.270 --> 00:02:54.030
+ele também possibilita o retry automático. Porém, ele não é muito performático,
+
+47
+00:02:54.070 --> 00:02:55.970
+ele não é uma opção muito interessante para
+
+48
+00:02:55.970 --> 00:02:59.530
+quando você tem realmente vários usuários,
+
+49
+00:02:59.530 --> 00:03:05.410
+várias requisições acessando aquele recurso ao mesmo tempo.
+
+50
+00:03:05.430 --> 00:03:07.290
+Por exemplo, quando você tem ali...
+
+51
+00:03:07.610 --> 00:03:13.610
+Um sistema de venda de ingressos e tem um show que ele é muito aguardado,
+
+52
+00:03:13.690 --> 00:03:16.990
+Então muita gente vai tentar acessar e comprar aqueles ingressos
+
+53
+00:03:16.990 --> 00:03:21.130
+No momento em que for liberada a venda dos ingressos,
+
+54
+00:03:21.150 --> 00:03:24.450
+Então esse lock otimista aqui não é ideal para esse cenário,
+
+55
+00:03:24.470 --> 00:03:28.250
+Geralmente é utilizado o lock pessimista e existem
+
+56
+00:03:28.250 --> 00:03:31.470
+Abordagens aí que vão melhorar o desempenho,
+
+57
+00:03:31.470 --> 00:03:33.910
+Então é interessante ter isso em mente.
+
+58
+00:03:35.130 --> 00:03:38.110
+Vamos entender um pouco melhor como esse lock otimista funciona.
+
+59
+00:03:38.690 --> 00:03:40.650
+Aqui eu tenho um diagrama,
+
+60
+00:03:40.650 --> 00:03:45.910
+Está representando duas requisições somente para simplificar a nossa ilustração.
+
+61
+00:03:46.790 --> 00:03:51.070
+Na requisição 1 nós fazemos um select aqui na tabela que eu chamei
+
+62
+00:03:51.070 --> 00:03:53.790
+Só de table para o registro de id igual a 1.
+
+63
+00:03:54.070 --> 00:03:56.610
+E nessa tabela nós temos o campo version, tá?
+
+64
+00:03:56.750 --> 00:04:00.930
+E quando nós selecionamos esse registro nós recebemos aqui a versão 1.
+
+65
+00:04:01.660 --> 00:04:05.560
+Beleza, nós começamos aqui a processar esse registro, trabalhar com esse registro,
+
+66
+00:04:05.580 --> 00:04:08.660
+Mas enquanto isso, antes de finalizarmos essa transação,
+
+67
+00:04:08.800 --> 00:04:13.860
+Nós recebemos uma outra requisição que precisou acessar o mesmo registro,
+
+68
+00:04:13.860 --> 00:04:16.500
+O registro aqui de id igual a 1. Bom,
+
+69
+00:04:16.540 --> 00:04:19.020
+Nesse momento a versão ainda também é igual a 1,
+
+70
+00:04:19.040 --> 00:04:22.240
+Porque eu não atualizei aqui na requisição 1. Bom,
+
+71
+00:04:22.280 --> 00:04:24.040
+Nós fazemos o mesmo processamento,
+
+72
+00:04:24.040 --> 00:04:27.520
+Só que enquanto nós estamos processando a requisição 2,
+
+73
+00:04:27.680 --> 00:04:30.420
+Nós comitamos a requisição 1.
+
+74
+00:04:31.020 --> 00:04:33.300
+E nesse commit, antes de nós fazermos o commit,
+
+75
+00:04:33.380 --> 00:04:36.620
+Nós fazemos um update e nós mudamos a versão.
+
+76
+00:04:36.980 --> 00:04:39.060
+Aquele registro que antes era a versão 1,
+
+77
+00:04:39.160 --> 00:04:42.700
+Agora ele se torna a versão 2. Então nós temos aqui um where,
+
+78
+00:04:42.880 --> 00:04:47.460
+Passando claro o id, mas nós também passamos o número da versão.
+
+79
+00:04:48.000 --> 00:04:53.040
+Como no banco de dados esse registro continua com a versão 1 nesse momento,
+
+80
+00:04:53.340 --> 00:04:55.940
+Então nós atualizamos aqui para a versão 2.
+
+81
+00:04:55.980 --> 00:05:00.340
+Essa cláusula where aqui vai dar match com uma única linha no banco de dados.
+
+82
+00:05:00.750 --> 00:05:04.330
+E vai fazer aqui a atualização da forma como nós precisamos.
+
+83
+00:05:04.390 --> 00:05:07.370
+E nós vamos receber de volta que uma linha foi afetada,
+
+84
+00:05:07.410 --> 00:05:09.910
+Uma linha foi alterada. Perfeito. Então,
+
+85
+00:05:09.970 --> 00:05:11.650
+Não tivemos problema aqui na requisição 1.
+
+86
+00:05:12.070 --> 00:05:15.670
+Já na requisição 2, quando nós tentarmos fazer o update,
+
+87
+00:05:16.130 --> 00:05:20.450
+Nós vamos ter um problema. Por quê? Porque agora o registro de ID 1,
+
+88
+00:05:20.570 --> 00:05:25.470
+Ele não está mais na versão 1. Ele está na versão 2 e foi atualizado, né?
+
+89
+00:05:25.920 --> 00:05:28.620
+Na outra requisição. Portanto,
+
+90
+00:05:28.620 --> 00:05:33.280
+Nós vamos receber aqui um retorno de zero linhas atualizadas, zero linhas afetadas.
+
+91
+00:05:33.920 --> 00:05:35.980
+Quando nós recebermos esse retorno,
+
+92
+00:05:35.980 --> 00:05:38.180
+Nós sabemos que nós tivemos um problema de race condition.
+
+93
+00:05:38.560 --> 00:05:42.500
+Então, aquele registro foi alterado depois da leitura,
+
+94
+00:05:42.500 --> 00:05:46.820
+Porém antes da nossa escrita. Portanto, não houve a atualização.
+
+95
+00:05:47.320 --> 00:05:51.600
+Nesse cenário, nós podemos ou emitir um erro para o usuário.
+
+96
+00:05:52.230 --> 00:05:56.530
+Ou então nós podemos fazer uma tentativa, uma retentativa, um retry.
+
+97
+00:05:56.690 --> 00:05:59.490
+E aí já dá para perceber por que nós não podemos utilizar,
+
+98
+00:05:59.670 --> 00:06:06.110
+Na maioria dos cenários, esse lock otimista quando nós temos aquele...
+
+99
+00:06:06.710 --> 00:06:09.650
+Naquele caso que eu citei aqui da venda de ingressos,
+
+100
+00:06:09.650 --> 00:06:12.710
+Quando muita gente tenta acessar aquele recurso ao mesmo tempo.
+
+101
+00:06:12.810 --> 00:06:16.570
+Porque senão eu vou ter uma única requisição bem-sucedida
+
+102
+00:06:16.570 --> 00:06:19.630
+e todas as outras requisições vão retornar erro.
+
+103
+00:06:19.930 --> 00:06:23.810
+Enquanto no lock otimista eu vou ter muitas requisições esperando,
+
+104
+00:06:24.130 --> 00:06:26.270
+elas vão demorar a ser atendidas,
+
+105
+00:06:26.290 --> 00:06:30.250
+porém eu pelo menos não vou retornar erro na maioria delas.
+
+106
+00:06:30.490 --> 00:06:32.610
+Beleza? Eu vou conseguir ali...
+
+107
+00:06:34.020 --> 00:06:36.900
+Atualizar aquele recurso para a maioria das requisições e aí
+
+108
+00:06:36.900 --> 00:06:39.340
+quando eu já não tiver mais disponibilidade de ingressos,
+
+109
+00:06:39.360 --> 00:06:43.540
+por exemplo, aí sim eu começo a retornar que os ingressos não estão disponíveis.
+
+110
+00:06:44.140 --> 00:06:48.740
+Beleza? Então, eu acho que deu para ficar claro aqui a diferença entre os dois,
+
+111
+00:06:48.800 --> 00:06:52.760
+porém nós veremos um exemplo prático de como implementar lock otimista.
+

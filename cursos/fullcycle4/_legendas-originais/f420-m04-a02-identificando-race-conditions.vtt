@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.540
+Pessoal, para nós sabermos quando utilizar um lock, seja otimista ou pessimista,
+
+2
+00:00:04.540 --> 00:00:09.080
+nós primeiro precisamos saber se aquele processo está sujeito a um race condition.
+
+3
+00:00:09.660 --> 00:00:12.000
+Uma race condition vai acontecer quando nós temos
+
+4
+00:00:12.000 --> 00:00:15.300
+vários usuários ou processos que estão concorrendo,
+
+5
+00:00:15.300 --> 00:00:17.560
+que estão disputando pelo mesmo recurso.
+
+6
+00:00:17.580 --> 00:00:21.320
+E aí nós precisamos controlar quem tem acesso àquele recurso.
+
+7
+00:00:21.680 --> 00:00:23.800
+quem não tem acesso àquele recurso.
+
+8
+00:00:23.940 --> 00:00:27.540
+E nós temos um problema de race condition aqui dentro desse use case.
+
+9
+00:00:27.800 --> 00:00:29.620
+E bom, é até bastante óbvio,
+
+10
+00:00:29.760 --> 00:00:31.800
+tá? Quando nós vamos fazer uma reserva,
+
+11
+00:00:31.800 --> 00:00:34.840
+nós precisamos primeiro verificar se existe disponibilidade
+
+12
+00:00:34.840 --> 00:00:37.000
+daquele quarto para aquele período.
+
+13
+00:00:37.260 --> 00:00:41.980
+Então é por isso que nós consultamos aqui a tabela de disponibilidade de quartos,
+
+14
+00:00:42.000 --> 00:00:46.340
+enviando, claro, o ID do hotel, o tipo do quarto e o período,
+
+15
+00:00:46.460 --> 00:00:49.420
+e nós verificamos se nós temos disponibilidade
+
+16
+00:00:49.980 --> 00:00:52.240
+para aquele período que o usuário está solicitando
+
+17
+00:00:52.240 --> 00:00:53.920
+e para aquela quantidade de quartos.
+
+18
+00:00:54.240 --> 00:00:57.660
+Se não há disponibilidade, eu lanço uma exceção e interrompo o fluxo.
+
+19
+00:00:57.700 --> 00:00:59.540
+Agora, se há disponibilidade,
+
+20
+00:00:59.540 --> 00:01:02.700
+pelo menos nesse momento aqui, nós continuamos o fluxo.
+
+21
+00:01:02.700 --> 00:01:05.580
+Nós calculamos o valor total da reserva,
+
+22
+00:01:05.600 --> 00:01:09.320
+nós criamos uma instância de reservation, salvamos um banco de dados,
+
+23
+00:01:09.440 --> 00:01:12.600
+então atualizamos a disponibilidade desses quartos.
+
+24
+00:01:13.210 --> 00:01:15.890
+Agora, o problema vai acontecer quando nós temos vários
+
+25
+00:01:15.890 --> 00:01:20.630
+usuários tentando reservar o mesmo tipo de quarto, uma mesma data,
+
+26
+00:01:20.790 --> 00:01:25.550
+no mesmo período. Por quê? Se nós temos ali várias requisições simultâneas,
+
+27
+00:01:25.550 --> 00:01:28.230
+basicamente executando ao mesmo tempo,
+
+28
+00:01:28.630 --> 00:01:32.270
+vamos supor que nós tenhamos aqui um único quarto disponível, tá?
+
+29
+00:01:32.410 --> 00:01:37.230
+E eu tenho cinco requisições solicitando uma reserva para aquele mesmo quarto,
+
+30
+00:01:37.310 --> 00:01:41.090
+para aquele mesmo tipo de quarto, no mesmo período. Bom,
+
+31
+00:01:41.190 --> 00:01:46.570
+no momento em que essas cinco requisições fizerem a consulta de disponibilidade,
+
+32
+00:01:47.570 --> 00:01:49.970
+eles vão verificar que é a disponibilidade. Por quê?
+
+33
+00:01:50.010 --> 00:01:53.910
+Porque nenhuma reserva ainda foi concluída. Ainda existe aquele quarto disponível.
+
+34
+00:01:54.270 --> 00:01:57.330
+Porém, todas essas cinco requisições vão executar.
+
+35
+00:01:57.410 --> 00:02:00.090
+A primeira vai conseguir fazer a reserva,
+
+36
+00:02:00.090 --> 00:02:05.670
+vai atualizar aqui a tabela de disponibilidade de quartos e vai comitar. Porém,
+
+37
+00:02:05.670 --> 00:02:09.210
+a segunda vai fazer a mesma coisa, tá? Porque não existe nenhum outro bloqueio.
+
+38
+00:02:09.290 --> 00:02:13.950
+A segunda requisição não sabe que depois que ela verificou a disponibilidade,
+
+39
+00:02:13.950 --> 00:02:16.310
+aquele quarto já foi reservado.
+
+40
+00:02:16.620 --> 00:02:21.060
+Nesse intervalo dela verificar a disponibilidade e fazer o commit,
+
+41
+00:02:21.300 --> 00:02:23.320
+já houve uma reserva. Então,
+
+42
+00:02:23.400 --> 00:02:27.040
+nós temos vários usuários que estão competindo por aquele recurso,
+
+43
+00:02:27.060 --> 00:02:28.300
+competindo pelo quarto,
+
+44
+00:02:28.480 --> 00:02:33.280
+e nós vamos precisar de um mecanismo para evitar esse problema.
+
+45
+00:02:34.040 --> 00:02:35.880
+Bom, eu criei aqui um caso de teste,
+
+46
+00:02:35.980 --> 00:02:37.700
+é muito importante nós termos um teste para isso,
+
+47
+00:02:37.720 --> 00:02:39.880
+para verificar se a nossa abordagem está funcionando ou não,
+
+48
+00:02:39.960 --> 00:02:44.440
+onde nós simulamos esse cenário.
+
+49
+00:02:46.530 --> 00:02:52.450
+quatro requisições simultâneas, concorrentes. Parece um caso de teste complexo,
+
+50
+00:02:52.450 --> 00:02:55.070
+é relativamente complexo, comparados os outros aqui,
+
+51
+00:02:55.190 --> 00:02:58.350
+Porém, eu acho que nós conseguimos entender aqui com facilidade.
+
+52
+00:02:58.610 --> 00:03:04.730
+Nós estamos fazendo o seguinte, nós vamos criar uma disponibilidade para um quarto,
+
+53
+00:03:04.950 --> 00:03:06.750
+de um único quarto,
+
+54
+00:03:06.930 --> 00:03:09.290
+Então, nós vamos salvar na tabela de disponibilidade
+
+55
+00:03:09.290 --> 00:03:13.630
+que existe somente um quarto disponível.
+
+56
+00:03:13.750 --> 00:03:18.460
+E aí, nós vamos... Salvar isso daqui, nessa tabela aqui de disponibilidade,
+
+57
+00:03:18.460 --> 00:03:23.520
+e também salvar um valor qualquer para esses quartos.
+
+58
+00:03:23.680 --> 00:03:27.220
+Nós vamos criar aqui um input com as mesmas informações,
+
+59
+00:03:27.360 --> 00:03:30.500
+os mesmos parâmetros, no mesmo período,
+
+60
+00:03:30.680 --> 00:03:36.380
+e nós vamos criar cinco requisições enviando esse mesmo input.
+
+61
+00:03:36.640 --> 00:03:40.080
+Ou seja, somente a primeira requisição deve ser bem-sucedida,
+
+62
+00:03:40.080 --> 00:03:44.600
+ou somente uma das requisições deve ser bem-sucedida.
+
+63
+00:03:45.020 --> 00:03:50.320
+As outras três requisições devem falhar, certo? Então, para isso,
+
+64
+00:03:50.420 --> 00:03:54.280
+eu utilizo aqui um mecanismo do .NET. Então,
+
+65
+00:03:54.320 --> 00:03:57.120
+eu faço o schedule, que nós chamamos de uma task.
+
+66
+00:03:57.630 --> 00:04:01.670
+Que será depois o agendamento de uma task aqui pelo sistema operacional,
+
+67
+00:04:01.850 --> 00:04:04.370
+que vai obter uma thread do pool de threads
+
+68
+00:04:04.370 --> 00:04:07.230
+e vai executar essa task de forma assíncrona.
+
+69
+00:04:07.310 --> 00:04:10.870
+Mas, para garantir que elas serão executadas de forma paralela,
+
+70
+00:04:10.910 --> 00:04:14.530
+cada uma dessas tasks, eu crio aqui um objeto do tipo barrier.
+
+71
+00:04:15.070 --> 00:04:20.270
+Então, com esse objeto aqui, eu consigo esperar para que todas as threads,
+
+72
+00:04:20.490 --> 00:04:21.710
+todas as tasks,
+
+73
+00:04:21.830 --> 00:04:26.710
+elas cheguem nesse mesmo ponto e, depois que elas chegarem no mesmo ponto,
+
+74
+00:04:27.580 --> 00:04:29.740
+elas vão chamar o nosso POST como JSON.
+
+75
+00:04:29.860 --> 00:04:33.360
+Para que eu tenha o máximo de paralelismo aqui possível.
+
+76
+00:04:34.220 --> 00:04:39.080
+Depois de nós, então, executarmos todas essas tasks, nós vamos verificar o seguinte:
+
+77
+00:04:39.600 --> 00:04:42.500
+Quantas foram bem-sucedidas e quantas falharam.
+
+78
+00:04:42.540 --> 00:04:45.860
+E eu preciso que apenas uma tenha sido bem-sucedida.
+
+79
+00:04:46.100 --> 00:04:48.640
+Se nós tivermos mais de uma bem-sucedida,
+
+80
+00:04:48.640 --> 00:04:52.880
+então, eu tenho uma exceção. E aí, nós vamos falhar esse teste.
+
+81
+00:04:53.260 --> 00:04:57.020
+E depois, eu faço as outras verificações também. Verifico se, de fato,
+
+82
+00:04:57.550 --> 00:04:59.570
+há uma única reserva criada no banco de dados,
+
+83
+00:04:59.750 --> 00:05:04.190
+se a disponibilidade dos quartos foi atualizada corretamente,
+
+84
+00:05:04.350 --> 00:05:09.090
+para nós garantirmos que, de fato, tudo deu certo. Então, basicamente, é isso,
+
+85
+00:05:09.190 --> 00:05:12.330
+nós disparamos quatro requisições paralelas e verificamos
+
+86
+00:05:12.330 --> 00:05:17.430
+se somente uma delas foi bem-sucedida. Então, vamos lá,
+
+87
+00:05:17.450 --> 00:05:19.250
+deixa eu executar aqui os testes,
+
+88
+00:05:19.250 --> 00:05:22.030
+deixa eu colocar para executar somente esse teste aqui.
+
+89
+00:05:23.150 --> 00:05:25.010
+Bom, pessoal, o teste foi executado,
+
+90
+00:05:25.070 --> 00:05:27.650
+como vocês podem observar, nós temos uma falha aqui, por quê?
+
+91
+00:05:27.910 --> 00:05:33.670
+Porque nós temos que todas as quatro requisições, elas foram bem-sucedidas,
+
+92
+00:05:33.710 --> 00:05:36.230
+nós recebemos 201 em todas as quatro, ou seja,
+
+93
+00:05:36.290 --> 00:05:40.050
+nós criamos quatro reservas, sendo que nós tínhamos somente um quarto disponível.
+
+94
+00:05:40.230 --> 00:05:44.970
+Então, mesmo tendo aqui o Unit of Work rodando tudo dentro de uma mesma transação,
+
+95
+00:05:45.070 --> 00:05:51.850
+nós não temos a garantia de que não haverá problemas de Race Condition.
+

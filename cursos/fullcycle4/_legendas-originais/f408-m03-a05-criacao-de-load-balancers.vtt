@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.460
+Bom, agora que o provisionamento finalizou, vamos dar uma olhada minimamente nos recursos que foram criados.
+
+2
+00:00:09.240 --> 00:00:11.400
+Então, olhando aqui em termos de VPC,
+
+3
+00:00:16.340 --> 00:00:29.360
+então, fui criada aqui uma nova VPC com o nome do módulo mais o nome da demo. Aqui foram criados algumas subnets, tanto subnets
+
+4
+00:00:29.360 --> 00:00:38.720
+privados quanto as subnets públicas. E foram criadas tabelas de rota também para esse projeto,
+
+5
+00:00:38.720 --> 00:00:49.920
+que estão interconectando com os NAT gateways, que foram criados aqui dois, um para cada subnet pública,
+
+6
+00:00:49.920 --> 00:01:03.000
+e o internet gateway, que está aqui, que é o que vai dar acesso à internet por dentro dessas quatro subnets aqui.
+
+7
+00:01:08.940 --> 00:01:14.100
+dentro dessas quatro subnets aqui. Indiretamente pelo NAT Gateway quando a gente fala das subnets privadas e através da pública que já tem o acesso direto ali ao Internet Gateway.
+
+8
+00:01:14.100 --> 00:01:29.180
+Adicionalmente aqui, ao final desse provisionamento foram criadas duas instâncias EC2, T2 Micro, duas instâncias
+
+9
+00:01:29.180 --> 00:01:36.000
+pequenas, cada uma dessas com o Apache executando. Então vou entrar aqui em uma
+
+10
+00:01:36.000 --> 00:01:53.140
+para a gente poder dar uma olhada. Vou logar via Session Manager. vou trocar aqui para
+
+11
+00:01:53.140 --> 00:01:56.380
+o root
+
+12
+00:01:56.380 --> 00:02:03.740
+systemctl
+
+13
+00:02:03.740 --> 00:02:13.500
+status apache2 Systemctl status Apache 2. Então aqui o Apache já está executando, vou fechar essa conexão aqui.
+
+14
+00:02:13.500 --> 00:02:25.500
+E aqui é onde a gente consegue conferir os dois load balancers que foram criados. São dois load balancers internet-face.
+
+15
+00:02:25.700 --> 00:02:30.900
+Então, hoje, nesse momento, eles estão na rede pública.
+
+16
+00:02:31.560 --> 00:02:33.640
+Ou melhor, na subnet pública.
+
+17
+00:02:35.400 --> 00:02:36.960
+RR de round robin.
+
+18
+00:02:37.160 --> 00:02:40.380
+RR WTD, que é o round robin com peso.
+
+19
+00:02:42.200 --> 00:02:44.420
+E aqui a gente consegue conferir as regras.
+
+20
+00:02:47.500 --> 00:02:49.080
+Então, se eu entrar aqui nesse load balancer,
+
+21
+00:02:58.460 --> 00:03:09.400
+vocês podem ver que ele está apontando para um único target group e esse target group possui dois targets registrados, que são os nossos dois nós, que é o 1 e o 2
+
+22
+00:03:09.400 --> 00:03:25.700
+e se a gente voltar aqui na lista de load balancers e a gente pegar o nosso load balancer com dois pesos, dá para ver aqui o setup de forward com peso,
+
+23
+00:03:25.700 --> 00:03:33.920
+que está com peso 80 e 20, que corresponde a 80% e 20% do tráfego para o nó 1 e nó 2.
+
+24
+00:03:33.920 --> 00:03:45.760
+Agora vamos para o teste. Então aqui seguindo o nosso teste, acho que a primeira coisa que a gente vai fazer é utilizar o AWS CLI para a gente recuperar o
+
+25
+00:03:45.760 --> 00:03:57.820
+DNS name da nossa instância que está com o modelo RobinRobin. E aqui a gente extrai o DNS e aqui a
+
+26
+00:03:57.820 --> 00:04:02.020
+gente extrai só o título de referência e o endereço de IP correspondente a esse DNS.
+
+27
+00:04:01.820 --> 00:04:07.560
+correspondente a esse DNS.
+
+28
+00:04:10.220 --> 00:04:12.220
+Aqui está o DNS do load balancer e o CIP.
+
+29
+00:04:14.460 --> 00:04:16.360
+E aqui para a gente fazer só um pequeno teste de sanidade, talvez,
+
+30
+00:04:17.140 --> 00:04:18.500
+fazer uma requisição.
+
+31
+00:04:20.080 --> 00:04:22.580
+E aqui, quem respondeu nesse contexto aqui
+
+32
+00:04:22.580 --> 00:04:23.860
+foi o nó 2.
+
+33
+00:04:23.880 --> 00:04:28.780
+E aqui, quem respondeu nesse contexto aqui foi o nó 2.
+
+34
+00:04:34.420 --> 00:04:34.940
+Na sequência, para a gente demonstrar o comportamento do round robin,
+
+35
+00:04:36.440 --> 00:04:37.320
+a gente vai usar esse script aqui,
+
+36
+00:04:40.040 --> 00:04:40.720
+que ele vai pegar uma amostragem de 20 requisições,
+
+37
+00:04:45.220 --> 00:04:46.020
+utilizando o endereço do DNS que a gente pegou aqui nesses comandos anteriores.
+
+38
+00:04:47.320 --> 00:04:54.120
+E aqui ele vai fazer o quê? Ele vai, no caso aqui, ele vai extrair as tags HTML usando esse comando seed,
+
+39
+00:04:54.360 --> 00:04:56.420
+vai jogar isso para um arquivo de log,
+
+40
+00:04:57.380 --> 00:05:02.600
+a gente vai ordenar esse arquivo de log e a gente vai contar a distribuição de requisições
+
+41
+00:05:02.600 --> 00:05:07.120
+a partir desse teste.
+
+42
+00:05:16.120 --> 00:05:23.000
+Como vocês podem ver, as requisições foram distribuídas, 10 requisições para cada um dos nós.
+
+43
+00:05:23.000 --> 00:05:24.540
+10 requisições para cada um dos nós.
+
+44
+00:05:26.540 --> 00:05:27.240
+Seguindo no nosso laboratório aqui,
+
+45
+00:05:29.220 --> 00:05:29.300
+eu vou fazer a mesma coisa,
+
+46
+00:05:31.060 --> 00:05:34.260
+vou exportar aqui duas variáveis no nosso shell,
+
+47
+00:05:34.660 --> 00:05:36.940
+tanto com o DNS quanto o endereço de IP
+
+48
+00:05:36.940 --> 00:05:40.560
+do outro load balancer que está configurado com regras de peso.
+
+49
+00:05:55.740 --> 00:05:56.660
+Perfeito. Vamos fazer um teste aqui só para a gente entender se isso está funcionando.
+
+50
+00:06:03.600 --> 00:06:07.560
+Ótimo, quem respondeu aqui foi o nó número 1. E agora a gente vai fazer o mesmo teste de amostragem, coletando 20 requisições de amostragem
+
+51
+00:06:07.560 --> 00:06:10.340
+e depois ver no resultado final como ficou a distribuição.
+
+52
+00:06:21.540 --> 00:06:28.740
+Ótimo, então dá para ver aqui que ele já fez uma distribuição, ficou até que parecida, né? Vamos testar de novo.
+
+53
+00:06:35.700 --> 00:06:38.000
+Ah, para fazer esse teste...
+
+54
+00:06:40.000 --> 00:06:45.360
+Ótimo, deixa eu só fazer uma coisa. Eu vou deletar o resultado.
+
+55
+00:06:52.140 --> 00:06:55.660
+E aqui a gente executa de novo o teste.
+
+56
+00:07:02.780 --> 00:07:05.280
+É isso. Agora ficou um pouco melhor.
+
+57
+00:07:11.180 --> 00:07:11.440
+Então, agora você pode perceber que a distribuição ficou um pouco diferente.
+
+58
+00:07:19.060 --> 00:07:23.840
+Então, ele mandou 15 requisições, que hoje naquela configuração ele está com 80% das requisições para o nó 1. E para o nó 2, ele só mandou 5 requisições.
+
+59
+00:07:24.000 --> 00:07:26.000
+depois ele só mandou cinco requisições.
+
+60
+00:07:31.000 --> 00:07:31.140
+Bom, por final, vamos fazer o cleanup do nosso teste,
+
+61
+00:07:34.140 --> 00:07:36.340
+para a gente não ter tanta incorrência de custo.
+
+62
+00:07:43.000 --> 00:07:45.300
+Então, só executar aqui o comando de delete stack do CloudFormation.
+
+63
+00:07:46.860 --> 00:07:47.860
+Comando enviado.
+
+64
+00:07:56.480 --> 00:07:59.000
+E aí é só você acompanhar a deleção da stack pelo console da Amazon.
+

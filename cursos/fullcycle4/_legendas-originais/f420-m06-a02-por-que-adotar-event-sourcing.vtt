@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.020
+Agora que nós já entendemos o problema que o Event Sourcing resolve,
+
+2
+00:00:03.320 --> 00:00:05.920
+eu gostaria de trazer para vocês de uma forma mais direta,
+
+3
+00:00:05.940 --> 00:00:09.380
+objetiva, alguns cenários e alguns benefícios que
+
+4
+00:00:09.380 --> 00:00:11.760
+nós temos ao utilizar Event Sourcing.
+
+5
+00:00:12.180 --> 00:00:14.780
+Bom, o mais óbvio deles é a auditoria e análise.
+
+6
+00:00:14.840 --> 00:00:17.420
+Agora eu consigo entender o estado,
+
+7
+00:00:17.500 --> 00:00:21.400
+eu consigo restaurar o estado do sistema em qualquer ponto do tempo. Então,
+
+8
+00:00:21.420 --> 00:00:24.780
+se eu quiser saber o que aconteceu ontem com os meus agregados, beleza,
+
+9
+00:00:24.820 --> 00:00:28.880
+eu faço uma query lá no meu Event Sourcing, ou no meu Event Store, melhor dizendo,
+
+10
+00:00:29.660 --> 00:00:30.720
+para o dia de ontem,
+
+11
+00:00:30.760 --> 00:00:33.920
+e eu consigo então entender tudo o que aconteceu ontem com os meus agregados.
+
+12
+00:00:33.960 --> 00:00:37.520
+As informações não são perdidas, elas são totalmente rastreáveis.
+
+13
+00:00:38.160 --> 00:00:42.200
+Nós conseguimos resolver problemas em produção de uma forma mais fácil,
+
+14
+00:00:42.260 --> 00:00:45.140
+porque eu consigo copiar parte do meu Event Store para o
+
+15
+00:00:45.140 --> 00:00:47.800
+meu ambiente de testes e simular o que aconteceu.
+
+16
+00:00:48.280 --> 00:00:52.360
+Então hoje, nas nossas aplicações tradicionais que não utilizam Event Sourcing,
+
+17
+00:00:52.500 --> 00:00:58.360
+se eu tenho ali um determinado estado do sistema em que aconteceu um bug,
+
+18
+00:00:59.370 --> 00:01:03.710
+por motivo de bug, eu não entendo aquele snapshot do meu sistema,
+
+19
+00:01:03.930 --> 00:01:08.370
+é muito difícil eu refazer os passos do meu sistema,
+
+20
+00:01:08.510 --> 00:01:11.730
+eu refazer tudo o que aconteceu para chegar naquele estado.
+
+21
+00:01:11.950 --> 00:01:14.210
+Por quê? Porque as informações são perdidas.
+
+22
+00:01:14.230 --> 00:01:16.070
+Geralmente o que nós fazemos é logar,
+
+23
+00:01:16.210 --> 00:01:20.690
+nós temos ali nossas ferramentas de tracing, de logs, porém muitas vezes,
+
+24
+00:01:20.790 --> 00:01:24.150
+primeiro, é difícil, nós fazemos query,
+
+25
+00:01:24.390 --> 00:01:27.090
+nós entendemos tudo o que acontece a partir desses logs.
+
+26
+00:01:27.680 --> 00:01:29.260
+e às vezes nós não temos de fato todas
+
+27
+00:01:29.260 --> 00:01:32.620
+as informações necessárias para fazer esse rastreio.
+
+28
+00:01:32.680 --> 00:01:34.200
+Já com o Event Store, se não,
+
+29
+00:01:34.300 --> 00:01:39.780
+nós conseguimos simular tudo o que aconteceu em produção no nosso
+
+30
+00:01:39.780 --> 00:01:43.200
+ambiente de teste somente copiando uma parte do meu Event Store.
+
+31
+00:01:44.410 --> 00:01:49.630
+Nós conseguimos fazer simulações com eventos alternativos, então isso aqui é muito interessante.
+
+32
+00:01:50.010 --> 00:01:54.390
+Se o seu negócio se beneficia de simulações,
+
+33
+00:01:54.530 --> 00:01:56.870
+se nós temos geralmente essas perguntas assim,
+
+34
+00:01:57.370 --> 00:02:00.490
+E se tal coisa acontecesse ao invés disso?
+
+35
+00:02:00.790 --> 00:02:05.410
+Então, nós conseguimos simular essas alternativas de uma forma mais simples,
+
+36
+00:02:05.490 --> 00:02:06.990
+utilizando o Event Sourcing,
+
+37
+00:02:07.130 --> 00:02:10.890
+enquanto em outros sistemas que não utilizam esse padrão,
+
+38
+00:02:10.930 --> 00:02:13.870
+é praticamente impossível. Bem simples, então,
+
+39
+00:02:13.930 --> 00:02:18.670
+nós substituímos eventos por eventos alternativos e
+
+40
+00:02:18.670 --> 00:02:20.750
+verificamos qual é o resultado daquilo,
+
+41
+00:02:20.750 --> 00:02:23.190
+então adicionamos novos eventos e assim por diante.
+
+42
+00:02:24.080 --> 00:02:27.840
+Performance. Todas as nossas operações agora são append-only. Então,
+
+43
+00:02:27.860 --> 00:02:30.540
+antes nós tínhamos que atualizar registros,
+
+44
+00:02:30.640 --> 00:02:32.920
+nós tínhamos que excluir registros, agora não.
+
+45
+00:02:33.020 --> 00:02:38.100
+Agora eu simplesmente faço append de eventos. É muito mais eficiente.
+
+46
+00:02:38.580 --> 00:02:42.580
+Claro que as queries se tornam um pouquinho mais complexas,
+
+47
+00:02:42.600 --> 00:02:44.180
+mas geralmente não tanto,
+
+48
+00:02:44.280 --> 00:02:47.880
+porque eu falei para vocês de snapshot. Então, nós carregamos alguns eventos,
+
+49
+00:02:47.880 --> 00:02:51.740
+não todos, a partir daquele snapshot, reconstruímos o agregado.
+
+50
+00:02:52.190 --> 00:02:55.670
+E depois nós simplesmente fazemos o append dos eventos.
+
+51
+00:02:55.670 --> 00:02:59.290
+Isso costuma escalar muito melhor do que outras operações de update,
+
+52
+00:02:59.430 --> 00:03:01.370
+de exclusão e assim por diante.
+
+53
+00:03:01.930 --> 00:03:07.290
+E nós temos também a possibilidade de executar operações de undo e redo.
+
+54
+00:03:07.510 --> 00:03:08.930
+Undo é desfazimento,
+
+55
+00:03:08.930 --> 00:03:12.310
+então quando acontece alguma coisa no meu sistema e eu
+
+56
+00:03:12.310 --> 00:03:15.730
+quero permitir que o usuário desfaça aquela alteração,
+
+57
+00:03:15.730 --> 00:03:19.090
+é muito mais simples. Eu consigo fazer isso com Event Sourcing,
+
+58
+00:03:19.130 --> 00:03:20.550
+porque eu preciso somente ter ali
+
+59
+00:03:21.090 --> 00:03:23.430
+um evento que é o inverso daquilo que aconteceu.
+
+60
+00:03:23.770 --> 00:03:28.990
+É claro que isso vai exigir ali codificação e tudo mais, porém a minha arquitetura,
+
+61
+00:03:28.990 --> 00:03:30.470
+a estrutura do meu sistema,
+
+62
+00:03:30.530 --> 00:03:33.970
+os componentes do meu sistema me possibilitam realizar essas
+
+63
+00:03:33.970 --> 00:03:36.990
+operações de refazimento ou então de redo,
+
+64
+00:03:37.150 --> 00:03:38.690
+que é...
+
+65
+00:03:39.230 --> 00:03:43.030
+realizar novamente uma determinada operação, repetir aquela operação,
+
+66
+00:03:43.130 --> 00:03:49.130
+basta que eu copie os eventos que o usuário deseja que sejam refeitos e beleza,
+
+67
+00:03:49.270 --> 00:03:52.210
+eu consigo realizar essa operação de redo.
+
+68
+00:03:53.220 --> 00:03:56.880
+E por fim nós temos aqui também a facilidade para testarmos,
+
+69
+00:03:57.000 --> 00:03:59.980
+porque agora quando eu preciso testar um comando,
+
+70
+00:04:00.020 --> 00:04:05.900
+o que eu verifico se aquele comando foi bem-sucedido é o evento gerado.
+
+71
+00:04:05.980 --> 00:04:10.570
+Se o evento gerado é o evento que eu espero, quer dizer que o comando deu certo,
+
+72
+00:04:10.650 --> 00:04:14.850
+porque o evento agora é o resultado dos meus comandos.
+

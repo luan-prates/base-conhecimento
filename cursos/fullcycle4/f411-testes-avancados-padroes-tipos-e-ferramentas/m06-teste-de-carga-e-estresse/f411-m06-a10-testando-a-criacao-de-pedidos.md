@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Testes avançados: Padrões, tipos e ferramentas"
+modulo: "Teste de carga e estresse"
+aula: 10
+titulo: "Testando a criação de pedidos"
+duracao: "07:19"
+status: transcrita
+conteudo_id: 16061
+video_id: "1ad7891f-1866-4ddc-9bf1-af1c7da383b1"
+temas: []
+---
+
+# Testando a criação de pedidos
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Testes avançados: Padrões, tipos e ferramentas](../f411-testes-avancados-padroes-tipos-e-ferramentas.md) › [Teste de carga e estresse](f411-m06-teste-de-carga-e-estresse.md)
+
+← [Cenários](../m06-teste-de-carga-e-estresse/f411-m06-a09-cenarios.md) · [Visualização de métricas](../m06-teste-de-carga-e-estresse/f411-m06-a11-visualizacao-de-metricas.md) →
+
+## Transcrição
+
+**[00:00]** Pessoal, nós agora iremos testar o endpoint de criação de pedidos. E é por isso que eu criei aqui um novo arquivo JavaScript, no mesmo diretório do nosso arquivo de teste, que é o arquivo OrderGenerator, onde eu estou exportando uma função que gera pedidos aleatórios. Nós podemos customizar aqui a quantidade, por padrão nós geramos mil pedidos, e nós temos alguns métodos aqui, algumas funções que vão gerar strings aleatórias para nós criarmos o payload dos nossos pedidos. Então eu tomei o cuidado aqui de criar um CEP válido para nós não termos uma exceção e também de criar um estado que possui exatamente dois caracteres. Nós então retornamos essa lista e podemos utilizá-la aqui no nosso arquivo de testes. É claro que o ideal seria talvez você ter aí um arquivo JSON com essas informações um pouco mais realistas, com valores válidos, que às vezes você extrai aí de um banco de dados de produção, tomando cuidado, claro, com informações sensíveis, porém aqui para o nosso exemplo, eu acho que gerar esses valores aleatórios já nos atende, tá? Eu já fiz aqui o import da nossa função, generateRandomOrders, e agora eu vou fazer aqui a duplicação dessa lógica de payload, tá?
+
+**[01:12]** Porém, agora nós teremos um orders, nós vamos chamar aqui esse sharedArray de orders também, e aqui nós vamos chamar de customerIDs, tá? Só que nós não temos um problema aqui. E a mesma coisa também para o nome dessa constante, para ficar um pouco mais representativa e significativa. Nós agora vamos substituir essa lógica, agora eu vou simplesmente chamar Generate Random Orders e vou passar aqui 2000, só para nós customizarmos aquele valor. E vou colocar aqui Orders. Perfeito. Agora vamos ajustar aqui a nossa função default, porque agora nós não temos mais payload, nós temos customer IDs e customer IDs aqui também. Nós não teremos uma única função default, né? Nós, na verdade, não teremos uma função default. Nós vamos ter aqui uma função que eu vou chamar de getOrder.
+
+**[02:01]** Beleza? getOrder. E nós estamos testando aqui a obtenção do pedido e agora eu vou duplicar essa função e agora nós teremos um create order nós também recebemos aqui o data tá então todas as informações retornadas pelo setup são enviadas para cada uma dessas funções que nós estamos utilizando os nossos cenários nós precisamos do data, porque nós também precisamos do token de acesso para essa chamada. Porém, não só isso. Nós vamos precisar também de especificar um outro header, que é o header content type, application.json. Se nós não colocamos aqui, nós teremos um erro. Nós agora vamos especificar o nosso payload. Nós não queremos mais um id simplesmente. Nós queremos aqui o nosso payload, nós não queremos mais um id simplesmente, nós queremos aqui o nosso payload que vem de orders que é a constante que nós criamos então vamos especificar aqui agora nós não temos mais um get, nós vamos ter um post, perfeito não temos esse customer id aqui agora nós vamos passar o nosso payload porém esse payload precisa ser em formato de string, então nós vamos utilizar o json string file como segundo parâmetro, depois nós passamos, melhor dizendo, esses parâmetros adicionais e aqui nós temos os nossos cheques, tá?
+
+**[03:11]** O primeiro cheque é ok, nós queremos verificar que o status é igual a 200, o correto seria 201, porém a nossa aplicação está retornando 200, depois nós teremos aqui uma outra verificação, tá? Eu vou remover essa porque não faz mais sentido. Nós queremos verificar se a chamada a esse endpoint vai nos retornar o ID, um ID válido. E no caso nós podemos utilizar a função JSON que transforma o body da nossa resposta em formato JSON. Então nós queremos verificar se nós temos a propriedade ID. Basta nós colocarmos dessa forma, tá? Se esse id for 0 ou se essa chave não existir, se for nula, se for undefined, nós vamos retornar o que é chamado aqui em JavaScript de false e aí nós teremos o nosso check falhando, tá? Então, beleza.
+
+**[03:58]** Nós já temos aqui as nossas duas funções, porém nós precisamos especificar qual função é chamada em cada um dos nossos cenários. Para isso, basta nós utilizarmos aqui o exec exec e nós precisamos passar uma string e o string é exatamente o nome da função. Então, deixa eu colocar aqui o getOrder. Nesse primeiro cenário eu quero executar o getOrder. Já no segundo, eu quero executar o createOrder. Beleza? Nos demais eu vou colocar também o get order, tá? Mas você poderia utilizar a combinação que você quisesse aqui, criar mais cenários sem nenhuma restrição, certo? Então vamos executar agora. Deixa eu só ajustar aqui o tempo de duração da execução pra nós executarmos um pouquinho mais rápido. Eu vou remover o start time, dessa forma nós vamos começar esses dois cenários aqui de forma simultânea, aqui eu vou diminuir para 5 segundos e aqui eu vou diminuir para 10 segundos e beleza, deixa eu verificar aqui o tempo de duração, podemos diminuir aqui também, 5 segundos eu vou colocar meu target agora como 150 aqui ele vai executar somente por 10 segundos e o target também 50 e aqui nós teremos o nosso rank down de 5 segundos, o target também 50 e aqui nós teremos o nosso rank down de 5 segundos, o target sendo 0.
+
+**[05:08]** E eu acho que é isso, tá? Provavelmente os nossos testes vão funcionar agora, se eu não tiver feito nada de errado, vamos dar uma olhada aqui nesse resultado. Deixa eu só ajustar, beleza. Load test e agora K6 run load test, executando create orders, ele não executando, create orders. Ele não encontrou esse create orders aqui, porque nós criamos a função com o nome create order e não orders. Beleza. Agora deve vai dar certo. Bom, os nossos testes começaram a ser executados aqui. Observe que nós já estamos praticamente terminando o shared iterations. O cenário onde nós estamos acessando o create order demorou um pouquinho mais, o que é natural. Vamos aguardar mais alguns instantes para nós finalizarmos. Agora nós precisamos esperar aqui os 20 segundos.
+
+**[05:59]** Execução finalizada. Nós podemos observar aqui que todos os nossos cheques passaram, ou seja, a nossa aplicação conseguiu suportar toda a carga que nós estamos testando. E agora, o correto é nós, ou não correto, mas o recomendado é que a gente vá testando diferentes cenários, com diferentes configurações, para nós entendermos qual é o comportamento da nossa aplicação. Mas é claro que tudo isso deve ser baseado no comportamento dos nossos usuários, tá? Nós poderíamos, por exemplo, testar tanto o Create Order como o Get Order em uma única função, na função default, poderíamos colocar aqui sem nenhum problema, porém nós perderíamos um pouco do controle de quantos usuários vão chamar cada endpoint, então utilizando os cenários nós temos mais flexibilidade no controle dos nossos testes, tá?
+
+**[06:49]** Porém não tem um certo ou errado, tudo vai depender do que você deseja testar, de como você deseja testar e em última instância vai depender de como a sua aplicação é acessada pelos seus usuários, tá? Uma outra abordagem também seria criar um outro arquivo de testes específico somente para o Create Order, por exemplo. Mas aqui eu quero mostrar para vocês todas as possibilidades que nós temos, tá? Pelo menos a maioria delas. Beleza? Espero que você tenha gostado. Vejo você na nossa próxima aula.
+
+---
+
+← [Cenários](../m06-teste-de-carga-e-estresse/f411-m06-a09-cenarios.md) · [Visualização de métricas](../m06-teste-de-carga-e-estresse/f411-m06-a11-visualizacao-de-metricas.md) →

@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Nesta aula nós vamos ver o primeiro exemplo prático de Dead Letter Exchange.
+
+2
+00:00:04.420 --> 00:00:11.700
+Nós teremos uma fila que vai ser consumida por uma aplicação consumidora
+
+3
+00:00:11.700 --> 00:00:16.940
+e quando acontecer o NEC ou REJECT com o RQ e FALSE, tanto faz,
+
+4
+00:00:17.720 --> 00:00:24.360
+então essa mensagem será roteada para a Dead Letter Exchange que vai para a Dead Letter Queue.
+
+5
+00:00:27.000 --> 00:00:27.160
+roteada para a DeadLayerExchange que vai para a DeadLayerQueue.
+
+6
+00:00:31.540 --> 00:00:34.280
+Então, vamos aqui para o código. É como se a gente estivesse consertando o exemplo anterior do 12-consumer-manual-ec,
+
+7
+00:00:34.280 --> 00:00:35.580
+em que nós não
+
+8
+00:00:35.580 --> 00:00:37.780
+fizemos o tratamento de erro.
+
+9
+00:00:37.780 --> 00:00:42.420
+Então, é o mesmo arquivo, porém eu mudei o nome da fila e agora a publicação que
+
+10
+00:00:42.420 --> 00:00:47.120
+nós vamos fazer, ao contrário da aula que nós fizemos com o Manual
+
+11
+00:00:47.120 --> 00:00:53.480
+WEC, será feita diretamente na Exchange. A gente sempre sabe que é diretamente na Exchange, mas nós vamos
+
+12
+00:00:53.480 --> 00:01:00.840
+deixar isso, eu vou deixar isso aqui bem claro, vai ser na Exchange Direct do Reptime Q. A configuração com
+
+13
+00:01:00.840 --> 00:01:09.620
+Dead Layer funciona com qualquer outra Exchange. Então tem o NFA Kiwi, que vai receber ali as mensagens de novas vendas,
+
+14
+00:01:09.780 --> 00:01:12.220
+de uma aplicação de vendas que é a aplicação produtora,
+
+15
+00:01:12.560 --> 00:01:14.920
+que nós vamos consumir e gerar as nossas fiscais.
+
+16
+00:01:15.000 --> 00:01:16.980
+É só uma contextualização.
+
+17
+00:01:18.180 --> 00:01:20.740
+Ok, então é o mesmo exemplo daquela aula,
+
+18
+00:01:21.200 --> 00:01:25.800
+que recebe aqui a mensagem, verifica se a mensagem é nulo ou se o conteúdo é nulo,
+
+19
+00:01:25.880 --> 00:01:33.520
+e tem aquele erro lá, que se for maior que 5 o conteúdo, ele vai acabar mostrando aquela mensagem,
+
+20
+00:01:33.640 --> 00:01:38.680
+e aqui embaixo nós temos aquele, né, que tem que, vamos discutir daqui a pouco.
+
+21
+00:01:38.820 --> 00:01:39.200
+Beleza.
+
+22
+00:01:39.680 --> 00:01:44.000
+Nesse primeiro cenário em que é verificado se o conteúdo da mensagem é inválido,
+
+23
+00:01:44.080 --> 00:01:48.880
+que nós estamos usando apenas uma negação para verificar se ele não está vazio,
+
+24
+00:01:49.060 --> 00:01:52.220
+isso aqui já dispara
+
+25
+00:01:52.220 --> 00:01:58.300
+o dead letter, porque eu estou fazendo o reject falso.
+
+26
+00:01:59.040 --> 00:02:02.340
+Então, vamos ver isso funcionando?
+
+27
+00:02:03.140 --> 00:02:05.760
+Então, eu tenho a exchange e tenho a fila.
+
+28
+00:02:07.500 --> 00:02:11.320
+As próximas duas coisas que eu tenho que criar é o novo par.
+
+29
+00:02:11.840 --> 00:02:19.360
+Eu tenho que criar a exchange morta, nós criamos uma exchange separada para poder fazer isso.
+
+30
+00:02:19.960 --> 00:02:27.320
+Essa exchange pode ser reusada entre outras filas,
+
+31
+00:02:27.500 --> 00:02:31.200
+ela pode ter ligação com várias filas, como a MQDirect teria.
+
+32
+00:02:31.780 --> 00:02:34.420
+Então, ela aqui vai ser direct.
+
+33
+00:02:37.140 --> 00:02:42.120
+Também a exchange morta pode ter outro tipo,
+
+34
+00:02:42.120 --> 00:02:48.240
+não é porque a gente está publicando numa direct que a exchange morta tem que ser
+
+35
+00:02:48.240 --> 00:02:52.060
+direct. Isso depende de como você quer fazer o roteamento. Mas como nós vamos ter apenas
+
+36
+00:02:52.060 --> 00:02:56.320
+uma fila morta, então eu vou criar aqui essa dead letter
+
+37
+00:02:56.320 --> 00:02:58.420
+que eu vou criar aqui. Simples.
+
+38
+00:02:59.180 --> 00:03:01.960
+Igual a gente está criando aqui a fila normal.
+
+39
+00:03:03.880 --> 00:03:06.800
+Mas de onde que vem a configuração em si?
+
+40
+00:03:06.800 --> 00:03:09.960
+Ela vem aqui na fila principal.
+
+41
+00:03:09.960 --> 00:03:12.680
+Então, tem a configuração
+
+42
+00:03:12.680 --> 00:03:14.020
+that letter
+
+43
+00:03:14.020 --> 00:03:15.480
+exchange
+
+44
+00:03:15.480 --> 00:03:26.740
+e eu passo o mesmo nome da exchange aqui debaixo. Ok.
+
+45
+00:03:30.740 --> 00:03:35.620
+Como eu tenho que fazer o bind da exchange com a minha fila principal,
+
+46
+00:03:35.620 --> 00:03:39.220
+eu tenho que fazer o bind da exchange morta com a fila morta também.
+
+47
+00:03:39.920 --> 00:03:43.620
+Então nós vamos fazer aqui o bind da fila com a mkdirect,
+
+48
+00:03:44.380 --> 00:03:46.680
+aqui eu vou colocar a routingKey como order.
+
+49
+00:03:50.580 --> 00:03:55.880
+Aí tem que ter o bind também do par de dead letter.
+
+50
+00:03:55.880 --> 00:04:00.540
+E eu vou deixar como order.
+
+51
+00:04:02.220 --> 00:04:06.360
+Depois a gente vai entender exatamente isso aqui, eu volto
+
+52
+00:04:06.360 --> 00:04:08.240
+aqui mais tarde, mas
+
+53
+00:04:08.240 --> 00:04:09.340
+maravilha.
+
+54
+00:04:09.340 --> 00:04:14.440
+Então vamos executar o nosso exemplo.
+
+55
+00:04:14.440 --> 00:04:17.560
+Agora nós teremos aqui
+
+56
+00:04:17.560 --> 00:04:21.040
+a fila anterior que está lá com a mensagem
+
+57
+00:04:21.040 --> 00:04:23.000
+encalhada,
+
+58
+00:04:23.000 --> 00:04:34.500
+a fila de nfe, da nossa aplicação de NFE, e está aqui a DLX. A DLX não tem nenhuma configuração atípica.
+
+59
+00:04:34.500 --> 00:04:45.280
+É só a NFE que tem, está vendo esse DLX? Está um pouco pequeno, dá para ver aqui, está a feature habilitada, o x.letter.exchange
+
+60
+00:04:45.280 --> 00:04:51.860
+tem esse x aqui na frente, que é algo personalizado
+
+61
+00:04:51.860 --> 00:04:58.780
+quando você vê isso é o Reptium que usa bastante esse tipo de prefixo
+
+62
+00:04:58.780 --> 00:05:01.180
+então agora é muito simples
+
+63
+00:05:01.180 --> 00:05:08.000
+quando eu publicar na Exchange Direct...
+
+64
+00:05:12.700 --> 00:05:20.200
+Porque a routing key é um dos segredos aqui e eu não vou colocar nada no payload.
+
+65
+00:05:23.100 --> 00:05:24.100
+Vamos ver.
+
+66
+00:05:26.940 --> 00:05:28.780
+Demorou um pouquinho, mas apareceu.
+
+67
+00:05:30.160 --> 00:05:33.100
+Ela chegou na fila, mas acabou sendo publicada aqui.
+
+68
+00:05:34.700 --> 00:05:38.980
+E ao consultar essa mensagem,
+
+69
+00:05:40.500 --> 00:05:43.300
+ela não tem, ela tem zero bytes no payload,
+
+70
+00:05:43.660 --> 00:05:51.340
+porque não tem nada exatamente confirmando aqui o que nós fizemos.
+
+71
+00:05:51.560 --> 00:05:53.400
+Se é vazio, ele vai ser rejeitado.
+
+72
+00:05:53.400 --> 00:05:57.840
+E ela vem com uma série de propriedades.
+
+73
+00:06:15.620 --> 00:06:25.860
+aqui abaixo, XFirstDeathExchange, XFirstDeath outras coisas, é tudo em relação ao caminho que ela vai traçando ao longo do tempo de vida dessa mensagem, porque ela pode sair daqui, voltar de novo, ir para uma outra fila.
+
+74
+00:06:25.860 --> 00:06:36.560
+Então, por exemplo, esse XFirstDeathExchange, que é a primeira exchange que ela passou, que é o AMQ Direct.
+
+75
+00:06:37.380 --> 00:06:41.960
+Qual foi a primeira fila que ela passou? O XFirstDeathQI, NFQI.
+
+76
+00:06:42.500 --> 00:06:46.020
+Qual foi a razão dela ter, a primeira razão
+
+77
+00:06:46.020 --> 00:06:48.020
+dela ter caído na
+
+78
+00:06:48.020 --> 00:06:49.840
+deadlier? Ela foi rejeitada.
+
+79
+00:06:53.180 --> 00:06:53.700
+E aí tem
+
+80
+00:06:53.700 --> 00:06:56.360
+a primeira, o
+
+81
+00:06:56.360 --> 00:06:57.780
+x first e o x
+
+82
+00:06:57.780 --> 00:06:59.960
+last, que vão ser
+
+83
+00:06:59.960 --> 00:07:01.860
+iguais aqui porque ela só caiu uma vez.
+
+84
+00:07:02.400 --> 00:07:03.860
+Além disso, tem o x
+
+85
+00:07:03.860 --> 00:07:10.000
+death com o número de vezes que ela caiu aqui, nessa dead letter,
+
+86
+00:07:10.000 --> 00:07:27.540
+a iExchange de qual ela veio, a fila de qual ela veio, a razão, qual é a routing key, e aqui o tempo, isso aqui é envolvido se ela tivesse um tempo de duração,
+
+87
+00:07:27.640 --> 00:07:31.220
+dá para a gente poder depois ter uma métrica, que ela veio para cá,
+
+88
+00:07:31.320 --> 00:07:35.160
+mas ela tinha um tempo de duração ainda.
+
+89
+00:07:36.420 --> 00:07:41.560
+Então são muitas informações que quando a gente for consumir essa mensagem,
+
+90
+00:07:41.820 --> 00:07:48.200
+seja diretamente dessa fila ou reprogramar para vir para a NFE, nós podemos usar
+
+91
+00:07:48.200 --> 00:07:52.260
+para fazer
+
+92
+00:07:52.260 --> 00:07:54.260
+o processamento que a gente precisa.
+
+93
+00:07:55.560 --> 00:07:59.360
+Mas o segredo dela ter vindo para a fila foi justamente
+
+94
+00:07:59.360 --> 00:08:02.860
+a routing key, porque a mensagem é publicada
+
+95
+00:08:02.860 --> 00:08:06.740
+com a routing keyKeyOrder
+
+96
+00:08:06.740 --> 00:08:10.000
+através do amq direct.
+
+97
+00:08:10.000 --> 00:08:14.460
+Então, como eu não defini aqui uma configuração de dead letter
+
+98
+00:08:14.460 --> 00:08:17.060
+RoutingKey,
+
+99
+00:08:17.060 --> 00:08:20.140
+quando ela é negada
+
+100
+00:08:20.140 --> 00:08:22.240
+aqui, então
+
+101
+00:08:22.240 --> 00:08:27.540
+o RabbitMQ vai fazer um publish em dlx exchange
+
+102
+00:08:27.540 --> 00:08:33.040
+usando a routing key original.
+
+103
+00:08:34.580 --> 00:08:42.080
+Então, se a routing key é order, eu precisava ter aqui o bind da fila morta com a exchange morta,
+
+104
+00:08:42.160 --> 00:08:43.120
+também chamado order.
+
+105
+00:08:43.120 --> 00:08:45.540
+Se fosse outra coisa, ela ia bater na exchange, mas não ia chegar na fila. Então com o Exchange morta, também chamado order. Se fosse outra coisa,
+
+106
+00:08:45.540 --> 00:08:50.300
+ela ia bater na Exchange, mas não ia chegar na fila, então isso é importante.
+
+107
+00:08:50.300 --> 00:08:53.680
+Mas aqui na fila principal
+
+108
+00:08:53.680 --> 00:08:56.580
+nós podemos colocar o
+
+109
+00:08:56.580 --> 00:08:59.040
+dead letter routing key.
+
+110
+00:08:59.040 --> 00:09:02.720
+Então você pode colocar aqui xspto. Então quando ele vai publicar,
+
+111
+00:09:02.720 --> 00:09:08.000
+se tiver essa configuração, ele vai usar essa routing key ao invés da routing key original.
+
+112
+00:09:08.560 --> 00:09:11.660
+Agora, se eu passar uma configuração como essa aqui
+
+113
+00:09:11.660 --> 00:09:15.940
+ele vai dar um erro de acessão como nós já vimos aqui
+
+114
+00:09:15.940 --> 00:09:20.140
+no curso, aquele precondition failed, porque a fila
+
+115
+00:09:20.140 --> 00:09:24.020
+ela é imutável. Se eu precisar fazer essas configurações aqui, eu vou ter
+
+116
+00:09:24.020 --> 00:09:28.040
+que reconstruir essa fila, vou ter que copiar essas mensagens
+
+117
+00:09:28.040 --> 00:09:31.820
+para outro lugar. Não é o momento da gente pensar nisso
+
+118
+00:09:31.820 --> 00:09:35.960
+agora. Então, por isso que também definir essas
+
+119
+00:09:35.960 --> 00:09:39.580
+informações, pensar muito bem antes de definir
+
+120
+00:09:39.580 --> 00:09:43.840
+é importante. Mas, simples assim,
+
+121
+00:09:43.940 --> 00:09:50.060
+não tem que fazer nada a não ser negar a mensagem e ela está aqui para ser consumida.
+

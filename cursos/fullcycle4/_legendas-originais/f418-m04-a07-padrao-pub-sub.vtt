@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Ao longo do curso, nós já falamos do padrão Pub-Sub.
+
+2
+00:00:03.540 --> 00:00:06.140
+Muitas vezes, eu quero deixar bem claro essas questões,
+
+3
+00:00:06.320 --> 00:00:10.760
+porque a gente vai falando sobre fila, comunicação assíncrona, Pub-Sub,
+
+4
+00:00:10.880 --> 00:00:13.880
+parece que tudo está misturado, eles estão relacionados,
+
+5
+00:00:14.580 --> 00:00:18.580
+mas cada um tem a sua definição e tem as suas devidas diferenças.
+
+6
+00:00:18.720 --> 00:00:27.980
+Nós já vimos que fila carrega o DNA de comunicação assíncrona, mas fila é uma estrutura de dados justamente que está incorporando esse conceito,
+
+7
+00:00:28.140 --> 00:00:31.620
+mas nós podemos trabalhar com filas sem ter comunicação assíncrona.
+
+8
+00:00:31.900 --> 00:00:33.860
+Então vamos falar sobre o PubSub.
+
+9
+00:00:35.620 --> 00:00:49.120
+Nesse cenário, nós vamos trabalhar com comunicação assíncrona, então eu quero que um produtor de uma mensagem publique uma mensagem para consumidores interessados.
+
+10
+00:00:49.260 --> 00:00:51.880
+Eu posso ter vários consumidores interessados.
+
+11
+00:00:54.040 --> 00:00:59.900
+Então no caso do ReptMQ vai acabar indo para uma Exchange, da Exchange vai para a fila,
+
+12
+00:00:59.980 --> 00:01:05.360
+mas essa mensagem, uma cópia dela, pode ser publicada em várias filas,
+
+13
+00:01:05.900 --> 00:01:10.720
+permitindo que vários consumidores diferentes, é muito importante a gente entender isso,
+
+14
+00:01:11.480 --> 00:01:16.680
+uma fila pode ter vários consumidores.
+
+15
+00:01:18.300 --> 00:01:24.020
+Às vezes eu estou consumindo aqui a mensagem na minha aplicação de NFE,
+
+16
+00:01:24.180 --> 00:01:25.640
+então eu posso ter vários consumidores da minha aplicação de NFE.
+
+17
+00:01:28.160 --> 00:01:32.180
+Então, eu posso ter vários consumidores da minha aplicação de NFE para fazer o processamento. Agora, se essa mensagem precisa ir
+
+18
+00:01:32.180 --> 00:01:36.520
+para uma outra aplicação, então é necessário
+
+19
+00:01:36.520 --> 00:01:40.420
+fazer uma cópia dessa mensagem para N filas que estão
+
+20
+00:01:40.420 --> 00:01:44.420
+interessadas. Então, essa outra aplicação dessa fila
+
+21
+00:01:44.420 --> 00:01:48.720
+aqui pode ter N consumidores, quanto seja necessário.
+
+22
+00:01:49.580 --> 00:01:57.140
+Se tiver outra fila, o mesmo sistema. Então, o PubSub incorpora totalmente o DNA de uma comunicação assíncrona
+
+23
+00:01:57.140 --> 00:02:05.200
+e permite que todo mundo se inscreva, a gente está falando tópico, num assunto,
+
+24
+00:02:09.560 --> 00:02:10.720
+para que ela receba aquela notificação daquela mensagem.
+
+25
+00:02:13.140 --> 00:02:13.740
+O RabbitMQ organiza as coisas dessa forma.
+
+26
+00:02:17.120 --> 00:02:17.200
+Outras aplicações vão organizar de outra forma,
+
+27
+00:02:18.820 --> 00:02:19.460
+mas o ponto é que eu tenho que ter, então,
+
+28
+00:02:22.560 --> 00:02:23.940
+desacoplamento entre produtor e os consumidores,
+
+29
+00:02:27.240 --> 00:02:27.360
+eles vão ter seu ciclo de vida totalmente diferente,
+
+30
+00:02:33.500 --> 00:02:34.880
+podem ser linguagens totalmente diferentes, vão ter seus requisitos de hardware totalmente diferentes uns dos outros.
+
+31
+00:02:42.880 --> 00:02:42.920
+Aí eu tenho resiliência, porque se eles não tiverem de pé a ferramenta,
+
+32
+00:02:45.700 --> 00:02:45.980
+eu vou ter uma ferramenta intermediária, isso é muito importante.
+
+33
+00:02:48.280 --> 00:02:53.660
+No caso de uma comunicação assíncrona que o PubSub está incorporando, eu vou ter um intermediário que vai fazer
+
+34
+00:02:53.660 --> 00:02:57.580
+essa comunicação. Eu só vou ter essa independência se eu tiver
+
+35
+00:02:57.580 --> 00:03:01.820
+um broker aqui no meio. Se não, eu não consigo ter essa comunicação
+
+36
+00:03:01.820 --> 00:03:08.500
+assíncrona. Então, ele que vai fazer a entrega das mensagens a todos os interessados.
+
+37
+00:03:08.580 --> 00:03:11.940
+Eu posso ter, então, 100 mil filas interessadas.
+
+38
+00:03:12.140 --> 00:03:15.300
+Eu vou publicar essa mensagem e ele vai fazer a cópia para todo mundo.
+
+39
+00:03:15.380 --> 00:03:17.720
+Nós vamos ver isso aqui no curso ainda,
+
+40
+00:03:18.640 --> 00:03:24.580
+mas eu vou fazer aqui uma configuração breve e já é legal já vermos como que funciona isso.
+
+41
+00:03:29.540 --> 00:03:37.400
+breve e já é legal já vermos como funciona isso. Então aqui no ReptMQ eu limpei as minhas duas filas mostrando como funciona isso. Você pode vir aqui em cada fila e fazer um purgeMessages, ele faz a
+
+42
+00:03:37.400 --> 00:03:49.800
+limpeza da fila, uma operação perigosa, porque você perde todas as suas mensagens. Eu fiz no hello e no products. Nós podemos usar aqui uma exchange, que é a Exchange Fanout.
+
+43
+00:03:49.800 --> 00:03:54.720
+Nós já aprendemos isso aqui no curso, que ela,
+
+44
+00:03:54.720 --> 00:03:59.960
+uma vez ligada com as filas, replica para todo mundo.
+
+45
+00:03:59.960 --> 00:04:06.480
+Então nós vamos fazer aqui um bind.
+
+46
+00:04:06.480 --> 00:04:10.460
+Aqui em binds
+
+47
+00:04:10.460 --> 00:04:13.640
+eu vou fazer um bind com a amq
+
+48
+00:04:13.640 --> 00:04:15.360
+fanout
+
+49
+00:04:15.360 --> 00:04:19.280
+routing key vazia, pronto.
+
+50
+00:04:19.280 --> 00:04:23.280
+Venho na de produto,
+
+51
+00:04:23.280 --> 00:04:24.780
+coloco
+
+52
+00:04:24.780 --> 00:04:27.660
+a amq fanout
+
+53
+00:04:27.660 --> 00:04:32.240
+e bind. Então está descrito aqui o meu bind.
+
+54
+00:04:34.340 --> 00:04:36.720
+Aí agora no nosso projeto, eu dupliquei
+
+55
+00:04:36.720 --> 00:04:40.760
+o exemplo anterior, no produtor nós publicamos
+
+56
+00:04:40.760 --> 00:04:44.300
+10 mil mensagens, ele vai executar aqui o produtor e etc.
+
+57
+00:04:45.440 --> 00:04:47.500
+Então a minha publicação agora é diferente.
+
+58
+00:04:51.080 --> 00:04:53.640
+Eu vou tirar esse queue que eu não preciso mais dele.
+
+59
+00:04:55.200 --> 00:05:01.600
+O assert queue também não, porque eu já tenho a fila existente lá,
+
+60
+00:05:01.600 --> 00:05:07.220
+apesar que eu acho que... é, vamos colocar pelo menos essa fila aqui, né?
+
+61
+00:05:07.720 --> 00:05:13.000
+Seria interessante, na verdade, que a gente tivesse aqui um hello,
+
+62
+00:05:15.000 --> 00:05:17.980
+kiwi hello,
+
+63
+00:05:17.980 --> 00:05:23.680
+e kiwi products.
+
+64
+00:05:32.960 --> 00:05:46.420
+e que o produtos eu posso fazer aqui a sessão para as duas para garantir que elas estejam criadas né aí tem a questão do bairro de bairro tem que ser feito na interface do RabbitMQ Management
+
+65
+00:05:46.420 --> 00:05:50.280
+com a Exchange Fanout.
+
+66
+00:05:50.360 --> 00:05:52.480
+Tem como fazer isso via código, mas eu não vou fazer no momento.
+
+67
+00:05:53.320 --> 00:05:54.540
+Tem as 10 mil
+
+68
+00:05:54.540 --> 00:05:56.560
+mensagens. A hora de publicar, não vou publicar
+
+69
+00:05:56.560 --> 00:05:57.740
+diretamente na fila.
+
+70
+00:05:58.160 --> 00:06:00.160
+Eu publico na
+
+71
+00:06:00.160 --> 00:06:02.160
+Exchange e a Exchange replica.
+
+72
+00:06:02.160 --> 00:06:04.140
+Então, olha só, eu estou publicando
+
+73
+00:06:04.140 --> 00:06:05.600
+e ele faz o... quem está inscrito na Exchange vai receber Exchange replica. Então, olha só, eu estou publicando, ele faz o...
+
+74
+00:06:05.600 --> 00:06:07.380
+quem está inscrito
+
+75
+00:06:07.380 --> 00:06:09.900
+na Exchange vai receber as mensagens.
+
+76
+00:06:09.900 --> 00:06:12.180
+Então eu coloco aqui publish
+
+77
+00:06:12.180 --> 00:06:14.060
+com amq
+
+78
+00:06:14.060 --> 00:06:15.420
+fanout
+
+79
+00:06:15.420 --> 00:06:18.560
+routing key vazia, como nós colocamos lá,
+
+80
+00:06:18.560 --> 00:06:20.780
+mais a mensagem. Então não mudou
+
+81
+00:06:20.780 --> 00:06:24.060
+muita coisa, só mudou esse trecho aqui.
+
+82
+00:06:24.060 --> 00:06:27.860
+Aí agora eu faço o meu npm node mon apontando para o meu producer.
+
+83
+00:06:30.520 --> 00:06:30.880
+Ok.
+
+84
+00:06:31.960 --> 00:06:35.680
+Agora nós vamos ter que ver aqui a mensagem duplicada
+
+85
+00:06:35.680 --> 00:06:38.000
+nos dois.
+
+86
+00:06:39.780 --> 00:06:41.300
+Veio aqui os 10 mil.
+
+87
+00:06:44.620 --> 00:06:46.300
+Aqui eu perdi o meu...
+
+88
+00:06:46.300 --> 00:06:50.540
+Aqui eu perdi o meu bind aqui, né?
+
+89
+00:06:51.120 --> 00:06:53.080
+Então, vou criar novamente.
+
+90
+00:07:03.520 --> 00:07:04.860
+E vou publicar.
+
+91
+00:07:04.860 --> 00:07:07.620
+e vou publicar.
+
+92
+00:07:10.220 --> 00:07:10.700
+Agora uma vai ter 10 mil até 20.
+
+93
+00:07:16.240 --> 00:07:20.300
+Acho que eu tinha feito alguma configuração com o hello aqui, que eu não cliquei em bind corretamente.
+
+94
+00:07:21.060 --> 00:07:25.600
+Mas se eu tiver aqui milhares de filas, todas as mensagens são duplicadas.
+
+95
+00:07:25.780 --> 00:07:27.460
+Então, isso é o PubSub.
+
+96
+00:07:28.620 --> 00:07:30.680
+Todo mundo que se inscreveu recebe a notificação.
+
+97
+00:07:30.840 --> 00:07:33.820
+O WebChame aqui permite esse roteamento, essa duplicação.
+
+98
+00:07:34.960 --> 00:07:38.760
+No roteamento, eu posso redirecionar a mensagem só para algum lugar.
+
+99
+00:07:38.760 --> 00:07:44.660
+A duplicação pode estar relacionada com o roteamento.
+
+100
+00:07:44.760 --> 00:07:46.440
+Estou roteando para várias filas.
+
+101
+00:07:46.580 --> 00:07:50.140
+Então, ele vai duplicar essa mensagem para várias filas.
+
+102
+00:07:50.260 --> 00:07:56.240
+Então, nós estamos incorporando comunicação assíncrona nisso.
+
+103
+00:07:56.520 --> 00:07:59.480
+Não tem como trabalhar com PubSub sem comunicação assíncrona.
+
+104
+00:07:59.480 --> 00:08:04.920
+E ainda filas, porque eu posso trabalhar com PubSub sem ter filas.
+
+105
+00:08:04.900 --> 00:08:06.080
+E ainda filas, porque eu posso trabalhar com PubSub sem ter filas.
+
+106
+00:08:14.840 --> 00:08:15.740
+Eu posso justamente passar aqui para o meu consumidor sem ter esse sistema de armazenamento em filas aqui.
+
+107
+00:08:18.300 --> 00:08:19.380
+Posso usar outras abordagens.
+
+108
+00:08:21.180 --> 00:08:26.780
+A fila é um modo de trabalhar. Então tudo isso já explode em nossa cabeça, esclarece muito bem.
+
+109
+00:08:27.200 --> 00:08:29.840
+Nós temos vários conceitos sendo utilizados aqui.
+
+110
+00:08:29.840 --> 00:08:38.040
+Isso vai fazer agora você pesquisar as coisas de uma forma melhor e conversar, ver tecnologia nesse ponto aqui de uma outra forma.
+

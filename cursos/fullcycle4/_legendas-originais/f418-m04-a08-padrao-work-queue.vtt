@@ -1,0 +1,694 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.480
+Nesta aula nós vamos falar de outro padrão que é muito comum, talvez você já tenha até implementado de alguma outra forma,
+
+2
+00:00:06.480 --> 00:00:08.080
+eu já ouvi falar que é o WorkQueue.
+
+3
+00:00:08.500 --> 00:00:17.900
+Ele vai implementar o que nós já estamos falando na última aula, então ele vai implementar comunicação assíncrona e o padrão Queue.
+
+4
+00:00:18.760 --> 00:00:25.080
+A ideia é ter uma fila de trabalho para processar algo que demanda mais tempo,
+
+5
+00:00:25.800 --> 00:00:31.060
+você precisa de uma capacidade de processamento maior.
+
+6
+00:00:31.540 --> 00:00:37.080
+Pode ser relatórios, envios de e-mail, algo que às vezes pode falhar e você tem que retentar de novo.
+
+7
+00:00:37.540 --> 00:00:40.100
+Então, uma fila de trabalho permite que você tenha resiliência,
+
+8
+00:00:40.100 --> 00:00:45.980
+você processa e depois desafogue o seu produtor, que pode ser até uma aplicação web.
+
+9
+00:00:46.620 --> 00:00:50.440
+Diferente de um PubSub em que ele replica a mensagem para várias filas,
+
+10
+00:00:50.520 --> 00:00:54.140
+quando eu estou falando de um padrão WorkKey, estou falando de uma fila
+
+11
+00:00:54.140 --> 00:01:01.260
+que vai ter múltiplos consumidores e cada consumidor recebe apenas uma única mensagem.
+
+12
+00:01:02.540 --> 00:01:06.180
+Eles não recebem, esses dois aqui não recebem a mesma mensagem,
+
+13
+00:01:06.320 --> 00:01:10.640
+cada um vai pegando uma mensagem aqui da fila para processar aquele trabalho ali,
+
+14
+00:01:10.640 --> 00:01:13.940
+seja gerar um relatório ou qualquer outra coisa, no caso de gerar um relatório,
+
+15
+00:01:14.360 --> 00:01:20.020
+a gente teria lá um SQL e outras coisas, poderia ler disco e algo assim.
+
+16
+00:01:21.320 --> 00:01:26.640
+Então, o que a gente já fez anteriormente, que publicou na fila, tem os consumidores
+
+17
+00:01:26.640 --> 00:01:30.440
+agora, é interessante pensar que nesse contexto
+
+18
+00:01:30.440 --> 00:01:34.680
+nós podemos ter o PubSub
+
+19
+00:01:34.680 --> 00:01:38.100
+trabalhando com o WorkQueue
+
+20
+00:01:38.100 --> 00:01:41.700
+esses formatos, às vezes eu posso utilizar mais de um padrão
+
+21
+00:01:41.700 --> 00:01:44.380
+porque se eu estou utilizando o PubSub
+
+22
+00:01:44.380 --> 00:02:04.560
+então eu tenho publicadores e subscribers essa mensagem é copiada para várias filas, mas naquele contexto da fila em si, eu posso usar a fila de trabalho com múltiplos consumidores recebendo cada uma uma mensagem sem estar duplicada para aquele contexto daquela fila e eles vão fazendo o processamento.
+
+23
+00:02:04.560 --> 00:02:05.340
+para aquele contexto, aquela fila, e eles vão fazendo o processamento.
+
+24
+00:02:11.820 --> 00:02:12.500
+Então, vamos ter um laboratório aqui agora, vamos ver um laboratório bem legal que eu preparei,
+
+25
+00:02:17.840 --> 00:02:19.940
+que é esse 06 Work Queue. Então, eu tenho um producer e um consumer.
+
+26
+00:02:25.180 --> 00:02:28.440
+Eu vou chegar aqui no meu terminal, eu vou levantar dois consumidores. Com esse work queue eu posso ter apenas...
+
+27
+00:02:28.440 --> 00:02:30.800
+Isso depende do que você está fazendo, né?
+
+28
+00:02:30.800 --> 00:02:37.700
+Se você quer processar as mensagens em ordem, aí você vai ter um consumidor só nesse caso.
+
+29
+00:02:37.700 --> 00:02:41.920
+Você não tem garantia da ordem de processamento.
+
+30
+00:02:42.860 --> 00:02:44.260
+Você teria que ter apenas um só.
+
+31
+00:02:45.140 --> 00:02:47.860
+Aqui eu consigo ter um throughput melhor,
+
+32
+00:02:47.980 --> 00:02:49.940
+porque eu tenho dois caras processando ao mesmo tempo.
+
+33
+00:02:50.040 --> 00:02:52.000
+Então, eu tenho o conceito de worker.
+
+34
+00:02:52.620 --> 00:02:57.600
+O worker é justamente o trabalhador, o consumidor que vai receber essa mensagem.
+
+35
+00:02:58.120 --> 00:02:59.660
+Então, os dois já estão aguardando.
+
+36
+00:02:59.660 --> 00:03:05.380
+Agora, dentro do VS Code, eu vou rodar comando de produtos.
+
+37
+00:03:06.020 --> 00:03:10.240
+Então, ele vai gerar 50 tarefas, ele tem um delay de 500 milissegundos,
+
+38
+00:03:10.840 --> 00:03:13.820
+e cada um aqui vai processar num tempo.
+
+39
+00:03:13.940 --> 00:03:18.260
+Então, toda vez que ele mostrar tarefa concluída, aí que ele vai pegar a próxima.
+
+40
+00:03:19.160 --> 00:03:22.720
+E ele tem um delayzinho, eu preparei um código para poder mostrar esse formato.
+
+41
+00:03:22.840 --> 00:03:27.080
+Ele tem um tempinho até mostrar o tarefa concluída, que é interessante.
+
+42
+00:03:27.300 --> 00:03:28.560
+Então, ele vai processando aqui.
+
+43
+00:03:29.440 --> 00:03:31.640
+A fila, essa é o work queueing.
+
+44
+00:03:32.080 --> 00:03:33.320
+Então, olha que legal.
+
+45
+00:03:33.880 --> 00:03:40.280
+Nós já tivemos aqui as 50 tarefas enviadas.
+
+46
+00:03:41.700 --> 00:03:57.340
+Ele já processou aqui, acho que eu tinha executado antes, já processou 40, ele ainda tem 38 disponíveis e esse unneeded é sempre 2, porque eu preparei um balanceamento entre esses consumidores.
+
+47
+00:03:57.340 --> 00:04:07.620
+Isso aqui é um conceito importante também desse princípio, nós queremos que esses consumidores tenham um balanceamento de carga para um não ficar sobrecarregado.
+
+48
+00:04:08.080 --> 00:04:12.340
+Então, eu fiz com que apenas eles peguem uma mensagem
+
+49
+00:04:12.340 --> 00:04:16.080
+por vez. Então, esse aqui vai pegar uma e esse aqui também vai pegar uma.
+
+50
+00:04:16.080 --> 00:04:20.140
+Aí ele processa e o outro também processa. O RabbitMQ
+
+51
+00:04:20.140 --> 00:04:23.860
+envia mais uma. O RabbitMQ envia mais uma.
+
+52
+00:04:23.980 --> 00:04:26.260
+Assim a gente garante esse balanceamento,
+
+53
+00:04:26.360 --> 00:04:28.100
+porque tem um modo pre-fet que nós
+
+54
+00:04:28.100 --> 00:04:30.140
+vamos conversar depois, mas nós
+
+55
+00:04:30.140 --> 00:04:32.200
+já estamos entendendo, o AppChameQ
+
+56
+00:04:32.200 --> 00:04:34.060
+pode já enviar um bloco
+
+57
+00:04:34.060 --> 00:04:36.280
+de um batch de mensagens.
+
+58
+00:04:37.280 --> 00:04:38.060
+Dessa forma,
+
+59
+00:04:38.240 --> 00:04:40.100
+se algum consumidor aqui ficar lento,
+
+60
+00:04:40.760 --> 00:04:42.120
+então ele fica com aquelas mensagens
+
+61
+00:04:42.120 --> 00:04:48.820
+lá bloqueadas, o outro consumidor não tem acesso. Ele continua processando as outras, mas eu vou ter uma leva ali que vai ficar parada.
+
+62
+00:04:49.440 --> 00:04:53.100
+Então, de um em um, eu não vou ter um throughput alto,
+
+63
+00:04:53.540 --> 00:04:56.360
+mas também eu não corro o risco de ter lentidão.
+
+64
+00:04:56.480 --> 00:05:01.380
+Aí você vai fazer esse balanceamento conforme a sua necessidade.
+
+65
+00:05:01.520 --> 00:05:06.420
+Essa aqui é a forma mais simples, mas aí você pode adicionar esse prefet
+
+66
+00:05:06.420 --> 00:05:08.820
+conforme você quiser para poder aumentar esse throughput.
+
+67
+00:05:09.880 --> 00:05:12.240
+Vamos dar uma olhada como que eles estão aqui.
+
+68
+00:05:12.380 --> 00:05:17.120
+Eles estão processando 20 e poucas tarefas já.
+
+69
+00:05:24.920 --> 00:05:30.000
+E aqui o valor é sempre 2 justamente porque eles pegam apenas uma por vez,
+
+70
+00:05:30.640 --> 00:05:35.840
+então esse valor aqui nunca vai mudar, porque quando eles terminam de processar,
+
+71
+00:05:36.540 --> 00:05:40.100
+eles vão lá e enviam o comando para o ReptMQ do acknowledgement,
+
+72
+00:05:41.160 --> 00:05:46.500
+e aí o ReptMQ envia mais 2, então não dá nem tempo de ver aqui esse valor modificando.
+
+73
+00:05:46.580 --> 00:05:49.420
+O Reptium que vai sempre enviar duas, então aqui fica sempre duas.
+
+74
+00:05:49.600 --> 00:05:54.980
+Mudaria se um consumidor parasse, se eu chegar aqui e quebrar esse consumidor,
+
+75
+00:05:55.500 --> 00:05:59.440
+a gente vai ver que esse valor agora vai ser de um.
+
+76
+00:06:00.500 --> 00:06:01.320
+Daqui a pouco ele vai mudar.
+
+77
+00:06:02.600 --> 00:06:05.880
+Se eu subo o consumidor, o outro consumidor novamente,
+
+78
+00:06:06.660 --> 00:06:13.060
+agora vão ser sempre duas mensagens que vão estar presas lá para os consumidores poderem processar.
+
+79
+00:06:13.060 --> 00:06:17.340
+Daqui a pouco ele vai colocar aqui novamente.
+
+80
+00:06:17.900 --> 00:06:19.740
+Eu acredito que eu tenha mensagens ainda, né?
+
+81
+00:06:19.840 --> 00:06:21.160
+Serem processadas, tem.
+
+82
+00:06:22.100 --> 00:06:23.900
+Ele não atualizou aqui, agora pronto.
+
+83
+00:06:24.760 --> 00:06:28.000
+Como que está o código aqui para fazer esse processamento? Então,
+
+84
+00:06:28.000 --> 00:06:32.000
+é o mesmo princípio que nós estávamos utilizando antes, eu apenas criei aqui
+
+85
+00:06:32.000 --> 00:06:36.000
+um work queue que vai
+
+86
+00:06:36.000 --> 00:06:40.000
+mandar as 50 mensagens. Tem delay
+
+87
+00:06:40.000 --> 00:06:44.000
+para cada mensagem, eu coloquei um sleep aqui usando o
+
+88
+00:06:44.000 --> 00:06:46.260
+JavaScript com setTimeout e a promessa,
+
+89
+00:06:46.500 --> 00:06:50.400
+então ele vai processar a cada 500 milissegundos para ele não fazer tudo de uma vez,
+
+90
+00:06:50.540 --> 00:06:53.460
+que seria mais ou menos assim que a gente receberia as tarefas,
+
+91
+00:06:53.460 --> 00:06:56.320
+os usuários vão fazendo lá as operações do sistema,
+
+92
+00:06:56.520 --> 00:07:02.440
+a gente vai recebendo, talvez muitas acabam se recebendo ali quase que junto,
+
+93
+00:07:02.560 --> 00:07:03.740
+mas tem esse tempinho aí.
+
+94
+00:07:04.460 --> 00:07:07.900
+Então, nós vamos ter essa tarefa com índice,
+
+95
+00:07:08.440 --> 00:07:11.940
+que ele vai publicando 1, 2, 3, 4, 5, e o número de pontos com
+
+96
+00:07:11.940 --> 00:07:15.800
+repeat para dar esse efeito bacana como que ficou aqui.
+
+97
+00:07:15.800 --> 00:07:19.920
+Então, essa mensagem tarefa índice com os pontos é a tarefa
+
+98
+00:07:19.920 --> 00:07:25.880
+que é publicada. Então, mostra tarefa enviada. Aqui abaixo, depois que tudo isso aqui termina, depois de
+
+99
+00:07:25.880 --> 00:07:28.400
+500 milissegundos ainda, ele fecha a conexão
+
+100
+00:07:28.400 --> 00:07:29.400
+e fecha o processo
+
+101
+00:07:29.400 --> 00:07:32.020
+como nós tínhamos programado. Aí chama
+
+102
+00:07:32.020 --> 00:07:33.340
+aqui o SendTask, que é
+
+103
+00:07:33.340 --> 00:07:36.120
+a nossa produção. Já no consumidor
+
+104
+00:07:36.120 --> 00:07:36.980
+é o mesmo sistema.
+
+105
+00:07:38.720 --> 00:07:40.160
+Cria a conexão, cria o canal.
+
+106
+00:07:40.840 --> 00:07:41.780
+Vamos consumir
+
+107
+00:07:41.780 --> 00:07:43.080
+do WorkQueue.
+
+108
+00:07:43.800 --> 00:07:47.840
+Aí aqui que está o segredo de pegar apenas uma mensagem.
+
+109
+00:07:48.060 --> 00:07:49.300
+Compra efeito igual a 1.
+
+110
+00:07:49.400 --> 00:07:51.480
+Porque se eu não configuro isso aqui, o padrão é 0.
+
+111
+00:07:52.060 --> 00:07:53.840
+Nós vamos ver isso depois com mais calma.
+
+112
+00:07:54.000 --> 00:07:55.380
+Nós já estamos aprendendo.
+
+113
+00:07:55.960 --> 00:07:56.860
+Então não há limite.
+
+114
+00:07:57.200 --> 00:07:58.500
+O Web Team Queue vai enviando.
+
+115
+00:07:59.780 --> 00:08:03.300
+Para os consumidores, às vezes um consumidor pode ficar sobrecarregado.
+
+116
+00:08:04.200 --> 00:08:04.980
+Às vezes não.
+
+117
+00:08:06.160 --> 00:08:07.440
+É por isso que você tem que entender a sua tarefa.
+
+118
+00:08:08.060 --> 00:08:09.220
+Aí ele vai mostrar aí tarefa
+
+119
+00:08:09.220 --> 00:08:12.340
+worker aguardando
+
+120
+00:08:12.340 --> 00:08:14.340
+a tarefa, toda vez que eu salvo, né, um detalhe
+
+121
+00:08:14.340 --> 00:08:16.640
+importante que ele vai reiniciar
+
+122
+00:08:16.640 --> 00:08:18.160
+aqui os consumidores e
+
+123
+00:08:18.160 --> 00:08:20.360
+o producer,
+
+124
+00:08:20.520 --> 00:08:22.300
+por isso que toda hora ele vai ficar
+
+125
+00:08:22.300 --> 00:08:23.640
+acrescentando aqui as tarefas.
+
+126
+00:08:23.960 --> 00:08:27.860
+Ele já tem mais tarefas para serem processadas.
+
+127
+00:08:29.120 --> 00:08:33.460
+Então, na hora de consumir aqui da fila, verifico se é diferente de null,
+
+128
+00:08:34.460 --> 00:08:38.540
+pego o conteúdo, falo o conteúdo recebido, como é mostrado aqui,
+
+129
+00:08:39.020 --> 00:08:48.620
+com os devidos pontinhos, e aí eu extraio o número de pontos aqui, e multiplico o número de pontos
+
+130
+00:08:48.620 --> 00:08:52.520
+por um segundo, que a gente está lidando
+
+131
+00:08:52.520 --> 00:08:56.020
+aqui com milissegundos, e aí isso é a timeout
+
+132
+00:08:56.020 --> 00:09:00.100
+que traz a sincronicidade aqui com o JavaScript, totalmente
+
+133
+00:09:00.100 --> 00:09:03.840
+alinhado com o que nós estamos falando de comunicação assíncrona,
+
+134
+00:09:03.940 --> 00:09:07.760
+esse timeout vai ser executado só depois de x
+
+135
+00:09:07.760 --> 00:09:12.300
+tempo. Então, se é a tarefa número 1, ela vai demorar 1 segundo
+
+136
+00:09:12.300 --> 00:09:15.920
+para processar esse trecho.
+
+137
+00:09:16.440 --> 00:09:20.340
+Caso seja a tarefa 10, vai demorar 10 segundos. Então, cada vez
+
+138
+00:09:20.340 --> 00:09:23.700
+ele vai aumentando mais. Por isso que eu tenho um delay sempre maior.
+
+139
+00:09:24.380 --> 00:09:27.380
+Aqui, essa tarefa 38, ela vai demorar 38 segundos.
+
+140
+00:09:27.540 --> 00:09:29.440
+O que é demorar 38 segundos?
+
+141
+00:09:30.140 --> 00:09:32.100
+Esse timeout demora esse tempo
+
+142
+00:09:32.100 --> 00:09:35.740
+para que a gente possa fazer o hack da mensagem.
+
+143
+00:09:35.740 --> 00:09:38.200
+Está vendo que esse noack é falso e diferente
+
+144
+00:09:38.200 --> 00:09:41.220
+dos anteriores que nós estávamos
+
+145
+00:09:41.220 --> 00:09:45.540
+não importando com a confirmação de leitura,
+
+146
+00:09:45.900 --> 00:09:49.680
+que a gente está falando que a gente leu a mensagem como consumidor.
+
+147
+00:09:50.160 --> 00:09:51.400
+Então, aqui é um ECH manual.
+
+148
+00:09:52.100 --> 00:09:56.700
+Aqui eu estou informando para o ReptMQ, olha, eu li a mensagem, o que ele faz?
+
+149
+00:09:57.260 --> 00:10:05.180
+Ele remove a mensagem da fila daqui e entrega uma nova mensagem se existir.
+
+150
+00:10:10.440 --> 00:10:11.440
+Então, veja, somente quando demorar 38 segundos, 10 segundos,
+
+151
+00:10:15.020 --> 00:10:15.100
+é que eu vou receber uma nova por causa do meu prefet.
+
+152
+00:10:19.900 --> 00:10:20.820
+O meu prefet só funciona quando eu tenho esse noec falso aqui, tá?
+
+153
+00:10:28.440 --> 00:10:31.120
+Então, isso aqui é bem legal, porque o consumidor demora aquele X tempo para fazer o seu processamento e ele não fica sobrecarregado, é aquela história.
+
+154
+00:10:31.780 --> 00:10:32.860
+Qual o throughput que você quer?
+
+155
+00:10:32.920 --> 00:10:37.440
+Dessa forma que eu tenho esse processamento balanceado entre os dois.
+
+156
+00:10:37.980 --> 00:10:44.260
+Se eu coloco um prefet de 100, então cada um deles vai receber 100, fica represado com ele,
+
+157
+00:10:44.260 --> 00:10:50.300
+aí nós vamos ver se é 100 para um e 100 para outro, vai ficar 200 aqui.
+
+158
+00:10:51.940 --> 00:10:57.300
+Claro, se um começar a ficar engasgado, aí aquele valor vai ser alterado.
+
+159
+00:10:57.360 --> 00:11:00.840
+Mas o ponto é que nesse prefet a gente aumenta o tal put,
+
+160
+00:11:00.840 --> 00:11:06.380
+mas se algum consumidor ficar lento, vai ficar com aquelas mensagens represadas
+
+161
+00:11:06.380 --> 00:11:08.460
+aqui no buffer, somente quando o consumidor
+
+162
+00:11:08.460 --> 00:11:10.280
+for morto
+
+163
+00:11:10.280 --> 00:11:11.580
+ou reiniciado
+
+164
+00:11:11.580 --> 00:11:14.280
+que aí essas mensagens elas voltam
+
+165
+00:11:14.280 --> 00:11:15.160
+pra fila
+
+166
+00:11:15.160 --> 00:11:18.300
+e dá a chance de outros consumidores
+
+167
+00:11:18.300 --> 00:11:20.520
+pegarem, então num padrão como esse
+
+168
+00:11:20.520 --> 00:11:22.360
+a ideia é fazer
+
+169
+00:11:22.360 --> 00:11:24.500
+o round robin, que utiliza
+
+170
+00:11:24.500 --> 00:11:27.660
+o conceito lá do Robin Hood de distribuição igualitária.
+
+171
+00:11:27.660 --> 00:11:34.700
+A gente quer distribuir de forma igual, mas aí depende justamente do que você está fazendo.
+
+172
+00:11:34.880 --> 00:11:40.860
+Então, esse aqui é o exemplo do work queue, é publicado apenas em uma fila para os seus consumidores,
+
+173
+00:11:41.080 --> 00:11:44.620
+algo natural que talvez você já tenha feito com outra ferramenta.
+

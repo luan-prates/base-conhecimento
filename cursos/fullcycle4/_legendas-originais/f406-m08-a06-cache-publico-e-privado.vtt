@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.620
+Pau das Beleza, continua nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.780 --> 00:00:07.440
+Agora nós vamos começar a trabalhar com as diretivas ali do Cache Control
+
+3
+00:00:07.440 --> 00:00:10.680
+e as duas mais básicas, Foro, Max, Age,
+
+4
+00:00:11.180 --> 00:00:14.280
+que definem ali o tempo que o cache tem que ficar armazenado, que nós já vimos.
+
+5
+00:00:14.880 --> 00:00:18.240
+É a questão se o cache tem que ser privado ou público.
+
+6
+00:00:18.900 --> 00:00:24.600
+Mas a gente tem que tomar cuidado ao usar esses dois,
+
+7
+00:00:24.600 --> 00:00:48.000
+porque eles mudam a forma como vai ser armazenado, tanto nos servidores intermediários, se for um servidor ela já dá um panorama, claro que aqui ela não vai explicar
+
+8
+00:00:48.000 --> 00:00:51.420
+muitas coisas, mas serve como referência muitas vezes pra
+
+9
+00:00:51.420 --> 00:00:56.020
+lembrar como que funcionam algumas coisas, então ela dá um panorama geral do cache control
+
+10
+00:00:56.020 --> 00:00:59.720
+e eu acho que essa tabela aqui que é muito legal
+
+11
+00:00:59.720 --> 00:01:01.660
+porque ela define
+
+12
+00:01:01.660 --> 00:01:08.600
+quais diretivas podem ser passadas numa requisição,
+
+13
+00:01:08.660 --> 00:01:13.000
+que você pode passar o Cache Control também numa request, a gente vai ver isso durante o capítulo,
+
+14
+00:01:13.660 --> 00:01:17.620
+e também o que pode ser passado na resposta com o Cache Control também.
+
+15
+00:01:17.620 --> 00:01:24.440
+Então nós vamos ver esses dois camaradinhas aqui que eles são usados exclusivamente na resposta.
+
+16
+00:01:23.360 --> 00:01:28.000
+aqui que eles são usados exclusivamente na resposta, tá? Beleza. Vamos fazer
+
+17
+00:01:28.000 --> 00:01:31.900
+aqui agora uma chamada, vou aproveitar aquele browse que a gente tá usando aí
+
+18
+00:01:31.900 --> 00:01:36.240
+durante as nossas chamadas, ao invés de fazer a chamada de categorias
+
+19
+00:01:36.240 --> 00:01:40.160
+para a porta 4000, ou melhor
+
+20
+00:01:40.160 --> 00:01:44.100
+pra 3000, vou fazer pra 4000, né? Beleza.
+
+21
+00:01:45.040 --> 00:01:47.400
+Então, eu tenho aqui a minha categoria.
+
+22
+00:01:49.280 --> 00:01:51.080
+Essa resposta veio lá do Nginx.
+
+23
+00:01:51.760 --> 00:01:53.740
+Inclusive aqui o server...
+
+24
+00:01:56.740 --> 00:01:58.740
+Na verdade, o server vai continuar sendo...
+
+25
+00:01:59.640 --> 00:02:03.860
+Ele vai continuar mostrando a QuarkXPress, mas o Nginx, 1.19.10.
+
+26
+00:02:04.780 --> 00:02:06.080
+E aí, se eu fizer as chamadas
+
+27
+00:02:06.080 --> 00:02:12.300
+em sequência,
+
+28
+00:02:12.560 --> 00:02:14.520
+a gente vai ver que tem o mesmo comportamento.
+
+29
+00:02:14.680 --> 00:02:16.060
+Então, o que a gente fez
+
+30
+00:02:16.060 --> 00:02:16.920
+com o Nginx ali
+
+31
+00:02:16.920 --> 00:02:20.060
+não mudou nada em relação
+
+32
+00:02:20.060 --> 00:02:22.440
+ao que o browser vai fazer
+
+33
+00:02:22.440 --> 00:02:23.960
+com a programação
+
+34
+00:02:23.960 --> 00:02:27.280
+que está de criar um cache durante os 20 segundos.
+
+35
+00:02:28.640 --> 00:02:35.880
+Mas, quando a gente define um cache control sem passar o private ou public,
+
+36
+00:02:36.920 --> 00:02:38.340
+ela vai ser public.
+
+37
+00:02:38.340 --> 00:02:43.900
+E isso tem a seguinte consequência em relação ao cache.
+
+38
+00:02:45.500 --> 00:02:50.700
+Como eu não passei em nenhuma outra coisa ali também então quando o cache é público
+
+39
+00:02:50.700 --> 00:02:54.860
+ele vai ser armazenado aqui no meu Nginx
+
+40
+00:02:54.860 --> 00:02:56.620
+e também no
+
+41
+00:02:56.620 --> 00:02:58.760
+browser
+
+42
+00:02:58.760 --> 00:03:01.180
+lembra do que a gente fez
+
+43
+00:03:01.180 --> 00:03:03.980
+na aula anterior
+
+44
+00:03:03.980 --> 00:03:07.500
+aqui no Nginx conf,
+
+45
+00:03:10.880 --> 00:03:17.100
+de determinar em qual lugar que ele armazenaria o cache, eu vou usar aqui o próprio
+
+46
+00:03:17.100 --> 00:03:21.900
+docker desktop para poder mostrar isso mais facilmente, mas eu poderia entrar no
+
+47
+00:03:21.900 --> 00:03:26.600
+container do nginx para poder, via os comandos do docker,
+
+48
+00:03:26.600 --> 00:03:37.600
+que eu consigo pegar aqui ele, dar mais um zoom aqui, eu vou em files, que aí vai bem
+
+49
+00:03:37.600 --> 00:03:47.580
+mais fácil, tem o var, cache, Nginx. E aqui eu tenho algumas pastas que já são padrões do próprio Nginx,
+
+50
+00:03:47.660 --> 00:03:52.940
+mas essa 3 aqui, que foi a pasta que criou aquele cache ali da categoria.
+
+51
+00:03:53.400 --> 00:03:55.220
+Então tem um cache aqui muito pequeno, né?
+
+52
+00:03:55.360 --> 00:03:58.280
+Inclusive, nós temos um cache
+
+53
+00:03:58.280 --> 00:04:02.620
+do tamanho de 1 giga,
+
+54
+00:04:02.620 --> 00:04:09.760
+e que se ele ficar inativo por 60 minutos, ele vai ser descartado.
+
+55
+00:04:10.060 --> 00:04:13.920
+Então nós vimos ali que há o cache sendo armazenado no Indynex,
+
+56
+00:04:14.080 --> 00:04:16.520
+e também sendo armazenado no browser,
+
+57
+00:04:16.660 --> 00:04:20.020
+mas vão ter situações que a gente não vai poder,
+
+58
+00:04:20.500 --> 00:04:23.440
+nem se a gente querer, não vai poder armazenar esse cache ali,
+
+59
+00:04:23.580 --> 00:04:27.400
+porque senão vai ser uma grande falha de segurança
+
+60
+00:04:27.400 --> 00:04:30.820
+além de expor informações privadas.
+
+61
+00:04:31.820 --> 00:04:37.440
+Um caso bem simples disso seria pegar as próprias informações do usuário.
+
+62
+00:04:37.620 --> 00:04:39.900
+Então, o que eu vou fazer aqui?
+
+63
+00:04:40.620 --> 00:04:46.660
+Eu já tenho uma rota, que eu vou chegar aqui em routes JWT alfa
+
+64
+00:04:46.660 --> 00:04:48.880
+Antes porque a gente quisesse pegar as informações do próprio usuário
+
+65
+00:04:48.880 --> 00:04:49.480
+Tá?
+
+66
+00:04:50.240 --> 00:04:50.740
+Então
+
+67
+00:04:50.740 --> 00:04:54.480
+Eu vou ter a partezinha do cores aqui
+
+68
+00:04:54.480 --> 00:04:56.700
+Que a gente já sabe como é que funciona
+
+69
+00:04:56.700 --> 00:04:59.380
+Aqui
+
+70
+00:04:59.380 --> 00:05:01.920
+Eu vou importar com esse
+
+71
+00:05:01.920 --> 00:05:04.780
+Cores
+
+72
+00:05:04.780 --> 00:05:05.680
+Tá? E aqui eu tenho que importar com esse course, tá?
+
+73
+00:05:07.080 --> 00:05:11.280
+E aqui eu tenho que importar aquela variávelzinha, então eu estou usando direto, não estou criando aqui
+
+74
+00:05:11.280 --> 00:05:14.740
+uma variável. Isso aqui vai entrar depois.
+
+75
+00:05:15.880 --> 00:05:19.080
+Mas vamos colocar aqui que eu vou, se eu encontrar o usuário,
+
+76
+00:05:19.740 --> 00:05:23.240
+que obviamente eu vou sempre encontrar, vou nem colocar esse if,
+
+77
+00:05:23.900 --> 00:05:26.240
+eu vou retornar essa resposta aqui,
+
+78
+00:05:26.240 --> 00:05:34.740
+e aí o que eu poderia definir aqui, um res set cache control,
+
+79
+00:05:39.440 --> 00:05:49.840
+aí eu vou colocar que ele é private e o max-age pode ser os próprios 20 segundos que a gente tá brincando com
+
+80
+00:05:49.840 --> 00:05:56.920
+isso aqui para poder fazer as chamadas né tá então eu tenho aqui o cores nesse meio porque se eu não
+
+81
+00:05:56.920 --> 00:06:05.200
+ativar em principalmente agora ele vai exigir o toque se eu não ativar isso aqui vai dar erro também, né? Tá, beleza.
+
+82
+00:06:05.660 --> 00:06:11.680
+Vamos colocar primeiro esse endereço aqui, que aí fica fácil depois pra copiar.
+
+83
+00:06:13.260 --> 00:06:15.740
+Então, na verdade tem que ser depois do token.
+
+84
+00:06:20.740 --> 00:06:22.060
+Get me.
+
+85
+00:06:22.080 --> 00:06:31.900
+me e depois sempre quando vocês quiserem copiar
+
+86
+00:06:31.900 --> 00:06:33.120
+até eu mesmo aqui
+
+87
+00:06:33.120 --> 00:06:36.120
+vai ser simples
+
+88
+00:06:36.120 --> 00:06:37.820
+então passo aqui, show de bola
+
+89
+00:06:37.820 --> 00:06:40.480
+vamos fazer acho que a chamada
+
+90
+00:06:40.480 --> 00:06:41.740
+primeiro pra login
+
+91
+00:06:41.740 --> 00:06:43.740
+o login tá funcionando
+
+92
+00:06:43.740 --> 00:06:45.160
+e o me, tá aqui o cache control private né ok Chamada primeiro para login. O login está funcionando. E o ME.
+
+93
+00:06:46.780 --> 00:06:49.160
+Está aqui o Cache Control Private.
+
+94
+00:06:49.680 --> 00:06:50.740
+Ok.
+
+95
+00:06:56.620 --> 00:06:56.800
+Então agora, eu já vou usar o token nesse login aqui.
+
+96
+00:06:58.180 --> 00:06:59.100
+Eu já vou usar o token que ele me dá.
+
+97
+00:07:01.140 --> 00:07:02.800
+Mas eu vou copiar essa chamada.
+
+98
+00:07:04.040 --> 00:07:26.040
+Lá para o meu browser. deixa eu limpar tudo isso aqui, aí vou fazer um fat pro endereço, passando headers, deixa eu já fechar aqui pra não ficar difícil depois, aí eu tenho o authorization authorization que vai ser um bearer token
+
+99
+00:07:26.040 --> 00:07:27.700
+então
+
+100
+00:07:27.700 --> 00:07:33.760
+vamos pegar o token aqui
+
+101
+00:07:39.100 --> 00:07:39.960
+pronto, né
+
+102
+00:07:39.960 --> 00:07:41.220
+beleza
+
+103
+00:07:41.220 --> 00:07:43.660
+aí vamos ver
+
+104
+00:07:43.660 --> 00:07:47.840
+ele fez aqui o o options, né
+
+105
+00:07:47.840 --> 00:07:53.740
+Principalmente agora porque tem uma requisição mais complexa
+
+106
+00:07:53.740 --> 00:07:58.140
+E nós tivemos então o me sendo retornado
+
+107
+00:07:58.140 --> 00:08:00.320
+E o cache control com private
+
+108
+00:08:00.320 --> 00:08:03.780
+Então quando eu fizer várias chamadas em seguida
+
+109
+00:08:03.780 --> 00:08:11.940
+Eu vou ter que fazer um call Então, quando eu fizer várias chamadas em seguida, ele está buscando do disco, né?
+
+110
+00:08:14.520 --> 00:08:16.260
+Está buscando do disco.
+
+111
+00:08:17.020 --> 00:08:44.980
+E quando eu olho para cá, para o cache, cuidado com as vezes usar o docker desktop para poder olhar isso, porque ele as vezes não atualiza, ele não faz aqui um reload das pastas, o mais aconselhável seria que a gente viesse aqui no terminal, fizesse um exec, nginx sh, fizesse um ls ali, em barra var cache nginx, a gente vai ver que só existe a pasta 3, então quando eu coloco private,
+
+112
+00:08:42.120 --> 00:08:44.120
+cache nginx, a gente vai ver que só existe a pasta 3, né, então, quando eu
+
+113
+00:08:44.120 --> 00:08:44.980
+coloco private,
+
+114
+00:08:45.780 --> 00:08:48.080
+os servidores
+
+115
+00:08:48.080 --> 00:08:50.240
+intermediários não vão
+
+116
+00:08:50.240 --> 00:08:52.220
+fazer esse cache, a não ser que você
+
+117
+00:08:52.220 --> 00:08:54.100
+faça um hack
+
+118
+00:08:54.100 --> 00:08:56.000
+ali, hack não significa que é errado, né,
+
+119
+00:08:56.040 --> 00:08:58.100
+faz alguma mudança, pra
+
+120
+00:08:58.100 --> 00:09:00.180
+eles poderem fazer essa
+
+121
+00:09:00.180 --> 00:09:02.300
+esse
+
+122
+00:09:02.300 --> 00:09:04.300
+cache, às vezes é possível
+
+123
+00:09:04.300 --> 00:09:06.560
+você fazer um cache, na verdade
+
+124
+00:09:06.560 --> 00:09:08.320
+vou corrigir. Pode
+
+125
+00:09:08.320 --> 00:09:10.600
+existir cenários que você faça esse cache
+
+126
+00:09:10.600 --> 00:09:12.600
+privado ali,
+
+127
+00:09:12.740 --> 00:09:14.540
+mas aí vai ter que fazer algumas configurações
+
+128
+00:09:14.540 --> 00:09:16.080
+do servidor, você coloca
+
+129
+00:09:16.080 --> 00:09:17.860
+criptografia, outras coisas assim.
+
+130
+00:09:18.420 --> 00:09:20.200
+Inclusive o seu Nginx teria que saber
+
+131
+00:09:20.200 --> 00:09:22.200
+como autenticar a
+
+132
+00:09:22.200 --> 00:09:24.200
+aplicação. Aí já envolve um
+
+133
+00:09:24.200 --> 00:09:27.620
+outro nível aqui, mas saiba que em cenários mais complexos
+
+134
+00:09:27.620 --> 00:09:29.320
+isso é perfeitamente possível.
+
+135
+00:09:29.480 --> 00:09:35.400
+Mas a questão é essa, nós temos esses dois modos.
+
+136
+00:09:35.660 --> 00:09:39.820
+Público é justamente a situação ali de produtos, de categorias.
+
+137
+00:09:41.160 --> 00:09:49.240
+Já as orders dos usuários, elas não poderiam ser cacheadas, ela tem que ser privada, uma
+
+138
+00:09:49.240 --> 00:09:50.880
+order qualquer tem que ser privada.
+
+139
+00:09:50.880 --> 00:09:53.780
+Então nós temos essas duas diferenças.
+
+140
+00:09:53.780 --> 00:10:05.540
+Eu já quero deixar aqui uma configuração no course, que ela é importante,
+
+141
+00:10:07.460 --> 00:10:10.180
+tá, que o browser pode começar a chiar depois ali.
+
+142
+00:10:14.680 --> 00:10:17.500
+Nós temos esses headers aqui que estão sendo
+
+143
+00:10:17.500 --> 00:10:23.540
+especificados, né, quais headers que podem ser
+
+144
+00:10:23.540 --> 00:10:27.000
+passados, apesar que eu acho que no momento oportuno
+
+145
+00:10:27.000 --> 00:10:32.000
+a gente pode fazer as configurações, mas acho que não precisa ser exatamente agora.
+
+146
+00:10:32.000 --> 00:10:38.000
+A gente pode fazer isso aqui exatamente depois. Show de bola pessoal, é isso que eu queria mostrar para vocês,
+
+147
+00:10:38.000 --> 00:10:41.000
+vamos seguir nossa saga, é isso aí e até a próxima.
+

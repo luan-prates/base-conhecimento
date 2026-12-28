@@ -1,0 +1,706 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.140
+Olá, beleza? Continuamos aqui no nosso curso de Docker para Desenvolvimento.
+
+2
+00:00:04.440 --> 00:00:08.120
+Na última aula nós falamos sobre argumentos, agora vamos falar sobre variáveis de ambiente.
+
+3
+00:00:08.260 --> 00:00:14.560
+Ficou claro na última aula que argumentos, eles ficam somente no processo de build da imagem
+
+4
+00:00:14.560 --> 00:00:21.140
+e são descartados, e variáveis de ambiente vão estar presentes em todo o ciclo de vida da imagem e container.
+
+5
+00:00:21.360 --> 00:00:27.820
+Então, se eu definir variável de ambiente, ela vai estar presente lá dentro do container. Se você precisa de um valor que
+
+6
+00:00:27.820 --> 00:00:31.000
+tem que ficar dentro do container, já sabe aquela variável de ambiente.
+
+7
+00:00:31.820 --> 00:00:35.400
+Vamos aqui para a nossa aplicação. Nós temos uma aplicação Node.js
+
+8
+00:00:35.400 --> 00:00:38.580
+que vai se conectar com o MySQL.
+
+9
+00:00:40.500 --> 00:00:43.920
+E dentro aqui do index.js, eu já defini
+
+10
+00:00:43.920 --> 00:00:47.600
+as credenciais via variável de ambiente,
+
+11
+00:00:47.720 --> 00:00:54.860
+que seria o mais adequado para se fazer para que a gente tenha dinamismo na configuração dessa aplicação.
+
+12
+00:00:55.320 --> 00:00:57.940
+Mas a questão é como eu vou fazer essa definição.
+
+13
+00:00:58.220 --> 00:01:02.160
+Eu poderia muito bem chegar aqui e definir todos aqueles valores,
+
+14
+00:01:02.160 --> 00:01:11.380
+por exemplo, dbhost, que seria db por causa do nome do service, enfim, definir os outros valores aqui.
+
+15
+00:01:12.440 --> 00:01:16.900
+Mas a questão é que nós estamos pensando no ambiente para desenvolvimento.
+
+16
+00:01:18.360 --> 00:01:26.900
+E acaba que às vezes não somente essas opções, mas aqui na hora de configurar o MySQL eu poderia trabalhar com
+
+17
+00:01:26.900 --> 00:01:28.720
+debugs e outras coisas também.
+
+18
+00:01:29.920 --> 00:01:32.340
+Então a gente tem que pensar que em ambiente de desenvolvimento
+
+19
+00:01:32.340 --> 00:01:34.940
+eu posso mudar esses valores por vários motivos.
+
+20
+00:01:35.040 --> 00:01:38.600
+Ou porque eu estou rodando a aplicação ali
+
+21
+00:01:38.600 --> 00:01:41.240
+e querendo ver alguma coisa, ou se não eu estou
+
+22
+00:01:41.240 --> 00:01:44.560
+trabalhando com testes automatizados, aí eu quero mudar
+
+23
+00:01:44.560 --> 00:01:48.160
+alguma diretiva do banco de dados
+
+24
+00:01:48.160 --> 00:01:50.240
+para poder ter mais performance ou algo do tipo.
+
+25
+00:01:50.900 --> 00:01:55.680
+Então, definir esses valores aqui não seriam legais, por quê?
+
+26
+00:01:58.860 --> 00:02:04.140
+Esses valores já virariam variáveis de ambiente diretamente,
+
+27
+00:02:04.140 --> 00:02:05.640
+e se o desenvolvedor na máquina fosse mudar, já virariam ali variáveis de ambiente diretamente.
+
+28
+00:02:08.380 --> 00:02:09.040
+E se o desenvolvedor na máquina fosse mudar,
+
+29
+00:02:10.240 --> 00:02:11.360
+olha o que está aqui do lado, né?
+
+30
+00:02:15.500 --> 00:02:15.880
+O Git já está gritando aqui, falando que esse arquivo foi modificado.
+
+31
+00:02:17.300 --> 00:02:17.760
+Eu não posso fazer o commit disso.
+
+32
+00:02:20.000 --> 00:02:20.720
+Então, isso aqui também tem que ser dinâmico.
+
+33
+00:02:24.220 --> 00:02:26.120
+Aqui, para o caso desse MySQL, a gente vai falar daqui daqui a pouco mas é a primeira configuração
+
+34
+00:02:26.120 --> 00:02:28.120
+a princípio pra poder pelo menos
+
+35
+00:02:28.120 --> 00:02:30.100
+subir ali um usuário com o banco de dados
+
+36
+00:02:30.100 --> 00:02:32.060
+mas aqui a gente
+
+37
+00:02:32.060 --> 00:02:33.780
+quer mais dinamismo, mais dinamismo
+
+38
+00:02:33.780 --> 00:02:35.400
+a gente consegue obter com
+
+39
+00:02:35.400 --> 00:02:37.940
+um arquivo de Envy
+
+40
+00:02:37.940 --> 00:02:40.120
+então eu vou pegar esses valores
+
+41
+00:02:40.120 --> 00:02:44.860
+e definir aqui dentro
+
+42
+00:02:44.920 --> 00:02:48.580
+e definir aqui dentro.
+
+43
+00:02:52.040 --> 00:02:52.680
+E eu consigo chamar, então, ao invés de Environment,
+
+44
+00:02:57.020 --> 00:02:59.060
+Envy File, e passar aqui o meu Envy.
+
+45
+00:03:01.960 --> 00:03:05.180
+Eu posso passar quantos Envys eu quiser. E eles são mesclados.
+
+46
+00:03:07.420 --> 00:03:08.180
+O env
+
+47
+00:03:08.180 --> 00:03:09.980
+que está definido depois, vamos supor
+
+48
+00:03:09.980 --> 00:03:11.160
+que eu tenha aqui um env dev,
+
+49
+00:03:11.820 --> 00:03:14.240
+se eu tiver variáveis iguais
+
+50
+00:03:14.240 --> 00:03:15.340
+nos dois aqui,
+
+51
+00:03:15.880 --> 00:03:18.100
+o que está depois prevalece sobre o que está
+
+52
+00:03:18.100 --> 00:03:18.600
+antes.
+
+53
+00:03:20.400 --> 00:03:22.180
+Mas vamos pensar aqui nesse caso.
+
+54
+00:03:22.300 --> 00:03:23.980
+Eu não vou fazer commit
+
+55
+00:03:23.980 --> 00:03:29.960
+do ponto env, então eu vou chegar aqui no git ignore, vou colocar que ele está ignorado.
+
+56
+00:03:30.140 --> 00:03:37.260
+O que normalmente a gente faria, no mínimo aqui, é ter um env.example, que eu prefiro fazer nas minhas aplicações.
+
+57
+00:03:37.460 --> 00:03:48.540
+Então aqui é o exemplo, e esse cara, cada desenvolvedor vai criar na sua máquina e ele tem liberdade de fazer essas mudanças. Então vamos fazer aqui um
+
+58
+00:03:48.540 --> 00:03:52.160
+novo docker-compose-up
+
+59
+00:03:52.160 --> 00:03:54.400
+passando ali o arquivo então
+
+60
+00:03:54.400 --> 00:03:57.280
+vamos subir aqui
+
+61
+00:03:57.280 --> 00:03:58.600
+show de bola
+
+62
+00:03:58.600 --> 00:04:00.020
+e agora
+
+63
+00:04:00.020 --> 00:04:05.380
+eu quero entrar no meu container e fazer o npm start
+
+64
+00:04:05.380 --> 00:04:09.820
+inclusive na última aula que eu tinha feito os argumentos ali acho que eu não
+
+65
+00:04:09.820 --> 00:04:11.940
+fiz um "-build",
+
+66
+00:04:11.940 --> 00:04:16.220
+para ele voltar a versão
+
+67
+00:04:16.220 --> 00:04:20.400
+da 3.1.7
+
+68
+00:04:20.400 --> 00:04:22.760
+vamos forçar aqui novamente
+
+69
+00:04:22.760 --> 00:04:24.560
+então agora
+
+70
+00:04:24.560 --> 00:04:25.480
+vamos entrar lá.
+
+71
+00:04:25.680 --> 00:04:26.760
+Então NPM Start.
+
+72
+00:04:27.440 --> 00:04:28.000
+Pronto.
+
+73
+00:04:28.860 --> 00:04:36.180
+Então vamos ver aqui se primeiro o servidor está funcionando bonitinho.
+
+74
+00:04:38.180 --> 00:04:39.140
+Está aqui.
+
+75
+00:04:39.320 --> 00:04:42.040
+Então tem que ter um teste DB.
+
+76
+00:04:42.040 --> 00:04:46.760
+Ele conectou com o DB, então deu certo.
+
+77
+00:04:48.360 --> 00:04:48.920
+Maravilha.
+
+78
+00:04:53.540 --> 00:04:57.500
+Então, isso aqui permite que cada um defina os seus próprios valores locais.
+
+79
+00:04:57.600 --> 00:05:01.420
+Isso aqui dá dinamismo, mas aqui ainda assim tem um outro problema.
+
+80
+00:05:02.280 --> 00:05:10.060
+Por quê? No ambiente de desenvolvimento, nós poderíamos rodar a aplicação ou trabalhar com testes, né?
+
+81
+00:05:10.920 --> 00:05:15.560
+E às vezes eu quero mudar esses valores aqui.
+
+82
+00:05:15.560 --> 00:05:20.520
+Na verdade, agora, sei lá, o banco de dados, inclusive o DB aqui está errado, né?
+
+83
+00:05:20.920 --> 00:05:24.220
+Inclusive ele mandou que estava conectado aqui.
+
+84
+00:05:26.080 --> 00:05:28.080
+errado né inclusive ele mandou que estava conectado aqui
+
+85
+00:05:33.700 --> 00:05:34.780
+só rodar de novo só para desencargo de consciência
+
+86
+00:05:40.380 --> 00:05:50.280
+o destino e rodar novamente beleza inclusive nessa para poder ver os valores fazer um print env aqui, ele está lá, o db name, vai ter o db password, etc.
+
+87
+00:05:50.800 --> 00:05:51.880
+Então, npm start.
+
+88
+00:05:57.100 --> 00:05:59.260
+Eu estou conseguindo comunicar lá com o banco de dados.
+
+89
+00:05:59.380 --> 00:06:00.740
+Beleza, então vamos voltar para cá.
+
+90
+00:06:01.400 --> 00:06:04.680
+Uma vez que eu defino essas variáveis de mente, elas já estando disponíveis,
+
+91
+00:06:04.680 --> 00:06:08.280
+e eu precisar mudar enquanto eu estou manipulando aqui a minha
+
+92
+00:06:08.280 --> 00:06:12.180
+aplicação, por exemplo, eu rodo lá npm run test,
+
+93
+00:06:12.180 --> 00:06:24.340
+aí depois eu rodo npm start, enfim, se eu já definir aqui no container, não adianta
+
+94
+00:06:24.340 --> 00:06:27.980
+nada, esses valores das variáveis de ambiente continuam os que já estão.
+
+95
+00:06:28.300 --> 00:06:37.160
+Se eu precisasse mudar, precisaria ficar rodando novamente o up do docker-compose.
+
+96
+00:06:37.300 --> 00:06:46.000
+Então, talvez para o cenário que você tem da sua aplicação, isso aqui não faça
+
+97
+00:06:46.000 --> 00:06:48.200
+muito sentido, porque você vai definir
+
+98
+00:06:48.200 --> 00:06:50.020
+esse env, e na verdade esse
+
+99
+00:06:50.020 --> 00:06:51.900
+env vai ser carregado ali em tempo
+
+100
+00:06:51.900 --> 00:06:53.660
+de execução ou pela sua aplicação,
+
+101
+00:06:55.280 --> 00:06:55.480
+ou
+
+102
+00:06:55.480 --> 00:06:57.960
+pelo seu teste
+
+103
+00:06:57.960 --> 00:06:59.880
+que você está rodando ali, ele vai puxar também um env,
+
+104
+00:06:59.980 --> 00:07:02.000
+pode ser até um outro
+
+105
+00:07:02.000 --> 00:07:04.000
+env da vida. Então a gente tem que
+
+106
+00:07:04.000 --> 00:07:06.380
+se tocar nesse ponto.
+
+107
+00:07:08.060 --> 00:07:13.900
+Vamos, eu vou deixar, na verdade, isso aqui como o que a gente viu.
+
+108
+00:07:14.540 --> 00:07:18.280
+Inclusive, eu quero até passar aqui uma outra alternativa.
+
+109
+00:07:18.280 --> 00:07:24.980
+Eu poderia colocar assim, path.env override.
+
+110
+00:07:25.020 --> 00:07:28.780
+Quando eu passo um env dessa forma aqui, inclusive
+
+111
+00:07:28.780 --> 00:07:30.940
+Ele é obrigatório, tá?
+
+112
+00:07:31.000 --> 00:07:32.340
+Se eu não definir esse env
+
+113
+00:07:32.340 --> 00:07:35.520
+Ou se eu até renomear ele pra XPTO
+
+114
+00:07:35.520 --> 00:07:40.260
+Quando eu for subir com o Docker Compose
+
+115
+00:07:40.260 --> 00:07:41.380
+Ele vai chiar comigo
+
+116
+00:07:41.380 --> 00:07:44.940
+Ele vai falar, opa, você tem que definir o env aí
+
+117
+00:07:44.940 --> 00:07:46.060
+Tá vendo?
+
+118
+00:07:48.940 --> 00:07:55.540
+Mas pode ter alguma situação que isso aqui vai da sua criatividade, do que você necessita fazer.
+
+119
+00:07:56.040 --> 00:08:01.940
+Você pode colocar aqui um envi override e falar que ele não é requerido.
+
+120
+00:08:03.100 --> 00:08:06.400
+Isso aqui faz com que esse envi override não é requerido. Isso aqui faz com que esse env override não é obrigatório.
+
+121
+00:08:06.740 --> 00:08:08.760
+Ele vai tentar ler se não existir, está tudo bem.
+
+122
+00:08:09.200 --> 00:08:13.100
+Mas aí esse camaradinha sobrescreve as coisas iguais que estão.
+
+123
+00:08:13.100 --> 00:08:17.400
+Esse aqui é uma outra opção também que eu vou deixar ela aqui.
+
+124
+00:08:19.700 --> 00:08:25.680
+Também a gente consegue fazer aquela situação que eu mostrei na aula anterior com argumentos.
+
+125
+00:08:26.140 --> 00:08:32.940
+Eu consigo passar aqui variáveis de ambiente, por exemplo, eu consigo colocar um XPTO da vida.
+
+126
+00:08:34.020 --> 00:08:40.660
+E posso falar que ele vai vir de uma variável de ambiente chamada XPTO ou até um XPTO etc.
+
+127
+00:08:40.660 --> 00:08:48.460
+Não tem nenhuma ligação de onde está vindo, mas quando eu coloco
+
+128
+00:08:48.460 --> 00:08:52.080
+isso aqui eu sei que está vindo exatamente dessa variável
+
+129
+00:08:52.080 --> 00:08:56.320
+eu posso colocar dois pontos traço para colocar um valor default também
+
+130
+00:08:56.320 --> 00:09:00.320
+isso é permitido, esse env file
+
+131
+00:09:00.320 --> 00:09:04.220
+seria interessante na situação aqui do próprio MySQL também
+
+132
+00:09:04.220 --> 00:09:05.860
+se você tem um cenário que
+
+133
+00:09:05.860 --> 00:09:07.580
+as pessoas
+
+134
+00:09:07.580 --> 00:09:09.260
+poderiam
+
+135
+00:09:09.260 --> 00:09:12.100
+criar ali o banco de dados
+
+136
+00:09:12.100 --> 00:09:14.280
+com informações distintas
+
+137
+00:09:14.280 --> 00:09:15.820
+não coloque as informações
+
+138
+00:09:15.820 --> 00:09:17.620
+dessa forma, puxe também de um env
+
+139
+00:09:17.620 --> 00:09:19.840
+então eu poderia justamente
+
+140
+00:09:19.840 --> 00:09:21.620
+às vezes ter um env aqui
+
+141
+00:09:21.620 --> 00:09:23.100
+para o banco de dados
+
+142
+00:09:23.100 --> 00:09:25.840
+ou às vezes ter o próprio env em si,
+
+143
+00:09:28.200 --> 00:09:32.220
+e usar essas informações aqui.
+
+144
+00:09:32.220 --> 00:09:46.540
+Então, vou colocar que eu poderia usar um env file para trazer mais dinamismo aqui também.
+
+145
+00:09:46.540 --> 00:09:51.240
+A gente já sabe dos prós e dos contras, mas aqui no caso de aplicação
+
+146
+00:09:51.240 --> 00:09:55.480
+a definição de save pode trazer problemas porque você acaba colocando
+
+147
+00:09:55.480 --> 00:09:59.500
+sempre o valor daquela variável de ambiente dessa forma aqui.
+
+148
+00:09:59.500 --> 00:10:03.940
+Quando você for rodar sua linguagem de programação ela vai ter acesso
+
+149
+00:10:03.940 --> 00:10:06.140
+ao valor da variável de ambiente,
+
+150
+00:10:06.300 --> 00:10:08.420
+mesmo que se você leia em tempo de execução,
+
+151
+00:10:08.580 --> 00:10:11.140
+normalmente as libs, elas dão precedência
+
+152
+00:10:11.140 --> 00:10:17.100
+para a variável que já está definida, né?
+
+153
+00:10:17.240 --> 00:10:21.640
+E do arquivo que você definiu, vem depois.
+
+154
+00:10:21.640 --> 00:10:24.520
+Então, prioritário é o que está definido ali
+
+155
+00:10:24.520 --> 00:10:38.340
+como variável de ambiente já, como valor nat, então isso pode ser complicado, porque você já definiu que o seu banco de dados, esse db name é o seu my database, ele já está como variável de ambiente lá.
+
+156
+00:10:43.600 --> 00:10:43.880
+você está usando dessa forma aqui,
+
+157
+00:10:47.720 --> 00:10:48.620
+acessando o valor da variável de ambiente, mesmo que você tente ler esse arquivo,
+
+158
+00:10:51.200 --> 00:10:53.320
+você mudou aqui para isso aqui,
+
+159
+00:10:55.780 --> 00:10:59.980
+mas anteriormente foi carregado como database, você rodou o seu docker composto dessa forma, mas aí
+
+160
+00:10:59.980 --> 00:11:04.020
+depois que o container está rodando, você fez essa mudança aqui, você rodou o seu
+
+161
+00:11:04.020 --> 00:11:06.360
+teste, ele vai tentar ler
+
+162
+00:11:06.360 --> 00:11:07.580
+mas o db name
+
+163
+00:11:07.580 --> 00:11:09.980
+que está definido é my database
+
+164
+00:11:09.980 --> 00:11:13.500
+e não esse valor aqui
+
+165
+00:11:13.500 --> 00:11:15.740
+esse valor que ele vai ler vai ser descartado
+
+166
+00:11:15.740 --> 00:11:17.000
+isso é o que normalmente é feito
+
+167
+00:11:17.000 --> 00:11:18.800
+mas enfim
+
+168
+00:11:18.800 --> 00:11:21.520
+é importante a gente saber das possibilidades
+
+169
+00:11:21.520 --> 00:11:22.520
+porque as vezes vale a pena
+
+170
+00:11:22.520 --> 00:11:24.640
+ou quando você vai mudar de ambiente
+
+171
+00:11:24.640 --> 00:11:27.920
+é fácil rodar o container para você poder trabalhar,
+
+172
+00:11:28.080 --> 00:11:32.360
+não tem problema nenhum destruir o container, e rodar ele com outros valores também.
+
+173
+00:11:32.560 --> 00:11:35.380
+Aí vai da forma que você achar melhor.
+
+174
+00:11:35.380 --> 00:11:39.820
+Mas o que é importante é que a gente entenda o que é possível de fazer aqui,
+
+175
+00:11:39.960 --> 00:11:41.740
+isso que ajuda muito ao desenvolvimento.
+
+176
+00:11:41.840 --> 00:11:44.980
+Então, pessoal, vamos seguir na nossa saga, é isso aí, e até a próxima.
+

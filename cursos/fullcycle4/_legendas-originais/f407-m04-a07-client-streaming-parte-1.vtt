@@ -1,0 +1,1182 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.820
+Eu gostaria que você imaginasse agora que nós estamos consultando os preços das ações em um banco de dados.
+
+2
+00:00:06.340 --> 00:00:09.440
+E esse banco de dados precisa estar o mais atualizado possível.
+
+3
+00:00:10.060 --> 00:00:14.220
+E nós sabemos também que os preços das ações variam bastante através do tempo,
+
+4
+00:00:14.320 --> 00:00:17.300
+estão a todo momento sendo atualizados.
+
+5
+00:00:17.840 --> 00:00:24.100
+Agora nós precisamos de ter um método aqui no nosso serviço que permita a atualização dos preços das ações.
+
+6
+00:00:24.100 --> 00:00:24.740
+serviço que permita a atualização dos preços das ações.
+
+7
+00:00:30.620 --> 00:00:36.400
+Uma forma mais ingênua de nós pensarmos em um método para isso seria termos um método unário, onde nós recebemos o código de uma ação, o preço dessa mesma ação, e ao
+
+8
+00:00:36.400 --> 00:00:40.760
+receber a mensagem aqui no servidor, nós executamos o update no banco de dados para
+
+9
+00:00:40.760 --> 00:00:42.180
+essa ação específica.
+
+10
+00:00:42.800 --> 00:00:46.920
+Porém, essa solução não é interessante porque nós precisamos atualizar
+
+11
+00:00:46.920 --> 00:00:53.960
+várias ações através do tempo e a todo momento nós vamos estar executando ali uma chamada de RPC.
+
+12
+00:00:54.260 --> 00:01:01.580
+Primeiro, para cada uma das ações, vamos considerar que nós temos 400 ações hoje aproximadamente na B3
+
+13
+00:01:01.580 --> 00:01:05.200
+e depois de nós atualizarmos essas 400 ações,
+
+14
+00:01:09.040 --> 00:01:09.300
+nós vamos precisar começar novamente a atualizar, porque o preço já foi alterado,
+
+15
+00:01:12.900 --> 00:01:19.620
+e provavelmente já foi alterado há muito tempo, porque nós demoraríamos bastante para executar essas 400 chamadas, mesmo se nós estivéssemos executando essas chamadas em paralelo.
+
+16
+00:01:19.800 --> 00:01:23.940
+A outra opção seria então, nós ao invés de enviarmos uma unicação,
+
+17
+00:01:24.080 --> 00:01:26.360
+nós enviássemos várias ações em uma lista.
+
+18
+00:01:26.740 --> 00:01:29.580
+Então, agora o nosso método, ele continua sendo um método onário,
+
+19
+00:01:29.940 --> 00:01:32.040
+porém ele vai receber uma lista de ações.
+
+20
+00:01:32.500 --> 00:01:35.900
+Isso já é mais eficiente, porque nós precisaremos executar menos chamadas.
+
+21
+00:01:36.140 --> 00:01:41.480
+E também uma vez que nós, por exemplo, que a gente receba 100 ações aqui do lado do servidor,
+
+22
+00:01:41.480 --> 00:01:45.580
+nós poderíamos executar um update em batch. Então, como a única instrução,
+
+23
+00:01:45.940 --> 00:01:47.400
+nós poderíamos fazer o update
+
+24
+00:01:47.400 --> 00:01:50.140
+de todas essas ações.
+
+25
+00:01:50.400 --> 00:01:51.800
+Isso já melhora bastante
+
+26
+00:01:51.800 --> 00:01:53.940
+a eficiência aqui do nosso
+
+27
+00:01:53.940 --> 00:01:56.240
+serviço, porém nós podemos imaginar cenários
+
+28
+00:01:56.240 --> 00:01:58.140
+aqui onde nós precisamos
+
+29
+00:01:58.140 --> 00:01:59.900
+de atualizar, por exemplo, milhões
+
+30
+00:01:59.900 --> 00:02:02.300
+de registros. Então, já ficaria novamente
+
+31
+00:02:02.300 --> 00:02:04.020
+inviável. Agora
+
+32
+00:02:04.020 --> 00:02:05.960
+nós temos uma opção mais interessante aqui
+
+33
+00:02:05.960 --> 00:02:07.600
+no JRPG, que é trabalhar com
+
+34
+00:02:07.600 --> 00:02:09.700
+Stream, mas agora do lado do Client.
+
+35
+00:02:09.780 --> 00:02:12.040
+Agora o Client que vai enviar um Stream,
+
+36
+00:02:12.200 --> 00:02:13.620
+vai enviar várias mensagens.
+
+37
+00:02:14.120 --> 00:02:15.900
+E é isso que nós faremos aqui. Então nós vamos
+
+38
+00:02:15.900 --> 00:02:17.860
+adicionar um novo método ao
+
+39
+00:02:17.860 --> 00:02:19.820
+nosso serviço, para fazer
+
+40
+00:02:19.820 --> 00:02:22.020
+o update dessas ações, porém agora
+
+41
+00:02:22.020 --> 00:02:25.620
+utilizando Stream do lado do client. Então vamos lá.
+
+42
+00:02:26.020 --> 00:02:27.720
+Nós vamos definir aqui o nosso
+
+43
+00:02:27.720 --> 00:02:29.880
+novo método RPC. Vou
+
+44
+00:02:29.880 --> 00:02:31.840
+colocar aqui RPC. Update Stock
+
+45
+00:02:31.840 --> 00:02:33.340
+Price Client Stream.
+
+46
+00:02:33.760 --> 00:02:35.500
+Nós teremos aqui o stream
+
+47
+00:02:35.500 --> 00:02:37.780
+de update Stock Price
+
+48
+00:02:37.780 --> 00:02:39.660
+Request. Nós vamos ainda definir
+
+49
+00:02:39.660 --> 00:02:41.460
+esta mensagem
+
+50
+00:02:41.460 --> 00:02:43.280
+e nós vamos retornar aqui
+
+51
+00:02:43.280 --> 00:02:46.400
+returns uma única mensagem, já que nós estamos
+
+52
+00:02:46.400 --> 00:02:48.320
+trabalhando com stream agora somente do lado
+
+53
+00:02:48.320 --> 00:02:49.940
+do client e não
+
+54
+00:02:49.940 --> 00:02:52.280
+do lado do server, vamos lá
+
+55
+00:02:52.280 --> 00:02:53.600
+então, vamos definir esse
+
+56
+00:02:53.600 --> 00:02:56.180
+request, vamos criar aqui um message
+
+57
+00:02:56.180 --> 00:02:58.260
+update
+
+58
+00:02:58.260 --> 00:02:59.920
+stock price request
+
+59
+00:02:59.920 --> 00:03:02.060
+onde nós teremos somente o symbol
+
+60
+00:03:02.060 --> 00:03:04.140
+que é o código da ação e o price
+
+61
+00:03:04.140 --> 00:03:06.980
+então vamos colocar aqui symbol e price,
+
+62
+00:03:07.420 --> 00:03:11.300
+e nós vamos definir também o nosso response, que terá simplesmente uma mensagem.
+
+63
+00:03:11.860 --> 00:03:13.600
+Será algo, então, bem simples.
+
+64
+00:03:13.740 --> 00:03:15.900
+Aqui ele sugere countMessage.
+
+65
+00:03:16.740 --> 00:03:25.820
+Vamos manter somente o message, porque nessa message nós teremos a quantidade de ações, de requests recebidos.
+
+66
+00:03:26.360 --> 00:03:29.980
+Então, perfeito, já temos aqui a definição do nosso método,
+
+67
+00:03:30.060 --> 00:03:33.940
+agora nós vamos atualizar a nossa solution, vamos dar aqui um build nessa solution.
+
+68
+00:03:35.420 --> 00:03:39.540
+Beleza, vamos aguardar aqui e agora nós vamos ter esse método no nosso serviço.
+
+69
+00:03:39.640 --> 00:03:45.380
+Então, nós vamos fazer aqui o override do nosso update stock price client streaming.
+
+70
+00:03:45.500 --> 00:03:47.020
+Até agora nada de novo.
+
+71
+00:03:47.600 --> 00:03:51.160
+O que temos de novo aqui é que nós estamos recebendo um stream reader.
+
+72
+00:03:51.640 --> 00:03:55.560
+Então ao invés de nós recebermos um stream writer para nós escrevermos,
+
+73
+00:03:55.560 --> 00:03:59.620
+nós estamos recebendo aqui um stream reader para nós lermos.
+
+74
+00:03:59.680 --> 00:04:01.540
+Nós vamos ler desse stream aqui.
+
+75
+00:04:02.280 --> 00:04:05.840
+Então vamos aqui remover essa parte, vamos colocar esse método como sendo
+
+76
+00:04:05.840 --> 00:04:08.080
+um método assíncrono
+
+77
+00:04:08.080 --> 00:04:09.240
+e agora
+
+78
+00:04:09.240 --> 00:04:11.680
+nós não utilizaremos o banco de dados.
+
+79
+00:04:11.820 --> 00:04:13.920
+Nós estamos no escopo do nosso curso, do nosso
+
+80
+00:04:13.920 --> 00:04:15.960
+módulo, gerenciar conexões
+
+81
+00:04:15.960 --> 00:04:17.980
+com o banco de dados, subir o banco de dados demoraria
+
+82
+00:04:17.980 --> 00:04:19.840
+muito e não agregaria
+
+83
+00:04:19.840 --> 00:04:21.880
+tanto para o nosso objetivo. Então, nós vamos
+
+84
+00:04:21.880 --> 00:04:23.580
+simplesmente escrever no arquivo.
+
+85
+00:04:27.460 --> 00:04:30.600
+A ideia agora é que a gente receba, então, todas essas atualizações e escreva essas atualizações no arquivo, certo?
+
+86
+00:04:31.140 --> 00:04:37.020
+Bom, nós poderíamos pensar aqui, então, em receber todas as mensagens do client
+
+87
+00:04:37.020 --> 00:04:40.560
+e, ao final, quando o client parar de enviar as mensagens,
+
+88
+00:04:41.080 --> 00:04:44.640
+nós simplesmente escrevemos todas essas mensagens no arquivo.
+
+89
+00:04:44.960 --> 00:04:46.780
+Porém, isso não é legal, isso não é muito
+
+90
+00:04:46.780 --> 00:04:53.440
+eficiente, uma vez que nós estaríamos armazenando muita informação em memória. Imagina se o cliente nos enviasse
+
+91
+00:04:53.440 --> 00:04:59.080
+um milhão de mensagens em uma única chamada, nós estaríamos armazenando tudo em memória, não liberaríamos
+
+92
+00:04:59.080 --> 00:05:06.040
+recurso e eventualmente o nosso server cairia, nós não conseguiríamos atender a requisição.
+
+93
+00:05:06.600 --> 00:05:08.860
+Então, uma forma mais eficiente de nós fazermos isso,
+
+94
+00:05:09.600 --> 00:05:12.540
+primeiro, você poderia pensar aí na forma mais fácil,
+
+95
+00:05:12.660 --> 00:05:15.340
+que seria a cada mensagem recebida já escreve no arquivo.
+
+96
+00:05:15.880 --> 00:05:19.340
+Porém, nós teríamos que sempre fazer essas operações de I.O.,
+
+97
+00:05:19.340 --> 00:05:21.320
+o que também não é algo eficiente.
+
+98
+00:05:21.320 --> 00:05:23.940
+Se nós estivéssemos trabalhando com banco de dados,
+
+99
+00:05:27.720 --> 00:05:28.040
+nós teríamos que sempre estar executando uma instrução SQL,
+
+100
+00:05:29.560 --> 00:05:30.120
+falando de um banco de dados relacional.
+
+101
+00:05:34.680 --> 00:05:35.280
+Então a melhor forma é nós termos um controle aqui do lado do server e criarmos um batch.
+
+102
+00:05:39.860 --> 00:05:45.520
+Então vamos supor que a gente defina que nós vamos receber as mensagens do client e quando nós tivermos 10 mensagens, nós salvamos no arquivo,
+
+103
+00:05:46.020 --> 00:05:48.580
+limpamos a memória, limpamos a nossa lista aqui em memória,
+
+104
+00:05:48.860 --> 00:05:52.000
+e depois continuamos a receber as demais mensagens e assim por diante.
+
+105
+00:05:52.280 --> 00:05:56.580
+Então dessa forma nós não estaremos consumindo muitos recursos,
+
+106
+00:05:57.140 --> 00:06:00.500
+nós lemos algumas mensagens, colocamos em uma lista em memória,
+
+107
+00:06:00.500 --> 00:06:03.760
+e quando nós chegarmos em um determinado número de mensagens lidas,
+
+108
+00:06:03.880 --> 00:06:05.720
+nós salvamos todas essas
+
+109
+00:06:05.720 --> 00:06:07.320
+mensagens em um arquivo.
+
+110
+00:06:07.780 --> 00:06:09.660
+Beleza? Então liberamos espaço
+
+111
+00:06:09.660 --> 00:06:11.740
+em memória. Então vamos lá. Nós primeiro
+
+112
+00:06:11.740 --> 00:06:13.860
+precisamos então dessa lista onde
+
+113
+00:06:13.860 --> 00:06:15.820
+nós vamos armazenar essas informações.
+
+114
+00:06:15.960 --> 00:06:17.280
+Eu vou chamar essa lista de prices.
+
+115
+00:06:17.900 --> 00:06:19.740
+De prices será uma lista
+
+116
+00:06:19.740 --> 00:06:22.040
+de string, já que nós vamos salvar no arquivo.
+
+117
+00:06:22.140 --> 00:06:24.000
+Então eu vou salvar aqui como texto mesmo.
+
+118
+00:06:24.920 --> 00:06:26.220
+E nós vamos salvar no arquivo, então eu vou salvar aqui como texto mesmo, e nós vamos ter agora
+
+119
+00:06:26.220 --> 00:06:28.000
+um while, um while
+
+120
+00:06:28.000 --> 00:06:29.720
+aqui, await,
+
+121
+00:06:30.020 --> 00:06:31.860
+e vamos ler do nosso request
+
+122
+00:06:31.860 --> 00:06:33.580
+stream, move next,
+
+123
+00:06:33.860 --> 00:06:36.000
+beleza, então enquanto nós
+
+124
+00:06:36.000 --> 00:06:37.920
+tivermos mensagem aqui no
+
+125
+00:06:37.920 --> 00:06:40.080
+nosso stream, enquanto o client
+
+126
+00:06:40.080 --> 00:06:41.480
+ainda está enviando mensagens,
+
+127
+00:06:41.920 --> 00:06:43.860
+nós vamos processar essas mensagens,
+
+128
+00:06:44.340 --> 00:06:45.660
+quando o client interromper o stream e dizer pronto, já parei de envando mensagens, nós vamos processar essas mensagens. Quando o client
+
+129
+00:06:45.660 --> 00:06:48.260
+interromper o stream e dizer, pronto,
+
+130
+00:06:48.340 --> 00:06:50.040
+já parei de enviar mensagens, não vou enviar
+
+131
+00:06:50.040 --> 00:06:52.040
+mais nada, então nós saímos desse
+
+132
+00:06:52.040 --> 00:06:53.860
+while, certo? Então vamos lá.
+
+133
+00:06:55.180 --> 00:06:56.380
+Esse daqui é um método
+
+134
+00:06:56.380 --> 00:06:58.240
+assíncrono, então nós podemos passar
+
+135
+00:06:58.240 --> 00:07:00.200
+um cancellation token, podemos colocar aqui
+
+136
+00:07:00.200 --> 00:07:01.920
+um cancellation token, beleza?
+
+137
+00:07:02.060 --> 00:07:04.120
+Dessa forma, se nós ainda tivermos mensagens aqui,
+
+138
+00:07:05.800 --> 00:07:07.780
+tivermos mensagens aqui, tivermos conteúdo dentro desse stream, mas o client
+
+139
+00:07:07.780 --> 00:07:09.480
+ele cancelar a chamada,
+
+140
+00:07:09.960 --> 00:07:11.960
+nós sairemos desse while mesmo
+
+141
+00:07:11.960 --> 00:07:13.960
+sem finalizar a leitura de todo o stream.
+
+142
+00:07:14.580 --> 00:07:16.100
+Beleza? Nós vamos
+
+143
+00:07:16.100 --> 00:07:18.000
+aqui ter uma variável chamada
+
+144
+00:07:18.000 --> 00:07:19.920
+stock, que será request stream
+
+145
+00:07:19.920 --> 00:07:22.080
+current, que é o valor corrente aqui do nosso
+
+146
+00:07:22.080 --> 00:07:24.140
+stream. Nós vamos
+
+147
+00:07:24.140 --> 00:07:26.060
+simplesmente a título de informação fazer um
+
+148
+00:07:26.060 --> 00:07:27.760
+log, então deixa eu inclusive
+
+149
+00:07:27.760 --> 00:07:30.140
+copiar o log que eu
+
+150
+00:07:30.140 --> 00:07:32.160
+tenho anotado aqui, logger.loginformation
+
+151
+00:07:32.160 --> 00:07:34.000
+novo preço para ação
+
+152
+00:07:34.000 --> 00:07:35.720
+dessa forma nós vamos saber quando nós
+
+153
+00:07:35.720 --> 00:07:37.760
+estivermos lendo as mensagens
+
+154
+00:07:37.760 --> 00:07:39.140
+só que eu não vou
+
+155
+00:07:39.140 --> 00:07:41.720
+salvar no arquivo agora, eu vou simplesmente
+
+156
+00:07:41.720 --> 00:07:43.040
+adicionar aqui
+
+157
+00:07:43.040 --> 00:07:45.980
+a minha lista de prices, inclusive
+
+158
+00:07:45.980 --> 00:07:47.880
+o Copilot me dá uma sugestão
+
+159
+00:07:47.880 --> 00:07:50.000
+porém não é essa que eu quero, eu quero
+
+160
+00:07:50.000 --> 00:07:51.860
+fazer a serialização
+
+161
+00:07:51.860 --> 00:07:53.500
+do valor
+
+162
+00:07:53.500 --> 00:07:56.160
+vou utilizar aqui o JSON serializer
+
+163
+00:07:56.160 --> 00:07:57.860
+beleza, e vou
+
+164
+00:07:57.860 --> 00:07:59.960
+serializar aqui o meu estoque
+
+165
+00:07:59.960 --> 00:08:01.240
+deixa eu colocar aqui estoque
+
+166
+00:08:01.240 --> 00:08:03.860
+que é o valor da minha ação, então eu estou
+
+167
+00:08:03.860 --> 00:08:07.400
+colocando aqui todas as ações recebidas dentro dessa lista.
+
+168
+00:08:08.000 --> 00:08:10.940
+Agora, em um momento nós precisamos salvar aqui no banco de dados,
+
+169
+00:08:11.060 --> 00:08:12.800
+ou salvar no nosso arquivo, melhor dizendo.
+
+170
+00:08:13.260 --> 00:08:18.780
+Para isso, nós podemos definir que nós iremos ter um bet de 10.
+
+171
+00:08:19.360 --> 00:08:20.940
+Um bet de 10 aqui é uma boa opção.
+
+172
+00:08:21.320 --> 00:08:28.800
+Porém, para nós testarmos e facilitar um pouco a nossa vida, eu vou colocar de 2, tá? Então a cada duas ações recebidas, nós salvamos um banco de dados.
+
+173
+00:08:29.300 --> 00:08:34.060
+Agora nós precisamos ter um var count, que vai começar aqui como 0,
+
+174
+00:08:34.560 --> 00:08:37.680
+que vai manter a contagem de todas as mensagens recebidas,
+
+175
+00:08:38.100 --> 00:08:45.100
+sempre que nós recebermos uma mensagem, nós incrementamos esse count. E agora, nós vamos verificar o seguinte,
+
+176
+00:08:45.320 --> 00:08:48.620
+se count, se o módulo de count por 2,
+
+177
+00:08:48.700 --> 00:08:52.480
+ou seja, o resto da divisão entre count e 2 é igual a 0,
+
+178
+00:08:52.940 --> 00:08:56.200
+nós então iremos salvar no arquivo,
+
+179
+00:08:56.380 --> 00:08:58.920
+porém esse 2 aqui, na verdade, ele é o nosso batch size.
+
+180
+00:08:59.360 --> 00:09:05.960
+Se nós mudarmos para 10, nós precisamos aqui do resto da divisão por 10 ser igual a 0.
+
+181
+00:09:06.340 --> 00:09:07.940
+Ou seja, vamos supor que nós
+
+182
+00:09:07.940 --> 00:09:09.240
+estamos aqui na primeira mensagem.
+
+183
+00:09:10.900 --> 00:09:11.200
+1
+
+184
+00:09:11.200 --> 00:09:13.700
+módulo de 2,
+
+185
+00:09:13.800 --> 00:09:16.000
+aqui no nosso caso, vai ser igual
+
+186
+00:09:16.000 --> 00:09:17.380
+a 1. Agora,
+
+187
+00:09:17.860 --> 00:09:19.840
+2 módulo de 2, quando nós recebermos a
+
+188
+00:09:19.840 --> 00:09:21.440
+segunda mensagem, nós teremos
+
+189
+00:09:21.440 --> 00:09:24.120
+que será igual a 0
+
+190
+00:09:24.120 --> 00:09:26.220
+e aí sim nós salvamos
+
+191
+00:09:26.220 --> 00:09:28.060
+essas duas mensagens. E assim
+
+192
+00:09:28.060 --> 00:09:30.160
+por diante, 3 vai ser 1
+
+193
+00:09:30.160 --> 00:09:32.520
+depois 4
+
+194
+00:09:32.520 --> 00:09:34.120
+nós teremos aqui que o resultado
+
+195
+00:09:34.120 --> 00:09:36.180
+vai ser igual a zero. Então a cada
+
+196
+00:09:36.180 --> 00:09:38.320
+duas mensagens nós iremos
+
+197
+00:09:38.320 --> 00:09:40.320
+salvar no arquivo.
+
+198
+00:09:40.400 --> 00:09:42.160
+E se fosse 10 seria da mesma forma, seria
+
+199
+00:09:42.160 --> 00:09:44.200
+para qualquer número aqui. Esse Batsize
+
+200
+00:09:44.200 --> 00:09:45.900
+ele é totalmente parametrizável.
+
+201
+00:09:46.760 --> 00:09:47.860
+Agora nós vamos então
+
+202
+00:09:47.860 --> 00:09:49.820
+utilizar aqui o nosso file
+
+203
+00:09:49.820 --> 00:09:51.780
+a page all lines
+
+204
+00:09:51.780 --> 00:09:53.820
+assim, nós temos um método assíncrono
+
+205
+00:09:53.820 --> 00:09:55.900
+para isso, então vamos colocar um await aqui,
+
+206
+00:09:56.520 --> 00:09:57.860
+nós precisamos informar qual
+
+207
+00:09:57.860 --> 00:09:59.520
+é o nome do arquivo, então vou colocar
+
+208
+00:09:59.520 --> 00:10:02.320
+stockprices.json,
+
+209
+00:10:02.320 --> 00:10:04.320
+pode ser json, mas vou colocar
+
+210
+00:10:04.320 --> 00:10:06.220
+aqui como TXT,
+
+211
+00:10:06.460 --> 00:10:11.240
+porque nós vamos colocar cada uma das mensagens de formato JSON em uma linha.
+
+212
+00:10:11.480 --> 00:10:17.280
+Então, eu vou colocar como sendo TXT e vou passar aqui agora Prices.
+
+213
+00:10:17.460 --> 00:10:20.380
+Podemos passar também o Context Cancellation Token.
+
+214
+00:10:20.980 --> 00:10:25.860
+É sempre importante nós repassarmos esses cancellation tokens que nós estamos recebendo.
+
+215
+00:10:26.200 --> 00:10:29.820
+E agora eu vou simplesmente dar aqui um prices clear.
+
+216
+00:10:31.140 --> 00:10:37.000
+E para nós termos um log, eu vou colocar simplesmente aqui log information salvando o batch.
+
+217
+00:10:37.100 --> 00:10:40.600
+Dessa forma nós saberemos quando nós estivermos salvando as mensagens.
+
+218
+00:10:41.320 --> 00:10:41.700
+Perfeito.
+
+219
+00:10:41.700 --> 00:10:42.080
+mensagens. Perfeito.
+
+220
+00:10:42.080 --> 00:10:44.580
+Nós temos aqui o nosso while, porém nós temos um problema.
+
+221
+00:10:44.060 --> 00:10:45.860
+Nós temos aqui o nosso while, porém nós temos um problema. Imagina que
+
+222
+00:10:45.860 --> 00:10:47.900
+o nosso client
+
+223
+00:10:47.900 --> 00:10:49.960
+envia três mensagens e
+
+224
+00:10:49.960 --> 00:10:52.020
+pare de enviar. Então nós iremos
+
+225
+00:10:52.020 --> 00:10:53.960
+aqui na segunda mensagem
+
+226
+00:10:53.960 --> 00:10:56.140
+nós vamos salvar, nós vamos
+
+227
+00:10:56.140 --> 00:10:57.680
+salvar as duas mensagens recebidas,
+
+228
+00:10:58.120 --> 00:11:00.080
+porém na terceira mensagem nós não iremos
+
+229
+00:11:00.080 --> 00:11:02.080
+salvar, porque 3 módulo
+
+230
+00:11:02.080 --> 00:11:04.100
+2 é igual a 1. Então nós não
+
+231
+00:11:04.100 --> 00:11:08.020
+salvamos, o nosso prices aqui vai ter ainda uma mensagem,
+
+232
+00:11:08.200 --> 00:11:13.960
+porém nesse ponto nós saímos aqui do nosso while, porque o client parou de enviar mensagens,
+
+233
+00:11:13.960 --> 00:11:19.980
+se nós simplesmente retornarmos uma resposta depois desse while, nós iremos perder esta mensagem,
+
+234
+00:11:20.340 --> 00:11:26.480
+portanto nós precisamos aqui salvar qualquer mensagem que possa estar aqui dentro de prices
+
+235
+00:11:26.480 --> 00:11:29.000
+Então basta nós fazermos isso daqui
+
+236
+00:11:29.000 --> 00:11:31.940
+Nós vamos colar aqui novamente
+
+237
+00:11:31.940 --> 00:11:35.100
+É claro que nós poderíamos extrair isso daqui para uma constante
+
+238
+00:11:35.100 --> 00:11:41.540
+Enfim, isso aí são detalhes de implementação que eu tenho certeza que vocês já sabem as melhores práticas para isso
+
+239
+00:11:41.540 --> 00:11:44.760
+Então nós salvamos aqui o que possa ainda estar em prices
+
+240
+00:11:44.760 --> 00:11:47.600
+E nós precisamos agora retornar a nossa mensagem.
+
+241
+00:11:48.340 --> 00:11:53.020
+Então nós vamos retornar aqui com message sendo igual a,
+
+242
+00:11:53.020 --> 00:12:01.700
+vamos colocar aqui, count, opa, count ações atualizadas.
+
+243
+00:12:02.560 --> 00:12:05.960
+E nós temos aqui a implementação do nosso método. Ele está aqui
+
+244
+00:12:05.960 --> 00:12:07.880
+com um erro. Deixa eu verificar
+
+245
+00:12:07.880 --> 00:12:09.800
+o que pode ser. Ah, sim, porque eu esqueci do ponto
+
+246
+00:12:09.800 --> 00:12:11.960
+e vírgula. Beleza.
+
+247
+00:12:12.440 --> 00:12:13.880
+Temos aqui já o nosso
+
+248
+00:12:13.880 --> 00:12:15.780
+método client
+
+249
+00:12:15.780 --> 00:12:17.600
+streaming implementado. Vamos testar.
+
+250
+00:12:17.920 --> 00:12:19.280
+Eu vou colocar aqui para executar.
+
+251
+00:12:19.860 --> 00:12:21.740
+Vamos aguardar que seja... Inicie a
+
+252
+00:12:21.740 --> 00:12:26.200
+aplicação. Já iniciou. Aqui no postman eu vou fazer a atualização
+
+253
+00:12:26.200 --> 00:12:28.200
+do nosso proto, vamos
+
+254
+00:12:28.200 --> 00:12:30.080
+verificar aqui, nós já temos o nosso
+
+255
+00:12:30.080 --> 00:12:32.420
+método updateStockPriceClientStreaming,
+
+256
+00:12:33.020 --> 00:12:34.180
+vamos até message,
+
+257
+00:12:35.300 --> 00:12:36.280
+eu vou colocar
+
+258
+00:12:36.280 --> 00:12:36.720
+aqui
+
+259
+00:12:36.720 --> 00:12:40.000
+price como sendo igual a 100,
+
+260
+00:12:40.280 --> 00:12:42.400
+por exemplo, e vou dar um invoke.
+
+261
+00:12:42.960 --> 00:12:44.160
+Porém, quando eu dou um invoke,
+
+262
+00:12:44.700 --> 00:12:46.160
+eu não estou de fato
+
+263
+00:12:46.160 --> 00:12:48.300
+enviando essa mensagem, eu estou simplesmente
+
+264
+00:12:48.300 --> 00:12:49.840
+iniciando a conexão
+
+265
+00:12:49.840 --> 00:12:51.860
+iniciando a nossa call
+
+266
+00:12:51.860 --> 00:12:54.060
+se você observar aqui do lado
+
+267
+00:12:54.060 --> 00:12:55.980
+do servidor
+
+268
+00:12:55.980 --> 00:12:58.340
+nós não temos nenhuma mensagem, nós não temos nenhum log
+
+269
+00:12:58.340 --> 00:13:00.140
+para eu enviar essas mensagens
+
+270
+00:13:00.140 --> 00:13:02.080
+através do push, nós podemos utilizar aqui
+
+271
+00:13:02.080 --> 00:13:04.220
+o send, então eu vou enviar aqui uma vez
+
+272
+00:13:04.220 --> 00:13:09.380
+foi enviado e nós vemos aqui que nós recebemos o preço para Petri 4
+
+273
+00:13:09.380 --> 00:13:10.640
+e nós não salvamos.
+
+274
+00:13:10.760 --> 00:13:12.840
+Observe que nós não temos o log aqui de salvando o batch.
+
+275
+00:13:13.220 --> 00:13:14.860
+Porém, ao enviar novamente, por exemplo,
+
+276
+00:13:14.860 --> 00:13:19.420
+poderíamos ter aqui Petri 3, 101, enviamos aqui
+
+277
+00:13:19.420 --> 00:13:21.220
+e agora sim nós salvamos o batch.
+
+278
+00:13:21.700 --> 00:13:23.740
+Então, a nossa lógica já está funcionando.
+
+279
+00:13:28.880 --> 00:13:29.420
+Poderíamos testar aqui, sei lá, com ABCD e com valor de 70,
+
+280
+00:13:34.580 --> 00:13:35.360
+enviar novamente, depois ABCD4 com valor de 80,
+
+281
+00:13:40.560 --> 00:13:41.180
+enviar novamente e poderíamos aqui enviar por fim isso daqui,
+
+282
+00:13:43.940 --> 00:13:48.860
+ASDF4 com valor de 90. Então temos agora cinco mensagens que nós enviamos até o momento.
+
+283
+00:13:49.060 --> 00:13:52.040
+Observe que nós temos aqui um, dois, três, quatro, cinco, perfeito.
+
+284
+00:13:52.600 --> 00:13:54.120
+E agora eu vou finalizar o stream.
+
+285
+00:13:54.740 --> 00:13:57.040
+Então, nós vamos aqui dar um end streaming.
+
+286
+00:13:57.900 --> 00:14:00.660
+Nós recebemos a mensagem de cinco ações atualizadas
+
+287
+00:14:00.660 --> 00:14:05.000
+e recebemos também a confirmação de que a chamada foi finalizada com sucesso
+
+288
+00:14:05.000 --> 00:14:06.300
+e temos aqui o nosso ok.
+
+289
+00:14:06.940 --> 00:14:10.940
+Ao navegarmos até a nossa aplicação do lado do server, nós temos aqui todos os nossos
+
+290
+00:14:10.940 --> 00:14:16.060
+logs, salvando o batch, salvando o batch, nós recebemos aqui o 90, não temos o salvando
+
+291
+00:14:16.060 --> 00:14:18.480
+o batch porque nós não logamos aqui ao final.
+
+292
+00:14:18.960 --> 00:14:32.520
+Porém, se nós verificarmos aqui na nossa solution, deixa eu verificar aqui, nós temos já o arquivo stock prices, então o arquivo está aqui salvo, e ao abrirmos o arquivo nós temos as 5 ações aqui salvas, exatamente da forma como nós enviamos, beleza?
+
+293
+00:14:32.940 --> 00:14:48.840
+Então, para esse exemplo aqui pode parecer que não fez muito sentido, que nós fizemos muita coisa que poderia ser bem mais simples, porém quando nós falamos realmente em números grandes, em milhões de regições, em milhões de registros que nós precisamos atualizar, com certeza essa
+
+294
+00:14:48.840 --> 00:14:53.140
+é uma forma bem eficiente. Eu espero que você tenha gostado dessa aula e agora na
+
+295
+00:14:53.140 --> 00:14:57.320
+próxima aula nós vamos verificar como isso funciona do lado do cliente. Vejo você lá!
+

@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.860 --> 00:00:22.880
+Nesta aula, nós vamos ver outro exemplo do Test Containers Module utilizando a ferramenta Playwright, que é construída pela Microsoft para trabalhar com testes em interfaces que rodam no browser, ou seja, aplicações web. Nós podemos rodar em vários browsers ao mesmo tempo, como Chrome, Edge, Firefox,
+
+2
+00:00:22.880 --> 00:00:41.170
+Enfim, pode rodar apenas em um browser só, em vários você define como você vai fazer, ele faz toda a navegação, preenchimento de formulários, nós conseguimos validar todo o comportamento que o usuário faria interagindo com o sistema. É uma ferramenta muito moderna e tem sido muito utilizada.
+
+3
+00:00:41.480 --> 00:01:11.460
+A questão é que você pode instalá-la diretamente na sua máquina e vai acabar baixando drivers desses browsers e o resultado dos testes pode não ser satisfatório, porque uma coisa é você rodar esse teste aí no Windows ou no seu Linux, mas a máquina do CI vai rodar com outros drivers diferentes. Até mesmo aqui nós podemos tirar screenshots do que está sendo testado, então pode ter um resultado diferente do que está na sua máquina.
+
+4
+00:01:11.460 --> 00:01:36.640
+Por isso que rodar tudo isso aqui em container é interessante, porque nós temos previsibilidade. Vai ter o mesmo resultado na sua máquina e no CI. Porém, você vai ter que ficar levantando o container manualmente do playwright, não vai ter isolamento, se você quiser rodar vários playwrights, aí entra o teste containers para organizar ainda mais esse ambiente. Aqui na página,
+
+5
+00:01:37.370 --> 00:01:57.530
+do modus temos a parte do playwright ele mostra que tem suporte apenas ao Node.js mas você vai encontrar para várias outras stacks também playwright roda com java com python com .NET ele só mostra para Node.js porque a documentação não está atualizada na verdade então
+
+6
+00:01:57.530 --> 00:02:10.540
+muitas vezes pode mostrar que só tem a ferramenta para tal stack pesquise se não tem uma lib que funciona com outra linguagem de programação que é igual esse caso inclusive a lib que está presente aqui
+
+7
+00:02:10.980 --> 00:02:33.810
+Nem é uma lib mantida pela equipe do TestContainers, é uma lib de terceiros, então isso pode acontecer também com o que está descrito na parte de mods. Nós temos lib para Java, para Python, você pode fazer a pesquisa, aí no caso cada lib vai ter um... ela vai iniciar o container, mas vai ter um comportamento um pouco diferente. Nós temos algumas formas para trabalhar com esse PlayWrite.
+
+8
+00:02:33.810 --> 00:03:03.290
+nós podemos levantar o container dele com os browsers e tudo o que é necessário e rodar os testes ou na nossa máquina ou num container separado. Então, os testes acessam o servidor do Playwright nesse container através de um servidor de WebSocket que vai estar rodando aqui no container. Ou podemos, nesse mesmo container que vai ser levantado do Playwright, colocar os testes lá dentro e rodá-los
+
+9
+00:03:04.510 --> 00:03:25.000
+diretamente junto com o Playwright, que é o que está sendo já programado com o modus dessa lib aqui do Node. Veja que tem uma constante que é o Playwright dashes to run into the container, então ele está programando aqui, ele está pegando a pasta do projeto
+
+10
+00:03:25.180 --> 00:03:40.660
+para na hora de criar o container, passa-se a imagem do playwright e qual é o caminho do projeto então na hora que ele iniciar ele já faz uma cópia automática já programada dentro da classe do playwright container aí depois ele faz a execução
+
+11
+00:03:41.330 --> 00:04:07.100
+dos testes com esse comando. Isso aqui é exatamente o caso do Node. Aí temos o Exit Code, que mostra se os testes falharam ou não através do código 01. E o Output, que nós queremos ver ali os erros que aconteceram. É importante para entender se deu algum erro ou também se deu sucesso, qual foi o resultado que foi retornado. Nós vamos ver os dois exemplos aqui
+
+12
+00:04:07.990 --> 00:04:37.000
+Nesta aula. Então o que eu já quero deixar claro é que para as outras stacks você vai encontrar também uma lib compatível com TestContainers e PlayWrite, mas ela normalmente não vai ter essa questão de copiar o projeto. Você pode fazer isso, mas aí usando as próprias funções de copiar e rodar lá dentro ou fazer essa separação. Por isso que eu quero mostrar essas duas formas para que você saiba a forma de trabalhar.
+
+13
+00:04:37.000 --> 00:04:56.070
+Nós vamos ter o laboratório agora na aula mostrando os dois exemplos, um isolado e outro colocando os testes totalmente junto com o container do Playwright. Neste primeiro exemplo de copiar os testes, então nós vamos ter, nesse caso do Node, um script.ts que vai levantar o container do Playwright
+
+14
+00:04:58.850 --> 00:05:23.760
+e dentro desse container teremos os testes, eles vão ser copiados e depois a execução. Então esse script.ts pode ser qualquer coisa. Eu vou utilizar o vtest como conveniência porque no momento que eu salvar um teste.ts ele desencadeia o iniciar de um novo container, vai lá e executa os testes. Aí tanto faz, isso aqui também é muito usado se eu quero trabalhar dessa forma.
+
+15
+00:05:23.760 --> 00:05:48.310
+Então, eu instalei a lib do TestContainersNodePlayWrite no package JSON da raiz, mas aqui nós temos o exemplo que nós vamos trabalhar, que é o 07PlayWriteModule, com o projeto avançado, que vai mostrar o trabalho isolado, e este que nós vamos ver agora rodando tudo junto. Então, dentro desse simple, temos um projeto
+
+16
+00:05:49.720 --> 00:06:16.930
+independente, que usa o Express apenas para poder fornecer algumas páginas, como a página padrão, que tem a Home, a About, uma API. Então, ele tem o package.json dele com esse Express e tem a lib do Node para que nós possamos criar os testes. Então, aqui tem o E2E com os testes programados. Então, para a AboutPage, eu quero ver as informações que estão sendo mostradas.
+
+17
+00:06:18.070 --> 00:06:36.020
+Pego a instância do page e navego para a barra about. Aí vejo se tem o título about page, vejo os elementos, posso fazer a navegação para o instrumento de formulário. E assim nós vamos fazendo essas acertações, cada stack vai ter a sua forma de fazer isso. Então temos esses três testes.
+
+18
+00:06:37.510 --> 00:06:58.720
+Veja que eles não levantam o container. Quem vai levantar vai ser esse que está fora do projeto. Eu coloquei ele exatamente fora porque ele vai usar aqui o vtesc. Eu posso até tirar essa parte aqui de cima que não precisa ser importado porque nós fizemos o globals. E aí temos o describe, ele vai ter uma função
+
+19
+00:07:00.350 --> 00:07:18.490
+que vai determinar o path do projeto, como o exemplo Project Simple, vai levantar o container com a imagem, temos várias versões da imagem, temos inclusive específicas, essa aqui é para Node, temos para Java, para Python, enfim.
+
+20
+00:07:20.550 --> 00:07:41.060
+Aí como estamos passando essa variável? Ele vai copiar, na verdade, todo o projeto que nós podemos pedir para ele levantar. Tem um arquivo de configuração do Playwright na raiz. E aqui nós falamos que o projeto vai rodar na porta 3000. E eu posso já falar pra ele iniciar o projeto antes dele rodar os testes, quando eu pedir pra ele rodar os testes.
+
+21
+00:07:41.780 --> 00:07:54.070
+Então quando o container é iniciado, nós vamos fazer um container exec rodando esse comando npx playwritetest Então isso aqui roda o teste, mas antes ele vai levantar a aplicação com o Express
+
+22
+00:07:56.310 --> 00:08:16.310
+Aí depois ele vai rodando todos os testes. Aí eu pedi para ele fazer um reporter HTML, porque nós podemos gerar um HTML de tudo que ele executou, baixar para nossa máquina para que a gente possa ver o resultado. Então como ele retorna aqui o output e o exit code, podemos fazer um console.log disso, e depois vem a parte
+
+23
+00:08:16.630 --> 00:08:45.280
+De baixar, veja só. Do container, temos um copyArchiveFromContainer. Passamos o caminho aonde ele vai gerar o relatório lá dentro. Eu já sei que é esse caminho, playwrite barra playwritereport. Aí com esse código aqui do Node, que eu não quero entrar em detalhes, ele vai pegar esse string que está aqui e converter no HTML, que vai ser armazenado exatamente nessa pasta. E aqui eu já tinha feito um teste anteriormente. Aí depois ele vai mostrar que o relatório foi salvo, container parou,
+
+24
+00:08:46.160 --> 00:09:00.420
+Então essa função retorna o output, o código, e ela está sendo executada em um hit ou no teste, tanto faz o que eu quero utilizar. Então veja, é o vTest desencadeando no teste. Isso aqui poderia ser usado muito bem
+
+25
+00:09:01.870 --> 00:09:25.060
+E como o playwright tem uma imagem que é por volta de 2GB, é bom aumentar o timeout. Então eu coloquei aqui um timeout de 4 minutos, porque é na primeira vez que rodar, ele vai baixar e etc, mas eu já tinha executado antes. Então vamos fazer aqui uma execução do npm run test passando esse arquivo.
+
+26
+00:09:26.930 --> 00:09:51.420
+Como ele fica fora, esse ts aqui, ele não olha essa nodemods que está aqui dentro, ele vai olhar a nodemods que está na raiz. Pronto, então temos o output, ele rodou os cinco testes usando os cinco workers, porque até ele faz um isolamento dentro dele mesmo. Se nós quisermos ver o resultado, ele está falando para rodar esse npx.sprite.showReport, eu não vou fazer isso porque o container inclusive deve ter morrido.
+
+27
+00:09:52.410 --> 00:10:17.760
+o hulk já destruiu mas como nós baixamos ele para cá ele já está presente aqui vamos fazer aqui um review em file explorer e abrir então tem cada teste as execuções ele vai mostrar também outras informações tiver um erro também vai mostrar com mais detalhes ele fez o teste aqui no chromium
+
+28
+00:10:19.020 --> 00:10:38.890
+que é o driver que ele baixou. Essa maneira é interessante, mas eu não posso pegar um teste específico, por exemplo, eu quero pegar esse aqui do aboutPage e fazer uma execução somente dele para ficar brincando com ele. Não temos essa disponibilidade, por isso que o outro exemplo pode ser interessante
+
+29
+00:10:40.170 --> 00:11:09.290
+para que você tenha mais liberdade. Então, aqui nós já temos mais controle, porque o comando de teste está dentro do próprio projeto e eu instalei a lib do teste containers-node-playwrite. Aqui na configuração dele não temos aquele web, porque os testes são autossuficientes. Aqui nós podemos ver que eu coloquei somente dois, o API e o homespec,
+
+30
+00:11:10.630 --> 00:11:34.510
+Olha que legal. Aqui embaixo eu tenho os testes só preocupados com a navegação. E aqui em cima, como se fosse o setup de cada teste, ele vai levantar o container, mas eu não tenho mais o PlayWriteContainer lá do TestModules, porque nesse caso
+
+31
+00:11:36.650 --> 00:12:06.550
+Eu não quero copiar o projeto pra lá e ele exige que eu passe um segundo parâmetro e depois pode dar problema. Então, nada impede de eu usar generic container também e é um conhecimento que nós estamos adquirindo aqui na aula. Cria seus próprios generic containers quando um container do mod não adequar ou faça uma extensão ou algo assim. Eu poderia até fazer uma extensão do próprio e mudar o comportamento dele. Mas aqui eu estou criando o container de forma genérica
+
+32
+00:12:06.550 --> 00:12:24.000
+Justamente para poder rodar apenas o servidor, veja que o comando é diferente. Então esse npx playwright run7 vai levantar na porta 3001 e nós vamos expor essa porta. Mas como eu estou dentro do container e o container vai precisar acessar minha máquina,
+
+33
+00:12:25.790 --> 00:12:52.920
+Eu estou usando um extra-hosts, eu não vou explicar isso aqui agora, tem um conceito que você aprende com o Docker, depois na parte de redes nós vamos destrinchar isso aqui, mas com esse host docker interno, nós vamos conseguir fazer com que o container acesse a nossa máquina. Aqui é só uma dica, se você já quiser testar, mesmo ainda sem eu entrar em detalhes, vá no seu etc-hosts e coloque
+
+34
+00:12:54.320 --> 00:13:23.890
+127.0.0.1 host docker internal no windows tem que ser lá na src32 barra drivers etc hosts tá não pode ser o do WSL então aqui ele vai conseguir fazer esse acesso então veja é o próprio teste que antes dele criar a instância da página ele cria o container aí aqui ele está fazendo a conexão com o websocket do playwright ao ele fazer
+
+35
+00:13:25.090 --> 00:13:53.370
+Essa definição, estamos criando um browser com acesso remoto e criando uma página que vai ser passada para cada teste. Então, aqui, a execução é diferente. Entramos na pasta, Advanced, aí podemos fazer npm run test para poder rodar todos os testes. Aí ele vai levantar o container.
+
+36
+00:13:57.130 --> 00:14:25.030
+Para cada teste, ele levanta um container. Aqui nós estamos trabalhando de forma, de fato, isolada. E ele acabou falhando nos testes. Ele não conseguiu acessar o endereço. Se eu não fiz nada de errado aqui, eu não mudei? Ah, já sei porquê. Claro, né? Aqui eu tenho que levantar o projeto de forma manual.
+
+37
+00:14:25.840 --> 00:14:48.670
+Então, eu rodo o npm start na minha máquina, agora ele está avisando que está rodando a porta 3000, e aí eu rodo os meus testes. Aí ele mostra, conectou lá com o WebSocket e depois parou o container. Aí vem o próximo teste, o da home, ele mostra exatamente qual é o teste. Pronto.
+
+38
+00:14:51.860 --> 00:15:15.150
+Aqui me dá a liberdade de fazer um npm run test, eu posso colocar aqui, qual que é o caminho dos testes? Estão programados aqui, é 2e mesmo, né? É 2e, posso rodar somente um teste. Você pode fazer a integração com a sua IDE, enfim. Você que escolhe a forma de trabalhar, essa forma aqui nós podemos rodar vários playwrights ao mesmo tempo
+
+39
+00:15:16.550 --> 00:15:44.190
+tudo controlado pelo próprio código é muito legal esse tipo de proposta e abre o leque você começa a entender que você pode criar um lego juntando uma série de coisas inclusive já atiçando aqui a curiosidade imagina que você poderia aqui eu estou rodando a minha aplicação diretamente mas você poderia colocar um docker file nela e criar um script que
+
+40
+00:15:45.540 --> 00:16:13.110
+levanta a aplicação com o teste containers, mais banco de dados também com o teste containers, cria todo um panorama e vai lá e lança o seu playwright para poder fazer o teste. Você poderia mudar esse lego aqui, ao invés de trabalhar com um banco de dados com determinadas configurações, você muda e roda os testes novamente, enfim, o céu aqui é o limite. Então, eu queria deixar essa opção clara, porque mostra também que nós podemos
+
+41
+00:16:14.870 --> 00:16:38.040
+criar containers com o genérico container mesmo, tendo alguma coisa já programada no testmods para que você organize determinados comportamentos. Nesse caso aqui ele até mostra, como estou rodando os testes locais, o last run que lista os testes que falharam, no caso todos passaram. Podemos também fazer snapshots, aí você pode brincar mais com a ferramenta.
+
+42
+00:16:38.740 --> 00:16:45.360
+eu deixei aqui na raiz também um readme que vai servir para todo projeto mas dicas de como que você faz
+
+43
+00:16:46.360 --> 00:17:14.520
+a preparação para poder rodar, principalmente essa questão do playwright na parte do simple. Entre na pasta, faça o npm install e depois execute os testes na raiz. Para o caso do advanced, entre na pasta advanced, faça o npm install, aí você tem que iniciar o npm start numa aba do terminal e rodar os testes na outra, estando na pasta advanced para os dois, enfim.
+
+44
+00:17:14.520 --> 00:17:25.180
+aí tem um pouco também da estrutura que a gente vai crescendo ao longo do projeto então você já tem agora vários exemplos para brincar e já acrescentar no seu dia a dia
+

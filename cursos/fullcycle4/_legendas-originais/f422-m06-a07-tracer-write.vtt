@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:25.430
+Pessoal, nós falaremos agora sobre o padrão TracerWrite ou rastreador de escrita, algo do tipo, que nada mais é do que uma variação do padrão anterior. Bom, no padrão anterior, nós vimos que a nossa aplicação, pelo menos aqui no passo 2 da implementação desse padrão, ela vai escrever nos dois bancos de dados. Porém, a leitura vai acontecer somente no banco de dados antigo, porque o banco de dados antigo, nesse momento, é a fonte da verdade. Nós estamos somente
+
+2
+00:00:25.430 --> 00:00:52.900
+validando se a escrita acontece corretamente no banco de dados novo, senão nós não vamos ter nenhum problema. Uma vez que isso seja validado, aí sim nós transferimos a fonte da verdade para o banco de dados novo. Nós vamos começar a executar as operações de leitura somente no banco de dados novo e nós vamos desativar o banco de dados antigo. Então é isso. Em nenhum momento nós teremos os dois bancos de dados funcionando como a fonte da verdade.
+
+3
+00:00:52.900 --> 00:01:10.380
+Agora, esse novo padrão, ele varia no sentido de que essa transferência da fonte da verdade, ela vai acontecer de forma gradual. Ou seja, nós vamos escrever nos dois bancos de dados, igual nós fizemos no padrão anterior, porém, nós vamos ler dos dois bancos de dados.
+
+4
+00:01:10.620 --> 00:01:26.090
+essa essa leitura ela pode acontecer nos dois bancos de dados porque nós vamos considerar que a fonte da verdade está nos dois bancos de dados seja em um seja em outro certo bom isso não parece fazer muito sentido porque com certeza adiciona uma complexidade muito maior
+
+5
+00:01:26.090 --> 00:01:51.980
+ao nosso processo de migração. Porém, vai fazer sentido, porque nós queremos evitar o problema de virar a chave de uma única vez. Porque quando nós fazemos essa grande virada de chave, quando nós simplesmente desativamos o banco de dados e passamos a utilizar um outro, se acontecer algum problema, o impacto pode ser grande. Então, às vezes, fazer rollback vai ser complicado, na maioria das vezes. Se acontecer algum problema, vai ser muito complicado de solucionar aquele problema.
+
+6
+00:01:51.980 --> 00:02:15.170
+e é uma mudança muito grande para ser feita de uma única vez em muitos cenários. Então, em todos os padrões que nós vimos aqui, nós sempre priorizamos isso, sempre a ideia de realizar essa migração, essa decomposição de uma forma incremental, para que se nós tivermos algum problema, a gente consiga resolver esse problema mais facilmente, a gente consiga progredir também
+
+7
+00:02:15.170 --> 00:02:43.600
+de forma mais tranquila, dia após dia, e não tentar fazer uma mudança, uma release muito grande, que pode causar também um impacto muito grande. Então, vamos lá. Vamos entender como esse padrão funciona. Vamos considerar aqui nesse exemplo que nós vamos primeiro decompor o banco de dados. Então, nós não temos ainda o nosso novo microserviço. Alguém pode estar trabalhando já nesse novo microserviço, porém, por enquanto, nós vamos focar aqui na decomposição do banco de dados.
+
+8
+00:02:43.600 --> 00:03:07.230
+Então, nós vamos ter o nosso monolito e vamos considerar aqui agora o contexto de catálogo. No contexto de catálogo, nós temos as tabelas de hotéis, de quartos, de taxas, de tipos de quartos e assim por diante. Eu ilustrei aqui somente essas três tabelas, hotéis, quartos e taxas. Bom, as operações de leitura e escrita são realizadas nesse banco de dados aqui do monolito.
+
+9
+00:03:07.230 --> 00:03:17.590
+para essas três tabelas. Agora, nós vamos criar um novo banco de dados, que é o banco de dados de catálogo, e nós vamos começar a executar essa migração gradual.
+
+10
+00:03:18.010 --> 00:03:37.750
+somente para a tabela de hotéis. Então é gradual no sentido de que nós podemos também selecionar algumas tabelas. Nós não precisamos migrar todo o conjunto de dados. Nós vamos aqui selecionar somente hotéis e nós vamos começar a sincronizar as informações com a tabela de catálogo. Ou seja, nós podemos criar aqui
+
+11
+00:03:37.750 --> 00:03:58.810
+ou utilizar aqui nesse ponto um CDC, de forma que tudo que nós escrevemos aqui dentro do monolito reflita aqui também dentro do catálogo. Uma outra forma que nós temos de sincronizar as informações é escrever, alterar o nosso monolito para escrever nos dois bancos de dados, tanto aqui no banco de dados antigo como no banco de dados novo.
+
+12
+00:03:59.150 --> 00:04:24.360
+Nosso objetivo é garantir que as informações estão sendo sincronizadas. Elas estão aqui dentro desse novo banco de dados, apesar de ninguém ainda estar utilizando esse banco de dados. No momento que nós estivermos confortáveis de que, beleza, nós temos aqui a sincronização dos dados, agora nós temos todas as informações dentro do novo banco de dados aqui do catálogo, nós então vamos começar a alterar o nosso monolito para...
+
+13
+00:04:24.610 --> 00:04:51.900
+realizar a leitura nesse novo banco de dados. Nós não precisamos fazer isso de uma forma totalmente em uma única release. Nós podemos começar a alterar algumas queries, que antes consultavam o monolito, agora elas podem consultar a tabela de hotéis. Nós podemos fazer isso de forma gradual, porque nós consideramos esses dois bancos de dados como a fonte da verdade, uma vez que nós já verificamos que o mecanismo de sincronização está funcionando.
+
+14
+00:04:51.900 --> 00:05:17.480
+Nós tivemos um tempo para validar aqui que a sincronização está acontecendo OK dentro do nosso banco de dados de catálogo, que é o novo banco de dados. Então, nós fazemos essa migração gradual, vamos alterando, até que nós vamos chegar num ponto em que a leitura... Todos os pontos do nosso monolito que fazem a leitura de hotéis agora estão lendo do banco de dados novo, do banco de dados de catálogo.
+
+15
+00:05:17.480 --> 00:05:23.120
+E agora aqui dentro do monolito nós temos somente a escrita. Então, nós escrevemos no monolito...
+
+16
+00:05:23.490 --> 00:05:52.520
+Essas informações são sincronizadas através de CDC ou de algum outro mecanismo e elas são atualizadas aqui no banco de dados de catálogo. E todas as operações de leitura acontecem aqui dentro de catálogo. Eu coloquei aqui uma observação porque nós precisamos agora lidar com consistência eventual, porque nós vamos ter um delay entre a informação ser salva aqui dentro do monolito e estar disponível para leitura dentro do banco de dados de catálogo. Beleza? Então, esse daqui é um ponto que precisa ter atenção. Se a sua aplicação não suporta,
+
+17
+00:05:52.520 --> 00:06:10.610
+A consistência eventual, então talvez isso não seja o padrão que você vai utilizar. Beleza, agora que nós já estamos realizando todas as operações de leitura aqui dentro, ficou simples. Nós podemos agora alterar o nosso monolito para também já escrever diretamente no catálogo
+
+18
+00:06:11.080 --> 00:06:39.950
+e deixar de lado depois o monolito. No primeiro momento, às vezes, o monolito vai escrever em ambos, então ele pode escrever no monolito, no banco de dados do monolito, para que, caso aconteça algum problema, possa ser feito o rollback, mas ele também já vai escrever dentro do banco de dados de catálogo e vai desativar essa sincronização automática que nós tínhamos antes. Nesse ponto, nós podemos remover a tabela de hotéis. Agora nós já não precisamos mais da tabela de hotéis aqui dentro, porque nesse ponto,
+
+19
+00:06:39.950 --> 00:07:00.520
+Todas as leituras escritas são realizadas aqui dentro deste banco de dados de catálogo, portanto ele pode ser a nossa única fonte da verdade. E aí nós podemos repetir o mesmo processo para todas as demais tabelas e no fim nós teremos migrado todo o nosso contexto de catálogo para um novo banco de dados, tá? Então...
+
+20
+00:07:00.520 --> 00:07:28.270
+É algo semelhante ao que nós vimos no padrão anterior, porém agora a migração da fonte da verdade acontece de uma forma gradual. Mas e se eu já tiver realizado a decomposição da minha aplicação? Ou seja, se eu já tiver um novo microserviço de catálogo, dá para utilizar também esse padrão? E sim, dá para utilizar. Desde que você já tenha refatorado o seu monolito para trocar informações diretamente com esse microserviço de catálogo e não acessando o banco de dados.
+
+21
+00:07:28.270 --> 00:07:51.370
+Observe que nesse caso, o Monolitho, se ele precisar de informações de hotéis, de quartos e de taxas, ele não consulta mais o banco de dados. Ele vai consultar uma API, um JRPC, ele vai consultar alguma coisa através de serviço. O que acontece aqui dentro do catálogo, aí não interessa para ele. Se o catálogo está acessando o banco de dados antigo, o banco de dados compartilhado,
+
+22
+00:07:51.370 --> 00:08:05.290
+Beleza, não tem problema. Se ele migrou, se ele removeu a tabela de IOTES daqui e está utilizando somente uma entidade catálogo, beleza, não tem problema também, porque quem controla as informações agora é o nosso novo microserviço. Certo?
+

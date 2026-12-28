@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:01.160 --> 00:00:28.350
+Nesta aula, nós vamos, de fato, consolidar esse conceito de não usar usuário non-boot em containers e também na imagem, mas nós vamos ver alguns macetes e recomendações muito importantes. Nós já entendemos isso. Agora, vamos praticar de fato e colocar uma pá de cal nessa necessidade. A primeira coisa que nós devemos fazer nesse ponto é entender a imagem base que foi escolhida para ver qual tipo de
+
+2
+00:00:29.800 --> 00:00:58.350
+Usuário que vem por padrão nela, porque toda imagem vai vir um usuário por padrão. Então, vou fazer aqui um docker pull nessa imagem que eu escolhi. E vou fazer um docker image inspect, porque ele vai mostrar pra mim qual é o usuário padrão. Então, na verdade aqui na parte de config, nós não temos nenhum usuário atribuído, pode vir assim.
+
+3
+00:00:59.970 --> 00:01:19.930
+Nesse caso, pode vir algum outro usuário, mas normalmente é o último. Quando a gente tiver dúvidas, eu posso ainda fazer um docker run aqui nessa imagem com "-it", aí coloco aqui um bash no final.
+
+4
+00:01:22.480 --> 00:01:31.110
+Na verdade, tem esse inspect como intruso aqui no comando. Então, se eu fizer um who and I, ou dependendo da distribuição, se eu não tivesse comando,
+
+5
+00:01:33.540 --> 00:02:03.150
+procure um comando que vai mostrar qual é o usuário. Ah, peraí, eu não sei qual é o id dele, né? Só porque o id representa aquela intenção do usuário. Se for o id 0, às vezes pode ser chamado com outro nome, mas eu sei exatamente que é o id 0, então ele vai ter permissão pra tudo. A intenção dele é justamente não ter nenhuma restrição envolvida, tá? Quando você começa, então,
+
+6
+00:02:03.930 --> 00:02:29.700
+com seu from independente das steps que tem dentro da sua imagem, então você vai estar com esse usuário root, já que ele é o padrão. Já que ele está com esse usuário root, nós temos aquela recomendação, faça a preparação da sua imagem, instale as coisas necessárias, faça isso logo no topo. Pra depois você fazer a atribuição do seu usuário com a instrução user, então
+
+7
+00:02:30.640 --> 00:02:50.870
+Pronto. Você vai ter esse usuário já atribuído daqui pra baixo. Tudo que for ser executado vai ser sempre executado. Imagina que você tá logado com esse usuário. Então você tem permissões mais restritas. Em Imagens, Node, nós já temos um usuário não root que é o próprio Node que já vem.
+
+8
+00:02:50.870 --> 00:03:20.320
+inclusive acho que durante as aulas nós vimos que é adicionado... é usado em comando para poder criar esse usuário então nós podemos já usá-lo logo de cara, mas não é assim em outros tipos de imagem como Python, que eu trabalho bastante vai ter que ser criado esse usuário não root então a questão é que a distribuição do Linux tem comandos diferentes se você está numa distribuição derivada de um Debian é o user edge com "-mnode", no caso
+
+9
+00:03:20.710 --> 00:03:43.540
+Se for um alpine, é useradd-node. Tem algumas outras opções aqui, mas só isso aqui já seria suficiente para que a gente habilitasse o login desse usuário, acessando ali via ssh ou bash e também criando a pasta dele, //node, para que você faça qualquer coisa.
+
+10
+00:03:44.370 --> 00:04:06.340
+Exatamente assim. Por isso eu vou deixar isso aqui comentado, porque nessa imagem não faz sentido, mas aqui está registrado essa questão. E aqui veja, uma ordem de execução depois que está estabelecido esse userNode, nós poderíamos não ter esse mkdir. Eu já falei sobre isso, mas agora é o momento para deixar isso bem claro.
+
+11
+00:04:08.650 --> 00:04:33.510
+O workdir define já, ele cria a pasta se ela não existir. Você pode até colocar aqui xpto e tal. Ele sai criando. Porém, mesmo que você coloque esse userNode ou um usuário não root, quando ele vai fazer esse comando aqui, essa pasta acaba pertencendo ao root, tá? Então, depois nós podemos ter problemas justamente porque o dono dessa pasta não é o nosso usuário.
+
+12
+00:04:35.010 --> 00:04:42.960
+Então, para o caso do workdir, faça o mkdir antes para que ele crie essa pasta
+
+13
+00:04:43.850 --> 00:05:08.470
+isso vale às vezes se você estiver utilizando o workd normalmente se usa também um caminho que é o sr-source e aí coloca app ou qualquer coisa assim então faça também essa criação para que você de fato tenha essa pasta começando ali aqui dentro do home barra node qualquer coisa que eu criasse tendo esse usuário não root é dele
+
+14
+00:05:08.470 --> 00:05:30.820
+Mas essas instruções do Docker, elas podem apresentar um comportamento que a gente não espera. Da mesma forma, na hora que você for fazer um copy, e é um copy justamente que as coisas precisam estar com a permissão do seu usuário no root, use o shall. Porque ele vai fazer o copy e depois vai fazer aquele comando shall
+
+15
+00:05:32.110 --> 00:05:50.880
+no caso aqui "-r", aí node, node, lá no caminho que você tá copiando, que aqui no caso é a própria workd que nós estamos definindo então tome muito cuidado, né? Quase sempre é recomendado que a gente faça o copy também com esse shall pra que nós limitemos essas permissões
+
+16
+00:05:50.880 --> 00:06:06.120
+A questão é que vai dar mais segurança e vai evitar problemas. Se eu não faço esse copy aqui depois na hora de executar o Node, eu posso ter uma série de questões com permissão. Outro ponto importante é quando nós estamos trabalhando com Multistage. Nós podemos ficar um pouco mais...
+
+17
+00:06:06.120 --> 00:06:32.240
+relaxados ou despreocupados em não usar esse usuário não root em etapas que não são a etapa final. Então, eu já estou aqui no CI, então deixo o usuário root mesmo não. Isso pode trazer insegurança aqui, porque você está construindo a imagem. Na parte aqui do builder também. Se acostume sempre a trabalhar com essas permissões limitadas. Isso vai te dar mais conhecimento, vai fazer com que você pense mais.
+
+18
+00:06:32.240 --> 00:06:41.620
+vai trazer mais segurança para sua imagem e vai ajudar a construção dessa imagem final vamos pegar aqui um outro caso
+
+19
+00:06:42.010 --> 00:07:02.800
+que é muito comum, eu tenho aqui essa parte final do multistaging e vamos supor que a nossa aplicação aqui vai fazer a escrita de logs, por algum motivo é necessário, estou pegando aqui uma situação aleatória ela vai escrever logs em var log, vamos dar uma olhadinha exatamente nessa pasta
+
+20
+00:07:03.730 --> 00:07:32.520
+então eu vou fazer aqui a entrada nesse node 23 slim vou fazer um ls menos l em barra var barra log essa pasta de logs que nem existe aqui no caso dessa imagem... ah, na verdade eu fiz errado aqui, né? acho que eu tô vendo que não tem log a pasta log ela é um diretório que tá com esse d então quem é o dono dela? é o usuário root e tem o grupo dele mesmo que é o root
+
+21
+00:07:34.050 --> 00:07:37.990
+Ele pode read, write e execute.
+
+22
+00:07:39.400 --> 00:08:08.110
+Quem faz parte do grupo de Routing pode ler e executar. Pode ser um pouco estranho ter a permissão de executar na pasta, mas a execução seria, eu posso entrar nela para poder ver os arquivos. Não significa necessariamente chamar a pasta, porque você não vai executar ela, somente para um script. Também para os outros grupos, só pode ler e entrar nela para poder ver alguma coisa. Então,
+
+23
+00:08:08.110 --> 00:08:31.140
+Um erro muito comum é chegar aqui, eu poderia colocar isso numa outra pasta dentro do bar home aqui, bar note, já a pasta do usuário, mas um erro muito comum seria fazer um comando de shall menos, na verdade não precisa nem do "-r", eu poderia colocar aqui o node, dois pontos, node
+
+24
+00:08:32.310 --> 00:08:51.560
+aqui já estaria errado porque nesse momento eu estou com um usuário não root então esse comando não vai surtir efeito porque eu não tenho permissão que o root é que é o dono dela então ele que vai conseguir fazer essa mudança então teria que subir esse comando para cá
+
+25
+00:08:52.510 --> 00:09:19.560
+Mas, ao fazer isso, você expõe totalmente, porque agora você mudou totalmente a propriedade, quem é o dono agora é o userNode, e a parte de logs do container é uma parte sensível e pode trazer insegurança. Então, como a gente poderia lidar com isso? É uma dúvida. Como eu poderia fazer de uma forma segura? Nós podemos, primeiro, criar um grupo
+
+26
+00:09:21.180 --> 00:09:48.330
+Vou usar aqui o grupo add, para poder fazer a criação de um grupo, que eu vou chamar de log writers, que são os escritores de log. Aí logo em seguida, eu vou colocar essa instrução como seria recomendado, de a gente fazer tudo numa linha só. Vou usar o usermod-ag, para poder adicionar nesse grupo de logs,
+
+27
+00:09:49.270 --> 00:10:10.430
+Vou colocar logs no plural, writers, vou adicionar justamente o usuário node, então agora o usuário node faz parte desse grupo. Então, eu posso fazer agora o shall, mantendo o root como proprietário, agora mudando
+
+28
+00:10:11.670 --> 00:10:35.920
+qual é o grupo que é dono também que é esse grupo de logs writer então eu atribuo aqui para a pasta var logs e aí para poder finalizar porque na hora que mesmo que eu faço essa mudança nós temos que olhar aqui que esse grupo que é o do segundo bloco
+
+29
+00:10:37.230 --> 00:11:05.210
+O grupo pode ler e executar, mas eu quero escrever. Então, eu vou ter que fazer um chmod para poder mudar as permissões. Eu vou ter que colocar um 775. Por quê? O 7 é o usuário que é dono, então ele pode fazer tudo. Nós queremos fazer tudo também, então tem que colocar o 7 e o 5 vai continuar essa permissão de leitura e execução. Então, pronto.
+
+30
+00:11:06.540 --> 00:11:30.470
+Agora, vamos fazer aqui, eu estou com um bake, vou colocar aqui o master.js.prod, vou entrar na pasta, vou criar uma pasta security, user, non-root, vamos executar aqui. Isso vai ser rápido.
+
+31
+00:11:32.620 --> 00:12:00.830
+que ele tem cache disso, ou se eu não tiver apagado, mas também vai ser rápido. Acho que eu tinha apagado, tinha rodado o comando aqui de apagar o cache. Mas agora o restante vai ser bem rápido. Ele está rodando a etapa do builder. Beleza, exportou a imagem. Então, vamos fazer aquela mesma execução, porém da... deixa eu olhar o nome da imagem que eu não lembro de cabeça.
+
+32
+00:12:04.610 --> 00:12:31.370
+nestjs, então aqui vai ser nestjs vamos fazer um ls menos l em barra var para ver a mudança então olha só tá vendo que agora o grupo ele pode escrever ler e executar
+
+33
+00:12:32.400 --> 00:13:02.190
+os outros podem ler e executar. Ok. Se eu fizer aqui um id do node, posso ver que agora ele faz parte, que o usuário pode fazer parte de vários grupos, do próprio grupo dele, do id 1000, e agora do grupo 1001, que ele criou, que os grupos também tem esse id. Então, se eu quiser fazer um touch barra var barra log barra test.txt,
+
+34
+00:13:10.560 --> 00:13:38.180
+Tá aqui, meu arquivo que eu acabei de criar. Ele pertence ao Node. Então, isso aqui, mudando pelo grupo, traz mais segurança. Mas o que seria o ideal, na verdade? Se eu pudesse fazer, traria mais segurança. Isso aqui deixa a brecha, justamente porque eu estou criando esse grupo e dando essa permissão pra ele. Eu poderia apenas fazer
+
+35
+00:13:38.440 --> 00:14:06.950
+um mkdir em //log myapp, por exemplo, e depois eu faço o shall, mudando a propriedade dessa pasta para o usuário Node. Então, é só fazer aqui //log myapp. Então, voltando aqui. Vou fazer o export.
+
+36
+00:14:08.420 --> 00:14:31.900
+Agora vamos fazer um ls barra var barra log. Então tenho aqui ó, myapp, se eu fizer com "-l", agora ele vai mostrar que somente essa pasta é do myapp, então eu não exponho a pasta log que pode estar sendo escrita, usada por outros processos. E é somente isso aqui que está exposto.
+
+37
+00:14:33.130 --> 00:15:02.730
+Então, é muito melhor fazer assim do que da outra forma, mas aqui eu estou mostrando a forma segura de a gente entender as permissões e fazer a atribuição correta. A questão é que, numa imagem de produção, nós podemos liberar o que é necessário, que a gente volta exatamente a quê? O princípio do mínimo privilégio. Se você chega na sua pasta
+
+38
+00:15:06.270 --> 00:15:15.640
+pelo seu Dockerfile e faz um 777 nela ou muda o SHAW totalmente pra ela você está abrindo essa brecha.
+
+39
+00:15:15.990 --> 00:15:36.290
+Nós temos que partir do princípio. Não, eu só quero liberar o que é necessário. Então, é uma filosofia, um princípio para que a gente torne esse ambiente mais seguro. A questão é, use um usuário non-root e faça suas configurações para ter o mínimo de permissões possíveis liberadas para aquele usuário.
+

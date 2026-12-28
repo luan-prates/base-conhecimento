@@ -67,9 +67,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 **Também falam do tema:**
 
-- [Prática: Que tal um cafezinho](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a04-pratica-que-tal-um-cafezinho.md) — Marketing Pessoal, 06:17, 2 menções
 - [Prática: Se dispondo](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a03-pratica-se-dispondo.md) — Marketing Pessoal, 07:41, 5 menções
 - [Buscando Serendipidade](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a07-buscando-serendipidade.md) — Marketing Pessoal, 10:55, 6 menções
+- [Prática: Que tal um cafezinho](../cursos/fullcycle/fc12-marketing-pessoal/m07-se-faca-ser-lembrado-networking/fc12-m07-a04-pratica-que-tal-um-cafezinho.md) — Marketing Pessoal, 06:17, 2 menções
 - [O que mudou?](../cursos/fullcycle/fc12-marketing-pessoal/m08-recapitular/fc12-m08-a01-o-que-mudou.md) — Marketing Pessoal, 03:36, 11 menções
 - [Reconhecimentos e títulos técnicos](../cursos/fullcycle/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a25-reconhecimentos-e-titulos-tecnicos.md) — Marketing Pessoal, 04:56, 12 menções
 - [Prompt para geração de PRD](../cursos/fullcycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a10-prompt-para-geracao-de-prd.md) — Design Docs com IA, 06:55, 19 menções
@@ -91,3 +91,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Reflexões importantes](../cursos/fullcycle/fc12-marketing-pessoal/m02-quem-e-voce-quem-pensam-que-voce-e/fc12-m02-a02-reflexoes-importantes.md) — Marketing Pessoal, 12:36, 8 menções
 - [Ilusão do cartao de visita](../cursos/fullcycle/fc12-marketing-pessoal/m04-se-conheca/fc12-m04-a01-ilusao-do-cartao-de-visita.md) — Marketing Pessoal, 09:49, 6 menções
 - [Realizando Deep Research](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a09-realizando-deep-research.md) — Design Docs com IA, 11:24, 5 menções
+
+## Full Cycle 4.0 — 1 aulas
+
+**Comece por estas:**
+
+- [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md) — Apache Kafka, 06:26, 7 menções

@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.340
+Nesta aula eu quero mostrar o conceito da implementação, porque nós já poderíamos ir direto para ela,
+
+2
+00:00:08.160 --> 00:00:14.480
+mas eu quero mostrar a ideia, porque ela vai servir tanto para o App Team Q quanto para outras ferramentas.
+
+3
+00:00:14.860 --> 00:00:22.260
+O ponto é que existem várias formas de implementar e se você entender a ideia, a questão de ver o código fica muito mais fácil.
+
+4
+00:00:22.800 --> 00:00:28.000
+Então, vamos começar esse processo aqui, a mensagem
+
+5
+00:00:28.000 --> 00:00:31.920
+está chegando no consumidor. A primeira coisa que nós temos que
+
+6
+00:00:31.920 --> 00:00:35.960
+fazer é pegar o message ID que nós falamos
+
+7
+00:00:35.960 --> 00:00:40.140
+na última aula, toda mensagem tem que ter um message ID
+
+8
+00:00:40.140 --> 00:00:43.820
+que pode ser um UID, pode ser um inteiro,
+
+9
+00:00:51.180 --> 00:00:51.860
+pode ser um UID, pode ser um inteiro, pode ser um hash qualquer, o que você quiser, que faça sentido para o negócio.
+
+10
+00:01:07.780 --> 00:01:08.820
+Então nós vamos verificar se essa informação está no nosso storage, e o storage vai ser usado como forma de garantir que a mensagem não seja processada mais de uma vez.
+
+11
+00:01:13.940 --> 00:01:21.820
+Nós vamos ter aqui um cenário que vai ser usado tanto o banco de dados como a outra ferramenta para que nós façamos essa barreira de processamento duplicado, mas eu não vou falar disso agora.
+
+12
+00:01:22.300 --> 00:01:26.860
+Eu quero começar falando apenas de um banco de dados comum. Aí você pode pensar
+
+13
+00:01:26.860 --> 00:01:32.260
+no MySQL, no Postgres, no SQL Server, Oracle, tanto faz.
+
+14
+00:01:32.660 --> 00:01:35.860
+Então, verifiquei se já foi processado. Beleza.
+
+15
+00:01:37.180 --> 00:01:39.960
+O próximo passo vai ser guardar
+
+16
+00:01:39.960 --> 00:01:43.940
+a mensagem nesse Storage. Então, vou fazer lá
+
+17
+00:01:43.940 --> 00:01:47.360
+o meu insert into message, passando
+
+18
+00:01:47.360 --> 00:01:52.240
+o message id. E aqui é uma recomendação
+
+19
+00:01:52.240 --> 00:01:55.940
+para não se criar uma chave primária
+
+20
+00:01:55.940 --> 00:01:59.560
+com id que não é nativo do banco, porque senão você perde performance.
+
+21
+00:01:59.740 --> 00:02:03.760
+Então esse message id poderia ser uma chave única e você poderia deixar
+
+22
+00:02:03.760 --> 00:02:06.080
+um tipo nativo do banco como chave primária.
+
+23
+00:02:06.240 --> 00:02:09.180
+Enfim, aí já entraria em outras questões.
+
+24
+00:02:09.660 --> 00:02:18.120
+Ok, você faz esse armazenamento, depois processa a regra de negócio.
+
+25
+00:02:18.120 --> 00:02:23.480
+Aí você pode ter os seus tantos updates, inserts, HTPs e tudo mais.
+
+26
+00:02:23.480 --> 00:02:24.660
+updates, inserts, HTTPs e tudo mais.
+
+27
+00:02:31.680 --> 00:02:32.420
+Mas aqui eu já tenho um problema, porque se eu fizer esse insert e eu tenho outras manipulações do banco de dados,
+
+28
+00:02:35.000 --> 00:02:35.820
+corre o risco às vezes da segunda...
+
+29
+00:02:42.740 --> 00:02:43.340
+Eu posto aqui um delete, que deu erro, mas eu já fiz dois inserts, três com esse aqui.
+
+30
+00:02:47.000 --> 00:02:47.160
+Então tem uma regra de negócio feita pela metade ainda,
+
+31
+00:02:48.940 --> 00:02:49.660
+mostrando que a mensagem foi processada.
+
+32
+00:02:51.880 --> 00:02:52.440
+Nós deveríamos manter consistência,
+
+33
+00:02:54.780 --> 00:02:59.000
+porque eu tenho a minha regra de negócio, mas acaba que essa questão aqui de guardar a mensagem do banco de dados,
+
+34
+00:02:59.160 --> 00:03:03.160
+ela faz parte de forma implícita da regra de negócio também.
+
+35
+00:03:04.560 --> 00:03:07.300
+Então, deveria manter consistência, que significa
+
+36
+00:03:07.300 --> 00:03:11.580
+ou tudo isso aqui deu certo, ou eu descarto tudo.
+
+37
+00:03:12.400 --> 00:03:16.980
+A ideia vai ser abrir o modo transação do banco de dados aqui no início
+
+38
+00:03:16.980 --> 00:03:25.440
+e fechá-la depois de processar a minha regra de negócio.
+
+39
+00:03:30.320 --> 00:03:36.740
+Porque se tudo deu certo, ok, ótimo, vai ser tudo persistido lá no banco.
+
+40
+00:03:37.440 --> 00:03:40.360
+Caso dê errado, nós fazemos um rollback.
+
+41
+00:03:41.820 --> 00:03:43.540
+E aí tudo é descartado.
+
+42
+00:03:44.980 --> 00:03:45.780
+Esse insert,
+
+43
+00:03:45.900 --> 00:03:47.260
+o meu delete, update e tal.
+
+44
+00:03:49.220 --> 00:03:50.040
+E também com esse
+
+45
+00:03:50.040 --> 00:03:51.160
+modo transação
+
+46
+00:03:51.160 --> 00:03:53.540
+num nível
+
+47
+00:03:53.540 --> 00:03:55.860
+que eu estou chamando
+
+48
+00:03:55.860 --> 00:03:56.780
+de shared.
+
+49
+00:03:56.780 --> 00:03:58.740
+Se eu tiver
+
+50
+00:03:58.740 --> 00:04:00.700
+um outro consumidor que recebeu
+
+51
+00:04:00.700 --> 00:04:02.760
+essa mensagem duplicada
+
+52
+00:04:02.760 --> 00:04:04.080
+nesse mesmo momento,
+
+53
+00:04:04.860 --> 00:04:07.660
+um deles vai conseguir fazer
+
+54
+00:04:07.660 --> 00:04:09.700
+esse insert com esse message id
+
+55
+00:04:09.700 --> 00:04:11.600
+que é uma chave primária
+
+56
+00:04:11.600 --> 00:04:13.560
+ou uma chave única
+
+57
+00:04:13.560 --> 00:04:15.660
+o outro vai falhar
+
+58
+00:04:15.660 --> 00:04:16.960
+porque
+
+59
+00:04:16.960 --> 00:04:19.660
+nesse modo shared
+
+60
+00:04:19.660 --> 00:04:21.820
+transação, uma transação consegue
+
+61
+00:04:21.820 --> 00:04:23.120
+ver o que está sendo feito na outra
+
+62
+00:04:23.120 --> 00:04:25.620
+isso nos ajuda nessa regra de negócio uma transação consegue ver o que está sendo feito na outra.
+
+63
+00:04:28.040 --> 00:04:32.700
+Isso nos ajuda nessa regra de negócio.
+
+64
+00:04:35.520 --> 00:04:36.540
+Eu já descarto logo de cara, o consumidor falhou.
+
+65
+00:04:36.820 --> 00:04:38.380
+Ok.
+
+66
+00:04:43.000 --> 00:04:48.260
+Então, quando ele voltar, se a mensagem duplicada estiver lá na fila e ver que já foi processado
+
+67
+00:04:48.260 --> 00:04:50.580
+aqui, né? Ele vai simplesmente
+
+68
+00:04:50.580 --> 00:04:52.320
+descartar até aquela
+
+69
+00:04:52.320 --> 00:04:54.300
+mensagem. Aqui eu poderia já fazer um
+
+70
+00:04:54.300 --> 00:04:54.580
+hack
+
+71
+00:04:54.580 --> 00:04:58.160
+daquela mensagem duplicada.
+
+72
+00:05:04.340 --> 00:05:06.160
+Mas também eu tenho que tomar cuidado
+
+73
+00:05:06.160 --> 00:05:07.140
+Porque às vezes
+
+74
+00:05:07.140 --> 00:05:09.120
+Eu já
+
+75
+00:05:09.120 --> 00:05:10.860
+Eu estou com aquele insert
+
+76
+00:05:10.860 --> 00:05:13.960
+Ali, mas eu não terminei
+
+77
+00:05:13.960 --> 00:05:15.640
+Então tem que tomar cuidado
+
+78
+00:05:15.640 --> 00:05:17.160
+Para ver se ela está sendo
+
+79
+00:05:17.160 --> 00:05:20.000
+Se ela está em processamento
+
+80
+00:05:21.080 --> 00:05:23.420
+Ou processada
+
+81
+00:05:23.420 --> 00:05:45.000
+Isso aqui também é importante Porque se eu eu já fizer o EC logo de cara, quando o outro que está fazendo tudo certinho chegar depois aqui do commit, ele já fez o hack dessa mensagem.
+
+82
+00:05:49.020 --> 00:05:51.660
+Esse modo shared da transação pode ter um problema para a execução da nossa regra de negócio.
+
+83
+00:05:53.560 --> 00:05:57.520
+Dentro de bancos de dados tradicionais, nós temos vários níveis de transação.
+
+84
+00:05:57.720 --> 00:06:01.140
+Esse shared, oficialmente, é chamado de read uncommitted,
+
+85
+00:06:03.000 --> 00:06:06.300
+que é permitir que transações diferentes leiam os efeitos
+
+86
+00:06:06.300 --> 00:06:07.740
+que ainda não estão comitados
+
+87
+00:06:07.740 --> 00:06:09.960
+seria legal aqui, né?
+
+88
+00:06:09.980 --> 00:06:10.980
+porque eu estou fazendo
+
+89
+00:06:10.980 --> 00:06:14.200
+o insert, se outro estiver
+
+90
+00:06:14.200 --> 00:06:16.100
+fazendo o insert ali, o banco de dados
+
+91
+00:06:16.100 --> 00:06:16.920
+já dá um erro na hora
+
+92
+00:06:16.920 --> 00:06:21.800
+se eu estiver trabalhando com outro modo
+
+93
+00:06:21.800 --> 00:06:24.460
+se eu fizer um readCommitted
+
+94
+00:06:24.460 --> 00:06:26.540
+então nós Se eu estiver trabalhando com outro modo, se eu fizer um read committed,
+
+95
+00:06:33.920 --> 00:06:35.660
+então nós só vamos saber do erro do insert aqui no commit.
+
+96
+00:06:39.480 --> 00:06:42.480
+Agora, imaginando que a sua regra de negócio fez aqui HTTPS.
+
+97
+00:06:43.880 --> 00:06:45.040
+HTTPS, HTTPS tenta colocar um
+
+98
+00:06:45.040 --> 00:06:50.160
+uma apóstrofe aqui
+
+99
+00:06:50.160 --> 00:06:54.000
+então se você descobrir que teve um problema
+
+100
+00:06:54.000 --> 00:06:55.740
+isso serve também para a sua regra de negócio
+
+101
+00:06:55.740 --> 00:06:57.640
+ela tem que ser organizada, mas
+
+102
+00:06:57.640 --> 00:07:00.280
+você vai ter que reverter
+
+103
+00:07:00.280 --> 00:07:02.540
+os seus HTTPS, isso pode não ser
+
+104
+00:07:02.540 --> 00:07:06.860
+muito legal, pode ser difícil de fazer.
+
+105
+00:07:08.340 --> 00:07:15.640
+Então, o que eu quero dizer aqui é que, às vezes, o modo transaction que o seu processo de negócio pode necessitar não vai bater
+
+106
+00:07:15.640 --> 00:07:22.980
+com a necessidade que nós temos que é já dar esse erro logo aqui de cara.
+
+107
+00:07:23.240 --> 00:07:24.420
+Você pode dar o erro depois.
+
+108
+00:07:24.760 --> 00:07:27.900
+Às vezes, a sua regra de negócio é difícil de desfazer,
+
+109
+00:07:28.040 --> 00:07:29.360
+são apenas bancos de dados, enfim.
+
+110
+00:07:30.720 --> 00:07:35.660
+Você vai tomar a sua decisão de como fazer a implementação.
+
+111
+00:07:36.880 --> 00:07:41.400
+Mas o ponto que também às vezes pode não ser ideal
+
+112
+00:07:41.400 --> 00:07:45.000
+é usar o seu banco de dados para realizar essa proteção.
+
+113
+00:07:46.760 --> 00:07:51.720
+Então você pode usar uma ferramenta adicional, é isso que eu quero mostrar aqui agora,
+
+114
+00:07:52.240 --> 00:07:57.140
+como um Redis ou N ferramentas, não importa, existem várias ferramentas,
+
+115
+00:07:57.220 --> 00:08:00.960
+mas o Redis como um banco de dados também, mas muito utilizado para cache,
+
+116
+00:08:01.540 --> 00:08:09.380
+é um banco de dados chave-valor, ele vai permitir como a proteção adicional para que a gente faça aqui o lock,
+
+117
+00:08:09.380 --> 00:08:18.720
+aí entra essa questão aqui do lock. Então imaginando aqui agora que eu vou ter esse modo transaction, na verdade ele vai acontecer depois.
+
+118
+00:08:20.860 --> 00:08:45.500
+Então eu tenho aqui o lock do id, vou colocar aqui no reduce, e aí eu tenho a transação que foi aberta aqui.
+
+119
+00:08:46.980 --> 00:08:54.160
+Vou colocar aqui um begin.
+
+120
+00:08:55.500 --> 00:08:58.640
+Begin transaction.
+
+121
+00:09:03.340 --> 00:09:03.440
+Então, quando o consumidor vai verificar se a mensagem já foi processada,
+
+122
+00:09:08.140 --> 00:09:09.200
+ele pode bater no banco, ela pode não estar no banco ainda, mas ela já pode estar no Redis.
+
+123
+00:09:12.080 --> 00:09:15.840
+Se ele verificar que já está no Redis, eu posso usar
+
+124
+00:09:15.840 --> 00:09:19.900
+esses dois modos aqui, em processamento ou processado.
+
+125
+00:09:21.100 --> 00:09:23.360
+Se ele já estiver processado,
+
+126
+00:09:23.860 --> 00:09:28.940
+significa que aqui embaixo nós mudamos o estado da informação para processado,
+
+127
+00:09:29.020 --> 00:09:30.420
+então aqui ele já poderia fazer o hack.
+
+128
+00:09:31.020 --> 00:09:34.300
+Se ele está em processamento, eu simplesmente poderia descartar, porque senão,
+
+129
+00:09:35.900 --> 00:09:38.660
+quem está fazendo não vai conseguir fazer esse hack.
+
+130
+00:09:39.220 --> 00:09:42.520
+Mas o ponto é que quando eu faço aqui o lock, se ele chegou aqui,
+
+131
+00:09:43.680 --> 00:09:46.140
+eu vou armazenar no Redis, mas eu vou falar assim,
+
+132
+00:09:46.200 --> 00:09:51.260
+Redis, armazene uma informação aqui para mim, mas somente se ela não existe.
+
+133
+00:09:52.180 --> 00:09:56.060
+Então o Redis me retorna um resultado.
+
+134
+00:09:56.760 --> 00:10:00.140
+Se ele me retornar uma negativa, significa que alguém já fez.
+
+135
+00:10:00.900 --> 00:10:11.900
+Então eu poderia pedir aqui para o Redis me devolver qual o resultado que está lá, se está em processamento ou processado, depende do nível que você quer.
+
+136
+00:10:17.280 --> 00:10:25.100
+Porque se estiver também em processamento eu não faço nada, processado eu já posso fazer o EC logo aqui de cara.
+
+137
+00:10:26.580 --> 00:10:28.580
+Mas se eu não conseguir fazer,
+
+138
+00:10:32.480 --> 00:10:33.580
+eu não faço mais nada daqui para baixo.
+
+139
+00:10:37.780 --> 00:10:39.740
+Mas uma vez que eu fiz o lock, guardo a mensagem no banco de dados da mesma forma, processo o meu negócio, faço aqui o commit,
+
+140
+00:10:40.360 --> 00:10:46.240
+e aqui depois de fazer o EC, aí eu posso fazer o meu unlock.
+
+141
+00:10:48.580 --> 00:10:56.620
+Vou colocar aqui, faço o commit do banco de dados, o EC e unlock.
+
+142
+00:10:57.720 --> 00:11:04.680
+Ou eu poderia deixar ainda esse lock lá, porque ele serve aqui para quando alguém já vai bater logo de cara,
+
+143
+00:11:04.740 --> 00:11:05.960
+o Redis pode ser mais rápido
+
+144
+00:11:05.960 --> 00:11:06.880
+que o meu banco de dados
+
+145
+00:11:06.880 --> 00:11:09.580
+e sempre esse armazenamento desse
+
+146
+00:11:09.580 --> 00:11:11.380
+log no Redis, o Redis não é um
+
+147
+00:11:11.380 --> 00:11:14.020
+banco de dados pra poder ficar usando
+
+148
+00:11:14.020 --> 00:11:15.840
+de forma infinita
+
+149
+00:11:15.840 --> 00:11:18.200
+vai ter uma limitação, posso colocar um timeout
+
+150
+00:11:18.200 --> 00:11:19.420
+um time to leave
+
+151
+00:11:19.420 --> 00:11:21.800
+da minha informação, quanto tempo
+
+152
+00:11:21.800 --> 00:11:23.180
+ela vai durar? Ah, 5 minutos
+
+153
+00:11:23.180 --> 00:11:27.900
+então durante esses 5 minutos minutos vai ser o tempo para poder fazer o processo
+
+154
+00:11:27.900 --> 00:11:31.500
+de negócio aqui. Qualquer um que bater
+
+155
+00:11:31.500 --> 00:11:33.820
+já vai ser descartado.
+
+156
+00:11:36.820 --> 00:11:40.020
+Mas depois essa informação é removida para outras chegarem.
+
+157
+00:11:40.480 --> 00:11:43.400
+Para eu não fludar o meu
+
+158
+00:11:43.400 --> 00:11:45.660
+Redis. Ele ficar cheio, isso acontece demais,
+
+159
+00:11:45.920 --> 00:11:49.280
+de não delimitarmos, entendermos que ele vai ter uma limitação,
+
+160
+00:11:49.500 --> 00:11:52.440
+ele chega ao limite ali que depois não está funcionando mais.
+
+161
+00:11:53.020 --> 00:11:56.300
+Mas veja, uma vez feito esse lock com o time to leaving,
+
+162
+00:11:57.620 --> 00:12:03.140
+às vezes pode acontecer do meu consumidor ser encerrado abruptamente,
+
+163
+00:12:03.920 --> 00:12:06.860
+aí eu não fiz aqui nenhuma regra de negócio, não aconteceu nada,
+
+164
+00:12:06.940 --> 00:12:09.320
+mas eu não consegui fazer um lock nem aqui na...
+
+165
+00:12:09.320 --> 00:12:11.180
+Aconteceu uma exceção, eu consegui fazer.
+
+166
+00:12:13.280 --> 00:12:17.160
+Então, outros consumidores que vão receber a mensagem do ReptMQ ali
+
+167
+00:12:17.160 --> 00:12:22.560
+vão bater ou aqui, para poder consultar a informação,
+
+168
+00:12:24.560 --> 00:12:25.480
+ou aqui, até poder consultar a informação. Ou aqui.
+
+169
+00:12:26.980 --> 00:12:33.640
+Até que essa informação perca o tempo de vida dela e aí sim abra a possibilidade novamente.
+
+170
+00:12:33.880 --> 00:12:35.320
+Então não existe o cenário perfeito.
+
+171
+00:12:35.780 --> 00:12:38.600
+Nesse tempo aqui, vai conforme você quiser.
+
+172
+00:12:39.520 --> 00:12:44.520
+Na verdade, ele nem vai conseguir bater aqui no lock a não ser que...
+
+173
+00:12:44.520 --> 00:12:46.900
+No momento ali concorrente
+
+174
+00:12:46.900 --> 00:12:51.500
+não tenha nada e alguém tenha feito primeiro.
+
+175
+00:12:51.500 --> 00:12:54.940
+Mas se o consumidor morreu e ele fez o lock,
+
+176
+00:12:55.400 --> 00:12:58.260
+logo aqui na primeira verificação
+
+177
+00:12:58.260 --> 00:13:03.320
+nós já vamos ter
+
+178
+00:13:03.320 --> 00:13:05.720
+barrados. A ideia é justamente essa.
+
+179
+00:13:07.360 --> 00:13:09.640
+Então, como você quer fazer essa implementação?
+
+180
+00:13:10.520 --> 00:13:14.760
+Você quer gerar apenas com banco de dados ou com Redis?
+
+181
+00:13:14.760 --> 00:13:17.600
+Tudo depende de todo o contexto.
+
+182
+00:13:17.800 --> 00:13:20.620
+Então, a gente vê aqui que não é fácil tomar essas decisões.
+
+183
+00:13:20.860 --> 00:13:35.800
+É necessário, de fato, conhecer do negócio quais são as necessidades técnicas e as não técnicas para de fato tomar as melhores decisões.
+
+184
+00:13:35.980 --> 00:13:39.880
+Então na próxima aula nós vamos ver isso aqui implementado na prática.
+

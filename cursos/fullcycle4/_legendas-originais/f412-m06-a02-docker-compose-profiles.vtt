@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:27.170
+Nesta aula, nós vamos falar sobre o recurso profiles do Docker Compose. Ele não é um recurso nem muito novo, nem muito antigo, mas ele é pouco utilizado ainda justamente por questão de desconhecimento e que, na maioria das vezes, independente se você esteja até com testes, desenvolvimento e produção, você acaba subindo todos os containers que estão declarados ali no seu Docker Compose.
+
+2
+00:00:27.170 --> 00:00:56.120
+Mas nós podemos pensar em situações em que nós queremos apenas subir um grupo desses containers. Vamos supor, no caso de um QCloak, para os testes, eu só quero subir o QCloak e o Postgres. Eu teria que fazer um up declarando esses containers. Então, às vezes, vai ter que subir quatro containers, eu tenho que declarar sempre esses quatro. E isso pode ficar difícil de manter, ficar confuso ao longo do tempo.
+
+3
+00:00:56.120 --> 00:01:19.190
+Então, o recurso de profiles foi criado no docker-compose justamente para poder nos ajudar a levantar esse pequeno grupo que seja necessário. Então, esse recurso ajuda em desenvolvimento, em produção e também na parte dos testes. Nós podemos rodar um comando docker-compose --"profile", passando um perfil ou até mais de um,
+
+4
+00:01:19.190 --> 00:01:43.690
+fazendo o up, ele só vai subir os containers que estão relacionados com aquele perfil. Então, cada serviço pode ter a sua configuração de profiles, que é apenas uma lista. Ele pode ter um ou vários profiles, ou, às vezes, nenhum. Então, nós podemos criar, pegando o caso, relacionando com o teste containers,
+
+5
+00:01:44.420 --> 00:02:02.530
+Eu crio um perfil de KeyCloak, então vai subir o KeyCloak e o Postgres. Na hora que eu for levantar os containers ali na programação, eu só coloco o profile KeyCloak. Se tiver mais quatro containers correlacionados, já vai subir tudo de uma vez. É muito mais fácil lembrarmos
+
+6
+00:02:02.530 --> 00:02:16.850
+o profile do que todos os serviços correlacionados. Ah, eu tenho um profile simples de Postgres, sobe apenas Postgres, não sobe mais nada. A mesma coisa para o WebTmq, vai subir apenas o WebTmq. E aí poderíamos ter
+
+7
+00:02:17.360 --> 00:02:36.130
+Um end-to-end que sobe quase todo mundo. Aqui nesse exemplo nós temos os 4 containers e aqui estamos subindo os 4. Não precisaria fazer uma configuração de profile, mas aqui nós estamos imaginando que pode ter containers para debug e outras coisas assim.
+
+8
+00:02:37.260 --> 00:03:01.340
+Eu não quero subir esses outros containers, só quero subir o que é necessário do end-to-end, que são todos os containers que a minha aplicação depende, mais o play, write, porque nós vamos fazer o teste no browser. Aqui está o exemplo que nós vamos ver durante essa aula. Tem muitos arquivos, na verdade a maioria deles são testes. Então é esse 13 docker compose profiles.
+
+9
+00:03:01.780 --> 00:03:19.650
+Aqui está o Compose, e é no que espelha exatamente o que nós estávamos vendo no diagrama. Tem um QCloak como serviço, PostgresRedis não tínhamos lá, mas está acrescentado aqui, RabbitMQ e PlayWrite. Então nós vamos utilizar esse doc.compose para os testes.
+
+10
+00:03:19.650 --> 00:03:45.190
+Aqui nós já vamos falando sobre isso. Nós podemos ter múltiplos Docker Composes pela aplicação. Seria bom separar o de teste do de desenvolvimento, porque nós vamos ter necessidades diferentes. Então, pegando o caso do Kikloke, veja que nós temos aqui três profiles associados a ele. Tem o do Kikloke, MyApp e End-to-End.
+
+11
+00:03:46.460 --> 00:03:56.430
+Esse perfil de profile também está presente no Postgres. Por que que tem esse MyApp?
+
+12
+00:03:57.110 --> 00:04:23.650
+Aqui eu estou considerando que nós iríamos subir, não pra end-to-end, mas tem aqueles testes que você vai ter que fazer alguma coisa e vai passar pelo QCloak, pelo ReptMQ, pelo Redis. Então a gente subiria todos os containers, exceto o PlayWrite. Nós vamos ver aqui embaixo, que no PlayWrite só tem o end-to-end.
+
+13
+00:04:24.940 --> 00:04:40.390
+Então somente quando for esse perfil que vai acabar subindo. Então eu posso ter uma lista de perfis. O postgres
+
+14
+00:04:42.050 --> 00:05:06.180
+vai acabar tendo mais um que é o próprio postgres. Aqui nós subimos o container solitário. Porque em muitas situações nós vamos validar regras de negócio subindo apenas o banco. Então já tem um perfil para isso. Nós vamos ver daqui a pouco toda a configuração dos testes é baseada em profiles.
+
+15
+00:05:07.060 --> 00:05:35.510
+Então, dessa forma que está aqui, se eu fizer um docker compose up sem passar o profile, ele não sobe nada. O que, conceitualmente, é interessante para sempre forçar a pensarmos qual é o tipo de perfil que eu quero usar nos meus testes. E se caso alguma coisa não estiver adequada, acrescente mais um perfil e correlacione com todos os serviços necessários.
+
+16
+00:05:35.510 --> 00:06:05.240
+Então nós vimos aqui o Key Cloak. Vamos olhar o Redis. Então tem um perfil somente para o Redis se eu quiser subir somente ele. O MyApp, porque ele faz parte desse contexto, desses testes integrados mais abrangentes. End-to-end, a mesma coisa para o Web2MQ. A única diferença é que vai ter um perfil de Web2MQ. E o PlayWrite. Pronto. Então vamos pegar primeiramente o banco de dados. Ao subir
+
+17
+00:06:07.210 --> 00:06:28.970
+O doc é composto, passamos o ifprofiles, aqui nós podemos passar mais de um, aqui até a assinatura do método permite colocar vários entre vírgula, então eu só passei o postgres, ele vai subir somente ele, depois vai destruir esse container. E aqui embaixo tem testes usando client, fazendo algumas manipulações para que a gente possa
+
+18
+00:06:32.380 --> 00:06:37.420
+fazer alguns testes. No caso desse banco, nós temos uma configuração...
+
+19
+00:06:39.990 --> 00:07:07.690
+aqui no Postgres, do init.sql, que ele vai acabar criando dois bancos, um para o QCloak e outro para o MyApp. Nós iríamos testar qualquer coisa que fosse necessária. Aqui ainda nós não chegamos a falar sobre reuso de container, a criação de bancos dinâmicos, mas nós vamos falar disso ainda em aulas mais para frente. Então, vamos chegar aqui e fazer a execução do Postgres test.
+
+20
+00:07:09.060 --> 00:07:38.200
+Podemos até verificar aqui com... Deixa eu ver se o zoom está ok. Acho que eu tinha deixado. Então ele mostrou aqui. Vamos rodar novamente. Levantou o Ryuk. E aqui está somente o pós-process que subiu. Então da mesma forma, nós podemos fazer isso para os outros. Se eu rodo aqui o wrapshmq. Ele sempre vai colocar
+
+21
+00:07:39.120 --> 00:08:01.410
+Aqui ele sempre vai criar um diferente, ele coloca esse testContainer que nós estamos subindo com o doc.compose com esse hash. E pronto, vai sumir o Rio, que também vai sumir. E aí nós temos aqui o myApp, que é o caso que vai subir vários.
+
+22
+00:08:04.830 --> 00:08:31.830
+Então, eu coloco o perfil, que eu preciso somente esse. Tem as estratégias, que é sempre bom colocar. Aqui nós podemos, estou usando uma variação para mostrar que é possível, não preciso colocar necessariamente o nome do serviço, se eu colocar também tracinho referente ao container que vai ser criado, também é possível. Então, ele vai subir todos esses serviços, eu não estou fazendo nenhum teste mais
+
+23
+00:08:31.830 --> 00:08:52.910
+que envolve todos eles, são apenas testes separados para que a gente possa avaliar que cloak no caso estamos fazendo uma chamada para o endereço dele que roda na porta 8000 então vamos rodar aqui nesse caso o myapp aqui sim nós vamos ter já uma leva de containers
+
+24
+00:08:54.400 --> 00:09:17.060
+Veja que o QCloak vai ser o último a subir porque ele já tem uma dependência em relação ao Postgres Então, usar o docker-compose permite que nós não tenhamos que fazer nenhuma dessas configurações de dependência ou se preocupar com isso diante do próprio teste Fica muito fácil E nós temos aqui o end-to-end
+
+25
+00:09:21.400 --> 00:09:40.920
+inclusive dá até pra tirar esse build aqui que não é necessário porque nós não temos nada ali no compose que vai fazer um build, então não precisamos forçá-lo então eu tenho o perfil do end-to-end, vai subir todo mundo mais o playwright o playwright poderíamos colocar um health check lá no container
+
+26
+00:09:41.930 --> 00:10:05.590
+lá no docker compose, mas apenas esse WaitStrategyForLogMessage, vendo se ele está rodando na porta 3001, já serve. Então, essa configuração que nós estamos fazendo aqui, eu não gerei nenhum docker compose separado, eu acabei fazendo a instalação do PlaywrightTest no package json global,
+
+27
+00:10:05.590 --> 00:10:33.860
+E também nós temos a instalação do mqplib para o REPTMQ funcionar, que é a lib do Node para poder fazer a conexão e a tipagem também presente. Então, o que vai acontecer aqui também nesse caso, nós vamos pegar o container do Playwright que está rodando com o servidor, é aquele exemplo avançado que nós vimos lá no capítulo de módulos. E aqui nós já estamos fazendo o subir o projeto
+
+28
+00:10:34.780 --> 00:10:59.050
+pelo teste também, que é o que normalmente aconteceria para esse end-to-end. A questão é que, como esses valores de porta e outras configurações também poderiam ser dinâmicas, nós temos que pegar cada container, gera-se aqui um env e olha só o que está acontecendo aqui embaixo. Eu não quero focar em questões do Node, mas nós estamos fazendo aqui um node app.js
+
+29
+00:11:00.320 --> 00:11:10.610
+exatamente que é apenas um pequeno projeto que vai conectar com Redis, conectar com Postgres
+
+30
+00:11:11.150 --> 00:11:35.750
+conectar com o RabbitMQ, aí eu tenho alguns métodos só para poder fazer algumas brincadeiras, acesso a banco de dados, enfim, isso aqui vai rodar na porta 3000, mas com esse spaw, ele vai rodar esse comando apontando para o arquivo e que nós podemos passar o env. Enfim, cada stack vai ter a sua forma, mas aqui eu pego esses valores todos dinâmicos, usando o map.port
+
+31
+00:11:38.080 --> 00:12:04.610
+não tenho problemas. Posso rodar isso aqui em qualquer ambiente que eu quiser. Posso rodar o teste diretamente. Então, temos alguns logs, enfim. Aí, no caso do PlayWrite, vamos pegar o host e a porta, mapeado a 3001 dentro do container, qualquer uma na máquina, utilizando o WebSocket para criar uma nova instância de browser. Aqui está um pouquinho diferente em relação ao que nós fizemos
+
+32
+00:12:07.260 --> 00:12:36.710
+em relação ao exemplo avançado, porque lá nós utilizamos a própria base do PlaywrightTest para poder criar os testes. Aqui nós estamos utilizando o próprio VTest que iniciamos no curso. Então aqui eu inicio o browser, deixo a instância do page, e aí faço o teste aqui de acesso. Então dá para poder fazer essa variação, você pode usar o seu gestures, enfim, qualquer stack que você quiser,
+
+33
+00:12:37.530 --> 00:13:02.980
+Mas vamos fazer aqui a execução dele e ele vai demorar um pouquinho mais exatamente porque nós vamos ter todos os contains subindo e playwright inclusive tem aqui no docker compose dele eu fiz uma boa configuração de health check na verdade não, esse compose aqui do 13
+
+34
+00:13:05.770 --> 00:13:32.930
+eu coloquei o health check em todos e aí tem um depends on que todo mundo tem que estar health, o qcloak, possibles, reduce, rapt mq então ele vai aguardar vendo que o qcloak está de pé agora sim que ele vai ficar de pé e aí eu vou ter apenas um teste executado, eu coloquei apenas um para não demorar ele já passou aí tem o processo de fazer o down igual nós fizemos aí no caso o Ryuk não vai precisar fazer nada
+
+35
+00:13:34.450 --> 00:13:47.260
+Depois ele vai se matar. Então, aqui nós já chegamos a um nível muito interessante de visão do TestContainer, como que ele deixa
+
+36
+00:13:47.650 --> 00:14:16.540
+deixa-nos livres para poder criar os nossos testes e permitindo ir numa profundidade muito maior. Eu vou deixar os exemplos, vocês podem olhar com mais detalhes os testes ou até fazer determinadas brincadeiras, mas imagina o cenário agora que nós temos vários testes. Se eu fizer isso aqui, ele vai rodar todos os testes ao mesmo tempo, então ele vai começar a criar um monte de containers com Docker Compose
+
+37
+00:14:17.800 --> 00:14:34.040
+Esse aqui é somente do Postgres, esse aqui é o end-to-end, que é o último que vai demorar, do QCloak, do Red Team Q e do MyApp. E à medida que os testes forem acabando, eles vão...
+
+38
+00:14:36.130 --> 00:15:03.080
+ser encerrado, que nós estamos colocando o DAO. Aqui é bom vermos a memória que está sendo utilizada. A gente está subindo muita coisa ao mesmo tempo também. Tem a questão de eu estar utilizando o WSL, que é uma máquina virtual que acaba utilizando um pouco mais de memória. Então, no ambiente, sem isso, economiza bem menos de memória, na verdade. Mas agora, ele já matou... São cinco tipos de testes nos arquivos, eu acho.
+
+39
+00:15:05.070 --> 00:15:19.380
+Tem 1, 2, 3, 4, 5, são 6. Então restou apenas o end-to-end. Ou na verdade o próprio keycloak. Mas ele já deve ter mostrado que todos passaram. Demorou quase um minuto.
+
+40
+00:15:20.560 --> 00:15:35.750
+para fazer toda a execução e obviamente não temos aqui nenhuma preocupação com performance ainda ou de reuso para poder reaproveitar os containers e fazer com que isso seja executado cada vez mais rápido. Então esse recurso de profiles
+
+41
+00:15:36.120 --> 00:15:52.960
+Se você viu a necessidade de usar docker-compose, ele pode ajudar muito a organizar essas execuções. Você pode fazer todos os seus testes, executar tudo baseado no docker-compose. Fica centralizado, os testes vão ficar mais simples.
+

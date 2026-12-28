@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.020
+Pessoal, nós começaremos a falar agora sobre Event Sourcing,
+
+2
+00:00:03.200 --> 00:00:05.860
+um assunto complexo, avançado, porém muito interessante.
+
+3
+00:00:06.180 --> 00:00:09.900
+E nós, primeiro, vamos apresentar o problema para que você entenda
+
+4
+00:00:09.900 --> 00:00:14.100
+as motivações por trás da adoção de Event Sourcing em algum projeto. Então,
+
+5
+00:00:14.160 --> 00:00:17.820
+comumente, nossos sistemas armazenam em seus bancos de dados
+
+6
+00:00:17.820 --> 00:00:20.000
+o estado atual das entidades daquele sistema.
+
+7
+00:00:20.340 --> 00:00:23.840
+Se nós dermos uma olhada lá na tabela de reservas, por exemplo,
+
+8
+00:00:23.980 --> 00:00:27.420
+nós veremos todas as reservas, porém em seu estado atual.
+
+9
+00:00:28.030 --> 00:00:29.750
+Nós não sabemos, por exemplo,
+
+10
+00:00:29.890 --> 00:00:34.750
+quais foram as modificações de cada uma das reservas ao longo do tempo,
+
+11
+00:00:34.850 --> 00:00:40.590
+se o usuário criou a reserva e depois solicitou a alteração da data da reserva,
+
+12
+00:00:40.610 --> 00:00:44.770
+ou aumentou a quantidade de quartos, pediu ali um upgrade de quarto,
+
+13
+00:00:45.010 --> 00:00:47.970
+ou então nós também não sabemos quando houve alteração de status,
+
+14
+00:00:48.270 --> 00:00:53.530
+quando aquela reserva passou para o status de paga, ou quando foi cancelada, enfim.
+
+15
+00:00:54.250 --> 00:00:57.070
+Nós não temos o rastreio daquilo que...
+
+16
+00:00:57.360 --> 00:01:01.840
+As modificações que aconteceram naquela entidade ou naquele
+
+17
+00:01:01.840 --> 00:01:04.140
+agregado ao longo do tempo são perdidas.
+
+18
+00:01:04.240 --> 00:01:08.260
+E também nós não conseguimos reproduzir as ações executadas pelo sistema
+
+19
+00:01:08.260 --> 00:01:11.800
+no passado para entender como ele chegou ao seu estado atual.
+
+20
+00:01:12.060 --> 00:01:15.040
+Nós temos somente um snapshot daquele sistema,
+
+21
+00:01:15.280 --> 00:01:19.260
+porém não temos os eventos que fizeram com
+
+22
+00:01:19.260 --> 00:01:21.920
+que aquele sistema chegasse naquele estado.
+
+23
+00:01:22.560 --> 00:01:24.080
+Isso pode ser um problema.
+
+24
+00:01:24.450 --> 00:01:27.590
+Porque muitos negócios exigem essa possibilidade de
+
+25
+00:01:27.590 --> 00:01:30.370
+rastreio até mesmo por questões legais.
+
+26
+00:01:30.450 --> 00:01:35.010
+Nós podemos imaginar aqui um exemplo bem óbvio e bem citado,
+
+27
+00:01:35.010 --> 00:01:39.190
+muito citado quando falamos em Microservices, que são aplicações financeiras. Então,
+
+28
+00:01:39.270 --> 00:01:41.630
+quando você acessa a sua conta lá do banco,
+
+29
+00:01:41.650 --> 00:01:43.650
+você não quer saber simplesmente o seu saldo,
+
+30
+00:01:43.650 --> 00:01:49.570
+mas você quer saber todos os eventos, todos os depósitos, todas as transferências,
+
+31
+00:01:49.670 --> 00:01:52.810
+tudo o que aconteceu na sua conta para que...
+
+32
+00:01:53.150 --> 00:01:54.910
+o seu saldo chegasse naquele valor.
+
+33
+00:01:55.030 --> 00:01:57.470
+É importante ter o rastreio de tudo que aconteceu.
+
+34
+00:01:57.490 --> 00:01:59.390
+Por quê? Se você tiver algum problema,
+
+35
+00:01:59.410 --> 00:02:02.610
+se você imaginar que o seu saldo está incorreto,
+
+36
+00:02:02.610 --> 00:02:06.250
+que sumiu ali algum dinheiro, algum valor,
+
+37
+00:02:06.390 --> 00:02:12.710
+é preciso que o banco rastreie todas as operações que aconteceram naquela conta e te
+
+38
+00:02:12.710 --> 00:02:18.770
+informe o motivo de você achar que a sua conta ali está com um valor incorreto.
+
+39
+00:02:18.950 --> 00:02:21.590
+Então, é muito importante em alguns negócios...
+
+40
+00:02:22.020 --> 00:02:24.960
+ter esse rastreio até por questões legais.
+
+41
+00:02:25.500 --> 00:02:31.100
+Agora, uma analogia de sistemas onde a parte de eventos,
+
+42
+00:02:31.100 --> 00:02:34.940
+o que acontece dentro daquele sistema, é muito importante,
+
+43
+00:02:34.980 --> 00:02:37.440
+seria o repositório do Git. Então,
+
+44
+00:02:37.460 --> 00:02:42.180
+no Git, nós não temos somente os arquivos atuais que compõem aquele repositório.
+
+45
+00:02:42.320 --> 00:02:44.040
+O que nós salvamos,
+
+46
+00:02:44.060 --> 00:02:47.060
+o que nós armazenamos no repositório Git, são
+
+47
+00:02:47.060 --> 00:02:50.240
+todas as alterações que aconteceram no repositório,
+
+48
+00:02:50.690 --> 00:02:53.130
+até aquele determinado instante.
+
+49
+00:02:53.350 --> 00:02:56.690
+E, a partir da reconstrução de todas essas alterações,
+
+50
+00:02:56.830 --> 00:02:58.330
+a partir de um, vamos dizer assim,
+
+51
+00:02:58.410 --> 00:02:59.830
+De um replay de tudo o que aconteceu,
+
+52
+00:03:00.050 --> 00:03:03.270
+Nós chegamos ao estado atual daquele repositório.
+
+53
+00:03:03.570 --> 00:03:05.790
+E isso é interessante porque nós podemos voltar,
+
+54
+00:03:05.950 --> 00:03:10.690
+Nós podemos criar uma branch a partir de um determinado commit,
+
+55
+00:03:10.950 --> 00:03:15.370
+Então as possibilidades de nós armazenarmos os eventos ao
+
+56
+00:03:15.370 --> 00:03:18.850
+invés do estado atual são muito grandes. Bom,
+
+57
+00:03:19.600 --> 00:03:20.620
+Com o Event Sourcing,
+
+58
+00:03:20.640 --> 00:03:24.940
+Todo comando executado vai publicar pelo menos um evento de domínio.
+
+59
+00:03:24.980 --> 00:03:26.480
+Agora nós precisamos entender isso.
+
+60
+00:03:26.540 --> 00:03:29.460
+Agora nós não estamos somente preocupados com o estado atual.
+
+61
+00:03:29.540 --> 00:03:31.960
+Nós precisamos de sempre emitir eventos de domínio
+
+62
+00:03:31.960 --> 00:03:37.180
+quando ocorre qualquer alteração dentro de um agregado.
+
+63
+00:03:37.320 --> 00:03:39.420
+Tudo que acontece dentro de um agregado agora
+
+64
+00:03:39.420 --> 00:03:41.860
+precisa necessariamente executar um evento de domínio.
+
+65
+00:03:41.960 --> 00:03:44.500
+Antes nós executávamos se...
+
+66
+00:03:45.320 --> 00:03:46.860
+Especificamente para aquela alteração,
+
+67
+00:03:46.960 --> 00:03:50.840
+Nós precisávamos notificar algum outro agregado ou algum outro sistema.
+
+68
+00:03:51.220 --> 00:03:55.520
+Agora, tudo o que acontece deve ser descrito por um evento de domínio.
+
+69
+00:03:56.560 --> 00:04:01.340
+Os eventos são salvos na ordem em que ocorrem em um Event Store. Então,
+
+70
+00:04:01.380 --> 00:04:05.300
+Geralmente nós utilizamos esse nome aqui para nos referir
+
+71
+00:04:05.300 --> 00:04:09.280
+ao banco de dados onde nós armazenamos esses eventos.
+
+72
+00:04:09.890 --> 00:04:12.610
+Para restaurar um agregado a partir de um repositório,
+
+73
+00:04:12.650 --> 00:04:15.110
+Então, sempre que nós temos ali um comando,
+
+74
+00:04:15.170 --> 00:04:19.410
+Lembrando de CQRS, um comando é uma operação que altera o estado do sistema,
+
+75
+00:04:19.530 --> 00:04:20.770
+Sempre que nós temos esse comando,
+
+76
+00:04:20.770 --> 00:04:24.690
+Primeiro nós carregamos um agregado a partir de um repositório,
+
+77
+00:04:24.770 --> 00:04:27.970
+Geralmente nós simplesmente fazemos um select no banco de dados,
+
+78
+00:04:28.130 --> 00:04:32.670
+Porém, agora com o Event Sourcing, quando nós chamarmos o nosso repositório,
+
+79
+00:04:32.670 --> 00:04:37.230
+Nós vamos precisar carregar todos os eventos que foram gerados,
+
+80
+00:04:37.230 --> 00:04:41.810
+Que foram publicados por aquele agregado e reconstruir o meu agregado,
+
+81
+00:04:42.190 --> 00:04:43.370
+A partir desses eventos.
+
+82
+00:04:43.390 --> 00:04:47.950
+Então, nós reaplicamos os eventos a esse agregado até chegar ao estado atual.
+
+83
+00:04:49.640 --> 00:04:53.520
+Para nós otimizarmos, claro, a performance da nossa aplicação,
+
+84
+00:04:53.560 --> 00:04:55.040
+Nós precisamos utilizar os snapshots,
+
+85
+00:04:55.100 --> 00:04:59.580
+Porque imagina que você tem um sistema em que podem acontecer milhares
+
+86
+00:04:59.580 --> 00:05:04.300
+De eventos para um determinado agregado durante todo o seu ciclo de vida.
+
+87
+00:05:04.440 --> 00:05:07.640
+Então, imagina que você tenha que carregar, sei lá, 10 mil linhas,
+
+88
+00:05:07.660 --> 00:05:10.460
+10 mil eventos e reaplicar todos esses 10 mil
+
+89
+00:05:10.460 --> 00:05:12.140
+Eventos só para chegar no estado atual,
+
+90
+00:05:12.740 --> 00:05:16.940
+Do seu agregado. Bom, com certeza você vai demorar um determinado tempo.
+
+91
+00:05:17.120 --> 00:05:19.120
+Você precisa carregar muitas informações para memória,
+
+92
+00:05:19.120 --> 00:05:22.000
+Você precisa reaplicar esses eventos. Então,
+
+93
+00:05:22.100 --> 00:05:24.900
+É comum nós utilizarmos snapshots
+
+94
+00:05:24.900 --> 00:05:29.760
+Para otimizar essa reaplicação de eventos. Então,
+
+95
+00:05:29.800 --> 00:05:33.500
+De tempos em tempos, a cada, sei lá, 50 eventos, 100 eventos,
+
+96
+00:05:33.500 --> 00:05:38.200
+Nós criamos um snapshot que mostra toda a representação daquele agregado.
+
+97
+00:05:38.570 --> 00:05:42.070
+Naquele momento. E aí, quando nós vamos restaurar o agregado,
+
+98
+00:05:42.210 --> 00:05:46.910
+Basta nós procurarmos pelo último snapshot gerado e carregar
+
+99
+00:05:46.910 --> 00:05:48.730
+Os eventos a partir daquele último snapshot.
+
+100
+00:05:49.090 --> 00:05:50.330
+Então fica muito mais simples,
+
+101
+00:05:50.410 --> 00:05:54.310
+Nós diminuímos ali a quantidade de eventos que nós precisamos reaplicar.
+
+102
+00:05:55.040 --> 00:05:59.840
+Event sourcing sem CQRS é impraticável. E isso daqui é até óbvio,
+
+103
+00:05:59.880 --> 00:06:01.640
+né? Estou mostrando aqui para vocês...
+
+104
+00:06:02.110 --> 00:06:04.630
+A dificuldade de restaurar um agregado,
+
+105
+00:06:04.650 --> 00:06:06.390
+porque agora eu preciso ler todos os eventos.
+
+106
+00:06:06.490 --> 00:06:10.950
+Imagine você criar queries que combinam informações de vários agregados diferentes.
+
+107
+00:06:11.410 --> 00:06:14.170
+É impraticável. Nós não conseguimos, então,
+
+108
+00:06:14.230 --> 00:06:19.790
+ter uma aplicação que aplica event sourcing sem ter também CQRS.
+
+109
+00:06:20.010 --> 00:06:25.530
+Claro que você pode tentar, mas a médio e longo prazo é impraticável.
+
+110
+00:06:26.270 --> 00:06:28.270
+Bom, o CQRS, por sua vez,
+
+111
+00:06:28.370 --> 00:06:31.210
+ele pode, sem nenhum problema, ser aplicado sem o Event Sourcing,
+
+112
+00:06:31.230 --> 00:06:35.470
+porém o contrário não é verdadeiro. Por isso que nós vimos o CQRS,
+
+113
+00:06:35.510 --> 00:06:37.550
+então, antes de nós falarmos sobre Event Sourcing.
+
+114
+00:06:38.320 --> 00:06:43.480
+Bom, eu extraí aqui esse diagrama do livro do Von Vernon, tá, sobre DDD,
+
+115
+00:06:43.560 --> 00:06:45.840
+onde ele fala um pouquinho sobre Event Sourcing e
+
+116
+00:06:45.840 --> 00:06:47.740
+ele mostra aqui mais ou menos o fluxo, tá,
+
+117
+00:06:47.820 --> 00:06:50.500
+de um comando quando nós estamos trabalhando com Event Sourcing.
+
+118
+00:06:50.980 --> 00:06:52.220
+Nós temos aqui um client,
+
+119
+00:06:52.460 --> 00:06:55.460
+você pode imaginar esse client como sendo a camada de aplicação,
+
+120
+00:06:55.480 --> 00:06:58.080
+como sendo um use case, um comando mesmo.
+
+121
+00:06:59.100 --> 00:07:04.140
+Esse client vai buscar o agregado, a instância do agregado,
+
+122
+00:07:04.140 --> 00:07:07.580
+usando o repositório, claro, isso é o que nós sempre fazemos.
+
+123
+00:07:07.600 --> 00:07:13.180
+Esse repositório vai ler aqui todos os eventos gerados por aquele agregado,
+
+124
+00:07:13.260 --> 00:07:16.260
+vai carregar aqui em memória e ele vai...
+
+125
+00:07:17.020 --> 00:07:20.840
+solicitar ao agregado que ele reaplique todos aqueles eventos em
+
+126
+00:07:20.840 --> 00:07:24.020
+si mesmo para então chegar naquele estado atual.
+
+127
+00:07:24.260 --> 00:07:30.810
+E o repositório, depois de ter aplicado todos esses eventos ao agregado,
+
+128
+00:07:30.850 --> 00:07:32.590
+ele volta aqui para o client,
+
+129
+00:07:32.750 --> 00:07:36.950
+ele devolve a instância do agregado para o client agora no seu estado atual.
+
+130
+00:07:37.210 --> 00:07:41.030
+O client então executa algum comando em cima desse agregado.
+
+131
+00:07:41.530 --> 00:07:44.230
+E o agregado, obrigatoriamente, vai publicar pelo menos um evento.
+
+132
+00:07:44.430 --> 00:07:46.670
+Mas ele pode também publicar vários eventos.
+
+133
+00:07:46.670 --> 00:07:50.950
+Nada o impede de publicar vários eventos.
+
+134
+00:07:51.250 --> 00:07:55.510
+Esses eventos serão recebidos por um subscriber especial.
+
+135
+00:07:56.190 --> 00:08:01.350
+Esse subscriber vai receber todos os eventos publicados pelo domínio.
+
+136
+00:08:01.450 --> 00:08:06.490
+E esses eventos são persistidos, salvos aqui no nosso Event Store.
+
+137
+00:08:07.520 --> 00:08:11.060
+Observe que agora os nossos repositórios não precisam ter comandos de...
+
+138
+00:08:11.290 --> 00:08:14.150
+Adicionar, atualizar ou excluir.
+
+139
+00:08:14.230 --> 00:08:18.610
+Os nossos repositórios basicamente terão um evento de, ou um método de get,
+
+140
+00:08:18.710 --> 00:08:24.470
+de leitura de um agregado. Porque nós não persistimos mais os agregados.
+
+141
+00:08:24.570 --> 00:08:26.070
+O que nós persistimos,
+
+142
+00:08:26.070 --> 00:08:30.730
+na verdade, são os eventos. E a partir dos eventos, nós reconstruímos os agregados.
+
+143
+00:08:31.350 --> 00:08:35.470
+Então, observe que é uma mudança de paradigma mesmo.
+
+144
+00:08:35.590 --> 00:08:39.790
+Então, nós precisamos mudar a forma como nós pensamos ali na modelagem.
+
+145
+00:08:40.090 --> 00:08:42.470
+das nossas aplicações. Agora,
+
+146
+00:08:42.510 --> 00:08:45.930
+nós precisamos criar os nossos agregados sempre pensando nisso.
+
+147
+00:08:46.090 --> 00:08:48.530
+Cada comando precisa gerar pelo menos um evento.
+
+148
+00:08:48.790 --> 00:08:54.850
+E eu preciso implementar também dentro do agregado a possibilidade de
+
+149
+00:08:54.850 --> 00:08:59.950
+restaurar o seu estado a partir de eventos que já foram publicados.
+
+150
+00:09:00.090 --> 00:09:01.630
+Sempre pensar nisso.
+
+151
+00:09:01.770 --> 00:09:07.610
+E o seu client sempre obtém a instância do agregado pelo repositório e...
+
+152
+00:09:07.910 --> 00:09:09.350
+Não precisa executar nada mais,
+
+153
+00:09:09.450 --> 00:09:12.250
+porque os eventos serão capturados e serão, então,
+
+154
+00:09:12.310 --> 00:09:16.830
+salvos no nosso Event Store. E é claro, depois desses eventos,
+
+155
+00:09:16.830 --> 00:09:21.350
+eles serão também capturados ali por outros consumidores,
+
+156
+00:09:21.350 --> 00:09:24.390
+como nós já vimos, para serem aplicados no banco de leitura.
+
+157
+00:09:24.430 --> 00:09:26.250
+Então, nós precisamos ter um banco de leitura
+
+158
+00:09:26.250 --> 00:09:30.070
+com a projeção das informações desses agregados.
+

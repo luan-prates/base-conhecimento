@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.920
+Bom, nós já entendemos que o gRPC nada mais é do que uma implementação do RPC, que é um padrão de comunicação onde o sistema faz uma chamada a um procedimento que será executado remotamente, que não será executado localmente.
+
+2
+00:00:12.340 --> 00:00:25.640
+Mas aí, caso você já tenha trabalhado com APIs REST, você pode se perguntar, bom, por que eu deveria parar de utilizar APIs REST e utilizar gRPC, já que eu já desenvolvi vários microserviços que se comunicam entre si sem nenhum problema
+
+3
+00:00:25.640 --> 00:00:32.580
+utilizando API REST. E a ideia não é nós substituirmos todas as nossas APIs REST, a ideia é que nós temos
+
+4
+00:00:32.580 --> 00:00:39.680
+uma alternativa que pode ser muito útil em alguns cenários específicos, principalmente quando nós falamos
+
+5
+00:00:39.680 --> 00:00:50.540
+em aplicações críticas, em aplicações que requerem uma alta performance, em aplicações em que qualquer melhoria de desempenho fará um grande efeito.
+
+6
+00:00:50.680 --> 00:00:57.420
+Quando nós falamos em milhares ou milhões de requisições sendo executadas em um curto espaço de tempo,
+
+7
+00:00:57.900 --> 00:01:01.360
+nesses cenários com certeza o GRPC vai te ajudar bastante.
+
+8
+00:01:01.360 --> 00:01:05.480
+E existem alguns fatores que justificam essa melhoria de performance,
+
+9
+00:01:05.620 --> 00:01:07.480
+que justificam esse ganho que nós podemos ter.
+
+10
+00:01:07.660 --> 00:01:11.940
+O primeiro deles é justamente a utilização do protocolo HTTP 2.0,
+
+11
+00:01:12.220 --> 00:01:13.400
+sobre o qual nós já falamos, tá?
+
+12
+00:01:13.460 --> 00:01:18.760
+Então nós sabemos que o gRPC funciona somente com a versão 2 do protocolo HTTP.
+
+13
+00:01:19.020 --> 00:01:23.720
+Ele foi desenvolvido justamente para isso, para utilizar o HTTP 2.
+
+14
+00:01:23.940 --> 00:01:26.060
+Mas aí você pode me perguntar novamente,
+
+15
+00:01:26.580 --> 00:01:32.480
+eu posso utilizar HTTP2 com as minhas APIs REST sem nenhum problema?
+
+16
+00:01:32.800 --> 00:01:35.260
+Por que então eu deveria utilizar o gRPC?
+
+17
+00:01:35.840 --> 00:01:42.280
+Bom, o HTTP2 é um dos motivos pelos quais nós gostaríamos de utilizar o gRPC,
+
+18
+00:01:42.700 --> 00:01:43.620
+porém não é só isso.
+
+19
+00:01:43.800 --> 00:01:47.900
+Um outro motivo bastante relevante, talvez seja o mais relevante em muitos cenários,
+
+20
+00:01:48.320 --> 00:01:51.040
+é a utilização do protocol buffer por padrão.
+
+21
+00:01:51.040 --> 00:01:56.000
+Então ao invés de nós utilizarmos o JSON como formato de serialização,
+
+22
+00:01:56.240 --> 00:01:59.080
+nas nossas APIs REST nós estamos sempre utilizando o JSON,
+
+23
+00:01:59.640 --> 00:02:06.280
+aqui em gRPC nós utilizamos o protocol buffer, que é um formato binário, muito mais compacto, muito mais rápido.
+
+24
+00:02:06.420 --> 00:02:07.980
+O processo de binding, quando
+
+25
+00:02:07.980 --> 00:02:10.160
+você recebe uma mensagem ou quando você
+
+26
+00:02:10.160 --> 00:02:12.380
+envia uma mensagem, transforma
+
+27
+00:02:12.380 --> 00:02:14.120
+uma mensagem em
+
+28
+00:02:14.120 --> 00:02:16.080
+uma mensagem protocol buffer, é muito
+
+29
+00:02:16.080 --> 00:02:17.900
+mais rápido do que em JSON.
+
+30
+00:02:18.280 --> 00:02:19.720
+Às vezes a gente não para para pensar,
+
+31
+00:02:19.900 --> 00:02:22.040
+nós desenvolvemos as nossas APIs REST
+
+32
+00:02:22.040 --> 00:02:24.320
+diariamente, estamos sempre
+
+33
+00:02:24.320 --> 00:02:25.940
+trabalhando com isso,
+
+34
+00:02:26.020 --> 00:02:28.260
+mas nós não paramos para pensar na complexidade
+
+35
+00:02:28.260 --> 00:02:33.620
+que é o processo de serializar e de serializar uma mensagem em JSON.
+
+36
+00:02:33.620 --> 00:02:37.480
+Então, imagina fazer o parse de toda aquela string,
+
+37
+00:02:37.840 --> 00:02:42.600
+validar se aquela string está formatada corretamente,
+
+38
+00:02:42.700 --> 00:02:43.940
+está formatada como JSON,
+
+39
+00:02:44.380 --> 00:02:50.400
+depois fazer o binding com seus objetos, instanciar as classes e tudo mais.
+
+40
+00:02:50.540 --> 00:02:52.680
+Então, todo esse processo não é um processo trivial.
+
+41
+00:02:52.680 --> 00:02:57.180
+Em alguns cenários, a serialização e deserialização de mensagem
+
+42
+00:02:57.180 --> 00:03:01.540
+demora mais do que o processamento da própria requisição.
+
+43
+00:03:02.040 --> 00:03:05.940
+Então, esse processo deve ser considerado em cenários críticos
+
+44
+00:03:05.940 --> 00:03:09.980
+e o protocol buffer traz aí uma vantagem significativa.
+
+45
+00:03:10.100 --> 00:03:14.120
+Teremos uma sessão falando exclusivamente sobre protocol buffer.
+
+46
+00:03:14.280 --> 00:03:17.440
+Então, não se preocupe, caso esteja bem abstrato aí para você,
+
+47
+00:03:17.580 --> 00:03:20.220
+só entenda que esse formato de serialização,
+
+48
+00:03:20.620 --> 00:03:23.560
+ele é muito mais eficiente e ele é muito mais compacto,
+
+49
+00:03:23.560 --> 00:03:27.540
+ele vai ser muito menor do que uma mensagem em JSON.
+
+50
+00:03:27.700 --> 00:03:31.760
+E o protocol buffer não é utilizado exclusivamente para troca de mensagens,
+
+51
+00:03:31.880 --> 00:03:37.320
+ele pode ser utilizado também para armazenamento de informações, para armazenamento persistente.
+
+52
+00:03:37.880 --> 00:03:41.860
+Além disso, nós temos também a possibilidade de trabalhar com streaming.
+
+53
+00:03:42.400 --> 00:03:45.820
+Ao invés de nós mandarmos simplesmente uma mensagem e receber uma resposta,
+
+54
+00:03:46.300 --> 00:03:48.000
+nós temos a opção de
+
+55
+00:03:48.000 --> 00:03:50.140
+quebrar a nossa requisição em várias
+
+56
+00:03:50.140 --> 00:03:52.100
+mensagens e depois receber uma única
+
+57
+00:03:52.100 --> 00:03:54.300
+resposta, ou então nós podemos
+
+58
+00:03:54.300 --> 00:03:56.180
+enviar uma única mensagem e
+
+59
+00:03:56.180 --> 00:03:57.200
+receber várias
+
+60
+00:03:57.200 --> 00:04:00.320
+respostas, ou várias mensagens
+
+61
+00:04:00.320 --> 00:04:02.240
+como resposta, ou nós
+
+62
+00:04:02.240 --> 00:04:04.220
+podemos juntar os dois cenários, nós podemos
+
+63
+00:04:04.220 --> 00:04:05.160
+enviar várias mensagens como resposta ou nós podemos juntar os dois cenários tá nós podemos enviar
+
+64
+00:04:05.160 --> 00:04:12.480
+várias mensagens e depois receber várias respostas isso também pode ser muito útil alguns cenários em
+
+65
+00:04:12.480 --> 00:04:17.760
+alguns cenários também pode trazer grande melhoria de desempenho ele pode possibilitar alguns
+
+66
+00:04:17.760 --> 00:04:25.000
+cenários onde nós não conseguiríamos onde seria inviável fazer utilizando APIs REST,
+
+67
+00:04:29.320 --> 00:04:29.800
+e agora utilizando GRPC e utilizando o streaming, nós conseguimos fazer sem nenhum problema.
+
+68
+00:04:33.820 --> 00:04:34.040
+Inclusive, nós veremos algumas dessas situações,
+
+69
+00:04:37.280 --> 00:04:42.940
+teremos alguns desafios que vão envolver streaming, e ficará bem claro o quanto a utilização de streaming é interessante e pode nos ajudar.
+
+70
+00:04:43.100 --> 00:04:47.360
+Nós temos aqui a utilização de SSL, então essa parte de segurança aqui,
+
+71
+00:04:47.900 --> 00:04:49.680
+que já vem habilitada por padrão.
+
+72
+00:04:50.080 --> 00:04:54.360
+É claro que nós podemos desabilitar, nós vamos inclusive desabilitar em alguns dos nossos testes,
+
+73
+00:04:54.360 --> 00:05:00.420
+porém o fato de ser habilitado por padrão já é algo que reforça a preocupação com segurança
+
+74
+00:05:00.420 --> 00:05:02.340
+na implementação do gRPC.
+
+75
+00:05:02.540 --> 00:05:25.860
+Esse por padrão aqui é interessante porque eu coloquei ele aqui também em protocol buffer, porque não necessariamente nós vamos utilizar o protocol buffer. É muito mais comum a utilização do protocol buffer porque é uma das principais razões pelas quais as pessoas utilizam o GRPC, mas você pode também trabalhar com outros formatos, porém não falaremos muito sobre isso porque a grande maioria das aplicações vão utilizar o protocol buffer.
+
+76
+00:05:26.080 --> 00:05:29.840
+E por último, mas não menos importante, nós temos o fator de interoperabilidade.
+
+77
+00:05:30.360 --> 00:05:33.220
+Nós podemos ter um server desenvolvido em C Sharp,
+
+78
+00:05:33.700 --> 00:05:36.860
+e nós podemos ter um client consumindo os serviços desse server,
+
+79
+00:05:37.260 --> 00:05:40.220
+que seja desenvolvido em Go, por exemplo, e não há nenhum problema com isso,
+
+80
+00:05:40.220 --> 00:05:43.580
+porque nós temos interoperabilidade no gRPC.
+
+81
+00:05:42.260 --> 00:05:43.560
+isso porque nós temos interoperabilidade no gRPC.
+
+82
+00:05:43.980 --> 00:05:46.040
+Qualquer server desenvolvido em qualquer linguagem
+
+83
+00:05:46.040 --> 00:05:47.260
+pode ser
+
+84
+00:05:47.260 --> 00:05:50.200
+chamado ou pode ser consumido por um client
+
+85
+00:05:50.200 --> 00:05:52.120
+desenvolvido em qualquer outra
+
+86
+00:05:52.120 --> 00:05:53.920
+linguagem, beleza? E todas
+
+87
+00:05:53.920 --> 00:05:55.840
+essas linguagens que eu listei aqui
+
+88
+00:05:55.840 --> 00:05:57.980
+são as linguagens que oferecem
+
+89
+00:05:57.980 --> 00:05:59.860
+suporte oficial do
+
+90
+00:05:59.860 --> 00:06:01.880
+gRPC, tá? Então nós não precisamos nos
+
+91
+00:06:01.880 --> 00:06:03.900
+preocupar quanto ao suporte
+
+92
+00:06:03.900 --> 00:06:05.940
+a essas linguagens, caso a sua
+
+93
+00:06:05.940 --> 00:06:07.660
+linguagem não esteja aqui nessa lista,
+
+94
+00:06:08.020 --> 00:06:09.780
+o que é um pouco improvável, mas
+
+95
+00:06:09.780 --> 00:06:12.140
+caso não esteja, você pode dar uma pesquisada
+
+96
+00:06:12.140 --> 00:06:13.120
+aí que talvez já tenha
+
+97
+00:06:13.120 --> 00:06:15.780
+um package aí desenvolvido
+
+98
+00:06:15.780 --> 00:06:18.200
+pela comunidade ou desenvolvido por um time específico
+
+99
+00:06:18.200 --> 00:06:19.660
+que ofereça suporte
+
+100
+00:06:19.660 --> 00:06:21.680
+ao GRPC nessa
+
+101
+00:06:21.680 --> 00:06:25.780
+linguagem específica, tá bom? E agora por fim pra nós finalizarmos essa parte aqui
+
+102
+00:06:25.780 --> 00:06:27.420
+de por que utilizarmos o gRPC
+
+103
+00:06:27.420 --> 00:06:29.680
+talvez você tenha se perguntado
+
+104
+00:06:29.680 --> 00:06:31.900
+em relação ao front-end, é possível
+
+105
+00:06:31.900 --> 00:06:33.900
+nós criarmos uma aplicação front-end
+
+106
+00:06:33.900 --> 00:06:35.880
+que consuma diretamente um
+
+107
+00:06:35.880 --> 00:06:37.900
+back-end desenvolvido em gRPC?
+
+108
+00:06:38.900 --> 00:06:40.060
+E a resposta é um pouco complexa
+
+109
+00:06:40.060 --> 00:06:41.860
+tá? É mais ou menos, mais ou menos porque
+
+110
+00:06:41.860 --> 00:06:45.720
+nós vamos precisar aí utilizar alguns outros componentes.
+
+111
+00:06:45.880 --> 00:06:51.800
+Nós podemos criar aplicações front-end que utilizam o HTTP2 sem nenhum problema,
+
+112
+00:06:52.280 --> 00:07:00.580
+porém existem alguns recursos específicos, algumas particularidades do gRPC que não são compatíveis com os browsers.
+
+113
+00:07:00.760 --> 00:07:08.300
+Os browsers têm algumas limitações em relação a isso, mas foi desenvolvido um package chamado gRPC web,
+
+114
+00:07:08.300 --> 00:07:18.360
+que vai nos permitir aí fazer essas chamadas gRPC, porém não é tão transparente assim, nós vamos precisar ter o nosso back-end adaptado,
+
+115
+00:07:18.440 --> 00:07:26.120
+nós vamos precisar ter um proxy ali no nosso back-end, é bastante utilizado um proxy chamado Envoy, se eu não me engano,
+
+116
+00:07:26.640 --> 00:07:29.440
+ou então você consegue habilitar isso na sua própria linguagem.
+
+117
+00:07:29.600 --> 00:07:36.040
+No caso do .NET, por exemplo, nós conseguimos habilitar o gRPC web de forma nativa
+
+118
+00:07:36.040 --> 00:07:39.200
+sem precisar ter esse proxy.
+
+119
+00:07:39.420 --> 00:07:45.580
+Mas tem esse pequeno detalhe, então o seu front-end vai enviar a requisição
+
+120
+00:07:45.580 --> 00:07:49.820
+utilizando HTTP 1 ou HTTP 2, pode ser um ou outro,
+
+121
+00:07:49.920 --> 00:07:53.700
+mas a mensagem vai ser em formato de protocol buffer,
+
+122
+00:07:53.800 --> 00:07:57.420
+de protobuf, e esse proxy vai ser responsável
+
+123
+00:07:57.420 --> 00:08:00.400
+por fazer essa tradução, por converter essa mensagem
+
+124
+00:08:00.400 --> 00:08:02.740
+em gRPC nativo.
+
+125
+00:08:02.740 --> 00:08:26.580
+Então, não é algo muito utilizado, não é algo muito popular. A ideia do gRPC foi para atender a comunicação entre microserviços. Muito dificilmente você vai utilizar ele no seu front-end. Para isso as nossas APIs REST, o JSON funciona muito bem. Geralmente não é esse o problema de performance das nossas aplicações. O gRPC, ele será utilizado mais no back-end.
+
+126
+00:08:27.080 --> 00:08:27.420
+Beleza?
+
+127
+00:08:27.700 --> 00:08:29.160
+Então, eu espero que você tenha gostado dessa aula,
+
+128
+00:08:29.260 --> 00:08:30.280
+espero que você tenha entendido.
+
+129
+00:08:30.600 --> 00:08:33.480
+É claro que nós não entramos em detalhes de cada um desses pontos,
+
+130
+00:08:33.580 --> 00:08:35.500
+porque nós faremos isso nas próximas aulas.
+
+131
+00:08:35.500 --> 00:08:37.020
+Cada um desses pontos aqui,
+
+132
+00:08:37.620 --> 00:08:42.320
+nós discutiremos de uma forma bem aprofundada a partir da próxima aula.
+
+133
+00:08:42.660 --> 00:08:45.000
+Eu espero que você tenha gostado.
+

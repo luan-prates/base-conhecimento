@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.740
+Nesta aula nós vamos falar sobre a acessão de exchanges, como nós falamos da acessão de filas.
+
+2
+00:00:06.840 --> 00:00:11.820
+Então nós podemos fazer também a mesma operação só que para exchanges.
+
+3
+00:00:12.180 --> 00:00:15.000
+E é o mesmo contexto lá das filas.
+
+4
+00:00:15.680 --> 00:00:26.620
+Imaginando que eu estou publicando numa exchange, tudo bem que nós temos as exchanges padrões, mas seria interessante nos certificarmos que essa
+
+5
+00:00:26.620 --> 00:00:30.940
+exchange existe, se não existir ela deve ser criada.
+
+6
+00:00:30.940 --> 00:00:36.720
+Então, no exemplo do código da aula anterior, que nós estamos usando aqui a
+
+7
+00:00:36.720 --> 00:00:46.200
+mqdirect, nós podemos chamar o, a search exchange, passando a exchange.
+
+8
+00:00:48.480 --> 00:00:50.400
+E aqui nós recebemos
+
+9
+00:00:50.400 --> 00:00:52.180
+os seguintes parâmetros.
+
+10
+00:00:52.340 --> 00:00:54.200
+O nome da exchange, qual é o tipo dela,
+
+11
+00:00:54.300 --> 00:00:55.980
+que são esses tipos existentes,
+
+12
+00:00:56.980 --> 00:00:58.620
+e determinadas opções.
+
+13
+00:00:59.040 --> 00:00:59.900
+Você veja que a IA
+
+14
+00:00:59.900 --> 00:01:01.900
+acrescentou aqui um durable com
+
+15
+00:01:01.900 --> 00:01:04.200
+o true. Nós temos também
+
+16
+00:01:04.200 --> 00:01:07.840
+o conceito de exchange persistente
+
+17
+00:01:07.840 --> 00:01:11.280
+versus temporário.
+
+18
+00:01:11.720 --> 00:01:16.080
+Às vezes você quer criar uma exchange para fazer uma situação ali,
+
+19
+00:01:16.880 --> 00:01:19.280
+uma exchange para não usar outras,
+
+20
+00:01:20.240 --> 00:01:24.160
+porque às vezes tem uma exchange que está sendo muito utilizada
+
+21
+00:01:24.160 --> 00:01:25.960
+e pode ter algum impacto,
+
+22
+00:01:26.800 --> 00:01:33.700
+a gente vê esse message rate aqui, que é o número de mensagens que estão entrando e saindo por segundo.
+
+23
+00:01:34.480 --> 00:01:39.400
+Então é um dado, uma métrica do próprio RabbitMQ.
+
+24
+00:01:39.520 --> 00:01:52.320
+Às vezes eu quero criar uma exchange temporária só para poder fazer alguma questão e aí nesse caso, depois que a conexão for encerrada, ela também é encerrada.
+
+25
+00:01:52.420 --> 00:01:55.000
+O que acontece lá com a fila como nós já discutimos?
+
+26
+00:01:55.760 --> 00:02:08.340
+Então essa seção aqui, ela vai fazer a criação se não existir, mas ela vai tentar bater as configurações passadas com o que
+
+27
+00:02:08.340 --> 00:02:12.340
+já existe no WebMQC, já existe. Então se eu chegar aqui e passar
+
+28
+00:02:12.340 --> 00:02:16.640
+um topic, o que vai acontecer ao executar novamente
+
+29
+00:02:16.640 --> 00:02:20.220
+esse código? Ele vai dar um erro. Ele vai dar um erro justamente
+
+30
+00:02:20.220 --> 00:02:24.080
+de precondition failed, nós já vimos isso aqui. Ele vai falar, olha, o type
+
+31
+00:02:24.080 --> 00:02:29.180
+lá da MQDirect é direct, você está passando como topic,
+
+32
+00:02:29.340 --> 00:02:30.080
+então não pode.
+
+33
+00:02:30.180 --> 00:02:33.860
+Então, no caso também, a exchange é imutável.
+
+34
+00:02:35.380 --> 00:02:41.060
+Uma vez criada, você não pode modificar as suas configurações,
+
+35
+00:02:41.060 --> 00:02:48.060
+a não ser que você exclua a exchange e a recrie com as configurações que você quer. Por isso que
+
+36
+00:02:48.060 --> 00:02:52.340
+é muito importante você entender quais informações precisam
+
+37
+00:02:52.340 --> 00:02:55.840
+aqui na configuração. Qual o tipo dela?
+
+38
+00:02:55.940 --> 00:02:59.400
+Nós temos essas informações disponíveis aqui também.
+
+39
+00:03:12.600 --> 00:03:32.000
+Então, nesse caso, eu poderia deixar o código dessa maneira, seria mais seguro ainda, não traria nenhuma consequência, mas se eu chegar aqui e colocar um novo nome, ele vai acabar criando, vamos rodar esse código aqui.
+
+40
+00:03:36.000 --> 00:03:40.000
+Na verdade tem esse problema porque eu não posso criar outros nomes com esse prefixo amq direct, eu teria que colocar por exemplo
+
+41
+00:03:40.000 --> 00:03:44.000
+xpto direct.
+
+42
+00:03:44.000 --> 00:03:48.440
+Aí ele vai deixar. Foi até bom ter mostrado
+
+43
+00:03:48.440 --> 00:03:48.980
+esse erro.
+
+44
+00:03:51.980 --> 00:03:55.780
+Pronto, ele vai publicar, porém as mensagens vão ser perdidas, né? Porque essa
+
+45
+00:03:55.780 --> 00:04:00.040
+ele até ativa aqui o message rate. Quando você vê que está zerado, significa
+
+46
+00:04:00.040 --> 00:04:03.440
+que ela foi acessada de alguma forma, mas não teve saída.
+
+47
+00:04:04.320 --> 00:04:06.500
+Porque não tem nenhuma fila com bind nela.
+
+48
+00:04:09.520 --> 00:04:11.940
+E com a configuração padrão, ela é durable.
+
+49
+00:04:12.200 --> 00:04:17.400
+Então, se o ReptMQ reiniciar, essa exchange continua aqui.
+
+50
+00:04:18.280 --> 00:04:20.300
+É o que eu já tinha falado anteriormente.
+
+51
+00:04:21.080 --> 00:04:23.980
+A princípio, não tem necessidade de você criar sua exchange,
+
+52
+00:04:23.980 --> 00:04:45.920
+mas você, às vezes, pode ter muitas aplicações, algo muito complexo, então a segmentação das exchanges, às vezes com nomes específicos de departamentos e coisas assim correlacionadas, podem ajudar a fazer uma separação melhor das cargas de trabalho e também outros detalhes.
+
+53
+00:04:46.080 --> 00:04:48.300
+Enfim, isso aí a gente já começa a entender, né?
+
+54
+00:04:48.340 --> 00:04:53.180
+Mas no cenário que você está começando a usar o ReptMQ,
+
+55
+00:04:53.180 --> 00:04:58.400
+você pode usar as próprias exchanges padrões que estão aqui.
+

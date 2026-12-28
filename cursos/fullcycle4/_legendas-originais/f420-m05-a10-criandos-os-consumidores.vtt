@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.020 --> 00:00:03.980
+Chegou a hora de nós criarmos os consumidores para os eventos de integração.
+
+2
+00:00:04.340 --> 00:00:07.260
+Então eu vou fazer uma revisão aqui só para o caso de
+
+3
+00:00:07.260 --> 00:00:09.620
+você estar um pouco confuso com a quantidade de classes,
+
+4
+00:00:09.640 --> 00:00:11.980
+de componentes que nós precisamos criar. De fato,
+
+5
+00:00:12.100 --> 00:00:15.640
+trabalhar com CQRS não é algo simples, não é algo para qualquer projeto.
+
+6
+00:00:16.060 --> 00:00:20.060
+Então nós vimos anteriormente que nós precisamos emitir eventos de
+
+7
+00:00:20.060 --> 00:00:22.700
+domínio quando o nosso domínio sofre qualquer alteração.
+
+8
+00:00:23.460 --> 00:00:24.920
+Esses eventos de domínio,
+
+9
+00:00:24.920 --> 00:00:29.400
+eles são capturados aqui na camada de aplicação pelos... event handlers.
+
+10
+00:00:29.480 --> 00:00:32.160
+E isso acontece de forma síncrona. Então,
+
+11
+00:00:32.180 --> 00:00:35.380
+lembra que nós tínhamos ali o nosso Unit of Work?
+
+12
+00:00:35.480 --> 00:00:39.220
+Deixa eu pegar ele aqui para você, para que você lembre, tá? O nosso Unit of Work,
+
+13
+00:00:39.340 --> 00:00:43.500
+antes de realizar o commit, antes de nós chamarmos aqui o SaveChanges de commit,
+
+14
+00:00:43.580 --> 00:00:48.980
+nós percorremos todos os agregados alterados naquela transação, naquele comando,
+
+15
+00:00:49.000 --> 00:00:53.860
+capturamos, coletamos todos os eventos que foram emitidos.
+
+16
+00:00:54.350 --> 00:00:56.210
+Então, fazemos a publicação.
+
+17
+00:00:56.250 --> 00:01:00.330
+O que essa publicação faz aqui é simplesmente chamar os Event Renders,
+
+18
+00:01:00.370 --> 00:01:05.930
+tá? Então, não é uma publicação de eventos de integração, é uma publicação síncrona.
+
+19
+00:01:06.170 --> 00:01:10.210
+Chama e espera a execução do Event Render aqui de forma síncrona.
+
+20
+00:01:10.230 --> 00:01:11.930
+Isso precisa ficar bem claro, tá?
+
+21
+00:01:12.570 --> 00:01:15.630
+Agora, o que nós fazemos aqui na maioria desses Event Renders,
+
+22
+00:01:15.630 --> 00:01:19.050
+foi o que nós fizemos na aula anterior, aqui nós temos algumas lógicas, né,
+
+23
+00:01:19.090 --> 00:01:21.810
+nesse Event Render aqui, porém na maioria deles nós estamos...
+
+24
+00:01:22.210 --> 00:01:24.010
+emitindo eventos de integração.
+
+25
+00:01:24.170 --> 00:01:28.910
+E esses eventos, eles são processados de forma assíncrona. Então,
+
+26
+00:01:28.930 --> 00:01:32.050
+geralmente, os consumidores vão rodar aí em um outro processo,
+
+27
+00:01:32.110 --> 00:01:37.130
+a partir de um processo worker, tá? Então, a diferença é essa,
+
+28
+00:01:37.130 --> 00:01:42.430
+entre o evento de domínio e eventos de integração. Esse evento de integração,
+
+29
+00:01:42.450 --> 00:01:43.930
+eles servem para nós, geralmente,
+
+30
+00:01:43.930 --> 00:01:47.350
+notificarmos outros Bounded Contexts de que algo aconteceu.
+
+31
+00:01:47.980 --> 00:01:49.300
+Ou então, aqui no nosso caso,
+
+32
+00:01:49.400 --> 00:01:53.300
+serve para nós notificarmos o nosso próprio contexto de que
+
+33
+00:01:53.300 --> 00:01:56.780
+o banco de dados de leitura agora precisa ser atualizado,
+
+34
+00:01:56.820 --> 00:01:58.620
+precisa ser sincronizado.
+
+35
+00:01:58.880 --> 00:02:01.520
+É por isso que os consumidores que nós
+
+36
+00:02:01.520 --> 00:02:05.380
+criaremos estão aqui dentro do projeto Consumers,
+
+37
+00:02:05.380 --> 00:02:07.560
+que faz parte do módulo de reservas,
+
+38
+00:02:07.560 --> 00:02:10.900
+certo? Então, nós iremos trabalhar agora nesses consumidores.
+
+39
+00:02:11.040 --> 00:02:14.220
+E o que esses consumidores farão é o seguinte.
+
+40
+00:02:14.690 --> 00:02:19.470
+Nós iremos obter esses eventos, capturar esses eventos e salvar no MongoDB.
+
+41
+00:02:19.610 --> 00:02:23.230
+O MongoDB vai ser o banco que nós utilizaremos para leitura.
+
+42
+00:02:23.250 --> 00:02:26.450
+Então, é algo bem simples, não possui lógica de negócio.
+
+43
+00:02:27.550 --> 00:02:31.610
+Basicamente, é nós capturarmos o evento e salvá-lo lá no Mongo.
+
+44
+00:02:32.210 --> 00:02:35.350
+Apesar que depois nós iremos enriquecer um pouco esses eventos,
+
+45
+00:02:35.350 --> 00:02:38.510
+mas veremos isso um pouquinho mais adiante. Então,
+
+46
+00:02:38.550 --> 00:02:40.810
+antes de fato nós criarmos os consumidores...
+
+47
+00:02:41.250 --> 00:02:42.390
+Vamos criar os Models,
+
+48
+00:02:42.550 --> 00:02:47.330
+os Models serão utilizados para nós salvarmos as informações no banco de dados.
+
+49
+00:02:47.470 --> 00:02:50.430
+Então, vamos começar criando o diretório Models,
+
+50
+00:02:50.830 --> 00:02:54.410
+e agora o nosso primeiro Model é o Reservation Model.
+
+51
+00:02:54.670 --> 00:02:57.710
+Aqui nós teremos basicamente as mesmas propriedades que
+
+52
+00:02:57.710 --> 00:02:59.310
+nós já recebemos lá no nosso evento,
+
+53
+00:02:59.670 --> 00:03:05.450
+mas nós temos aqui algumas annotations para permitir que nós trabalhemos com o MongoDB.
+
+54
+00:03:05.790 --> 00:03:09.230
+Nós precisamos fazer a instalação do pacote, tá? Então...
+
+55
+00:03:09.520 --> 00:03:11.940
+Deixa eu aqui instalar o pacote do MongoDB.
+
+56
+00:03:12.580 --> 00:03:14.300
+Beleza, pacote instalado aqui.
+
+57
+00:03:14.380 --> 00:03:17.540
+Agora nós já não temos mais nenhum problema com essas annotations.
+
+58
+00:03:17.640 --> 00:03:21.120
+Aqui nós estamos simplesmente dizendo que esses campos do tipo GUID,
+
+59
+00:03:21.200 --> 00:03:24.440
+na verdade, eles são do tipo string. Eles serão salvos como string.
+
+60
+00:03:24.680 --> 00:03:28.260
+E nós estamos também indicando qual é o ID dessa collection.
+
+61
+00:03:28.580 --> 00:03:30.140
+Nós precisamos, por fim,
+
+62
+00:03:30.160 --> 00:03:33.720
+criar o Inventory Model. Então, nós teremos somente duas collections,
+
+63
+00:03:33.860 --> 00:03:37.280
+né? E, portanto, dois models. Mesma coisa,
+
+64
+00:03:37.340 --> 00:03:39.610
+temos aqui os campos do Inventory Model,
+
+65
+00:03:39.850 --> 00:03:43.370
+que são basicamente os mesmos campos recebidos no evento,
+
+66
+00:03:43.570 --> 00:03:46.310
+com exceção talvez da data de atualização,
+
+67
+00:03:46.550 --> 00:03:49.230
+mas a data de atualização nós podemos setar depois.
+
+68
+00:03:49.470 --> 00:03:51.850
+Deixa eu já colocar aqui Updated At.
+
+69
+00:03:52.370 --> 00:03:54.490
+Deixa eu verificar se nós temos aqui no Reservation.
+
+70
+00:03:54.730 --> 00:03:58.970
+No Reservation nós temos, então adicionei aqui também no Inventory Model.
+
+71
+00:03:59.290 --> 00:04:03.130
+Agora nós vamos criar aqui duas interfaces que vão nos auxiliar.
+
+72
+00:04:03.570 --> 00:04:06.270
+Então eu vou chamar aqui de Store somente.
+
+73
+00:04:07.500 --> 00:04:10.660
+Nós vamos criar Reservation Read Store,
+
+74
+00:04:10.840 --> 00:04:14.560
+que será uma interface para nós acessarmos o Mongo.
+
+75
+00:04:14.960 --> 00:04:17.840
+Nós não temos que manipular diretamente no consumidor,
+
+76
+00:04:17.920 --> 00:04:22.060
+então vamos criar essa interface. Nós teremos dois métodos aqui,
+
+77
+00:04:22.200 --> 00:04:27.640
+um para criar e atualizar e um para atualizar o status somente.
+
+78
+00:04:27.640 --> 00:04:29.620
+Vamos importar aqui o Reservation Model,
+
+79
+00:04:29.920 --> 00:04:33.540
+beleza. E nós precisamos de um também para Inventory.
+
+80
+00:04:33.660 --> 00:04:36.360
+Só que aqui nós teremos um único método.
+
+81
+00:04:36.780 --> 00:04:40.930
+Nós teremos aqui o Create or Update Inventory.
+
+82
+00:04:41.050 --> 00:04:44.170
+E agora sim nós conseguimos trabalhar nos consumidores.
+
+83
+00:04:44.170 --> 00:04:46.930
+Nós não iremos implementar essas interfaces nessa aula,
+
+84
+00:04:47.030 --> 00:04:49.470
+porém nós já conseguimos utilizar essa abstração.
+
+85
+00:04:49.710 --> 00:04:52.530
+O primeiro consumidor será o ReservationCreatedConsumer.
+
+86
+00:04:52.810 --> 00:04:56.330
+Então nós vamos capturar aqui os eventos de criação da reserva.
+
+87
+00:04:56.510 --> 00:05:00.090
+E é algo bem simples na verdade. O que nós precisamos fazer...
+
+88
+00:05:00.860 --> 00:05:06.280
+utilizar essa interface que nós criamos para salvar o nosso reservation model.
+
+89
+00:05:06.520 --> 00:05:08.380
+Então nós recebemos aqui a mensagem,
+
+90
+00:05:08.380 --> 00:05:11.920
+observe que eu estou recebendo a instância
+
+91
+00:05:11.920 --> 00:05:15.000
+de IReservationReadStore por injeção de dependência,
+
+92
+00:05:15.040 --> 00:05:18.900
+essa classe ela implementa IConsumer de reservation created,
+
+93
+00:05:18.980 --> 00:05:23.280
+então essa daqui é uma interface que o pacote de event bus que eu utilizo
+
+94
+00:05:24.400 --> 00:05:26.500
+disponibiliza para nós criarmos os nossos consumidores,
+
+95
+00:05:26.640 --> 00:05:28.320
+e aqui eu tenho o método consume,
+
+96
+00:05:28.360 --> 00:05:31.440
+que recebe esse consume context de reservation created.
+
+97
+00:05:31.720 --> 00:05:33.840
+Aqui nós acessamos a nossa mensagem,
+
+98
+00:05:33.920 --> 00:05:36.760
+então fazemos um mapeamento para o reservation model,
+
+99
+00:05:36.840 --> 00:05:39.880
+colocamos o status de forma hardcoded mesmo, com pending,
+
+100
+00:05:40.020 --> 00:05:41.940
+porque eu sei que a reserva acabou de ser criada.
+
+101
+00:05:42.020 --> 00:05:47.540
+E chamamos o nosso store para persistir este registro, esse reservation model.
+
+102
+00:05:48.180 --> 00:05:52.480
+Bom, os outros consumidores vão seguir a mesma lógica, então temos aqui
+
+103
+00:05:53.160 --> 00:05:58.300
+Reservation Status Changed Consumer e ele vai persistir
+
+104
+00:05:58.300 --> 00:06:01.500
+aqui a informação chamando o Update Reservation Status Async.
+
+105
+00:06:01.680 --> 00:06:03.000
+Observe que é um pouco mais simples,
+
+106
+00:06:03.100 --> 00:06:06.220
+nós recebemos diretamente aqui os campos que serão atualizados,
+
+107
+00:06:06.220 --> 00:06:11.620
+na verdade o único campo que é o campo de status e esse daqui é o ID do documento.
+
+108
+00:06:11.640 --> 00:06:15.500
+Agora nós iremos criar o Inventory Changed Consumer.
+
+109
+00:06:15.860 --> 00:06:18.560
+Aqui agora recebemos o Inventory Read Store.
+
+110
+00:06:19.180 --> 00:06:21.120
+Criamos um Inventory Model,
+
+111
+00:06:21.380 --> 00:06:24.180
+atualizamos aqui o Updated ID e chamamos o
+
+112
+00:06:24.180 --> 00:06:27.360
+nosso Store Create or Update Inventory Async.
+
+113
+00:06:27.440 --> 00:06:30.480
+E na próxima aula nós vamos então implementar essas interfaces.
+

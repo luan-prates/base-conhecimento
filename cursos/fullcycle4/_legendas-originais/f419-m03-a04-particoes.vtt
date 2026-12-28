@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.300
+Pessoal, nessa aula nós vamos nos aprofundar aqui nos conceitos de partições do Kafka. Eu já falei pra vocês que um tópico é composto por uma ou mais partições, então pra nós entendermos um pouco melhor isso, eu modifiquei aquele diagrama que nós fizemos anteriormente, para agora o tópico 0 ter duas partições. Nós temos aqui partição 0 e partição 1, com algumas mensagens em cada tópico. Lembrando que esse número aqui que nós temos nas mensagens
+
+2
+00:00:24.300 --> 00:00:53.340
+representa o offset, então essa mensagem aqui ela é a mensagem de offset 0 na partição 0, enquanto essa é de offset 0 na partição 1. Isso não é um identificador da mensagem, tá? Essas mensagens aqui não são as mesmas, são mensagens completamente diferentes, porém elas possuem o mesmo offset, já que elas estão em partições diferentes. Bom, nós temos então do lado esquerdo produtor, do lado direito consumidores, agora nós vamos entender aqui um pouco mais a parte de produção de mensagens.
+
+3
+00:00:53.340 --> 00:01:21.490
+Nesse diagrama simplificado, eu tinha omitido um componente aqui muito interessante, muito importante, que é o particionador. Então, entre o produtor e o broker, imagina que nós tenhamos aqui um outro componente, tá? Vou deixar eu criar esse componente aqui, que vai ser o nosso partitioner, que é o nome em inglês aí que nós vamos encontrar nos artigos, na literatura. Então, nós temos aqui o partitioner. Esse cara aqui é implementado pelo próprio Package do Kafka, então não é
+
+4
+00:01:21.620 --> 00:01:47.610
+o broker que determina as partições, tá? Nós vamos ver que isso é algo que está implementado no próprio package, no próprio client. E, bom, o que acontece é o seguinte. Esse produtor aqui, ele, na verdade, ele se comunica com esse particionador. Então, vamos ajustar aqui esse particionador. E esse particionador, como o próprio nome sugere, ele é responsável por definir, por determinar a partição
+
+5
+00:01:47.780 --> 00:02:03.070
+na qual essa mensagem vai ser persistida caso essa partição não seja formada. Por quê? Porque esse produtor aqui pode muito bem dizer que ele vai produzir uma mensagem XPTO, só que ele deseja produzir essa mensagem na
+
+6
+00:02:03.440 --> 00:02:22.950
+Partição 0. Então o produtor ele pode fazer isso, ele pode definir aqui a partição onde ele vai persistir a mensagem sem nenhum problema. Ele entrega aqui para o partitioner, o partitioner verifica que já há uma partição atribuída a essa mensagem, então envia essa mensagem para a sua respectiva partição sem nenhum problema.
+
+7
+00:02:22.950 --> 00:02:41.120
+Agora, nós podemos não informar a partição, que é o que nós estamos fazendo, inclusive, ali nas nossas mensagens, no exemplo que nós fizemos nas últimas aulas. Então, nesse caso, nós não temos a definição de uma partição e nós não definimos também uma chave, porque a chave é muito importante.
+
+8
+00:02:41.120 --> 00:03:07.820
+Quando isso acontece, quando nós produzimos uma mensagem sem chave, sem partição, é o particionador que vai definir em qual partição aquela mensagem será entregue. Antigamente era utilizado o mecanismo de round robin, onde as mensagens eram enviadas na sequência em que elas estavam definidas. Poderíamos pensar dessa forma. Primeiro, as mensagens eram enviadas aqui para a partição 0, depois para a partição 1, partição 2, partição 3 e assim por diante.
+
+9
+00:03:07.820 --> 00:03:35.140
+e depois dava a volta, voltava na partição 0, 1, 2, 3 e assim por diante para manter as partições balanceadas. Só que agora esse mecanismo é um pouquinho diferente. Ele envia um batch de mensagens para uma partição, depois envia para outra e assim por diante. Então, se nós testarmos, esse mecanismo aqui vai ser um pouquinho aleatório. Vai parecer que nós vamos receber algumas mensagens primeiro em uma partição, depois nós recebemos uma em outra, depois mais duas em outra.
+
+10
+00:03:35.140 --> 00:04:02.040
+Então, para todos os efeitos, considere que quando nós não informamos a partição e quando nós não informamos uma chave, considere que a mensagem será enviada para uma partição aleatória. Beleza? Então, a ideia é essa. Esse particionador é responsável por definir as partições quando essa partição não é informada pelo produtor. Então, eu vou até colocar aqui uma seta só para nós entendermos isso.
+
+11
+00:04:02.220 --> 00:04:26.810
+E nós podemos ter quantos produtores nós quisermos, tá? Sem nenhum problema. Nós podemos criar várias instâncias na nossa aplicação e nós vamos produzir mensagens aí nessas partições sem problema nenhum. Agora, é muito importante nós entendermos o que impacta aqui no consumo de mensagens, porque acontece o seguinte. Vamos imaginar que nós vamos começar a consumir as mensagens agora, tá? Nós ainda não temos nenhum consumidor rodando, então...
+
+12
+00:04:26.810 --> 00:04:50.690
+O consumo vai se iniciar agora. Nós criamos aqui um grupo zero. Na verdade, nós criamos um consumidor zero, uma única instância que pertence ao grupo zero. Bom, nenhuma mensagem ainda foi consumida. Então, no momento em que nós fazemos o subscribe aqui neste tópico, o Kafka já identificou que não há nenhum offset persistido para esse grupo. Esse grupo é um grupo novo. Então, ele vai fazer o seguinte.
+
+13
+00:04:50.690 --> 00:05:03.780
+Como só tem aqui um consumidor, eu exclui aquele outro, vamos imaginar somente um, ele vai entregar todas as partições para esse consumidor. Então, esse consumidor zero aqui, ele vai começar a...
+
+14
+00:05:05.690 --> 00:05:32.370
+a consumir as mensagens das duas partições. Então, primeiro ele vai consumir aqui a mensagem 0, por exemplo, depois ele consome a mensagem 0 da partição 1, sei lá, consome aqui 1, depois consome 2, enfim, não há muita garantia de entrega em relação a mensagens em diferentes partições, tá? Nós não conseguimos determinar qual mensagem será entregue primeiro, mas essa única instância consome dessas duas partições. Beleza.
+
+15
+00:05:32.370 --> 00:05:59.180
+Porém, nós identificamos aqui que esse consumidor, ele não consegue processar todas essas mensagens. Nós estamos produzindo mais mensagens do que nós conseguimos consumir. Então, nós vamos lá e criamos uma nova instância. E beleza, nós conseguimos fazer isso sem nenhum problema, tá? Então, nós vamos criar aqui o Consumidor 1, que nada mais é do que um outro processo, uma outra instância aqui, deste grupo 0. E quando nós fazemos isso, quando o Consumidor 1, ele faz o subscribe,
+
+16
+00:05:59.180 --> 00:06:19.570
+o Kafka interrompe a entrega de mensagens. Então, ele para de entregar mensagens para as instâncias daquele grupo. No caso, nós temos só um consumidor zero. Então, o consumidor zero vai parar por alguns instantes de receber mensagens, porque o Kafka vai fazer o que é chamado de rebalance. Ele vai rebalancear aqui os consumidores daquele tópico.
+
+17
+00:06:19.570 --> 00:06:35.970
+Bom, nós temos duas partições e tínhamos um consumidor, agora nós temos dois. Então, é óbvio que faz sentido o Kafka atribuir aqui a partição 1 agora para o consumidor 1, para que dessa forma nós tenhamos um consumidor em cada partição.
+
+18
+00:06:35.970 --> 00:06:55.930
+Então o consumidor 0 lê as mensagens da partição 0 e o consumidor 1 lê as mensagens da partição 1. Então é exatamente isso tá, é isso que você entendeu mesmo. As partições elas servem para nós escalarmos o consumo das mensagens. Cada partição ela vai ser atribuída a uma única instância
+
+19
+00:06:55.930 --> 00:07:19.610
+de um consumidor dentro de um grupo, tá? Então, essa partição zero aqui, ela vai ser entregue exclusivamente para um consumidor. Seja o consumidor zero ou seja o consumidor um, nunca vai acontecer de nós termos isso daqui, ó. Eu receber mensagens da mesma partição em duas instâncias diferentes. Isso daqui é impossível, não vai acontecer. Então, lembre-se disso.
+
+20
+00:07:20.890 --> 00:07:43.030
+Uma partição será entregue a um único consumidor, porém um consumidor pode receber mensagens de várias partições, que é o caso que nós tínhamos aqui quando nós não tínhamos o consumidor 1. Nós tínhamos somente uma instância de consumidor, duas partições, as duas partições entregues ao primeiro consumidor. Subiu um novo consumidor, o Kafka faz o rebalance, ele distribui as partições e vai tentar fazer isso para
+
+21
+00:07:43.030 --> 00:08:03.800
+manter ali de forma mais ou menos igualitária, né? Cada consumidor vai receber mais ou menos a metade ou mais ou menos a mesma quantidade de partições. Como nós temos aqui um exemplo só com duas partições, ficou fácil. Cada um recebe uma partição. Beleza. Agora, o que acontece quando eu subo um consumidor que pertence a um outro grupo? Bom, se é um outro grupo,
+
+22
+00:08:03.800 --> 00:08:23.580
+As mensagens precisam ser entregues também para esse grupo. Então, nós vamos ter aqui, sem nenhum problema, considerando que nós temos aqui um único consumidor, nós vamos ter o Kafka entregando as mensagens dessa partição para esse grupo aqui e dessa outra partição para esse grupo. Então, eu vou até mudar aqui a cor para vocês entenderem, tá? Agora sim, nós temos...
+
+23
+00:08:23.750 --> 00:08:46.280
+Aí pode parecer um pouco confuso, tá? Porque essa partição, ela está agora enviando mensagens, né? Ou nós estamos lendo mensagens dessa partição de dois consumidores diferentes, a partir de dois consumidores diferentes. Porém, esse consumo acontece em grupos diferentes. É por isso que isso é possível. Então, nós temos aqui mensagem. Essa mensagem, ela vai ser entregue para cá, grupo 0, e uma vez para cá, grupo 1.
+
+24
+00:08:46.280 --> 00:09:09.520
+É isso daí. Então, eu acho que deu pra entender também que dessa forma nós evitamos o consumo duplicado de mensagens, né? Porque nós vamos ler aqui somente, ou uma partição ali interage somente com o consumidor, então não tem nem como um consumidor ler uma mensagem que foi processada pelo outro consumidor, se eles já estiverem consumindo ali em paralelo. Beleza?
+
+25
+00:09:09.520 --> 00:09:30.020
+Então é isso. Agora, vamos imaginar aqui que o grupo 1 também precisa escalar. Ele escalou aqui. Nós criamos um outro consumidor para esse grupo. E beleza. O que vai acontecer? Vai acontecer o rebalanceamento. Então agora nós vamos entregar uma dessas partições aqui para esse consumidor. Perfeito. Cada consumidor elege uma partição, mas...
+
+26
+00:09:30.020 --> 00:09:56.920
+Acontece que esses dois consumidores aqui, eles ainda não são suficientes, tá? Essas duas instâncias aqui não estão dando conta de processar as mensagens dessas duas partições. Então, o que a gente faz? A gente vai e cria uma nova instância, né? E aí a gente acha que os nossos problemas serão solucionados, só que não. Por quê? Porque na hora que o Kafka fazer o rebalance novamente, ele vai distribuir duas partições para três consumidores. Não faz sentido. Então, ele vai continuar atribuindo aqui
+
+27
+00:09:56.920 --> 00:10:26.900
+uma partição para cada consumidor e o outro consumidor vai ficar ocioso. Então, às vezes, depois do rebalance, ele até entregue uma partição para esse novo consumidor, porém, em consequência, nós teremos um outro consumidor aqui que vai ficar ocioso. Ele não vai receber nenhuma mensagem. Você pode até fazer o subscribe lá, você não vai ter nenhum erro, porém, ele não vai receber mensagens porque eu não tenho partições suficientes para atribuir àquele consumidor. Beleza? Então,
+
+28
+00:10:26.900 --> 00:10:45.650
+O conceito principal, eu acho, dessa aula aqui seria o seguinte. Nós não conseguimos escalar a nossa aplicação além da quantidade de partições que nós temos. Então, nós vamos ter ali... Para cada grupo, nós podemos ter, no máximo, N consumidores, sendo que N é a quantidade de partições que nós temos para aquele tópico.
+
+29
+00:10:45.650 --> 00:11:12.790
+Beleza? Por isso que é muito importante nós pensarmos nisso no momento de nós criarmos um tópico, de nós dimensionarmos um tópico para depois nós não precisarmos ficar criando partições. Porque se depois eu crio uma nova partição aqui no tópico zero, beleza, agora eu tenho um novo tópico e aí eu consigo colocar um novo consumidor. Porém, a criação de uma partição gera vários problemas, tá? Então, nós vamos falar sobre garantia na ordem de entrega das mensagens e você verá que
+
+30
+00:11:12.850 --> 00:11:16.180
+Isso já atrapalha a ordem de entrega das mensagens.
+

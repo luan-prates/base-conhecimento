@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.780
+Bom gente, vamos começar aqui então nossa primeira aula do
+
+2
+00:00:04.780 --> 00:00:08.440
+primeiro módulo do nosso curso de Postgres, tá?
+
+3
+00:00:09.240 --> 00:00:12.220
+Nessa primeira aula a gente vai falar um
+
+4
+00:00:12.220 --> 00:00:17.660
+pouquinho da arquitetura interna de como o Postgres funciona, tá?
+
+5
+00:00:18.240 --> 00:00:21.080
+Pra gente escrever um código ser eficiente,
+
+6
+00:00:21.460 --> 00:00:24.340
+a gente precisa entender conceitos de desenvolvimento.
+
+7
+00:00:24.460 --> 00:00:26.900
+Acho que aqui é o mesmo cenário, né?
+
+8
+00:00:26.900 --> 00:00:29.440
+Pra gente conseguir usar melhor uma ferramenta...
+
+9
+00:00:29.770 --> 00:00:32.770
+a gente precisa conhecer alguns conceitos,
+
+10
+00:00:32.790 --> 00:00:37.530
+entender um pouco como ela funciona. Não adianta só sair usando, certo?
+
+11
+00:00:38.170 --> 00:00:41.150
+A primeira coisa que eu quero falar é que o Postgres
+
+12
+00:00:41.150 --> 00:00:44.190
+é um pouquinho diferente de outros bancos de dados.
+
+13
+00:00:44.430 --> 00:00:47.470
+Ele usa uma arquitetura que a gente chama de multiprocesso.
+
+14
+00:00:48.860 --> 00:00:51.600
+Ela é diferente dos outros bancos que
+
+15
+00:00:51.600 --> 00:00:54.760
+geralmente utilizam uma arquitetura multithread, certo?
+
+16
+00:00:55.370 --> 00:00:57.350
+O que quer dizer uma arquitetura multiprocesso?
+
+17
+00:00:57.430 --> 00:01:03.710
+Eu vou passar por alguns processos aqui que o Postgres utiliza internamente para
+
+18
+00:01:03.710 --> 00:01:06.910
+gerenciar diversos recursos que ele possui e o
+
+19
+00:01:06.910 --> 00:01:10.430
+funcionamento dele durante a sua execução.
+
+20
+00:01:10.550 --> 00:01:15.790
+Certo? Então vamos lá. Vamos começar pelo principal aqui,
+
+21
+00:01:15.890 --> 00:01:22.030
+que é o Postmaster. O Postmaster é o processo pai do Postgres.
+
+22
+00:01:22.590 --> 00:01:27.290
+Ele é o único processo que está ativamente
+
+23
+00:01:27.290 --> 00:01:31.610
+escutando a porta de entrada do banco de dados.
+
+24
+00:01:31.770 --> 00:01:37.130
+Quando a sua aplicação tenta se conectar, quando ela se conecta ao Postgres,
+
+25
+00:01:37.210 --> 00:01:42.940
+é esse processo que vai recepcionar essa conexão.
+
+26
+00:01:43.000 --> 00:01:46.680
+Quando ele recebe isso, quando a sua aplicação se conecta...
+
+27
+00:01:46.960 --> 00:01:49.080
+O Postmaster faz um fork,
+
+28
+00:01:49.240 --> 00:01:55.380
+ele cria um novo processo, que é um processo que a gente chama de Backend Process.
+
+29
+00:01:56.740 --> 00:02:02.140
+Pensa assim, deixa eu dar um exemplo um pouco mais do dia a dia aqui,
+
+30
+00:02:02.260 --> 00:02:07.050
+do que é o Postmaster e o Backend Process.
+
+31
+00:02:08.340 --> 00:02:11.380
+Pensa no restaurante. O restaurante é uma boa. Pensa no restaurante.
+
+32
+00:02:11.400 --> 00:02:16.020
+O Postmaster é aquela pessoa que te recebe na entrada do restaurante,
+
+33
+00:02:16.060 --> 00:02:18.620
+que te leva até a sua mesa. Certo?
+
+34
+00:02:18.840 --> 00:02:24.280
+E o Backend Process vai ser o garçom que vai atender a sua mesa.
+
+35
+00:02:24.420 --> 00:02:27.500
+Mas pensa que ele é um garçom dedicado para a sua mesa.
+
+36
+00:02:27.540 --> 00:02:29.960
+Ele não atende nenhuma outra mesa do restaurante.
+
+37
+00:02:30.240 --> 00:02:37.100
+Então, se você tem 100 mesas, você vai ter 100 garçons dedicados.
+
+38
+00:02:37.770 --> 00:02:44.710
+Isso garante um atendimento exclusivo, isolado, aquele garçom é só para sua mesa,
+
+39
+00:02:44.750 --> 00:02:46.250
+ele não vai estar dividindo atenção com ninguém.
+
+40
+00:02:47.130 --> 00:02:50.770
+Mas, vamos lá, de volta aqui para o nosso mundo.
+
+41
+00:02:51.540 --> 00:02:53.700
+Isso vai consumir mais recursos, certo?
+
+42
+00:02:53.840 --> 00:02:57.840
+Vai consumir mais memória, mais CPU por conexão.
+
+43
+00:02:58.200 --> 00:03:01.500
+E aí isso implica que a gente tem que
+
+44
+00:03:01.500 --> 00:03:06.140
+ter uma atenção muito grande ao pooling de conexão
+
+45
+00:03:06.810 --> 00:03:08.150
+do banco de dados.
+
+46
+00:03:08.350 --> 00:03:09.850
+A gente vai falar um pouco mais aqui de
+
+47
+00:03:09.850 --> 00:03:12.050
+connection pooling nos módulos mais para frente.
+
+48
+00:03:13.090 --> 00:03:17.290
+Essa arquitetura, então, ela implica,
+
+49
+00:03:17.290 --> 00:03:20.990
+ela tem uma implicação direta no parâmetro que eu
+
+50
+00:03:20.990 --> 00:03:22.690
+acho que é o mais famoso do Postgres,
+
+51
+00:03:22.810 --> 00:03:24.470
+Que é o parâmetro max_connections.
+
+52
+00:03:25.090 --> 00:03:28.110
+Ele delimita a quantidade máxima de conexões.
+
+53
+00:03:28.410 --> 00:03:33.730
+Mas a gente não pode simplesmente chegar lá e colocar um valor altíssimo,
+
+54
+00:03:33.730 --> 00:03:35.450
+altíssimo não, um valor alto, por exemplo,
+
+55
+00:03:36.080 --> 00:03:38.200
+10 mil requisições, um exemplo aqui.
+
+56
+00:03:38.280 --> 00:03:41.600
+Porque pode ser que o sistema operacional que esse
+
+57
+00:03:41.600 --> 00:03:44.460
+banco está rodando não tenha memória suficiente,
+
+58
+00:03:44.960 --> 00:03:47.520
+não tenha memória RAM suficiente para sustentar tantas conexões,
+
+59
+00:03:47.560 --> 00:03:53.160
+pois cada uma delas vai abrir um novo processo dentro do banco de dados. Certo?
+
+60
+00:03:54.460 --> 00:03:59.540
+Cada processo, cada backend process, ele consome recurso. Então,
+
+61
+00:03:59.580 --> 00:04:03.580
+ele tem um outro parâmetro que chama work_mem, que...
+
+62
+00:04:05.310 --> 00:04:08.250
+Essa é a quantidade de memória definida para cada recurso.
+
+63
+00:04:08.550 --> 00:04:10.890
+Então, deixa eu tentar reformular essa frase.
+
+64
+00:04:11.630 --> 00:04:14.770
+Cada processo de backend consome recursos,
+
+65
+00:04:14.970 --> 00:04:18.370
+incluindo uma quantidade de memória definida pelo work_mem,
+
+66
+00:04:18.510 --> 00:04:20.450
+que é um outro parâmetro que eu comentei.
+
+67
+00:04:21.210 --> 00:04:26.390
+Então, operações de junção, ordenação, tudo isso vai ocupando memória.
+
+68
+00:04:26.550 --> 00:04:30.010
+Por isso que gerenciar as conexões é uma das
+
+69
+00:04:30.010 --> 00:04:35.360
+otimizações mais críticas que a gente vai precisar fazer na nossa aplicação.
+
+70
+00:04:35.870 --> 00:04:41.330
+Outros tipos de processos são os processos de background,
+
+71
+00:04:41.530 --> 00:04:45.370
+os processos de fundo, vamos dizer assim.
+
+72
+00:04:45.850 --> 00:04:50.470
+Eles são os processos que vão garantir a saúde do banco de dados.
+
+73
+00:04:51.070 --> 00:04:52.890
+Vamos começar aqui pelo walwriter.
+
+74
+00:04:53.110 --> 00:04:57.190
+Ele garante que toda transação seja
+
+75
+00:04:57.480 --> 00:05:01.600
+registrada no write-ahead log antes dela ser comitada.
+
+76
+00:05:01.990 --> 00:05:03.950
+Ele é assim o...
+
+77
+00:05:04.500 --> 00:05:10.560
+O defensor da durabilidade, vamos dizer assim. É a personificação da durabilidade.
+
+78
+00:05:10.700 --> 00:05:14.660
+Sabe lá no ESD, o D de durabilidade?
+
+79
+00:05:14.800 --> 00:05:17.820
+O walwriter é a personificação dessa propriedade.
+
+80
+00:05:18.140 --> 00:05:23.140
+Antes que um commit retorne sucesso para a aplicação, ou seja,
+
+81
+00:05:23.320 --> 00:05:25.860
+antes que você saiba que está ok aquele commit,
+
+82
+00:05:26.160 --> 00:05:30.480
+a alteração que foi executada obrigatoriamente já foi
+
+83
+00:05:30.480 --> 00:05:32.020
+escrita no arquivo de log no disco.
+
+84
+00:05:32.620 --> 00:05:34.060
+Então... sei lá,
+
+85
+00:05:34.120 --> 00:05:38.780
+o seu servidor caiu em um milissegundo depois que você fez aquele insert.
+
+86
+00:05:39.200 --> 00:05:42.460
+Não tem problema. Quando você reiniciar o Postgres,
+
+87
+00:05:42.810 --> 00:05:47.570
+ele releu o que está no arquivo que o WAL escreveu e
+
+88
+00:05:47.570 --> 00:05:51.350
+garante que todas as transações comitadas sejam aplicadas nos arquivos de dados.
+
+89
+00:05:51.610 --> 00:05:57.790
+Isso garante zero perda de dados depois de uma alteração. Paralelamente a ele aqui,
+
+90
+00:05:58.030 --> 00:06:01.050
+o walwriter está executando lá no banco e tem um
+
+91
+00:06:01.050 --> 00:06:03.730
+outro processo que executa de tempos em tempos, que é o Checkpointer.
+
+92
+00:06:03.870 --> 00:06:09.590
+O Checkpointer vai lendo esses logs que o walwriter foi escrevendo e ele vai
+
+93
+00:06:09.590 --> 00:06:13.050
+gravando isso nos arquivos de dados para que
+
+94
+00:06:13.050 --> 00:06:15.970
+você tenha um tempo de recuperação menor.
+
+95
+00:06:16.170 --> 00:06:19.370
+Então ele é como se fosse um checkpoint mesmo.
+
+96
+00:06:19.450 --> 00:06:24.350
+Ele vai pegar uma foto lá dos seus dados naquele minuto que ele executou.
+
+97
+00:06:24.810 --> 00:06:27.370
+Então, caso você tenha uma falha catastrófica,
+
+98
+00:06:27.390 --> 00:06:32.910
+você consegue recuperar o seu banco em menos tempo por conta do checkpoint,
+
+99
+00:06:33.290 --> 00:06:36.270
+certo? E aqui um último exemplo que eu acho que
+
+100
+00:06:36.270 --> 00:06:38.170
+é um dos mais importantes é o Auto Vacuum.
+
+101
+00:06:38.210 --> 00:06:43.890
+Né? Ele é o faxineiro, ele vai removendo as tuplas mortas,
+
+102
+00:06:43.890 --> 00:06:48.150
+Né? As tuplas mortas são versões antigas de linhas,
+
+103
+00:06:48.190 --> 00:06:52.590
+Né? Que são deixadas pelo MVCC, que a gente vai falar um pouquinho mais pra frente.
+
+104
+00:06:54.400 --> 00:06:59.620
+O banco vai inchando, vai ficando cheio de sujeira e vai perdendo performance.
+
+105
+00:07:00.520 --> 00:07:03.520
+Vou tentar aprofundar um pouquinho mais aqui.
+
+106
+00:07:03.660 --> 00:07:07.780
+Se o Auto Vacuum não rodar, ou ele for muito lento,
+
+107
+00:07:07.920 --> 00:07:12.080
+ele vai acabar ocasionando, acho que dois grandes problemas aqui.
+
+108
+00:07:12.260 --> 00:07:15.820
+O primeiro é o Table Bloat, é o inchaço da tabela.
+
+109
+00:07:16.340 --> 00:07:19.840
+Ela vai crescendo em disco, tornando as leituras mais lentas.
+
+110
+00:07:19.960 --> 00:07:23.940
+Mesmo que a quantidade de linhas visíveis seja a mesma,
+
+111
+00:07:24.370 --> 00:07:27.250
+Ele vai ter o histórico de linhas, vai estar lá atrapalhando,
+
+112
+00:07:27.270 --> 00:07:31.390
+então a leitura vai estar cheia de sujeira e vai criar leitura,
+
+113
+00:07:31.390 --> 00:07:33.490
+vai acabar ocasionando leituras mais lentas.
+
+114
+00:07:33.710 --> 00:07:38.790
+E a outra coisa que ele pode causar é o Transaction ID Wrap Around,
+
+115
+00:07:39.090 --> 00:07:42.230
+que é um problema catastrófico,
+
+116
+00:07:42.230 --> 00:07:47.990
+onde o banco precisa parar para não corromper os dados que estão neles.
+
+117
+00:07:48.270 --> 00:07:53.290
+Então assim, o Auto Vacuum é essencial e ele sempre tem que ser...
+
+118
+00:07:53.540 --> 00:07:57.660
+Tem que estar em acompanhamento, quem é DBA acompanha a execução dele,
+
+119
+00:07:57.920 --> 00:08:02.340
+para entender se não tem nenhum problema acontecendo nesse caso, certo?
+
+120
+00:08:03.130 --> 00:08:07.270
+Esse aqui são alguns processos mais básicos para
+
+121
+00:08:07.270 --> 00:08:09.790
+a gente entender como o PostgreSQL funciona, né?
+
+122
+00:08:09.990 --> 00:08:12.970
+E como ele lida com a concorrência sem travar.
+
+123
+00:08:13.110 --> 00:08:16.430
+Então assim, na próxima aula, no próximo vídeo,
+
+124
+00:08:16.570 --> 00:08:19.030
+vou falar um pouco mais aqui do MVCC,
+
+125
+00:08:19.130 --> 00:08:22.060
+para vocês entenderem... Como que funciona, então,
+
+126
+00:08:22.120 --> 00:08:25.840
+esse controle de concorrência junto com esses processos aqui.
+
+127
+00:08:26.000 --> 00:08:27.700
+Tá bom, pessoal? Até mais!
+

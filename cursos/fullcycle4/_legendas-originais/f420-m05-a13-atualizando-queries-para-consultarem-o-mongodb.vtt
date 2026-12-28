@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:04.520
+Agora nós iremos refatorar as queries para consultar os dados no
+
+2
+00:00:04.520 --> 00:00:06.920
+banco de dados de leitura e não de escrita.
+
+3
+00:00:06.920 --> 00:00:10.980
+Temos somente duas queries, getReservation e listReservations.
+
+4
+00:00:11.120 --> 00:00:15.820
+Então vamos lá. Aqui no nosso handler nós podemos acessar o reservation dao,
+
+5
+00:00:15.940 --> 00:00:20.140
+que por enquanto acessa o Postgres.
+
+6
+00:00:20.500 --> 00:00:23.400
+Então precisamos trabalhar aqui. Antes disso...
+
+7
+00:00:23.910 --> 00:00:27.490
+Vamos fazer aqui alguns ajustes.
+
+8
+00:00:27.550 --> 00:00:30.930
+Nós vamos acessar aqui o projeto de consumers e
+
+9
+00:00:30.930 --> 00:00:35.310
+nós iremos copiar esses dois packages para dentro de Deira,
+
+10
+00:00:35.370 --> 00:00:38.150
+porque agora nós precisamos desses packages aqui dentro.
+
+11
+00:00:38.290 --> 00:00:42.950
+Nós precisamos do Mongo e vamos precisar também dessas configurações.
+
+12
+00:00:43.450 --> 00:00:48.510
+Bom, concorda comigo que aqui dentro... de Consumers,
+
+13
+00:00:48.530 --> 00:00:51.590
+nós temos esses Models, porém, esse Reservation Model,
+
+14
+00:00:51.810 --> 00:00:56.090
+ele será necessário também aqui dentro do meu Infradireta,
+
+15
+00:00:56.210 --> 00:00:58.750
+para que eu consiga acessar as informações do Mongo.
+
+16
+00:00:59.090 --> 00:01:02.670
+Então, eu poderia mover aqui o Reservation Model para dentro
+
+17
+00:01:02.670 --> 00:01:05.950
+de Infradireta e depois referenciar esse projeto aqui dentro,
+
+18
+00:01:06.110 --> 00:01:09.390
+ou então eu posso só copiar e é isso que eu vou fazer.
+
+19
+00:01:09.470 --> 00:01:13.470
+Então, aqui dentro do meu projeto Infradireta,
+
+20
+00:01:13.470 --> 00:01:16.190
+eu vou criar aqui uma pasta Models,
+
+21
+00:01:16.550 --> 00:01:21.930
+e eu vou criar a classe ReservationModel e eu vou simplesmente fazer uma cópia.
+
+22
+00:01:22.250 --> 00:01:28.470
+Então, vamos pegar aqui tudo o que está em ReservationModel, copiar e
+
+23
+00:01:29.110 --> 00:01:30.930
+perfeito. Essa daqui é a nossa
+
+24
+00:01:30.930 --> 00:01:36.890
+representação dos documentos dentro dessa collection.
+
+25
+00:01:37.330 --> 00:01:41.450
+Agora nós de fato conseguimos trabalhar aqui dentro de ReservationDAO.
+
+26
+00:01:41.570 --> 00:01:46.670
+A primeira coisa que nós faremos é receber aqui o nosso Mongo Database.
+
+27
+00:01:47.100 --> 00:01:49.860
+Então nós teremos aqui essa referência,
+
+28
+00:01:49.860 --> 00:01:55.000
+não teremos mais a nossa conexão com o Postgres, não precisamos mais dela.
+
+29
+00:01:55.320 --> 00:01:58.200
+E aqui observe que nós estamos filtrando pelo Hash
+
+30
+00:01:58.200 --> 00:02:01.040
+ID e ordenando por data de criação.
+
+31
+00:02:01.180 --> 00:02:07.480
+Faremos a mesma coisa então aqui no Mongo. Deixa eu só criar aqui esse campo,
+
+32
+00:02:07.680 --> 00:02:12.000
+esse field, region, reservations, que representa a nossa collection.
+
+33
+00:02:12.320 --> 00:02:14.320
+Para nós então filtrarmos...
+
+34
+00:02:14.820 --> 00:02:17.640
+por guest ID e depois ordenarmos,
+
+35
+00:02:17.700 --> 00:02:22.220
+nós vamos utilizar aqui esse filter e o sort, simples assim.
+
+36
+00:02:22.420 --> 00:02:27.030
+E agora nós iremos fazer a nossa query de fato,
+
+37
+00:02:27.030 --> 00:02:29.970
+então nós chamamos aqui reservations,
+
+38
+00:02:30.610 --> 00:02:32.270
+find passando o nosso filter,
+
+39
+00:02:32.450 --> 00:02:38.370
+sort passando o sort e fazemos um toList para de fato executar a query,
+
+40
+00:02:38.610 --> 00:02:40.650
+não precisamos mais desse SQL aqui.
+
+41
+00:02:41.370 --> 00:02:42.930
+Não precisamos desse Results.
+
+42
+00:02:42.930 --> 00:02:48.270
+E agora nós precisamos mapear o nosso Reservation Model para ReservationResult,
+
+43
+00:02:48.330 --> 00:02:51.950
+igual nós fazíamos aqui anteriormente. Então, aqui dentro de ReservationModel,
+
+44
+00:02:52.030 --> 00:02:54.150
+para o nosso código ficar um pouquinho mais legível,
+
+45
+00:02:54.390 --> 00:02:58.310
+eu vou criar aqui um método auxiliar que faz esse mapeamento.
+
+46
+00:02:58.550 --> 00:03:02.250
+Então, aqui dentro teremos o ReservationResult.
+
+47
+00:03:02.840 --> 00:03:08.600
+Então, aqui em ReservationDAO, basta que a gente faça aqui o ajuste.
+
+48
+00:03:09.290 --> 00:03:13.490
+para DTO de ReservationResult. Aqui na verdade seria melhor nós chamarmos de Model,
+
+49
+00:03:13.610 --> 00:03:15.650
+estamos chamando de Model aqui dentro desse projeto.
+
+50
+00:03:16.070 --> 00:03:22.270
+Então, o nosso primeiro método já foi finalizado. O segundo é muito similar.
+
+51
+00:03:22.550 --> 00:03:26.190
+A única diferença aqui é que nós estamos buscando o único registro pelo ID,
+
+52
+00:03:26.530 --> 00:03:29.670
+até por isso não faz sentido nós ordenarmos,
+
+53
+00:03:29.710 --> 00:03:32.490
+porque nós teremos somente um único documento,
+
+54
+00:03:32.490 --> 00:03:38.100
+então eu vou só copiar aqui e colar para que vocês vejam o código. que é muito simples.
+
+55
+00:03:38.260 --> 00:03:40.800
+Temos um filtro aqui, agora para o reservation ID,
+
+56
+00:03:40.920 --> 00:03:44.560
+passamos no find, chamamos o first or default,
+
+57
+00:03:44.700 --> 00:03:48.180
+que vai retornar nulo caso esse documento não seja encontrado,
+
+58
+00:03:48.280 --> 00:03:52.680
+e aqui nós fazemos um mapeamento chamando aquela função ou aquele método auxiliar.
+
+59
+00:03:52.800 --> 00:03:55.680
+Agora não precisamos mais desse DTO aqui.
+
+60
+00:03:56.560 --> 00:04:01.100
+Então, nós já temos aqui o nosso reservation now funcionando corretamente,
+
+61
+00:04:01.100 --> 00:04:03.320
+ou esperamos que esteja funcionando, tá?
+
+62
+00:04:03.980 --> 00:04:07.320
+Na verdade, nós precisamos ainda de fazer algumas alterações,
+
+63
+00:04:07.440 --> 00:04:13.870
+porque nós vamos precisar registrar aqui o nosso client,
+
+64
+00:04:13.950 --> 00:04:19.110
+idealmente dentro dessa infraestrutura, tá?
+
+65
+00:04:19.250 --> 00:04:21.950
+Porque faz mais sentido nós colocarmos ele aqui dentro
+
+66
+00:04:21.950 --> 00:04:24.690
+de infraestrutura do que dentro de consumers. Então,
+
+67
+00:04:24.850 --> 00:04:29.630
+eu vou criar aqui um novo método dentro de Service Collection Extensions,
+
+68
+00:04:29.690 --> 00:04:32.150
+na verdade, aqui dentro de infraestrutura, tá?
+
+69
+00:04:34.090 --> 00:04:39.270
+Teremos aqui um Edge Reservations MongoDB. Então, deixa eu pegar aqui o código.
+
+70
+00:04:40.010 --> 00:04:43.390
+Beleza. Nós teremos aqui este
+
+71
+00:04:44.480 --> 00:04:50.710
+novo método e nós vamos copiar do projeto de Consumers toda essa parte.
+
+72
+00:04:50.970 --> 00:04:53.870
+Essa parte aqui nós iremos copiar, ok.
+
+73
+00:04:54.410 --> 00:04:57.650
+Vamos colar aqui dentro. E o nosso MongoDB Settings,
+
+74
+00:04:57.890 --> 00:05:00.070
+agora ele precisa ser copiado também.
+
+75
+00:05:00.190 --> 00:05:02.690
+Então, eu vou inclusive copiar toda a pasta Configuration, tá?
+
+76
+00:05:03.500 --> 00:05:04.920
+Configuration aqui pra dentro.
+
+77
+00:05:05.680 --> 00:05:08.520
+Beleza. Deixa eu fazer aqui o import.
+
+78
+00:05:09.120 --> 00:05:14.640
+Agora sim, eu vou só fazer aqui o ajuste das namespaces,
+
+79
+00:05:14.680 --> 00:05:17.960
+tá? Então, como eu copiei o mongo -series,
+
+80
+00:05:17.980 --> 00:05:22.160
+ele veio com a namespace do outro projeto. Vamos verificar se tem algum erro.
+
+81
+00:05:22.540 --> 00:05:25.380
+Ah, sim, eu preciso dar um return services.
+
+82
+00:05:26.570 --> 00:05:28.930
+Perfeito. Aqui em Service Collection Extensions,
+
+83
+00:05:28.950 --> 00:05:32.170
+fala que tem um erro porque nós já não temos mais essa namespace.
+
+84
+00:05:32.230 --> 00:05:35.830
+Então, ok. Não precisamos mais de configuration aqui dentro.
+
+85
+00:05:36.030 --> 00:05:39.030
+Então, aqui na configuração dos nossos serviços,
+
+86
+00:05:39.110 --> 00:05:42.670
+nós estamos somente configurando os dois ReadStore.
+
+87
+00:05:42.750 --> 00:05:45.570
+Não precisamos configurar o Mongo, configurar o client do Mongo,
+
+88
+00:05:45.770 --> 00:05:48.830
+porque nós já fazemos isso dentro do projeto de
+
+89
+00:05:48.830 --> 00:05:52.110
+infraestrutura aqui dentro de Service Collection Extensions.
+
+90
+00:05:52.310 --> 00:05:57.110
+Eu acho que faz mais sentido nós termos essa configuração aqui dentro. Bom,
+
+91
+00:05:57.250 --> 00:06:00.930
+agora nós precisamos chamar esse método aqui dentro do nosso programa.
+
+92
+00:06:01.250 --> 00:06:04.790
+Então, deixa eu verificar aqui em source, ok, program,
+
+93
+00:06:05.070 --> 00:06:08.250
+nós não precisamos mais desse builder configuration aqui,
+
+94
+00:06:08.350 --> 00:06:13.910
+mas nós vamos precisar adicionar reservations mongodb,
+
+95
+00:06:14.110 --> 00:06:15.850
+opa, pad,
+
+96
+00:06:16.040 --> 00:06:21.360
+reservation mongodb, ok, passando aqui builder configuration, e agora sim.
+
+97
+00:06:21.480 --> 00:06:22.880
+Agora eu acho que nós já temos aqui
+
+98
+00:06:23.660 --> 00:06:28.060
+tudo corretamente registrado e supostamente funcionando.
+
+99
+00:06:28.200 --> 00:06:30.840
+Então nós vamos executar o nosso projeto.
+
+100
+00:06:31.440 --> 00:06:35.380
+Eu já coloquei aqui os containers para rodarem. Beleza,
+
+101
+00:06:35.400 --> 00:06:37.100
+Ele já abriu aqui o Swagger para mim.
+
+102
+00:06:37.180 --> 00:06:39.380
+Agora nós vamos listar as reservas.
+
+103
+00:06:39.420 --> 00:06:43.260
+Para listar as reservas nós precisamos informar pelo menos aqui um guest ID.
+
+104
+00:06:43.400 --> 00:06:48.360
+Então deixa eu pegar aqui aquele ID de hóspede que nós criamos para os testes.
+
+105
+00:06:48.620 --> 00:06:55.160
+Vamos executar e perfeito. Temos aqui já um 200 com a nossa reserva.
+
+106
+00:06:55.160 --> 00:06:58.840
+Agora nós vamos obter aqui esse ID, da única reserva que nós temos,
+
+107
+00:06:58.900 --> 00:07:03.040
+e vamos fazer uma consulta pelo ID para verificar se está funcionando.
+
+108
+00:07:03.040 --> 00:07:04.920
+E está funcionando perfeitamente,
+
+109
+00:07:04.940 --> 00:07:11.620
+Agora sim. Agora todos os nossos comandos, eles persistem informações no Postgres,
+
+110
+00:07:11.740 --> 00:07:13.940
+e eles leem também informações do Postgres,
+
+111
+00:07:14.060 --> 00:07:17.820
+eles precisam carregar as entidades já existentes a partir do Postgres.
+
+112
+00:07:18.480 --> 00:07:22.940
+Enquanto as nossas queries acessam somente o MongoDB.
+

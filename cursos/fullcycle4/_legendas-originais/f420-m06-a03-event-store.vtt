@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:02.220
+Pessoal, nós veremos agora a estrutura mais comum
+
+2
+00:00:02.220 --> 00:00:04.320
+de nós encontrarmos em um Event Store,
+
+3
+00:00:04.500 --> 00:00:08.040
+inclusive é a estrutura que nós adotaremos no nosso projeto.
+
+4
+00:00:08.500 --> 00:00:10.380
+Nós temos aqui a primeira informação,
+
+5
+00:00:10.460 --> 00:00:11.940
+que é a informação de ID do evento,
+
+6
+00:00:11.980 --> 00:00:14.940
+então agora todo evento que nós emitirmos será
+
+7
+00:00:14.940 --> 00:00:19.060
+emitido com um ID único que identifica aquele evento.
+
+8
+00:00:19.580 --> 00:00:25.030
+Nós temos aqui também o ID do agregado, ou seja, aquele... Aquele campo,
+
+9
+00:00:25.150 --> 00:00:28.610
+aquela propriedade de ID que nós temos em cada um dos nossos agregados.
+
+10
+00:00:28.630 --> 00:00:29.670
+O ID da reserva,
+
+11
+00:00:29.690 --> 00:00:33.470
+o ID do hóspede, o ID do tipo do quarto e assim por diante.
+
+12
+00:00:33.550 --> 00:00:34.730
+Então, nós salvamos aqui também.
+
+13
+00:00:35.470 --> 00:00:39.930
+Um outro campo essencial é a versão do agregado. Então,
+
+14
+00:00:40.010 --> 00:00:43.930
+essa daqui é a versão do agregado e não dos eventos de uma forma geral.
+
+15
+00:00:44.330 --> 00:00:46.510
+Ele é específico para cada agregado.
+
+16
+00:00:47.170 --> 00:00:50.810
+E ele geralmente começa com zero. A versão inicial aqui é zero porque...
+
+17
+00:00:51.650 --> 00:00:54.510
+Esse campo de versão também serve para nós sabermos
+
+18
+00:00:54.510 --> 00:00:58.270
+quantas alterações aconteceram em um determinado agregado.
+
+19
+00:00:58.350 --> 00:01:03.310
+Então, quando nós olhamos aqui para esse segundo evento, que está na versão 5,
+
+20
+00:01:03.570 --> 00:01:08.010
+nós sabemos que o agregado que emitiu aquele evento,
+
+21
+00:01:08.190 --> 00:01:09.910
+ou esse evento aqui de versão 5,
+
+22
+00:01:10.110 --> 00:01:13.310
+ele foi alterado 5 vezes desde que ele foi criado.
+
+23
+00:01:13.490 --> 00:01:16.050
+Por isso que, geralmente, nós começamos aqui com a versão 0.
+
+24
+00:01:16.810 --> 00:01:22.070
+Observe que em event type nós temos o nome do evento que foi emitido.
+
+25
+00:01:22.210 --> 00:01:24.450
+No primeiro exemplo nós temos reservation created,
+
+26
+00:01:24.810 --> 00:01:28.050
+o que faz sentido com o número da versão,
+
+27
+00:01:28.150 --> 00:01:31.330
+porque reservation created nós sabemos que é o
+
+28
+00:01:31.330 --> 00:01:33.890
+primeiro evento emitido por uma reserva,
+
+29
+00:01:33.890 --> 00:01:37.190
+portanto a versão aqui é zero e faz total sentido.
+
+30
+00:01:37.550 --> 00:01:39.110
+Nós salvamos o payload, ou seja,
+
+31
+00:01:39.150 --> 00:01:42.350
+todas as informações que estão ali na nossa classe de evento,
+
+32
+00:01:42.550 --> 00:01:45.310
+elas precisam ser serializadas e salvas.
+
+33
+00:01:45.770 --> 00:01:50.870
+Aqui também no nosso Event Store, você pode utilizar o formato que você preferir.
+
+34
+00:01:50.870 --> 00:01:54.770
+Aqui no nosso exemplo, nós utilizaremos JSON porque é o mais simples.
+
+35
+00:01:55.290 --> 00:01:58.930
+Nós temos um outro campo muito importante que é a data,
+
+36
+00:01:59.030 --> 00:02:01.750
+o timestamp em que ocorreu aquele evento.
+
+37
+00:02:01.930 --> 00:02:03.990
+Observe que eu estou salvando aqui como timestamp.
+
+38
+00:02:04.170 --> 00:02:08.510
+É essencial porque se nós precisarmos de fazer uma simulação
+
+39
+00:02:08.510 --> 00:02:14.330
+ou de carregar ali eventos que aconteceram em vários agregados,
+
+40
+00:02:14.750 --> 00:02:19.170
+nós precisamos reaplicá-los, quando nós estivermos reconstruindo aqueles agregados,
+
+41
+00:02:19.230 --> 00:02:23.890
+nós precisamos reaplicá-los na ordem em que eles aconteciam.
+
+42
+00:02:24.030 --> 00:02:27.050
+Nós poderíamos pensar em utilizar o campo versão, porém,
+
+43
+00:02:27.050 --> 00:02:32.250
+isso se aplicaria somente para eventos de um mesmo agregado,
+
+44
+00:02:32.250 --> 00:02:33.890
+e não de vários agregados.
+
+45
+00:02:34.650 --> 00:02:37.110
+Bom, observe o seguinte,
+
+46
+00:02:37.210 --> 00:02:40.970
+nós não temos aqui uma coluna para identificar qual
+
+47
+00:02:40.970 --> 00:02:43.690
+é o agregado que emitiu aquele evento.
+
+48
+00:02:44.260 --> 00:02:47.180
+Então, nós poderíamos aqui dar uma olhada em event type,
+
+49
+00:02:47.320 --> 00:02:48.400
+nós veríamos que, por exemplo,
+
+50
+00:02:48.540 --> 00:02:50.740
+esse evento aqui, ele foi emitido por uma reserva.
+
+51
+00:02:50.740 --> 00:02:52.160
+Por quê? Porque ele é reservation created.
+
+52
+00:02:52.700 --> 00:02:57.780
+Esse outro, rooms reserved, foi emitido pelo agregado room type inventory,
+
+53
+00:02:58.040 --> 00:03:00.020
+que é disponibilidade por tipo de quarto.
+
+54
+00:03:00.560 --> 00:03:05.420
+Nós sabemos que ele foi emitido por esse agregado por causa do tipo do evento.
+
+55
+00:03:06.240 --> 00:03:10.340
+Porém, nós não precisamos ter uma coluna para identificar mais especificamente,
+
+56
+00:03:10.440 --> 00:03:11.440
+porque...
+
+57
+00:03:12.550 --> 00:03:14.330
+O ID ele já identifica.
+
+58
+00:03:14.430 --> 00:03:16.950
+Ele já identifica porque nós estamos utilizando um ID
+
+59
+00:03:16.950 --> 00:03:19.370
+que ele é único no sistema inteiro.
+
+60
+00:03:19.970 --> 00:03:26.710
+Ou seja, esse agregado aqui, 1A, 2B, 3C, ele identifica essa reserva específica.
+
+61
+00:03:26.710 --> 00:03:31.330
+Nós nunca teremos um agregado do tipo RunTypeInventory com esse mesmo ID.
+
+62
+00:03:31.450 --> 00:03:34.730
+Nós nunca teremos um hóspede com esse mesmo ID.
+
+63
+00:03:34.990 --> 00:03:37.410
+Então nós já criamos o sistema já pensando nisso.
+
+64
+00:03:37.970 --> 00:03:40.410
+Porém, nós sabemos que existem casos, né?
+
+65
+00:03:40.950 --> 00:03:45.230
+em sistemas mais antigos em que o ID do agregado é gerado pelo banco de dados.
+
+66
+00:03:45.410 --> 00:03:49.910
+Ele é um ID autoincremental gerado pelo banco de dados, então nós temos conflitos.
+
+67
+00:03:50.010 --> 00:03:54.670
+Então pode acontecer de eu ter ali a entidade hóspede que vai ter o
+
+68
+00:03:54.670 --> 00:03:57.670
+ID 1 e eu ter uma reserva que ela tem o ID 1 também.
+
+69
+00:03:57.850 --> 00:04:03.650
+Nesse caso aí sim nós teríamos que trabalhar com um campo identificador do agregado,
+
+70
+00:04:03.690 --> 00:04:07.790
+porém em sistemas que nós trabalhamos com event sourcing,
+
+71
+00:04:08.170 --> 00:04:11.050
+Geralmente o nosso domínio gera esses IDs aleatórios.
+
+72
+00:04:11.110 --> 00:04:12.850
+Por isso que é comum nós trabalharmos com...
+
+73
+00:04:12.850 --> 00:04:16.770
+E o ID tem vários benefícios em trabalhar com
+
+74
+00:04:16.770 --> 00:04:19.330
+esses IDs gerados pela nossa aplicação ao
+
+75
+00:04:19.330 --> 00:04:23.910
+invés de utilizar um componente externo para gerar esses
+
+76
+00:04:23.910 --> 00:04:26.250
+IDs e que possa ainda gerar conflito.
+
+77
+00:04:26.390 --> 00:04:30.550
+Beleza? Então é muito importante nós notarmos isso.
+
+78
+00:04:30.810 --> 00:04:32.630
+Agora eu quero que você pense o seguinte.
+
+79
+00:04:35.530 --> 00:04:39.710
+Observe que eu tenho aqui dois eventos que eles se referem ao mesmo agregado,
+
+80
+00:04:39.790 --> 00:04:41.610
+tá? Nós sabemos disso por causa do ID.
+
+81
+00:04:41.750 --> 00:04:44.170
+O ID aqui é o mesmo, 1A2B3C.
+
+82
+00:04:44.290 --> 00:04:48.250
+Então primeiro nós temos o evento de Reservation Creator e depois de Reserva Paga, beleza.
+
+83
+00:04:48.930 --> 00:04:52.750
+Primeira versão é 0, segunda versão é 1.
+
+84
+00:04:53.370 --> 00:04:57.390
+Mas o que acontece se eu tiver um problema de concorrência?
+
+85
+00:04:57.430 --> 00:04:59.720
+Ou seja... Se eu receber duas requisições,
+
+86
+00:04:59.760 --> 00:05:02.940
+uma de pagamento e uma de cancelamento por um bug aqui no meu sistema.
+
+87
+00:05:03.540 --> 00:05:05.140
+Primeiro realizou o pagamento,
+
+88
+00:05:05.160 --> 00:05:09.180
+mas logo em seguida eu emiti um comando de Reservation Cancelled,
+
+89
+00:05:09.180 --> 00:05:12.180
+um evento de cancelamento de reserva. Bom,
+
+90
+00:05:12.280 --> 00:05:17.100
+nesse caso pode acontecer de esses dois processos eles lerem a reserva na
+
+91
+00:05:17.100 --> 00:05:23.430
+versão 0 e ambos os processos eles podem tentar salvar aqui esse evento,
+
+92
+00:05:23.550 --> 00:05:26.530
+adicionar esse evento com a versão 1. Claro.
+
+93
+00:05:27.050 --> 00:05:31.910
+Esse evento aqui será Reservation Paid, o outro será Reservation Cancelled. Porém,
+
+94
+00:05:31.910 --> 00:05:36.050
+eu teria aqui eventos duplicados para a mesma versão do meu agregado.
+
+95
+00:05:36.430 --> 00:05:38.090
+Isso não pode acontecer. Então,
+
+96
+00:05:38.170 --> 00:05:41.710
+é aqui que nós aplicamos o nosso controle de concorrência,
+
+97
+00:05:41.730 --> 00:05:45.010
+é aqui que nós aplicamos o nosso lock otimista.
+
+98
+00:05:45.030 --> 00:05:49.770
+Nós não precisamos trabalhar, não devemos trabalhar agora com lock pessimista,
+
+99
+00:05:49.790 --> 00:05:51.730
+porque nós não queremos bloquear os registros e
+
+100
+00:05:51.730 --> 00:05:54.910
+bloquear os registros não vai resolver aqui.
+
+101
+00:05:55.390 --> 00:06:00.910
+Trabalhando com event sourcing. Então nós aplicamos o lock otimista.
+
+102
+00:06:01.230 --> 00:06:05.870
+Trabalhando com o ID do agregado e a versão. O que eu quero dizer é o seguinte.
+
+103
+00:06:06.170 --> 00:06:10.090
+Nós agora vamos criar aqui um índice ou uma constraint unique.
+
+104
+00:06:10.670 --> 00:06:14.210
+Nós diremos que nós não podemos ter registros duplicados.
+
+105
+00:06:14.210 --> 00:06:17.230
+Que tenham aqui o mesmo ID de agregado e versão.
+
+106
+00:06:17.890 --> 00:06:20.590
+Ou seja, naquele exemplo que eu falei para vocês e que eu tenho.
+
+107
+00:06:21.160 --> 00:06:24.900
+Dois processos, uma de reservation page e uma de reservation canceled,
+
+108
+00:06:25.100 --> 00:06:28.280
+rodando em paralelo, de forma simultânea e concorrente,
+
+109
+00:06:28.450 --> 00:06:33.430
+quando eu tentar salvar este evento de reservation canceled,
+
+110
+00:06:33.570 --> 00:06:36.390
+com a versão 1 também, eu vou ter um problema,
+
+111
+00:06:36.430 --> 00:06:39.150
+porque eu vou violar aqui o meu índice e a constraint.
+
+112
+00:06:39.350 --> 00:06:41.390
+Então nesse ponto aqui eu lanço uma exceção,
+
+113
+00:06:41.410 --> 00:06:45.790
+e eu sei que essa exceção, gerada aqui por essa violação dessa constraint,
+
+114
+00:06:45.930 --> 00:06:49.210
+ela significa um problema de concorrência, então eu posso...
+
+115
+00:06:49.610 --> 00:06:54.930
+tratar aí a minha aplicação sabendo que esse é um problema de concorrência,
+
+116
+00:06:54.990 --> 00:06:59.030
+beleza? Então somente através desse índice aqui,
+
+117
+00:06:59.130 --> 00:07:02.610
+algo simples, eu já resolvo os meus problemas de concorrência.
+
+118
+00:07:03.010 --> 00:07:07.150
+Então é muito importante nós termos esse campo de versão,
+
+119
+00:07:07.270 --> 00:07:10.810
+na verdade é essencial, e a cada evento que nós emitimos,
+
+120
+00:07:10.830 --> 00:07:15.130
+a cada alteração que é emitida ou que é realizada em um agregado,
+
+121
+00:07:15.230 --> 00:07:18.510
+o agregado vai lá e incrementa a sua versão.
+

@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:25.360
+Pessoal, nessa aula nós iremos complicar um pouquinho mais esse diagrama aqui, porque até o momento nós ilustramos um cenário utilizando um único broker, uma única instância do Kafka, porém, geralmente nós trabalhamos com um cluster, ou seja, com várias máquinas, com vários servidores rodando o Kafka. Então, eu vou criar aqui uma cópia desse broker, tá? Só para facilitar aqui um pouco a nossa visualização. Deixa eu chegar aqui um pouquinho mais para baixo, beleza.
+
+2
+00:00:25.360 --> 00:00:52.610
+E nós podemos ter aqui uma segunda instância do broker, talvez uma terceira instância, né? Por que não? Então, temos aqui três instâncias do Kafka que compõem o nosso cluster. Deixa eu apagar algumas mensagens aqui só para facilitar um pouco a nossa visualização, tá? Então, deixa eu colocar mais ou menos assim. Opa, acabei apagando errado aqui. Beleza, beleza.
+
+3
+00:00:53.240 --> 00:01:02.540
+Então, perfeito. Temos aqui os nossos três brokers, tá? Esse daqui é o broker 0, geralmente nós damos um ID para esses brokers, broker 1 e o nosso broker 2.
+
+4
+00:01:02.960 --> 00:01:32.320
+E, bom, a primeira coisa que você pode imaginar é o seguinte... Bom, se eu posso, então, ter várias instâncias, eu posso ter várias partições do meu tópico distribuídas através desses vários nós. E é verdade. Então, nós não estamos limitados mais a criar as partições do tópico de transações bancárias simplesmente nesse broker. Nós podemos ter partições desse mesmo tópico em outros brokers. E é o que está acontecendo aqui. Mas a primeira coisa que nós...
+
+5
+00:01:32.320 --> 00:02:01.160
+Podemos imaginar, caso a gente não conheça o Kafka, é o seguinte. Bom, ter, então, vários nós nos garante aí que a gente consiga consumir muito mais mensagens, né? Aumenta o throughput de mensagens, porque agora eu posso ter muito mais partições e eu posso ter muito mais consumidores. Bom, isso é verdade. Isso vai garantir aí um alto throughput tanto de produção como de consumo de mensagens. Porém, nós podemos estar deixando passar aqui um detalhe muito importante, tá?
+
+6
+00:02:02.190 --> 00:02:22.090
+Esse cenário aí proposto é o seguinte, nós podemos ter então aqui partição 2, partição 3 aqui, partição 4 aqui e partição 5 aqui. Beleza, essa daqui é uma configuração possível, tá? Não existe nada que impeça nós termos uma configuração desse tipo.
+
+7
+00:02:22.090 --> 00:02:39.580
+O problema de nós termos isso daqui é o seguinte, se esse broker aqui cair, o broker 0, eu não vou conseguir mais consumir mensagens da partição 0 nem da partição 1, eu não vou conseguir mais produzir mensagens aqui nessas partições. Então, se eu produzo uma mensagem com determinada chave
+
+8
+00:02:39.580 --> 00:03:09.570
+que direciona aquela mensagem para a partição 0, eu não consigo produzir a mensagem. Por quê? Porque a partição 0 não está disponível. Então, ter essa configuração aqui não nos garante uma alta disponibilidade. Para nós termos alta disponibilidade, nós precisamos trabalhar com réplicas. Agora, ao invés de nós termos aqui partições diferentes nos brokers, nós podemos ter as mesmas partições. Então, nós podemos ter aqui partição 0 no broker 1, partição 1 aqui no broker 1,
+
+9
+00:03:09.570 --> 00:03:19.810
+Novamente, partição 0 no broker 2 e partição 1 no broker 2. São, na verdade, as mesmas partições, porém algumas delas são réplicas.
+
+10
+00:03:20.340 --> 00:03:50.140
+Tendo, trabalhando aqui com réplicas, nós passamos a ter dois tipos de partições, tá? Nós vamos ter uma partição aqui, considerando a partição zero, uma dessas réplicas vai ser a partição líder, vai ser a réplica líder. Ou seja, por padrão, toda a mensagem vai ser produzida aqui nessa partição. Então, quando o produtor envia a mensagem, ele envia para essa partição líder. As demais, elas se tornam followers, tá?
+
+11
+00:03:50.290 --> 00:04:17.490
+Então, agora elas vão procurar se manter sempre atualizadas, sempre sincronizadas com a partição líder, porém, geralmente, os produtores não enviam mensagens para essas partições follower e os consumidores também não consomem, por padrão. Geralmente, na verdade, nós temos a possibilidade de consumir aqui das partições follower, porém, esse não é o comportamento padrão, não é o que nós costumamos fazer com muita frequência, beleza?
+
+12
+00:04:18.190 --> 00:04:35.350
+Então, isso nos garante que se nós tivermos um problema aqui no broker 0, beleza, nós conseguimos aqui consumir a partir da partição 0 do broker 1, por exemplo. Então, sempre que um broker cai e ele tem ali dentro partições que são líderes,
+
+13
+00:04:35.350 --> 00:05:04.590
+Há uma eleição de novos líderes, então ele vai considerar aí as outras partições que são follower e vai eleger uma dessas partições agora como sendo a nova líder, tá? E você não precisa ter aqui os líderes e o mesmo broker. Então, nós temos aqui o líder da partição 0 no broker 0, porém eu posso ter o líder da partição 1 aqui no broker 1. Isso daqui pode acontecer sem nenhum problema, né? Na verdade, é o líder aqui que eu acabei escolhendo, acabei digitando follower.
+
+14
+00:05:04.590 --> 00:05:14.800
+Então, essa partição aqui sendo a líder, as demais serão as followers. Beleza? Então, temos aqui follower.
+
+15
+00:05:15.120 --> 00:05:43.720
+Agora, uma dúvida que pode surgir é a seguinte. Como essas partições follower se mantêm atualizadas? Na verdade, existe um processo de consumo de mensagens das partições leaders. Então, eu tenho um consumidor aqui, rodando nesse broker 1, que ele fica consumindo as mensagens da partição 0, garantindo que essa partição seguidora aqui esteja atualizada. Então, no momento em que o nosso produtor... Então, vamos desenhar aqui um produtor, um producer.
+
+16
+00:05:44.720 --> 00:06:02.070
+Beleza. O nosso produtor aqui, ele produziu uma mensagem. Vamos só colocar uma setinha aqui. Ele produziu uma nova mensagem, tá? Essa mensagem, ela foi enviada, ela vai ser enviada sempre para a partição líder. Então, essa daqui, mensagem 2.
+
+17
+00:06:02.070 --> 00:06:22.670
+Nesse momento, nós vamos ter o seguinte, nós vamos ter que o consumidor rodando aqui no broker 1 vai ler essa mensagem, então ele pega essa mensagem aqui e ele replica aqui pra dentro e a mesma coisa vai acontecer aqui, tá? É a mesma coisa de nós termos uma aplicação consumidora rodando aqui pra manter essas partições followers atualizadas.
+
+18
+00:06:22.670 --> 00:06:43.480
+Mas é claro que pode acontecer de nós termos algum problema em um broker ou então nós termos um consumidor que não consegue se manter atualizado. Por exemplo, nós temos aqui a nossa partição líder aqui nesse broker, nós podemos produzir aqui uma mensagem 1, uma mensagem 2 e...
+
+19
+00:06:43.480 --> 00:07:12.180
+E aqui nós tentamos replicar, na verdade não tentamos, mas nós conseguimos de fato replicar aqui essas mensagens para esse broker 2 sem nenhum problema, porém nós estamos com um probleminha aqui nesse broker 0 e nós não conseguimos realizar a replicação a tempo. Na verdade nós até replicamos, porém nós estamos demorando. Quando nós passamos um certo intervalo, quando uma partition follower passa um determinado tempo
+
+20
+00:07:12.180 --> 00:07:34.410
+Sem conseguir pegar a mensagem mais recente da partição leader, então o Kafka categoriza essa partição aqui como out-of-sync, desatualizada. Então, nós vamos ter aqui agora uma partição out-of-sync. Enquanto isso, as outras que conseguem se manter atualizadas, elas são chamadas de partição em-sync, ou seja, sincronizadas.
+
+21
+00:07:34.410 --> 00:08:03.890
+Isso significa o seguinte, significa que se o meu broker 1 cair, se eu tiver algum problema aqui com esse broker... Beleza, caiu. Agora eu preciso encontrar uma nova partição leader, porque agora minha partição 1 leader já não está mais disponível. Então, ele vai considerar todos os followers que estejam sincronizados. Nesse caso, nós temos somente um follower aqui sincronizado. Então, esse follower aqui vai se tornar o nosso novo leader, tá?
+
+22
+00:08:03.890 --> 00:08:23.560
+Então, esse cara aqui, ele passa a ser o líder, até porque ele é quem tem todas as mensagens, ele é quem tem as mensagens atualizadas e aí o nosso produtor, ele vai passar a produzir mensagens para essa partição aqui dentro desse broker.
+
+23
+00:08:23.560 --> 00:08:49.810
+Beleza? Então, nós vimos dois conceitos muito importantes aqui, duas categorizações muito importantes, que é a categorização entre partições líderes e follower. Então, deixa eu até escrever aqui para que a gente não esqueça. Então, nós temos dois tipos de partições, que são líder e follower.
+
+24
+00:08:49.810 --> 00:09:12.380
+E aqui, dentre as followers, nós temos as in-sync e nós temos as out-of-sync. Então, essas daqui, elas são desconsideradas no momento da eleição de um novo líder.
+
+25
+00:09:13.780 --> 00:09:38.080
+Certo? E, claro, o processo aqui de consumo vai continuar tentando consumir essas mensagens para deixar aqui essa follower atualizada. Às vezes tem interferência do administrador, de alguém aqui para corrigir o problema. E depois, essa partição que ela está out of sync, ela pode ser categorizada novamente como em sync no momento em que ela chegar no consumo da mensagem mais recente.
+
+26
+00:09:38.080 --> 00:10:02.110
+Beleza? Então, eu acho que a ideia aqui de replicação era essa. É claro que existem muito mais coisas, né? A gente poderia falar aqui muito mais, entrar em detalhes, porém o nosso objetivo é entender o Kafka de forma que a gente consiga produzir e consumir mensagens na nossa aplicação sem nenhum problema. E até esse ponto aqui em que nós falamos de réplica, eu creio que já seja suficiente.
+

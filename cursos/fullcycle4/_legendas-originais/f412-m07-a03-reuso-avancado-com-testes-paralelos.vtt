@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:01.130 --> 00:00:21.460
+Nesta aula, nós vamos rodar os containers utilizando o reuso, mas resolvendo os comportamentos inesperados que nós vimos na última aula. Nós temos dois comportamentos que aconteceram de duplicação dos containers e também quando um container já existia, mas estava parado.
+
+2
+00:00:21.460 --> 00:00:34.410
+se tivesse mais de dois testes paralelos ao mesmo tempo um deles ou os outros iriam dar conflito apenas um iria conseguir executar porque ele vai fazer o docker
+
+3
+00:00:35.230 --> 00:00:57.020
+daquele start não pode iniciar mais de uma vez o mesmo container. Enfim, então aqui nós temos esses três arquivos que nós vamos trabalhar nessa aula, eles estão aqui nessa pasta 15 e o reuseAdvanced, nós temos um exemplo com o compose que não vai ser abordado nesta aula, vai ser abordado na próxima.
+
+4
+00:00:57.020 --> 00:01:22.620
+e o withoutCompose que é que consolida todo esse exemplo. Nós vamos trabalhar com um container simples de um Postgres para ficar fácil de entender como lidar bem com esse reuse em testes paralelos. Então aqui eu tenho um beforeAll que vai levantar um Postgres container e vai compartilhar esse mesmo container com todos os testes. No afterAll temos
+
+5
+00:01:24.070 --> 00:01:47.540
+Apenas a limpeza do pgClient, que é o objeto aqui no Javascript. Não fazemos o stop exatamente porque nós queremos continuar reusando o container. Depois que ele é criado, veja, temos um banco de dados. Poderíamos até ter uma lógica de criar esse nome de forma aleatória, enfim...
+
+6
+00:01:48.270 --> 00:02:15.050
+Nós temos que garantir que esse banco está limpo. Podemos sempre prezar pela exclusão dele e depois da criação dele novamente. Ou poderíamos limpar todas as tabelas. Aí são estratégias diferentes de como que nós queremos prover esse ambiente zerado para os testes. Então, essas duas funções aqui são helpers, que estão nesse container helpers. Depois é criado
+
+7
+00:02:15.440 --> 00:02:32.380
+o pgclient junto com tabela para poder brincar aqui embaixo a mesma coisa acontece no outro teste a única diferença que a tabela que eu estou trabalhando aqui é custom enquanto no outro é products mas não tem diferença é a mesma coisa
+
+8
+00:02:32.380 --> 00:02:56.580
+Então veja que o container está sendo criado através de um createReusablePortfoliosContainer, porque como nós vamos reaproveitar isso em muitos testes, é interessante que isso seja abstraído. E se caso for necessário passar mais opções, eu poderia passar um options e receber opções para poder tornar isso mais dinâmico, mas então nós criamos o
+
+9
+00:02:56.580 --> 00:03:10.840
+Container com usuário e senha, sem o IfDatabase, já que os testes decidem o que eles querem fazer, com o IfReuse, para poder prezar pelo reúso, e o IfAutoRemove.
+
+10
+00:03:11.340 --> 00:03:31.360
+Exatamente porque às vezes nós queremos fazer algum debug ou acontecer algum problema e eu quero parar o container, ele está rodando ali, eu preciso que ele seja parado. Então o stop por padrão nós já vimos que ele faz a remoção do container. Então com esse auto remove false
+
+11
+00:03:31.810 --> 00:03:50.240
+O stop só vai parar, então serve como uma normalização desse container de reuso, mas obviamente isso aqui não é obrigatório. Temos o createDatabase e o dropDatabase, ambos vão aceitar o PostgresContainer
+
+12
+00:03:50.240 --> 00:04:11.370
+E aqui nós recebemos tanto o tipo genérico quanto o tipo do TestContainerMod, porque às vezes eu posso estar criando portfólios de alguma outra forma, então esse helper serve aos dois tipos. Mas no final das contas vai fazer o exec com o psql, passando o usuário, qual é o banco que ele vai...
+
+13
+00:04:11.840 --> 00:04:41.190
+se autenticar e depois o create table e o drop database. No caso do create table, pode ser que o banco de dados já exista, não exatamente por conta desses testes, porque sempre nós estamos fazendo o drop antes. Mas esses helpers são helpers de teste, então nós vamos utilizá-los em várias ocasiões. Então eu vejo se o exit code do exec é diferente de zero e o que está ali no erro.
+
+14
+00:04:43.310 --> 00:05:11.880
+é diferente de already exists, significa que aconteceu alguma coisa, porque se for already exists, ok, deixa eu passar, eu tentei criar o banco de dados e ele já existe. Da mesma forma para o dropDatabase, se o exitCode for diferente de 0, aconteceu um erro, mostramos aqui que aconteceu uma falha qualquer no dropDatabase, porque senão a gente acaba escondendo erros e fica difícil depois fazer qualquer tipo de debug. Ok.
+
+15
+00:05:12.660 --> 00:05:37.970
+Então nós temos aqui um ambiente com, na verdade acho que eu já estava rodando esse ambiente aqui, vamos tirar esses containers e agora vamos rodar a pasta 15 com o build.compose e ver qual é o comportamento quando nós temos
+
+16
+00:05:40.030 --> 00:06:06.640
+nenhum container criado, é aquilo que nós tínhamos visto na aula passada. Então, ele criou esses dois containers. Imagina que eu possa ter cinco workers, aí depende da stack, mas você quer rodar cinco workers para rodar pelo menos cinco testes em paralelo. Então, se esses testes têm dois containers envolvidos cada um, nós vamos ter logo de cara 10 containers sendo criados.
+
+17
+00:06:08.680 --> 00:06:38.200
+Isso só aumenta dado o número de workers que você precisa. A conta é exatamente essa. Então nós não queremos esse comportamento, nós queremos forçar que ele crie apenas um container. Mas o ponto é, os testes, como nós vimos na última aula, eles não têm condição, eles estão rodando em paralelo. Então nós temos que usar o próprio docker, os próprios fundamentos como artifício
+
+18
+00:06:38.920 --> 00:07:00.150
+para evitar isso. E nós podemos usar o nome do container, porque eu só posso ter um container com um nome, ele é uma identificação única para aquele container. Então nós podemos colocar aqui está reusablePostgresContainer, mas poderia estar o nome do seu projeto traçoPostgresContainer
+
+19
+00:07:00.660 --> 00:07:27.620
+você poderia colocar alguma variável de ambiente ou alguma forma que você queira mas a questão agora, fazendo isso, inclusive esse comentário de respeito justamente a essa estratégia que nós estamos colocando vamos salvar novamente e eu quero fazer o ambiente todo zerado que é o primeiro comportamento inesperado que nós tínhamos então vamos lá
+
+20
+00:07:30.930 --> 00:07:57.580
+Aí o que vai acontecer? Ele vai falar que o container name reusablePortableContainer já está em uso para o id tal. Então, o que aconteceu foi que um dos testes não conseguiu executar. Nós podemos ver aqui que foi o arquivo 2, porque eu fiz essa divisão da switch 2 e switch 1, então ele acabou falhando.
+
+21
+00:07:59.200 --> 00:08:28.000
+Mas aí que está a questão. Então eu tenho dois workers que estão tentando iniciar o container. E um deles vai falhar. Às vezes pode ser o um, não necessariamente o dois. Os dois são executados ao mesmo tempo. Isso é completamente aleatório. Então nós poderíamos fazer com que, se der esse tipo de erro que aconteceu ali, ele reexecutasse novamente, porque aí já vai dar um tempo
+
+22
+00:08:29.030 --> 00:08:55.580
+do outro que está iniciando o container corretamente ter esse container estar saudável, estar totalmente pronto poderíamos executar no que deu erro até que ele dê certo então aqui em containers helper eu criei esse, na verdade esse aqui é pro docker compose esse try start container em que nós vamos passar uma função
+
+23
+00:08:57.720 --> 00:09:24.600
+e ela vai ser executada dentro desse trycatch. E se caso der o erro, e ele mostrar aquele trecho de mensagem, nós podemos pegar apenas um trecho e avaliar, ele vai mostrar um console.log que o container já estava em execução, reutilizando o container existente, dá um delay de 500 milissegundos, mas faz um continue, porque nós estamos
+
+24
+00:09:26.730 --> 00:09:33.600
+em um do while. Então ele volta a executar isso aqui novamente. Às vezes
+
+25
+00:09:34.880 --> 00:10:00.160
+o container ainda não está totalmente pronto então isso aqui pode ser executado duas três vezes não tem problema e claro que o teste vai ter um timeout poderíamos até acrescentar já essa opção aqui depois de tantas tentativas ou depois de tanto tempo ele poderia dar um erro então isso aqui já resolve o nosso problema então o que vai mudar vai ser exatamente o trecho de início do container
+
+26
+00:10:00.160 --> 00:10:28.760
+ele vai ter a mesma coisa mas esse try start container vai estar circulando a criação do container justamente porque eu tenho o oper que vai tentando então vamos parar aqui novamente agora eu quero fazer o cenário totalmente zerado excluir o container então aqui eu executo de novo olha só a mensagem
+
+27
+00:10:29.270 --> 00:10:41.150
+Às vezes ela pode ser executada mais de uma vez. Ela foi executada uma. Nós podemos ver aqui que a Switch 2 tentou iniciar, a Switch 1 tentou iniciar. Quem deu erro foi a Switch 1.
+
+28
+00:10:44.350 --> 00:11:13.290
+Mas, de novo, ele vai executar. Nós podemos ver aqui que é switch1 container iniciado e estrutura criada. Porque nós temos um comentário aqui que mostra quando ele consegue terminar esse before all corretamente. Ótimo! Então agora, com esse container já criado, ele é único, ele tem esse nome ali. Fica até fácil depois para poder fazer debugs,
+
+29
+00:11:15.230 --> 00:11:35.960
+Agora vai ser muito rápido, porque o container já estava criado. Mas, e numa situação, que é a outra que nós vimos o comportamento inesperado, quando esse container existe, mas está parado? Nós vimos esse comportamento, esse try
+
+30
+00:11:36.230 --> 00:12:04.120
+StartContainer já está resolvendo, mas o que ia acontecer é que um deles iria conseguir fazer o docker start já o outro no docker start ele iria mostrar a mensagem que o container já foi iniciado então eu só empilhei essa outra mensagem aqui se a mensagem conter também o container already started então nós vamos dar o delay e tentar novamente então
+
+31
+00:12:04.530 --> 00:12:18.750
+Temos já o container ali, vamos rodar os testes, nós vamos ver que a mensagem foi mostrada aqui, então significa que ele caiu ali naquela parte.
+
+32
+00:12:21.220 --> 00:12:49.500
+Pronto. Não subiu mais nenhum container, está tudo rodando corretamente. Então, essa forma que eu fiz, é uma forma que é bastante produtiva para o JavaScript. Em outras linguagens, você poderia criar uma classe para isso, ou usar algum outro artifício, às vezes, da sua stack de testes. Mas a questão é, você vai usar essa estrutura em volta da criação do container.
+
+33
+00:12:49.500 --> 00:12:57.410
+para que ela faça o controle da retentativa fazendo a normalização permitindo que todos os testes
+
+34
+00:12:57.870 --> 00:13:27.500
+não dê erro ao tentar iniciar esse container e também não aconteça a duplicidade. Então, nesse caso, nós garantimos apenas a instância ali do container, não vai ter um sequestro desnecessário de recursos. Então, esse é o cenário ideal se você precisa de otimização com a execução de testes paralelos, utilizando os containers de forma manual, ao qual nós temos aqui. Se você tiver mais containers
+
+35
+00:13:27.500 --> 00:13:33.320
+a subir você usa esse try start container em todos eles e não tem problema
+

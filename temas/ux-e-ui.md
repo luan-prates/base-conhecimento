@@ -84,3 +84,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Aula 2 - De Dev Tradicional a Dev 10X - Do Prompt ao Workflow Profissional](../cursos/fullcycle/fc02-bonus-mba/m23-imersao-ia-for-devs-4/fc02-m23-a02-aula-2-de-dev-tradicional-a-dev-10x-do-prompt-ao.md) — Bônus MBA, 2:00:49, 22 menções
 - [Desenvolvimento com IA na Prática SDD, Skills, Workflows e Loops](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a02-desenvolvimento-com-ia-na-pratica-sdd-skills.md) — Bônus MBA, 3:41:07, 33 menções
 - [Aula 02](../cursos/fullcycle/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a02-aula-02.md) — Bônus MBA, 3:41:23, 29 menções
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.140
+Nesta aula nós vamos fazer pela primeira vez a conexão do programa Node.js com o RabbitMQ.
+
+2
+00:00:06.800 --> 00:00:12.980
+Para isso eu criei aqui dentro do projeto da pasta source, onde nós vamos ter vários exemplos,
+
+3
+00:00:13.460 --> 00:00:16.480
+a pasta 01.connection com o connection.ts.
+
+4
+00:00:17.100 --> 00:00:19.620
+E aqui está um exemplo de como fazer a conexão.
+
+5
+00:00:19.700 --> 00:00:27.460
+Esse arquivo só faz a conexão para que a gente possa ter esse primeiro contato. Então, faça a importação do amqplib
+
+6
+00:00:27.460 --> 00:00:31.440
+e essa função connect está sendo chamada aqui embaixo.
+
+7
+00:00:31.600 --> 00:00:35.540
+Toda vez que você vê esse async,
+
+8
+00:00:35.700 --> 00:00:39.660
+significa que nós estamos lidando aqui com operações assíncronas
+
+9
+00:00:39.660 --> 00:00:42.500
+utilizando um tipo do JavaScript que é o promise.
+
+10
+00:00:44.040 --> 00:00:46.620
+Então, em vários lugares vão ter um await,
+
+11
+00:00:46.760 --> 00:00:50.900
+porque eu quero esperar que aquela chamada aconteça,
+
+12
+00:00:50.980 --> 00:00:52.280
+porque se eu não coloco isso,
+
+13
+00:00:53.440 --> 00:00:56.980
+eu não tenho garantia que essa linha foi devidamente executada
+
+14
+00:00:56.980 --> 00:01:00.940
+antes que o próximo processamento aconteça.
+
+15
+00:01:01.880 --> 00:01:07.620
+Então, isso aqui garante a sincronicidade de execução de uma linha por linha, mesmo que aquela linha
+
+16
+00:01:07.620 --> 00:01:09.540
+tenha uma execução assíncrona. Então,
+
+17
+00:01:09.540 --> 00:01:12.400
+quando eu faço uma chamada http ou alguma coisa
+
+18
+00:01:12.400 --> 00:01:16.680
+de leitura de arquivo, acaba sempre sendo uma chamada assíncrona
+
+19
+00:01:16.680 --> 00:01:19.320
+que é desencadeada no Node.js.
+
+20
+00:01:19.320 --> 00:01:26.120
+Então quando esse connect aqui é chamado vai ser chamado
+
+21
+00:01:26.120 --> 00:01:27.700
+amqp.connect
+
+22
+00:01:27.700 --> 00:01:30.080
+que é a função que vai fazer a conexão
+
+23
+00:01:30.080 --> 00:01:32.120
+com o RabbitMQ. Aí aqui é
+
+24
+00:01:32.120 --> 00:01:34.280
+a string de conexão que utiliza
+
+25
+00:01:34.280 --> 00:01:36.440
+o protocolo amqp, mas no final das contas
+
+26
+00:01:36.440 --> 00:01:37.600
+vai ser o tcp
+
+27
+00:01:37.600 --> 00:01:40.520
+usuário e senha
+
+28
+00:01:40.520 --> 00:01:41.500
+admin, admin
+
+29
+00:01:41.500 --> 00:01:44.280
+arroba localhost na porta 5672
+
+30
+00:01:44.800 --> 00:01:46.540
+porque o docker
+
+31
+00:01:46.540 --> 00:01:48.740
+expôs
+
+32
+00:01:48.740 --> 00:01:50.440
+o RabbitMQ nessa porta
+
+33
+00:01:50.440 --> 00:01:51.300
+na nossa máquina
+
+34
+00:01:51.300 --> 00:01:54.600
+então tem um console.log apenas para poder
+
+35
+00:01:54.600 --> 00:01:56.900
+mostrar que foi conectado com sucesso
+
+36
+00:01:56.900 --> 00:01:58.740
+aí a criação do
+
+37
+00:01:58.740 --> 00:02:00.500
+canal, o canal
+
+38
+00:02:00.500 --> 00:02:02.640
+é o agente que vai permitir qualquer
+
+39
+00:02:02.640 --> 00:02:04.560
+manipulação dentro do
+
+40
+00:02:04.560 --> 00:02:05.280
+RabbitMQ.
+
+41
+00:02:06.500 --> 00:02:09.140
+Posso criar múltiplos canais se forem necessários.
+
+42
+00:02:09.240 --> 00:02:12.540
+Nós já conversamos disso nas aulas anteriores.
+
+43
+00:02:12.680 --> 00:02:14.900
+Aí tem o canal criado com sucesso e deu tudo certo.
+
+44
+00:02:15.460 --> 00:02:19.700
+E aqui eu coloquei um sleep, porque eu não tenho nada que mantenha a minha aplicação,
+
+45
+00:02:19.700 --> 00:02:25.000
+só para que ele mantenha 30 segundos essa execução funcionando.
+
+46
+00:02:25.160 --> 00:02:29.940
+E nós vamos lá na plataforma web para ver o que aconteceu depois.
+
+47
+00:02:30.080 --> 00:02:35.160
+Ele vai fechar o canal e fechar a conexão e mostrar essa conexão fechada aqui.
+
+48
+00:02:36.380 --> 00:02:39.280
+É importante esse fechamento do canal e da conexão.
+
+49
+00:02:39.280 --> 00:02:43.860
+Muitas vezes nós não prestamos atenção, negligenciamos isso,
+
+50
+00:02:44.440 --> 00:02:48.760
+mas esse programa vai ser fechado.
+
+51
+00:02:49.060 --> 00:02:52.380
+Por que eu deveria fechar a conexão ou o canal?
+
+52
+00:02:52.800 --> 00:02:55.880
+Porque eu estou utilizando recursos de rede e outros recursos.
+
+53
+00:02:56.480 --> 00:02:58.980
+E quando eu não fecho, eu posso ter vazamento de memória.
+
+54
+00:02:59.840 --> 00:03:07.320
+Então, quando eu tenho um programa que está rodando, seja a sua aplicação web, ou seja um command line que foi criado,
+
+55
+00:03:07.960 --> 00:03:11.160
+lembre-se de pegar um evento do sig kill,
+
+56
+00:03:12.020 --> 00:03:15.720
+que quando você faz um comando lá para o processo do sistema operacional,
+
+57
+00:03:16.160 --> 00:03:17.940
+ele recebe esse evento de kill,
+
+58
+00:03:18.500 --> 00:03:23.340
+de desencadear esse close, ou fazer com que o seu framework force ali o close,
+
+59
+00:03:23.340 --> 00:03:26.160
+às vezes ele faz isso de forma automática, porque senão
+
+60
+00:03:26.160 --> 00:03:27.720
+você pode ter problemas depois.
+
+61
+00:03:28.600 --> 00:03:30.360
+Se caso der erro aqui, ele vai mostrar
+
+62
+00:03:30.360 --> 00:03:31.500
+esse erro. Então,
+
+63
+00:03:32.000 --> 00:03:33.860
+para poder fazer essa execução, nós vamos
+
+64
+00:03:33.860 --> 00:03:35.960
+executar esse comando npx
+
+65
+00:03:35.960 --> 00:03:37.840
+lá do Node com a ferramenta
+
+66
+00:03:37.840 --> 00:03:39.900
+NodeMon, que fica olhando o código
+
+67
+00:03:39.900 --> 00:03:42.000
+e ela restarta
+
+68
+00:03:42.000 --> 00:03:45.040
+esse código quando tem modificações, é muito útil para desenvolvimento,
+
+69
+00:03:45.120 --> 00:03:50.820
+inclusive o Node.MOM é usado por muitas outras stacks também, e aí o arquivo TypeScript.
+
+70
+00:03:52.080 --> 00:03:55.640
+Aí o que vai acontecer? Ele vai mostrar ali, conectado com sucesso, canal criado.
+
+71
+00:03:56.160 --> 00:04:00.800
+Então agora aqui, nós vamos poder ver que há uma conexão e um canal.
+
+72
+00:04:01.340 --> 00:04:07.840
+Então tem a conexão, o IP de quem está se conectando, não temos um ID
+
+73
+00:04:07.840 --> 00:04:11.900
+ali para quem se conectou, tem o nome do usuário que foi
+
+74
+00:04:11.900 --> 00:04:15.720
+usado, está running, que é o status dela, não foi usado
+
+75
+00:04:15.720 --> 00:04:20.060
+o TLS, o protocolo, porque o ReptimeQ suporta mais protocolos
+
+76
+00:04:20.060 --> 00:04:23.300
+essa conexão tem um canal, pode ter vários
+
+77
+00:04:23.300 --> 00:04:26.700
+e aí a network que é usada do cliente para o cliente
+
+78
+00:04:26.700 --> 00:04:30.340
+o que o ReptMQ recebe e o que ele envia
+
+79
+00:04:30.340 --> 00:04:33.660
+ela vai ser fechada porque eu coloquei 30 segundos
+
+80
+00:04:33.660 --> 00:04:36.480
+então ela foi fechada que o NodeMon fica esperando
+
+81
+00:04:36.480 --> 00:04:40.640
+mas é só dar aqui um save novamente que ela vai ser criada
+
+82
+00:04:40.640 --> 00:04:43.060
+e aí eu vou atualizar aqui novamente
+
+83
+00:04:43.060 --> 00:04:54.860
+para que a gente veja a conexão. Então eu tenho aqui novamente a minha conexão e o canal. Então tem aqui a configuração
+
+84
+00:04:54.860 --> 00:05:08.300
+desse canal e mais várias outras informações que nós vamos entendendo ao longo do processo. Então a partir desse canal nós vamos vamos fazer publicações nos exchanges e fazer consumo das filas.
+
+85
+00:05:08.440 --> 00:05:10.160
+Tudo parte aqui a partir desse canal.
+
+86
+00:05:10.340 --> 00:05:12.900
+Uma conexão pode ter vários canais.
+
+87
+00:05:13.080 --> 00:05:16.000
+É assim que se dá, então, o manuseio do Reptime Queue.
+
+88
+00:05:16.120 --> 00:05:22.060
+Todo o nosso código ficaria nesse meio termo para poder criar consumidores, fazer publicações, etc.
+
+89
+00:05:22.320 --> 00:05:25.900
+Aí o início da comunicação com o Repteam que é muito simples, não precisa fazer
+
+90
+00:05:25.900 --> 00:05:28.020
+nada, chamou o connect, passou o string
+
+91
+00:05:28.020 --> 00:05:30.200
+de conexão, já está funcionando.
+

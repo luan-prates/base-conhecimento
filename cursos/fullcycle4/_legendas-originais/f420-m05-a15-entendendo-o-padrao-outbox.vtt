@@ -1,0 +1,506 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:02.940
+Nas últimas aulas nós fizemos alguns testes manuais,
+
+2
+00:00:02.980 --> 00:00:06.120
+porém nós não executamos os testes de integração que temos aqui no projeto.
+
+3
+00:00:06.700 --> 00:00:10.640
+Ao executar esses testes, eu verifiquei que um deles está falhando.
+
+4
+00:00:10.980 --> 00:00:12.400
+E esse caso de teste aqui,
+
+5
+00:00:12.500 --> 00:00:17.260
+ele é bem específico e ele revela um problema que nós temos aqui na nossa aplicação,
+
+6
+00:00:17.360 --> 00:00:20.080
+que pode ser comum em muitas aplicações e muita
+
+7
+00:00:20.080 --> 00:00:22.500
+gente às vezes não dá a devida importância,
+
+8
+00:00:22.540 --> 00:00:25.020
+tá? Então nós vamos entender o que está acontecendo aqui.
+
+9
+00:00:25.940 --> 00:00:27.900
+Primeiro eu preciso falar aqui que eu...
+
+10
+00:00:28.550 --> 00:00:32.610
+excluir duas classes de testes, que são as nossas duas queries,
+
+11
+00:00:32.790 --> 00:00:37.310
+GetReservation e LeaseReservations, porque agora nós precisamos configurar o Mongo,
+
+12
+00:00:37.590 --> 00:00:39.410
+precisamos ajustar esses testes,
+
+13
+00:00:39.410 --> 00:00:43.470
+então eu vou deixar essa parte aí como uma tarefa de casa para vocês.
+
+14
+00:00:44.190 --> 00:00:49.330
+Bom, esse caso de teste, ele valida se a reserva foi criada com sucesso,
+
+15
+00:00:49.390 --> 00:00:56.230
+valida também se houve aqui atualização da disponibilidade dos quartos,
+
+16
+00:00:56.690 --> 00:00:59.810
+E valida a criação de um registro de pagamento pendente.
+
+17
+00:01:00.110 --> 00:01:03.970
+Esse pagamento, ele é criado em um outro Bounded Context.
+
+18
+00:01:04.030 --> 00:01:08.850
+Ele faz parte de outro Bounded Context, que é o Bounded Context de pagamentos. Então,
+
+19
+00:01:08.850 --> 00:01:11.150
+observe que nós temos aqui um consumidor de eventos
+
+20
+00:01:11.150 --> 00:01:16.670
+dentro de Payments que ouve os eventos de reserva criada,
+
+21
+00:01:16.670 --> 00:01:19.990
+Reservation Created. Então, quando isso acontece, quando uma reserva é criada,
+
+22
+00:01:20.030 --> 00:01:22.970
+esse evento é consumido aqui por Payments,
+
+23
+00:01:23.050 --> 00:01:27.720
+onde um... Pending payment, um pagamento pendente,
+
+24
+00:01:27.740 --> 00:01:31.780
+é criado com o ID da reserva, o valor e a moeda.
+
+25
+00:01:31.940 --> 00:01:33.980
+Então é basicamente isso o que acontece.
+
+26
+00:01:34.880 --> 00:01:36.880
+Porém, o que eu acho interessante é que se eu,
+
+27
+00:01:36.900 --> 00:01:39.360
+por exemplo, executar aqui o teste de forma individual,
+
+28
+00:01:39.640 --> 00:01:44.680
+esse teste será executado com sucesso. Nós não teremos nenhum problema.
+
+29
+00:01:44.860 --> 00:01:48.540
+Por algum motivo, quando eu executo vários testes ao mesmo tempo,
+
+30
+00:01:48.660 --> 00:01:50.720
+aí nós temos esse problema.
+
+31
+00:01:50.820 --> 00:01:54.020
+Quando eu fui fazer o debug, verificar o que poderia estar acontecendo,
+
+32
+00:01:55.180 --> 00:01:57.860
+Eu verifiquei o seguinte, vamos entender aqui primeiro,
+
+33
+00:01:57.920 --> 00:02:01.460
+voltar aqui no nosso Unit of Work,
+
+34
+00:02:01.540 --> 00:02:03.700
+nós já passamos por essa classe algumas vezes,
+
+35
+00:02:03.780 --> 00:02:06.100
+então você já deve estar familiarizado.
+
+36
+00:02:06.700 --> 00:02:11.020
+Nós primeiro publicamos os eventos, então ao fazermos o commit,
+
+37
+00:02:11.160 --> 00:02:13.420
+antes de de fato nós comitarmos a transação,
+
+38
+00:02:13.540 --> 00:02:19.660
+nós verificamos quais eventos foram emitidos, nós então publicamos esses eventos,
+
+39
+00:02:19.660 --> 00:02:23.800
+removemos aqui os eventos, e somente depois disso nós...
+
+40
+00:02:24.570 --> 00:02:27.490
+Fazemos aqui o Save Changes e damos o commit na transação.
+
+41
+00:02:27.550 --> 00:02:30.490
+Inclusive, nós atualizamos aqui também um campo de versão.
+
+42
+00:02:30.790 --> 00:02:37.790
+Então, a publicação do evento acontece antes de a transação ser comitada de fato.
+
+43
+00:02:38.050 --> 00:02:42.210
+E o que acontece algumas vezes é que este evento,
+
+44
+00:02:42.290 --> 00:02:44.510
+o evento aqui de Reservation Created,
+
+45
+00:02:44.570 --> 00:02:47.990
+ele é consumido antes de a transação
+
+46
+00:02:47.990 --> 00:02:51.990
+ser publicada ou antes da transação ser comitada.
+
+47
+00:02:52.700 --> 00:02:55.540
+Então quando chega aqui, a transação ainda não foi comitada,
+
+48
+00:02:55.620 --> 00:02:58.500
+portanto eu não tenho aquela reserva salva no meu banco de dados,
+
+49
+00:02:58.560 --> 00:03:03.520
+eu não tenho esse reservation ID. E como nós estamos no monolito modular,
+
+50
+00:03:03.920 --> 00:03:06.480
+nós estamos utilizando o mesmo banco de dados.
+
+51
+00:03:06.700 --> 00:03:10.240
+Então quando eu chego aqui e tento criar o meu
+
+52
+00:03:10.240 --> 00:03:13.900
+pagamento pendente apontando para esse reservation ID que não existe,
+
+53
+00:03:14.120 --> 00:03:17.740
+eu vou ter um erro. Então esse é o problema que está acontecendo,
+
+54
+00:03:17.980 --> 00:03:20.760
+tanto é que se eu colocar aqui um pequeno...
+
+55
+00:03:21.380 --> 00:03:25.140
+eu vou colocar aqui um delay de 20 segundos, por exemplo.
+
+56
+00:03:25.400 --> 00:03:30.060
+Vai ser o suficiente para dar tempo de a minha transação ser comitada,
+
+57
+00:03:30.100 --> 00:03:33.520
+e aí sim o meu teste não vai falhar mais. Então,
+
+58
+00:03:33.620 --> 00:03:38.810
+observe aqui que a execução individual do teste funcionou sem nenhum problema.
+
+59
+00:03:39.010 --> 00:03:42.570
+Agora eu vou colocar o teste de novo para ser executado em paralelo,
+
+60
+00:03:42.570 --> 00:03:47.670
+ou junto com outros testes aqui, para vocês verificarem que com esse delay,
+
+61
+00:03:47.810 --> 00:03:49.990
+agora, mesmo dessa forma aqui,
+
+62
+00:03:50.570 --> 00:03:54.590
+o teste será executado sem nenhum problema, tá? Então, perfeito.
+
+63
+00:03:54.710 --> 00:03:58.390
+Não tivemos agora problema na execução. Então, o que acontece, então, é isso, né?
+
+64
+00:03:58.510 --> 00:04:04.350
+É o evento sendo capturado aqui dentro antes mesmo de a transação ser comitada.
+
+65
+00:04:05.210 --> 00:04:09.230
+E se você estiver atento, você vai perceber que isso é um problema. Porque,
+
+66
+00:04:09.390 --> 00:04:13.990
+e o que aconteceria se desse algum problema aqui no meu Save Changes,
+
+67
+00:04:14.110 --> 00:04:17.010
+no meu commit? Se a minha aplicação caísse antes de comitar.
+
+68
+00:04:17.130 --> 00:04:19.190
+Então, pensa na inconsistência que eu teria.
+
+69
+00:04:19.370 --> 00:04:23.210
+Eu teria emitido o evento para algo que, na verdade, não existe,
+
+70
+00:04:23.310 --> 00:04:25.750
+para algo que, na verdade, deu erro. Então,
+
+71
+00:04:25.850 --> 00:04:29.630
+o ideal de acontecer aqui é nós termos atomicidade.
+
+72
+00:04:30.360 --> 00:04:35.820
+Ou nós comitamos e enviamos o evento com sucesso, ou nada disso acontece.
+
+73
+00:04:36.460 --> 00:04:38.820
+Você poderia pensar, bom, então,
+
+74
+00:04:38.880 --> 00:04:43.940
+ao invés de nós publicarmos aqui os eventos antes de comitar,
+
+75
+00:04:44.390 --> 00:04:47.950
+nós simplesmente salvamos aqui os eventos publicados,
+
+76
+00:04:48.010 --> 00:04:51.290
+os eventos emitidos pelo domínio, mas não publicamos.
+
+77
+00:04:51.330 --> 00:04:55.110
+Nós deixamos para publicar somente aqui depois do commit async.
+
+78
+00:04:55.930 --> 00:04:59.170
+É uma opção, porém não resolve de forma nenhuma o nosso problema,
+
+79
+00:04:59.290 --> 00:05:01.310
+porque nós podemos comitar,
+
+80
+00:05:01.330 --> 00:05:04.630
+mas no momento de publicar o broker pode estar fora do ar,
+
+81
+00:05:04.690 --> 00:05:09.310
+ou então a aplicação cai. E aí nós teremos lá os eventos,
+
+82
+00:05:09.310 --> 00:05:13.490
+nós teremos aquela transação comitada, porém sem a emissão de eventos.
+
+83
+00:05:14.060 --> 00:05:16.460
+Então, para nós resolvermos esse problema,
+
+84
+00:05:16.580 --> 00:05:19.960
+nós precisamos aqui aplicar um determinado padrão que vai nos
+
+85
+00:05:19.960 --> 00:05:22.460
+ajudar a resolver isso de uma forma relativamente simples,
+
+86
+00:05:22.560 --> 00:05:25.300
+já que nós estamos trabalhando com um banco de
+
+87
+00:05:25.300 --> 00:05:28.200
+dados aqui com suporte a transações ACID,
+
+88
+00:05:28.280 --> 00:05:30.140
+que é o padrão Outbox.
+
+89
+00:05:30.500 --> 00:05:33.360
+Então eu tenho aqui um diagrama que vai
+
+90
+00:05:33.360 --> 00:05:36.360
+nos mostrar como esse padrão Outbox funciona.
+
+91
+00:05:37.310 --> 00:05:39.390
+Nós temos o seguinte, nós...
+
+92
+00:05:40.320 --> 00:05:44.480
+Ao comitar qualquer transação, nós vamos salvar aqui a reserva,
+
+93
+00:05:44.480 --> 00:05:47.200
+por exemplo, estamos falando do contexto de criação de reserva,
+
+94
+00:05:47.200 --> 00:05:52.260
+porém, nós não vamos imediatamente publicar esses eventos,
+
+95
+00:05:52.260 --> 00:05:53.620
+o evento de reservation created,
+
+96
+00:05:53.720 --> 00:05:58.720
+por exemplo, e de inventory changed. Não, nós vamos salvar as informações do evento,
+
+97
+00:05:58.920 --> 00:06:02.780
+o nome do evento, o payload do evento e o status para esse evento.
+
+98
+00:06:03.380 --> 00:06:04.940
+no mesmo banco de dados. Então,
+
+99
+00:06:04.980 --> 00:06:07.380
+nós vamos ter aqui uma tabela no nosso banco de dados,
+
+100
+00:06:07.440 --> 00:06:10.060
+lá no Postgres mesmo, junto lá com a tabela de reservas,
+
+101
+00:06:10.060 --> 00:06:12.340
+De guests e todas as outras tabelas.
+
+102
+00:06:12.380 --> 00:06:14.880
+Nós teremos uma outra que será Outbox ou Eventos,
+
+103
+00:06:14.880 --> 00:06:17.860
+seja lá qual for o nome que você preferir,
+
+104
+00:06:17.880 --> 00:06:22.280
+onde nós teremos o payload desses eventos, todos os eventos emitidos.
+
+105
+00:06:22.340 --> 00:06:25.320
+E nós vamos salvar esses eventos com status de pendente.
+
+106
+00:06:25.340 --> 00:06:28.200
+E tudo isso na mesma transação. Então,
+
+107
+00:06:28.260 --> 00:06:31.750
+ou... Todas essas informações são salvas no banco de dados,
+
+108
+00:06:31.850 --> 00:06:35.070
+a reserva junto com os eventos ou nada é salvo.
+
+109
+00:06:35.190 --> 00:06:38.310
+Isso daqui está no contexto de atomicidade.
+
+110
+00:06:39.210 --> 00:06:42.210
+Depois disso, nós teremos aqui um message consumer,
+
+111
+00:06:42.490 --> 00:06:46.570
+que é um processo que ele vai ficar consultando essa tabela de outbox,
+
+112
+00:06:46.810 --> 00:06:51.530
+verificando quais são os eventos pendentes e ele vai
+
+113
+00:06:51.530 --> 00:06:54.790
+então publicar esses eventos pendentes para o nosso message broker.
+
+114
+00:06:55.010 --> 00:06:58.890
+Quando ele fizer a publicação, ele atualiza o status aqui para...
+
+115
+00:06:59.070 --> 00:07:01.410
+Enviado, por exemplo. Dessa forma,
+
+116
+00:07:01.410 --> 00:07:05.770
+nós temos a garantia de que quando eu comitar a minha transação,
+
+117
+00:07:05.810 --> 00:07:10.450
+eu não perderia os meus eventos, porque os meus eventos fazem parte da transação.
+
+118
+00:07:10.710 --> 00:07:12.670
+Se a minha aplicação cair
+
+119
+00:07:12.670 --> 00:07:17.870
+depois de a transação ser comitada,
+
+120
+00:07:17.910 --> 00:07:21.070
+e eu ainda não tiver emitido essas mensagens para o broker,
+
+121
+00:07:21.190 --> 00:07:24.280
+não tem problema. Por quê? Quando a minha aplicação subir de novo,
+
+122
+00:07:24.360 --> 00:07:26.660
+o meu message consumer vai subir também,
+
+123
+00:07:26.760 --> 00:07:30.060
+vai verificar que ele ainda tem eventos pendentes para
+
+124
+00:07:30.060 --> 00:07:34.440
+serem publicados e fará então a publicação desses eventos. Então,
+
+125
+00:07:34.520 --> 00:07:37.340
+a ideia do Outbox Pattern é essa.
+
+126
+00:07:37.440 --> 00:07:40.980
+Eu espero que você tenha entendido. Na próxima aula, nós vamos implementar.
+

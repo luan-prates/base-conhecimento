@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.260
+E aí, talvez, beleza? Continuamos a saga aqui no nosso curso de REST.
+
+2
+00:00:04.440 --> 00:00:10.680
+Agora, nós podemos fazer aqui um teste muito bacana em relação a essa questão de cache,
+
+3
+00:00:10.880 --> 00:00:14.280
+envolvendo também os caches condicionais, né?
+
+4
+00:00:14.380 --> 00:00:17.800
+Nós vimos ali aqueles dois do Last Modified e do eTag.
+
+5
+00:00:18.900 --> 00:00:26.300
+Nós vamos ver que agora a comunicação, ela é bem mais complexa do que a gente imagina.
+
+6
+00:00:26.300 --> 00:00:31.900
+A gente vai começar fazendo um teste aqui utilizando a API zeradinha.
+
+7
+00:00:31.900 --> 00:00:36.800
+A primeira coisa que eu vou fazer aqui nela é criar duas categorias.
+
+8
+00:00:36.800 --> 00:00:43.400
+Vou criar três porque eu acho que eu já tinha feito o nginx ter um cache lá com duas.
+
+9
+00:00:43.400 --> 00:00:44.400
+Ou eu vou criar mais.
+
+10
+00:00:44.400 --> 00:00:45.680
+Ele vai gerando ali a e-tag. o Nginx tem um cache lá com duas. Ou eu vou criar mais.
+
+11
+00:00:47.920 --> 00:00:48.500
+Ele vai gerando ali a a e-tag, né?
+
+12
+00:00:50.020 --> 00:00:52.120
+Beleza. Então, eu tenho
+
+13
+00:00:52.120 --> 00:00:55.260
+um browser
+
+14
+00:00:55.260 --> 00:00:59.860
+e ele até tem a
+
+15
+00:00:59.860 --> 00:01:01.680
+versão stale ali, obsoleta.
+
+16
+00:01:02.680 --> 00:01:04.040
+Ele vai fazer a chamada,
+
+17
+00:01:04.040 --> 00:01:10.220
+porque já venceu. Também tem um outro browser que também tem a versão stale, ele vai acabar fazendo a chamada também.
+
+18
+00:01:11.140 --> 00:01:21.420
+Então nós vamos fazer quatro chamadas, duas em cada um, é o primeiro teste, e nós vamos ver quantas chamadas bateram no NGINX, quantas chamadas bateram na nossa API,
+
+19
+00:01:29.820 --> 00:01:48.260
+bateram na nossa API. Lembrando que a nossa API tem aqueles logs, né? Então, a gente sabe aqui a parte do post, o que vai acontecer. Eu tenho sempre a request e a response. Inclusive, eu tenho que depois tirar essa barra aqui. Lembrar de tirar essa barra. Vamos lá. Então, vamos fazer aqui uma chamada, outra chamada. Depois, uma chamada, outra chamada, depois uma chamada, outra chamada. Então temos as nossas
+
+20
+00:01:48.260 --> 00:01:52.620
+quatro chamadas. Voltando para o primeiro browser
+
+21
+00:01:52.620 --> 00:01:56.460
+ele vai fazer a primeira chamada, ele saiu, demorou 60 milissegundos
+
+22
+00:01:56.460 --> 00:02:00.580
+para poder pegar o resultado, depois ele pegou o próprio
+
+23
+00:02:00.580 --> 00:02:03.820
+cache local. O outro browser
+
+24
+00:02:03.820 --> 00:02:06.200
+vai ter o mesmo comportamento.
+
+25
+00:02:06.400 --> 00:02:08.260
+Ele saiu, pegou os dados,
+
+26
+00:02:08.440 --> 00:02:09.980
+demorou inclusive até mais
+
+27
+00:02:09.980 --> 00:02:12.040
+menos, né?
+
+28
+00:02:12.200 --> 00:02:12.400
+E
+
+29
+00:02:12.400 --> 00:02:16.020
+guardou ali em cache.
+
+30
+00:02:16.680 --> 00:02:18.600
+Vamos ver quantas chamadas
+
+31
+00:02:18.600 --> 00:02:20.480
+a nossa API
+
+32
+00:02:20.480 --> 00:02:21.140
+recebeu.
+
+33
+00:02:23.000 --> 00:02:23.820
+Estava até
+
+34
+00:02:23.820 --> 00:02:26.020
+marcadinho, ela recebeu apenas uma
+
+35
+00:02:26.020 --> 00:02:27.120
+chamada.
+
+36
+00:02:27.800 --> 00:02:30.080
+Uma só, para poder pegar essas informações.
+
+37
+00:02:32.600 --> 00:02:33.820
+Quantas chamadas
+
+38
+00:02:33.820 --> 00:02:35.340
+o Nginx recebeu?
+
+39
+00:02:36.440 --> 00:02:37.620
+O Nginx recebeu
+
+40
+00:02:37.620 --> 00:02:39.580
+duas chamadas, está aqui e essa aqui.
+
+41
+00:02:40.700 --> 00:02:41.900
+O que aconteceu?
+
+42
+00:02:41.900 --> 00:02:44.100
+O Nginx
+
+43
+00:02:44.100 --> 00:02:57.120
+pegou a primeira chamada vai ter ali os dados bonitinhos, devolveu lá para o browser, aí depois fez a outra lá, já estava em cache local.
+
+44
+00:03:02.320 --> 00:03:04.160
+o outro browser fez a chamada, mas aí o Nginx já tinha guardado
+
+45
+00:03:04.160 --> 00:03:04.900
+isso em cache.
+
+46
+00:03:05.840 --> 00:03:07.460
+E o cache dura 20 segundos.
+
+47
+00:03:08.420 --> 00:03:10.240
+Então, o próprio Nginx
+
+48
+00:03:10.240 --> 00:03:12.540
+já devolveu o que está em cache.
+
+49
+00:03:13.200 --> 00:03:13.720
+E, pessoal,
+
+50
+00:03:14.580 --> 00:03:15.800
+pegando o caso do Nginx,
+
+51
+00:03:16.380 --> 00:03:17.480
+isso é muito rápido, tá?
+
+52
+00:03:17.860 --> 00:03:20.280
+Isso é muito rápido. A gente vê exatamente a diferença
+
+53
+00:03:20.280 --> 00:03:22.060
+de tempo, né, que demorou aqui apenas
+
+54
+00:03:22.060 --> 00:03:23.520
+3 milissegundos,
+
+55
+00:03:24.440 --> 00:03:30.220
+enquanto no outro demorou aqui apenas 3 milissegundos, enquanto no outro demorou 60, 20 vezes mais rápido.
+
+56
+00:03:31.420 --> 00:03:36.100
+Então, nós já tivemos aqui essa dinâmica de como as coisas são feitas.
+
+57
+00:03:36.200 --> 00:03:41.400
+Tem um monte de servidores, você pode ter uma infraestrutura complexa, e é muito mais rápido esses servidores
+
+58
+00:03:41.400 --> 00:03:46.080
+retornarem a resposta do que a sua aplicação retornar a resposta, tá? É muito mais
+
+59
+00:03:46.080 --> 00:03:47.620
+rápido e, assim,
+
+60
+00:03:48.080 --> 00:03:50.180
+o Nginx, você vai
+
+61
+00:03:50.180 --> 00:03:52.060
+precisar aí, em termos de memória,
+
+62
+00:03:52.140 --> 00:03:54.020
+uns 10 megas pra ele poder rodar. Coisa
+
+63
+00:03:54.020 --> 00:03:55.980
+absurda, ele consegue servir milhares
+
+64
+00:03:55.980 --> 00:03:58.000
+de requests, né? Então, por isso que
+
+65
+00:03:58.000 --> 00:04:00.140
+ter uma estrutura
+
+66
+00:04:00.140 --> 00:04:01.520
+desse tipo é importante. Agora,
+
+67
+00:04:02.340 --> 00:04:04.000
+vamos fazer outro teste.
+
+68
+00:04:08.500 --> 00:04:29.880
+Eu vou fazer mais uma chamada. Já passou 20 segundos. O nosso dado já está stale, já está obsoleto. Então vamos ver o que aconteceu. Agora ele fez a chamada. Nós pegamos aqui os dados e aí o que vai acontecer agora? Nós temos um 304
+
+69
+00:04:29.880 --> 00:04:34.340
+sendo retornado aqui pelo Nginx e vamos ver se a nossa API fez alguma coisa
+
+70
+00:04:34.340 --> 00:04:42.820
+ela está retornando 304 também. É porque o meu dado está obsoleto, vai me forçar a
+
+71
+00:04:42.820 --> 00:04:47.000
+fazer uma chamada, ela vai bater lá no Node e o Node vai falar que ela não modificou.
+
+72
+00:04:47.000 --> 00:04:54.000
+Então o Node não retornou nada, o que faz com que também o Nginx replique o 304 para o browser
+
+73
+00:04:54.000 --> 00:05:04.000
+e o browser apenas pega isso. Então, fazendo aqui a chamada novamente
+
+74
+00:05:04.000 --> 00:05:07.600
+e fazendo aqui novamente,
+
+75
+00:05:07.600 --> 00:05:13.540
+o que vai começar a acontecer também?
+
+76
+00:05:14.740 --> 00:05:33.080
+Além de a gente revalidar no próprio node, nós podemos validar esse e-tag direto no Nginx, por exemplo.
+
+77
+00:05:33.220 --> 00:05:35.640
+Aqui nós temos as duas chamadas que foram feitas, né?
+
+78
+00:05:35.640 --> 00:05:38.700
+Vamos pegar aqui novamente e fazer rapidamente aqui.
+
+79
+00:05:40.020 --> 00:05:40.640
+Um.
+
+80
+00:05:44.440 --> 00:05:46.900
+Dois. Certo? 1, 2, certo?
+
+81
+00:05:48.380 --> 00:05:54.860
+Então, está vendo que aqui eu só tenho 3 chamadas, apesar de eu ter feito 4 no total?
+
+82
+00:05:55.440 --> 00:05:58.220
+Exatamente porque a última que o Google Chrome fez,
+
+83
+00:06:01.680 --> 00:06:08.060
+o Nginx viu que estava válido, porque a partir que eu tenho um cache local,
+
+84
+00:06:08.060 --> 00:06:13.120
+da informação, no caso aqui do Chrome, na hora que ele faz o envio,
+
+85
+00:06:13.620 --> 00:06:20.820
+ele vai fazer o envio do if non-met, para poder fazer a comparação da e-tag.
+
+86
+00:06:20.920 --> 00:06:26.120
+Então, o próprio Nginx também faz essa comparação evitando que a nossa API
+
+87
+00:06:26.120 --> 00:06:28.360
+seja acessada.
+
+88
+00:06:28.460 --> 00:06:29.620
+Então, ver como que
+
+89
+00:06:29.620 --> 00:06:31.960
+é complexo, mas como que
+
+90
+00:06:31.960 --> 00:06:34.000
+isso muda totalmente a cara
+
+91
+00:06:34.000 --> 00:06:36.440
+de atender essas solicitações.
+
+92
+00:06:37.360 --> 00:06:38.200
+Isso aqui também
+
+93
+00:06:38.200 --> 00:06:39.860
+é pilar do REST,
+
+94
+00:06:39.980 --> 00:06:42.240
+pilar da web como um todo.
+
+95
+00:06:42.240 --> 00:06:43.780
+Então, espero que isso tenha ficado claro.
+
+96
+00:06:44.120 --> 00:06:47.200
+A partir que eu tenha uma versão
+
+97
+00:06:47.200 --> 00:06:48.660
+desse cache
+
+98
+00:06:48.660 --> 00:06:55.200
+e o meu intermediário ainda está com uma versão válida,
+
+99
+00:06:55.600 --> 00:06:59.280
+ele até pode às vezes querer revalidar lá no
+
+100
+00:06:59.280 --> 00:07:03.600
+node, mas enquanto ele está com a versão válida ali, ele só retorna
+
+101
+00:07:03.600 --> 00:07:07.900
+se o eTag ou o lastModified continua igual.
+
+102
+00:07:08.040 --> 00:07:17.800
+Agora, quando está obsoleto, também nós podemos ter um comportamento que ele continua ainda retornando a versão obsoleta,
+
+103
+00:07:17.820 --> 00:07:19.380
+enquanto ele está revalidando também.
+
+104
+00:07:20.020 --> 00:07:27.020
+Aí, isso eu não vou passar aqui no curso, mas dê uma olhadinha no stale while revalidate, tá?
+
+105
+00:07:27.660 --> 00:07:28.060
+Também.
+
+106
+00:07:30.020 --> 00:07:34.640
+Que, assim, a gente tem outras decisões mais complexas em volta disso.
+
+107
+00:07:34.720 --> 00:07:35.280
+Show de bola, pessoal.
+
+108
+00:07:35.380 --> 00:07:36.340
+Então vamos seguir nossa saga.
+
+109
+00:07:36.480 --> 00:07:36.880
+É isso aí.
+
+110
+00:07:37.460 --> 00:07:38.020
+E até a próxima.
+

@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.440 --> 00:00:04.620
+Olá pessoal, seja bem-vindo à quinta aula do segundo módulo.
+
+2
+00:00:05.180 --> 00:00:10.880
+Nesta aula nós vamos ver um exemplo real de como trabalhar com o Share Database Isolator Schema.
+
+3
+00:00:11.260 --> 00:00:13.180
+Tudo bem? Vamos avançar então.
+
+4
+00:00:14.200 --> 00:00:18.520
+Vamos só recapitular o que é esse módulo, esse modelo de trabalho.
+
+5
+00:00:18.860 --> 00:00:23.300
+É um banco de dados compartilhado, um servidor de banco de dados compartilhado.
+
+6
+00:00:24.180 --> 00:00:27.520
+Cada tenant tem seu esquema ou conjunto de tabelas
+
+7
+00:00:27.520 --> 00:00:31.300
+e também promove um bom isolamento lógico.
+
+8
+00:00:31.680 --> 00:00:33.920
+Ou seja, você tem ali os esquemas separados por tenant.
+
+9
+00:00:35.820 --> 00:00:37.960
+Agora vamos ao nosso cenário de estudo de caso.
+
+10
+00:00:38.460 --> 00:00:42.180
+Imagine que você é uma software house que fabrica a plataforma SAIS
+
+11
+00:00:42.180 --> 00:00:44.920
+para gestão de marketing para PMS.
+
+12
+00:00:44.920 --> 00:00:48.040
+que fabrica a plataforma SAIS para gestão de marketing para PMS.
+
+13
+00:00:51.440 --> 00:00:52.740
+Primeiro requisito do produto, SAIS de gestão de marketing digital.
+
+14
+00:00:56.960 --> 00:00:58.100
+Segundo, seus clientes são pequenas e médias empresas, são PMS.
+
+15
+00:01:02.720 --> 00:01:02.820
+E os dados que você vai ter ali dentro são campanhas, leads, clientes finais,
+
+16
+00:01:04.660 --> 00:01:06.140
+que têm uma sensibilidade moderada.
+
+17
+00:01:09.140 --> 00:01:10.020
+Vamos ver quais são os requisitos chaves para esse tipo de cliente.
+
+18
+00:01:14.740 --> 00:01:14.820
+Custo-benefício, ou seja, o teu software vai ter um preço acessível.
+
+19
+00:01:17.700 --> 00:01:18.100
+No momento que você tem um único banco de dados ali,
+
+20
+00:01:22.800 --> 00:01:28.280
+instanciado na tua cloud, com certeza o teu preço vai ser mais acessível no final do que se você tivesse várias instâncias de banco de dados ali inicializadas na cloud.
+
+21
+00:01:29.280 --> 00:01:33.260
+O isolamento de dados também é adequado, ou seja, tem dados sensíveis ali de clientes.
+
+22
+00:01:33.260 --> 00:01:40.720
+Então a privacidade e a competitividade tem que ser um requisito primordial nesse tipo de software.
+
+23
+00:01:41.160 --> 00:01:43.940
+Então faz sentido você separar em esquemas separados.
+
+24
+00:01:44.780 --> 00:01:46.300
+A performance também ela
+
+25
+00:01:46.300 --> 00:01:51.580
+tem que ser confiável ou seja a resposta é rápida momento que eu tô fazendo um acesso a tabela faz
+
+26
+00:01:51.580 --> 00:01:55.940
+uma inserção da tabela eu não posso concorrer com outro cliente também que tá fazendo acessos
+
+27
+00:01:55.940 --> 00:02:01.000
+e inserções e manipulações nos dados daquela tabela como problema que nós temos de logo ok
+
+28
+00:02:02.220 --> 00:02:06.940
+e a facilidade de gestão e evolução também ou seja o cliente ali é muito dinâmico
+
+29
+00:02:06.940 --> 00:02:12.180
+trabalha com venta melhor com marketing precisa que você como software house viva esse dinamismo
+
+30
+00:02:12.180 --> 00:02:16.860
+também então lança produtos rápidos porque vai estar fit com o mercado porque ele tem que lançar
+
+31
+00:02:16.860 --> 00:02:23.280
+primeiro Ok e vamos imaginar aqui uma implementação na prática como seria isso então eu tenho um banco
+
+32
+00:02:23.280 --> 00:02:26.120
+de dados posto aqui de pé tá então se você, eu tenho um banco de dados posto aqui de pé, tá? Então, se você
+
+33
+00:02:26.120 --> 00:02:28.020
+olhar, eu tenho um banco de dados
+
+34
+00:02:28.020 --> 00:02:29.940
+ali, chamado Aula 2,
+
+35
+00:02:30.280 --> 00:02:31.520
+que é a instância do meu banco,
+
+36
+00:02:32.060 --> 00:02:33.920
+e eu tenho ali vários
+
+37
+00:02:33.920 --> 00:02:35.680
+esquemas. No caso aqui, eu tenho um esquema
+
+38
+00:02:35.680 --> 00:02:37.920
+public, que é o esquema padrão do banco
+
+39
+00:02:37.920 --> 00:02:39.380
+posto, e eu tenho ali
+
+40
+00:02:39.380 --> 00:02:41.320
+um esquema só para
+
+41
+00:02:41.320 --> 00:02:43.520
+nosso cliente chamado Agência Alpha.
+
+42
+00:02:45.840 --> 00:02:46.280
+Então esquema só para o nosso cliente chamado agência alfa. Então eu tenho ali agência alfa esquema,
+
+43
+00:02:47.780 --> 00:02:49.840
+como é que está aqui o comando ali SQL para criar esse esquema,
+
+44
+00:02:49.980 --> 00:02:51.560
+create esquema agência alfa esquema,
+
+45
+00:02:52.140 --> 00:02:53.880
+e nós temos ali também
+
+46
+00:02:53.880 --> 00:02:55.520
+o comando SQL para
+
+47
+00:02:55.520 --> 00:02:58.180
+criar esse script
+
+48
+00:02:58.180 --> 00:02:58.980
+da tabela,
+
+49
+00:02:59.320 --> 00:03:01.260
+a query de
+
+50
+00:03:01.260 --> 00:03:02.980
+criação da tabela.
+
+51
+00:03:03.620 --> 00:03:06.040
+Então se você for ver, é um único esquema
+
+52
+00:03:06.040 --> 00:03:08.340
+com várias tabelas. Quanto mais
+
+53
+00:03:08.340 --> 00:03:10.100
+agências forem adquirindo o teu software,
+
+54
+00:03:10.720 --> 00:03:12.240
+mais esquemas desses
+
+55
+00:03:12.240 --> 00:03:14.300
+vão estar alinhados aqui embaixo e mais
+
+56
+00:03:14.300 --> 00:03:16.220
+tabelas semelhantes a elas vão estar em
+
+57
+00:03:16.220 --> 00:03:17.080
+cada esquema desse.
+
+58
+00:03:18.540 --> 00:03:20.120
+Então, é um único
+
+59
+00:03:20.120 --> 00:03:21.840
+servidor de banco de dados centralizado,
+
+60
+00:03:23.040 --> 00:03:24.360
+os esquemas são dedicados
+
+61
+00:03:24.360 --> 00:03:26.240
+por empresas, por exemplo,
+
+62
+00:03:26.240 --> 00:03:31.340
+como eu falei, a agência Alpha, e a aplicação é única e inteligente. O que acontece? Ah, Dantas,
+
+63
+00:03:31.340 --> 00:03:35.600
+eu tenho uma aplicação, eu tenho um único banco de dados, como é que eu sei onde ele vai fazer
+
+64
+00:03:35.600 --> 00:03:45.440
+o esquema correto? Pelo usuário identificado lá na ponta, ele consegue, no momento do seu sistema, executar a consulta, ele sabe direcionar ali, rotear para o esquema correto.
+
+65
+00:03:45.740 --> 00:03:46.020
+Tá bom?
+
+66
+00:03:48.020 --> 00:03:50.080
+Por que faz sentido para a PMR neste caso?
+
+67
+00:03:50.180 --> 00:03:51.560
+Quais são as vantagens deste modelo?
+
+68
+00:03:52.340 --> 00:03:53.420
+A eficiência de custo.
+
+69
+00:03:53.580 --> 00:03:55.340
+É menor o custo por tenant, né?
+
+70
+00:03:55.800 --> 00:03:57.960
+Uma massa de dados, é um servidor único,
+
+71
+00:03:58.100 --> 00:03:59.880
+então eu consigo centralizar ali.
+
+72
+00:04:00.340 --> 00:04:01.640
+Imagine o backup também,
+
+73
+00:04:01.640 --> 00:04:03.440
+o upgrade dessas tabelas.
+
+74
+00:04:05.300 --> 00:04:05.660
+Um outro PME tem, sei lá,
+
+75
+00:04:07.580 --> 00:04:07.640
+um milhão de produtos, um milhão de clientes,
+
+76
+00:04:09.760 --> 00:04:10.120
+e o de cá só tem 10 mil. Então, com certeza,
+
+77
+00:04:11.100 --> 00:04:12.840
+o custo é diferente desses clientes, ok?
+
+78
+00:04:14.200 --> 00:04:15.960
+Existe também um bom isolamento
+
+79
+00:04:15.960 --> 00:04:17.540
+de dados. Não é igual, sigo o tenant,
+
+80
+00:04:17.700 --> 00:04:20.020
+mas esfornece sim uma separação
+
+81
+00:04:20.020 --> 00:04:22.000
+ali, eu não consigo
+
+82
+00:04:22.000 --> 00:04:25.820
+fazer uma consulta em uma única tabela select asterisco from
+
+83
+00:04:25.820 --> 00:04:28.080
+clients, clientes, e aí
+
+84
+00:04:28.080 --> 00:04:30.020
+customers no caso,
+
+85
+00:04:30.400 --> 00:04:31.900
+e aí eu vou trazer todos os clientes
+
+86
+00:04:31.900 --> 00:04:33.580
+de todos os tenants,
+
+87
+00:04:34.180 --> 00:04:35.880
+então é meio complicado isso, não tem
+
+88
+00:04:35.880 --> 00:04:37.620
+esse risco porque você está
+
+89
+00:04:37.620 --> 00:04:38.920
+em esquemas separados.
+
+90
+00:04:40.280 --> 00:04:41.920
+A gestão simplificada do banco, ou seja,
+
+91
+00:04:42.020 --> 00:04:43.600
+backups, como eu falei, e pets
+
+92
+00:04:43.600 --> 00:04:46.660
+daquele banco, daquele cliente, é mais separado.
+
+93
+00:04:46.760 --> 00:04:49.960
+Chego ali, preciso rodar um pet de segurança, um pet de atualização,
+
+94
+00:04:50.480 --> 00:04:53.600
+ou de correção, eu vou naquele cliente ali que está dando aquele problema
+
+95
+00:04:53.600 --> 00:04:55.080
+ou eu executo somente naquele.
+
+96
+00:04:55.420 --> 00:04:57.880
+Se for uma coisa global, aí já fica um pouco diferente.
+
+97
+00:04:58.900 --> 00:05:02.700
+A performance utilizada, ou seja, tabela de usuários daquele cliente,
+
+98
+00:05:05.400 --> 00:05:08.160
+se tiver sem registro é daquele dali, ela vai performar de um jeito e se aquele usuário ali tiver um milhão de usuários
+
+99
+00:05:08.160 --> 00:05:09.720
+é diferente também a performance
+
+100
+00:05:09.720 --> 00:05:12.060
+daquela tabela da consulta que ele vai rodar ali
+
+101
+00:05:12.060 --> 00:05:12.340
+ok?
+
+102
+00:05:13.620 --> 00:05:16.020
+e a implementação de novas funcionalidades também é rápida
+
+103
+00:05:16.020 --> 00:05:17.560
+agilidade de desenvolvimento
+
+104
+00:05:17.560 --> 00:05:19.660
+eu tenho ali uma quantidade, está no esquema certo
+
+105
+00:05:19.660 --> 00:05:26.260
+está no banco certo, se for personalizar para aquele cliente, é uma forma mais fácil também de fazer. E para nós
+
+106
+00:05:26.260 --> 00:05:28.160
+que somos provedores desse software,
+
+107
+00:05:28.400 --> 00:05:30.480
+quais são os desafios que nós encontramos nesse cenário?
+
+108
+00:05:31.240 --> 00:05:32.240
+Gerenciamento de esquemas,
+
+109
+00:05:32.480 --> 00:05:34.220
+automação de criação
+
+110
+00:05:34.220 --> 00:05:35.560
+em migration é completa,
+
+111
+00:05:36.060 --> 00:05:38.040
+quando eu for evoluir meu sistema, eu vou rodar
+
+112
+00:05:38.040 --> 00:05:39.940
+essa migration, vou ter que rodar em
+
+113
+00:05:39.940 --> 00:05:41.840
+N esquemas.
+
+114
+00:05:42.360 --> 00:05:45.560
+Se for uma coisa isolada, é mais fácil rodar somente para aquele cliente.
+
+115
+00:05:46.020 --> 00:05:47.760
+Mas mesmo assim é difícil gerenciar.
+
+116
+00:05:47.860 --> 00:05:49.820
+Por exemplo, eu vou criar uma migration que vai executar
+
+117
+00:05:49.820 --> 00:05:50.760
+só no esquema tal.
+
+118
+00:05:51.680 --> 00:05:53.660
+E aí quando ela executar, ela vai ver que nos outros não vai
+
+119
+00:05:53.660 --> 00:05:55.200
+executar e aí
+
+120
+00:05:55.200 --> 00:05:58.060
+ela vai dar a continuidade
+
+121
+00:05:58.060 --> 00:05:59.940
+ali no sistema, mas vai ter mais uma
+
+122
+00:05:59.940 --> 00:06:05.320
+migration ali no seu sistema de gerenciador de migrations, que vai atender um único cliente.
+
+123
+00:06:06.220 --> 00:06:08.060
+O monitoramento da performance de cada um é mais
+
+124
+00:06:08.060 --> 00:06:10.020
+complexo para identificar quem é o
+
+125
+00:06:10.020 --> 00:06:11.960
+vizinho barulhento ali, quem é aquele
+
+126
+00:06:11.960 --> 00:06:13.980
+cara que está consumindo muito ali do teu
+
+127
+00:06:13.980 --> 00:06:16.060
+hardware e os outros estão sendo impactados.
+
+128
+00:06:16.160 --> 00:06:18.140
+Muitos clientes estão reclamando de lentidão no sistema.
+
+129
+00:06:18.560 --> 00:06:20.140
+Quando vai ver, é o Luizinho ali
+
+130
+00:06:20.140 --> 00:06:26.800
+e ele está ali escaneando o teu banco, está trazendo seus dados, está fazendo muita consulta que não deveria.
+
+131
+00:06:26.900 --> 00:06:28.060
+Então, a gente tem que monitorar
+
+132
+00:06:28.060 --> 00:06:30.160
+e tem outras técnicas para poder
+
+133
+00:06:30.160 --> 00:06:32.460
+equilibrar um pouco esse uso também.
+
+134
+00:06:32.740 --> 00:06:34.240
+Um exemplo, o HitLimit é uma delas.
+
+135
+00:06:36.400 --> 00:06:39.360
+Alterações de esquema em larga escala também.
+
+136
+00:06:39.740 --> 00:06:40.560
+É mais complexo.
+
+137
+00:06:40.640 --> 00:06:43.100
+A aplicação muda em todos os esquemas
+
+138
+00:06:43.100 --> 00:06:44.320
+e aí você vai ter que atualizar,
+
+139
+00:06:45.280 --> 00:06:51.400
+como eu falei em cima e aí fecha o nosso conhecimento então a gente sabe com essas vontades de trabalhar o isolamento
+
+140
+00:06:51.400 --> 00:06:58.420
+é o fator principal tá E se você tiver size para cliente de médio porte talvez faz sentido você
+
+141
+00:06:58.420 --> 00:07:05.960
+tem esquemas tá dessa forma cliente separado por esqu tá bom? Mas aí também tem suas pegadinhas ali, que é gerenciar isso
+
+142
+00:07:05.960 --> 00:07:07.480
+é mais complexo, ok?
+
+143
+00:07:07.980 --> 00:07:09.860
+Na próxima aula nós vamos falar do
+
+144
+00:07:09.860 --> 00:07:11.840
+share database e share esquema,
+
+145
+00:07:12.280 --> 00:07:13.800
+que é o modo,
+
+146
+00:07:14.100 --> 00:07:16.000
+o modelo de bootdance mais
+
+147
+00:07:16.000 --> 00:07:17.780
+usado hoje no mercado, tá ok?
+
+148
+00:07:18.360 --> 00:07:20.180
+Obrigado e te vejo na próxima aula.
+

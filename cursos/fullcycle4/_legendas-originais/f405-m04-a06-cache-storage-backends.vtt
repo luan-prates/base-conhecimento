@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.980 --> 00:00:23.020
+Nesta aula, nós vamos falar do cache storage back-end, que é uma forma de gerenciar o cache que é usado ali pelo comando docker build ou docker build x build. Quando nós estamos na nossa máquina, todo o cache fica diretamente na máquina, no próprio sistema de build do Docker.
+
+2
+00:00:24.310 --> 00:00:53.800
+Para esse tipo de cache, nós chamamos ele de default. Nós nem percebemos o que está acontecendo ali por trás. E esse tipo de gerenciamento não é recomendado para produção. Por quê? Quando nós estamos em produção, normalmente terá várias máquinas sendo criadas ali em tempo de execução para poder fazer... Vou ter uma máquina host que vai fazer o build. Vou ter outra máquina host que vai fazer o build.
+
+3
+00:00:53.980 --> 00:01:19.990
+Então eu vou ter que gerar ou guardar esse cache num outro lugar, porque essa máquina é efêmera, ela vai morrer. Senão eu não vou reaproveitar esse cache para os próximos builds que vão acontecer. E essa é a ideia, porque quando eu reaproveito o cache eu tenho um tempo menor de construção dessa imagem. Lembre-se que em produção
+
+4
+00:01:21.810 --> 00:01:51.220
+tudo é contado como custo. Então, se eu tenho menor tempo de build, vou ter um menor custo. E vai acabar fazendo com que eu gere o artefato mais rapidamente, colocando... ou tendo mais performance na entrega. Consigo produzir o meu software, colocar a nova versão mais rapidamente.
+
+5
+00:01:54.140 --> 00:02:19.810
+Mas só para começar aqui logo de cara, se você faz muitos builds e não está com suas imagens otimizadas, todo minuto ali pode ser valioso para a sua empresa. Então, nós temos algumas estratégias para poder lidar com esse cache. Temos a default, que é essa padrão, o local. Nós especificamos
+
+6
+00:02:21.060 --> 00:02:41.960
+um lugar ali no file system que vai ficar, pode ser persistido e compartilhado entre máquinas, o registry que seria o seu próprio registry, pode ser o docker hub, pode ser um registry privado seu, pode ser um registry numa cloud que você tenha, o cache ele vai ficar lá no registry junto com as imagens que você tem.
+
+7
+00:02:43.570 --> 00:03:00.190
+tem o inline que ele é mesclado juntamente com o artefato da imagem então quando você guarda a imagem em algum lugar fica lá embutida o cache quando você baixa essa imagem o cache já vem junto com ela
+
+8
+00:03:01.100 --> 00:03:29.840
+tem uma situação bem legal para poder usar o inline. E tem o GHA, que é o GitHub Actions Cache. Pode ser usado ali com as GitHub Actions. E é bem legal aqui porque você já tem esse gerenciamento ali, é muito rápido. A latência é menor também para poder fazer a produção desse cache. Quando nós fazemos o comando docker build ou docker build x, nós vamos ter que passar essas duas opções.
+
+9
+00:03:32.290 --> 00:03:46.530
+O "--cache-from", que eu quero dizer de onde que eu vou buscar o cache. Aí coloca igual a type e depois escolhe qual é um desses tipos aqui. E o "--cache-to", que é pra onde que ele vai.
+
+10
+00:03:48.010 --> 00:04:04.430
+Então eu posso estar pegando do filesystem e querer mandar para o registry. Isso aqui pode ser totalmente híbrido, mas normalmente vai acabar sendo igual. Eu vou pegar o cache do registry e vou mandar para o registry.
+
+11
+00:04:05.930 --> 00:04:28.610
+ou eu vou pegar o cache do sistema lá do GitHub Actions e vou continuar mandando para que ele faça esse gerenciamento também nessas opções aqui tem outras variáveis podem ser passadas depois do tipo que é colocado e então é assim que é feito então todo aquele cache produzido ali pela imagem
+
+12
+00:04:28.730 --> 00:04:53.790
+não somente aquele cache que foi usado com o mount cache que nós vimos na última aula, vai para esse lugar. Vamos para a prática. Eu vou utilizar a mesma imagem que nós utilizamos nas últimas aulas, a imagem node que está usando o mount bind e o mount cache. Inclusive, até para poder gerar mais uma camada de cache, eu vou fazer aqui um run apt
+
+13
+00:04:55.430 --> 00:05:21.990
+update mais o apt install no git só. É, tá bom essa linha que a IA colocou, ela está até removendo aqui as listas do apt pra poder reduzir o tamanho, certo? Então nós vamos fazer um docker build x build a tag test e aqui eu poderia passar o cache from
+
+14
+00:05:23.410 --> 00:05:53.340
+Aí ficaria assim, cache from igual a type igual a local. Nós vamos começar pelo local que nós vamos ver esse cache direto no filesystem. Então eu coloco vírgula, destino, aí eu tenho que colocar uma pasta, ele cria essa pasta, não precisa criar antes. Se eu colocar já logo nessa primeira execução com isso aqui, não tem problema, ele não vai dar erro, mas não vai ter cache nessa pasta.
+
+15
+00:05:54.640 --> 00:06:23.060
+Então, como ele vai se basear nessa configuração, ele vai produzir a imagem do zero. E aqui eu só quero reaproveitar o cache que ele já tem no sistema de build, que ele já criou anteriormente, que nós fizemos nas últimas aulas. Então, se eu fizer, apenas no momento, o cache true do atype igual a local, virgula, dest, igual a build,
+
+16
+00:06:24.110 --> 00:06:53.030
+xcache vamos ver o resultado ele vai executar aqui a linha do install e aí nós fizemos essa mudança aqui nós vamos reaproveitar o cache mais uma vez a instalação foi bem rápida
+
+17
+00:06:56.270 --> 00:07:15.040
+Pronto. Então, o que é esse cache no final das contas? É a mesma estrutura de uma imagem ou uma pequena parte de uma imagem convencional Nós temos um index.json
+
+18
+00:07:15.440 --> 00:07:41.710
+que aponta para o manifesto é que vários blobs alguns deles vão ser json mas nós temos todas as camadas aqui é que estão compressadas se eu quiser fazer o comando tar ali para ver o que tem em cada uma delas. Afinal das contas é isso aqui então a partir de agora se eu acrescentar
+
+19
+00:07:44.630 --> 00:08:10.220
+"--cache-from", na verdade é a mesma coisa disso aqui. Por isso que não tem uma regra necessariamente como você vai fazer os dois. Inclusive dá pra adicionar vários tools e vários froms. Eu estou pegando o cache que está no build.xcache
+
+20
+00:08:11.350 --> 00:08:39.760
+E eu vou mandar pra ele de novo, então ele sobrescreve tudo. Obviamente aqui a execução vai ser muito rápida, né? E o que eu errei exatamente? Aqui na verdade é porque o from não é dest, é source. Ok. Então nós vemos aqui que ele reaproveitou as camadas novamente.
+
+21
+00:08:40.680 --> 00:08:51.140
+então não tem problema se eu falar agora eu vou exportar com registry você pode estar querendo fazer uma mudança aí os parâmetros aqui vão ser diferentes
+
+22
+00:08:53.080 --> 00:09:21.230
+mas é sempre nessa pegada. Vamos usar agora o tipo registry. Então, aqui agora a coisa fica mais séria porque nós vamos trabalhar com os nomes oficiais. Vou usar o docker-web como referência. Então, vou colocar aqui a minha tag test-latest. Então, aqui vem registry. Na verdade, aqui eu posso manter o local
+
+23
+00:09:22.040 --> 00:09:47.300
+e o tool eu vou mandar como registrar apenas que eu estou usando essa manha aqui de reaproveitar o cache mas agora aqui vai ser ref ao invés de dest então vou colocar assim ref vai ser argentina luis barra teste dois pontos nós podemos colocar algo como um
+
+24
+00:09:48.920 --> 00:10:12.410
+Build, Cache, Build-Cache, alguma coisa assim. Pronto. Isso aqui já é mais que suficiente. E aí quando eu estou fazendo isso aqui, ele vai gerar a imagem e nós já vamos fazer o push.
+
+25
+00:10:17.100 --> 00:10:42.770
+Ele está gerando esse cache e a ideia é que ele já suba para o registry. Agora é a paciência de conectar com o Docker Hub e ele aceitar. Apesar que o Sbink vai ser um pouquinho grande. Porque até adicionamos o git e tem uma nodemods, então a imagem vai ter um tamanho considerável. Pronto, ele terminou de fazer o push.
+
+26
+00:10:43.170 --> 00:11:10.370
+é importante esse push, porque no momento que eu estou fazendo esse build ele tem que fazer o push do cache pelo menos porque senão eu perco tá esse cache ele não fica armazenado aqui apesar da gente estar colocando ali como uma imagem nós não temos aqui a tag build cache sendo armazenado então ele tem que ser enviado logo agora
+
+27
+00:11:11.520 --> 00:11:37.560
+então aqui está o build cache, diferente de uma imagem convencional em que ele vai mostrar que o tipo é imagem como essa que nós tínhamos feito em aulas anteriores o build cache ele vai ser apenas um artifact e nem vai ter opções para poder ver ali um pouco do docker file da estrutura da imagem tem apenas o digress dela e pronto então
+
+28
+00:11:38.300 --> 00:12:02.530
+Agora é interessante porque no momento que eu quiser fazer os próximos builds, eu faço aqui um registry e coloco a referência da mesma forma. O registry tem essa vantagem de você já delegar essa responsabilidade ao registry de fazer o armazenamento do cache. Você pode puxar de qualquer lugar.
+
+29
+00:12:03.750 --> 00:12:29.100
+A questão está no custo dele e também na latência de acordo com a máquina de onde você está produzindo isso. Pode ser às vezes que você esteja... Vou dar um exemplo. Você está no GitHub, actions ali montando o seu artefato e você quer usar o registro como docker hub. Obviamente vai ter uma latência porque nós temos
+
+30
+00:12:29.640 --> 00:12:55.290
+duas plataformas diferentes que vão se comunicar. Então, às vezes, você pode usar aqui um outro registry, que seja o GitHub Packages, que é o registry da GitHub, ou pode, às vezes, usar outro por questão de custo também, não só a latência influi, mas com o registry já fica totalmente sob controle autogerenciado. Se você fizer um local,
+
+31
+00:12:55.780 --> 00:13:22.780
+fica no seu próprio filesystem, você vai ter que gerenciar isso ou talvez colocar num bucket ou num storage para que sempre esteja disponível através dos seus builds. Então nós temos que entender essas vantagens e desvantagens. E o último tipo que nós vamos ver vai ser o inline, porque o do GitHub Action nós vamos rodar depois. O inline fica mesclado com a própria imagem produzida.
+
+32
+00:13:22.780 --> 00:13:50.500
+Aí nós podemos pensar assim, mas até o momento o local e o registry, até mesmo o do GitHub Action, sem a gente ver o exemplo, eles vão separar o cache da imagem. Por que eu iria querer mesclá-lo? Tem um dos motivos que são muito fortes para poder fazer isso, é justamente quando você tem uma imagem base. Vamos supor que
+
+33
+00:13:53.810 --> 00:14:19.490
+Eu tenho aqui um dockerfile de dev e um dockerfile de prod. Porque a ideia do docker é sempre fazer com que os ambientes fiquem aproximados, ou pelo menos é uma boa prática. Então essa imagem aqui seria a imagem base, a iDev.
+
+34
+00:14:19.610 --> 00:14:38.850
+Eu vou me basear na imagem base e proj também eu vou me basear na imagem base. Então vamos supor que seja aqui um from argentinaluis barra teste dois pontos base. Isso aqui é muito comum. Então eu posso montar tudo que eu quiser aqui de produção.
+
+35
+00:14:39.570 --> 00:15:04.380
+mas tem que usar essa imagem. Mesma coisa para Dev cada um vai ter as suas necessidades específicas também mas vão apontar sempre para o mesmo ambiente. Isso aqui é muito bom. E aí nessa imagem base nós vamos ter aqui essa série de instruções e tudo mais. Imaginando um cenário que eu vou fazer um BuildXBuild
+
+36
+00:15:09.360 --> 00:15:35.730
+da minha imagem, test, dois pontos dev, por exemplo, é o que eu quero utilizar. Primeiro vamos montar aqui a do base com essa opção. Então vou passar aqui, menos, menos, cache, show, type, dois pontos inline, não precisa passar mais nada.
+
+37
+00:15:37.570 --> 00:16:00.740
+E agora, na verdade eu preciso passar que o dockerfile é o base, senão ele não vai conseguir identificar. Então deixa ele fazer aqui a montagem. Pronto. Se eu quiser ver o que está dentro dessa imagem, nós podemos pegar aqui aquele mesmo comando que nós tínhamos feito anteriormente.
+
+38
+00:16:01.370 --> 00:16:24.220
+Vou criar aqui um test-tar apontando pra imagem que ele vai salvar a nossa imagem no .tar e vou fazer um tar-xf em test-tar apontando pra um barra imagem aqui, tem que criar na verdade assim
+
+39
+00:16:25.650 --> 00:16:51.540
+e depois eu faço aqui. Beleza. Aí na pasta image nós teremos uma estrutura parecida com o que nós já vimos numa imagem. Olha só, tem o ci layout, o manifest.json, index.json e a pasta de blobs com os chars256 que são os layers. Nós podemos pesquisar aqui nessa pasta com a palavrinha mob
+
+40
+00:16:52.410 --> 00:17:11.400
+então vai ter um arquivo, eu vou mudar esse arquivo para json que ele identificou aqui o primeiro mobbuildkit-cache-v0, aqui nós teremos um base64 com o cache, se eu quiser verificar
+
+41
+00:17:15.160 --> 00:17:36.320
+Isso eu posso fazer um echo, colocando todo o conteúdo do arquivo, depois pipe, mais base64, decode. Eu não vou colocar aqui porque o cache é um pouco grande e vai demorar para ser mostrado. Mas é o cache que está embutido dentro da imagem.
+
+42
+00:17:39.210 --> 00:18:07.360
+Então, voltando para essa questão desse caso de uso que nós estamos vendo aqui, por que o inline seria importante? Vamos imaginar que nós queremos fazer aqui um build x build menos p. Vou colocar argentina-luiz-teste, dois pontos, base. E aí eu vou usar aqui o menos menos cache to, igual a type, igual a inline.
+
+43
+00:18:10.750 --> 00:18:40.310
+vai que mudou alguma coisa aqui no package json então nós temos que fazer o build novamente na base porque ela que está executando essa parte aqui do npm se eu não tiver o cache na imagem, na própria imagem, eu vou ter que pegar de algum outro lugar se eu apenas estiver baixado essa imagem de forma convencional e o cache não estiver nela ele vai executar
+
+44
+00:18:40.580 --> 00:19:03.750
+tudo isso aqui e principalmente o npmci do zero sem aproveitar nada então poderia colocar esse cache no lugar externo para poder aproveitar o cache from mas é o ponto aqui pode não valer a pena a imagem base só vai ser uma
+
+45
+00:19:04.710 --> 00:19:34.360
+Mesmo que ela vai inflar um pouco mais a imagem, a conveniência é que vai servir não só ao ambiente de produção também, mas ao ambiente de dev, porque... Imagina que eu estou fazendo aqui essa execução, eu posso colocar aqui... Cache from type igual a registry, virgula ref argentinaluis, barra test, dois pontos base, como referência. Eu posso ter essa imagem local, mas é bom colocar isso aqui pra...
+
+46
+00:19:35.160 --> 00:19:59.070
+oficializar que eu quero pegar dela, a imagem já vai estar local. Também vai que alguém acabou de subir uma atualização nesse base, então eu já acabo pegando também e uso o cache como um todo. Pronto, então, ao fazer isso aqui, vou colocar para a pasta de cache. Não coloquei, foi o arquivo, né?
+
+47
+00:20:02.800 --> 00:20:30.660
+Então aqui, daria "-f dockerfile.base". Pronto. Aí ele vai aproveitar aqui o cache. Aí ele deu até um erro aqui pra poder fazer o import dessa imagem, porque essa imagem
+
+48
+00:20:30.790 --> 00:20:56.750
+Ela não existe lá no meu registro. Mas não tem problema, ele acabou gerando aqui a imagem base pra mim. Posso fazer um Image.js. Ela vai constar aqui, como base, ela tem os seus 332 MB. E aqui o cache seria bem relevante. Então, pensando no ambiente que você vai construir o seu artefato em produção, seria interessante primeiro a montagem da imagem base.
+
+49
+00:20:58.670 --> 00:21:23.900
+Depois a montagem da nova imagem de produção. Então quando você fizer lá o seu docker, build, ex-build, etc, etc, etc. Você vai fazer o pull da imagem já com o cache, o que vai fazer com que seja muito rápido.
+
+50
+00:21:28.100 --> 00:21:41.530
+Porque aqui também nós vamos acabar produzindo o novo artefato Bayesian Precaução e subir de volta no registry Então já fica lá, aí vai ajudar
+
+51
+00:21:41.800 --> 00:22:11.710
+ou ambiente local, porque se eles precisarem refazer tudo do zero vai ser bom. E aqui sempre garante que eu tenho o base oficial gerado ali no meu processo também. Pode ser que esse inline seja interessante que você tenha ambientes mais limitados e aí você não vai administrar esse cache de forma separada, ele já pode ficar dentro da imagem. Então, o ponto é justamente entender essas variações
+
+52
+00:22:14.300 --> 00:22:23.430
+para escolher o tipo de administração do cache, de onde ele vai ser armazenado, de onde nós vamos pegar de forma mais adequada ao problema.
+

@@ -1,0 +1,702 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:03.540
+Pessoal, nós vamos alterar agora o nosso código para utilizar uma
+
+2
+00:00:03.540 --> 00:00:06.460
+abordagem de lock otimista ao invés de lock pessimista.
+
+3
+00:00:06.540 --> 00:00:08.900
+O nosso primeiro passo é remover esse for update.
+
+4
+00:00:09.180 --> 00:00:11.920
+Nós não queremos mais bloquear esses registros.
+
+5
+00:00:12.180 --> 00:00:15.020
+Agora, nós temos que trabalhar na nossa entidade,
+
+6
+00:00:15.020 --> 00:00:18.280
+porque nós teremos aqui um campo de versão.
+
+7
+00:00:18.500 --> 00:00:24.040
+Então, nós vamos ter aqui um int version, um get público e um set privado.
+
+8
+00:00:24.570 --> 00:00:27.230
+Bom, esse version, ele poderia ser aqui de um outro tipo,
+
+9
+00:00:27.250 --> 00:00:31.350
+poderíamos utilizar um campo de timestamp com a data de última atualização,
+
+10
+00:00:31.570 --> 00:00:34.530
+ou poderia ser ali um array de bytes,
+
+11
+00:00:34.670 --> 00:00:39.510
+então tem banco de dados que às vezes trabalham melhor com um array binário, mas enfim,
+
+12
+00:00:39.610 --> 00:00:43.330
+aqui nesse exemplo nós utilizaremos um campo do tipo inteiro
+
+13
+00:00:43.330 --> 00:00:46.570
+e a cada atualização nós incrementamos a versão.
+
+14
+00:00:46.850 --> 00:00:51.550
+Então, logicamente, nós iríamos aqui, por exemplo, no método reserveRuns,
+
+15
+00:00:52.060 --> 00:00:54.100
+que altera esse campo aqui, totalReserved,
+
+16
+00:00:54.400 --> 00:00:58.460
+nós iríamos então logo em seguida alterar a versão. Porém,
+
+17
+00:00:58.460 --> 00:01:02.200
+precisaríamos também alterar a versão para o releaseRuns.
+
+18
+00:01:02.620 --> 00:01:07.300
+Aqui no canReserved nós não precisamos, já que não há alteração de estado,
+
+19
+00:01:07.340 --> 00:01:11.100
+porém observe que para cada método que faz qualquer alteração,
+
+20
+00:01:11.200 --> 00:01:15.560
+nós precisamos de colocar de forma explícita esse version++.
+
+21
+00:01:15.840 --> 00:01:19.580
+Isso é um problema, porque nós podemos esquecer, nós podemos alterar aqui o método
+
+22
+00:01:20.120 --> 00:01:25.380
+adicionar aqui um if que faz um return antes de chamar o version++, enfim,
+
+23
+00:01:25.480 --> 00:01:29.640
+nós podemos nos esquecer de alterar a versão e esse é um
+
+24
+00:01:29.640 --> 00:01:32.220
+problema que às vezes nós vamos pegar somente em produção,
+
+25
+00:01:32.420 --> 00:01:38.060
+já que geralmente nós não temos testes para verificar concorrência. O ideal é que sim,
+
+26
+00:01:38.120 --> 00:01:41.760
+que nós tenhamos esses testes, porém nem sempre é o que acontece.
+
+27
+00:01:42.360 --> 00:01:44.880
+Então, nós precisamos encontrar um lugar
+
+28
+00:01:45.400 --> 00:01:48.640
+onde a gente consiga fazer isso de uma forma genérica e
+
+29
+00:01:48.640 --> 00:01:51.880
+para todas as entidades que possuem o campo de versão.
+
+30
+00:01:52.540 --> 00:01:56.000
+Bom, nós podemos trabalhar então com o nosso Unit of Work. Novamente,
+
+31
+00:01:56.080 --> 00:02:01.900
+o lugar ideal para isso é o Unit of Work. Então vamos aqui remover esse version++.
+
+32
+00:02:02.980 --> 00:02:07.140
+Antes, vamos executar os testes, tá? Eu vou comentar aqui o version,
+
+33
+00:02:07.280 --> 00:02:11.880
+só para que vocês vejam que ao remover aquele forUpdate,
+
+34
+00:02:12.120 --> 00:02:13.840
+agora o nosso teste aqui de...
+
+35
+00:02:14.420 --> 00:02:17.920
+várias requisições concorrentes, vai falhar. Então,
+
+36
+00:02:18.000 --> 00:02:22.040
+vamos aguardar aqui que o teste seja executado. E beleza,
+
+37
+00:02:22.100 --> 00:02:24.240
+foi executado aqui e observem que o teste falhou.
+
+38
+00:02:24.420 --> 00:02:27.380
+Então, ok. Vamos adicionar de novo a versão.
+
+39
+00:02:27.800 --> 00:02:30.160
+Nós iremos agora, para facilitar,
+
+40
+00:02:30.180 --> 00:02:34.440
+para que a gente consiga capturar essa entidade lá no nosso Unit of Work,
+
+41
+00:02:34.620 --> 00:02:36.700
+nós iremos criar uma interface.
+
+42
+00:02:36.960 --> 00:02:41.480
+Uma interface aqui dentro desse projeto compartilhado. Opa, deixou.
+
+43
+00:02:42.130 --> 00:02:44.910
+Tentar criar aqui, vamos adicionar essa interface,
+
+44
+00:02:45.110 --> 00:02:48.110
+que será uma interface que eu vou chamar de IVersion.
+
+45
+00:02:49.100 --> 00:02:53.180
+E aqui nós teremos somente um campo inteiro, version, com um get.
+
+46
+00:02:53.440 --> 00:02:55.180
+E agora o nosso tipo de inventário,
+
+47
+00:02:55.300 --> 00:02:58.840
+ele é também um IVersion, ele implementa o IVersion,
+
+48
+00:02:58.960 --> 00:03:00.780
+e nós não temos aqui erro,
+
+49
+00:03:00.820 --> 00:03:04.740
+porque nós já implementamos, na verdade, essa interface, tá?
+
+50
+00:03:05.040 --> 00:03:08.140
+Então agora nós vamos navegar até o nosso Unit of Work.
+
+51
+00:03:08.400 --> 00:03:10.980
+Beleza? E nós precisamos agora capturar...
+
+52
+00:03:11.490 --> 00:03:14.010
+Quais foram as entidades que implementam aquela interface
+
+53
+00:03:14.010 --> 00:03:17.790
+e que estão num estado de modificado,
+
+54
+00:03:17.810 --> 00:03:21.170
+ou seja, que foram modificadas. Então, deixa eu pegar aqui o
+
+55
+00:03:21.710 --> 00:03:26.090
+código que eu já havia até deixado aqui preparado para nós,
+
+56
+00:03:26.150 --> 00:03:30.330
+para nós não perdermos tempo. Então, observe que nós acessamos o Change Tracker,
+
+57
+00:03:30.470 --> 00:03:34.650
+nós percorremos aqui todas as entidades que elas são do
+
+58
+00:03:34.650 --> 00:03:40.190
+tipo IVersion e quando elas estiverem no estado de modificado.
+
+59
+00:03:40.550 --> 00:03:42.510
+Então, beleza, é isso que nós precisamos para capturar.
+
+60
+00:03:42.610 --> 00:03:46.610
+E agora basta nós iterarmos sobre essas entidades aqui,
+
+61
+00:03:46.690 --> 00:03:48.590
+alterando a versão atual.
+
+62
+00:03:48.910 --> 00:03:52.270
+Então, nós acessamos aqui essa propriedade Version e o
+
+63
+00:03:52.270 --> 00:03:56.770
+nosso current value agora será a entidade Version mais um.
+
+64
+00:03:56.910 --> 00:04:00.190
+Então, nós estamos incrementando somente aqui e nós não precisamos
+
+65
+00:04:00.190 --> 00:04:03.970
+mudar ou trabalhar com essa versão em nenhum outro lugar.
+
+66
+00:04:03.990 --> 00:04:09.050
+Agora basta nós implementarmos esse IVersion nas nossas entidades quando necessário.
+
+67
+00:04:09.740 --> 00:04:15.180
+E, bom, basicamente é isso. Porém, como nós estamos trabalhando com um ORM,
+
+68
+00:04:15.180 --> 00:04:20.280
+nós precisamos mapear esse campo de versão e informar para o ORM
+
+69
+00:04:20.280 --> 00:04:25.640
+que aquele campo é um campo que serve para nós verificarmos esses conflitos,
+
+70
+00:04:25.720 --> 00:04:28.720
+verificarmos esses problemas de concorrência.
+
+71
+00:04:29.380 --> 00:04:31.920
+Aqui no Entity Framework nós fazemos da seguinte forma,
+
+72
+00:04:32.060 --> 00:04:35.100
+nós vamos acessar aqui o mapeamento do One Type Inventory,
+
+73
+00:04:35.180 --> 00:04:39.600
+onde nós mapeamos todas as propriedades para um campo específico e
+
+74
+00:04:39.600 --> 00:04:41.900
+dizemos também se o campo é obrigatório ou não.
+
+75
+00:04:42.420 --> 00:04:45.640
+Bom, agora nós vamos ter aqui o mapeamento de Version,
+
+76
+00:04:45.800 --> 00:04:49.340
+simples, aqui a coluna será Version,
+
+77
+00:04:49.560 --> 00:04:54.920
+porém agora nós iremos informar que esse carinha aqui é um Concurrency Token.
+
+78
+00:04:55.490 --> 00:04:59.590
+E aí o próprio Entity Framework já faz a mágica aqui para nós.
+
+79
+00:05:00.170 --> 00:05:03.830
+Então, vamos lá. Nós precisamos criar uma migração.
+
+80
+00:05:03.830 --> 00:05:05.410
+Eu estou trabalhando aqui com migração.
+
+81
+00:05:05.630 --> 00:05:10.650
+Então, nós precisamos aqui informar ao nosso Migrations
+
+82
+00:05:10.650 --> 00:05:13.890
+que houve uma alteração aqui no nosso modelo.
+
+83
+00:05:13.970 --> 00:05:15.450
+Então, eu vou acessar aqui o terminal.
+
+84
+00:05:16.290 --> 00:05:18.930
+Beleza. E eu vou rodar aqui o comando.
+
+85
+00:05:20.060 --> 00:05:24.540
+EF, de Entity Framework, Migrations, Add, e aqui eu passo um nome qualquer,
+
+86
+00:05:24.620 --> 00:05:27.820
+que eu estou chamando aqui de Role Version, e passo aqui qual é o projeto,
+
+87
+00:05:27.840 --> 00:05:31.660
+onde está o meu mapeamento, e qual é o startup. Então,
+
+88
+00:05:31.700 --> 00:05:34.520
+vamos executar aqui para verificar se vai funcionar ou não.
+
+89
+00:05:35.160 --> 00:05:41.040
+Migração criada, nós podemos verificar isso acessando aqui a pasta Migrations,
+
+90
+00:05:41.060 --> 00:05:43.160
+observe que nós temos aqui o Role Version,
+
+91
+00:05:43.280 --> 00:05:45.960
+e ele já identificou que nós adicionamos a coluna Version.
+
+92
+00:05:46.400 --> 00:05:52.260
+Na tabela OneTypeInventory do tipo integer, e ele também gera aqui o script de down,
+
+93
+00:05:52.360 --> 00:05:55.620
+para quando nós precisarmos fazer o rollback. Então, tudo certo.
+
+94
+00:05:56.440 --> 00:06:01.340
+Observe que nós já executamos as migrações nos nossos testes,
+
+95
+00:06:01.340 --> 00:06:04.480
+então aqui quando nós começamos a rodar os testes,
+
+96
+00:06:04.480 --> 00:06:06.000
+nós já executamos essas migrações,
+
+97
+00:06:06.160 --> 00:06:07.560
+então nós garantimos que o nosso teste será
+
+98
+00:06:07.560 --> 00:06:10.180
+executado com um banco de dados atualizado.
+
+99
+00:06:10.700 --> 00:06:14.220
+Agora é o seguinte, aqui o nosso Unit of Work,
+
+100
+00:06:14.740 --> 00:06:18.340
+quando houver qualquer problema de versionamento, quando houver um conflito.
+
+101
+00:06:18.420 --> 00:06:22.780
+Nós teremos um erro ao comitar as nossas transações. Então,
+
+102
+00:06:22.820 --> 00:06:24.860
+eu gostaria de capturar esse erro, tá? Então,
+
+103
+00:06:24.900 --> 00:06:28.300
+eu vou colocar aqui tudo dentro desse try, vou ter aqui um catch,
+
+104
+00:06:28.500 --> 00:06:33.260
+e o catch é de DbUpdateConcurrencyException. Então,
+
+105
+00:06:33.360 --> 00:06:36.780
+o próprio Entity Framework já identifica esse tipo de
+
+106
+00:06:36.780 --> 00:06:39.880
+erro e já lança essa exceção específica.
+
+107
+00:06:40.020 --> 00:06:43.280
+E aqui dentro do finally, né, pra garantir que nós sempre vamos executar,
+
+108
+00:06:43.320 --> 00:06:45.390
+nós vamos chamar o Dispose.
+
+109
+00:06:46.010 --> 00:06:50.530
+E aqui eu gostaria de lançar uma exceção que fosse uma exceção mais genérica.
+
+110
+00:06:50.690 --> 00:06:54.890
+Eu não posso lançar esse DbUpdateConcurrencyException e tratar ele nas
+
+111
+00:06:54.890 --> 00:06:58.930
+camadas superiores porque ele é algo bem específico do Entity Framework.
+
+112
+00:06:59.210 --> 00:07:02.970
+Então aqui dentro de SharedApplication nós temos
+
+113
+00:07:02.970 --> 00:07:05.370
+algumas exceções que são utilizadas, na verdade só uma,
+
+114
+00:07:05.430 --> 00:07:10.890
+O NotFoundException, e eu vou adicionar uma nova exceção que é o ConflictException.
+
+115
+00:07:12.630 --> 00:07:14.510
+Beleza? Aqui nós precisamos de
+
+116
+00:07:15.030 --> 00:07:19.570
+receber uma mensagem, qualquer, um message e também um inner exception, tá?
+
+117
+00:07:19.610 --> 00:07:24.350
+Então eu vou colocar aqui Exception e vou colocar aqui um inner exception.
+
+118
+00:07:24.670 --> 00:07:28.130
+Aqui não é ApplicationException, porém somente Exception.
+
+119
+00:07:29.060 --> 00:07:31.700
+Beleza, aqui eu não vou colocar o valor default de novo.
+
+120
+00:07:31.960 --> 00:07:36.120
+Ok, temos a nossa exceção customizada. Agora,
+
+121
+00:07:36.180 --> 00:07:39.160
+quando nós tivermos então esse DbUpdateConcurrencyException,
+
+122
+00:07:39.500 --> 00:07:43.840
+nós vamos simplesmente lançar, né, um new
+
+123
+00:07:45.010 --> 00:07:50.010
+ConflictException. Nós acabamos de criar. Beleza. Passando também a inner exception.
+
+124
+00:07:50.390 --> 00:07:53.490
+Vou deixar essa mensagem de erro sugerida pelo Copilot.
+
+125
+00:07:53.930 --> 00:07:59.050
+E agora o interessante é o seguinte. É que aqui no nosso GlobalExceptionHandler,
+
+126
+00:07:59.310 --> 00:08:05.130
+que é um filtro que nós colocamos. Para qualquer requisição que nós recebermos,
+
+127
+00:08:05.290 --> 00:08:11.070
+ele verifica se houve uma exceção no tratamento daquela requisição.
+
+128
+00:08:11.190 --> 00:08:13.710
+E de acordo com a exceção ele lança uma,
+
+129
+00:08:14.490 --> 00:08:17.710
+ele retorna um status code correspondente. Então aqui no caso,
+
+130
+00:08:17.770 --> 00:08:20.890
+para NotFound, sempre que nós recebermos esse NotFound,
+
+131
+00:08:21.030 --> 00:08:22.530
+a nossa aplicação lançar NotFound,
+
+132
+00:08:22.710 --> 00:08:26.250
+nós sabemos que a nossa API deve retornar um 404.
+
+133
+00:08:26.610 --> 00:08:32.430
+E a mesma coisa para o ConflictException, só que agora não é 404.
+
+134
+00:08:32.510 --> 00:08:38.250
+Na verdade, nós vamos retornar aqui um 409, que é o status code apropriado.
+
+135
+00:08:39.430 --> 00:08:44.250
+Então, 409, Conflict. Beleza? Então o que nós fizemos aqui agora foi simplesmente
+
+136
+00:08:45.120 --> 00:08:49.120
+capturar o erro que o Entity Framework lança, em caso de conflito,
+
+137
+00:08:49.140 --> 00:08:52.660
+e lançar uma nova exceção, uma exceção mais genérica,
+
+138
+00:08:52.760 --> 00:08:56.860
+acessível aqui pela nossa API, chamada ConflictException.
+
+139
+00:08:56.920 --> 00:08:58.860
+E quando nós lançarmos essa exceção,
+
+140
+00:08:58.860 --> 00:09:01.820
+nós sabemos que a API deve retornar 409.
+
+141
+00:09:02.840 --> 00:09:04.060
+E bom, acho que é isso.
+
+142
+00:09:04.120 --> 00:09:06.700
+Vamos executar aqui para verificar se nós esquecemos alguma
+
+143
+00:09:06.700 --> 00:09:10.400
+coisa ou se essa implementação aqui será suficiente.
+
+144
+00:09:11.160 --> 00:09:14.020
+Bom, pessoal, os nossos testes foram executados com sucesso, ou seja,
+
+145
+00:09:14.140 --> 00:09:17.820
+a nossa abordagem de lock otimista aqui funcionou corretamente.
+
+146
+00:09:18.060 --> 00:09:21.980
+Para não ficar somente nas minhas palavras, para nós vermos de fato o que acontece,
+
+147
+00:09:22.340 --> 00:09:25.300
+eu vou colocar um breakpoint aqui no SaveChanges,
+
+148
+00:09:25.420 --> 00:09:27.840
+beleza? Para nós capturarmos essa exceção. Porém,
+
+149
+00:09:27.840 --> 00:09:32.160
+eu vou executar aqui esse cenário que testa somente dados válidos,
+
+150
+00:09:32.200 --> 00:09:35.280
+que não testa essa parte de concorrência.
+
+151
+00:09:35.320 --> 00:09:40.440
+Só para nós verificarmos qual é a query de update gerada aqui pelo Entity Framework.
+
+152
+00:09:40.950 --> 00:09:44.090
+Então, vamos esperar aqui a execução cair no nosso breakpoint.
+
+153
+00:09:44.230 --> 00:09:46.010
+Beleza. Vamos acessar aqui o console.
+
+154
+00:09:46.050 --> 00:09:51.310
+Já temos aqui alguns selects. Deixa eu limpar aqui.
+
+155
+00:09:51.650 --> 00:09:54.890
+Clear buffer. Beleza. Vamos executar o SaveChanges.
+
+156
+00:09:55.840 --> 00:09:57.940
+Vamos executar aqui o commit.
+
+157
+00:09:58.540 --> 00:10:04.240
+E nós temos agora... Deu certo, né? Nós não temos a nossa exceção,
+
+158
+00:10:04.240 --> 00:10:09.460
+porque não foi o cenário de concorrência. Quando eu observo aqui no update...
+
+159
+00:10:09.980 --> 00:10:13.820
+update .type .inventory, que nós estamos também setando o version,
+
+160
+00:10:13.880 --> 00:10:17.380
+nós estamos atualizando o version aqui para o parâmetro 16 nesse caso,
+
+161
+00:10:17.500 --> 00:10:22.320
+e a nossa cláusula WHERE nós temos onde version é igual ao parâmetro 18.
+
+162
+00:10:22.680 --> 00:10:24.440
+Então o version está aqui no WHERE,
+
+163
+00:10:24.500 --> 00:10:27.080
+como eu mostrei para vocês, e ele está também aqui no SET.
+
+164
+00:10:27.340 --> 00:10:30.060
+Agora vamos verificar qual é o p16 aqui,
+
+165
+00:10:30.160 --> 00:10:33.160
+nós precisamos encontrar, esse log aqui não é muito interessante,
+
+166
+00:10:33.180 --> 00:10:35.120
+mas nós vamos encontrar, olha,
+
+167
+00:10:35.200 --> 00:10:39.740
+o p16 é igual a 1. E o p18 é igual a 0.
+
+168
+00:10:40.200 --> 00:10:42.840
+Então, o nosso registro estava na versão 0,
+
+169
+00:10:43.040 --> 00:10:46.180
+nós atualizamos e agora ele foi para a versão 1.
+
+170
+00:10:46.320 --> 00:10:49.480
+Se nós não encontrássemos nenhum registro na versão 0,
+
+171
+00:10:49.680 --> 00:10:53.160
+significa que o registro foi alterado e, portanto,
+
+172
+00:10:53.220 --> 00:10:55.100
+essa exceção que nós colocamos aqui,
+
+173
+00:10:55.560 --> 00:11:00.780
+DBUpdateConcurrencyException, seria lançada. Beleza? Então,
+
+174
+00:11:00.860 --> 00:11:05.660
+é assim que nós implementamos. O lock é otimista aqui utilizando o RM,
+
+175
+00:11:05.920 --> 00:11:09.620
+porém você pode implementar essas queries aqui manualmente.
+

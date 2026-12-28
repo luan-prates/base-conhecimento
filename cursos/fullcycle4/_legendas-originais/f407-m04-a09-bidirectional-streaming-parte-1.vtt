@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.800
+Bom pessoal, o último modelo de comunicação que o gRPC oferece é o streaming bidirecional,
+
+2
+00:00:05.200 --> 00:00:09.720
+que como o próprio nome sugere, é uma junção entre o server streaming e o client streaming.
+
+3
+00:00:10.160 --> 00:00:15.740
+E para nós exemplificarmos, nós criaremos um outro método que será uma variação desse primeiro método.
+
+4
+00:00:16.160 --> 00:00:27.860
+Então nós tínhamos aqui esse getStockPrice, que recebe o código de uma ação e retorna o preço para aquela ação. Agora nós teremos o GetStockPriceBidirectionalStream
+
+5
+00:00:27.860 --> 00:00:31.500
+que vai receber aqui um stream de StockRequest,
+
+6
+00:00:31.620 --> 00:00:34.880
+ou seja, nós podemos enviar vários códigos de ações
+
+7
+00:00:34.880 --> 00:00:37.940
+através do tempo e nós esperamos receber de volta
+
+8
+00:00:37.940 --> 00:00:41.800
+o preço de cada uma dessas ações através de um stream.
+
+9
+00:00:42.320 --> 00:00:44.740
+E nós iremos criar aqui um modelo de comunicação
+
+10
+00:00:44.740 --> 00:00:46.080
+do tipo de ping pong,
+
+11
+00:00:46.400 --> 00:00:53.820
+onde o cliente envia uma mensagem e o server já processa essa mensagem e retorna a resposta para essa mensagem.
+
+12
+00:00:54.580 --> 00:00:58.820
+Bom, nós iremos utilizar os conceitos que nós utilizamos para os outros dois modelos de comunicação,
+
+13
+00:00:59.400 --> 00:01:06.380
+portanto, eu sugiro que você pause essa aula e tente criar a implementação para esse método por conta própria,
+
+14
+00:01:06.460 --> 00:01:09.480
+porque realmente não vai ter nada de novo, certo?
+
+15
+00:01:10.000 --> 00:01:14.420
+Então, tente fazer aí, depois você volte para entender como eu fiz.
+
+16
+00:01:15.280 --> 00:01:15.860
+Vamos lá então.
+
+17
+00:01:16.300 --> 00:01:21.480
+Salvei aqui o arquivo .proto, agora eu vou fazer o build do nosso projeto, build solution.
+
+18
+00:01:22.380 --> 00:01:27.580
+Beleza, vamos aqui até o nosso service e vamos criar um override deste método.
+
+19
+00:01:27.580 --> 00:01:31.800
+Então public override, override.
+
+20
+00:01:31.900 --> 00:01:35.880
+Nós já temos aqui o método getStockPriceBidDirectionalStreaming,
+
+21
+00:01:36.360 --> 00:01:41.400
+onde nós iremos agora receber dois streams, um para leitura e um para escrita.
+
+22
+00:01:41.480 --> 00:01:44.840
+Nós temos o requestStream e o responseStream.
+
+23
+00:01:46.480 --> 00:01:53.760
+Então nós faremos o seguinte, nós vamos seguir a mesma lógica que desse request stream move next para nós lermos o nosso
+
+24
+00:01:53.760 --> 00:02:02.680
+stream beleza nós estamos passando aqui o cancellation token para que quando o cliente
+
+25
+00:02:02.680 --> 00:02:06.200
+solicite o cancelamento caso ele ele solicite, então a gente
+
+26
+00:02:06.200 --> 00:02:07.880
+pare de ler aqui esse stream
+
+27
+00:02:07.880 --> 00:02:09.900
+ou quando nós tivermos também o deadline
+
+28
+00:02:09.900 --> 00:02:12.280
+caso haja deadline para esse request.
+
+29
+00:02:12.820 --> 00:02:13.900
+Nós vamos colocar aqui um
+
+30
+00:02:13.900 --> 00:02:15.960
+assim e agora nós
+
+31
+00:02:15.960 --> 00:02:17.640
+iremos então escrever no nosso
+
+32
+00:02:17.640 --> 00:02:18.480
+responseStream.
+
+33
+00:02:19.120 --> 00:02:21.240
+responseStream.writeAsync
+
+34
+00:02:21.240 --> 00:02:23.960
+nós vamos chamar aqui o método getStockPrice
+
+35
+00:02:23.960 --> 00:02:28.180
+passando a mensagem atual, passando aqui o mesmo contexto,
+
+36
+00:02:28.360 --> 00:02:31.460
+e não podemos nos esquecer de colocar um await.
+
+37
+00:02:32.000 --> 00:02:32.460
+E era isso.
+
+38
+00:02:32.640 --> 00:02:36.060
+Então, o método mais simples que nós criamos até agora
+
+39
+00:02:36.060 --> 00:02:39.580
+é esse daqui onde nós juntamos client e server streaming.
+
+40
+00:02:40.180 --> 00:02:40.560
+E é isso.
+
+41
+00:02:40.700 --> 00:02:43.360
+Então, nós vamos testar agora para verificar se está funcionando.
+
+42
+00:02:43.980 --> 00:02:45.980
+Deixa eu executar aqui a aplicação.
+
+43
+00:02:47.500 --> 00:02:50.940
+Deixa eu navegar aqui até o post, mas na verdade eu já estava testando, né?
+
+44
+00:02:50.940 --> 00:02:54.540
+Eu criei uma implementação para teste, então você pode observar aqui que eu tenho já
+
+45
+00:02:54.540 --> 00:02:57.740
+esse GetStockPriceBidirectionalStream.
+
+46
+00:02:58.140 --> 00:03:02.600
+Mas só para garantir, vamos fazer um reload aqui do nosso arquivo .proto.
+
+47
+00:03:03.040 --> 00:03:08.100
+Vamos manter selecionado aqui o mesmo método, vamos voltar para message, eu vou limpar as mensagens
+
+48
+00:03:08.100 --> 00:03:11.980
+que eu tenho aqui no console e agora eu vou enviar aqui Petri3
+
+49
+00:03:11.980 --> 00:03:15.740
+então vamos dar um invoke, vamos enviar a primeira mensagem, send
+
+50
+00:03:15.740 --> 00:03:20.160
+e beleza, nós temos aqui o price do Petri3
+
+51
+00:03:20.160 --> 00:03:24.060
+recebido, podemos enviar agora Petri4, vamos enviar
+
+52
+00:03:24.060 --> 00:03:26.200
+e temos o price para o Petri4 também recebido, podemos enviar agora Petri 4, vamos enviar e temos o price para o Petri 4
+
+53
+00:03:26.200 --> 00:03:27.860
+também recebido e podemos
+
+54
+00:03:27.860 --> 00:03:29.780
+enviar aqui quantas ações nós
+
+55
+00:03:29.780 --> 00:03:31.860
+quisermos, realmente não há
+
+56
+00:03:31.860 --> 00:03:33.160
+o limite de quantas
+
+57
+00:03:33.160 --> 00:03:35.700
+mensagens nós podemos enviar
+
+58
+00:03:35.700 --> 00:03:37.800
+podemos testar e ao finalizar
+
+59
+00:03:37.800 --> 00:03:39.880
+nós damos um end streaming
+
+60
+00:03:39.880 --> 00:03:41.720
+aqui e a nossa chamada é
+
+61
+00:03:41.720 --> 00:03:43.880
+finalizada, podemos observar pelos logs
+
+62
+00:03:43.880 --> 00:03:45.980
+que de fato a consulta
+
+63
+00:03:45.980 --> 00:03:47.660
+está sendo realizada com sucesso.
+
+64
+00:03:48.260 --> 00:03:49.900
+Então é isso. Nós temos aqui
+
+65
+00:03:49.900 --> 00:03:52.200
+um stream para leitura
+
+66
+00:03:52.200 --> 00:03:53.720
+e um stream para
+
+67
+00:03:53.720 --> 00:03:55.940
+resposta. E agora nós iremos trabalhar
+
+68
+00:03:55.940 --> 00:03:58.200
+no client, porém isso na nossa próxima aula.
+
+69
+00:03:58.320 --> 00:03:58.780
+Vejo você lá.
+

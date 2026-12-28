@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Bom pessoal, não tem como nós falarmos sobre integridade de dados sem nós falarmos sobre transações.
+
+2
+00:00:05.680 --> 00:00:12.980
+Eu acredito que você já conheça o conceito de uma transação, principalmente caso você já tenha trabalhado com bancos de dados relacionais,
+
+3
+00:00:13.060 --> 00:00:19.300
+porque todos eles implementam transações, mas transações não são restritas a bancos de dados relacionais.
+
+4
+00:00:19.420 --> 00:00:26.260
+Nós podemos implementar transações em outros sistemas, outros sistemas podem suportar transações,
+
+5
+00:00:26.480 --> 00:00:30.560
+porém nós costumamos ver isso com mais frequência nos bancos de dados relacionais.
+
+6
+00:00:31.600 --> 00:00:35.860
+Nós temos quatro principais propriedades quando nós falamos em transações.
+
+7
+00:00:36.180 --> 00:00:44.100
+Essas propriedades são conhecidas por ACID, que é um acrônimo para Atomicidade, Consistência, Isolamento e Durabilidade.
+
+8
+00:00:44.100 --> 00:00:45.380
+para atomicidade, consistência, isolamento e durabilidade.
+
+9
+00:00:47.980 --> 00:00:48.060
+Bom, quando nós falamos que uma operação é atômica,
+
+10
+00:00:51.600 --> 00:00:54.640
+nós estamos dizendo que aquela operação ou ela acontece por completo ou ela não acontece, não existe meio termo.
+
+11
+00:00:55.200 --> 00:00:58.200
+Porque muitas vezes nós temos passos intermediários
+
+12
+00:00:58.200 --> 00:01:01.060
+para nós concluirmos uma certa operação.
+
+13
+00:01:01.540 --> 00:01:04.840
+Vamos pegar como exemplo o nosso use case de criação de pedido.
+
+14
+00:01:05.380 --> 00:01:11.400
+Nós temos ali primeiro a verificação do estoque, nós temos a inserção do meu pedido
+
+15
+00:01:11.400 --> 00:01:14.580
+ali na tabela de pedidos e nós temos também a atualização do estoque.
+
+16
+00:01:14.680 --> 00:01:21.340
+Então nós temos vários passos, porém eu não quero que esses passos eles aconteçam
+
+17
+00:01:21.340 --> 00:01:29.000
+somente metade deles e os demais não aconteçam. Eu preciso que todos eles aconteçam somente metade deles e os demais não aconteçam. Eu preciso que todos eles aconteçam ou então nenhum deles aconteça.
+
+18
+00:01:29.400 --> 00:01:34.800
+Ou seja, se eu insiro um pedido na tabela de pedidos, eu preciso atualizar o estoque.
+
+19
+00:01:35.220 --> 00:01:37.420
+Se eu não atualizo o estoque, eu tenho uma inconsistência.
+
+20
+00:01:37.900 --> 00:01:40.660
+Então, se eu tenho um problema no momento de atualizar o meu estoque,
+
+21
+00:01:40.660 --> 00:01:44.360
+eu preciso que aquilo que foi feito anteriormente seja desfeito.
+
+22
+00:01:48.780 --> 00:01:49.340
+Ou seja, o meu pedido precisa ser removido da tabela de pedidos.
+
+23
+00:01:55.140 --> 00:02:00.820
+Então, nós temos uma operação atômica quando todos os passos daquela operação são executados com sucesso ou então quando há um problema, eu tenho o rollback
+
+24
+00:02:00.820 --> 00:02:03.480
+dos passos que foram executados anteriormente.
+
+25
+00:02:03.860 --> 00:02:04.180
+Beleza?
+
+26
+00:02:04.600 --> 00:02:05.760
+Muito importante esse ponto aqui.
+
+27
+00:02:05.820 --> 00:02:08.700
+Nós veremos um problema que pode acontecer
+
+28
+00:02:08.700 --> 00:02:10.880
+quando nós não temos uma operação atômica.
+
+29
+00:02:11.020 --> 00:02:13.140
+Na próxima aula nós veremos isso na prática.
+
+30
+00:02:13.780 --> 00:02:15.900
+Agora nós temos também a consistência, muito importante.
+
+31
+00:02:16.580 --> 00:02:19.700
+Nós queremos garantir que os dados permaneçam válidos
+
+32
+00:02:19.700 --> 00:02:21.180
+depois das nossas transações.
+
+33
+00:02:21.180 --> 00:02:27.380
+Então, eu quero que o meu estoque não tenha nenhum item com valor negativo depois das minhas transações.
+
+34
+00:02:28.440 --> 00:02:32.320
+Então ter essas transações nos garante a consistência também dos dados.
+
+35
+00:02:32.320 --> 00:02:38.180
+Nós vimos ali na aula anterior que se nós não fazemos ali, por exemplo, o lock,
+
+36
+00:02:38.380 --> 00:02:44.360
+quando nós fazemos a leitura do nosso estoque, nós podemos ter esse problema de inconsistência,
+
+37
+00:02:44.980 --> 00:02:47.900
+onde nós vamos atualizar o nosso estoque com um valor negativo.
+
+38
+00:02:48.980 --> 00:02:53.460
+Bom, nós também temos aqui o conceito muito importante de isolamento,
+
+39
+00:02:54.100 --> 00:02:59.040
+que se refere à interferência entre transações, então vamos supor que a gente tenha ali
+
+40
+00:02:59.040 --> 00:03:02.280
+duas transações sendo executadas ao mesmo tempo.
+
+41
+00:03:02.720 --> 00:03:06.580
+Ambas as transações estão alterando, por exemplo, a tabela de estoque.
+
+42
+00:03:07.440 --> 00:03:12.000
+Bom, nós podemos colocar aqui um certo nível de isolamento para a nossa transação,
+
+43
+00:03:12.460 --> 00:03:15.000
+dizendo que nós queremos ler somente aquele que foi o comitado.
+
+44
+00:03:15.860 --> 00:03:19.960
+Então, mesmo que uma transação faça a atualização de um estoque,
+
+45
+00:03:20.560 --> 00:03:25.680
+as outras transações não verão essa atualização até que a primeira faça o commit.
+
+46
+00:03:26.480 --> 00:03:29.900
+As operações ou as alterações são visíveis somente após o commit.
+
+47
+00:03:30.340 --> 00:03:36.420
+Esse é um dos níveis de isolamento, mas nós poderíamos ter um nível de isolamento maior,
+
+48
+00:03:37.020 --> 00:03:43.660
+onde as operações de leitura de uma transação vão permanecer sempre consistentes.
+
+49
+00:03:43.660 --> 00:03:45.960
+Ou seja, eu sempre, quando fazer um select
+
+50
+00:03:45.960 --> 00:03:47.200
+em uma determinada tabela,
+
+51
+00:03:47.440 --> 00:03:48.820
+em um determinado registro,
+
+52
+00:03:49.220 --> 00:03:51.440
+eu sempre vou ler as mesmas informações,
+
+53
+00:03:51.980 --> 00:03:54.520
+mesmo que outra transação já tenha
+
+54
+00:03:54.520 --> 00:03:56.160
+feito alguma modificação.
+
+55
+00:03:56.700 --> 00:03:59.320
+Esse conceito é um conceito um pouco mais complexo
+
+56
+00:03:59.320 --> 00:04:01.280
+quando nós falamos em transações,
+
+57
+00:04:01.400 --> 00:04:03.780
+por isso eu recomendo que você dê uma procurada,
+
+58
+00:04:03.860 --> 00:04:05.840
+que você entenda um pouco mais sobre níveis de isolamento,
+
+59
+00:04:05.960 --> 00:04:08.620
+a forma como os bancos de dados implementam esses níveis de isolamento.
+
+60
+00:04:08.960 --> 00:04:13.420
+Aqui é só para que vocês tenham uma ideia, só para nós relembrarmos esse conceito.
+
+61
+00:04:14.040 --> 00:04:15.680
+E nós temos aqui por fim a durabilidade.
+
+62
+00:04:16.480 --> 00:04:19.740
+Quando nós falamos em durabilidade, nós queremos dizer que aquela informação
+
+63
+00:04:19.740 --> 00:04:22.680
+comitada, ela não será mais perdida.
+
+64
+00:04:25.200 --> 00:04:30.600
+Então se eu faço o commit de uma transação e o banco de dados me retorna que aquela informação foi comitada,
+
+65
+00:04:31.260 --> 00:04:33.940
+eu tenho certeza que se acontecer ali um problema
+
+66
+00:04:33.940 --> 00:04:36.860
+e o servidor, por algum motivo, cair,
+
+67
+00:04:37.500 --> 00:04:41.100
+acontecer uma queda de energia no data center,
+
+68
+00:04:41.880 --> 00:04:43.280
+seja lá o que for que aconteça,
+
+69
+00:04:43.400 --> 00:04:44.940
+quando o sistema for reiniciado,
+
+70
+00:04:52.180 --> 00:04:52.460
+aquela informação, aquela transação, ela está persistida, ela não foi perdida, tá?
+
+71
+00:05:00.480 --> 00:05:00.960
+Porque o commit garante que tudo foi salvo ali no sistema durável, tá? No mecanismo de storage durável.
+
+72
+00:05:05.980 --> 00:05:08.200
+Bom, além disso, além de transações, existem outros conceitos muito importantes quando nós falamos de integridade de dados. Por exemplo, a integridade
+
+73
+00:05:08.200 --> 00:05:10.060
+referencial. Quando
+
+74
+00:05:10.060 --> 00:05:12.180
+nós verificamos se o nosso
+
+75
+00:05:12.180 --> 00:05:14.020
+Customer existe na
+
+76
+00:05:14.020 --> 00:05:16.220
+nossa tabela de Customer, nós estamos
+
+77
+00:05:16.220 --> 00:05:18.120
+aqui garantindo a integridade
+
+78
+00:05:18.120 --> 00:05:20.280
+referencial. Isso daqui, novamente,
+
+79
+00:05:20.620 --> 00:05:22.120
+ele é implementado
+
+80
+00:05:22.120 --> 00:05:24.360
+pelos bancos de dados relacionais.
+
+81
+00:05:24.800 --> 00:05:29.080
+Bancos de dados NoSQL, geralmente eles não implementam esse tipo de integridade.
+
+82
+00:05:29.760 --> 00:05:34.560
+Então, nós temos aí a possibilidade de garantir que sempre que eu tiver um pedido,
+
+83
+00:05:34.840 --> 00:05:39.760
+esse pedido será relacionado a um customer que já existe no nosso banco de dados,
+
+84
+00:05:39.840 --> 00:05:40.640
+na tabela de customer.
+
+85
+00:05:41.180 --> 00:05:44.360
+Ou então a um produto que também já existe na tabela de produtos.
+
+86
+00:05:44.360 --> 00:05:46.180
+E quando eu tentar excluir
+
+87
+00:05:46.180 --> 00:05:48.220
+aquele cliente ou excluir um determinado
+
+88
+00:05:48.220 --> 00:05:50.480
+produto, haverá essa verificação.
+
+89
+00:05:50.580 --> 00:05:52.240
+Opa, se eu já tenho um pedido
+
+90
+00:05:52.240 --> 00:05:53.920
+que referencia esse cliente,
+
+91
+00:05:54.060 --> 00:05:56.440
+eu não posso, então, excluir esse cliente.
+
+92
+00:05:56.500 --> 00:05:58.280
+Eu não posso, então, excluir aquele determinado
+
+93
+00:05:58.280 --> 00:05:59.920
+produto, tá? Nós
+
+94
+00:05:59.920 --> 00:06:01.800
+fazemos essas validações, geralmente,
+
+95
+00:06:06.760 --> 00:06:11.100
+a nós fazemos essas validações geralmente a nível de aplicação. É necessário que a gente faça isso até para que a gente consiga retornar ali uma mensagem de erro apropriada quando nós ferimos essa integridade referencial.
+
+96
+00:06:11.680 --> 00:06:15.320
+Porém, em última instância, se nós deixarmos algo passar na nossa aplicação,
+
+97
+00:06:15.320 --> 00:06:18.720
+nós precisamos manter essa integridade a nível de banco de dados.
+
+98
+00:06:19.780 --> 00:06:23.140
+Nós temos também aqui o conceito de controle de concorrência,
+
+99
+00:06:23.280 --> 00:06:25.780
+que foi o que nós falamos na sessão anterior.
+
+100
+00:06:25.780 --> 00:06:35.460
+Então, controle de concorrência, tratativa de race condition, é também muito importante dentro desse conceito maior de integridade de dados.
+
+101
+00:06:35.700 --> 00:06:42.760
+Quando nós criamos um teste de concorrência, como eu já disse, nós também acabamos criando ali, muitas vezes, um teste de integridade de dados.
+
+102
+00:06:43.640 --> 00:06:46.280
+Nós temos aqui, por por fim consistência eventual.
+
+103
+00:06:46.560 --> 00:06:48.880
+E aqui as coisas já começam a se tornar bem mais complexas.
+
+104
+00:06:49.640 --> 00:06:54.100
+Porque agora eu estou falando de sincronização de informações
+
+105
+00:06:54.100 --> 00:06:57.920
+entre diferentes serviços, entre diferentes microserviços.
+
+106
+00:06:57.920 --> 00:07:01.200
+Então quando eu tenho uma arquitetura baseada em microserviços,
+
+107
+00:07:01.500 --> 00:07:04.280
+o que vai acontecer aqui é uma consistência eventual.
+
+108
+00:07:04.760 --> 00:07:09.560
+Eu não consigo ter uma consistência forte, assim como eu tenho dentro de um mesmo banco de dados,
+
+109
+00:07:09.920 --> 00:07:12.320
+porque as informações estão distribuídas.
+
+110
+00:07:12.660 --> 00:07:18.780
+A comunicação entre esses microserviços vai acontecer geralmente de forma assíncrona.
+
+111
+00:07:18.980 --> 00:07:24.500
+Então, esse daqui na verdade é um grande desafio quando nós trabalhamos com microserviços,
+
+112
+00:07:24.500 --> 00:07:26.240
+é alcançar a consistência,
+
+113
+00:07:26.320 --> 00:07:28.080
+porque muitas vezes nós vamos ter
+
+114
+00:07:28.080 --> 00:07:29.600
+uma transação do banco de dados
+
+115
+00:07:29.600 --> 00:07:32.300
+e nós, depois de concluída aquela transação,
+
+116
+00:07:32.400 --> 00:07:34.160
+nós precisamos emitir um determinado evento.
+
+117
+00:07:34.780 --> 00:07:36.200
+Então imagina que ao invés de nós
+
+118
+00:07:36.200 --> 00:07:38.300
+controlarmos o estoque naquele
+
+119
+00:07:38.300 --> 00:07:40.280
+microserviço de pedidos, a gente
+
+120
+00:07:40.280 --> 00:07:45.800
+tem o controle de estoques em outro microserviço. Então, ao invés de nós atualizarmos a tabela de estoque,
+
+121
+00:07:46.320 --> 00:07:50.340
+nós iríamos publicar um evento em um broker de mensageria,
+
+122
+00:07:50.620 --> 00:07:54.580
+sei lá, num Kafka, num Web Team Q, num SQS, seja lá onde for, tá?
+
+123
+00:07:55.200 --> 00:07:56.540
+Então, eu preciso garantir que,
+
+124
+00:07:57.480 --> 00:08:00.200
+após o commit da minha operação no banco de dados,
+
+125
+00:08:00.200 --> 00:08:02.680
+eu garanto que a mensagem seja publicada.
+
+126
+00:08:06.360 --> 00:08:06.500
+Então, eu não posso, por exemplo, publicar a mensagem e dar depois o commit.
+
+127
+00:08:09.800 --> 00:08:12.860
+Por quê? Porque às vezes pode acontecer de eu publicar a mensagem e no momento de dar o commit acontece um problema.
+
+128
+00:08:13.120 --> 00:08:17.120
+Vou emitir um evento dizendo que algo aconteceu quando de fato não aconteceu.
+
+129
+00:08:17.320 --> 00:08:21.880
+Eu tenho o problema também de após fazer o commit da minha transação
+
+130
+00:08:21.880 --> 00:08:25.320
+eu não conseguir publicar a mensagem por algum erro.
+
+131
+00:08:25.860 --> 00:08:27.820
+Eu também vou perder a minha consistência.
+
+132
+00:08:27.940 --> 00:08:29.800
+Então, vem essa dúvida. Como garantir
+
+133
+00:08:29.800 --> 00:08:31.740
+que as transações de DB e o envio
+
+134
+00:08:31.740 --> 00:08:33.660
+dos eventos aconteçam
+
+135
+00:08:33.660 --> 00:08:36.160
+em uma única unidade de trabalho?
+
+136
+00:08:36.360 --> 00:08:37.620
+É possível garantir a
+
+137
+00:08:37.620 --> 00:08:39.480
+atomicidade nesses casos?
+
+138
+00:08:39.700 --> 00:08:41.900
+E a resposta é que não, porque nós temos diferentes
+
+139
+00:08:41.900 --> 00:08:43.840
+mecanismos. É muito difícil
+
+140
+00:08:43.840 --> 00:08:49.920
+nós garantirmos com 100% de certeza que essas duas operações são atômicas.
+
+141
+00:08:50.580 --> 00:08:52.400
+Envio de eventos mais transação de banco de dados.
+
+142
+00:08:52.800 --> 00:08:58.080
+Claro que existem alguns patterns, alguns padrões que podem nos ajudar com isso,
+
+143
+00:08:58.160 --> 00:09:02.040
+como por exemplo o Outbox Pattern mais Change Data Capture.
+
+144
+00:09:02.040 --> 00:09:06.140
+Quando nós falamos de Outbox Pattern, nós queremos dizer que nós teremos ali
+
+145
+00:09:06.140 --> 00:09:07.620
+no nosso banco de dados
+
+146
+00:09:07.620 --> 00:09:10.580
+uma tabela que vai persistir
+
+147
+00:09:10.580 --> 00:09:12.340
+somente os eventos que precisam
+
+148
+00:09:12.340 --> 00:09:14.640
+ser enviados. Então, ao invés de nós
+
+149
+00:09:14.640 --> 00:09:16.340
+de forma, após ali
+
+150
+00:09:16.340 --> 00:09:18.400
+a nossa transação, nós enviarmos
+
+151
+00:09:18.400 --> 00:09:20.240
+um evento de forma explícita
+
+152
+00:09:20.240 --> 00:09:21.800
+através do broker de mensageria,
+
+153
+00:09:22.280 --> 00:09:24.460
+nós, na verdade, vamos persistir
+
+154
+00:09:24.460 --> 00:09:25.660
+na mesma transação
+
+155
+00:09:25.660 --> 00:09:29.840
+as informações daquele evento em uma tabela específica de eventos,
+
+156
+00:09:29.880 --> 00:09:32.460
+de uma tabela que nós podemos chamar, por exemplo, de Outbox.
+
+157
+00:09:33.160 --> 00:09:35.120
+E beleza, nós finalizamos aquela transação.
+
+158
+00:09:35.640 --> 00:09:40.060
+Depois, um outro evento, um outro processo, melhor dizendo, assíncrono,
+
+159
+00:09:40.280 --> 00:09:43.600
+pode ler estes eventos, pode ler os dados dessa tabela
+
+160
+00:09:43.600 --> 00:09:47.420
+e pode fazer a publicação desses eventos em um broker de mensageria.
+
+161
+00:09:47.860 --> 00:09:55.220
+Nós podemos, por exemplo, utilizar também CDC, Net End Data Capture, onde nós vamos utilizar, por exemplo, o Debusion,
+
+162
+00:09:55.760 --> 00:10:02.040
+que automaticamente faz a leitura dos logs do banco de dados, verifica quais informações foram alteradas no banco de dados
+
+163
+00:10:02.040 --> 00:10:06.540
+e faz o envio dessas informações para o Kafka, por exemplo.
+
+164
+00:10:07.020 --> 00:10:14.700
+Certo? Então nós temos aqui esse padrão que pode ajudar bastante quando nós queremos alcançar consistência eventual.
+
+165
+00:10:14.700 --> 00:10:21.920
+E observe que nesses casos já é muito complicado nós falarmos em testes de consistência a nível de desenvolvimento,
+
+166
+00:10:22.260 --> 00:10:27.600
+em tempo de desenvolvimento. O que nós podemos fazer geralmente, não costuma ser responsabilidade do desenvolvedor,
+
+167
+00:10:28.080 --> 00:10:33.420
+é fazer cruzamento de dados entre diferentes bases, verificar métricas e assim por diante
+
+168
+00:10:33.420 --> 00:10:36.680
+para garantir que, opa, se eu criei tantos pedidos naquele dia,
+
+169
+00:10:36.860 --> 00:10:41.140
+é preciso que eu tenha feito o envio de tantos eventos, então eu cruzo essas informações.
+
+170
+00:10:41.780 --> 00:10:45.400
+Ou então se eu tenho um data lake
+
+171
+00:10:45.400 --> 00:10:48.680
+na minha empresa, onde eu agrupo
+
+172
+00:10:48.680 --> 00:10:50.220
+as informações de várias fontes
+
+173
+00:10:50.220 --> 00:10:52.100
+diferentes, eu consigo facilmente fazer o
+
+174
+00:10:52.100 --> 00:10:54.160
+cruzamento dessas informações, o cientista
+
+175
+00:10:54.160 --> 00:10:56.240
+de dados é quem geralmente vai trabalhar
+
+176
+00:10:56.240 --> 00:10:57.840
+com essas informações, quem vai
+
+177
+00:10:57.840 --> 00:11:00.160
+criar relatórios para nos
+
+178
+00:11:00.160 --> 00:11:01.960
+mostrar se os dados estão
+
+179
+00:11:01.960 --> 00:11:04.000
+consistentes, se nós alcançamos a
+
+180
+00:11:04.000 --> 00:11:05.780
+consistência eventual eventual ou se aconteceu
+
+181
+00:11:05.780 --> 00:11:07.560
+algum problema
+
+182
+00:11:07.560 --> 00:11:09.200
+no meio do caminho, tá? Então,
+
+183
+00:11:09.880 --> 00:11:12.000
+testes automatizados para isso em tempo
+
+184
+00:11:12.000 --> 00:11:13.980
+de desenvolvimento é algo que
+
+185
+00:11:13.980 --> 00:11:15.680
+nós não veremos aí com muita frequência.
+
+186
+00:11:16.140 --> 00:11:18.280
+Nós temos também aqui o padrão event sourcing,
+
+187
+00:11:18.280 --> 00:11:20.320
+tá? E até lembra um pouquinho
+
+188
+00:11:20.320 --> 00:11:22.260
+do Outbox Pattern, porém ele é
+
+189
+00:11:22.260 --> 00:11:26.020
+um pouquinho mais complexo, tem outros objetivos também, não falaremos muito sobre ele.
+
+190
+00:11:26.480 --> 00:11:31.360
+Temos por fim aqui também o Saga Pattern, que é, na minha opinião, um pouquinho complexo, tá?
+
+191
+00:11:31.860 --> 00:11:35.580
+Onde nós geralmente temos um orquestrador, esse orquestrador ele é responsável
+
+192
+00:11:35.580 --> 00:11:40.180
+por chamar os microserviços que executam cada parte do nosso processo,
+
+193
+00:11:40.300 --> 00:11:46.040
+cada parte da nossa transação ou da nossa operação, e caso alguma dessas operações falhe,
+
+194
+00:11:46.580 --> 00:11:50.520
+esse orquestrador é responsável por desfazer as alterações.
+
+195
+00:11:51.000 --> 00:11:58.140
+Na verdade, ele não vai de fato desfazer as alterações, mas ele vai chamar ali os micro serviços que já foram executados com sucesso,
+
+196
+00:11:58.740 --> 00:12:02.880
+porém ele vai chamar uma ação que desfaz aquilo que foi feito anteriormente.
+
+197
+00:12:02.880 --> 00:12:05.200
+Então nós precisamos sempre nos preocupar com, primeiro,
+
+198
+00:12:05.720 --> 00:12:08.860
+ter ali um use case que realiza a operação,
+
+199
+00:12:08.980 --> 00:12:11.740
+mas ter também um use case que desfaz a operação.
+
+200
+00:12:12.200 --> 00:12:16.820
+E aí temos esse orquestrador que vai chamando esses microserviços,
+
+201
+00:12:16.820 --> 00:12:18.620
+chamando as operações correspondentes.
+
+202
+00:12:19.420 --> 00:12:24.000
+Nós temos também esse saga pattern sendo implementado de forma descentralizada,
+
+203
+00:12:24.180 --> 00:12:28.240
+sem esse orquestrador, porém eu acho que fica ainda mais complexo, tá?
+
+204
+00:12:28.300 --> 00:12:32.440
+Porque nós precisamos, cada um dos microserviços precisam conhecer os outros microserviços
+
+205
+00:12:32.440 --> 00:12:39.140
+para então fazerem ou desfazerem as operações quando algum problema acontece, tá?
+
+206
+00:12:39.140 --> 00:12:44.700
+Então, geralmente nós falamos de saga pattern, porém de forma centralizada, com um orquestrador.
+
+207
+00:12:45.300 --> 00:12:47.440
+Certo? Então, temos vários conceitos aqui.
+
+208
+00:12:47.540 --> 00:12:51.580
+Novamente, o nosso foco é em tempo de desenvolvimento.
+
+209
+00:12:51.940 --> 00:12:56.860
+Consistência eventual também daria um outro curso, só para nós falarmos sobre isso,
+
+210
+00:12:56.920 --> 00:12:59.640
+só para nós falarmos sobre esses padrões aqui.
+
+211
+00:12:59.640 --> 00:13:02.640
+Por isso que nós vamos focar um pouquinho em transações.
+
+212
+00:13:03.320 --> 00:13:05.620
+Nós já vimos um pouquinho, nós já vimos sobre isso,
+
+213
+00:13:06.320 --> 00:13:10.940
+porém, nós veremos um exemplo um pouco mais claro
+
+214
+00:13:10.940 --> 00:13:13.820
+sobre a importância das transações na próxima aula.
+
+215
+00:13:13.920 --> 00:13:14.400
+Vejo você lá.
+

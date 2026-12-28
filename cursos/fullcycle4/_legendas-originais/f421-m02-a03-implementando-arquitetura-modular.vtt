@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:01.060 --> 00:00:30.270
+Para que uma arquitetura modular tenha sucesso na implementação, é importante que cada módulo tenha algumas características. Ele precisa ser independente e substituível, ter tudo o que precisa para funcionar ou para prover a funcionalidade desejada e ter uma interface bem definida. O que implica? O que significa ser independente e substituível? Bom, no exemplo de payments que eu comentei anteriormente,
+
+2
+00:00:31.060 --> 00:01:00.710
+o módulo de pagamento pode ser substituível por um módulo externo de pagamento ou alguma outra capacidade funcional que já exista na instituição. É natural que a empresa tenha alguma sobreposição de funcionalidade, que, por exemplo, o módulo de payment dentro desse monolito, ele tenha uma capacidade funcional também representada em outro componente da instituição. Então, seria interessante que você buscasse um reuso. Então, o módulo de pagamento poderia ser substituído, neste caso.
+
+3
+00:01:01.000 --> 00:01:30.890
+E independente significa que o módulo possa evoluir sem gerar impacto para outros módulos que fazem acesso àquele módulo específico. É natural que você tenha um acoplamento semântico entre os módulos para troca de conhecimento, de formação, para uma funcionalidade específica. Mas isso termina aqui. A partir do momento que você gera um acoplamento adicional, técnico, você acaba gerando problemas.
+
+4
+00:01:32.460 --> 00:01:41.180
+Sobre o módulo ter tudo o que ele precisa para funcionar, é importante que tenha dentro da sua estrutura de pacote
+
+5
+00:01:41.800 --> 00:02:02.650
+todos os componentes necessários, por exemplo, para acesso a uma camada de persistência, um adapter para acesso a uma API externa, de repente, um componente para acesso a um broker ou uma fila, um tópico, por exemplo, para troca de informação entre processos, entre componentes na rede, por exemplo.
+
+6
+00:02:03.240 --> 00:02:30.690
+E aí é importante diferenciar de dependência aqui em termos de funcionalidades da camada de Service Layer. É natural que os módulos tenham ali uma funcionalidade exposta e compartilhada comum entre os diversos módulos na camada de Service Layer. Mas a camada de Service Layer tem como objetivo prover uma pavimentação básica para todos os módulos da aplicação.
+
+7
+00:02:30.960 --> 00:02:47.200
+não exclusivo para aquele módulo. Observe a diferença neste caso. E uma vez que você tiver necessidade de quebrar esse módulo, os componentes da camada de Service Layer poderiam ser movidos para a nova aplicação, por exemplo, quando você estiver portando aquele código.
+
+8
+00:02:48.440 --> 00:03:13.690
+e por interface aqui é seguindo uma boa prática de um princípio de programação que é você deve utilizar interfaces não implementações aí aqui é importante que a interface ela seja definida para aquele componente específico que ela não tenha campos por exemplo de outros componentes de outros módulos ela
+
+9
+00:03:13.690 --> 00:03:29.670
+os campos ou ela represente de fato o acesso àquele módulo de forma legítima, sem trazer componentes ou campos necessários que não fazem sentido para a funcionalidade daquele módulo.
+
+10
+00:03:31.640 --> 00:03:55.030
+Vamos olhar isso na nossa aplicação. Aqui eu tenho a aplicação que nós fizemos o passo a passo, e aqui a gente vai, agora de fato, debruçando o código, olhar de fato o código da aplicação. Começando aqui pelo catálogo, para o módulo de catálogo funcionar, eu tenho aqui o Catalog Use Case, que externaliza algumas funcionalidades.
+
+11
+00:03:55.790 --> 00:04:11.550
+a operação de listagem, onde é passado ou pode ser passado alguns parâmetros opcionais, como o filtro por categoria, preço mínimo, preço máximo, e a funcionalidade de obter um produto específico, um item do catálogo específico.
+
+12
+00:04:12.730 --> 00:04:39.180
+Bom, tem também aqui em Catalog Repository a interface do JPA para interação com a base de dados, e nele eu tenho a query aqui que permite que eu faça a busca de itens do catálogo com filtros específicos. Aqui eu estou usando um mecanismo que, se a categoria for nula, por exemplo, ele vai trazer tudo ou vai filtrar pela categoria, bem como preços mínimo e máximo.
+
+13
+00:04:39.570 --> 00:05:06.330
+Quero já fazer uma tangente aqui sobre o fato dessa interface ser pública. Como eu estou utilizando... Como essa interface específica do JPA está sendo acessada por componentes mais internos, como o Catalog Controller, que aqui eu estou protegendo, não estou deixando esse acesso público ao controller, por uma questão de organização simplista aqui do pacote, do repositório, enfim, desse módulo Catalog,
+
+14
+00:05:07.270 --> 00:05:16.470
+Eu externalizei e deixei essa interface como pública. Porém, existem práticas ou formas de você organizar seu código
+
+15
+00:05:16.740 --> 00:05:38.660
+para impedir, por exemplo, acesso de outro módulo, exemplo aqui o módulo de order, acessar o catálogo diretamente. E aqui já quero trazer duas opções, e vamos abordar isso mais à frente, com mais detalhes, mas uma opção seria manter o jeito que está e ou aplicar um tipo de teste utilizando ArcUnit ou SpringModule
+
+16
+00:05:39.240 --> 00:06:08.750
+que valida ou restringe, por exemplo, via teste unitário, acessos intermódulos de camadas mais específicas. Eu, por exemplo, poderia, no teste, validar se tem um acesso de qualquer módulo para interfaces com sufixo, por exemplo, repository, e aí invalidar aquele teste unitário, por exemplo, retornar como fail, e aí ele impediria de a aplicação subir. Mas é claro que...
+
+17
+00:06:09.340 --> 00:06:32.800
+o teste pode acabar não sendo implementado, por exemplo, e o módulo acaba acessando a camada de precedência indevidamente, isso gera algum tipo de problema. Vamos falar disso mais pra frente. Uma segunda abordagem seria eu mudar o layout da configuração do repositório, utilizando outro mecanismo, outro modelo, por exemplo, Onion Architecture, hexagonal,
+
+18
+00:06:32.800 --> 00:06:57.320
+que permitiria que eu utilizasse essa camada e protegesse essa camada, ou seja, poderia colocar, por exemplo, aqui tudo nessa raiz, na estrutura principal do Catalog, ficaria, de repente, potencialmente difícil, desafiador de dar manutenção, mas aí eu garantiria total proteção dos repositórios, porque aí o componente de controller não precisaria acessar, não precisaria, melhor dizendo,
+
+19
+00:06:57.320 --> 00:07:14.210
+O componente de controller não precisaria que o catálogo estivesse público para ele acessar os recursos do banco de dados. E indo na linha de que o módulo precisa ter tudo necessário para ele conseguir funcionar, aqui eu tenho então a camada de API que implementa o catálogo UseCase.
+
+20
+00:07:15.860 --> 00:07:44.720
+Aqui eu estou utilizando o recurso de lista, eu consulto os itens do repositório através da função de query. Aqui eu tenho o método de get. Algo que você deve ter percebido é que a implementação funcional do controller foi feita diretamente nele, não numa camada de regra de negócio, por exemplo, de use cases específicos ou de BLL, como se diz.
+
+21
+00:07:44.820 --> 00:08:12.120
+eu implementei diretamente no controller. E aqui eu fiz por uma questão de simplicidade mesmo. Poderia externalizar essas implementações para um componente específico, mas aqui eu vejo que tem uma coesão muito forte em termos do que eu externalizo na interface de Catalog Use Case com a implementação do lado do controller. Acho que por questão de simplicidade deixei assim mesmo.
+
+22
+00:08:13.090 --> 00:08:43.070
+Aqui eu tenho um domênio com as classes de domínio do catálogo. São as mesmas classes que eu uso como entidade para interagir com o banco de dados. Aqui, novamente, é importante que esses componentes sejam segregados para evitar acesso indevido, desacessar campos específicos do banco de dados. Seria interessante que você tivesse um componente de DTO. Mas aqui eu tenho categoria.
+
+23
+00:08:43.440 --> 00:09:07.440
+e tem um produto. E aí existe uma relação de many-to-many com a tabela de products in categories entre essas duas tabelas aqui. Seguindo aqui então no catálogo eu tenho exceções específicas quando eu não encontro um item lá na camada de controller, no elemento de controller.
+
+24
+00:09:07.840 --> 00:09:32.380
+quando ele não encontra um item no catálogo específico pelo ID, ele retorna uma exceção. E, por fim, as interfaces que eu já havia comentado. Aqui eu tenho um order, e aqui a gente vai começar a entrar um pouco no detalhe de como esses componentes se comunicam. Porque conforme nós vimos o nosso fluxo
+
+25
+00:09:33.600 --> 00:10:03.450
+Aqui, para fechar uma order, existe uma transição entre os itens, uma comunicação para montar aqui o carrinho de compras, uma comunicação entre os elementos do catálogo e o módulo de order para configuração do carrinho. Aqui, novamente, eu tenho order use case e cart, melhor dizendo, use case. No cart use case eu tenho listagem, adicionar item, remover item,
+
+26
+00:10:04.970 --> 00:10:27.980
+E para o order use case eu tenho listar, criar e obter. Eles estão implementados, essas interfaces estão implementadas nas camadas aqui de API dentro de order. CartController permite você listar os itens do carrinho, permite que você adicione itens no carrinho e permite que você remova itens do carrinho.
+
+27
+00:10:30.030 --> 00:10:56.330
+O item específico que eu comentei sobre potencial e depotência na inclusão de itens no carrinho, ela é quase meia depotência, então se você chamar várias vezes passando o mesmo produto, evidentemente ele vai retornar o mesmo resultado, mas é porque aqui eu valido se existe um produto no carrinho, pegando aquele ID de carrinho de compras que eu recebo aqui como parâmetro e procurando
+
+28
+00:10:56.840 --> 00:11:25.710
+e o produto que é passado também. E procurando por esses dois IDs nessa chave composta, que é o cartKeys, é uma chave composta para a base de dados, e eu procuro se existe uma combinação desses valores, ID de carrinho e ID de produto. Se ele não existe, que é o cenário em que ele está nulo, eu adiciono um novo item no carrinho que represente aquela combinação de produto e carrinho,
+
+29
+00:11:26.740 --> 00:11:54.060
+Incluo o preço do produto, incluo o título do produto. Caso contrário, só atualiza a quantidade e salvo no carrinho. E aqui é o primeiro item que eu quero conversar. Existe uma comunicação intermódulos aqui. Para eu montar um carrinho e conseguir listar os produtos, eu preciso acessar o componente de catálogo, consultar se existe o item no produto, item no catálogo por aquele ID de produto,
+
+30
+00:11:55.360 --> 00:12:19.220
+que é este etapa aqui especificamente, Catalog User Case, Get Product ID, e pego o conteúdo da resposta. E, com base nesse resultado, consultar o preço e o título. Aqui existe, sim, uma duplicação de dados. Estou duplicando o preço, estou duplicando o produto. E aí, de novo, não existe certo ou errado, existe
+
+31
+00:12:20.300 --> 00:12:41.530
+a melhor combinação ou a menos pior combinação de trade-offs para a melhor arquitetura. Aqui a gente está abrindo mão de integridade referencial, consequentemente, altíssima consistência, altíssima atomicidade, em busca de performance, de escalabilidade, de desacoplamento.
+
+32
+00:12:43.220 --> 00:13:09.430
+O ônus, é claro, é duplicar esses dados de preço e produto. Mas veja por um outro lado. O cliente está fechando o carrinho dele. Ele viu naquele momento específico que o preço do produto estava agradável. Existe uma promoção de madrugada, por exemplo, que o produto estava com preço interessante. Se o produto alterar o seu preço, eu não deveria refletir no carrinho.
+
+33
+00:13:10.020 --> 00:13:38.980
+certo? Se aquele produto de repente teve um aumento de preço repentino ou uma diminuição abrupta, o cliente deveria seguir com o preço que ele viu naquele momento. Imagina os processos que poderiam surgir se o cliente está comprando um produto e do nada naquele momento, por uma questão de mudança de preço interna da empresa,
+
+34
+00:13:39.600 --> 00:14:03.170
+o cliente, do nada, na hora de pagar, o preço muda, e aí acaba cobrando o cliente um valor errado. Então, veja que não existe um certo ou errado, existe uma regra funcional que eu poderia estar evitando, e a arquitetura modulítica me permite essa implementação. Então, só recapitulando, com o Catalog Use Case, que é a interface lá do módulo de catálogo,
+
+35
+00:14:04.360 --> 00:14:33.840
+eu consulto o produto pelo ID que foi passado na requisição e eu pego o body, porque a requisição retorna um, deixa eu entrar aqui no método get, retorna um response entity, dada aquela questão de ser uma rota que é utilizada pela camada de controla. Indo aqui para o módulo de order, de pedido, eu tenho os métodos implementados, por exemplo, aqui de listar, criar, a order e
+
+36
+00:14:34.070 --> 00:14:45.610
+a obter aquela ordem criada, aquela solicitação criada. Algo que você precisa notar aqui é também o acesso ao carrinho de compras.
+
+37
+00:14:46.240 --> 00:15:11.330
+Aqui, uma coisa interessante, por ser o mesmo módulo, vamos dizer assim, por estar dentro de um mesmo contexto funcional que é order, eu bem que poderia consultar os itens do carrinho diretamente pelo repositório do carrinho, né? Poderia, em vez de consultar através do cart controller, poderia ter aqui private final,
+
+38
+00:15:12.330 --> 00:15:38.770
+cart repository, por exemplo, e consultar diretamente na base. Poderia, mas a ideia é que mesmo estando no mesmo módulo, nada me impede, por exemplo, de ter esse tipo de acesso. Porque se futuramente eu quiser desacoplar esses dois componentes, carrinho de compras do componente de order, ou refatorar, por exemplo, por que eu preciso de um carrinho de compras apartado? Porque eu já não uso ele como order.
+
+39
+00:15:39.990 --> 00:15:57.650
+você pode ter uma refatoração. É natural que muitas aplicações monolíticas tenham esses componentes adicionais que você pode eventualmente substituir ou eliminar mediante uma simplificação, uma refatoração da aplicação. E esse uso do Card Controller me permite isso.
+
+40
+00:15:58.030 --> 00:16:17.210
+o acesso a camada mais alta, por exemplo, desse módulo, desse componente de carrinho, permite que eu acesse o conteúdo do carrinho sem acessar diretamente a camada de persistência, mesmo estando no mesmo módulo. Aqui já tem outra lição importante. Uma vez o carrinho
+
+41
+00:16:17.920 --> 00:16:44.940
+ou melhor, se o carrinho de compras, pelo ID informado, não retornar nenhum item, significa que aquele carrinho está em branco ou ele não existe. E aí, nesse caso, eu devolvo uma exceção também. Seguindo, eu crio uma order e passo um ID randômico, usando o UID, pego do carrinho de compras o valor total,
+
+42
+00:16:45.460 --> 00:17:11.900
+Defino status como criado e replico os itens do carrinho para dentro de order items. Aqui, de novo, existe uma replicação proposital mesmo de dados. Pode ser que tenha uma regra específica de carrinhos que eu não queira replicar para o item de pedidos. E aí, de novo, se futuramente a gente separar,
+
+43
+00:17:12.380 --> 00:17:35.850
+eu manteria essa coerência com a separação modular. Aqui eu itero por todos os itens do carrinho, copio o ID do produto, a quantidade, copio o preço e vinculo com a order, porque é uma tabela de 1 para N. Eu tenho uma order para vários order items.
+
+44
+00:17:36.860 --> 00:18:05.850
+O importante aqui, acho que vale notar, é o seguinte, que no carrinho de compras, eu tenho o título do produto. E aqui eu não copio o título do produto, não o nome do produto, aqui eu só copio o Product ID. Aqui eu tenho o Domain, aqui eu tenho Cart Items, itens de carrinho, na tabela Cart Items. Tenho Cart Keys, porque eu estou falando de uma tabela com uma composição de Primary Keys, Cart ID e Product ID.
+
+45
+00:18:06.220 --> 00:18:34.170
+Eu tenho o order pedido, que tem o seu ID, o valor total, o status e a lista de itens, que está mapeada por outra tabela que está aqui, order items. E eu tenho um enumerator, que é o order status. Um exemplo de comunicação assíncrona, a gente pode evidenciar dentro de payment. Naquele exemplo do fluxo aqui funcional em que é solicitado o pagamento após informar os dados do cartão,
+
+46
+00:18:35.520 --> 00:18:57.440
+o módulo de pagamento precisa enviar um evento para o módulo de order para sinalizar que aquele pagamento foi solicitado e está pendente. Onde isso acontece? Aqui dentro de API Controller, esse que está implementando essa interface Payment Use Case,
+
+47
+00:18:57.900 --> 00:19:20.310
+Eu tenho aqui getList e tenho o request, que é onde é feita aquela solicitação de pagamento do cartão, onde ele passa a id de referência, que nesse caso é o orderId, o número do cartão e os dados de expiração daquele cartão. O método, então, é o request aqui, que está aqui em cima, é o request, na camada de controller,
+
+48
+00:19:21.490 --> 00:19:48.320
+Eu procuro, valido, se aquela referência existe, ou seja, eu utilizo... Perdão. Aqui eu valido se o pagamento foi feito em duplicidade, pesquisando se existe algum pagamento vinculado àquele ID de referência. Existindo, eu tenho que devolver uma exceção dizendo que aquele pagamento não pode ser realizado, justamente porque já existia alguma solicitação anterior. E aqui, de novo, tem um exemplo de acesso
+
+49
+00:19:48.930 --> 00:20:10.020
+cross módulos no formato síncrono ou request-reply, acessando o módulo de order através da sua interface, que é o order-use-case. Aqui eu consulto a order passando reference ID. Aqui eu quero reforçar o que eu já havia falado antes. Para o módulo de payment,
+
+50
+00:20:11.250 --> 00:20:41.220
+a Order, o Order ID, apenas a referência daquele pagamento. Observe que num contexto diferente, seguindo a abordagem de TTT, o idioma, a linguagem que o pagamento entende, eu tenho o pagamento, eu tenho uma movimentação financeira e o que gerou aquela movimentação financeira, nesse caso, o Reference ID. E aqui eu procuro deixar o módulo de pagamento agnóstico ao módulo de Order.
+
+51
+00:20:42.400 --> 00:21:03.920
+Então ele interpreta a ordem de ordem como algo específico do pagamento, mas que a gente sabe que tem uma relação com a solicitação de uma camada de ordem. E aí eu busco aquela ordem pelo ID, se ela não existe eu retorno um erro, se ela existe eu prosseguo com o pagamento.
+
+52
+00:21:04.440 --> 00:21:29.050
+eu enriqueço os dados do pagamento com informações referentes àquela order, por exemplo, o valor que tem que ser pago, a referência aqui em cima, o status que está como pendente, e preciso daquele pagamento na base. Aqui, uma boa prática seria utilizar um contexto transacional para essa comunicação, mas eu não utilizei porque é por questão de simplicidade mesmo.
+
+53
+00:21:29.320 --> 00:21:44.670
+Aqui eu defino a data de expiração utilizando localDate com base nos parâmetros informados na entrada. Indo aqui para o processPayment, aqui eu simulo como se ele estivesse enviando o evento de pagamento para
+
+54
+00:21:45.430 --> 00:22:02.410
+a operadora do cartão para de fato fazer a movimentação de cobrança na fatura do cartão do cliente. É claro que é um exemplo aqui, não vou implementar de forma real. E aqui eu já quero trazer um exemplo de comunicação assíncrona.
+
+55
+00:22:03.980 --> 00:22:26.760
+Aqui estamos utilizando Event Publisher. O que é esse Event Publisher aqui? É basicamente uma interface, Event Publisher, que está dentro da camada de Commands, ou Common, ou Service Layer, como for. Nessa camada de Service Layer, o Common tem aqui todos os elementos de Event para configuração, troca de eventos aqui.
+
+56
+00:22:28.510 --> 00:22:50.640
+O que está embaixo do capô desse componente aqui, dessa interface Unit Publisher, é o próprio Spring, é uma biblioteca, uma funcionalidade do Spring, chamada Application Event Publisher. Eu poderia muito bem pegar esse Application Event Publisher lá do Payment Controller e trocar Event Publisher por Application Event Publisher,
+
+57
+00:22:50.940 --> 00:23:11.800
+e aqui no Event Publisher trocar, em vez de Notify vou trocar por Publish Event. Funcionaria. Por que que eu utilizei uma interface aqui e essa interface basicamente, o método Notify aqui, ele vai ser implementado pelo Publish Event.
+
+58
+00:23:13.420 --> 00:23:30.490
+O motivo de utilizar essa interface e não a implementação real, que é o Application Event Publisher, é mais por uma questão de portabilidade. Eventualmente você quer utilizar um broker externo, uma fila externa, por exemplo, o SNS, a AWS, o topico Kafka.
+
+59
+00:23:31.440 --> 00:24:01.220
+Em teoria, você poderia alterar esse componente subjacente de comunicação sem afetar a funcionalidade. Ou seja, voltando aqui no nosso desenho dos módulos, você poderia substituir o Service Layer, o broker aqui que eu estou utilizando, o componente do Spring, por um outro. Seja interno, por exemplo, um outro componente de Reactor, por exemplo, lá dentro do Spring, ou de outra biblioteca,
+
+60
+00:24:01.220 --> 00:24:24.040
+até soluções mais sofisticadas, por exemplo, comunicação, interprocessos, utilizando bibliotecas como o JobRunner para agendamento de demanda, ou externos, por exemplo, como comentei em Kafka, um tópico, uma fila, etc. Em teoria, eu mexeria apenas na implementação subjacente desse broker, sem afetar as extremidades.
+
+61
+00:24:24.040 --> 00:24:43.780
+Ou seja, gerando menos retrabalho e afetando menos possíveis componentes aqui nas extremidades. Vamos ver isso aqui na prática. Vou entrar aqui no Payment Process e vou criar um breakpoint aqui para a gente validar como vai ser essa notificação.
+
+62
+00:24:44.340 --> 00:25:03.120
+E quem que vai receber este evento? Quem estiver escutando eventos do tipo PaymentRequested. Quem que está escutando aqui nossa implementação é o Order. Vamos abrir o Order aqui, Events, e eu tenho o PaymentRequestedListener. Vou criar o breakpoint aqui, e esse listener
+
+63
+00:25:03.410 --> 00:25:25.160
+ele vai receber eventos do PaymentRequest. Tem a anotação aqui, EventListener, para fins de curiosidade. Se eu estivesse no contexto transacional, como eu comentei anteriormente, eu mudaria o EventListener para Transactional. Transactional EventListener. Mas, por simplicidade, eu optei por usar apenas EventListener mesmo.
+
+64
+00:25:27.120 --> 00:25:54.560
+E aqui eu anoto com component, incluindo aqui o nome específico desse módulo, porque pode ser que eu tenha outros PaymentRequestedListener em outros módulos, e aqui é uma questão para evitar aqui a sobreposição, a duplicidade de bins e gerando algum problema na aplicação. Então, eu apelido com o prefixo de order, porque é o módulo order que estamos falando.
+
+65
+00:25:56.310 --> 00:26:23.970
+Recebendo o evento, então, ele vai procurar aquela referência, ou seja, aquele evento que está recebendo aqui, que está passando aqui como Payment Requested. Esse Payment Requested, que veio lá da notificação, ele é passado, que passa aqui dados como, por exemplo, o momento que foi gerado aquele evento, a id do pagamento, a id de referência, que no nosso contexto é o order, o status do pagamento, se foi com sucesso ou não, e a venda ou falha no Payment Status, por exemplo, Payment Failed,
+
+66
+00:26:24.240 --> 00:26:46.580
+Ele vai passar também o status reason, que aqui não é obrigatório, mas ele vai estar presente quando for falha. Uma vez recebendo esse evento, ele vai procurar na base pelo ID de order. Se não encontrou, ele vai sair. O ideal seria tratar esse evento de alguma forma, enviar uma DLQ, por exemplo, mas aí vai requerer mais sofisticação nessa solução.
+
+67
+00:26:47.680 --> 00:27:07.910
+Uma vez encontrado, é válido. Se o status que eu recebi é de um pagamento pendente, ele atualiza apenas o payment pending. Melhor dizendo, atualiza a order com status payment pending, que é esse momento aqui do fluxo funcional. Ao receber o evento de pagamento, de solicitação do pagamento, e eu conseguindo fazer
+
+68
+00:27:08.130 --> 00:27:28.260
+o envio assíncrono, vamos dizer assim, simulando a comunicação com a operadora de cartão, eu preciso já notificar ao order de que o pagamento foi solicitado, foi repassado, estamos aguardando. Então, além de ter o controle de status do pagamento, tem o controle de status do próprio order, assim o cliente pode consultar e acompanhar o seu carrinho de compras.
+
+69
+00:27:30.310 --> 00:27:53.810
+Depois, quando o evento for confirmado, vai devolver a resposta daquela requisição, e aí eu valido novamente, que são esses status posteriores. Se o status é confirmado, define como confirmado. Se o status é falho, ou teve falha, eu defino a order como falha. E salvo aquele evento, salvo aquela order lá, na base.
+
+70
+00:27:55.840 --> 00:28:08.290
+Bom, vamos inicializar a aplicação em MalwareDebug, e antes disso deixa eu incluir o Breakpoint aqui na linha 96, aqui no PaymentListTurner na linha 21.
+
+71
+00:28:09.350 --> 00:28:38.010
+E eu vou incluir um breakpoint aqui na linha 105, pra gente validar o restante do processo, mas eu vou aumentar o tempo do Completable Feature Delay Executer aqui pra 60 segundos, pra gente conseguir passar com mais tranquilidade em todo esse processo. Se eu não incluir esse tempo, como eu vou estar em modo debug debugando uma thread, ele vai inicializar outra thread e a ideia não vai capturar esse evento, ele vai deixar passar direto. Vamos inicializar essa aplicação.
+
+72
+00:28:39.730 --> 00:29:09.510
+e acessar aqui o Insomnia para simularmos a requisição. Eu vou utilizar um ID de carrinho que eu já fiz, uma carga anteriormente via script de banco de dados, é o número 1 aqui, o ID 1, e vamos criar a solicitação com base nesse carrinho. A aplicação está terminando de subir, vamos ver se já está rodando, vou solicitar aqui para verificar e deu certo. Tem aqui os itens desse carrinho. Vamos criar uma order,
+
+73
+00:29:10.880 --> 00:29:30.390
+A solicitação de pedido passando o ID do carrinho 1 aqui. Ele vai criar, está como status criado, aqui o ID. E vamos lá para o Payment Request. Aqui, rota de Payments, passando o Reference ID e o ID do pagamento. Assim que eu pressionar Send, ele vai cair ali no debug aqui.
+
+74
+00:29:31.890 --> 00:29:58.620
+Aqui foi demorou um pouquinho, mas já chegou aqui. Ele vai construir o objeto PaymentRequest, passando o ID aqui, passando o instant, o instant now, o momento que foi feita a requisição, o ID do pagamento, o perdão, o ID do pagamento, a OrderID, que é representado pelo ReferenceID, o status do pagamento e etc.
+
+75
+00:29:59.970 --> 00:30:27.810
+Vou dar um F8 aqui para ele seguir e vamos ver como é que vai funcionar aqui. Ele vai cair aqui nesse Payment Request aqui no Listener. Se eu clicar aqui em inspecionar o Event, eu estou recebendo todos os dados que ele está me passando. A dívida de pagamento, a dívida de order, que é o mesmo order que foi criado aqui no Insomnia.
+
+76
+00:30:29.200 --> 00:30:57.330
+O que mais? O status, pendente, etc. Então vai avançando, ele vai cair aqui, só vai definir o status do pagamento, como pendente, no status da order como pendente, porque está recebendo um pagamento com pendente, vai setar o status e salvar. Com sorte ainda não completou 60 segundos, em algum momento ele vai cair nessa thread aqui na linha 105.
+
+77
+00:31:00.430 --> 00:31:24.290
+Enquanto ele vai seguindo, nós fizemos esse procedimento aqui. Ele submeteu aqui os dados, submetemos, melhor dizendo, os dados do cartão de crédito, foi capturado o evento aqui para envio do pagamento, simulei aqui o envio para a operadora de cartão de crédito e, ao mesmo tempo, mandei um evento assíncrono para ele atualizar o status da order.
+
+78
+00:31:26.170 --> 00:31:54.970
+Bom, já caiu aqui o evento de retorno, ou seja, como se ele estivesse devolvendo, depois de 60 segundos, a resposta de confirmação. E aqui eu tenho um hardcoder de algumas regras para simular o cartão de crédito, como se fosse o retorno da operadora de cartão de crédito. Se o cartão termina com 999, significa que o cartão está bloqueado. Se termina com 888, significa que o banco rejeitou o pagamento devido ao saldo insuficiente, por exemplo.
+
+79
+00:31:55.550 --> 00:32:21.180
+Se a data de expiração está inválida, no caso que é o cenário aqui, eu acabei passando uma data de expiração anterior, inválida, ou seja, o cartão não está válido, ele vai definir o reason aqui, status reason, e na sequência só vai validar, tem status reason, significa que então teve erro, ele vai determinar o status do pagamento aqui.
+
+80
+00:32:21.530 --> 00:32:38.580
+Vai salvar na base de novo, aqui seria interessante que fosse um contexto transacional, mas por simplicidade eu não utilizei. Basicamente salvo aqui na base e mando um outro evento de notificação. Dessa vez agora com os dados mais atualizados, formando que o pagamento avançou referente ao processamento.
+
+81
+00:32:39.940 --> 00:33:03.690
+Vamos voltar aqui no Payment, eu vou seguir com o procedimento. Olha isso aqui, ele caiu de novo. Foi interceptado aqui essa requisição no Order, aqui no módulo de Order, no PaymentListener. Avançando aqui, então, o EventShell recebeu os dados que eram esperados. O Status Payment Failed. Reason Credit Card Expired.
+
+82
+00:33:05.410 --> 00:33:32.850
+Aí, seguindo aqui, vai cair no último item, que é o Payment Failed, setar a ordem de status aí para Payment Failed na order e salvar aquela ordem. Então, com isso, recebemos aqui a confirmação de pagamento. Neste caso, o pagamento estava inválido, certo? Porque ele recusou o pagamento aqui com falha. E aí, ele atualizou a order, aquela solicitação, com Payment Failed.
+
+83
+00:33:33.910 --> 00:34:03.360
+E aí seria interessante que eu mandasse uma notificação para o cliente, de alguma forma, enfim. E aí o fluxo do e-commerce seguiria. E aí, recapitulando aqui, o que nós fizemos? Olhando para esse gráfico. Eu tenho o módulo de order. E o módulo... Melhor dizendo aqui, eu tenho o módulo de order. Seria, por exemplo, o módulo C. Eu tenho o módulo de payment.
+
+84
+00:34:04.240 --> 00:34:21.550
+que seria, por exemplo, o módulo A. Em algum momento do fluxo eu fiz uma requisição para o módulo de order, para consultar os dados daquela order, como preço, o custo, o valor da venda que foi feita aquela solicitação.
+
+85
+00:34:23.490 --> 00:34:36.430
+E aí, esquedulei eventos assíncronos, utilizando o Service Layer, utilizando o recurso do próprio Spring, para notificar o módulo de order referente a atualizações ou updates assíncronos.
+

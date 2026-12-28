@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.400
+Salve, Deus, beleza? Conte na nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.860 --> 00:00:09.260
+Vamos brincar pela primeira vez agora com o cache utilizando a própria linguagem da web.
+
+3
+00:00:09.380 --> 00:00:14.120
+Como eu falei, nós não vamos ter um cache configurado no nosso servidor.
+
+4
+00:00:14.440 --> 00:00:16.840
+Você poderia usar um Redis, o próprio banco de dados,
+
+5
+00:00:17.280 --> 00:00:21.680
+para poder armazenar os dados de uma solicitação já feita anteriormente,
+
+6
+00:00:22.080 --> 00:00:26.800
+para que você não tenha que fazer isso anteriormente.
+
+7
+00:00:26.900 --> 00:00:30.380
+Isso aí não tem nenhuma relação direta com o REST.
+
+8
+00:00:30.660 --> 00:00:35.160
+O que a gente vai concentrar aqui é justamente usar os headers ali
+
+9
+00:00:35.160 --> 00:00:41.040
+para poder criar essa linguagem para que os intermediários e os browsers
+
+10
+00:00:41.040 --> 00:00:41.960
+façam esse cache.
+
+11
+00:00:42.080 --> 00:00:44.100
+Então, vamos aqui para a nossa aplicação.
+
+12
+00:00:44.900 --> 00:00:45.400
+A gente tem a parte da API que está aberta. e os browsers façam esse cache. Então, vamos aqui para a nossa aplicação.
+
+13
+00:00:47.980 --> 00:00:51.400
+A gente tem a parte da API que está aberta, por exemplo, a consulta de categorias.
+
+14
+00:00:51.640 --> 00:00:56.080
+Categorias no nosso e-commerce não seria algo com uma mudança
+
+15
+00:00:56.080 --> 00:00:59.980
+frequente. Claro que poderia ter aí, às vezes,
+
+16
+00:01:00.620 --> 00:01:04.400
+algumas vezes na semana que as categorias fossem adicionadas,
+
+17
+00:01:05.080 --> 00:01:11.280
+mas talvez modificação poucas, depende disso de como o e-commerce se trata,
+
+18
+00:01:11.480 --> 00:01:17.840
+mas nós podemos concordar aqui, por exemplo, que essa chamada de pegar todas as categorias,
+
+19
+00:01:18.380 --> 00:01:24.300
+ela não precisa ser processada sempre, toda hora.
+
+20
+00:01:24.300 --> 00:01:26.500
+Então, nós podemos usar aqui
+
+21
+00:01:26.500 --> 00:01:28.600
+antes de retornar
+
+22
+00:01:28.600 --> 00:01:29.380
+esse JSON,
+
+23
+00:01:31.940 --> 00:01:32.640
+nós vamos
+
+24
+00:01:32.640 --> 00:01:33.980
+fazer um set
+
+25
+00:01:33.980 --> 00:01:36.080
+cache control
+
+26
+00:01:36.080 --> 00:01:38.120
+que é a principal
+
+27
+00:01:38.120 --> 00:01:40.340
+header do
+
+28
+00:01:40.340 --> 00:01:41.380
+protocolo HTTP
+
+29
+00:01:41.380 --> 00:01:44.440
+que define cache.
+
+30
+00:01:51.240 --> 00:01:52.400
+Mas, eu já quero apontar aqui que às vezes você está ali lidando com uma API ou qualquer coisa do browser e tal,
+
+31
+00:01:52.400 --> 00:01:57.900
+você acaba vendo o header pragma
+
+32
+00:01:57.900 --> 00:02:01.960
+que ele também lida com cache, tá?
+
+33
+00:02:01.960 --> 00:02:04.160
+E ele é específico
+
+34
+00:02:04.160 --> 00:02:07.180
+do protocolo HTTP versão 1.0.
+
+35
+00:02:07.460 --> 00:02:11.480
+Aí o cache control veio para poder substituir ele,
+
+36
+00:02:11.800 --> 00:02:16.000
+mas assim, a web é um cenário muito incerto,
+
+37
+00:02:16.820 --> 00:02:19.680
+então a gente não sabe o que ainda está definido,
+
+38
+00:02:19.800 --> 00:02:25.820
+então o pragma também é usado mesmo em 2024.
+
+39
+00:02:27.500 --> 00:02:34.140
+Então, aqui nós vamos definir o max-age.
+
+40
+00:02:34.400 --> 00:02:38.880
+Max-age é o tempo que esse cache vai acabar ficando sendo armazenado.
+
+41
+00:02:38.940 --> 00:02:40.920
+Ele não vai ser armazenado aqui no Node.js,
+
+42
+00:02:40.920 --> 00:02:44.840
+ele vai ser armazenado em quem pegar essa resposta.
+
+43
+00:02:47.600 --> 00:02:51.680
+Nós vamos testar com o próprio browser então eu vou colocar aqui, ele é definido
+
+44
+00:02:51.680 --> 00:02:54.180
+em segundos, então eu posso colocar
+
+45
+00:02:54.180 --> 00:02:59.520
+vai ser aqui, eu tenho
+
+46
+00:02:59.520 --> 00:03:03.120
+1 segundo vezes 60
+
+47
+00:03:03.120 --> 00:03:15.800
+aí ele vai durar aqui, acho que talvez seria um tempo grande, só para ficar um teste melhor, vamos colocar 20 segundos, que eu acho que vai ser interessante para a gente poder trabalhar.
+
+48
+00:03:15.800 --> 00:03:25.980
+Pronto, então eu defini aqui, agora eu vou rodar a minha API, ela já está rodando ali bonitinha, E a primeira coisa que eu vou fazer É criar
+
+49
+00:03:25.980 --> 00:03:27.380
+Aqui algumas
+
+50
+00:03:27.380 --> 00:03:28.880
+Categorias, né
+
+51
+00:03:28.880 --> 00:03:32.240
+Aí eu tenho a minha consulta
+
+52
+00:03:32.240 --> 00:03:33.300
+Que tá aqui aberta
+
+53
+00:03:33.300 --> 00:03:36.200
+Que inclusive tá passando esse name
+
+54
+00:03:36.200 --> 00:03:38.200
+Mas acho que ela vai conseguir retornar tudo
+
+55
+00:03:38.200 --> 00:03:40.380
+Aqui eu não refatorei
+
+56
+00:03:40.380 --> 00:03:41.340
+Por aquela questão toda
+
+57
+00:03:41.340 --> 00:03:44.100
+Do nível 3, né
+
+58
+00:03:44.100 --> 00:03:47.840
+A gente tá usando o estilo antigo,
+
+59
+00:03:47.900 --> 00:03:50.860
+mas isso não importa agora para a questão do cache.
+
+60
+00:03:51.680 --> 00:03:57.460
+A gente já vai ver aqui que o cache control max age igual a 20 está definido.
+
+61
+00:03:58.080 --> 00:04:02.800
+Essa extensão REST client que eu estou usando no VS Code,
+
+62
+00:04:02.980 --> 00:04:08.400
+ela não vai interpretar esse, porque é a ferramenta cliente ali, ou quem está
+
+63
+00:04:08.400 --> 00:04:12.600
+recebendo a requisição, que interpreta se ela quiser. Então, esse REST Client não interpreta
+
+64
+00:04:12.600 --> 00:04:16.420
+o Postman, que é muito famoso para poder
+
+65
+00:04:16.420 --> 00:04:20.480
+fazer essas chamadas, não interpreta logo de cara, dá para implementar
+
+66
+00:04:20.480 --> 00:04:26.620
+algumas coisas ali, ele tem parte de script lá, você pode armazenar esse cache local, fazer algumas coisas, enfim
+
+67
+00:04:26.620 --> 00:04:28.800
+nós vamos usar o browser
+
+68
+00:04:28.800 --> 00:04:30.760
+porque o browser já interpreta e faz
+
+69
+00:04:30.760 --> 00:04:32.800
+o armazenamento no seu cache local e evita
+
+70
+00:04:32.800 --> 00:04:34.120
+que a gente faça a chamada
+
+71
+00:04:34.120 --> 00:04:36.040
+lá para a nossa API, mas
+
+72
+00:04:36.040 --> 00:04:38.740
+lembrar que, para poder fazer
+
+73
+00:04:38.740 --> 00:04:40.740
+esse teste, tem que ter algum endereço aqui
+
+74
+00:04:40.740 --> 00:04:42.420
+rodando para usar o FAT
+
+75
+00:04:42.420 --> 00:04:48.400
+senão ele não funcionaria. E tem já a questão do CORS que está chiando, né?
+
+76
+00:04:48.400 --> 00:05:11.560
+Ele já está apitando aqui pra gente. Nós já sabemos configurar CORS aqui o default course options, eu importo
+
+77
+00:05:11.560 --> 00:05:18.200
+a minha libzinha do course, então eu tenho o course para o item aqui que é o que pega
+
+78
+00:05:18.200 --> 00:05:28.800
+ali pela slug e o do collection que é essa listagem aqui. E tenho que também colocar as duas rotas de options.
+
+79
+00:05:28.800 --> 00:05:33.660
+Então deixa eu pegar um exemplo aqui para poder ficar fácil. Então quando eu faço um options
+
+80
+00:05:33.660 --> 00:05:43.320
+para barra categories eu tenho o verbo get e as opções padrões e quando eu faço aqui é só get
+
+81
+00:05:43.320 --> 00:05:48.820
+também não tem esses outros dois. Beleza. Out outro detalhe que eu preciso me preocupar agora com o cores eu não quero
+
+82
+00:05:48.820 --> 00:05:53.440
+tirar o cores para sempre a gente testar com ele porque você vai conviver com esse
+
+83
+00:05:53.440 --> 00:05:57.880
+cores no momento dos seus testes também é aqui no orange que a gente tinha
+
+84
+00:05:57.880 --> 00:06:08.460
+colocado o endereço né eu posso ter aqui a lista de endereços posso ter muitos endereços e ali através dos headers
+
+85
+00:06:08.460 --> 00:06:11.540
+o que interessa é que o
+
+86
+00:06:11.540 --> 00:06:16.760
+access control allow orange é que ele retorne
+
+87
+00:06:16.760 --> 00:06:20.160
+o próprio endereço que está chamando para o browser poder autorizar
+
+88
+00:06:20.160 --> 00:06:24.580
+mas aí já seria outra história, a gente já conversou sobre isso na questão
+
+89
+00:06:24.580 --> 00:06:25.140
+lá do cores
+
+90
+00:06:25.140 --> 00:06:36.580
+aqui eu vou deixar o orange como asterisco apenas para que a gente não tenha nenhum problema para poder fazer a chamada
+
+91
+00:06:36.580 --> 00:06:40.200
+então vamos fazer aqui a nossa chamada e pronto
+
+92
+00:06:40.200 --> 00:06:51.540
+na verdade, deixa eu tirar, eu desconsidero essas duas que deram um erro aqui, mas vamos ver o que ele retornou de resultado.
+
+93
+00:06:51.720 --> 00:06:58.320
+Então eu tenho o meu cache control 20, né, e ele tem armazenamento local.
+
+94
+00:06:58.680 --> 00:07:05.900
+Se eu fizer a chamada várias vezes, como que eu sei que ele está pegando do cache ao invés de estar
+
+95
+00:07:05.900 --> 00:07:06.820
+fazendo a chamada?
+
+96
+00:07:07.800 --> 00:07:08.760
+Justamente porque
+
+97
+00:07:08.760 --> 00:07:12.140
+ele está falando aqui, diz que cache
+
+98
+00:07:12.140 --> 00:07:13.900
+então demorou 0
+
+99
+00:07:13.900 --> 00:07:15.700
+milissegundos, está local
+
+100
+00:07:15.700 --> 00:07:17.900
+então a gente sempre
+
+101
+00:07:17.900 --> 00:07:20.260
+pegaria fazendo fat várias vezes
+
+102
+00:07:20.260 --> 00:07:22.240
+estaria pegando
+
+103
+00:07:22.240 --> 00:07:24.060
+do cache local, então veja
+
+104
+00:07:24.060 --> 00:07:26.720
+que às vezes você usa várias libs aí
+
+105
+00:07:26.720 --> 00:07:28.940
+para poder fazer cache das suas coisas, né?
+
+106
+00:07:28.940 --> 00:07:32.400
+Usa local storage lá, né?
+
+107
+00:07:32.460 --> 00:07:35.140
+Chega no local storage e coloca um monte de coisas lá.
+
+108
+00:07:35.260 --> 00:07:37.240
+O próprio browser já faz cache.
+
+109
+00:07:38.240 --> 00:07:40.520
+Às vezes você não tem controle da API,
+
+110
+00:07:40.760 --> 00:07:45.960
+mas normalmente você vai ter um controle da sua API
+
+111
+00:07:45.960 --> 00:07:48.280
+que você está fazendo essas solicitações, você pode
+
+112
+00:07:48.280 --> 00:07:50.060
+usar a própria web. Eu vejo
+
+113
+00:07:50.060 --> 00:07:51.540
+muitas vezes as pessoas não usando
+
+114
+00:07:51.540 --> 00:07:54.080
+o próprio básico das coisas
+
+115
+00:07:54.080 --> 00:07:55.780
+para poder fazer um cache,
+
+116
+00:07:55.980 --> 00:07:57.880
+sempre delegando para uma lib e não
+
+117
+00:07:57.880 --> 00:07:59.280
+entendendo o que está
+
+118
+00:07:59.280 --> 00:08:02.020
+acontecendo por debaixo dos panos.
+
+119
+00:08:02.700 --> 00:08:04.100
+Tá, já passou aqui os 20
+
+120
+00:08:04.100 --> 00:08:05.940
+segundos, eu vou limpar tudo aqui.
+
+121
+00:08:07.020 --> 00:08:09.040
+Então, vou fazer a chamada novamente.
+
+122
+00:08:09.680 --> 00:08:10.760
+Olha só o que vai acontecer.
+
+123
+00:08:10.940 --> 00:08:14.640
+Ele vai bater lá na minha API.
+
+124
+00:08:17.580 --> 00:08:18.680
+Ele vai bater lá.
+
+125
+00:08:18.680 --> 00:08:23.840
+Agora, as chamadas, quantas eu estiver fazendo dentro desse intervalo de 20 segundos,
+
+126
+00:08:24.420 --> 00:08:27.200
+elas sempre vão bater do próprio cache
+
+127
+00:08:27.200 --> 00:08:32.160
+então assim, nós já temos o primeiro exemplo
+
+128
+00:08:32.160 --> 00:08:36.320
+a questão agora para ter um cache bem configurado
+
+129
+00:08:36.320 --> 00:08:38.460
+vai ser
+
+130
+00:08:38.460 --> 00:08:43.940
+utilizar o cache control juntamente, porque nós temos outros headers
+
+131
+00:08:43.940 --> 00:08:46.880
+não é só o cache control para fazer, porque nós temos outros headers, não é só o cache control para fazer isso,
+
+132
+00:08:46.920 --> 00:08:50.340
+nós temos outros headers e diretivas no próprio cache control
+
+133
+00:08:50.340 --> 00:08:54.020
+que, combinadas, vão fazer com que a gente
+
+134
+00:08:54.020 --> 00:09:00.140
+revalide esse cache, a forma que ele tem que ser criado,
+
+135
+00:09:00.220 --> 00:09:01.860
+aonde ele pode ser armazenado, enfim.
+
+136
+00:09:01.860 --> 00:09:05.700
+Então, o segredo, basicamente, é entender essas diretivas e esses outros headers
+
+137
+00:09:05.700 --> 00:09:12.040
+e organizá-los na API para que a gente possa usufruir desse cache pessoal.
+
+138
+00:09:12.460 --> 00:09:13.800
+Então, vamos continuar nossa saga.
+
+139
+00:09:13.980 --> 00:09:15.360
+É isso aí e até a próxima.
+

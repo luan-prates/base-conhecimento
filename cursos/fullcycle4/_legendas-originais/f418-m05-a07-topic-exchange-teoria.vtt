@@ -1,0 +1,958 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.380
+Será que daria para poder trabalhar com um fanout aqui?
+
+2
+00:00:05.180 --> 00:00:05.780
+Vamos pensar.
+
+3
+00:00:06.600 --> 00:00:09.960
+Aqui eu tenho três aplicações produtoras, isso é muito comum.
+
+4
+00:00:10.440 --> 00:00:14.300
+Eu vou ter várias aplicações que vão produzindo as mensagens, os eventos,
+
+5
+00:00:14.760 --> 00:00:19.840
+que vão sendo armazenados nas filas e as aplicações vão consumindo.
+
+6
+00:00:20.620 --> 00:00:25.160
+Então, eu tenho o produtor de order, que é a ordem atualizada,
+
+7
+00:00:25.340 --> 00:00:30.860
+a order pedido criado ou atualizado, ele publica na exchange,
+
+8
+00:00:30.940 --> 00:00:32.420
+obviamente a gente aprendeu isso.
+
+9
+00:00:32.980 --> 00:00:35.760
+Quando acontece um pagamento daquele pedido,
+
+10
+00:00:35.900 --> 00:00:40.980
+também tem uma publicação para que outros interessados consigam pegar essa informação.
+
+11
+00:00:41.220 --> 00:00:46.420
+E quando o pedido é enviado, essa informação também é publicada.
+
+12
+00:00:47.580 --> 00:00:54.460
+Com a Exchange Fanout, se eu tiver essa Exchange aqui em todo esse contexto,
+
+13
+00:00:54.460 --> 00:01:00.120
+e a ligação com as filas, o que vai acontecer?
+
+14
+00:01:01.780 --> 00:01:06.080
+Todo mundo vai receber tudo, porque ela faz o que a gente chama de broadcasting,
+
+15
+00:01:06.080 --> 00:01:13.120
+ela espalha todas as mensagens para todas as filas envolvidas.
+
+16
+00:01:13.260 --> 00:01:14.800
+Daria para poder trabalhar dessa forma?
+
+17
+00:01:15.980 --> 00:01:19.280
+Uma vez que eu tenho o JSON dizendo ali,
+
+18
+00:01:19.640 --> 00:01:24.840
+essa mensagem aqui é o pedido criado ou não, o pedido pago, enfim,
+
+19
+00:01:24.860 --> 00:01:25.940
+Essa mensagem aqui é o pedido criado ou não, o pedido pago, enfim.
+
+20
+00:01:30.000 --> 00:01:38.240
+Cada uma dessas filas iria receber aquela mensagem ali e os consumidores iriam descartar as mensagens que não têm o interesse.
+
+21
+00:01:39.320 --> 00:01:44.300
+Isso pode acontecer, na verdade, existem muitas empresas que trabalham dessa forma,
+
+22
+00:01:41.520 --> 00:01:44.300
+acontecer, na verdade, existem muitas empresas que trabalham dessa forma
+
+23
+00:01:44.300 --> 00:01:45.860
+exatamente porque
+
+24
+00:01:45.860 --> 00:01:48.480
+não estão
+
+25
+00:01:48.480 --> 00:01:49.120
+sabendo
+
+26
+00:01:49.120 --> 00:01:51.880
+usar os tipos
+
+27
+00:01:51.880 --> 00:01:53.880
+das exchanges de forma correta, eu já vi
+
+28
+00:01:53.880 --> 00:01:55.260
+muita empresa dessa forma
+
+29
+00:01:55.260 --> 00:01:57.640
+inclusive dúvidas
+
+30
+00:01:57.640 --> 00:02:00.080
+tipo, eu estou recebendo
+
+31
+00:02:00.080 --> 00:02:02.000
+muitas mensagens, ReptMQ
+
+32
+00:02:02.000 --> 00:02:04.040
+que está demorando para processar
+
+33
+00:02:04.040 --> 00:02:05.840
+o que eu faço? É quando você vai entender
+
+34
+00:02:05.840 --> 00:02:08.280
+justamente a arquitetura
+
+35
+00:02:08.280 --> 00:02:10.460
+disso está errada. Então, isso é muito importante.
+
+36
+00:02:10.580 --> 00:02:11.660
+Então, o fanout daria,
+
+37
+00:02:12.180 --> 00:02:13.740
+a gente pode descartar mensagens,
+
+38
+00:02:13.900 --> 00:02:16.360
+mas você está desperdiçando o processamento.
+
+39
+00:02:16.960 --> 00:02:18.200
+Porque você está pegando
+
+40
+00:02:18.200 --> 00:02:19.940
+aqui mensagem na NFE, por exemplo,
+
+41
+00:02:20.080 --> 00:02:22.140
+de order criada, você não está
+
+42
+00:02:22.140 --> 00:02:25.780
+interessado nisso. Aí você vai ter que consumir essa mensagem,
+
+43
+00:02:26.820 --> 00:02:30.700
+dar lá o egg para o RabbitMQ removê-la para chegar outras.
+
+44
+00:02:31.220 --> 00:02:35.360
+Então, você está diminuindo o throughput das mensagens,
+
+45
+00:02:35.360 --> 00:02:37.340
+o tanto de mensagens que você está processando,
+
+46
+00:02:37.360 --> 00:02:38.840
+as mensagens que você precisa.
+
+47
+00:02:39.240 --> 00:02:42.040
+Então, dá, dá, não tem nada de errado,
+
+48
+00:02:42.580 --> 00:02:44.440
+mas você está desperdiçando recursos.
+
+49
+00:02:45.240 --> 00:02:48.240
+Daria para a gente poder fazer com a Exchange Direct?
+
+50
+00:02:49.780 --> 00:02:51.300
+Sim, também é possível.
+
+51
+00:02:52.880 --> 00:02:53.700
+Vamos pensar.
+
+52
+00:02:54.700 --> 00:02:58.360
+Na hora que eu for publicar aqui um order created,
+
+53
+00:03:00.360 --> 00:03:07.300
+desde que é feito o bind dessa fila com a Directly com a OrderCreated.
+
+54
+00:03:07.300 --> 00:03:12.460
+Então, vamos pensar assim, eu terei OrderCreated,
+
+55
+00:03:13.100 --> 00:03:17.920
+Order, pode ter Updated também, mas eu vou concentrar somente no que a gente precisa,
+
+56
+00:03:18.680 --> 00:03:22.380
+OrderPaid e OrderTiped.
+
+57
+00:03:23.380 --> 00:03:26.320
+São esses três aqui.
+
+58
+00:03:28.560 --> 00:03:30.560
+Se eu fizer o bind
+
+59
+00:03:30.560 --> 00:03:32.420
+com as filas corretas,
+
+60
+00:03:33.280 --> 00:03:34.080
+eu consigo
+
+61
+00:03:34.080 --> 00:03:38.300
+por exemplo, aqui eu estou publicando com
+
+62
+00:03:38.300 --> 00:03:39.680
+o order paid,
+
+63
+00:03:40.480 --> 00:03:42.080
+aí essa fila aqui vai ter
+
+64
+00:03:42.080 --> 00:03:44.720
+a routing key order paid
+
+65
+00:03:44.720 --> 00:03:48.820
+com a exchange direct, é a mesma coisa aqui.
+
+66
+00:03:51.880 --> 00:04:04.140
+Mas vamos pensar que na fila, por exemplo, de logs, you catch all, vai fazer com que a gente tenha que criar uma série de binds.
+
+67
+00:04:04.140 --> 00:04:09.580
+Não há limites, não tem problema você ter uma fila com muitos binds.
+
+68
+00:04:10.360 --> 00:04:15.360
+Mas a questão é que se surgirem novos eventos,
+
+69
+00:04:15.500 --> 00:04:20.960
+aí você tem que ficar indo nas filas fazendo esses binds.
+
+70
+00:04:21.580 --> 00:04:28.040
+E obviamente isso pode ser um trabalho manual que faz você não receber
+
+71
+00:04:28.040 --> 00:04:32.340
+aquela mensagem interessada naquela fila
+
+72
+00:04:32.340 --> 00:04:36.000
+vai também que a gente queira às vezes, sei lá
+
+73
+00:04:36.000 --> 00:04:40.000
+se eu quero receber aqui na minha fila
+
+74
+00:04:40.000 --> 00:04:42.620
+um order
+
+75
+00:04:42.620 --> 00:04:45.700
+chipped um order, chiped,
+
+76
+00:04:47.280 --> 00:04:49.600
+que poderia ser um econômico,
+
+77
+00:04:50.480 --> 00:04:51.300
+um express,
+
+78
+00:04:53.140 --> 00:04:54.440
+ou a mesma coisa,
+
+79
+00:04:56.440 --> 00:04:58.420
+econômico.
+
+80
+00:05:01.360 --> 00:05:05.080
+Se eu tivesse agora o interesse de receber apenas essas duas,
+
+81
+00:05:05.820 --> 00:05:08.000
+vamos pensar que quem está publicando aqui,
+
+82
+00:05:08.000 --> 00:05:13.200
+ele vai ter que fazer duas publicações, e não tem problema,
+
+83
+00:05:13.600 --> 00:05:17.820
+mas ele vai ter que fazer a publicação numa routing key order in chipet
+
+84
+00:05:17.820 --> 00:05:19.760
+para as filas continuarem a receber,
+
+85
+00:05:20.680 --> 00:05:24.060
+e agora estou criando uma nova routing key.
+
+86
+00:05:24.600 --> 00:05:31.720
+Então, isso vai ficando complexo de gerenciar, vai aumentando o número de routing keys, o número de bindings,
+
+87
+00:05:32.480 --> 00:05:36.160
+e vai se tornando difícil fazer esse roteamento.
+
+88
+00:05:37.000 --> 00:05:46.000
+Então a direct, ela suportaria melhor que a fanout, porque a fanout seria um desperdício de recursos, mas vai se tornando quando você tem esse ambiente complexo.
+
+89
+00:05:46.000 --> 00:05:53.000
+Aí que vai entrar justamente a exchange do tópico ou topic.
+
+90
+00:05:53.000 --> 00:05:56.000
+Pense no tópico como algo de um fórum.
+
+91
+00:05:56.000 --> 00:05:59.000
+A gente está criando um tópico de RaptMQ,
+
+92
+00:05:59.000 --> 00:06:08.460
+então eu quero ver ali tudo o que está relacionado com aquele tópico do ReptMQ,
+
+93
+00:06:08.660 --> 00:06:11.780
+quero ver as filas, as exchanges, comunicação
+
+94
+00:06:11.780 --> 00:06:16.100
+assíncrona, os padrões e tudo mais. Essa exchange
+
+95
+00:06:16.100 --> 00:06:20.060
+ela é poderosa porque ela é flexível, ela permite que as
+
+96
+00:06:20.060 --> 00:06:23.680
+routing keys sejam programadas com expressão regular,
+
+97
+00:06:24.460 --> 00:06:28.320
+então se você organizar muito bem as suas routing keys, você consegue
+
+98
+00:06:28.320 --> 00:06:32.360
+fazer um roteamento dinâmico, como se você
+
+99
+00:06:32.360 --> 00:06:36.360
+estivesse criando, acho que isso aqui vai ficar muito claro,
+
+100
+00:06:36.480 --> 00:06:40.340
+você não cria a sua rota do seu framework lá
+
+101
+00:06:40.340 --> 00:06:43.340
+com, sei lá, barra, orders,
+
+102
+00:06:44.120 --> 00:06:45.000
+id,
+
+103
+00:06:45.000 --> 00:06:49.000
+aqui você não tem um parâmetro dinâmico, pode ser passado qualquer coisa,
+
+104
+00:06:49.000 --> 00:06:54.000
+com esse exchange nós podemos criar esse tipo de coisa.
+
+105
+00:06:54.000 --> 00:06:58.000
+Nós vamos entender como funciona isso na prática,
+
+106
+00:06:58.000 --> 00:07:02.000
+mas primeiro eu quero que você entenda isso na teoria.
+
+107
+00:07:02.000 --> 00:07:11.240
+Vamos puxar um pouquinho mais pra cá essas filas aqui, pra que a gente
+
+108
+00:07:11.240 --> 00:07:19.560
+coloque a nossa exchange, a MQ topic também que existe por padrão lá no
+
+109
+00:07:19.560 --> 00:07:27.680
+RabbitMQ. Então nós vamos fazer a ligação aqui do consumidor com cada uma das filas.
+
+110
+00:07:30.540 --> 00:07:40.260
+E agora a ligação com as filas e as exchanges.
+
+111
+00:07:40.260 --> 00:07:47.100
+E aqui vem a ligação do producer
+
+112
+00:07:47.100 --> 00:07:49.740
+com a exchange
+
+113
+00:07:49.740 --> 00:07:51.480
+vai ficar um pouco bagunçado
+
+114
+00:07:51.480 --> 00:07:52.620
+exatamente porque a interface
+
+115
+00:07:52.620 --> 00:07:55.620
+também não ajuda muito
+
+116
+00:07:55.620 --> 00:07:57.720
+mas vamos pegar
+
+117
+00:07:57.720 --> 00:07:58.660
+aqui o primeiro caso
+
+118
+00:07:58.660 --> 00:08:01.520
+eu quero publicar aqui
+
+119
+00:08:01.520 --> 00:08:02.720
+uma ordem criada
+
+120
+00:08:02.720 --> 00:08:08.000
+e eu quero que ela venha aqui para logs.orders.query.
+
+121
+00:08:10.240 --> 00:08:14.980
+Então, qual que vai ser o bind que eu posso passar aqui?
+
+122
+00:08:16.700 --> 00:08:20.140
+Nós vamos criar um bind como se fosse um tipo de roteamento.
+
+123
+00:08:20.620 --> 00:08:29.740
+Quando eu estou trabalhando com uma URL, normalmente a gente não usa o ponto ali para poder segmentar o nosso endereço,
+
+124
+00:08:29.840 --> 00:08:32.240
+a não ser que a gente tenha um subdomínio.
+
+125
+00:08:35.900 --> 00:08:51.120
+Mas a gente pode usar a mesma ideia desse subdomínio com a routing key. Então, aqui eu quero colocar orders.hashtag.
+
+126
+00:08:52.880 --> 00:08:59.460
+Então, ficou ali, um pouquinho atrás aqui da linha, mas vamos lá.
+
+127
+00:09:00.640 --> 00:09:06.500
+Aqui eu vou publicar, então, o meu evento de criação da ordem.
+
+128
+00:09:06.500 --> 00:09:12.440
+Tem um id1, customer id, etc, etc, etc, etc.
+
+129
+00:09:14.320 --> 00:09:19.480
+Então vai ser order.created, como se a gente estivesse criando um domínio.
+
+130
+00:09:20.000 --> 00:09:21.680
+Eu vou publicar de um em um segundo.
+
+131
+00:09:22.480 --> 00:09:24.640
+Eu cometi dois erros que eu tenho que corrigir aqui.
+
+132
+00:09:24.720 --> 00:09:26.980
+Vamos passar tudo para o plural primeiro.
+
+133
+00:09:28.160 --> 00:09:30.980
+Então aqui vai ser order created.
+
+134
+00:09:31.600 --> 00:09:35.160
+Ainda não vai funcionar, porque aqui também tem que ser no singular.
+
+135
+00:09:36.500 --> 00:09:39.400
+Tinha colocado o plural em um e o singular no outro.
+
+136
+00:09:39.400 --> 00:09:42.440
+E o tipo da minha exchange está errado.
+
+137
+00:09:44.720 --> 00:09:45.880
+Ela tem que ser do tipo
+
+138
+00:09:45.880 --> 00:09:48.200
+topic. Então vamos editar
+
+139
+00:09:48.200 --> 00:09:48.500
+aqui.
+
+140
+00:09:50.500 --> 00:09:51.940
+Pronto. Então
+
+141
+00:09:51.940 --> 00:09:53.980
+eu tenho aqui o meu tipo e aqui
+
+142
+00:09:53.980 --> 00:09:55.180
+orders ainda.
+
+143
+00:09:56.100 --> 00:09:57.880
+Vou publicar de um
+
+144
+00:09:57.880 --> 00:10:00.100
+segundo. Vamos ver o que vai acontecer.
+
+145
+00:10:01.020 --> 00:10:01.340
+Então
+
+146
+00:10:01.340 --> 00:10:04.200
+essa fila já consegue pegar
+
+147
+00:10:04.200 --> 00:10:05.360
+order created.
+
+148
+00:10:05.480 --> 00:10:09.240
+O que significa esse order.hashtag?
+
+149
+00:10:10.160 --> 00:10:13.680
+A gente está lidando com o conceito de expressão regular.
+
+150
+00:10:14.600 --> 00:10:19.280
+Então, significa que qualquer coisa que começa com order.
+
+151
+00:10:19.800 --> 00:10:20.780
+Ele vai pegar.
+
+152
+00:10:22.780 --> 00:10:29.960
+Então, nós estamos criando algo como order.created, order.updated, order.cancelled,
+
+153
+00:10:30.260 --> 00:10:34.740
+order.qualquer coisa, como se fosse uma rota.
+
+154
+00:10:35.220 --> 00:10:37.020
+É uma rota que a gente está criando aqui.
+
+155
+00:10:37.020 --> 00:10:39.740
+E ajuda a organizar todo esse fluxo,
+
+156
+00:10:39.840 --> 00:10:41.560
+deixa muito claro o que está acontecendo.
+
+157
+00:10:41.540 --> 00:10:42.320
+muito claro o que está acontecendo.
+
+158
+00:10:42.320 --> 00:10:43.740
+Então ela só vai para essa fila.
+
+159
+00:10:43.740 --> 00:10:43.840
+Então, ela só vai por essa fila.
+
+160
+00:10:45.980 --> 00:10:50.080
+Agora, se eu chegar aqui na fila de NFE,
+
+161
+00:10:51.780 --> 00:10:54.380
+aqui eu quero pegar order.paid.
+
+162
+00:10:54.860 --> 00:10:55.480
+Apenas, né?
+
+163
+00:10:56.900 --> 00:10:58.440
+Então, agora eu vou publicar
+
+164
+00:10:58.440 --> 00:10:58.840
+aqui
+
+165
+00:10:58.840 --> 00:11:02.020
+o meu evento lá de...
+
+166
+00:11:02.020 --> 00:11:04.420
+Ah, tem a order1
+
+167
+00:11:04.420 --> 00:11:07.840
+com cliente de
+
+168
+00:11:07.840 --> 00:11:12.100
+dev status pago.
+
+169
+00:11:12.100 --> 00:11:13.920
+Então aqui será
+
+170
+00:11:13.920 --> 00:11:19.140
+order.paid. Então a gente pode ver que o comportamento da topic
+
+171
+00:11:19.140 --> 00:11:20.320
+incorpora
+
+172
+00:11:20.320 --> 00:11:22.160
+o conceito da direct
+
+173
+00:11:22.160 --> 00:11:24.260
+estendendo-o.
+
+174
+00:11:24.260 --> 00:11:27.440
+Então vamos colocar aqui agora de um em 1 segundo e fazer o envio.
+
+175
+00:11:29.560 --> 00:11:31.740
+Você está vendo que a fila de log
+
+176
+00:11:31.740 --> 00:11:35.940
+ao orders agora está recebendo duas mensagens e o consumidor na verdade
+
+177
+00:11:35.940 --> 00:11:39.780
+não está dando conta, né? Porque eu estou publicando de 1 em 1 segundo, não tem problema,
+
+178
+00:11:39.880 --> 00:11:44.020
+ele vai consumir tudo aqui, mas a tendência é ter mais
+
+179
+00:11:44.020 --> 00:11:45.640
+mensagens do que o consumidor,
+
+180
+00:11:45.780 --> 00:11:48.760
+obviamente criando mais instâncias, ele ia resolver.
+
+181
+00:11:49.620 --> 00:11:59.380
+Agora, aqui eu vou publicar a mesma coisa, id igual a 1, client id igual a 1,
+
+182
+00:11:59.380 --> 00:12:03.980
+e o status é enviado.
+
+183
+00:12:03.960 --> 00:12:05.840
+e o status é enviado.
+
+184
+00:12:10.560 --> 00:12:11.440
+Então aqui será order.tiped.
+
+185
+00:12:14.520 --> 00:12:20.560
+E aí vou começar a enviar. Então aqui para essa fila de e-mail Kiwi,
+
+186
+00:12:21.120 --> 00:12:23.880
+eu quero pegar, posso colocar,
+
+187
+00:12:22.160 --> 00:12:23.880
+o Kiwi, eu quero pegar posso colocar
+
+188
+00:12:23.880 --> 00:12:25.900
+ou o que eu já vi
+
+189
+00:12:25.900 --> 00:12:27.380
+de
+
+190
+00:12:27.380 --> 00:12:30.320
+order.hashtag
+
+191
+00:12:30.320 --> 00:12:32.280
+ou eu posso
+
+192
+00:12:32.280 --> 00:12:34.240
+usar também o order.asterisco
+
+193
+00:12:34.800 --> 00:12:36.260
+agora a gente vai ver
+
+194
+00:12:36.260 --> 00:12:37.920
+que o e-mail vai começar a receber
+
+195
+00:12:37.920 --> 00:12:39.320
+dos 3
+
+196
+00:12:39.320 --> 00:12:41.840
+aqui também em cima
+
+197
+00:12:41.840 --> 00:12:43.960
+ela já está recebendo de 3, ela está chegando ali
+
+198
+00:12:43.960 --> 00:12:45.200
+85, qual a diferença do asterisco para o hashtag Aqui também em cima ela já está recebendo de 3, ela está chegando ali em 85.
+
+199
+00:12:49.300 --> 00:12:50.000
+Qual a diferença do asterisco para o hashtag?
+
+200
+00:12:55.040 --> 00:12:55.660
+É que com hashtag eu tenho que começar qualquer coisa que começa com ponto order.
+
+201
+00:13:01.340 --> 00:13:04.060
+Já no asterisco eu tenho que ter obrigatoriamente qualquer coisa aqui depois.
+
+202
+00:13:05.760 --> 00:13:07.860
+Mas isso não seria a mesma
+
+203
+00:13:07.860 --> 00:13:09.580
+coisa? Vamos pensar
+
+204
+00:13:09.580 --> 00:13:10.860
+que, na verdade,
+
+205
+00:13:12.060 --> 00:13:13.860
+a gente não emite aqui um order
+
+206
+00:13:13.860 --> 00:13:16.300
+tipped. Eu emito
+
+207
+00:13:16.300 --> 00:13:17.520
+um order
+
+208
+00:13:17.520 --> 00:13:19.180
+express aqui,
+
+209
+00:13:20.000 --> 00:13:21.860
+ou econômico.
+
+210
+00:13:21.860 --> 00:13:24.360
+Aí, agora,
+
+211
+00:13:24.560 --> 00:13:25.960
+eu vou passar a enviar
+
+212
+00:13:25.960 --> 00:13:30.220
+essa mensagem aqui com o bind que eu coloquei.
+
+213
+00:13:31.860 --> 00:13:34.400
+Ele não vai conseguir pegar o order
+
+214
+00:13:34.400 --> 00:13:36.940
+tipped express.
+
+215
+00:13:36.940 --> 00:13:41.060
+Por quê? Ele vai analisar que eu tenho
+
+216
+00:13:41.060 --> 00:13:45.580
+que ter exatamente uma palavra depois e não mais um ponto
+
+217
+00:13:45.580 --> 00:13:51.580
+com outra, eu teria que colocar assim. Eu poderia trabalhar com esse modelo aqui
+
+218
+00:13:51.580 --> 00:13:55.740
+agora recebendo as mensagens.
+
+219
+00:13:56.340 --> 00:14:05.840
+Posso publicar dessa forma e aqui nos remete a algo bem bacana, porque como a gente vai fazendo essa segmentação,
+
+220
+00:14:07.100 --> 00:14:13.240
+eu posso ter uma fila que é receber,
+
+221
+00:14:13.240 --> 00:14:16.760
+eu poderia colocar assim,
+
+222
+00:14:20.440 --> 00:14:24.540
+tipped com asterisco no começo e asterisco no final.
+
+223
+00:14:25.420 --> 00:14:28.680
+Então tem que ter alguma coisa, começo e alguma coisa no final.
+
+224
+00:14:28.900 --> 00:14:33.580
+Eu pego, às vezes, não só o evento de pedido, mas como de outras coisas também.
+
+225
+00:14:34.680 --> 00:14:40.720
+Então ele permite flexibilizar a captura das mensagens, a cópia delas,
+
+226
+00:14:40.720 --> 00:14:45.000
+sem que eu tenha que ficar fazendo binds, melhorando a arquitetura
+
+227
+00:14:45.000 --> 00:14:50.000
+aqui da nossa comunicação. A gente já começa a ver como isso pode ser complexo.
+
+228
+00:14:50.000 --> 00:14:55.000
+Olha que interessante que a gente pode fazer aqui. Eu quero pegar tudo, né?
+
+229
+00:14:55.000 --> 00:15:00.000
+Então, imaginando que a gente usaria mais o nosso sistema
+
+230
+00:15:00.000 --> 00:15:05.660
+ou somente amq topic, ou somente um exchange do tipo topic,
+
+231
+00:15:05.800 --> 00:15:08.800
+eu posso colocar com hashtag.
+
+232
+00:15:09.080 --> 00:15:09.800
+Então, ele pega tudo.
+
+233
+00:15:11.240 --> 00:15:14.700
+Pega todos os eventos, independente se seja a order de outros
+
+234
+00:15:14.700 --> 00:15:16.360
+que eu poderia acrescentar aqui,
+
+235
+00:15:17.040 --> 00:15:20.080
+com que ele vai subindo rápido, o consumidor aqui não vai dar conta,
+
+236
+00:15:20.080 --> 00:15:24.200
+não tem problema, ele vai consumindo conforme ele consegue.
+
+237
+00:15:24.200 --> 00:15:25.000
+então não tem problema, ele vai consumindo conforme ele consegue.
+
+238
+00:15:32.600 --> 00:15:33.000
+Então essa exchange aqui, ela permite um roteamento muito melhor do que as outras duas,
+
+239
+00:15:42.780 --> 00:15:43.000
+exatamente por conta dessas duas, esses dois símbolos que permitem trabalhar com esse conceito de expressão regular.
+

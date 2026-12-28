@@ -1,0 +1,842 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.280
+Salve, 10 beleza? Continua nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.480 --> 00:00:09.180
+Nós vamos ver agora uma forma de a gente revalidar o cache de uma forma eficiente
+
+3
+00:00:09.180 --> 00:00:15.380
+utilizando o header last modified e outros headers para que a gente possa
+
+4
+00:00:15.380 --> 00:00:21.560
+otimizar essa comunicação toda e não ter que ficar sempre pegando as coisas do servidor.
+
+5
+00:00:21.740 --> 00:00:23.760
+A nossa intenção é justamente essa. Vamos lá.
+
+6
+00:00:25.580 --> 00:00:27.860
+Eu já tinha adicionado uma configuração no Nginx,
+
+7
+00:00:27.900 --> 00:00:32.460
+como eu tinha falado para vocês, que eu ia passando tudo calmamente.
+
+8
+00:00:32.460 --> 00:00:37.280
+Eu fiz aqui um outro location, simbolizando que a nossa aplicação
+
+9
+00:00:37.280 --> 00:00:40.700
+está servindo também arquivos estáticos,
+
+10
+00:00:40.880 --> 00:00:48.280
+e eu vou depois relacionar esse contexto do last modified com a API também. Mas entender
+
+11
+00:00:48.280 --> 00:00:51.420
+o conceito de cache como um todo é importante.
+
+12
+00:00:51.960 --> 00:00:55.160
+Então quando acessar localhost na porta
+
+13
+00:00:55.160 --> 00:01:00.340
+4000 barra static, qualquer coisa
+
+14
+00:01:00.340 --> 00:01:04.440
+ele vai bater nesse endereço
+
+15
+00:01:04.440 --> 00:01:05.820
+lá dentro do container doc.
+
+16
+00:01:07.620 --> 00:01:13.520
+Tudo que estiver lá dentro, a gente vai puxar os arquivos, vai expirar em 30 dias, então
+
+17
+00:01:13.520 --> 00:01:17.300
+é um cache de 30 dias, isso aqui já é uma configuração no próprio servidor.
+
+18
+00:01:18.220 --> 00:01:26.100
+E sempre quando esses arquivos forem devolvidos para quem estiver acessando, estou acrescentando
+
+19
+00:01:26.100 --> 00:01:29.920
+o cache control public, então ele é público, né?
+
+20
+00:01:29.920 --> 00:01:33.760
+Esses arquivos de CSS, arquivo de fonte, imagens,
+
+21
+00:01:33.820 --> 00:01:38.160
+essas coisas todas seriam mais ou menos por aqui que a gente faria.
+
+22
+00:01:39.220 --> 00:01:42.160
+Então, eu fiz aqui um static
+
+23
+00:01:42.160 --> 00:01:45.940
+que tem um style.css, a gente já criado isso aqui já,
+
+24
+00:01:46.880 --> 00:01:52.000
+e isso aqui vai ser compartilhado justamente com o barra var www.html,
+
+25
+00:01:52.980 --> 00:01:55.780
+na pastinha static lá dentro, tá?
+
+26
+00:01:57.320 --> 00:01:59.520
+Então eu posso adicionar outros arquivos se eu quiser brincar aqui.
+
+27
+00:01:59.520 --> 00:02:02.440
+Aí na raiz do meu projeto eu criei um index.html,
+
+28
+00:02:02.980 --> 00:02:06.360
+simples demais, que vai ter apenas um link ali pro arquivo.
+
+29
+00:02:06.360 --> 00:02:14.340
+Então ele faz a chamada pro localhost na porta 4000. A gente já estava utilizando antes aquele
+
+30
+00:02:14.340 --> 00:02:23.260
+npx serve, então posso justamente continuar utilizando ele. Aí um detalhe que eu quero mudar aqui,
+
+31
+00:02:23.420 --> 00:02:31.440
+inclusive eu estava esquecendo, eu vou colocar o max-age igual a 20 porque senão o Nginx coloca
+
+32
+00:02:32.180 --> 00:02:36.980
+isso aqui com um número muito absurdo e vai ser ruim pra gente poder testar, então no
+
+33
+00:02:36.980 --> 00:02:40.440
+caso aqui eu preciso parar os containers, posso fazer esse rebuild aqui com
+
+34
+00:02:40.440 --> 00:02:46.000
+dev containers, separo os containers e roda o docker-compose-up novamente.
+
+35
+00:02:46.000 --> 00:03:05.200
+Vamos aguardar ele subir de novo. Pronto. Então aqui já vai abrir o terminal e eu vou rodar o npm run dev. Então eu posso abrir aqui o meu navegador.
+
+36
+00:03:11.200 --> 00:03:11.280
+De preferência para, agora principalmente aqui, uma aba anônima para poder ficar fácil.
+
+37
+00:03:13.900 --> 00:03:17.300
+Ele já vai abrir o... Inclusive eu não devia ter feito isso sem o DevTools estar aberto.
+
+38
+00:03:17.300 --> 00:03:21.760
+Porque eu não consigo mostrar para vocês o que aconteceu ali.
+
+39
+00:03:22.420 --> 00:03:29.640
+Então, vamos abrir aqui. Beleza. Ele já vai pegar aquele
+
+40
+00:03:29.640 --> 00:03:49.900
+index.html lá e a gente vai ver que o index, ou melhor, o index já foi carregado e o style.css Acrescentando que esse max age igual a esse valor
+
+41
+00:04:03.000 --> 00:04:07.000
+exatamente por conta da...
+
+42
+00:04:12.000 --> 00:04:17.000
+desse expires aqui, esse expires na verdade eu vou deixar ele comentado aqui
+
+43
+00:04:19.000 --> 00:04:21.000
+ele tá forçando...
+
+44
+00:04:25.960 --> 00:04:26.460
+ele tá duplicando ali os headers e a gente pode ter problemas para poder fazer uma validação.
+
+45
+00:04:26.740 --> 00:04:27.280
+Beleza.
+
+46
+00:04:31.200 --> 00:04:31.360
+Então, vamos lá.
+
+47
+00:04:35.560 --> 00:04:43.480
+Aí eu posso fazer aqui o contra F5, né, que aí ele força a captura aqui novamente. Vamos forçar e ver agora que está bonitinho ali com uns 20 segundos.
+
+48
+00:04:44.200 --> 00:04:47.880
+Então, a partir de agora, quando eu atualizar, ele já está pegando do cache,
+
+49
+00:04:47.980 --> 00:04:52.300
+mas a resposta que veio lá do Nginx, ela veio com last modified,
+
+50
+00:04:52.460 --> 00:04:55.760
+que é justamente a data, a última data de modificação do arquivo.
+
+51
+00:04:56.300 --> 00:05:00.480
+Isso é muito comum, você pode acessar qualquer site e você vai ver essa data aqui.
+
+52
+00:05:01.540 --> 00:05:04.060
+Mas por que ela vai ser importante?
+
+53
+00:05:10.500 --> 00:05:16.860
+aqui. Mas por que ela vai ser importante? Porque a partir dela nós podemos não pegar esse arquivo e verificar lá no servidor de origem, no caso aqui o próprio
+
+54
+00:05:16.860 --> 00:05:21.840
+NGINX, não é o Node.js que está servindo isso, se esse arquivo foi modificado, se não foi,
+
+55
+00:05:21.840 --> 00:05:25.200
+então não tem porque baixar ele novamente.
+
+56
+00:05:32.980 --> 00:05:35.480
+Vamos pegar aqui os logs, e eu vou quicar aqui tudo, para deixar tudo limpinho.
+
+57
+00:05:39.340 --> 00:05:39.460
+Já passou 20 segundos? Provavelmente, né? Eu acredito que sim.
+
+58
+00:05:41.760 --> 00:05:45.160
+Então, vamos atualizar aqui novamente. Ele pegou o arquivo.
+
+59
+00:05:51.960 --> 00:05:52.180
+E aqui nós temos um status code diferente do que a gente está acostumado.
+
+60
+00:05:56.500 --> 00:05:58.420
+Até mesmo para o localhost, que é o 304.
+
+61
+00:06:02.580 --> 00:06:05.400
+Isso aqui é da casa dos status codes de redirecionamento. Que a gente comentou aqui no curso, mas agora
+
+62
+00:06:05.400 --> 00:06:08.040
+a gente vai falar um pouquinho mais sobre eles
+
+63
+00:06:08.040 --> 00:06:10.080
+provavelmente você já conhece o
+
+64
+00:06:10.080 --> 00:06:12.720
+301 e o 302
+
+65
+00:06:12.720 --> 00:06:13.920
+que são status codes
+
+66
+00:06:13.920 --> 00:06:15.560
+utilizados ali pra que você
+
+67
+00:06:15.560 --> 00:06:18.500
+informe pra ele pegar o location
+
+68
+00:06:18.500 --> 00:06:20.280
+e redirecionar pra um outro
+
+69
+00:06:20.280 --> 00:06:22.420
+lugar, talvez o seu domínio
+
+70
+00:06:22.420 --> 00:06:23.320
+ele mudou, enfim
+
+71
+00:06:23.320 --> 00:06:34.140
+tem várias aplicações disso, mas o status code 304 é usado justamente para fins de cache,
+
+72
+00:06:34.200 --> 00:06:45.500
+ele vai informar se a resposta não foi modificada, então o cliente pode continuar usando a mesma versão que ele tem local.
+
+73
+00:06:45.880 --> 00:06:48.300
+E é justamente o que o próprio Nginx está fazendo.
+
+74
+00:06:48.440 --> 00:06:49.660
+Aqui é a resposta dele, né?
+
+75
+00:06:51.660 --> 00:06:57.860
+Quando ele recebeu essa requisição para poder acessar esse style.css,
+
+76
+00:06:58.680 --> 00:07:02.660
+ele já tinha essa informação da última modificação
+
+77
+00:07:03.260 --> 00:07:07.000
+e comparou com o que o browser enviou. Que
+
+78
+00:07:07.000 --> 00:07:15.640
+informação é essa? Vamos pegar aqui. Está vendo? Request headers. Nós temos essa informação
+
+79
+00:07:15.640 --> 00:07:25.440
+aqui. T está modificado desde essa data que está aqui.
+
+80
+00:07:26.860 --> 00:07:28.400
+O que está acontecendo aqui?
+
+81
+00:07:28.580 --> 00:07:30.220
+Isso é passado na request.
+
+82
+00:07:31.100 --> 00:07:34.320
+Então, o Nginx vai pegar essa data
+
+83
+00:07:34.320 --> 00:07:41.840
+e vai comparar com a data do last modifier do arquivo que ele tem lá.
+
+84
+00:07:42.840 --> 00:07:47.900
+Ele já armazena, ele não precisa nem ler o arquivo para poder verificar isso.
+
+85
+00:07:49.120 --> 00:07:55.180
+Mas a questão é que esse header é comparado com a última modificação do arquivo.
+
+86
+00:07:55.280 --> 00:08:10.400
+Então, o que o Nginx vai melhor, o browser, ele já tem esse style.css.
+
+87
+00:08:10.400 --> 00:08:23.640
+E aqui nós iniciamos um conceito chamado de, que você vai ouvir muito nessa questão de cache, que é o style, que é igual a obsoleto.
+
+88
+00:08:25.640 --> 00:08:33.040
+E o fresh, que é igual a novo, fresco.
+
+89
+00:08:36.040 --> 00:08:46.300
+Esse nosso stale aqui, ele está stale, ele está obsoleto
+
+90
+00:08:46.300 --> 00:08:47.760
+mas ele continua lá
+
+91
+00:08:47.760 --> 00:08:50.280
+então ele fez a chamada
+
+92
+00:08:50.280 --> 00:08:52.200
+retornou um 304
+
+93
+00:08:52.200 --> 00:08:53.960
+o browser
+
+94
+00:08:53.960 --> 00:08:55.900
+vai pegar o obsoleto
+
+95
+00:08:55.900 --> 00:08:58.220
+e vai continuar utilizando ele
+
+96
+00:08:58.220 --> 00:09:02.300
+então é assim que está funcionando
+
+97
+00:09:02.300 --> 00:09:03.200
+essa história
+
+98
+00:09:03.200 --> 00:09:04.720
+tá
+
+99
+00:09:04.720 --> 00:09:05.780
+e esse last modifier é muito utilizado para essa questão de arquivos, né Então é assim que está funcionando essa história.
+
+100
+00:09:09.440 --> 00:09:09.820
+E esse Last Modify é muito utilizado para essa questão de arquivos.
+
+101
+00:09:14.960 --> 00:09:15.880
+Você já percebeu, às vezes, que você está tentando baixar do celular, principalmente, tem esse controle,
+
+102
+00:09:20.600 --> 00:09:21.060
+você está tentando baixar um PDF, vendo alguma coisa de arquivo, e aí o celular fala,
+
+103
+00:09:24.920 --> 00:09:25.760
+é a mesma versão, você tem certeza que você quer baixar? É justamente
+
+104
+00:09:25.760 --> 00:09:27.600
+isso aí que tá acontecendo por debaixo
+
+105
+00:09:27.600 --> 00:09:29.880
+dos panos. E o browser, no caso, usa isso aqui
+
+106
+00:09:29.880 --> 00:09:32.020
+pra poder otimizar. Então, apesar da gente
+
+107
+00:09:32.020 --> 00:09:33.220
+estar fazendo uma chamada
+
+108
+00:09:33.220 --> 00:09:34.660
+pro servidor,
+
+109
+00:09:35.780 --> 00:09:37.500
+mas o resultado disso,
+
+110
+00:09:37.600 --> 00:09:38.940
+olha, aqui na response,
+
+111
+00:09:40.220 --> 00:09:41.660
+ele tá até retornando
+
+112
+00:09:41.660 --> 00:09:43.040
+esse resultado, mas tem como
+
+113
+00:09:43.040 --> 00:09:46.080
+pedir pra ele não retornar, inclusive.
+
+114
+00:09:47.740 --> 00:09:50.220
+A gente não poderia ter nada.
+
+115
+00:09:50.660 --> 00:09:54.780
+Você pegaria só o que está local. A questão é essa.
+
+116
+00:09:54.780 --> 00:09:57.780
+E isso pode ser usado justamente para API.
+
+117
+00:09:58.180 --> 00:10:02.480
+Mas não é muito comum. Eu vou explicar o problema em relação a isso.
+
+118
+00:10:04.060 --> 00:10:06.560
+Como que funcionaria aqui no caso, por exemplo,
+
+119
+00:10:06.740 --> 00:10:10.420
+vamos pegar a parte de produtos, né? Quero fazer o
+
+120
+00:10:10.420 --> 00:10:14.480
+cache dos produtos aqui a partir disso. Então a primeira coisa, eu tenho que
+
+121
+00:10:14.480 --> 00:10:18.520
+escolher, aqui fazer um set
+
+122
+00:10:18.520 --> 00:10:22.480
+last modified
+
+123
+00:10:23.140 --> 00:10:26.680
+passando uma data.
+
+124
+00:10:27.700 --> 00:10:28.680
+Mas qual é a data?
+
+125
+00:10:29.700 --> 00:10:30.660
+Eu poderia pegar
+
+126
+00:10:30.660 --> 00:10:33.460
+o produto
+
+127
+00:10:33.460 --> 00:10:34.960
+com a última data
+
+128
+00:10:34.960 --> 00:10:36.300
+atualizada, né?
+
+129
+00:10:36.860 --> 00:10:38.220
+Poderia ter lá um updated
+
+130
+00:10:38.220 --> 00:10:39.720
+at.
+
+131
+00:10:41.180 --> 00:10:43.000
+E eu pego o último produto
+
+132
+00:10:43.000 --> 00:10:49.040
+atualizado. Porque aí eu sei que enquanto essa data não mudar,
+
+133
+00:10:49.140 --> 00:10:53.480
+é que eu vou retornando a minha mesma listagem de produtos, inclusive não aqui, né, no de baixo.
+
+134
+00:10:54.100 --> 00:11:00.300
+Eu poderia ter, por exemplo, um método no meu ProductService que pegaria o último produto,
+
+135
+00:11:00.300 --> 00:11:07.580
+ele retornaria ordenado aí pelo, pegaria o o último com a data mais atualizada e eu colocaria essa data aqui.
+
+136
+00:11:07.840 --> 00:11:11.260
+Tem que ser uma data no formato UTC.
+
+137
+00:11:12.540 --> 00:11:25.320
+Aí a questão da gente otimizar essa revalidação do cache entra justamente em eu vou pegar aqui o res
+
+138
+00:11:25.320 --> 00:11:27.900
+melhor, o rec
+
+139
+00:11:27.900 --> 00:11:29.240
+com
+
+140
+00:11:29.240 --> 00:11:32.180
+em headers aqui
+
+141
+00:11:32.180 --> 00:11:33.940
+com a data
+
+142
+00:11:33.940 --> 00:11:36.020
+que foi passada
+
+143
+00:11:36.020 --> 00:11:38.660
+se eu verificar
+
+144
+00:11:38.660 --> 00:11:41.200
+que ela é igual a última data
+
+145
+00:11:41.200 --> 00:11:42.180
+do meu produto
+
+146
+00:11:42.180 --> 00:11:43.700
+que eu consultaria
+
+147
+00:11:43.700 --> 00:11:46.080
+então eu faria justamente isso aqui
+
+148
+00:11:46.080 --> 00:11:48.100
+eu não precisaria
+
+149
+00:11:48.100 --> 00:11:49.840
+retornar o dado novamente
+
+150
+00:11:49.840 --> 00:11:50.540
+porque
+
+151
+00:11:50.540 --> 00:11:54.200
+isso aqui faz com que os dados
+
+152
+00:11:54.200 --> 00:11:55.020
+utilizarem
+
+153
+00:11:55.020 --> 00:11:58.160
+os dados que foram utilizados no tráfico
+
+154
+00:11:58.160 --> 00:11:59.300
+seja muito menor
+
+155
+00:11:59.300 --> 00:12:01.640
+poxa, você fez apenas um get
+
+156
+00:12:01.640 --> 00:12:04.140
+e ele está retornando um 304
+
+157
+00:12:04.140 --> 00:12:07.000
+sem nenhum dado, sem paginação, sem link, sem nada.
+
+158
+00:12:07.740 --> 00:12:14.540
+Então, seria a responsabilidade de quem está fazendo a chamada continuar utilizando os dados,
+
+159
+00:12:14.540 --> 00:12:21.740
+mesmo que eles ficaram obsoletos agora, eles poderiam continuar sendo utilizados.
+
+160
+00:12:26.360 --> 00:12:33.560
+continuar sendo utilizados, ainda sim eu poderia colocar um novo cache aqui pra eles. Poderia utilizar aqui um novo cache control, posso continuar retornando o last modified,
+
+161
+00:12:33.560 --> 00:12:39.940
+mas colocaria aqui um novo cache control adicionando mais tempo.
+
+162
+00:12:39.940 --> 00:12:44.400
+Aí ele não vai fazer chamada durante aquele tempo, quando ele precisar revalidar ele vem
+
+163
+00:12:44.400 --> 00:12:48.860
+aqui e faz novamente.
+
+164
+00:12:49.120 --> 00:12:56.540
+Então, eu vou deixar isso aqui comentado, mas qual é o problema da gente usar o last modified para dados dinâmicos?
+
+165
+00:12:56.540 --> 00:13:08.820
+Porque se você tiver uma estrutura do JSON, por exemplo, que mudou agora, ao invés do total, você tem aqui um XPTO igual a qualquer coisa.
+
+166
+00:13:10.620 --> 00:13:27.040
+Quando bater uma nova chamada na API, ele vai retornar o 304 não modificado, porque ele vai se basear na data de última modificação do produto, ele não vai olhar a estrutura do JSON.
+
+167
+00:13:27.760 --> 00:13:33.940
+Então, para essa geração dinâmica de dados, ela não é eficiente.
+
+168
+00:13:34.080 --> 00:13:41.280
+Imagina, você vai continuar retornando à estrutura antiga, aí quem está pegando lá já está esperando o XPTO,
+
+169
+00:13:41.420 --> 00:13:46.020
+o XPTO não vem até você achar o problema, enfim, aí o cache também pode
+
+170
+00:13:46.020 --> 00:13:48.260
+trazer, se você usar de forma errada,
+
+171
+00:13:49.280 --> 00:13:50.180
+pode quebrar
+
+172
+00:13:50.180 --> 00:13:51.380
+a sua
+
+173
+00:13:51.380 --> 00:13:54.000
+aplicação cliente, né?
+
+174
+00:13:54.000 --> 00:13:55.940
+Como pode quebrar outras aplicações também, que são
+
+175
+00:13:55.940 --> 00:13:57.840
+clientes que podem ser outras
+
+176
+00:13:57.840 --> 00:14:00.180
+back-ends, não necessariamente só o front.
+
+177
+00:14:01.340 --> 00:14:01.860
+Mas
+
+178
+00:14:01.860 --> 00:14:03.880
+o importante é a gente entender que
+
+179
+00:14:03.880 --> 00:14:05.380
+isso aqui existe
+
+180
+00:14:05.380 --> 00:14:07.560
+é baseado na data
+
+181
+00:14:07.560 --> 00:14:08.680
+e nós temos também
+
+182
+00:14:08.680 --> 00:14:10.500
+outros
+
+183
+00:14:10.500 --> 00:14:13.440
+headers para poder fazer
+
+184
+00:14:13.440 --> 00:14:15.180
+a validação aqui da data
+
+185
+00:14:15.180 --> 00:14:16.380
+você pode dar uma olhada
+
+186
+00:14:16.380 --> 00:14:19.060
+na documentação ali da Mozilla
+
+187
+00:14:19.060 --> 00:14:21.440
+não vou entrar tão profundamente
+
+188
+00:14:21.440 --> 00:14:22.900
+nesse ponto
+
+189
+00:14:22.900 --> 00:14:26.500
+mas a gente pode chamar isso aqui de validação condicional.
+
+190
+00:14:26.860 --> 00:14:34.040
+Sempre, tanto a nossa API quanto os servidores intermediários ali que estão com cache,
+
+191
+00:14:34.140 --> 00:14:41.440
+eles podem já retornar o 304 e a gente consegue esse comportamento com o Nginx aqui.
+
+192
+00:14:42.220 --> 00:14:45.160
+O Nginx, como ele já está fazendo o caixamento ali,
+
+193
+00:14:45.240 --> 00:14:48.660
+eu consigo fazer com que ele retorne o 304
+
+194
+00:14:48.660 --> 00:14:52.420
+sem que tenha que bater lá na API novamente.
+
+195
+00:14:52.660 --> 00:14:54.700
+Mas se tiver que bater lá na API, o ponto é assim,
+
+196
+00:14:54.960 --> 00:14:59.000
+processar o recurso, muitas vezes a gente acha que a lentidão
+
+197
+00:14:59.000 --> 00:15:04.520
+está em você executar o código de negócio.
+
+198
+00:15:04.540 --> 00:15:08.040
+está em você executar o código de negócio.
+
+199
+00:15:08.760 --> 00:15:13.420
+E... A lentidão também passa por você pegar esse JSON
+
+200
+00:15:13.420 --> 00:15:16.340
+que está fazendo parte da linguagem de programação
+
+201
+00:15:16.340 --> 00:15:19.720
+e serializar ele para string.
+
+202
+00:15:19.880 --> 00:15:22.340
+Isso consome processamento e tempo, tá?
+
+203
+00:15:24.660 --> 00:15:26.220
+Então, mesmo que você revalide
+
+204
+00:15:26.220 --> 00:15:27.540
+direto na
+
+205
+00:15:27.540 --> 00:15:30.200
+API, só de você não estar retornando
+
+206
+00:15:30.200 --> 00:15:31.680
+os dados, só um 304
+
+207
+00:15:31.680 --> 00:15:33.520
+isso aqui é um estalo
+
+208
+00:15:33.520 --> 00:15:35.740
+então muda totalmente a dinâmica
+
+209
+00:15:35.740 --> 00:15:37.960
+show de bola pessoal, então vamos continuar essa saga
+
+210
+00:15:37.960 --> 00:15:39.640
+é isso aí, e até a próxima
+

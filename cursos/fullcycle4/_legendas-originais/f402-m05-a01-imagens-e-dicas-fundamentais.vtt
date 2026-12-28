@@ -1,0 +1,858 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:06.360
+Bom, pessoal, nesse capítulo faremos diversos exemplos
+
+2
+00:00:06.360 --> 00:00:12.160
+para que nós possamos entender um pouco mais sobre as imagens Docker.
+
+3
+00:00:12.540 --> 00:00:16.600
+O tempo todo eu venho falando sobre imagens aqui para vocês,
+
+4
+00:00:16.740 --> 00:00:18.620
+desde a execução de um novo container,
+
+5
+00:00:19.080 --> 00:00:23.200
+e é óbvio, para que eu conseguisse dar exemplos para a execução de container,
+
+6
+00:00:23.480 --> 00:00:25.200
+eu tinha que falar de imagens.
+
+7
+00:00:30.700 --> 00:00:32.420
+Mas agora chegou a hora de a gente falar especificamente aqui sobre as imagens.
+
+8
+00:00:32.820 --> 00:00:34.620
+E o que eu acho muito importante
+
+9
+00:00:34.620 --> 00:00:38.780
+é você conseguir se sentir confortável a lidar com isso
+
+10
+00:00:38.780 --> 00:00:43.360
+e entender como que funcionam as nuances das imagens.
+
+11
+00:00:43.800 --> 00:00:49.100
+Lembrando que tá, que posteriormente nós também faremos a criação
+
+12
+00:00:49.100 --> 00:00:52.820
+das nossas próprias imagens personalizadas
+
+13
+00:00:52.820 --> 00:00:56.800
+para que a gente possa, por exemplo, colocar um sistema em produção
+
+14
+00:00:56.800 --> 00:01:02.620
+ou preparar uma imagem mesmo para nos ajudar em ambiente de desenvolvimento, beleza?
+
+15
+00:01:03.400 --> 00:01:07.180
+Nessa tela aqui que você está vendo, você está percebendo aqui
+
+16
+00:01:07.180 --> 00:01:12.540
+que eu tenho as imagens que foram baixadas na minha máquina, tá?
+
+17
+00:01:12.920 --> 00:01:17.300
+Então, se você perceber aqui, eu rodei um comando chamado Docker Images, tá?
+
+18
+00:01:17.680 --> 00:01:19.660
+Vou rodar novamente aqui somente para você ver.
+
+19
+00:01:20.240 --> 00:01:27.020
+Docker Images, ele traz todas as imagens que estão criadas aqui no meu computador.
+
+20
+00:01:27.300 --> 00:01:27.500
+Legal?
+
+21
+00:01:27.940 --> 00:01:31.700
+Agora, tem alguns pontos bem importantes que eu quero que você entenda.
+
+22
+00:01:32.320 --> 00:01:34.840
+Toda a imagem, ela tem um ID.
+
+23
+00:01:35.320 --> 00:01:38.780
+Esse ID, novamente, é um hexadecimal, normalmente grandão,
+
+24
+00:01:39.100 --> 00:01:41.300
+mas ele traz aqui esse início.
+
+25
+00:01:41.660 --> 00:01:46.080
+Então, dá para a gente saber, basicamente, qual é o
+
+26
+00:01:46.080 --> 00:01:48.080
+ID daquela imagem e ele é único
+
+27
+00:01:48.080 --> 00:01:49.040
+aí de forma geral.
+
+28
+00:01:50.160 --> 00:01:51.860
+Um outro ponto importante
+
+29
+00:01:51.860 --> 00:01:53.940
+que você tem que levar em conta é o
+
+30
+00:01:53.940 --> 00:01:56.060
+próprio nome da imagem.
+
+31
+00:01:56.460 --> 00:01:58.040
+Então, até agora, a gente tinha
+
+32
+00:01:58.040 --> 00:01:59.440
+trabalhado com o Nginx,
+
+33
+00:01:59.760 --> 00:02:01.840
+com o BusyBox, né, que a gente utilizou
+
+34
+00:02:01.840 --> 00:02:03.720
+pra extrair, compactar e fazer backup
+
+35
+00:02:03.720 --> 00:02:05.240
+de volume.
+
+36
+00:02:06.140 --> 00:02:07.960
+RabbitMQ, eu já tinha esse cara na minha máquina,
+
+37
+00:02:08.280 --> 00:02:10.080
+tá? E aqui, tá?
+
+38
+00:02:10.400 --> 00:02:12.180
+A gente tem o nosso Hello
+
+39
+00:02:12.180 --> 00:02:14.260
+World, tá? Então, a gente
+
+40
+00:02:14.260 --> 00:02:15.860
+tem nesse momento aqui quatro
+
+41
+00:02:15.860 --> 00:02:18.160
+imagens instaladas no meu computador.
+
+42
+00:02:18.780 --> 00:02:20.140
+O mais interessante de tudo,
+
+43
+00:02:20.220 --> 00:02:22.340
+como eu falei pra vocês em relação a imagens,
+
+44
+00:02:22.340 --> 00:02:24.360
+é que elas funcionam por
+
+45
+00:02:24.360 --> 00:02:25.360
+camadas.
+
+46
+00:02:25.880 --> 00:02:30.260
+Então, por exemplo, se o BusyBox tem uma camada
+
+47
+00:02:30.260 --> 00:02:34.440
+parecida com o do Nginx ou igual ao do Nginx,
+
+48
+00:02:34.780 --> 00:02:37.520
+eu não preciso baixar todos os arquivos do BusyBox
+
+49
+00:02:37.520 --> 00:02:38.860
+e todos os do Nginx.
+
+50
+00:02:39.160 --> 00:02:41.600
+Eles são montados por esses layers
+
+51
+00:02:41.600 --> 00:02:45.260
+e você vai entender, inclusive, como que esses layers são gerados
+
+52
+00:02:45.260 --> 00:02:49.480
+quando nós vamos criar a nossa própria imagem, tá?
+
+53
+00:02:49.740 --> 00:02:53.400
+Agora, um ponto importante aqui que eu quero que você se ligue é o seguinte,
+
+54
+00:02:53.820 --> 00:02:58.120
+toda vez que você olhar aqui repositório e ver o nome das imagens,
+
+55
+00:02:58.440 --> 00:03:05.540
+é porque essas imagens normalmente elas vieram de um lugar e nesse momento elas estão aqui na minha máquina, tá?
+
+56
+00:03:05.860 --> 00:03:11.800
+Agora, a grande nuance de tudo é essa coluna aqui chamada de tag.
+
+57
+00:03:12.160 --> 00:03:15.200
+O que que essa tag funciona, né?
+
+58
+00:03:15.200 --> 00:03:16.160
+Pra que que ela serve?
+
+59
+00:03:16.920 --> 00:03:17.900
+Eu diria, tá?
+
+60
+00:03:18.000 --> 00:03:22.580
+Se alguma vez alguém falasse, substitua essa tag por um outro nome,
+
+61
+00:03:23.080 --> 00:03:25.700
+eu substituiria por version, tá?
+
+62
+00:03:26.180 --> 00:03:32.480
+Basicamente, a tag, normalmente, ela é utilizada para a gente versionar a nossa imagem.
+
+63
+00:03:32.940 --> 00:03:37.640
+Você deve estar percebendo aqui também que nós temos algumas tags
+
+64
+00:03:37.640 --> 00:03:40.620
+que estão escritas aqui como latest, tá?
+
+65
+00:03:40.860 --> 00:03:43.680
+Ou seja, última versão, tá?
+
+66
+00:03:43.960 --> 00:03:45.420
+E o que isso significa?
+
+67
+00:03:45.960 --> 00:03:48.200
+Significa o seguinte, pessoal, vamos imaginar
+
+68
+00:03:48.200 --> 00:03:49.940
+que eu vou criar uma imagem
+
+69
+00:03:49.940 --> 00:03:52.120
+e eu vou, nessa imagem
+
+70
+00:03:52.120 --> 00:03:53.980
+que eu vou criar, eu vou gerar uma tag
+
+71
+00:03:53.980 --> 00:03:55.980
+de 1.0, legal?
+
+72
+00:03:56.900 --> 00:03:58.000
+Você concorda
+
+73
+00:03:58.000 --> 00:04:00.460
+comigo que essa tag 1.0
+
+74
+00:04:00.460 --> 00:04:02.220
+nesse momento
+
+75
+00:04:02.220 --> 00:04:04.240
+é a última versão
+
+76
+00:04:04.240 --> 00:04:05.340
+dessa imagem?
+
+77
+00:04:06.280 --> 00:04:07.860
+Credito que sim. Então,
+
+78
+00:04:07.960 --> 00:04:10.120
+na hora de eu criar a minha imagem,
+
+79
+00:04:10.340 --> 00:04:11.220
+o que eu vou fazer?
+
+80
+00:04:11.820 --> 00:04:13.880
+Eu vou simplesmente criar essa
+
+81
+00:04:13.880 --> 00:04:15.300
+tag 1.0
+
+82
+00:04:15.300 --> 00:04:17.980
+e também vou criar uma
+
+83
+00:04:17.980 --> 00:04:19.520
+tag chamada latest,
+
+84
+00:04:19.900 --> 00:04:21.980
+que na realidade vai ser a
+
+85
+00:04:21.980 --> 00:04:23.280
+mesma que a 1.0.
+
+86
+00:04:23.740 --> 00:04:28.500
+Agora, vamos imaginar que a gente teve uma atualização nessa imagem.
+
+87
+00:04:28.740 --> 00:04:30.560
+Então, eu precisei gerar uma outra versão.
+
+88
+00:04:31.140 --> 00:04:35.960
+Então, eu gero aqui a 1.1 e faço a geração, né?
+
+89
+00:04:36.040 --> 00:04:40.520
+Ou a regeneração, sei lá como você queira chamar,
+
+90
+00:04:40.520 --> 00:04:42.680
+da nossa tag latest.
+
+91
+00:04:43.020 --> 00:04:46.720
+Mas a tag latest aqui, adivinha o que vai acontecer?
+
+92
+00:04:47.200 --> 00:04:50.500
+Ela vai estar apontada agora sempre para 1.1.
+
+93
+00:04:50.620 --> 00:04:55.700
+Então, toda vez que você baixar a tag, qualquer imagem com a tag latest,
+
+94
+00:04:55.700 --> 00:05:01.080
+você saiba que você está falando da última versão que essa imagem foi gerada.
+
+95
+00:05:01.540 --> 00:05:03.640
+Agora, cuidado, tá?
+
+96
+00:05:04.060 --> 00:05:05.880
+Muito cuidado nesse momento.
+
+97
+00:05:06.000 --> 00:05:07.980
+Eu quero que você fique
+
+98
+00:05:07.980 --> 00:05:10.060
+ligado agora. Por que que eu tô
+
+99
+00:05:10.060 --> 00:05:10.720
+dizendo isso?
+
+100
+00:05:11.860 --> 00:05:13.960
+Vamos imaginar, pessoal, que você tem um
+
+101
+00:05:13.960 --> 00:05:15.800
+software que você tá rodando, tá?
+
+102
+00:05:16.260 --> 00:05:17.840
+E esse software você baixou
+
+103
+00:05:17.840 --> 00:05:19.400
+na versão 1.1.
+
+104
+00:05:20.200 --> 00:05:21.520
+Vamos imaginar agora
+
+105
+00:05:21.520 --> 00:05:23.840
+que esse software foi mudado
+
+106
+00:05:23.840 --> 00:05:25.760
+pra versão 2.0.
+
+107
+00:05:26.240 --> 00:05:30.200
+E normalmente, quando é mudado para a versão 2, de 1 para 2,
+
+108
+00:05:30.480 --> 00:05:33.280
+a gente tem normalmente breaking changes,
+
+109
+00:05:33.420 --> 00:05:39.360
+ou seja, esse software teve uma mudança muito drástica aqui nesse ponto.
+
+110
+00:05:39.660 --> 00:05:42.260
+Ou até mesmo no versão 1.1, 2, 3,
+
+111
+00:05:42.340 --> 00:05:45.680
+que provavelmente entraram funcionalidades novas ou coisas do tipo.
+
+112
+00:05:46.220 --> 00:05:48.100
+Nesse caso aqui, eu vou ter
+
+113
+00:05:48.100 --> 00:05:49.980
+também a latest apontando
+
+114
+00:05:49.980 --> 00:05:51.860
+para 2.0. Agora,
+
+115
+00:05:52.080 --> 00:05:54.040
+imagina você dando um docker
+
+116
+00:05:54.040 --> 00:05:56.040
+run na nossa imagem, tá?
+
+117
+00:05:56.240 --> 00:05:57.900
+Então, eu vou imaginar que eu chego aqui e coloco
+
+118
+00:05:57.900 --> 00:05:59.860
+assim, ó, docker run
+
+119
+00:05:59.860 --> 00:06:01.940
+né, my image
+
+120
+00:06:01.940 --> 00:06:03.860
+e depois eu coloco aqui
+
+121
+00:06:03.860 --> 00:06:06.820
+latest. E toda vez que eu vou baixar
+
+122
+00:06:06.820 --> 00:06:07.800
+ele pega a última
+
+123
+00:06:07.800 --> 00:06:10.760
+agora vamos imaginar, você vai colocar um software
+
+124
+00:06:10.760 --> 00:06:12.620
+em produção, você utiliza
+
+125
+00:06:12.620 --> 00:06:14.180
+sempre essa tag latest
+
+126
+00:06:14.180 --> 00:06:16.160
+e o que vai acontecer na prática?
+
+127
+00:06:16.660 --> 00:06:18.680
+pode acontecer que a versão
+
+128
+00:06:18.680 --> 00:06:20.180
+que você subiu da imagem
+
+129
+00:06:20.180 --> 00:06:22.320
+ela não seja mais compatível
+
+130
+00:06:22.320 --> 00:06:23.760
+com a sua aplicação
+
+131
+00:06:23.760 --> 00:06:25.780
+e a sua aplicação vai quebrar.
+
+132
+00:06:26.540 --> 00:06:32.000
+Então, recomendação ultra super master boost para você, tá?
+
+133
+00:06:32.660 --> 00:06:33.900
+Sempre, tá?
+
+134
+00:06:34.360 --> 00:06:43.480
+Sempre mesmo, utilize as suas imagens com as versões sempre forçadas, tá?
+
+135
+00:06:43.700 --> 00:06:46.320
+Se um dia que você precisar fazer uma atualização,
+
+136
+00:06:46.960 --> 00:06:50.600
+você baixa a última versão, faz os seus testes,
+
+137
+00:06:50.680 --> 00:06:52.380
+rodou os seus testes, está tudo funcionando,
+
+138
+00:06:52.680 --> 00:06:54.000
+legal, aí você muda.
+
+139
+00:06:54.240 --> 00:06:57.080
+Mas nunca use a tag latest.
+
+140
+00:06:57.560 --> 00:06:59.520
+Normalmente, em ambiente de desenvolvimento,
+
+141
+00:06:59.680 --> 00:07:01.040
+é bem comum a gente colocar,
+
+142
+00:07:01.240 --> 00:07:03.460
+mas principalmente quando você está baixando um teste
+
+143
+00:07:03.460 --> 00:07:05.960
+ou alguma coisa desse tipo. Mas na hora que
+
+144
+00:07:05.960 --> 00:07:08.040
+você for trabalhar pra real, pra que aquela
+
+145
+00:07:08.040 --> 00:07:10.140
+aplicação ela vá pro ar ou qualquer coisa
+
+146
+00:07:10.140 --> 00:07:11.980
+desse tipo, nunca
+
+147
+00:07:11.980 --> 00:07:14.300
+vai usar Latest. Sempre
+
+148
+00:07:14.300 --> 00:07:16.200
+você tem que usar a
+
+149
+00:07:16.200 --> 00:07:18.120
+versão específica,
+
+150
+00:07:18.160 --> 00:07:20.100
+porque essa versão ela não
+
+151
+00:07:20.100 --> 00:07:21.840
+vai mudar. A Latest,
+
+152
+00:07:22.100 --> 00:07:23.920
+ela muda o tempo inteiro de acordo
+
+153
+00:07:23.920 --> 00:07:26.320
+como sobem, né, conforme
+
+154
+00:07:26.320 --> 00:07:28.320
+cada vez que uma nova imagem
+
+155
+00:07:28.320 --> 00:07:30.200
+ela é publicada,
+
+156
+00:07:30.260 --> 00:07:32.200
+tá? Então, eu acho que essa aqui
+
+157
+00:07:32.200 --> 00:07:33.780
+é a minha principal dica
+
+158
+00:07:33.780 --> 00:07:36.060
+nesse momento aqui pra você, nesse vídeo
+
+159
+00:07:36.060 --> 00:07:37.920
+inclusive. Um outro ponto
+
+160
+00:07:37.920 --> 00:07:40.020
+que você vai perceber e que
+
+161
+00:07:40.020 --> 00:07:41.920
+a gente vai valorizar muito, tá?
+
+162
+00:07:42.300 --> 00:07:44.220
+É o tamanho da imagem.
+
+163
+00:07:45.020 --> 00:07:45.500
+Por quê? Porque o tamanho da imagem. Por quê?
+
+164
+00:07:45.980 --> 00:07:48.020
+Porque quanto maior a imagem,
+
+165
+00:07:48.800 --> 00:07:50.940
+mais espaço em disco toma,
+
+166
+00:07:51.380 --> 00:07:54.240
+mais tempo demora para você baixar essa imagem,
+
+167
+00:07:55.060 --> 00:07:56.380
+mais tempo, eventualmente,
+
+168
+00:07:56.860 --> 00:07:58.320
+pode até demorar para subir,
+
+169
+00:07:58.860 --> 00:08:01.320
+mas eu acho que o ponto principal aí
+
+170
+00:08:01.320 --> 00:08:04.120
+é referente à parte de segurança.
+
+171
+00:08:04.780 --> 00:08:06.240
+Seguinte, se você tem uma imagem
+
+172
+00:08:06.240 --> 00:08:07.940
+de 1 giga, significa
+
+173
+00:08:07.940 --> 00:08:10.040
+que tem coisa pra caramba
+
+174
+00:08:10.040 --> 00:08:11.980
+instalado nessa imagem, se bem
+
+175
+00:08:11.980 --> 00:08:13.980
+concordar. Quanto mais
+
+176
+00:08:13.980 --> 00:08:16.140
+coisas, né, estiverem
+
+177
+00:08:16.140 --> 00:08:17.620
+instaladas nessa imagem,
+
+178
+00:08:18.040 --> 00:08:19.480
+mais chance você tem do quê?
+
+179
+00:08:20.660 --> 00:08:22.040
+Vulnerabilidade de segurança.
+
+180
+00:08:22.520 --> 00:08:23.480
+Ou seja,
+
+181
+00:08:24.160 --> 00:08:26.080
+toda vez que você vai criar uma imagem,
+
+182
+00:08:26.420 --> 00:08:29.520
+tente criar essa imagem no menor tamanho possível,
+
+183
+00:08:30.000 --> 00:08:35.940
+utilizando a quantidade mínima de recursos e de softwares instalados nessa imagem
+
+184
+00:08:35.940 --> 00:08:39.200
+exatamente para evitar problema de segurança.
+
+185
+00:08:39.540 --> 00:08:46.180
+Vamos imaginar que você baixou um pacote lá para compilar alguma coisa em C, da libc,
+
+186
+00:08:46.380 --> 00:08:49.080
+e achar uma vulnerabilidade naquele pacote.
+
+187
+00:08:49.460 --> 00:08:52.920
+Mas, poxa, você está rodando um binário estático,
+
+188
+00:08:53.020 --> 00:08:55.700
+você não vai precisar fazer compilação nenhuma de programa.
+
+189
+00:08:55.700 --> 00:09:01.860
+Por que você vai ter todo esse kit de desenvolvimento, compilação ou qualquer coisa ali do C?
+
+190
+00:09:01.980 --> 00:09:04.080
+Você simplesmente não precisa.
+
+191
+00:09:04.620 --> 00:09:06.240
+Por que você vai ter, às vezes,
+
+192
+00:09:06.320 --> 00:09:08.860
+o Vim instalado na sua imagem,
+
+193
+00:09:09.220 --> 00:09:10.440
+sendo que essa imagem, sei lá,
+
+194
+00:09:10.500 --> 00:09:11.320
+vai rodar em produção,
+
+195
+00:09:11.520 --> 00:09:13.140
+você não vai precisar usar esse cara.
+
+196
+00:09:13.940 --> 00:09:16.320
+Então, toda vez que você vai criar uma imagem,
+
+197
+00:09:16.780 --> 00:09:19.860
+sempre tente criar a imagem menor possível,
+
+198
+00:09:19.860 --> 00:09:21.520
+porque, consequentemente,
+
+199
+00:09:21.920 --> 00:09:24.160
+provavelmente, você tem menos riscos
+
+200
+00:09:24.160 --> 00:09:25.260
+de vulnerabilidades e, obviamente, quantovelmente, você tem menos riscos de vulnerabilidades
+
+201
+00:09:25.260 --> 00:09:29.620
+e, obviamente, quanto menor, melhor em todos os aspectos, tá?
+
+202
+00:09:29.900 --> 00:09:33.200
+Mas essa parte de vulnerabilidade acaba sendo muito óbvia, né?
+
+203
+00:09:33.440 --> 00:09:35.700
+Quando você instala, sei lá, um Ubuntu inteiro,
+
+204
+00:09:36.000 --> 00:09:40.840
+a chance de ter um monte de lib ali do Ubuntu com vulnerabilidade e segurança
+
+205
+00:09:40.840 --> 00:09:46.040
+é muito maior do que você ter uma imagem que não tem nada instalado
+
+206
+00:09:46.040 --> 00:09:48.180
+rodando apenas a sua aplicação.
+
+207
+00:09:48.520 --> 00:09:49.540
+Fechou? Então,
+
+208
+00:09:49.980 --> 00:09:51.860
+começamos aí, galera, com essa
+
+209
+00:09:51.860 --> 00:09:54.000
+história de imagens. Próximo
+
+210
+00:09:54.000 --> 00:09:55.880
+vídeo a gente vai aprender a baixar
+
+211
+00:09:55.880 --> 00:09:57.760
+imagens, a gente vai entender melhor
+
+212
+00:09:57.760 --> 00:10:00.000
+essas versões e a gente vai seguindo
+
+213
+00:10:00.000 --> 00:10:01.920
+daí. Fechou? Grande abraço
+
+214
+00:10:01.920 --> 00:10:02.560
+e é isso aí.
+

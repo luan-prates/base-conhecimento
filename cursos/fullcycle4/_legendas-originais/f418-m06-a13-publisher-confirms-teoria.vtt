@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.980
+Nesta aula nós vamos falar sobre o Publisher Confirmes, ou confirmação do consumidor.
+
+2
+00:00:05.820 --> 00:00:09.860
+Até o momento, neste capítulo que nós estamos falando sobre confiabilidade,
+
+3
+00:00:10.680 --> 00:00:16.820
+nós fizemos configurações e vimos conceitos da Exchange para dentro.
+
+4
+00:00:17.620 --> 00:00:25.900
+Então, nós vimos Manual EC, que garante para a mensagem não ser perdida
+
+5
+00:00:25.900 --> 00:00:29.360
+Filas e exchanges durables
+
+6
+00:00:29.360 --> 00:00:31.620
+Mensagens persistentes
+
+7
+00:00:31.620 --> 00:00:36.420
+Vimos também deadlier exchange
+
+8
+00:00:36.420 --> 00:00:40.060
+Tudo isso para ter confiabilidade no processamento
+
+9
+00:00:40.060 --> 00:00:43.440
+E no reprocessamento dessas mensagens
+
+10
+00:00:43.440 --> 00:00:53.520
+Mas nós não nos questionamos se a mensagem está chegando na fila ao ser publicada,
+
+11
+00:00:54.180 --> 00:01:03.980
+porque a publicação comum, isso acontece, a não ser que tenha uma stack, alguma lib que já trabalha com esse conceito aqui por padrão,
+
+12
+00:01:03.980 --> 00:01:08.000
+mas normalmente as stacks vão trabalhar com o conceito de
+
+13
+00:01:08.000 --> 00:01:12.500
+fire and forget. Você publica
+
+14
+00:01:12.500 --> 00:01:16.640
+na exchange e não tem
+
+15
+00:01:16.640 --> 00:01:20.560
+nenhuma devolutiva. Nós não temos certeza
+
+16
+00:01:20.560 --> 00:01:24.540
+se a mensagem chegou na exchange e, mais importante,
+
+17
+00:01:24.640 --> 00:01:26.160
+se ela foi roteada
+
+18
+00:01:26.160 --> 00:01:27.640
+para uma fila
+
+19
+00:01:27.640 --> 00:01:29.760
+porque muitas vezes pode ter uma
+
+20
+00:01:29.760 --> 00:01:31.100
+configuração incorreta
+
+21
+00:01:31.100 --> 00:01:34.160
+que publicou-se com a routing que é errada
+
+22
+00:01:34.160 --> 00:01:36.020
+então ela bateu na exchange e não
+
+23
+00:01:36.020 --> 00:01:37.800
+chegou na fila, então
+
+24
+00:01:37.800 --> 00:01:39.340
+não vai ter consumo
+
+25
+00:01:39.340 --> 00:01:42.160
+dessa mensagem, muitas vezes
+
+26
+00:01:42.160 --> 00:01:44.100
+pode ser
+
+27
+00:01:44.100 --> 00:01:48.000
+que a mensagem seja roteada
+
+28
+00:01:48.000 --> 00:01:52.180
+para a fila, mas aconteça um erro no file sync
+
+29
+00:01:52.180 --> 00:01:56.200
+para poder escrever ali no disco. Enfim, tem muitos
+
+30
+00:01:56.200 --> 00:01:59.980
+erros que podem acontecer. Não convém nem a gente ficar falando isso.
+
+31
+00:02:01.140 --> 00:02:04.340
+Mas esse modo que é comum
+
+32
+00:02:04.340 --> 00:02:06.380
+de fazer a publicação é o modo que é comum de fazer a publicação
+
+33
+00:02:06.380 --> 00:02:08.420
+é o modo que pode atender
+
+34
+00:02:08.420 --> 00:02:10.540
+alguns cenários, eu não estou
+
+35
+00:02:10.540 --> 00:02:12.200
+interessado se eu vou perder
+
+36
+00:02:12.200 --> 00:02:13.680
+algumas mensagens
+
+37
+00:02:13.680 --> 00:02:16.160
+posso perder algumas
+
+38
+00:02:16.160 --> 00:02:18.380
+mas eu sei que algumas
+
+39
+00:02:18.380 --> 00:02:20.060
+vão chegar, então se eu estou com um cenário
+
+40
+00:02:20.060 --> 00:02:21.220
+de transmitir
+
+41
+00:02:21.220 --> 00:02:23.000
+posições
+
+42
+00:02:23.000 --> 00:02:27.960
+de geoprocessamento,
+
+43
+00:02:28.040 --> 00:02:30.240
+vai que eu tenho um Uber, alguma coisa assim da vida,
+
+44
+00:02:30.400 --> 00:02:32.820
+eu tenho lá latitude e longitude,
+
+45
+00:02:32.960 --> 00:02:36.200
+estou transmitindo as posições do motorista em tempo real.
+
+46
+00:02:36.920 --> 00:02:41.080
+Se eu perder algumas posições, tem problema?
+
+47
+00:02:41.500 --> 00:02:43.360
+Não, mas eu sei que algumas vão chegar.
+
+48
+00:02:44.600 --> 00:02:47.660
+Mas se eu estou fazendo uma venda
+
+49
+00:02:47.660 --> 00:02:55.660
+e dessa venda tem que resultar a NFA e nós vamos fazer um processamento assíncrono
+
+50
+00:02:55.660 --> 00:02:58.840
+e o RAPTMQ vai receber essa mensagem,
+
+51
+00:02:59.500 --> 00:03:03.640
+se eu não tiver confiança que a mensagem publicada chegou na fila,
+
+52
+00:03:03.640 --> 00:03:06.760
+então nós perdemos esse evento que aconteceu
+
+53
+00:03:06.760 --> 00:03:11.000
+e aí a NFE não vai ser gerada, causando um prejuízo enorme
+
+54
+00:03:11.000 --> 00:03:12.760
+para a nossa aplicação.
+
+55
+00:03:12.760 --> 00:03:17.760
+Então, em situações em que você quer confiança na publicação,
+
+56
+00:03:17.760 --> 00:03:23.260
+é necessário trabalhar com esse modo que não é padrão nas bibliotecas.
+
+57
+00:03:23.260 --> 00:03:28.880
+A primeira configuração que nós devemos fazer para poder trabalhar com esse modo que não é padrão nas bibliotecas. A primeira configuração que nós devemos fazer para poder trabalhar com esse modo
+
+58
+00:03:28.880 --> 00:03:34.940
+é criar um canal de comunicação com o ReptMeQ que habilite uma
+
+59
+00:03:34.940 --> 00:03:40.580
+confirmação ao publicar a mensagem. Então, tem o canal tradicional que nós
+
+60
+00:03:40.580 --> 00:03:46.960
+já usamos em todos os exemplos até aqui, em todos, e tem o canal de confirmação.
+
+61
+00:03:47.340 --> 00:03:50.280
+Na verdade, isso é muito simples em qualquer stack.
+
+62
+00:03:50.840 --> 00:03:59.080
+Na hora que você faz a conexão, nós habilitamos justamente esse carinha aqui de baixo.
+
+63
+00:04:02.140 --> 00:04:13.280
+Então, a partir desse canal de confirmação, quando o produtor publicar no ReptMQ, nós
+
+64
+00:04:13.280 --> 00:04:31.780
+vamos conseguir ter um ACK dessa publicação. Como nós já vimos o manual WACC do Consumer Proaptime Q, eu tenho aqui WACC, NACC ou Reject.
+
+65
+00:04:35.300 --> 00:04:41.180
+Nós vamos ter essas mesmas operações aqui agora, porém aqui é só WACC ou NACC.
+
+66
+00:04:41.080 --> 00:04:43.000
+É só o ACK e o NACK.
+
+67
+00:04:49.260 --> 00:04:49.900
+Para que esse canal devolva essa confirmação,
+
+68
+00:04:53.440 --> 00:04:55.780
+a mensagem publicada precisa de ter uma configuração chamada de Mandatory.
+
+69
+00:04:55.780 --> 00:04:59.920
+Isso significa que, olha, estou publicando essa mensagem
+
+70
+00:04:59.920 --> 00:05:01.660
+e quero confirmação, porque às vezes eu posso
+
+71
+00:05:01.660 --> 00:05:05.680
+querer publicar a mensagem sem confirmação. Posso usar o canal de confirmação, mas a confirmação, porque às vezes eu posso querer publicar a mensagem sem confirmação.
+
+72
+00:05:05.840 --> 00:05:09.040
+Posso usar o canal de confirmação, mas a confirmação não é ativa.
+
+73
+00:05:11.860 --> 00:05:12.660
+Então, ótimo, né?
+
+74
+00:05:12.660 --> 00:05:21.460
+Ele me dá essa confirmação aqui, até mesmo se acontece um erro de rede ou outros erros,
+
+75
+00:05:21.860 --> 00:05:23.320
+nós vamos ser notificados.
+
+76
+00:05:23.460 --> 00:05:28.060
+E aí, com esse erro na mão, tudo muda, porque se eu sei que não foi publicado,
+
+77
+00:05:28.420 --> 00:05:33.420
+eu posso retentar novamente, posso gravar essa mensagem no banco de dados e retentar daqui a pouco.
+
+78
+00:05:33.780 --> 00:05:39.540
+Aí nós temos várias estratégias para fazer a republicação disso.
+
+79
+00:05:40.960 --> 00:06:06.260
+Mas, quando essa mensagem em modo mandatory é enviada, eu recebo esse ACK, que é uma confirmação quando a mensagem bate na exchange. e bater aqui é suficiente?
+
+80
+00:06:14.500 --> 00:06:18.040
+Não, porque eu posso ter feito uma configuração de binding incorreta e dar exchange com a fila.
+
+81
+00:06:18.040 --> 00:06:22.060
+A mensagem chegou aqui na exchange e morreu,
+
+82
+00:06:22.760 --> 00:06:25.740
+porque ela não foi roteada pra lugar nenhum
+
+83
+00:06:25.740 --> 00:06:27.320
+então o ReptMQ
+
+84
+00:06:27.320 --> 00:06:29.820
+descarta ela, então nesse caso
+
+85
+00:06:29.820 --> 00:06:31.820
+o que eu recebo aqui? um EC
+
+86
+00:06:31.820 --> 00:06:34.100
+ou um NEC? eu recebo um EC
+
+87
+00:06:34.100 --> 00:06:38.040
+porque a mensagem chegou corretamente
+
+88
+00:06:38.040 --> 00:06:40.060
+lá, aí a questão
+
+89
+00:06:40.060 --> 00:06:41.920
+de roteamento é uma outra história
+
+90
+00:06:41.920 --> 00:06:43.880
+o NEC serve pra
+
+91
+00:06:43.880 --> 00:06:47.500
+erros mais pontuais, vamos supor que tem um erro no nó,
+
+92
+00:06:47.500 --> 00:06:57.500
+que o Web Team Queue pode ser executado em múltiplos nós, aí tem esse erro no nó ali, ela foi acontecer na Exchange
+
+93
+00:06:57.500 --> 00:07:05.460
+para ser roteada e acabou não sendo posicionada corretamente, então aí sim ele retorna esse NEC para você.
+
+94
+00:07:05.460 --> 00:07:13.760
+Então o NEC não é usado para essa situação de que a mensagem não foi roteada corretamente
+
+95
+00:07:13.760 --> 00:07:16.260
+ou outros erros que também podem acontecer.
+
+96
+00:07:17.600 --> 00:07:24.400
+Então perceba que somente essa confirmação aqui não é suficiente,
+
+97
+00:07:24.400 --> 00:07:25.200
+E somente essa confirmação aqui não é suficiente,
+
+98
+00:07:32.040 --> 00:07:36.680
+porque se eu tenho essa possibilidade de erros, de binding e outras coisas que fazem com que a mensagem possa não chegar na fila,
+
+99
+00:07:36.740 --> 00:07:41.520
+e até mesmo se ela chegar na fila, imaginando que eu tenho uma mensagem persistente
+
+100
+00:07:41.520 --> 00:07:46.000
+que faz com que o ReptMQ tenha que gravar essa mensagem no disco. E se não tiver disco, se o disco der erro,
+
+101
+00:07:47.000 --> 00:07:50.000
+eu quero saber tudo isso, porque isso vai fazer também com que a mensagem
+
+102
+00:07:50.000 --> 00:07:53.000
+não seja entregue, o consumidor não vai ter acesso.
+
+103
+00:07:54.000 --> 00:07:58.000
+Então, vai ter mais um modo que nós vamos habilitar, que é o return.
+
+104
+00:07:58.000 --> 00:08:01.000
+Todos esses modos aqui, oficialmente, lá no protocolo MQP,
+
+105
+00:08:01.000 --> 00:08:12.000
+eles são chamados de basic.ec, basic.nec e basic.return.
+
+106
+00:08:12.100 --> 00:08:16.000
+Você pode ver que no manual ec também eles são chamados dessa forma,
+
+107
+00:08:16.000 --> 00:08:22.580
+mas aí nós podemos chamá-los apenas pelos nomes menores.
+
+108
+00:08:23.400 --> 00:08:27.040
+Esse return vai ser para poder garantir
+
+109
+00:08:27.040 --> 00:08:29.060
+essa parte da exchange para frente.
+
+110
+00:08:29.980 --> 00:08:30.180
+Então,
+
+111
+00:08:31.080 --> 00:08:33.080
+se a mensagem não foi
+
+112
+00:08:33.080 --> 00:08:34.940
+roteada, ele retorna
+
+113
+00:08:34.940 --> 00:08:36.960
+um no route, como erro.
+
+114
+00:08:39.340 --> 00:08:41.500
+Se a mensagem foi roteada,
+
+115
+00:08:42.020 --> 00:08:42.820
+chegou na fila,
+
+116
+00:08:42.900 --> 00:08:45.260
+a mensagem persistente não foi gravada no disco,
+
+117
+00:08:45.260 --> 00:08:50.260
+também tem um outro erro de gravação no disco.
+
+118
+00:08:58.260 --> 00:09:04.580
+Então, dessa forma, nós conseguimos ter certeza que essa mensagem de fato foi publicada.
+
+119
+00:09:04.580 --> 00:09:05.040
+nós conseguimos ter certeza que essa mensagem de fato foi publicada.
+
+120
+00:09:11.260 --> 00:09:28.720
+Agora, isso aqui pode ser uma pegadinha, porque a gente entende sempre o ACK como um sucesso, mas agora com esse cenário funciona assim, se a mensagem foi publicada e não foi roteada corretamente,
+
+121
+00:09:29.660 --> 00:09:32.560
+o QRaptimeQ vai retornar para o consumidor.
+
+122
+00:09:34.400 --> 00:09:38.220
+Ele retorna um ACK, porque ela chegou na exchange
+
+123
+00:09:38.220 --> 00:09:41.320
+e retorna um return com erro.
+
+124
+00:09:43.980 --> 00:09:46.280
+Mas ele inverte, na verdade,
+
+125
+00:09:46.480 --> 00:09:48.200
+ele retorna o evento,
+
+126
+00:09:48.540 --> 00:09:50.040
+isso é capturado pelo produtor,
+
+127
+00:09:50.240 --> 00:09:52.160
+depois a gente vai ver isso, ele retorna
+
+128
+00:09:52.160 --> 00:09:53.640
+primeiro o return com erro
+
+129
+00:09:53.640 --> 00:09:55.800
+e depois o ACK.
+
+130
+00:09:57.420 --> 00:09:57.860
+Então,
+
+131
+00:09:58.860 --> 00:09:59.920
+cuidado de achar que
+
+132
+00:09:59.920 --> 00:10:02.020
+quando acontece um erro ele não retorna o ACK,
+
+133
+00:10:02.080 --> 00:10:02.780
+ele retorna sim.
+
+134
+00:10:03.860 --> 00:10:06.200
+Se a mensagem foi publicada
+
+135
+00:10:06.200 --> 00:10:13.840
+e roteada e armazenada, no caso dela ser persistente,
+
+136
+00:10:15.840 --> 00:10:20.840
+então ele retorna um ACK e não tem return.
+
+137
+00:10:21.900 --> 00:10:24.660
+Ou seja, ele não vai retornar nada nesse return.
+
+138
+00:10:24.780 --> 00:10:30.440
+Então ele é apenas aqui um evento que está sendo, um sinal que está sendo enviado
+
+139
+00:10:30.440 --> 00:10:32.440
+para poder pegar erros.
+
+140
+00:10:32.980 --> 00:10:37.460
+Inclusive o ReptMQ tem uma tabela de erros, como se fosse status codes,
+
+141
+00:10:38.060 --> 00:10:42.900
+com um monte de coisas que podem acontecer e nós recebemos esses erros
+
+142
+00:10:42.900 --> 00:10:45.260
+através desse return aqui.
+
+143
+00:10:45.420 --> 00:10:49.140
+Então, nós temos que fazer essa configuração com a lib,
+
+144
+00:10:49.340 --> 00:10:52.840
+com a linguagem de programação que nós estamos mexendo.
+
+145
+00:10:53.500 --> 00:10:58.240
+Cada linguagem vai ter um modo um pouquinho diferente de trabalhar,
+
+146
+00:10:58.240 --> 00:11:00.800
+o caso JavaScript é um pouco diferente das outras linguagens,
+
+147
+00:11:00.940 --> 00:11:04.020
+justamente porque tem a parte ali da promessa,
+
+148
+00:11:05.060 --> 00:11:08.120
+mas isso é apenas o entendimento da linguagem.
+
+149
+00:11:08.540 --> 00:11:11.680
+O que é importante é que a gente entenda esse cenário.
+
+150
+00:11:13.580 --> 00:11:14.240
+Esse cenário.
+
+151
+00:11:14.840 --> 00:11:21.520
+Agora nós temos que pensar também que não existe aqui o cenário perfeito e rápido,
+
+152
+00:11:21.840 --> 00:11:26.340
+porque se eu quero essa segurança para saber se a mensagem foi publicada,
+
+153
+00:11:27.300 --> 00:11:31.520
+imagine que eu tenho ali o meu publish,
+
+154
+00:11:31.600 --> 00:11:32.480
+o sent to queue,
+
+155
+00:11:34.100 --> 00:11:37.900
+e eu só vou executar a próxima linha
+
+156
+00:11:37.900 --> 00:11:43.960
+depois da confirmação da publicação.
+
+157
+00:11:46.900 --> 00:11:48.660
+Então, não tem segredo.
+
+158
+00:11:49.560 --> 00:11:52.180
+Esse publish aqui que está com confirmação,
+
+159
+00:11:53.040 --> 00:11:56.340
+ele vai demorar mais do que um publish comum.
+
+160
+00:11:59.960 --> 00:12:02.600
+Porque nós vamos ter que esperar,
+
+161
+00:12:03.480 --> 00:12:05.780
+armazenar no disco.
+
+162
+00:12:06.060 --> 00:12:07.940
+Só depois que der tudo certinho lá, pronto.
+
+163
+00:12:09.740 --> 00:12:12.580
+Então, tem esse pequeno delay.
+
+164
+00:12:12.700 --> 00:12:20.960
+Dá pra poder configurar um tempo ali de timeout pra gente poder esperar uma resposta no final das contas.
+
+165
+00:12:22.920 --> 00:12:25.020
+Mas não tem cenário perfeito.
+
+166
+00:12:25.340 --> 00:12:28.080
+Então, é por isso que você tem que entender o seu cenário.
+
+167
+00:12:28.080 --> 00:12:31.040
+Você precisa de fato de uma confirmação?
+
+168
+00:12:31.860 --> 00:12:37.320
+Então, use isso e saiba administrar esse tempo a mais que vai gastar,
+
+169
+00:12:37.680 --> 00:12:43.740
+que muitas vezes é apenas alguns milésimos de segundos a mais que não vai onerar a sua API.
+
+170
+00:12:43.740 --> 00:12:44.440
+milésimos de segundos a mais que não vai onerar a sua API.
+
+171
+00:12:46.240 --> 00:12:51.360
+Mas dependendo do contexto dos recursos que estão alocados para o OptimQ,
+
+172
+00:12:51.800 --> 00:12:56.140
+pode ser que ele esteja sobrecarregado e ele demore mais para poder mandar
+
+173
+00:12:56.140 --> 00:13:00.260
+tudo isso. Mas tudo isso aqui
+
+174
+00:13:00.260 --> 00:13:04.260
+que a gente viu durante a aula é interessante porque nós temos
+
+175
+00:13:04.260 --> 00:13:06.960
+uma confirmação toda de modo assíncrono.
+
+176
+00:13:07.400 --> 00:13:15.700
+Então ele manda tudo isso aqui para cá via canal, o AQ, o NAC e o RETURN, sem bloquear o canal.
+
+177
+00:13:16.520 --> 00:13:23.260
+Nós temos, na verdade, até um modo, vamos fazer uma comparação com o modo transacional do banco de dados.
+
+178
+00:13:23.820 --> 00:13:28.140
+Quando eu tenho lá vários inserts, insert, update, delete
+
+179
+00:13:28.140 --> 00:13:32.040
+para poder fazer uma transação, eu quero garantir confiabilidade
+
+180
+00:13:32.040 --> 00:13:35.380
+nisso. Então, a gente abre aqui um begin transaction,
+
+181
+00:13:35.380 --> 00:13:39.560
+começa a transação e depois faz o commit.
+
+182
+00:13:41.860 --> 00:13:42.940
+Esse aqui seria um modo
+
+183
+00:13:42.940 --> 00:13:45.000
+tradicional. O ReptMQ tem um modo tradicional.
+
+184
+00:13:56.860 --> 00:14:02.240
+O ReptMQ tem um modo tradicional também de garantir a confiabilidade da publicação de uma ou várias mensagens. Posso publicar, querer publicar várias e querer que ele garanta que essas várias foram publicadas.
+
+185
+00:14:02.240 --> 00:14:02.740
+ele garanta que essas várias foram publicadas.
+
+186
+00:14:03.960 --> 00:14:06.140
+Então ele tem um modo chamado de TX Select, que eu abro ali
+
+187
+00:14:06.140 --> 00:14:07.860
+essa
+
+188
+00:14:07.860 --> 00:14:10.000
+transação
+
+189
+00:14:10.000 --> 00:14:11.680
+com o canal, aí faço
+
+190
+00:14:11.680 --> 00:14:14.320
+Publish, quantos Publish ou um só
+
+191
+00:14:14.320 --> 00:14:15.460
+é necessário,
+
+192
+00:14:15.900 --> 00:14:17.620
+e depois tem o TX Commit.
+
+193
+00:14:19.300 --> 00:14:20.360
+Dessa forma
+
+194
+00:14:20.360 --> 00:14:22.040
+aqui, eu posso
+
+195
+00:14:22.040 --> 00:14:24.400
+utilizar o canal tradicional
+
+196
+00:14:24.400 --> 00:14:25.800
+e não o de confirmação,
+
+197
+00:14:26.280 --> 00:14:28.300
+mas dessa forma eu bloqueio
+
+198
+00:14:28.300 --> 00:14:32.160
+o canal.
+
+199
+00:14:33.900 --> 00:14:35.320
+Eu bloqueio o canal,
+
+200
+00:14:36.320 --> 00:14:38.220
+tenho ainda um delay bem maior,
+
+201
+00:14:42.040 --> 00:14:43.080
+porque
+
+202
+00:14:43.080 --> 00:14:50.540
+eu vou ter que esperar esse commit acontecer para de fato fazer outras coisas.
+
+203
+00:14:51.480 --> 00:14:59.440
+Aqui no caso, mesmo que eu tenha que esperar essa publicação acontecer para depois fazer outras coisas,
+
+204
+00:14:59.440 --> 00:15:05.920
+vou colocar aqui a próxima linha, vai ser executada depois da confirmação.
+
+205
+00:15:06.520 --> 00:15:10.660
+Aqui apenas porque nós queremos executar a próxima linha depois da confirmação,
+
+206
+00:15:10.760 --> 00:15:17.860
+mas o canal de confirmação continua livre para você poder fazer outras publicações,
+
+207
+00:15:18.520 --> 00:15:22.320
+consumir mensagens e o que você quiser fazer.
+
+208
+00:15:22.700 --> 00:15:26.760
+Diferente dessa configuração aqui de baixo, que dá para poder trabalhar com ela,
+
+209
+00:15:27.160 --> 00:15:30.760
+mas é em cenários mais restritos que você não está preocupando muito com performance.
+
+210
+00:15:31.040 --> 00:15:34.820
+Então, por exemplo, em uma aplicação web que você está fazendo as suas vendas,
+
+211
+00:15:34.920 --> 00:15:38.400
+você quer mais velocidade, você quer confiabilidade,
+
+212
+00:15:38.500 --> 00:15:41.900
+também trabalhe com o Publish Confirms no modo assíncrono,
+
+213
+00:15:41.940 --> 00:15:43.520
+que é esse todo que a gente está vendo aqui.
+
+214
+00:15:48.580 --> 00:15:48.760
+Já esse modo, quando você tem ali um monte de mensagens a serem publicadas,
+
+215
+00:15:50.560 --> 00:15:51.020
+trabalhe no modo tradicional.
+
+216
+00:15:54.640 --> 00:15:54.700
+Eu vou até mostrar depois esse modo como que se trabalha.
+
+217
+00:15:59.240 --> 00:16:04.520
+Mas o que eu quero esclarecer aqui é que você tem esse recurso, que é um recurso valioso, que tem que ser implementado se você quer confiança
+
+218
+00:16:04.520 --> 00:16:05.560
+nas suas mensagens
+
+219
+00:16:05.560 --> 00:16:09.980
+e o mais importante é entender todo esse cenário que tem todos os trade-offs.
+
+220
+00:16:10.300 --> 00:16:16.040
+Não existe cenário perfeito. Se você quer mais confiança, adiciona mais burocracia.
+
+221
+00:16:16.480 --> 00:16:22.260
+Adiciona um pouco mais de tempo ali no processamento para acontecer.
+
+222
+00:16:22.260 --> 00:16:28.300
+Imagina se você está com um disco que não tem muita velocidade,
+
+223
+00:16:28.300 --> 00:16:33.380
+outros problemas do WebHmq, então isso tem um atraso, mesmo que você receba essa confirmação
+
+224
+00:16:33.380 --> 00:16:38.880
+aqui de modo assíncrono e consiga reutilizar o canal em outros lugares da sua aplicação,
+
+225
+00:16:38.880 --> 00:16:46.000
+a gente vai ter que esperar um pouco mais para poder receber essa confirmação e daí
+
+226
+00:16:46.000 --> 00:16:47.840
+desencadear em outras coisas.
+

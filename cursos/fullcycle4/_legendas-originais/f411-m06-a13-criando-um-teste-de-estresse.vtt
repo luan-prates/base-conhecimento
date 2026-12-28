@@ -1,0 +1,846 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.380
+Com o conhecimento que nós adquirimos até aqui sobre teste de carga e agora que nós já sabemos também como trabalhar com o K6,
+
+2
+00:00:06.920 --> 00:00:10.700
+fica bem tranquilo de nós criarmos os testes de estresse para a nossa aplicação.
+
+3
+00:00:11.340 --> 00:00:15.280
+Porque em termos de ferramentas, nós não precisamos aprender algo novo, tá?
+
+4
+00:00:15.680 --> 00:00:22.440
+Tudo aquilo que nós aprendemos para criar o nosso teste de carga, nós podemos utilizar também para o nosso teste de estresse.
+
+5
+00:00:22.880 --> 00:00:29.000
+A diferença é que a pergunta que nós queremos responder, ou as perguntas que nós queremos responder aqui, são outras.
+
+6
+00:00:29.420 --> 00:00:35.000
+Nós queremos entender em qual ponto a nossa aplicação colapsa. A partir de quantos usuários
+
+7
+00:00:35.000 --> 00:00:39.740
+acessando a minha aplicação de forma simultânea, a minha aplicação já começa a responder
+
+8
+00:00:39.740 --> 00:00:47.640
+com mensagem de erro. A partir de qual momento a minha aplicação se recupera, se é que ela consegue se recuperar sem uma intervenção manual.
+
+9
+00:00:48.160 --> 00:00:55.240
+Então, nós conseguimos utilizar aquilo que nós aprendemos até aqui para nós conseguirmos responder essas novas perguntas.
+
+10
+00:00:55.460 --> 00:01:05.940
+Eu já preparei aqui um caso de teste, já preparei um exemplo para que a gente consiga entender como isso funciona tá e bom já adianto que para nós conseguirmos criar esses modelos
+
+11
+00:01:05.940 --> 00:01:12.180
+criar esses esses casos de teste é mais na tentativa e erro tá porque nós vamos precisar
+
+12
+00:01:12.180 --> 00:01:18.660
+ali gerar alguns cenários né criar um cenário com vários stages incrementando a quantidade de
+
+13
+00:01:18.660 --> 00:01:25.920
+usuários virtuais para esses stages e depois nós vamos entender analisando o gráfico, analisando as métricas geradas,
+
+14
+00:01:26.340 --> 00:01:29.200
+em qual momento que aconteceu a quebra da nossa aplicação.
+
+15
+00:01:29.760 --> 00:01:34.100
+E a partir desse momento nós conseguimos refinar aqui os nossos stages,
+
+16
+00:01:34.700 --> 00:01:38.920
+melhorar os nossos cenários para que a gente tenha ali métricas que façam mais sentido.
+
+17
+00:01:38.920 --> 00:01:45.140
+Então eu executei vários testes aqui na minha máquina, e eu cheguei a essa configuração que eu achei bem interessante.
+
+18
+00:01:45.760 --> 00:01:50.020
+Nós temos aqui, geralmente nos testes de carga, um stage de warm-up,
+
+19
+00:01:50.520 --> 00:01:59.460
+que é para a nossa aplicação se aquecer, para o nosso endpoint aquecer e começar a responder as requisições de uma forma mais estável.
+
+20
+00:01:59.800 --> 00:02:05.640
+Então, eu estou aqui aumentando a quantidade de usuários virtuais de 0 a 50 em um minuto.
+
+21
+00:02:05.820 --> 00:02:07.040
+Então é algo bem tranquilo, tá?
+
+22
+00:02:07.040 --> 00:02:12.680
+A nossa aplicação vai responder tranquilo, mas é simplesmente para o K6 começar a criar as conexões
+
+23
+00:02:12.680 --> 00:02:17.820
+e a nossa aplicação inicializar de forma correta e nós não termos nenhum problema depois, tá?
+
+24
+00:02:18.620 --> 00:02:25.540
+Bom, em seguida nós temos um stage que dura 3 minutos, porém que cresce a quantidade de usuários virtuais para 500.
+
+25
+00:02:26.100 --> 00:02:28.200
+Então nós saímos de 50 para 500
+
+26
+00:02:28.200 --> 00:02:30.200
+em 3 minutos. Aqui nós estamos
+
+27
+00:02:30.200 --> 00:02:32.120
+de fato aumentando,
+
+28
+00:02:32.300 --> 00:02:33.380
+de fato colocando
+
+29
+00:02:33.380 --> 00:02:35.800
+a nossa aplicação sob estresse.
+
+30
+00:02:36.440 --> 00:02:38.040
+Nós vamos chegar aqui então em 500
+
+31
+00:02:38.040 --> 00:02:39.540
+usuários em 3 minutos.
+
+32
+00:02:40.260 --> 00:02:41.980
+Eu já sei que a minha aplicação não vai
+
+33
+00:02:41.980 --> 00:02:43.800
+suportar esses 500 usuários,
+
+34
+00:02:43.800 --> 00:02:45.840
+a ideia é justamente essa.
+
+35
+00:02:46.400 --> 00:02:49.220
+Porém, depois eu começo a reduzir a quantidade de usuários.
+
+36
+00:02:49.760 --> 00:02:55.640
+Então, eu tenho um stage aqui em que eu diminuo para 350 usuários durante um minuto.
+
+37
+00:02:56.180 --> 00:03:00.900
+E depois eu tenho um stage em que eu mantenho a quantidade de usuários virtuais fixa.
+
+38
+00:03:01.520 --> 00:03:05.140
+E é nesse momento aqui que eu espero que a minha aplicação se recupere.
+
+39
+00:03:05.460 --> 00:03:08.160
+Então, eu mantenho a quantidade de usuários ali de forma fixa
+
+40
+00:03:08.160 --> 00:03:10.940
+nesse stage que eu chamo aqui de recuperação, tá?
+
+41
+00:03:11.500 --> 00:03:12.920
+Então, você pode sempre pensar isso.
+
+42
+00:03:13.020 --> 00:03:16.640
+Primeiro, você tem, quando você estiver criando aí seus testes,
+
+43
+00:03:17.040 --> 00:03:19.680
+tenha um stage de warm-up, de aquecimento,
+
+44
+00:03:19.680 --> 00:03:24.020
+onde você adiciona poucos usuários virtuais em um tempo um pouquinho maior.
+
+45
+00:03:29.760 --> 00:03:29.920
+Depois, você, de fato, adiciona poucos usuários virtuais em um tempo um pouquinho maior, depois você, de fato, adiciona vários usuários virtuais em um tempo menor,
+
+46
+00:03:31.620 --> 00:03:32.540
+dá uma pancada na sua aplicação.
+
+47
+00:03:35.160 --> 00:03:42.160
+Nesse stage é onde você espera que a sua aplicação quebre, e depois você começa a decrescer, a diminuir a quantidade de usuários virtuais.
+
+48
+00:03:42.260 --> 00:03:49.420
+É claro que esse stage aqui, onde nós estamos aumentando a quantidade de usuários, pode ser quebrado em vários outros stages, tá?
+
+49
+00:03:50.160 --> 00:04:06.820
+E aí depois você mantém o número de usuários acessando a sua aplicação fixo por um determinado período de tempo, tá? Para que a sua aplicação, então, consiga se recuperar. E depois você tem um período de ramp down, onde você diminui a quantidade de usuários até chegar a zero.
+
+50
+00:04:07.240 --> 00:04:10.780
+Certo? Então nós temos um único cenário, poderíamos ter vários cenários aqui.
+
+51
+00:04:11.420 --> 00:04:15.300
+E eu coloquei também alguns thresholds, novamente baseado nas observações
+
+52
+00:04:15.300 --> 00:04:19.620
+que eu fiz durante os testes. Eu espero que hajam falhas.
+
+53
+00:04:19.620 --> 00:04:26.420
+É claro que algumas requisições precisam falhar, porém eu espero que essa taxa de falha seja de menos de 10%.
+
+54
+00:04:26.420 --> 00:04:30.760
+Eu espero, portanto, que os meus cheques sejam positivos,
+
+55
+00:04:30.980 --> 00:04:33.420
+passem em mais de 90% dos casos.
+
+56
+00:04:34.060 --> 00:04:37.380
+E eu espero que a quantidade total de requisições feitas
+
+57
+00:04:37.380 --> 00:04:40.240
+seja maior do que 50 mil, tá?
+
+58
+00:04:40.240 --> 00:04:45.760
+No último teste que eu fiz, a minha aplicação chegou aqui até 60 mil requests.
+
+59
+00:04:46.320 --> 00:04:48.620
+Então eu sei que esse é um valor ok.
+
+60
+00:04:49.040 --> 00:04:51.980
+Se eu não chegar a 50 mil requests, quer dizer que tem algum problema.
+
+61
+00:04:52.220 --> 00:04:56.100
+Então aconteceu alguma coisa, eu fiz alguma alteração na minha aplicação aqui
+
+62
+00:04:56.100 --> 00:04:59.220
+que diminuiu bastante a performance da aplicação.
+
+63
+00:04:59.700 --> 00:05:08.080
+Eu espero também que o P90 do tempo de resposta das minhas chamadas seja de menos de 40 milissegundos.
+
+64
+00:05:08.240 --> 00:05:08.740
+Então vamos lá.
+
+65
+00:05:09.240 --> 00:05:14.860
+Bom, é claro que eu estou rodando aqui localmente, eu não subi a aplicação para um Cloud Provider, para um servidor,
+
+66
+00:05:15.340 --> 00:05:18.560
+então acaba que vai ser um cenário um pouco mais simplificado, certo?
+
+67
+00:05:18.560 --> 00:05:25.220
+O meu banco de dados está rodando aqui no Docker, isso vai ser importante porque nós veremos que no caso o gargalo vai acontecer no banco de dados, tá?
+
+68
+00:05:25.940 --> 00:05:28.340
+Bom, eu tenho aqui o meu getOrder, é a mesma função
+
+69
+00:05:28.340 --> 00:05:30.200
+aqui do loadTest, eu simplesmente fiz
+
+70
+00:05:30.200 --> 00:05:32.220
+uns ajustes aqui para não ter exceção
+
+71
+00:05:32.220 --> 00:05:33.600
+nesses checks,
+
+72
+00:05:34.120 --> 00:05:36.020
+porém, não tem nada de novo.
+
+73
+00:05:36.120 --> 00:05:37.480
+Então eu vou executar aqui os testes,
+
+74
+00:05:38.060 --> 00:05:39.920
+vou chamar aqui o
+
+75
+00:05:39.920 --> 00:05:41.620
+k6 run stressTest
+
+76
+00:05:41.620 --> 00:05:49.200
+e eu vou utilizar o dashboard para nós acompanharmos aqui a evolução dos nossos testes.
+
+77
+00:05:49.520 --> 00:05:55.860
+Como vai demorar um pouquinho, eu vou pausar a aula, e à medida que a performance da minha aplicação for se degradando,
+
+78
+00:05:56.400 --> 00:05:58.060
+eu vou mostrando para vocês, tá?
+
+79
+00:05:59.400 --> 00:06:03.020
+Bom, pessoal, nós já temos algumas coisas interessantes aqui no nosso dashboard, tá?
+
+80
+00:06:03.460 --> 00:06:06.320
+Primeiro, nós temos esse gráfico aqui que nos mostra o seguinte.
+
+81
+00:06:06.880 --> 00:06:10.340
+Essa linha verde indica a taxa de requisições por segundo.
+
+82
+00:06:10.500 --> 00:06:19.720
+Então, se nós posicionarmos aqui o mouse em qualquer ponto, nós veremos aqui, por exemplo, que nesse ponto a taxa de requisição é 253.3 por segundo.
+
+83
+00:06:20.060 --> 00:06:23.240
+Enquanto isso, em azul, nós temos a duração da requisição.
+
+84
+00:06:53.220 --> 00:06:53.300
+Nós temos o tempo de resposta utilizando aqui o P95, ou seja, quanto tempo que a minha aplicação demora para responder as requisições em até aumenta, ou seja, a taxa de requisições aumenta, e a duração também, na verdade a duração permanece constante, o que é esperado.
+
+85
+00:07:04.380 --> 00:07:05.820
+Então, nós estamos adicionando usuários virtuais, a nossa taxa de requisições começa a aumentar, porém o tempo de resposta dessas chamadas permanece constante, que algo legal que algo que nós queremos porém
+
+86
+00:07:05.820 --> 00:07:11.820
+chega em um determinado ponto em que essa taxa de requisições começa a diminuir começa a diminuir
+
+87
+00:07:11.820 --> 00:07:17.820
+justamente porque o tempo de resposta começa a aumentar então agora os meus usuários virtuais
+
+88
+00:07:17.820 --> 00:07:22.800
+começa a ter que esperar por mais tempo para enviar a próxima requisição nós conseguimos
+
+89
+00:07:22.800 --> 00:07:30.140
+verificar então aqui que há uma queda bem significativa nesse request rate, enquanto o tempo de resposta aumenta
+
+90
+00:07:30.140 --> 00:07:35.140
+também de forma significativa, tá? Então esse daqui é um cenário onde mostra
+
+91
+00:07:35.140 --> 00:07:39.280
+que a nossa aplicação já não está mais suportando essa carga. Fica evidente
+
+92
+00:07:39.280 --> 00:07:43.640
+também quando nós observamos esse gráfico aqui que mostra a quantidade de
+
+93
+00:07:43.640 --> 00:07:47.500
+usuários virtuais vezes a quantidade de requests por segundo.
+
+94
+00:07:47.840 --> 00:07:52.000
+Nós vemos aqui em verde que os usuários estão aumentando, aumentando, aumentando,
+
+95
+00:07:52.540 --> 00:07:58.500
+porém quando nós chegamos aqui em 247 usuários, mais ou menos,
+
+96
+00:07:59.400 --> 00:08:04.000
+a nossa taxa de requisições por segundo, que é essa linha azul, começa a diminuir.
+
+97
+00:08:04.000 --> 00:08:05.520
+Ou seja, a nossa aplicação,
+
+98
+00:08:06.180 --> 00:08:08.340
+quando nós temos aproximadamente
+
+99
+00:08:08.340 --> 00:08:09.900
+240 usuários,
+
+100
+00:08:10.040 --> 00:08:11.940
+na verdade, aproximadamente 300,
+
+101
+00:08:12.480 --> 00:08:14.100
+ela já não consegue mais responder
+
+102
+00:08:14.100 --> 00:08:15.580
+às requisições.
+
+103
+00:08:15.580 --> 00:08:17.620
+E depois nós temos aqui
+
+104
+00:08:17.620 --> 00:08:19.260
+a nossa aplicação
+
+105
+00:08:19.260 --> 00:08:21.580
+ainda não consegue responder por um bom
+
+106
+00:08:21.580 --> 00:08:23.520
+período. Depois nós temos um
+
+107
+00:08:23.520 --> 00:08:29.400
+período de... onde a nossa aplicação fica com cerca de 500 usuários virtuais
+
+108
+00:08:29.400 --> 00:08:37.520
+por um período e aqui nós vemos que ainda a aplicação não consegue responder, porém a partir do momento que há uma queda na quantidade
+
+109
+00:08:37.520 --> 00:08:46.320
+de usuários virtuais, nós começamos a diminuir a quantidade de usuários, a aplicação se recupera. Observe que ela voltou
+
+110
+00:08:46.320 --> 00:08:47.960
+a responder aqui as requisições.
+
+111
+00:08:48.080 --> 00:08:50.620
+Nós temos uma taxa de 388
+
+112
+00:08:50.620 --> 00:08:51.820
+requisições por segundo
+
+113
+00:08:51.820 --> 00:08:54.020
+e isso é observado aqui também.
+
+114
+00:08:54.560 --> 00:08:56.260
+Observe que nós temos aqui um pico
+
+115
+00:08:56.260 --> 00:08:57.760
+na quantidade de requisições
+
+116
+00:08:57.760 --> 00:09:00.160
+e o tempo de duração vai lá para baixo.
+
+117
+00:09:00.880 --> 00:09:02.120
+Porém, nós temos
+
+118
+00:09:02.120 --> 00:09:04.000
+uma certa oscilação. Depois nós vemos
+
+119
+00:09:04.000 --> 00:09:07.060
+aqui que a nossa aplicação começa a colapsar novamente,
+
+120
+00:09:07.320 --> 00:09:12.740
+ela já não consegue mais responder, porém nós precisamos entender aqui em qual momento ela vai se estabilizar.
+
+121
+00:09:13.320 --> 00:09:19.500
+Nós vemos aqui também o gráfico de requests que falharam, essa daqui é a taxa de requisições que falharam,
+
+122
+00:09:19.500 --> 00:09:27.720
+nós temos nesse momento 0.26 por segundo, porém nós conseguimos observar aqui em times essa informação um pouco mais detalhada.
+
+123
+00:09:28.020 --> 00:09:32.200
+Nós chegamos aqui no momento em que todas as nossas requisições estavam falhando.
+
+124
+00:09:32.720 --> 00:09:40.780
+Esse 1 por segundo aqui é infração, ou seja, 100% das nossas requisições estavam falhando neste ponto.
+
+125
+00:09:40.780 --> 00:09:46.000
+Aqui em times nós temos algumas outras coisas interessantes aqui, como por exemplo a parte
+
+126
+00:09:46.000 --> 00:09:47.600
+de conexão.
+
+127
+00:09:48.780 --> 00:09:50.060
+Isso aqui mostra o tempo
+
+128
+00:09:50.060 --> 00:09:52.260
+que o K6 demora para abrir as conexões,
+
+129
+00:09:52.440 --> 00:09:53.720
+para criar as conexões TCP
+
+130
+00:09:53.720 --> 00:09:55.880
+e conseguir se comunicar com a nossa aplicação.
+
+131
+00:09:56.300 --> 00:09:57.940
+Observe que no começo nós temos
+
+132
+00:09:57.940 --> 00:10:00.160
+aqui um tempo significativo.
+
+133
+00:10:00.280 --> 00:10:02.240
+Isso porque nós estamos adicionando
+
+134
+00:10:02.240 --> 00:10:04.060
+usuários virtuais, então nós
+
+135
+00:10:04.060 --> 00:10:06.260
+precisamos criar ali novas conexões.
+
+136
+00:10:06.740 --> 00:10:11.980
+Porém, chega um momento em que esse request connecting aqui, ele chega a zero,
+
+137
+00:10:12.360 --> 00:10:14.840
+porque nós já não precisamos mais criar novas conexões.
+
+138
+00:10:15.240 --> 00:10:19.680
+Nós já chegamos ali na quantidade máxima de usuários que nós definimos, no nosso caso aqui 500,
+
+139
+00:10:20.220 --> 00:10:22.780
+então não há necessidade de novas conexões.
+
+140
+00:10:23.140 --> 00:10:28.180
+O K6, ele começa a reutilizar as mesmas conexões que foram criadas anteriormente.
+
+141
+00:10:28.540 --> 00:10:34.660
+Então, isso aqui é algo importante de se notar, porque vai afetar o nosso resultado nesse período de ramp-up.
+
+142
+00:10:35.440 --> 00:10:37.720
+Beleza? Vamos voltar aqui no nosso overview.
+
+143
+00:10:38.420 --> 00:10:41.660
+Agora, observe que nós tivemos aqui o período de estabilização.
+
+144
+00:10:42.000 --> 00:10:46.820
+Observe que nesse ponto aqui nós chegamos a 350 usuários virtuais,
+
+145
+00:10:47.280 --> 00:10:51.620
+nós mantivemos esses 350 por um minuto, que foi o tempo que nós definimos,
+
+146
+00:10:51.740 --> 00:10:56.580
+então observe aqui o tempo de recuperação e felizmente a nossa aplicação se recuperou.
+
+147
+00:10:56.900 --> 00:11:00.000
+Observe que nós começamos aqui a responder as requisições,
+
+148
+00:11:00.620 --> 00:11:05.140
+então a quantidade de requisições por segundo começa a cair
+
+149
+00:11:05.140 --> 00:11:08.260
+à medida que a quantidade de usuários também começa a cair.
+
+150
+00:11:08.900 --> 00:11:14.000
+Então esse crescimento aqui de usuários virtuais e de requisições por segundo
+
+151
+00:11:14.000 --> 00:11:16.680
+deve ser um crescimento sempre proporcional.
+
+152
+00:11:17.180 --> 00:11:21.140
+Se eu começo a ter algo desproporcional aqui é porque tem algum problema,
+
+153
+00:11:21.280 --> 00:11:23.920
+alguma coisa não está dando certo.
+
+154
+00:11:24.400 --> 00:11:26.260
+Agora nós podemos observar aqui também
+
+155
+00:11:26.260 --> 00:11:27.600
+o nosso request rate
+
+156
+00:11:27.600 --> 00:11:30.080
+diminuindo, o nosso duration
+
+157
+00:11:30.080 --> 00:11:32.180
+nós nem visualizamos mais aqui
+
+158
+00:11:32.180 --> 00:11:34.300
+porque nós estamos com duration bem baixo.
+
+159
+00:11:35.040 --> 00:11:36.440
+Beleza, é o esperado,
+
+160
+00:11:36.580 --> 00:11:38.260
+49 milissegundos, 50 milissegundos
+
+161
+00:11:38.860 --> 00:11:40.240
+e assim por diante.
+
+162
+00:11:40.680 --> 00:11:42.180
+O nosso transfer rate também
+
+163
+00:11:42.180 --> 00:11:44.500
+mostra que nós tivemos
+
+164
+00:11:44.500 --> 00:12:05.620
+aqui uma baixa transferência de dados nesse ponto, porque a nossa aplicação não estava respondendo, depois ela recupera por um momento, ela cai de novo e depois recupera e estabiliza, certo? aqui no VS Code, nós temos agora somente 40 usuários virtuais e beleza
+
+165
+00:12:05.620 --> 00:12:07.580
+eu acho que já deu para ficar claro
+
+166
+00:12:07.580 --> 00:12:10.240
+que através desse teste
+
+167
+00:12:10.240 --> 00:12:12.160
+de estresse, nós conseguimos
+
+168
+00:12:12.160 --> 00:12:14.320
+de forma bem fácil identificar
+
+169
+00:12:14.320 --> 00:12:16.460
+em quais momentos
+
+170
+00:12:16.460 --> 00:12:18.580
+a nossa aplicação colapsa
+
+171
+00:12:18.580 --> 00:12:20.260
+e aqui eu já sei que o problema
+
+172
+00:12:20.260 --> 00:12:21.880
+é o banco de dados, porque
+
+173
+00:12:21.880 --> 00:12:24.460
+os erros que eu estou tendo aqui na minha aplicação
+
+174
+00:12:24.460 --> 00:12:26.140
+são relacionados a timeout no momento de conectar ao banco de dados, porque os erros que eu estou tendo aqui na minha aplicação, são relacionados
+
+175
+00:12:26.140 --> 00:12:28.040
+a timeout no momento de conectar ao banco
+
+176
+00:12:28.040 --> 00:12:29.960
+de dados, já que eu estou utilizando o Docker aqui,
+
+177
+00:12:30.480 --> 00:12:32.080
+então eu já entendi aqui
+
+178
+00:12:32.080 --> 00:12:33.960
+que o meu problema está no banco de dados e não
+
+179
+00:12:33.960 --> 00:12:36.160
+na aplicação de fato, porém é claro
+
+180
+00:12:36.160 --> 00:12:38.040
+que quando você estiver trabalhando, por exemplo,
+
+181
+00:12:38.180 --> 00:12:40.080
+com a AWS, você precisa entender, opa,
+
+182
+00:12:46.320 --> 00:12:46.920
+será que de fato é o banco de dados ou será que, caso você esteja utilizando, por exemplo, o ECS Fargate,
+
+183
+00:12:50.760 --> 00:12:51.200
+será que é porque eu não configurei corretamente as minhas políticas de auto-scaling?
+
+184
+00:12:56.200 --> 00:12:56.800
+Ou então, até mesmo no Kubernetes, será que essas políticas não estão configuradas corretamente?
+
+185
+00:13:06.200 --> 00:13:06.720
+Por isso que é importante você analisar o consumo de recursos da sua aplicação enquanto os seus testes estão sendo executados.
+
+186
+00:13:07.980 --> 00:13:09.900
+E para finalizar, nós podemos dar uma olhada no relatório final aqui da execução
+
+187
+00:13:09.900 --> 00:13:11.900
+do nosso teste, navegando até Summary
+
+188
+00:13:11.900 --> 00:13:13.820
+e nós temos aqui, por exemplo, a
+
+189
+00:13:13.820 --> 00:13:15.660
+métrica de duration, que indica
+
+190
+00:13:15.660 --> 00:13:17.980
+o tempo de resposta. Nós temos
+
+191
+00:13:17.980 --> 00:13:19.820
+aqui que o nosso P90 foi de
+
+192
+00:13:19.820 --> 00:13:21.900
+39 milissegundos. Então, abaixo daquilo
+
+193
+00:13:21.900 --> 00:13:26.420
+que nós definimos, nós definimos 40 lá no nosso threshold, nós temos aqui
+
+194
+00:13:26.420 --> 00:13:28.500
+a quantidade de requisições,
+
+195
+00:13:29.100 --> 00:13:29.760
+nós tivemos
+
+196
+00:13:29.760 --> 00:13:32.140
+67.400, então
+
+197
+00:13:32.140 --> 00:13:34.000
+está bem acima daquilo que nós colocamos
+
+198
+00:13:34.000 --> 00:13:35.960
+também no nosso threshold, ou seja, nós
+
+199
+00:13:35.960 --> 00:13:37.620
+poderíamos inclusive aumentar aquele número
+
+200
+00:13:37.620 --> 00:13:40.060
+e nós temos aqui que basicamente todos os
+
+201
+00:13:40.060 --> 00:13:41.960
+nossos cheques passaram.
+
+202
+00:13:42.140 --> 00:13:44.060
+Nós tivemos 0.01
+
+203
+00:13:44.060 --> 00:13:46.320
+de taxa de erro.
+
+204
+00:13:46.620 --> 00:13:47.860
+Então, todos os nossos três
+
+205
+00:13:47.860 --> 00:13:49.880
+produtos passaram, nós tivemos aqui um
+
+206
+00:13:49.880 --> 00:13:51.840
+resultado legal na execução dos nossos testes.
+
+207
+00:13:52.400 --> 00:13:53.720
+Eu espero que você tenha gostado,
+
+208
+00:13:53.820 --> 00:13:55.820
+que você tenha aprendido. Dessa forma,
+
+209
+00:13:55.900 --> 00:13:57.440
+nós finalizamos essa sessão
+
+210
+00:13:57.440 --> 00:13:59.920
+sobre testes de carga e testes de
+
+211
+00:13:59.920 --> 00:14:00.340
+estresse.
+

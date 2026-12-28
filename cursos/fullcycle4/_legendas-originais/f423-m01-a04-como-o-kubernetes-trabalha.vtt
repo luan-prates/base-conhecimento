@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:02.850
+Eu vou trazer agora um resumo bem simplificado de
+
+2
+00:00:02.850 --> 00:00:08.220
+um panorama geral de como o Kubernetes trabalha, só para você entender. Então, pensa o seguinte.
+
+3
+00:00:09.170 --> 00:00:12.790
+A gente tem aquela aplicação inicial que eu mostrei, que tinha uma máquina ali,
+
+4
+00:00:12.850 --> 00:00:14.970
+e você precisa fazer o upgrade e o downgrade dela manual.
+
+5
+00:00:15.210 --> 00:00:19.150
+Beleza. Porém, agora na prática, em conceito teórico,
+
+6
+00:00:19.290 --> 00:00:21.850
+como que isso funciona dentro do Kubernetes?
+
+7
+00:00:22.770 --> 00:00:26.140
+Então, eu vou explicar mais ou menos aqui,
+
+8
+00:00:26.200 --> 00:00:27.960
+só para você entender um pouco da dinâmica.
+
+9
+00:00:28.590 --> 00:00:33.390
+Então a gente tem aqui o tráfego chegando e eu posso colocar aqui na frente,
+
+10
+00:00:33.530 --> 00:00:36.410
+por exemplo, vou chamar aqui esse cara de Ingress.
+
+11
+00:00:36.490 --> 00:00:37.850
+Não precisa necessariamente de um Ingress,
+
+12
+00:00:37.990 --> 00:00:42.270
+eu poderia simplesmente receber o tráfego diretamente no Load Balancer,
+
+13
+00:00:42.350 --> 00:00:44.070
+porque o Ingress é um Load Balancer.
+
+14
+00:00:44.600 --> 00:00:47.560
+De Ingress aqui a gente tem o Nginx, que é muito famoso,
+
+15
+00:00:47.760 --> 00:00:50.620
+Nginx Ingress, e tem também um que eu mais gosto,
+
+16
+00:00:50.660 --> 00:00:55.320
+que é o Træfle. O Træfle me atendeu melhor, ele é mais leve e ele é feito em Go.
+
+17
+00:00:55.690 --> 00:00:58.410
+Então ele tem uma performance, em alguns benchmarks,
+
+18
+00:00:58.630 --> 00:01:01.710
+melhor do que o Nginx Ingress. Existem outros,
+
+19
+00:01:01.810 --> 00:01:04.750
+mas esses dois são gratuitos e os mais populares.
+
+20
+00:01:04.930 --> 00:01:08.290
+O tráfego eu gosto muito até mesmo pela documentação.
+
+21
+00:01:08.940 --> 00:01:12.760
+Então, pensando nesse cenário, a gente teria o tráfego chegando aqui no Ingress.
+
+22
+00:01:13.480 --> 00:01:18.720
+E o Ingress, eu posso, por exemplo, receber esse tráfego aqui sendo de um domínio,
+
+23
+00:01:18.720 --> 00:01:22.740
+de um subdomínio, de separar para o path, por exemplo.
+
+24
+00:01:25.280 --> 00:01:28.220
+Imagine que eu tenho um URL
+
+25
+00:01:28.960 --> 00:01:31.140
+cycle.com.br.
+
+26
+00:01:31.920 --> 00:01:38.880
+Então, esse tráfego aqui, ele bate neste ingress. Aqui.
+
+27
+00:01:40.160 --> 00:01:41.220
+Então, eu configurei.
+
+28
+00:01:42.700 --> 00:01:45.820
+Toda vez que eu digitar aqui esse domínio, vai cair aqui no meu ingress.
+
+29
+00:01:46.440 --> 00:01:50.980
+E aqui no ingress, eu posso verificar se tem um subdomínio, se é o URL completo,
+
+30
+00:01:51.140 --> 00:01:54.700
+se é um path, por exemplo, barra full cycle, barra custo, não sei o que lá.
+
+31
+00:01:55.340 --> 00:01:58.100
+Porque com isso... Eu posso, por exemplo,
+
+32
+00:01:58.220 --> 00:02:02.120
+direcionar esse tráfego para um recurso interno, se mostrando mais internamente,
+
+33
+00:02:02.240 --> 00:02:07.500
+não estou falando de Node, nada do tipo, chamado, por exemplo, um Cluster IP.
+
+34
+00:02:08.860 --> 00:02:12.580
+Então, um Cluster IP. O Cluster IP, basicamente,
+
+35
+00:02:12.580 --> 00:02:15.940
+é um Load Balancer. Posso falar Cluster IP ou Load Balancer,
+
+36
+00:02:16.000 --> 00:02:20.410
+tanto faz. A vantagem do Cluster IP é que o Load Balancer tem custo.
+
+37
+00:02:21.450 --> 00:02:26.990
+Já um Cluster IP é um IP interno que não é exposto pela internet.
+
+38
+00:02:27.430 --> 00:02:29.290
+Então, se eu tento acessar um Cluster IP,
+
+39
+00:02:29.410 --> 00:02:31.410
+eu não tenho acesso. O Load Balancer eu tenho acesso.
+
+40
+00:02:31.810 --> 00:02:35.490
+Em alguns clouds, o Load Balancer,
+
+41
+00:02:35.650 --> 00:02:39.700
+ele tem
+
+42
+00:02:40.310 --> 00:02:41.410
+um custo.
+
+43
+00:02:42.340 --> 00:02:44.160
+Então, por exemplo, se chegou aqui o full cycle,
+
+44
+00:02:44.560 --> 00:02:47.180
+aí eu simplesmente verifico ali se chegou para cá
+
+45
+00:02:47.180 --> 00:02:49.780
+e mando para um Cluster IP específico.
+
+46
+00:02:50.610 --> 00:02:54.130
+Aí, se chegou, por exemplo, um barra, não sei o que lá,
+
+47
+00:02:54.230 --> 00:02:58.430
+aí eu mando para outro Cluster IP ou Load Balancer.
+
+48
+00:03:00.070 --> 00:03:02.170
+Então aqui eu mando para outro.
+
+49
+00:03:08.080 --> 00:03:12.140
+E esse cara aqui. Por sua vez. Ele vai mandar para um Deployment.
+
+50
+00:03:17.550 --> 00:03:18.930
+Então aqui ele manda para um Deployment.
+
+51
+00:03:19.870 --> 00:03:22.590
+Que tem esse deployment. Ele tem os pods.
+
+52
+00:03:22.830 --> 00:03:26.670
+O deployment já tem os pods. Que tem uma aplicação efetivamente rodando.
+
+53
+00:03:26.750 --> 00:03:28.070
+Obviamente o deployment tem mais coisas aqui.
+
+54
+00:03:28.130 --> 00:03:32.010
+Que eu poderia atrelar a ele. Um secret para ter nossas environments.
+
+55
+00:03:33.280 --> 00:03:38.200
+Eu posso ter um HPA para ter aqui a escala. Então nesse deployment.
+
+56
+00:03:38.320 --> 00:03:39.600
+Eu vou falar que eu vou ter, por exemplo,
+
+57
+00:03:40.160 --> 00:03:43.800
+Dois pods. O pod, resumindo aqui, é a minha aplicação em si.
+
+58
+00:03:43.880 --> 00:03:47.020
+É a menor instância dentro do Kubernetes. O menor recurso dentro do Kubernetes.
+
+59
+00:03:49.190 --> 00:03:50.610
+Então, meu
+
+60
+00:03:52.050 --> 00:03:56.290
+deployment é... Ele tem a definição que eu falo.
+
+61
+00:03:56.290 --> 00:03:59.190
+Eu vou ter dois pods aqui. Ou seja, duas cópias dessa aplicação rodando.
+
+62
+00:03:59.990 --> 00:04:03.090
+Então, chegou o acesso aqui no Ingress.
+
+63
+00:04:03.210 --> 00:04:05.210
+O Ingress manda para um ClusterIP específico.
+
+64
+00:04:05.310 --> 00:04:08.890
+Meu ClusterIP aponta diretamente para o meu deployment.
+
+65
+00:04:09.130 --> 00:04:10.790
+Ou seja, ele direciona esse tráfego para cá.
+
+66
+00:04:11.370 --> 00:04:12.810
+ClusterIP ou Load Balancer.
+
+67
+00:04:13.570 --> 00:04:14.650
+Lembrando que, se for um Load Balancer,
+
+68
+00:04:14.690 --> 00:04:16.590
+eu posso acessar direto. Se for um ClusterIP,
+
+69
+00:04:16.750 --> 00:04:19.810
+eu só acesso pelo meu Ingress. Porque é a minha ponta de saída.
+
+70
+00:04:20.030 --> 00:04:21.290
+É a minha ponta de entrada.
+
+71
+00:04:22.730 --> 00:04:27.190
+Porque não tem IP externo. É apenas um IP interno ali dentro da rede.
+
+72
+00:04:28.120 --> 00:04:30.180
+E aqui, esse deployment, eu falo que eu vou ter dois pods.
+
+73
+00:04:30.440 --> 00:04:33.300
+Aí aqui, eu poderia ter outros conceitos também, onde eu coloco um HPA.
+
+74
+00:04:33.640 --> 00:04:38.820
+E perceba que eu consigo escalar diferentes aplicações de forma isolada. Então, por exemplo,
+
+75
+00:04:38.860 --> 00:04:42.360
+esse aqui aponta para um deployment. Esse aqui já aponta para outro. Copiar aqui.
+
+76
+00:04:45.770 --> 00:04:48.070
+Então isso aqui aponta para outro. Outro deployment.
+
+77
+00:04:52.040 --> 00:04:54.480
+Então, eu posso escalar eles de forma diferente. Então,
+
+78
+00:04:54.500 --> 00:04:56.840
+por exemplo, se esse aqui é um serviço mais crítico,
+
+79
+00:04:56.960 --> 00:05:01.620
+eu coloco um... Então, por exemplo, eu coloco aqui, ó, um chamar aqui de
+
+80
+00:05:03.730 --> 00:05:05.070
+HPA.
+
+81
+00:05:06.390 --> 00:05:08.490
+O que esse HPA faz? Eu falo, ó,
+
+82
+00:05:08.530 --> 00:05:12.170
+ele vai ter um mínimo de dois pods e um máximo de, por exemplo, cem pods.
+
+83
+00:05:13.500 --> 00:05:24.790
+E cada um aqui, eu defino... Vou melhorar esse cara aqui. Isso.
+
+84
+00:05:28.560 --> 00:05:31.480
+E cada um aqui, eu defino um HPA diferente. Então, eu falo para esse deployment aqui,
+
+85
+00:05:31.540 --> 00:05:34.980
+o HPA dele é de dois pods no mínimo e no máximo 100.
+
+86
+00:05:35.280 --> 00:05:37.060
+Então, nesse 100 aqui, eu consigo, por exemplo,
+
+87
+00:05:37.120 --> 00:05:39.800
+monitorar o uso de CPU e memória de cada pod.
+
+88
+00:05:40.200 --> 00:05:41.680
+E quando eu falo assim, vai ter um target.
+
+89
+00:05:42.260 --> 00:05:43.560
+Então, se o target, por exemplo,
+
+90
+00:05:43.600 --> 00:05:47.280
+a quantidade de CPU utilizada ali está ultrapassando, por exemplo, 60%,
+
+91
+00:05:47.280 --> 00:05:50.680
+coloca mais pods. Então, ele vai fazer essa escala automática.
+
+92
+00:05:50.720 --> 00:05:51.800
+Então, ele vai colocando os pods.
+
+93
+00:05:52.300 --> 00:05:54.080
+E, conforme o tráfego vai diminuindo, ou seja,
+
+94
+00:05:54.080 --> 00:05:56.240
+o uso de CPU e memória vai diminuindo meus pods,
+
+95
+00:05:56.420 --> 00:06:01.960
+ele vai matando os pods. Então, ele automaticamente coloca recursos computacionais,
+
+96
+00:06:02.140 --> 00:06:05.140
+que é o pod, a minha aplicação em si rodando aqui dentro de um pod,
+
+97
+00:06:05.200 --> 00:06:08.120
+que é a mínima instância, e vai retirando ela também.
+
+98
+00:06:08.320 --> 00:06:09.980
+Então, isso é um conceito extremamente fantástico.
+
+99
+00:06:10.060 --> 00:06:13.680
+E perceba que você consegue ter partes da
+
+100
+00:06:13.680 --> 00:06:16.280
+sua aplicação escalando de forma diferente.
+
+101
+00:06:16.680 --> 00:06:22.390
+Então, diferente daquela máquina antiga lá, que apenas, imagina que só o nosso... Estou em uma Black Friday.
+
+102
+00:06:23.150 --> 00:06:25.550
+E só o meu checkout ali que está tendo muito acesso.
+
+103
+00:06:26.010 --> 00:06:29.330
+Mas eu preciso escalar toda aquela máquina. Ali, então,
+
+104
+00:06:29.470 --> 00:06:33.690
+as outras partes estão todas ociosas. Aqui, eu consigo, por exemplo,
+
+105
+00:06:33.730 --> 00:06:37.360
+se tiver o meu checkout aqui, rodando nessas aplicações,
+
+106
+00:06:37.540 --> 00:06:41.000
+então eu consigo escalar só ela. Então, veja que eu economizo.
+
+107
+00:06:41.160 --> 00:06:43.460
+Mas as outras partes aqui que têm poucos acessos,
+
+108
+00:06:43.460 --> 00:06:46.940
+que têm pouca utilização, eu não preciso escalar. Mesmo que eu precise,
+
+109
+00:06:47.180 --> 00:06:51.180
+ele vai escalar de forma automática. Esse é o grande ponto.
+
+110
+00:06:51.770 --> 00:06:55.410
+Então, de forma muito bem resumida, é assim que funciona.
+
+111
+00:06:56.050 --> 00:06:57.610
+Obviamente, a gente vai entender isso aqui na prática,
+
+112
+00:06:57.650 --> 00:07:01.250
+mas isso aqui é só para você entender as vantagens.
+
+113
+00:07:01.350 --> 00:07:04.630
+Então, pensa num mundo de microserviços. O quanto isso daqui utiliza?
+
+114
+00:07:04.710 --> 00:07:07.490
+O quanto isso aqui nos ajuda?
+
+115
+00:07:08.270 --> 00:07:11.310
+Como você pode escalar microserviços, parte da tua aplicação,
+
+116
+00:07:11.430 --> 00:07:14.790
+de forma isolada. Isso é muito bom. Muito bom mesmo.
+
+117
+00:07:14.890 --> 00:07:16.930
+Vai resolver vários problemas que, com certeza,
+
+118
+00:07:17.150 --> 00:07:19.630
+se você não passa ainda, você vai passar.
+

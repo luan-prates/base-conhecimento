@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:28.700
+Bom, pessoal, nós iremos trabalhar agora na modularização do nosso projeto. Observe que aqui dentro da solution, eu já adicionei alguns diretórios para adiantar o nosso trabalho. Eu criei aqui uma pasta de docs, onde nós temos os diagramas que eu já apresentei para vocês. Nós temos aqui também um diretório de módulos, onde eu criei os módulos de catálogo, gashes, payments e reservations, baseados naquela divisão que nós criamos, naqueles bounded contexts que eu também já apresentei para vocês.
+
+2
+00:00:29.190 --> 00:00:49.000
+Nós temos aqui a parte de Sandbox, com o nosso Docker Compose, onde nós estamos subindo o container do Postgres para nós testarmos. Nós temos também uma pasta de projetos compartilhados. Então, essa pasta aqui é dedicada a nós adicionarmos projetos que serão utilizados por mais de um módulo.
+
+3
+00:00:49.000 --> 00:01:08.160
+Eu gostaria que você se atentasse bastante antes de colocar qualquer coisa dentro desses projetos, tá? A ideia de nós utilizarmos esses projetos é nós colocarmos classes como, por exemplo, as classes aqui dentro de Common, que são as classes AggregateRoot, DomainInvent e Entity.
+
+4
+00:01:08.560 --> 00:01:33.300
+Observe que essas classes aqui, elas não são específicas de nenhum dos módulos. Elas não são específicas nem mesmo do projeto em si. Essas classes poderiam ser colocadas dentro de um package, que poderia estar aí num gerenciador de pacotes, e esse package poderia ser utilizado por qualquer projeto dentro da nossa empresa, desde que esse projeto esteja utilizando o conceito de DDD.
+
+5
+00:01:33.540 --> 00:01:55.880
+Então, faça essa pergunta antes de colocar qualquer coisa dentro desses projetos. Será que eu consigo colocar essas classes em um projeto genérico, em um pack de genérico, e colocar isso num gerenciador de pacotes pra ser utilizado por toda a empresa? Se sim, então talvez faça sentido você colocar aqui dentro de shared, tá?
+
+6
+00:01:55.880 --> 00:02:11.790
+Então, já adiantando, nós vamos colocar essas classes aqui dentro de Common, dentro do projeto compartilhado, mas nós iremos também colocar alguns Value Objects. Na verdade, nós iremos colocar todos esses Value Objects, porém de forma temporária.
+
+7
+00:02:11.790 --> 00:02:36.310
+é só para facilitar a nossa refatoração. Depois, ao final, nós iremos colocar esses Value Objects em seus respectivos módulos, porque nós temos aqui, por exemplo, a classe Money, ou o Record Money, que é utilizado ali no contexto de pagamentos, no contexto de catálogo e também no contexto de reservas. Então, para a gente não ter que refatorar muita coisa agora no início, eu vou colocar aqui dentro de Shared,
+
+8
+00:02:36.310 --> 00:02:56.590
+E todos os módulos, todos os projetos que precisarem utilizar algum desses Value Objects, referencia então esse projeto compartilhado, tá? Na verdade, todos os nossos módulos na camada de domínio vão referenciar esse projeto compartilhado. Inclusive, o próprio domínio aqui do nosso projeto monolito, tá?
+
+9
+00:02:56.590 --> 00:03:14.300
+Observe que eu já até adicionei este... Este carinha aqui. Já coloquei aqui Shared, que aponta para esse projeto compartilhado, tá? Eu coloquei aqui também o domínio do catálogo, porém eu vou remover. Não faz sentido nós termos esse cara aqui dentro.
+
+10
+00:03:14.300 --> 00:03:41.580
+Beleza. Removi aqui. Observe que aqui dentro de Shared eu coloquei também os nossos packs de Mediator e Ardalis Guard Clauses que nós vamos precisar também dentro de Shared Domain. Então, nós já vamos começar, tá? Faltou eu falar aqui pra vocês da pasta Shared, ou melhor dizendo, da pasta Source e da pasta Tests. E essas pastas aqui, elas não foram alteradas, tá? São os mesmos projetos que eu já apresentei pra vocês antes.
+
+11
+00:03:42.070 --> 00:04:11.170
+Então, vamos começar aqui com o projeto compartilhado. Nós vamos primeiro mover todas as classes aqui dentro de common. Então, simplesmente movendo aqui sem nenhum segredo, beleza. Observe que nós não temos nenhum erro aqui dentro de domain agora, porque domain aponta para shared. E como eu não alterei aqui a namespace, eu não vou ter nenhum problema. Eu vou mover agora também o value object. Vou colocar aqui a pasta value object. Eu já tenho isso daqui antes.
+
+12
+00:04:11.590 --> 00:04:37.440
+Deixa eu verificar aqui, eu vou ter que excluir... Vou ter que excluir essa pasta ValueObjects que já estava dentro do meu... Dentro do diretório do projeto, tá? Então, só um instante que eu vou fazer essa exclusão. Beleza, eu excluí o diretório, agora sim eu consigo mover sem nenhum problema, tá? Então, pasta movida, não temos aqui nenhum erro, beleza. E agora eu vou refatorar...
+
+13
+00:04:38.300 --> 00:05:04.460
+Este projeto, utilizando o Hider, eu vou ajustar as Namespaces. Então, o próprio Hider vai fazer o ajuste correto das Namespaces, seguindo o padrão. Observe que agora nós temos aqui FC4, Hotel Reservation, Shared Domain e Value Objects. Então, ele corrigiu a nossa Namespace e ele atualizou também as referências. Então, se nós olharmos aqui, por exemplo, em Creation Hotel Input, antes nós tínhamos Value Objects, Domain.ValueObjects, agora nós temos Shared Domain.
+
+14
+00:05:04.460 --> 00:05:26.500
+Então, beleza. As referências já foram ajustadas. Isso daqui é tudo que nós precisamos colocar, por enquanto, dentro deste projeto, tá? Agora, nós vamos trabalhar dentro do catálogo. Nós vamos começar, primeiro, extraindo as entidades, as classes que fazem parte aqui do domínio do catálogo. Então, se nós olharmos aqui o diagrama novamente,
+
+15
+00:05:26.500 --> 00:05:46.360
+Está um pouquinho diferente daquilo que eu mostrei para vocês na última aula, porém, tem aqui o que nós precisamos, tá? Nós temos aqui as classes Room, RoomTypeRate, Hotel e RoomType. Então, nós vamos mover todas essas classes para dentro do nosso novo projeto. Eu vou criar aqui então, agora, Entities.
+
+16
+00:05:47.880 --> 00:06:14.610
+Beleza. E eu vou simplesmente copiar, ou melhor dizendo, mover todas essas classes. Até Room, RoomType e RoomTypeRate. Beleza. Vou mover para cá. Perfeito. Agora, observe que aqui dentro de CatalogDomain eu estou também apontando para Shared, tá? Dessa forma eu não tenho erro, por exemplo, quando eu utilizo AggregateRoot.
+
+17
+00:06:15.450 --> 00:06:33.080
+Bom, nós vamos agora trabalhar aqui nos repositórios. Observe que nós já temos aqui os repositórios com erro, e isso indica que esses repositórios também precisam ser movidos, tá? Faz sentido nós movermos esses repositórios. Então, nós iremos criar aqui agora o repositories, e nós vamos mover esses repositórios.
+
+18
+00:06:35.780 --> 00:07:04.840
+Perfeito. E por fim, nós precisamos também mover esses serviços, né? Na verdade, nós temos o RAID Service, que também pertence à parte de catálogo. RAID Service é aquele serviço que calcula o preço das nossas hospedagens, e isso é um serviço do domínio de catálogo, do subdomínio do catálogo. Então, vamos colocar aqui Services. Services. E vamos mover aqui as interfaces e o serviço de fato, tá?
+
+19
+00:07:05.350 --> 00:07:30.640
+Beleza, movi aqui sem nenhum problema. E nós iremos também mover as especificações. Todas essas especificações aqui são utilizadas somente por nosso serviço de RAID. Então, vamos colar aqui dentro e perfeito. Então, agora nós já temos aqui o nosso, o domínio do nosso catálogo, tá? E essa movimentação, essa separação, ela foi bem simples.
+
+20
+00:07:30.640 --> 00:07:51.820
+porque nós estamos utilizando aqueles conceitos de DDD que o Von Vernon recomenda, que é o seguinte, aqui em Reservation, por exemplo, nós temos uma referência para Hotel e temos uma referência também para o tipo de quarto. Essas entidades, elas pertencem ao Bounded Context Catálogo.
+
+21
+00:07:51.820 --> 00:08:16.440
+Mas nós estamos referenciando somente o ID. Se nós estivéssemos referenciando aqui a própria entidade Hotel, então nós teríamos um problema e nós teríamos que refatorar. Ou nós teríamos que criar uma outra classe aqui dentro do domínio deste domínio do monolito. E aí nós teríamos tanto Hotel dentro de Domain quanto dentro de catálogo Domain.
+
+22
+00:08:17.080 --> 00:08:46.060
+ou então nós teríamos que refatorar para utilizar somente o ID como é o correto, como é a forma certa de nós referenciarmos agregados diferentes. Então, seguindo as boas práticas de DDD, nós já temos a garantia de que o nosso serviço não será tão difícil, que a nossa refatoração não vai ser tão complexa como seria se nós estivéssemos simplesmente referenciando de qualquer forma. Então, já facilita aqui um pouco a nossa vida. Agora vamos dar uma olhada nos erros que nós temos aqui, Service Collection Extension.
+
+23
+00:08:46.060 --> 00:09:14.580
+nós precisamos mover também esse Service Collection Extensions aqui para dentro de Catalog Domain. Beleza? Dentro de Domain aqui nós já não temos mais nenhum erro. Agora dentro de Infraestrutura nós temos um erro. Vamos verificar aqui se é algum erro de fato do nosso projeto ou se é porque a IDE não atualizou corretamente. Nós agora precisamos aqui dentro de Application referenciar também
+
+24
+00:09:15.390 --> 00:09:23.880
+Catalogue domain, né? Beleza, estamos referenciando aqui. Bom, essa separação...
+
+25
+00:09:24.210 --> 00:09:52.580
+de contexto, de módulos, não é simplesmente colocar coisas em pastas específicas, tá? Nós começamos dessa forma, porém, vai muito além disso. Nós vamos precisar, depois, começar uma refatoração. Porém, agora no domínio, como o nosso domínio é mais simples, nós estamos referenciando somente através do ID, como eu já expliquei pra vocês, nós não teremos tanta refatoração assim. Porém, quando chegar na camada de aplicação, aí sim, as refatorações vão acontecer com mais frequência, tá?
+
+26
+00:09:52.580 --> 00:10:12.860
+Mas aqui, observe, nós já não temos mais erro na parte de aplicação, porque nós estamos referenciando corretamente o nosso projeto. A parte de infraestrutura também não tem nenhum erro. Então, eu acho que está tudo certo. Nós podemos, inclusive, fazer a refatoração aqui das namespaces desse projeto, tá?
+
+27
+00:10:12.860 --> 00:10:38.020
+Vamos aguardar, porque agora a refatoração será maior. Beleza. E nós podemos, inclusive, agora executar os nossos testes para verificar se tudo continua funcionando corretamente. Então, vamos aqui até os nossos testes e vamos executá-los. Beleza. Todos os nossos testes foram executados com sucesso. E, dessa forma, nós finalizamos a separação aqui do domínio do contexto de catálogo.
+

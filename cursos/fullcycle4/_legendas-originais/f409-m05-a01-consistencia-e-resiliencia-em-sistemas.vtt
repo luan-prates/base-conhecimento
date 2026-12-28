@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.840 --> 00:00:25.920
+Olá pessoal, então agora vamos falar um pouquinho sobre consistência e resiliência em sistemas distribuídos, tá? Então basicamente criando consistência em projetos, onde a gente vai falar uma visão geral aqui de Strong versus Eventual Consistency, a gente vai falar sobre concorrência optimista, alguns controles de concorrência, conflict-free e patterns que a gente pode utilizar, meio que começando a dar um overview de algumas coisas que a gente já viu e outras que a gente ainda vai conhecer um pouco, tá?
+
+2
+00:00:25.920 --> 00:00:46.910
+Começando pela Strong Consistency e Eventual Consistency, não sei se muitos de vocês conhecem, mas basicamente é um formato que a gente tem de qual tipo de consistência você vai escolher para o seu projeto, para o seu banco de dados, para o que for. É geralmente mais conhecido em banco de dados, mas também é muito utilizado, por exemplo, em consistência de log, consistência de dados, consistência de
+
+3
+00:00:46.910 --> 00:01:13.220
+compartilhar informações em cluster como Paxos, Consenstos, Raft Consensos e assim por diante. Mas aqui o Strong Consistency basicamente ele define que a consistência é muito forte e ela vai te garantir informação atualizada e consistente. Então ela tem uma garantia de consistência imediata, todas as réplicas são sincronizadas, alta latência, baixa disponibilidade e ele é ideal para transações financeiras.
+
+4
+00:01:13.220 --> 00:01:42.040
+Porque basicamente eu tenho todas as réplicas sincronizadas, se eu tenho 100 réplicas e eu escrevo uma nova informação na primeira réplica, ele só me deixa ler essa nova informação se todas as outras 99 réplicas tiverem essa informação atualizada também. Por isso que abaixa a disponibilidade, porque eu tenho esse tempo, essa sincronia para poder fazer dentro do cluster, o que me deixa menos disponível, mas com uma informação muito mais confiável. Então geralmente os bancos de dados te deixam
+
+5
+00:01:42.040 --> 00:02:03.290
+escolher essa informação, essa opção, como por exemplo no DynamoDB que ele te deixa ter essa opção de escolher Strong ou Eventual, onde geralmente você paga mais pelo Strong porque ele você requer mais processamento, demora um tempo a mais para processar, diferentemente do Eventual, que basicamente você tem a consciência eventual, alta disponibilidade porém baixa latência,
+
+6
+00:02:03.290 --> 00:02:18.560
+Porque eu tenho que escrever uma informação em uma instância e ele vai sincronizar as outras com base em eventos, então não preciso ficar sincronizando de forma síncrona. Eu vou fazer a sincronia com base em forma assíncrona com eventos. Então a sincronização é assíncrona.
+
+7
+00:02:18.560 --> 00:02:46.810
+e é ideal para sistemas de alta escala, onde a performance importa muito. Então, geralmente, o aspecto é Strong, você vai ter alta latência para baixa latência no Eventual, você vai ter alta disponibilidade no Eventual, mas baixa disponibilidade no Strong, você vai ter baixa complexidade no Strong para alta complexidade no Eventual, porque é mais complicado de você implementar, já que você tem que fazer sincronia de eventos, avisar todas as instâncias daquele evento, daquela atualização.
+
+8
+00:02:46.810 --> 00:03:08.690
+E a escalabilidade é limitada no Strong porque você tem toda essa questão de sincronia, diferentemente do Eventual que você só envia um evento e tá tudo certo, tá? Então você consegue enviar um evento e esse evento vai ser sincronizado em todas as instâncias, é muito mais simples no Strong do que no Eventual, beleza?
+
+9
+00:03:09.120 --> 00:03:25.890
+Então, a implementação seria com transações atômicas, isolamento completo, durabilidade garantida e sincronização sincrona, como a gente já viu. Então, as transações têm que ser atômicas, você tem que utilizar a atomicidade, principalmente para contadores, se você for utilizar para saber qual é o último evento.
+
+10
+00:03:25.890 --> 00:03:50.510
+mas todas as transações são atômicas e você faz um isolamento melhor disso. Então, casos de uso, transferência de banco, reserva de assento, inventário crítico, voto em eleição, compra de ingresso, tem várias coisas que tem muita informação que tem que ser síncrona. Então, você precisa dessa informação para ontem, assim, meio que atualizado e garantir que ninguém está atualizando a mesma informação, você tem que utilizar o Strong, tá?
+
+11
+00:03:50.510 --> 00:04:08.850
+Diferentemente do Event, onde você tem o ReadYourWrites, então o que você escreve, você lê. Isso basicamente define que você está utilizando Stick Sessions. E Stick Sessions é basicamente uma forma muito resumida, é uma forma de eu garantir que o caminho que você trilhou na sua primeira requisição vai ser trilhado na sua segunda, terceira e quarta.
+
+12
+00:04:08.850 --> 00:04:38.150
+então se você criou uma requisição e vamos pensar num load balancer você tem cinco instâncias e você caiu na primeira na sua segunda requisição a sua requisição também vai cair na primeira tá então isso garante que você vai sempre ler o que você escreve ou seja você sempre tem atualização mais fácil de ser atualizada eu não faço você cair na instância 5 para testar a minha consistência não eu faço você cair na instância 1 porque eu garanto que aquela instância já tem a informação que você criou já que foi você que escreveu a partir dela tá
+
+13
+00:04:38.150 --> 00:05:00.250
+Então você tem o monotonic reads, então você nunca vê os dados voltando no tempo, porque você sempre vai ver a mesma instância, então os dados que você escreveu estão lá. Então não vai acontecer de eu escrever ABC na primeira instância e, por exemplo, alterar para ABCD na segunda instância. Aí eu volto na primeira instância e está ABC ainda. Aí eu fico meio que voltando no tempo com as informações anteriores que eu já tinha escrito ou alterado.
+
+14
+00:05:00.250 --> 00:05:19.530
+Consistency Prefix, então o cliente vê a ordem causal, a ordem de eventos que eu enviar é a mesma ordem que vai ser mantida, já que a instância é a mesma e ele sabe a ordem dos eventos que foram recebidos. E o Bounded Stainless, que os dados não ficam desatualizados por muito tempo, já que a gente utiliza TTL e Refresh, como a gente viu nas aulas de Caching, beleza?
+
+15
+00:05:19.530 --> 00:05:41.620
+Então aqui um meme pra ficar um pouquinho mais fácil de entender. Aqui a gente tem a senhora basicamente pedindo pra ele pegar o gato na árvore. Ela pergunta se ele vai subir na árvore pra pegar e ele fala que não precisa. Ele vai pegar o gato do próximo frame. Ela fica feliz, porém depois ela pergunta por que tem dois gatos. Meio que voltando no tempo, porque é como se eu tivesse alterado uma informação.
+
+16
+00:05:41.620 --> 00:06:11.320
+eu volto em outra instância e essa informação continua lá sem a minha atualização, ou seja, eu fico voltando no tempo com a mesma informação desatualizada, tá? Então, aqui uma forma fácil de ilustrar como isso seria. Então, Optimistic Concurrency Control, como que eu seria um controle de concorrência de forma otimista, é basicamente assumir que não existe conflito. Então, eu garanto que a minha instância sempre vai estar atualizada, já que você sempre vai passar pela mesma, e você vai sempre ler localmente essa informação, você vai ler os dados versionados,
+
+17
+00:06:11.320 --> 00:06:26.980
+Você modifica localmente essa informação. Se a versão ainda é válida, atualiza se for válida com aquele tag que a gente viu na outra aula, tá? Então eu garanto que a mesma informação vai ser utilizada. Ou então, eu posso utilizar a version token, vamos fazer uma implementação de version token.
+
+18
+00:06:26.980 --> 00:06:51.430
+onde eu vou meio que utilizar um etag, mas com um hash montado por mim mesmo. Então eu crio um hash novo, com base em hash, sequencial, timestamp, UID, não sei, e você utiliza pra controle de concorrência, já que garante que aquela versão é única. Se eu for fazer um get, eu mando essa versão e você me retorna o que tá nessa versão. Se eu for fazer um update, você me manda a versão que eu tenho que alterar, e eu altero pra você com base nessa versão.
+
+19
+00:06:51.430 --> 00:07:19.960
+Então, só vai dar conflito se você me mandar essa versão e ela não corresponder à versão que está no Banco de Dados. Então, quer dizer que alguém mexeu nela e aí você vai ter que pegar esse novo token para você saber que já foi atualizado, tá? Aí você tem o Conflict Free Replicated Direct Types, que basicamente tem quatro formatos aqui de CRDTs, quatro formatos de formas de você fazer, onde você tem um counter que ele incrementa e decrementa, então ele faz um merge das informações somando os incrementos e decrementos. Então, aqui é quase como se fosse tudo um Git, né?
+
+20
+00:07:19.960 --> 00:07:38.260
+Então ele soma todos os seus incrementos e decrementos e faz um merge. O que sobrar, vamos assim dizer, é a informação final. Então depois de todas as coisas que você criou e todas as coisas que você removeu, você vai ter o objeto completo. Então é como se fosse uma ordem causal mesmo, é onde ele junta e faz o merge dos eventos, tá?
+
+21
+00:07:38.260 --> 00:07:57.340
+Você tem um counter onde ele só incrementa e nunca decrementa, então ele faz o incremento de várias alterações e depois ele faz o merge máximo por réplica, tá? Então é um formato simples aqui de contador de eventos. Você tem o two-phase set, onde você adiciona e remove elementos e aí você faz o merge dos adicionados e removidos, o que é mais perigoso o two-phase.
+
+22
+00:07:57.340 --> 00:08:22.250
+Porque você basicamente faz um merge de coisas que já foram removidas com as coisas que foram adicionadas, o que pode ficar um pouco confuso. Diferente do counter que ele coloca um merge de incrementos e decrementos, não de remoções, tá? E você tem o Grow Only Set, que é o mais simples, que você só adiciona elementos. Então você faz união de conjuntos aqui. Então você basicamente vai registrando novos elementos, novos elementos, novos elementos, depois você faz um merge com união de conjuntos.
+
+23
+00:08:22.430 --> 00:08:47.240
+e você tem o objeto final, tá? É o mais simples aqui junto com o counter, onde geralmente esse counter aqui é o que mais faz sentido, assim, até numa visão de Git, vamos pensar num histórico de Git, onde você faz o merge da soma de incremento e decremento, faz mais sentido, onde você não registra remoções, né? Então, você vai ter um exemplo prático disso, onde você faz o incremento com o getId, então você pega pelo id pra saber a última informação,
+
+24
+00:08:47.240 --> 00:09:05.470
+e registra os incrementos. Então você vai lá e seta o current mais um, ou seja, eu fiz mais um incremento nesse meu objeto e depois você faz um merge com o outro objeto. Então você coloca um orders.counter, pega os dois contadores das duas pontas, faz um merge das alterações e você vai ter o objeto final, tá? Basicamente isso.
+
+25
+00:09:05.470 --> 00:09:26.070
+Você tem o CALM, que é a consistência através da monotonicidade lógica, que é basicamente onde eu utilizo sempre monotonicidade, onde basicamente eu sempre vou utilizar atomicidade, tá? Então você vai sempre ter um ADDITION SET seguro, um INCREMENT COUNTER seguro, porque você tá utilizando contador atômico, o APPENDED TO LOG seguro e o UPGRADE IF GREATER sempre seguro também.
+
+26
+00:09:26.070 --> 00:09:55.040
+Porém, você vai ter opções não monotônicas também, que não tem como elas serem monotônicas, que é o Replace, Delete e Update, né? Porque não tem como você fazer isso, então vai sempre causar conflito. Então você sempre consegue garantir adições seguras, porque você vai ter qual foi o último incremento que você fez no monte de dados, mas o Replace não tem como ser feito, porque mesmo que você guarde o ID daquele valor, ele vai ser alterado. Então ele pode causar conflito com outras pessoas tentando alterar também, tá?
+
+27
+00:09:55.820 --> 00:10:19.210
+E o retry, clássico, que a gente viu bastante, onde a gente tem retries temporários, permanentes, e os que ocorrem ocasionalmente. Em todos os casos, geralmente o Exponential Backoff vai te ajudar nisso. Onde basicamente o temporário, você vai fazer um retry, depois de duas, três vezes ele vai dar certo. O permanente, você vai dar um retry no máximo, retries que a gente viu, e você vai perceber que quebrou mesmo e vai parar.
+
+28
+00:10:19.210 --> 00:10:44.180
+ou Intermittent, que basicamente você vai receber alguns erros e vai voltar ao normal. Então, você tem algumas formas de fazer o retry. Retry imediato, a gente viu que não é a melhor performance, é a melhor forma. O delay fixo, a gente viu também que não é a melhor forma. E aí entra Exponential Backoff com o delay exponencial. Então, basicamente, você coloca um delay a cada 2, 4, 8, 16 segundos, por exemplo. Porém, isso pode criar um outro problema.
+
+29
+00:10:44.180 --> 00:11:12.970
+Porque se você tem um autoscaling inteligente, por exemplo, da AWS, que ele padroniza a questão de em quanto tempo a requisição está vindo, ele vai entender que a cada 2, 4, 8, 16 sempre vem esse mesmo padrão. O que ele vai fazer é tentar fazer um autoscaling com base nesse padrão que você criou. E aí entra o jitter, que basicamente ele coloca uma variação aleatória em cima do seu Exponential Backoff. Então, o que vai acontecer é que você tem o Exponential Backoff basicamente configurado, e você tem um jitter que vai fazer um Math Random vezes 1000.
+
+30
+00:11:12.970 --> 00:11:31.010
+então ele vai colocar 4.2 milissegundos 8.3 milissegundos ou 16.5 milissegundos ele nunca vai deixar o valor ser fixo 2, 4, 8, 16 ele sempre vai colocar um valor a mais pra que você não tenha um padrão também de hit tries, beleza?
+
+31
+00:11:31.010 --> 00:11:54.590
+idpotência, a gente viu no projeto de idpotência, onde a gente consegue fazer dois formatos de content-base com base no hash, enviando o hash pelo header, ou enviando um id de content-type aqui, que é o etag, que você consegue enviar também. E o idpotência aqui, que basicamente a gente já viu também, que basicamente você envia uma chave aleatória, e eu vou sempre validar com base nela pra não ter que recriar objetos e ter basicamente um cache no post, tá?
+
+32
+00:11:54.590 --> 00:12:14.130
+Então aí, depotência, a gente já viu também que eu basicamente utilizo o Redis como prefixo e depotência, e toda vez que você me enviar essa informação, mesmo num post, eu vou verificar se ela existe. Então eu não faço validação de novo, não consulto bons dados, não consulto nada, eu vejo que existe, eu já vi essa chave de depotência, eu te retorno a informação que eu te enviei, tá?
+
+33
+00:12:14.130 --> 00:12:39.270
+E o bookhead pattern, a gente viu também que é o semáforo max concurrency, a gente também evita a falha de um serviço que afete os outros. Então, coloca o máximo de concorrência para que a gente não tenha muita utilização de recursos e afete as outras aplicações, os outros times e assim por diante. Então, você consegue colocar o semáforo.acquire e você consegue utilizar essa operação com mais segurança.
+
+34
+00:12:39.270 --> 00:12:48.970
+Então é isso, alguns padrões aqui que a gente tem de concorrência e manter a consistência entre eles. A gente vai continuar vendo isso nas próximas aulas, então vejo vocês lá.
+

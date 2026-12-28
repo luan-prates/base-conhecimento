@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:18.750
+Pessoal, nessa sessão nós vamos aprofundar na produção de mensagens, principalmente nas configurações que nós temos aqui disponíveis para o nosso consumidor. E nós começamos com uma das propriedades mais importantes, que é a propriedade de AX, ou Acknowledgement. Acknowledgement nada mais é do que a confirmação de entrega da mensagem.
+
+2
+00:00:18.930 --> 00:00:40.630
+E nós temos três opções aqui. Nós podemos configurar a Axe como sendo igual a None. Ou seja, nós não queremos receber nenhuma confirmação. Isso serve para nós utilizarmos uma abordagem chamada Fire and Forget. Nós enviamos a mensagem e nós esquecemos. Pode ser que ela não seja entregue, pode ser que ela não seja persistida, porém, não nos interessa.
+
+3
+00:00:40.630 --> 00:00:57.460
+Nós esperamos que a mensagem seja entregue, claro, porém o nosso produtor não vai ficar aguardando uma confirmação do broker, ele simplesmente envia e depois ele passa para o processamento da próxima mensagem, envia a próxima mensagem e esquece a confirmação.
+
+4
+00:00:57.460 --> 00:01:21.120
+Beleza? Bom, nós utilizamos essa opção aqui quando nós temos um cenário em que o throughput é mais importante do que a garantia de entrega. Ou seja, nós não queremos perder nenhum tempo com o envio dessas mensagens. Então, nós podemos utilizar esse ax igual a none e também, se nós perdermos algumas mensagens, não faz tanta diferença. Você pode pensar, por exemplo,
+
+5
+00:01:21.120 --> 00:01:41.210
+no envio de logs, no envio de métricas. Nesses casos, nós não queremos nenhum impacto na performance da nossa aplicação. Nós queremos, claro, enviar essas mensagens, porém, pode ser que algumas se percam. O importante é que não haja muito impacto de throughput, que eu não fique esperando o envio dessas mensagens.
+
+6
+00:01:41.210 --> 00:01:58.660
+Bom, nós temos aqui uma outra opção que nos dá um pouco mais de garantia, que é leader. Ou seja, nós simplesmente consideramos o envio daquela mensagem com sucesso no momento em que nós recebermos uma confirmação da réplica leader, da partição leader.
+
+7
+00:01:58.660 --> 00:02:20.700
+Pode ser que a mensagem ainda não tenha sido persistida nas réplicas follower. Porém, se ela for persistida na leader, nós já estamos satisfeitos, tá? Então, enviamos a mensagem ao produtor, ele aguarda receber um hack do leader e, beleza, depois ele sai e não aguarda mais a réplica para as outras partições, para as partições follower.
+
+8
+00:02:20.700 --> 00:02:45.070
+Agora, nós podemos ter uma garantia maior quando nós colocamos aqui ax igual a all. Nesse cenário, nós vamos aguardar que a mensagem seja persistida também nas réplicas. Porém, nós consideramos somente as réplicas em sync. Se nós tivermos réplicas out of sync, essas réplicas não são consideradas. Então, evidentemente, nós temos aqui uma garantia muito maior. Nós não perderemos a mensagem.
+
+9
+00:02:45.070 --> 00:03:07.280
+Porém, nós vamos ter um throughput menor. Nós vamos ter que esperar muito mais, porque agora nós temos que aguardar a conformação de várias partições, de várias réplicas. Beleza? Bom, a dúvida que pode surgir é a seguinte. Se a sua aplicação suporta perda de mensagem e você tem uma necessidade de alto throughput,
+
+10
+00:03:07.280 --> 00:03:19.290
+Então, a melhor opção é None. Como eu já disse, em alguns cenários, não são muitos, nós podemos utilizar essa opção como envio de métricas ou log. Agora, como escolher entre Leader e All?
+
+11
+00:03:20.250 --> 00:03:50.050
+É porque você pode imaginar, bom, eu quero um auto-throw put, porém eu quero ali uma confirmação de que a mensagem será entregue. Então, eu posso escolher aqui leader, que é o meio termo. Mas se eu escolher leader, pode acontecer de eu perder a mensagem porque leader aparentemente me dá ali uma garantia um pouco menor de que eu não vou perder aquela mensagem. All a garantia é maior. Bom, vamos entender um pouco mais em detalhes a diferença entre all e entre leader.
+
+12
+00:03:50.210 --> 00:04:16.940
+Eu vou voltar aqui no nosso diagrama. Nós temos aqui o desenho do nosso broker, tá? Eu vou criar uma cópia só pra nós termos mais espaço aqui. Beleza. Vou criar aqui uma cópia, vou chamar aqui de broker 1, tá? Porque nós temos broker 0 e broker 1. E eu vou, inclusive, apagar essa partição 1. Então, nós temos um tópico com uma única partição, a partição 0. Porém, essa partição 0, ela está replicada, né? Nós temos aqui a leader e temos a follower.
+
+13
+00:04:16.940 --> 00:04:34.150
+e beleza nós temos aqui um consumidor vamos supor que ele esteja consumindo aqui esteja nesse nesse offset um deixa eu colocar aqui em preto beleza e claro que ele está consumindo da partição líder tá da réplica líder agora nós acabamos de receber uma mensagem
+
+14
+00:04:34.150 --> 00:04:47.530
+nova aqui na leader o produtor ele também vai produzir na líder evidentemente tá primeira mensagem chega aqui na líder e ele configurou o ax como sendo igual a líder ou seja uma vez que a mensagem ela foi persistida aqui
+
+15
+00:04:48.000 --> 00:05:05.710
+O meu produtor não vai aguardar que a mensagem seja replicada aqui para essa outra partição, para essa follower aqui. Ele simplesmente sai e considera a mensagem entregue. Mas o que acontece é o seguinte, no momento em que essa mensagem foi persistida, o meu broker caiu.
+
+16
+00:05:05.710 --> 00:05:20.710
+E ele caiu antes mesmo de conseguir aqui replicar essa mensagem. O meu follower aqui ainda não conseguiu replicar. Ele está em sync, porém, essa última mensagem não foi recebida aqui no meu follower.
+
+17
+00:05:20.710 --> 00:05:38.070
+E aí o que acontece? Quando o meu broker cai, nós temos o rebalance, né? Então o meu consumidor, ele vai passar a consumir dessa partição aqui, que agora ela deixa de ser uma partição follower e ela passa a ser uma partição líder. E os meus produtores, eles também passam a produzir primeiro
+
+18
+00:05:38.070 --> 00:05:55.960
+nessa partição líder aqui, nessa réplica líder. Beleza, o meu consumidor vai consumir aqui essa mensagem 1, vai consumir a mensagem 2, ele vai esperar aqui o recebimento de uma nova mensagem, de repente nós temos uma nova mensagem, a mensagem 3, mas observe que essa mensagem 3 aqui
+
+19
+00:05:55.960 --> 00:06:11.820
+de Offset 3, ela não é a mesma mensagem de Offset 3 desse outro broker aqui, que estava nessa outra partição réplica. Porque o nosso broker ficou fora do ar antes da réplica acontecer. Então...
+
+20
+00:06:11.820 --> 00:06:28.780
+Mas nós não sabemos disso, né? Essa partição aqui, que agora se tornou a líder, ela não sabe disso, nem os nossos consumidores, nem os nossos produtores. Então, meu consumidor vai consumir aqui a mensagem 3. Nós vamos ter aqui uma outra mensagem que chegou depois, que é a mensagem 4, beleza.
+
+21
+00:06:29.880 --> 00:06:53.150
+E assim por diante. E o meu consumidor aqui vai começar, vai continuar processando essas mensagens. Nesse ponto, nós já perdemos essa mensagem. Não tem como nós voltarmos atrás, tá? Então, nós tivemos a perda dessa mensagem aqui. Mesmo depois que esse broker voltar, né? Vamos supor que esse broker aqui foi restabelecido. Agora ele vai se tornar, na verdade, um follower.
+
+22
+00:06:53.760 --> 00:07:23.050
+ele se torna um follower dessa outra réplica aqui. Ele vai ver aqui que ele tem até o offset 3, então ele precisa de entrar em sync aqui com essa réplica, buscando a partir do offset 3, ou seja, a mensagem 4. Mas nós temos uma inconsistência, né? Aqui nós temos uma mensagem antiga e aqui nós temos uma outra mensagem, tem o mesmo offset, porém são mensagens diferentes e nós, então, perdemos essa mensagem 3. Beleza? Então,
+
+23
+00:07:23.620 --> 00:07:44.450
+Você precisa entender que quando você coloca leader, você tem um pouco mais de garantia, porém, pode acontecer em cenários específicos de você perder a mensagem, mas você tem um pouco mais de throughput em relação a all. All, realmente, você vai ter ali uma certa perda de performance, já que você tem que esperar a réplica acontecer.
+

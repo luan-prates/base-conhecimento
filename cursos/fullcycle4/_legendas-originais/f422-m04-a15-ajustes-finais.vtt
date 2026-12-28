@@ -1,0 +1,150 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:25.870
+Pessoal, para que a gente finalize esse módulo, nós precisamos realizar alguns ajustes na nossa aplicação, tá? O primeiro desses ajustes é mover o projeto de infraestrutura que estava aqui dentro de Source para dentro de Shared. Isso eu já fiz. Observe também que eu alterei o nome do projeto, né? Agora nós temos Shared.infrastructure e eu alterei também as namespaces de cada uma das classes. Observe que agora nós temos aqui a namespace correta e eu também fiz os ajustes
+
+2
+00:00:25.870 --> 00:00:44.020
+das referências tá então toda classe todo projeto que referencia esse projeto de infraestrutura já está referenciando o projeto correto bom eu gostaria de reforçar que esse projeto não não deveria existir eu até cheguei a explicar para vocês antes mas eu quero reforçar isso tá se você está modularizando
+
+3
+00:00:44.020 --> 00:01:01.020
+Não considere ter um projeto compartilhado de infraestrutura. Considere ter um projeto de infraestrutura para cada um dos seus módulos. Cada um dos seus módulos deve ter o seu próprio DB Context, caso você esteja trabalhando com uma ferramenta de ORM, e os seus próprios mapeamentos.
+
+4
+00:01:01.020 --> 00:01:27.850
+O ideal é que você faça isso. Mas nós deixamos dessa forma aqui, porque depois eu falarei sobre decomposição de banco de dados numa sessão específica. É por isso que eu não quis trabalhar com isso agora, tá? Mas eu aconselho que você tente exercitar isso. Tente mover os mapeamentos aqui para um projeto específico, para o próprio projeto de infraestrutura que nós criamos aqui. Por exemplo, esse infra.data. Mova os mappings aqui para...
+
+5
+00:01:27.850 --> 00:01:50.340
+para esse projeto, crie um DB Context também para esse projeto e, por enquanto, ignore as migrações, tá? Porque tendo vários DB Contexts, utilizando o mesmo banco de dados, é um pouco difícil nós trabalharmos com migrações, tá? Eu acredito que talvez não seja nem possível. Então, considere que você vai utilizar o mesmo banco de dados, utilize uma abordagem Database First,
+
+6
+00:01:50.340 --> 00:02:18.190
+e tente refatorar aqui sua aplicação e excluir eventualmente esse projeto. Certo? A mesma coisa no Unit of Work. Esse carinha aqui também deveria ter uma implementação em cada um dos seus módulos. Então, beleza. Vamos deixar assim por enquanto. Agora nós vamos alterar aqui o nosso shared domain. Nós não podemos manter os nossos value objects aqui dentro, tá? Essas classes, elas são classes que fazem parte do modelo do nosso domínio.
+
+7
+00:02:18.190 --> 00:02:34.590
+Então, são essenciais ao negócio, são classes muito internas ali daquele bounded context. É claro que nós não podemos deixar aqui, tá? Então, nós vamos começar a mover essas classes, né? A duplicá-las em outros projetos, ainda que a lógica seja igual.
+
+8
+00:02:34.590 --> 00:02:58.400
+que nós não temos nenhuma diferença na utilização desses velhos objetos de um módulo para o outro, o ideal é que a gente duplique e depois a gente pode até adicionar comportamentos diferentes aí nessas classes em cada um dos módulos. Então vamos lá, a primeira coisa que eu farei aqui é recortar essa pasta aqui de dentro de domain e eu vou colar aqui dentro do domínio de catálogo.
+
+9
+00:02:58.400 --> 00:03:09.690
+Beleza? Agora eu vou copiar aqui e vou começar a colar dentro dos outros módulos. Beleza? Gashes OK. Pagamentos.
+
+10
+00:03:10.260 --> 00:03:39.660
+Ok também. E agora reserva-se. Então, é só isso que nós precisamos fazer por enquanto, mas é claro que nós precisamos refatorar. Então, agora o que eu faria é o seguinte. Primeiro eu vou remover aqui e-mail, porque eu já vi que eu não preciso de e-mail dentro do catálogo, e eu vou refatorar as namespaces. Então, deixa eu ajustar aqui as namespaces, ok. Agora sim, os nossos value objects aqui dentro estão dentro da namespace correta. Observe que é catálogo, domínio, value objects. Eu, inclusive, vou copiar aqui.
+
+11
+00:03:39.660 --> 00:04:08.300
+porque eu vou precisar disso aqui dentro de infra pontudeira, tá? Porque agora esse DataRange aqui observa que existe um conflito, observa que nós podemos aqui referenciar essa classe que vem de vários domínios, esse record aqui que vem de vários outros projetos. Aqui nós temos Gash, Payments e Reservations. Isso acontece porque nós temos aquele projeto compartilhado de infraestrutura que referencia todos os módulos, então é por isso que também não é ideal que a gente tenha
+
+12
+00:04:08.300 --> 00:04:21.810
+esse projeto compartilhado de infraestrutura, tá? Mas nós podemos resolver esse conflito aqui simplesmente referenciando diretamente a namespace, tá? Então nós podemos aqui ajustar. Eu acho que se nós removermos esse using daqui...
+
+13
+00:04:21.980 --> 00:04:45.270
+Bom, vamos verificar aqui se eu preciso de fato disso, tá? Eu posso importar de... Deixa eu verificar aqui. Ah, sim. Eu posso até simplificar, beleza. Já ajustei aqui o meu projeto infra.data. Esse date range aponta de fato para o date range dentro do domínio do nosso catálogo, tá? E não aponta para um projeto compartilhado ou para um outro módulo.
+
+14
+00:04:45.270 --> 00:05:11.390
+Agora nós vamos aqui em Guest. Em Guest, eu acho que nós vamos precisar só do e-mail, tá? Então, vamos excluir aqui. Beleza. E-mail aqui ainda está apontando para o lugar incorreto. Então, deixa eu refatorar. Adjust namespaces. Ok. Agora, dentro aqui das nossas entidades, deixa eu verificar se ele está apontando corretamente aqui. Ele está apontando para shared domain.
+
+15
+00:05:11.920 --> 00:05:37.010
+Ok. E para Guest também, ValueObjects, ok. Então, aqui está certo. Agora nós vamos aqui para pagamentos. Dentro de pagamentos, se eu não me engano, nós precisamos somente de money? Acho que sim. Acho que é somente money. Vamos dar uma olhada aqui. Beleza. Somente esse record. Nós vamos ajustar as namespaces.
+
+16
+00:05:40.740 --> 00:06:10.490
+Ok. Aqui, infra.data. Eu acho que nós não temos nenhuma referência para esse record. Não temos. Então, pagamento já está correto. E agora, eu acredito que aqui dentro, aqui dentro de reservations, eu acho que nós vamos precisar de todos, tá? Deixa eu só conferir aqui. Sim, na verdade, dentro desse modo de reservas, nós vamos precisar de todos os value objects, tá? Então, basta nós refatorarmos, ajustarmos todas as namespaces, ok?
+
+17
+00:06:11.720 --> 00:06:29.050
+E agora nós precisamos verificar aqui onde nós temos erros, né? Nós temos aqui o Reservation Guest Repository. Ah, sim. O problema aqui é que o nosso contexto, ele faz um mapeamento de Guests. E esse Guests aqui, ele é um DB7 de Guest. Essa classe, ela pertence ao módulo
+
+18
+00:06:29.050 --> 00:06:50.630
+de gashes especificamente, né? Então, nós não podemos simplesmente retornar esses gashes e é por isso que nós retornamos aqui, nós mapeamos para guest-info. Guest-info, de fato, é uma classe que pertence ao bounded context de reservas, tá? A questão é a seguinte. Dentro de guest-info, nós temos um e-mail.
+
+19
+00:06:50.970 --> 00:07:13.890
+Esse e-mail aqui, ele pertence ao bounded context de reservas. Isso está correto. Porém, o e-mail que nós obtemos aqui do nosso contexto, ele pertence ao bounded context de guest. Então, nós precisamos fazer um mapeamento, tá? Então, basta que a gente faça o seguinte. Eu vou criar aqui um novo e-mail.
+
+20
+00:07:14.530 --> 00:07:41.090
+Observe, new e-mail. E agora eu vou passar aqui o valor como sendo new ou guest e-mail.velho, tá? Então, simplesmente cria uma instância correta utilizando o velho object que pertence a este próprio contexto, tá? Então, é algo um pouco confuso. Novamente, um outro motivo para que você não utilize um projeto compartilhado de infraestrutura, tá? O correto seria que aqui dentro de reservas
+
+21
+00:07:41.090 --> 00:08:02.710
+o nosso dbContext, ele mapeasse somente guestInfo, e não a entidade guest que pertence a um outro contexto, tá? Mas pelo menos nós estamos aqui fazendo esse mapeamento correto para o retorno, o retorno esperado aqui do nosso repositório. Nosso repositório retorna guestInfo, que é aquilo que pertence de fato a esse contexto.
+
+22
+00:08:03.330 --> 00:08:26.940
+Então, ajuste realizado, agora nós precisamos, na verdade, dar uma olhada aqui dentro de testes, né? Com certeza nós teremos aqui várias refatorações, tá? Então, vamos dar uma olhada aqui. Esse e-mail, ele é o e-mail correto, né? Então, deixa eu verificar se eu consigo simplesmente alterar aqui essa referência, beleza. E agora eu vou referenciar corretamente.
+
+23
+00:08:27.110 --> 00:08:45.370
+a parte de Guest, tá? Beleza. Agora nós temos aqui também um problema em Hotel Builder, provavelmente por causa do endereço. Então, novamente eu vou remover aqui essa referência a Domain Value Objects, e eu vou ajustar aqui a address para Catalog.
+
+24
+00:08:47.170 --> 00:09:16.620
+E agora sim não temos mais nenhum erro. E agora em pagamentos nós precisamos fazer algo semelhante, né? Então, vamos remover aqui esse carinha e vamos importar o nosso money corretamente. Nós estamos dentro de pagamentos. Então, beleza. Aqui dentro já temos tudo correto. Falta só run type rate builder e a história será exatamente a mesma, né? Então, nós precisamos importar corretamente o money que vem de catálogo.
+
+25
+00:09:17.970 --> 00:09:47.860
+Ok, tudo certo. Agora, aqui dentro, de fato, dos nossos testes, nós teremos também alguns ajustes, né? Nós temos aqui Daily Rate. Esse Daily Rate aqui, ele cria uma instância de money, porém nós não estamos utilizando a instância correta. Novamente, vamos tirar aqui esse outro Reservation Domain Value Objects. Esse carinha aqui não deveria existir mais, tá? Provavelmente eu esqueci de fazer uma refatoração aqui dentro de... Provavelmente dentro de reservas. Deixa eu dar uma olhada aqui.
+
+26
+00:09:47.860 --> 00:10:04.850
+Assim, dentro de reservas eu estou apontando para a namespace incorreta. Depois eu vou fazer esses ajustes. Mas vamos remover aqui e vamos agora apontar corretamente para o catálogo.
+
+27
+00:10:06.080 --> 00:10:24.730
+Perfeito, não temos nenhum erro nessa classe. Agora, dentro de reservas, vamos novamente ajustar, né? Vamos remover aqui... Vamos dar uma olhada onde que é o problema. Vamos remover aqui esse carinha e vamos importar de...
+
+28
+00:10:27.710 --> 00:10:46.660
+Bom, assim agora deu certo, mas nós temos outro erro que é esse daily rate. Bom, por que que eles... Ah, era algum problema aqui da própria IDE, tá? Agora ele já não mostra mais nenhum erro aqui nessa parte. Bom, deixa eu verificar aqui, deixa eu dar um .NET build.
+
+29
+00:10:48.010 --> 00:11:14.800
+Às vezes a IDE apresenta algum bug, alguma coisa específica aqui. Então, vamos aguardar aqui que seja feito o build. Nós temos ainda um erro, createReservationTest, e o problema, de novo, está aqui dentro. Nós precisamos apontar para catalog, na verdade. Então, deixa eu pegar aqui, fazer o seguinte, catalog,
+
+30
+00:11:16.400 --> 00:11:44.280
+.domain.valueobjects.money. Faz sentido, porque nós estamos trabalhando com as taxas, na verdade, dentro do módulo de catálogo. Então, run type rate pertence ao módulo de catálogo, então está correto que a gente utilize aqui o money a partir de catalog.domain.valueobjects.
+
+31
+00:11:44.480 --> 00:12:13.370
+Beleza, ajuste realizado. Agora eu acho que já não tem mais nenhum erro. E nós vamos agora executar os nossos testes para verificar se tudo está funcionando, mas não sem antes fazer essa refatoração, né? Não sem antes ajustar todas as namespaces. Então, vamos refatorar aqui a Just Namespaces. Ele não encontrou nada. Deixa eu verificar o porquê. Talvez eu estou... Ah, sim. Eu estou colocando aqui dentro desse projeto a namespace raiz como sendo FC4 Hotel Reservation Domain. Então, eu vou remover
+
+32
+00:12:13.470 --> 00:12:38.460
+esse carinha aqui de dentro e eu vou agora refatorar e agora provavelmente vai ajustar todas as classes beleza ajuste sendo realizados pode demorar um pouquinho porque são muitas referências ok e agora sim nós vamos executar os nossos testes tá bom utilizar aí a classes né com o mesmo nome dentro de um mesmo projeto com certeza fica algo bem confuso mas
+
+33
+00:12:38.460 --> 00:13:05.870
+é o que acontece na prática muitas vezes. Muitas vezes nós vamos ter aquela mesma entidade sendo mapeada, sendo modelada em contextos distintos, porque nós precisamos representar aquela entidade em dois ou mais contextos. Às vezes utilizamos o mesmo nome, às vezes não. E deixar tudo isso dentro de uma solution é aí um probleminha, é aí uma dificuldade que às vezes nós temos quando nós trabalhamos com monolitos modulares.
+
+34
+00:13:05.870 --> 00:13:26.770
+Mas vale a pena aqui o esforço, vale a pena esses ajustes, porque agora nós temos uma aplicação muito mais coesa e muito mais desacoplada e nos permite evoluir de uma maneira mais tranquila, tá? E bom, dessa forma nós finalizamos os ajustes. Existem algumas outras coisas que você pode fazer para melhorar. Observe que nós estamos utilizando agora um projeto
+
+35
+00:13:26.770 --> 00:13:47.510
+de WebAPI, que ele é a porta de entrada da nossa aplicação. Esse é um pouco complicado nós decompormos, tá? Porém, nós conseguimos melhorar que é movendo esses endpoints. Observe que nós temos aqui endpoints específicos de módulos distintos, né? Nós temos aqui gashes endpoints que pertencem
+
+36
+00:13:47.510 --> 00:14:16.780
+ao módulo de gashes, temos hotéis, temos a parte de rate, esses endpoints já pertencem ao catálogo, enfim, nós poderíamos mover, poderíamos criar um novo projeto dentro de cada um desses módulos para colocar esses endpoints, tá? E depois, bastava nós mapearmos eles aqui dentro da classe Program, e aí sim nós atingiríamos um nível de desacoplamento bem interessante, tá? Até mesmo em nível de API, nós poderíamos trabalhar de forma
+
+37
+00:14:16.780 --> 00:14:35.190
+de forma independente, sem alterar coisas dentro desse projeto de Web API. Mas eu acho que para o nosso propósito já é suficiente. Caso você queira evoluir mais, caso você queira testar, eu deixo aí por sua conta para que você tente fazer essas alterações. Certo? Então, vejo você na nossa próxima aula.
+

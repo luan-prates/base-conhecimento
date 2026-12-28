@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:06.940
+Pessoal, no início do curso eu apresentei para vocês um benchmark comparando o HTTP versão 1 com o HTTP versão 2.
+
+2
+00:00:07.260 --> 00:00:13.240
+E agora que nós já sabemos como trabalhar com o gRPC, eu achei que seria uma boa ideia nós criarmos um benchmark
+
+3
+00:00:13.240 --> 00:00:22.120
+comparando duas aplicações se comunicando utilizando uma API REST com outras duas aplicações se comunicando,
+
+4
+00:00:22.420 --> 00:00:28.020
+mas agora utilizando um serviço de RPC. É claro que não é minha ideia criar aqui o benchmark
+
+5
+00:00:28.020 --> 00:00:31.980
+definitivo, que vai se aplicar para qualquer cenário,
+
+6
+00:00:32.100 --> 00:00:36.100
+porque cada cenário é um cenário, nós precisamos ali levar
+
+7
+00:00:36.100 --> 00:00:39.700
+em conta diversos fatores que vão se alterar de cenário
+
+8
+00:00:39.700 --> 00:00:43.740
+para cenário, tá? Então, não é sempre, não é para qualquer
+
+9
+00:00:43.740 --> 00:00:46.420
+aplicação que nós teremos os mesmos
+
+10
+00:00:46.420 --> 00:00:52.240
+resultados que nós vamos alcançar aqui com este benchmark que eu iria apresentar para vocês tá
+
+11
+00:00:52.240 --> 00:00:57.700
+bom então levem isso em consideração até porque vai depender do tamanho do payload que nós estamos
+
+12
+00:00:57.700 --> 00:01:05.260
+trocando ali entre as duas aplicações vai depender se nós podemos utilizar batchs, se nós podemos trabalhar com stream ou não,
+
+13
+00:01:05.400 --> 00:01:08.640
+então são vários fatores que devem ser levados em consideração.
+
+14
+00:01:08.640 --> 00:01:14.580
+A ideia é que você utilize esse exemplo, utilize essas aplicações que eu vou apresentar para vocês,
+
+15
+00:01:15.100 --> 00:01:21.200
+vão estar, claro, disponíveis lá no nosso repositório, para que você, dependendo do cenário que você tiver,
+
+16
+00:01:21.360 --> 00:01:25.120
+se você estiver em dúvida entre utilizar gRPC ou API REST,
+
+17
+00:01:28.780 --> 00:01:29.320
+você se baseie nesses exemplos, crie o seu próprio benchmark,
+
+18
+00:01:35.920 --> 00:01:36.400
+então faça uma escolha baseada em métricas, baseada em evidências, certo?
+
+19
+00:01:44.280 --> 00:01:45.700
+Dito isso, vou apresentar aqui para vocês o cenário no qual eu me baseei para criar essas aplicações. Então vamos lá.
+
+20
+00:01:45.980 --> 00:01:49.320
+O cenário aqui é a transmissão de dados de sensores.
+
+21
+00:01:49.460 --> 00:01:53.900
+Então imagina que nós tenhamos vários sensores espalhados por uma vasta região
+
+22
+00:01:53.900 --> 00:01:59.500
+e esses sensores estão coletando informações como, por exemplo,
+
+23
+00:01:59.500 --> 00:02:05.440
+de temperatura ou informações de pressão, informações de umidade.
+
+24
+00:02:06.180 --> 00:02:09.260
+Nós vamos ter também o ID do sensor e vamos ter o ID da região.
+
+25
+00:02:09.260 --> 00:02:14.340
+E essas informações estão sendo enviadas de forma contínua por esses sensores.
+
+26
+00:02:14.460 --> 00:02:20.180
+Então nós temos muitas informações sendo enviadas, nós temos uma troca bem grande de informações
+
+27
+00:02:20.180 --> 00:02:25.240
+e nós precisamos transmitir isso de um client para um server.
+
+28
+00:02:25.620 --> 00:02:29.440
+É claro que nós podemos fazer isso utilizando uma API REST,
+
+29
+00:02:29.520 --> 00:02:34.080
+então nós podemos definir o endpoint onde nós vamos receber todas essas informações.
+
+30
+00:02:34.660 --> 00:02:39.800
+E a ideia aqui é que a gente retorne também a média desses dados aqui,
+
+31
+00:02:39.800 --> 00:02:44.140
+a média de temperatura, pressão e umidade coletados até aquele momento.
+
+32
+00:02:44.120 --> 00:02:51.620
+média de temperatura, pressão e umidade, coletados até aquele momento. Então, a cada mensagem que nós recebermos, nós vamos retornar a média coletada até aquele momento.
+
+33
+00:02:51.840 --> 00:02:55.020
+Para isso, nós vamos criar um ABI REST, como eu disse que é possível criar,
+
+34
+00:02:55.240 --> 00:03:00.880
+claro, não tem nenhuma restrição aqui, onde nós vamos receber todas essas informações.
+
+35
+00:03:01.060 --> 00:03:07.180
+Não vamos trabalhar com batches, não vamos trabalhar aqui com um array dessas informações,
+
+36
+00:03:07.320 --> 00:03:12.220
+nós vamos receber uma mensagem por vez, porque nós estamos considerando aqui o cenário mais simples possível,
+
+37
+00:03:12.960 --> 00:03:17.620
+assim como nós vamos também considerar o cenário mais simples possível do lado do gRPC.
+
+38
+00:03:18.100 --> 00:03:26.160
+Então para a nossa API REST nós vamos receber essa mensagem em JSON com essas informações e vamos retornar a média. Não vamos persistir em nenhum
+
+39
+00:03:26.160 --> 00:03:27.920
+lugar, em banco de dados, em arquivo, nem nada.
+
+40
+00:03:28.280 --> 00:03:30.120
+Vamos simplesmente coletar essas informações,
+
+41
+00:03:30.760 --> 00:03:32.140
+salvar a média
+
+42
+00:03:32.140 --> 00:03:34.280
+até aquele momento, salvar o total
+
+43
+00:03:34.280 --> 00:03:36.180
+de mensagens que nós recebemos
+
+44
+00:03:36.180 --> 00:03:38.060
+até aquele momento, para que então a gente
+
+45
+00:03:38.060 --> 00:03:40.000
+envie a resposta correta.
+
+46
+00:03:40.560 --> 00:03:41.920
+Do lado do gRPC,
+
+47
+00:03:41.920 --> 00:03:43.900
+nós teremos exatamente a mesma
+
+48
+00:03:43.900 --> 00:03:46.720
+lógica, porém nós iremos utilizar stream.
+
+49
+00:03:47.180 --> 00:03:55.240
+Então, como a única chamada, nós iremos trocar todas as mensagens que nós precisamos, sem precisar estabelecer uma segunda chamada.
+
+50
+00:03:55.780 --> 00:03:59.180
+Certo? Então, essa daqui é a proposta.
+
+51
+00:03:59.260 --> 00:04:05.100
+Como eu disse, varia de acordo com o cenário. Se nós, por exemplo, fossemos criar um batch dessas mensagens,
+
+52
+00:04:05.800 --> 00:04:07.780
+a nossa API REST, por exemplo, fosse receber
+
+53
+00:04:07.780 --> 00:04:10.840
+100 mensagens a cada requisição,
+
+54
+00:04:11.140 --> 00:04:13.960
+claro que nós teríamos um resultado diferente, nós seríamos mais
+
+55
+00:04:13.960 --> 00:04:17.460
+performáticos. Se nós criássemos várias conexões
+
+56
+00:04:17.460 --> 00:04:20.300
+paralelas, trabalhando aqui com a nossa API REST,
+
+57
+00:04:20.700 --> 00:04:23.160
+nós também provavelmente seríamos mais performáticos,
+
+58
+00:04:23.300 --> 00:04:26.540
+porém nós estamos sempre adicionando complexidades.
+
+59
+00:04:27.280 --> 00:04:28.140
+Nós não faremos isso
+
+60
+00:04:28.140 --> 00:04:30.040
+do lado do gRPC, nós iremos trabalhar
+
+61
+00:04:30.040 --> 00:04:32.040
+da forma mais simples e nós não iremos
+
+62
+00:04:32.040 --> 00:04:33.580
+também adicionar complexidade do lado
+
+63
+00:04:33.580 --> 00:04:36.020
+da nossa API REST. Vamos trabalhar
+
+64
+00:04:36.020 --> 00:04:37.980
+na sua forma mais simples.
+
+65
+00:04:38.480 --> 00:04:40.080
+Certo? Então, esse daqui é
+
+66
+00:04:40.080 --> 00:04:42.080
+o cenário. Para nós compararmos,
+
+67
+00:04:42.160 --> 00:04:48.020
+nós vamos coletar algumas métricas, claro. Nós precisamos aqui do tempo de execução, nós vamos verificar ali, por exemplo,
+
+68
+00:04:48.120 --> 00:04:53.020
+para 100 mil mensagens, qual é o tempo que nós demoramos para transmitir essas mensagens
+
+69
+00:04:53.020 --> 00:04:58.580
+utilizando uma API REST e o tempo que nós demoramos utilizando o nosso serviço de RPC.
+
+70
+00:04:59.320 --> 00:05:08.400
+Nós seremos capazes de calcular com isso o throughput, então quantas mensagens por segundo são trocadas entre as nossas aplicações em cada cenário.
+
+71
+00:05:09.000 --> 00:05:13.180
+Nós iremos também verificar o tamanho dos dados enviados e recebidos,
+
+72
+00:05:13.180 --> 00:05:18.900
+então nós vamos calcular quantos bytes nós estamos enviando e recebendo nos dois cenários
+
+73
+00:05:18.900 --> 00:05:22.740
+e vamos também coletar algumas métricas de memória.
+
+74
+00:05:23.360 --> 00:05:23.620
+Beleza?
+
+75
+00:05:27.160 --> 00:05:34.320
+coletar algumas métricas de memória. Beleza? Então, esse daqui é o cenário, é assim que nós vamos comparar essas duas aplicações. Eu já criei, na verdade, tanto o client como o server para a nossa
+
+76
+00:05:34.320 --> 00:05:41.360
+API REST e o client e o server do nosso serviço de RPC. Eu vou simplesmente repassar com vocês aqui
+
+77
+00:05:41.360 --> 00:05:46.260
+a aplicação que eu criei e mostrar para vocês aquilo que eu desenvolvi, até porque vocês já
+
+78
+00:05:46.260 --> 00:05:48.200
+sabem como trabalhar com gRPC
+
+79
+00:05:48.200 --> 00:05:50.080
+já sabem como trabalhar com APIs REST
+
+80
+00:05:50.080 --> 00:05:52.480
+eu criei o server utilizando
+
+81
+00:05:52.480 --> 00:05:54.140
+Node, então vamos continuar
+
+82
+00:05:54.140 --> 00:05:56.080
+utilizando Node, porém agora do lado do
+
+83
+00:05:56.080 --> 00:05:58.200
+server, diferente do que nós
+
+84
+00:05:58.200 --> 00:06:00.340
+fizemos até agora, onde nós utilizamos
+
+85
+00:06:00.340 --> 00:06:01.480
+o Node do lado do client
+
+86
+00:06:01.480 --> 00:06:06.060
+e para o client nós vamos utilizar o. É uma linguagem que nós ainda não utilizamos,
+
+87
+00:06:06.400 --> 00:06:09.920
+porém é uma linguagem que vem sendo muito utilizada,
+
+88
+00:06:10.000 --> 00:06:14.000
+por isso eu achei interessante nós trazermos também um exemplo em Python.
+
+89
+00:06:14.380 --> 00:06:17.860
+Beleza? Porém, a apresentação dessas aplicações eu vou deixar para a próxima aula.
+
+90
+00:06:18.220 --> 00:06:21.180
+Eu espero que você esteja animado e vejo você na nossa próxima aula.
+

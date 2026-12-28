@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Nesta aula eu quero falar um pouco sobre as limitações das filas quorum, e é interessante pensar sobre essa questão de limitações,
+
+2
+00:00:07.000 --> 00:00:26.300
+porque o RabbitMQ trabalha com vários tipos de filas. Nós temos aí as clássicas no mirrored, que não tem aquele comportamento que nós já falamos lá a partir da aqui neste capítulo, e os streams.
+
+3
+00:00:27.060 --> 00:00:30.540
+Então, é uma ferramenta coringa, porque abrange vários tipos de filas
+
+4
+00:00:30.540 --> 00:00:34.120
+que vão atender a muitos casos, ao contrário de outras ferramentas
+
+5
+00:00:34.120 --> 00:00:38.940
+que só focam em um tipo de fila como esses aqui,
+
+6
+00:00:39.320 --> 00:00:40.920
+e ela só vai atender a algumas situações.
+
+7
+00:00:41.040 --> 00:00:42.820
+Então, é uma ferramenta muito versátil.
+
+8
+00:00:43.380 --> 00:00:46.600
+Mas as limitações que nós vamos conversar
+
+9
+00:00:46.600 --> 00:00:49.600
+elas vão ser
+
+10
+00:00:49.600 --> 00:00:54.140
+vantagens que teremos nos streams, mas eu não quero falar especificamente disso
+
+11
+00:00:54.140 --> 00:00:55.140
+agora,
+
+12
+00:00:55.140 --> 00:00:59.340
+e as limitações servem também para as filas clássicas.
+
+13
+00:00:59.340 --> 00:01:01.980
+O objetivo dessas filas
+
+14
+00:01:01.980 --> 00:01:12.140
+não é armazenar milhões de mensagens para ficar dias ali consumindo.
+
+15
+00:01:12.720 --> 00:01:12.840
+Não.
+
+16
+00:01:13.460 --> 00:01:18.000
+O objetivo é chegar no estado vazio.
+
+17
+00:01:18.640 --> 00:01:22.200
+É você esvaziar a fila ou deixar ela com o mínimo de mensagens.
+
+18
+00:01:22.340 --> 00:01:24.920
+Qual o objetivo de uma fila de supermercado, de banco?
+
+19
+00:01:24.920 --> 00:01:25.300
+É você esvaziando. ou deixar ela com o mínimo de mensagens. Qual o objetivo de uma fila de supermercado, de banco?
+
+20
+00:01:26.160 --> 00:01:26.640
+É você esvaziando.
+
+21
+00:01:30.580 --> 00:01:31.140
+É que às vezes as filas não esvaziam tão facilmente assim,
+
+22
+00:01:39.080 --> 00:01:39.160
+mas vamos pegar o core do conceito, é você ir retirando as mensagens das filas.
+
+23
+00:01:43.640 --> 00:01:44.360
+Por isso que ele não armazena essas mensagens depois que você consome.
+
+24
+00:01:47.460 --> 00:01:50.520
+Então, quando eu tenho um cenário com milhões de mensagens que ficam empacadas no Web Team Kill,
+
+25
+00:01:50.960 --> 00:01:53.340
+isso tende a degradar performance.
+
+26
+00:01:53.560 --> 00:01:56.860
+Não é um cenário para você poder manter dias.
+
+27
+00:01:57.400 --> 00:01:59.220
+É para já chegar e consumir.
+
+28
+00:01:59.700 --> 00:02:00.380
+O objetivo é esse?
+
+29
+00:02:01.540 --> 00:02:05.940
+Você não precisa exatamente consumir em uma velocidade incrível, mas é pra
+
+30
+00:02:05.940 --> 00:02:06.500
+consumir
+
+31
+00:02:06.500 --> 00:02:09.620
+aí com streams nós vamos conseguir
+
+32
+00:02:09.620 --> 00:02:11.260
+essa situação
+
+33
+00:02:11.260 --> 00:02:13.120
+também
+
+34
+00:02:13.120 --> 00:02:16.020
+pensando num cenário
+
+35
+00:02:16.020 --> 00:02:17.840
+em que você às vezes precisa
+
+36
+00:02:17.840 --> 00:02:19.560
+fazer reprocessamentos
+
+37
+00:02:19.560 --> 00:02:22.000
+auditorias
+
+38
+00:02:22.000 --> 00:02:25.220
+você precisaria de todo o histórico da fila ao longo de auditorias,
+
+39
+00:02:27.720 --> 00:02:30.520
+você precisaria ali de todo o histórico da fila ao longo de dias,
+
+40
+00:02:30.820 --> 00:02:31.860
+ou até de semanas,
+
+41
+00:02:32.380 --> 00:02:33.740
+não é recomendado também.
+
+42
+00:02:34.740 --> 00:02:37.140
+Porque se ele está removendo a mensagem,
+
+43
+00:02:37.620 --> 00:02:39.720
+você tem que ficar fazendo replicações
+
+44
+00:02:39.720 --> 00:02:43.360
+dessa mensagem para múltiplas filas.
+
+45
+00:02:43.540 --> 00:02:44.640
+E também isso é um problema,
+
+46
+00:02:44.740 --> 00:02:46.220
+porque nós temos as exchanges,
+
+47
+00:02:46.860 --> 00:02:53.280
+elas são muito eficientes, porque você pode propagar a mensagem para milhares de filas,
+
+48
+00:02:53.680 --> 00:02:55.120
+mas isso tem a sua limitação.
+
+49
+00:02:55.980 --> 00:02:59.680
+Você tem que pegar a mensagem, aquela mesma mensagem,
+
+50
+00:02:59.680 --> 00:03:04.520
+e espalhar para milhões de filas para esses consumidores poderem ler.
+
+51
+00:03:04.740 --> 00:03:05.360
+Isso é um problema.
+
+52
+00:03:06.360 --> 00:03:08.940
+Isso pode degradar também a performance do Web Team Q,
+
+53
+00:03:09.020 --> 00:03:10.780
+dependendo do nível que você está fazendo.
+
+54
+00:03:11.480 --> 00:03:13.220
+A gente não tem um cenário em que, em uma fila,
+
+55
+00:03:13.300 --> 00:03:18.400
+eu posso ter múltiplos consumidores recebendo essas mesmas mensagens.
+
+56
+00:03:18.400 --> 00:03:22.600
+Então, para um cenário em que eu quero fazer reprocessamento, auditoria,
+
+57
+00:03:23.020 --> 00:03:25.580
+que eu garanto as mensagens, não serve também.
+
+58
+00:03:26.120 --> 00:03:31.660
+É porque volta a questão de remover as mensagens das filas.
+
+59
+00:03:32.480 --> 00:03:38.600
+Então, nós temos esses cenários de work queue,
+
+60
+00:03:38.600 --> 00:03:40.360
+você pode usar também o RPC,
+
+61
+00:03:42.560 --> 00:03:49.680
+cenários básicos que você quer fazer uma notificação de eventos, mas não precisa fazer esse reprocessamento auditoria,
+
+62
+00:03:50.380 --> 00:03:53.480
+então as filas quórum vão servir perfeitamente.
+
+63
+00:03:53.480 --> 00:04:07.000
+Inclusive, até a título de curiosidade, na média dos benchmarks, normalmente eu vejo um throughput de 40 mil mensagens por segundo.
+
+64
+00:04:08.000 --> 00:04:12.440
+Mensagens segundo, que é um número muito absurdo, né?
+
+65
+00:04:12.440 --> 00:04:16.400
+Isso por causa dessas filas quórum aqui.
+
+66
+00:04:16.400 --> 00:04:18.960
+Claro que isso depende de muitas coisas também,
+
+67
+00:04:18.960 --> 00:04:23.500
+mas imagina, você está processando em um minuto vezes 60,
+
+68
+00:04:23.500 --> 00:04:27.060
+que daria 240 mil mensagens por minuto.
+
+69
+00:04:29.740 --> 00:04:34.720
+Então, é importante entender todos esses cenários para saber qual tipo de fila que você quer usar.
+
+70
+00:04:34.720 --> 00:04:40.820
+O tipo padrão, você quer notificar alguma coisa e não precisa guardar essa informação por um tempo.
+
+71
+00:04:41.500 --> 00:04:45.520
+O objetivo é já alguém consumir isso logo de cara.
+
+72
+00:04:45.960 --> 00:04:50.280
+Mas depois nós vamos entender os streams, como ele vai completar todo esse arco aqui,
+
+73
+00:04:50.760 --> 00:04:54.060
+fazendo com que o Raptime Kill seja essa ferramenta tão versátil.
+

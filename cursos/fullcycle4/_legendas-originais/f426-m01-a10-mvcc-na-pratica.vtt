@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:04.760
+Bom pessoal, vamos dar uma olhada então aqui no MVCC sem ação,
+
+2
+00:00:04.840 --> 00:00:06.820
+né? Vamos simular uma concorrência.
+
+3
+00:00:07.220 --> 00:00:09.420
+Eu vou abrir aqui no terminal duas sessões,
+
+4
+00:00:09.460 --> 00:00:12.800
+uma que vai dar a SELECT, a outra vai dar um UPDATE,
+
+5
+00:00:13.240 --> 00:00:18.480
+e aí a gente vai ver como esse UPDATE interage com o SELECT da primeira sessão, tá?
+
+6
+00:00:18.780 --> 00:00:23.520
+A ideia aqui é a gente ver que a sessão 1 continua vendo o valor antigo,
+
+7
+00:00:23.520 --> 00:00:27.900
+mesmo depois do UPDATE da sessão 2, antes dela efetuar o COMMIT.
+
+8
+00:00:28.900 --> 00:00:32.900
+Vendo aquela questão do X-MIN e X-MAX que eu falei, tá bom?
+
+9
+00:00:33.340 --> 00:00:38.840
+E a gente vai ver como então o MVCC protege a sessão 1 de ver dados não comitados,
+
+10
+00:00:38.920 --> 00:00:41.160
+ou a leitura suja, como eu falei.
+
+11
+00:00:42.040 --> 00:00:44.340
+Certo? É para ser uma demonstração bem simples,
+
+12
+00:00:44.380 --> 00:00:47.220
+é realmente para a gente entender aqui o conceito,
+
+13
+00:00:47.280 --> 00:00:51.720
+tá bom? Eu estou aqui com duas sessões abertas, então, no mesmo banco.
+
+14
+00:00:52.400 --> 00:00:56.560
+Vamos primeiro criar uma tabela aqui de teste, só para a gente...
+
+15
+00:00:57.150 --> 00:00:59.650
+Consegui fazer essa demonstração.
+
+16
+00:01:00.350 --> 00:01:03.690
+Então vamos lá. Vamos criar uma tabela. Chamada MVCC.
+
+17
+00:01:05.050 --> 00:01:12.950
+Ela vai conter então um ID, que vai ser uma PRIMARY KEY, certo?
+
+18
+00:01:13.650 --> 00:01:16.750
+Ela vai conter mais um campo aqui, que eu vou chamar de nome.
+
+19
+00:01:17.630 --> 00:01:19.790
+Vai ser um VARCHAR. O
+
+20
+00:01:22.420 --> 00:01:30.910
+ID. O nome. E ela vai ter mais um campo aqui, que é o valor. Valor. Certo?
+
+21
+00:01:32.430 --> 00:01:34.130
+Então vamos lá. Criar a tabela MVCC.
+
+22
+00:01:34.890 --> 00:01:36.430
+Beleza. A tabela está criada.
+
+23
+00:01:37.100 --> 00:01:39.540
+Agora a gente tem que popular essa tabela, né?
+
+24
+00:01:39.600 --> 00:01:43.120
+A gente tem que inserir alguma informação. Então vamos fazer um INSERT aqui.
+
+25
+00:01:44.530 --> 00:01:46.390
+Um INSERT na MVCC.
+
+26
+00:01:47.220 --> 00:01:48.520
+De nome e valor.
+
+27
+00:01:50.800 --> 00:01:54.100
+E os valores vão ser... Vamos lá.
+
+28
+00:01:55.560 --> 00:01:57.420
+Produto A.
+
+29
+00:02:00.180 --> 00:02:02.100
+E o valor vai ser 100.
+
+30
+00:02:02.840 --> 00:02:08.630
+Pronto. E assim já dá... já dá para a gente ter um INSERT no MVCC, não o valor, valores.
+
+31
+00:02:09.550 --> 00:02:11.550
+Beleza, o INSERT está feito.
+
+32
+00:02:12.100 --> 00:02:16.440
+Então agora, se eu der um SELECT nela, como eu não abri transação,
+
+33
+00:02:16.580 --> 00:02:21.950
+eu não fiz o BEGIN, não fiz COMMIT, a gente está executando direto aqui,
+
+34
+00:02:22.090 --> 00:02:24.790
+então isso aqui já está COMITADO. Se a gente der o SELECT,
+
+35
+00:02:25.070 --> 00:02:31.600
+vamos dar um SELECT no MVCC, com ID igual a 1. Vamos ver se vai voltar.
+
+36
+00:02:32.300 --> 00:02:34.340
+Tá aí. Então a gente tem aqui,
+
+37
+00:02:34.860 --> 00:02:38.200
+a tabela criada, com uma linha aqui, produto A,
+
+38
+00:02:38.300 --> 00:02:40.760
+valor 100, que foi o INSERT que eu coloquei acima.
+
+39
+00:02:41.350 --> 00:02:45.330
+Legal. Então, como que a gente vê aqui,
+
+40
+00:02:45.410 --> 00:02:49.540
+relacionado àquilo que a gente falou no vídeo anterior?
+
+41
+00:02:51.370 --> 00:02:55.690
+Essa linha, ela tem aqui duas colunas ocultas, que são o XMIN e o XMAX.
+
+42
+00:02:55.890 --> 00:03:00.090
+O XMIN foi populado com o XID,
+
+43
+00:03:00.250 --> 00:03:04.610
+o Transaction ID do meu INSERT, e o XMAX está nulo.
+
+44
+00:03:04.900 --> 00:03:07.860
+Então, quando eu dou esse SELECT, essa linha aparece.
+
+45
+00:03:08.660 --> 00:03:12.080
+Vamos aqui, na segunda sessão, eu vou dar o mesmo SELECT,
+
+46
+00:03:12.120 --> 00:03:14.620
+só para a gente ver que está na mesma sessão.
+
+47
+00:03:15.860 --> 00:03:18.620
+MVCC, o R é igual a 1.
+
+48
+00:03:19.820 --> 00:03:23.900
+Então, como lá o XMIN está preenchido e o XMAX não está,
+
+49
+00:03:24.020 --> 00:03:26.900
+está aí, a gente volta à mesma informação. Legal.
+
+50
+00:03:27.630 --> 00:03:30.490
+Então, como que a gente vai ver agora o MVCC em ação?
+
+51
+00:03:31.010 --> 00:03:34.590
+Nessa seção 2, eu vou abrir uma transação aqui. Begin.
+
+52
+00:03:35.250 --> 00:03:39.170
+Pronto. Abriu uma transação. E eu vou atualizar.
+
+53
+00:03:39.920 --> 00:03:46.780
+Essa linha. Então vamos lá. Update. MVCC. 7.
+
+54
+00:03:47.320 --> 00:03:50.560
+Valor. Igual. Vamos atualizar aqui para 200.
+
+55
+00:03:52.300 --> 00:03:53.920
+Where. ID.
+
+56
+00:03:56.250 --> 00:03:57.530
+Igual. A 1.
+
+57
+00:03:58.820 --> 00:04:04.420
+Certo? Então eu vou atualizar. Essa linha aí que já existe. Para 200.
+
+58
+00:04:05.550 --> 00:04:07.410
+Está feito o update. Legal.
+
+59
+00:04:08.610 --> 00:04:15.220
+Então, se eu repetir o SELECT aqui, o mesmo SELECT que eu fiz antes, eu vou ver 200.
+
+60
+00:04:16.580 --> 00:04:19.840
+Opa, eu vi 100. Por que eu ainda vi 100?
+
+61
+00:04:20.380 --> 00:04:25.080
+Eu não comitei a transação da seção 2. Então, o
+
+62
+00:04:26.110 --> 00:04:31.730
+XMAX dessa tupla ainda não está comitado.
+
+63
+00:04:31.850 --> 00:04:33.810
+Então, na snapshot do banco,
+
+64
+00:04:34.030 --> 00:04:39.830
+a linha que tem um XMIN preenchido e um XMAX nulo não comitado,
+
+65
+00:04:40.320 --> 00:04:43.140
+é a linha, é a tupla que o valor ainda é 100.
+
+66
+00:04:44.120 --> 00:04:48.640
+Então, eu não enxergo o 200 enquanto a transação ainda está executando.
+
+67
+00:04:49.840 --> 00:04:52.380
+Beleza. Como que a gente garante isso, então?
+
+68
+00:04:52.480 --> 00:04:56.180
+Se eu der um commit aqui, eu estou encerrando a transação.
+
+69
+00:04:56.940 --> 00:05:01.760
+Comitei. Se eu der o select de novo, o mesmo select, agora eu estou vendo 200.
+
+70
+00:05:02.440 --> 00:05:06.880
+Quando eu efetuei o commit na seção 2, o que aconteceu?
+
+71
+00:05:07.740 --> 00:05:13.380
+A tupla... a versão anterior, foi marcada o xmax, foi comitada,
+
+72
+00:05:13.460 --> 00:05:18.800
+e foi criada uma nova tupla com o xmin comitado e o xmax nulo.
+
+73
+00:05:18.980 --> 00:05:23.400
+Então eu passo a ver o update realizado.
+
+74
+00:05:23.820 --> 00:05:27.320
+Então aqui a gente consegue ver na prática que
+
+75
+00:05:27.320 --> 00:05:31.400
+o leitor não atrapalhou o escritor e vice versa.
+
+76
+00:05:31.760 --> 00:05:35.320
+Enquanto a minha transação de update ainda estava aberta,
+
+77
+00:05:35.460 --> 00:05:38.000
+eu estava enxergando a linha
+
+78
+00:05:38.650 --> 00:05:42.090
+antes do commit. Eu não estava sendo prejudicado na leitura.
+
+79
+00:05:42.230 --> 00:05:45.070
+A partir do momento que a minha transação foi comitada,
+
+80
+00:05:45.130 --> 00:05:50.550
+eu passei a dar o select e a linha veio com o valor atualizado por conta disso.
+
+81
+00:05:50.770 --> 00:05:53.290
+Eu acho que assim a gente tem uma visão prática do
+
+82
+00:05:53.290 --> 00:05:56.290
+MVCC e dessa visão de tuplas e transactions ID.
+
+83
+00:05:56.840 --> 00:06:00.000
+Eu acho que é isso para a nossa primeira demonstração. Até mais.
+

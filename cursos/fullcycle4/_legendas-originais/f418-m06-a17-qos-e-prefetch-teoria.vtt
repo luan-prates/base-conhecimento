@@ -1,0 +1,506 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.740
+Nesta aula nós vamos falar sobre o prefet, que é um assunto inclusive que já foi abordado muitas vezes durante o curso,
+
+2
+00:00:08.840 --> 00:00:11.540
+mas agora nós vamos falar especificamente dele.
+
+3
+00:00:12.040 --> 00:00:18.840
+O prefet faz parte de um assunto do ReptMQ que é o QoS, ou Quality of Service,
+
+4
+00:00:18.920 --> 00:00:27.340
+que é a qualidade que o ReptMQ tem que fornecer para que os consumidores possam receber as mensagens e processá-las de forma eficiente.
+
+5
+00:00:27.480 --> 00:00:34.620
+O objetivo é esse, a gente está armazenando as mensagens em filas para que os consumidores possam receber essas mensagens
+
+6
+00:00:34.620 --> 00:00:45.520
+e cuidado na hora de falar isso, porque é diferente falar que os consumidores pegam as mensagens ou eles recebem.
+
+7
+00:00:48.020 --> 00:00:52.520
+Porque dependendo de como você fala, muda o modelo e muda completamente
+
+8
+00:00:53.280 --> 00:00:57.600
+como que é o funcionamento no manuseio dessas mensagens.
+
+9
+00:00:57.780 --> 00:01:07.980
+Quando eu falo que os consumidores pegam, a gente fala que o modelo é um modelo de pull, que eles estão puxando as mensagens do broker.
+
+10
+00:01:08.780 --> 00:01:17.420
+Quando eu falo que eles recebem, que é o modelo tradicional do Rapture MQ, é o modelo pushing.
+
+11
+00:01:19.580 --> 00:01:25.900
+O Rapture MQ, na verdade, trabalha das duas formas hoje. Antes era somente com o modelo Pushing.
+
+12
+00:01:26.720 --> 00:01:31.420
+Então, com o modelo Pushing, que é o que nós já vimos aqui durante o curso,
+
+13
+00:01:32.640 --> 00:01:39.300
+o ReptMQ tem o controle sobre o ritmo da entrega.
+
+14
+00:01:39.720 --> 00:01:45.260
+Então, ele acaba tendo controle também sobre o ritmo do consumo das mensagens.
+
+15
+00:01:45.540 --> 00:01:47.820
+Fica sobre a carga dele, fica centralizado nele.
+
+16
+00:01:47.940 --> 00:01:51.100
+Enquanto no pool o controle fica no consumidor.
+
+17
+00:01:53.180 --> 00:01:56.680
+Nós vamos falar depois do modelo pool lá na parte de streams,
+
+18
+00:01:56.680 --> 00:02:01.920
+mas eu não quero me concentrar nisso agora.
+
+19
+00:02:02.160 --> 00:02:06.800
+Mas quando nós estamos falando de prefet, agora sobre o prefet,
+
+20
+00:02:08.120 --> 00:02:10.760
+temos que ter em mente que tem que ter um manual EC
+
+21
+00:02:10.760 --> 00:02:15.760
+envolvido. Eu não posso ter AutoEC de forma
+
+22
+00:02:15.760 --> 00:02:20.260
+alguma, porque com AutoEC não dá para poder delimitar
+
+23
+00:02:20.260 --> 00:02:22.660
+quantas mensagens vão para os consumidores.
+
+24
+00:02:22.660 --> 00:02:29.260
+quantas mensagens vão para os consumidores.
+
+25
+00:02:32.900 --> 00:02:33.020
+E qual é que no momento que ele já está entregando a mensagem,
+
+26
+00:02:35.080 --> 00:02:35.600
+nem chegou no consumidor, está saindo da fila,
+
+27
+00:02:39.600 --> 00:02:44.600
+ele já vai e remove essas mensagens. Ele não tem controle sobre quanto que vai para cada consumidor.
+
+28
+00:02:45.120 --> 00:02:45.440
+Então, se eu quiser ter controle sobre quanto que vai para cada consumidor.
+
+29
+00:02:50.920 --> 00:02:51.220
+Então, se eu quiser ter controle sobre o quanto que os consumidores vão receber de mensagens,
+
+30
+00:02:53.220 --> 00:02:53.780
+tem que trabalhar com esse modo.
+
+31
+00:02:57.400 --> 00:02:58.500
+Então, nós temos esses três cenários do prefet.
+
+32
+00:03:01.040 --> 00:03:10.080
+Eu tenho um cenário que o prefet é igual a zero, que eu posso limitar ele de forma explícita ou é a forma default, se eu não faço nenhuma configuração,
+
+33
+00:03:10.080 --> 00:03:17.880
+o prefet igual a 1 ou prefet igual a n, que eu coloquei igual a 5, mas poderia ser qualquer valor.
+
+34
+00:03:19.420 --> 00:03:27.100
+Então, o prefet vai definir justamente quantas mensagens vão ser entregues, mas quando eu tenho esse prefet igual a zero
+
+35
+00:03:27.100 --> 00:03:31.880
+significa que mesmo com o modo manual não temos
+
+36
+00:03:31.880 --> 00:03:36.100
+um limite de quantas mensagens vão ser entregues
+
+37
+00:03:36.100 --> 00:03:39.780
+aos consumidores. Se nós tivermos dois consumidores
+
+38
+00:03:39.780 --> 00:03:43.820
+e mil mensagens, então a ideia é que ele trabalhe com o algoritmo do
+
+39
+00:03:43.820 --> 00:03:47.980
+Raudel-Robin, fazendo uma distribuição qualitária
+
+40
+00:03:47.980 --> 00:03:52.120
+entre os dois, mas não temos
+
+41
+00:03:52.120 --> 00:03:55.540
+necessariamente como ter esse controle, tudo depende de como os consumidores
+
+42
+00:03:55.540 --> 00:03:59.080
+vão consumindo, porque esse consumidor 2 pode
+
+43
+00:03:59.080 --> 00:04:03.980
+estar mais rápido, então ele vai recebendo mais mensagens que o
+
+44
+00:04:04.600 --> 00:04:06.080
+consumidor 1, então ele vai recebendo mais mensagens que o consumidor 1.
+
+45
+00:04:07.240 --> 00:04:10.520
+Então acaba que ele recebe mais mensagens que o outro consumidor.
+
+46
+00:04:11.420 --> 00:04:19.000
+Se eu tiver apenas um consumidor e mil mensagens, o ReptimeQ vai entregar as mil.
+
+47
+00:04:19.280 --> 00:04:27.340
+Então o que acontece é que eu tenho um buffer de mensagens que representa essas bolinhas amarelas
+
+48
+00:04:27.340 --> 00:04:31.120
+e essa azulzinha que é a mensagem que está sendo consumida no momento.
+
+49
+00:04:31.580 --> 00:04:35.200
+Então o consumidor mantém lá um buffer, isso fica na memória RAM,
+
+50
+00:04:35.900 --> 00:04:40.420
+de todas as próximas mensagens que ele vai consumir.
+
+51
+00:04:40.600 --> 00:04:54.920
+Então o Reptime Cano fica entregando sempre as mensagens, então ele vai, ele entrega um bloco e você vai consumindo, vai chegando outras e ele vai entregando, mas nesse Prefet Zero eu não tenho controle.
+
+52
+00:05:04.660 --> 00:05:08.480
+muito alto, porque se ele entrega um volume alto aqui de mensagens e os consumidores
+
+53
+00:05:08.480 --> 00:05:12.900
+conseguem consumir, então eu consigo processar muito mais mensagens
+
+54
+00:05:12.900 --> 00:05:16.720
+por segundo, mas em contrapartida o consumidor pode
+
+55
+00:05:16.720 --> 00:05:21.160
+ficar sobrecarregado e eu não tenho necessariamente uma distribuição
+
+56
+00:05:21.160 --> 00:05:24.660
+mais igualitária podendo sobrecarregar algum
+
+57
+00:05:24.660 --> 00:05:27.340
+ou um consumidor ou alguns dos consumidores.
+
+58
+00:05:28.440 --> 00:05:35.960
+Tem o cenário do prefet igual a 1, que nós já vimos aqui no curso, que trabalha com o modelo WorkKey.
+
+59
+00:05:36.980 --> 00:05:43.600
+Se eu quero fazer um balanceamento para poder evitar esse carregamento, então com prefet igual a 1,
+
+60
+00:05:44.360 --> 00:05:47.720
+nós conseguimos fazer com que os consumidores recebam uma mensagem
+
+61
+00:05:47.720 --> 00:05:51.720
+por vez. Claro que se tiver um consumidor
+
+62
+00:05:51.720 --> 00:05:56.020
+mais rápido, ele acaba recebendo ali numa janela de tempo
+
+63
+00:05:56.020 --> 00:05:59.520
+mais mensagens, mas não tem um
+
+64
+00:05:59.520 --> 00:06:03.700
+sobrecarregamento, ele não fica
+
+65
+00:06:03.700 --> 00:06:08.540
+estrangulado, é porque ele vai ter apenas uma mensagem, eu não tenho buffer aqui
+
+66
+00:06:08.540 --> 00:06:10.340
+não temos
+
+67
+00:06:10.340 --> 00:06:12.340
+buffer de
+
+68
+00:06:12.340 --> 00:06:13.760
+mensagens
+
+69
+00:06:13.760 --> 00:06:15.820
+então nós podemos
+
+70
+00:06:15.820 --> 00:06:17.940
+trabalhar dessa forma também
+
+71
+00:06:17.940 --> 00:06:22.100
+e claro que a desvantagem é ter um throughput
+
+72
+00:06:22.100 --> 00:06:24.060
+mais baixo
+
+73
+00:06:24.060 --> 00:06:32.600
+mas para um determinado contexto pode valer a pena. Então nós temos que entender muito bem qual modelo a se trabalhar.
+
+74
+00:06:33.080 --> 00:06:45.400
+Agora nós temos um modelo que delimita o número de mensagens. Se eu colocar um prefet igual a 5, então ele faz a distribuição, ele usa mais uma vez o round robin, na verdade ele usa sempre.
+
+75
+00:06:47.200 --> 00:06:53.380
+Está usando aqui também no work queue, mas é que é muito simples, distribuição de 1 para cada 1.
+
+76
+00:06:54.160 --> 00:06:58.040
+Se eu coloco 5, então ele vai distribuir 5 para o consumidor 1, 5 para o consumidor 2.
+
+77
+00:06:58.040 --> 00:07:01.480
+Se eu tiver mais consumidores, se eu tivesse um número ímpar,
+
+78
+00:07:10.200 --> 00:07:10.640
+um número ímpar, aí ele faria a distribuição de 2 para o consumidor 1, 2 para o consumidor 2 e 1 para o consumidor 3.
+
+79
+00:07:11.780 --> 00:07:12.620
+É porque eu tenho um número ímpar.
+
+80
+00:07:15.460 --> 00:07:17.820
+Mas, nesse caso, eu tenho um buffer menor,
+
+81
+00:07:24.320 --> 00:07:27.980
+que acaba sendo ajustado de acordo com as limitações do próprio consumidor e eu tenho um throughput sob medida.
+
+82
+00:07:30.760 --> 00:07:32.260
+Você delimita isso aqui
+
+83
+00:07:32.260 --> 00:07:35.660
+conforme os consumidores aguentam e conforme você precisa também.
+
+84
+00:07:36.180 --> 00:07:39.800
+Ah, eu preciso de um throughput mais alto, eu quero colocar 10, 20,
+
+85
+00:07:40.540 --> 00:07:44.320
+a gente pode colocar valores altos aqui, pode ser 100, pode ser
+
+86
+00:07:44.320 --> 00:07:47.660
+200, pode ser 500, pode ser 1000,
+
+87
+00:07:47.740 --> 00:07:50.740
+tudo vai de acordo com o que o seu consumidor suporta.
+
+88
+00:07:50.860 --> 00:07:56.960
+Valores mais altos vai fazer com que o seu consumidor tenha que puxar mais memória.
+
+89
+00:07:57.960 --> 00:08:06.680
+E aí você tem que fazer a observação do quanto que o seu consumidor consome de recursos
+
+90
+00:08:06.680 --> 00:08:09.660
+mais esse buffer de mil mensagens
+
+91
+00:08:09.660 --> 00:08:12.480
+quanto que isso agrega, tem que colocar
+
+92
+00:08:12.480 --> 00:08:17.660
+500 megas, tem que colocar 1 giga de memória, então você vai fazer essas configurações
+
+93
+00:08:17.660 --> 00:08:20.600
+nos seus consumidores
+
+94
+00:08:20.600 --> 00:08:28.920
+o prefet pode ser configurado de duas formas, por canal e por consumidor.
+
+95
+00:08:31.860 --> 00:08:41.960
+Um canal pode consumir de várias filas, não somente de uma.
+
+96
+00:08:42.140 --> 00:08:47.120
+Então, quando a gente está abrindo lá o channel, eu posso ter múltiplos consumidores
+
+97
+00:08:47.120 --> 00:08:56.780
+consumindo de uma fila ou de várias filas. Se se define um prefet 10 para o canal,
+
+98
+00:08:57.320 --> 00:09:05.440
+então independente se eu tenho esses dois consumidores atachados, plugados numa fila só.
+
+99
+00:09:09.340 --> 00:09:09.880
+Ou se esse consumidor 2 está numa outra fila,
+
+100
+00:09:17.140 --> 00:09:18.000
+então o prefet 10 vai limitar sempre a capturar 10 mensagens.
+
+101
+00:09:20.460 --> 00:09:29.280
+E aí ele faz a distribuição para os consumidores. Se for da mesma fila, ele faz o Rod Robin, mas vamos supor que eu tenha
+
+102
+00:09:29.280 --> 00:09:39.480
+aqui o consumidor 2, que está consumindo de outra fila, e esse consumidor ainda tem
+
+103
+00:09:39.480 --> 00:09:46.400
+aqui 4 mensagens com ele, ele está consumindo uma e tem quatro mensagens.
+
+104
+00:09:46.400 --> 00:09:48.920
+Então ele só vai pegar mais seis
+
+105
+00:09:48.920 --> 00:09:51.000
+para o consumer 1, vai que ele
+
+106
+00:09:51.000 --> 00:09:55.120
+consumiu todas as mensagens, então ele recebe mais seis. Então ele sempre limita
+
+107
+00:09:55.120 --> 00:09:56.600
+compartilhado
+
+108
+00:09:56.600 --> 00:09:58.280
+entre os consumidores.
+
+109
+00:09:58.280 --> 00:09:59.940
+Mas o que é mais comum
+
+110
+00:09:59.940 --> 00:10:02.760
+é configurarmos por consumidor.
+
+111
+00:10:02.760 --> 00:10:06.580
+Então se eu tenho um prefetch de 10, não importando ali no canal,
+
+112
+00:10:07.180 --> 00:10:13.600
+se eu tenho dois consumidores taxados em uma fila,
+
+113
+00:10:13.720 --> 00:10:17.220
+ou se eu tenho um consumidor plugado em outra fila.
+
+114
+00:10:17.280 --> 00:10:20.020
+Quando eu estou falando aqui no caso desses consumidores,
+
+115
+00:10:20.320 --> 00:10:25.060
+são os consumidores que podem rodar em uma mesma instância de programa.
+
+116
+00:10:26.000 --> 00:10:33.780
+Posso ter lá o meu consumer.js e, na verdade, ter quatro consumidores aqui.
+
+117
+00:10:35.760 --> 00:10:45.320
+Isso aqui seria uma forma de trabalhar, mas nós podemos ter quatro consumer.js rodando, que seriam 4 consumidores.
+
+118
+00:10:45.560 --> 00:10:49.200
+Eu poderia colocar 1 consumidor por arquivo.
+
+119
+00:10:50.060 --> 00:10:53.360
+Mas o que eu estou dizendo do canal, quando eu crio esse canal,
+
+120
+00:10:53.940 --> 00:10:57.200
+ele vai ser compartilhado ali pelos consumidores que estão dentro daquele programa.
+
+121
+00:10:57.780 --> 00:11:03.820
+Então, com prefet igual a 10, ele vai buscar 10 para o consumidor 1
+
+122
+00:11:03.820 --> 00:11:07.980
+e 10 para o consumidor 1 e 10 para o consumidor 2.
+
+123
+00:11:09.300 --> 00:11:10.480
+É independente.
+
+124
+00:11:11.300 --> 00:11:16.340
+Não importa se os consumidores estão na mesma fila ou estão em filas diferentes.
+
+125
+00:11:17.180 --> 00:11:21.180
+Na próxima aula nós vamos fazer as definições do prefet das duas formas
+
+126
+00:11:21.180 --> 00:11:28.620
+e ver isso funcionando na prática, tanto na programação quanto ali no ReptMeQ Management.
+

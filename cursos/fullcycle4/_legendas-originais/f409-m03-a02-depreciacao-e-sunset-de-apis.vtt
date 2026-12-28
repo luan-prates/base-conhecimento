@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:28.520
+Olá pessoal, então agora nós vamos falar sobre depreciação e sunset de APIs aqui, como aposentar as APIs. Então a gente viu na última aula como a gente lança novas versões, mas como a gente aposenta as anteriores, tá? Então o ciclo de vida completo, como seria? Então por que o planejamento aqui ele é essencial? A gente tem um cenário onde a gente tem, por exemplo, 200 endpoints funcionando em produção, 15% nunca é utilizado por migração ou porque lançou por overengineering e acabou não acontecendo e assim por diante.
+
+2
+00:00:28.770 --> 00:00:57.420
+30% com uso apenas por uma requisição por dia. Então, 30% das requisições, uma pessoa chama aquele endpoint por dia. Custo de manutenção, 50 mil reais ou dólares por mês. O que a gente faz nesse cenário, né? Então, o problema é como identificar e remover as APIs obsoletas. Então, primeiramente, a gente tem que saber quantas requisições recebem, quantos por cento é utilizado. Então, esses dados, eles vêm de algum formato, que geralmente é por métrica, e aí já vem aquele cenário que a gente veio falando anteriormente, tá?
+
+3
+00:00:58.520 --> 00:01:22.520
+Então a gente tem um planejamento estratégico que a gente tem que ter inicialmente. Ciclo de vida. A gente tem o primeiro ponto que é o design, planejamento e especificação básico. A gente precisa desenhar o que a gente tá fazendo. Desenvolvimento, implementação e teste. A gente vai ter que desenvolver, implementar e teste. É um ciclo, né? Então você vai ter o deploy e a augmentação, a adoção e a evolução. Estabilização depois de você evoluir ou migrar e lançar.
+
+4
+00:01:22.520 --> 00:01:38.670
+Depreciação, então aviso de absolência, avisar que está deprecated, avisar por documentação, avisar por requisição, retornar de alguma forma que vai ser depreciado, colocar data, colocar documentação, avisar por grupos de conversa, tudo, tudo que você puder fazer para avisar que vai ser deprecado.
+
+5
+00:01:38.670 --> 00:01:57.400
+E Sunset, remoção definitiva. Basicamente, é você apagar e quebrar tudo, tá? Se alguém tiver utilizando ainda, o que não deveria ser, o que deveria acontecer, né? Então, 3 a 5 anos por versão aqui, depende muito do cenário. Geralmente, uma versão demora ali 6 meses e já lança outra, 3 meses e já lança outra.
+
+6
+00:01:57.400 --> 00:02:20.750
+E aí tem que ver se realmente essa outra versão que está sendo lançada realmente deveria ser uma nova versão ou um fix ou um patch de uma versão atual, tá? Entra muito nesse ponto, beleza? A gente tem monitoramento de uso. Identificando a API obsoleta, como você identifica ela? Primeiro você tem que estar logando métrica. Esse é o ponto básico ali. Porque você precisa ter métrica para saber se realmente tem uso ou não.
+
+7
+00:02:21.360 --> 00:02:43.850
+Então, basicamente, a gente tem um request volume. Basicamente, se tem menos de 10 requisições por dia, ele é um candidato a ser ali removido. Ah, Otavio, mas eu tenho uma aplicação de deploy, eu faço 10 deploys por dia. Ok, mas aí você tem uma aplicação que tem 10 milhões de requisição e a outra tem duas. O que será que tá errado? Então, tem alguma coisa que você poderia verificar nessa aplicação.
+
+8
+00:02:43.850 --> 00:03:03.800
+Error rate. Você tem mais de 5% para investigar. Então, eu tenho 100 mil requisições e 5% dela é erro? Por que? É um erro conhecido ou não? E se não é, a gente vai fazer um hotfix ou vai deixar ele quebrando? Ou a gente deveria mudar esse endpoint? O que a gente deveria fazer? Response time. Mais de 2 segundos. Otimizar ou remover? Claro, entra de novo no cenário.
+
+9
+00:03:03.800 --> 00:03:21.790
+Eu tenho um endpoint que faz deploy de terraform e 2 segundos é o mínimo ali. Vai demorar pelo menos, sei lá, 1 minuto talvez, dependendo do tamanho do recurso que eu vou subir. Se eu vou subir um banco de dados Aurora com multi-region, eu vou ter com certeza mais do que 2 segundos para retornar isso. Então 2 segundos aqui depende muito do cenário.
+
+10
+00:03:21.790 --> 00:03:51.780
+Se eu estou com, por exemplo, uma aplicação que retorna a Mastercard e a Visa, eu tenho X segundos para retornar para ela, e toda requisição está demorando mais de 2 segundos, eu tenho um problema. Então, 2 segundos é um exemplo aqui. Claro que cada empresa tem uma régua mais alta ou mais baixa, dependendo da quantia de requisições que ele recebe. Document Views. Então, eu criei uma documentação, tudo bonitinho, de uma aplicação, faz um ano que ninguém vê aquela documentação, um mês que ninguém vê aquela documentação. Será que realmente está sendo utilizado? Então, são algumas formas de você verificar a utilização ou não da aplicação, tá?
+
+11
+00:03:51.780 --> 00:04:16.460
+Então você, por exemplo, tem um API barra V1 barra Legacy Pricing. Zero requisições em um mês. Faz sentido manter ela? É aí que tá, beleza? Então, estratégia de comunicação. Engajando com os stakeholders, que são os principais que a gente tem que avisar. E-mail. Então, formatos que você pode enviar e falar que tá acabando aqui o endpoint. Notificação direta para o cliente, avisa o cliente diretamente, stakeholder, time de desenvolvimento se for uma API interna, enfim.
+
+12
+00:04:16.460 --> 00:04:40.360
+Documentação. Aviso em Tindlog. Coloca na documentação. Vai ser depreciado. Não utilize mais. Migre para uma outra versão, uma outra aplicação. Header. Coloca um header de deprecation. Então quando a pessoa faz a aquisição, ela vai receber esse header falando quando vai ser terminada essa aplicação. É bom para que foi avisado várias vezes também. Dashboard. Então se você tem um dashboard de front-end, coloca uma mensagem clara.
+
+13
+00:04:40.360 --> 00:04:58.920
+nós vamos parar de funcionar com essa aplicação. Avisa de alguma forma Slack, Discord, Teams, qualquer formato. Coloca um canal dedicado para isso. Fala assim ó, estou depreciando, estou devrecando nessa API. Chame o nosso time para poder verificar, fazer migração e assim por diante. Então isso precisa ser feito, tá?
+
+14
+00:04:58.920 --> 00:05:23.580
+Timeline recomendado, 12 meses de aviso inicial se for muito crítico a sua aplicação, 6 meses de lembrete, 3 meses para o aviso final e um mês é o último aviso. Então um mês, vou deprecar, ah, mas eu tenho, não dá um mês. É, eu tô avisando um ano antes já, tô avisando há 6 meses antes já. Então é bom você sempre manter avisado, tá? Para que isso seja possível, senão nunca vai conseguir terminar essa versão anterior. E aí sua aplicação, seu time, ele vai ficar andando para o lado, tá?
+
+15
+00:05:23.580 --> 00:05:52.530
+headers de depreciação, como seria? Então a gente tem basicamente a comunicação automática, machine readable, então a gente tem ali um endpoint que vai chamar e quando você chamar ele vai te retornar o header. Tem várias formas, você consegue colocar, por exemplo, um link para quem vai ser o sucessor da sua aplicação, você consegue colocar um deprecation true e colocar um sunset quando vai terminar ou algum outro nome que você acha mais amigável e coloca quando vai ser a última data, o último dia possível para você chamar aquele endpoint.
+
+16
+00:05:52.850 --> 00:06:17.460
+E aí basicamente você consegue avisar por todos os meios possíveis que aquela aplicação vai ser terminada. Então é o melhor formato pra você ter porque você consegue evitar problemas futuros de quebrar alguma coisa porque você não avisou ou avisar pouco. Então é bom nesse cenário que você vai derrubar um endpoint que pode ter gente utilizando e causar impacto quanto mais você avisar e deixar documentado melhor, beleza?
+
+17
+00:06:17.460 --> 00:06:29.890
+é assim que a gente consegue terminar com um endpoint, uma versão antiga que a gente tem que utilizar uma nova e não quer mais utilizar essa anterior, beleza? Então, na próxima aula a gente vai ver um pouquinho mais sobre o assunto, então vejo vocês lá.
+

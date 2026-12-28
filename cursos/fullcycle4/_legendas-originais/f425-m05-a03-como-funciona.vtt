@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:03.550
+Bom, agora que a gente já viu os benefícios do GitOps,
+
+2
+00:00:03.790 --> 00:00:06.200
+como ele funciona na prática, né?
+
+3
+00:00:06.540 --> 00:00:10.300
+Aqui está mais um passo a passo de como que
+
+4
+00:00:10.300 --> 00:00:14.180
+é essa parte da integração junto com a nossa pipeline.
+
+5
+00:00:15.000 --> 00:00:18.820
+Bom, e como que isso funciona na prática, né? Bom,
+
+6
+00:00:18.840 --> 00:00:23.070
+na prática, basicamente a gente vai no nosso...
+
+7
+00:00:23.740 --> 00:00:27.100
+repositório Git, a gente quer alterar alguma coisa,
+
+8
+00:00:27.120 --> 00:00:30.560
+alguma informação no nosso servidor, atualizar a nossa aplicação.
+
+9
+00:00:30.800 --> 00:00:37.020
+A gente edita as informações que a gente quer, a gente abre um PR e faz o merge.
+
+10
+00:00:37.220 --> 00:00:39.820
+A partir do momento que a gente faz o merge,
+
+11
+00:00:40.040 --> 00:00:44.360
+tem um agente que detecta essa mudança. Bom,
+
+12
+00:00:44.420 --> 00:00:46.920
+esse é um modelo que a gente comentou que
+
+13
+00:00:46.920 --> 00:00:50.220
+ele sempre está olhando lá o nosso repositório.
+
+14
+00:00:50.840 --> 00:00:55.780
+Então, ele viu que teve uma mudança, ele detecta essa mudança,
+
+15
+00:00:55.880 --> 00:01:00.960
+aplica no nosso cluster e garante
+
+16
+00:01:00.960 --> 00:01:03.640
+que tudo que está no nosso servidor,
+
+17
+00:01:03.660 --> 00:01:06.580
+no nosso cluster, está igual ao nosso repositório.
+
+18
+00:01:07.290 --> 00:01:13.890
+Bom, e nesse cenário, a gente garante que o nosso deploy vira uma mudança,
+
+19
+00:01:13.910 --> 00:01:18.510
+toda a nossa alteração no nosso servidor, no nosso cluster.
+
+20
+00:01:19.070 --> 00:01:24.530
+Vira uma mudança versionada, rastreada, então a gente sabe o que foi modificado,
+
+21
+00:01:24.550 --> 00:01:27.810
+quando foi modificado e até por quem foi modificado.
+
+22
+00:01:27.990 --> 00:01:32.030
+E aí a gente consegue garantir a consistência nos ambientes.
+
+23
+00:01:32.230 --> 00:01:37.870
+O que garante o funcionamento do GitOps são os quatro princípios,
+
+24
+00:01:37.870 --> 00:01:40.770
+que até está na documentação do OpenGitOps,
+
+25
+00:01:40.950 --> 00:01:46.610
+que são os modelos. Um, declarativo, versionável e mutável.
+
+26
+00:01:47.100 --> 00:01:50.860
+Puxado automaticamente e continuamente reconciliado.
+
+27
+00:01:51.470 --> 00:01:53.730
+O que é esse sistema declarativo?
+
+28
+00:01:53.890 --> 00:01:59.070
+E esse modelo declarativo do GitOps, o foco dele,
+
+29
+00:01:59.230 --> 00:02:05.130
+o objetivo dele é garantir como a gente quer que as coisas estejam.
+
+30
+00:02:05.390 --> 00:02:09.690
+Então, por exemplo, a gente quer definir lá quantas tasks,
+
+31
+00:02:09.930 --> 00:02:14.370
+quantas réplicas a gente quer que execute, quantidade de memória,
+
+32
+00:02:15.310 --> 00:02:18.730
+a quantidade de utilização de CPU antes de escalar,
+
+33
+00:02:18.810 --> 00:02:23.010
+então a gente se preocupa em declarar o estado que a gente
+
+34
+00:02:23.010 --> 00:02:27.650
+quer colocar no nosso servidor e não fazer a criação de scripts,
+
+35
+00:02:28.030 --> 00:02:31.410
+onde ele precisa executar um script e cada script
+
+36
+00:02:31.410 --> 00:02:34.350
+ir instalando a aplicação e subindo o servidor.
+
+37
+00:02:34.490 --> 00:02:37.790
+Não, isso aqui é feito de uma forma diferente.
+
+38
+00:02:38.560 --> 00:02:40.960
+E é esse modelo declarativo que permite que a
+
+39
+00:02:40.960 --> 00:02:43.140
+gente coloque o estado final do nosso sistema.
+
+40
+00:02:43.340 --> 00:02:47.980
+Então a gente consegue fazer um gerenciamento e armazenar
+
+41
+00:02:47.980 --> 00:02:51.940
+essas informações dentro do Git de uma forma mais simples.
+
+42
+00:02:53.540 --> 00:02:58.140
+Bom, isso é importante porque permite que a gente consiga
+
+43
+00:02:58.140 --> 00:03:02.480
+ver o estado final do sistema apenas lendo o nosso código,
+
+44
+00:03:02.600 --> 00:03:07.480
+sem precisar acessar vários scripts para entender como subir o nosso ambiente.
+
+45
+00:03:08.140 --> 00:03:11.000
+Onde às vezes se a gente executa mais de uma vez ele
+
+46
+00:03:11.000 --> 00:03:15.360
+quebra ou se executa na ordem errada ele também pode gerar algum problema.
+
+47
+00:03:15.680 --> 00:03:20.220
+O segundo princípio é versionado e imutável. Bom,
+
+48
+00:03:20.340 --> 00:03:23.180
+os benefícios de ser versionado é que a
+
+49
+00:03:23.180 --> 00:03:25.300
+gente consegue ter uma rastreabilidade melhor,
+
+50
+00:03:25.460 --> 00:03:28.980
+a gente garante que tudo que está sendo modificado dentro
+
+51
+00:03:28.980 --> 00:03:31.060
+Do nosso repositório a gente tem um controle,
+
+52
+00:03:31.300 --> 00:03:34.400
+a gente sabe... Quando foi alterada,
+
+53
+00:03:34.440 --> 00:03:38.220
+a gente tem uma ordem cronológica também das alterações do nosso sistema.
+
+54
+00:03:38.500 --> 00:03:42.220
+Isso é importante porque implicitamente isso também traz
+
+55
+00:03:42.220 --> 00:03:44.200
+algumas soluções de problemas para a gente,
+
+56
+00:03:44.200 --> 00:03:45.420
+como auditoria.
+
+57
+00:03:45.460 --> 00:03:48.800
+E a gente também tem uma forma mais simples de
+
+58
+00:03:48.800 --> 00:03:53.180
+voltar a alguma versão que estava funcionando de uma forma melhor.
+
+59
+00:03:53.240 --> 00:03:57.080
+A gente resolve o problema de alterar o servidor
+
+60
+00:03:57.080 --> 00:04:01.070
+de produção e não ter aquela alteração rastreada,
+
+61
+00:04:01.090 --> 00:04:02.710
+aquela alteração mapeada,
+
+62
+00:04:02.830 --> 00:04:08.150
+sabendo por onde passou e o problema que era para ter sido resolvido.
+
+63
+00:04:08.290 --> 00:04:14.010
+O princípio 3 é que ele é puxado automaticamente, ou seja, toda a versão,
+
+64
+00:04:14.210 --> 00:04:18.760
+toda a alteração que é feita no nosso repositório, puxada,
+
+65
+00:04:18.800 --> 00:04:20.800
+atualizado automaticamente.
+
+66
+00:04:20.920 --> 00:04:23.180
+Ou seja, toda alteração no nosso repositório,
+
+67
+00:04:23.240 --> 00:04:27.080
+como ele é a única fonte da verdade, ele reflete,
+
+68
+00:04:27.080 --> 00:04:29.500
+ele traz essa alteração para o nosso servidor,
+
+69
+00:04:29.580 --> 00:04:33.840
+garantindo que tudo que está sendo desenvolvido,
+
+70
+00:04:33.860 --> 00:04:37.980
+foi aprovado e está pronto para entrar no nosso ambiente de produção,
+
+71
+00:04:38.180 --> 00:04:39.680
+vai ser aplicado.
+
+72
+00:04:39.740 --> 00:04:45.420
+E o quarto pilar é aquilo que mantém a integridade do nosso ambiente.
+
+73
+00:04:45.930 --> 00:04:50.350
+Ou seja, ele mantém o sistema idêntico de forma ativa e ininterrupta.
+
+74
+00:04:50.430 --> 00:04:55.420
+Ou seja, caso tenha alguma configuração, alguma alteração
+
+75
+00:04:56.060 --> 00:04:59.480
+diretamente no servidor, esse
+
+76
+00:05:00.210 --> 00:05:03.870
+pilar de manter ele
+
+77
+00:05:03.870 --> 00:05:08.360
+continuamente reconciliado tem a responsabilidade
+
+78
+00:05:08.360 --> 00:05:12.860
+de acessar o que tem dentro do nosso repositório Git
+
+79
+00:05:17.130 --> 00:05:18.510
+com o nosso ambiente produtivo.
+
+80
+00:05:18.730 --> 00:05:22.150
+Esse é um ponto que a gente vai falar um pouquinho mais pra frente em detalhes.
+
+81
+00:05:23.390 --> 00:05:27.730
+Bom, aqui tem um exemplo prático de como que é esse manifesto declarativo.
+
+82
+00:05:28.580 --> 00:05:34.180
+E aqui, o nosso foco não é configurar passo a passo de como ele deve fazer,
+
+83
+00:05:34.400 --> 00:05:38.020
+mas sim o que ele vai fazer e quais são as
+
+84
+00:05:38.020 --> 00:05:40.440
+informações que a gente quer que tenha nesse nosso cluster.
+
+85
+00:05:40.780 --> 00:05:46.460
+Então, a gente coloca o nome da nossa app, a gente coloca a quantidade de réplicas,
+
+86
+00:05:46.750 --> 00:05:48.570
+que a gente quer que sejam executadas,
+
+87
+00:05:48.630 --> 00:05:51.930
+a gente coloca a especificação do nosso container,
+
+88
+00:05:52.290 --> 00:05:56.190
+o nome dele, a imagem que ele vai buscar. Então,
+
+89
+00:05:56.250 --> 00:06:00.830
+todas essas informações aqui não estão explicando lá para
+
+90
+00:06:00.830 --> 00:06:03.590
+o nosso servidor como ele vai fazer esse deploy,
+
+91
+00:06:03.810 --> 00:06:07.190
+mas sim o que a gente quer que tenha lá dentro.
+
+92
+00:06:08.950 --> 00:06:11.650
+E nos próximos modos a gente vai entrar bem a fundo
+
+93
+00:06:11.650 --> 00:06:14.170
+nele, vai criar o nosso e vai fazer passo
+
+94
+00:06:14.170 --> 00:06:18.430
+a passo, entrando no detalhe de cada, entrando no passo
+
+95
+00:06:18.430 --> 00:06:21.770
+a passo de cada parâmetro que a gente pode enviar, bom
+
+96
+00:06:23.020 --> 00:06:27.860
+e o pilar de reconciliação, quais são os benefícios que a gente tem, bom
+
+97
+00:06:29.010 --> 00:06:31.910
+Um dos principais benefícios que a gente tem é a segurança,
+
+98
+00:06:32.170 --> 00:06:36.310
+porque a credencial do cluster não fica mais na nossa pipeline.
+
+99
+00:06:36.810 --> 00:06:39.090
+Antes, a gente tinha que fazer o login,
+
+100
+00:06:39.350 --> 00:06:45.150
+saber qual era a senha dos ambientes que a gente ia aplicar os nossos deploys.
+
+101
+00:06:45.470 --> 00:06:49.290
+Então com isso a gente garante que a nossa pipeline
+
+102
+00:06:49.290 --> 00:06:51.950
+só precisa se preocupar em gerar o build,
+
+103
+00:06:52.190 --> 00:06:58.390
+deixar o nosso pacote pronto e não precisa saber as configurações do nosso servidor.
+
+104
+00:06:58.770 --> 00:07:00.570
+Outro ponto é a autocura.
+
+105
+00:07:00.850 --> 00:07:06.030
+É quando alguma mudança manual é feita no nosso servidor,
+
+106
+00:07:06.170 --> 00:07:10.110
+como tem esse agente, esse looping,
+
+107
+00:07:10.110 --> 00:07:13.870
+que ele está continuamente olhando para o nosso repositório para saber
+
+108
+00:07:13.870 --> 00:07:18.330
+se o estado atual do nosso cluster é igual à nossa origem,
+
+109
+00:07:18.350 --> 00:07:23.790
+quando tem alguma modificação que é feita diretamente no cluster, no servidor,
+
+110
+00:07:23.950 --> 00:07:28.210
+ele prontamente... acessa o repositório,
+
+111
+00:07:28.390 --> 00:07:30.970
+verifica o que tem lá,
+
+112
+00:07:31.550 --> 00:07:37.750
+se tiver diferente, ele aplica a versão do repositório, porque é a versão confiável.
+
+113
+00:07:37.970 --> 00:07:42.390
+E aqui, um ponto, que é o Git permanece como a fonte da verdade.
+
+114
+00:07:42.610 --> 00:07:45.110
+Ou seja, para todos os efeitos,
+
+115
+00:07:45.250 --> 00:07:50.550
+o Git é sempre onde o nosso loop de reconciliação vai buscar as informações.
+
+116
+00:07:52.210 --> 00:07:56.930
+E aí, eu já dei um spoiler, né? Como ele faz? Como esse loop de
+
+117
+00:07:57.780 --> 00:07:58.860
+Reconciliação. Bom,
+
+118
+00:07:59.000 --> 00:08:04.870
+então ele fica observando continuamente o que tem
+
+119
+00:08:04.870 --> 00:08:07.410
+no Git e o que tem no nosso servidor
+
+120
+00:08:07.410 --> 00:08:12.830
+para ver se o estado do nosso servidor é o mesmo daquilo que foi declarado no Git.
+
+121
+00:08:13.030 --> 00:08:14.670
+Por isso que é importante...
+
+122
+00:08:15.140 --> 00:08:17.860
+é por isso que é a vantagem na verdade a gente
+
+123
+00:08:17.860 --> 00:08:21.060
+tem o nosso arquivo declarativo ele sempre vai olhar
+
+124
+00:08:21.060 --> 00:08:24.380
+o estado ideal da nossa aplicação e se o estado ideal
+
+125
+00:08:24.380 --> 00:08:27.460
+é ter três réplicas lá rodando não faz sentido
+
+126
+00:08:27.460 --> 00:08:32.260
+ele tá executando com cinco então ele entende isso compara
+
+127
+00:08:32.260 --> 00:08:37.060
+e aplica o resultado desejado ou seja se nós fizemos
+
+128
+00:08:37.060 --> 00:08:41.000
+alguma operação na mão o look desfaz e se o
+
+129
+00:08:41.000 --> 00:08:43.630
+kit foi atualizado um O
+
+130
+00:08:43.630 --> 00:08:48.190
+loop de reconciliação aplica aquela atualização,
+
+131
+00:08:48.430 --> 00:08:51.550
+garantindo assim a consistência dos nossos ambientes. Bom,
+
+132
+00:08:51.610 --> 00:08:53.830
+e aqui está um exemplo prático.
+
+133
+00:08:54.330 --> 00:08:56.110
+Se a gente vai lá no nosso servidor,
+
+134
+00:08:56.250 --> 00:09:00.630
+escala a nossa aplicação, aumenta a quantidade de réplicas,
+
+135
+00:09:00.630 --> 00:09:04.010
+com esse looping de reconciliação ativo,
+
+136
+00:09:04.070 --> 00:09:07.130
+ele vai, analisa o que tem no Git,
+
+137
+00:09:07.350 --> 00:09:12.210
+verifica que não é informação verdadeira, que não é o estado verdadeiro.
+
+138
+00:09:12.660 --> 00:09:17.060
+que a gente tem, e faz o revert para aquilo que a gente tem na nossa aplicação.
+
+139
+00:09:17.860 --> 00:09:21.860
+Isso é o que a gente vai ver mais a fundo no próximo módulo. E aqui,
+
+140
+00:09:22.000 --> 00:09:27.940
+qual que é a conexão que a gente tem com os nossos módulos, né? Então, o GitOps, tá?
+
+141
+00:09:28.020 --> 00:09:31.440
+Ele complementa a nossa esteira. Ou seja,
+
+142
+00:09:31.580 --> 00:09:34.550
+aquilo que a gente fez nos módulos passados,
+
+143
+00:09:34.550 --> 00:09:37.230
+onde a gente fez o build, onde a gente gerou a imagem,
+
+144
+00:09:37.530 --> 00:09:40.470
+agora a gente entrou numa parte onde...
+
+145
+00:09:41.040 --> 00:09:45.920
+e gerou a imagem agora a gente vem chegar na parte mais legal a gente vai fazer o
+
+146
+00:09:45.920 --> 00:09:49.220
+deploy onde a gente vai colocar todas essas esses
+
+147
+00:09:49.220 --> 00:09:53.140
+conceitos que a gente aprendeu na prática então que vai
+
+148
+00:09:53.140 --> 00:09:56.480
+conectar aqui os nossos módulos né os primeiros a gente
+
+149
+00:09:56.480 --> 00:09:59.860
+fez o build da imagem com os nossos depois
+
+150
+00:09:59.860 --> 00:10:03.000
+não vai ser um monte de configuração que a
+
+151
+00:10:03.000 --> 00:10:07.030
+Gente vai colocar lá para subir o nosso servidor então,
+
+152
+00:10:07.130 --> 00:10:08.470
+A gente vai fazer o commit,
+
+153
+00:10:08.650 --> 00:10:12.990
+Configurar a nossa esteira, configurar lá o nosso cluster,
+
+154
+00:10:13.210 --> 00:10:15.270
+E aí a gente vai ver toda essa esteira
+
+155
+00:10:15.270 --> 00:10:18.930
+automatizada rodando e aplicando as nossas alterações,
+
+156
+00:10:18.930 --> 00:10:21.930
+As novas versões da nossa aplicação,
+
+157
+00:10:22.170 --> 00:10:27.410
+Vendo tudo isso rodar em uma esteira só, de ponta a ponta. Bom,
+
+158
+00:10:27.410 --> 00:10:30.830
+E quais as ferramentas a gente pode utilizar para aplicar tudo isso?
+
+159
+00:10:31.070 --> 00:10:35.570
+O Argus CD é uma ferramenta declarativa de GitOps para Kubernetes.
+

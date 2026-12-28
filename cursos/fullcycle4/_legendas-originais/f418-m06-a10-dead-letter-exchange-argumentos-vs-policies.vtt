@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Agora que nós já sabemos trabalhar com Deadlier Exchange e Deadlier Queuing,
+
+2
+00:00:05.640 --> 00:00:11.820
+nós vamos discutir sobre esse modo de configuração, que pode não ser eficiente.
+
+3
+00:00:12.540 --> 00:00:17.240
+Até o momento, na verdade, tudo que foi feito aqui na questão de filas e exchanges
+
+4
+00:00:17.240 --> 00:00:20.240
+foi feito via argumentos.
+
+5
+00:00:33.080 --> 00:00:33.560
+em qualquer coisa que a gente acessar aqui, terá os argumentos para poder fazer configuração da exchange e também da fila.
+
+6
+00:00:36.840 --> 00:00:37.020
+Nós já dissemos que a fila é imutável.
+
+7
+00:00:43.520 --> 00:00:44.360
+Uma vez que você fez a criação dela com as configurações, com os argumentos, não tem como mudar.
+
+8
+00:00:48.100 --> 00:00:51.520
+Você vai ter que excluir. E agora a gente já pode, com o conhecimento maior do ReptMq, a gente começa a pensar como fazer isso, mas
+
+9
+00:00:51.520 --> 00:00:55.700
+não é esse momento que a gente vai conversar disso. A questão é
+
+10
+00:00:55.700 --> 00:01:00.400
+que muitas vezes a definição de algumas configurações
+
+11
+00:01:00.400 --> 00:01:03.860
+na fila via argumentos não é eficiente, porque
+
+12
+00:01:03.860 --> 00:01:05.060
+pode mudar.
+
+13
+00:01:06.160 --> 00:01:10.280
+E nós podemos pensar justamente nessa questão de dead letter.
+
+14
+00:01:10.720 --> 00:01:15.900
+Nós não conversamos que existem várias abordagens que podem existir,
+
+15
+00:01:16.640 --> 00:01:37.480
+também falamos aqui do tempo de expiração na própria fila de retry aqui, o not that there are kiwi, para poder voltar depois de um tempo, esse valor é aquele x message ttl definido justamente na fila.
+
+16
+00:01:37.480 --> 00:01:47.760
+Então, definir algumas coisas via argumento se torna ineficiente, quando você tem um cenário que pode mudar.
+
+17
+00:01:48.740 --> 00:01:55.680
+Então, nós temos os argumentos que definem essas configurações dos artefatos, do RabbitMQ,
+
+18
+00:01:55.680 --> 00:02:05.120
+mas tem um outro recurso chamado de policies, que são formas dinâmicas de fazerem essas configurações.
+
+19
+00:02:05.260 --> 00:02:08.920
+Nós podemos fazer configurações tanto nas filas,
+
+20
+00:02:09.060 --> 00:02:12.780
+nas exchanges e em outras coisas também do Web Team Q.
+
+21
+00:02:12.780 --> 00:02:17.000
+A policy pode ser aplicada ao mesmo tempo
+
+22
+00:02:17.000 --> 00:02:19.820
+a várias exchanges, a várias filas.
+
+23
+00:02:20.920 --> 00:02:24.720
+Não precisa reiniciar o Web Team Q, não precisa excluir a fila
+
+24
+00:02:24.720 --> 00:02:28.120
+nem a exchange para aplicar essas configurações.
+
+25
+00:02:28.120 --> 00:02:37.900
+Você pode mudar a qualquer momento, isso vale aqui para a configuração de Dead Letter Exchange, para a configuração de expiração também.
+
+26
+00:02:38.680 --> 00:02:40.340
+Então isso se torna muito eficiente.
+
+27
+00:02:40.960 --> 00:02:46.060
+É recomendado, inclusive, que você faça essa configuração da dead letter via policies.
+
+28
+00:02:46.580 --> 00:02:49.220
+Às vezes você tem um cenário aí que você sabe que isso aqui não vai mudar, beleza,
+
+29
+00:02:49.360 --> 00:02:52.480
+você usa lá os argumentos como nós usamos diretamente no código.
+
+30
+00:02:53.560 --> 00:02:59.720
+Mas a política se torna muito melhor, porque você pode mudar a qualquer momento.
+
+31
+00:03:00.460 --> 00:03:06.020
+Não são todas as configurações, por exemplo, de uma fila que podem ser aplicadas como policy.
+
+32
+00:03:09.000 --> 00:03:13.860
+Configurações como o tipo da fila, nós temos aqui o classic,
+
+33
+00:03:13.860 --> 00:03:21.020
+aqui o x, aqui o type, você tem que definir ali via argumento mesmo.
+
+34
+00:03:21.200 --> 00:03:27.280
+Então, algumas configurações são permitidas em policies, outras não.
+
+35
+00:03:28.200 --> 00:03:32.140
+E tem todas essas configurações
+
+36
+00:03:32.140 --> 00:03:35.840
+do que pode e o que não pode na documentação do RabbitMQ. Nós vamos, nessa aula,
+
+37
+00:03:35.920 --> 00:03:39.280
+fazer a configuração de DLX com policies.
+
+38
+00:03:40.560 --> 00:03:44.080
+Então, nesse caso, como foi definido as configurações nessas duas
+
+39
+00:03:44.080 --> 00:03:47.940
+filas aqui de DLX via argumentos, não tem o que fazer.
+
+40
+00:03:48.660 --> 00:03:52.580
+A fila tem que ser excluída e recriada.
+
+41
+00:03:54.480 --> 00:04:01.260
+Se a gente tivesse mensagens aqui, iria perder, mas tem como fazer uma cópia para outra fila, etc.
+
+42
+00:04:01.380 --> 00:04:04.600
+A gente vai ver isso depois, não é o momento de a gente pensar nisso agora.
+
+43
+00:04:04.700 --> 00:04:08.600
+Vou até excluir essa aqui também. A gente vai ver isso depois, não é o momento de a gente pensar nisso agora. Vou até excluir essa aqui também, mas na verdade falha não precisa, né?
+
+44
+00:04:09.200 --> 00:04:11.860
+Então, o que eu faço aqui no meu código?
+
+45
+00:04:13.020 --> 00:04:16.960
+Essas duas configurações que estão aqui, na verdade eu vou até fazer,
+
+46
+00:04:17.580 --> 00:04:22.620
+eu estava até pensando em fazer aqui nesse 13, eu vou colocar aqui 14,
+
+47
+00:04:23.980 --> 00:04:29.060
+com policies, vai ser melhor, para que eu não faça nenhuma mudança.
+
+48
+00:04:31.580 --> 00:04:37.900
+Então aqui eu vou remover e aqui eu vou remover também.
+
+49
+00:04:38.300 --> 00:04:50.340
+Essas configurações todas vão ficar dentro das políticas, a fila vai ficar mais livre. E agora nós vamos rodar um comando dentro do Reptmq para poder fazer essa configuração da política.
+
+50
+00:04:50.340 --> 00:04:56.600
+Na verdade, tem várias formas de fazer. Eu posso fazer via comando, dá para fazer até via HTTP.
+
+51
+00:04:56.600 --> 00:05:00.860
+Também tem a parte de policies que fica aqui dentro de admin, porque
+
+52
+00:05:00.860 --> 00:05:05.580
+é somente quem tem permissão que pode definir essa policy.
+
+53
+00:05:06.180 --> 00:05:08.800
+Então, eu posso clicar aqui em policies, não tenho nenhuma.
+
+54
+00:05:09.700 --> 00:05:12.700
+Aí posso dar um nome para ela, tem várias configurações aqui.
+
+55
+00:05:13.020 --> 00:05:16.840
+Então, para deixar isso ciente também.
+
+56
+00:05:17.160 --> 00:05:21.720
+Mas vamos entrar aqui no bash do container que está rodando com o dock do ReptMQ.
+
+57
+00:05:22.300 --> 00:05:27.000
+Então, o comando vai ser exatamente esse aqui.
+
+58
+00:05:27.000 --> 00:05:33.000
+Nós vamos usar o ReptMQController, que define, administra várias coisas no ReptMQ,
+
+59
+00:05:33.000 --> 00:05:36.000
+com a instrução setPolicy.
+
+60
+00:05:36.000 --> 00:05:39.000
+Aí aqui vem o nome da policy, pode ser qualquer coisa.
+
+61
+00:05:39.000 --> 00:05:43.000
+Vamos começar aqui pela retry.
+
+62
+00:05:46.420 --> 00:05:47.440
+Na verdade tem que ser a nfq,
+
+63
+00:05:47.700 --> 00:05:49.220
+que é a primeira.
+
+64
+00:05:50.660 --> 00:05:52.200
+Esse outro argumento com ponto
+
+65
+00:05:52.200 --> 00:05:54.220
+asterisco é uma
+
+66
+00:05:54.220 --> 00:05:56.320
+expressão regular. Isso aqui é muito poderoso
+
+67
+00:05:56.320 --> 00:05:57.440
+porque a política
+
+68
+00:05:57.440 --> 00:06:00.200
+ela é aplicada, ela pode
+
+69
+00:06:00.200 --> 00:06:02.280
+ser aplicada a várias filas. Então você pode
+
+70
+00:06:02.280 --> 00:06:04.020
+passar uma expressão regular aqui.
+
+71
+00:06:04.540 --> 00:06:11.000
+No caso, eu quero definir aqui somente NFE-Kiwi.
+
+72
+00:06:11.000 --> 00:06:15.280
+Então o que importa na verdade aqui vai ser esse que está entre aspas.
+
+73
+00:06:15.280 --> 00:06:23.100
+Na verdade até aqui eu vou colocar NFE-Kiwi-DLX, não posso deixar o nome dessa forma que
+
+74
+00:06:23.100 --> 00:06:25.680
+estava aqui.
+
+75
+00:06:31.220 --> 00:06:31.680
+Aí o próximo argumento são as configurações que eu quero colocar.
+
+76
+00:06:35.360 --> 00:06:35.880
+Aqui você tem que entender de fato as configurações disponíveis.
+
+77
+00:06:48.680 --> 00:06:48.780
+Então já tenho o DeadlierExchange, que vai ser o DLX exchange. E aí eu faço o apply to, que é a opção para filas,
+
+78
+00:06:52.000 --> 00:06:52.160
+porque se eu estivesse criando a política para exchanges,
+
+79
+00:06:54.420 --> 00:06:55.200
+aí aqui eu aplico para exchanges.
+
+80
+00:06:58.660 --> 00:06:58.820
+Então eu tenho o nome dela, com a expressão regular,
+
+81
+00:07:02.340 --> 00:07:03.180
+como já está o nome definitivo, só vai ser para a própria fila.
+
+82
+00:07:11.020 --> 00:07:11.160
+E tem o priority, que às vezes eu posso estar definindo uma política que está em conflito com a outra,
+
+83
+00:07:17.000 --> 00:07:18.100
+então esse número aqui inteiro, quanto mais alto, a política é prioritária.
+
+84
+00:07:22.900 --> 00:07:23.020
+Porque às vezes eu posso estar definindo várias configurações, várias políticas podem ter configurações iguais,
+
+85
+00:07:28.140 --> 00:07:32.080
+então vai prevalecer a que tiver a configuração mais alta. A gente pode deixar um número alto, pode deixar esse 7, enfim. Então, ele vai
+
+86
+00:07:32.080 --> 00:07:36.160
+mostrar que criou a política, então
+
+87
+00:07:36.160 --> 00:07:40.160
+a atualizar aqui, está aqui a nossa política no virtual
+
+88
+00:07:40.160 --> 00:07:44.120
+host bar, com o pattern que é o nome da fila, que é o nome
+
+89
+00:07:44.120 --> 00:07:46.300
+da política e a definição.
+
+90
+00:07:46.640 --> 00:07:50.780
+Se eu entrar aqui, eu posso excluir, não tem nenhuma outra opção.
+
+91
+00:07:51.440 --> 00:07:58.740
+Agora, eu vou criar a política para a fila de retry, que é a nossa, entre aspas, dead letter queue.
+
+92
+00:07:58.740 --> 00:08:05.540
+Então, vou mudar aqui para retry o nome. O nome da fila é retryKey.
+
+93
+00:08:06.880 --> 00:08:12.220
+A dead letter exchange vai ser a mqDirect para que a mensagem volte.
+
+94
+00:08:12.360 --> 00:08:14.800
+Então, a mqDirect vai quebrar a linha aqui.
+
+95
+00:08:15.800 --> 00:08:18.280
+E aí tem o TTL.
+
+96
+00:08:21.860 --> 00:08:35.160
+Message aqui. Na verdade, o message é, na verdade o message.ttl. Então eu vou definir ele como abre aspas message.ttl.
+
+97
+00:08:39.660 --> 00:08:40.460
+Pronto.
+
+98
+00:08:42.360 --> 00:08:46.440
+Algo também que é interessante em relação a essa definição de policy,
+
+99
+00:08:46.440 --> 00:08:50.240
+apesar de estar aberto aqui que você define o JSON com as configurações,
+
+100
+00:08:50.900 --> 00:08:54.000
+se caso alguma configuração não estiver ok,
+
+101
+00:08:55.420 --> 00:08:57.200
+ele dá um erro ali, tá?
+
+102
+00:08:57.340 --> 00:08:59.080
+A mesma coisa acontece aqui com a interface.
+
+103
+00:08:59.760 --> 00:09:03.660
+E quando eu defino a política, ela aparece aqui do lado,
+
+104
+00:09:04.080 --> 00:09:08.040
+e também tem a linkagem com o ReptMeQ Management, então se torna mais fácil.
+
+105
+00:09:08.040 --> 00:09:10.740
+Então as duas políticas foram aplicadas.
+
+106
+00:09:11.880 --> 00:09:15.560
+Porém eu acho que eu salvei, ele estava com o consumidor rodando.
+
+107
+00:09:23.580 --> 00:09:34.000
+Vou fazer o seguinte aqui, vou matar todas essas filas e vou tirar o consumidor da jogada,
+
+108
+00:09:34.000 --> 00:09:37.320
+só para a gente poder fazer tudo do zero.
+
+109
+00:09:38.440 --> 00:09:41.560
+Então, pronto.
+
+110
+00:09:41.580 --> 00:09:43.840
+Pronto.
+
+111
+00:09:45.000 --> 00:09:49.220
+Agora na hora de criar as filas não vai ter mais a
+
+112
+00:09:49.220 --> 00:09:53.660
+configuração. Foi só para certificar
+
+113
+00:09:53.660 --> 00:09:55.680
+porque ele aparece aqui a configuração
+
+114
+00:09:55.680 --> 00:09:57.580
+da LX, mas é por
+
+115
+00:09:57.580 --> 00:09:58.720
+conta da política.
+
+116
+00:09:59.760 --> 00:10:01.420
+É só para ter certeza.
+
+117
+00:10:02.560 --> 00:10:03.540
+Então, quando eu entro
+
+118
+00:10:03.540 --> 00:10:08.060
+na fila, eu tenho a configuração lá e ela está aplicada por conta
+
+119
+00:10:08.060 --> 00:10:12.240
+da policy que está presente aqui também, aí aqui o TTL
+
+120
+00:10:12.240 --> 00:10:15.660
+que nós definimos. Então, vamos fazer aqui um teste
+
+121
+00:10:15.660 --> 00:10:19.480
+de pegar a MQDirect
+
+122
+00:10:19.480 --> 00:10:23.760
+com a launching key order e passa aqui o número 6,
+
+123
+00:10:29.180 --> 00:10:35.320
+ele vai ter que fazer o procedimento ali de retry, processando e depois joga lá para a fila de falha.
+
+124
+00:10:35.320 --> 00:10:45.980
+Pronto, é a última retentativa e foi para a fila de falha.
+
+125
+00:10:49.160 --> 00:10:49.220
+Então olha que legal, ela vai estar aqui agora na fila de falha,
+
+126
+00:10:51.760 --> 00:10:52.880
+ao a gente atualizar, está presente ali.
+
+127
+00:10:57.520 --> 00:11:01.900
+Então com essa política, eu defino em tempo de execução, sem reiniciar o AppChameKill, sem excluir filas,
+
+128
+00:11:02.020 --> 00:11:03.620
+se torna muito mais eficiente.
+
+129
+00:11:04.580 --> 00:11:09.000
+Agora, tome cuidado às vezes ao usar um pattern, que permite expressão regular,
+
+130
+00:11:09.000 --> 00:11:14.000
+você pode aplicar a filas que você não espera. Aqui nós temos três filas, mas no ambiente
+
+131
+00:11:14.000 --> 00:11:21.000
+em produção tem até paginação aqui, que ele vai mostrar, se você tiver, por exemplo,
+
+132
+00:11:21.000 --> 00:11:26.080
+mil filas, ele vai mostrar as mil filas aqui só nessa página.
+
+133
+00:11:26.740 --> 00:11:35.700
+Então, dependendo de como você aplica a política, você pode não ter controle de quais filas que foi aplicado.
+
+134
+00:11:35.700 --> 00:11:39.420
+Mas é um recurso muito mais poderoso do que os próprios argumentos.
+
+135
+00:11:53.260 --> 00:12:00.260
+A questão de definir certas configurações de filas e exchanges com argumentos pode ser muito eficiente justamente por que a questão da imutabilidade é boa, porque você garante que essa fila não vai mudar, mas aí emperra quando você precisa fazer mudanças.
+

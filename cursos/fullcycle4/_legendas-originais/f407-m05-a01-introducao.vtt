@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+Olá pessoal, sejam muito bem-vindos a mais um módulo aqui do nosso curso.
+
+2
+00:00:03.660 --> 00:00:06.680
+E nesse módulo nós falaremos sobre tratativa de erros.
+
+3
+00:00:07.220 --> 00:00:10.400
+No módulo anterior, nós exploramos as diferentes formas de comunicação
+
+4
+00:00:10.400 --> 00:00:14.400
+ou os diferentes modelos de comunicação suportados pelo gRPC,
+
+5
+00:00:15.160 --> 00:00:16.940
+porém nós focamos mais no caminho feliz.
+
+6
+00:00:17.360 --> 00:00:20.620
+Nós não fizemos nenhuma validação de mensagem ou nada do tipo.
+
+7
+00:00:21.100 --> 00:00:24.500
+Porém, nós vimos ali alguns cenários de erro.
+
+8
+00:00:26.300 --> 00:00:27.940
+Vamos considerar aqui como exemplo o último método que nós
+
+9
+00:00:27.940 --> 00:00:29.800
+desenvolvemos que é o GetStockPrice
+
+10
+00:00:29.800 --> 00:00:31.600
+com streaming bidirecional
+
+11
+00:00:31.600 --> 00:00:34.240
+nós vimos aqui que nós podemos invocar este método
+
+12
+00:00:34.240 --> 00:00:36.300
+enviar várias mensagens
+
+13
+00:00:36.300 --> 00:00:38.060
+podemos inclusive enviar aqui a mesma
+
+14
+00:00:38.060 --> 00:00:39.940
+ação diversas vezes ou
+
+15
+00:00:39.940 --> 00:00:41.980
+enviar uma ação diferente e quando
+
+16
+00:00:41.980 --> 00:00:44.080
+nós não tivermos mais nenhuma ação nós podemos
+
+17
+00:00:44.080 --> 00:00:46.000
+finalizar o streaming e
+
+18
+00:00:46.000 --> 00:00:48.000
+nós recebemos aqui um status de
+
+19
+00:00:48.000 --> 00:00:50.100
+sucesso, status 0
+
+20
+00:00:50.100 --> 00:00:51.960
+que significa ok, ou seja
+
+21
+00:00:51.960 --> 00:00:54.160
+o server processou todas as mensagens
+
+22
+00:00:54.160 --> 00:00:55.600
+e não teve nenhum problema
+
+23
+00:00:55.600 --> 00:00:58.200
+porém nós vimos, caso você não se recorde
+
+24
+00:00:58.200 --> 00:01:00.100
+que nós podemos também cancelar
+
+25
+00:01:00.100 --> 00:01:02.100
+uma requisição, então nós podemos aqui
+
+26
+00:01:02.100 --> 00:01:04.120
+invocar o nosso método
+
+27
+00:01:04.120 --> 00:01:08.440
+enviar algumas mensagens mas antes de finalizar o streaming
+
+28
+00:01:08.440 --> 00:01:17.460
+ou antes de o server processar todas as mensagens, nós cancelamos aqui a nossa chamada e nós recebemos aqui o status 1,
+
+29
+00:01:17.460 --> 00:01:29.040
+que significa chamada cancelada. Geralmente esse cancelamento acontece por parte do client, porém nós podemos também cancelar por parte do servidor, como nós fizemos aqui.
+
+30
+00:01:29.480 --> 00:01:37.560
+Então nós fazemos um check de deadline, nós verificamos se o deadline está muito próximo e caso ele esteja muito próximo,
+
+31
+00:01:37.620 --> 00:01:45.740
+de forma que a gente não consiga fazer a tratativa daquela mensagem, processar aquela mensagem, nós podemos já cancelar de forma imediata
+
+32
+00:01:45.740 --> 00:01:52.280
+e é o que nós fizemos aqui para o server streaming, onde nós retornamos também o status 1 de cancelamento.
+
+33
+00:01:52.720 --> 00:01:59.200
+Além disso, nós vimos também como setar aqui o deadline, então se eu colocar, por exemplo, um deadline de 3 segundos,
+
+34
+00:01:59.660 --> 00:02:07.780
+ou seja, 3 mil milissegundos e iniciarmos a nossa call, enviarmos uma mensagem, mas não finalizarmos o nosso streaming,
+
+35
+00:02:08.260 --> 00:02:13.640
+após 3 segundos nós receberemos aqui um status 4, que significa deadline exceeded.
+
+36
+00:02:14.200 --> 00:02:20.860
+Então esses daqui foram os 3 status que nós conhecemos até agora, que nós vimos nos nossos exemplos,
+
+37
+00:02:21.200 --> 00:02:27.420
+o status 0, o status 1 e o status 4. Porém existem muitos outros status e é importante
+
+38
+00:02:27.420 --> 00:02:35.080
+que a nossa aplicação faça as validações necessárias, faça a tratativa de erros corretamente e então
+
+39
+00:02:35.080 --> 00:02:51.300
+retorne o status adequado, assim como nós fazemos quando nós trabalhamos com APIs REST. E o interessante é que nós podemos fazer uma correlação entre os status code HTTP e os status code aqui do gRPC.
+
+40
+00:02:51.300 --> 00:02:54.720
+É importante para que a gente consiga entender,
+
+41
+00:02:55.060 --> 00:02:58.700
+já que nós trabalhamos mais com as nossas APIs REST,
+
+42
+00:02:58.760 --> 00:03:00.700
+estamos começando a trabalhar com gRPC agora,
+
+43
+00:03:01.040 --> 00:03:02.940
+então esse relacionamento nos ajuda.
+
+44
+00:03:03.060 --> 00:03:06.200
+Nem sempre é um relacionamento um para um, mas
+
+45
+00:03:06.200 --> 00:03:08.480
+essa correlação
+
+46
+00:03:08.480 --> 00:03:10.560
+pode nos ajudar a associar
+
+47
+00:03:10.560 --> 00:03:12.180
+melhor e fazer a tratativa de erros
+
+48
+00:03:12.180 --> 00:03:14.340
+correta, beleza? Nós veremos
+
+49
+00:03:14.340 --> 00:03:16.240
+mais detalhes, falaremos sobre todos esses
+
+50
+00:03:16.240 --> 00:03:18.140
+status codes possíveis
+
+51
+00:03:18.140 --> 00:03:20.300
+na próxima aula, vejo você lá!
+

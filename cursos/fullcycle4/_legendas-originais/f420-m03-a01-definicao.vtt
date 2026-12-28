@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.370 --> 00:00:04.050
+Pessoal, nessa aula nós começaremos a falar sobre o padrão Unit of Work,
+
+2
+00:00:04.150 --> 00:00:05.250
+que é um padrão muito importante,
+
+3
+00:00:05.350 --> 00:00:07.530
+muito interessante, porém bem simples.
+
+4
+00:00:07.650 --> 00:00:11.490
+Nós não teremos provavelmente muita dificuldade em entendê -lo.
+
+5
+00:00:12.090 --> 00:00:15.530
+Bom, esse padrão aparece no livro do Martin Fowler,
+
+6
+00:00:15.570 --> 00:00:18.330
+aquele Patterns of Enterprise Application Architecture,
+
+7
+00:00:18.750 --> 00:00:20.030
+que é um livro bem famoso dele,
+
+8
+00:00:20.210 --> 00:00:22.410
+e ele traz a seguinte definição.
+
+9
+00:00:22.670 --> 00:00:27.270
+O Unit of Work mantém uma lista de objetos afetados por uma transação de negócio.
+
+10
+00:00:27.980 --> 00:00:32.160
+e coordena a gravação das mudanças e a resolução de problemas de concorrência.
+
+11
+00:00:32.880 --> 00:00:37.140
+Um cenário bem comum é que quando nós estamos ali em um determinado use case,
+
+12
+00:00:37.240 --> 00:00:40.320
+nós estamos executando uma lógica de negócio,
+
+13
+00:00:40.400 --> 00:00:43.220
+independente do padrão arquitetural que você esteja utilizando,
+
+14
+00:00:43.380 --> 00:00:48.070
+é bem comum que a gente interaja com vários objetos.
+
+15
+00:00:48.430 --> 00:00:50.830
+Então a gente cria ali um pedido,
+
+16
+00:00:50.930 --> 00:00:57.310
+um item de pedido, enfim, nós precisamos atualizar o estoque, tudo dentro daquele...
+
+17
+00:00:58.230 --> 00:01:01.570
+E nós geralmente interagimos com repositórios.
+
+18
+00:01:01.690 --> 00:01:07.090
+Nós utilizamos os repositórios para persistir os nossos objetos.
+
+19
+00:01:07.290 --> 00:01:11.030
+Esses repositórios geralmente são criados em torno dos agregados. Então, às vezes,
+
+20
+00:01:11.030 --> 00:01:13.930
+nós vamos ter interação com diversos repositórios.
+
+21
+00:01:14.050 --> 00:01:16.950
+Mas nós queremos que essas interações,
+
+22
+00:01:16.950 --> 00:01:22.890
+que essas alterações que acontecem, sejam executadas dentro de uma única transação.
+
+23
+00:01:23.830 --> 00:01:25.670
+Porém, nós não queremos também que a
+
+24
+00:01:25.670 --> 00:01:31.460
+nossa camada de aplicação controle essas transações.
+
+25
+00:01:31.660 --> 00:01:36.440
+A nossa camada de aplicação não tem que se preocupar com regra de banco de dados,
+
+26
+00:01:36.560 --> 00:01:38.500
+com lógica de banco de dados e esse tipo de coisa.
+
+27
+00:01:38.680 --> 00:01:43.690
+Mas ela deseja que aquela operação seja executada de uma forma atômica,
+
+28
+00:01:43.690 --> 00:01:49.070
+de uma forma isolada, consistente, enfim, garantindo o ácido que nós já conhecemos.
+
+29
+00:01:50.980 --> 00:01:53.000
+Nesse caso, nós precisamos tomar alguns cuidados,
+
+30
+00:01:53.060 --> 00:01:55.960
+porque o nosso fluxo geralmente é esse. Nós temos um use case,
+
+31
+00:01:56.180 --> 00:01:59.620
+nós salvamos, por exemplo, um pedido em um repositório,
+
+32
+00:01:59.620 --> 00:02:02.560
+nós vamos aqui utilizar várias vezes esse exemplo de pedidos,
+
+33
+00:02:02.560 --> 00:02:08.060
+que é um exemplo bem conhecido. Então, nós salvamos ali um pedido no repositório,
+
+34
+00:02:08.060 --> 00:02:11.180
+e aqui eu estou considerando um banco de dados relacional,
+
+35
+00:02:11.340 --> 00:02:13.760
+e o nosso repositório faz a inserção em orders,
+
+36
+00:02:13.940 --> 00:02:17.120
+às vezes ele pode inserir também uma tabela de order.
+
+37
+00:02:17.810 --> 00:02:21.190
+Items ou alguma coisa assim do tipo. E depois ele comita.
+
+38
+00:02:21.550 --> 00:02:25.170
+Beleza. Nós temos aqui a operação sendo executada com sucesso.
+
+39
+00:02:25.190 --> 00:02:28.670
+Porém, nós queremos também que dentro dessa mesma
+
+40
+00:02:28.670 --> 00:02:32.010
+transação o nosso estoque seja atualizado.
+
+41
+00:02:32.130 --> 00:02:36.470
+Afinal de contas, eu tenho um novo pedido e eu preciso dar baixa aqui no estoque.
+
+42
+00:02:36.630 --> 00:02:40.850
+Então, o meu use case vai lá e chama o repositório de estoque.
+
+43
+00:02:41.740 --> 00:02:46.240
+Quando nós tentamos atualizar aqui o estoque, tentamos comitar,
+
+44
+00:02:46.300 --> 00:02:49.080
+então nós temos um problema. sei lá, aconteceu algum problema,
+
+45
+00:02:49.180 --> 00:02:53.420
+algum problema de rede, ou então nós tivemos ali um cenário de race condition,
+
+46
+00:02:53.700 --> 00:02:55.980
+tá? E aí nós vamos ter um erro.
+
+47
+00:02:56.580 --> 00:03:00.120
+O problema é que eu já persisti, eu já comitei aquele pedido.
+
+48
+00:03:00.220 --> 00:03:03.820
+Eu não deveria ter feito isso, né? Porque eu quero uma transação atômica.
+
+49
+00:03:03.880 --> 00:03:07.520
+Eu quero que ou tudo isso aconteça ou nada disso aconteça.
+
+50
+00:03:07.520 --> 00:03:11.980
+Afinal de contas eu quero manter ali a consistência das minhas informações.
+
+51
+00:03:13.140 --> 00:03:17.420
+Portanto, colocar o commit dentro dos repositórios não é uma boa ideia.
+
+52
+00:03:17.900 --> 00:03:22.060
+Porque o repositório não tem ideia do contexto transacional.
+
+53
+00:03:22.400 --> 00:03:28.880
+Então nós precisamos de alguma forma de que o use case consiga coordenar,
+
+54
+00:03:28.900 --> 00:03:33.860
+ele consiga pelo menos dizer quando inicia uma transação e quando finaliza.
+
+55
+00:03:33.900 --> 00:03:36.340
+Geralmente a transação se inicia logo no começo da
+
+56
+00:03:36.340 --> 00:03:40.680
+execução e finaliza ali no final da execução.
+
+57
+00:03:40.800 --> 00:03:44.700
+Porém, isso tem que ter um controle explícito da nossa parte.
+
+58
+00:03:45.130 --> 00:03:48.290
+E aí que entra esse padrão do Unit of Work.
+
+59
+00:03:48.570 --> 00:03:53.190
+Agora nós vamos criar aqui um wrapper em torno dos nossos repositórios.
+
+60
+00:03:53.290 --> 00:03:57.350
+Então o nosso use case continua interagindo com os repositórios,
+
+61
+00:03:57.410 --> 00:04:01.250
+porém, ele pode dizer para o Unit of Work o momento de comitar.
+
+62
+00:04:01.920 --> 00:04:05.640
+Tudo o que aconteceu, todas essas interações aqui com o repositório,
+
+63
+00:04:05.660 --> 00:04:07.960
+elas ficam salvas em memória,
+
+64
+00:04:07.960 --> 00:04:10.440
+elas não são enviadas imediatamente para...
+
+65
+00:04:10.790 --> 00:04:14.650
+o banco de dados, então os repositórios coordenam isso,
+
+66
+00:04:14.830 --> 00:04:16.870
+eles mantêm essas informações em memória,
+
+67
+00:04:16.930 --> 00:04:23.310
+e depois o nosso Unit of Work é responsável por disparar de fato aquelas alterações,
+
+68
+00:04:23.450 --> 00:04:25.650
+por começar a enviar os comandos SQL,
+
+69
+00:04:26.450 --> 00:04:29.130
+ou seja lá qual for o mecanismo de persistência,
+
+70
+00:04:29.250 --> 00:04:35.370
+e ao final ele faz o commit daquela transação. Então nós temos tudo o que aconteceu,
+
+71
+00:04:35.450 --> 00:04:39.390
+todas as mudanças em todos os agregados, agrupados ali,
+
+72
+00:04:39.820 --> 00:04:44.560
+em uma única transação, em uma única unidade de trabalho. E bom,
+
+73
+00:04:44.620 --> 00:04:48.180
+pode parecer simplesmente uma abstração para nós permitirmos a
+
+74
+00:04:48.180 --> 00:04:51.260
+camada de use case gerenciar a transação.
+
+75
+00:04:51.640 --> 00:04:55.720
+Porém, vai além disso. Até porque quando nós trabalhamos com DDD,
+
+76
+00:04:55.900 --> 00:05:00.840
+geralmente nós vamos ter um único agregado sendo alterado naquela transação.
+
+77
+00:05:00.960 --> 00:05:02.700
+Pelo menos essa daqui é a regra,
+
+78
+00:05:02.700 --> 00:05:04.620
+tá? Se nós lermos ali o livro do Von Vernon,
+
+79
+00:05:04.760 --> 00:05:09.190
+ele vai falar sobre isso. Nem sempre isso vai acontecer. Se nós tivermos, por exemplo,
+
+80
+00:05:09.210 --> 00:05:10.990
+uma restrição de infraestrutura,
+
+81
+00:05:10.990 --> 00:05:13.990
+onde nós não queremos processar aquilo de forma assíncrona,
+
+82
+00:05:13.990 --> 00:05:17.830
+porque nós não temos um mecanismo de mensageria,
+
+83
+00:05:17.910 --> 00:05:20.530
+pode ser que a gente faça isso de forma assíncrona.
+
+84
+00:05:20.590 --> 00:05:23.490
+Então, existem várias exceções. E aí,
+
+85
+00:05:23.550 --> 00:05:26.690
+ter um Unit of Work é praticamente obrigatório.
+
+86
+00:05:27.250 --> 00:05:32.090
+Porém, mesmo se nós seguirmos essa regra, a risca de alterar um único agregado,
+
+87
+00:05:32.130 --> 00:05:34.310
+porque se eu tenho uma única alteração aqui em Orders,
+
+88
+00:05:34.880 --> 00:05:37.200
+eu posso simplesmente comitar dentro de OrderRepository,
+
+89
+00:05:37.760 --> 00:05:43.340
+porque eu sei que eu não vou ferir aquela consistência transacional,
+
+90
+00:05:43.440 --> 00:05:45.400
+já que o meu agregado
+
+91
+00:05:45.400 --> 00:05:50.600
+delimita a minha fronteira transacional.
+
+92
+00:05:51.360 --> 00:05:55.680
+Porém, utilizando o Unit of Work,
+
+93
+00:05:55.900 --> 00:06:01.760
+eu posso também fazer algumas outras coisas interessantes. Eu posso primeiro...
+
+94
+00:06:02.810 --> 00:06:07.730
+centralizar ali alguma lógica de auditoria. Então, se eu precisar, por exemplo,
+
+95
+00:06:07.750 --> 00:06:11.750
+atualizar para todas as entidades alteradas,
+
+96
+00:06:11.770 --> 00:06:16.470
+eu quiser adicionar um campo de última data de atualização.
+
+97
+00:06:16.790 --> 00:06:18.630
+Eu posso fazer isso no Unit of Work.
+
+98
+00:06:18.770 --> 00:06:23.550
+Eu posso criar ali alguns logs, por exemplo. Ou então, mais interessante ainda,
+
+99
+00:06:23.690 --> 00:06:29.230
+eu posso controlar um seguinte aspecto, que é o de emissão de eventos. Então,
+
+100
+00:06:29.270 --> 00:06:34.250
+quando eu altero qualquer coisa no meu domínio, eu vou emitir eventos de domínio,
+
+101
+00:06:34.290 --> 00:06:37.990
+Geralmente eu emito eventos de domínio. Esses eventos de domínio,
+
+102
+00:06:38.010 --> 00:06:42.350
+muitas vezes eles precisam ser publicados num sistema de mensageria,
+
+103
+00:06:42.350 --> 00:06:43.590
+num Kafka, num RabbitMQ.
+
+104
+00:06:44.660 --> 00:06:46.440
+Bom, mas eu tenho o seguinte problema,
+
+105
+00:06:46.700 --> 00:06:52.220
+eu posso garantir ali a consistência da minha transação,
+
+106
+00:06:52.320 --> 00:06:54.280
+a atomicidade da minha transação no banco de dados,
+
+107
+00:06:54.420 --> 00:07:00.380
+porém como garantir que os eventos publicados serão de fato enviados para...
+
+108
+00:07:00.880 --> 00:07:05.200
+aquele sistema de mensageria. E se eu cometo a minha transação no banco de dados,
+
+109
+00:07:05.280 --> 00:07:10.040
+mas não consigo emitir os meus eventos por algum motivo, por um erro de rede,
+
+110
+00:07:10.160 --> 00:07:13.300
+às vezes o meu Kafka está indisponível naquele momento,
+
+111
+00:07:13.600 --> 00:07:17.120
+então eu vou ter informações persistidas no banco de dados,
+
+112
+00:07:17.280 --> 00:07:20.180
+porém eu vou ter eventos que não foram emitidos.
+
+113
+00:07:20.360 --> 00:07:24.360
+Então tem aí uma outra inconsistência que o Unit of Work,
+
+114
+00:07:24.400 --> 00:07:29.120
+a implementação correta do Unit of Work junto com um outro padrão vai nos ajudar.
+
+115
+00:07:29.580 --> 00:07:31.220
+A solucionar, tá? Então,
+
+116
+00:07:31.380 --> 00:07:33.320
+essa daqui é a lógica do Unit of Work,
+
+117
+00:07:33.400 --> 00:07:36.380
+mas é claro que nós vamos ver um exemplo prático disso.
+

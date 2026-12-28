@@ -23,4 +23,4 @@ modulo: "Marketing"
 11. [Performance em canais](fc14-m03-a11-performance-em-canais.md) — 05:22
 12. [First touch e last touch](fc14-m03-a12-first-touch-e-last-touch.md) — 07:51
 13. [Branding](fc14-m03-a13-branding.md) — 08:03
-14. [Considerações finais](fc14-m03-a14-consideracoes-finais.md) — 00:59 — **transcrição pendente**
+14. [Considerações finais](fc14-m03-a14-consideracoes-finais.md) — 00:59

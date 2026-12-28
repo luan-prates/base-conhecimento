@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Vamos falar nessa aula sobre o formato das mensagens no RabbitMQ.
+
+2
+00:00:05.240 --> 00:00:11.600
+O RabbitMQ não se importa com o formato da mensagem que você quer armazenar,
+
+3
+00:00:11.880 --> 00:00:15.540
+porque todas as mensagens são armazenadas de forma binária.
+
+4
+00:00:16.340 --> 00:00:22.220
+Então, você pode enviar um JSON, uma string ou qualquer outro formato.
+
+5
+00:00:22.600 --> 00:00:30.460
+Ele vai ser armazenado de forma binária. Por isso que no caso do Node.js é necessário passar um buffer from,
+
+6
+00:00:31.180 --> 00:00:37.460
+um conteúdo, que eu preciso pegar esse conteúdo e convertê-lo para bytes,
+
+7
+00:00:37.600 --> 00:00:39.960
+que depois ele vai armazenar em binário.
+
+8
+00:00:40.600 --> 00:00:44.840
+Aqui é um novo exemplo, esse 03 formato mensagens,
+
+9
+00:00:52.920 --> 00:01:07.000
+Aqui é um novo exemplo, esse 03 formato mensagens, em que agora nós temos uma fila de produtos e a mensagem que vai ser enviada pelo produtor é um JSON. No caso do TypeScript, ele não vai deixar passar essa mensagem, vai dar um erro de tipagem, exatamente porque esse formato de um objeto nativo do JavaScript não é compatível
+
+10
+00:01:07.720 --> 00:01:14.720
+com o que esse from aceita. Esse from aqui pode ser alguns tipos, mas essencialmente
+
+11
+00:01:14.840 --> 00:01:21.840
+ele tem que ser uma String. Então eu teria que fazer um JSONStringWrf aqui, ou melhor
+
+12
+00:01:28.820 --> 00:01:28.940
+um JSONStringWiFi aqui, ou melhor, aqui, para converter esse objeto para um string.
+
+13
+00:01:31.000 --> 00:01:31.760
+Então ele vai ser um JSON nativo.
+
+14
+00:01:34.540 --> 00:01:40.220
+Agora eu consigo publicar essa mensagem. Mas o RabbitMQ não se importa com esse string JSON.
+
+15
+00:01:40.780 --> 00:01:45.440
+Você pode armazenar qualquer coisa, ele não vai fazer nenhuma manipulação com
+
+16
+00:01:45.440 --> 00:01:53.240
+esse formato da mensagem. Do outro lado, nós temos o consumidor. Então a mensagem que
+
+17
+00:01:53.240 --> 00:02:06.820
+vai ser recebida aqui, que é desse tipo ConsumeMessage, nós conseguimos acessar o content que é um buffer então vou precisar converter
+
+18
+00:02:06.820 --> 00:02:08.600
+para um objeto
+
+19
+00:02:08.600 --> 00:02:10.880
+do JavaScript
+
+20
+00:02:10.880 --> 00:02:13.820
+eu terei que colocar aqui o objeto
+
+21
+00:02:13.820 --> 00:02:17.600
+fazendo um JSON parse passando o conteúdo
+
+22
+00:02:17.600 --> 00:02:18.960
+como string
+
+23
+00:02:18.960 --> 00:02:20.460
+estou convertendo
+
+24
+00:02:20.460 --> 00:02:22.040
+o buffer para string
+
+25
+00:02:22.040 --> 00:02:26.640
+depois faça a conversão e aqui eu posso passar o objeto.
+
+26
+00:02:28.720 --> 00:02:35.320
+Então, o produtor e o consumidor já podem ter um acordo de qual é o formato da mensagem
+
+27
+00:02:35.320 --> 00:02:38.180
+que vai ser transmitida de um lado para o outro.
+
+28
+00:02:38.180 --> 00:02:55.780
+Mas eu posso melhorar mais ainda essa comunicação passando aqui opções. Dentro dessas opções nós já temos o ContentType, ele já vai estar presente inclusive lá na interface do
+
+29
+00:02:55.780 --> 00:03:10.160
+ReptMQ, então eu posso colocar aqui application.json ou qualquer coisa que eu quiser. Também o ReptMQ não vai fazer a verificação disso. Se eu quiser colocar aqui o formato XPTO, ele não se importa. É você que define essa informação.
+
+30
+00:03:10.160 --> 00:03:27.680
+Então aqui em Consumer, nós conseguimos pegar essa informação também. Vamos pegar aqui de Message.Properties is the content type.
+
+31
+00:03:29.300 --> 00:03:35.780
+Inclusive esse objeto aqui, seria interessante, na verdade, fazer de novo o string.ify,
+
+32
+00:03:35.780 --> 00:03:42.100
+porque senão ele vai mostrar um object, object, e nós não vamos conseguir ver de fato aqui,
+
+33
+00:03:42.280 --> 00:03:46.700
+e já prova aqui, porque eu estou fazendo um JSON parse, ele iria dar um erro se não fosse um objeto.
+
+34
+00:03:47.640 --> 00:03:49.960
+Então aqui eu consigo ver o valor de fato.
+
+35
+00:03:50.580 --> 00:03:53.160
+Vamos fazer a publicação da mensagem e depois o consumo.
+
+36
+00:03:53.320 --> 00:04:00.340
+Então eu rodo o npx apontando para o arquivo do producer, ele vai produzir a mensagem.
+
+37
+00:04:00.340 --> 00:04:03.360
+E agora eu faço o consumer.
+
+38
+00:04:13.600 --> 00:04:14.400
+E agora eu faço o consumer. Está aqui a mensagem já formatada corretamente com o seu devido tipo, que é o ApplicationJson.
+
+39
+00:04:18.240 --> 00:04:19.000
+Então, estou fazendo uma troca de mensagens, eu posso fazer uma validação.
+
+40
+00:04:27.400 --> 00:04:28.760
+Além de verificar se a mensagem não é null, eu posso verificar se a mensagem tem um content type aceitável,
+
+41
+00:04:34.120 --> 00:04:42.520
+ou até se ela não tem, eu posso negar a mensagem, e aí tem outras providências a serem tomadas. Eu não vou falar sobre isso nesta aula, mas eu posso criar aqui um
+
+42
+00:04:42.520 --> 00:04:46.620
+diálogo de comunicação expressivo, mais complexo,
+
+43
+00:04:46.740 --> 00:04:50.600
+não simplesmente aceitando necessariamente a mensagem.
+
+44
+00:04:51.120 --> 00:04:52.700
+Agora, vamos fazer diferente.
+
+45
+00:04:52.700 --> 00:04:57.700
+Eu vou apenas publicar a mensagem sem consumi-la,
+
+46
+00:04:59.220 --> 00:05:01.940
+e nós vamos ver aqui na fila de products,
+
+47
+00:05:02.780 --> 00:05:06.120
+que terá uma mensagem disponível aqui em ready, total
+
+48
+00:05:06.120 --> 00:05:09.520
+de 1.
+
+49
+00:05:09.520 --> 00:05:15.600
+Ao fazer aqui o getMessage, nós vemos aqui que tem 39 bytes.
+
+50
+00:05:15.600 --> 00:05:33.200
+O WebTmq não está nem aí para o payload que você está armazenando. E aqui na parte de properties, nós temos o header content type com a application JSON.
+
+51
+00:05:33.200 --> 00:05:43.420
+Então a mensagem carrega todas essas informações.
+
+52
+00:05:44.000 --> 00:05:48.000
+essas informações. Na verdade, na parte de headers eu posso acrescentar outras
+
+53
+00:05:48.000 --> 00:05:52.000
+coisas também no momento que eu faço a publicação.
+
+54
+00:05:52.000 --> 00:05:56.000
+Eu tenho a parte de headers aqui e aí nós podemos adicionar
+
+55
+00:05:56.000 --> 00:06:00.000
+custom headers.
+

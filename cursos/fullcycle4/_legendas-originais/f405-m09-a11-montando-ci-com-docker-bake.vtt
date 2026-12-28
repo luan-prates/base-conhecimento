@@ -1,0 +1,118 @@
+WEBVTT
+
+1
+00:00:00.570 --> 00:00:15.930
+Nesta aula nós vamos refazer a esteira de CI utilizando o docker bake, ferramenta que nós abordamos lá no início do curso. Vai ser interessante ver essa diferença porque o docker bake é uma ferramenta que organiza várias perspectivas de
+
+2
+00:00:15.930 --> 00:00:37.000
+Builds das imagens, aqui nós vamos ter apenas a nossa aplicação, mas normalmente temos um back-end, um front-end, outras aplicações, tudo vai ficando aqui, ele se comporta como um Docker Compose para os builds. Então, teremos um target de produção e o DCI, que é o que necessitamos.
+
+3
+00:00:37.540 --> 00:00:59.160
+Se fizermos o docker bake padrão, ele vai apontar apenas para o prod. Inclusive, tem algumas informações que eu não tinha utilizado lá no início do curso que vai servir para que a gente aprenda mais essa ferramenta. Vamos olhar as opções do prod. Temos esse target docker metadata echo, que eu não vou falar agora.
+
+4
+00:00:59.330 --> 00:01:23.110
+faz de conta que você não viu, nem esse inherits aqui, mas o contexto tem que apontar para a pasta do projeto, que está em source.ci.nsgs.project, o dockerfile de produção e aqui temos uma informação nova que são as tags, eu posso passar uma lista de tags, mas tem uma variável que pode ser definida, eu posso definir várias variáveis para reusar os valores ou permitir
+
+5
+00:01:24.360 --> 00:01:49.350
+jogar um valor no lugar específico. Então, ela tem o valor default com o nome da imagem. E se eu não fizer nada, por padrão, ele vai fazer o build com o nome da imagem na tag latest. Então, é uma forma de lidarmos com isso. E tem o secret que nós já tínhamos visto. O GitHub token vai ser
+
+6
+00:01:51.150 --> 00:02:16.790
+setado, colocado como env. Nós vamos ver isso depois no arquivo de EMA do GitHub Action. Já no CI, é a mesma coisa, a única diferença é que o target é CI, ele vai apontar para o stage CI dentro do Dockerfile de produção. E aqui o ATAG é CI. Então, você pode reusar várias variáveis para organizar tudo que você tem.
+
+7
+00:02:19.330 --> 00:02:47.950
+O arquivo está definido na raiz da pasta CI, o dockerbake.hcl. Vamos ver o arquivo de YAML. Em grande parte, ele é idêntico ao que nós já tínhamos feito com o CI convencional. A parte do on não mudou nada, env também não, permissões também não, checkout, setup do buildx,
+
+8
+00:02:48.460 --> 00:03:14.800
+login com docker o que vai mudar de fato são os builds então aqui no build CI temos que passar o valor do token do GitHub como variável de ambiente vai ser passado somente nessa etapa então passa o seal secret pra cá pra que ele venha aqui nós vamos fazer o build com o CI
+
+9
+00:03:16.690 --> 00:03:39.020
+em files é necessário apontar o docker bake porque ele tenta procurar na pasta raiz que ele está sendo executado o docker bake.hcl mas nós não estamos com o projeto com esse arquivo na raiz então tem que apontar aqui na verdade dá para apontar mais de um arquivo se for necessário a opção do push load padrão não mudou
+
+10
+00:03:39.020 --> 00:04:08.970
+o targets é ci porque nós queremos apontar para essa target que vai fazer o build apenas do stage ci e aqui embaixo temos a principal diferença que é essa opção de set quando fazemos um docker bake help temos a opção aqui do menos menos set nós conseguimos fazer o override de qualquer valor que está dentro de um target então
+
+11
+00:04:09.580 --> 00:04:36.210
+Qualquer coisa, como contexto, dockerfile, tags, secret, eu posso fazer um override em linha de comando. Aqui nós temos o target, que começa com ci. Então eu estou dizendo, olha, o cache from vai vir do GitHub Action e o cache to vai pro GitHub Action no modo max.
+
+12
+00:04:36.760 --> 00:04:57.610
+Então nós definimos essa opção aqui. Não tem como definir um cache to ou from diretamente com as opções. E no caso da tag, estamos passando aqui a imagem como praxe, mas nem é necessário porque essa informação já está definida aqui. Eu só deixei
+
+13
+00:04:59.780 --> 00:05:26.260
+Aqui que é possível fazer isso, se eu tiver mais de uma imagem é só passar entre vírgulas depois ele faz a conversão. Então assim nós podemos fazer todas essas configurações. Na hora de fazer o build para a análise, push false, load true, aí o target já vai ser prod. O arquivo, eu já mudei a opção colocando um pipe que nós poderíamos colocar várias linhas.
+
+14
+00:05:27.390 --> 00:05:39.390
+isso aqui poderia ser apenas assim tá só pra lembrar que essa opção é possível e ela se torna mais legível aí tem a configuração agora de prod ela aponta para o target prod
+
+15
+00:05:39.790 --> 00:06:08.650
+Então, eu sobrescrevi o CACHE FROM e o CACHE TO. Poderíamos definir um valor padrão aqui? Sim. Mas, a princípio, não tem essa necessidade. Então, se define apenas na hora que você vai rodar o docker bake. Aí, no caso de tags, aí sim, vale a pena, é necessário fazer essa sobrescrita. Porque eu quero que seja o nome da imagem
+
+16
+00:06:08.650 --> 00:06:37.180
+mais aquele char que está definido lá no topo do arquivo. Aí, nós vamos ter aqui uma diferença significativa no build final e na assinatura. A princípio é que o env.cong.java está aqui a mesma coisa. Aqui o push. Na verdade essa informação aqui pode ser true. Porque sempre nós vamos fazer o push, o if já está aqui em cima.
+
+17
+00:06:38.870 --> 00:06:54.840
+Aí tem o push.dot.true, provenance.mode.max e o sbone. Tudo idêntico ao do outro. target.prod, aqui vem uma diferença. Estamos apontando para o arquivo do docker bake padrão.
+
+18
+00:06:57.500 --> 00:07:25.330
+E depois tem um command apontando para o output da StepMirror Porque algo que se torna difícil de fazer a integração com docker bake, é o bake action Porque na hora que você executa essa step com o mirror, ela vai ter os outputs Então ela vai nos dar output para tags e output para labels
+
+19
+00:07:26.660 --> 00:07:55.030
+As tags, elas vêm separadas por vírgula. Então, eu poderia sobrescrever, na verdade, a gente tá fazendo dessa forma. Mas quando recebemos labels, na verdade ela vai ser um objeto chave-valor. E se a gente fizer aqui um prod labels passando o output, o formato não vai ser compatível.
+
+20
+00:07:56.010 --> 00:08:18.220
+então o extract, na verdade acho que eu fiz alguma coisa, deixa eu tirar tudo que eu fiz dando esses avisos, então o extract docker metadata vai ter
+
+21
+00:08:19.160 --> 00:08:44.710
+um output com um baker file ele vai jogar numa pasta temporária ali do ambiente do CI, ele vai colocar a barra temp etc etc etc vai ter lá o bake, eu não lembro exatamente o caminho então aqui nós estamos apenas puxando esse arquivo então ele vai fazer o build com docker bake usando mais de um arquivo
+
+22
+00:08:45.110 --> 00:09:04.910
+e dentro desse docker bake terá um target de docker metadata action que terá tags e labels então por isso que nós estamos fazendo esse inherits, esse prod herda dele porque aí quando
+
+23
+00:09:06.530 --> 00:09:34.630
+vamos executar vai juntar os dois e eu tenho que colocar que está herdando desse vazio porque o do outro que vai conter o valor que vai vir aqui então é uma forma até eficaz de... as tags na verdade nem precisariam ser passadas se eu não quisesse, tá? aí aqui embaixo vai ter uma outra diferença que na hora que eu vou fazer a assinatura da imagem para pegar o digest
+
+24
+00:09:35.990 --> 00:10:05.810
+o build final com o bake action, ele não tem acesso ao digest de forma simples. Ele vai mostrar um outputs metadata com várias informações do build que aconteceu. E esse caminho aqui vai ser um JSON. Então, eu estou compilando esse JSON no objeto e aí vai ter o prod, que é o mesmo target que está aqui,
+
+25
+00:10:06.960 --> 00:10:32.930
+E aí vai ter a informação lá dentro, container image.digest Então, são essas diferenças, mas eu gosto bastante dessa abordagem Inclusive em alguns momentos eu acho até a leitura um pouco melhor Mas enfim, aí é uma opção a mais para que a gente possa trabalhar com as esteiras
+
+26
+00:10:33.690 --> 00:11:03.590
+Eu já tinha subido essa parte, então nós podemos ver aqui o primeiro build for CI usando o bake. Nós podemos ver o output aqui embaixo. Está vendo o metadata? Então, ele cria o CI, que é o target lá, com as informações. No caso, vai ter aqui embaixo o container image.digest.
+
+27
+00:11:05.110 --> 00:11:32.450
+que é uma key dentro do objeto. Então tem aqui o final. Com justamente aquela informação que eu tinha passado. Aí tem o digress que está sendo usado aqui. Mas aqui mais acima nós temos
+
+28
+00:11:33.860 --> 00:12:02.050
+Aqui o comando com os sets que foram colocados. Onde estão os nossos sets? Eles estão descritos aqui. Serve para que você veja os valores também, que é importante. E você pode acompanhar a definição aqui do Docker Bake também. Esse aqui é o JSON dela. É bom dar uma olhada para ver se tudo isso está ok. Mas é uma opção usando algo que nós
+
+29
+00:12:03.600 --> 00:12:28.830
+já vimos aqui no curso. Se você tem um projeto um pouco maior vale a pena você usar o docker bake porque isso vai te permitir construir as imagens facilmente sem errar as opções colocando esses detalhes dentro do próprio docker bake. Vários detalhes poderiam ser acrescentados aqui como plataforma e outras coisas necessárias também tirando essa complexidade do arquivo de CI.
+

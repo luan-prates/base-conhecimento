@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.540
+Pessoal, essa daqui é a aula mais importante da sessão, porque é a aula em que nós falaremos sobre o commit. E esse assunto é um assunto que traz certa confusão quando nós estamos começando a trabalhar com Kafka. Por isso, eu sugiro que você preste bastante atenção. Então vamos lá. Eu tenho aqui um produtor e um consumidor. Não alterei nada em relação aos produtores e consumidores que nós vimos na aula anterior. Somente o nome do tópico, tá? Agora eu tenho aqui um tópico que eu estou chamando de commit teste.
+
+2
+00:00:23.540 --> 00:00:41.050
+Esse tópico já foi criado, mas eu gostaria de excluí-lo, tá? Vamos excluir aqui. Eu vou voltar. Quando nós começarmos a produzir mensagens, o tópico será criado de forma automática, porém com uma única partição. Lembre-se disso, nós teremos uma única partição. Vamos executar agora o produtor, beleza.
+
+3
+00:00:41.530 --> 00:01:05.320
+Vamos executar também o consumidor, porém eu vou colocar duas instâncias desse consumidor. E aí você já sabe que como nós temos uma única partição, somente um desses consumidores ficará ativo. E no caso foi o nosso segundo consumidor, tá? Observe que o primeiro consumidor recebeu algumas mensagens. Depois que aconteceu o rebalance, a partição foi entregue aqui para o segundo consumidor. Então, inclusive,
+
+4
+00:01:05.320 --> 00:01:31.170
+Vou não interromper, vou limpar os logs desse carinha aqui, vou deixar ele do lado direito. E beleza. Agora, se eu interromper aqui, vai acontecer um rebalance. Depois de nós esperarmos aqui esse session timeout, o rebalance vai acontecer, o nosso novo consumidor aqui, que está ocioso, vai começar a receber as mensagens daquela partição. E ele precisa começar a receber aqui a partir da mensagem 66, tá?
+
+5
+00:01:31.170 --> 00:01:58.410
+porque a mensagem 65 já foi processada. Então, nós não queremos reprocessar mensagens. Acontece que, se nós observarmos aqui no log, nós começamos a receber aqui a partir da mensagem 58. Ou seja, houve uma duplicidade de processamento. Mensagens que já foram processadas foram entregues novamente aqui para esse novo consumidor e talvez essa não seja a ideia, tá? Nós não gostaríamos de processar mensagem em duplicidade.
+
+6
+00:01:58.660 --> 00:02:23.990
+Vamos entender o que aconteceu. Então, eu vou interromper aqui. Nós temos aqui a mensagem 58, mas deveríamos receber 66, só para nós lembrarmos. O problema que aconteceu é que nós temos um parâmetro aqui, que é o enableAutoCommit, que ele é igual a true. Por padrão, ele está habilitado. Nós temos um outro aqui também, que é o AutoCommitIntervalMilliseconds, que por padrão é 5.000.
+
+7
+00:02:23.990 --> 00:02:38.250
+Isso significa que o commit será feito de forma automática, nós não precisamos fazê-lo de forma explícita, porém isso vai acontecer a cada cinco segundos. Como nós interrompemos aqui a nossa aplicação, no meio da execução,
+
+8
+00:02:38.720 --> 00:03:06.530
+As mensagens processadas desde o último commit, que aconteceram nesse intervalo de cinco segundos aqui, no meio desse intervalo, essas mensagens não foram comitadas. Então, quando um novo consumidor assumir aquela partição, nós vamos ter um processamento duplicado. E isso sempre que nós estivermos trabalhando com esse autocommit habilitado, isso sempre vai acontecer, mesmo que você diminuir esse valor. Você pode colocar aqui um valor bem pequeno, mas...
+
+9
+00:03:06.530 --> 00:03:29.230
+não tem como nós impedirmos que um determinado processamento duplicado vá acontecer. Quanto maior esse intervalo, maior a chance de nós termos ali o reprocessamento de várias mensagens. Bom, nós podemos evitar isso, claro, colocando aqui igual a false, né, e nós não mexemos nesse auto-commit aqui, e nós conseguimos, depois do processamento da mensagem, fermar o commit.
+
+10
+00:03:29.230 --> 00:03:53.990
+Mas é claro que isso vai ter um impacto. Isso tem um custo, já que nós temos que enviar a mensagem para o Kafka dizendo que o offset já foi processado e o Kafka precisa persistir aquela informação em uma partição específica e voltar. Então, se nós fazemos isso para cada mensagem, nós vamos ter aqui um grande impacto no throughput da nossa aplicação. Por isso que não é comum nós comitarmos de forma
+
+11
+00:03:53.990 --> 00:04:19.840
+explícita, não seriam cenários bem específicos, tá? Agora, a informação de qual offset já foi processado para aquele consumer group é salvo aqui nesse tópico. É um tópico especial que o Kafka gerencia, um tópico interno, que é o consumer offsets, tá? E dessa forma, quando uma nova instância, um novo consumidor se junta a um grupo, ele pergunta para o Kafka, Kafka,
+
+12
+00:04:19.840 --> 00:04:46.740
+qual foi ou quais foram os últimos offsets processados para essas partições que eu recebi. O Kafka vai entregar para ele e ele começa a processar a partir daqueles offsets. Bom, então eu acho que já deu para entender, né, o porquê que nós reprocessamos aqui de forma duplicada. Porque esse carinha aqui está igual a true por padrão. Mas nós temos um consumer close. Quando esse consumer close aqui é chamado,
+
+13
+00:04:47.190 --> 00:05:11.310
+ele dispara um commit, ou seja, todos os offsets processados até aquele instante, eles são comitados. Ele também diz para o broker que ele está saindo, ou seja, um rebalance deve acontecer de forma imediata. Mas esse carinha aqui não foi chamado porque nós não entramos nesse final, já que nós interrompemos a execução da aplicação. Vamos ver o que acontece quando ele é chamado. Então deixa eu só fazer um ajuste aqui nessa aplicação da seguinte forma.
+
+14
+00:05:11.310 --> 00:05:40.520
+Nós vamos criar aqui um Cancellation Token Source. E nós vamos nos inscrever ao evento de Cancel Key Press, ou seja, cancelamento, quando nós cancelarmos a operação aqui no console. Quando isso acontecer, nós vamos emitir um Cancellation Request. Esse Cancel aqui, 4U, é só para que ele não interrompa a aplicação de forma imediata. Então, quando nós emitirmos esse Cancel, nós conseguimos capturar ele aqui, ó.
+
+15
+00:05:40.520 --> 00:06:09.930
+no nosso while. Então, nós vamos processar, na verdade, enquanto não há uma solicitação de cancelamento. E nós, inclusive, podemos passar esse mesmo token aqui para dentro do consume, porque esse consume pode demorar um pouquinho para nos retornar, já que às vezes o broker não tem mensagens, enfim... Esse consume pode demorar, então, quando nós emitimos aqui um cancelamento, o consume sai imediatamente. Na verdade, ele vai lançar aqui uma exceção. E essa exceção é a exceção de...
+
+16
+00:06:09.930 --> 00:06:34.110
+Operation cancelled exception. Nós podemos capturá-la e aqui nós vamos simplesmente colocar um break, tá? Esse break aqui vai fazer com que a gente saia do while e vai executar o filing. Então, nós vamos agora executar de novo o produtor. Vamos fazer o mesmo exemplo, tá? Executar o produtor. Executar agora duas instâncias de consumidores.
+
+17
+00:06:34.820 --> 00:06:45.010
+Beleza. Começamos aqui o processamento nessas duas instâncias. Nós vamos sair, então. Vamos sair aqui desse primeiro consumer.
+
+18
+00:06:45.100 --> 00:07:07.360
+Beleza? Fechando o consumidor. E observe que o rebalance aconteceu bem mais rápido, né? Porque nós não precisamos mais esperar esses dez segundos aqui de session timeout. Porque o próprio consumidor, de forma proativa, já disse que ele está saindo do consumo. Então o rebalance aconteceu muito mais rápido. Nós havíamos processado aqui até a mensagem 31.
+
+19
+00:07:07.360 --> 00:07:19.390
+E nós começamos a receber aqui a partir da mensagem 32. Então, observa que dessa forma aqui nós garantimos que a gente não vai duplicar, não vai processar a mensagem de forma duplicada.
+

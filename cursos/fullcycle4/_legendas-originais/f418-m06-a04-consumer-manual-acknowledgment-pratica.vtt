@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.980
+Nesta aula nós vamos ver o exemplo do manual Acknowledgement funcionando nesse 12-consumer-manual-ack.
+
+2
+00:00:08.420 --> 00:00:15.500
+Tem um arquivo de consumer que vai levantar um consumidor que vai ouvir dessa fila manual-ack-queue.
+
+3
+00:00:15.940 --> 00:00:19.160
+Então nós vamos ver esse manual-ack funcionando.
+
+4
+00:00:19.700 --> 00:00:21.900
+Aqui está o código do consumo.
+
+5
+00:00:22.500 --> 00:00:27.000
+Então eu já tenho algumas coisas que nós vamos discutindo durante a aula,
+
+6
+00:00:27.000 --> 00:00:37.000
+mas a primeira coisa que precisa ser feita para que esse manual ECHO funcione é colocar, no caso do Node.js, esse noech igual a false.
+
+7
+00:00:37.000 --> 00:00:48.660
+Em outras stacks, são outras configurações, às vezes vai ser um autoecho que você faz a desativação, mas é necessário fazer isso, senão o ReptMeQ vai fazer o auto-eq.
+
+8
+00:00:49.600 --> 00:00:53.140
+Quando esse consumidor pega essa mensagem,
+
+9
+00:00:54.360 --> 00:00:57.120
+nós temos que tomar um devido cuidado,
+
+10
+00:00:57.580 --> 00:01:02.840
+além de verificar se a mensagem está no formato que nós esperamos,
+
+11
+00:01:02.840 --> 00:01:07.220
+seja um JSON, seja ele no formato com os dados necessários.
+
+12
+00:01:07.760 --> 00:01:11.660
+Essa mensagem pode vir como nula.
+
+13
+00:01:12.980 --> 00:01:19.520
+Isso pode acontecer por erros de rede ou network do canal.
+
+14
+00:01:20.780 --> 00:01:30.740
+Então, é muito importante que nós verifiquemos se essa mensagem não é nu, além de verificar se ela está sem conteúdo aqui no caso.
+
+15
+00:01:30.840 --> 00:01:32.840
+Eu não estou esperando um JSON.
+
+16
+00:01:33.900 --> 00:01:37.520
+Então, vamos pensar nesse if aqui.
+
+17
+00:01:37.680 --> 00:01:41.500
+Esse if é justamente para poder pegar os casos que eu não consigo processar a mensagem.
+
+18
+00:01:41.500 --> 00:01:49.580
+Eu poderia colocar aqui também, depois de ver o conteúdo, alguma validação, se o conteúdo estivesse correto.
+
+19
+00:01:50.120 --> 00:01:56.880
+Então ele vai mostrar essa mensagem, mas eu não posso continuar fazendo o meu processamento, então eu tenho que retornar.
+
+20
+00:01:58.880 --> 00:02:03.880
+E aqui eu já posso tomar a minha primeira decisão de fazer o reject.
+
+21
+00:02:12.600 --> 00:02:27.500
+tomar a minha primeira decisão de fazer o reject. Então eu passo a mensagem e aí tem a opção, como eu falei na última aula, se eu quero que ela seja reposicionada na fila o recue ou não. Nesse caso aqui eu não quero que seja feita o recue dela. Ele vai dar um erro com o JavaScript porque ele vai falar assim, olha, essa mensagem aqui pode ser nula, né?
+
+22
+00:02:28.160 --> 00:02:30.780
+Então, o reject aqui não aceita nulo.
+
+23
+00:02:30.900 --> 00:02:39.460
+Então, eu vou passar aqui um message i, que somente se o message existir, que nós vamos fazer esse reject.
+
+24
+00:02:39.960 --> 00:02:40.260
+Ok.
+
+25
+00:02:41.160 --> 00:02:46.300
+Então, aqui embaixo vai mostrar a mensagem recebida se caso tiver conteúdo, passou daquele if ali.
+
+26
+00:02:47.240 --> 00:02:50.420
+E aqui eu vou analisar se o conteúdo é maior que 5.
+
+27
+00:02:50.420 --> 00:02:58.240
+Então o processamento falhou, algo que seria comum aqui para a gente poder simular um erro que seria reprocessado.
+
+28
+00:02:58.380 --> 00:03:01.760
+E vai acabar caindo nesse catch, mas eu não vou chegar nele aqui agora.
+
+29
+00:03:01.780 --> 00:03:02.900
+mas eu não vou chegar nele aqui agora.
+
+30
+00:03:06.500 --> 00:03:06.960
+Mas, se passou desse if e chegou aqui nesse console.log,
+
+31
+00:03:12.160 --> 00:03:12.300
+a ideia é informar ao App Team Queue que a mensagem foi consumida com sucesso.
+
+32
+00:03:15.640 --> 00:03:15.820
+Então, se faz esse hack passando a mensagem nos dois casos aqui,
+
+33
+00:03:20.860 --> 00:03:21.420
+ele vai acabar utilizando lá em fields, tem o delivery tag,
+
+34
+00:03:27.680 --> 00:03:28.400
+que é a informação do ID da mensagem para ele poder rejeitar ou para poder fazer o hack.
+
+35
+00:03:31.720 --> 00:03:36.740
+Ok. Vamos fazer um teste nisso aqui e eu acabei colocando um setTimeout apenas para fins didáticos
+
+36
+00:03:36.740 --> 00:03:41.000
+porque aí nós conseguimos ver a mensagem
+
+37
+00:03:41.000 --> 00:03:44.500
+chegando aqui no consumidor e ela vai demorar um pouquinho
+
+38
+00:03:44.500 --> 00:03:45.480
+para ser processada.
+
+39
+00:03:45.580 --> 00:03:47.120
+Isso é muito comum, na verdade.
+
+40
+00:03:47.860 --> 00:03:52.880
+Então, eu vou fazer aqui um npx node-mol
+
+41
+00:03:52.880 --> 00:03:59.520
+contando para o meu arquivo.
+
+42
+00:04:01.300 --> 00:04:01.820
+Pronto.
+
+43
+00:04:02.900 --> 00:04:08.060
+Aí ele vai falar que tem uma pasta que não está sendo utilizada. Pronto. Aí ele vai falar que tem uma pasta que não está sendo utilizada.
+
+44
+00:04:09.340 --> 00:04:09.660
+Pronto.
+
+45
+00:04:11.380 --> 00:04:14.120
+Então, meu consumidor está rodando lá e minha fila está aqui.
+
+46
+00:04:15.840 --> 00:04:20.100
+Então, se eu processar uma mensagem vazia,
+
+47
+00:04:20.160 --> 00:04:23.940
+vou chegar aqui em Publish Message e mandar aqui um Publish Message,
+
+48
+00:04:24.580 --> 00:04:26.380
+vamos voltar aqui para a fila.
+
+49
+00:04:27.160 --> 00:04:35.360
+Está vendo que ela está unnecd? Então ela vai demorar aqui com esse SetTimeout 10 segundos para ter algum resultado.
+
+50
+00:04:35.780 --> 00:04:42.580
+Depois vai ficar tudo zero porque ela vai ser rejeitada, nós vamos conseguir ver isso ali nos logs.
+
+51
+00:04:42.580 --> 00:04:43.520
+Nós vamos conseguir ver isso ali nos logs.
+
+52
+00:04:44.840 --> 00:04:46.380
+Então, olha só.
+
+53
+00:04:51.320 --> 00:04:53.320
+Recebemos a mensagem ignorada e não temos mais nenhuma mensagem na fila.
+
+54
+00:04:59.700 --> 00:05:08.160
+Nós sabemos que ela foi rejeitada justamente por conta do reject e ela não é reposicionada novamente. Nós podemos querer essa funcionalidade de colocar novamente na fila.
+
+55
+00:05:09.060 --> 00:05:13.780
+Então, se eu passar agora um conteúdo que é menor que 5,
+
+56
+00:05:18.880 --> 00:05:23.140
+também nós vamos ter o mesmo resultado, mas agora eu quero mostrar aqui a minha tela.
+
+57
+00:05:23.160 --> 00:05:28.920
+o mesmo resultado, mas agora eu quero mostrar aqui a minha tela.
+
+58
+00:05:29.820 --> 00:05:34.200
+Olha lá, ela apareceu Received1 e Processing, então significa
+
+59
+00:05:34.200 --> 00:05:37.800
+que ela veio aqui e tem o ACK. Aqui no
+
+60
+00:05:37.800 --> 00:05:41.480
+ReptMQ nós vamos ver que agora a mensagem
+
+61
+00:05:41.480 --> 00:05:47.240
+foi descartada. Então é assim que a gente faz essa confirmação manual.
+
+62
+00:05:47.460 --> 00:05:55.620
+Então lembrando mais uma vez, que enquanto eu não fizer uma confirmação, uma vez que o ECK automático está desativado,
+
+63
+00:05:56.320 --> 00:06:01.720
+de nenhuma forma nós teremos perca dessa mensagem.
+
+64
+00:06:01.820 --> 00:06:06.400
+Ela vai ser entregue aqui quantas vezes forem necessárias.
+
+65
+00:06:06.400 --> 00:06:12.720
+Mas aqui que está o ponto agora de quando acontece um erro que nós estamos considerando
+
+66
+00:06:12.720 --> 00:06:21.900
+naquelas duas categorias de erros, nós temos os erros não reprocessáveis e os erros
+
+67
+00:06:21.900 --> 00:06:25.000
+reprocessáveis.
+
+68
+00:06:28.180 --> 00:06:32.860
+Podemos ter qualquer coisa acontecendo aqui na aplicação.
+
+69
+00:06:33.480 --> 00:06:35.860
+Isso é, vamos dizer, inexorável.
+
+70
+00:06:36.520 --> 00:06:38.380
+Então, como que eu vou lidar com isso?
+
+71
+00:06:39.220 --> 00:06:49.940
+E é muito importante o significado da operação, justamente porque depois nós temos estatísticas no ReptMQ.
+
+72
+00:06:49.940 --> 00:06:58.200
+É separado as mensagens que são rejeitadas das que são confirmadas.
+
+73
+00:07:02.020 --> 00:07:06.300
+Isso pode ser muito importante para entender o que está acontecendo no ReptMQ.
+
+74
+00:07:06.940 --> 00:07:11.220
+Então, aqui no caso de uma mensagem que poderia ser reprocessada,
+
+75
+00:07:11.220 --> 00:07:12.300
+o que eu poderia fazer?
+
+76
+00:07:12.560 --> 00:07:19.980
+O channel, reject, passando a mensagem, e aqui vai como true.
+
+77
+00:07:21.480 --> 00:07:28.440
+Então, agora, vamos publicar uma mensagem que seja maior que 5.
+
+78
+00:07:29.820 --> 00:07:33.280
+Então eu vou chegar aqui e vou colocar 6.
+
+79
+00:07:34.840 --> 00:07:40.360
+Ele vai demorar lá os 10 segundos porque aí nós vamos conseguir ver o que vai acontecer.
+
+80
+00:07:43.180 --> 00:07:45.480
+Ele vai passar os 10 segundos.
+
+81
+00:07:45.480 --> 00:07:48.480
+Falhou.
+
+82
+00:07:48.480 --> 00:07:55.280
+Então, nós rejeitamos, mas ela vai voltar para a fila.
+
+83
+00:07:55.280 --> 00:08:00.620
+Vamos ver que ela vai continuar sendo reprocessada.
+
+84
+00:08:00.620 --> 00:08:22.180
+Até mesmo se nós comentarmos o setTimeout, vai ter um efeito de loop infinito, isso é muito comum, se você não passou isso com o AppChemQ, ainda você não está mexendo com a ferramenta, isso é muito comum, porque quando eu estou rejeitando, a mensagem logo volta, às vezes pode ter um pequeno delay, ela pode cair em outro consumidor se eu estiver rodando mais de um consumidor.
+
+85
+00:08:22.180 --> 00:08:24.380
+rodando mais de um consumidor.
+
+86
+00:08:27.660 --> 00:08:28.000
+Então, eu poderia deixar esse reject aqui,
+
+87
+00:08:32.080 --> 00:08:36.780
+mas o que seria mais adequado, isso é uma visão de significado,
+
+88
+00:08:36.920 --> 00:08:40.580
+é usar o neg, o negative ek,
+
+89
+00:08:41.040 --> 00:08:44.480
+que é a extensão do reject, mas ele permite três parâmetros,
+
+90
+00:08:44.640 --> 00:08:45.840
+ao invés de somente dois.
+
+91
+00:08:46.480 --> 00:08:52.540
+Tem esse up to all, que também está presente aqui no eck, mas ele não é obrigatório.
+
+92
+00:08:53.280 --> 00:08:59.120
+Ele significa que eu posso fazer um eck ou esse negativo em eck em bloco.
+
+93
+00:09:00.020 --> 00:09:09.540
+Vamos supor que o meu consumidor vai lendo mensagens e não tem essa confirmação. Então, se eu fizer aqui um true, ou aqui também,
+
+94
+00:09:10.100 --> 00:09:12.400
+então eu posso fazer um ACK naquele conjunto,
+
+95
+00:09:13.220 --> 00:09:15.840
+ou fazer um negative ACK naquele conjunto,
+
+96
+00:09:18.080 --> 00:09:20.960
+tornando mais efetivo em situações mais extremas,
+
+97
+00:09:21.060 --> 00:09:23.800
+que eu queira mais performance.
+
+98
+00:09:24.500 --> 00:09:31.360
+Não é o momento da gente falar sobre isso aqui. Mas eu não quero esse Option, então eu vou colocar False e aqui eu vou colocar um True.
+
+99
+00:09:31.360 --> 00:09:47.920
+Então isso aqui equivale a fazer um Channel, Reject, Message, True. Mas a questão é o significado da operação. Eu estou dizendo aqui que eu estou fazendo esse negativo eec
+
+100
+00:09:47.920 --> 00:09:51.740
+que a recomendação é para esses erros
+
+101
+00:09:51.740 --> 00:09:55.700
+reprocessáveis, depois quando eu posso colher métricas do
+
+102
+00:09:55.700 --> 00:09:59.460
+reptime queue, então tem a separação, não, que eu estou rejeitando mesmo
+
+103
+00:09:59.460 --> 00:10:03.640
+mensagem que eu não consigo processar e aqui eu estou
+
+104
+00:10:03.640 --> 00:10:05.000
+negando porque eu estou negando,
+
+105
+00:10:09.300 --> 00:10:17.900
+porque eu estou querendo que isso seja reposicionado. Estou dizendo aqui a questão de significado do negar.
+
+106
+00:10:19.020 --> 00:10:26.240
+Então, eles são a mesma coisa, mas essa separação te ajuda depois a segmentar isso melhor. No final das contas
+
+107
+00:10:26.240 --> 00:10:27.500
+isso aqui não vai ter diferença nenhuma
+
+108
+00:10:27.500 --> 00:10:30.260
+no momento que eu salvei aqui ele vai continuar
+
+109
+00:10:30.260 --> 00:10:32.140
+reprocessando, não é assim que a gente faz
+
+110
+00:10:32.140 --> 00:10:34.280
+reprocessamento
+
+111
+00:10:34.280 --> 00:10:36.340
+é claro que
+
+112
+00:10:36.340 --> 00:10:38.260
+tem estratégias, eu poderia
+
+113
+00:10:38.260 --> 00:10:40.400
+colocar, tem um sleep aqui com o próprio
+
+114
+00:10:40.400 --> 00:10:42.140
+javascript para poder demorar
+
+115
+00:10:42.140 --> 00:10:43.700
+que ele faça
+
+116
+00:10:43.700 --> 00:10:46.180
+esse neck
+
+117
+00:10:46.180 --> 00:10:48.000
+que eu poderia colocar, mas aí
+
+118
+00:10:48.000 --> 00:10:50.240
+eu estou tornando o consumidor mais lento.
+
+119
+00:10:51.020 --> 00:10:52.160
+Aí quando acontece
+
+120
+00:10:52.160 --> 00:10:53.960
+o quê? Ele vai demorar 5 segundos para poder
+
+121
+00:10:53.960 --> 00:10:55.600
+pegar outra mensagem, pode ser a mesma
+
+122
+00:10:55.600 --> 00:10:57.420
+novamente, mas
+
+123
+00:10:57.420 --> 00:10:59.520
+em erros reprocessáveis
+
+124
+00:10:59.520 --> 00:11:01.960
+alguma hora tende a dar certo.
+
+125
+00:11:02.320 --> 00:11:03.760
+Claro que tudo tem que ter um limite.
+
+126
+00:11:03.900 --> 00:11:07.380
+Se o meu banco de dados estiver fora por muito tempo, por exemplo,
+
+127
+00:11:07.620 --> 00:11:12.860
+ou um serviço externo que eu me comunico estiver fora por uma hora,
+
+128
+00:11:13.680 --> 00:11:17.820
+vou ficar reprocessando essa mensagem várias vezes durante a hora?
+
+129
+00:11:17.920 --> 00:11:21.740
+Não, tem que ter uma estratégia para poder fazer esse reprocessamento.
+
+130
+00:11:21.840 --> 00:11:25.460
+Mas aqui é só para que a gente entenda o uso desses três caras.
+
+131
+00:11:26.660 --> 00:11:32.780
+Mas se você quiser usar o reject para todos os casos, não tem problema nenhum.
+
+132
+00:11:33.460 --> 00:11:40.220
+A questão é que nós temos essa variedade, isso pode nos ajudar nas métricas ali do ReptMQ.
+
+133
+00:11:40.220 --> 00:11:46.480
+É isso, mas às vezes você não está interessado em fazer essa segmentação ou não faz sentido,
+
+134
+00:11:46.600 --> 00:11:49.060
+você tem que analisar de fato o contexto que você está.
+

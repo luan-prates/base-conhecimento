@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.660
+Bom, pessoal, vamos dar mais um exemplo para cada vez ficar mais claro quando esse princípio é quebrado.
+
+2
+00:00:08.020 --> 00:00:12.440
+Então, vamos imaginar que eu tenho uma classe de processamento de pagamento.
+
+3
+00:00:13.060 --> 00:00:30.040
+Então, basicamente, você passa o valor do pagamento e existe uma restrição para a gente fazer o processamento do pagamento. Que o valor que a gente está passando não pode ser menor ou igual a zero.
+
+4
+00:00:30.500 --> 00:00:35.420
+Se for menor ou igual a zero, o valor do pagamento aqui tem que ser positivo e acabou.
+
+5
+00:00:35.940 --> 00:00:36.280
+Beleza?
+
+6
+00:00:36.660 --> 00:00:39.680
+Caso contrário, o pagamento aqui aconteceu.
+
+7
+00:00:40.240 --> 00:00:40.700
+Maravilha?
+
+8
+00:00:41.080 --> 00:00:48.280
+Agora que eu tenho o meu processador de pagamento, uma função aqui, uma classe que faz processamento de pagamento,
+
+9
+00:00:48.680 --> 00:00:57.880
+vamos imaginar agora que eu vou estender esse Payment Processor numa outra classe que é de pagamento com cartão de crédito.
+
+10
+00:00:58.480 --> 00:01:05.700
+Então agora eu tenho aqui o pagamento por cartão de crédito estendendo o payment processor
+
+11
+00:01:05.700 --> 00:01:07.440
+então o que vai acontecer?
+
+12
+00:01:08.200 --> 00:01:09.420
+eu vou aqui
+
+13
+00:01:09.420 --> 00:01:11.960
+process payment e aqui eu fiz
+
+14
+00:01:11.960 --> 00:01:12.680
+um outro if
+
+15
+00:01:12.680 --> 00:01:16.020
+se o amount for maior aqui que
+
+16
+00:01:16.020 --> 00:01:18.060
+10 mil, por exemplo, eu vou
+
+17
+00:01:18.060 --> 00:01:20.220
+retornar um erro falando que o limite
+
+18
+00:01:20.220 --> 00:01:22.060
+de pagamento no
+
+19
+00:01:22.060 --> 00:01:23.140
+cartão foi excedido
+
+20
+00:01:23.140 --> 00:01:27.780
+se você perceber, eu adicionei mais uma restrição.
+
+21
+00:01:29.160 --> 00:01:35.660
+E isso aqui está fazendo eu quebrar o princípio da substituição de Liskov.
+
+22
+00:01:35.800 --> 00:01:36.180
+Por quê?
+
+23
+00:01:36.820 --> 00:01:38.060
+Porque o que acontece é o seguinte,
+
+24
+00:01:38.060 --> 00:01:44.100
+eu tenho essa minha função que ela vai utilizar, fazer o pagamento.
+
+25
+00:01:44.680 --> 00:01:46.280
+Então eu tenho aqui, handle payment. E eu vou passar um process fazer o pagamento. Tá? Então eu tenho aqui handlePayment.
+
+26
+00:01:46.560 --> 00:01:49.520
+E eu vou passar um processador de pagamento e o valor.
+
+27
+00:01:50.180 --> 00:01:54.000
+E aí ele vai dar um console.log e vai dar aqui, ó, processar pagamento.
+
+28
+00:01:54.520 --> 00:01:56.060
+O que que vai acontecer aqui?
+
+29
+00:01:56.540 --> 00:02:00.100
+Se eu tenho o meu processador de pagamento padrão, né,
+
+30
+00:02:00.380 --> 00:02:02.500
+que tem essa restrição de menor ou igual a zero,
+
+31
+00:02:03.060 --> 00:02:04.040
+o que que vai acontecer?
+
+32
+00:02:04.640 --> 00:02:07.220
+Ele vai botar e vai funcionar.
+
+33
+00:02:07.320 --> 00:02:10.280
+O pagamento de 20 mil aqui foi processado.
+
+34
+00:02:11.200 --> 00:02:14.760
+Quando eu coloco o meu cartão para processar 20 mil,
+
+35
+00:02:14.760 --> 00:02:17.040
+eu tenho um erro que eu não esperava,
+
+36
+00:02:17.420 --> 00:02:19.600
+que é o limite de pagamento no cartão excedido.
+
+37
+00:02:20.200 --> 00:02:21.720
+O meu random payment,
+
+38
+00:02:22.360 --> 00:02:25.480
+ele sempre vai esperar, nesse caso,
+
+39
+00:02:25.980 --> 00:02:29.960
+que um pagamento seja processado independente do valor,
+
+40
+00:02:30.420 --> 00:02:32.400
+desde que o valor seja positivo.
+
+41
+00:02:33.060 --> 00:02:39.040
+Porque o meu random payment está preocupado aqui com essa classe.
+
+42
+00:02:39.040 --> 00:02:46.500
+Ele vai tratar erros, restrições, baseados nessa classe.
+
+43
+00:02:47.680 --> 00:02:52.020
+Se eu passar o cartão de crédito no lugar,
+
+44
+00:02:53.360 --> 00:02:55.260
+essa minha função random payment,
+
+45
+00:02:55.820 --> 00:03:01.100
+ela não está preparada para essa exceção.
+
+46
+00:03:01.740 --> 00:03:05.900
+E aí vai quebrar o comportamento desse meu random payment.
+
+47
+00:03:06.560 --> 00:03:10.660
+Então, o que seria o ideal aqui no meu processador de pagamento?
+
+48
+00:03:11.220 --> 00:03:14.680
+Eu realizar o meu pagamento sem nenhuma outra restrição.
+
+49
+00:03:15.600 --> 00:03:18.620
+E coloco o pagamento para ser realizado e acabou.
+
+50
+00:03:19.440 --> 00:03:26.220
+Coloquei restrição, vai quebrar o comportamento da minha classe principal, né?
+
+51
+00:03:26.720 --> 00:03:28.320
+Ou seja, vai fazer com que
+
+52
+00:03:28.320 --> 00:03:30.300
+esse meu random payment, ele caia
+
+53
+00:03:30.300 --> 00:03:32.260
+numa situação onde ele
+
+54
+00:03:32.260 --> 00:03:34.060
+fala, do que que tá vindo esse erro
+
+55
+00:03:34.060 --> 00:03:35.940
+de cartão excedido?
+
+56
+00:03:36.040 --> 00:03:38.140
+Eu nunca nem ouvi falar que esse
+
+57
+00:03:38.140 --> 00:03:40.380
+tipo de exception existia. Vou imaginar
+
+58
+00:03:40.380 --> 00:03:41.760
+que essa meu random payment,
+
+59
+00:03:42.100 --> 00:03:44.040
+ele tem algumas constantes aqui,
+
+60
+00:03:44.520 --> 00:03:46.040
+né? de, sabe
+
+61
+00:03:46.040 --> 00:03:48.080
+aquelas constantes que você coloca maiúscula
+
+62
+00:03:48.080 --> 00:03:49.720
+tipo, é, error
+
+63
+00:03:49.720 --> 00:03:52.000
+menor que zero
+
+64
+00:03:52.000 --> 00:03:53.380
+sabe, que você coloca error
+
+65
+00:03:53.380 --> 00:03:55.100
+error message
+
+66
+00:03:55.100 --> 00:03:58.060
+então, a mesma coisa
+
+67
+00:03:58.060 --> 00:03:59.940
+é o que acontece
+
+68
+00:03:59.940 --> 00:04:01.900
+aqui, essa classe, ela só
+
+69
+00:04:01.900 --> 00:04:04.040
+está, essa função ou classe, tanto faz
+
+70
+00:04:04.040 --> 00:04:06.020
+ela só está preparada pra ou classe, tanto faz, ela só está preparada
+
+71
+00:04:06.020 --> 00:04:08.080
+para lidar com esse tipo
+
+72
+00:04:08.080 --> 00:04:08.640
+de exception.
+
+73
+00:04:10.080 --> 00:04:11.540
+E nesse caso, né,
+
+74
+00:04:11.740 --> 00:04:14.260
+mais especificamente, ela está
+
+75
+00:04:14.260 --> 00:04:16.260
+preparada para sempre
+
+76
+00:04:16.260 --> 00:04:18.140
+conseguir fazer o pagamento, inclusive.
+
+77
+00:04:19.720 --> 00:04:19.880
+Tá?
+
+78
+00:04:20.280 --> 00:04:21.900
+Ela está preparada para conseguir
+
+79
+00:04:21.900 --> 00:04:23.280
+fazer o pagamento, inclusive.
+
+80
+00:04:24.100 --> 00:04:27.640
+Agora, se o pagamento não deu certo ou não foi aprovado,
+
+81
+00:04:28.000 --> 00:04:28.680
+não tem problema.
+
+82
+00:04:28.880 --> 00:04:31.040
+Eu posso até dar um return aqui
+
+83
+00:04:31.040 --> 00:04:34.180
+falando que o pagamento não foi aprovado
+
+84
+00:04:34.180 --> 00:04:35.440
+ou qualquer coisa desse tipo.
+
+85
+00:04:36.380 --> 00:04:40.800
+Desde que não faça com que esse cara que quebre.
+
+86
+00:04:41.200 --> 00:04:42.700
+Então, a grande questão é aqui.
+
+87
+00:04:42.700 --> 00:04:46.140
+Se você perceber especificamente nessas duas classes,
+
+88
+00:04:46.680 --> 00:04:47.880
+esse Process Payment
+
+89
+00:04:47.880 --> 00:04:50.040
+ele só fez uma coisa, adicionou
+
+90
+00:04:50.040 --> 00:04:51.780
+uma nova restrição e aí
+
+91
+00:04:51.780 --> 00:04:54.040
+executou o processo de
+
+92
+00:04:54.040 --> 00:04:55.920
+fazer o pagamento. Então ele adicionou
+
+93
+00:04:55.920 --> 00:04:57.620
+uma restrição e depois
+
+94
+00:04:57.620 --> 00:04:59.960
+reexecutou esse Process Payment do
+
+95
+00:04:59.960 --> 00:05:01.940
+pai. Então, colocou uma
+
+96
+00:05:01.940 --> 00:05:03.900
+restrição a mais. Esse cara não
+
+97
+00:05:03.900 --> 00:05:06.040
+tinha a mínima ideia que pode
+
+98
+00:05:06.040 --> 00:05:07.920
+existir essa restrição, porque ele
+
+99
+00:05:07.920 --> 00:05:10.080
+só tá preocupado com o pai,
+
+100
+00:05:10.620 --> 00:05:12.380
+então a gente quebrou o comportamento
+
+101
+00:05:12.380 --> 00:05:13.580
+e a gente tá quebrando
+
+102
+00:05:13.580 --> 00:05:15.140
+o...
+
+103
+00:05:15.140 --> 00:05:17.860
+o LSP.
+
+104
+00:05:18.380 --> 00:05:19.880
+Quando que esse camarada
+
+105
+00:05:19.880 --> 00:05:21.920
+não quebraria o pagamento?
+
+106
+00:05:22.400 --> 00:05:23.980
+Quando, por exemplo, se eu fizesse
+
+107
+00:05:23.980 --> 00:05:24.920
+algo do tipo,
+
+108
+00:05:25.620 --> 00:05:27.580
+eu desse um return,
+
+109
+00:05:28.280 --> 00:05:28.760
+eu assim, ó,
+
+110
+00:05:29.140 --> 00:05:33.640
+pagamento processado via cartão de crédito.
+
+111
+00:05:34.080 --> 00:05:34.340
+Pronto.
+
+112
+00:05:34.660 --> 00:05:36.440
+Aqui eu não estou quebrando o comportamento.
+
+113
+00:05:36.800 --> 00:05:39.300
+Eu tenho que o pagamento foi processado.
+
+114
+00:05:39.580 --> 00:05:41.300
+A única coisa é que mudou o formato.
+
+115
+00:05:41.640 --> 00:05:42.860
+Logo, em tese aqui,
+
+116
+00:05:42.860 --> 00:05:44.680
+que a gente está trabalhando tudo com string,
+
+117
+00:05:46.080 --> 00:05:47.180
+mas em tese aqui, que a gente está trabalhando tudo com string, mas em tese aqui o pagamento
+
+118
+00:05:47.180 --> 00:05:50.120
+ele foi processado, logo
+
+119
+00:05:50.120 --> 00:05:51.980
+eu não tenho
+
+120
+00:05:51.980 --> 00:05:54.140
+o problema aqui de fazer
+
+121
+00:05:54.140 --> 00:05:56.140
+com que esse handle payment quebre
+
+122
+00:05:56.140 --> 00:05:58.160
+porque mesmo eu passando o credit card
+
+123
+00:05:58.160 --> 00:06:00.240
+ele vai conseguir processar o pagamento
+
+124
+00:06:00.240 --> 00:06:02.060
+e vai falar apenas que veio de um
+
+125
+00:06:02.060 --> 00:06:03.880
+cartão de crédito, caso contrário
+
+126
+00:06:03.880 --> 00:06:06.180
+eu não tenho nenhum problema, agora quando eu
+
+127
+00:06:06.180 --> 00:06:07.500
+adiciono restrição
+
+128
+00:06:07.500 --> 00:06:09.560
+é impossível
+
+129
+00:06:09.560 --> 00:06:12.140
+esse camarada aqui saber
+
+130
+00:06:12.140 --> 00:06:14.140
+que existe esse tipo de restrição
+
+131
+00:06:14.140 --> 00:06:16.400
+porque ele só tá olhando
+
+132
+00:06:16.400 --> 00:06:17.980
+pra minha classe pai
+
+133
+00:06:17.980 --> 00:06:19.840
+e uma vez que isso acontece
+
+134
+00:06:19.840 --> 00:06:22.320
+ele pode ter um comportamento
+
+135
+00:06:22.320 --> 00:06:23.700
+inesperado, então
+
+136
+00:06:23.700 --> 00:06:25.200
+mais um exemplo aqui
+
+137
+00:06:25.200 --> 00:06:27.500
+do LSP sendo quebrado
+
+138
+00:06:27.500 --> 00:06:28.960
+pra você ver, fechou?
+
+139
+00:06:29.220 --> 00:06:30.320
+então vamos nessa, vamos seguir
+

@@ -72,3 +72,14 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Criando gates de qualidade no CI](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a26-criando-gates-de-qualidade-no-ci.md) — Arquitetura na Era da IA, 09:30, 10 menções
 
 Mais 22 aulas: use a busca.
+
+## Full Cycle 4.0 — 6 aulas
+
+**Comece por estas:**
+
+- [Testes automatizados e motivações](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a02-testes-automatizados-e-motivacoes.md) — TDD - Test Driven Development, 07:03, 7 menções
+- [Testes automatizados de isolamento](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a05-testes-automatizados-de-isolamento.md) — Arquitetura Multitenant, 09:11, 2 menções
+- [Apresentando as modificações do projeto](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m05-mutation-test/f411-m05-a04-apresentando-as-modificacoes-do-projeto.md) — Testes avançados: Padrões, tipos e ferramentas, 07:59, 9 menções
+- [Tipos de testes](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a04-tipos-de-testes.md) — TDD - Test Driven Development, 20:17, 15 menções
+- [O que são testes de regressão](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 08:02, 5 menções
+- [Exemplo prático 1](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m09-teste-de-concorrencia/f411-m09-a02-exemplo-pratico-1.md) — Testes avançados: Padrões, tipos e ferramentas, 17:24, 6 menções

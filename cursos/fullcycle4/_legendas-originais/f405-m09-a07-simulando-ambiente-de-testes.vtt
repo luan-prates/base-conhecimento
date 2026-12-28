@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:17.530
+Nesta aula, nós vamos criar um ambiente simulado para testes na esteira de CI. Depois de já termos feito um build para o CI, agora vamos levantar todos os containers necessários para poder realizar os testes. Então, serão duas etapas separadas.
+
+2
+00:00:18.320 --> 00:00:40.360
+O runTest nós vamos apenas colocar um echo. Você vai rodar os testes pertinentes da sua aplicação, enfim, para poder avaliar tudo o que seja necessário. Nosso foco está em como organizar esses containers para poder garantir que de fato eles subiram e estão saudáveis.
+
+3
+00:00:42.670 --> 00:01:11.990
+Eu já tinha mostrado um Docker Compose de CI que está presente aqui na raiz da aplicação do NestJS Project. Vamos ter dois containers para poder simular, um banco de dados e a própria aplicação NestJS. Essa aplicação NestJS, como eu já tinha mencionado, vai tentar pegar a imagem com a tag CI que já foi gerada pelo build for CI.
+
+4
+00:01:13.300 --> 00:01:38.130
+Então, como está declarado aqui, ele já vai pegar essa imagem e não vai fazer o build, mas é muito comum que a gente queira testar local, levantar todo esse ambiente e não temos a imagem ainda. Aqui no build, se ele não encontra a imagem, ele acaba usando o build e montando a imagem, usando o Dockerfile de produção e o Target CI.
+
+5
+00:01:39.780 --> 00:01:54.510
+Ótimo. Também nós temos aqui as configurações de deploy com limitação de CPU e memória. Isso aqui é muito importante. Nós devemos sempre entender que ambiente de container é ambiente limitado.
+
+6
+00:01:55.320 --> 00:02:11.890
+Então já use isso em desenvolvimento, use no CI, porque essa limitação já vai apontar possíveis problemas de utilização de recursos de forma demasiada. Também já temos as restrições de segurança com...
+
+7
+00:02:11.890 --> 00:02:33.710
+o CapabilityDropAll usando aquele princípio do mínimo privilégio e o SecureOps com o NewPrivilegesTrue. Então aqui nós capamos totalmente o container de qualquer tipo de privilégio. Ele só vai rodar o servidor web lá e não vai fazer mais nada. Também podemos ter um health check para ele.
+
+8
+00:02:34.270 --> 00:03:01.790
+caso o comando que está no CI seja um comando que vai levantar um servidor. Nesse caso, estou rodando contain o menos f barra derba nu apenas para garantir que o container esteja de pé. Porque eu quero deixar a aplicação livre para poder rodar a minha bateria de teste. Se eu rodar aqui um node dist index.js, isso pode atrapalhar os meus testes. Isso aqui serve para o caso dessa aplicação.
+
+9
+00:03:01.790 --> 00:03:16.410
+Eu não quero isso. Mas pode ser que você vai rodar o comando para valer da sua aplicação e depois rodar a sua bateria de testes. Então vale a pena colocar um health check fazendo um curl apontando para o endereço
+
+10
+00:03:16.810 --> 00:03:46.090
+Isso aqui faria com que se esse barra health não retornasse alguma coisa válida aqui com 200, por exemplo, ele vai retornar um exit 1, demonstrando um erro ali no GitHub Action, quebrando o CI. Eu fiz também essa configuração de health check para o banco de dados. Coloquei limitação também de memória e de CPU. Então, aqui ele vai rodar o pgIsReady.
+
+11
+00:03:46.430 --> 00:04:13.660
+vendo se ele está OK no intervalo, no máximo de cinco tentativas, e o meu container principal precisa que esse banco esteja funcionando. Então, ele tem um depends on com condition service health, não é um depends on comum. Então, organize muito bem esse ambiente para que você tenha essa confiança que os seus containers estão rodando. Então, com isso aqui, vamos para o ci.yml
+
+12
+00:04:16.090 --> 00:04:38.840
+Nós vamos criar um up containers com a instrução run. Rodando um docker com pose-f, apontando para o caminho do arquivo, fazendo um up. Agora, se eu uso o up dessa forma, ele vai travar o terminal.
+
+13
+00:04:41.250 --> 00:05:00.980
+como nós fazemos localmente. Temos que passar a opção "-d", mas a opção "-d", que significa o Detach, ela vai liberar o terminal, mas não temos certeza se os containers estão rodando, se eles estão saudáveis. Então, isso é um problema, porque como eu vou garantir? Ou eu uso uma próxima etapa,
+
+14
+00:05:02.430 --> 00:05:31.300
+para poder fazer um wait ou rodar algum comando para ver se esses contents estão ok, ou tenho que arrumar alguma alternativa aqui. O Docker Compose Up permite trabalhar com duas opções de wait e elas precisam que você coloque o modo detect ativo. Então, eu posso passar apenas o menos menos wait. Ele fica esperando os serviços ficarem
+
+15
+00:05:32.270 --> 00:05:57.430
+running ou healthy ou com o timeout, o waitTimeout passando o número de segundos que vai esperar se passar aquele número de segundos ele vai retornar um erro que seria o caso mais adequado aqui. Então vamos colocar um timeout de 10 segundos, enfim, isso você vai
+
+16
+00:05:59.100 --> 00:06:26.540
+configurar de acordo com o seu projeto. Cada Docker Compose pode demorar um pouco. Logo em seguida, temos os testes. Aqui, vamos rodar apenas um echo de Running Tests. Não importa quais testes estejam sendo executados. Mas se eu estou executando os testes, significa que os containers subiram corretamente.
+
+17
+00:06:27.940 --> 00:06:53.300
+Então, vamos... Eu fiz alguma modificação no dockerfile? Deve ter adicionado algum comentário ou algo assim. Deixa eu descartar. O que foi feito? Pronto, pra depois não termos nenhuma surpresa.
+
+18
+00:06:59.510 --> 00:07:21.800
+Vamos publicar. Aqui eu preciso fazer aquele recurso técnico, que não é o gambiarra com "-f", por conta do meu histórico de commits. E vamos avaliar aqui mais uma vez. Agora vai ser muito rápido também, porque temos o cache no build for CI.
+
+19
+00:07:28.540 --> 00:07:44.850
+Então ele vai lançar uma série de caches Cache, cache, cache, já tá pronto O que mais demora é exportar o cache de volta Que é o que ele tá fazendo E também fazer o load
+
+20
+00:07:49.390 --> 00:08:13.460
+Ele tá carregando os layers, exportou pro GitHub o Action Cache. Agora vai subir os containers. Tem que baixar o Postgres. Então aqui ele vai mostrando, o container tá sendo criado e tal. Ok. Então aqui já subiu e estamos rodando os nossos testes.
+
+21
+00:08:18.860 --> 00:08:44.300
+Podemos fazer uma prova dos 9 aqui no CI. Se a gente não colocar o password do Postgres, eu acredito que ele vai achear. Que ele vai exigir pelo menos um password. Pronto.
+
+22
+00:08:48.560 --> 00:09:14.580
+E o objetivo do CI é justamente isso, ter um CI eficiente que a gente possa rodar no menor tempo possível, 58 segundos apenas. Tudo bem que nós não temos muitas coisas, mas ele está otimizado, utilizando as melhores práticas. Já está no Build for CI, já exportando a imagem.
+
+23
+00:09:24.040 --> 00:09:50.250
+Agora ele vai subir os containers. Vai pegar o Postgres. Vamos ver se ele vai lançar um erro. Pronto. Aqui ele já
+
+24
+00:09:54.200 --> 00:10:17.290
+Não conseguiu subir o pós, agora sim aconteceu a falha. Não precisou nem esperar os dez segundos. A ideia é justamente essa. Então aqui eu vou voltar exatamente como estava. E depois eu faço o commit.
+
+25
+00:10:17.860 --> 00:10:31.340
+Não significa que rodar os testes precisa ser apenas uma etapa, pode ser várias. Você pode rodar uma camada de testes mais rápida, depois ir rodando outras mais lentas, porque se as mais rápidas derem erro
+
+26
+00:10:32.840 --> 00:10:50.500
+você já tem um feedback mais rápido. Enfim, aí já seriam boas práticas de integração contínua que nós não vamos focar aqui. A questão justamente é preparar esse ambiente que nós fizemos aqui, permitindo avaliar se a aplicação está OK rodando uma bateria de testes.
+

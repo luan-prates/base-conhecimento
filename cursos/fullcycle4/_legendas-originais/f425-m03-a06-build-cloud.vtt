@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.860
+Bom, vamos lá. Avançando aqui no nosso treinamento,
+
+2
+00:00:02.880 --> 00:00:07.020
+agora a gente já construiu a nossa pipeline, a gente já fez o build,
+
+3
+00:00:07.180 --> 00:00:09.660
+a gente viu como ela roda lá na nossa pipeline,
+
+4
+00:00:09.840 --> 00:00:14.340
+a gente viu a gente publicando essa imagem lá no nosso Docker Hub,
+
+5
+00:00:14.420 --> 00:00:16.680
+e agora a gente vai falar aqui de mais um
+
+6
+00:00:16.680 --> 00:00:19.700
+recurso que a gente vai utilizar aqui nesse treinamento,
+
+7
+00:00:19.840 --> 00:00:23.260
+que é o Docker Build Cloud. E o que é esse Docker Build Cloud?
+
+8
+00:00:23.460 --> 00:00:26.520
+É um builder remoto gerenciado pela Docker.
+
+9
+00:00:27.180 --> 00:00:28.900
+Lá, quando a gente fez na nossa pipeline,
+
+10
+00:00:29.240 --> 00:00:33.960
+a gente executou o build dentro do GitHub Actions. Então, a gente vai lá,
+
+11
+00:00:34.040 --> 00:00:36.140
+instanciar o nosso runner,
+
+12
+00:00:36.530 --> 00:00:42.570
+executar o nosso runner e o build é construído ali dentro do nosso runner.
+
+13
+00:00:44.100 --> 00:00:47.000
+E o que acontece nesses contextos, né?
+
+14
+00:00:47.580 --> 00:00:51.420
+Lembra que a gente colocou lá uns parâmetros sobre cache?
+
+15
+00:00:52.100 --> 00:00:56.440
+A gente até pode utilizar o cache ali, mas quando a gente cria...
+
+16
+00:00:56.710 --> 00:01:00.110
+Aquele cache, quando morre aquela esteira,
+
+17
+00:01:00.110 --> 00:01:03.030
+quando ela é finalizada, o cache também morre.
+
+18
+00:01:03.090 --> 00:01:08.030
+Porque a máquina que ele criou, ela acaba sendo desligada.
+
+19
+00:01:08.030 --> 00:01:13.590
+Aquela máquina virtual que é criada para executar a nossa esteira. E o que acontece?
+
+20
+00:01:14.250 --> 00:01:17.450
+Bom, e quando a gente trabalha com times muito grandes,
+
+21
+00:01:17.630 --> 00:01:22.470
+onde a gente faz muito build da mesma aplicação várias vezes durante o dia,
+
+22
+00:01:22.570 --> 00:01:24.530
+isso acaba ficando um pouco...
+
+23
+00:01:25.270 --> 00:01:29.650
+a gente acaba tendo retrabalho dentro da nossa pipeline quando a gente precisa fazer
+
+24
+00:01:29.650 --> 00:01:34.190
+um build de uma nova funcionalidade ou de um código novo que está subindo lá. Bom,
+
+25
+00:01:34.290 --> 00:01:38.670
+então a ideia aqui é que o build vai sair da nossa máquina,
+
+26
+00:01:38.750 --> 00:01:41.630
+do nosso runner, e vai rodar na nuvem da Docker,
+
+27
+00:01:41.830 --> 00:01:45.530
+onde ele vai poder reaproveitar também o cache.
+
+28
+00:01:45.810 --> 00:01:50.630
+Ou seja, a gente não está mudando nada
+
+29
+00:01:51.320 --> 00:01:53.980
+da nossa pipeline aqui, as etapas,
+
+30
+00:01:53.980 --> 00:01:57.580
+mas a gente está mudando o local onde a execução do build acontece.
+
+31
+00:01:58.540 --> 00:02:00.600
+Aqui a gente tem um desenho no slide,
+
+32
+00:02:00.680 --> 00:02:04.360
+onde a gente tem o nosso runner, CI, ou a nossa máquina local,
+
+33
+00:02:04.600 --> 00:02:09.560
+a gente vai enviar esse build para o cloud, e do build para o cloud,
+
+34
+00:02:09.760 --> 00:02:13.940
+ele vai enviar a imagem lá para o nosso Docker Hub. Então,
+
+35
+00:02:13.980 --> 00:02:16.960
+a gente vai mudar o lugar onde o nosso build está acontecendo.
+
+36
+00:02:17.380 --> 00:02:19.640
+Bom, e como que funciona esse build cloud?
+
+37
+00:02:20.300 --> 00:02:22.220
+Na verdade, é mais simples do que parece.
+
+38
+00:02:22.580 --> 00:02:26.820
+Porque o processo não é diferente do que a gente já está executando.
+
+39
+00:02:26.880 --> 00:02:31.860
+A gente já está executando o comando docker build e build.
+
+40
+00:02:32.200 --> 00:02:38.870
+Que ele utiliza o BuildKit da Docker para fazer o build das nossas imagens.
+
+41
+00:02:38.990 --> 00:02:44.410
+O que a gente vai mudar agora é o local de onde acontece esse build.
+
+42
+00:02:45.520 --> 00:02:49.140
+E aí o que ele vai fazer? Ele executa lá no ambiente.
+
+43
+00:02:50.060 --> 00:02:53.740
+E ele também garante a criptografia desses dados,
+
+44
+00:02:53.900 --> 00:02:58.560
+porque a gente poderia fazer o build lá remoto e depois
+
+45
+00:02:58.560 --> 00:03:03.300
+enviar de novo o resultado desse build para a nossa máquina.
+
+46
+00:03:03.740 --> 00:03:07.460
+Isso é um bom exemplo de quando acontece localmente.
+
+47
+00:03:07.560 --> 00:03:10.820
+Se a gente quiser executar isso localmente, a gente pode enviar,
+
+48
+00:03:10.820 --> 00:03:16.800
+usar o BuildKit, que já vem junto com o pacote do Docker.
+
+49
+00:03:16.960 --> 00:03:21.680
+A gente pode enviar para a cloud, ele executa, gera a imagem,
+
+50
+00:03:22.000 --> 00:03:24.080
+depois ele baixa para a nossa máquina de novo.
+
+51
+00:03:24.200 --> 00:03:27.820
+E esse processo entre o envio dos dados e o
+
+52
+00:03:27.820 --> 00:03:30.600
+download dos dados é feito de maneira criptografada.
+
+53
+00:03:30.760 --> 00:03:33.880
+Quando a gente tem um time com múltiplos desenvolvedores,
+
+54
+00:03:33.900 --> 00:03:37.060
+a gente tem esse benefício de compartilhar o build.
+
+55
+00:03:37.220 --> 00:03:39.800
+Ou seja, quando a gente gera a nossa imagem,
+
+56
+00:03:39.900 --> 00:03:44.540
+e ela já passou por algumas etapas lá, criou algumas camadas,
+
+57
+00:03:44.980 --> 00:03:48.660
+que não precisam ser recriadas porque não houveram modificações,
+
+58
+00:03:48.720 --> 00:03:50.740
+a gente pode reaproveitar isso.
+
+59
+00:03:50.820 --> 00:03:56.680
+E aí a gente acelera o processo do nosso build. Então torna ele mais rápido,
+
+60
+00:03:56.860 --> 00:04:02.640
+mais compartilhado, e aí a gente consegue economizar tempo e recurso.
+
+61
+00:04:02.740 --> 00:04:06.560
+Bom, e dentre os principais benefícios que a gente tem em um build com o Cloud,
+
+62
+00:04:06.660 --> 00:04:08.000
+a gente tem a velocidade.
+
+63
+00:04:08.700 --> 00:04:12.560
+porque a gente tem as máquinas lá mais rápidas, máquinas dedicadas para isso.
+
+64
+00:04:12.640 --> 00:04:15.340
+A gente tem o que a gente chama de cache quente,
+
+65
+00:04:15.360 --> 00:04:19.020
+que é o cache lá que vai poder sempre ser reutilizado
+
+66
+00:04:19.020 --> 00:04:22.380
+para quem está mexendo com aquela imagem que a gente está criando.
+
+67
+00:04:22.560 --> 00:04:25.160
+A gente também tem uma consistência também,
+
+68
+00:04:25.240 --> 00:04:28.560
+então a gente pode ter desenvolvedores que trabalham em
+
+69
+00:04:28.560 --> 00:04:33.620
+um MacBook que tem uma arquitetura do chip M1,
+
+70
+00:04:33.780 --> 00:04:35.320
+outros com chip Intel.
+
+71
+00:04:35.880 --> 00:04:38.560
+E aí a gente vai garantir que sempre a imagem vai
+
+72
+00:04:38.560 --> 00:04:43.680
+estar sendo executada no mesmo ambiente e também gerando o mesmo pacote,
+
+73
+00:04:43.680 --> 00:04:46.700
+a mesma imagem para todos os desenvolvedores.
+
+74
+00:04:46.820 --> 00:04:51.220
+Aí tem o cache compartilhado que a gente já comentou. Então se alguém foi lá,
+
+75
+00:04:51.260 --> 00:04:54.380
+um colega ou a própria esteira já criou aquele build,
+
+76
+00:04:54.540 --> 00:04:57.760
+já fez alguma etapa que a gente pode reutilizar.
+
+77
+00:04:58.410 --> 00:05:00.030
+Esse é um cache compartilhado.
+
+78
+00:05:00.470 --> 00:05:03.430
+Diferente do que acontece só quando a gente faz na nossa esteira.
+
+79
+00:05:03.510 --> 00:05:05.350
+Quando a gente faz na nossa esteira,
+
+80
+00:05:05.370 --> 00:05:08.650
+o runner que é inicializado durante a execução do pipeline,
+
+81
+00:05:08.990 --> 00:05:13.350
+ele é finalizado e acaba morrendo no final do nosso processo.
+
+82
+00:05:13.550 --> 00:05:15.430
+Ou seja, ele limpa todo o cache,
+
+83
+00:05:15.510 --> 00:05:19.310
+limpa tudo aquilo que ele utilizou de recurso para
+
+84
+00:05:19.310 --> 00:05:22.290
+ficar disponível para as próximas pessoas utilizarem,
+
+85
+00:05:22.310 --> 00:05:26.210
+para os próximos runners. E também aqui é um multi...
+
+86
+00:05:26.760 --> 00:05:30.480
+ele é multi -plataforma, multi -arquitetura nativo. Ou seja,
+
+87
+00:05:30.580 --> 00:05:32.860
+isso aqui é útil quando a gente tem um cluster de
+
+88
+00:05:32.860 --> 00:05:36.540
+deploy diferente da nossa arquitetura da máquina de build.
+
+89
+00:05:36.680 --> 00:05:39.060
+Ou seja, a gente pode utilizar um MacBook,
+
+90
+00:05:39.360 --> 00:05:45.960
+um Linux, um Windows, e no servidor ele vai manter a arquitetura do build. Ou seja,
+
+91
+00:05:45.960 --> 00:05:51.620
+a gente pode deixar a mesma arquitetura de build para o nosso servidor de deploy.
+
+92
+00:05:51.820 --> 00:05:54.300
+E agora entendendo essas partes práticas,
+
+93
+00:05:55.910 --> 00:05:57.370
+os benefícios, como funciona,
+
+94
+00:05:57.610 --> 00:06:02.530
+a gente vai lá na nossa pipeline e vai atualizar para enviar
+
+95
+00:06:02.530 --> 00:06:08.290
+esses dados de build para o nosso servidor cloud lá do Docker.
+

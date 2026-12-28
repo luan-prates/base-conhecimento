@@ -1,0 +1,1806 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:04.290
+Vamos falar de um contexto um pouquinho diferente aqui
+
+2
+00:00:04.290 --> 00:00:05.830
+das outras vulnerabilidades que a gente viu,
+
+3
+00:00:05.970 --> 00:00:10.050
+mas que é igualmente ou até pior, mais perigoso.
+
+4
+00:00:11.750 --> 00:00:15.810
+A vulnerabilidade que a gente vai ver agora é o Server Side Request Forgery.
+
+5
+00:00:16.530 --> 00:00:19.570
+Basicamente, é a aplicação receber uma
+
+6
+00:00:19.570 --> 00:00:26.370
+URL ali na aplicação que é inesperada. Então,
+
+7
+00:00:26.450 --> 00:00:29.370
+é falsificação de uma requisição para a API.
+
+8
+00:00:29.870 --> 00:00:33.450
+Esse problema pode ser bem complicado. Ele é um pouco diferente,
+
+9
+00:00:33.630 --> 00:00:37.550
+como eu comentei, porque a aplicação, a API em si, não é o alvo.
+
+10
+00:00:37.610 --> 00:00:40.170
+Ela pode ser usada para chegar em outro
+
+11
+00:00:40.170 --> 00:00:44.670
+alvo ou ser usada para falsificar algumas requests.
+
+12
+00:00:45.510 --> 00:00:48.070
+Basicamente, o problema acontece o seguinte.
+
+13
+00:00:48.890 --> 00:00:55.410
+Hoje em dia... a gente tem vários contextos em que as APIs buscam as aplicações,
+
+14
+00:00:55.590 --> 00:00:59.510
+elas buscam informações em outros lugares, em outros destinos. Então,
+
+15
+00:00:59.550 --> 00:01:04.670
+até como está no exemplo aqui, conecta no webhook, faz uma integração SSO,
+
+16
+00:01:04.690 --> 00:01:09.230
+o single sign-on, o login único, para poder autenticar o usuário.
+
+17
+00:01:10.770 --> 00:01:14.870
+É comum que as aplicações vão em outros destinos, vão em outros lugares,
+
+18
+00:01:15.090 --> 00:01:20.790
+seja interno na rede da empresa ou seja externo em algum provedor de serviço,
+
+19
+00:01:20.830 --> 00:01:22.170
+buscar algumas informações.
+
+20
+00:01:22.450 --> 00:01:24.050
+E é nesse momento que o atacante pode se
+
+21
+00:01:24.050 --> 00:01:29.530
+abusar dessa funcionalidade e colocar
+
+22
+00:01:29.530 --> 00:01:32.410
+algumas requisições desnecessárias e inesperadas.
+
+23
+00:01:33.530 --> 00:01:36.890
+Vamos dar um exemplo aqui, uma analogia mais simples.
+
+24
+00:01:37.830 --> 00:01:43.850
+A API, a aplicação em si, ela é aceita e ela é confiável para a rede interna.
+
+25
+00:01:44.090 --> 00:01:45.190
+A gente vai aí ver,
+
+26
+00:01:45.230 --> 00:01:48.930
+mas no futuro que não deveria, mas ela é. Então,
+
+27
+00:01:49.010 --> 00:01:53.390
+às vezes ela está indo no destinatário buscar uma imagem de perfil,
+
+28
+00:01:53.430 --> 00:01:56.090
+ela está indo buscar um PDF que tem que ser processado,
+
+29
+00:01:56.090 --> 00:02:02.970
+que tem que ser mostrado para o cliente, mas nessa falsificação de requisição,
+
+30
+00:02:03.010 --> 00:02:08.570
+o atacante manda um destinatário que não é ao que ele deveria ir,
+
+31
+00:02:08.910 --> 00:02:12.630
+ao que a aplicação deveria buscar, e ele vai buscar outra coisa.
+
+32
+00:02:13.090 --> 00:02:18.130
+Aqui no exemplo, a gente tem aqui os mais perigosos, tecnologias como o Kubernetes,
+
+33
+00:02:18.310 --> 00:02:22.970
+Docker e os provedores de cloud. São rotas extremamente conhecidas,
+
+34
+00:02:22.970 --> 00:02:25.370
+que os atacantes com certeza também vão conhecer,
+
+35
+00:02:25.570 --> 00:02:31.290
+e se a sua aplicação não tratar direito essas requests, esses redirecionamentos,
+
+36
+00:02:31.530 --> 00:02:36.950
+você pode fazer com que a sua API se torne quase que um proxy reverso.
+
+37
+00:02:37.330 --> 00:02:41.510
+Quase que como uma VPN para o próprio usuário, para o atacante.
+
+38
+00:02:41.670 --> 00:02:46.130
+Para que ele caia na sua API e ele comece a fazer requisições com base nela.
+
+39
+00:02:46.230 --> 00:02:48.210
+Então ele pode chamar informações.
+
+40
+00:02:51.230 --> 00:02:56.830
+Ao invés dele pedir o PDF ou o extrato, ele pode pedir...
+
+41
+00:02:57.930 --> 00:03:00.050
+as informações sensíveis da sua aplicação,
+
+42
+00:03:00.270 --> 00:03:06.970
+ele pode pedir um relatório dos seus containers Docker, por exemplo.
+
+43
+00:03:07.790 --> 00:03:12.490
+Enfim, aqui o grande problema é não tratar esse tipo
+
+44
+00:03:12.490 --> 00:03:16.910
+de requisição que vai buscar alguma coisa em outro lugar, em outro destino.
+
+45
+00:03:17.940 --> 00:03:20.080
+Vamos ver como a gente pode se defender delas.
+
+46
+00:03:21.320 --> 00:03:25.920
+É muito importante fazer o isolamento da aplicação.
+
+47
+00:03:26.720 --> 00:03:31.780
+Não confiar que tudo que vai vir para a sua aplicação é o que ela deveria fazer. Então,
+
+48
+00:03:31.840 --> 00:03:34.020
+fazer o isolamento dentro da rede,
+
+49
+00:03:34.240 --> 00:03:38.460
+evitar que a aplicação consiga acessar destinos que ela não precisa.
+
+50
+00:03:38.780 --> 00:03:41.620
+Então, por exemplo, se ela não vai acessar,
+
+51
+00:03:41.620 --> 00:03:45.200
+A aplicação não precisa conseguir chegar
+
+52
+00:03:45.200 --> 00:03:50.440
+nos seus conteúdos de administração do Kubernetes,
+
+53
+00:03:50.700 --> 00:03:53.420
+por exemplo. Você não pode fazer, a API não pode chegar lá.
+
+54
+00:03:53.990 --> 00:03:56.910
+Ela não precisa chegar lá. Então, faça aqui o isolamento.
+
+55
+00:03:57.290 --> 00:04:02.590
+Se você estiver falando de algum recurso de Cloud Provider, por exemplo, na AWS,
+
+56
+00:04:02.850 --> 00:04:05.590
+você pode usar Security Groups para que somente a API
+
+57
+00:04:05.590 --> 00:04:09.530
+saia ou a aplicação saia para portas previamente aprovadas.
+
+58
+00:04:10.270 --> 00:04:13.670
+Quando a gente fala de envio...
+
+59
+00:04:15.100 --> 00:04:19.980
+Coleta de informações em outros provedores de serviço, por exemplo,
+
+60
+00:04:20.000 --> 00:04:24.440
+Google, você vai buscar lá a autenticação do cliente,
+
+61
+00:04:24.440 --> 00:04:26.560
+do usuário. Lá no Google, no Facebook,
+
+62
+00:04:26.960 --> 00:04:29.080
+você pode limitar que a aplicação só
+
+63
+00:04:29.080 --> 00:04:31.660
+consiga sair para domínios previamente aprovados,
+
+64
+00:04:31.740 --> 00:04:34.760
+o google.com, o facebook.com e assim por diante.
+
+65
+00:04:35.180 --> 00:04:37.940
+É super importante validar os esquemas das URLs,
+
+66
+00:04:38.220 --> 00:04:41.120
+então permitir somente o HTTPS e as portas,
+
+67
+00:04:41.140 --> 00:04:44.480
+não deixar mais nada vir nessas requisições.
+
+68
+00:04:45.000 --> 00:04:47.040
+É importante ver também o tipo de mídia,
+
+69
+00:04:47.100 --> 00:04:49.940
+se a sua aplicação só vai devolver para o usuário.
+
+70
+00:04:50.500 --> 00:04:54.940
+Imagens, você limita para que seja só imagens, só extensões de imagem.
+
+71
+00:04:55.140 --> 00:04:56.720
+Você limita para que não seja um PDF,
+
+72
+00:04:57.180 --> 00:05:00.580
+para que não seja um arquivo de texto. Isso ajuda bastante também.
+
+73
+00:05:01.580 --> 00:05:05.000
+Desabilite redirecionamentos HTTP, que são métodos inseguros.
+
+74
+00:05:05.020 --> 00:05:06.480
+E assim a sua aplicação não vai
+
+75
+00:05:06.480 --> 00:05:12.480
+sair da sua infraestrutura usando métodos inseguros.
+
+76
+00:05:14.250 --> 00:05:20.730
+Utilize os analisadores, os parsers de URL, para validar que o que está chegando,
+
+77
+00:05:20.790 --> 00:05:24.330
+as informações que estão chegando nas suas URLs são consistentes
+
+78
+00:05:24.330 --> 00:05:26.290
+e fazem sentido com as suas regras de negócio.
+
+79
+00:05:28.050 --> 00:05:33.190
+Valide e sanitize todos os dados de entrada fornecidos pelos clientes. Então,
+
+80
+00:05:33.190 --> 00:05:35.210
+tente colocar ali algum nível de
+
+81
+00:05:35.210 --> 00:05:40.290
+validação para evitar caracteres específicos de script,
+
+82
+00:05:40.550 --> 00:05:44.070
+caracteres específicos de redirecionamento.
+
+83
+00:05:44.590 --> 00:05:46.550
+Então isso é importante também. E não envie,
+
+84
+00:05:46.730 --> 00:05:50.570
+não devolva respostas brutas para o cliente.
+
+85
+00:05:50.570 --> 00:05:53.390
+Não devolva informações sem tratamento para o cliente.
+
+86
+00:05:53.410 --> 00:05:57.930
+Porque isso pode expor informações indevidas que podem mostrar caminhos dentro
+
+87
+00:05:57.930 --> 00:06:01.030
+da sua aplicação onde o atacante pode começar a tentar buscar informações.
+
+88
+00:06:01.710 --> 00:06:05.350
+É super importante se proteger desse tipo de vulnerabilidade.
+
+89
+00:06:06.030 --> 00:06:10.630
+Além de afetar a sua aplicação e os seus dados sensíveis internos,
+
+90
+00:06:10.630 --> 00:06:14.280
+a sua aplicação pode se tornar ali... algo como um zumbi,
+
+91
+00:06:14.280 --> 00:06:18.540
+ao invés de o atacante fazer um ataque direto ao alvo dele,
+
+92
+00:06:18.620 --> 00:06:20.640
+ele usa a sua aplicação para começar a fazer o ataque.
+
+93
+00:06:20.900 --> 00:06:23.020
+Então é importante se proteger por causa disso.
+
+94
+00:06:23.240 --> 00:06:26.980
+Tanto pelos seus dados internos, pelas suas funcionalidades da aplicação,
+
+95
+00:06:27.020 --> 00:06:32.040
+quanto até para você não se tornar um meio do caminho para
+
+96
+00:06:32.040 --> 00:06:35.260
+o atacante chegar em outras aplicações que, sim, é o alvo dele.
+
+97
+00:06:36.500 --> 00:06:39.040
+Vamos lá para a próxima vulnerabilidade.
+
+98
+00:06:42.550 --> 00:06:45.630
+Nessa vulnerabilidade a gente começa a falar um pouco de coisas mais básicas,
+
+99
+00:06:45.710 --> 00:06:47.390
+mas que são igualmente relevantes.
+
+100
+00:06:47.590 --> 00:06:53.890
+A gente vai falar de misconfiguration, configurações incorretas de segurança.
+
+101
+00:06:54.790 --> 00:06:58.970
+As aplicações vão ficar expostas a isso se
+
+102
+00:06:58.970 --> 00:07:04.570
+faltar alguma configuração ou alguma melhor prática dentro dos...
+
+103
+00:07:04.950 --> 00:07:09.010
+das tecnologias não for seguida. Então, se não tiver um hardening,
+
+104
+00:07:09.090 --> 00:07:13.950
+hardening é quando você cria todo um padrão de segurança para as suas aplicações,
+
+105
+00:07:13.970 --> 00:07:17.710
+então, para os servidores, você implementa as melhores práticas para cada...
+
+106
+00:07:18.890 --> 00:07:23.030
+sistema operacional, dentro dos clusters, dentro dos containers,
+
+107
+00:07:23.270 --> 00:07:25.430
+você também faz isso para as imagens de container.
+
+108
+00:07:25.710 --> 00:07:30.010
+Então, as melhores práticas, implementa atualizações constantes,
+
+109
+00:07:30.010 --> 00:07:33.550
+desabilita coisas que não deveriam estar habilitadas. Então,
+
+110
+00:07:33.570 --> 00:07:37.890
+quando a gente fala de sistemas operacionais,
+
+111
+00:07:37.970 --> 00:07:40.150
+tem algumas funcionalidades do sistema operacional que
+
+112
+00:07:40.150 --> 00:07:41.690
+não serão usadas na sua aplicação.
+
+113
+00:07:42.220 --> 00:07:46.360
+Então faz todo sentido desabilitar essas funções, por exemplo, descoberta de rede,
+
+114
+00:07:46.580 --> 00:07:52.080
+alguns níveis de firewall que não façam sentido ou que estejam permissivos a mais.
+
+115
+00:07:52.200 --> 00:07:56.040
+Você precisa fazer as devidas configurações para
+
+116
+00:07:56.040 --> 00:07:58.320
+que eles não exponham coisas desnecessárias.
+
+117
+00:08:00.040 --> 00:08:02.820
+Recursos de segurança ou recursos da própria máquina.
+
+118
+00:08:02.980 --> 00:08:06.720
+Como verbos HTTP não utilizados também têm que ser desabilitados,
+
+119
+00:08:06.820 --> 00:08:11.940
+é super importante manter atualizados todos os sistemas, todas as tecnologias,
+
+120
+00:08:11.940 --> 00:08:15.200
+bibliotecas, todos os serviços que você usa ali.
+
+121
+00:08:15.260 --> 00:08:18.260
+Eles precisam estar atualizados com os devidos patches de segurança,
+
+122
+00:08:18.380 --> 00:08:21.200
+porque isso também pode ser usado ali pelo atacante caso
+
+123
+00:08:21.200 --> 00:08:23.820
+ele consiga escalar privilégio e chegar na sua aplicação.
+
+124
+00:08:25.680 --> 00:08:29.530
+Importante... Garantir que as requests não tenham
+
+125
+00:08:29.530 --> 00:08:32.290
+discrepância no processamento dessas requests,
+
+126
+00:08:32.590 --> 00:08:34.790
+tanto que seja do seu API Gateway,
+
+127
+00:08:34.970 --> 00:08:38.810
+do seu proxy e dos seus servidores de destino, dos servidores HTTP.
+
+128
+00:08:39.130 --> 00:08:44.110
+Todos eles têm que tratar as requisições da forma certa, de forma igual,
+
+129
+00:08:44.310 --> 00:08:47.890
+para que as restrições sejam as mesmas independentes
+
+130
+00:08:47.890 --> 00:08:49.730
+de onde a requisição esteja passando.
+
+131
+00:08:51.140 --> 00:08:53.580
+Muito relevante também olhar para o protocolo,
+
+132
+00:08:53.580 --> 00:08:58.060
+sempre o protocolo tem que ter ali o TLS, o Transport Layer Security,
+
+133
+00:08:58.520 --> 00:09:00.420
+é lá o S dentro do HTTP, né?
+
+134
+00:09:00.520 --> 00:09:03.900
+Então sempre o HTTPS tem que estar configurado,
+
+135
+00:09:03.940 --> 00:09:08.620
+não pode estar configurado usando versões inseguras.
+
+136
+00:09:09.200 --> 00:09:12.410
+Hoje em dia... A gente só aceita, o mais importante,
+
+137
+00:09:12.770 --> 00:09:17.670
+ser aceito somente requests com o TLS 1.2 ou superior.
+
+138
+00:09:18.030 --> 00:09:22.070
+Sempre é recomendado usar a última versão. Atualmente a gente está na versão 1.3.
+
+139
+00:09:22.970 --> 00:09:24.590
+Outras diretrizes de segurança,
+
+140
+00:09:24.830 --> 00:09:26.270
+que elas precisam ser enviadas para o
+
+141
+00:09:26.270 --> 00:09:28.790
+cliente para restringir algumas respostas também,
+
+142
+00:09:28.910 --> 00:09:30.290
+mas nunca confie só nisso.
+
+143
+00:09:30.470 --> 00:09:35.670
+Tem que validar essas diretrizes que foram enviadas ao usuário,
+
+144
+00:09:35.710 --> 00:09:36.850
+mas tem que ser validada na request.
+
+145
+00:09:38.050 --> 00:09:39.230
+Outro conteúdo...
+
+146
+00:09:39.890 --> 00:09:43.570
+bacana aqui pra gente até falar mais pra frente, que é o CORS,
+
+147
+00:09:43.590 --> 00:09:46.370
+as políticas de CORS, que é o Cross-Origin Resource Sharing.
+
+148
+00:09:47.410 --> 00:09:49.850
+Isso aqui é muito importante estar configurado,
+
+149
+00:09:49.870 --> 00:09:53.390
+porque ele vai determinar pra sua aplicação como
+
+150
+00:09:53.390 --> 00:09:55.210
+ela vai poder se comunicar com outras,
+
+151
+00:09:55.390 --> 00:09:57.970
+Então a gente tá falando de origem cruzada aqui,
+
+152
+00:09:58.070 --> 00:10:01.370
+Né? O compartilhamento de recursos de origens cruzadas.
+
+153
+00:10:01.690 --> 00:10:03.130
+Fazendo a tradução livre aqui.
+
+154
+00:10:03.390 --> 00:10:06.910
+Mas aqui é como a sua aplicação vai falar com outras,
+
+155
+00:10:07.090 --> 00:10:11.090
+Vai falar com conteúdos internos da sua rede, com conteúdos externos.
+
+156
+00:10:11.090 --> 00:10:14.070
+É importante ter essa restrição para que, por exemplo...
+
+157
+00:10:14.220 --> 00:10:17.840
+A sua aplicação não fale com um domínio que não faça sentido para ela.
+
+158
+00:10:17.900 --> 00:10:21.100
+Se a sua aplicação só vai autenticar o usuário com o Facebook,
+
+159
+00:10:21.480 --> 00:10:25.800
+Ela não precisa poder falar com o Twitter, por exemplo, ou X.
+
+160
+00:10:27.040 --> 00:10:29.000
+São coisas que vocês podem olhar.
+
+161
+00:10:29.700 --> 00:10:34.880
+Outra coisa é fazer tratamento de retorno, mensagens de erro.
+
+162
+00:10:35.240 --> 00:10:38.660
+Elas não podem incluir informações confidenciais, como pilha,
+
+163
+00:10:38.660 --> 00:10:41.420
+Das stacks, expor informações sensíveis da aplicação.
+
+164
+00:10:41.500 --> 00:10:43.460
+Isso também é um erro de configuração.
+
+165
+00:10:43.560 --> 00:10:47.780
+Às vezes você manda uma request indevida para a aplicação,
+
+166
+00:10:47.880 --> 00:10:51.560
+Ela faz o tratamento da request, ela não aceita,
+
+167
+00:10:51.600 --> 00:10:54.720
+Mas ela dá um erro que expõe coisas indevidamente.
+
+168
+00:10:54.900 --> 00:10:56.240
+Às vezes até simplesmente falando,
+
+169
+00:10:56.520 --> 00:11:02.810
+A requisição não foi aceita porque ela não tem tal... Tal forma de ser construída.
+
+170
+00:11:02.850 --> 00:11:04.570
+Isso já é uma informação sensível.
+
+171
+00:11:04.670 --> 00:11:08.010
+Então trabalhe sempre que possível com erros genéricos.
+
+172
+00:11:08.030 --> 00:11:12.130
+Para que você não exponha informações desnecessárias. Lá para o front-end.
+
+173
+00:11:16.920 --> 00:11:19.960
+Fala um pouco como se proteger. Acho que eu já falei bastante sobre isso.
+
+174
+00:11:20.240 --> 00:11:22.540
+Mas um processo de hardening bem estabelecido.
+
+175
+00:11:23.620 --> 00:11:26.560
+Ajuda muito aqui na resolução desse tipo de vulnerabilidade.
+
+176
+00:11:27.080 --> 00:11:30.750
+Deixar sempre atualizado as suas tecnologias,
+
+177
+00:11:30.850 --> 00:11:36.570
+Colocar um processo automatizado e contínuo
+
+178
+00:11:36.570 --> 00:11:38.310
+Para avaliar a eficácia das configurações.
+
+179
+00:11:38.510 --> 00:11:40.470
+Então existem várias soluções hoje,
+
+180
+00:11:40.630 --> 00:11:44.130
+Muitas delas são pagas, mas existem algumas que também são gratuitas,
+
+181
+00:11:44.150 --> 00:11:50.710
+Mas que conseguem avaliar se existe alguma má configuração dentro do seu ambiente.
+
+182
+00:11:51.510 --> 00:11:53.910
+Quando a gente fala de cloud provider,
+
+183
+00:11:54.050 --> 00:11:57.460
+São diversos. Os próprios cloud providers têm.
+
+184
+00:11:57.560 --> 00:12:04.280
+A Microsoft tem lá o Microsoft Cloud... Defense for Cloud.
+
+185
+00:12:04.460 --> 00:12:08.080
+Ele consegue olhar para as configurações dentro do Azure e
+
+186
+00:12:08.080 --> 00:12:11.660
+Consegue te dar insights de melhoria de configurações ou configurações indevidas.
+
+187
+00:12:13.080 --> 00:12:15.380
+A AWS também tem o Security Hub,
+
+188
+00:12:15.500 --> 00:12:20.720
+Que vai fazer uma análise completa das configurações dos serviços, como você está configurando,
+
+189
+00:12:20.780 --> 00:12:25.000
+E vai te dar alguns insights de como melhorar a proteção daquilo. Então,
+
+190
+00:12:25.060 --> 00:12:30.820
+É importante deixar isso sempre revisado, sempre olhar o ecossistema,
+
+191
+00:12:30.820 --> 00:12:34.760
+Como estão disponibilizadas as tecnologias, atualizações,
+
+192
+00:12:34.840 --> 00:12:37.200
+E esse processo contínuo de avaliação,
+
+193
+00:12:37.260 --> 00:12:42.140
+Se tem algo que pode ser melhorado na configuração das tecnologias, dos serviços,
+
+194
+00:12:43.210 --> 00:12:46.870
+Dos servidores, dos dispositivos, enfim, é sempre importante avaliar isso.
+
+195
+00:12:48.680 --> 00:12:55.000
+Bacana, continuando aqui essa visão um pouco mais de governança das aplicações,
+
+196
+00:12:55.080 --> 00:12:58.780
+Essas vulnerabilidades que eu olho um pouco mais para governança,
+
+197
+00:12:58.940 --> 00:13:01.200
+Aqui a gente vai falar um pouco de inventário,
+
+198
+00:13:01.240 --> 00:13:02.920
+Gestão de inventário,
+
+199
+00:13:02.940 --> 00:13:06.280
+E a vulnerabilidade que é o improper inventory management. Então,
+
+200
+00:13:06.360 --> 00:13:10.640
+O inventário mal gerenciado, digamos assim.
+
+201
+00:13:10.760 --> 00:13:13.740
+A documentação fraca, esses são os problemas.
+
+202
+00:13:14.520 --> 00:13:20.340
+Aqui a dificuldade é quando você tem a tecnologia, você tem os processos, os dados,
+
+203
+00:13:20.460 --> 00:13:23.120
+mas eles não estão bem documentados.
+
+204
+00:13:23.220 --> 00:13:25.440
+E aí para você aquilo pode se tornar pontos cegos.
+
+205
+00:13:25.480 --> 00:13:32.260
+Aqui a gente divide em dois grandes pontos de visibilidade
+
+206
+00:13:32.260 --> 00:13:35.180
+que são necessários ou que podem se tornar pontos cegos.
+
+207
+00:13:35.420 --> 00:13:37.880
+Então a gente fala do ponto cego do fluxo de dados.
+
+208
+00:13:38.400 --> 00:13:42.920
+Quando às vezes existe um fluxo de dado que é enviado para um parceiro,
+
+209
+00:13:42.920 --> 00:13:46.880
+para um fornecedor, mas não existe uma aprovação para aquilo,
+
+210
+00:13:47.000 --> 00:13:50.860
+não existe alguém que olhou para aquele processo e garantiu que
+
+211
+00:13:50.860 --> 00:13:53.220
+ele estava correto e que ele deveria ser feito.
+
+212
+00:13:54.120 --> 00:13:56.620
+Não tem um inventário dos fluxos em si.
+
+213
+00:13:57.690 --> 00:14:01.510
+O dado, você até sabe que ele existe, mas você não sabe como ele é enviado.
+
+214
+00:14:02.210 --> 00:14:04.430
+Não tem visibilidade até da profundidade,
+
+215
+00:14:04.430 --> 00:14:07.430
+da sensibilidade do dado que está sendo compartilhado. Então,
+
+216
+00:14:07.450 --> 00:14:11.870
+beleza, estamos compartilhando relatórios trimestrais. Quem gera o relatório?
+
+217
+00:14:11.990 --> 00:14:13.470
+O que tem nesse relatório?
+
+218
+00:14:13.710 --> 00:14:18.090
+A informação é sempre a mesma? Pode ser que a informação mude em algum momento,
+
+219
+00:14:18.230 --> 00:14:21.470
+ela se torne confidencial, e essa falta de inventário,
+
+220
+00:14:21.490 --> 00:14:24.770
+essa falta de gerenciamento de inventário, de atualização, ela...
+
+221
+00:14:25.340 --> 00:14:31.020
+capacita que ela te impossibilite que você veja essa mudança no seu
+
+222
+00:14:31.020 --> 00:14:33.620
+ecossistema que faça que você esteja enviando
+
+223
+00:14:33.620 --> 00:14:36.200
+informações sensíveis sem a devida proteção.
+
+224
+00:14:36.400 --> 00:14:37.820
+O outro ponto cego,
+
+225
+00:14:37.860 --> 00:14:41.540
+que a gente fala de documentação em si, é olhando para a aplicação em si.
+
+226
+00:14:42.020 --> 00:14:47.520
+Com o ambiente a API está rodando, já vi várias vezes isso acontecer, infelizmente.
+
+227
+00:14:48.600 --> 00:14:52.080
+Não, mas aquela API está rodando, está rodando em homologação.
+
+228
+00:14:52.700 --> 00:14:56.060
+Mas a API de homologação está conectada ao banco de dados de
+
+229
+00:14:56.060 --> 00:15:00.420
+produção e ela não tem as mesmas proteções da API de produção.
+
+230
+00:15:00.780 --> 00:15:02.440
+Então, isso é um problema gravíssimo.
+
+231
+00:15:02.540 --> 00:15:04.660
+A gente faz toda a proteção no ambiente de produção,
+
+232
+00:15:04.800 --> 00:15:09.650
+mas esquece que tem um outro ambiente conectando... no backend da produção.
+
+233
+00:15:09.990 --> 00:15:14.170
+Então isso é muito problemático e aqui a documentação é a
+
+234
+00:15:14.170 --> 00:15:15.790
+forma que a gente tem para resolver esse problema.
+
+235
+00:15:16.830 --> 00:15:20.310
+Até quem deve acessar a informação, se ela é pública,
+
+236
+00:15:20.510 --> 00:15:22.070
+se ela é interna, se o parceiro pode.
+
+237
+00:15:22.330 --> 00:15:26.730
+Acho que aqui é a classificação do dado que a aplicação vai trabalhar nele,
+
+238
+00:15:26.770 --> 00:15:30.390
+que a API vai trabalhar. A versão da aplicação que está rodando aqui,
+
+239
+00:15:30.430 --> 00:15:33.950
+a versão da API, é importante a gente ter a documentação disso.
+
+240
+00:15:34.350 --> 00:15:39.270
+Às vezes a versão da API já está depreciada. Tem muitas versões na frente,
+
+241
+00:15:39.470 --> 00:15:41.130
+mas ela continua exposta,
+
+242
+00:15:41.210 --> 00:15:45.150
+e infelizmente essa API antiga exposta não está com a devida proteção,
+
+243
+00:15:45.150 --> 00:15:50.590
+ou tem um fluxo de dados que não deveria existir, já foi corrigida na versão nova,
+
+244
+00:15:50.710 --> 00:15:52.790
+mas a versão antiga ainda tem esse fluxo de dados.
+
+245
+00:15:53.870 --> 00:15:58.530
+Então aqui é bem importante a gente olhar para esse inventário.
+
+246
+00:15:58.830 --> 00:16:00.870
+De tudo que está permeando a nossa aplicação,
+
+247
+00:16:01.070 --> 00:16:04.430
+então falando dos dados, falando dos fluxos que tratam esses dados,
+
+248
+00:16:04.610 --> 00:16:06.410
+falando da tecnologia em si,
+
+249
+00:16:06.530 --> 00:16:12.210
+então dos endpoints, das funcionalidades dentro da aplicação, da API,
+
+250
+00:16:12.430 --> 00:16:16.510
+falando aqui dos verbos também ali que são disponíveis para a API.
+
+251
+00:16:16.610 --> 00:16:21.250
+Os verbos HTTP e tal, então é importante ter esse nível de monitoramento.
+
+252
+00:16:21.910 --> 00:16:27.060
+Eu já falei bastante, mas vamos ver como que a gente pode se proteger delas, tá? Então é,
+
+253
+00:16:27.160 --> 00:16:33.600
+manter uma documentação muito forte, manter uma documentação robusta, atualizada,
+
+254
+00:16:33.680 --> 00:16:37.460
+das suas aplicações, dos seus dados e tudo mais.
+
+255
+00:16:38.960 --> 00:16:43.600
+Fazer aqui também a documentação dos processos existentes,
+
+256
+00:16:43.620 --> 00:16:46.100
+então autenticação, erro, redirecionamento,
+
+257
+00:16:46.220 --> 00:16:49.400
+limitações existentes, políticas de compartilhamento,
+
+258
+00:16:49.460 --> 00:16:55.120
+tudo isso é importante ser validado e documentado.
+
+259
+00:16:55.700 --> 00:16:57.600
+Aqui a gente está falando de documentação,
+
+260
+00:16:57.660 --> 00:17:02.740
+então é importantíssimo que isso esteja documentado até mesmo para que se
+
+261
+00:17:02.740 --> 00:17:06.180
+alguma pessoa nova está entrando na equipe e precisar entender como aquilo acontece,
+
+262
+00:17:06.540 --> 00:17:10.920
+quais são as proteções que os endpoints têm, quais são as proteções de cada fluxo,
+
+263
+00:17:10.920 --> 00:17:13.480
+ele possa replicar para um fluxo novo que ele está desenvolvendo.
+
+264
+00:17:13.560 --> 00:17:15.160
+Por isso que é tão importante.
+
+265
+00:17:16.360 --> 00:17:20.000
+Outra coisa interessante também é usar documentação automatizada,
+
+266
+00:17:20.200 --> 00:17:22.520
+criar documentações automaticamente.
+
+267
+00:17:23.220 --> 00:17:28.340
+Fazer a adoção de protocolos abertos, por exemplo, o OpenAPI, o Swagger,
+
+268
+00:17:28.520 --> 00:17:31.480
+e colocar isso dentro da sua CI e CD mesmo,
+
+269
+00:17:31.560 --> 00:17:34.080
+dentro do seu Continuous Deployment, do seu Continuous Integration,
+
+270
+00:17:34.180 --> 00:17:37.460
+para que dentro da concepção de uma nova funcionalidade,
+
+271
+00:17:37.460 --> 00:17:41.100
+de uma nova API, esteja também contemplada a documentação disso,
+
+272
+00:17:41.320 --> 00:17:44.500
+e de uma forma melhor ainda, se for automatizado,
+
+273
+00:17:44.600 --> 00:17:49.100
+até hoje com inteligência artificial, que consegue documentar até,
+
+274
+00:17:49.120 --> 00:17:51.000
+às vezes, melhor do que um humano,
+
+275
+00:17:52.930 --> 00:17:54.010
+agilizando o tempo dele.
+
+276
+00:17:55.990 --> 00:18:00.530
+Tornar as informações acessíveis somente para quem faz sentido.
+
+277
+00:18:00.730 --> 00:18:03.530
+Não faz sentido você expor as informações,
+
+278
+00:18:03.890 --> 00:18:07.290
+as documentações da sua API para quem não precisa acessá-las.
+
+279
+00:18:07.410 --> 00:18:11.090
+Então manter isso aqui dentro somente daquele domínio de acesso.
+
+280
+00:18:11.390 --> 00:18:13.530
+Então a própria documentação da API,
+
+281
+00:18:13.730 --> 00:18:16.110
+ela é uma informação sensível e precisa ser
+
+282
+00:18:16.110 --> 00:18:19.090
+classificada e ter o devido acesso controlado.
+
+283
+00:18:21.040 --> 00:18:28.020
+Outra coisa relevante, evitar o uso de dados de produção em homologação,
+
+284
+00:18:28.200 --> 00:18:35.060
+ter a conexão entre esses ambientes já é algo terrível,
+
+285
+00:18:35.060 --> 00:18:37.580
+não deve acontecer. Ambiente de produção,
+
+286
+00:18:37.900 --> 00:18:42.260
+só fala com produção para garantir as devidas proteções dele.
+
+287
+00:18:42.850 --> 00:18:46.530
+Ambiente de homologação, só em homologação, não pode ter dados reais lá dentro.
+
+288
+00:18:46.830 --> 00:18:50.230
+Isso aqui pode gerar problemas até mesmo de legislação,
+
+289
+00:18:50.230 --> 00:18:52.370
+dependendo do seu ramo de atuação.
+
+290
+00:18:52.490 --> 00:18:55.410
+Então é importante garantir que isso não ocorra.
+
+291
+00:18:55.470 --> 00:18:59.310
+E lá em desenvolvimento, vocês trabalham somente com dados fictícios também,
+
+292
+00:18:59.410 --> 00:19:03.870
+sem conexões em coisas críticas. E por fim,
+
+293
+00:19:03.910 --> 00:19:07.170
+é importante analisar as versões das APIs.
+
+294
+00:19:07.700 --> 00:19:12.120
+Como eu também já comentei, e garantir que elas estejam bem sanitizadas ali,
+
+295
+00:19:12.200 --> 00:19:14.260
+não tenham versões desnecessárias.
+
+296
+00:19:14.740 --> 00:19:18.640
+Caso você precise manter alguma versão anterior da sua aplicação,
+
+297
+00:19:18.700 --> 00:19:23.640
+tenta fazer aqui uma retrocompatibilidade das proteções que
+
+298
+00:19:23.640 --> 00:19:25.260
+você está aplicando para as versões novas,
+
+299
+00:19:25.260 --> 00:19:30.960
+para garantir que as versões antigas também tenham essas defesas aplicadas nelas.
+
+300
+00:19:30.960 --> 00:19:35.620
+E eu, particularmente, sempre que possível, se uma versão não é mais usada,
+
+301
+00:19:35.640 --> 00:19:40.150
+Faça o plano de descontinuação dela e bola pra frente.
+
+302
+00:19:40.270 --> 00:19:44.030
+Vai excluindo as versões antigas e colocando versões novas pra que você
+
+303
+00:19:44.030 --> 00:19:48.510
+tenha até mesmo um backlog menor de ciclo de vida das aplicações.
+
+304
+00:19:50.810 --> 00:19:55.150
+Vamos partir pra última vulnerabilidade aqui que a
+
+305
+00:19:55.150 --> 00:19:58.650
+gente vai falar um pouco de a concepção, né?
+
+306
+00:19:58.690 --> 00:20:03.610
+Falar um pouco de um pouco de como a gente
+
+307
+00:20:03.610 --> 00:20:09.760
+interpreta a conexão com ambientes externos aqui das nossas aplicações.
+
+308
+00:20:10.260 --> 00:20:15.680
+Então acaba que os desenvolvedores, quando a gente está trabalhando lá no dia a dia,
+
+309
+00:20:15.700 --> 00:20:17.920
+e a gente vê uma empresa de grande nome lá,
+
+310
+00:20:18.060 --> 00:20:22.420
+de um serviço de uma empresa de grande nome, a gente acaba, ah não,
+
+311
+00:20:22.520 --> 00:20:25.800
+está tudo certo aqui, essa aplicação é segura com certeza,
+
+312
+00:20:25.880 --> 00:20:29.660
+essa empresa grande aqui não vai me gerar um problema e tal,
+
+313
+00:20:29.740 --> 00:20:30.880
+e a gente confia demais.
+
+314
+00:20:32.020 --> 00:20:36.400
+Nesses terceiros, nesses provedores de serviço.
+
+315
+00:20:36.460 --> 00:20:39.420
+E aí a gente acaba incorrendo em problemas como
+
+316
+00:20:39.420 --> 00:20:44.040
+interagir com essas APIs de terceiros em canal não criptografado.
+
+317
+00:20:44.120 --> 00:20:48.760
+Existem ainda, infelizmente, empresas até grandes que disponibilizam APIs...
+
+318
+00:20:49.650 --> 00:20:52.430
+outras aplicações dentro de canal não criptografado,
+
+319
+00:20:52.450 --> 00:20:55.810
+não validar as informações que estão chegando para a nossa aplicação,
+
+320
+00:20:55.950 --> 00:21:00.770
+então a gente viu em outras vulnerabilidades aqui que é possível fazer um ataque
+
+321
+00:21:01.770 --> 00:21:05.350
+por meio de outra aplicação, então pode ser que a aplicação do seu terceiro aqui,
+
+322
+00:21:05.370 --> 00:21:08.290
+do seu provedor de serviço, ela esteja infectada lá,
+
+323
+00:21:08.390 --> 00:21:11.350
+esteja sendo usada por um atacante para atacar outros sistemas,
+
+324
+00:21:11.530 --> 00:21:14.550
+e se a sua aplicação não valida os dados que estão chegando desse terceiro,
+
+325
+00:21:14.570 --> 00:21:15.790
+você pode ter problemas também.
+
+326
+00:21:16.770 --> 00:21:21.510
+Seguir redirecionamento cegamente, ah, então se veio uma URL do terceiro,
+
+327
+00:21:21.510 --> 00:21:22.930
+do provedor de serviço,
+
+328
+00:21:23.010 --> 00:21:25.810
+eu não vou avaliar ali se está certo,
+
+329
+00:21:25.850 --> 00:21:28.870
+se o direcionamento dele está me mandando para um domínio confiável,
+
+330
+00:21:28.970 --> 00:21:30.170
+vou simplesmente seguir.
+
+331
+00:21:30.680 --> 00:21:31.980
+Também é um erro bem grave aqui,
+
+332
+00:21:32.060 --> 00:21:37.380
+não limitar a quantidade de recursos disponíveis para processar as respostas,
+
+333
+00:21:37.400 --> 00:21:39.120
+também algo bem crítico talvez,
+
+334
+00:21:39.360 --> 00:21:44.240
+a aplicação simplesmente erre e ela te mande uma requisição enorme que
+
+335
+00:21:44.240 --> 00:21:47.260
+o seu sistema não vai ter capacidade de responder e ele vai cair.
+
+336
+00:21:47.400 --> 00:21:50.780
+E não implementar também timeouts, esse tipo de coisa,
+
+337
+00:21:50.840 --> 00:21:52.240
+os limites que a gente vem falando bastante.
+
+338
+00:21:52.540 --> 00:21:57.280
+Então, mesmo sendo uma origem confiável, mesmo sendo...
+
+339
+00:21:57.510 --> 00:22:00.990
+um fornecedor, uma empresa grande, um Google, AWS,
+
+340
+00:22:01.650 --> 00:22:06.870
+enfim, é importante aplicar as restrições que a gente vem falando em todas as rotas.
+
+341
+00:22:06.910 --> 00:22:11.510
+Então, receber as coisas e validá -las. Puxando esse assunto,
+
+342
+00:22:11.570 --> 00:22:13.870
+vamos falar um pouco de como se proteger dessa vulnerabilidade.
+
+343
+00:22:16.980 --> 00:22:18.620
+Entrando aqui no Como Se Defender,
+
+344
+00:22:18.740 --> 00:22:21.640
+a gente vai olhar um pouco aqui sobre o que eu estava falando,
+
+345
+00:22:21.760 --> 00:22:26.060
+né? As restrições focadas também para seu ecossistema aqui de...
+
+346
+00:22:26.640 --> 00:22:28.400
+de parceiros e fornecedores.
+
+347
+00:22:29.080 --> 00:22:32.580
+Então, a orientação aqui é a mesma,
+
+348
+00:22:32.600 --> 00:22:36.080
+como se fosse para qualquer outro destinatário, ou origem mesmo.
+
+349
+00:22:36.700 --> 00:22:39.420
+Tudo que você for receber na sua aplicação, confirme,
+
+350
+00:22:39.440 --> 00:22:41.640
+valide se está certo, se faz sentido.
+
+351
+00:22:41.920 --> 00:22:47.820
+Não confie só porque é um provedor de serviço, que é uma empresa confiável,
+
+352
+00:22:47.840 --> 00:22:50.900
+que você conhece, que ela não vai errar. Então valide,
+
+353
+00:22:50.980 --> 00:22:54.400
+analise a postura de segurança desses provedores.
+
+354
+00:22:54.500 --> 00:22:59.160
+Se o provedor de serviço está te disponibilizando uma API que é HTTP,
+
+355
+00:22:59.520 --> 00:23:04.460
+que ela não tem autenticação ou que ela não tem a própria criptografia no canal,
+
+356
+00:23:04.500 --> 00:23:05.760
+já é um indicador de problema.
+
+357
+00:23:06.460 --> 00:23:10.260
+Avalie se esse provedor tem outras versões dessa API para você poder usar.
+
+358
+00:23:10.560 --> 00:23:13.280
+Se não tiver, avalie a troca do fornecedor,
+
+359
+00:23:13.280 --> 00:23:14.580
+do provedor de serviço,
+
+360
+00:23:14.600 --> 00:23:20.340
+porque provavelmente se ele não consegue aplicar a proteção na... Na parte mais importante,
+
+361
+00:23:20.460 --> 00:23:24.200
+que é a entrada ou a saída dos dados da infraestrutura dele,
+
+362
+00:23:24.360 --> 00:23:28.060
+provavelmente internamente ele vai ter caminhos piores lá dentro.
+
+363
+00:23:28.240 --> 00:23:31.140
+Então ele vai ter controles piores do que o que ele já está mostrando para você.
+
+364
+00:23:32.020 --> 00:23:36.920
+Certifique-se de que todas as interações das APIs acontecem em canal seguro.
+
+365
+00:23:37.200 --> 00:23:40.100
+Então sempre garanta que tenha TLS,
+
+366
+00:23:40.120 --> 00:23:44.420
+garanta, se possível, que você vai fazer ali uma validação mútua,
+
+367
+00:23:44.480 --> 00:23:48.140
+acho que a gente vai falar um pouco sobre isso, sobre o mTLS que...
+
+368
+00:23:48.650 --> 00:23:52.870
+Dentro ali do processo padrão, a gente sempre autentica o servidor,
+
+369
+00:23:52.970 --> 00:23:56.050
+autentica o cliente e não o servidor.
+
+370
+00:23:56.190 --> 00:24:00.390
+Então aqui, com a autenticação mútua, é importante você validar as duas pontas.
+
+371
+00:24:00.410 --> 00:24:03.630
+Então tanto quem está chamando quanto quem está
+
+372
+00:24:03.630 --> 00:24:06.950
+recebendo vai ser autenticado aqui nesse processo.
+
+373
+00:24:07.210 --> 00:24:09.870
+Então é importante você certificar criptografia,
+
+374
+00:24:09.870 --> 00:24:12.030
+autenticação e validações de origem,
+
+375
+00:24:12.030 --> 00:24:14.340
+por exemplo. Se é uma empresa conhecida,
+
+376
+00:24:14.400 --> 00:24:18.100
+se você consegue restringir IPs, faça restrição de IPs. Isso é bem importante.
+
+377
+00:24:19.020 --> 00:24:23.180
+Valide a sanitização de dados que você está recebendo. Então,
+
+378
+00:24:23.180 --> 00:24:27.760
+valide os dados que você está recebendo desse fornecedor para garantir que
+
+379
+00:24:27.760 --> 00:24:29.520
+somente as informações que você precisa estão
+
+380
+00:24:29.520 --> 00:24:33.160
+chegando para tirar aqui conteúdo desnecessário,
+
+381
+00:24:33.200 --> 00:24:34.480
+informações muito grandes.
+
+382
+00:24:35.240 --> 00:24:38.280
+Foque somente na informação que você precisa. E,
+
+383
+00:24:38.360 --> 00:24:40.320
+por fim, mantenha ali um allow list.
+
+384
+00:24:41.500 --> 00:24:44.180
+Com informações que realmente façam sentido.
+
+385
+00:24:44.300 --> 00:24:47.220
+Se a sua aplicação não vai conversar com um determinado domínio,
+
+386
+00:24:47.380 --> 00:24:50.160
+faça um allow list, não coloque ele lá.
+
+387
+00:24:50.700 --> 00:24:53.300
+Coloque somente os destinatários e as origens que
+
+388
+00:24:53.300 --> 00:24:54.680
+façam sentido para a sua aplicação.
+
+389
+00:24:54.840 --> 00:25:00.160
+Isso vai evitar problemas desnecessários. Então, focando aqui para isso,
+
+390
+00:25:00.160 --> 00:25:04.240
+é sempre válido o que está chegando para você e não
+
+391
+00:25:04.240 --> 00:25:06.640
+confie só porque é uma empresa que você conhece,
+
+392
+00:25:06.660 --> 00:25:10.520
+que é um parceiro seu de negócio. Ele também pode incorrer em...
+
+393
+00:25:11.260 --> 00:25:14.540
+problemas, ele pode ter uma vulnerabilidade que ele não conhece,
+
+394
+00:25:14.560 --> 00:25:16.540
+então não confie, sempre verifique lá.
+
+395
+00:25:17.720 --> 00:25:19.820
+Já que a gente passou por tantas vulnerabilidades,
+
+396
+00:25:19.820 --> 00:25:23.620
+eu acho que vale a pena a gente passar por um resumo final aqui de tudo que a gente viu.
+
+397
+00:25:25.400 --> 00:25:27.280
+Praticamente muita coisa, pelo menos na minha opinião,
+
+398
+00:25:27.280 --> 00:25:29.680
+acaba sendo assuntos muito correlacionados,
+
+399
+00:25:29.720 --> 00:25:34.020
+são vulnerabilidades em pontos diferentes, mas que são muito parecidas.
+
+400
+00:25:35.390 --> 00:25:39.250
+Então acho que a gente pode resumir aqui, consolidar o nosso aprendizado.
+
+401
+00:25:39.390 --> 00:25:42.890
+Que a segurança tem que ser adotada em camadas.
+
+402
+00:25:43.150 --> 00:25:46.030
+Então a gente não pode confiar que tudo vai ser feito,
+
+403
+00:25:46.050 --> 00:25:48.610
+tudo vai ser protegido em uma só camada.
+
+404
+00:25:48.690 --> 00:25:50.750
+Então todas as camadas possíveis que a gente
+
+405
+00:25:50.750 --> 00:25:52.770
+possa implementar na nossa aplicação ali,
+
+406
+00:25:52.810 --> 00:25:54.010
+elas devem ser feitas.
+
+407
+00:25:54.150 --> 00:25:58.290
+E isso provavelmente vai dificultar bastante a vida de um atacante,
+
+408
+00:25:58.330 --> 00:26:01.070
+caso ele veja a sua API como um alvo.
+
+409
+00:26:02.790 --> 00:26:05.490
+Tudo isso que a gente viu significa que a gente deve
+
+410
+00:26:05.490 --> 00:26:08.690
+ter uma API projetada para ser fechada por natureza.
+
+411
+00:26:08.810 --> 00:26:14.510
+Então tem até aqui o contexto do Deny by Default. Então sempre nega.
+
+412
+00:26:14.530 --> 00:26:19.870
+Se a aplicação não foi desenhada para aquilo,
+
+413
+00:26:20.050 --> 00:26:22.110
+ela não tem que fazer. Simplesmente isso.
+
+414
+00:26:22.210 --> 00:26:25.470
+Então a adoção desse tipo de conceito é sempre importante.
+
+415
+00:26:25.830 --> 00:26:29.970
+Então com a API desenvolvida com essa metodologia,
+
+416
+00:26:30.090 --> 00:26:34.800
+o acesso sempre vai ser concedido ao usuário que provar quem ele é. Então,
+
+417
+00:26:34.900 --> 00:26:37.280
+passar pelo contexto de autenticação sem
+
+418
+00:26:37.280 --> 00:26:41.040
+indicadores que mostrem conteúdos estranhos,
+
+419
+00:26:41.060 --> 00:26:42.520
+comportamentos estranhos,
+
+420
+00:26:42.560 --> 00:26:47.800
+o sistema vai confirmar que o usuário tem direito àquela função.
+
+421
+00:26:48.160 --> 00:26:51.660
+Então, aqui é aquela autorização forte, bem refinada,
+
+422
+00:26:51.740 --> 00:26:56.240
+que valida se o usuário, após o autenticado, tem acesso àquela função.
+
+423
+00:26:56.600 --> 00:26:59.360
+Então, aqui é mais uma das camadas.
+
+424
+00:26:59.930 --> 00:27:05.730
+O sistema vai confirmar que ele é o dono e tem acesso ao dado especificamente.
+
+425
+00:27:06.170 --> 00:27:09.530
+Então não somente, aqui mais uma camada,
+
+426
+00:27:09.590 --> 00:27:13.610
+mas não somente ali
+
+427
+00:27:14.250 --> 00:27:16.650
+ao usuário e que ele tem ação,
+
+428
+00:27:16.730 --> 00:27:19.870
+mas que ele tem a possibilidade de acessar aquele objeto,
+
+429
+00:27:20.090 --> 00:27:23.830
+que o objeto é dele. Então mesmo ele podendo fazer a função,
+
+430
+00:27:24.130 --> 00:27:25.610
+ele tem que poder acessar o dado.
+
+431
+00:27:25.770 --> 00:27:29.130
+Então também é outra coisa importante. E para o final aqui,
+
+432
+00:27:29.230 --> 00:27:32.320
+para a gente olhar... para um ambiente mais sanitizado,
+
+433
+00:27:32.460 --> 00:27:34.480
+a requisição deve estar dentro dos limites.
+
+434
+00:27:35.220 --> 00:27:37.460
+Não tem que extrapolar coisa nenhuma,
+
+435
+00:27:37.520 --> 00:27:41.060
+não pode ter uma função exacerbada do negócio. Então,
+
+436
+00:27:41.100 --> 00:27:45.200
+aqueles pontos que a gente estava falando, se eu tenho ali uma API de reservas,
+
+437
+00:27:45.220 --> 00:27:49.540
+quais são os limites de um usuário reservar ali?
+
+438
+00:27:49.740 --> 00:27:52.060
+Quais são os limites de arquivo que eu posso subir?
+
+439
+00:27:52.360 --> 00:27:54.700
+Então, eu acho que assim, resumindo tudo aqui...
+
+440
+00:27:56.180 --> 00:27:59.440
+Pelo menos do meu ponto de vista, acho que é um resumo bem interessante aqui do ASP.
+
+441
+00:27:59.780 --> 00:28:02.540
+E para simplificar tudo, é uma frase que eu gosto muito,
+
+442
+00:28:02.700 --> 00:28:06.680
+e eu acho que pode ser o nosso norte aqui quando a gente fala de segurança,
+
+443
+00:28:06.740 --> 00:28:08.120
+é nunca confie,
+
+444
+00:28:08.140 --> 00:28:12.260
+sempre verifique. Mesmo sendo uma origem conhecida,
+
+445
+00:28:12.340 --> 00:28:15.580
+verifique o dado que está chegando, é sempre importante.
+
+446
+00:28:16.580 --> 00:28:17.660
+Pessoal, esse é o módulo 1,
+
+447
+00:28:17.760 --> 00:28:21.220
+a gente vai continuar aqui no curso para falar de outras coisas,
+
+448
+00:28:21.300 --> 00:28:22.680
+a gente vai falar agora um pouco de...
+
+449
+00:28:24.480 --> 00:28:27.160
+Outros métodos para poder se proteger, arquiteturas,
+
+450
+00:28:27.180 --> 00:28:29.840
+padrões. Então, fica com a gente.
+
+451
+00:28:30.240 --> 00:28:34.560
+Foi um prazer falar do Módulo 1 com vocês e vamos para os próximos módulos.
+

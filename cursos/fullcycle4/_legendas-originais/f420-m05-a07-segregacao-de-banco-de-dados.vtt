@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.060
+Pessoal, nós iremos agora falar sobre segregação de bancos de dados. Bom,
+
+2
+00:00:04.140 --> 00:00:06.580
+eu já disse para vocês que não é uma necessidade,
+
+3
+00:00:06.580 --> 00:00:12.080
+não é porque você está adotando CQRS que você tem que segregar os bancos de dados, porém,
+
+4
+00:00:12.080 --> 00:00:17.240
+acaba se tornando algo natural para as aplicações que justificam a adoção de CQRS,
+
+5
+00:00:17.540 --> 00:00:19.480
+porque geralmente são aplicações complexas,
+
+6
+00:00:19.500 --> 00:00:24.540
+são aplicações que demandam muitos recursos, principalmente do lado da escrita.
+
+7
+00:00:24.560 --> 00:00:26.380
+Então, ter um banco de dados...
+
+8
+00:00:26.800 --> 00:00:31.140
+exclusivamente para essas operações de leitura otimizadas, desnormalizado,
+
+9
+00:00:31.320 --> 00:00:34.340
+é muito benéfico para essas aplicações,
+
+10
+00:00:34.400 --> 00:00:37.000
+porque elas precisam de uma baixa latência,
+
+11
+00:00:37.100 --> 00:00:39.020
+de um alto throughput e assim por diante.
+
+12
+00:00:39.140 --> 00:00:45.500
+Então é comum que você vá trabalhar com dois bancos de dados ao utilizar CQRS.
+
+13
+00:00:46.180 --> 00:00:49.720
+Bom, eu mostrei para vocês esse diagrama aqui na aula de introdução,
+
+14
+00:00:49.820 --> 00:00:52.160
+onde nós falamos sobre o fluxo,
+
+15
+00:00:52.160 --> 00:00:55.620
+onde nós falamos sobre a arquitetura em um nível mais alto.
+
+16
+00:00:56.160 --> 00:00:58.520
+Mas nós vamos relembrar aqui, é muito importante, tá?
+
+17
+00:00:58.700 --> 00:01:02.080
+Então nós temos aqui o usuário que ele faz qualquer alteração através da UI,
+
+18
+00:01:02.280 --> 00:01:04.340
+ele envia um comando aqui,
+
+19
+00:01:04.420 --> 00:01:07.000
+ele está chamando também de mensagem,
+
+20
+00:01:07.020 --> 00:01:10.460
+no nosso caso nós estamos trabalhando com esses comandos de forma assíncrona,
+
+21
+00:01:10.520 --> 00:01:14.500
+então não necessariamente é uma mensagem que vai ser enviada de forma assíncrona, tá?
+
+22
+00:01:15.400 --> 00:01:18.820
+Esse comando ele chega aqui no lado da escrita,
+
+23
+00:01:18.820 --> 00:01:24.780
+no command side ou right side, esse comando ele chega ali no nosso domínio,
+
+24
+00:01:25.280 --> 00:01:28.000
+E dentro do domínio nós vamos fazer alguma alteração.
+
+25
+00:01:28.020 --> 00:01:31.900
+Então o estado do nosso domínio será alterado.
+
+26
+00:01:32.020 --> 00:01:33.540
+E quando isso acontece,
+
+27
+00:01:33.900 --> 00:01:39.760
+as informações claras são persistidas aqui nesse banco de escrita normal,
+
+28
+00:01:39.920 --> 00:01:43.540
+mas o domínio também emite um evento.
+
+29
+00:01:43.580 --> 00:01:49.400
+Ele emite um evento de domínio para que nós possamos enviar uma mensagem.
+
+30
+00:01:50.010 --> 00:01:52.310
+Para sincronizar o banco de dados de leitura.
+
+31
+00:01:52.450 --> 00:01:55.310
+Então agora é importante notar que qualquer alteração
+
+32
+00:01:55.310 --> 00:01:59.610
+que acontece aqui no nosso domínio precisa ser notificada.
+
+33
+00:01:59.610 --> 00:02:01.670
+Antes nós não precisávamos notificar tudo,
+
+34
+00:02:01.790 --> 00:02:03.730
+porque nós tínhamos um único banco de dados,
+
+35
+00:02:03.850 --> 00:02:05.830
+a persistência já acontecia de forma natural,
+
+36
+00:02:06.010 --> 00:02:10.590
+porém, agora tudo que é alterado aqui no domínio precisa ser
+
+37
+00:02:10.590 --> 00:02:15.090
+notificado para ser capturado por um event handler que vai então...
+
+38
+00:02:15.370 --> 00:02:18.850
+emitir uma mensagem ou então um evento de integração.
+
+39
+00:02:19.050 --> 00:02:22.750
+Esse evento de integração vai ser capturado por um consumidor que
+
+40
+00:02:22.750 --> 00:02:27.650
+vai fazer a persistência dessas informações no banco de dados de leitura,
+
+41
+00:02:27.730 --> 00:02:30.330
+que geralmente vai ser um banco de dados desnormalizado,
+
+42
+00:02:30.530 --> 00:02:36.170
+um banco de dados NoSQL ou qualquer outro mecanismo que você escolher. Então,
+
+43
+00:02:36.750 --> 00:02:41.410
+esse daqui é o fluxo, por isso que eu foquei bastante nos eventos de domínio,
+
+44
+00:02:41.410 --> 00:02:43.970
+porque nós vamos precisar deles aqui.
+
+45
+00:02:44.510 --> 00:02:49.350
+E bom, então nós vamos precisar de fazer algumas alterações na nossa aplicação,
+
+46
+00:02:49.510 --> 00:02:51.110
+tá? Na parte agora,
+
+47
+00:02:51.210 --> 00:02:55.970
+na camada de domínio, nós teremos alguns eventos adicionais,
+
+48
+00:02:55.970 --> 00:02:58.950
+nós já tínhamos alguns eventos, porém nós vamos precisar adicionar alguns.
+
+49
+00:02:59.230 --> 00:03:04.050
+Então nós temos aqui o evento de reservation created, reserva criada,
+
+50
+00:03:04.070 --> 00:03:07.250
+que nós já tínhamos, nós vamos precisar adicionar mais informações a esse evento.
+
+51
+00:03:07.470 --> 00:03:10.150
+Nós já tínhamos também o de reserva cancelada,
+
+52
+00:03:10.210 --> 00:03:12.410
+Também vamos precisar fazer algum ajustezinho aqui.
+
+53
+00:03:13.060 --> 00:03:15.380
+Agora, todos os demais eventos não existiam,
+
+54
+00:03:15.400 --> 00:03:17.420
+E nós vamos precisar adicioná-los. Então,
+
+55
+00:03:17.460 --> 00:03:20.400
+Para cada alteração de status aqui da reserva,
+
+56
+00:03:20.400 --> 00:03:23.280
+Nós teremos um novo evento. E aí você pode se perguntar,
+
+57
+00:03:23.280 --> 00:03:29.120
+Bom, será que eu não posso criar um evento, uma classe aqui mais genérica? Pode,
+
+58
+00:03:29.180 --> 00:03:32.320
+Você poderia criar, por exemplo, Reservation Status Changed,
+
+59
+00:03:32.520 --> 00:03:33.980
+Como nós temos aqui do lado direito.
+
+60
+00:03:34.500 --> 00:03:37.760
+Porém, geralmente nós temos no nosso domínio eventos que eles têm...
+
+61
+00:03:38.500 --> 00:03:41.000
+Que eles têm um significado mais específico de negócio,
+
+62
+00:03:41.060 --> 00:03:42.680
+Que eles são mais específicos.
+
+63
+00:03:42.680 --> 00:03:45.680
+Então é comum que a gente tenha eventos desse tipo aqui,
+
+64
+00:03:45.740 --> 00:03:50.400
+Mas vai da sua aplicação aí, vai do que o time adota.
+
+65
+00:03:50.480 --> 00:03:54.040
+Então teremos esses eventos adicionais e teremos também eventos
+
+66
+00:03:54.040 --> 00:03:57.320
+Relacionados à atualização da disponibilidade dos quartos.
+
+67
+00:03:57.320 --> 00:03:58.660
+Antes nós não tínhamos esses eventos,
+
+68
+00:03:58.680 --> 00:04:02.580
+Agora precisamos também emití-los para que eles sejam
+
+69
+00:04:02.580 --> 00:04:05.340
+Atualizados no banco de dados de leitura.
+
+70
+00:04:06.150 --> 00:04:10.350
+Esses eventos de domínio são mapeados para eventos de integração,
+
+71
+00:04:10.410 --> 00:04:15.070
+Então nós vamos ter event renders para cada um desses domain events e eles
+
+72
+00:04:15.070 --> 00:04:17.930
+Vão simplesmente criar um evento de integração que
+
+73
+00:04:17.930 --> 00:04:20.250
+Vai ser publicado em um event bus,
+
+74
+00:04:20.390 --> 00:04:26.330
+Então nós temos ali um event bus que abstrai essa lógica de emissão de eventos,
+
+75
+00:04:26.330 --> 00:04:28.790
+De eventos de integração e depois...
+
+76
+00:04:29.500 --> 00:04:32.240
+Esse evento será capturado pelo nosso consumidor.
+
+77
+00:04:32.300 --> 00:04:35.520
+É claro que no meio nós teremos um sistema de mensageria,
+
+78
+00:04:35.540 --> 00:04:39.780
+Nós podemos trabalhar com o RabbitMQ, com o Kafka, mas aqui no nosso exemplo,
+
+79
+00:04:39.800 --> 00:04:43.380
+Para nós trabalharmos de uma forma mais simples,
+
+80
+00:04:43.460 --> 00:04:46.700
+Mais didática, nós vamos utilizar o próprio banco de dados,
+
+81
+00:04:46.760 --> 00:04:48.980
+O próprio Postgres, ele mesmo vai persistir,
+
+82
+00:04:48.980 --> 00:04:51.280
+Vai manter ali os nossos eventos,
+
+83
+00:04:51.280 --> 00:04:54.280
+E para isso nós estamos utilizando aquela abstração de
+
+84
+00:04:54.280 --> 00:04:55.900
+EventBus que eu já mencionei com vocês.
+
+85
+00:04:57.180 --> 00:04:59.200
+Que eu já mencionei para vocês, melhor dizendo.
+
+86
+00:04:59.760 --> 00:05:02.120
+Então, nós vamos ter esse mapeamento.
+
+87
+00:05:02.120 --> 00:05:04.800
+Eu quis simplificar aqui do lado dos eventos de integração. Então,
+
+88
+00:05:04.860 --> 00:05:07.840
+No lado dos eventos de integração, eu criei eventos mais genéricos.
+
+89
+00:05:08.000 --> 00:05:14.280
+Mas também é interessante criar eventos mais específicos, mais especializados,
+
+90
+00:05:14.360 --> 00:05:19.440
+Para que quem está se inscrevendo, para quem deseja consumir aqueles eventos,
+
+91
+00:05:19.440 --> 00:05:23.480
+Consiga consumir especificamente os eventos que ele precisa.
+
+92
+00:05:23.660 --> 00:05:26.440
+Então, às vezes alguém vai precisar ou tem um consumidor
+
+93
+00:05:26.440 --> 00:05:28.840
+Ali que precisa somente dos eventos de reserva paga.
+
+94
+00:05:29.320 --> 00:05:32.100
+Bom, ele precisa, nesse caso,
+
+95
+00:05:32.140 --> 00:05:35.600
+Se inscrever em todos os eventos de Reservation Status Changed
+
+96
+00:05:35.600 --> 00:05:39.700
+E ignorar todos os que não forem de reserva paga.
+
+97
+00:05:39.980 --> 00:05:41.940
+Então, ele precisa lá de acessar, às vezes,
+
+98
+00:05:41.980 --> 00:05:45.480
+Um campo daquele evento para identificar isso. Então,
+
+99
+00:05:45.560 --> 00:05:47.260
+Por isso que é interessante, às vezes,
+
+100
+00:05:47.360 --> 00:05:51.200
+Ter um pouco de mais granularidade nesses eventos.
+
+101
+00:05:51.220 --> 00:05:54.220
+Mas aqui nós estamos simplificando. E aqui para a parte de...
+
+102
+00:05:54.750 --> 00:06:01.150
+Disponibilidade de quartos, nós teremos o evento de Eventory Changed. Beleza? Então,
+
+103
+00:06:01.250 --> 00:06:06.070
+essa daqui vai ser a estrutura dos nossos eventos.
+
+104
+00:06:06.430 --> 00:06:08.990
+E com isso nós temos alguns problemas.
+
+105
+00:06:09.090 --> 00:06:15.530
+Nós resolvemos o problema de uma alta demanda de recursos para leitura,
+
+106
+00:06:15.530 --> 00:06:17.990
+de latência, porém isso introduz problemas.
+
+107
+00:06:18.230 --> 00:06:20.970
+Agora nós vamos ter uma consistência eventual. Então,
+
+108
+00:06:21.010 --> 00:06:22.770
+nós podemos ter o cenário em que nós...
+
+109
+00:06:23.450 --> 00:06:25.630
+atualizamos alguma informação no nosso sistema,
+
+110
+00:06:25.770 --> 00:06:27.930
+porém ela ainda não está disponível para leitura.
+
+111
+00:06:27.930 --> 00:06:30.150
+Quando nós vamos acessar aquela informação,
+
+112
+00:06:30.390 --> 00:06:33.390
+ela ainda está com as informações antigas.
+
+113
+00:06:33.410 --> 00:06:39.630
+Isso porque o banco de dados de leitura é eventualmente consistente.
+
+114
+00:06:39.730 --> 00:06:42.890
+Pode ser que a gente tenha esse problema,
+
+115
+00:06:42.930 --> 00:06:48.250
+um delayzinho aí para que as informações se tornem de fato consistentes.
+
+116
+00:06:48.410 --> 00:06:51.650
+Nós temos que lidar agora com perda de eventos, lembrando que...
+
+117
+00:06:52.200 --> 00:06:57.200
+E aqui já entram duas coisas, principalmente, temos a parte de mensageirinha,
+
+118
+00:06:57.260 --> 00:06:59.780
+então nós precisamos lembrar daquela semântica de
+
+119
+00:06:59.780 --> 00:07:02.040
+entrega de eventos de cada sistema,
+
+120
+00:07:02.120 --> 00:07:05.380
+vai depender muito do que nós estamos utilizando ali como broker,
+
+121
+00:07:05.640 --> 00:07:10.040
+então precisamos lidar com isso. Precisamos lidar também com o fato de, às vezes,
+
+122
+00:07:10.080 --> 00:07:16.680
+eu comitar uma transação no banco de dados para um determinado comando, porém...
+
+123
+00:07:17.290 --> 00:07:22.090
+a aplicação cai, acontece algum problema e eu não consigo publicar o evento.
+
+124
+00:07:22.310 --> 00:07:25.710
+Então eu tenho aí também um cenário de perda de eventos.
+
+125
+00:07:25.750 --> 00:07:29.330
+Eu tenho que lidar agora com ordenação de mensagens,
+
+126
+00:07:29.350 --> 00:07:32.450
+então as mensagens podem chegar fora de ordem,
+
+127
+00:07:32.470 --> 00:07:34.710
+e às vezes o meu sistema não suporta isso,
+
+128
+00:07:34.910 --> 00:07:38.030
+pode ser um problema essa ordenação de mensagens,
+
+129
+00:07:38.050 --> 00:07:43.860
+porque se eu atualizo uma informação duas vezes em sequência,
+
+130
+00:07:43.860 --> 00:07:45.920
+porém... essa ordem é diferente,
+
+131
+00:07:46.220 --> 00:07:47.720
+ela chega diferente no meu consumidor,
+
+132
+00:07:47.880 --> 00:07:53.640
+eu vou ter ali o meu banco de dados de leitura inconsistente,
+
+133
+00:07:53.760 --> 00:07:56.900
+certo? Eu preciso lidar agora com mensagens duplicadas,
+
+134
+00:07:56.980 --> 00:07:59.940
+então pode acontecer de ter duplicidade nessas mensagens,
+
+135
+00:08:00.020 --> 00:08:03.600
+e é por isso que eu tenho que criar consumidores idempotentes.
+
+136
+00:08:04.340 --> 00:08:06.920
+Agora eu tenho mais dificuldade também para fazer o debugging,
+
+137
+00:08:07.180 --> 00:08:11.380
+eu tenho que trabalhar mais a parte de observabilidade, de tracing, de logs,
+
+138
+00:08:11.540 --> 00:08:13.460
+de métricas e assim por diante.
+
+139
+00:08:13.740 --> 00:08:16.620
+Então tem mais componentes de infraestrutura e tudo isso
+
+140
+00:08:16.620 --> 00:08:20.040
+nos leva a uma maior complexidade operacional.
+
+141
+00:08:20.560 --> 00:08:24.860
+Então, segregar o banco de dados é algo interessante, porém não vem de graça.
+
+142
+00:08:24.880 --> 00:08:26.820
+Nós temos que arcar agora com todos esses
+
+143
+00:08:26.820 --> 00:08:30.140
+novos problemas que eles precisam ser resolvidos,
+
+144
+00:08:30.140 --> 00:08:31.800
+eles não podem ser negligenciados.
+

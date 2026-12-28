@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:19.490
+Em alguns módulos anteriores eu comentei sobre técnicas de comunicação intermódulos, inicialmente mais focado no desacoplamento, no forte desacoplamento entre esses componentes, preferencialmente utilizando uma computação distribuída, ou seja, através da rede e através de um balanceamento. Eu comentei sobre Spring Events,
+
+2
+00:00:19.490 --> 00:00:45.050
+que habilita essa comunicação utilizando o próprio framework do Spring e componentes de multi-threading já embutidos no framework para que você consiga estabelecer essa comunicação entre módulos dentro do mesmo servidor. Depois, eu abordei a comunicação entre os módulos utilizando outras estratégias como uma fila através do banco de dados ou uma fila externa mesmo.
+
+3
+00:00:45.050 --> 00:01:08.930
+em que você teria esses componentes, esses modos rodando de forma distribuída, em servidores diferentes, em containers diferentes. Vamos voltar agora um pouco nesse contexto de comunicação e abordar o patterned observer, ou seja, num contexto em que você não vai conseguir separar o seu modulito, ele vai continuar rodando num servidor, ou mesmo que você tenha instâncias dele rodando, você vai...
+
+4
+00:01:08.930 --> 00:01:28.860
+estabelecer uma conectividade entre módulos, dividindo o mesmo contexto de memória, o mesmo contexto de serviço, de processamento. E aí, nesse contexto, você quer estabelecer uma comunicação desacoplada, de fácil da manutenção, etc.
+
+5
+00:01:29.420 --> 00:01:59.050
+Hoje eu quero sair um pouco do contexto mais raso do pattern de Observer e trazê-lo como ele é implementado e como que você pode adaptar o pattern Observer ao seu favor. O pattern Observer é relativamente simples de entender. Você tem basicamente quatro componentes importantes aqui que permeiam essa implementação. E aí você pode, claro, estender, adaptar esse pattern conforme a sua necessidade.
+
+6
+00:01:59.290 --> 00:02:28.780
+O elemento mais importante, ou os elementos mais importantes, é o Observer, que é uma interface que traz basicamente um método update, e o Subject. O Subject é como se fosse o assunto que você está abordando. No exemplo de pagamento, por exemplo, o assunto é o evento de pagamento, a mudança de status do pagamento, enfim, a conclusão do pagamento. Esse seria o nosso Subject, ou o assunto.
+
+7
+00:02:30.080 --> 00:02:58.970
+Nesse subject, você tem uma lista de observers, que é basicamente um ArrayList de elementos, uma coleção de elementos que implementam a interface Observer. Você tem métodos de registro e remoção do observador. E um dos subcomponentes mais importantes que seria a notificação do Observer. É aqui que deveria ocorrer a lógica funcional
+
+8
+00:02:59.750 --> 00:03:23.800
+que vai notificar os observadores através da sua implementação do método update. Esses componentes são importantes porque eles abstraem toda a implementação, ou seja, ele norteia como você implementa e aí você basicamente precisa estender ou implementar essas classes ou essas interfaces para fazer todo o processo acontecer.
+
+9
+00:03:25.080 --> 00:03:53.730
+O subject, por ter uma lista de observers, ele precisa controlar quem ele precisa notificar, os interessados, digamos assim. E ao envolver aqui o chamar, o método notifyObservers, o subject precisa iterar sobre a lista de observadores de forma serial, um após o outro, ou de forma paralelizada, vai depender da sua implementação. E para cada item,
+
+10
+00:03:53.940 --> 00:04:17.590
+iterado na lista, ele vai notificar através do método update. O que vai acontecer após o update não é de controle ou de interesse do subject. O módulo de pagamento, por exemplo, ele não precisa saber o que vai acontecer depois que ele chamar o processo de notificação, depois que ele fizer o update ou chamar o update.
+
+11
+00:04:18.590 --> 00:04:42.050
+Daqui em diante, todo o processo de implementação, a reação, vai ficar a cargo de cada observador, que seria a classe concreta, implementando a interface Observer. O que o Observer A, vamos dizer assim, vai fazer, após ele ser chamado aqui através do update, é de total controle dele.
+
+12
+00:04:43.110 --> 00:05:05.450
+o Subject não precisa ficar sabendo o que vai acontecer de igual modo o Observer B se o Observer B aqui chamar o método Update ou seja o Subject chamar o método Update do Observer através da interface o A não precisa saber e nem o Subject precisa saber o que está acontecendo por isso que é uma solução simples de implementar e promove o desacoplamento
+
+13
+00:05:05.450 --> 00:05:25.150
+técnico, digamos, desses modos. Deixa o processo de implementação mais dinâmica, mais desacoplada e fácil de dar manutenção. Uma leitura daquele diagrama de classes implementada no código seria basicamente este aqui.
+
+14
+00:05:25.480 --> 00:05:46.070
+você poderia ter uma interface para o subject e, obrigatoriamente, uma interface para o observer. O observer é quem você vai notificar imediatamente daquele evento. Então, no contexto da comunicação entre pagamento e o módulo, por exemplo, de pedidos, para você notificar que o pedido andou, avançou,
+
+15
+00:05:46.070 --> 00:05:58.420
+ou o módulo, por exemplo, se você tiver um módulo de controle de estoque, para você notificar que precisa ter uma atualização do estoque, cada módulo, de alguma forma, vai precisar implementar essa interface Observer.
+
+16
+00:05:59.840 --> 00:06:25.910
+E o método update, que é o que vai ser invocado mediante atualização, o corpo que vai carregar aqui, aqui sim é de total propriedade do subject. Ele que rege o que vai ser notificado. Porque veja, eu estou mandando uma informação, uma notificação sobre a ocorrência de um pagamento. O assunto é pagamento. Logo, o conteúdo do update precisa estar relacionado a pagamento.
+
+17
+00:06:27.090 --> 00:06:48.460
+Para você manter um bom desacoplamento, o pagamento não tem que saber nada sobre quem vai implementar o Observer, em outras palavras. A classe que vai implementar o Observer, se for o módulo de pedido, o evento que chegar aqui, ele não deveria ter nada de pedido especificamente. No máximo, alguma informação, algum metadado,
+
+18
+00:06:48.860 --> 00:07:18.580
+que lá no começo talvez tenha sido passado para fazer um tracking daquela informação para uma rastrabilidade funcional. Mas, de forma alguma, seria interessante, ou você traria mais complexidade para a sua implementação, que nesse observer você tivesse informações específicas de quem vai ser notificado. Não, a informação específica de quem está notificando. Ou seja, o conteúdo aqui é puramente de pagamento.
+
+19
+00:07:19.240 --> 00:07:47.820
+Então aqui você pode até inclusive ter uma classe Payment, ou Payment, por exemplo, Processed, alguma coisa nessa linha, para fazer sentido. E aqui seria basicamente o Event, ou Content, e aí vai dar sua implementação. Vou deixar como está, mas tem a ciência de que aqui a informação precisa, para você manter um bom desacoplamento, a informação aqui precisa carregar a informação de quem envia a notificação.
+
+20
+00:07:47.820 --> 00:08:16.090
+e quem vai receber precisa tratar aquela informação da melhor forma. A interface de subject, por sua vez, pode ser facultativa a não ser que você queira, de fato, seguir a risca um bom desenho de arquitetura de software que você preze pelo princípio de ter sempre uma interface e desacoplar ou isolar a implementação. Mas, basicamente, você tem os eventos de registrar o observador, desregistrar e notificar o observador.
+
+21
+00:08:17.140 --> 00:08:37.910
+Quero fazer uma tangente aqui porque esses métodos, especificamente de registrar e desregistrar, eles são úteis quando você quer fazer esse evento de registro e desregistro de um observador em tempo de runtime. O que significa isso? Que você tem um mínimo de
+
+22
+00:08:38.470 --> 00:09:01.470
+dinamismo no registro dos observadores e você tende a fazer isso durante a execução da aplicação se você tem esse dinamismo no seu código pode ser útil mas para o nosso caso especificamente nós não vamos utilizar essas essas metas porque os nossos observadores eles vão ser criados eles vão existir desde o momento de compile time
+
+23
+00:09:01.470 --> 00:09:25.340
+no ato da compilação, no build do seu projeto, os observers já vão existir. Então, esse método especificamente, ele não pode, ele talvez não seja tão útil para o nosso cenário, mas saiba que o desenho original do pattern de observer, você conta com esses componentes. E aí vai do seu, da sua implementação. Se você tem dinamismo, tem tempo de runtime para
+
+24
+00:09:25.340 --> 00:09:45.640
+registrar ou desregistrar um Observer, saiba que você pode contar com esses métodos. Se você não tem, que é o nosso cenário, nós vamos ver na prática, você não necessariamente precisaria dessas funções aqui, desses métodos. Depois disso, você vai para as classes concretas. A classe que implementa o Subject, controla quem que registra,
+
+25
+00:09:46.390 --> 00:10:12.480
+quem que desregistra e o componente de notificação. E aqui que está basicamente o cerne da implementação do Observer. Sempre que essa função for invocada, ela vai iterar sobre os observadores, que está aqui em cima, que foi populada conforme a sua implementação, e para cada item na interação, ele vai notificar através do método update.
+
+26
+00:10:14.470 --> 00:10:42.630
+Observe que a mensagem aqui ela é definida depois. Por exemplo, você tem um método de setMessage que vai ser modificado conforme a necessidade e aí você tem um update que vai reagir a chamada desse método notifyObserver e vai passar a mensagem por aqui. Isso aqui não precisaria ser dessa forma. Você poderia remover esse método e passar a mensagem como parte
+
+27
+00:10:43.070 --> 00:11:06.760
+do processo de notificação. Exatamente assim. No nosso caso, aqui viria o payload do pagamento, por exemplo, payment events, etc. Mas vou manter assim para simplificar. Evidentemente que eu estou mexendo na implementação da interface, logo preciso incluir também o conteúdo aqui.
+
+28
+00:11:07.990 --> 00:11:23.330
+E pronto, agora você simplificou ainda mais esse processo. Quem chamar o NotifyObserver precisa já passar a mensagem sem necessariamente setar aquela informação. E aqui você tem os observadores concretos, a implementação concreta dos observadores.
+
+29
+00:11:24.460 --> 00:11:40.920
+Aqui você tem, de repente, alguma informação metadada do Observer, como o nome daquele Observer. Caso você queira, sei lá, incluir algum componente de login, de tracing que você precisa rastrear, por exemplo, pode ser útil.
+
+30
+00:11:40.920 --> 00:11:58.500
+Mas pelo fato da própria classe que você criar, por exemplo, você não vai criar com o nome ConcreteObserver, você vai criar um Observer com a sua necessidade. No nosso exemplo, aqui poderia ser OrdersPaymentObserver.
+
+31
+00:11:59.730 --> 00:12:21.280
+Por exemplo, seria o observer do lado de pedidos que precisa ser notificado ou atualizado, precisa atualizar, de repente, o status do pedido mediante o sucesso ou o evento, o resultado do pagamento. E aqui o mais importante, a função update.
+
+32
+00:12:22.460 --> 00:12:37.550
+Aqui, de novo, você está recebendo um String Message, mas lembre que aqui você poderia estar recebendo um Payment Event, Payment Processed, alguma coisa nessa linha, ou Event aqui, Content.
+
+33
+00:12:39.460 --> 00:13:06.610
+E o que vai acontecer aqui dentro não diz respeito ao módulo de pagamento, não diz respeito ao subject, ou o que está acontecendo, de fato, do lado do subject. E aqui eu quero deixar um disclaimer. Eu vou reforçar isso mais para frente, mas eu quero já deixar um disclaimer. Lembre-se do seguinte, aqui em cima você tem uma interação for loop do observer. Se acontecer um erro aqui dentro, por exemplo, aqui,
+
+34
+00:13:08.110 --> 00:13:36.170
+ele retornou um throwNew, throwException, alguma coisa assim. Essa exceção, ela vai ser propagada para o Notify. Isso vai afetar os próximos itens da lista. Por exemplo, supondo que você tem uma lista de observers A, B e C. Você está iterando no A. Ele processou, foi com sucesso. Aí, passou para o B.
+
+35
+00:13:36.440 --> 00:14:01.010
+chamou o update do B. E o B retornou esse erro aqui, esse erro vai impedir que ele não processe o evento C. Guarda essa informação, vou voltar na aula já já, reforçar já já, mas lembrem que você tem essa fragilidade que precisa ser contornada. Agora, evidentemente que se você colocar um trycat e não deixar que esse erro se propague para fora, ou um trycat aqui dentro,
+
+36
+00:14:01.010 --> 00:14:22.090
+seria mais interessante, porque você não permite que o erro de um observador propague para o próximo. E é claro, você utiliza uma biblioteca de login apropriada, deixei o Copilot completou aqui, deixei ele completar, mas você poderia utilizar uma estratégia mais sofisticada aqui para login.
+
+37
+00:14:22.970 --> 00:14:49.380
+Mas o mais importante é não deixar que esse erro se propague, porque vai, é claro, dependendo da sua solução. Se um evento de Observer impactar o outro, você teria algum problema aqui. Então, saiba que você tem que contornar isso, levar isso em consideração. E, é claro, você vai ter aqui a classe que vai orquestrar todo esse processo. Num desenho original do Observer você tem
+
+38
+00:14:49.950 --> 00:15:19.550
+as instâncias, a criação dos componentes aqui um a um, a lista de observers que vai implementar aquela classe, lembrando aqui o concrete, ele está utilizando uma classe mais genérica, está instanciando cada um, mas não necessariamente precisa ser implementado dessa forma, você poderia ter objetos específicos aqui, por exemplo, payment orders, alguma coisa nessa linha, aqui ele vai registrar cada observer, e aqui
+
+39
+00:15:19.990 --> 00:15:46.450
+Ele está informando o setMessage e nós removemos esse trecho de código, porque o setMessage notificaria o evento mediante a atualização da mensagem. Mas aqui, como a gente já adaptou, poderia simplesmente chamar o notifyObserver, passando aquela informação, e não precisaria persistir a mensagem do módulo do subject, por exemplo. Aqui ele está desregistrando. Então, de novo, um exemplo de dinamismo.
+
+40
+00:15:46.450 --> 00:16:13.600
+e tem um tempo de runtime, né? Durante o runtime da aplicação, ele está registrando, desregistrando observadores e, de novo, notificando o que acontece com a sua aplicação, enfim, a parte funcional, a regra de negócio, especificamente. Nós vamos utilizar nessa implementação como guia, vou abrir o código do nosso e-commerce, do nosso modulito,
+
+41
+00:16:13.600 --> 00:16:28.540
+Vou implementar, mas vou dar uma adaptada, vou deixar ele um pouco mais simples, porque nós não vamos utilizar essas capacidades de runtime, nós vamos utilizar compile time mesmo, registrar os observers durante compile e deixar o código organizado.
+
+42
+00:16:29.190 --> 00:16:55.790
+Bom, como que você poderia implementar o Observer utilizando algum framework que faça em gestão de dependência, como o Spring ou algum similar? Utilizando as capacidades do próprio recurso de compilação, de compile, e não necessariamente o de runtime, ou seja, deixando o pattern ainda mais simples de implementar. Aqui no nosso módulo, nossa aplicação de módulo Little,
+
+43
+00:16:56.870 --> 00:17:25.080
+Eu tenho aqui a interface de Observer, essa aqui. Ela precisa ser implementada para manter uma coerência com a implementação do pattern. E quem implementar essa classe vai precisar estender ou implementar o método update, no qual eu estou passando o paymentRequested, que já existia. O paymentRequested basicamente carrega os dados do pagamento, o ID do pagamento, a referência, status, etc.
+
+44
+00:17:25.890 --> 00:17:49.990
+E aqui em Publisher é o que de fato vai... é o componente que vai gerenciar essa implementação. Aqui basicamente eu tenho a lista de Subscribers, ou poderia até chamar de Observers aqui. Pode chamar aqui, por exemplo, de Observers. E aí, sempre que houver um evento de Update, o Observer vai iterar em cada
+
+45
+00:17:50.510 --> 00:18:18.120
+em cada elemento da lista, em cada observador, e chamar a sua implementação do método update, que vai carregar consigo o evento de pagamento. Aqui eu não implementei nenhum componente try-catch, deixei simples assim mesmo, mas lembre que se um observer retornar algum erro, esse erro vai propagar, potencialmente impactando o processamento subsequente de outros itens. Talvez aqui você teria que implementar uma outra estratégia, por exemplo.
+
+46
+00:18:18.640 --> 00:18:42.810
+Lembrando que você está utilizando Spring, então você poderia, por exemplo, percorrer utilizando ParallelString sobre essa lista, aí você poderia processar de forma paralelizada. E o mais interessante, quando você faz um AutoWire de uma lista de qualquer coisa, o Spring vai entender que tem múltiplos daqueles itens e vai incluir na lista.
+
+47
+00:18:43.150 --> 00:19:12.700
+Então, qualquer classe que implementar essa interface PaymentProcessedObserver, ele vai aparecer nessa lista automaticamente, o que tira a necessidade de ter que ficar controlando item por item, observer por observer na implementação, ou seja, torna o processo ainda mais dinâmico, eliminando a necessidade de ter métodos como add, observer, removeObserver, etc.
+
+48
+00:19:14.320 --> 00:19:29.110
+E mais ainda, removendo a necessidade de que o payment publisher precise conhecer os observadores, ou você tem que ter uma terceira classe, uma classe intermediária, que conheça os dois.
+
+49
+00:19:29.710 --> 00:19:50.880
+Eu basicamente elimino a necessidade de ter essa classe orquestradora pelo simples fato de ter o recurso do framework de ingestão de dependência. E a implementação da classe aqui do Update, aqui no lado de Order, aqui, por exemplo, você tem Events. Eu já tinha implementado em módulo anterior
+
+50
+00:19:51.040 --> 00:20:21.020
+a classe PaymentRequestListener, que nós utilizamos o componente de Spring Events para fazer a solução. Aqui, basicamente, eu passei a estender da classe Observer, que me forçou, digamos assim, a implementar o método update. E, como eu já tinha implementação do Listener, eu reusei a implementação. Eu criei aqui um on, estou chamando o on, passando o próprio evento que eu estou recebendo aqui, e ele vai ser processado por essa classe normalmente.
+
+51
+00:20:21.360 --> 00:20:45.740
+E o que mudou do lado do PaymentController? Aqui no PaymentController eu tenho a classe EventPublisher implementada aqui na gestão de dependência do Spring. Ele vai ser passado aqui durante a execução da aplicação. Aqui, quando eu chamar o ProcessPayment, ele vai...
+
+52
+00:20:45.740 --> 00:21:11.440
+fazer o update daquele evento, passando aquele evento como argumento, que vai cair nessa implementação do publisher. E aqui mais embaixo, quando tem o resultado aqui do processamento do pagamento, ele também vai fazer a mesma coisa passando agora alguns dados complementares, inclusive o status reason aqui.
+
+53
+00:21:12.100 --> 00:21:31.000
+Vamos descolocar a aplicação para rodar, mas antes deixa eu só desabilitar as funções Async e EventListener para garantir que a gente está utilizando o Observer, o Pattern, e não nenhum componente de conectividade ou comunicação assim quando utilizando Spring Events, por exemplo. Vamos executar então a aplicação.
+
+54
+00:21:33.990 --> 00:21:46.880
+Está rodando na porta 8080. Vamos solicitar uma criação de uma order. Deixa eu só alterar, porque agora estou utilizando a aplicação autocontida, rodando na porta 8080. Vamos solicitar aqui.
+
+55
+00:21:48.740 --> 00:22:08.950
+E vamos solicitar um pagamento também alterando a porta 8080. E dessa vez deixa eu incluir um breakpoint aqui no Payment Controller, um pouco antes de ele solicitar o processamento aqui do... ou a notificação do pagamento. Vamos lá e solicitar o pagamento.
+
+56
+00:22:08.950 --> 00:22:31.870
+Recebi o evento aqui. Vamos entrar dentro da implementação, dentro da classe aqui. Estou aqui. Recebi o evento aqui na classe PaymentProcessPublisher e ele vai iterar sobre cada Observer. Vou abrir aqui a lista de Observers. Por enquanto só tem um, que só tem um módulo
+
+57
+00:22:32.070 --> 00:22:58.940
+de order aqui que está interessado em processar esse evento, ele vai iterar essa lista, vai acessar esse único elemento que tem aqui e chamar o método update dele. Então, eu vou entrar aqui na implementação do update. Vamos na implementação e criar um breakpoint aqui. Vamos lá.
+
+58
+00:23:00.440 --> 00:23:19.510
+acessou aqui, F7 para acessar aqui em cima, e estamos processando aquele evento de pagamento. Vamos retomar, vamos voltar aqui na classe do controller, vamos incluir um breakpoint aqui embaixo. E vamos deixar esse aqui.
+
+59
+00:23:23.830 --> 00:23:43.020
+Como coloquei um delay de 60 segundos, vamos dar um tempo para ele acessar aqui. Vou pausar o vídeo e a gente já volta. Chegou o evento aqui, vamos fazer a mesma coisa, vamos acessar F7 e vamos entrar aqui dentro. Ele vai acessar o ParallelStream novamente e
+
+60
+00:23:44.650 --> 00:24:08.830
+cair aqui no update. E pronto. Recebi o evento de conclusão do pagamento. Vamos especiar aqui o evento que chegou e o pagamento falho por algum motivo ali, por alguma regra que nós implementamos. Bom, esse foi o pattern observer, uma adaptação, uma releitura do pattern observer que você pode adotar e implementar.
+
+61
+00:24:10.000 --> 00:24:24.780
+E com o recurso adicional aqui do próprio Spring, com o uso de injeção de dependência do próprio Spring, você consegue implementar isso de forma desacoplada, enfim, sem nenhum tipo de
+
+62
+00:24:25.360 --> 00:24:51.170
+sem necessidade de ter uma classe de controle, etc. Mas lembrando que o pattern, por si só, se você implementar ele à risca, por si só, talvez ele não vai trazer muito valor. Você vai ter que adequar. No nosso exemplo, nós adequamos aqui, deixamos ele mais enxuto. E por si só, também, ele não vai resolver todos os problemas, como eu disse. Supondo que o processo de
+
+63
+00:24:51.170 --> 00:25:08.230
+de pedido que o módulo de orders tenha processado com erro. Aqui ele retornou um erro. Se isso acontecer e você tem mais observers na lista para processar, isso vai impactar. Certo? Ele vai propagar esse erro para a lista e vai dar algum tipo de problema de qualquer forma.
+
+64
+00:25:09.250 --> 00:25:29.430
+Um outro problema que você pode ter é se você precisa garantir que a comunicação intermódulos, o que de certa forma, pensando assim, não deveria acontecer, mas se você precisa de forte automaticidade nesse processo aqui, nessa comunicação intermódulos. Por exemplo, se o evento de pagamento
+
+65
+00:25:30.660 --> 00:25:50.830
+precisa ser processado em conjunto com uma atômica, com alteração de status do módulo de orders. Claro que se você tem essa situação, ela é muito específica mesmo, então acho que precisa verificar se faz sentido, mas se você tem o Observer processuar, ele não vai resolver esse problema.
+
+66
+00:25:51.540 --> 00:26:09.190
+Então você teria que incluir mais algumas camadas adicionais nele de controle, de repente tornar esse processo de update transacional. Por exemplo, você precisa garantir que o módulo A, B e C, vamos abrir aqui o
+
+67
+00:26:10.170 --> 00:26:34.110
+o desenho aqui, né? Você tem um subject, algum evento de subject, no caso, o pagamento. Ele foi processado e você precisa garantir que desde o subject até o Observer A e B, os updates sejam feitos de forma atômica. Se você precisa garantir isso, você vai ter que ter algum componente transacional aqui desde a camada do subject que propague para essas carinhas aqui.
+
+68
+00:26:35.530 --> 00:26:59.830
+O problema é que se você faz isso, você vai gerar uma forte dependência entre esses módulos e a vantagem de você ter essa separação modulística começa a perder sentido, que é a ideia de que você consiga desacoplar o máximo possível. E a atomicidade, como a gente já falou anteriormente, por si só ela gera um pouco de acoplamento entre esses componentes, entre os módulos.
+
+69
+00:27:00.120 --> 00:27:26.880
+Se você tem isso, verifique se você está no caminho certo. É importante que essa comunicação seja o mais acoplada possível, de forma que o módulo B não dependa necessariamente do módulo A e vice-versa. A comunicação precisa acontecer, precisa ser fácil de dar manutenção, precisa ser intuitiva. Mas se você precisa garantir a atomicidade, aí talvez
+
+70
+00:27:27.930 --> 00:27:43.280
+o uso do pattern nesse contexto pode... não necessariamente que ele vai afetar ou fazer mal a implementação, mas por si só ele não vai resolver e talvez você vai deixar ainda mais complexo a sua implementação. Então, leve isso em consideração.
+
+71
+00:27:43.910 --> 00:28:13.570
+Mas, em linha geral, você poderia usar outras estratégias, por exemplo, o pattern de saga, que é bem comum em arquitetura de software, para você conseguir fazer controles de desfazimento, de rollback, por exemplo, mediante esse tipo de situação. Ou seja, pode trazer uma pseudo-atomicidade nessa comunicação, nessa conexão intermódulos, mesmo utilizando um pattern observer, mesmo utilizando uma comunicação autocontida,
+
+72
+00:28:13.570 --> 00:28:16.100
+dentro do mesmo servidor, dentro do mesmo container.
+

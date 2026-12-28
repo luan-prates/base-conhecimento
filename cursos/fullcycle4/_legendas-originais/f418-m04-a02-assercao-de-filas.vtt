@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.640
+Vamos falar nessa aula sobre a seção de filas.
+
+2
+00:00:03.480 --> 00:00:09.060
+Nós já usamos duas vezes aqui no curso esse comando de assert queue.
+
+3
+00:00:11.580 --> 00:00:14.460
+E ele faz bem mais coisas do que parece.
+
+4
+00:00:15.020 --> 00:00:19.820
+Nós já vimos que ao usá-lo, ele vai criar uma fila lá no Revit MQ.
+
+5
+00:00:20.820 --> 00:00:28.860
+E nós já aprendemos que para poder produzir ou consumir uma mensagem, a fila deve existir antes, senão vai acontecer um erro.
+
+6
+00:00:29.920 --> 00:00:34.060
+Não dá para você poder produzir ou consumir sem ter essa fila.
+
+7
+00:00:34.100 --> 00:00:43.640
+Ou eu crio via painel, aqui com RAPTMQ Management, ou via comando, ou via código.
+
+8
+00:00:43.680 --> 00:00:45.400
+ou via comando ou via código.
+
+9
+00:00:50.960 --> 00:00:51.340
+Mas esse assertQui faz algo além de criar a fila.
+
+10
+00:00:52.560 --> 00:00:53.980
+E se ela já existir?
+
+11
+00:01:00.400 --> 00:01:01.400
+Nós já vimos que se for produzido aqui uma nova mensagem,
+
+12
+00:01:04.980 --> 00:01:07.000
+foi executado o assertQui, ele não vai criar uma nova fila, porque o nome da fila é único.
+
+13
+00:01:07.000 --> 00:01:17.000
+Mas esse assertq faz uma comparação das configurações da fila que estão sendo passadas aqui,
+
+14
+00:01:17.000 --> 00:01:28.640
+com a fila que já está criada no RabbitMQ. Nós podemos ver que a fila tem algumas propriedades. Ela é do tipo
+
+15
+00:01:28.640 --> 00:01:36.920
+clássica e ela tem features. Esse D aqui significa durable, igual a true. Args é justamente
+
+16
+00:01:36.920 --> 00:01:41.640
+o tipo clássico, que é o tipo comum da fila. Mas ao criar a fila eu posso passar todas
+
+17
+00:01:41.640 --> 00:01:51.240
+essas propriedades aqui, então ela tem muitas propriedades. Por padrão aqui nesse assertQ nós não passamos nenhuma informação, então ela vai criar
+
+18
+00:01:51.240 --> 00:01:59.240
+condurable igual a true, que significa que se essa conexão aqui do programa, do producer
+
+19
+00:01:59.240 --> 00:02:11.600
+ou do consumer terminar, essa fila vai permanecer, ela vai ser persistente. Também se o ReptMQ reiniciar e acontecer alguma falha, essa fila vai continuar existindo.
+
+20
+00:02:12.360 --> 00:02:31.380
+Aí se as mensagens vão permanecer ou não, isso depende de como nós estamos publicando as mensagens também. chegar aqui nesse assertq e colocar um durable falso, o que vai acontecer? O reptmq vai lançar
+
+21
+00:02:31.380 --> 00:02:40.760
+um erro de precondition dizendo que tem um argumento inequivalente de durable. Então
+
+22
+00:02:40.760 --> 00:02:47.520
+significa que esse assertq garante uma segurança na hora do programa manipular a fila,
+
+23
+00:02:47.600 --> 00:02:53.660
+se ele está de fato com a fila no formato esperado, principalmente para o caso do consumo.
+
+24
+00:02:54.280 --> 00:02:57.960
+Eu quero consumir uma fila com esse formato.
+
+25
+00:02:58.040 --> 00:03:03.320
+Se eu estou passando aqui dessa forma, significa que, pelo menos por padrão, ela é um durable igual a true.
+
+26
+00:03:03.320 --> 00:03:05.060
+que pelo menos por padrão ela é um durable igual a true.
+
+27
+00:03:08.000 --> 00:03:08.100
+Agora, se eu especifiquei que é um durable igual a falso,
+
+28
+00:03:10.840 --> 00:03:11.080
+então eu estou querendo lidar com uma fila temporária,
+
+29
+00:03:14.120 --> 00:03:14.180
+que vai sobreviver somente nessa conexão.
+
+30
+00:03:17.680 --> 00:03:18.320
+Mas já existe uma fila durável lá, então não vou conseguir consumir.
+
+31
+00:03:22.260 --> 00:03:29.080
+Essa operação é idepotente. Esse conceito é muito importante, ele vai ser muito visto daqui para frente.
+
+32
+00:03:30.160 --> 00:03:37.840
+Significa que isso faz parte de desenvolvimento como um todo.
+
+33
+00:03:37.960 --> 00:03:50.220
+Quando eu tenho uma operação idepotente, se eu fizer ela um milhão de vezes, se eu executar essa operação um milhão de vezes, ela sempre terá o mesmo resultado.
+
+34
+00:03:51.380 --> 00:04:04.020
+Então, se eu chamar esse assert queue e ele ver que não existe a fila no Web Team Queue, ele vai criar a fila com as configurações colocadas ali.
+
+35
+00:04:04.020 --> 00:04:05.820
+Ele vai criar a fila com as configurações colocadas ali.
+
+36
+00:04:10.780 --> 00:04:11.340
+Se ele vê que a fila já existe e tem as mesmas propriedades,
+
+37
+00:04:12.980 --> 00:04:14.460
+então ele não vai fazer nada.
+
+38
+00:04:17.980 --> 00:04:18.460
+Agora, se tem propriedades divergentes,
+
+39
+00:04:20.360 --> 00:04:20.420
+ele lança um erro, mas também ele não faz nada.
+
+40
+00:04:21.740 --> 00:04:23.080
+O resultado é o mesmo.
+
+41
+00:04:27.180 --> 00:04:29.460
+As filas são imutáveis.
+
+42
+00:04:32.100 --> 00:04:36.100
+Uma vez que uma fila já está criada com as suas seguintes propriedades, não tem como
+
+43
+00:04:36.100 --> 00:04:39.580
+mudar. Se por acaso aquela fila precisar mudar,
+
+44
+00:04:40.020 --> 00:04:43.720
+aí nós vamos ter que fazer uma operação de migração, ter que criar
+
+45
+00:04:43.720 --> 00:04:48.180
+uma fila para poder migrar essas mensagens e resetar essa fila.
+
+46
+00:04:48.560 --> 00:04:53.360
+Não tem como fazer uma modificação numa fila já existente.
+
+47
+00:04:53.360 --> 00:05:00.860
+Então essa operação de acessão, ela garante segurança na comunicação que está acontecendo.
+
+48
+00:05:01.000 --> 00:05:05.780
+Imaginando que várias aplicações vão se comunicar com o WebChemQ,
+
+49
+00:05:06.340 --> 00:05:11.560
+é necessário verificar antes se a fila está no formato com as configurações esperadas.
+

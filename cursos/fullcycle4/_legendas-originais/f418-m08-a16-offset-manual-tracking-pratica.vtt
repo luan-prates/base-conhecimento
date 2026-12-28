@@ -1,0 +1,570 @@
+WEBVTT
+
+1
+00:00:00.920 --> 00:00:06.040
+Nesta aula nós vamos falar sobre o rastreamento dos offsets de forma manual,
+
+2
+00:00:06.180 --> 00:00:09.080
+uma vez que nós já vimos de forma automática.
+
+3
+00:00:09.800 --> 00:00:16.760
+E na verdade, esse manual, ele tem duas abordagens quando a gente olha para essas bibliotecas
+
+4
+00:00:16.760 --> 00:00:19.380
+que são mantidas pela equipe do Web Team Q.
+
+5
+00:00:20.120 --> 00:00:28.320
+Vamos fazer aqui o seguinte, vou duplicar esse consumidor e aqui eu vou mudar para Manual Auto Tracking,
+
+6
+00:00:28.320 --> 00:00:37.360
+ou melhor, Manual Auto Tracking, Manual Tracking, controle automático manual, faz as duas coisas ao mesmo tempo.
+
+7
+00:00:39.860 --> 00:00:41.840
+Então temos aqui o nosso consumidor.
+
+8
+00:00:41.840 --> 00:00:43.400
+Então temos aqui o nosso consumidor.
+
+9
+00:00:55.980 --> 00:00:58.540
+Nós podemos falar primeiro de um controle manual sem o RabbitMQ.
+
+10
+00:01:12.880 --> 00:01:13.780
+Então nós vamos acabar usando um storage externo, arquivo, banco de dados, cache, memória, qualquer coisa que você ache que cabe ao seu contexto.
+
+11
+00:01:24.660 --> 00:01:29.460
+Então, para ter esse comportamento aqui, nós não trabalhamos com esse auto-strategy, colocamos um no-tracking strategy,
+
+12
+00:01:29.680 --> 00:01:45.840
+então ele não tem nenhum tipo de rastreamento, e depois vem o subscription listener. inscrito ali no ReptMQ
+
+13
+00:01:45.840 --> 00:01:50.840
+esse evento que é disparado.
+
+14
+00:01:51.820 --> 00:01:52.180
+Então,
+
+15
+00:01:52.740 --> 00:01:55.060
+eu posso
+
+16
+00:01:55.060 --> 00:01:56.880
+fazer um
+
+17
+00:01:56.880 --> 00:01:58.200
+long offset,
+
+18
+00:01:58.820 --> 00:02:00.800
+aí aqui é só a função fictícia, né?
+
+19
+00:02:00.800 --> 00:02:02.120
+Get offset
+
+20
+00:02:02.120 --> 00:02:04.840
+do meu banco de dados.
+
+21
+00:02:11.420 --> 00:02:35.360
+É exatamente isso. Eu poderia colocar aqui o nome do meu consumer. enfim, aí aqui do subscription, na verdade vamos colocar isso aqui igual a nada, porque senão ele não vai me dar o autocomplete,
+
+22
+00:02:35.360 --> 00:02:46.720
+eu vou achar que tem algum problema, aí aqui no offset specification eu posso passar o offset specification offset passando
+
+23
+00:02:46.720 --> 00:02:51.180
+eu poderia colocar uma lógica, se for o primeiro
+
+24
+00:02:51.180 --> 00:02:55.320
+aí vem aqui, offset specification first, ou melhor, se não tem
+
+25
+00:02:55.320 --> 00:02:59.160
+nenhum offset ali no meu storage, caso contrário, coloco
+
+26
+00:02:59.160 --> 00:03:00.860
+aqui o valor que está ali
+
+27
+00:03:00.860 --> 00:03:06.260
+aí dessa, Aí vamos colocar
+
+28
+00:03:06.260 --> 00:03:07.140
+se
+
+29
+00:03:07.140 --> 00:03:12.400
+não tiver offset
+
+30
+00:03:12.400 --> 00:03:14.020
+usar
+
+31
+00:03:14.020 --> 00:03:15.580
+offset
+
+32
+00:03:15.580 --> 00:03:17.820
+specification
+
+33
+00:03:17.820 --> 00:03:20.880
+.first
+
+34
+00:03:20.880 --> 00:03:22.460
+É apenas
+
+35
+00:03:22.460 --> 00:03:23.860
+a nossa lógica.
+
+36
+00:03:23.860 --> 00:03:27.160
+E aí aqui dentro do message handler
+
+37
+00:03:27.160 --> 00:03:29.320
+nós vamos fazer o
+
+38
+00:03:29.320 --> 00:03:30.420
+store
+
+39
+00:03:30.420 --> 00:03:36.120
+my database
+
+40
+00:03:36.120 --> 00:03:37.760
+com o nome do consumidor
+
+41
+00:03:37.760 --> 00:03:41.840
+pra gente poder ter um controle e do offset, seria assim
+
+42
+00:03:41.840 --> 00:03:43.720
+mas
+
+43
+00:03:43.720 --> 00:03:45.540
+isso aqui não seria nada legal,
+
+44
+00:03:46.600 --> 00:03:51.180
+porque se eu fizer esse armazenamento,
+
+45
+00:03:52.100 --> 00:03:56.300
+independente seja o meu storage ou o próprio RabbitMQ,
+
+46
+00:03:56.820 --> 00:04:00.220
+a cada leitura estou fazendo um offset.
+
+47
+00:04:00.340 --> 00:04:03.920
+Isso acaba gerando latência, porque se for aqui o meu database,
+
+48
+00:04:04.480 --> 00:04:07.180
+vai ter uma operação em rede também que está acontecendo.
+
+49
+00:04:07.360 --> 00:04:10.960
+Então, o ideal é que a gente delimite uma condição.
+
+50
+00:04:13.080 --> 00:04:19.560
+Uma condição qualquer, aí eu faço o meu storage.
+
+51
+00:04:20.080 --> 00:04:31.320
+O que é essa condição? Pode ser... você pode ter aqui um número de... você pode contar condições.
+
+52
+00:04:35.320 --> 00:04:42.200
+Número de offsets lidos, um evento específico, você vê ele que...
+
+53
+00:04:42.200 --> 00:04:44.000
+Ah, se acontecer esse evento eu quero armazenar.
+
+54
+00:04:44.580 --> 00:04:47.440
+Então você otimiza o seu processamento,
+
+55
+00:04:47.440 --> 00:04:54.300
+que só nesses determinados eventos que você vai fazer o seu armazenamento, que a gente está falando por storage externo,
+
+56
+00:04:54.300 --> 00:05:10.960
+mas no ReptMQ também, então a ideia seria assim, fazendo um controle total, então nós temos o controle manual sem o RabbitMQ, mas eu posso ter o meu controle manual com o RabbitMQ.
+
+57
+00:05:25.740 --> 00:05:32.920
+aonde que eu estou, pegando aqui esse offset specification getOffset, é onde o consumidor está.
+
+58
+00:05:34.220 --> 00:05:39.720
+E posso colocar aqui no offset specification essa posição.
+
+59
+00:05:40.740 --> 00:05:49.180
+Mas eu não tenho necessidade disso aqui no caso da lib do Java, vou comentar essa parte,
+
+60
+00:05:49.180 --> 00:05:54.100
+porque nós temos o manual tracking.
+
+61
+00:05:54.100 --> 00:06:09.860
+E desse manual tracking, ele está exigindo aqui que eu coloque um .builder nesse caso. É que o builder aqui tem várias formas de lidar, senão ele vai acabar dando erro.
+
+62
+00:06:10.480 --> 00:06:21.820
+O manual tracking, na verdade, ele faz a busca inicial do offset do consumidor no RabbitMQ,
+
+63
+00:06:21.960 --> 00:06:26.400
+então ela não é tão manual assim, e ela deixa que você
+
+64
+00:06:26.400 --> 00:06:32.180
+desenvolvedor delimite a sua condição. Vamos colocar aqui uma condição mais
+
+65
+00:06:32.180 --> 00:06:42.480
+básica, quando o offset, resto da divisão por 2 for igual a 0, apenas para que a
+
+66
+00:06:42.480 --> 00:06:48.700
+gente possa simular aqui um teste. Então eu tenho ali o offset.storeOffset,
+
+67
+00:06:48.900 --> 00:06:52.380
+esse aqui que vai gravar ali no RabbitMQ.
+
+68
+00:06:53.000 --> 00:06:55.140
+Então, tem uma condição qualquer.
+
+69
+00:06:55.280 --> 00:06:56.260
+Então, fica mais fácil.
+
+70
+00:06:57.560 --> 00:07:00.460
+Tiro todo esse controle, mas às vezes eu posso querê-lo,
+
+71
+00:07:00.740 --> 00:07:02.700
+dependendo do que eu estiver fazendo.
+
+72
+00:07:03.500 --> 00:07:06.840
+Mesmo assim, eu não tenho tantas linhas assim.
+
+73
+00:07:06.840 --> 00:07:18.000
+Vamos fazer aqui a exclusão do... eu tenho o testString, quero tirá-lo, então primeiro
+
+74
+00:07:18.000 --> 00:07:26.380
+vamos fazer aqui a produção com aquele batch que nós criamos na aula do AutoTracking,
+
+75
+00:07:26.460 --> 00:07:29.100
+que ele vai publicar 10 mensagens e criar o stream.
+
+76
+00:07:29.900 --> 00:07:30.200
+Pronto.
+
+77
+00:07:30.840 --> 00:07:32.000
+Então, agora...
+
+78
+00:07:36.000 --> 00:07:41.740
+Vamos lá rodar o nosso Manual Tracking.
+
+79
+00:07:42.440 --> 00:07:42.760
+Pronto.
+
+80
+00:07:44.060 --> 00:07:48.960
+Vamos verificar quantas mensagens tem. Olha só, 14.
+
+81
+00:07:52.440 --> 00:08:01.660
+Então, ele conseguiu armazenar só mais 4, vamos considerar só mais 4 mensagens,
+
+82
+00:08:01.660 --> 00:08:04.100
+além de onde a posição que ele está lendo.
+
+83
+00:08:04.280 --> 00:08:06.060
+Mas vamos fazer aqui um outro teste, olha só.
+
+84
+00:08:06.560 --> 00:08:10.360
+Eu vou tirar essa condição daqui, salvando,
+
+85
+00:08:10.360 --> 00:08:14.440
+e também eu quero excluir o string.
+
+86
+00:08:17.840 --> 00:08:22.280
+Então agora, vamos pegar aqui, vou tirar os dois,
+
+87
+00:08:22.660 --> 00:08:24.700
+porque senão fica ruim.
+
+88
+00:08:25.240 --> 00:08:26.420
+Então primeiro eu vou produzir.
+
+89
+00:08:28.420 --> 00:08:30.680
+E agora eu vou consumir.
+
+90
+00:08:34.220 --> 00:08:37.380
+Vamos verificar quantas mensagens tem aqui.
+
+91
+00:08:42.180 --> 00:08:51.380
+Ora, só tem uma mensagem a mais, na verdade até veio agora para 17.
+
+92
+00:08:51.380 --> 00:08:58.160
+Tem que atualizar para que a gente veja o número final.
+
+93
+00:09:14.220 --> 00:09:18.320
+Bom, não era para estar com offset igual a 20, porque eu tenho 10 publicadas mais 10 do store do offset. Tem 17.
+
+94
+00:09:19.340 --> 00:09:25.220
+Por que só tem mais set?
+
+95
+00:09:26.540 --> 00:09:30.040
+exatamente porque esse manual tracking strategy
+
+96
+00:09:30.040 --> 00:09:31.720
+ele não é tão manual assim
+
+97
+00:09:31.720 --> 00:09:34.960
+tem aqui o check interval
+
+98
+00:09:34.960 --> 00:09:38.200
+que por padrão é 5 segundos
+
+99
+00:09:38.200 --> 00:09:41.800
+que ele considera de intervalo
+
+100
+00:09:41.800 --> 00:09:45.400
+para ir fazendo esse store do offset.
+
+101
+00:09:45.400 --> 00:09:59.000
+Então isso aqui é uma... vamos colocar assim, um manifesto de armazenar o offset.
+
+102
+00:10:12.180 --> 00:10:22.120
+Então nesse intervalo de 5 segundos, isso depende exatamente da execução que está acontecendo. Então se eu ficar fazendo vários store offsets, sendo que meu processamento é muito rápido,
+
+103
+00:10:22.120 --> 00:10:26.580
+meu processamento é muito rápido,
+
+104
+00:10:28.160 --> 00:10:30.240
+ele só vai pegar o maior.
+
+105
+00:10:32.620 --> 00:10:37.180
+Então, imaginando que eu tenha os offsets 0, 2, 3 e 4.
+
+106
+00:10:37.860 --> 00:10:40.700
+Se eu faço o store em sequência
+
+107
+00:10:40.700 --> 00:10:44.560
+e ele é muito rápido, considerando que ele tem
+
+108
+00:10:44.560 --> 00:10:46.000
+o intervalo padrão
+
+109
+00:10:46.000 --> 00:10:47.820
+de 5 segundos,
+
+110
+00:10:47.820 --> 00:10:49.920
+ele só faria um.
+
+111
+00:10:49.920 --> 00:10:52.440
+Tudo depende também
+
+112
+00:10:52.440 --> 00:10:55.140
+de outros fatores
+
+113
+00:10:55.140 --> 00:10:58.160
+que são
+
+114
+00:10:58.160 --> 00:11:03.040
+a execução do seu consumidor, se ele está rodando muito bem. Aqui a gente está rodando com o NodeMOM,
+
+115
+00:11:03.040 --> 00:11:03.860
+aí tem
+
+116
+00:11:03.860 --> 00:11:08.100
+outras influências nesse caso, mas então eu tenho quatro
+
+117
+00:11:08.100 --> 00:11:17.280
+Store Offset em sequência, então ele vai pegar somente o maior naquele intervalo de 5 segundos, então isso evita que a gente fique
+
+118
+00:11:17.280 --> 00:11:26.060
+fludando o Storage do ReptMQ nesse caso, então é um manual com um certo controle automático.
+
+119
+00:11:26.060 --> 00:11:34.400
+Aí você pode apenas colocar a sua condição, que seja analisando a mensagem, o tipo do evento e etc.
+
+120
+00:11:35.420 --> 00:11:41.000
+E aí aqui a gente já vê todo o arco do que tem que ser feito em outras stacks.
+
+121
+00:11:41.540 --> 00:11:47.780
+As outras libs da equipe do ReptMQ é mais ou menos essa pegada, claro que as linguagens são diferentes,
+
+122
+00:11:47.940 --> 00:11:51.140
+mas se você pega ali o Node e o Python,
+
+123
+00:11:52.500 --> 00:11:55.700
+elas vão deixar essa questão de fazer o carry da offset,
+
+124
+00:11:55.920 --> 00:11:59.880
+você tem lá a chamada que você faz para buscar o offset
+
+125
+00:11:59.880 --> 00:12:03.880
+e depois para poder colocar na configuração do consumidor,
+
+126
+00:12:03.880 --> 00:12:05.660
+vai ficar muito mais transparente.
+
+127
+00:12:05.700 --> 00:12:12.860
+Mas no final das contas, aqui no handler da vida, você vai ter lá um message.storeofset
+
+128
+00:12:12.860 --> 00:12:17.800
+ou qualquer outra variável que você recebe aqui nesse handler.
+
+129
+00:12:21.660 --> 00:12:27.300
+No caso do JavaScript, eu não lembro se é exatamente de mensagem, mas é exatamente assim, você coloca o await.
+
+130
+00:12:28.240 --> 00:12:33.300
+E aí se você quer fazer um controle do tipo do Java, que acaba tantas mensagens,
+
+131
+00:12:33.300 --> 00:12:38.080
+aí você vai ter que fazer o algoritmo disso, criar aqui um count.
+
+132
+00:12:40.460 --> 00:12:46.840
+Vai ter que ter um let count read messages,
+
+133
+00:12:47.840 --> 00:12:51.200
+aí você vai zerando ele, enfim,
+
+134
+00:12:51.740 --> 00:12:58.500
+que é a lógica do que a gente aprende quando nós estamos aprendendo linguagens de programação,
+
+135
+00:12:58.860 --> 00:13:02.360
+mas nós temos esse controle com qualquer tipo de biblioteca.
+
+136
+00:13:02.360 --> 00:13:06.400
+A questão, como eu havia falado lá atrás, é claro que você precisa entender a biblioteca a questão como eu havia falado lá atrás
+
+137
+00:13:06.400 --> 00:13:08.200
+é claro que você precisa entender
+
+138
+00:13:08.200 --> 00:13:10.180
+a biblioteca, mas o mais importante
+
+139
+00:13:10.180 --> 00:13:11.960
+é entender
+
+140
+00:13:11.960 --> 00:13:14.000
+os fundamentos
+
+141
+00:13:14.000 --> 00:13:16.160
+porque aí você sabe como
+
+142
+00:13:16.160 --> 00:13:17.600
+as coisas estão funcionando
+

@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.960 --> 00:00:18.800
+Nesta aula, nós vamos ver outro exemplo de modus utilizando o LocalStack, que é uma ferramenta que provê um ambiente simulado da AWS que pode ser executado na sua máquina. Então, você pode acessar serviços como o de mensageria,
+
+2
+00:00:18.800 --> 00:00:37.020
+como o SQS ou até o S3 para armazenamento de arquivos, sem ter que se conectar na sua cloud, ficar criando conta, várias configurações sendo feitas e até correndo o risco de conectar na cloud em produção. Enfim, o local stack é muito famoso.
+
+3
+00:00:37.340 --> 00:01:04.680
+Aqui na parte de módulos, podemos ver que ele tem essa certificação, esse selo que está aqui. A LocalStack também é uma empresa, então ela está certificando que essa disponibilização do test containers do LocalStack está ok, é segura, está sendo bem feita. E nós temos a disponibilidade para essas stacks que estão aqui, Node.js é apenas uma delas.
+
+4
+00:01:04.680 --> 00:01:22.260
+Nós podemos fazer ali o new localStackContainer. Eu quero mostrar um exemplo de subir o localStack provendo um bucket S3 para que nós possamos testar o piloto de arquivos. Veja a diferença disso.
+
+5
+00:01:23.970 --> 00:01:46.390
+Porque normalmente em testes, não estou falando de testes de unidade, que você iria fazer um mock ali do payload ou da manipulação do arquivo, em um teste de integração convencional, você vai conectar numa cloud, você vai conectar na WSS3 direto, vai ter essa disponibilidade.
+
+6
+00:01:46.480 --> 00:02:01.300
+pode ser até que tem, mas aí você vai ter latência porque você vai ter que fazer as chamadas na cloud ali para valer. Mas normalmente o que acaba acontecendo? Você faz armazenamento local
+
+7
+00:02:01.410 --> 00:02:31.320
+tendo um feedback nos seus testes muito mais pobre, porque você não vai conseguir testar permissões, se o arquivo está público, se está privado, links temporários para poder fazer download, enfim, uma série de configurações. Então é justamente esse problema que o TestContainer vem resolver. Mas mesmo que você colocasse um Docker Compose para o local stack, você fica privado daquela configuração que está no Docker Compose. O TestContainer permite que você crie o container
+
+8
+00:02:32.770 --> 00:02:46.550
+quantas vezes você quiser, de maneiras diferentes, se adeque à necessidade do teste. Para que a gente possa usar o local stack é necessário instalar a parte de módulos dele
+
+9
+00:02:47.300 --> 00:03:14.870
+específica, que é o arroba-teste-containers-local-stack. E eu estou utilizando aqui duas libs da AWS, o client s3 e esse lib storage, para que a gente possa manipular o bucket e também fazer o payload. Daqui a pouco eu vou só pincelar os testes que estão sendo feitos. Então, é necessário fazer a instalação dos três pacotes, como eu já havia falado. Então, aqui tem a definição do container, que é muito simples.
+
+10
+00:03:15.190 --> 00:03:41.330
+faz um new local stack container, passando a imagem. Com o environment, passamos a variável services com os serviços que queremos que sejam habilitados. Então, passando apenas S3, todos os outros serviços, como SQS e outros, não vão ser habilitados. Basta colocar, entre vírgula, os outros serviços que você quer que sejam habilitados. E nós já temos uma...
+
+11
+00:03:42.930 --> 00:04:03.880
+Um connection RI para poder fazer a conexão como está acontecendo aqui nesse S3 client Então já temos aqui um client que pode manipular o S3 criando bucket, excluindo bucket, fazendo qualquer coisa que for Então imagine que você está fazendo um teste de integração sem mudar nada, sem fazer um mall aqui
+
+12
+00:04:03.880 --> 00:04:31.110
+sem fazer armazenamento local, você tem um ambiente, não é AWS, mas é o ambiente mais próximo possível que você vai acabar achando. Aqui nós temos o stop do container depois do after all, que tem before all, mas aqui a cada teste criamos um novo bucket para poder testar o armazenamento através dessa variável que está definida aqui, que tem esse bucket que é definido, e depois de cada teste
+
+13
+00:04:31.110 --> 00:04:47.620
+Fazemos a listagem dos objetos, excluindo-os. Uma forma de fazer a limpeza, uma vez que eu tenho um container só, mas poderia criar vários também se fosse necessário. Aquela história da gente entender qual é a necessidade, se o ambiente vai suportar a execução de vários containers.
+
+14
+00:04:48.700 --> 00:05:14.870
+E aí tem os testes. Daqui pra baixo é a manipulação do Node, questões da própria lib. Mas a questão é, você não mudaria os seus testes, são os mesmos feedbacks. Vamos olhar, como fizemos com o Postgres, a parte da tipagem primeiro. Então temos o container que é criado, não tem muitas informações adicionais, apenas um resolve name,
+
+15
+00:05:16.250 --> 00:05:40.010
+um lambda-section, que é a parte de lambdas da WS, e o container criado tem apenas a porta e o getConnectionRI. Inclusive, vamos até rodar, antes de continuar, para que a gente possa ver esse endereço que é criado. Ele vai rodar aqui alguns testes. Eu já tinha rodado, na verdade, antes, porque o local stack demora um pouco para baixar, porque a imagem é um pouco grande.
+
+16
+00:05:40.010 --> 00:05:59.720
+Aqui temos o local stack S3 rodando na porta 32801, que vai ser uma porta exposta na minha máquina totalmente aleatória. Então ele fez o teste upload, download, enfim, podemos fazer o que quiser sem ficar fazendo aqueles mocks.
+
+17
+00:05:59.720 --> 00:06:27.480
+Podemos ver aqui no Review em Explorer View o código-fonte do JavaScript. Então, aqui nós vamos ter muito mais configurações, como exposição de porta, estratégia, ele está vendo se tem um ready, não tem mais nenhuma outra estratégia, então no caso aqui não temos um waitForAll e startupTimeout. Mas aqui já tem definições de algumas questões de rede,
+
+18
+00:06:28.490 --> 00:06:52.050
+o Lambda Session ID, enfim. Nós vamos acabar encontrando em muitos módulos várias configurações que vão melhorar a experiência dessa imagem para desenvolvimento, porque o caso do local stack é só para Dev mesmo. Mas vamos pegar o caso de um Kafka. Eu tenho a imagem do Kafka que eu posso rodar
+
+19
+00:06:53.500 --> 00:06:58.580
+em produção ou rodar em dev.
+
+20
+00:06:59.560 --> 00:07:25.260
+eu sei muito bem e é muito bom, na verdade, vão ter várias configurações específicas para acelerar o ambiente de desenvolvimento que normalmente você não faria ou quebraria a cabeça para fazê-lo. Então vemos aqui mais um exemplo bacana e aqui sim nós teremos um ganho substancial nos testes de integração usando algo o mais próximo do real possível, que essa é a ideia.
+

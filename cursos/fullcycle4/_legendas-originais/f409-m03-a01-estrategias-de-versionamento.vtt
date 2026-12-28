@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:01.630 --> 00:00:20.470
+E aí pessoal, então agora vamos falar sobre estratégias avançadas aqui sobre versionamento. Então a gente falou bastante já sobre requisições, cache, secret breaker, hate limit, assim por diante. A gente vai falar sobre versionamento que a gente já falou um pouquinho na teoria, mas a gente vai falar um pouquinho mais sobre como evoluir a API sem sair quebrando tudo na sua aplicação, tá?
+
+2
+00:00:20.740 --> 00:00:46.660
+Então aqui o desafio da evolução basicamente a gente tem um cenário onde a gente tem mais de 50 clientes dependendo da sua aplicação, 10 milhões de requisições por dia, a gente tem um zero downtime permitido, então a gente tem um 99.9999 várias vezes, e a gente tem uma migração gradual migratória. Então a gente tem obrigatoriamente que gradualmente aumentar uma migração. Então se eu for lançar o V2, eu tenho que tomar muito cuidado com o V2 e o que que eu vou fazer com esse V2?
+
+3
+00:00:46.660 --> 00:01:09.070
+Eu não posso quebrar quem tá usando o V1 ou V2 e quer migrar pro V3 e assim por diante, tá? Então o problema é como evoluir sem quebrar a compatibilidade. Então o resultado é que você pode perder cem mil dólares ali, reais em horas em transações, porque você migrou, começa a quebrar tudo e pra você voltar, até você voltar até dar rollback de todas as réplicas, você já perdeu muito dinheiro. Então tem que tomar muito cuidado
+
+4
+00:01:09.070 --> 00:01:24.760
+evolução e migração de versão. Então o versionamento por URI aqui nesse caso seria você tem um barra P e barra V1 você migra para barra P e barra V2. Então ele é simples e explícito porque eu vejo que mudou do V1 para o V2 é claro a migração
+
+5
+00:01:24.760 --> 00:01:42.380
+Você tem um cache independente por versão, então eu tenho basicamente você pode colocar o cache por path e o cache por path ele vai colocar diferente para v2 então não tem risco de quebrar porque o cache tá diferente. O back é fácil porque você simplesmente volta para o v1 e a compatibilidade é total porque você basicamente mantém o mesmo funcionamento.
+
+6
+00:01:42.380 --> 00:02:12.210
+Porém, nós temos as desvantagens. A URL prolifera, porque a pessoa pega o V2 e sai mandando pro amigo, pro outro time, e fala, ah, essa URL é certa, é V2. Aí, ah, não, essa URL é certa, é V2, é V2, é V2. Você sai proliferando essa URL errada, porque se você der callback pra V1, ela é inválida. Você tem a manutenção de múltiplas versões, porque você vai ter várias versões pra poder utilizar, já que quem utiliza V1 talvez continue utilizando V1, se você manter ela habilitada, então você tem que dar manutenção em múltiplas versões.
+
+7
+00:02:12.210 --> 00:02:29.580
+a complexidade de roteamento então fica mudando de v1 para v2 se você utiliza por exemplo um route 53 utiliza um load balancer API Gateway fica fazendo complexidade esse roteamento é muito complexo de você colocar logo na API se é v1 ou v2 é complexo fazer essa migração
+
+8
+00:02:29.580 --> 00:02:51.460
+E a documentação é fragmentada, porque eu estou vendo a documentação do V1 ou do V2. Até que ponto essa documentação é válida e não é mais V2? Então fica difícil, tá? No caso de uso de API pública com clientes diversos, é um bom cenário aqui. É um cenário que pode acontecer essas vantagens e desvantagens, tá? Versionamento por cabeçalho. Aí você pode colocar aqui basicamente a versão no header, tá?
+
+9
+00:02:51.460 --> 00:03:16.540
+e aí as vantagens a url é limpa porque fica barra user por exemplo você tem um controle granular porque você basicamente tá colocando ele como header o cache é centralizado já que a aplicação é a mesma só muda a versão do header então fica um pouquinho diferente mas fica bem parecido com o último método evolução transparente a pessoa nem viu que mudou ou se viu é muito ali olhou muito no detalhe requisição que mudou o header tá
+
+10
+00:03:16.540 --> 00:03:46.530
+desvantagem menos visível para desenvolvedores a pessoa tem que debugar para saber que ó veio dentro do header ver essa informação principalmente para quem tá vendo um front-end por exemplo se você utiliza front-end aí fica mais difícil ainda ver que aquele header tá ali debugging complexo porque tá dentro do header pode conflitar com outros headers cache mais complexo porque você vai ter que ficar pegando o header toda hora e é menos intuitivo tá ou então o caso de usar pé interna microserviços podem utilizar essa versão amento por
+
+11
+00:03:46.530 --> 00:04:03.420
+Content Negotiation. Então a gente tem aqui um outro formato de estratégia que é o Accept mais o Content Type. Acontece bastante esse, tá? É um padrão HTTP nativo. Ela tem uma flexibilidade máxima aqui porque você utiliza headers aqui para poder aceitar ou não e pelo Content Type.
+
+12
+00:04:03.420 --> 00:04:19.540
+a evolução é gradual e você tem um cache otimizado porque você tá utilizando formatos ali do content tá então você tem uma desvantagem que a complexidade porque é bem complexo você ficar tratando com dente type nas aplicações que aquele mesmo que a gente coloca aplication barra de ism e assim por diante tá
+
+13
+00:04:19.540 --> 00:04:38.320
+Você tem uma curva de aprendizado para aprender a aplicar o Accept com o Content-Type, porque vai ser basicamente uma negociação pelo Content, como a gente já sabe, como a gente leu ali em cima. Então você vai ter um debugging mais desafiador, porque vai ser baseado no Accept e no Content-Type. Então já era difícil com o Header, com o Accept e o Content-Type vai ser um pouquinho mais.
+
+14
+00:04:38.320 --> 00:05:04.740
+E ele é menos documentado, né? Porque ele vai basear muito na implementação do código. Então, caso de use API que precisa de múltiplos formatos. Então, eu vou ter basicamente um versionamento de V1 para V2, de uma aplicação que retorna XML, JSON, Text e assim por diante. O Content-Type e o Accept é a melhor estratégia sempre, tá? O Content-Type e o Accept, na maioria das vezes, é o melhor cenário, beleza? Então, Feature Tangle em APIs. Lembra que a gente falou lá no The Secret Breaker?
+
+15
+00:05:04.740 --> 00:05:27.580
+Então, experimentação controlada. Ele é não só bom pra isso, a gente vai chegar lá, mas você tem um Feature Toggle que basicamente liga ou desliga alguma implementação pra você. Então tem um header, por exemplo, de Feature Flag. Eu vou e coloco New Pricing. Aí eu vou e verifico na pessoa que vai chamar minha requisição, ela vai e me pergunta ou me fala se ela quer aquela feature ligada. Esse é um formato, geralmente Feature Toggle pode ser feito por configuração também.
+
+16
+00:05:27.580 --> 00:05:55.450
+por variável de ambiente, por arquivo JSON, arquivo YAML de configuração, tanto faz, ou pelo usuário pedindo ou não aquela feature, tá? Isso é ótimo porque você consegue fazer Gradle Rollout, então você consegue fazer tipo um canary aqui, que 5% das requisições mandam o header feature new pricing, aí depois 25%, aí depois 100%, você consegue controlar por quantas requisições são enviadas o header, tá? É um formato legal de você fazer uma migração gradual, fica bem legal também, tá?
+
+17
+00:05:55.450 --> 00:06:25.200
+Benefício disso, teste em produção, fica fácil você testar, porque você consegue colocar 1% das execuções com o feature flag ativo, e aí você consegue adicionar uma feature sem quebrar todo o resto. Callout instantâneo, porque você simplesmente volta aquele 1% para não enviar mais o header e volta a funcionar. Você tem o A-B test, migração gradual também, como a gente falou. E você, por exemplo, tem o Getly, um exemplo, barra ping, barra pricing. Não sei se você viu, não serve dois, não faz diferença, mas eu coloco um feature, coloco o new algorithm, por exemplo, e eu vou e coloco para ele enviar
+
+18
+00:06:25.200 --> 00:06:48.960
+esse feature falando que eu quero esse novo algoritmo como uma nova feature se quebrar só eu quebrei se quebrar só uma porcentagem quebrou e não todo mundo como seria uma vignação de v1 para v2 tá princípio da extensão sem quebrar então a gente tem a regra de ouro basicamente que adicionar nunca remova então se você tem um campo com 20 campos nunca muda eu nunca quebra nunca remove um daqueles 20 campos tentando o máximo adicionar
+
+19
+00:06:48.960 --> 00:07:07.760
+sempre adicionar e tentar invalidar depois algo do tipo então novos campos são opcionais campo existente permanece básico tá para não quebrar nada valores padrões para novos campos então a pessoa não pode quebrar por não enviar um campo novo ela tem que ter um valor padrão para você fazer uma migração sem quebrar tudo tá sempre para trás
+
+20
+00:07:07.760 --> 00:07:27.710
+versão antiga continua funcionando tá então eu falei ali que o v2 pode descontinuar o v1 que é o que mais acontece mas não deveria tá então sempre manter o v1 por funcionando por alguns dias semanas para ver o que vai acontecer e para ter uma migração tá depreciação gradual não abrupta e comunicação clara sobre mudanças mandar documentação colocar
+
+21
+00:07:27.710 --> 00:07:56.140
+flag de deprecated, por exemplo, colocar depreciado lá no OpenAPI, retornar para o usuário de alguma forma que está sendo depreciado, deprecado aquele endpoint, sempre avisar. Documentação LA, Tindlog detalhado. Eu sei que é difícil, eu sei que muitas vezes não acontece nas aplicações, a gente tem um Tindlog, mas é um bom formato de a gente ter. Exemplos de migração e timeline de depreciação. Então, a pessoa saber que aquele dia, daquela semana, daquele mês, não vai mais funcionar.
+
+22
+00:07:56.140 --> 00:08:23.990
+E aí ela se prepara e foi avisado antes caso aconteça alguma coisa. Claro que você vai ajudar a fazer a migração, mas você tá meio que coberto por um aviso prévio, tá? Então um caso de uso para sistema de missão crítica, como isso seria? Então a gente tem um cenário de sistema bancário, por exemplo, que roda 24 por 7 ali. Vai rodar todo dia, o dia inteiro. Você tem que ter zero downtime porque a aplicação não pode cair se o cara quiser fazer um Pix 4 da manhã. E você tem um compliance regulatório e auditoria completa, né? E complexa também.
+
+23
+00:08:23.990 --> 00:08:40.630
+Então, a primeira fase, nova versão em Shadow Mode, então você lança uma versão ali escondida e deixa ela rodando pra ver se não quebra nada de build, de configuração. Fase 2, 1% do tráfego pra nova versão, isso utilizando Canary, utilizando header de Feature Toggle, aí você decide, tá?
+
+24
+00:08:40.630 --> 00:09:07.460
+fase 3 graduação aumento você aumenta-se nesse gradual né você aumenta essa requisição essa quantia de porcentagem então de um por cento vai para cinco deu tudo certo 25 deixa umas duas três horas cinquenta por cento três quatro horas 75 por cento deixa mais umas horas cem por cento não quebrou mantém quebrou volta tudo tá então se viu que alguma coisa do problema já volta tudo mas o aumento tem que ser gradual tá
+
+25
+00:09:07.460 --> 00:09:29.440
+100% nova versão então você coloca todo mundo para a nova versão se acaso não tiver dado nenhum problema e aí você começa a depreciar a versão antiga sem matar ela sem derrubar a versão antiga inteira e o resultado disso é uma migração ali em seis meses aqui colocando um prazo muito extenso para uma aplicação muito complexa mas geralmente a migração é feita em dias ou semanas no máximo tá
+
+26
+00:09:29.680 --> 00:09:51.450
+Então, aqui depende muito da empresa, do cenário que você está trabalhando. Aqui eu trouxe uma missão crítica, então não é em dias ou em horas que você vai fazer uma migração. Pelo menos não recomendado é não fazer isso. Mas aí você consegue fazer de um formato ali para não ter que causar problemas nem prejuízo para a empresa, beleza? Então, é isso. Vejo vocês na próxima aula.
+

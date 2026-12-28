@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:01.680
+Vamos lá então, pessoal.
+
+2
+00:00:01.840 --> 00:00:06.000
+Vamos começar o nosso terceiro módulo aqui do curso de
+
+3
+00:00:06.000 --> 00:00:10.780
+Postgres e vamos falar um pouquinho sobre gerenciamento de conexões.
+
+4
+00:00:11.640 --> 00:00:16.160
+Eu acho que gerenciamento de conexão talvez
+
+5
+00:00:16.160 --> 00:00:20.200
+seja o calcanhar de Aquiles de muitas aplicações.
+
+6
+00:00:21.240 --> 00:00:27.740
+Se você já teve um servidor saturado por quantidade de requisições,
+
+7
+00:00:29.310 --> 00:00:33.490
+Provavelmente por não fazer um gerenciamento de conexões
+
+8
+00:00:33.490 --> 00:00:35.250
+ou fazer um mau gerenciamento de conexões.
+
+9
+00:00:36.430 --> 00:00:40.870
+Eu acho que no Postgres é muito importante esse tema
+
+10
+00:00:40.870 --> 00:00:43.570
+pelo que a gente falou lá no nosso módulo 1.
+
+11
+00:00:43.730 --> 00:00:47.230
+No módulo 1 a gente falou um pouco sobre alguns conceitos e sobre alguns
+
+12
+00:00:47.230 --> 00:00:53.830
+processos e a gente aprendeu que cada
+
+13
+00:00:54.270 --> 00:00:57.830
+conexão no Postgres é um processo dedicado.
+
+14
+00:00:58.230 --> 00:01:02.990
+Então, é muito importante a gente saber lidar com esses processos.
+
+15
+00:01:03.350 --> 00:01:07.430
+A gente vai falar um pouquinho aqui de connection pooling,
+
+16
+00:01:07.490 --> 00:01:14.030
+porque ele é obrigatório de ser
+
+17
+00:01:14.030 --> 00:01:16.390
+utilizado em uma aplicação que utiliza o Postgres.
+
+18
+00:01:17.070 --> 00:01:20.010
+Então, antes da gente ir
+
+19
+00:01:20.580 --> 00:01:22.080
+para essa parte do connection pooling,
+
+20
+00:01:22.120 --> 00:01:27.540
+vamos falar um pouquinho de por que é um desafio o gerenciamento de conexões.
+
+21
+00:01:27.980 --> 00:01:31.740
+Exatamente por ser um processo dedicado, como a gente falou lá no módulo 1.
+
+22
+00:01:31.880 --> 00:01:36.540
+O custo de criar e destruir um processo é muito alto.
+
+23
+00:01:37.190 --> 00:01:41.150
+Então, em uma aplicação web moderna,
+
+24
+00:01:41.190 --> 00:01:44.590
+se a gente for pegar lá, vamos lá, uma HTTP,
+
+25
+00:01:44.910 --> 00:01:50.630
+o tempo de vida de uma requisição HTTP é de milissegundos. É muito rápido.
+
+26
+00:01:51.230 --> 00:01:56.930
+Se você abre uma nova conexão para cada uma dessas requisições,
+
+27
+00:01:57.680 --> 00:02:01.320
+o overhead de criação e destruição de processos
+
+28
+00:02:01.320 --> 00:02:03.880
+no backend satura o servidor muito rápido.
+
+29
+00:02:05.300 --> 00:02:11.220
+Então, para uma aplicação que precisa escalar para muitos usuários,
+
+30
+00:02:11.380 --> 00:02:14.840
+você vai bater no limite de conexões.
+
+31
+00:02:14.980 --> 00:02:17.940
+Vai ser a primeira coisa que vai te travar.
+
+32
+00:02:18.040 --> 00:02:20.380
+Vai ser um gargalo na sua escalabilidade.
+
+33
+00:02:21.190 --> 00:02:24.210
+Então... O fato de a gente ter um processo dedicado,
+
+34
+00:02:24.270 --> 00:02:26.990
+o fato disso exigir processamento no back-end
+
+35
+00:02:26.990 --> 00:02:30.370
+para cada abertura e fechamento de conexão,
+
+36
+00:02:30.460 --> 00:02:35.580
+leva a gente às necessidades que a gente vai falar aqui para frente, né?
+
+37
+00:02:36.420 --> 00:02:41.080
+Principalmente do connection pooling, que eu acho que é um dos mais importantes,
+
+38
+00:02:41.100 --> 00:02:42.420
+e do PID Bouncer também,
+
+39
+00:02:42.500 --> 00:02:44.380
+a gente vai falar um pouquinho aqui. Tá bom?
+
+40
+00:02:44.460 --> 00:02:47.820
+Então vamos ver como que a gente resolve esse desafio aqui.
+
+41
+00:02:49.260 --> 00:02:52.100
+De gerenciamento de conexões no Postgres, a ver se no próximo vídeo.
+

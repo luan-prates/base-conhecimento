@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:27.120
+Olá, pessoal. Seja bem-vindo à nossa quarta aula do sexto módulo. Eu estou muito feliz com o que a gente conquistou nesse módulo. Esse módulo foi extremamente importante para que você amplie a sua visão com relação à arquitetura multitenancy e como é que esses dados são propagados desde a porta de entrada da minha aplicação, que é o API Gateway, como ele é propagado dentro da minha infraestrutura e serviços, como também eu consigo, lá na ponta,
+
+2
+00:00:27.660 --> 00:00:36.870
+monitorar todo esse trace, todo esse rastreamento completo, essa viagem do tenant, da requisição dele dentro da minha infraestrutura.
+
+3
+00:00:37.430 --> 00:01:01.340
+Muito legal, né gente? Eu tô muito feliz, realmente é um módulo muito importante, espero que você tenha visto valor nele, tá? E nessa última aula deste módulo nós vamos falar de dois temas que tem uma certa complexidade, vou pedir a sua atenção para que a gente junto consiga destrinchar esse tema e gerar valor para todos nós, tá bom? Então vamos falar de DDD, que temos um curso específico aqui na Full Cycle para
+
+4
+00:01:02.270 --> 00:01:28.860
+deixar esse tema o mais claro possível e multitenância que é o objetivo do nosso curso, tá bom? Então vamos lá. O que é o DDD? Um resumo bem rápido, tá, gente? É uma abordagem de software orientada ao domínio, né? Ou seja, nós vamos construir software, construir soluções voltadas ao nosso domínio. E o foco dessa abordagem é o domínio de negócio complexo, ou seja,
+
+5
+00:01:29.220 --> 00:01:44.910
+Eu tenho um domínio de negócio que, neste exemplo, é um gerenciamento de assinaturas. O meu software é um gerenciador de assinaturas. E a gente tem uma sopa ali de palavras, domínio, linguagem, ubicua, que é o quê? A mesma língua que é fala pelo time de produtos também é
+
+6
+00:01:45.210 --> 00:02:02.160
+A mesma língua é o mesmo idioma da equipe de desenvolvimento. Boundary Context, que é o contexto ali dentro do meu domínio. Um exemplo, pedidos. Normalmente, os microserviços são criados em cima desse Boundary Context, que é limites dentro de contextos do meu domínio.
+
+7
+00:02:02.160 --> 00:02:26.020
+Entidades, pedido, itens, vendas, objetos de valor, agregados, serviços de domínio, que são ações que ocorrem dentro do nosso sistema que não estão ligados diretamente a uma entidade, como calcular frete, eventos de domínio, pedido confirmado, pedido cancelado, pedido emitido, dota emitida, tá bom?
+
+8
+00:02:26.830 --> 00:02:49.190
+Vamos pegar só esse básico do DDD para a gente fazer uma ligação com o nosso curso de arquitetura multi-tenancy, beleza? E aí, por que é importante a gente trabalhar com DDD em arquitetura multi-tenancy? O principal motivo é o gerenciamento da complexidade. Nós temos muitos contextos dentro do nosso sistema, dentro da nossa arquitetura.
+
+9
+00:02:49.190 --> 00:03:17.330
+E aí o DDD vai nos ajudar a colocar esses limites de arquitetura dentro do meu software, tá? E isso vai ajudar até mesmo para a gente definir, naquele limite ali, qual é a arquitetura multitínese ideal para aquele contexto. Um exemplo, a autenticação pode ser diferente do sistema de pedidos, como pode ser diferente do sistema de faturamento, como também do sistema de notificações. Então, para cada contexto desse, para cada bound context, eu consigo aplicar
+
+10
+00:03:17.330 --> 00:03:45.130
+uma arquitetura multi-tenas, ok? Modelagem clara do negócio. O DDD vai ajudar a gente a entender o meu negócio, o sistema de gerenciamento de assinaturas, por exemplo, e eu vou conseguir dividir e modelar o meu sistema de uma forma muito clara. E também vai nos ajudar a como isolar esses dados, seja dentro do software, como também fisicamente, onde esses dados vão estar e como vão estar armazenados. Também vai nos ajudar, usando o DDD, a como adaptar
+
+11
+00:03:45.670 --> 00:04:15.650
+o meu software, a minha arquitetura, aos requisitos do meu tênis. Às vezes eu tenho um tênis base, eu tenho um tênis premium, e isso vai ajudar a gente nessa divisão. E também, o que nós todos queremos, evoluir nosso software de forma sustentável, que ele seja um software que viva por bastante tempo, que ele seja fácil de dar manutenção, e ele seja um software escalável. Tá bom, gente? Então, o DDD, esse é o motivo dessa aula. E aí, vamos avançar. Porque... Vamos explorar agora um tema.
+
+12
+00:04:15.840 --> 00:04:35.400
+o Tenant vai se tornar um conceito de domínio ou infraestrutura. Vamos explorar primeiro o Tenant como entidade de domínio, ou seja, ele é uma entidade dentro do meu domínio. Quando é que eu vou usar esse tipo de abordagem? Quando o Tenant é o ator central e ele tem comportamento.
+
+13
+00:04:35.820 --> 00:05:04.220
+Ou seja, eu trouxe um exemplo ali. Imaginem um gerenciamento de assinaturas. Esse é o meu contexto. O tenant, que é o assinante, ele é uma entidade que tem plano, status de pagamento, data de renovação e etc. Diferente do contexto de CRM, o tenant pode ser uma conta com detalhes de contato histórico comercial. Você está entendendo ali como seria o tenant no conceito de domínio? E agora, como é que seria o tenant no conceito de infraestrutura?
+
+14
+00:05:04.390 --> 00:05:16.070
+Um exemplo, roteamento, filtragem de valores. E exemplo aqui, no contexto de estoque, ou seja, no meu bound contos de estoque, um produto pertence a um tenant.
+
+15
+00:05:16.370 --> 00:05:45.600
+Mas o contexto não se importa com os detalhes de assinatura do tenant. Ele não quer saber os detalhes, endereço, etc. Ele só quer saber quem é o dono daquele estoque, daquele produto, para eu poder separar dos demais. Então, entendeu a diferença entre um domínio, o tenant como domínio e o tenant como infraestrutura? E aí, qual é a boa prática, independente da abordagem? É propagar sempre esse tenant. É de modelar apenas a entidade
+
+16
+00:05:45.870 --> 00:06:12.560
+como um contexto, a tenant como uma entidade de domínio, quando for relevante, quando realmente for necessário. Senão, na maioria das vezes, ele é só uma chave de isolamento. Ou seja, independente de qual arquitetura multitenante você estiver trabalhando, colunar, schema ou banco isolado, com certeza, essa vai ser a maioria das vezes que você vai rotear, vai isolar os dados do cliente, em vez de ele se trabalhar como um domínio. Beleza?
+
+17
+00:06:13.190 --> 00:06:38.970
+E aí, como é que vai ser os bounded const e a segregação desses tenders? O que é o bounded const, eu já falei, é o limite natural daquele contexto, ou seja, assinatura, pedido, venda, e aí você pode, com isso, adotar diferentes estratégias de multitenders. Eu trouxe um exemplo para vocês aqui, um exemplo. Eu tenho um usuário que faz uma requisição, ela vai passar pelo APGated, o APGated vai bater ali, provavelmente no seu sistema de autenticação,
+
+18
+00:06:38.970 --> 00:07:02.160
+E normalmente, em um sistema de autenticação, o que eu preciso é garantir que aquele usuário pertence ao tenant. Não preciso segregar os usuários do tenant. Normalmente, às vezes, é assim. Então, um shared database, um shared schema, atende para esse cenário. E aí, por sua vez, eu converto aqui e mando a minha requisição para o sistema de pedidos, para o meu microservices de pedidos. Ele é um outro balde de contextos.
+
+19
+00:07:02.560 --> 00:07:26.020
+E aí, por decisão nossa, arquitetural, não quer dizer que essa é a única verdade, eu decidi que ele é um banco de dados compartilhado, mas para cada tenant eu tenho um scheme isolado. Então, para mim, fez mais sentido isso, porque eu precisava dessa sensibilidade para separar os pedidos. Por sua vez, eu mando uma mensagem no Kafka da vida, uma mensagem broker,
+
+20
+00:07:26.660 --> 00:07:56.480
+o sistema de faturamento pedido, emitido, pedido finalizado, e ele emite uma mensagem, o sistema de faturamento vai capturar para emitir a nota fiscal daquele pedido. E aí, no caso do faturamento, com dados sensíveis, questões fiscais, eu vou querer que ele seja totalmente isolado, banco isolado e tudo mais. Então, depende do seu contexto de negócio, depende da sua arquitetura. Não quer dizer que essa é uma verdade absoluta, mas o que eu quis dizer é, independente
+
+21
+00:07:56.480 --> 00:08:17.510
+De qual contexto você está trabalhando, o mais importante é sempre propague o tenant de forma correta. Até mesmo para conciliar no futuro, independente de qual arquitetura, observe que aqui eu tenho duas arquiteturas diferentes, eu consigo mesmo assim conciliar os dados, os pedidos do meu tenant como as notas faturadas do meu tenant. Tá bom, gente?
+
+22
+00:08:18.380 --> 00:08:48.100
+E aí, como é que eu também vou falar sobre design de APIs de multitenante? Ou seja, dependente do meu contexto de negócio, ali voltado para o DDD, eu consigo extrair o melhor de qual estratégia de multitenância eu vou adotar. Um exemplo aqui eu trouxe. Subdomínio. Qual a aplicação que tem direto no DDD? Se eu coloco ali um domínio, minha app, Tenant na minha app, eu estou sugerindo que aquela aplicação, aquele contexto,
+
+23
+00:08:48.890 --> 00:09:07.370
+É somente daquele tenant. Não vou ter outros tenants ali. Normalmente SaaS ou até mesmo ferramentas SaaS para governo. Você trabalha com esse tipo de abordagem. Você tem um sistema de autenticação, onde cada órgão público vai ter ali a sua URL. Não vai ser uma URL única.
+
+24
+00:09:07.560 --> 00:09:26.930
+E aí se entende que aquela autenticação ali é somente para aquele governo, para aquele órgão público. Diferente de header, que ele é o mais flexível, o mais comum utilizado. Ou seja, eu tenho um sistema onde eu estou informando via header qual é aquele tenant que está requisitando aquele dado, fazendo aquela operação.
+
+25
+00:09:26.930 --> 00:09:54.770
+E para o PEF é aquele recurso, tem um sistema único, estou direcionando ali para aquele tenant, ou seja, um back office, por exemplo. Normalmente você usa PEF em sistemas back office. Dá para também usar o header, mas isso aí é bem flexível para sua escolha. E o mais importante é esse termo aqui, key takeaway, que é o quê? É sempre a propagação consistente desse tenant e o uso dos repositórios e serviços
+
+26
+00:09:54.770 --> 00:10:15.850
+do domínio de forma correta, tá bom gente? É isso que eu tinha que trazer ali sobre DDD e design de APIs multi-tenancy, ok? E aí como outro tema importante que a gente pode trazer é, qual estratégias de infraestrutura, vamos dizer assim, que eu posso promover um isolamento portentista também voltado para o DDD.
+
+27
+00:10:16.260 --> 00:10:31.490
+O rate limit, que é limitar a quantidade de chamadas que acontecem dentro do API Gateway, vai nos ajudar a evitar os vizinhos ruidosos, aqueles noisy neighbors.
+
+28
+00:10:31.930 --> 00:10:56.620
+e vão sobrecarregar o meu sistema. Ou seja, usando a estratégia de rate limit, eu consigo limitar o vizinho 1 de não sobrecarregar o meu sistema e consumir ele inteiro diferente do meu vizinho 2. E eu consigo separar. Olha, você só pode fazer isso dez vezes por segundo, por exemplo, mil vezes por segundo. Outra coisa também é o retry.
+
+29
+00:10:56.620 --> 00:11:17.560
+eu consigo preservar ali o vizinho 1, o tenente 1, que está tentando fazer uma operação e ele não está conseguindo, ou seja, eu consigo fazer um retry somente para aquele tenente AD. Então, eu garanto que retry de problemas não cause problemas para outro tenente, somente para aquele que está precisando processar.
+
+30
+00:11:17.560 --> 00:11:38.740
+E o Circuit Break também. Normalmente o Circuit Break, quando uma rota está totalmente fora, você desliga aquela rota toda. Essa é a prática padrão. Mas você também pode aplicar isso por Tenant. Ou seja, olha, aquele Tenant está tentando acessar aquela rota, eu vou fechar essa rota somente para aquele Tenant. Pode ser que aquele sistema não esteja fora, só está retornando o erro para aquele Tenant e para outro está funcionando normalmente.
+
+31
+00:11:39.010 --> 00:12:06.790
+Há alguma lógica que você implementou, não é uma prática boa, mas acontece, e está retornando um erro quinhentos, interno serve a erro, somente para aquele tenant e para os outros, não. Então, você não fecha o circuito e derruba todo o seu sistema para todos os tenants se você aplicar o circuit break por tenant. Ok, gente? Coloquei aqui uma ilustração para clarear esse tema. Beleza? Seguindo aqui. Outro tema importante que a gente tem que ligar com o DDD é a consistência virtual
+
+32
+00:12:07.450 --> 00:12:31.910
+e as compensações em multitenância, que é o quê? É os caches por tenancy, né? Ou seja, eu consigo sincronizar esses contextos via evento de domínio com consistência eventual. Eu não tenho aquela consistência dura, eu tenho uma consistência pureventual, purevento, né? Eu emito um evento de domínio, venda criada, venda atualizada, venda cancelada, e eu consigo manter uma consistência entre o meu ecossistema.
+
+33
+00:12:31.910 --> 00:13:00.670
+Como também, quando ocorre uma falha, eu devo fazer aquela transação de compensação, que é o quê? Desfazer operações falhas em fluxos distribuídos. Ou seja, uma operação deu uma falha, eu vou emitir uma venda, vou emitir uma nota fiscal, vou emitir um pedido lá no boleto. Vamos dizer que no momento do boleto deu erro. O que eu posso fazer? É desfazer essas operações de forma distribuída. Eu cancelo, ou talvez seja a minha vontade cancelar o faturamento, como eu cancelo também
+
+34
+00:13:00.670 --> 00:13:22.120
+a venda coloca ela em um status diferente. Então isso é muito importante, ou seja, tratar a eventual consistência, a consistência eventual, como também realizar compensações em sistemas multitenores. Beleza, gente? Avançando aqui. Então a gente vai fechar aqui, entender essa aula, desafios e boas práticas.
+
+35
+00:13:22.620 --> 00:13:46.450
+Desafios que a gente tem com relação ao DDD e multitenância. É a complexidade inicial. O DDD vai ajudar a gente a diminuir e resolver essa questão de complexidade que é alta. Decisões de limites, onde eu coloco o limite ali. Redução de boilerplate, aqueles códigos extremamente grandes. E testes também. Eu vou concentrar os testes por cada domínio. Então, quais são as boas práticas que a gente traz com relação a esses temas complexos?
+
+36
+00:13:46.600 --> 00:14:04.270
+Inicie com o domínio bem definido, não saia aventurado. Nós somos desenvolvedores, nós temos a vontade. Eu quero ver código logo, eu quero começar a codar, eu quero começar a ver produto. Segure um pouco a ansiedade e inicie primeiro projetando com o domínio bem definido, onde é que está. Não tem problema até começar como monolítico, monolítico first. Não tem problema.
+
+37
+00:14:05.200 --> 00:14:32.370
+se for melhor a abordagem para você. Mas mesmo no monolítico, define os seus contextos ali, deixe ele bem definido. Modele o tenant cuidadosamente, escolha o melhor tipo de arquitetura multi-tenancy. Sempre automatize a propagação do tenant. Coloque ele lá no contexto geral. Nós vimos isso nas outras aulas, em Java, em Go, na Thread Global, no Context, e ele consegue ser propagado isso, tanto numa requisição como via header ou num...
+
+38
+00:14:33.060 --> 00:15:02.460
+numa mensagem, no meu message broker, via contrato ali, tá bom? Teste de isolamento de tenant. Toda vez que você for testar, principalmente na sua camada de repositório, onde você vai extrair dados, faça o teste ali, levantando o banco de dados, e você vai fazer as suas queries. Realmente, está trazendo só os dados daquele tenant? Você vai ter aquela massa de dados de teste? Garanta isso, tá bom? Utilize evento de domínio. Toda vez que for interessante, crie uma venda. Crie uma venda. Que a venda for persistida e for dado OK, lance,
+
+39
+00:15:02.570 --> 00:15:28.380
+um evento, né? Olha, venda criada. Quem precisar, ali vai consumir aquela mensagem e vai conseguir tratar. Da mesma forma, se um pedido for atualizado, um pedido for cancelado, isso é um evento de domínio diferente em que você consegue capturar ali as pessoas que querem saber dessa informação, vão conseguir tratar dentro de seus outros domínios, tá bom? E use sempre ferramentas de framework. Nós temos excelentes ferramentas em Go, ferramentas excelentes em Java, em .NET,
+
+40
+00:15:28.380 --> 00:15:55.410
+que vai ajudar vocês a trabalhar isso de uma forma mais tranquila. E não esqueça, Optelemeter é fantástico, vai propagar tudo isso aí pra vocês de uma forma interessantíssima e vai mostrar pra você a saúde do seu sistema. Tá bom, gente? Obrigado por ter estado conosco. De novo, foi uma alegria muito grande esse módulo, um módulo muito importante, tá, gente? Se for necessário e vocês precisarem, revisitem as aulas, anotem, tirem dúvidas conosco.
+
+41
+00:15:55.700 --> 00:16:07.690
+Então nós falamos muito de roteamento nessa aula, nesse módulo propagação, persistência, trace e DDD, tá bom? Parabéns por chegar até aqui conosco, um abraço e vejo você no próximo módulo.
+

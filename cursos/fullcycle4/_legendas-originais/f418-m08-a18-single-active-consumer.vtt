@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.820
+Nesta aula nós vamos ver um comportamento interessante que vai ser o Single Active Consumer,
+
+2
+00:00:06.660 --> 00:00:13.260
+mas antes disso nós já temos que entender que esse comportamento já visto aqui,
+
+3
+00:00:13.720 --> 00:00:22.720
+ele não vai permitir que nós tenhamos múltiplos consumidores de uma aplicação acoplados no stream.
+
+4
+00:00:23.240 --> 00:00:26.180
+Vamos testar isso aqui para deixar isso bem claro.
+
+5
+00:00:27.380 --> 00:00:31.760
+Eu não tenho nenhum stream no momento, exclui o que nós estávamos utilizando,
+
+6
+00:00:32.600 --> 00:00:38.860
+então vou chamar aqui o producer batch application, ele vai publicar as 10 mensagens convencionais.
+
+7
+00:00:40.060 --> 00:00:45.580
+Pronto, as 10 mensagens foram publicadas. Vou dividir o terminal em dois.
+
+8
+00:00:46.900 --> 00:00:52.700
+Como nós já temos o consumidor que faz o auto-tracking, vou usar o primeiro.
+
+9
+00:00:55.400 --> 00:00:57.600
+Ele vai consumir ali as 10 mensagens.
+
+10
+00:00:58.420 --> 00:01:00.640
+E agora eu vou levantar o segundo.
+
+11
+00:01:02.260 --> 00:01:03.300
+Vamos ver o que vai acontecer.
+
+12
+00:01:03.340 --> 00:01:07.200
+segundo. Vamos ver o que vai acontecer.
+
+13
+00:01:11.900 --> 00:01:14.360
+Veja só. Ele não consumiu nenhuma mensagem, exatamente por quê?
+
+14
+00:01:20.880 --> 00:01:21.000
+O comportamento do autotracking está feito, então a biblioteca vai gerenciar o consumo do offset onde que está,
+
+15
+00:01:26.040 --> 00:01:27.440
+mas na verdade ali, quando não tem, vai iniciar do first, e ele vai fazendo ali com aquela trava de
+
+16
+00:01:27.440 --> 00:01:29.920
+caso está sem mensagens ou 10 segundos
+
+17
+00:01:29.920 --> 00:01:30.900
+de intervalo.
+
+18
+00:01:32.040 --> 00:01:33.700
+Então esse segundo aqui verificou
+
+19
+00:01:33.700 --> 00:01:35.420
+ah não, eu já estou no
+
+20
+00:01:35.420 --> 00:01:37.960
+último offset, não tem
+
+21
+00:01:37.960 --> 00:01:39.620
+o Warp Team que não vai mandar
+
+22
+00:01:39.620 --> 00:01:40.540
+nenhuma mensagem.
+
+23
+00:01:42.560 --> 00:01:43.740
+Ok, a ideia aqui
+
+24
+00:01:43.740 --> 00:01:47.460
+é permitir que eu tenha um throughput ainda maior,
+
+25
+00:01:47.640 --> 00:01:51.740
+que eu consiga diluir as mensagens entre os dois consumidores.
+
+26
+00:01:51.880 --> 00:01:54.000
+Será que a gente consegue esse comportamento?
+
+27
+00:01:55.700 --> 00:02:00.000
+Olha só, vamos pegar aqui o producer básico.
+
+28
+00:02:04.380 --> 00:02:12.060
+Vou rodar só o producer que ele produz uma mensagem apenas
+
+29
+00:02:16.320 --> 00:02:19.160
+então vamos ver
+
+30
+00:02:20.720 --> 00:02:23.840
+o que vai acontecer ali
+
+31
+00:02:25.340 --> 00:02:27.460
+então tem aqui a mensagem enviada.
+
+32
+00:02:29.880 --> 00:02:32.240
+Então, eu tenho o Hello World Offset 11
+
+33
+00:02:32.240 --> 00:02:37.680
+lido pelo consumidor 1
+
+34
+00:02:37.680 --> 00:02:41.640
+e também pelo consumidor 2.
+
+35
+00:02:42.900 --> 00:02:45.080
+Vamos fazer agora outro teste.
+
+36
+00:02:46.480 --> 00:02:47.240
+Vou pegar
+
+37
+00:02:47.240 --> 00:02:49.100
+o producer
+
+38
+00:02:49.100 --> 00:02:50.140
+batch application.
+
+39
+00:02:51.660 --> 00:02:52.980
+Vamos ver se cada um
+
+40
+00:02:52.980 --> 00:02:54.780
+vai ler as mesmas mensagens.
+
+41
+00:02:56.940 --> 00:02:58.620
+Olha só, está igualzinho. Então,
+
+42
+00:02:59.200 --> 00:03:00.780
+os dois estão recebendo
+
+43
+00:03:00.780 --> 00:03:02.160
+as mesmas mensagens.
+
+44
+00:03:02.900 --> 00:03:07.540
+Quando eu tenho um grupo de consumidores ali para o contexto da minha aplicação,
+
+45
+00:03:07.540 --> 00:03:10.160
+como a aplicação de NFE,
+
+46
+00:03:10.160 --> 00:03:11.380
+quero colocar
+
+47
+00:03:11.380 --> 00:03:16.300
+três consumidores, quatro consumidores para poder aumentar o meu throughput.
+
+48
+00:03:16.300 --> 00:03:20.680
+Ainda nós não conseguimos fazer isso com o que nós temos aqui, nós vamos chegar
+
+49
+00:03:20.680 --> 00:03:22.100
+nesse momento ainda.
+
+50
+00:03:22.100 --> 00:03:24.620
+A questão é que
+
+51
+00:03:24.620 --> 00:03:39.440
+mesmo assim eu eu consigo, pelo menos, ter consumidores em off para já continuarem o consumo caso o outro consumidor fale.
+
+52
+00:03:41.280 --> 00:03:47.120
+A gente já viu que rodar dois consumidores nessa situação aqui, na verdade, vai piorar,
+
+53
+00:03:47.200 --> 00:03:51.400
+mesmo que eu tenha depotência, eu estou desperdiçando recursos.
+
+54
+00:03:52.120 --> 00:03:56.280
+Então, o que pode ser feito? Vamos parar aqui os dois e o producer também.
+
+55
+00:03:57.380 --> 00:04:04.200
+Aqui no meu Auto Tracking, vou colocar o Single Active Consumer.
+
+56
+00:04:04.220 --> 00:04:05.880
+Vou colocar o Single Active Consumer.
+
+57
+00:04:10.560 --> 00:04:12.560
+Então, vamos publicar mais mensagens.
+
+58
+00:04:14.840 --> 00:04:22.020
+Mais 10 mensagens. Aí aqui em primeiro lugar, ele vai consumir essas 10 mensagens.
+
+59
+00:04:22.220 --> 00:04:23.800
+Enfim, está pronto para poder consumir.
+
+60
+00:04:24.380 --> 00:04:26.700
+Mas vamos subir
+
+61
+00:04:26.700 --> 00:04:31.520
+um outro consumidor.
+
+62
+00:04:31.520 --> 00:04:35.040
+O princípio é o mesmo comportamento que nós tínhamos antes, né?
+
+63
+00:04:35.040 --> 00:04:38.560
+O consumidor aqui não vai consumir nada, porque o offset lá já
+
+64
+00:04:38.560 --> 00:04:42.280
+diz que não tem mais nada para poder consumir diante do que já
+
+65
+00:04:42.280 --> 00:04:45.300
+existe.
+
+66
+00:04:48.940 --> 00:04:50.700
+Vamos publicar mais 10 mensagens.
+
+67
+00:04:52.380 --> 00:04:55.600
+E vamos olhar, aqui está 33.
+
+68
+00:05:00.300 --> 00:05:00.860
+Então foi para 44, e esse consumidor aqui não leu nada.
+
+69
+00:05:07.640 --> 00:05:08.760
+Então, quando nós temos esse comportamento de single active consumer,
+
+70
+00:05:10.560 --> 00:05:21.560
+vamos pegar aqui essa parte.
+
+71
+00:05:51.000 --> 00:05:57.940
+Single active consumer. Eu tenho um consumidor que está plugado aqui na minha fila, mas eu posso ter outros, para que eu não tenha uma quebra desse processamento. Vamos colocar aqui esses outros consumidores, aqui estão desativados, então uma cor mais
+
+72
+00:05:57.940 --> 00:06:12.120
+voltada para o cinza
+
+73
+00:06:14.960 --> 00:06:15.160
+eu tenho que o meu
+
+74
+00:06:19.360 --> 00:06:23.360
+consumer 2
+
+75
+00:06:28.160 --> 00:06:31.100
+e o consumer 3, quantos eu quiser.
+
+76
+00:06:33.060 --> 00:06:38.160
+Então eles estão plugados aqui também.
+
+77
+00:06:40.960 --> 00:06:44.260
+Mas somente quem se conectou primeiro que vai continuar a receber as mensagens.
+
+78
+00:06:46.500 --> 00:06:47.500
+Mas isso aqui me garante
+
+79
+00:06:50.500 --> 00:06:55.500
+mais velocidade e também confiabilidade, porque se ele cair, eu poderia até ter alguma lógica
+
+80
+00:06:55.500 --> 00:06:59.000
+para poder iniciar um novo, mas eu já posso deixar
+
+81
+00:06:59.000 --> 00:07:01.500
+esses consumidores em off
+
+82
+00:07:02.500 --> 00:07:12.000
+para que eu já continue logo em seguida ali fazer o meu processamento.
+
+83
+00:07:12.000 --> 00:07:15.700
+Então olha só,
+
+84
+00:07:15.700 --> 00:07:19.200
+se acontecer desse consumidor cair
+
+85
+00:07:19.200 --> 00:07:23.480
+ou ser reiniciado,
+
+86
+00:07:23.480 --> 00:07:31.800
+agora se eu publicar as mensagens aqui, na verdade ele já até consumiu, né,
+
+87
+00:07:31.820 --> 00:07:38.240
+que foi de 44 aqui, tem a questão de aumento dos offsets, então agora esse consumidor
+
+88
+00:07:38.240 --> 00:07:43.420
+fica ativo, então posso ter quantos consumidores eu quiser, inclusive esses consumidores, a
+
+89
+00:07:43.420 --> 00:07:52.220
+gente está falando aqui no caso de dock, que roda como um processo, eu poderia ter dois, três consumidores rodando diretamente
+
+90
+00:07:52.220 --> 00:07:57.700
+até na mesma aplicação Java, a questão é que às vezes, dependendo da falha do consumidor,
+
+91
+00:07:57.700 --> 00:08:27.620
+pode afetar o funcionamento dos outros. Eu poderia fazer um for disso aqui, usando esse single active consumer, aí vai ficar somente um ativo, aí aconteceu alguma coisa com Docker, fica muito melhor ter um processo por consumo.
+
+92
+00:08:29.300 --> 00:08:32.100
+Mas nós podemos ter esse comportamento.
+
+93
+00:08:32.100 --> 00:08:44.300
+E isso aqui vale, no caso, pelo nome que nós estamos dando para esse caso aqui.
+
+94
+00:08:48.400 --> 00:09:00.040
+nome que nós estamos dando para esse caso aqui. Se eu tiver um outro consumidor, vamos pegar aqui o caso que eu tenha. Esse aqui agora que vai estar em Standby, ah não, esse
+
+95
+00:09:00.040 --> 00:09:03.780
+aqui vai estar ativo porque o outro tinha parado, né? Então, esse primeiro aqui conectou,
+
+96
+00:09:01.740 --> 00:09:01.940
+esse aqui vai estar ativo porque o outro tinha parado.
+
+97
+00:09:03.780 --> 00:09:04.680
+Então, esse primeiro aqui conectou,
+
+98
+00:09:06.760 --> 00:09:07.940
+esse aqui que vai estar em Standby,
+
+99
+00:09:09.240 --> 00:09:11.660
+mas vamos... Será que dá para ficar mais um aqui sem ficar muito ruim?
+
+100
+00:09:11.940 --> 00:09:12.620
+Acho que rola.
+
+101
+00:09:13.840 --> 00:09:16.300
+Vamos fazer aqui um...
+
+102
+00:09:16.300 --> 00:09:18.320
+O outro consumer que nós temos,
+
+103
+00:09:19.340 --> 00:09:20.420
+Consumer Application,
+
+104
+00:09:31.880 --> 00:09:34.460
+vou colocar aqui um teste consumer só para que a gente tenha um nome diferente.
+
+105
+00:09:36.480 --> 00:09:36.720
+Agora os dois reiniciaram.
+
+106
+00:09:40.680 --> 00:09:47.000
+Então um dos dois aqui é o consumer que está ativo. Aqui eu coloco só consumer.application. Esse aqui que está ativo. Aqui eu coloco só consumer.consumerApplication.
+
+107
+00:09:47.000 --> 00:09:57.660
+Esse aqui que ficou ativo. Então, olha só, esse aqui continua a consumir, que é um consumidor
+
+108
+00:09:57.660 --> 00:10:04.120
+com outro nome, esse aqui é stand-by e esse aqui está valendo, porque os dois fazem parte,
+
+109
+00:10:04.120 --> 00:10:06.520
+a gente disse que eles fazem parte do mesmo grupo,
+
+110
+00:10:07.000 --> 00:10:08.300
+que eles têm o mesmo nome.
+
+111
+00:10:10.760 --> 00:10:17.940
+Vou publicar aqui novamente, para ver que os dois consumidores receberão as mesmas mensagens.
+
+112
+00:10:19.280 --> 00:10:25.300
+Olha só, então, esse comportamento ajuda que a gente continue a consumir.
+
+113
+00:10:25.460 --> 00:10:27.920
+E aí vem outras questões que eu não vou discutir aqui,
+
+114
+00:10:28.680 --> 00:10:33.360
+de você recuperar o seu consumo, pode ser um erro de memória ou qualquer outra coisa,
+
+115
+00:10:34.000 --> 00:10:39.340
+é de você fazer um health check para garantir, liberar a saúde do processo
+
+116
+00:10:39.340 --> 00:10:51.140
+para ver se o seu consumidor está de fato continuando a rodar, porque se eu tenho esses três aqui, se eu tenho esses três consumidores com os dois ativos,
+
+117
+00:10:52.600 --> 00:11:00.060
+pode ser que esse aqui ativa, mas ele dá um erro e sobra somente o três, então pelo menos os outros dois aqui tem que voltar.
+
+118
+00:11:04.020 --> 00:11:05.560
+se o 3 morrer eu tenho os meus 3 consumidores fora eu não processo
+
+119
+00:11:05.560 --> 00:11:10.320
+aí vem outras questões que não são somente aqui do curso
+
+120
+00:11:10.320 --> 00:11:13.100
+de você verificar a saúde de processo, usar ferramentas
+
+121
+00:11:13.100 --> 00:11:15.400
+de observabilidade para isso
+
+122
+00:11:15.400 --> 00:11:18.520
+enfim, usando container fica mais fácil
+
+123
+00:11:18.520 --> 00:11:21.920
+porque você consegue ver quando acontece uma falha ali
+
+124
+00:11:21.920 --> 00:11:24.400
+você pede para ele poder reiniciar o processo
+
+125
+00:11:24.400 --> 00:11:25.100
+se torna mais simples consegue ver quando acontece uma falha ali, você pede para ele poder reiniciar o processo,
+
+126
+00:11:33.400 --> 00:11:39.680
+se torna mais simples de gerenciar tudo isso, ao contrário se eu estiver em uma máquina ali rodando tudo sem container. Mas enfim, aí é o ambiente que você está executando, nós precisamos sempre garantir que o consumo continue a acontecer
+
+127
+00:11:39.680 --> 00:11:42.800
+e esse single active consumer nos ajuda nisso.
+

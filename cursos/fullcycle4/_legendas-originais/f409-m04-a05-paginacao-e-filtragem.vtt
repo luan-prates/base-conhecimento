@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:18.900
+Olá pessoal, então agora eu vim trazer pra vocês aqui como ficaria uma aplicação aqui feita com filtro, basicamente como seria uma filtragem de dados e como a gente trabalharia em cima disso, tá? Como que funcionaria a questão de uso de recurso para cada tipo de filtro que você for criar dentro da sua aplicação, beleza?
+
+2
+00:00:18.900 --> 00:00:35.720
+Então aqui a gente vai ter uma aplicação simples feita em Go, que a gente vai ter aqui um monte de dados que vai inicializar a conexão com o Postgres. A gente vai ter um filters.go que ele vai buildar o carry filter aqui, ele vai buscar aqui fazer alguns filtros, por exemplo, de nome para poder fazer o append.
+
+3
+00:00:35.720 --> 00:01:01.220
+e depois ele vai fazer um join aqui de todos esses filtros e vai colocar num where pra poder retornar qual é a carry que ele tem que fazer. E pra sort carry ele vai fazer a mesma coisa e ele vai decidir se é ascendente ou descendente é o tipo de carry que ele vai fazer e depois ele vai fazer um order by. Então são dois tipos de filtros, sort carry e filter carry que a gente vai fazer. E aí a gente vai ter aqui dois tipos de endpoint pra poder retornar.
+
+4
+00:01:01.220 --> 00:01:31.140
+O primeiro deles é o endpoint que a gente já conhece, que a pessoa recebe um page e um limit. Aí você me fala qual página você quer e qual limite de itens por página que você quer também. Para isso, eu vou fazer um select em tudo e vou colocar o limite de 1 e o offset com o segundo parâmetro. Então, o limit sendo o limite que você me enviou e o offset sendo o offset que você me enviou. Então, basicamente, é isso que a gente vai fazer a comparação entre os dois.
+
+5
+00:01:31.140 --> 00:01:57.130
+E aí o outro seria o concursor, que você me envia o cursor e o limit, e o cursor para diferente de vazio. Eu coloco aqui para basicamente ele fazer uma query muito parecida, só que ele vai verificar o createdAt, e esse ponto aqui a gente vai falar um pouquinho sobre. E basicamente ele vai fazer o createdAt menor do que esse tempo que você me colocou, com o orderBy do createdAt e o limit como limite que você acabou de me enviar.
+
+6
+00:01:57.130 --> 00:02:19.450
+Então basicamente isso é a diferença entre você utilizar com createdAt ou não, e a diferença do índex sendo criado no lugar certo ou não. A gente vai falar um pouquinho agora nesse vídeo, e aí ele vai simplesmente fazer a query e retornar esses dados pra você, e aqui é a model de como ficaria. Se eu venho aqui no monte de dados e a gente roda o Docker Compose,
+
+7
+00:02:19.450 --> 00:02:36.920
+Então aqui eu vou colocar um docker com poseup, tá? Pra rodar nossa aplicação. Ele vai criar aqui tudo pra rodar. Esqueci do "-d", mas não tem problema, eu vou criar um outro terminal aqui. Então aqui vendo no postman, a gente vai ver aqui no primeiro request, a gente vai ter um //users, //cursor, //limit com limite de 5.
+
+8
+00:02:36.920 --> 00:02:55.890
+Se a gente envia aqui, ele vai trazer aqui a nossa resposta, com ID, nome e tal, todos os campos. Se a gente vem no segundo item, que é o limite, com o cursor definindo qual é a data limit que ele quer, que é aí que são as carries mais complicadas de fazer. Então, ele vai trazer aqui, por exemplo, o nulo.
+
+9
+00:02:55.890 --> 00:03:19.530
+E offset, a gente vai colocar page1-limit5 aqui para poder colocar alguns dados. E aí, o que a gente vai fazer? A gente vai inserir mais informações, mais dados lá dentro. Para ter muita informação de um monte de dados, a gente vê qual carry, qual forma mais performática ou não aqui dentro. Então, aqui a gente vai basicamente entrar dentro do nosso container. Então, se eu der um docker container ls aqui,
+
+10
+00:03:19.530 --> 00:03:40.520
+A gente vai ver que a gente tem aqui um monte de containers, só que o que interessa aqui pra gente é esse daqui, tá? Que é o da nossa aplicação e o do Postgres. Eu vou pegar essa aplicação aqui, que é o nosso container id. Aí vamos colocar aqui um docker exec-it, tá? Vamos colocar aqui o id do container. E a gente vai colocar psql, que é o nome
+
+11
+00:03:40.520 --> 00:04:09.430
+no caso aqui que a gente tá utilizando o nosso banco de dados, e a gente vai pegar aqui o nosso usuário, então vamos colocar menos o user, tá? E vamos colocar menos the example, que é o nome do nosso banco de dados. E agora eu vou rodar um comando aqui pra poder inserir vários usuários lá dentro, tá vendo? Então eu vou inserir 10 mil usuários lá dentro com valores randômicos, tá? E a gente vai rodar aqui esse comando, ele vai inserir 10 mil usuários lá dentro pra gente, beleza?
+
+12
+00:04:09.430 --> 00:04:29.900
+Então você dá um SELECT COUNT agora. Então você dá um SELECT COUNT aqui, para poder verificar quantos usuários foram inseridos mesmo. FROM USERS, tá? Então FROM USERS, a gente vai verificar que tem 10 mil, beleza? Então a gente poderia rodar de novo aqui para ter 20 mil. Vou rodar de novo aqui para a gente ter 20 mil, por exemplo, tá?
+
+13
+00:04:29.900 --> 00:04:52.290
+Então, se a gente coloca aqui de novo 20 mil usuários inseridos no banco de dados, beleza? Então, se a gente vem aqui no post, mas a gente faz um page 1 limit 5, ele vai funcionar normalmente, tá? Só que se eu coloco o page 1 limit 10 agora, ele vai trazer mais informação. Se eu coloco o page 1 limit 100 agora, ele vai trazer mais informação. Então, ele vai trazendo aqui todos os dados pra mim, tá?
+
+14
+00:04:52.290 --> 00:05:17.670
+Então, o cursor aqui é a mesma coisa. Se eu colocar aqui o limite 5, por exemplo, ele vai trazer. Se eu trazer um limite 50 aqui, ele também vai trazer certinho aqui, beleza? E aí, todos eles com ID diferentes, idades diferentes aqui, nomes diferentes também, tudo diferente. Então, tudo certo aqui na utilização do nosso dado no Banco de Dados. E o que a gente vai fazer agora? A gente vai comparar
+
+15
+00:05:17.670 --> 00:05:46.410
+qual é a diferença entre os dois formatos e qual a importância de você criar um índice aqui dentro. Então, se a gente vem aqui e coloca um select id name from users, a mesma query que a nossa aplicação está fazendo, porém, a gente coloca um created at aqui, por exemplo, então, eu vou colocar aqui de 2025, vamos colocar 10 e 10. Então, a gente faz um limit 10, ele vai trazer aqui, na verdade, foi um clear aqui junto, que eu coloquei sem querer,
+
+16
+00:05:46.410 --> 00:06:05.120
+Então, a gente vai colocar o SELECT id e ele vai trazer aqui alguns usuários, tá? Se a gente faz isso e coloca um LIMIT de 1000, por exemplo, ele vai trazer aqui todos os usuários também, aí eu posso navegar aqui entre todos os usuários que ele me retornou, beleza? E aí, tudo certo, ele vai trazer aqui as informações.
+
+17
+00:06:06.100 --> 00:06:28.480
+Por isso, a gente vem aqui e coloca o Explain Analyze antes, para poder verificar como está sendo feita essa carry, e a gente executa isso daqui. Basicamente, a gente vai ter os dados que foram feitos para poder buscar isso. Então, SortKey, como foi feito, foi feito com o Heapsort aqui, por exemplo, o TopN. Memory, ele utilizou 119 KB para poder fazer.
+
+18
+00:06:28.480 --> 00:06:51.650
+e ele colocou um execution time de 8.6 milissegundos para trazer essa carry, tá? Então, se eu aumento aqui para 10.000, por exemplo, limite de 10.000, ele vai trazer 14 milissegundos e utilização de memória de 1.823 KB, beleza? Para fazer essa mesma carry, tá? Então, se a gente faz com a outra carry, que no caso é utilizando o limit offset,
+
+19
+00:06:51.650 --> 00:07:13.130
+Então, basicamente, a gente vai ter a mesma coisa aqui. SELECT NAME e ID FROM USERS ORDERED BY CREATED AT, DESK LIMIT aqui nesse caso. Vamos colocar 10.000 aqui, por exemplo. E o OFFSET de 9.990. Só que aqui o OFFSET eu vou colocar de 1, tá? E a gente vai executar. MEMORY, mesma coisa, tá vendo?
+
+20
+00:07:13.130 --> 00:07:28.620
+e ao mesmo tempo de execução. Então a gente vai ter basicamente a mesma ideia que a gente está utilizando. SearchKeyCreatedAt, a gente não criou nenhum índex para ele, então é importante frisar que ele está sempre fazendo ele como um SearchKey, porque a gente está especificando.
+
+21
+00:07:28.620 --> 00:07:44.520
+O execution time é 14 milissegundos da mesma forma. Agora o que a gente vai fazer, é importante vocês notarem isso na aplicação de vocês, para quando vocês estiverem colocando principalmente o order by, mas qualquer outro campo que vocês estiverem fazendo carries de muitas informações.
+
+22
+00:07:44.520 --> 00:08:08.750
+A gente pode vir aqui e dar um createIndex, e colocando o nome do nosso index aqui, onUsersCreatedAt, exatamente no mesmo index que ele sempre faz a busca que a gente está retornando. Então ele faz essa mesma busca com o index. Então agora, mesmo que eu venha aqui e faça o explainAnalyze com o dado anterior, com o limite 10.000, olha como fica agora.
+
+23
+00:08:08.750 --> 00:08:33.690
+4.9 milissegundos. Então, ele fica com uma execução muito mais rápida. Ele vai fazer um index scan. Então, ele não vai fazer um scan inteiro na base. Ele vai fazer um index scan utilizando o index que a gente criou em users. Então, o custo disso diminui e o tempo de execução diminui muito com base na query que você vai fazer, no filtro que você vai fazer. Então, se eu executo outro que a gente tinha feito aqui,
+
+24
+00:08:33.690 --> 00:08:55.950
+que é o LimitOffset, a mesma coisa, uma execução muito mais rápida. Então, se eu venho aqui e insiro muito mais usuários, vamos colocar aqui mais uns 30 mil usuários. Vou executar mais uma, duas, três, vamos executar mais cinco vezes. Beleza? Executamos mais cinco vezes aqui, agora a gente vai fazer um ExplainAnalyze com LimitOffset.
+
+25
+00:08:55.950 --> 00:09:08.080
+Olha o tempo de execução. 5 milissegundos. Tinha dado 15, do jeito antigo. Então, a gente tem uma execução muito mais rápida com isso. Se eu venho aqui e coloco a outra execução aqui...
+
+26
+00:09:08.370 --> 00:09:28.470
+Então o formato lá com o ORDER BY e tal, CREATE THE JET, a gente vai ter também, olha lá, a mesma coisa aqui, veio com limite, eu acho. Então vamos colocar com limite de 10 mil. Olha lá, 5 mil, nesse caso. Mesmo com mais informações. Agora se eu coloco aqui, a gente tem 50 mil de informação, vamos colocar 50 mil aqui também.
+
+27
+00:09:28.470 --> 00:09:53.260
+Então, se eu faço isso, 32 milissegundos. Antes, com 10 mil, 20 mil, tinha dado 15. A gente duplicou, triplicou aqui o dado, e mesmo assim, a gente tem pouca diferença de performance aqui dentro, por conta do índex. Então, sempre que vocês forem criar carry no banco de dados de vocês, a gente pode fazer essa carry por aqui também. A gente pode colocar 50 mil aqui, com limite.
+
+28
+00:09:53.260 --> 00:10:22.330
+e enviar. Vai demorar um pouquinho mais, mas 163 é o que eu posto em uma registra, só que veio 5 MB de informação. Claro que aqui a gente está rodando local, tem outros fatores que ajudam na questão de performance, é óbvio, mas aqui a gente vai ter uma performance muito melhor porque a gente está utilizando o CreatedJet como índice. Da mesma forma que com o offset page e o limit a gente colocar aqui 10 mil, por exemplo, da mesma forma. Então a gente tem o page. Aqui eu posso tirar o page aqui,
+
+29
+00:10:23.580 --> 00:10:48.030
+e a gente enviar, então ele vai trazer aqui um monte de informação também. Tem muita, muita, muita informação. E isso tudo feito muito mais rápido do que o normal por conta do índex, tá? Então sempre quando vocês forem criar filtros e carries, mesmo que seja limit offset, mesmo que seja formato com cursor, mesmo que seja de qualquer outro formato, é bom vocês sempre colocarem o índex no campo que vocês vão procurar, tá?
+
+30
+00:10:48.030 --> 00:11:08.370
+Eu sei que geralmente é difícil, porque índex é custoso de criar. Geralmente não dá para saber exatamente todos os campos que vão ser feitos carry, porque ao decorrer do projeto a gente precisa procurar por outros formatos de campo. Mas geralmente IDs é muito bom você colocar isso, datas são muito boas, porque sempre você vai precisar
+
+31
+00:11:08.370 --> 00:11:26.980
+Procurar coisas por data, pesquisar coisas por updated yet, created yet. Então é muito importante você sempre ter um index bem criado para isso, por conta da performance do filtro e da performance da query que você vai fazer. Beleza? Então é um projeto simples que eu quis trazer aqui para vocês a questão de performance e diferença de filtros aqui.
+
+32
+00:11:26.980 --> 00:11:41.980
+E filtros avançados e assim por diante, a gente consegue sempre trabalhar com indexes e aí a gente consegue sempre criar carries mais complexas por conta do index estar ajudando na busca. Então, é isso. Vejo vocês na próxima aula.
+

@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:26.050
+Bom, pessoal, nós já modularizamos o nosso monolito, que por si só traz grandes vantagens aí para a evolução da nossa aplicação. Porém, o nosso objetivo final é criar microserviços, é decompor o nosso monolito em microserviços. Bom, a modularização nos ajuda bastante, porque agora basta nós pegarmos cada um daqueles módulos, criar novas aplicações, novas solutions a partir daqueles módulos, então nós teremos os nossos microserviços. Porém,
+
+2
+00:00:26.780 --> 00:00:53.660
+O nosso trabalho só finaliza quando esses micro-serviços já estiverem rodando em produção. Quando os nossos clients já, de fato, estiverem consumindo os serviços expostos por esses micro-serviços, né? Bom, para isso, para que a gente consiga fazer essa transição, fazer essas viradas de chave, já que nós vamos fazer de forma incremental, de forma gradual, nós temos alguns padrões que podem evitar muitas dores de cabeça aí no futuro, tá?
+
+3
+00:00:53.660 --> 00:01:15.990
+O primeiro desses padrões é o padrão Strangler Fig, ou figueira estranguladora, ou resumindo, padrão estrangulador. Bom, esse nome surgiu quando o Martin Fowler, em uma de suas viagens, viu uma figueira, chamada de literalmente figueira estranguladora, que germina nos galhos de uma determinada árvore hospedeira.
+
+4
+00:01:16.610 --> 00:01:32.000
+E essa figueira começa a criar raízes e essas raízes começam a descer, mas começam a envolver aquela árvore hospedeira, começam a estrangular aquela árvore hospedeira. E essa figueira começa também a roubar os nutrientes daquela árvore hospedeira.
+
+5
+00:01:32.000 --> 00:01:53.790
+Então ela vai estrangulando, vai roubando os nutrientes até que finalmente as suas raízes alcançam o solo. Quando isso acontece, aquela árvore hospedeira geralmente morre. E o que sobra ali é somente aquela figueira que agora tomou a forma, substituiu aquela árvore hospedeira. Bom, quando ele viu isso, ele pensou que essa seria uma analogia muito boa.
+
+6
+00:01:54.680 --> 00:02:22.290
+para falar sobre modernização de aplicações legadas. Quando nós começamos a substituir uma aplicação legada por uma aplicação mais moderna. Porque o que ele via acontecendo na prática é que os seus companheiros de trabalho ali, os seus colegas de trabalho, eles começavam a extrair pequenas features daquelas aplicações legadas e iam então substituindo aquele sistema legado pouco a pouco. Aquela aplicação nova, aquela aplicação moderna
+
+7
+00:02:22.290 --> 00:02:44.510
+ela começava de forma gradual a estrangular aquela aplicação legada. E por fim, no final de contas ali, o objetivo final era que toda aquela aplicação legada fosse substituída por aquele novo serviço, por aquela nova aplicação. Enquanto isso acontecia, durante o processo, as duas aplicações coexistiam.
+
+8
+00:02:44.650 --> 00:03:03.240
+elas eram utilizadas ali de forma... Elas eram utilizadas pelos clientes, pelos consumidores, sem nenhum problema, tá? Mas no final, o que sobrava era somente a aplicação moderna. Bom, isso se aplica para a modernização de aplicações legadas, porém pode ser aplicada também para...
+
+9
+00:03:03.240 --> 00:03:29.890
+a extração de microserviços a partir de um monolito, tá? Qual que é a ideia aqui? A ideia é que os microserviços, eles devem ser criados e suportados pelo monolito. A coexistência entre eles vai permitir a gradual substituição do velho pelo novo. Então, nós conseguimos manter ali, mantendo, né, aquele monolito funcionando, nós conseguimos, ao pouco, extrair algumas features e colocar nos nossos microserviços, tá?
+
+10
+00:03:29.890 --> 00:03:42.310
+Os objetivos principais são migração incremental. Eu não quero reescrever toda a aplicação, criar todos os microserviços para então subir tudo de uma vez. As chances disso funcionar são mínimas, tá?
+
+11
+00:03:43.220 --> 00:04:00.200
+Nós queremos também permitir a reversão fácil, então se alguma coisa, se algum problema acontecer quando nós virarmos uma chave, nós queremos também virar a chave de volta e reverter aquilo de uma forma bem simples. E nós queremos também minimizar as alterações no nosso monolito.
+
+12
+00:04:00.200 --> 00:04:30.010
+Bom, nós falaremos agora como nós conseguimos fazer isso, tá? Eu trouxe aqui uma imagem que ilustra mais ou menos a nossa aplicação. Nós recebemos de fora chamadas que acessam o contexto de hóspedes, acessam o contexto de catálogo e acessam também o contexto de reservas. Mas observe que internamente nós temos aqui, por exemplo, que o contexto de reservas acessa o contexto de catálogo e o contexto de reservas acessa também pagamentos que por sua vez acessa reservas, tá?
+
+13
+00:04:30.450 --> 00:05:00.340
+Qual que é a ideia? A ideia é que a gente extraia o contexto de hóspedes aqui para um novo microserviço e quando esse microserviço já estiver pronto, sem alterar nada aqui dentro do nosso monolito, a gente simplesmente faça o redirecionamento das chamadas para o nosso novo microserviço, né? Bom, isso só vai acontecer, claro, se o contrato permanecer o mesmo. Nós precisamos garantir aí a compatibilidade dos contratos, né? Mas observe que
+
+14
+00:05:00.810 --> 00:05:21.870
+Por um determinado período, o contexto de guests, de hóspedes, ele vai existir dentro do monolito e vai existir também dentro do microserviço. Porque se eu tiver algum problema após esse redirecionamento das chamadas, eu posso fazer o rollback, né? Eu posso simplesmente redirecionar novamente para o nosso novo monolito.
+
+15
+00:05:21.870 --> 00:05:36.810
+Certo? Isso acontece muito bem aqui no caso de hóspedes, porque, como você pode observar, esse contexto de hóspedes não interage diretamente com os outros contextos. Nós conseguimos, de uma forma bem fácil aqui, mapear as chamadas externas,
+
+16
+00:05:36.890 --> 00:05:57.020
+que acontece exclusivamente para o contexto de hóspedes e conseguimos redirecionar essas chamadas para o nosso novo microserviço sem nenhum problema, tá? Bom, se nós pensarmos aqui no microserviço catálogo, nós conseguimos aplicar esse mesmo princípio, uma vez que nós recebemos chamadas externas aqui
+
+17
+00:05:57.020 --> 00:06:14.830
+que acessam esse contexto de catálogo, porém nós vamos ter algumas complicações, que é o seguinte, nós vamos precisar reescrever aqui ou refatorar algumas partes do nosso código, do código do monolito, uma vez que o contexto de reservas acessa o contexto de catálogo.
+
+18
+00:06:14.830 --> 00:06:34.420
+Então, é muito importante que a gente saiba isso de antemão, que a gente consiga mapear essas comunicações, porque nós não vamos conseguir utilizar esse padrão em casos em que haja essa comunicação interna, tá? Essa comunicação entre balde de contextos, como é o caso de catálogo com reservas.
+
+19
+00:06:34.420 --> 00:06:53.520
+e como é o caso mais claramente aqui de pagamentos, porque pagamentos em nenhum momento vai receber uma chamada direta, externa, diretamente para dentro do seu contexto, tá? Tudo que acontece aqui dentro de pagamentos vem, na verdade, de dentro do próprio monolito. Então não faz o menor sentido nós pensarmos no padrão estrangulador,
+
+20
+00:06:53.520 --> 00:07:14.170
+para o contexto de pagamentos. Nós podemos utilizar no contexto de catálogo, porém em partes. Para essa comunicação aqui entre contextos, nós vamos precisar de um outro padrão e nós falaremos sobre esse outro padrão aí um pouco mais adiante, tá? Então beleza, eu acho que já deu para entender aqui quando nós conseguimos utilizar esse padrão e o porquê que ele é interessante.
+
+21
+00:07:14.770 --> 00:07:34.560
+Porém, é claro que eu não posso simplesmente criar ali o meu microserviço, testar, ver que está tudo funcionando, e falar para os nossos consumidores, para os nossos clients, talvez para aquele front-end ali, para aquela aplicação web que consome os nossos serviços, ou para aquela aplicação mobile. Eu não vou falar para eles alterarem
+
+22
+00:07:34.560 --> 00:07:54.560
+a URL que eles estão utilizando para consumir os nossos serviços, simplesmente para acessar ali os endpoints de hóspedes. Não é isso que eu quero fazer, eu quero que essa alteração ela seja transparente para o nosso consumidor final. E para que a gente consiga fazer isso, nós precisamos falar aqui de um cara chamado de proxy reverso, tá.
+
+23
+00:07:54.560 --> 00:08:22.110
+E esse proxy reverso, ele é implementado de diferentes maneiras. Você poderia utilizar aqui, por exemplo, o Nginx, ou você poderia utilizar também um application load balancer, você poderia utilizar um API gateway, enfim, existem vários componentes, principalmente quando nós falamos em cloud, para esses provedores eles nos oferecem uma série de serviços que podem funcionar como um proxy reverso. A ideia é que todas as requisições
+
+24
+00:08:22.110 --> 00:08:51.860
+que vem do mundo exterior, elas batam primeiro no proxy reverso. E nesse proxy reverso, nós vamos ter regras que permitem o redirecionamento das chamadas para onde nós quisermos, tá? Então, no primeiro momento, quando você estiver começando essa extração do microserviço, quando você estiver começando a trabalhar nisso, antes mesmo de criar um novo microserviço, você vai adicionar um proxy reverso na frente da sua aplicação, caso você não tenha, tá? Provavelmente você já tem.
+
+25
+00:08:51.860 --> 00:09:18.460
+provavelmente você tem um load balancer que faz o roteamento para o seu cluster, para as instâncias que estão rodando a sua aplicação. Se for um network load balancer, que funciona ali na camada de rede, provavelmente você não vai conseguir utilizá-lo como um proxy reverso, porque nesse caso nós vamos precisar que esse proxy reverso funcione na camada de aplicação.
+
+26
+00:09:18.460 --> 00:09:46.560
+para que ele consiga, por exemplo, baseado na rota, no path da requisição, para que ele consiga fazer o direcionamento adequado, tá? E se você estiver trabalhando com um load balancer da camada de rede, provavelmente você não vai conseguir fazer isso. Então, é importante que esse proxy reverso, ele tenha a capacidade de fazer o roteamento baseado na camada de aplicação, nas informações da camada de aplicação, como, por exemplo, a rota, tá? Então, o primeiro passo é isso.
+
+27
+00:09:46.560 --> 00:09:52.830
+é ter um proxy reverso. Normalmente pode ser um API Gateway ou um Application Load Balancer, tá?
+
+28
+00:09:53.140 --> 00:10:18.470
+No primeiro momento, esse proxy reverso direciona todas as requisições exclusivamente para o monolito. Poderia ser também o nginx, tá? Você poderia colocar aí uma instância do nginx rodando na frente da sua aplicação para fazer esse roteamento, certo? E agora, tendo esse proxy reverso, é muito simples. Porque basta que eu altere, que eu adicione uma nova regra nesse proxy reverso para que quando eu receber requisições
+
+29
+00:10:18.770 --> 00:10:46.390
+para barra guests, seja barra guests, barra id, ou um get barra guests, um post, um put, seja lá o que for, todas essas requisições agora, elas serão direcionadas para o meu novo microserviço, tá? Então, as duas aplicações, elas estão rodando lá no meu ambiente. Eu já fiz o deploy aqui da aplicação de hóspedes, eu já testei, porém os meus clients ainda não estão enviando requisições para esse microserviço.
+
+30
+00:10:46.390 --> 00:11:10.120
+Mas quando eu verifiquei aqui que esse microserviço está pronto, eu simplesmente altero a regra do meu proxy reverso para esse novo microserviço, tá? Eu posso deixar aqui o meu gashes rodando no meu monolito sem nenhum problema. Por quê? Se eu identificar que houve algum problema aqui nesse microserviço, basta eu fazer o rollback. Basta eu alterar aquela regra novamente para direcionar as requisições para o monolito, certo?
+
+31
+00:11:10.120 --> 00:11:39.940
+Nós ainda não estamos falando de decomposição de banco de dados, tá? Então, nós estamos considerando aqui que esses dois serviços temporariamente acessam o mesmo banco de dados. E é por isso que essa abordagem vai funcionar muito bem aqui utilizando esse proxy reverso, certo? Então, algo bem simples e que não funciona somente para HTTP. Se você estiver trabalhando aí com filas, com tópicos, né, vai depender muito aí da implementação, do broker que você está utilizando, mas geralmente esse próprio broker
+
+32
+00:11:40.510 --> 00:12:01.930
+ele vai funcionar como seu proxy reverso. Porque basta que você consuma agora, consuma aquela fila a partir do seu novo microserviço e não do seu monolito, tá? Que você faça a inscrição naquele tópico, que o seu microserviço se inscreva naquele tópico, então você vai excluir a inscrição do monolito.
+
+33
+00:12:01.930 --> 00:12:29.420
+Nesse caso, é importante nós nos atentarmos, por exemplo, à parte de idempotência. É interessante que os consumidores, eles consigam lidar com duplicidade, porque às vezes, durante um determinado período, os dois serviços, o Monolith e o Microservice, eles vão receber as mesmas mensagens. É importante que eles saibam lidar, então, com duplicidade de mensagens, tá? Isso aí é um fator muito importante. Às vezes, não é necessário se preocupar com isso, porque
+
+34
+00:12:29.820 --> 00:12:59.810
+Às vezes você tem, por exemplo, uma fila SQS lá na AWS e você tem uma função lambda que contém o código do seu monolito que está inscrita naquela fila, que está consumindo as mensagens daquela fila. Você, então, cria uma nova função lambda agora correspondendo ao código do seu microserviço e aí basta que você exclua aquela inscrição antiga que está ali na sua função lambda
+
+35
+00:12:59.810 --> 00:13:24.940
+do monolito e cria uma nova subscription, uma nova inscrição para a sua função lambda do microserviço. Dessa forma você não tem duplicidade, mas você precisa fazer esse joguinho aí de primeiro excluir uma inscrição e depois adicionar uma nova inscrição. Se você estiver trabalhando com SNS e com SQS, às vezes você vai querer criar uma nova fila SQS
+
+36
+00:13:24.940 --> 00:13:49.830
+Então, enfim, existem várias formas. A ideia é que você tenha esse componente intermediário, que aqui no nosso caso é a fila ou o tópico. No caso de uma comunicação utilizando o protocolo HTTP, você pode colocar um proxy reverso, certo? E existem também alguns outros protocolos, tá? Mas se nós falarmos, por exemplo, em RCP ou RPC, melhor dizendo, né, Remote Protocol Call,
+
+37
+00:13:49.830 --> 00:14:13.030
+ou Remote Procedure Call, agora eu não lembro exatamente o nome, mas às vezes você vai ter um pouco mais de dificuldade de colocar esse interceptador. Às vezes é um pouquinho mais complicado de fazer essa... De criar esse proxy reverse quando nós falamos em um DRPC, por exemplo. Então, também vai depender do protocolo, mas você poderia utilizar também esse padrão para fazer uma...
+
+38
+00:14:14.140 --> 00:14:36.760
+para fazer uma troca de protocolos. No livro ali do Sanilma, ele dá um exemplo em que tinha uma aplicação que ela recebia arquivos via FTP e manipulava esses arquivos, porém ela decidiu modernizar, decidiu criar um novo serviço que recebia esses arquivos a partir de HTTP. Então nós poderíamos aqui pensar no nosso microserviço recebendo
+
+39
+00:14:36.760 --> 00:15:05.430
+uma requisição FTP, recebendo um arquivo via FTP aqui no nosso contexto de guests. Nós, então, criamos uma versão modernizada de guests que recebe essas informações ou esse arquivo via HTTP. E para que isso funcione, para que a gente consiga fazer essa transição sem impacto para os nossos consumidores, nós poderíamos criar ali uma nova aplicação, que seria uma aplicação dump, tá? Uma aplicação burra, sem muita inteligência, que ela simplesmente
+
+40
+00:15:05.430 --> 00:15:28.380
+recebe aquele arquivo via FTP e faz uma conversão para HTTP. Então nós poderíamos chamar essa aplicação de um FTP, HTTP adapter. Ela simplesmente faz a adaptação daquele protocolo. Num determinado momento nós poderíamos ter ali aquele mesmo arquivo sendo processado pelo microserviço que recebe aquele arquivo via FTP e
+
+41
+00:15:28.380 --> 00:15:57.490
+ou melhor dizendo, pelo monolito, né, que recebe aquele arquivo via FTP, ou então pelo microserviço que recebe HTTP. No final das contas, a ideia é que a gente tenha somente o microserviço recebendo via HTTP, mas nós temos esse adaptador que permite que os nossos consumidores, os nossos clients, eles consigam, eles possam continuar utilizando o protocolo FTP, eles não precisam alterar ali a sua aplicação, certo?
+
+42
+00:15:57.490 --> 00:16:26.040
+Então, a ideia desse padrão Strangler Fig, ou estrangulador, é ter um intermediário, é ter ali um cara entre a sua aplicação, entre o seu microserviço, o seu monolito e o mundo externo, certo? Então, sempre vai ter ali aquele intermediário, que ele idealmente possui pouca inteligência e ele vai simplesmente rotear, ele vai simplesmente fazer o direcionamento ou para o monolito ou para o microserviço.
+
+43
+00:16:26.040 --> 00:16:32.740
+Beleza? Então, essa daqui é a ideia por trás desse padrão, mas nós veremos também um exemplo prático na próxima aula.
+

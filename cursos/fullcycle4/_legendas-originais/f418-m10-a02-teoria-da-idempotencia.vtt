@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.580 --> 00:00:08.440
+Nesta aula nós vamos entender a teoria de um conceito crucial para que você configure os seus consumidores de forma correta
+
+2
+00:00:08.440 --> 00:00:16.600
+e evite, na verdade, processar mensagens duplicadas, que é o conceito de idempotência.
+
+3
+00:00:16.740 --> 00:00:20.800
+Então nós vamos entender a teoria nessa aula, na próxima vai ter a prática.
+
+4
+00:00:21.440 --> 00:00:26.520
+Na verdade esse conceito não atinge somente o ReptMQ, atinge outras mensagerias
+
+5
+00:00:26.520 --> 00:00:32.640
+e também está presente na computação como um todo. Na verdade, ele vem lá da matemática.
+
+6
+00:00:33.540 --> 00:00:47.180
+O ponto é que é muito comum que um consumidor receba a mesma mensagem do ReptMQ mais de uma vez. Tem vários motivos, nós vamos falando disso durante a aula.
+
+7
+00:00:47.780 --> 00:00:51.620
+Às vezes pode acontecer de dois consumidores diferentes da mesma fila
+
+8
+00:00:51.620 --> 00:00:53.260
+receberem a mesma mensagem.
+
+9
+00:00:53.420 --> 00:00:54.820
+É raro, mas também pode acontecer.
+
+10
+00:00:55.360 --> 00:00:57.700
+E aí, como que nós vamos lidar com isso?
+
+11
+00:00:57.780 --> 00:01:02.060
+Você está recebendo o processamento para poder processar um pagamento
+
+12
+00:01:02.060 --> 00:01:05.740
+ou uma compra, um saque ou um depósito.
+
+13
+00:01:06.120 --> 00:01:07.720
+Você vai duplicar isso?
+
+14
+00:01:09.780 --> 00:01:12.540
+Você vai duplicar o estado dessa operação no seu sistema?
+
+15
+00:01:12.700 --> 00:01:13.260
+Óbvio que não.
+
+16
+00:01:14.580 --> 00:01:18.660
+Se você não conhece isso, se você não tem isso implementado,
+
+17
+00:01:19.140 --> 00:01:20.400
+você está correndo esse risco.
+
+18
+00:01:20.480 --> 00:01:22.080
+Na verdade, eu não falo só correndo o risco.
+
+19
+00:01:22.460 --> 00:01:23.560
+Isso já está acontecendo.
+
+20
+00:01:23.560 --> 00:01:25.960
+E tem muitas empresas que não se tocam
+
+21
+00:01:25.960 --> 00:01:28.180
+disso e acontecem
+
+22
+00:01:28.180 --> 00:01:30.080
+vários problemas contábeis
+
+23
+00:01:30.080 --> 00:01:31.440
+e é justamente por conta
+
+24
+00:01:31.440 --> 00:01:33.820
+da ferramenta de mensageria.
+
+25
+00:01:34.960 --> 00:01:36.120
+Então, vamos começar
+
+26
+00:01:36.120 --> 00:01:37.600
+entendendo
+
+27
+00:01:37.600 --> 00:01:40.600
+esse conceito de idempotência,
+
+28
+00:01:40.600 --> 00:01:42.060
+que ele vem lá da matemática.
+
+29
+00:01:42.900 --> 00:01:44.520
+O idem significa mesmo
+
+30
+00:01:44.520 --> 00:01:45.800
+e potência é poder.
+
+31
+00:01:46.420 --> 00:01:47.980
+Então significa ter o mesmo
+
+32
+00:01:47.980 --> 00:01:50.220
+poder ou produzir
+
+33
+00:01:50.220 --> 00:01:52.160
+o mesmo efeito que vai ficar mais fácil
+
+34
+00:01:52.160 --> 00:01:53.420
+para o nosso caso aqui. Então,
+
+35
+00:01:54.020 --> 00:01:55.300
+é a situação em que eu tenha
+
+36
+00:01:55.300 --> 00:01:57.840
+uma regra de negócio a ser
+
+37
+00:01:57.840 --> 00:01:59.880
+executada e com aqueles
+
+38
+00:01:59.880 --> 00:02:00.920
+dados ali,
+
+39
+00:02:02.060 --> 00:02:03.920
+se eu tentar executar ela
+
+40
+00:02:03.920 --> 00:02:07.240
+10 mil vezes, ela vai produzir o mesmo efeito, ou seja
+
+41
+00:02:07.240 --> 00:02:12.140
+se eu tiver um pagamento para ser executado, ele vai ser executado
+
+42
+00:02:12.140 --> 00:02:15.800
+uma vez só e nas outras vezes vai ser
+
+43
+00:02:15.800 --> 00:02:19.880
+ignorado, então vai ser assim que nós vamos lidar
+
+44
+00:02:19.880 --> 00:02:24.160
+no RabbitMQ, mas nós temos que entender as situações
+
+45
+00:02:24.160 --> 00:02:26.920
+que fazem com que o nosso consumidor
+
+46
+00:02:26.920 --> 00:02:30.980
+possa receber essa mensagem de forma duplicada.
+
+47
+00:02:31.680 --> 00:02:33.460
+Começando aqui pelo producer.
+
+48
+00:02:34.300 --> 00:02:38.160
+Vamos imaginar que o producer vai publicar uma mensagem na fila
+
+49
+00:02:38.160 --> 00:02:42.600
+e que ele quer segurança nesse processo.
+
+50
+00:02:42.600 --> 00:02:44.600
+Então ele vai lá e coloca...
+
+51
+00:02:44.000 --> 00:02:51.100
+e que ele quer segurança nesse processo, então ele vai lá e coloca um publish confirm, se estiver ali com quorum, com classic,
+
+52
+00:02:51.300 --> 00:02:54.020
+no caso de streams nós já temos isso por padrão.
+
+53
+00:02:55.120 --> 00:02:58.660
+Então ele vai ficar aguardando uma resposta do ReptMQ,
+
+54
+00:02:58.760 --> 00:03:01.040
+que a mensagem foi roteada e está tudo certo.
+
+55
+00:03:01.860 --> 00:03:06.240
+Mas como nós estamos aqui em um ambiente inseguro, que é
+
+56
+00:03:06.240 --> 00:03:10.260
+Raging, ela pode falhar por qualquer motivo, as vezes o ReptimeQ enviou essa
+
+57
+00:03:10.260 --> 00:03:14.880
+mensagem, mas ela não chegou para o producer. Então o producer naquele timeout
+
+58
+00:03:14.880 --> 00:03:20.580
+que nós já vimos, considera depois de, sei lá, cinco segundos que houve uma
+
+59
+00:03:20.580 --> 00:03:24.000
+falha. Então vamos considerar que não foi publicado.
+
+60
+00:03:24.000 --> 00:03:27.880
+Qual que é o comportamento comum? Ele vai lá e republica de novo.
+
+61
+00:03:28.600 --> 00:03:32.780
+Aí vai agora o ReptimeQ, consegue enviar a devolutiva.
+
+62
+00:03:32.940 --> 00:03:38.680
+Então nós teremos duas mensagens na fila com o mesmo conteúdo.
+
+63
+00:03:38.680 --> 00:03:43.980
+E com esses dois consumidores aqui, as duas podem vir para o consumidor 1,
+
+64
+00:03:44.960 --> 00:03:45.760
+ou ela pode ser até compartilhada com os dois consumidores aqui, as duas podem vir para o consumidor 1 ou ela pode ser até
+
+65
+00:03:45.760 --> 00:03:50.960
+compartilhada com os dois consumidores. O ponto é que se for um evento de
+
+66
+00:03:50.960 --> 00:03:58.480
+pagamento, de saque, de qualquer coisa, nós corremos o risco de ter essa execução
+
+67
+00:03:58.480 --> 00:04:06.900
+duplicada. Então, boa parte dessas falhas que vão acontecer são por causa de rede.
+
+68
+00:04:07.340 --> 00:04:10.920
+O produtor se comunica com o Raptime Q via rede,
+
+69
+00:04:11.480 --> 00:04:15.580
+os consumidores se comunicam com o Raptime Q também via rede.
+
+70
+00:04:17.100 --> 00:04:20.080
+Pode acontecer também dessa mensagem,
+
+71
+00:04:21.360 --> 00:04:31.520
+ela está presente uma vez apenas na fila, e por alguma falha interna isso é muito mais raro, mas dela chegar duplicada para o consumidor.
+
+72
+00:04:31.840 --> 00:04:48.380
+Já do lado consumidor, vamos imaginar que esse consumidor está fazendo o seu processo de negócio, mas no momento que ele vai fazer o ECH, nós estamos trabalhando aqui com o manual ECM, ele falha antes do ECM.
+
+73
+00:04:51.980 --> 00:04:59.980
+Então o ReptMQ não vai receber a notificação que a mensagem foi lida, não vai remover essa mensagem da fila,
+
+74
+00:04:59.980 --> 00:05:05.100
+então ela vai voltar daqui a pouco para o consumidor 1, consumidor 2,
+
+75
+00:05:05.620 --> 00:05:08.140
+ou qualquer consumidor que esteja plugado.
+
+76
+00:05:09.120 --> 00:05:10.920
+Essa aqui já é uma falha muito comum.
+
+77
+00:05:13.380 --> 00:05:17.720
+Às vezes nem só é a falha ali do seu sistema.
+
+78
+00:05:18.680 --> 00:05:28.180
+Pode ser que houve um shutdown agressivo no processo do consumidor, ele teve que cair.
+
+79
+00:05:30.220 --> 00:05:32.060
+Às vezes o seu servidor teve algum
+
+80
+00:05:32.060 --> 00:05:34.160
+problema, o processo morre no meio.
+
+81
+00:05:34.860 --> 00:05:36.240
+Então, às vezes
+
+82
+00:05:36.240 --> 00:05:38.260
+nem o processo de negócio aconteceu
+
+83
+00:05:38.260 --> 00:05:39.020
+totalmente.
+
+84
+00:05:40.160 --> 00:05:42.120
+Obviamente o ECK que vai estar
+
+85
+00:05:42.120 --> 00:05:43.540
+mais embaixo ali no final
+
+86
+00:05:43.540 --> 00:05:46.200
+da lógica de execução não aconteceu,
+
+87
+00:05:46.700 --> 00:05:49.020
+então a mensagem vai voltar.
+
+88
+00:05:49.720 --> 00:05:55.380
+Aqui daria até para que a gente tentasse fazer um graceful shutdown,
+
+89
+00:05:56.120 --> 00:06:08.700
+porque quando o consumidor ou o processo recebe um sinal que o processo tem que ser encerrado, aí eu tenho um tempo para poder fazer isso de forma correta,
+
+90
+00:06:09.280 --> 00:06:12.140
+destruir conexões e coisas assim para tornar
+
+91
+00:06:12.140 --> 00:06:16.340
+o encerramento menos catastrófico.
+
+92
+00:06:16.460 --> 00:06:19.680
+Mas, às vezes, até esse graceful shutdown posso
+
+93
+00:06:19.680 --> 00:06:23.740
+demorar tanto tempo para poder ser encerrado que aí
+
+94
+00:06:23.740 --> 00:06:26.220
+ele encerra de forma agressiva.
+
+95
+00:06:27.560 --> 00:06:33.160
+Mas às vezes também eu fiz tudo correto, aí fiz o hack,
+
+96
+00:06:33.780 --> 00:06:38.360
+mas aí na hora de enviar esse hack a rede não está funcionando.
+
+97
+00:06:39.460 --> 00:06:43.820
+Então o ReptimeQ não recebe essa confirmação, a mensagem volta lá para a fila
+
+98
+00:06:43.820 --> 00:06:48.000
+e aí ela volta de novo para os consumidores.
+
+99
+00:06:49.120 --> 00:06:52.420
+Existe um termo que é usado nessa área de mensageria
+
+100
+00:06:52.420 --> 00:06:56.380
+que é o add list ons.
+
+101
+00:06:56.980 --> 00:07:00.840
+É porque quando eu trabalho com essas mensagerias
+
+102
+00:07:00.840 --> 00:07:04.620
+nós esperamos que a mensagem seja entregue pelo menos uma vez.
+
+103
+00:07:05.300 --> 00:07:10.160
+A questão é que nós falamos que tem garantia de entrega.
+
+104
+00:07:10.380 --> 00:07:18.260
+Agora, nós temos a entrega duplicada e aí nós devemos lidar com isso.
+
+105
+00:07:18.260 --> 00:07:23.240
+Uma certeza é que pode chegar duplicada, há chance disso acontecer.
+
+106
+00:07:24.720 --> 00:07:27.800
+Isso depende muito da rede, e nós vimos aqui.
+
+107
+00:07:28.660 --> 00:07:30.160
+Pode ser que nunca aconteça.
+
+108
+00:07:30.840 --> 00:07:32.060
+Será que tem uma lei de Murphy?
+
+109
+00:07:32.060 --> 00:07:38.560
+Pode ser que uma área de sistemas nunca tenha passado por isso?
+
+110
+00:07:39.740 --> 00:07:43.980
+Pode, mas nós devemos nos precaver.
+
+111
+00:07:44.280 --> 00:07:46.680
+Como que nós nos protegemos disso?
+
+112
+00:07:47.660 --> 00:07:52.300
+Vamos imaginar que nós temos uma mensagem, que ela vem ali com um JSON,
+
+113
+00:07:53.400 --> 00:07:56.260
+e aí você tem um dado ID único,
+
+114
+00:07:59.520 --> 00:08:03.920
+um valor qualquer,
+
+115
+00:08:04.940 --> 00:08:07.560
+e na hora que o consumidor vai fazer esse processamento,
+
+116
+00:08:08.140 --> 00:08:12.100
+a sua regra de negócio é mais simples, ela vai depender apenas do banco de dados,
+
+117
+00:08:12.160 --> 00:08:14.380
+não vai ter HTTP, não vai ter outras coisas.
+
+118
+00:08:15.480 --> 00:08:18.000
+E esse dado que vai acabar se tornando uma chave primária,
+
+119
+00:08:18.560 --> 00:08:22.600
+ou uma chave única no seu banco, então você já está fazendo a idepotência
+
+120
+00:08:22.600 --> 00:08:30.200
+de forma inconsciente, porque se essa mensagem chegar duplicada, até mesmo de forma paralela para o consumidor 2,
+
+121
+00:08:31.500 --> 00:08:37.080
+segundos ou milissegundos depois, quando ele tentar fazer um insert com esse dado ID,
+
+122
+00:08:37.220 --> 00:08:41.780
+o único seu próprio banco de dados está garantindo a idepotência.
+
+123
+00:08:42.500 --> 00:08:53.460
+Então, nós usamos a idepotência de várias formas. Banco de dados é uma forma de fazer com ferramentas
+
+124
+00:08:53.460 --> 00:09:10.380
+que são banco de dados, mas que é usado mais para cache como um Redis. Eu posso usar algum storage dentro do sistema, desde que seja compartilhado entre instâncias,
+
+125
+00:09:10.500 --> 00:09:16.960
+porque se eu estiver rodando múltiplos consumidores, esse storage precisa ser acessado pelos dois,
+
+126
+00:09:17.040 --> 00:09:25.680
+ele precisa ser compartilhado. é que eu tenha uma informação única
+
+127
+00:09:25.680 --> 00:09:27.460
+para impedir que
+
+128
+00:09:27.460 --> 00:09:29.400
+outros consumidores
+
+129
+00:09:29.400 --> 00:09:32.720
+façam o processamento daquela informação
+
+130
+00:09:32.720 --> 00:09:34.660
+e a primeira coisa que eles vão fazer
+
+131
+00:09:34.660 --> 00:09:40.340
+é consultar se aquela mensagem já foi processada
+
+132
+00:09:40.340 --> 00:09:42.920
+mas depois no caso
+
+133
+00:09:42.920 --> 00:09:46.220
+se mesmo assim eu coloquei message agora agora que eu vi aqui tanto de S,
+
+134
+00:09:47.040 --> 00:09:54.560
+se eu tentar, eu consultei ali naquele momento, mas eu estou com os dois consumidores em paralelo.
+
+135
+00:09:55.020 --> 00:10:00.280
+Há uma ferramenta de storage que impede duplicação, ou até mesmo faça um lock,
+
+136
+00:10:02.280 --> 00:10:05.320
+no momento que o segundo for tentar fazer
+
+137
+00:10:05.320 --> 00:10:09.460
+aquele processamento ali com essa informação única
+
+138
+00:10:09.460 --> 00:10:12.040
+essa ferramenta minha vai lançar um erro
+
+139
+00:10:12.040 --> 00:10:14.220
+e aí eu descarto tudo
+
+140
+00:10:14.220 --> 00:10:17.720
+a gente vai ver isso de forma mais prática
+
+141
+00:10:17.720 --> 00:10:21.860
+mas para a gente poder ter mais confiança
+
+142
+00:10:21.860 --> 00:10:28.040
+e assertividade ao fazer essa idepotência, lidar com uma informação
+
+143
+00:10:28.040 --> 00:10:31.440
+de dentro aqui da mensagem pode ser ruim.
+
+144
+00:10:31.440 --> 00:10:35.340
+Na verdade, é melhor que nós tenhamos
+
+145
+00:10:35.340 --> 00:10:39.600
+um message ID, um ID da mensagem. Inclusive, você pode
+
+146
+00:10:39.600 --> 00:10:43.200
+até gravar ali no banco de dados, gravar ali que você processou a mensagem exatamente
+
+147
+00:10:43.200 --> 00:10:54.500
+naquele momento. Então, a mensagem já vem aqui do produtor, quem publica já publica com esse ID.
+
+148
+00:10:58.500 --> 00:11:08.760
+Isso facilita a vida aqui da aplicação consumidora. Ela vai pegar esse ID e aí ela pode fazer um lock com ferramenta, podemos usar o banco de dados para isso,
+
+149
+00:11:09.900 --> 00:11:14.040
+e aí outros consumidores que vão ter essa mensagem não vão conseguir fazer
+
+150
+00:11:14.040 --> 00:11:19.200
+esse processamento. Na verdade, isso aqui é uma recomendação de forma geral
+
+151
+00:11:19.200 --> 00:11:24.220
+para poder fazer monitoramento, independente do que for,
+
+152
+00:11:24.340 --> 00:11:29.240
+sempre publica sua mensagem com o ID da mensagem,
+
+153
+00:11:29.460 --> 00:11:32.980
+porque ela vai diferenciar a mensagem de outras.
+
+154
+00:11:33.860 --> 00:11:36.120
+E o ReptMQ, nós já vimos em alguns momentos
+
+155
+00:11:36.120 --> 00:11:40.000
+essa questão aí do ID da mensagem, mas o ponto é esse,
+
+156
+00:11:40.000 --> 00:11:43.900
+que quando processar, aqui não é simplesmente
+
+157
+00:11:43.900 --> 00:11:45.700
+já vou fazendo a minha regra de negócio.
+
+158
+00:11:46.100 --> 00:11:49.960
+Nós vamos usar alguma estratégia aqui de algum armazenamento
+
+159
+00:11:49.960 --> 00:11:53.220
+para garantir esse bloqueio que outro não faça.
+
+160
+00:11:53.220 --> 00:11:58.120
+E uma vez também feito toda a regra de negócio também,
+
+161
+00:11:59.280 --> 00:12:02.380
+aí se chegar a mensagem duplicada daqui a pouco,
+
+162
+00:12:03.020 --> 00:12:05.460
+você já tem isso armazenado no seu banco de dados,
+
+163
+00:12:05.540 --> 00:12:11.620
+aí você pode consultá-lo logo de cara para saber se essa mensagem já foi consumida ou não, enfim.
+
+164
+00:12:12.340 --> 00:12:14.440
+Aí nós garantimos essa idepotência.
+
+165
+00:12:14.440 --> 00:12:18.760
+Você pode chegar a mensagem quantas vezes for que ela vai produzir esse mesmo efeito.
+

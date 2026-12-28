@@ -1,0 +1,522 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:09.300
+Bom pessoal, já falei pra vocês que o HTTP versão 2 é um dos motivos pelos quais o GRPC é uma ferramenta tão poderosa e tão performática, tão eficiente.
+
+2
+00:00:09.620 --> 00:00:16.620
+Mas nós ainda não entramos em detalhes e não entendemos ainda o que deixa o HTTP 2 melhor do que o HTTP 1.
+
+3
+00:00:16.940 --> 00:00:21.180
+Então nós falaremos aqui nessa aula sobre algumas dessas diferenças.
+
+4
+00:00:22.320 --> 00:00:27.680
+Começando aqui pelo formato binário. No HTTP 1 nós temos o formato de texto e agora
+
+5
+00:00:27.680 --> 00:00:31.900
+no HTTP 2 nós trabalhamos somente com o formato binário, o que deixa as nossas
+
+6
+00:00:31.900 --> 00:00:36.100
+mensagens muito mais compactas, muito menores e facilita também no momento
+
+7
+00:00:36.100 --> 00:00:39.980
+de ler e escrever um data frame, por exemplo, que compõe
+
+8
+00:00:39.980 --> 00:00:44.060
+as nossas mensagens HTTP. Além disso, nós
+
+9
+00:00:44.060 --> 00:00:46.160
+temos aqui o fator da multiplexação.
+
+10
+00:00:46.640 --> 00:00:48.240
+E para nós entendermos multiplexação,
+
+11
+00:00:48.920 --> 00:00:53.080
+nós precisamos relembrar aqui alguns conceitos relacionados ao protocolo TCP,
+
+12
+00:00:53.280 --> 00:00:55.620
+mas vai ser coisa simples e rápida.
+
+13
+00:00:56.020 --> 00:00:59.700
+Nós precisamos nos lembrar que sempre que nós vamos começar aqui
+
+14
+00:00:59.700 --> 00:01:02.380
+uma troca de mensagens entre cliente e servidor
+
+15
+00:01:02.380 --> 00:01:06.480
+utilizando o protocolo TCP na camada de transporte,
+
+16
+00:01:06.720 --> 00:01:09.040
+que é o que acontece sempre que nós falamos em HTTP.
+
+17
+00:01:09.280 --> 00:01:13.040
+O HTTP é o protocolo da camada de aplicação no mais alto nível,
+
+18
+00:01:13.400 --> 00:01:18.320
+o TCP está no nível inferior e trabalha ali na camada de transporte.
+
+19
+00:01:18.840 --> 00:01:23.120
+Sempre que vai acontecer essa troca de mensagens, essa troca de informações,
+
+20
+00:01:23.120 --> 00:01:27.920
+é preciso que seja estabelecido primeiro uma conexão. Então toda troca de mensagens
+
+21
+00:01:27.920 --> 00:01:32.020
+utilizando o protocolo TCP acontece através de uma conexão,
+
+22
+00:01:32.220 --> 00:01:36.360
+precisamos abrir uma conexão. E o processo de estabelecer uma conexão
+
+23
+00:01:36.360 --> 00:01:40.200
+envolve três passos que nós conhecemos como handshake.
+
+24
+00:01:40.540 --> 00:01:44.340
+O primeiro passo é o cliente envia um pacote
+
+25
+00:01:44.340 --> 00:01:49.600
+de sincronização para o servidor dizendo que ele deseja estabelecer uma conexão.
+
+26
+00:01:50.060 --> 00:02:01.480
+Caso o servidor receba e esteja apto a estabelecer aquela conexão, ele vai enviar um ACK, um ACK Knowledge, dizendo, beleza, podemos aqui estabelecer essa conexão sem nenhum problema.
+
+27
+00:02:02.100 --> 00:02:08.280
+Logo depois, quando o cliente recebe essa confirmação, ele envia uma confirmação de que ele recebeu a confirmação, tá?
+
+28
+00:02:08.520 --> 00:02:13.220
+Que é o último passo, ele vai enviar aqui esse pacote de acknowledge e a partir desse
+
+29
+00:02:13.220 --> 00:02:20.960
+momento, de fato, começa ali a troca de informações. E esse handshake acontece para toda e qualquer
+
+30
+00:02:20.960 --> 00:02:26.660
+conexão estabelecida entre duas máquinas. Sempre vai acontecer esse handshake.
+
+31
+00:02:27.580 --> 00:02:31.760
+Bom, mas o problema que nós temos, ou que nós tínhamos anteriormente,
+
+32
+00:02:31.760 --> 00:02:38.080
+é que sempre que nós precisávamos de enviar uma requisição HTTP,
+
+33
+00:02:38.680 --> 00:02:43.540
+nós não conseguíamos enviar múltiplas requisições HTTP na versão 1,
+
+34
+00:02:44.080 --> 00:02:45.840
+utilizando uma única conexão.
+
+35
+00:02:46.180 --> 00:02:51.400
+Então, nós precisávamos abrir a conexão, enviar a mensagem, esperar receber a resposta,
+
+36
+00:02:51.820 --> 00:02:54.160
+para então enviar uma outra requisição.
+
+37
+00:02:54.520 --> 00:02:55.900
+Claro que isso não é nada performático.
+
+38
+00:02:56.300 --> 00:03:02.900
+Para isso, nós poderíamos aqui ter uma melhoria de desempenho se nós utilizássemos várias conexões,
+
+39
+00:03:03.100 --> 00:03:09.100
+que é o que o seu navegador faz. Então, quando você acessa uma página web, ele vai acessar vários recursos,
+
+40
+00:03:09.560 --> 00:03:11.840
+mas ele vai abrir também várias conexões.
+
+41
+00:03:12.300 --> 00:03:13.540
+É claro que existe um limite.
+
+42
+00:03:14.080 --> 00:03:18.040
+Caso você tenha vários recursos que você esteja desejando acessar,
+
+43
+00:03:18.380 --> 00:03:21.280
+ele vai abrir ali 8 ou 10 conexões, por exemplo,
+
+44
+00:03:22.100 --> 00:03:29.060
+e se houver mais recursos, essas requisições HTTP precisarão esperar
+
+45
+00:03:29.060 --> 00:03:36.180
+até que uma conexão seja liberada. Então nós temos aqui esse probleminha na versão 1 do HTTP.
+
+46
+00:03:36.860 --> 00:03:41.720
+Porém, com a versão 2, agora nós já não temos mais esse problema, nós temos o que nós chamamos
+
+47
+00:03:41.720 --> 00:03:48.600
+de multiplexação, que é a utilização de uma única conexão para várias chamadas paralelas.
+
+48
+00:03:49.160 --> 00:03:52.900
+E o que possibilita isso é justamente a utilização do formato binário,
+
+49
+00:03:53.320 --> 00:04:00.880
+que possibilita um controle sobre todas essas requisições paralelas utilizando a mesma conexão.
+
+50
+00:04:01.300 --> 00:04:07.520
+Também não sei muitos detalhes sobre essa implementação, é algo mais técnico, não vou entrar aqui muito a fundo nisso,
+
+51
+00:04:07.720 --> 00:04:12.480
+mas saiba que o HTTP2 oferece essa possibilidade,
+
+52
+00:04:12.600 --> 00:04:15.800
+com uma única conexão, sem precisar fazer vários handshakes,
+
+53
+00:04:15.800 --> 00:04:20.800
+criar várias conexões, você consegue enviar vários requests em paralelo.
+
+54
+00:04:21.780 --> 00:04:22.060
+Beleza?
+
+55
+00:04:22.540 --> 00:04:28.040
+Esse daqui é um fator muito importante que contribui para uma maior eficiência
+
+56
+00:04:28.040 --> 00:04:29.100
+do protocolo HTTP.
+
+57
+00:04:29.840 --> 00:04:32.920
+Nós temos em seguida a compressão de cabeçalhos
+
+58
+00:04:32.920 --> 00:04:34.780
+utilizando esse HPEC.
+
+59
+00:04:35.240 --> 00:04:36.380
+Bom, vamos dar uma olhada aqui
+
+60
+00:04:36.380 --> 00:04:38.680
+em um cabeçalho de exemplo, tá?
+
+61
+00:04:38.760 --> 00:04:40.680
+Peguei aqui uma mensagem HTTP
+
+62
+00:04:40.680 --> 00:04:43.780
+e retirei a parte do payload,
+
+63
+00:04:44.020 --> 00:04:49.880
+a parte de data, deixei aqui somente a parte de metadata, somente os cabeçalhos.
+
+64
+00:04:51.160 --> 00:04:58.060
+Bom, nós estamos aqui fazendo uma requisição post, utilizando o método post no path API resource 1,
+
+65
+00:04:58.260 --> 00:05:05.320
+utilizando o HTTPS, temos o authority aqui que é example.com accept, temos o nosso
+
+66
+00:05:05.320 --> 00:05:07.480
+token bear, nosso token
+
+67
+00:05:07.480 --> 00:05:09.480
+JWT e temos alguns
+
+68
+00:05:09.480 --> 00:05:11.500
+cookies, content type e assim por diante
+
+69
+00:05:11.500 --> 00:05:13.640
+mas observe que todos
+
+70
+00:05:13.640 --> 00:05:15.340
+ou muitos desses
+
+71
+00:05:15.340 --> 00:05:17.020
+headers aqui, desses cabeçalhos
+
+72
+00:05:17.020 --> 00:05:19.540
+eles não vão se alterar, o esquema
+
+73
+00:05:19.540 --> 00:05:21.540
+não vai se alterar nas próximas requisições
+
+74
+00:05:21.540 --> 00:05:23.540
+quando eu precisar por exemplo do recurso 2
+
+75
+00:05:23.540 --> 00:05:26.420
+o esquema vai continuar sendo HTTPS.
+
+76
+00:05:26.840 --> 00:05:28.060
+Authority vai ser o mesmo.
+
+77
+00:05:28.500 --> 00:05:30.800
+Estou trabalhando aqui com uma API REST, portanto,
+
+78
+00:05:30.980 --> 00:05:36.520
+a Application JSON permanecerá como sendo aqui o formato aceito.
+
+79
+00:05:37.080 --> 00:05:41.620
+Autorização, o token vai ser o mesmo, pelo menos por várias requisições,
+
+80
+00:05:41.740 --> 00:05:42.480
+até que ele expire.
+
+81
+00:05:42.980 --> 00:05:44.860
+Cook vai permanecer também o mesmo.
+
+82
+00:05:48.880 --> 00:05:52.740
+Então, nós temos muita informação, muitos dados que não vão se alterar de uma requisição para outra.
+
+83
+00:05:53.040 --> 00:05:55.720
+Então, enquanto nós estamos navegando ali no nosso site, por exemplo,
+
+84
+00:05:56.380 --> 00:06:01.120
+muitos desses cabeçalhos permanecerão sempre os mesmos.
+
+85
+00:06:01.120 --> 00:06:04.120
+Inclusive, a parte de cookies aqui que pode conter várias informações.
+
+86
+00:06:04.840 --> 00:06:05.640
+A mesma coisa para o token. sempre os mesmos inclusive a parte de cookies aqui que pode conter várias informações a mesma
+
+87
+00:06:05.640 --> 00:06:12.260
+coisa para o toque né você pode ter ali um toque em JWT relativamente grande e isso você está
+
+88
+00:06:12.260 --> 00:06:20.040
+enviando sempre através da rede aumentando a sua latência o que torna a navegação da sua aplicação
+
+89
+00:06:20.040 --> 00:06:25.760
+muito menos eficiente bom esse nós então quando enviássemos a próxima requisição,
+
+90
+00:06:26.340 --> 00:06:29.380
+nós enviássemos somente aqueles cabeçalhos que se alterem?
+
+91
+00:06:29.800 --> 00:06:33.340
+Então agora eu estou solicitando ainda um recurso 2,
+
+92
+00:06:34.120 --> 00:06:37.900
+eu estou realizando um método de post, então na verdade eu não estou solicitando,
+
+93
+00:06:37.980 --> 00:06:41.100
+eu estou criando, eu estou adicionando um novo recurso.
+
+94
+00:06:42.000 --> 00:06:45.660
+Aqui em esquema, não mudou nada, aut, autores não mudou, não mudou nada,
+
+95
+00:06:45.740 --> 00:06:51.180
+mudou somente o content length e é claro, o conteúdo da mensagem de fato.
+
+96
+00:06:51.920 --> 00:06:57.580
+E é isso o que acontece no protocolo HTTP2, todas essas informações, esses cabeçalhos
+
+97
+00:06:57.580 --> 00:07:02.280
+que se repetem, eles não são enviados, não são enviados dessa forma, porque é mantido
+
+98
+00:07:02.280 --> 00:07:08.200
+aqui na conexão uma tabela com todos os cabeçalhos enviados dessa forma, porque é mantido aqui na conexão uma tabela com todos os cabeçalhos
+
+99
+00:07:08.200 --> 00:07:12.900
+enviados anteriormente, todas as informações enviadas anteriormente nessa parte de headers
+
+100
+00:07:12.900 --> 00:07:20.820
+e quando um cabeçalho se repete, é enviado somente o índice dessa tabela, o que deixa o nosso payload,
+
+101
+00:07:21.060 --> 00:07:25.560
+o que deixa aqui a nossa mensagem muito menor, muito mais compacta.
+
+102
+00:07:25.660 --> 00:07:30.380
+Isso vai acontecer durante todo o ciclo de vida da conexão.
+
+103
+00:07:31.000 --> 00:07:31.240
+Certo?
+
+104
+00:07:31.560 --> 00:07:35.440
+Então agora nós já entendemos como a compressão de cabeçalhos pode nos ajudar.
+
+105
+00:07:35.900 --> 00:07:39.660
+Então temos essa parte de não enviar novamente os mesmos cabeçalhos,
+
+106
+00:07:39.660 --> 00:07:44.760
+mas além disso há também uma compressão de fato das informações que são enviadas.
+
+107
+00:07:45.500 --> 00:07:49.400
+Além disso, além da utilização desse algoritmo, desse HP,
+
+108
+00:07:49.600 --> 00:07:51.460
+nós temos por fim o server push.
+
+109
+00:07:52.380 --> 00:07:57.240
+Nada mais é do que uma forma de o servidor enviar para o cliente
+
+110
+00:07:57.240 --> 00:07:58.660
+mais coisas além do que ele pediu.
+
+111
+00:07:58.660 --> 00:07:59.680
+Vou dar um exemplo.
+
+112
+00:08:00.260 --> 00:08:03.360
+Imagina que você esteja navegando em um site web
+
+113
+00:08:03.360 --> 00:08:08.140
+e o servidor vai retornar uma página HTML.
+
+114
+00:08:08.800 --> 00:08:15.720
+Dentro dessa página HTML existem referências a arquivos CSS e arquivos JavaScript, o que é normal.
+
+115
+00:08:16.200 --> 00:08:21.920
+Mas primeiro o browser precisa receber aquele arquivo HTML, ler o arquivo HTML, fazer o parse,
+
+116
+00:08:22.700 --> 00:08:28.960
+identificar que existem aqueles imports, que existem aqueles arquivos CSS e arquivos JavaScript,
+
+117
+00:08:29.420 --> 00:08:31.480
+então fazer a solicitação desses arquivos.
+
+118
+00:08:32.040 --> 00:08:36.860
+O que acontece no protocolo HTTP2 utilizando o server push
+
+119
+00:08:36.860 --> 00:08:41.480
+é que quando o navegador solicita aquela página web, aquela página HTML,
+
+120
+00:08:42.140 --> 00:08:49.180
+o servidor, se ele quiser, já pode mandar, já pode retornar os arquivos CSS e os arquivos JavaScript.
+
+121
+00:08:49.760 --> 00:08:56.360
+Dessa forma, o navegador não precisa ficar fazendo o parse primeiro para depois enviar uma requisição de cada um dos arquivos,
+
+122
+00:08:56.420 --> 00:09:01.740
+ele já recebe tudo de uma única vez através de server push, certo?
+
+123
+00:09:02.200 --> 00:09:06.040
+Então nós temos aqui todas essas quatro características, existem mais como eu já
+
+124
+00:09:06.040 --> 00:09:08.060
+mencionei, mas nós vamos
+
+125
+00:09:08.060 --> 00:09:10.160
+parar por aqui, porque já deu pra entender
+
+126
+00:09:10.160 --> 00:09:12.120
+eu acho, ou já deu
+
+127
+00:09:12.120 --> 00:09:13.880
+pra te convencer que o HTTP2
+
+128
+00:09:13.880 --> 00:09:15.740
+realmente é melhor do que o HTTP1
+
+129
+00:09:15.740 --> 00:09:18.000
+quando nós falamos em eficiência
+
+130
+00:09:18.000 --> 00:09:18.900
+em performance.
+

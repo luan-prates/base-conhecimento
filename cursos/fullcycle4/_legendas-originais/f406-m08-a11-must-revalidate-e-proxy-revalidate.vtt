@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.780
+Salve, beleza? Continuamos essa saga aqui no nosso curso de REST.
+
+2
+00:00:04.260 --> 00:00:12.600
+Agora nós vamos falar sobre revalidação dessas respostas que nós podemos ter em todos os lugares.
+
+3
+00:00:13.440 --> 00:00:18.620
+Isso é muito importante porque às vezes o browser e os intermediários,
+
+4
+00:00:19.300 --> 00:00:27.780
+eles podem decidir continuar utilizando uma versão stale ali da resposta, uma versão obsoleta,
+
+5
+00:00:28.240 --> 00:00:33.600
+e isso pode trazer aquelas consequências que a gente conversou lá dos problemas ao trabalhar com cache.
+
+6
+00:00:33.720 --> 00:00:40.100
+Muitas vezes é importante que tanto o browser quanto os intermediários,
+
+7
+00:00:40.220 --> 00:00:46.660
+quando eles perceberem que o cache está expirado, que eles não continuem utilizando esse obsoleto,
+
+8
+00:00:46.820 --> 00:00:53.260
+que eles sejam forçados a utilizar, a revalidar e pegar a informação atualizada.
+
+9
+00:00:53.860 --> 00:01:01.400
+Então, nós temos duas diretivas que podem ser adicionadas ali no cache control
+
+10
+00:01:01.400 --> 00:01:08.460
+e elas são usadas somente na resposta, tá? Então tem o must revalidate e o
+
+11
+00:01:08.460 --> 00:01:10.560
+prox revalidate.
+
+12
+00:01:12.760 --> 00:01:16.520
+Para situações que eu quero apenas forçar que o prox,
+
+13
+00:01:16.580 --> 00:01:20.300
+no caso ali o Nginx, faça a revalidação,
+
+14
+00:01:20.440 --> 00:01:24.480
+eu passo ele no meu cache control. Então pegando um exemplo aqui eu poderia colocar,
+
+15
+00:01:24.480 --> 00:01:26.060
+a gente vai colocar tudo como vírgula, né?
+
+16
+00:01:26.140 --> 00:01:28.140
+Coloco o prox revalidate.
+
+17
+00:01:28.680 --> 00:01:31.300
+Então, isso aqui vai fazer com que somente o Nginx
+
+18
+00:01:31.300 --> 00:01:33.540
+seja forçado a revalidar,
+
+19
+00:01:34.120 --> 00:01:37.580
+mas se o browser quiser continuar utilizando versão obsoleta,
+
+20
+00:01:37.980 --> 00:01:38.600
+ele consegue.
+
+21
+00:01:38.720 --> 00:01:42.120
+Então, isso aqui serve em situações que você queira garantir
+
+22
+00:01:42.120 --> 00:01:49.080
+que os seus intermediários, quando expirar, eles batam aqui na API novamente.
+
+23
+00:01:49.660 --> 00:01:54.980
+Mas tem o comportamento que é forçar todo mundo a revalidar,
+
+24
+00:01:55.120 --> 00:01:56.460
+que é o must revalidate.
+
+25
+00:01:57.320 --> 00:02:00.660
+Então, ao fazer isso, isso aqui vai forçar com que o Nginx,
+
+26
+00:02:01.100 --> 00:02:05.200
+o browser e outros intermediários também que possam estar fazendo o cache,
+
+27
+00:02:05.340 --> 00:02:09.460
+todo mundo, quando expirar, ele vai fazer a chamada novamente.
+
+28
+00:02:10.160 --> 00:02:13.380
+E aí, claro, tudo isso aqui combinado com o e-tag,
+
+29
+00:02:14.600 --> 00:02:19.820
+nós temos uma otimização mesmo quando eu estou revalidando o cache,
+
+30
+00:02:19.900 --> 00:02:21.640
+porque mesmo que eu estou revalidando,
+
+31
+00:02:21.640 --> 00:02:34.200
+eu posso ter o if non-met lá no Nginx, né, para poder fazer já a verificação e nem bater na minha API.
+
+32
+00:02:34.200 --> 00:02:43.020
+E tenho já essa verificação no próprio Express, ou teria na minha própria API REST construída com a linguagem que eu quisesse.
+
+33
+00:02:42.320 --> 00:02:44.280
+API REST construída com a linguagem que eu quisesse, então percebe
+
+34
+00:02:44.280 --> 00:02:46.100
+que mesmo que o meu cache
+
+35
+00:02:46.100 --> 00:02:48.380
+passou o tempo, ele pode não ter mudado
+
+36
+00:02:48.380 --> 00:02:50.040
+ainda e eu consigo fazer essa
+
+37
+00:02:50.040 --> 00:02:51.040
+revalidação, então
+
+38
+00:02:51.040 --> 00:02:54.440
+esse must revalidate
+
+39
+00:02:54.440 --> 00:02:56.240
+aqui, ele é muito utilizado
+
+40
+00:02:56.240 --> 00:02:58.160
+para justamente garantir, olha, não fica
+
+41
+00:02:58.160 --> 00:03:00.100
+usando, eu não preciso usar ele sempre, mas
+
+42
+00:03:00.100 --> 00:03:02.020
+para justamente forçar
+
+43
+00:03:02.020 --> 00:03:03.840
+que eu reuse
+
+44
+00:03:03.840 --> 00:03:05.280
+tá, e esse comportamento de reusar para justamente forçar que eu reuse.
+
+45
+00:03:08.940 --> 00:03:09.040
+Esse comportamento de reusar ou não,
+
+46
+00:03:11.700 --> 00:03:12.820
+isso depende também da ferramenta que você está fazendo.
+
+47
+00:03:16.040 --> 00:03:16.340
+Normalmente o browser é uma ferramenta que,
+
+48
+00:03:17.980 --> 00:03:18.860
+quando ele vê que expirou,
+
+49
+00:03:22.260 --> 00:03:26.060
+ele vai tender a fazer a chamada para poder fazer o fresh ali do cache e não usar o
+
+50
+00:03:26.060 --> 00:03:28.000
+stale, tá? Então, isso
+
+51
+00:03:28.000 --> 00:03:30.180
+também é muito importante.
+
+52
+00:03:30.300 --> 00:03:32.100
+No final das contas, para a gente poder ter
+
+53
+00:03:32.100 --> 00:03:34.000
+um bom cache, é você entender
+
+54
+00:03:34.000 --> 00:03:36.240
+o contexto
+
+55
+00:03:36.240 --> 00:03:37.980
+dos seus dados e fazer
+
+56
+00:03:37.980 --> 00:03:40.100
+ali as combinações do max
+
+57
+00:03:40.100 --> 00:03:42.220
+age, se é public, se é private
+
+58
+00:03:42.220 --> 00:03:44.220
+com must validate
+
+59
+00:03:44.220 --> 00:03:45.880
+ou proxy validate,
+
+60
+00:03:46.320 --> 00:03:53.620
+mas o que eu esqueci aqui também, além disso, do no store, no cache,
+
+61
+00:03:53.860 --> 00:04:01.500
+enfim, é fazer todas essas combinações aí para que você faça um vocabulário mais rebuscado
+
+62
+00:04:01.500 --> 00:04:03.640
+e otimize as suas chamadas.
+
+63
+00:04:03.640 --> 00:04:08.000
+E aqui, antes da gente fazer a versão final da nossa API,
+
+64
+00:04:08.560 --> 00:04:12.200
+vem a provocação. Você já teve algum
+
+65
+00:04:12.200 --> 00:04:15.660
+tipo de implementação na sua API que provavelmente você já desenvolveu?
+
+66
+00:04:16.180 --> 00:04:20.120
+Talvez esse que é um dos detalhes que está faltando para poder
+
+67
+00:04:20.120 --> 00:04:24.260
+fazer a sua otimização? Pois é. Muitas vezes o que
+
+68
+00:04:24.260 --> 00:04:26.360
+falta é a gente ter esse conhecimento
+
+69
+00:04:26.360 --> 00:04:28.080
+da base, né? Muitas vezes as coisas
+
+70
+00:04:28.080 --> 00:04:30.060
+da base é que vão resolver os nossos
+
+71
+00:04:30.060 --> 00:04:32.180
+problemas e às vezes a gente fica procurando
+
+72
+00:04:32.180 --> 00:04:34.280
+coisas em outros
+
+73
+00:04:34.280 --> 00:04:36.200
+lugares. É o que eu falei
+
+74
+00:04:36.200 --> 00:04:37.160
+lá no começo do curso.
+
+75
+00:04:38.460 --> 00:04:39.920
+Você chegou nesse ponto aqui,
+
+76
+00:04:40.420 --> 00:04:42.140
+você já abriu, já expandiu a sua
+
+77
+00:04:42.140 --> 00:04:46.220
+cabeça pra web e pro REST de uma outra maneira que você não imaginaria
+
+78
+00:04:46.220 --> 00:04:48.080
+show de bola, então na próxima aula
+
+79
+00:04:48.080 --> 00:04:50.180
+nós vamos ter a versão final para a gente
+
+80
+00:04:50.180 --> 00:04:51.940
+poder fechar a nossa API REST
+
+81
+00:04:51.940 --> 00:04:53.740
+é isso aí e até a próxima
+

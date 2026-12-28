@@ -1,0 +1,1350 @@
+WEBVTT
+
+1
+00:00:00.380 --> 00:00:03.560
+Nesta aula nós vamos ver o funcionamento do plugin Federation,
+
+2
+00:00:03.960 --> 00:00:05.880
+plugin também nativo do WebTmq.
+
+3
+00:00:06.560 --> 00:00:08.040
+Como eu havia dito na última aula,
+
+4
+00:00:08.300 --> 00:00:10.160
+esse plugin disputa lugar com o Shovel,
+
+5
+00:00:10.260 --> 00:00:15.020
+porque ambos permitem fazer essa migração de mensagens.
+
+6
+00:00:16.460 --> 00:00:20.000
+Entretanto, o Federation trabalha de um modo diferente,
+
+7
+00:00:20.800 --> 00:00:24.020
+e entender o plugin faz com que você saiba escolher
+
+8
+00:00:24.020 --> 00:00:27.580
+cada um dos plugins no momento mais adequado.
+
+9
+00:00:28.260 --> 00:00:32.280
+Enquanto o Shovel faz a criação de um consumidor
+
+10
+00:00:32.280 --> 00:00:35.680
+e um publicador, a Federação não.
+
+11
+00:00:36.340 --> 00:00:40.140
+O próprio conceito do Federation, a gente pode
+
+12
+00:00:40.140 --> 00:00:44.640
+pegar um país qualquer que é formado de várias províncias,
+
+13
+00:00:44.820 --> 00:00:45.740
+vários estados,
+
+14
+00:00:46.160 --> 00:00:50.620
+a ideia é que eles estão conectados ali sob uma gerência.
+
+15
+00:00:51.540 --> 00:00:54.460
+E a ideia é a mesma dentro do ReptMQ.
+
+16
+00:00:54.540 --> 00:00:58.540
+Na verdade, esse conceito de federation é aplicado em sistemas distribuídos,
+
+17
+00:00:58.540 --> 00:01:01.100
+você vai encontrar em várias outras ferramentas.
+
+18
+00:01:01.760 --> 00:01:07.920
+Nós já aprendemos aqui no curso que um cluster pode ter múltiplos nós, aprendemos ali
+
+19
+00:01:07.920 --> 00:01:10.920
+com as filas quorum e streams, que
+
+20
+00:01:10.920 --> 00:01:15.860
+podemos ter três nós, depois cinco, sete, sempre recomendar trabalhar com
+
+21
+00:01:15.860 --> 00:01:19.940
+números ímpares para ser mais eficiente, mas mesmo assim
+
+22
+00:01:19.940 --> 00:01:23.000
+um cluster com múltiplos nós ainda assim pode falhar.
+
+23
+00:01:24.340 --> 00:01:29.960
+Então eu posso ter outros clusters em regiões distintas,
+
+24
+00:01:29.960 --> 00:01:34.300
+porque a falha não é só a falha do meu servidor ali,
+
+25
+00:01:34.440 --> 00:01:38.760
+pode ser às vezes uma falha local, algum incidente que aconteceu
+
+26
+00:01:38.760 --> 00:01:44.700
+de catástrofe ambiental na região, fazendo com que eu não consiga
+
+27
+00:01:44.700 --> 00:01:47.780
+acessar aquele cluster.
+
+28
+00:01:48.360 --> 00:01:55.120
+Então, vamos imaginar aqui um cenário que eu quero distribuir o Raptime Kill pelo Brasil
+
+29
+00:01:55.120 --> 00:02:02.020
+em regiões estratégicas, permitindo mais redundância, permitindo mais resiliência a falhas.
+
+30
+00:02:02.600 --> 00:02:05.580
+Então, imaginando que eu tenho ali um broker na região sudeste,
+
+31
+00:02:07.300 --> 00:02:11.780
+que vai ser o que tem mais recursos alocados,
+
+32
+00:02:11.780 --> 00:02:17.620
+ele tem três nós, mas eu posso criar um broker na região norte,
+
+33
+00:02:18.040 --> 00:02:21.120
+também com três nós, ou outros nós conforme eu queira,
+
+34
+00:02:21.540 --> 00:02:24.160
+e na região sul, enfim, poderia ter mais,
+
+35
+00:02:24.460 --> 00:02:27.320
+poderia ter um broker aqui em cada região do Brasil.
+
+36
+00:02:28.840 --> 00:02:33.860
+Então, dessa forma, se o meu broker sudeste acabar caindo,
+
+37
+00:02:35.440 --> 00:02:42.920
+as aplicações podem continuar consumindo do broker norte ou do sul.
+
+38
+00:02:43.000 --> 00:02:44.780
+Se ele cair aqui também, eu tenho outro broker.
+
+39
+00:02:45.620 --> 00:02:53.400
+Daria até para poder fazer com esse Federation que tanto o consumo quanto a publicação
+
+40
+00:02:53.400 --> 00:03:00.640
+possa ser em qualquer um dos nós. Aí eu teria aqui uma redundância entre eles.
+
+41
+00:03:02.000 --> 00:03:04.000
+entre eles. Tá?
+
+42
+00:03:02.160 --> 00:03:04.780
+Dá para fazer tudo isso aqui.
+
+43
+00:03:04.000 --> 00:03:06.000
+Dá pra fazer tudo isso aqui.
+
+44
+00:03:06.000 --> 00:03:08.000
+Mas enfim,
+
+45
+00:03:10.000 --> 00:03:12.000
+pra fazer uma configuração em que eu
+
+46
+00:03:12.000 --> 00:03:14.000
+tenha essa redundância, e aqui é
+
+47
+00:03:14.000 --> 00:03:16.000
+importante essa palavra,
+
+48
+00:03:16.000 --> 00:03:18.000
+porque
+
+49
+00:03:18.000 --> 00:03:20.000
+redundância,
+
+50
+00:03:22.000 --> 00:03:24.000
+que ela é diferente do que eu tenho com
+
+51
+00:03:24.000 --> 00:03:25.040
+o Shauvel,
+
+52
+00:03:29.660 --> 00:03:30.100
+porque o Chauvel não faz o espelhamento das informações,
+
+53
+00:03:33.360 --> 00:03:34.060
+ele vai pegar as mensagens de uma origem e migrar para o destino.
+
+54
+00:03:36.220 --> 00:03:36.360
+Já com o Federation eu tenho essa redundância,
+
+55
+00:03:40.300 --> 00:03:45.600
+então o Federation é recomendado nessas situações aqui em que eu quero diluir essa carga em múltiplos brokers.
+
+56
+00:03:46.200 --> 00:03:47.720
+Então nós vamos ter dois
+
+57
+00:03:47.720 --> 00:03:48.580
+conceitos
+
+58
+00:03:48.580 --> 00:03:51.200
+para poder fazer a nossa
+
+59
+00:03:51.200 --> 00:03:52.640
+configuração.
+
+60
+00:03:53.940 --> 00:03:55.500
+O primeiro vai ser
+
+61
+00:03:55.500 --> 00:03:56.300
+o upstream
+
+62
+00:03:56.300 --> 00:04:04.000
+e o segundo
+
+63
+00:04:04.000 --> 00:04:12.300
+o downstream.
+
+64
+00:04:16.180 --> 00:04:20.100
+Esses dois brokers aqui do norte e do sul são downstream e do sudeste, upstream.
+
+65
+00:04:20.780 --> 00:04:22.080
+Eu estou considerando que,
+
+66
+00:04:22.360 --> 00:04:24.680
+a gente vai montar um exemplo desse tipo,
+
+67
+00:04:24.800 --> 00:04:27.200
+Eu estou considerando que... a gente vai montar um exemplo desse tipo que...
+
+68
+00:04:30.300 --> 00:04:31.640
+todo mundo publica aqui na região sudeste
+
+69
+00:04:34.900 --> 00:04:37.260
+e ele vai mandar para os downstreams.
+
+70
+00:04:40.500 --> 00:04:44.740
+Ou seja, o upstream é quem está fazendo o p-load, de onde estão saindo as informações.
+
+71
+00:04:46.300 --> 00:04:50.260
+O downstream é aquele que está fazendo o download.
+
+72
+00:04:50.260 --> 00:04:55.440
+E aí eu consigo fazer a federação em duas coisas,
+
+73
+00:04:55.440 --> 00:05:01.440
+nas exchanges do upstream ou nas filas.
+
+74
+00:05:01.440 --> 00:05:06.000
+Eu consigo então fazer uma redundância
+
+75
+00:05:09.100 --> 00:05:09.920
+das duas coisas.
+
+76
+00:05:10.500 --> 00:05:12.440
+Consigo fazer esse espelhamento
+
+77
+00:05:12.440 --> 00:05:14.260
+das informações.
+
+78
+00:05:16.620 --> 00:05:18.480
+Então, numa topologia
+
+79
+00:05:18.480 --> 00:05:22.380
+como essa aqui, todo mundo vai publicar
+
+80
+00:05:22.380 --> 00:05:24.760
+e aí ele vai
+
+81
+00:05:24.760 --> 00:05:27.080
+mandando as informações para esses brokers.
+
+82
+00:05:27.400 --> 00:05:30.380
+Então, um consumidor qualquer que eu tenha...
+
+83
+00:05:35.380 --> 00:05:52.560
+Vou pegar um consumidor qualquer aqui... ele pode se conectar
+
+84
+00:05:52.560 --> 00:05:56.860
+em qualquer
+
+85
+00:05:56.860 --> 00:06:00.160
+um dos brokers para poder consumir
+
+86
+00:06:00.160 --> 00:06:04.320
+então olha só, ele pode se conectar aqui
+
+87
+00:06:04.320 --> 00:06:06.880
+ele pode se conectar aqui ele pode se conectar aqui
+
+88
+00:06:06.880 --> 00:06:11.300
+ou ele pode se conectar aqui para aquela configuração
+
+89
+00:06:11.300 --> 00:06:18.260
+aquela fila que eu tanto quero manter sempre disponível
+
+90
+00:06:18.260 --> 00:06:21.160
+nessa topologia que nós chamamos
+
+91
+00:06:21.160 --> 00:06:23.580
+tem várias topologias que podem ser criadas
+
+92
+00:06:23.580 --> 00:06:26.660
+essa aqui de hub, estou concentrando justamente
+
+93
+00:06:26.660 --> 00:06:32.700
+a publicação num ponto, ela é replicada por outros lugares.
+
+94
+00:06:33.800 --> 00:06:40.980
+Aí se esse cara cair, eu não posso publicar novas mensagens, aí eu teria que trabalhar com outras topologias,
+
+95
+00:06:40.980 --> 00:06:48.020
+eu poderia criar uma mesh, enfim, existem várias formas de fazer isso aqui, dependendo da
+
+96
+00:06:48.020 --> 00:06:52.280
+forma se torna mais complexo, mas aí claro, eu tenho mais redundância
+
+97
+00:06:52.280 --> 00:06:55.420
+e mais resiliência a falhas dependendo da minha
+
+98
+00:06:55.420 --> 00:07:00.580
+necessidade, tá? Mas um ponto interessante
+
+99
+00:07:00.580 --> 00:07:03.940
+dessa federação é que
+
+100
+00:07:03.940 --> 00:07:07.600
+seria perigoso dependendo de de como ela é feita,
+
+101
+00:07:07.700 --> 00:07:13.660
+porque eu poderia fazer com que todo mundo tivesse que se conectar entre si.
+
+102
+00:07:13.860 --> 00:07:30.000
+Então eu tenho a conexão daqui para cá, daqui para cá, daqui para cá, daqui para cá, daqui para cá e daqui pra cá. Essa forma acabaria gerando o velho problema do Big O Annotation,
+
+103
+00:07:30.440 --> 00:07:35.200
+o algoritmo na escala de n elevado a 2.
+
+104
+00:07:35.900 --> 00:07:38.880
+É um pouco menos que isso, mas a gente acaba arredondando.
+
+105
+00:07:39.820 --> 00:07:44.140
+Isso seria um problema, mas a Federation não faz dessa forma.
+
+106
+00:07:44.140 --> 00:07:48.300
+Vamos apagar tudo isso aqui.
+
+107
+00:07:48.300 --> 00:07:58.000
+O que a Federation faz é que o DAW Stream é que vai buscar as informações, então
+
+108
+00:07:58.000 --> 00:08:01.080
+a seta acaba sendo o contrário.
+
+109
+00:08:01.080 --> 00:08:08.440
+Então ela se conecta aqui e o outro se conecta aqui. Então, o modelo que se trabalha
+
+110
+00:08:08.440 --> 00:08:11.240
+aqui é o modelo
+
+111
+00:08:11.240 --> 00:08:14.700
+pull, que nós já aprendemos aqui no curso.
+
+112
+00:08:15.800 --> 00:08:19.800
+Ele que está puxando, não é o broker upstream que está
+
+113
+00:08:19.800 --> 00:08:22.720
+controlando o envio das informações
+
+114
+00:08:22.720 --> 00:08:25.700
+para o downstream.
+
+115
+00:08:29.420 --> 00:08:30.000
+Vamos agora ver um exemplo de como isso vai funcionar.
+
+116
+00:08:34.760 --> 00:08:37.360
+O primeiro ponto é fazer a configuração lá na nossa imagem do Dockerfile para poder acrescentar o plugin do Federation.
+
+117
+00:08:37.660 --> 00:08:43.140
+Como ele tem a parte no Management, podemos acrescentar apenas o WebMQ Federation Management.
+
+118
+00:08:43.420 --> 00:08:48.400
+Ele já vai acrescentar também embutido o Raptime Queue Federation.
+
+119
+00:08:49.460 --> 00:08:54.680
+Já no Docker Compose, nós vamos ter os três brokers para a gente poder brincar.
+
+120
+00:08:54.880 --> 00:09:00.140
+Aquele padrão do Raptime Queue, nós vamos deixar ele em off aqui nessa aula.
+
+121
+00:09:00.280 --> 00:09:05.240
+Então, nós temos o broker do norte, o broker do sul e o broker do sudeste.
+
+122
+00:09:07.260 --> 00:09:12.600
+Até mesmo para que a gente possa rodar o container do Node e do Web Team Q,
+
+123
+00:09:13.300 --> 00:09:18.440
+eu fiz aquela mesma configuração que nós já tínhamos utilizado aqui no curso em relação ao profile.
+
+124
+00:09:18.560 --> 00:09:25.740
+Para poder rodar os três brokers de multiregião, tem que passar ali o profile multi-region.
+
+125
+00:09:27.280 --> 00:09:31.640
+Então, cada broker desse aqui vai ser exposto numa porta, o do norte
+
+126
+00:09:31.640 --> 00:09:35.780
+aqui na porta final 7.3, tanto para o management quanto para o OptimQ,
+
+127
+00:09:36.400 --> 00:09:39.940
+o do sul na porta 7.4 e o do sudeste
+
+128
+00:09:39.940 --> 00:09:44.120
+na porta 7.6, para poder ficar diferente. Aqui embaixo eu coloquei
+
+129
+00:09:44.120 --> 00:09:47.820
+o comando para poder ficar fácil para fazer a execução.
+
+130
+00:09:47.820 --> 00:09:56.880
+Então, vamos fazer aqui a execução. Ele vai subir, então, até mesmo o container padrão do RabbitMik.
+
+131
+00:09:56.880 --> 00:10:06.320
+Mas nós vamos utilizar esse container. Ótimo. Então, vamos aqui para o Management.
+
+132
+00:10:08.760 --> 00:10:12.600
+Eu vou acessar aqui o 7.3, vou falando isso durante a aula.
+
+133
+00:10:12.720 --> 00:10:14.320
+Esse aqui é o broker do norte.
+
+134
+00:10:16.200 --> 00:10:19.500
+Não temos nada nesse broker, está totalmente vazio.
+
+135
+00:10:20.160 --> 00:10:27.720
+E aqui na parte do Admin, fica junto aqui com o show que já está ativo, a parte do federation também.
+
+136
+00:10:28.460 --> 00:10:33.520
+Aqui na parte, é muito parecido, a parte de status, eu vejo o que está federalizado,
+
+137
+00:10:33.520 --> 00:10:43.020
+e a parte dos upstreams é a configuração de quem eu estou me federalizando.
+
+138
+00:10:43.020 --> 00:10:44.200
+quem eu estou me federalizando.
+
+139
+00:10:46.720 --> 00:10:47.720
+E a gente começa por aqui. Então,
+
+140
+00:10:51.160 --> 00:10:53.420
+voltando para cá, eu quero que você entenda muito bem o que vai ser feito.
+
+141
+00:10:55.860 --> 00:10:59.760
+O Sudeste é que vai ser o hub aqui para fazer o
+
+142
+00:10:59.760 --> 00:11:03.740
+espelhamento do que é necessário nos outros brokers.
+
+143
+00:11:03.740 --> 00:11:08.000
+Então, quem tem que se federalizar é quem tem o interesse.
+
+144
+00:11:09.000 --> 00:11:13.120
+Então, no caso, o broker do sul e o broker do norte.
+
+145
+00:11:14.420 --> 00:11:18.240
+Eu não tenho que fazer nenhuma configuração para essa topologia
+
+146
+00:11:18.240 --> 00:11:20.700
+que nós estamos utilizando aqui, eu não tenho que fazer nenhuma configuração
+
+147
+00:11:20.700 --> 00:11:22.640
+no broker sudeste.
+
+148
+00:11:23.040 --> 00:11:29.880
+Entretanto, é necessário que nós tenhamos o plugin de
+
+149
+00:11:29.880 --> 00:11:35.900
+federation ativo em todos os envolvidos, mesmo que às vezes em alguns eu não tenha
+
+150
+00:11:35.900 --> 00:11:54.480
+configuração nenhuma. Então aqui no broker do norte, eu vou colocar aqui sudeste, que é o alvo, o meu upstream, ele que vai compartilhar as informações para mim.
+
+151
+00:11:55.060 --> 00:12:07.800
+Então aqui vem o endereço, amqp://adminadmin.com.br, traço sudeste, utilizando o endereço do Docker na porta 5672.
+
+152
+00:12:08.220 --> 00:12:12.200
+Lembrando, nesse caso, que como está tudo dentro da rede do Docker,
+
+153
+00:12:12.540 --> 00:12:17.420
+não temos que usar essa porta, e ela nem pode ser usada nesse caso.
+
+154
+00:12:18.300 --> 00:12:19.480
+Fica a própria porta mesmo.
+
+155
+00:12:20.200 --> 00:12:26.800
+Aí tem uma série de outras configurações que eu não quero focar nisso, porque são muitas opções que existem,
+
+156
+00:12:27.060 --> 00:12:33.780
+como um prefet, reconnection delay que nós vimos lá com o showroom, mas tem várias outras opções aqui.
+
+157
+00:12:33.780 --> 00:12:39.620
+Só isso aqui já é suficiente, então ele vai criar essa federação.
+
+158
+00:12:40.500 --> 00:12:48.180
+Vamos pegar aqui esse endereço, vou colocar aqui o final 6, que é o broker do Sudeste.
+
+159
+00:12:48.560 --> 00:12:52.620
+No broker do Sudeste eu não tenho nada, tudo ok.
+
+160
+00:12:53.260 --> 00:13:05.040
+Mesmo aqui em status, também eu não tenho nada, porque aqui eu só fiz a configuração do upstream. preciso decidir aqui na minha estrutura local
+
+161
+00:13:05.040 --> 00:13:09.340
+o que eu quero compartilhar, o que eu quero federalizar,
+
+162
+00:13:09.940 --> 00:13:11.380
+como no caso o Sudeste.
+
+163
+00:13:12.440 --> 00:13:15.860
+Então vem a policy, que nós já usamos ela aqui no curso.
+
+164
+00:13:17.320 --> 00:13:22.520
+Vamos criar aqui uma policy que eu vou chamar de Federated Me,
+
+165
+00:13:22.520 --> 00:13:32.460
+ou seja, me federalize. E aí eu posso federalizar, no caso dessa
+
+166
+00:13:32.460 --> 00:13:40.280
+configuração, exchanges ou filas. Vamos começar aqui com exchanges. Em pattern vem
+
+167
+00:13:40.280 --> 00:13:45.460
+exatamente o que eu quero compartilhar,so não querer compartilhar tudo, então posso ter aqui, sei lá,
+
+168
+00:13:45.480 --> 00:13:48.780
+um prefixo, ponto, asterisco, com uma expressão regular.
+
+169
+00:13:49.960 --> 00:13:53.460
+Posso colocar a MQP asterisco só, título didático,
+
+170
+00:13:53.460 --> 00:13:57.840
+porque ele vai pegar todas as exchanges e vai federalizá-las lá para o Sudeste.
+
+171
+00:13:59.000 --> 00:14:02.560
+Aí tem a configuração que tem que ser feita aqui, esse Federation of Streams Set,
+
+172
+00:14:08.700 --> 00:14:10.580
+que eu vou colocar como All, que tende a ser o padrão em muitas situações.
+
+173
+00:14:26.020 --> 00:14:26.520
+Aqui nesse cara, imagine que eu tenha vários upstreams, aí ali na hora de fazer a configuração da policy, eu posso marcar, não, essa configuração é somente para esse upstream. Aqui eu estou colocando como tudo.
+
+174
+00:14:28.000 --> 00:14:29.180
+Serve para todos os upstreams cadastrados, ou seja, apenas
+
+175
+00:14:29.180 --> 00:14:30.600
+esse aqui.
+
+176
+00:14:31.860 --> 00:14:34.160
+Ótimo. Então, ao fazer essa policy,
+
+177
+00:14:34.400 --> 00:14:35.860
+olha só o que vai acontecer com as
+
+178
+00:14:35.860 --> 00:14:38.200
+exchanges. Aqui em feature
+
+179
+00:14:38.200 --> 00:14:40.120
+vai ser mostrado a policy.
+
+180
+00:14:40.240 --> 00:14:41.600
+Nós já vimos isso aqui no curso. Então,
+
+181
+00:14:42.940 --> 00:14:43.920
+com a expressão regular,
+
+182
+00:14:44.160 --> 00:14:45.620
+atingiu todas.
+
+183
+00:14:47.700 --> 00:14:49.400
+Aqui em fila, eu não tenho nada.
+
+184
+00:14:50.340 --> 00:14:54.140
+Agora, vamos para as exchanges no sudeste.
+
+185
+00:14:54.140 --> 00:15:00.220
+Olha só, ele vai criar o nome Federation,
+
+186
+00:15:00.400 --> 00:15:03.100
+mais o nome da exchange, uma setinha,
+
+187
+00:15:03.580 --> 00:15:05.040
+apontando aqui para o nome
+
+188
+00:15:05.040 --> 00:15:09.860
+do broker, que é o RabbitMQ
+
+189
+00:15:09.860 --> 00:15:10.540
+do norte.
+
+190
+00:15:14.080 --> 00:15:15.780
+Ela está exatamente cinza
+
+191
+00:15:15.780 --> 00:15:17.980
+dessa forma, porque é uma exchange
+
+192
+00:15:17.980 --> 00:15:19.960
+interna. Nós não
+
+193
+00:15:19.960 --> 00:15:21.140
+publicamos nada,
+
+194
+00:15:22.240 --> 00:15:24.340
+ela nem é acessível. Se eu tentar publicar
+
+195
+00:15:24.340 --> 00:15:26.540
+o RabbitMQ vai dar um erro, ela é para poder
+
+196
+00:15:26.540 --> 00:15:31.680
+o norte, no caso, pegar as informações
+
+197
+00:15:31.680 --> 00:15:35.320
+para poder compartilhar aqui com as filas locais.
+
+198
+00:15:36.460 --> 00:15:39.300
+Também na parte de queues, nós temos
+
+199
+00:15:39.300 --> 00:15:44.000
+a fila criada, uma para cada exchange,
+
+200
+00:15:44.160 --> 00:15:47.760
+então tem Federation, MQDirect, setinha, mais o nome dela.
+
+201
+00:15:48.720 --> 00:15:53.520
+Aí foi aqui filas clássicas, mas eu poderia trabalhar com outras filas aqui.
+
+202
+00:15:56.380 --> 00:16:04.260
+Beleza, como que eu faço então, veja só, para poder publicar uma mensagem aqui e ela cair no norte,
+
+203
+00:16:04.360 --> 00:16:06.120
+que nós fizemos essa configuração no norte.
+
+204
+00:16:07.560 --> 00:16:10.160
+Então, a primeira coisa, vamos chegar aqui no sudeste,
+
+205
+00:16:10.600 --> 00:16:12.300
+que eu publico sempre no sudeste.
+
+206
+00:16:13.440 --> 00:16:18.640
+A ideia, lembre-se, é criar uma fila que vai ter as mensagens,
+
+207
+00:16:18.760 --> 00:16:21.960
+e eu posso consumir essas mensagens de qualquer lugar,
+
+208
+00:16:21.960 --> 00:16:24.040
+mas publicar eu tenho que publicar no sudeste.
+
+209
+00:16:24.400 --> 00:16:26.280
+Então, eu vou criar aqui uma fila de teste,
+
+210
+00:16:28.720 --> 00:16:34.500
+e algo bem comum seria fazer aqui um bind de amq direct,
+
+211
+00:16:34.980 --> 00:16:37.040
+vou colocar routing aqui também como teste,
+
+212
+00:16:37.680 --> 00:16:41.000
+se eu publicar na amq direct aqui vai cair nessa fila.
+
+213
+00:16:42.260 --> 00:16:46.800
+Mas para que a mensagem vá aqui para o norte,
+
+214
+00:16:47.100 --> 00:16:48.900
+primeiro, nós temos que ter uma fila aqui,
+
+215
+00:16:48.980 --> 00:16:50.240
+vamos criar também uma fila teste,
+
+216
+00:16:50.360 --> 00:16:51.900
+poderia ser qualquer nome, na verdade.
+
+217
+00:16:53.600 --> 00:16:53.740
+Tá?
+
+218
+00:16:56.220 --> 00:16:58.800
+E para ela poder receber alguma coisa,
+
+219
+00:16:58.920 --> 00:17:01.680
+veja, nós estamos federalizando a exchange,
+
+220
+00:17:01.680 --> 00:17:03.640
+nós, na verdade, federalizamos todas,
+
+221
+00:17:03.680 --> 00:17:04.840
+aqui a título de exemplo.
+
+222
+00:17:06.160 --> 00:17:11.140
+Então, vai ter que cair a mensagem aqui da exchange, ela vai ter que rotear para a nossa fila.
+
+223
+00:17:12.360 --> 00:17:18.280
+Então aqui também eu vou fazer um bind de amq direct com a routing key test.
+
+224
+00:17:21.500 --> 00:17:29.860
+Então aqui não é para a gente poder publicar, tá vendo que nem tem opção nessa exchange federalizada,
+
+225
+00:17:29.980 --> 00:17:34.700
+que é a exchange do norte, a MQ Direct, não consigo nem fazer a publicação.
+
+226
+00:17:36.180 --> 00:17:51.680
+Na verdade, eu vou ter que chegar aqui na fila que tem esse nome da Exchange e fazer um bind da mqdirect passando também o teste.
+
+227
+00:17:52.880 --> 00:17:57.020
+Então, veja, quando eu publicar nessa Exchange do sudeste,
+
+228
+00:17:57.020 --> 00:18:03.600
+ela vai para a minha fila local e para essa fila que tem o nome da Exchange,
+
+229
+00:18:04.060 --> 00:18:06.420
+que vai cair na exchange do norte,
+
+230
+00:18:07.880 --> 00:18:09.200
+tendo a mesma routing key,
+
+231
+00:18:09.720 --> 00:18:11.840
+vai ser roteada para a fila local.
+
+232
+00:18:12.580 --> 00:18:18.600
+A princípio pode parecer um pouco difícil de entender.
+
+233
+00:18:18.760 --> 00:18:19.140
+Vamos lá.
+
+234
+00:18:19.860 --> 00:18:23.920
+Então, voltando aqui para o broker do sudeste,
+
+235
+00:18:23.920 --> 00:18:28.300
+vou chegar aqui na minha exchange amqdirect
+
+236
+00:18:28.300 --> 00:18:33.600
+e vamos fazer aqui uma publicação com routing e teste com um monte de As.
+
+237
+00:18:33.600 --> 00:18:34.600
+Pronto.
+
+238
+00:18:34.600 --> 00:18:40.920
+Então a gente vai ver que a mensagem vai estar aqui nessa fila local do sudeste e ela
+
+239
+00:18:40.920 --> 00:18:42.400
+tem que estar aqui no norte também.
+
+240
+00:18:42.400 --> 00:18:45.680
+Olha só. Quando eu consumir essa fila,
+
+241
+00:18:46.700 --> 00:18:48.460
+ela vai vir com um header
+
+242
+00:18:48.460 --> 00:18:50.580
+mostrando de onde que ela veio.
+
+243
+00:18:50.680 --> 00:18:52.060
+Olha só, cluster name.
+
+244
+00:18:52.760 --> 00:18:55.320
+Aí tem lá o nome do nosso broker, qual é a exchange.
+
+245
+00:18:56.960 --> 00:18:59.160
+Está aqui as informações e a mensagem.
+
+246
+00:18:59.640 --> 00:19:01.260
+Então, tudo que eu fizer aqui
+
+247
+00:19:01.260 --> 00:19:06.360
+que caia nessa fila ou que caia em qualquer fila
+
+248
+00:19:06.360 --> 00:19:08.300
+vai acabar batendo
+
+249
+00:19:08.300 --> 00:19:09.460
+nas exchanges
+
+250
+00:19:09.460 --> 00:19:11.460
+do federalizado
+
+251
+00:19:11.460 --> 00:19:13.940
+e vai acabar sendo roteado
+
+252
+00:19:13.940 --> 00:19:14.600
+para a fila.
+
+253
+00:19:16.040 --> 00:19:18.140
+Então eu posso consumir
+
+254
+00:19:18.140 --> 00:19:19.940
+a mensagem agora tanto do norte
+
+255
+00:19:19.940 --> 00:19:21.380
+quanto do sudeste
+
+256
+00:19:21.380 --> 00:19:23.840
+e eu poderia depois fazer a configuração
+
+257
+00:19:23.840 --> 00:19:28.120
+para o sul também como o nosso exemplo. Mas é estranho
+
+258
+00:19:28.120 --> 00:19:31.500
+imaginar porque nós não estamos usando diretamente
+
+259
+00:19:31.500 --> 00:19:35.880
+essa Exchange aqui, mas por que ela está criada? Tem esse nome todo
+
+260
+00:19:35.880 --> 00:19:40.280
+Federation. Tem uma imagem aqui que vai ilustrar
+
+261
+00:19:40.280 --> 00:19:44.040
+exatamente o que acontece. Vamos imaginar aqui que o upstream
+
+262
+00:19:44.040 --> 00:20:14.580
+que é o sudeste, tem lá a exchange amqdirect, que vai para aquela fila federalizada que como um buffer para que ela atinja a exchange federalizada, que é justamente
+
+263
+00:20:14.580 --> 00:20:26.860
+essa exchange que aí o norte vai capturar as informações. Lembre-se que faz o modelo do push. Então aqui nós temos na verdade uma inversão
+
+264
+00:20:26.860 --> 00:20:32.040
+porque da exchange vai para a fila, mas aqui está sendo o contrário
+
+265
+00:20:32.040 --> 00:20:35.940
+mas a fila está sendo usada somente como esse buff. Então aquela
+
+266
+00:20:35.940 --> 00:20:40.400
+exchange lá toda em cinza, é ela que faz o controle
+
+267
+00:20:40.400 --> 00:20:44.000
+para permitir que o federalizado pegue as informações. Por isso que
+
+268
+00:20:44.620 --> 00:20:48.500
+ela não é acessível diretamente, não podemos publicar,
+
+269
+00:20:48.660 --> 00:20:52.260
+não tem nenhuma manipulação que é feita com ela.
+
+270
+00:20:52.420 --> 00:20:57.900
+Então, olha que legal essa configuração aqui que nós fizemos.
+
+271
+00:20:58.820 --> 00:21:10.940
+Vamos pegar aqui um exemplo também, eu criei aqui um exemplo que nós podemos publicar.
+
+272
+00:21:13.220 --> 00:21:30.760
+Aqui eu tenho que mudar, eu estou publicando aqui uma mensagem, eu vou Eu vou publicar no sudeste, que é o 5676, na MQ Direct, Power Outing Key Test.
+
+273
+00:21:35.340 --> 00:21:46.880
+Aqui eu até coloquei um código comentado, porque eu posso querer publicar diretamente na fila federalizada,
+
+274
+00:21:47.040 --> 00:21:50.520
+também eu posso ter esse comportamento, mas não seria muito comum.
+
+275
+00:21:50.740 --> 00:21:54.200
+Acaba que se você está criando um hub como esse,
+
+276
+00:21:57.840 --> 00:22:03.380
+então você vai publicar na Exchange, e da Exchange ela vai sendo roteada, replicada,
+
+277
+00:22:03.380 --> 00:22:05.440
+para os federalizados.
+
+278
+00:22:05.660 --> 00:22:10.360
+Mas eu vou deixar isso aqui como referência, é só você colocar o nome da fila certinho como está lá.
+
+279
+00:22:10.480 --> 00:22:19.600
+Então, esse aqui faz a publicação e no consumo, aí aqui sim eu vou consumir do broker do norte da fila teste.
+
+280
+00:22:20.180 --> 00:22:24.760
+Vamos ver se chega aqui a mensagem bonitinha.
+
+281
+00:22:24.780 --> 00:22:25.660
+Vamos ver se chega aqui a mensagem bonitinha.
+
+282
+00:22:30.820 --> 00:22:32.760
+Então, primeiro, vamos iniciar aqui o nosso consumidor.
+
+283
+00:22:34.000 --> 00:22:36.800
+Aí aqui vai ser...
+
+284
+00:22:40.460 --> 00:22:42.140
+Exchange... é, consumo, acho que está correto, né?
+
+285
+00:22:50.680 --> 00:22:58.600
+Aí ele consumiu ali a mensagem que estava lá, mas vamos mudar agora para Publisher. Então, o que eu estou publicando no sudeste, ele vai acabar caindo no norte. A mensagem
+
+286
+00:22:58.600 --> 00:23:07.000
+chegou no norte. Então, assim nós ganhamos mais resiliência. Também tem a parte que eu posso federalizar uma fila.
+
+287
+00:23:07.000 --> 00:23:13.000
+Então, vamos pegar aqui uma fila...
+
+288
+00:23:13.000 --> 00:23:17.000
+aqui eu estou no broker errado, tem que ser no norte.
+
+289
+00:23:17.000 --> 00:23:22.000
+Vamos criar aqui uma fila espelho.qin.
+
+290
+00:23:34.400 --> 00:23:47.700
+Pronto. Eu já tenho o upstream configurado, agora tenho que criar uma outra policy para aquela fila ali, então vou colocar assim, federate me espelho, aí eu quero criar o espelho.kiwi.
+
+291
+00:23:47.700 --> 00:23:57.660
+Só para a fila, aí que o upstream, federation upstream set, pronto.
+
+292
+00:23:59.020 --> 00:24:00.900
+Agora vamos ver se vai aparecer aqui.
+
+293
+00:24:04.540 --> 00:24:05.320
+Está vendo que agora
+
+294
+00:24:05.320 --> 00:24:07.900
+a polis está atingindo apenas
+
+295
+00:24:07.900 --> 00:24:09.860
+essa fila. E olha só o que vai
+
+296
+00:24:09.860 --> 00:24:10.460
+acontecer
+
+297
+00:24:10.460 --> 00:24:13.820
+no broker do sudeste.
+
+298
+00:24:16.060 --> 00:24:18.200
+E aí, nós temos
+
+299
+00:24:18.200 --> 00:24:20.580
+a outra forma de federalizar
+
+300
+00:24:20.580 --> 00:24:21.880
+que é com as filas. Então,
+
+301
+00:24:22.540 --> 00:24:24.660
+eu tenho uma fila espelho
+
+302
+00:24:24.660 --> 00:24:28.080
+no upstream e no downstream,
+
+303
+00:24:29.580 --> 00:24:31.940
+que é o que ilustra essa imagem aqui.
+
+304
+00:24:32.660 --> 00:24:36.600
+Eu até estou dando um exemplo que eu posso, às vezes, ter uma fila de logs,
+
+305
+00:24:37.040 --> 00:24:39.920
+que é compartilhada em vários lugares.
+
+306
+00:24:40.060 --> 00:24:47.220
+Isso aqui atende a qualquer situação nesse sentido que você quer espelhar e não migrar.
+
+307
+00:24:47.380 --> 00:24:49.760
+Essa é a diferença para o show.
+
+308
+00:24:49.860 --> 00:24:51.180
+Nós não conseguiríamos isso.
+
+309
+00:24:51.260 --> 00:24:56.680
+Não há uma conexão, não tem um amarramento, na verdade,
+
+310
+00:24:56.800 --> 00:25:05.900
+porque o sudeste não conhece, ele não se importa com quem está conectado aqui com ele.
+
+311
+00:25:07.520 --> 00:25:09.160
+Mas tem uma ligação.
+
+312
+00:25:09.620 --> 00:25:11.220
+Nós temos dispositivos internos.
+
+313
+00:25:11.540 --> 00:25:13.240
+Agora, no caso do Shove, é uma aplicação client
+
+314
+00:25:13.240 --> 00:25:15.360
+que apenas faz essa migração.
+
+315
+00:25:15.480 --> 00:25:17.640
+Não tem esse espelhamento.
+
+316
+00:25:17.760 --> 00:25:19.580
+E essa é a principal diferença de um para o outro.
+
+317
+00:25:20.600 --> 00:25:22.680
+Então, aqui eu tenho
+
+318
+00:25:22.680 --> 00:25:32.200
+no Sudeste, se eu publicar uma mensagem aqui, vou publicar agora direto na fila, Publish Message Test.
+
+319
+00:25:34.180 --> 00:25:47.380
+Pronto. Então, nós vamos ver essa mensagem agora no espelho Kiwi. E aqui, a princípio, eu não tenho, né? Poxa, então não veio para cá.
+
+320
+00:25:48.280 --> 00:25:58.940
+Quando eu federalizo diretamente uma fila, as mensagens só vão ser capturadas quando tem um consumidor plugado aqui no federalizado.
+
+321
+00:25:59.800 --> 00:26:07.120
+Então, vamos parar tudo isso aqui.
+
+322
+00:26:13.520 --> 00:26:14.380
+Aí agora, eu tenho outro exemplo aqui para poder consumir lá do 7.3,
+
+323
+00:26:17.200 --> 00:26:19.200
+que vai ser o espelho Kiwi.
+
+324
+00:26:20.540 --> 00:26:21.660
+Aqui é o espelho Kiwi.
+
+325
+00:26:29.860 --> 00:26:30.540
+Então, vamos rodar esse cara para ver se ele consegue consumir a mensagem. E está aí.
+
+326
+00:26:34.440 --> 00:26:39.680
+Então aqui nós não vemos essa primeira mensagem que foi publicada.
+
+327
+00:26:39.780 --> 00:26:44.240
+Quando eu tiver várias mensagens aí vai acabar mostrando aqui como unnecked.
+
+328
+00:26:43.400 --> 00:26:47.660
+várias mensagens aí, vai acabar mostrando aqui como unnecked, mas aqui eu já tenho uma diferença, porque
+
+329
+00:26:47.660 --> 00:26:52.040
+quando ela é consumida no norte, ela vai
+
+330
+00:26:52.040 --> 00:26:53.800
+sumir também do sudeste.
+
+331
+00:26:56.660 --> 00:26:59.880
+Então, ela tem essa restrição em relação às
+
+332
+00:26:59.880 --> 00:27:03.600
+exchanges, que aí eu tenho ela sendo espelhada
+
+333
+00:27:03.600 --> 00:27:06.620
+em todos os lados.
+
+334
+00:27:06.980 --> 00:27:19.800
+Já com federalização da fila, eu consumi de um lado, do outro também acaba sumindo com o hack que foi feito.
+
+335
+00:27:20.300 --> 00:27:21.640
+Então o ponto é justamente esse.
+
+336
+00:27:21.780 --> 00:27:27.000
+Esses dois plugins vão ser as melhores opções já nativas do Raptime Q,
+
+337
+00:27:27.320 --> 00:27:33.440
+para que você possa migrar mensagens e espelhar gerando redundância e mais resiliência a falhas.
+

@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.540
+Vamos começar a trabalhar com a proteção do CSRF pelo lado back-end.
+
+2
+00:00:05.760 --> 00:00:09.800
+Então, o que nós temos que entender é que tipo de aplicação nós temos.
+
+3
+00:00:10.660 --> 00:00:15.060
+Se é uma aplicação convencional, multi-page application, que bate do lado do servidor,
+
+4
+00:00:15.580 --> 00:00:17.220
+nós vamos fazer a proteção de uma forma.
+
+5
+00:00:17.900 --> 00:00:27.900
+Agora, para o caso de um SPA como esse que a gente tem aqui, a proteção se dá de outra maneira. Mas a proteção primordial do CSRF, vamos supor que eu tivesse ali
+
+6
+00:00:27.900 --> 00:00:31.640
+uma página de cadastro de alguma coisa.
+
+7
+00:00:33.920 --> 00:00:36.120
+Vamos até colocar um
+
+8
+00:00:36.120 --> 00:00:37.260
+board pelo menos aqui.
+
+9
+00:00:40.720 --> 00:00:43.620
+Então dentro do formulário, além dos campos
+
+10
+00:00:43.620 --> 00:00:53.660
+quaisquer que eu tivesse, pode ser até o formulário de envio de e-mail, nós teríamos um input type hidden,
+
+11
+00:00:55.500 --> 00:01:07.380
+que o nome dele poderia ser qualquer coisa, mas normalmente ele se coloca algo assim, csrf com esse underscore, para falar que não é um campo que a gente vai lidar ali com as informações de negócio, e aqui o valor
+
+12
+00:01:07.380 --> 00:01:12.400
+já vem com um valor que o servidor já vai determinar.
+
+13
+00:01:13.860 --> 00:01:16.120
+Poderia ser até esses templates em engine
+
+14
+00:01:16.120 --> 00:01:20.120
+que tem umas funções que eu consigo, sei lá, fazer algo
+
+15
+00:01:20.120 --> 00:01:23.560
+desse tipo assim. Então esse valor já vem
+
+16
+00:01:23.560 --> 00:01:27.920
+o meu servidor renderiza esse HTML já com valor.
+
+17
+00:01:28.080 --> 00:01:30.080
+Então toda vez que eu envio esse formulário,
+
+18
+00:01:30.080 --> 00:01:38.660
+o servidor vai checar se esse CSRF token
+
+19
+00:01:38.660 --> 00:01:41.640
+acaba batendo com a seção do usuário.
+
+20
+00:01:44.640 --> 00:01:47.000
+Então toda vez que eu estou ali com um formulário, que
+
+21
+00:01:50.280 --> 00:01:57.280
+eu vou fazer alguma coisa, eu tenho o cookie da seção e a seção lá no servidor. Então
+
+22
+00:01:59.180 --> 00:02:07.100
+todo o csrf pode ser qualquer sequência de caracteres, a gente chama de CSRF token, vai ser o novo token ligado aqui a essa seção.
+
+23
+00:02:09.100 --> 00:02:16.600
+Ponto que o atacante, quando ele for tentar fazer esse envio aqui,
+
+24
+00:02:18.240 --> 00:02:22.760
+ele não vai ter como gerar esse CSRF ligado com a seção do usuário,
+
+25
+00:02:22.820 --> 00:02:24.000
+porque ele não está autenticado.
+
+26
+00:02:24.460 --> 00:02:27.000
+Então, se ele tentar fazer um envio de formulário,
+
+27
+00:02:27.000 --> 00:02:31.280
+ou enviar as informações, ele vai enviar apenas
+
+28
+00:02:31.280 --> 00:02:35.400
+as informações convencionais do formulário.
+
+29
+00:02:35.680 --> 00:02:39.020
+Então, o nosso servidor vai retornar um erro, falando, olha, você não enviou
+
+30
+00:02:39.020 --> 00:02:42.940
+o CSRF. Mas, aí que está o problema, porque a nossa
+
+31
+00:02:42.940 --> 00:03:10.060
+aplicação SPA está aqui.
+
+32
+00:03:12.020 --> 00:03:17.360
+Daria para a gente poder tentar fazer alguma coisa usando o Nginx e etc.
+
+33
+00:03:17.740 --> 00:03:22.940
+Eu já colocaria um CSRF aqui.
+
+34
+00:03:24.540 --> 00:03:25.320
+Sim, daria para poder fazer algo do tipo. um CSRF aqui, sim, né?
+
+35
+00:03:27.180 --> 00:03:28.640
+Daria para poder fazer algo do tipo.
+
+36
+00:03:30.520 --> 00:03:30.660
+Mas isso aí é um cenário mais complicado.
+
+37
+00:03:32.480 --> 00:03:33.820
+Às vezes o seu SPA nem faz parte ali da API REST.
+
+38
+00:03:33.900 --> 00:03:36.540
+A API REST é de uma outra empresa.
+
+39
+00:03:37.340 --> 00:03:39.300
+Então, o seu SPA já vem dessa forma aqui.
+
+40
+00:03:42.320 --> 00:03:43.960
+Mas a gente não tem esse cenário.
+
+41
+00:03:45.160 --> 00:03:50.800
+Então, a questão é que eu vou ter que carregar esse CSRF
+
+42
+00:03:50.800 --> 00:03:56.040
+quando eu iniciar essa aplicação front-end aqui.
+
+43
+00:03:59.240 --> 00:04:06.200
+Inclusive, deixa eu até fazer uma coisa para eu não quebrar esse projeto aqui.
+
+44
+00:04:07.940 --> 00:04:11.960
+Eu acho que não estava rodando também o back.
+
+45
+00:04:14.440 --> 00:04:17.920
+Deixa eu só ver se o meu login está funcionando, para a gente poder continuar.
+
+46
+00:04:18.040 --> 00:04:18.680
+Está funcionando.
+
+47
+00:04:19.540 --> 00:04:22.780
+Então, eu vou ter que carregar esse CSRF.
+
+48
+00:04:22.780 --> 00:04:25.260
+Então, a API vai ter que me fornecer.
+
+49
+00:04:26.260 --> 00:04:27.700
+E aí representa um risco.
+
+50
+00:04:27.880 --> 00:04:29.940
+Eu tenho que tomar muito cuidado com a API
+
+51
+00:04:29.940 --> 00:04:32.220
+liberando o endpoint que vai gerar
+
+52
+00:04:32.220 --> 00:04:34.200
+esse CSRF. A ideia, a princípio,
+
+53
+00:04:34.280 --> 00:04:36.260
+era que ficasse tudo
+
+54
+00:04:36.260 --> 00:04:38.180
+do lado servidor. Mas agora
+
+55
+00:04:38.180 --> 00:04:40.200
+tem uma aplicação que roda
+
+56
+00:04:40.200 --> 00:04:41.120
+do lado front.
+
+57
+00:04:45.000 --> 00:04:47.560
+Então, eu acabei fazendo algumas implementações aqui,
+
+58
+00:04:47.660 --> 00:04:51.900
+eu quero me concentrar no conceito e mostrar tudo que foi implementado
+
+59
+00:04:51.900 --> 00:04:56.120
+para a gente poder entender como funcionam as coisas.
+
+60
+00:04:58.020 --> 00:05:02.020
+Então, aqui eu vou ter uma rota barra csrf,
+
+61
+00:05:02.480 --> 00:05:03.600
+eu vou fazer um post,
+
+62
+00:05:09.340 --> 00:05:09.480
+e aí eu tenho um código para poder fazer a geração desse token.
+
+63
+00:05:10.900 --> 00:05:11.620
+Esse token pode ser qualquer coisa.
+
+64
+00:05:16.640 --> 00:05:17.200
+A ideia desse token não é a gente gerar um algoritmo sofisticado,
+
+65
+00:05:18.740 --> 00:05:20.820
+que gaste tempo.
+
+66
+00:05:25.040 --> 00:05:26.520
+Ele tem que ter um certo tamanho, ele não pode ser muito pequeno, mas ele tem que ter um certo tamanho ele não pode ser muito pequeno
+
+67
+00:05:26.520 --> 00:05:28.480
+mas ele tem que ser rápido
+
+68
+00:05:28.480 --> 00:05:30.900
+esse CSRF não pode
+
+69
+00:05:30.900 --> 00:05:32.720
+onerar a nossa aplicação
+
+70
+00:05:32.720 --> 00:05:34.820
+então eu até estou usando
+
+71
+00:05:34.820 --> 00:05:35.400
+uma lib
+
+72
+00:05:35.400 --> 00:05:38.380
+para poder fazer a geração disso aqui
+
+73
+00:05:38.380 --> 00:05:40.700
+mas eu poderia usar o próprio HMAC
+
+74
+00:05:40.700 --> 00:05:42.600
+que a gente já sabe, é o HMAC com
+
+75
+00:05:42.600 --> 00:05:45.080
+SHA256,
+
+76
+00:05:45.640 --> 00:05:48.320
+porque eu vou ter uma chave secreta, a questão é ter uma chave secreta.
+
+77
+00:05:48.880 --> 00:05:50.220
+Eu poderia fazer isso para poder
+
+78
+00:05:50.220 --> 00:05:52.400
+gerar aqui um
+
+79
+00:05:52.400 --> 00:05:54.160
+valor assinado, que é isso que a gente
+
+80
+00:05:54.160 --> 00:05:56.500
+acaba fazendo para o token JWT,
+
+81
+00:05:56.600 --> 00:05:57.760
+o valor assinado,
+
+82
+00:05:58.160 --> 00:05:59.840
+porque quando eu receber ele de volta,
+
+83
+00:06:00.480 --> 00:06:01.780
+eu tenho como fazer a verificação.
+
+84
+00:06:01.780 --> 00:06:03.640
+Então, com essa lib aqui,
+
+85
+00:06:04.500 --> 00:06:13.260
+nós instanciamos ela, geramos um secret qualquer, posso definir esse secret de algumas outras formas,
+
+86
+00:06:14.020 --> 00:06:37.880
+mas aí com esse secret já definido ali no começo da minha aplicação, aqui nós vamos passar esse secret para poder gerar esse token, e esse token já vai ser posicionado no cookie da aplicação que nós vamos fazer essa proteção,
+
+87
+00:06:37.980 --> 00:06:45.400
+mas também ele vai ser retornado no BORI. Tem muitas camadas, tem muitas coisas que a gente precisa entender aqui.
+
+88
+00:06:45.900 --> 00:06:49.040
+Então, tem que ficar claro, eu poderia usar aqui um algoritmo meu,
+
+89
+00:06:49.140 --> 00:06:52.280
+o HMEC Shadow 5.6, enfim.
+
+90
+00:06:53.380 --> 00:06:59.940
+Como nós temos essa SPA, então, essa proteção do CSRF,
+
+91
+00:06:59.940 --> 00:07:08.180
+ela é chamada de Signed Double Submit Cookie.
+
+92
+00:07:09.840 --> 00:07:18.220
+Basicamente, nós vamos mandar duas vezes esse CSRF, nós vamos mandar de duas formas
+
+93
+00:07:18.220 --> 00:07:30.280
+para poder garantir que não há uma requisição falsificada. Então a gente tem que sempre enviar essas duas vezes.
+
+94
+00:07:30.280 --> 00:07:35.080
+Uma vai ser com cookie e outra num header http. Isso aí que vai fazer a nossa proteção.
+
+95
+00:07:35.080 --> 00:07:41.480
+Para uma aplicação convencional eu faço um envio ali no formulário, ou posso fazer um envio no header também,
+
+96
+00:07:41.480 --> 00:07:50.320
+que é uma outra forma, tá? Mas eu quero focar nessa aula aqui no back-end para que a gente entenda como que as coisas vão se dar.
+
+97
+00:07:50.620 --> 00:07:53.620
+Então, tem aqui a biblioteca que eu instalei, né?
+
+98
+00:07:54.120 --> 00:07:58.500
+Para poder facilitar a minha vida.
+
+99
+00:07:58.700 --> 00:08:02.860
+Então, vamos colocar aqui no API login.
+
+100
+00:08:03.040 --> 00:08:04.020
+Pode ser API login?
+
+101
+00:08:07.000 --> 00:08:08.100
+Se bem que a gente está fazendo login aqui também,
+
+102
+00:08:16.860 --> 00:08:27.720
+então depois dessas variáveis, vamos fazer aqui um post para http://localhost na porta 3000 barra csrftoken, não preciso fazer o envio nem nada, de mais nada aqui, vou fazer a minha chamada.
+
+103
+00:08:27.720 --> 00:08:33.360
+Então, está aqui. Ele gerou aqui uma sequência que já tem um bom tamanho.
+
+104
+00:08:34.140 --> 00:08:39.560
+E ele também está aqui com um cookie que vai ser gerado, que é o csrftoken.
+
+105
+00:08:40.320 --> 00:08:44.520
+É o token, é o ant, a gente fala csrftoken, mas é o ant.
+
+106
+00:08:44.520 --> 00:08:45.720
+É o token, é o anti, a gente fala CSRF token, mas é o anti.
+
+107
+00:08:52.020 --> 00:08:57.960
+Então esse cookie tem uma diferença de um cookie de autenticação convencional que a gente deixa como HTTP only, não preciso ter essa preocupação com ele,
+
+108
+00:08:58.480 --> 00:09:05.520
+mas ele vai ser secure e non, porque ele vai ser enviado lá pela nossa aplicação SPA,
+
+109
+00:09:06.040 --> 00:09:12.380
+então eu preciso de ter um same site none, senão ele não vai ser enviado.
+
+110
+00:09:13.100 --> 00:09:18.920
+Ele estando aqui no back-end me permite uma segunda forma para eu conseguir manipular,
+
+111
+00:09:19.180 --> 00:09:22.680
+porque o que acontece em determinados browsers,
+
+112
+00:09:22.920 --> 00:09:25.740
+cada browser tem a sua política para poder lidar com cookies
+
+113
+00:09:25.740 --> 00:09:27.000
+mesmo que eu tenha
+
+114
+00:09:27.000 --> 00:09:29.540
+um http only falso
+
+115
+00:09:29.540 --> 00:09:31.780
+quando eu estou rodando com https
+
+116
+00:09:31.780 --> 00:09:33.680
+se eu fizer um
+
+117
+00:09:33.680 --> 00:09:35.220
+document cookie
+
+118
+00:09:35.220 --> 00:09:38.080
+como esse cookie está sendo criado para
+
+119
+00:09:38.080 --> 00:09:41.460
+o back-end e não lá para o front-end
+
+120
+00:09:41.460 --> 00:09:44.720
+ele não deixa acessar, ele vai mostrar vazio da mesma forma
+
+121
+00:09:44.720 --> 00:09:46.240
+então tem que tomar esse devido cuidado.
+
+122
+00:09:46.380 --> 00:09:51.960
+Por isso que eu estou colocando isso aqui, porque a gente vai manipular ele de uma outra forma lá também.
+
+123
+00:09:52.140 --> 00:09:55.640
+Então o ponto é o seguinte, voltando para cá,
+
+124
+00:09:55.640 --> 00:10:01.760
+a primeira coisa que a SPA vai ter que fazer é guardar esse cookie lá,
+
+125
+00:10:01.920 --> 00:10:07.800
+e esse outro valor ela vai precisar passar no header para que funcione.
+
+126
+00:10:09.640 --> 00:10:14.320
+Na próxima aula eu quero falar sobre essa proteção.
+
+127
+00:10:14.320 --> 00:10:21.320
+Eu vou testar ela do lado back-end para a gente poder ver ela funcionando na prática.
+
+128
+00:10:21.500 --> 00:10:27.800
+Eu quero que você entenda muito bem porque essa implementação em SPA é muito crítica.
+

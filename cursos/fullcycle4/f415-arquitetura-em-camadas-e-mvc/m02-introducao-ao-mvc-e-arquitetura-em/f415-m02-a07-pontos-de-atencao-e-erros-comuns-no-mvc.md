@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Arquitetura em camadas e MVC"
+modulo: "Introdução ao MVC e Arquitetura em Camadas"
+aula: 7
+titulo: "Pontos de atenção e erros comuns no MVC"
+duracao: "05:45"
+status: transcrita
+conteudo_id: 16014
+video_id: "db1042f8-582a-43f6-8829-84bf787c3f17"
+temas: []
+---
+
+# Pontos de atenção e erros comuns no MVC
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Arquitetura em camadas e MVC](../f415-arquitetura-em-camadas-e-mvc.md) › [Introdução ao MVC e Arquitetura em Camadas](f415-m02-introducao-ao-mvc-e-arquitetura-em.md)
+
+← [Camada de dados](../m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a06-camada-de-dados.md) · [Arquivos iniciais do projeto e estrutura básica das pastas](../m03-camada-de-apresentacao/f415-m03-a01-arquivos-iniciais-do-projeto-e-estrutura-basica.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, hoje a gente vai falar um pouquinho sobre os pontos de atenção e os erros comuns no MVC. Então como evitar armadilhas na hora da gente implementar, que a gente vai começar a implementar juntos, como evitar essas armadilhas na hora de criar o nosso projeto. Então o primeiro ponto aqui, muito comum, como a gente até tocou nesse assunto alguns vídeos atrás, que são controllers sobrecarregados. Então o erro comum é colocar validação, lógica de negócio e manipulação de dados no controller. Então isso obviamente tem o problema de um código difícil de testar, porque tá tudo junto, né? A gente tem um outro problema que é o autoacoplamento de cramadas, então a gente basicamente não separou nada, a gente não separa responsabilidade, a gente não quebrou em camadas diferentes, a gente simplesmente jogou todo o código junto e acoplou tudo junto Então vira basicamente um problemaço No nosso projeto A solução disso é basicamente a gente manter os controllers Apenas como intermediários Então transfira a lógica de negócios e validações Para as camadas de negócio Então qualquer validação que eu tenha de regra Qualquer regra de código, alguma coisa do tipo Tem que estar na camada de negócio Qualquer recebimento de dados, validação de dados simples, validação de dado bruto, por exemplo, que é se é string, se não é, se é texto, se não é, se é número, se não é, para a camada de view, beleza?
+
+**[01:11]** Lógicas na view, isso também acontece muito. Erros comuns, incluir cálculos, validações ou manipulação de dados diretamente na view. Então, eu basicamente verifico dados que não precisariam ser validados lá. Ou então verifico se, ah, o cara mandou que ele recebeu um desconto de 100%, mas, nossa, 100%? Pode isso? Não pode? Não é a Vue que vai saber. Ela só deve saber se é um número ou se não é. Ou, no máximo, se é maior do que zero, por exemplo, que pode ser uma validação óbvia que tem que acontecer na Vue. Mas alguma outra validação além disso não pode acontecer. Então isso pode acontecer em código duplicado. Porque eu estou validando na Vue. E depois eu vou ter que validar na camada de negócio. Já que eu criei uma regra de negócio dentro da Vue. E a Vue fica complexa. Dificuldando a manutenção. Então na hora que eu mudar essa regra de negócio. Eu mudo lá na minha regra. Masia estar que na regra de negócio então começa a ter esse problema tá a solução para isso é o limite na view né então limite a view a exibição de dados ponto ela só precisa fazer isso receber os dados repassar receber os dados de novo mandar para o usuário é isso que ela precisa fazer no máximo converter objetos algo do tipo e pronto é o o que a Vue precisa fazer e é essa a responsabilidade dela, tá?
+
+**[02:27]** Então, um model simples demais. É um outro erro comum que acontece. Então, a gente pode, tende a utilizar as models só para persistir dados, só para representar a entidade do banco de dados, né? Mas nem sempre ela só faz isso, tá? Porque a gente pode colocar alguns problemas nela, que é regra de negócio espalhada por todo lugar. Então todos os lugares tem regra de negócio, até a view, menos a model, que é realmente quem representa a nossa regra, o dado da nossa regra, a informação que consiste a nossa regra. Então as models podem perder a sua utilidade com objetos ricos, tá? Então ela tem que ser um objeto rico com as validações próprias. Por exemplo, a gente pode adicionar métodos como calcular o desconto ou validar estoque. Então, eu tenho que validar o estoque aqui da minha model. Tenho que validar se ele tem o estoque disponível. Quem tem essa informação é a model. Quem sabe o valor da informação é a model também.
+
+**[03:18]** Então, isso pode ser o tipo de método que pode estar na model, por exemplo. Então, calcular desconto ou algo do tipo. Porque é informações que dizem, que condizem que são totalmente pertencentes a nossa model, então a gente precisa ter, a gente pode ter regras e models mais completas, objetos mais ricos, tá? Comunicação direta entre camadas, então é o comum como a gente já falou várias vezes aqui, é uma model ou um avio se comunicar diretamente, ignorando o controller, por exemplo, né? Então, eu pego a view e já chamo a model direta. Então, eu pego a view e já chamo a regra de negócio diretamente. Então, os problemas é o perda de controle sobre o fluxo de dados. Então, eu não sei o que está acontecendo, as validações que precisam acontecer. As dependências excessivas entre camadas. Então, dificulta teste, como a gente já então eu basicamente coloco o controller no meio, é para isso que o controller serve, ele serve para você entrar no meio entre a Model e a View, não pode ter uma ligação direta entre a camada de acesso a dados e a camada que é a apresentação a dados, como a gente já viu bastante aqui.
+
+**[04:17]** Então o exemplo é um exemplo errado, é a View acessar diretamente o banco de dados, e isso acontece muito, mas não poderia, não pode acontecer. E o certo é solicitar os dados para o controller. E aí o controller chama a camada de regras de negócio, a camada de regras de negócio, se necessário, chama a camada de dados e a camada de dados retorna tudo que tem que retornar. Dependências não gerenciadas. Então, o comum é depender diretamente de implementações específicas, em vez de abstrações, em vez de interfaces. Então, o problema disso é a dificuldade gigante de substituir um código. Então, se eu tenho que substituir um objeto, alguma coisa do tipo, o nome do método, eu vou ter que alterar todo o acoplamento. Aí, eu altero o acoplamento, quebra todos os testes, e aí fica muito difícil, tá? Então, quando eu coloco uma interface, se eu mudo algo, a interface está ali, intacta, ela não muda nada. Então eu coloco, eu quebro essa ligação direta, né?
+
+**[05:08]** Então eu quebro essa dependência direta. Uma solução é usar a interface ou o repositório para abstrair dependências. Então como eu coloquei aqui, um userRepository, ele tem o findById que recebe o ID, retorna o usuário, o que acontece por baixo dela, não importa. É uma dependência que a gente está gerenciando através de interface. Então, aqui são alguns problemas comuns que podem acontecer, a gente vai ver isso em código mais para frente, só que aqui basicamente foi a teoria do que a gente pode acontecer, do que a gente pode lidar utilizando MVC no nosso projeto. Então, ve
+
+---
+
+← [Camada de dados](../m02-introducao-ao-mvc-e-arquitetura-em/f415-m02-a06-camada-de-dados.md) · [Arquivos iniciais do projeto e estrutura básica das pastas](../m03-camada-de-apresentacao/f415-m03-a01-arquivos-iniciais-do-projeto-e-estrutura-basica.md) →

@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Salve, 10! Beleza? Continua nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.820 --> 00:00:11.600
+Agora vamos ver duas diretivas que são usadas ali no Cache Control e elas são ambivalentes.
+
+3
+00:00:11.740 --> 00:00:17.780
+Elas podem ser usadas tanto na chamada de Cache Control na requisição e também na resposta.
+
+4
+00:00:17.780 --> 00:00:28.980
+Então vamos imaginar aqui um cenário em que a gente tenha feito a nossa chamada, se eu fizer de novo, obviamente
+
+5
+00:00:28.980 --> 00:00:32.780
+a segunda aqui vai estar em cache local, eu não vou
+
+6
+00:00:32.780 --> 00:00:36.560
+fazer a chamada lá para o meu servidor
+
+7
+00:00:36.560 --> 00:00:40.800
+e às vezes, localmente, por algum motivo
+
+8
+00:00:40.800 --> 00:00:48.000
+a gente quer forçar a revalidação do cache lá na API do Node.
+
+9
+00:00:48.000 --> 00:00:52.000
+Então, o que a gente faz aqui? Nós vamos
+
+10
+00:00:52.000 --> 00:00:56.000
+passar a parte de headers
+
+11
+00:00:56.000 --> 00:01:00.000
+com um cache.
+
+12
+00:01:04.000 --> 00:01:12.620
+Eu tenho que adicionar assim, cache control, aí eu vou adicionar o no cache.
+
+13
+00:01:14.500 --> 00:01:24.000
+Inclusive, para até ficar mais fácil, vamos fazer aqui uma restart na API.
+
+14
+00:01:26.860 --> 00:01:29.040
+Eu quero limpar os logs do Nginx Então
+
+15
+00:01:29.040 --> 00:01:32.540
+Eu estava na verdade no outro browser, né?
+
+16
+00:01:32.760 --> 00:01:33.860
+Aqui, beleza
+
+17
+00:01:33.860 --> 00:01:36.240
+Então deixa eu copiar isso aqui
+
+18
+00:01:36.240 --> 00:01:38.620
+Independente se eu tenha feito
+
+19
+00:01:42.580 --> 00:01:43.520
+Antes com o cache
+
+20
+00:01:43.520 --> 00:01:44.980
+Porque agora se eu forçar novamente
+
+21
+00:01:44.980 --> 00:01:47.720
+Ele vai fazer a chamada, a segunda,
+
+22
+00:01:50.240 --> 00:01:52.260
+vai ser do disco local, né?
+
+23
+00:01:52.560 --> 00:01:56.180
+Se eu for rápido aqui dentro dos 20 segundos e forçar a chamada,
+
+24
+00:01:57.640 --> 00:02:02.220
+aí, né, ele já vai começar a apitar comigo aqui em questão de cores agora,
+
+25
+00:02:02.000 --> 00:02:04.040
+apitar comigo aqui em questão de cores agora porque eu estou enviando esse cache control. Ele vai falar
+
+26
+00:02:02.220 --> 00:02:04.800
+porque eu tô enviando esse cache control, ele vai falar, opa, peraí,
+
+27
+00:02:04.040 --> 00:02:04.800
+opa, peraí.
+
+28
+00:02:06.620 --> 00:02:07.940
+Se header é cache control
+
+29
+00:02:07.940 --> 00:02:09.960
+que você está passando aí, eu não
+
+30
+00:02:09.960 --> 00:02:12.040
+consegui validar ele no
+
+31
+00:02:12.040 --> 00:02:12.640
+pre-flight.
+
+32
+00:02:15.480 --> 00:02:15.920
+Então,
+
+33
+00:02:16.100 --> 00:02:17.980
+o que eu tenho que acabar fazendo aqui no
+
+34
+00:02:17.980 --> 00:02:18.680
+meu cores?
+
+35
+00:02:19.740 --> 00:02:21.740
+Vamos agora fazer uma mudança aqui na
+
+36
+00:02:21.740 --> 00:02:22.300
+API.
+
+37
+00:02:23.960 --> 00:02:24.840
+Primeira coisa.
+
+38
+00:02:26.860 --> 00:02:30.460
+Obviamente, se estiver acontecendo de ter o cores, né?
+
+39
+00:02:30.480 --> 00:02:32.960
+Mas é bom que a gente está juntando tudo num lugar só aqui.
+
+40
+00:02:34.040 --> 00:02:38.320
+No allowed headers, eu tenho o content type, tenho o authorization,
+
+41
+00:02:38.320 --> 00:02:42.380
+agora eu tenho o cache control.
+
+42
+00:02:41.660 --> 00:02:43.360
+cache control
+
+43
+00:02:43.360 --> 00:02:47.080
+e até bom a gente adicionar aquele
+
+44
+00:02:47.080 --> 00:02:49.880
+if
+
+45
+00:02:49.880 --> 00:02:53.160
+non-mat, o if modifiedSins também
+
+46
+00:02:53.160 --> 00:02:57.540
+se eu quisesse adicionar, mas ele não está sendo utilizado aqui
+
+47
+00:02:57.540 --> 00:02:58.760
+show de bola
+
+48
+00:02:58.760 --> 00:03:02.100
+então agora vamos fazer o comportamento
+
+49
+00:03:02.100 --> 00:03:03.680
+comum
+
+50
+00:03:03.680 --> 00:03:07.000
+que é rodar sem o cache. Vou limpar aqui o network.
+
+51
+00:03:11.000 --> 00:03:21.000
+E agora eu vou fazer com o no cache. Então, o no cache, como ele analisou que é mais complexo,
+
+52
+00:03:21.000 --> 00:03:25.620
+a gente está tentando forçar que ele baixe novamente.
+
+53
+00:03:25.620 --> 00:03:34.460
+Então ele está desconfiando, faz a chamada, aí o nosso options aqui vai dizer ao browser
+
+54
+00:03:34.460 --> 00:03:51.020
+se está autorizado ou não, aí forçou que ele faça a chamada. esse no cache, o Nginx também vai acabar não usando o cache local, isso é um aviso
+
+55
+00:03:51.020 --> 00:03:56.500
+para ele, e vai acabar batendo aqui na nossa API.
+
+56
+00:03:57.600 --> 00:03:57.900
+Está vendo?
+
+57
+00:03:57.980 --> 00:04:00.280
+Ele fez o options e depois acabou batendo aqui.
+
+58
+00:04:00.280 --> 00:04:06.560
+Então, se eu passar lá um milhão de vezes, independente de como esteja, eu manifestei que eu não quero o cache.
+
+59
+00:04:07.240 --> 00:04:11.820
+O que significa esse no cache? Não é que não pode ser armazenado no cache.
+
+60
+00:04:12.580 --> 00:04:15.000
+Não tem nenhuma restrição contra isso.
+
+61
+00:04:15.000 --> 00:04:28.640
+O ponto é que eu estou falando assim, me dê, no caso que a gente está fazendo a chamada, me dê esses dados aqui atualizados.
+
+62
+00:04:29.280 --> 00:04:36.160
+Então, quando ele volta, ele pode sim ser armazenado no Nginx e ele pode sim ser armazenado no browser.
+
+63
+00:04:38.240 --> 00:04:55.100
+Vamos fazer aqui um sem cache. Ele fez aqui
+
+64
+00:04:55.100 --> 00:05:07.840
+a chamada e a próxima ele armazenou essa aqui e ele usou depois, tá? Então, eu só forço para ele poder atualizar o dado para mim, tá?
+
+65
+00:05:09.060 --> 00:05:12.640
+Uma outra coisa que até que eu tinha esquecido de mostrar para vocês,
+
+66
+00:05:13.520 --> 00:05:18.580
+em relação a um header que eu tinha colocado, agora é o momento oportuno também,
+
+67
+00:05:18.580 --> 00:05:23.700
+eu coloquei um header no Nginx de debug, que é esse x status cache,
+
+68
+00:05:24.440 --> 00:05:26.620
+para mostrar o status dele.
+
+69
+00:05:27.040 --> 00:05:31.240
+A gente pode trabalhar com três status em relação ao cache no Nginx.
+
+70
+00:05:32.040 --> 00:05:35.200
+Eu tenho esse bypass, que é justamente quando eu estou forçando
+
+71
+00:05:35.200 --> 00:05:37.840
+que ele ultrapasse a análise do cache,
+
+72
+00:05:37.840 --> 00:05:41.660
+mas eu tenho o hit quando ele usou o cache,
+
+73
+00:05:42.700 --> 00:05:52.300
+e o miss quando ele não encontrou, então ele vai acabar batendo no node.
+
+74
+00:05:52.300 --> 00:06:04.780
+A gente até consegue fazer um teste aqui, vamos supor que eu faça a chamada, aí eu vou lá no outro browser e faço aqui a chamada também.
+
+75
+00:06:07.000 --> 00:06:08.520
+a chamada, aí eu vou lá no outro browser e faço aqui a chamada também.
+
+76
+00:06:14.940 --> 00:06:20.400
+Você vai ver que essa chamada aqui, ela bateu no cache. Então significa que, independente se seja pela last modifier, do etag,
+
+77
+00:06:20.400 --> 00:06:24.000
+com aqueles headers condicionais,
+
+78
+00:06:24.000 --> 00:06:28.220
+ele analisou e já retornou o que está no cache e nem chegou a bater
+
+79
+00:06:28.220 --> 00:06:32.380
+pegando lá do node, então quando ele mostrar
+
+80
+00:06:32.380 --> 00:06:33.560
+aqui em MISA que ele não
+
+81
+00:06:33.560 --> 00:06:40.040
+eu poderia até forçar isso aqui
+
+82
+00:06:40.040 --> 00:06:40.980
+esse comportamento
+
+83
+00:06:40.980 --> 00:06:47.000
+abrindo aqui de novo...
+
+84
+00:06:51.500 --> 00:06:58.500
+...host na porta 9000. Então, eu venho aqui...
+
+85
+00:07:06.300 --> 00:07:09.900
+ele não vai passar lá os headers condicionais aí aqui é 4000
+
+86
+00:07:09.900 --> 00:07:12.600
+barra
+
+87
+00:07:12.600 --> 00:07:15.320
+categories
+
+88
+00:07:15.320 --> 00:07:23.880
+olha só, na verdade tem o expired também que ele está
+
+89
+00:07:23.880 --> 00:07:25.200
+expirado.
+
+90
+00:07:25.240 --> 00:07:29.520
+Se eu tivesse ele criado novas categorias com um novo retorno,
+
+91
+00:07:29.740 --> 00:07:35.820
+quando ele batesse lá no node e ele fizesse o cache no Nginx,
+
+92
+00:07:35.880 --> 00:07:38.040
+ou depois fizesse no browser, ele retornaria aqui um miss,
+
+93
+00:07:38.120 --> 00:07:40.560
+que ele acabou de fazer o cache, então ele não bateu no cache.
+
+94
+00:07:41.700 --> 00:07:47.820
+Então esse no cache serve no lado da request para poder forçar, mas também
+
+95
+00:07:47.820 --> 00:07:51.960
+nós podemos fazer o retorno dele. Eu posso chegar aqui e
+
+96
+00:07:51.960 --> 00:07:55.860
+falar assim, no cache. No cache não, significa
+
+97
+00:07:55.860 --> 00:07:59.880
+que ele não vai armazenar no cache, mas no caso aqui da resposta vai fazer com que
+
+98
+00:07:59.880 --> 00:08:03.840
+ele sempre force a chamada para poder
+
+99
+00:08:03.840 --> 00:08:05.080
+fazer a revalidação.
+
+100
+00:08:05.780 --> 00:08:14.740
+Então, vamos pegar aqui novamente e fazer, inclusive, para poder forçar esse novo retorno, né?
+
+101
+00:08:14.740 --> 00:08:21.780
+Vou fechar aqui o browser, vou abrir novamente o localhost na porta 9000.
+
+102
+00:08:21.800 --> 00:08:28.300
+localhost na porta 9000 e eu passo aqui
+
+103
+00:08:28.300 --> 00:08:29.840
+tá, então
+
+104
+00:08:29.840 --> 00:08:31.000
+beleza
+
+105
+00:08:31.000 --> 00:08:33.780
+então nós tivemos aqui um
+
+106
+00:08:33.780 --> 00:08:35.740
+max age com um no store
+
+107
+00:08:35.740 --> 00:08:37.540
+então ele vai armazenar local
+
+108
+00:08:37.540 --> 00:08:39.980
+mas agora quando eu fizer a chamada de novo
+
+109
+00:08:39.980 --> 00:08:43.680
+tá vendo que
+
+110
+00:08:43.680 --> 00:08:45.340
+ele faz a chamada novamente
+
+111
+00:08:45.340 --> 00:08:49.160
+ele pode usar local, mas aí entra aquela história
+
+112
+00:08:49.160 --> 00:08:51.760
+do cache condicional, né, porque como eu tenho a
+
+113
+00:08:51.760 --> 00:08:52.220
+e-tag
+
+114
+00:08:52.220 --> 00:08:57.160
+e eu envio o if non mat
+
+115
+00:08:57.160 --> 00:09:00.500
+então ele pode bater no nginx ali e já retornar um
+
+116
+00:09:00.500 --> 00:09:03.300
+304 e eu não bater lá no node
+
+117
+00:09:03.300 --> 00:09:06.020
+então eu posso usar isso aqui
+
+118
+00:09:06.020 --> 00:09:07.840
+em determinadas situações, né, pra
+
+119
+00:09:07.840 --> 00:09:10.440
+forçar
+
+120
+00:09:10.440 --> 00:09:12.120
+que a chamada seja feita,
+
+121
+00:09:12.220 --> 00:09:14.420
+mas ainda assim eu posso utilizar o cache local
+
+122
+00:09:14.420 --> 00:09:16.380
+se eu receber um 304.
+
+123
+00:09:16.480 --> 00:09:18.240
+Então, olha que legal esse comportamento, né.
+
+124
+00:09:18.640 --> 00:09:20.480
+Mas mesmo assim, o Nginx
+
+125
+00:09:20.480 --> 00:09:22.300
+e o nosso
+
+126
+00:09:22.300 --> 00:09:24.180
+browser estão armazenando. Agora, existe
+
+127
+00:09:24.180 --> 00:09:25.200
+um noStore.
+
+128
+00:09:26.040 --> 00:09:32.440
+O noStore, aí sim, já é a situação para não fazer o armazenamento em cache.
+
+129
+00:09:32.560 --> 00:09:36.340
+Ele não faz o armazenamento, ele vai enviar ali, o Windnex não vai fazer,
+
+130
+00:09:36.800 --> 00:09:38.380
+e nem o browser também vai fazer.
+
+131
+00:09:38.380 --> 00:09:44.920
+Então, simbolizando que eu tivesse aqui novas categorias e tudo mais sendo criadas, né?
+
+132
+00:09:47.100 --> 00:09:51.980
+Sempre para poder até criar categorias diferentes, eu poderia até criar um createdAt aqui, né?
+
+133
+00:09:51.980 --> 00:09:54.820
+Porque toda vez que eu fizer essa chamada, geraria aí uma nova data ali,
+
+134
+00:09:55.400 --> 00:09:57.560
+e aí forçaria sempre para todo mundo criar um novo cache.
+
+135
+00:09:58.220 --> 00:10:00.580
+Então, quando eu envio essa situação aqui,
+
+136
+00:10:03.580 --> 00:10:11.220
+tem um novo browser, eu vou fazer a chamada então ele vai ter ali um cadê a resposta
+
+137
+00:10:11.220 --> 00:10:16.680
+que acho no store nesse caso aqui sempre ele vai fazer a chamada também mas às
+
+138
+00:10:16.680 --> 00:10:20.580
+vezes é confuso com esse no cash que parece que é pra não armazenar o que é
+
+139
+00:10:20.580 --> 00:10:37.480
+que ele sempre está fazendo a chamada, mas ele não armazena, né? Então, ele faz esse comportamento aí para todo mundo que está tentando armazenar até chegar no browser.
+
+140
+00:10:38.300 --> 00:10:43.700
+Eu posso também fazer a chamada enviando o noStore na requisição.
+
+141
+00:10:44.840 --> 00:10:47.520
+Aí, o comportamento que eu estou querendo é,
+
+142
+00:10:47.640 --> 00:10:49.140
+eu, como cliente, estou falando assim,
+
+143
+00:10:49.200 --> 00:10:51.880
+olha, faça essa chamada,
+
+144
+00:10:52.480 --> 00:10:55.900
+mas não armazene ela nos intermediários
+
+145
+00:10:55.900 --> 00:11:01.160
+e não armazene também aqui no browser.
+
+146
+00:11:01.540 --> 00:11:03.340
+Mas aí, no caso, eu tenho que tomar cuidado
+
+147
+00:11:03.340 --> 00:11:07.520
+porque somente o noStore
+
+148
+00:11:07.520 --> 00:11:11.880
+na request não vai causar esse comportamento
+
+149
+00:11:11.880 --> 00:11:15.500
+eu teria que voltar, eu teria que ter algo aqui na minha API, por exemplo
+
+150
+00:11:15.500 --> 00:11:19.480
+eu recebi um noStore, verifico lá no meu REC
+
+151
+00:11:19.480 --> 00:11:23.440
+e headers, ah eu tenho um noStore pra essa chamada
+
+152
+00:11:23.440 --> 00:11:30.540
+então eu acabo adicionando ela na minha resposta, porque vai ser a resposta que vai demandar.
+
+153
+00:11:30.660 --> 00:11:36.340
+Se a resposta não tiver o no store, aí sim os intermediários que armazenam o cache vão acabar armazenando.
+
+154
+00:11:36.440 --> 00:11:39.320
+Então, significa, às vezes, o cliente pode ser o mandatário.
+
+155
+00:11:39.520 --> 00:11:41.020
+Eu não quero que armazene isso aqui em cache, não.
+
+156
+00:11:41.860 --> 00:11:45.400
+Deixe isso sem armazenar por qualquer motivo que seja.
+
+157
+00:11:46.060 --> 00:11:50.620
+Enfim, esse comportamento do noStore, você pode até olhar inclusive sites,
+
+158
+00:11:50.620 --> 00:11:54.500
+quando você está baixando ali o página.html,
+
+159
+00:11:54.960 --> 00:12:02.260
+normalmente na reda da resposta vai vir o noStore para que você não armazene o HTML,
+
+160
+00:12:02.500 --> 00:12:06.140
+você sempre puxe ele.
+
+161
+00:12:09.660 --> 00:12:10.240
+E depois o cache vai ficar em correlação aos assets.
+
+162
+00:12:13.740 --> 00:12:14.300
+Você tem lá os CSS, os JS e outras coisas assim.
+
+163
+00:12:16.380 --> 00:12:16.480
+Mas são dois headers muito úteis.
+
+164
+00:12:23.620 --> 00:12:23.780
+O noStore, às vezes você não quer armazenar nada em lugar nenhum,
+
+165
+00:12:27.900 --> 00:12:28.460
+você pode colocar um noCacheash, no-store combinados,
+
+166
+00:12:31.360 --> 00:12:31.440
+para que ele não armazene nada e para que ele sempre revalide.
+
+167
+00:12:37.220 --> 00:12:37.700
+Eu poderia ter, por exemplo, uma situação de uma aplicação financeira com saldo,
+
+168
+00:12:39.320 --> 00:12:48.000
+isso aqui é bem categórico, eu não quero que fique armazenado saldo e nem que ele faça cache, né? Então eu tenho que passar os
+
+169
+00:12:48.000 --> 00:12:50.040
+dois pra poder complementar
+
+170
+00:12:50.040 --> 00:12:52.080
+nessa situação. Então aí isso depende
+
+171
+00:12:52.080 --> 00:12:54.000
+do que você está construindo
+
+172
+00:12:54.000 --> 00:12:56.000
+aí na sua API.
+
+173
+00:12:56.660 --> 00:12:58.120
+E aí eu poderia ter um comportamento
+
+174
+00:12:58.120 --> 00:12:59.720
+normal às vezes em alguma aplicação,
+
+175
+00:13:00.120 --> 00:13:01.520
+eu tenho ali os dados, né?
+
+176
+00:13:02.380 --> 00:13:04.000
+Que eu vou manipulando e tal, posso
+
+177
+00:13:04.000 --> 00:13:06.560
+atualizar a minha página.
+
+178
+00:13:07.040 --> 00:13:08.760
+Ele continua usando o cache.
+
+179
+00:13:08.840 --> 00:13:12.860
+Mas eu poder ter um botãozinho, sei lá, tentar buscar novos dados.
+
+180
+00:13:13.560 --> 00:13:21.840
+Aí ele pode passar o no cache para poder forçar todo mundo ali a revalidar as informações novamente.
+
+181
+00:13:22.040 --> 00:13:25.480
+Então, olha que legal todo esse comportamento que é feito, né? Então,
+
+182
+00:13:28.040 --> 00:13:29.440
+perceba que tudo isso está sendo feito através
+
+183
+00:13:29.440 --> 00:13:30.680
+dos headers.
+
+184
+00:13:31.560 --> 00:13:33.800
+Toda troca ali entre servidor
+
+185
+00:13:33.800 --> 00:13:35.740
+e cliente. Imagina passar
+
+186
+00:13:35.740 --> 00:13:37.740
+essas coisas na própria
+
+187
+00:13:37.740 --> 00:13:39.240
+URL, parâmetros, né?
+
+188
+00:13:39.400 --> 00:13:42.060
+Cache, know, etc. A complexidade
+
+189
+00:13:42.060 --> 00:13:43.860
+que seria. Então, justamente
+
+190
+00:13:43.860 --> 00:13:46.060
+a arquitetura da web foi feita pra que a gente
+
+191
+00:13:46.060 --> 00:13:47.920
+separe o que é recurso
+
+192
+00:13:47.920 --> 00:13:49.680
+do que é
+
+193
+00:13:49.680 --> 00:13:52.500
+os headers
+
+194
+00:13:52.500 --> 00:13:53.900
+e o BOR também quando
+
+195
+00:13:53.900 --> 00:13:55.200
+é necessário, isso aqui
+
+196
+00:13:55.200 --> 00:13:57.940
+faz com que a gente consiga ver
+
+197
+00:13:57.940 --> 00:13:59.160
+a web de outra forma, então
+
+198
+00:13:59.160 --> 00:14:01.840
+explicado esses dois comportamentos, vamos seguir
+
+199
+00:14:01.840 --> 00:14:03.800
+nossa saga, é isso aí e até a próxima
+

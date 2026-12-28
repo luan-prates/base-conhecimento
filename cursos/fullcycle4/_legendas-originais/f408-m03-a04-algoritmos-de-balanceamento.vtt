@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:04.700
+Agora vamos conversar sobre algoritmos de balançamento de carga.
+
+2
+00:00:06.800 --> 00:00:11.160
+Primeiramente, acho que é válido comentar aqui que, dependendo do contexto,
+
+3
+00:00:11.360 --> 00:00:14.740
+você não vai poder customizar o algoritmo de balançamento de carga.
+
+4
+00:00:15.620 --> 00:00:17.480
+Um exemplo disso é o caso da Amazon,
+
+5
+00:00:18.320 --> 00:00:22.720
+que os seus balançadores de carga já possuem algoritmos pré-definidos,
+
+6
+00:00:23.200 --> 00:00:25.840
+dependendo do contexto de configuração.
+
+7
+00:00:27.680 --> 00:00:31.300
+Um primeiro algoritmo que a gente vai conversar aqui é o RoundingRobin.
+
+8
+00:00:31.760 --> 00:00:33.880
+Ele é um algoritmo bem comum.
+
+9
+00:00:34.700 --> 00:00:41.440
+Ele utiliza um sistema de distribuição de requisições de maneira sequencial
+
+10
+00:00:41.440 --> 00:00:45.420
+entre todos os nós de servidores que ele possui,
+
+11
+00:00:46.020 --> 00:00:47.480
+fazendo uma lista circular.
+
+12
+00:00:48.880 --> 00:00:51.560
+A vantagem aqui é que ele é simples de implementar,
+
+13
+00:00:51.900 --> 00:00:54.660
+ele tem uma boa distribuição em cenários homogêneos
+
+14
+00:00:54.660 --> 00:00:59.600
+e a principal desvantagem dele aqui é que ele não considera a carga em tempo real dos servidores.
+
+15
+00:01:00.260 --> 00:01:01.400
+O que isso quer dizer?
+
+16
+00:01:01.540 --> 00:01:12.280
+Que se você tiver um nó de servidor que esteja com problema de degradação, ele não vai conseguir perceber isso até que o servidor fique totalmente indisponível.
+
+17
+00:01:14.220 --> 00:01:18.100
+Um outro algoritmo que é conhecido é o List Connections.
+
+18
+00:01:18.700 --> 00:01:25.500
+Ele é um algoritmo um pouco mais inteligente porque ele encaminha as requisições para o servidor com o menor número de conexões ativas.
+
+19
+00:01:26.540 --> 00:01:28.280
+A vantagem dele
+
+20
+00:01:28.280 --> 00:01:29.980
+é que ele é mais dinâmico e mais
+
+21
+00:01:29.980 --> 00:01:32.260
+responsivo à carga atual.
+
+22
+00:01:32.800 --> 00:01:33.880
+Ele é uma boa escolha para
+
+23
+00:01:33.880 --> 00:01:36.000
+conexões mais persistentes, como
+
+24
+00:01:36.000 --> 00:01:36.820
+WebSockets.
+
+25
+00:01:37.880 --> 00:01:40.280
+E a desvantagem é que ele requer um monitoramento
+
+26
+00:01:40.280 --> 00:01:42.100
+em tempo real, o que eu imagino
+
+27
+00:01:42.100 --> 00:01:48.440
+que pode adicionar um pouco mais de latência, porque ele precisa ler métricas para tomar essa decisão.
+
+28
+00:01:49.520 --> 00:01:53.280
+E pode não refletir a carga computacional real, o que isso quer dizer?
+
+29
+00:01:53.920 --> 00:02:00.220
+Que o número de conexões não é proporcional ao consumo de recursos computacionais,
+
+30
+00:02:00.800 --> 00:02:03.480
+que aí eu estou falando de CPU e memória.
+
+31
+00:02:02.620 --> 00:02:03.500
+que aí eu estou falando de CPU em memória
+
+32
+00:02:03.500 --> 00:02:06.840
+um outro algoritmo
+
+33
+00:02:06.840 --> 00:02:08.760
+conhecido é o consistente
+
+34
+00:02:08.760 --> 00:02:10.420
+hashing ou IP hashing
+
+35
+00:02:10.420 --> 00:02:12.780
+basicamente ele gera um hash
+
+36
+00:02:12.780 --> 00:02:14.620
+do IP do cliente
+
+37
+00:02:14.620 --> 00:02:16.960
+e isso determina qual é o servidor de destino
+
+38
+00:02:16.960 --> 00:02:18.980
+e isso faz
+
+39
+00:02:18.980 --> 00:02:20.860
+com que aquele cliente
+
+40
+00:02:20.860 --> 00:02:22.760
+tenha a tendência para ir
+
+41
+00:02:22.760 --> 00:02:24.460
+sempre para o mesmo servidor
+
+42
+00:02:24.460 --> 00:02:25.460
+as vantagens é que ele mantém uma afinidade tenha a tendência para ir sempre para o mesmo servidor.
+
+43
+00:02:27.920 --> 00:02:28.640
+As vantagens é que ele mantém uma afinidade,
+
+44
+00:02:32.240 --> 00:02:32.700
+é útil para cache, sessões de memória, coisas do gênero.
+
+45
+00:02:36.100 --> 00:02:37.640
+A desvantagem é que ele pode gerar uma distribuição desigual dado o cálculo do hashing.
+
+46
+00:02:38.820 --> 00:02:41.660
+E ele é sensível a mudanças na lista de servidores.
+
+47
+00:02:43.400 --> 00:02:46.580
+Um outro algoritmo que também é conhecido,
+
+48
+00:02:46.760 --> 00:02:50.440
+ele é o RobinRobin, só que com a visão de definição de peso.
+
+49
+00:02:50.440 --> 00:02:52.920
+Então, ele tem o mesmo comportamento do RobinRobin,
+
+50
+00:02:52.960 --> 00:02:54.220
+que a gente conversou aqui já,
+
+51
+00:02:54.980 --> 00:02:59.440
+mas a diferença é que você pode ter ali um conjunto de servidores
+
+52
+00:02:59.440 --> 00:03:10.040
+com tamanhos diferentes, ou seja, são servidores heterogêneos e talvez você queira fazer uma distribuição diferente
+
+53
+00:03:10.040 --> 00:03:11.980
+do balanceamento de carga nesse contexto.
+
+54
+00:03:13.480 --> 00:03:16.100
+Para dar um exemplo aqui em contexto de Amazon,
+
+55
+00:03:16.360 --> 00:03:19.760
+às vezes você tem uma máquina tamanho small,
+
+56
+00:03:19.980 --> 00:03:25.080
+uma máquina tamanho medium e uma máquina tamanho extra-large.
+
+57
+00:03:31.620 --> 00:03:32.500
+E você quer definir que a extra-large vai ter 50% de todas as requisições,
+
+58
+00:03:38.100 --> 00:03:39.160
+a small vai ter 20% e a medium 30%, totalizando ali 100% da distribuição.
+
+59
+00:03:42.900 --> 00:03:46.000
+Então, falando aqui das vantagens, ela é útil para ambientes heterogêneos, fácil ajuste de distribuição e
+
+60
+00:03:46.000 --> 00:03:48.000
+a desvantagem é que pesos estáticos
+
+61
+00:03:48.000 --> 00:03:49.640
+não refletem a carga em tempo real.
+
+62
+00:03:51.460 --> 00:03:52.200
+Um outro
+
+63
+00:03:52.200 --> 00:03:54.380
+algoritmo, que inclusive esse é utilizado
+
+64
+00:03:54.380 --> 00:03:56.240
+pelo Network Load
+
+65
+00:03:56.240 --> 00:03:58.500
+Balancer da Amazon, ele é bem parecido
+
+66
+00:03:58.500 --> 00:04:00.120
+com o
+
+67
+00:04:00.120 --> 00:04:02.100
+Consistent Hashing, que a gente acabou de conversar
+
+68
+00:04:02.100 --> 00:04:02.460
+aqui,
+
+69
+00:04:03.420 --> 00:04:05.880
+que, diferentemente do Consistent Hasash, que a gente acabou de conversar aqui, que, diferentemente
+
+70
+00:04:05.880 --> 00:04:08.160
+do ConsistenteHash, que usa
+
+71
+00:04:08.160 --> 00:04:10.220
+o cálculo de hash
+
+72
+00:04:10.220 --> 00:04:12.040
+em cima somente do IP
+
+73
+00:04:12.040 --> 00:04:14.060
+do cliente, esse algoritmo
+
+74
+00:04:14.060 --> 00:04:16.260
+aqui, ele usa cinco atributos
+
+75
+00:04:16.260 --> 00:04:17.220
+para poder fazer
+
+76
+00:04:17.220 --> 00:04:20.160
+a computação do hash, né? Então, ele usa
+
+77
+00:04:20.160 --> 00:04:22.140
+o IP de origem,
+
+78
+00:04:22.220 --> 00:04:24.280
+a porta de origem, IP de destino,
+
+79
+00:04:24.400 --> 00:04:26.660
+porta de destino e o próprio protocolo.
+
+80
+00:04:28.080 --> 00:04:33.100
+A vantagem dele é que ele é mais determinístico, ele é mais escalável, ele não tem estado.
+
+81
+00:04:33.900 --> 00:04:38.580
+E a desvantagem são as redistribuições totais que podem acontecer no cluster.
+
+82
+00:04:39.420 --> 00:04:41.760
+Ou no balanceamento de carga.
+
+83
+00:04:42.500 --> 00:04:45.180
+Ele não tem afinidade por cliente.
+
+84
+00:04:48.480 --> 00:04:54.700
+Não se adapta a carga atual dos seus alvos aqui. E também pode concentrar tráfego se muitos fluxos compartilharem a mesma tupla.
+
+85
+00:04:55.000 --> 00:04:55.840
+Ou o mesmo hashing.
+
+86
+00:04:56.020 --> 00:05:01.040
+Então imagine que várias conexões acabem calculando um hashing.
+
+87
+00:05:01.140 --> 00:05:03.600
+Que direcione sempre para o mesmo servidor.
+
+88
+00:05:04.200 --> 00:05:05.920
+Então isso pode fazer uma distribuição
+
+89
+00:05:05.920 --> 00:05:07.480
+de conexão bem desigual.
+
+90
+00:05:09.160 --> 00:05:10.020
+O último
+
+91
+00:05:10.020 --> 00:05:11.540
+algoritmo que a gente vai conversar aqui
+
+92
+00:05:11.540 --> 00:05:14.100
+é o List Outstanding Requests.
+
+93
+00:05:14.920 --> 00:05:15.720
+Ele é um
+
+94
+00:05:15.720 --> 00:05:17.720
+algoritmo de balançamento de carga que
+
+95
+00:05:17.720 --> 00:05:20.340
+distribui as requisições
+
+96
+00:05:20.340 --> 00:05:21.840
+para o servidor
+
+97
+00:05:21.840 --> 00:05:23.760
+que tem o menor número de requisições
+
+98
+00:05:23.760 --> 00:05:25.420
+pendentes ou em processamentos. Inclusive esse é o algidor que tem o menor número de requisições pendentes ou em processamentos.
+
+99
+00:05:25.820 --> 00:05:30.360
+Inclusive esse algoritmo que o Application Load Balancer da Amazon utiliza,
+
+100
+00:05:30.820 --> 00:05:33.500
+na verdade ele utiliza dois, o Robin-Robin,
+
+101
+00:05:33.720 --> 00:05:42.720
+quando a gente está falando de instâncias que estão sendo configuradas com base em Instance IDs
+
+102
+00:05:42.720 --> 00:05:45.220
+ou com base em IPs.
+
+103
+00:05:45.860 --> 00:05:48.400
+E quando a gente fala de lambdas, ele aplica este aqui,
+
+104
+00:05:48.540 --> 00:05:50.200
+que é o List Outstanding Requests.
+
+105
+00:05:51.260 --> 00:05:56.340
+Ele tem como vantagem ser adaptativo, ele melhora o tempo de resposta médio,
+
+106
+00:05:56.840 --> 00:06:00.240
+evita sobrecarga em servidores lentos ou com menor capacidade
+
+107
+00:06:00.240 --> 00:06:02.980
+e a desvantagem é que ele requer estado.
+
+108
+00:06:03.720 --> 00:06:08.140
+Ele pode gerar latência adicional, dada a ineficiência do monitoramento.
+
+109
+00:06:08.640 --> 00:06:12.820
+Então, como ele precisa das métricas de monitoramento
+
+110
+00:06:12.820 --> 00:06:16.140
+e ele requer saber o estado daqueles componentes
+
+111
+00:06:16.140 --> 00:06:18.540
+cujo qual ele está fazendo a distribuição das requisições,
+
+112
+00:06:18.700 --> 00:06:22.120
+isso pode acabar adicionando um pouco de latência.
+

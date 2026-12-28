@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.820
+E aí, beleza? Continuando essa saga aqui do nosso curso de Docker para desenvolvimento, nós vamos ver agora um outro recurso novo que também ajuda a gente a organizar os nossos Dockerfiles, chamado de Extends.
+
+2
+00:00:10.820 --> 00:00:18.280
+E é um conceito que você já pode ficar na sua cabeça e coorientar o seu objeto com a sua linguagem de programação, provavelmente você trabalha com uma linguagem orientada a objeto.
+
+3
+00:00:18.740 --> 00:00:28.120
+A gente consegue estender Docker Composes e também coisas dentro do nosso arquivo, se eu tiver um arquivo só, por exemplo. Então eu consigo
+
+4
+00:00:28.120 --> 00:00:32.300
+reusar trechos e isso aliado ali com o include que a gente
+
+5
+00:00:32.300 --> 00:00:36.160
+viu na última aula, poxa, dá um outro panorama pra
+
+6
+00:00:36.160 --> 00:00:40.180
+organizar os Docker Composes, né? Antes não tinha isso. Então, a gente vai ver
+
+7
+00:00:40.180 --> 00:00:44.120
+aqui um cenário que é muito comum com a aplicação Node, que
+
+8
+00:00:44.120 --> 00:00:49.760
+normalmente a gente não expõe o Node para a internet, se eu colocar em produção ali, normalmente eu vou colocar
+
+9
+00:00:49.760 --> 00:00:54.340
+um servidor na frente, o Nginx ou qualquer outra coisa. Então eu posso querer simular
+
+10
+00:00:54.340 --> 00:01:03.440
+o ambiente local em que eu tenho duas aplicações Node rodando e por trás tem o Nginx, tá?
+
+11
+00:01:03.440 --> 00:01:05.500
+Então eu vou fazer o seguinte, esse web aqui vai virar
+
+12
+00:01:05.500 --> 00:01:16.500
+web 1 porque eu quero criar uma outra cópia, vou chamar web 2. E aqui eu passo extends.
+
+13
+00:01:16.500 --> 00:01:22.420
+E aí eu posso falar, o prop.copilot aqui já me ajudou, eu posso passar o file que
+
+14
+00:01:22.420 --> 00:01:26.760
+é apontando para o qual é o arquivo, outro arquivo docker-compose
+
+15
+00:01:26.760 --> 00:01:33.760
+de referência, mas eu posso passar apenas o service apontando aqui para o web1. Então
+
+16
+00:01:33.760 --> 00:01:38.840
+vou fazer um docker-compose up. Inclusive deixa eu fazer um docker-compose stop aqui
+
+17
+00:01:38.840 --> 00:01:45.560
+que eu não sei se eu tenho outras coisas rodando. para ele parar qualquer outra coisa que eu tenha.
+
+18
+00:01:48.940 --> 00:01:51.200
+E aí a demora do Docker, pronto.
+
+19
+00:01:52.360 --> 00:01:53.660
+Então vamos fazer aqui um up.
+
+20
+00:01:56.800 --> 00:02:00.580
+Vamos aguardar um pouquinho aqui que ele já subiu o external API.
+
+21
+00:02:00.580 --> 00:02:08.060
+E aí ele deu aqui um erro, falando que, olha, a porta não está avaliada. Quando eu faço
+
+22
+00:02:08.060 --> 00:02:11.700
+o Extend, ele vai usar quase todas
+
+23
+00:02:11.700 --> 00:02:15.820
+as instruções que estão dentro de um service.
+
+24
+00:02:16.500 --> 00:02:19.940
+As únicas duas coisas, no momento, as únicas
+
+25
+00:02:19.940 --> 00:02:24.260
+duas limitações, para deixar, inclusive, esse Extend
+
+26
+00:02:24.260 --> 00:02:27.800
+mais flexível, é uma configuração que eu não vou falar
+
+27
+00:02:27.800 --> 00:02:31.500
+dela aqui, que eu posso fazer um Volume From e o Depends On
+
+28
+00:02:31.500 --> 00:02:35.760
+principalmente o Depends On seria complicado, porque aí as vezes essa nova
+
+29
+00:02:35.760 --> 00:02:39.200
+cópia que eu estou estendendo, eu quero fazer uma outra configuração de Depends On
+
+30
+00:02:39.200 --> 00:02:44.220
+e aí ficaria difícil fazer uma sobrescrita aqui sobre o que está
+
+31
+00:02:44.220 --> 00:02:46.960
+então essas duas configurações você tem que definir de novo.
+
+32
+00:02:47.060 --> 00:02:51.140
+Mas a porta, ele tentou rodar as duas aplicações na porta 3000.
+
+33
+00:02:51.540 --> 00:02:54.160
+Então, eu não consigo.
+
+34
+00:02:54.260 --> 00:02:57.400
+Agora, se eu tirar a porta, só para a gente poder fazer um teste,
+
+35
+00:02:58.300 --> 00:03:01.160
+a gente vai conseguir rodar as duas aplicações.
+
+36
+00:03:01.160 --> 00:03:05.780
+E, no caso, a aplicação 2 não fica com DependsOn,
+
+37
+00:03:05.880 --> 00:03:10.420
+teria que fazer a replicação dele novamente. Então deixa ele criar aqui,
+
+38
+00:03:10.420 --> 00:03:15.400
+olha lá, Web1 e Web2 tiveram a mesma execução.
+
+39
+00:03:16.260 --> 00:03:20.580
+Mas isso aqui não vai fazer muito sentido, porque eu quero deixar elas disponíveis
+
+40
+00:03:20.580 --> 00:03:25.200
+cada um em uma porta, para que a gente possa brincar com elas.
+
+41
+00:03:25.340 --> 00:03:27.760
+Então, nesse caso aqui, o que seria interessante de fazer?
+
+42
+00:03:27.980 --> 00:03:30.380
+Criar um outro arquivo de Docker Compose.
+
+43
+00:03:31.360 --> 00:03:34.380
+A gente pode colocar, por exemplo, um common, como se fosse um base,
+
+44
+00:03:34.380 --> 00:03:40.360
+uma classe abstrata que você está fazendo, porém aqui não existe esse conceito de classe abstrata.
+
+45
+00:03:41.420 --> 00:03:48.760
+Aí eu posso pegar aqui, vamos pegar esse carinha todo aqui aí eu
+
+46
+00:03:48.760 --> 00:03:53.500
+coloco o serviço esse arquivo aqui de dockerfile eu posso executar de docker
+
+47
+00:03:53.500 --> 00:03:57.160
+composer eu posso executar a qualquer momento então vou deixar a configuração
+
+48
+00:03:57.160 --> 00:04:10.020
+do node mon contexto dockerfile etc volume também já configuradinho, tudo isso aqui, all depends on, como não vai ser usado, então não vou nem colocar, né?
+
+49
+00:04:11.960 --> 00:04:14.740
+Acho que eu vou deixar esses comentários todos aqui, não vou tirar.
+
+50
+00:04:15.740 --> 00:04:30.180
+Então deixa isso tudo aqui sem a porta, porque cada um vai definir a sua porta. Aí agora eu chego nesse carinha aqui, vai ficar bem menor, eu coloco Extend, apontando para o meu arquivo Common,
+
+51
+00:04:30.280 --> 00:04:38.220
+e eu vou pegar lá do Web, aqui eu vou chamar só de Web, que é o serviço comum que eu estou definindo.
+
+52
+00:04:38.740 --> 00:04:43.500
+Beleza, então aponto lá para o arquivo e tenho meu Depend On e essa parte aqui também sai.
+
+53
+00:05:05.900 --> 00:05:11.120
+lá para o arquivo e tem o meu depend on e essa parte aqui também sai. Então eu vou copiar essa na verdade, que a porta, né, se eu não tiver a porta aqui,
+
+54
+00:05:12.340 --> 00:05:17.720
+é, ports, aqui vai rodar na 3000, 3000 do container,
+
+55
+00:05:17.720 --> 00:05:21.960
+e aqui tem que rodar em uma porta diferente.
+
+56
+00:05:22.200 --> 00:05:31.620
+Só a porta da nossa máquina tem que ser diferente, dentro do container, continua sendo 3000. Beleza. E agora eu posso rodar
+
+57
+00:05:31.620 --> 00:05:38.220
+o meu docker-compose-up. Levantou o banco de dados, levantou o standard API, os dois
+
+58
+00:05:38.220 --> 00:05:50.380
+são dependência do banco. Aí estão os dois levantados. Então eu consigo entrar no Web1 e fazer NPM Start.
+
+59
+00:05:51.680 --> 00:05:57.800
+Consigo entrar no Web2 e fazer NPM Start.
+
+60
+00:05:58.700 --> 00:06:05.360
+Então agora eu consigo acessar uma API na porta 3000 e a outra API na porta 3001.
+
+61
+00:06:06.040 --> 00:06:08.700
+Beleza. Aonde que vai entrar o Nginx nisso?
+
+62
+00:06:08.780 --> 00:06:13.060
+Eu vou pegar aqui a configuração que eu tenho de Nginx.
+
+63
+00:06:17.960 --> 00:06:19.800
+Aí ficaria aqui, ó.
+
+64
+00:06:20.020 --> 00:06:21.680
+Vou tirar esse profile aqui por enquanto.
+
+65
+00:06:23.200 --> 00:06:26.120
+Eu coloquei aqui um restart hours, eu já tinha falado dele para vocês,
+
+66
+00:06:26.220 --> 00:06:32.080
+porque às vezes pode acontecer do nosso serviço Node,
+
+67
+00:06:32.440 --> 00:06:37.100
+o Nginx vai depender dos dois, às vezes ele pode não estar rodando,
+
+68
+00:06:37.880 --> 00:06:41.560
+então eu vou colocar um hours aqui para ele sempre ficar sendo executado.
+
+69
+00:06:41.880 --> 00:06:46.140
+Então aqui agora, isso aqui é uma forma inclusiva que eu uso para poder organizar, eu crio uma pasta
+
+70
+00:06:46.140 --> 00:06:51.940
+docker, aí depois uma pastinha nginx, aí eu vou
+
+71
+00:06:51.940 --> 00:06:55.620
+colocar o nginx conf, que vai ser a configuração que vai
+
+72
+00:06:55.620 --> 00:06:59.680
+balancear as requisições entre os dois. Então, aqui vem
+
+73
+00:06:59.680 --> 00:07:04.020
+o nginx.conf
+
+74
+00:07:04.020 --> 00:07:05.820
+Aí aqui está a definição do arquivo, nós definimos o nginx.conf o nginx.conf
+
+75
+00:07:05.820 --> 00:07:09.860
+aqui está a definição do arquivo, nós definimos aqui esse myapp que vai apontar
+
+76
+00:07:09.860 --> 00:07:11.960
+para os dois na porta 3000
+
+77
+00:07:11.960 --> 00:07:14.380
+lembrando que está rodando 3001 é na
+
+78
+00:07:14.380 --> 00:07:16.120
+máquina host
+
+79
+00:07:16.120 --> 00:07:23.120
+então quando acessar na porta 80 ele vai fazer o prox reverso
+
+80
+00:07:24.320 --> 00:07:25.920
+ele vai balanceando
+
+81
+00:07:25.920 --> 00:07:27.980
+entre os dois aqui. Então o Indynex funcionando
+
+82
+00:07:27.980 --> 00:07:29.740
+como balanceador de carga e tá aqui
+
+83
+00:07:29.740 --> 00:07:31.060
+o apontamento do volume.
+
+84
+00:07:35.220 --> 00:07:37.120
+Usando essa imagem aqui do Indynex.
+
+85
+00:07:38.000 --> 00:07:39.620
+A gente poderia colocar
+
+86
+00:07:39.620 --> 00:07:41.700
+aí que o
+
+87
+00:07:41.700 --> 00:07:44.140
+restart always ali é importante
+
+88
+00:07:44.140 --> 00:07:46.980
+porque se eu colocar um depends on nesse caso aqui,
+
+89
+00:07:47.980 --> 00:07:54.800
+e fazer um health check, porque a gente não está levantando as duas aplicações logo de cara.
+
+90
+00:07:55.840 --> 00:08:00.700
+Elas vão ser executadas no momento que eu entrar lá no container e rodar o npm start.
+
+91
+00:08:01.120 --> 00:08:08.060
+Então eu fico fazendo aqui um restart always para ele ficar restart no momento que estiver disponível, ok. Ele pode
+
+92
+00:08:08.060 --> 00:08:11.800
+ele vai falhando e fica disponível aqui na porta 4000. Então
+
+93
+00:08:11.800 --> 00:08:15.080
+vamos
+
+94
+00:08:15.080 --> 00:08:17.680
+rodar aqui novamente
+
+95
+00:08:17.680 --> 00:08:23.200
+aí subiu o banco de dados, está aqui o Nginx
+
+96
+00:08:23.200 --> 00:08:25.420
+aí o Nginx.
+
+97
+00:08:29.280 --> 00:08:29.980
+Aí o Nginx falha, porque ele não consegue acessar o Web1.
+
+98
+00:08:32.400 --> 00:08:32.520
+O Web2 também não está acessível.
+
+99
+00:08:37.140 --> 00:08:38.460
+Aí ele vai ficar fazendo o restart eternamente até isso acontecer.
+
+100
+00:08:40.300 --> 00:08:40.720
+Vamos fazer aqui então o seguinte.
+
+101
+00:08:43.460 --> 00:08:44.140
+Vamos entrar aqui no Web1, fazer NPM Start.
+
+102
+00:08:47.320 --> 00:09:08.400
+Entrar aqui no Web2 fazendo npm start, entrar aqui no web2 fazendo npm start. Aí vamos fazer um docker compose ps para ver se o Nginx está de pé. Agora, aparentemente aqui está up, né? A gente pode até fazer o logs dele, logs em Nginx.
+
+103
+00:09:09.380 --> 00:09:12.160
+Está vendo? Aqui ele reiniciou aqui, agora está ready ali.
+
+104
+00:09:12.600 --> 00:09:15.200
+Então, se a gente acessar aqui na porta 4000,
+
+105
+00:09:19.200 --> 00:09:20.500
+vou acessar também
+
+106
+00:09:20.500 --> 00:09:24.500
+teste DB, aí conectar para DB, e aí ele vai
+
+107
+00:09:24.500 --> 00:09:25.600
+balanceando ali
+
+108
+00:09:25.600 --> 00:09:27.940
+para os dois, né? Então, num cenário
+
+109
+00:09:27.940 --> 00:09:29.960
+de desenvolvimento eu já poderia replicar
+
+110
+00:09:29.960 --> 00:09:31.920
+esse ambiente de produção
+
+111
+00:09:31.920 --> 00:09:34.100
+mas sabe por que eu replicaria
+
+112
+00:09:34.100 --> 00:09:36.000
+isso? Poxa, é...
+
+113
+00:09:36.540 --> 00:09:38.320
+você pode estar trabalhando com
+
+114
+00:09:38.320 --> 00:09:40.460
+certas funcionalidades
+
+115
+00:09:40.460 --> 00:09:41.880
+aqui da web, o payload e outras
+
+116
+00:09:41.880 --> 00:09:44.160
+coisas e já testar com o servidor
+
+117
+00:09:44.160 --> 00:09:45.320
+na frente aqui é importante.
+
+118
+00:09:45.480 --> 00:09:50.240
+Mas veja só, se eu quiser continuar acessando nas portas avulsas, eu consigo.
+
+119
+00:09:50.860 --> 00:09:59.320
+Se eu quiser manter aqui o web1 como container, para que eu possa fazer os meus acessos diretos,
+
+120
+00:09:59.480 --> 00:10:01.420
+e até os testes e outras coisas, eu posso.
+
+121
+00:10:01.820 --> 00:10:03.800
+E está aqui o 2 rodando, beleza.
+
+122
+00:10:07.880 --> 00:10:11.620
+Então, vê como que a gente juntou tudo aqui para poder satisfazer uma necessidade de desenvolvimento. E qualquer mudança
+
+123
+00:10:11.620 --> 00:10:15.820
+central fica aqui no common e até o common pode ser rodado
+
+124
+00:10:15.820 --> 00:10:19.660
+diretamente também se você quiser. O único problema aqui do common
+
+125
+00:10:19.660 --> 00:10:21.120
+é que ele não está definindo porta.
+
+126
+00:10:22.500 --> 00:10:28.240
+Aí eu teria que fazer essa definição de porta,
+
+127
+00:10:28.420 --> 00:10:32.000
+e num cenário mais absurdo ainda dá para usar a variável de ambiente em porta,
+
+128
+00:10:32.080 --> 00:10:35.340
+mas eu não vou entrar nesse cenário também, que aí já é piração, pessoal.
+
+129
+00:10:35.460 --> 00:10:37.220
+Mas, olha que legal isso, né?
+
+130
+00:10:39.320 --> 00:10:43.980
+Com o common e com o include, a gente consegue ter um cenário muito bacana
+
+131
+00:10:43.980 --> 00:10:46.160
+para poder organizar os nossos Docker Compose.
+
+132
+00:10:46.440 --> 00:10:50.280
+Vai ficando cada vez melhor a execução desses ambientes
+
+133
+00:10:50.280 --> 00:10:51.560
+e a prática do dia a dia.
+
+134
+00:10:51.740 --> 00:10:52.980
+Então, vamos seguir a nossa saga.
+
+135
+00:10:53.140 --> 00:10:54.560
+É isso aí e até a próxima.
+

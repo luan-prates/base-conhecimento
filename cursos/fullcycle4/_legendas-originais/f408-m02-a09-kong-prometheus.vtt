@@ -1,0 +1,1014 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.520
+Fala pessoal, tudo bem? Seja bem-vindo a mais uma aula sobre configuração de API Gateway utilizando o Kong.
+
+2
+00:00:07.160 --> 00:00:15.040
+Hoje a gente vai estar falando um pouquinho sobre a integração do Kong com o Promifius e com o Grafana.
+
+3
+00:00:15.300 --> 00:00:17.300
+O que seria o Promifius e o Grafana?
+
+4
+00:00:18.100 --> 00:00:25.320
+O Promifius é uma ferramenta de coleta de métricas, ele tem ali um banco de dados temporal, onde ele vai estar fazendo
+
+5
+00:00:25.320 --> 00:00:36.920
+armazenamento e o scrapping, a coleta das métricas através de um endpoint que o Kong
+
+6
+00:00:36.920 --> 00:00:51.320
+disponibiliza, onde ele vai ter ali alguns status, vai ter informações de aquisições, cache e assim por diante Óbvio, daria para customizar algumas métricas conforme você vai instalando os plugins
+
+7
+00:00:51.320 --> 00:00:53.620
+Você pode estar habilitando isso
+
+8
+00:00:53.620 --> 00:00:58.040
+Então hoje a gente vai estar vendo como se faz essa configuração
+
+9
+00:00:58.040 --> 00:01:00.400
+Então para essa aula o que eu preparei?
+
+10
+00:01:00.400 --> 00:01:07.380
+A gente vai ter alguns arquivos que a gente vai precisar é tá revendo né então já deixei aqui
+
+11
+00:01:07.380 --> 00:01:18.660
+preparado um setup então por exemplo no nosso docker composer o que mudou nessa aula é a gente
+
+12
+00:01:18.660 --> 00:01:25.080
+tem uma configuração aqui básica de health check só pra ficar no nível global e facilitar o reuso, nada de tão novo.
+
+13
+00:01:26.080 --> 00:01:32.860
+Temos dois novos volumes, o do Promifios e o do Grafana, a rede mantém a mesma coisa,
+
+14
+00:01:33.100 --> 00:01:35.520
+do nosso container não mudou praticamente nada.
+
+15
+00:01:38.040 --> 00:01:45.920
+Ainda continuamos mantendo aqui o nosso Kong Guy Listing e a diferença é que eu adicionei
+
+16
+00:01:45.920 --> 00:01:48.040
+um novo endpoint
+
+17
+00:01:48.040 --> 00:01:49.460
+que no caso aqui é o
+
+18
+00:01:49.460 --> 00:01:51.520
+Kong Status Listing, que ele vai estar ouvindo
+
+19
+00:01:51.520 --> 00:01:53.620
+na porta 8100
+
+20
+00:01:54.340 --> 00:01:55.600
+que vai ser utilizado
+
+21
+00:01:55.600 --> 00:01:57.760
+pelo Promifios
+
+22
+00:01:57.760 --> 00:01:59.160
+para estar fazendo a coleta
+
+23
+00:01:59.160 --> 00:02:01.580
+das métricas, show de bola
+
+24
+00:02:01.580 --> 00:02:03.540
+adicionamos aqui
+
+25
+00:02:03.540 --> 00:02:04.620
+um
+
+26
+00:02:04.620 --> 00:02:08.940
+serviço do Promifios ele vai tá pegando aqui a última
+
+27
+00:02:08.940 --> 00:02:16.560
+imagem ele vai tá fazendo aqui é a cópia do arquivo do promífios daqui a pouco já abre ali para vocês
+
+28
+00:02:16.560 --> 00:02:48.780
+darem uma olhada e e por fim a gente tem o do grafana. O que seria o Grafana? O Grafana é uma ferramenta de exposição de dashboards, onde a gente consegue estar configurando ali a coleta das métricas de diversos provedores de dados, como banco de dados temporais, não tem só o Grafana que utiliza banco de dados temporais, existem outras ferramentas.
+
+29
+00:02:49.200 --> 00:02:56.640
+O próprio Promifios, a gente consegue estar fazendo coleta do CloudWatch e de outros provedores
+
+30
+00:02:56.640 --> 00:03:11.840
+para estar plotando essas métricas de uma forma visual, para que fique mais amigável. Então, quando a gente olhou lá na nossa API de barra status, a gente conseguia ter lá uma visão de cache, de memória.
+
+31
+00:03:12.020 --> 00:03:17.440
+Então, hoje a gente vai conseguir ter essa visão através de um dashboard do Grafana.
+
+32
+00:03:18.060 --> 00:03:28.000
+Show de bola! Então, ele vai estar sendo exportado na porta 3000 e o Prometheus na porta 9090.
+
+33
+00:03:28.380 --> 00:03:30.960
+Legal? Então, do Doca Compose é isso.
+
+34
+00:03:33.400 --> 00:03:37.140
+Vamos estar olhando aqui o próximo, que é o Prometheus.
+
+35
+00:03:37.660 --> 00:03:43.260
+Ele vai estar nesse arquivo IEMO, que basicamente é um Scraper Global
+
+36
+00:03:43.260 --> 00:03:47.380
+que a gente define a cada 15 segundos. eu vou até estar diminuindo isso daqui,
+
+37
+00:03:47.480 --> 00:03:54.680
+eu vou colocar a cada 5 segundos para ficar mais fácil, na verdade ficar mais fácil não,
+
+38
+00:03:54.680 --> 00:03:58.960
+é ele coletar mais rápido as métricas para a gente conseguir ter uma visão mais rápida,
+
+39
+00:03:59.760 --> 00:04:03.840
+é o nome do job que ele vai estar configurando e a configuração dos targets,
+
+40
+00:04:03.420 --> 00:04:08.340
+nome do job que ele vai estar configurando ea configuração dos targets que é que ele vai pegar uma instância local da rede do docker o
+
+41
+00:04:08.340 --> 00:04:16.500
+cong aporta 8100 show é agora o próximo arquivo que a gente vai estar vendo é o
+
+42
+00:04:16.500 --> 00:04:28.040
+grafana grafana a gente tem dois arquivos aqui eu vou tá abrindo grafana aí é que é basicamente um arquivo de
+
+43
+00:04:28.040 --> 00:04:36.200
+configuração global do grafana então esse aqui é o default ele próprio é documentação que ele
+
+44
+00:04:36.200 --> 00:04:48.280
+vai ter uma série de configurações né como a porta para usar tem parte do domínio local host é tenho o próprio socket que no único
+
+45
+00:04:48.280 --> 00:04:51.940
+escolheu banco de dados que ele pode estar utilizando é que pode escolher naquele vai
+
+46
+00:04:51.940 --> 00:05:07.080
+causar mais que light mas pode sair o post mais que ele é certificados proxy e por aí vai então basicamente um grande copy paste o próximo
+
+47
+00:05:07.080 --> 00:05:09.680
+arquivo é o
+
+48
+00:05:09.680 --> 00:05:11.380
+grafana
+
+49
+00:05:11.380 --> 00:05:16.120
+não
+
+50
+00:05:16.120 --> 00:05:20.040
+data source
+
+51
+00:05:20.040 --> 00:05:23.200
+emon
+
+52
+00:05:23.200 --> 00:05:25.220
+então aqui a gente está configurando
+
+53
+00:05:25.220 --> 00:05:27.480
+que ele vai estar criando esse data source
+
+54
+00:05:27.480 --> 00:05:28.360
+do promifios
+
+55
+00:05:28.360 --> 00:05:30.680
+nessa porta 9090
+
+56
+00:05:30.680 --> 00:05:33.600
+o data source é basicamente
+
+57
+00:05:33.600 --> 00:05:35.560
+a fonte de dados que o
+
+58
+00:05:35.560 --> 00:05:37.820
+grafana usa para poder estar conectando
+
+59
+00:05:37.820 --> 00:05:39.420
+e fazendo as queries
+
+60
+00:05:39.420 --> 00:05:42.100
+fora esses arquivos
+
+61
+00:05:42.100 --> 00:05:43.880
+a gente tem um script
+
+62
+00:05:43.880 --> 00:05:47.180
+aqui, que é esse script kc.js.
+
+63
+00:05:47.180 --> 00:05:57.000
+O k6 nada mais é do que uma ferramenta criada até pela própria empresa que fez o Grafana.
+
+64
+00:05:57.960 --> 00:06:04.040
+E ele é uma ferramenta para você estar executando testes de performance, testes de stress.
+
+65
+00:06:04.920 --> 00:06:10.140
+Então aqui é uma configuração bem simples, eu estou utilizando aqui o módulo HTTP deles,
+
+66
+00:06:10.140 --> 00:06:17.220
+o check aqui do K6 para fazer um assert da resposta,
+
+67
+00:06:17.380 --> 00:06:22.920
+então se é 200 ele vai verificar aqui a igualdade, se realmente o status é 200
+
+68
+00:06:22.920 --> 00:06:25.760
+e se o content type tem o application.json
+
+69
+00:06:25.760 --> 00:06:33.240
+então é um script bem basiquinho, ele executa um get no endpoint que a gente expõe através do nosso gateway
+
+70
+00:06:33.240 --> 00:06:54.340
+aqui é o tempo de duração, eu acho que eu vou colocar um minuto e vou colocar mil usuários, que basicamente o que são usuários virtuais, né?
+
+71
+00:06:54.460 --> 00:07:05.280
+São o ramp-up de interações, de requisições que ele simula como se fossem usuários interagindo com a aplicação então ele vai fazer esse ramp up
+
+72
+00:07:05.280 --> 00:07:11.820
+é de mil usuários num tempo de execução aqui de um minuto a gente pode estar configurando né
+
+73
+00:07:11.820 --> 00:07:16.500
+mais ou menos ali é de quanto em quanto tempo a gente quer que ele faça um papo de um percentual
+
+74
+00:07:16.500 --> 00:07:27.860
+mas por enquanto pra gente isso aqui é mais do que o suficiente então vou tá salvando esse cara é primeira coisa docker com pose up
+
+75
+00:07:27.860 --> 00:07:33.260
+então ele vai estar criando aqui né o nossos componentes ele tá executando os migration
+
+76
+00:07:33.260 --> 00:07:43.460
+nosso banco de dados e ele vai levantar um certo tempinho é para tá executando mas perceba que ele
+
+77
+00:07:43.460 --> 00:07:46.500
+já vai estar fazendo todo o setup para gente conforme ao longo das aulas
+
+78
+00:07:46.500 --> 00:07:53.760
+a gente foi construindo esse arquivo. Então aqui o Grafana que é o último item que ele configura
+
+79
+00:07:53.760 --> 00:07:59.320
+aparentemente tudo certo, tá aqui o plugin instalados que ele acaba instalando alguns,
+
+80
+00:07:59.320 --> 00:08:12.300
+a gente pode fazer um pequeno teste aqui no localhost 8100 nossa page status e tá ok nosso gateway tá funcionando
+
+81
+00:08:12.300 --> 00:08:28.560
+e a gente já tem algumas métricas então pra gente começar vamos aqui no kong manager igual a gente fez na outra aula então com ele configurado na porta 8.1 do
+
+82
+00:08:28.560 --> 00:08:36.240
+nosso é a administração e vamos estar querendo aqui um serviço voltar
+
+83
+00:08:36.240 --> 00:08:43.960
+utilizando mesmo a gente tem de sempre vou colocar aqui que é a pei
+
+84
+00:08:58.780 --> 00:09:06.420
+colocar aqui que é a pei com o tp com o hq não vou especificar protocolo que vai ser bem básico ele vai estar habilitado é a gente vai estar configurando uma nova rota então vou colocar aqui que vai ser
+
+85
+00:09:06.420 --> 00:09:16.060
+o root o nosso service e aqui vai ser a PI eu vou deixar aqui só o http e aqui o barra que
+
+86
+00:09:16.060 --> 00:09:25.740
+é o cliente precisa deixa confirmar se o onde é o responsa e buffer e o request, vamos deixar esse path configurado então beleza, nesse caso
+
+87
+00:09:25.740 --> 00:09:26.940
+se a gente vir no nosso
+
+88
+00:09:26.940 --> 00:09:28.920
+terminal
+
+89
+00:09:28.920 --> 00:09:32.000
+e bater na porta
+
+90
+00:09:32.000 --> 00:09:34.040
+do nosso gateway, chamando o json
+
+91
+00:09:34.040 --> 00:09:35.520
+ele vai estar devolvendo
+
+92
+00:09:35.520 --> 00:09:37.240
+se a gente chamar o xml
+
+93
+00:09:37.240 --> 00:09:40.020
+ele também vai estar devolvendo
+
+94
+00:09:40.020 --> 00:09:40.620
+legal
+
+95
+00:09:40.620 --> 00:09:43.440
+agora se a gente for aqui
+
+96
+00:09:43.440 --> 00:09:55.660
+numa outra url que é o prometeu os por mifes é a gente tem aqui
+
+97
+00:09:55.660 --> 00:10:01.660
+uma pele deixou a pagar isso aqui rapidinho é se a gente executar a gente não consegue ainda ver
+
+98
+00:10:01.660 --> 00:10:06.900
+nada se a gente está aqui um cong digitar ele me
+
+99
+00:10:06.900 --> 00:10:12.500
+devolveu aqui um então aqui a gente consegue está fazendo algumas queries
+
+100
+00:10:13.380 --> 00:10:17.520
+ele faz aqui um autocomplete de algumas informações então se a gente pegar por
+
+101
+00:10:17.520 --> 00:10:21.960
+exemplo aqui o node info ele traz pra gente que ele está pegando a instância
+
+102
+00:10:21.960 --> 00:10:26.240
+nessa porta é o nome do job que ele configurou
+
+103
+00:10:26.240 --> 00:10:33.320
+e o aí de ideia do nó né que ele tá usando e qual que é a versão então aqui basicamente é uma
+
+104
+00:10:33.320 --> 00:10:38.780
+ferramenta bem simples não tinha a gente consegue tá fazendo algumas quais básicas né para a gente
+
+105
+00:10:38.780 --> 00:10:46.900
+tá poder validar nesse mesmo se a se a qual está funcionando então se a gente pegar por exemplo aqui um do NGINX tem aqui
+
+106
+00:10:46.900 --> 00:10:49.600
+alguns timers que estão rodando
+
+107
+00:10:49.600 --> 00:10:52.100
+tem um 39 e tem um que está pendente
+
+108
+00:10:52.100 --> 00:10:54.280
+então conforme a gente for executando
+
+109
+00:10:54.280 --> 00:10:55.860
+aqui ele pode estar alterando
+
+110
+00:10:55.860 --> 00:10:57.780
+ou não, nesse caso aqui não teve
+
+111
+00:10:57.780 --> 00:10:58.620
+nenhuma alteração
+
+112
+00:10:58.620 --> 00:11:01.100
+a gente consegue estar criando alguns alertas
+
+113
+00:11:01.100 --> 00:11:03.780
+nesse momento aqui não tem nenhum, mas a gente pode estar criando
+
+114
+00:11:03.780 --> 00:11:12.600
+aqui uns alertas no alert manager alert manager daqui a ferramenta dele para isso é e tem algumas outras
+
+115
+00:11:12.600 --> 00:11:17.120
+é configurações que a gente pode estar fazendo então por exemplo quando a gente subiu lá com o
+
+116
+00:11:17.120 --> 00:11:22.800
+nosso arquivo é isso aqui basicamente é o a configuração que ele faz ele configurou global
+
+117
+00:11:22.800 --> 00:11:34.720
+ali não o intervalo do scrap o time out qualquer, qual que é o protocolo que ele vai estar utilizando, o pmetrix e o permission text, e aqui a nossa configuração do Kong, legal?
+
+118
+00:11:46.720 --> 00:11:55.120
+um pouco sobre isso mas no geral é isso daqui e por fim a gente vai estar vendo agora o nosso amigo grafana é o grafana ele vai estar exposto na porta é 3 mil
+
+119
+00:11:55.120 --> 00:12:07.980
+falou então a gente não entra aqui eu vou colocar é a senha que eu acho que eu coloquei admin e ele pede pra gente trocar
+
+120
+00:12:07.980 --> 00:12:10.140
+então tranquilo, eu vou colocar a mesma senha
+
+121
+00:12:10.140 --> 00:12:11.960
+que não tem problema
+
+122
+00:12:11.960 --> 00:12:13.280
+admin, admin
+
+123
+00:12:13.280 --> 00:12:17.840
+não quero lembrar essa senha
+
+124
+00:12:17.840 --> 00:12:19.740
+então basicamente esse aqui é o Grafana
+
+125
+00:12:19.740 --> 00:12:21.860
+a gente tem aqui o nosso perfil
+
+126
+00:12:21.860 --> 00:12:23.980
+basicamente como uma ferramenta qualquer
+
+127
+00:12:23.980 --> 00:12:25.940
+aqui algumas outras informações de blog dashboard a gente ainda não tem aqui o nosso perfil como uma ferramenta qualquer aqui há algumas
+
+128
+00:12:25.940 --> 00:12:30.500
+outras informações do blog é dashboard gente ainda não tem nenhum tanto se
+
+129
+00:12:30.500 --> 00:12:36.320
+explicar que a gente não consegue ver nada é ter uma questão dos alertas que
+
+130
+00:12:36.320 --> 00:12:49.120
+pode estar configurando aqui também e é bem legal que não a visão aqui é mais visual né com as coisinhas um pouco mais é destacadas
+
+131
+00:12:49.120 --> 00:12:55.180
+a gente consegue está criando isso também é aqui em conexões no data source
+
+132
+00:12:55.180 --> 00:13:10.980
+não sei porque ele não criou mas tudo bem adicionar na mão não tem problema aqui a gente vai ter que especificar o nosso endpoint para promifius 9090 porque promifius
+
+133
+00:13:10.980 --> 00:13:17.220
+e não localhost porque essa configuração é a conexão direto entre os contêineres dentro do
+
+134
+00:13:17.220 --> 00:13:26.440
+docker compose então preciso depois dar uma olhadinha e entender porque ele não pegou o nosso arquivo
+
+135
+00:13:26.440 --> 00:13:28.560
+isso aqui basicamente já basta
+
+136
+00:13:28.560 --> 00:13:31.240
+então ele aqui deu um sucesso na query
+
+137
+00:13:31.240 --> 00:13:33.120
+se a gente colocasse aqui
+
+138
+00:13:33.120 --> 00:13:35.120
+localhost
+
+139
+00:13:35.120 --> 00:13:36.340
+ele
+
+140
+00:13:36.340 --> 00:13:39.560
+daria um erro porque ele fala que não vai conseguir se conectar
+
+141
+00:13:39.560 --> 00:13:44.040
+com a nossa API então por isso que a gente coloca aqui o host
+
+142
+00:13:44.040 --> 00:13:47.680
+do container então a gente faz um save ele
+
+143
+00:13:47.680 --> 00:13:58.540
+vai testar depois a gente salva beleza acho que salvou é aí aqui a gente voltando para home vamos
+
+144
+00:13:58.540 --> 00:14:06.420
+aqui no data-service e tá aqui então qual que é o próximo passo né a gente tem uma visão gráfica mas enquanto que
+
+145
+00:14:06.420 --> 00:14:09.360
+a gente vai fazendo isso eu vou fazer o seguinte
+
+146
+00:14:09.360 --> 00:14:14.040
+a unipass terminal e lembra o script de performance que eu falei
+
+147
+00:14:14.040 --> 00:14:19.080
+eu vou executando ele vou deixar aqui rodando enquanto a gente configura o
+
+148
+00:14:19.080 --> 00:14:26.180
+nosso dashboard já pra gente pegar umas métricas e ficar mais fácil a gente não ficar esperando
+
+149
+00:14:26.180 --> 00:14:32.840
+muito tempo então basicamente que eu fiz foi rodar um k6 run script k6.js onde que ele vai
+
+150
+00:14:32.840 --> 00:14:38.540
+pegar aquela configuração que a gente fez né da quantidade de usuários então aqui ele já atingiu
+
+151
+00:14:38.540 --> 00:14:43.760
+o pico do usuários virtuais e aqui são as quantidades de aquisições que você está fazendo então perceba
+
+152
+00:14:43.760 --> 00:14:50.260
+que é bastante aquisição então eu coloquei aqui bem exageradamente pra gente conseguir ter métrica então já passou aqui do do
+
+153
+00:14:50.260 --> 00:14:59.620
+100 mil e quais expor nosso teste aqui perfeito então é voltando aqui no grafana a gente pode
+
+154
+00:14:59.620 --> 00:15:07.860
+construir aqui um dash e pra facilitar é tem um dest padrão oficial do próprio grafana que a gente consegue
+
+155
+00:15:07.860 --> 00:15:16.200
+utilizar então deixei aqui já também uma colinha é onde a gente consegue fazer aqui o importe desse
+
+156
+00:15:16.200 --> 00:15:26.060
+data desse dashboard vou descartar porque não quero criar um novo e basicamente a gente vai colar ele aqui eu vou
+
+157
+00:15:26.060 --> 00:15:36.880
+fazer um load você também pode colocar aqui o o o id o rl né da do dashboard que você quer é
+
+158
+00:15:36.880 --> 00:15:47.340
+inclusive acho que você é vamos até fazer um é uma demonstração né vamos pesquisar aqui pelo cong
+
+159
+00:15:48.840 --> 00:15:56.820
+nós estamos utilizando esse esse carinho a gente tem aqui a visão oficial tem
+
+160
+00:15:56.820 --> 00:16:07.280
+esse aqui do influx DB que você consegue também tá fazendo uso ele ele mostra aqui né, o total de request, as conexões, conexões aceitas,
+
+161
+00:16:07.280 --> 00:16:12.100
+as conexões capturadas, o que tá ativo, o que tá lendo, o que tá esperando, o que
+
+162
+00:16:12.100 --> 00:16:18.180
+tá sendo escrito nas conexões e algumas outras informações né, então aqui a colégio
+
+163
+00:16:18.180 --> 00:16:23.440
+config você precisa fazer, o endereço do cong que ele acaba pegando ali do status
+
+164
+00:16:23.440 --> 00:16:27.880
+e assim por diante é isso aqui um pouco mais detalhado
+
+165
+00:16:27.880 --> 00:16:33.400
+não tem uma conclusão um dia diferente então aqui tem até a visão dos toques consumido o
+
+166
+00:16:33.400 --> 00:16:39.200
+custo por requisição então isso aqui é bacana quando está falando de finops então tá mostrando
+
+167
+00:16:39.200 --> 00:16:48.700
+aí o quanto ali tá sendo armazenado num disco, o que está sendo recuperado, o que não está no cache,
+
+168
+00:16:49.520 --> 00:16:59.460
+o que a gente tem aqui do Reds, o do VectorDB, a parte ali de AI, então a gente tem ali o Azure, o Core,
+
+169
+00:16:59.460 --> 00:17:07.680
+o OpenAI, o Mistral, entre outras outras assim como os percentilhos e aqui embaixo ele tem
+
+170
+00:17:07.680 --> 00:17:14.640
+as opções do mente que é estudo de nex é mas por enquanto a gente não vai estar
+
+171
+00:17:14.640 --> 00:17:19.500
+fazendo uso disso mas daqui caso você quer experimentar você pode fazer o
+
+172
+00:17:19.500 --> 00:17:31.240
+download do que vou você passa o aid através da url bacana então é vamos seguir aqui eu colei já então vou
+
+173
+00:17:31.240 --> 00:17:37.580
+download vou manter o mesmo nome aqui eu tenho que ser um data source no caso se não permitiu
+
+174
+00:17:37.580 --> 00:17:47.440
+que a gente criou não quero mudar o id acho que isso aí tá bom não vai ter conflito com nenhum e aqui quando a gente começar a olhar
+
+175
+00:17:47.440 --> 00:17:53.020
+ele ainda não vai ter métricas porque ele não começou a fazer a coleta mas a gente consegue
+
+176
+00:17:53.020 --> 00:18:06.200
+ter é o mínimo ali por exemplo do do cong então a gente tem aqui os loc, o rate limit, os secrets, as métricas do Prometheus,
+
+177
+00:18:07.200 --> 00:18:10.500
+o quanto que ele está compartilhando de memória no uso do nó.
+
+178
+00:18:12.360 --> 00:18:16.860
+A gente não tem aqui nada de upstream ainda, mas aqui o total de conexões que a gente tem,
+
+179
+00:18:16.960 --> 00:18:20.220
+o que foi capturada e as que foram aceitas.
+
+180
+00:18:20.220 --> 00:18:27.980
+E aqui naquela mesma visão do que está ativo que está sendo lido escrito e em espera legal
+
+181
+00:18:27.980 --> 00:18:35.000
+tom é eu achei que acabar gerando algumas métricas mas tudo bem vamos gerar aqui de novo e vamos
+
+182
+00:18:35.000 --> 00:18:48.940
+deixar que a nossa aplicação rodando o teste de performance eu vou colocar aqui os últimos cinco minutos para ficar um tempinho é menor aqui no vou colocar
+
+183
+00:18:48.940 --> 00:18:58.360
+com mim só pra simplificar e logo logo deve surgir é métrica a gente pode até fazer uma
+
+184
+00:18:58.360 --> 00:19:09.380
+validação é aqui por exemplo se eu quiser ver qual que é a a qual ele está utilizando eu posso ver aqui
+
+185
+00:19:09.380 --> 00:19:31.880
+em edith eu posso estar copiando essa métrica e também não aqui e em vez de instantes porque que existe aqui a gente está colocando o cong 8100 e executando esse cara ainda não gerou
+
+186
+00:19:40.400 --> 00:19:46.120
+deixou da onde os cartich tinha não voltar aqui nosso painel
+
+187
+00:19:49.100 --> 00:19:57.840
+então perceba que já teve um pico de aumento da nossa do uso de memória
+
+188
+00:19:58.380 --> 00:20:07.980
+as conexões já tem aumentado bastante aqui né praticamente dobrou e esperar que ele
+
+189
+00:20:07.980 --> 00:20:14.060
+gere um pouquinho aqui de métrica para a gente poder tá fazendo a validação
+
+190
+00:20:14.060 --> 00:20:28.360
+estranho era pra ele já ter gerado deixa eu fazer um teste aqui só com o nosso...
+
+191
+00:20:30.460 --> 00:20:31.580
+Ah, eu esqueci de um ponto.
+
+192
+00:20:33.040 --> 00:20:33.900
+Desatento meu, gente, desculpa.
+
+193
+00:20:36.440 --> 00:20:37.960
+A gente precisa estar fazendo a instalação do plugin aqui de forma global do Promifios.
+
+194
+00:20:38.360 --> 00:20:40.120
+Acabei esquecendo desse pequeno detalhe.
+
+195
+00:20:40.720 --> 00:20:42.640
+Então, como ele também é um item open source,
+
+196
+00:20:43.440 --> 00:20:45.260
+a gente vem aqui e faz um enable
+
+197
+00:20:45.260 --> 00:20:47.520
+basicamente não precisa mexer em nada
+
+198
+00:20:47.520 --> 00:20:49.080
+porque a gente precisa só estar habilitando
+
+199
+00:20:49.080 --> 00:20:52.360
+essas aqui
+
+200
+00:20:52.360 --> 00:20:55.040
+as métricas de banda, latência
+
+201
+00:20:55.040 --> 00:20:57.120
+por consumidores, a gente pode estar criando
+
+202
+00:20:57.120 --> 00:20:58.960
+consumidores, status code, upstream
+
+203
+00:20:58.960 --> 00:21:00.200
+vou estar habilitando todas
+
+204
+00:21:00.200 --> 00:21:03.440
+e com isso aqui já vai estar funcionando
+
+205
+00:21:03.440 --> 00:21:08.160
+então acabei esquecendo peço desculpa mas vamos
+
+206
+00:21:08.160 --> 00:21:12.660
+rodar aqui de novo o nosso teste enquanto ele vai estar ligeiramente mas a gente conseguiu
+
+207
+00:21:12.660 --> 00:21:19.260
+pelo menos validar aqui um momento considerável na dia das conexões que ele acabou recebendo
+
+208
+00:21:22.860 --> 00:21:29.600
+e se a gente for deu um refresh aqui agora a gente já consegue está visualizando então aqui no no
+
+209
+00:21:29.600 --> 00:21:37.640
+cong http request total que a gente recebeu ele foi com 200 é o código 200 é o o o o o
+
+210
+00:21:37.640 --> 00:21:50.140
+a porta aqui do nosso instância né total de aquisições e está começando já a plotar aqui as métricas no nosso grafana
+
+211
+00:21:50.140 --> 00:21:53.400
+então vou deixar ele rodando mais um pouquinho
+
+212
+00:21:53.400 --> 00:22:01.000
+eu vou esperar ele terminar de fazer esse teste e vou incluir mais um
+
+213
+00:22:01.000 --> 00:22:08.880
+para ele não encontrar a URL e gerar um erro ali 1404 a gente também
+
+214
+00:22:08.880 --> 00:22:15.800
+está tendo essa visão que o dano e script a 6
+
+215
+00:22:24.780 --> 00:22:30.420
+Vamos estar aqui colocando mais um J.
+
+216
+00:22:33.880 --> 00:22:37.860
+E vamos colocar aqui que tem que ser um 404.
+
+217
+00:22:38.380 --> 00:22:38.700
+Certo?
+
+218
+00:22:40.680 --> 00:22:41.580
+E aí vamos estar rodando o nosso script.
+
+219
+00:22:46.340 --> 00:22:55.040
+Então ele vai estar rodando de novo essa interação, ele não vai achar essa URL e aí a gente consegue estar vendo a projeção dessa métrica aqui conforme a execução. Então aqui a gente tem
+
+220
+00:22:55.040 --> 00:23:07.300
+o 200, olhando ali a request por segundo, o nosso RPS. Então perceba aqui que ele mostra, inclusive ele já começou até a apresentar aqui o nosso 404,
+
+221
+00:23:07.940 --> 00:23:11.180
+tão legal que a gente consegue acompanhar até mesmo em tempo real.
+
+222
+00:23:11.580 --> 00:23:20.780
+Então ele teve um aumento considerável, chegou aqui no seu pico de 3.053 requisições por segundo,
+
+223
+00:23:21.720 --> 00:23:29.760
+começou a cair e por fim ele começou a apresentar o 404, tanto do nosso serviço
+
+224
+00:23:29.760 --> 00:23:33.240
+quanto a gente olhando por rota.
+
+225
+00:23:33.240 --> 00:23:35.400
+Então legal que a gente consegue ter essa visão.
+
+226
+00:23:35.400 --> 00:23:47.140
+E assim como as demais, a gente pode estar fazendo ali uma configuração por times nem os serviços que a gente vai configurando
+
+227
+00:23:47.140 --> 00:23:54.580
+a largura de banda que está sendo consumida então o máximo aqui é por exemplo ele teve um tráfego de
+
+228
+00:23:54.580 --> 00:24:07.080
+3.71 é megabytes o igreja é por serviço rot, é o tamanho que tá sendo ali consumido, então perceba aqui que foi bastante.
+
+229
+00:24:07.740 --> 00:24:18.060
+O Wiggers, né, que tá entrando, então como basicamente a gente tá fazendo uma chamada via path, não tem tanta itens a serem requisitados.
+
+230
+00:24:18.520 --> 00:24:26.040
+E aqui é a parte da VM, né, do que ele tá executando, como a gente comentou aqui, quais são os seus serviços,
+
+231
+00:24:26.160 --> 00:24:27.680
+que ele vai estar rodando as threads.
+
+232
+00:24:29.160 --> 00:24:30.160
+Não sei porque ele não
+
+233
+00:24:30.160 --> 00:24:30.920
+pegou aqui o healthy.
+
+234
+00:24:32.260 --> 00:24:34.100
+E aqui o nosso aumento
+
+235
+00:24:34.100 --> 00:24:36.080
+das requisições. Então perceba que ele já chegou
+
+236
+00:24:36.080 --> 00:24:38.440
+aqui na casa do
+
+237
+00:24:38.440 --> 00:24:40.180
+milhão e o total de conexões
+
+238
+00:24:40.180 --> 00:24:42.140
+e quadruplicou do
+
+239
+00:24:42.140 --> 00:24:42.860
+número inicial.
+
+240
+00:24:44.000 --> 00:24:46.160
+Show de bola? Então, para essa aula é isso.
+
+241
+00:24:46.460 --> 00:24:50.580
+É a apresentação de como você pode estar fazendo o uso do Kong,
+
+242
+00:24:50.580 --> 00:24:55.420
+o Prometheus e o Grafana para estar fazendo essa plotagem dessas métricas
+
+243
+00:24:55.420 --> 00:25:01.700
+através de dashboards e você ter uma visão mais clara da sua plataforma
+
+244
+00:25:01.700 --> 00:25:04.420
+que vai te ajudar não só em troubleshoot,
+
+245
+00:25:04.940 --> 00:25:07.140
+mas como também entender o comportamento
+
+246
+00:25:07.140 --> 00:25:19.280
+e se vai fazer sentido você fazer um autoscaling, você fazer um resize ou até mesmo ter ali a certeza que vai estar aguentando a volumetria esperada.
+
+247
+00:25:19.280 --> 00:25:24.680
+Então isso aqui que a gente fez é basicamente um cenário real.
+
+248
+00:25:24.660 --> 00:25:24.880
+Isso aqui que a gente fez é basicamente um cenário real.
+
+249
+00:25:28.720 --> 00:25:29.860
+A gente aplica teste de performance nas nossas aplicações,
+
+250
+00:25:34.420 --> 00:25:35.420
+normalmente no ambiente controlado, raras as exceções em ambiente produtivo,
+
+251
+00:25:41.500 --> 00:25:49.360
+e a gente consegue acompanhar através dessas ferramentas como o Grafano e o Promifels para a gente entender se a nossa aplicação está resiliente e suportando o nosso tráfego.
+
+252
+00:25:50.260 --> 00:25:56.120
+Show de bola? Espero que você tenha gostado dessa aula e que você tenha aproveitado e tenha aprendido algo novo
+
+253
+00:25:56.120 --> 00:26:02.620
+e que faça um bom uso dessas informações. Um forte abraço e até a próxima aula.
+

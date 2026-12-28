@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:02.140
+Bom pessoal, vamos lá.
+
+2
+00:00:03.080 --> 00:00:06.340
+Antes da gente abrir o terminal,
+
+3
+00:00:06.520 --> 00:00:10.900
+entender um pouco mais da arquitetura do Postgres, MVCC,
+
+4
+00:00:11.220 --> 00:00:17.840
+como ele funciona, a gente precisa fazer uma aula,
+
+5
+00:00:17.900 --> 00:00:21.820
+uma pré-aula, vamos dizer assim, para
+
+6
+00:00:22.340 --> 00:00:28.060
+nivelar aqui um pouco de histórico, filosofia do Postgres.
+
+7
+00:00:28.750 --> 00:00:32.030
+Alguns conceitos básicos, tipos básicos,
+
+8
+00:00:32.110 --> 00:00:38.790
+só pra gente não sair falando sobre algumas especificidades
+
+9
+00:00:38.790 --> 00:00:44.390
+da ferramenta sem entender de onde tudo isso veio, certo?
+
+10
+00:00:45.380 --> 00:00:51.090
+Então, acho que é legal a gente falar por que o Postgres,
+
+11
+00:00:51.190 --> 00:00:52.430
+né? Bom...
+
+12
+00:00:55.240 --> 00:00:58.300
+Muitas vezes o desenvolvedor escolhe o banco de dados
+
+13
+00:00:58.300 --> 00:01:01.320
+porque é o framework configurado por padrão,
+
+14
+00:01:01.440 --> 00:01:02.460
+vamos dizer assim.
+
+15
+00:01:03.320 --> 00:01:04.760
+Isso não é legal.
+
+16
+00:01:04.920 --> 00:01:08.140
+É importante a gente escolher a ferramenta e entender
+
+17
+00:01:08.140 --> 00:01:11.880
+por que a gente está escolhendo aquela ferramenta.
+
+18
+00:01:13.160 --> 00:01:19.500
+Então, como eu falei, eu quero falar aqui um pouco mais de onde o Postgres veio,
+
+19
+00:01:19.800 --> 00:01:23.260
+porque também como ele funciona.
+
+20
+00:01:23.980 --> 00:01:29.640
+Em alguns cenários mais básicos, pra você escolher isso de maneira consciente, tá?
+
+21
+00:01:30.190 --> 00:01:32.890
+Bom, vamos começar aqui com um pouco de história então.
+
+22
+00:01:34.130 --> 00:01:36.170
+De onde veio o Postgres SQL?
+
+23
+00:01:36.770 --> 00:01:42.290
+Ele não nasceu ontem, né? Ele não é uma ferramenta que começou recente,
+
+24
+00:01:42.290 --> 00:01:44.730
+de uma startup, de garagem.
+
+25
+00:01:45.170 --> 00:01:49.990
+Ele tem uma base acadêmica profunda, assim, profunda.
+
+26
+00:01:52.230 --> 00:01:55.470
+Os estudos do Postgres começaram nos anos 70 com o Michael...
+
+27
+00:01:55.470 --> 00:01:59.470
+Desculpa, não é Michael. É Michael Stonebraker.
+
+28
+00:02:01.030 --> 00:02:05.210
+Michael Stonebraker. Na Universidade de Berkeley, na Califórnia.
+
+29
+00:02:05.810 --> 00:02:08.430
+Vamos pôr uma fotinho do Michael aqui.
+
+30
+00:02:09.580 --> 00:02:13.340
+Aqui, ó. Nosso amigo Michael Stonebraker.
+
+31
+00:02:13.700 --> 00:02:17.120
+Ele foi o cara que começou a estudar isso nos anos 70,
+
+32
+00:02:17.380 --> 00:02:22.340
+né? Ele criou um banco de dados chamado Ingress. Certo?
+
+33
+00:02:22.860 --> 00:02:25.260
+E aí, na continuidade do estudo dele,
+
+34
+00:02:25.860 --> 00:02:30.760
+nos anos 80, ele pensou assim, pô,
+
+35
+00:02:30.780 --> 00:02:34.860
+como que ele consegue evoluir isso, deixar melhor, focado em tipos complexos,
+
+36
+00:02:34.860 --> 00:02:40.390
+regras rigorosas, estruturar mais o Ingress que ele tinha criado.
+
+37
+00:02:40.450 --> 00:02:44.590
+E aí, surgiu um projeto que é o Post Ingress.
+
+38
+00:02:45.340 --> 00:02:48.120
+Então, que acabou virando Post Ingress, né?
+
+39
+00:02:49.170 --> 00:02:54.850
+Nos anos 90, o Postgres assumiu a linguagem SQL e aí,
+
+40
+00:02:54.870 --> 00:03:00.550
+de fato, virou Postgres SQL, que a gente conhece hoje. Certo?
+
+41
+00:03:01.730 --> 00:03:07.150
+Então, assim, o que é legal de entender que é um estudo de 40 anos,
+
+42
+00:03:07.250 --> 00:03:08.950
+mais até, é
+
+43
+00:03:09.550 --> 00:03:10.650
+que o Postgres, como eu falei,
+
+44
+00:03:10.710 --> 00:03:15.110
+não é uma startup que começou agora e pode desaparecer do nada.
+
+45
+00:03:16.090 --> 00:03:19.050
+Ele é algo que está sendo...
+
+46
+00:03:20.080 --> 00:03:24.280
+construído com redundância, engenharia, foco em segurança.
+
+47
+00:03:25.020 --> 00:03:29.880
+Ele foi feito não para quebrar rápido, como a gente fala,
+
+48
+00:03:30.020 --> 00:03:33.820
+você age e quebra rápido. Pelo contrário, ele é feito,
+
+49
+00:03:33.900 --> 00:03:36.660
+foi pensado para que o dado que está dentro dele,
+
+50
+00:03:36.760 --> 00:03:41.520
+sob hipótese alguma, seja perdido ou corrompido.
+
+51
+00:03:42.080 --> 00:03:48.660
+Então, o foco principal dele, nesses anos de estudo, é isso.
+
+52
+00:03:49.640 --> 00:03:53.500
+Então vamos falar um pouquinho aqui sobre a continuidade da filosofia do Postgres,
+
+53
+00:03:53.640 --> 00:03:55.640
+o fato dele ser open source.
+
+54
+00:03:56.700 --> 00:03:59.520
+Hoje a gente tem muitos bancos bons no mercado,
+
+55
+00:03:59.760 --> 00:04:02.940
+a gente não pode falar que ele é o único banco de dados, não é, tem muitos.
+
+56
+00:04:03.280 --> 00:04:10.020
+Mas vamos pegar aqui um banco de dados que acho que muita gente usa,
+
+57
+00:04:10.120 --> 00:04:12.540
+é bem popular, que é o MySQL.
+
+58
+00:04:13.460 --> 00:04:20.440
+Ele também tinha essa semelhança, mas ele foi comprado... por uma empresa,
+
+59
+00:04:20.580 --> 00:04:22.820
+depois são compradas pela Oracle, se eu não me engano.
+
+60
+00:04:23.410 --> 00:04:28.800
+E essa mudança de direção acaba
+
+61
+00:04:28.800 --> 00:04:33.160
+trazendo receio às pessoas que estão utilizando, um certo medo,
+
+62
+00:04:33.340 --> 00:04:38.360
+instabilidade. E outras ferramentas são criadas para suprir esse desconforto,
+
+63
+00:04:38.360 --> 00:04:39.780
+como o MariaDB, por exemplo.
+
+64
+00:04:42.350 --> 00:04:46.650
+Ou, por exemplo, vamos pegar outros bancos aqui, NoSQL, que mudaram de licença.
+
+65
+00:04:48.740 --> 00:04:52.360
+pra impedir provedores de nuvem de usá -la, né? Então,
+
+66
+00:04:52.440 --> 00:04:57.940
+acabou deixando de ser open source. O Postgre é diferente, por quê?
+
+67
+00:04:58.020 --> 00:05:03.940
+Ele é mantido por um grupo global descentralizado, que é o PGDG,
+
+68
+00:05:04.000 --> 00:05:07.440
+se eu não me engano, que é o Postgre Global Development Group.
+
+69
+00:05:08.230 --> 00:05:12.310
+Essa comunidade centralizada, nenhuma empresa é dona dela, né?
+
+70
+00:05:12.910 --> 00:05:16.120
+Então... ele possui uma licença extremamente permissiva.
+
+71
+00:05:16.240 --> 00:05:18.200
+Você pode criar um produto em cima dele,
+
+72
+00:05:18.420 --> 00:05:25.020
+você pode vender o produto
+
+73
+00:05:25.020 --> 00:05:26.040
+que você criou em cima dele.
+
+74
+00:05:26.200 --> 00:05:28.860
+E é por isso que algumas empresas gigantes
+
+75
+00:05:28.860 --> 00:05:33.360
+utilizam o Postgres como motor nas suas ferramentas.
+
+76
+00:05:33.360 --> 00:05:37.880
+Como, por exemplo, o Aurora na AWS, o Alain de Bino na GCP.
+
+77
+00:05:38.650 --> 00:05:43.190
+Então eles usam isso por saber da robustez,
+
+78
+00:05:43.230 --> 00:05:46.710
+da qualidade e da questão da licença.
+
+79
+00:05:47.030 --> 00:05:51.290
+É o banco de dados da internet livre, né? Vamos dizer assim.
+
+80
+00:05:53.190 --> 00:05:58.730
+E aí vamos fazer aqui mais uma comparação com
+
+81
+00:05:59.980 --> 00:06:03.950
+outros bancos aqui, principalmente o MySQL, né?
+
+82
+00:06:04.190 --> 00:06:09.050
+É um debate bem comum até, né? Postgres ou MySQL, né?
+
+83
+00:06:11.180 --> 00:06:14.960
+Antigamente, assim, vamos dizer, nos anos 2000, metade dos anos 2000,
+
+84
+00:06:15.140 --> 00:06:20.380
+o MySQL era o banco mais popular, assim,
+
+85
+00:06:20.440 --> 00:06:22.520
+ele era o mais utilizado pra web.
+
+86
+00:06:23.510 --> 00:06:28.550
+Ele era focado, ele é, né, focado em leituras ultra rápidas.
+
+87
+00:06:29.250 --> 00:06:35.190
+Mas ele sacrifica uma coisa por isso, né, ele sacrifica a integridade.
+
+88
+00:06:36.050 --> 00:06:37.590
+Lá no Kubernetes, por exemplo,
+
+89
+00:06:37.750 --> 00:06:40.870
+o MySQL não tinha nem chaves estrangeiras habilitadas.
+
+90
+00:06:41.770 --> 00:06:48.490
+Então, o Postgres tomou o caminho inverso. A filosofia do Postgres sempre foi assim.
+
+91
+00:06:49.580 --> 00:06:52.360
+A corretude é o mais importante.
+
+92
+00:06:52.780 --> 00:06:56.940
+Se você manda o Postgres salvar uma string, ele verifica.
+
+93
+00:06:57.100 --> 00:07:00.120
+Se você manda ele salvar uma data, ele valida.
+
+94
+00:07:00.220 --> 00:07:03.760
+Ele prefere gastar esses milissegundos de processamento.
+
+95
+00:07:04.620 --> 00:07:07.340
+do que salvar um dado inconsistente no seu sistema.
+
+96
+00:07:08.540 --> 00:07:11.340
+E hoje em dia, com hardware cada vez mais modernos,
+
+97
+00:07:11.340 --> 00:07:15.920
+o Postgres superou até, ou até empatou,
+
+98
+00:07:15.940 --> 00:07:19.100
+superou em performance muitos cenários de alta concorrência,
+
+99
+00:07:19.180 --> 00:07:23.960
+oferecendo o melhor dos dois mundos. Então, tanto a velocidade quanto
+
+100
+00:07:24.500 --> 00:07:25.740
+a
+
+101
+00:07:26.320 --> 00:07:28.480
+Corretude.
+
+102
+00:07:29.320 --> 00:07:32.940
+Tem que contar outras questões, ele possui uma extensibilidade muito maior,
+
+103
+00:07:33.200 --> 00:07:36.800
+com extensões e tipos customizados.
+
+104
+00:07:38.100 --> 00:07:41.620
+Ele pode ser tratado até como um framework de dados,
+
+105
+00:07:41.800 --> 00:07:44.040
+por exemplo, essa questão da extensibilidade.
+
+106
+00:07:45.460 --> 00:07:48.900
+Você precisa salvar mapa e calcular distância, vamos lá, Uber.
+
+107
+00:07:49.730 --> 00:07:51.970
+Você não precisa ter um banco específico para isso,
+
+108
+00:07:52.010 --> 00:07:56.650
+existe uma extensão que é o PostGIS, que faz isso.
+
+109
+00:07:57.230 --> 00:08:02.470
+Você precisa buscar textos no banco ignorando acentuação.
+
+110
+00:08:02.630 --> 00:08:04.430
+Igual o Elasticsearch faz.
+
+111
+00:08:05.010 --> 00:08:07.370
+Ele tem uma extensão que é o Full Text Search.
+
+112
+00:08:09.170 --> 00:08:11.830
+Sei lá. A gente tá na era da IA agora.
+
+113
+00:08:12.570 --> 00:08:16.850
+Ele tem uma extensão que é o PgVector, que faz busca semântica nativa.
+
+114
+00:08:17.010 --> 00:08:20.970
+Então assim, ele tem uma extensibilidade enorme, enorme, enorme, enorme.
+
+115
+00:08:21.390 --> 00:08:26.710
+E com uma robustez empresarial comparável.
+
+116
+00:08:27.080 --> 00:08:28.640
+A Oracle ou o SQL Server,
+
+117
+00:08:28.700 --> 00:08:31.580
+por exemplo, que são ferramentas extremamente consolidadas no mercado.
+
+118
+00:08:32.220 --> 00:08:34.900
+Ah, significa que o Postgres deve ser utilizado para
+
+119
+00:08:34.900 --> 00:08:36.760
+tudo ou é a melhor ferramenta de todas?
+
+120
+00:08:36.880 --> 00:08:38.720
+Não necessariamente. Por exemplo,
+
+121
+00:08:38.740 --> 00:08:41.800
+se você tem um app muito simples, CMS, uma SQL atende.
+
+122
+00:08:42.000 --> 00:08:48.900
+Mas para sistemas críticos em que a integridade dos dados tem impacto
+
+123
+00:08:49.420 --> 00:08:55.980
+relevante no seu negócio, usar uma ferramenta mais robusta que garante isso é...
+
+124
+00:08:56.690 --> 00:08:58.810
+é importante, certo?
+
+125
+00:08:59.960 --> 00:09:04.620
+Então é o seguinte, a gente vai fechar essa primeira parte do nivelamento aqui,
+
+126
+00:09:04.720 --> 00:09:07.260
+eu acho que ficou claro de onde o Postgres veio,
+
+127
+00:09:07.360 --> 00:09:09.060
+qual é a filosofia que ele adota,
+
+128
+00:09:09.380 --> 00:09:13.060
+quais alguns benefícios que ele tem perante outros bancos de dados,
+
+129
+00:09:13.260 --> 00:09:17.260
+e no próximo vídeo aqui, ainda no módulo de nivelamento,
+
+130
+00:09:17.560 --> 00:09:20.420
+a gente vai falar um pouco dos tipos de dados,
+
+131
+00:09:20.560 --> 00:09:24.980
+para a gente entender os tipos de dados básicos que o Postgres tem.
+
+132
+00:09:25.450 --> 00:09:28.810
+E como eles funcionam. Certo? Até o próximo vídeo.
+

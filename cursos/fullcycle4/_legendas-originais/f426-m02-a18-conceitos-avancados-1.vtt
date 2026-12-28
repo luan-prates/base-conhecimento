@@ -1,0 +1,890 @@
+WEBVTT
+
+1
+00:00:00.530 --> 00:00:04.730
+Bom pessoal, agora que a gente passou por todo o curso introdutório,
+
+2
+00:00:04.750 --> 00:00:10.210
+entendeu legal aqui alguns conceitos, algumas ferramentas,
+
+3
+00:00:10.210 --> 00:00:16.760
+algumas funcionalidades do Postgres, vamos fazer aqui um gostinho,
+
+4
+00:00:16.780 --> 00:00:21.000
+vamos passar um pouquinho sobre alguns conceitos
+
+5
+00:00:21.000 --> 00:00:23.060
+mais avançados de forma prática aqui.
+
+6
+00:00:23.500 --> 00:00:29.530
+Eu acho que é legal só para vocês verem o potencial da ferramenta. E aí, claro,
+
+7
+00:00:29.770 --> 00:00:33.070
+evoluírem e buscarem outros...
+
+8
+00:00:33.070 --> 00:00:37.670
+Evoluir o curso aqui e buscarem mais conhecimento do assunto, certo?
+
+9
+00:00:38.580 --> 00:00:44.540
+Então, vamos lá. A gente já entendeu como funciona o MVCC, índices, tipos.
+
+10
+00:00:45.730 --> 00:00:48.890
+Vamos levar o nível aqui do SQL mesmo, né?
+
+11
+00:00:49.930 --> 00:00:52.990
+E vai ser tudo aqui no terminal, bem simples.
+
+12
+00:00:53.430 --> 00:00:55.610
+Só pra gente ter esse gostinho, como eu falei.
+
+13
+00:00:56.730 --> 00:01:04.310
+Acho que a primeira coisa que eu vou falar... É sobre o Common Table Expressions. Sabe,
+
+14
+00:01:04.970 --> 00:01:08.230
+geralmente quando a gente está desenvolvendo alguma coisa,
+
+15
+00:01:08.270 --> 00:01:10.490
+é mais fácil. O que é mais fácil?
+
+16
+00:01:10.530 --> 00:01:13.090
+A gente trazer os dados para a memória da nossa aplicação.
+
+17
+00:01:13.910 --> 00:01:17.290
+Certo? Seja em Node, Java, Python, tudo faz.
+
+18
+00:01:17.370 --> 00:01:19.750
+Você traz os dados todos para a memória da aplicação.
+
+19
+00:01:20.670 --> 00:01:24.010
+E aí você usa laços de repetição, como map,
+
+20
+00:01:24.330 --> 00:01:27.330
+filter e tudo mais, para organizar tudo o que você precisa.
+
+21
+00:01:27.890 --> 00:01:32.330
+Isso é muito fácil, porque você tá tudo em código, é mais fácil você trabalhar,
+
+22
+00:01:32.530 --> 00:01:33.890
+né? Essa é a sensação que a gente tem.
+
+23
+00:01:34.850 --> 00:01:40.450
+Mas isso é terrível pra performance, terrível. Isso fica muito lento.
+
+24
+00:01:41.250 --> 00:01:44.570
+O banco de dados é muito mais rápido pra fazer
+
+25
+00:01:44.570 --> 00:01:46.370
+cruzamento de dados do que a nossa aplicação.
+
+26
+00:01:46.570 --> 00:01:52.890
+Isso é um fato. Por isso que a gente usa esse Common Table Expressions, né? O CTE.
+
+27
+00:01:53.550 --> 00:01:55.550
+A sigla, né? CTE.
+
+28
+00:01:56.910 --> 00:01:59.150
+Então, sabe quando você tem que fazer um
+
+29
+00:01:59.150 --> 00:02:03.470
+filtro baseado no resultado de outro filtro?
+
+30
+00:02:04.310 --> 00:02:07.990
+É assim, né? O extinto é criar uma subquery, né?
+
+31
+00:02:08.030 --> 00:02:11.730
+Então você faz um select dentro do where de outro select.
+
+32
+00:02:13.040 --> 00:02:14.500
+Todo mundo já fez isso.
+
+33
+00:02:15.080 --> 00:02:17.780
+Quando a regra de negócio cresce, assim,
+
+34
+00:02:17.820 --> 00:02:22.220
+você vai ter um select dentro do where de outro select,
+
+35
+00:02:22.500 --> 00:02:26.380
+que tá dentro do where de outro, que tá dentro do where de outro.
+
+36
+00:02:27.580 --> 00:02:32.300
+Você tem lá quatro subqueries alinhadas, né? Primeiro fica impossível de ler esse
+
+37
+00:02:32.300 --> 00:02:38.080
+select, ele fica muito complicado de ler e de debugar, então nem se fala o
+
+38
+00:02:39.490 --> 00:02:44.870
+CTE, né? Como não tem word expression ou a
+
+39
+00:02:44.870 --> 00:02:48.010
+cláusula WITH — por exemplo, permite que você extraia
+
+40
+00:02:48.010 --> 00:02:50.950
+essas subqueries para o topo do seu script,
+
+41
+00:02:50.950 --> 00:02:56.880
+como se fossem variáveis temporárias. Vamos fazer aqui uma ação,
+
+42
+00:02:57.540 --> 00:02:58.780
+uma ação mais prática.
+
+43
+00:02:59.040 --> 00:03:02.280
+Demorou um pouquinho para escrever, mas acho que vai ficar melhor de entender, né?
+
+44
+00:03:02.440 --> 00:03:08.200
+Vamos criar uma tabela aqui, CREATE TABLE vendas, vai chamar a tabela.
+
+45
+00:03:08.640 --> 00:03:11.200
+Ela vai ter um id, que é um serial,
+
+46
+00:03:11.760 --> 00:03:16.560
+ela vai ter um vendedor,
+
+47
+00:03:18.020 --> 00:03:19.040
+id
+
+48
+00:03:19.590 --> 00:03:23.710
+do vendedor, que vai ser um int, ela
+
+49
+00:03:24.320 --> 00:03:29.930
+vai ter um valor, que é numeric. Certo, certo, vamos lá. Criar essa tabela.
+
+50
+00:03:30.710 --> 00:03:34.070
+Criada a tabela. Agora a gente insere.
+
+51
+00:03:34.710 --> 00:03:36.690
+Insere dados. Insert.
+
+52
+00:03:37.430 --> 00:03:38.850
+Vendas. Vou
+
+53
+00:03:40.730 --> 00:03:42.130
+pôr o ID do vendedor.
+
+54
+00:03:43.830 --> 00:03:45.210
+E vou pôr o valor.
+
+55
+00:03:46.420 --> 00:03:48.860
+Certo? Certo. E os valores serão.
+
+56
+00:03:50.170 --> 00:03:56.690
+O ID do vendedor é 1. E o valor é 500. Opa. 9 não dá. 1 e 500.
+
+57
+00:03:58.060 --> 00:03:59.680
+Vamos colocar mais um aqui.
+
+58
+00:04:00.360 --> 00:04:02.020
+1 e 800.
+
+59
+00:04:03.330 --> 00:04:07.050
+E eu vou colocar agora outro vendedor. Vendedor dois vendeu
+
+60
+00:04:07.050 --> 00:04:10.190
+sim, e o vendedor três
+
+61
+00:04:10.190 --> 00:04:15.530
+vendeu dois mil. Beleza, beleza.
+
+62
+00:04:16.620 --> 00:04:22.780
+Estão lá quatro linhas inseridas na nossa tabela de vendas, certo?
+
+63
+00:04:22.780 --> 00:04:26.440
+Onde que dá uma tabela com o vendedor, valor e
+
+64
+00:04:26.440 --> 00:04:29.560
+seria o quê? Quatro linhas, não. Vendeu um, vendeu 500, depois em
+
+65
+00:04:29.560 --> 00:04:33.440
+800. O vendedor dois vendeu, o vendedor três vendeu
+
+66
+00:04:34.110 --> 00:04:38.750
+2000. Agora eu quero saber quais
+
+67
+00:04:40.000 --> 00:04:44.460
+vendedores venderam acima da média. Vamos fazer com
+
+68
+00:04:44.460 --> 00:04:47.800
+subquery primeiro, pra vocês entenderem. Vai ficar meio
+
+69
+00:04:47.800 --> 00:04:50.460
+bagunçado, mas vamos lá. Vamos fazer o SELECT
+
+70
+00:04:50.460 --> 00:04:57.140
+no div vendedor id, opa, vendedor id, que
+
+71
+00:04:58.550 --> 00:04:59.830
+é, e
+
+72
+00:05:00.370 --> 00:05:03.370
+a soma do valor da
+
+73
+00:05:04.200 --> 00:05:07.500
+tabela vendas, certo? Então, eu quero pegar
+
+74
+00:05:08.530 --> 00:05:10.310
+o ID do vendedor. Está escrito errado, inclusive.
+
+75
+00:05:11.930 --> 00:05:16.710
+O ID do vendedor e a soma de valores da tabela vendas.
+
+76
+00:05:17.670 --> 00:05:19.210
+É isso? É isso.
+
+77
+00:05:20.150 --> 00:05:22.210
+E eu quero que seja agrupado.
+
+78
+00:05:24.150 --> 00:05:28.970
+Quero que seja agrupado pelo ID do vendedor. Que
+
+79
+00:05:31.920 --> 00:05:37.980
+tenha, ou seja,, a soma do valor maior.
+
+80
+00:05:40.410 --> 00:05:43.210
+Eu quero que a soma do valor seja maior do que
+
+81
+00:05:43.370 --> 00:05:47.300
+quero que seja maior que a média, né? Então, eu tenho que fazer aqui um SELECT
+
+82
+00:05:49.030 --> 00:05:52.500
+AVERAGE TOTAL,
+
+83
+00:05:53.970 --> 00:05:55.090
+PROM,
+
+84
+00:05:56.780 --> 00:05:59.520
+SELECT SUM
+
+85
+00:06:00.230 --> 00:06:01.270
+VALOR,
+
+86
+00:06:05.650 --> 00:06:08.330
+TOTAL PROM,
+
+87
+00:06:09.390 --> 00:06:12.400
+VENDAS GROUP BY
+
+88
+00:06:14.830 --> 00:06:20.500
+VENDEDOR. Vou fechar
+
+89
+00:06:21.620 --> 00:06:25.220
+aqui, fechar aqui.
+
+90
+00:06:26.160 --> 00:06:30.700
+Tá certo? Ficou horrível de ler, né? Vamos ser bem sinceros.
+
+91
+00:06:31.020 --> 00:06:37.000
+Então, eu quero os vendedores que venderam acima da média.
+
+92
+00:06:37.220 --> 00:06:39.840
+Então, eu quero a soma dos vendedores,
+
+93
+00:06:39.840 --> 00:06:46.280
+mas eu quero que eles agrupem por vendedores, tendo a soma como
+
+94
+00:06:48.270 --> 00:06:53.230
+uma média do valor total de vendedores. Nossa, ficou ruim de ler, mas tá aí.
+
+95
+00:06:53.770 --> 00:06:56.990
+O vendedor 3 vendeu acima da média aqui,
+
+96
+00:06:57.050 --> 00:07:00.910
+porque vendeu 2 mil, o vendedor 1 vendeu aqui 1.300.
+
+97
+00:07:04.010 --> 00:07:07.110
+Ele fez, mas ficou muito, muito confuso, né?
+
+98
+00:07:07.150 --> 00:07:11.970
+Vamos refatorar aqui usando uma CTE. Vamos usar aqui a cláusula WITH, né?
+
+99
+00:07:13.030 --> 00:07:17.230
+Vou fazer um corte aqui, mas vamos lá. Então, ficou muito ruim de ler, né?
+
+100
+00:07:18.390 --> 00:07:23.030
+Ficou ali... Mostrou os dois vendedores, mas muito ruim de ler.
+
+101
+00:07:23.210 --> 00:07:26.750
+Vamos tentar fazer com a cláusula WITH que eu comentei.
+
+102
+00:07:26.810 --> 00:07:30.760
+Então, se eu escrever aqui WITH vendas por
+
+103
+00:07:31.370 --> 00:07:34.030
+vendedor.
+
+104
+00:07:35.340 --> 00:07:37.880
+como SELECT
+
+105
+00:07:38.360 --> 00:07:43.400
+vendedor_id e
+
+106
+00:07:44.710 --> 00:07:47.930
+a soma do valor como
+
+107
+00:07:48.890 --> 00:07:53.050
+total da tabela
+
+108
+00:07:53.140 --> 00:07:57.620
+de vendas agrupado pelo vendedor.
+
+109
+00:07:58.950 --> 00:08:02.430
+Certo? Então, vendas por vendedor, certo?
+
+110
+00:08:02.450 --> 00:08:09.390
+Vendas por vendedor vai ser um SELECT do vendedor e a soma dos valores.
+
+111
+00:08:10.570 --> 00:08:14.630
+Como total da tabela de vendas agrupado pelo vendedor.
+
+112
+00:08:14.650 --> 00:08:16.990
+Beleza. Então, eu quero vendas do vendedor.
+
+113
+00:08:18.420 --> 00:08:25.000
+E aí, eu quero a média geral também. Então, a média geral será
+
+114
+00:08:26.210 --> 00:08:27.570
+SELECT.
+
+115
+00:08:29.070 --> 00:08:33.550
+SELECT. A média do total, que a gente definiu antes,
+
+116
+00:08:33.670 --> 00:08:35.350
+que o total é a soma dos valores.
+
+117
+00:08:36.360 --> 00:08:40.340
+Então, está aqui. A soma dos valores é o total.
+
+118
+00:08:40.880 --> 00:08:44.820
+Então, eu quero que a média geral seja uma SELECT que é a média do total,
+
+119
+00:08:45.380 --> 00:08:51.950
+como isso vai ser uma média, da tabela, da tabela não, né,
+
+120
+00:08:52.010 --> 00:08:55.970
+do meu SELECT anterior, da minha tabela vendas por vendedor.
+
+121
+00:08:56.920 --> 00:09:02.640
+Então, né, eu fiz, eu defini aqui que o vendas por vendedor tem isso, é
+
+122
+00:09:03.310 --> 00:09:05.530
+esse SELECT dos vendedores das somas,
+
+123
+00:09:05.550 --> 00:09:11.510
+então eu quero que a média geral pegue a média do total a partir desse SELECT aqui.
+
+124
+00:09:11.940 --> 00:09:14.000
+Certo? Então, vendas por vendedor.
+
+125
+00:09:14.970 --> 00:09:20.230
+E aí, como eu quero saber os vendedores que venderam acima da média,
+
+126
+00:09:20.490 --> 00:09:22.750
+eu tenho que fazer o meu SELECT aqui.
+
+127
+00:09:22.890 --> 00:09:27.730
+Então, SELECT * FROM vendas por
+
+128
+00:09:28.400 --> 00:09:31.760
+vendedor. É...
+
+129
+00:09:32.590 --> 00:09:35.590
+vendas por vendedor. Tá certo.
+
+130
+00:09:36.690 --> 00:09:39.170
+SELECT * FROM vendas por vendedor WHERE
+
+131
+00:09:39.170 --> 00:09:44.820
+o total seja maior do que o SELECT
+
+132
+00:09:46.430 --> 00:09:54.910
+média com média geral. Então, vamos lá.
+
+133
+00:09:56.340 --> 00:10:01.080
+Agora ficou mais fácil de ler. Primeiro, eu calculo as vendas. Então, eu pego aqui,
+
+134
+00:10:01.140 --> 00:10:04.060
+vendas por vendedor. Qual é o cálculo, quantas vendas por vendedor.
+
+135
+00:10:04.760 --> 00:10:10.200
+Depois, eu calculo a média. A média é a média do total das vendas dos vendedores.
+
+136
+00:10:10.340 --> 00:10:12.080
+E aí, sim, eu cruzo as informações.
+
+137
+00:10:12.440 --> 00:10:14.260
+Ficou bem mais fácil de ler do que o SELECT anterior.
+
+138
+00:10:14.600 --> 00:10:19.960
+E o resultado está aí exatamente igual. Só que de um jeito muito mais...
+
+139
+00:10:20.520 --> 00:10:23.380
+fácil de ler na minha visão.
+
+140
+00:10:25.400 --> 00:10:29.780
+O Postgres, ele entende e ele otimiza essa consulta perfeitamente.
+
+141
+00:10:30.000 --> 00:10:32.920
+Então, por isso que fica mais fácil de ler,
+
+142
+00:10:32.940 --> 00:10:36.380
+mais fácil de escrever e a performance é melhor até
+
+143
+00:10:36.380 --> 00:10:41.600
+do que aquele SELECT com subquery dentro de subquery que eu falei.
+
+144
+00:10:43.220 --> 00:10:49.410
+Vamos fazer um outro exemplo aqui falando de hierarquias.
+
+145
+00:10:49.930 --> 00:10:52.110
+Vamos lá, você tem uma tabela
+
+146
+00:10:52.620 --> 00:10:53.620
+de categoria.
+
+147
+00:10:55.020 --> 00:11:00.160
+Onde a categoria tem uma categoria pai. Um ID de categoria pai.
+
+148
+00:11:00.300 --> 00:11:04.560
+Como que você monta essa árvore completa?
+
+149
+00:11:05.100 --> 00:11:08.580
+No backend. Geralmente, você pega e faz um loop infernal,
+
+150
+00:11:08.640 --> 00:11:11.680
+que consulta o banco. Sei lá. N vezes.
+
+151
+00:11:12.360 --> 00:11:15.820
+Até você conseguir montar essa hierarquia completa.
+
+152
+00:11:16.400 --> 00:11:20.180
+No Postgres. Usando aqui CT. A gente tem o.
+
+153
+00:11:21.760 --> 00:11:26.460
+parente aqui da cláusula with, que é o with recursive. Então,
+
+154
+00:11:27.300 --> 00:11:29.960
+vamos fazer um exemplo aqui. Eu criei uma tabela.
+
+155
+00:11:29.980 --> 00:11:33.620
+Eu vou criar de novo com vocês para ficar mais fácil de ver.
+
+156
+00:11:34.250 --> 00:11:36.510
+Então, a tabela de funcionários que eu criei aqui.
+
+157
+00:11:37.850 --> 00:11:40.230
+Funcionários. Vamos criar de novo.
+
+158
+00:11:40.900 --> 00:11:43.160
+Vamos criar a tabela de funcionários.
+
+159
+00:11:45.160 --> 00:11:46.960
+Funcionários. Create table funcionários.
+
+160
+00:11:48.090 --> 00:11:51.470
+Ela vai ter... O id que é um serial, opa,
+
+161
+00:11:51.470 --> 00:11:54.910
+não sei o nome, id serial, ela vai ter um nome,
+
+162
+00:11:55.030 --> 00:12:00.470
+que é um text, e ela vai ter aqui o chefe id, o id do chefe que é o int.
+
+163
+00:12:01.070 --> 00:12:02.690
+Bom, é o que eu falei,
+
+164
+00:12:02.850 --> 00:12:07.890
+você tem uma categoria e um id pai, né, então a categoria aqui,
+
+165
+00:12:07.910 --> 00:12:09.490
+você tem o id do funcionário e tem o
+
+166
+00:12:09.490 --> 00:12:13.170
+id do funcionário que é chefe desse funcionário, né,
+
+167
+00:12:13.190 --> 00:12:15.250
+então id pai. Então como que você monta isso?
+
+168
+00:12:15.390 --> 00:12:17.490
+Tá criado também. Vamos inserir os dados?
+
+169
+00:12:18.190 --> 00:12:23.690
+Para a gente conseguir fazer essa... Visualizar esse select aqui.
+
+170
+00:12:24.490 --> 00:12:27.530
+Então vamos lá. A gente vai inserir na funcionários.
+
+171
+00:12:27.630 --> 00:12:29.790
+Vamos inserir três funcionários aqui.
+
+172
+00:12:30.820 --> 00:12:38.440
+Vamos lá. Primeiro. O funcionário 1 vai ser a diretora. Diretora.
+
+173
+00:12:41.320 --> 00:12:42.720
+Ela não tem chefe.
+
+174
+00:12:43.870 --> 00:12:48.630
+Alguns não tem chefe. A maioria tem, né? Vamos lá. A gente aqui...
+
+175
+00:12:48.810 --> 00:12:55.440
+Vai inserir o gerente. O gerente, o chefe dele é a diretora.
+
+176
+00:12:56.260 --> 00:12:59.380
+E a gente vai inserir também o
+
+177
+00:13:00.340 --> 00:13:04.160
+analista. O analista, o
+
+178
+00:13:04.920 --> 00:13:09.420
+chefe dele é o gerente.
+
+179
+00:13:09.980 --> 00:13:13.440
+Beleza, está inserido. E aí, vamos lá.
+
+180
+00:13:13.980 --> 00:13:15.540
+Vamos fazer uma...
+
+181
+00:13:16.200 --> 00:13:19.590
+é uma única query que vai conseguir pegar esses aí
+
+182
+00:13:19.590 --> 00:13:23.270
+de spice conforme eu falei né a gente usa aqui
+
+183
+00:13:23.270 --> 00:13:28.990
+o certo vou montar aqui um será que fiz um
+
+184
+00:13:28.990 --> 00:13:33.960
+pouquinho mais complicadinho mas que que ele vai fazer ele
+
+185
+00:13:34.510 --> 00:13:38.320
+vai pegar a diretora e depois
+
+186
+00:13:38.320 --> 00:13:41.940
+vai ficar em looping automático até
+
+187
+00:13:42.930 --> 00:13:45.730
+chegar no último analista, certo?
+
+188
+00:13:46.800 --> 00:13:50.020
+Tudo isso com um único acesso ao banco. Então,
+
+189
+00:13:50.040 --> 00:13:53.840
+vamos lá. A gente tem que criar uma hierarquia aqui. Hierarquia.
+
+190
+00:13:54.820 --> 00:13:59.220
+Hierarquia. O WITH RECURSIVE hierarquia. X. E aí, vamos lá.
+
+191
+00:13:59.280 --> 00:14:01.280
+A gente tem que selecionar a diretora. Então, select.
+
+192
+00:14:01.820 --> 00:14:04.400
+ID. Nome. Chefe. ID.
+
+193
+00:14:07.140 --> 00:14:17.060
+Um. As. Nível. Pronto. Funcionários. Where. Chefe.
+
+194
+00:14:19.310 --> 00:14:20.550
+ID. Snoop.
+
+195
+00:14:21.960 --> 00:14:28.200
+Peguei aqui a diretora, certo? Aí a gente vai dar union, union all,
+
+196
+00:14:29.080 --> 00:14:34.330
+chefe de snoop, union all, ponto select, select,
+
+197
+00:14:35.110 --> 00:14:41.180
+f .id, f .nome,
+
+198
+00:14:41.320 --> 00:14:45.840
+f .nome, chefe de, e
+
+199
+00:14:47.310 --> 00:14:53.030
+aí a gente vai ter aqui o nível, mais um.
+
+200
+00:14:56.330 --> 00:15:00.940
+Funcionários. Funcionários. F.
+
+201
+00:15:01.580 --> 00:15:05.800
+Inner Join. Com hierarquia.
+
+202
+00:15:08.920 --> 00:15:14.190
+Hierarquia. H. Ou.
+
+203
+00:15:15.380 --> 00:15:17.820
+Lf. chefid.
+
+204
+00:15:18.870 --> 00:15:21.490
+Igual. H. Id.
+
+205
+00:15:23.770 --> 00:15:27.450
+Beleza. E agora a gente dá um select. Select.
+
+206
+00:15:28.590 --> 00:15:31.550
+Asterisco. From. Hierarquia.
+
+207
+00:15:34.030 --> 00:15:39.280
+Então, como eu falei, ele vai selecionar a diretora, depois vai ficar em looping,
+
+208
+00:15:39.820 --> 00:15:44.800
+até achar o último analista. Isso com um único acesso ao banco de dados.
+
+209
+00:15:45.890 --> 00:15:50.610
+Esse táxi. Errei. Escrevi. Funcionar.
+
+210
+00:15:51.270 --> 00:15:55.230
+Esse ponto é errado, né? Aí não dá certo. Tem esse P perdido aqui.
+
+211
+00:15:56.550 --> 00:15:58.070
+De novo. Inner.
+
+212
+00:15:58.810 --> 00:16:08.810
+Escrevi inner errado. Eu tô ruim. Aí, foi. Então vamos lá,
+
+213
+00:16:08.910 --> 00:16:15.290
+a gente conseguiu montar esse select recursivo com um acesso só ao banco de dados,
+
+214
+00:16:15.450 --> 00:16:21.010
+também otimizado pelo Postgres. Então assim, imagina assim,
+
+215
+00:16:21.030 --> 00:16:22.490
+tem três linhas aqui na tabela,
+
+216
+00:16:22.490 --> 00:16:26.290
+mas imagina uma tabela muito maior, uma quantidade de linhas muito maior,
+
+217
+00:16:26.390 --> 00:16:28.930
+você ia ter que ficar fazendo select em cima
+
+218
+00:16:28.930 --> 00:16:37.130
+de select para conseguir montar essa hierarquia aqui corretamente. Certo? Então,
+
+219
+00:16:37.150 --> 00:16:42.970
+esse aqui é um dos grandes ganhos aqui de usar como um Table Expressions.
+
+220
+00:16:43.030 --> 00:16:45.130
+Eu acho que é legal para aprofundar.
+
+221
+00:16:45.650 --> 00:16:50.470
+É uma das ferramentas aqui que o Postgres tem de muito valor, certo?
+
+222
+00:16:51.250 --> 00:16:52.390
+Até a próxima, pessoal.
+

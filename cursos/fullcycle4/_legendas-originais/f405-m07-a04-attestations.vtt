@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.930 --> 00:00:16.970
+Nesta aula nós vamos falar sobre as attestations ou atestações. Uma atestação é uma prova digital de algo que ocorreu no processo de construção do software. Isso é importante porque nós podemos criar uma prova digital
+
+2
+00:00:18.020 --> 00:00:33.430
+de quando que esse software foi criado, quais ferramentas foram usadas no processo de construção do software, o catálogo de componentes e dependências que seria o S-Bone. Então, o S-Bone, ele é também uma atestação
+
+3
+00:00:33.430 --> 00:00:49.610
+tudo isso serve para que depois isso seja auditado e verificado serve para várias coisas né mas bom poderia servir para checar as vulnerabilidades do software então é qualquer prova digital de alguma coisa ali do software
+
+4
+00:00:50.790 --> 00:01:07.720
+O bom é que o Docker organiza essas ArrayStations, encapsulando ali na própria imagem, então ela fica disponível para qualquer ferramenta ou pessoa que quiser extrair essas informações. Por padrão, o build do Docker suporta
+
+5
+00:01:08.240 --> 00:01:31.710
+Aria Station com o sbonk que nós vimos na aula anterior. E o provenance, que acaba sendo padrão. Se você não faz nada ali no bake ou no xbuild, ele vai acabar gerando o provenance com as mínimas informações. Então ele vai colocar ali, quando esse build foi criado, algumas informações relativas ao ambiente que você está executando.
+
+6
+00:01:31.710 --> 00:01:53.280
+para ter uma mínima prova do ambiente que essa imagem foi gerada mas nós conseguimos um nível chamado de máximo aí é possível até numa outra máquina que não é a que você está reproduzir esse ambiente aí seria no nível de auditoria para de fato ver se a imagem que está sendo distribuída
+
+7
+00:01:53.280 --> 00:02:03.640
+é a imagem que disse, poderia gerar essa imagem no outro ambiente e ver, comparar com a imagem que foi gerada, enfim, então nesse provenance
+
+8
+00:02:04.690 --> 00:02:33.610
+Nós temos informações ali sobre o contexto do ambiente que ela foi gerada. Mas é possível adicionar qualquer tipo de atestação. Posso ter passado o antivírus ali no processo de build da imagem, para ver se tem alguma coisa maliciosa. Então, gera mais uma prova digital e se acrescenta ali. Também depois que a imagem é gerada, é possível também adicionar uma atestação pós-construção dessa imagem.
+
+9
+00:02:33.610 --> 00:03:00.000
+Quando nós falamos das ArrayStations ligadas ao Docker, nós teremos esse desenho aqui como estrutura. O Docker vai usar esse SLSA. Aqui eu não quero que você fique decorando nenhum desses termos. Eu só quero que você tenha noção, porque aí esclarece o que está por trás. Esse SLSA é um framework que vai determinar
+
+10
+00:03:01.000 --> 00:03:19.460
+Como nós devemos registrar essas informações? Como quem fez aquela informação, aquela prova digital, quando fez, o que usou e etc. Nós vamos ter vários níveis de segurança. Quanto maior o nível, maior a segurança.
+
+11
+00:03:19.560 --> 00:03:36.550
+Pode ser que, num contexto que você esteja, seja determinado que você tenha que ter o nível 4, que é o maior nível possível. Então, ele vai determinar, por exemplo, se você quiser ter confiabilidade que o S-Born
+
+12
+00:03:37.890 --> 00:04:02.090
+é verossímil, então a gente deveria ter informações aqui, quem gerou, quando fez, porque o SBOM em si não determina isso, ele só vai registrar quais são os componentes do software. Aí cada atestação que é registrada é usado um formato in total, que a gente pode definir como o organizador dessas atestações.
+
+13
+00:04:03.840 --> 00:04:25.420
+Aí ele vai pegar cada atestação, vai ter ali qual vai ser o formato dessa atestação e qual vai ser o predicado, que é justamente o próprio documento. No caso do SBON vai ser o SPDX. No caso do provenance vai ser o formato fornecido pela própria SLSA, que é o SLSA provenance versão 1.0.
+
+14
+00:04:26.540 --> 00:04:35.800
+Eu vou deixar também aqui alguns links. Esse aqui é o site do Intotal, que é um projeto da CNCF. E aqui tem o SLSA.
+
+15
+00:04:38.420 --> 00:04:56.710
+Você pode vir aqui na versão 1.0, aí tem o modelo que vai ser usado, é tudo isso que eu estou resumindo aqui, você vai ter o predicado com o link para o formato, mais o statement que é o documento que você vai registrar, o intotal está agindo aqui.
+
+16
+00:04:56.710 --> 00:05:19.480
+tem o subject apontando para que você saiba o que é e o predicado com o valor então no caso do S-Born viria as informações aqui do provenance quem criou quando criou viria aqui também aí dá para ver aqui o provenance nós vamos ver isso daqui a pouco na prática que ele explica as informações em volta do processo
+
+17
+00:05:19.880 --> 00:05:32.740
+Aqui está o formato InTotal, versão 1.0 Qual o tipo do documento? Ele está chamando de predicado
+
+18
+00:05:33.190 --> 00:05:55.350
+é o provenance. Então, nós vamos ter aqui informações do build, qual o builder que foi utilizado, se foi o builder local, se foi docker container, se foi docker build cloud, aí tem mais informações detalhadas do ambiente, quais variáveis, quais opções foram passadas, aí teria datas e outras coisas aqui, tá?
+
+19
+00:05:57.330 --> 00:06:27.030
+Então fica esses dois registros aqui. Agora vamos brincar com essas Airstations. Eu rodei o comando docker build x build --help para que a gente veja que o Docker trabalha de forma diversa com essas Airstations para poder facilitar, na verdade, a nossa vida. Porque nós podemos usar o sbone com o --sbone, nós já fizemos isso, igual a true. Mas a forma
+
+20
+00:06:28.070 --> 00:06:56.390
+O oficial de fazer isso é o "-atest == type="asbone", então se você fizer de forma oficial ficaria exatamente assim. É, mas isso aqui acaba que a gente tem que digitar um pouco. Da mesma forma para o provenance, igual a type, provenance. Mas não é necessário fazer isso também, porque nós podemos fazer o "-".
+
+21
+00:06:57.110 --> 00:07:21.380
+provenance igual a true mas ele já é feito por padrão e quando nós fazemos a geração do provenance também ele acaba gerando sabe o que? sabe aquelas informações em relação às arquiteturas suportadas também é feita por esse camaradinha aqui então quando eu desativo ele não vai gerar nada
+
+22
+00:07:24.330 --> 00:07:49.530
+Da mesma forma, nós conseguimos fazer com o bake. São opções parecidas. Só que ele vai permitir que você passe de forma oficial com o "--set". Nós não temos aqui a opção "--attest". Mas ele mostra exatamente
+
+23
+00:07:50.910 --> 00:08:15.670
+Como fazer? Então eu tenho asterisco.attest igual a type igual a sbom asterisco.attest igual a type igual a provenance Vamos fazer aqui o seguinte Eu vou rodar Aqui já que eu estou nessa pasta docker build x bake menos menos sbom igual a true menos menos provenance
+
+24
+00:08:18.910 --> 00:08:43.680
+igual a true também não é necessário mas só pra gente passa de forma oficial e quero rodar aqui o nasjs-prod pronto então ele vai gerar aqui o sbone com o sift que nós já tínhamos falado antes o provenance já é gerado por padrão
+
+25
+00:08:44.730 --> 00:09:11.780
+E nós temos um comando para poder verificar essas arrestations de uma imagem de uma forma bem simples. Nós até usamos na aula anterior o docker buildx image tools usando o format, mas com o docker scout nós conseguimos fazer docker scout arrestations list mais a imagem.
+
+26
+00:09:14.310 --> 00:09:37.430
+Ele vai listar todas as atestações dessa imagem. Ele vai processar isso. Então, aquela história, se a imagem não tiver na sua máquina, ele vai baixar. E aí ele vai ter que entrar ali na imagem. E puxar essas informações. Então, olha só o que ele está falando aqui.
+
+27
+00:09:40.090 --> 00:10:05.270
+Ele obteve a airstation com 410 pacotes e também o provenance. São as duas padrões que nós estamos utilizando. Aí ele mostra qual foi o subject que é a própria imagem, o digest dela, o tamanho e o número de pacotes, mas aqui embaixo estão as nossas airstations. Então tenho duas.
+
+28
+00:10:07.730 --> 00:10:31.980
+o slsa provenance e o spdx que é o sbone então toda a station ela tem aquela camada que ela pode ser capturada tem variações aqui do comando que você pode passar o xa256 e fazer a captura todos os dois aqui são json
+
+29
+00:10:32.200 --> 00:10:57.360
+Nós também podemos pegar o conteúdo de uma Airstation através desse comando aqui, que fica um pouco grande. docker scout airstation get mais o tipo do predicado, que vai ser justamente aquele endereço que está previsto aqui. Mas nós temos a opção também de pegar pelo xa256. Aí fica...
+
+30
+00:10:58.880 --> 00:11:28.010
+ao critério, porque quando nós fazemos aqui o get... Ele não vai mostrar as opções, só vai mostrar o help aqui. Nós podemos passar aqui a imagem e o digest para poder fazer a captura. Mas eu estou usando com um predicado que aí nós vamos entendendo essas informações de forma mais profunda. Então...
+
+31
+00:11:29.320 --> 00:11:58.050
+Vamos passar isso aqui. Vamos dar preferência para o provenience, porque o sbone nós já vimos. Então ele vai mostrar uma série de informações. Vamos aguardar a boa paciência dele aqui, porque ele vai ter que acessar a imagem, capturar essa informação. Então ele demora alguns segundos. Vamos, na verdade, agora fazer o comando
+
+32
+00:11:58.110 --> 00:12:23.950
+eu vou jogar aqui num teste.json ou colocar provenance.json porque olhar aqui na ideia vai ficar mais fácil então ele vai gerar aqui o documento e nós vamos ver informações da própria construção da imagem
+
+33
+00:12:27.950 --> 00:12:53.700
+Pronto. Então aqui nós temos o intotal. Isso aqui quem está organizando é o próprio slsa. Se a gente for olhar aqui ele tem a divisão do subject e do predicado. Então no subject eu tenho a imagem dessa prova digital e o digest dela.
+
+34
+00:12:55.180 --> 00:13:15.790
+o predicado justamente apontando o formato. Então aqui nós temos o shift que foi usado no processo do build, a imagem base, temos também até um curve que foi especificado aqui na linha 22, ele está presente também.
+
+35
+00:13:18.860 --> 00:13:43.160
+e temos informações do Dockerfile. O arquivo que foi usado é o Dockerfile, a plataforma Linux MDMA4. E aqui embaixo tem várias steps sobre as etapas de construção dessa imagem, como se a gente tivesse o Dockerfile
+
+36
+00:13:45.270 --> 00:14:04.320
+aberto aqui em cada etapa para que a gente possa ferir até reproduzir isso aqui com essa opção menos menos provenance mode max nós vamos gerar com o máximo de informações possíveis que que isso significa que ele vai pegar
+
+37
+00:14:05.000 --> 00:14:34.000
+também as outras steps da imagem e vai acrescentar essas informações ali dentro, vai colher mais detalhes. Então, eu até já fiz o build com isso e também a exportação conforme nós tínhamos feito antes para poder ganhar um pouco mais de tempo. Então nós temos aqui um arquivo com mais de mil linhas, mil e quinhentas arredondando aqui, né? Então aqui em cima vai ser a mesma coisa
+
+38
+00:14:35.270 --> 00:14:47.500
+Mas quando nós formos ver aqui as etapas, ele vai começar a registrar todas as informações. E por que isso é legal? Porque nós conseguimos...
+
+39
+00:14:49.780 --> 00:15:16.010
+tentar reproduzir esse build pra ver se a nova imagem que eu vou gerar é igual a essa que está sendo distribuída. Ele vai registrar, por exemplo, até informações como qual é o contexto, a pasta que foi executado. Tá vendo a pasta que eu estou aqui. Aí tem as steps, cada linha que começa e termina. Inclusive, tem até um info.
+
+40
+00:15:17.460 --> 00:15:44.630
+com o Dockerfile que foi utilizado. Se a gente jogar aqui o Base64, olha só. O Dockerfile com até os comentários que foram utilizados. Então, nesse nível aqui, eu conseguiria fazer uma auditoria de gerar a imagem. Novamente, ver se ela é igual à que está sendo distribuída.
+
+41
+00:15:47.820 --> 00:16:13.300
+Aí você decide qual o nível que você quer. O min vai ser o padrão, que eu não preciso passar, mas esse max está disponível. Então, com essas atestações, nós conseguimos produzir essas provas digitais de tudo que está sendo usado no supply chain, nessa cadeia de suplementos para produzir esse software. Isso é um total diferencial.
+
+42
+00:16:13.900 --> 00:16:41.160
+para que você tenha uma imagem de qualidade, de confiança e com menos vulnerabilidades também. Esse conhecimento aqui é um conhecimento totalmente diferenciado. Produzir imagem para produção, hoje qualquer pessoa consegue, até mesmo com inteligência artificial, mas ter esses conhecimentos e saber o que você está fazendo e o que é necessário fazer, aí você realmente
+
+43
+00:16:42.040 --> 00:16:45.410
+tem que ter essa base que você está vendo aqui no curso.
+

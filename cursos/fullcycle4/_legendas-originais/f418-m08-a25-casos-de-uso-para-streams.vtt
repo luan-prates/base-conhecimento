@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.020
+Nesta aula eu quero discutir exatamente casos de uso para streams, apesar que nós já falamos muito disso ao longo das aulas que nós tivemos nesse capítulo,
+
+2
+00:00:11.020 --> 00:00:17.120
+então algumas coisas já ficam implícitas, mas eu quero deixar uma aula reservada para isso.
+
+3
+00:00:17.700 --> 00:00:25.940
+Nós sabemos que streams armazenam os dados por um tempo, até um tempo longo, dependendo do que é necessário,
+
+4
+00:00:26.040 --> 00:00:28.160
+e tem uma grande performance.
+
+5
+00:00:28.560 --> 00:00:31.440
+Isso difere das filas tradicionais.
+
+6
+00:00:31.440 --> 00:00:36.940
+Então, logo nisso, nós já podemos pensar.
+
+7
+00:00:52.000 --> 00:01:13.000
+de processar milhões de mensagens por segundo. Porque strings podem ter a vazão de 100 mil até 1 milhão de mensagens.
+
+8
+00:01:17.000 --> 00:01:21.000
+Algo que a gente vai ter que ter uma grande infraestrutura com o WebTMQ usando o quorum para chegar num número desse.
+
+9
+00:01:21.000 --> 00:01:24.000
+Então, se você precisa de um throughput muito grande,
+
+10
+00:01:24.000 --> 00:01:25.760
+streams são recomendados.
+
+11
+00:01:26.420 --> 00:01:27.860
+Tem o caso que
+
+12
+00:01:27.860 --> 00:01:30.000
+dificilmente
+
+13
+00:01:30.000 --> 00:01:34.020
+sua fila
+
+14
+00:01:34.020 --> 00:01:35.400
+vai
+
+15
+00:01:35.400 --> 00:01:37.680
+chegar
+
+16
+00:01:37.680 --> 00:01:40.220
+perto do estado
+
+17
+00:01:40.220 --> 00:01:41.560
+vazio.
+
+18
+00:01:41.840 --> 00:01:44.100
+Por ter essa publicação de milhões
+
+19
+00:01:44.100 --> 00:01:51.200
+de mensagens, se você tem uma fila core, a ideia é esvaziar a fila como nós já dissemos.
+
+20
+00:01:51.200 --> 00:02:05.040
+Se as mensagens não são processadas rapidamente, vai enchendo, vai enchendo, vai enchendo e a ideia não é essa. Então se você tem esse cenário, streams também são recomendados.
+
+21
+00:02:05.820 --> 00:02:12.400
+E claro, eu tenho essas milhões de mensagens, eu tenho muitas mensagens sendo armazenadas lá,
+
+22
+00:02:12.400 --> 00:02:22.600
+se você precisa fazer replay de processamento, seja para recontagens, auditorias,
+
+23
+00:02:22.000 --> 00:02:27.000
+auditorias
+
+24
+00:02:46.100 --> 00:02:48.080
+Streams são muito bons, porque imagina, se você tem aí uma política de retenção até de meses, você pode reprocessar tudo dessas informações algo que é muito complicado lidar com as filas tradicionais, porque a ideia
+
+25
+00:02:48.080 --> 00:02:50.220
+é justamente convergir esse estado vazio
+
+26
+00:02:50.220 --> 00:02:51.840
+consumiu a mensagem
+
+27
+00:02:51.840 --> 00:02:52.940
+ela sai
+
+28
+00:02:52.940 --> 00:02:56.100
+da fila, então nós podemos
+
+29
+00:02:56.100 --> 00:02:57.680
+fazer essas recontagens
+
+30
+00:02:57.680 --> 00:02:59.820
+escrevi errado, auditoria
+
+31
+00:02:59.820 --> 00:03:01.920
+podemos fazer uma
+
+32
+00:03:01.920 --> 00:03:03.840
+viagem no tempo
+
+33
+00:03:03.840 --> 00:03:06.580
+de várias formas.
+
+34
+00:03:07.240 --> 00:03:10.640
+E nós vimos lá que é possível fazer o posicionamento de offset
+
+35
+00:03:10.640 --> 00:03:13.080
+através de timestamp.
+
+36
+00:03:13.080 --> 00:03:18.060
+Então, é muito legal esse tipo de comportamento aqui.
+
+37
+00:03:20.120 --> 00:03:28.740
+Lembre-se que tem aquela possibilidade de falhar streams, ele tem a preocupação com consistência,
+
+38
+00:03:28.740 --> 00:03:40.780
+mas por ele não usar o fsync diretamente, há uma chance de perdermos as informações, que é muito remota, mas ela acontece.
+
+39
+00:03:44.040 --> 00:03:47.260
+acontece. Então, em muitos cenários a gente precisa de uma confiança tão extrema das informações que as filas coram
+
+40
+00:03:47.260 --> 00:03:51.940
+pode ser a solução. Enfim, aí você tem que
+
+41
+00:03:51.940 --> 00:03:55.520
+justamente entender o seu contexto de negócio,
+
+42
+00:03:56.340 --> 00:04:00.020
+entender a sua infraestrutura que você vai operar com o AppChemical
+
+43
+00:04:00.020 --> 00:04:03.740
+para poder tomar essa
+
+44
+00:04:03.740 --> 00:04:05.220
+decisão
+
+45
+00:04:05.220 --> 00:04:07.140
+mas
+
+46
+00:04:07.140 --> 00:04:09.800
+olhe para esse caso, pense se
+
+47
+00:04:09.800 --> 00:04:12.220
+vai ter necessidade de replay das informações
+
+48
+00:04:12.220 --> 00:04:14.160
+milhões de mensagens sendo processadas
+
+49
+00:04:14.160 --> 00:04:16.120
+por segundo
+
+50
+00:04:16.120 --> 00:04:18.160
+ficando
+
+51
+00:04:18.160 --> 00:04:19.220
+muito difícil
+
+52
+00:04:19.220 --> 00:04:21.480
+rotear as mensagens, porque
+
+53
+00:04:21.480 --> 00:04:23.820
+mesmo que o ReptMQ tenha todas aquelas
+
+54
+00:04:23.820 --> 00:04:30.140
+exchanges, eu posso rotear de tantas formas, mas isso uma hora pode ser tão complexo,
+
+55
+00:04:30.580 --> 00:04:33.240
+perder o sentido e até afetar o ReptMQ.
+
+56
+00:04:33.240 --> 00:04:39.580
+Nós já dissemos sobre isso, pode ficar tão complexo e tantas filas existirem
+
+57
+00:04:39.580 --> 00:04:44.400
+que você perde performance também, apesar que ele é preparado para poder lidar
+
+58
+00:04:44.400 --> 00:04:47.660
+com esse roteamento para milhares de filas.
+
+59
+00:04:47.660 --> 00:04:55.740
+Mas de um modo geral, nós temos uma ferramenta que é coringa, que hoje abrange vários casos de uso,
+
+60
+00:04:55.820 --> 00:04:58.860
+com as filas clássicas, quorum e os streams.
+

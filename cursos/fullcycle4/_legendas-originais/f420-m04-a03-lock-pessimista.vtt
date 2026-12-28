@@ -1,0 +1,506 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:01.540
+Pessoal, a forma mais simples,
+
+2
+00:00:01.640 --> 00:00:06.920
+mais óbvia aqui de resolver esse problema é através do lock pessimista. Então,
+
+3
+00:00:07.000 --> 00:00:08.440
+com o lock pessimista,
+
+4
+00:00:08.440 --> 00:00:13.130
+nós vamos bloquear os registros de
+
+5
+00:00:13.130 --> 00:00:17.230
+disponibilidade até que
+
+6
+00:00:17.230 --> 00:00:21.010
+a transação seja...
+
+7
+00:00:22.050 --> 00:00:26.330
+Com esse bloqueio, nenhuma outra transação, nenhuma outra thread,
+
+8
+00:00:26.530 --> 00:00:31.510
+nenhuma outra requisição vai conseguir acessar os mesmos registros até que
+
+9
+00:00:31.510 --> 00:00:35.530
+seja feito o commit ou o rollback da transação em andamento. Certo?
+
+10
+00:00:35.530 --> 00:00:37.750
+Dessa forma nós garantimos que nós não vamos ter problemas.
+
+11
+00:00:37.830 --> 00:00:41.970
+Por quê? A primeira requisição obteve aqui as linhas de disponibilidade,
+
+12
+00:00:42.170 --> 00:00:43.990
+ela pode acessar essas linhas,
+
+13
+00:00:44.010 --> 00:00:47.850
+ela sabe que esses registros não serão alterados
+
+14
+00:00:47.850 --> 00:00:50.850
+enquanto ela estiver processando aqui essa transação,
+
+15
+00:00:51.500 --> 00:00:52.800
+Ela comitou, beleza,
+
+16
+00:00:53.060 --> 00:00:57.020
+esses registros serão atualizados e aí a próxima requisição
+
+17
+00:00:57.020 --> 00:00:59.380
+vai ser liberada para acessar esses registros,
+
+18
+00:00:59.440 --> 00:01:04.460
+porém eles já terão o valor atualizado, beleza? Então eu garanto,
+
+19
+00:01:04.480 --> 00:01:05.560
+eu sincronizo o acesso,
+
+20
+00:01:05.780 --> 00:01:10.120
+eu garanto que somente uma transação acesse aquele recurso por vez.
+
+21
+00:01:10.340 --> 00:01:14.360
+É claro que aí você já pode pensar em problemas de performance,
+
+22
+00:01:14.500 --> 00:01:17.540
+nesses bloqueios de recursos, porém...
+
+23
+00:01:18.830 --> 00:01:20.250
+É um trade-off, né?
+
+24
+00:01:20.330 --> 00:01:26.650
+Nós precisamos balancear ali os prós e os contras de cada abordagem. Então, vamos lá.
+
+25
+00:01:26.670 --> 00:01:28.250
+Para que a gente consiga implementar isso,
+
+26
+00:01:28.350 --> 00:01:31.410
+nós precisamos trabalhar dentro da camada de infraestrutura,
+
+27
+00:01:31.410 --> 00:01:33.970
+tá? Eu preciso colocar um lock nesses registros.
+
+28
+00:01:33.990 --> 00:01:36.350
+Então, trabalhando com um banco de dados relacional, como o Postgres,
+
+29
+00:01:36.450 --> 00:01:38.890
+isso é bem tranquilo de ser feito.
+
+30
+00:01:38.930 --> 00:01:42.310
+Cada banco de dados tem a sua maneira de implementar isso,
+
+31
+00:01:42.370 --> 00:01:46.350
+porém, aqui no Postgres, basta nós colocarmos um FOR UPDATE.
+
+32
+00:01:47.150 --> 00:01:50.090
+quando nós fizermos a consulta daqueles registros. Dessa forma,
+
+33
+00:01:50.110 --> 00:01:54.350
+nós dizemos para o banco quais são os registros que devem ser bloqueados. Afinal de contas,
+
+34
+00:01:54.350 --> 00:01:57.270
+pode ser que eu não queira bloquear tudo que eu estou consultando.
+
+35
+00:01:57.370 --> 00:02:00.330
+Às vezes eu vou querer bloquear algum registro específico,
+
+36
+00:02:00.330 --> 00:02:05.690
+mas eu posso fazer um outro SELECT em outra tabela sem bloquear aqueles registros.
+
+37
+00:02:06.150 --> 00:02:07.850
+Bom, utilizando o ORM,
+
+38
+00:02:08.050 --> 00:02:11.890
+utilizando o Entity Framework nesse cenário, eu não consigo colocar um lock,
+
+39
+00:02:12.030 --> 00:02:14.310
+tá? Então, ele não tem isso de forma nativa.
+
+40
+00:02:14.840 --> 00:02:19.040
+Portanto, eu vou precisar utilizar uma query SQL pura,
+
+41
+00:02:19.040 --> 00:02:21.580
+porém isso daqui não é um problema. Nós faremos o seguinte,
+
+42
+00:02:21.740 --> 00:02:25.900
+nós vamos precisar aqui fazer um join de todas essas datas,
+
+43
+00:02:26.100 --> 00:02:29.800
+concatenando elas em uma única string separada por vírgula,
+
+44
+00:02:29.860 --> 00:02:33.840
+e nós vamos ter aqui o nosso script SQL, tá?
+
+45
+00:02:33.920 --> 00:02:37.340
+Então deixa eu colocá-lo aqui para que vocês entendam.
+
+46
+00:02:37.520 --> 00:02:39.080
+Nós estamos fazendo um SELECT,
+
+47
+00:02:39.180 --> 00:02:42.240
+projetando todas as colunas da tabela run_type_inventory,
+
+48
+00:02:44.750 --> 00:02:49.790
+ID do hotel, ID do tipo do quarto e para esse período específico.
+
+49
+00:02:49.810 --> 00:02:51.770
+E nós então colocamos o FOR UPDATE.
+
+50
+00:02:51.930 --> 00:02:57.090
+Dessa forma garantindo que esses recursos serão ou esses registros serão lockados.
+
+51
+00:02:57.530 --> 00:03:00.930
+Às vezes você pode passar um parâmetro aqui para esse método
+
+52
+00:03:00.930 --> 00:03:03.810
+para indicar se você quer ou não esse forUpdate.
+
+53
+00:03:04.010 --> 00:03:08.170
+Aqui eu vou colocar sempre que eu quero fazer o bloqueio desses registros.
+
+54
+00:03:08.750 --> 00:03:12.410
+Agora... Eu preciso alterar aqui a forma como eu estou consultando,
+
+55
+00:03:12.430 --> 00:03:15.890
+porque eu não preciso mais desse where aqui.
+
+56
+00:03:16.270 --> 00:03:20.550
+Basta eu fazer a consulta a partir de um SQL raw, passando os dois parâmetros,
+
+57
+00:03:20.630 --> 00:03:25.490
+né? Tanto o ID do hotel como o ID do tipo do quarto.
+
+58
+00:03:25.950 --> 00:03:27.570
+E aqui eu chamo o toList assim,
+
+59
+00:03:27.690 --> 00:03:30.110
+mas antes eu vou colocar esse tracking para dizer que
+
+60
+00:03:30.110 --> 00:03:32.910
+eu vou rastrear aqui as alterações desses registros,
+
+61
+00:03:32.910 --> 00:03:36.490
+desses registros, melhor dizendo, afinal de contas eu quero atualizá-los depois.
+
+62
+00:03:37.210 --> 00:03:38.670
+E bom, basicamente é isso, tá?
+
+63
+00:03:38.970 --> 00:03:43.170
+Eu estou agora fazendo o lock desses registros dentro da transação.
+
+64
+00:03:43.630 --> 00:03:45.830
+Porém, quando executar os testes,
+
+65
+00:03:45.830 --> 00:03:50.230
+vocês verão que nós não vamos solucionar o problema. Então,
+
+66
+00:03:50.270 --> 00:03:54.270
+deixa eu só executar aqui para que vocês vejam que nós ainda teremos o mesmo erro.
+
+67
+00:03:54.570 --> 00:03:57.470
+Bom, o teste foi executado e continua falhando, tá?
+
+68
+00:03:57.630 --> 00:04:01.070
+Inclusive, o erro é exatamente o mesmo. Bom,
+
+69
+00:04:01.130 --> 00:04:03.910
+isso acontece pelo seguinte. Como eu mostrei para vocês,
+
+70
+00:04:04.110 --> 00:04:05.650
+implementando aqui o Unit of Work,
+
+71
+00:04:05.830 --> 00:04:10.810
+nós fazemos... o commit da transação somente no saveChanges.
+
+72
+00:04:11.170 --> 00:04:14.110
+Porém, o que o ORM,
+
+73
+00:04:14.130 --> 00:04:19.950
+o que o Entity Framework faz é deixar para executar todos os comandos de insert,
+
+74
+00:04:20.310 --> 00:04:23.170
+de update e de delete de uma única vez.
+
+75
+00:04:23.450 --> 00:04:25.750
+E quando ele faz isso aqui no saveChanges,
+
+76
+00:04:25.870 --> 00:04:29.510
+é então que ele vai abrir a transação. Então, para as operações de leitura,
+
+77
+00:04:29.510 --> 00:04:30.970
+para o select que nós fizemos,
+
+78
+00:04:31.070 --> 00:04:33.910
+ele não tinha aberto uma transação, ele fez aquilo fora
+
+79
+00:04:34.510 --> 00:04:37.850
+de qualquer transação. Somente quando chegou aqui no SaveChanges,
+
+80
+00:04:37.990 --> 00:04:40.950
+que ele tinha aquela lista de objetos alterados em memória,
+
+81
+00:04:41.090 --> 00:04:42.930
+é que ele então abriu a transação,
+
+82
+00:04:43.130 --> 00:04:46.130
+executou os comandos e fez o commit.
+
+83
+00:04:46.350 --> 00:04:49.290
+Agora nós precisamos que até mesmo os selects
+
+84
+00:04:49.290 --> 00:04:53.230
+estejam incluídos dentro da mesma transação. Para isso,
+
+85
+00:04:53.290 --> 00:04:56.410
+eu vou adotar aqui uma solução mais simples,
+
+86
+00:04:56.590 --> 00:05:00.610
+mas você também pode customizar da forma como você preferir.
+
+87
+00:05:00.970 --> 00:05:03.810
+Eu vou criar aqui uma transação,
+
+88
+00:05:04.250 --> 00:05:08.170
+no momento em que esse Unit of Work for inicializado.
+
+89
+00:05:08.310 --> 00:05:13.490
+E eu sei que esse Unit of Work é inicializado uma vez para cada requisição.
+
+90
+00:05:13.830 --> 00:05:15.110
+Beleza, nesse caso aqui,
+
+91
+00:05:15.190 --> 00:05:20.110
+ele vai me atender. Então, quando se inicia, quando eu recebo uma requisição,
+
+92
+00:05:20.110 --> 00:05:25.130
+o próprio .NET, o container de injeção de dependências,
+
+93
+00:05:25.190 --> 00:05:27.850
+de inversão de controle,
+
+94
+00:05:28.070 --> 00:05:31.810
+ele mesmo cria um novo escopo que nós chamamos... E aí,
+
+95
+00:05:31.850 --> 00:05:34.110
+quando ele precisar aqui de um Unit of Work,
+
+96
+00:05:34.150 --> 00:05:36.770
+quando houver a necessidade de um Unit of Work,
+
+97
+00:05:36.910 --> 00:05:39.330
+ele cria essa instância. Nesse momento,
+
+98
+00:05:39.430 --> 00:05:42.810
+nós iremos criar a transação de forma transparente para quem
+
+99
+00:05:42.810 --> 00:05:45.490
+quer que esteja utilizando esse Unit of Work.
+
+100
+00:05:45.750 --> 00:05:51.830
+E quando esse escopo for finalizado, ou seja, quando a requisição for finalizada,
+
+101
+00:05:51.830 --> 00:05:57.330
+O escopo é destruído e, portanto, nós temos o dispose desses objetos, beleza?
+
+102
+00:05:58.810 --> 00:06:00.430
+É uma forma aqui de simplificar,
+
+103
+00:06:00.490 --> 00:06:04.330
+mas se você quiser implementar um método beginTransaction aqui,
+
+104
+00:06:04.430 --> 00:06:08.390
+para que a camada de aplicação tenha a possibilidade de
+
+105
+00:06:08.390 --> 00:06:10.250
+iniciar a transação no momento em que ela quiser,
+
+106
+00:06:10.390 --> 00:06:13.230
+você pode fazer isso também, mas eu estou simplificando.
+
+107
+00:06:13.690 --> 00:06:16.050
+Agora, basta nós fazermos o seguinte,
+
+108
+00:06:16.190 --> 00:06:18.630
+nós criamos aqui o saveChanges,
+
+109
+00:06:18.790 --> 00:06:21.090
+nós ainda vamos chamar o saveChanges, porém nós vamos...
+
+110
+00:06:21.600 --> 00:06:24.480
+comitar aqui a transação e vamos fazer o dispose depois,
+
+111
+00:06:24.680 --> 00:06:26.460
+já que eu sei que eu não vou utilizar,
+
+112
+00:06:26.620 --> 00:06:29.340
+reutilizar esse unit of work novamente, tá?
+
+113
+00:06:29.400 --> 00:06:31.620
+Eu utilizo ele uma única vez e depois faço o dispose.
+
+114
+00:06:32.340 --> 00:06:36.120
+E bom, com isso agora nós devemos ter o nosso problema solucionado, tá?
+
+115
+00:06:36.180 --> 00:06:40.440
+Então vamos voltar aqui nos testes, vamos executar esse caso de teste novamente.
+
+116
+00:06:40.940 --> 00:06:42.640
+Bom pessoal, os testes falharam,
+
+117
+00:06:42.640 --> 00:06:45.480
+mas foi por conta de um erro meu aqui na implementação desse método,
+
+118
+00:06:45.520 --> 00:06:46.960
+tá? Eu deveria ter...
+
+119
+00:06:47.250 --> 00:06:49.550
+transformado essas datas aqui para string num
+
+120
+00:06:49.550 --> 00:06:52.090
+específico formato ou num formato específico.
+
+121
+00:06:52.090 --> 00:06:54.230
+Então, eu vou ajustar aqui.
+
+122
+00:06:54.330 --> 00:06:57.550
+Agora eu estou transformando em string e nesse formato
+
+123
+00:06:57.550 --> 00:07:00.050
+e provavelmente agora nós não teremos nenhum erro, tá? Então,
+
+124
+00:07:00.160 --> 00:07:05.260
+vamos rodar os testes novamente para verificar se isso vai resolver o problema.
+
+125
+00:07:05.740 --> 00:07:08.880
+Execução finalizada e teste executado com sucesso. Então,
+
+126
+00:07:08.940 --> 00:07:12.180
+nós resolvemos o problema de race condition com lock pessimista.
+

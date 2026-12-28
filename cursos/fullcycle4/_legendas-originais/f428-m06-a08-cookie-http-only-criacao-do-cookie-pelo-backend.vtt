@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.780
+Vamos fazer a mudança na API de autenticação para que ela gere os cookies como eu expliquei na última aula.
+
+2
+00:00:07.560 --> 00:00:12.260
+Aí para que a gente vá organizando a aplicação de uma forma melhor,
+
+3
+00:00:12.780 --> 00:00:16.560
+eu separei aqui a parte do login e de refresh token no novo arquivo.
+
+4
+00:00:16.720 --> 00:00:21.560
+Então peguei aqui a barra login e refresh token, coloquei aqui no alphouter,
+
+5
+00:00:22.220 --> 00:00:30.200
+então é a mesma coisa, porém está no arquivo aqui dentro da pasta de router, né, e coloquei aqui esse roteamento,
+
+6
+00:00:30.320 --> 00:00:37.540
+inclusive aqui em cima não preciso mais desse serviço. E agora nós podemos criar aqui o nosso cookie no login.
+
+7
+00:00:38.480 --> 00:00:47.260
+Como o cookie são várias configurações e a gente tem que fazer isso para access token eToken, podemos fazer uma função que vai ficar mais dividida.
+
+8
+00:00:47.480 --> 00:00:53.260
+Então, vou fazer aqui um generateAccessToken hook.
+
+9
+00:00:54.080 --> 00:01:03.980
+Para criar o hook, nós vamos precisar da resposta HTTP e do valor do token.
+
+10
+00:01:08.000 --> 00:01:12.000
+Vai ser uma string. Esse response é bom colocar a tipagem dele aqui
+
+11
+00:01:12.000 --> 00:01:16.000
+para que a gente tenha auto-complete mais confiança.
+
+12
+00:01:16.000 --> 00:01:20.000
+Então aqui vem res cookie.
+
+13
+00:01:20.000 --> 00:01:24.000
+Passo o nome do cookie. Eu vou utilizar o estilo KML case, como eu estou fazendo
+
+14
+00:01:24.000 --> 00:01:26.040
+para o local storage. Aí eu passo o nome do cookie, vou utilizar o estilo KMLCase, como estou fazendo para o local storage,
+
+15
+00:01:26.040 --> 00:01:28.180
+aí eu passo o valor
+
+16
+00:01:28.180 --> 00:01:33.500
+e agora vem a hora das configurações. A gente tem aqui um aranhado de configurações.
+
+17
+00:01:33.500 --> 00:01:38.860
+Primeira coisa, HTTP only como true, como nós já falamos.
+
+18
+00:01:38.860 --> 00:01:41.800
+A parte do security
+
+19
+00:01:41.800 --> 00:01:48.340
+tem que colocar para dois tipos de ambientes, em desenvolvimento, a não ser que a gente queira testar com o HTTPS,
+
+20
+00:01:48.900 --> 00:01:53.960
+mas é bom deixar que pelo menos essa variável de ambiente Node-Env, para ver se o valor dela é production,
+
+21
+00:01:53.960 --> 00:01:57.860
+para poder ativar o secure, porque se eu colocar true, o browser já não vai aceitar.
+
+22
+00:01:58.500 --> 00:02:07.620
+O same site não pode ser strict, ele tem que ser none, porque eu estou rodando a aplicação localhost na porta 5.173
+
+23
+00:02:07.620 --> 00:02:26.880
+e vou fazer uma request para localhost na porta 3000, Então eu não posso ter o nonia que ele desabilita,
+
+24
+00:02:27.360 --> 00:02:32.140
+que faz com que eu permita fazer esse envio entre dois sites.
+
+25
+00:02:32.320 --> 00:02:35.340
+Por isso, aí o browser vai exigir que o Sequeiro seja igual a true.
+
+26
+00:02:36.460 --> 00:02:39.340
+Após colocar aqui o max age de...
+
+27
+00:02:41.720 --> 00:02:43.420
+A gente está com um minuto, né?
+
+28
+00:02:44.820 --> 00:02:48.760
+Então aqui vai ser 60 mil segundos,
+
+29
+00:02:49.100 --> 00:02:51.400
+que é o tempo de vida do token, posso colocar o mesmo tempo de vida,
+
+30
+00:02:51.960 --> 00:02:54.240
+e o path com barra.
+
+31
+00:02:55.500 --> 00:03:01.780
+Isso significa que esse cookie vai ser enviado para todos os endereços que eu tiver na minha API.
+
+32
+00:03:03.040 --> 00:03:03.520
+Maravilha.
+
+33
+00:03:03.520 --> 00:03:20.060
+Então vou pegar aqui e fazer para o refresh. Então, aqui eu mudo para refresh token e aqui também.
+
+34
+00:03:25.960 --> 00:03:29.040
+Mesma coisa, http only, secure no gem for production, same site
+
+35
+00:03:29.040 --> 00:03:32.240
+Aqui já são 7 dias
+
+36
+00:03:32.240 --> 00:03:35.320
+Se não me engano, acho que são
+
+37
+00:03:35.320 --> 00:03:39.760
+6 milhões, alguma coisa
+
+38
+00:03:39.760 --> 00:03:43.920
+6 milhões
+
+39
+00:03:43.920 --> 00:03:49.540
+É exatamente isso aqui que a IA está me apontando
+
+40
+00:03:49.540 --> 00:03:50.880
+vou colocar aqui 7 dias
+
+41
+00:03:50.880 --> 00:03:54.200
+e aqui que está o ponto
+
+42
+00:03:54.200 --> 00:03:56.600
+eu não preciso ficar enviando esse Refresh Token
+
+43
+00:03:56.600 --> 00:03:58.200
+sempre, se eu deixar a path
+
+44
+00:03:58.200 --> 00:04:00.240
+barra, ele vai ser enviado
+
+45
+00:04:00.240 --> 00:04:03.020
+qual que é o endereço que eu preciso de fato
+
+46
+00:04:03.020 --> 00:04:04.900
+receber esse Refresh Token
+
+47
+00:04:04.900 --> 00:04:05.040
+então já estou adiantando aqui de fato receber esse Refresh Token.
+
+48
+00:04:06.960 --> 00:04:08.100
+Então, já estou adiantando aqui.
+
+49
+00:04:11.220 --> 00:04:11.720
+É o barra Refresh Token, então a gente vai colocar o mesmo endereço.
+
+50
+00:04:15.480 --> 00:04:16.480
+O domain não precisa ser preenchido, ele vai ser omitido.
+
+51
+00:04:20.960 --> 00:04:21.160
+O browser já vai entender que, como sou eu, localhost na porta 3000,
+
+52
+00:04:22.620 --> 00:04:25.600
+ele vai colocar o domain como localhost, ou colocaria o domain como o domain
+
+53
+00:04:25.600 --> 00:04:28.960
+real da aplicação quando ela estiver rodando em produção.
+
+54
+00:04:28.960 --> 00:04:32.380
+Então o que eu vou fazer aqui agora?
+
+55
+00:04:32.380 --> 00:04:39.540
+Depois que eu tenho os tokens na mão, eu faço, passo aqui o accessToken e passo o
+
+56
+00:04:39.540 --> 00:04:46.100
+refreshToken. tá?
+
+57
+00:04:46.780 --> 00:04:47.940
+a gente vai fazer isso depois
+
+58
+00:04:47.940 --> 00:04:50.120
+para o refresh token mesmo, mas
+
+59
+00:04:50.120 --> 00:04:51.560
+não precisa fazer isso agora
+
+60
+00:04:51.560 --> 00:04:54.420
+então vamos abrir aqui
+
+61
+00:04:54.420 --> 00:04:56.580
+a aplicação
+
+62
+00:04:56.580 --> 00:04:58.740
+npm run dev
+
+63
+00:04:58.740 --> 00:05:00.380
+e vamos fazer a nossa
+
+64
+00:05:00.380 --> 00:05:01.980
+chamada aqui para o login
+
+65
+00:05:01.980 --> 00:05:04.820
+então ele vai retornar o header set cookie
+
+66
+00:05:04.820 --> 00:05:09.280
+com os dois cookies aqui para o login. Então ele vai retornar o headerSetCookie com os dois cookies. Aqui começa o RefreshToken.
+
+67
+00:05:09.280 --> 00:05:25.100
+AccessToken, RefreshToken. Beleza. Então, com isso aqui feito, nós já temos os tokens sendo criados. Vamos verificar as opções.
+
+68
+00:05:27.700 --> 00:05:28.200
+Está vendo que é o path, é barra refresh token, mas
+
+69
+00:05:30.400 --> 00:05:31.300
+tem aqui o max age
+
+70
+00:05:34.600 --> 00:05:35.840
+com o path, o expire, aquilo coloca
+
+71
+00:05:37.200 --> 00:05:37.460
+quando ele vai expirar,
+
+72
+00:05:40.040 --> 00:05:40.560
+http only, same site,
+
+73
+00:05:43.600 --> 00:05:44.240
+none e non secure, porque senão ele vai exigir
+
+74
+00:05:50.400 --> 00:05:51.000
+o https. Então nós estamos fazendo aqui a criação do token.
+

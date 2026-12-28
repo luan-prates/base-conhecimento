@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.660
+Salve, Deus, beleza? Continua a nossa saga aqui, o nosso exemplo, o nosso exemplo freestyle do nosso curso de REST.
+
+2
+00:00:08.160 --> 00:00:25.060
+Agora vamos falar sobre a parte do cart
+
+3
+00:00:25.060 --> 00:00:27.540
+está sendo implementada
+
+4
+00:00:27.540 --> 00:00:29.540
+utilizando cookie, né?
+
+5
+00:00:29.980 --> 00:00:30.720
+Então eu tenho que pegar
+
+6
+00:00:30.720 --> 00:00:33.960
+na hora que eu fiz aqui a criação
+
+7
+00:00:33.960 --> 00:00:35.680
+do carrinho,
+
+8
+00:00:35.940 --> 00:00:37.740
+ele fica lá na seção do servidor,
+
+9
+00:00:38.000 --> 00:00:38.960
+vem como cookie
+
+10
+00:00:38.960 --> 00:00:41.980
+para o cliente, e o cliente sempre tem que
+
+11
+00:00:41.980 --> 00:00:44.260
+passar no get cart,
+
+12
+00:00:44.440 --> 00:00:50.980
+no remove itemCart, no removeItemFromCart, no clearCart, e no createOrder.
+
+13
+00:00:52.320 --> 00:00:59.460
+Então, eu já tenho aqui, no momento, essas operações que estão utilizando cookie.
+
+14
+00:00:59.600 --> 00:01:03.240
+Quando eu estou utilizando cookie, eu não estou trabalhando com o conceito de stateless,
+
+15
+00:01:03.740 --> 00:01:08.460
+porque o estado, na verdade, o servidor vai precisar conhecer o estado
+
+16
+00:01:08.460 --> 00:01:25.680
+para poder processar alguma coisa, a gente vai estar saindo daquele princípio do REST que a gente precisa fazer o envio da request e o servidor não precisa
+
+17
+00:01:25.680 --> 00:01:28.300
+de consultar
+
+18
+00:01:28.300 --> 00:01:29.900
+um estado para que
+
+19
+00:01:29.900 --> 00:01:31.820
+ele faça o processamento daquela request.
+
+20
+00:01:32.160 --> 00:01:34.380
+O cliente tem que enviar a request
+
+21
+00:01:34.380 --> 00:01:36.060
+do zero e permitir
+
+22
+00:01:36.060 --> 00:01:37.840
+que o servidor processe ela
+
+23
+00:01:37.840 --> 00:01:39.920
+de forma independente.
+
+24
+00:01:40.000 --> 00:01:41.320
+Por quê? O que vai acontecer aqui?
+
+25
+00:01:42.280 --> 00:01:43.760
+Se eu tiver lá
+
+26
+00:01:43.760 --> 00:01:45.660
+pegar o readme.
+
+27
+00:01:46.360 --> 00:01:51.660
+Se a gente acabar tendo essa sessão que é criada ali do lado do servidor...
+
+28
+00:01:53.660 --> 00:01:55.660
+Em memória...
+
+29
+00:01:57.660 --> 00:01:59.600
+Aí complicou.
+
+30
+00:01:59.600 --> 00:02:05.260
+É porque se eu tiver réplicas dessa aplicação, réplica 1, réplica 2 e réplica 3,
+
+31
+00:02:08.100 --> 00:02:12.180
+quando criou o carrinho, criou aqui na réplica 1.
+
+32
+00:02:17.000 --> 00:02:17.940
+Criou o carrinho.
+
+33
+00:02:19.740 --> 00:02:23.840
+Aí na hora que eu vou fazer a compra, na verdade não tem como garantir, né?
+
+34
+00:02:23.840 --> 00:02:24.460
+Na hora que eu vou fazer a compra, na verdade não tem como garantir, né?
+
+35
+00:02:32.680 --> 00:02:32.780
+Você, se você enviar para a réplica 2, o que está aqui na memória da réplica 1 não está na réplica 2.
+
+36
+00:02:37.000 --> 00:02:37.160
+Então na hora que você vai criar o pedido, criar a ordem, você não tem acesso.
+
+37
+00:02:40.080 --> 00:02:42.200
+Ele vai falar que não existe, porque ele não tem acesso.
+
+38
+00:02:45.060 --> 00:02:49.140
+E aí, como que a gente vai gerenciar isso? Aí existem estratégias que podem ser feitas
+
+39
+00:02:49.140 --> 00:02:51.520
+Stick session, na verdade
+
+40
+00:02:51.520 --> 00:02:58.800
+Quando você tem o balanceador de carga na frente dessas aplicações
+
+41
+00:02:58.800 --> 00:03:04.060
+Aí você vai ligar o usuário a essa réplica indefinidamente
+
+42
+00:03:04.060 --> 00:03:07.580
+Independente do número de requests que elas estão recebendo aqui.
+
+43
+00:03:08.020 --> 00:03:10.360
+Se eu criei o carrinho nessa réplica,
+
+44
+00:03:10.500 --> 00:03:14.760
+as outras chamadas vão acabar indo somente para a réplica 1.
+
+45
+00:03:14.840 --> 00:03:17.100
+Eu tenho problema de escala aqui,
+
+46
+00:03:17.380 --> 00:03:24.020
+porque se eu ligo o usuário a essa réplica,
+
+47
+00:03:24.020 --> 00:03:25.940
+ela está totalmente dependente dela.
+
+48
+00:03:27.220 --> 00:03:31.520
+Lembra lá do princípio que eu tenho que conseguir trocar, escalar,
+
+49
+00:03:32.020 --> 00:03:37.480
+sem que isso afete, sem que o cliente fique acoplado ao servidor?
+
+50
+00:03:37.580 --> 00:03:39.640
+E aqui a gente está fazendo esse acoplamento.
+
+51
+00:03:40.040 --> 00:03:43.980
+Eu tenho que conseguir criar aqui quantas réplicas forem,
+
+52
+00:03:44.360 --> 00:03:47.780
+inclusive essa réplica aqui, ela pode morrer a qualquer momento,
+
+53
+00:03:48.160 --> 00:03:50.740
+e eu continuar trabalhando com a minha aplicação.
+
+54
+00:03:51.340 --> 00:03:57.920
+Aí eu posso pensar assim, tá, então eu não vou trabalhar com a seção do servidor em memória,
+
+55
+00:03:57.920 --> 00:04:05.420
+a gente pode trabalhar a princípio em arquivo, e aí ter aqui um compartilhamento de um sistema de arquivos
+
+56
+00:04:05.420 --> 00:04:07.720
+entre essas réplicas
+
+57
+00:04:07.720 --> 00:04:10.160
+mas mesmo assim, quando eu
+
+58
+00:04:10.160 --> 00:04:11.940
+recebo a chamada
+
+59
+00:04:11.940 --> 00:04:13.740
+a gente vai ter que recuperar
+
+60
+00:04:13.740 --> 00:04:15.860
+essa sessão, pra poder
+
+61
+00:04:15.860 --> 00:04:17.620
+avaliar lá tudo bonitinho
+
+62
+00:04:17.620 --> 00:04:19.320
+e aí permitir que
+
+63
+00:04:19.320 --> 00:04:22.240
+essa solicitação
+
+64
+00:04:22.240 --> 00:04:23.940
+seja feita, vamos supor que
+
+65
+00:04:23.940 --> 00:04:27.460
+criar o pedido, eu poderia enviar para qualquer réplica, não tem problema,
+
+66
+00:04:27.460 --> 00:04:35.660
+porque está todo mundo ligado ali ao files, mas aí o que a gente vai acabar tendo, se você não se preocupar,
+
+67
+00:04:36.000 --> 00:04:46.820
+como eu estou trabalhando com arquivo, eu posso ter uma disputa para poder escrever nesse file aqui e gerar um problema de concorrência entre eles.
+
+68
+00:04:47.180 --> 00:04:48.580
+Aí eu tenho um problema de performance.
+
+69
+00:04:49.140 --> 00:04:54.380
+Se eu jogasse para um banco de dados ou um lugar externo que fosse mais adequado,
+
+70
+00:04:54.440 --> 00:05:00.080
+inclusive eu conseguiria fazer com que o usuário acessasse um outro browser do celular
+
+71
+00:05:00.080 --> 00:05:02.100
+e continuasse ali com o carrinho, beleza.
+
+72
+00:05:02.100 --> 00:05:03.760
+Mas mesmo assim é aquela história.
+
+73
+00:05:02.100 --> 00:05:02.540
+lá e continuasse ali com o carrinho, beleza.
+
+74
+00:05:03.980 --> 00:05:04.420
+Mas mesmo assim é aquela história, né?
+
+75
+00:05:06.100 --> 00:05:08.120
+Para que o servidor processe
+
+76
+00:05:08.120 --> 00:05:09.940
+aquela requisição, ele precisa recuperar
+
+77
+00:05:09.940 --> 00:05:11.320
+um estado do usuário
+
+78
+00:05:11.320 --> 00:05:14.340
+que o HTTP não está fazendo
+
+79
+00:05:14.340 --> 00:05:15.760
+para que ele faça
+
+80
+00:05:15.760 --> 00:05:17.800
+o processamento. E aí mesmo assim
+
+81
+00:05:17.800 --> 00:05:19.660
+eu vou ter problemas ali para poder
+
+82
+00:05:19.660 --> 00:05:21.360
+fazer o escalonamento, né? Porque
+
+83
+00:05:21.360 --> 00:05:23.640
+na hora, dependendo do banco de dados
+
+84
+00:05:23.640 --> 00:05:27.300
+que eu esteja fazendo, eu tenho que tomar cuidado com a minha tabela de sessão
+
+85
+00:05:27.300 --> 00:05:31.760
+a minha tabela de sessão muitas vezes pode ter muita escrita e leitura nela
+
+86
+00:05:31.760 --> 00:05:34.880
+e isso está impactando na performance do meu servidor
+
+87
+00:05:34.880 --> 00:05:40.040
+aí a gente vai ter que lidar com os problemas dessa sessão, sendo que a gente poderia estar trabalhando
+
+88
+00:05:40.040 --> 00:05:44.140
+de forma stateless. A questão aqui também não é a gente fazer
+
+89
+00:05:44.140 --> 00:05:46.740
+a demonização de sessão e cookie, por quê?
+
+90
+00:05:48.440 --> 00:05:54.720
+Essa forma que se fazia lá no começo da web para que a gente mantivesse o usuário autenticado,
+
+91
+00:05:54.780 --> 00:06:05.680
+porque justamente a natureza do protocolo HTTP é stateless, sistemas hoje continuam utilizando sessão e cookie, mas a questão que a gente está falando aqui é de uma API
+
+92
+00:06:05.680 --> 00:06:10.220
+que quer ter uma interface de comunicação
+
+93
+00:06:10.220 --> 00:06:15.120
+permitindo trabalhar com aqueles princípios lá de ser escalável,
+
+94
+00:06:15.340 --> 00:06:18.220
+status, independente, que eu possa criar várias réplicas,
+
+95
+00:06:18.360 --> 00:06:21.840
+posso colocar servidor proxy na frente, posso fazer tudo isso.
+
+96
+00:06:22.260 --> 00:06:26.140
+Então, sempre quando é status, eu tenho uma série de barreiras.
+
+97
+00:06:26.280 --> 00:06:28.360
+Mesmo que eu jogue isso para um
+
+98
+00:06:28.360 --> 00:06:29.980
+terceiro que é o banco de dados,
+
+99
+00:06:30.100 --> 00:06:31.940
+mesmo assim tem que ficar recuperando e gerenciando
+
+100
+00:06:31.940 --> 00:06:34.040
+essa sessão e aí tem outros problemas também
+
+101
+00:06:34.040 --> 00:06:35.680
+que vão acontecer na sua
+
+102
+00:06:35.680 --> 00:06:37.440
+aplicação. Então,
+
+103
+00:06:38.460 --> 00:06:40.080
+a gente precisa
+
+104
+00:06:40.080 --> 00:06:41.960
+resolver isso aqui. Nós
+
+105
+00:06:41.960 --> 00:06:43.140
+não vamos trabalhar
+
+106
+00:06:43.140 --> 00:06:45.920
+nessa questão do carrinho aqui com
+
+107
+00:06:45.920 --> 00:06:47.940
+cookie, nós vamos ter que encontrar
+
+108
+00:06:47.940 --> 00:06:49.780
+uma forma, o usuário não está autenticado
+
+109
+00:06:49.780 --> 00:06:52.140
+mas a gente vai ter que encontrar uma forma de trabalhar
+
+110
+00:06:52.140 --> 00:06:54.120
+e segura para que ele possa
+
+111
+00:06:54.120 --> 00:06:55.640
+adicionar os produtos no carrinho
+
+112
+00:06:55.640 --> 00:06:57.860
+mesmo que ele não esteja autenticado
+
+113
+00:06:57.860 --> 00:06:59.840
+existem muitas
+
+114
+00:06:59.840 --> 00:07:01.920
+APIs que na verdade vão trabalhar de
+
+115
+00:07:01.920 --> 00:07:03.900
+forma híbrida, elas trabalham
+
+116
+00:07:03.900 --> 00:07:07.060
+com JWT, trabalham também com o KUK.
+
+117
+00:07:07.600 --> 00:07:10.520
+Isso é até aceitável, mas você tem que ter a consciência
+
+118
+00:07:10.520 --> 00:07:15.460
+que você vai ter esses problemas para poder tornar isso independente
+
+119
+00:07:15.460 --> 00:07:19.940
+porque você acopla o estado da sessão sempre lá,
+
+120
+00:07:20.100 --> 00:07:22.040
+o cliente e também o servidor.
+
+121
+00:07:22.140 --> 00:07:26.100
+Você pode ter isso, mas você sabe que você vai ter que lidar com esses problemas.
+
+122
+00:07:26.260 --> 00:07:27.140
+A consciência é essa.
+
+123
+00:07:27.920 --> 00:07:29.960
+Então, show de bola, pessoal. Então, vamos seguindo
+
+124
+00:07:29.960 --> 00:07:31.380
+a nossa saga. É isso aí.
+
+125
+00:07:31.940 --> 00:07:32.480
+E até a próxima.
+

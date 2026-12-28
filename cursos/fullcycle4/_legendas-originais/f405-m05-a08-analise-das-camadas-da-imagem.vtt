@@ -1,0 +1,118 @@
+WEBVTT
+
+1
+00:00:00.520 --> 00:00:30.490
+Nesta aula nós vamos ver duas ferramentas que vão nos ajudar a analisar as camadas da nossa imagem. É muito importante ver isso porque nós temos que ver quais camadas que estão presentes, aí nós vamos ter até noção dos comandos de forma mais fácil, e o quanto essas camadas estão ocupando. Porque pode ser que nós cometemos algum deslize, tenha alguma camada onerando o tamanho da imagem. Lembre-se do objetivo, ela tem que ser pequena.
+
+2
+00:00:32.030 --> 00:00:55.400
+Então o primeiro deles, nós vamos trabalhar com o próprio docker history, que é um comando que eu passo aqui em uma imagem com uma tag qualquer, ele vai mostrar todas as camadas. Aqui ele listou todas as camadas daquela imagem node que nós criamos através do docker emit, veja que ele ordena aqui por ordem
+
+3
+00:00:56.480 --> 00:01:16.900
+decrescente em relação a data de criação da layer veja que quatro meses atrás é tudo que são comandos ali da própria imagem do Node então a imagem baseada no alpine aí tem um cmd também que é considerado uma camada quando você vê aqui esse 0 bytes
+
+4
+00:01:19.190 --> 00:01:38.450
+pode ser que não tenha necessariamente uma camada. Vou dar um exemplo, por exemplo, que a Orkdi acaba gerando de fato lá naquela pasta blobs uma camada, porque ele acaba criando a pasta. Agora, para o caso de um env, que está sendo considerado oficialmente uma camada, mas ele não vai gerar
+
+5
+00:01:38.450 --> 00:02:06.750
+uma estrutura de arquivos, ele vai ficar apenas nos metadados, tá? Então nem tudo que tá aqui, zero, significa que não tem uma camada, depende exatamente da instrução. Então eu tenho a definição do env da versão do Node, aqui a criação do usuário, criação do usuário não root, que se chama node.id1000, olha que isso tá dando 149 megas, né? Será que isso aqui tá errado? Vamos analisar depois.
+
+6
+00:02:06.900 --> 00:02:25.060
+Aí tem outro comando que está gerando 5 megas, aí tem o entry point, aquela questão de combinar o command com o entry point que eu tinha falado na aula anterior, a imagem do Node faz isso, e daqui dessas 46 horas pra cima aqui foi justamente
+
+7
+00:02:25.750 --> 00:02:44.330
+a imagem que nós geramos. Então, tudo instruções personalizadas. Nós podemos ver que o npm install, através do CI, ele gerou apenas 6 MB, isso aqui é apenas a NodeModules. A NodeModules normalmente vai gerar mais que isso aqui, se você tiver um programa mais robusto com Node, né?
+
+8
+00:02:46.200 --> 00:03:13.670
+mas enfim, aqui já dá pra gente poder ter uma noção do que é a imagem base do que nós estamos construindo e talvez dê pra gente poder até dar uma... aqui dá pra dar uma otimizada ainda se a gente quiser é gerado alguns lixos aí com a NodeModules, mas... e esse 149 megas aqui, será que isso tá certo? eu posso rodar esse comando com a opção notruncate, só coloco notrunc
+
+9
+00:03:15.220 --> 00:03:40.710
+E aí ele vai mostrar a mesma coisa, porém com o comando completo. Olha só a criação do usuário, que ele acrescenta um monte de coisas. Então tem APK Edge fazendo instalação de libstd++, tem Kernel meio também das dependências, tem um monte de coisas acontecendo aqui. Aí justifica realmente o porquê ele gera esses 149 MB ali, né?
+
+10
+00:03:41.570 --> 00:04:05.260
+Mas aqui não fica muito legal, porque até mesmo se eu abrir, acho que em tela toda aqui, não vai ficar muito bom. A gente pode fazer esse comando jogando para um arquivo de txt ou algo assim, né? Então, aqui eu posso abrir o arquivo e fica muito melhor agora. Se eu quiser analisar aquele comando de criação do usuário, acho que é esse aqui, né? É esse aqui.
+
+11
+00:04:08.160 --> 00:04:33.830
+Fica mais fácil para poder analisar o comando, poder quebrar linha aqui, enfim. Então o comando básico para a gente já poder ter uma ideia. Somente com o history nós não conseguimos ter noção do que está presente dentro da camada. Temos noção do total que ocupa na imagem. Mas aqui nós poderíamos ver se às vezes não poderia ser removido alguma coisa que é necessária.
+
+12
+00:04:33.830 --> 00:04:56.830
+Também no npm install, às vezes acaba gerando lixo que não é somente dentro da própria NodeModules, mas acaba gerando em outros lugares também. Então é importante ver o que cada camada está gerando. Com History isso não é possível. Mas nós podemos usar essa ferramenta aqui chamada de Dive. Ela tem 51.000
+
+13
+00:04:58.550 --> 00:05:17.080
+A ferramenta é parecida com o History, porém bem mais avançada, nós vamos ter esse cenário aqui você roda o comando com uma imagem e aí ele vai te dar um programinha para que você possa até fazer interações
+
+14
+00:05:17.080 --> 00:05:37.410
+e fazer uma inspeção mais apurada. Nós podemos rodar esse cara com docker ou você pode instalar na sua máquina também, tem instruções aqui de como fazer a instalação, eu tenho ele instalado direto, eu vou usar o comando div mais o nome da imagem com a tag qualquer, então podemos passar div test
+
+15
+00:05:37.410 --> 00:05:58.830
+aí se a imagem não existir ele vai baixar para sua máquina e aqui nós vamos ter um programa para poder brincar e analisar todas essas camadas nós temos informações detalhadas ele vai fazer uma divisão de duas partes aqui nesse programa do lado esquerdo tem informações sobre
+
+16
+00:05:59.570 --> 00:06:27.190
+as layers existentes, qual é a layer que eu estou selecionando aqui porque eu posso usar as setas do teclado e detalhes sobre a imagem, como eu tenho aqui o nome dela, ela está ocupando 169 megas e tem esse potencial de espaço desperdiçado de 81k que é muito pouco né, então tem algumas coisas que nós poderíamos ter economizado e o armazenamento, a eficiência do armazenamento da imagem que está em 99%
+
+17
+00:06:28.160 --> 00:06:45.300
+tirando esses 81 casos aqui ela iria para 100% mas já é um parâmetro tá do lado direito tem toda a árvore de arquivos nós conseguimos ver é toda essa árvore inclusive até extrair os arquivos se for necessário
+
+18
+00:06:46.840 --> 00:07:15.540
+que é muito legal, né? Vamos brincar aqui um pouquinho com isso. Então aqui ele tá mostrando... ele tá ocultando aqueles envs, aquelas informações que não são de fato armazenamentos gerados, só ficam nos metadados. Então aqui nós temos aquele comando que gera 149 MB. Aí se eu aperto Tab, aí ele vem aqui com essa bolinha pra cá pra mostrar aonde que eu estou e eu posso navegar entre esses arquivos.
+
+19
+00:07:22.120 --> 00:07:43.820
+Aqui embaixo mostra todas as opções que nós temos em relação a eles. Se eu quiser ocultar uma pasta, é só usar o espaço. Então... Nós já conseguimos ver aqui que aquele comando de criar usuário, ele afetou o etcd.
+
+20
+00:07:44.580 --> 00:08:08.780
+até criou aqui o home-node, porque ele exatamente vai criar a pasta do usuário, mas ele afetou também aqui o banco de dados do apk do Alpine. E aí eu posso voltar pra cá de novo e aí eu vou andando, por exemplo, posso pegar o npm install, aí volto pra cá, vamos minimizar essas pastas.
+
+21
+00:08:08.930 --> 00:08:34.700
+nós vamos ver aqui embaixo que a pasta de usr na verdade até essa parte, gerou um node compile cache que não tem necessidade, pode ser removido inclusive mas aqui acho que ele só está com um e-mail as vezes esse potencial de espaço desperdiçado não é exatamente, você pode remover mais coisas então aqui eu tenho um e-mail
+
+22
+00:08:35.750 --> 00:08:59.340
+Mas aqui na pasta de USR que eu vou ter a pasta source com os arquivos da NodeMods e etc. Então consigo ver cada tamanho de armazenamento de cada arquivo, inclusive as permissões também pode ser muito interessante. Também vejo aqui qual o usuário que está pertencendo a esses arquivos também.
+
+23
+00:09:03.690 --> 00:09:27.610
+Nós podemos voltar pra cá, pra essa parte dos layers. Aqui embaixo, onde ele tá mostrando o Show Layers Change, tá selecionado. Eu posso colocar CTRL A, aí ele vai mostrar as mudanças agregadas. Então agora... Vou voltar aqui pra direita. Vamos subir.
+
+24
+00:09:28.960 --> 00:09:58.660
+À medida que as instruções vão sendo executadas, nós vamos tendo várias transformações na imagem. Então, ele vai mostrando aqui, de amarelo, aonde mudou. Toda vez que ele mostra verde é algo que ele acrescentou. Também ele mostra arquivos que são removidos, mas não é o caso aqui. Mas é interessante porque ao chegar já nesse npm install, que nós podemos ver aqui,
+
+25
+00:10:03.360 --> 00:10:31.530
+Nós estamos exatamente aqui, né? Na linha 23. Então, ele já mexeu no etcd, já mexeu na home. Isso aqui é muito legal. Nós podemos usar essa ferramenta no processo de construção da imagem de produção como uma barreira para poder impedir que imagens não otimizadas, não pequenas, vão para a produção. Nós podemos usar esse image...
+
+26
+00:10:33.400 --> 00:10:50.820
+A imagem tem que ter 95% de eficiência Se estiver abaixo disso, o CI nem vai rodar, minha aplicação nem vai para a produção
+
+27
+00:10:51.020 --> 00:11:12.310
+então a gente está conversando aqui de formas de otimizar também o processo de entrega desse software então você vai ter uma série de ferramentas podem ser agregadas que vão usar essas informações da imagem de uma forma geral a eficiência dela e outras informações para que de fato você possa produzir essa imagem com qualidade pode ser
+
+28
+00:11:12.310 --> 00:11:35.420
+algo muito ruim se a sua eficiência vai se reduzindo você não vê isso acontecer quando você vê a sua imagem ela tá tendo um custo alto de armazenamento por causa do tamanho dela e também está demorando muito mais para poder colocar o software no app que precisa baixar a imagem agora ela está muito grande e assim
+
+29
+00:11:35.420 --> 00:11:54.180
+A gente tem aqui uma imagem de 169 MB. Fácil, fácil, nós conseguimos chegar numa imagem que tem 1 GB, 2 GB. Então pense que você vai ter que transacionar isso toda hora que você vai lidar com essa imagem. Então, Docker, History e o Dive ajudam muito nesse processo de análise.
+

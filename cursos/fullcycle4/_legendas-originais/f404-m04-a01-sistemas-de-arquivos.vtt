@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.540
+Bom, pessoal, para a gente ir aí, vamos dizer, para a última parte desse nosso curso,
+
+2
+00:00:08.640 --> 00:00:11.000
+Containers Deep Dive aqui para a gente,
+
+3
+00:00:11.880 --> 00:00:16.220
+eu quero falar para você sobre sistemas de arquivos, tá?
+
+4
+00:00:16.360 --> 00:00:20.040
+E por que eu coloquei entre aspas sistemas de arquivos?
+
+5
+00:00:20.980 --> 00:00:24.620
+Normalmente, quando a gente fala em sistemas de arquivos,
+
+6
+00:00:22.880 --> 00:00:24.620
+normalmente quando a gente fala em sistemas de arquivos
+
+7
+00:00:24.620 --> 00:00:27.300
+a gente está acostumado
+
+8
+00:00:27.300 --> 00:00:28.680
+com sistemas de arquivos
+
+9
+00:00:28.680 --> 00:00:31.020
+meio que normais do nosso sistema
+
+10
+00:00:31.020 --> 00:00:31.600
+operacional
+
+11
+00:00:31.600 --> 00:00:35.160
+por outro lado, o que acontece
+
+12
+00:00:35.160 --> 00:00:37.180
+existem alguns sistemas
+
+13
+00:00:37.180 --> 00:00:38.440
+de arquivos ou
+
+14
+00:00:38.440 --> 00:00:41.380
+pseudo sistemas de arquivos
+
+15
+00:00:41.380 --> 00:00:42.780
+que eles são criados
+
+16
+00:00:42.780 --> 00:00:44.540
+para facilitar
+
+17
+00:00:44.540 --> 00:00:46.280
+a execução
+
+18
+00:00:46.280 --> 00:00:48.080
+de containers, por exemplo, e pra
+
+19
+00:00:48.080 --> 00:00:49.660
+uma outra série de coisas, né?
+
+20
+00:00:49.940 --> 00:00:51.960
+Obviamente que eu quero focar muito mais
+
+21
+00:00:51.960 --> 00:00:54.160
+nessa parte de containers, e é por isso
+
+22
+00:00:54.160 --> 00:00:56.100
+que quando eu tô falando desses sistemas de
+
+23
+00:00:56.100 --> 00:00:58.220
+arquivos, são na realidade
+
+24
+00:00:58.220 --> 00:01:00.200
+pontos
+
+25
+00:01:00.200 --> 00:01:02.180
+que os nossos containers, quando eles
+
+26
+00:01:02.180 --> 00:01:04.500
+são executados, eles utilizam.
+
+27
+00:01:04.800 --> 00:01:10.000
+Quando eu mostrei para vocês ali aquele nosso arquivo config.json,
+
+28
+00:01:10.420 --> 00:01:14.960
+mostrando as especificações do nosso container
+
+29
+00:01:14.960 --> 00:01:18.100
+que iriam ser executados, naquela parte de mounts,
+
+30
+00:01:18.860 --> 00:01:22.200
+ele falava em quais pastas as coisas seriam montadas,
+
+31
+00:01:22.840 --> 00:01:26.000
+ou seja, do sistema operacional pai, né? Para o
+
+32
+00:01:26.000 --> 00:01:28.020
+container e também tinha a
+
+33
+00:01:28.020 --> 00:01:30.080
+especificação dos sistemas
+
+34
+00:01:30.080 --> 00:01:31.820
+de arquivos, tá? Então
+
+35
+00:01:31.820 --> 00:01:34.060
+aqui, esse vídeo,
+
+36
+00:01:34.140 --> 00:01:35.700
+esses vídeos aqui que a gente vai falar
+
+37
+00:01:35.700 --> 00:01:38.080
+especificamente disso, eu quero
+
+38
+00:01:38.080 --> 00:01:40.240
+trazer um pouco mais de clareza pra você,
+
+39
+00:01:40.460 --> 00:01:42.260
+obviamente que eu não vou me aprofundar
+
+40
+00:01:42.260 --> 00:01:44.040
+em sistemas de arquivos, mas eu quero
+
+41
+00:01:44.040 --> 00:01:46.240
+que você saiba que isso existe,
+
+42
+00:01:46.600 --> 00:01:48.000
+tá? Porque não existe
+
+43
+00:01:48.000 --> 00:01:49.940
+mágica por trás
+
+44
+00:01:49.940 --> 00:01:51.940
+da execução de containers, né?
+
+45
+00:01:52.320 --> 00:01:54.320
+Não adianta você, por exemplo,
+
+46
+00:01:54.840 --> 00:01:56.160
+pegar apenas todas
+
+47
+00:01:56.160 --> 00:01:58.200
+as pastas de um Alpine Linux,
+
+48
+00:01:58.200 --> 00:01:58.500
+tá?
+
+49
+00:01:59.800 --> 00:02:02.040
+E tentar executar essa parada. Por quê?
+
+50
+00:02:02.540 --> 00:02:04.480
+Porque apenas as pastas,
+
+51
+00:02:04.620 --> 00:02:06.860
+mesmo que tenha um monte de arquivos dentro,
+
+52
+00:02:07.340 --> 00:02:11.240
+elas não vão nos dar acesso, por exemplo, ao kernel.
+
+53
+00:02:11.880 --> 00:02:14.580
+Que é onde a gente consegue fazer execuções de comandos,
+
+54
+00:02:14.700 --> 00:02:18.260
+fazer I.O., ter recursos de rede e coisas desse tipo.
+
+55
+00:02:18.380 --> 00:02:20.140
+Então, isso aí é muito importante.
+
+56
+00:02:20.720 --> 00:02:23.920
+Da mesma forma que a gente precisa de diversas outras coisas,
+
+57
+00:02:23.920 --> 00:02:25.800
+para a parte de devices externos,
+
+58
+00:02:26.060 --> 00:02:28.900
+a gente tem muita coisa que é utilizada.
+
+59
+00:02:29.340 --> 00:02:32.920
+E por conta disso, quando esses nossos containers sobem,
+
+60
+00:02:33.480 --> 00:02:34.920
+no momento que eles sobem,
+
+61
+00:02:35.620 --> 00:02:39.620
+esse monte de pastas são montadas
+
+62
+00:02:39.620 --> 00:02:45.140
+e algumas delas são apontamentos para o próprio sistema operacional host,
+
+63
+00:02:45.640 --> 00:02:52.160
+mas algumas outras passas também são montadas para utilização ali no container
+
+64
+00:02:52.160 --> 00:02:58.300
+e você vai ver que algumas delas utilizam, por exemplo, um sistema de arquivo temporário.
+
+65
+00:02:58.780 --> 00:03:01.420
+Esse tipo de sistema de arquivo, a gente vai falar sobre isso,
+
+66
+00:03:01.580 --> 00:03:07.000
+ele ajuda na velocidade de execução porque ele tem algumas nuances um pouco diferentes
+
+67
+00:03:07.000 --> 00:03:10.200
+com sistemas de arquivo padrão que a gente utiliza na nossa máquina,
+
+68
+00:03:10.520 --> 00:03:14.000
+onde os dados, por exemplo, estão persistidos no disco.
+
+69
+00:03:14.380 --> 00:03:16.520
+Então, vamos falar um pouco sobre isso,
+
+70
+00:03:16.840 --> 00:03:21.040
+porque é extremamente importante que você entenda
+
+71
+00:03:21.040 --> 00:03:25.940
+a necessidade de sistemas de arquivos diferentes
+
+72
+00:03:25.940 --> 00:03:29.540
+para que a gente consiga fazer execuções do container
+
+73
+00:03:29.540 --> 00:03:32.180
+acessando o sistema operacional pai,
+
+74
+00:03:32.180 --> 00:03:36.180
+mas sem ter que instalar um sistema operacional inteiro
+
+75
+00:03:36.700 --> 00:03:41.420
+da mesma forma que uma máquina virtual acaba fazendo.
+
+76
+00:03:41.560 --> 00:03:43.880
+E eu acho que esse aí é o grande ponto.
+
+77
+00:03:44.160 --> 00:03:46.620
+Toda vez que a gente está criando uma máquina virtual,
+
+78
+00:03:46.820 --> 00:03:50.460
+ele está duplicando e reinstalando completamente o ambiente
+
+79
+00:03:50.460 --> 00:03:53.820
+e tem uma camada de virtualização que possui.
+
+80
+00:03:53.820 --> 00:03:58.980
+No nosso caso, quando a gente está falando de execução de containers,
+
+81
+00:03:59.120 --> 00:04:01.240
+a gente não reinstala o sistema operacional.
+
+82
+00:04:01.740 --> 00:04:04.620
+A gente tem as pastas que são utilizadas naquele container
+
+83
+00:04:04.620 --> 00:04:06.320
+e a gente faz a montagem
+
+84
+00:04:06.320 --> 00:04:08.260
+para que o container tenha acesso
+
+85
+00:04:08.260 --> 00:04:10.180
+a alguns pontos importantes do sistema
+
+86
+00:04:10.180 --> 00:04:11.920
+operacional para que ele consiga
+
+87
+00:04:11.920 --> 00:04:14.060
+estar em execução. E é por conta
+
+88
+00:04:14.060 --> 00:04:16.000
+disso, por exemplo, que você
+
+89
+00:04:16.000 --> 00:04:18.040
+não necessariamente, quando executa
+
+90
+00:04:18.040 --> 00:04:20.000
+um container, você precisa
+
+91
+00:04:20.000 --> 00:04:21.440
+ter essas pastas.
+
+92
+00:04:21.740 --> 00:04:23.920
+Nesse caso, por exemplo, que a gente deu
+
+93
+00:04:23.920 --> 00:04:25.700
+o exemplo do Alpine Linux,
+
+94
+00:04:25.880 --> 00:04:27.640
+eu quero um Linux rodando.
+
+95
+00:04:28.140 --> 00:04:29.940
+Então, nesse caso aí, eu preciso
+
+96
+00:04:29.940 --> 00:04:31.880
+ter as pastas do Linux, tem que ter os
+
+97
+00:04:31.880 --> 00:04:33.660
+apontamentos e coisas desse tipo.
+
+98
+00:04:34.180 --> 00:04:36.000
+Porém, existem imagens, por exemplo,
+
+99
+00:04:36.100 --> 00:04:37.460
+que é baseado na Scratch,
+
+100
+00:04:37.880 --> 00:04:40.060
+que é uma imagem completamente vazia.
+
+101
+00:04:40.580 --> 00:04:42.160
+E essa imagem completamente
+
+102
+00:04:42.160 --> 00:04:44.060
+vazia, ela vai permitir
+
+103
+00:04:44.060 --> 00:04:46.140
+que você tenha apenas
+
+104
+00:04:46.140 --> 00:04:49.660
+os arquivos que você precisa para rodar esse projeto
+
+105
+00:04:49.660 --> 00:04:51.460
+mas você não tem comando nenhum
+
+106
+00:04:51.460 --> 00:04:53.420
+você não tem sistema operacional nenhum ali
+
+107
+00:04:53.420 --> 00:04:57.240
+trabalhando em conjunto para fazer a coisa rodar.
+
+108
+00:04:57.460 --> 00:05:01.180
+Então é muito interessante como cada imagem de container
+
+109
+00:05:01.180 --> 00:05:04.120
+ela possui as suas peculiaridades
+
+110
+00:05:04.120 --> 00:05:06.180
+onde você consegue ter até
+
+111
+00:05:06.180 --> 00:05:07.600
+acesso a um sistema operacional,
+
+112
+00:05:08.040 --> 00:05:09.880
+ou como você tem algo
+
+113
+00:05:09.880 --> 00:05:12.400
+completamente vazio, apenas
+
+114
+00:05:12.400 --> 00:05:14.280
+por exemplo, com os arquivos que você quiser,
+
+115
+00:05:14.800 --> 00:05:16.180
+ou até mesmo, né?
+
+116
+00:05:16.580 --> 00:05:18.080
+Completamente vazio, sem
+
+117
+00:05:18.080 --> 00:05:20.100
+nenhum arquivo ali dentro.
+
+118
+00:05:20.100 --> 00:05:22.320
+Ou seja, uma imagem completamente
+
+119
+00:05:22.320 --> 00:05:23.700
+em branco
+
+120
+00:05:23.700 --> 00:05:25.780
+que você acaba tendo.
+
+121
+00:05:26.060 --> 00:05:29.600
+Então, próximo vídeo, a gente vai começar a falar um pouco
+
+122
+00:05:29.600 --> 00:05:31.680
+sobre cada um desses sistemas de arquivos.
+
+123
+00:05:32.180 --> 00:05:35.320
+Novamente, a minha ideia aqui não é fazer um aprofundamento,
+
+124
+00:05:35.460 --> 00:05:38.940
+depois, se você quiser, você pode até olhar isso com mais calma,
+
+125
+00:05:39.240 --> 00:05:41.860
+mas o nosso ponto importante aqui é você entender
+
+126
+00:05:41.860 --> 00:05:46.120
+que a gente tem diversos sistemas de arquivos ou pseudo sistemas
+
+127
+00:05:46.120 --> 00:05:47.840
+de arquivo pra que nós
+
+128
+00:05:47.840 --> 00:05:49.980
+possamos fazer execução de um
+
+129
+00:05:49.980 --> 00:05:52.020
+container e ter acesso a
+
+130
+00:05:52.020 --> 00:05:54.080
+informações que são importantes
+
+131
+00:05:54.080 --> 00:05:55.900
+pra execução ali no
+
+132
+00:05:55.900 --> 00:05:57.960
+sistema operacional, fechou? Então vamos
+
+133
+00:05:57.960 --> 00:06:00.020
+lá pro nosso próximo vídeo onde a gente vai começar
+
+134
+00:06:00.020 --> 00:06:00.800
+a falar sobre isso.
+

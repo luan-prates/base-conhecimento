@@ -1,0 +1,658 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.340
+Agora que nós já fizemos o nosso primeiro exemplo com o Dead Letter Exchange ou Dead Letter Kiwi,
+
+2
+00:00:06.360 --> 00:00:10.960
+vamos pensar um pouco mais nesse cenário de reprocessamento de mensagens.
+
+3
+00:00:11.760 --> 00:00:18.340
+Como eu disse lá na aula teórica, é necessário ter um olhar mais amplo para esse recurso,
+
+4
+00:00:18.340 --> 00:00:21.840
+porque não existe uma forma correta de implementá-lo.
+
+5
+00:00:22.220 --> 00:00:27.900
+O objetivo, no final das contas, é livrar a fila principal de ficar com
+
+6
+00:00:27.900 --> 00:00:32.080
+mensagens presas. Quanto mais essa fila ficar
+
+7
+00:00:32.080 --> 00:00:36.020
+liberada, melhor vai ser para que mensagens que vão
+
+8
+00:00:36.020 --> 00:00:40.060
+chegando sejam processadas pelo consumidor e as
+
+9
+00:00:40.060 --> 00:00:44.320
+que estão com falha vão para outras filas, então eu tenho
+
+10
+00:00:44.320 --> 00:00:48.320
+mais dinamismo ao processar
+
+11
+00:00:48.320 --> 00:00:50.300
+essas mensagens.
+
+12
+00:00:50.300 --> 00:00:57.940
+Num cenário mais simples, nós podemos ter o consumidor conectado diretamente com a DDR
+
+13
+00:00:57.940 --> 00:01:08.980
+Queueing, recebendo aqui as mensagens, que seriam de dois tipos, mensagens não reprocessáveis, aquelas que chegam ali com o formato inválido,
+
+14
+00:01:09.080 --> 00:01:12.580
+ou com os dados inválidos, e as reprocessáveis.
+
+15
+00:01:14.260 --> 00:01:21.080
+Então, o consumidor, esse aqui, vai descartar a mensagem,
+
+16
+00:01:21.940 --> 00:01:24.740
+ele está falando que o recue é falso, ela vai vir para cá.
+
+17
+00:01:24.760 --> 00:01:25.600
+a mensagem, ela está falando que o recuee é falso, ela vai vir para cá.
+
+18
+00:01:30.220 --> 00:01:31.240
+Então, se acontecer um erro aqui também, que é possível,
+
+19
+00:01:37.800 --> 00:01:38.400
+nós podemos mandar de volta para a DLX e ela vem para cá.
+
+20
+00:01:42.380 --> 00:01:42.880
+E aqui nós temos a mesma questão de ficar encalhado,
+
+21
+00:01:50.300 --> 00:01:59.500
+mas com a DLX eu tenho o retry count, nós já vimos essa informação, eu tenho ali o número de retentativas e depois essa mensagem poderia ser descartada
+
+22
+00:01:59.500 --> 00:02:07.520
+totalmente ou poderia ir para outra fila.
+
+23
+00:02:07.620 --> 00:02:13.300
+Se for um erro não reprocessável, ela poderia ser descartada ou ir para outra fila.
+
+24
+00:02:13.300 --> 00:02:18.140
+Então, a gente já está vendo aqui uma necessidade de que vai ter uma situação
+
+25
+00:02:18.140 --> 00:02:22.300
+que mensagens que eu não consigo processar,
+
+26
+00:02:23.900 --> 00:02:26.500
+qual providência que eu vou tomar no final das contas?
+
+27
+00:02:26.600 --> 00:02:27.340
+Não estou conseguindo.
+
+28
+00:02:29.220 --> 00:02:34.140
+Seria bom ter uma fila de auditoria, uma filha que depois eu vejo o que está acontecendo?
+
+29
+00:02:34.760 --> 00:02:36.320
+Isso seria importante, né?
+
+30
+00:02:36.320 --> 00:02:44.040
+Então, esse consumidor aqui, ele poderia, depois de retentar algumas vezes,
+
+31
+00:02:52.360 --> 00:02:52.460
+Ele poderia, depois de retentar algumas vezes, ou de mensagens não processáveis recebidas,
+
+32
+00:02:54.400 --> 00:02:56.780
+ele poderia colocar aqui um fail queue.
+
+33
+00:02:58.060 --> 00:02:58.820
+Já manda para cá.
+
+34
+00:03:03.000 --> 00:03:03.440
+Quando ele identificar, ah, tentei cinco vezes, não deu certo, então manda para cá.
+
+35
+00:03:07.980 --> 00:03:08.320
+Recebeu uma mensagem não processável, um JSON invál certo, então manda para cá. Recebeu uma mensagem não reprocessável, um JSON inválido, já manda para cá.
+
+36
+00:03:14.780 --> 00:03:22.600
+Depois fazemos ali a auditoria, que é reprocessamento de não reprocessáveis, não dá. Mas dessas reprocessáveis, depois daria para poder ir lendo dessa fila e processando novamente.
+
+37
+00:03:22.620 --> 00:03:23.320
+lendo dessa fila e processando novamente.
+
+38
+00:03:23.300 --> 00:03:23.680
+Enfim.
+
+39
+00:03:23.700 --> 00:03:25.040
+Enfim.
+
+40
+00:03:28.920 --> 00:03:29.740
+Então, quando a gente olha aqui para essa dlx, na verdade,
+
+41
+00:03:32.580 --> 00:03:33.220
+ela está mais para uma fila de retry, né?
+
+42
+00:03:34.700 --> 00:03:35.120
+Ela está mais para uma fila de retry.
+
+43
+00:03:37.140 --> 00:03:40.500
+Então, por isso que a gente não deve se apegar à questão do dead letter
+
+44
+00:03:40.500 --> 00:03:49.380
+nos nomes da exchange em si ou da fila. Então, é bom colocar o nome para você poder identificar o contexto.
+
+45
+00:03:50.200 --> 00:03:56.660
+Mas o nome em si, esse nome, ele é apenas um recurso do ReptMQ.
+
+46
+00:03:57.920 --> 00:04:01.420
+Ele não muda em nada a fila e a Exchange em si.
+
+47
+00:04:02.000 --> 00:04:06.000
+É você que está atribuindo um significado para ela.
+
+48
+00:04:06.000 --> 00:04:13.000
+Então, nesse cenário que eu tenho uma fila de falhas, quando eu tentei não conseguir,
+
+49
+00:04:13.000 --> 00:04:19.000
+ele poderia estar aqui presente também, nesse cenário que ainda nós não testamos,
+
+50
+00:04:19.000 --> 00:04:32.820
+de voltar, na verdade eu não vou ter um consumidor aqui quando
+
+51
+00:04:32.820 --> 00:04:35.940
+chegar nessa fila, podemos
+
+52
+00:04:35.940 --> 00:04:38.080
+colocar uma expiração
+
+53
+00:04:38.080 --> 00:04:38.740
+que é um delay
+
+54
+00:04:38.740 --> 00:04:41.060
+de
+
+55
+00:04:41.060 --> 00:04:43.860
+N
+
+56
+00:04:43.860 --> 00:04:49.140
+segundos e aí ela vai voltar
+
+57
+00:04:49.140 --> 00:04:51.160
+para cá e ela vai sendo
+
+58
+00:04:51.160 --> 00:04:52.720
+processada, mais uma vez eu tenho
+
+59
+00:04:52.720 --> 00:04:53.400
+try count
+
+60
+00:04:53.400 --> 00:04:57.460
+para poder fazer essa análise
+
+61
+00:04:57.460 --> 00:04:57.860
+agora
+
+62
+00:04:57.860 --> 00:04:59.940
+quando
+
+63
+00:04:59.940 --> 00:05:05.480
+eu receber uma mensagem que é do tipo
+
+64
+00:05:05.480 --> 00:05:09.300
+não processável, tem sentido
+
+65
+00:05:09.300 --> 00:05:13.660
+ela vir para cá? Porque aqui eu não tenho consumidor
+
+66
+00:05:13.660 --> 00:05:17.000
+para poder descartar ela. Então agora o descarte
+
+67
+00:05:17.000 --> 00:05:20.200
+ele fica a cargo desse consumidor aqui.
+
+68
+00:05:21.640 --> 00:05:27.540
+Desse que já está com a fila principal. Ele já recebeu um não-reprocessável, ele não vai usar a deadlier.
+
+69
+00:05:28.480 --> 00:05:32.440
+Ele já pode publicar na fila de falha.
+
+70
+00:05:34.220 --> 00:05:36.820
+Então, aqui é uma abordagem diferente.
+
+71
+00:05:37.760 --> 00:05:42.860
+Eu quero que você tenha essa visão de que todos esses cenários são possíveis.
+
+72
+00:05:44.180 --> 00:05:51.860
+Aqui nesse retry com o consumidor, nós vamos ter, se mensagens ficarem muito tempo aqui,
+
+73
+00:05:52.320 --> 00:05:54.720
+elas podem demorar para serem reprocessadas.
+
+74
+00:05:56.720 --> 00:06:10.100
+Da mesma forma, nesse ciclo aqui, como eu tenho uma DLx, elas vão ter um certo encalho, elas vão ficar encalhadas um certo tempo também.
+
+75
+00:06:10.640 --> 00:06:19.340
+Então, se eu quero sempre desafogar filas, eu posso ter várias filas de retry que acabaria sendo aquele cenário que nós temos aqui em cima.
+
+76
+00:06:19.340 --> 00:06:24.740
+Então, na verdade, a gente pode mudar todo esse nome aqui para retry, fica bem melhor.
+
+77
+00:06:24.740 --> 00:06:25.340
+Na verdade, a gente pode mudar todo esse nome aqui para retry, fica bem melhor.
+
+78
+00:06:32.460 --> 00:06:33.840
+O recurso de deadlier é que permite esse descarte e ela vai pulando para a próxima fila.
+
+79
+00:06:36.040 --> 00:06:37.420
+Só essa é a questão.
+
+80
+00:06:41.160 --> 00:06:44.500
+Então, naquele exemplo que nós tínhamos mexido na aula anterior, vamos simular aquele cenário ali.
+
+81
+00:06:54.100 --> 00:06:55.900
+aula anterior, vamos simular aquele cenário ali. Vou fazer aqui uma acessão de uma fila chamada de fail queueing.
+
+82
+00:07:07.560 --> 00:07:15.360
+Ela não precisa de nenhum bind a princípio, mas pode ter um bind com alguma exchange. Então aqui nesse cenário que eu recebo uma mensagem que é NULL, que aí foi erro ali do canal, mas que é uma mensagem que pode vir vazia ou no estado inválido,
+
+83
+00:07:15.360 --> 00:07:25.300
+eu quero representar justamente que você entenda esse conceito. Aqui eu não vou rejeitar com recue. Falso.
+
+84
+00:07:28.180 --> 00:07:28.360
+Porque senão ela vai disparar a dead letter.
+
+85
+00:07:30.160 --> 00:07:31.160
+Eu quero usar a dead letter.
+
+86
+00:07:36.920 --> 00:07:36.960
+Ele ia querer usar para fazer retry no cenário em que eu tenho as duas filas.
+
+87
+00:07:39.660 --> 00:07:44.660
+A fila de retry e a fila de falha. Então, se eu tiver a mensagem aqui...
+
+88
+00:07:51.020 --> 00:07:53.020
+Então, se eu tiver a mensagem aqui, seria até bom fazer com um if,
+
+89
+00:07:58.020 --> 00:07:59.980
+eu vou fazer um channel publish na fila de falha.
+
+90
+00:08:01.020 --> 00:08:04.600
+Então aqui eu coloco...
+
+91
+00:08:07.080 --> 00:08:09.240
+Na verdade, não preciso usar o publish, né? Eu só quero publicar diretamente ali na fila.
+
+92
+00:08:10.240 --> 00:08:11.660
+Então eu coloco aqui fail queue.
+
+93
+00:08:15.660 --> 00:08:16.140
+Pronto.
+
+94
+00:08:16.140 --> 00:08:19.140
+E a mensagem...
+
+95
+00:08:23.140 --> 00:08:26.640
+seria... content... message.content. seria content,
+
+96
+00:08:27.140 --> 00:08:28.940
+message.content,
+
+97
+00:08:30.260 --> 00:08:31.720
+que aqui eu tenho o buffer, né?
+
+98
+00:08:33.560 --> 00:08:34.960
+Aí ele aqui não tem
+
+99
+00:08:34.960 --> 00:08:36.700
+await.
+
+100
+00:08:37.580 --> 00:08:39.360
+Aí aqui embaixo, então, vai ser
+
+101
+00:08:39.360 --> 00:08:41.200
+essa linha,
+
+102
+00:08:41.780 --> 00:08:43.100
+que é quando aconteceu um erro,
+
+103
+00:08:43.500 --> 00:08:49.380
+que às vezes pode ter um erro aqui, pode acontecer um erro na minha aplicação,
+
+104
+00:08:49.380 --> 00:08:53.140
+que é um erro não reprocessável também.
+
+105
+00:08:53.460 --> 00:09:07.640
+Então, se aconteceu um erro não reprocessável, publicar na fila de falha.
+
+106
+00:09:07.640 --> 00:09:18.220
+E aí, quando eu tenho uma publicação nessa fila, eu tenho que fazer alguma coisa com a mensagem, eu não posso esquecer disso.
+
+107
+00:09:18.620 --> 00:09:22.360
+Então, primeiro eu publiquei lá, mandou para ela, beleza.
+
+108
+00:09:23.000 --> 00:09:25.640
+Então, agora eu faço um lack
+
+109
+00:09:25.640 --> 00:09:28.920
+na mensagem
+
+110
+00:09:28.920 --> 00:09:31.000
+porque
+
+111
+00:09:31.000 --> 00:09:32.940
+eu não posso
+
+112
+00:09:32.940 --> 00:09:34.920
+fazer nem o lack nem o
+
+113
+00:09:34.920 --> 00:09:36.720
+reject
+
+114
+00:09:36.720 --> 00:09:40.660
+porque se eu fizer um recue
+
+115
+00:09:40.660 --> 00:09:42.620
+e false pros dois, ele vai
+
+116
+00:09:42.620 --> 00:09:44.460
+pra dead letter, então
+
+117
+00:09:44.460 --> 00:09:48.040
+veja que eu estou fazendo
+
+118
+00:09:48.040 --> 00:09:52.360
+um A que não é uma mensagem que eu não processei com sucesso.
+
+119
+00:09:52.520 --> 00:09:56.220
+Isso é absolutamente normal, faria a mesma coisa aqui.
+
+120
+00:09:57.500 --> 00:09:58.620
+Então, show de bola.
+
+121
+00:09:59.920 --> 00:10:01.380
+Vamos fazer aqui agora
+
+122
+00:10:01.380 --> 00:10:08.660
+o levantamento do consumidor.
+
+123
+00:10:09.720 --> 00:10:13.840
+Então eu tenho aqui a DLX, que ainda a mensagem não voltou,
+
+124
+00:10:13.840 --> 00:10:22.340
+mas vamos fazer aqui um purge dela para que eu não tenha nenhuma mensagem, fique limpo aqui.
+
+125
+00:10:22.320 --> 00:10:25.940
+Tenha nenhuma mensagem, fique limpo aqui.
+
+126
+00:10:26.640 --> 00:10:27.300
+Pronto.
+
+127
+00:10:30.700 --> 00:10:31.600
+Então, agora eu venho aqui na Exchange Direct.
+
+128
+00:10:34.240 --> 00:10:35.400
+Nós vamos publicar com a Routing Key Order.
+
+129
+00:10:36.660 --> 00:10:40.900
+Posso colocar um vazio.
+
+130
+00:10:43.600 --> 00:10:47.600
+Então, olha para onde ela veio aqui.
+
+131
+00:10:50.380 --> 00:10:55.160
+Não tenho nada no meu payload. E aí, é claro, se eu estou fazendo uma publicação dessa aqui,
+
+132
+00:10:55.200 --> 00:10:57.040
+eu não vou fazer uma publicação tão simples.
+
+133
+00:10:57.720 --> 00:11:06.620
+Eu poderia colocar um JSON mais personalizado com um erro,
+
+134
+00:11:06.620 --> 00:11:12.360
+porque nessa fila de falha, depois eu tenho que saber os motivos, o que aconteceu.
+
+135
+00:11:13.720 --> 00:11:20.100
+Então, aqui seria interessante que a gente colocasse um erro,
+
+136
+00:11:20.660 --> 00:11:26.900
+error received empty message
+
+137
+00:11:26.900 --> 00:11:27.600
+pode ser
+
+138
+00:11:27.600 --> 00:11:29.620
+e aí eu poderia ter
+
+139
+00:11:29.620 --> 00:11:31.460
+um payload
+
+140
+00:11:31.460 --> 00:11:33.580
+vazio aqui
+
+141
+00:11:33.580 --> 00:11:39.260
+então tem a mesma
+
+142
+00:11:39.260 --> 00:11:41.140
+nova mensagem
+
+143
+00:11:47.000 --> 00:11:48.240
+e aqui eu converto ela para buffer uma nova mensagem
+
+144
+00:11:52.720 --> 00:11:54.020
+e aqui eu converto ela para buffer. Só que
+
+145
+00:11:54.020 --> 00:11:58.000
+aqui eu vou chamar de new message porque já tem a mensagem ali em cima
+
+146
+00:11:58.000 --> 00:12:00.000
+e aqui eu passo ela para
+
+147
+00:12:00.000 --> 00:12:01.660
+new message.
+
+148
+00:12:01.660 --> 00:12:03.500
+Aqui continua a mensagem
+
+149
+00:12:03.500 --> 00:12:06.500
+anterior. Pronto.
+
+150
+00:12:06.500 --> 00:12:10.320
+Agora, se eu publicar
+
+151
+00:12:10.320 --> 00:12:14.740
+um número maior que 5, ou seja, no caso 6,
+
+152
+00:12:14.740 --> 00:12:19.000
+aí sim ela vai para deadLayer, que ela está vazia no momento.
+
+153
+00:12:19.000 --> 00:12:21.320
+Então tem lá uma mensagem
+
+154
+00:12:21.320 --> 00:12:22.600
+de falha,
+
+155
+00:12:22.600 --> 00:12:34.540
+então vamos mais uma vez aqui na Exchange, Direct, Order, colocar um 6 aqui, pronto.
+
+156
+00:12:34.800 --> 00:12:37.560
+Então vamos ver para onde que ela vai.
+
+157
+00:12:51.420 --> 00:12:51.980
+Pronto, está aqui a dlx, eu tenho 6, e é a primeira vez que ela está passando ali na dlx.
+
+158
+00:12:53.480 --> 00:12:55.640
+Ok, então ótimo.
+
+159
+00:13:03.940 --> 00:13:04.080
+Então assim, a gente poderia fazer agora o processo de voltar a mensagem para a fila original,
+
+160
+00:13:05.600 --> 00:13:06.640
+mas eu não vou fazer isso nessa aula.
+
+161
+00:13:12.620 --> 00:13:13.360
+Eu tentaria processar de novo, negaria se desse falha, vem aqui para o retry, enfim.
+
+162
+00:13:18.940 --> 00:13:19.480
+Aí depois de N retentativas, vem para a fila de falha.
+
+163
+00:13:28.060 --> 00:13:29.180
+Então eu acho que a partir dessa aula agora, esclarece muito bem uma boa prática de como a gente configura
+
+164
+00:13:29.180 --> 00:13:31.700
+todo esse ambiente.
+

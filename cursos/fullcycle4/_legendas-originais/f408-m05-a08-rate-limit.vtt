@@ -1,0 +1,1070 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.940
+Fala pessoal, tudo bem? Seja bem-vindo a mais uma aula sobre o Kong, nosso API Gateway que a gente veio trabalhando ao longo dessas aulas.
+
+2
+00:00:08.920 --> 00:00:15.980
+Na aula de hoje, vamos explorar as diferentes estratégias de Reach Limit disponíveis no Kong Gateway.
+
+3
+00:00:16.840 --> 00:00:26.580
+O Reach Limit é uma técnica fundamental para proteger nossas APIs de cargas excessivas e garantir que nossos serviços e os
+
+4
+00:00:26.580 --> 00:00:28.280
+recursos sejam distribuídos de uma
+
+5
+00:00:28.280 --> 00:00:30.160
+forma justa
+
+6
+00:00:30.160 --> 00:00:32.240
+e segura. Então, pensando num
+
+7
+00:00:32.240 --> 00:00:33.280
+cenário de
+
+8
+00:00:33.280 --> 00:00:35.840
+milhões de acessos, como
+
+9
+00:00:35.840 --> 00:00:37.300
+mobile, streaming,
+
+10
+00:00:37.980 --> 00:00:39.980
+isso ajuda a proteger que a gente
+
+11
+00:00:39.980 --> 00:00:42.080
+leve um DDoS por questão
+
+12
+00:00:42.080 --> 00:00:43.980
+de segurança, como também a gente
+
+13
+00:00:43.980 --> 00:00:49.160
+consiga otimizar o tráfego de uma melhor forma, dependendo ali da sua estratégia.
+
+14
+00:00:50.180 --> 00:00:53.720
+O Kong oferece um plugin de rate limit poderoso e flexível,
+
+15
+00:00:53.720 --> 00:00:57.520
+que ele vai ajudar a gente a implementar as estratégias ali
+
+16
+00:00:57.520 --> 00:00:59.900
+de acordo com a nossa necessidade.
+
+17
+00:01:00.740 --> 00:01:03.420
+Ao longo do nosso curso, a gente está utilizando a versão Open Source,
+
+18
+00:01:03.680 --> 00:01:13.540
+então ele vai ter ali as suas limitações, mas no Enterprise ele tem muito mais recursos, então vale a pena vocês darem uma explorada e olhar na documentação.
+
+19
+00:01:21.780 --> 00:01:24.460
+por cliente, ou nossos customers que a gente cria dentro do
+
+20
+00:01:24.460 --> 00:01:26.300
+do Kong, por endpoint
+
+21
+00:01:26.300 --> 00:01:27.900
+que são as nossas rotas
+
+22
+00:01:27.900 --> 00:01:30.480
+e por IP, então IP já vai ser
+
+23
+00:01:30.480 --> 00:01:32.420
+uma novidade pra gente estar vendo aqui no curso
+
+24
+00:01:32.420 --> 00:01:33.820
+perfeito?
+
+25
+00:01:34.260 --> 00:01:36.040
+então eu já deixei preparado aqui
+
+26
+00:01:36.040 --> 00:01:38.520
+um setup básico, então um script
+
+27
+00:01:38.520 --> 00:01:40.580
+basicamente só pra gente poder estar fazendo
+
+28
+00:01:40.580 --> 00:01:42.320
+uma carga
+
+29
+00:01:42.320 --> 00:01:43.900
+aqui em cima dos nossos serviços
+
+30
+00:01:43.900 --> 00:01:47.320
+de muito elaborado.
+
+31
+00:01:48.160 --> 00:01:54.060
+Um serviço básico aqui e um client, um customer aqui para a gente poder estar trabalhando
+
+32
+00:01:54.060 --> 00:01:57.940
+e o Docker Compose aqui de forma bem simples.
+
+33
+00:01:58.340 --> 00:02:01.340
+Então, vou deixar aqui o Kong aberto para a gente estar dando uma revisada.
+
+34
+00:02:02.280 --> 00:02:05.960
+Então, quando a gente está falando ali do rate limit por cliente,
+
+35
+00:02:06.080 --> 00:02:08.640
+ele é uma estratégia que permite a gente controlar o acesso
+
+36
+00:02:08.640 --> 00:02:12.460
+baseado na identidade do consumidor da nossa API.
+
+37
+00:02:13.180 --> 00:02:15.980
+No Kong, a gente pode estar identificando o cliente de três maneiras,
+
+38
+00:02:16.180 --> 00:02:17.580
+de várias maneiras, desculpe.
+
+39
+00:02:18.480 --> 00:02:23.000
+Uma delas é por tokens de API, que a gente está recebendo a cada requisição,
+
+40
+00:02:23.640 --> 00:02:25.920
+normalmente ele vai ser estático, então normalmente
+
+41
+00:02:25.920 --> 00:02:27.800
+isso é utilizado em free tier, por exemplo
+
+42
+00:02:27.800 --> 00:02:29.800
+o GitHub API Key
+
+43
+00:02:29.800 --> 00:02:32.120
+quando você gera o seu API Key
+
+44
+00:02:32.120 --> 00:02:33.900
+você configura na sua IDE ou em alguma
+
+45
+00:02:33.900 --> 00:02:35.900
+ferramenta que você permite o acesso
+
+46
+00:02:35.900 --> 00:02:37.840
+é headers de autenticação
+
+47
+00:02:37.840 --> 00:02:40.040
+então toda vez vai
+
+48
+00:02:40.040 --> 00:02:41.760
+ter um fator de autenticação
+
+49
+00:02:41.760 --> 00:02:43.940
+então ele vai ser enviado ali por
+
+50
+00:02:43.940 --> 00:02:45.940
+um API Key ou Header
+
+51
+00:02:45.940 --> 00:02:51.560
+de Authorization e Customer Object, que aí o Kong consegue estar trabalhando com registros
+
+52
+00:02:51.560 --> 00:02:57.200
+dos consumidores que pode ser associado a diversos limites, não só limites como também
+
+53
+00:02:57.200 --> 00:03:00.720
+plugins, a gente consegue estar fazendo um mix ali de configuração.
+
+54
+00:03:02.160 --> 00:03:10.240
+Essa abordagem é ideal quando a gente precisa oferecer diversos níveis de serviço para clientes distintos,
+
+55
+00:03:10.960 --> 00:03:19.920
+quanto também fazer o troubleshoot, ter a rastrabilidade de um request de um cliente específico,
+
+56
+00:03:19.980 --> 00:03:24.200
+se você trabalhar em uma plataforma que atende múltiplos clientes.
+
+57
+00:03:24.180 --> 00:03:25.720
+Se você trabalhar numa plataforma que atende múltiplos clientes.
+
+58
+00:03:29.140 --> 00:03:29.440
+Então, conforme a gente viu nas aulas anteriores,
+
+59
+00:03:33.360 --> 00:03:33.580
+a gente tem aqui um arquivo do Kong, de configuração do Kong.
+
+60
+00:03:37.720 --> 00:03:37.900
+Então, basicamente, o que a gente construiu foi um consumer.
+
+61
+00:03:40.020 --> 00:03:40.160
+Então, a gente tem um consumer aqui chamado Consumer1.
+
+62
+00:03:44.100 --> 00:03:45.080
+Ele vai ter o seu CustomerID e ele vai ter essa credencial.
+
+63
+00:03:47.700 --> 00:03:50.780
+No serviço a gente vai continuar utilizando o serviço próprio com o GIF fornecer para a gente, com a diferença que a gente vai estar
+
+64
+00:03:50.780 --> 00:03:53.800
+aplicando o plugin do
+
+65
+00:03:53.800 --> 00:04:00.240
+rate limit e aqui no caso a gente vai estar usando a política local
+
+66
+00:04:00.240 --> 00:04:03.580
+limitada por credencial que a gente está
+
+67
+00:04:03.580 --> 00:04:07.800
+falando e ele vai ter um limite ali
+
+68
+00:04:07.800 --> 00:04:14.460
+de 60 requisições por minuto né então vamos tá subindo aqui o ambiente né então vou tá fazendo
+
+69
+00:04:14.460 --> 00:04:29.760
+aqui um docker com pose up ele vai começar já subir aqui o ambiente para gente boa boa funcionando e aqui eu vou executar esse script pra estar simulando né esse ambiente
+
+70
+00:04:29.760 --> 00:04:37.940
+então a priori o que a gente pode estar fazendo né é bom fazer uma chamada aqui é no serviço
+
+71
+00:04:37.940 --> 00:04:47.980
+direto para garantir que ele está funcionando tudo bonitinho é ser com uma Jason que a rota que a gente tá batendo
+
+72
+00:04:47.980 --> 00:05:06.260
+inclusive até errado aqui é uns H a pique e a gente copia esse carinha aqui opa
+
+73
+00:05:06.260 --> 00:05:26.000
+aqui o opa eu errei
+
+74
+00:05:28.760 --> 00:05:39.380
+18 mil e vamos entender aqui a com H maiúsculo
+
+75
+00:05:42.500 --> 00:05:47.500
+a beleza então estamos aqui respondendo normal né a gente tem que a configuração do nosso
+
+76
+00:05:47.500 --> 00:05:54.220
+limite né 60 aqui por minuto mil por hora o show é então eu vou estar rodando agora né
+
+77
+00:05:54.220 --> 00:06:18.340
+o nosso script o k6 run script bom então já vai começar a disparar por 30 segundos, então se a gente for agora lá no nosso serviço, a gente já começa a ser bombardeado por código status code 429, que a gente atingiu ali o nosso rate limit.
+
+78
+00:06:18.340 --> 00:06:23.560
+Então eu vou estar matando aqui, porque a gente não precisaria da continuidade.
+
+79
+00:06:25.680 --> 00:06:27.840
+Então isso aqui foi mais só para demonstrar mesmo, né,
+
+80
+00:06:27.880 --> 00:06:29.680
+como ele funciona ali como um consumer.
+
+81
+00:06:30.900 --> 00:06:33.460
+E vamos estar agora indo para o próximo, né?
+
+82
+00:06:33.580 --> 00:06:40.640
+Então, a gente consegue agora estar criando pela rota, propriamente dita.
+
+83
+00:06:41.280 --> 00:06:47.880
+Então, eu também já deixei ele é sem estruturado então vou tá copiando aqui
+
+84
+00:06:47.880 --> 00:07:15.760
+para facilitar o nosso trabalho então a precisa do do redis aqui é local show perfeito funcionando
+
+85
+00:07:16.320 --> 00:07:22.120
+eu vou aplicando também que o mesmo pouquinho só pra gente está
+
+86
+00:07:22.120 --> 00:07:25.520
+reaproveitando a mesma credencial quando a gente estiver falando ali de
+
+87
+00:07:25.520 --> 00:07:29.100
+vamos fazer uma chamada aqui também
+
+88
+00:07:29.100 --> 00:07:30.720
+só pra gente
+
+89
+00:07:30.720 --> 00:07:33.880
+validar que está funcionando certinho
+
+90
+00:07:33.880 --> 00:07:36.020
+então o
+
+91
+00:07:36.020 --> 00:07:37.520
+router 1
+
+92
+00:07:37.520 --> 00:07:41.500
+ah, esqueci
+
+93
+00:07:41.500 --> 00:07:43.440
+a gente precisa restatar o nosso serviço
+
+94
+00:07:43.440 --> 00:07:47.880
+então vamos rodar aqui de novo
+
+95
+00:07:47.880 --> 00:07:49.880
+Boa, perfeito
+
+96
+00:07:49.880 --> 00:07:51.860
+Nossa rota já deve estar funcionando
+
+97
+00:07:51.860 --> 00:07:56.040
+Deixa eu entender
+
+98
+00:07:56.040 --> 00:07:57.680
+Aqui o que pode ter sido
+
+99
+00:07:57.680 --> 00:08:00.220
+Consumers
+
+100
+00:08:00.220 --> 00:08:03.420
+FF
+
+101
+00:08:03.420 --> 00:08:09.040
+Ah, tá, coloquei um R a mais
+
+102
+00:08:09.040 --> 00:08:12.220
+Bom, então tá funcionando aqui
+
+103
+00:08:12.220 --> 00:08:14.880
+Então a gente vai voltar aqui no nosso script K6
+
+104
+00:08:14.880 --> 00:08:17.460
+E vamos tá alterando aqui também
+
+105
+00:08:17.460 --> 00:08:19.800
+Pra root 1
+
+106
+00:08:19.800 --> 00:08:22.940
+E deixa eu limpar o terminal
+
+107
+00:08:22.940 --> 00:08:23.760
+Opa
+
+108
+00:08:23.720 --> 00:08:35.480
+e ele foi para o terminal roupa vamos aqui limpando o terminal e rodando nosso script k6
+
+109
+00:08:35.480 --> 00:08:45.000
+então se a gente voltar aqui perceba que ele já começou a pipocar o erro do 429, né?
+
+110
+00:08:45.460 --> 00:08:47.540
+A gente atingiu o rate limit.
+
+111
+00:08:48.120 --> 00:08:52.420
+Eu vou deixar ele finalizar essa execução para a gente estar vendo um resuminho
+
+112
+00:08:52.420 --> 00:08:58.800
+que o K6 fornece ali na hora quando ele termina de estar fazendo o teste de carga, né?
+
+113
+00:09:01.800 --> 00:09:03.200
+Está finalizando.
+
+114
+00:09:04.900 --> 00:09:05.440
+Show. Tá finalizando Show
+
+115
+00:09:05.440 --> 00:09:07.680
+Então aqui a gente consegue ter uma
+
+116
+00:09:07.680 --> 00:09:09.640
+Uma visão, né
+
+117
+00:09:09.640 --> 00:09:11.160
+A quantidade de chamadas
+
+118
+00:09:11.160 --> 00:09:12.540
+Mas as que deram falhas
+
+119
+00:09:12.540 --> 00:09:13.860
+Então aqui praticamente
+
+120
+00:09:13.860 --> 00:09:17.680
+99%
+
+121
+00:09:17.680 --> 00:09:19.300
+Das nossas requisações falhou
+
+122
+00:09:19.300 --> 00:09:21.220
+Devido a nossa política
+
+123
+00:09:21.220 --> 00:09:21.880
+De limite
+
+124
+00:09:21.880 --> 00:09:23.980
+De rate limit
+
+125
+00:09:23.980 --> 00:09:26.980
+Então ele até topou aqui o máximo,
+
+126
+00:09:27.980 --> 00:09:31.400
+mas perceba como que a gente consegue ter esse controle por rota.
+
+127
+00:09:31.640 --> 00:09:34.780
+Então, quando a gente está falando de rate limit por endpoint,
+
+128
+00:09:36.020 --> 00:09:40.820
+a gente consegue estar aplicando diferentes limites para cada rota.
+
+129
+00:09:40.820 --> 00:09:43.500
+Então, simplesmente eu poderia estar vindo aqui
+
+130
+00:09:43.500 --> 00:09:46.060
+e criando uma nova rota, então simplesmente eu poderia estar vindo aqui e criando
+
+131
+00:09:46.060 --> 00:09:47.240
+uma nova rota
+
+132
+00:09:47.240 --> 00:09:49.880
+e disponibilizando uma configuração
+
+133
+00:09:49.880 --> 00:09:51.780
+diferente, então
+
+134
+00:09:51.780 --> 00:09:53.660
+é possível de aplicá-lo
+
+135
+00:09:53.660 --> 00:09:56.080
+então ele facilita, a gente tem
+
+136
+00:09:56.080 --> 00:09:57.620
+um endpoint um pouco mais crítico
+
+137
+00:09:57.620 --> 00:10:00.340
+onde tem ali talvez uma consulta
+
+138
+00:10:00.340 --> 00:10:01.180
+ou um transacional
+
+139
+00:10:01.180 --> 00:10:04.320
+e ele acaba sendo mais sensível
+
+140
+00:10:04.320 --> 00:10:06.760
+então a gente consegue ter esse
+
+141
+00:10:06.760 --> 00:10:13.500
+controle mais apurado. O outro é mesmo porque alguns endpoints são mais pesados que os outros,
+
+142
+00:10:13.500 --> 00:10:20.880
+então vai demorar bastante, então você pode ter esse nível de proteção. Queremos priorizar certos
+
+143
+00:10:20.880 --> 00:10:26.480
+recursos sobre outros, então até mesmo pegando o exemplo desse endpoint, ele tem um processamento mais pesado,
+
+144
+00:10:27.220 --> 00:10:28.180
+você acaba
+
+145
+00:10:28.180 --> 00:10:30.020
+precisando mais recursos para ele, enquanto
+
+146
+00:10:30.020 --> 00:10:32.480
+você desafoga em outros endpoints.
+
+147
+00:10:33.420 --> 00:10:34.240
+Então a gente consegue fazer
+
+148
+00:10:34.240 --> 00:10:36.140
+esse nível global, como a gente viu,
+
+149
+00:10:36.240 --> 00:10:37.980
+o nível de serviço por rota.
+
+150
+00:10:38.140 --> 00:10:39.900
+Então a gente consegue estar aplicando
+
+151
+00:10:39.900 --> 00:10:42.560
+dessas formas ao nível de serviço.
+
+152
+00:10:44.880 --> 00:10:48.820
+E indo aqui para o nosso último, quando a gente fala por IP,
+
+153
+00:10:49.360 --> 00:10:54.100
+eu também já deixei um carinha aqui já estruturado.
+
+154
+00:10:55.700 --> 00:10:57.720
+Deixa eu só pegar ele aqui.
+
+155
+00:11:06.900 --> 00:11:10.780
+Então até a gente deixando aqui no mesmo nível Dos demais serviços
+
+156
+00:11:10.780 --> 00:11:14.220
+Aqui a gente vai ter um
+
+157
+00:11:14.220 --> 00:11:15.480
+ReachMeet pelo IP
+
+158
+00:11:15.480 --> 00:11:17.000
+Então a gente está fazendo aqui
+
+159
+00:11:17.000 --> 00:11:19.660
+O LimitBy pro IP
+
+160
+00:11:19.660 --> 00:11:21.900
+Desse serviço
+
+161
+00:11:21.900 --> 00:11:23.700
+Então aqui a gente está colocando
+
+162
+00:11:23.700 --> 00:11:24.980
+50 por hora
+
+163
+00:11:24.980 --> 00:11:26.220
+Esse aqui eu vou até
+
+164
+00:11:26.220 --> 00:11:27.980
+extrapolar, eu vou colocar
+
+165
+00:11:27.980 --> 00:11:29.780
+aqui que vai ser 5000
+
+166
+00:11:29.780 --> 00:11:31.600
+por minutos
+
+167
+00:11:31.600 --> 00:11:33.640
+e o limite por hora vai ser
+
+168
+00:11:33.640 --> 00:11:35.120
+100 mil
+
+169
+00:11:35.120 --> 00:11:37.660
+só para a gente
+
+170
+00:11:37.660 --> 00:11:39.440
+ver até onde vai
+
+171
+00:11:39.440 --> 00:11:41.640
+o nosso reach limit aqui por IP
+
+172
+00:11:41.640 --> 00:11:43.680
+então eu vou
+
+173
+00:11:43.680 --> 00:11:48.160
+restartar aqui de novo o nosso serviço o nosso com o
+
+174
+00:11:48.160 --> 00:11:53.980
+minuto caso beleza tá funcionando é esqueci de aplicar o plugin de
+
+175
+00:11:53.980 --> 00:11:58.220
+autenticação deixa eu voltar ele aqui
+
+176
+00:12:12.900 --> 00:12:27.600
+deixa eu estar aqui nosso serviço show de bola para limpar que esse terminal só quero um pão terminal é beleza então vou estar pegando aqui mais um endpoint que a gente montou, só que esse cara aqui vai ser o IP que a gente vai estar passando, né?
+
+177
+00:12:27.620 --> 00:12:29.020
+Que a gente define ali como path.
+
+178
+00:12:30.320 --> 00:12:33.360
+Então perceba que ele está funcionando, tudo bonitinho.
+
+179
+00:12:34.960 --> 00:12:41.460
+E vamos ajustar aqui o nosso script para ele estar batendo no nosso path do JSON.
+
+180
+00:12:41.460 --> 00:12:46.060
+E vamos estar aqui executando
+
+181
+00:12:46.060 --> 00:12:47.940
+o run do
+
+182
+00:12:47.940 --> 00:12:49.000
+script
+
+183
+00:12:49.000 --> 00:12:51.240
+então enquanto ele vai rodando aqui
+
+184
+00:12:51.240 --> 00:12:53.960
+quando a gente utiliza ali o rate limit
+
+185
+00:12:53.960 --> 00:12:55.840
+por IP, ele é uma estratégia
+
+186
+00:12:55.840 --> 00:12:57.720
+mais simples, mas ele é muito efetiva
+
+187
+00:12:57.720 --> 00:12:59.260
+a gente consegue ali evitar
+
+188
+00:12:59.260 --> 00:13:01.660
+até mesmo
+
+189
+00:13:01.660 --> 00:13:02.900
+a configuração de
+
+190
+00:13:02.900 --> 00:13:05.560
+lista de IPs permitidos,
+
+191
+00:13:05.820 --> 00:13:09.480
+mas isso aí vai estar mais no Enterprise, a gente não consegue estar simulando aqui,
+
+192
+00:13:10.060 --> 00:13:11.220
+mas você pode estar fazendo.
+
+193
+00:13:11.960 --> 00:13:14.620
+Quando a gente está falando ali também de Prox ou Load Balancer,
+
+194
+00:13:14.620 --> 00:13:21.260
+a API que vai estar ali por trás do Prox, ela precisa considerar alguns headers,
+
+195
+00:13:21.440 --> 00:13:25.440
+no caso ali o forward for, para ele conseguir garantir
+
+196
+00:13:25.440 --> 00:13:27.960
+esse rate limit, conseguir
+
+197
+00:13:27.960 --> 00:13:29.380
+identificar certinho o IP
+
+198
+00:13:29.380 --> 00:13:32.260
+isso também
+
+199
+00:13:32.260 --> 00:13:33.060
+protege quando
+
+200
+00:13:33.060 --> 00:13:35.820
+o cliente acaba tendo
+
+201
+00:13:35.820 --> 00:13:38.020
+mudança de IP dinâmicos, então a gente pode
+
+202
+00:13:38.020 --> 00:13:38.680
+até evitar
+
+203
+00:13:38.680 --> 00:13:41.940
+uma possível tentativa de fraude, quando a gente está falando
+
+204
+00:13:41.940 --> 00:13:43.740
+de uso de VPN de forma
+
+205
+00:13:43.740 --> 00:13:45.720
+indevida com bots.
+
+206
+00:13:46.740 --> 00:13:48.160
+E também através de NAT
+
+207
+00:13:48.160 --> 00:13:49.640
+compartilhamento de IPs.
+
+208
+00:13:49.860 --> 00:13:51.940
+Então a gente consegue ter...
+
+209
+00:13:53.340 --> 00:13:54.160
+Vamos pegar
+
+210
+00:13:54.160 --> 00:13:55.300
+o exemplo de uma empresa.
+
+211
+00:13:55.940 --> 00:13:58.100
+Todo o tráfego vai estar saindo por um IP
+
+212
+00:13:58.100 --> 00:13:59.880
+através de um NAT
+
+213
+00:13:59.880 --> 00:14:02.180
+e só que vai ter múltiplos usuários.
+
+214
+00:14:02.380 --> 00:14:04.080
+Então a gente consegue até ter esse controle
+
+215
+00:14:04.080 --> 00:14:06.300
+de quantidade de acessos
+
+216
+00:14:06.300 --> 00:14:07.520
+através do único IP
+
+217
+00:14:07.520 --> 00:14:08.940
+então quando a gente trata dessa
+
+218
+00:14:08.940 --> 00:14:11.560
+dessa configuração
+
+219
+00:14:11.560 --> 00:14:12.740
+o limite por IP
+
+220
+00:14:12.740 --> 00:14:14.480
+a gente consegue estar abrangindo
+
+221
+00:14:14.480 --> 00:14:16.740
+essas três de forma simples
+
+222
+00:14:16.740 --> 00:14:19.260
+mas existem várias outras abordagens
+
+223
+00:14:19.260 --> 00:14:21.680
+então se a gente for olhar
+
+224
+00:14:21.680 --> 00:14:23.540
+até mesmo pela quantidade
+
+225
+00:14:23.540 --> 00:14:24.700
+que foi bem maior
+
+226
+00:14:24.700 --> 00:14:33.240
+a gente atrapassou aqui foram quase 300 mil requisições, mas a gente já teve um percentual de sucesso até bacana.
+
+227
+00:14:33.320 --> 00:14:37.360
+A gente teve quase 10% de sucesso aqui olhando o nosso rate limit, né?
+
+228
+00:14:37.360 --> 00:14:41.680
+Então, vamos até fazer uma brincadeira maior aqui, né?
+
+229
+00:14:48.820 --> 00:15:02.140
+brincadeira maior aqui né vamos colocar aqui por minuto ou seja sem request e aqui a gente tenha um milhão vou estar aqui e subir novamente no nosso serviço só pra gente está vendo na prática
+
+230
+00:15:02.140 --> 00:15:06.780
+e é se a gente melhora nesse percentual, a gente falando do IP.
+
+231
+00:15:07.880 --> 00:15:14.120
+Infelizmente eu não consigo estar simulando aqui outras máquinas onde a gente conseguiria estar trabalhando com tipos diferentes,
+
+232
+00:15:14.260 --> 00:15:18.200
+mas é algo que você pode estar fazendo, por exemplo, com o ambiente na cloud.
+
+233
+00:15:18.560 --> 00:15:23.540
+Você pode usar o seu próprio IP para fazer o limite, você pode aplicar uma VPN,
+
+234
+00:15:23.520 --> 00:15:24.540
+Usar o seu próprio IP para fazer o limite, você pode aplicar uma VPN.
+
+235
+00:15:32.560 --> 00:15:33.560
+E aí você fazendo essas brincadeiras para você ver como é que funciona o rate limit em cima do IP.
+
+236
+00:15:35.420 --> 00:15:38.540
+Já está finalizando aqui o nosso script.
+
+237
+00:15:46.440 --> 00:15:46.580
+Então, se a gente for olhar agora, praticamente 100% de sucesso nas nossas requisições, né?
+
+238
+00:15:50.000 --> 00:15:50.660
+Topamos aí praticamente...
+
+239
+00:15:57.880 --> 00:16:10.160
+Cadê o total? Eu me per teve aqui um total de 0% de aquisições com falhas.
+
+240
+00:16:10.160 --> 00:16:20.860
+Então, aqui a gente conseguiu aprender essas três formas e ver como é tão flexível o Kong para a gente estar aplicando ali as configurações dos nossos plugins.
+
+241
+00:16:22.260 --> 00:16:22.980
+Show de bola?
+
+242
+00:16:23.640 --> 00:16:25.220
+Então, nessa aula a gente explorou
+
+243
+00:16:25.220 --> 00:16:27.080
+essas diferentes estratégias para o
+
+244
+00:16:27.080 --> 00:16:28.000
+rate limit com o Kong.
+
+245
+00:16:28.840 --> 00:16:31.280
+Então, você vai conseguir implementar
+
+246
+00:16:31.280 --> 00:16:33.020
+a nível de clientes, você precisa ter
+
+247
+00:16:33.020 --> 00:16:35.240
+um controle mais apurado, mais granular.
+
+248
+00:16:36.020 --> 00:16:37.900
+Por endpoint, se você quiser ter
+
+249
+00:16:37.900 --> 00:16:40.560
+regras distintas para cada endpoint,
+
+250
+00:16:40.720 --> 00:16:42.100
+cada rota que você está criando.
+
+251
+00:16:42.840 --> 00:16:44.740
+Como também proteger por IP.
+
+252
+00:16:46.060 --> 00:16:48.240
+Então, cada estratégia vai ter seus casos de uso
+
+253
+00:16:48.240 --> 00:16:50.320
+específicos e você pode combinar
+
+254
+00:16:50.320 --> 00:16:52.220
+elas e criar uma proteção muito
+
+255
+00:16:52.220 --> 00:16:54.460
+mais robusta para a sua
+
+256
+00:16:54.460 --> 00:16:56.120
+aplicação, tudo vai
+
+257
+00:16:56.120 --> 00:16:57.020
+fazer sentido
+
+258
+00:16:57.020 --> 00:16:59.680
+de acordo com
+
+259
+00:16:59.680 --> 00:17:01.720
+seu caso de uso, então
+
+260
+00:17:01.720 --> 00:17:04.220
+entendendo certinho seus requisitos não
+
+261
+00:17:04.220 --> 00:17:06.060
+funcionais, como que é a criatividade da sua
+
+262
+00:17:06.060 --> 00:17:07.900
+plataforma, você vai conseguir
+
+263
+00:17:07.900 --> 00:17:09.640
+estar definindo a melhor estratégia.
+
+264
+00:17:10.180 --> 00:17:12.400
+Espero que você tenha aproveitado bastante essa aula.
+
+265
+00:17:13.880 --> 00:17:14.340
+Agradeço
+
+266
+00:17:14.340 --> 00:17:15.560
+por você ter acompanhado até aqui.
+
+267
+00:17:16.100 --> 00:17:17.880
+Forte abraço e até a próxima.
+

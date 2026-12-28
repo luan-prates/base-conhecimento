@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "RabbitMQ"
+modulo: "Confiabilidade e persistência"
+aula: 14
+titulo: "Publisher Confirms - Prática"
+duracao: "13:16"
+status: transcrita
+conteudo_id: 16005
+video_id: "973b8689-a459-41b7-812c-93474223be5f"
+temas: []
+---
+
+# Publisher Confirms - Prática
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [RabbitMQ](../f418-rabbitmq.md) › [Confiabilidade e persistência](f418-m06-confiabilidade-e-persistencia.md)
+
+← [Publisher Confirms - Teoria](../m06-confiabilidade-e-persistencia/f418-m06-a13-publisher-confirms-teoria.md) · [Publisher Confirms - JavaScript e outras linguagens](../m06-confiabilidade-e-persistencia/f418-m06-a15-publisher-confirms-javascript-e-outras-linguagens.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula nós vamos ter a parte prática do Publisher Confirmes. Eu vou usar o exemplo 15 Publisher Confirmes que tem esse arquivo de publisher.ts. Eu só preciso do publicador, não preciso do consumidor. Nós só vamos analisar essa parte. Então eu quero trabalhar com aquele conceito que eu quero publicar algo muito importante que eu tenho que garantir de fato que foi publicado. Seria ali uma venda, então eu crio um tipo aqui de uma ordem com ID, nome do consumidor, itens total, data de criação. E aí tem o mesmo código que nós já usamos aqui bastante no curso, cria conexão, criou canal, está aqui o tipo da ordem e ela é publicada. Então esse código que está aqui no momento não faz nenhuma confirmação, não recebe nada, nós não temos garantia nenhuma.
+
+**[00:53]** Isso que nós precisamos ter em mente. Ok. O método publish devolve um boolean e aqui chegou o momento de a gente falar disso, porque eu posso pensar que, ah, está devolvendo um boolean, ele vai me falar se está publicado ou não, não tem nenhuma relação direta com isso. Na verdade, esse publish aqui, nós podemos colocar algo desse tipo, ele vai garantir que a mensagem foi transferida através do canal. Porque às vezes a gente pode estar publicando muitas mensagens e tudo tem um limite. Então se ele não conseguiu processar isso e jogar no canal, ele devolve.
+
+**[01:42]** Mas a gente não tem nenhuma garantia que essa mensagem chegou no Reptmq ou que chegou na Exchange, mas ela pode ser usada como uma das verificações para garantir de fato que nós publicamos ou não. Mas isso aqui não tem nenhuma relação com o publish confirms. Beleza. Vamos então fazer a primeira configuração que é necessária para poder começar a trabalhar com esse modo, que é ativar o canal de confirmação. Então aqui em cima é só mudar para CreateConfirmChannel. E ao analisar esse método aqui, nós podemos ver que é retornado a promessa com o Confirm Channel, que é apenas um tipo de canal. Ele vai expor o método Publish, o Send to Kiwi, com o Callback, essa diferença para o canal convencional, e mais um método para poder esperar as confirmações.
+
+**[02:41]** Então, beleza. O próximo ponto, nós já falamos disso também, é publicar a mensagem com o modo mandatório ou mandatory ativo. Então, eu preciso chegar aqui no eu estou aqui no quarto parâmetro mandatory igual a true. Então, esse mandatory igual a true vai me permitir acessar esse callback, no caso que eu estou usando o publish em vez do sent to killing. Então, vou colocar aqui o publish, que tem o erro e o ok. A gente pode colocar aqui, selish, que tem o erro e o OK. A gente pode colocar aqui, se tiver erro, mostra o erro, se tiver OK, mostra o OK.
+
+**[03:32]** É aqui que nós recebemos esses dois sinais, ou o ACK ou o NACK. NACK é a forma de pronunciar. Então, se eu receber um ACK, significa que a mensagem chegou no NACK Exchange. Então, significa que ela chegou no WebStream Q. Se eu receber um NACK, aconteceu um erro interno no nó, alguma questão de fila mais específica. Nós já falamos disso também. E esse aqui é o modo do JavaScript de trabalhar. JavaScript antes não tinha promessas. Esse padrão veio depois. Então era tudo callback. A gente vai ter que melhorar isso aqui depois para poder ter certeza que as coisas foram publicadas.
+
+**[04:22]** Mas como esse publish devolve um boolean e essa publicação pode demorar um segundo, dois segundos, o programa poderia ser encerrado antes que a gente tivesse certeza. Então por isso que eu posso passar aqui um await for confirms para poder esperar essa confirmação e o meu programa não encerrar antes que isso seja feito. Então, vamos lá. Eu vou executar aqui o 15 confirms publisher. A mensagem confirmada, esse ok aqui eu não recebo nenhuma variável, ou melhor, recebo a variável, mas eu não tenho nenhum dado, isso aqui é apenas um empty a gente pode saber se veio o erro ou se veio o ok, apenas pra poder diferenciar no erro sim, nós podemos ter acesso a alguma coisa e olhe pro meu optimq, eu publiquei na mq direct, eu não tenho nenhuma fila, e eu recebi o acknowledgement então isso aqui não garante de fato que a minha mensagem o acknowledgement. Então, isso aqui não garante de fato que a minha mensagem...
+
+**[05:49]** Garante a publicação, mas eu quero garantir que chegue em uma fila, senão não adianta nada. Então, por isso que a gente tem que tomar o devido cuidado. Então, como é callback, tem que usar esse await for confirms pra gente poder ter essa certeza. Tá. Então, aqui é a nossa primeira... o nosso primeiro teste. Eu não vou simular aqui um erro, daria para poder fazer algumas configurações e brincar com ele, mas aí seria o negative acknowledgement. Mas agora, como que eu faço para poder receber um resultado negativo do ReptMQ que a mensagem não foi roteada? Antes de fazer a publicação, vou chamar channel on, que eu posso me inscrever em eventos, return. E nesse evento eu recebo a mensagem com o problema que aconteceu. Então, vamos fazer aqui um console.log nessa mensagem. Também é um callback que está sendo recebido aqui. Então, é só salvar mais uma vez que ele retornou o problema.
+
+**[07:00]** Então, tem o message.returned. É uma mensagem padronizada do ReptMQ, como aquela que nós publicamos na fila. Então, dentro dela vem o erro que aconteceu em fields com o replyCode, o código da resposta 312, como se fosse um status code. O texto é noRoute, porque ela não foi roteada. Tem a exchange que foi publicada e qual é a routing key, exatamente porque eu não tenho nenhuma fila ligada a isso. E aqui eu tenho outras propriedades que poderiam acabar chegando. Mas, olha só, o message confirmed chegou e ele veio depois, como eu tinha falado. Então, você tem o erro com o return e o return vem primeiro, o a que vem depois.
+
+**[07:47]** Ele retornou que foi publicado. O problema é de roteamento. Então, nós temos que, na verdade, por conta da questão do JavaScript, resolver esses callbacks, que é um pouco chato de trabalhar, justamente porque a função é executada depois e ela fica já aqui na linha que eu programei ela. Dá para a gente poder mudar isso aqui tudo para promessa e fica bem melhor. Agora, vamos fazer aqui a configuração. Vou criar uma fila de teste e fazer o bind dela com a mkdirect e a routing key é order.created.
+
+**[08:35]** Então, agora, quando ele publicar... Ele deu message confirmed, então agora nós devemos ter a mensagem aqui. Então não veio, se não tinha vindo o console.log do return e não tem, então a mensagem foi publicada. Então é assim que a gente faz essa primeira etapa, são essas duas configurações. Agora, perceba que essa configuração, a qual nós fizemos aqui, ela tem um problema, e na verdade esse problema é pra todas as stacks independente da linguagem que você está porque a gente coloca aqui pra poder esperar uma confirmação e se o raptmq no momento que ele foi confirmar ele falha a gente fica aqui esperando e não podemos ficar esperando eternamente foi confirmar, ele falha. A gente fica aqui esperando, né?
+
+**[09:48]** E não podemos ficar esperando eternamente, ainda mais se eu estiver no processo de vendas ali para poder retornar a resposta para o usuário. Então, independente de qual stack, a gente tem que configurar um timeout. Não dá para poder ficar esperando eternamente, Não dá para poder ficar esperando eternamente. Mas não significa que às vezes eu não recebi a mensagem, porque o ReptimeQ pode ter armazenado a mensagem corretamente, mas ele falhou ali na hora de enviar a confirmação. Então, como nós não recebemos essa confirmação se eu usar um timeout aqui do lado do produtor, eu posso considerar que não foi publicado essa mensagem e posso querer publicá-la novamente. Então, eu teria mensagem duplicada na fila. Isso é um cenário muito comum. Nós temos que saber trabalhar com um conceito nesse contexto aqui de comunicação assíncrona.
+
+**[10:49]** Não é só por causa desse caso, não. A mensagem pode chegar duplicada também, porque o ReptMQ envia para o consumidor duplicado. Isso acontece com outras ferramentas também. Nós temos que trabalhar com idepotência. Porque a capacidade de processar essa venda um milhão de vezes, ela só vai ser processada uma vez. Então a gente já tem que lidar com esse cenário de qualquer forma. Mas nós temos que ter consciência dele. Aqui na parte da especificação do protocolo AMQP091, que nós já conversamos durante o curso na GitHub do Raptime Q. Em Docs, nós podemos ver todos os erros que podem acontecer. Então, aqui na parte da referência do protocolo, aí a gente pode descer até quase o final.
+
+**[11:44]** Nós vamos ver uma lista de status codes, que ele vai chamar de reply code. São os erros que podem acontecer. Então o 312 é o noRoute, ele vai retornar com o basicReturn. Quando a mensagem tem o modo mandatório, se não, não retorna, é que a mensagem não pode ser roteada, entregue para nenhuma fila, então ela vai acabar se perdendo. Nem todos esses status codes aqui são eles são retornados ali no basic return, mas são erros que acontecem com o reptime kill, então nós podemos usar isso aqui como referência também fica aí registrado na aula. Na próxima aula, eu quero mostrar na verdade a implementação disso aqui, não dessa forma que é apenas um exemplo para a gente poder ver como funciona, mas como seria de fato para valer no caso do JavaScript.
+
+**[12:54]** E eu quero mostrar também um pouco de outras stacks que a abordagem é um pouco diferente, justamente porque nós não vamos ter esses callbacks. nós não vamos ter esses callbacks. Então, aí você já fica entendido de como trabalhar com qualquer stack que você vai fazer aí, o seu publisher confirms com o WrappedMQ.
+
+---
+
+← [Publisher Confirms - Teoria](../m06-confiabilidade-e-persistencia/f418-m06-a13-publisher-confirms-teoria.md) · [Publisher Confirms - JavaScript e outras linguagens](../m06-confiabilidade-e-persistencia/f418-m06-a15-publisher-confirms-javascript-e-outras-linguagens.md) →

@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Vamos simular um ataque usando o CSRF.
+
+2
+00:00:04.540 --> 00:00:09.520
+Então, a primeira coisa que nós temos que ter é a nossa aplicação front-end rodando,
+
+3
+00:00:09.600 --> 00:00:11.340
+nós vamos usar o mesmo projeto.
+
+4
+00:00:12.160 --> 00:00:15.200
+Então, tem o SPA login já com a API rodando.
+
+5
+00:00:15.820 --> 00:00:17.280
+Eu quero só mostrar um detalhe,
+
+6
+00:00:18.460 --> 00:00:20.880
+que é a mudança que eu fiz aqui do tempo de expiração do token,
+
+7
+00:00:20.880 --> 00:00:28.000
+porque estava um minuto e isso fazia tempo do cookie.
+
+8
+00:00:28.000 --> 00:00:35.840
+Deixa eu verificar essa informação também. Eu não tinha pensado nisso.
+
+9
+00:00:35.840 --> 00:00:44.120
+A gente tem aqui um minuto. Eu vou acrescentar mais um zero aqui só pra...
+
+10
+00:00:43.000 --> 00:00:45.240
+mais um zero aqui só pra...
+
+11
+00:00:48.240 --> 00:00:50.880
+vai dar até mais de um zero.
+
+12
+00:00:54.660 --> 00:00:56.500
+Porque senão o cookie fica sumindo, eu tenho que ficar fazendo refresh ali na página pra ele fazer refresh token.
+
+13
+00:00:56.500 --> 00:00:59.500
+Então eu tenho aqui a minha aplicação, vou fazer o login nela,
+
+14
+00:01:01.100 --> 00:01:03.540
+já tenho aqui o cookie
+
+15
+00:01:03.540 --> 00:01:05.560
+criado pro o localhost.
+
+16
+00:01:08.880 --> 00:01:09.040
+É HTTP only, com o same site, non-secure,
+
+17
+00:01:12.460 --> 00:01:13.660
+e o browser está deixando acessar isso aqui justamente porque é localhost.
+
+18
+00:01:14.280 --> 00:01:15.900
+Beleza.
+
+19
+00:01:20.000 --> 00:01:22.320
+Então, vamos pegar aqui um site do atacante.
+
+20
+00:01:23.820 --> 00:01:23.920
+Posso fazer qualquer coisa.
+
+21
+00:01:25.640 --> 00:01:27.860
+Estou pegando aqui algo bem prático com o Node que é
+
+22
+00:01:27.860 --> 00:01:29.860
+um executável chamado
+
+23
+00:01:29.860 --> 00:01:31.200
+de serve que é
+
+24
+00:01:31.200 --> 00:01:33.060
+provido pela Vercel
+
+25
+00:01:33.060 --> 00:01:35.980
+eu consigo criar
+
+26
+00:01:35.980 --> 00:01:37.680
+um site que mostra
+
+27
+00:01:37.680 --> 00:01:39.780
+todas as pastas que estão aqui
+
+28
+00:01:39.780 --> 00:01:41.220
+no ambiente que eu estou rodando
+
+29
+00:01:41.220 --> 00:01:43.880
+ele roda
+
+30
+00:01:43.880 --> 00:01:46.280
+aqui na porta 9000,
+
+31
+00:01:46.280 --> 00:01:48.380
+posso acessar
+
+32
+00:01:48.380 --> 00:01:51.160
+o co-host na porta 9000
+
+33
+00:01:51.160 --> 00:01:53.860
+e vai acabar mostrando todas as pastas ali.
+
+34
+00:01:53.860 --> 00:02:00.540
+Então vamos supor que isso aqui fosse o site do atacante.
+
+35
+00:02:00.540 --> 00:02:04.240
+Aqui eu estou autenticado com esse access token.
+
+36
+00:02:04.240 --> 00:02:10.900
+Agora dentro do projeto, lembrando do que foi falado na última aula,
+
+37
+00:02:11.500 --> 00:02:16.500
+nós não estamos nos preocupando, a princípio, em operações que são seguras,
+
+38
+00:02:17.420 --> 00:02:21.480
+a gente está falando dentro dos verbos HTTP, porque se eu estou usando o GET,
+
+39
+00:02:22.380 --> 00:02:27.160
+espera-se não causar nenhuma mudança no servidor, só quero recuperar uma informação.
+
+40
+00:02:27.160 --> 00:02:32.160
+Mas vamos supor que a gente tenha aqui um protected,
+
+41
+00:02:32.160 --> 00:02:35.480
+um protected que seja post.
+
+42
+00:02:35.480 --> 00:02:42.480
+E aqui não importa, ele vai executar alguma coisa, vai fazer alguma coisa no banco de dados, enfim.
+
+43
+00:02:45.380 --> 00:02:50.140
+Enfim, a rota protegida, mas não segura.
+
+44
+00:02:50.780 --> 00:02:53.120
+Ok.
+
+45
+00:02:59.500 --> 00:03:01.280
+Tendo em vista que eu estou logado aqui, vamos aqui do site do atacante tentar fazer a seguinte chamada.
+
+46
+00:03:06.560 --> 00:03:06.660
+Então, aqui nós estamos usando o DevTools, mas obviamente o atacante iria fazer alguma coisa.
+
+47
+00:03:13.420 --> 00:03:13.920
+Você acabou de ganhar um prêmio, um site pirata, alguma coisa assim, que vai apontar lá para o seu site idôneo.
+
+48
+00:03:22.240 --> 00:03:27.620
+Então, a gente vai fazer a chamada aqui para http://localhost na porta 3000, barra protected. E aqui vem o método post.
+
+49
+00:03:31.620 --> 00:03:34.280
+Se eu fizer essa chamada aqui, eu não vou conseguir fazer o ataque,
+
+50
+00:03:34.860 --> 00:03:38.200
+porque ele não vai enviar esse access token.
+
+51
+00:03:39.200 --> 00:03:44.660
+Eu tenho que acrescentar aquela informação de credentials include.
+
+52
+00:03:46.980 --> 00:03:48.340
+Senão, não vai fazer o envio, né?
+
+53
+00:03:51.760 --> 00:03:55.780
+Beleza, então vamos fazer aqui a nossa chamada ele vai dar um erro de course, né, porque tem o course
+
+54
+00:03:55.780 --> 00:03:59.020
+aqui envolvido a política está presente no browser
+
+55
+00:03:59.020 --> 00:04:01.640
+a gente vê aqui que
+
+56
+00:04:01.640 --> 00:04:05.700
+ele fez a
+
+57
+00:04:05.700 --> 00:04:10.000
+chamada, a questão
+
+58
+00:04:10.000 --> 00:04:16.800
+é verificar aqui nos logs, olha só
+
+59
+00:04:16.800 --> 00:04:21.360
+nós conseguimos acessar
+
+60
+00:04:21.360 --> 00:04:23.960
+ou melhor, a requisição bateu na API
+
+61
+00:04:23.960 --> 00:04:27.360
+e deu certo.
+
+62
+00:04:34.700 --> 00:04:39.700
+Diferente se eu fizesse aqui sem o include,
+
+63
+00:04:41.220 --> 00:04:41.480
+ele vai retornar o 401.
+
+64
+00:04:47.020 --> 00:04:47.820
+Então isso aqui prova que aquela outra chamada está fazendo o envio das informações.
+
+65
+00:04:49.780 --> 00:04:53.200
+Vamos verificar essa primeira chamada aqui.
+
+66
+00:05:00.220 --> 00:05:08.240
+Está aqui o Access Token. Então eu estou de uma origem cruzada, que é a lockout na porta 3000
+
+67
+00:05:08.240 --> 00:05:09.180
+usando
+
+68
+00:05:09.180 --> 00:05:12.320
+os cookies que estão na outra aba
+
+69
+00:05:12.320 --> 00:05:14.680
+justamente por conta dessa política aqui
+
+70
+00:05:14.680 --> 00:05:17.360
+tá
+
+71
+00:05:17.360 --> 00:05:22.420
+inclusive até
+
+72
+00:05:22.420 --> 00:05:25.500
+dependendo de como
+
+73
+00:05:25.500 --> 00:05:27.740
+se eu criasse aqui até o
+
+74
+00:05:27.740 --> 00:05:28.380
+cookie
+
+75
+00:05:28.380 --> 00:05:31.640
+não HTTP only
+
+76
+00:05:31.640 --> 00:05:32.560
+eu conseguiria
+
+77
+00:05:32.560 --> 00:05:35.980
+utilizá-lo aqui de forma não segura
+
+78
+00:05:35.980 --> 00:05:38.480
+esses cookies eles são compartilhados
+
+79
+00:05:38.480 --> 00:05:40.140
+entre origens cruzadas
+
+80
+00:05:40.140 --> 00:05:41.440
+dependendo da política
+
+81
+00:05:41.440 --> 00:05:43.580
+e essa é a questão
+
+82
+00:05:43.580 --> 00:05:49.240
+se a gente tem aqui um cookie de autenticação que está sendo enviado
+
+83
+00:05:49.240 --> 00:05:54.000
+automaticamente, independente se ele é HTTP only ou não, ele vai ser enviado.
+
+84
+00:05:54.000 --> 00:05:59.900
+Então uma outra origem pode fazer a chamada mesmo se tiver
+
+85
+00:05:59.900 --> 00:06:04.180
+problema com o CORS. Ele até fala aqui, ó, você pode colocar aí o modo
+
+86
+00:06:04.180 --> 00:06:06.400
+no CORS, a questão
+
+87
+00:06:06.400 --> 00:06:09.940
+é que ao fazer essa chamada aqui
+
+88
+00:06:09.940 --> 00:06:13.000
+se eu tentasse pegar os dados dessa chamada
+
+89
+00:06:13.000 --> 00:06:15.120
+com a resposta, fazer alguma coisa
+
+90
+00:06:15.120 --> 00:06:18.460
+o browser não vai deixar eu acessar
+
+91
+00:06:18.460 --> 00:06:22.760
+se eu tentasse pegar aqui um response.json, etc, pela política do CORS
+
+92
+00:06:22.760 --> 00:06:24.900
+ele só vai deixar eu acessar se
+
+93
+00:06:24.900 --> 00:06:25.860
+tiver o
+
+94
+00:06:25.860 --> 00:06:27.860
+allow orange ali passando
+
+95
+00:06:27.860 --> 00:06:29.660
+o localhost na porta 9000.
+
+96
+00:06:31.100 --> 00:06:32.460
+Então, olha que grave
+
+97
+00:06:32.460 --> 00:06:33.000
+isso, né?
+
+98
+00:06:34.860 --> 00:06:36.240
+Fiz uma falsificação
+
+99
+00:06:36.240 --> 00:06:38.040
+da chamada.
+
+100
+00:06:38.040 --> 00:06:39.820
+Então, a gente está fazendo aqui com
+
+101
+00:06:39.820 --> 00:06:41.640
+ajax, mas
+
+102
+00:06:41.640 --> 00:06:43.840
+eu poderia ter um
+
+103
+00:06:43.840 --> 00:06:45.840
+formulário de forma convencional e
+
+104
+00:06:45.840 --> 00:06:47.860
+fazer a simulação da mesma forma, né?
+
+105
+00:06:47.880 --> 00:06:49.720
+Teria uma tagzinha
+
+106
+00:06:49.720 --> 00:06:53.720
+form aqui com os
+
+107
+00:06:53.720 --> 00:06:54.420
+campos
+
+108
+00:06:54.420 --> 00:06:58.020
+e eu coloco
+
+109
+00:06:58.020 --> 00:06:58.740
+a chamada
+
+110
+00:06:58.740 --> 00:07:01.540
+faço o método post
+
+111
+00:07:01.540 --> 00:07:06.460
+mais a action lá para o outro site.
+
+112
+00:07:11.000 --> 00:07:12.620
+Beleza, então a gente já viu isso aqui.
+
+113
+00:07:13.480 --> 00:07:17.000
+É uma falha que está estritamente ligada à questão do cookie.
+
+114
+00:07:17.120 --> 00:07:19.020
+Como se proteger disso?
+
+115
+00:07:20.540 --> 00:07:24.860
+Eu já quero deixar aqui avisado um ponto que talvez a gente possa começar a pensar.
+
+116
+00:07:24.900 --> 00:07:26.640
+eu já quero deixar aqui avisado um ponto que talvez a gente possa começar a pensar ah, mas então
+
+117
+00:07:26.640 --> 00:07:30.840
+vamos colocar aí local storage
+
+118
+00:07:30.840 --> 00:07:33.540
+local storage está
+
+119
+00:07:33.540 --> 00:07:38.840
+acessível a cross-site scripting
+
+120
+00:07:38.840 --> 00:07:41.520
+ele está acessível de qualquer forma
+
+121
+00:07:41.520 --> 00:07:48.000
+então a gente sai do espeto e cai na brasa. O ponto é que a questão do cookie,
+
+122
+00:07:48.000 --> 00:07:52.820
+se nós conseguimos trabalhar muito bem com ele,
+
+123
+00:07:52.820 --> 00:07:55.720
+fazendo uma proteção de XSRF,
+
+124
+00:07:55.720 --> 00:07:58.460
+então eu consigo mitigar
+
+125
+00:07:58.460 --> 00:08:02.760
+mais ainda. Mas se você tem também uma aplicação que não está vulnerável a XSRF,
+
+126
+00:08:02.760 --> 00:08:04.960
+você pode ir lá no local storage, tá vendo?
+
+127
+00:08:04.960 --> 00:08:05.780
+A questão é
+
+128
+00:08:05.780 --> 00:08:07.960
+fazer o trade-off. Você quer
+
+129
+00:08:07.960 --> 00:08:10.360
+correr mais riscos de CSRF
+
+130
+00:08:10.360 --> 00:08:11.400
+ou de
+
+131
+00:08:11.400 --> 00:08:13.080
+XSS.
+
+132
+00:08:15.340 --> 00:08:15.920
+Então,
+
+133
+00:08:16.060 --> 00:08:17.320
+vamos fazer na próxima aula
+
+134
+00:08:17.320 --> 00:08:19.980
+a mitigação desse
+
+135
+00:08:19.980 --> 00:08:21.240
+CSRF.
+

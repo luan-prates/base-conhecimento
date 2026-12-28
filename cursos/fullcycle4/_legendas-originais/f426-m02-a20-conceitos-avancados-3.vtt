@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:05.000
+Bom, pessoal, vamos mais uma demonstração aqui de algumas
+
+2
+00:00:05.000 --> 00:00:10.380
+ferramentas um pouco mais avançadas do Postgres, só para a gente,
+
+3
+00:00:10.500 --> 00:00:12.460
+como eu falei antes,
+
+4
+00:00:12.600 --> 00:00:16.340
+entender um pouco mais sobre o potencial da ferramenta
+
+5
+00:00:16.340 --> 00:00:19.560
+e coisas que a gente pode buscar,
+
+6
+00:00:19.680 --> 00:00:21.700
+estudar, mais avançadas.
+
+7
+00:00:23.610 --> 00:00:26.250
+Uma coisa legal de falar é sobre,
+
+8
+00:00:26.370 --> 00:00:31.740
+de fato... Busca, né? Select no SQL.
+
+9
+00:00:33.180 --> 00:00:37.920
+Todo sistema precisa de um campo de busca. Quase todo, na verdade, né?
+
+10
+00:00:37.980 --> 00:00:40.820
+A gente tem muitos sistemas que precisam de campos de busca.
+
+11
+00:00:41.380 --> 00:00:48.280
+E aí, a gente tem N ferramentas que auxiliam a nossa busca.
+
+12
+00:00:49.000 --> 00:00:54.880
+Mas, vamos lá. O que é comum de acontecer? O que é comum de ser feito?
+
+13
+00:00:55.590 --> 00:00:58.970
+Quando a gente faz uma busca com um termo que o usuário pode digitar,
+
+14
+00:00:59.050 --> 00:01:03.800
+muitas vezes a gente coloca um select simples no nosso código.
+
+15
+00:01:04.020 --> 00:01:08.640
+Mais ou menos assim, vou dar um exemplo aqui, um select asterisco from produtos,
+
+16
+00:01:09.810 --> 00:01:12.350
+produtos, where,
+
+17
+00:01:13.840 --> 00:01:18.080
+o nome, like, aí
+
+18
+00:01:18.660 --> 00:01:22.500
+a gente põe aqui um termo que o usuário está digitando.
+
+19
+00:01:23.550 --> 00:01:26.970
+A gente muitas vezes faz isso, usa o like.
+
+20
+00:01:27.790 --> 00:01:33.810
+Uso o like com esses wildcards aqui de porcentagem pra buscar,
+
+21
+00:01:33.990 --> 00:01:35.810
+né? Qual é o problema disso?
+
+22
+00:01:36.520 --> 00:01:41.420
+O like, ele é literal e ele é burro, vamos dizer assim, né?
+
+23
+00:01:42.610 --> 00:01:45.230
+Se o usuário digitar, por exemplo,
+
+24
+00:01:45.740 --> 00:01:50.660
+carros e no seu banco tiver gravado,
+
+25
+00:01:50.680 --> 00:01:55.100
+sem o S, tiver gravado carro, ele já não vai encontrar.
+
+26
+00:01:56.220 --> 00:01:58.960
+Então, se não tiver digitado
+
+27
+00:01:58.960 --> 00:02:06.010
+exatamente como está armazenado ou parecido, né? Como eu falei,
+
+28
+00:02:06.070 --> 00:02:11.130
+se o usuário digitar carros e no banco estiver carro, ele não vai encontrar. Então,
+
+29
+00:02:11.230 --> 00:02:14.830
+assim como acento também, né? Se o usuário digitar,
+
+30
+00:02:14.830 --> 00:02:18.450
+por exemplo, E com acento, assim,
+
+31
+00:02:18.530 --> 00:02:23.930
+e no seu banco tiver E sem acento, ele também não vai encontrar.
+
+32
+00:02:24.710 --> 00:02:31.090
+Isso é um cenário muito comum. O que geralmente se vê aí no mercado,
+
+33
+00:02:31.110 --> 00:02:36.050
+nos sistemas? A gente usar um banco de busca apartado,
+
+34
+00:02:36.090 --> 00:02:37.830
+tipo um Elasticsearch da vida.
+
+35
+00:02:39.280 --> 00:02:42.340
+Funciona, funciona muito bem, mas isso traz complexidade.
+
+36
+00:02:43.180 --> 00:02:46.740
+Você tem que sincronizar o banco com o Elasticsearch.
+
+37
+00:02:49.160 --> 00:02:51.500
+Você tem alguns outros passos,
+
+38
+00:02:51.500 --> 00:02:55.500
+algumas outras coisas que você pode ter de problema aqui no meio do caminho,
+
+39
+00:02:55.680 --> 00:03:00.380
+utilizando uma ferramenta externa. Resolve o problema, funciona,
+
+40
+00:03:00.700 --> 00:03:04.400
+mas você pode ter estes outros problemas, certo?
+
+41
+00:03:04.840 --> 00:03:08.200
+E o que é legal do Postgres é
+
+42
+00:03:08.200 --> 00:03:13.370
+que ele tem uma ferramenta nativa de busca,
+
+43
+00:03:13.570 --> 00:03:16.310
+que é o Full Text Search, o FTS.
+
+44
+00:03:18.130 --> 00:03:23.130
+Ele entende qual é a língua que está armazenada, a linguagem. Língua não, língua.
+
+45
+00:03:24.180 --> 00:03:27.260
+E aí ele remove preposições, né?
+
+46
+00:03:28.020 --> 00:03:32.000
+Os top words, tipo é, do, de, para.
+
+47
+00:03:33.190 --> 00:03:40.130
+Essas palavras que são preposições. E ele é muito rápido. Ele é muito rápido.
+
+48
+00:03:40.210 --> 00:03:43.130
+Como que o FTS funciona? Por que ele é tão rápido, né?
+
+49
+00:03:43.850 --> 00:03:49.650
+Ele transforma... O texto que está sendo buscado. Em tokens.
+
+50
+00:03:50.390 --> 00:03:54.630
+Ele transforma em tokens. Ele ignora essas palavras.
+
+51
+00:03:54.690 --> 00:03:57.010
+Essas preposições. Dessas top words.
+
+52
+00:03:57.630 --> 00:04:01.250
+E ele reduz a palavra. Para o radical da palavra.
+
+53
+00:04:02.690 --> 00:04:08.250
+E tem duas peças. Que fazem isso no post. Que é o ts vector.
+
+54
+00:04:09.340 --> 00:04:10.800
+E o ts query.
+
+55
+00:04:11.810 --> 00:04:16.750
+O ts vector. É o texto do banco. E o ts query.
+
+56
+00:04:17.400 --> 00:04:19.880
+É o texto que o usuário pesquisou.
+
+57
+00:04:20.040 --> 00:04:26.280
+E aí a gente cruza as duas informações utilizando o operador que é o arroba -arroba.
+
+58
+00:04:26.400 --> 00:04:29.440
+Usa esse operador aqui para
+
+59
+00:04:29.440 --> 00:04:35.360
+fazer esse cruzamento de informações.
+
+60
+00:04:36.960 --> 00:04:41.520
+Vamos fazer uma demonstração aqui só para vocês terem uma ideia.
+
+61
+00:04:43.370 --> 00:04:46.890
+Vamos fazer aqui usar o test vector primeiro. Select.
+
+62
+00:04:52.940 --> 00:04:55.120
+O test vector é o texto do banco, como eu falei,
+
+63
+00:04:55.240 --> 00:04:56.860
+né? Então a gente vai botar aqui, ó.
+
+64
+00:04:57.630 --> 00:05:00.690
+Vou escrever em português. Português.
+
+65
+00:05:03.470 --> 00:05:05.310
+E vamos escrever uma frase aqui.
+
+66
+00:05:07.070 --> 00:05:12.210
+Os desenvolvedores estão
+
+67
+00:05:13.070 --> 00:05:16.510
+programando sistemas
+
+68
+00:05:17.050 --> 00:05:22.080
+rápidos. Beleza.
+
+69
+00:05:26.140 --> 00:05:27.400
+Olhem esse retorno aqui.
+
+70
+00:05:29.250 --> 00:05:34.200
+Ele sumiu com o os dos desenvolvedores. Certo?
+
+71
+00:05:34.920 --> 00:05:39.840
+Ele transformou desenvolvedores em desenvolvedor.
+
+72
+00:05:40.990 --> 00:05:45.590
+Ele transformou programando em programa.
+
+73
+00:05:46.610 --> 00:05:50.250
+Certo? Ou seja, ele extraiu a raiz dessas palavras.
+
+74
+00:05:51.020 --> 00:05:57.360
+Ele simplificou a frase para conseguir fazer uma busca mais
+
+75
+00:05:58.320 --> 00:06:02.560
+inteligente, mais rápida em cima desse texto que eu escrevi ali.
+
+76
+00:06:02.640 --> 00:06:04.120
+Os desenvolvedores são programadores extremamente rápidos.
+
+77
+00:06:04.480 --> 00:06:06.240
+Imagina que isso estivesse em uma tabela,
+
+78
+00:06:06.300 --> 00:06:10.540
+então ele faria essa busca. Como que a gente faz esse select aqui?
+
+79
+00:06:10.660 --> 00:06:12.520
+Vamos pôr de novo aqui o mesmo select, certo?
+
+80
+00:06:13.300 --> 00:06:14.780
+Só que agora a gente vai usar
+
+81
+00:06:14.780 --> 00:06:21.540
+o operador arroba -arroba para fazer essa busca.
+
+82
+00:06:22.440 --> 00:06:25.920
+Então vamos usar aqui, arroba -arroba, aí vamos usar o tsquery,
+
+83
+00:06:26.100 --> 00:06:31.320
+que o tsquery é o que faz o... Caramba,
+
+84
+00:06:32.450 --> 00:06:35.690
+é o termo do usuário, né? Desculpa. Estou confundindo as coisas.
+
+85
+00:06:35.850 --> 00:06:37.770
+O test query é o termo de busca. Então,
+
+86
+00:06:37.810 --> 00:06:43.310
+o test vector é o texto que está no banco. Test query é o termo de busca.
+
+87
+00:06:43.530 --> 00:06:48.250
+Então, a gente usa aqui. Vai ser em português também. Português.
+
+88
+00:06:49.470 --> 00:06:54.090
+E aí, vamos pesquisar. Programar.
+
+89
+00:06:56.240 --> 00:07:00.620
+Programar. Olha, nem é o programando que está aqui.
+
+90
+00:07:01.390 --> 00:07:06.490
+E nem é o program. Eu estou pesquisando programar. Certo?
+
+91
+00:07:08.080 --> 00:07:10.900
+Tive que fazer um cortezinho aqui, mas vamos continuar lá.
+
+92
+00:07:12.420 --> 00:07:17.900
+Então, a gente fez a busca aqui. Vamos escrever de novo só para não ficar aqui
+
+93
+00:07:19.310 --> 00:07:22.830
+no histórico. A gente fez aqui o test vector, viu como ele alterou.
+
+94
+00:07:22.890 --> 00:07:27.810
+E agora a gente vai fazer uma busca como
+
+95
+00:07:28.900 --> 00:07:31.400
+programar.
+
+96
+00:07:32.100 --> 00:07:35.960
+Não é nem programando e nem program.
+
+97
+00:07:36.480 --> 00:07:38.860
+Vamos ver se ele vai encontrar. Está aí.
+
+98
+00:07:39.230 --> 00:07:44.870
+e ele voltou aqui outro ele encontrou com isso então você
+
+99
+00:07:44.870 --> 00:07:50.050
+acabou de fazer aqui uma busca tem vez mais inteligente do
+
+100
+00:07:50.050 --> 00:07:54.700
+que usando o like ele pegou encontrou aqui o radical então
+
+101
+00:07:54.700 --> 00:08:00.980
+Do programando ali o programa e ele entendeu que essa esse ele
+
+102
+00:08:01.650 --> 00:08:03.990
+Encontrou essa linha né, vamos ver assim se
+
+103
+00:08:03.990 --> 00:08:08.670
+A gente vai ser aplicado numa contexto operacional
+
+104
+00:08:09.290 --> 00:08:12.090
+Então aqui, pessoal, uma representaçãozinha do FTS,
+
+105
+00:08:12.390 --> 00:08:15.550
+Full Text Search, que é nativo do Postgres,
+
+106
+00:08:15.590 --> 00:08:17.970
+Que é muito legal e que em muitos cenários
+
+107
+00:08:17.970 --> 00:08:20.610
+Pode eliminar a necessidade aqui do Elasticsearch,
+
+108
+00:08:20.690 --> 00:08:27.270
+Como eu falei, ou outras ferramentas de busca semântica. Certo?
+
+109
+00:08:28.690 --> 00:08:31.050
+Acho que essa demonstração era para isso.
+
+110
+00:08:33.310 --> 00:08:35.030
+Bons estudos e até o próximo vídeo.
+

@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Vamos falar do ataque XSS ou Cross-Site Scripting.
+
+2
+00:00:05.120 --> 00:00:07.780
+Eu considero que esse ataque é o pior de todos,
+
+3
+00:00:07.980 --> 00:00:13.560
+porque uma vez que o atacante consegue injetar código na nossa aplicação Front-End,
+
+4
+00:00:13.620 --> 00:00:18.580
+ele pode fazer qualquer coisa e não há o que você fazer para poder se proteger.
+
+5
+00:00:18.720 --> 00:00:22.980
+Você consegue fazer algumas coisas para poder tentar estancar a sangria,
+
+6
+00:00:22.980 --> 00:00:30.640
+mas ele tem acesso à aplicação do usuário e pode capturar as informações ou fazer transações como ele quiser.
+
+7
+00:00:31.400 --> 00:00:35.040
+Então, esse ataque é restrito à front-end, ao browser.
+
+8
+00:00:36.260 --> 00:00:47.840
+Nós podemos injetar código para poder ser executado aqui nessa aplicação de várias formas. Pode vir de um parâmetro que pode ser passado aqui.
+
+9
+00:00:49.920 --> 00:01:00.920
+Pode às vezes vir do banco de dados que alguém cadastrou alguma coisa e você não faz o escape de tags maliciosos
+
+10
+00:01:00.920 --> 00:01:05.040
+como a TagScript e ele acaba mostrando tem várias formas
+
+11
+00:01:05.040 --> 00:01:07.880
+inclusive essa aqui do link
+
+12
+00:01:07.880 --> 00:01:09.900
+com o parâmetro, as vezes você está
+
+13
+00:01:09.900 --> 00:01:11.720
+pegando o parâmetro
+
+14
+00:01:11.720 --> 00:01:13.780
+da rota e fazendo
+
+15
+00:01:13.780 --> 00:01:17.000
+algo assim
+
+16
+00:01:17.000 --> 00:01:20.000
+você tem o elemento ali, vamos supor que seja um parágrafo
+
+17
+00:01:20.540 --> 00:01:21.820
+aí você faz um
+
+18
+00:01:21.820 --> 00:01:23.200
+innerHTML
+
+19
+00:01:23.200 --> 00:01:29.580
+passando diretamente o valor ali do parâmetro 1.
+
+20
+00:01:30.920 --> 00:01:39.640
+Se você fizer dessa forma sem o escape, se alguém passar um script ali em cima com qualquer coisa aqui, ele vai ser executado.
+
+21
+00:01:40.600 --> 00:01:53.080
+Não somente o script, tem como fazer de outras formas também. Eu teria que pelo menos sanitizar, limpar esse parâmetro para que ele não tenha tags maliciosas.
+
+22
+00:01:53.640 --> 00:02:01.720
+Então isso pode ser aplicado tanto em aplicações convencionais ou ainda mais em single page applications,
+
+23
+00:02:01.720 --> 00:02:08.040
+porque nós temos aqui uma malha de JavaScript imensa, independente seja com Vue, com React, com Svelte
+
+24
+00:02:08.040 --> 00:02:12.160
+com Angular, com qualquer coisa, normalmente você tende a incorporar
+
+25
+00:02:12.160 --> 00:02:15.420
+uma série de bibliotecas, às vezes são essas bibliotecas
+
+26
+00:02:15.420 --> 00:02:20.040
+que estão permitindo que você tenha essa possibilidade
+
+27
+00:02:20.040 --> 00:02:23.980
+de injetar, às vezes a biblioteca mais inofensiva, às vezes
+
+28
+00:02:23.980 --> 00:02:27.560
+bibliotecas de imagem que você está incorporando aqui para poder fazer alguma coisa
+
+29
+00:02:27.560 --> 00:02:32.360
+ela permite que você faça a execução desse script malicioso.
+
+30
+00:02:32.780 --> 00:02:35.720
+Pegando só como exemplo do próprio Vue,
+
+31
+00:02:36.000 --> 00:02:40.460
+a gente viu ali o innerHTML que seria manipulando o DOM diretamente
+
+32
+00:02:40.460 --> 00:02:46.660
+mas quando eu tenho uma interpolação de uma variável, essa variável que pode estar, o valor dela pode estar vindo do banco de dados,
+
+33
+00:02:46.760 --> 00:02:56.900
+se eu faço com esse par de chaves, então o Vue.js faz o escape das tags maliciosas, então ele aplica uma sanitização nisso.
+
+34
+00:03:00.860 --> 00:03:07.840
+Mas às vezes nós estamos com uma necessidade mais específica, nós podemos até pegar o caso aqui do curso,
+
+35
+00:03:09.060 --> 00:03:14.820
+faz-se ali o cadastro do curso, tem o nome, tem o código, mas na descrição, que é um campo text lá no banco de dados,
+
+36
+00:03:14.820 --> 00:03:23.260
+que não tem limite ou com um range bem maior, se permitiu cadastrar um markdown ou até um html
+
+37
+00:03:23.260 --> 00:03:27.720
+para permitir que na descrição ali acrescente-se coisas mais específicas.
+
+38
+00:03:27.720 --> 00:03:38.920
+Então, veja só, eu vou ter que renderizar isso aqui em uma div ou em um parágrafo, permitindo um formato mais apurado.
+
+39
+00:03:39.580 --> 00:03:45.260
+Se eu usar esse formato, se eu usar essa interpolação aqui do view dessa forma, eu não vou conseguir.
+
+40
+00:03:45.840 --> 00:03:53.580
+Então, o que a gente tende a fazer? Tende a usar um vhtml aqui passando, por exemplo, um course.description.
+
+41
+00:03:54.580 --> 00:04:04.920
+Então, ele iria permitir esse conteúdo completo. Isso aqui seria a mesma coisa de fazer um inner.html.
+
+42
+00:04:04.760 --> 00:04:06.000
+esse conteúdo completo. Isso aqui seria a mesma coisa de fazer um inner HTML.
+
+43
+00:04:11.240 --> 00:04:12.160
+Eu tinha escrito antes essa parte toda em minúscula, na verdade é assim que escreve.
+
+44
+00:04:15.840 --> 00:04:22.060
+Então eu estou totalmente vulnerável. Se eu não aplicar algum escape, alguma coisa assim, às vezes ainda eu acabo utilizando aqui o alívio do HTML para poder mostrar alguma coisa mais bonita,
+
+45
+00:04:25.040 --> 00:04:25.320
+poder mostrar alguma coisa mais bonita, ou a lib de um markdown, enfim.
+
+46
+00:04:27.280 --> 00:04:28.060
+Tem que tomar muito cuidado com isso.
+
+47
+00:04:33.120 --> 00:04:33.220
+Podem ser coisas muito inocentes que vão permitir essa vulnerabilidade.
+
+48
+00:04:34.480 --> 00:04:35.920
+Vamos fazer aqui um teste?
+
+49
+00:04:40.940 --> 00:04:48.040
+Se eu pegar esse código aqui, que vai tentar carregar uma imagem inexistente, tem o evento de onError, que eu passo um código JavaScript para poder executar alguma coisa. Então, vamos supor que
+
+50
+00:04:48.040 --> 00:04:51.900
+eu pegue um parâmetro de rota, que vai ser o param, jogue nesse
+
+51
+00:04:51.900 --> 00:04:56.240
+conteúdo e jogue com um vHTML. Estou com as melhores
+
+52
+00:04:56.240 --> 00:04:58.200
+das intenções. O que vai acontecer?
+
+53
+00:05:00.900 --> 00:05:05.380
+Então, eu joguei o conteúdo ali em cima, coloco param igual, que é o meu carry param. Aí ele mostrou aqui o meu conteúdo. Então, eu joguei o conteúdo ali em cima, coloco o param igual, que é o meu carryParam.
+
+54
+00:05:05.700 --> 00:05:06.920
+Aí ele mostrou aqui o meu conteúdo.
+
+55
+00:05:07.040 --> 00:05:10.240
+Então, isso prova que eu posso executar qualquer tipo de código aqui.
+
+56
+00:05:11.020 --> 00:05:18.120
+E aí que está o problema, porque se com esse código de imagem eu posso executar qualquer coisa,
+
+57
+00:05:18.120 --> 00:05:26.000
+eu posso fazer essa execução aqui, que vai ser um fat que vai capturar os meus tokens, ou meu token de acesso.
+
+58
+00:05:29.000 --> 00:05:35.840
+Então vamos jogar ele para cá. Eu quero fazer aqui um network para poder mostrar o que vai acontecer ao jogar esse código.
+
+59
+00:05:39.000 --> 00:05:45.920
+Olha o que ele tentou fazer ali, só de eu ter jogado aquilo em cima. Ele fez uma chamada para ataque.com, obviamente esse
+
+60
+00:05:45.920 --> 00:05:47.920
+endereço não existe, tem a questão do
+
+61
+00:05:47.920 --> 00:05:50.020
+cores aqui do browser, mas ele poderia ter um endereço
+
+62
+00:05:50.020 --> 00:05:51.760
+desse, habilitando o cores,
+
+63
+00:05:51.980 --> 00:05:54.220
+e ele fez, na verdade nem precisava
+
+64
+00:05:54.220 --> 00:05:55.820
+passar dessa forma, poderia passar no
+
+65
+00:05:55.820 --> 00:05:57.980
+no BORROW da request,
+
+66
+00:05:58.100 --> 00:05:59.980
+mas eu passei aqui uma authorization com o
+
+67
+00:05:59.980 --> 00:06:01.060
+BORROW passando meu token.
+
+68
+00:06:11.060 --> 00:06:12.640
+Poderia ter passado no Bory. A questão é que esse código, no onError da imagem, estou fazendo um fat que faz isso aqui.
+
+69
+00:06:30.140 --> 00:06:30.380
+Se eu quisesse passar no Bory, colocava aqui o Bory, fazendo um JSONStringWifi. Então aqui eu consigo extrair o token de acesso, ou o Refresh Token se eles estiverem armazenados no Local Storage.
+
+70
+00:06:31.860 --> 00:06:32.060
+Aí é por isso que muita gente fala assim,
+
+71
+00:06:34.660 --> 00:06:34.780
+ah, mas então Local Storage é inseguro nesse caso,
+
+72
+00:06:39.020 --> 00:06:39.160
+não vamos usar Local Storage para poder fazer esse armazenamento,
+
+73
+00:06:43.620 --> 00:06:44.840
+vamos usar aquele cookie com HTTP only, nós aprendemos isso aqui, né?
+
+74
+00:06:48.880 --> 00:06:57.500
+Mas isso aí vai mudar pouca coisa, porque se com o XSS eu não consigo acessar, por exemplo, o token,
+
+75
+00:07:01.200 --> 00:07:08.920
+eu consigo simular uma chamada HTTP dentro aqui desse site,
+
+76
+00:07:09.900 --> 00:07:12.740
+então passando por uma chamada verossímil,
+
+77
+00:07:13.260 --> 00:07:18.620
+que eu posso fazer uma transferência, posso fazer qualquer operação em nome do usuário.
+
+78
+00:07:19.340 --> 00:07:22.020
+Ainda mais se eu conhecer as rotas dessa aplicação,
+
+79
+00:07:23.160 --> 00:07:26.560
+mesmo que eu não tenha acesso aos cookies,
+
+80
+00:07:26.680 --> 00:07:30.600
+com certeza eu vou ter alguma operação de refresh token disponível
+
+81
+00:07:30.600 --> 00:07:35.060
+que acaba retornando os dois tokens no BOR da resposta.
+
+82
+00:07:35.060 --> 00:07:38.060
+Pronto, então, o meu script aqui também,
+
+83
+00:07:38.260 --> 00:07:40.560
+ele pode, às vezes, fazer uma transferência e tal,
+
+84
+00:07:40.980 --> 00:07:47.500
+e pegar ainda os tokens para que eu acesse a conta do usuário na minha máquina.
+
+85
+00:07:48.200 --> 00:07:56.920
+Então, uma vez que eu tenho um XSS aqui, fica complicado de fazer a mitigação dele.
+
+86
+00:07:57.260 --> 00:08:03.740
+Então, é um ataque muito catastrófico para a aplicação, tanto front-end quanto back-end.
+
+87
+00:08:04.760 --> 00:08:06.340
+Então, nós temos que tomar muito cuidado.
+
+88
+00:08:07.220 --> 00:08:11.840
+Eu vou deixar aqui como referência o HTML5 Sec.org,
+
+89
+00:08:11.960 --> 00:08:16.000
+que mostra muitas falhas sobre isso.
+
+90
+00:08:16.820 --> 00:08:20.840
+E também o site aqui da OASP, que é uma entidade que trabalha
+
+91
+00:08:20.840 --> 00:08:22.540
+em fornecer segurança para o mercado.
+
+92
+00:08:22.760 --> 00:08:24.240
+Nós temos ali o OASP Top 10.
+
+93
+00:08:24.660 --> 00:08:28.700
+Esse OASP Top 10 são as 10 falhas que mais aconteceram no último ano,
+
+94
+00:08:28.800 --> 00:08:35.320
+então todo ano é atualizado e XSS sempre está lá entre as falhas que mais aconteceram.
+
+95
+00:08:35.440 --> 00:08:39.120
+A gente tem a web rodando sob o JavaScript, então não tem como.
+
+96
+00:08:39.300 --> 00:08:44.600
+As aplicações todo dia estão sofrendo esse tipo de ataque, então a gente deve tomar muito cuidado.
+
+97
+00:08:45.160 --> 00:08:46.300
+São muitas dicas.
+
+98
+00:08:47.200 --> 00:08:48.520
+Aqui nós temos muitas coisas.
+
+99
+00:08:48.700 --> 00:08:51.140
+Então, eu vou deixar esse material como referência pós-aula
+
+100
+00:08:51.140 --> 00:08:53.500
+para que você olhe com carinho isso aqui.
+
+101
+00:08:53.660 --> 00:08:56.960
+Se você tem aplicações, principalmente aplicações críticas,
+
+102
+00:08:57.440 --> 00:09:00.880
+você deve implementar cada uma dessas dicas aqui
+
+103
+00:09:00.880 --> 00:09:01.940
+para poder mitigar.
+
+104
+00:09:02.100 --> 00:09:03.740
+A gente sempre fala em mitigar.
+
+105
+00:09:04.360 --> 00:09:06.160
+Não temos 100% de certeza
+
+106
+00:09:06.160 --> 00:09:08.000
+se a nossa aplicação tem
+
+107
+00:09:08.000 --> 00:09:09.900
+algum tipo de vulnerabilidade. Então,
+
+108
+00:09:10.640 --> 00:09:12.360
+a gente sempre tenta
+
+109
+00:09:12.360 --> 00:09:14.060
+diminuir ao máximo,
+
+110
+00:09:14.240 --> 00:09:16.060
+sempre diminuindo, diminuindo,
+
+111
+00:09:16.160 --> 00:09:18.160
+diminuindo. Mas essa falha
+
+112
+00:09:18.160 --> 00:09:19.060
+aqui, ela
+
+113
+00:09:19.060 --> 00:09:22.160
+foi sendo mitigada
+
+114
+00:09:22.160 --> 00:09:23.700
+também por browsers e outras
+
+115
+00:09:23.700 --> 00:09:25.240
+ferramentas,
+
+116
+00:09:27.900 --> 00:09:28.000
+então não é um cenário total catastrófico.
+
+117
+00:09:32.860 --> 00:09:37.360
+Hoje nós temos várias formas também de verificar ferramentas que analisam o nosso SPA ou HTML, o JavaScript,
+
+118
+00:09:37.620 --> 00:09:39.920
+para ver se não tem alguma falha nesse sentido,
+
+119
+00:09:40.060 --> 00:09:41.980
+mas o ponto é que a gente não deve ser ingênuo,
+
+120
+00:09:42.040 --> 00:09:47.260
+que o código que a gente está produzindo está seguro totalmente.
+
+121
+00:09:47.760 --> 00:09:50.880
+Então, fique muito ligado nesse tipo de falha aqui.
+

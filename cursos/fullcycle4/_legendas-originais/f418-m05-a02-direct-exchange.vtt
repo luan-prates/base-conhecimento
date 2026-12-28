@@ -1,0 +1,654 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.120
+Vamos começar pela exchange mais simples de todas, mais direta, que é a Direct.
+
+2
+00:00:05.360 --> 00:00:10.520
+O nome não é à toa, porque é a exchange mais simples de se utilizar.
+
+3
+00:00:14.380 --> 00:00:18.760
+E já temos aqui a MQDirect como padrão que pode ser utilizada.
+
+4
+00:00:19.460 --> 00:00:25.180
+Eu quero mostrar como funciona cada exchange utilizando esse Reptime Queue Simulator,
+
+5
+00:00:25.300 --> 00:00:31.760
+porque vai ser bem legal ver a arquitetura desse funcionamento para depois vermos a implementação.
+
+6
+00:00:32.260 --> 00:00:36.920
+Então, imaginando que eu tenho uma aplicação de pedidos, pode ser um e-commerce da vida,
+
+7
+00:00:37.200 --> 00:00:41.060
+e aí vai ter lá o produtor de order do pedido que foi feito.
+
+8
+00:00:42.180 --> 00:00:47.000
+E aí eu teria uma fila de nota fiscal eletrônica, preciso fazer todas as declarações,
+
+9
+00:00:47.160 --> 00:00:57.560
+então NFE Kiwi com seu devido consumidor ou consumidores. Então NFE Consumer 1.
+
+10
+00:00:59.240 --> 00:01:05.340
+Nós vimos que é possível publicar diretamente na fila, mas aí que está a questão também.
+
+11
+00:01:06.440 --> 00:01:12.560
+Eu vou querer publicar diretamente na fila, sendo que daqui a pouco outras filas podem estar interessadas
+
+12
+00:01:12.560 --> 00:01:18.820
+quando um pedido é criado, aí eu não preciso ficar acoplado, meu producer não precisa conhecer as filas.
+
+13
+00:01:19.420 --> 00:01:21.620
+Ele só publica na Exchange.
+
+14
+00:01:22.060 --> 00:01:25.080
+Então está aí uma outra vantagem da Exchange.
+
+15
+00:01:25.260 --> 00:01:30.580
+Então, eu teria aqui a MQDirect ou qualquer outra que seja Direct.
+
+16
+00:01:31.040 --> 00:01:35.580
+Nós temos aqui os três tipos principais.
+
+17
+00:01:35.880 --> 00:01:37.000
+Essa aqui eu vou excluir.
+
+18
+00:01:38.340 --> 00:01:40.080
+Vou puxar um pouquinho para cá.
+
+19
+00:01:42.280 --> 00:01:43.920
+E essa aqui eu puxo para cá.
+
+20
+00:01:43.940 --> 00:01:45.300
+e essa aqui eu puxo para cá.
+
+21
+00:01:47.060 --> 00:01:50.860
+Então a primeira coisa a se definir é como que esse...
+
+22
+00:01:50.860 --> 00:01:53.740
+Vamos fazer a ligação, na verdade, aqui antes do
+
+23
+00:01:53.740 --> 00:01:56.140
+consumidor com a fila.
+
+24
+00:01:56.840 --> 00:01:59.380
+Agora, como que a fila se relaciona com essa exchange?
+
+25
+00:01:59.980 --> 00:02:01.620
+Porque quando a gente fizer a ligação,
+
+26
+00:02:02.380 --> 00:02:04.260
+vai ter que ter aqui uma binding key,
+
+27
+00:02:04.360 --> 00:02:05.780
+na verdade, que é a routing key.
+
+28
+00:02:05.920 --> 00:02:09.440
+Vamos supor que eu queira definir order created.
+
+29
+00:02:09.980 --> 00:02:10.880
+O que pode ser aqui?
+
+30
+00:02:11.140 --> 00:02:16.120
+Pode ser qualquer coisa que você quiser, pode usar traço em vez de ponto, pode ser um nome maior,
+
+31
+00:02:16.620 --> 00:02:18.640
+mas é como se fosse um nome de rota.
+
+32
+00:02:18.640 --> 00:02:20.140
+Pode usar barra.
+
+33
+00:02:21.240 --> 00:02:25.680
+É uma forma que a Exchange vai saber para rotear a mensagem para cá.
+
+34
+00:02:25.860 --> 00:02:30.860
+Então, vamos ligar essa Exchange com o produtor.
+
+35
+00:02:35.740 --> 00:02:37.740
+E aqui eu vou publicar a mensagem.
+
+36
+00:02:38.260 --> 00:02:40.860
+Vamos supor que tenha lá o JSON, que não é um JSON válido,
+
+37
+00:02:40.920 --> 00:02:42.240
+que eu não estou colocando aspas nem nada,
+
+38
+00:02:42.300 --> 00:02:46.360
+mas o payload da mensagem vai lá a order que eu acabei de criar, aí teria lá
+
+39
+00:02:46.360 --> 00:02:47.660
+o status de
+
+40
+00:02:47.660 --> 00:02:51.100
+pago
+
+41
+00:02:51.100 --> 00:02:54.340
+então aqui tem que ser order created
+
+42
+00:02:54.340 --> 00:02:56.160
+para ela poder chegar lá na minha fila
+
+43
+00:02:56.160 --> 00:02:57.900
+aí eu posso colocar aqui o tempo
+
+44
+00:02:57.900 --> 00:03:00.560
+para ele poder fazer essa publicação
+
+45
+00:03:00.560 --> 00:03:02.240
+então olha só a bolinha
+
+46
+00:03:02.240 --> 00:03:04.240
+ela chegou
+
+47
+00:03:04.240 --> 00:03:26.780
+lá no meu consumer. Vamos colocar um segundo. De um em um segundo ele vai ficar mandando as mensagens para cá. em key de publicação, bate com a da Exchange ligada com a fila que nós chamamos de binding.
+
+48
+00:03:26.880 --> 00:03:28.080
+Nós falamos isso lá atrás.
+
+49
+00:03:28.160 --> 00:03:31.520
+Aqui embaixo ele vai mostrando todas as mensagens
+
+50
+00:03:31.520 --> 00:03:34.000
+que estão sendo enviadas.
+
+51
+00:03:34.120 --> 00:03:35.160
+Então é bem direto.
+
+52
+00:03:35.700 --> 00:03:38.040
+Se eu tiver uma fila que necessita,
+
+53
+00:03:38.040 --> 00:03:41.060
+vou colocar aqui uma fila XPTO,
+
+54
+00:03:41.060 --> 00:03:45.640
+fila XPTO,
+
+55
+00:03:47.960 --> 00:03:50.280
+que ela também pode ter aqui um bind com Exchange Direct,
+
+56
+00:03:54.280 --> 00:03:56.100
+mas esse bind aqui
+
+57
+00:03:56.100 --> 00:03:58.100
+ela quer pegar apenas as orders
+
+58
+00:03:58.100 --> 00:03:59.700
+que estão atualizadas.
+
+59
+00:04:00.660 --> 00:04:02.060
+Ela vai receber
+
+60
+00:04:02.060 --> 00:04:03.060
+aqui essa mensagem?
+
+61
+00:04:03.060 --> 00:04:04.560
+Ela vai receber aqui essa mensagem?
+
+62
+00:04:04.560 --> 00:04:04.800
+Não.
+
+63
+00:04:04.800 --> 00:04:07.860
+Não.
+
+64
+00:04:13.160 --> 00:04:13.460
+Eu posso pegar esse produtor aqui, ou um novo, vou pegar esse aqui.
+
+65
+00:04:16.380 --> 00:04:17.620
+Se eu mudar aqui para order updated, o que vai acontecer?
+
+66
+00:04:18.840 --> 00:04:23.440
+Eu vou fazer um send.
+
+67
+00:04:25.160 --> 00:04:28.680
+Vou colocar aqui um segundo.
+
+68
+00:04:33.800 --> 00:04:33.900
+Agora as mensagens que tem essa nova routing key só são roteadas para cá,
+
+69
+00:04:37.360 --> 00:04:38.020
+e obviamente eu tenho nove mensagens acumuladas e não tenho o consumer,
+
+70
+00:04:41.640 --> 00:04:41.760
+que está esperando que eu coloque um consumer para poder consumir essas mensagens.
+
+71
+00:04:43.140 --> 00:04:43.920
+Essa interface aqui é bem legal.
+
+72
+00:04:47.920 --> 00:04:51.960
+Então ela funciona assim. Se a mensagem publicada tiver a mesma routing key que é feito bind
+
+73
+00:04:51.960 --> 00:04:55.540
+entre exchange e fila, ela vai chegar lá.
+
+74
+00:04:55.540 --> 00:04:59.120
+Ah, e se eu tiver uma outra fila
+
+75
+00:04:59.120 --> 00:05:01.160
+que tem um bind
+
+76
+00:05:01.160 --> 00:05:05.440
+order created também.
+
+77
+00:05:07.300 --> 00:05:07.900
+Será que a mensagem vai ser duplicada?
+
+78
+00:05:10.740 --> 00:05:13.220
+Vamos colocar aqui xpto1.
+
+79
+00:05:14.480 --> 00:05:20.300
+Fazer o bind.
+
+80
+00:05:21.380 --> 00:05:22.760
+Daqui para cá.
+
+81
+00:05:26.200 --> 00:05:27.220
+Então aqui também eu coloco order created.
+
+82
+00:05:29.180 --> 00:05:29.340
+Vejo que a mensagem não chega aqui,
+
+83
+00:05:30.200 --> 00:05:34.560
+mas vamos mudar aqui para order created de um em um segundo.
+
+84
+00:05:35.900 --> 00:05:37.400
+Olha só o que acontece.
+
+85
+00:05:37.900 --> 00:05:40.240
+A mensagem é duplicada para as duas filas.
+
+86
+00:05:40.940 --> 00:05:44.200
+Então se eu tiver mil filas com order created,
+
+87
+00:05:44.360 --> 00:05:47.820
+as mil filas vão receber essa mesma mensagem.
+
+88
+00:05:48.080 --> 00:05:48.940
+É simples assim.
+
+89
+00:05:50.220 --> 00:05:51.560
+Agora vamos para o código.
+
+90
+00:05:53.060 --> 00:05:59.960
+Neste exemplo 08 direct exchange, tem esse arquivo directexchange.ts,
+
+91
+00:06:00.260 --> 00:06:06.000
+nós temos um exemplo aqui de como fazer a publicação utilizando uma exchange do tipo direct.
+
+92
+00:06:07.120 --> 00:06:10.220
+Vamos pensar agora em um caso um pouco mais real.
+
+93
+00:06:10.500 --> 00:06:17.060
+Nós teríamos um uso do RabbitMQ para poder transmitir dados de um lado para o outro.
+
+94
+00:06:17.640 --> 00:06:24.400
+Podemos trabalhar com eventos, que são fatos no passado que ocorreram no sistema.
+
+95
+00:06:28.500 --> 00:06:28.640
+milhares de fatos no passado que ocorreram no sistema, milhares de fatos ocorrem o tempo inteiro,
+
+96
+00:06:36.080 --> 00:06:36.140
+então eu teria essa order criada ou atualizada, ou enfim, outras coisas, seriam os eventos,
+
+97
+00:06:39.060 --> 00:06:39.200
+sempre quando eu estou falando atualizada ou criada, sempre no passado.
+
+98
+00:06:45.640 --> 00:06:46.740
+Então eu publico isso para que outras aplicações interessadas possam fazer as suas tarefas.
+
+99
+00:06:49.000 --> 00:06:49.160
+Então aqui eu tenho a conexão com o Raptime Queue,
+
+100
+00:06:50.460 --> 00:06:50.620
+abro o canal da mesma forma,
+
+101
+00:06:55.520 --> 00:06:55.600
+a Exchange que eu vou utilizar é a padrão lá do Raptime Queue,
+
+102
+00:06:58.260 --> 00:07:03.720
+e aqui eu tenho três eventos para serem publicados. Aí nesse for de zero até o total de eventos,
+
+103
+00:07:04.420 --> 00:07:08.580
+eu quero pegar a ordem específica, a routing key.
+
+104
+00:07:09.080 --> 00:07:13.600
+Pode ser o próprio dado do evento, às vezes eu posso programar a minha aplicação
+
+105
+00:07:13.600 --> 00:07:18.500
+para que ela tenha ali o evento que ocorreu, fica claro o que esse dado representa.
+
+106
+00:07:19.260 --> 00:07:28.100
+E o nome do evento pode ser a própria routing key, isso é muito comum nas aplicações. Então tem a mensagem convertida para streamGiFi
+
+107
+00:07:28.100 --> 00:07:32.060
+então ao invés de usar o sendToKey, usamos o
+
+108
+00:07:32.060 --> 00:07:35.760
+publish que já foi usado aqui no curso, passando a exchangeMkDirect
+
+109
+00:07:35.760 --> 00:07:40.040
+a routing key que vai ser orderCreated ou orderUpdated
+
+110
+00:07:40.040 --> 00:07:43.880
+com o dado no próprio JSON e o buffer com a mensagem e ainda
+
+111
+00:07:43.880 --> 00:07:45.040
+se for necessário passar
+
+112
+00:07:45.040 --> 00:07:48.660
+Correlation ID, Reply To, essas outras informações,
+
+113
+00:07:49.160 --> 00:07:53.220
+essas informações podem ser repassadas aqui nesse quarto argumento.
+
+114
+00:07:53.340 --> 00:08:00.200
+Depois de um tempo vai ser fechada aqui a conexão e fecha o processo como nós já estávamos fazendo antes,
+
+115
+00:08:00.200 --> 00:08:04.480
+então ele vai lá e faz aqui a chamada dessa função.
+
+116
+00:08:04.480 --> 00:08:05.460
+então ele vai lá e faz aqui a chamada dessa função.
+
+117
+00:08:12.280 --> 00:08:12.920
+Se nós fizermos essa chamada, isso é importante de entender nesse momento agora,
+
+118
+00:08:14.820 --> 00:08:15.360
+eu não criei o bind nem as filas.
+
+119
+00:08:18.520 --> 00:08:19.580
+Ele vai fazer a publicação, não vai dar nenhum erro.
+
+120
+00:08:28.220 --> 00:08:30.980
+Eu tenho aqui o meu ReptMq com filas antigas, mas não vai acontecer nada. Então o ReptMQ não se importa de perder filas. Depois a gente vai falar sobre
+
+121
+00:08:30.980 --> 00:08:35.820
+confirmações e outras questões. Então eu vou ter que
+
+122
+00:08:35.820 --> 00:08:39.880
+configurar aqui, vamos lá, uma fila. Vamos criar por aqui
+
+123
+00:08:39.880 --> 00:08:44.000
+a fila lá do NFE, colocar NFE Kiwi
+
+124
+00:08:44.000 --> 00:08:47.340
+e vou criar também
+
+125
+00:08:47.340 --> 00:08:51.700
+vai que tem uma fila de logs, que eu quero armazenar os logs
+
+126
+00:08:51.700 --> 00:08:55.140
+disso tudo aqui, então logs Kiwi
+
+127
+00:08:55.140 --> 00:08:59.680
+beleza, agora em NFE Kiwi
+
+128
+00:08:59.680 --> 00:09:02.620
+eu vou fazer o meu bind, eu posso fazer o bind tanto pela exchange
+
+129
+00:09:02.620 --> 00:09:25.020
+ou pela fila, então, seleciono a fila, NFQ e aqui está o bind. Então, amq direct. Esse amq está sempre, até não comentei, é do amqp que nós estamos trabalhando aqui o tempo inteiro. Então, aqui vem order created, fiz o bind.
+
+130
+00:09:27.060 --> 00:09:29.020
+Agora, vamos pensar aqui nessa fila de logs.
+
+131
+00:09:30.540 --> 00:09:38.680
+Na verdade, eu não quero só receber o order created, eu quero receber ele sim também.
+
+132
+00:09:38.680 --> 00:09:45.940
+Então na verdade aqui é a exchange com order created
+
+133
+00:09:45.940 --> 00:09:48.840
+mas eu quero receber também o order
+
+134
+00:09:48.840 --> 00:09:51.020
+updated, então não tem limite
+
+135
+00:09:51.020 --> 00:09:52.960
+para
+
+136
+00:09:52.960 --> 00:09:58.400
+quantos bindings eu tenho
+
+137
+00:09:58.400 --> 00:10:00.400
+não tenho somente um, posso ter vários
+
+138
+00:10:00.400 --> 00:10:02.040
+quando eu olho aqui pra
+
+139
+00:10:02.040 --> 00:10:03.520
+tabelinha
+
+140
+00:10:03.520 --> 00:10:05.240
+agora eu vou ter dois bindings cadê a parte de bindings vários. Quando eu olho aqui pra tabelinha,
+
+141
+00:10:05.860 --> 00:10:06.900
+agora eu vou ter dois bindings.
+
+142
+00:10:07.880 --> 00:10:08.960
+Cadê a parte de bindings?
+
+143
+00:10:12.240 --> 00:10:13.740
+Tem um terceiro bind,
+
+144
+00:10:13.820 --> 00:10:15.980
+a gente tá vendo aqui, né? Depois nós vamos falar sobre
+
+145
+00:10:15.980 --> 00:10:18.000
+esse cara, mas eu tenho dois
+
+146
+00:10:18.000 --> 00:10:19.840
+bindings. Então agora,
+
+147
+00:10:20.000 --> 00:10:22.280
+quando eu rodar novamente o meu programa,
+
+148
+00:10:28.440 --> 00:10:29.660
+nós vamos ter algo interessante.
+
+149
+00:10:30.040 --> 00:10:31.780
+Por quê?
+
+150
+00:10:38.060 --> 00:10:39.060
+A parte aqui de Kiwi, na verdade vamos fazer um purge para poder tirar tudo que tem nas filas.
+
+151
+00:10:41.840 --> 00:10:44.840
+Eu vou tirar essa fila aqui de Work Kiwi. Essa de RPC que já foi utilizada.
+
+152
+00:11:05.500 --> 00:11:07.640
+E essa aqui também. Na verdade essa aqui é exclusiva, depois eu tenho que retirar porque tem algum processo rodando. Aí aqui eu vou fazer o purge. Aí tem que ficar zerado nas duas.
+
+153
+00:11:08.860 --> 00:11:09.160
+Pronto.
+
+154
+00:11:10.640 --> 00:11:14.440
+Então aqui vou matar o meu processo e vou rodar novamente.
+
+155
+00:11:17.760 --> 00:11:18.160
+Ok.
+
+156
+00:11:20.220 --> 00:11:20.900
+Pronto.
+
+157
+00:11:22.720 --> 00:11:29.620
+Então aqui na NFEQ eu tenho duas mensagens, eu posso colocar aqui o getMessages para poder pegar as últimas duas.
+
+158
+00:11:30.620 --> 00:11:41.620
+Então são as duas com orderCreated, a primeira e a terceira das três que eu coloquei aqui, a primeira e a terceira.
+
+159
+00:11:42.500 --> 00:11:43.540
+E essa outra não veio.
+
+160
+00:11:43.840 --> 00:11:48.000
+Já na fila de logs, ela pegou as três mensagens.
+
+161
+00:11:48.000 --> 00:11:58.000
+Então eu posso fazer getMessage com três, eu tenho a primeira orderCreated, orderUpdated e orderCreated de novo.
+
+162
+00:11:58.000 --> 00:12:31.500
+Mas aí nós já vemos aqui algo que é complicado, porque se essa fila for de logs de forma geral e ela tiver necessidade de outros agentes, produtos, clientes e etc, vai logar tudo, então vou começar a fazer um tanto de bindings, pode ficar um pouco difícil controlar, às vezes eu estou perdendo algum dado que deveria vir para ela. Aí entra outros tipos de exchanges. Mas é assim que funciona o trabalho com exchange do tipo direct.
+
+163
+00:12:31.500 --> 00:12:40.320
+Foi bom também que nós vimos aqui um pouco de como fazer essa manipulação e criar o bind pela própria interface, apesar que a gente já tinha feito isso antes.
+

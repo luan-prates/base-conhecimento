@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.930 --> 00:00:10.260
+Nesta aula, nós vamos falar sobre os capabilities. Imagine que o usuário root não tem nenhuma restrição para poder fazer qualquer tarefa que seja dentro do Linux.
+
+2
+00:00:10.750 --> 00:00:39.150
+Então, ele tem uma série de privilégios já embutidos dentro do seu usuário. Foi criado o Linux Capabilities justamente para quebrar esses privilégios em unidades menores específicas, permitindo que esses poderes do root sejam concedidos aos processos que querem se executar no Linux. Então, a um processo nós podemos dar uma série de poderes.
+
+3
+00:00:41.320 --> 00:01:09.880
+E no caso de um container Linux, pegando aqui a parte do kernel, quando nós temos as capacidades que vão ser dadas aqui ao container, elas vão ser dadas usando-se o namespacing, que é o ambiente totalmente isolado daquele container. Então, um container tem as suas capabilities. Outro já pode ter outras capabilities.
+
+4
+00:01:10.030 --> 00:01:28.740
+Nós temos uma série de capabilities já definidos no kernel. Aqui no documento eu coloquei alguns, como o CapNetBindService, que é um privilégio que um processo pode fazer bind
+
+5
+00:01:29.540 --> 00:01:57.790
+de portas menor que 1024. Você precisa de ter essa capacidade para poder fazer, por exemplo, a porta 80 para servidores como o Nginx ou Apache. Para que você faça o SHAW, aquele comando de mudar o ownership dos arquivos e pastas, mudar a propriedade desses arquivos e pastas, é necessário que o processo tenha a permissão CAP SHAW. Então, tudo começa com CAP mais alguma coisa.
+
+6
+00:01:57.790 --> 00:02:27.450
+O que o Docker vai fazer com os containers é que nós temos muitos capabilities no Linux. Ele vai habilitar alguns por volta de mais de 10 capabilities habilitadas. Então, tem uma série de capabilities mais restritas, mais perigosas, vamos dizer assim, porque dá muito privilégio ao container. Não são habilitadas por padrão, mas você pode fazer essa habilitação a qualquer momento. Vamos realizar esse comando aqui no terminal.
+
+7
+00:02:27.450 --> 00:02:51.430
+que vai levantar um container alpine e vai fazer a execução de ler o processo 1 que está executando esse alpine que vai ser o próprio sh então no proc1 status nós temos dados desse processo que está rodando e com o grep eu quero filtrar o que tem o cap
+
+8
+00:02:53.120 --> 00:03:10.480
+Ele vai mostrar aqui esses cinco itens que têm relação com as capabilities que estão disponíveis, a que o processo está utilizando. Então, nós podemos ter capabilities disponíveis, mas não estar utilizando todas.
+
+9
+00:03:11.410 --> 00:03:37.180
+Isso aqui não faz muito sentido, porque ele vai mostrar em hexadecimal, mas foi só apenas para que a gente veja que nós temos uma complexidade maior envolvendo a administração desses capabilities. Vamos agora fazer aqui a execução do mesmo comando, porém, eu quero
+
+10
+00:03:37.740 --> 00:03:59.810
+pegar o Alpine e instalar uma ferramenta chamada de LibCap, que vai me dar o CapSH, que eu posso fazer o print e mostrar essas informações de forma mais humanizada. Então, nós vemos aqui que existem muita informação sobre essas capabilities.
+
+11
+00:04:00.620 --> 00:04:18.240
+Esse corrente aqui significa que são as capabilities que estão habilitadas no momento. Então, tem o CAP SHAW, que permite que eu faça o SHAW. Tem aquele NAT BIND SERVICE habilitado. SET ID.
+
+12
+00:04:19.590 --> 00:04:45.100
+setuid e setgid, que são capabilities que permitem que eu faça a mudança de quem é o usuário que vai fazer a execução de um processo. Aqui no balding set, nós vemos que, apesar dos caracteres serem um pouquinho diferentes, são as mesmas capabilities disponíveis e as que estão sendo utilizadas. Mas, aqui em corrente IAB,
+
+13
+00:04:45.510 --> 00:05:11.760
+Está vendo que tem aqui uma exclamação? Todas essas são capabilities que estão negadas. Eu não posso utilizá-las. Então, o Docker não deixou fazer essa habilitação por padrão. Mas nós podemos ter containers privilegiados que têm acesso a todas as capabilities. Se eu passar essa opção aqui de privilégio, nós vamos ver que a saída no terminal vai ser o current. Esse igual é p, significa que
+
+14
+00:05:13.810 --> 00:05:22.500
+Ele é igual ao BoundSet. Todas as Capabilities estão habilitadas. Agora eu não tenho nenhuma aqui nesse corrente AB.
+
+15
+00:05:23.690 --> 00:05:49.260
+que está negada. Isso aqui serve para que a gente tenha containers que possam rodar outros containers, como um docker em docker. A docker disponibiliza, inclusive, uma imagem desse tipo. Às vezes, o container tem que ter esses altos privilégios para poder fazer execuções mais de alto nível. Mas sempre eu aviso que isso aqui é arriscado, porque o seu container tem muito poder.
+
+16
+00:05:49.580 --> 00:06:00.500
+Como que nós podemos organizar isso na hora que nós formos executar os nossos containers? Vamos supor que eu queira fazer aqui a execução de um nginx
+
+17
+00:06:03.840 --> 00:06:27.190
+Eu vou adicionar aqui a porta 8000 na minha máquina para 80. Esse aqui seria um comando comum. Como que eu consigo administrar isso? Eu quero privar o container de trabalhar com Capabilities. Nós temos duas opções para poder lidar com isso. Primeiro, para poder privar com o "--capdrop", mais o nome da Capability.
+
+18
+00:06:27.990 --> 00:06:54.920
+xpto qualquer coisa, eu consigo ir privando. Então, eu posso repetir isso aqui várias vezes. Mas aqui nós entramos mais uma vez no princípio do mínimo privilégio. Dado que nós temos dezenas de capabilities, vale a pena você ir privando
+
+19
+00:06:56.910 --> 00:07:15.610
+Um monte? Não. Mas nós poderíamos habilitar apenas as que fossem necessárias. Como que eu vou saber isso? Eu posso passar aqui um all e rodar o indinex
+
+20
+00:07:18.530 --> 00:07:31.690
+Ele vai tentar iniciar, e aqui ele já deu um erro de operação não permitida, que ele tentou fazer um SHAW, ou seja, mudar o ownership de um arquivo ou pasta, se eu não me engano esse client-temp aqui acaba sendo
+
+21
+00:07:34.260 --> 00:08:01.210
+um arquivo ele tentou mudar para esse usuário 101 aqui ele não conseguiu porque ele não tem essa capability então olha o princípio do mínimo privilégio neguei tudo então agora eu posso fazer o menos menos cap edge com o cap shall aí ele já avançou algumas etapas mas mesmo assim agora deu erro a g7 e gid
+
+22
+00:08:01.830 --> 00:08:29.420
+Provavelmente, de setUID também ele vai acabar precisando, porque o Nginx acaba criando processos filhos para que eles possam atender as solicitações que vão chegando. Então, nós poderíamos fazer aqui o mesmo comando. Então, nego tudo, ou seja, fecho todas as portas,
+
+23
+00:08:30.310 --> 00:08:59.040
+Garanto que nenhuma outra ficará ativa, então eu faço um CAP ADD, CAP SHALL, CAP ADD, CAP SET, o ID que eu quero habilitar, que eu acredito que ele precise disso, e o CAP ADD
+
+24
+00:09:02.230 --> 00:09:30.310
+7gid. Pronto. Agora o comando ficou um pouco grande, né? Ok. Não deu nenhum erro. Tem os workers dele aqui funcionando e nós podemos fazer apenas um curl pra localhost na porta 8000. Na verdade foi isso que eu coloquei aqui. Ah, eu coloquei errado, né?
+
+25
+00:09:31.760 --> 00:10:00.610
+aqui em cima é 80 tá aí o nginx welcome to nginx então eu consegui fazer vamos testar pra ver se a gente consegue instalar alguma coisa dentro do container eu estou com ele aqui rodando então eu vou fazer um docker exec exatamente aqui nos três primeiros dígitos
+
+26
+00:10:02.740 --> 00:10:32.560
+dele e vou tentar fazer. Estou com o root. Está ali mostrando no terminal, mas eu estou com o root. Mas nós colocamos o root em uma jaula, porque se eu tentar fazer o update, ele vai começar a dar erro de chmod, eu acho. Tentou fazer alguns chmod, mas ele deu aqui um permission
+
+27
+00:10:34.630 --> 00:11:02.830
+Alguns permissions deny também, se eu tentar fazer um install... É que ele nem vai... Eu teria que fazer um update, né? Para poder pegar aqui as... Ele não vai ter algum outro pacote que eu lembre aqui, mas... Eu teria que dar outras capacidades aqui para o container para que eu possa fazer isso. Então, isso é segurança, porque não importa
+
+28
+00:11:03.740 --> 00:11:31.370
+que eu acesse como root aqui as capacidades estão todas nós podemos até fazer aquele cat e proc primeiro vou fazer aqui um psaux na verdade não tem também né top pelo menos nem top eu tenho é difícil ver aqui a mas que eu queria ver todos os processos posso fazer aqui um cat no proc um status
+
+29
+00:11:31.790 --> 00:12:01.070
+com o grep cap. Diferente do que nós vimos lá no primeiro exemplo com o Alpine, que tinha todos os capabilities habilitados com o dock, aqui nós vimos que o hexadecimal tá bem menor, né? Então, somente as três foram habilitadas. Somente... Na verdade, é, só três foram essas aqui e aqui é desabilitado tudo.
+
+30
+00:12:01.450 --> 00:12:17.230
+Aqui no material didático também acrescentei um exemplo de como que ficaria com o Docker Compose Nós temos o CapDrop que você pode adicionar as várias opções e o CapEdge Então essa forma aqui seria trabalhando com essa filosofia do princípio do mínimo e privilégio
+
+31
+00:12:17.320 --> 00:12:41.790
+Dropei todas e adiciono somente as que eu preciso. Aí não precisa colocar aquele CAP como prefixo. Fica muito mais fácil. Você pode fazer isso para todos os containers. Esse exemplo que eu estou colocando aqui tem até o Security Ops que nós vamos ver depois com o SecComp, o AppArmor e o CLinux. Não significa que você tem que... Isso aqui já é um aviso que eu já vou deixando claro.
+
+32
+00:12:41.790 --> 00:12:57.130
+que você não precisa usar todos os três ao mesmo tempo, você pode usar apenas um deles ou a combinação deles também conforme for necessário, mas se você quer de fato um container com segurança
+
+33
+00:12:57.770 --> 00:13:16.510
+Você dropa tudo e só adiciona o que é necessário. E aí você vai emalhando de acordo com o seu ambiente. Talvez você entre nos seus containers de produção para poder fazer a execução de alguma coisa. Então você teria que adicionar aqui tudo que fosse necessário.
+
+34
+00:13:16.510 --> 00:13:43.480
+para que esses comandos, talvez até com root, pudessem funcionar corretamente em cenários muito restritos, dessa forma aqui não tem o que fazer. Você tem outras vulnerabilidades, que nós vamos ver depois, mas isso aqui já é um nível... vamos colocar assim, a maioria das empresas que trabalham com docker, infelizmente, ou não conhecem ou nem usam, isso aqui achando que não é necessário.
+

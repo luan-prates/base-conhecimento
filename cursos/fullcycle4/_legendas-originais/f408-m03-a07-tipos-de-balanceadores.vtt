@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.860
+Agora vamos falar sobre os diferentes tipos de balançadores de carga.
+
+2
+00:00:04.660 --> 00:00:09.200
+No caso, só temos somente dois, que é o L4 e o L7.
+
+3
+00:00:10.280 --> 00:00:15.060
+No caso dos balançadores L4, eles operam na camada 4,
+
+4
+00:00:15.320 --> 00:00:19.020
+que é a camada de transporte do modelo OZI, fazendo uma referência a Tenembaul.
+
+5
+00:00:19.860 --> 00:00:25.800
+Eles realizam um roteamento do tráfego com base IP de origem, destino e porta.
+
+6
+00:00:30.380 --> 00:00:30.700
+E eles são considerados eficientes porque eles adicionam pouca latência na comunicação,
+
+7
+00:00:34.960 --> 00:00:36.240
+devido a eles não terem lógicas de roteamento complexas.
+
+8
+00:00:43.620 --> 00:00:46.380
+Alguns exemplos são o H-Proxy, o AWS Network Load Balancer, o MetalLP eP, e o keep-lived virtual IP. O keep-lived é interessante
+
+9
+00:00:46.380 --> 00:00:48.380
+porque a gente utiliza
+
+10
+00:00:48.380 --> 00:00:50.460
+eles em algumas soluções
+
+11
+00:00:50.460 --> 00:00:52.360
+quando a gente está criando
+
+12
+00:00:52.360 --> 00:00:56.180
+soluções que lidam com failover,
+
+13
+00:00:56.780 --> 00:00:58.600
+ou seja, aquele modelo arquitetural
+
+14
+00:00:58.600 --> 00:01:00.280
+ativo-passivo.
+
+15
+00:01:02.360 --> 00:01:04.760
+Aqui são alguns exemplos de topologia,
+
+16
+00:01:04.980 --> 00:01:08.080
+como eu tenho um pouco mais de experiência em ambiente Amazon
+
+17
+00:01:08.080 --> 00:01:12.580
+então os exemplos vão ser mais voltados aqui para a estrutura da Amazon
+
+18
+00:01:12.580 --> 00:01:18.260
+balanceadores L4 a gente usa em todo momento que a gente precisa fazer uma conexão
+
+19
+00:01:18.260 --> 00:01:22.720
+principalmente que exige conexão em camada 4 de rede
+
+20
+00:01:22.720 --> 00:01:27.060
+então quando a gente faz uma integração do API Gateway da Amazon,
+
+21
+00:01:27.800 --> 00:01:32.740
+que esteja configurado como REST API, ele exige esse tipo de conexão.
+
+22
+00:01:33.440 --> 00:01:35.480
+Então, a gente faz isso através de VPC Link,
+
+23
+00:01:36.040 --> 00:01:40.280
+e o VPC Link faz com que esse ambiente onde está o Gateway da Amazon,
+
+24
+00:01:40.280 --> 00:01:49.160
+ele consiga chegar até o nosso Network Load Bounce, que vai fazer essa comunicação a nível de camada 4.
+
+25
+00:01:49.780 --> 00:01:57.180
+E aqui nesse exemplo a gente poderia ter o network load balancer configurado junto ao EKS como balanceador de carga
+
+26
+00:01:57.180 --> 00:02:04.660
+e a partir daqui a gente teria ele integrado ao Ingress Controller, à camada de serviço ou à camada de pod.
+
+27
+00:02:04.940 --> 00:02:06.240
+integrado ao Ingress Controller, à camada de serviço ou à camada de pod.
+
+28
+00:02:10.040 --> 00:02:10.160
+Um outro padrão de implementação que daria para ser utilizado
+
+29
+00:02:12.000 --> 00:02:12.140
+é o CloudFront com VPC Origin,
+
+30
+00:02:14.500 --> 00:02:14.640
+e isso permitiria, através da VPC Origin,
+
+31
+00:02:16.700 --> 00:02:17.440
+chegar no network load balancer,
+
+32
+00:02:20.940 --> 00:02:21.060
+ter a mesma topologia de configuração dentro do EKS
+
+33
+00:02:23.500 --> 00:02:23.640
+usando Ingress Controller, Service e Pod,
+
+34
+00:02:26.860 --> 00:02:27.000
+e a gente conseguir expor, por exemplo, uma aplicação Next,
+
+35
+00:02:29.120 --> 00:02:30.580
+uma aplicação React a partir desse cluster.
+
+36
+00:02:36.080 --> 00:02:36.360
+E caso você não utilize o próprio EKS,
+
+37
+00:02:38.440 --> 00:02:43.660
+ou o próprio Kubernetes no contexto da Amazon, e acabe utilizando o orquestrador que é disponibilizado
+
+38
+00:02:43.660 --> 00:02:46.620
+pela Amazon, que é o Last Container Service, que é o ECS,
+
+39
+00:02:47.420 --> 00:02:50.320
+um jeito de você ter habilitado
+
+40
+00:02:50.320 --> 00:02:53.720
+o mesmo comportamento do Ingress Controller,
+
+41
+00:02:54.580 --> 00:02:58.320
+mas para o ECS que não possui essa possibilidade,
+
+42
+00:02:58.860 --> 00:03:02.340
+seria você fazer uma integração direta aqui do Network Load Balancer
+
+43
+00:03:02.340 --> 00:03:04.180
+com o Application Load Balancer,
+
+44
+00:03:04.760 --> 00:03:05.640
+onde nesse contexto de exposição de API, uma integração direta aqui do network load balancer com o application load balancer, onde
+
+45
+00:03:05.640 --> 00:03:14.340
+nesse contexto de exposição de API, o NLB fecha a conexão camada 4 que a gente precisa e ele já
+
+46
+00:03:14.340 --> 00:03:19.500
+pode fazer uma integração direta com o ALB para você ter o comportamento do Ingress Controller.
+
+47
+00:03:21.440 --> 00:03:28.200
+Agora falando dos balançadores L7, acho que diferentemente do L4, eles operam já numa camada de aplicação,
+
+48
+00:03:28.820 --> 00:03:36.160
+utilizando ali os protocolos HTTP e HTTPS, e pelo fato de ele estar em camada de aplicação,
+
+49
+00:03:36.160 --> 00:03:45.200
+ele tem muito mais possibilidade para realizar roteamentos, como roteamentos com base em URL, cookies, headers, hostnames.
+
+50
+00:03:46.440 --> 00:03:52.700
+Eles são ideais para exposição de APIs, aplicações web e fazer configurações de Ingress Controllers.
+
+51
+00:03:53.180 --> 00:04:06.020
+E alguns exemplos aqui que a gente pode aplicar esse tipo de balanceador de carga é o próprio NGX, o HAProxy, o ALB da Amazon, o Kubernetes Ingress Controller, o Trafic, o Istio
+
+52
+00:04:06.020 --> 00:04:07.980
+Gateway e o Kong, tanto na
+
+53
+00:04:07.980 --> 00:04:10.120
+modalidade Ingress Controller quanto Gateway.
+
+54
+00:04:12.000 --> 00:04:13.640
+Falando de topologias,
+
+55
+00:04:14.420 --> 00:04:15.880
+mesma coisa que quase
+
+56
+00:04:15.880 --> 00:04:18.040
+parecida ali com o Network Load
+
+57
+00:04:18.040 --> 00:04:19.880
+Bounce, onde a gente tem CloudFront,
+
+58
+00:04:20.360 --> 00:04:22.120
+o VPCO a gente consegue chegar
+
+59
+00:04:22.120 --> 00:04:24.240
+aqui no ALB
+
+60
+00:04:24.240 --> 00:04:26.020
+privado ou interno.
+
+61
+00:04:26.480 --> 00:04:30.020
+E aquela topologia que eu mostrei por último,
+
+62
+00:04:30.260 --> 00:04:35.640
+quando a gente estava falando dos load balancers ou balanceadores L4,
+
+63
+00:04:36.060 --> 00:04:40.560
+que é a integração direta ali entre network load balancer e application load balancer.
+
+64
+00:04:42.800 --> 00:04:46.340
+Falando de tipos de roteamento, os roteadores
+
+65
+00:04:46.340 --> 00:04:48.220
+que, melhor
+
+66
+00:04:48.220 --> 00:04:49.880
+dizendo, os balanceadores
+
+67
+00:04:49.880 --> 00:04:52.020
+que são L7, eles
+
+68
+00:04:52.020 --> 00:04:52.580
+possuem
+
+69
+00:04:52.580 --> 00:04:55.600
+alguns tipos de roteamento.
+
+70
+00:04:56.100 --> 00:04:58.160
+O primeiro deles é o path-based
+
+71
+00:04:58.160 --> 00:05:00.220
+routing, que utiliza
+
+72
+00:05:00.220 --> 00:05:01.820
+o caminho ali da URL
+
+73
+00:05:01.820 --> 00:05:03.960
+como critério de
+
+74
+00:05:03.960 --> 00:05:08.160
+roteamento, que pode ser URLs estritas ou com wildcards.
+
+75
+00:05:09.780 --> 00:05:14.160
+Ele tem um host-based routing, que é com base no DNS.
+
+76
+00:05:15.340 --> 00:05:17.220
+Então, a gente pode rotear, por exemplo,
+
+77
+00:05:19.920 --> 00:05:23.360
+o www para ser uma aplicação React a responder,
+
+78
+00:05:23.360 --> 00:05:28.540
+o .api como subdomínio, um backend Node.js,
+
+79
+00:05:28.900 --> 00:05:33.040
+uma cdnx direcional para alguns arquivos estáticos.
+
+80
+00:05:34.500 --> 00:05:36.520
+Tem o header-based routing,
+
+81
+00:05:37.520 --> 00:05:39.520
+onde a gente lê os headers HTTP,
+
+82
+00:05:39.520 --> 00:05:42.860
+e aqui a gente pode utilizar tanto headers customizados
+
+83
+00:05:42.860 --> 00:05:46.320
+como esse xregion ou XTenant aí,
+
+84
+00:05:46.320 --> 00:05:52.780
+nesse caso sua aplicação é Multitenant, ou usar os headers padrões como UserAgent.
+
+85
+00:05:55.040 --> 00:06:03.240
+Um tipo não tão comum, acho que eu não me recordo de ter implementado em alguma solução o CarriedBased,
+
+86
+00:06:06.240 --> 00:06:15.940
+utilizado em alguma solução o CarriedBased, mas é uma das possibilidades que você pode usar os atributos de CarryString para compor as regras de roteamento. O CookieBased, que talvez ele seja
+
+87
+00:06:15.940 --> 00:06:22.320
+mais comum quando a gente fala de Stick Sessions, quando a gente fala de Applications Load Balancers
+
+88
+00:06:22.320 --> 00:06:27.860
+da Amazon, se eu não me engano, ele faz isso através de cookie para fazer a parte de stick session.
+
+89
+00:06:28.840 --> 00:06:35.740
+Então, você pode ler um atributo do cookie e talvez fazer uma definição de um roteamento com base nesses valores.
+
+90
+00:06:37.500 --> 00:06:44.460
+E um outro que eu entendo que não é muito comum é você fazer uma estratégia de roteamento com base em verbos HTTP,
+
+91
+00:06:44.460 --> 00:06:46.540
+que é o get, POST,
+
+92
+00:06:46.540 --> 00:06:54.240
+DELETE e PUT. Então você poderia direcionar, por exemplo, nesse exemplo aqui, verbos do tipo
+
+93
+00:06:54.240 --> 00:07:00.760
+GET para APIs cacheáveis e verbos do tipo POST para APIs de escrita com maior nível de isolamento.
+
+94
+00:07:03.060 --> 00:07:05.560
+E falando aqui de stick sessions, então
+
+95
+00:07:05.560 --> 00:07:07.880
+eles são uma técnica para a gente
+
+96
+00:07:07.880 --> 00:07:09.460
+fazer afinidade
+
+97
+00:07:09.460 --> 00:07:12.480
+de servidores
+
+98
+00:07:12.480 --> 00:07:13.800
+através dos
+
+99
+00:07:13.800 --> 00:07:15.900
+applications load balancers e um
+
+100
+00:07:15.900 --> 00:07:18.480
+método mais comum, até mesmo como eu comentei
+
+101
+00:07:18.480 --> 00:07:20.000
+agora há pouco, é utilizando
+
+102
+00:07:20.000 --> 00:07:21.560
+cookies para poder fazer isso.
+
+103
+00:07:22.920 --> 00:07:24.120
+E acho que casos
+
+104
+00:07:24.120 --> 00:07:26.040
+comuns que eu vejo de implementação de
+
+105
+00:07:26.040 --> 00:07:28.020
+stick sessions, geralmente são
+
+106
+00:07:28.020 --> 00:07:30.140
+aplicações legadas que utilizavam
+
+107
+00:07:30.140 --> 00:07:32.040
+aqueles J session
+
+108
+00:07:32.040 --> 00:07:34.320
+IDs que a gente utilizava antigamente
+
+109
+00:07:34.320 --> 00:07:35.440
+em aplicações
+
+110
+00:07:35.440 --> 00:07:37.920
+de natureza stateful.
+
+111
+00:07:40.140 --> 00:07:42.300
+Mas falando de aplicações
+
+112
+00:07:42.300 --> 00:07:44.520
+modernas, talvez soluções
+
+113
+00:07:44.520 --> 00:07:46.840
+que usem WebSocket,
+
+114
+00:07:47.600 --> 00:07:52.800
+talvez seja uma abordagem para isso.
+
+115
+00:07:52.800 --> 00:07:58.520
+Mas geralmente eu vejo mais em contextos de aplicações legadas.
+

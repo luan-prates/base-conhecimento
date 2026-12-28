@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.580 --> 00:00:04.840
+Pessoal, para nós subirmos o nosso server de RPC, nós temos alguns passos que precisam ser seguidos.
+
+2
+00:00:05.240 --> 00:00:08.880
+Primeiro, nós vamos abrir um listener e uma porta qualquer, nós vamos escolher essa porta.
+
+3
+00:00:09.420 --> 00:00:14.660
+Depois, nós criamos o server de RPC e fazemos os registros da nossa implementação.
+
+4
+00:00:15.160 --> 00:00:20.180
+Então, todas as implementações que nós fizermos para os nossos serviços, que foram definidos aqui no arquivo proto,
+
+5
+00:00:26.120 --> 00:00:31.400
+precisam ser registrados. Inclusive, eu não most mostrei mas nós temos aqui no arquivo gol gerado pelo próprio compiler o método registro brilhar server esse aqui é o método que nós vamos
+
+6
+00:00:31.400 --> 00:00:36.800
+utilizar para fazer esse registro vocês podem observar aqui que ele espera um grilhar server
+
+7
+00:00:36.800 --> 00:00:49.920
+que é a interface que nós precisamos implementar uma vez que nós tenhamos feito esse registro, nós vamos de fato servir o nosso serviço de RPC utilizando o nosso listener.
+
+8
+00:00:50.060 --> 00:00:59.580
+Nós vamos vincular o nosso server de RPC com o nosso listener, de tal forma que toda a requisição que nós recebermos nesse listener será encaminhada para o nosso server de RPC.
+
+9
+00:01:00.060 --> 00:01:05.980
+Então vamos lá. Nós vamos aqui na pasta server criar o arquivo main.go, que vai ser a porta de entrada para a nossa aplicação.
+
+10
+00:01:06.560 --> 00:01:16.220
+Nós teremos aqui o pack de main, e nós teremos a função main, que de fato é a função de entrada.
+
+11
+00:01:16.640 --> 00:01:20.940
+Então o primeiro passo, como eu já mencionei, é nós termos o nosso listener.
+
+12
+00:01:21.100 --> 00:01:25.960
+Então nós vamos ter aqui listener ou error, caso a gente tenha algum problema, para isso nós
+
+13
+00:01:25.960 --> 00:01:28.460
+vamos utilizar o net.listen
+
+14
+00:01:28.460 --> 00:01:30.080
+nós estaremos utilizando
+
+15
+00:01:30.080 --> 00:01:31.980
+o protocolo TCP e nós
+
+16
+00:01:31.980 --> 00:01:34.060
+vamos ouvir na porta 8080
+
+17
+00:01:34.060 --> 00:01:36.100
+essa foi a porta que eu escolhi, mas fique à vontade
+
+18
+00:01:36.100 --> 00:01:38.080
+para escolher aí alguma outra
+
+19
+00:01:38.080 --> 00:01:40.000
+porta, nós vamos verificar se houve
+
+20
+00:01:40.000 --> 00:01:41.980
+algum erro, então aquela checagem
+
+21
+00:01:41.980 --> 00:01:44.040
+padrão, se é diferente de new
+
+22
+00:01:44.040 --> 00:01:45.840
+nós vamos fazer simplesmente
+
+23
+00:01:45.840 --> 00:01:47.660
+um log aqui, um fatal f
+
+24
+00:01:47.660 --> 00:01:49.360
+dizendo que houve uma falha
+
+25
+00:01:49.360 --> 00:01:51.600
+fail to start server
+
+26
+00:01:51.600 --> 00:01:53.660
+beleza, logo em seguida
+
+27
+00:01:53.660 --> 00:01:55.700
+nós teremos uma mensagem para mostrar
+
+28
+00:01:55.700 --> 00:01:57.720
+aqui que o nosso servidor, que o nosso
+
+29
+00:01:57.720 --> 00:01:59.880
+listener foi inicializado
+
+30
+00:01:59.880 --> 00:02:01.820
+com sucesso, nós teremos aqui
+
+31
+00:02:01.820 --> 00:02:04.100
+então listening on port
+
+32
+00:02:04.100 --> 00:02:07.560
+8080, na porta que nós escolhemos e
+
+33
+00:02:07.560 --> 00:02:17.760
+agora nós vamos fazer a criação do nosso gRPC server teremos aqui gRPC.newserver
+
+34
+00:02:17.760 --> 00:02:22.440
+beleza nós já temos aqui o nosso server e nós precisamos agora registrar a
+
+35
+00:02:22.440 --> 00:02:25.700
+nossa implementação nós ainda não temos uma implementação, então
+
+36
+00:02:25.700 --> 00:02:28.080
+só a título de exemplo, eu vou
+
+37
+00:02:28.080 --> 00:02:29.940
+fazer o seguinte, nós vamos primeiro
+
+38
+00:02:29.940 --> 00:02:32.060
+criar um alias para o package
+
+39
+00:02:32.060 --> 00:02:34.120
+dos nossos artigos
+
+40
+00:02:34.120 --> 00:02:36.060
+proto, beleza?
+
+41
+00:02:36.320 --> 00:02:37.400
+Deixa eu só corrigir aqui,
+
+42
+00:02:37.660 --> 00:02:39.880
+drpc, ok? Então,
+
+43
+00:02:40.000 --> 00:02:41.500
+eu estou referenciando aqui o package
+
+44
+00:02:41.500 --> 00:02:43.600
+desses arquivos que foram gerados pelo
+
+45
+00:02:43.600 --> 00:02:49.440
+proto compiler e agora eu posso aqui fazer o nosso registro, chamando aquele carinha,
+
+46
+00:02:49.560 --> 00:02:54.620
+registro, gridder, server, passando o server que nós acabamos de criar,
+
+47
+00:02:55.140 --> 00:02:57.960
+e passando a nossa implementação, no caso nós não temos,
+
+48
+00:02:58.100 --> 00:03:03.380
+então vamos utilizar aquele pb.unimplemented.gridder.server,
+
+49
+00:03:03.460 --> 00:03:06.180
+nós estamos passando aquela implementação, foi gerada automaticamente.
+
+50
+00:03:06.900 --> 00:03:07.660
+Nós vamos agora
+
+51
+00:03:07.660 --> 00:03:08.420
+simplesmente
+
+52
+00:03:08.420 --> 00:03:11.760
+servir de fato, ou
+
+53
+00:03:11.760 --> 00:03:13.720
+vincular o nosso server de RPC
+
+54
+00:03:13.720 --> 00:03:15.880
+com o listener que nós
+
+55
+00:03:15.880 --> 00:03:18.100
+criamos. Então você pode observar que nós ainda não utilizamos
+
+56
+00:03:18.100 --> 00:03:19.380
+esse listener.
+
+57
+00:03:20.020 --> 00:03:21.900
+E nós faremos o seguinte, nós teremos
+
+58
+00:03:21.900 --> 00:03:23.380
+aqui uma verificação de erro,
+
+59
+00:03:23.800 --> 00:03:25.820
+porque quando nós fizermos aqui o serve, se nós tivermos o seguinte, nós teremos aqui uma verificação de erro, porque quando nós fizermos aqui o serve,
+
+60
+00:03:27.160 --> 00:03:30.640
+se nós tivermos qualquer problema, nós passamos o nosso listener,
+
+61
+00:03:31.260 --> 00:03:33.460
+nós vamos verificar aqui qual foi esse problema,
+
+62
+00:03:33.860 --> 00:03:35.840
+utilizando essa variável erro.
+
+63
+00:03:36.420 --> 00:03:38.560
+Então, esse daqui é um código boilerplate,
+
+64
+00:03:38.660 --> 00:03:41.280
+que provavelmente você vai utilizar sempre que você estiver criando
+
+65
+00:03:41.280 --> 00:03:43.020
+um novo serviço de RPC.
+
+66
+00:03:43.020 --> 00:03:47.080
+Se você der uma olhada nos exemplos da própria documentação,
+
+67
+00:03:47.380 --> 00:03:49.360
+nas implementações de Go de forma geral,
+
+68
+00:03:49.660 --> 00:03:51.420
+você verá um código bem semelhante a esse.
+
+69
+00:03:51.560 --> 00:03:54.580
+Então é algo que basicamente você vai copiar e colar,
+
+70
+00:03:54.680 --> 00:03:56.780
+fazer poucas alterações de um projeto para outro.
+
+71
+00:03:57.700 --> 00:03:58.060
+Beleza?
+
+72
+00:03:58.240 --> 00:04:01.100
+E agora nós vamos fazer aqui um log,
+
+73
+00:04:01.820 --> 00:04:03.260
+caso a gente tenha algum problema.
+
+74
+00:04:03.260 --> 00:04:10.760
+Então nós vamos dizer aqui que houve uma falha, failed to serve, e nós vamos mostrar a mensagem de erro.
+
+75
+00:04:14.080 --> 00:04:20.700
+Passando aqui o erro, e beleza, então essa daqui é a base da nossa implementação para o nosso server.
+
+76
+00:04:21.120 --> 00:04:26.080
+Só que nós queremos ter a nossa própria implementação. Nós não queremos passar essa implementação default aqui.
+
+77
+00:04:26.520 --> 00:04:27.860
+Para isso, nós
+
+78
+00:04:27.860 --> 00:04:30.100
+precisamos de sobrescrever as implementações
+
+79
+00:04:30.100 --> 00:04:31.940
+desse Unimplemented Grader Server
+
+80
+00:04:31.940 --> 00:04:33.880
+e o processo é um pouquinho diferente
+
+81
+00:04:33.880 --> 00:04:35.980
+do que nós somos acostumados nas linguagens
+
+82
+00:04:35.980 --> 00:04:37.900
+orientadas ao objeto. Então, se você nunca teve
+
+83
+00:04:37.900 --> 00:04:39.900
+contato com o Go, você pode estranhar
+
+84
+00:04:39.900 --> 00:04:42.040
+aqui a abordagem
+
+85
+00:04:42.040 --> 00:04:43.340
+que o Go utiliza para isso.
+
+86
+00:04:45.820 --> 00:04:46.020
+Como eu estranhei, para mim foi um pouco estranho,
+
+87
+00:04:49.240 --> 00:04:49.680
+mas depois eu entendi e a gente se acostuma.
+
+88
+00:04:52.140 --> 00:04:52.480
+Nós vamos criar aqui um novo type,
+
+89
+00:04:54.360 --> 00:04:54.460
+que eu vou chamar de server,
+
+90
+00:04:56.500 --> 00:04:56.900
+poderia ser outro nome qualquer,
+
+91
+00:04:58.300 --> 00:04:58.800
+que vai ser uma struct,
+
+92
+00:05:00.480 --> 00:05:04.980
+e nós vamos passar esse carinha aqui. É um processo que é chamado aqui no Go de composição.
+
+93
+00:05:07.080 --> 00:05:13.840
+Então, tudo que o One Implemented Grader Server tem, todos os métodos, agora serão meio que herdados pelo nosso server. Aqui não é
+
+94
+00:05:13.840 --> 00:05:19.120
+chamado de herança, é chamado de composição, mas vamos fazer uma analogia com herança. E agora,
+
+95
+00:05:19.380 --> 00:05:28.180
+basta nós fazermos um override das implementações que nós precisarmos. E para isso, o processo também de fazer esses overrides,
+
+96
+00:05:28.440 --> 00:05:31.720
+de sobrescrever esses métodos, é um pouquinho diferente,
+
+97
+00:05:32.220 --> 00:05:35.140
+mas não tem tanto segredo assim também.
+
+98
+00:05:35.320 --> 00:05:36.580
+Rapidinho a gente pega aqui a ideia.
+
+99
+00:05:37.040 --> 00:05:39.540
+Nós vamos criar um novo arquivo, poderia ser no mesmo arquivo,
+
+100
+00:05:39.600 --> 00:05:42.080
+mas eu vou criar aqui em outro para ficar um pouco mais organizado,
+
+101
+00:05:42.660 --> 00:05:45.340
+que é onde de fato nós teremos essa sobrecarga.
+
+102
+00:05:47.340 --> 00:05:47.840
+E a sobrecarga funciona da seguinte forma,
+
+103
+00:05:49.820 --> 00:05:50.680
+nós teremos aqui uma função,
+
+104
+00:05:53.140 --> 00:05:53.280
+que ela vai pertencer ao nosso tipo server,
+
+105
+00:05:55.160 --> 00:05:55.600
+que foi o tipo que nós acabamos de criar,
+
+106
+00:05:57.120 --> 00:05:57.640
+server, a nossa estrutura,
+
+107
+00:05:59.780 --> 00:06:04.240
+nós vamos implementar o C-hello, para isso, vamos navegar aqui novamente até este arquivo,
+
+108
+00:06:04.820 --> 00:06:06.900
+e nós vamos copiar.
+
+109
+00:06:07.080 --> 00:06:13.160
+Vamos copiar aqui essa assinatura, só para que a gente não tenha nenhum problema, não tenha nenhum erro.
+
+110
+00:06:13.160 --> 00:06:19.340
+Nós vamos receber o nosso contexto e vamos receber também aqui o nosso request.
+
+111
+00:06:19.780 --> 00:06:23.200
+Vamos fazer o import aqui de alguns packages que nós vamos precisar.
+
+112
+00:06:23.680 --> 00:06:26.100
+Nós vamos precisar, Deixa eu copiar aqui.
+
+113
+00:06:27.680 --> 00:06:30.820
+Primeiro eu vou colocar aqui o package, o package em que nós estamos.
+
+114
+00:06:30.900 --> 00:06:32.020
+Nós estamos no package main.
+
+115
+00:06:33.020 --> 00:06:36.700
+E eu copiei todos os imports do outro arquivo.
+
+116
+00:06:36.820 --> 00:06:41.320
+Nós vamos precisar de context, de log.
+
+117
+00:06:43.960 --> 00:06:47.720
+Nós vamos precisar aqui de referenciar os arquivos protobuf,
+
+118
+00:06:48.240 --> 00:06:50.100
+e por enquanto é só isso.
+
+119
+00:06:50.480 --> 00:06:52.680
+E agora nós vamos referenciar aqui hello request,
+
+120
+00:06:53.220 --> 00:06:57.120
+a partir do nosso pb, beleza, pb de protobuf,
+
+121
+00:06:57.760 --> 00:06:58.200
+e é isso.
+
+122
+00:06:58.540 --> 00:07:00.580
+Nós temos aqui então a assinatura do nosso método,
+
+123
+00:07:00.820 --> 00:07:03.540
+e agora basta nós implementarmos, e será bem simples.
+
+124
+00:07:03.540 --> 00:07:16.200
+Primeiro nós vamos logar, log printf, vamos dizer aqui que nós recebemos uma chamada, grid call received, perfeito, e nós vamos
+
+125
+00:07:16.200 --> 00:07:30.480
+retornar agora o nosso hello reply, então vamos retornar aqui e pb hello reply, passando uma mensagem. Qual que é a nossa mensagem? Nós vamos colocar aqui hello, vírgula, e vamos concatenar com o nome recebido.
+
+126
+00:07:30.860 --> 00:07:32.320
+E nós vamos retornar aqui o new.
+
+127
+00:07:32.480 --> 00:07:34.980
+Nós não temos nenhum erro, então nós retornamos new.
+
+128
+00:07:35.560 --> 00:07:35.900
+Beleza.
+
+129
+00:07:36.440 --> 00:07:37.740
+Temos aqui a nossa implementação.
+
+130
+00:07:37.880 --> 00:07:43.640
+Toda a lógica do nosso método sayHello será definida aqui neste método.
+
+131
+00:07:43.640 --> 00:07:47.520
+Agora voltando aqui no arquivo main.go,
+
+132
+00:07:47.520 --> 00:07:51.460
+nós só precisamos agora referenciar a classe
+
+133
+00:07:51.460 --> 00:07:56.240
+ou referenciar aqui o tipo que nós criamos, o server.
+
+134
+00:07:57.320 --> 00:07:57.960
+Perfeito.
+
+135
+00:07:58.380 --> 00:07:59.100
+Temos a referência.
+
+136
+00:07:59.240 --> 00:08:04.360
+E esse server aqui, ele possui o override do método sayHello.
+
+137
+00:08:04.940 --> 00:08:06.380
+Então, nós não temos nenhum problema. Quando nós recebermos uma chamada override do método sayHello, então nós não temos nenhum problema.
+
+138
+00:08:06.560 --> 00:08:11.560
+Quando nós recebermos uma chamada para esse método, esse método aqui será invocado
+
+139
+00:08:11.560 --> 00:08:16.240
+e não o método gerado automaticamente pelo UnimplementedGridderServer,
+
+140
+00:08:16.420 --> 00:08:18.280
+porque nós estamos fazendo a sobrecarga dele.
+
+141
+00:08:18.940 --> 00:08:22.700
+Os demais nós não estamos mexendo, mas nós não precisamos fazer a sobrecarga
+
+142
+00:08:22.700 --> 00:08:25.700
+porque eles são só para nós
+
+143
+00:08:25.700 --> 00:08:32.660
+mantermos aqui a compatibilidade agora nós faremos o seguinte nós vamos primeiro a atualizar os
+
+144
+00:08:32.660 --> 00:08:38.300
+nossos packages né nós vamos rodar aqui o comando gol mod baire não deixa eu abrir aqui um terminal
+
+145
+00:08:38.300 --> 00:08:45.360
+perfeito gol mod baire ele está encontrando os packages encont Encontrou os packages. Agora nós já não temos mais nenhum erro.
+
+146
+00:08:45.700 --> 00:08:49.800
+Nós vamos verificar agora se nós conseguimos fazer o build do nosso projeto.
+
+147
+00:08:51.820 --> 00:08:52.380
+Package.
+
+148
+00:08:52.460 --> 00:08:53.240
+Vamos verificar aqui.
+
+149
+00:08:53.320 --> 00:08:53.940
+Hello world.
+
+150
+00:08:54.700 --> 00:08:54.940
+Go.
+
+151
+00:08:55.100 --> 00:08:56.680
+Nós temos um probleminha aqui.
+
+152
+00:08:56.680 --> 00:08:59.720
+Que eu preciso verificar o que é.
+
+153
+00:08:59.920 --> 00:09:01.900
+Ah, provavelmente é porque eu não salvei o arquivo.
+
+154
+00:09:02.700 --> 00:09:03.540
+Deixa eu verificar aqui.
+
+155
+00:09:03.600 --> 00:09:03.860
+Beleza.
+
+156
+00:09:03.920 --> 00:09:04.400
+Agora sim.
+
+157
+00:09:06.360 --> 00:09:07.740
+Os arquivos estão salvos.
+
+158
+00:09:08.240 --> 00:09:08.680
+E perfeito.
+
+159
+00:09:13.440 --> 00:09:16.260
+Fizemos aqui o build e já temos o output do nosso build, né? Que é o arquivo executável que nós utilizaremos.
+
+160
+00:09:16.380 --> 00:09:16.820
+Então, vamos lá.
+
+161
+00:09:16.880 --> 00:09:17.940
+Vamos fazer a execução.
+
+162
+00:09:17.940 --> 00:09:23.060
+Eu vou rodar aqui, bin, hello world, server.
+
+163
+00:09:23.920 --> 00:09:26.540
+Vamos verificar aqui se nós teremos algum problema. Não. Nós já estamos
+
+164
+00:09:26.540 --> 00:09:28.200
+ouvindo na porta 8080.
+
+165
+00:09:28.740 --> 00:09:30.380
+Agora, idealmente, nós teríamos um client
+
+166
+00:09:30.380 --> 00:09:32.600
+para nós testarmos aqui, mas nós ainda não criamos.
+
+167
+00:09:33.120 --> 00:09:34.480
+Mas tem uma forma de nós testarmos.
+
+168
+00:09:34.560 --> 00:09:36.500
+Nós podemos utilizar o Postman
+
+169
+00:09:36.500 --> 00:09:38.780
+para realizar os nossos testes.
+
+170
+00:09:38.860 --> 00:09:40.640
+Então, vamos lá. É algo bem interessante, inclusive.
+
+171
+00:09:41.500 --> 00:09:42.300
+Aqui no Postman,
+
+172
+00:09:42.300 --> 00:09:46.300
+eu já até criei que uma requisição do tipo de arpecie
+
+173
+00:09:46.300 --> 00:09:54.880
+nós iremos colocar a nossa url que é o rl aqui é local roxo 8080 e nós temos aqui serve se definisse
+
+174
+00:09:54.880 --> 00:10:00.460
+onde nós podemos fazer a importação de um arquivo protofile Então vamos importar o arquivo que nós
+
+175
+00:10:00.460 --> 00:10:06.060
+criamos de os file beleza já abri aqui na pasta que eu precisava
+
+176
+00:10:06.060 --> 00:10:07.460
+hello world proto
+
+177
+00:10:07.460 --> 00:10:09.900
+e aqui nós já podemos selecionar o nosso método
+
+178
+00:10:09.900 --> 00:10:12.060
+então ele já identifica quais são os métodos
+
+179
+00:10:12.060 --> 00:10:14.060
+que nós definimos aqui e nós podemos
+
+180
+00:10:14.060 --> 00:10:15.480
+simplesmente
+
+181
+00:10:15.480 --> 00:10:17.820
+selecioná-lo aqui
+
+182
+00:10:17.820 --> 00:10:19.580
+nesse combo box
+
+183
+00:10:19.580 --> 00:10:20.960
+e agora em message
+
+184
+00:10:20.960 --> 00:10:23.520
+nós vamos compor a nossa mensagem
+
+185
+00:10:23.520 --> 00:10:24.800
+e ele utiliza aqui como
+
+186
+00:10:24.800 --> 00:10:27.140
+padrão, como formato para vamos compor a nossa mensagem, e ele utiliza aqui como padrão, como formato,
+
+187
+00:10:27.220 --> 00:10:30.060
+para nós escrevermos a nossa mensagem JSON,
+
+188
+00:10:30.580 --> 00:10:33.180
+mas é claro que depois, quando ele for enviar a requisição,
+
+189
+00:10:33.280 --> 00:10:37.180
+ele vai fazer ali o parse dessa mensagem para o protobuf.
+
+190
+00:10:37.180 --> 00:10:40.540
+Nós vamos utilizar o useExampleMessage,
+
+191
+00:10:40.980 --> 00:10:43.160
+onde ele identifica qual é o tipo do request,
+
+192
+00:10:43.460 --> 00:10:45.420
+e ele já cria automaticamente aqui para nós
+
+193
+00:10:45.420 --> 00:10:46.780
+um
+
+194
+00:10:46.780 --> 00:10:49.460
+request, uma message
+
+195
+00:10:49.460 --> 00:10:51.780
+com valores arbitrários. Nós vamos
+
+196
+00:10:51.780 --> 00:10:53.740
+colocar aqui full cycle,
+
+197
+00:10:54.600 --> 00:10:55.840
+full cycle só de
+
+198
+00:10:55.840 --> 00:10:57.820
+exemplo e nós vamos verificar se nós
+
+199
+00:10:57.820 --> 00:10:59.760
+vamos conseguir fazer essa chamada,
+
+200
+00:10:59.860 --> 00:11:01.380
+fazer essa invocação, invoke.
+
+201
+00:11:01.860 --> 00:11:03.400
+E beleza, recebemos aqui
+
+202
+00:11:03.400 --> 00:11:05.780
+hello full cycle, nós podemos observar nos logs da nossa aplicação que a, e beleza recebemos aqui hello full cycle nós podemos observar
+
+203
+00:11:05.780 --> 00:11:07.740
+nos logs da nossa aplicação
+
+204
+00:11:07.740 --> 00:11:10.000
+que a mensagem foi recebida
+
+205
+00:11:10.000 --> 00:11:12.240
+e dessa forma nós implementamos o nosso
+
+206
+00:11:12.240 --> 00:11:13.840
+primeiro método
+
+207
+00:11:13.840 --> 00:11:16.120
+RPC, eu acho que ficou claro como
+
+208
+00:11:16.120 --> 00:11:18.380
+nós declaramos aqui os nossos serviços
+
+209
+00:11:18.380 --> 00:11:20.120
+é claro que é um exemplo bem
+
+210
+00:11:20.120 --> 00:11:22.080
+simples, mas a partir das
+
+211
+00:11:22.080 --> 00:11:24.320
+próximas aulas nós vamos entender um pouco
+
+212
+00:11:24.320 --> 00:11:26.560
+melhor a estrutura desse arquivo protofile,
+
+213
+00:11:26.880 --> 00:11:30.240
+quais são os tipos que nós podemos utilizar e assim por diante.
+
+214
+00:11:30.340 --> 00:11:34.500
+Então vai ficar tudo mais claro e com certeza vai agregar aí para você.
+
+215
+00:11:34.900 --> 00:11:36.140
+Vejo você na nossa próxima aula.
+

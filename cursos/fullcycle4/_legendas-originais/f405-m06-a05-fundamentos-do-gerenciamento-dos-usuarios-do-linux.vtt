@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:26.510
+Nesta aula, nós vamos falar sobre o uso de usuários non-root em containers. Nesse ponto do curso, nós já sabemos, já está claro que o uso de usuários non-root em containers de produção é extremamente recomendado porque nós temos um usuário mais limitado. Ele não vai ter permissões de fazer uma série de coisas, ao contrário de um root, que é o que normalmente já vem nessas imagens. Você vai pegar
+
+2
+00:00:26.510 --> 00:00:54.990
+imagem Java, Node, Python, PHP, normalmente tem o usuário root ali atribuído. E se você não faz essa mudança, você está jogando esse usuário root para ser o usuário padrão do seu container de produção. Para que a gente entenda como fazer essa configuração melhor, é necessário entender como funciona o sistema de usuários do Linux. Então, eu trouxe aqui um documento, esse users.md, que vai estar presente aqui também na pasta de docs.
+
+3
+00:00:55.890 --> 00:01:06.520
+Nós temos vários usuários que normalmente vem numa distribuição Linux. O root é o primeiro usuário, todos eles tem um ID, é chamado de UID.
+
+4
+00:01:07.970 --> 00:01:31.980
+Então, ele não tem nenhuma restrição, ele pode fazer qualquer coisa. Depois, nós temos alguns usuários que são para poder rodar serviços internos ou bancos de dados, web servers como o Apache, como o Nginx, que são os usuários numerados de 1 até 999. Você vai encontrar o wwwdata, o daemon, o bin,
+
+5
+00:01:31.980 --> 00:01:46.800
+Eles têm permissões mais elevadas, mas não são útil. E aí tem os usuários que começam do 1000 para frente, são usuários que nós utilizamos. Por exemplo, Luiz, Maria, José, Pedro.
+
+6
+00:01:47.240 --> 00:02:12.530
+Todos eles vão ter as suas pastas de usuário num barra home, que é o que normalmente acontece. Eles podem logar no sistema e podem executar o que está instalado e escrever na sua própria pasta, que é o que normalmente nós atribuímos nas nossas imagens, que vão rodar nos containers. Mas também tem um usuário que, para casos mais específicos, que é o noboring,
+
+7
+00:02:13.180 --> 00:02:42.840
+Vou colocar assim que é o Zeningame, que tem um ID de 65.534, que é um usuário que tem mais restrição ainda. Nós não conseguimos nem fazer o login ali no container com ele. É para situações em que você quer... Não precisa de um usuário comum ou fazer escritas ali numa pasta, você pode jogar esse tipo de usuário. A questão é entender justamente essa identificação única que nós temos para cada usuário. Nós temos essa tabela como eu falei,
+
+8
+00:02:43.850 --> 00:03:00.460
+Mas também nós temos o gid, que é o groupid, que é o identificador de grupos. Então, imaginando que às vezes eu quero atribuir algumas permissões dentro do container, isso vale também para o sistema operacional,
+
+9
+00:03:01.350 --> 00:03:22.940
+Para um grupo, e se eu jogar os usuários dentro desse grupo, eles têm essas permissões. Quando se cria um usuário, então tem o identificador dele e tem o grupo id que é igual ao id dele. Então, se eu tenho o root, o id dele é 0 e o grupo por padrão atribuído a ele é 0.
+
+10
+00:03:22.940 --> 00:03:40.490
+Por um usuário comum é a mesma coisa, se é 1000 eu tenho um grupo 1000, então ele tem aquelas permissões dentro daquele grupo ali que é fazer as escritas e executar os processos, tá? Mas eu posso criar um grupo com outro id e jogar uma leva de usuários ali dentro.
+
+11
+00:03:40.980 --> 00:04:05.970
+Nós vamos ter comandos em várias distribuições Linux diferentes para poder criar usuários e grupos. Isso depende de cada distribuição. Até aqui embaixo eu coloquei como exemplo se nós queremos criar um usuário Luiz. Então, eu faço um user add. Aqui em derivados do Debian é user add, mas em outros é add user.
+
+12
+00:04:07.770 --> 00:04:24.290
+Às vezes a distribuição permite usar os dois ao mesmo tempo. Vai acontecer uma mudança bem brusca no Alpine. O Alpine muda alguns comandos, mas é só questão também de você verificar na própria documentação o que você quer.
+
+13
+00:04:24.550 --> 00:04:54.010
+Mas quando nós estamos falando de permissões em cima de arquivos e pastas, nós temos essas permissões rastreadas por três letrinhas. R, W e X. READ, WRITE e o X de EXECUTE, de execução. Então, eu posso ler, escrever ou executar. No caso, executar scripts que vão ser arquivos. Pode ser qualquer coisa, shell script, PHP, JavaScript, qualquer coisa assim.
+
+14
+00:04:54.010 --> 00:05:19.260
+que se eu quiser fazer a chamada assim do arquivo, ou assim, se ele estiver no path, eu tenho que ter essa permissão x. Como que eu consigo verificar isso? Se eu fizer um ls-l, na verdade aqui não vai fazer porque eu estou com um fiche, tenho algumas configurações, vamos fazer aqui. Então, ele mostra aqui as permissões
+
+15
+00:05:21.370 --> 00:05:49.340
+em relação às pastas e arquivos. Eu só tenho aqui diretórios. Como que eu sei, na verdade? Eu sei que esses dois são diretórios, mas quando ele mostra esse Dzinho aqui, primeiro, é o diretório. Quando há um traço ao invés do D, significa que é um arquivo. Então já serve para você poder entender, porque muitas vezes nós não estamos em terminais da nossa máquina. As próximas três letrinhas são as permissões do dono. Quem é o dono? Aqui é o argem.
+
+16
+00:05:51.230 --> 00:05:59.130
+o grupo é argem então nessas três primeiras letrinhas aqui significa que eu posso ler, escrever e executar
+
+17
+00:06:00.250 --> 00:06:26.420
+relativo a esse primeiro argem. As próximas três, em relação ao grupo. O grupo argem, ele pode ler e executar, mas não escrever. Dá para poder mudar essa permissão aqui através de comandos. Nós temos comandos também em várias distribuições para poder mudar a propriedade de quem é o usuário dono, de quem é o grupo dono e quais as permissões que
+
+18
+00:06:26.420 --> 00:06:48.740
+é usuário dono e o grupo pode fazer em cima daquela pasta ou daquele arquivo aí depois esses três últimos aqui são para os outros os outros grupos eles podem ler e executar mas não podem escrever tá então eu coloquei isso aqui também nessa tabela
+
+19
+00:06:49.010 --> 00:07:10.060
+Quando o Linux vai ver ali qual permissão usar, ele vai ver se é o usuário dono que está executando, então ele usa o bloco do dono. Senão, ele vai ver se o usuário está no bloco do grupo. Ah, o usuário pertence ali ao grupo que está querendo executar?
+
+20
+00:07:10.630 --> 00:07:37.530
+Então, vamos ver quais são as permissões. Caso contrário, ele usa o bloco dos outros, que são esses três últimos aqui. Mas nós podemos usar essas permissões numa representação numérica, porque através do comando, por exemplo, eu posso fazer aqui um chow root para docs.
+
+21
+00:07:39.760 --> 00:08:00.560
+O que vai acontecer? Eu vou mudar as permissões da pasta docker, ou melhor, vou mudar a propriedade dessa pasta docs para o usuário root, grupo root que é pertencente a esse usuário. O espelho dele no grupo.
+
+22
+00:08:01.480 --> 00:08:26.700
+Aqui eu não consegui fazer, por quê? Porque para poder fazer essa mudança para root ele vai precisar dar uma permissão elevada. Pronto, agora eu consegui fazer. Agora, se eu fizer aqui um ls-l, tá vendo que a pasta .docs agora mudou? As permissões continuam as mesmas em cima daquela pasta. Então, com o chmod
+
+23
+00:08:26.820 --> 00:08:56.390
+Nós podemos colocar aqui três números e mudar as permissões. Então, nós vamos ter aqui uma representação numérica que o R representa 4, vale 4. O W, 2. E o X, 1. Então, esses três números que normalmente nós passamos no chmod, o primeiro número vai ser o que o dono do arquivo pode fazer, que eu posso ser dono, mas eu posso ter determinadas restrições.
+
+24
+00:08:57.370 --> 00:09:13.870
+O segundo é o que o grupo pode fazer, o grupo que esse arquivo ou pasta pertence, e o terceiro são os outros. É aquela mesma representação, mas aqui a gente delimita exatamente as permissões. Então, se eu tiver sete,
+
+25
+00:09:15.300 --> 00:09:33.430
+É tudo somado. 4, 2, 1. Então eu posso ler, escrever e executar. O 5 é o 4 mais 0 mais 1, que eu posso ler e executar, mas não posso escrever, porque o do meio, o W, é 0. E para os outros, o 0 significa que os outros grupos
+
+26
+00:09:34.560 --> 00:09:49.960
+Eu não sou o dono, tem um outro usuário querendo acessar, então ele vai ver ali para os outros Eu não tenho permissão nenhuma, por isso que é recomendado quando você vai dar uma permissão para pasta de uploads
+
+27
+00:09:50.720 --> 00:10:08.320
+É bom você colocar um 750 na pasta de uploads, ao invés do 777, porque você libera que outros usuários consigam escrever naquela pasta, deixando brechas de segurança. Então, aqui com esse SHAW eu mudo as propriedades.
+
+28
+00:10:09.890 --> 00:10:29.670
+E as propriedades, uma vez o usuário sendo dono, não significa que ele pode fazer tudo, tudo depende dessas permissões que estão aqui. Se você é dono, você vai acabar tendo as primeiras três letrinhas de permissão, que estão aqui. Se precisar mudar, aí você tem que usar o chmod.
+
+29
+00:10:31.240 --> 00:10:44.020
+Então aqui eu vou usar de novo o SHAW justamente porque senão daqui a pouco eu não consigo fazer nada ali porque o meu usuário é o agen aqui na minha máquina. Agora vou fazer aqui um ls menos l
+
+30
+00:10:47.710 --> 00:11:16.960
+E por que isso tudo é importante? Entendendo como o Linux gerencia esses usuários, também que existem grupos para que a gente possa agrupar determinadas permissões para pastas e arquivos e jogar esses usuários lá. Ele não é o dono, mas ele está ligado ao grupo, ele tem essas permissões. Nós sabemos configurar isso melhor dentro das imagens. Por quê? Você vai acabar criando um Dockerfile qualquer,
+
+31
+00:11:19.660 --> 00:11:42.200
+em algum momento você vai acabar colocando, mudando propriedade de arquivos ou pastas tendo que dar um chmod mais x que a gente nem viu que exatamente nessa aula no script para poder dar a permissão de execução que mesmo você sendo dono se você não tiver a permissão de execução o Linux não vai deixar você executar e dependendo
+
+32
+00:11:42.200 --> 00:12:05.690
+você só vai conseguir fazer esse chmod mais x sendo um root no momento específico da imagem porque de um momento aqui pra baixo você vai ter que colocar o usuário node e você não vai conseguir fazer esse comando aqui se você não é o dono que também essa quando você tá fazendo um xau
+
+33
+00:12:08.630 --> 00:12:21.840
+ou um chmod, você tem que ter permissão de lidar com esse arquivo também. Nós vamos brincar um pouco mais nessa aula, falar um pouco mais específico do Dockerfile, mas todo esse conhecimento, essa visão aqui dos usuários são importantes.
+

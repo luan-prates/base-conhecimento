@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:28.250
+Olá, pessoal. Seja bem-vindo a mais uma aula de nosso oitavo módulo. Nesta aula, nós vamos ver o nosso microserviço, tá bom? Então, nesta pasta aqui, Taskflow Service, está aqui todas as pastinhas e arquivos referentes ao nosso microserviço em Go. Beleza? A primeira pasta aqui, pessoal, é sobre docs, que é o quê? Nada mais do que a documentação OpenAPI, o Swag. Então, aqui a gente tem toda a descrição, tá?
+
+2
+00:00:29.140 --> 00:00:54.270
+de como funcionará os nossos endpoints. Tá, Dato, mas isso aqui eu vou escrever manualmente? Não. Nossa ferramenta aqui, ela gera automaticamente esse Swagger lá na descrição dos controles. Quando a gente estiver construindo o controle, eu vou entrar mais nesse detalhe, mas não precisa se preocupar. Esse arquivo, ele é gerado automaticamente, tá bom? Show. Migrations, essa pastinha aqui, pessoal, com relação
+
+3
+00:00:54.590 --> 00:01:11.210
+a toda a evolução e regressão do nosso banco de dados. Lembra aqui do documentation, o DR? Então, a gente vai ver aqui, esta tabelinha é esta migration aqui, ADD TASK TABLE UP, tá vendo? Então,
+
+4
+00:01:12.290 --> 00:01:41.430
+Vamos dar uma olhadinha aqui. A primeira migration é em relação à instalação da extensão UID, para a gente poder ter o atributo ali, o valor UID. Beleza? Nessa segunda migration, nós temos ali a criação da tabela Tasks, de acordo com o projeto. E na migration 3, nós temos ali a criação da tabela Task History. Então, nós temos ali todo o detalhamento dessa tabela de acordo com o projeto.
+
+5
+00:01:41.960 --> 00:02:03.810
+Reparem que tem também um arquivo appdown. O app é sempre evolução e o down é regressão. Então, se eu regredir o banco para a versão 2, eu simplesmente excluiria a task history. Se eu quiser voltar para a versão 1, eu destruiria ali e fazia um drop da tabela. E se eu quisesse voltar à versão original, a versão 0, eu removeria ali a extensão ou o ID. Tá bom?
+
+6
+00:02:04.590 --> 00:02:29.810
+As duas próximas faixas têm bastante relação com o nosso padrão arquitetural. Beleza? Eu vou voltar ele aqui na tela para a gente dar uma reolhada nele. Beleza? Aqui em CRC, se você olhar, nós temos aqui as quatro camadas principais do nosso sistema. Camada Core, que é aquela camada geral que eu expliquei na aula passada. A camada Application é a camada principal a qual a nossa...
+
+7
+00:02:30.190 --> 00:02:58.820
+A aplicação é o que ela disponibiliza para fora, né? Que o e-consumers e endpoints, tá? A camada de domínio é a camada núcleo do nosso sistema. Tem os casos de uso, modelos aqui, pode observar a equivalência. E a camada de infraestrutura ali que vai servir de recursos para os nossos casos de uso, tá? Um detalhe importante, pessoal, que eu não comentei na aula, bem rapidinho, é sobre, ó, uma application nunca
+
+8
+00:02:59.850 --> 00:03:11.210
+tem uma ligação direta com a camada de infraestrutura. A camada de aplicação, por exemplo, um controller, ele sempre vai estar ligado a um use case.
+
+9
+00:03:12.880 --> 00:03:31.690
+E se eu precisar reutilizar esse use case? Não tem nenhum problema. Um use case tem que ser único, unitário. Ele tem que ter toda a regra daquele contexto para que ele foi feito. E você pode receber uma mensagem em que vai acionar aquele caso, por exemplo, create company.
+
+10
+00:03:32.440 --> 00:03:57.040
+como também você pode dispor de um endpoint para criar uma company. Então você tem dois recursos de application ali, da sua aplicação, um método para criar uma company sincronamente, como também um método, um recurso da sua aplicação, um consumer, para criar essa empresa de forma síncrona. Você recebe uma mensagem sincronamente, lê a mensagem e cria a empresa. Olha que legal esse padrão.
+
+11
+00:03:57.550 --> 00:04:14.830
+Nunca um controller vai chamar um repositor diretamente. Então, ele sempre tem que chamar um caso de beleza. E aqui em testes, ele reflete o nosso padrão arquitetural. Então, a gente vai ver todos os testes de use case aqui, todos os testes de repositor e etc.
+
+12
+00:04:14.830 --> 00:04:32.500
+Mas Dantas, na comunidade Go, a gente não segue esse padrão de pastas, ok? E como também a gente não separa os testes, normalmente a gente constrói os testes junto daquele arquivo original, né? Ou seja, eu tô aqui em domain use case, por exemplo, então o teste deveria ficar aqui do lado. Pessoal, não tem nenhum problema.
+
+13
+00:04:33.150 --> 00:05:02.410
+se vocês decidirem construir os testes na mesma pasta do seu arquivo original, vamos dizer assim. Mas para efeito de organização e clareza e separação, a gente decidiu deixar os testes separados, até para seguir ali um pouco de uma tradição que a gente vem herdando aí de outras linguagens, tá bom? Seguindo aqui, a gente tem o .env que serve para carregar os dados de nossa aplicação, que tipo de ambiente, qual o nome da minha aplicação, isso vai ser bem legal porque vai servir também lá no
+
+14
+00:05:02.410 --> 00:05:29.400
+o OpenTelemetry, que tipo de aplicação é essa, a configuração da cloud, configuração do banco de dados. Então, são as variáveis de ambiente que, quando a minha aplicação subir, ele vai ler e vai se conectar, ou em que porta vai se dispôr o servidor REST, tá bom? E o ev.exemplo aqui, ele vem já lá no nosso repositório, o .ev não vem. O que vai acontecer para esse .ev ser criado? Quando você baixar, que a gente vai ver na próxima aula, que a gente vai começar a codificar,
+
+15
+00:05:29.680 --> 00:05:59.330
+tem que rodar o primeiro comando, que é o make init, que tem o make file aqui, que tem esse make init, onde você vai inicializar a sua aplicação ali na sua máquina. Você vai rodá-la uma única vez e ela vai estar pronta ali para usar, tá bom? E aí ela faz uma cópia desse .env, é example para .env e aí fica tudo show, ok? Seguindo aqui, eu tenho aqui o gitignore, ok? O docker file ali para a criação da nossa imagem, o build da nossa imagem.
+
+16
+00:05:59.870 --> 00:06:29.370
+o GoMod com todas as nossas bibliotecas, as nossas libraries. Em especial, eu vou, na próxima aula, falar dessa aqui. Nós utilizaremos um SDK chamado Colibri SDK Go para nos ajudar a codificar com mais agilidade e mais transparência em Go. Então, o nome dele é colibriproject.dev ou Colibri SDK. Nós temos aqui o main.go, que é a porta de entrada da nossa aplicação.
+
+17
+00:06:29.610 --> 00:06:52.320
+No init aqui eu inicializo o Colibri, eu inicializo a conexão com o banco de dados, inicializo a nossa mensageria, conexão com o nosso message broker, no caso é CNS e SQS, e também, se a gente estivesse usando nesse projeto um storage, por exemplo, S3, a gente inicializaria aqui. Está comentado para ficar evidente que existe esse recurso, mas nós não estamos utilizando.
+
+18
+00:06:52.520 --> 00:07:00.840
+O main, a função main ali, eu registro nossos validators customizados, por exemplo, quando receber um enum status lá, status enum.
+
+19
+00:07:01.790 --> 00:07:30.220
+Eu ensino ali como é que eu vou validar se está vindo dentro daquela regra de status. Registro aqui os nossos consumidores, os Queues Consumers. Registro os Middles. A gente não tem nenhum middle nessa aplicação, mas você pode criar um Authentication Middle, um Custom Middle. Você pode registrar ele aqui. E também registrar todos os seus Controllers. Então, você vê aqui que eu estou registrando as rotas do meu controlador, test que vê um controller. Se tivesse outros controladores, eles estariam aqui sendo complementados nessas linhas. Beleza? O Makefilezinho, para nos ajudar,
+
+20
+00:07:30.220 --> 00:07:58.200
+Toda vez que a gente for rodar uma aplicação, make run. Se eu for rodar o stack, para eu ver como está tudo certinho, ou a cobertura de um MacTest. MakeCover vai subir o nosso resultado coverage no HTML. MakeMock vai mockar algumas coisas para nós. MakeBuild para buildar o binário, o application, para ele dar a nossa aplicação. UpdateModules para fazer rodar o ModTidy. O Dock vai gerar o Swagger, ele vai gerar essa partinha .docs.
+
+21
+00:07:58.390 --> 00:08:18.970
+Esse init a gente vai rodar uma única vez, como eu comentei com vocês, install dependencies se você for precisar instalar as dependências do projeto. Ou seja, Dantos, não é somente rodar o Go. Eu estou tendo um erro aqui. Então, você vai rodar as dependências para você poder codificar. Você vai dar o make install dependencies e ele vai instalar essas dependências aqui, depois de você ter instalado o Go. Beleza?
+
+22
+00:08:20.680 --> 00:08:46.010
+Pessoal, eu vou subir o projeto aqui para a gente dar uma olhadinha, dar uma brincada com ele. Eu vou rapidamente dar uma passada aqui no Docker Compose para ver o que nós vamos subir, tá bom? Eu vou subir aqui o meu Docker, ele está desligado no momento, e vamos dar uma olhadinha aqui no serviço. Eu tenho aqui o coletor do OpenTelemetry, eu tenho aqui o Jaeger, eu tenho aqui o Prometheus, o Postgres, esse banco de dados Postgres, ele vai servir para a nossa aplicação, como também para o Key Clock, tá?
+
+23
+00:08:46.850 --> 00:09:13.850
+O Key Clock, que vai ser nosso servidor de autenticação. Já o serviço ali que vai autenticar. O Redis. Se a gente estiver utilizando o cache, o Colibri conecta com o Redis também. O LocalStack vai emular ali o nosso simulador da cloud. Vai subir os serviços de SNS cache somente. Se você fosse precisar de mais serviços, bastaria adicionar aqui. LocalStack Web é uma aplicação que sobe e ele conecta com
+
+24
+00:09:14.000 --> 00:09:42.250
+O localstack, você consegue ali ver as suas filas, os seus tópicos, ver as mensagens, é bem bacaninha. Ajuda a gente a enxergar o que está acontecendo no localstack. Nginx, que vai ser o nosso API Gateway. E o nosso microserviço, o taskflow-service. Ou seja, depois de a gente terminar de construir ele, buildar a imagem dele, ele vai subir nesse composer aqui e vai estar ali junto com o nosso restante de serviço. Beleza, pessoal? É isso. Vamos subir aqui e brincar um pouquinho com ele, tá bom?
+
+25
+00:09:42.930 --> 00:10:04.140
+Então eu vou dar aqui um Make Start Logs, e aí vocês observam que ele vai subir tudinho aqui. Aí eu estou acompanhando aqui no meu outro monitor os containers subindo, mas aqui também dá para ver. Vamos aguardar ali o Key Clock, ele sempre demora um pouquinho mais.
+
+26
+00:10:12.090 --> 00:10:37.500
+Se subir o local stack está mostrando os logs, significa que está tudo pronto. Beleza, pessoal? O que eu vou fazer aqui agora? Eu vou abrir o Insomnia. Vocês devem já ter instalado o Insomnia também na máquina de vocês. Observe aqui, eu vou dar uma reduzida rápida. Lembra que eu comentei? Quando você criar o teu projeto aqui, ou ele vai vir um Initial Project, se não me engano o nome que vem aqui, você vai poder importar. Você clica aqui, importa.
+
+27
+00:10:37.840 --> 00:11:03.690
+chose files, importa esse arquivo ou segure e arrasta ali e ele vai fazer a criação desses dois carinhas. Por que tem dois datas? Não é o mesmo serviço, não são os mesmos endpoints? São. Mas para, de forma didática, você entender a comunicação direta com o microserviço, vamos dizer que você estivesse dentro da tua rede, da tua cloud, uma VPN ou algo similar, você estaria comunicando direto com o microserviço, não precisava passar pela PigItem.
+
+28
+00:11:04.740 --> 00:11:33.360
+Então, eu criei essa collection, onde a gente consegue bater direto no microserviço. Está vendo? Não trouxe nada. Ou seja, não tem nada cadastrado. Mas se eu quiser cadastrar, colocar roxo 8081-API-v1-tasks, eu posso chegar aqui, cadastrar. Opa, me gerou um IDzinho aqui. Se eu voltar para cá, está indo lá e está cadastrando. Está bom? Se a gente dar uma olhadinha aqui nas envies desse projeto, é que ele tem o Talent ID e o Task ID.
+
+29
+00:11:34.660 --> 00:11:42.490
+Neste caso, pessoal, por padrão, para requisitar uma rota autenticada,
+
+30
+00:11:42.940 --> 00:12:10.300
+Eu preciso desses dois headers. Lembra que os headers importantes? XTenantID e XUserID. XTenantID identifica a empresa, XUserID eu deixei aleatório por enquanto só para testes. Então, lembra que o API Gateway, quando você recebe a requisição, ele faz ali a validação do Token, tudo no Key Clock, ele abre o Token, ele faz a leitura desse Token, o Cleanse, extrai o TenantID, extrai o UserID, cria esses dois headers e reencaminha para o nosso back-end.
+
+31
+00:12:10.300 --> 00:12:35.070
+Nós estamos já fazendo o papel aqui do API Gateway. Nós estamos imputando manualmente o tenant ID e o user ID. Então, para a gente codificar aqui, na hora que a gente vai nas próximas aulas, vai ficar muito mais fácil a gente trabalhar desse jeito. E aí, segue a vida aqui bonitinho, tudo funcionando. E se eu for aqui via NGINX, o que eu tenho que fazer? Eu pego um token, um token aqui, bato aqui no nosso Key Clock,
+
+32
+00:12:35.640 --> 00:13:05.330
+Venho aqui nos envies, adiciono o token autenticado. Vou primeiro mostrar a vocês funcionando aqui sem token. Vou mandar um send aqui em gettasks. E aí, opa, você não mandou o token. Beleza, não tem problema. Eu vou lá e vou mandar um token aqui aleatório. Qualquer coisinha. Send. Olha, esse token está esquisito, mas é legal esse token aí. Agora vamos botar um token verdadeiro. E aí,
+
+33
+00:13:06.790 --> 00:13:35.180
+a máscara funciona. A gente colocou o token que nós geramos com o usuário, né? Aqui no board eu tenho ali teste user1 e password123. Lá no readme da aplicação aqui tem mais usuários, se vocês quiserem testar com outros usuários também, é bem legal. Tem outro tenant.id e outro user.id. Você vai ver a separação do banco de dados, tá? Mas aqui funciona normalmente, tá vendo? Fazer um send, ele cadastra outra tarefa.
+
+34
+00:13:35.790 --> 00:13:54.370
+Tudo funcionando magicamente. Beleza, pessoal? Muito NASA, muito top. Gente, nessa aula é isso. Mostramos o serviço, mostramos como vai funcionar. Vou parar aqui, CTRL-C, Make Stop, vai só parar e deu um clean, ele vai limpar também.
+
+35
+00:13:54.770 --> 00:14:20.690
+todos os serviços e tudo o que tiver ali, para deixar a nossa máquina tranquila, beleza? Então é isso. Nós vimos o serviço, falamos bastante ali como vai rodar, aqui as pastinhas, os use cases, tudo certinho, o domínio, falamos de como funcionará o nosso microserviço, subimos ele aqui, tá? Próxima aula eu vou falar sobre o Colibri, para você saber por que nós decidimos usar e quem é esse cara. Beleza, pessoal? Obrigado, te vejo na próxima aula.
+

@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.980
+Bom pessoal, nessa aula nós iremos criar de fato os nossos testes Data Builders
+
+2
+00:00:03.980 --> 00:00:07.660
+e vamos refatorar aqui os nossos testes para utilizar esses Builders, tá?
+
+3
+00:00:08.200 --> 00:00:10.880
+Mas antes disso, eu gostaria simplesmente de voltar na aula anterior
+
+4
+00:00:10.880 --> 00:00:12.740
+porque eu esqueci de citar algo bem importante.
+
+5
+00:00:13.320 --> 00:00:18.080
+Um outro problema de nós não utilizarmos o teste Data Builder aqui nos nossos testes
+
+6
+00:00:18.080 --> 00:00:21.940
+é que nós vamos ter aqui a instanciação dos nossos objetos,
+
+7
+00:00:22.080 --> 00:00:29.760
+nós vamos ter o new address, por exemplo, espalhado em vários lugares do nosso código, em vários lugares aqui do nosso projeto de testes unitários.
+
+8
+00:00:30.340 --> 00:00:48.220
+E o problema disso é que quando nós precisarmos alterar, por exemplo, o construtor de address, nós vamos ter que alterar vários lugares diferentes ali do nosso projeto de testes unitários. Então, imagine que nós tenhamos aqui uma nova propriedade e a gente precisa adicionar aqui um additional info, ou seja, um complemento
+
+9
+00:00:48.220 --> 00:00:51.940
+para o nosso endereço. Nesse caso, falando de um objeto
+
+10
+00:00:51.940 --> 00:00:55.980
+imutável, nós precisamos que essa informação seja recebida
+
+11
+00:00:55.980 --> 00:01:00.260
+também no construtor para que o nosso objeto seja inicializado
+
+12
+00:01:00.260 --> 00:01:04.020
+corretamente. E aí nós já temos um problema. Observe que nós já temos erro aqui
+
+13
+00:01:04.020 --> 00:01:12.000
+tanto em address test como em order teste então espalhar a criação dos objetos em vários lugares
+
+14
+00:01:12.000 --> 00:01:17.520
+do nosso código aqui de testes unitários é realmente o problema agora nós vamos precisar
+
+15
+00:01:17.520 --> 00:01:26.960
+então refatorar todos os nossos testes adicionando essa propriedanol info se nós temos um lugar centralizado para criar esses objetos complexos
+
+16
+00:01:26.960 --> 00:01:32.840
+basta nós então alterarmos neste único lugar neste único Builder e todos os nossos demais
+
+17
+00:01:32.840 --> 00:01:40.700
+testes agora não precisam mais ser apatorados tá então é é um outro problema de nós termos
+
+18
+00:01:40.700 --> 00:01:46.380
+essas instanciações espalhadas pelos nossos testes. Mas deixa eu desfazer essa alteração aqui,
+
+19
+00:01:47.280 --> 00:01:49.580
+para nós agora então criarmos o nosso builder, tá?
+
+20
+00:01:49.660 --> 00:01:50.980
+Vou dar rollback, beleza?
+
+21
+00:01:51.940 --> 00:01:56.700
+Agora nós iremos então criar um diretório aqui dentro de unit test,
+
+22
+00:01:56.780 --> 00:01:58.220
+eu vou chamar de data builders, tá?
+
+23
+00:01:59.000 --> 00:02:00.780
+Eu vou criar na própria raiz do projeto,
+
+24
+00:02:00.880 --> 00:02:05.440
+porque a ideia é que esses builders sejam compartilhados com as outras camadas,
+
+25
+00:02:05.580 --> 00:02:10.040
+então se nós tivermos uma camada de aplicação, tivermos os testes para essa camada de aplicação,
+
+26
+00:02:10.420 --> 00:02:15.340
+nós queremos utilizar esses mesmos data builders, uma vez que a aplicação, a camada de aplicação,
+
+27
+00:02:15.700 --> 00:02:19.200
+ela também interage com objetos de domínio, tá? Então vamos lá.
+
+28
+00:02:20.240 --> 00:02:26.400
+Vamos criar aqui dentro de teste data builders primeiro primeiro o Customer Data Builder, tá?
+
+29
+00:02:26.560 --> 00:02:29.320
+Deixa eu copiar esse Data Builder aqui, beleza?
+
+30
+00:02:29.880 --> 00:02:39.420
+Nós teremos também um Address Data Builder, nós teremos um Order Item Data Builder
+
+31
+00:02:39.420 --> 00:02:43.620
+e por fim teremos um Order Data Builder.
+
+32
+00:02:43.780 --> 00:02:46.440
+Beleza, essas daqui são as classes que nós iremos implementar.
+
+33
+00:02:46.680 --> 00:02:49.660
+Uma vez que nós criamos uma classe, um DataBuilder,
+
+34
+00:02:50.020 --> 00:02:52.840
+para cada uma das nossas classes de domínio.
+
+35
+00:02:54.100 --> 00:02:56.980
+Vamos começar aqui com o CustomerDataBuilder, que é o mais simples.
+
+36
+00:02:57.140 --> 00:03:00.860
+Caso você já tenha trabalhado com esse padrão de design Builder,
+
+37
+00:03:01.240 --> 00:03:02.360
+você não terá nenhuma dificuldade.
+
+38
+00:03:02.740 --> 00:03:04.160
+O que nós geralmente fazemos é o seguinte.
+
+39
+00:03:13.620 --> 00:03:20.100
+Nós designer designer builder você não terá nenhuma dificuldade o que nós geralmente fazemos é o seguinte nós criamos aqui propriedades privadas para cada um dos argumentos do nosso consultor para cada um dos das propriedades da classe que nós estamos querendo criar que nós estamos querendo
+
+40
+00:03:20.100 --> 00:03:25.040
+distanciar para o caso de customer nós podemos observar aqui que nós temos simplesmente ID Name.
+
+41
+00:03:29.980 --> 00:03:30.180
+Então, nós teremos aqui um ID e geralmente nós inicializamos esse valor aqui com o valor default.
+
+42
+00:03:35.700 --> 00:03:36.100
+Então, nós poderíamos colocar aqui um e poderíamos colocar aqui também Name e eu já sugere aqui John Doe.
+
+43
+00:03:43.180 --> 00:03:48.760
+Então, sempre que nós precisarmos criar um Customer, nós vamos utilizar essas propriedades caso elas não sejam sobrescritas. Caso a de forma explícita não diga que a gente queira um outro nome,
+
+44
+00:03:48.860 --> 00:03:50.880
+por exemplo, José ou alguma coisa do tipo.
+
+45
+00:03:51.500 --> 00:03:56.600
+O problema é que nós vamos ter sempre um customer com essas mesmas informações.
+
+46
+00:03:57.700 --> 00:04:06.060
+Então o ideal é que a gente consiga criar esses valores, mesmo que sejam os valores default, os valores padrões de uma forma aleatória e para isso
+
+47
+00:04:06.060 --> 00:04:11.940
+na maioria das linguagens nós temos a libis nós temos packages que já geram esses valores
+
+48
+00:04:11.940 --> 00:04:17.100
+aleatórios para nós tá nós temos na maioria das linguagens geralmente um pack de chamado faker
+
+49
+00:04:17.100 --> 00:04:29.860
+ou gol faker por exemplo ou java faker alguma coisa do tipo para nos auxiliar na geração desses dados aleatórios, tá? Pra .NET não é diferente, só que o package que nós temos aqui, ele é chamado de bogus.
+
+50
+00:04:29.980 --> 00:04:33.760
+Deixa eu pegar aqui a referência a esse package, tá?
+
+51
+00:04:34.120 --> 00:04:38.140
+Então eu vou aqui abrir o meu projeto CS Prod, onde nós temos todas as referências
+
+52
+00:04:38.140 --> 00:04:41.540
+dos pacotes, e eu vou adicionar essa nova referência aqui.
+
+53
+00:04:41.820 --> 00:04:46.120
+E através deste package eu consigo gerar valores aleatórios, tá? Então
+
+54
+00:04:46.120 --> 00:04:48.120
+por default nós teremos
+
+55
+00:04:48.120 --> 00:04:49.940
+um customer com
+
+56
+00:04:49.940 --> 00:04:51.280
+um id
+
+57
+00:04:51.280 --> 00:04:53.720
+que será gerado aleatório
+
+58
+00:04:53.720 --> 00:04:56.180
+todas as vezes que nós criarmos um customer.
+
+59
+00:04:56.360 --> 00:04:58.320
+Por isso eu não vou inicializar
+
+60
+00:04:58.320 --> 00:05:00.460
+essas variáveis, tá? Ou essas propriedades
+
+61
+00:05:00.460 --> 00:05:02.260
+privadas. O que eu farei é o seguinte,
+
+62
+00:05:02.820 --> 00:05:04.040
+eu vou criar aqui um customer
+
+63
+00:05:04.040 --> 00:05:06.280
+data builder, ele já inicializa aqui pra mim,
+
+64
+00:05:06.720 --> 00:05:08.300
+só que eu vou utilizar agora
+
+65
+00:05:08.300 --> 00:05:10.320
+um objeto Faker. Agora eu posso
+
+66
+00:05:10.320 --> 00:05:12.180
+utilizar esse cara aqui, esse
+
+67
+00:05:12.180 --> 00:05:14.220
+new Faker. O problema é que
+
+68
+00:05:14.220 --> 00:05:16.200
+eu acho que o package ainda não foi instalado, tá?
+
+69
+00:05:16.740 --> 00:05:18.020
+Então deixa eu
+
+70
+00:05:18.020 --> 00:05:20.240
+simplesmente rodar aqui
+
+71
+00:05:20.240 --> 00:05:21.240
+em .NET
+
+72
+00:05:21.240 --> 00:05:22.620
+restore.
+
+73
+00:05:24.160 --> 00:05:25.580
+Vamos verificar aqui se
+
+74
+00:05:25.580 --> 00:05:27.980
+a referência é válida, beleza, já fez
+
+75
+00:05:27.980 --> 00:05:30.040
+o restore, agora provavelmente eu vou
+
+76
+00:05:30.040 --> 00:05:31.680
+conseguir, ou não né
+
+77
+00:05:31.680 --> 00:05:34.180
+agora sim, consegui importar
+
+78
+00:05:34.180 --> 00:05:35.820
+aqui o meu faker, agora basta
+
+79
+00:05:35.820 --> 00:05:37.980
+eu utilizar faker.randomint
+
+80
+00:05:38.980 --> 00:05:39.760
+e eu posso
+
+81
+00:05:39.760 --> 00:05:41.920
+passar aqui um valor inicial, porque o valor
+
+82
+00:05:41.920 --> 00:05:43.740
+mínimo, ele é
+
+83
+00:05:43.740 --> 00:05:45.720
+esse valor negativo bem grande aqui
+
+84
+00:05:45.720 --> 00:05:48.320
+e eu não quero um id negativo
+
+85
+00:05:48.320 --> 00:05:50.120
+na verdade eu não posso criar um customer com id
+
+86
+00:05:50.120 --> 00:05:52.080
+negativo, então eu vou colocar aqui que
+
+87
+00:05:52.080 --> 00:05:54.380
+o valor mínimo é 1, então ele nunca vai criar um valor
+
+88
+00:05:54.380 --> 00:05:56.140
+para esse id que seja menor
+
+89
+00:05:56.140 --> 00:05:58.060
+do que 1, eu poderia colocar o valor máximo
+
+90
+00:05:58.060 --> 00:06:00.060
+aqui também, mas não tem necessidade
+
+91
+00:06:00.060 --> 00:06:02.180
+e agora para nome eu posso utilizar novamente
+
+92
+00:06:02.180 --> 00:06:05.900
+faker, posso utilizar aqui person e eu posso utilizar full name.
+
+93
+00:06:06.280 --> 00:06:08.740
+Então agora nós temos sempre um valor aleatório.
+
+94
+00:06:08.880 --> 00:06:14.580
+Só que eu preciso permitir que esses dados, essas informações, elas sejam customizadas,
+
+95
+00:06:14.840 --> 00:06:20.060
+uma vez que eu posso querer, por exemplo, testar o que acontece quando eu crio um customer com um id negativo,
+
+96
+00:06:20.140 --> 00:06:21.720
+nesse caso precisa lançar uma exceção.
+
+97
+00:06:22.280 --> 00:06:26.240
+Então para isso eu vou criar os métodos withId e
+
+98
+00:06:26.240 --> 00:06:27.860
+withName.
+
+99
+00:06:28.280 --> 00:06:29.960
+Então eu terei esses dois métodos aqui
+
+100
+00:06:29.960 --> 00:06:32.020
+que o próprio Copilot já me ajudou
+
+101
+00:06:32.020 --> 00:06:34.000
+a criá-los, onde eu simplesmente recebo
+
+102
+00:06:34.000 --> 00:06:36.280
+aqui o id, seto
+
+103
+00:06:36.280 --> 00:06:38.240
+a minha propriedade privada e retorno
+
+104
+00:06:38.240 --> 00:06:39.860
+o CustomerDataBuilder porque eu posso
+
+105
+00:06:39.860 --> 00:06:42.260
+precisar customizar ou precisar
+
+106
+00:06:42.260 --> 00:06:44.420
+informar valores para as outras propriedades.
+
+107
+00:06:45.240 --> 00:06:49.980
+Beleza, mas agora nós precisamos de fato instanciar o nosso Customer.
+
+108
+00:06:49.980 --> 00:06:56.180
+Para isso nós precisamos do método build, que novamente o próprio Compilot aqui já me fornece, tá?
+
+109
+00:06:56.620 --> 00:07:03.620
+Só que ele me fornece de forma incorreta, porque eu preciso agora pastar aqui, na verdade, dentro do construtor, tá?
+
+110
+00:07:04.520 --> 00:07:09.280
+Beleza, e é isso nós temos aqui já então a
+
+111
+00:07:09.280 --> 00:07:13.680
+instanciação do nosso customer eu acho que deu para entender a ideia tá sempre nós vamos fazer
+
+112
+00:07:13.680 --> 00:07:18.120
+algo bem semelhante com isso por isso que para as próximas classes aqui para as demais classes
+
+113
+00:07:18.120 --> 00:07:25.680
+melhor dizendo eu vou simplesmente copiar e colar aqui a implementação que eu já tenho, tá? Para facilitar um pouco a nossa vida.
+
+114
+00:07:26.220 --> 00:07:29.800
+Para address nós teremos exatamente a mesma coisa, beleza?
+
+115
+00:07:30.720 --> 00:07:37.080
+Observe que nós temos aqui as rua, cidade, estado, zip code e number, tá?
+
+116
+00:07:37.680 --> 00:07:39.920
+Deixa eu simplesmente importar aqui faker.
+
+117
+00:07:40.120 --> 00:07:44.620
+Observe que aqui eu estou utilizando o ptbr como sendo a linguagem, né?
+
+118
+00:07:44.620 --> 00:07:47.000
+O idioma que o Faker vai considerar.
+
+119
+00:07:47.120 --> 00:07:48.660
+Isso é importante pelo seguinte fato.
+
+120
+00:07:49.360 --> 00:07:54.860
+Quando eu coloco aqui PTBR e utilizo o zip code, observe que eu estou utilizando aqui Faker,
+
+121
+00:07:54.900 --> 00:08:01.160
+a adreza zip code, ele vai criar um step no nosso formato, no formato brasileiro.
+
+122
+00:08:01.400 --> 00:08:08.940
+Agora, se eu não tivesse colocado aqui PTBRbr ele iria gerar um zip code no formato
+
+123
+00:08:08.940 --> 00:08:15.180
+americano é um formato diferente é muito importante manter também a localidade correta a mesma coisa
+
+124
+00:08:15.180 --> 00:08:21.960
+aqui para o caso então deixa eu inclusive alterar aqui beleza não tem vai gerar com valores que são
+
+125
+00:08:21.960 --> 00:08:25.040
+que estão no formato desse idioma específico, tá?
+
+126
+00:08:26.620 --> 00:08:26.720
+Vamos verificar aqui qual é o problema, beleza?
+
+127
+00:08:29.580 --> 00:08:30.060
+Eu preciso agora importar aqui o meu address.
+
+128
+00:08:33.080 --> 00:08:33.700
+Perfeito, faremos a mesma coisa agora com order item.
+
+129
+00:08:38.340 --> 00:08:38.360
+Não mude em nada, deixa eu pegar aqui o código que eu já tenho,
+
+130
+00:08:39.560 --> 00:08:42.780
+para nós não perdermos tempo.
+
+131
+00:08:44.860 --> 00:08:44.960
+Beleza, instanciamos aqui o nosso faker,
+
+132
+00:08:46.900 --> 00:08:47.040
+deixa eu só ajustar aqui para ficar no mesmo padrão,
+
+133
+00:08:52.440 --> 00:08:52.780
+com o nome, quantidade e preço, observe que a quantidade nós estamos colocando entre 1 e 10,
+
+134
+00:08:57.180 --> 00:08:57.360
+e o preço nós queremos um valor decimal entre 1 e 100, poderia ser qualquer outro valor,
+
+135
+00:09:03.460 --> 00:09:06.440
+temos os métodos aqui para sobrescrever o nome, a quantidade, o preço, e temos o nosso build. E por fim nós teremos aqui o nosso order data builder, tá?
+
+136
+00:09:06.840 --> 00:09:08.160
+Que ele é um pouquinho mais complexo,
+
+137
+00:09:08.220 --> 00:09:09.660
+mais complexo no sentido que ele
+
+138
+00:09:09.660 --> 00:09:12.500
+referencia outros objetos complexos, tá?
+
+139
+00:09:12.620 --> 00:09:15.160
+Porém, não tem muita dificuldade.
+
+140
+00:09:15.540 --> 00:09:17.920
+O padrão, novamente, ele é o mesmo, tá?
+
+141
+00:09:18.280 --> 00:09:19.980
+O que nós precisamos aqui é de um customer,
+
+142
+00:09:20.140 --> 00:09:22.740
+de um address e de uma lista de items.
+
+143
+00:09:23.300 --> 00:09:24.780
+Nós fazemos isso, agora,
+
+144
+00:09:25.740 --> 00:09:25.900
+observe de uma address e de uma lista de items, nós fazemos isso, agora observe que interessante,
+
+145
+00:09:31.640 --> 00:09:35.580
+utilizando aqui os nossos data builders que nós já criamos, então nós não precisamos nos preocupar com gerar esses valores aleatórios novamente, nós já temos os nossos data builders,
+
+146
+00:09:36.560 --> 00:09:41.420
+e aqui para items nós criamos dois items, lembra que para nós criarmos um pedido nós precisamos
+
+147
+00:09:41.420 --> 00:09:46.040
+pelo menos de um item, e aqui como default nós vamos criar dois itens
+
+148
+00:09:46.040 --> 00:09:48.000
+aleatórios e adicionamos esses itens
+
+149
+00:09:48.000 --> 00:09:50.100
+aleatórios aqui no nosso pedido.
+
+150
+00:09:50.480 --> 00:09:52.300
+Então, nós já temos todos os nossos
+
+151
+00:09:52.300 --> 00:09:54.180
+order ou todos os nossos
+
+152
+00:09:54.180 --> 00:09:56.100
+data builder. Nós vamos agora
+
+153
+00:09:56.100 --> 00:09:57.880
+até address test e vamos
+
+154
+00:09:57.880 --> 00:09:59.840
+repatorar. Nós não precisamos mais
+
+155
+00:09:59.840 --> 00:10:01.980
+desse método aqui, se tornou
+
+156
+00:10:01.980 --> 00:10:04.180
+obsoleto agora. Agora nós
+
+157
+00:10:04.180 --> 00:10:07.000
+teremos aqui, ao invés de um create address,
+
+158
+00:10:07.000 --> 00:10:15.100
+nós teremos um new address data builder, e agora nós queremos testar quando a rua, ela é nula,
+
+159
+00:10:15.200 --> 00:10:25.400
+então, with street, null, e nós chamamos aqui o nosso build, tá, build, beleza, deixa eu só expandir aqui.
+
+160
+00:10:26.100 --> 00:10:29.700
+E observa o quão legível está o nosso código.
+
+161
+00:10:29.840 --> 00:10:33.400
+Está muito mais legível, porque agora nós estamos simplesmente criando o nosso builder
+
+162
+00:10:33.400 --> 00:10:39.100
+e estamos dizendo de forma explícita que a rua é igual a null.
+
+163
+00:10:39.680 --> 00:10:42.560
+As outras propriedades não nos interessam para esse teste.
+
+164
+00:10:42.740 --> 00:11:05.820
+O que nos interessa somente é a rua com valor null e nós deixamos isso de forma bem explícita no nosso teste e não poluímos aqui oando a rua quando ela é vazia, né?
+
+165
+00:11:06.300 --> 00:11:13.020
+Nós vamos testar aqui agora a cidade quando ela é nula, então, agora, with city, beleza,
+
+166
+00:11:14.040 --> 00:11:27.560
+no, a mesma coisa aqui agora com o valor vazio, with city e valor vazio. Perfeito. Vamos adicionar somente um teste aqui para garantir que nós estamos criando
+
+167
+00:11:27.560 --> 00:11:32.060
+um endereço válido quando nós não passamos
+
+168
+00:11:32.060 --> 00:11:36.000
+nenhuma informação adicional. O que eu quero dizer com isso é o seguinte, nós teremos
+
+169
+00:11:36.000 --> 00:11:39.700
+aqui um fact, um public void, eu vou chamar aqui de
+
+170
+00:11:39.700 --> 00:11:43.340
+create address when arguments
+
+171
+00:11:43.340 --> 00:11:45.860
+are valid.
+
+172
+00:11:46.180 --> 00:11:48.120
+Ou seja, quando todos os argumentos são válidos,
+
+173
+00:11:48.200 --> 00:11:50.000
+nós precisamos criar um endereço válido.
+
+174
+00:11:50.380 --> 00:11:51.720
+Então, eu terei aqui address,
+
+175
+00:11:52.120 --> 00:11:54.220
+eu terei um new address
+
+176
+00:11:54.220 --> 00:11:55.240
+data builder,
+
+177
+00:11:56.140 --> 00:11:57.600
+terei aqui um build,
+
+178
+00:11:58.160 --> 00:12:00.040
+beleza? E agora eu vou simplesmente
+
+179
+00:12:00.040 --> 00:12:01.280
+verificar aqui que address
+
+180
+00:12:01.280 --> 00:12:03.800
+não deve ser nulo, né?
+
+181
+00:12:04.040 --> 00:12:06.060
+Should not be null. Beleza?
+
+182
+00:12:06.100 --> 00:12:07.980
+Ou seja, se esse método aqui lançar
+
+183
+00:12:07.980 --> 00:12:09.980
+uma exceção, o nosso teste
+
+184
+00:12:09.980 --> 00:12:11.860
+vai falhar, o que significa que o nosso
+
+185
+00:12:11.860 --> 00:12:14.120
+build padrão, o nosso builder, com os
+
+186
+00:12:14.120 --> 00:12:16.200
+valores default, não está funcionando corretamente.
+
+187
+00:12:16.680 --> 00:12:17.800
+Vamos executar aqui
+
+188
+00:12:17.800 --> 00:12:19.680
+a nossa classe de testes.
+
+189
+00:12:22.420 --> 00:12:28.220
+Beleza, todos os nossos testes passaram. Ou seja, nós estamos testando corretamente, o nosso builder já está funcionando corretamente.
+
+190
+00:12:28.760 --> 00:12:30.840
+Agora nós vamos até o nosso order test.
+
+191
+00:12:31.380 --> 00:12:34.760
+Nós vamos apagar aqui este método.
+
+192
+00:12:35.400 --> 00:12:38.940
+Agora nós não precisamos de setar aqui todas essas informações.
+
+193
+00:12:39.580 --> 00:12:42.740
+Agora o nosso teste se tornou extremamente mais simples.
+
+194
+00:12:43.160 --> 00:12:46.040
+Nós vamos ter aqui somente um order data builder.
+
+195
+00:12:46.580 --> 00:12:48.860
+Nós estamos testando aqui com o customer nulo.
+
+196
+00:12:50.140 --> 00:12:50.460
+Build.
+
+197
+00:12:50.840 --> 00:12:51.300
+E é isso.
+
+198
+00:12:51.580 --> 00:12:54.120
+Nós não precisamos nos preocupar com item de pedido,
+
+199
+00:12:54.580 --> 00:12:55.700
+com endereço e com nada mais.
+
+200
+00:12:55.700 --> 00:12:59.640
+Precisamos nos preocupar somente com o customer igual a nulo.
+
+201
+00:13:00.440 --> 00:13:03.480
+Para nós também garantirmos que o nosso builder esteja funcionando corretamente,
+
+202
+00:13:03.560 --> 00:13:04.460
+eu vou fazer a mesma coisa.
+
+203
+00:13:07.840 --> 00:13:08.020
+Eu vou criar aqui o caminho feliz.
+
+204
+00:13:10.280 --> 00:13:10.740
+Então, create order when arguments are valid.
+
+205
+00:13:15.560 --> 00:13:15.940
+Nós não vamos sobrescrever nenhuma propriedade e nós esperamos aqui que não seja lançada nenhuma exceção.
+
+206
+00:13:17.880 --> 00:13:18.240
+E o nosso order deve ser diferente de nulo.
+
+207
+00:13:19.900 --> 00:13:21.860
+Então, nós vamos testar aqui o order test.
+
+208
+00:13:29.260 --> 00:13:32.900
+E ok, os nossos testes já passaram. Então, acho que não ficou nenhuma dúvida quanto à utilização do nosso builder e também não ficou nenhuma dúvida de quão eficiente,
+
+209
+00:13:33.220 --> 00:13:37.620
+de quão mais legível os nossos testes se tornam ao utilizar esses data builders.
+
+210
+00:13:37.860 --> 00:13:42.640
+No começo parece muito trabalho, nós temos que gastar um determinado tempo ali
+
+211
+00:13:42.640 --> 00:13:45.920
+criando esses builders, porém depois, para todos os
+
+212
+00:13:45.920 --> 00:13:48.280
+nossos testes, para todos
+
+213
+00:13:48.280 --> 00:13:49.940
+os casos de testes que nós precisarmos
+
+214
+00:13:49.940 --> 00:13:51.880
+criar, todas as camadas da
+
+215
+00:13:51.880 --> 00:13:53.580
+nossa aplicação que nós estivermos testando,
+
+216
+00:13:54.060 --> 00:13:55.680
+nós vamos economizar bastante tempo
+
+217
+00:13:55.680 --> 00:13:57.840
+porque nós não precisamos
+
+218
+00:13:57.840 --> 00:13:59.900
+mais nos preocupar com instanciação
+
+219
+00:13:59.900 --> 00:14:01.840
+de objetos e
+
+220
+00:14:01.840 --> 00:14:03.840
+além disso, quando nós precisarmos
+
+221
+00:14:03.840 --> 00:14:05.940
+de refatorar, nós precisamos alterar
+
+222
+00:14:05.940 --> 00:14:07.800
+somente em um lugar específico, somente
+
+223
+00:14:07.800 --> 00:14:09.860
+no nosso Data Builder.
+
+224
+00:14:10.280 --> 00:14:11.800
+Existem algumas coisas adicionais
+
+225
+00:14:11.800 --> 00:14:13.760
+que nós podemos melhorar, sobre
+
+226
+00:14:13.760 --> 00:14:15.900
+as quais nós vamos falar na próxima aula.
+
+227
+00:14:16.080 --> 00:14:17.920
+Então, eu espero que você tenha gostado de mais essa aula.
+
+228
+00:14:18.460 --> 00:14:19.680
+Vejo você na nossa próxima aula.
+

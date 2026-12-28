@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Arquitetura em camadas e MVC"
+modulo: "Camada de Negócios - Implementando a Lógica"
+aula: 1
+titulo: "O que é a Camada de Negócios no MVC"
+duracao: "06:11"
+status: transcrita
+conteudo_id: 16020
+video_id: "6a0f3026-8632-43cd-a47c-b6a9cca98957"
+temas: []
+---
+
+# O que é a Camada de Negócios no MVC
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Arquitetura em camadas e MVC](../f415-arquitetura-em-camadas-e-mvc.md) › [Camada de Negócios - Implementando a Lógica](f415-m04-camada-de-negocios-implementando-a.md)
+
+← [Replicando regras para funcionalidade de “funcionarios”](../m03-camada-de-apresentacao/f415-m03-a07-replicando-regras-para-funcionalidade-de.md) · [Implementando o EmployeeService](../m04-camada-de-negocios-implementando-a/f415-m04-a02-implementando-o-employeeservice.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, hoje nós vamos começar a segunda parte aqui do nosso projeto, onde a gente vai realmente começar a criar as regras de negócio para a nossa aplicação. Então, como a gente já viu na parte teórica, onde a gente aprendeu um pouquinho mais sobre cada camada aqui do MVC, a gente agora vai entrar na parte de negócio. Então, uma das três camadas que temos aqui no MVC, onde já aprendemos um pouquinho sobre a camada de apresentação nas últimas aulas, e agora vamos aprender um pouquinho sobre onde ficam as regras de negócio, onde a gente realmente consegue colocar o core da nossa aplicação, o coração da nossa aplicação, onde tudo vai acontecer, regras vão acontecer e validações e tudo que a gente precisar fazer no nosso projeto. Então aqui o que a gente fez até agora, só recapitulando antes a gente partir para essa parte, a gente fez aqui o Employee Routes, que basicamente tem as rotas aqui do nosso funcionário.
+
+**[00:48]** E a gente separou isso em dois módulos de companhia e funcionário, para que fique mais fácil caso a gente precise migrar esse projeto para um microserviço, para um serviço separado, e a gente realmente ter dois mini projetos dentro de um só. E a gente usar a mesma arquitetura dentre eles. Então fica muito fácil de desacoplar se um dia for necessário e as regras ficam muito parecidas. Então a gente criou o routes e o routes ele vai implementar o nosso Employee Controller. Nesse caso do fluxo de Employee, do fluxo de funcionário. Então aqui a gente vai ter os métodos de create, a gente vai ter o método de update, a gente vai ter o método de delete, findByCompanyId, findById, tá? E isso no fluxo de funcionário. No de company, a gente vai ter o companyController, que vai ter o findAll, o create, findByCNPJ, findById, update, delete, tá?
+
+**[01:39]** Então, todos eles aqui, basicamente, recebem as informações, validam as informações e chamam um método X aqui, que a gente vai entrar nele. E depois, se acaso esse método der erro, a gente tem um middleware de validação de erro que vai pegar esse erro e apresentar para o usuário. E não, se der todo sucesso, a gente vai retornar uma resposta com sucesso, falando uma mensagem aqui bem descritiva para o usuário entender o que aconteceu, o que a gente conseguiu fazer com essa solicitação que ele fez. Isso aqui no caso do company e a casa no controller aqui é a mesma coisa, então todos eles vão ficar com um código bem simples, porque essa é a ideia aqui da camada de apresentação, é receber um dado, tratar esse dado o mínimo possível, enviar esse dado para o service, o service vai fazer o que tem que fazer, vai retornar uma resposta para o nosso controller, e o nosso controller tem que fazer vai retornar uma resposta para o nosso controller e o nosso controller tem que renderizar uma resposta de sucesso ou de erro dependendo da resposta aqui do nosso service.
+
+**[02:29]** Então o que acontece? A gente conseguiu criar a nossa camada de apresentação sem criar uma regra. Então como assim? Vocês percebam que a gente conseguiu criar tudo do nosso controller a validação dos dados o recebimento dos dados a renderização da resposta sem ter uma regra, por conta de interfaces. Então a gente separa uma interface para que o nosso controller não saiba o que tem dentro do nosso projeto, para o nosso projeto realmente ser totalmente fechado dentro de métodos. E esses métodos são definidos pelas assinaturas das interfaces. Então a gente define uma interface que vão ter os métodos que vão implementar a partir do nosso service. E o nosso service vai implementar esse método, só que sem o controller saber. Então se um dia eu quiser mudar alguma coisa dentro desse método, a regra, a forma que eu faço uma validação ou algo do tipo, eu posso simplesmente mudar e a interface vai continuar intacta aqui, beleza? Ou então, se eu quiser testar o controller, eu quero criar testes unitários. Imagina se eu tivesse que, pra testar o controller, chamar o service, aí pra testar o service, o service chama o repository. Aí eu mando um pedido aqui no controller que chega lá no banco de dados. Como que eu vou testar isso de forma unitária, né? Então quando você coloca interfaces, você consegue fazer mock de interfaces também, então você consegue criar interfaces mockadas pra conseguir fazer essas requisições e criar testes muito completos. Além da questão da organização, eu não preciso ter a minha regra de negócio criada pra eu poder criar o meu controller. Eu posso conectar o meu controller numa interface, essa interface define o contrato entre o meu controller e a camada de negócio, e assim eu sigo o meu projeto, eu sigo aqui criando a minha aplicação,
+
+**[04:12]** as minhas validações, sem precisar conectar um no outro. Então fica muito mais simples e aí a gente consegue fechar a nossa regra. Então o que a gente vai fazer daqui para frente? Daqui para frente a gente vai começar a colocar o controller que vai chamar essa interface, só que agora a gente vai injetar alguma coisa, porque se eu clico aqui, ele não sabe pra onde ir, porque não tem ninguém implementando esse método, né? Então, ninguém sabe que implementa o método delete, porque não existe mesmo, né? E a gente precisa mudar esse void aqui também, porque a gente não vai retornar void, vai retornar aqui um objeto válido. Então, a gente precisa criar um objeto válido pra poder retornar. Então, a gente precisa criar aqui uma forma do nosso controller que chama a interface, chamar a partir da interface uma implementação real do método, tá? Então, a gente vai criar a injeção das dependências.
+
+**[05:05]** E onde isso vai ser feito? Lembra que lá no nosso route está dando erro? Aqui na nossa implementação, na hora que a gente chama o nosso construtor? Então aqui nesse momento a gente precisa antes instanciar o controller. Então a gente vai instanciar o service nesse caso, né? A gente vai instanciar o service e com a instância do service a gente vai passar aqui por parâmetro dentro do nosso employee controller ou no caso do company nosso company controller. Mas aí depois a gente vai ter um outro problema que o service precisa da camada de dados pra funcionar. Só que ele também vai utilizar uma interface. Então a gente vai colocar pra mais pra frente a gente vai colocar instanciar a camada de dados ou repository aqui. E assim eu pego o repository e crio o service. Criando o service a partir do repository, eu passo pro controller. Aí o controller vai criar o service que foi criado a partir do repository e assim você cria a ordem de dependências, injeção de dependências dentro do seu projeto, beleza?
+
+**[06:00]** Então a gente vai fazer isso na próxima aula. Espero vocês lá pra gente aprender um pouquinho mais juntos. E até a próxima.
+
+---
+
+← [Replicando regras para funcionalidade de “funcionarios”](../m03-camada-de-apresentacao/f415-m03-a07-replicando-regras-para-funcionalidade-de.md) · [Implementando o EmployeeService](../m04-camada-de-negocios-implementando-a/f415-m04-a02-implementando-o-employeeservice.md) →

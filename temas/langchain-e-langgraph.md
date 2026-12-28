@@ -79,3 +79,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Aula ao Vivo - 14/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m11-gerenciamento-e-evaluation-de-prompts/fc03-m11-a01-aula-ao-vivo-14-10-2025.md) — Encontros Ao Vivo, 1:34:11, 29 menções
 
 Mais 9 aulas: use a busca.
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

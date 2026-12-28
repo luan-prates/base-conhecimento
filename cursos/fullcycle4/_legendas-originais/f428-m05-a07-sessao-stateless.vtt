@@ -1,0 +1,658 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.620
+Nós podemos ter um outro cenário de seção e Cooke, porém é chamado de Session Stateless.
+
+2
+00:00:06.780 --> 00:00:08.060
+É um cenário bem interessante.
+
+3
+00:00:08.740 --> 00:00:13.240
+Muitas pessoas às vezes não pensaram que isso pudesse existir.
+
+4
+00:00:13.240 --> 00:00:20.540
+Vamos pegar essa parte toda aqui e eu vou fazer a duplicação desse cenário.
+
+5
+00:00:20.800 --> 00:00:23.960
+Então vamos descer aqui.
+
+6
+00:00:28.000 --> 00:00:37.000
+Então vamos descer aqui, vamos chamar esse cara de...
+
+7
+00:00:44.000 --> 00:00:46.400
+sem seção na verdade, claro que a gente está fazendo em português sem seção.
+
+8
+00:00:55.400 --> 00:01:10.660
+Enquanto esse aqui de cima, a gente já viu que vai se guardar os tokens aqui, e até agora eu vou colocar como id cookie, id da sessão, é isso que a gente tem aqui.
+
+9
+00:01:10.660 --> 00:01:38.960
+Vamos colocar tokens aqui. aqui, então, o cenário sem exceção é que eu não tenho justamente isso aqui, não tem exceção mais.
+
+10
+00:01:41.960 --> 00:01:45.760
+Mas como que eu vou garantir que o usuário está de fato autenticado?
+
+11
+00:01:48.200 --> 00:01:50.500
+Nós vamos depender apenas do cookie.
+
+12
+00:01:51.600 --> 00:01:57.000
+E aí fica uma responsabilidade maior para o cliente.
+
+13
+00:02:00.460 --> 00:02:04.360
+Então quando eu faço aqui a minha autenticação processual mesmo,
+
+14
+00:02:27.180 --> 00:02:31.200
+Então quando eu faço aqui a minha autenticação processal mesmo, aqui nós vamos gerar um cookie, e esse cookie tem que ser assinado, para a gente poder ter uma segurança. Mas dentro dele vai ter todo o conteúdo que a gente precisa.
+
+15
+00:02:32.700 --> 00:02:41.440
+Então, esse cookie assinado, ele sempre volta, porque o browser vai acabar enviando.
+
+16
+00:02:43.440 --> 00:02:48.520
+Então, toda requisição que eu recebo para poder renderizar minha página HTML
+
+17
+00:02:48.520 --> 00:02:55.960
+ali e tudo mais, eu pego, descriptografo esse cookie, porque eu tenho a chave secreta ali que eu fiz a assinatura,
+
+18
+00:02:55.960 --> 00:03:06.140
+então eu extraio esses tokens, posso fazer verificação deles, se ele está válido, se a inspiração está ok,
+
+19
+00:03:10.420 --> 00:03:14.740
+para poder fazer as minhas chamadas passando ele no header authorization. Mas olha que interessante isso, porque enquanto a sessão
+
+20
+00:03:14.740 --> 00:03:24.900
+acaba me onerando em cenários de escalabilidade,
+
+21
+00:03:24.980 --> 00:03:29.160
+porque se eu estiver trabalhando com sessão em memória,
+
+22
+00:03:29.160 --> 00:03:33.640
+eu não posso ter réplicas dessa minha aplicação aqui.
+
+23
+00:03:34.880 --> 00:03:38.320
+Eu vou ter que centralizar essa sessão, vou ter que colocar ela no banco de dados.
+
+24
+00:03:38.860 --> 00:03:42.220
+Aí eu delego essa responsabilidade para um cenário externo,
+
+25
+00:03:42.880 --> 00:03:47.340
+mas mesmo assim, toda vez que eu recebo a minha chamada HTTP,
+
+26
+00:03:47.540 --> 00:03:50.220
+aqui a gente trabalha com o cenário de stateful.
+
+27
+00:03:57.280 --> 00:04:03.000
+Só as informações da request não são simplesmente necessárias para que eu processe ela.
+
+28
+00:04:03.200 --> 00:04:05.720
+Vou ter que me recorrer a um storage stack.
+
+29
+00:04:05.920 --> 00:04:07.380
+Aí sim eu consigo criar réplicas.
+
+30
+00:04:07.460 --> 00:04:09.580
+Mas agora, aqui com esse cenário,
+
+31
+00:04:09.580 --> 00:04:17.620
+eu consigo replicar a minha aplicação client o quanto eu quiser.
+
+32
+00:04:18.700 --> 00:04:23.080
+Porque quem é responsável por fazer o armazenamento é o browser.
+
+33
+00:04:24.600 --> 00:04:29.420
+Toda vez que ela recebe uma chamada, ela analisa ali aquela
+
+34
+00:04:29.420 --> 00:04:34.660
+request. Então, está tudo dentro da request. Obviamente, nesse cenário eu tenho flexibilidade imensa,
+
+35
+00:04:34.660 --> 00:04:42.860
+mas aí eu perco rastreadibilidade desse cookie. Se eu quiser invalidar, eu tenho controle porque não está
+
+36
+00:04:42.860 --> 00:04:48.040
+sobre alçado do servidor. Mas esse cenário aqui de session status ou sem sessão
+
+37
+00:04:48.040 --> 00:04:50.740
+ele pode ser um cenário interessante também
+
+38
+00:04:50.740 --> 00:04:53.180
+que pode tornar as coisas mais simples
+
+39
+00:04:53.180 --> 00:04:56.780
+então analise se isso aqui não é suficiente
+
+40
+00:04:56.780 --> 00:05:00.040
+isso aqui tem sido utilizado por algumas aplicações
+
+41
+00:05:00.040 --> 00:05:03.320
+principalmente nesse contexto de aplicações server-side rendering
+
+42
+00:05:03.320 --> 00:05:07.420
+com essas novas tecnologias de front-end.
+
+43
+00:05:08.000 --> 00:05:11.020
+E eu tenho essa implementação pronta aqui para poder mostrar para vocês.
+
+44
+00:05:11.300 --> 00:05:19.320
+Ela é idêntica, esse AppSessionStatus, ela é idêntica à anterior.
+
+45
+00:05:20.800 --> 00:05:24.480
+A única diferença é que nós vamos usar uma lib chamada de IronSession,
+
+46
+00:05:24.700 --> 00:05:28.520
+que vai permitir a criação desse cookie com esse conteúdo assinado,
+
+47
+00:05:28.600 --> 00:05:31.500
+e sim a gente tendo lá os dois tokens aqui.
+
+48
+00:05:31.920 --> 00:05:35.980
+Então quando você vê esse nome ironSession, eu estou criando a sessão, mas ela é dinâmica,
+
+49
+00:05:36.160 --> 00:05:39.100
+ela fica ali naquele instante que eu recebi o cookie.
+
+50
+00:05:39.780 --> 00:05:45.380
+Então eu tenho o nome do cookie, a chave secreta que precisa ter pelo menos 32 caracteres,
+
+51
+00:05:50.180 --> 00:05:50.300
+o tempo de vida dessa sessão e o tempo de vida do cookie.
+
+52
+00:05:51.460 --> 00:05:51.720
+São dois tempos de vida.
+
+53
+00:05:57.360 --> 00:06:01.640
+O cookie precisa expirar antes da sessão, então tem esse "-60", para que ele possa fazer o controle e invalidar quando ele receber esse cookie.
+
+54
+00:06:02.540 --> 00:06:05.280
+Então, tem aquela questão do secure,
+
+55
+00:06:09.600 --> 00:06:10.120
+que deveria ser true se tivesse em produção com o HTTPS,
+
+56
+00:06:13.320 --> 00:06:14.080
+o same-site strict, o HTTP only,
+
+57
+00:06:16.300 --> 00:06:16.740
+para ele não ficar acessível lá no JavaScript,
+
+58
+00:06:19.180 --> 00:06:19.560
+enfim, são configurações parecidas com a anterior,
+
+59
+00:06:23.360 --> 00:06:24.260
+mas ele não tem seção nenhuma guardada,
+
+60
+00:06:26.120 --> 00:06:26.260
+não precisa guardar em lugar nenhum.
+
+61
+00:06:31.000 --> 00:06:32.080
+Então, essa seção vai ser armazenada aqui em uma variável, que eu especifiquei.
+
+62
+00:06:37.500 --> 00:06:37.660
+Então, tem uma mudança na request apenas para tipagem,
+
+63
+00:06:42.820 --> 00:06:43.160
+então, tem o tipo URLSession com os dois tokens que vão ser armazenados.
+
+64
+00:06:43.640 --> 00:06:45.140
+Então, é isso.
+
+65
+00:06:45.140 --> 00:06:46.400
+O que acontece?
+
+66
+00:06:46.400 --> 00:06:48.500
+Aquele middle de proteção,
+
+67
+00:06:48.500 --> 00:06:50.060
+a única coisa que vai mudar
+
+68
+00:06:50.060 --> 00:06:51.600
+vai ser onde está a session,
+
+69
+00:06:51.600 --> 00:06:55.320
+nós vamos procurar pelo
+
+70
+00:06:55.320 --> 00:06:57.380
+stateless session.
+
+71
+00:06:57.380 --> 00:07:03.040
+Inclusive aqui, posso até verificar se eu
+
+72
+00:07:03.040 --> 00:07:04.500
+não tenho
+
+73
+00:07:04.500 --> 00:07:06.000
+o refresh token também,
+
+74
+00:07:08.460 --> 00:07:11.920
+aí eu deveria redirecionar inclusive aqui para o logout.
+
+75
+00:07:13.000 --> 00:07:16.260
+Peguei o token, fiz a verificação, aquela mesma verificação,
+
+76
+00:07:16.720 --> 00:07:19.380
+joguei o payload ali para o usuário.
+
+77
+00:07:19.820 --> 00:07:22.880
+Se expirou, faz o refresh da mesma forma,
+
+78
+00:07:23.400 --> 00:07:24.740
+pega a duplinha de novo,
+
+79
+00:07:25.300 --> 00:07:27.520
+e aí eu faço esse save aqui, né?
+
+80
+00:07:27.560 --> 00:07:30.400
+Cuidado que esse save, ele apenas está gerando um novo cookie.
+
+81
+00:07:30.400 --> 00:07:38.580
+Ele não vai guardar, morreu aqui a resposta HTTP, foi enviada, totalmente perdido.
+
+82
+00:07:39.760 --> 00:07:43.780
+Aí eu pego o payload de volta, né, e coloco ali o usuário,
+
+83
+00:07:44.800 --> 00:07:48.900
+extraio da partida a duplinha de novo de novo. Pode ter mudanças e tudo mais.
+
+84
+00:07:49.440 --> 00:08:05.700
+E a diferença em relação ao arquivo anterior, e aqui nós acabaríamos fazendo um save da sessão, mas o save é esse que está sendo feito aqui, inclusive com a watch um pouquinho diferente.
+
+85
+00:08:07.860 --> 00:08:10.540
+Poderia até ficar depois aqui, não tem problema nenhum.
+
+86
+00:08:12.740 --> 00:08:13.600
+Pode até ficar aqui.
+
+87
+00:08:14.520 --> 00:08:15.060
+Beleza.
+
+88
+00:08:15.440 --> 00:08:16.940
+Então tem o login, a mesma coisa.
+
+89
+00:08:17.660 --> 00:08:28.640
+Os dois espaços, eles não mudam em nada a não ser o armazenamento da variável, toda vez eu tenho que fazer o save.
+
+90
+00:08:29.500 --> 00:08:34.160
+Tem a parte aqui do protected, que para poder fazer aquela chamada para a API,
+
+91
+00:08:34.160 --> 00:08:39.580
+eu tenho que pegar sempre do state of session, e a parte do logout faz o destroy,
+
+92
+00:08:39.700 --> 00:08:45.500
+que na verdade aqui é só a remoção do cookie.
+
+93
+00:08:48.240 --> 00:08:52.240
+Enquanto na outra aplicação, como a gente estava armazenando a seção na memória,
+
+94
+00:08:52.360 --> 00:08:57.040
+se eu fizesse qualquer Ctrl S para poder salvar, eu perdia aquela seção,
+
+95
+00:08:57.660 --> 00:09:02.160
+aqui eu posso fazer Ctrl S à vontade, porque eu dependo tudo do cookie
+
+96
+00:09:02.500 --> 00:09:06.640
+que está no browser. Então vamos ver que divertido isso aqui.
+
+97
+00:09:07.980 --> 00:09:10.880
+Olha só, vou fazer aqui um logout,
+
+98
+00:09:12.020 --> 00:09:14.900
+e tenho que ver se de fato a minha aplicação está funcionando,
+
+99
+00:09:14.900 --> 00:09:22.720
+inclusive até, só para lembrar que você faz um npm install iron session.
+
+100
+00:09:24.560 --> 00:09:28.580
+Então eu tenho aqui o dev session status, eu acrescentei isso também
+
+101
+00:09:28.580 --> 00:09:35.220
+aqui, para poder rodar esse outro arquivo.
+
+102
+00:09:37.360 --> 00:09:42.780
+Vamos fazer a execução, ele está rodando aqui na porta.
+
+103
+00:09:42.780 --> 00:09:48.900
+E eu esqueci de fazer uma coisinha aqui
+
+104
+00:09:48.900 --> 00:09:50.700
+preciso
+
+105
+00:09:50.700 --> 00:09:53.920
+fazer um redirect para o login
+
+106
+00:09:53.920 --> 00:09:56.020
+se não, não adianta nada
+
+107
+00:09:56.020 --> 00:09:58.200
+então a princípio eu não tenho nada
+
+108
+00:09:58.200 --> 00:10:00.620
+aí quando eu faço o meu login, olha só
+
+109
+00:10:00.620 --> 00:10:05.180
+aqui eu já tenho um conteúdo de sessão bem maior.
+
+110
+00:10:05.620 --> 00:10:08.220
+Então, esse conteúdo está criptografado.
+
+111
+00:10:09.500 --> 00:10:12.860
+Ele não é um JWT ou algo assim, ele é apenas um hash.
+
+112
+00:10:14.180 --> 00:10:18.520
+E estou usando essa Iron Session porque ele já tem o modo dele de fazer essa assinatura,
+
+113
+00:10:18.660 --> 00:10:21.960
+mas não precisaria dele, eu poderia pegar o próprio Node,
+
+114
+00:10:22.080 --> 00:10:25.420
+a própria linguagem de programação e fazer esse hash.
+
+115
+00:10:25.520 --> 00:10:31.620
+O negócio é que eu tenho que conseguir recuperar essas informações quando elas são enviadas,
+
+116
+00:10:31.660 --> 00:10:41.860
+porque quando ele fez aqui o redirect para o protected, ele acaba no header cookie enviando todo o valor.
+
+117
+00:10:41.860 --> 00:10:43.860
+enviando todo o valor.
+
+118
+00:10:45.980 --> 00:10:48.060
+Então o servidor vai descriptografar e pegar sempre
+
+119
+00:10:48.060 --> 00:10:49.980
+os tokens, fazer toda aquela
+
+120
+00:10:49.980 --> 00:10:52.280
+movimentação. Então é por isso
+
+121
+00:10:52.280 --> 00:10:54.200
+que eu posso justamente
+
+122
+00:10:54.200 --> 00:10:55.980
+fazer o que um save a vontade
+
+123
+00:10:55.980 --> 00:10:59.720
+que eu vou continuar logado.
+
+124
+00:11:00.720 --> 00:11:01.900
+Porque está armazenado
+
+125
+00:11:01.900 --> 00:11:03.220
+tudo no browser.
+
+126
+00:11:03.220 --> 00:11:06.760
+E quanto maior for aquele password,
+
+127
+00:11:07.700 --> 00:11:10.120
+mais difícil é de fazer essa criptografia.
+
+128
+00:11:10.420 --> 00:11:14.420
+Essa informação aqui é segura,
+
+129
+00:11:14.500 --> 00:11:19.540
+porque você vai fazer uma criptografia com um password muito grande
+
+130
+00:11:19.540 --> 00:11:23.540
+que um Brutal Force vai ser muito custoso,
+
+131
+00:11:23.600 --> 00:11:25.460
+vai se demorar tanto tempo que não vai valer a pena.
+
+132
+00:11:25.800 --> 00:11:28.920
+A questão de risco é justamente isso que a gente vem conversando
+
+133
+00:11:28.920 --> 00:11:30.440
+aqui durante o curso.
+
+134
+00:11:30.600 --> 00:11:35.300
+Então, um logout da vida vai fazer simplesmente a renovação do cookie.
+
+135
+00:11:35.460 --> 00:11:37.760
+Se eu remover o cookie, eu não estou mais autenticado.
+
+136
+00:11:38.440 --> 00:11:41.120
+Ele vai redirecionar para o login de volta.
+
+137
+00:11:41.660 --> 00:11:46.940
+Então, tem aquela questão de renovação também que eu já expliquei, que eu não preciso voltar
+
+138
+00:11:46.940 --> 00:11:51.960
+aqui novamente. E aqui é o erro que ele tinha dado
+
+139
+00:11:51.960 --> 00:11:53.320
+ali, que o token tinha
+
+140
+00:11:53.320 --> 00:11:59.280
+expirado. Vamos só fazer um teste para ver se a gente consegue
+
+141
+00:11:59.280 --> 00:12:03.280
+fazer uma
+
+142
+00:12:03.280 --> 00:12:06.240
+expiração. Então, essa é a questão
+
+143
+00:12:06.240 --> 00:12:08.200
+aqui. Eu não tenho, o servidor não tem
+
+144
+00:12:08.200 --> 00:12:10.280
+controle sobre esse cookie mais, uma vez que ele
+
+145
+00:12:10.280 --> 00:12:12.360
+gerou responsabilidade do browser.
+
+146
+00:12:12.620 --> 00:12:14.580
+Então, eu tenho que avaliar a vantagem
+
+147
+00:12:14.580 --> 00:12:16.080
+e desvantagem disso. Isso aqui é muito
+
+148
+00:12:16.080 --> 00:12:18.320
+flexível, mas se eu precisar centralizar,
+
+149
+00:12:18.460 --> 00:12:20.240
+rastrear, invalidar,
+
+150
+00:12:22.240 --> 00:12:23.720
+o servidor não tem mais controle.
+
+151
+00:12:24.040 --> 00:12:25.440
+Está tudo no browser.
+
+152
+00:12:25.440 --> 00:12:32.340
+Depois de 30 segundos ele já vai fazer o refresh aqui para a gente.
+
+153
+00:12:32.340 --> 00:12:36.280
+Esse aqui que a gente está trabalhando é a nossa aplicação.
+
+154
+00:12:36.280 --> 00:12:59.980
+Em algum momento aqui ele tem que fazer o refresh. Vou tentar mais algumas vezes.
+
+155
+00:13:01.300 --> 00:13:09.120
+Ele ainda... ele ainda
+
+156
+00:13:19.140 --> 00:13:25.560
+agora sim ele deu aqui o expiry e olha lá está o refresh token aqui então as requests
+
+157
+00:13:25.560 --> 00:13:29.540
+depois, até
+
+158
+00:13:29.540 --> 00:13:33.340
+completar os próximos 30 segundos, ele não vai precisar fazer o refresh.
+
+159
+00:13:33.560 --> 00:13:37.100
+Então, essa aqui é uma opção interessante. E aí, claro,
+
+160
+00:13:37.500 --> 00:13:40.780
+muitas vezes a gente precisa da seção no servidor, enfim,
+
+161
+00:13:40.780 --> 00:13:44.900
+a questão é que nós temos que entender que existem várias possibilidades,
+
+162
+00:13:45.000 --> 00:13:47.340
+não somente um jeito de fazer essas coisas.
+
+163
+00:13:47.460 --> 00:13:52.040
+Por isso que eu estou trazendo esse conteúdo aqui para abrir a sua cabeça em relação
+
+164
+00:13:52.040 --> 00:13:57.240
+às possibilidades que se tem em você fazer a melhor escolha para o seu contexto.
+

@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "TDD - Test Driven Development"
+modulo: "Testando outras camadas"
+aula: 5
+titulo: "Realizando mesmas operações para property"
+duracao: "11:56"
+status: transcrita
+conteudo_id: 15013
+video_id: "7531acd7-5ba6-478e-920d-db3a9e52a2db"
+temas: []
+---
+
+# Realizando mesmas operações para property
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [TDD - Test Driven Development](../f410-tdd-test-driven-development.md) › [Testando outras camadas](f410-m04-testando-outras-camadas.md)
+
+← [Triangulando teste salvando novo registro](../m04-testando-outras-camadas/f410-m04-a04-triangulando-teste-salvando-novo-registro.md) · [Introdução às estratégias de testes](../m04-testando-outras-camadas/f410-m04-a06-introducao-as-estrategias-de-testes.md) →
+
+## Transcrição
+
+**[00:00]** Bom, pessoal, no vídeo anterior, a gente fez essa parte de usuários, agora a gente vai repetir a mesma coisa para a parte de properties, né? Então, vamos lá. Basicamente, pessoal, a gente vai seguir a mesma linha, e agora está até mais fácil, porque a gente já fez isso uma vez. Então, eu vou criar um novo arquivo aqui, chamado de property property underline service .test.ts Tem muita gente, tá, em relação à nomenclatura, às vezes não usa underline, pode colocar .service .ts, da forma que você achar melhor, tá, galera? Eu não tô aqui muito pra focar nesse tipo de padrão.
+
+**[00:45]** Mas o fato é que esse cara, ele é muito parecido com o que a gente fez com o user, concorda comigo? Então, nesse caso, basicamente, o que a gente tem? A gente tem describe, mesmo esquema, né, property, service, aqui para mim e aqui eu vou já fazer galera da forma mais parecida que a gente fez antes, por que? olha só, tô dando um passo maior agora aqui, por que é quase que a mesma coisa e aí eu já vou criar meio que nesse padrão, tá? que é o que? eu sei que eu vou precisar de um property service que vai ser um property service, e eu sei que eu vou precisar de um fake property repository.
+
+**[01:40]** Wesley, você não está dando um passo maior que as pernas para dar, para fazer o teste? Vamos ver, galera. Perceba, no início, algumas coisas não eram tão óbvias. Aí a gente foi construindo em cima disso. Se você perceber, a gente já conseguiu criar um pouco o padrão do nosso projeto aqui. E se eu sei que eu vou fazer praticamente exatamente a mesma coisa que eu fiz antes, cara, eu já vou deixar meus testes aqui no esquema, tá? Eu vou fazer já para os meus testes eles já começarem a andar. Então, novamente, galera, é esse tipo de coisa que eu quero que você tenha em mente. Qual é o tamanho do passo que você pode dar aqui, tá? Fake Property Repository, Property Service, Property Service, Fake Property Repository. Ex Service, Property Service, Fake Property Repository. Exatamente o que a gente fez antes, e agora a gente meio que vai repetir o que nós tínhamos antes em relação aos nossos testes.
+
+**[02:34]** Deve retornar nul quando um ID é inválido por fornecido. Então eu posso até chegar aqui do meu user service e vou colar aqui então galera quando um usuário não quando um id inválido tá certo, inválido, mas aqui ao invés de ser user service, eu vou chamar isso de property service e eu vou colocar find property by id, passa no id 99, e aqui é property, e aqui é property, tá? Então, olha só, pessoal, tá claro que esse teste vai falhar?
+
+**[03:22]** Claro que tá claro, porque eu tenho vários caras aqui que eu não criei, mas perceba, eu estou dando um passo maior agora já. Eu já vou sair criando um monte de arquivo, porque eu sei que isso agora pra mim é óbvio. Antes era meio óbvio, ficou óbvio, e agora eu não vou gastar tempo de fazer exatamente os mesmos passos de antes, se nesse contexto, essa parada aqui pra mim tá clara, tá? Então, o que que eu vou fazer já agora aqui então? Eu vou precisar ter o meu fake property repository, certo? Fake property repository, que eu já vou preparar ele aqui, não tenho porquê eu não preparar, pelo menos eu não vejo isso, se eu fosse fazer um passo muito menor que isso, honestamente, eu ia me sentir gastando tempo. Com o TDD, o que eu não gosto é ter a sensação que eu estou gastando tempo, tá?
+
+**[04:15]** Ou seja, se eu estou implementando algo muito óbvio, tá? É porque tem coisa errada. Property repository, eu vou precisar de uma interface também, né? Repository, aqui para mim eu vou precisar dessa interface. E depois disso eu vou precisar de private, properties, property, e vamos ver se ele cria algum cara aqui legal para mim. Eu vou, nesse caso aqui está errado, né? Eu tenho dois nils de property aqui para mim. Que ele fez que nem o do usuário. Legal? E eu preciso de um property repository aqui. Então eu vou chegar aqui no meu domínio, repositories, eu vou colocar propertyrepository.ts, e nesse meu property repository, a ts aqui, o que eu vou ter?
+
+**[05:14]** Eu vou ter um export, interface, property repository, e aí eu vou ter um save, que eu vou receber uma property, do tipo property, e eu vou ter um find by id, que é uma property inu. E aqui eu tenho que importar esse cara aqui pra mim. E maravilha, e agora eu vou importar esse cara aqui. Fake property repository aqui pra mim. Ele tá falando que eu tô... Ah, óbvio, né? Eu não implementei os métodos da minha interface, né? Vamos botar pra ele implementar. Então, findById, aqui nesse meu cara, né? O meu findPropertyById, na realidade, né? Eu coloquei findById. Eu vou colocar aqui, galera, só pra ficar um pouquinho mais expressivo.
+
+**[06:06]** Find... Não, não, não eu vou deixar find by id mesmo vamos nessa, então aqui no meu no meu property fake aqui né, no final das contas é isso que eu tenho, no meu fake property repository eu tenho find by id e aqui a gente vai fazer aquele mesmo esquema return this.properties.find, deixa eu ver se o meu copilot termina aqui, esse cara aqui, beleza, então não tenho muito erro, só não sei porque ele não está deixando eu retornar, e aqui, deixa eu jogar esse cara aqui para cima também, só para ele não ficar tudo misturado. E o meu save aqui é thisProperty.pushProperty aqui para mim.
+
+**[06:54]** É isso aqui. E o porquê que ele está bravo aqui comigo, deixa eu só tentar entender. Implemente PropertyRepository, eu recebo minhas properties. Aí, deixa eu só dar uma olhada na realidade eu sei né meu save é this e aqui eu tenho que retornar o tenho que dar o meu return nesse cara aqui deixa eu só organizar aqui minhas buscas bonitão aqui pra mim e obviamente a sync bonitão aqui para mim, e, obviamente, a sync, e a sync aqui também. Beleza? Então, temos aqui os nossos repositórios, então vamos lá, o repositório aqui é algo que, em tese, já está superado, né?
+
+**[07:54]** Então vou colocar aqui import, property service e fake property repository aqui para mim. E esse fake property repository ele está pegando lá, errado, né? Infrastructure, aqui para mim, e o property service eu não criei ainda então vamos lá, seguinte vou agora aqui no meu property service, né, então vou application property service ponto ts, e agora que eu tô criando esse cara, mas perceba galera, esse passo grande que eu dei, foi porque realmente eu já sabia exatamente como que eu tava imaginando, né, esse passo grande que eu dei foi porque realmente eu já sabia exatamente como que eu estava imaginando. Então, eu vou colocar aqui property, service implements, eu não vou implementar nada por enquanto. E agora eu vou criar um construtor, um property repository e find by property ID.
+
+**[08:43]** Deixa esse cara aqui para mim, e deixa eu importar esse cara. Então eu tenho o FindPropertyById, e o FindById. Agora vamos importar esse cara aqui realmente, de novo. E em tese, o nosso teste tem que passar. Passou o nosso teste, e agora a gente vai implementar os outros testes que vão ser exatamente o mesmo esquema que a gente fez com o outro. Deve retornar null, e deve retornar uma propriedade com o id é válido, então vamos ver se ele preenche aqui pra mim automático, tá? O que eu gosto de Copilot é isso. Deve retornar uma propriedade com ID válido, for fornecido, daí ele tem a property, find property by ID, to be new, get ID 1, e 1 aqui é apartamento.
+
+**[09:40]** Beleza, vou rodar esse cara aqui, n Beleza, vou rodar esse cara aqui. NPM teste, só para garantir também que eu não quebrei nada. Passou aqui os meus testes. Então agora eu tenho um novo caso, que é o caso anterior, né? Que é deve salvar uma nova propriedade usando o repositório fake, mesmo esquema, né? Então eu vou colocar aqui, vamos ver Vamos ver se ele preenche pra gente. Deve salvar uma propriedade nova com sucesso utilizando o repositório fake e buscando novamente. Então eu tenho uma nova property que eu vou criar aqui. Casa de campo. Eu vou deixar essa parada em inglês aqui, galera, pra ficar um pouco separada do que a gente estava fazendo antes. Então, ó. Await fake aqui galera, pra ficar um pouco separada do que a gente tava fazendo antes então ó, await fake repository salvei, peguei uma property salvei, essa property não pode ser nu a ela tem que ter um id e ela tem que ter um name aqui pra mim então com isso, aqui ele tem que passar e a gente tem que passar, né, na realidade not to be null opa, tem erro aqui então, galera eu já tava crente que esse negócio ia ter funcionado, então vamos lá property.not.tobe null property.getid to be tree e property casa de campo .not .toBeNull property .getIdToBeTree e property casa de campo teste property aqui é isso né agora o porquê que esse cara ele não tava
+
+**[11:21]** não tá rolando hein findPropertyById que é o cara que tá buscando a gente tá passando id 3 e esse cara era pra tá vindo realmente aqui pra gente, deixa eu dar um run de novo, só ver se eu fiz alguma besteira ah não, passou, era o erro que tava aqui mesmo que eu tava dando aqui que era o test property que tava errado então galera, tamo aí tamo no jogo, fizemos essa parte de property e também de user, criamos os testes, utilizamos repositórios fakes, mas daqui a pouco você vai ver que a gente vai começar a brincar um pouco mais com isso. Vamos nessa.
+
+---
+
+← [Triangulando teste salvando novo registro](../m04-testando-outras-camadas/f410-m04-a04-triangulando-teste-salvando-novo-registro.md) · [Introdução às estratégias de testes](../m04-testando-outras-camadas/f410-m04-a06-introducao-as-estrategias-de-testes.md) →

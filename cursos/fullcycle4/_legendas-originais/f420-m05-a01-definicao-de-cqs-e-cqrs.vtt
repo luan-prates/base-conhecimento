@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.520
+Bom pessoal, nós falaremos agora sobre CQRS,
+
+2
+00:00:02.800 --> 00:00:04.840
+porém antes eu gostaria de contextualizar,
+
+3
+00:00:04.920 --> 00:00:10.380
+trazer aqui para vocês um princípio de design que foi a base para a criação do CQRS.
+
+4
+00:00:10.720 --> 00:00:17.700
+Esse princípio é o CQS ou Command Query Separation, até o nome é bem parecido. Bom,
+
+5
+00:00:17.820 --> 00:00:21.240
+a definição do CQS é que todo método deve ser um comando que
+
+6
+00:00:21.240 --> 00:00:24.480
+executa uma ação ou uma consulta que retorna dados ao chamador,
+
+7
+00:00:24.500 --> 00:00:28.480
+mas não ambos. Então eu tenho métodos de leitura e métodos de escrita.
+
+8
+00:00:28.860 --> 00:00:31.680
+Em outras palavras, fazer uma pergunta não deve alterar a resposta.
+
+9
+00:00:32.260 --> 00:00:33.600
+Mais formalmente,
+
+10
+00:00:33.700 --> 00:00:38.140
+métodos só devem retornar valores se forem referencialmente transparentes e, portanto,
+
+11
+00:00:38.200 --> 00:00:43.320
+não possuírem efeitos colaterais. Essa definição foi dada por Bertrand Meyer.
+
+12
+00:00:43.540 --> 00:00:44.560
+É bem simples,
+
+13
+00:00:44.660 --> 00:00:48.820
+né? Então, é o princípio para manter o nosso código mais coerente,
+
+14
+00:00:48.820 --> 00:00:52.340
+onde nós vamos ter métodos que ou alteram o estado ou então retornam valores.
+
+15
+00:00:53.200 --> 00:00:57.140
+Métodos que alteram o estado geralmente vão retornar void,
+
+16
+00:00:57.690 --> 00:01:02.090
+e métodos de leitura que retornam valor, eles nunca devem alterar o estado.
+
+17
+00:01:02.350 --> 00:01:05.810
+É o que ela disse aqui em relação a fazer uma pergunta não deve alterar a resposta.
+
+18
+00:01:06.630 --> 00:01:08.650
+Beleza. Então nós temos command query,
+
+19
+00:01:08.790 --> 00:01:14.970
+porque command é uma definição para um comando que altera o estado do objeto,
+
+20
+00:01:15.070 --> 00:01:16.190
+mas não retorna valor.
+
+21
+00:01:16.390 --> 00:01:20.990
+Enquanto query é a consulta de uma informação e não altera o estado.
+
+22
+00:01:21.290 --> 00:01:26.110
+Agora um exemplo de violação seria, por exemplo, o método pop de...
+
+23
+00:01:26.920 --> 00:01:28.660
+De uma pilha, de uma stack.
+
+24
+00:01:28.780 --> 00:01:32.220
+Aqui nós estamos consultando qual é o valor ali no topo
+
+25
+00:01:32.220 --> 00:01:36.240
+daquela pilha e nós também estamos removendo aquele item da pilha,
+
+26
+00:01:36.280 --> 00:01:37.700
+portanto nós estamos alterando.
+
+27
+00:01:37.780 --> 00:01:42.700
+Nós consultamos a informação e também alteramos aquela estrutura de dados.
+
+28
+00:01:43.520 --> 00:01:46.420
+Bom, mas o que nos interessa mesmo aqui é o CQRS,
+
+29
+00:01:46.680 --> 00:01:50.280
+que é o Command Query Responsibility Segregation,
+
+30
+00:01:50.280 --> 00:01:55.880
+a segregação de responsabilidade em comandos e queries, comandos e consultas.
+
+31
+00:01:56.520 --> 00:02:00.620
+que nada mais é do que o CQS elevado a um padrão arquitetural.
+
+32
+00:02:00.880 --> 00:02:06.240
+E o CQRS se tornou popular, ele foi criado pelo Greg Young.
+
+33
+00:02:07.060 --> 00:02:13.000
+Bom, o CQRS propõe modelos distintos para consultas e escrita, ou seja,
+
+34
+00:02:13.060 --> 00:02:17.200
+nós vamos ter de um lado um modelo com agregado sem getters,
+
+35
+00:02:17.220 --> 00:02:19.440
+ou seja, sem métodos para obter informações,
+
+36
+00:02:19.740 --> 00:02:25.780
+e repositório somente com as operações de adicionar, de atualizar, de excluir,
+
+37
+00:02:26.260 --> 00:02:31.620
+e de fazer uma consulta pelo ID. Isso do lado da escrita, no nosso Command Model.
+
+38
+00:02:32.280 --> 00:02:36.780
+De outro lado, nós teremos o modelo otimizado para leitura. Então,
+
+39
+00:02:36.820 --> 00:02:41.040
+tudo aqui é feito pensando em deixar a nossa leitura mais simples,
+
+40
+00:02:41.060 --> 00:02:45.020
+mais otimizada. E nós temos desse lado, então, o Query Model.
+
+41
+00:02:45.660 --> 00:02:49.880
+E essa segregação, ela também pode ser levada até o banco de dados.
+
+42
+00:02:50.710 --> 00:02:54.530
+Bom, imagino que esteja um pouco abstrato, né? Então, nós vamos entender isso...
+
+43
+00:02:55.450 --> 00:02:57.470
+considerando aqui o fluxo de uma aplicação que
+
+44
+00:02:57.470 --> 00:03:01.150
+nós geralmente costumamos ver aí nas empresas,
+
+45
+00:03:01.390 --> 00:03:02.610
+tá? Então vamos lá,
+
+46
+00:03:02.630 --> 00:03:05.670
+eu tenho um diagrama aqui que eu acho que vai nos ajudar a entender isso.
+
+47
+00:03:05.810 --> 00:03:08.010
+Então deixa eu só aumentar aqui a tela.
+
+48
+00:03:08.680 --> 00:03:14.080
+E beleza, nós temos aqui o exemplo de um endpoint,
+
+49
+00:03:14.320 --> 00:03:17.540
+um endpoint para criar um pedido, então nós temos um POST /orders.
+
+50
+00:03:18.520 --> 00:03:21.940
+E nós temos uma aplicação que ela se propõe
+
+51
+00:03:21.940 --> 00:03:25.700
+A implementação do IDD e também utiliza Clean Architecture.
+
+52
+00:03:26.200 --> 00:03:30.300
+Então nós vamos ter aqui uma primeira camada de apresentação,
+
+53
+00:03:30.300 --> 00:03:34.640
+onde nós recebemos as nossas requisições através dos controllers.
+
+54
+00:03:35.020 --> 00:03:37.760
+E geralmente desses controllers nós realizamos ali
+
+55
+00:03:37.760 --> 00:03:40.080
+as operações de autenticação e autorização,
+
+56
+00:03:40.180 --> 00:03:44.920
+que é justamente aqui o que deve ser realizado nessa camada de apresentação.
+
+57
+00:03:45.460 --> 00:03:50.220
+Depois dessa camada, geralmente a nossa requisição passa pela camada de aplicação.
+
+58
+00:03:50.420 --> 00:03:53.480
+Ela geralmente entra aqui em um use case.
+
+59
+00:03:54.270 --> 00:03:56.490
+E aqui nós vamos ter algumas validações,
+
+60
+00:03:56.490 --> 00:03:59.750
+algumas regras que pertencem à lógica da aplicação,
+
+61
+00:03:59.790 --> 00:04:04.650
+geralmente uma interação também com o repositório e com o domínio,
+
+62
+00:04:04.650 --> 00:04:09.270
+com os agregados. Então nós temos aqui, na verdade, com um agregado geralmente.
+
+63
+00:04:09.690 --> 00:04:13.430
+Nós temos aqui o acesso ao repositório de usuários,
+
+64
+00:04:13.450 --> 00:04:15.930
+lembrando que geralmente nós temos uma relação um
+
+65
+00:04:15.930 --> 00:04:20.190
+para um entre agregados e repositórios.
+
+66
+00:04:20.270 --> 00:04:23.630
+Cada agregado tem o seu respectivo repositório.
+
+67
+00:04:23.710 --> 00:04:29.270
+E o repositório retorna agregados completos. Então nós criamos ali,
+
+68
+00:04:29.330 --> 00:04:31.330
+nós fazemos o build daquele agregado completo,
+
+69
+00:04:31.390 --> 00:04:33.930
+geralmente restauramos o estado a partir de um banco de dados
+
+70
+00:04:33.930 --> 00:04:38.690
+e retornamos aquele agregado com todas as entidades e value objects.
+
+71
+00:04:39.230 --> 00:04:41.270
+Que compõem aquele agregado.
+
+72
+00:04:41.390 --> 00:04:46.770
+Então nós temos aqui um repositório para o usuário e nós obtemos aquele usuário,
+
+73
+00:04:46.770 --> 00:04:50.510
+chamamos aqui um GET passando user ID para nós sabermos
+
+74
+00:04:50.510 --> 00:04:53.730
+qual é o usuário que está criando aquele pedido.
+
+75
+00:04:53.730 --> 00:04:56.390
+Às vezes nós precisamos de alguma informação complementar do usuário,
+
+76
+00:04:56.390 --> 00:04:57.570
+como por exemplo o e-mail,
+
+77
+00:04:57.630 --> 00:05:00.410
+então nós precisamos fazer essa busca ali no banco de dados.
+
+78
+00:05:01.630 --> 00:05:04.170
+Temos já essa saída ao banco de dados. A nossa aplicação,
+
+79
+00:05:04.230 --> 00:05:09.110
+através do repositório definido aqui no domínio mais implementado em infraestrutura,
+
+80
+00:05:09.110 --> 00:05:11.770
+acessa o banco de dados para obter o usuário.
+
+81
+00:05:11.950 --> 00:05:16.110
+Nós também fazemos uma consulta aqui por produtos,
+
+82
+00:05:16.110 --> 00:05:19.770
+já que nós temos vários itens, nós podemos ter vários itens em um pedido,
+
+83
+00:05:19.770 --> 00:05:21.790
+então nós passamos aqui todos os IDs daqueles
+
+84
+00:05:21.790 --> 00:05:27.930
+produtos dentro daquele pedido e obtemos esses agregados aqui. E bom,
+
+85
+00:05:27.950 --> 00:05:30.750
+poderíamos ter outras informações, buscar aqui outras informações,
+
+86
+00:05:30.850 --> 00:05:34.350
+mas nesse exemplo estamos buscando somente essas duas informações aqui,
+
+87
+00:05:34.410 --> 00:05:36.570
+lembrando que produtos na verdade é uma coleção.
+
+88
+00:05:36.770 --> 00:05:41.950
+E nós então estamos aptos a criar um novo agregado,
+
+89
+00:05:41.970 --> 00:05:45.110
+a criar aqui uma instância de Order, onde nós passamos usuário,
+
+90
+00:05:45.110 --> 00:05:48.850
+passamos produtos e quaisquer outros parâmetros necessários
+
+91
+00:05:48.850 --> 00:05:50.590
+para a criação desse objeto.
+
+92
+00:05:50.870 --> 00:05:54.790
+É claro que ao passar aqui pelo domínio, ao criar uma nova...
+
+93
+00:05:55.340 --> 00:05:58.800
+um novo agregado, nós teremos várias validações,
+
+94
+00:05:58.820 --> 00:06:02.640
+teremos regras de negócio que são executadas aqui para garantir a consistência
+
+95
+00:06:02.640 --> 00:06:08.840
+do nosso domínio e depois nós acessamos o repositório para adicionar aquele pedido.
+
+96
+00:06:09.320 --> 00:06:12.080
+E beleza, isso daqui é um fluxo extremamente comum,
+
+97
+00:06:12.260 --> 00:06:14.620
+nós vemos isso daqui todos os dias, tá?
+
+98
+00:06:14.720 --> 00:06:18.120
+E funciona muito bem, porque de fato nós precisamos dessas validações,
+
+99
+00:06:18.220 --> 00:06:20.800
+nós precisamos verificar se aquela entidade existe,
+
+100
+00:06:21.280 --> 00:06:24.280
+então nós precisamos executar certas regras de negócio para
+
+101
+00:06:24.880 --> 00:06:28.020
+Criar aquele agregado e, em seguida, persistirmos.
+
+102
+00:06:28.120 --> 00:06:31.940
+Mas observe que nós temos vários acessos aqui à infraestrutura,
+
+103
+00:06:31.940 --> 00:06:34.420
+passamos pelo domínio também diversas vezes,
+
+104
+00:06:34.600 --> 00:06:38.520
+sempre que nós acessamos o repositório, nós passamos pelo domínio,
+
+105
+00:06:38.520 --> 00:06:41.300
+então às vezes a criação daqueles agregados,
+
+106
+00:06:41.300 --> 00:06:44.340
+daqueles objetos de domínio, pode ser um pouco complexo,
+
+107
+00:06:44.340 --> 00:06:48.880
+pode passar por determinadas validações, mas faz parte e é intencional,
+
+108
+00:06:48.880 --> 00:06:53.460
+nós queremos sempre manter o nosso domínio consistente. O problema...
+
+109
+00:06:53.690 --> 00:06:57.930
+acontece quando nós vamos implementar ali um método de leitura,
+
+110
+00:06:57.930 --> 00:06:59.730
+um método que busca informações.
+
+111
+00:07:00.530 --> 00:07:04.250
+Nesse caso, nós passamos novamente pelas mesmas camadas,
+
+112
+00:07:04.270 --> 00:07:05.830
+então nós temos a camada de apresentação,
+
+113
+00:07:05.890 --> 00:07:08.610
+nós temos a camada de aplicação e nós começamos aqui.
+
+114
+00:07:08.690 --> 00:07:12.050
+Primeiro, nós vamos obter aqui o nosso pedido, né?
+
+115
+00:07:12.290 --> 00:07:15.410
+Acessando o quê? Order Repository. Porém, esse repositório,
+
+116
+00:07:15.430 --> 00:07:20.210
+ele vai retornar informações exclusivamente do agregado de pedidos.
+
+117
+00:07:20.450 --> 00:07:25.850
+Mas, quando nós temos... um endpoint de leitura, um GET, como é esse o caso,
+
+118
+00:07:26.030 --> 00:07:31.570
+geralmente nós precisamos buscar informações que estão em outros agregados. Então,
+
+119
+00:07:31.610 --> 00:07:34.530
+nós precisamos juntar informações daquele agregado com vários outros.
+
+120
+00:07:34.790 --> 00:07:37.330
+Por exemplo, nós queremos informações do usuário,
+
+121
+00:07:37.350 --> 00:07:41.930
+como o nome e como o e-mail daquele usuário, que está no agregado de usuário.
+
+122
+00:07:42.210 --> 00:07:45.070
+Nós vamos querer algumas informações dos produtos que
+
+123
+00:07:45.070 --> 00:07:48.350
+não foram salvos nos itens de pedido.
+
+124
+00:07:48.350 --> 00:07:49.350
+Então, nós precisamos...
+
+125
+00:07:49.870 --> 00:07:53.070
+obter aqueles produtos passando o order ID.
+
+126
+00:07:53.910 --> 00:07:57.450
+Enfim, somente depois dessas várias buscas no banco de dados,
+
+127
+00:07:57.550 --> 00:07:59.970
+nós temos aqui nesse exemplo três idas ao banco de dados,
+
+128
+00:08:00.130 --> 00:08:06.030
+é que nós vamos conseguir criar aqui um Order DTO, um Data Transfer Object,
+
+129
+00:08:06.310 --> 00:08:08.810
+com todas essas informações da forma como a
+
+130
+00:08:08.810 --> 00:08:12.230
+nossa interface precisa para então retornar.
+
+131
+00:08:13.090 --> 00:08:14.970
+Observe que isso não é nada eficiente.
+
+132
+00:08:15.310 --> 00:08:18.950
+Nós temos várias idas ao banco de dados, temos várias validações desnecessárias.
+
+133
+00:08:19.350 --> 00:08:21.290
+Não precisávamos passar pelo domínio,
+
+134
+00:08:21.290 --> 00:08:23.830
+porque aquilo que já está salvo aqui no banco de dados,
+
+135
+00:08:23.990 --> 00:08:25.950
+já foi validado. Então,
+
+136
+00:08:26.030 --> 00:08:31.690
+não há necessidade de validarmos, mas mesmo assim, nós fazemos todo esse percurso.
+
+137
+00:08:31.710 --> 00:08:34.510
+Além disso, nós precisamos passar aqui filtros,
+
+138
+00:08:34.510 --> 00:08:38.330
+precisamos passar os parâmetros de paginação e de busca,
+
+139
+00:08:38.430 --> 00:08:43.170
+nesse exemplo aqui estamos buscando por pedidos que tenham notebook ali,
+
+140
+00:08:43.270 --> 00:08:49.130
+nos itens, por exemplo. Então, nós precisamos criar... aqui nos nossos repositórios,
+
+141
+00:08:49.190 --> 00:08:55.370
+métodos que vão possibilitar essas buscas, que vão possibilitar esses filtros.
+
+142
+00:08:55.430 --> 00:08:57.270
+Então, começa a ficar um pouquinho difícil.
+
+143
+00:08:57.710 --> 00:09:03.170
+Nós começamos a ficar restritos ali à nossa modelagem de domínio.
+
+144
+00:09:03.190 --> 00:09:06.870
+E a nossa UI, o nosso usuário, a experiência do usuário,
+
+145
+00:09:06.950 --> 00:09:09.450
+ela não liga para o que é agregado,
+
+146
+00:09:09.530 --> 00:09:10.570
+para o que é entidade,
+
+147
+00:09:10.570 --> 00:09:15.070
+se eu vou ter que consultar várias vezes ou vários repositórios, não.
+
+148
+00:09:15.630 --> 00:09:18.110
+Às vezes, eu prejudico a experiência do usuário por
+
+149
+00:09:18.110 --> 00:09:23.590
+conta de uma determinada restrição imposta pela minha modelagem.
+
+150
+00:09:24.030 --> 00:09:25.410
+Isso não é algo que nós queremos.
+
+151
+00:09:26.010 --> 00:09:31.070
+Então, a ideia do CQRS é justamente separar esses dois modelos.
+
+152
+00:09:31.530 --> 00:09:35.610
+Nós podemos ter aqui, ao invés de todo aquele modelo complexo para a busca,
+
+153
+00:09:35.790 --> 00:09:37.790
+poderíamos simplificar isso da seguinte forma.
+
+154
+00:09:38.270 --> 00:09:40.310
+Continuaremos aqui com a camada de apresentação,
+
+155
+00:09:40.310 --> 00:09:42.290
+não tem como nós fugirmos de autenticação e autorização.
+
+156
+00:09:42.930 --> 00:09:44.270
+Porém, ao invés de nós...
+
+157
+00:09:44.750 --> 00:09:48.290
+Termos ali um application service ou um use
+
+158
+00:09:48.290 --> 00:09:52.090
+case bem complexo com várias chamadas de repositórios,
+
+159
+00:09:52.150 --> 00:09:56.310
+lógicas de mapeamento entre agregados e DTOs,
+
+160
+00:09:56.310 --> 00:10:00.950
+nós podemos ter aqui um modelo anêmico com um objeto,
+
+161
+00:10:01.070 --> 00:10:03.010
+por exemplo, uma classe order DTO,
+
+162
+00:10:03.210 --> 00:10:07.410
+que já contém todos os campos já desnormalizados da forma
+
+163
+00:10:07.410 --> 00:10:10.690
+como nós precisamos para entregar para a nossa camada de apresentação,
+
+164
+00:10:10.710 --> 00:10:13.130
+sem lógica nenhuma, totalmente anêmico.
+
+165
+00:10:13.750 --> 00:10:16.670
+E na nossa infraestrutura nós poderíamos implementar,
+
+166
+00:10:16.670 --> 00:10:20.190
+por exemplo, um Data Access Object, um DAO,
+
+167
+00:10:20.250 --> 00:10:25.010
+que faz aquela query da forma mais otimizada possível no nosso banco de dados,
+
+168
+00:10:25.070 --> 00:10:28.330
+fazendo os joins aqui, e já me entrega tudo de uma vez.
+
+169
+00:10:28.390 --> 00:10:32.670
+Eu não preciso de fazer várias idas ao banco de dados. Então é uma ideia simples,
+
+170
+00:10:32.810 --> 00:10:36.990
+é uma ideia natural até,
+
+171
+00:10:37.090 --> 00:10:40.970
+para que a gente não tenha tanta restrição no momento de...
+
+172
+00:10:41.310 --> 00:10:42.690
+retornar as nossas queries.
+
+173
+00:10:42.930 --> 00:10:45.630
+Então nós criamos um modelo anêmico que vai atender a nossa
+
+174
+00:10:45.630 --> 00:10:50.330
+camada de apresentação e nós otimizamos ali na camada de infraestrutura.
+
+175
+00:10:50.510 --> 00:10:56.530
+E basicamente é isso, CQRS. É essa segregação. Nós temos dois modelos diferentes.
+
+176
+00:10:57.450 --> 00:11:02.130
+Observe, porém, que ainda assim eu tenho uma query que é relativamente complexa.
+
+177
+00:11:02.130 --> 00:11:04.570
+Eu tenho vários joins aqui e dependendo do cenário,
+
+178
+00:11:04.590 --> 00:11:07.170
+mesmo que a gente tente otimizar ao máximo,
+
+179
+00:11:07.370 --> 00:11:09.910
+nós ainda teremos uma certa complexidade.
+
+180
+00:11:10.670 --> 00:11:12.210
+aqui na nossa infraestrutura,
+
+181
+00:11:12.210 --> 00:11:15.430
+porque muitas vezes nós utilizamos um banco de dados
+
+182
+00:11:15.430 --> 00:11:17.490
+relacional que ele é otimizado para escrita.
+
+183
+00:11:17.770 --> 00:11:18.970
+Ele é excelente,
+
+184
+00:11:18.970 --> 00:11:22.790
+ele é ótimo para nós mantermos a consistência das nossas informações,
+
+185
+00:11:23.170 --> 00:11:25.590
+nós normalizamos ali o nosso esquema,
+
+186
+00:11:25.650 --> 00:11:30.430
+porém às vezes ele pode trazer alguma dificuldade no momento de ler as informações.
+
+187
+00:11:30.970 --> 00:11:36.510
+E o problema é que na maioria das vezes há um certo desbalanço entre...
+
+188
+00:11:37.030 --> 00:11:39.590
+a quantidade de requisições de escrita que eu tenho e a
+
+189
+00:11:39.590 --> 00:11:41.250
+quantidade de leituras que eu tenho no meu sistema.
+
+190
+00:11:41.610 --> 00:11:45.870
+Geralmente eu preciso de muito mais capacidade de escrita porque existem
+
+191
+00:11:45.870 --> 00:11:48.230
+muito mais requisições de escrita do que de leitura.
+
+192
+00:11:48.450 --> 00:11:51.430
+Às vezes eu tenho um cenário que 90 % das minhas
+
+193
+00:11:51.430 --> 00:11:54.350
+requisições é de leitura e 10 % é de escrita.
+
+194
+00:11:54.370 --> 00:11:58.810
+E o meu banco está otimizado para escrita. Então não faz muito sentido isso.
+
+195
+00:11:59.510 --> 00:12:03.730
+Portanto, é comum também que nós segreguemos o banco de dados.
+
+196
+00:12:04.130 --> 00:12:05.630
+Então essa ideia de...
+
+197
+00:12:06.860 --> 00:12:10.020
+de segregação de responsabilidade entre leitura e escrita,
+
+198
+00:12:10.020 --> 00:12:11.320
+pode chegar até o banco de dados,
+
+199
+00:12:11.460 --> 00:12:14.240
+onde eu posso ter um banco otimizado para leitura.
+
+200
+00:12:14.300 --> 00:12:16.620
+Por exemplo, eu poderia utilizar aqui o MongoDB,
+
+201
+00:12:16.760 --> 00:12:20.100
+Um banco de dados NoSQL orientado a documentos,
+
+202
+00:12:20.100 --> 00:12:23.280
+onde eu iria salvar ali os meus objetos,
+
+203
+00:12:23.600 --> 00:12:27.640
+todos os meus documentos já desnormalizados,
+
+204
+00:12:27.640 --> 00:12:30.640
+da forma como o meu usuário precisa.
+
+205
+00:12:30.700 --> 00:12:33.960
+Todas as minhas tabelas vão representar ali uma...
+
+206
+00:12:35.150 --> 00:12:40.550
+uma determinada view que o meu usuário, a minha camada de apresentação necessita.
+
+207
+00:12:40.550 --> 00:12:42.930
+Então observe como a nossa camada de infraestrutura
+
+208
+00:12:42.930 --> 00:12:44.650
+nesse caso aqui fica muito mais simples, né?
+
+209
+00:12:44.730 --> 00:12:46.730
+Eu recebo o ID do pedido,
+
+210
+00:12:46.750 --> 00:12:49.750
+basta eu consultar as informações em uma única tabela que eu
+
+211
+00:12:49.750 --> 00:12:52.510
+já tenho aquele documento com tudo o que eu preciso.
+
+212
+00:12:53.470 --> 00:12:58.910
+Então... Essa daqui é a segregação entre command model e query model.
+
+213
+00:12:59.110 --> 00:13:02.090
+São dois modelos distintos na mesma aplicação,
+
+214
+00:13:02.290 --> 00:13:06.950
+mas segregando aqui as responsabilidades de escrita e de leitura.
+
+215
+00:13:06.970 --> 00:13:11.010
+Observe que os objetos, as camadas aqui são diferentes,
+
+216
+00:13:11.290 --> 00:13:14.610
+tá? Eu não precisaria nem mesmo ter aqui use case ou application services.
+
+217
+00:13:14.850 --> 00:13:17.610
+Não significa que vai ser essa aqui a sua implementação.
+
+218
+00:13:17.650 --> 00:13:20.690
+É só para você entender. Você pode ter seus use cases.
+
+219
+00:13:21.490 --> 00:13:23.630
+Depois nós falaremos, né? Na verdade, nós chamamos...
+
+220
+00:13:23.990 --> 00:13:27.900
+agora essa parte da camada de aplicação de handlers,
+
+221
+00:13:28.020 --> 00:13:29.900
+você pode ter sem nenhum problema,
+
+222
+00:13:30.140 --> 00:13:34.780
+porém, a ideia aqui é você entender a simplificação,
+
+223
+00:13:34.820 --> 00:13:37.320
+entender que eu não preciso na camada de,
+
+224
+00:13:37.380 --> 00:13:40.620
+ou no modelo de leitura, de consultas,
+
+225
+00:13:40.760 --> 00:13:44.440
+eu não preciso acessar o domínio, eu não preciso acessar repositórios,
+
+226
+00:13:44.540 --> 00:13:48.780
+eu posso otimizar aqui a experiência do usuário através de
+
+227
+00:13:48.780 --> 00:13:51.080
+um fluxo bem mais simples no meu query model,
+
+228
+00:13:51.320 --> 00:13:53.460
+beleza? E é claro que,
+
+229
+00:13:54.260 --> 00:13:56.380
+segregando o banco de dados, que não é um requerimento,
+
+230
+00:13:56.400 --> 00:14:00.340
+você pode utilizar CQRS sem segregar o banco de dados,
+
+231
+00:14:00.460 --> 00:14:04.120
+sem nenhum problema, porém muitas vezes por questões de escalabilidade,
+
+232
+00:14:04.120 --> 00:14:07.000
+porque meu sistema exige uma capacidade muito grande de leitura,
+
+233
+00:14:07.060 --> 00:14:12.060
+eu vou fazer essa segregação. E é claro que isso vem com custo,
+
+234
+00:14:12.060 --> 00:14:14.940
+nós não estamos falando aqui de aplicações simples,
+
+235
+00:14:15.100 --> 00:14:19.180
+aplicações pequenas, não. Isso aqui são aplicações corporativas,
+
+236
+00:14:19.180 --> 00:14:22.760
+aplicações que realmente são de grande porte.
+
+237
+00:14:23.370 --> 00:14:28.850
+Certo? Então nós temos uma complexidade adicional que vai ser a complexidade de, por exemplo,
+
+238
+00:14:28.930 --> 00:14:33.070
+manter o nosso banco de dados aqui de escrita atualizado.
+
+239
+00:14:33.210 --> 00:14:36.830
+É preciso que o que acontece no meu write model,
+
+240
+00:14:37.010 --> 00:14:38.030
+no meu command model,
+
+241
+00:14:38.170 --> 00:14:41.350
+ele seja refletido no meu query model e
+
+242
+00:14:41.350 --> 00:14:46.190
+geralmente essa atualização vai acontecer de forma assíncrona e,
+
+243
+00:14:46.210 --> 00:14:49.130
+portanto, nós teremos uma consistência eventual.
+
+244
+00:14:49.790 --> 00:14:51.890
+Geralmente, tá? Nem sempre esse vai ser o caso,
+
+245
+00:14:51.930 --> 00:14:56.590
+nós falaremos sobre isso, mas vamos precisar de lidar com essa complexidade.
+
+246
+00:14:57.270 --> 00:15:00.750
+Então, agora só para nós termos uma visão mais de alto nível,
+
+247
+00:15:00.910 --> 00:15:02.590
+nós temos o seguinte fluxo.
+
+248
+00:15:02.710 --> 00:15:04.910
+Aqui do lado direito nós temos o usuário que faz
+
+249
+00:15:04.910 --> 00:15:08.810
+alguma alteração na nossa aplicação através da UI.
+
+250
+00:15:09.330 --> 00:15:14.470
+A nossa UI, a nossa interface, ela envia um comando,
+
+251
+00:15:14.470 --> 00:15:19.370
+Então agora nós diferenciamos os nossos inputs em comandos,
+
+252
+00:15:20.310 --> 00:15:24.270
+Aqui nesse caso nós estamos enviando um comando que representa uma ação,
+
+253
+00:15:24.270 --> 00:15:30.090
+uma intenção de negócio para que haja uma alteração de estado no nosso domínio.
+
+254
+00:15:30.430 --> 00:15:34.050
+Esse comando é recebido pelo nosso right side,
+
+255
+00:15:34.190 --> 00:15:36.630
+ou seja, o lado de leitura, o nosso command model.
+
+256
+00:15:36.950 --> 00:15:40.210
+Então nós vamos ter aqui um handler que vai manipular
+
+257
+00:15:40.210 --> 00:15:43.510
+este comando e vai atualizar o nosso data store,
+
+258
+00:15:43.690 --> 00:15:44.730
+o nosso banco de dados.
+
+259
+00:15:45.130 --> 00:15:49.140
+Agora é importante notar que... o nosso banco de dados de leitura,
+
+260
+00:15:49.200 --> 00:15:50.940
+ele precisa ser atualizado. E,
+
+261
+00:15:50.960 --> 00:15:54.480
+geralmente, isso se dá através de eventos. Então,
+
+262
+00:15:54.620 --> 00:15:58.300
+é aqui que entram os domain events,
+
+263
+00:15:58.600 --> 00:16:01.140
+os eventos de domínio sobre os quais nós já falamos,
+
+264
+00:16:01.160 --> 00:16:03.940
+que são agora essenciais aqui quando nós falamos em CQRS.
+
+265
+00:16:04.400 --> 00:16:08.660
+Agora, qualquer alteração de estado precisa gerar um evento
+
+266
+00:16:08.660 --> 00:16:11.020
+para que o nosso Read Data Store,
+
+267
+00:16:11.580 --> 00:16:14.560
+o nosso banco de dados de leitura, seja atualizado.
+
+268
+00:16:15.130 --> 00:16:17.830
+Senão, não tem como nós mantermos as informações atualizadas.
+
+269
+00:16:17.850 --> 00:16:20.730
+Então, geralmente, quando há essa alteração de estado,
+
+270
+00:16:20.730 --> 00:16:23.790
+o nosso domínio emite um evento com todas
+
+271
+00:16:23.790 --> 00:16:27.320
+as informações necessárias para aquele evento,
+
+272
+00:16:27.440 --> 00:16:31.580
+necessárias ali, que foram alteradas naquele comando,
+
+273
+00:16:31.580 --> 00:16:35.800
+emite essa mensagem e nós vamos ter aqui eventualmente
+
+274
+00:16:35.800 --> 00:16:38.000
+o nosso banco de dados de leitura atualizado.
+
+275
+00:16:38.340 --> 00:16:40.180
+Dessa forma, nós temos aqui...
+
+276
+00:16:40.680 --> 00:16:44.300
+um modelo otimizado para leitura que é utilizado quando
+
+277
+00:16:44.300 --> 00:16:47.300
+o usuário precisa visualizar uma determinada informação,
+
+278
+00:16:47.520 --> 00:16:52.980
+fazer uma determinada consulta. E basicamente é isso, CQRS.
+

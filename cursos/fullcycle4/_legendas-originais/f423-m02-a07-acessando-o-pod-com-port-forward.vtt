@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:04.900
+E agora, como que eu posso acessar o nosso Nginx aqui, a nossa aplicação?
+
+2
+00:00:05.040 --> 00:00:06.500
+No caso, eu estou pegando o Nginx,
+
+3
+00:00:06.540 --> 00:00:09.040
+mas poderia ser uma aplicação sua, rodando ali dentro de um container.
+
+4
+00:00:09.620 --> 00:00:11.060
+Como que eu posso acessar ela?
+
+5
+00:00:11.580 --> 00:00:15.640
+Uma das formas, eu vou fazer um port forward e acessar esse carinha aqui.
+
+6
+00:00:15.860 --> 00:00:17.100
+É uma das formas,
+
+7
+00:00:17.140 --> 00:00:20.160
+não é a forma correta, mas eu vou mostrar aqui só para você entender o problema.
+
+8
+00:00:20.700 --> 00:00:27.590
+Então, eu vou fazer aqui um kubectl, vou fazer um port forward, port forward,
+
+9
+00:00:28.140 --> 00:00:29.180
+e
+
+10
+00:00:30.740 --> 00:00:33.570
+aqui... Eu passo o que eu quero usar, um port forward,
+
+11
+00:00:33.750 --> 00:00:36.250
+no caso, vai ser um pod. Então, você coloca especificamente um pod.
+
+12
+00:00:36.450 --> 00:00:39.490
+E eu pego aqui o nome do nosso pod. Então, eu pego aqui esse pod aqui, ó.
+
+13
+00:00:40.170 --> 00:00:42.310
+E eu vou usar um port forward dele. Ou seja,
+
+14
+00:00:42.370 --> 00:00:46.690
+a gente sabe que esse pod, ele está expondo a porta 80. Então aqui, ó, está até especificado aqui.
+
+15
+00:00:46.930 --> 00:00:49.910
+E ele tem uma aplicação rodando dentro dele que expõe a porta 80.
+
+16
+00:00:50.110 --> 00:00:51.250
+Roda justamente na porta 80.
+
+17
+00:00:52.130 --> 00:00:55.160
+Então, eu vou acessar aqui através da porta 8080.
+
+18
+00:00:56.780 --> 00:01:03.430
+Escutando a porta 80. Se ele estiver rodando na porta 91, eu vou colocar 91. No caso, 80. Isso aqui.
+
+19
+00:01:04.050 --> 00:01:07.470
+Escrevi port forward errado. Port forward.
+
+20
+00:01:11.880 --> 00:01:16.140
+Agora sim. Se eu acesso agora localhost 8080. Aqui.
+
+21
+00:01:19.680 --> 00:01:21.800
+Localhost 8080.
+
+22
+00:01:23.040 --> 00:01:27.260
+Ctrl Shift R. Aqui. Está aqui o meu Nginx rodando bonitão. Beleza?
+
+23
+00:01:27.990 --> 00:01:30.550
+Ele é porque eu tinha um cache de outra aplicação que eu rodo ali.
+
+24
+00:01:30.570 --> 00:01:31.990
+Um PWA que ele guarda muito cache.
+
+25
+00:01:32.150 --> 00:01:34.730
+Mas enfim. Veja que eu estou acessando aquele pod.
+
+26
+00:01:34.830 --> 00:01:36.330
+Qual que é o problema aqui nesse caso?
+
+27
+00:01:38.220 --> 00:01:41.360
+O problema é que, se eu vir aqui agora e matar esse pod,
+
+28
+00:01:41.520 --> 00:01:44.620
+deixa eu ver aqui, kubectl, delete pod,
+
+29
+00:01:44.720 --> 00:01:47.200
+a gente sabe que o Kubernetes vai criar um novo pod aqui,
+
+30
+00:01:47.360 --> 00:01:51.790
+mas se eu vir aqui e deletar esse pod, a minha aplicação cai.
+
+31
+00:01:52.870 --> 00:01:54.610
+Ela deletou, se
+
+32
+00:01:55.610 --> 00:01:59.490
+eu vir aqui, veja que já não está respondendo mais, veja que parou de responder.
+
+33
+00:02:00.810 --> 00:02:03.190
+Inclusive aqui até matou a exposição dessa porta.
+
+34
+00:02:03.550 --> 00:02:06.770
+Então, perceba que não é uma forma legal.
+
+35
+00:02:07.030 --> 00:02:10.800
+Como que é a forma correta? É criando um Service.
+
+36
+00:02:11.840 --> 00:02:13.860
+Por quê? Eu posso vir aqui, ó.
+
+37
+00:02:14.220 --> 00:02:16.360
+Deixa eu declarar aqui como a gente tem hoje na estrutura.
+
+38
+00:02:16.480 --> 00:02:18.580
+A gente tem o nosso pod.
+
+39
+00:02:22.310 --> 00:02:27.050
+Pod com endpoints na porta 80. Lembrando que eu podia ter mais de uma porta.
+
+40
+00:02:28.110 --> 00:02:34.500
+E a gente tem quatro. Tenho quatro. Beleza.
+
+41
+00:02:35.160 --> 00:02:39.320
+O ponto é, se eu fiz um port forward diretamente de um pod aqui qualquer,
+
+42
+00:02:39.600 --> 00:02:43.240
+esse pode consultar uma porta 80 dele, só para eu conseguir acessar esse cara.
+
+43
+00:02:43.900 --> 00:02:46.780
+Eu só fiz esse port forward porque eu não tenho o IP dele aqui.
+
+44
+00:02:46.860 --> 00:02:50.060
+Eu até tenho o IP dele, mas eu não tenho como acessá-lo.
+
+45
+00:02:51.300 --> 00:02:55.100
+Enfim, aí, se esse pod aqui morre, eu simplesmente não tenho acesso.
+
+46
+00:02:55.160 --> 00:02:58.220
+Mas perceba que eu tenho essa cópia da aplicação rodando em outros três pods.
+
+47
+00:02:58.540 --> 00:03:02.140
+E o próprio Kubernetes garante que outro pod vai ser criado quando esse aqui morrer.
+
+48
+00:03:02.870 --> 00:03:05.530
+Então, qual que é o grande ponto, qual que é o grande problema aqui?
+
+49
+00:03:07.140 --> 00:03:09.880
+É acessar diretamente um pod. Então, para isso, o que a gente faz?
+
+50
+00:03:10.100 --> 00:03:11.620
+Aí eu venho aqui, eu crio um Service.
+
+51
+00:03:12.290 --> 00:03:13.550
+Vou criar aqui um service.
+
+52
+00:03:16.920 --> 00:03:20.860
+E esse cara, ele pode ser do tipo load balancer ou
+
+53
+00:03:23.650 --> 00:03:24.950
+um Cluster IP.
+
+54
+00:03:25.530 --> 00:03:28.590
+Eu já especifico um pouco sobre o que é isso. O load balancer,
+
+55
+00:03:28.650 --> 00:03:33.550
+ele cria um IP público, onde eu consigo acessá-lo pela internet.
+
+56
+00:03:34.090 --> 00:03:37.970
+E um Cluster IP, ele é interno. Para o nosso caso, que é uma aplicação local,
+
+57
+00:03:38.170 --> 00:03:40.210
+tanto faz se ele é um Cluster IP ou load balancer,
+
+58
+00:03:40.210 --> 00:03:41.810
+porque ele não vai conseguir criar um IP público
+
+59
+00:03:41.810 --> 00:03:43.270
+que eu consiga acessar de qualquer lugar.
+
+60
+00:03:43.810 --> 00:03:45.970
+Então, para me acessar aqui, eu preciso fazer algumas estratégias.
+
+61
+00:03:45.990 --> 00:03:48.060
+Mas o ponto é... Se você criou, por exemplo,
+
+62
+00:03:48.080 --> 00:03:49.300
+no GKE, no EKS,
+
+63
+00:03:49.580 --> 00:03:55.620
+ele vai criar um IP público ali na tua cloud e você consegue acessar através dele.
+
+64
+00:03:56.080 --> 00:03:58.000
+E, uma vez que eu fiz isso,
+
+65
+00:03:58.180 --> 00:04:02.800
+ele vai fazer o roteamento automático para esses carinhas aqui.
+
+66
+00:04:03.220 --> 00:04:05.340
+Ele vai rotear para você. Ele
+
+67
+00:04:12.180 --> 00:04:14.990
+roteia o tráfego para cá.
+
+68
+00:04:22.680 --> 00:04:26.820
+Então, se eventualmente um pod aqui cair, ele vai conseguir... Então,
+
+69
+00:04:26.900 --> 00:04:30.540
+por exemplo, se esse pod aqui, esse aqui, por qualquer motivo,
+
+70
+00:04:31.290 --> 00:04:33.790
+ele caiu, até subir um outro pod,
+
+71
+00:04:33.890 --> 00:04:35.990
+no caso aqui está bem rápido porque é um pod simples,
+
+72
+00:04:36.310 --> 00:04:42.160
+mas até subir um novo pod, ele direciona o tráfego para os outros. Então, se eu tinha tráfego para cá,
+
+73
+00:04:42.340 --> 00:04:44.400
+ele verifica, esse pod aqui não está disponível mais,
+
+74
+00:04:44.520 --> 00:04:47.220
+então eu vou mandar o tráfego para os outros até o novo ficar disponível.
+
+75
+00:04:47.600 --> 00:04:51.440
+Então, o service serve justamente para resolver este caso aqui.
+
+76
+00:04:51.860 --> 00:04:53.740
+E como que um service funciona?
+
+77
+00:04:55.090 --> 00:04:57.930
+Eu vou deixar para mostrar isso na nossa próxima aula, parece que não vai ficar tão longa.
+

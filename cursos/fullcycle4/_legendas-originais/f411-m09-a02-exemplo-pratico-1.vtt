@@ -1,0 +1,1130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.220
+Para a gente criar aqui o nosso teste de concorrência, eu fiz alguns ajustes na aplicação.
+
+2
+00:00:04.780 --> 00:00:09.060
+Agora nós vamos fazer a validação do estoque quando nós formos criar o nosso pedido.
+
+3
+00:00:09.420 --> 00:00:12.280
+Exatamente aquele cenário que eu mostrei para vocês na aula anterior, tá?
+
+4
+00:00:12.700 --> 00:00:14.360
+Que está sujeita a Race Condition.
+
+5
+00:00:14.940 --> 00:00:17.240
+Então vamos lá, aqui no nosso UseCase, em Create Order,
+
+6
+00:00:17.760 --> 00:00:21.800
+nós agora vamos receber uma instância do repositório que representa o nosso estoque.
+
+7
+00:00:28.080 --> 00:00:34.860
+Se nós observarmos aqui essa interface, nós temos um método que retorna a lista de produtos no nosso estoque, dados aqui os product names, ou seja, nós fazemos uma consulta por nome do produto.
+
+8
+00:00:35.260 --> 00:00:42.720
+Isso porque nós não estamos recebendo o ID do produto no nosso pedido. O certo seria nós fazermos a consulta pelo ID dos produtos,
+
+9
+00:00:45.480 --> 00:00:45.960
+porém para simplificar, não ter que alterar a aplicação,
+
+10
+00:00:48.660 --> 00:00:49.240
+eu estou considerando aqui que nós temos somente o nome dos produtos.
+
+11
+00:00:55.300 --> 00:00:55.880
+Essa classe que ela é retornada é uma classe de domínio, mas ela é bem simples, nós temos somente o nome do produto e a quantidade.
+
+12
+00:01:00.180 --> 00:01:07.240
+Aqui eu valido que o nome do produto não pode ser um espaço vazio, não pode ser nulo. Eu valido também se a quantidade é positiva ou não, se ela for negativa, nós temos uma exceção,
+
+13
+00:01:07.340 --> 00:01:13.060
+se ela for zero, não há nenhum problema, mas se for negativa, nós não permitimos a instanciação dessa classe.
+
+14
+00:01:13.580 --> 00:01:19.860
+E nós temos um método que faz atualização, eu verifico que se a nova quantidade é diferente de um valor negativo,
+
+15
+00:01:19.960 --> 00:01:21.720
+se for diferente, eu atualizo.
+
+16
+00:01:22.360 --> 00:01:28.000
+Então, beleza, uma classe bem simples, agora voltando aqui no nosso repositório, na verdade, na interface do repositório,
+
+17
+00:01:28.680 --> 00:01:32.100
+nós temos um método também que faz a atualização do repositório.
+
+18
+00:01:32.460 --> 00:01:36.800
+Então, nós passamos aqui uma collection que representa o nosso repositório.
+
+19
+00:01:36.900 --> 00:01:39.320
+Vamos dar uma olhada aqui na implementação desses dois métodos.
+
+20
+00:01:40.500 --> 00:01:42.960
+Nós temos aqui uma query, que não tem nenhum segredo,
+
+21
+00:01:43.040 --> 00:01:45.540
+nós vamos ter aqui a coluna Product Name e Quantity,
+
+22
+00:01:45.660 --> 00:01:52.720
+esse Product Name aqui vai ser a chave da nossa tabela novamente, claro que não é o ideal, é só para nós exemplificarmos.
+
+23
+00:01:53.260 --> 00:02:00.040
+Nós fazemos então a consulta na tabela Inventory e nós fazemos esse where aqui passando os nossos Product Names.
+
+24
+00:02:00.560 --> 00:02:07.560
+Para o update também nós não temos nenhum segredo, nós fazemos aqui o o update do quantity dados os nomes aqui dos produtos que nós passamos
+
+25
+00:02:07.560 --> 00:02:10.640
+então beleza, vamos voltar agora aqui no nosso use case
+
+26
+00:02:10.640 --> 00:02:12.700
+nós já vimos os dois métodos implementados
+
+27
+00:02:12.700 --> 00:02:15.080
+e agora nós temos aqui uma verificação
+
+28
+00:02:15.080 --> 00:02:16.320
+um método adicional
+
+29
+00:02:16.320 --> 00:02:19.880
+que faz a consulta primeiro dos itens
+
+30
+00:02:19.880 --> 00:02:21.200
+lá no nosso estoque
+
+31
+00:02:21.200 --> 00:02:24.800
+então ele projeta aqui todos os itens do nosso pedido
+
+32
+00:02:24.800 --> 00:02:25.260
+ele remove os duplicados ele passa aqui esses nomes, lá no nosso estoque, então ele projeta aqui todos os itens do nosso pedido,
+
+33
+00:02:29.700 --> 00:02:34.540
+ele remove os duplicados, ele passa aqui esses nomes, esses product names para o nosso repositório, transforma num dicionário, num hash map
+
+34
+00:02:34.540 --> 00:02:38.880
+e depois nós fazemos uma interação em todos os itens do pedido.
+
+35
+00:02:38.880 --> 00:02:43.880
+Nós verificamos se esse item não existe no nosso estoque,
+
+36
+00:02:44.580 --> 00:02:45.900
+nós então lançamos uma exceção.
+
+37
+00:02:46.620 --> 00:02:49.960
+Se a quantidade não é suficiente, nós lançamos também uma exceção.
+
+38
+00:02:50.400 --> 00:02:58.020
+Caso contrário, nós fazemos a atualização da quantidade de itens para esse produto específico.
+
+39
+00:02:58.120 --> 00:03:00.260
+Chamando o update da classe que nós já vimos.
+
+40
+00:03:00.380 --> 00:03:01.140
+Esse update aqui.
+
+41
+00:03:01.920 --> 00:03:04.820
+E no final, nós retornamos esses itens atualizados.
+
+42
+00:03:06.940 --> 00:03:15.540
+Depois disso, nós vamos vamos criar aqui o nosso order, nós vamos adicionar aqui o nosso order no repositório e fazemos a atualização
+
+43
+00:03:15.540 --> 00:03:22.460
+do nosso inventário, a atualização do estoque, beleza? Por fim, nós fazemos o commit. Então, se nós temos aqui
+
+44
+00:03:22.460 --> 00:03:26.540
+algum item que ele não está no nosso estoque ou então
+
+45
+00:03:26.540 --> 00:03:31.520
+que não possui a quantidade suficiente nós vamos ter uma exceção e o pedido não deve ser criado
+
+46
+00:03:31.520 --> 00:03:36.620
+parente mentira um problema né aparentemente nós desenvolvemos aqui certinho nós podemos executar
+
+47
+00:03:36.620 --> 00:03:41.060
+os nossos testes para verificar se tudo está funcionando mas é claro que os testes precisam
+
+48
+00:03:41.060 --> 00:03:50.380
+ser alterados né eu já fiz essa alteração então vamos dar uma olhada aqui nas alterações nos testes primeiro vamos olhar aqui o teste unitário deixa eu verificar se está
+
+49
+00:03:50.380 --> 00:03:56.680
+aqui é o teste unitário beleza esse aqui é o teste unitário aqui eu faço o seguinte no cenário de
+
+50
+00:03:56.680 --> 00:04:06.040
+sucesso eu eu faço um ok do nosso repositório de estoque tá Então quando nós fizermos a consulta aqui pelo getByProductNames, eu vou
+
+51
+00:04:06.040 --> 00:04:08.140
+retornar aqui o estoque que eu já havia
+
+52
+00:04:08.140 --> 00:04:10.120
+criado previamente. E esse
+
+53
+00:04:10.120 --> 00:04:12.200
+estoque que eu estou criando aqui mocado,
+
+54
+00:04:12.600 --> 00:04:14.180
+ele possui exatamente a quantidade
+
+55
+00:04:14.180 --> 00:04:16.280
+que eu preciso. Então eu pego
+
+56
+00:04:16.280 --> 00:04:18.420
+aqui o meu pedido, eu faço
+
+57
+00:04:18.420 --> 00:04:20.240
+agrupamento por nome, então
+
+58
+00:04:20.240 --> 00:04:22.580
+eu crio instâncias de ProductInventory
+
+59
+00:04:22.580 --> 00:04:27.040
+pra cada um daqueles itens de pedido, passando a quantidade esperada.
+
+60
+00:04:27.720 --> 00:04:35.740
+Dessa forma eu garanto que não haverá nenhum item que não está presente no nosso estoque ou que não possua uma quantidade insuficiente.
+
+61
+00:04:35.740 --> 00:04:46.120
+E depois no final da execução também, todos os meus itens no estoque estarão zerados, porque eu peguei justamente a quantidade aqui que está no pedido, certo?
+
+62
+00:04:46.920 --> 00:04:48.280
+Bom, nós podemos executar, nós veremos
+
+63
+00:04:48.280 --> 00:04:49.820
+que vai funcionar, mas antes disso,
+
+64
+00:04:50.180 --> 00:04:52.180
+eu vou mostrar também as alterações que eu fiz
+
+65
+00:04:52.180 --> 00:04:54.260
+primeiro na nossa fixture, tá,
+
+66
+00:04:54.280 --> 00:04:55.260
+essa daqui é a fixture
+
+67
+00:04:55.260 --> 00:04:57.900
+dos nossos testes unitários, onde eu simplesmente
+
+68
+00:04:57.900 --> 00:05:00.100
+crio um mock do nosso repositório,
+
+69
+00:05:00.240 --> 00:05:05.760
+do novo repositório e passo aqui para a instância de use case. Nada demais. Agora no nosso
+
+70
+00:05:05.760 --> 00:05:11.220
+teste de integração, as alterações aqui que eu fiz foram as seguintes. Eu faço basicamente a mesma
+
+71
+00:05:11.220 --> 00:05:20.060
+coisa, tá? Eu crio aqui um estoque, um bocado, onde eu crio instâncias de Product Inventory de acordo
+
+72
+00:05:20.060 --> 00:05:46.560
+com a quantidade de itens no meu pedido e faço a inserção no banco de dados. Observe que agora eu tenho um método insert aqui que insere o meu estoque. Então insert into inventory, product name e quantity. Beleza. Eu faço isso dessa forma, o meu estoque possui exatamente a quantidade que eu preciso, nem mais e nem menos. Eu chamo o meu execute async do use case e ao final eu verifico se os itens do meu estoque foram atualizados.
+
+73
+00:05:46.900 --> 00:05:55.500
+Observe que eu faço uma query aqui na tabela de estoque, então eu verifico que a quantidade é exatamente igual à quantidade de itens no meu pedido.
+
+74
+00:05:56.060 --> 00:06:03.800
+E além disso eu verifico que todos os itens do estoque estão com o valor zerado, porque eu tinha exatamente aquilo que eu precisava para o meu pedido.
+
+75
+00:06:09.780 --> 00:06:09.860
+Agora nós vamos executar os testes para verificar se até agora a lógica da nossa aplicação está correta.
+
+76
+00:06:16.580 --> 00:06:17.720
+Então eu farei a execução de todos os testes, inclusive dos testes unitários, para nós verificarmos se tudo está funcionando.
+
+77
+00:06:22.500 --> 00:06:26.000
+Observe aqui que os testes foram executados com sucesso, então a lógica da aplicação está ok. Porém, o que acontece quando nós temos várias requisições simultâneas,
+
+78
+00:06:26.620 --> 00:06:28.080
+requisições em paralelo?
+
+79
+00:06:28.440 --> 00:06:29.760
+Será que nós podemos ter algum problema?
+
+80
+00:06:30.380 --> 00:06:32.520
+Para isso, nós precisamos fazer uma simulação.
+
+81
+00:06:33.200 --> 00:06:36.180
+Nós iremos simular aqui nos nossos testes de integração.
+
+82
+00:06:36.940 --> 00:06:40.720
+Porém, poderia ser também nos nossos testes unitários.
+
+83
+00:06:41.500 --> 00:06:43.480
+Porém, nesse caso não faz tanto sentido,
+
+84
+00:06:43.600 --> 00:06:45.760
+porque nós estamos mocando o nosso banco de dados,
+
+85
+00:06:45.840 --> 00:06:50.040
+fazendo mock ali do nosso repositório, então nós não vamos ter aquilo que nós precisamos.
+
+86
+00:06:50.660 --> 00:06:55.160
+Para esse caso aqui nós vamos utilizar os testes de integração, então vamos abrir aqui o CreateOrderTest,
+
+87
+00:06:55.600 --> 00:07:00.200
+para isso eu já fiz alguns ajustes aqui que vão ser essenciais na nossa fixture,
+
+88
+00:07:00.340 --> 00:07:04.980
+nós vamos precisar aqui desses métodos que eu criei na fixture, então vamos dar uma olhada nesses métodos.
+
+89
+00:07:03.400 --> 00:07:03.500
+Nós vamos precisar aqui desses métodos que eu criei na fixture.
+
+90
+00:07:05.000 --> 00:07:05.940
+Então vamos dar uma olhada nesses métodos.
+
+91
+00:07:10.500 --> 00:07:10.620
+Nós agora estamos fazendo o seguinte, eu deixei aqui a nossa conexão privada,
+
+92
+00:07:13.980 --> 00:07:14.040
+a conexão que eu criava aqui dentro da nossa fixture, agora ela é privada,
+
+93
+00:07:16.600 --> 00:07:17.460
+porque nós vamos utilizar ela somente dentro dessa classe.
+
+94
+00:07:28.080 --> 00:07:28.820
+Então beleza, quando nós criamos aqui essa instância, nós criamos uma nova conexão e criamos as tabelas necessárias. Inclusive aqui eu estou criando a tabela de estoque.
+
+95
+00:07:31.900 --> 00:07:32.120
+Então observe aqui que o product name é a nossa chave primária, beleza?
+
+96
+00:07:34.740 --> 00:07:35.340
+A quantidade é um inteiro que também não pode ser nulo.
+
+97
+00:07:37.500 --> 00:07:41.520
+Eu criei um método público createConnection, porque nós vamos precisar disso lá na nossa classe de testes, beleza?
+
+98
+00:07:45.000 --> 00:07:48.060
+E eu criei aqui também esse método que faz a inserção do nosso estoque
+
+99
+00:07:48.060 --> 00:07:49.360
+aqui no banco de dados, tá?
+
+100
+00:07:50.000 --> 00:07:51.900
+E agora eu tenho um novo método,
+
+101
+00:07:52.080 --> 00:07:53.660
+eu tenho o método getUseCase
+
+102
+00:07:53.660 --> 00:07:55.820
+que recebe uma instância de
+
+103
+00:07:55.820 --> 00:07:57.720
+conexão, então faz a
+
+104
+00:07:57.720 --> 00:08:00.120
+instanciação dos repositórios, do unitOfWork
+
+105
+00:08:00.120 --> 00:08:01.820
+e instancia também o nosso useCase.
+
+106
+00:08:02.300 --> 00:08:03.720
+Aquele método anterior que nós
+
+107
+00:08:03.720 --> 00:08:06.800
+tínhamos, agora ele simplesmente chama o get use case
+
+108
+00:08:06.800 --> 00:08:08.800
+passando essa conexão default.
+
+109
+00:08:09.360 --> 00:08:10.520
+Então tudo que estava funcionando,
+
+110
+00:08:10.580 --> 00:08:12.220
+os testes que já funcionavam antes,
+
+111
+00:08:12.700 --> 00:08:14.660
+vão continuar funcionando como vocês viram aqui
+
+112
+00:08:14.660 --> 00:08:15.940
+após a execução.
+
+113
+00:08:16.140 --> 00:08:17.220
+Eles funcionam sem nenhum problema.
+
+114
+00:08:17.920 --> 00:08:20.820
+A questão é que para o nosso teste de concorrência
+
+115
+00:08:20.820 --> 00:08:24.080
+nós vamos precisar de executar o nosso use case
+
+116
+00:08:24.080 --> 00:08:25.120
+de forma paralela.
+
+117
+00:08:26.060 --> 00:08:27.980
+E para isso, nós não podemos reutilizar
+
+118
+00:08:27.980 --> 00:08:29.800
+a mesma instância, a mesma conexão,
+
+119
+00:08:29.900 --> 00:08:32.060
+porque esse DB connection, ele não é
+
+120
+00:08:32.060 --> 00:08:34.040
+thread safe. Ele não pode
+
+121
+00:08:34.040 --> 00:08:36.200
+ser compartilhado entre múltiplas
+
+122
+00:08:36.200 --> 00:08:38.180
+threads. Nós precisamos de uma instância
+
+123
+00:08:38.180 --> 00:08:39.700
+para cada uma das
+
+124
+00:08:39.700 --> 00:08:42.060
+execuções que nós faremos.
+
+125
+00:08:42.400 --> 00:08:45.460
+Certo? Então é por isso que eu tenho este novo método.
+
+126
+00:08:49.580 --> 00:08:50.480
+Então cada uma das nossas execuções, cada uma das nossas iterações,
+
+127
+00:08:52.980 --> 00:08:53.140
+será responsável por criar uma nova conexão,
+
+128
+00:08:55.980 --> 00:08:56.720
+por isso que eu criei esse método aqui, CreateConnection.
+
+129
+00:09:01.820 --> 00:09:05.940
+Então essa iteração vai passar a conexão para dentro desse método GetUseCase e enviar uma nova instância de useCase. Dessa forma, nós garantimos que não
+
+130
+00:09:05.940 --> 00:09:07.960
+existem conexões compartilhadas.
+
+131
+00:09:08.560 --> 00:09:08.860
+Certo?
+
+132
+00:09:09.680 --> 00:09:11.880
+Deixa eu verificar aqui se eu fiz mais alguns ajustes.
+
+133
+00:09:11.960 --> 00:09:13.480
+Beleza, eu fiz a query para nós
+
+134
+00:09:13.480 --> 00:09:15.720
+obtermos aqui os itens que estão no nosso
+
+135
+00:09:15.720 --> 00:09:17.320
+estoque e ao final
+
+136
+00:09:17.320 --> 00:09:19.820
+nós temos somente a refatoração aqui
+
+137
+00:09:19.820 --> 00:09:21.780
+da nossa instância
+
+138
+00:09:21.780 --> 00:09:24.100
+de DBConnection e nada mais de novo.
+
+139
+00:09:22.720 --> 00:09:23.100
+da nossa instância de DB Connection.
+
+140
+00:09:24.060 --> 00:09:24.500
+E nada mais de novo.
+
+141
+00:09:26.180 --> 00:09:26.280
+Então, nós já temos aqui o nosso setup pronto,
+
+142
+00:09:28.280 --> 00:09:30.480
+nós vamos voltar até a nossa classe de testes e nós podemos utilizar como base
+
+143
+00:09:30.480 --> 00:09:32.860
+esse mesmo cenário de sucesso, tá?
+
+144
+00:09:32.860 --> 00:09:35.640
+Que é a criação de um pedido e a verificação
+
+145
+00:09:35.640 --> 00:09:36.780
+se o retorno está correto,
+
+146
+00:09:36.860 --> 00:09:38.340
+a verificação dos itens inseridos.
+
+147
+00:09:38.800 --> 00:09:40.980
+Então, nós não teremos aqui grandes diferenças
+
+148
+00:09:40.980 --> 00:09:42.180
+nessa lógica.
+
+149
+00:09:45.180 --> 00:09:45.820
+Eu vou copiar aqui este método, beleza?
+
+150
+00:09:50.100 --> 00:09:52.800
+Observe que eu não estou criando um outro projeto para nós termos os testes de concorrência em um projeto à parte, não há necessidade disso, tá?
+
+151
+00:09:53.160 --> 00:09:57.540
+Nesse caso, os nossos testes de concorrência continuam sendo testes de integração,
+
+152
+00:09:58.040 --> 00:09:59.980
+então nós podemos utilizar aqui a mesma classe.
+
+153
+00:10:00.760 --> 00:10:07.600
+Agora nós teremos aqui create, vamos dizer aqui, deixa eu pegar o nome que eu já havia preparado
+
+154
+00:10:07.600 --> 00:10:09.340
+Para facilitar, tá?
+
+155
+00:10:09.920 --> 00:10:10.960
+Então o nome é o seguinte
+
+156
+00:10:10.960 --> 00:10:14.620
+Create orders enquanto o estoque está disponível
+
+157
+00:10:14.620 --> 00:10:16.100
+Bom, vamos lá
+
+158
+00:10:16.100 --> 00:10:18.220
+Nós teremos aqui duas constantes
+
+159
+00:10:18.220 --> 00:10:19.480
+Que são as seguintes
+
+160
+00:10:19.480 --> 00:10:21.620
+Primeiro nós teremos aqui
+
+161
+00:10:21.620 --> 00:10:23.820
+A quantidade esperada de pedidos
+
+162
+00:10:23.820 --> 00:10:27.320
+Que eu coloquei como 10 Poderia ser um outro valor qualquer E a quantidade esperada de pedidos, que eu coloquei como 10, poderia ser um outro valor qualquer,
+
+163
+00:10:27.860 --> 00:10:31.220
+e a quantidade esperada de requests que eu vou colocar aqui como 100.
+
+164
+00:10:31.580 --> 00:10:36.040
+Ou seja, nós faremos 100 requests de forma paralela,
+
+165
+00:10:36.300 --> 00:10:41.400
+não exatamente paralela, mas com maior grau de paralelismo que nós conseguirmos,
+
+166
+00:10:42.020 --> 00:10:47.640
+mas nós esperamos que somente 10 desses pedidos sejam concluídos com sucesso, certo?
+
+167
+00:10:47.760 --> 00:10:54.320
+Então, 100 pedidos sendo executados ali basicamente de forma paralela, porém somente 10 deles podem ser concluídos.
+
+168
+00:10:54.700 --> 00:10:59.620
+Isso porque no nosso estoque nós vamos ter itens suficientes somente para esses 10 pedidos.
+
+169
+00:11:00.440 --> 00:11:11.960
+Bom, para a gente fazer isso funcionar, nós precisamos aqui ajustar o nosso inventário, né? O nosso estoque agora para multiplicar a quantidade por expected orders count.
+
+170
+00:11:12.480 --> 00:11:18.720
+Ou seja, agora nós podemos concluir com sucesso 10 desses pedidos que nós criamos aqui.
+
+171
+00:11:19.400 --> 00:11:20.000
+Simples assim.
+
+172
+00:11:20.440 --> 00:11:22.220
+Nós fazemos a inserção aqui, beleza?
+
+173
+00:11:22.780 --> 00:11:26.580
+Porém, agora nós não vamos fazer aqui somente um ExecuteAsync.
+
+174
+00:11:26.840 --> 00:11:32.760
+Agora nós vamos criar várias tasks, uma vez que esse ExecuteAsync é um método assíncrono.
+
+175
+00:11:32.860 --> 00:11:41.420
+Nós facilmente conseguimos criar, iniciar essas tasks de forma paralela e depois esperar que todas elas se concluam, tá?
+
+176
+00:11:41.940 --> 00:11:45.020
+Deixa eu mostrar aqui para vocês como nós fazemos essa alteração,
+
+177
+00:11:45.140 --> 00:11:47.940
+que é bem simples nós trabalharmos com isso.
+
+178
+00:11:48.660 --> 00:11:54.180
+Nós vamos aqui criar uma lista de zero até Expected Request Count,
+
+179
+00:11:54.560 --> 00:11:55.280
+que é 100, né?
+
+180
+00:11:55.280 --> 00:11:57.900
+Na verdade ele vai criar de zero até 99,
+
+181
+00:11:58.500 --> 00:12:01.380
+porque esse Expected Request Count é a quantidade de itens,
+
+182
+00:12:01.980 --> 00:12:04.220
+e nós vamos fazer uma projeção desses itens, tá?
+
+183
+00:12:04.220 --> 00:12:08.280
+Seria basicamente um loop aqui, um for each.
+
+184
+00:12:09.040 --> 00:12:10.940
+Nós não nos interessamos aqui pelo índice,
+
+185
+00:12:11.180 --> 00:12:13.920
+então por isso que eu estou colocando aqui esse underline,
+
+186
+00:12:14.000 --> 00:12:16.200
+que simplesmente ignora esse parâmetro.
+
+187
+00:12:17.020 --> 00:12:19.020
+Nós então criamos uma nova conexão,
+
+188
+00:12:19.100 --> 00:12:21.020
+lembra que eu disse que nós precisamos de uma conexão
+
+189
+00:12:21.020 --> 00:12:25.220
+para cada uma das nossas interações, para cada uma das nossas execuções.
+
+190
+00:12:25.860 --> 00:12:30.500
+Nós abrimos a conexão e nós chamamos o getUseCase passando essa conexão.
+
+191
+00:12:30.960 --> 00:12:32.980
+Observe que eu estou utilizando aqui o using,
+
+192
+00:12:33.380 --> 00:12:36.980
+esse using garante que após nós sairmos desse bloco de código aqui,
+
+193
+00:12:37.940 --> 00:12:41.960
+essa connection será fechada.
+
+194
+00:12:41.960 --> 00:12:44.140
+Nós vamos dar o dispose nessa instância.
+
+195
+00:12:45.280 --> 00:12:49.440
+Nós então chamamos aqui o nosso useCase e nós retornamos true.
+
+196
+00:12:49.820 --> 00:12:53.320
+Quando eu retorno true, significa que não houve uma exceção sendo lançada
+
+197
+00:12:53.320 --> 00:12:55.360
+aqui na execução do nosso useCase.
+
+198
+00:12:55.860 --> 00:13:01.100
+Agora, qualquer exceção que acontecer nessa execução, nós vamos retornar falso.
+
+199
+00:13:01.100 --> 00:13:05.380
+Então nós temos aqui uma lista de tasks, uma collection de tasks,
+
+200
+00:13:05.640 --> 00:13:08.100
+que vai retornar true ou false.
+
+201
+00:13:08.540 --> 00:13:09.340
+Se retornar false,
+
+202
+00:13:09.460 --> 00:13:11.560
+significa que houve uma falha na execução.
+
+203
+00:13:12.360 --> 00:13:14.060
+Agora nós vamos precisar aguardar
+
+204
+00:13:14.060 --> 00:13:16.440
+que essas tasks sejam executadas com sucesso, tá?
+
+205
+00:13:16.980 --> 00:13:18.820
+Porque quando nós fazemos esse select aqui,
+
+206
+00:13:18.900 --> 00:13:21.240
+nós estamos somente fazendo o schedule das tasks.
+
+207
+00:13:21.420 --> 00:13:23.080
+Nós estamos, poderíamos dizer,
+
+208
+00:13:23.400 --> 00:13:25.340
+somente iniciando essas tasks.
+
+209
+00:13:26.020 --> 00:13:30.720
+Aí a quantidade de threads em paralelo que serão executadas
+
+210
+00:13:30.720 --> 00:13:33.000
+vai depender da quantidade de recursos que eu tenho na minha máquina.
+
+211
+00:13:33.380 --> 00:13:36.540
+Mas basicamente, simplificando, nós estamos executando
+
+212
+00:13:36.540 --> 00:13:38.620
+todas essas tasks de forma paralela.
+
+213
+00:13:39.200 --> 00:13:41.580
+Quando nós damos aqui um end all, nós estamos esperando
+
+214
+00:13:41.580 --> 00:13:44.240
+que todas essas tasks sejam concluídas.
+
+215
+00:13:44.240 --> 00:13:46.020
+E agora nós vamos ter aqui o nosso
+
+216
+00:13:46.020 --> 00:13:47.960
+results. Nós não vamos ter mais
+
+217
+00:13:47.960 --> 00:13:49.980
+essa verificação aqui do output, nós não
+
+218
+00:13:49.980 --> 00:13:52.020
+precisamos verificar isso porque nós já verificamos no outro
+
+219
+00:13:52.020 --> 00:13:53.940
+método. Nós vamos verificar
+
+220
+00:13:53.940 --> 00:13:55.640
+agora se
+
+221
+00:13:55.640 --> 00:13:57.900
+a nossa lista aqui de results tem
+
+222
+00:13:57.900 --> 00:14:00.160
+exatamente 10 itens
+
+223
+00:14:00.160 --> 00:14:01.320
+com o valor de true.
+
+224
+00:14:01.780 --> 00:14:03.800
+Então eu faço um filtro aqui onde o meu
+
+225
+00:14:03.800 --> 00:14:06.500
+result é positivo, ou seja, o meu use case
+
+226
+00:14:06.500 --> 00:14:07.600
+foi executado com sucesso.
+
+227
+00:14:08.300 --> 00:14:10.460
+Então, nós devemos
+
+228
+00:14:10.460 --> 00:14:12.500
+ter exatamente 10 itens
+
+229
+00:14:12.500 --> 00:14:14.100
+aqui que foram executados com sucesso,
+
+230
+00:14:14.240 --> 00:14:15.600
+certo? Que é esse expected
+
+231
+00:14:15.600 --> 00:14:18.360
+order count. Beleza.
+
+232
+00:14:18.920 --> 00:14:20.200
+Agora nós vamos verificar
+
+233
+00:14:20.200 --> 00:14:22.340
+também a quantidade de itens inseridos, a quantidade
+
+234
+00:14:22.340 --> 00:14:24.320
+de pedidos que foram de fato
+
+235
+00:14:24.320 --> 00:14:25.240
+inseridos no banco quantidade de pedidos que foram de fato inseridos
+
+236
+00:14:25.240 --> 00:14:30.860
+no banco de dados, não precisamos novamente verificar aqui se os valores estão corretos,
+
+237
+00:14:30.860 --> 00:14:35.060
+nós já fazemos isso também no nosso caso de teste, aqui nós estamos interessados somente na quantidade,
+
+238
+00:14:35.060 --> 00:14:41.660
+então expected orders count, beleza, deixa eu tirar isso daqui, não precisamos, tá, poderíamos fazer
+
+239
+00:14:41.660 --> 00:14:47.500
+mas não precisamos. E agora nós vamos verificar o nosso inventário ou
+
+240
+00:14:47.500 --> 00:14:52.600
+o nosso estoque então eu verifico aqui na verdade eu faço uma quer né obtendo todos os eventos do
+
+241
+00:14:52.600 --> 00:14:56.980
+estoque e verifico que a quantidade é exatamente a quantidade de itens que eu tenho no meu pedido
+
+242
+00:14:56.980 --> 00:15:03.400
+certo e aqui mais importante de tudo é que a quantidade de cada um desses itens deve ser igual
+
+243
+00:15:03.400 --> 00:15:06.860
+a zero essa daqui a lógica agora nós vamos executar aqui o nosso teste.
+
+244
+00:15:06.960 --> 00:15:08.240
+Deixa eu executar todos os testes.
+
+245
+00:15:08.920 --> 00:15:11.820
+E nós vamos verificar se está funcionando ou não.
+
+246
+00:15:12.360 --> 00:15:15.440
+A execução foi finalizada e observe que o nosso teste falhou.
+
+247
+00:15:16.040 --> 00:15:20.900
+E falhou porque nós esperávamos 10 itens, porém nós encontramos 65 itens.
+
+248
+00:15:27.400 --> 00:15:27.900
+Então ao invés de somente 10 pedidos terem sido concluídos, nós concluímos 65 pedidos.
+
+249
+00:15:31.260 --> 00:15:31.740
+Nós não temos estoque para todos esses pedidos, então nós temos um problema aqui bem grande,
+
+250
+00:15:35.340 --> 00:15:36.020
+justamente pelo cenário de erase condition que eu expliquei para vocês na aula anterior.
+
+251
+00:15:40.240 --> 00:15:40.800
+Então nós precisamos de alguma forma de ajustar, de corrigir esse problema.
+
+252
+00:15:45.880 --> 00:15:50.320
+Agora eu não vou entrar aqui no mérito das das melhores formas tá de prevenir que isso aconteça porém eu vou propor aqui uma solução somente para que a gente consiga executar com
+
+253
+00:15:50.320 --> 00:15:56.980
+sucesso que o nosso teste eu vou navegar até o meu repositório então deixa eu navegar aqui até
+
+254
+00:15:56.980 --> 00:16:06.460
+infraestrutura repositórios inventário repositório e aqui nós iremos colocar somente for update na nossa consulta.
+
+255
+00:16:06.840 --> 00:16:13.860
+Quando nós colocamos aqui for update, nós estamos colocando um lock nos itens retornados por essa consulta.
+
+256
+00:16:14.420 --> 00:16:21.840
+Isso significa que se nós tivermos alguma outra transação que tentar consultar aqui exatamente esses mesmos itens,
+
+257
+00:16:21.980 --> 00:16:25.840
+exatamente esses mesmos registros, essa transação terá que esperar.
+
+258
+00:16:26.320 --> 00:16:30.180
+Terá que esperar até que a primeira transação finalize,
+
+259
+00:16:30.540 --> 00:16:35.840
+então o banco de dados libera essas linhas para serem consultadas, certo?
+
+260
+00:16:36.820 --> 00:16:39.160
+Novamente, pode não ser a melhor abordagem,
+
+261
+00:16:39.240 --> 00:16:42.100
+uma vez que nós podemos aqui ter cenário de deadlock, né,
+
+262
+00:16:42.140 --> 00:16:44.140
+com essa quantidade de locks que nós estamos criando,
+
+263
+00:16:44.140 --> 00:16:45.100
+nós poderíamos pensar
+
+264
+00:16:45.100 --> 00:16:48.080
+no que eles chamam de optimist locking,
+
+265
+00:16:48.300 --> 00:16:49.660
+é uma outra abordagem,
+
+266
+00:16:50.200 --> 00:16:51.780
+porém, para o nosso exemplo aqui, nós vamos
+
+267
+00:16:51.780 --> 00:16:53.780
+utilizar essa abordagem de lock
+
+268
+00:16:53.780 --> 00:16:56.400
+nessas linhas do nosso
+
+269
+00:16:56.400 --> 00:16:58.180
+estoque. Vou salvar
+
+270
+00:16:58.180 --> 00:16:59.880
+e basicamente é isso que eu preciso
+
+271
+00:16:59.880 --> 00:17:01.940
+alterar. Então nós vamos aqui executar
+
+272
+00:17:01.940 --> 00:17:03.340
+novamente os nossos testes
+
+273
+00:17:03.340 --> 00:17:05.960
+e agora sim o nosso teste foi executado
+
+274
+00:17:05.960 --> 00:17:07.820
+sem nenhum problema, tá? Então nós
+
+275
+00:17:07.820 --> 00:17:09.860
+resolvemos o problema aí de múltiplos
+
+276
+00:17:09.860 --> 00:17:11.960
+usuários acessando a nossa aplicação
+
+277
+00:17:11.960 --> 00:17:13.940
+ao mesmo tempo. Agora nós
+
+278
+00:17:13.940 --> 00:17:15.600
+garantimos que a nossa transação
+
+279
+00:17:15.600 --> 00:17:18.100
+ela não vai gerar
+
+280
+00:17:18.100 --> 00:17:19.300
+valores inconsistentes.
+
+281
+00:17:19.800 --> 00:17:21.960
+Espero que você tenha gostado dessa aula, que você tenha aprendido
+
+282
+00:17:21.960 --> 00:17:23.380
+vejo você na nossa próxima aula.
+

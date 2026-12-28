@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:20.890
+Olá pessoal, então agora vamos falar sobre técnicas de otimização para auto-throughput, então basicamente como a gente consegue melhorar o throughput da sua aplicação com algumas otimizações. Então em visão geral, a gente basicamente vai falar de HTTP 2 e 3, secret breaking que a gente viu, connection pooling que a gente já viu também e batch booking para redução de hidden trips.
+
+2
+00:00:20.890 --> 00:00:46.860
+Então, o objetivo aqui é alcançar o máximo throughput com a mínima latência. Então, isso significa que a gente tem um batch com requisições individuais, que a gente já viu a diferença entre elas, onde a gente tem a diferença de você fazer 100 requisições individuais, que você vai ter 100 vezes o overhead, 100 vezes a latência de rede, 100 vezes o processamento de header, versus a gente fazer uma requisição de batch que vai ter 1 de cada. Então, você tem uma redução muito grande de recurso
+
+3
+00:00:46.860 --> 00:01:06.200
+utilizando dessa forma, evitando overhead. Então você teria basicamente um API enviando um batch que manda várias requisições em batch e você receberia aqui uma lista de responsas. Então isso evita de você mandar uma requisição para cada, você envia todas já de uma vez.
+
+4
+00:01:06.200 --> 00:01:22.260
+Geralmente isso pode ser feito também com Book Operation, onde a gente tem a validação inicial que verifica o formato e campo obrigatório. E você faz o processamento em lote, processamento de chunks de 100 a 1.000 eventos. Podem ser mais, podem ser menos, depende do tamanho do evento também.
+
+5
+00:01:22.260 --> 00:01:49.750
+Validação parcial, continuar mesmo com alguns erros, então você consegue fazer com que mesmo dos 100, dos 1000 eventos que você enviou, 2 deram erro, você não faz os 998 voltarem e darem erro também. Você coloca pra apenas esses 2 vierem aqui no campo failure como 2, por exemplo, tá? Isso dependendo se você atura falhas, né? Então tem projeto que não tem como, se forem 100 transações duras, 2 derem errado,
+
+6
+00:01:49.750 --> 00:02:04.750
+geralmente você vai verificar se realmente faz sentido continuar com as outras, porque qual a importância dessas duas no todo, né? Às vezes essas duas são as mais importantes transações das mil e você perde elas, não dá pra continuar com as outras, então depende do contexto novamente, tá?
+
+7
+00:02:04.750 --> 00:02:26.050
+A gente tem stream de grandes datasets aqui, onde o problema é que o dataset geralmente consome muito, e a solução é o stream com processamento incremental. Então ao invés de eu enviar, por exemplo, um batch com muita informação, que seria a segunda solução, eu coloco um batch, vários batchs nesse caso, né? Então eu coloco batchs incrementais, onde as informações se incrementam, tá?
+
+8
+00:02:26.050 --> 00:02:56.040
+como se fosse o Multipart Upload do S3 na AWS para quem conhece onde eu faço vários streams pequenos de até 5GB para poder enviar essas informações completas então como se eu estivesse enviando um progresso de envio isso geralmente funciona quando você tem muita informação e é muito pesado então o benefício disso é menor uso de memória, primeira resposta mais rápida, processamento incremental e cancelamento suportado então se eu quiser cancelar o envio eu consigo e eu sei de onde eu parei então é muito melhor nesse formato
+
+9
+00:02:56.040 --> 00:03:22.350
+Connection Pooling a gente viu também na prática como funciona, onde criar e destruir conexões é custoso, a gente sabe, e o pool de conexões é reutilizável. Então a gente gerencia conexões disponíveis com o Pool Manager, ele verifica quais estão disponíveis, ele cria novas conexões com o Connection Factory, é importante você utilizar o Connection Factory nesse formato. Você tem os Health Checkers para saber quais conexões estão fora ou não.
+
+10
+00:03:22.350 --> 00:03:40.980
+E os Load Balancers para distribuir a carga entre as conexões para não deixar muita conexão entre elas também. Então, as métricas importantes para a gente acompanhar são Pulse Size, Connection Lifetime, Idle Timeout, Health Check Interval, para saber se as conexões estão saudáveis ou não para a gente receber mais requisições.
+
+11
+00:03:40.980 --> 00:03:58.320
+Então isso geralmente implica a gente utilizar FixedPool, DynamicPool ou HybridPool, onde a gente coloca um tamanho mínimo e um tamanho máximo, e eu consigo saber quantas conexões máximas eu consigo receber, ou mínimas também, pra saber quanto escala ou não. Então no FixedPool eu tenho um tamanho constante,
+
+12
+00:03:58.320 --> 00:04:15.910
+Constante ali com Dynamic Pool eu tenho o crescimento e ele diminui também conforme a demanda, então se eu recebo mais conexões ele incrementa a quantia de conexões, sempre com Max Size, então sempre mantendo a quantia máxima de tamanho que eu tenho e a quantia máxima de conexões que eu tenho.
+
+13
+00:04:15.910 --> 00:04:37.460
+e o Hybrid Pool combina as ambas as abertagens. Então dentro do Connection Pool posso ter aqui o Initial Size para saber que eu tenho que ter 10 conexões no começo por exemplo, o Max Lifetime de quanto cada pessoa pode ficar utilizando uma das conexões, o Idle Timeout também para saber quanto tempo uma conexão pode ficar sem receber nada, nenhuma requisição e assim por diante.
+
+14
+00:04:37.460 --> 00:04:57.170
+Então aí entra a questão do HTTP2, onde a gente começa a utilizar um pouquinho de streaming. A gente viu também onde o HTTP1 tem um problema de Head of Line Blocking e a multiplexação do HTTP2 acaba sendo a solução. Então a gente consegue utilizar streamings para múltiplas requisições em paralelo, eu posso te enviar várias requisições e receber várias respostas.
+
+15
+00:04:57.170 --> 00:05:14.230
+A gente tem o Server Push, onde a gente consegue fazer o servidor enviar vários recursos proativamente, como a gente tem no SSE, por exemplo. A gente tem o HPEG para reduzir overhead e a gente tem o protocolo em binário, que é o que a gente tem mais leve e a gente viu no vídeo de compressão.
+
+16
+00:05:14.230 --> 00:05:37.400
+Então a gente tem aqui as conexões, no HTTP 1 a gente teria de 6 a 8, enquanto no HTTP 2 você precisa de 1, basicamente. Paralelismo é limitado no HTTP 1, enquanto no 2 é ilimitado, já que você pode enviar várias mensagens, receber várias respostas, abrir várias conexões. Headers são repetidos no HTTP 1, no HTTP 2 são comprimidos, como a gente já viu.
+
+17
+00:05:37.400 --> 00:05:56.250
+E o server push não existe no 1.1 porque você tem que fazer várias requisições e no HTTP 2 você acaba tendo esse benefício. Já no HTTP 3 é muito específico a utilização do HTTP 3 porque ele utiliza o UDP e a implementação é bem mais complexa.
+
+18
+00:05:56.250 --> 00:06:13.630
+A gente tem uma conexão mais rápida, ele não tem Head of Line Blocking como no HTTP 1, ele tem um IP que muda sem reconectar, essa é a maior vantagem dele, você pode mudar o IP sem a reconexão e a recuperação é mais rápida, só que é muito mais difícil a utilização no HTTP 3.
+
+19
+00:06:13.630 --> 00:06:36.830
+As últimas tecnologias, por enquanto, estão utilizando o DP. Tem muita gente que está tentando migrar para o gRPC ainda com o HTTP2. Então, é uma migração que não é fácil, mas é bom vocês conhecerem a existência dele, tá? O Keepalive e Connection Reuse a gente já viu também. O Keepalive é onde a gente tem um Timeout e um Max, o máximo tempo de conexão que você consegue com aquela que está aberta, né?
+
+20
+00:06:36.830 --> 00:06:55.290
+Isso reduz o overhead da pessoa ficar abrindo várias conexões, mantém a conexão aberta, reutiliza o TLS e eu não preciso ficar validando novamente e melhora a performance geral já que eu não tenho que ficar fazendo tudo isso várias vezes. E aí a gente tem um monitoramento que é o Connection Use, Average Connection e o Connection Count.
+
+21
+00:06:55.290 --> 00:07:22.750
+Então, algumas otimizações que a gente pode fazer. Basicamente, o Load Balancer vai ter o Route Robin, ele tem Least Connections e Weighted Distribution. Então, ele consegue distribuir com base em peso de quantas conexões está recebendo quantas requisições, tá? Então, a gente consegue distribuir dessa forma com o Load Balancing e geralmente é feito de forma automática, fica bem legal. A gente tem o Compression, a gente vai ter o Gzip e o Brotli para responsas, a gente tem compressão de headers e otimização de payload, por isso que fica a compressão muito melhor, tá?
+
+22
+00:07:22.750 --> 00:07:46.730
+A gente tem o Response Caching, que a gente vai ter o ETAG, que a gente viu bastante já, o Cache Control, e o Cache Memory Redis, que a gente viu bastante também. E o E5 Processing, Processamento Assíncrono Background Jobs, Event Driven Architecture, onde a gente consegue fazer processamento assíncrono, como a gente viu lá na prática de enviar várias requests, ou enviar pelo menos uma e receber vários eventos de resposta, ao invés de ficar fazendo um long pooling, beleza?
+
+23
+00:07:46.730 --> 00:08:05.040
+Monitoramento para isso a gente teria New Relic, Datadog, AppDynamics, Trace Distribuído, Métrica Customizada para a aplicação. Para o Log a gente teria Log Estruturado, Correlation ID que a gente viu também na questão de Trace, que é importante, mesmo sendo difícil a implementação. E o Log Aggregation.
+
+24
+00:08:05.040 --> 00:08:25.880
+Pra alerta, a gente teria o Threshold, Anomaly Detection, que a gente teria aquela massa, aquela parte cinza pra saber se subiu muito ou subiu muito pouco ali no CloudWatch, por exemplo. A gente teria o SLO e SLI, que é a monitoração dos dois. E os dashboards, a gente teria o Real-Time Metrics, com, por exemplo, um grafana, seria legal. Historical Trends e Performance Baselines, beleza?
+
+25
+00:08:25.880 --> 00:08:51.100
+Então, trade-offs. Utilize batch para reduzir o overhead e ele melhora o throughput, porém aumenta a latência e complexidade de implementação. Ele é mais difícil de implementar. Security Breaker. Previne falhas em cascata, a gente viu. Melhora a resiliência, a gente também viu. Porém, ele pode bloquear uma requisição válida, porque às vezes eu mandei uma requisição que poderia dar certo, mas o Security Breaker está aberto. Então, ele não conseguiria responder.
+
+26
+00:08:51.100 --> 00:09:06.060
+E a complexidade de tuning, porque ele fica mais complexo já que sempre que ele abrir ele trava toda a minha aplicação. Connection pooling, a gente reutiliza a conexão e reduz overhead, porém consome mais memória e a complexidade de configuração é muito alta nesse formato.
+
+27
+00:09:06.530 --> 00:09:28.890
+HTTP 2 e 3 melhora a performance, como a gente viu, e muito quando a compressão reduz a latência. E a complexidade de debugging é muito alta, porque eu não tenho um JSON para poder fazer debug, ele é um binário, é muito mais difícil. E o suporte é limitado a alguns ambientes, por exemplo, você teria que utilizar um network load balancer. E se eu não me engano, o network load balancer da AWS ainda não aceita o DP.
+
+28
+00:09:28.890 --> 00:09:38.980
+você acaba tendo uns problemas até de infra aí nesse cenário, beleza? Então, alguns pontos aqui de consideração. Espero que tenha feito sentido. Vejo vocês na próxima aula.
+

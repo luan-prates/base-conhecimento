@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.130 --> 00:00:18.510
+Olá pessoal, então a gente vai falar um pouquinho agora sobre limitações e armadilhas comuns, então o que falha em grandes projetos, projetos grandes, o que geralmente falha. Então a armadilha 1, o versionamento prematuro como a gente falou, vou entrar aqui um pouquinho no detalhe dele, que é o problema do versionamento por moda aqui.
+
+2
+00:00:18.510 --> 00:00:36.180
+Basicamente o time cria o V2 antes de criar o V1 completo. Então o V1 nem terminou e já tem o V2. Ou o V1 está totalmente quebrado e lança o V2 e aí fica arrumando o V1 para atender o cliente que está arrumando o V1. Mas é para usar o V1 ou o V2 então? Então fica nessa confusão dentro do projeto.
+
+3
+00:00:36.180 --> 00:01:02.200
+os clientes migram desnecessariamente porque as vezes o v1 é idêntico ao v2 e aí você fala lá pra migrar, tem todo um processo pra migrar, pra ir pra produção mas não mudou nada no fim das contas, tem esse ponto complexidade necessária no sistema porque você tem um versionamento que acaba criando mais complexidade e o custo pra manutenção dobra, porque toda hora eu tô lançando versão nova e nunca tá mudando muita coisa, as vezes eu só tô fazendo refatoração de código
+
+4
+00:01:03.230 --> 00:01:26.720
+Então, sinal de alerta. Versão criada por precaução, é um sinal de alerta. Migração forçada para os clientes, então uma força até semana que vem, é um processo de alerta. Documentação de múltiplas versões, às vezes eu tenho um monte de versão da mesma documentação, é outro alerta. E uma confusão sobre qual versão usar. Tá em qual versão? Mas por que eu tenho que usar a v4 e não a v3? Por que a v6 é muito melhor do que a v2?
+
+5
+00:01:26.720 --> 00:01:49.600
+Então começa a ter esse ponto. Por que a v2 tinha algo que era muito bom e não tem mais na v6? Então fica confuso sobre qual versão é a que o cliente tem que realmente usar. Então uma solução ali seria para versionar apenas quando necessário. Então vai lançando as coisas, vai criando novas features, depois versiona quando tiver realmente tudo muito bem estabilizado. Processo rigoroso de deprecação, como a gente falou na última aula.
+
+6
+00:01:49.600 --> 00:02:09.090
+Comunicação clara com os clientes para passar para eles o que realmente deve ser utilizado e a regra é não versionar até quebrar, tá? Então, tem que seguir essa regra. Então, não versiona, não cria novas versões, crie algo realmente fixo para você conseguir lançar as versões mais consistentes. Beleza? A segunda armadilha, outra armadilha muito clássica, que é o overengineering.
+
+7
+00:02:09.090 --> 00:02:29.700
+Então, às vezes você tem um endpoint lá que é simples, vai atender 10 clientes por dia, você coloca um Kubernetes com um monte de coisa, com um monte de funcionalidade, com gRPC, um monte de coisa e às vezes não precisava de tudo isso. Então é um design futurístico que nunca é usado, basicamente. Você tem a API genérica que resolve o problema imaginário, porque não tem o problema para resolver, mas acaba tendo uma API para resolver ele.
+
+8
+00:02:29.700 --> 00:02:44.870
+Então a gente põe de complexo que ninguém usa, o esquema flexível que confunde o cliente, então ele é tão flexível que fica confuso, e a performance sacrificada por flexibilidade. Aí você tem uma page super genérica, só que a performance é horrível de tão genérica. Então você começa a ter esses problemas, tá?
+
+9
+00:02:44.870 --> 00:03:04.880
+Então, aqui no Over Engineering, por exemplo, aqui no exemplo abaixo, você tem o //pi, //v1, //users, aí você tem fields id, name, e-mail, com expand profile, preference, filter ativo, sort name, page 1, limit 10, e você começa a ter um monte de coisa, o endpoint fica gigantesco de tanto endpoint que você pede, tanta informação.
+
+10
+00:03:04.880 --> 00:03:31.880
+E um simples e efetivo é você pedir o ativo e colocar qual página, colocar uma paginação simples, um filtro por ativo, e aí sim você vai evoluindo esse endpoint. Não cria tudo de uma vez, cria aos poucos e com a necessidade você cria algo novo. Armadilha 3, falta de observabilidade, sempre frisar muito esse ponto, que é muito importante. Então sem métrica, sem otimização, como a gente já falou. Debugging e produção é caótico, falha não detectada rapidamente e performance degradada silenciosamente.
+
+11
+00:03:32.030 --> 00:03:49.630
+Então, métricas essenciais, basicamente, seriam, você colocar um P50, P95, P99, então, 99% do tempo, quanto tempo minha requisição demora para responder? 99% dos erros, quais são? 95% da minha requisição, ela é feita de qual forma?
+
+12
+00:03:49.630 --> 00:04:12.800
+Um throughput, requisições por segundo. Quantas requisições eu tenho por segundo? Um error rate, por endpoint, por client. Quantos endpoints eu tenho, quantos erros? Quais endpoints estão recebendo mais erros? Quais clientes levam mais erros? Cache hit rate, efetividade do cache, como a gente falou. Então, dependency health, status de serviços externos. Isso é muito importante para fazer um deploy. Você está num deploy 3 da manhã de um domingo.
+
+13
+00:04:12.800 --> 00:04:30.640
+ou de uma segunda-feira, você vai fazer um deploy 3 da manhã e você não tem nada, você não sabe se está funcionando, se abaixou o response time, se aumentou o response time, se começou a dar erro e você não está vendo, se tem erro hate, se o cache começou a bater menos, bater mais, então é muito importante você ter essas métricas para todos os cenários, tá?
+
+14
+00:04:31.150 --> 00:04:50.600
+Armadilha 4. Ignorar o cache. Sem cache, carga não necessária no banco. Básico, tá? Porque basicamente você vai ir mais vezes no banco de dados. O custo de infraestrutura dispara. Latência aumenta, porque você tem uma latência muito alta por ir no banco todas as vezes. E o timeout de clientes em picos. Você começa a ter problema de conexão, tem que ficar utilizando proxy, por exemplo, um R10 proxy.
+
+15
+00:04:50.600 --> 00:05:18.020
+Então você começa a ter vários pontos onde, por exemplo, com 100 cash você teria 1.000 requisições por segundo e todas as 1.000 vão no banco de dados. Aí você gasta lá 10.000 dólares no mês de requisição com uma latência de meio segundo. Sendo que com cash você diminui esse tempo, coloca pelo menos 100 carries no banco, mesmo que seja das 1.000 não vão todas, que vá 1.000 para um banco de dados, você tem um custo de 2.000 com a latência de 50 milissegundos. É muito melhor. E isso depende do banco. Se você colocar, por exemplo, um DynamoDB,
+
+16
+00:05:18.020 --> 00:05:42.190
+com o DynamoDB, um cache do DynamoDB, o Accelerator, você vai ter um milissegundo de cache ali de response time pra get. Então depende muito do tipo de dado que você está usando da ferramenta, tá? Então cache múltiplos níveis, client, edge, serviço, dados, colocar um CloudFront Edge, colocar um CloudFront alguma coisa do tipo, se você estiver utilizando a AWS. Então tem muitos dados aqui, muitas formas de você fazer isso.
+
+17
+00:05:42.970 --> 00:06:09.240
+E armadilha 5, falta de rate limit. Aqui é importante, que você acaba criando um DDoS dentro do seu projeto. Eu que é doido, né? Porque como que eu vou criar um DDoS dentro da minha própria empresa? Se você tem um client mal configurado que faz mil requisições por segundo, internamente. Você tem um script de teste em produção. Você vai criar um script de teste que faz um milhão de requisições. Você faz lá um teste de carga em produção meio-dia. Aí você cria um problema no meio do dia tentando fazer teste.
+
+18
+00:06:09.240 --> 00:06:35.090
+Você tem um retry loop infinito, você não tem um exponential backoff, por exemplo, pra fazer a cada tempo, ou pra desistir de fazer requisição. Se eu chamei 10 vezes, retornou o erro 10 vezes, não tem porque eu continuar tentando. Mas não, coloca um retry loop. Se você tem um crawler excessivo, aí você tem problemas que acabam sendo resultantes disso. A degradação da performance pra todo mundo, porque se eu tenho 10 requisições que fazem requisições em cadeia, e um tá com falha, todos os outros 9 vão ter problema também.
+
+19
+00:06:35.090 --> 00:06:48.950
+Custo de infraestrutura inesperado, porque você aumentou muito o uso. Timeout de cliente legítimo. E falha em cascata, porque como eu falei, você tem 10. Um falhou, os outros 9 quebram. Aí entra Circuit Breaker, por exemplo. Então tem coisas que você pode utilizar, tá?
+
+20
+00:06:49.590 --> 00:07:16.500
+Então uma solução seria um rate limit por cliente, por IP. É muito importante, porque você tem que ter um rate limit distribuído, inclusive. Se eu tenho 10 instances e só os 10 tem rate limit, mas nenhum sabe da existência do outro, o cara pode fazer 1 milhão de requisição em cada instância e não vai dar problema. Então tem que ter um rate limit distribuído e por IP. Então cotas diferentes por cliente, depende do tipo de cliente, do tipo de empresa. Se você já conhece, se você já não conhece, aumenta a cota, diminui a cota por contrato.
+
+21
+00:07:16.500 --> 00:07:34.310
+alerta para usar normal você sabe que a sua cota é 10 mil começou a receber 50 mil você vai ter um alerta porque você configurou e sabe a cota então é legal por isso e um graceful degradation então eu sei que não vai explodir minha requisição de uma vez mesmo que eu tenha uma degradação ela vai ser devagar ela vai ser um graceful degradation beleza
+
+22
+00:07:34.880 --> 00:07:47.790
+Então, aqui são algumas armadilhas que a gente tem para o nosso projeto quando a gente está utilizando e é legal a gente ter isso em mente porque pode facilmente acontecer qualquer um desses problemas, beleza? Então, nas próximas aulas a gente continua a falar sobre isso. Vejo vocês lá!
+

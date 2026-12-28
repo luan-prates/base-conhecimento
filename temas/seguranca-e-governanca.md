@@ -64,3 +64,16 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Aula 2 - Como as grandes empresas estão trabalhando com Agentes de IA na prática](../cursos/fullcycle/fc02-bonus-mba/m24-imersao-ia-for-devs-3/fc02-m24-a02-aula-2-como-as-grandes-empresas-estao-trabalhando.md) — Bônus MBA, 1:21:35, 22 menções
 - [Aula ao vivo 28/04/26](../cursos/fullcycle/fc03-encontros-ao-vivo/m26-a-evolutiva-jornada-de-adocao-de-ia-28/fc03-m26-a01-aula-ao-vivo-28-04-26.md) — Encontros Ao Vivo, 2:55:03, 27 menções
 - [Arquitetura e Desenvolvimento com IA na Prática - Seu ponto de partida](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 3:05:18, 25 menções
+
+## Full Cycle 4.0 — 8 aulas
+
+**Comece por estas:**
+
+- [OWASP API Security](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m02-fundamentos-de-api-security/f429-m02-a01-owasp-api-security.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 21:05, 8 menções
+- [Shift Left e Modelagem de Ameaças](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m05-governanca-e-auditoria/f429-m05-a01-shift-left-e-modelagem-de-ameacas.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 16:05, 4 menções
+- [Monitoramento e Resposta](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m05-governanca-e-auditoria/f429-m05-a03-monitoramento-e-resposta.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 13:27, 2 menções
+- [Auditoria e Logs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m05-governanca-e-auditoria/f429-m05-a02-auditoria-e-logs.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 13:59, 0 menções
+- [Introducão ao Curso e Apresentacão do Instrutor](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m01-introducao/f429-m01-a01-introducao-ao-curso-e-apresentacao-do-instrutor.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 03:33, 4 menções
+- [Configuração, Inventário e Terceiros](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m02-fundamentos-de-api-security/f429-m02-a03-configuracao-inventario-e-terceiros.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 28:37, 2 menções
+- [Ciclo de Vida de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a01-ciclo-de-vida-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 15:47, 1 menções
+- [Armazenamento Seguro de Credenciais](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m04-gestao-de-credenciais-e-segredos/f429-m04-a03-armazenamento-seguro-de-credenciais.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 20:21, 1 menções

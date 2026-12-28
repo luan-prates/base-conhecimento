@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.240
+Agora que nós já sabemos esse conceito de exchanges e filas duráveis, nós vamos ver a configuração que mais pega empresa.
+
+2
+00:00:09.500 --> 00:00:17.360
+Eu já vi muitas empresas não tomarem cuidado com isso e perderem mensagens com uma configuração muito simples.
+
+3
+00:00:17.500 --> 00:00:24.260
+Uma vez que você vê ali o durable e dá uma olhada na documentação, você sabe que está relacionado com o disco.
+
+4
+00:00:24.260 --> 00:00:24.400
+e dá uma olhada na documentação, você sabe que está relacionado com o disco.
+
+5
+00:00:29.720 --> 00:00:29.920
+Então, imaginando que a Exchange, principalmente a fila, está em disco,
+
+6
+00:00:32.660 --> 00:00:33.160
+então a sua mensagem publicada também está.
+
+7
+00:00:35.500 --> 00:00:36.880
+E isso é um erro, tá?
+
+8
+00:00:40.580 --> 00:00:40.700
+Porque mesmo a fila estando armazenada em disco,
+
+9
+00:00:44.980 --> 00:00:45.000
+você pode ter uma mensagem que fica somente na memória e não fica no disco.
+
+10
+00:00:45.740 --> 00:00:52.060
+Então se o ReptMQ reiniciar, você perde todas as suas mensagens.
+
+11
+00:00:53.020 --> 00:00:55.440
+Nós vamos fazer aqui um exemplo.
+
+12
+00:00:55.860 --> 00:00:59.160
+E olha só, estou usando o que já foi usado aqui durante o curso.
+
+13
+00:00:59.900 --> 00:01:07.180
+Nós fizemos publicação com o Send to Kiwi e o Publish. Então, estou pegando um exemplo lá atrás da Exchange Direct,
+
+14
+00:01:07.180 --> 00:01:12.440
+em que nós publicamos mensagem na NFE Kiwi.
+
+15
+00:01:16.420 --> 00:01:20.440
+Pode até rodar aqui o consumidor, mas não deixa o consumidor rodando.
+
+16
+00:01:21.100 --> 00:01:24.140
+E vamos publicar sem consumir para a mensagem continuar lá.
+
+17
+00:01:24.800 --> 00:01:27.280
+Então, eu vou rodar aqui o exemplo.
+
+18
+00:01:29.560 --> 00:01:34.480
+Na verdade, é a mesma fila que eu tinha, as mesmas filas que eu tinha utilizado antes.
+
+19
+00:01:34.580 --> 00:01:36.240
+Agora eu vou ter duas mensagens aqui.
+
+20
+00:01:37.340 --> 00:01:43.220
+Vamos acessar a fila e eu vou fazer um getMessage das duas mensagens.
+
+21
+00:01:43.240 --> 00:01:45.400
+Eu vou fazer um getMessage das duas mensagens.
+
+22
+00:01:51.940 --> 00:01:52.080
+Para que a mensagem seja armazenada no disco, deve ter aqui o deliveryMode que não está aparecendo,
+
+23
+00:01:57.660 --> 00:01:58.200
+provavelmente é um bug do painel, mas o deliveryMode precisa ser igual a 2,
+
+24
+00:02:00.720 --> 00:02:00.820
+porque senão ele vai ficar em memória.
+
+25
+00:02:07.340 --> 00:02:10.500
+O 2 significa persistente, porque ele vai estar armazenado em disco. Vamos fazer um teste agora.
+
+26
+00:02:12.120 --> 00:02:15.280
+docker compose stop rabbitmq. Vou parar o rabbitmq
+
+27
+00:02:15.280 --> 00:02:18.920
+e vou fazer um up-d.
+
+28
+00:02:23.980 --> 00:02:28.920
+Vamos atualizar aqui a interface e vamos ver se a mensagem continua lá.
+
+29
+00:02:30.200 --> 00:02:32.680
+Olha só, não tem mais mensagem.
+
+30
+00:02:35.980 --> 00:02:44.160
+Ele está vazio, porque as duas mensagens não são persistentes.
+
+31
+00:02:45.140 --> 00:02:48.420
+Está vendo aqui até na parte de publicação que tem o delivery mode
+
+32
+00:02:48.420 --> 00:02:52.420
+que o 1 significa não persistente e o 2 persistente?
+
+33
+00:02:53.840 --> 00:02:56.660
+Na verdade as bibliotecas não se preocupam
+
+34
+00:02:56.660 --> 00:02:59.200
+muito com isso. Ela te dá ali, no caso do Node,
+
+35
+00:02:59.360 --> 00:03:04.640
+o channel sent to query ou publish
+
+36
+00:03:04.640 --> 00:03:06.860
+e o modo do Delivery Mode
+
+37
+00:03:06.860 --> 00:03:07.380
+é
+
+38
+00:03:07.380 --> 00:03:10.540
+não persistente
+
+39
+00:03:10.540 --> 00:03:12.660
+e é aqui que as
+
+40
+00:03:12.660 --> 00:03:14.420
+empresas é, você vai usando aqui
+
+41
+00:03:14.420 --> 00:03:16.300
+confiando na biblioteca, mas
+
+42
+00:03:16.300 --> 00:03:18.660
+não se atentou aos fundamentos
+
+43
+00:03:18.660 --> 00:03:20.700
+então um belo dia você tem
+
+44
+00:03:20.700 --> 00:03:22.640
+lá suas milhares de mensagens e do
+
+45
+00:03:22.640 --> 00:03:23.360
+dia pra noite
+
+46
+00:03:23.360 --> 00:03:25.560
+perdeu tudo,
+
+47
+00:03:25.720 --> 00:03:33.160
+aí tem que pegar a aplicação produtora e publicar um monte de mensagens mais uma vez,
+
+48
+00:03:33.640 --> 00:03:37.820
+reprocessar tudo, aí depois você não tem depotência.
+
+49
+00:03:40.100 --> 00:03:49.600
+E aí o que acontece? Você gera informações duplicadas.
+
+50
+00:03:50.860 --> 00:03:53.020
+Isso aqui é terrível.
+
+51
+00:03:54.080 --> 00:03:57.860
+Então, tome cuidado com a lib que você está utilizando,
+
+52
+00:03:57.920 --> 00:03:59.660
+independente da linguagem de programação,
+
+53
+00:04:00.500 --> 00:04:01.840
+e veja qual é o modo padrão.
+
+54
+00:04:01.960 --> 00:04:04.360
+No caso do MQP lib do Node, é não persistente.
+
+55
+00:04:13.140 --> 00:04:13.900
+Então, no caso, para que a gente possa fazer o delivery mode igual a 2,
+
+56
+00:04:26.060 --> 00:04:27.380
+no caso dessa lib, esse persistente é igual a true, dependendo da stack, você pode passar aqui a informação. Ele tem um delivery mode também se você quiser passar. Aqui ele
+
+57
+00:04:27.380 --> 00:04:31.640
+tem a tipagem, pode ser um boolean, um number, um undefined, mas aí nós
+
+58
+00:04:31.640 --> 00:04:33.980
+podemos passar assim que fica bem mais claro.
+
+59
+00:04:33.980 --> 00:04:35.420
+Então agora
+
+60
+00:04:35.420 --> 00:04:40.960
+vamos rodar novamente.
+
+61
+00:04:40.960 --> 00:04:44.120
+Teremos as duas mensagens aqui
+
+62
+00:04:44.120 --> 00:04:47.160
+de novo.
+
+63
+00:04:49.540 --> 00:04:52.780
+E vamos pegar as duas mensagens.
+
+64
+00:04:57.880 --> 00:04:59.020
+Na verdade, o modo não persistente era para aparecer aqui o delivery mode igual a 1.
+
+65
+00:05:01.660 --> 00:05:03.280
+Isso é um bug aqui do RabbitMQ. Mas isso aqui que garante.
+
+66
+00:05:03.480 --> 00:05:21.600
+Então, vamos fazer o teste novamente de stop ReptMQ e o up. Então, as mensagens têm que ficar lá.
+
+67
+00:05:27.000 --> 00:05:27.080
+as nossas mensagens tem que ficar lá.
+
+68
+00:05:29.620 --> 00:05:32.820
+Aí as mensagens continuam aqui da mesma forma que estavam antes.
+
+69
+00:05:32.820 --> 00:05:37.380
+Eu já atendi muitas empresas com esses problemas. A gente fica perdendo
+
+70
+00:05:37.380 --> 00:05:40.760
+mensagens e não sabe por que, se é aplicação,
+
+71
+00:05:40.760 --> 00:05:42.860
+se é o Web Scheme Q, justamente porque
+
+72
+00:05:42.860 --> 00:05:44.420
+nós precisamos
+
+73
+00:05:44.420 --> 00:05:47.040
+entender esses modos aqui.
+
+74
+00:05:48.820 --> 00:05:52.080
+Muitas vezes a gente vai no automático, vai usando ali a publicação,
+
+75
+00:05:52.220 --> 00:05:57.680
+acho que a Lib por si só está garantindo segurança, veja,
+
+76
+00:05:57.760 --> 00:06:02.240
+eu poderia criar uma fila não durable, posso fazer uma publicação de uma mensagem não persistente.
+
+77
+00:06:03.420 --> 00:06:11.080
+A Lib, ela não está muito preocupando se você sabe ou não, ela te dá as ferramentas e você usa como você quiser.
+
+78
+00:06:12.100 --> 00:06:27.220
+Então cada stack terá a sua forma de trabalhar, mas sempre ali na publicação que você faz essa configuração específica e a gente já viu também que na própria fila, dá pra poder também
+
+79
+00:06:27.220 --> 00:06:29.180
+fazer aqui na Exchange, se eu for fazer
+
+80
+00:06:29.180 --> 00:06:29.740
+aqui a
+
+81
+00:06:29.740 --> 00:06:33.040
+publicação, eu posso pedir
+
+82
+00:06:33.040 --> 00:06:35.020
+pro delivery mode ser igual a
+
+83
+00:06:35.020 --> 00:06:36.340
+2, tá?
+
+84
+00:06:37.200 --> 00:06:38.520
+E aí eu garanto que
+
+85
+00:06:38.520 --> 00:06:41.280
+essa mensagem é armazenada no disco.
+

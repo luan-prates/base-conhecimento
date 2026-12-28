@@ -1,0 +1,1150 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.020
+Fala pessoal, tudo bem? Seja bem-vindo a mais uma aula do nosso curso sobre o API Gateway do Kong.
+
+2
+00:00:07.520 --> 00:00:10.980
+Hoje a gente vai estar falando um pouquinho sobre proxy caching.
+
+3
+00:00:12.080 --> 00:00:26.360
+Então, neste tópico, a gente vai explorar os conceitos básicos e implementar a nossa primeira configuração de caching em cima do nosso back-end e eu preparei um laboratório um pouquinho
+
+4
+00:00:26.360 --> 00:00:28.420
+especial para você estar vendo um pouquinho mais
+
+5
+00:00:28.420 --> 00:00:30.040
+na prática como que
+
+6
+00:00:30.040 --> 00:00:32.460
+a aplicação do cache
+
+7
+00:00:32.460 --> 00:00:34.720
+como que ele funciona dentro do
+
+8
+00:00:34.720 --> 00:00:36.180
+Kong. Mas
+
+9
+00:00:36.180 --> 00:00:38.380
+primeiro de tudo a gente tem que fazer uma
+
+10
+00:00:38.380 --> 00:00:39.620
+pergunta, o que é cache?
+
+11
+00:00:40.700 --> 00:00:42.460
+O cache é uma técnica onde a gente
+
+12
+00:00:42.460 --> 00:00:44.120
+consegue armazenar temporariamente
+
+13
+00:00:44.120 --> 00:00:49.020
+dados que são frequentemente acessados,
+
+14
+00:00:49.300 --> 00:00:57.340
+principalmente para a gente conseguir reduzir o tempo de resposta e evitar uma sobrecarga no nosso servidor que está sendo requisitado.
+
+15
+00:00:58.000 --> 00:01:02.680
+Então isso é uma estratégia de resiliência para nossas aplicações.
+
+16
+00:01:02.680 --> 00:01:05.520
+para nossas aplicações e existem várias camadas
+
+17
+00:01:05.520 --> 00:01:06.800
+você tem o
+
+18
+00:01:06.800 --> 00:01:09.820
+cache no nível do client
+
+19
+00:01:09.820 --> 00:01:11.800
+a gente está falando ali de um front
+
+20
+00:01:11.800 --> 00:01:13.660
+seja ele mobile ou
+
+21
+00:01:13.660 --> 00:01:16.140
+web, até mesmo desktop
+
+22
+00:01:16.140 --> 00:01:17.440
+se a aplicação for desktop
+
+23
+00:01:17.440 --> 00:01:21.540
+ou também como no BFF
+
+24
+00:01:21.540 --> 00:01:23.920
+gateway ou no nosso
+
+25
+00:01:23.920 --> 00:01:27.820
+bank engine, até mesmo quando a gente consome um banco de dados.
+
+26
+00:01:27.820 --> 00:01:31.620
+Então o cache consegue ser aplicado em diversas camadas.
+
+27
+00:01:33.080 --> 00:01:36.060
+E como que o Kong implementa o cache?
+
+28
+00:01:36.500 --> 00:01:43.820
+O Kong tem um plugin, que é o Proxy Cache, que é fundamental para a gente conseguir fazer esse armazenamento
+
+29
+00:01:44.420 --> 00:01:46.140
+das respostas das nossas APIs,
+
+30
+00:01:46.380 --> 00:01:51.460
+dos nossos backends, consequentemente ali, como a gente mencionou,
+
+31
+00:01:51.680 --> 00:01:55.080
+é reduzindo a latência e a carga nos nossos serviços.
+
+32
+00:01:55.740 --> 00:02:01.000
+O interessante é que você pode estar aplicando esse plugin também a nível de serviço,
+
+33
+00:02:01.820 --> 00:02:06.420
+consumers, dependendo se um cliente em específico
+
+34
+00:02:06.420 --> 00:02:08.260
+você precisa estar colocando o cache
+
+35
+00:02:08.260 --> 00:02:09.860
+ou até mesmo em rotas.
+
+36
+00:02:11.040 --> 00:02:12.100
+Até porque
+
+37
+00:02:12.100 --> 00:02:14.420
+não são
+
+38
+00:02:14.420 --> 00:02:16.040
+todas as rotas que a gente vai querer estar
+
+39
+00:02:16.040 --> 00:02:18.020
+fazendo cache, né, e
+
+40
+00:02:18.020 --> 00:02:19.380
+também tem alguns
+
+41
+00:02:19.380 --> 00:02:21.840
+cenários que não faz sentido, né,
+
+42
+00:02:21.940 --> 00:02:24.200
+que é, por exemplo, uma rota post.
+
+43
+00:02:24.400 --> 00:02:30.100
+Não tem muito sentido você fazer um cache, cache, dado que ela vai estar criando ali algum recurso ou alterando.
+
+44
+00:02:32.900 --> 00:02:36.440
+E o Kong utiliza esse plugin para a gente conseguir fazer...
+
+45
+00:02:36.440 --> 00:02:42.180
+Ele faz essa interceptação das requisições e armazena em memória.
+
+46
+00:02:43.320 --> 00:02:47.800
+Ele verifica se existe uma resposta no cache antes de ir, se ela existir
+
+47
+00:02:47.800 --> 00:02:53.620
+ele vai pegar e responder com essa informação do cache, ao invés de acessar o nosso back-end
+
+48
+00:02:53.620 --> 00:03:01.960
+e enquanto essa informação estiver disponível ele vai conseguir estar servindo ela e quando
+
+49
+00:03:01.960 --> 00:03:09.400
+ele identificar que expirou ou tiver alguma ação manual, a gente consegue estar buscando novas informações no nosso cache.
+
+50
+00:03:10.060 --> 00:03:13.660
+Legal? Então vamos montar aqui o nosso laboratóriozinho.
+
+51
+00:03:15.320 --> 00:03:23.260
+Primeiro passo, eu já deixei aqui um Docker Compose pronto, então ele já vai estar subindo aqui o nosso Kong, na versão 3.4,
+
+52
+00:03:25.820 --> 00:03:31.060
+vai estar subindo aqui o nosso cong na versão aqui 3.4 é vai pegar nosso arquivo com o cong que a gente vai estar aqui é porque é muito gente está criando ele vai estar carregando o bando nos
+
+53
+00:03:31.060 --> 00:03:37.220
+plugins básicos e o proxy cache que já está trabalhando agora a gente expondo tanto proxy
+
+54
+00:03:37.220 --> 00:03:46.240
+quanto o admin então nada de novo é aqui tem uma edição pra o item novo é que dessa vez a gente
+
+55
+00:03:46.240 --> 00:03:53.740
+não vai estar consumindo mais é a api lado próprio cong né nossa ttp é eu
+
+56
+00:03:53.740 --> 00:03:59.680
+queria uma aplicação zinha local então vou mostrar aqui uma aba que ela vai
+
+57
+00:03:59.680 --> 00:04:03.760
+estar rodando com um banco de dados local então é uma aplicação java que tem
+
+58
+00:04:03.760 --> 00:04:05.460
+um banco de dados aqui em memória
+
+59
+00:04:05.460 --> 00:04:12.180
+então a gente vai fazer um select e por enquanto a gente não tem nenhum produto é mas daqui a pouco
+
+60
+00:04:12.180 --> 00:04:18.780
+já está voltando nesse carinho então o pro doc conseguir acessar a gente tem que ter essa técnica
+
+61
+00:04:18.780 --> 00:04:29.480
+especial é o extra volts onde ele habilita é através dessa marcação especial que o docker consegue resolver o roxo
+
+62
+00:04:29.480 --> 00:04:35.720
+aqui na nossa aplicação né hospedeira beleza então pra esse cara a gente vai estar criando
+
+63
+00:04:35.720 --> 00:04:54.580
+o nosso arquivo com ele aqui e eu também deixei preparado para facilitar aqui o nosso curso é só ele então aqui como eu
+
+64
+00:04:54.580 --> 00:05:09.960
+falei né ele vai ter essa marcação especial então ele vai estar ac se esse dns é para nossa máquina hospedeira então
+
+65
+00:05:09.960 --> 00:05:16.800
+essa é o nosso serve seu produto service ele vai ter só uma rota que é que vai ser na barra
+
+66
+00:05:16.800 --> 00:05:27.700
+com essa raiz a gente vai tá removendo a gente também precisa dessa marcação aqui do Preserve Host para ele conseguir ali identificar
+
+67
+00:05:27.700 --> 00:05:31.560
+que ele está rodando aqui em uma instância do Docker e aí
+
+68
+00:05:31.560 --> 00:05:35.480
+o Tano é um espedeiro, então por isso que a gente utiliza esse Preserve Host
+
+69
+00:05:35.480 --> 00:05:39.960
+e aqui a nossa novidade é o plugin, então a gente vai
+
+70
+00:05:39.960 --> 00:05:44.240
+estar aplicando aqui nesse serviço, que o nome dele é o Proxy Cache
+
+71
+00:05:44.240 --> 00:05:46.600
+e a configuração queuração está colocando é ele
+
+72
+00:05:46.600 --> 00:05:55.660
+vai só armazenar no que as respostas com status code 200 os métodos somente com o forget e red
+
+73
+00:05:55.660 --> 00:06:10.740
+que como falei é como essa informação mais estáticas elas não podem ser alterados através desses métodos HTTP. Não faz sentido fazer o cache de um post, de um delete, de um patch ou de um put,
+
+74
+00:06:10.860 --> 00:06:13.800
+porque eles já estão manipulando a informação ali via REST.
+
+75
+00:06:14.560 --> 00:06:18.980
+Então não faria sentido, não é correto fazer essa abordagem.
+
+76
+00:06:20.020 --> 00:06:25.520
+Aqui a gente coloca também um content type, então a gente está falando que vai ser um JSON normal.
+
+77
+00:06:25.820 --> 00:06:30.000
+A estratégia que a gente vai estar utilizando aqui é em memória, 5 minutos de cache,
+
+78
+00:06:30.000 --> 00:06:36.260
+e o armazenamento em 10 minutos.
+
+79
+00:06:36.560 --> 00:06:41.040
+Então, ambas as configurações aqui são em segundos.
+
+80
+00:06:41.860 --> 00:06:43.640
+Então, basicamente o que a gente precisa é isso.
+
+81
+00:06:48.760 --> 00:07:15.000
+Eu vou abrir um terminal deixou só trocar esse terminal que é um pouquinho bugadinho mexe e beleza então aqui ele acabou se perdendo no diretório que eu precisava
+
+82
+00:07:15.000 --> 00:07:17.680
+mas tudo bem
+
+83
+00:07:32.000 --> 00:07:36.000
+não deu certo, deixa eu ver se aqui não pode uma composer, beleza, então não tem problema, a gente vai no Zfish mesmo então aqui a gente tem os nossos dois arquivos, o docker-compose e o cong
+
+84
+00:07:36.000 --> 00:07:50.560
+limpar esse terminal, e vamos fazer um podma- up para ele vamos entender aqui porque ele deu erro
+
+85
+00:08:02.780 --> 00:08:05.080
+Esse cara aqui Ele espera que seja um array
+
+86
+00:08:05.080 --> 00:08:08.700
+E request method
+
+87
+00:08:08.700 --> 00:08:11.200
+Também ele espera que ele seja
+
+88
+00:08:11.200 --> 00:08:12.540
+Um array
+
+89
+00:08:12.540 --> 00:08:16.780
+Mas ele não tem problema, a gente salva
+
+90
+00:08:16.780 --> 00:08:19.460
+E roda novamente
+
+91
+00:08:19.460 --> 00:08:20.320
+Beleza
+
+92
+00:08:20.320 --> 00:08:22.820
+Então o nosso Kong aqui já está rodando
+
+93
+00:08:22.820 --> 00:08:31.320
+E pra essa aula a gente vai estar usando aqui uma ferramenta mais de interface gráfica para estar fazendo nossas requisições, a gente usou muito aí o terminal.
+
+94
+00:08:32.640 --> 00:08:47.440
+Então, essa aqui é a collection da aplicação, que está rodando já vinha, então está aqui rodando 8080, não temos nenhum produto cadastrado, então tem volta que é um posto está fazendo aqui o
+
+95
+00:08:47.440 --> 00:08:53.080
+cadastro de alguns produtos então informações básicas nome preço e quantidade então aquele
+
+96
+00:08:53.080 --> 00:09:09.660
+que esse elegante plástico é um grande estilo louvias soft bike e rafi ao criar mais um dos dois e legal então perceba minha aplicação que retorna
+
+97
+00:09:09.660 --> 00:09:15.720
+bonitinho eu tenho sete produtos cadastrados quando a gente vai aqui no nosso banco de dados
+
+98
+00:09:15.720 --> 00:09:26.940
+eu também tenho é o sete produtos aqui cadastrados cada um com seu preço ea quantidade e os seus respectivos aí diz legal e como que o
+
+99
+00:09:26.940 --> 00:09:32.560
+que é cheia vai funcionar em cima né então como mencionei nele vai inter
+
+100
+00:09:32.560 --> 00:09:40.680
+interceptar essa requisição então aqui eu estou fazendo uma request é na nossa
+
+101
+00:09:40.680 --> 00:09:46.500
+barra produtos onde a gente vai deveria ter acesso àquela rota de
+
+102
+00:09:46.500 --> 00:09:52.420
+listagem então quando a gente faz a request eu percebo aqui todos os sete
+
+103
+00:09:52.420 --> 00:09:59.500
+produtos bacana e como eu sei que esse cara tem que cheado aqui é perceba que
+
+104
+00:09:59.500 --> 00:10:05.980
+levou 26 mil segundos isso é uma das formas perceba que ele vai diminuindo o tempo, 11 milissegundos
+
+105
+00:10:05.980 --> 00:10:07.220
+9
+
+106
+00:10:07.220 --> 00:10:09.400
+10, 12
+
+107
+00:10:09.400 --> 00:10:12.280
+então perceba como que ele reduziu bastante
+
+108
+00:10:12.280 --> 00:10:14.100
+óbvio, aqui a gente está numa
+
+109
+00:10:14.100 --> 00:10:15.380
+máquina local, então
+
+110
+00:10:15.380 --> 00:10:17.880
+tem horas que vai aumentar um pouco esse tempo
+
+111
+00:10:17.880 --> 00:10:20.380
+mas no ambiente
+
+112
+00:10:20.380 --> 00:10:21.660
+estável, no ambiente
+
+113
+00:10:21.660 --> 00:10:24.260
+no AWS, Azure, isso vai ser mais
+
+114
+00:10:24.260 --> 00:10:27.800
+notável, você vai sentir essa diferença por
+
+115
+00:10:27.800 --> 00:10:33.200
+conta da latência de rede aqui como praticamente estão rodando na mesma máquina não vai ser tão
+
+116
+00:10:33.200 --> 00:10:40.520
+perceptível mas perceba que ela cai bastante quando a gente consulta né é legal e também
+
+117
+00:10:40.520 --> 00:10:49.420
+como que eu sei que ele tá queixado é o cong ele utiliza dois regras importante pra gente o ex
+
+118
+00:10:49.420 --> 00:10:57.400
+é que acho que é uma chave que ele gera pra gente e o status então esse cara aqui ele está ativo ele
+
+119
+00:10:57.400 --> 00:11:08.000
+está recebendo hit então conforme o requisitando ele está alimentando está buscando o cache e trazendo para a gente enquanto existir o TTL.
+
+120
+00:11:08.160 --> 00:11:13.200
+Então quando a gente falar no período de 5 minutos, esse cache aqui vai estar ativo.
+
+121
+00:11:15.460 --> 00:11:20.420
+E aí a gente consegue também fazer uma outra brincadeira aqui.
+
+122
+00:11:20.680 --> 00:11:29.060
+Eu vou vir aqui no delete, eu vou deletar o 6, vou deletar o 1 eu vou deletar os seis o dele tal um poder e tal 3 e quando
+
+123
+00:11:29.060 --> 00:11:34.100
+a gente vem aqui na nossa pele direto eu tenho só quatro produtos vão dele tá do meu 7
+
+124
+00:11:34.100 --> 00:11:50.000
+então beleza a gente tem três produtos 245 e quando a gente vem aqui no Kong, ele está retornando ainda de um ao sete.
+
+125
+00:11:51.380 --> 00:12:00.200
+E como eu deixei cinco minutos, eu não vi se já deu tempo, mas a gente pode fazer uma validação manual, né?
+
+126
+00:12:00.280 --> 00:12:05.380
+Então eu vou apagar esse ID, que era de um teste
+
+127
+00:12:05.380 --> 00:12:08.460
+E aqui a gente vai colar o que a gente copiou lá
+
+128
+00:12:08.460 --> 00:12:10.120
+Então se eu fazer aqui um request
+
+129
+00:12:10.120 --> 00:12:14.440
+Perceba que ele devolveu um no content
+
+130
+00:12:14.440 --> 00:12:16.520
+Então ele deletou o nosso cache
+
+131
+00:12:16.520 --> 00:12:18.500
+Então se a gente vir aqui
+
+132
+00:12:18.500 --> 00:12:21.880
+Bom, aqui ele não vai ter nenhuma informação relevante
+
+133
+00:12:21.880 --> 00:12:25.680
+Mas se a gente voltar aqui no nosso produtos,
+
+134
+00:12:26.100 --> 00:12:31.840
+perceba que ele já retornou os três produtos que a gente tinha mantido.
+
+135
+00:12:31.840 --> 00:12:37.180
+E ele renovou, na verdade ele devolveu agora o status do cache como missing,
+
+136
+00:12:37.720 --> 00:12:40.980
+então ele perdeu o cache e ele teve que ir lá renovar.
+
+137
+00:12:41.080 --> 00:12:44.980
+Então ele chamou o backend e ele fez o armazenamento no cache.
+
+138
+00:12:42.040 --> 00:12:44.100
+teve que ir lá renovar, então ele chamou o backend e ele fez o armazenamento
+
+139
+00:12:44.100 --> 00:12:46.080
+no cache, então se eu chamar de novo
+
+140
+00:12:46.080 --> 00:12:47.720
+ele vai estar
+
+141
+00:12:47.720 --> 00:12:49.600
+reteado, e aí o age
+
+142
+00:12:49.600 --> 00:12:51.980
+ele foi resetado
+
+143
+00:12:51.980 --> 00:12:54.040
+então enquanto ele estiver
+
+144
+00:12:54.040 --> 00:12:55.140
+com esse cache aqui
+
+145
+00:12:55.140 --> 00:12:58.120
+ele vai estar funcionando, e quando der os 5 minutos
+
+146
+00:12:58.120 --> 00:12:59.620
+ele vai estar fazendo ali
+
+147
+00:12:59.620 --> 00:13:00.920
+o
+
+148
+00:13:00.920 --> 00:13:04.580
+o invalid cache
+
+149
+00:13:04.580 --> 00:13:05.260
+é até um ponto que eu esqueci de mostrar o inválido de cache.
+
+150
+00:13:07.720 --> 00:13:08.320
+É até um ponto que eu esqueci de mostrar,
+
+151
+00:13:10.800 --> 00:13:11.100
+mas a gente também consegue consultar o status do nosso cache.
+
+152
+00:13:15.640 --> 00:13:19.380
+Então, quando a gente acessa a nossa API de administração do plugin, a gente passa lá o ID do nosso cache,
+
+153
+00:13:20.360 --> 00:13:21.560
+e aqui a gente consegue ver.
+
+154
+00:13:22.200 --> 00:13:24.240
+Esse é o payload que ele armazenou,
+
+155
+00:13:24.340 --> 00:13:27.860
+então a gente indicou que era um JSON, então ele armazenou.
+
+156
+00:13:28.360 --> 00:13:31.660
+O TTL que ele está ativo, caso você queira consultar.
+
+157
+00:13:32.340 --> 00:13:37.700
+Os headers, então o último status que ele teve lá foi o missing, então agora ele consegue estar pegando.
+
+158
+00:13:39.060 --> 00:13:44.360
+A versão dele é o timestamp, o tamanho do body que ele entrega aqui para a gente também.
+
+159
+00:13:45.160 --> 00:13:52.300
+Aqui a data, nesse caso aqui está bem errado com o fuso horário e e o status
+
+160
+00:13:52.300 --> 00:13:58.220
+da requisição legal então você viu como é bem simples fazer a configuração de um
+
+161
+00:13:58.220 --> 00:14:03.340
+cache e conseguir aplicar ele ali no nosso banco de dados
+
+162
+00:14:03.340 --> 00:14:08.220
+então quando a gente fala ali do do nosso rédeas né deixa eu voltar aqui no
+
+163
+00:14:08.220 --> 00:14:16.640
+nosso carinho é quando está falando aqui do do x é que é chique ele vai ser
+
+164
+00:14:16.640 --> 00:14:20.400
+identificador único do desse item do cash então se a gente criar um novo
+
+165
+00:14:20.400 --> 00:14:25.680
+recurso uma nova pe ele ele vai ter um ID único.
+
+166
+00:14:27.500 --> 00:14:35.740
+Então, quando a gente fala ali do XCacheStatus, ele basicamente vai ter quatro status dentro
+
+167
+00:14:35.740 --> 00:14:38.380
+da estrutura do Kong.
+
+168
+00:14:38.580 --> 00:14:47.820
+Vai ter o miss, que é um erro, entre aspas, então a requisição deveria ser satisfeita pelo cache, o cache deveria existir.
+
+169
+00:14:48.600 --> 00:14:53.340
+Só que como ele não conseguiu encontrar, ele deixou de existir no nosso cache,
+
+170
+00:14:53.340 --> 00:14:57.960
+seja pelo TTL, o Time To Live, ou pelo invalidate manual,
+
+171
+00:14:58.660 --> 00:15:03.800
+a requisição foi encaminhada para o upstream, o nosso back-end configurado.
+
+172
+00:15:04.740 --> 00:15:06.060
+O hit, que é o acerto, o nosso back-end configurado. O hit, que é
+
+173
+00:15:06.060 --> 00:15:07.980
+o acerto, o sucesso
+
+174
+00:15:07.980 --> 00:15:10.020
+dele, que basicamente
+
+175
+00:15:10.020 --> 00:15:11.560
+a requisição foi satisfeita.
+
+176
+00:15:11.800 --> 00:15:14.000
+Ela conseguiu servir a requisição
+
+177
+00:15:14.000 --> 00:15:16.020
+a partir do cache.
+
+178
+00:15:16.880 --> 00:15:18.040
+Vai ter o
+
+179
+00:15:18.040 --> 00:15:19.060
+refresh, que é
+
+180
+00:15:19.060 --> 00:15:21.720
+quando acontece uma atualização.
+
+181
+00:15:22.580 --> 00:15:24.200
+Então, o recurso foi encontrado
+
+182
+00:15:24.200 --> 00:15:27.080
+dentro do cache, mas ele não p não pode satisfazer a requisição
+
+183
+00:15:27.080 --> 00:15:31.260
+devido ao comportamento do cache control,
+
+184
+00:15:31.260 --> 00:15:35.280
+que é um outro header que a gente pode estar utilizando,
+
+185
+00:15:36.500 --> 00:15:40.760
+ou porque ele atingiu o TTL definido,
+
+186
+00:15:40.900 --> 00:15:42.500
+então ele vai ter uma atualização.
+
+187
+00:15:43.960 --> 00:15:48.460
+Então, o legal que a gente conseguiu aqui é visualizar
+
+188
+00:15:48.460 --> 00:15:59.020
+então a gente chamou de novo ele trouxe os três e ele teve atualização então é ele não tinha o que
+
+189
+00:15:59.020 --> 00:16:11.980
+é que na verdade inspirou na via tt e ele foi lá e renovou esse cache. Então, se a gente chamar aqui de novo, ele já vai aparecer como hit, que foi acertado.
+
+190
+00:16:12.600 --> 00:16:15.960
+E o quarto que ele tem é o bypass, que é o ignorado,
+
+191
+00:16:15.960 --> 00:16:23.340
+que ele acaba ignorando a requisição, que ela não vai conseguir ser satisfeita pelo cache,
+
+192
+00:16:23.440 --> 00:16:26.500
+com base na configuração que você faz no plugin,
+
+193
+00:16:27.260 --> 00:16:32.360
+seja através de um header, algum query a mais que você colocou na requisição,
+
+194
+00:16:32.580 --> 00:16:37.240
+então você consegue configurar alguns parâmetros que quando eles forem enviados,
+
+195
+00:16:37.240 --> 00:16:43.260
+você consegue estar invalidando o cache.
+
+196
+00:16:46.000 --> 00:16:48.240
+Então quando a gente começa a olhar um um pouquinho pras boas práticas
+
+197
+00:16:48.240 --> 00:16:50.140
+né, então a gente tem que ter um TTL
+
+198
+00:16:50.140 --> 00:16:52.080
+apropriado né, então você tem que
+
+199
+00:16:52.080 --> 00:16:53.460
+conhecer ali o seu cenário
+
+200
+00:16:53.460 --> 00:16:55.980
+principalmente se for uma informação
+
+201
+00:16:55.980 --> 00:16:57.940
+crítica né, vamos supor um saldo
+
+202
+00:16:57.940 --> 00:16:59.120
+talvez você colocar
+
+203
+00:16:59.120 --> 00:17:01.600
+um TTL de 10 minutos
+
+204
+00:17:01.600 --> 00:17:03.740
+já pode ser prejudicial, porque
+
+205
+00:17:03.740 --> 00:17:06.040
+o cliente ele vai tá pagando as contas, só que
+
+206
+00:17:06.040 --> 00:17:07.980
+o saldo dele não foi
+
+207
+00:17:07.980 --> 00:17:10.040
+atualizado. Então, você tem que conhecer
+
+208
+00:17:10.040 --> 00:17:11.900
+esses mecanismos de
+
+209
+00:17:11.900 --> 00:17:14.160
+validação de cash. Então, quando você faz
+
+210
+00:17:14.160 --> 00:17:16.120
+o débito, você já invalida o
+
+211
+00:17:16.120 --> 00:17:17.900
+cash e cashia de novo.
+
+212
+00:17:18.020 --> 00:17:19.920
+E aí o cliente consegue ter essa informação
+
+213
+00:17:19.920 --> 00:17:22.320
+ali de uma forma mais otimizada.
+
+214
+00:17:23.560 --> 00:17:25.980
+Então, sempre configure ali os TTLs baseados
+
+215
+00:17:25.980 --> 00:17:28.800
+na frequência de atualização dos dados
+
+216
+00:17:28.800 --> 00:17:30.380
+conforme mandar
+
+217
+00:17:30.380 --> 00:17:32.340
+o seu requisito
+
+218
+00:17:32.340 --> 00:17:34.460
+e caso
+
+219
+00:17:34.460 --> 00:17:36.660
+for dados que eles mudam
+
+220
+00:17:36.660 --> 00:17:39.160
+com uma certa frequência
+
+221
+00:17:39.160 --> 00:17:40.640
+aí você conseguir
+
+222
+00:17:40.640 --> 00:17:42.700
+utilizar TTLs menores
+
+223
+00:17:42.700 --> 00:17:45.160
+Content Types é importante você também definir você conseguir utilizar ali TTLs menores.
+
+224
+00:17:49.300 --> 00:17:56.760
+Content types, então é importante você também definir. Então o cache vai só ser feito para o conteúdo apropriado.
+
+225
+00:17:56.900 --> 00:17:58.920
+Então se tivesse um bug aqui na minha API,
+
+226
+00:17:59.100 --> 00:18:05.740
+que ela retornasse por algum motivo um text plain em vez de um JSON
+
+227
+00:18:05.740 --> 00:18:08.220
+então o Kong ele conseguiria
+
+228
+00:18:08.220 --> 00:18:09.540
+ignorar o text plain
+
+229
+00:18:09.540 --> 00:18:12.200
+e manteria o cache só do JSON
+
+230
+00:18:12.200 --> 00:18:13.880
+então isso aí já você evita até de
+
+231
+00:18:13.880 --> 00:18:16.080
+ter um bug, o cliente
+
+232
+00:18:16.080 --> 00:18:17.580
+ele está vendo ali constantemente
+
+233
+00:18:17.580 --> 00:18:19.860
+um text plain em vez do JSON
+
+234
+00:18:19.860 --> 00:18:24.220
+e tente evitar
+
+235
+00:18:24.220 --> 00:18:28.140
+o cache ali de informações muito dinâmica,
+
+236
+00:18:28.140 --> 00:18:33.860
+o saldo foi um exemplo, mas há cenários que vai fazer sentido e outros que não,
+
+237
+00:18:34.360 --> 00:18:35.660
+ou então dados sensíveis,
+
+238
+00:18:36.060 --> 00:18:42.020
+então por exemplo um dado de um cartão de crédito no e-commerce
+
+239
+00:18:42.020 --> 00:18:44.460
+não seria tão prudente você armazenar num cache,
+
+240
+00:18:45.780 --> 00:18:46.960
+ou no caso ali,
+
+241
+00:18:47.220 --> 00:18:48.480
+o dígito verificador.
+
+242
+00:18:50.360 --> 00:18:51.300
+Monitoramento, então,
+
+243
+00:18:52.220 --> 00:18:53.140
+seria interessante
+
+244
+00:18:53.140 --> 00:18:55.100
+você ter ali uma visão no Grafana,
+
+245
+00:18:55.380 --> 00:18:57.160
+Promifios, ou qualquer
+
+246
+00:18:57.160 --> 00:18:58.640
+outra ferramenta de monitoramento.
+
+247
+00:18:59.240 --> 00:19:01.340
+A taxa de hit e miss
+
+248
+00:19:01.340 --> 00:19:02.820
+do seu cache, então a quantidade
+
+249
+00:19:02.820 --> 00:19:05.320
+de acertos
+
+250
+00:19:05.320 --> 00:19:07.520
+Que ele conseguiu fazer o cache
+
+251
+00:19:07.520 --> 00:19:08.800
+E outros que ele fez
+
+252
+00:19:08.800 --> 00:19:11.880
+O aperca e também o refresh
+
+253
+00:19:11.880 --> 00:19:13.260
+Seria interessante para vocês terem
+
+254
+00:19:13.260 --> 00:19:15.020
+Um controle mais apurado
+
+255
+00:19:15.020 --> 00:19:17.340
+E aí vocês vão fazer esses ajustes
+
+256
+00:19:17.340 --> 00:19:18.980
+Com base nas suas métricas
+
+257
+00:19:18.980 --> 00:19:20.240
+Dentro da sua plataforma
+
+258
+00:19:20.240 --> 00:19:22.840
+Então acho que
+
+259
+00:19:22.840 --> 00:19:25.820
+Seria bacana vocês aí estar praticando um pouquinho,
+
+260
+00:19:26.000 --> 00:19:27.940
+alterando um pouquinho do
+
+261
+00:19:27.940 --> 00:19:28.860
+TTL,
+
+262
+00:19:29.500 --> 00:19:31.900
+observando ali como que é o comportamento da sua
+
+263
+00:19:31.900 --> 00:19:32.500
+aplicação.
+
+264
+00:19:34.000 --> 00:19:35.760
+A gente acabou não simulando aqui, mas você poderia
+
+265
+00:19:35.760 --> 00:19:36.820
+deletar lá na mão
+
+266
+00:19:36.820 --> 00:19:39.940
+pelo banco de dados e você está fazendo
+
+267
+00:19:39.940 --> 00:19:41.960
+o consumo ali do
+
+268
+00:19:41.960 --> 00:19:43.860
+cache, vamos supor que esse cache dure
+
+269
+00:19:43.860 --> 00:19:44.820
+12 horas,
+
+270
+00:19:46.460 --> 00:19:48.060
+coloque ali alguns outros content types
+
+271
+00:19:48.060 --> 00:19:49.680
+e faça essa
+
+272
+00:19:49.680 --> 00:19:52.300
+validação e óbvio
+
+273
+00:19:52.300 --> 00:19:54.060
+crie ali
+
+274
+00:19:54.060 --> 00:19:56.400
+cache para cenários de consumers
+
+275
+00:19:56.400 --> 00:19:58.460
+com a parte
+
+276
+00:19:58.460 --> 00:19:59.200
+de autenticação
+
+277
+00:19:59.200 --> 00:20:02.080
+então acho que seria legal vocês agora estarem
+
+278
+00:20:02.080 --> 00:20:03.080
+fazendo essa
+
+279
+00:20:03.080 --> 00:20:06.080
+exploração com esses outros cenários.
+
+280
+00:20:06.780 --> 00:20:07.140
+Fechou?
+
+281
+00:20:07.580 --> 00:20:09.660
+Então, muito obrigado aqui por ter assistido essa aula.
+
+282
+00:20:10.420 --> 00:20:16.120
+Nos próximos tópicos, a gente vai estar explorando um pouquinho de outras estratégias,
+
+283
+00:20:16.120 --> 00:20:23.040
+um pouco mais avançado para a gente estar utilizando o cache dentro do nosso Congo.
+
+284
+00:20:23.660 --> 00:20:24.040
+Fechou?
+
+285
+00:20:24.180 --> 00:20:24.640
+Então, é isso.
+
+286
+00:20:24.820 --> 00:20:26.220
+Muito obrigado por ter assistido essa aula.
+
+287
+00:20:26.380 --> 00:20:28.480
+Um forte abraço e até a próxima.
+

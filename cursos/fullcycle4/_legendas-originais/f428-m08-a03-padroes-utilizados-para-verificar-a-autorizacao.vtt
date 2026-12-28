@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.920
+Vamos falar agora sobre padrões de autorização, ou seja, padrões que vão nos ajudar a aplicar essa autorização,
+
+2
+00:00:08.080 --> 00:00:11.960
+verificando se o usuário tem permissão para poder executar tal tarefa ou não.
+
+3
+00:00:12.700 --> 00:00:20.400
+O que eu vou falar aqui serve para qualquer linguagem de programação ou frameworks, desses frameworks mais modernos.
+
+4
+00:00:20.960 --> 00:00:27.400
+Apesar da gente ver depois ali com o ExpressJS, esse conceito serve para a sua linguagem preferida.
+
+5
+00:00:28.080 --> 00:00:36.820
+Então, pensando em aplicar essa verificação, se o usuário tem permissão para poder executar tais coisas,
+
+6
+00:00:37.320 --> 00:00:42.340
+a primeira estrutura que nos vem à cabeça, como a gente usou na última aula, são ifs.
+
+7
+00:00:42.760 --> 00:00:45.820
+A gente vai usando ifs espalhados em todos os lugares.
+
+8
+00:00:46.080 --> 00:00:48.400
+Vai se espalhando ifs
+
+9
+00:00:48.400 --> 00:00:50.420
+se tem determinada
+
+10
+00:00:50.420 --> 00:00:52.120
+role ou não.
+
+11
+00:00:52.240 --> 00:00:53.980
+A gente ainda está aqui na...
+
+12
+00:00:53.980 --> 00:00:56.140
+Não começamos nem a implementar
+
+13
+00:00:56.140 --> 00:00:58.200
+ainda diretamente o writeback,
+
+14
+00:00:58.580 --> 00:00:59.320
+mas seria isso.
+
+15
+00:00:59.920 --> 00:01:01.980
+A questão não é criminalizar o if,
+
+16
+00:01:02.040 --> 00:01:04.420
+ele pode ser necessário em determinadas situações.
+
+17
+00:01:04.560 --> 00:01:07.940
+Você está verificando alguma questão mais específica,
+
+18
+00:01:08.040 --> 00:01:11.060
+aí você vai usar um if lá num determinado momento do código.
+
+19
+00:01:11.200 --> 00:01:15.220
+Agora, se a gente só usa ifs para poder fazer essa verificação,
+
+20
+00:01:15.900 --> 00:01:19.960
+então nós estamos correndo um sério risco de tornar a nossa aplicação
+
+21
+00:01:19.960 --> 00:01:23.040
+muito difícil de refatorar e se manter ao longo do tempo.
+
+22
+00:01:23.040 --> 00:01:28.080
+E com certeza a gente vai ter uma aplicação com um tempo de vida longo.
+
+23
+00:01:28.600 --> 00:01:32.920
+Ela tem que ter essa manutenção, ela tem que estar apta à mudança.
+
+24
+00:01:34.100 --> 00:01:36.580
+Isso não pode ser um parto, uma dor.
+
+25
+00:01:37.200 --> 00:01:40.600
+Quando eu utilizo o IFES, eu vou diluindo isso, vai se espalhando,
+
+26
+00:01:40.700 --> 00:01:44.340
+vai se tornando cada vez mais difícil de entender o que está acontecendo,
+
+27
+00:01:44.340 --> 00:01:46.740
+vai entrando em conflito com as regras de negócio.
+
+28
+00:01:47.320 --> 00:01:53.300
+Então, nós temos que combinar esses IFs, pelo menos, com outras estruturas
+
+29
+00:01:53.300 --> 00:01:56.420
+para tornar o nosso código mais sustentável.
+
+30
+00:01:56.420 --> 00:02:00.900
+O primeiro padrão que nós vamos ver aqui são os middles,
+
+31
+00:02:01.140 --> 00:02:05.240
+que nós já vimos como que se funciona com o próprio
+
+32
+00:02:05.240 --> 00:02:07.120
+Express
+
+33
+00:02:07.120 --> 00:02:11.000
+então quando o usuário faz a chamada aqui para o sistema
+
+34
+00:02:11.000 --> 00:02:13.720
+eu vou ter uma estrutura
+
+35
+00:02:13.720 --> 00:02:17.460
+que vai preceder a execução da minha rota
+
+36
+00:02:17.460 --> 00:02:19.320
+que é o middler
+
+37
+00:02:19.320 --> 00:02:21.800
+e aí você tem várias formas de fazer
+
+38
+00:02:21.800 --> 00:02:24.000
+essa verificação
+
+39
+00:02:24.000 --> 00:02:28.880
+eu posso ter um middler registrado aqui pré essa rota, que ele
+
+40
+00:02:28.880 --> 00:03:06.060
+tem acesso às roles que são permitidas, ou talvez até eu tenha aqui um mapeamento global, rota midor, e aí tem algo global que ele acaba consultando para poder depois fazer o acesso aqui.
+
+41
+00:03:06.260 --> 00:03:09.840
+Então, eu não teria mais esses ifs aqui a princípio.
+
+42
+00:03:09.980 --> 00:03:15.920
+Então, essa verificação a princípio, se eu sou um administrador,
+
+43
+00:03:16.360 --> 00:03:19.080
+se eu sou um professor ou qualquer outro papel,
+
+44
+00:03:20.140 --> 00:03:23.340
+ficando no middle, a gente deixa de usar uma série de ifs,
+
+45
+00:03:23.340 --> 00:03:28.840
+mas onde que eu usaria um if? Às vezes eu tenho que verificar, ele é um professor, mas
+
+46
+00:03:28.840 --> 00:03:36.400
+eu tenho que verificar determinado atributo, entraria depois lá no Aback que a gente vai ver depois.
+
+47
+00:03:36.400 --> 00:03:39.180
+Mas o ponto é que eu vou eliminando
+
+48
+00:03:39.180 --> 00:03:40.760
+esses ifs aqui.
+
+49
+00:03:40.760 --> 00:03:43.200
+Mas decorator
+
+50
+00:03:43.200 --> 00:03:46.740
+também é um padrão interessante para poder usar nisso.
+
+51
+00:03:54.420 --> 00:04:07.200
+Decorator é um padrão que existe nessas linguagens mais novas. ele pode agir diretamente ali na rota
+
+52
+00:04:07.200 --> 00:04:09.160
+isso depende muito de como a linguagem
+
+53
+00:04:09.160 --> 00:04:11.060
+está fazendo essa implementação
+
+54
+00:04:11.060 --> 00:04:15.080
+ou ele pode agir também em conjunto com
+
+55
+00:04:15.080 --> 00:04:16.340
+os midrots, mas
+
+56
+00:04:16.340 --> 00:04:19.400
+o que a gente tem que entender a princípio
+
+57
+00:04:19.400 --> 00:04:21.060
+é que midrots é um design
+
+58
+00:04:21.060 --> 00:04:21.900
+pattern
+
+59
+00:04:21.900 --> 00:04:24.780
+tá, então
+
+60
+00:04:24.780 --> 00:04:28.120
+decorator é um design pattern. Tá? Então,
+
+61
+00:04:30.280 --> 00:04:31.540
+decorator é um padrão de design muito importante.
+
+62
+00:04:31.540 --> 00:04:33.940
+E ele tem
+
+63
+00:04:33.940 --> 00:04:35.540
+dois objetivos.
+
+64
+00:04:36.600 --> 00:04:37.900
+Obviamente decorar,
+
+65
+00:04:38.400 --> 00:04:40.000
+mas aqui eu prefiro falar
+
+66
+00:04:40.000 --> 00:04:41.440
+documentar algo
+
+67
+00:04:41.440 --> 00:04:42.420
+ou
+
+68
+00:04:42.420 --> 00:04:46.680
+alterar a influência de algo.
+
+69
+00:04:51.960 --> 00:04:56.580
+E nós podemos trabalhar com, isso depende do framework que você está fazendo,
+
+70
+00:04:56.980 --> 00:05:00.180
+nós podemos trabalhar das duas formas aqui.
+
+71
+00:05:00.180 --> 00:05:04.480
+Vamos imaginar então, quando eu estou acessando a minha rota,
+
+72
+00:05:05.840 --> 00:05:12.500
+aqui. Vamos imaginar então, quando eu estou acessando a minha rota, eu poderia ter aqui em cima, normalmente esse decorator tem uma sintaxe assim na maioria das linguagens, eu
+
+73
+00:05:12.500 --> 00:05:45.400
+coloco aqui, por exemplo, roles, tem que ser admin e professor. Então esse decorator aqui, talvez o nome dele não estaria legal, mas ele por si só já tem o código para evitar acessar a rota e ele já consegue retornar um erro caso a role do usuário autenticado não contenha essas roles específicas, talvez o nome
+
+74
+00:05:45.400 --> 00:05:46.940
+requiresAuth
+
+75
+00:05:46.940 --> 00:05:50.400
+seria melhor aqui nesse caso para mostrar que
+
+76
+00:05:50.400 --> 00:05:55.720
+o middleware tem uma ação, então ele está alterando a influência da rota em si,
+
+77
+00:05:55.720 --> 00:05:56.760
+no caso da
+
+78
+00:05:56.760 --> 00:05:58.380
+função que vai ser
+
+79
+00:05:58.380 --> 00:05:59.540
+executada.
+
+80
+00:05:59.540 --> 00:06:04.080
+Mas eu poderia colocar aqui um roles
+
+81
+00:06:04.080 --> 00:06:06.160
+com admin e teacher também,
+
+82
+00:06:06.280 --> 00:06:09.080
+isso aqui é um outro modelo que é utilizado.
+
+83
+00:06:11.600 --> 00:06:13.840
+Nesse segundo aqui eu estou documentando.
+
+84
+00:06:15.200 --> 00:06:22.080
+Então, o que vai acontecer aqui?
+
+85
+00:06:25.100 --> 00:06:26.560
+Eu vou ter um middle.
+
+86
+00:06:32.800 --> 00:06:40.740
+E esse middle, ele sabe qual rota que vai ser executada logo em seguida se der tudo certo.
+
+87
+00:06:41.660 --> 00:06:46.200
+Então, ele consegue pegar o contexto da execução
+
+88
+00:06:46.200 --> 00:06:59.420
+e ele consegue extrair as informações necessárias.
+
+89
+00:07:06.700 --> 00:07:15.360
+Esse é o ponto.
+
+90
+00:07:20.180 --> 00:07:20.360
+Antes aqui ele extrai, ah, eu preciso de admin e de teacher.
+
+91
+00:07:26.100 --> 00:07:26.780
+Então aqui acontece a verificação e ele já despacha o erro.
+
+92
+00:07:30.180 --> 00:07:31.120
+Isso vai depender muito de como o framework trabalha.
+
+93
+00:07:35.880 --> 00:07:37.840
+Eu fiz a implementação aqui no Express, para a gente poder ver como que se funciona.
+
+94
+00:07:42.360 --> 00:07:45.200
+Na verdade, eu até coloquei esse nome de arquivo aqui, decorator, não tem só decorator aqui, eu vou colocar
+
+95
+00:07:45.200 --> 00:07:52.520
+authorization patterns, vai ser melhor.
+
+96
+00:07:54.000 --> 00:07:59.800
+Então aqui está um midor, um exemplo de um midor que faz a verificação,
+
+97
+00:07:59.800 --> 00:08:06.900
+esse aqui seria um exemplo para poder trabalhar com a estrutura nativa do próprio express.
+
+98
+00:08:19.940 --> 00:08:25.340
+Nós vamos passar quais são as roles que tem que ter para poder acessar aquele recurso. Então, esse middle ele vai retornar
+
+99
+00:08:25.340 --> 00:08:26.180
+a função
+
+100
+00:08:26.180 --> 00:08:29.120
+que recebe a request response
+
+101
+00:08:29.120 --> 00:08:29.640
+next
+
+102
+00:08:29.640 --> 00:08:33.240
+aí dessa listinha aqui eu verifico
+
+103
+00:08:33.240 --> 00:08:34.280
+se o usuário
+
+104
+00:08:34.280 --> 00:08:37.100
+tem alguma delas, se ele não tem
+
+105
+00:08:37.100 --> 00:08:38.060
+nenhuma delas
+
+106
+00:08:38.060 --> 00:08:44.120
+eu retorno o erro
+
+107
+00:08:44.120 --> 00:08:45.160
+então ficaria exatamente dessa forma aqui eu retorno o erro.
+
+108
+00:08:47.380 --> 00:08:50.120
+Então ficaria exatamente dessa forma aqui.
+
+109
+00:08:54.580 --> 00:08:55.480
+O Express permite que na hora de fazer a configuração da rota,
+
+110
+00:09:00.340 --> 00:09:09.720
+eu coloque um midder que vai preceder exatamente essa execução. Mas eu tenho aquele midder lá que faz a autenticação, que ele executa lá atrás.
+
+111
+00:09:12.180 --> 00:09:17.220
+Então esse aqui é um middleware específico dessa execução que poderia ser reusado aqui nas outras
+
+112
+00:09:17.220 --> 00:09:21.900
+também. Eu passei aqui a minha listinha, ele já faz a validação para mim.
+
+113
+00:09:27.700 --> 00:09:37.140
+Acho que eu tô rodando aqui o meu projeto, deixa eu ver.
+
+114
+00:09:41.340 --> 00:09:43.920
+que eu acho que é o usuário que está relacionado aqui com o curso
+
+115
+00:09:41.340 --> 00:09:43.920
+Então a gente pode pegar aqui o teacher1, que eu acho que é o usuário, que está relacionado aqui com o curso.
+
+116
+00:09:43.920 --> 00:09:46.400
+vou colocar
+
+117
+00:09:46.400 --> 00:09:49.640
+teacher1
+
+118
+00:09:49.640 --> 00:09:51.040
+ah, eu consigo criar
+
+119
+00:09:51.040 --> 00:09:54.240
+agora se eu for um usuário
+
+120
+00:10:00.240 --> 00:10:01.500
+que é estudante
+
+121
+00:10:01.500 --> 00:10:03.720
+então aqui
+
+122
+00:10:03.720 --> 00:10:08.220
+vou colocar como student1
+
+123
+00:10:08.220 --> 00:10:11.980
+e ele vai negar. Então, por caso
+
+124
+00:10:11.980 --> 00:10:16.140
+do express que trabalha, tem muitos frameworks na comunidade
+
+125
+00:10:16.140 --> 00:10:18.900
+Node que são assim, trabalham com essas funções,
+
+126
+00:10:19.900 --> 00:10:23.780
+um middle seria mais adequado.
+
+127
+00:10:25.500 --> 00:10:28.460
+Mas como que seria a implementação de um decorator?
+
+128
+00:10:29.880 --> 00:10:31.200
+Isso aqui seria um decorator.
+
+129
+00:10:31.320 --> 00:10:34.440
+Decorator sempre, em qualquer linguagem, vai ser uma função
+
+130
+00:10:34.440 --> 00:10:43.180
+que aí você tem acesso ao contexto do que está sendo executado.
+
+131
+00:10:43.180 --> 00:10:48.160
+Porque você pode estar em uma função XPTO
+
+132
+00:10:48.160 --> 00:10:52.040
+e aí você coloca o decorator em cima dela.
+
+133
+00:10:57.920 --> 00:11:00.000
+Então, esse decorator tem acesso aos metadados
+
+134
+00:11:00.700 --> 00:11:02.120
+do que está sendo executado.
+
+135
+00:11:02.720 --> 00:11:07.500
+Seja uma função, o decorator também pode ser usado em uma classe,
+
+136
+00:11:12.780 --> 00:11:16.140
+ou pode ser usado em uma variável qualquer,
+
+137
+00:11:19.140 --> 00:11:21.380
+como ainda em um método.
+
+138
+00:11:22.480 --> 00:11:28.060
+No caso do JavaScript, nós não conseguimos utilizar o decorator numa função.
+
+139
+00:11:28.740 --> 00:11:31.420
+A função não está dentro de uma classe.
+
+140
+00:11:32.100 --> 00:11:34.780
+Tem a diferença entre função e método.
+
+141
+00:11:34.880 --> 00:11:37.140
+Já em outras linguagens, é possível.
+
+142
+00:11:37.280 --> 00:11:39.380
+Você tem que verificar a linguagem.
+
+143
+00:11:39.380 --> 00:11:42.360
+Então, não daria para usar, aqui no caso do Express,
+
+144
+00:11:43.140 --> 00:11:47.980
+nem se eu quisesse separar essa funçãozinha aqui não ia dar certo, tá?
+
+145
+00:11:49.780 --> 00:11:59.500
+Mas eu consigo se eu quiser mudar o estilo do Express criando uma espécie de um controller, dá pra poder fazer.
+
+146
+00:12:00.840 --> 00:12:05.280
+Mas eu tenho que alterar a estrutura dele, programar algumas coisas que não é complicado,
+
+147
+00:12:06.020 --> 00:12:09.780
+mas normalmente se trabalha dessa forma aqui, se a aplicação for um pouco maior,
+
+148
+00:12:10.380 --> 00:12:14.080
+aí tem aplicações que o implementam dessa forma, mas enfim.
+
+149
+00:12:15.320 --> 00:12:19.220
+O decorator, essas informações aqui, é justamente o contexto,
+
+150
+00:12:19.960 --> 00:12:27.160
+aí eu receberia aqui as informações da classe, da variável ou do método específico.
+
+151
+00:12:27.240 --> 00:12:35.220
+Mas eu consigo pegar aqui nesse caso qual é o método original que vai ser executado,
+
+152
+00:12:35.220 --> 00:12:48.920
+e aí esse descriptor.value que é a função, eu estou criando uma função que vai ser executada antes da minha função original que eu gravei aqui em cima,
+
+153
+00:12:49.000 --> 00:12:53.780
+porque eu estou alterando a função que vai ser executada de fato.
+
+154
+00:12:54.880 --> 00:13:05.340
+Então, se eu colocar esse decorator, no caso, aqui, eu estou alterando como o método vai ser executado,
+
+155
+00:13:05.380 --> 00:13:07.440
+a influência que a gente tinha falado lá.
+
+156
+00:13:07.880 --> 00:13:09.280
+Então, ela verificou se está tudo ok,
+
+157
+00:13:09.420 --> 00:13:12.260
+aí aqui faz esse apply passando as três informações
+
+158
+00:13:12.260 --> 00:13:15.760
+para que ela seja executada.
+
+159
+00:13:17.500 --> 00:13:19.640
+Então, no caso desse decorator aqui,
+
+160
+00:13:20.320 --> 00:13:22.260
+nós estamos fazendo com que o decorator
+
+161
+00:13:22.260 --> 00:13:25.320
+já haja fazendo essa verificação.
+
+162
+00:13:26.080 --> 00:13:31.040
+Mas o que você vai normalmente encontrar em frameworks não é esse modelo.
+
+163
+00:13:31.040 --> 00:13:37.260
+O decorator vai apenas registrar as roles específicas.
+
+164
+00:13:37.760 --> 00:13:42.740
+Aí, num midder da forma que a linguagem trabalha,
+
+165
+00:13:44.440 --> 00:13:47.240
+imaginando que você tenha...
+
+166
+00:13:47.240 --> 00:13:53.560
+isso aqui eu vou até deixar comentado para quem não tem influência depois,
+
+167
+00:13:54.180 --> 00:14:01.020
+mas a gente vai ter lá o midr xpto.
+
+168
+00:14:02.600 --> 00:14:09.280
+Em determinadas linguagens, com frameworks, esse middle pode ser uma classe também, não tem problema nenhum,
+
+169
+00:14:10.160 --> 00:14:28.940
+mas você vai ter um serviço, alguma estrutura do contexto da execução, então desse contexto eu consigo extrair as informações dos decorators.
+
+170
+00:14:30.740 --> 00:14:37.300
+Então, desse contexto, eu quero pegar aqui as roles.
+
+171
+00:14:38.500 --> 00:14:45.360
+Então, eu teria aqui as roles envolvidas. Aí a questão vai ser comparar
+
+172
+00:14:45.360 --> 00:14:48.460
+as roles
+
+173
+00:14:48.460 --> 00:14:49.600
+do contexto
+
+174
+00:14:49.600 --> 00:14:50.920
+de execução
+
+175
+00:14:50.920 --> 00:14:53.220
+com
+
+176
+00:14:53.220 --> 00:14:55.620
+as do usuário.
+
+177
+00:14:56.500 --> 00:14:57.840
+Aqui o uso, enfim,
+
+178
+00:14:58.360 --> 00:15:00.240
+do usuário autenticado.
+
+179
+00:15:01.760 --> 00:15:01.780
+Tá?
+
+180
+00:15:02.560 --> 00:15:03.780
+Mas imagina dessa forma,
+
+181
+00:15:03.960 --> 00:15:06.620
+como que fica mais interessante
+
+182
+00:15:06.620 --> 00:15:08.640
+porque eu não preciso mais
+
+183
+00:15:08.640 --> 00:15:11.320
+desse if aqui
+
+184
+00:15:11.320 --> 00:15:14.900
+fica no middle, fica muito melhor o reuso disso
+
+185
+00:15:14.900 --> 00:15:18.500
+mas pode, como eu falei em determinadas situações
+
+186
+00:15:18.500 --> 00:15:20.800
+que a gente tenha que fazer uma outra
+
+187
+00:15:20.800 --> 00:15:24.400
+isso aqui seria uma pré-verificação, poderia ter uma verificação
+
+188
+00:15:24.400 --> 00:15:31.420
+mais específica, mas fica muito mais fácil de fazer a manutenção disso.
+
+189
+00:15:31.520 --> 00:15:38.080
+Então fique de olho nesse caso e evite fazer esses ifs aqui dificultando a manutenção do seu código.
+

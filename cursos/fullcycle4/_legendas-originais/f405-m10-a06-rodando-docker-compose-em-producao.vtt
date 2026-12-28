@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.790 --> 00:00:29.110
+Nesta aula, nós vamos ver o Docker Compose na prática em produção. Este VSCode já está conectado na VPS da DigitalOcean através do Remote SSH que eu tinha apontado na aula anterior. Você vai encontrar no projeto principal uma pasta Production dentro de Source e todo esse código fonte disponível, mas aqui eu só estou com a parte do Production.
+
+2
+00:00:30.630 --> 00:00:54.500
+Eu já quero rodar o projeto para que nós vejamos aquele exemplo da arquitetura da solução funcionando e depois nós vamos vendo os detalhes envolvidos. Na raiz do projeto temos o compose.prod.yml com todas as configurações do nosso Docker Compose de produção para aquela arquitetura do projeto que nós vimos há duas aulas atrás.
+
+3
+00:00:55.360 --> 00:01:21.690
+Nós vamos passar cada detalhe que tem dentro desse arquivo, mas nós temos muitas informações e comentários que vão te ajudar a entender determinadas configurações, a demonstração de mais opções de configuração, por exemplo, para o volume, eu coloquei uma opção que nós poderíamos criar um volume diferenciado, enfim. Aproveite esse arquivo para que você possa expandir os seus estudos.
+
+4
+00:01:22.690 --> 00:01:46.950
+Para rodar esse projeto, basta entrar na pasta production e fazer um docker compose-f apontando para o arquivo, que eu não tenho nome convencional, e fazendo um up. Não precisa colocar menos, menos, build. Por quê? Aqui embaixo temos o serviço do nginx e do app.
+
+5
+00:01:47.440 --> 00:02:12.600
+Apesar de estarmos colocando um build que está apontando para a pasta app, que é onde está a aplicação Node.js com o Dockerfile de produção, nós não faremos esse build em produção. Ele vai pegar algo pronto já da imagem. Então, na verdade, até nós temos uma opção que é recomendada de ser utilizada para que ele não faça o build nesse ambiente, que é o nobuild.
+
+6
+00:02:13.970 --> 00:02:38.200
+Apesar de ele estar constando com as duas, se a imagem não existir, se ele não conseguir encontrar a imagem, ele não tenta o build. A ideia é já pegar pronto. Mas aqui nós podemos fazer com ela apenas para facilitar o deploy. Eu crio um arquivo, que é um shell script, que vai preparar o ambiente. Na verdade não tem nada além a ser preparado, exceto a parte de secrets.
+
+7
+00:02:39.870 --> 00:03:09.350
+Todo token de API sem informação sensível que vai ser passada para os containers, é importante que você passe-as via secrets e não coloque essa informação hard-coded aqui. Vamos pegar o caso do Postgres, que permite até trabalhar diretamente com arquivos na configuração de usuário e de senha. Ele tem a variável de password.file,
+
+8
+00:03:10.430 --> 00:03:38.600
+Estamos apontando para aquele caminho que já vimos no curso do Run Secrets para o DB PaaS ou o DB User. Eles vão ser montados porque nós estamos colocando essa configuração aqui. Tem a parte de Secrets que já está montada. Então, esse shell script... Primeiro detalhe, faça um chmod mais x nele para que você possa fazer a execução.
+
+9
+00:03:40.250 --> 00:04:01.160
+diretamente, então ele vai criar e depois vai fazer o up-build conforme eu falei, só que não seria recomendado para o ambiente de produção então vamos lá como eu já tenho os secrets criados
+
+10
+00:04:02.390 --> 00:04:29.150
+Ele vai executar mais rapidamente. Aqui nós já temos uma criação mais apurada de redes, dois volumes, o container do banco de dados, o Node.js e o Nginx. Veja que o último a ser criado aqui nessa ordem é o próprio Nginx. Primeiro foi o banco. Aí ele mostra os logs das três réplicas que
+
+11
+00:04:29.810 --> 00:04:56.170
+Tem um health check que vai ser acessado, por isso que já gerou esses logs. Ele espera para ver se tudo está saudável. Tudo está saudável. Então, nós já conseguimos acessar a aplicação. Obviamente, não é do localhost. Nós temos aqui o IP. O IPS. Vamos colocar aqui, então. A minha aplicação já está funcionando.
+
+12
+00:04:56.390 --> 00:05:13.700
+E tem o health barra health que demonstra que a aplicação está saudável. Poderia retornar qualquer coisa aqui, um JSON, enfim, vai retornar um 200. Nós já sabemos que está ok. Podemos rodar por precaução.
+
+13
+00:05:16.250 --> 00:05:43.030
+docker compose-f apontando para o arquivo fazendo pass. Então, apesar de estar um pouco nebuloso por conta do tamanho do meu vscode, tudo está como up. Então, significa que tudo está ok. Ele sempre, na verdade, está olhando para a questão da saúde do container, não é a configuração
+
+14
+00:05:43.640 --> 00:06:00.920
+Lembre-se daquelas recomendações que eu tinha demonstrado. Agora vamos ver os detalhes desse Docker Compose. Começando pela parte de redes, nós podemos usar apenas a rede padrão
+
+15
+00:06:02.030 --> 00:06:22.300
+Quando você sobe os containers, ele cria uma rede entre todos os containers para que eles possam se comunicar. Isso já é suficiente. Mas nós podemos criar redes para fazer isolamento, fazer com que containers não possam enxergar outros. Já outros containers podem enxergar outros.
+
+16
+00:06:22.590 --> 00:06:50.900
+por questão de segurança e conveniência. Aqui eu fiz uma configuração semelhante a esse caso. Nós vamos ter duas redes, front-end e back-end. No front-end vai estar ligada apenas ao Nginx. Já o back-end vai ligar todo mundo. O próprio Nginx com o Node e o banco de dados. Porque, nesse caso,
+
+17
+00:06:52.030 --> 00:07:19.860
+Somente quem tem acesso ao back-end tem acesso ao banco de dados e ao Node. Quem não está nessa rede não tem acesso. Aqui eu fiz configuração até de faixa de IP, utilizando o IPAM. E isso aqui não é necessário para essa aplicação, mas nós podemos colocar aqui uma subnet, colocando uma faixa de IP, começando com 7220,
+
+18
+00:07:19.950 --> 00:07:40.600
+Eu sei que todos os containers que estão nessa rede são containers, poderia ser um monte de nginx. Então, isso ajuda a fazer monitoramento, até configurar firewall e outras coisas. Também temos configuração de labels, e aqui nós temos o momento para fazer as labels brilharem.
+
+19
+00:07:40.600 --> 00:08:00.260
+Ela pode parecer uma informação ingênua, mas ela vai ajudar na formalidade. Se tem uma coisa que nós precisamos em produção, é ser formais, ser explícitos o que é cada coisa. Então essa aqui é a rede pública para o Indienex, é o acesso externo. Já o back-end,
+
+20
+00:08:01.070 --> 00:08:29.990
+vai ser acesso para o app do Node e o banco de dados. Obviamente também vai envolver o nginx, mas aqui eu ainda coloquei o internal true, porque ela tem isolamento total. Até mesmo para poder ajudar que o banco, de forma alguma, seja exposto. E uma outra faixa de IPs. Então aqui embaixo o nginx tem a rede front e back, porque ele tem que ter o back, senão ele não comunica com
+
+21
+00:08:30.250 --> 00:08:55.410
+o Node.js. Já o Node, só o back e o banco de dados, obviamente, back-end, porque aí ele não é exposto. Mas veja, não temos exposição de porta no banco. Também não temos exposição de porta com o Node.js. Apenas o expose, que é a mera formalidade. Somente o endnex que é acessível.
+
+22
+00:08:56.420 --> 00:09:22.930
+Então, nós podemos fazer ainda muito mais configurações dependendo do que existe dentro desse servidor. Posso ter vários Docker Composes, fazer isolamentos, fazer essa rede interna, criar faixas de IPs, e tudo isso vai me ajudar a organizar esse ambiente. Na parte de volumes, nós vamos ter dois volumes, um para o banco de dados e outro para os logs da aplicação do Node.js.
+
+23
+00:09:24.200 --> 00:09:40.310
+Todos os dois são com o driver local, que é o padrão do doc. Então aqui embaixo, vamos procurar o app. Tem a configuração de volumes, então app.logs aponta para barra app, barra logs.
+
+24
+00:09:40.550 --> 00:10:02.370
+Tudo que estiver aqui dentro vai ser preservado. A mesma coisa para o banco de dados. Tudo que queremos que seja, entre aspas, eterno, tem que ficar no volume. Então aqui o volume apontando para a pasta do Postgres, que é o var lib Postgres SQL data. Em boa parte, um volume local já é suficiente.
+
+25
+00:10:03.850 --> 00:10:16.410
+Mas, na parte de Drivers, nós podemos passar outras configurações para ter um armazenamento com outras possibilidades. Eu coloquei essas opções aqui e nós podemos...
+
+26
+00:10:17.690 --> 00:10:42.920
+até mudar o caminho de onde que é armazenado, porque um volume como esse, ele é autogerenciado e o Docker armazena da forma que ele quiser. Inclusive, não preciso nem de colocar esse driver local. Se eu colocar assim, xpto volume, dois pontos, sem nada, é a mesma coisa. Mas claro, a formalidade ajuda a entender melhor. Os labels também podem nos ajudar.
+
+27
+00:10:42.920 --> 00:10:59.540
+até rodar uma rotina de backup e olhar, peraí, quem que eu preciso fazer backup diariamente? Posso usar o backup e colocar a frequência? Podemos colocar aqui até tipo um cron para ver de quanto em quanto tempo que isso tem que ser feito o backup
+
+28
+00:11:01.080 --> 00:11:25.110
+Ah, esse backup é crítico. Isso poderia dar prioridade para ele. Como eu falei, é o momento das labels brilharem. Mas se eu quisesse ter um volume com mais performance para o banco de dados, nós poderíamos usar um block storage, que você faz a configuração na sua cloud. Toda cloud vai ter um volume como esse.
+
+29
+00:11:25.110 --> 00:11:54.400
+vai ficar montado na máquina e você faz a configuração como está aqui e aponta da mesma forma para o seu container. Aí tendo mais performance eu tenho experiência melhor com banco de dados. Então são esses os volumes criados. A parte de Secrets eu já tinha falado lá no começo do curso, nós vimos aqui novamente. Então todas as informações sensíveis estão sendo passadas dessa forma. Até mesmo acho que eu não mostrei o JWT
+
+30
+00:11:54.820 --> 00:12:13.440
+Vamos pegar aqui a parte do JWT. O JWT está sendo passado como secret para o app. Então, nós podemos ler lá de barra run secrets mais o JWT secret para poder pegar o valor
+
+31
+00:12:14.740 --> 00:12:39.980
+que é da chave que vai validar o JWT, eu não fico colocando nada sensível em variável de ambiente. Isso aqui é uma regra de ouro, porque tudo que eu colocar aqui de sensível fica hardcoded, corre o risco de você fazer um commit e fica rastreável de alguma forma, deixa um rastro ou em logs ou algo assim. Então sempre usar secrets.
+
+32
+00:12:42.870 --> 00:13:07.820
+para colocar essas informações. Nós estávamos aqui. Então, aqui começa a parte de serviços. Do int nex, peguei uma imagem padrão, nem coloquei uma versão, e é recomendado sempre usar uma versão em vez do latest, nesse caso. Porque senão ele sempre vai ficar pegando, pode ficar pegando uma versão mais atualizada.
+
+33
+00:13:08.990 --> 00:13:23.480
+A parte do restart, como eu havia falado, o unlessUnstopped, ele vai ficar sempre, se acontecer qualquer reinício, a menos que ele seja parado manualmente, que é o que eu ia falar, ele sempre vai rodar.
+
+34
+00:13:23.820 --> 00:13:52.640
+Mas tem as opções também de um failure, que teve determinado número de retentativas. Eu não quero que ele inicie mais. Então, essa política se define de acordo com o contexto da sua aplicação. No caso do Nginx, tem os volumes para compartilhar os arquivos de configuração, mas esses arquivos de configuração poderiam ser montados com uma imagem separada, mas como nós estamos colocando direto a imagem, a única forma de fazer isso
+
+35
+00:13:52.640 --> 00:14:09.420
+é via volume, mas tem uma parte aqui de certificados que nós poderíamos colocar os certificados, eu não coloquei essa parte aqui, para que, inclusive, eu vou até adicionar um git keep aqui
+
+36
+00:14:11.210 --> 00:14:38.610
+para que essa pasta depois possa fazer o commit dela. Vamos colocar tudo certificado, passa para lá. E aí nos arquivos de configuração temos todas as configurações. A questão é que dentro do próprio nginx, esse aqui é o arquivo de configuração padrão dele, aqui embaixo temos um upstream para o back-end. É aqui que temos a configuração tanto do load balancer quanto do proxy reverso.
+
+37
+00:14:40.370 --> 00:15:06.880
+Olha essa linha que está descrevendo um server apontando para o app na porta 3000 com o máximo de falhas 3, com fail timeout de 30 segundos, com o peso 1. Essa linha que faz com que o nginx pegue a requisição e redirecione, na verdade, para as três réplicas. E aqui é o docker
+
+38
+00:15:08.970 --> 00:15:33.320
+um pose que está fazendo o roadhog. Então, quando nós colocamos réplicas nos containers, temos um load balancer que faz já esse trabalho. Vou colocar como esse comentário para isso ficar bem claro.
+
+39
+00:15:34.650 --> 00:16:01.720
+Mas e se nós quiséssemos, de fato, que a configuração de um load balancer do nginx é essa aqui? Nós poderíamos colocar algo do tipo app1, app2 e app3. Se eu quisesse colocar nginx fazendo worldhobbit.
+
+40
+00:16:03.910 --> 00:16:29.870
+Porém, o nome do container, eu já fiz aqui a execução do comando para entrar no container do nginx, se eu fizer um curl apontando para o nome, na verdade, oficial do container app1, que é o docker production app1, com underscore e traço, eu consigo aqui a resposta. Então, eu poderia pegar
+
+41
+00:16:30.360 --> 00:16:55.910
+esse nome e passar pra cá. Aí a questão justamente é organização porque uma vez que eu não mude esse projeto de pasta ele fica dessa mesma forma não teria problema nenhum poderia continuar rodando isso aqui mas a gente sabe né que as mudanças acontecem então nós poderíamos usar
+
+42
+00:17:00.750 --> 00:17:28.150
+Sempre, vamos pegar aqui a parte do app, um container name não funcionaria, porque na hora que nós vamos subir, pegar o comando novamente, aqui eu vou fazer um stop.
+
+43
+00:17:29.910 --> 00:17:59.590
+de todos os containers. Se eu fizer um up, como eu estou utilizando réplica, ele não deixa fazer um containerName. Porque o containerName é um nome único. Então eu não poderia ter uma informação como essa. Então eu poderia usar variável de ambiente para poder jogar esse valor aqui
+
+44
+00:18:02.380 --> 00:18:31.520
+passando essa variável de ambiente na configuração do nginx que seria o nome padrão até o número de réplicas daria para poder fazer várias coisas aqui se eu quisesse algo mais dinâmico aí já entraria em outra seara mas a gente pode daqui a pouco aumentar de 3 para 5 réplicas enfim mas mantendo as três poderíamos colocar as três linhas com o valor de uma variável
+
+45
+00:18:31.810 --> 00:18:52.600
+de ambiente dentro do conf. Voltando para o doc compose de produção, temos aquela configuração do depends on e health check. Uma vez que o nginx depende do app, então temos aqui uma condition de service started, pelo menos, porque senão o nginx pode ter problemas
+
+46
+00:18:53.960 --> 00:19:21.770
+para identificar o app e não iniciar, mas ele também tem aqui o seu devido health check para mostrar que ele está saudável. Estamos fazendo aqui um wget pro localhost barra health, que vai acabar apontando para o Node.js. Aqui eu quero ver a saúde não somente dele, mas relacionado ao outro container também.
+
+47
+00:19:22.210 --> 00:19:50.280
+E pela primeira vez, vamos falar sobre o deploy, que antes era algo usado apenas pelo Docker Suave, mas essa instrução já é lida diretamente pelo Docker Compose. A parte de resources, podemos colocar limites e reservations em relação a CPU e memória. Isso aqui é muito importante, porque na reserva, eu já coloco algo que vai estar reservado para esse
+
+48
+00:19:51.000 --> 00:20:19.080
+Container. Nós estamos falando aqui de control groups, de cgroups. Então, eu já tenho isso reservado, que é 0.25 de CPU e 128 MB de memória. Mas aí a limitação, isso vai chegar a 0.5 de CPU e 256 de memória. Isso precisa ser definido, você precisa de ter ideia dos limites de cada container.
+
+49
+00:20:23.570 --> 00:20:33.460
+E temos também a parte de login, que é o que eu tinha falado. A parte de login permite que você delimite como que o Docker já vai organizar
+
+50
+00:20:34.350 --> 00:20:59.210
+o gerenciamento do que está sendo produzido de informações pelo próprio container. Nós temos aqui vários drivers, drivers até para poder fazer integração externa para já enviar esses logs para uma outra plataforma. Com esse JSON file, na estrutura do próprio doc, nós podemos pegar aqui... Na verdade, eu não estou rodando no container.
+
+51
+00:21:02.350 --> 00:21:30.340
+Vamos subir todos os containers novamente. Aguardando os serviços ficarem saudáveis. Nós vamos ver que em uma determinada pasta de gerenciamento do próprio Docker vão estar esses arquivos presentes. Então, agora eu vou fazer um docker ps
+
+52
+00:21:31.340 --> 00:22:00.150
+O container do nginx é esse aqui. Então, vamos fazer um ls em barra var, barra lib, barra... Na verdade, barra docker, barra volumes. Aí, na verdade não é em volumes, é em containers. Aí temos esse container com assets 62, ok. Então, vamos entrar nele fazendo um ls.
+
+53
+00:22:03.910 --> 00:22:24.920
+Aí tá vendo esse arquivo aqui? Olha só, se eu fizer isso aqui com o me2 novamente, mas mudando aqui pra cat, nós já temos o log estruturado. Então ele tá mostrando
+
+54
+00:22:27.060 --> 00:22:44.730
+a parte isso aqui foi feito pelo próprio essa parte de log is not empty isso aqui é tudo algo que saiu do próprio nginx é a informação a mensagem do log até essa parte aqui aí daqui para frente
+
+55
+00:22:45.740 --> 00:23:15.680
+são informações do próprio doc. De onde veio esse log? Ele veio do stdout. Aqui na parte de atributos temos o ambiente, qual é o nome do serviço, a tag e o tier, o frontend e o time desse log. E isso tudo é estruturado através das opções que se colocam aqui. Podemos colocar qual é o tamanho máximo do arquivo, o número máximo de arquivos,
+
+56
+00:23:16.930 --> 00:23:45.310
+e labels que vão ser capturados ali. Então, no próprio container, se você coloca labels com o nome do serviço, um tier environment ou outras informações, você pode descrever esses labels e eles vão ficar presentes ali. Tudo isso são tags que vão ser rastreáveis no momento que você tiver um sistema de monitoramento. Isso muda totalmente o jogo. Tudo é rastreável, tudo é pesquisável, tudo é muito acessível.
+
+57
+00:23:46.710 --> 00:24:12.410
+Não é nebuloso na hora que você quer identificar alguma coisa ou fazer um troubleshooting. Então, eu fiz essas configurações pra todos os containers. Pro caso do app, nós já tínhamos visto, né? Eu já falei que o build está aqui apenas por conveniência, ele pode ficar, mas em produção seria recomendado fazer um no build pra se essa imagem não existir, ele não capturasse. Restart também, unless stopped.
+
+58
+00:24:14.130 --> 00:24:43.750
+a parte de Network que já tínhamos visto, variáveis de ambiente comum, Secrets, volumes, e tem a parte do seu próprio Health Check e as suas limitações também. E aqui temos as réplicas, claro, a parte de Deploys. Três réplicas que nós podemos mudar a qualquer momento. Não precisa de vir necessariamente no arquivo e mudar para outro valor. Você pode rodar um app-scale com um app igual a 10, ele vai criar essas 10 réplicas. Aí tem a parte de Login.
+
+59
+00:24:44.810 --> 00:25:07.020
+Aqui já tem uma configuração diferente, porque como nós temos réplicas, na parte de tags, eu quero que ele mostre qual é o nome barra id, porque esses logs vão ficar, muitas vezes, parecendo serem repetitivos. Então, dessa forma que nós conseguimos diferenciar cada réplica,
+
+60
+00:25:07.020 --> 00:25:25.060
+tendo o nome e o ID dela, porque cada réplica vai ter um ID diferenciado, então nós colocamos isso porque é necessário, espera aí, esse log a qual réplica que é? Eu tenho que ter o ID dela, então name com ID e tem as informações aqui também
+
+61
+00:25:25.060 --> 00:25:47.960
+No caso dessa aplicação, tem o SecurityOps com o newPrivileges igual a true e o CapabilitiesDrop com all, privando qualquer possível escalonamento de privilégios. Tudo foi dropado do container. No caso de banco de dados, configurações padrões, a não ser a parte de secrets, que nós já tínhamos falado.
+
+62
+00:25:49.480 --> 00:26:18.990
+Tem também o health check e a parte de deploy com os ressources e o login. Tem esse shmsize, que é apenas um shared memory size importante para que o Postgres tenha mais performance, mas essas configurações você acaba encontrando... Cada um vai ter a sua necessidade, a sua ferramenta, você acaba encontrando na própria documentação da ferramenta em si. Portanto, isso aqui é um Docker Compose
+
+63
+00:26:20.220 --> 00:26:48.000
+recomendado para produção ou usando boas práticas. Claro que nós poderíamos simplificá-la, a parte de networks não precisaria de ter essas configurações de IP que eu contei. Você pode rodar os comandos de inspect, você vai ver as faixas de IPs respeitadas. Enfim, isso é respeitando exatamente o que nós já havíamos falado aqui. Essa aula
+
+64
+00:26:48.240 --> 00:27:00.400
+Ficou uma aula como se fosse uma consultoria muito carregada de informações. Então, fica para que você veja várias vezes.
+
+65
+00:27:01.130 --> 00:27:23.760
+Implemente algumas coisas, reveja a aula, depois implemente mais algumas coisas, reveja a aula, estude mais um pouco. É isso que eu espero que você faça para que você solidifique tudo isso que é uma montanha de informações que eu passei nessa aula, mas vamos continuando para que nós entendamos mais desse ambiente de produção com o Docker.
+

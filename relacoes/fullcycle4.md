@@ -1,0 +1,1563 @@
+---
+tipo: relacoes
+curso: "Full Cycle 4.0"
+estado: sugestao
+---
+
+# Relações sugeridas: Full Cycle 4.0
+
+Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de vocabulário. São sugestões automáticas, ainda não revisadas.
+
+
+## Docker na prática
+
+- [Introducão e alinhamento de expectativa](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a01-introducao-e-alinhamento-de-expectativa.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Conceitos básicos sobre containers](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a02-conceitos-basicos-sobre-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Container runtimes e Docker](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a04-container-runtimes-e-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 40%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 27%
+- [Docker e contexto em que foi criado](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a05-docker-e-contexto-em-que-foi-criado.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 28%
+- [Docker Inc](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a06-docker-inc.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 27%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 26%
+- [Instalação do Docker e Docker Desktop](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a07-instalacao-do-docker-e-docker-desktop.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 42%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 41%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 36%
+- [Instalando Docker no Windows com Luiz Carlos](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a08-instalando-docker-no-windows-com-luiz-carlos.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 33%
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 30%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+- [Instalando Docker Desktop no Mac](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a09-instalando-docker-desktop-no-mac.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 27%
+- [Instalando Docker no Linux](../cursos/fullcycle4/f402-docker-na-pratica/m02-introducao-e-primeiros-passos/f402-m02-a11-instalando-docker-no-linux.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 31%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+- [Linha de comando, seu primeiro passo](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a01-linha-de-comando-seu-primeiro-passo.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 20%
+- [Executando nosso primeiro container com hello world](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a02-executando-nosso-primeiro-container-com-hello.md)
+  - fullcycle: [O problema do Hello World](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m05-projetos-green-field/fc08-m05-a03-o-problema-do-hello-world.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+- [Nomeando containers e entendendo diferentes execuções](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a03-nomeando-containers-e-entendendo-diferentes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Parando, Iniciando e removendo containers de forma forcada](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a04-parando-iniciando-e-removendo-containers-de-forma.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Executando comandos e removendo containers automaticamente](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a06-executando-comandos-e-removendo-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+- [Removendo todos os containers com subcomandos](../cursos/fullcycle4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a07-removendo-todos-os-containers-com-subcomandos.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+- [Realizando montagem de um volume e copiando arquivos](../cursos/fullcycle4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a06-realizando-montagem-de-um-volume-e-copiando.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Explorando versões, tags, e verificação de vulnerabilidades com Scout](../cursos/fullcycle4/f402-docker-na-pratica/m05-explorando-imagens-docker/f402-m05-a05-explorando-versoes-tags-e-verificacao-de.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 23%
+- [Criando uma aplicação e imagem personalizada](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a02-criando-uma-aplicacao-e-imagem-personalizada.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [ARG vs ENV](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a03-arg-vs-env.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 22%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Segurança e usuários não root](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a04-seguranca-e-usuarios-nao-root.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+- [Healthcheck dentro da propria imagem](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a05-healthcheck-dentro-da-propria-imagem.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+- [Cache nos layers e dockerignore](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a06-cache-nos-layers-e-dockerignore.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 42%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 42%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 40%
+- [Multistage Build e Aplicação em Golang](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a09-multistage-build-e-aplicacao-em-golang.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+- [Labels na prática](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a11-labels-na-pratica.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 22%
+- [Imagines base e filhas com ONBUILD](../cursos/fullcycle4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a12-imagines-base-e-filhas-com-onbuild.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 24%
+- [Introducao ao Buildx](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a01-introducao-ao-buildx.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Realizando build em múltiplas arquiteturas e publicando imagem](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a03-realizando-build-em-multiplas-arquiteturas-e.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Trabalhando com cache de forma explicita](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a04-trabalhando-com-cache-de-forma-explicita.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 56%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 54%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 53%
+- [Removendo cache de forma total ou parcial](../cursos/fullcycle4/f402-docker-na-pratica/m07-builds-avancados-com-buildx/f402-m07-a05-removendo-cache-de-forma-total-ou-parcial.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 50%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 49%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 47%
+- [Introdução a Network](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a01-introducao-a-network.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Conectando no MongoDB através de nossa aplicação](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a03-conectando-no-mongodb-atraves-de-nossa-aplicacao.md)
+  - unipds: [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) — Model Context Protocol (MCP), 28%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 22%
+- [Containers em múltiplas networks](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a04-containers-em-multiplas-networks.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Entendendo o host.docker.internal](../cursos/fullcycle4/f402-docker-na-pratica/m08-network/f402-m08-a06-entendendo-o-host-docker-internal.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Avaliando implementação da fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a24-avaliando-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+- [Introduzindo Docker Compose](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a01-introduzindo-docker-compose.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 53%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 50%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 47%
+- [Criando os primeiros serviços](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a02-criando-os-primeiros-servicos.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+- [Fazendo build de nossa aplicação](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a03-fazendo-build-de-nossa-aplicacao.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 33%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 30%
+- [Dependências e builds específicos](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a04-dependencias-e-builds-especificos.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 31%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Trabalhando com volumes](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a06-trabalhando-com-volumes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 24%
+- [Networks](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a08-networks.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+- [Extras Hosts](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a09-extras-hosts.md)
+  - fullcycle: [Avaliando implementação da fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a24-avaliando-implementacao-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Compose Watch](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a10-compose-watch.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Considerações finais](../cursos/fullcycle4/f402-docker-na-pratica/m09-compose/f402-m09-a11-consideracoes-finais.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 24%
+- [Introdução ao Docker Desktop e Containers](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a01-introducao-ao-docker-desktop-e-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 39%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 27%
+- [Gerenciamento e analise de imagens](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a02-gerenciamento-e-analise-de-imagens.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Docker Scout](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a05-docker-scout.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 25%
+- [Extensões](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a06-extensoes.md)
+  - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 32%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 30%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Configurações avançadas](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a07-configuracoes-avancadas.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 21%
+- [Docker init](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a01-docker-init.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 42%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 33%
+- [Criando primeiro projeto](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a02-criando-primeiro-projeto.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+- [Dockerfiles avançados](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a03-dockerfiles-avancados.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+- [Iniciando um projeto Node](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a04-iniciando-um-projeto-node.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Python e múltiplos propósitos](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a05-python-e-multiplos-propositos.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 24%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Considerações finais](../cursos/fullcycle4/f402-docker-na-pratica/m11-docker-init/f402-m11-a06-consideracoes-finais.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+
+## Docker para desenvolvimento
+
+- [Introdução](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m02-pontape-inicial/f403-m02-a01-introducao.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 24%
+- [Qual utilizar Docker Desktop ou Docker Engine](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m02-pontape-inicial/f403-m02-a02-qual-utilizar-docker-desktop-ou-docker-engine.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 36%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 36%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 31%
+- [Explicação do projeto do curso](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m02-pontape-inicial/f403-m02-a07-explicacao-do-projeto-do-curso.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 22%
+- [Escolha do nome de arquivo Dockerfile](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a01-escolha-do-nome-de-arquivo-dockerfile.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Escolha da imagem FROM](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a02-escolha-da-imagem-from.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Pre-ferramentas da imagem](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a03-pre-ferramentas-da-imagem.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Diretório de trabalho](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a05-diretorio-de-trabalho.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Script de inicialização](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a10-script-de-inicializacao.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+- [Escolha do nome de arquivo Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a01-escolha-do-nome-de-arquivo-docker-compose.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 47%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 46%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 44%
+- [Build e context](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a02-build-e-context.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [CMD e Entrypoint no Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 43%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 34%
+- [Organizando primeiros passos do projeto com Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a04-organizando-primeiros-passos-do-projeto-com.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 43%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Definição de argumentos](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a05-definicao-de-argumentos.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Networks e host.docker.internal - parte 1](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a08-networks-e-host-docker-internal-parte-1.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 40%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Networks e host.docker.internal - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a09-networks-e-host-docker-internal-parte-2.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 33%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 24%
+- [Includes](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a10-includes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Modo watch - parte 1](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a14-modo-watch-parte-1.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Modo watch - parte 2](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a15-modo-watch-parte-2.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Docker compose override](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a16-docker-compose-override.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 32%
+- [Docker compose project name](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a17-docker-compose-project-name.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 27%
+- [Como resolver problemas gerais que acontecem no Docker](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a01-como-resolver-problemas-gerais-que-acontecem-no.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 39%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 28%
+- [Docker compose com e sem o -d](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a02-docker-compose-com-e-sem-o-d.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 58%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 52%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 52%
+- [Docker compose run](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a03-docker-compose-run.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 47%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+- [Docker compose build](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a04-docker-compose-build.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 46%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 45%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 40%
+- [Logando no container com usuário root](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a05-logando-no-container-com-usuario-root.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+- [Docker compose config](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a06-docker-compose-config.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 44%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+- [Variáveis de ambientes pre-definidas do Docker Compose](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a07-variaveis-de-ambientes-pre-definidas-do-docker.md)
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 31%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 31%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+- [Copiando arquivos de e para os containers](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m05-comandos-no-dia-a-dia/f403-m05-a08-copiando-arquivos-de-e-para-os-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Introdução ao Dev Container](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a01-introducao-ao-dev-container.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Exemplos com imagem pré-definidas](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a02-exemplos-com-imagem-pre-definidas.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Exemplo com Dockerfile proprio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a03-exemplo-com-dockerfile-proprio.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+- [Exemplo com Docker Compose proprio](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a04-exemplo-com-docker-compose-proprio.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Arquitetura do DevContainer](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a05-arquitetura-do-devcontainer.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 22%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 21%
+- [Extensões do VScode](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a07-extensoes-do-vscode.md)
+  - fullcycle: [Extensões](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a03-extensoes.md) — Nivelamento: Claude Code, 30%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 23%
+- [Github Codespaces](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a14-github-codespaces.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Integracao básica com Docker](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a01-integracao-basica-com-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 44%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 33%
+- [Conclusões](../cursos/fullcycle4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a04-conclusoes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+
+## Containers Deep Dive
+
+- [Introdução](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a01-introducao.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 49%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 34%
+- [O que vamos aprender](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a02-o-que-vamos-aprender.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 26%
+- [Principais característica](../cursos/fullcycle4/f404-containers-deep-dive/m01-introducao-ao-mundo-dos-containers/f404-m01-a03-principais-caracteristica.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Container runtime](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a01-container-runtime.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Principais container runtimes](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a02-principais-container-runtimes.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 38%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 36%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+- [Docker](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 47%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 34%
+- [Docker vs Docker Inc](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a07-docker-vs-docker-inc.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 31%
+- [Rocket rkt](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a08-rocket-rkt.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 32%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 28%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 23%
+- [CRI-O](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a09-cri-o.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 37%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 34%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 30%
+- [Podman](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a10-podman.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 25%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 25%
+- [Docker vs Podman](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a11-docker-vs-podman.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 36%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 34%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 33%
+- [Containerd](../cursos/fullcycle4/f404-containers-deep-dive/m03-oci-e-runc-e-containerd-na-pratica/f404-m03-a04-containerd.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 29%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Executando container utilizando containerd](../cursos/fullcycle4/f404-containers-deep-dive/m03-oci-e-runc-e-containerd-na-pratica/f404-m03-a10-executando-container-utilizando-containerd.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Resumo de todos topicos](../cursos/fullcycle4/f404-containers-deep-dive/m04-sistemas-de-arquivos/f404-m04-a05-resumo-de-todos-topicos.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 34%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 32%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 26%
+- [Consideracoes-finais](../cursos/fullcycle4/f404-containers-deep-dive/m04-sistemas-de-arquivos/f404-m04-a07-consideracoes-finais.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 24%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+
+## Docker para produção
+
+- [Boas vindas e apresentação do curso](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a01-boas-vindas-e-apresentacao-do-curso.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Onde Container é executado](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a02-onde-container-e-executado.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 37%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 35%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+- [Diferenças entre desenvolvimento e produção](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a03-diferencas-entre-desenvolvimento-e-producao.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 24%
+- [Preparando o Ambiente de Trabalho](../cursos/fullcycle4/f405-docker-para-producao/m02-pontape-inicial/f405-m02-a05-preparando-o-ambiente-de-trabalho.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 44%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - unipds: [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a01-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 26%
+- [Buildkit](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a02-buildkit.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Habilitando Buildkit](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a03-habilitando-buildkit.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 22%
+- [O que são Builders](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a04-o-que-sao-builders.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 24%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 24%
+- [Builder na prática](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a05-builder-na-pratica.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Build com windows](../cursos/fullcycle4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a07-build-com-windows.md)
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 37%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 33%
+  - unipds: [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a01-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 23%
+- [Introdução aos recurso do Buildkit](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a01-introducao-aos-recurso-do-buildkit.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 25%
+- [Problemas do cache tradicional do Docker](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a04-problemas-do-cache-tradicional-do-docker.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 63%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 61%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 60%
+- [Mount bind e mount cache](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a05-mount-bind-e-mount-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 57%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 55%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 54%
+- [Cache storage backends](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a06-cache-storage-backends.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 57%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 55%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 55%
+- [Docker Bake](../cursos/fullcycle4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a08-docker-bake.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 25%
+- [Sobre otimização de imagens Docker](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a01-sobre-otimizacao-de-imagens-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 31%
+  - unipds: [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a03-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 24%
+- [docker init](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a02-docker-init.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 43%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 41%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 31%
+- [dockerignore](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a03-dockerignore.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Introdução a análise de imagens e debugging](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a04-introducao-a-analise-de-imagens-e-debugging.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+- [docker image inspect](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 49%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 40%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 37%
+- [Debugging com progress plain](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a06-debugging-com-progress-plain.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 24%
+- [Debugging de imagens com container](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a07-debugging-de-imagens-com-container.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+- [docker debug](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a09-docker-debug.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 44%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 36%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 31%
+- [Escolha da imagem base](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a10-escolha-da-imagem-base.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Multi stage build](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a11-multi-stage-build.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+- [Organização e otimização de instruções do Dockerfile](../cursos/fullcycle4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a12-organizacao-e-otimizacao-de-instrucoes-do.md)
+  - fullcycle: [Camadas de cache em aplicações com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a21-camadas-de-cache-em-aplicacoes-com-ia.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+- [Introdução a segurança de containers e imagens](../cursos/fullcycle4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a01-introducao-a-seguranca-de-containers-e-imagens.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [cgroups](../cursos/fullcycle4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a04-cgroups.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 24%
+- [Usando usuários não-root na prática](../cursos/fullcycle4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a06-usando-usuarios-nao-root-na-pratica.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [SBOM na prática](../cursos/fullcycle4/f405-docker-para-producao/m07-sbom-attestation-e-assinatura-de-imagens/f405-m07-a03-sbom-na-pratica.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Attestations](../cursos/fullcycle4/f405-docker-para-producao/m07-sbom-attestation-e-assinatura-de-imagens/f405-m07-a04-attestations.md)
+  - fullcycle: [Provenance e confiança antes do retrieval](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a12-provenance-e-confianca-antes-do-retrieval.md) — Arquitetura na Era da IA, 24%
+- [Introdução ao Docker Scout](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a01-introducao-ao-docker-scout.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 31%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 24%
+- [Como o Docker Scout funciona](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a02-como-o-docker-scout-funciona.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 27%
+- [Instalação e formas de usar o Docker Scout](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a03-instalacao-e-formas-de-usar-o-docker-scout.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Como o scanner de vulnerabilidades funciona](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a04-como-o-scanner-de-vulnerabilidades-funciona.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 31%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 25%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md) — Ferramentas de IA para DevOps, 22%
+- [Primeiro contato com as vulnerabilidades usando o Docker Desktop](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a05-primeiro-contato-com-as-vulnerabilidades-usando-o.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 35%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 34%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+- [O que é CVE e CWE](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a06-o-que-e-cve-e-cwe.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 29%
+- [O que é CVSS e EPSS](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a07-o-que-e-cvss-e-epss.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 21%
+- [Listando vulnerabilidades pelo CLI](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a08-listando-vulnerabilidades-pelo-cli.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 44%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 34%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md) — Ferramentas de IA para DevOps, 27%
+- [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 52%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 45%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md) — Ferramentas de IA para DevOps, 40%
+- [Usando a ferramenta online do Docker Scout](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a10-usando-a-ferramenta-online-do-docker-scout.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 24%
+- [Recomendações automáticas de correções](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a11-recomendacoes-automaticas-de-correcoes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 27%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 21%
+- [Boas práticas na correção das vulnerabilidades](../cursos/fullcycle4/f405-docker-para-producao/m08-docker-scout/f405-m08-a12-boas-praticas-na-correcao-das-vulnerabilidades.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 40%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 36%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md) — Ferramentas de IA para DevOps, 27%
+- [Introdução a integração contínua](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a01-introducao-a-integracao-continua.md)
+  - fullcycle: [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 29%
+  - fullcycle: [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 29%
+  - unipds: [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 27%
+- [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md)
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a01-introducao.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Racionais para Linguagens, Frameworks e Ferramentas](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a05-racionais-para-linguagens-frameworks-e-ferramentas.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 22%
+- [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md)
+  - unipds: [GITHUB E GITHUB ACTIONS](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a04-github-e-github-actions.md) — Projeto Integrador – Capstone Project, 26%
+  - fullcycle: [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 22%
+- [Conhecendo a aplicação escopo do CI](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a05-conhecendo-a-aplicacao-escopo-do-ci.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 39%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 26%
+- [Montando step Build for CI](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a06-montando-step-build-for-ci.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 28%
+- [Simulando ambiente de testes](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a07-simulando-ambiente-de-testes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+- [Montando step de análise de vulnerabilidades](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a08-montando-step-de-analise-de-vulnerabilidades.md)
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 31%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 29%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a02-priorizacao-inteligente-de-vulnerabilidades-pt-2.md) — Ferramentas de IA para DevOps, 24%
+- [Montando step do build final](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a09-montando-step-do-build-final.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 20%
+- [Montando CI com Docker Bake](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a11-montando-ci-com-docker-bake.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 22%
+- [CI usando Docker Cloud Build](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a12-ci-usando-docker-cloud-build.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 29%
+- [Introdução a containers em produção](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a01-introducao-a-containers-em-producao.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 37%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 33%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Pontos importantes ao montar o Docker Compose de produção](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a02-pontos-importantes-ao-montar-o-docker-compose-de.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 45%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 37%
+- [Recomendações sobre instalação e configurações do Docker em produção](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a03-recomendacoes-sobre-instalacao-e-configuracoes-do.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 44%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 33%
+- [Arquitetura do projeto que usaremos com Docker Compose](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a04-arquitetura-do-projeto-que-usaremos-com-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 32%
+- [Criando VPS com Docker](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a05-criando-vps-com-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 36%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 29%
+- [Rodando Docker Compose em produção](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a06-rodando-docker-compose-em-producao.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 33%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Limitações do Docker Compose](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a07-limitacoes-do-docker-compose.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 43%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 42%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 41%
+- [Arquitetura do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 28%
+- [Arquitetura do projeto que usaremos com Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a09-arquitetura-do-projeto-que-usaremos-com-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 29%
+- [Criando cluster do Docker Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 38%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 30%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 30%
+- [Deploy do projeto com Swarm](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a12-deploy-do-projeto-com-swarm.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 20%
+- [Atualização e rollbacks em containers](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a14-atualizacao-e-rollbacks-em-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+- [Continuous Deployment](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a15-continuous-deployment.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 22%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+- [Conclusões](../cursos/fullcycle4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a16-conclusoes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - unipds: [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a03-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 26%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 25%
+
+## REST e Níveis de Maturidade na prática
+
+- [Introdução](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a01-introducao.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 23%
+- [O que é REST e quais são seus princípios](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a03-o-que-e-rest-e-quais-sao-seus-principios.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+- [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 48%
+- [Difícil de cachear](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a08-dificil-de-cachear.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 35%
+- [Verbo GET](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a02-verbo-get.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 24%
+- [Será que uma API REST pode trabalhar com sessão](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a07-sera-que-uma-api-rest-pode-trabalhar-com-sessao.md)
+  - fullcycle: [Persistência da sessão no banco de dados](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a10-persistencia-da-sessao-no-banco-de-dados.md) — Desenvolvimento de Agentes com IA, 20%
+- [Status code 500](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a12-status-code-500.md)
+  - fullcycle: [Tratamento de erros e logging](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a07-tratamento-de-erros-e-logging.md) — Desenvolvimento de Agentes com IA, 22%
+- [Introdução ao cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a01-introducao-ao-cache.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 67%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 67%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 64%
+- [Razões para nao cachear ou tomar cuidado com o cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a02-razoes-para-nao-cachear-ou-tomar-cuidado-com-o.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 61%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 59%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 58%
+- [Tipos de cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a03-tipos-de-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 66%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 64%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 64%
+- [Primeiro exemplo com Cache-Control](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a04-primeiro-exemplo-com-cache-control.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 60%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 58%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 57%
+- [Criando configuração do Nginx como proxy reverso e proxy cache](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a05-criando-configuracao-do-nginx-como-proxy-reverso.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 53%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 52%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 51%
+- [Cache público e privado](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a06-cache-publico-e-privado.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 61%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 61%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 58%
+- [Conditional cache - Last Modified](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a07-conditional-cache-last-modified.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 40%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 40%
+- [Conditional cache - Etag](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a08-conditional-cache-etag.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 40%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 36%
+- [Entendendo na prática os caches e as revalidações condicionais](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a09-entendendo-na-pratica-os-caches-e-as-revalidacoes.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 29%
+- [No-cache e No-store](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a10-no-cache-e-no-store.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 62%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 61%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 59%
+- [Must-revalidate e proxy-revalidate](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a11-must-revalidate-e-proxy-revalidate.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 24%
+- [Melhorando uso de cache na API Node.js](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a12-melhorando-uso-de-cache-na-api-node-js.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 54%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 53%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 52%
+
+## gRPC
+
+- [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 46%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 33%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 21%
+- [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 50%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 40%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 26%
+- [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 58%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 42%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 32%
+- [Introdução](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a01-introducao.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 36%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 35%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 32%
+- [Criando o primeiro arquivo .proto](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a02-criando-o-primeiro-arquivo-proto.md)
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 24%
+- [Wire Format](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a07-wire-format.md)
+  - fullcycle: [JSON-RPC 2.0: O Wire Format](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m02-evolucao-e-fundamentos/fc16-m02-a02-json-rpc-2-0-o-wire-format.md) — Protocolos de Comunicação, 28%
+- [Introdução](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a01-introducao.md)
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 33%
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 30%
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 24%
+- [Server Streaming - Parte 1](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a04-server-streaming-parte-1.md)
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 24%
+- [Server Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a06-server-streaming-parte-2.md)
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 22%
+- [Client Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a08-client-streaming-parte-2.md)
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 26%
+- [Bidirectional Streaming - Parte 1](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a09-bidirectional-streaming-parte-1.md)
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 40%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 33%
+- [Bidirectional Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a10-bidirectional-streaming-parte-2.md)
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 29%
+- [Introdução](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a01-introducao.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 27%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 23%
+- [Standard Error Model vs Rich Error Model](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a02-standard-error-model-vs-rich-error-model.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 30%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 28%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 23%
+- [Status Codes](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a03-status-codes.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 24%
+- [Introdução](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a01-introducao.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 29%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 27%
+- [Transparent Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md)
+  - fullcycle: [Resiliência - timeout, retry e fallback](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a13-resiliencia-timeout-retry-e-fallback.md) — Arquitetura na Era da IA, 20%
+- [Introdução](../cursos/fullcycle4/f407-grpc/m07-interceptors/f407-m07-a01-introducao.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 27%
+- [Apresentando a proposta](../cursos/fullcycle4/f407-grpc/m08-benchmark/f407-m08-a01-apresentando-a-proposta.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 30%
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 24%
+- [gRPC](../cursos/fullcycle4/f407-grpc/m08-benchmark/f407-m08-a03-grpc.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 22%
+
+## Api Gateway
+
+- [Tradeoffs vs implicações](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a03-tradeoffs-vs-implicacoes.md)
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Camadas de cache em aplicações com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a21-camadas-de-cache-em-aplicacoes-com-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 23%
+- [Estratégias de API Federation](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a05-estrategias-de-api-federation.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 25%
+- [Comparativo técnico](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a06-comparativo-tecnico.md)
+  - fullcycle: [Custos, budgets e governança operacional](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a13-custos-budgets-e-governanca-operacional.md) — Arquitetura na Era da IA, 21%
+- [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 27%
+- [Kong no Kubernets](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a07-kong-no-kubernets.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 22%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Kong + Prometheus](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a09-kong-prometheus.md)
+  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 31%
+  - fullcycle: [Instrumentação e Consultas pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a06-instrumentacao-e-consultas-pt2.md) — DevOps e SRE com IA, 30%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 27%
+- [Smart Routing](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a01-smart-routing.md)
+  - fullcycle: [Smart actions](../cursos/fullcycle/fc20-nivelamento-github-copilot/m02-chats/fc20-m02-a06-smart-actions.md) — Nivelamento: Github Copilot, 38%
+- [Zero trust](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a06-zero-trust.md)
+  - fullcycle: [Superfícies de ataque e trust boundaries em aplicações com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a02-superficies-de-ataque-e-trust-boundaries-em.md) — Arquitetura na Era da IA, 53%
+- [Autenticação em API Gateway](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a07-autenticacao-em-api-gateway.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 21%
+- [Politicas de acesso](../cursos/fullcycle4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a09-politicas-de-acesso.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 25%
+  - unipds: [GOVERNANÇA DE IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m01/d10-m01-a01-governanca-de-ia.md) — Segurança e Governança em IA, 25%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 23%
+- [Rate Limit](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md)
+  - unipds: [CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a04-controlando-acesso-por-tokens-com-rate-limiting.md) — Model Context Protocol (MCP), 42%
+  - unipds: [USANDO SERVICE TOKENS EM NOSSO SERVIDOR MCP + RATE LIMITING](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a05-usando-service-tokens-em-nosso-servidor-mcp-rate.md) — Model Context Protocol (MCP), 21%
+- [Rate Limit distribuído](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md)
+  - unipds: [CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a04-controlando-acesso-por-tokens-com-rate-limiting.md) — Model Context Protocol (MCP), 30%
+- [Proxy Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a10-proxy-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 55%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 55%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 53%
+- [Complementação de Cache](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a11-complementacao-de-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 76%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 74%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 73%
+- [Cache condicional](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a12-cache-condicional.md)
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 49%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 49%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 48%
+
+## Design de API's
+
+- [Evolução das Arquiteturas de APIs](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a01-evolucao-das-arquiteturas-de-apis.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 49%
+  - fullcycle: [Entendendo sobre comunicações entre sistemas](../cursos/fullcycle/fc02-bonus-mba/m06-encontros-no-zoom-uber/fc02-m06-a02-entendendo-sobre-comunicacoes-entre-sistemas.md) — Bônus MBA, 22%
+- [Casos de uso empresariais e times distribuidos](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a02-casos-de-uso-empresariais-e-times-distribuidos.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 21%
+- [Análise de trade-offs em ambientes de alta escala](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a03-analise-de-trade-offs-em-ambientes-de-alta-escala.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 51%
+  - fullcycle: [Entendendo sobre comunicações entre sistemas](../cursos/fullcycle/fc02-bonus-mba/m06-encontros-no-zoom-uber/fc02-m06-a02-entendendo-sobre-comunicacoes-entre-sistemas.md) — Bônus MBA, 20%
+- [Limitações e armadilhas comuns](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a05-limitacoes-e-armadilhas-comuns.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 21%
+- [Métricas-chave para avaliação da qualidade de design de APIs](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a06-metricas-chave-para-avaliacao-da-qualidade-de.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 25%
+- [Algoritmos: Token Bucket vs. Leaky Bucket vs. Fixed Window vs. Sliding Window](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a01-algoritmos-token-bucket-vs-leaky-bucket-vs-fixed.md)
+  - fullcycle: [Sliding window](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a07-sliding-window.md) — Prompt Engineering, 29%
+  - fullcycle: [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 23%
+  - fullcycle: [Histórico baseado em sliding window](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m06-gerenciamento-de-memoria/fc18-m06-a03-historico-baseado-em-sliding-window.md) — Nivelamento: Introdução ao LangChain, 23%
+- [Rate Limit na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a02-rate-limit-na-pratica.md)
+  - unipds: [CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a04-controlando-acesso-por-tokens-com-rate-limiting.md) — Model Context Protocol (MCP), 30%
+  - fullcycle: [Exemplo 2 de PRD e JSON Opcional](../cursos/fullcycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a09-exemplo-2-de-prd-e-json-opcional.md) — Design Docs com IA, 22%
+  - fullcycle: [C2-Containers](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a04-c2-containers.md) — Design Docs com IA, 20%
+- [Bulkhead Patterns e Isolamento de Falhas](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a03-bulkhead-patterns-e-isolamento-de-falhas.md)
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+- [Implementando caching na prática](../cursos/fullcycle4/f409-design-de-api-s/m02-padroes-avancados-de-protecao-e/f409-m02-a04-implementando-caching-na-pratica.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Hit, miss e cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a03-hit-miss-e-cache-aside.md) — Arquitetura na Era da IA, 41%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 37%
+- [Estratégias de versionamento](../cursos/fullcycle4/f409-design-de-api-s/m03-documentacao-e-versionamento/f409-m03-a01-estrategias-de-versionamento.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Versionamento de prompts](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a01-versionamento-de-prompts.md) — Prompt Engineering, 21%
+- [Ferramentas de documentação](../cursos/fullcycle4/f409-design-de-api-s/m03-documentacao-e-versionamento/f409-m03-a05-ferramentas-de-documentacao.md)
+  - fullcycle: [SSE e Webhooks no A2A](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a10-sse-e-webhooks-no-a2a.md) — Protocolos de Comunicação, 27%
+- [Técnicas de compressão e transferência](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a04-tecnicas-de-compressao-e-transferencia.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 31%
+  - fullcycle: [Protobuf VS Flatbuffers](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a07-protobuf-vs-flatbuffers.md) — Bônus MBA, 20%
+
+## TDD - Test Driven Development
+
+- [Agenda](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a01-agenda.md)
+  - fullcycle: [Agenda](../cursos/fullcycle/fc14-empreendedorismo/m01-introducao/fc14-m01-a02-agenda.md) — Empreendedorismo, 37%
+  - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 31%
+  - unipds: [USANDO IA PARA: GERAR TESTES AUTOMATIZADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a02-usando-ia-para-gerar-testes-automatizados.md) — Fundamentos de IA e LLMs para Programadores, 23%
+- [Testes automatizados e motivações](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a02-testes-automatizados-e-motivacoes.md)
+  - unipds: [USANDO IA PARA: GERAR TESTES AUTOMATIZADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a02-usando-ia-para-gerar-testes-automatizados.md) — Fundamentos de IA e LLMs para Programadores, 45%
+  - fullcycle: [Executando testes automatizados](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a08-executando-testes-automatizados.md) — Prompt Engineering, 38%
+  - fullcycle: [Testes no dia ZERO](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a01-testes-no-dia-zero.md) — Desenvolvimento de Software e Aplicações com IA, 30%
+- [Problemas que testes resolvem](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a03-problemas-que-testes-resolvem.md)
+  - unipds: [USANDO IA PARA: GERAR TESTES AUTOMATIZADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a02-usando-ia-para-gerar-testes-automatizados.md) — Fundamentos de IA e LLMs para Programadores, 27%
+  - fullcycle: [Executando testes automatizados](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a08-executando-testes-automatizados.md) — Prompt Engineering, 22%
+  - fullcycle: [Testes no dia ZERO](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a01-testes-no-dia-zero.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Tipos de testes](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a04-tipos-de-testes.md)
+  - fullcycle: [Definição e categorização de testes](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a03-definicao-e-categorizacao-de-testes.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+  - fullcycle: [Report dos testes que poderiam ser removidos](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a07-report-dos-testes-que-poderiam-ser-removidos.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Pirâmide de testes e sistemas legados](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a05-piramide-de-testes-e-sistemas-legados.md)
+  - fullcycle: [Report dos testes que poderiam ser removidos](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a07-report-dos-testes-que-poderiam-ser-removidos.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Test driven development](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a06-test-driven-development.md)
+  - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Reescrevendo Planejamento](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a10-reescrevendo-planejamento.md) — Arquitetura na Era da IA, 21%
+- [Principais dificuldades do TDD](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a07-principais-dificuldades-do-tdd.md)
+  - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [TDD na prática e analise de edge cases](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a19-tdd-na-pratica-e-analise-de-edge-cases.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Por onde comecar](../cursos/fullcycle4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a08-por-onde-comecar.md)
+  - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 43%
+  - fullcycle: [TDD na prática e analise de edge cases](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a19-tdd-na-pratica-e-analise-de-edge-cases.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Reescrevendo Planejamento](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a10-reescrevendo-planejamento.md) — Arquitetura na Era da IA, 20%
+- [Possibilidade de refatorar sem medo](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a06-possibilidade-de-refatorar-sem-medo.md)
+  - fullcycle: [Medo do fracasso](../cursos/fullcycle/fc14-empreendedorismo/m02-o-empreendedor/fc14-m02-a02-medo-do-fracasso.md) — Empreendedorismo, 23%
+- [Cobrindo entidade User](../cursos/fullcycle4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a07-cobrindo-entidade-user.md)
+  - fullcycle: [System vs User Prompt](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a07-system-vs-user-prompt.md) — Prompt Engineering, 22%
+- [Considerações finais](../cursos/fullcycle4/f410-tdd-test-driven-development/m06-testes-end-to-end/f410-m06-a05-consideracoes-finais.md)
+  - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+
+## Testes avançados: Padrões, tipos e ferramentas
+
+- [Configurando thresholds](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m05-mutation-test/f411-m05-a06-configurando-thresholds.md)
+  - fullcycle: [Criando gates de qualidade no CI](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a26-criando-gates-de-qualidade-no-ci.md) — Arquitetura na Era da IA, 22%
+- [Introdução](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m07-benchmarking/f411-m07-a01-introducao.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 21%
+- [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 25%
+
+## Testcontainers
+
+- [Bem-vindo ao curso de Testcontainers](../cursos/fullcycle4/f412-testcontainers/m02-introducao/f412-m02-a01-bem-vindo-ao-curso-de-testcontainers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Preparando o ambiente de desenvolvimento](../cursos/fullcycle4/f412-testcontainers/m02-introducao/f412-m02-a03-preparando-o-ambiente-de-desenvolvimento.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 29%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 20%
+- [Seu primeiro container de teste](../cursos/fullcycle4/f412-testcontainers/m03-primeiros-passos/f412-m03-a01-seu-primeiro-container-de-teste.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Modules com LocalStack](../cursos/fullcycle4/f412-testcontainers/m04-testcontainers-module/f412-m04-a03-modules-com-localstack.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Modules com Playwright](../cursos/fullcycle4/f412-testcontainers/m04-testcontainers-module/f412-m04-a04-modules-com-playwright.md)
+  - fullcycle: [Testes E2E de navegação e playwright-cli](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a14-testes-e2e-de-navegacao-e-playwright-cli.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+  - fullcycle: [Playwright-cli e potenciais problemas](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a05-playwright-cli-e-potenciais-problemas.md) — Desenvolvimento em modo agente, 32%
+  - fullcycle: [Melhorias nas instruções de playwright e msw](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a19-melhorias-nas-instrucoes-de-playwright-e-msw.md) — Desenvolvimento de Software e Aplicações com IA, 31%
+- [Security and resources](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a01-security-and-resources.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Gerenciamento de rede entre containers](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a02-gerenciamento-de-rede-entre-containers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Volumes e persistência de dados](../cursos/fullcycle4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a03-volumes-e-persistencia-de-dados.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 25%
+- [Combinando Docker Compose com TestContainers](../cursos/fullcycle4/f412-testcontainers/m06-docker-compose/f412-m06-a01-combinando-docker-compose-com-testcontainers.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 47%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 43%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 39%
+- [Docker Compose Profiles](../cursos/fullcycle4/f412-testcontainers/m06-docker-compose/f412-m06-a02-docker-compose-profiles.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+- [Problemas ao utilizar reuso em testes paralelos](../cursos/fullcycle4/f412-testcontainers/m07-reuso-de-containers/f412-m07-a02-problemas-ao-utilizar-reuso-em-testes-paralelos.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Teoria - Reuso de containers com Docker Compose](../cursos/fullcycle4/f412-testcontainers/m07-reuso-de-containers/f412-m07-a04-teoria-reuso-de-containers-com-docker-compose.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 39%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+- [Prática - Reuso de containers com Docker Compose](../cursos/fullcycle4/f412-testcontainers/m07-reuso-de-containers/f412-m07-a05-pratica-reuso-de-containers-com-docker-compose.md)
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 37%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+- [Introdução à cenários avançados](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a01-introducao-a-cenarios-avancados.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 52%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 38%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 38%
+- [Docker outside of Docker](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a02-docker-outside-of-docker.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 45%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 37%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 31%
+- [Dev container](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a03-dev-container.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 35%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 23%
+- [Criando ambiente de desenvolvimento](../cursos/fullcycle4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a04-criando-ambiente-de-desenvolvimento.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 31%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 29%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+- [Guia de boas práticas do Testcontainers](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a02-guia-de-boas-praticas-do-testcontainers.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 33%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 25%
+- [Debugging and troubleshooting](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a03-debugging-and-troubleshooting.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 30%
+- [Testcontainers Desktop com Dood](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a05-testcontainers-desktop-com-dood.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+- [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Conclusões](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a08-conclusoes.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+
+## SOLID na prática - Princípios e aplicações em design de software
+
+- [Necessidades de princípio de projetos de software](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m02-fundamentos/f413-m02-a04-necessidades-de-principio-de-projetos-de-software.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 24%
+- [Atores como stakeholders e como componentes](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a03-atores-como-stakeholders-e-como-componentes.md)
+  - unipds: [PREPARAÇÃO E SANITIZAÇÃO DE DATASETS](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m01/d05-m01-a04-preparacao-e-sanitizacao-de-datasets.md) — Ferramentas de IA para UX e UI, 20%
+- [File Upload Service](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a07-file-upload-service.md)
+  - fullcycle: [Role Specification como Orquestrador](../cursos/fullcycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 21%
+- [Introdução e consequências](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m07-dip/f413-m07-a01-introducao-e-consequencias.md)
+  - fullcycle: [Refatoração Após Saída da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a17-refatoracao-apos-saida-da-zona-de-perigo.md) — Arquitetura na Era da IA, 27%
+- [Utilizando o DIP](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m07-dip/f413-m07-a02-utilizando-o-dip.md)
+  - fullcycle: [Refatoração Após Saída da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a17-refatoracao-apos-saida-da-zona-de-perigo.md) — Arquitetura na Era da IA, 20%
+- [Dependency Inversion vs Dependency Injection](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m07-dip/f413-m07-a03-dependency-inversion-vs-dependency-injection.md)
+  - fullcycle: [Refatorando e Verificando Mudança no Gráfico](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a13-refatorando-e-verificando-mudanca-no-grafico.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Refatoração Após Saída da Zona de Perigo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a17-refatoracao-apos-saida-da-zona-de-perigo.md) — Arquitetura na Era da IA, 23%
+
+## Design Patterns na Prática - Gang of Four e Aplicações Reais
+
+- [Padrões populares](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m01-fundamentos-de-design-patterns/f414-m01-a07-padroes-populares.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 20%
+- [Desenvolvendo sistema de Cache](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a02-desenvolvendo-sistema-de-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 60%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 59%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 57%
+- [Trabalhando com Singleton e ServiceLocator](../cursos/fullcycle4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a04-trabalhando-com-singleton-e-servicelocator.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 22%
+
+## Arquitetura em camadas e MVC
+
+- [Replicando regras para funcionalidade de “funcionarios”](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a07-replicando-regras-para-funcionalidade-de.md)
+  - unipds: [CRIANDO TOOLS DE UPDATE E DELETE DE CLIENTES + USANDO NO VSCODE](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a04-criando-tools-de-update-e-delete-de-clientes.md) — Model Context Protocol (MCP), 23%
+- [Benefícios e Desvantagens de Arquitetura em Camadas](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m06-comparacoes-e-extensoes-do-padrao-mvc/f415-m06-a01-beneficios-e-desvantagens-de-arquitetura-em.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 25%
+
+## Arquitetura Multitenant
+
+- [Abertura](../cursos/fullcycle4/f416-arquitetura-multitenant/m02-introducao-a-arquitetura-multitenant/f416-m02-a01-abertura.md)
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 38%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 37%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 35%
+- [Multi-tenancy com MongoDB](../cursos/fullcycle4/f416-arquitetura-multitenant/m04-design-e-modelagem-de-dados-multitenant/f416-m04-a03-multi-tenancy-com-mongodb.md)
+  - unipds: [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) — Model Context Protocol (MCP), 28%
+- [Cuidados com integrações](../cursos/fullcycle4/f416-arquitetura-multitenant/m04-design-e-modelagem-de-dados-multitenant/f416-m04-a04-cuidados-com-integracoes.md)
+  - fullcycle: [SSE e Webhooks no A2A](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a10-sse-e-webhooks-no-a2a.md) — Protocolos de Comunicação, 35%
+- [Indexação, particionamento e performance](../cursos/fullcycle4/f416-arquitetura-multitenant/m04-design-e-modelagem-de-dados-multitenant/f416-m04-a05-indexacao-particionamento-e-performance.md)
+  - fullcycle: [Entendendo código de indexação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a31-entendendo-codigo-de-indexacao.md) — Arquitetura na Era da IA, 20%
+- [Segurança em caches e mensagens](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a04-seguranca-em-caches-e-mensagens.md)
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 25%
+- [Testes automatizados de isolamento](../cursos/fullcycle4/f416-arquitetura-multitenant/m05-seguranca-e-isolamento/f416-m05-a05-testes-automatizados-de-isolamento.md)
+  - unipds: [USANDO IA PARA: GERAR TESTES AUTOMATIZADOS](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m08/d01-m08-a02-usando-ia-para-gerar-testes-automatizados.md) — Fundamentos de IA e LLMs para Programadores, 26%
+  - fullcycle: [Executando testes automatizados](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a08-executando-testes-automatizados.md) — Prompt Engineering, 22%
+- [Observabilidade Multi-Tenant com OpenTelemetry](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a04-observabilidade-multi-tenant-com-opentelemetry.md)
+  - fullcycle: [OpenTelemetry como padrão e não como destino](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a03-opentelemetry-como-padrao-e-nao-como-destino.md) — Arquitetura na Era da IA, 60%
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 54%
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 53%
+- [Dashboards Segmentados por Tenant (Grafana)](../cursos/fullcycle4/f416-arquitetura-multitenant/m06-deploy-roteamento-e-observabilidade/f416-m06-a05-dashboards-segmentados-por-tenant-grafana.md)
+  - fullcycle: [Instrumentação e Consultas pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a05-instrumentacao-e-consultas-pt3.md) — DevOps e SRE com IA, 44%
+  - unipds: [OBSERVABILIDADE PREDITIVA COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a03-observabilidade-preditiva-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 42%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a01-introducao.md) — DevOps e SRE com IA, 37%
+- [Gerenciamento de contexto multi-tenant com distributed tracing](../cursos/fullcycle4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a03-gerenciamento-de-contexto-multi-tenant-com.md)
+  - fullcycle: [OTEL - Show me the code](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a06-otel-show-me-the-code.md) — Arquitetura na Era da IA, 33%
+  - fullcycle: [Observabilidade (OTel)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a04-observabilidade-otel.md) — Protocolos de Comunicação, 32%
+  - fullcycle: [Observabilidade](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a09-observabilidade.md) — Desenvolvimento em modo agente, 31%
+- [Versionamento e compatibilidade entre tenants](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a04-versionamento-e-compatibilidade-entre-tenants.md)
+  - fullcycle: [Versionamento de prompts](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a01-versionamento-de-prompts.md) — Prompt Engineering, 20%
+- [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md)
+  - fullcycle: [REST, gRPC e GraphQL](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a04-rest-grpc-e-graphql.md) — Bônus MBA, 50%
+  - fullcycle: [Analisando prompt de analise de componentes](../cursos/fullcycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a09-analisando-prompt-de-analise-de-componentes.md) — Prompt Engineering, 20%
+- [Introdução](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a01-introducao.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 23%
+- [Repositório no Github e ferramentas](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a02-repositorio-no-github-e-ferramentas.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 21%
+- [Estrutura do nosso projeto](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a03-estrutura-do-nosso-projeto.md)
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 21%
+- [Build da imagem do backend e monitorando traces com Jaeger](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a19-build-da-imagem-do-backend-e-monitorando-traces.md)
+  - fullcycle: [Enviando traces para o Jaeger via OTLP](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a07-enviando-traces-para-o-jaeger-via-otlp.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [Código e Docker Compose](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 28%
+- [Conclusão](../cursos/fullcycle4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a20-conclusao.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 22%
+
+## Arquitetura Hexagonal e Clean Architecture
+
+- [Introdução](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a01-introducao.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 24%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 22%
+- [Preparando ambiente de desenvolvimento](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m01-introducao/f417-m01-a04-preparando-ambiente-de-desenvolvimento.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 28%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Introdução aos problemas arquiteturais](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 31%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 26%
+- [Acoplamento ao database](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m02-problemas-arquiteturais-no-projeto/f417-m02-a02-acoplamento-ao-database.md)
+  - fullcycle: [Introdução a Acoplamento](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a01-introducao-a-acoplamento.md) — Arquitetura na Era da IA, 21%
+- [O custo da má arquitetura](../cursos/fullcycle4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a02-o-custo-da-ma-arquitetura.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 42%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 39%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 37%
+
+## RabbitMQ
+
+- [Comparação do RabbitMQ com outras ferramentas](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a04-comparacao-do-rabbitmq-com-outras-ferramentas.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 31%
+- [Arquitetura do RabbitMQtscproj](../cursos/fullcycle4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a06-arquitetura-do-rabbitmqtscproj.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 24%
+- [Configuração do ambiente de desenvolvimento](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md)
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 40%
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 31%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+- [Opções de instalação do RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a02-opcoes-de-instalacao-do-rabbitmq.md)
+  - fullcycle: [Instalacao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a02-instalacao.md) — Nivelamento: Claude Code, 36%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 31%
+  - fullcycle: [Preparação do Ambiente de Desenvolvimento](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a04-preparacao-do-ambiente-de-desenvolvimento.md) — Desenvolvimento de Agentes com IA, 26%
+- [Primeira execução do RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a03-primeira-execucao-do-rabbitmq.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+- [Comunicação assíncrona](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a05-comunicacao-assincrona.md)
+  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 31%
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 28%
+- [Padrão Queue](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a06-padrao-queue.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 32%
+  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 28%
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 23%
+- [Padrão Pub Sub](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a07-padrao-pub-sub.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 30%
+- [Padrão Request Reply - Teoria](../cursos/fullcycle4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a09-padrao-request-reply-teoria.md)
+  - fullcycle: [Próximo passo](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a08-proximo-passo.md) — Bônus MBA, 22%
+- [Bindings e routing keys automatizados](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a04-bindings-e-routing-keys-automatizados.md)
+  - fullcycle: [Criando API Keys](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a02-criando-api-keys.md) — Nivelamento: Introdução ao LangChain, 23%
+- [Fanout exchange](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a06-fanout-exchange.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 20%
+- [Topic Exchange - Teoria](../cursos/fullcycle4/f418-rabbitmq/m05-exchange/f418-m05-a07-topic-exchange-teoria.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 21%
+- [Mensagens persistentes](../cursos/fullcycle4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a12-mensagens-persistentes.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 23%
+- [O que é um RabbitMQ Cluster](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a02-o-que-e-um-rabbitmq-cluster.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 24%
+- [Teorema CAP e futuro do RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a05-teorema-cap-e-futuro-do-rabbitmq.md)
+  - unipds: [ARQUITETURAS MULTI-AGENT (PT-4)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m03/d08-m03-a04-arquiteturas-multi-agent-pt-4.md) — Arquitetura de Sistemas com IA, 21%
+- [Rodando um cluster com RabbitMQ](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a06-rodando-um-cluster-com-rabbitmq.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Limitações das filas quorum](../cursos/fullcycle4/f418-rabbitmq/m07-quorum-queue/f418-m07-a10-limitacoes-das-filas-quorum.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 25%
+- [Introdução aos streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a01-introducao-aos-streams.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 25%
+- [Filas Tradicionais vs Streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a02-filas-tradicionais-vs-streams.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 28%
+- [Preparando ambiente para Streams](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a07-preparando-ambiente-para-streams.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 22%
+- [Instalando RabbitMQ Stream Java Client](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a10-instalando-rabbitmq-stream-java-client.md)
+  - fullcycle: [Entendendo código de indexação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a31-entendendo-codigo-de-indexacao.md) — Arquitetura na Era da IA, 23%
+- [Offset Tracking - Teoria](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a14-offset-tracking-teoria.md)
+  - fullcycle: [Aplicando reranking simples nos chunks recuperados](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a26-aplicando-reranking-simples-nos-chunks-recuperados.md) — Arquitetura na Era da IA, 21%
+  - fullcycle: [Indexando chunks no Postgres com pgvector](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a14-indexando-chunks-no-postgres-com-pgvector.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [Gerando chunks com metadados](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a13-gerando-chunks-com-metadados.md) — Arquitetura na Era da IA, 20%
+- [Offset Auto Tracking - Pratica](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a15-offset-auto-tracking-pratica.md)
+  - fullcycle: [Gerando arquivo de tracking](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a02-gerando-arquivo-de-tracking.md) — Desenvolvimento em modo agente, 20%
+- [Offset Manual Tracking - Pratica](../cursos/fullcycle4/f418-rabbitmq/m08-streams/f418-m08-a16-offset-manual-tracking-pratica.md)
+  - fullcycle: [Gerando arquivo de tracking](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a02-gerando-arquivo-de-tracking.md) — Desenvolvimento em modo agente, 27%
+  - fullcycle: [PDR Writer e Tracking](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a01-pdr-writer-e-tracking.md) — Desenvolvimento em modo agente, 23%
+- [Introdução aos plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a01-introducao-aos-plugins.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 52%
+  - unipds: [DIFERENÇA ENTRE MCPS E O MODELO CLÁSSICO DE “TOOLS/PLUGINS”](../cursos/unipds/d03-model-context-protocol-mcp/m01/d03-m01-a01-diferenca-entre-mcps-e-o-modelo-classico-de-tools.md) — Model Context Protocol (MCP), 26%
+- [Habilitando e desabilitando plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a02-habilitando-e-desabilitando-plugins.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 43%
+  - unipds: [DIFERENÇA ENTRE MCPS E O MODELO CLÁSSICO DE “TOOLS/PLUGINS”](../cursos/unipds/d03-model-context-protocol-mcp/m01/d03-m01-a01-diferenca-entre-mcps-e-o-modelo-classico-de-tools.md) — Model Context Protocol (MCP), 22%
+- [Configuração de ambiente do capítulo para manipular os plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a04-configuracao-de-ambiente-do-capitulo-para.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 45%
+  - unipds: [DIFERENÇA ENTRE MCPS E O MODELO CLÁSSICO DE “TOOLS/PLUGINS”](../cursos/unipds/d03-model-context-protocol-mcp/m01/d03-m01-a01-diferenca-entre-mcps-e-o-modelo-classico-de-tools.md) — Model Context Protocol (MCP), 27%
+- [Plugin Delayed Exchange](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a08-plugin-delayed-exchange.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 23%
+- [Construção de plugins](../cursos/fullcycle4/f418-rabbitmq/m09-plugins/f418-m09-a09-construcao-de-plugins.md)
+  - fullcycle: [ADK Plugins](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 52%
+  - unipds: [DIFERENÇA ENTRE MCPS E O MODELO CLÁSSICO DE “TOOLS/PLUGINS”](../cursos/unipds/d03-model-context-protocol-mcp/m01/d03-m01-a01-diferenca-entre-mcps-e-o-modelo-classico-de-tools.md) — Model Context Protocol (MCP), 23%
+  - fullcycle: [O artefato App](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a03-o-artefato-app.md) — Desenvolvimento de Agentes com IA, 20%
+- [Teoria da idempotência](../cursos/fullcycle4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a02-teoria-da-idempotencia.md)
+  - fullcycle: [Idempotência](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a06-idempotencia.md) — Desenvolvimento de Agentes com IA, 30%
+- [Deduplication](../cursos/fullcycle4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a06-deduplication.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 20%
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 20%
+- [Conclusões, Dicas e Próximos Passos](../cursos/fullcycle4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a07-conclusoes-dicas-e-proximos-passos.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 21%
+
+## Apache Kafka
+
+- [O que é o Apache Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 25%
+- [História e evolução do Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md)
+  - unipds: [O QUE É O LINKEDIN RECRUITER?](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a01-o-que-e-o-linkedin-recruiter.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 24%
+  - unipds: [UTILIZANDO O LINKEDIN NO DIA A DIA PARA GERAR ENGAJAMENTO](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m02/d12-m02-a03-utilizando-o-linkedin-no-dia-a-dia-para-gerar.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 23%
+  - unipds: [CONSTRUINDO O PERFIL DO LINKEDIN](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m01/d12-m01-a06-construindo-o-perfil-do-linkedin.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 21%
+- [Kafka vs Brokers tradicionais](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a04-kafka-vs-brokers-tradicionais.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 25%
+- [Instalando o Kafka](../cursos/fullcycle4/f419-apache-kafka/m02-introducao/f419-m02-a05-instalando-o-kafka.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 22%
+- [Principais conceitos](../cursos/fullcycle4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a01-principais-conceitos.md)
+  - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 25%
+- [Buffer, Batch e Linger](../cursos/fullcycle4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a02-buffer-batch-e-linger.md)
+  - fullcycle: [Batch Prompting](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a09-batch-prompting.md) — Prompt Engineering, 24%
+  - fullcycle: [Demonstração prática para batch prompting](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a10-demonstracao-pratica-para-batch-prompting.md) — Prompt Engineering, 24%
+- [O que é o Schema Registry](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a02-o-que-e-o-schema-registry.md)
+  - fullcycle: [Registry e estrutura de pastas](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a06-registry-e-estrutura-de-pastas.md) — Prompt Engineering, 33%
+  - fullcycle: [Output schema](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a14-output-schema.md) — Desenvolvimento de Agentes com IA, 21%
+- [Produzindo no formato Avro + Schema Registry](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a05-produzindo-no-formato-avro-schema-registry.md)
+  - fullcycle: [Registry e estrutura de pastas](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a06-registry-e-estrutura-de-pastas.md) — Prompt Engineering, 28%
+- [Consumindo mensagens Avro + Schema Registry](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a06-consumindo-mensagens-avro-schema-registry.md)
+  - fullcycle: [Registry e estrutura de pastas](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a06-registry-e-estrutura-de-pastas.md) — Prompt Engineering, 30%
+- [Compatibilidade Full](../cursos/fullcycle4/f419-apache-kafka/m06-schema-registry/f419-m06-a09-compatibilidade-full.md)
+  - fullcycle: [LiteLLM como primeira implementação da compatibilidade](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a06-litellm-como-primeira-implementacao-da.md) — Arquitetura na Era da IA, 23%
+
+## DDD e Arquitetura baseda em eventos
+
+- [Lock pessimista vs lock otimista](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a04-lock-pessimista-vs-lock-otimista.md)
+  - fullcycle: [Revisor otimista](../cursos/fullcycle/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a13-revisor-otimista.md) — Prompt Engineering, 23%
+- [Revisando os demais use cases](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a06-revisando-os-demais-use-cases.md)
+  - fullcycle: [Caminho feliz vs caminho teste e Edge Cases](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a08-caminho-feliz-vs-caminho-teste-e-edge-cases.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Criando os Event Handlers](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a09-criando-os-event-handlers.md)
+  - fullcycle: [Padrão async e event loop](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a09-padrao-async-e-event-loop.md) — Desenvolvimento de Agentes com IA, 24%
+- [Atualizando Queries para consultarem o MongoDB](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a13-atualizando-queries-para-consultarem-o-mongodb.md)
+  - unipds: [ORQUESTRAÇÃO AUTÔNOMA COM LANGCHAIN.JS E MCP NO MONGODB](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a03-orquestracao-autonoma-com-langchain-js-e-mcp-no.md) — Model Context Protocol (MCP), 26%
+- [Por que adotar Event Sourcing_](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a02-por-que-adotar-event-sourcing.md)
+  - fullcycle: [Padrão async e event loop](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a09-padrao-async-e-event-loop.md) — Desenvolvimento de Agentes com IA, 22%
+- [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md)
+  - fullcycle: [Padrão async e event loop](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a09-padrao-async-e-event-loop.md) — Desenvolvimento de Agentes com IA, 21%
+- [Implementando o Event Store](../cursos/fullcycle4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md)
+  - fullcycle: [Padrão async e event loop](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m08-session-app-and-runners/fc10-m08-a09-padrao-async-e-event-loop.md) — Desenvolvimento de Agentes com IA, 23%
+
+## Criação de monolitos modulares
+
+- [Introdução](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a01-introducao.md)
+  - fullcycle: [Conhecendo o instrutor (Natan)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m01-boas-vindas/fc16-m01-a01-conhecendo-o-instrutor-natan.md) — Protocolos de Comunicação, 52%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m02-introducao/fc05-m02-a01-introducao.md) — Fundamentos de IA Generativa, 42%
+  - fullcycle: [Liderança de líderes](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m06-lider-de-lideres/fc13-m06-a01-lideranca-de-lideres.md) — Liderança e Trabalho em Equipe, 38%
+- [Acoplamento](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a08-acoplamento.md)
+  - fullcycle: [Introdução a Acoplamento](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a01-introducao-a-acoplamento.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Quando Acoplamento Vira Dor Arquitetural](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a03-quando-acoplamento-vira-dor-arquitetural.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [Tipos de Acoplamento](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m02-acoplamento-e-saude-da-aplicacao-ao/fc11-m02-a02-tipos-de-acoplamento.md) — Arquitetura na Era da IA, 25%
+- [Aprofundando conceitos de comunicação](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a06-aprofundando-conceitos-de-comunicacao.md)
+  - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 23%
+- [Proxy](../cursos/fullcycle4/f421-criacao-de-monolitos-modulares/m02-estruturando-um-monolito-modular/f421-m02-a16-proxy.md)
+  - fullcycle: [LiteLLM Proxy na prática - parte 2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a15-litellm-proxy-na-pratica-parte-2.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [LiteLLM Proxy - Fluxo da requisição](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a09-litellm-proxy-fluxo-da-requisicao.md) — Arquitetura na Era da IA, 25%
+  - fullcycle: [LiteLLM como Proxy](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m03-ai-gateways/fc11-m03-a08-litellm-como-proxy.md) — Arquitetura na Era da IA, 22%
+
+## Decomposição de monolíticos para microsserviços
+
+- [Transações](../cursos/fullcycle4/f422-decomposicao-de-monoliticos-para/m06-padroes-de-decomposicao-banco-de-dados/f422-m06-a10-transacoes.md)
+  - fullcycle: [Role Specification como Orquestrador](../cursos/fullcycle/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 21%
+
+## Kubernetes
+
+- [Boas Vindas ao Kubernetes](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a01-boas-vindas-ao-kubernetes.md)
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 65%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 64%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 58%
+- [Clássicos problemas de escala](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a02-classicos-problemas-de-escala.md)
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 30%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 27%
+- [Problemas que o Kubernetes resolve](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 63%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 57%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 55%
+- [Como o Kubernetes trabalha](../cursos/fullcycle4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 45%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 43%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 42%
+- [O Famoso KUBECTL](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 40%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 34%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 31%
+- [Criando o primeiro deployment](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a06-criando-o-primeiro-deployment.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 26%
+- [Acessando o pod com port-forward](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a07-acessando-o-pod-com-port-forward.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 30%
+- [Criando um service](../cursos/fullcycle4/f423-kubernetes/m02-passos-praticos/f423-m02-a08-criando-um-service.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 22%
+- [Publicando aplicação no DockerHub](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a01-publicando-aplicacao-no-dockerhub.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 31%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 30%
+- [Testado aplicação real no K8S](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a02-testado-aplicacao-real-no-k8s.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 55%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 47%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 45%
+- [Definindo estratégia de RollingUpdate](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a06-definindo-estrategia-de-rollingupdate.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 25%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 22%
+- [Definir resources (request and limits) de CPU e Memória](../cursos/fullcycle4/f423-kubernetes/m03-pratica/f423-m03-a07-definir-resources-request-and-limits-de-cpu-e.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 28%
+  - unipds: [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a11-ia-offline-com-ollama-no-kubernetes-pt-2.md) — Ferramentas de IA para DevOps, 24%
+  - unipds: [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 21%
+- [Instalar o service metrics no K8S](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a01-instalar-o-service-metrics-no-k8s.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 37%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 34%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 31%
+- [Criando HPA](../cursos/fullcycle4/f423-kubernetes/m04-metrics-e-escala/f423-m04-a02-criando-hpa.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Criando e usando ConfigMaps](../cursos/fullcycle4/f423-kubernetes/m05-configmap-e-secrets/f423-m05-a01-criando-e-usando-configmaps.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 44%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 25%
+- [Montando Arquivos de ConfigMap nos Pods](../cursos/fullcycle4/f423-kubernetes/m05-configmap-e-secrets/f423-m05-a02-montando-arquivos-de-configmap-nos-pods.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 37%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+- [Namespaces no K8S](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a01-namespaces-no-k8s.md)
+  - fullcycle: [MCP & Langfuse pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a09-mcp-langfuse-pt3.md) — DevOps e SRE com IA, 21%
+- [Criando e Removendo namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a02-criando-e-removendo-namespaces.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [MCP & Langfuse pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a09-mcp-langfuse-pt3.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 25%
+- [Trabalhando com namespaces](../cursos/fullcycle4/f423-kubernetes/m07-namespaces/f423-m07-a03-trabalhando-com-namespaces.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 40%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 27%
+
+## Helm
+
+- [Introdução](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a01-introducao.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 36%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 35%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 30%
+- [Apresentação](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a02-apresentacao.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 28%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 25%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 23%
+- [Conceitos Helm Papel Kubernetes](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md)
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 48%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 48%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 43%
+- [Helm Kustomize](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a05-helm-kustomize.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Instalação](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a06-instalacao.md)
+  - fullcycle: [Instalacao](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a02-instalacao.md) — Nivelamento: Claude Code, 29%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 21%
+- [Arquitetura](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a07-arquitetura.md)
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 27%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 26%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 25%
+- [Instalando Chart](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a10-instalando-chart.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 21%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 20%
+- [Rollback](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a12-rollback.md)
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 20%
+- [Meu Primeiro Chart](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a13-meu-primeiro-chart.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 20%
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 20%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 20%
+- [Encerramento](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a18-encerramento.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 32%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 32%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 32%
+
+## Pipelines, GitOps e ArgoCD
+
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m01-conceitos-basicos/f425-m01-a01-introducao.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 21%
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 48%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a01-introducao.md) — DevOps e SRE com IA, 30%
+  - unipds: [GITHUB E GITHUB ACTIONS](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a04-github-e-github-actions.md) — Projeto Integrador – Capstone Project, 27%
+- [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 32%
+  - fullcycle: [Dynamic workflow](../cursos/fullcycle/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a10-dynamic-workflow.md) — Nivelamento: Claude Code, 23%
+  - fullcycle: [Primeiro exemplo com workflow](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m05-workflows/fc10-m05-a03-primeiro-exemplo-com-workflow.md) — Desenvolvimento de Agentes com IA, 23%
+- [Conceitos](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a01-conceitos.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 25%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+- [Dockerfile](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a02-dockerfile.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 31%
+- [Registry](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a03-registry.md)
+  - fullcycle: [Registry e estrutura de pastas](../cursos/fullcycle/fc06-prompt-engineering/m06-gestao-e-versionamento-de-prompt/fc06-m06-a06-registry-e-estrutura-de-pastas.md) — Prompt Engineering, 41%
+  - fullcycle: [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a01-introducao.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 24%
+- [Dockerhub](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a04-dockerhub.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 24%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 23%
+- [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 35%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 34%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 34%
+- [Build Cloud](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a06-build-cloud.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 26%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 26%
+- [Demo Cloud Build](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a07-demo-cloud-build.md)
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+  - unipds: [TOUR PELO GOOGLE CLOUD](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a03-tour-pelo-google-cloud.md) — Projeto Integrador – Capstone Project, 21%
+- [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a08-encerramento.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 35%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 34%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 34%
+- [Cache](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a02-cache.md)
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 68%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 65%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 64%
+- [Matriz](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a03-matriz.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 24%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 21%
+- [Segurança](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a05-seguranca.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 23%
+  - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 23%
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a01-introducao.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 28%
+  - fullcycle: [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 27%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 27%
+- [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md)
+  - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 23%
+  - fullcycle: [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 21%
+  - fullcycle: [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 21%
+- [Encerramento](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a04-encerramento.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 28%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 23%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 20%
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a01-introducao.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 30%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 30%
+  - fullcycle: [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 26%
+- [Criando Cluster](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a02-criando-cluster.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 38%
+  - unipds: [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a11-ia-offline-com-ollama-no-kubernetes-pt-2.md) — Ferramentas de IA para DevOps, 31%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 26%
+- [Manifest](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a07-manifest.md)
+  - fullcycle: [Hands-on: Docker Compose e Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a04-hands-on-docker-compose-e-manifests-kubernetes.md) — DevOps e SRE com IA, 29%
+  - fullcycle: [Hands-on: Manifests Kubernetes](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a05-hands-on-manifests-kubernetes.md) — DevOps e SRE com IA, 27%
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 24%
+- [Kustomize](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a11-kustomize.md)
+  - unipds: [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a04-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 22%
+  - fullcycle: [Deploy do Serviço](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a03-deploy-do-servico.md) — DevOps e SRE com IA, 21%
+  - unipds: [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 21%
+
+## PostgreSQL para desenvolvedores
+
+- [Introducao](../cursos/fullcycle4/f426-postgresql-para-desenvolvedores/m01-conceitos-fundamentais/f426-m01-a02-introducao.md)
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 26%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 25%
+- [Arquitetura e MVCC](../cursos/fullcycle4/f426-postgresql-para-desenvolvedores/m01-conceitos-fundamentais/f426-m01-a08-arquitetura-e-mvcc.md)
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [A Entrada da IA no Mundo da Arquitetura](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a05-a-entrada-da-ia-no-mundo-da-arquitetura.md) — Arquitetura na Era da IA, 26%
+
+## MySQL
+
+- [Subindo Containers do Mysql](../cursos/fullcycle4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md)
+  - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
+  - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 20%
+
+## Autenticação e autorização: Tokens JWT, ACL e RBAC
+
+- [Introdução](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a01-introducao.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 24%
+- [O que e autorização](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a04-o-que-e-autorizacao.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 20%
+- [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 21%
+- [Historia do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a01-historia-do-jwt.md)
+  - unipds: [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 31%
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 24%
+  - unipds: [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 24%
+- [Geração do JWT através de bibliotecas](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a08-geracao-do-jwt-atraves-de-bibliotecas.md)
+  - unipds: [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 23%
+- [Configuração de ambiente e projeto do curso](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a01-configuracao-de-ambiente-e-projeto-do-curso.md)
+  - unipds: [Aula Complementar para Windows](../cursos/unipds/d00-ambientacao/b02-aula-complementar-para-windows/d00-b02-a01-aula-complementar-para-windows.md) — Ambientação, 22%
+- [Geração de tokens JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a02-geracao-de-tokens-jwt.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 33%
+  - unipds: [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 28%
+  - unipds: [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 25%
+- [Validação do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a03-validacao-do-jwt.md)
+  - unipds: [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 25%
+- [Separação do login e melhorias no tratamento de erros](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a04-separacao-do-login-e-melhorias-no-tratamento-de.md)
+  - fullcycle: [Tratamento de erros e logging](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a07-tratamento-de-erros-e-logging.md) — Desenvolvimento de Agentes com IA, 30%
+- [Renovação de tokens JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a06-renovacao-de-tokens-jwt.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 32%
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 21%
+- [Separação do erro de expiração do token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a07-separacao-do-erro-de-expiracao-do-token.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Tipos de clientes WEB](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a01-tipos-de-clientes-web.md)
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 21%
+- [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md)
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Video library implementada](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a11-video-library-implementada.md) — Desenvolvimento em modo agente, 21%
+- [Testando aplicação session e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a03-testando-aplicacao-session-e-cookie.md)
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+- [Sessão e cookie - processo de login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a04-sessao-e-cookie-processo-de-login.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 21%
+- [Sessão e cookie - renovação dos tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a05-sessao-e-cookie-renovacao-dos-tokens.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 22%
+- [Sessão e cookie - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a06-sessao-e-cookie-logout.md)
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 23%
+- [Sessão stateless](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a07-sessao-stateless.md)
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md)
+  - fullcycle: [Login](../cursos/fullcycle/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a05-login.md) — Nivelamento: Claude Code, 30%
+- [Localstorage - validação e renovação da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a04-localstorage-validacao-e-renovacao-da-autenticacao.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+- [Cookie http only - aceitando access token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md)
+  - fullcycle: [Criando arquivo de decisões técnicas da fase 02 de frontend](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a16-criando-arquivo-de-decisoes-tecnicas-da-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 20%
+- [Cookie http only - proteção das rotas e refresh token no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a12-cookie-http-only-protecao-das-rotas-e-refresh.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 28%
+- [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 21%
+- [Introdução aos modelos de autorização](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m07-introducao-aos-modelos-de-autorizacao/f428-m07-a01-introducao-aos-modelos-de-autorizacao.md)
+  - fullcycle: [Aplicando limites simples por tenant, feature e modelo](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a14-aplicando-limites-simples-por-tenant-feature-e.md) — Arquitetura na Era da IA, 24%
+- [As duas formas de trabalhar com decorators](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a05-as-duas-formas-de-trabalhar-com-decorators.md)
+  - fullcycle: [Chains como decorators](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a02-chains-como-decorators.md) — Nivelamento: Introdução ao LangChain, 25%
+- [Estrategias para lidar com autorização em cada request](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a06-estrategias-para-lidar-com-autorizacao-em-cada.md)
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 32%
+  - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 31%
+  - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 31%
+- [Acrescentando autorização no payload do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a19-acrescentando-autorizacao-no-payload-do-jwt.md)
+  - unipds: [IMPLEMENTANDO AUTENTICAÇÃO COM RBAC E AUTENTICAÇÃO COM JWT EM WEB API](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a02-implementando-autenticacao-com-rbac-e.md) — Model Context Protocol (MCP), 21%
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 21%
+- [JWT ID, Replay Attack e bloqueio de tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a11-jwt-id-replay-attack-e-bloqueio-de-tokens.md)
+  - fullcycle: [Testando fase 02](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m08-projeto-pratico-workflow-base/fc08-m08-a25-testando-fase-02.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Tokens](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a05-tokens.md) — Fundamentos de IA Generativa, 23%
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 21%
+
+## OWASP 10, Segurança de APIs e Secret Management (Vault)
+
+- [OWASP API Security](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m02-fundamentos-de-api-security/f429-m02-a01-owasp-api-security.md)
+  - fullcycle: [Recap & Domínios (M4)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a07-recap-dominios-m4.md) — Protocolos de Comunicação, 21%
+- [Autenticação de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a01-autenticacao-de-apis.md)
+  - fullcycle: [Autenticação (OAuth 2.1)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a02-autenticacao-oauth-2-1.md) — Protocolos de Comunicação, 25%
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 20%
+- [Autorização de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a02-autorizacao-de-apis.md)
+  - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 23%
+  - fullcycle: [Autenticação (OAuth 2.1)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a02-autenticacao-oauth-2-1.md) — Protocolos de Comunicação, 21%
+- [Zero Trust e Proteção](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a03-zero-trust-e-protecao.md)
+  - fullcycle: [Superfícies de ataque e trust boundaries em aplicações com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a02-superficies-de-ataque-e-trust-boundaries-em.md) — Arquitetura na Era da IA, 30%
+
+## {Bônus} Prompt Engineering para Devs
+
+- [Minha historia com engenharia de prompt](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a01-minha-historia-com-engenharia-de-prompt.md)
+  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 44%
+  - fullcycle: [Tipos e tecnicas e Prompts](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a04-tipos-e-tecnicas-e-prompts.md) — Prompt Engineering, 30%
+  - fullcycle: [Context Window para Prompt Engineering](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 29%
+- [O que e prompt engineering](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a02-o-que-e-prompt-engineering.md)
+  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 68%
+  - fullcycle: [Context Window para Prompt Engineering](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 46%
+  - fullcycle: [Revisitando conceitos](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a01-revisitando-conceitos.md) — Prompt Engineering, 40%
+- [Utilização](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a03-utilizacao.md)
+  - fullcycle: [Tipos de documentação e Design Docs](../cursos/fullcycle/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a02-tipos-de-documentacao-e-design-docs.md) — Design Docs com IA, 51%
+  - fullcycle: [Alinhando expectativas](../cursos/fullcycle/fc07-design-docs-com-ia/m02-introducao/fc07-m02-a01-alinhando-expectativas.md) — Design Docs com IA, 34%
+  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 27%
+- [Prompts para documentação](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a04-prompts-para-documentacao.md)
+  - fullcycle: [Documentos comuns](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a02-documentos-comuns.md) — Design Docs com IA, 40%
+  - fullcycle: [Aula ao Vivo - 11/11/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m14-design-docs-que-voce-precisa-saber-p/fc03-m14-a01-aula-ao-vivo-11-11-2025.md) — Encontros Ao Vivo, 32%
+  - fullcycle: [Estrutura clássica](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a02-estrutura-classica.md) — Design Docs com IA, 30%
+- [Exemplo Pratico de um ADR Generator](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a05-exemplo-pratico-de-um-adr-generator.md)
+  - fullcycle: [Introdução a ADRs](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a01-introducao-a-adrs.md) — Design Docs com IA, 42%
+  - fullcycle: [Estrutura clássica](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a02-estrutura-classica.md) — Design Docs com IA, 42%
+  - fullcycle: [Boas práticas e dicas importantes](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a05-boas-praticas-e-dicas-importantes.md) — Design Docs com IA, 41%
+- [Gerador de contexto](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a07-gerador-de-contexto.md)
+  - unipds: [INTRODUÇÃO: A ETAPA TÉCNICA DA ENTREVISTA](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m04/d12-m04-a01-introducao-a-etapa-tecnica-da-entrevista.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 20%
+- [Code Review](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a08-code-review.md)
+  - fullcycle: [Uma simples correção de Bug](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a02-uma-simples-correcao-de-bug.md) — Prompt Engineering, 20%
+- [Introdução aos tipos de prompts](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a01-introducao-aos-tipos-de-prompts.md)
+  - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 37%
+  - fullcycle: [One e Few-shot e situações críticas](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a08-one-e-few-shot-e-situacoes-criticas.md) — Prompt Engineering, 36%
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 33%
+- [Zero Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a02-zero-shot.md)
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 71%
+  - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 51%
+  - fullcycle: [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 32%
+- [In Context Instruction Learning](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a03-in-context-instruction-learning.md)
+  - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 38%
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 35%
+  - fullcycle: [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 33%
+- [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md)
+  - fullcycle: [One e Few-shot e situações críticas](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a08-one-e-few-shot-e-situacoes-criticas.md) — Prompt Engineering, 63%
+  - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 48%
+  - fullcycle: [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 29%
+- [Entendendo Chain of Thought (CoT)](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a01-entendendo-chain-of-thought-cot.md)
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 67%
+  - fullcycle: [Minha IA produziu um lixo](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a03-minha-ia-produziu-um-lixo.md) — Prompt Engineering, 27%
+  - fullcycle: [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 27%
+- [Limitacoes e estrutura do CoT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a02-limitacoes-e-estrutura-do-cot.md)
+  - fullcycle: [CoT na prática e seus conflitos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a10-cot-na-pratica-e-seus-conflitos.md) — Prompt Engineering, 42%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 35%
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 28%
+- [CoT Estilo Anthropic](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a04-cot-estilo-anthropic.md)
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 30%
+  - fullcycle: [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 30%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 30%
+- [Skeleton of Thought - SoT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a05-skeleton-of-thought-sot.md)
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 46%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 27%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 26%
+- [Tree of Thought - ToT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a06-tree-of-thought-tot.md)
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 47%
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 26%
+  - fullcycle: [Fundamentos de IA, Prompt Enginering](../cursos/fullcycle/fc02-bonus-mba/m08-fc-techweek-ia-1/fc02-m08-a01-fundamentos-de-ia-prompt-enginering.md) — Bônus MBA, 25%
+- [Comparativo e Combinações de CoT, SoT e ToT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a07-comparativo-e-combinacoes-de-cot-sot-e-tot.md)
+  - fullcycle: [CoT na prática e seus conflitos](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a10-cot-na-pratica-e-seus-conflitos.md) — Prompt Engineering, 42%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 28%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 26%
+- [Conclusão do comparativo](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a08-conclusao-do-comparativo.md)
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 44%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 29%
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 29%
+- [Self Consistency](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a09-self-consistency.md)
+  - fullcycle: [CoT com Self-consistency](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a11-cot-com-self-consistency.md) — Prompt Engineering, 55%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 24%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 23%
+- [Direction Stimulus](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a10-direction-stimulus.md)
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 25%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 23%
+- [ReAct](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a11-react.md)
+  - fullcycle: [Conceitos básicos do ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a14-conceitos-basicos-do-react.md) — Prompt Engineering, 40%
+  - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 35%
+  - fullcycle: [Agentes e ReAct](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m05-desenvolvimento-de-agentes-e-react/fc18-m05-a01-agentes-e-react.md) — Nivelamento: Introdução ao LangChain, 25%

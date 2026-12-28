@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.270 --> 00:00:03.770
+Bom, então vamos falar aqui de algumas ferramentas essenciais.
+
+2
+00:00:03.870 --> 00:00:05.610
+O PID Bouncer e o PID Pool 2.
+
+3
+00:00:07.050 --> 00:00:09.470
+Como eu falei no vídeo anterior,
+
+4
+00:00:09.930 --> 00:00:13.230
+a melhor prática seria a gente ter uma
+
+5
+00:00:13.230 --> 00:00:16.730
+camada dedicada para fazer gerenciamento de conexões.
+
+6
+00:00:16.790 --> 00:00:18.150
+Um Connection Pooler.
+
+7
+00:00:18.740 --> 00:00:23.000
+Os dois principais são esses aqui, o PID Bouncer e o PID Pool 2.
+
+8
+00:00:23.820 --> 00:00:26.720
+O PID Bouncer é o mais popular.
+
+9
+00:00:28.540 --> 00:00:32.400
+Ele tem três modos de função,
+
+10
+00:00:33.220 --> 00:00:37.220
+de ação. Ele tem o Session Pooling, que é o modo padrão.
+
+11
+00:00:37.960 --> 00:00:41.320
+A conexão é reutilizada após o fim da sessão.
+
+12
+00:00:41.960 --> 00:00:43.820
+Tem o Transaction Pooling,
+
+13
+00:00:43.860 --> 00:00:47.780
+que a conexão é liberada depois que é feito um commit ou um rollback.
+
+14
+00:00:48.280 --> 00:00:54.160
+O Transaction geralmente é o modo ideal para a maioria das aplicações web.
+
+15
+00:00:55.100 --> 00:00:59.740
+E o statement pooling, que é a conexão liberada após cada comando.
+
+16
+00:01:00.200 --> 00:01:04.640
+Ele funciona assim, quando você tem que ter um controle agressivo de conexões,
+
+17
+00:01:04.680 --> 00:01:07.000
+né? Então cada comando ele vai liberar a conexão.
+
+18
+00:01:07.300 --> 00:01:11.060
+Mas ele é raramente utilizado, assim, eu não consigo pensar em um...
+
+19
+00:01:11.460 --> 00:01:15.760
+passo aqui em um processo que exija o statement pooling, né?
+
+20
+00:01:16.000 --> 00:01:21.600
+Geralmente o transaction já resolve o problema da maioria dessas aplicações,
+
+21
+00:01:21.760 --> 00:01:25.440
+tá bom? Então o transaction libera a cada commit,
+
+22
+00:01:25.700 --> 00:01:31.960
+libera a conexão a cada commit ou a cada rollback.
+
+23
+00:01:33.810 --> 00:01:39.640
+Mas o que é importante destacar aqui do transaction pooling,
+
+24
+00:01:39.700 --> 00:01:42.260
+né? Se você está usando esse modo,
+
+25
+00:01:43.540 --> 00:01:46.660
+você não pode usar features de sessão,
+
+26
+00:01:46.680 --> 00:01:50.790
+como set local ou tabelas temporárias, né?
+
+27
+00:01:51.110 --> 00:01:57.970
+Porque o PID Bouncer pode te dar uma conexão diferente para cada transação.
+
+28
+00:01:58.050 --> 00:02:02.530
+Se sua aplicação precisa ser agnóstica à conexão,
+
+29
+00:02:02.590 --> 00:02:06.150
+então talvez tenha que tomar um pouco de cuidado
+
+30
+00:02:06.150 --> 00:02:09.750
+na hora que for utilizar o PID Bouncer, certo?
+
+31
+00:02:10.780 --> 00:02:14.140
+A outra ferramenta que a gente tem aqui é o PID Pool 2.
+
+32
+00:02:14.300 --> 00:02:18.260
+Ele é mais robusto do que o PID Bouncer.
+
+33
+00:02:18.860 --> 00:02:22.940
+Ele, além de oferecer a funcionalidade de pooling,
+
+34
+00:02:23.180 --> 00:02:27.800
+ele oferece também o balanceamento de carga e replicação.
+
+35
+00:02:28.860 --> 00:02:31.240
+Ele é mais complexo de ser implementado,
+
+36
+00:02:31.320 --> 00:02:33.860
+ele é uma ferramenta mais complexa no geral.
+
+37
+00:02:34.000 --> 00:02:39.740
+O PID Bouncer geralmente atende tranquilamente...
+
+38
+00:02:40.150 --> 00:02:41.970
+as aplicações web,
+
+39
+00:02:42.210 --> 00:02:46.550
+mas caso você precise ter também esse controle de balanceamento,
+
+40
+00:02:46.690 --> 00:02:51.630
+o PID Pool 2 acaba resolvendo isso para você, certo?
+
+41
+00:02:52.210 --> 00:02:57.790
+Um outro ponto crucial para o gerenciamento de conexões são os timeouts.
+
+42
+00:02:58.990 --> 00:03:04.230
+Os timeouts, eles evitam que consultas ou locks,
+
+43
+00:03:04.350 --> 00:03:08.310
+algum lock do banco de dados, fiquem presos lá indefinidamente.
+
+44
+00:03:09.880 --> 00:03:13.640
+Existe um comando que é o statement timeout.
+
+45
+00:03:14.650 --> 00:03:16.230
+Não é um comando, é uma variável.
+
+46
+00:03:16.490 --> 00:03:20.290
+Que ela limita o tempo de execução de uma consulta.
+
+47
+00:03:21.090 --> 00:03:22.550
+Então, vamos lá.
+
+48
+00:03:22.630 --> 00:03:27.150
+Se eu botar aqui que cada consulta tem um statement timeout de 5 segundos.
+
+49
+00:03:27.450 --> 00:03:30.390
+Se por acaso ela ficar mais de 5 segundos em máquina,
+
+50
+00:03:30.610 --> 00:03:36.410
+com lock ou alguma coisa assim, o próprio Postgres vai lá e derruba essa...
+
+51
+00:03:38.880 --> 00:03:40.240
+Essa query, né?
+
+52
+00:03:41.060 --> 00:03:44.500
+Uma outra variável que tem é o lockTimeout.
+
+53
+00:03:45.390 --> 00:03:50.630
+O lockTimeout limita o tempo que uma consulta espera por um lock.
+
+54
+00:03:52.170 --> 00:03:54.510
+Então, é parecido com o statementTimeout,
+
+55
+00:03:54.530 --> 00:03:57.530
+só que o statement limita o tempo de execução.
+
+56
+00:03:57.710 --> 00:04:02.910
+O lockTimeout limita o tempo de lock, de espera por um lock.
+
+57
+00:04:04.050 --> 00:04:05.550
+Existe um terceiro aqui.
+
+58
+00:04:06.810 --> 00:04:09.310
+Acabei não colocando no slide, mas também é bem importante,
+
+59
+00:04:09.350 --> 00:04:12.590
+que é o Idle In Transaction Session Timeout.
+
+60
+00:04:13.620 --> 00:04:20.620
+Ele mata transações que ficam abertas e ociosas por algum bug na aplicação.
+
+61
+00:04:20.740 --> 00:04:25.140
+A gente chama de transação zumbi, perdida, alguma coisa assim.
+
+62
+00:04:26.160 --> 00:04:31.480
+Essas transações, como elas ficam abertas em idle, elas impedem que o vacuum,
+
+63
+00:04:31.700 --> 00:04:33.580
+a gente falou do vacuum lá no módulo 1,
+
+64
+00:04:33.680 --> 00:04:39.000
+elas impedem o vacuum de funcionar e acabam segurando os locks do banco de dados. Então,
+
+65
+00:04:39.160 --> 00:04:41.040
+em produção principalmente,
+
+66
+00:04:41.240 --> 00:04:47.060
+é essencial a gente configurar essa outra variável,
+
+67
+00:04:47.060 --> 00:04:50.720
+que é o Idle In Transaction Session Timeout. Certo?
+
+68
+00:04:51.390 --> 00:04:54.850
+Eu acho que é legal, vamos fazer uma simulação simples aqui.
+
+69
+00:04:55.380 --> 00:05:00.980
+Não chega a ser uma prática completa, mas uma simulação de um timeout aqui,
+
+70
+00:05:01.040 --> 00:05:04.860
+só para vocês entenderem como que o banco retorna isso,
+
+71
+00:05:05.040 --> 00:05:09.760
+né? O que ele faz com essa aplicação.
+
+72
+00:05:10.140 --> 00:05:15.020
+Vamos abrir aqui então o terminal
+
+73
+00:05:15.150 --> 00:05:19.690
+e vamos setar essa variável aqui. Vamos lá. Status
+
+74
+00:05:20.200 --> 00:05:24.200
+timeout.
+
+75
+00:05:25.260 --> 00:05:29.070
+Vamos setar ela aqui por pouco tempo, né?
+
+76
+00:05:29.070 --> 00:05:31.710
+Pra gente testar aqui 100 milissegundos. Em produção, claro,
+
+77
+00:05:31.830 --> 00:05:34.490
+100 milissegundos pra muitas aplicações talvez não seja suficiente.
+
+78
+00:05:34.930 --> 00:05:38.770
+Mas só pra gente testar aqui, vamos setar ela em 100 milissegundos.
+
+79
+00:05:39.900 --> 00:05:40.960
+Statement, escrevi errado?
+
+80
+00:05:42.720 --> 00:05:44.640
+Statement... Escrevi,
+
+81
+00:05:46.640 --> 00:05:50.920
+faltou um E aqui, ó. Não pode. Statement timeout. Pronto. Setou.
+
+82
+00:05:52.720 --> 00:05:55.160
+Beleza, então agora é 100 milissegundos. Vamos fazer um select?
+
+83
+00:05:56.340 --> 00:05:59.300
+E forçar ele a demorar 5 segundos.
+
+84
+00:06:00.020 --> 00:06:02.960
+Ou seja, não vai dar pra terminar.
+
+85
+00:06:03.840 --> 00:06:07.840
+Esse select vai esperar aqui 5 segundos. É um sleep de 5 segundos.
+
+86
+00:06:08.000 --> 00:06:12.240
+A gente tem que ver uma mensagem de timeout depois de 100 milissegundos. Tá aí.
+
+87
+00:06:13.300 --> 00:06:15.500
+Cancelando o comando por causa do tempo de espera.
+
+88
+00:06:16.430 --> 00:06:20.050
+A gente pode variar isso. Vamos lá. Se a gente botar, sei
+
+89
+00:06:20.630 --> 00:06:24.830
+lá, 1000 milissegundos aqui. Só pra gente ter mais tempo aqui. Ele vai lá e...
+
+90
+00:06:25.710 --> 00:06:29.370
+Um segundinho, tá aí, cancelando o comando para o tempo de espera do timeout.
+
+91
+00:06:29.570 --> 00:06:33.630
+Então, é legal a gente ver isso em funcionamento,
+
+92
+00:06:33.730 --> 00:06:37.410
+mostrar que o gerenciamento de conexões e o gerenciamento de
+
+93
+00:06:37.410 --> 00:06:40.810
+timeout talvez seja uma das coisas mais importantes para a
+
+94
+00:06:40.810 --> 00:06:44.610
+gente evitar aqui grandes problemas na nossa produção e também
+
+95
+00:06:44.610 --> 00:06:49.250
+conseguir aumentar a escala e quantidade de usuários da nossa aplicação. Certo?
+
+96
+00:06:49.950 --> 00:06:53.010
+Então, assim, sobre gerenciamento de conexões e pooling,
+
+97
+00:06:53.090 --> 00:06:54.830
+acho que a gente encerra por aqui.
+
+98
+00:06:55.370 --> 00:07:00.630
+No próximo módulo vamos falar um pouquinho sobre isolamento e níveis de transação.
+
+99
+00:07:01.230 --> 00:07:02.890
+Certo? Até mais, pessoal!
+

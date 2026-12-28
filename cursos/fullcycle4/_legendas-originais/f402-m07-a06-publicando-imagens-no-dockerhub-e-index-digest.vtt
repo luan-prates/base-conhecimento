@@ -1,0 +1,1314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Bom, pessoal, o seguinte, né?
+
+2
+00:00:04.380 --> 00:00:07.300
+Até o momento, o que nós fizemos foi
+
+3
+00:00:07.300 --> 00:00:09.620
+gerar o build das nossas imagens.
+
+4
+00:00:09.800 --> 00:00:12.300
+A gente trabalhou com cache, a gente trabalhou com Dockerfile,
+
+5
+00:00:12.800 --> 00:00:15.460
+mas eu preciso fazer com que essas imagens
+
+6
+00:00:15.460 --> 00:00:19.340
+fiquem disponíveis para mim em um container registry, tá?
+
+7
+00:00:19.660 --> 00:00:23.120
+Só para você saber, o Docker Hub, ele é um container registry,
+
+8
+00:00:23.120 --> 00:00:24.820
+ou seja, um registro, né?
+
+9
+00:00:26.180 --> 00:00:28.100
+Para você armazenar as imagens do seu
+
+10
+00:00:28.100 --> 00:00:30.040
+container. Você pode chamar isso de
+
+11
+00:00:30.040 --> 00:00:32.000
+Container Registry, repositórios de
+
+12
+00:00:32.000 --> 00:00:33.980
+containers, você pode chamar de Image
+
+13
+00:00:33.980 --> 00:00:35.960
+Registry, tem muitos termos.
+
+14
+00:00:36.020 --> 00:00:38.080
+O importante é você entender o que que ele
+
+15
+00:00:38.080 --> 00:00:40.020
+é. É um local onde você guarda as
+
+16
+00:00:40.020 --> 00:00:41.620
+imagens, a gente já falou
+
+17
+00:00:41.620 --> 00:00:46.200
+inclusive sobre Docker Hub aqui, né, e o Docker Hub
+
+18
+00:00:46.200 --> 00:00:47.680
+é um deles. Você tem
+
+19
+00:00:47.680 --> 00:00:49.800
+o Container Registry da AWS,
+
+20
+00:00:49.920 --> 00:00:51.660
+da Google Cloud, da Azure,
+
+21
+00:00:51.760 --> 00:00:53.900
+a sua empresa pode ter seu próprio, existem
+
+22
+00:00:53.900 --> 00:00:55.020
+diversas opções,
+
+23
+00:00:55.960 --> 00:00:57.800
+beleza? Mas, nesse nosso
+
+24
+00:00:57.800 --> 00:01:00.060
+caso aqui, eu vou mostrar como a gente trabalha
+
+25
+00:01:00.060 --> 00:01:01.900
+no caso da Docker Hub, caso
+
+26
+00:01:01.900 --> 00:01:04.140
+você não tenha uma conta na Docker ainda,
+
+27
+00:01:04.260 --> 00:01:06.000
+tá? Primeira coisa que você vai fazer
+
+28
+00:01:06.000 --> 00:01:08.160
+é criar uma conta, tá? Eu não vou
+
+29
+00:01:08.160 --> 00:01:10.020
+ensinar a criar conta, pessoal, pelo amor de Deus.
+
+30
+00:01:10.100 --> 00:01:11.440
+Vocês vão clicar aqui em Sign Up,
+
+31
+00:01:11.940 --> 00:01:13.820
+vão fazer o cadastro e vão criar a sua conta
+
+32
+00:01:13.820 --> 00:01:15.980
+e você, inclusive, tem a opção de
+
+33
+00:01:15.980 --> 00:01:17.920
+assinar
+
+34
+00:01:17.920 --> 00:01:19.980
+um plano pago da Docker, onde ele vai
+
+35
+00:01:19.980 --> 00:01:21.460
+te dar mais alguns benefícios,
+
+36
+00:01:21.480 --> 00:01:21.920
+te dar mais alguns benefícios,
+
+37
+00:01:21.920 --> 00:01:23.800
+horas de Build Cloud,
+
+38
+00:01:23.800 --> 00:01:24.320
+horas de build cloud,
+
+39
+00:01:26.400 --> 00:01:27.220
+mais repositórios privados,
+
+40
+00:01:28.420 --> 00:01:29.300
+limites, rate limits para baixar a imagem.
+
+41
+00:01:29.420 --> 00:01:30.520
+Então, tem bastante coisa.
+
+42
+00:01:30.840 --> 00:01:32.540
+Depende do plano da Docker
+
+43
+00:01:32.540 --> 00:01:33.900
+no momento da gravação.
+
+44
+00:01:34.180 --> 00:01:34.880
+Eu não quero chegar
+
+45
+00:01:34.880 --> 00:01:36.340
+nesse aspecto aqui agora, tá?
+
+46
+00:01:36.860 --> 00:01:37.740
+Eu vou fazer o login
+
+47
+00:01:37.740 --> 00:01:39.340
+com a conta que eu já tenho, tá?
+
+48
+00:01:39.740 --> 00:01:40.320
+Então, ó,
+
+49
+00:01:40.640 --> 00:01:42.640
+aqui está, né,
+
+50
+00:01:43.040 --> 00:01:48.220
+o meu... o meu cara aqui.
+
+51
+00:01:48.920 --> 00:01:52.820
+Então, se você olhar por padrão, quando eu vou aqui em repositórios,
+
+52
+00:01:53.220 --> 00:01:56.340
+você vai ver que está filtrando para o repositório do Wesley.
+
+53
+00:01:57.140 --> 00:01:57.400
+Legal?
+
+54
+00:01:57.820 --> 00:02:00.460
+E aqui nesse repositório do Wesley tem, por exemplo,
+
+55
+00:02:01.000 --> 00:02:05.380
+aquela imagem que a gente subiu de teste na hora que a gente estava rodando o BuildX.
+
+56
+00:02:06.080 --> 00:02:07.780
+Então, olha só que interessante.
+
+57
+00:02:07.940 --> 00:02:09.600
+Quando eu estava rodando o BuildX,
+
+58
+00:02:09.900 --> 00:02:11.700
+eu dei um "-push",
+
+59
+00:02:11.700 --> 00:02:13.700
+e daí eu subi a minha imagem aqui,
+
+60
+00:02:13.800 --> 00:02:14.460
+e ela está aqui.
+
+61
+00:02:15.380 --> 00:02:17.760
+Se eu subir essa imagem aqui
+
+62
+00:02:17.760 --> 00:02:18.480
+nesse momento,
+
+63
+00:02:19.400 --> 00:02:21.440
+o que você vai perceber aqui?
+
+64
+00:02:21.440 --> 00:02:23.360
+Eu tenho as minhas tags
+
+65
+00:02:23.360 --> 00:02:24.580
+dessas minhas imagens,
+
+66
+00:02:24.720 --> 00:02:25.080
+mas é aqui que está a diferença, galera. você vai perceber aqui, tá? Eu tenho as minhas tags dessas minhas imagens,
+
+67
+00:02:28.320 --> 00:02:28.720
+mas é aqui que está a diferença, galera.
+
+68
+00:02:30.040 --> 00:02:31.760
+Olha isso aqui.
+
+69
+00:02:34.340 --> 00:02:35.040
+Essa imagem aqui, latest,
+
+70
+00:02:38.340 --> 00:02:41.460
+ela tem a versão para AMD64 e ela tem a versão para ARM64.
+
+71
+00:02:41.640 --> 00:02:42.000
+Por quê?
+
+72
+00:02:42.340 --> 00:02:46.680
+Porque na hora que eu fiz o build da minha imagem,
+
+73
+00:02:46.780 --> 00:02:47.680
+usando o BuildX,
+
+74
+00:02:48.040 --> 00:02:52.820
+eu especifiquei quais eram as plataformas
+
+75
+00:02:52.820 --> 00:02:54.220
+que essa imagem iria trabalhar.
+
+76
+00:02:54.780 --> 00:02:56.040
+Isso significa agora
+
+77
+00:02:56.040 --> 00:02:59.920
+que se você estiver usando uma máquina AMD64 ou ARM,
+
+78
+00:03:00.040 --> 00:03:01.120
+você for fazer o download,
+
+79
+00:03:01.440 --> 00:03:03.500
+ele já vai baixar com a sua versão.
+
+80
+00:03:03.780 --> 00:03:05.700
+Então, esse aí é um ponto importante.
+
+81
+00:03:06.300 --> 00:03:08.360
+Legal? Como que eu faço
+
+82
+00:03:08.360 --> 00:03:10.380
+a...
+
+83
+00:03:10.380 --> 00:03:12.140
+um... subir,
+
+84
+00:03:12.260 --> 00:03:14.420
+como que eu subo uma imagem no Docker Hub?
+
+85
+00:03:14.420 --> 00:03:16.760
+Eu tinha mostrado aquela hora pra vocês
+
+86
+00:03:16.760 --> 00:03:18.560
+baseado
+
+87
+00:03:18.560 --> 00:03:20.460
+no Docker Build
+
+88
+00:03:20.460 --> 00:03:22.520
+X, tinha um monte de comando e eu
+
+89
+00:03:22.520 --> 00:03:24.800
+não queria fazer isso pra conseguir
+
+90
+00:03:24.800 --> 00:03:26.060
+gerar
+
+91
+00:03:26.060 --> 00:03:28.260
+qualquer tipo de confusão aqui pra vocês.
+
+92
+00:03:28.780 --> 00:03:30.120
+Então, o que que eu vou fazer?
+
+93
+00:03:30.540 --> 00:03:31.420
+Eu vou fazer o seguinte,
+
+94
+00:03:31.920 --> 00:03:34.180
+eu vou pegar uma outra imagem que a gente tem,
+
+95
+00:03:34.320 --> 00:03:35.760
+então eu vou dar aqui um docker images,
+
+96
+00:03:36.440 --> 00:03:37.540
+e a gente tinha feito
+
+97
+00:03:37.540 --> 00:03:39.900
+uma imagem da
+
+98
+00:03:39.900 --> 00:03:40.780
+linguagem Go, né?
+
+99
+00:03:41.600 --> 00:03:43.800
+E isso aqui é onde estava a nossa imagem
+
+100
+00:03:43.800 --> 00:03:44.620
+da linguagem Go.
+
+101
+00:03:46.000 --> 00:03:47.760
+Ah, eu acho que eu já apaguei aqui a imagem
+
+102
+00:03:47.760 --> 00:03:49.340
+da linguagem Go, galera.
+
+103
+00:03:49.700 --> 00:03:51.900
+Mas não tem problema. Eu vou pegar
+
+104
+00:03:51.900 --> 00:03:53.760
+essa Golang
+
+105
+00:03:53.760 --> 00:03:55.980
+example. Deixa eu só olhar aqui, pessoal.
+
+106
+00:03:56.840 --> 00:03:57.740
+My Go app.
+
+107
+00:03:57.880 --> 00:03:59.080
+Eu tenho esse meu Dockerfile.
+
+108
+00:04:00.000 --> 00:04:01.740
+E aqui eu tinha tirado, né?
+
+109
+00:04:01.820 --> 00:04:04.060
+O final stage
+
+110
+00:04:04.060 --> 00:04:07.580
+aqui, né? Então, eu vou fazer o build dessa imagem novamente.
+
+111
+00:04:09.080 --> 00:04:15.000
+O entry point desse cara, eu vou deixar o barra server aqui para mim.
+
+112
+00:04:15.000 --> 00:04:21.260
+E eu acho que isso é o suficiente para a gente trabalhar.
+
+113
+00:04:21.800 --> 00:04:25.240
+Vou tirar o environment, vou colocar aqui o Wesley Williams
+
+114
+00:04:25.240 --> 00:04:26.480
+como na tag,
+
+115
+00:04:27.480 --> 00:04:30.040
+e aqui eu vou gerar o build novamente dessa imagem.
+
+116
+00:04:30.180 --> 00:04:30.780
+Então, vamos lá.
+
+117
+00:04:31.840 --> 00:04:34.000
+Vou chegar aqui, não vou usar o buildex,
+
+118
+00:04:34.160 --> 00:04:35.960
+eu poderia usar também, não faria muita diferença
+
+119
+00:04:35.960 --> 00:04:37.960
+nesse caso, mas eu vou colocar aqui, ó,
+
+120
+00:04:38.360 --> 00:04:40.120
+docker build
+
+121
+00:04:40.120 --> 00:04:41.740
+menos t,
+
+122
+00:04:42.020 --> 00:04:43.800
+deixa eu entrar na pasta também aqui, né,
+
+123
+00:04:43.800 --> 00:04:44.260
+cd
+
+124
+00:04:44.260 --> 00:04:48.040
+mygo app aqui pra mim. Então, deixa eu entrar na pasta também aqui, né? cd my-go-app aqui para mim.
+
+125
+00:04:48.500 --> 00:04:52.060
+Então, agora eu vou dar aqui um docker build-t
+
+126
+00:04:52.060 --> 00:04:55.920
+Wesley Williams barra, tá?
+
+127
+00:04:56.300 --> 00:05:00.300
+O nome da minha imagem, que é docker,
+
+128
+00:05:00.300 --> 00:05:02.400
+como que eu tinha chamado?
+
+129
+00:05:02.580 --> 00:05:08.660
+docker golang example 2.latest, tá?
+
+130
+00:05:09.020 --> 00:05:11.800
+E o ponto para mostrar onde está o meu docker file.
+
+131
+00:05:12.280 --> 00:05:15.060
+Vou dar um enter aqui, ele vai fazer o build da minha imagem.
+
+132
+00:05:18.300 --> 00:05:19.300
+Todo bonitinho.
+
+133
+00:05:20.080 --> 00:05:22.500
+Vamos botar para rodar esse container só para ver se está tudo certo.
+
+134
+00:05:22.500 --> 00:05:24.240
+docker run –rm
+
+135
+00:05:24.240 --> 00:05:26.400
+Wesley Williams Vamos botar para rodar esse container só para ver se está tudo certo. docker run –rm WesleyWilliams
+
+136
+00:05:26.400 --> 00:05:27.440
+barra
+
+137
+00:05:27.440 --> 00:05:29.880
+docker
+
+138
+00:05:29.880 --> 00:05:30.780
+golang
+
+139
+00:05:30.780 --> 00:05:32.560
+example
+
+140
+00:05:32.560 --> 00:05:34.780
+latest
+
+141
+00:05:34.780 --> 00:05:37.980
+Está rodando a minha aplicação.
+
+142
+00:05:38.240 --> 00:05:40.100
+Então, beleza. Estou feliz aqui.
+
+143
+00:05:40.800 --> 00:05:42.260
+A minha imagem está gerada.
+
+144
+00:05:42.260 --> 00:05:44.120
+Se eu der um docker images aqui
+
+145
+00:05:44.120 --> 00:05:45.560
+para mim,
+
+146
+00:05:52.180 --> 00:05:53.540
+eu vou ver essa imagem aqui com 6 megas aqui de memória de tamanho.
+
+147
+00:05:58.680 --> 00:06:01.400
+Agora que eu fiz isso, não é porque eu dei o build da minha imagem que essa minha imagem está lá no docker hub.
+
+148
+00:06:02.440 --> 00:06:06.340
+Outra coisa, se você perceber, por que que eu tô colocando
+
+149
+00:06:06.340 --> 00:06:08.080
+Wesley Williams aqui na frente?
+
+150
+00:06:08.580 --> 00:06:10.100
+Porque aqui no meu
+
+151
+00:06:10.100 --> 00:06:11.540
+Docker Hub especificamente,
+
+152
+00:06:11.960 --> 00:06:13.700
+o meu namespace, né,
+
+153
+00:06:13.880 --> 00:06:15.960
+é Wesley Williams. Quando você criar
+
+154
+00:06:15.960 --> 00:06:17.540
+o seu namespace
+
+155
+00:06:17.540 --> 00:06:19.900
+no Docker Hub,
+
+156
+00:06:20.660 --> 00:06:22.100
+você vai ter o seu.
+
+157
+00:06:22.200 --> 00:06:23.840
+Então você vai ser obrigado
+
+158
+00:06:23.840 --> 00:06:26.800
+a passar o namespace
+
+159
+00:06:26.800 --> 00:06:28.820
+pra fazer o build da imagem, se você
+
+160
+00:06:28.820 --> 00:06:30.920
+não passar e tentar subir a imagem
+
+161
+00:06:30.920 --> 00:06:32.740
+ele vai negar, falando que você
+
+162
+00:06:32.740 --> 00:06:34.800
+não tem permissão pra subir a imagem
+
+163
+00:06:34.800 --> 00:06:36.640
+naquele namespace, tá?
+
+164
+00:06:37.140 --> 00:06:39.100
+então esse aí é o ponto principal
+
+165
+00:06:39.100 --> 00:06:40.240
+que você tem que se ligar
+
+166
+00:06:40.240 --> 00:06:43.140
+agora, o outro ponto aqui é
+
+167
+00:06:43.140 --> 00:06:44.260
+como que
+
+168
+00:06:44.260 --> 00:06:46.900
+o meu docker client aqui
+
+169
+00:06:46.900 --> 00:06:49.780
+vai saber pra qual container registry
+
+170
+00:06:49.780 --> 00:06:51.820
+ele tem que mandar a imagem
+
+171
+00:06:51.820 --> 00:06:54.180
+no caso do docker hub
+
+172
+00:06:54.180 --> 00:06:55.840
+você tem que fazer o login
+
+173
+00:06:55.840 --> 00:06:57.720
+então se você digitar aqui
+
+174
+00:06:57.720 --> 00:06:58.840
+o docker login
+
+175
+00:06:58.840 --> 00:07:01.780
+ele vai fazer a autenticação
+
+176
+00:07:02.500 --> 00:07:03.840
+sua lá no docker hub
+
+177
+00:07:03.840 --> 00:07:06.980
+nesse meu caso eu já estava autenticado.
+
+178
+00:07:07.080 --> 00:07:08.940
+Então, ele pegou as minhas credenciais atual.
+
+179
+00:07:09.600 --> 00:07:11.040
+E beleza, no seu caso,
+
+180
+00:07:11.100 --> 00:07:12.820
+caso você não esteja autenticado,
+
+181
+00:07:13.180 --> 00:07:14.300
+você vai dar um Docker login.
+
+182
+00:07:14.860 --> 00:07:17.200
+Às vezes, ele vai abrir uma página no navegador,
+
+183
+00:07:17.620 --> 00:07:19.420
+vai fazer você fazer o login,
+
+184
+00:07:19.780 --> 00:07:21.920
+e depois, aqui ele vai confirmar
+
+185
+00:07:21.920 --> 00:07:23.760
+que você conseguiu fazer a autenticação.
+
+186
+00:07:27.860 --> 00:07:32.360
+Ou, às vezes ele pede para você entrar com as suas próprias credenciais aqui no próprio, no command line interface aqui, no próprio terminal, tá?
+
+187
+00:07:32.620 --> 00:07:35.580
+Eu já vi das duas formas, já aconteceu comigo das duas formas,
+
+188
+00:07:35.980 --> 00:07:40.880
+então saiba você dando um docker login, ele está falando que você está autenticado.
+
+189
+00:07:41.180 --> 00:07:46.060
+Você estando autenticado, você tem permissão de subir imagens no seu namespace, tá?
+
+190
+00:07:46.380 --> 00:07:48.280
+E nesse nosso caso, o nome da nossa
+
+191
+00:07:48.280 --> 00:07:48.940
+imagem é
+
+192
+00:07:48.940 --> 00:07:50.980
+esse cara aqui.
+
+193
+00:07:53.860 --> 00:07:54.340
+Pontinho.
+
+194
+00:07:55.940 --> 00:07:56.420
+Beleza.
+
+195
+00:07:56.500 --> 00:07:57.640
+Então, o que eu vou fazer agora?
+
+196
+00:07:58.160 --> 00:08:00.420
+Eu estou logado, eu vou dar um docker push.
+
+197
+00:08:01.220 --> 00:08:01.660
+Legal?
+
+198
+00:08:02.300 --> 00:08:04.160
+E no docker push, eu vou colocar qual
+
+199
+00:08:04.160 --> 00:08:05.280
+imagem que eu quero subir. Quando eu der um push, o? E no docker push eu vou colocar qual a imagem que eu quero subir.
+
+200
+00:08:05.820 --> 00:08:08.160
+Quando eu der um push, o que que ele vai fazer?
+
+201
+00:08:08.820 --> 00:08:10.080
+Vai subir essa imagem
+
+202
+00:08:10.080 --> 00:08:11.380
+e prontinho.
+
+203
+00:08:13.000 --> 00:08:14.000
+Duas coisas que
+
+204
+00:08:14.000 --> 00:08:16.040
+eu quero falar antes de a gente encerrar
+
+205
+00:08:16.040 --> 00:08:18.160
+aqui, tá? Perceba
+
+206
+00:08:18.160 --> 00:08:20.140
+algo assim, galera.
+
+207
+00:08:20.320 --> 00:08:21.840
+É muito importante isso, tá?
+
+208
+00:08:22.180 --> 00:08:23.140
+É muito importante.
+
+209
+00:08:23.820 --> 00:08:25.920
+Olha só. Quando eu gerei
+
+210
+00:08:25.920 --> 00:08:28.100
+essa imagem, ele subiu esses dois layers,
+
+211
+00:08:28.420 --> 00:08:30.000
+ok? E ele gerou
+
+212
+00:08:30.000 --> 00:08:31.280
+aqui pra mim um digest.
+
+213
+00:08:32.060 --> 00:08:33.480
+Esse cara aqui, tá?
+
+214
+00:08:34.020 --> 00:08:35.740
+É basicamente uma
+
+215
+00:08:35.740 --> 00:08:37.400
+assinatura da sua imagem.
+
+216
+00:08:37.820 --> 00:08:39.920
+Ele pegou e gerou um hash da sua imagem
+
+217
+00:08:39.920 --> 00:08:41.260
+falando o seguinte,
+
+218
+00:08:41.680 --> 00:08:43.580
+essa imagem, ela possui
+
+219
+00:08:43.580 --> 00:08:48.100
+exatamente, né, essa assinatura, vamos dizer assim.
+
+220
+00:08:48.740 --> 00:08:50.160
+Por que isso é importante?
+
+221
+00:08:51.520 --> 00:09:03.400
+Porque esse digest, ele garante que eu estou usando exatamente essa imagem, independente do nome dela.
+
+222
+00:09:04.160 --> 00:09:05.620
+E o porquê que é isso importante?
+
+223
+00:09:06.080 --> 00:09:07.840
+Vamos fazer o seguinte. Olha só que
+
+224
+00:09:07.840 --> 00:09:09.860
+sacanagem. Vamos imaginar
+
+225
+00:09:09.860 --> 00:09:11.920
+que eu vou fazer o build dessa
+
+226
+00:09:11.920 --> 00:09:13.940
+minha imagem e eu faço o build
+
+227
+00:09:13.940 --> 00:09:15.920
+chamado aqui também, ó, 1.0.
+
+228
+00:09:16.580 --> 00:09:18.040
+Tá? Tem que fazer o build
+
+229
+00:09:18.040 --> 00:09:19.900
+primeiro, né? Build menos
+
+230
+00:09:19.900 --> 00:09:22.240
+T e eu vou colocar 1.0.
+
+231
+00:09:28.100 --> 00:09:28.520
+Beleza? e eu vou colocar 1.0 beleza?
+
+232
+00:09:30.540 --> 00:09:31.980
+fiz o build da versão 1.0 ok?
+
+233
+00:09:32.320 --> 00:09:35.000
+vou dar um push também da minha versão 1.0
+
+234
+00:09:35.000 --> 00:09:40.300
+maravilha
+
+235
+00:09:40.300 --> 00:09:42.420
+você viu que ele falou que até um layer já existia
+
+236
+00:09:42.420 --> 00:09:43.720
+e tudo bem
+
+237
+00:09:43.720 --> 00:09:46.040
+então o que vai acontecer agora aqui
+
+238
+00:09:46.040 --> 00:09:47.660
+quando eu for no docker hub
+
+239
+00:09:47.660 --> 00:09:50.080
+dom atualizar
+
+240
+00:09:50.080 --> 00:09:52.040
+você vai ver que essa minha
+
+241
+00:09:52.040 --> 00:09:53.960
+imagem ela já está
+
+242
+00:09:53.960 --> 00:09:54.980
+aqui colocada
+
+243
+00:09:54.980 --> 00:09:56.780
+ela subiu
+
+244
+00:09:56.780 --> 00:09:59.480
+e se você olhar as tags
+
+245
+00:09:59.480 --> 00:10:02.600
+ela tem aqui a versão 1.0
+
+246
+00:10:02.600 --> 00:10:03.900
+e a versão latest
+
+247
+00:10:03.900 --> 00:10:05.960
+lembra que eu ensinei pra você que você sempre deve trabalhar aqui a versão 1.0 e a versão latest. Lembra que eu ensinei para você
+
+248
+00:10:05.960 --> 00:10:11.320
+que você sempre deve trabalhar com a versão fixa
+
+249
+00:10:11.320 --> 00:10:15.420
+para não ter perigo de a versão mudar
+
+250
+00:10:15.420 --> 00:10:18.100
+e o seu programa parar de funcionar?
+
+251
+00:10:19.220 --> 00:10:19.460
+Sim.
+
+252
+00:10:20.000 --> 00:10:21.840
+Falei isso diversas vezes.
+
+253
+00:10:22.660 --> 00:10:23.980
+O ponto é que é o seguinte.
+
+254
+00:10:24.440 --> 00:10:25.920
+Pessoas fazem coisa errada. Pessoas erram. ponto é que é o seguinte, pessoas fazem coisa errada,
+
+255
+00:10:26.460 --> 00:10:27.160
+pessoas erram.
+
+256
+00:10:27.660 --> 00:10:28.760
+Olha só que loucura.
+
+257
+00:10:29.580 --> 00:10:31.780
+Imagina que você está usando essa minha versão 1.0
+
+258
+00:10:31.780 --> 00:10:32.580
+e está tudo bem.
+
+259
+00:10:33.060 --> 00:10:35.480
+Aí eu, sem querer, faço o seguinte,
+
+260
+00:10:35.980 --> 00:10:37.260
+eu fui no meu programa em Go,
+
+261
+00:10:38.180 --> 00:10:39.760
+fui aqui no main.go
+
+262
+00:10:39.760 --> 00:10:42.720
+e fiz uma alteração aqui.
+
+263
+00:10:42.720 --> 00:10:45.860
+Eu vou colocar o on maiúsculo de novo, tá?
+
+264
+00:10:46.600 --> 00:10:50.520
+E aí, sem querer, o que eu fiz?
+
+265
+00:10:51.160 --> 00:10:56.040
+Eu dei o build dessa imagem com a versão 1.0 de novo.
+
+266
+00:10:58.680 --> 00:11:00.880
+E depois, o que eu fiz ainda?
+
+267
+00:11:00.880 --> 00:11:05.540
+Eu dei um push nessa versão 1.0.
+
+268
+00:11:06.240 --> 00:11:07.980
+O que isso significa?
+
+269
+00:11:08.860 --> 00:11:12.260
+Que você está fazendo tudo certinho.
+
+270
+00:11:12.840 --> 00:11:15.740
+Você colocou a versão 1.0, está funcionando.
+
+271
+00:11:16.100 --> 00:11:22.020
+De repente, com a mesma 1.0, a sua aplicação para de funcionar.
+
+272
+00:11:22.540 --> 00:11:24.300
+Daí você fica pensando, poxa vida,
+
+273
+00:11:24.300 --> 00:11:27.160
+por que parou de funcionar se eu não troquei a imagem?
+
+274
+00:11:27.860 --> 00:11:31.400
+Pode ter acontecido que o Wesley errou
+
+275
+00:11:31.400 --> 00:11:34.740
+e ao invés de botar 1.1, ele botou 1.0
+
+276
+00:11:34.740 --> 00:11:37.600
+e acabou dando uma dor de cabeça para todo mundo.
+
+277
+00:11:38.640 --> 00:11:42.880
+Como que eu sei que realmente a versão 1.0
+
+278
+00:11:42.880 --> 00:11:47.300
+é a versão 1.0 que eu estou usando desde o início.
+
+279
+00:11:48.480 --> 00:11:51.620
+Quando eu clico na imagem, você vai perceber,
+
+280
+00:11:51.800 --> 00:11:54.580
+ah, é legal, aqui ele mostra os layers, inclusive, tá?
+
+281
+00:11:55.180 --> 00:11:58.940
+Mas você vai ver que a gente tem aqui o index digest.
+
+282
+00:11:59.820 --> 00:12:04.240
+Perceba que esse código aqui, ele é único.
+
+283
+00:12:05.960 --> 00:12:08.020
+Ok? Esse código, ele é único. Esse código, ele é único.
+
+284
+00:12:08.700 --> 00:12:13.900
+Então, significa que se eu gerar uma outra 1.0,
+
+285
+00:12:15.000 --> 00:12:18.380
+se eu volto aqui e boto onPort,
+
+286
+00:12:19.740 --> 00:12:23.340
+e eu vou dar o build novamente de 1.0,
+
+287
+00:12:23.340 --> 00:12:25.120
+e vou dar o push novamente de 1.0 e vou dar o push novamente
+
+288
+00:12:25.120 --> 00:12:26.060
+de 1.0
+
+289
+00:12:26.060 --> 00:12:28.220
+o que que vai acontecer?
+
+290
+00:12:29.700 --> 00:12:30.740
+esse digest
+
+291
+00:12:30.740 --> 00:12:32.660
+ele vai mudar
+
+292
+00:12:32.660 --> 00:12:35.400
+pode ver que esse cara aqui mudou
+
+293
+00:12:35.400 --> 00:12:37.060
+e uma vez
+
+294
+00:12:37.060 --> 00:12:38.060
+que esse cara mudou
+
+295
+00:12:38.060 --> 00:12:39.500
+eu sei que
+
+296
+00:12:39.500 --> 00:12:40.960
+apesar de
+
+297
+00:12:40.960 --> 00:12:43.840
+estamos falando
+
+298
+00:12:43.840 --> 00:12:46.620
+da mesma imagem com a mesma tag,
+
+299
+00:12:47.460 --> 00:12:49.700
+eu sei que o conteúdo dela foi alterado
+
+300
+00:12:49.700 --> 00:12:52.080
+por conta do hash
+
+301
+00:12:52.080 --> 00:12:53.680
+dela que mudou.
+
+302
+00:12:54.640 --> 00:12:55.460
+Então, assim,
+
+303
+00:12:55.940 --> 00:12:57.480
+tome sempre muito cuidado.
+
+304
+00:12:58.080 --> 00:13:00.160
+Esse hash, ele te ajuda muito
+
+305
+00:13:00.160 --> 00:13:01.500
+a ter certeza
+
+306
+00:13:01.500 --> 00:13:03.320
+que o que você está rodando
+
+307
+00:13:03.320 --> 00:13:04.560
+realmente condiz
+
+308
+00:13:04.560 --> 00:13:07.900
+com a versão que você está trabalhando ali na sua tag.
+
+309
+00:13:08.240 --> 00:13:12.800
+Então, apesar de que 99% das vezes você vai ficar preso
+
+310
+00:13:12.800 --> 00:13:17.640
+ao nome da imagem, com a tag, principalmente em imagens oficiais,
+
+311
+00:13:18.240 --> 00:13:22.680
+saiba que o que faz a imagem ser a imagem dela
+
+312
+00:13:22.680 --> 00:13:27.560
+é o digest dela, que é a identidade única dela, porque tem um hash,
+
+313
+00:13:27.860 --> 00:13:32.960
+ele pega todo aquele negócio e gera um hash daqueles layers e tudo mais,
+
+314
+00:13:32.960 --> 00:13:40.880
+e a gente sabe que aquela imagem representa esse código aqui.
+
+315
+00:13:40.980 --> 00:13:44.720
+Qualquer mudança, a gente sabe que aquela imagem está corrompida.
+
+316
+00:13:44.820 --> 00:13:46.080
+O corrompida que eu digo é
+
+317
+00:13:46.080 --> 00:13:47.800
+houve alteração nela
+
+318
+00:13:47.800 --> 00:13:49.860
+e às vezes o problema tá ali
+
+319
+00:13:49.860 --> 00:13:51.940
+e não tá com você, tá? Então é
+
+320
+00:13:51.940 --> 00:13:53.880
+importante você saber disso pra
+
+321
+00:13:53.880 --> 00:13:55.800
+que você fique ali cada vez mais
+
+322
+00:13:55.800 --> 00:13:57.980
+tranquilo na hora de trabalhar ali
+
+323
+00:13:57.980 --> 00:14:00.240
+com o seu computador, com as suas imagens
+
+324
+00:14:00.240 --> 00:14:01.900
+e ter um pouco mais de segurança
+
+325
+00:14:01.900 --> 00:14:04.300
+naquilo que você tá fazendo no dia a dia.
+
+326
+00:14:05.120 --> 00:14:06.060
+Fe e ter um pouco mais de segurança naquilo que você tá fazendo no dia a dia. Fechou?
+
+327
+00:14:08.520 --> 00:14:08.920
+Galera, acho que cobrimos bastante coisa, né?
+
+328
+00:14:10.580 --> 00:14:11.000
+Então, vamos seguir aí com o curso.
+

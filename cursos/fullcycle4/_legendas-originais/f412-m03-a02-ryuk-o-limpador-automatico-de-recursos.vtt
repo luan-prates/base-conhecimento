@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.890 --> 00:00:24.960
+Nesta aula, nós vamos falar sobre o Ryuk Container. Este nome, Ryuk, é sobre esse personagem que faz parte de um anime chamado de Death Note. Inclusive, é uma boa sugestão se você gosta de animes. Até mesmo ele tem uma pegada mais adulta, tem um caderno da morte, que se você escrever o nome de uma pessoa, ela morre de ataque cardíaco, enfim.
+
+2
+00:00:24.960 --> 00:00:41.380
+Veja mais detalhes no anime, mas esse personagem que se chama Ryuki, ele é um deus da morte. Ele também tem o seu caderno e ele fica escrevendo o nome das pessoas. Ele sabe o quanto cada pessoa vive, então ele administra tudo isso.
+
+3
+00:00:41.380 --> 00:01:00.260
+Então, a ideia desse Rework Container é ser a mesma coisa para o ambiente do teste Containers. Teremos o nosso Death Note dentro do próprio Rework. Ele tem a anotação de todos os recursos que foram criados. Containers, redes e volumes.
+
+4
+00:01:00.650 --> 00:01:15.550
+No momento que ele enxergar que não está sendo utilizado mais, ele vai lá e vai safar esses recursos, ele vai matá-los. Então a ideia é essa. Eu acredito que o pessoal da Atomic Jar deva gostar bastante.
+
+5
+00:01:15.850 --> 00:01:44.390
+do Death Note. Quando eu vi esse nome pela primeira vez eu achei interessante e fui ver realmente se tinha relação com o anime. Vamos pegar o exemplo 2 porque nós podemos ver vários containers diferentes sendo criados. Podemos chegar aqui no before all pegar tudo que tem, na verdade tem duas palavras before all que tem no console.log também. Então vou mudar aqui para it e aqui no after all
+
+6
+00:01:46.560 --> 00:02:03.540
+só tem esse after all na verdade pronto então aqui vamos executar e olha só o que vai acontecer tá vendo que ele tá piscando três vezes o rio que continua de pé
+
+7
+00:02:04.180 --> 00:02:29.140
+Depois de 10 segundos, que é o tempo padrão, nós conseguimos fazer essa mudança desse tempo, isso é totalmente configurado, ele vai morrer porque ele mesmo se matou. Então imagine que o Ryuk container tem o caderninho com tudo anotado e ele vai safar tudo, mas aqui ele não está fazendo isso exatamente porque nós estamos safando o recurso criado.
+
+8
+00:02:31.640 --> 00:02:51.480
+através do afterEach. Agora, vamos deixar esse stop comentado e vamos ver a execução. Está vendo que os containers continuam rodando? O teste já acabou.
+
+9
+00:02:52.850 --> 00:03:04.540
+Nós vamos ver que depois de 10 segundos ele vai matar tudo e se matou, mas ele pode continuar rodando enquanto você está rodando os testes, então ele não se mata, ele continua
+
+10
+00:03:05.400 --> 00:03:31.930
+executando normalmente. Aí algumas dúvidas podem vir na cabeça em relação ao stop e ao Ryuk. Por quê? O stop faz a limpeza, o Ryuk também faz. Não daria para usar apenas um deles? Já que o stop tem um pequeno delay, não poderíamos deixar apenas para o Ryuk fazer a limpeza? Sim, podemos.
+
+11
+00:03:34.140 --> 00:03:57.360
+A questão é que nós podemos ter um ambiente que, se você estiver rodando muitos testes em paralelo, pode ficar 10, 20, 30 containers ativos que vão ser limpos apenas depois de 10 segundos. Na verdade, dá para poder mudar esse tempo.
+
+12
+00:03:57.870 --> 00:04:20.330
+Mas, durante um intervalo de tempo, esse número de containers estando ativos, pode impactar no ambiente que você está rodando os testes, por exemplo, no próprio CI. Porque, normalmente, em CI, temos máquinas mais limitadas. Mais lentas também. Mais limitadas.
+
+13
+00:04:23.620 --> 00:04:52.750
+Lembra daquele princípio de conseguirmos rodar esses testes em qualquer ambiente? Então, o stop faz com que nós já limpemos o recurso na hora, claro, com esse delay. Mas, então, eu já libero o CPU e memória. Isso depende do tipo do container que você está rodando. Então, para determinadas aplicações, você poderia desativar, não usar o stop,
+
+14
+00:04:53.080 --> 00:05:19.660
+Já com outras sim, e além disso poderia ter um comportamento variável Você poderia colocar uma variável de ambiente que incidiria numa variável na aplicação Seria um stopContainers ou algo assim, se ela for igual a true Então você para os containers de forma manual Você pode fazer alguma função, algum artifício, uma extensão
+
+15
+00:05:20.830 --> 00:05:45.510
+Na sua stack de testes, cada linguagem, biblioteca, vai trabalhar de uma forma. Mas olha que legal, eu poderia trabalhar de uma forma diversa em qualquer ambiente. Na minha máquina, eu poderia desativar isso aqui. Eu tenho muito recurso na minha máquina. Então, eu vou rodando os testes, o Wiuk vai liberando. No CI, posso trabalhar assim também. Vai que eu tenho um CI que...
+
+16
+00:05:46.680 --> 00:06:12.680
+tenha-se mais recursos, ou não. Então, fica ao seu critério. A questão mais é entender os trade-offs, entendendo qual a melhor decisão para o contexto do projeto. O RYU se comporta como um fallback de limpeza. Nós temos que imaginar que os testes nem sempre vão passar. Pode acontecer que nós rodemos os testes
+
+17
+00:06:14.400 --> 00:06:30.760
+todos independente de falha, ou se acontecer uma falha, faz um break. Nesse caso do break, não teriam outros testes sendo executados. Mas no cenário em que eu quero validar todos os testes,
+
+18
+00:06:32.970 --> 00:06:58.060
+Vai que alguns falharam. Pode acontecer que o afterEach não foi executado, aconteceu algum erro aqui. Enfim, então o container não faz o stop, não tem o objeto chamando o stop. Então vai ser o Ryuk como a alternativa para garantir a limpeza. Esse caso é aplicado principalmente na parte de desenvolvimento.
+
+19
+00:06:58.060 --> 00:07:04.760
+Exatamente, porque nós vamos desenvolvendo, vão acontecendo erros, pode acumular containers
+
+20
+00:07:05.200 --> 00:07:31.980
+que os stops não vão sendo executados, então o reook normaliza todos os recursos que estão em off e não estão sendo mais utilizados. O stop também permite que nós façamos o controle mais apurado no parar e o remover do container. Podemos passar três opções, que é o remover true ou false. O padrão é true, que obviamente ele remove, mas nós podemos não removê-lo.
+
+21
+00:07:33.340 --> 00:07:51.520
+Podemos decidir remover ou não um volume que está conectado com o container. Às vezes eu quero reutilizar esse volume, eu quero inspecionar o que está lá dentro. Então, passar essas duas opções de removeVolumesFalse e removeFalse serve para debugging.
+
+22
+00:07:52.210 --> 00:08:18.650
+Também posso passar um timeout, que por padrão ele é 10 segundos, mas vai que o container demora mais tempo do que isso. Passaria aqui 60 segundos, porque o que o Docker faz é enviar um sinal do graceful shutdown. Você pode ter esse evento programado na sua aplicação e faz o encerramento do que tiver que ser feito, tudo de forma amistosa.
+
+23
+00:08:18.650 --> 00:08:35.920
+Se caso passar esse tempo, então vai ser feito na força bruta, então esse timeout serve para poder fazer essa adequação. Nós vamos fazer um teste de inspeção nos containers. Então no stop, tanto do arquivo 1 quanto do arquivo 2, vamos ter o stop remove false dos dois lados.
+
+24
+00:08:36.740 --> 00:08:57.520
+Mas somente isso aqui não vai fazer com que o container não seja destruído, porque ainda temos o reook sendo executado. Depois de 10 segundos ele vai fazer a remoção. Nós podemos desativar o reook ativando uma variável de ambiente que é o testcontainers underscore reook underscore disabled igual a true.
+
+25
+00:08:57.520 --> 00:09:21.940
+Então, agora, quando executarmos, o Ruke não vai ser levantado. Vamos executar o npm run test, vai executar todos os testes e rapidamente vamos para o Docker Desktop. Teremos quatro containers sendo criados, porque três é do arquivo 2, que nós estamos criando três testes, e mais um do outro. Vamos pegar esse primeiro
+
+26
+00:09:23.960 --> 00:09:45.850
+Redis que foi criado, eu vou pesquisar aqui no inspect dele, testContainer Na parte de labels, temos os labels do container e vários labels em relação ao testContainer Então o org.testContainer igual a true serve para que nós possamos filtrar
+
+27
+00:09:47.380 --> 00:10:12.710
+quais os containers que estão executando que foram criados por testcontainers, porque eu posso ter outros sendo executados. Sabemos também qual stack, o .lang, temos a versão do testcontainer, mas veja essa parte, o sessionId. Toda vez que nós criamos um container, uma sessão é atribuída a ele,
+
+28
+00:10:13.980 --> 00:10:41.030
+E quando eu tenho o Ryuk, é através dessa sessão que ele vai fazer a limpeza de recursos. Vamos olhar os outros containers. Esse aqui está começando com B58. Então, vamos olhar o próximo. Esse aqui já é diferente, o segundo.
+
+29
+00:10:45.770 --> 00:11:12.210
+B58, e o último, B58. Então, significa que o primeiro, o terceiro e o quarto são do segundo arquivo, e esse, que está com esse nome de recurso em black, é do arquivo número um, que só tem um teste. Então, os três containers têm o mesmo sessionId.
+
+30
+00:11:15.440 --> 00:11:42.910
+Como que isso vai funcionar na prática? Vamos olhar esse diagrama. Quando o teste containers inicia, ele vai criar tanto o reuq quanto o container de testes. Então, é verificado se o reuq está rodando. Se caso não estiver rodando, levanta-se o reuq. Levanta-se o container de teste. Mas antes que esse container de teste seja levantado,
+
+31
+00:11:43.310 --> 00:12:08.050
+quem é executado primeiro é o Ryuk. Então, é aberto uma conexão entre os dois, para que essa conexão sirva de referência, essa conexão TCP na porta 8080, que é o padrão, para que o Ryuk saiba que tem conexão ativa naquela sessão
+
+32
+00:12:08.640 --> 00:12:36.910
+Então, vamos recapitular de novo esse diagrama. Quando o testcontainers vai criar o container de teste, primeiro ele criou o ryuk. E se o ryuk estiver rodando, ele pede ao ryuk para que se gere um sessionId. Nós vimos ali que é gerado sem ele. Mas se ele estiver rodando, ele fornece esse sessionId.
+
+33
+00:12:39.220 --> 00:13:07.280
+Então, com essa informação e com aquelas outras, o container de teste aí, sim, ele é criado com as labels que ele precisa do Session ID antes. Ok. Então, temos essa conexão aberta entre os dois. Vamos imaginar um cenário que nós temos um container ativo naquela sessão e três parados.
+
+34
+00:13:07.640 --> 00:13:35.820
+Mesmo que o Ryuk execute a cada 10 segundos para poder fazer a limpeza, ele vê que tem ainda uma conexão ativa. Então, mesmo tendo três parados, ele não remove. Está vendo a importância de, às vezes, remover com stop, para que você possa fazer a limpeza? Somente quando esse ativo parar, é que ele vai pegar a seção inteira, mais outros recursos, se tiver relacionado volumes e redes, para realizar essa remoção.
+

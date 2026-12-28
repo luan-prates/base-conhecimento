@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.240
+Até o momento nós estamos usando esse HS256, que é o HMAC mais o SHA256, que tem a chave secreta que garante a nossa assinatura.
+
+2
+00:00:09.480 --> 00:00:16.320
+E obviamente a chave secreta tem que ser muito mais forte que esse secret aqui, isso aqui seria muito fácil de ser adivinhado.
+
+3
+00:00:16.840 --> 00:00:26.760
+Mas com esse algoritmo, nós já conversamos lá atrás, se eu tiver um cenário que eu tenho o backend de autenticação, vamos chamar ele aqui de backend 1,
+
+4
+00:00:28.240 --> 00:00:31.860
+e outro, melhor, mais de um backend,
+
+5
+00:00:33.860 --> 00:00:36.400
+e eu tenho alguns fronts, ou um front,
+
+6
+00:00:37.780 --> 00:00:39.900
+então esse front acaba pegando esse token,
+
+7
+00:00:40.540 --> 00:00:44.560
+e aí para ele poder pegar as informações aqui do backend 2 e 3,
+
+8
+00:00:48.700 --> 00:00:51.740
+ele vai precisar passar o token.
+
+9
+00:01:00.560 --> 00:01:02.640
+Como que essas duas aplicações vão verificar se o token é válido com esse algoritmo HS256?
+
+10
+00:01:08.480 --> 00:01:13.100
+Ou eu compartilho a minha chave secreta e eu já estou tornando a minha autenticação mais segura Porque se eu sou o dono, se eu estou emitindo os tokens
+
+11
+00:01:13.100 --> 00:01:17.560
+Eu tenho que guardar esse segredo a sete chaves, só eu posso ter
+
+12
+00:01:17.560 --> 00:01:21.440
+Então isso aí já tornaria a nossa mente mais insegura
+
+13
+00:01:21.440 --> 00:01:27.780
+Ou eu faço com que eles façam uma chamada sempre HTTP para cá,
+
+14
+00:01:27.780 --> 00:01:31.140
+para poder fazer essa validação.
+
+15
+00:01:31.560 --> 00:01:38.180
+Aí eu estou criando aqui um ponto único de falha, aumentando a latência de comunicação,
+
+16
+00:01:38.320 --> 00:01:42.660
+porque veja, toda vez que eu faço uma chamada do front-end para as aplicações,
+
+17
+00:01:43.520 --> 00:01:46.600
+antes delas processarem o que tem que ser processado,
+
+18
+00:01:46.600 --> 00:01:49.640
+vai ter que fazer a chamada HTTP para o microserviço 1?
+
+19
+00:01:51.440 --> 00:01:58.300
+Enfim, então isso não é eficiente. Então esse algoritmo aqui serve para um cenário que você tenha ali
+
+20
+00:01:58.300 --> 00:02:06.280
+algo mais simples, o seu front-end com back-end, pode ter até mais aplicações, mas um cenário mais simples.
+
+21
+00:02:06.280 --> 00:02:11.200
+Um cenário onde você tem múltiplas aplicações se comunicando
+
+22
+00:02:11.200 --> 00:02:15.320
+e elas vão usar aquele token JWT, vão passar de um para o outro.
+
+23
+00:02:16.700 --> 00:02:19.460
+Nós não podemos usar o HS256.
+
+24
+00:02:19.980 --> 00:02:23.780
+É aquela questão, você pode até usar, e eu já vi empresas
+
+25
+00:02:23.780 --> 00:02:28.400
+que fazem esses HTTPs lá para aplicação de autenticação.
+
+26
+00:02:29.500 --> 00:02:31.000
+Isso gera um gargalo imenso, né?
+
+27
+00:02:32.300 --> 00:02:37.280
+Mas enfim, questão que nós temos o RS-256, que já foi falado aqui no curso,
+
+28
+00:02:37.280 --> 00:02:47.600
+que vai ser justamente RSA mais o SHA-256, que vai acabar gerando dois certificados,
+
+29
+00:02:47.760 --> 00:02:50.780
+certificado público e certificado privado.
+
+30
+00:02:52.240 --> 00:02:53.940
+Então, eu que sou o back-end,
+
+31
+00:02:54.400 --> 00:02:56.360
+que estou cuidando de emitir os tokens,
+
+32
+00:02:56.580 --> 00:02:58.020
+só eu tenho acesso ao privado.
+
+33
+00:02:58.880 --> 00:03:00.340
+Isso é que eu tenho que guardar as sete chaves,
+
+34
+00:03:00.420 --> 00:03:03.140
+ninguém pode ter acesso a esse certificado.
+
+35
+00:03:03.500 --> 00:03:07.920
+Mas o certificado público, ele pode ser compartilhado entre as
+
+36
+00:03:07.920 --> 00:03:11.820
+minhas aplicações, não importa quais sejam. Sejam os meus
+
+37
+00:03:11.820 --> 00:03:15.880
+back-ends, sejam os meus front-ends. Esse certificado
+
+38
+00:03:15.880 --> 00:03:19.660
+público, ele pode vazar. Quem pegá-lo vai apenas
+
+39
+00:03:19.660 --> 00:03:23.120
+conseguir verificar se o meu token é realmente válido. Que legal, né?
+
+40
+00:03:23.520 --> 00:03:35.500
+Então não tem problema nenhum. Aí eu tenho uma independência maior, que eu não preciso fazer com que esses dois aqui, eles façam uma chamada
+
+41
+00:03:35.500 --> 00:03:47.860
+pro meu ALF. Eles mesmos conseguem garantir que o token é válido. E aqui também nós temos a possibilidade de gerar um certificado
+
+42
+00:03:47.860 --> 00:03:54.680
+com uma criptografia mais forte, fazendo com que se alguém for tentar fazer um brutal forcing,
+
+43
+00:03:55.400 --> 00:04:03.660
+vai se gastar dezenas de anos para poder tentar adivinhar o certificado privado.
+
+44
+00:04:03.660 --> 00:04:05.740
+Então é isso que a gente vai fazer agora.
+
+45
+00:04:06.480 --> 00:04:10.520
+Agora, eu quero falar não somente do uso desse certificado
+
+46
+00:04:10.520 --> 00:04:12.120
+para esse contexto do JWT,
+
+47
+00:04:12.920 --> 00:04:16.720
+mas talvez você já tenha usado essa duplinha aqui
+
+48
+00:04:16.720 --> 00:04:20.320
+para alguma coisa aí na sua carreira.
+
+49
+00:04:20.520 --> 00:04:21.120
+Vou dar um exemplo.
+
+50
+00:04:21.120 --> 00:04:23.720
+Se você tem uma VPS,
+
+51
+00:04:24.260 --> 00:04:28.600
+você alugou um servidor em qualquer cloud da vida
+
+52
+00:04:28.600 --> 00:04:31.740
+e você quer acessar o servidor via SSH.
+
+53
+00:04:32.440 --> 00:04:33.480
+Vai ser o mesmo princípio.
+
+54
+00:04:34.180 --> 00:04:37.760
+Você vai gerar certificado público e privado.
+
+55
+00:04:38.900 --> 00:04:42.280
+Você vai pegar o certificado privado e jogar lá na sua VPS.
+
+56
+00:04:44.520 --> 00:04:46.080
+E aí quando você roda o comando
+
+57
+00:04:46.080 --> 00:04:48.180
+SSH ou usa qualquer
+
+58
+00:04:48.180 --> 00:04:50.720
+software, você joga ali o certificado
+
+59
+00:04:50.720 --> 00:04:51.560
+privado
+
+60
+00:04:51.560 --> 00:04:53.380
+e aí
+
+61
+00:04:53.380 --> 00:04:56.040
+a VPS lá vai validar
+
+62
+00:04:56.040 --> 00:04:58.000
+opa, é, realmente
+
+63
+00:04:58.000 --> 00:05:00.660
+quem está acessando
+
+64
+00:05:00.660 --> 00:05:02.100
+está com
+
+65
+00:05:02.100 --> 00:05:04.100
+um certificado que bate com o público
+
+66
+00:05:04.100 --> 00:05:06.300
+então aqui está um cenário, que é o mesmo.
+
+67
+00:05:06.960 --> 00:05:16.080
+Também no GitHub, a gente pode fazer toda a manipulação dos nossos repositórios através do HTTPS mais a senha,
+
+68
+00:05:16.720 --> 00:05:27.540
+mas eu posso utilizar em contrapartida o SSH também. Então você gera seu dupla de certificados, coloca o público lá no GitHub, o privado fica na sua máquina,
+
+69
+00:05:28.160 --> 00:05:34.080
+aí você vai colocar lá um Git, Remote Edge, Orange, coloca SSH, 2.0, enfim.
+
+70
+00:05:34.880 --> 00:05:40.920
+Aí toda vez que você faz aqui o Git, você tem posto o certificado privado, um Git Push, um Git Pull.
+
+71
+00:05:42.980 --> 00:05:47.760
+Esse certificado privado está sendo batido com o público, mas ele fica somente em sua posse.
+
+72
+00:05:48.180 --> 00:05:51.100
+Então isso é mais comum do que a gente imagina.
+
+73
+00:05:51.800 --> 00:05:54.860
+Vamos fazer essa implementação aqui agora.
+
+74
+00:05:59.740 --> 00:06:04.600
+A primeira coisa que eu vou fazer é gerar um novo certificado.
+
+75
+00:06:04.800 --> 00:06:06.420
+Primeira coisa que eu vou fazer é gerar um novo certificado, tá?
+
+76
+00:06:08.880 --> 00:06:10.060
+No Linux já tem aqui o OpenSSL.
+
+77
+00:06:14.540 --> 00:06:15.360
+Se você não tiver na sua máquina, você pode fazer a instalação dele.
+
+78
+00:06:30.920 --> 00:06:36.600
+Então, eu vou gerar um certificado RSA e vai ter a saída aqui do certificado privado com 1048 bits. Para esse caso do JWT, o mínimo recomendado é 2048 bits. Se você quer muita força, o certificado mais forte ainda pode usar 4096.
+
+79
+00:06:37.520 --> 00:06:40.740
+Então, ele vai gerar aqui o certificado privado.
+
+80
+00:06:41.380 --> 00:06:44.400
+Agora, nós vamos rodar aqui um outro comando.
+
+81
+00:06:47.000 --> 00:06:54.040
+privado, agora nós vamos rodar aqui um outro comando a partir desse certificado privado, nós vamos rodar o público, melhor gerar o certificado público. Então
+
+82
+00:06:54.040 --> 00:07:02.980
+pronto, temos aqui os dois pontos PEN. São arquivos de texto que tem aqui o
+
+83
+00:07:02.980 --> 00:07:06.400
+conteúdo certificado público sempre é bem menor.
+
+84
+00:07:07.820 --> 00:07:11.140
+Aí a forma de usá-lo na nossa aplicação
+
+85
+00:07:11.140 --> 00:07:14.140
+para trabalhar com a biblioteca do JWT,
+
+86
+00:07:14.240 --> 00:07:17.500
+eu posso usar o arquivo lendo o arquivo,
+
+87
+00:07:17.880 --> 00:07:20.820
+mas eu considero que isso é ineficiente,
+
+88
+00:07:20.820 --> 00:07:26.480
+porque nós podemos pegar o conteúdo desse certificado e jogar para
+
+89
+00:07:26.480 --> 00:07:29.500
+variáveis de ambiente.
+
+90
+00:07:29.500 --> 00:07:35.720
+Eu tenho aqui já duas variáveis já prontas
+
+91
+00:07:35.720 --> 00:07:39.320
+que eu vou jogá-las aqui.
+
+92
+00:07:39.320 --> 00:07:41.420
+Então, o que você vai fazer?
+
+93
+00:07:41.420 --> 00:07:43.380
+Pega aquele conteúdo ali,
+
+94
+00:07:43.380 --> 00:07:46.060
+toda nova linha você vai acabar colocando um
+
+95
+00:07:46.060 --> 00:07:51.400
+barra N. Então tem o barra N ali depois, que isso aqui é como se fosse uma tag, que
+
+96
+00:07:51.400 --> 00:07:57.680
+ela está marcando onde que inicia o conteúdo do certificado, lá no final vai ter o end.
+
+97
+00:07:57.680 --> 00:08:05.300
+Está vendo? Então a gente vai ter sempre os barra n aqui.
+
+98
+00:08:06.140 --> 00:08:08.560
+Se eu fizer aqui a pesquisa, no meio aqui tem outro barra n,
+
+99
+00:08:09.040 --> 00:08:10.440
+aí tem mais um barra n,
+
+100
+00:08:10.940 --> 00:08:12.400
+e aí vai ter o barra n do final.
+
+101
+00:08:13.860 --> 00:08:15.500
+Você pode usar também o exemplo
+
+102
+00:08:15.500 --> 00:08:17.700
+do próprio curso. Então, eu coloquei nessas duas
+
+103
+00:08:17.700 --> 00:08:20.100
+variáveis aqui. O que a gente vai
+
+104
+00:08:20.100 --> 00:08:21.320
+acabar fazendo agora
+
+105
+00:08:21.320 --> 00:08:24.180
+é no nosso serviço de autenticação,
+
+106
+00:08:26.660 --> 00:08:35.840
+na geração do token, aqui vai ser a chave privada. Mas agora eu preciso falar o meu algoritmo.
+
+107
+00:08:35.840 --> 00:08:45.380
+Meu algoritmo vai ser o RS256, porque ele trata aqui por padrão HS256.
+
+108
+00:08:51.180 --> 00:08:51.580
+Na hora de fazer a verificação do token, nós vamos passar o certificado público,
+
+109
+00:08:53.640 --> 00:08:54.220
+que a minha aplicação já tem ela ali.
+
+110
+00:08:58.000 --> 00:08:59.120
+Agora aqui eu passo o RS256.
+
+111
+00:09:09.120 --> 00:09:20.760
+Então, vou fazer a mesma coisa para o Refresh Token. Então passo aqui o certificado público, o algoritmo, RS-256. Na verificação, aqui RS-256 e a chave pública.
+
+112
+00:09:45.280 --> 00:09:52.680
+Pode ser que em determinadas linguagens de programação, porque eu não consigo falar de todas, mas pode ser que algumas linguagens trabalhem com a le, a maioria das linguagens funcionam dessa forma. Você armazena exatamente assim e fica muito prático, né? Que eu não preciso ficar armazenando arquivo, ficar colocando controle de versão, algo assim.
+
+113
+00:09:52.680 --> 00:10:07.000
+Isso torna bem mais eficiente via variável de ambiente. Beleza. Então agora, vamos executar aqui lpm run dev
+
+114
+00:10:08.140 --> 00:10:13.060
+e vou gerar um novo token JWT
+
+115
+00:10:13.060 --> 00:10:14.980
+a gente vai ver que agora o token
+
+116
+00:10:14.980 --> 00:10:20.440
+ele tem um tamanho bem maior
+
+117
+00:10:20.440 --> 00:10:23.120
+vamos jogar ele pra cá
+
+118
+00:10:23.120 --> 00:10:25.960
+colocar aqui no decoder.
+
+119
+00:10:32.220 --> 00:10:32.580
+Olha o tamanho da assinatura, exatamente por conta do próprio certificado privado.
+
+120
+00:10:35.680 --> 00:10:37.300
+Então aqui como ele já sabe que é RS-256,
+
+121
+00:10:43.400 --> 00:10:47.580
+aí eu tenho que jogar a minha public key aqui para que ele consiga fazer a validação. Então a gente pode pegar aqui o conteúdo, na verdade eu excluí o arquivo,
+
+122
+00:10:49.100 --> 00:10:53.880
+podia ter esperado, inclusive eu joguei um 1 aqui na frente.
+
+123
+00:10:59.080 --> 00:11:01.160
+Vamos ver se ele vai aceitar isso aqui.
+
+124
+00:11:02.620 --> 00:11:09.540
+Então eu jogo para cá, aí aqui esses barra n's tem que ser
+
+125
+00:11:09.540 --> 00:11:22.000
+removidos. Só acho que o certificado público é menor. Então está válido. Vamos gerar
+
+126
+00:11:22.000 --> 00:11:27.140
+então um novo token aqui. Vou poder fazer o teste agora na nossa aplicação.
+
+127
+00:11:27.140 --> 00:11:50.940
+Então vou passar esse novo token para cá e aí eu consigo acessar os meus endpoints, inclusive posso até testar também na parte de usuários, passar o token pra cá. Tá tudo funcionando, né?
+
+128
+00:11:50.940 --> 00:11:59.060
+Então esse certificado público pode ser passado para qualquer outra aplicação.
+
+129
+00:11:59.060 --> 00:12:05.640
+É muito fácil passar via variável de ambiente. No caso, se eu estiver trabalhando com arquivos,
+
+130
+00:12:11.580 --> 00:12:16.300
+a diferença é que aqui eu tenho que ler o conteúdo do arquivo e passar o conteúdo aqui ao invés da variável de ambiente.
+
+131
+00:12:16.420 --> 00:12:17.240
+A diferença é essa.
+
+132
+00:12:17.240 --> 00:12:21.620
+Então, isso tornaria mais burocrático, né?
+
+133
+00:12:21.860 --> 00:12:25.320
+Porque a variável de ambiente está muito simples.
+
+134
+00:12:25.600 --> 00:12:27.420
+Até mesmo por poder trabalhar com testes
+
+135
+00:12:27.420 --> 00:12:29.360
+e outros cenários,
+
+136
+00:12:29.500 --> 00:12:30.800
+eu posso substituir esse valor
+
+137
+00:12:30.800 --> 00:12:33.440
+por qualquer coisa
+
+138
+00:12:33.440 --> 00:12:35.140
+que eu quiser. Fica
+
+139
+00:12:35.140 --> 00:12:36.400
+muito fácil.
+
+140
+00:12:37.320 --> 00:12:38.980
+Você vai ver esse
+
+141
+00:12:38.980 --> 00:12:42.100
+RS256
+
+142
+00:12:42.100 --> 00:12:43.380
+em cenários também,
+
+143
+00:12:43.440 --> 00:12:46.220
+eu já tinha falado de API Gateway,
+
+144
+00:12:50.380 --> 00:12:53.960
+ou de servidores de identidade,
+
+145
+00:12:57.960 --> 00:13:01.340
+vamos trabalhar ali com o conceito de Single Sign-On,
+
+146
+00:13:04.600 --> 00:13:07.940
+aqui você vai ter, no caso, um API gateway,
+
+147
+00:13:08.040 --> 00:13:10.580
+ela vai autenticar todas as APIs para dentro.
+
+148
+00:13:10.700 --> 00:13:11.820
+Então, ela que vai fazer esse trabalho,
+
+149
+00:13:12.380 --> 00:13:14.980
+mas sempre vai ter um servidor de identidade,
+
+150
+00:13:15.100 --> 00:13:16.460
+inclusive conectado com ela.
+
+151
+00:13:17.280 --> 00:13:20.480
+Aí, o servidor de identidade detém a chave privada
+
+152
+00:13:20.480 --> 00:13:23.040
+e compartilha a chave pública com a API gateway
+
+153
+00:13:23.040 --> 00:13:24.440
+e ela fica validando os tokens.
+
+154
+00:13:24.440 --> 00:13:29.960
+Mas nesse servidor de identidade aqui, você está delegando a ele todo o serviço de autenticação.
+
+155
+00:13:30.200 --> 00:13:37.240
+A gente tem ferramentas como o Key Cloak, as próprias clouds também disponibilizam esse tipo de ferramenta.
+
+156
+00:13:37.380 --> 00:13:49.740
+Você delega ali toda a parte de usuários, autenticação, autorização para essas ferramentas. Então, é óbvio que a gente vai ter muitas aplicações comunicando com ela
+
+157
+00:13:49.740 --> 00:13:55.660
+e elas vão precisar ter essa independência de validar se o token JWT é válido.
+
+158
+00:13:55.660 --> 00:13:58.360
+Você compartilha a chave pública também.
+

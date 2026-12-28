@@ -24,6 +24,6 @@ modulo: "Se conheça"
 12. [Prática: Moving Motivators - Ordenação geral](fc12-m04-a12-pratica-moving-motivators-ordenacao-geral.md) — 10:50
 13. [Prática: Moving Motivators - Mudança de emprego](fc12-m04-a13-pratica-moving-motivators-mudanca-de-emprego.md) — 06:38
 14. [Prática: Moving Motivators - Fazer novos amigos](fc12-m04-a14-pratica-moving-motivators-fazer-novos-amigos.md) — 01:14
-15. [Prática: Moving Motivators - Habilidades](fc12-m04-a15-pratica-moving-motivators-habilidades.md) — 06:09 — **transcrição pendente**
+15. [Prática: Moving Motivators - Habilidades](fc12-m04-a15-pratica-moving-motivators-habilidades.md) — 06:09
 16. [Prática: Moving Motivators - Identificação de padroes](fc12-m04-a16-pratica-moving-motivators-identificacao-de-padroes.md) — 03:34
 17. [Moving Motivators - Extensão](fc12-m04-a17-moving-motivators-extensao.md) — 02:00

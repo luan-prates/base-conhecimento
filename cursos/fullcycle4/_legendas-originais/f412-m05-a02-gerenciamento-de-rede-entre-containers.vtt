@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:01.030 --> 00:00:28.420
+Nesta aula, nós vamos falar sobre gerenciamento de rede entre containers. Até o momento, no curso, não fizemos nenhuma configuração de rede específica, porque não tinha necessidade de um container se comunicar com o outro. Nós não tivemos nenhuma preocupação nesse sentido. Mas é muito comum que, nos testes, você tenha que levantar o container, ele dependa de um outro container. Pode ser um banco de dados ou qualquer outra ferramenta.
+
+2
+00:00:28.420 --> 00:00:40.300
+Então, esses dois containers vão ter que se comunicar, eles vão ter que estar aptos a realizarem essa comunicação. E pra isso ser feito,
+
+3
+00:00:40.820 --> 00:01:02.010
+nós temos que apenas obedecer os fundamentos de comunicação entre containers com dock, já que nós estamos utilizando dock. Então, toda a questão de rede e configurações vai funcionar da mesma forma no teste containers. O que nós devemos prestar atenção é a forma que nós vamos fazer essa configuração de rede
+
+4
+00:01:02.010 --> 00:01:31.730
+para tornar essa comunicação mais eficiente, tornando o teste mais rápido, a execução dele mais rápida. Aqui nós temos três alternativas para realizar essa comunicação. O que nós devemos entender justamente é quando usar cada alternativa. Então, um container 1 acessa, consegue se comunicar com o container 2 se eles estiverem na rede bridge padrão e a comunicação acontece via IP.
+
+5
+00:01:31.730 --> 00:01:48.840
+Quando você faz um docker run sem passar nenhuma configuração de rede, o container fica numa bridge mais limitada, que ela não tem nem resolução de nomes. O outro container também ficaria nessa bridge limitada, na verdade é a mesma rede.
+
+6
+00:01:48.980 --> 00:02:14.680
+Então, você consegue fazer via IP. Se você souber o IP do container e contar as containers, você consegue pegar esse IP via um método dinâmico. Não precisa ficar colocando nada hardcoded. Seria muito complicado fazer isso. Mas essa alternativa, ela não é muito eficiente porque se o container 1 precisa de uma variável de ambiente para ele poder iniciar
+
+7
+00:02:15.640 --> 00:02:44.730
+do IP do container 2, então ele vai ter que iniciar primeiro, obviamente. É a ordem de execução, mas... a gente poderia executar aqui um health check subindo os dois ao mesmo tempo e ganharíamos tempo no teste. Então, isso pode não ser eficiente. Se tivermos uma exposição de porta através do hosting, se o container 2 chegar
+
+8
+00:02:45.390 --> 00:03:14.410
+fazer a exposição no host da porta 8000 para a porta 80. Então, obviamente, o container 1 consegue acessar se ele tiver o endereço que o host consegue se comunicar com o container 1. Isso vai ficar mais claro daqui a pouco. Mas a comunicação sempre passa pelo host, porque nós estamos expondo a porta desse container que é acessível no host.
+
+9
+00:03:14.580 --> 00:03:40.620
+Essa maneira, ela pode servir para algumas situações em que você não quer colocar esses containers na mesma rede ou até mesmo se você quiser que o container acesse algo do host também. Nós vamos ver esse comportamento acontecendo. Às vezes tem algum serviço, alguma coisa na própria máquina que o container tem que acessar, então
+
+10
+00:03:41.700 --> 00:04:09.850
+A porta está exposta no host também. Então, não precisa ser necessariamente o container. E a alternativa mais eficiente? Se eles estiverem na mesma rede. Então, nós podemos criar uma rede personalizada para ambos, estando na mesma rede. Você pode comunicar via IP, mas pode comunicar via nome, o que é muito legal, porque o nome do container tende a não ser modificado.
+
+11
+00:04:09.850 --> 00:04:34.840
+Nós vamos fazer um exemplo prático na aula usando uma ferramenta chamada de Key Cloak, que é um serviço de autenticação muito famoso, inclusive, no mundo afora. A ferramenta é mantida pela Red Hat, está presente, está incubado com o projeto hoje na Cloud Native. Até uma recomendação, se você precisa trabalhar com single sign-on, você pode usar uma ferramenta como essa.
+
+12
+00:04:35.160 --> 00:04:42.080
+Ela tem também na parte de mods do testcontainers, não tem pra Node, mas pra outras stacks tem, já tem.
+
+13
+00:04:43.750 --> 00:05:12.670
+o container personalizado. Mas no caso do Node, nós vamos usar o generic container. Entra naquilo que eu já havia falado no capítulo anterior. Se não estiver aqui em modules, use o generic container ou crie você mesmo estendendo do generic container. Não vamos perder em nada. A questão é que uma ferramenta como essa, que vai lidar com usuários, vai precisar gravar uma série de informações, vai precisar de um banco de dados. Então, em um teste integrado,
+
+14
+00:05:12.670 --> 00:05:39.930
+nós vamos subir esse Key Cloak e vai depender de um banco, nós vamos ter que subir os dois containers. Aí nós vamos ver como que vai ser feita essa comunicação entre os dois. Eu preparei este exemplo que está aqui, que é o desnetwork-test.ts. Então, aqui nós temos
+
+15
+00:05:40.300 --> 00:05:56.990
+O container do Postgres, utilizando a parte do modus do teste containers, como já existe, é conveniente. E aqui o keycloak, usando o generic container, com a imagem, que estamos pegando de outro lugar, porque o container fica no registro da Red Hat.
+
+16
+00:05:57.630 --> 00:06:11.570
+Aqui nas variáveis de ambiente nós temos que passar qual é o banco de dados, a string de conexão, usuários sem, enfim. Então aqui a string de conexão com o banco de dados, observe exatamente essa linha nesse trecho que eu selecionei.
+
+17
+00:06:12.500 --> 00:06:32.260
+Não temos IP, é apenas o nome Postgres, exatamente o que bate com este método que está aqui em cima, com esse UIFNetworkAlias. Quando nós rodamos um docker run, podemos passar a opção do nome, então eu poderia colocar aqui XPTO.
+
+18
+00:06:33.400 --> 00:07:00.880
+Se eu não passar esse xpto, o docker vai criar um nome aleatório. Poderíamos definir o nome do container, por alguma conveniência, mas é mais raro. Mas esse ifnetwork aliases é uma outra opção que pode ser passada. Nós podemos passar o network aliases com o postgres.
+
+19
+00:07:02.550 --> 00:07:28.500
+colocando que este nome está disponível para que nós possamos encontrar esse container na rede. Mas o segredo para ter uma boa conexão entre os dois, nesse caso, para que isso funcione, na verdade, nós temos que ter uma rede configurada. É algo absurdamente simples fazer isso no teste containers em qualquer stack.
+
+20
+00:07:29.110 --> 00:07:51.600
+terá alguma instância de network se faz o start dela caso do node vai exigir que você coloque o await não tem opção para ser passada no network não ser um uid mas também isso é gerado de forma aleatória no start também não tem nenhuma opção e na instância de network nós podemos
+
+21
+00:07:51.600 --> 00:08:19.890
+Pegar o ID, o nome dessa rede e fazer um stop. Então, não tem configurações a serem feitas. Você cria a rede e usa o ifnetwork em todos os containers que você quer colocar na mesma rede. Pronto. Então, dessa forma, eu consigo encontrar o Postgres como ele já está presente aqui. Então, temos configurações do próprio KeyGlow que tem um comando para poder iniciar, um modo de desenvolvimento.
+
+22
+00:08:20.260 --> 00:08:47.210
+A estratégia de espera, essas configurações nós já vimos. Então, daqui pra baixo nós vamos ter o afterall que vai parar os dois containers e vai parar a rede também. E aqui, mais uma vez, eu lembro do Ryuk. Porque, como eu estou criando essa rede com testcontainers, ela também vai cadernir o deathnote do Ryuk com a label lá do testcontainer.
+
+23
+00:08:47.650 --> 00:09:09.620
+Então, no intervalo de 10 segundos, o Ryu, se os containers não estiverem removidos, ele vai remover e depois remove a rede. Então, ele faz toda a limpeza necessária. Esse primeiro teste que eu criei aqui, exatamente para que a gente consiga capturar o ID da rede, olha só.
+
+24
+00:09:10.650 --> 00:09:35.350
+Posso pegar um container, passar o getNetworkId com o nome dela, então ele me dá o id da rede. Então estou comparando o id da rede do Postgres com o id da rede do KeyCloak, para ver se eles são iguais. Aí daqui para baixo são questões do KeyCloak, você pode acessar o endpoint, gerar um JWT, enfim, vão ter.
+
+25
+00:09:35.350 --> 00:09:53.140
+coisas aqui também de banco de dados e estamos testados. Vamos rodar exatamente para ver se está tudo ok. Os testes demoraram 27 segundos. Temos todos os testes passando.
+
+26
+00:09:55.150 --> 00:10:23.140
+Então aqui nós já temos essa integração entre os dois containers. Eu acrescentei um pouco mais de tempo de timeout no before all porque a imagem do clock não é pequena. Então é interessante ter um tempo um pouco maior que o padrão está 60 segundos e eu adicionei 180 segundos. Também nós podemos ver aqui que não tem nenhum container. Vou deixar os containers apenas que estão rodando.
+
+27
+00:10:25.320 --> 00:10:45.280
+E nós podemos fazer um outro comando aqui, que é o de rede. Vou fazer um doc network ls. Veja, apenas as redes padrões do doc. Mas eu posso executar rapidamente isso aqui, abrir uma outra aba e executar.
+
+28
+00:10:46.950 --> 00:11:11.570
+De novo, veja que a rede Bridge é essa que consegue fazer a resolução de nomes. Personalizado está criado. Depois dos testes terminarem, obviamente é porque a rede também tem labels. Labels é algo muito poderoso. Ele vai terminar ali, nós vamos ver que a rede vai ser excluída. Então pronto, agora só temos três redes novamente.
+
+29
+00:11:11.940 --> 00:11:30.370
+Aqui embaixo eu coloquei sobre a questão de exposição e comunicação através do host, que era uma das opções que nós já tínhamos visto. Vamos para o quadro novamente. Então, nós temos uma outra opção que é o container 1 acessar o container 2 sem IP.
+
+30
+00:11:31.420 --> 00:12:01.290
+sem estar na mesma rede, mas ele vai ter que passar pela máquina. Então, ele vai ter que passar ali pela máquina que você está executando. Para isso, nós precisamos configurar o etc//hosts do container 1, adicionando uma nova linha, falando o ip do gateway do docker equivale ao host docker interno. E no container 2,
+
+31
+00:12:02.250 --> 00:12:24.100
+Vamos ter que fazer a exposição de porta, vamos supor que seja a porta 80, 2.80 Essa primeira configuração, ao usarmos qualquer endereço, ou melhor, usar esse mesmo endereço para qualquer ferramenta
+
+32
+00:12:25.540 --> 00:12:50.090
+o host docker interno, e na verdade esse nome aqui não é um nome padrão que é entendido pelo docker, você pode colocar qualquer endereço válido, porque a comunidade utiliza esse padrão. Então se eu quiser me comunicar com um banco de dados, qualquer coisa que esteja do outro lado, eu coloco esse endereço. Então como o http://hosts do sistema operacional acaba interceptando
+
+33
+00:12:50.090 --> 00:13:12.580
+as comunicações de rede, ele vai falar assim, opa, eu sei para onde rotear esse endereço aqui, vai para o gateway do docker que é a saída para a máquina, que depois iria para a internet se você tivesse acessando alguma coisa. Então, quando ele bate nesse P do gateway, ele vai acabar indo para o host.
+
+34
+00:13:14.300 --> 00:13:31.230
+E ele está indo com esse nome, host docker interno. Então o host precisa entender como lidar com ele. Por isso que nós também temos que fazer a configuração no arquivo de hosts. E eu coloquei esse asterisco justamente porque no Windows
+
+35
+00:13:31.230 --> 00:13:56.170
+não é no WSCL que você faz essa configuração, é lá em src32-drivers-etc-hosts aí você vai adicionar a mesma linha, mas com a diferença que aonde está o IP do Gateway vai ser o local host, o 127.0.0.1 porque quando bater aqui, o sistema operacional do host vai falar, hum, peraí, eu sei lidar com esse endereço
+
+36
+00:13:56.170 --> 00:14:15.430
+Eu tenho que redirecionar para localhost. Então, no final das contas, é como se nós tivéssemos acessado localhost na porta 80, ou qualquer outra porta. Então, ele foi do container 1 para o host e foi para o container 2. Aí, a questão é, por que utilizar isso? Justamente porque
+
+37
+00:14:16.520 --> 00:14:44.860
+No princípio, nós temos uma latência maior, porque do container 1 tem que ir para o host, e do host tem que ir para o container 2. Apesar de todo mundo estar no mesmo ambiente, é adicionado um pouco mais de tempo, mesmo que seja alguns milésimos de segundo, mas isso pode até interferir na eficiência dos testes. Mas é porque, eventualmente, você quer fazer um teste em que os dois não estejam na mesma rede por algum motivo,
+
+38
+00:14:44.860 --> 00:14:59.770
+Você não vai fazer essa configuração, pode existir esse momento, mas às vezes você não quer comunicar com outro container Você quer comunicar com o próprio host
+
+39
+00:15:00.850 --> 00:15:16.530
+O seu container1, por algum motivo, da sua stack, tem que comunicar com alguma coisa, o seu teste vai comunicar com alguma coisa que está rodando exposta no próprio host. Então, essa forma aqui já permite que nós façamos a comunicação com o host.
+
+40
+00:15:16.530 --> 00:15:33.570
+Voltando aquela forma de container 1, às vezes tem testes que você tem que rodar, não é o melhor dos mundos, mas eu já vi caso que fica um container rodando lá sempre fora dos testes e aí você não consegue
+
+41
+00:15:33.570 --> 00:16:02.720
+colocar eles na mesma rede, você pode fazer essa configuração. Então, a questão é saber as possibilidades, entender os contextos e também as desvantagens. Isso aqui, obviamente, vai trazer mais latência. Então, aqui nós temos um exemplo. Eu coloquei essa comunicação com o host docker interno. Nesse describing, vai ter um before all. Vamos levantar um servidor simples com o Node. Aqui não tem nem express, nem nada. Aqui vai ter o endpoint, barra API, barra data.
+
+42
+00:16:04.660 --> 00:16:21.670
+Aqui com esse promise levantamos sem que ele interrompa as próximas linhas de serem executadas. E com o generic container levantamos um container simples com alpine. E logo no início do container vamos executar essas linhas.
+
+43
+00:16:21.670 --> 00:16:49.070
+Afinal das contas, a instalação do curl com a chamada para o host docker interno na porta que esse servidor está rodando para o //api//data Só isso aqui não seria suficiente, aqui que entra a configuração do etc//hosts, eu vou até deixar isso aqui comentado, é aqui que está sendo feito Esse extra hosts pode ser feito no docker run, no docker compose
+
+44
+00:16:49.070 --> 00:17:17.420
+E aqui fica muito fácil de entender. Então, aqui nós estamos com o gateway equivale ao host docker interno. Mas aqui fica invertido. No IP address, nós conseguimos passar esse host gateway, que é uma palavrinha reservada do docker. Então, o docker sabe que ele tem que substituir pelo IP do gateway. Normalmente é o 172.0.0.1, mas pode mudar.
+
+45
+00:17:17.930 --> 00:17:36.250
+nós não sabemos então não é legal colocar esse endereço aqui porque outras pessoas vão acabar tendo a configuração do docker diferente você pode estar rodando no CI a configuração totalmente diferente então isso aqui deixa tudo dinâmico então fica lá já registrado
+
+46
+00:17:36.250 --> 00:17:57.130
+Então levantamos esses dois carinhas, depois que o teste acaba ele destrói o container e é que faz o close do servidor E aqui tem o teste de fato que apenas está pegando os logs, até uma forma que a gente vai vendo como que pega os logs dos containers
+
+47
+00:17:58.140 --> 00:18:21.020
+Pego o log, ele é capturado no formato de string, consolidamos tudo que vai aparecendo nessa variável output, depois verificamos se mostra o helloFromHost e o timestamp, que são duas informações que nós estamos colocando no JSON Nós já tínhamos rodado esse teste anteriormente
+
+48
+00:18:22.880 --> 00:18:52.870
+quando rodamos os look-cloak, porque tudo está dentro do mesmo arquivo. Aqui também, se você quiser fazer o teste com outro container, você pode colocar, na verdade, esse código dentro de outro container ou subir alguma coisa no outro container e fazer a configuração no etc-hosts de quem é o dependente para poder acessar o outro. Aqui ele já vai mostrar exatamente o teste, que é o que demorou mais um pouquinho para ser executado.
+
+49
+00:18:54.350 --> 00:19:18.720
+porque esse tempo aqui do apk.add.install.curl, obviamente depende da internet, demora mais alguns milésimos de segundos para ser executado. E antes da gente encerrar, também coloco uma outra dica em relação à criação de várias networks, porque aqui nós estamos criando uma para conectar os containers.
+
+50
+00:19:18.720 --> 00:19:34.460
+Mas às vezes eu posso querer fazer um teste simulado, isolando totalmente esses containers. Então nós podemos criar network1, aí eu vou lá e crio a minha network, network2
+
+51
+00:19:35.750 --> 00:19:58.630
+e cria outra network, coloca em cada um dos containers, eles estão isolados. Você pode simular ali para... Eu tenho que deixar esses containers isolados para ver se de fato a comunicação não está acontecendo. Pode acontecer esse cenário também. Então, a network não permite somente a comunicação, mas permite também o isolamento entre os containers.
+

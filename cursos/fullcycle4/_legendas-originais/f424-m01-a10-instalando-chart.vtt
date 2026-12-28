@@ -1,0 +1,1234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.940
+Fala pessoal, seja bem-vindo a mais uma aula sobre o Helm Charts.
+
+2
+00:00:04.780 --> 00:00:08.980
+Bom, agora que a gente tem os repositórios do Helm instalados localmente,
+
+3
+00:00:09.040 --> 00:00:14.640
+se a gente rodar aqui o nosso comando Helm List,
+
+4
+00:00:14.800 --> 00:00:20.240
+a gente vai ter aqui tanto do Bitnami quanto do Permifers instalados.
+
+5
+00:00:22.020 --> 00:00:25.940
+E agora a gente vai ter que ir com a instalação ao nosso primeiro Shard,
+
+6
+00:00:26.080 --> 00:00:27.200
+para a gente conseguir...
+
+7
+00:00:28.280 --> 00:00:31.900
+Está interagindo e entendendo mais a fundo como funcionam os comandos.
+
+8
+00:00:32.480 --> 00:00:35.240
+Então, a primeira coisa que você precisa fazer é certificar que
+
+9
+00:00:35.240 --> 00:00:38.960
+você tem o ingresso do Kubernetes instalado no seu ambiente,
+
+10
+00:00:39.120 --> 00:00:42.860
+na sua máquina, ou se você está fazendo uso em algum ambiente,
+
+11
+00:00:43.020 --> 00:00:44.340
+mas ele já está configurado.
+
+12
+00:00:45.400 --> 00:00:48.600
+No meu caso aqui, eu vou estar usando um Minikube,
+
+13
+00:00:48.740 --> 00:00:53.060
+então eu posso rodar aqui um comando chamado kubectl get pods.
+
+14
+00:00:54.220 --> 00:00:56.420
+E com ele, está tudo bem, porque eu tenho um cluster aqui.
+
+15
+00:00:57.460 --> 00:00:59.920
+É a versão do cloud quanto do customizer e
+
+16
+00:00:59.920 --> 00:01:03.820
+do server estão todos funcionando corretamente então
+
+17
+00:01:03.820 --> 00:01:06.940
+se você fizer a instalação de qualquer
+
+18
+00:01:06.940 --> 00:01:11.420
+é a versão de um cluster do Kubernetes
+
+19
+00:01:11.420 --> 00:01:14.500
+e está executando ele, você deve estar recebendo um
+
+20
+00:01:14.500 --> 00:01:17.360
+retorno como esse do kubectl, então significa
+
+21
+00:01:17.360 --> 00:01:20.340
+aqui que o nosso cliente está se comunicando corretamente
+
+22
+00:01:20.340 --> 00:01:24.160
+com o seu cluster, valeu muito isso.
+
+23
+00:01:24.770 --> 00:01:27.170
+A gente também precisa configurar as notas para poder ser correto.
+
+24
+00:01:27.330 --> 00:01:30.410
+Então vamos pensar que você esteja no seu ambiente corporativo.
+
+25
+00:01:30.650 --> 00:01:35.050
+E você está ali fazendo uso do ambiente de dev. Para fazer a sua experimentação.
+
+26
+00:01:35.490 --> 00:01:42.410
+Então você pode usar aqui um comando chamado kubectl config view.
+
+27
+00:01:43.530 --> 00:01:48.270
+Então vamos por aqui o Kubernetes. Ele me diga qual que é o contexto atual.
+
+28
+00:01:48.670 --> 00:01:51.470
+Qual que é o contexto que ele está utilizando aqui na minha configuração.
+
+29
+00:01:52.070 --> 00:01:54.390
+Nesse caso, como eu estou utilizando o Minikube.
+
+30
+00:01:54.770 --> 00:01:57.670
+É ele que vai estar sendo aqui o meu servidor de Kubernetes,
+
+31
+00:01:58.050 --> 00:02:01.610
+então é por isso que ele tá usando aqui o contexto padrão que ele cria,
+
+32
+00:02:01.650 --> 00:02:04.890
+né? Como Minikube. E aí, no seu caso,
+
+33
+00:02:04.950 --> 00:02:09.010
+vai aparecer o outro que você esteja utilizando ou do seu cluster real,
+
+34
+00:02:09.170 --> 00:02:11.290
+né? Seu ambiente para contínuos.
+
+35
+00:02:12.370 --> 00:02:14.230
+Então, dando uma olhada aqui, né?
+
+36
+00:02:15.670 --> 00:02:19.890
+Depois que a gente concordou com a jornada, a gente está fazendo um filtro,
+
+37
+00:02:19.890 --> 00:02:23.850
+né? Buscando quais são os pacotes dentro de um repositório.
+
+38
+00:02:24.030 --> 00:02:29.690
+Então, eu vou... E em parte esse terminal, eu vou clicar em relem -repo
+
+39
+00:02:32.120 --> 00:02:40.360
+-sorting -wordpress. Então a
+
+40
+00:02:42.920 --> 00:02:45.520
+gente
+
+41
+00:02:48.620 --> 00:02:53.580
+vai ter que digitar aqui o comando relem -sort -repo,
+
+42
+00:02:54.140 --> 00:02:56.380
+eu vou colocar aqui WordPress.
+
+43
+00:03:01.700 --> 00:03:04.600
+E como a gente já viu, a gente tem aqui essas duas versões,
+
+44
+00:03:04.720 --> 00:03:05.860
+né? A gente tem tanto a da Intel,
+
+45
+00:03:06.080 --> 00:03:09.080
+que está depreciada, quanto a do WordPress. Então,
+
+46
+00:03:09.080 --> 00:03:11.260
+por aqui a última versão que a gente tem estável.
+
+47
+00:03:13.610 --> 00:03:16.670
+Mas, nesse caso, a gente não vai estar instalando a versão mais recente,
+
+48
+00:03:16.670 --> 00:03:22.930
+porque a gente vai fazer o upgrade desse pacote, os outros comandos,
+
+49
+00:03:22.930 --> 00:03:27.090
+mas só a front. Então, eu vou estar instalando uma versão um pouco mais antiga,
+
+50
+00:03:27.130 --> 00:03:29.050
+né? Então, para isso, a gente vai estar instalando aqui...
+
+51
+00:03:30.730 --> 00:03:37.340
+A versão 3.0.14 é quando que você vê essa versão?
+
+52
+00:03:37.440 --> 00:03:39.580
+A gente pode rodar aqui o mesmo comando,
+
+53
+00:03:39.580 --> 00:03:41.960
+né? A quantidade de férias que a gente vai colocar aqui é versions,
+
+54
+00:03:42.340 --> 00:03:44.880
+menos menos versions e
+
+55
+00:03:45.390 --> 00:03:48.650
+ele vai avaliar todas as versões que têm nesse pacote.
+
+56
+00:03:49.640 --> 00:03:52.000
+E a gente subir aqui um pouquinho,
+
+57
+00:03:53.560 --> 00:03:55.460
+percebe o quanto que tem, né?
+
+58
+00:03:56.240 --> 00:03:59.680
+Eu sei que tem aqui essa versão anterior,
+
+59
+00:03:59.780 --> 00:04:02.540
+pois a gente até pode instalar um negócio um pouco mais antigo,
+
+60
+00:04:02.640 --> 00:04:06.700
+né? A gente pode instalar aqui a versão 10, como exemplo
+
+61
+00:04:08.530 --> 00:04:09.810
+aqui para a gente poder estar
+
+62
+00:04:10.930 --> 00:04:16.410
+brincando, né? Então, para a gente fazer a instalação,
+
+63
+00:04:16.610 --> 00:04:20.370
+a gente vai estar utilizando um comando chamado install.
+
+64
+00:04:21.280 --> 00:04:25.160
+Mas a gente vai ter que fazer aqui um vamos h e a gente está verificando aqui.
+
+65
+00:04:25.570 --> 00:04:26.710
+todas as opções que estão lá.
+
+66
+00:04:26.950 --> 00:04:31.410
+Então eu vou até ampliar aqui essa janela para ficar um pouco mais legível.
+
+67
+00:04:32.350 --> 00:04:33.970
+Deixa eu só centralizar ela.
+
+68
+00:04:38.920 --> 00:04:44.500
+A gente tem aqui todo um exemplo de como a gente pode trazer esse comando.
+
+69
+00:04:44.580 --> 00:04:46.560
+Então a gente pode passar aqui no Helm.
+
+70
+00:04:46.840 --> 00:04:53.440
+A gente pode estar passando aqui alguns arquivos de configuração.
+
+71
+00:04:53.660 --> 00:04:55.080
+Eu posso estar passando aqui
+
+72
+00:04:56.390 --> 00:04:58.350
+algum script para dentro do
+
+73
+00:05:00.020 --> 00:05:04.390
+meu Helm chart,
+
+74
+00:05:04.390 --> 00:05:08.190
+eu posso estar acertando algum string que vai ser usado ali como variável,
+
+75
+00:05:08.410 --> 00:05:12.130
+eu posso estar acertando aqui um JSON também, é possível a gente estar fazendo isso.
+
+76
+00:05:13.400 --> 00:05:18.140
+Tem uma série aqui de outros exemplos. Então, ele
+
+77
+00:05:18.880 --> 00:05:23.520
+até fala que a referência é como a gente ali, é como usar
+
+78
+00:05:24.380 --> 00:05:27.620
+como referência para um charting em um repositório.
+
+79
+00:05:29.260 --> 00:05:31.560
+A gente pode estar verificando aqui também se for certificados
+
+80
+00:05:31.560 --> 00:05:36.020
+que esses SSLs estão habilitados e assim por diante, né? Para o nosso caso aqui,
+
+81
+00:05:36.100 --> 00:05:37.760
+quando a gente quer fazer uma instalação básica para
+
+82
+00:05:37.760 --> 00:05:39.440
+a gente estar aprendendo comandos e reforço,
+
+83
+00:05:39.580 --> 00:05:42.480
+eu vou fazer um helm install.
+
+84
+00:05:43.300 --> 00:05:47.960
+A gente precisa definir um nome para o nosso deploy, para a nossa release.
+
+85
+00:05:48.620 --> 00:05:53.120
+Vou citar, vou colocar como WP, WP, né? De WordPress.
+
+86
+00:05:53.840 --> 00:05:57.900
+A gente precisa também especificar qual que é a opção para o tutorial, né? Qual que é a...
+
+87
+00:05:58.200 --> 00:06:04.540
+de onde que vai vir o nosso shard nesse caso eu encontro aqui o valor do Bitnami e
+
+88
+00:06:05.340 --> 00:06:10.400
+vou colocar aqui o nome do nosso shard, que é o WordPress e, no caso,
+
+89
+00:06:10.640 --> 00:06:13.160
+se a gente precisa especificar uma versão a gente
+
+90
+00:06:13.160 --> 00:06:15.160
+tem que colocar um parâmetro a mais,
+
+91
+00:06:15.280 --> 00:06:18.930
+que é o version se a gente fizesse a instalação da fórmula que está aqui,
+
+92
+00:06:19.070 --> 00:06:23.270
+ele instalaria na última versão da qual a gente viu então, para esse cenário,
+
+93
+00:06:23.290 --> 00:06:27.270
+vamos colocar aqui version e vamos colocar aqui a
+
+94
+00:06:27.270 --> 00:06:29.750
+versão 3.0.0. Vou colocar a base,
+
+95
+00:06:29.790 --> 00:06:32.730
+que ela é um pouquinho mais antiga e depois a
+
+96
+00:06:32.730 --> 00:06:35.250
+gente consegue estar trabalhando ali com o upgrade.
+
+97
+00:06:35.570 --> 00:06:38.250
+Então a gente pode simular que é como se fosse
+
+98
+00:06:38.250 --> 00:06:40.850
+ali uma versão mais estável do nosso produto,
+
+99
+00:06:41.090 --> 00:06:44.030
+do nosso pacote. Então aqui é só fazer um enter.
+
+100
+00:06:46.790 --> 00:06:49.530
+E na sequência, o que ele vai trazer para a gente?
+
+101
+00:06:49.690 --> 00:06:52.030
+Um resumo do que aconteceu lá. Então o status aqui,
+
+102
+00:06:52.110 --> 00:06:54.790
+o que foi o time de por, o status está como do planejado.
+
+103
+00:06:55.250 --> 00:06:57.710
+E aí coloca a revisão, a instalação foi contrária.
+
+104
+00:06:58.240 --> 00:07:01.160
+e algumas outras informações úteis que a gente precisa.
+
+105
+00:07:02.840 --> 00:07:08.110
+Então, eu vou fazer agora um curl -cntl -world -prods
+
+106
+00:07:08.110 --> 00:07:13.370
+e percebam que ele já tem duas instâncias aqui no Google,
+
+107
+00:07:13.590 --> 00:07:17.110
+né? Uma do MariaDB e outra do WordPress.
+
+108
+00:07:17.950 --> 00:07:22.110
+Nesse caso, o link dessa MariaDB para a parte que é na dependência desse chart,
+
+109
+00:07:22.310 --> 00:07:23.950
+ele precisa que ele esteja no Google. Então,
+
+110
+00:07:23.990 --> 00:07:29.250
+por isso que ele tem aqui... Essa instância criada.
+
+111
+00:07:29.800 --> 00:07:32.240
+E se a gente for fazer aqui. Onde a gente pode.
+
+112
+00:07:32.460 --> 00:07:35.980
+A gente tem que esperar ele estar. Ready. Eu vou.
+
+113
+00:07:37.320 --> 00:07:38.980
+Pausar a aula. Então quando tiver.
+
+114
+00:07:39.680 --> 00:07:41.400
+Ah, ele já começou aqui. Ficar ready.
+
+115
+00:07:42.080 --> 00:07:43.240
+É. O do.
+
+116
+00:07:44.800 --> 00:07:48.220
+MariaDB. Então não deve. Demorar muito aqui. Do.
+
+117
+00:07:51.060 --> 00:07:53.980
+Feito. Agora feito. A gente tem os dois aqui. Que estão.
+
+118
+00:07:54.300 --> 00:07:58.380
+Larry. E estão. Running. Então. Demorou aqui 68 segundos.
+
+119
+00:07:58.940 --> 00:08:04.480
+Então o Newton ali. para estar o 2 funcionando perfeitamente.
+
+120
+00:08:05.040 --> 00:08:08.060
+O que eu percebo é que eu fiz a instalação de uma forma muito simples,
+
+121
+00:08:08.120 --> 00:08:09.820
+é como eu comentei nas primeiras aulas.
+
+122
+00:08:10.000 --> 00:08:12.500
+A forma que o Helm permite que a gente
+
+123
+00:08:12.500 --> 00:08:15.520
+faça o gerenciamento desse pacote e a instalação,
+
+124
+00:08:15.540 --> 00:08:18.740
+ela é muito simples e agiliza muito o nosso dia a dia.
+
+125
+00:08:19.040 --> 00:08:22.180
+E ele fez a instalação diretamente propondo o MSB CD Phone,
+
+126
+00:08:22.260 --> 00:08:23.860
+como a gente tem aqui configurado.
+
+127
+00:08:24.620 --> 00:08:28.170
+A gente pode também...
+
+128
+00:08:31.900 --> 00:08:37.400
+verificar aqui como que está a estrutura do nosso serviço, do nosso pod.
+
+129
+00:08:39.740 --> 00:08:44.700
+Então, agora o que a gente pode fazer? A gente pode mudar o comando ali,
+
+130
+00:08:44.700 --> 00:08:49.640
+que é o kubectl get service,
+
+131
+00:08:50.040 --> 00:08:52.620
+e ele vai trazer algumas informações,
+
+132
+00:08:52.980 --> 00:08:54.080
+né? Como a gente pode ver aqui,
+
+133
+00:08:54.700 --> 00:08:57.660
+por padrão ali com essa release que está instalada,
+
+134
+00:08:57.680 --> 00:08:59.340
+ele já vai com um tipo de load balancer.
+
+135
+00:09:00.720 --> 00:09:02.680
+Então, como a gente está com o cluster local,
+
+136
+00:09:02.980 --> 00:09:06.680
+significa que a gente ainda não vai conseguir receber
+
+137
+00:09:06.680 --> 00:09:08.900
+o endereço de IP para esse load balancer,
+
+138
+00:09:09.180 --> 00:09:12.840
+porque ele está na estrutura interna do Kubernetes. Então,
+
+139
+00:09:12.860 --> 00:09:17.020
+a gente vai precisar fazer um ajuste para que a gente consiga fazer o uso e acessar.
+
+140
+00:09:17.240 --> 00:09:19.180
+Mas, por enquanto, segura essa informação.
+
+141
+00:09:19.580 --> 00:09:21.760
+Daqui a pouco a gente vai fazer esse ajuste.
+
+142
+00:09:21.760 --> 00:09:23.500
+Vamos explorar aqui mais um pouquinho.
+
+143
+00:09:23.760 --> 00:09:27.900
+Mas só para vocês terem noção de como ele já faz essa criação para a gente.
+
+144
+00:09:28.830 --> 00:09:34.730
+No caso do WordPress, ele cria esse load balancer. E no caso do MariaDB,
+
+145
+00:09:34.910 --> 00:09:37.390
+que ele é com a dependência para o WordPress,
+
+146
+00:09:37.790 --> 00:09:41.090
+ele cria esse cluster IP que vai ser interno. Então,
+
+147
+00:09:41.130 --> 00:09:45.370
+até por isso que nesse caso aqui do headless, ele acabou não atribuindo um IP.
+
+148
+00:09:46.650 --> 00:09:48.630
+E no caso aqui do nosso load balancer,
+
+149
+00:09:48.650 --> 00:09:51.690
+ele fala que o nosso IP externo aqui está pendente.
+
+150
+00:09:51.830 --> 00:09:52.830
+Então, mais para frente,
+
+151
+00:09:52.870 --> 00:09:55.530
+Ele vai proporcionando isso para a gente conseguir estar acessando.
+
+152
+00:09:56.080 --> 00:09:57.720
+Eu vou linkar para o terminal,
+
+153
+00:09:57.840 --> 00:10:00.900
+porque tem outra coisa interessante para mostrar para vocês, que
+
+154
+00:10:01.640 --> 00:10:03.740
+no caso são os secrets que ele acaba criando.
+
+155
+00:10:03.960 --> 00:10:08.020
+Tanto para ele conseguir acessar o MariaDB,
+
+156
+00:10:08.220 --> 00:10:13.480
+o banco de dados, quanto para a própria aplicação em si, para realmente
+
+157
+00:10:14.950 --> 00:10:19.030
+fazer o gerenciamento das versões. Para isso,
+
+158
+00:10:19.090 --> 00:10:22.290
+eu vou dar um comando chamado kubectl get secret.
+
+159
+00:10:23.380 --> 00:10:27.840
+E aí, perceba que aqui ele vai ter três secrets, o tempo que ele gerou.
+
+160
+00:10:28.280 --> 00:10:32.360
+São os tipos dele, então perceba que as duas primeiras têm
+
+161
+00:10:33.000 --> 00:10:35.980
+um prefixo,
+
+162
+00:10:36.040 --> 00:10:41.220
+esse é o prefixo que a gente colocou para a nossa release e se a gente fizer aqui,
+
+163
+00:10:41.440 --> 00:10:44.980
+eu vou estar copiando essa primeira e
+
+164
+00:10:45.550 --> 00:10:47.590
+a gente vai estar rodando um outro comando no
+
+165
+00:10:47.590 --> 00:10:50.000
+kubectl que é o
+
+166
+00:10:50.000 --> 00:10:54.610
+describe secret e vamos passar
+
+167
+00:10:54.610 --> 00:10:58.650
+o nome dessa secret para ela. Então aqui ele já
+
+168
+00:10:58.650 --> 00:11:00.190
+explicou para a gente quais são as labels,
+
+169
+00:11:00.470 --> 00:11:06.010
+o namespace, qual que é o nome dela, o tipo, no caso é o opaco, e
+
+170
+00:11:06.840 --> 00:11:11.580
+quais são os dados, então MariaVillePassword e minhaPassword,
+
+171
+00:11:11.620 --> 00:11:13.960
+são as duas que ele acaba mantendo.
+
+172
+00:11:14.280 --> 00:11:18.460
+E se a gente for também olhar para essa que é um pouquinho aqui diferente,
+
+173
+00:11:18.940 --> 00:11:25.620
+e a gente vai dar um outro comando, describing secret,
+
+174
+00:11:28.900 --> 00:11:30.900
+Perceba que ela vai ter também a mesma estrutura,
+
+175
+00:11:30.960 --> 00:11:34.680
+então no caso aqui ela tem a release e a data,
+
+176
+00:11:34.840 --> 00:11:41.420
+o data da informação e quem é que é o owner, no caso aqui é o Helm,
+
+177
+00:11:41.640 --> 00:11:46.720
+o nome aqui é o local WordPress que a gente definiu,
+
+178
+00:11:46.860 --> 00:11:49.820
+o status deployado e a versão, o annotation não tem nenhum,
+
+179
+00:11:50.000 --> 00:11:53.460
+então essa signature em específico ela é especial para o Helm,
+
+180
+00:11:53.460 --> 00:11:54.680
+então se a gente deletar ela,
+
+181
+00:11:55.380 --> 00:11:57.660
+o Helm não vai conseguir fazer a gestão,
+
+182
+00:11:57.680 --> 00:12:00.640
+ele vai se perder. Então, naquela hora que eu comentei,
+
+183
+00:12:00.700 --> 00:12:04.120
+você tem que tomar muito cuidado com essas cintas que ele gerencia.
+
+184
+00:12:04.500 --> 00:12:06.820
+Um dos riscos está aqui. Se você fizer uma deleção,
+
+185
+00:12:07.000 --> 00:12:09.080
+ele pode acabar se perdendo e não conseguindo
+
+186
+00:12:09.080 --> 00:12:11.580
+mais fazer o gerenciamento das suas releases.
+
+187
+00:12:11.880 --> 00:12:12.980
+E no caso do banco de dados,
+
+188
+00:12:13.080 --> 00:12:16.080
+eventualmente você vai estar perdendo ali a comunicação,
+
+189
+00:12:16.160 --> 00:12:18.020
+caso você não altere via shard.
+
+190
+00:12:19.290 --> 00:12:24.300
+Beleza? Então... O Helm armazena o estado desse segredo dentro da release,
+
+191
+00:12:24.460 --> 00:12:26.300
+dentro do próprio cluster do Kubernetes.
+
+192
+00:12:27.140 --> 00:12:30.700
+Então, se a gente acabar deletando uma delas,
+
+193
+00:12:30.700 --> 00:12:33.600
+o risco acaba sendo muito alto do Helm acabar ficando
+
+194
+00:12:33.600 --> 00:12:37.120
+confuso e tendo problemas durante o gerenciamento da release.
+
+195
+00:12:37.340 --> 00:12:38.480
+Então, lembre-se,
+
+196
+00:12:38.480 --> 00:12:43.140
+reforçando. Esses segredos são muito importantes e críticos para o Helm.
+
+197
+00:12:43.240 --> 00:12:46.480
+Então, eles estão ativamente sendo consumidos,
+
+198
+00:12:46.930 --> 00:12:51.470
+para serem gerenciados, gerenciar as versões instaladas,
+
+199
+00:12:51.510 --> 00:12:55.050
+upgrades e assim por diante. Beleza?
+
+200
+00:12:57.230 --> 00:13:01.370
+Agora eu vou verificar como que a gente consegue estar acessando a nossa aplicação. Então, dado o contexto,
+
+201
+00:13:02.310 --> 00:13:04.570
+A gente primeiro precisa visualizar os pods,
+
+202
+00:13:04.730 --> 00:13:06.930
+Então eu vou estar limpando aqui a tela.
+
+203
+00:13:07.190 --> 00:13:11.630
+Então eu vou fazer aqui um kubectl get pods.
+
+204
+00:13:12.430 --> 00:13:15.750
+E aqui a gente vai ter os nossos pods aqui, que estão com status de running.
+
+205
+00:13:17.200 --> 00:13:19.700
+É, mas primeiro a gente pode dar uma olhada aqui no meu comando.
+
+206
+00:13:20.320 --> 00:13:22.420
+É, esteja lembrando que a gente pediu um scribe on secret,
+
+207
+00:13:22.620 --> 00:13:24.400
+né? A gente consegue também fazer isso num pod.
+
+208
+00:13:24.920 --> 00:13:29.240
+Então, seria o kubectl, é, o scribe pod.
+
+209
+00:13:29.910 --> 00:13:32.150
+E a gente vai precisar pedir uma command aqui do nosso pod.
+
+210
+00:13:32.230 --> 00:13:34.350
+Então, eu vou estar copiando esse
+
+211
+00:13:34.930 --> 00:13:36.850
+nome e vou estar colando aqui.
+
+212
+00:13:37.610 --> 00:13:42.410
+É, e perceba que aqui ele dá uma visão geral do nosso código.
+
+213
+00:13:42.570 --> 00:13:43.890
+Então, eu vou subir aqui mais um pouquinho.
+
+214
+00:13:45.500 --> 00:13:51.400
+Ele fala aqui qual que é o namespace, qual que é o node que ele vai estar rodando,
+
+215
+00:13:51.540 --> 00:13:54.400
+então aqui o Minikube está rodando nesse IP,
+
+216
+00:13:54.620 --> 00:13:58.260
+quando ele começou, as labels,
+
+217
+00:13:58.720 --> 00:14:02.000
+quais são os IPs que ele está atribuindo internamente,
+
+218
+00:14:02.040 --> 00:14:03.620
+o status do replica 7,
+
+219
+00:14:04.200 --> 00:14:06.820
+a imagem de container, qual
+
+220
+00:14:07.680 --> 00:14:09.900
+que é a versão dessa imagem, o ID dela,
+
+221
+00:14:11.020 --> 00:14:14.500
+o hostPort a gente não tem nenhuma, nenhuma porta ali também rodando.
+
+222
+00:14:16.330 --> 00:14:22.510
+Tem algumas informações aqui que ele acaba executando no Bash,
+
+223
+00:14:22.590 --> 00:14:27.970
+aqui como argumento qual que é o status dele StateTrimNet Completed,
+
+224
+00:14:27.970 --> 00:14:33.410
+e algumas outras informações como a quantidade de CPU e memória
+
+225
+00:14:33.410 --> 00:14:38.210
+requisitada, os limites que ele vai estar utilizando, quais são as
+
+226
+00:14:38.210 --> 00:14:41.910
+variáveis de ambiente, então eu percebo que o Cypher está pegando
+
+227
+00:14:43.320 --> 00:14:47.160
+da própria estrutura aqui do Kubernetes, qual que é o e-mail aqui do usuário,
+
+228
+00:14:47.260 --> 00:14:49.330
+e assim por diante, né?
+
+229
+00:14:49.370 --> 00:14:51.030
+Então, a gente tem toda essa estrutura,
+
+230
+00:14:51.050 --> 00:14:56.730
+a gente tem aqui também os eventos gerados aqui para esse deploy.
+
+231
+00:14:57.370 --> 00:15:03.250
+Então, desde o scheduling, do pooling, o que já foi puxado, né?
+
+232
+00:15:03.310 --> 00:15:07.850
+Já baixou toda a informação do Docker, criou, listou,
+
+233
+00:15:07.970 --> 00:15:10.570
+e assim por diante, né? Status com health,
+
+234
+00:15:11.920 --> 00:15:16.600
+ele não conseguiu fazer ali o check aqui da página do login,
+
+235
+00:15:16.720 --> 00:15:21.860
+e com isso a gente consegue estar acessando ali,
+
+236
+00:15:21.960 --> 00:15:27.600
+visualizando toda a estrutura com que ele utilizou para poder fazer esse deploy,
+
+237
+00:15:27.800 --> 00:15:32.620
+fazer essa instalação aqui dentro do nosso cluster.
+
+238
+00:15:33.040 --> 00:15:34.980
+Então tem mesmo a variável de ambiente que eu já vim preencher,
+
+239
+00:15:35.100 --> 00:15:36.380
+que são as variáveis de defaults que tem lá,
+
+240
+00:15:36.500 --> 00:15:38.600
+a gente vai aprender como a gente vai estar manipulando elas.
+
+241
+00:15:39.180 --> 00:15:41.980
+E está fazendo ali algumas customizações para o nosso container.
+
+242
+00:15:43.270 --> 00:15:47.470
+Então, como aqui é bem simples, ele já veio com isso pronto, então fica mais fácil,
+
+243
+00:15:47.530 --> 00:15:51.850
+a gente não precisa estar configurando na mão, porque ele já vai vindo empacotado.
+
+244
+00:15:52.750 --> 00:15:59.250
+Então, para isso, a gente consegue também visualizar a atualização do deployment.
+
+245
+00:15:59.510 --> 00:16:00.830
+Então, a gente sabe que teve um deployment,
+
+246
+00:16:01.070 --> 00:16:05.730
+então a gente pode mudar com o comando kubectl get deploy e
+
+247
+00:16:06.750 --> 00:16:11.230
+verificar que a gente tem esse deploy aqui instalado.
+
+248
+00:16:11.270 --> 00:16:15.330
+Então ele pegou o prefixo que a gente definiu, mais o nome ali do nosso chart.
+
+249
+00:16:16.850 --> 00:16:19.470
+Então, pra gente conseguir fazer o acesso,
+
+250
+00:16:19.630 --> 00:16:21.570
+a gente precisa fazer o expose desse serviço, né?
+
+251
+00:16:22.090 --> 00:16:25.350
+Então a gente pode estar rodando aqui um comando como se tivesse
+
+252
+00:16:25.350 --> 00:16:29.390
+O expose do y e a
+
+253
+00:16:29.390 --> 00:16:34.890
+Gente pega o nome desse deploy e
+
+254
+00:16:35.820 --> 00:16:38.760
+É meio da mesma aqui falando que já existe, né? Então é um
+
+255
+00:16:41.020 --> 00:16:46.120
+A gente precisa estar passando aqui um parâmetro que é o NodePort, o tipo dele, né?
+
+256
+00:16:46.200 --> 00:16:48.300
+Para a gente conseguir estar acessando.
+
+257
+00:16:48.580 --> 00:16:51.580
+Esse pessoal me afirmou que eu estou usando o MinDistribute, que é imutável,
+
+258
+00:16:51.700 --> 00:16:54.100
+Então ele acaba gerando alguns bloqueios quando
+
+259
+00:16:54.100 --> 00:16:55.260
+A gente está falando de virtualização,
+
+260
+00:16:55.520 --> 00:16:58.720
+Mas aí no Windows, algum ambiente que você estiver utilizando,
+
+261
+00:16:58.720 --> 00:17:03.520
+Dificilmente você vai precisar, mas caso você venha a ter um erro como esse,
+
+262
+00:17:03.720 --> 00:17:07.860
+Você pode estar resolvendo dessa maneira, né?
+
+263
+00:17:08.770 --> 00:17:11.450
+Como que a gente vai estar fazendo? Eu estava voltando aqui para esse comando, né?
+
+264
+00:17:12.650 --> 00:17:16.510
+E eu vou ficar definindo o Type como Node -Port.
+
+265
+00:17:18.990 --> 00:17:20.150
+E a
+
+266
+00:17:20.890 --> 00:17:24.390
+Gente vai dar um Enter. E ele deu um Name de novo.
+
+267
+00:17:27.130 --> 00:17:32.190
+Meu nível que eu tinha esquecido é que nesse caso a gente precisa passar um Name,
+
+268
+00:17:32.290 --> 00:17:33.410
+Né? Como ele já existe,
+
+269
+00:17:33.610 --> 00:17:39.790
+A gente vai definir aqui como localwp.
+
+270
+00:17:40.780 --> 00:17:42.920
+Pronto, agora o serviço aqui está exposto.
+
+271
+00:17:43.060 --> 00:17:48.040
+Se a gente fizer um kubectl get service,
+
+272
+00:17:48.300 --> 00:17:54.780
+Ele já vai aparecer aqui como local wp.
+
+273
+00:17:55.100 --> 00:18:00.280
+Então, a gente consegue já estar visualizando
+
+274
+00:18:01.560 --> 00:18:05.390
+Que já tem um LoadBalancer aqui definido.
+
+275
+00:18:07.180 --> 00:18:09.060
+Bom, agora o que a gente...
+
+276
+00:18:10.280 --> 00:18:12.100
+Está fazendo uma exposição,
+
+277
+00:18:12.120 --> 00:18:16.360
+A gente conseguiu fazer a exposição aqui do nosso deploy, do nosso deployment,
+
+278
+00:18:16.620 --> 00:18:21.100
+A gente precisa pegar qual que é a porta que
+
+279
+00:18:21.100 --> 00:18:26.140
+Está rodando ali o nosso serviço através do túnel do Minikube.
+
+280
+00:18:26.460 --> 00:18:30.400
+Então, para isso, a gente vai usar o comando Minikube
+
+281
+00:18:31.070 --> 00:18:36.850
+service e a gente vai passar para ele qual foi a service que a gente expôs.
+
+282
+00:18:36.890 --> 00:18:39.130
+Então, nesse caso, vai ser a local.
+
+283
+00:18:40.100 --> 00:18:42.340
+Traço wp e
+
+284
+00:18:43.040 --> 00:18:45.700
+Com isso a gente consegue ter aqui a porta do nosso serviço,
+
+285
+00:18:45.740 --> 00:18:51.350
+Tanto na 443 quanto na 80,
+
+286
+00:18:51.630 --> 00:18:54.660
+Então, seria aqui HTTPS,
+
+287
+00:18:54.660 --> 00:18:58.840
+A gente tendo um certificado válido e
+
+288
+00:18:58.840 --> 00:19:04.180
+Aqui a gente vai ter a porta aqui,
+
+289
+00:19:04.240 --> 00:19:11.070
+A HTTP para a gente fazer o uso. Eu vou abrir aqui uma janela de um navegador
+
+290
+00:19:11.650 --> 00:19:12.810
+Só um instante.
+
+291
+00:19:14.180 --> 00:19:15.960
+E vou trazê-la para cá.
+
+292
+00:19:16.480 --> 00:19:18.060
+Então, se a gente digitar essa porta,
+
+293
+00:19:18.360 --> 00:19:21.980
+A gente já consegue estar acessando aqui o nosso blog.
+
+294
+00:19:23.390 --> 00:19:27.510
+E perceba aqui que o IP totalmente é diferente da minha rede.
+
+295
+00:19:27.670 --> 00:19:31.730
+Então, aqui ele está usando aqui um IP fixo como 49.
+
+296
+00:19:33.480 --> 00:19:39.300
+E a gente consegue estar fazendo as requisições ali para o nosso
+
+297
+00:19:39.980 --> 00:19:43.240
+Serviço rodando no Kubernetes.
+
+298
+00:19:44.390 --> 00:19:48.650
+E instalado via Helm. Bom.
+
+299
+00:19:49.010 --> 00:19:51.430
+Por hoje é isso. Espero que você tenha gostado.
+
+300
+00:19:51.850 --> 00:19:55.530
+Eu vou reforçar que é importante você executar essas sequências de comandos.
+
+301
+00:19:55.570 --> 00:19:58.630
+Explora os outros comandos. Disponíveis ali.
+
+302
+00:19:58.710 --> 00:20:02.770
+Tanto no Helm quanto no Kubectl.
+
+303
+00:20:03.050 --> 00:20:06.890
+E o próprio Unicube. Se você for usar o Unicube para fazer
+
+304
+00:20:07.630 --> 00:20:08.810
+Seu ambiente local.
+
+305
+00:20:10.090 --> 00:20:11.570
+Também serviria muito bem.
+
+306
+00:20:12.180 --> 00:20:16.960
+E reforça para você estar praticando e exercitando para
+
+307
+00:20:16.960 --> 00:20:20.340
+Fixar cada vez mais o conteúdo aprendido aqui nas aulas.
+
+308
+00:20:20.520 --> 00:20:23.940
+Certo? Por um bênção, te espero na próxima aula.
+

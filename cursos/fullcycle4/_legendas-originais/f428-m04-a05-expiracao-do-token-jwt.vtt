@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.560
+Vamos falar agora sobre expiração do token.
+
+2
+00:00:03.140 --> 00:00:08.760
+Até o momento, esses tokens que foram criados, eles são forever, eles não expiram.
+
+3
+00:00:09.300 --> 00:00:12.200
+Então, eles podem ser usados de forma indefinida.
+
+4
+00:00:12.640 --> 00:00:14.120
+Isso está correto? Sim.
+
+5
+00:00:14.880 --> 00:00:20.900
+Nós podemos ter situações em que o token pode ser usado de forma indefinida.
+
+6
+00:00:22.120 --> 00:00:28.000
+Se você tem uma aplicação back-end, cliente, dentro da sua empresa, num ambiente seguro, que está se
+
+7
+00:00:28.000 --> 00:00:32.340
+comunicando aqui com essa outra aplicação, então esse token
+
+8
+00:00:32.340 --> 00:00:36.400
+está sendo muito bem guardado. Você não precisa ficar
+
+9
+00:00:36.400 --> 00:00:40.200
+fazendo a geração de tokens cada vez que seja
+
+10
+00:00:40.200 --> 00:00:43.620
+necessário acessar a API REST.
+
+11
+00:00:44.200 --> 00:00:46.860
+Então nós podemos ter esse cenário tranquilamente.
+
+12
+00:00:47.500 --> 00:00:51.280
+Inclusive, até mesmo, a gente consegue encontrar esses cenários
+
+13
+00:00:51.280 --> 00:00:53.360
+com determinados serviços.
+
+14
+00:00:53.540 --> 00:00:55.580
+Você vai pegar qualquer serviço do Google
+
+15
+00:00:55.580 --> 00:01:01.080
+para você não ter que ficar fazendo as coisas em nome do usuário
+
+16
+00:01:01.080 --> 00:01:02.340
+que toda hora tem que ficar logando.
+
+17
+00:01:02.440 --> 00:01:08.200
+Você está fazendo tarefas em background em nome dele, tem vários serviços do Google que permitem isso
+
+18
+00:01:08.200 --> 00:01:12.000
+você pode gerar um token de longa duração, ele pode
+
+19
+00:01:12.000 --> 00:01:16.260
+ter aquele Climax com um tempo bem longo
+
+20
+00:01:16.260 --> 00:01:20.060
+ou pode nem existir, então não tem problema esse cenário, mas
+
+21
+00:01:20.060 --> 00:01:23.580
+quando eu tenho uma API que é pública
+
+22
+00:01:23.580 --> 00:01:31.020
+ou que clientes que vão se comunicar com ela são clientes que estão expostos na web, aí não tem jeito.
+
+23
+00:01:31.380 --> 00:01:33.880
+Eu tenho que determinar um tempo de expiração.
+
+24
+00:01:34.660 --> 00:01:39.880
+Então, eu tenho que ter aqui o meu Climb padrão do Expiration Time.
+
+25
+00:01:40.860 --> 00:01:44.620
+E aí a questão é qual é o tempo correto para expiração desse token?
+
+26
+00:01:44.780 --> 00:01:49.360
+Um minuto, cinco minutos, dez minutos? Não existe uma resposta correta para isso.
+
+27
+00:01:49.900 --> 00:01:52.940
+É você que vai ter que entender o seu contexto para poder fazer essa definição.
+
+28
+00:01:53.040 --> 00:02:02.600
+Mas existe uma boa prática que um token de acesso JWT é recomendado que tenha-se um tempo muito curto.
+
+29
+00:02:02.600 --> 00:02:03.020
+dado que tenha-se um tempo muito curto.
+
+30
+00:02:08.020 --> 00:02:08.280
+Exatamente para que um token não dure muito tempo,
+
+31
+00:02:12.080 --> 00:02:12.620
+que se acontecer algum ataque e ele for capturado,
+
+32
+00:02:15.780 --> 00:02:15.840
+o atacante não consiga mais usar aquele token ali,
+
+33
+00:02:18.240 --> 00:02:18.680
+ele está expirado, se ele tentar fazer acesso à API,
+
+34
+00:02:23.020 --> 00:02:23.300
+vai dar aquele erro de invalid access token que nós já fizemos ali.
+
+35
+00:02:24.920 --> 00:02:25.000
+Então, a questão é essa.
+
+36
+00:02:25.000 --> 00:02:37.000
+Vamos aqui para a nossa aplicação e vamos definir então essa parte de expiração.
+
+37
+00:02:37.000 --> 00:02:45.520
+Então na hora que eu for gerar aqui o meu token, eu tenho um terceiro parâmetro que me permite passar várias coisas.
+
+38
+00:02:45.640 --> 00:02:46.000
+Olha só.
+
+39
+00:02:47.240 --> 00:02:48.260
+É o mesmo algoritmo.
+
+40
+00:02:48.420 --> 00:02:50.300
+Então, aqui eu tenho o expires in.
+
+41
+00:02:51.200 --> 00:02:54.020
+Cada biblioteca vai ter uma forma de trabalhar.
+
+42
+00:02:54.300 --> 00:02:55.820
+Aqui é legal que eu posso colocar assim.
+
+43
+00:02:56.420 --> 00:02:58.640
+Ele vai expirar em um segundo, que eu não farei muito sentido,
+
+44
+00:02:58.640 --> 00:03:07.440
+mas um minuto, dez minutos, dez horas, posso usar esse tipo de notação aqui.
+
+45
+00:03:07.940 --> 00:03:12.500
+Então, vamos colocar que ele vai durar 1 minuto, certo?
+
+46
+00:03:15.400 --> 00:03:17.880
+Vamos rodar aqui o projeto.
+
+47
+00:03:19.880 --> 00:03:25.640
+E agora, ao gerar esse token, a gente vai ver que ele é um pouquinho maior do que antes,
+
+48
+00:03:25.740 --> 00:03:29.820
+porque cada vez que eu adiciono uma informação no payload, ele vai crescendo.
+
+49
+00:03:30.860 --> 00:03:38.400
+Então agora eu tenho o meu XP, que é exatamente um timestamp.
+
+50
+00:03:39.140 --> 00:03:44.300
+Está vendo aqui, ele está expirando exatamente nessa hora aqui.
+
+51
+00:03:44.300 --> 00:03:47.900
+Eu não coloquei nenhum timezone ali também no node,
+
+52
+00:03:49.460 --> 00:03:51.300
+mas ele está mostrando ali o horário.
+
+53
+00:03:53.140 --> 00:03:56.840
+Então, considerando que ele vai expirar exatamente aqui nesse horário,
+
+54
+00:03:56.840 --> 00:04:06.920
+eu vou pegar esse token e a gente já consegue perceber que ele não vai valer, ele não pode
+
+55
+00:04:06.920 --> 00:04:10.000
+valer, porque já passou um minuto.
+
+56
+00:04:10.000 --> 00:04:13.500
+Na verdade quase, eu estou olhando no relógio aqui.
+
+57
+00:04:13.500 --> 00:04:19.920
+Se eu fizer a chamada, eu até consegui criar, ele ainda não expirou, mas daqui a alguns
+
+58
+00:04:19.920 --> 00:04:24.120
+segundos ele não vai valer mais.
+
+59
+00:04:24.120 --> 00:04:30.200
+Eu posso testar essa outra chamadinha aqui. Por enquanto ele já está inválido.
+
+60
+00:04:30.200 --> 00:04:47.380
+Se eu gerar um novo token, vamos ver se eu consigo fazer aqui o get. Então, venho aqui e faço o get.
+
+61
+00:04:48.700 --> 00:04:51.180
+Ficou pequenininho, mas eu consegui fazer o acesso.
+
+62
+00:04:52.640 --> 00:04:56.080
+Então exatamente na hora de fazer aqui o verify que agora está na camada
+
+63
+00:04:56.080 --> 00:04:59.340
+de serviços, esse verify
+
+64
+00:04:59.340 --> 00:05:03.860
+ele verifica várias coisas. Então ele está verificando a chave secreta e está
+
+65
+00:05:03.860 --> 00:05:06.400
+verificando também a expiração do token.
+
+66
+00:05:07.340 --> 00:05:15.100
+E aí até para poder ficar melhor, eu posso pegar esse valor e colocar aqui em uma variável, jwt expires 1.
+
+67
+00:05:16.020 --> 00:05:18.840
+Aí se eu quiser colocar esse 1 minuto aqui, eu posso colocar dessa forma.
+
+68
+00:05:19.840 --> 00:05:25.440
+Então aqui fica processAim mais esse valor.
+
+69
+00:05:29.940 --> 00:05:30.540
+TypeScript vai chiar porque ele define, na verdade, não isso aqui como string,
+
+70
+00:05:32.800 --> 00:05:33.720
+mas ele tem esse string value aqui.
+
+71
+00:05:37.220 --> 00:05:38.880
+Então a gente joga o famoso n para poder resolver o problema.
+
+72
+00:05:42.100 --> 00:05:43.100
+Uma string aqui já é o valor que é necessário.
+
+73
+00:05:44.940 --> 00:05:46.740
+Então vamos lá.
+
+74
+00:05:49.980 --> 00:05:52.800
+Vamos ver se a gente consegue gerar aqui novamente.
+
+75
+00:05:54.720 --> 00:05:56.400
+Vamos certificar que está tudo ok.
+
+76
+00:05:56.780 --> 00:05:57.200
+Ótimo.
+
+77
+00:05:58.340 --> 00:05:58.820
+Ele está gerando corretamente.
+
+78
+00:06:03.920 --> 00:06:04.500
+Então, qual seria o tempo de expiração bom para o token?
+
+79
+00:06:05.320 --> 00:06:05.440
+O menor possível.
+
+80
+00:06:06.760 --> 00:06:06.880
+Vamos supor que eu estou gerando esse token,
+
+81
+00:06:11.400 --> 00:06:12.860
+que ele pode ter uma duração de 5 minutos ou de 10 minutos.
+
+82
+00:06:14.200 --> 00:06:14.360
+E aí, por que eu falo de contexto?
+
+83
+00:06:16.560 --> 00:06:16.640
+Porque dependendo dos seus clientes,
+
+84
+00:06:21.240 --> 00:06:22.860
+vamos supor que você tem clientes com uma latência bem alta, ou cenários desse tipo,
+
+85
+00:06:23.040 --> 00:06:30.140
+você pode deixar um tempo um pouco maior para que eles não tenham que fazer uma operação de renovação de token
+
+86
+00:06:30.140 --> 00:06:31.440
+que nós vamos ver daqui a pouco.
+
+87
+00:06:32.160 --> 00:06:34.560
+E aí, isso provavelmente é a dúvida que está na sua cabeça,
+
+88
+00:06:34.680 --> 00:06:39.060
+porque quando o token expirar, eu teria que fazer o login de novo
+
+89
+00:06:39.060 --> 00:06:41.680
+para poder gerar um novo token de acesso JWT.
+
+90
+00:06:42.360 --> 00:06:45.900
+Mas aí eu posso fazer a operação de renovar, que nós vamos ter um novo token de acesso JWT. Mas aí eu posso fazer a operação de renovar que nós vamos ter
+
+91
+00:06:45.900 --> 00:06:47.880
+um novo token, mas
+
+92
+00:06:47.880 --> 00:06:50.080
+aquele tempo definido ali
+
+93
+00:06:50.080 --> 00:06:52.260
+que seja 5 minutos ou 10 minutos.
+
+94
+00:06:52.360 --> 00:06:54.100
+Mas normalmente, tempos mais
+
+95
+00:06:54.100 --> 00:06:56.060
+baixos vão fazer com que
+
+96
+00:06:56.060 --> 00:06:57.860
+o seu token fique mais seguro justamente
+
+97
+00:06:57.860 --> 00:06:59.600
+para que
+
+98
+00:06:59.600 --> 00:07:01.940
+se ele vazar. A gente vai conversar disso
+
+99
+00:07:01.940 --> 00:07:03.380
+mais à frente
+
+100
+00:07:03.380 --> 00:07:06.020
+falando sobre ataques e formas
+
+101
+00:07:06.020 --> 00:07:08.120
+de você evitar que o token
+
+102
+00:07:08.120 --> 00:07:08.660
+vaze
+
+103
+00:07:08.660 --> 00:07:11.860
+ou como você se protege melhor
+
+104
+00:07:11.860 --> 00:07:13.960
+disso, porque isso
+
+105
+00:07:13.960 --> 00:07:16.180
+acontece e aí acaba expondo
+
+106
+00:07:16.180 --> 00:07:17.960
+o sistema. Uma vez que você
+
+107
+00:07:17.960 --> 00:07:19.840
+tem o seu token exposto
+
+108
+00:07:19.840 --> 00:07:22.000
+a um atacante e ele ainda está
+
+109
+00:07:22.000 --> 00:07:24.200
+válido, ele pode fazer operações em nome
+
+110
+00:07:24.200 --> 00:07:25.040
+do cliente.
+
+111
+00:07:25.400 --> 00:07:29.140
+E nós podemos ter outras camadas, vamos supor que seja alguma coisa bancária,
+
+112
+00:07:29.260 --> 00:07:36.020
+por isso que sistemas bancários acabam pedindo, às vezes, biometria ou sua senha adicional ali,
+
+113
+00:07:36.020 --> 00:07:46.000
+porque ele não confia exatamente que é você que está fazendo a operação de transferência de dinheiro.
+
+114
+00:07:46.120 --> 00:07:47.300
+Enfim, então pronto.
+
+115
+00:07:47.700 --> 00:07:49.880
+Já temos aqui então mais o primeiro Clime,
+
+116
+00:07:50.220 --> 00:07:52.700
+apesar que teve o Wished At,
+
+117
+00:07:53.820 --> 00:07:56.000
+mas é o primeiro Clime que nós trabalhamos aqui.
+

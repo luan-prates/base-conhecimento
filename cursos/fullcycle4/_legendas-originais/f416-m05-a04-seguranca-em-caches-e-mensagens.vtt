@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Olá pessoal, seja bem-vindo a nossa aula 4.4.
+
+2
+00:00:03.560 --> 00:00:07.980
+Nessa aula vamos falar também sobre segurança na camada de aplicação,
+
+3
+00:00:08.240 --> 00:00:12.480
+mas envolvendo componentes como caches e mensageria, tá bom?
+
+4
+00:00:13.020 --> 00:00:17.100
+O uso de mensageria, o uso de mensage brokers e cache de dados, ok?
+
+5
+00:00:18.460 --> 00:00:24.800
+Caches e mensagens são novos pontos de ataque para problemas na tua aplicação, tá bom?
+
+6
+00:00:25.460 --> 00:00:27.960
+Normalmente hoje, mais comum a gente estar trabalhando
+
+7
+00:00:27.960 --> 00:00:29.940
+com arquiteturas distribuídas, né?
+
+8
+00:00:30.500 --> 00:00:33.300
+Os mais famosos micro serviços, tá?
+
+9
+00:00:33.800 --> 00:00:37.040
+Ou seja, com essa nova arquitetura,
+
+10
+00:00:37.140 --> 00:00:39.800
+essa nova forma de você trabalhar com sistemas distribuídos
+
+11
+00:00:40.480 --> 00:00:44.580
+em vários pontos, mais componentes você vai ter para proteger, tá?
+
+12
+00:00:44.840 --> 00:00:46.820
+Nós falamos de proteger nosso back-end,
+
+13
+00:00:46.960 --> 00:00:48.920
+nosso front-end, nosso banco de dados,
+
+14
+00:00:49.200 --> 00:00:51.860
+mas também temos outras ferramentas que envolvem isso.
+
+15
+00:00:52.300 --> 00:00:55.980
+E o uso de cache e fila de dados se torna mais comum.
+
+16
+00:00:56.620 --> 00:00:58.100
+Eu trouxe um exemplo aqui,
+
+17
+00:00:58.960 --> 00:01:00.020
+onde eu tenho uma aplicação,
+
+18
+00:01:00.340 --> 00:01:02.560
+pode ser aplicação de vendas, por exemplo,
+
+19
+00:01:03.040 --> 00:01:05.880
+ela tem o banco de dados dela, né? Ele tem o seu
+
+20
+00:01:05.880 --> 00:01:08.100
+serviço de clientes que
+
+21
+00:01:08.100 --> 00:01:09.960
+tem o ciclo de vida dele
+
+22
+00:01:09.960 --> 00:01:12.240
+ali, os seus usuários, os seus sistemas
+
+23
+00:01:12.240 --> 00:01:13.980
+mobile, front, chama ele aqui, tá?
+
+24
+00:01:14.620 --> 00:01:15.720
+E ele se integra,
+
+25
+00:01:16.620 --> 00:01:18.220
+manda eventos, mensagens
+
+26
+00:01:18.220 --> 00:01:20.240
+para o SNS, SQS, por exemplo,
+
+27
+00:01:20.240 --> 00:01:25.620
+aqui, ó, onde se integra também com o App2, que pode ser um sistema de clientes, talvez.
+
+28
+00:01:27.820 --> 00:01:29.100
+O Lambdas, que executam ali de forma serverless
+
+29
+00:01:29.100 --> 00:01:31.160
+alguma determinada função.
+
+30
+00:01:31.840 --> 00:01:34.060
+E o App2, por sua vez, tem o teu banco de dados
+
+31
+00:01:34.060 --> 00:01:35.920
+também, onde ele tem a segurança e a integração
+
+32
+00:01:35.920 --> 00:01:37.880
+entre eles, mas os dois
+
+33
+00:01:37.880 --> 00:01:39.340
+aqui compartilham
+
+34
+00:01:39.340 --> 00:01:41.720
+o mesmo sistema ali,
+
+35
+00:01:41.820 --> 00:01:43.720
+o teu cluster de cache,
+
+36
+00:01:43.840 --> 00:01:46.560
+e também o teu sistema de mensageria.
+
+37
+00:01:47.280 --> 00:01:48.360
+Então, é importante
+
+38
+00:01:48.360 --> 00:01:49.780
+que você também
+
+39
+00:01:49.780 --> 00:01:52.120
+estenda o isolamento
+
+40
+00:01:52.120 --> 00:01:54.300
+de dados e a garantia
+
+41
+00:01:54.300 --> 00:01:56.240
+de que só
+
+42
+00:01:56.240 --> 00:01:58.220
+tenha acesso a quem deveria ter
+
+43
+00:01:58.220 --> 00:01:59.960
+nesses sistemas também,
+
+44
+00:02:00.280 --> 00:02:02.220
+tá bom? E esse é o objetivo de nossa
+
+45
+00:02:02.220 --> 00:02:04.260
+aula, é o que nós vamos conversar hoje, ok?
+
+46
+00:02:05.160 --> 00:02:08.280
+E como nós podemos proteger primeiro a linha em questão de cache?
+
+47
+00:02:08.660 --> 00:02:13.080
+Nós também temos que mitigar ali, deixar bem claro quais são os riscos que a gente tem que ganhar.
+
+48
+00:02:13.360 --> 00:02:15.740
+É o cache poisa, aquele cache envenenado.
+
+49
+00:02:16.060 --> 00:02:18.940
+E também o vazamento de dados, ou seja,
+
+50
+00:02:19.760 --> 00:02:25.920
+o tendente acessar um dado em cache de outro tenant, também pode acontecer. Então, a gente tem que
+
+51
+00:02:25.920 --> 00:02:27.800
+garantir, e eu trouxe
+
+52
+00:02:27.800 --> 00:02:29.800
+aqui as melhores estratégias para você
+
+53
+00:02:29.800 --> 00:02:31.840
+mitigar. Primeira coisa que você
+
+54
+00:02:31.840 --> 00:02:33.740
+tem que fazer é, as chaves
+
+55
+00:02:33.740 --> 00:02:36.040
+que identificam o cache tem que ser também
+
+56
+00:02:36.040 --> 00:02:37.800
+tenant aware, ela tem que ser
+
+57
+00:02:37.800 --> 00:02:40.080
+identificar que aquele cache
+
+58
+00:02:40.080 --> 00:02:41.780
+é de determinado tenant. Então, o que
+
+59
+00:02:41.780 --> 00:02:46.700
+a gente faz? Quando a gente constrói um índice, um nome do
+
+60
+00:02:46.700 --> 00:02:54.540
+noel cache, é muito comum eu colocar o tenant ali, incluir o tenant ID ali e o user data, ou seja,
+
+61
+00:02:54.680 --> 00:03:06.120
+produtos ou grupos daquele cliente. Então, eu tenho aqui, é muito importante que você coloque a identificação do tenant naquele cache.
+
+62
+00:03:06.760 --> 00:03:11.800
+Uma outra coisa que também dá para fazer é o particionamento lógico e físico,
+
+63
+00:03:12.280 --> 00:03:16.580
+também através de prefixos-chaves nos seus clusters separados.
+
+64
+00:03:17.020 --> 00:03:19.640
+Você normalmente vai trabalhar com redes clusterizadas
+
+65
+00:03:19.640 --> 00:03:22.580
+e você pode também trabalhar com o pre-particionamento de chave
+
+66
+00:03:22.580 --> 00:03:25.620
+e também trabalhar com clusters separados por tenant. Então, outras abordagens que você pode também trabalhar com o pré-construção de chave e também trabalhar com cluster separado por tenant.
+
+67
+00:03:26.220 --> 00:03:28.000
+Então, outras abordagens que você pode usar.
+
+68
+00:03:29.180 --> 00:03:30.660
+Criptografar dados sensíveis.
+
+69
+00:03:30.800 --> 00:03:32.920
+Eu já vi esse tipo de uso muito importante.
+
+70
+00:03:33.300 --> 00:03:34.780
+Vou gerar ali, por exemplo,
+
+71
+00:03:35.640 --> 00:03:37.940
+minha aplicação gera algum tipo de código
+
+72
+00:03:37.940 --> 00:03:39.600
+para poder validar ali.
+
+73
+00:03:39.980 --> 00:03:42.100
+Então, aquele código temporário,
+
+74
+00:03:42.200 --> 00:03:44.760
+aquela chave de acesso que o usuário colocou,
+
+75
+00:03:45.260 --> 00:03:47.780
+ela vai estar no cache.
+
+76
+00:03:48.240 --> 00:03:51.240
+Eu vou salvar no cache e o dado vai ser acessado dinamicamente.
+
+77
+00:03:51.760 --> 00:03:52.500
+E aí o que acontece?
+
+78
+00:03:52.920 --> 00:03:55.020
+Alguma pessoa que tiver acesso à leitura daquele cache,
+
+79
+00:03:55.100 --> 00:04:01.340
+ele pode ver aquele dado daquela senha de transação ou de acesso a um dado
+
+80
+00:04:01.340 --> 00:04:06.460
+e ela vai estar ali para o em text e a pessoa vai poder ver e poder se passar por aquele cliente, não é legal isso.
+
+81
+00:04:06.600 --> 00:04:08.520
+Então, é muito importante também que por mais
+
+82
+00:04:08.520 --> 00:04:10.500
+que você coloque em uma única ferramenta
+
+83
+00:04:10.500 --> 00:04:12.580
+como um cache de dado,
+
+84
+00:04:13.020 --> 00:04:14.220
+mas é importante também
+
+85
+00:04:14.220 --> 00:04:16.320
+que ela está criptografada esse dado sem si.
+
+86
+00:04:17.040 --> 00:04:18.240
+O TTL,
+
+87
+00:04:18.400 --> 00:04:20.380
+o Time to Live, ou seja, o tempo de vida
+
+88
+00:04:20.380 --> 00:04:22.440
+daquele cache tem que ser adequado,
+
+89
+00:04:25.340 --> 00:04:29.000
+um exemplo dessa senha né você que fornece um código de verificação código de validação daquele usuário que vai acessar minha aplicação
+
+90
+00:04:29.000 --> 00:04:36.020
+né então não vou deixar aquilo dali o TTL é terra não tem cara de um dia não olha eu vou esse até
+
+91
+00:04:36.020 --> 00:04:40.040
+ele vai aspirar em um minuto se você não conseguir acessar me pede outro que eu te mando outro código
+
+92
+00:04:40.040 --> 00:04:46.260
+né eu salvo no queijo novamente ali que fotograf e tudo bem. Isso vai minimizar a exposição àquele dado ali
+
+93
+00:04:46.260 --> 00:04:48.180
+há muito tempo vivo ali, né?
+
+94
+00:04:48.400 --> 00:04:49.740
+Para ser utilizado, tá bom?
+
+95
+00:04:50.020 --> 00:04:52.900
+E também você colocar uma invalidação segura,
+
+96
+00:04:53.020 --> 00:04:54.900
+que é limpar o cache, tá bom?
+
+97
+00:04:55.320 --> 00:04:57.420
+Ou seja, um dado foi mexido,
+
+98
+00:04:57.480 --> 00:04:58.540
+um dado foi alterado,
+
+99
+00:04:59.040 --> 00:05:01.580
+invalida aquele cache e coloca outro novo, tá bom?
+
+100
+00:05:01.980 --> 00:05:03.320
+O tenant deixou de existir,
+
+101
+00:05:10.820 --> 00:05:17.980
+o tenant o cliente coloca outro novo tá bom o cliente deixou de existir tem que fazer alguma outra coisa faz a limpeza dos cachos ali alguma coisa que seja acionável que precisa ter uma ação do teu cache é bom você colocar isso como premissa de segurança tá bom gente e vamos lá falar de
+
+102
+00:05:17.980 --> 00:05:21.960
+boas práticas para chave de queijo como seria uma chave insegura por exemplo eu tenho aqui
+
+103
+00:05:21.960 --> 00:05:25.160
+um exemplo de preferências do usuário então eu tenho a minha
+
+104
+00:05:25.160 --> 00:05:31.040
+preferência está o pode ser global se um dos três foi o id do usuário não único e distante tá você
+
+105
+00:05:31.040 --> 00:05:35.360
+você coloca ali um dois três um usuário genérico e todo mundo tem acesso à classe perfeita de usuário
+
+106
+00:05:35.360 --> 00:05:45.420
+mas ali se você coloca ali users 123 e aquele usuário ali você dá um entende ali é muito seguro, né? O ID tal, eu sei que eu consigo ligar o ID
+
+107
+00:05:45.420 --> 00:05:48.000
+ao meu banco de dados
+
+108
+00:05:48.000 --> 00:05:50.160
+transacional àquela empresa, mas
+
+109
+00:05:50.160 --> 00:05:52.140
+o cache não sabe disso. Então,
+
+110
+00:05:52.140 --> 00:05:54.040
+o que seria uma chave segura?
+
+111
+00:05:54.460 --> 00:05:55.980
+É você ter o tenant,
+
+112
+00:05:56.180 --> 00:05:58.160
+ABC, preferência do
+
+113
+00:05:58.160 --> 00:06:00.040
+usuário, ID 123. Olha como
+
+114
+00:06:00.040 --> 00:06:02.140
+ficou mais robusto a tua chave
+
+115
+00:06:02.140 --> 00:06:04.040
+ali de cache, né? Então, você já sabe
+
+116
+00:06:04.040 --> 00:06:05.980
+identificar o tenant, já sabe identificar o tente já sabe de
+
+117
+00:06:05.980 --> 00:06:10.800
+ficar usuário Qual é o contexto de negócio que tem aquela chave atende naquele aquele que já
+
+118
+00:06:10.800 --> 00:06:17.820
+tem e aí você consegue garantir mais e o que seria ainda mais seguro é você fazer uma estrutura clara
+
+119
+00:06:17.820 --> 00:06:29.180
+e granular que isso apenas ABC e o Zé tal preferências então tem a digital e usar tal grupos tem a digital e usar tal é fila de celular ou a
+
+120
+00:06:29.180 --> 00:06:34.700
+intenção do teu cacho ali tá bom gente então para cada tipo aqui eu você consegue ter uma
+
+121
+00:06:34.700 --> 00:06:40.220
+complexidade tá tendente é disso foi segura ausente implícito né se for segura e tem que
+
+122
+00:06:40.220 --> 00:06:47.500
+ser presente explícito o risco de líquido no caso de sem segura é alto seja algum usuário essa saudade
+
+123
+00:06:47.500 --> 00:06:51.520
+de outro e no caso segura bem baixo né que você conseguiu garantir ali que aquele cliente só
+
+124
+00:06:51.520 --> 00:06:57.160
+aquela empresa a complexidade você implementar um cache desse jeito aqui é muito baixa né ela
+
+125
+00:06:57.160 --> 00:07:02.380
+chega ali qualquer nome tá tudo bem e assim que você quiser implementar um teste bem mais seguro
+
+126
+00:07:02.380 --> 00:07:08.760
+ele é uma complexidade média não é nada do outro mundo também tá nada assim uau vai vai consumir horas de minha qualificação não
+
+127
+00:07:08.760 --> 00:07:14.520
+mas só tem que garantir você pode usar através de uma lib genérica ali onde você trabalhe com
+
+128
+00:07:14.520 --> 00:07:17.640
+o que está tua empresa que toda vez você vai injetar o que a gente de forma automatizada
+
+129
+00:07:17.640 --> 00:07:25.820
+precisa deixar tu deve ter colocar isso manualmente toda vez tá uma complexidade média que às vezes até transformar em baixa dependendo da estratégia que você usa na tua empresa.
+
+130
+00:07:26.040 --> 00:07:26.480
+Ok, gente?
+
+131
+00:07:27.580 --> 00:07:29.900
+E vamos falar agora de proteger nossas filas, né?
+
+132
+00:07:30.200 --> 00:07:31.480
+Um evento aconteceu ali
+
+133
+00:07:31.480 --> 00:07:34.140
+num sistema que vai precisar em outro.
+
+134
+00:07:34.520 --> 00:07:35.480
+Emiti uma venda,
+
+135
+00:07:35.940 --> 00:07:38.160
+eu tenho que ir lá no sistema de estoque e baixar,
+
+136
+00:07:38.240 --> 00:07:39.720
+né? Tô dando um exemplo. Então,
+
+137
+00:07:40.180 --> 00:07:46.840
+como é que eu vou saber que aquela venda que foi emitida é daquele tenant que o sistema de estoque tem que ler
+
+138
+00:07:46.840 --> 00:07:49.500
+e baixar os produtos e estoques daquela empresa?
+
+139
+00:07:49.900 --> 00:07:51.400
+Então, qual o risco que a gente tem que mitigar?
+
+140
+00:07:51.500 --> 00:07:55.500
+Mais uma vez, é um dado de um tenant não ser acessado por outro
+
+141
+00:07:55.500 --> 00:07:58.600
+e efetuar operações do tenant que não deveria ter.
+
+142
+00:07:59.000 --> 00:08:00.040
+E quais são as estratégias?
+
+143
+00:08:00.640 --> 00:08:02.560
+Tópicos e filas separadas por tenant.
+
+144
+00:08:05.360 --> 00:08:05.600
+Por exemplo, orders tenant A, vendors tenant A.
+
+145
+00:08:07.760 --> 00:08:08.440
+Cara, existe essa abordagem,
+
+146
+00:08:10.360 --> 00:08:10.600
+mas não é a mais utilizada.
+
+147
+00:08:13.040 --> 00:08:13.440
+Ela vai ser complexa para você, tá bom?
+
+148
+00:08:15.020 --> 00:08:15.280
+Porque você vai ter, imagine,
+
+149
+00:08:16.340 --> 00:08:16.460
+se você tiver mil tenants,
+
+150
+00:08:19.440 --> 00:08:20.000
+seria um tópico de orders para mil tenants.
+
+151
+00:08:21.260 --> 00:08:21.820
+Ou seja, mil tópicos,
+
+152
+00:08:22.720 --> 00:08:23.320
+um para cada tenant.
+
+153
+00:08:24.600 --> 00:08:26.460
+Gerenciar isso não é fácil, dar manutenção nisso não é fácil.
+
+154
+00:08:26.540 --> 00:08:30.340
+Então, o que é mais utilizado é, no payload da mensagem,
+
+155
+00:08:30.460 --> 00:08:32.300
+você normalmente faz um contrato, né?
+
+156
+00:08:33.700 --> 00:08:36.320
+E você coloca sempre o tenant ID ali, ó.
+
+157
+00:08:36.780 --> 00:08:39.540
+Esse é o método mais comum, é o método mais utilizado,
+
+158
+00:08:39.700 --> 00:08:42.640
+muito validado, muito garantido também, muito comum, tá?
+
+159
+00:08:43.100 --> 00:08:46.080
+Bem tranquilo. E a segurança da sua plataforma de mensagem
+
+160
+00:08:46.080 --> 00:08:47.880
+também tem que ocorrer. Ou seja,
+
+161
+00:08:48.360 --> 00:08:50.060
+produtores de mensagem tem que
+
+162
+00:08:50.060 --> 00:08:51.880
+mandar para tópicos com os quais ele tem
+
+163
+00:08:51.880 --> 00:08:53.740
+permissão de publicar e
+
+164
+00:08:53.740 --> 00:08:56.240
+consumidores também tem permissão
+
+165
+00:08:56.240 --> 00:08:58.180
+de consumir daquela fila
+
+166
+00:08:58.180 --> 00:08:59.940
+e aquele consumo está ligado
+
+167
+00:08:59.940 --> 00:09:02.060
+àquele tópico. Então, na tua cloud ou no teu
+
+168
+00:09:02.060 --> 00:09:11.160
+sistema de mensageiro não tem mensagem broker tem que estar isso muito granulazinho tá eu não posso simplesmente colocar ali sem
+
+169
+00:09:11.160 --> 00:09:17.460
+autorização uma mensagem no tópico de baixo de pagamento sem o texto autoridade eu posso baixar
+
+170
+00:09:17.460 --> 00:09:25.580
+um pagamento de forma errônea intencional onde eu vou criar um problema judicial com a empresa, tá bom? Criptografia de dados em transe, tá?
+
+171
+00:09:25.620 --> 00:09:33.680
+É muito importante você usar SDKs fornecidos pelo teu próprio message broker
+
+172
+00:09:33.680 --> 00:09:38.860
+ou você usar ferramentas já validadas que fornecem a você o TLS e o SSL
+
+173
+00:09:38.860 --> 00:09:40.680
+de comunicação entre essas pontas.
+
+174
+00:09:41.500 --> 00:09:45.440
+E também a segmentação de rede entre esses blocos e
+
+175
+00:09:45.440 --> 00:09:51.400
+tuas aplicações tá nós temos essas ver pesquisas as redes ali é muito bom está bem claro como é
+
+176
+00:09:51.400 --> 00:09:57.640
+que esses caras se comunicam para não vazar uma rede que não deveria tá validar também conteúdo
+
+177
+00:09:57.640 --> 00:10:01.960
+dessas mensagens lembra que nós falamos ali de validar entrada e saída de dados a mesma coisa
+
+178
+00:10:01.960 --> 00:10:05.760
+é aquele contato que eu espero é aqueles atributos que eu
+
+179
+00:10:05.760 --> 00:10:11.100
+espero eu vou fazer validação do meu atributo aquele requerido que ele não é o mim o Max é o
+
+180
+00:10:11.100 --> 00:10:16.380
+nome é um e-mail você consegue ali fazer uma série validações extremamente importante também tá bom
+
+181
+00:10:16.380 --> 00:10:23.340
+e o menos importante é login auditoria monitoramento alarmísticas para você rastrear o
+
+182
+00:10:23.340 --> 00:10:27.500
+que tá acontecendo ali entre esses eventos distribuídos
+
+183
+00:10:27.500 --> 00:10:32.840
+pelo tênis né então você consegue monitorar as chamadas cinco nos seus serviços e você também
+
+184
+00:10:32.840 --> 00:10:37.760
+consegue monitorar o que tá acontecendo assim cronamente com logo de torneio nós temos
+
+185
+00:10:37.760 --> 00:10:43.100
+ferramentas muito bacanas e robustas no mercado que nos ajudam a unir esses dados tudo numa
+
+186
+00:10:43.100 --> 00:10:46.220
+visualização única beleza pessoalleza, pessoal?
+
+187
+00:10:48.560 --> 00:10:49.080
+O que nós vimos nessa aula que é de extrema importância?
+
+188
+00:10:50.440 --> 00:10:52.580
+Mais uma vez, o tenant ID é extremamente importante.
+
+189
+00:10:52.720 --> 00:10:53.940
+Ele é o núcleo, o cara.
+
+190
+00:10:54.540 --> 00:10:55.780
+E ele é o mantra
+
+191
+00:10:55.780 --> 00:10:56.880
+para a chave de cache.
+
+192
+00:10:57.800 --> 00:11:00.460
+Tenant ID, cache, usuário e tal.
+
+193
+00:11:00.740 --> 00:11:01.980
+E também ele tem que estar
+
+194
+00:11:01.980 --> 00:11:06.280
+no payload das mensagens. Ou seja, o interessante é você colocar um contratinho,
+
+195
+00:11:06.320 --> 00:11:07.940
+né, e ali dentro a tua mensagem
+
+196
+00:11:07.940 --> 00:11:09.300
+tá ali dentro e ele tá ali, ó.
+
+197
+00:11:09.720 --> 00:11:11.860
+Tenant Edit é obrigatório já na entrada
+
+198
+00:11:11.860 --> 00:11:13.920
+do teu sistema, tá bom? E também
+
+199
+00:11:13.920 --> 00:11:16.100
+uma dica que eu posso dar é aproveite
+
+200
+00:11:16.100 --> 00:11:17.660
+os recursos de segurança nativa dessas
+
+201
+00:11:17.660 --> 00:11:19.940
+plataformas, tá? Das clouds,
+
+202
+00:11:20.020 --> 00:11:26.220
+das ferramentas que você usa de mensagem de broker que nós temos hoje. Posso dizer algumas, Kafka, RabbitMQ, ActiveMQ,
+
+203
+00:11:26.680 --> 00:11:27.720
+SNS-SQS,
+
+204
+00:11:27.900 --> 00:11:29.640
+Cloud, PubSub, temos
+
+205
+00:11:29.640 --> 00:11:31.580
+várias mensagens de brokers
+
+206
+00:11:31.580 --> 00:11:33.660
+robustas que atendem a determinadas
+
+207
+00:11:33.660 --> 00:11:36.100
+necessidades, tá? E é muito importante
+
+208
+00:11:36.100 --> 00:11:37.420
+você utilizar
+
+209
+00:11:37.420 --> 00:11:39.620
+desses recursos que já vem
+
+210
+00:11:39.620 --> 00:11:41.500
+nelas de segurança, ok, pessoal?
+
+211
+00:11:42.320 --> 00:11:45.780
+Na próxima, nós vamos falar sobre testes automatizados de isolamento, como é que
+
+212
+00:11:45.780 --> 00:11:47.900
+são técnicas que vamos garantir através de
+
+213
+00:11:47.900 --> 00:11:49.560
+testes esse isolamento de dados
+
+214
+00:11:49.560 --> 00:11:52.180
+e agradeço a você pela paciência
+
+215
+00:11:52.180 --> 00:11:53.800
+por estar mais uma aula conosco
+
+216
+00:11:53.800 --> 00:11:55.160
+e até a próxima aula.
+

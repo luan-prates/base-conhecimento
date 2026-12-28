@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:12.700
+E antes de adentrar no conteúdo, como aplicar esses conceitos de comunicação, é importante trazer à luz esses três pilares. Esses três pilares, inclusive, já citados no livro.
+
+2
+00:00:13.850 --> 00:00:37.870
+um livro chamado Software Architecture The Hard Parts, super recomendo essa leitura, vou ver se eu tenho aqui para mostrar, é este daqui, esse livro aqui, recomendo, Software Architecture The Hard Parts, obviamente ele tem um conceito desse livro é muito mais focado em sistemas distribuídos, arquitetura de sistemas distribuídos, não é o nosso foco,
+
+3
+00:00:37.870 --> 00:00:59.250
+aqui, mas os conceitos que ele traz referente a esses pilares de comunicação, pilares de desenho de arquitetura que envolve comunicação, consistência e coordenação, ele cita nesse livro e eles podem ser aplicados em conceitos de sistemas modulíticos ou monolíticos modulares.
+
+4
+00:00:59.700 --> 00:01:24.710
+E aí você tem como que as aplicações se comunicam, como que os módulos ou as aplicações, no caso do livro no ecossistema distribuído, como que elas se comunicam, o modelo de consistência e o modelo de coordenação. O primeiro pilar, vamos dizer assim, é o modelo de comunicação, como que os componentes, as aplicações, os serviços se comunicam, de forma síncrona ou assíncrona.
+
+5
+00:01:24.710 --> 00:01:31.930
+Forma sincronar. Exemplos, uma requisição para uma API. O HTTP GET, por exemplo, POST.
+
+6
+00:01:32.730 --> 00:01:59.460
+ou a interação com o banco de dados através de um comando de insert, de update, delete, por exemplo. E nós temos um modelo de comunicação assíncrona, que pode ser através de uma fila, de um tópico. E quando eu falo de filas, vou mostrar exemplos aqui, mas não necessariamente precisam ser filas físicas, por exemplo, um RabbitMQ, IBM MQ, SQS da AWS,
+
+7
+00:01:59.460 --> 00:02:23.910
+Aqui pode ser filas virtuais mesmo, uma estrutura de dados em memória que trabalha com o conceito de fila, com o conceito de pilha, por exemplo, poderia ser assim. O modelo de consistência, por sua vez, ele é importantíssimo. E aqui, quando falamos de escolhas arquiteturais 3DOffice, é importante ter isso em mente. Qual que é o modelo de consistência?
+
+8
+00:02:24.180 --> 00:02:30.070
+O modelo de consistência atômico é o que você encontra na maioria das soluções de storage de bancos de dados, por exemplo.
+
+9
+00:02:31.210 --> 00:02:59.950
+O conceito de atomicidade, de forma bem resumida, bem simplificada, embarca o conceito de tudo ou nada. Você vai fazer um processo transacional que envolve várias etapas, você envolve manipulação de vários objetos, de vários dados ao mesmo tempo, e se uma alteração falhar, todas aquelas alterações são revertidas. Então, tudo ou nada. Ou todas as alterações são refletidas ou nenhuma delas são refletidas.
+
+10
+00:03:00.630 --> 00:03:21.160
+E o modelo de consistência eventual, ele já tem um propósito diferente. O conceito do consistência eventual significa que, eventualmente, aquela alteração irá ser refletida na base de dados, por exemplo. Isso implica que isso não vai acontecer imediatamente.
+
+11
+00:03:21.640 --> 00:03:47.150
+Ou seja, se você fez uma alteração em algum dado, se você alterou algum dado no banco de dados referente a algum pedido, alguma compra, a partir do momento que você faz a primeira consulta, pode ser que aquele dado não esteja atualizado. E aí você precisa esperar algum tempo para que aquela informação seja atualizada. É importante ter isso em mente porque modelos de arquitetura atômicas
+
+12
+00:03:48.000 --> 00:04:05.190
+elas garantem a consistência altíssima do seu dado, só que há um sacrifício de você ter uma escalabilidade menor. Ou seja, garantir a consistência do dado implica em dedicar recursos computacionais para aquilo,
+
+13
+00:04:06.120 --> 00:04:32.900
+Logo, você perde capacidade de performance, por exemplo. Você tem bancos de dados, soluções de armazenamento muito sofisticadas, muito boas. Mas se você estiver falando de grande quantidade massiva de dados, petabytes de dados, por exemplo, há uma volumetria transnacional altíssima de milhões ou bilhões de acessos simultâneos, o modelo de consistência atômica pode degradar a performance esperada.
+
+14
+00:04:33.410 --> 00:04:58.530
+Logo, o modelo de consistência eventual promove uma escalabilidade arquitetural, promove um uso mais apropriado de recursos, logo você consegue ganhar em escalabilidade. Há o sacrifício de não garantir consistência alta do dado, consistência forte do dado. E, por fim, você tem o modelo de coordenação, que seria coreografado e orquestrado.
+
+15
+00:04:59.020 --> 00:05:18.290
+No orquestrado você tem uma peça centralizadora, uma peça central que garante a consistência de todos os componentes envolvidos. No exemplo do e-commerce você tem o controle de estoque, o time de compras,
+
+16
+00:05:18.970 --> 00:05:45.630
+que vai atualizar o inventário, você tem a parte de pagamentos para processar o faturamento do pedido do cliente. Todos esses componentes precisam, de alguma forma, se comunicar e fazer o seu papel. E no modelo orquestrado, você teria um componente centralizado, garantindo que todos esses itens sejam feitos de forma ordenada, de forma consistente.
+
+17
+00:05:45.920 --> 00:06:02.960
+Ou seja, pede a centralizadora, vai lá no faturamento, solicita um processamento de pagamento, aguarda o processamento daquele pagamento, recebe o retorno de volta.
+
+18
+00:06:02.960 --> 00:06:25.690
+Se deu tudo certo, ele vai para o próximo passo, notifica o controle de estoque, atualiza o estoque, ele vai para o processo de espera e retorno, depois ele vai para a etapa de transporte, embarca e mercadoria, por exemplo, e assim por diante. No modelo coreografado, ele é diferente porque você não tem um componente central.
+
+19
+00:06:26.840 --> 00:06:52.460
+você tem peças que se comunicam e fazem o seu papel de acordo com o escopo que foi definido. No exemplo que nós temos, você solicita o pagamento, aquele pagamento enviado por alguma notificação, ele manda uma notificação, dali tem um componente que reage àquela notificação, aquele evento de pagamento com sucesso,
+
+20
+00:06:52.460 --> 00:07:16.500
+E aí você pode, de forma coreografada, já estimular, por exemplo, os componentes de controle de estoque para fazer o reabastecimento do estoque e o processo de embarque da mercadoria. Esses componentes não são orquestrados por uma peça central. Pelo contrário, eles recebem o estímulo, eles seguem a sua vida.
+
+21
+00:07:18.020 --> 00:07:45.490
+Há debates sobre qual a melhor arquitetura, mas o modelo coreografado é importante, é interessante em arquitetura simples. Mas quando você tem dezenas de etapas na sua jornada, para garantir a consistência, quando a gente fala de consistência, que garante a consistência de todos esses componentes, pode ser um processo muito árduo fazer de forma coreografada.
+
+22
+00:07:46.690 --> 00:08:15.970
+Por outro lado, arquiteturas coreografadas, elas podem contar com um barramento de comunicação. Arquiteturas mais modernas, chamadas de event-driven architectures, EDAs, você tem, geralmente, um barramento de comunicação comum, seja assíncrono através de um API Gateway, seja assíncrono através de um Kafka, por exemplo, onde você tem vários tópicos. Você tem um contexto de event subscriber, de publish subscriber, publish sub,
+
+23
+00:08:16.630 --> 00:08:40.420
+E todos os componentes interessados em determinados estímulos escutam, ficam ouvindo estímulos através de um tópico. E aí, por exemplo, tópico de pagamento, ele poderia notificar vários componentes interessados nesse processamento. O estoque, o de compras, por exemplo.
+
+24
+00:08:40.840 --> 00:08:58.560
+o componente vai fazer o embarque da mercadoria, ou seja, esse barramento de comunicação síncrona pode tornar a sua arquitetura menos complexa, pode facilitar esse processo. Se você não tiver esse barramento, a implementação de uma arquitetura coreografada pode ser desafiadora.
+

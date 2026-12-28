@@ -1,0 +1,626 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:04.700
+Olá pessoal, seja bem-vindo à quarta aula do segundo módulo.
+
+2
+00:00:05.220 --> 00:00:08.720
+Nessa aula vamos falar sobre Share Database Isolated Schema,
+
+3
+00:00:09.060 --> 00:00:12.600
+que é o primeiro passo para o Multitenant ser eficiente.
+
+4
+00:00:12.960 --> 00:00:14.340
+Ok? Vamos lá então.
+
+5
+00:00:15.400 --> 00:00:17.680
+O que é o Share Database Isolated Schema?
+
+6
+00:00:17.860 --> 00:00:21.840
+Traduzindo, é o banco de dados compartilhado e o esquema isolado.
+
+7
+00:00:22.120 --> 00:00:25.940
+Então, todos os tenants compartilham o mesmo servidor de banco
+
+8
+00:00:25.940 --> 00:00:32.900
+de dados e a mesma instância do banco de dados. Cada tenant possui o seu próprio conjunto de
+
+9
+00:00:32.900 --> 00:00:38.000
+esquemas ou tabelas distintas. Vamos voltar a nossa analogia do prédio de apartamentos.
+
+10
+00:00:38.000 --> 00:00:49.180
+Imagina o seguinte, o prédio representa o servidor de banco de dados. A entrada da água e energia da concessionária
+
+11
+00:00:49.180 --> 00:00:52.900
+representa a instância do banco de dados.
+
+12
+00:00:53.480 --> 00:00:57.020
+E cada caixa d'água ali representa um esquema, por exemplo,
+
+13
+00:00:57.640 --> 00:00:58.980
+de um apartamento.
+
+14
+00:00:59.340 --> 00:01:01.300
+Então, a caixa d'água do apartamento 1
+
+15
+00:01:01.300 --> 00:01:03.200
+é diferente da caixa d'água do apartamento 2.
+
+16
+00:01:03.200 --> 00:01:06.520
+Então, cada um ali bebe da sua água separadamente.
+
+17
+00:01:06.680 --> 00:01:09.640
+Se um usa mais, vai usar ali, no outro usa menos.
+
+18
+00:01:09.740 --> 00:01:14.020
+Está tudo separadinho, está tudo isoladinho, tudo mais organizadinho, ok?
+
+19
+00:01:15.980 --> 00:01:20.360
+Quais são as características-chave de trabalhar com esse tipo de moto, modelo?
+
+20
+00:01:25.880 --> 00:01:26.920
+O servidor de banco de dados é compartilhado, ou seja, um único servidor, todo mundo está ali dentro dele.
+
+21
+00:01:27.700 --> 00:01:29.800
+O isolamento é feito logicamente, através
+
+22
+00:01:29.800 --> 00:01:31.920
+de esquema ou tabela. Como assim?
+
+23
+00:01:32.240 --> 00:01:33.900
+Eu vou ter um esquema tenant A
+
+24
+00:01:33.900 --> 00:01:35.660
+esquema, tenant B esquema, ou
+
+25
+00:01:35.660 --> 00:01:36.940
+eu vou ter o
+
+26
+00:01:36.940 --> 00:01:40.260
+tenant A users,
+
+27
+00:01:40.420 --> 00:01:42.300
+que é a tabela, ou tenant B users,
+
+28
+00:01:42.460 --> 00:01:43.640
+que é a tabela de usuários
+
+29
+00:01:43.640 --> 00:01:44.860
+do tenant B.
+
+30
+00:01:46.260 --> 00:01:48.220
+A aplicação é compartilhada,
+
+31
+00:01:48.300 --> 00:01:50.120
+ou seja, você não precisa instalar a sua aplicação
+
+32
+00:01:50.120 --> 00:01:51.440
+em vários clientes.
+
+33
+00:01:51.920 --> 00:01:53.200
+Você tem uma única aplicação
+
+34
+00:01:53.200 --> 00:01:55.080
+que faz acesso a esse banco de dados
+
+35
+00:01:55.080 --> 00:01:57.100
+e ele consegue separar certinho
+
+36
+00:01:57.100 --> 00:01:58.580
+através de quem fez a requisição
+
+37
+00:01:58.580 --> 00:02:01.880
+para qual esquema ele vai fazer a consulta
+
+38
+00:02:01.880 --> 00:02:02.800
+ou o statement ali.
+
+39
+00:02:04.240 --> 00:02:07.200
+O balançamento de custo é isolamento.
+
+40
+00:02:07.340 --> 00:02:09.040
+Isso é um compromisso estratégico.
+
+41
+00:02:09.180 --> 00:02:11.760
+Eu tenho que saber balancear esse custo, tá bom?
+
+42
+00:02:12.140 --> 00:02:14.000
+Eu tenho que saber isolar bem esses dados.
+
+43
+00:02:14.000 --> 00:02:16.720
+Então, é uma característica chave de você trabalhar já
+
+44
+00:02:16.720 --> 00:02:18.960
+com esse tipo de metodologia.
+
+45
+00:02:19.840 --> 00:02:22.440
+E quais são as vantagens de trabalhar no Shared Database
+
+46
+00:02:22.440 --> 00:02:23.160
+e isolamento de esquema?
+
+47
+00:02:23.920 --> 00:02:25.520
+A melhor utilização de recursos.
+
+48
+00:02:26.460 --> 00:02:27.700
+Com certeza, comparado com o
+
+49
+00:02:27.700 --> 00:02:29.840
+SegoTenant, você vai ver ali que
+
+50
+00:02:29.840 --> 00:02:31.880
+em vez de você instalar mil
+
+51
+00:02:31.880 --> 00:02:33.720
+bancos de dados para mil clientes,
+
+52
+00:02:34.100 --> 00:02:35.740
+você vai ter um banco de dados
+
+53
+00:02:35.740 --> 00:02:37.540
+e mil clientes. Entendeu?
+
+54
+00:02:37.960 --> 00:02:39.920
+Então, com certeza, esse custo seu
+
+55
+00:02:39.920 --> 00:02:41.440
+vai descer drasticamente.
+
+56
+00:02:42.840 --> 00:02:46.060
+O nível de isolamento é muito bacana.
+
+57
+00:02:46.580 --> 00:02:48.000
+Ele é mais robusto do que
+
+58
+00:02:48.000 --> 00:02:50.060
+o shared schema, que é o tradicional que nós vamos
+
+59
+00:02:50.060 --> 00:02:51.100
+ver nas próximas aulas.
+
+60
+00:02:51.940 --> 00:02:53.980
+Então, eu tenho ali um schema que vai ter
+
+61
+00:02:53.980 --> 00:02:55.920
+os dados daquele cliente, com certeza ele não vai
+
+62
+00:02:55.920 --> 00:02:58.040
+estar misturado nas tabelas do outro schema
+
+63
+00:02:58.040 --> 00:02:59.920
+do outro cliente. Então, é um bom
+
+64
+00:02:59.920 --> 00:03:01.680
+isolamento ali, bem bacana.
+
+65
+00:03:02.900 --> 00:03:06.240
+A gestão de banco de dados ela é simplificada. Os backups
+
+66
+00:03:06.240 --> 00:03:08.120
+e upgrades são centralizados, ou seja,
+
+67
+00:03:08.200 --> 00:03:10.420
+eu vou fazer o backup do tenant tal, vou fazer o upgrade
+
+68
+00:03:10.420 --> 00:03:12.400
+do tenant tal. Então você consegue achar
+
+69
+00:03:12.400 --> 00:03:14.420
+facilmente ali o cliente
+
+70
+00:03:14.420 --> 00:03:15.680
+que está relacionado à tua operação.
+
+71
+00:03:17.720 --> 00:03:18.340
+Você também
+
+72
+00:03:18.340 --> 00:03:20.440
+tem a flexibilidade
+
+73
+00:03:20.440 --> 00:03:22.280
+de customizar por tenant.
+
+74
+00:03:22.480 --> 00:03:25.800
+Um exemplo, o tenant tal está querendo instalar uma extensão
+
+75
+00:03:25.800 --> 00:03:28.100
+que ele está fazendo uma melhoria no software.
+
+76
+00:03:28.800 --> 00:03:30.540
+Uma extensão do UED, por exemplo.
+
+77
+00:03:31.060 --> 00:03:33.340
+E aí o tenant B não precisa.
+
+78
+00:03:33.680 --> 00:03:35.840
+Então você vai lá, coloca no tenant que requisitou,
+
+79
+00:03:35.960 --> 00:03:37.880
+não impacta os outros e está tudo certo.
+
+80
+00:03:38.020 --> 00:03:38.740
+Todo mundo vive feliz.
+
+81
+00:03:39.300 --> 00:03:39.500
+Ok?
+
+82
+00:03:40.320 --> 00:03:41.680
+Vamos falar agora das desvantagens.
+
+83
+00:03:41.780 --> 00:03:42.540
+O outro lado da moeda.
+
+84
+00:03:46.000 --> 00:03:48.280
+A complexidade de gerenciamento desses esquemas aumenta drasticamente também.
+
+85
+00:03:48.960 --> 00:03:51.380
+Você tem mil clientes, mil esquemas.
+
+86
+00:03:51.620 --> 00:03:55.140
+Você tem 10 mil clientes, 10 mil esquemas para dar manutenção.
+
+87
+00:03:55.760 --> 00:03:57.440
+Conforme a tua empresa vai crescendo,
+
+88
+00:03:58.060 --> 00:03:59.680
+o número de esquemas vai crescendo também
+
+89
+00:03:59.680 --> 00:04:02.260
+e isso aumenta o teu trabalho ali,
+
+90
+00:04:02.340 --> 00:04:03.920
+da tua equipe de dar manutenção nisso.
+
+91
+00:04:06.100 --> 00:04:08.020
+Com certeza vai ter o vizinho barulhento, é um único
+
+92
+00:04:08.020 --> 00:04:10.200
+banco de dados. CPU, memória
+
+93
+00:04:10.200 --> 00:04:12.180
+e IOPS do banco é destinada
+
+94
+00:04:12.180 --> 00:04:14.140
+para todos os seus clientes, independente da forma
+
+95
+00:04:14.140 --> 00:04:16.080
+que você está organizando os dados
+
+96
+00:04:16.080 --> 00:04:17.920
+dentro. Aquele cliente
+
+97
+00:04:17.920 --> 00:04:19.600
+que usa mais o teu banco de dados
+
+98
+00:04:19.600 --> 00:04:22.360
+vai consumir
+
+99
+00:04:22.360 --> 00:04:24.060
+mais recursos perante aquele que
+
+100
+00:04:24.060 --> 00:04:25.340
+usa menos, e aquele que usa menos
+
+101
+00:04:25.340 --> 00:04:27.480
+e esse que usa menos vai ser impactado, logicamente.
+
+102
+00:04:28.880 --> 00:04:31.700
+As atualizações desses esquemas são mais complexas.
+
+103
+00:04:32.060 --> 00:04:34.900
+Imagine você ter que rodar migrations em mil bases,
+
+104
+00:04:35.020 --> 00:04:37.300
+em 10 mil bases dessas, 10 mil esquemas.
+
+105
+00:04:38.420 --> 00:04:40.820
+Então, é mais complexo, é mais trabalhoso
+
+106
+00:04:40.820 --> 00:04:43.180
+do que você ter um único esquema e atualizar ali,
+
+107
+00:04:43.280 --> 00:04:44.580
+todos os clientes estão impactados.
+
+108
+00:04:44.580 --> 00:04:45.860
+E a escalabilidade horizontal é limitada. é mais trabalhoso do que você ter um único esquema e atualizou ali, todos os clientes estão impactados.
+
+109
+00:04:48.140 --> 00:04:48.420
+E a escalabilidade horizontal é limitada.
+
+110
+00:04:48.580 --> 00:04:49.080
+Ok.
+
+111
+00:04:51.480 --> 00:04:51.580
+Tipo, você fazer uma operação de shared, por exemplo,
+
+112
+00:04:55.120 --> 00:04:55.500
+onde você vai separar logicamente ali os dados de clientes, tá?
+
+113
+00:04:56.020 --> 00:04:56.760
+Os tenants.
+
+114
+00:04:59.120 --> 00:05:02.180
+É complexa quando você trabalha com esquema. Quando é uma única tabela ali, um único esquema é muito mais fácil, tá?
+
+115
+00:05:04.520 --> 00:05:05.900
+Beleza, dados. Formas de vantagem,
+
+116
+00:05:05.980 --> 00:05:07.860
+formas de desvantagem. E quando é que eu vou escolher o
+
+117
+00:05:07.860 --> 00:05:10.180
+Shared Database realmente? E esse Isolated Schema?
+
+118
+00:05:11.180 --> 00:05:12.120
+Quando você tiver
+
+119
+00:05:12.120 --> 00:05:13.840
+um volume moderado de tenants.
+
+120
+00:05:14.860 --> 00:05:16.120
+Centenas, um pouco de
+
+121
+00:05:16.120 --> 00:05:18.120
+milhares. Dez mil, cem mil
+
+122
+00:05:18.120 --> 00:05:20.160
+clientes. É insanidade já você
+
+123
+00:05:20.160 --> 00:05:25.660
+ter esse tipo de modo. Imagina você atualizar 10 mil bases de dados. É coisa de muita coisa, tá?
+
+124
+00:05:27.220 --> 00:05:28.480
+Requisitos de isolamento de dados
+
+125
+00:05:28.480 --> 00:05:30.220
+são moderados a altos, tá?
+
+126
+00:05:30.500 --> 00:05:31.980
+É exigência do cliente,
+
+127
+00:05:32.080 --> 00:05:33.860
+o teu cenário, o teu SAS ali.
+
+128
+00:05:34.200 --> 00:05:36.040
+Ele precisa que realmente o seu cliente,
+
+129
+00:05:36.160 --> 00:05:37.820
+tipo, eu tenho um SAS em nuvem
+
+130
+00:05:37.820 --> 00:05:39.260
+que é para posto de saúde.
+
+131
+00:05:39.840 --> 00:05:45.700
+Então, cara, faz sentido você ter cada posto de saúde ali do teu cliente sem um esquema separado, ok?
+
+132
+00:05:46.520 --> 00:05:49.160
+A migração de single tenant para multi-tenant
+
+133
+00:05:49.160 --> 00:05:53.380
+é mais fácil você sair do mundo single para o mundo multi
+
+134
+00:05:53.380 --> 00:05:55.660
+se você já partir para o isolante de esquema.
+
+135
+00:05:55.760 --> 00:05:56.040
+Por quê?
+
+136
+00:05:56.400 --> 00:06:00.720
+Você copia, faz o dump da base lá no servidor lá do cliente,
+
+137
+00:06:00.760 --> 00:06:04.120
+lá local, e vai aqui e instala no esquema separado.
+
+138
+00:06:04.480 --> 00:06:05.020
+Bom, já foi.
+
+139
+00:06:05.340 --> 00:06:07.660
+Não precisa fazer a mesclagem das tabelas
+
+140
+00:06:07.660 --> 00:06:09.240
+que tem outros talents.
+
+141
+00:06:09.540 --> 00:06:09.780
+Ok?
+
+142
+00:06:10.960 --> 00:06:13.620
+Importou lá, exportou lá, importou aqui.
+
+143
+00:06:13.960 --> 00:06:14.560
+Todo mundo feliz.
+
+144
+00:06:16.000 --> 00:06:16.920
+Resumindo, Dantos.
+
+145
+00:06:17.720 --> 00:06:17.860
+Tá?
+
+146
+00:06:18.640 --> 00:06:21.040
+Equilíbrio eficaz entre isolamento e eficiência.
+
+147
+00:06:21.360 --> 00:06:21.680
+Tá bom?
+
+148
+00:06:21.680 --> 00:06:25.140
+Um desafio de trabalhar com este modo é
+
+149
+00:06:25.140 --> 00:06:28.300
+gerenciar e escalar, ok?
+
+150
+00:06:28.820 --> 00:06:31.400
+Como nem tudo na vida tem seus pós e contas,
+
+151
+00:06:31.600 --> 00:06:34.620
+existem ali essas vantagens e desvantagens de trabalhar com esse modelo, tá bom?
+
+152
+00:06:35.200 --> 00:06:36.480
+É um ótimo modelo para começar,
+
+153
+00:06:37.040 --> 00:06:39.820
+mas a longo prazo ele começa a te dar dor de cabeça, ok?
+
+154
+00:06:40.440 --> 00:06:42.560
+Na próxima aula vamos ver um exemplo prático
+
+155
+00:06:42.560 --> 00:06:48.480
+para fortalecer esse conhecimento e você entender melhor quando e quando não usar esse tipo de modelo.
+
+156
+00:06:48.720 --> 00:06:51.600
+Ok? Obrigado e te vejo na próxima aula.
+

@@ -1,0 +1,1054 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.300
+Olá, pessoal. Seja bem-vindo à nossa aula 3.5.
+
+2
+00:00:03.360 --> 00:00:05.440
+Nessa aula, nós vamos falar de um tema muito legal,
+
+3
+00:00:05.940 --> 00:00:08.020
+como é que a gente vai otimizar o nosso banco,
+
+4
+00:00:08.100 --> 00:00:10.140
+como é que a gente vai colocar um turbo nele lá
+
+5
+00:00:10.140 --> 00:00:14.040
+e ele vai conseguir extrair o máximo ali
+
+6
+00:00:14.040 --> 00:00:15.880
+de coisas para o nosso cliente.
+
+7
+00:00:16.020 --> 00:00:17.600
+Então, que temas são esses?
+
+8
+00:00:17.660 --> 00:00:18.900
+Nós vamos falar de indexação,
+
+9
+00:00:19.360 --> 00:00:21.560
+particionamento e a performance do teu banco.
+
+10
+00:00:22.000 --> 00:00:26.960
+Com certeza, isso vai ser um fator muito legal e isso vai agregar muito ao teu software.
+
+11
+00:00:27.160 --> 00:00:28.160
+Ok? Vamos lá.
+
+12
+00:00:29.180 --> 00:00:30.700
+Então, por que é tão importante dexar?
+
+13
+00:00:30.760 --> 00:00:31.620
+Vamos deixar isso claro.
+
+14
+00:00:31.760 --> 00:00:34.640
+Primeira coisa é a velocidade na recuperação de dados.
+
+15
+00:00:35.100 --> 00:00:36.400
+Ninguém quer usar um sistema
+
+16
+00:00:36.400 --> 00:00:38.480
+onde você vai clicar e demorar 10 segundos
+
+17
+00:00:38.480 --> 00:00:39.520
+para trazer um dado, né?
+
+18
+00:00:39.940 --> 00:00:42.380
+Com certeza ali o teu Apedex vai cair, tá bom?
+
+19
+00:00:46.280 --> 00:00:46.420
+E aí a experiência do cliente, poxa, eu clico aqui, eu fico esperando,
+
+20
+00:00:49.100 --> 00:00:49.660
+posso largar o notebook, o celular,
+
+21
+00:00:51.620 --> 00:00:51.660
+e eu vou esperar o dado chegar até a hora.
+
+22
+00:00:52.760 --> 00:00:53.220
+É horrível isso pra gente, né?
+
+23
+00:00:55.500 --> 00:00:55.680
+E qual é o desafio maior em trabalhar com essa realidade?
+
+24
+00:00:57.820 --> 00:00:59.860
+As consultas lentas em tabelas grandes, né? No momento que nossa empresa começa a crescer,
+
+25
+00:00:59.960 --> 00:01:00.980
+começa a ter muito tenant,
+
+26
+00:01:05.580 --> 00:01:11.460
+automatic você começa a ter muito tênis automaticamente nossa quantidade de dados vai aumentar tá uma coisa de ter mil tênis tá que já é muita coisa outra coisa até 100 mil tênis 1 milhão de tênis
+
+27
+00:01:11.460 --> 00:01:17.160
+tá com certeza você vai ter que usar uma das estratégias das táticas que nós vamos falar aqui
+
+28
+00:01:17.160 --> 00:01:23.760
+hoje ok e qual é a coisa que você tem que ter na tua mente é o drive inicial é localizar os dados
+
+29
+00:01:23.760 --> 00:01:25.880
+daquele tenda de forma rápida, dependendo de onde esteja no teu
+
+30
+00:01:25.880 --> 00:01:26.520
+banco de dados.
+
+31
+00:01:27.860 --> 00:01:29.900
+Qual é o mindset que a gente tem que ter? Velocidade
+
+32
+00:01:29.900 --> 00:01:32.260
+na recuperação dos dados. Clicou, está ali.
+
+33
+00:01:32.900 --> 00:01:34.400
+E localizar
+
+34
+00:01:34.400 --> 00:01:35.420
+isso de uma forma fácil.
+
+35
+00:01:36.060 --> 00:01:37.780
+Tendo essas premissas, vamos seguir.
+
+36
+00:01:39.280 --> 00:01:40.200
+Vamos lá. A primeira coisa
+
+37
+00:01:40.200 --> 00:01:52.180
+que a gente tem que olhar é os tipos de índices e o tenente é de que relação esses carinhas tem né Qual é a regra de ouro tem gente é de ele sempre tem que ser a primeira coluna do seu índice
+
+38
+00:01:52.180 --> 00:01:57.740
+tá bom mas a gente já falou de índice no passado eu falo disso agora mas me dá um conceito ali
+
+39
+00:01:57.740 --> 00:02:05.580
+do que é isso imagine o seguinte eu tenho uma uma arquivo né aqueles arquivos antigos lá de metal.
+
+40
+00:02:06.060 --> 00:02:08.400
+E aí tem várias gavetas, várias pastas, vários documentos.
+
+41
+00:02:08.720 --> 00:02:12.500
+Imagine se você tem um documento ali na frente do teu arquivo
+
+42
+00:02:12.500 --> 00:02:18.960
+onde diz que os dados do cliente Dantas estão na gaveta 2, na pasta 4.
+
+43
+00:02:19.560 --> 00:02:23.040
+Olha como vai ser muito mais rápido do que você sair abrindo gaveta por gaveta
+
+44
+00:02:23.040 --> 00:02:26.020
+e procurando a pasta do cliente Dantas.
+
+45
+00:02:26.360 --> 00:02:28.000
+Não é muito legal? Então o índice seria
+
+46
+00:02:28.000 --> 00:02:30.120
+isso. Ele seria ali uma estrutura de dados
+
+47
+00:02:30.120 --> 00:02:32.060
+onde ele consegue localizar
+
+48
+00:02:32.060 --> 00:02:34.080
+ali de forma muito rápida onde estão os dados daquele
+
+49
+00:02:34.080 --> 00:02:36.080
+tenant. Então por isso é muito
+
+50
+00:02:36.080 --> 00:02:38.100
+importante que o tenant esteja na frente.
+
+51
+00:02:38.800 --> 00:02:39.920
+O tenant ali esteja
+
+52
+00:02:39.920 --> 00:02:42.040
+o primeiro dado que vai ter no teu índice ali.
+
+53
+00:02:46.200 --> 00:02:46.260
+Então, Dantos, como nós vamos fazer isso? Nós vamos criar índices compostos.
+
+54
+00:02:47.980 --> 00:02:49.940
+Vamos dar um exemplo. Eu tenho ali um endpoint que vai buscar os dados
+
+55
+00:02:49.940 --> 00:02:51.380
+de um cliente pelo nome.
+
+56
+00:02:51.900 --> 00:02:53.820
+Vai ter ali um find by name,
+
+57
+00:02:54.120 --> 00:02:56.020
+os dados do cliente e do seu cliente.
+
+58
+00:02:56.840 --> 00:02:58.180
+Você tem um site de vendas,
+
+59
+00:02:58.640 --> 00:03:00.080
+então o teu cliente ali,
+
+60
+00:03:00.120 --> 00:03:05.980
+o teu tenant vai ter os clientes dele lá que ele fez as vendas, né? Então vai ter um endpoint lá, find my name, onde ele vai ali botar
+
+61
+00:03:05.980 --> 00:03:07.620
+o nome, Rafa,
+
+62
+00:03:08.300 --> 00:03:10.040
+e aí ele vai consultar todo mundo
+
+63
+00:03:10.040 --> 00:03:11.240
+que é Rafa e vai mostrar ali.
+
+64
+00:03:11.740 --> 00:03:13.720
+Imagine se ele fosse somente ter
+
+65
+00:03:13.720 --> 00:03:15.480
+na sua tabela lá, você colocasse uma
+
+66
+00:03:15.480 --> 00:03:17.740
+unique key, né? Ou índice somente
+
+67
+00:03:17.740 --> 00:03:19.720
+pelo nome, o que ia acontecer? Ele ia
+
+68
+00:03:19.720 --> 00:03:21.680
+buscar primeiro em todo mundo,
+
+69
+00:03:26.480 --> 00:03:31.220
+colocar primeiro em todo mundo né que tinha Rafa ali para depois encontrar o teu temente ia ser horrível a performance disso ele não ia usar o teu índice praticamente ele ia fazer um ciclo esse
+
+70
+00:03:31.220 --> 00:03:38.300
+escândalo teu banco todo tá bom já fazer um talvez um futebol escando tá aí eu não sei como é que
+
+71
+00:03:38.300 --> 00:03:43.640
+essa operação interna teu banco com o banco você tá usando Ok é quando o momento que você tem um
+
+72
+00:03:43.640 --> 00:03:46.220
+índice composto e onde você coloca ali o tenant ID
+
+73
+00:03:46.220 --> 00:03:48.280
+na frente e logo na sequência o nome,
+
+74
+00:03:48.960 --> 00:03:49.980
+cara, você vai
+
+75
+00:03:49.980 --> 00:03:51.680
+formar uma unicidade, ou seja,
+
+76
+00:03:52.220 --> 00:03:53.960
+aquela pesquisa vai ser muito
+
+77
+00:03:53.960 --> 00:03:56.080
+mais performática. Eu já trouxe filtrado
+
+78
+00:03:56.080 --> 00:03:58.000
+ali o tenant ID, ou seja, já tenho os dados daquele
+
+79
+00:03:58.000 --> 00:03:59.960
+tenant e agora eu vou buscar todo mundo
+
+80
+00:03:59.960 --> 00:04:01.380
+que é Rafa para o tenant tal.
+
+81
+00:04:05.800 --> 00:04:07.140
+Então vai ser muito mais rápido, vai ser otimizado assim de uma forma monstruosa, tá bom?
+
+82
+00:04:07.860 --> 00:04:10.140
+Índices também para chaves estrangeiras, tá? Isso vai otimizar
+
+83
+00:04:10.140 --> 00:04:11.680
+na hora que o teu select for grandão
+
+84
+00:04:11.680 --> 00:04:14.040
+e tiver muitos joins lá dentro, então você consegue
+
+85
+00:04:14.040 --> 00:04:16.020
+criar índices para esses joins, tá bom?
+
+86
+00:04:16.560 --> 00:04:17.220
+E também
+
+87
+00:04:17.220 --> 00:04:20.000
+existe um carinha chamado índices
+
+88
+00:04:20.000 --> 00:04:22.240
+parciais, que você consegue
+
+89
+00:04:22.240 --> 00:04:26.040
+otimizar certos subconjuntos de dados
+
+90
+00:04:26.040 --> 00:04:27.920
+do teu software. Só que esse carinha tem uma
+
+91
+00:04:27.920 --> 00:04:29.800
+pegadinha, tá bom? Que é o quê?
+
+92
+00:04:30.280 --> 00:04:32.160
+A consulta que é
+
+93
+00:04:32.160 --> 00:04:34.300
+feita tem que ser feita exatamente
+
+94
+00:04:34.300 --> 00:04:36.460
+como aquele índice está descrito,
+
+95
+00:04:36.560 --> 00:04:38.060
+tá bom? Você não consegue fazer
+
+96
+00:04:38.060 --> 00:04:40.300
+uma consulta parcial naquele índice
+
+97
+00:04:40.300 --> 00:04:42.040
+e isso pode ser um problema
+
+98
+00:04:42.040 --> 00:04:45.880
+pra você, tá bom? Se você tiver uma um endpoint alguma forma de
+
+99
+00:04:45.880 --> 00:04:50.200
+consultar ali e traga muitos dados que seja diferente aquele índice com certeza não vai
+
+100
+00:04:50.200 --> 00:04:56.320
+ser usado tá bom eu tô aqui exemplo está esses compostos ou seja tem um índice onde eu vou
+
+101
+00:04:56.320 --> 00:05:01.720
+trazer o status né do produto mas olha observe aqui o tendente editar na frente depois eu vou
+
+102
+00:05:01.720 --> 00:05:05.100
+trazer os status e também eu tenho outro aqui, que é o Unique Index,
+
+103
+00:05:05.280 --> 00:05:06.540
+que é um outro tipo de índice.
+
+104
+00:05:07.120 --> 00:05:10.400
+Eu tenho ali o Tenant Added e o Name, isso é muito legal também.
+
+105
+00:05:10.800 --> 00:05:12.820
+E aquele índice espacial que eu comentei.
+
+106
+00:05:13.660 --> 00:05:16.780
+Então você pode ter um cenário onde a maioria dos consultas é para o status ativo,
+
+107
+00:05:17.200 --> 00:05:20.700
+e você quer um índice menor e mais eficiente para essas consultas específicas.
+
+108
+00:05:25.520 --> 00:05:25.940
+Opa, legal. Eu vou criar um índice ali para todos os status que é igual a ativo.
+
+109
+00:05:28.000 --> 00:05:29.860
+Na hora que eu consultar, eu quero todos os ativos desse template. Ele vai ter ali
+
+110
+00:05:29.860 --> 00:05:32.240
+um resumo bonitinho, essas estruturalidades
+
+111
+00:05:32.240 --> 00:05:33.960
+vai te trazer de uma forma muito
+
+112
+00:05:33.960 --> 00:05:35.980
+rápida, independente se você tem um tera,
+
+113
+00:05:36.060 --> 00:05:37.420
+dois terabytes de tabela.
+
+114
+00:05:37.920 --> 00:05:39.920
+Vai estar naquele índicezinho ali, vai ser muito show.
+
+115
+00:05:40.280 --> 00:05:40.680
+Beleza?
+
+116
+00:05:47.440 --> 00:05:54.040
+E aí beleza e aí dá desconto a intercitação não é o suficiente que que mais eu posso fazer tá você vai entrar na área do particionamento que isso lembra quando a gente tem um HD a gente particiona
+
+117
+00:05:54.040 --> 00:06:01.600
+ele ali basicamente a mesma ideia tá bom eu consigo dividir um tabelão ali em partes menores né física
+
+118
+00:06:01.600 --> 00:06:05.520
+que nós chamamos de partições tá então exemplo aqui eu tenho um banco posto
+
+119
+00:06:05.520 --> 00:06:11.880
+e onde eu tenho quatro Rolos nessa tabela então eu consigo dividir ali ó né um e dois ali o ID
+
+120
+00:06:11.880 --> 00:06:17.440
+Windows vai para uma parte uma partição e o 3 e 4 para outra partição Nossa isso melhora a
+
+121
+00:06:17.440 --> 00:06:24.000
+performance de forma absurda tá porque ele vai direto na partição correta a manutenção disse
+
+122
+00:06:24.000 --> 00:06:25.820
+a escala habilidade, ela se torna
+
+123
+00:06:25.820 --> 00:06:27.940
+algo fantástico e é uma coisa nativa
+
+124
+00:06:27.940 --> 00:06:29.840
+do Postgres, tá bom? Você consegue
+
+125
+00:06:29.840 --> 00:06:31.980
+fazer isso de uma forma tranquila. Não precisa
+
+126
+00:06:31.980 --> 00:06:33.840
+ter um cara experto ali
+
+127
+00:06:33.840 --> 00:06:35.540
+que vai fazer o modo
+
+128
+00:06:35.540 --> 00:06:37.420
+MacGyver e você vai conseguir fazer
+
+129
+00:06:37.420 --> 00:06:39.800
+aquele ninja, né? Não precisa. É uma coisa
+
+130
+00:06:39.800 --> 00:06:41.780
+muito tranquila, já faz parte ali
+
+131
+00:06:41.780 --> 00:06:46.840
+dessas questões avançadas no posto tá bom e porque é legal também
+
+132
+00:06:46.840 --> 00:06:51.880
+você fazer o particionamento ele você vai conseguir reduzir o volume de data na tua
+
+133
+00:06:51.880 --> 00:06:57.380
+busca esse é o maior problema tá então você consegue ali ó e ver você ter quatro vai ter
+
+134
+00:06:57.380 --> 00:07:03.640
+dois dados para trazer vamos ver 4 milhões vai trazer metade disso entende então é muito legal
+
+135
+00:07:03.640 --> 00:07:05.900
+com certeza sua performance vai ser excelente.
+
+136
+00:07:06.120 --> 00:07:07.860
+E também você consegue mesclar os dois mundos,
+
+137
+00:07:07.920 --> 00:07:10.080
+tá bom? A questão de indexação
+
+138
+00:07:10.080 --> 00:07:11.600
+e particionamento. Ok, gente?
+
+139
+00:07:12.020 --> 00:07:13.840
+Isso aqui é muito legal, deixa no teu leque
+
+140
+00:07:13.840 --> 00:07:15.140
+aí de possibilidades.
+
+141
+00:07:16.540 --> 00:07:17.800
+E aí, quais são as estratégias de
+
+142
+00:07:17.800 --> 00:07:19.640
+particionamento multitênis? Eu vou mostrar aqui um exemplo
+
+143
+00:07:19.640 --> 00:07:26.380
+pra vocês, ó. Eu posso particionar por tendente é de né como é que eu vou quebrar essas partições tá
+
+144
+00:07:26.380 --> 00:07:31.560
+ou seja os dados de cada tênis ou grupos estão em parte são separados ou seja vou ter parte
+
+145
+00:07:31.560 --> 00:07:38.120
+sonhos por tênis e como é que eu faria isso tá um exemplo aqui ó eu queima tabela produtos parte né
+
+146
+00:07:38.120 --> 00:07:44.440
+né exemplo passamento o eu uso aqui ó o partition by list pelo tem a gente então no momento que eu
+
+147
+00:07:44.440 --> 00:07:45.960
+colocar essa essa declaração aqui embaixo
+
+148
+00:07:45.960 --> 00:07:48.240
+no Postgres, ele vai partitionar logicamente
+
+149
+00:07:48.240 --> 00:07:49.900
+a minha tabela de produtos
+
+150
+00:07:49.900 --> 00:07:51.660
+por tenant ID. Entende?
+
+151
+00:07:52.180 --> 00:07:53.960
+Isso vai ser muito legal. Isso vai ter
+
+152
+00:07:53.960 --> 00:07:56.460
+aqui um isolamento de performance altíssimo.
+
+153
+00:07:56.940 --> 00:07:58.180
+Mas se o cliente tem um milhão
+
+154
+00:07:58.180 --> 00:07:59.540
+de produtos, cada um,
+
+155
+00:07:59.800 --> 00:08:01.240
+um software que tem muito
+
+156
+00:08:01.240 --> 00:08:03.840
+produto para vender,
+
+157
+00:08:03.980 --> 00:08:05.060
+um mercado, por exemplo.
+
+158
+00:08:05.720 --> 00:08:09.020
+E aí, cara, a manutenção disso é localizada naquela partição.
+
+159
+00:08:09.120 --> 00:08:10.200
+Isso aqui vai ser show de bola.
+
+160
+00:08:10.600 --> 00:08:12.740
+E, obviamente, o outro lado da moeda é
+
+161
+00:08:12.740 --> 00:08:14.840
+o número de partições e balancear isso.
+
+162
+00:08:15.060 --> 00:08:18.080
+Se você tiver muitos tendos, vai ser muitíssimas partições.
+
+163
+00:08:18.680 --> 00:08:21.000
+Então, você tem que balancear a sua solução.
+
+164
+00:08:22.420 --> 00:08:24.100
+E aqui também você consegue
+
+165
+00:08:24.100 --> 00:08:26.960
+e ainda fazer outro tipo de partição
+
+166
+00:08:26.960 --> 00:08:33.440
+tá vendo deixei aqui bem claro para vocês aqui e você pode também criar uma partição menor para
+
+167
+00:08:33.440 --> 00:08:37.320
+todos aqueles clientes que são menorzinhos tá vendo vai ser bem legal também que eu trouxe
+
+168
+00:08:37.320 --> 00:08:46.200
+essa realidade para vocês Ok quais as outras estratégias parte 2 2 aqui. Você pode também particionar o teu banco por data e tempo.
+
+169
+00:08:46.780 --> 00:08:48.040
+Talvez seja uma realidade
+
+170
+00:08:48.040 --> 00:08:49.140
+para você. Ah, Dantz, mas
+
+171
+00:08:49.140 --> 00:08:52.020
+talvez não seja interessante
+
+172
+00:08:52.020 --> 00:08:53.220
+eu...
+
+173
+00:08:53.220 --> 00:08:55.920
+Eu tenho uma partição por tenant
+
+174
+00:08:55.920 --> 00:08:57.540
+que é muita coisa. Eu posso particionar
+
+175
+00:08:57.540 --> 00:09:00.000
+de acordo com o dia. E eu ter
+
+176
+00:09:00.000 --> 00:09:01.920
+um índice ali que vai ter
+
+177
+00:09:01.920 --> 00:09:03.680
+o índice do tenant. Então imagine
+
+178
+00:09:03.680 --> 00:09:05.780
+como vai ser legal. Isso vai ser bom pra
+
+179
+00:09:05.780 --> 00:09:07.660
+softs que você precisa manter
+
+180
+00:09:07.660 --> 00:09:09.860
+a linha do tempo, né? E você
+
+181
+00:09:09.860 --> 00:09:10.800
+também vai ter, olha,
+
+182
+00:09:10.960 --> 00:09:13.720
+eu tenho que manter um compliance de 5 anos.
+
+183
+00:09:14.100 --> 00:09:15.840
+Dados com maior que 5 anos eu posso apagar.
+
+184
+00:09:15.940 --> 00:09:17.960
+Olha que legal. Você vai apagar aquelas partições
+
+185
+00:09:17.960 --> 00:09:20.120
+ali de uma forma fácil, vai ser bem tranquilo de fazer.
+
+186
+00:09:20.660 --> 00:09:25.500
+Qual é a questão da desvantagem dessa forma de trabalhar é que as consultas de tempo
+
+187
+00:09:25.500 --> 00:09:30.240
+pode atravessar várias partições né ou seja você vai na parte daquela data e você tem aquele tem
+
+188
+00:09:30.240 --> 00:09:34.820
+a gente ali você vai para outra data vai ter o tente ali também tá bom e você também tem aquela
+
+189
+00:09:34.820 --> 00:09:40.820
+questão do patrocinamento híbrido que pode ser uma combinação de tênis data não só que legal os
+
+190
+00:09:40.820 --> 00:09:46.440
+dois mundos né E aí você vai tornar também o teu software mais complexo e muito maior a granularidade.
+
+191
+00:09:46.540 --> 00:09:47.960
+Ou seja, ao invés de eu ter uma partição única
+
+192
+00:09:47.960 --> 00:09:50.460
+de um tenant, eu vou ter agora micropartições
+
+193
+00:09:50.460 --> 00:09:51.680
+de tenant e data.
+
+194
+00:09:52.280 --> 00:09:53.920
+Imagina como vai ser mais complexo
+
+195
+00:09:53.920 --> 00:09:55.020
+gerenciar isso aí, tá bom?
+
+196
+00:09:55.980 --> 00:09:57.660
+Mas é extremamente válido.
+
+197
+00:09:57.900 --> 00:10:00.080
+Já tem cenários que usam esse tipo de abordagem,
+
+198
+00:10:00.460 --> 00:10:01.860
+mas as mais usadas é a primeira,
+
+199
+00:10:02.460 --> 00:10:02.740
+mas as mais usadas é a primeira, tá bom?
+
+200
+00:10:04.080 --> 00:10:05.060
+e também essa questão da segunda beleza galerinha?
+
+201
+00:10:05.880 --> 00:10:08.380
+e aí quais são as considerações de performance adicionais
+
+202
+00:10:08.380 --> 00:10:10.700
+que nós temos que ter nesta realidade?
+
+203
+00:10:11.160 --> 00:10:12.360
+a primeira dela é você
+
+204
+00:10:12.360 --> 00:10:14.080
+saber rodar um
+
+205
+00:10:14.080 --> 00:10:16.220
+explain analyze, eu trouxe um exemplo aqui
+
+206
+00:10:16.220 --> 00:10:18.700
+de explain analyze, é muito importante
+
+207
+00:10:18.700 --> 00:10:19.860
+gente, uma dica que eu dou é
+
+208
+00:10:19.860 --> 00:10:22.460
+todo PR que vocês abrirem
+
+209
+00:10:22.460 --> 00:10:24.720
+que tiver algo relacionado
+
+210
+00:10:24.720 --> 00:10:25.980
+com banco de dados,
+
+211
+00:10:26.580 --> 00:10:29.340
+pede para o desenvolvedor rodar o XP Analyzer
+
+212
+00:10:29.340 --> 00:10:32.460
+e anexar no teu PR para quem for fazer a revisão
+
+213
+00:10:32.460 --> 00:10:36.020
+ou grupo de pessoas analisarem o plano de acesso,
+
+214
+00:10:36.220 --> 00:10:37.400
+que é isso aqui que a gente está vendo.
+
+215
+00:10:37.840 --> 00:10:41.160
+E é muito bom a tua equipe saber o que é um Sequence Scan,
+
+216
+00:10:41.780 --> 00:10:43.240
+qual é um Hash Join, tá?
+
+217
+00:10:43.520 --> 00:10:45.940
+É muito bom a pessoa ter uma equipe
+
+218
+00:10:45.940 --> 00:10:47.960
+treinada nisso aqui, isso vai fazer uma
+
+219
+00:10:47.960 --> 00:10:49.600
+big diferença, tá bom?
+
+220
+00:10:50.060 --> 00:10:52.020
+Uma outra coisa que nós já conversamos, que é o
+
+221
+00:10:52.020 --> 00:10:54.140
+pool de conexões e o reaproveitamento
+
+222
+00:10:54.140 --> 00:10:55.560
+de conexões, tá bom, gente?
+
+223
+00:10:55.980 --> 00:10:57.840
+Isso é muito importante, não fique
+
+224
+00:10:57.840 --> 00:10:59.640
+trabalhando com abrir e fechar a conexão,
+
+225
+00:11:00.080 --> 00:11:01.960
+trabalhe com um pool, um pool bem
+
+226
+00:11:01.960 --> 00:11:04.180
+dimensionado, monitore esse pool,
+
+227
+00:11:05.320 --> 00:11:07.680
+porque Trabalhe com um pool, um pool bem dimensionado, monitore esse pool, porque ele vai... Em algum momento ali você pode receber uma rajada
+
+228
+00:11:07.680 --> 00:11:11.580
+e esse pool está cheio, né?
+
+229
+00:11:12.500 --> 00:11:13.660
+E o que vai acontecer?
+
+230
+00:11:14.020 --> 00:11:15.680
+Vai começar a negar serviço, por quê?
+
+231
+00:11:15.940 --> 00:11:20.200
+Você vai receber a requisição, não vai ter a porta disponível ali nesse pool, né?
+
+232
+00:11:20.540 --> 00:11:21.600
+E aí o que vai acontecer?
+
+233
+00:11:22.200 --> 00:11:27.260
+Nossa, vai começar a negar, vai começar a dar time out no teu sistema.
+
+234
+00:11:27.740 --> 00:11:30.080
+A manutenção regular do teu banco de dados,
+
+235
+00:11:30.200 --> 00:11:33.780
+você rodar um vacuum ali para fazer uma limpeza, um optimize table,
+
+236
+00:11:34.080 --> 00:11:37.480
+é muito importante que a equipe de plataforma ali tenha um DBA,
+
+237
+00:11:38.040 --> 00:11:43.560
+um DBRE, que saiba fazer essa manutenção, vai ser muito importante.
+
+238
+00:11:43.560 --> 00:11:46.060
+O dimensionamento dessa infraestrutura
+
+239
+00:11:46.060 --> 00:11:47.940
+de banco de dados e, obviamente,
+
+240
+00:11:48.140 --> 00:11:50.080
+você não sobrecarregar somente os dados
+
+241
+00:11:50.080 --> 00:11:51.540
+do teu banco, o acesso nele, né?
+
+242
+00:11:51.820 --> 00:11:53.740
+Você colocar uma camada de Redis,
+
+243
+00:11:53.840 --> 00:11:56.000
+de cache, vai ser muito importante.
+
+244
+00:11:56.120 --> 00:11:57.980
+Eu já vi isso aqui, salvar sistemas, tá,
+
+245
+00:11:58.040 --> 00:11:59.840
+gente? Você começar a usar o cache
+
+246
+00:11:59.840 --> 00:12:06.360
+de dados ali, evita sobrecarga no teu banco de dados que é mais caro tá a nossa isso aí esses
+
+247
+00:12:06.360 --> 00:12:12.120
+considerações são extremamente importantes são dicas muito várias beleza e o resumo gente aqui
+
+248
+00:12:12.120 --> 00:12:18.240
+ó indexação e particionamento são essenciais para você ficar lá um saco dança já vou nascer agora
+
+249
+00:12:18.240 --> 00:12:24.120
+a gente vai estar tá eu já vou pensar nisso agora talvez particionamento não mas indexação é bom tá
+
+250
+00:12:24.120 --> 00:12:26.620
+bom eu já comecei planejar, já comece
+
+251
+00:12:26.620 --> 00:12:28.240
+a fazer assim o teu plano de melhoria
+
+252
+00:12:28.240 --> 00:12:30.940
+daqui a 3 anos, 5, 10 anos
+
+253
+00:12:30.940 --> 00:12:32.520
+tá bom? E aí você já vai
+
+254
+00:12:32.520 --> 00:12:34.220
+pensando ali os índices que você vai ter
+
+255
+00:12:34.220 --> 00:12:36.700
+já vai criando os teus endpoints com os índices
+
+256
+00:12:36.700 --> 00:12:38.700
+bem legais, já vai de largada
+
+257
+00:12:38.700 --> 00:12:39.960
+começar a ganhar na frente, tá?
+
+258
+00:12:40.380 --> 00:12:45.900
+Mas aí o particionamento você vai pensar porque você vai entender quem é a tua empresa daqui a alguns anos beleza galerinha?
+
+259
+00:12:46.200 --> 00:12:48.620
+na próxima aula nós vamos fazer um exercício prático
+
+260
+00:12:48.620 --> 00:12:50.260
+vou deixar vocês pensarem um pouco mais
+
+261
+00:12:50.260 --> 00:12:52.640
+e a gente vai ver como esses assuntos se mexem
+
+262
+00:12:52.640 --> 00:12:53.980
+vai ser muito legal, beleza?
+
+263
+00:12:54.620 --> 00:12:56.060
+obrigado e até a próxima aula
+

@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:05.130
+Vamos falar aqui de outra feature do Postgres aqui, de SQL,
+
+2
+00:00:05.450 --> 00:00:11.210
+que é o segredo aqui de relatório, fazer relatório.
+
+3
+00:00:11.310 --> 00:00:15.990
+É uma função que é bem legal de a gente usar,
+
+4
+00:00:16.030 --> 00:00:19.530
+que são as window functions, as funções de janela.
+
+5
+00:00:20.500 --> 00:00:25.100
+O que elas fazem? Elas permitem que você faça cálculo...
+
+6
+00:00:25.420 --> 00:00:28.560
+em grupos de linhas, cálculos matemáticos em grupos de linhas,
+
+7
+00:00:28.680 --> 00:00:32.340
+sem agrupar as linhas visualmente. Pensa assim,
+
+8
+00:00:32.400 --> 00:00:35.650
+o extrato de conta bancária, por exemplo.
+
+9
+00:00:36.560 --> 00:00:40.320
+Você quer mostrar a lista de transações e na frente de
+
+10
+00:00:40.320 --> 00:00:45.000
+cada transação você quer mostrar o saldo total da conta naquele momento.
+
+11
+00:00:45.460 --> 00:00:47.220
+Não o saldo total atual,
+
+12
+00:00:47.360 --> 00:00:50.940
+o saldo naquele momento daquela transação. Então foi mais 10,
+
+13
+00:00:51.040 --> 00:00:54.520
+o saldo ficou 10, menos 5, o saldo ficou 5, entendeu?
+
+14
+00:00:55.590 --> 00:00:58.590
+O saldo total daquele momento.
+
+15
+00:00:59.110 --> 00:01:01.810
+Se você usar um group by. Normal.
+
+16
+00:01:03.190 --> 00:01:06.030
+Funciona. Mas as linhas vão desaparecer. E vai virar um resumão.
+
+17
+00:01:07.000 --> 00:01:10.160
+A window function. Usa uma cláusula que chama over.
+
+18
+00:01:10.580 --> 00:01:13.240
+Para criar uma janela paralela de dados.
+
+19
+00:01:14.440 --> 00:01:18.100
+Enquanto mantém. A linha original intacta.
+
+20
+00:01:18.100 --> 00:01:21.500
+Então você consegue ter as duas coisas. Consegue ter visualmente isso.
+
+21
+00:01:22.370 --> 00:01:25.030
+Vamos usar a tabela de vendas que a gente fez dos
+
+22
+00:01:25.030 --> 00:01:31.110
+nossos vendedores aqui no vídeo que a gente falou sobre CTE,
+
+23
+00:01:31.290 --> 00:01:36.220
+que eu acho que vai ficar legal de ver, tá?
+
+24
+00:01:36.600 --> 00:01:42.080
+Vamos pegar aqui, eu quero listar as vendas, mas eu também quero uma coluna,
+
+25
+00:01:42.120 --> 00:01:46.040
+o total de vendas que aquele vendedor já vendeu.
+
+26
+00:01:46.180 --> 00:01:48.680
+Então vamos montar o select aqui com isso.
+
+27
+00:01:50.720 --> 00:01:52.280
+Select ID.
+
+28
+00:01:56.270 --> 00:01:59.850
+E o vendedor ID e o valor.
+
+29
+00:02:00.470 --> 00:02:04.150
+Opa, ali já tá errado. Eu escrevi muito errado. E o valor,
+
+30
+00:02:04.370 --> 00:02:07.910
+né? E eu quero a soma do valor.
+
+31
+00:02:09.940 --> 00:02:10.980
+Over, vamos lá.
+
+32
+00:02:11.590 --> 00:02:12.990
+O over que eu falei.
+
+33
+00:02:14.980 --> 00:02:16.720
+Partition by
+
+34
+00:02:17.650 --> 00:02:19.990
+vendedor ID.
+
+35
+00:02:22.630 --> 00:02:33.660
+Test total do vendedor. Beleza.
+
+36
+00:02:39.260 --> 00:02:41.820
+Vendedor não existe, existe um vendedor.
+
+37
+00:02:42.410 --> 00:02:46.170
+Aí, vamos lá. Olha o resultado. A
+
+38
+00:02:48.950 --> 00:02:54.580
+linha do ID 1 está intacta, certo?
+
+39
+00:02:55.610 --> 00:02:58.770
+Mas a coluna na frente mostra 1 .300,
+
+40
+00:02:59.070 --> 00:03:03.130
+que é os 500 mais os 800 do vendedor 1.
+
+41
+00:03:04.400 --> 00:03:10.300
+Então, você sabe o total sem agrupar valores, sem você...
+
+42
+00:03:12.710 --> 00:03:15.750
+Sem você destruir a listagem.
+
+43
+00:03:18.000 --> 00:03:20.280
+Então você consegue ver aqui um exemplo claro disso.
+
+44
+00:03:20.540 --> 00:03:23.740
+Acho que um dos problemas mais comuns do dia a dia.
+
+45
+00:03:23.880 --> 00:03:29.700
+Quero listar os clientes todos. Trazendo apenas o saldo da última compra de cada um.
+
+46
+00:03:30.600 --> 00:03:34.980
+Se você tentar usar um max pela data. Ou um monte de join.
+
+47
+00:03:35.100 --> 00:03:38.160
+Vai ficar com a consulta super lenta. Certo?
+
+48
+00:03:39.210 --> 00:03:42.730
+O jeito de resolver isso. É usar o row number também.
+
+49
+00:03:43.400 --> 00:03:46.240
+Então, vamos recuperar aqui as vendas mais recentes de cada um.
+
+50
+00:03:46.360 --> 00:03:49.940
+A gente viu aqui a soma total sem destruir as linhas
+
+51
+00:03:49.940 --> 00:03:52.440
+E agora vamos ver as vendas recentes de cada um.
+
+52
+00:03:53.310 --> 00:03:56.650
+Então, aqui o SELECT, ID, VENDEDOR ID,
+
+53
+00:03:57.190 --> 00:03:59.590
+ID, VALOR.
+
+54
+00:04:01.550 --> 00:04:05.470
+E aí, ROW, NUMBER,
+
+55
+00:04:06.180 --> 00:04:07.300
+OVER,
+
+56
+00:04:09.970 --> 00:04:11.730
+PARTITION BY,
+
+57
+00:04:12.630 --> 00:04:16.350
+VENDEDOR ID, PARTITION
+
+58
+00:04:17.850 --> 00:04:19.050
+BY, VENDEDOR ID.
+
+59
+00:04:32.290 --> 00:04:37.070
+O que eu fiz aqui?
+
+60
+00:04:38.520 --> 00:04:44.540
+Aqui, então, eu trouxe as vendas mais recentes de cada vendedor.
+
+61
+00:04:47.020 --> 00:04:51.020
+Como se fosse a última compra de cada cliente de uma maneira mais eficiente.
+
+62
+00:04:51.060 --> 00:04:53.560
+Sem usar um max data ou alguma coisa assim.
+
+63
+00:04:53.900 --> 00:04:58.760
+Então, as window functions, né?
+
+64
+00:04:59.290 --> 00:05:03.820
+É muito legal para a gente conseguir fazer esse tipo de cenário. Então,
+
+65
+00:05:04.040 --> 00:05:08.660
+extrato de conta bancária sem agrupar
+
+66
+00:05:08.660 --> 00:05:12.900
+as transações ou a última venda sem
+
+67
+00:05:12.900 --> 00:05:18.920
+tentar alguma gambiarra de código usando o dado ou alguma coisa nesse sentido.
+
+68
+00:05:19.530 --> 00:05:24.330
+Tudo feito por esse over e pelo row number aqui.
+
+69
+00:05:24.450 --> 00:05:28.210
+Muito interessante da gente entender essas...
+
+70
+00:05:33.130 --> 00:05:36.170
+essas operações aqui que a gente tem dentro do banco. Certo?
+
+71
+00:05:36.230 --> 00:05:39.050
+Então aqui mais uma demonstração de como
+
+72
+00:05:39.050 --> 00:05:42.230
+a gente consegue aprofundar essas ferramentas,
+
+73
+00:05:42.230 --> 00:05:45.220
+aprofundar isso no dia a dia. Até o próximo vídeo.
+

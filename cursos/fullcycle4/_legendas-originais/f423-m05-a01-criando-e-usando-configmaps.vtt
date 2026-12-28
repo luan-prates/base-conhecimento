@@ -1,0 +1,694 @@
+WEBVTT
+
+1
+00:00:00.530 --> 00:00:01.930
+Imagina o seguinte cenário,
+
+2
+00:00:01.970 --> 00:00:04.910
+a gente tem aqui algumas variáveis de ambiente e
+
+3
+00:00:04.910 --> 00:00:08.050
+algumas delas podem ser sensíveis e outras não.
+
+4
+00:00:08.170 --> 00:00:11.270
+Então como que a gente lida com isso aqui no mundo do Kubernetes?
+
+5
+00:00:12.570 --> 00:00:16.450
+Primeiro ponto, então a gente jamais lida com isso a nível de código,
+
+6
+00:00:16.550 --> 00:00:19.850
+ou seja, se você tem uma senha de um banco de dados, uma secret importante,
+
+7
+00:00:19.890 --> 00:00:23.550
+algo que eventualmente pode mudar por qualquer motivo que
+
+8
+00:00:23.550 --> 00:00:27.510
+não é necessariamente uma mudança da aplicação, Então, obviamente,
+
+9
+00:00:27.550 --> 00:00:30.890
+não faz sentido algum colocar isso no código e menos ainda subir isso,
+
+10
+00:00:30.910 --> 00:00:34.990
+por exemplo, para o GitHub ou para algum lugar onde você armazena seus códigos.
+
+11
+00:00:35.690 --> 00:00:36.690
+Então, dito isso,
+
+12
+00:00:37.410 --> 00:00:42.670
+qual é uma das formas de a gente armazenar variáveis de ambiente,
+
+13
+00:00:42.690 --> 00:00:44.010
+configurações e etc?
+
+14
+00:00:44.650 --> 00:00:48.670
+Uma delas é usando exatamente o ConfigMap que eu vou mostrar agora.
+
+15
+00:00:49.340 --> 00:00:52.980
+Então, isso aqui é basicamente a forma como ele trabalha. Então, imagina, por exemplo,
+
+16
+00:00:53.040 --> 00:00:54.420
+eu poderia ter variáveis de ambiente,
+
+17
+00:00:54.500 --> 00:00:55.940
+que é o primeiro modelo que eu vou mostrar aqui.
+
+18
+00:00:57.070 --> 00:00:58.570
+Nesse caso aqui, o ConfigMap,
+
+19
+00:00:58.570 --> 00:01:02.650
+a gente não coloca dados sensíveis de forma alguma. Então,
+
+20
+00:01:02.690 --> 00:01:06.090
+você vai colocar informações que são variáveis de ambiente,
+
+21
+00:01:06.310 --> 00:01:09.290
+nesse exemplo aqui, mas que não são sensíveis.
+
+22
+00:01:09.370 --> 00:01:13.870
+O que são sensíveis? Um token, um token de API, por exemplo,
+
+23
+00:01:14.090 --> 00:01:18.490
+um token de integração, a senha do banco de dados e por aí vai.
+
+24
+00:01:19.320 --> 00:01:24.560
+Então, basicamente, a gente vai criar o nosso ConfigMap e eu posso compartilhar ele,
+
+25
+00:01:24.600 --> 00:01:28.570
+utilizar ele. em toda a nossa estrutura, em vários serviços,
+
+26
+00:01:28.590 --> 00:01:32.310
+eu posso reutilizar ele. Esse é o grande ponto. E o que é legal?
+
+27
+00:01:32.510 --> 00:01:34.470
+Se eu eventualmente preciso atualizar ele,
+
+28
+00:01:34.590 --> 00:01:37.890
+eu não preciso rebuildar toda aquela aplicação,
+
+29
+00:01:38.030 --> 00:01:39.370
+todo aquele meu deployment ali.
+
+30
+00:01:39.490 --> 00:01:43.350
+Eu simplesmente atualizo ele e reinicio esses pods aqui para
+
+31
+00:01:43.350 --> 00:01:45.590
+eles lerem novamente o que eu injetei neles.
+
+32
+00:01:45.830 --> 00:01:48.890
+Então isso aqui é exatamente a estrutura. Ele monta o volume ali dentro do pod,
+
+33
+00:01:49.050 --> 00:01:52.450
+seja com arquivos que eu posso utilizar um config map.
+
+34
+00:01:53.040 --> 00:01:55.520
+Ou as nossas variáveis de ambiente. Então nesse primeiro exemplo.
+
+35
+00:01:55.560 --> 00:02:01.260
+Eu vou mostrar justamente. Variáveis de ambiente. Então para isso. Eu vou vir aqui.
+
+36
+00:02:01.960 --> 00:02:05.240
+Lembrando que essa aplicação. Nesse caso aqui. Eu fiz um kubectl port forward.
+
+37
+00:02:05.900 --> 00:02:08.820
+Pegando o nosso service. Então eu só coloquei a abreviação.
+
+38
+00:02:09.100 --> 00:02:11.620
+SVC. Nome do nosso serviço. 8181.
+
+39
+00:02:12.300 --> 00:02:14.780
+Expandendo a porta 8181. E escutando a porta 80.
+
+40
+00:02:14.820 --> 00:02:17.260
+Que é a porta do nosso serviço. Então só isso.
+
+41
+00:02:18.610 --> 00:02:22.890
+Se você quiser ver aqui. Kubectl get pod. Temos tudo aqui. Kubectl get.
+
+42
+00:02:23.980 --> 00:02:26.940
+services ou svc e
+
+43
+00:02:27.200 --> 00:02:31.260
+kubectl get hpa é
+
+44
+00:02:31.320 --> 00:02:34.760
+o nosso hpa beleza tudo aqui bonitinho tudo
+
+45
+00:02:34.760 --> 00:02:36.120
+rodando certinho então agora o que que eu vou
+
+46
+00:02:36.120 --> 00:02:38.320
+fazer vou criar um novo arquivo que vai
+
+47
+00:02:38.320 --> 00:02:41.840
+ser justamente o nosso config map vou colocar aqui com o nome de config map tanto
+
+48
+00:02:41.840 --> 00:02:46.600
+faz o nome config map .emo e aqui
+
+49
+00:02:46.600 --> 00:02:50.480
+agora eu faço a configuração então api version padrão
+
+50
+00:02:51.370 --> 00:02:52.510
+v1
+
+51
+00:02:53.770 --> 00:02:55.810
+O que é o tipo ConfigMap,
+
+52
+00:02:55.910 --> 00:02:59.310
+E aqui agora a gente coloca as metadatas. Primeira informação mais importante,
+
+53
+00:02:59.590 --> 00:03:02.070
+O nome, então o nome aqui eu vou chamar de,
+
+54
+00:03:02.110 --> 00:03:07.530
+Por exemplo, app, o ciclo, ConfigMap.
+
+55
+00:03:08.170 --> 00:03:10.650
+Namespace, posso deixar o default, por padrão já é o default,
+
+56
+00:03:10.790 --> 00:03:12.110
+Então não precisa deixar tão implícito assim,
+
+57
+00:03:12.250 --> 00:03:15.510
+E aqui em data eu passo realmente as configurações,
+
+58
+00:03:15.730 --> 00:03:17.970
+Então aqui ele já me sugere como por essa estrutura, então por exemplo,
+
+59
+00:03:18.050 --> 00:03:22.530
+Veja que eu posso passar um arquivo nesse app.config, veja que ele recebe um JSON.
+
+60
+00:03:24.680 --> 00:03:27.740
+Veja que é um formato, mas eu posso declarar também aqui, ó,
+
+61
+00:03:27.760 --> 00:03:31.290
+Valor a valor. Então, por exemplo, a nossa aplicação em si,
+
+62
+00:03:31.350 --> 00:03:33.990
+Ela tem algumas variáveis de ambiente que ela espera ali, como, por exemplo,
+
+63
+00:03:34.010 --> 00:03:37.810
+App name, que são justamente essas aqui, ó, que ele exibe aqui, ó.
+
+64
+00:03:38.910 --> 00:03:40.730
+Nome da aplicação, versão, o ambiente.
+
+65
+00:03:41.690 --> 00:03:44.730
+Então, eu posso pegar aqui e passar essas configurações que estão,
+
+66
+00:03:44.810 --> 00:03:47.270
+App name, e aqui eu passo, por exemplo,
+
+67
+00:03:47.950 --> 00:03:50.070
+My name, app name production.
+
+68
+00:03:50.840 --> 00:03:54.300
+É para banco falso e poder passar outras informações ali também que
+
+69
+00:03:54.300 --> 00:03:57.820
+Essa aplicação que vai ser preparada para receber, ontem vou
+
+70
+00:03:57.820 --> 00:04:00.340
+Passar mudando as informações aqui ó que para enquanto a pegar nas
+
+71
+00:04:00.340 --> 00:04:03.360
+Informações de full porque eu não já tenho variáveis de ambiente
+
+72
+00:04:03.360 --> 00:04:06.720
+Lá dentro, obviamente, eu posso injetar variáveis de ambiente diretamente no meu
+
+73
+00:04:06.720 --> 00:04:10.040
+Depoimento, mas o ideal aqui é que a gente tem um ConfigMap
+
+74
+00:04:10.040 --> 00:04:13.480
+Porque eu consigo reutilizar isso daqui se fizer sentido para tua
+
+75
+00:04:13.480 --> 00:04:20.050
+Aplicação, para teu projeto, eu consigo reutilizar ele e centralizar aqui, então, beleza.
+
+76
+00:04:21.020 --> 00:04:23.800
+Então, eu já criei aqui esse carinha. Então, vamos aplicar ele.
+
+77
+00:04:25.100 --> 00:04:28.900
+kubectl apply -f nosso arquivo vai indicar 8s.
+
+78
+00:04:29.980 --> 00:04:32.660
+Se eu simplesmente fizer assim, ele vai aplicar todos os arquivos lá dentro.
+
+79
+00:04:32.780 --> 00:04:37.060
+Vamos que já estão ok. Só vai dar um onChange. Ou seja, que não teve mudanças.
+
+80
+00:04:37.860 --> 00:04:39.520
+Ou eu posso pegar o nosso arquivo. Então,
+
+81
+00:04:39.520 --> 00:04:42.540
+Vamos pegar. Vamos aplicar apenas o ConfigMap .eml.
+
+82
+00:04:42.720 --> 00:04:44.340
+O vídeo está criado. Se eu rodo de novo,
+
+83
+00:04:44.480 --> 00:04:49.590
+Dá aqui um onChange. Porque não teve uma alteração. kubectl get
+
+84
+00:04:50.640 --> 00:04:52.500
+ConfigMap.
+
+85
+00:04:54.020 --> 00:04:56.900
+Aqui, nosso ConfigMap. Esse aqui é o default do Kubernetes.
+
+86
+00:04:57.260 --> 00:05:01.540
+E tem aqui o nosso ConfigMap com esse nome aqui e com três datas.
+
+87
+00:05:01.940 --> 00:05:04.600
+Com três informações, que são os dados que a gente passou aqui.
+
+88
+00:05:06.100 --> 00:05:09.320
+Beleza, e agora como que eu utilizo ele aqui no nosso temp-limit?
+
+89
+00:05:10.040 --> 00:05:15.280
+Antes de efetivamente utilizar ele, deixa eu só fazer aqui, um kubectl get pods.
+
+90
+00:05:16.610 --> 00:05:20.450
+Vou eleger qualquer pod aqui, só para a gente ver as configs que tem lá dentro.
+
+91
+00:05:20.490 --> 00:05:24.230
+Ou seja, quais são as variáveis que a gente tem lá dentro hoje. Então, kubectl exec,
+
+92
+00:05:25.630 --> 00:05:28.550
+"-it", então veja que eu estou rodando mais ou menos como seria com o Docker,
+
+93
+00:05:28.730 --> 00:05:30.750
+Só que como eu estou conectado com ele com Kubernetes eu consigo.
+
+94
+00:05:31.390 --> 00:05:34.990
+O nome do nosso pod, e aqui eu posso passar algum comando,
+
+95
+00:05:34.990 --> 00:05:36.250
+Como por exemplo, print env.
+
+96
+00:05:37.260 --> 00:05:39.060
+Veja que ele imprimiu para mim todas as variáveis
+
+97
+00:05:39.060 --> 00:05:40.920
+de ambiente que tem dentro deste pod aqui.
+
+98
+00:05:41.400 --> 00:05:44.940
+E essas mesmas informações são para todos, são informações padrão, porque a gente não injetou nada.
+
+99
+00:05:46.230 --> 00:05:47.250
+Então agora o que eu faço?
+
+100
+00:05:47.430 --> 00:05:50.530
+Eu venho aqui no nosso deployment e passo a utilizar esse cara.
+
+101
+00:05:50.730 --> 00:05:52.650
+Então eu venho aqui na mesma, então ele está dentro de container,
+
+102
+00:05:52.930 --> 00:05:55.430
+então neste container aqui eu vou colocar embaixo para ficar bem
+
+103
+00:05:56.370 --> 00:05:58.690
+Organizado. Então está aqui. Cuidado com esses elementos.
+
+104
+00:05:58.990 --> 00:06:03.630
+Porque isso que te pega. Se você fizer errado. Então. Envy.
+
+105
+00:06:04.250 --> 00:06:06.950
+ConfigMap. E aqui a gente passa. O nome do nosso ConfigMap.
+
+106
+00:06:07.210 --> 00:06:09.730
+Então todas as variáveis que eu defini aqui.
+
+107
+00:06:10.980 --> 00:06:13.980
+Ou seja. Nesse cara aqui. Cuidado com o nome. App.
+
+108
+00:06:14.720 --> 00:06:17.180
+C. Config. Tem que estar o mesmo nome.
+
+109
+00:06:17.380 --> 00:06:19.640
+Então tudo que eu coloquei lá. Ele aplica aqui.
+
+110
+00:06:20.360 --> 00:06:21.780
+Vou copiar aqui com a minha relativa.
+
+111
+00:06:23.180 --> 00:06:28.940
+E aqui agora. Faz copy até L. Apply. Menos F. E aplica esse cara. Configurou.
+
+112
+00:06:29.720 --> 00:06:33.700
+Ops. T.L. Get pods. Vai ver que nossos pods aqui vão ser recriados.
+
+113
+00:06:33.800 --> 00:06:35.060
+Vamos ver se tá recriando eles aqui.
+
+114
+00:06:36.920 --> 00:06:38.760
+Vamos conferindo aqui. Atualizando algumas vezes.
+
+115
+00:06:39.960 --> 00:06:42.140
+Veja, já tá deletando os pods antigos.
+
+116
+00:06:45.940 --> 00:06:52.410
+Ó. Já tá aqui, ó. Todos com poucos segundos. Vamos ver. Pronto.
+
+117
+00:06:53.430 --> 00:06:56.050
+Já tá tudo atualizado. Agora eu vou escolher qualquer um aqui.
+
+118
+00:06:57.370 --> 00:06:59.990
+Ops. T.L. Exec. Menos it.
+
+119
+00:07:01.420 --> 00:07:03.780
+Vou pegar o nosso pod. Que é esse daqui.
+
+120
+00:07:04.970 --> 00:07:06.330
+Vamos print env.
+
+121
+00:07:07.360 --> 00:07:10.420
+Veja que agora já tem mais variáveis aqui. É justamente as nossas apps.
+
+122
+00:07:10.620 --> 00:07:16.520
+É o nosso app debug, nossa app production, env e o name. Perfeito.
+
+123
+00:07:17.530 --> 00:07:22.730
+Deixa eu ver se o nosso port forward não caiu. Deixa eu ver se caiu. Caiu. Iniciou de novo.
+
+124
+00:07:23.790 --> 00:07:25.910
+Lembrando, como eu já disse, reforçando,
+
+125
+00:07:26.010 --> 00:07:27.770
+esse cara aqui não é necessário em produção.
+
+126
+00:07:27.910 --> 00:07:31.450
+Por quê? Como a gente utilizou ele como load balancer,
+
+127
+00:07:31.820 --> 00:07:34.580
+ele expõe um IP externo, e a gente teria esse IP externo,
+
+128
+00:07:34.620 --> 00:07:36.880
+não precisaria fazer esse port forward, não faria nem sentido.
+
+129
+00:07:38.130 --> 00:07:39.250
+Atualiza aqui a nossa aplicação,
+
+130
+00:07:39.430 --> 00:07:41.750
+olha só que ele já pegou as informações das
+
+131
+00:07:41.750 --> 00:07:43.410
+nossas variáveis de ambiente que eu injetei aqui.
+
+132
+00:07:43.910 --> 00:07:46.310
+Então, MyApp, está aqui, eu não injeto a versão,
+
+133
+00:07:46.470 --> 00:07:48.390
+mas eu injetei aqui o nosso ambiente.
+
+134
+00:07:49.150 --> 00:07:51.670
+Então, tudo que eu injetei aqui com o nome correto,
+
+135
+00:07:51.770 --> 00:07:54.670
+aí vale também ressaltar que aí vale olhar no código,
+
+136
+00:07:54.910 --> 00:07:58.840
+puxar aqui o código só para mostrar, que aí é do código,
+
+137
+00:07:58.980 --> 00:08:01.040
+porque pode ver aqui que o nosso ambiente não pegou.
+
+138
+00:08:01.490 --> 00:08:06.960
+Eu tô só arrastando aqui, eu vejo aqui ó, ele tá direto, os valores estão vendo
+
+139
+00:08:06.960 --> 00:08:10.260
+se um são as variáveis que eu posso customizar
+
+140
+00:08:10.260 --> 00:08:12.920
+nessa aplicação, é apenas pegar certinho no
+
+141
+00:08:12.920 --> 00:08:16.580
+dia em 20, então tem que ser no dia em Vila Porte, só que você mudar
+
+142
+00:08:16.580 --> 00:08:19.880
+a porta que essa aplicação roda, a mensagem, enfim,
+
+143
+00:08:19.880 --> 00:08:23.340
+então eu poderia injetar essas variáveis aqui, beleza.
+
+144
+00:08:24.970 --> 00:08:26.090
+Outro,
+
+145
+00:08:26.730 --> 00:08:30.170
+Legal, agora um presente só, quero pegar aqui, deixa eu ver aqui que
+
+146
+00:08:30.170 --> 00:08:32.890
+que eu posso dar uma dessa descrição, então vou pegar e descrever.
+
+147
+00:08:33.500 --> 00:08:37.020
+Vamos passar aqui, app description, app message,
+
+148
+00:08:37.660 --> 00:08:42.120
+hello for config map, e poderemos mudar o autor,
+
+149
+00:08:42.240 --> 00:08:45.210
+vamos dar aqui o env, porque ele ficou errado.
+
+150
+00:08:47.230 --> 00:08:50.610
+Então, aqui eu coloquei app env, vou colocar node env, beleza?
+
+151
+00:08:54.330 --> 00:08:59.440
+Tem que aplicar nosso arquivo, apliquei, opa,
+
+152
+00:08:59.440 --> 00:09:01.780
+Apliquei o arquivo errado, vou
+
+153
+00:09:02.520 --> 00:09:05.060
+Aplicar aqui o nosso ConfigMap, alterou.
+
+154
+00:09:05.710 --> 00:09:07.550
+Para a gente conseguir ver essas alterações,
+
+155
+00:09:07.730 --> 00:09:09.710
+Eu tenho que reiniciar o nosso pod. Por quê?
+
+156
+00:09:10.540 --> 00:09:15.040
+Ele só injeta... Não precisa rebuildar tudo para simplesmente iniciar.
+
+157
+00:09:15.100 --> 00:09:18.040
+Porque ele só injeta isso no momento em que o pod é inicializado.
+
+158
+00:09:18.300 --> 00:09:21.430
+Então, kubectl rollout start.
+
+159
+00:09:22.620 --> 00:09:27.880
+E aqui o real start do nosso deployment, que é justamente este deployment daqui.
+
+160
+00:09:35.910 --> 00:09:39.350
+Deixa eu ver aqui o que ficou errado. Rollout, está certo. Start,
+
+161
+00:09:39.470 --> 00:09:42.690
+Faltou especificar aqui que eu estou iniciando, que no caso é um deployment.
+
+162
+00:09:44.900 --> 00:09:48.360
+Pronto. Agora basta simplesmente aguardar ele reiniciar.
+
+163
+00:09:50.360 --> 00:09:51.820
+Ops, kubectl get pods.
+
+164
+00:09:52.930 --> 00:09:54.230
+A gente está reiniciando todos aqui.
+
+165
+00:09:57.410 --> 00:10:01.910
+Então a CLI, chamada watch, que a gente consegue instalar ela.
+
+166
+00:10:01.970 --> 00:10:04.940
+Eu consigo ficar vendo aqui. Watch.
+
+167
+00:10:11.340 --> 00:10:16.060
+Isso. Ops, kubectl get pods. Que ele fica reiniciando automaticamente. Então já está tudo ok.
+
+168
+00:10:16.960 --> 00:10:18.660
+Deixa eu usar o nosso port forward novamente.
+
+169
+00:10:20.270 --> 00:10:21.950
+Se eu vim aqui na ROM da nossa aplicação.
+
+170
+00:10:23.490 --> 00:10:25.610
+Está aqui, tudo bonitinho. Então veja que atualizou.
+
+171
+00:10:26.250 --> 00:10:30.910
+Nossa descrição, nosso environment e o nome da aplicação.
+
+172
+00:10:31.030 --> 00:10:34.750
+E tudo isso a gente trabalhou com o ConfigMap,
+
+173
+00:10:34.930 --> 00:10:36.990
+onde eu não coloco informações sensíveis.
+

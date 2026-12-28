@@ -1,0 +1,1398 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:04.610
+Bom, agora a gente chegou na parte mais legal do curso,
+
+2
+00:00:04.750 --> 00:00:07.470
+que é onde a gente vai fazer a parte prática,
+
+3
+00:00:07.490 --> 00:00:10.010
+onde a gente vai testar tudo aquilo que a gente aprendeu.
+
+4
+00:00:10.510 --> 00:00:13.230
+Então, aqui, depois que a gente criou a nossa imagem,
+
+5
+00:00:13.390 --> 00:00:16.810
+a gente já entendeu o que é um multistage,
+
+6
+00:00:17.030 --> 00:00:19.530
+a gente já viu aqui que a gente faz o build,
+
+7
+00:00:19.670 --> 00:00:25.270
+a gente gera a aplicação, o nosso executável da nossa aplicação aqui,
+
+8
+00:00:25.330 --> 00:00:28.850
+no segundo passo, no segundo stage do nosso Dockerfile.
+
+9
+00:00:29.450 --> 00:00:31.090
+E aqui, se a gente quisesse,
+
+10
+00:00:31.090 --> 00:00:35.330
+a gente já podia publicar o nosso Docker Hub através da nossa máquina local,
+
+11
+00:00:35.530 --> 00:00:36.850
+né? Eu poderia vir aqui,
+
+12
+00:00:36.950 --> 00:00:41.510
+dar um Docker Login e depois fazer o Docker Push.
+
+13
+00:00:41.710 --> 00:00:44.770
+Que aí eu ia enviar essa imagem para o Docker Hub.
+
+14
+00:00:45.640 --> 00:00:47.540
+Só que a gente não quer fazer isso local.
+
+15
+00:00:47.720 --> 00:00:50.880
+A gente quer que isso execute através da nossa Pipeline.
+
+16
+00:00:51.100 --> 00:00:52.900
+E como que a gente faz isso, né?
+
+17
+00:00:52.980 --> 00:00:58.020
+A gente faz isso através aqui do nosso Workflow. O nosso aqui, o Workflow CI.
+
+18
+00:00:58.970 --> 00:01:02.550
+Esse é o workflow onde ele faz o build lá do código,
+
+19
+00:01:02.830 --> 00:01:06.870
+onde ele seta as configurações da JVM, tudo isso aqui a gente já aprendeu.
+
+20
+00:01:06.950 --> 00:01:10.290
+E agora, além de ter essas configurações,
+
+21
+00:01:10.350 --> 00:01:14.990
+a gente vai aprender a enviar essas informações para o Docker Hub,
+
+22
+00:01:15.130 --> 00:01:19.770
+para o nosso repositório lá, para o nosso registro de imagens,
+
+23
+00:01:19.770 --> 00:01:24.350
+para ficar salvo a nossa imagem e ficar acessível para o próximo passo
+
+24
+00:01:24.350 --> 00:01:27.310
+que a gente vai ter no nosso curso aqui de fazer o deploy.
+
+25
+00:01:29.070 --> 00:01:31.930
+Então, vamos lá. A gente vai criar aqui um novo arquivo,
+
+26
+00:01:31.930 --> 00:01:38.540
+onde eu vou chamar de build-push com a extensão YAML.
+
+27
+00:01:39.530 --> 00:01:43.170
+Bom, e aí agora que a gente já criou o nosso novo arquivo, né?
+
+28
+00:01:43.210 --> 00:01:46.670
+A gente sabe que vai ter que dar um nome para ele,
+
+29
+00:01:46.810 --> 00:01:49.750
+que é aquelas quatro propriedades obrigatórias que a
+
+30
+00:01:49.750 --> 00:01:52.490
+gente tem no nosso arquivo de workflow, né?
+
+31
+00:01:53.160 --> 00:01:57.000
+É aqui o build-push de imagens.
+
+32
+00:01:57.530 --> 00:02:00.430
+Aqui a gente vai colocar qual que é o gatilho
+
+33
+00:02:00.430 --> 00:02:03.310
+que a gente quer que start esse nosso workflow.
+
+34
+00:02:03.710 --> 00:02:08.750
+No nosso caso aqui, vai ser sempre um push na
+
+35
+00:02:09.460 --> 00:02:14.600
+nossa branch main. E
+
+36
+00:02:17.000 --> 00:02:25.960
+aqui agora a gente vai declarar quais são os jobs que a gente quer que execute. Aqui, ó.
+
+37
+00:02:27.400 --> 00:02:29.580
+Quais são os jobs que a gente quer que execute.
+
+38
+00:02:30.270 --> 00:02:33.490
+Então aqui a gente vai dar um nome para ele. A
+
+39
+00:02:43.480 --> 00:02:45.880
+gente declara onde a gente quer que isso...
+
+40
+00:02:46.540 --> 00:02:51.940
+Execute, né? No nosso caso, a gente está usando uma máquina Ubuntu, da
+
+41
+00:02:53.020 --> 00:02:57.940
+última versão. E agora a gente vai declarar os nossos steps, ou seja,
+
+42
+00:02:58.040 --> 00:03:01.100
+cada passo que a gente quer que execute nesse nosso workflow.
+
+43
+00:03:02.220 --> 00:03:09.130
+Bom, o primeiro passo que a gente vai executar aqui, a gente sempre faz o
+
+44
+00:03:12.140 --> 00:03:14.040
+checkout do código. Por
+
+45
+00:03:18.800 --> 00:03:22.200
+que a gente sempre faz o checkout do código?
+
+46
+00:03:24.680 --> 00:03:31.240
+Sempre que a gente cria um novo workflow, aqui a gente declara o job,
+
+47
+00:03:31.360 --> 00:03:37.900
+a gente está declarando cada etapa aqui do nosso workflow, da nossa pipeline.
+
+48
+00:03:38.870 --> 00:03:43.810
+Bom, e aqui só relembrando, a gente sempre faz o checkout do nosso código,
+
+49
+00:03:43.910 --> 00:03:47.410
+porque sempre que a gente declara aqui o runner,
+
+50
+00:03:47.650 --> 00:03:52.290
+ele é uma máquina nova, ele é lá um espaço vazio, que não tem nada.
+
+51
+00:03:52.940 --> 00:03:55.920
+Se a gente sai configurando aqui, mandando ele fazer build,
+
+52
+00:03:56.140 --> 00:03:58.880
+ele vai dar erro, porque ele não vai ter nada para fazer build,
+
+53
+00:03:58.940 --> 00:04:02.360
+ele não vai ter nem o Dockerfile, nem o nosso código. Então,
+
+54
+00:04:02.420 --> 00:04:07.020
+essa primeira etapa aqui é sempre importante a gente declarar.
+
+55
+00:04:08.790 --> 00:04:13.350
+Bom, depois que a gente fez lá o nosso checkout do nosso código,
+
+56
+00:04:13.470 --> 00:04:17.590
+a gente precisa fazer algumas configurações antes de habilitar
+
+57
+00:04:17.590 --> 00:04:19.930
+lá a execução no nosso Docker Hub.
+
+58
+00:04:20.850 --> 00:04:24.890
+Antes da gente habilitar... a execução, o build no nosso Docker,
+
+59
+00:04:25.010 --> 00:04:28.030
+que a gente precisa configurar o
+
+60
+00:04:29.790 --> 00:04:30.830
+Docker Build.
+
+61
+00:04:31.680 --> 00:04:33.560
+Aqui, nessa etapa,
+
+62
+00:04:33.640 --> 00:04:40.420
+a gente está pegando uma action que é responsável por preparar
+
+63
+00:04:40.420 --> 00:04:44.320
+o setup para a gente poder utilizar as configurações do Docker.
+
+64
+00:04:44.540 --> 00:04:49.180
+Esse é um passo importante que se a gente não faz...
+
+65
+00:04:49.590 --> 00:04:54.750
+a nossa etapa, o nosso step de execução do Docker vai falhar,
+
+66
+00:04:54.770 --> 00:04:58.390
+porque ele não teve essas configurações previamente feitas.
+
+67
+00:04:58.830 --> 00:05:03.030
+É a mesma coisa, é um passo parecido com o checkout do nosso código.
+
+68
+00:05:03.580 --> 00:05:06.940
+Então, essa aqui é uma etapa de preparação para a
+
+69
+00:05:06.940 --> 00:05:10.580
+gente poder executar o build nos próximos steps.
+
+70
+00:05:11.610 --> 00:05:18.590
+Bom, depois que a gente configura aqui o nosso Docker build, a gente precisa...
+
+71
+00:05:19.180 --> 00:05:24.380
+fazer o login no nosso Docker, né? Lembre que aqui na linha de comando,
+
+72
+00:05:24.400 --> 00:05:27.280
+antes da gente enviar a imagem lá pro Docker,
+
+73
+00:05:27.360 --> 00:05:29.100
+a gente tem que fazer o login no Docker.
+
+74
+00:05:29.340 --> 00:05:33.960
+Então aqui a gente vai começar a configurar o nosso login.
+
+75
+00:05:35.560 --> 00:05:37.780
+Login no Docker Hub.
+
+76
+00:05:39.150 --> 00:05:43.150
+Aqui a gente também vai utilizar uma action que já existe.
+
+77
+00:05:43.510 --> 00:05:46.350
+Vou copiar aqui o nome já pra não escrever errado.
+
+78
+00:05:47.960 --> 00:05:49.060
+Essa action
+
+79
+00:05:49.960 --> 00:05:53.220
+É uma action já lá do Docker
+
+80
+00:05:53.220 --> 00:05:57.530
+que está configurada para fazer o login lá
+
+81
+00:05:58.110 --> 00:05:59.130
+na nossa ferramenta.
+
+82
+00:05:59.880 --> 00:06:03.440
+E aqui a gente passa alguns parâmetros.
+
+83
+00:06:04.910 --> 00:06:09.810
+Quais são os parâmetros que a gente precisa passar? Username e
+
+84
+00:06:11.820 --> 00:06:13.360
+Password.
+
+85
+00:06:14.290 --> 00:06:18.710
+Aqui nesse caso a gente iria declarar o
+
+86
+00:06:18.840 --> 00:06:23.420
+nosso usuário e a senha do nosso usuário.
+
+87
+00:06:24.020 --> 00:06:26.960
+Porém, se a gente declara aqui a senha dessa forma,
+
+88
+00:06:27.120 --> 00:06:30.580
+a gente está passando dados sensíveis que vão aparecer na pipeline.
+
+89
+00:06:31.790 --> 00:06:35.200
+Mas aqui a gente não pode expor informações
+
+90
+00:06:35.200 --> 00:06:39.380
+sensíveis como login e senha dentro da nossa pipeline.
+
+91
+00:06:39.860 --> 00:06:45.320
+É um arquivo que vai ficar lá no nosso repositório e qualquer um pode ver.
+
+92
+00:06:45.460 --> 00:06:51.000
+Ou seja, se o nosso repositório é público ou até mesmo dentro da empresa,
+
+93
+00:06:51.060 --> 00:06:53.520
+a gente está colocando informações sensíveis.
+
+94
+00:06:54.230 --> 00:06:56.130
+diretamente aqui para o usuário poder ver.
+
+95
+00:06:56.210 --> 00:07:00.470
+Isso aqui é uma falha grave de segurança. Bom, e para não acontecer isso,
+
+96
+00:07:00.570 --> 00:07:04.970
+a gente vai utilizar aqui dois recursos que a gente
+
+97
+00:07:04.970 --> 00:07:07.290
+vai aprender no detalhe um pouco mais para frente,
+
+98
+00:07:07.510 --> 00:07:11.830
+que é como guardar segredos e como criar variáveis
+
+99
+00:07:11.830 --> 00:07:13.950
+de ambiente aqui dentro da nossa pipeline.
+
+100
+00:07:14.430 --> 00:07:17.870
+Bom, e aqui nessa parte agora... de fazer o login,
+
+101
+00:07:18.050 --> 00:07:22.010
+a gente não pode deixar exposto aqui o nosso usuário e nem a nossa senha.
+
+102
+00:07:22.070 --> 00:07:23.890
+Isso aqui é uma falha grave de segurança.
+
+103
+00:07:24.410 --> 00:07:25.950
+E para não acontecer isso,
+
+104
+00:07:26.030 --> 00:07:30.450
+a gente vai utilizar alguns recursos que tem dentro do Git Hub Actions,
+
+105
+00:07:30.510 --> 00:07:34.910
+que é criar as variáveis de ambiente e também criar os secrets.
+
+106
+00:07:35.270 --> 00:07:39.050
+A diferença entre as duas, basicamente, é as variáveis de ambiente,
+
+107
+00:07:39.290 --> 00:07:40.970
+ela permite aparecer no log.
+
+108
+00:07:41.090 --> 00:07:46.130
+Ou seja, mesmo que eu coloque aqui, crie aqui a minha variável,
+
+109
+00:07:47.080 --> 00:07:49.300
+de ambiente, que
+
+110
+00:07:49.940 --> 00:07:52.460
+vai ser essa daqui, a
+
+111
+00:07:53.100 --> 00:07:57.300
+gente declara vars, e aí eu coloco o nome da
+
+112
+00:07:57.810 --> 00:08:03.880
+minha variável de ambiente que eu criei lá dentro do meu git.
+
+113
+00:08:05.610 --> 00:08:11.950
+Quando eu crio essas variáveis de ambiente aqui, a gente pode ver elas no log.
+
+114
+00:08:12.150 --> 00:08:16.750
+Então, quando chega aqui na etapa de login, o git vai lá,
+
+115
+00:08:16.830 --> 00:08:19.210
+recupera através desse prefixo aqui,
+
+116
+00:08:19.690 --> 00:08:25.050
+as variáveis que têm declaradas lá, cadastradas dentro da ferramenta,
+
+117
+00:08:25.170 --> 00:08:29.970
+pega esse docker -hub -username e exibe aqui pra gente na nossa pipeline.
+
+118
+00:08:30.730 --> 00:08:32.910
+Porém, as senhas,
+
+119
+00:08:32.930 --> 00:08:37.990
+como são informações restritas, né,
+
+120
+00:08:38.030 --> 00:08:40.970
+que precisam estar criptografadas, precisam estar,
+
+121
+00:08:41.110 --> 00:08:48.010
+a gente precisa garantir que essa informação não esteja de fácil acesso pra evitar
+
+122
+00:08:49.550 --> 00:08:55.590
+invasões, né, acesso, expor uma vulnerabilidade lá da nossa aplicação,
+
+123
+00:08:55.710 --> 00:09:02.560
+a gente utiliza outra chave dentro do nosso GitHub Action,
+
+124
+00:09:02.680 --> 00:09:03.760
+que são as Secrets.
+
+125
+00:09:04.080 --> 00:09:08.540
+As Secrets funcionam de uma forma similar nas variáveis de ambiente.
+
+126
+00:09:08.820 --> 00:09:14.180
+A diferença é que quando ele recupera uma Secret aqui, ele deixa o código,
+
+127
+00:09:14.260 --> 00:09:18.020
+a informação que está no log, ele deixa mascarado, ou seja,
+
+128
+00:09:18.100 --> 00:09:20.140
+ele aparece lá com um monte de asterisco
+
+129
+00:09:20.140 --> 00:09:25.360
+para impedir que essa informação esteja acessível no login.
+
+130
+00:09:25.580 --> 00:09:30.040
+E aí a gente garante que não vai ter nenhuma quebra, nenhuma informação,
+
+131
+00:09:30.220 --> 00:09:34.700
+nenhum vazamento de informação possibilitando ataques maliciosos
+
+132
+00:09:34.700 --> 00:09:36.200
+dentro da nossa conta do Docker.
+
+133
+00:09:37.410 --> 00:09:40.150
+Bom, depois que a gente fez o login,
+
+134
+00:09:40.370 --> 00:09:46.300
+criou o step de login aqui no nosso Docker Hub,
+
+135
+00:09:46.870 --> 00:09:53.070
+O que a gente vai fazer agora? Agora a gente vai gerar os metadados da nossa imagem.
+
+136
+00:09:53.390 --> 00:09:56.630
+Ou seja, a gente vai garantir a versão,
+
+137
+00:09:56.710 --> 00:09:57.910
+a rastreabilidade,
+
+138
+00:09:57.910 --> 00:10:02.030
+configurar a versão que a gente quer que seja criada lá no nosso Docker Hub,
+
+139
+00:10:02.170 --> 00:10:03.510
+lá da nossa imagem.
+
+140
+00:10:06.110 --> 00:10:08.710
+Aí aqui a gente vai usar uma action também,
+
+141
+00:10:08.770 --> 00:10:13.490
+que já é da Docker, que está preparada para isso.
+
+142
+00:10:13.830 --> 00:10:17.410
+E aqui a gente vai passar alguns parâmetros que a gente quer trabalhar.
+
+143
+00:10:18.540 --> 00:10:21.560
+Aqui a gente vai declarar qual o nome da nossa imagem,
+
+144
+00:10:21.660 --> 00:10:24.320
+como que a gente quer que a nossa imagem chame.
+
+145
+00:10:26.490 --> 00:10:30.350
+Aqui no nosso caso, a gente está utilizando o prefixo,
+
+146
+00:10:30.350 --> 00:10:33.650
+que é o nosso username, barra demo app,
+
+147
+00:10:33.870 --> 00:10:37.390
+que é o nome que a gente está dando aqui para a nossa imagem.
+
+148
+00:10:41.340 --> 00:10:46.380
+Aqui a gente vai adicionar quais são as tags que a gente quer atilar essa imagem.
+
+149
+00:10:47.180 --> 00:10:49.720
+E aqui um ponto importante, quando eu quero...
+
+150
+00:10:50.010 --> 00:10:52.910
+passar um parâmetro onde vai ter quebra de linha a
+
+151
+00:10:52.910 --> 00:10:55.830
+Gente, usa o pipe aí. A gente quebra
+
+152
+00:10:55.830 --> 00:10:58.570
+a linha e tudo que tiver abaixo desse pipe
+
+153
+00:10:58.570 --> 00:11:03.270
+Aqui a gente consegue declarar quebrando linhas, então consigo
+
+154
+00:11:03.270 --> 00:11:09.330
+dar o tipo dessa tag. Quando a gente declara o tipo com esse tag aqui, ele vai estar
+
+155
+00:11:09.330 --> 00:11:12.390
+vinculado ao hash que é gerado no nosso commit
+
+156
+00:11:12.390 --> 00:11:19.130
+Ou seja, aquele ID lá, aquele ID alfanumérico enorme lá
+
+157
+00:11:19.680 --> 00:11:24.360
+Ele vai ser adicionado aqui como o prefixo ID da nossa tag.
+
+158
+00:11:24.560 --> 00:11:26.680
+E por que a gente coloca esse type?
+
+159
+00:11:26.820 --> 00:11:31.380
+Porque a gente vai saber sempre qual commit gerou aquela imagem. Então,
+
+160
+00:11:31.440 --> 00:11:37.340
+a gente deixa atrelado o código que a gente está subindo com a versão da imagem.
+
+161
+00:11:38.000 --> 00:11:40.760
+Bom, depois que a gente declarou qual é o tipo
+
+162
+00:11:40.760 --> 00:11:43.700
+de hash que a gente quer que seja criado,
+
+163
+00:11:43.720 --> 00:11:45.920
+vinculado com o nosso commit,
+
+164
+00:11:46.120 --> 00:11:48.020
+a gente quer informar também...
+
+165
+00:11:48.380 --> 00:11:50.640
+que a gente só quer atualizar para a versão
+
+166
+00:11:50.640 --> 00:11:54.220
+latest quando a gente estiver na branch principal.
+
+167
+00:11:55.170 --> 00:12:00.960
+Ou seja, quando a gente criar alguma feature, aqui no nosso exemplo,
+
+168
+00:12:00.980 --> 00:12:04.800
+a gente ainda não fez vários steps com vários ambientes.
+
+169
+00:12:05.020 --> 00:12:07.160
+Mas se a gente tivesse aqui um ambiente,
+
+170
+00:12:07.320 --> 00:12:12.040
+uma branch feature, ou um ambiente aqui de homologação,
+
+171
+00:12:12.180 --> 00:12:16.440
+então a gente só vai gerar a versão latest da nossa...
+
+172
+00:12:17.120 --> 00:12:22.800
+Da nossa imagem aqui. Quando a gente estiver na branch main. Ou seja,
+
+173
+00:12:22.800 --> 00:12:26.140
+a gente vai garantir que a versão final do nosso código
+
+174
+00:12:26.800 --> 00:12:29.680
+gere uma nova versão para a nossa imagem.
+
+175
+00:12:31.660 --> 00:12:34.720
+Bom, agora que a gente já gerou os nossos metadados.
+
+176
+00:12:34.900 --> 00:12:38.780
+Fez o nosso login lá no nosso Docker Hub.
+
+177
+00:12:39.820 --> 00:12:43.100
+Configurou o build e o checkout do código.
+
+178
+00:12:43.320 --> 00:12:45.120
+Agora que a gente preparou todo o ambiente.
+
+179
+00:12:45.400 --> 00:12:50.960
+Agora sim, a gente vem para a etapa que realmente vai fazer todo o trabalho.
+
+180
+00:12:52.270 --> 00:12:54.970
+Aqui para cima só foi preparando o ambiente.
+
+181
+00:12:55.350 --> 00:12:59.980
+Agora a gente vai fazer o build e push da imagem.
+
+182
+00:13:00.640 --> 00:13:03.800
+E aqui a gente vai fazer o nosso build e push da nossa imagem.
+
+183
+00:13:04.160 --> 00:13:08.440
+Aqui nesse contexto, a gente vai usar uma action que
+
+184
+00:13:08.440 --> 00:13:11.460
+já faz toda essa parte para a gente do Docker.
+
+185
+00:13:11.680 --> 00:13:17.340
+Então, o que ela vai fazer? Ela vai fazer o build e vai fazer o push da nossa imagem.
+
+186
+00:13:17.920 --> 00:13:19.360
+E como que ela vai fazer isso, né?
+
+187
+00:13:19.420 --> 00:13:23.640
+Aí a gente vai passar os parâmetros para ela poder trabalhar dessa forma.
+
+188
+00:13:25.130 --> 00:13:28.410
+Bom, e como que esse build push
+
+189
+00:13:28.410 --> 00:13:33.270
+action dessa nossa action do Docker vai funcionar? Bom,
+
+190
+00:13:33.310 --> 00:13:34.830
+a gente vai passar alguns parâmetros.
+
+191
+00:13:35.030 --> 00:13:38.950
+E o primeiro parâmetro que a gente vai passar é o context. Ou seja,
+
+192
+00:13:39.010 --> 00:13:42.890
+ele vai falar para a gente aqui que é no diretório raiz
+
+193
+00:13:42.890 --> 00:13:45.850
+de onde está o Dockerfile que ele precisa fazer o build.
+
+194
+00:13:46.620 --> 00:13:49.260
+Toda essa imagem, de todo esse conteúdo aqui.
+
+195
+00:13:50.230 --> 00:13:54.170
+Bom, e o que vai acontecer, né, depois da gente falar o context,
+
+196
+00:13:54.330 --> 00:13:58.610
+ou seja, eu quero que a partir do Dockerfile, toda essa parte aqui,
+
+197
+00:13:58.750 --> 00:14:01.810
+todos os conteúdos que estão aqui na raiz, né,
+
+198
+00:14:01.890 --> 00:14:05.910
+dentro do mesmo diretório do Dockerfile, seja buildado,
+
+199
+00:14:05.990 --> 00:14:10.790
+a gente vai vir aqui e vai habilitar o push.
+
+200
+00:14:11.550 --> 00:14:17.930
+Ou seja, se a gente não passar o push aqui como true, ele faz apenas o build.
+
+201
+00:14:18.050 --> 00:14:22.410
+Mas não envia para a nossa conta Docker as informações que a gente precisa.
+
+202
+00:14:22.610 --> 00:14:25.470
+Ou seja, ele só ia fazer o build local,
+
+203
+00:14:25.710 --> 00:14:30.850
+mas não ia fazer o envio da imagem lá para o nosso registro de imagens Docker.
+
+204
+00:14:31.890 --> 00:14:34.090
+Bom, agora os próximos parâmetros.
+
+205
+00:14:34.130 --> 00:14:38.190
+A gente vai utilizar tags e a gente vai recuperar.
+
+206
+00:14:38.430 --> 00:14:42.890
+Do step anterior aqui. Que a gente criou. Os nossos metadados.
+
+207
+00:14:43.070 --> 00:14:44.750
+Ou seja, a gente vai vir aqui.
+
+208
+00:14:46.050 --> 00:14:48.550
+E declarar. Steps.
+
+209
+00:14:49.070 --> 00:14:53.270
+A gente vai usar. Esse ID. Identificador aqui. Desse step.
+
+210
+00:14:56.590 --> 00:15:01.090
+Para declarar para ele. Assim. Dos steps. Que têm. O ID.
+
+211
+00:15:01.630 --> 00:15:05.290
+Meta. Eu quero que você pegue. A saída.
+
+212
+00:15:07.050 --> 00:15:12.630
+Essa imagem. Gera. Tags e labels. Para a gente. Ou seja. Nessa informação aqui.
+
+213
+00:15:13.020 --> 00:15:15.460
+Eu quero que você pegue do step meta
+
+214
+00:15:15.460 --> 00:15:20.360
+a saída que ele gerou de nome tags.
+
+215
+00:15:26.220 --> 00:15:34.140
+E aqui eu tenho que declarar como uma variável. Agora está certinho.
+
+216
+00:15:35.820 --> 00:15:40.360
+E também os labels que ele criou. E aí,
+
+217
+00:15:40.440 --> 00:15:43.500
+esses labels eu também vou declarar como uma variável.
+
+218
+00:15:43.980 --> 00:15:47.140
+Quero que ele recupere dos steps, ou seja,
+
+219
+00:15:47.340 --> 00:15:51.060
+dessa propriedade aqui, o ID meta.
+
+220
+00:15:52.780 --> 00:15:58.880
+E a saída que foi gerada com o nome labels. Ou seja,
+
+221
+00:15:59.000 --> 00:16:02.320
+ele vai recuperar as tags que a gente criou aqui e
+
+222
+00:16:02.320 --> 00:16:09.060
+os nossos labels para setar aqui a informação da nossa imagem.
+
+223
+00:16:11.500 --> 00:16:16.360
+Bom, aqui a nossa pipeline já está pronta para executar. Já está configurada,
+
+224
+00:16:16.380 --> 00:16:19.840
+já fez o checkout do código, configurou o Docker Build,
+
+225
+00:16:20.080 --> 00:16:23.200
+fez login no nosso Docker, gerou...
+
+226
+00:16:23.420 --> 00:16:26.400
+os metadados para identificação da nossa imagem, né,
+
+227
+00:16:26.480 --> 00:16:27.840
+que a gente vai utilizar aqui embaixo.
+
+228
+00:16:28.200 --> 00:16:32.940
+E uma coisa que eu já vou setar aqui para a gente é o cache.
+
+229
+00:16:33.220 --> 00:16:36.180
+Eu vou deixar essas duas informações aqui e a gente
+
+230
+00:16:36.180 --> 00:16:38.940
+vai falar um pouco mais detalhado mais para frente,
+
+231
+00:16:39.060 --> 00:16:40.060
+mas só para saber,
+
+232
+00:16:40.120 --> 00:16:44.560
+eu estou habilitando o cache e permitindo que nas próximas execuções
+
+233
+00:16:44.560 --> 00:16:49.880
+ele possa reutilizar aquilo que ele já fez da primeira vez
+
+234
+00:16:53.740 --> 00:16:55.060
+reutiliza, ou seja,
+
+235
+00:16:55.140 --> 00:16:58.640
+ele só vai criar um novo step ou gerar
+
+236
+00:16:58.640 --> 00:17:03.260
+uma nova camada do nosso Dockerfile se for preciso,
+
+237
+00:17:03.480 --> 00:17:06.900
+se for modificado. E aquilo que não foi modificado,
+
+238
+00:17:06.940 --> 00:17:09.000
+ele já mantém e reaproveita.
+
+239
+00:17:09.120 --> 00:17:13.160
+Mas isso aqui a gente detalha melhor no próximo módulo que
+
+240
+00:17:13.160 --> 00:17:17.120
+a gente vai falar de alguns recursos avançados do GitHub Actions.
+
+241
+00:17:18.820 --> 00:17:21.300
+Bom, e agora que o nosso arquivo está pronto,
+
+242
+00:17:21.810 --> 00:17:27.770
+Vamos fazer o nosso commit, o nosso git commit,
+
+243
+00:17:28.280 --> 00:17:34.860
+né? O push para o nosso repositório git para ver essa esteira executando.
+
+244
+00:17:35.270 --> 00:17:37.230
+Bom, git status, né?
+
+245
+00:17:37.310 --> 00:17:43.740
+Só para garantir que eu quero só subir o que foi alterado.
+
+246
+00:17:43.980 --> 00:17:45.260
+Então, o git add.
+
+247
+00:17:46.240 --> 00:17:49.240
+Ah, vamos informar um ponto importante também.
+
+248
+00:17:51.050 --> 00:17:55.910
+Como a gente está subindo dois arquivos aqui de workflow, se
+
+249
+00:17:56.620 --> 00:18:00.860
+a gente subir dessa forma, os dois vão ser executados. Como esse daqui,
+
+250
+00:18:01.080 --> 00:18:04.100
+a gente só queria fazer o build lá do passo anterior.
+
+251
+00:18:04.600 --> 00:18:07.880
+Bom, e aqui a gente tem dois arquivos aqui no nosso workflow.
+
+252
+00:18:08.780 --> 00:18:14.360
+Como os dois estão declarados aqui para executar sempre em um push,
+
+253
+00:18:14.580 --> 00:18:19.520
+e esse aqui no push para main, que são a mesma coisa que a gente vai utilizar.
+
+254
+00:18:20.020 --> 00:18:23.020
+Eu vou deletar esse aqui da aula anterior pra gente não
+
+255
+00:18:23.020 --> 00:18:26.450
+ficar com conteúdo pra gente não ficar com mais
+
+256
+00:18:26.450 --> 00:18:29.430
+de um build executando sendo que esse aqui já não
+
+257
+00:18:29.430 --> 00:18:34.520
+precisa mais então eu vou deletar do nosso ambiente e
+
+258
+00:18:36.220 --> 00:18:39.880
+aí agora eu dou mais um git status vai
+
+259
+00:18:41.030 --> 00:18:47.090
+ter lá a informação do arquivo que foi deletado eu vou adicionar ele também e
+
+260
+00:18:51.510 --> 00:18:56.430
+agora eu vou dar um git commit e colocar a nossa mensagem e aqui vai ser a nossa
+
+261
+00:19:03.940 --> 00:19:07.700
+execução no Docker Hub quando
+
+262
+00:19:13.780 --> 00:19:16.120
+faltou o -t e
+
+263
+00:19:20.210 --> 00:19:22.190
+aqui o git push agora
+
+264
+00:19:24.470 --> 00:19:27.970
+a gente vai ver a nossa pipeline sendo executada bom,
+
+265
+00:19:29.470 --> 00:19:33.750
+aqui está a execução do nosso Docker Hub a gente vai acessar
+
+266
+00:19:33.750 --> 00:19:38.050
+aqui e vai acompanhar o que está acontecendo lá na nossa pipeline ele
+
+267
+00:19:41.800 --> 00:19:45.100
+já fez o checkout do código recuperou
+
+268
+00:19:49.390 --> 00:19:53.210
+todas as informações configurou o nosso Docker
+
+269
+00:19:53.990 --> 00:19:56.090
+Build aqui deu
+
+270
+00:19:57.370 --> 00:20:01.490
+sucesso no nosso login, no nosso Docker. Aqui,
+
+271
+00:20:03.580 --> 00:20:07.980
+ele exibe a informação
+
+272
+00:20:07.980 --> 00:20:10.610
+da nossa variável de ambiente,
+
+273
+00:20:10.990 --> 00:20:14.630
+porém a informação de secrets ele deixa mascarada aqui.
+
+274
+00:20:14.790 --> 00:20:17.590
+Por quê? Porque é uma informação sensível.
+
+275
+00:20:17.610 --> 00:20:20.090
+E toda informação sensível de senhas,
+
+276
+00:20:20.130 --> 00:20:24.710
+em vez da gente utilizar aqui como variável de ambiente,
+
+277
+00:20:24.810 --> 00:20:26.330
+a gente utiliza como secrets.
+
+278
+00:20:27.030 --> 00:20:30.010
+A AWS tem um serviço parecido, que é o Secrets Manager,
+
+279
+00:20:30.250 --> 00:20:32.950
+onde a gente cria lá as nossas chaves,
+
+280
+00:20:32.970 --> 00:20:36.910
+e ele faz a criptografia e a ocultação dessa informação,
+
+281
+00:20:37.190 --> 00:20:40.230
+para ela não ser exibida, não estar de fácil acesso.
+
+282
+00:20:40.750 --> 00:20:45.250
+Bom, depois que ele fez o login no nosso Docker Hub,
+
+283
+00:20:45.330 --> 00:20:48.790
+ele gerou os metadados que a gente precisa,
+
+284
+00:20:49.090 --> 00:20:52.490
+os metadados que a gente declarou lá para ser utilizado.
+
+285
+00:20:52.860 --> 00:20:55.320
+que a gente quer utilizar as nossas tags,
+
+286
+00:20:55.440 --> 00:20:59.200
+como a gente quer criar essas tags, né?
+
+287
+00:20:59.260 --> 00:21:02.560
+Aqui, seguindo aquele padrão do hash,
+
+288
+00:21:02.560 --> 00:21:05.700
+ele gera com o início do nosso hash,
+
+289
+00:21:05.880 --> 00:21:11.420
+que foi feito o commit, e aqui ele também faz a definição dos labels,
+
+290
+00:21:11.600 --> 00:21:13.320
+ou seja, ele coloca aqui as
+
+291
+00:21:14.060 --> 00:21:20.780
+tags, as labels, com base no conteúdo que a gente tem aqui na nossa imagem.
+
+292
+00:21:21.290 --> 00:21:25.790
+E aqui a nossa pipeline deu certo. E aqui o build e push da nossa imagem.
+
+293
+00:21:26.190 --> 00:21:32.050
+Aqui ele utilizou as configurações do build .exe, do Docker, tá vendo?
+
+294
+00:21:33.520 --> 00:21:36.620
+Carregou as propriedades do Dockerfile.
+
+295
+00:21:37.620 --> 00:21:40.300
+Fez a autenticação, fez o pull do Maven.
+
+296
+00:21:41.670 --> 00:21:46.490
+Adicionou as libraries lá que a gente precisa para executar o nosso pacote.
+
+297
+00:21:48.020 --> 00:21:52.020
+Vamos procurar aqui. Fez o download das dependências aqui.
+
+298
+00:21:56.350 --> 00:21:59.270
+recuperou do workdir app, está
+
+299
+00:22:00.200 --> 00:22:02.040
+fazendo o build da nossa aplicação,
+
+300
+00:22:03.610 --> 00:22:06.270
+fez o build de tudo,
+
+301
+00:22:06.430 --> 00:22:10.710
+Vamos ver aqui a etapa onde ele faz o push da nossa imagem.
+
+302
+00:22:11.590 --> 00:22:14.570
+Fez todo o build, push da imagem que
+
+303
+00:22:22.000 --> 00:22:27.490
+gerou um build, fez o upload dos arquivos aqui, a confirmação,
+
+304
+00:22:27.670 --> 00:22:32.410
+informa que fez o upload do artefato aqui que a gente tem,
+
+305
+00:22:33.130 --> 00:22:36.450
+finalizou, o login.
+
+306
+00:22:37.260 --> 00:22:43.720
+E finalizou a nossa etapa lá de fazendo cleanup da nossa imagem. Bom,
+
+307
+00:22:46.870 --> 00:22:49.450
+agora a gente vai ver a nossa imagem lá no nosso Docker Hub.
+
+308
+00:22:56.700 --> 00:22:59.380
+Bom, aqui depois que ele fez toda essa etapa.
+
+309
+00:22:59.740 --> 00:23:03.240
+Depois que ele fez o build, fez o push e limpou lá.
+
+310
+00:23:04.520 --> 00:23:06.520
+Liberou o espaço da nossa imagem, né?
+
+311
+00:23:07.810 --> 00:23:10.130
+Depois que ele finaliza... Bom,
+
+312
+00:23:11.590 --> 00:23:15.090
+depois que ele finalizou o build e fez o push da nossa imagem.
+
+313
+00:23:15.170 --> 00:23:19.720
+Ele vai lá e começa a limpar, né? A máquina que ele está utilizando. Os steps.
+
+314
+00:23:19.920 --> 00:23:25.500
+Liberando lá o espaço. E a utilização da máquina. No nosso Docker. E aqui.
+
+315
+00:23:25.600 --> 00:23:29.520
+Nos nossos repositórios. Foi feito o upload da nossa imagem.
+
+316
+00:23:29.900 --> 00:23:31.200
+Está com acesso público.
+
+317
+00:23:31.800 --> 00:23:33.380
+E aqui. Está
+
+318
+00:23:34.180 --> 00:23:40.570
+a versão. Que a gente acabou de fazer o upload lá. E aqui.
+
+319
+00:23:41.670 --> 00:23:43.750
+Como a gente gerou o nosso chat.
+
+320
+00:23:44.560 --> 00:23:45.600
+Que é legal.
+
+321
+00:23:46.260 --> 00:23:47.500
+Aqui ele gerou.
+
+322
+00:23:48.140 --> 00:23:50.820
+Na nossa demo app. Ele gerou esse chat.
+
+323
+00:23:51.640 --> 00:23:53.480
+E esse versionamento aqui.
+
+324
+00:23:55.260 --> 00:23:59.800
+Desse build que a gente fez. Ele registrou aqui. Dentro.
+
+325
+00:24:00.920 --> 00:24:02.320
+Do nosso Docker Hub.
+
+326
+00:24:03.790 --> 00:24:08.770
+Depois que ele gerou. Fez o build aqui da nossa aplicação. Gerou os metadados.
+
+327
+00:24:09.210 --> 00:24:11.270
+Fez o build da nossa imagem.
+
+328
+00:24:11.490 --> 00:24:15.770
+Fez o push lá no nosso Docker Hub. A gente pode vir aqui.
+
+329
+00:24:17.570 --> 00:24:23.790
+A gente pode vir aqui. E conferir. que essa versão aqui que foi gerada com essa tag,
+
+330
+00:24:23.970 --> 00:24:29.830
+está aqui dentro do nosso repositório. Então aqui, acabou de ser feito um update,
+
+331
+00:24:30.270 --> 00:24:33.130
+a gente acessa o nosso demo app,
+
+332
+00:24:33.330 --> 00:24:37.650
+e a gente pode ver aqui as versões de tags que foram criadas.
+
+333
+00:24:37.930 --> 00:24:43.010
+Aqui, o mesmo chat que a gente tem criado aqui no BitHub, é
+
+334
+00:24:46.080 --> 00:24:52.940
+o que tem aqui dentro do nosso repositório do Docker Hub. Ou seja,
+
+335
+00:24:53.400 --> 00:24:59.320
+Nessa aula, nessa demo, a gente viu como configurar a nossa pipeline,
+
+336
+00:24:59.560 --> 00:25:04.140
+como fazer login no nosso Docker Hub e como fazer
+
+337
+00:25:04.140 --> 00:25:08.600
+o push dessa imagem lá no servidor do Docker Hub.
+
+338
+00:25:08.880 --> 00:25:12.320
+Bom, essa aplicação ficou acessível e o nosso
+
+339
+00:25:12.320 --> 00:25:16.740
+app está disponível para ser deployado em qualquer servidor.
+
+340
+00:25:16.860 --> 00:25:22.880
+Ou seja, a gente pode pegar agora esse demo app com esse prefixo, né?
+
+341
+00:25:23.520 --> 00:25:27.000
+e fazer o deploy em qualquer servidor. Ou seja,
+
+342
+00:25:27.120 --> 00:25:32.860
+a nossa aplicação está acessível para a gente utilizar nos ambientes lá,
+
+343
+00:25:32.940 --> 00:25:34.300
+para a gente fazer o deploy agora.
+
+344
+00:25:36.360 --> 00:25:39.680
+Bom, e agora a gente está aqui com a nossa app
+
+345
+00:25:39.680 --> 00:25:45.320
+publicada e disponível para ser recuperada e fazer o deploy nos servidores,
+
+346
+00:25:45.560 --> 00:25:48.360
+que é os próximos passos dos próximos módulos,
+
+347
+00:25:48.460 --> 00:25:52.040
+que a gente vai aprender agora como pegar essa imagem aqui,
+
+348
+00:25:52.140 --> 00:25:53.720
+que está no nosso Docker Hub,
+
+349
+00:25:54.310 --> 00:25:59.170
+e utilizar ela para aplicar e fazer o deploy lá no nosso cluster Kubernetes.
+

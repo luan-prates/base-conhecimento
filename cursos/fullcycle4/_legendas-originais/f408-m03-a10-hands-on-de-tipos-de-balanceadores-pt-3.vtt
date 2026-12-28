@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Bom, o provisionamento já finalizou.
+
+2
+00:00:04.440 --> 00:00:10.040
+Acho que agora, como a topologia não é muito diferente do exemplo anterior,
+
+3
+00:00:10.980 --> 00:00:20.320
+eu vou só mostrar para vocês como ficou a configuração do Application Load Balancer nesse contexto.
+
+4
+00:00:20.320 --> 00:00:22.440
+Então, vou vir aqui em EC2.
+
+5
+00:00:24.040 --> 00:00:26.880
+Vamos vir aqui em Load Balancers,
+
+6
+00:00:29.300 --> 00:00:36.360
+aqui está o nosso Load Balancer, que é Round and Round, e aqui você pode ver que a regra padrão
+
+7
+00:00:36.360 --> 00:00:41.540
+está com fixa de responsa, onde ele vai responder com 404, caso ele não der,
+
+8
+00:00:42.720 --> 00:00:47.640
+match com nenhum critério de roteamento e aqui na tabela de rotas
+
+9
+00:00:47.640 --> 00:00:49.000
+a gente pode ver que tem
+
+10
+00:00:49.000 --> 00:00:51.260
+o path pattern users
+
+11
+00:00:51.260 --> 00:00:52.940
+ou users qualquer
+
+12
+00:00:52.940 --> 00:00:54.820
+outra URL
+
+13
+00:00:54.820 --> 00:00:57.240
+adicional, ele vai redirecionar
+
+14
+00:00:57.240 --> 00:00:58.220
+para um nó 2
+
+15
+00:00:58.220 --> 00:01:01.160
+seguindo se ele
+
+16
+00:01:01.160 --> 00:01:02.800
+também for um dns
+
+17
+00:01:02.800 --> 00:01:05.240
+apilaboratorio.com.br
+
+18
+00:01:05.240 --> 00:01:12.140
+e para o laboratorio.com.br,
+
+19
+00:01:12.840 --> 00:01:16.260
+se caso vier só esse DNS aqui sem o subdomínio,
+
+20
+00:01:16.400 --> 00:01:17.700
+ele direciona para o nome.
+
+21
+00:01:18.240 --> 00:01:19.500
+E aqui está a regra padrão.
+
+22
+00:01:21.920 --> 00:01:24.260
+Voltando aqui para as nossas instruções,
+
+23
+00:01:24.460 --> 00:01:26.240
+então a primeira coisa que eu vou fazer,
+
+24
+00:01:26.240 --> 00:01:31.880
+eu vou exportar as conversões de DNS e IP como a gente já vinha fazendo nos nossos exemplos.
+
+25
+00:01:36.820 --> 00:01:40.520
+E aqui está o DNS e o IP público desse DNS.
+
+26
+00:01:42.260 --> 00:01:46.580
+Vamos fazer aqui um teste para ver se está dando 404.
+
+27
+00:01:46.720 --> 00:01:51.480
+Então, eu estou usando o DNS aqui que eu trouxe, que é o DNS do Load Balancer.
+
+28
+00:01:52.260 --> 00:01:55.980
+E vou tentar fazer uma chamada diretamente para o DNS.
+
+29
+00:01:59.280 --> 00:02:02.000
+Então, aqui ele já respondeu como 404.
+
+30
+00:02:03.220 --> 00:02:05.560
+E eu vou fazer o mesmo teste para o path
+
+31
+00:02:05.560 --> 00:02:07.200
+bar users que a gente tem ali
+
+32
+00:02:07.200 --> 00:02:09.280
+na nossa
+
+33
+00:02:09.280 --> 00:02:11.640
+configuração do load base de
+
+34
+00:02:11.640 --> 00:02:13.640
+rotamento. Então ele respondeu
+
+35
+00:02:13.640 --> 00:02:15.120
+como 404 também.
+
+36
+00:02:18.820 --> 00:02:19.420
+Aqui,
+
+37
+00:02:19.900 --> 00:02:21.300
+para a gente poder resolver como
+
+38
+00:02:21.300 --> 00:02:23.420
+a gente não tem para esse contexto
+
+39
+00:02:23.420 --> 00:02:26.020
+esse DNS de fato publicado,
+
+40
+00:02:26.020 --> 00:02:33.320
+então eu estou usando o comando curr com a visão de configuração de resolve,
+
+41
+00:02:33.500 --> 00:02:40.020
+onde eu passo para ele qual é o DNS porta, o endereço de IP que eu exportei daquele DNS.
+
+42
+00:02:40.900 --> 00:02:45.480
+Então, quando eu mandar com esse DNS na URL, ele vai
+
+43
+00:02:45.480 --> 00:02:47.740
+e a definição de porta
+
+44
+00:02:47.740 --> 00:02:49.620
+que é 80, que é implícita
+
+45
+00:02:49.620 --> 00:02:51.680
+por ser uma chamada
+
+46
+00:02:51.680 --> 00:02:53.500
+HTTP, então ele vai trocar
+
+47
+00:02:53.500 --> 00:02:55.140
+esse DNS porta
+
+48
+00:02:55.140 --> 00:02:57.640
+pelo endereço de IP
+
+49
+00:02:57.640 --> 00:02:59.580
+e ele vai acabar mandando no header
+
+50
+00:02:59.580 --> 00:03:01.840
+a definição desse DNS
+
+51
+00:03:01.840 --> 00:03:03.200
+aqui pra gente poder fazer o teste
+
+52
+00:03:03.200 --> 00:03:07.800
+então a definição desse DNS aqui para a gente poder fazer o teste.
+
+53
+00:03:19.820 --> 00:03:25.120
+Então, vamos executar aqui. Então, como estava previsto lá, o Node 2 respondeu e vamos fazer o mesmo teste para aplicar a rota para o laboratório.com.br,
+
+54
+00:03:27.880 --> 00:03:30.600
+que teoricamente ele deveria cair no Node 1.
+
+55
+00:03:32.600 --> 00:03:33.860
+E ele caiu no Node 1.
+
+56
+00:03:38.140 --> 00:03:38.540
+Bom, para esse laboratório seria isso.
+
+57
+00:03:41.320 --> 00:03:44.120
+Vamos só fazer o cleanup do nosso ambiente.
+
+58
+00:03:49.180 --> 00:03:56.320
+Após executar o comando aqui, somente certifique-se de voltar aqui no CloudFormation e verificar que ele está com delete in progress.
+

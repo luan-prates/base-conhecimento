@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:20.520
+Nesta aula, nós vamos falar sobre o SecComp, que já foi falado aqui no curso. Ele é a abreviação do Secure Computant. E aí você pode acrescentar o mode no final ou sem o mode. E ele é um recurso do Kernel do Linux que permite fazer filtragem das syscalls que podem ser chamadas pelos processos.
+
+2
+00:00:20.870 --> 00:00:38.030
+Ele vai permitir um controle muito mais granular e mais fino que as Capabilities. Inclusive, ele fica mais ainda num baixo nível quando nós estamos usando e pode ser usado Capabilities e SecComps ao mesmo tempo, tá?
+
+3
+00:00:38.840 --> 00:01:07.700
+Vamos entender como que seria um processo, inclusive, que nós podemos começar a fazer uma comparação, porque eu tenho que usar os dois, ou se dá para usar os dois ao mesmo tempo? Vamos pegar aqui um processo de um container, que você fez ali habilitação de Capabilities e fez habilitação de SACCOMP. Então, se um processo tentar fazer alguma operação que depende do kernel do Linux, então vai ser habilitado primeiro o Linux Capabilities.
+
+4
+00:01:08.270 --> 00:01:34.480
+Vai que essa operação depende ali do CapNetBindService para poder fazer o bind com portas? Então, a primeira coisa, o Linux Capability vai ser habilitado. Ah, o processo tem essa permissão? Nós vimos como habilitar ali em nível de container. Se não tiver a permissão, ele vai colocar um PermissionDenied. Ok. Então, nem vai no SecComp. Agora, se tiver a permissão,
+
+5
+00:01:35.530 --> 00:01:51.740
+e tiver habilitado o seccomp, então vai ser chamado um filtro dessas syscalls. Então nesse filtro nós vamos ter uma série de regrinhas. Nós podemos ter inclusive um arquivo complexo, eu vou mostrar isso daqui a pouco.
+
+6
+00:01:52.320 --> 00:02:18.680
+Então, ali vai estar descrito se essa syscall, que vai ser a syscall bind, está permitida ou não. Então, ali na minha lista, se estiver permitida, ok, a operação vai ser executada, é retornado ali o resultado do processo. Caso contrário, operação não permitida. Então, aqui nós podemos ver que, independente da capability estar habilitada ou não para o processo,
+
+7
+00:02:20.160 --> 00:02:43.990
+o SecComp acaba sendo um guardião ali, em cima dessas syscalls, porque a diferença é justamente que, numa capability, são os privilégios do processo que ele pode fazer. Já o SecComp é como ele pode fazer, porque nós estamos olhando no contexto, no escopo da syscall. Então, eles podem trabalhar em conjuntos como...
+
+8
+00:02:43.990 --> 00:03:11.090
+eu posso não ter o capability habilitado. No final das contas, todo mundo vai chegar aqui no filtro e vai ser verificado se essas SQLs podem ser habilitadas ou não. A questão de vantagem, já falando logo de cara, é que nós podemos criar esses filtros que têm uma lógica, no caso, por containers, um JSON que pode ser grande, multi-arquitetura. No momento que eu estiver
+
+9
+00:03:12.460 --> 00:03:37.650
+com um bloqueio, ah, vi que essa syscall está bloqueada, nós podemos retornar um erro para o processo, que aí ele vai falar que a operação não está permitida, posso mandar um comando ali que é para poder matar o processo, então nós temos um refinamento muito mais grande, uma por usar a própria syscall e também de poder fazer uma configuração mais abrangente. No caso do Docker,
+
+10
+00:03:38.580 --> 00:03:51.050
+Aqui tem a documentação do seccomp. Por padrão, ele já habilita isso, tem um perfil default do doc, mas ele bloqueia 44 syscalls que são
+
+11
+00:03:52.180 --> 00:04:18.610
+perigosas de 300 existentes no kernel do Linux. Aqui nesse caminho, nós conseguimos ver, no projeto do Mobi, justamente um arquivo de profile do seccomp. Então, olha só, todas essas configurações aqui ficam em qualquer processo padrão, a não ser que você mude essa configuração. Vamos ver como isso funciona na prática.
+
+12
+00:04:18.610 --> 00:04:45.710
+Eu vou rodar esse comando que levanta um container do Alpine que faz um catch lá no status do processo número 1 que está rodando dentro do container e quero filtrar o que tem de seccomp. Então ele vai mostrar esse resultado. Esse seccomp primeiro aqui igual a 2 significa qual é o status que o seccomp está ativo nesse ambiente. Nós temos o 0 quando não tem nenhum seccomp ativo.
+
+13
+00:04:47.510 --> 00:05:03.900
+quando ele filtra a maioria dessas costas ficam algumas como de ler e escrever dentro de pastas é um modo bem restrito ou esse dois que é o modo filtro que eu posso aplicar filtros para permitir
+
+14
+00:05:05.280 --> 00:05:27.590
+um bloqueio maior dessas calls e mais granularidade para bloquear essas chamadas. O seccomp filters igual a 3 significa que nós temos 3 filtros ativos. Nós podemos fazer esse comando aqui agora, passando o security opt, que eu posso passar opções, com o seccomp unconfined.
+
+15
+00:05:28.760 --> 00:05:53.060
+Essa opção vai fazer com que o perfil padrão do docker, que é justamente esse json que nós tínhamos visto, ele não vai ser aplicado. Então, ao rodar esse comando novamente, nós vamos ver que o de cima continua ativo como modo filtro para aplicar filtros, mas agora o número de filtros caiu para 2, então aqui ele não está mais ativo.
+
+16
+00:05:53.380 --> 00:06:08.870
+Isso aqui faz sentido ser utilizado quando você quer abrir brechas para executar esses calls em ambientes de debug, em análises de segurança, mas isso aqui não seria nada recomendado para você poder rodar em produção.
+
+17
+00:06:08.870 --> 00:06:37.450
+Inclusive, em desenvolvimento, esse modo é usado para alguns tipos de imagens, como o de banco de dados. Por exemplo, o MySQL mais novo, se você roda sem essa opção aqui, ele dá algum erro de permissão que eu não me recordo de cabeça, mas é assim que se faz. Então, esse seccomp me permite passar um filtro passando aqui o caminho do filtro. Então, eu coloco uma pasta xpto, posso ter o meu profile.json
+
+18
+00:06:40.360 --> 00:07:04.960
+que vai ser exatamente um filtro como esse não precisa ser exatamente tão grande assim aqui nós temos um exemplo naquela documentação que eu já tinha mostrado pra vocês como fazer esse JSON SecComp então aqui nós temos a oportunidade de trabalhar com o princípio do mínimo privilégio mais uma vez
+
+19
+00:07:06.400 --> 00:07:23.640
+Porque essa instrução de default action é o que eu quero fazer em relação a essas calls. Eu quero permitir que elas sejam acessadas ou não. Essa diretiva scmpact-er-no significa que, por padrão,
+
+20
+00:07:24.960 --> 00:07:53.430
+nós estamos bloqueando todas as syscalls exceto as que tiverem aqui nesse trecho syscalls aí eu coloco aqui em names uma lista dessas syscalls que são as funções e que tá vendo que tem esse act allow então aqui vão estar as permitidas então mais uma vez eu tenho oportunidade de bloquear todas e só permitir as que eu quero que é o que o docker está fazendo vamos dar uma olhada
+
+21
+00:07:54.590 --> 00:08:17.250
+exatamente aqui no JSON, ele bloqueia todas, e aqui vai ter configuração de arquitetura. Nós temos várias dessas diretivas. Em vez de erro, posso pedir para o processo morrer. Então, é um controle muito mais granular e abrangente do que as capabilities, que são os privilégios, na verdade, que o processo vai ter, que é muito mais baixo nível
+
+22
+00:08:17.250 --> 00:08:33.620
+Como nós podemos ver. Vamos brincar agora com um SecComp, um perfil personalizado. Eu criei algo que não seria recomendado apenas para fins didáticos. Estou falando que todas as ações em syscall são permitidas com ActAllow aqui no default action.
+
+23
+00:08:33.620 --> 00:09:00.400
+para a arquitetura x86-64, estou bloqueando apenas as syscalls xiao e chmod. Eu coloquei o ptrace porque nós vamos rodar um comando dentro do container apenas para ver as syscalls que estão sendo invocadas, que nós conseguimos fazer esse monitoramento, mas se fosse nesse caso seria interessante também colocar o ptrace ali para ver se ele não
+
+24
+00:09:02.040 --> 00:09:29.830
+permitiria fazer esse rastreamento que depende de certas questões mais elevadas ali no kernel do Linux. Então aqui no meu projeto vamos pegar esse trecho aqui passar pra cá, então o ptrace vai ser habilitado, ok. Então aqui eu vou fazer um docker run passando
+
+25
+00:09:31.100 --> 00:09:53.490
+Eu já tenho aqui um comando para que a gente possa fazer isso. Então vou rodar ali meu alpine, mas aqui eu vou passar o meu menos menos security.optseccomp igual a... aí eu só tenho que fazer uma coisa.
+
+26
+00:09:55.310 --> 00:10:14.480
+Se não, não vai dar certo se eu não entrar no diretório. SecuritySecComp. Então copio pra cá, e aqui eu coloco o ./.profile.json. Aí, o que eu vou permitir, né? Que o alpine rode o stracing
+
+27
+00:10:18.570 --> 00:10:47.360
+"-cls". Ele vai listar as calls que estão sendo chamadas, que são coisas que vão ser executadas no container quando ele acabar iniciando. Então, ele mostra mais outras coisas aqui. Então, aqui nós temos uma tabela com todas as execuções que aconteceram. Agora, vamos fazer aqui apenas
+
+28
+00:10:49.670 --> 00:11:17.770
+um sh para poder entrar no container eu tenho que colocar, na verdade, a opção aqui em cima do "-ipt", senão ele não vai conseguir fazer. Pronto. Então eu vou rodar aqui agora o meu comando, a gente vai ter o mesmo resultado, beleza. Então será que eu consigo fazer aqui um... vou colocar um touch
+
+29
+00:11:19.350 --> 00:11:46.440
+teste.txt um chmod 777 no arquivo. Aí, tá vendo? A operação não foi permitida. Se eu tentar fazer um shall também... Vamos colocar aqui até 00 e olha que eu estou com o usuário root, né?
+
+30
+00:11:46.500 --> 00:12:08.440
+Então, não importa que se você tem esse perfil definido, acabou. Aí também eu não consigo fazer o shawl. Então nós conseguimos fazer aqui um cat no proc, um status, um grep sec comp. Aí agora nós vemos aqui que existem três
+
+31
+00:12:10.380 --> 00:12:27.860
+Aquele perfil do docker não está funcionando mais, nós substituímos esse perfil. Nós podemos imaginar o seccomp justamente como essa proteção lá na última etapa antes de deixar acessar uma syscall.
+
+32
+00:12:27.860 --> 00:12:54.260
+Você pode criar esses perfis e compartilhar através de vários containers, até em Kubernetes mesmo. Você pode ter um perfil padrão que é carregado, que mesmo se alguém tentar fazer a habilitação de uma capability, você negou via syscall. Não tem o que fazer. Então, eles podem ser usados em conjunto. Inclusive, aqui no Docker Compose,
+
+33
+00:12:57.550 --> 00:13:23.180
+Nós temos um exemplo de como seria com o SecurityOpt. Você passaria aqui o seu SecComp, você pode passar vários perfis e habilita o caminho que você quer passar. Tem essa opção que eu vou deixar marcado aqui, que ela está em cima do SecComp, que é esse NoNewPrivileges="true".
+
+34
+00:13:23.180 --> 00:13:42.130
+Isso significa permitir escalonamento de processos. Porque quando você está rodando, por exemplo, um Nginx, você está rodando a partir de um usuário que vai ter ali o ID zero. Mas, às vezes, você está rodando um processo
+
+35
+00:13:42.130 --> 00:14:09.860
+em que o ID do usuário envolvido com esse processo é 1.000. Seria um usuário padrão ali. Então, nós temos aqui embutido nesse processo algumas restrições. Mas pode acontecer um set, o ID que nós já vimos aqui, de mudar, por exemplo, esse nginx para um usuário
+
+36
+00:14:11.480 --> 00:14:29.260
+que tem permissões fazendo com que esse processo consiga fazer coisas que ele não tem permissão para fazer Então, isso aqui é uma das formas, isso aqui é um tipo de ataque que você consegue escalar os privilégios de um processo
+
+37
+00:14:30.920 --> 00:14:59.220
+e permitir que ele faça coisas indevidas. Então, isso aqui não permite escalonamento. Agora, obviamente, você não consegue habilitar isso aqui sempre, tá? Mas, quando você puder fazer, tente usá-lo logo de cara, porque isso aqui evita esse ataque de escalonamento de privilégios. É uma regra de ouro também. Lembrando, né, que esse Docker Compose que eu venho mostrando nas aulas,
+
+38
+00:14:59.380 --> 00:15:27.950
+Ele não é um Docker Compose que você vai seguir à risca, por exemplo. Não é para você poder tirar o SHAW, o setuid, setgid, sempre dos seus contêineres. Depende do seu contexto. Aqui é só uma mostragem de opções que estão disponíveis para que nós possamos fazer configuração de segurança. Essa configuração de segurança, bem feita, vai ser de acordo com as necessidades do seu ambiente.
+

@@ -1,0 +1,1246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.480
+Bom, pessoal, agora chegou a hora de a gente colocar a mão na massa
+
+2
+00:00:05.480 --> 00:00:08.260
+e o nosso objetivo aqui vão ser dois, tá?
+
+3
+00:00:08.720 --> 00:00:13.020
+O primeiro é a gente conseguir criar o nosso próprio container
+
+4
+00:00:13.020 --> 00:00:16.060
+utilizando o RunC, tá?
+
+5
+00:00:16.380 --> 00:00:20.820
+O RunC é o cara mais de baixo nível que consegue fazer execução do container,
+
+6
+00:00:20.820 --> 00:00:28.160
+mas, obviamente, ele não tem tantos recursos como por exemplo container de
+
+7
+00:00:28.160 --> 00:00:35.120
+tem é tanto que o container de né muitas vezes vai conseguir até utilizar o lance por baixo apesar da
+
+8
+00:00:35.120 --> 00:00:43.400
+de que as próprias evoluções do lance tem trazido a muitos recursos bem interessantes também brigando
+
+9
+00:00:43.400 --> 00:00:45.140
+até um pouco mais que o Container D e tudo mais,
+
+10
+00:00:45.520 --> 00:00:49.200
+mas o grande ponto é que a gente vai testar esses dois caras aqui, tá?
+
+11
+00:00:49.640 --> 00:00:53.400
+Para a gente fazer isso, né, voltando aqui no meu Ubuntu,
+
+12
+00:00:53.780 --> 00:00:54.800
+o que a gente vai fazer?
+
+13
+00:00:54.940 --> 00:00:58.260
+Primeira coisa, eu já vou tentar instalar tudo de uma vez
+
+14
+00:00:58.260 --> 00:01:02.260
+para que a gente não tenha que ficar voltando toda hora no apt-get, tá?
+
+15
+00:01:02.780 --> 00:01:05.520
+Para isso, o que a gente vai fazer aqui?
+
+16
+00:01:05.880 --> 00:01:08.640
+Eu vou instalar o container-d e o curl,
+
+17
+00:01:09.060 --> 00:01:10.440
+somente para garantir o curl,
+
+18
+00:01:10.500 --> 00:01:13.240
+para a gente poder fazer download dos arquivos.
+
+19
+00:01:13.980 --> 00:01:16.480
+E aí, nesse caso, a gente vai fazer a instalação,
+
+20
+00:01:16.680 --> 00:01:18.540
+depois a gente vai baixar o runc,
+
+21
+00:01:19.000 --> 00:01:21.400
+e depois que a gente baixar o runc, a gente vai rodar ele, tá?
+
+22
+00:01:21.620 --> 00:01:29.560
+Então, vamos lá. Primeira coisa, sudo apt-get install-y container-d e o curl, tá?
+
+23
+00:01:29.920 --> 00:01:34.080
+Provavelmente eu já tenho esses caras instalados aqui, tá? Nessa minha máquina.
+
+24
+00:01:34.440 --> 00:01:38.900
+Mas no seu caso, caso você não tenha, roda esse comando e ele vai fazer o download,
+
+25
+00:01:38.900 --> 00:01:43.620
+deixa eu rodar aqui a minha senha, e ele vai fazer a instalação desse cara aqui, ó.
+
+26
+00:01:43.460 --> 00:01:48.520
+a minha senha e ele vai fazer a instalação desse cara aqui, ó.
+
+27
+00:01:49.000 --> 00:01:49.480
+Show?
+
+28
+00:01:51.040 --> 00:01:51.460
+Então, rodou esse cara aqui.
+
+29
+00:01:52.080 --> 00:01:52.280
+Então, tô beleza.
+
+30
+00:01:56.680 --> 00:01:56.860
+Agora, o outro passo que a gente vai fazer é baixar, tá?
+
+31
+00:01:58.240 --> 00:01:58.800
+O Rancy, tá?
+
+32
+00:02:00.700 --> 00:02:05.860
+O que eu tô fazendo, tá, pessoal? Pra eu não ficar como se diz, digitando
+
+33
+00:02:05.860 --> 00:02:07.960
+linha por linha, entrando no site e tudo mais,
+
+34
+00:02:08.160 --> 00:02:10.260
+eu tenho a URL completa
+
+35
+00:02:10.260 --> 00:02:11.940
+aqui do
+
+36
+00:02:11.940 --> 00:02:14.140
+GitHub, tá? Mas um ponto
+
+37
+00:02:14.140 --> 00:02:15.700
+importante pra você saber.
+
+38
+00:02:15.980 --> 00:02:18.080
+Essa é a URL, depois se você
+
+39
+00:02:18.080 --> 00:02:20.220
+quiser, você pode entrar no site
+
+40
+00:02:20.220 --> 00:02:22.120
+do GitHub, né, que é github.com
+
+41
+00:02:22.120 --> 00:02:23.700
+barra opencontainers
+
+42
+00:02:23.700 --> 00:02:25.680
+barra runc, tá? Que é esse cara que é github.com barra opencontainers barra runc, tá?
+
+43
+00:02:25.940 --> 00:02:28.100
+Que é esse cara que você pode ver aqui.
+
+44
+00:02:28.460 --> 00:02:30.020
+Legal? Agora, qual que é
+
+45
+00:02:30.020 --> 00:02:32.180
+o grande ponto aqui? No runc,
+
+46
+00:02:32.400 --> 00:02:34.160
+se você for lá no GitHub na parte
+
+47
+00:02:34.160 --> 00:02:36.080
+de releases, você vai ver que tem
+
+48
+00:02:36.080 --> 00:02:38.160
+diversas versões. Nesse momento
+
+49
+00:02:38.160 --> 00:02:40.700
+eu estou utilizando a versão 1.2.0,
+
+50
+00:02:40.960 --> 00:02:42.000
+mas depois você pode
+
+51
+00:02:42.000 --> 00:02:43.440
+baixar a versão que você quiser.
+
+52
+00:02:45.920 --> 00:02:47.940
+O ponto mais importante aqui nesse caso que eu quero que você tenha em mente
+
+53
+00:02:47.940 --> 00:02:50.020
+é o seguinte, a máquina que eu
+
+54
+00:02:50.020 --> 00:02:51.640
+estou rodando aqui, tá
+
+55
+00:02:51.640 --> 00:02:54.120
+ela é uma máquina ARM, a arquitetura
+
+56
+00:02:54.120 --> 00:02:55.900
+dela, na maioria das vezes
+
+57
+00:02:55.900 --> 00:02:58.080
+as pessoas usam a MD64
+
+58
+00:02:58.080 --> 00:03:00.060
+tá, a não ser que você esteja
+
+59
+00:03:00.060 --> 00:03:01.420
+utilizando realmente uma máquina
+
+60
+00:03:01.420 --> 00:03:03.820
+ARM, no meu caso eu estou
+
+61
+00:03:03.820 --> 00:03:06.440
+trabalhando com o Apple Silicon,
+
+62
+00:03:06.820 --> 00:03:08.720
+que tem a série M,
+
+63
+00:03:08.840 --> 00:03:11.200
+M1, M2, M3, etc.,
+
+64
+00:03:11.200 --> 00:03:12.440
+para você conseguir
+
+65
+00:03:12.440 --> 00:03:14.460
+rodar nessa arquitetura.
+
+66
+00:03:14.660 --> 00:03:16.220
+Mesmo eu rodando no Ubuntu,
+
+67
+00:03:16.280 --> 00:03:17.080
+numa máquina virtual,
+
+68
+00:03:17.300 --> 00:03:18.400
+eu tenho que trabalhar aqui
+
+69
+00:03:18.400 --> 00:03:20.200
+com a arquitetura ARM.
+
+70
+00:03:20.680 --> 00:03:23.060
+No seu caso, o que você pode fazer
+
+71
+00:03:23.060 --> 00:03:26.540
+é mudar esse cara aqui para MD64 para fazer o download.
+
+72
+00:03:27.000 --> 00:03:36.440
+O comando "-o", aqui, é para a gente ter o output e eu renomear esse arquivo runc.arm64 apenas para runc.
+
+73
+00:03:36.740 --> 00:03:40.500
+E o curl, o comando ali, é para a gente fazer o download desse cara.
+
+74
+00:03:40.780 --> 00:03:46.120
+Então, eu vou dar um enter aqui para a gente e ele vai baixar esse cara aqui no nosso computador,
+
+75
+00:03:46.240 --> 00:03:47.920
+ó, baixou 10.2 megas
+
+76
+00:03:47.920 --> 00:03:50.240
+aqui. Agora que a gente faz isso,
+
+77
+00:03:50.500 --> 00:03:52.200
+eu vou dar permissão
+
+78
+00:03:52.200 --> 00:03:54.120
+de execução pra
+
+79
+00:03:54.120 --> 00:03:56.180
+esse arquivo, tá? O nosso runc.
+
+80
+00:03:56.460 --> 00:03:58.460
+Por que que eu preciso, né? O chmod
+
+81
+00:03:58.460 --> 00:04:00.060
+mais x, ele garante
+
+82
+00:04:00.060 --> 00:04:01.980
+que você pode
+
+83
+00:04:01.980 --> 00:04:04.100
+executar um arquivo, né?
+
+84
+00:04:04.120 --> 00:04:05.700
+Um arquivo binário nesse caso.
+
+85
+00:04:06.040 --> 00:04:08.920
+E agora, por último, eu vou mover esse cara,
+
+86
+00:04:09.140 --> 00:04:14.460
+o runc, para a pasta usr local bin.
+
+87
+00:04:14.860 --> 00:04:17.500
+Essa pasta aqui, no final das contas,
+
+88
+00:04:17.660 --> 00:04:21.700
+ela está diretamente no path principal do Linux.
+
+89
+00:04:21.880 --> 00:04:26.000
+Então significa que não importa aonde eu esteja, se eu rodar
+
+90
+00:04:26.000 --> 00:04:27.900
+o comando runc, ele vai funcionar
+
+91
+00:04:27.900 --> 00:04:29.840
+em qualquer pasta que eu tenha no meu computador.
+
+92
+00:04:30.100 --> 00:04:31.680
+Então vou rodar esse cara aqui
+
+93
+00:04:31.680 --> 00:04:34.260
+e agora, provavelmente
+
+94
+00:04:34.260 --> 00:04:35.620
+se eu rodar runc
+
+95
+00:04:35.620 --> 00:04:38.040
+eu tenho aqui os diversos
+
+96
+00:04:38.040 --> 00:04:39.380
+comandos. E se você olhar,
+
+97
+00:04:39.380 --> 00:04:41.680
+ele tem bastante comando interessante
+
+98
+00:04:41.680 --> 00:04:43.200
+exec, kill, list,
+
+99
+00:04:43.380 --> 00:04:45.860
+pause, restore, resume,
+
+100
+00:04:46.140 --> 00:04:49.160
+o run, o start, o state, o update.
+
+101
+00:04:49.460 --> 00:04:50.780
+Então, olha só que interessante.
+
+102
+00:04:50.940 --> 00:04:55.280
+Ele tem bastante recurso, o runc, aqui de qualquer forma, tá?
+
+103
+00:04:55.680 --> 00:04:59.180
+Segundo ponto aqui que eu quero deixar claro para vocês, pessoal,
+
+104
+00:04:59.180 --> 00:05:04.600
+é o seguinte, o runc, ele é um runtime,
+
+105
+00:05:04.880 --> 00:05:06.580
+ou seja, ele executa
+
+106
+00:05:06.580 --> 00:05:08.320
+se eu pego o Docker
+
+107
+00:05:08.320 --> 00:05:09.960
+por exemplo, além de ele
+
+108
+00:05:09.960 --> 00:05:12.220
+executar, mesmo usando muitas
+
+109
+00:05:12.220 --> 00:05:14.320
+vezes o RunC e coisas por baixo
+
+110
+00:05:14.320 --> 00:05:16.480
+ele também tem uma pancada
+
+111
+00:05:16.480 --> 00:05:18.420
+de outras ferramentas, pra criação
+
+112
+00:05:18.420 --> 00:05:20.460
+de volume, pra subir
+
+113
+00:05:20.460 --> 00:05:22.740
+imagens, pra baixar
+
+114
+00:05:22.740 --> 00:05:24.440
+imagens e tudo mais
+
+115
+00:05:24.440 --> 00:05:27.000
+e normalmente quando eu falo de imagens, lembra que as imagens para baixar imagens e tudo mais. E normalmente, quando eu falo de imagens,
+
+116
+00:05:27.000 --> 00:05:29.380
+lembra que as imagens atualmente,
+
+117
+00:05:29.800 --> 00:05:35.940
+elas são baseadas no Open Containers, na OCI.
+
+118
+00:05:36.440 --> 00:05:41.800
+Então, se eu baixar uma imagem que utiliza o Overlay File System,
+
+119
+00:05:41.880 --> 00:05:45.540
+ou seja, um file system que tem camadas ali para a gente,
+
+120
+00:05:45.900 --> 00:05:51.020
+eu vou conseguir utilizar esses caras para o Run C aqui para mim.
+
+121
+00:05:51.140 --> 00:05:57.460
+O grande ponto é que eu preciso, nesse caso, baixar uma imagem para a gente fazer o nosso teste.
+
+122
+00:05:57.720 --> 00:05:57.920
+Legal?
+
+123
+00:05:58.360 --> 00:05:59.980
+E como que eu baixo essa imagem?
+
+124
+00:06:00.240 --> 00:06:02.740
+Eu vou utilizar o próprio Docker para baixar.
+
+125
+00:06:03.040 --> 00:06:05.240
+Mas entenda o que eu estou querendo dizer aqui.
+
+126
+00:06:05.660 --> 00:06:09.120
+Eu falei que a gente vai rodar o nosso container usando o runc sem usar o Docker.
+
+127
+00:06:09.280 --> 00:06:10.680
+E é isso que a gente vai fazer.
+
+128
+00:06:11.100 --> 00:06:15.020
+A gente realmente vai executar o nosso container utilizando o runc.
+
+129
+00:06:15.340 --> 00:06:18.540
+A gente vai instalar o Docker para quê aqui nesse caso?
+
+130
+00:06:18.820 --> 00:06:21.020
+Para a gente conseguir dar o pull da imagem.
+
+131
+00:06:21.840 --> 00:06:23.700
+Simplesmente por conta disso, tá galera?
+
+132
+00:06:25.800 --> 00:06:28.060
+Então eu não estou usando o Docker para executar o container, eu estou usando
+
+133
+00:06:28.060 --> 00:06:30.240
+o Docker para baixar a nossa
+
+134
+00:06:30.240 --> 00:06:32.300
+imagem. Eu poderia fazer
+
+135
+00:06:32.300 --> 00:06:33.920
+esse download de diversas formas,
+
+136
+00:06:34.120 --> 00:06:36.120
+mas utilizando o Docker aqui vai ser a forma mais
+
+137
+00:06:36.120 --> 00:06:38.080
+simples e rápida, porque o nosso objetivo
+
+138
+00:06:38.080 --> 00:06:39.960
+aqui não é fazer gerenciamento de imagens,
+
+139
+00:06:40.240 --> 00:06:41.980
+mas sim fazer execução de um nosso
+
+140
+00:06:41.980 --> 00:06:43.740
+container, tá? Para isso,
+
+141
+00:06:45.380 --> 00:06:45.760
+o que a gente vai fazer?
+
+142
+00:06:48.740 --> 00:06:49.040
+A gente vai rodar também um comando, né?
+
+143
+00:06:53.940 --> 00:06:54.460
+Do apt-get install docker-ce, que é o Community Edition,
+
+144
+00:06:59.620 --> 00:06:59.840
+o docker-ce-cli, que é o Command Line Interface, tá?
+
+145
+00:07:02.240 --> 00:07:02.600
+Então, esse cara aqui é para a gente conseguir rodar o Docker.
+
+146
+00:07:03.860 --> 00:07:04.140
+Vou executar, tá?
+
+147
+00:07:05.420 --> 00:07:08.520
+Vou dar um yes aqui para mim e ele vai fazer a instalação desse cara aqui para mim.
+
+148
+00:07:08.840 --> 00:07:11.060
+Tudo bonitinho e etc, tá?
+
+149
+00:07:11.480 --> 00:07:14.100
+Se você perceber, o próprio Docker aqui,
+
+150
+00:07:14.120 --> 00:07:16.300
+ele está setting up o container de...
+
+151
+00:07:16.300 --> 00:07:17.720
+Olha só que interessante, né?
+
+152
+00:07:18.040 --> 00:07:18.860
+Então, vamos lá.
+
+153
+00:07:19.400 --> 00:07:20.920
+Agora que eu tenho o Docker instalado,
+
+154
+00:07:21.040 --> 00:07:26.200
+eu vou digitar docker-version só pra garantir que foi tudo certinho, beleza, tá aqui
+
+155
+00:07:26.200 --> 00:07:28.140
+agora uma outra coisa que eu vou
+
+156
+00:07:28.140 --> 00:07:29.680
+fazer, eu vou criar
+
+157
+00:07:29.680 --> 00:07:32.160
+um grupo aqui chamado de
+
+158
+00:07:32.160 --> 00:07:34.340
+docker para que o meu usuário
+
+159
+00:07:34.340 --> 00:07:35.940
+ele tenha permissão pra ser
+
+160
+00:07:35.940 --> 00:07:38.140
+executado e fazer a execução das coisas
+
+161
+00:07:38.140 --> 00:07:40.100
+com o docker, então normalmente isso aqui é
+
+162
+00:07:40.100 --> 00:07:42.180
+boa prática, tá, então eu vou colocar user mod
+
+163
+00:07:42.180 --> 00:07:43.260
+a
+
+164
+00:07:43.260 --> 00:07:46.300
+menos a g docker
+
+165
+00:07:46.300 --> 00:07:50.280
+e o meu user aqui, tá?
+
+166
+00:07:50.860 --> 00:07:52.740
+E outra coisa agora que eu vou fazer,
+
+167
+00:07:52.880 --> 00:07:55.180
+eu vou dar um sudo system
+
+168
+00:07:55.180 --> 00:08:00.520
+ctl enable docker aqui para mim.
+
+169
+00:08:01.140 --> 00:08:02.780
+Ah, eu acho que ele já está rodando aqui,
+
+170
+00:08:02.900 --> 00:08:04.060
+executing, beleza.
+
+171
+00:08:04.440 --> 00:08:06.020
+Isso significa que toda vez que o meu
+
+172
+00:08:06.020 --> 00:08:07.840
+computador rodar, ele
+
+173
+00:08:07.840 --> 00:08:09.640
+esse cara já vai fazer a execução do Docker.
+
+174
+00:08:09.980 --> 00:08:11.880
+Legal? E agora eu vou dar
+
+175
+00:08:11.880 --> 00:08:13.620
+um sudo system
+
+176
+00:08:13.620 --> 00:08:16.700
+ctl
+
+177
+00:08:16.700 --> 00:08:19.520
+start docker aqui pra mim pra ele
+
+178
+00:08:19.520 --> 00:08:21.980
+executar e iniciar o Docker aqui pra mim.
+
+179
+00:08:22.500 --> 00:08:23.820
+Então fizemos essa
+
+180
+00:08:23.820 --> 00:08:25.040
+nossa primeira parte,
+
+181
+00:08:25.160 --> 00:08:27.080
+que é a instalação dos caras que a gente queria.
+
+182
+00:08:27.440 --> 00:08:29.740
+A gente instalou o container de, a gente instalou o runc,
+
+183
+00:08:29.860 --> 00:08:32.100
+a gente instalou o Docker para a gente trabalhar.
+
+184
+00:08:32.600 --> 00:08:36.080
+Agora, o nosso passo aqui é rodar um container
+
+185
+00:08:36.080 --> 00:08:39.740
+utilizando o runc sem utilizar o Docker.
+
+186
+00:08:40.620 --> 00:08:41.620
+Como que eu posso fazer?
+
+187
+00:08:42.060 --> 00:08:45.360
+Primeira coisa, eu tenho que fazer o download de uma imagem.
+
+188
+00:08:45.500 --> 00:08:47.920
+Então, nesse caso, eu vou baixar a imagem do Alpine.
+
+189
+00:08:48.060 --> 00:08:51.420
+Então, eu vou dar um sudo docker pull alpine.
+
+190
+00:08:51.900 --> 00:08:53.720
+E o porquê que eu estou dando o pull?
+
+191
+00:08:53.820 --> 00:08:56.260
+Para ele baixar essa imagem aqui para mim.
+
+192
+00:08:57.380 --> 00:09:00.120
+Agora que eu tenho aqui o Alpine, o que eu vou fazer?
+
+193
+00:09:00.240 --> 00:09:06.360
+Eu vou criar um diretório onde eu vou extrair essa imagem
+
+194
+00:09:06.360 --> 00:09:07.700
+do Alpine, tá?
+
+195
+00:09:08.080 --> 00:09:10.040
+E jogar tudo dentro de uma pasta.
+
+196
+00:09:10.700 --> 00:09:12.160
+E se você perceber, galera,
+
+197
+00:09:12.380 --> 00:09:14.160
+toda vez que a gente roda um container
+
+198
+00:09:14.160 --> 00:09:15.820
+usando os comandos do Docker,
+
+199
+00:09:16.340 --> 00:09:17.900
+exatamente isso que ele faz. Ele
+
+200
+00:09:17.900 --> 00:09:20.020
+baixa a imagem, tá? Ele
+
+201
+00:09:20.020 --> 00:09:21.900
+cria uma pasta no meu sistema
+
+202
+00:09:21.900 --> 00:09:24.140
+operacional, extrai os arquivos
+
+203
+00:09:24.140 --> 00:09:26.040
+originais, quando ele
+
+204
+00:09:26.040 --> 00:09:28.100
+roda o container, em tempo
+
+205
+00:09:28.100 --> 00:09:30.300
+de execução, ele faz a montagem
+
+206
+00:09:30.300 --> 00:09:31.760
+de diversos volumes,
+
+207
+00:09:32.200 --> 00:09:33.960
+com sistemas de arquivos
+
+208
+00:09:33.960 --> 00:09:35.980
+diferentes, e normalmente são
+
+209
+00:09:35.980 --> 00:09:38.160
+sistemas de arquivos temporários
+
+210
+00:09:38.160 --> 00:09:39.680
+que fazem com que
+
+211
+00:09:39.680 --> 00:09:42.180
+esse container tenha
+
+212
+00:09:42.180 --> 00:09:44.400
+acesso às informações
+
+213
+00:09:44.400 --> 00:09:46.620
+do kernel da minha máquina
+
+214
+00:09:46.620 --> 00:09:48.560
+para que ele consiga ser executado.
+
+215
+00:09:48.900 --> 00:09:53.040
+Então, se eu pegar o proxy, para a gente ter acesso aos dados,
+
+216
+00:09:53.160 --> 00:09:57.320
+a gente tem o rootfs para a gente ter um sistema de arquivos temporários.
+
+217
+00:09:57.440 --> 00:09:59.520
+Então, tem diversas coisas que a gente consegue trabalhar.
+
+218
+00:10:00.080 --> 00:10:05.500
+Nesse nosso caso, eu vou criar aqui uma pasta chamada rootfs, tá?
+
+219
+00:10:05.780 --> 00:10:10.740
+E essa pasta aqui vai ser aonde nós vamos jogar, tá?
+
+220
+00:10:11.300 --> 00:10:15.000
+Os arquivos da imagem que a gente acabou de baixar, tá?
+
+221
+00:10:15.340 --> 00:10:17.580
+E por conta disso, o que eu vou fazer?
+
+222
+00:10:17.580 --> 00:10:23.660
+Para facilitar a nossa vida, eu vou colocar assim, container, id,
+
+223
+00:10:24.400 --> 00:10:32.000
+e aqui eu vou fazer o seguinte, vou dar um sudo docker create alpine aqui
+
+224
+00:10:32.000 --> 00:10:37.000
+para mim, ou seja, toda vez que eu colocar o container id ele vai executar esse comando
+
+225
+00:10:37.000 --> 00:10:42.000
+para criar alguma coisa, legal? Para criar essa nossa imagem do alpine.
+
+226
+00:10:42.000 --> 00:10:47.840
+Agora que eu tenho isso, o que eu vou fazer? Eu vou dar um sudo docker export, tá?
+
+227
+00:10:48.140 --> 00:10:53.840
+E agora eu vou colocar aqui, container id.
+
+228
+00:10:54.280 --> 00:10:57.020
+Então, quando ele der um export nesse container id,
+
+229
+00:10:57.440 --> 00:10:59.840
+eu vou pegar o resultado dessa exportação
+
+230
+00:10:59.840 --> 00:11:08.760
+e vou, no final das contas, descompactar esses arquivos, jogando tudo isso dentro da pasta rootfs.
+
+231
+00:11:09.160 --> 00:11:12.500
+Então, eu vou colocar um pipe, ou seja, a saída,
+
+232
+00:11:12.800 --> 00:11:15.100
+a entrada desse comando aqui do export,
+
+233
+00:11:15.600 --> 00:11:18.040
+a gente vai ter a saída dele aqui.
+
+234
+00:11:18.380 --> 00:11:21.240
+Então, aqui eu vou dar um sudo tar-c,
+
+235
+00:11:21.680 --> 00:11:24.540
+para ele descompactar, rootfs,
+
+236
+00:11:24.540 --> 00:11:25.080
+legal? menos C, né, pra ele descompactar, root fs,
+
+237
+00:11:26.360 --> 00:11:28.800
+legal, menos xv, toda vez
+
+238
+00:11:28.800 --> 00:11:30.660
+eu esqueço, xvf,
+
+239
+00:11:31.100 --> 00:11:32.700
+tá, menos
+
+240
+00:11:32.700 --> 00:11:34.500
+aqui pra gente. Então o que que vai
+
+241
+00:11:34.500 --> 00:11:36.840
+acontecer no final das contas? A gente vai pegar
+
+242
+00:11:36.840 --> 00:11:39.020
+o arquivo que a gente exportou,
+
+243
+00:11:39.380 --> 00:11:40.480
+vai descompactar
+
+244
+00:11:40.480 --> 00:11:42.420
+e colocar na pasta
+
+245
+00:11:42.420 --> 00:11:44.780
+root fs, tá, o xvf
+
+246
+00:11:44.780 --> 00:11:48.220
+aqui ele descompacta e a gente coloca esse cara dentro da rootfs.
+
+247
+00:11:48.780 --> 00:11:50.040
+Então eu vou dar um enter aqui.
+
+248
+00:11:51.400 --> 00:11:52.700
+E olha só que interessante.
+
+249
+00:11:53.300 --> 00:11:56.680
+Se você perceber, olha a quantidade de arquivos que a gente tem.
+
+250
+00:11:57.180 --> 00:11:59.320
+Então se eu entrar agora na pasta rootfs,
+
+251
+00:11:59.880 --> 00:12:04.000
+você vai ver que aqui estão todas as pastas,
+
+252
+00:12:04.320 --> 00:12:07.380
+ou seja, é imagem condensada,
+
+253
+00:12:08.220 --> 00:12:10.860
+gerado em formato de pasta do nosso Alpine.
+
+254
+00:12:11.460 --> 00:12:15.080
+Então perceba que aqui a gente tem todos os arquivos do Linux
+
+255
+00:12:15.080 --> 00:12:16.180
+que a gente precisa.
+
+256
+00:12:16.480 --> 00:12:19.900
+O grande ponto é que quando a gente estartar
+
+257
+00:12:19.900 --> 00:12:22.940
+essa máquina virtual, o que vai acontecer?
+
+258
+00:12:23.520 --> 00:12:27.000
+A gente vai ter a montagem de alguns volumes
+
+259
+00:12:27.000 --> 00:12:29.480
+apontando para o próprio kernel do Ubuntu Pie
+
+260
+00:12:29.480 --> 00:12:33.340
+para que ele consiga rodar a execução.
+
+261
+00:12:33.540 --> 00:12:34.860
+Por exemplo, se eu for aqui barra proc,
+
+262
+00:12:35.240 --> 00:12:37.480
+você vai ver que esse cara está vazio, por exemplo.
+
+263
+00:12:37.480 --> 00:12:40.640
+E todos esses caras aqui vão ser montados.
+
+264
+00:12:40.940 --> 00:12:41.320
+Bacana?
+
+265
+00:12:42.140 --> 00:12:46.080
+Então, agora que a gente fez isso, o que nós precisamos fazer?
+
+266
+00:12:46.580 --> 00:12:48.340
+Nós precisamos, no final
+
+267
+00:12:48.340 --> 00:12:49.620
+das contas, ter uma
+
+268
+00:12:49.620 --> 00:12:51.880
+especificação do container.
+
+269
+00:12:52.380 --> 00:12:54.260
+Lembra que todos os containers que a gente
+
+270
+00:12:54.260 --> 00:12:56.220
+precisa, ele tem uma especificação
+
+271
+00:12:56.220 --> 00:12:58.400
+e baseado nessa especificação
+
+272
+00:12:58.400 --> 00:13:00.420
+a gente vai conseguir
+
+273
+00:13:00.420 --> 00:13:02.340
+fazer o quê? Fazer a execução dele.
+
+274
+00:13:02.720 --> 00:13:04.340
+Como que eu gero uma especificação?
+
+275
+00:13:04.440 --> 00:13:06.460
+Eu vou sair dessa pasta aqui para ficar mais fácil.
+
+276
+00:13:06.840 --> 00:13:09.240
+O que eu vou fazer aqui nesse caso, nessa especificação?
+
+277
+00:13:09.660 --> 00:13:11.820
+Eu vou rodar runc, tá?
+
+278
+00:13:12.400 --> 00:13:12.800
+Spec.
+
+279
+00:13:13.680 --> 00:13:16.040
+O que esse cara vai fazer no final das contas?
+
+280
+00:13:16.120 --> 00:13:19.220
+Ele vai gerar um JSON com um JSON base,
+
+281
+00:13:19.580 --> 00:13:21.520
+como se fosse um template de um JSON,
+
+282
+00:13:21.520 --> 00:13:26.180
+com a nossa especificação para a gente rodar esse nosso container.
+
+283
+00:13:26.580 --> 00:13:29.100
+Então, esse é um cara básico aqui que ele gera,
+
+284
+00:13:29.500 --> 00:13:32.020
+e obviamente, quanto mais recursos você quer colocar,
+
+285
+00:13:32.020 --> 00:13:35.100
+mais coisas, esse arquivo JSON vai sendo incrementado.
+
+286
+00:13:35.360 --> 00:13:37.860
+Aqui ele gera um template básico para a gente,
+
+287
+00:13:37.920 --> 00:13:39.300
+que a gente não precisa mais do que isso.
+
+288
+00:13:39.580 --> 00:13:41.000
+Então, vou dar um runc xpack,
+
+289
+00:13:41.660 --> 00:13:46.820
+e se você agora olhar, nós temos esse config.json.
+
+290
+00:13:47.420 --> 00:13:48.260
+Esse cara aqui, ó,
+
+291
+00:13:48.260 --> 00:13:49.820
+eu vou entrar nele aqui pra você ver, tá?
+
+292
+00:13:49.980 --> 00:13:51.100
+config.json.
+
+293
+00:13:51.680 --> 00:13:52.720
+Esse cara aqui, ó,
+
+294
+00:13:52.980 --> 00:13:55.520
+ele tem toda a especificação do container.
+
+295
+00:13:56.020 --> 00:13:57.700
+Inclusive, se você olhar aqui, ó,
+
+296
+00:13:57.740 --> 00:13:59.120
+ociversion, tá?
+
+297
+00:13:59.560 --> 00:14:00.540
+E aqui ele fala, ó,
+
+298
+00:14:00.540 --> 00:14:01.800
+process terminal true,
+
+299
+00:14:02.100 --> 00:14:05.520
+user, ele tá falando qual que vai ser o ID e os grupos do usuário,
+
+300
+00:14:05.940 --> 00:14:07.740
+ele fala que o argumento principal
+
+301
+00:14:07.740 --> 00:14:09.900
+quando esse container for executado vai ser rodar
+
+302
+00:14:09.900 --> 00:14:11.240
+o SH, né, o terminal,
+
+303
+00:14:11.820 --> 00:14:13.800
+aqui as variáveis de ambiente, e
+
+304
+00:14:13.800 --> 00:14:15.920
+aqui são diversas coisas que o
+
+305
+00:14:15.920 --> 00:14:17.920
+container vai poder fazer, são as capabilities
+
+306
+00:14:17.920 --> 00:14:19.760
+e coisas desse tipo, tá?
+
+307
+00:14:20.200 --> 00:14:22.100
+Então, isso aí pra gente é um ponto
+
+308
+00:14:22.100 --> 00:14:23.380
+mega importante,
+
+309
+00:14:24.060 --> 00:14:26.340
+tá? Agora, o que acontece?
+
+310
+00:14:26.640 --> 00:14:30.320
+No próximo vídeo, a gente vai continuar com esse cara aqui
+
+311
+00:14:30.320 --> 00:14:32.600
+para a gente conseguir fazer a execução.
+

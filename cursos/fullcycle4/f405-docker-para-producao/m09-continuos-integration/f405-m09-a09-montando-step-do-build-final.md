@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker para produção"
+modulo: "Continuos Integration"
+aula: 9
+titulo: "Montando step do build final"
+duracao: "14:07"
+status: transcrita
+conteudo_id: 16855
+video_id: "9d48749d-b339-4930-ad20-a6b807397a1c"
+temas: []
+---
+
+# Montando step do build final
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker para produção](../f405-docker-para-producao.md) › [Continuos Integration](f405-m09-continuos-integration.md)
+
+← [Montando step de análise de vulnerabilidades](../m09-continuos-integration/f405-m09-a08-montando-step-de-analise-de-vulnerabilidades.md) · [Montando step de assinatura da imagem](../m09-continuos-integration/f405-m09-a10-montando-step-de-assinatura-da-imagem.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula, nós faremos o build final, gerando a release que ficará disponível para produção. Então, teremos o build final da imagem, que na verdade vai ser idêntico ao build for análises, mas ele vai ter informações formais e também faremos o push para o registro. Na verdade, essas duas steps são uma só. Só separei para frisar o que nós vamos fazer. Na prática, teremos duas etapas. O build final, mas antes dela, um extractedDockerMetadata. É uma action também do Docker. Eu até queria mostrá-la antes de fazermos o teste.
+
+**[00:50]** Porque quando ela rodar na sua esteira de Cycle GitHub Action Vamos pegar essa imagem, podemos dar um zoom Quando ela rodar, ela vai conseguir gerar tags baseadas no contexto que você está rodando, na branch ou se está rodando quando você está configurando uma tag E também cria várias labels em relação à descrição dessa imagem, URL. URLs correlacionadas e várias outras informações que são relevantes para monitoramento, formalização dessa imagem que está sendo criada. Porque uma imagem, uma release, é bom ter essas informações. Normalmente dá um pouco de trabalho para poder configurar. Então, ela serve como esse facilitador. Metadata Action pode ser usado de forma padrão, mas aqui estamos fazendo configurações mais avançadas.
+
+**[02:00]** Na verdade, só é necessário passar a imagem para ele. Nós estamos passando labels e tags. Eu quero colocar um image revision com o id do commit, porque isso serve para poder rastrear. Eu sei que essa imagem é em relação àquele commit que aconteceu lá no repositório. Usando o valor do envchar, que já tínhamos definido lá em cima. E na parte de tags, vamos ter três configurações. Uma tag do tipo ad quando estamos trabalhando com a branch padrão do repositório. Todo repositório tem uma branch padrão, seja main, master ou qualquer que seja. Tem um semantic version, que é quando estamos trabalhando com tags.
+
+**[02:58]** e um chá que é a configuração para pegar exatamente o chá do commit. Tem lá o chá 256, etc, etc, etc... Porque desse metadata action nós podemos ter várias tags. Como ele está mostrando aqui, tá vendo essas tags aqui? eu consigo fazer o build da imagem nessas várias tags. E claro que eu não iria fazer um push de um localhost na porta 5000 como está escrito aqui, mas eu posso ter várias tags da imagem e subir. Isso acontece em qualquer repositório de imagens. Você vai encontrar da sua linguagem de programação preferida. Às vezes a mesma imagem está com a imagem em si, ela está diluída em várias tags diferentes. Então, uma vez colocando o id mera aqui no build final, inclusive, eu até esqueci de acrescentar uma questão, porque nós vamos fazer o build final apenas se não for por request. A não ser que você tenha um processo diferente, não faz sentido fazer isso a não ser que você esteja de fato no seu branch principal que vai servir ali para produção com esse aí de mera tanto em tags quanto labels vamos usar o output da action esse é um recurso do GitHub Action
+
+**[04:44]** Então temos o output de tags, o output de labels, pronto. O restante das informações são idênticas, exceto o provenance e o sbond que eu quero fazer. Olhando para essa configuração, esse build é basicamente idêntico ao da análise, porque ele vai chegar até a última etapa. mas não dá para colocar essas duas opções lá em cima porque quando ele está usando o driver docker container ele não vai conseguir o docker padrão não consegue fazer esse armazenamento então por isso que é importante ter aqui o cache from e to independente da configuração que você quiser porque nós podemos usar as outras opções também não somente essas porque é muito comum em uma esteira de CI ter a necessidade de fazer esses vários builds. Então, nós vamos fazer, de fato, agora o push. E as outras configurações são idênticas. Vamos aqui para a parte do commit. E eu tenho que fazer git push com o main por conta da minha questão dos commits.
+
+**[06:00]** Vamos acessar actions e ver no que vai dar. Agora sim, nós já temos uma esteira basicamente pronta, só falta a parte de assinatura. Cortei o vídeo para que a gente possa adiantar as etapas. Ele está no final do build para análises. Agora vai fazer a análise das vulnerabilidades. e depois vai fazer o extract docker metadata e o build final. Pronto, já vai dar a resposta que não tem nenhuma vulnerabilidade crítica ou alta. E agora a análise geral, que é rápida, porque ele armazena cache, como eu já havia falado lá no capítulo. Vai realizar o upload, agora vem, ó, vamos pegar o resultado que ele vai mostrar. Então, de tags, na verdade eu quero ver é o que ele processa de tags, melhor, tags aqui. Como nós estamos subindo diretamente para o main, então ele vai usar o hashing do commit Aqui tem as labels. Ele vai acrescentar o caminho do próprio repositório git. Poderíamos colocar descrição, outras informações de licença, não vou focar nisso. Mas ele fez aqui o build final. O build final demorou quanto tempo? 30 segundos apenas. Isso que ele tem o provenance max mais o sbone. Isso demora um pouquinho. Então, no docker hub
+
+**[07:56]** Vamos ver a nossa imagem. Está aqui. Pronto, então está ali com um hash. Na verdade, ela está com um health A já, de primeira. Nem esperava esse resultado. ela tem 80 MB, ela vai ser um pouco maior porque o provenance max e o sbone acabam aumentando um pouquinho o tamanho dela e no final das contas a aplicação com esse nest tem bastante coisas então aqui nós fechamos, exceto a assinatura, mas nós fechamos todo o arco vamos analisar Eu gosto sempre de ver o tempo. Na verdade eu sou bem neurótico com isso. Ele demorou 3 minutos para poder fazer essa execução. Vamos fazer uma mudança no código. Apenas adicionar um espaço. Fazendo um novo commit.
+
+**[09:19]** e subindo novamente para ver quanto tempo depois de toda essa execução pronto aí ele vai começar inclusive a anterior vamos dar uma olhada nela né porque ela vai ter também o relatório de vulnerabilidades ele até colocou adicionando uma linha vazia ótimo né Aí o CI aqui vai passar por cache. Aqui nós veremos, de fato, o grande ganho de toda essa esteira otimizada da forma que ela está configurada. O CI vai demorar em torno de 30 segundos, se eu não me engano. O tempo maior é justamente de fazer o export do cache. Tem sido por volta de 30, 33 segundos, já acabou.
+
+**[10:23]** up dos containers pronto build para análise também vai ser muito rápido vai ser cache de todas as tarefas então por volta o tempo vai ser aproximadamente também 27 segundos Na verdade um pouco mais, porque tem mais camadas. Pronto. Quase 10 segundos a mais. Agora vai fazer as análises. Obviamente nós vamos ficar aqui bem menor que 3 minutos. A questão, como eu falei que eu não quero focar justamente em como criar essa esteira, é falar em boas práticas de versionamento, de como que você vai criar as tags. Você vai estabelecer isso, mas é bom que você tenha tags usando um semantic version seria interessante. Tags também com o ID do commit é legal por conta de rastreamento. Você que vai tomar essa decisão conforme for melhor. Tem vários projetos que às vezes se publica apenas uma latest, que não é uma boa prática.
+
+**[11:54]** porque você está sobrescrevendo sempre essa latest e você não sabe a qual versão que isso se refere, mas enfim, a questão é se está adequado ao projeto. Então, ele demorou aqui 2 minutos e 25 segundos. Na verdade, a tarefa que mais demorou foi o próprio build para análises, que acaba indo até o final. E aqui nós temos o 5b99, que é a nova tag que foi gerada. Eu quero trabalhar com uma tag Quem nós vamos conseguir ver a GitHub Action agindo novamente, tem que ser criada com um vzinho por conta do padrão do evento que nós criamos lá em cima. Se eu colocar apenas 001 não dá certo. Então vamos publicar. Eu tinha criado a versão aqui e apenas atualizei. Ele vai disparar novamente. Agora...
+
+**[12:50]** Isso aqui vai ser diferente, porque nós estamos usando o tagging. Também vai ser muito rápido, ele vai mais uma vez usando todo o cache disponível, ele vai fazer cócegas aqui no docker. Já está na parte da análise das vulnerabilidades, logo teremos aqui o metadata para ver como ele vai lidar com essas tags. Pronto. Na verdade o scroll aqui é difícil de controlar em determinados momentos. Ficou pra cima. Vamos ver aqui as tags. Então eu tenho. Quando tem uma versão, ele pega a versão, continua se tendo o id do commit, que é o mesmo, e se coloca latest. Então o metadata ajuda demais.
+
+**[13:44]** porque gerenciar, fazer isso manualmente é um pouco chato. Então no final das contas teremos a mesma que já tinha antes, que não tem diferença, uma latest, que é legal, posso pegar a última versão da imagem e agora minha v001 ou no padrão que você quiser. Então finalizamos essa parte deste build.
+
+---
+
+← [Montando step de análise de vulnerabilidades](../m09-continuos-integration/f405-m09-a08-montando-step-de-analise-de-vulnerabilidades.md) · [Montando step de assinatura da imagem](../m09-continuos-integration/f405-m09-a10-montando-step-de-assinatura-da-imagem.md) →

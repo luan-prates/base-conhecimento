@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.980
+Bom, agora que a gente já fez a nossa camada de proteção,
+
+2
+00:00:04.020 --> 00:00:09.980
+Os troubles, fizemos o nosso primeiro rollback através do Git revert,
+
+3
+00:00:10.240 --> 00:00:13.480
+Bom, agora a gente vai falar do rollback de emergência.
+
+4
+00:00:13.680 --> 00:00:16.760
+E como que é que esse rollback de emergência funciona?
+
+5
+00:00:17.380 --> 00:00:22.500
+Bom, ele é uma versão rápida e prática,
+
+6
+00:00:22.660 --> 00:00:27.520
+mas que a gente precisa ter acesso ao nosso cluster para executar esse comando.
+
+7
+00:00:27.840 --> 00:00:30.400
+Por quê? Qual que é o... objetivo dele.
+
+8
+00:00:30.500 --> 00:00:34.280
+Esse rollback de emergência, ele vai pegar dentro do nosso cluster,
+
+9
+00:00:34.600 --> 00:00:36.300
+dentro do nosso servidor,
+
+10
+00:00:36.480 --> 00:00:41.620
+uma versão estável e vai retornar para essa versão.
+
+11
+00:00:41.940 --> 00:00:44.280
+Isso tudo através de linha de comando.
+
+12
+00:00:45.030 --> 00:00:48.850
+Porém, essa versão anterior não vai mexer no Git.
+
+13
+00:00:49.050 --> 00:00:53.090
+Ela usa o histórico que está dentro do nosso Argo CD.
+
+14
+00:00:53.450 --> 00:00:58.850
+Isso pode acontecer quando a gente tem acesso ao nosso servidor e também
+
+15
+00:00:59.490 --> 00:01:03.570
+quando o processo para o Git travou de alguma forma,
+
+16
+00:01:03.670 --> 00:01:06.090
+não está funcionando, não está subindo,
+
+17
+00:01:06.270 --> 00:01:11.490
+muitas vezes o Git pode sofrer uma instabilidade e a gente precisa
+
+18
+00:01:12.260 --> 00:01:16.740
+prontamente recuperar a nossa aplicação. Ou seja,
+
+19
+00:01:16.860 --> 00:01:19.100
+quando a nossa aplicação parou de vez,
+
+20
+00:01:19.280 --> 00:01:23.470
+não tem como recuperar ela e a gente precisa
+
+21
+00:01:23.470 --> 00:01:26.930
+acessar o servidor para fazer ela voltar a funcionar.
+
+22
+00:01:27.310 --> 00:01:29.370
+Bom, e aqui um exemplo.
+
+23
+00:01:30.460 --> 00:01:35.180
+Interessante, porque se foi a alteração do nosso
+
+24
+00:01:35.180 --> 00:01:41.530
+Git que alterou e acabou quebrando a nossa aplicação,
+
+25
+00:01:41.630 --> 00:01:45.510
+esse comando aqui não vai funcionar. Por quê?
+
+26
+00:01:46.470 --> 00:01:49.970
+Porque a gente está acessando direto o servidor, ou seja,
+
+27
+00:01:49.970 --> 00:01:56.790
+a gente está gerando uma inconsistência entre o nosso cluster e o nosso GitHub.
+
+28
+00:01:57.210 --> 00:02:00.290
+Ou seja, quando tem essa inconsistência,
+
+29
+00:02:00.620 --> 00:02:04.260
+O nosso Argo, como ele está setado lá com o AutoSync,
+
+30
+00:02:04.440 --> 00:02:08.640
+ele trabalha para manter os nossos ambientes equalizados.
+
+31
+00:02:08.720 --> 00:02:13.950
+Ou seja, tanto o nosso repositório Git, quanto o nosso cluster.
+
+32
+00:02:14.490 --> 00:02:18.290
+Então, se a versão quebrada está dentro do Git,
+
+33
+00:02:18.510 --> 00:02:22.210
+esse comando não funciona com o nosso AutoSync ligado.
+
+34
+00:02:22.330 --> 00:02:26.510
+Porque sempre que a gente retornar para uma versão estável,
+
+35
+00:02:26.590 --> 00:02:30.490
+ele vai aplicar a versão do Git com problema. E aí,
+
+36
+00:02:30.530 --> 00:02:37.410
+se a gente desliga esse AutoSync antes de aplicar esse nosso comando,
+
+37
+00:02:37.430 --> 00:02:43.310
+a app fica fora de sincronia, ou seja, ela fica lá com o status Out of Sync,
+
+38
+00:02:43.450 --> 00:02:49.860
+informando que ela não sincronizou, porém, a gente fica com a app estável.
+
+39
+00:02:50.080 --> 00:02:55.340
+Isso só é utilizado em casos extremos, quando o Git não está funcionando,
+
+40
+00:02:55.360 --> 00:02:59.040
+a versão de correção vai demorar um pouco mais
+
+41
+00:03:00.090 --> 00:03:04.550
+para subir e a gente precisa de alguma forma retornar
+
+42
+00:03:04.550 --> 00:03:08.290
+para uma versão estável e aqui é um exemplo de como
+
+43
+00:03:08.290 --> 00:03:12.430
+que o comando funciona, né? Então, primeiro a gente tem que
+
+44
+00:03:12.430 --> 00:03:14.910
+buscar o histórico e, para buscar o histórico, a gente
+
+45
+00:03:14.910 --> 00:03:21.010
+vai usar o comando argocd app history demo app ou
+
+46
+00:03:21.010 --> 00:03:25.970
+seja, ele vai listar o histórico das datas e das versões
+
+47
+00:03:25.970 --> 00:03:29.660
+que foram aplicadas. Então, ele guarda o histórico da data
+
+48
+00:03:29.660 --> 00:03:33.340
+e as versões que foram aplicadas lá dentro do nosso cluster, né?
+
+49
+00:03:33.960 --> 00:03:39.260
+Dentro do nosso gerenciador Argo CD. Bom, e como seria o passo a passo na sequência,
+
+50
+00:03:39.340 --> 00:03:43.600
+né? Primeiro, a gente precisa desligar a sincronia automática.
+
+51
+00:03:44.160 --> 00:03:47.640
+Depois a gente executa o comando de
+
+52
+00:03:47.640 --> 00:03:52.750
+rollback através lá da nossa interface LI.
+
+53
+00:03:53.740 --> 00:03:57.100
+A nossa app vai ficar com out of sync.
+
+54
+00:03:57.640 --> 00:04:00.560
+pelo Git, que é um resultado esperado,
+
+55
+00:04:00.620 --> 00:04:06.360
+porque a gente colocou uma versão no servidor antiga e diferente do que tem no Git,
+
+56
+00:04:06.520 --> 00:04:11.320
+e depois a gente vai lá e corrige o Git,
+
+57
+00:04:11.560 --> 00:04:16.100
+aplicando o revert e executando a
+
+58
+00:04:16.230 --> 00:04:18.910
+sincronia de novo da nossa aplicação,
+
+59
+00:04:19.090 --> 00:04:22.510
+onde a gente religa o AutoSync e faz
+
+60
+00:04:22.510 --> 00:04:26.250
+com que o próprio Git envie a atualização.
+
+61
+00:04:26.840 --> 00:04:29.160
+e o Argo aplique a versão correta,
+
+62
+00:04:29.220 --> 00:04:32.960
+deixando o nosso ambiente totalmente equalizado. Bom,
+
+63
+00:04:33.060 --> 00:04:38.140
+e esse passo a passo a gente está colocando aqui de uma forma informacional,
+
+64
+00:04:38.220 --> 00:04:42.340
+porque é bom a gente saber como pode ser utilizado.
+
+65
+00:04:42.480 --> 00:04:46.420
+Mas esses são uso extremo,
+
+66
+00:04:46.420 --> 00:04:53.160
+porque o correto é que a gente utilize ou o Git Revert ou o próximo passo,
+
+67
+00:04:53.280 --> 00:05:00.080
+que é... através da ferramenta Argo Rollouts. Bom, e o que é o Argo Rollouts, né?
+
+68
+00:05:00.160 --> 00:05:03.200
+O Argo Rollouts é um controller que adiciona
+
+69
+00:05:03.200 --> 00:05:06.580
+duas capacidades aos nossos Kubernetes para
+
+70
+00:05:06.580 --> 00:05:11.000
+a gente poder gerenciar a forma que a gente faz o deploy das nossas aplicações,
+
+71
+00:05:11.100 --> 00:05:13.960
+que é o Canary e o Bluegreen.
+
+72
+00:05:14.510 --> 00:05:17.110
+Bom, e ele usa... Bom,
+
+73
+00:05:17.150 --> 00:05:20.710
+e qual é a diferença desse processo para os anteriores que a gente viu?
+
+74
+00:05:20.990 --> 00:05:22.490
+Bom, porque ele usa...
+
+75
+00:05:22.650 --> 00:05:26.510
+algumas análises e vai fazendo o processo de
+
+76
+00:05:26.510 --> 00:05:30.590
+aplicação da nova versão de forma bem faseada.
+
+77
+00:05:30.690 --> 00:05:33.130
+Ou seja, ele primeiro aplica,
+
+78
+00:05:33.130 --> 00:05:37.290
+depois ele verifica se a aplicação está rodando com sucesso,
+
+79
+00:05:37.410 --> 00:05:42.410
+ele espera alguns minutos, depois ele vai, valida de novo.
+
+80
+00:05:42.630 --> 00:05:45.990
+Esse é um bom exemplo de quando acontece,
+
+81
+00:05:46.290 --> 00:05:51.050
+quando a gente precisa estar gerenciando a nossa aplicação e ela precisa...
+
+82
+00:05:51.460 --> 00:05:54.880
+fazer uma verificação tardia da saúde dela.
+
+83
+00:05:55.480 --> 00:05:59.100
+Então, por exemplo, aqui no nosso caso,
+
+84
+00:05:59.160 --> 00:06:03.480
+que a gente está utilizando uma versão de uma aplicação Java.
+
+85
+00:06:04.240 --> 00:06:09.750
+Bom, se eu estivesse usando alguma versão um pouco antiga da versão do Java,
+
+86
+00:06:09.970 --> 00:06:11.650
+por exemplo, a versão 11,
+
+87
+00:06:11.890 --> 00:06:16.050
+e fosse atualizar para a versão 21, possivelmente,
+
+88
+00:06:16.050 --> 00:06:20.490
+poderiam ocorrer alguns problemas de consumo de memória.
+
+89
+00:06:21.230 --> 00:06:24.250
+de utilização de bibliotecas,
+
+90
+00:06:24.410 --> 00:06:30.030
+que às vezes a gente não consegue pegar durante o ambiente de desenvolvimento,
+
+91
+00:06:30.110 --> 00:06:34.450
+que a gente não consegue pegar durante os testes tradicionais.
+
+92
+00:06:34.790 --> 00:06:38.710
+Então, quando a nossa aplicação entra em produção, entra no ar,
+
+93
+00:06:38.830 --> 00:06:45.450
+às vezes ela pode sofrer um aumento muito brusco da quantidade de usuários,
+
+94
+00:06:45.590 --> 00:06:50.670
+ou ela pode estar sendo vítima de uma tentativa,
+
+95
+00:06:51.130 --> 00:06:52.670
+de ataque, enfim,
+
+96
+00:06:52.830 --> 00:06:57.970
+pode acontecer vários problemas em produção que a gente não previu antes.
+
+97
+00:06:58.230 --> 00:06:59.930
+E o que acontece nesses casos?
+
+98
+00:07:00.390 --> 00:07:03.870
+Bom, a aplicação até sobe, começa a executar,
+
+99
+00:07:03.890 --> 00:07:07.960
+começa a rodar, mas por algum motivo ela cai,
+
+100
+00:07:08.080 --> 00:07:11.200
+ela não suporta a quantidade de acessos quando sobe
+
+101
+00:07:11.200 --> 00:07:13.460
+muito e ela precisa fazer o rollback.
+
+102
+00:07:13.660 --> 00:07:18.960
+É aí que entra a nossa ferramenta. É por isso que a gente usa ela. É a forma...
+
+103
+00:07:19.880 --> 00:07:21.500
+Como a gente já declarou aqui.
+
+104
+00:07:21.580 --> 00:07:25.180
+É um rollback automático. E aqui uma frase interessante.
+
+105
+00:07:25.720 --> 00:07:30.640
+Os probes não pegam e a gente reverte por métrica. Ou seja,
+
+106
+00:07:30.720 --> 00:07:33.640
+quando a gente vê que a app lá não está respondendo
+
+107
+00:07:33.640 --> 00:07:36.680
+da forma que a gente espera que seja adequada.
+
+108
+00:07:36.780 --> 00:07:40.100
+Bom, e quais são os benefícios que a gente tem desse rollback automático?
+
+109
+00:07:40.740 --> 00:07:45.340
+Primeiro, a nova versão vai subindo aos poucos. Ela sobe de forma gradativa.
+
+110
+00:07:45.460 --> 00:07:50.660
+Ou seja, ela sobe uma parte. O tráfego é redirecionado para a nossa aplicação,
+
+111
+00:07:50.920 --> 00:07:56.800
+ela aguarda alguns momentos e assim ela vai subindo
+
+112
+00:07:56.800 --> 00:08:03.060
+de novo os próximos pods até que todo o tráfego,
+
+113
+00:08:03.100 --> 00:08:06.720
+100% do tráfego lá da nossa aplicação esteja na nova versão.
+
+114
+00:08:06.800 --> 00:08:12.830
+E qual que é a diferença básica aqui dessa nossa validação
+
+115
+00:08:12.830 --> 00:08:18.600
+para os probes que a gente fez logo no começo desse módulo?
+
+116
+00:08:18.830 --> 00:08:22.930
+Bom, é que os probes validam pontualmente. Ou seja,
+
+117
+00:08:23.030 --> 00:08:27.730
+se ela subiu e está ok, posteriormente ela
+
+118
+00:08:28.280 --> 00:08:30.320
+não vai validar de novo. Ou seja,
+
+119
+00:08:30.380 --> 00:08:34.780
+pode ser que no momento da implantação ela conseguiu subir com sucesso,
+
+120
+00:08:34.860 --> 00:08:40.600
+mas por diversos motivos que a gente pode ter em produção,
+
+121
+00:08:40.860 --> 00:08:45.540
+diversas casualidades, a aplicação pode vir a cair novamente.
+
+122
+00:08:46.080 --> 00:08:47.760
+Bom, e aqui está um exemplo.
+
+123
+00:08:48.360 --> 00:08:51.280
+de como vai ficar a configuração do nosso arquivo agora,
+
+124
+00:08:51.460 --> 00:08:55.220
+para ele poder fazer esse rollback automático.
+
+125
+00:08:55.740 --> 00:08:59.800
+Primeiro que a gente vai alterar, a gente vai mudar o tipo do nosso arquivo.
+
+126
+00:09:00.040 --> 00:09:01.920
+Antes ele estava só como deployment.
+
+127
+00:09:02.300 --> 00:09:07.420
+E agora a gente vai colocar ele, o nosso manifesto, vai ter o tipo rollout.
+
+128
+00:09:08.270 --> 00:09:12.090
+Lá dentro, quando a gente muda esse tipo de manifesto,
+
+129
+00:09:12.090 --> 00:09:17.350
+a gente tem algumas propriedades diferentes que a gente pode adicionar lá.
+
+130
+00:09:18.150 --> 00:09:22.640
+E essas propriedades que a gente vai adicionar,
+
+131
+00:09:22.660 --> 00:09:26.540
+vai ser a estratégia que a gente quer utilizar para o nosso deploy.
+
+132
+00:09:27.450 --> 00:09:30.530
+E elas entram dentro da nossa estrutura de spec.
+
+133
+00:09:31.160 --> 00:09:36.460
+Bom, aqui a gente colocou alguns parâmetros que a gente vai passar.
+
+134
+00:09:36.600 --> 00:09:38.380
+Por exemplo, set weight.
+
+135
+00:09:39.000 --> 00:09:45.520
+E aqui, dentro da nossa estratégia de deploy, a gente vai passar alguns parâmetros.
+
+136
+00:09:49.770 --> 00:09:50.950
+ou seja,
+
+137
+00:09:51.170 --> 00:09:54.950
+esse setWave a gente informa a porcentagem do
+
+138
+00:09:55.240 --> 00:09:59.950
+tráfego que a gente quer ir colocando de forma
+
+139
+00:09:59.950 --> 00:10:04.170
+faseada até chegar ao 100% e o tempo
+
+140
+00:10:04.170 --> 00:10:09.050
+que ele vai esperar entre cada aplicação desse rollout.
+

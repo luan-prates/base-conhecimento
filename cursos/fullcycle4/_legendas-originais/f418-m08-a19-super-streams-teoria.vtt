@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.500
+Nesta aula nós vamos conhecer uma outra variação dos streams, que são os super streams.
+
+2
+00:00:06.500 --> 00:00:21.400
+A ideia desse recurso é ser superior aos streams convencionais, permitindo que nós tenhamos uma horizontal scale, ou uma escala horizontal.
+
+3
+00:00:42.820 --> 00:00:48.240
+horizontal. Nós vimos na última aula que nós podemos ter múltiplos consumidores com single active consumer, alguns consumidores em stand-by, mas somente um ativo, porque se eu tiver vários ativos para um contexto do meu NFE, os consumidores vão receber as mensagens duplicadas. E aí não é o que a gente quer nesse caso. Se eu tiver vários consumidores que eu quero que consumam
+
+4
+00:00:48.240 --> 00:00:52.420
+ao mesmo tempo, é para aumentar o throughput e que eles recebam mensagens
+
+5
+00:00:52.420 --> 00:00:56.240
+distintas. Então a ideia desse
+
+6
+00:00:56.240 --> 00:01:00.200
+recurso é prover essa funcionalidade
+
+7
+00:01:00.200 --> 00:01:03.940
+no cluster do ReptMQ. Vamos imaginar
+
+8
+00:01:03.940 --> 00:01:09.700
+a necessidade de ter um stream de vendas com essa escala horizontal.
+
+9
+00:01:09.700 --> 00:01:15.660
+Nós estamos falando justamente de diluir isso através de nós
+
+10
+00:01:15.660 --> 00:01:20.540
+para permitir um consumo com múltiplos consumidores.
+
+11
+00:01:20.720 --> 00:01:24.440
+Então nós vamos criar o stream, super stream de vendas.
+
+12
+00:01:24.460 --> 00:01:25.060
+Então nós vamos criar o stream, super stream de vendas.
+
+13
+00:01:30.660 --> 00:01:31.700
+Ao criar esse super stream é necessário informar o número de réplicas.
+
+14
+00:01:39.700 --> 00:01:40.380
+E o número de réplicas não é necessariamente o número de nós existentes.
+
+15
+00:01:50.120 --> 00:02:02.200
+Aqui nessa representação eu tenho três nós, mas às vezes o meu cluster pode ter cinco nós e eu quero apenas duas réplicas. O número de réplicas vai determinar o número de consumidores do mesmo grupo para poder diluir o consumo de mensagens.
+
+16
+00:02:02.720 --> 00:02:04.140
+Essa é a questão.
+
+17
+00:02:04.780 --> 00:02:09.660
+Obviamente, é diluindo também a carga de processamento.
+
+18
+00:02:09.660 --> 00:02:19.500
+Então, se eu colocar três réplicas, eu posso ter três consumidores simultâneos recebendo as mensagens diluídas.
+
+19
+00:02:20.180 --> 00:02:26.240
+Mas vamos colocar então esse número de três, aproveitando que nós temos 3 nós.
+
+20
+00:02:27.160 --> 00:02:29.280
+Então o que ele vai acabar fazendo?
+
+21
+00:02:29.960 --> 00:02:39.880
+Na verdade ele vai criar 3 streams convencionais, como nós já brincamos bastante aqui nesse capítulo.
+
+22
+00:02:55.520 --> 00:03:08.300
+Mas o ReptMQ vai entender que esses Então, as três réplicas vão estar presentes
+
+23
+00:03:08.300 --> 00:03:12.220
+em todos esses nós, porque bateu o número de nós com o número
+
+24
+00:03:12.220 --> 00:03:16.500
+de réplicas. Então, nós teremos a réplica um, dois e três.
+
+25
+00:03:17.180 --> 00:03:20.240
+E aqui nós temos aqueles mesmos fundamentos que nós já
+
+26
+00:03:20.240 --> 00:03:24.060
+conversamos de quórum, algoritmo de
+
+27
+00:03:24.060 --> 00:03:30.960
+REFT. Vai ter algum nó que a réplica 1 vai ser a líder.
+
+28
+00:03:31.160 --> 00:03:34.240
+Então, no caso, eu coloquei sempre a estrelinha para poder representar isso.
+
+29
+00:03:34.240 --> 00:03:41.060
+Então, para a réplica 1, o nó 1 é líder dela.
+
+30
+00:03:41.040 --> 00:03:43.040
+dela.
+
+31
+00:03:50.080 --> 00:03:51.120
+As outras duas vão ser os followers, ou os membros, como é descrito lá no Reptime Q Management.
+
+32
+00:03:57.380 --> 00:04:00.620
+Já para a réplica 2, o nó líder é o nó 2. Os outros dois são followers.
+
+33
+00:04:01.160 --> 00:04:08.100
+Já para a réplica 3, o nó 3 é o líder e os outros dois são followers.
+
+34
+00:04:08.840 --> 00:04:15.340
+Vamos entender agora como é a dinâmica de publicar e consumir mensagens, começando pela publicação.
+
+35
+00:04:15.980 --> 00:04:21.760
+Em um stream convencional, nós vamos acabar publicando em um nó,
+
+36
+00:04:21.760 --> 00:04:28.880
+aí ele faz a questão do quórum e replica lá para os membros que estão nos outros nós.
+
+37
+00:04:28.880 --> 00:04:40.640
+Mas aqui eu tenho três réplicas desse stream, então onde que eu vou publicar? Na réplica 1, 2 ou 3?
+
+38
+00:04:40.640 --> 00:04:48.640
+É necessário escolher para onde que essa mensagem vai. E aí nós temos um
+
+39
+00:04:48.640 --> 00:04:55.720
+velho amigo que nós já aprendemos aqui durante o curso que vai estar presente, que é a nossa
+
+40
+00:04:55.720 --> 00:05:16.000
+famosa Exchange. Então nós teremos aqui uma Exchange, que é do tipo direct, isso é criado de forma automática no momento que é criado o SuperStream, o WebStream que o gerencia isso.
+
+41
+00:05:16.480 --> 00:05:27.080
+Então quando vai se publicar a mensagem? Se publica na Exchange. No caso do SuperStream, nós não vemos isso,
+
+42
+00:05:27.240 --> 00:05:30.520
+não é necessário ficar fazendo criação de Exchange ou algo do tipo,
+
+43
+00:05:30.640 --> 00:05:33.560
+mas é o que acontece por debaixo dos panos.
+
+44
+00:05:34.140 --> 00:05:35.740
+Então, se eu publico na Exchange,
+
+45
+00:05:35.740 --> 00:05:41.840
+ela vai acabar redirecionando para cada réplica.
+
+46
+00:05:43.000 --> 00:05:44.740
+E como que isso acontece?
+
+47
+00:05:53.520 --> 00:06:00.520
+E como que isso acontece? Nós temos uma routing key que vai ligar a exchange com as réplicas. Por padrão, nós podemos usar um algoritmo, não quero explicar isso exatamente agora,
+
+48
+00:06:01.780 --> 00:06:08.040
+mas nós podemos pegar um ID ali para a mensagem com o UID ou alguma outra forma
+
+49
+00:06:08.040 --> 00:06:12.260
+e aí se calcula, por exemplo, um número
+
+50
+00:06:12.260 --> 00:06:15.620
+aleatório a partir do ID da mensagem
+
+51
+00:06:15.620 --> 00:06:19.740
+geramos um hash, que é esse número, e se divide
+
+52
+00:06:19.740 --> 00:06:24.020
+pelo número de
+
+53
+00:06:24.020 --> 00:06:27.260
+réplicas, ou podemos chamar também de partições,
+
+54
+00:06:27.640 --> 00:06:30.460
+como é que é um homônimo a esse conceito.
+
+55
+00:06:31.080 --> 00:06:41.300
+Então, se eu usar o resto da divisão, nós vamos ter aqui 0, 1 ou 2.
+
+56
+00:06:43.120 --> 00:06:48.260
+Então, se for 0, por exemplo, poderia ir aqui
+
+57
+00:06:48.260 --> 00:06:51.920
+para a réplica 1. Se for 1,
+
+58
+00:06:52.240 --> 00:06:56.460
+poderia ir para a réplica 2. Vamos supor que isso aqui está nomeado até de 0
+
+59
+00:06:56.460 --> 00:06:59.360
+a 2. Enfim,
+
+60
+00:07:00.620 --> 00:07:04.720
+como também nós podemos ter um roteamento mais inteligente?
+
+61
+00:07:06.700 --> 00:07:15.500
+Imaginando que eu estou lidando com dados que faça sentido eu processá-los numa ordem,
+
+62
+00:07:15.500 --> 00:07:23.880
+vamos supor que sejam algumas coisas focadas a eventos que estão sendo gerados de uma empresa ou de um cliente,
+
+63
+00:07:23.880 --> 00:07:29.020
+então nós podemos ter aqui a routing key igual ao ID da empresa.
+
+64
+00:07:30.360 --> 00:07:37.480
+Então, dessa forma, eu peço para o publicador usar o ID da empresa na publicação,
+
+65
+00:07:37.780 --> 00:07:43.640
+o ID da empresa está ligado com cada uma das réplicas aqui.
+
+66
+00:07:43.760 --> 00:07:44.920
+Por exemplo, eu posso ter às vezes,
+
+67
+00:07:44.520 --> 00:07:47.440
+uma das réplicas aqui. Por exemplo, eu posso ter às vezes, essa empresa aqui eu quero que caia
+
+68
+00:07:47.440 --> 00:07:52.280
+na réplica 1, o restante pode cair nas outras.
+
+69
+00:07:52.820 --> 00:07:56.700
+Não tem problema, daria para poder fazer algo nesse sentido. Então, todas as mensagens
+
+70
+00:07:56.700 --> 00:08:00.600
+relativas a essa empresa cairia aqui, fazendo com que depois
+
+71
+00:08:00.600 --> 00:08:08.100
+um consumidor que ficasse conectado recebesse as mensagens na ordem que elas forem
+
+72
+00:08:08.100 --> 00:08:09.440
+publicadas.
+
+73
+00:08:09.440 --> 00:08:16.020
+Então isso é muito legal, eu tenho esse particionamento das mensagens entre as réplicas,
+
+74
+00:08:16.020 --> 00:08:22.600
+mas consigo manter a ordem ali dentro daquela réplica.
+
+75
+00:08:22.600 --> 00:08:30.320
+Nós vamos conversar sobre essa questão desses algoritmos, da forma que ele funciona, mas na prática vai ser interessante.
+
+76
+00:08:30.780 --> 00:08:32.680
+Agora, como que funciona o consumo?
+
+77
+00:08:33.900 --> 00:08:44.060
+Nós podemos ter aqui um consumidor conectado em cada uma das réplicas, em qualquer um dos nós.
+
+78
+00:08:44.740 --> 00:08:49.420
+Inclusive é recomendado para que a gente tenha uma diluição dessa carga de trabalho.
+
+79
+00:08:51.160 --> 00:08:57.060
+Mas se nós conectarmos esses consumidores de uma forma comum,
+
+80
+00:08:57.860 --> 00:09:01.240
+vai acontecer aquele mesmo problema que aconteceu na última aula,
+
+81
+00:09:01.360 --> 00:09:05.920
+quando nós usamos o SAC, que não é o Serviço de Atendimento ao Consumidor.
+
+82
+00:09:06.560 --> 00:09:10.200
+Na verdade, é a abreviação de Single Active Consumer.
+
+83
+00:09:13.840 --> 00:09:15.640
+Vai acontecer a mesma coisa.
+
+84
+00:09:17.320 --> 00:09:19.640
+Os consumidores vão receber mensagens duplicadas.
+
+85
+00:09:19.760 --> 00:09:24.740
+A gente está falando assim, temos ali três consumidores
+
+86
+00:09:24.740 --> 00:09:29.660
+para o projeto de NFE.
+
+87
+00:09:30.460 --> 00:09:33.160
+Posso ter outros três consumidores para outro contexto.
+
+88
+00:09:34.740 --> 00:09:41.460
+Então, o que é feito para que a gente tenha essa diluição das mensagens entre os consumidores
+
+89
+00:09:41.460 --> 00:09:44.380
+é justamente aplicar o saque.
+
+90
+00:09:50.820 --> 00:09:56.420
+Por quê? entre os consumidores é justamente aplicar o saque porque quando eu fizer a conexão ele vai pegar ali a primeira réplica. Beleza, vamos supor que venha para cá.
+
+91
+00:09:58.200 --> 00:10:07.020
+Aí o próximo consumer vai se conectar, eu não posso ter mais nenhum outro consumidor plugado aqui de forma ativa.
+
+92
+00:10:07.860 --> 00:10:15.820
+Posso ter em Standby para ele poder assumir o controle caso o atual caia.
+
+93
+00:10:16.500 --> 00:10:27.620
+Então, o ReptimeQ vai lá e conecta o outro aqui também e a gente ativa o single active consumer.
+
+94
+00:10:27.620 --> 00:10:30.120
+E o outro, a mesma coisa.
+
+95
+00:10:31.980 --> 00:10:36.800
+Então, eu tenho consumidores exclusivos para a minha aplicação de NFE,
+
+96
+00:10:37.960 --> 00:10:43.740
+permitindo que eles consumam mensagens distintas,
+
+97
+00:10:43.940 --> 00:10:46.220
+aumentando o meu throughput.
+
+98
+00:10:47.520 --> 00:10:51.740
+E eu posso ter consumidores isolados? Com certeza nós podemos.
+
+99
+00:10:51.740 --> 00:11:03.640
+Eu posso colocar aqui outros consumidores que vão estar conectados também nessas réplicas e vão estar no modo Standby.
+
+100
+00:11:04.000 --> 00:11:14.000
+nessas réplicas e vão estar no modo Standby. A qualquer momento que algum desses aqui cair, aí outro pode assumir o lugar.
+
+101
+00:11:14.000 --> 00:11:19.000
+Mas vamos supor que eu não tenha nenhum desses consumidores aqui em modo Standby.
+
+102
+00:11:19.000 --> 00:11:27.700
+Na verdade, cada consumidor aqui não fica conectado somente em uma réplica,
+
+103
+00:11:27.840 --> 00:11:29.240
+ele se conecta em todas.
+
+104
+00:11:30.020 --> 00:11:32.340
+Isso é interessante de observar.
+
+105
+00:11:33.020 --> 00:11:37.660
+Na verdade, esse consumidor 1 está ativo na réplica 1,
+
+106
+00:11:37.660 --> 00:11:44.880
+mas também ele está conectado na réplica 2 e 3 como stand-by.
+
+107
+00:11:45.760 --> 00:11:48.220
+Então, olhando sempre para o escopo do consumidor,
+
+108
+00:11:48.960 --> 00:11:51.460
+o consumidor 2 está ativo na réplica 2,
+
+109
+00:11:51.580 --> 00:11:56.440
+mas está conectado em stand-by na réplica 1 e 3.
+
+110
+00:11:56.780 --> 00:11:59.180
+Da mesma forma, o mesmo comportamento aqui para o 3.
+
+111
+00:11:59.320 --> 00:12:03.340
+Ele está ativo na réplica 3, mas está em stand-by nas outras.
+
+112
+00:12:03.940 --> 00:12:06.400
+Então, se eu tiver somente esses três consumidores
+
+113
+00:12:06.400 --> 00:12:08.400
+e acontecer desse consumidor
+
+114
+00:12:08.400 --> 00:12:09.300
+cair,
+
+115
+00:12:10.180 --> 00:12:12.180
+o que é algo muito comum,
+
+116
+00:12:12.880 --> 00:12:14.140
+então ele pode pegar
+
+117
+00:12:14.140 --> 00:12:15.940
+tanto esse consumidor 2
+
+118
+00:12:15.940 --> 00:12:17.580
+e ele consumir
+
+119
+00:12:17.580 --> 00:12:20.080
+da réplica 2 e 1,
+
+120
+00:12:20.080 --> 00:12:22.420
+ou pegar o consumidor
+
+121
+00:12:22.420 --> 00:12:24.200
+3 e ele assume
+
+122
+00:12:24.200 --> 00:12:27.840
+aqui também o que está aqui nessa outra réplica.
+
+123
+00:12:28.100 --> 00:12:32.660
+Porque, pensem, a gente está diluindo as mensagens entre essas repartições.
+
+124
+00:12:34.620 --> 00:12:41.620
+Então, posso ter esses três consumidores, mas posso deixar a linha stand-by para que eles já assumam.
+
+125
+00:12:42.240 --> 00:12:50.880
+Então, é uma arquitetura bem mais complexa que os swims convencionais e permite esse escalonamento.
+
+126
+00:12:50.880 --> 00:13:01.460
+Isso para deixar claro, eu posso a qualquer momento adicionar novos nós no meu cluster do ReptMQ, adicionar novas réplicas também.
+
+127
+00:13:01.640 --> 00:13:08.380
+Ah, estou com três réplicas, daqui a pouco eu quiser aumentar para 5, tem problema? Não. Nós podemos até aumentar para 5
+
+128
+00:13:08.380 --> 00:13:12.440
+tendo 3 nós. Então, algum nó aqui vai ter
+
+129
+00:13:12.440 --> 00:13:16.460
+mais réplicas que o outro. Então, ele vai tender a ter uma carga
+
+130
+00:13:16.460 --> 00:13:20.440
+maior. Em algum momento eu posso regredir, estou com 5
+
+131
+00:13:20.440 --> 00:13:24.020
+réplicas do meu superior string, posso regredir para 3? Sim.
+
+132
+00:13:24.440 --> 00:13:31.360
+Você pode fazer esse escalonamento a qualquer momento que você quiser.
+
+133
+00:13:31.700 --> 00:13:38.020
+O ReptMQ já faz todo o processo de fazer as cópias, quando você tem um novo nó, tem novas réplicas e etc.
+
+134
+00:13:38.620 --> 00:13:42.360
+Então aqui nós temos a anatomia do nosso SuperStream.
+

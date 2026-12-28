@@ -1,0 +1,714 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.160
+Nesta aula nós vamos preparar o ambiente para que nós possamos praticar os exemplos de streams que nós vamos ver nas próximas aulas.
+
+2
+00:00:09.600 --> 00:00:19.600
+Como eu havia dito anteriormente, nós vamos utilizar a biblioteca RaptimeQ Stream Java Client, oficial do próprio RaptimeQ,
+
+3
+00:00:19.600 --> 00:00:26.660
+uma vez que essa biblioteca vai nos dar um suporte completo, que é o que a gente precisa, ao contrário da lib do Node, que é muito nova,
+
+4
+00:00:27.260 --> 00:00:29.720
+e nós não podemos confiar plenamente nela.
+
+5
+00:00:29.860 --> 00:00:32.300
+Apesar que dá para usar, ela funciona muito bem,
+
+6
+00:00:33.060 --> 00:00:36.480
+mas é uma lib que ainda carece de confiabilidade,
+
+7
+00:00:36.580 --> 00:00:39.420
+é uma lib de terceiros, nova, a gente não sabe para onde vai.
+
+8
+00:00:40.000 --> 00:00:43.160
+Pegando aqui o próprio exemplo do ReptMQ,
+
+9
+00:00:43.160 --> 00:00:48.080
+nós temos aqui 2.619 comits,
+
+10
+00:00:48.960 --> 00:00:55.480
+mas em questão das tags, devemos estar aqui na versão ainda 1.0.
+
+11
+00:00:55.480 --> 00:00:58.780
+Ela está crescendo aqui agora para 1.1.
+
+12
+00:00:59.900 --> 00:01:03.540
+Então mesmo a biblioteca oficial ainda está nesse ponto aqui,
+
+13
+00:01:03.680 --> 00:01:06.460
+mas ela já passou por muitas transformações.
+
+14
+00:01:06.640 --> 00:01:11.260
+Além disso, tem uma excelente documentação, como eu já havia dito,
+
+15
+00:01:11.700 --> 00:01:15.620
+com vários exemplos e muitas explicações também de como funciona
+
+16
+00:01:15.620 --> 00:01:18.080
+toda essa dinâmica de streams.
+
+17
+00:01:18.580 --> 00:01:34.940
+Eu não preciso que vocês tenham o ambiente rodando com Java, apesar de eu fornecer esse ambiente aqui, nós vamos rodar tudo sem ter que instalar nada na máquina.
+
+18
+00:02:08.480 --> 00:02:08.580
+Web2MeQ com um Docker, não tem problema nenhum. Mas o nosso ambiente aqui vai ser mais confortável, porque a IDE já vai ficar alinhada com o código desenvolv filas corons, eu acabei criando também um para as streams.
+
+19
+00:02:13.620 --> 00:02:13.700
+Eu vou até aproveitar, porque eu acrescentei uma errata na questão dos corons,
+
+20
+00:02:17.420 --> 00:02:17.980
+que eu fiz uma pequena modificação aqui no docker-compose,
+
+21
+00:02:22.280 --> 00:02:23.120
+porque nós temos o health-check no nó 1, que vai iniciar o cluster,
+
+22
+00:02:24.740 --> 00:02:33.360
+e tinha aquele depends on, e na verdade eventualmente o nó 1 ficava esperando algum outro nó funcionar e ele não startava.
+
+23
+00:02:34.000 --> 00:02:41.000
+Então eu tirei aquele depends on e acrescentei esse restart on failure 2.5.
+
+24
+00:02:41.620 --> 00:02:47.080
+O que vai acontecer? Então todos os containers do cluster vão iniciar ao mesmo tempo,
+
+25
+00:02:48.580 --> 00:02:55.240
+e o que vai acontecer é que o nó 1 vai ter um pequeno atraso por conta desse health check,
+
+26
+00:02:56.060 --> 00:03:02.020
+mas aí se o nó 2 ou 3, que tem a mesma configuração, não conseguirem fazer a comunicação correta
+
+27
+00:03:02.020 --> 00:03:05.160
+para poder montar o cluster, eles vão reiniciando até 5 vezes.
+
+28
+00:03:05.880 --> 00:03:11.120
+Então, nesse cenário aqui de muitos restarts, o cluster vai ser montado.
+
+29
+00:03:11.120 --> 00:03:14.080
+É um cenário perfeitamente comum.
+
+30
+00:03:14.560 --> 00:03:18.260
+Então, essa mesma configuração eu acabei replicando também para a parte de stream,
+
+31
+00:03:18.460 --> 00:03:24.840
+mas eu acrescentei lá na errata porque eu tinha usado uma configuração que em determinadas situações
+
+32
+00:03:24.840 --> 00:03:26.960
+poderia apresentar
+
+33
+00:03:26.960 --> 00:03:27.960
+um problema.
+
+34
+00:03:27.960 --> 00:03:35.340
+Então a configuração da parte de streams vai ser a mesma do coro, vamos ter os três
+
+35
+00:03:35.340 --> 00:03:39.840
+nós em vez da aplicação Node.js vai ser uma aplicação Java.
+
+36
+00:03:39.840 --> 00:03:46.620
+Os comandos para poder iniciar e fazer tudo é a mesma coisa que nós vimos no quorum, apenas trocando ali o docker-compose,
+
+37
+00:03:46.680 --> 00:03:50.720
+que é o docker-compose.streams.yaml.
+
+38
+00:03:51.200 --> 00:03:54.240
+Vamos repassar aqui toda essa configuração.
+
+39
+00:03:54.560 --> 00:03:56.380
+Então, vou começar aqui pelo nó 1.
+
+40
+00:03:57.400 --> 00:04:02.880
+A diferença em relação ao quorum vai ser apenas a nova porta.
+
+41
+00:04:02.880 --> 00:04:09.460
+Se eu quiser expor para poder rodar, você esteja livre para poder rodar os exemplos na sua máquina com Java,
+
+42
+00:04:10.180 --> 00:04:19.040
+o Stream Protocol roda na porta 5552. Essa porta vai estar disponível uma vez que o plugin do Stream foi ativado.
+
+43
+00:04:19.580 --> 00:04:27.600
+Então, eu acabei adicionando para cada nó uma outra porta, sempre dentro do container vai ser a mesma porta, na máquina tem que ser outra
+
+44
+00:04:27.600 --> 00:04:35.640
+para não dar conflito. Mas o restante das configurações, as variáveis de ambiente, até a questão do caprim nem precisava,
+
+45
+00:04:35.640 --> 00:04:45.920
+mas eu já coloquei, ele aqui não mudou nada. Até mesmo a configuração do RabbitMQ é a mesma, só que tem um arquivo separado,
+
+46
+00:04:46.200 --> 00:04:52.020
+porque depois se quiser fazer as mudanças, se faz uma mudança no stream, se faz uma mudança no quorum.
+
+47
+00:04:53.240 --> 00:05:00.160
+Mas agora, todo o RabbitMQ vai ter um Dockerfile, então essa configuração aqui que é igual para todos,
+
+48
+00:05:00.160 --> 00:05:04.960
+esse build com o contexto apontando para essa pasta que está aqui,
+
+49
+00:05:04.960 --> 00:05:12.440
+esse build com o contexto apontando para essa pasta que está aqui, vai fazer com que ele use esse Dockerfile ao invés da imagem lá do ReptMQ que antes estava assim.
+
+50
+00:05:14.140 --> 00:05:16.820
+Não é exatamente com essa versão aqui, mas estava dessa forma.
+
+51
+00:05:17.460 --> 00:05:22.900
+Então ele já vai ter a habilitação dos dois plugins,
+
+52
+00:05:23.540 --> 00:05:28.660
+tanto a parte de integração com o management e a habilitação do stream de fato.
+
+53
+00:05:29.420 --> 00:05:37.200
+Então, esses aqui são os nossos nós, bem idênticos que a gente viu na parte do core, então nós teremos esse cluster com três nós.
+
+54
+00:05:37.760 --> 00:05:42.440
+Na parte do Java, vai ser bem parecido com o que a gente fez com o Node.
+
+55
+00:05:42.640 --> 00:05:47.800
+Então, tem ali o volume que está pegando tudo aqui do projeto e mandando lá para dentro do container,
+
+56
+00:05:48.320 --> 00:05:51.800
+mas a pasta lá que nós vamos trabalhar do container, que no caso do Node
+
+57
+00:05:51.800 --> 00:05:56.100
+era aqui Node barra app, vai ser Gradle barra app, porque o Gradle
+
+58
+00:05:56.100 --> 00:06:00.000
+eu não quero que esse curso seja focado em uma linguagem de
+
+59
+00:06:00.000 --> 00:06:03.960
+programação e nem quero ficar explicando bases de
+
+60
+00:06:03.960 --> 00:06:08.060
+linguagens, mas o Gradle equivale ao NPM do Node.
+
+61
+00:06:09.120 --> 00:06:16.560
+Ele é um gerenciador de pacotes, organiza o projeto, então estou usando aqui uma imagem em Java que já vem
+
+62
+00:06:16.560 --> 00:06:22.120
+com esse usuário não-boot aqui, que acaba sendo uma recomendação para poder trabalhar com Docker
+
+63
+00:06:22.120 --> 00:06:27.800
+quando nós estamos desenvolvendo. Então nós vamos usar aqui um Dockerfile que está nessa pastinha
+
+64
+00:06:27.800 --> 00:06:32.180
+que está aqui. Então um Dockerfile muito simples.
+
+65
+00:06:33.900 --> 00:06:35.820
+Antes se usava até imagens
+
+66
+00:06:35.820 --> 00:06:39.620
+JDK diretamente, hoje não é recomendado mais.
+
+67
+00:06:40.620 --> 00:06:44.060
+Você tem algumas opções para poder usar imagens de avas.
+
+68
+00:06:45.260 --> 00:06:49.940
+Como eu quero utilizar o Gradle, mas existem outros gerenciadores de pacotes como o Maven,
+
+69
+00:06:50.100 --> 00:06:55.820
+então eu estou usando uma imagem do Gradle 8.14.1, que é a versão da ferramenta,
+
+70
+00:06:56.220 --> 00:06:58.860
+e vai vir o JDK 21, então o Java 21.
+
+71
+00:06:58.960 --> 00:07:03.900
+Se você quer rodar os exemplos aqui, você pode ter o Java 21 na sua máquina
+
+72
+00:07:03.900 --> 00:07:07.620
+e com o Linux Alpine, que vai ser uma imagem mais enxuta.
+
+73
+00:07:08.240 --> 00:07:16.740
+Aqui é o diretório de trabalho como eu tinha apontado antes e essa linha aqui que é o APK, que é como se fosse o app lá do Debian, do Ubuntu,
+
+74
+00:07:16.740 --> 00:07:26.080
+o APK serve para poder instalar pacotes nesse Alpine, apenas para poder ter o Node.js, se a gente quiser fazer o npx-mode-mon também, funciona com Java.
+
+75
+00:07:26.580 --> 00:07:31.740
+Ele fica olhando quando você muda os arquivos Java e faz o build novamente,
+
+76
+00:07:31.920 --> 00:07:36.920
+porque toda vez que eu mudo um arquivo do Java, preciso fazer o rebuild de novo.
+
+77
+00:07:36.920 --> 00:07:38.420
+Isso aí é opcional também.
+
+78
+00:07:38.500 --> 00:07:43.920
+Aí que o usuário greda e o comando para poder permanecer o container de pé.
+
+79
+00:07:44.200 --> 00:07:45.320
+É isso que nós temos.
+
+80
+00:07:46.220 --> 00:07:49.480
+Nós vamos trabalhar dentro da pasta source com os arquivos Java,
+
+81
+00:07:49.600 --> 00:07:53.660
+mas aí vem o ponto justamente da ideia facilitada com o autocomplete,
+
+82
+00:07:53.780 --> 00:07:57.640
+da suporte, de saber o que está acontecendo na aplicação.
+
+83
+00:07:58.440 --> 00:08:03.600
+Como nós vamos estar rodando com o Java tudo dentro desse container que é isolado da máquina,
+
+84
+00:08:04.240 --> 00:08:09.100
+o VS Code não vai ter acesso às bibliotecas e tudo mais.
+
+85
+00:08:09.240 --> 00:08:15.980
+Aí você teria que instalar o Java na máquina, mas enfim, o Docker serve para poder dar essa unificada no ambiente.
+
+86
+00:08:16.540 --> 00:08:26.180
+Então, a ideia é que a gente use uma extensão aqui do VS Code, que inclusive ela é mantida pela Microsoft,
+
+87
+00:08:27.000 --> 00:08:31.520
+chamada de Dev Container. Inclusive tem um vídeo no canal da Fullcycle
+
+88
+00:08:31.520 --> 00:08:35.440
+sobre isso, essa extensão aqui. Ela vai permitir
+
+89
+00:08:35.440 --> 00:08:39.460
+que o VS Code rode dentro do container. Então o VS Code
+
+90
+00:08:39.460 --> 00:08:43.120
+rodando lá vai permitir que ele enxergue
+
+91
+00:08:43.120 --> 00:08:45.840
+tudo que está no ambiente do container.
+
+92
+00:08:46.320 --> 00:08:50.040
+Então vai ser com esse camaradinha que eu vou rodar os exemplos.
+
+93
+00:08:50.160 --> 00:08:51.580
+Também ele não é obrigatório.
+
+94
+00:08:52.160 --> 00:08:55.340
+Mas se você quiser rodar com o comando convencional,
+
+95
+00:08:55.340 --> 00:08:57.180
+por exemplo, eu quero subir os containers
+
+96
+00:08:57.180 --> 00:09:03.340
+com "-f docker-compose-stream-yaml",
+
+97
+00:09:04.240 --> 00:09:11.740
+aí eu faço aqui um "-profile", para poder subir os followers, as réplicas, faço aqui um up-d, ok.
+
+98
+00:09:11.740 --> 00:09:24.220
+Aí depois você pode simplesmente fazer aí um exec javabash para poder rodar as coisas, só a sua ideia é na hora que você digitar ponto ali para se tem uma variável qualquer,
+
+99
+00:09:24.220 --> 00:09:24.880
+Só a sua ideia, na hora que você digitar ponto ali para se tem uma variável qualquer,
+
+100
+00:09:27.060 --> 00:09:27.540
+digitou ponto, ele não vai dar o autocomplete.
+
+101
+00:09:30.620 --> 00:09:30.760
+Então, eu já fiz a configuração desse camaradinha,
+
+102
+00:09:35.680 --> 00:09:35.780
+ele acaba criando um arquivo no próprio projeto,
+
+103
+00:09:38.520 --> 00:09:38.560
+e todo mundo pode rodar isso aqui da mesma forma,
+
+104
+00:09:40.240 --> 00:09:40.300
+você vai rodar da mesma forma que eu estou rodando,
+
+105
+00:09:42.200 --> 00:09:46.700
+e pode até rodar online, isso aqui é muito bom. Então ele já faz aqui a captura do meu Docker Compose,
+
+106
+00:09:46.700 --> 00:09:49.460
+e ele cria um Docker Compose para ele também.
+
+107
+00:09:49.460 --> 00:09:55.540
+E já tem aqui a recomendação das extensões Java do VS Code, então,
+
+108
+00:09:55.540 --> 00:09:59.960
+na verdade eu até tenho elas locais aqui, mas não estão ativadas.
+
+109
+00:09:59.960 --> 00:10:03.040
+Você tem esse extension pack for Java,
+
+110
+00:10:03.040 --> 00:10:07.880
+que instala todas essas extensões aí você tem um ambiente completo
+
+111
+00:10:07.880 --> 00:10:11.560
+para poder brincar com Java no VS Code, inclusive muitas pessoas têm migrado
+
+112
+00:10:11.560 --> 00:10:14.400
+pro VS Code para poder trabalhar com Java, o suporte
+
+113
+00:10:14.400 --> 00:10:17.380
+está bem bacana. Então,
+
+114
+00:10:17.380 --> 00:10:21.100
+aqui eu vou rodar com DevContainer, mas poderia rodar com comando
+
+115
+00:10:21.100 --> 00:10:24.180
+convencional, então faço aqui o comando do VS Code
+
+116
+00:10:24.180 --> 00:10:31.940
+eu vou fazer aqui um rebuild, pode ser um rebuild em reopen container, porque eu já estava rodando
+
+117
+00:10:31.940 --> 00:10:38.180
+antes, ou apenas open container se você já rodou a primeira vez, né? Pode ser essa segunda opção
+
+118
+00:10:38.180 --> 00:10:43.380
+aqui se você já tem o ambiente. Tá pegando o primeiro exemplo do curso, se você rodar com
+
+119
+00:10:43.380 --> 00:10:45.000
+essa aqui ele vai fazer o rebuild de qualquer forma.
+
+120
+00:10:45.000 --> 00:10:53.000
+É que essa primeira aqui serve quando você muda os dockerfiles e tal, pra ele poder refazer tudo de novo.
+
+121
+00:10:53.000 --> 00:11:05.920
+Inclusive acho que meu docker tá em modo standby aqui, por isso que ele demorou. Então agora ele vai fazer aqui uma série de coisas. Como eu já tenho o ambiente, vai ser bem mais rápido.
+
+122
+00:11:08.260 --> 00:11:12.040
+Eu tenho que fazer o pull ali e pegar as coisas da internet, porque eu já tenho
+
+123
+00:11:12.040 --> 00:11:15.640
+imagem local. Aí tá vendo? Ele vai mostrar aqui
+
+124
+00:11:15.640 --> 00:11:20.080
+os logs. Então, pronto. A gente vai ter
+
+125
+00:11:20.080 --> 00:11:24.120
+aqui o mesmo projeto. Aparentemente não mudou nada, mas o
+
+126
+00:11:24.120 --> 00:11:28.360
+VS Code Client tá na minha máquina e o server está lá dentro do container.
+
+127
+00:11:28.900 --> 00:11:31.920
+Então muda totalmente, porque agora ele vai chegar aqui, se eu digitar
+
+128
+00:11:31.920 --> 00:11:35.880
+Java, não sei se ele já terminou de instalar,
+
+129
+00:11:37.080 --> 00:11:39.080
+mas ele vai instalar toda
+
+130
+00:11:39.080 --> 00:11:43.540
+ele até pediu para, eu estou desabilitado aqui,
+
+131
+00:11:43.540 --> 00:11:47.400
+o debugger não, o debugger eu não quero, eu quero o extension.
+
+132
+00:11:48.340 --> 00:11:49.660
+Vou fazer aqui o enabled.
+
+133
+00:11:51.740 --> 00:11:55.780
+No meu caso ela vem desabilitada, provavelmente você não fez isso na sua ideia.
+
+134
+00:11:56.940 --> 00:12:02.080
+Então agora eu posso iniciar aqui um projeto com esse gradle, igual a npm.
+
+135
+00:12:02.520 --> 00:12:04.840
+Ele cria aqui para mim, já estrutura totalmente.
+
+136
+00:12:04.840 --> 00:12:05.160
+E agora o container, quando eu quiser acessá-lo, é só abrir o terminal. com esse Gradle, igual a NPN, ele cria aqui para mim já a estrutura totalmente,
+
+137
+00:12:09.920 --> 00:12:10.520
+e agora o container, quando eu quiser acessá-lo, é só abrir o terminal.
+
+138
+00:12:13.380 --> 00:12:14.520
+Eu tenho aqui o meu Java, olha que legal.
+
+139
+00:12:21.620 --> 00:12:22.840
+Tenho aqui o meu 21.0.7 para poder fazer qualquer coisa, e o Gradle também. Na verdade, escrevi errado.
+
+140
+00:12:24.840 --> 00:12:27.000
+Aí ele vai tentar fazer aqui a execução dele. coisa e o Gradle também. Na verdade eu escrevi errado.
+
+141
+00:12:27.000 --> 00:12:30.460
+Ele vai tentar fazer aqui a execução dele.
+
+142
+00:12:30.460 --> 00:12:36.960
+Então esse aqui vai ser o nosso ambiente. A gente vai criar o projeto exatamente aqui.
+
+143
+00:12:36.960 --> 00:12:40.400
+Você já vai pegar o projeto pronto, mas
+
+144
+00:12:40.400 --> 00:12:43.260
+bem fácil de iniciar, na verdade não aqui.
+
+145
+00:12:43.260 --> 00:12:48.940
+Eu tenho que entrar na pasta source streams.
+
+146
+00:12:48.940 --> 00:12:55.900
+18 streams, na verdade, vocês não estão numerados, senão ele ia criar na raiz ali.
+
+147
+00:12:57.440 --> 00:13:01.640
+Então, eu vou vir aqui com o Gradle init, ele vai fazer algumas perguntas.
+
+148
+00:13:02.180 --> 00:13:08.560
+Qual tipo de aplicação você está criando, se é biblioteca, plugin do Gradle, vai ser application,
+
+149
+00:13:09.020 --> 00:13:20.140
+a linguagem que nós vamos usar é o próprio Java, a versão default 21 é só dar enter, e o nome do projeto eu vou chamar de streams mesmo.
+
+150
+00:13:29.440 --> 00:13:35.760
+Aí eu estou criando apenas um projeto, para fazer o build se você quiser usar, vamos usar o Groove, vamos usar o Kotlin, que é uma outra variação, e testes, apesar que eu não vou trabalhar com testes, mas vou colocar o JUnits.
+
+151
+00:13:37.500 --> 00:13:45.020
+Aí ele está perguntando sobre isso aqui, eu não quero, O default é no postar enter.
+
+152
+00:13:45.800 --> 00:13:46.220
+E pronto.
+
+153
+00:13:46.380 --> 00:13:48.260
+Então ele vai acabar criando aqui um projeto.
+
+154
+00:13:48.520 --> 00:13:54.920
+Ele já criou uma estrutura toda, porque o Java precisa dessa estrutura se a gente quer facilitar todo o trabalho.
+
+155
+00:13:55.080 --> 00:13:56.740
+Então ele vai acabar criando aqui em main.
+
+156
+00:13:57.040 --> 00:14:01.500
+Java, para quem não sabe, é um pouco mais burocrático.
+
+157
+00:14:01.500 --> 00:14:04.040
+Ele criou aqui o org.example, o padrão.
+
+158
+00:14:04.180 --> 00:14:07.640
+Tem como mudar isso aqui se a gente quiser, e tem essa aplicaçãozinha.
+
+159
+00:14:08.500 --> 00:14:27.000
+Aí tem essa ferramenta aqui do GradleW, vamos ver se ela está funcionando. Coloca assim, .bar GradleW, fazendo o run. Ele vai pegar aquela classe padrão ali.
+
+160
+00:14:27.000 --> 00:14:31.500
+Pronto, ele foi um pouquinho lerdo para poder iniciar, mas mostrou o Hello World que é
+
+161
+00:14:31.500 --> 00:14:37.100
+o objetivo dessa classe. A gente tem que colocar aqui qual é o nome do pacote que começa
+
+162
+00:14:37.100 --> 00:14:43.760
+desse org para cá, aí tem a classe com esse void main que é... todo programa Java inicia
+
+163
+00:14:43.760 --> 00:14:48.700
+dessa forma aqui. Então, ao rodar agora vai ser um pouco mais rápido
+
+164
+00:14:48.700 --> 00:14:54.120
+porque ele já faz o build, tem toda a questão aí do Java, de converter lá para o bytecode da JVM.
+
+165
+00:14:54.980 --> 00:15:07.600
+Vai ser fácil de entender. O JavaScript foi criado a partir do Java. Então, já que o nosso ambiente pronto, agora vamos seguindo aqui a nossa mini saga dos streams
+
+166
+00:15:07.600 --> 00:15:12.000
+e fica aqui o aviso mais uma vez, que isso aqui vai
+
+167
+00:15:12.000 --> 00:15:15.720
+facilitar tudo para a nossa experiência com Java ser legal, você vai ver o
+
+168
+00:15:15.720 --> 00:15:20.000
+autocomplete quando editar ponto de algumas coisas, mas se você rodar
+
+169
+00:15:20.000 --> 00:15:23.860
+apenas os containers e rodar com qualquer IDE
+
+170
+00:15:23.860 --> 00:15:26.700
+não tem problema nenhum, é questão que o endereço lá na hora que a gente
+
+171
+00:15:26.700 --> 00:15:29.040
+colocar, você vai apontar o localhost
+
+172
+00:15:29.040 --> 00:15:30.260
+para a porta aqui
+
+173
+00:15:30.260 --> 00:15:31.640
+a diferença é essa
+
+174
+00:15:31.640 --> 00:15:34.120
+se você tem o seu ambiente com Java
+
+175
+00:15:34.120 --> 00:15:35.600
+não tem questão
+
+176
+00:15:35.600 --> 00:15:38.800
+o ponto é que a gente consiga
+
+177
+00:15:38.800 --> 00:15:40.480
+executar esses exemplos
+
+178
+00:15:40.480 --> 00:15:42.380
+e entendê-los muito bem
+

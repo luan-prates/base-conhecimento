@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Salve, Daz, beleza? Continuamos essa saga aqui do nosso curso de Docker para desenvolvimento.
+
+2
+00:00:05.420 --> 00:00:08.440
+Vamos falar agora sobre Health Check e Depends On.
+
+3
+00:00:09.080 --> 00:00:11.000
+Então, vamos aqui para o nosso manifesto.
+
+4
+00:00:11.480 --> 00:00:16.560
+Num cenário em que eu tivesse essa aplicação Node subindo ali diretamente,
+
+5
+00:00:16.660 --> 00:00:18.600
+é indispensável que uma SQL estivesse de pé.
+
+6
+00:00:19.200 --> 00:00:21.360
+Agora, num cenário de desenvolvimento que a gente já viu,
+
+7
+00:00:21.360 --> 00:00:28.200
+que aqui no start.sh, só vai instalar e vai ficar ali com
+
+8
+00:00:28.200 --> 00:00:29.960
+o t-f barra f barra nu
+
+9
+00:00:29.960 --> 00:00:32.220
+não necessariamente eu precisaria
+
+10
+00:00:32.220 --> 00:00:34.040
+ter uma SQL ok
+
+11
+00:00:34.040 --> 00:00:36.080
+mas claro que se eu estou subindo
+
+12
+00:00:36.080 --> 00:00:37.200
+todos esses containers
+
+13
+00:00:37.200 --> 00:00:39.260
+eu quero que
+
+14
+00:00:39.260 --> 00:00:42.440
+eu desenvolva se tudo estiver ok
+
+15
+00:00:42.440 --> 00:00:44.200
+então, mesmo assim
+
+16
+00:00:44.200 --> 00:00:46.880
+o depends on já ajudaria bastante,
+
+17
+00:00:47.380 --> 00:00:50.260
+porque eu coloco aqui um depends on db.
+
+18
+00:00:50.620 --> 00:00:54.040
+Então, agora, a ordem de subida desses containers vai ser diferente,
+
+19
+00:00:54.180 --> 00:00:58.540
+porque ele vai subir primeiro o banco de dados para depois subir o web,
+
+20
+00:00:59.540 --> 00:01:03.320
+mas o depends on não garante que, de fato, o MySQL está ok,
+
+21
+00:01:03.320 --> 00:01:06.360
+porque ele pode ter subido, mas o servidor
+
+22
+00:01:06.360 --> 00:01:07.820
+do MySQL por algum motivo
+
+23
+00:01:07.820 --> 00:01:09.300
+deu alguma zica,
+
+24
+00:01:09.680 --> 00:01:11.920
+não conseguiu rodar, então a minha
+
+25
+00:01:11.920 --> 00:01:13.720
+aplicação não vai conseguir se comunicar.
+
+26
+00:01:13.940 --> 00:01:16.200
+Então, a definição de health check
+
+27
+00:01:16.200 --> 00:01:18.000
+ela é
+
+28
+00:01:18.000 --> 00:01:20.020
+muito importante, tá?
+
+29
+00:01:20.900 --> 00:01:21.940
+Mesmo para desenvolvimento.
+
+30
+00:01:22.020 --> 00:01:24.220
+Então, eu coloquei aqui, inclusive com comentários
+
+31
+00:01:24.220 --> 00:01:28.060
+para que a gente já se habitue a isso
+
+32
+00:01:28.060 --> 00:01:32.500
+muitas vezes a configuração de health check pode não ser muito linear, mas hoje
+
+33
+00:01:32.500 --> 00:01:36.580
+principalmente com IA, chat apt, copilot
+
+34
+00:01:36.580 --> 00:01:40.780
+você consegue definir isso mais facilmente. Então nós vamos definir aqui esse health check
+
+35
+00:01:40.780 --> 00:01:44.620
+para garantir que esse serviço
+
+36
+00:01:44.620 --> 00:01:45.960
+do MySQL esteja ok.
+
+37
+00:01:46.180 --> 00:01:48.180
+Então, o health check tem um comando
+
+38
+00:01:48.180 --> 00:01:50.120
+de teste. Nós vamos definir aqui
+
+39
+00:01:50.120 --> 00:01:51.960
+esse MySQL ping-h
+
+40
+00:01:51.960 --> 00:01:54.000
+localhost. Esse
+
+41
+00:01:54.000 --> 00:01:56.260
+comando que vai
+
+42
+00:01:56.260 --> 00:01:58.120
+garantir que o MySQL
+
+43
+00:01:58.120 --> 00:01:59.160
+esteja ok.
+
+44
+00:02:00.280 --> 00:02:02.060
+Então, logo
+
+45
+00:02:02.060 --> 00:02:03.980
+aqui no depends on
+
+46
+00:02:03.980 --> 00:02:06.340
+vai mudar um pouquinho a forma que a gente vai trabalhar.
+
+47
+00:02:06.840 --> 00:02:11.700
+Então aqui eu coloco db condition service health.
+
+48
+00:02:12.880 --> 00:02:22.840
+Então agora, esse node só vai subir e continuar de pé, não é só subir, se o meu banco de dados estiver saudável.
+
+49
+00:02:22.840 --> 00:02:28.980
+Então significa que esse comando aqui, ele não vai ser executado somente ali na hora que eu estiver subindo.
+
+50
+00:02:29.060 --> 00:02:34.740
+Esse comando vai ficar sendo executado enquanto o meu container estiver de pé.
+
+51
+00:02:34.740 --> 00:02:40.540
+E essas informações aqui abaixo, é a forma com qual esse comando vai ser executado.
+
+52
+00:02:40.940 --> 00:02:46.240
+Então, o intervalo é o tempo que a frequência que ele vai ser executado, então a gente está colocando
+
+53
+00:02:46.240 --> 00:02:48.180
+aqui de 30 em 30 segundos.
+
+54
+00:02:48.620 --> 00:02:49.540
+Eu coloquei sempre
+
+55
+00:02:49.540 --> 00:02:52.060
+um comentário
+
+56
+00:02:52.060 --> 00:02:54.100
+aqui para poder deixar claro
+
+57
+00:02:54.100 --> 00:02:55.780
+o que é. O timeout
+
+58
+00:02:55.780 --> 00:02:56.900
+é que eu posso
+
+59
+00:02:56.900 --> 00:02:59.980
+executar esse comando, mas qual é o tempo
+
+60
+00:02:59.980 --> 00:03:02.020
+para eu considerar que o
+
+61
+00:03:02.020 --> 00:03:04.060
+health check falhou, ou seja, que não está saudável.
+
+62
+00:03:04.140 --> 00:03:06.620
+5 segundos, porque se esse comando demorar mais que cinco segundos,
+
+63
+00:03:07.120 --> 00:03:07.760
+tem algum problema.
+
+64
+00:03:07.880 --> 00:03:10.020
+Eu estou executando dentro do próprio container.
+
+65
+00:03:12.340 --> 00:03:17.160
+Caso dê falha, ele vai tentar cinco vezes
+
+66
+00:03:17.160 --> 00:03:18.820
+para considerar como falhado,
+
+67
+00:03:18.900 --> 00:03:21.820
+que às vezes pode ser que tenha algum problema,
+
+68
+00:03:21.920 --> 00:03:24.960
+que se eu retentar de novo, pode dar certo.
+
+69
+00:03:24.960 --> 00:03:25.080
+Então, esses números aqui são baseados que tenha algum problema, que se eu retentar de novo, pode dar certo.
+
+70
+00:03:31.120 --> 00:03:31.200
+Então, esses números aqui são baseados na experiência que você tem com as suas ferramentas.
+
+71
+00:03:34.020 --> 00:03:35.080
+Não estou colocando aqui 5, poderia ser 3, 2, 1, enfim.
+
+72
+00:03:43.540 --> 00:03:45.940
+E o start period, que é o tempo que ele vai esperar para poder iniciar a half- check, porque às vezes vamos pensar que o MySQL,
+
+73
+00:03:45.940 --> 00:03:51.580
+quando o container está iniciando ali, ele demora alguns segundos até que a gente possa testar,
+
+74
+00:03:51.580 --> 00:03:57.940
+não adianta ficar rodando esse comando. Então, tem essas configurações aqui, ou seja, a cada 30
+
+75
+00:03:57.940 --> 00:04:06.820
+segundos com timeout de 5 segundos, 5 tentativas e um tempo de espera inicial de 10 segundos, que é o que a gente tem aqui, tá? Então agora a gente vai
+
+76
+00:04:06.820 --> 00:04:08.060
+ver que ao rodar
+
+77
+00:04:08.060 --> 00:04:10.660
+o nosso node, né
+
+78
+00:04:10.660 --> 00:04:12.320
+ele vai demorar um pouquinho agora
+
+79
+00:04:12.320 --> 00:04:14.320
+porque aconteceu
+
+80
+00:04:14.320 --> 00:04:16.620
+depois de 5 segundos
+
+81
+00:04:16.620 --> 00:04:18.640
+aí sim, ele viu
+
+82
+00:04:18.640 --> 00:04:20.580
+que tá saudável e tá ok
+
+83
+00:04:20.580 --> 00:04:22.620
+se eu chegar e fizer aqui um
+
+84
+00:04:22.620 --> 00:04:24.980
+alguma coisa
+
+85
+00:04:24.980 --> 00:04:28.160
+no meu banco eu nem tenho ideia do que fazer.
+
+86
+00:04:30.480 --> 00:04:33.320
+Será que a gente tem um...
+
+87
+00:04:33.320 --> 00:04:34.920
+Ah, não tem nem PS aqui dentro.
+
+88
+00:04:36.360 --> 00:04:38.980
+Pra poder ver o... Eu tenho top, pelo menos.
+
+89
+00:04:39.060 --> 00:04:41.920
+Ah, não tem nem top pra poder ver os processos que estão rodando.
+
+90
+00:04:41.980 --> 00:04:48.020
+Mas poderia fazer um kill aqui, menos 9, sei lá, tentando fazer um kill de alguma coisa,
+
+91
+00:04:49.040 --> 00:04:50.920
+mas acho que eu não fiz um kill de nada
+
+92
+00:04:50.920 --> 00:04:54.060
+que fosse pertinente.
+
+93
+00:04:57.600 --> 00:04:59.320
+O meu node cai.
+
+94
+00:04:59.940 --> 00:05:03.400
+O health check é muito importante porque ele garante que eu continue
+
+95
+00:05:03.400 --> 00:05:08.160
+operando com o meu sistema quando os containers estão ok.
+
+96
+00:05:09.220 --> 00:05:11.540
+Aqui agora tem que ser sempre com menos F, né?
+
+97
+00:05:12.540 --> 00:05:16.020
+Então eu rodo aqui um PS, eu sei que os meus dois estão up.
+
+98
+00:05:16.440 --> 00:05:21.520
+Inclusive aqui, o meu serviço está healthy quando eu acrescento essa informação.
+
+99
+00:05:21.540 --> 00:05:25.760
+essa informação.
+
+100
+00:05:29.940 --> 00:05:53.200
+Agora, existe aqui também uma outra situação que, às vezes, se o meu container node ver que o DB falhou, eu poderia colocar aqui uma regra de restart true. Isso aqui também
+
+101
+00:05:53.200 --> 00:06:01.660
+é possível. Isso vai fazer com que se o container do MySQL falhar, então ele vai reiniciar
+
+102
+00:06:01.660 --> 00:06:05.200
+para tentar recuperar. Então essa é uma outra situação também interessante.
+
+103
+00:06:06.040 --> 00:06:07.620
+Mas essa aqui eu vou deixar desativada,
+
+104
+00:06:07.700 --> 00:06:10.400
+que a princípio a gente não precisaria disso.
+
+105
+00:06:10.980 --> 00:06:14.460
+Também existem outras condições que você pode dar uma olhada na documentação,
+
+106
+00:06:14.600 --> 00:06:16.300
+situações mais específicas.
+
+107
+00:06:17.440 --> 00:06:20.900
+Tem uma outra opção interessante que não é relacionada com o Health Check,
+
+108
+00:06:21.020 --> 00:06:28.000
+mas ela serve para a gente poder organizar essas dependências dos containers e garantir que os containers vão subir corretamente.
+
+109
+00:06:28.000 --> 00:06:32.000
+Vamos pegar aqui o caso do mysql, que a gente acaba
+
+110
+00:06:32.000 --> 00:06:36.000
+utilizando a imagem direto, coloca as variáveis de ambiente, beleza, mas
+
+111
+00:06:36.000 --> 00:06:40.000
+aí vamos supor que o mysql depende aqui de um XPTO da vida, né?
+
+112
+00:06:40.000 --> 00:06:44.000
+Tem uma imagem XPTO
+
+113
+00:06:44.000 --> 00:06:45.720
+ali, Eu tenho a imagem XPTO ali
+
+114
+00:06:45.720 --> 00:06:52.860
+E eu até poderia colocar um health check aqui
+
+115
+00:06:52.860 --> 00:07:00.260
+Mas às vezes para determinadas aplicações você não tem exatamente como avaliar se ela está saudável
+
+116
+00:07:00.260 --> 00:07:02.780
+Ou isso é difícil e você não quer fazer isso
+
+117
+00:07:02.780 --> 00:07:05.000
+Mas aqui no caso o MySQL depende dessa aplicação.
+
+118
+00:07:06.360 --> 00:07:12.780
+E se esse MySQL subir sem esse XPTO está ok, você pode até colocar aqui, por exemplo, um
+
+119
+00:07:12.780 --> 00:07:18.820
+depends on XPTO.
+
+120
+00:07:21.100 --> 00:07:31.480
+Mas isso aqui não vai adiantar muita coisa, porque só vai fazer o MySQL subir depois desse XPTO e ele pode demorar alguns segundos ali para estar disponível.
+
+121
+00:07:31.480 --> 00:07:47.420
+E isso aqui pode complicar muito porque aqui a gente está falando do protocolo TCP, que é mais simples para poder testar, mas às vezes o seu container ali, você tem outras formas de avaliar ele. Então,
+
+122
+00:07:48.940 --> 00:07:52.360
+eu poderia colocar aqui um restart always.
+
+123
+00:07:55.000 --> 00:07:56.500
+Um restart always
+
+124
+00:07:56.500 --> 00:07:59.360
+vai fazer com que toda vez que esse container aqui do MySQL falhar,
+
+125
+00:08:00.180 --> 00:08:04.420
+ele vai rebootar novamente. Ele vai ficar reiniciando
+
+126
+00:08:04.420 --> 00:08:05.080
+eternamente.
+
+127
+00:08:05.560 --> 00:08:09.200
+Inclusive, isso aqui faz com que toda vez que você desliga sua máquina e liga o Docker,
+
+128
+00:08:09.360 --> 00:08:11.120
+isso tanto faz com que o Docker Engine ou o Desktop,
+
+129
+00:08:12.160 --> 00:08:14.980
+vai fazer com que esse DB esteja disponível lá.
+
+130
+00:08:16.740 --> 00:08:21.440
+Isso é uma consequência porque o Docker trabalha sempre naquela situação que
+
+131
+00:08:21.440 --> 00:08:26.940
+você colocou um always aqui e você quer que toda vez que o serviço do doc é inicie, esse container inicie também.
+
+132
+00:08:27.480 --> 00:08:35.140
+Mas tem aqui um caso que é one failure, tá?
+
+133
+00:08:35.700 --> 00:08:39.360
+Eu poderia colocar que eu quero que ele reinicie eternamente,
+
+134
+00:08:39.560 --> 00:08:41.780
+mas até um número de tentativas que seria 5.
+
+135
+00:08:41.780 --> 00:08:44.960
+Então, você pode colocar essa instrução aqui pensando assim,
+
+136
+00:08:46.040 --> 00:08:48.040
+ah, depois de 5 tentativas, sendo que esse
+
+137
+00:08:48.040 --> 00:08:49.420
+XPTO já iniciou.
+
+138
+00:08:50.180 --> 00:08:52.020
+Tá bom, né? Aí ele pode falhar
+
+139
+00:08:52.020 --> 00:08:54.120
+definitivamente. Então, ao invés de colocar
+
+140
+00:08:54.120 --> 00:08:56.140
+o always, talvez eu poderia colocar
+
+141
+00:08:56.140 --> 00:08:57.820
+essa instrução aqui. Então,
+
+142
+00:08:59.080 --> 00:09:00.080
+vamos colocar
+
+143
+00:09:00.080 --> 00:09:02.500
+isso aqui comentado,
+
+144
+00:09:02.580 --> 00:09:02.700
+tá?
+
+145
+00:09:03.840 --> 00:09:07.120
+Isso aqui também eu vou colocar comentado, porque a gente está criando a nossa aplicação
+
+146
+00:09:07.120 --> 00:09:11.160
+aqui para propósitos didáticos, toda vez que você bater o olho, você vai lembrar
+
+147
+00:09:11.160 --> 00:09:14.580
+da aula que eu fiz aqui sobre isso, né?
+
+148
+00:09:15.600 --> 00:09:16.820
+Inclusive eu vou colocar aqui, ó,
+
+149
+00:09:17.500 --> 00:09:23.220
+apenas para exemplificar o uso
+
+150
+00:09:23.220 --> 00:09:28.720
+do restart no container do MySQL.
+
+151
+00:09:29.900 --> 00:09:31.060
+Show de bola.
+
+152
+00:09:31.180 --> 00:09:33.860
+Então, sempre defina health check.
+
+153
+00:09:34.020 --> 00:09:39.720
+Na verdade, antes, a gente até acabava utilizando coisas como dockerizing,
+
+154
+00:09:39.960 --> 00:09:41.940
+que isso inclusive existe,
+
+155
+00:09:43.740 --> 00:09:46.440
+waitFor, que é para poder ver de fato
+
+156
+00:09:46.440 --> 00:09:48.740
+se a dependência está ok,
+
+157
+00:09:48.900 --> 00:09:50.900
+mas isso aqui acaba tendo que você
+
+158
+00:09:50.900 --> 00:09:53.140
+instalar mais coisas na imagem,
+
+159
+00:09:53.340 --> 00:09:55.140
+até que o wait for
+
+160
+00:09:55.140 --> 00:09:56.380
+é só um shell script,
+
+161
+00:09:56.560 --> 00:09:58.760
+mas aí você tem que ficar fazendo algumas configurações.
+
+162
+00:09:59.040 --> 00:10:00.780
+O health check é leve,
+
+163
+00:10:01.160 --> 00:10:02.060
+já é nativo do dock,
+
+164
+00:10:02.200 --> 00:10:04.660
+e é a melhor coisa que você encontra para a saúde do container.
+
+165
+00:10:04.660 --> 00:10:06.000
+E também essas outras duas
+
+166
+00:10:06.000 --> 00:10:07.940
+instruções aqui, elas só servem pra quando
+
+167
+00:10:07.940 --> 00:10:10.180
+o container inicia. Elas não continuam
+
+168
+00:10:10.180 --> 00:10:11.700
+verificando ali se o container
+
+169
+00:10:11.700 --> 00:10:14.240
+está saudável. Show de bola,
+
+170
+00:10:14.360 --> 00:10:16.060
+pessoal. Então, vamos seguir a nossa
+
+171
+00:10:16.060 --> 00:10:17.860
+saga. É isso aí e até a próxima.
+

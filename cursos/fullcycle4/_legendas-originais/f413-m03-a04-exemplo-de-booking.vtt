@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:05.240
+Bom, pessoal, o seguinte, o que a gente vai fazer aqui em conjunto?
+
+2
+00:00:05.600 --> 00:00:11.780
+Eu vou trazer para vocês uma série de exemplos onde nós temos violação de SRP
+
+3
+00:00:11.780 --> 00:00:16.280
+e exemplos de como que a gente poderia contornar essas violações.
+
+4
+00:00:16.920 --> 00:00:22.560
+E depois disso, nós vamos também, além de eu apenas ficar mostrando exemplos,
+
+5
+00:00:22.560 --> 00:00:29.760
+nós vamos codificar um pouco, utilizando um domínio simples, mas com diversos detalhes,
+
+6
+00:00:30.260 --> 00:00:33.840
+e a gente vai sempre ter aquela sensação que nós estamos, vamos dizer,
+
+7
+00:00:34.500 --> 00:00:37.340
+programando bem, com uma baita arquitetura e etc.
+
+8
+00:00:38.080 --> 00:00:40.920
+Mas quando a gente analisa de forma fria,
+
+9
+00:00:41.280 --> 00:00:44.640
+nós vamos começar a perceber que existem diversos erros sutis
+
+10
+00:00:44.640 --> 00:00:51.980
+e são exatamente esses erros que acabam nos levando a quebrar esse princípio do solid.
+
+11
+00:00:52.260 --> 00:00:58.120
+Então, eu estou querendo trazer um nível de profundidade maior e principalmente de reflexão
+
+12
+00:00:58.120 --> 00:01:03.580
+para não ficar também falando, uma classe só tem que ter uma única responsabilidade, beleza?
+
+13
+00:01:04.260 --> 00:01:09.840
+Então, vamos dar uma olhada aqui nesse tipo de exemplo que eu estou trazendo.
+
+14
+00:01:10.500 --> 00:01:14.340
+E eu quero que, antes de eu, entre aspas, falar a solução,
+
+15
+00:01:14.340 --> 00:01:17.660
+eu quero que ou você pause o vídeo, ou fique pensando
+
+16
+00:01:17.660 --> 00:01:23.420
+por que esse tipo de classe acaba violando o SRP, beleza?
+
+17
+00:01:23.820 --> 00:01:25.600
+Então, o lance é o seguinte, vamos olhar aqui, ó,
+
+18
+00:01:25.660 --> 00:01:27.940
+eu tenho o meu Booking Service, onde eu
+
+19
+00:01:27.940 --> 00:01:29.960
+tenho o Process Booking. O Process
+
+20
+00:01:29.960 --> 00:01:32.060
+Booking, o que ele tá fazendo? Ele valida
+
+21
+00:01:32.060 --> 00:01:34.000
+a data, ele calcula
+
+22
+00:01:34.000 --> 00:01:35.880
+o preço total e faz
+
+23
+00:01:35.880 --> 00:01:37.380
+o envio de um e-mail, tá?
+
+24
+00:01:37.740 --> 00:01:39.860
+Então, nesse momento, a primeira
+
+25
+00:01:39.860 --> 00:01:41.940
+reação que todo mundo, em tese,
+
+26
+00:01:42.040 --> 00:01:45.420
+deveria ter é, essa classe está fazendo coisa demais.
+
+27
+00:01:45.840 --> 00:01:47.780
+Ela valida, ela faz cálculo de preço,
+
+28
+00:01:48.060 --> 00:01:50.020
+ela envia e-mail. E quando isso
+
+29
+00:01:50.020 --> 00:01:51.980
+acontece, eu estou tendo
+
+30
+00:01:51.980 --> 00:01:53.960
+mais de uma responsabilidade, ou
+
+31
+00:01:53.960 --> 00:01:55.880
+tem mais do que um motivo para mudança,
+
+32
+00:01:56.400 --> 00:01:58.280
+logo, eu estou quebrando o SRP.
+
+33
+00:01:58.780 --> 00:02:00.200
+Mas aqui que está
+
+34
+00:02:00.200 --> 00:02:01.840
+a grande pegadinha, tá, pessoal?
+
+35
+00:02:02.500 --> 00:02:06.360
+Essa classe, sim, ela está violando o Single Responsibility
+
+36
+00:02:06.360 --> 00:02:08.020
+Principle. Mas o problema
+
+37
+00:02:08.020 --> 00:02:10.140
+da violação dele não é pelo fato
+
+38
+00:02:10.140 --> 00:02:12.100
+dele validar uma data, fazer o cálculo
+
+39
+00:02:12.100 --> 00:02:13.820
+do preço e enviar um e-mail, tá?
+
+40
+00:02:14.380 --> 00:02:15.300
+Por que que não?
+
+41
+00:02:15.820 --> 00:02:18.100
+Porque existem componentes, classes
+
+42
+00:02:18.100 --> 00:02:20.300
+do seu sistema, que elas são classes,
+
+43
+00:02:20.400 --> 00:02:22.220
+vamos dizer assim, orquestradoras.
+
+44
+00:02:22.220 --> 00:02:24.360
+E essas classes, elas existem
+
+45
+00:02:24.360 --> 00:02:25.680
+exatamente pra isso.
+
+46
+00:02:26.160 --> 00:02:27.840
+Por exemplo, eu quero fazer o processamento
+
+47
+00:02:27.840 --> 00:02:29.780
+de um agendamento. Quando eu faço
+
+48
+00:02:29.780 --> 00:02:32.140
+isso, eu definitivamente, eu preciso
+
+49
+00:02:32.140 --> 00:02:33.840
+validar dado. Eu preciso
+
+50
+00:02:33.840 --> 00:02:35.840
+ter o preço
+
+51
+00:02:35.840 --> 00:02:38.200
+para eu fazer a persistência
+
+52
+00:02:38.200 --> 00:02:39.840
+do dado. E eu preciso ter
+
+53
+00:02:39.840 --> 00:02:41.860
+eventos para fazer uma confirmação.
+
+54
+00:02:42.460 --> 00:02:43.740
+Como que eu consigo fazer
+
+55
+00:02:43.740 --> 00:02:46.620
+isso sem ter múltiplas responsabilidades?
+
+56
+00:02:47.000 --> 00:02:48.840
+Então, esse que é o grande ponto.
+
+57
+00:02:49.580 --> 00:02:53.000
+A múltipla responsabilidade ou o diferente tipo,
+
+58
+00:02:53.700 --> 00:02:55.600
+o diferente razão para mudança,
+
+59
+00:02:56.140 --> 00:02:59.860
+não está no processamento apenas em si.
+
+60
+00:03:00.440 --> 00:03:03.980
+Porque a gente precisa de orquestração entre objetos.
+
+61
+00:03:04.480 --> 00:03:08.920
+O ponto é a forma de como isso está implementado.
+
+62
+00:03:09.740 --> 00:03:12.920
+Ou seja, esse cálculo aqui, por exemplo,
+
+63
+00:03:13.360 --> 00:03:18.360
+ele possui regras, ele possui formas de fazer esse cálculo e etc.
+
+64
+00:03:19.220 --> 00:03:22.680
+E se esse cálculo mudar, o que vai acontecer?
+
+65
+00:03:23.260 --> 00:03:25.940
+Eu tenho um motivo diferente de mudança
+
+66
+00:03:25.940 --> 00:03:30.300
+do que necessariamente de como eu faço essa minha validação,
+
+67
+00:03:30.880 --> 00:03:32.260
+que pode ter uma outra regra,
+
+68
+00:03:32.580 --> 00:03:34.060
+que aqui pode ter uma outra regra.
+
+69
+00:03:34.380 --> 00:03:36.340
+Como eu consigo, de forma geral,
+
+70
+00:03:36.940 --> 00:03:40.080
+manter um orquestrador, vamos dizer assim,
+
+71
+00:03:40.080 --> 00:03:42.180
+que vai fazer múltiplas coisas,
+
+72
+00:03:42.720 --> 00:03:46.160
+mas que se esses componentes tiverem alterações,
+
+73
+00:03:46.600 --> 00:03:50.000
+ou seja, tiverem motivos diferentes para mudar,
+
+74
+00:03:50.420 --> 00:03:54.340
+eles só consigam afetar determinadas partes do sistema,
+
+75
+00:03:54.460 --> 00:03:57.940
+mas a minha orquestração ainda continua valendo.
+
+76
+00:03:58.440 --> 00:04:00.900
+Então, eu acho que esse é o primeiro ponto
+
+77
+00:04:00.900 --> 00:04:02.520
+que eu quero que você reflita comigo.
+
+78
+00:04:02.860 --> 00:04:05.680
+Porque é simples você ver uma classe que faz um cálculo
+
+79
+00:04:05.680 --> 00:04:07.000
+e depois faz isso.
+
+80
+00:04:08.000 --> 00:04:10.160
+Então, eu consigo ver claramente isso.
+
+81
+00:04:10.240 --> 00:04:12.200
+Mas nós temos classes orquestradoras
+
+82
+00:04:12.200 --> 00:04:13.960
+que realmente fazem mais de uma coisa
+
+83
+00:04:13.960 --> 00:04:16.160
+porque ela é responsável por um fluxo.
+
+84
+00:04:17.200 --> 00:04:17.580
+Beleza?
+
+85
+00:04:17.880 --> 00:04:19.880
+Então, vamos fazer o seguinte. No próximo vídeo,
+
+86
+00:04:19.880 --> 00:04:21.960
+eu quero trazer esse mesmo Booking Service
+
+87
+00:04:21.960 --> 00:04:23.780
+com uma abordagem diferente,
+
+88
+00:04:24.380 --> 00:04:26.100
+mas ainda assim fazendo a mesma
+
+89
+00:04:26.100 --> 00:04:27.380
+orquestração, né?
+
+90
+00:04:27.940 --> 00:04:30.020
+Minimizando esse problema do single
+
+91
+00:04:30.020 --> 00:04:32.060
+responsibility. Então, vamos nessa
+
+92
+00:04:32.060 --> 00:04:32.280
+galera!
+

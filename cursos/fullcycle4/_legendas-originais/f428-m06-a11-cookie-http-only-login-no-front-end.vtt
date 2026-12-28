@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.420
+Agora nós vamos para a parte do front-end aqui para fazer o login com o cookie.
+
+2
+00:00:05.620 --> 00:00:10.760
+Então eu deixei a parte de local storage comentada, você vai poder desabilitar quando for necessário.
+
+3
+00:00:11.180 --> 00:00:15.500
+Essa parte aqui de cima vai ser idêntica, estou capturando o e-mail e o password.
+
+4
+00:00:16.260 --> 00:00:21.540
+A primeira mudança crucial é que esse client token base, a DHTTP,
+
+5
+00:00:21.720 --> 00:00:24.440
+ele não vai servir para o nosso propósito de trabalhar com cookie,
+
+6
+00:00:25.000 --> 00:00:29.300
+porque ele sempre passa de forma manual no authorization barrier,
+
+7
+00:00:29.700 --> 00:00:31.740
+ou refresh token ou access token.
+
+8
+00:00:32.800 --> 00:00:35.140
+E nós vamos passar agora de forma automática.
+
+9
+00:00:35.140 --> 00:00:36.240
+Ah, mas não dava para trabalhar?
+
+10
+00:00:36.360 --> 00:00:40.280
+Dava até se a gente quiser criar um serviço isofórmico,
+
+11
+00:00:40.360 --> 00:00:43.660
+que trabalha tanto de forma manual quanto de cookie, dá.
+
+12
+00:00:43.920 --> 00:00:48.140
+Mas aí seria uma melhoria bem específica.
+
+13
+00:00:48.920 --> 00:00:52.880
+Vai ter uma opção também no FETO que eu vou precisar passar para poder lidar com esses CUCs,
+
+14
+00:00:52.900 --> 00:00:54.640
+a gente vai vendo isso no meio do processo.
+
+15
+00:00:55.420 --> 00:00:57.580
+Então, eu criei um novo serviço.
+
+16
+00:00:58.000 --> 00:01:07.680
+Ele vai ter a mesma pegada do anterior, porém, no construtor ele recebe qual é a URL base e como eu não tenho acesso aos tokens,
+
+17
+00:01:07.940 --> 00:01:14.640
+eu vou guardar apenas a expiração para poder lidar lá, ver se ele está expirado, fazer renovação, enfim.
+
+18
+00:01:16.020 --> 00:01:35.800
+Aí o que eu tenho que ficar ligado aqui, vamos usar esse cara, vai ser o client hook http only, passando o base URL, não tem as outras duas informações, e aqui eu faço agora o import dele.
+
+19
+00:01:38.000 --> 00:01:40.960
+Então, eu faço o meu login.
+
+20
+00:01:42.220 --> 00:01:46.420
+Está vendo que o login é exatamente igual? Mas a questão é que daqui para baixo
+
+21
+00:01:46.420 --> 00:01:47.640
+eu só vou ter os tokens
+
+22
+00:01:47.640 --> 00:01:49.880
+na memória, aqui nessa variável.
+
+23
+00:01:50.320 --> 00:01:51.780
+Poderia guardar ela aí
+
+24
+00:01:51.780 --> 00:01:54.380
+em alguma
+
+25
+00:01:54.380 --> 00:01:56.340
+variável global, tem essa questão
+
+26
+00:01:56.340 --> 00:01:58.120
+de gerenciamento de estado em cada
+
+27
+00:01:58.120 --> 00:02:00.300
+um desses SPAs, eu não quero entrar
+
+28
+00:02:00.300 --> 00:02:01.320
+nesse contexto, mas
+
+29
+00:02:01.320 --> 00:02:04.480
+tanto no local storage quanto
+
+30
+00:02:04.480 --> 00:02:06.060
+aqui, seria interessante
+
+31
+00:02:06.060 --> 00:02:08.060
+que eu guardasse
+
+32
+00:02:08.900 --> 00:02:12.180
+as informações do usuário
+
+33
+00:02:12.180 --> 00:02:13.300
+no local storage, porque
+
+34
+00:02:13.300 --> 00:02:16.420
+principalmente nesse caso, se eu atualizo
+
+35
+00:02:16.420 --> 00:02:18.160
+a minha página, faço ali um
+
+36
+00:02:18.160 --> 00:02:18.980
+F5
+
+37
+00:02:18.980 --> 00:02:22.120
+como que eu vou pegar as informações
+
+38
+00:02:22.120 --> 00:02:24.320
+do usuário? Elas vão ter que estar guardadas
+
+39
+00:02:24.320 --> 00:02:25.280
+em algum lugar.
+
+40
+00:02:27.040 --> 00:02:27.680
+Então isso aqui é trivial, não vou fazer.
+
+41
+00:02:31.940 --> 00:02:35.040
+Mas o que eu tenho que armazenar aqui agora são esses dois valores,
+
+42
+00:02:35.200 --> 00:02:39.660
+porque eu preciso saber a expiração dos tokens.
+
+43
+00:02:39.660 --> 00:02:41.900
+Se eu fizer o refresh,
+
+44
+00:02:42.480 --> 00:02:44.860
+eu preciso recuperar essa informação de algum lugar,
+
+45
+00:02:44.940 --> 00:02:46.200
+não tenho mais acesso ao cookie.
+
+46
+00:02:47.020 --> 00:02:54.720
+Então, localStorage.setItem, vou colocar com o mesmo nome.
+
+47
+00:02:55.640 --> 00:03:14.000
+E aqui eu passo o HTTP, essa informação está como pública aqui nessa parte e é importante colocar um mais com aspas aqui porque no localStorage
+
+48
+00:03:14.000 --> 00:03:33.000
+a gente só armazena string, depois repara mesma coisa para o freshtoken. Pronto. É só isso? Sim.
+
+49
+00:03:33.000 --> 00:03:41.000
+Por enquanto não vou redirecionar para a barra protected. Maravilha.
+
+50
+00:03:41.000 --> 00:03:52.280
+Aí até para poder evitar qualquer coisa, eu vou abrir com uma janela anônima, localhost na porta 5173, barra, login.
+
+51
+00:03:55.340 --> 00:04:00.500
+Eu não vou ter nada aqui no local store, já não sei as coisas do próprio Vue ali por conta do devtools dele.
+
+52
+00:04:01.240 --> 00:04:03.000
+E aqui a parte de cookie.
+
+53
+00:04:03.860 --> 00:04:07.000
+Vamos fazer a nossa chamada e aqui aconteceu um erro.
+
+54
+00:04:08.680 --> 00:04:15.680
+E é um erro de CORS. Quando eu estou querendo trabalhar com o envio desses cookies, e não
+
+55
+00:04:17.080 --> 00:04:22.880
+é só por conta que é HTTP only, mas que é enviado direto e são dois domínios diferentes,
+
+56
+00:04:22.880 --> 00:04:28.460
+aí o browser aqui já está adicionando a política de CORS para ter mais segurança. Ele está falando, olha, se você quer fazer
+
+57
+00:04:28.460 --> 00:04:34.880
+esse envio aí do 5 desse endereço para esse, então você vai ter que fazer
+
+58
+00:04:34.880 --> 00:04:38.480
+as mudanças lá no seu CORS, o servidor precisa saber que o servidor está
+
+59
+00:04:38.480 --> 00:04:45.900
+autorizando. Então nós vamos chegar lá no app.ts, aqui na parte de cores, eu vou habilitar o credentials igual a true
+
+60
+00:04:45.900 --> 00:04:54.120
+e o orange, que antes estava com um asterisco, ele vai exigir que eu tenha o endereço aqui
+
+61
+00:04:54.120 --> 00:04:56.540
+batendo com o endereço que está rodando no browser.
+
+62
+00:04:58.980 --> 00:05:00.700
+Vamos atualizar novamente.
+
+63
+00:05:02.440 --> 00:05:03.460
+E agora eu vou fazer a chamada.
+
+64
+00:05:04.120 --> 00:05:13.000
+Agora deu certo. não teve nenhum erro. Vamos ver primeiro aqui o options.
+
+65
+00:05:13.000 --> 00:05:21.000
+Então aquele credentials igual a true reflete nesse allowCredentials que ele está habilitando. Olha, eu permito que você me envie
+
+66
+00:05:21.000 --> 00:05:25.000
+credenciais aí do seu endere, que você é uma outra aplicação.
+
+67
+00:05:26.480 --> 00:05:27.040
+Então, o browser está entendendo isso.
+
+68
+00:05:30.280 --> 00:05:30.500
+E o orange agora, antes que vinha como asterisco, vem como endereço.
+
+69
+00:05:31.240 --> 00:05:31.380
+Essa é a exigência.
+
+70
+00:05:36.980 --> 00:05:37.120
+Quando tem isso aqui igual a true, eu tenho que passar o allow orange com um valor real.
+
+71
+00:05:38.180 --> 00:05:39.900
+Não pode ser o asterisco.
+
+72
+00:05:42.640 --> 00:05:51.340
+Então, fiz a chamada e está aqui os cookies. Os cookies foram armazenados a princípio, mas eles não vão ficar disponíveis,
+
+73
+00:05:52.160 --> 00:05:58.020
+porque tem essa mensagem que está aqui do lado, não tem como mostrar ela aqui para vocês,
+
+74
+00:05:58.020 --> 00:06:03.620
+mas o que o Google Chrome está falando é o seguinte, olha, você tem um same site none,
+
+75
+00:06:04.780 --> 00:06:07.960
+que é o valor que está aqui, e o secure
+
+76
+00:06:07.960 --> 00:06:11.880
+está como false. Lembra que eu falei justamente, tem isso aqui
+
+77
+00:06:11.880 --> 00:06:13.680
+na docs também que eu tinha acrescentado?
+
+78
+00:06:15.980 --> 00:06:19.960
+Isso aqui está justamente na docs. Requer que a flag secure
+
+79
+00:06:19.960 --> 00:06:23.560
+esteja marcada no cookie quando ele é non.
+
+80
+00:06:24.840 --> 00:06:29.040
+Então, nós vamos ter que mudar aqui,
+
+81
+00:06:29.420 --> 00:06:32.280
+e obviamente poderia colocar como variável de ambiente,
+
+82
+00:06:32.440 --> 00:06:34.860
+mas os nossos fins didáticos,
+
+83
+00:06:36.900 --> 00:06:39.140
+vou colocar isso aqui como true,
+
+84
+00:06:39.540 --> 00:06:40.880
+e a gente vai ver a diferença.
+
+85
+00:06:41.340 --> 00:06:43.780
+Então tome cuidado na hora que você estiver fazendo o teste,
+
+86
+00:06:43.780 --> 00:06:47.480
+você vê que o browser mostrou igual
+
+87
+00:06:47.480 --> 00:06:51.120
+esse aqui é um warning, ele não conseguiu armazenar
+
+88
+00:06:51.120 --> 00:06:55.840
+agora vamos fazer a nossa chamada novamente, a gente vai ver que aqui
+
+89
+00:06:55.840 --> 00:06:57.760
+em cookies está tudo ok agora
+
+90
+00:06:57.760 --> 00:07:03.860
+inclusive esses aqui são os que ele não
+
+91
+00:07:03.860 --> 00:07:05.500
+criou e esse aqui é os que ele não criou e esse aqui o que ele criou.
+
+92
+00:07:05.500 --> 00:07:15.600
+E aí vem agora da política do browser, porque apesar dele ser HTTP only, não consigo acessar aqui, né?
+
+93
+00:07:16.940 --> 00:07:22.520
+Se eu tivesse com o Secure True rodando com o HTTPS, nem esse access token iria aparecer.
+
+94
+00:07:23.860 --> 00:07:27.280
+Ele não deixa, nem se você desmarcar aqui,
+
+95
+00:07:27.860 --> 00:07:29.700
+então é uma política que ele está adicionando,
+
+96
+00:07:29.820 --> 00:07:34.760
+mas eu tenho que marcar a flag para poder de fato oficializar
+
+97
+00:07:34.760 --> 00:07:36.820
+que eu não quero que ele seja acessível,
+
+98
+00:07:36.900 --> 00:07:38.720
+mas como é um same site and on,
+
+99
+00:07:39.260 --> 00:07:42.160
+ele vai permitir que se faça o envio novamente.
+
+100
+00:07:43.180 --> 00:07:47.880
+Beleza, então já temos aqui as duas informações, no local storage também temos que ter
+
+101
+00:07:47.880 --> 00:07:52.220
+os dois timestamps, as duas datas
+
+102
+00:07:52.220 --> 00:07:56.080
+de expiração. Uma vez que eu fiz o login
+
+103
+00:07:56.080 --> 00:08:00.140
+eu tenho que lembrar duas coisas que foram feitas
+
+104
+00:08:00.140 --> 00:08:03.980
+nesses dois cookies. O nosso
+
+105
+00:08:03.980 --> 00:08:10.240
+cookie de token de acesso vale um minuto e o de refresh token vale sete dias.
+
+106
+00:08:11.040 --> 00:08:18.000
+Eu não usei o refresh token ainda, então ele não aparece aqui, se ele for usado ele é carregado para cá e vai aparecer
+
+107
+00:08:18.000 --> 00:08:32.380
+barra refresh token, mas tem aquela política do que o browser quando está secure ele faz restrições, então o browser pode mostrar e o outro não. O meu cookie já expirou, então ele some. O browser não deixa ele aqui.
+
+108
+00:08:33.120 --> 00:08:53.180
+Então tem que lembrar desse ponto. Mas vamos fazer aqui um novo login. E se eu atualizar, que provavelmente ele vai aparecer, e agora se eu fizer essa chamadinha aqui, com o credentials include, eu estou autenticado.
+
+109
+00:08:53.240 --> 00:08:54.400
+Olha que bacana isso.
+
+110
+00:08:54.920 --> 00:09:02.520
+Então eu vou ter somente o meu access token sendo enviado porque o path é bar.
+
+111
+00:09:03.400 --> 00:09:06.000
+Mas o meu refresh token está escondidinho.
+
+112
+00:09:06.560 --> 00:09:15.820
+Se eu fizer a minha chamada para barra RefreshToken, que tem validade de 7 dias,
+
+113
+00:09:21.440 --> 00:09:22.560
+ele apareceu aqui.
+
+114
+00:09:23.000 --> 00:09:27.240
+Agora o que deu? 404 ah, porque eu fiz a
+
+115
+00:09:27.240 --> 00:09:29.900
+eu fiz errado, que é post
+
+116
+00:09:29.900 --> 00:09:37.040
+aí pronto, deu certo também
+
+117
+00:09:37.040 --> 00:09:43.900
+aí a gente vê que vai o access token e vai o refresh token
+
+118
+00:09:43.900 --> 00:09:45.200
+isso aqui é muito legal, então aqui a gente vê que vai o access token e vai o refresh token. Isso aqui é muito legal.
+
+119
+00:09:48.760 --> 00:09:48.920
+Então aqui a gente tem essa segurança de não acesso.
+
+120
+00:09:53.560 --> 00:09:53.660
+Não significa que isso aqui vai resolver todos os nossos problemas.
+
+121
+00:09:55.280 --> 00:09:55.400
+Isso que eu quero apontar aqui o tempo inteiro.
+
+122
+00:10:00.600 --> 00:10:00.800
+Não estou dizendo que essa solução mágica que vai tornar a sua aplicação mais segura,
+
+123
+00:10:04.080 --> 00:10:04.260
+isso é ingenuidade da gente pensar.
+
+124
+00:10:06.240 --> 00:10:14.580
+Nós temos ataques que podem acontecer com isso aqui, tá? Mas já vimos como funciona esse processo de login, vimos que esses tokens
+
+125
+00:10:14.580 --> 00:10:20.420
+estão acessíveis aqui, mas também eles estão acessíveis porque é localhost, se fosse
+
+126
+00:10:20.420 --> 00:10:29.840
+HTTP com os domínios tudo certinhos, eles nem seriam mostrados, a gente só conseguiria acessar, tem browser que vai mostrar, tem outros que não, a gente acaba vendo pela
+
+127
+00:10:29.840 --> 00:10:37.500
+própria chamada aqui que é melhor pra ver esses cookies, eu posso ver aqui que
+
+128
+00:10:37.500 --> 00:10:43.620
+em document.cookie está vazio, eles não são acessíveis
+

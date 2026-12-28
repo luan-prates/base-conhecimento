@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:05.490
+Bom pessoal, vamos fazer aqui então o nosso teste prático aqui para ver o
+
+2
+00:00:05.490 --> 00:00:10.070
+Explain em ação e vendo aqui como o índice faz uma diferença.
+
+3
+00:00:10.370 --> 00:00:13.370
+Eu estou usando aqui um banco de dados de estudo que é o Pagila.
+
+4
+00:00:14.150 --> 00:00:20.690
+Ele tem já uma tabela de filmes e que vai ajudar a gente.
+
+5
+00:00:20.730 --> 00:00:24.770
+A gente pode até validar o tamanho que essa tabela está.
+
+6
+00:00:25.390 --> 00:00:27.030
+Vamos fazer aqui um select,
+
+7
+00:00:27.660 --> 00:00:29.500
+count1.
+
+8
+00:00:34.550 --> 00:00:38.690
+A tabela tem mil linhas. Mil linhas vai ser pouco para a gente fazer esse teste aqui.
+
+9
+00:00:40.630 --> 00:00:42.110
+Como mil linhas é pouco,
+
+10
+00:00:42.190 --> 00:00:45.390
+ele dificilmente vai utilizar o índice para fazer uma consulta,
+
+11
+00:00:45.390 --> 00:00:47.470
+porque é muito mais rápido, por exemplo,
+
+12
+00:00:47.470 --> 00:00:51.390
+ele colocar tudo em memória e consultar do que
+
+13
+00:00:51.390 --> 00:00:53.650
+fazer um filtro antes de colocar em memória.
+
+14
+00:00:54.170 --> 00:00:56.510
+Então, vamos aumentar esse número de linhas aqui.
+
+15
+00:00:56.590 --> 00:01:00.290
+Eu vou pegar um insert aqui. Deixa eu copiar.
+
+16
+00:01:03.290 --> 00:01:07.800
+Beleza. Esse insert aqui vai inserir um monte de linha aqui na nossa
+
+17
+00:01:08.980 --> 00:01:15.040
+tabela. Pronto. Inseriu aqui,
+
+18
+00:01:15.120 --> 00:01:17.200
+vamos ver agora como que tá.
+
+19
+00:01:18.050 --> 00:01:20.230
+Opa, saí do Postgres.
+
+20
+00:01:22.360 --> 00:01:24.820
+Vamos lá, fazer de novo.
+
+21
+00:01:25.480 --> 00:01:30.190
+O select, count1, count2.
+
+22
+00:01:33.330 --> 00:01:35.990
+Beleza. Agora eu tenho 101 mil linhas.
+
+23
+00:01:36.010 --> 00:01:38.970
+Agora eu acho que isso já vai fazer uma certa diferença. Vamos lá,
+
+24
+00:01:39.010 --> 00:01:46.060
+vamos usar então o explain analyze e vamos fazer um select aqui, select
+
+25
+00:01:46.570 --> 00:01:48.870
+ftitle
+
+26
+00:01:48.940 --> 00:01:55.270
+freleaseyear, frequenhate,
+
+27
+00:01:56.130 --> 00:01:59.470
+vamos colocar aqui o título, o ano de lançamento,
+
+28
+00:01:59.470 --> 00:02:04.030
+a taxa de locação da tabela filme, vamos
+
+29
+00:02:06.910 --> 00:02:08.910
+botar um where aqui, o
+
+30
+00:02:10.960 --> 00:02:12.220
+ano de lançamento.
+
+31
+00:02:14.510 --> 00:02:19.440
+É igual a 2006 e a taxa
+
+32
+00:02:19.440 --> 00:02:23.980
+de aluguel é maior que 2.99.
+
+33
+00:02:25.560 --> 00:02:27.600
+Então vamos rodar esse explain analyze e vamos
+
+34
+00:02:27.600 --> 00:02:29.800
+ver como que ele vai fazer essa consulta.
+
+35
+00:02:30.530 --> 00:02:32.630
+Pronto. O que a gente pode ver aqui então?
+
+36
+00:02:33.920 --> 00:02:37.300
+Ele fez um Sequential Scan, que é o mais lento que tem.
+
+37
+00:02:37.660 --> 00:02:41.920
+Porque não existe índice para fazer consulta pelo ano
+
+38
+00:02:41.920 --> 00:02:43.700
+de lançamento e pela taxa de locação.
+
+39
+00:02:43.900 --> 00:02:45.300
+A gente pode ler aqui.
+
+40
+00:02:45.930 --> 00:02:52.070
+que ele demorou 26 milissegundos para fazer a execução, certo?
+
+41
+00:02:52.590 --> 00:02:58.570
+E a gente tem uma diferença aqui, ó, entre o que está no plano e o que retornou.
+
+42
+00:02:59.190 --> 00:03:04.710
+Beleza. Isso mostra o que a gente falou antes aqui, né?
+
+43
+00:03:04.770 --> 00:03:07.590
+Que o plano talvez não esteja muito adequado,
+
+44
+00:03:07.630 --> 00:03:10.750
+ele fez um Sequential Scan que é mais lento.
+
+45
+00:03:11.230 --> 00:03:14.910
+Vamos tentar otimizar essa consulta então. Vamos colocar,
+
+46
+00:03:15.010 --> 00:03:18.290
+vamos criar um índice aqui. Vamos criar um índice composto.
+
+47
+00:03:18.830 --> 00:03:22.890
+Um índice composto das duas tabelas, das duas colunas que estão no nosso where.
+
+48
+00:03:23.680 --> 00:03:28.720
+Então, a gente tem que criar um índice na release year e na rental rate. E,
+
+49
+00:03:28.840 --> 00:03:31.420
+como ele é um índice composto, para ele ser utilizado,
+
+50
+00:03:31.420 --> 00:03:34.220
+a minha consulta tem que consultar a tabela líder aqui.
+
+51
+00:03:34.260 --> 00:03:37.980
+Que vai ser a release year. A coluna líder, desculpa, que vai ser a release year.
+
+52
+00:03:38.380 --> 00:03:42.400
+Então, vamos fazer aqui. Criar índice. O índice na filme.
+
+53
+00:03:43.240 --> 00:03:48.260
+Pelo ano e pela taxa. Filme.
+
+54
+00:03:49.340 --> 00:03:51.080
+E aí vai ser quais colunas?
+
+55
+00:03:51.080 --> 00:03:56.950
+Na release year e na rental rate.
+
+56
+00:03:58.210 --> 00:04:00.110
+Beleza. Tá certo? Criar o índice.
+
+57
+00:04:00.850 --> 00:04:02.330
+Esse é o nome do índice. Tá bom.
+
+58
+00:04:02.970 --> 00:04:04.470
+Pronto. O índice está criado.
+
+59
+00:04:04.710 --> 00:04:08.250
+E agora eu vou só executar o mesmo explain analyze de novo.
+
+60
+00:04:08.370 --> 00:04:13.630
+E dessa vez eu espero que ele vai utilizar o índice que eu acabei de criar. Vamos ver? Tá aí.
+
+61
+00:04:14.540 --> 00:04:16.560
+Olha aqui, pegou o bitmap index scan,
+
+62
+00:04:16.840 --> 00:04:20.520
+que é o outro tipo de scan que a gente viu lá, que separa por um bitmap.
+
+63
+00:04:21.120 --> 00:04:27.480
+E olha a diferença do tempo de execução, de 26 milissegundos para 8 milissegundos.
+
+64
+00:04:27.720 --> 00:04:30.360
+Então pensa que eu nem fiz
+
+65
+00:04:30.360 --> 00:04:35.330
+o comando lá de melhorar estatísticas,
+
+66
+00:04:35.350 --> 00:04:37.210
+né? Eu nem executei o comando de analyze.
+
+67
+00:04:37.990 --> 00:04:42.990
+E mesmo assim a gente teve esse ganho bem expressivo entre...
+
+68
+00:04:43.260 --> 00:04:45.800
+usar o índice ou não usar o índice. Então,
+
+69
+00:04:45.860 --> 00:04:50.740
+antes no Sequential Scan, 26 milissegundos, depois aqui utilizando o índice,
+
+70
+00:04:50.760 --> 00:04:55.560
+8 milissegundos. Se a gente extrapolar isso para tabelas ainda maiores,
+
+71
+00:04:55.560 --> 00:04:59.400
+conjunto de tabelas, aqui eu estou falando de uma tabela só de 100 mil linhas,
+
+72
+00:04:59.440 --> 00:05:00.660
+e já deu essa diferença.
+
+73
+00:05:01.100 --> 00:05:04.580
+Então, mostra aqui o grande potencial e
+
+74
+00:05:04.580 --> 00:05:10.960
+o grande impacto que tem esse tipo de...
+
+75
+00:05:11.610 --> 00:05:13.430
+melhoria de performance aqui, né,
+
+76
+00:05:13.510 --> 00:05:16.370
+de otimização nas nossas consultas. Então, vamos lá.
+
+77
+00:05:16.390 --> 00:05:20.250
+Aqui o resumo do laboratório. Fiz uma consulta usando o EXPLAIN ANALYZE,
+
+78
+00:05:20.290 --> 00:05:23.470
+a gente viu que sem o índice ela fez um Sequential Scan,
+
+79
+00:05:23.710 --> 00:05:25.170
+depois a gente criou o índice,
+
+80
+00:05:25.170 --> 00:05:28.490
+rodou a mesma consulta e viu aqui que ela utilizou
+
+81
+00:05:28.490 --> 00:05:35.070
+o Index Scan e também reduziu o tempo de execução consideravelmente, certo?
+
+82
+00:05:35.350 --> 00:05:37.250
+Eu acho que aqui já deu para ter uma ideia de
+
+83
+00:05:37.250 --> 00:05:39.470
+como a otimização faz diferença no dia a dia.
+
+84
+00:05:40.240 --> 00:05:43.360
+Então, para o módulo 5 era isso. Até a próxima.
+

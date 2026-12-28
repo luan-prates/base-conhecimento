@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Arquitetura Multitenant"
+modulo: "Introdução à arquitetura multitenant"
+aula: 5
+titulo: "Vantagens e desvantagens"
+duracao: "06:47"
+status: transcrita
+conteudo_id: 16306
+video_id: "9030395b-950b-4fc9-966d-608de2c7602f"
+temas: []
+---
+
+# Vantagens e desvantagens
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Arquitetura Multitenant](../f416-arquitetura-multitenant.md) › [Introdução à arquitetura multitenant](f416-m02-introducao-a-arquitetura-multitenant.md)
+
+← [Diferença entre multi-tenancy e multi-instance](../m02-introducao-a-arquitetura-multitenant/f416-m02-a04-diferenca-entre-multi-tenancy-e-multi-instance.md) · [Agenda](../m02-introducao-a-arquitetura-multitenant/f416-m02-a06-agenda.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, seja bem-vindo a nossa aula sobre vantagens e desvantagens de trabalhar com o modelo de Multitênese. Vamos começar falando sobre as principais vantagens. A primeira e top 1 de trabalhar com Multitênese é o fato de a gente ter uma economia de infraestrutura. No momento que eu tenho um servidor e um banco de dados que atende N clientes, com certeza o meu custo vai ser reduzido drasticamente do que se fosse uma aplicação, um servidor ou um banco de dados por cliente. A outra vantagem envolvendo a multi-tenancy é que você possui deploy centralizados, ou seja, uma única base de código, eu consigo fazer uma atualização e essa atualização, no momento que for para a produção, todos os clientes serão refletidos com essa atualização automaticamente.
+
+**[00:50]** Eu também tenho um melhor uso da minha nuvem, então no momento que eu tenho um servidor, um único banco de dados, e também ocorre a escalabilidade horizontal, o que é isso? No momento que ocorre um aumento da demanda de uso de recursos, também aplicação de requisições, essa escalabilidade é feita de forma horizontal, por exemplo, a Black Friday, chegou o dia ali, tem muita gente comprando, comprando, comprando e depois que a Black Friday acaba, no momento ela volta à normalidade, ela reduz a quantidade de recursos computacionais e isso gera uma economia bastante grande para a empresa, diferente diferentes se fosse uma escalabilidade vertical onde eu sempre teria que disponibilizar mais servidores bom e a governança e observabilidade que é unificado então se eu tenho uma PM por exemplo onde eu consigo analisar meus três os meus blogs e os meus contêineres da minha aplicação de uma forma unificada, eu consigo ter uma noção melhor e uma governança melhor em cima da minha aplicação, do meu banco de dados e do meu parque que está envolvendo ali o meu site.
+
+**[01:55]** Diferente se fosse no modelo de multi-instance onde eu teria que ir em cada cliente para analisar os seus dados e suas métricas. Não falo que esse modelo tem desvantagem, eu prefiro dizer que ele tem desafios típicos de trabalhar com multi-tenancy. O primeiro dele, e mais importante, isolamento de dados precisa ser rigoroso. Só reforçando esse conceito, um cliente nunca deve acessar os dados de outro cliente. Isso pode trazer problemas sérios para a tua empresa, para o teu software. A performance pode variar entre os tênis vou lhe dar um exemplo momento em que eu tenho um cliente a mas é eu tenho um size rp em nuvem tá e eu tenho um cliente a que ele possui ali mil clientes que emitem mil notas todo mês vai ser diferente daquele cliente que tem 10 clientes com 10 notas por mês entende então aquele cliente a que tem mil notas emitidas por mês com certeza ele vai usar de CPU e memória muito mais de recursos computacionais de minha aplicação e banco de dados do que daquele cliente que só tem dez notas emitidas todo mês então ela varia a performance da aplicação de acordo com o cliente. As customizações por cliente exigem também uma arquitetura flexível, ao qual não se vê tantos casos de softwares size em nuvem onde os clientes demandavam personalizações você tem essa forma de seu código, de seu programa lidar com tal contexto por exemplo, uma forma de emitir nota mas aqui na minha empresa eu gosto de trabalhar dessa forma que para mim dá certo. É a inteligência corporativa daquela empresa.
+
+**[03:28]** Quando você tem um software SaaS, normalmente é muito difícil fazer essas customizações. E aí para você entender quais pontos do seu software você consegue flexibilizar, você vai precisar de uma arquitetura robusta e flexível para trabalhar com isso. E o debug também dessa apl aplicação ela exige uma rastreabilidade por tente é diferente de que você fazer um debug no único servidor daquele único cliente você vai fazer um debug ali com vários clientes é exigindo do teu software fazendo requisições e tudo mais então você precisa ter uma identificação que aqueles três daqueles blogs é daquele determinado tente para você poder entender o que está acontecendo ali na tua aplicação e você conseguir fazer o debug dela com sucesso. Fiz uma tabela aqui de 3DOS para a gente entender que sempre um benefício de trabalhar com multi-tensile está ligado ao risco associado.
+
+**[04:17]** Então, o benefício de ter um deploy único, ou seja, se entrega uma vez, todo mundo é atualizado. Isso é mágica. Então você entrega uma vez, todo mundo é atualizado isso é mágica, tá? então ele também tem uma pegadinha que é o que? no momento que você entrega um bug em produção isso também vai afetar todos os seus clientes diferente do outro modelo onde se eu levo um disquete de instalação no mundo de cliente e aquela versão está com bug somente aquele cliente vai ser afetado e os outros não, diferente do modelo de multi-ten, eu tenho que ter também um ICD, um pipeline ali, robusto, onde aconteceu de entregar um bug em produção, automaticamente eu já faço o reverte daquela aplicação em produção, ok? Um código central também é bacana, você tem uma única base de código para dar manutenção, mas também ocorre aquela questão da menor flexibilidade, ou seja, a personalização e customização, ela ocorre de uma forma mais simplista.
+
+**[05:05]** E o baixo custo, ou seja, o benefício baixo custo é o que brilha quando você trabalha com multi-tenancy e vem o risco também de você ter a responsabilidade da segurança. Isso aí tem que ser sempre o fator número um junto com o custo. O custo vai me reduzir bastante, mas também eu tenho que estar mais atenta, principalmente aos clientes não acessarem os dados de outro. O meu usuário ABC autenticou na plataforma, ele está ligado ao tenant 1, 2, 3 e somente pode ser exibido nas consultas, inserções, etc, os dados daquele tenant, nunca o dado de outro tenant, tá bom? bom deixa uma dica para vocês aí ou seja o modelo ele é eficiente mas ele precisa de uma engenharia sólida robusta de planejamento de uma arquitetura de algo pensar tá bom é tem um resumo rápido do que a gente viu nessa aula o modelo multi tênis ele tem muitos benefícios tá bom mas também tem desafios reais ao qual a gente tem que estar preparado para trabalhar com ele ou seja o modelo ele é. Ou seja, o modelo, ele é eficiente. Ele trabalha tanto que ele é o mais utilizado no mundo, ok? Mas precisa de uma engenharia sólida, de uma engenharia robusta.
+
+**[06:14]** E a frase que eu deixo para vocês é, o multi-tenancy, ele exige maturidade técnica. Tá bom? Então não adianta eu querer trabalhar com multi-tenancy e isso me gerar uma dor de cabeça. Então é melhor você trabalhar ali com o single-tenancy, que é mais fácil, e depois, como você vai ganhando maturidade, você vai evoluir e começa a trabalhar com multi-tenancy no teu software. Então na próxima aula a gente vai falar o que vamos aprender nesse curso, vamos dar uma passadinha nos principais tópicos e a gente aliar nossas expectativas. Ok? Obrigado e
+
+---
+
+← [Diferença entre multi-tenancy e multi-instance](../m02-introducao-a-arquitetura-multitenant/f416-m02-a04-diferenca-entre-multi-tenancy-e-multi-instance.md) · [Agenda](../m02-introducao-a-arquitetura-multitenant/f416-m02-a06-agenda.md) →

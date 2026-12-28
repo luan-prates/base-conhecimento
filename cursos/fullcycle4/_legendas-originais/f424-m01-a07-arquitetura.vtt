@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:03.010
+Fala pessoal, tudo bem? Me vendo de volta,
+
+2
+00:00:03.150 --> 00:00:06.550
+e essa vai ser a nossa última aula aqui no módulo 1,
+
+3
+00:00:06.650 --> 00:00:09.370
+e a gente vai estar passando um pouquinho sobre arquitetura e fazer
+
+4
+00:00:09.370 --> 00:00:12.290
+um resumo do que a gente aprendeu aqui nesse módulo.
+
+5
+00:00:12.850 --> 00:00:19.190
+Então, avançando aqui no nosso slide, bom, agora que você sabe o que é o Helm,
+
+6
+00:00:19.330 --> 00:00:22.150
+e principalmente os seus principais benefícios e limitações,
+
+7
+00:00:22.510 --> 00:00:26.230
+bem como é o caso de uso também, quando você deve estar utilizando ele,
+
+8
+00:00:26.270 --> 00:00:32.080
+ou você dá preferência para o uso, da versão nativa do Kubernetes,
+
+9
+00:00:32.380 --> 00:00:34.720
+com o Customize e assim por diante.
+
+10
+00:00:34.880 --> 00:00:37.380
+A gente vai dedicar agora uns minutos discutindo os
+
+11
+00:00:37.380 --> 00:00:40.200
+diferentes componentes que estão envolvidos dentro do Helm.
+
+12
+00:00:41.860 --> 00:00:44.860
+Então, aqui, no nosso diagrama, como exemplo,
+
+13
+00:00:45.260 --> 00:00:49.100
+vamos imaginar você como SRE, um desenvolvedor,
+
+14
+00:00:49.140 --> 00:00:52.540
+gostaria de instalar certas aplicações que vão ser compostas
+
+15
+00:00:52.540 --> 00:00:55.540
+por um conjunto de manifestos do Kubernetes, como a gente já aprendeu.
+
+16
+00:00:56.230 --> 00:01:00.290
+Tem que ter um repositório ali, um cluster de desenvolvimento,
+
+17
+00:01:00.290 --> 00:01:02.150
+um ambiente de produção, né? Então, o desenho aqui,
+
+18
+00:01:02.310 --> 00:01:04.970
+ele serve para ilustrar isso, né? Então,
+
+19
+00:01:04.970 --> 00:01:09.910
+aqui a gente vai ter o mesmo cluster nos três ambientes.
+
+20
+00:01:11.740 --> 00:01:15.160
+Então, todo o cluster ali do Kubernetes, ele é construído em uma API.
+
+21
+00:01:15.320 --> 00:01:21.940
+E nós, como desenvolvedores, temos que ter instalado ali o client do Helm,
+
+22
+00:01:21.940 --> 00:01:25.730
+no caso, o Helm CLI. E isso foi como a gente viu na aula anterior,
+
+23
+00:01:25.850 --> 00:01:26.910
+né? A gente fez a instalação dele.
+
+24
+00:01:27.650 --> 00:01:31.470
+Basicamente, o Helm CLI, é uma linha de comando, né? Para o Helm,
+
+25
+00:01:31.470 --> 00:01:35.050
+ele serve como um cliente para poder executar essas operações de deploy, upgrade,
+
+26
+00:01:35.690 --> 00:01:38.430
+rollback, fazer install, delete.
+
+27
+00:01:39.350 --> 00:01:46.280
+E não só isso, né? Como também o push, pull, como a gente viu na nossa aula anterior.
+
+28
+00:01:46.840 --> 00:01:51.290
+Então, é uma interface de programação por linha de comando. Portanto,
+
+29
+00:01:51.290 --> 00:01:54.150
+se a gente quiser empacotar um chart ou instalar,
+
+30
+00:01:54.350 --> 00:01:58.610
+a gente precisa fazer o uso primeiro do CLI,
+
+31
+00:01:58.630 --> 00:02:01.990
+desse cliente, do Helm, que interage diretamente com a API,
+
+32
+00:02:02.150 --> 00:02:06.290
+tanto do Kubernetes, quanto a do nosso repositório.
+
+33
+00:02:06.860 --> 00:02:12.940
+Então, para a gente executar o alias no terminal, isso fará com que o Helm, ele...
+
+34
+00:02:13.960 --> 00:02:18.980
+ele se comunica, ele tem esse conhecimento de quais são as APIs do Kubernetes,
+
+35
+00:02:19.280 --> 00:02:20.840
+então, rodando em um cluster local,
+
+36
+00:02:21.160 --> 00:02:27.080
+ou você tendo ali o kubectl configurado para pegar no cluster diretamente, ele
+
+37
+00:02:27.820 --> 00:02:29.500
+vai fazer a instalação das nossas releases,
+
+38
+00:02:30.060 --> 00:02:31.880
+então, o que é um grande diferencial que ele tem
+
+39
+00:02:31.880 --> 00:02:33.800
+é que a gente pode estar automatizando via
+
+40
+00:02:34.540 --> 00:02:39.300
+CI/CD, pipeline de CI/CD,
+
+41
+00:02:39.460 --> 00:02:42.260
+onde a gente consegue estar automatizando tanto o install,
+
+42
+00:02:42.500 --> 00:02:44.420
+quanto o test, o update, o delete.
+
+43
+00:02:45.710 --> 00:02:48.350
+Então, isso facilita muito ter esse conhecimento.
+
+44
+00:02:48.390 --> 00:02:50.290
+É importante, né? De como ela funciona.
+
+45
+00:02:51.320 --> 00:02:52.340
+Nessa reunião, muitas vezes,
+
+46
+00:02:52.400 --> 00:02:55.940
+a gente quer aproveitar as diferenças públicas ou até mesmo privadas,
+
+47
+00:02:55.940 --> 00:02:57.920
+que é o mais comum e é o padrão do mercado,
+
+48
+00:02:57.980 --> 00:03:00.980
+né? A gente acabar utilizando mais repositórios privados,
+
+49
+00:03:00.980 --> 00:03:05.320
+por conta do compliance da empresa, segurança. Às vezes,
+
+50
+00:03:05.360 --> 00:03:08.200
+até mesmo para poder colocar componentes que são
+
+51
+00:03:08.200 --> 00:03:10.260
+Chave para a comunicação dos serviços,
+
+52
+00:03:10.280 --> 00:03:12.280
+Né? Na empresa que eu trabalho hoje,
+
+53
+00:03:12.340 --> 00:03:14.920
+é muito comum a gente trabalhar dessa forma. A gente tem...
+
+54
+00:03:15.230 --> 00:03:18.670
+uma base e a gente reaproveita essas imagens para
+
+55
+00:03:18.670 --> 00:03:21.030
+poder subir as aplicações sem tantas configurações.
+
+56
+00:03:22.220 --> 00:03:27.520
+E é aqui que entram os comandos para repositório aqui no uso do Realm CLI.
+
+57
+00:03:28.350 --> 00:03:32.130
+Então, além da gente fazer esse gerenciamento do cluster,
+
+58
+00:03:32.250 --> 00:03:35.810
+a gente consegue também estar fazendo a interação com o nosso repositório.
+
+59
+00:03:35.970 --> 00:03:37.570
+Óbvio, tem outros comandos,
+
+60
+00:03:37.570 --> 00:03:41.090
+como fazer a deleção também. Aqui é só mais alto nível,
+
+61
+00:03:41.250 --> 00:03:43.910
+que seria o push e o pull, que seria para a gente enviar.
+
+62
+00:03:44.540 --> 00:03:48.840
+E outros que a gente está buscando esses charts. Então,
+
+63
+00:03:48.920 --> 00:03:52.660
+até um exemplo, eu consigo estar fazendo gerenciamento de múltiplos repositórios.
+
+64
+00:03:52.840 --> 00:03:57.180
+Na aula anterior, a gente atualizou, incluiu o da Bitnami,
+
+65
+00:03:57.340 --> 00:04:00.100
+mas a gente poderia estar colocando vários outros.
+
+66
+00:04:01.830 --> 00:04:07.930
+E isso, por padrão, ele acaba comprimindo com um arquivo .gz, .tgz,
+
+67
+00:04:08.030 --> 00:04:12.420
+que é um arquivo de índice. Ele vai fornecendo informações para o Helm,
+
+68
+00:04:13.380 --> 00:04:16.000
+sobre os diferentes charts armazenados naquele repositório.
+
+69
+00:04:16.120 --> 00:04:18.080
+Então a gente pode ter múltiplas versões.
+
+70
+00:04:18.320 --> 00:04:23.600
+Então é esse índice que vai guiar para que o Realm consiga
+
+71
+00:04:23.600 --> 00:04:28.300
+baixar a versão que a gente precisa e conseguir localizar em diversos repositórios.
+
+72
+00:04:28.680 --> 00:04:35.040
+A gente pode adicionar repositórios também locais ou então esses remotos,
+
+73
+00:04:35.060 --> 00:04:36.780
+como a gente fez na aula anterior.
+
+74
+00:04:37.710 --> 00:04:41.110
+E o legal é que assim que a gente adiciona e atualiza,
+
+75
+00:04:41.150 --> 00:04:46.690
+ele vai armazenar algumas informações desses repositórios em cache e para cada
+
+76
+00:04:46.690 --> 00:04:50.790
+um desses charts que foram publicados na nossa máquina local para facilitar. Então,
+
+77
+00:04:50.830 --> 00:04:52.750
+vai ser uma forma mais eficiente. Então,
+
+78
+00:04:52.790 --> 00:04:56.110
+toda vez que você for baixar de novo, instalar o mesmo pacote,
+
+79
+00:04:56.210 --> 00:04:57.690
+quando ele criou esse cache local,
+
+80
+00:04:58.170 --> 00:05:01.570
+ele não precisa sair da sua máquina
+
+81
+00:05:01.570 --> 00:05:04.030
+e ir lá e baixar novamente as informações.
+
+82
+00:05:06.960 --> 00:05:08.560
+Opa, acabei passando aqui sem querer.
+
+83
+00:05:10.160 --> 00:05:12.140
+E aí, como eu comentei também anteriormente,
+
+84
+00:05:12.380 --> 00:05:15.700
+como a gente consegue estar automatizando via CLI,
+
+85
+00:05:15.720 --> 00:05:23.120
+via CI e CD, então é um procedimento também muito comum, a gente pegar o GitHub App,
+
+86
+00:05:23.300 --> 00:05:28.310
+o GitHub CLI ou o próprio Gens, fazer a instalação desse componente,
+
+87
+00:05:28.330 --> 00:05:31.610
+ou pegar uma imagem que já tenha instalado e começar
+
+88
+00:05:31.610 --> 00:05:34.390
+a fazer essa interação com o nosso texto.
+
+89
+00:05:35.530 --> 00:05:37.110
+No projeto que eu trabalho hoje,
+
+90
+00:05:37.270 --> 00:05:40.370
+a gente tem uma arquitetura totalmente em Kubernetes e a
+
+91
+00:05:40.370 --> 00:05:42.490
+gente utiliza o Helm Chart justamente dessa maneira.
+
+92
+00:05:42.870 --> 00:05:44.490
+Então toda vez que a gente faz um deploy,
+
+93
+00:05:44.790 --> 00:05:48.690
+a gente faz um empacotamento da última versão da aplicação,
+
+94
+00:05:48.690 --> 00:05:52.830
+cria-se o chart e a gente implanta lá na própria esteira,
+
+95
+00:05:52.850 --> 00:05:57.250
+no processo de mudança, que é a versão que ele precisa fazer o deploy.
+
+96
+00:05:57.310 --> 00:05:59.670
+E assim a esteira libera, pega essa versão,
+
+97
+00:05:59.990 --> 00:06:03.470
+vai lá no repositório e busca essa última versão do chart,
+
+98
+00:06:04.040 --> 00:06:06.280
+e faz o deploy em um ambiente de produção.
+
+99
+00:06:09.260 --> 00:06:11.480
+Bom, no próximo estágio,
+
+100
+00:06:11.560 --> 00:06:17.200
+mesmo a gente falando aqui de um cenário mais abstrato,
+
+101
+00:06:17.280 --> 00:06:19.680
+Não entrando muito à mão na massa,
+
+102
+00:06:19.740 --> 00:06:25.300
+Colocando o frango na esteira, mas a gente viu os comandos na aula anterior,
+
+103
+00:06:25.680 --> 00:06:28.400
+A gente consegue também,
+
+104
+00:06:29.610 --> 00:06:31.890
+Aqui para o diagrama,
+
+105
+00:06:32.540 --> 00:06:37.140
+Ter a visão geral da arquitetura, como o Helm trabalha. Então,
+
+106
+00:06:37.240 --> 00:06:41.920
+A gente não precisa entrar necessariamente dentro de todos os componentes,
+
+107
+00:06:41.920 --> 00:06:45.260
+Mas basicamente a gente consegue ter aqui a visão
+
+108
+00:06:45.260 --> 00:06:48.340
+De como ele trabalha via interface de programação.
+
+109
+00:06:48.560 --> 00:06:53.740
+Então, quem está começando agora sobre programação ou SRE,
+
+110
+00:06:53.900 --> 00:06:55.740
+É muito comum a gente trabalhar sobre as APIs,
+
+111
+00:06:56.060 --> 00:07:00.160
+Essas interfaces de programação. Então, o Helm consegue entender as do Kubernetes,
+
+112
+00:07:00.890 --> 00:07:04.290
+Como também consegue ali entender as dos expositores,
+
+113
+00:07:04.310 --> 00:07:07.270
+Porque tem um padrão ao qual ele trabalha.
+
+114
+00:07:07.670 --> 00:07:11.930
+É bom, eu acho que por enquanto é isso.
+
+115
+00:07:12.990 --> 00:07:18.850
+Acho que um ponto muito importante é reforçar essa questão aqui do pacote.
+
+116
+00:07:18.930 --> 00:07:24.520
+Você encontrará sempre, sempre, sempre será uma extensão.
+
+117
+00:07:25.340 --> 00:07:28.840
+TGZ, você não vai conseguir instalar um tar, um zip, não.
+
+118
+00:07:28.940 --> 00:07:31.100
+Sempre tem que ser nesse formato que é específico.
+
+119
+00:07:31.860 --> 00:07:36.260
+Então, toda vez que você gerar um pacote do seu chart,
+
+120
+00:07:36.540 --> 00:07:38.620
+Ele vai gerar esse arquivo e vai ser por meio
+
+121
+00:07:38.620 --> 00:07:40.360
+Dele que você vai fazer tanto o install,
+
+122
+00:07:40.580 --> 00:07:45.540
+Quanto vai fazer o upgrade, ou vai estar fazendo o rollback com a versão anterior,
+
+123
+00:07:45.900 --> 00:07:47.040
+Que estava lá mais estável.
+
+124
+00:07:48.690 --> 00:07:50.970
+Eu acho que no geral é isso, para a gente passar. Ah,
+
+125
+00:07:51.030 --> 00:07:52.670
+Acho que tem um outro comando que eu esqueci,
+
+126
+00:07:52.670 --> 00:07:54.790
+Que é o install, que a gente consegue também desinstalar.
+
+127
+00:07:55.630 --> 00:07:57.050
+Uma revisão por completo.
+
+128
+00:07:57.290 --> 00:08:01.170
+A gente vai estar vendo mais agora nas próximas aulas no modo prático,
+
+129
+00:08:01.290 --> 00:08:05.410
+Então a gente vai instalar, fazer o rollback, desinstalar e assim por diante.
+
+130
+00:08:06.360 --> 00:08:09.220
+Por fim, espero que você tenha gostado dessa aula,
+
+131
+00:08:09.360 --> 00:08:13.900
+Estou ensinando esse módulo aqui e eu te espero no módulo 2,
+
+132
+00:08:14.040 --> 00:08:18.740
+Onde a gente vai estar se aprofundando mais na parte prática sobre o Helm Chart. Abraço!
+

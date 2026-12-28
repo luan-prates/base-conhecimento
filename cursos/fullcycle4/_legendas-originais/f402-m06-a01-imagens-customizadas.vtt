@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.420
+Bom pessoal, no vídeo anterior a gente aprendeu a trabalhar com imagens, né?
+
+2
+00:00:05.460 --> 00:00:09.240
+A gente conseguiu baixar as imagens, entender como é que elas funcionam,
+
+3
+00:00:09.340 --> 00:00:14.460
+versionamento e tudo mais, mas agora chegou a hora de a gente criar as nossas próprias imagens.
+
+4
+00:00:14.580 --> 00:00:17.040
+E muita gente pergunta, por que eu preciso criar minha imagem?
+
+5
+00:00:17.560 --> 00:00:22.900
+Um, se você está trabalhando com containers e quer desenvolver, né, utilizando containers,
+
+6
+00:00:22.900 --> 00:00:28.540
+a sua, o seu container precisa ter tudo que você, vamos dizer assim,
+
+7
+00:00:28.840 --> 00:00:29.740
+precisa para trabalhar.
+
+8
+00:00:30.100 --> 00:00:31.600
+Então, você vai criar uma aplicação em Python,
+
+9
+00:00:31.700 --> 00:00:33.520
+o seu container tem que estar o Python instalado,
+
+10
+00:00:33.800 --> 00:00:36.940
+se você for fazer alguma coisa com Go, tem que estar o Go instalado,
+
+11
+00:00:37.260 --> 00:00:40.100
+se você precisa de qualquer outro tipo de recurso,
+
+12
+00:00:40.460 --> 00:00:43.120
+você vai precisar customizar a sua imagem
+
+13
+00:00:43.120 --> 00:00:45.640
+para que a sua aplicação funcione de qualquer forma.
+
+14
+00:00:46.180 --> 00:00:49.780
+Mesmo assim, a sua aplicação vai ter todo o código-fonte
+
+15
+00:00:49.780 --> 00:00:55.640
+e também terá que participar, fazer parte dessa imagem para funcionar.
+
+16
+00:00:56.120 --> 00:01:00.060
+Então, entendo o seguinte, toda vez que a gente está falando em construção de imagens,
+
+17
+00:01:00.400 --> 00:01:02.400
+eu separaria isso em duas partes.
+
+18
+00:01:02.760 --> 00:01:06.260
+Uma coisa são imagens que você utiliza para desenvolver, normalmente
+
+19
+00:01:06.260 --> 00:01:08.540
+essas imagens, elas são maiores
+
+20
+00:01:08.540 --> 00:01:10.540
+por quê? Porque para desenvolver você precisa
+
+21
+00:01:10.540 --> 00:01:12.220
+de mais ferramenta
+
+22
+00:01:12.220 --> 00:01:14.240
+você precisa de ferramental, então
+
+23
+00:01:14.240 --> 00:01:16.400
+você vai desenvolver uma imagem, você precisa
+
+24
+00:01:16.400 --> 00:01:18.320
+ter, sei lá, o
+
+25
+00:01:18.320 --> 00:01:20.500
+Vim instalado, você tem que ter APT
+
+26
+00:01:20.500 --> 00:01:22.400
+você tem que ter o Curl, você tem
+
+27
+00:01:22.400 --> 00:01:25.640
+que ter o Git, não interessa, você tem diversas ferramentas
+
+28
+00:01:25.640 --> 00:01:27.960
+que vão te ajudar no desenvolvimento, principalmente
+
+29
+00:01:27.960 --> 00:01:29.900
+quando você vai trabalhar dentro do container
+
+30
+00:01:29.900 --> 00:01:31.700
+e normalmente utilizando aquele
+
+31
+00:01:31.700 --> 00:01:33.820
+bind mount pra você compartilhar os
+
+32
+00:01:33.820 --> 00:01:35.720
+arquivos do container com a sua máquina, tá?
+
+33
+00:01:35.980 --> 00:01:38.060
+Agora, quando a gente vai falar em produção,
+
+34
+00:01:38.480 --> 00:01:39.940
+a coisa muda de figura, porque
+
+35
+00:01:39.940 --> 00:01:46.380
+você vai tentar reduzir o tamanho da imagem e não só por conta de espaço em disco, porque quanto menos coisa tiver na imagem,
+
+36
+00:01:46.740 --> 00:01:48.900
+mais segura ela vai ficando, né?
+
+37
+00:01:48.980 --> 00:01:50.780
+Então, assim, tem diversas nuances
+
+38
+00:01:50.780 --> 00:01:53.220
+que quando você vai trabalhar em produção,
+
+39
+00:01:53.540 --> 00:01:55.480
+você tem que ter mais cuidado,
+
+40
+00:01:55.480 --> 00:01:59.920
+porque qualquer falha pode causar uma catástrofe aí,
+
+41
+00:02:00.200 --> 00:02:01.120
+de forma geral, tá?
+
+42
+00:02:01.420 --> 00:02:03.340
+Então, nesse capítulo aqui,
+
+43
+00:02:03.500 --> 00:02:06.040
+a gente vai falar exatamente sobre como
+
+44
+00:02:06.040 --> 00:02:08.300
+criar imagens, como customizar a imagem,
+
+45
+00:02:08.600 --> 00:02:10.120
+os principais comandos, a gente
+
+46
+00:02:10.120 --> 00:02:12.220
+vai falar sobre os layers, a gente vai
+
+47
+00:02:12.220 --> 00:02:14.180
+fazer o build das
+
+48
+00:02:14.180 --> 00:02:16.140
+imagens, você vai entender os
+
+49
+00:02:16.140 --> 00:02:18.000
+builders que existem, tá?
+
+50
+00:02:18.280 --> 00:02:19.980
+Muita gente tá acostumado com
+
+51
+00:02:19.980 --> 00:02:22.220
+docker build e já cria imagem,
+
+52
+00:02:22.340 --> 00:02:24.240
+mas a gente tem outro cara ali
+
+53
+00:02:24.240 --> 00:02:26.160
+que muda completamente o jogo,
+
+54
+00:02:26.260 --> 00:02:27.940
+é muito mais rápido, então
+
+55
+00:02:27.940 --> 00:02:29.920
+tem bastante coisa que a gente vai fazer.
+
+56
+00:02:30.360 --> 00:02:32.400
+E por conta disso, nós vamos
+
+57
+00:02:32.400 --> 00:02:34.320
+fazer isso um pouco mais na prática,
+
+58
+00:02:34.660 --> 00:02:36.140
+tendo que escrever um pouco de código
+
+59
+00:02:36.140 --> 00:02:38.100
+pra que as coisas comecem a fazer
+
+60
+00:02:38.100 --> 00:02:40.240
+um pouco mais sentido pra gente gerar
+
+61
+00:02:40.240 --> 00:02:42.180
+toda essa...
+
+62
+00:02:42.180 --> 00:02:44.200
+esse nível de raciocínio que eu tô querendo
+
+63
+00:02:44.200 --> 00:02:45.240
+trazer, beleza? Então, próximo vídeo gerar todo esse nível de raciocínio que eu estou querendo trazer. Beleza?
+
+64
+00:02:45.620 --> 00:02:49.380
+Então, próximo vídeo, bora lá começar a criar uma aplicação
+
+65
+00:02:49.380 --> 00:02:53.460
+e aí nessa aplicação eu vou começar a trazer algumas nuances para você.
+
+66
+00:02:53.840 --> 00:02:54.280
+Vamos nessa!
+

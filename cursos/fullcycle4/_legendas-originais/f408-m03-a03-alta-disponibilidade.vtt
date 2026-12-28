@@ -1,0 +1,982 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:12.840
+Agora que falamos sobre a definição de balançadores de carga e essa característica que eles trazem para a solução que é a alta disponibilidade,
+
+2
+00:00:13.500 --> 00:00:17.600
+acho que é válido a gente conversar um pouco mais a fundo sobre o tema alta disponibilidade,
+
+3
+00:00:17.820 --> 00:00:23.860
+porque esse tema é bem mais abrangente do que simplesmente falar de balançadores de carga.
+
+4
+00:00:23.860 --> 00:00:25.780
+mais abrangente do que simplesmente falar de balançadores de cargo.
+
+5
+00:00:32.980 --> 00:00:40.940
+Quando a gente tem esse requisito nas nossas soluções, estamos falando diretamente sobre continuidade de negócio e quando a gente fala sobre continuidade de negócio, estamos
+
+6
+00:00:40.940 --> 00:00:45.460
+pensando em reduzir as interrupções não planejadas do nosso serviço.
+
+7
+00:00:46.460 --> 00:00:53.420
+E essas definições, elas são medidas através do SLA, que é o Service Level Agreement,
+
+8
+00:00:54.880 --> 00:01:00.900
+que ele é expresso através de um percentual a partir de 99%.
+
+9
+00:01:00.920 --> 00:01:10.300
+99%. Então você sempre vai acabar encontrando 99.9, 99.5, 99.999.
+
+10
+00:01:11.680 --> 00:01:22.340
+E quanto mais próximo esse número está do 100%, cada vez mais disponível a nossa solução precisa ser.
+
+11
+00:01:30.980 --> 00:01:36.560
+disponível a nossa solução ela precisa ser. E para uma solução ser altamente disponível temos alguns pilares que a gente precisa olhar. O primeiro pilar que a gente olha é a redundância.
+
+12
+00:01:36.560 --> 00:01:49.640
+Então o objetivo aqui na redundância é eliminar os pontos únicos de falha através da existência de múltiplos componentes
+
+13
+00:01:49.640 --> 00:01:53.560
+ou de múltiplas instâncias daquele componente.
+
+14
+00:01:54.660 --> 00:02:02.820
+Ou um jeito de a gente gerar redundância é quando a gente aplica modelos arquiteturais ativo-ativo e ativo-passivo.
+
+15
+00:02:03.480 --> 00:02:05.540
+Então, para dar aqui alguns exemplos.
+
+16
+00:02:06.540 --> 00:02:08.700
+Quando você tem um workload no Kubernetes
+
+17
+00:02:08.700 --> 00:02:12.340
+e você quer ter redundância,
+
+18
+00:02:12.980 --> 00:02:16.840
+o que você faz é criar múltiplas instâncias daquela pod.
+
+19
+00:02:17.940 --> 00:02:22.480
+Quando você provisiona um application load balancer
+
+20
+00:02:22.480 --> 00:02:24.240
+em ambiente Amazon,
+
+21
+00:02:35.540 --> 00:02:35.860
+Um Application Load Balancer em ambiente Amazon, ela exige que você tenha pelo menos duas instâncias desse Application Load Balancer em duas zonas de disponibilidades diferentes.
+
+22
+00:02:41.620 --> 00:02:46.640
+Então aqui a gente aplicou a redundância e ainda a gente aplicou o modelo como ativo-ativo. Um outro pilar que a gente olha
+
+23
+00:02:46.640 --> 00:02:49.040
+é a eliminação do ponto único de falha,
+
+24
+00:02:49.120 --> 00:02:50.520
+que é o single point of failure,
+
+25
+00:02:50.980 --> 00:02:53.280
+que aqui eu acho que eu já expliquei aqui na redundância.
+
+26
+00:02:53.540 --> 00:02:55.840
+Então, é sempre a característica
+
+27
+00:02:55.840 --> 00:03:00.060
+da gente ter mais de uma instância
+
+28
+00:03:00.060 --> 00:03:03.040
+daquele componente de solução
+
+29
+00:03:03.040 --> 00:03:10.320
+objetivando a gente fazer a troca do que está com falha
+
+30
+00:03:10.320 --> 00:03:16.200
+por um outro que está saudável, seja ele de maneira automática ou de maneira manual.
+
+31
+00:03:20.680 --> 00:03:25.960
+Outro pilar que a gente conversa aqui é sobre failover e fallback.
+
+32
+00:03:26.280 --> 00:03:31.960
+Então, acho que quando a gente está falando de uma solução que é ativa, passiva,
+
+33
+00:03:32.100 --> 00:03:38.220
+talvez esses termos fiquem mais presentes.
+
+34
+00:03:38.800 --> 00:03:43.360
+Porque quando a gente fala de failover, é porque eu tenho uma instância ativa,
+
+35
+00:03:43.360 --> 00:03:45.180
+que é a minha instância principal,
+
+36
+00:03:46.140 --> 00:03:50.900
+e aí quando ocorre a falha dessa instância é quando eu tenho a manifestação do failover
+
+37
+00:03:50.900 --> 00:03:59.220
+e como consequência eu faço a transferência automática daquela carga de trabalho para uma instância de backup.
+
+38
+00:04:00.420 --> 00:04:09.020
+E quando eu tenho um failback, nesse contexto aqui, é quando a minha instância principal tem uma recuperação
+
+39
+00:04:09.020 --> 00:04:14.020
+ou quando ela é reestabelecida após o diagnóstico da falha.
+
+40
+00:04:14.820 --> 00:04:17.440
+E aí todo o tráfego que está na instância de backup,
+
+41
+00:04:17.620 --> 00:04:20.140
+ele retorna para a instância principal.
+
+42
+00:04:21.600 --> 00:04:28.740
+Um outro pilar que temos aqui é a parte de monitoramento e health check, ou seja, aquela parte de observabilidade, né?
+
+43
+00:04:29.620 --> 00:04:35.140
+E aquela parte de a gente checar a saúde dos componentes de solução.
+
+44
+00:04:36.140 --> 00:04:49.740
+E aí é através desse par, monitoramento e health check, que a gente consegue tomar a decisão de quando a gente tem que executar um failover ou de quando a gente precisa, dado o momento de carga,
+
+45
+00:04:50.420 --> 00:04:52.780
+fazer uma escalabilidade horizontal.
+
+46
+00:04:54.160 --> 00:04:58.600
+Então, para a gente ter as decisões automatizadas,
+
+47
+00:04:59.320 --> 00:05:01.940
+tanto de failover quanto de escalonamento,
+
+48
+00:05:02.000 --> 00:05:03.360
+como está aqui na apresentação,
+
+49
+00:05:03.360 --> 00:05:09.180
+a gente depende de ter os indicadores do health check
+
+50
+00:05:09.180 --> 00:05:12.300
+e os indicadores que vêm do monitoramento.
+
+51
+00:05:15.960 --> 00:05:19.120
+O outro pilar que a gente conversa bastante em alta disponibilidade
+
+52
+00:05:19.120 --> 00:05:21.440
+é o escopo da alta disponibilidade.
+
+53
+00:05:22.360 --> 00:05:26.320
+A gente tem o primeiro escopo que é a intrazona, quando a gente tem
+
+54
+00:05:26.320 --> 00:05:28.120
+redundância dentro
+
+55
+00:05:28.120 --> 00:05:30.000
+de uma zona de disponibilidade.
+
+56
+00:05:30.260 --> 00:05:31.880
+Então, para dar um exemplo aqui, a gente tem
+
+57
+00:05:31.880 --> 00:05:33.140
+um cluster EKS
+
+58
+00:05:33.140 --> 00:05:36.100
+na Virgínia, e aí
+
+59
+00:05:36.100 --> 00:05:37.940
+temos
+
+60
+00:05:37.940 --> 00:05:39.780
+vários nós
+
+61
+00:05:39.780 --> 00:05:42.040
+dos nossos control planes, a gente
+
+62
+00:05:42.040 --> 00:05:44.040
+tem vários nós dos nossos
+
+63
+00:05:44.040 --> 00:05:45.680
+data planes, os nossos workloads vários nós dos nossos data planes,
+
+64
+00:05:49.400 --> 00:05:50.040
+os nossos workloads que estão dentro dos nós de data plane,
+
+65
+00:05:56.320 --> 00:05:56.720
+eles têm mais de uma instância executando, então isso engloba a visão intrazona.
+
+66
+00:06:04.500 --> 00:06:10.740
+Quando a gente fala interzonas, ou seja, é um modelo multi-AZ, então quando eu estou lá em Virgínia, a gente tem algumas zonas que é
+
+67
+00:06:10.740 --> 00:06:26.740
+US East 1A, US East 1B, US East 1C, cada uma dessas que eu citei é uma zona de disponibilidade dentro de uma única região.
+
+68
+00:06:26.740 --> 00:06:45.180
+E aqui quando a gente traz o exemplo do Kubernetes, você tem os seus control planes e data planes sendo instanciados ou eles estando executando dentro dessas zonas.
+
+69
+00:06:45.440 --> 00:06:51.800
+Então, quando eu escalo para ter um nó de, por exemplo,
+
+70
+00:06:51.980 --> 00:06:55.720
+de seis nós de data plane do Kubernetes,
+
+71
+00:06:55.940 --> 00:06:59.560
+eu tenho geralmente dois nós em cada uma das zonas.
+
+72
+00:07:00.420 --> 00:07:03.160
+E os meus workloads estão distribuídos,
+
+73
+00:07:03.500 --> 00:07:06.660
+ou seja, minhas pods estão distribuídas entre essas três zonas.
+
+74
+00:07:07.680 --> 00:07:15.240
+Quando a gente fala de inter-regiões ou multi-region, a gente está falando de disponibilidade geograficamente distribuída.
+
+75
+00:07:16.300 --> 00:07:22.300
+Então, aí eu já estou falando de uma solução que está rodando.
+
+76
+00:07:22.980 --> 00:07:25.980
+Ao mesmo tempo que ela está rodando na Virgínia,
+
+77
+00:07:26.100 --> 00:07:27.620
+ela está rodando em São Paulo.
+
+78
+00:07:28.780 --> 00:07:33.960
+E quando a gente tem uma solução multi-cloud ou uma cloud híbrida,
+
+79
+00:07:33.960 --> 00:07:42.880
+é quando eu tenho, além da visão muitas vezes de região, ou zona, ou intrazona,
+
+80
+00:07:43.100 --> 00:07:47.560
+a minha solução está rodando na Amazon e ao mesmo tempo ela
+
+81
+00:07:47.560 --> 00:07:52.360
+está rodando na Azure e ao mesmo tempo ela está rodando, por exemplo, no Google Cloud.
+
+82
+00:07:52.360 --> 00:08:10.880
+Ou eu posso ter um mix ali com o meu ambiente on premises também. E aí talvez você esteja imaginando como que a gente faz o cálculo, talvez, ali da
+
+83
+00:08:10.880 --> 00:08:14.900
+alta disponibilidade, o que a gente acaba considerando.
+
+84
+00:08:14.900 --> 00:08:19.960
+E a alta disponibilidade é uma conta que você faz em cima de componentes sequenciais
+
+85
+00:08:19.960 --> 00:08:25.940
+ou componentes seriais, onde quanto mais componentes seriais e sequenciais
+
+86
+00:08:25.940 --> 00:08:27.260
+você tem na solução,
+
+87
+00:08:28.220 --> 00:08:31.860
+acho que pior é para alta disponibilidade.
+
+88
+00:08:32.900 --> 00:08:34.900
+E você tem os componentes paralelos,
+
+89
+00:08:34.980 --> 00:08:36.040
+que são as redundâncias.
+
+90
+00:08:36.320 --> 00:08:39.520
+Então, para dar um exemplo aqui de sequencial,
+
+91
+00:08:40.260 --> 00:08:43.120
+talvez seja, olhando para o ambiente Amazon,
+
+92
+00:08:43.820 --> 00:08:46.720
+onde a gente tem o Application Load Balancer,
+
+93
+00:08:46.980 --> 00:08:54.500
+ele é um componente que está serial com a visão do distanciamento de um cluster Kubernetes
+
+94
+00:08:54.500 --> 00:09:05.700
+que está serial com relação à solução, por exemplo, de persistência, por exemplo, um RDS ou um Aurora. O que isso quer dizer?
+
+95
+00:09:05.880 --> 00:09:10.400
+Que quando o componente do Application Load Balancer falha,
+
+96
+00:09:10.660 --> 00:09:15.240
+teoricamente, para a solução de alta disponibilidade,
+
+97
+00:09:15.240 --> 00:09:21.540
+também acabou falhando o EKS, também acabou falhando ali o RDS,
+
+98
+00:09:21.720 --> 00:09:24.320
+porque a sua solução acabou ficando indisponível,
+
+99
+00:09:24.440 --> 00:09:26.940
+porque um dos componentes sequenciais ficou fora.
+
+100
+00:09:28.340 --> 00:09:32.340
+E os componentes paralelos aqui a gente já conversou até que bastante com alguns exemplos.
+
+101
+00:09:33.300 --> 00:09:39.040
+E aqui só para você ter uma ideia de como isso impacta na disponibilidade,
+
+102
+00:09:39.040 --> 00:09:44.400
+então dois componentes em sequência com 99,9% cada,
+
+103
+00:09:45.200 --> 00:09:46.320
+quando a gente calcula
+
+104
+00:09:46.320 --> 00:09:47.860
+a disponibilidade serial
+
+105
+00:09:47.860 --> 00:09:50.140
+ou sequencial, na verdade
+
+106
+00:09:50.140 --> 00:09:51.960
+é um produto da disponibilidade,
+
+107
+00:09:52.140 --> 00:09:54.040
+certo? Então você vê
+
+108
+00:09:54.040 --> 00:09:55.600
+que a sua disponibilidade diminui.
+
+109
+00:09:56.120 --> 00:09:59.200
+Então ela caiu aqui de 99,9%
+
+110
+00:09:59.200 --> 00:10:00.240
+de cada componente
+
+111
+00:10:00.240 --> 00:10:02.160
+e caiu para a disponibilidade geral
+
+112
+00:10:02.160 --> 00:10:04.240
+de 99,8%.
+
+113
+00:10:04.960 --> 00:10:09.360
+E aí, acho que eu não preciso expressar
+
+114
+00:10:09.360 --> 00:10:14.280
+tanto em cálculo, mas quanto mais redundante é o seu componente, maior a sua disponibilidade.
+
+115
+00:10:14.280 --> 00:10:28.880
+Ela pode ser superior aqui a 99.999. E o cálculo da disponibilidade, ele é definido ali pelo tempo que a sua aplicação ficou em pé executando,
+
+116
+00:10:29.040 --> 00:10:39.660
+que é o tempo de uptime, dividido pelo o tempo que ela ficou em pé executando, somado com o tempo que ela ficou indisponível.
+
+117
+00:10:39.660 --> 00:11:06.560
+E aí quando a gente fala disso em termos de métricas de disponibilidade, a gente está falando do MTTR, que é o Mean Time to Recover, que nada mais é que é o tempo que eu levei para descobrir que houve indisponibilidade, que é o MTTD, e o tempo que eu levei para reparar. E o meu tempo de uptime é o MTBF,
+
+118
+00:11:06.860 --> 00:11:09.340
+que é o Mean Time Between Failures,
+
+119
+00:11:09.500 --> 00:11:14.400
+que é o intervalo de tempo entre a recuperação de uma falha
+
+120
+00:11:14.400 --> 00:11:16.020
+até a próxima falha.
+
+121
+00:11:16.940 --> 00:11:19.600
+E aí quando a gente traduz isso em cálculo novamente,
+
+122
+00:11:19.600 --> 00:11:25.400
+ele fica MTBF dividido pelo MTBF somado com o MTTR.
+
+123
+00:11:28.400 --> 00:11:31.600
+E aí quando a gente fala de arquiteturas de alta disponibilidade,
+
+124
+00:11:31.780 --> 00:11:35.800
+como a gente comentou um pouco ali no começo desse tópico,
+
+125
+00:11:36.380 --> 00:11:39.900
+a gente tem arquiteturas ativo-ativo, que ela é ideal ali principalmente
+
+126
+00:11:39.900 --> 00:11:42.220
+para balançamento geográfico e latência,
+
+127
+00:11:43.220 --> 00:11:45.540
+e elas são relativamente mais complexas,
+
+128
+00:11:45.680 --> 00:11:49.040
+porque, principalmente quando a gente fala de persistência,
+
+129
+00:11:49.460 --> 00:11:53.740
+a gente fazer consistência, resolução de conflitos e roteamento
+
+130
+00:11:53.740 --> 00:11:58.020
+acaba trazendo uma complexidade a mais para a solução.
+
+131
+00:11:58.840 --> 00:12:01.200
+E em arquiteturas ativo-passivo,
+
+132
+00:12:01.200 --> 00:12:05.000
+elas são mais simples da gente construir e estabelecer.
+
+133
+00:12:05.780 --> 00:12:10.160
+Elas são úteis quando a consistência forte é uma prioridade.
+
+134
+00:12:11.100 --> 00:12:13.720
+Acho que quando a gente fala da arquitetura ativo-ativa,
+
+135
+00:12:13.960 --> 00:12:17.740
+a consistência é muito mais eventual e ela está muito mais sujeita
+
+136
+00:12:17.740 --> 00:12:20.520
+a ficar mais tempo inconsistente.
+
+137
+00:12:22.080 --> 00:12:24.140
+Entretanto, quando a gente fala de ativo-passivo,
+
+138
+00:12:24.260 --> 00:12:26.340
+o failover precisa ser rápido para cumprir
+
+139
+00:12:26.340 --> 00:12:34.140
+um determinado SLA de disponibilidade, né? Então, aqui para trazer um exemplo, talvez eu tenha uma solução
+
+140
+00:12:34.140 --> 00:12:42.420
+rodando na região de São Paulo e a parte passiva está rodando na Virgínia, que são duas regiões
+
+141
+00:12:42.420 --> 00:12:45.980
+distintas, elas são totalmente isoladas, e aí eu
+
+142
+00:12:45.980 --> 00:12:48.080
+preciso fazer o que? O chaveamento do tráfego
+
+143
+00:12:48.080 --> 00:12:49.380
+de São Paulo para
+
+144
+00:12:49.380 --> 00:12:52.040
+o tráfego em
+
+145
+00:12:52.040 --> 00:12:53.500
+Norte da Virgínia.
+
+146
+00:12:55.980 --> 00:12:57.980
+Aqui agora algumas boas práticas
+
+147
+00:12:57.980 --> 00:12:59.700
+para ambientes em cloud pública,
+
+148
+00:13:00.100 --> 00:13:02.040
+então, quando a gente está construindo
+
+149
+00:13:02.040 --> 00:13:03.940
+uma solução na Amazon, aqui eu estou
+
+150
+00:13:03.940 --> 00:13:05.720
+falando de Amazon, mas poderia ser Azure,
+
+151
+00:13:06.080 --> 00:13:09.040
+poderia ser Google Cloud, enfim,
+
+152
+00:13:09.880 --> 00:13:13.840
+acho que é uma boa prática a gente fazê-la em múltiplas zonas de disponibilidade,
+
+153
+00:13:14.720 --> 00:13:19.140
+que é onde a gente tem, dentro de uma zona de disponibilidade,
+
+154
+00:13:19.140 --> 00:13:21.300
+a gente tem vários data centers discretos,
+
+155
+00:13:21.920 --> 00:13:24.000
+interconectados dentro de uma região.
+
+156
+00:13:23.980 --> 00:13:26.260
+sempre discretos, interconectados dentro de uma região.
+
+157
+00:13:32.520 --> 00:13:32.680
+Seria legal a gente fazê-las através de uma segregação de regiões,
+
+158
+00:13:37.260 --> 00:13:37.880
+separadas geograficamente, com roteamento através de latência,
+
+159
+00:13:41.480 --> 00:13:42.440
+e a gente teria um isolamento maior ali da solução.
+
+160
+00:13:46.000 --> 00:13:47.940
+E acho que sempre é uma boa prática a gente usar os serviços gerenciados então acho que eu nunca
+
+161
+00:13:47.940 --> 00:13:49.880
+recomendo numa solução
+
+162
+00:13:49.880 --> 00:13:52.340
+subir uma máquina EC2
+
+163
+00:13:52.340 --> 00:13:54.420
+na infraestrutura como serviço
+
+164
+00:13:54.420 --> 00:13:55.860
+e provisionar
+
+165
+00:13:55.860 --> 00:13:58.380
+um banco
+
+166
+00:13:58.380 --> 00:14:00.700
+de dados ou um load balancer
+
+167
+00:14:00.700 --> 00:14:01.600
+ali manualmente
+
+168
+00:14:01.600 --> 00:14:04.320
+então acho que o recomendado
+
+169
+00:14:04.320 --> 00:14:04.960
+é sempre
+
+170
+00:14:04.960 --> 00:14:07.500
+nas soluções a gente acabar
+
+171
+00:14:07.500 --> 00:14:08.980
+delegando
+
+172
+00:14:08.980 --> 00:14:12.360
+essa questão da disponibilidade
+
+173
+00:14:12.360 --> 00:14:14.100
+para os serviços gerenciados, como aqui
+
+174
+00:14:14.100 --> 00:14:15.920
+no caso da Amazon, que a gente tem RDS,
+
+175
+00:14:16.720 --> 00:14:18.060
+tem os applications load balancers,
+
+176
+00:14:18.160 --> 00:14:20.300
+natural load balancers e por aí vai.
+
+177
+00:14:22.100 --> 00:14:24.000
+Alguns patterns que a gente tem para cloud,
+
+178
+00:14:24.000 --> 00:14:25.800
+então, acho que
+
+179
+00:14:25.800 --> 00:14:27.880
+para a gente ter uma aplicação
+
+180
+00:14:27.880 --> 00:14:30.260
+estritamente autodisponível,
+
+181
+00:14:31.140 --> 00:14:32.040
+é legal a gente sempre
+
+182
+00:14:32.040 --> 00:14:34.080
+pensar em construir aplicações stateless
+
+183
+00:14:34.080 --> 00:14:35.760
+com características
+
+184
+00:14:35.760 --> 00:14:38.080
+de escalabilidade automática, com
+
+185
+00:14:38.080 --> 00:14:39.920
+balanceadores de carga.
+
+186
+00:14:41.600 --> 00:14:42.240
+Se
+
+187
+00:14:42.240 --> 00:14:42.920
+temos
+
+188
+00:14:42.920 --> 00:14:45.300
+camadas da nossa solução
+
+189
+00:14:45.300 --> 00:14:46.340
+que são stateful
+
+190
+00:14:46.340 --> 00:14:49.320
+é sempre bom pensar em
+
+191
+00:14:49.320 --> 00:14:51.320
+replicação, ter as
+
+192
+00:14:51.320 --> 00:14:52.600
+read replicas da vida
+
+193
+00:14:52.600 --> 00:14:54.580
+que é o caso que o Aurora
+
+194
+00:14:54.580 --> 00:14:56.160
+acaba provendo
+
+195
+00:14:56.160 --> 00:14:59.640
+ou o DynamDB com global tables
+
+196
+00:14:59.640 --> 00:15:01.440
+que ele tem a replicação global
+
+197
+00:15:01.440 --> 00:15:02.500
+das tabelas
+
+198
+00:15:02.500 --> 00:15:05.780
+e a gente sempre trabalha ali com
+
+199
+00:15:05.780 --> 00:15:07.940
+roteamento de tráfego inteligente a nível de
+
+200
+00:15:07.940 --> 00:15:09.120
+DNS, principalmente.
+
+201
+00:15:09.640 --> 00:15:11.660
+Então, quando a gente pega um serviço como
+
+202
+00:15:11.660 --> 00:15:13.060
+Outfit 53,
+
+203
+00:15:13.840 --> 00:15:15.600
+ele tem políticas de roteamento
+
+204
+00:15:15.600 --> 00:15:17.640
+por geolocalização,
+
+205
+00:15:17.960 --> 00:15:20.180
+ele tem políticas de roteamento por latência,
+
+206
+00:15:20.840 --> 00:15:21.800
+ele tem mecanismos de
+
+207
+00:15:21.800 --> 00:15:23.840
+failover que te ajuda a
+
+208
+00:15:23.840 --> 00:15:26.320
+fazer ali a solução ativo passivo.
+
+209
+00:15:28.260 --> 00:15:34.220
+E aqui algumas boas práticas principalmente quando a gente vai contratar serviços SaaS ou micro SaaS.
+
+210
+00:15:34.620 --> 00:15:41.020
+Então, sempre tentar buscar alta disponibilidade com serviços externos da sua solução,
+
+211
+00:15:41.320 --> 00:15:45.740
+porque de certa forma a disponibilidade do parceiro impacta na sua
+
+212
+00:15:45.740 --> 00:15:47.760
+alta disponibilidade também.
+
+213
+00:15:49.040 --> 00:15:50.180
+Fazer a avaliação
+
+214
+00:15:50.180 --> 00:15:51.840
+do SLA ali com o provedor
+
+215
+00:15:51.840 --> 00:15:53.120
+que você está contratando.
+
+216
+00:15:54.280 --> 00:15:55.880
+Dependendo da situação, talvez
+
+217
+00:15:55.880 --> 00:15:57.660
+você ter muitos
+
+218
+00:15:57.660 --> 00:16:00.060
+ter redundância
+
+219
+00:16:00.060 --> 00:16:01.920
+dos serviços
+
+220
+00:16:01.920 --> 00:16:03.920
+se for aplicável aí para o seu negócio.
+
+221
+00:16:04.160 --> 00:16:07.020
+Então, modelos de fallback aqui, que eu estou trazendo
+
+222
+00:16:07.020 --> 00:16:09.120
+um exemplo, se você tem um gateway
+
+223
+00:16:09.120 --> 00:16:11.160
+de pagamento, por exemplo, como a Zop,
+
+224
+00:16:11.800 --> 00:16:12.940
+ou de repente
+
+225
+00:16:12.940 --> 00:16:13.780
+a própria rede,
+
+226
+00:16:14.500 --> 00:16:16.920
+no caso de um ambiente
+
+227
+00:16:16.920 --> 00:16:19.020
+da Zop falhar, você pode direcionar
+
+228
+00:16:19.020 --> 00:16:20.220
+o seu tráfego para a rede,
+
+229
+00:16:20.780 --> 00:16:22.820
+para você fazer com que
+
+230
+00:16:22.820 --> 00:16:25.000
+o seu serviço de pagamento
+
+231
+00:16:25.000 --> 00:16:28.300
+não fique indisponível para os seus clientes,
+
+232
+00:16:28.380 --> 00:16:29.960
+pensando num contexto de e-commerce.
+
+233
+00:16:32.000 --> 00:16:34.320
+Implementar padrões de resiliência,
+
+234
+00:16:34.580 --> 00:16:38.480
+como timeouts e retentativas com circuit breakers.
+
+235
+00:16:39.840 --> 00:16:42.300
+Talvez você tenha uma solução de fallback,
+
+236
+00:16:42.300 --> 00:16:46.100
+então o serviço do parceiro ficou fora do ar,
+
+237
+00:16:46.800 --> 00:16:48.440
+você tem uma implementação de buffering,
+
+238
+00:16:48.680 --> 00:16:52.920
+usando ali mensageria, filas, caches locais,
+
+239
+00:16:52.980 --> 00:16:54.620
+tudo para tentar reduzir o impacto
+
+240
+00:16:54.620 --> 00:16:56.840
+da indisponibilidade temporária do parceiro.
+
+241
+00:16:57.780 --> 00:16:59.580
+E uma coisa que é super importante,
+
+242
+00:16:59.860 --> 00:17:02.880
+tenha uma observabilidade ativa do seu lado
+
+243
+00:17:02.880 --> 00:17:04.340
+desses serviços externos.
+
+244
+00:17:04.340 --> 00:17:05.120
+Acho que por hora, sobre esse tópico, é isso. tenha uma observabilidade ativa do seu lado desses serviços externos.
+
+245
+00:17:08.220 --> 00:17:10.000
+Acho que por hora sobre esse tópico é isso.
+

@@ -1,0 +1,150 @@
+WEBVTT
+
+1
+00:00:01.030 --> 00:00:09.900
+Nesta aula nós vamos rodar o nosso primeiro exemplo com o teste containers. Eu já trouxe um código que nós vamos trabalhar durante a aula.
+
+2
+00:00:11.080 --> 00:00:34.410
+Ele vai rodar um container com o Redis e nós vamos ver se vai acontecer a conexão corretamente e depois fazer um teste de acessar, colocar alguma coisa dentro do Redis e verificar se isso está de fato armazenado lá. Então aqui está o meu arquivo de redisexample.test.ts
+
+3
+00:00:35.300 --> 00:01:04.170
+Logo de cara, teremos que importar duas dependências. Uma que é a biblioteca do teste containers para o Node, que é essa primeira linha que está aqui, e depois a biblioteca do Redis, para que nós possamos nos conectar com ele. Então, vamos fazer a instalação destas duas bibliotecas. E com estas bibliotecas instaladas, vamos entender o que esse teste vai fazer. Ele deve armazenar e recuperar dados do Redis usando o teste containers.
+
+4
+00:01:05.960 --> 00:01:19.560
+Há alguns console.logs para que nós possamos aferir alguns tempos e vai ser interessante entender cada execução que está acontecendo, mas no momento o que é importante para que nós
+
+5
+00:01:19.700 --> 00:01:47.120
+entendamos o que vai acontecer, é essa primeira parte que vai criar o container. Então, aqui eu estou criando uma variável container que vai ter acesso às informações desse container através desse await new generic container. Nós passamos uma imagem para ele e ele vai criar esse container. Aqui a imagem está sendo capturada do Docker Hub, mas pode ser de qualquer lugar. Esse generic container
+
+6
+00:01:47.850 --> 00:02:16.690
+está sendo importado da lib do node do teste containers, a lib oficial que nós estamos utilizando. E como o nosso projeto está rodando na nossa máquina e o container vai estar em uma outra rede, eu preciso expor uma porta. Então, aqui é a exposição da porta, que é a 6379, padrão do Redis, para que nós possamos nos comunicar. Esse start é que vai, de fato, iniciar o container.
+
+7
+00:02:17.650 --> 00:02:42.820
+Veja que ele devolve uma promessa, um conceito do JavaScript que a execução acontece de forma assíncrona. Então, esse await e o async que está presente aqui faz com que nós possamos travar essa linha para que só passe depois que ele terminar a execução. Então, a partir daqui eu tenho a garantia que o container iniciou.
+
+8
+00:02:42.930 --> 00:03:08.100
+Não que o Redis está plenamente disponível para conexão. E, além disso, estamos usando essa variável de performance que vai nos ajudar a medir o tempo. Aqui eu pego o tempo inicial e depois diminuo esse tempo pelo tempo depois da linha que foi executada. Para que nós vejamos esse tempo. Tem algumas outras
+
+9
+00:03:09.760 --> 00:03:34.990
+variáveis desse tipo aqui, na verdade são 3 console.log que nós temos, então vamos executar o npm run test e ele não executa rápido 5 segundos, 6, 7, 8, 9, 10 segundos, então o teste demorou 10 segundos para executar, mas por que?
+
+10
+00:03:36.170 --> 00:04:00.040
+Vamos olhar os três console.logs que estão presentes aqui. O primeiro consumiu 9 mil milissegundos, ou seja, 9 segundos. Então, a maior parte do tempo aconteceu antes do container ser iniciado. Depois, a execução do teste foi muito rápida, 23 milissegundos, e o cleanup, que demorou 400 milissegundos.
+
+11
+00:04:00.840 --> 00:04:15.520
+Então esse trecho que nós estávamos falando antes é o trecho que mais demorou. Por quê? Eu não tenho essa imagem do Redis no momento, então faz com que o Docker tenha que fazer o pull dela.
+
+12
+00:04:18.690 --> 00:04:42.740
+Então vai demorar o tempo da minha internet. Além disso, depois que fizer o pull, ele vai ter que criar o container. Esse container vai ter que, pelo menos, iniciar no mínimo saudável para que essa linha destrave. Se eu salvar novamente, olha a diferença. Ele caiu de 9 segundos para 1 segundo.
+
+13
+00:04:45.170 --> 00:05:02.090
+então significa que foi muito mais rápido exatamente porque ele já tem a imagem nós podemos ver isso exatamente aqui no docker desktop veja que agora eu já tenho a imagem do Regis e tem também o Ryuk que nós vamos conversar dele depois que ele é o
+
+14
+00:05:02.770 --> 00:05:26.630
+Matador de containers e recursos. Mas não vamos nos preocupar com ele agora. Aqui em containers, podemos ver que não há nada. Exatamente porque acontece a limpeza que declaramos de forma manual. Como ela está descrita aqui. Mas mesmo se não tivesse declarada, o Ryuk iria limpar. Inclusive, como os testes fazem,
+
+15
+00:05:27.370 --> 00:05:55.620
+Um Watting File Change Podemos salvar e rapidamente aqui Vemos que apareceu o Ryuk O container já foi removido Ele roda a cada 10 segundos, nós vamos ter uma aula específica para isso Mas ele vai sumir Vamos aguardar, depois de 10 segundos ele viu que não tem nada Não tem porque ele ficar ali, ele mesmo se morre Fazendo uma brincadeira Mas como que funciona na verdade o processo
+
+16
+00:05:56.970 --> 00:06:20.460
+de execução de um container. É muito importante agora que nós entendamos esse processo. Então tudo começa com o teste containers pedindo para o docker engine fazer a criação de um container. Ele vai rodar um docker run.
+
+17
+00:06:21.490 --> 00:06:51.430
+conforme as informações que o teste container passou. A questão vai ser, eu tenho a imagem, porque o docker run vai olhar se tem imagem local, se não tem, ele vai fazer o pool, depois vai criar a instância. Caso ele já tenha, vai apenas criar o container. Então, aqui nós poderíamos ter um delay maior, dependendo de internet, incluir hardware também, mas aí,
+
+18
+00:06:52.540 --> 00:07:20.520
+No momento que esse container estiver iniciado no estado saudável, aqui não é verificado se o Redis ou se o banco de dados está plenamente apto a aceitar conexões, somente se o container iniciou com sucesso, aí sim temos a execução dos testes. Depois de tudo isso, tomamos a decisão. Quero manter o container? Sim, podemos trabalhar com reutilização. Nós vamos ver isso durante o curso.
+
+19
+00:07:20.790 --> 00:07:40.010
+Caso contrário, não. Para o container. Colocamos para parar de forma manual. Mas poderíamos deixar o Ryuk container fazer a limpeza não só do container, mas dos recursos também. Então, é assim que funciona. Portanto, aqui na criação do container,
+
+20
+00:07:40.820 --> 00:08:02.270
+Podemos ter, podemos, porque nem sempre é assim, depende das configurações que você faz, o Ryuk container também sendo iniciado. Então esse tempo acaba sendo incluído, porque se não tiver também a imagem do Ryuk, ele vai fazer a imagem do seu ou dos seus containers, mas
+
+21
+00:08:02.450 --> 00:08:29.180
+o download também do Ryuk para que depois ele crie o Ryuk mais os containers pertinentes e aí sim execute o teste. Então faz sentido, porque ele teve aquela demora inicial. Neste exemplo temos apenas o Redis sendo testado para ver se um valor é armazenado nele, apenas com um teste no arquivo. Eu até mudei aqui para teste, vou evitar de usar o it durante o curso.
+
+22
+00:08:29.350 --> 00:08:59.040
+Mas saiba que o it e o test é a mesma coisa. E se necessitarmos rodar vários testes, é muito mais comum termos um exemplo como esse outro que eu criei. Temos um describe com alguns hooks do teste e mais alguns testes. Independente da stack, da linguagem de programação, apenas o formato que vai mudar é a mesma coisa. Você vai ter lá sua classe com um método
+
+23
+00:08:59.900 --> 00:09:29.800
+Se você precisa fazer a execução de alguma coisa antes de todos os testes, você vai ter um beforeOnce, ele só roda uma vez antes de todos os testes, ele não roda a cada teste. Aí tem o método setup, que tem PHP, tem Java, esse sim roda uma vez a cada início do teste, ele roda antes do teste acontecer. Depois tem o afterTest, que é a mesma coisa do setup, porém
+
+24
+00:09:30.860 --> 00:09:56.380
+a cada fim e um tearDown ou um afterOnce que serve para você poder fazer limpezas finais. Então aqui nós temos definição no topo do describe com variáveis que serão compartilhadas e esses três testes que vão olhar se o Redis está rodando, apenas verificando algumas informações básicas, se deve
+
+25
+00:09:57.190 --> 00:10:20.900
+Vou conectar ao Redis. Isso aqui faz um ping-pong. Vou até mostrar o que está sendo feito. Fazemos as verificações básicas no objeto. Aqui já fazemos uma operação de ping. Vemos se o pong aconteceu. E aqui é o armazenamento e recuperação de dados. O que eu escolhi fazer nesse primeiro momento?
+
+26
+00:10:21.300 --> 00:10:40.830
+usar um before all que vai ser executado apenas uma vez e também fazendo a ferição dos tempos então ele vai criar o container nessa variável de cima vai disponibilizá-la nesse startedTestContainer que é um tipo do testContainer do Node então é bom tipar a variável
+
+27
+00:10:41.110 --> 00:11:10.290
+Já liberamos o edgesClient para todos os testes e seria um cenário mais próximo do que faríamos num teste para valer. Disponibiliza ali já tudo que é necessário. Então, nesse caso, os testes estão rodando, vão rodar, na verdade, de forma síncrona, um após o outro, mas o JavaScript está no DNA de rodar tudo em paralelo. Conseguimos isso também em outras stacks. Mas, por padrão, ele vai rodar tudo de forma síncrona. Vai rodar,
+
+28
+00:11:11.070 --> 00:11:38.740
+Depois que aconteceu a execução vai outro teste, aí vai outro teste, tá? Então nesse caso, o afterAll vai fazer a limpeza também uma vez. E nós temos a medição de tempo no beforeAll e no teardown. E no beforeEach e no afterEach apenas a medição do tempo do teste só pra que a gente veja se tudo está ok. Então, vamos rodar.
+
+29
+00:11:41.410 --> 00:11:57.570
+somente esse teste e ver qual o resultado. Tudo passou. Então, olha só. O before all completo, ou seja, por início do container, acabou demorando 1 segundo e meio. 1500 milissegundos.
+
+30
+00:11:58.990 --> 00:12:15.600
+Aí ele mostrou a execução de cada teste. O primeiro que é muito simples, 0, 42 milissegundos. O outro do Pong vai demorar um pouquinho mais, porque vai ter que fazer a comunicação com o Redis, mas 2 milissegundos, muito rápido. E o armazenar e recuperar dados. E aqui o final.
+
+31
+00:12:16.140 --> 00:12:36.860
+Então, nesse caso, o container está sendo reusado. Então, se um teste fez alguma modificação, se esse aqui fez alguma modificação no Redis, inseriu dados, fez alguma transformação, isso impacta nos outros. Nós podemos querer trabalhar dessa forma, mas eu posso
+
+32
+00:12:37.030 --> 00:13:06.950
+Vou colocar aqui isso como um beforeEach, posso ter vários beforeEach e aqui também um afterEach. Então, isso muda agora completamente a forma como os testes serão executados. Olha só. Ele fez o rerun aqui. Então, eu não mudei o beforeAll, mas o beforeAll vai aparecer três vezes.
+
+33
+00:13:08.180 --> 00:13:31.740
+Porque são os três testes. Então, a cada teste, ele cria um container novo e destrói. Não temos containers compartilhados. E, obviamente, demoramos 4 segundos. Se eu voltar isso aqui para all, vamos ver a diferença de tempo. É muito mais rápido, né? Porque...
+
+34
+00:13:32.900 --> 00:13:48.220
+A não ser que eu rodasse de forma paralela, aqui ele vai ter que, em cada teste, criar o container, esperar que ele delay e depois destruir o container para o próximo teste iniciar. Então nós vamos descobrindo isso durante o curso que
+
+35
+00:13:48.220 --> 00:14:17.920
+nós temos que entender qual é a necessidade que nós temos, porque as duas estão corretas, não existe a errada, para atender o que é necessário rodar com esses testes. Às vezes pode ser muito difícil configurar o ambiente do container em si, então eu crio sempre ele de forma isolada porque facilita. Ou se eu quero mais performance, eu crio uma instância só, nós poderíamos
+
+36
+00:14:18.360 --> 00:14:37.840
+no after it, por exemplo, chegar no redis e fazer um delete de todas as keys, por exemplo, daria para poder fazer isso, mas mesmo esse before all, dessa forma, ele só serve para essa switch, se eu tiver uma outra switch
+
+37
+00:14:38.210 --> 00:15:04.840
+Então, o before ao lá vai acabar criando um outro container. Isso serve também para outras stacks. Então, mesmo compartilhando os containers dentro da mesma switch, nós podemos criar um container por switch para permitir esse isolamento. Então, isso aqui esclarece muito bem, já dá uma dinâmica de como que é a brincadeira com test containers.
+

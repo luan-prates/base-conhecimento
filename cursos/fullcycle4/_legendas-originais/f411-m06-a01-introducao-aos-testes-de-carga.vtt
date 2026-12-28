@@ -1,0 +1,586 @@
+WEBVTT
+
+1
+00:00:00.040 --> 00:00:03.580
+Agora chegou a hora de nós falarmos sobre testes de carga e de estresse,
+
+2
+00:00:04.020 --> 00:00:09.540
+que na verdade fazem parte de uma categoria mais ampla, que são os testes de desempenho ou de performance.
+
+3
+00:00:10.040 --> 00:00:15.400
+É claro que esses dois tipos de teste aqui não são os únicos tipos dentro dessa categoria,
+
+4
+00:00:15.960 --> 00:00:22.560
+porém são os mais utilizados, os mais comuns, e eu diria que até os mais importantes em alguns cenários,
+
+5
+00:00:22.960 --> 00:00:24.980
+por isso que nós vamos focar somente nesses dois.
+
+6
+00:00:25.580 --> 00:00:29.760
+Bom, a ideia de nós termos testes de carga na nossa aplicação para o nosso sistema,
+
+7
+00:00:29.760 --> 00:00:37.560
+é nós conseguirmos avaliar como o sistema se comporta sob condições normais de uso, ou então durante picos de acesso.
+
+8
+00:00:37.920 --> 00:00:43.160
+Mais especificamente, nós queremos validar a capacidade e a escalabilidade da nossa aplicação.
+
+9
+00:00:43.180 --> 00:00:43.760
+a capacidade e a escalabilidade da nossa aplicação.
+
+10
+00:00:49.260 --> 00:00:52.400
+Então nós queremos verificar se a nossa aplicação consegue atender mil usuários acessando um determinado endpoint simultaneamente.
+
+11
+00:00:52.400 --> 00:00:56.400
+Ou então nós queremos verificar como a nossa aplicação escala
+
+12
+00:00:56.940 --> 00:01:01.040
+ou se ela consegue escalar à medida que o número de usuários aumenta.
+
+13
+00:01:01.640 --> 00:01:08.260
+Nós também queremos verificar se o tempo de resposta e o throughput são aceitáveis para aquela quantidade de usuários na nossa
+
+14
+00:01:08.260 --> 00:01:13.820
+aplicação. Lembrando que throughput refere-se à quantidade de requisições
+
+15
+00:01:13.820 --> 00:01:18.500
+que a nossa aplicação consegue responder em um segundo, por exemplo. Nós
+
+16
+00:01:18.500 --> 00:01:22.400
+também gostaríamos de identificar gargalos antes de subir para a produção.
+
+17
+00:01:22.980 --> 00:01:25.260
+Então imagina que um determinado endpoint,
+
+18
+00:01:32.340 --> 00:01:37.640
+quando ele começa a ser acessado por mais de 50 usuários de forma simultânea, ele já começa a causar degradação na nossa aplicação. Bom, nós precisamos identificar o porquê que isso está acontecendo,
+
+19
+00:01:37.780 --> 00:01:51.740
+qual é o gargalo. Às vezes, aquele endpoint executa uma determinada query no banco de dados e ele consulta um determinado campo, ele faz um filtro em um determinado campo que não possui um índice, por exemplo.
+
+20
+00:01:52.300 --> 00:01:58.120
+Então nós conseguimos identificar esses problemas enquanto nós estamos desenvolvendo os nossos testes de carga.
+
+21
+00:01:58.700 --> 00:02:07.460
+Nós temos aqui também a possibilidade de simular cenários, então um exemplo clássico quando nós falamos, por exemplo, em e-commerce, seria a Black Friday,
+
+22
+00:02:07.880 --> 00:02:15.440
+onde o número de usuários acessando a sua aplicação vai aumentar de forma significativa. Então, para que você não vá para a produção,
+
+23
+00:02:16.040 --> 00:02:27.320
+não espere chegar ali o dia da Black Friday e esteja no escuro, sem saber como a sua aplicação se comporta, você pode gerar um teste de carga, criar um teste de carga anteriormente
+
+24
+00:02:27.320 --> 00:02:34.280
+e sabendo mais ou menos quantos usuários estarão acessando a sua aplicação naquele dia específico,
+
+25
+00:02:34.640 --> 00:02:39.840
+você consegue verificar se a sua aplicação vai atender aquela quantidade de usuários,
+
+26
+00:02:40.320 --> 00:02:43.880
+considerando, claro, os recursos de infra que você tem alocado para aquela aplicação.
+
+27
+00:02:43.900 --> 00:02:45.080
+considerando, claro, os recursos de infra que você tem alocado para aquela aplicação.
+
+28
+00:02:51.260 --> 00:02:51.900
+Bom, nós temos algumas métricas que são muito importantes e muito utilizadas quando nós falamos em teste de carga,
+
+29
+00:02:56.100 --> 00:02:56.460
+que são, por exemplo, o tempo de resposta médio e os percentis.
+
+30
+00:03:04.560 --> 00:03:09.600
+Caso você não saiba, os percentis, os mais comuns aqui, que nós geralmente vemos são P95 e P99, significa o seguinte. Se nós falarmos que o nosso P95 é igual a 500 milissegundos,
+
+31
+00:03:09.600 --> 00:03:18.280
+nós estamos dizendo que 95% das requisições tiveram tempo de resposta menor ou igual a 500 milissegundos.
+
+32
+00:03:18.540 --> 00:03:26.260
+Isso é muito importante porque muitas vezes os SLAs são criados baseados nessas métricas. Então, às vezes
+
+33
+00:03:26.260 --> 00:03:28.340
+lá no seu contrato você vai especificar
+
+34
+00:03:28.340 --> 00:03:30.060
+que você precisa,
+
+35
+00:03:30.080 --> 00:03:32.040
+a sua aplicação, na verdade, precisa responder
+
+36
+00:03:32.040 --> 00:03:34.300
+a 55% de todas
+
+37
+00:03:34.300 --> 00:03:36.160
+as requisições em até
+
+38
+00:03:36.160 --> 00:03:37.640
+500 milissegundos.
+
+39
+00:03:37.880 --> 00:03:40.380
+Se algumas requisições
+
+40
+00:03:40.380 --> 00:03:41.420
+foram respondidas
+
+41
+00:03:41.420 --> 00:03:44.300
+em um tempo maior do que isso,
+
+42
+00:03:44.860 --> 00:03:46.600
+bom, isso não pode ultrapassar
+
+43
+00:03:46.600 --> 00:03:53.400
+cinco por cento né então até 95 para 95 por cento nós precisamos garantir 500 mil segundos nós
+
+44
+00:03:53.400 --> 00:03:59.380
+conseguimos identificar isso conseguimos verificar se a nossa aplicação consegue atingir essa métrica
+
+45
+00:03:59.380 --> 00:04:10.680
+através dos testes de carga nós também conseguimos aqui verificar a taxa de throughput, ou seja, quantas requisições por segundo a nossa aplicação responde. Nós também queremos aqui identificar a taxa de
+
+46
+00:04:10.680 --> 00:04:15.640
+erro. Nós queremos garantir que à medida que o número de usuários aumenta na nossa aplicação,
+
+47
+00:04:16.220 --> 00:04:21.240
+que a nossa taxa de erro não aumente também. Nós precisamos garantir que a aplicação continue
+
+48
+00:04:21.240 --> 00:04:26.080
+respondendo com sucesso para todos os usuários que nós estamos ali testando.
+
+49
+00:04:26.820 --> 00:04:34.560
+Nós também conseguimos verificar a utilização de recursos de infraestrutura, como por exemplo CPU, memória e rede.
+
+50
+00:04:35.780 --> 00:04:43.740
+E nós também queremos ali uma métrica mostrando a quantidade de usuários simultaneamente acessando a nossa aplicação
+
+51
+00:04:43.740 --> 00:04:46.180
+através do tempo enquanto nós
+
+52
+00:04:46.180 --> 00:04:51.580
+estamos executando aquele teste de carga tá então essa daqui são as métricas que nós que nós
+
+53
+00:04:51.580 --> 00:04:57.280
+geralmente costumamos ver ali quando nós rodamos os nossos teste carga e nós precisamos também
+
+54
+00:04:57.280 --> 00:05:02.120
+considerar algumas coisas tá então não é simplesmente nós rodarmos ali os nossos teste
+
+55
+00:05:02.120 --> 00:05:08.300
+carga e simplesmente cuspirmos ali as métricas sem pensar no que elas significam.
+
+56
+00:05:08.640 --> 00:05:12.280
+Então é preciso que a gente considere a utilização real do sistema.
+
+57
+00:05:12.840 --> 00:05:23.660
+Então se você executar um teste de carga para a sua aplicação e chegar ali numa taxa de throughput de 500 requisições por segundo para um determinado endpoint.
+
+58
+00:05:24.780 --> 00:05:26.080
+Bom, o que isso significa?
+
+59
+00:05:26.520 --> 00:05:30.680
+Talvez aquele endpoint nunca vai receber essa quantidade de requisições por segundo,
+
+60
+00:05:31.060 --> 00:05:34.880
+ou talvez 500 requisições por segundo seja muito pouco,
+
+61
+00:05:35.240 --> 00:05:40.360
+talvez nós esperamos que a nossa aplicação receba 10 mil requisições por segundo, por exemplo.
+
+62
+00:05:40.720 --> 00:05:52.160
+Então, nós precisamos de entender essas métricas e entender o significado delas, considerando como base a real utilização do sistema.
+
+63
+00:05:52.680 --> 00:05:54.420
+Simplesmente colher essas métricas.
+
+64
+00:05:54.540 --> 00:06:04.420
+Então nós precisamos entender quantos usuários acessam a aplicação, qual é a quantidade de acessos simultâneos a determinado endpoint numa utilização normal do sistema.
+
+65
+00:06:01.820 --> 00:06:04.420
+de acesso simultâneo a determinado endpoint numa utilização normal do sistema?
+
+66
+00:06:05.020 --> 00:06:08.260
+Como essa utilização se altera nos horários de pico,
+
+67
+00:06:08.340 --> 00:06:10.000
+nos dias de pico, por exemplo?
+
+68
+00:06:10.800 --> 00:06:14.320
+Ou quais são os endpoints mais acessados, como eu já disse?
+
+69
+00:06:14.860 --> 00:06:18.040
+Qual é o caminho que o usuário faz dentro da minha aplicação?
+
+70
+00:06:18.240 --> 00:06:21.840
+Primeiro ele acessa tal endpoint que faz a listagem de produtos,
+
+71
+00:06:21.940 --> 00:06:23.880
+depois ele entra nos detalhes do produto,
+
+72
+00:06:23.880 --> 00:06:28.880
+depois ele vai adicionar o produto no carrinho, enfim, você precisa entender
+
+73
+00:06:28.880 --> 00:06:34.700
+como o seu sistema é de fato utilizado em produção.
+
+74
+00:06:35.360 --> 00:06:40.240
+Caso você não consiga responder essas perguntas, talvez nem faça muito sentido
+
+75
+00:06:40.240 --> 00:06:43.980
+você começar a trabalhar agora em teste de carga, talvez você tenha que primeiro
+
+76
+00:06:43.980 --> 00:06:50.980
+trabalhar em métricas, em monitoramento, em de fato entender como a sua aplicação funciona é por isso
+
+77
+00:06:50.980 --> 00:06:56.620
+que às vezes quando você está trabalhando em um sistema que ele ele ainda não foi lançado no
+
+78
+00:06:56.620 --> 00:07:02.200
+mercado talvez seja difícil né você ter essas métricas você não vai ter essas métricas você
+
+79
+00:07:02.200 --> 00:07:07.260
+pode ter ali uma projeção criar uma projeção baseada em um determinado estudo,
+
+80
+00:07:07.260 --> 00:07:13.640
+em uma pesquisa feita, então você sabe que é provável que o seu sistema será utilizado por tantas pessoas
+
+81
+00:07:13.640 --> 00:07:20.360
+em um determinado período de tempo. Mas nem sempre é possível que você tenha essas informações.
+
+82
+00:07:20.840 --> 00:07:30.080
+Então às vezes faz até mais sentido você partir primeiro para um teste de estresse, mas nós falaremos sobre os testes de estresse mais adiante.
+
+83
+00:07:30.400 --> 00:07:41.040
+O que é importante é que para os testes de carga é preciso ter ali pelo menos um parâmetro de como será a utilização do seu sistema na vida real, em produção.
+
+84
+00:07:41.020 --> 00:07:42.340
+na vida real, em produção.
+
+85
+00:07:45.400 --> 00:07:45.880
+Você também precisa considerar os limites aceitáveis,
+
+86
+00:07:47.800 --> 00:07:47.940
+e esse ponto aqui é um ponto interessante,
+
+87
+00:07:51.680 --> 00:07:58.600
+porque talvez ele seja mais fácil de nós conseguirmos, então você espera que a sua aplicação responda em até 500 milissegundos
+
+88
+00:07:58.600 --> 00:08:02.580
+para 95% das requisições, como no exemplo que eu citei no slide anterior,
+
+89
+00:08:03.060 --> 00:08:04.680
+isso é fácil de você definir,
+
+90
+00:08:04.100 --> 00:08:12.440
+requisições, como no exemplo que eu citei no slide anterior, isso é fácil de você definir, você espera que a sua aplicação comporte até mil usuários simultâneos,
+
+91
+00:08:12.440 --> 00:08:17.880
+isso também é uma métrica ou é um parâmetro desejado que às vezes você pode conseguir,
+
+92
+00:08:18.040 --> 00:08:23.800
+que às vezes a empresa pode responder isso para você, mas geralmente esses valores são
+
+93
+00:08:23.800 --> 00:08:26.360
+obtidos com base no real funcionamento
+
+94
+00:08:26.360 --> 00:08:27.920
+do sistema, mas também
+
+95
+00:08:27.920 --> 00:08:30.060
+essas projeções às vezes podem
+
+96
+00:08:30.060 --> 00:08:31.940
+ser utilizadas como parâmetro.
+
+97
+00:08:33.200 --> 00:08:34.100
+Nós precisamos de um
+
+98
+00:08:34.100 --> 00:08:36.300
+ambiente isolado e monitorado, então é importante
+
+99
+00:08:36.300 --> 00:08:38.000
+que enquanto você execute
+
+100
+00:08:38.000 --> 00:08:40.160
+os seus testes de carga, você
+
+101
+00:08:40.160 --> 00:08:42.120
+também monitore o ambiente, você
+
+102
+00:08:42.120 --> 00:08:43.940
+veja ali se a aplicação está
+
+103
+00:08:43.940 --> 00:08:50.240
+escalando quando o seu cluster chega, por exemplo, a 60% de utilização de CPU
+
+104
+00:08:50.240 --> 00:08:53.380
+ou então 70% de utilização de memória.
+
+105
+00:08:53.380 --> 00:08:59.060
+É importante você entender ali a taxa, a proporção entre utilização de memória
+
+106
+00:08:59.060 --> 00:09:03.540
+e utilização de CPU para definir corretamente as suas políticas de auto-scaling.
+
+107
+00:09:04.040 --> 00:09:07.780
+Então é preciso de um ambiente isolado e monitorado.
+
+108
+00:09:07.860 --> 00:09:12.220
+Isolado porque você não quer ali que as suas métricas sejam confundidas
+
+109
+00:09:12.220 --> 00:09:15.340
+com outros acessos que não fazem parte do seu teste de carga,
+
+110
+00:09:16.120 --> 00:09:19.120
+ou então com seu ambiente de produção, evidentemente, você nunca vai rodar
+
+111
+00:09:19.120 --> 00:09:30.460
+um teste de carga em um ambiente de produção, porém, você precisa de uma réplica do ambiente de produção. Se você tem um API Gateway que está ali na frente da sua aplicação em produção,
+
+112
+00:09:30.900 --> 00:09:34.340
+é preciso que você tenha um API Gateway também no seu ambiente
+
+113
+00:09:34.340 --> 00:09:37.220
+onde você está executando seus testes de carga, por exemplo,
+
+114
+00:09:37.580 --> 00:09:41.260
+ou o Lone Balancer, ou então um banco de dados com a mesma capacidade
+
+115
+00:09:41.260 --> 00:09:43.140
+que você tem em produção, beleza?
+
+116
+00:09:43.820 --> 00:09:45.640
+Nós precisamos também de dados realistas,
+
+117
+00:09:45.780 --> 00:09:49.440
+então não faz sentido você testar ali um endpoint de listagem
+
+118
+00:09:49.440 --> 00:09:52.680
+e você ter simplesmente 10 itens lá no seu banco de dados,
+
+119
+00:09:52.760 --> 00:09:53.540
+lá na sua tabela.
+
+120
+00:09:54.080 --> 00:09:57.760
+Então é preciso que você pense primeiro nessa massa de dados,
+
+121
+00:09:57.920 --> 00:09:59.860
+nessa massa para os seus testes,
+
+122
+00:10:00.240 --> 00:10:01.720
+para que eles façam mais sentido,
+
+123
+00:10:02.160 --> 00:10:04.720
+para que eles se aproximem mais da realidade
+
+124
+00:10:04.720 --> 00:10:05.020
+e você tenha as suas métricas mais precisas para que eles façam mais sentido, para que eles se aproximem mais da realidade,
+
+125
+00:10:10.620 --> 00:10:14.460
+você tenha suas métricas mais precisas e consiga responder ali com mais segurança as perguntas que a sua empresa está fazendo, tá?
+
+126
+00:10:14.580 --> 00:10:19.920
+Porque é muito importante que quando você tem ali um pico de utilização do seu sistema,
+
+127
+00:10:20.260 --> 00:10:22.280
+você não tenha nenhuma surpresa, certo?
+
+128
+00:10:22.280 --> 00:10:27.060
+Então, quanto a teste de carga na parte teórica,
+
+129
+00:10:27.280 --> 00:10:29.020
+é isso que eu gostaria de trazer para vocês.
+
+130
+00:10:29.680 --> 00:10:32.720
+A partir das próximas aulas nós veremos alguns exemplos práticos,
+
+131
+00:10:32.840 --> 00:10:37.220
+nós conheceremos uma ferramenta que nos possibilita criar esses testes de carga.
+
+132
+00:10:38.020 --> 00:10:41.340
+Não falaremos muito sobre essas precondições,
+
+133
+00:10:41.480 --> 00:10:43.300
+essas considerações aqui iniciais.
+
+134
+00:10:44.000 --> 00:10:47.000
+Vou trazer isso aqui, estou trazendo isso somente nessa aula teórica,
+
+135
+00:10:47.440 --> 00:10:49.480
+porém, é muito importante.
+
+136
+00:10:49.740 --> 00:10:53.200
+Antes mesmo de você começar a criar os seus testes de carga,
+
+137
+00:10:53.740 --> 00:10:55.240
+considere alguns fatores.
+
+138
+00:10:55.460 --> 00:11:00.760
+Saiba o que você precisa responder, saiba como a sua aplicação deve se comportar
+
+139
+00:11:00.760 --> 00:11:06.040
+para que então você, olhando aquelas métricas geradas pelos testes
+
+140
+00:11:06.040 --> 00:11:07.860
+de carga, você saiba se a sua aplicação
+
+141
+00:11:07.860 --> 00:11:09.900
+está ok ou não, se ela precisa
+
+142
+00:11:09.900 --> 00:11:12.140
+ser otimizada, se a sua infraestrutura
+
+143
+00:11:12.140 --> 00:11:14.040
+precisa ser melhorada e assim por
+
+144
+00:11:14.040 --> 00:11:16.060
+diante, certo? Na próxima aula nós
+
+145
+00:11:16.060 --> 00:11:18.160
+falaremos então sobre os testes
+
+146
+00:11:18.160 --> 00:11:19.660
+de estresse, vejo você lá!
+

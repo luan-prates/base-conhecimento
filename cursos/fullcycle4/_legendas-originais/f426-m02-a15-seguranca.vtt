@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.980 --> 00:00:04.700
+Vamos começar então o nosso sétimo módulo
+
+2
+00:00:04.700 --> 00:00:09.520
+e último aqui desse curso inicial de Postgres.
+
+3
+00:00:09.740 --> 00:00:14.010
+Vamos falar um pouquinho de segurança aqui, pessoal.
+
+4
+00:00:14.290 --> 00:00:19.910
+A segurança ela não é um nice to have em um sistema.
+
+5
+00:00:20.540 --> 00:00:28.160
+Ela é um dos passos mais importantes e ela é responsabilidade sim do desenvolvedor. Uma
+
+6
+00:00:28.960 --> 00:00:32.110
+falha de segurança... no banco de dados,
+
+7
+00:00:32.430 --> 00:00:35.930
+eu acho que talvez seja uma das falhas que
+
+8
+00:00:35.930 --> 00:00:39.190
+pode causar o maior estrago em um sistema,
+
+9
+00:00:39.270 --> 00:00:41.370
+em algum negócio, certo?
+
+10
+00:00:43.450 --> 00:00:46.010
+A gente vai falar um pouco aqui, então,
+
+11
+00:00:46.050 --> 00:00:52.090
+sobre controle de acesso e criptografia para tentar mitigar e falar um
+
+12
+00:00:52.090 --> 00:00:57.490
+pouco de melhores práticas aqui de segurança no desenvolvimento de uma aplicação.
+
+13
+00:00:58.810 --> 00:01:01.190
+A regra de ouro de uma...
+
+14
+00:01:01.900 --> 00:01:04.980
+de segurança é o princípio do menor privilégio.
+
+15
+00:01:05.810 --> 00:01:10.910
+A role que a sua aplicação usa para
+
+16
+00:01:10.910 --> 00:01:16.130
+conectar no banco de dados e fazer operações, ela
+
+17
+00:01:17.280 --> 00:01:23.260
+deve ter apenas as permissões estritamente necessárias.
+
+18
+00:01:23.690 --> 00:01:28.030
+Se a aplicação só precisa ler e inserir dados,
+
+19
+00:01:28.310 --> 00:01:31.690
+não tem por que ela ter acesso
+
+20
+00:01:32.430 --> 00:01:35.010
+para deletar uma tabela, certo?
+
+21
+00:01:36.560 --> 00:01:39.280
+Então, a gente
+
+22
+00:01:39.920 --> 00:01:42.740
+tem que sempre estar muito atento a isso.
+
+23
+00:01:43.520 --> 00:01:49.500
+E aí, vocês podem pensar assim, pô, mas conceder permissão em cada tabela nova,
+
+24
+00:01:49.900 --> 00:01:53.780
+nossa, é muito tedioso, é propenso a erros.
+
+25
+00:01:53.800 --> 00:01:55.720
+Imagina, toda vez que você cria uma tabela,
+
+26
+00:01:55.720 --> 00:01:58.760
+você tem que dar os comandos de REVOKE, de GRANT.
+
+27
+00:02:00.780 --> 00:02:03.780
+Isso dá muito trabalho e você pode acabar esquecendo.
+
+28
+00:02:04.060 --> 00:02:09.780
+Uma prática muito mais interessante de ser feita e
+
+29
+00:02:09.780 --> 00:02:15.950
+que elimina alguns desses problemas é usar uma das
+
+30
+00:02:16.680 --> 00:02:21.360
+características do Postgres que é alterar
+
+31
+00:02:21.360 --> 00:02:23.880
+todos os privilégios padrão, então existe
+
+32
+00:02:23.880 --> 00:02:25.200
+um comando que é o ALTER
+
+33
+00:02:25.200 --> 00:02:32.040
+DEFAULT PRIVILEGES e ele define os padrões
+
+34
+00:02:32.680 --> 00:02:38.650
+de privilégios. E aí qualquer tabela futura que for criada no
+
+35
+00:02:38.650 --> 00:02:43.110
+schema já vai ter as permissões necessárias para a role da sua aplicação.
+
+36
+00:02:43.330 --> 00:02:46.050
+Então isso automatiza parte da segurança.
+
+37
+00:02:47.890 --> 00:02:50.470
+Vamos falar aqui de alguns dos comandos que a
+
+38
+00:02:50.470 --> 00:02:52.010
+gente tem então para controle de acesso.
+
+39
+00:02:57.550 --> 00:03:00.690
+Primeiro, para criar usuário, o CREATE USER no...
+
+40
+00:03:02.830 --> 00:03:06.910
+O Postgres, ele é um atalho para o comando de CREATE ROLE,
+
+41
+00:03:07.070 --> 00:03:08.350
+né? Então, a role,
+
+42
+00:03:08.510 --> 00:03:14.240
+ela é um conceito unificado,
+
+43
+00:03:14.300 --> 00:03:18.780
+né? Então, não tem usuário e role, é uma coisa só. Então, isso é importante saber.
+
+44
+00:03:19.400 --> 00:03:23.720
+O CREATE USER é a mesma coisa que o CREATE ROLE, só que tem a opção LOGIN.
+
+45
+00:03:24.360 --> 00:03:29.460
+E o mais importante de role, de vocês pensarem numa role, é que...
+
+46
+00:03:30.190 --> 00:03:35.970
+a sua aplicação não seja um superusuário, porque aí você já está criando...
+
+47
+00:03:35.970 --> 00:03:40.240
+Superusuários, eles podem criar esquemas, bancos de dados,
+
+48
+00:03:40.500 --> 00:03:43.040
+alterar permissões criadas e tal.
+
+49
+00:03:43.560 --> 00:03:46.440
+Então, se você dá esse tipo de acesso à sua aplicação,
+
+50
+00:03:46.500 --> 00:03:50.200
+você está expondo o seu banco a um risco desnecessário.
+
+51
+00:03:50.220 --> 00:03:53.420
+Certo? Então, vamos voltar aqui para os comandos do Grant Revoke.
+
+52
+00:03:54.140 --> 00:03:57.440
+Os comandos principais, assim, de...
+
+53
+00:03:59.360 --> 00:04:03.780
+De controle de acesso, né? Eles são as formas tanto de conceder,
+
+54
+00:04:03.780 --> 00:04:05.240
+que é o grant, e de remover,
+
+55
+00:04:05.300 --> 00:04:07.120
+que é o revoke, né? Então, por exemplo,
+
+56
+00:04:07.180 --> 00:04:11.360
+pra dar permissão de leitura e escrita em uma tabela.
+
+57
+00:04:12.260 --> 00:04:17.260
+Vamos lá, a gente tem uma tabela de pedidos. E aí tem a role usuário, por exemplo.
+
+58
+00:04:17.440 --> 00:04:20.340
+Então você vai dar lá o grant, select, insert, update,
+
+59
+00:04:20.520 --> 00:04:25.580
+on pedidos to usuário. E aí você vai dar permissões de leitura
+
+60
+00:04:27.440 --> 00:04:31.380
+para esse usuário nessa tabela específica, certo?
+
+61
+00:04:32.570 --> 00:04:38.700
+É importante lembrar também que você precisa dar grant, por exemplo,
+
+62
+00:04:38.800 --> 00:04:42.960
+de usage no esquema, de conexão no banco de dados.
+
+63
+00:04:43.240 --> 00:04:45.920
+Então, quando você cria um usuário que não é superuser
+
+64
+00:04:45.920 --> 00:04:49.660
+e levando em consideração o princípio de menor privilégio,
+
+65
+00:04:49.720 --> 00:04:53.660
+você tem que dar esses outros acessos de conexão, de uso do esquema,
+
+66
+00:04:53.700 --> 00:04:59.640
+além de se você precisar de leitura e escrita nas tabelas, tá? Para
+
+67
+00:05:00.500 --> 00:05:06.480
+um nível de segurança um pouco mais granular, se você precisar,
+
+68
+00:05:06.540 --> 00:05:10.200
+o Postgres oferece um outro recurso que é o RLS.
+
+69
+00:05:10.500 --> 00:05:13.960
+O que é o RLS? É o Row Level Security.
+
+70
+00:05:15.430 --> 00:05:20.410
+Então assim, vamos pensar numa aplicação que é multi-tenant.
+
+71
+00:05:20.880 --> 00:05:26.300
+Você tem lá uma tabela e você atende vários clientes nessa mesma tabela.
+
+72
+00:05:26.660 --> 00:05:30.360
+Então você tem o risco, por exemplo, de vazar dados de um cliente para o outro.
+
+73
+00:05:30.440 --> 00:05:32.740
+O que não é muito interessante, né?
+
+74
+00:05:33.300 --> 00:05:40.060
+Com o RLS, você pode criar uma política que ela se traduz mais ou menos assim.
+
+75
+00:05:41.480 --> 00:05:43.840
+O usuário que
+
+76
+00:05:44.440 --> 00:05:46.600
+está fazendo aquela consulta, aquele insert,
+
+77
+00:05:46.680 --> 00:05:52.180
+só pode ver as linhas que contêm o seu próprio tenant ID, por exemplo.
+
+78
+00:05:52.960 --> 00:05:56.960
+Então, essa regra é aplicada no banco, né?
+
+79
+00:05:57.320 --> 00:05:59.920
+E aí você faz um filtro por linha já de acesso.
+
+80
+00:06:00.220 --> 00:06:05.360
+Então você elimina esse risco de vazar informações de um cliente para o outro.
+
+81
+00:06:05.440 --> 00:06:10.180
+Esse é um recurso muito poderoso do Postgres para segurança e que é bem interessante
+
+82
+00:06:10.180 --> 00:06:15.160
+de avaliar o uso dependendo da necessidade da
+
+83
+00:06:15.160 --> 00:06:17.520
+sua aplicação ou das características do seu sistema.
+
+84
+00:06:18.020 --> 00:06:23.960
+Então é legal de lembrar do RLS, que é mais um nível de segurança aqui, tá? Então...
+
+85
+00:06:26.320 --> 00:06:28.340
+Resumindo aqui essa primeira parte,
+
+86
+00:06:28.800 --> 00:06:33.000
+menor privilégio para a gente evitar falhas de segurança,
+
+87
+00:06:33.340 --> 00:06:38.220
+remoção de dados sensíveis sem intenção,
+
+88
+00:06:38.500 --> 00:06:42.500
+então sempre utilizem os comandos de grant e revoke,
+
+89
+00:06:42.680 --> 00:06:46.440
+não utilizem usuários que são superuser nas
+
+90
+00:06:46.440 --> 00:06:51.300
+aplicações e lembrem que existe o alter default privileges.
+
+91
+00:06:52.050 --> 00:06:56.490
+Para mudar os privilégios padrão e todas as tabelas novas que
+
+92
+00:06:56.490 --> 00:06:59.690
+foram criadas já terem o acesso
+
+93
+00:06:59.690 --> 00:07:04.730
+configurado, vamos dizer assim, certo? Então,
+
+94
+00:07:04.730 --> 00:07:10.010
+vamos falar um pouquinho no próximo vídeo aqui, de da parte de
+
+95
+00:07:10.010 --> 00:07:14.290
+criptografia em trânsito e criptografia em repouso, certo? Até o próximo vídeo.
+

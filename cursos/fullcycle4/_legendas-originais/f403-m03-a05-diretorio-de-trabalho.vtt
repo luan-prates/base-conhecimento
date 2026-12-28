@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.580
+Salve, Dés, beleza?
+
+2
+00:00:01.360 --> 00:00:06.480
+O diretório de trabalho é importante para o projeto, pois define onde o projeto será executado.
+
+3
+00:00:07.360 --> 00:00:13.660
+Quando se entra no container via bash ou sh ou qualquer outro terminal,
+
+4
+00:00:14.240 --> 00:00:16.060
+ele abre no diretório de trabalho.
+
+5
+00:00:16.260 --> 00:00:23.440
+Além disso, outras ferramentas reconhecem isso, como o docker desktop, o vs code, outras ids e etc.
+
+6
+00:00:23.980 --> 00:00:27.740
+Não existe um lugar correto para o diretório de trabalho.
+
+7
+00:00:28.280 --> 00:00:30.960
+Você verá que muitas imagens usam
+
+8
+00:00:30.960 --> 00:00:35.960
+barra app ou barra
+
+9
+00:00:35.960 --> 00:00:39.680
+usr barra source, que é um diretório do Linux,
+
+10
+00:00:39.800 --> 00:00:43.800
+que fica com código fonte de libs e outras coisas, ou até mesmo
+
+11
+00:00:43.800 --> 00:00:45.480
+o diretório barra home.
+
+12
+00:00:46.200 --> 00:00:52.320
+O importante é que seja um diretório que o usuário padrão tenha permissão de escrita.
+
+13
+00:00:52.680 --> 00:00:57.060
+Vamos fazer um teste. Uma vez que temos o usuário node na imagem,
+
+14
+00:00:57.780 --> 00:01:03.640
+podemos escolher o diretório barra home barra node como diretório de trabalho,
+
+15
+00:01:03.640 --> 00:01:07.900
+porque o usuário node tem permissão de escrita nesse diretório.
+
+16
+00:01:08.200 --> 00:01:09.860
+Vamos criar a pasta
+
+17
+00:01:09.860 --> 00:01:16.500
+e vamos fazer o diretório de trabalho.
+
+18
+00:01:17.760 --> 00:01:21.300
+Podemos estabelecer diretamente a workdir com
+
+19
+00:01:21.300 --> 00:01:26.880
+A pasta app não existe, mas ela será criada.
+
+20
+00:01:27.600 --> 00:01:29.940
+Vamos fazer um teste no container.
+
+21
+00:01:31.420 --> 00:01:34.060
+Então, mais uma vez, eu vou realizar um build dessa imagem
+
+22
+00:01:34.060 --> 00:01:39.660
+e um docker run com o comando que nós utilizamos anteriormente.
+
+23
+00:01:39.660 --> 00:01:45.240
+Mas aqui eu não preciso desse volume no momento.
+
+24
+00:01:47.280 --> 00:01:54.900
+Então, agora, a pasta que é aberta aqui no bash já aponta para a pasta app.
+
+25
+00:01:54.900 --> 00:01:59.780
+Quando a pasta não existe, ela vai ser criada.
+
+26
+00:02:01.540 --> 00:02:05.560
+Mas o ponto aqui é justamente a quem ela pertence.
+
+27
+00:02:05.700 --> 00:02:09.880
+Então, mais uma vez, vamos rodar o comando ls-la.
+
+28
+00:02:09.880 --> 00:02:19.860
+E olha só, ela está pertencendo aqui ao usuário Node.
+
+29
+00:02:23.400 --> 00:02:24.480
+Por quê?
+
+30
+00:02:31.980 --> 00:02:32.540
+Por quê? Porque esse comando da workdir foi executado depois do usuário node.
+
+31
+00:02:39.440 --> 00:02:40.220
+Eu poderia ter estabelecido a workdir antes? Sim, ela poderia ter ficado aqui em cima.
+
+32
+00:02:45.660 --> 00:02:45.760
+Mas a diferença é que o usuário dono dessa pasta vai ser exatamente outro.
+
+33
+00:02:52.000 --> 00:02:52.440
+Vamos fazer novamente o comando de build, o run novamente, e o ls-la.
+
+34
+00:02:54.380 --> 00:02:55.000
+Olha só quem é o dono dessa pasta.
+
+35
+00:03:00.760 --> 00:03:09.560
+Apesar do usuário node ter permissão de escrita em barra home barra node, mas a pasta pertence ao root e isso poderia trazer problemas para a manipulação dos arquivos.
+
+36
+00:03:10.180 --> 00:03:19.740
+Então cuidado, se você vai fazer algo desse tipo aqui, aí você poderia fazer um run com o mkdir menos,
+
+37
+00:03:19.740 --> 00:03:25.660
+na verdade menos p não precisa, barra on, barra node, barra app, para ele criar a pastinha app.
+
+38
+00:03:27.420 --> 00:03:29.700
+E ainda, eu poderia fazer um chow.
+
+39
+00:03:31.260 --> 00:03:36.560
+Que ficaria dessa forma, não precisaria do "-r", mas para ela pertencer ao usuário node.
+
+40
+00:03:36.640 --> 00:03:37.620
+Mas isso não é necessário.
+
+41
+00:03:38.960 --> 00:03:43.600
+Para que complicar-se, a gente pode simplesmente voltar como estava antes
+
+42
+00:03:43.600 --> 00:03:48.540
+e deixar com que a pasta app pertença ao usuário Node,
+
+43
+00:03:48.680 --> 00:03:50.000
+porque é isso que nós queremos.
+
+44
+00:03:50.140 --> 00:03:54.560
+Nós queremos que essa pasta pertença ao usuário,
+
+45
+00:03:54.660 --> 00:03:56.700
+que a gente não trabalhe com o usuário root,
+
+46
+00:03:56.900 --> 00:03:59.740
+com o mínimo de permissões possíveis.
+
+47
+00:04:00.320 --> 00:04:03.020
+Então, é assim que a gente vai trabalhar daqui para frente.
+
+48
+00:04:03.380 --> 00:04:07.080
+Sempre devemos lembrar que, uma vez estabelecido o workdir,
+
+49
+00:04:07.260 --> 00:04:12.040
+qualquer comando executado, seja o run, copy ou qualquer outra coisa,
+
+50
+00:04:12.660 --> 00:04:16.460
+levará em consideração o contexto da workdir, ou seja,
+
+51
+00:04:17.200 --> 00:04:22.020
+a pasta que está se rodando o comando ou para onde você está copiando,
+
+52
+00:04:22.820 --> 00:04:30.920
+uma vez que você use o ponto como alvo, por exemplo, se eu estiver copiando aqui o dockerfile.dev.
+
+53
+00:04:32.060 --> 00:04:36.920
+Sempre vai copiar para a pasta da workdir.
+
+54
+00:04:37.200 --> 00:04:40.740
+Então aqui eu não precisaria colocar barra home, barra node, barra app.
+
+55
+00:04:41.620 --> 00:04:45.100
+Então se lembre do contexto, uma vez estabelecido a workdir.
+
+56
+00:04:45.660 --> 00:04:49.540
+Maravilha pessoal, então vamos continuar nossa saga, é isso aí e até a próxima.
+

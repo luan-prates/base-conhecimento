@@ -37,3 +37,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 ## Full Cycle — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Full Cycle 4.0 — 1 aulas
+
+**Comece por estas:**
+
+- [Atores como stakeholders e como componentes](../cursos/fullcycle4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a03-atores-como-stakeholders-e-como-componentes.md) — SOLID na prática - Princípios e aplicações em design de software, 04:53, 3 menções

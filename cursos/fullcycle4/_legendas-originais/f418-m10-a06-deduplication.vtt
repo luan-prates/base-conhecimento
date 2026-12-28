@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.700
+Nesta aula nós vamos falar sobre o deduplication, que é a funcionalidade do ReptMQ evitar que mensagens duplicadas sejam publicadas pelos consumidores.
+
+2
+00:00:12.700 --> 00:00:26.740
+Nós já vimos que isso é perfeitamente comum, principalmente quando se ativa o Publish Confirm, se o ReptMQ não consegue enviar a resposta, ou o produtor não consegue enviar a resposta, o produtor vai lá e republica a mensagem.
+
+3
+00:00:27.400 --> 00:00:29.200
+Então, tem mensagens duplicadas.
+
+4
+00:00:29.800 --> 00:00:32.360
+E isso diminui a eficiência do ReptMQ.
+
+5
+00:00:32.560 --> 00:00:36.500
+Então, esse deduplication é evitar essa duplicação.
+
+6
+00:00:36.700 --> 00:00:41.040
+Nós temos algumas formas de fazer isso com ReptMQ,
+
+7
+00:00:41.040 --> 00:00:44.060
+isso depende também do tipo de fila.
+
+8
+00:00:44.420 --> 00:00:48.160
+Nós não temos nada em relação às filas.
+
+9
+00:00:48.160 --> 00:00:50.340
+Vou colocar aqui as filas
+
+10
+00:00:50.340 --> 00:00:56.880
+de duplication.
+
+11
+00:00:59.380 --> 00:01:01.260
+Não temos
+
+12
+00:01:01.260 --> 00:01:12.040
+suporte nativo para Classic, as mirrored classics e Chorus.
+
+13
+00:01:15.780 --> 00:01:18.960
+Mas temos suporte para Stream, o que é legal.
+
+14
+00:01:19.640 --> 00:01:23.280
+Isso é bem interessante, nós vamos conversar disso daqui a pouco.
+
+15
+00:01:23.280 --> 00:01:26.740
+interessante. Nós vamos conversar disso daqui a pouco.
+
+16
+00:01:28.440 --> 00:01:29.360
+Para essas filas aqui,
+
+17
+00:01:33.640 --> 00:01:40.040
+nós podemos utilizar um plugin de terceiro que permite fazer esse trabalho.
+
+18
+00:01:40.040 --> 00:01:44.060
+Inclusive, esse plugin é bem conhecido, é esse que está aqui na tela.
+
+19
+00:01:44.740 --> 00:01:48.920
+Este plugin, ReptMQMessageDeduplication, trabalha de duas formas.
+
+20
+00:01:49.740 --> 00:01:54.560
+Você pode fazer o filtro das mensagens duplicadas em nível de Exchange.
+
+21
+00:01:55.700 --> 00:02:01.300
+A questão é que ele tem a limitação que a Exchange é do tipo Fanout, então não tem opção.
+
+22
+00:02:01.480 --> 00:02:06.620
+Você vai criar Exchange com esse tipo aqui, xMessageDuplication,
+
+23
+00:02:07.960 --> 00:02:14.700
+mas você pode fazer também na fila, aí você passa esse parâmetro aqui nos argumentos.
+
+24
+00:02:15.620 --> 00:02:20.060
+Mas para as filas mirrored e quorum não é suportado,
+
+25
+00:02:20.820 --> 00:02:26.520
+então só podemos usar isso aqui em nível de fila para as filas clássicas convencionais.
+
+26
+00:02:27.420 --> 00:02:36.320
+Tem algumas outras configurações, que é o tanto que ele vai, ele armazena um cache dentro do RabbitMQ
+
+27
+00:02:36.320 --> 00:02:43.360
+para poder tornar esse processamento mais rápido, então esse parâmetro aqui é obrigatório,
+
+28
+00:02:43.360 --> 00:02:47.380
+o xCacheSize é o número de entradas que ele vai guardar no cache,
+
+29
+00:02:48.000 --> 00:02:55.580
+você pode colocar aí, por exemplo, o valor de mil, se ele encher esse mil, as mais velhas vão sendo removidas,
+
+30
+00:02:55.860 --> 00:03:26.400
+que é a política de invalidação do cache. Mas tem também o tempo de vida que pode ser passado, enfim. Para que a gente instale esse plugin, é a mesma coisa lá daquele Na minha tela...
+
+31
+00:03:29.260 --> 00:03:29.920
+Ele não mostra ali, eu estava acostumado a ver o texto.
+
+32
+00:03:32.600 --> 00:03:35.420
+Então, essa última versão aqui, 0.7.1,
+
+33
+00:03:42.200 --> 00:03:46.380
+ela vai ter uma versão para a versão 3.13, uma para 4.0 e uma para 4.1, justamente porque nós estamos tendo mudanças nessas versões.
+
+34
+00:03:46.640 --> 00:03:53.700
+Então você baixa esse zip e aí vai ter dois arquivos de plugin, na verdade, que você tem que colocar.
+
+35
+00:03:53.900 --> 00:03:56.560
+Eu fiz essa configuração para poder mostrar aqui na aplicação.
+
+36
+00:03:57.420 --> 00:04:01.440
+Então tem uma mudança no Docker Compose das boas práticas.
+
+37
+00:04:01.760 --> 00:04:07.420
+Agora o RabbitMQ vai apontar lá para aquela pastinha e tem esse Dockerfile de boas práticas. Agora o Web Team Q vai apontar lá para aquela pastinha e tem esse Dockerfile de boas práticas.
+
+38
+00:04:08.560 --> 00:04:10.500
+Então dentro dele nós vamos copiar
+
+39
+00:04:10.500 --> 00:04:16.220
+os dois arquivos de plugin, um do plugin em si e outro de uma versão
+
+40
+00:04:16.220 --> 00:04:20.160
+aqui do Elixir. Então fica esses dois arquivos
+
+41
+00:04:20.160 --> 00:04:24.260
+aqui, eles são copiados e aí se habilita o plugin
+
+42
+00:04:24.260 --> 00:04:33.020
+como nós já vimos. Vou mostrar todo o conteúdo que eu tenho aqui. Ok. Aqui está um exemplo para que a gente possa
+
+43
+00:04:33.020 --> 00:04:51.740
+testar essa deduplicação. Não sei se essa palavra existe em português, mas evitar essa duplicação. Então, no Publisher, nós vamos nos conectar ao canal, o mesmo exemplo já visto antes, e aí uma Exchange do tipo XMessageDeduplication será criada.
+
+44
+00:04:52.200 --> 00:05:00.580
+Então, no final das contas, essa Exchange aqui é do tipo Fanout, mas lá no painel do ReptMQ vai aparecer exatamente com esse tipo.
+
+45
+00:05:04.080 --> 00:05:07.800
+esse tipo. Aí esse plugin, no momento que você ativa no caso a Exchange, é obrigatório passar o
+
+46
+00:05:07.800 --> 00:05:11.660
+xCacheSize, que é o tamanho de entradas do cache.
+
+47
+00:05:12.120 --> 00:05:15.120
+Coloquei mil, não precisamos de um valor
+
+48
+00:05:15.120 --> 00:05:19.660
+tão absurdo assim que a ideia é que
+
+49
+00:05:19.660 --> 00:05:24.040
+se você está publicando ali uma mensagem que corre o risco de ser duplicada
+
+50
+00:05:24.040 --> 00:05:28.500
+ela corre o risco de ser duplicada, ela corre o risco em um determinado intervalo de tempo,
+
+51
+00:05:28.760 --> 00:05:31.620
+a não ser que seja um contexto bem diferente.
+
+52
+00:05:32.140 --> 00:05:35.280
+Então, ela já está criada aqui, aí tem a fila,
+
+53
+00:05:36.880 --> 00:05:41.220
+teste, e o bind, como é fanout, não tem nenhuma routing key.
+
+54
+00:05:41.720 --> 00:05:43.880
+Então, para cada publicação de mensagem,
+
+55
+00:05:44.520 --> 00:05:47.840
+nós publicamos na exchange, não tem routing key nenhuma
+
+56
+00:05:47.840 --> 00:05:52.420
+então aqui estou passando o message ID
+
+57
+00:05:52.420 --> 00:05:55.600
+apenas por formalidade, porque
+
+58
+00:05:55.600 --> 00:06:00.060
+nós vamos continuar com a idpotência como uma
+
+59
+00:06:00.060 --> 00:06:04.120
+garantia segura que não vai
+
+60
+00:06:04.120 --> 00:06:26.960
+ser processado mensagem duplicada, mas o plugin não considera esse message ID. Na verdade, ele vai considerar um ID aleatório qualquer, porque se a gente acaba publicando
+
+61
+00:06:26.960 --> 00:06:32.040
+25 mensagens com esse ID, ele vai ter que ter apenas uma mensagem lá.
+
+62
+00:06:32.040 --> 00:06:34.100
+E aí para ele não
+
+63
+00:06:34.100 --> 00:06:36.640
+mandar tudo de uma vez,
+
+64
+00:06:36.640 --> 00:06:41.220
+acrescentei um sleep, mas isso aqui nem era necessário. É um exemplo categórico
+
+65
+00:06:41.220 --> 00:06:44.380
+do que a gente tinha feito.
+
+66
+00:06:44.380 --> 00:06:47.800
+Vamos aqui para o ReptMQ.
+
+67
+00:06:49.800 --> 00:06:53.560
+Então não tem nenhuma fila no momento, então vamos lá.
+
+68
+00:06:57.040 --> 00:07:00.420
+Então tem um exemplo, até não mostrei a pasta, que ela está na pasta
+
+69
+00:07:00.420 --> 00:07:04.700
+da Duplication Publisher, então ele publicou as mensagens.
+
+70
+00:07:06.260 --> 00:07:11.520
+Então olha só, eu tenho aqui apenas uma mensagem, vamos fazer aqui o getMessage dela, e tem lá o header,
+
+71
+00:07:11.520 --> 00:07:20.180
+que é óbvio que o id da mensagem vai ser crescente de 1 para cima, pela lógica que
+
+72
+00:07:20.180 --> 00:07:25.600
+a gente estava utilizando anteriormente nas outras aulas. Mas o que importa é exatamente esse header.
+
+73
+00:07:26.180 --> 00:07:27.660
+Então ele vai fazer análise.
+
+74
+00:07:27.780 --> 00:07:30.800
+Tem outros detalhes também que podem ser acrescentados,
+
+75
+00:07:32.400 --> 00:07:36.700
+mas se você for usar um plugin desse tipo aqui,
+
+76
+00:07:37.500 --> 00:07:40.520
+tem essa restrição do fanout que às vezes não é possível.
+
+77
+00:07:41.100 --> 00:07:44.560
+Então a questão é que com a fila mirrored e a quorum,
+
+78
+00:07:44.560 --> 00:07:49.100
+nós não temos ainda nada nativo do ReptMq como eu havia explicado.
+
+79
+00:07:49.820 --> 00:07:56.220
+Agora, para os streams, felizmente nós temos, não tem que fazer nenhuma configuração nova.
+
+80
+00:07:56.980 --> 00:08:10.560
+Então, pegando aqui o caso de algum exemplo que nós temos, pegando aqui um producer. Reptmq faz o controle a partir de duas informações.
+
+81
+00:08:10.560 --> 00:08:25.440
+A partir do producer name, não é obrigado, mas se você quiser fazer a deduplicação PublishingID.
+
+82
+00:08:28.940 --> 00:08:29.420
+Ele é diferente do MessageID.
+
+83
+00:08:29.920 --> 00:08:30.700
+Por quê?
+
+84
+00:08:34.980 --> 00:08:40.460
+Esse PublishingID é um número inteiro que vai indexar a mensagem publicada.
+
+85
+00:08:42.160 --> 00:08:50.160
+Então, ele ideia é que você passe ele incrementado a cada mensagem.
+
+86
+00:08:50.260 --> 00:08:52.340
+Você pode fazer um controle local para isso.
+
+87
+00:08:53.100 --> 00:08:58.880
+Então, vamos supor que o seu producer name seja producer test.
+
+88
+00:08:59.880 --> 00:09:02.300
+Aí você está publicando a primeira mensagem.
+
+89
+00:09:03.980 --> 00:09:07.700
+Publishing ID vai ser igual a 1,
+
+90
+00:09:07.700 --> 00:09:18.300
+e você pode passar um message ID com o seu controle, que vai ser usado na parte do consumidor para a idpotência.
+
+91
+00:09:18.460 --> 00:09:23.680
+Então aqui pode ser um UID, um hash, etc, etc, etc.
+
+92
+00:09:23.680 --> 00:09:24.820
+um hash, etc, etc, etc.
+
+93
+00:09:27.040 --> 00:09:27.980
+Então, aqui no producer,
+
+94
+00:09:32.040 --> 00:09:35.380
+depois de stream, nós podemos passar aqui o name, por exemplo, producer test.
+
+95
+00:09:36.440 --> 00:09:39.340
+Eu vou deixar esse exemplo da forma que ele estava,
+
+96
+00:09:40.100 --> 00:09:43.560
+mas eu vou colocar aqui esses comentários que não vai afetar
+
+97
+00:09:43.560 --> 00:09:52.900
+depois quando vocês quiserem apenas para reduplicação de mensagens.
+
+98
+00:09:53.180 --> 00:09:53.900
+Pronto.
+
+99
+00:09:54.660 --> 00:10:06.560
+Aí aqui na definição da mensagem, nós podemos definir profits com o message id
+
+100
+00:10:06.560 --> 00:10:09.200
+aí você passa aqui o valor
+
+101
+00:10:09.200 --> 00:10:09.980
+que você quiser
+
+102
+00:10:09.980 --> 00:10:11.900
+aí
+
+103
+00:10:11.900 --> 00:10:19.300
+volto aqui com o message builder para poder terminar
+
+104
+00:10:19.300 --> 00:10:20.300
+o restante
+
+105
+00:10:20.300 --> 00:10:23.260
+mas posso passar aqui
+
+106
+00:10:23.260 --> 00:10:24.700
+o publishing id
+
+107
+00:10:24.700 --> 00:10:28.340
+igual a 1, então todas essas informações aqui,
+
+108
+00:10:28.340 --> 00:10:38.280
+exceto o próprio builder, vou colocar as duas informações, na verdade aqui não, né? Aqui não é
+
+109
+00:10:38.280 --> 00:11:05.280
+para deduplicação, então essa aqui é para deduplicação. Então você pode fazer o seu controle e é ótimo isso, porque os streams já são rápidos e vai ser mais eficiente ainda, evitando que você republique, porque o comportamento padrão quando se faz aqui um send é de você já receber aquela confirmação, não tem aquela mesma arquitetura que nós já vimos
+
+110
+00:11:05.280 --> 00:11:09.840
+de um canal de confirmação, porque nem canal existe, mas nós recebemos de fato
+
+111
+00:11:09.840 --> 00:11:14.080
+a confirmação se a mensagem é publicada
+
+112
+00:11:14.080 --> 00:11:15.620
+nos streams.
+
+113
+00:11:15.620 --> 00:11:20.200
+Então aqui nós cercamos essa parte e esse controle é muito importante
+
+114
+00:11:20.200 --> 00:11:23.500
+para que a gente use o Raptime Queue ainda com mais eficiência.
+

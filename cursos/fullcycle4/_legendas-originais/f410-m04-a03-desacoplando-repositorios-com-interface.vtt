@@ -1,0 +1,319 @@
+WEBVTT
+
+NOTE Transcrição da plataforma (Mostrar Transcrição); o player não oferece legenda desta aula.
+
+00:00:00.000 --> 00:00:02.780
+bom pessoal, seguinte
+
+00:00:02.780 --> 00:00:05.480
+a gente conseguiu botar esse cara aqui pra rodar
+
+00:00:05.480 --> 00:00:06.980
+mas
+
+00:00:06.980 --> 00:00:09.360
+novamente, lembra a ideia do
+
+00:00:09.360 --> 00:00:11.260
+do TDD, a gente faz
+
+00:00:11.260 --> 00:00:13.220
+refator, a gente já mexeu um pouco
+
+00:00:13.220 --> 00:00:15.200
+mas está muito claro que nós temos
+
+00:00:15.200 --> 00:00:16.640
+um problema gigante
+
+00:00:16.640 --> 00:00:18.680
+de acoplamento aqui dentro
+
+00:00:18.680 --> 00:00:21.280
+porque nesse momento nosso user service
+
+00:00:21.280 --> 00:00:23.220
+ele só funciona com esse
+
+00:00:23.220 --> 00:00:28.360
+fake user repository, se eu quiser trocar essa classe para um banco de dados ou qualquer coisa,
+
+00:00:28.440 --> 00:00:31.720
+eu vou ter um problema gigante aqui nesse nosso caso.
+
+00:00:32.300 --> 00:00:38.640
+Então, por conta disso, o que nós podemos fazer aqui nesse nosso caso?
+
+00:00:39.060 --> 00:00:45.560
+Eu acredito que o que fica o mais simples possível nesse nosso caso é o que?
+
+00:00:45.920 --> 00:00:47.260
+Nós podemos
+
+00:00:47.260 --> 00:00:48.880
+criar
+
+00:00:48.880 --> 00:00:52.300
+uma abstração,
+
+00:00:52.580 --> 00:00:53.940
+ou seja, uma
+
+00:00:53.940 --> 00:00:56.060
+classe específica
+
+00:00:56.740 --> 00:00:58.340
+do nosso
+
+00:00:58.340 --> 00:00:59.780
+repositório,
+
+00:01:00.220 --> 00:01:01.660
+ou seja, uma interface
+
+00:01:01.660 --> 00:01:04.160
+desse nosso repositório
+
+00:01:04.160 --> 00:01:08.500
+de usuário que vai nos ajudar a definir esses contratos.
+
+00:01:08.880 --> 00:01:10.380
+Então, aqui dentro do meu domínio,
+
+00:01:10.780 --> 00:01:14.620
+como a minha entidade está sendo criada aqui dentro
+
+00:01:14.620 --> 00:01:18.440
+e a minha entidade que sabe o que tem no meu usuário,
+
+00:01:18.840 --> 00:01:23.880
+aqui eu vou determinar nela o que a gente vai poder fazer.
+
+00:01:24.040 --> 00:01:26.420
+Eu vou criar uma pasta aqui chamada repositories,
+
+00:01:26.920 --> 00:01:27.980
+só pra gente saber aqui
+
+00:01:27.980 --> 00:01:29.980
+que tem os nossos contratos dos
+
+00:01:29.980 --> 00:01:31.460
+nossos repositórios, tá?
+
+00:01:32.200 --> 00:01:34.040
+Repositories. E aqui dentro
+
+00:01:34.040 --> 00:01:35.960
+desse cara, eu vou
+
+00:01:35.960 --> 00:01:38.000
+criar o meu user
+
+00:01:38.000 --> 00:01:39.120
+repository
+
+00:01:39.120 --> 00:01:41.280
+.ts
+
+00:01:41.280 --> 00:01:43.360
+e esse meu user repository,
+
+00:01:43.780 --> 00:01:45.180
+ele, basicamente
+
+00:01:45.180 --> 00:01:46.540
+ele vai implementar
+
+00:01:46.540 --> 00:01:49.140
+esses métodos que a gente estava
+
+00:01:49.140 --> 00:01:51.560
+tendo aqui, que é o find e o save
+
+00:01:51.560 --> 00:01:52.800
+no final das contas
+
+00:01:52.800 --> 00:01:54.820
+então eu vou fazer o seguinte, olha só
+
+00:01:54.820 --> 00:01:57.060
+export interface
+
+00:01:57.060 --> 00:01:58.900
+userRepository
+
+00:01:58.900 --> 00:02:01.520
+e aqui eu vou ter
+
+00:02:01.520 --> 00:02:03.380
+um método save que recebe
+
+00:02:03.380 --> 00:02:06.640
+um user do tipo user,
+
+00:02:07.180 --> 00:02:10.620
+e ele vai retornar uma promise do quê?
+
+00:02:10.960 --> 00:02:15.360
+Uma promise de user ou null aqui para mim.
+
+00:02:18.840 --> 00:02:26.000
+E ele vai ter um find by id que recebe uma string e um promise e um null aqui pra mim.
+
+00:02:26.840 --> 00:02:28.180
+Beleza? Então, na realidade,
+
+00:02:28.700 --> 00:02:30.280
+tô errado, né? Aqui é void mesmo.
+
+00:02:31.380 --> 00:02:32.620
+Porque eu só tô salvando.
+
+00:02:33.440 --> 00:02:34.040
+Beleza? Então,
+
+00:02:34.160 --> 00:02:36.120
+aqui eu tenho já agora
+
+00:02:36.120 --> 00:02:37.760
+uma definição do que é um repositório.
+
+00:02:38.240 --> 00:02:40.080
+Então, o que significa? Que no meu
+
+00:02:40.080 --> 00:02:42.440
+user service aqui, eu não preciso
+
+00:02:42.440 --> 00:02:43.940
+mais passar um fake repository.
+
+00:02:43.940 --> 00:02:49.420
+Eu posso passar aqui um em um user service aqui, eu não preciso mais passar um fake repository. Eu posso passar aqui um user repository aqui agora.
+
+00:02:50.640 --> 00:02:50.760
+Tá?
+
+00:02:51.820 --> 00:02:53.980
+Vou tirar o meu fake repository daqui.
+
+00:02:54.740 --> 00:02:56.940
+E a minha aplicação está funcionando da mesma forma.
+
+00:02:57.200 --> 00:02:57.700
+Por quê?
+
+00:02:58.100 --> 00:03:01.000
+Porque simplesmente esse cara que eu estou passando aqui,
+
+00:03:01.400 --> 00:03:05.800
+ele pode ser qualquer tipo de repositório.
+
+00:03:05.980 --> 00:03:08.680
+Pode ser um repositório que realmente eu estou acessando o banco,
+
+00:03:08.840 --> 00:03:11.880
+pode ser um repositório fake, pode ser o que for nesse momento.
+
+00:03:12.220 --> 00:03:14.820
+Mas agora eu não tenho mais esse tipo de problema,
+
+00:03:15.160 --> 00:03:18.380
+porque esse acoplamento, para mim, agora, ele não existe mais,
+
+00:03:18.620 --> 00:03:21.640
+porque eu realmente estou conseguindo trabalhar aqui com uma classe.
+
+00:03:21.980 --> 00:03:24.840
+Então, quando eu chego aqui nos meus testes, tá?
+
+00:03:24.840 --> 00:03:25.800
+Não vai mudar
+
+00:03:25.800 --> 00:03:27.960
+absolutamente nada, mas eu
+
+00:03:27.960 --> 00:03:30.420
+sei que quando eu passo o meu fake repository
+
+00:03:30.420 --> 00:03:32.400
+aqui, o meu fake repository
+
+00:03:32.400 --> 00:03:33.800
+ele tem que fazer o quê?
+
+00:03:34.220 --> 00:03:36.000
+Ele tem que implementar
+
+00:03:36.000 --> 00:03:38.120
+aquele meu
+
+00:03:38.120 --> 00:03:39.920
+user repository, para ele poder
+
+00:03:39.920 --> 00:03:41.880
+funcionar aqui. Ele
+
+00:03:41.880 --> 00:03:44.020
+implementando esse cara, eu estou
+
+00:03:44.020 --> 00:03:46.260
+feliz, porque eu sei que o TypeScript
+
+00:03:46.260 --> 00:03:47.980
+ele vai me deixar, tá?
+
+00:03:48.200 --> 00:03:50.180
+Então é basicamente isso que a gente
+
+00:03:50.180 --> 00:03:51.680
+tá fazendo, e agora
+
+00:03:51.680 --> 00:03:54.040
+eu não tenho problema nenhum pra continuar
+
+00:03:54.040 --> 00:03:55.680
+agora aqui os meus testes.
+
+00:03:55.960 --> 00:03:58.140
+No próximo vídeo, o que que a gente vai fazer?
+
+00:03:58.700 --> 00:03:59.380
+Nós vamos
+
+00:03:59.380 --> 00:04:00.660
+simplesmente
+
+00:04:00.660 --> 00:04:06.200
+fazer um pra gente poder salvar,
+
+00:04:06.400 --> 00:04:10.300
+criar um novo usuário ali no nosso repositório,
+
+00:04:10.380 --> 00:04:12.340
+ou seja, em algum lugar da nossa aplicação.
+
+00:04:12.800 --> 00:04:13.780
+Nesse nosso caso aqui,
+
+00:04:13.860 --> 00:04:16.320
+a gente simplesmente está falando de um repositório fake.
+
+00:04:16.320 --> 00:04:17.920
+Mas, novamente, entenda,
+
+00:04:18.560 --> 00:04:21.380
+o que eu estou querendo testar aqui não é a persistência.
+
+00:04:21.560 --> 00:04:24.560
+O que eu estou testando aqui no final é essa linha aqui.
+
+00:04:25.560 --> 00:04:27.640
+Isso aqui é o mais importante de tudo, galera.
+
+00:04:27.940 --> 00:04:28.280
+Beleza?
+
+00:04:28.520 --> 00:04:30.000
+Então,
+

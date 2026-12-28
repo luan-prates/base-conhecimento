@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.740 --> 00:00:30.250
+Nesta aula, nós vamos falar sobre a escolha da imagem base para nossa imagem de produção. Tudo começa por aí. Independente do que você esteja construindo, se é uma aplicação Golang, Python, Java, Ruby, Node.js, .NET, você vai escolher uma imagem base para sua imagem de produção. E isso afeta completamente o tamanho dela, as ferramentas compatíveis para que você possa montar a sua aplicação,
+
+2
+00:00:30.710 --> 00:00:48.380
+Porque se você está escolhendo uma imagem de 30MB ou 100MB, então a sua imagem final já vai ter isso Também vai afetar a compatibilidade com ferramentas de compiladores e outras coisas Porque dependendo da distribuição do Linux, focando mais no caso do Linux
+
+3
+00:00:49.000 --> 00:01:13.070
+Algumas distribuições trabalham com outras versões de compiladores ou com outras ferramentas que talvez não sejam compatíveis com a sua stack. Então, é necessário olhar uma série de questões para que a gente escolha uma boa imagem base. Eu coloquei aqui um documento chamado de imagebase.markdown
+
+4
+00:01:13.990 --> 00:01:36.150
+que é o detalhado do que eu vou passar aqui exatamente nessa aula mas eu coloquei aqui alguns tipos de imagens base que nós podemos utilizar imagens alpine, debian, gstraless e scratch existem outros tipos mas aqui estão os tipos principais
+
+5
+00:01:36.150 --> 00:02:03.150
+Nós usamos durante o curso algumas vezes aqui o Alpine. O Alpine é um Linux que você pode até colocar na sua máquina se você quiser. É um Linux que é muito enxuto e no caso de imagens puras, a gente tá falando aqui de que só não vem nada, nenhuma linguagem de programação, só vem a imagem mesmo. Ela tem ali por volta, até coloquei aqui de 5 MB porque tem algumas variações, mas você vai encontrar imagens de 3 MB de tamanho.
+
+6
+00:02:04.030 --> 00:02:28.550
+é um Linux muito pequeno mesmo então ele pode ser uma boa escolha para a sua imagem base mas aqui fica o asterisco em relação justamente ao libc que é usado aqui em Debian e às vezes isso acontece muito com Python dependendo do tipo da sua aplicação Alpine não vai funcionar
+
+7
+00:02:28.970 --> 00:02:45.490
+porque você depende do libc que tem alguma dependência na sua aplicação Python então tem que ser algum derivado de um Debian devido que o Alpine vai acabar utilizando o muscle como substituto do
+
+8
+00:02:47.210 --> 00:03:10.230
+libc que é muito mais leve também ele tem outras versões dos executáveis também que são mais enxutas, talvez você possa ter alguma questão. Até aqui no exemplo que nós vamos ver depois, isso tinha sido criado pelo docker init, estamos utilizando uma versão base do node com alpine
+
+9
+00:03:12.960 --> 00:03:40.870
+Só essa imagem aqui, ela por volta de 129 MB, eu acho algo assim. A maioria do armazenamento é por conta do próprio Node. Mesmo que às vezes você tenha um Alpine, ajuda a reduzir, mas a sua stack também ocupa muita coisa aí não tem o que fazer. A título de curiosidade, o Alpine utiliza o BizBox
+
+10
+00:03:42.930 --> 00:04:02.320
+Ele incorpora, na verdade, os utilitários que tem essa distribuição do Linux para ser bem enxuto, mas ele pode ser uma opção interessante. Por exemplo, a FullCycle, na aplicação que vocês estão vendo agora, esse curso, nós utilizamos a aplicação PHP com Alpine.
+
+11
+00:04:03.010 --> 00:04:25.610
+que reduz bastante o tamanho da imagem. Então ele pode ser uma opção bem enxuta ali quando você quer ter certa redução mas com um balanceamento que você vai ter ainda ferramentas como o sh, como o bash se for necessário ou instalar determinadas coisas que você necessita. Também nós temos muitas imagens derivadas do Debian
+
+12
+00:04:25.960 --> 00:04:54.200
+E o Debian versiona através de nomes como Bullseye, Bookworm, enfim, você tem o Bullseye como a versão 11 e o Bookworm como o 12. Então quando você vê alguma imagem que é, por exemplo, sei lá, Node23-0-Bookworm, então a gente sabe que ela é uma derivada do Debian versão 12.
+
+13
+00:04:54.200 --> 00:05:22.750
+mas ela está vindo ali com a distribuição completa do Debian que, se eu não me engano, acaba sendo em torno, por padrão, só o Debian tem em torno ali de uns 50 MB. Tem algumas versões que variam ali de 20, 30, 40. Enfim, é nessa faixa aí de 20 a 50. Então, nós temos mais ferramentas, mais executáveis, mais coisas que já vêm ali
+
+14
+00:05:22.750 --> 00:05:50.270
+dentro da própria imagem. Às vezes pode ser conveniente já para a sua aplicação. É o ponto. Às vezes um pouquinho mais de tamanho também pode não ter problema. Existe também uma variação do Debian Full. Que aí vem 124 MB, você encontra isso lá no Docker Hub. Mas tem o Slim.
+
+15
+00:05:51.550 --> 00:05:58.340
+que eu já usei aqui durante o curso, por exemplo, aquele node 2300-slim
+
+16
+00:06:00.720 --> 00:06:29.930
+Esse debian aqui default, porém minificado. Eu até coloquei aqui dois links, que nós conseguimos ver o que ele vai acabar excluindo. Tem muita coisa dentro da imagem como documentação, arquivos de markdown, muitas coisas necessárias. Então, nesse documento aqui, esse...
+
+17
+00:06:32.730 --> 00:06:51.090
+Essa configuração vai ser aplicada para que ele faça as exclusões. Eu coloquei até o que vai ser incluso e o que não vai ser incluso. Então, se você precisa de algo que é mais compatível, por exemplo, para Python, quando você precisa do GCC
+
+18
+00:06:51.460 --> 00:07:20.270
+para poder ter o compilador ali do C por conta de alguma dependência, você pode usar um slim que vai suportar já o alpine, aí você vai ter que mudar a sua dependência. Então o slim pode ser uma boa pedida para que você já tenha uma imagem pequena, mas não tão pequena assim, balanceada já normalmente com a sua stack que vem ali. Mas aí nós podemos começar a ser agressivos também.
+
+19
+00:07:20.760 --> 00:07:30.780
+Existem as imagens distrollers que são imagens mantidas pelo Google, nós podemos acessá-las exatamente aqui nesse endereço
+
+20
+00:07:32.010 --> 00:07:56.920
+repositório do google nós temos imagens algumas é baseadas aqui acho que são todas baseadas em debian mas a ideia é que não tenha nada a não ser o essencial do essencial olhando por exemplo o caso do node
+
+21
+00:07:57.710 --> 00:08:08.010
+Vem só o Node, nem o NPM, o NPX não vem. Vem só mesmo o Node. É pra você poder só executar o seu script em JavaScript.
+
+22
+00:08:08.310 --> 00:08:28.880
+não há imagem para você poder fazer a instalação você vai ter que usar o multistage para poder preparar e copiar para imagem final então nós temos aqui algumas variações já vem com o usuário no root que já traz mais segurança para imagem tem a versão aqui de debug que aí vem nem sh tem nessas imagens tá não tem nem como você entrar no shell
+
+23
+00:08:28.880 --> 00:08:53.970
+ali para poder fazer alguma coisa. Por exemplo, se eu escolho aqui uma non-root. Então, pode ser uma opção interessante para ter uma redução maior, mas mesmo assim, o caso do Node, só a executável dele em si, sem nenhuma dependência, é por volta ali de 100 megas, tá? Então, você pode usar aqui, até voltar às opções que existem, tem para Node, Java, Python.
+
+24
+00:08:55.710 --> 00:09:07.760
+Tem até uma versão básica se você quer agregar alguma coisa. Essas imagens são mais enxutas ainda. Mas tem situações em que nós estamos construindo um programa
+
+25
+00:09:08.440 --> 00:09:36.110
+que ele vai ser compilado e eu só tenho que distribuir o executável dele. Eu poderia disponibilizá-lo no Debian Slim ou até no Alpine, sim, o tamanho seria bem reduzido, mas ainda vai ter toda aquela carga ali da distribuição, dependências e um monte de outras coisas. Então, temos a menor imagem do mundo, que é a Scratch, que está disponível aqui no Docker Hub, tá?
+
+26
+00:09:36.280 --> 00:09:57.980
+Essa aqui. Inclusive a hello world do doc é baseada nela. Se eu fizer até um dive scratch, eu até fiz uma compilação, porque se eu usar aqui diretamente, a gente não consegue nem fazer o pull diretamente dela, só usar como base. Ele vai falar que o nome é reservado, então eu fiz aqui a compilação
+
+27
+00:10:00.760 --> 00:10:14.050
+nem vai conseguir abrir porque não tem camadas ela é zero só para você poder colocar por exemplo o compilado ali do seu Rust se você mais mais
+
+28
+00:10:15.430 --> 00:10:44.770
+do Golang. Então você copia esses binários, só tem o binário lá para poder executar e pronto. É assim que o Hello World funciona. Aí sim você vai ter uma grande economia, porque não tem nada lá dentro. Nem como fazer debug também. Então, aqui eu coloquei algumas comparações, porque a gente tem que entender o trade-off da escolha. Porque o Alpine é pequeno, tem algumas
+
+29
+00:10:46.040 --> 00:10:59.950
+ferramentas ainda que permitem que eu faça debug, entre no container e faça algumas coisas, mas às vezes a compatibilidade pode não ser legal. Então, ela é muito boa para você poder criar os seus microserviços, ferramentas de CI e CD.
+
+30
+00:11:00.060 --> 00:11:25.160
+Agora, se você quer mais compatibilidade, um pouco mais de tamanho, vamos até colocar aqui, isso aqui estava errado, 80 em média. Vamos colocar 50 em média. Então, eu tenho menos tamanho, mais compatibilidade e mais ferramentas embutidas, que pode ser conveniente para o que você vai fazer. Às vezes você precisa de tudo, pode ter
+
+31
+00:11:25.160 --> 00:11:51.790
+uma aplicação mais rara, aí você pode usar o Debian como um todo. Já se você quer algo crítico, com muita economia, e aí a gente está falando aqui no caso do Distros, não focado para Golang, para Rust, para essas situações que tem o Java, o Golang, você vai ter que ter a sua stack instalada ali para poder rodar. Então, a Distros pode ser uma opção.
+
+32
+00:11:53.760 --> 00:12:20.030
+ou scratch para o caso dos executáveis. Agora, o alpine aqui no caso, tá? A gente tem que sempre lembrar que esses cinco megas é a distribuição sem nada. Quando você agregar a sua linguagem de programação, vai acabar tendo muito mais do que isso. Eu queria mostrar aqui no terminal exatamente a diferença entre
+
+33
+00:12:22.160 --> 00:12:47.170
+as imagens que eu acabei construindo aqui. Deixa eu colocar um Graphical Test, vai ficar bem melhor. Pegando uma imagem Alpine do Node, com aquela aplicação que nós estávamos utilizando, a gente já tinha visto que era 169 MB. Quando eu vou para o Debian Slim, olha só para quanto que vai, porque tem muito mais coisa. É a mesma aplicação, 234 MB.
+
+34
+00:12:49.080 --> 00:13:04.620
+Se eu vou para o distro.js, é 129, mas 129 sem é só do node, como eu tinha falado. E scratch aqui no caso não daria para usar, né? Porque eu teria que colocar o node.js no final das contas, acabaria caindo aqui no distro.js.
+
+35
+00:13:06.370 --> 00:13:33.880
+O Scratch seria para um executável de um Golang ou algo assim. Como ela tem 0 bytes, ela vai ter o tamanho do executável que você colocou. Então, a gente tem aqui, por exemplo, o caso do Alpine. Ela era aquele mesmo exemplo que eu tinha passado anteriormente, que nós já tínhamos trabalhado. Aí a diferença, se eu fosse usar essa imagem em base, é que no começo eu usaria esse RAM para poder usar o APK e instalar coisas que eu necessitasse.
+
+36
+00:13:34.960 --> 00:14:04.910
+Pro caso de um Debian, Slim, aqui eu coloquei Slim no traço E aí, pro RAM eu uso o apt Aí faço o apt update, depois o install, coloco todas as minhas ferramentas necessárias Daqui pra baixo não muda exatamente nada Então o comando do CI, Malt é a mesma coisa Agora, veja pro Distroless Eu vou ter que ter duas etapas Uma pra montar a imagem final, que tá usando exatamente, eu tô usando o non-root
+
+37
+00:14:06.430 --> 00:14:32.180
+Mas eu usei aqui um Alpine, que é um pouco menor, como Builder, justamente para ter o processo de gerar a NodeModules, ou até fazer o processamento de alguma outra coisa que fosse necessária. Então, aqui nós temos o copy do Builder. E aqui é bom colocar esse xau para os arquivos pertencerem justamente ao non-root.
+
+38
+00:14:33.460 --> 00:15:01.170
+Estou copiando a NodeModules para o meu diretório corrente. Copio o restante dos arquivos da aplicação. Exponho a porta 3000 apenas por conveniência. E aqui tá vendo que o command nem é Node, porque de forma geral seria assim. Essa imagem distros quer tanto te privar de coisas que você possa fazer aqui no command, que ela vai ter exatamente assim.
+
+39
+00:15:01.390 --> 00:15:30.100
+entry point barra node.js node então você só vai poder acrescentar algo que depois tem nem como fazer debug nessa versão aqui não então seria com o multistage então aquele 129 está contabilizando somente essa parte aqui inclusive eu já tenho o comando aqui do dive vamos dar uma olhada
+
+40
+00:15:33.490 --> 00:16:02.940
+aqui, vou chegar até o final, tá vendo que ele até o dive não consegue pegar algumas coisas que tem ele vai ter aqui o node.js bin node, na verdade eu tinha esquecido do bin mas olha só, a pasta bin não tem nada, ele removeu tudo na verdade o node tá dando 129 até mais do que eu tinha estimado aqui dentro de o sr apenas 19 megas também
+
+41
+00:16:06.770 --> 00:16:32.380
+Enfim... Eu vou até fazer aqui com esse build da distro. Vamos colocar aqui test, acho que eu tenho um comando aqui. Eu vou passar o "--nocache", para a gente poder ver exatamente o que está acontecendo. Então, vou fazer aqui um cdsrc.base.image.
+
+42
+00:16:35.120 --> 00:16:45.490
+sem cache nenhum ele vai executar aquelas linhas exatamente que o Orkdi vai
+
+43
+00:16:47.280 --> 00:17:14.060
+fazer o cache, mas ele vai executar as linhas novamente. Então, eu tenho dois stages. O builder que vai acontecendo, ele tem que acontecer antes, justamente porque a imagem final depende dele. O Docker analisa essa questão. Então, aqui nós usaríamos o cache e aqui é somente o copy das dependências. E, obviamente, aqui vai ser analisado se essa origem aqui não tiver mudado nada.
+
+44
+00:17:15.890 --> 00:17:41.080
+vai usar o cache aqui também, mas esse cópia aqui é o de menos, não vai ser o que vai onerar, vai ser a maior parte aqui. Inclusive até dá pra gente poder rodar essa aplicação. Eu coloquei o index.js aqui com o expresso pra que a gente possa testar, pra ver que tá funcionando. Ó, imagem distros. Funcionando aqui na porta 3.000, coloquei localhost.
+
+45
+00:17:42.940 --> 00:18:12.250
+portanto a escolha dessa imagem em base vai nessas necessidades você quer priorizar muito o tamanho porque é até um detalhe que eu não falei pode ser que você tenha que às vezes pegar esse distro dá para remover mais coisas ainda se for necessário porque o ambiente que você vai rodar ali é muito limitado também então o tamanho da imagem pode ter influência você tem cenários aí que eu tenho limitação ali que tem que ser
+
+46
+00:18:12.250 --> 00:18:38.620
+até tantos megas quando o container está rodando, porque você tem o armazenamento da imagem, ele vai ser montado, tudo isso vai impactar também no tamanho ali do container. Então você tem que ter uma imagem muito pequena. Às vezes você pode partir do scratch, fazer várias otimizações, aí vai do seu conhecimento de como montar a sua stack ali com
+
+47
+00:18:38.620 --> 00:19:08.610
+o mínimo do mínimo do mínimo para que você tenha essa imagem mais otimizada. Mas quanto menor aquela história, menor custo, mais rápido você vai conseguir fazer o deploy, mais rápido essa imagem vai ser puxada para o seu servidor, vai ter menos latência, menos cobrança também dessa transferência, que muitas vezes ela pode ser alta dado o volume de imagens que você tem sendo transacionada entre o seu registry e entre o seu servidor de produção.
+
+48
+00:19:08.610 --> 00:19:08.750
+Legendas pela comunidade Amara.org
+

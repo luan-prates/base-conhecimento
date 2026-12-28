@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.770 --> 00:00:30.170
+Nesta aula, nós vamos criar a primeira parte da integração contínua com GitHub Actions. Para realizar isso, é necessário criar as pastas .github e workflows na raiz do projeto. Dentro da pasta workflows, se cria any emails que vão corresponder aos fluxos de trabalho, como esse que está aqui, que é o ci.email.
+
+2
+00:00:31.220 --> 00:00:48.020
+Podemos criar quantos IEMs forem necessários, inclusive dá até para fazer execução de tempos em tempos, e você pode fazer qualquer coisa. Qualquer coisa relacionada a esse repositório, pode fazer chamadas externas para poder avaliar qualquer coisa que seja.
+
+3
+00:00:48.770 --> 00:01:10.470
+Vamos ver a definição desse IML que corresponde à integração contínua. Nós já temos a definição de várias coisas nesse arquivo. Primeiro, o nome dele, que é o nome que vai aparecer, que serve como uma identificação. E na parte do on, é definido quando esse fluxo vai ser disparado.
+
+4
+00:01:13.220 --> 00:01:33.550
+Ele vai ser disparado quando acontecer um push para a branch main, é possível definir mais branches. E quando tiver novas tags, que as tags sejam no formato v, asterisco, ponto, asterisco, ponto. Então teríamos um v, um ponto zero, ponto zero. Logo nesse sentido.
+
+5
+00:01:35.120 --> 00:01:52.400
+E também quando acontecer uma pull request para a branch main. Isso aqui é muito comum. Nós queremos acionar quando alguém está querendo fazer um merge para a branch específica. Eu quero rodar esse fluxo de trabalho.
+
+6
+00:01:52.860 --> 00:02:17.580
+Enfim, no on definimos quando esse fluxo de trabalho é disparado. Logo em seguida, tem a definição das variáveis de ambiente que vão ser globais a toda execução que vai acontecer. Isso é interessante para evitar erros de digitação. Podemos colocar valores que serão reutilizados ao longo do fluxo que está presente aqui em jobs.
+
+7
+00:02:19.030 --> 00:02:34.720
+Essas variáveis de ambiente são abertas, então não é recomendado que você defina uma variável de ambiente como um token ou senhas que forem necessárias Isso que é uma dica importante
+
+8
+00:02:35.330 --> 00:02:54.220
+porque se você definir aqui ela fica aberta a qualquer etapa que vai ser executada. Então definimos o registry que vai ser o docker.io que vamos subir no docker hub, o username da minha conta que é argentinaluiz e o imagename que é argentinaluiz barra docker traço prod
+
+9
+00:02:54.220 --> 00:03:19.040
+então esses valores ficam fáceis de ser utilizados. Logo em seguida temos os jobs. É aqui que vamos definir todas as tarefas que serão executadas. Podemos ter N jobs, quantos forem necessários, pode ter execuções paralelas, enfim. Temos apenas esse CI definido.
+
+10
+00:03:19.810 --> 00:03:39.760
+Todo job roda em uma máquina. Esse runs on define exatamente o ambiente que vai ser executado. Se é Windows, se é Linux, aqui no caso está usando Ubuntu Latest, que é muito comum de ser utilizado. Então já vem com CPU e memória definido. Tem outros ambientes com mais CPU e memória dependendo
+
+11
+00:03:40.940 --> 00:04:09.880
+da sua necessidade em steps se define as etapas desse job que eu nomei como CI então aqui nós temos três etapas definidas aqui nós podemos usar as famosas actions ou apenas fazer comandos comandos e actions misturados enfim que for necessário cada etapa ela tem um nome
+
+12
+00:04:11.740 --> 00:04:30.370
+Um uses define o uso de uma action ou podemos apenas colocar um comando para poder ser executado. Essa primeira etapa que define o checkout do repositório usa uma actions que é provida pelo próprio GitHub que começa com actions barra checkout.
+
+13
+00:04:32.360 --> 00:05:00.880
+Toda action vai ter um prefixo, às vezes ela pode começar com actions, ou pode começar com outro, dependendo de como ela foi definida, aonde ela está. Então, isso aqui vai fazer um git checkout, exatamente relacionado à branch que nós estamos, ou qual é o código relacionado ali no momento, se for a pull request, relacionado com a pull request, para deixar o código disponível. Logo em seguida, tem o setup do docker buildx.
+
+14
+00:05:01.270 --> 00:05:18.990
+Veja que a action já é diferente, é o docker-setupbuildxaction, versão 3. Então isso aqui vai instalar o docker, mas a configuração do buildx
+
+15
+00:05:20.450 --> 00:05:44.230
+Se não fizéssemos isso aqui, seria necessário instalar tudo manualmente. Então a action já defina, já embute toda essa lógica. E logo em seguida fazemos o login com o docker engine, porque aqui nós temos exatamente essa ferramenta e será necessário fazer o login para fazer push, para trabalhar com o docker scout.
+
+16
+00:05:46.440 --> 00:06:16.090
+senão não precisaríamos fazer esse login. Essa aqui é a nossa primeira definição. Ainda falta fazer uma configuração, mas eu queria mostrar, além disso, o Marketplace mais uma vez, porque, no caso... Vamos pegar aqui o setup primeiro, o setup do buildx. Aqui temos a documentação, ele vai explicar o que vai fazer, vai dar um exemplo também.
+
+17
+00:06:16.650 --> 00:06:42.080
+Mas é possível, no caso da Docker, vir no GitHub dela e digitar action. Todas as actions estão disponíveis. A de login, que nós usamos. Essa build push action, nós vamos usar também. A bake vai ser utilizada. Metadataction também vai ser. Enfim, você consegue ver aqui pela...
+
+18
+00:06:42.480 --> 00:06:49.740
+pelo próprio repositório. Ele é apontado lá para o Marketplace. Mas aqui nós precisamos definir
+
+19
+00:06:53.270 --> 00:07:19.880
+o password para poder fazer o login, porque nessa action de login que está definida, passa-se qual é o registro, que é o próprio docker.io que vai apontar para o docker-hub. Usuário docker username já está definido como argentina-luiz. E o secret vai ser um token, nós não vamos usar o password aqui. É arriscado. Podemos chegar na conta do docker,
+
+20
+00:07:21.970 --> 00:07:49.220
+em Account Settings, em Personal Access Token, e gerar um novo token. Vamos colocar aqui, Pro de teste com inspiração de 30 dias. E como esse token vai ter que dar permissão de escrever no Docker Hub, vamos colocar aqui de... Poderia colocar só de leitura e escrita.
+
+21
+00:07:50.340 --> 00:08:13.390
+Ele não vai excluir nada, eu vou colocar somente esse ponto, ele vai expirar em 30 dias, não tem problema até vazar depois E agora eu vou criar um novo repositório e aqui eu quero chamar atenção porque não vai ser o repositório oficial do curso porque em um determinado momento vamos precisar gerar o sarif e nessa organização code.edu
+
+22
+00:08:14.860 --> 00:08:42.530
+Eu tenho já um plano pago já com essa parte ativada. O código-fonte oficial vai para o repositório que está em DevFullCycle. Mas o teste que nós vamos realizar durante esse capítulo vai ficar nesse repositório. Então você pode acessá-lo porque ele será público. Eu vou até criar aqui um Miro como
+
+23
+00:08:45.790 --> 00:09:08.330
+uma outra parte para poder fazer o push, porque o repositório oficial está aqui. Então, depois de ter feito isso, nós vamos fazer o commit desse CI,
+
+24
+00:09:12.990 --> 00:09:42.790
+e agora eu posso fazer git push mirror main ele vai subir pela primeira vez porque não tem nada nesse repositório que eu acabei de criar mas eu já posso acessá-lo porque eu vou pegar aquele token que eu copiei aqui na parte de settings em actions
+
+25
+00:09:43.990 --> 00:10:06.550
+Na verdade não é em actions, é secrets, depois em actions. Temos aqui repository secrets. Então vou colocar o meu valor, na verdade eu copiei outra coisa por cima. Então aqui vem o valor e o nome do secret.
+
+26
+00:10:09.470 --> 00:10:36.570
+Isso aqui é uma boa prática, porque é uma informação sensível, então ela fica disponível nessa variável pré-definida. Ela não é acessível via variável de ambiente. Até mesmo se eu tentar fazer um echo dessa variável, tentar fazer alguma coisa nos logs, ele vai fazer uma obfuscação. Então, é recomendado que você use secrets. Pronto.
+
+27
+00:10:37.770 --> 00:11:00.690
+Aqui ele já deve ter executado a primeira vez, e claro que ele vai mostrar um erro, porque ele está requerendo o password. Ele vai tentar passar o password que na verdade ele nem mostrou aqui, mas vai ficar como vazio. Então, eu posso apenas fazer um rerun de todos os jobs.
+
+28
+00:11:04.060 --> 00:11:30.020
+E agora vamos ver se ele vai mostrar os logs. Então, aqui na parte de actions, temos todos os logs do que vai sendo executado. Aqui o setup do build.exe, ele vai mostrar a versão do Docker e várias outras informações. Tudo isso é muito rápido. E agora tem muitos logs aqui que eu me perdi. Então, o login aconteceu com sucesso agora.
+
+29
+00:11:30.440 --> 00:11:48.820
+depois ele tem esses posts qualquer coisa é que a action ela pode às vezes depois que ela terminou de ser executada é fazer limpezas executar coisas pós a execução que foi determinado então esse post é para poder finalizar
+
+30
+00:11:50.230 --> 00:12:17.710
+a execução da action que ele executa tudo aí depois vem uma série de post então tem um post log do dockerio post log do setup enfim tem então temos aqui a nossa primeira nosso primeiro teste primeiro contato com o GitHub action deu certo fizemos aqui a nossa primeira etapa né se torna tudo muito simples uma vez que nós temos variável de ambiente e o secrets e também seguro
+

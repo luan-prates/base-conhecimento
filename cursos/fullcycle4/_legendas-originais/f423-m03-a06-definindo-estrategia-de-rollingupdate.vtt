@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.500
+Outra estratégia extremamente importante é justamente a holding update.
+
+2
+00:00:04.860 --> 00:00:07.640
+Eu vou mostrar isso aqui que ajuda muito. Por exemplo,
+
+3
+00:00:07.800 --> 00:00:10.040
+uma vez, a primeira vez que eu apliquei Kubernetes em produção,
+
+4
+00:00:10.260 --> 00:00:12.420
+não em produção, no ambiente de teste,
+
+5
+00:00:12.560 --> 00:00:14.660
+e comecei a receber carga e eu mandei a atualização,
+
+6
+00:00:14.920 --> 00:00:19.720
+por não ter feito isso e estar recebendo uma quantidade considerável de requisições,
+
+7
+00:00:20.000 --> 00:00:22.480
+o meu cluster parou de responder. Aí você pensa, poxa,
+
+8
+00:00:22.540 --> 00:00:26.940
+o Kubernetes é justamente para manter essa alta disponibilidade.
+
+9
+00:00:27.500 --> 00:00:32.320
+Mas, se você não configurar direitinho, você pode sim ter dor de cabeça. Então,
+
+10
+00:00:32.380 --> 00:00:34.820
+uma das configurações que é extremamente importante é
+
+11
+00:00:34.820 --> 00:00:36.980
+justamente essa de strategy de rolling update.
+
+12
+00:00:37.300 --> 00:00:38.360
+Eu vou mostrar agora como funciona.
+
+13
+00:00:39.140 --> 00:00:41.400
+Então, você vai vir aqui logo depois de réplicas,
+
+14
+00:00:41.400 --> 00:00:43.440
+e aqui a gente faz o nosso strategy.
+
+15
+00:00:44.060 --> 00:00:45.160
+Como que ele funciona?
+
+16
+00:00:46.080 --> 00:00:50.280
+Então, eu vou vir aqui, ó, strategy, tipo rolling update,
+
+17
+00:00:50.520 --> 00:00:53.300
+rolling update, e eu vou falar assim, ó,
+
+18
+00:00:54.020 --> 00:00:56.670
+o máximo...
+
+19
+00:00:57.770 --> 00:00:59.710
+indisponível, unavailable, eu vou falar que zero,
+
+20
+00:00:59.930 --> 00:01:01.750
+porque a minha taxa de tolerância é zero,
+
+21
+00:01:01.850 --> 00:01:05.830
+eu já explico isso, e o máximo que pode surgir é 2.
+
+22
+00:01:06.760 --> 00:01:07.760
+Então o que que isso acontece?
+
+23
+00:01:09.000 --> 00:01:12.200
+Quando eu tenho, imagina, 50 pods, eu lancei uma atualização.
+
+24
+00:01:13.490 --> 00:01:18.210
+Qual que vai ser o procedimento? Ele vai subir sempre de 2 em 2 pods, então se eu tiver 50 pods,
+
+25
+00:01:18.370 --> 00:01:22.410
+ele sobe a nova atualização 2 pods, depois sobe esses 2 pods,
+
+26
+00:01:22.510 --> 00:01:24.630
+os 2 estão ok, tá tudo certo, pode receber tráfego,
+
+27
+00:01:24.770 --> 00:01:28.160
+aí eu vou lá e mato dois pods que já estavam da
+
+28
+00:01:28.160 --> 00:01:33.180
+versão antiga e com isso então manda as novas seções para os
+
+29
+00:01:33.180 --> 00:01:35.860
+novos dois pods e ele vai fazendo de dois em dois então
+
+30
+00:01:35.860 --> 00:01:40.600
+dois dois, obviamente dependendo do tipo de versão você tiver, vale a
+
+31
+00:01:40.600 --> 00:01:44.900
+pena dependendo também de custos, porque ele vai criando mais nodes
+
+32
+00:01:44.900 --> 00:01:48.540
+ali no teu cluster, mas vale a pena você colocar para surgir
+
+33
+00:01:48.540 --> 00:01:52.040
+mais pods para a atualização ser mais rápida, depende muito do tipo de
+
+34
+00:01:52.040 --> 00:01:56.100
+aplicação, então cada caso é um caso, mas no geral 2 aqui,
+
+35
+00:01:56.220 --> 00:01:58.140
+eu vou colocando 2, a aplicação está pronta,
+
+36
+00:01:58.180 --> 00:02:01.100
+e vai matando 2. E esse máximo unavailable,
+
+37
+00:02:01.280 --> 00:02:04.980
+minha tolerância é 0, por quê? Eu não quero um TGN indisponível.
+
+38
+00:02:05.640 --> 00:02:09.060
+Porque se eu falo, olha, pode estar indisponível 2,
+
+39
+00:02:09.360 --> 00:02:11.600
+então ele permite matar 2 pods ali,
+
+40
+00:02:11.700 --> 00:02:15.760
+e não ter o total mínimo que eu preciso de réplicas. Então pode ter dor de cabeça.
+
+41
+00:02:16.380 --> 00:02:19.980
+Então eu sugiro, por experiência própria, deixa com essa configuração aqui.
+
+42
+00:02:20.160 --> 00:02:22.260
+Só esse cara aqui que você vai aumentar de acordo com...
+
+43
+00:02:22.910 --> 00:02:26.310
+a velocidade que você precisa de deploy, a quantidade de pods que você tem, enfim.
+
+44
+00:02:27.640 --> 00:02:33.830
+Deixa eu aplicar esse cara aqui. Ele aplicou aqui.
+
+45
+00:02:34.450 --> 00:02:39.730
+E agora eu vou usar um scaling só para a gente ver. Então, kubectl. Deixa eu ver aqui.
+
+46
+00:02:45.090 --> 00:02:47.690
+Então, eu vou pegar o nosso app,
+
+47
+00:02:48.820 --> 00:02:50.160
+8S Deployment.
+
+48
+00:02:51.440 --> 00:02:57.630
+Vou replicar ele para, sei lá, 10. Está ótimo. Só para a gente testar aqui.
+
+49
+00:03:02.590 --> 00:03:05.430
+Aumentei para 10. Ele vai criar os nossos pods ali. Beleza?
+
+50
+00:03:06.570 --> 00:03:09.100
+E... O que eu vou fazer agora? Eu vou atualizar essa imagem.
+
+51
+00:03:09.340 --> 00:03:12.950
+Vou esperar todos ficarem disponíveis ali, tudo ficar bonitinho. Clube CTL.
+
+52
+00:03:18.730 --> 00:03:21.690
+Set Image. E eu vou setar a imagem 2. Olha, todos são disponíveis.
+
+53
+00:03:21.910 --> 00:03:24.890
+Beleza? Então, a partir do momento que eu setar a nova imagem aqui,
+
+54
+00:03:24.970 --> 00:03:29.920
+ou seja, estou atualizando a imagem dos nossos pods, ele vai fazer aquele processo.
+
+55
+00:03:30.040 --> 00:03:34.730
+Cria 2, vai lá e mata os 2 para substituir aquilo lá. Veja aqui.
+
+56
+00:03:35.740 --> 00:03:36.960
+Atualizou. Olha, está criando 2.
+
+57
+00:03:37.580 --> 00:03:40.340
+Exatamente como a gente mandou. Não estou deixando nenhum disponível.
+
+58
+00:03:40.540 --> 00:03:42.340
+A partir do momento que esses dois aqui estiverem prontos,
+
+59
+00:03:42.670 --> 00:03:44.190
+Ele mata outros que já existiam,
+
+60
+00:03:44.230 --> 00:03:47.730
+vai matar aqui um antigo. E a partir do momento, olha, de dois em dois,
+
+61
+00:03:47.810 --> 00:03:51.110
+dois em dois. Então perceba também que fica um pouco mais lento.
+
+62
+00:03:52.100 --> 00:03:54.420
+Mas a vantagem é que eu vou ter a garantia que
+
+63
+00:03:54.420 --> 00:03:57.240
+vai ter sempre os nossos dez pods aqui sempre disponíveis.
+
+64
+00:03:57.500 --> 00:03:59.500
+Então o próprio Kubernetes vai gerenciar isso aqui, ó.
+
+65
+00:04:00.620 --> 00:04:03.380
+Nosso update. Então veja que tá trazendo de dois em dois.
+
+66
+00:04:04.380 --> 00:04:05.960
+Então, obviamente, como eu disse,
+
+67
+00:04:06.060 --> 00:04:09.180
+o nosso deploy demora mais dependendo da quantidade de pods que você tem.
+
+68
+00:04:10.130 --> 00:04:12.490
+Agora é só ter paciência até ele finalizar ali.
+
+69
+00:04:14.280 --> 00:04:19.210
+Vou usar o nosso pod forward. Pode ser que ele caia de novo. Vou atualizar aqui.
+
+70
+00:04:20.730 --> 00:04:23.790
+Ele está caindo na versão 1. Aqui ainda tem muito pod na versão 1.
+
+71
+00:04:24.010 --> 00:04:26.950
+Eventualmente pode cair na versão 2, porque já tem bastante pod também na versão 2.
+
+72
+00:04:27.770 --> 00:04:28.890
+E agora é só aguardar.
+
+73
+00:04:31.170 --> 00:04:32.750
+Vou terminar de atualizar tudo aqui.
+
+74
+00:04:40.260 --> 00:04:42.320
+O meu servidor já caiu. Normal.
+
+75
+00:04:43.230 --> 00:04:45.530
+Não o servidor. Lembrando que, como eu disse,
+
+76
+00:04:45.870 --> 00:04:50.290
+esse cara aqui não cai em produção, porque ele é um load balancer.
+
+77
+00:04:50.430 --> 00:04:53.350
+Load balancer é próprio para receber requisições. Porque a gente está local,
+
+78
+00:04:53.530 --> 00:04:54.570
+então eu tenho que fazer esse forward.
+
+79
+00:04:58.410 --> 00:05:01.470
+Aí está aqui atualizado e tudo bonitinho.
+
+80
+00:05:01.530 --> 00:05:04.570
+Então a gente tem aqui a alta disponibilidade.
+
+81
+00:05:04.590 --> 00:05:05.730
+De forma que a gente tem 10 pods,
+
+82
+00:05:05.930 --> 00:05:07.630
+eu atualizei, ele atualizou de 2 em 2,
+
+83
+00:05:07.770 --> 00:05:10.830
+sempre mantendo aí o meu mínimo de 10 pods, que é o que eu quero.
+

@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:07.220
+Então gente, vamos lá começar aqui o quinto módulo do nosso curso de Postgres.
+
+2
+00:00:08.020 --> 00:00:13.720
+Nesse módulo a gente vai falar um pouquinho sobre otimização, índices de otimização.
+
+3
+00:00:14.530 --> 00:00:17.970
+Otimizar consultas, eu acho que é a maneira,
+
+4
+00:00:18.190 --> 00:00:22.510
+é a forma mais rápida de melhorar a performance de uma aplicação.
+
+5
+00:00:23.050 --> 00:00:28.570
+Geralmente a gente deixa passar essa otimização de consultas no lançamento,
+
+6
+00:00:28.570 --> 00:00:32.310
+quando a gente constrói. E a gente vê que as nossas requisições, às vezes,
+
+7
+00:00:32.330 --> 00:00:36.930
+não estão performando como a gente gostaria. E, geralmente,
+
+8
+00:00:36.990 --> 00:00:40.330
+acertar uma query, melhorar a performance dela,
+
+9
+00:00:40.550 --> 00:00:44.350
+de fato, é o jeito mais rápido de melhorar também a performance da aplicação.
+
+10
+00:00:45.720 --> 00:00:48.740
+Então, para a gente falar um pouquinho de otimização,
+
+11
+00:00:48.820 --> 00:00:51.680
+a gente antes precisa falar de índices.
+
+12
+00:00:51.920 --> 00:00:55.140
+Entender alguns índices que a gente tem disponível
+
+13
+00:00:55.140 --> 00:00:59.360
+aqui no Postgres para conseguir otimizar uma consulta.
+
+14
+00:00:59.560 --> 00:01:02.780
+Então vamos começar falando de alguns tipos de índices aqui.
+
+15
+00:01:03.300 --> 00:01:09.180
+Acho que o primeiro índice que a gente tem que falar é o B-Tree. Ele é o índice padrão.
+
+16
+00:01:10.240 --> 00:01:16.420
+Ele é excelente para busca por igualdade e consultas de intervalo.
+
+17
+00:01:16.920 --> 00:01:19.860
+Ele é o índice que vai resolver
+
+18
+00:01:19.860 --> 00:01:26.410
+95% dos casos aqui de consultas.
+
+19
+00:01:26.510 --> 00:01:29.670
+É importante saber que existem outros tipos de índice, claro.
+
+20
+00:01:30.390 --> 00:01:35.290
+como o GIN para o tipo de coluna,
+
+21
+00:01:35.370 --> 00:01:37.810
+o tipo de dado JSONB,
+
+22
+00:01:37.970 --> 00:01:42.890
+que a gente vai falar depois um pouquinho, se não me engano no próximo módulo.
+
+23
+00:01:43.830 --> 00:01:46.410
+O GIST para dados geográficos,
+
+24
+00:01:46.510 --> 00:01:51.050
+o BRIN para tabelas que são muito grandes e ordenadas.
+
+25
+00:01:51.090 --> 00:01:55.390
+Existem outros tipos de índices, mas acho que o B-Tree aqui atende a maioria dos casos.
+
+26
+00:01:55.990 --> 00:01:58.430
+O que é importante falar sobre índices?
+
+27
+00:01:59.560 --> 00:02:05.320
+O índice acelera a leitura, mas ele tem um custo por causa disso.
+
+28
+00:02:05.600 --> 00:02:08.900
+E qual que é o custo? Os índices ocupam espaço em disco.
+
+29
+00:02:10.090 --> 00:02:14.250
+Mas não só isso, eles custam na leitura.
+
+30
+00:02:14.550 --> 00:02:17.550
+Toda vez que você faz um insert, um update, desculpa,
+
+31
+00:02:17.550 --> 00:02:20.210
+eles custam na escrita. Quando você faz um insert,
+
+32
+00:02:20.430 --> 00:02:24.390
+um update, um delete, o índice precisa ser atualizado.
+
+33
+00:02:24.390 --> 00:02:27.710
+Então cada uma dessas alterações atualiza o índice.
+
+34
+00:02:28.030 --> 00:02:29.690
+Então, além de ocupar espaço em disco,
+
+35
+00:02:29.810 --> 00:02:33.970
+ele tem esse custo na escrita. Ele melhora a leitura,
+
+36
+00:02:34.010 --> 00:02:36.190
+mas ele tem esse custo na escrita.
+
+37
+00:02:36.770 --> 00:02:42.330
+Portanto, é bem importante a gente pensar onde a gente vai criar índice,
+
+38
+00:02:42.390 --> 00:02:45.010
+porque não tem necessidade,
+
+39
+00:02:45.010 --> 00:02:49.230
+até ruim, você sair criando índice que você nunca vai utilizar,
+
+40
+00:02:49.450 --> 00:02:51.670
+que são desnecessários. Certo?
+
+41
+00:02:52.200 --> 00:02:56.400
+Então, vamos lá. Vamos falar agora, então, do índice composto.
+
+42
+00:02:57.100 --> 00:03:03.100
+Diferente do B-Tree, ele é um índice que é criado em múltiplas colunas,
+
+43
+00:03:03.100 --> 00:03:06.260
+certo? Ele é criado em múltiplas colunas ao mesmo tempo.
+
+44
+00:03:07.040 --> 00:03:12.880
+E a ordem das colunas é importante. Ele tem uma regra, né? A regra,
+
+45
+00:03:12.900 --> 00:03:18.400
+vamos chamar de regra de ouro. É a regra da coluna líder. O índice,
+
+46
+00:03:18.400 --> 00:03:22.480
+ele só será usado se a sua
+
+47
+00:03:22.480 --> 00:03:27.140
+consulta incluir a primeira coluna do índice. Então vamos lá,
+
+48
+00:03:27.240 --> 00:03:33.000
+você criou um índice em uma tabela de cliente, por exemplo.
+
+49
+00:03:33.040 --> 00:03:38.240
+Você criou um índice em duas colunas, em nome e sobrenome, certo?
+
+50
+00:03:39.510 --> 00:03:44.310
+Se você usar o índice, vamos nessa ordem, nome e sobrenome.
+
+51
+00:03:44.330 --> 00:03:50.070
+Se você usar o índice para buscar o sobrenome, ele não será usado.
+
+52
+00:03:50.740 --> 00:03:56.850
+Ele só vai ser usado se você buscar pelo nome, pela primeira coluna. Então,
+
+53
+00:03:57.450 --> 00:04:00.850
+se você fizer a consulta utilizando só a segunda coluna,
+
+54
+00:04:00.950 --> 00:04:05.690
+o índice composto não é utilizado. Os
+
+55
+00:04:06.430 --> 00:04:13.430
+índices parciais são criados
+
+56
+00:04:13.430 --> 00:04:22.170
+em um subconjunto de linhas. Como assim?
+
+57
+00:04:22.730 --> 00:04:25.450
+Então, por exemplo, você tem uma tabela.
+
+58
+00:04:26.260 --> 00:04:28.600
+De usuários de novo e você, sei lá,
+
+59
+00:04:28.640 --> 00:04:34.120
+de um serviço que está sendo descontinuado ou alguma coisa assim.
+
+60
+00:04:34.580 --> 00:04:40.080
+E você tem 99% dos usuários dessa tabela de usuários estão inativos.
+
+61
+00:04:41.000 --> 00:04:47.780
+Você pode criar um índice parcial somente nos usuários ativos.
+
+62
+00:04:47.800 --> 00:04:49.160
+Então vamos lá, você tem uma coluna de status,
+
+63
+00:04:49.400 --> 00:04:54.720
+por exemplo, que está lá ativo. Então você pode criar um índice apenas where...
+
+64
+00:04:55.120 --> 00:05:01.440
+status igual a ativo. Isso economiza muito espaço porque você não vai estar
+
+65
+00:05:01.440 --> 00:05:07.700
+criando o índice na tabela inteira e também são para casos específicos
+
+66
+00:05:07.700 --> 00:05:11.300
+de aplicação em que você não precisa desse índice na tabela toda, então
+
+67
+00:05:11.300 --> 00:05:16.020
+o índice parcial serve para esse exemplo que eu falei, por exemplo, entre outros.
+
+68
+00:05:17.610 --> 00:05:21.570
+Mas aí, beleza, a gente entendeu aqui que, vamos lá, três tipos de índice,
+
+69
+00:05:21.690 --> 00:05:24.290
+os três principais: o B-tree, o composto e o parcial,
+
+70
+00:05:24.310 --> 00:05:26.430
+entendeu a regra da coluna líder,
+
+71
+00:05:26.750 --> 00:05:31.890
+mas como que eu vou saber se um índice está sendo usado corretamente,
+
+72
+00:05:31.890 --> 00:05:33.330
+se ele está sendo usado, né?
+
+73
+00:05:33.930 --> 00:05:40.270
+E como eu vou medir o ganho de performance de ter um índice ou não ter um índice?
+
+74
+00:05:41.050 --> 00:05:43.110
+Existe um comando para isso, que é o EXPLAIN,
+
+75
+00:05:43.470 --> 00:05:46.090
+a gente vai falar um pouco mais dele então no próximo vídeo.
+

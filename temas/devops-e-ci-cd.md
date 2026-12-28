@@ -110,3 +110,32 @@ Mais 2 aulas: use a busca.
 - [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a01-introducao.md) — DevOps e SRE com IA, 07:35, 9 menções
 
 Mais 34 aulas: use a busca.
+
+## Full Cycle 4.0 — 21 aulas
+
+**Comece por estas:**
+
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 09:26, 13 menções
+- [Matriz](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a03-matriz.md) — Pipelines, GitOps e ArgoCD, 10:55, 10 menções
+- [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 03:40, 3 menções
+- [Segurança](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a05-seguranca.md) — Pipelines, GitOps e ArgoCD, 11:51, 8 menções
+- [Secrets](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a01-secrets.md) — Pipelines, GitOps e ArgoCD, 16:25, 10 menções
+- [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 05:14, 2 menções
+- [Concorrência](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a04-concorrencia.md) — Pipelines, GitOps e ArgoCD, 03:41, 1 menções
+- [Cache](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) — Pipelines, GitOps e ArgoCD, 07:26, 2 menções
+
+**Também falam do tema:**
+
+- [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 12:19, 1 menções
+- [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 09:22, 15 menções
+- [Build Cloud](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a06-build-cloud.md) — Pipelines, GitOps e ArgoCD, 06:09, 8 menções
+- [Builds](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a04-builds.md) — Docker na prática, 07:20, 14 menções
+- [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 06:59, 6 menções
+- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m01-conceitos-basicos/f425-m01-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 15:50, 12 menções
+- [Benchmarking - HTTP 1.1 vs HTTP 2](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a05-benchmarking-http-1-1-vs-http-2.md) — gRPC, 08:40, 5 menções
+- [O que são testes de regressão](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 08:02, 5 menções
+- [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 26:00, 12 menções
+- [Docker vs Docker Inc](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a07-docker-vs-docker-inc.md) — Containers Deep Dive, 15:18, 8 menções
+- [Conceitos](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a01-conceitos.md) — Pipelines, GitOps e ArgoCD, 09:23, 5 menções
+- [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 23:31, 7 menções
+- [Versionamento de configurações](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a06-versionamento-de-configuracoes.md) — Api Gateway, 15:19, 5 menções

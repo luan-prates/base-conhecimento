@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:05.520
+Bom pessoal, vamos falar de mais um tema aqui de auditoria, né?
+
+2
+00:00:05.980 --> 00:00:08.340
+Auditoria é muito...
+
+3
+00:00:08.340 --> 00:00:14.560
+Principalmente empresas maiores ou na verdade qualquer empresa,
+
+4
+00:00:14.620 --> 00:00:17.180
+Mas você tem processos de auditoria recorrentes, né?
+
+5
+00:00:17.580 --> 00:00:22.280
+Então vamos imaginar assim, você trabalha aí no setor financeiro, tá?
+
+6
+00:00:22.800 --> 00:00:26.440
+E aí na sexta-feira tem uma alteração em um
+
+7
+00:00:26.440 --> 00:00:28.860
+dos clientes lá que tem o saldo alterado.
+
+8
+00:00:29.080 --> 00:00:32.180
+Exemplo bem simples, só para a gente ter uma ideia.
+
+9
+00:00:32.800 --> 00:00:38.000
+Aí na segunda passa a auditoria e aí você precisa informar quem alterou o saldo,
+
+10
+00:00:38.060 --> 00:00:41.000
+quando alterou o saldo, qual que era o valor antes da alteração.
+
+11
+00:00:42.040 --> 00:00:45.540
+E se você não tem isso armazenado em lugar nenhum, como
+
+12
+00:00:46.700 --> 00:00:51.900
+que você vai saber? Você não tem como rastrear isso depois que o update é feito.
+
+13
+00:00:52.320 --> 00:00:56.220
+Isso eu dei um exemplo financeiro aqui, mas é para qualquer coisa, ERP, saúde,
+
+14
+00:00:56.900 --> 00:00:59.200
+e-commerce, qualquer sistema.
+
+15
+00:00:59.920 --> 00:01:05.500
+Quando você está em uma empresa, ela requer, ela precisa de rastreabilidade.
+
+16
+00:01:06.520 --> 00:01:11.980
+Muitas vezes, os desenvolvedores resolvem isso no back-end.
+
+17
+00:01:12.360 --> 00:01:14.020
+Criar uma tabela de log,
+
+18
+00:01:14.480 --> 00:01:20.540
+aí depois do update, o back-end insere o registro nessa tabela de auditoria.
+
+19
+00:01:22.060 --> 00:01:25.940
+Mas e se essa transação falhar? E se sua aplicação parar no meio do caminho?
+
+20
+00:01:26.060 --> 00:01:30.120
+Você fez o update e ela quebra e ela não insere o log? Não sei.
+
+21
+00:01:31.470 --> 00:01:35.110
+E se alguém fizer uma alteração direta em produção no banco de dados?
+
+22
+00:01:35.790 --> 00:01:39.550
+Seu log do back-end não vai capturar isso, né? Então, assim,
+
+23
+00:01:39.630 --> 00:01:45.690
+se o dado for crítico ou se você tiver necessidade,
+
+24
+00:01:45.690 --> 00:01:51.030
+você precisa ter isso estruturado, você precisa ter isso de uma maneira...
+
+25
+00:01:51.910 --> 00:01:54.310
+Conciso e coerente, o
+
+26
+00:01:55.750 --> 00:02:02.410
+mais recomendado é que o lugar de auditoria seja o mais próximo do dado possível.
+
+27
+00:02:02.810 --> 00:02:04.830
+Então, se o dado é crítico e está no banco,
+
+28
+00:02:05.050 --> 00:02:14.210
+o legal é que a auditoria seja possível de ser feita no próprio banco. Certo? E aí,
+
+29
+00:02:14.270 --> 00:02:20.770
+o Postgres tem uma linguagem que é o PL,
+
+30
+00:02:21.170 --> 00:02:23.070
+PG, SQL, assim.
+
+31
+00:02:23.590 --> 00:02:28.870
+É uma linguagem procedural dentro do Postgres que permite escrever lógica,
+
+32
+00:02:28.870 --> 00:02:31.250
+if, loop, variável, tratamento de erro,
+
+33
+00:02:31.410 --> 00:02:37.390
+etc e tal. Você coloca isso dentro de uma função no banco e
+
+34
+00:02:38.640 --> 00:02:43.950
+aí você pode usar essa função, por exemplo, dentro de uma trigger.
+
+35
+00:02:44.110 --> 00:02:46.850
+Então, depois que você fala para o banco assim,
+
+36
+00:02:46.930 --> 00:02:51.170
+sempre que eu acontecer um update, você executa essa função.
+
+37
+00:02:51.510 --> 00:02:53.830
+Então, você faz uma trigger que chama uma função.
+
+38
+00:02:54.680 --> 00:02:58.540
+A Trigger, acho que a gente falou, é legal vocês saberem,
+
+39
+00:02:58.660 --> 00:03:00.880
+né? Ela tem vários gatilhos automáticos, né?
+
+40
+00:03:00.960 --> 00:03:06.080
+Before Insert, After Insert, Before Update, After Update, assim vai.
+
+41
+00:03:06.540 --> 00:03:11.260
+Você pode disparar a Trigger para cada linha ou
+
+42
+00:03:11.810 --> 00:03:18.210
+você pode disparar a Trigger para cada comando, né? Então, vamos fazer aqui um
+
+43
+00:03:19.010 --> 00:03:25.000
+exemplo, um sistema de auditoria automático aqui, só para vocês terem...
+
+44
+00:03:25.280 --> 00:03:27.160
+Uma ideia do que eu estou falando.
+
+45
+00:03:27.280 --> 00:03:30.900
+Vamos criar uma tabelinha para a gente brincar. Create table.
+
+46
+00:03:33.380 --> 00:03:37.080
+Auditoria log. Então o log. Ela vai ter o id.
+
+47
+00:03:38.240 --> 00:03:39.760
+Serial primary key.
+
+48
+00:03:41.560 --> 00:03:44.100
+Ela vai ter uma tabela.
+
+49
+00:03:45.080 --> 00:03:47.180
+Uma coluna tabela. Que é texto.
+
+50
+00:03:47.910 --> 00:03:50.430
+Uma coluna operação que é texto.
+
+51
+00:03:52.040 --> 00:03:56.380
+O valor antigo. Que vai ser o JSONB.
+
+52
+00:03:57.640 --> 00:04:00.240
+O valor novo, que
+
+53
+00:04:01.430 --> 00:04:02.890
+também vai ser um JSONB,
+
+54
+00:04:04.490 --> 00:04:10.050
+data, operação, operação, que
+
+55
+00:04:10.590 --> 00:04:20.440
+vai ser um time-stream, como default, né?
+
+56
+00:04:29.640 --> 00:04:33.800
+Bom, create table, auditoria log,
+
+57
+00:04:34.290 --> 00:04:36.770
+que vai ter um id,
+
+58
+00:04:36.930 --> 00:04:41.020
+que é um serial primary key, uma tabela, que é um text,
+
+59
+00:04:41.860 --> 00:04:45.480
+uma operação que é o text, o valor antigo que é um JSONB,
+
+60
+00:04:45.580 --> 00:04:49.800
+o valor novo que é um JSONB e a data da operação que é
+
+61
+00:04:49.800 --> 00:04:52.100
+um timestamp e que tem um default que é o timestamp atual.
+
+62
+00:04:52.300 --> 00:04:56.020
+Eu tô usando o JSONB aqui pra guardar a linha inteira, né?
+
+63
+00:04:56.560 --> 00:05:01.120
+Pra dar flexibilidade aqui. É só pra vocês entenderem um exemplo aqui, né?
+
+64
+00:05:02.040 --> 00:05:08.460
+E aí, vamos lá.
+
+65
+00:05:09.160 --> 00:05:11.380
+Vamos criar essa tabela. Quando
+
+66
+00:05:12.080 --> 00:05:14.920
+a gente usa trigger de update,
+
+67
+00:05:16.740 --> 00:05:21.000
+Existem duas variáveis no update, que é o old e o new.
+
+68
+00:05:21.300 --> 00:05:24.560
+Old, literalmente assim, old e new.
+
+69
+00:05:25.060 --> 00:05:28.200
+Essas são variáveis que armazenam a linha antes da
+
+70
+00:05:28.200 --> 00:05:31.240
+alteração e a linha depois da alteração.
+
+71
+00:05:31.480 --> 00:05:32.960
+Então a gente consegue criar,
+
+72
+00:05:33.060 --> 00:05:39.840
+usar essas variáveis para armazenar tanto o valor antigo quanto o valor depois.
+
+73
+00:05:40.220 --> 00:05:45.140
+Vamos criar aqui uma função de auditoria.
+
+74
+00:05:46.640 --> 00:05:49.760
+Então a gente cria assim, vamos lá. Create or
+
+75
+00:05:51.170 --> 00:05:57.010
+replace function. E aí a minha função vai ser a log auditoria.
+
+76
+00:06:00.670 --> 00:06:11.540
+Então vamos lá. Ela returns trigger. Yes. Begin.
+
+77
+00:06:13.780 --> 00:06:15.060
+Não é trigger, é trigger.
+
+78
+00:06:18.140 --> 00:06:20.840
+Então vamos criar a função log auditoria.
+
+79
+00:06:21.700 --> 00:06:25.280
+Ela begin com insert into.
+
+80
+00:06:28.380 --> 00:06:31.630
+auditoria log, que é a tabela que a gente criou,
+
+81
+00:06:31.770 --> 00:06:33.810
+ela vai inserir na tabela,
+
+82
+00:06:33.810 --> 00:06:40.550
+a operação, o valor antigo e o valor novo.
+
+83
+00:06:42.390 --> 00:06:43.770
+Vai inserir tudo isso.
+
+84
+00:06:44.750 --> 00:06:46.950
+E de onde ela vai pegar esses valores, né?
+
+85
+00:06:47.030 --> 00:06:50.090
+Quais serão os valores? Os valores serão o
+
+86
+00:06:51.400 --> 00:06:54.440
+tg table name,
+
+87
+00:06:55.650 --> 00:06:57.900
+opa, tg
+
+88
+00:06:58.600 --> 00:07:40.030
+op to Vamos
+
+89
+00:07:41.820 --> 00:07:44.980
+lá. Então a gente está criando a função aqui.
+
+90
+00:07:45.790 --> 00:07:48.410
+Create a trigger function Log Auditoria.
+
+91
+00:07:49.050 --> 00:07:52.190
+Certo? E ela vai retornar a trigger como?
+
+92
+00:07:52.920 --> 00:07:55.300
+Aí eu vou começar aqui a inserir a minha trigger.
+
+93
+00:07:57.030 --> 00:08:02.130
+Não, desculpa, vou inserir aqui como ela vai retornar. Ela vai dar o begin insert,
+
+94
+00:08:02.530 --> 00:08:06.810
+na auditoria log, vai inserir o tgtableName.
+
+95
+00:08:06.810 --> 00:08:09.510
+O tgtableName é o nome da tabela que disparou.
+
+96
+00:08:10.270 --> 00:08:13.150
+O tgop é o tipo da operação.
+
+97
+00:08:13.780 --> 00:08:18.560
+O toJsonB é uma função que transforma a linha em JSON.
+
+98
+00:08:19.870 --> 00:08:22.910
+E aí o old e o new que a gente comentou.
+
+99
+00:08:23.420 --> 00:08:26.240
+E aí o return new aqui é obrigatório em triggers, né?
+
+100
+00:08:28.020 --> 00:08:30.860
+Principalmente triggers before update. Então a gente vai criar.
+
+101
+00:08:31.580 --> 00:08:33.160
+A gente criou a nossa função.
+
+102
+00:08:34.790 --> 00:08:36.210
+Beleza, agora que a gente criou a função,
+
+103
+00:08:36.370 --> 00:08:38.850
+a gente tem que criar a trigger. Então vamos dar um create trigger.
+
+104
+00:08:41.810 --> 00:08:42.970
+Vai chamar trigger
+
+105
+00:08:43.890 --> 00:08:52.920
+Auditoria Produto. Certo?
+
+106
+00:08:53.460 --> 00:08:54.860
+Trigger Auditoria Produto.
+
+107
+00:08:55.560 --> 00:08:57.860
+A gente tem a tabela de produtos, eu não me lembro como...
+
+108
+00:09:01.550 --> 00:09:06.590
+Vou só para ver se a tabela está criada ou se eu deletei. Vou
+
+109
+00:09:12.000 --> 00:09:20.900
+criar
+
+110
+00:09:23.590 --> 00:09:27.230
+a tabela de produtos. Ela vai ter um id que é um serial.
+
+111
+00:09:34.500 --> 00:09:38.660
+Ela vai ter um id que é um serial.
+
+112
+00:09:46.860 --> 00:09:50.200
+E ela vai ter o nome, que é o texto. E
+
+113
+00:09:51.710 --> 00:09:55.390
+ela vai ter o preço, valor. Que
+
+114
+00:09:56.160 --> 00:10:00.570
+é o numérico. Certo?
+
+115
+00:10:01.810 --> 00:10:03.710
+Vamos criar essa tabela.
+
+116
+00:10:04.280 --> 00:10:11.620
+E agora vamos mudar o nome. Inserir no nome produtos. Auditoria.
+
+117
+00:10:12.800 --> 00:10:15.600
+Vamos colocar aqui o nome e o valor.
+
+118
+00:10:18.380 --> 00:10:20.560
+Aí a
+
+119
+00:10:21.140 --> 00:10:29.330
+gente vai colocar aqui celular. Valor. 2.000. Beleza.
+
+120
+00:10:37.640 --> 00:10:39.360
+Beleza. Agora a gente consegue fazer.
+
+121
+00:10:39.600 --> 00:10:43.920
+Então a gente tem que criar a trigger. Vamos lá. Create Trigger.
+
+122
+00:10:44.830 --> 00:10:46.730
+E aí o nome vai ser Trigger
+
+123
+00:10:47.780 --> 00:10:50.800
+Auditoria Produtos.
+
+124
+00:10:53.700 --> 00:10:56.620
+After Update on Produtos Auditoria.
+
+125
+00:10:57.460 --> 00:11:03.270
+Auditoria, que é a tabela que a gente vai ver,
+
+126
+00:11:03.350 --> 00:11:07.130
+para cada linha
+
+127
+00:11:07.410 --> 00:11:10.510
+executa a função
+
+128
+00:11:10.510 --> 00:11:15.180
+log auditoria que a gente criou.
+
+129
+00:11:17.730 --> 00:11:23.450
+Vamos lá. Sempre que o update acontecer na tabela produtos auditoria,
+
+130
+00:11:23.530 --> 00:11:26.660
+ele vai executar a
+
+131
+00:11:27.430 --> 00:11:35.500
+função que a gente criou. O que está errado aqui? Promit.
+
+132
+00:11:36.140 --> 00:11:41.320
+Não é from each row. É for each row. Para cada uma.
+
+133
+00:11:41.420 --> 00:11:44.560
+E agora eu escrevi o que? Punch. Tá escrevendo tudo errado, né, pessoal?
+
+134
+00:11:46.800 --> 00:11:50.640
+Se escrever certo, funciona. Dizem aí. Tá criada a trigger.
+
+135
+00:11:51.770 --> 00:11:55.470
+Beleza. Então agora a gente tem uma função e a
+
+136
+00:11:55.470 --> 00:11:57.690
+gente tem a trigger associada à nossa tabela.
+
+137
+00:11:57.930 --> 00:12:00.570
+A gente colocou aqui que
+
+138
+00:12:01.150 --> 00:12:06.590
+essa trigger vai ser executada a cada update.
+
+139
+00:12:07.370 --> 00:12:09.730
+Depois de cada update. E ela vai executar as funções.
+
+140
+00:12:09.810 --> 00:12:18.570
+Então vamos fazer um teste aqui. Vamos fazer o update então. Update. É. Produto.
+
+141
+00:12:19.170 --> 00:12:26.210
+Produtos auditoria né. Produtos. Auditoria. É.
+
+142
+00:12:27.860 --> 00:12:29.540
+E vamos setar o valor.
+
+143
+00:12:30.120 --> 00:12:32.580
+Igual a 4.500. Não. 4.500.
+
+144
+00:12:37.390 --> 00:12:38.530
+De igual a 1.
+
+145
+00:12:41.250 --> 00:12:42.730
+Certo. O
+
+146
+00:12:43.880 --> 00:12:45.700
+update está feito. Vamos.
+
+147
+00:12:46.490 --> 00:12:50.810
+Fazer um select, asterisco, então, produtos. Só para a gente ver o update.
+
+148
+00:12:54.200 --> 00:12:56.640
+Produtos, auditoria, auditoria.
+
+149
+00:12:58.090 --> 00:13:00.750
+Atualizou para 4500. E a nossa tabela de log?
+
+150
+00:13:02.820 --> 00:13:04.700
+Auditoria log, que a gente criou antes.
+
+151
+00:13:06.940 --> 00:13:08.120
+Auditoria log.
+
+152
+00:13:09.640 --> 00:13:10.680
+Olha aí, hein?
+
+153
+00:13:11.520 --> 00:13:13.220
+Então, eu
+
+154
+00:13:15.780 --> 00:13:18.240
+não precisei mudar nenhuma linha no Mac End.
+
+155
+00:13:18.740 --> 00:13:21.280
+E agora o banco de dados se vigia sozinho.
+
+156
+00:13:22.520 --> 00:13:23.520
+Qualquer alteração.
+
+157
+00:13:24.060 --> 00:13:26.040
+De onde for, vai gerar um rastro.
+
+158
+00:13:26.120 --> 00:13:32.120
+Então a gente sabe que teve uma alteração na tabela produtos auditoria, foi um update,
+
+159
+00:13:32.660 --> 00:13:36.080
+o valor anterior era esse, e o valor novo é esse,
+
+160
+00:13:36.140 --> 00:13:40.300
+e quando ela foi operada. Então é assim, isso
+
+161
+00:13:40.940 --> 00:13:42.800
+é auditoria de verdade, isso é auditoria real,
+
+162
+00:13:42.980 --> 00:13:47.360
+e é de um jeito muito elegante que foi feito. Então pensa assim,
+
+163
+00:13:47.420 --> 00:13:50.750
+toda vez que essa tabela for atualizada... Isso vai ser gerado.
+
+164
+00:13:50.770 --> 00:13:53.390
+E a gente pode criar triggers para outras coisas. Toda vez que tiver um insert,
+
+165
+00:13:53.850 --> 00:13:55.250
+toda vez que tiver um delete.
+
+166
+00:13:55.710 --> 00:13:59.490
+E aí você vai começar a acumular esses logs aqui
+
+167
+00:13:59.490 --> 00:14:01.950
+e vai ter rastreabilidade de tudo que for
+
+168
+00:14:01.950 --> 00:14:04.210
+executado dentro do seu banco de dados com o
+
+169
+00:14:04.210 --> 00:14:09.250
+nível de detalhamento e granularidade que você preferir necessitar.
+
+170
+00:14:10.430 --> 00:14:13.150
+Então assim, o que a gente consegue ver aqui?
+
+171
+00:14:13.310 --> 00:14:15.890
+A gente consegue colocar o que a gente viu aqui.
+
+172
+00:14:16.620 --> 00:14:20.280
+Que a gente consegue colocar lógica dentro do banco de dados. A gente tem o PL,
+
+173
+00:14:20.500 --> 00:14:26.680
+PL/pgSQL, que é a linguagem que a gente consegue colocar lógica aqui dentro.
+
+174
+00:14:27.060 --> 00:14:31.140
+A gente viu que as triggers conseguem chamar funções.
+
+175
+00:14:31.440 --> 00:14:33.300
+E aí a gente conseguiu aqui, de exemplo,
+
+176
+00:14:33.360 --> 00:14:35.540
+construir um sistema de auditoria automático.
+
+177
+00:14:37.090 --> 00:14:42.170
+Isso aqui é o que diferencia o CRUD de um sistema corporativo complexo, pessoal.
+
+178
+00:14:44.050 --> 00:14:48.610
+Quando você trabalha em empresas grandes, não necessariamente empresas grandes,
+
+179
+00:14:48.630 --> 00:14:51.350
+mas quando você trabalha em empresas de software,
+
+180
+00:14:51.610 --> 00:14:54.560
+não adianta você fazer só um crudzinho,
+
+181
+00:14:54.640 --> 00:14:57.820
+geralmente isso não atende às especificações.
+
+182
+00:14:58.920 --> 00:15:02.060
+Então a gente viu aqui um problema real de mercado,
+
+183
+00:15:02.440 --> 00:15:05.640
+e não depende do seu back-end se ele falhasse,
+
+184
+00:15:05.740 --> 00:15:07.500
+se a sua lógica estiver com algum problema.
+
+185
+00:15:08.180 --> 00:15:10.760
+A gente viu linguagem procedural no banco.
+
+186
+00:15:11.510 --> 00:15:13.150
+A gente viu aqui o old e o new,
+
+187
+00:15:13.270 --> 00:15:16.790
+que são variáveis que têm aqui os valores de um update.
+
+188
+00:15:17.770 --> 00:15:20.970
+Então, é muito importante,
+
+189
+00:15:20.990 --> 00:15:26.770
+muito legal ver tudo isso que a gente consegue fazer dentro do próprio Postgres, dentro do banco de dados.
+
+190
+00:15:27.390 --> 00:15:31.710
+Certo? Então, aqui mais um exemplo de um conceito um pouco mais avançado,
+
+191
+00:15:31.770 --> 00:15:36.090
+mas que mostra aqui toda a capacidade que a ferramenta oferece.
+
+192
+00:15:36.430 --> 00:15:40.170
+Certo? Bons estudos, então, pessoal. E até a próxima.
+

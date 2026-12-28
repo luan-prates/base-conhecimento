@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:30.020
+Agora nós iremos falar dos event handlers do contexto de reservas. Nós temos aqui dois event handlers. Um para quando a reserva é cancelada. Nesse caso, nós precisamos liberar aqueles quartos que foram reservados. Observe que aqui nós não temos nenhuma interação com algum outro módulo, com algum outro bullet context. Então, é bem tranquilo, nós podemos mover esse event handler aqui para o nosso novo módulo sem nenhuma refatoração. Porém, quando nós falamos do handler de reserva criada,
+
+2
+00:00:30.020 --> 00:00:43.920
+Nós temos aqui a criação de uma instância de pagamento e nós salvamos essa instância de pagamento. Esse agregado de pagamento não pertence ao módulo de reservas, não pertence ao contexto de reservas. Então, nós não podemos ter essa lógica aqui dentro.
+
+3
+00:00:44.460 --> 00:01:12.850
+Bom, você poderia pensar, então, em criar um adapter, assim como nós fizemos na aula anterior. Nós poderíamos criar um use case aqui do lado de pagamentos, criar um adapter aqui dentro de reservas e, beleza, nós simplesmente chamaríamos este adapter e nós tiraríamos essa lógica aqui de dentro do contexto de reservas, tá? Porém, quando nós falamos em event handlers, nós precisamos, a todo custo, evitar operações síncronas, tá?
+
+4
+00:01:13.990 --> 00:01:40.670
+Porque quando nós emitimos um evento de domínio, este evento de domínio pode ter vários efeitos colaterais. Ele pode desencadear uma série de ações em vários outros agregados, até porque essa é uma das intenções de nós termos eventos de domínio. É que quando acontece alguma coisa no domínio, qualquer parte interessada, seja dentro daquele contexto ou em outro contexto, possa reagir àquele evento.
+
+5
+00:01:41.150 --> 00:02:04.130
+Bom, nós podemos, então, ter vários event renders. Aqui, no nosso caso, nós temos somente um para a reserva criada, porém nós poderíamos ter vários. Nós poderíamos, por exemplo, ter um contexto que coleta as estatísticas de reservas. Nós poderíamos, então, reagir às alterações nessas estatísticas para que a gente consiga calcular os preços das reservas, por exemplo.
+
+6
+00:02:04.130 --> 00:02:29.430
+Então, quanto mais reservas, mais caro fica o preço. Enfim, nós poderíamos ter vários renders para este evento específico. E se todos esses renders forem executados de forma síncrona, o nosso use case demoraria minutos para ser processado, para ser concluído. Nós teríamos um acoplamento muito grande. Se qualquer um desses renders falhasse por qualquer motivo,
+
+7
+00:02:30.370 --> 00:02:53.300
+a nossa operação, o nosso use case, a criação da reserva também falharia. Então, é inviável nós termos event handlers que executam as operações de forma síncrona, tá? Porque nós podemos criar vários event handlers. Além do mais, nós não sabemos o que está acontecendo no outro módulo. Então, quando eu chamo a adapter aqui em reservas, eu não preciso saber o que é que o...
+
+8
+00:02:53.300 --> 00:03:09.940
+o contexto de pagamentos vai fazer? Isso pode demorar ou não? Eu posso ter retries ou não, certo? Então, é importante que a gente trabalhe agora com comunicação assíncrona. Um outro motivo também de nós não trabalharmos com comunicação síncrona
+
+9
+00:03:10.090 --> 00:03:38.440
+é que toda vez que um novo contexto ou algum outro agregado se interessar naquele evento, nós precisamos vir aqui dentro de reservas e de forma explícita estabelecer aquela comunicação com aquele outro agregado, com aquele outro contexto, tá? Então, beleza. Já foram vários motivos aí para que a gente não tenha que trabalhar de forma assíncrona, mas para que a gente consiga trabalhar de forma assíncrona e de forma transparente para reservas. A ideia
+
+10
+00:03:38.440 --> 00:03:55.880
+é que quando nós tivermos este evento de reserva criada a gente simplesmente emita novamente repasse este evento e este evento ele seja capturado pelos outros módulos pelos outros contextos e bom uma forma que nós temos
+
+11
+00:03:55.880 --> 00:04:17.900
+para nós resolvermos esse problema, é nós trabalharmos com o que é chamado de event bus, ou um barramento de eventos, tá? Tem um ebook muito interessante aqui da Microsoft que fala sobre microserviços com .NET, tá? Porém, o que fala aqui é importante, pode ser utilizado em qualquer linguagem, em qualquer framework.
+
+12
+00:04:17.900 --> 00:04:36.020
+E ele traz aqui essa parte de comunicação baseada em eventos entre micro-serviços, que vai ser aplicada também para o nosso caso, que estamos trabalhando com módulos, mas que no futuro iremos migrar para micro-serviços. E tem uma imagem que ilustra muito bem o funcionamento de um event bus. Eu vou abrir aqui uma nova aba para...
+
+13
+00:04:36.020 --> 00:05:02.850
+facilitar a nossa visualização. Então, imagina que nós temos um back-end com o microserviço de catálogo aqui, e aqui aconteceu a alteração de um preço, tá? Bem parecido, inclusive, com o que acontece no nosso caso. Porém, os nossos preços, eles são um pouco mais dinâmicos, tá? Eles vão se alterar baseado no dia em que aquela hospedagem está sendo feita, em que aquela reserva, melhor dizendo, está sendo feita. Enfim, tem vários fatores que alteram o preço
+
+14
+00:05:02.850 --> 00:05:22.920
+das reservas. Por isso que nós utilizamos comunicação síncrona no nosso use case, tá? Mas aqui neste exemplo, imagine que este microserviço emite um evento de preço atualizado e ele não chama diretamente os outros microserviços. O que ele faz é simplesmente publicar este evento em um event bus.
+
+15
+00:05:23.440 --> 00:05:44.990
+Então, ele faz a publicação e, do outro lado, os microserviços que estão interessados nos eventos de atualização de preço, se inscrevem, fazem o subscribe neste canal, neste barramento de eventos, tá? Então, eu posso, sempre que eu precisar, eu posso criar um microserviço que faça o subscribe neste evento específico.
+
+16
+00:05:44.990 --> 00:06:08.780
+Sempre que aquele evento é publicado dentro do EventBus, o EventBus então entrega o evento para todos os microserviços, para todos os sistemas interessados naquele evento, tá? Bom, essa daqui é a ideia, é a abstração por trás de um EventBus, porém existem várias implementações. E aí nós vamos falar dos brokers de mensageria, né? Nós temos aqui, por exemplo, o ReptMQ,
+
+17
+00:06:08.780 --> 00:06:20.380
+o Azure Service Bus, poderíamos falar em Kafka, em SQS, enfim. Temos várias implementações para Event Bus, tá? Bom, mas...
+
+18
+00:06:21.340 --> 00:06:39.730
+Você poderia me falar, bom, eu estou modularizando o meu monolito e talvez eu não precise migrar para microserviços. Talvez eu queira simplesmente modularizar para diminuir o acoplamento, permitir que várias equipes trabalhem naquele monolito, porém sem...
+
+19
+00:06:39.730 --> 00:06:57.840
+migrar para microsserviços. Eu quero evitar essa complexidade de infraestrutura. Eu não quero criar novos recursos de infraestrutura, ter que trabalhar através da rede. Então, eu não queria ter esse problema aqui. Bom, não é um problema, na verdade. Existem implementações de event bus
+
+20
+00:06:57.840 --> 00:07:25.920
+que se baseiam também em SQL. Então, nós temos aqui, por exemplo, para a .NET, o Mass Transit, que é uma abstração para o EventBus, porém que possui várias formas de transportar os eventos. Ele pode transportar os eventos em memória. Então, para você testar em memória, é bem interessante. O problema de trabalhar em memória é que, se a sua aplicação cair, eventos que ainda não foram tratados, que ainda não foram manipulados, serão perdidos.
+
+21
+00:07:26.800 --> 00:07:55.320
+você poderia utilizar o Web GMQ, o Azure Service Bus, o SQS ou o próprio Postgres. Como nós trabalhamos já com Postgres, beleza, nós poderíamos utilizar o mesmo banco de dados e esse Master Transit aqui, ele utilizaria esse banco de dados para persistir os eventos, portanto, se algum evento ainda não foi manipulado e a aplicação cair, quando a aplicação voltar, o evento está salvo no banco de dados e o Master Transit vai entregar
+
+22
+00:07:55.320 --> 00:08:22.570
+para os consumidores aquele evento que ainda não foi manipulado, tá? Então, esse carinha aqui é bem interessante. E o legal dele também é que quando nós formos migrar, de fato, para microserviços, então basta nós trocarmos o Postgres por algum broker, né? Pelo ReptMQ, pelo Kafka, aqui no caso ele não suporta o Kafka, tá? Mas pelo Service Bus, pelo SQS, enfim, temos outras opções aqui. E a nossa refatoração, então, ela se torna muito mais simples.
+
+23
+00:08:22.570 --> 00:08:32.490
+Bom, isso eu estou falando aqui do mundo de .NET, né? Porém, é claro que para as outras linguagens, para os outros frameworks, também existem implementações de EventBus.
+
+24
+00:08:32.610 --> 00:09:00.450
+Eu dei uma olhada rápida aqui, eu vi que, por exemplo, tem o Spring Cloud Stream, para Java, para quem trabalha com Spring, e ele tem aqui várias implementações, eu achei bem interessante, bem mais, inclusive, do que o Mastronozet, porém, eu não encontrei nenhuma aqui para SQL, parece que é tudo para brokers mesmo, de mensageria. Porém, existe um aqui, que é o Eventuate Project, também com suporte, ou também para Java, para Spring,
+
+25
+00:09:00.450 --> 00:09:24.800
+E ele, nesse caso, já suporta MySQL, Postgres e outros bancos de dados relacionais, além de Message Brokers. Então, essa daqui é uma opção bem interessante para quem trabalha com Java. Temos também aqui, por exemplo, o Watermill para Go. Então, se você trabalha com Go, é uma outra opção aqui que suporta várias implementações. Observe aqui, Go Channel, Kafka,
+
+26
+00:09:24.800 --> 00:09:45.980
+N-A-T-S, Streaming, nunca tinha ouvido falar sobre isso, então, tem várias opções aqui, RaptMQ, suporta também SQL, SQS e SNS, tá? Então, dê uma procurada aí, caso na sua linguagem, caso você não esteja trabalhando com essas linguagens, dê uma procurada que com certeza você vai encontrar uma implementação de EventBus,
+
+27
+00:09:45.980 --> 00:10:08.980
+Caso você não encontre, você consegue implementar a sua aí também. Não é algo aí de outro mundo, tá? É uma implementação que você mesmo conseguiria fazer. Além disso, uma coisa interessante do Mass Transit é que ele permite, ou que ele possui, na verdade, a implementação do Outbox Pattern. Você pode utilizar o Outbox Pattern. Qual que é a ideia?
+
+28
+00:10:08.980 --> 00:10:32.270
+No nosso use case nós teremos o seguinte, nós precisamos publicar o evento, então imagina que a gente foi lá e criou a reserva, a gente inseriu no banco de dados, então a gente publica o evento e depois a gente comita, a gente faz o commit daquela alteração, daquela reserva que foi criada no banco de dados. Isso daqui poderia ser invertido, a gente poderia primeiro comitar no banco de dados e depois publicar.
+
+29
+00:10:32.860 --> 00:10:57.300
+Qual que é o problema? Imagina que eu publico o evento, porém na hora de dar commit aqui dá um erro. Ou então que a aplicação cai entre o momento da publicação e o commit. Não pense que isso não vai acontecer, tá? Isso daqui acontece e você precisa criar uma aplicação que ela é resiliente, que ela seja atômica nessas duas operações, a publicação e o commit. Uma outra coisa que pode acontecer também é você publicar
+
+30
+00:10:58.920 --> 00:11:24.260
+Se você estiver trabalhando com um broker em memória, às vezes a publicação deu certo, tá? A mensagem chegou aqui, vamos dizer aqui no seu event bus, beleza. Porém, ela ainda não foi trabalhada pelos consumidores, tá? Os consumidores ainda não processaram a mensagem. Já foi feito o commit, porém a sua aplicação cai e você perdeu a mensagem também. Então, você precisa de alguma forma de resolver esse problema, tá?
+
+31
+00:11:24.350 --> 00:11:33.050
+Bom, o Mass Transit implementa o Outbox Pattern, e se você não utilizar o Mass Transit e utilizar aqui uma lib que não...
+
+32
+00:11:33.160 --> 00:11:59.480
+que não implementa o Outbox, você pode implementar aí do seu lado. Qual que é a ideia? No momento de você publicar, na verdade, o que você vai fazer aqui, o que a sua lib vai fazer, é inserir os dados daquele evento, inserir as informações do evento no banco de dados. No banco de dados que você utiliza para salvar, para persistir as alterações do seu domínio, para persistir as informações do seu modelo.
+
+33
+00:11:59.480 --> 00:12:29.470
+Então, no nosso caso aqui nós estamos utilizando Postgres, então na hora de publicar, quando eu der o publish, ele não vai publicar de fato para o broker. Não vai entregar para nenhum consumidor. Na verdade, ele vai inserir ali um registro daquele evento no Postgres. Eu poderia ter vários eventos, tá? Ele inseriria todos esses eventos no Postgres. Porém, ele faz essa inserção utilizando a mesma transação que você está utilizando para persistir as alterações daquele use case,
+
+34
+00:12:29.470 --> 00:12:40.940
+Então, as alterações, os eventos, de fato, somente serão publicados no momento em que nós dermos o commit, tá? Então, no momento em que acontecer o commit,
+
+35
+00:12:41.620 --> 00:13:07.060
+tanto as alterações realizadas naquele use case como os eventos serão, então, persistidos no banco de dados na mesma transação. Se alguma coisa falhar, nós teremos o rollback e nenhuma informação, então, será persistida. Após o commit dos eventos e após o commit das alterações do seu use case, então, entra em ação o mass transit, tá? Vou chamar aqui somente de event bus.
+
+36
+00:13:09.010 --> 00:13:37.980
+Vamos chamar aqui de eventBuzz. Deixa eu só ajustar aqui um pouco mais e aumentar. Esse eventBuzz aqui agora, ele vai fazer o... Vai ler os eventos que foram salvos aqui no Postgres. Ele roda em background. Então, nós não temos essa comunicação síncrona, tá? Eu não preciso esperar que o eventBuzz leia do Postgres para sair aqui do publish ou do commit. Então, ele lê esses eventos e ele vai, então, entregar para o broker, tá?
+
+37
+00:13:38.920 --> 00:13:49.720
+Então, nós vamos ter aqui o broker, que pode ser o ReptMQ, como nós já vimos. Pode ser aqui o ReptMQ, o Kafka ou o Postgres.
+
+38
+00:13:50.450 --> 00:14:09.990
+Então, se for o Postgres, primeiro ele salva o evento, implementando aqui o Outbox Pattern, depois o eventBus lê este evento que está aqui, então persiste no Postgres agora como um evento de fato que precisa ser entregue a um determinado consumidor, ou então ele vai entregar para o WebMQ ou para o Kafka.
+
+39
+00:14:09.990 --> 00:14:33.210
+Bom, se acontecer um problema aqui antes de o EventBus conseguir publicar no broker, não tem nenhum problema, tá? A gente não vai perder a mensagem, porque a mensagem ela já foi persistida aqui anteriormente. Na hora que a sua aplicação subir de novo, o EventBus começa a rodar, então ele vai identificar as mensagens que foram inseridas aqui no Postgres e que ainda não foram publicadas
+
+40
+00:14:33.210 --> 00:15:00.430
+para o broker. Não foram publicadas no broker. E beleza. E nós já temos aqui a atomicidade nessa operação. A gente não perde as informações. É claro que a consistência continua sendo eventual. Não será uma consistência forte. Porém, nós temos a garantia de que os eventos não serão perdidos ou de que a gente não vai publicar eventos em operações que, na verdade, elas foram desfeitas, em que nós demos rollback naquela operação.
+
+41
+00:15:00.550 --> 00:15:29.540
+Beleza? Nós não vamos entrar em detalhes aqui sobre Outbox Pattern, então anote aí, caso você tenha interesse em conhecer mais sobre isso. Outbox Pattern, dê uma procurada aí. Nós não vamos implementar, não vamos utilizar, porém, o Mass Transit é atítulo de curiosidade, ele implementa isso, ele permite, na verdade, que a gente habilite o Outbox, não está habilitado por padrão, mas ele permite que a gente habilite, e aí ele utiliza o mesmo contexto do Entity Framework,
+
+42
+00:15:29.540 --> 00:15:54.180
+Dentro daquele contexto, a mesma transação, para então fazer a persistência desses eventos no outbox. Outbox, porque geralmente as pessoas criam uma tabela de outbox dentro do banco de dados, onde estão essas mensagens que ainda não foram lidas pelo EventBus e que não foram publicadas para o broker. Depois que a mensagem é publicada, então essa mensagem geralmente é excluída da tabela de outbox.
+
+43
+00:15:54.870 --> 00:16:03.170
+Beleza? Então, muita coisa, muitos conceitos, porém vai ficar tudo muito mais claro quando nós partirmos para a implementação, o que nós faremos na nossa próxima aula.
+

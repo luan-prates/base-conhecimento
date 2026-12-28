@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:30.240
+Olá, pessoal. Seja bem-vindo à nossa sétima aula. Nessa aula, a gente vai detalhar um tema que nós já comentamos, que é como nós vamos criar APIs que respeitem o contexto do tenant. Beleza? E aí, esse slide ficou um pouquinho gordo, mas é para a gente deixar aqui para vocês o máximo possível de armadilhas que você pode acontecer ao criar essas APIs. A primeira delas que você pode acontecer contigo é a falta de edicação no tenant. A gente faz a requisição sem especificar qual é o tenant. Nossa, vai ser horrível.
+
+2
+00:00:30.860 --> 00:01:00.280
+Como é que é o controlo, como é que a consulta vai ser feita lá? Meio impossível. Outro problema que pode acontecer é extrair de forma incorreta o dado do XTenant AG. Ele pode ser lido, não é validado e nem é propagado para o service, para o repository e para ir para frente. Isso aí também é um problema. Outro problema é que você pode ler, você pode validar, você pode propagar, mas você pode não filtrar lá no repository, na camada, na ponta final. Também é outro problema.
+
+3
+00:01:00.660 --> 00:01:20.360
+Tá certo? E aí, vamos dizer que um outro problema que você pode ter é a validação de autorização. O tenente A pode acessar dados do tenente B se você não validar as permissões dele. Um exemplo. O produto 1230 do cliente B. Aí alguém do cliente A contou que dele vale, tudo bonitinho, chegou lá e...
+
+4
+00:01:20.730 --> 00:01:47.070
+botou um ID de um produto que é do tenant B. Se você não validar isso através dos mecanismos que nós estamos mostrando, ele vai exibir o dado. Ele é um cliente autorizado, ele é um cliente que tem permissão de acessar, mas aquele dado não é dele. Houve um vazamento, tá? Vazamento de cache. Nós não estamos mais falando de bug, estamos falando de cache de dados. Vou dar um exemplo. Quando é single tenant, por exemplo, products, lista de produtos do meu sistema.
+
+5
+00:01:47.780 --> 00:02:16.280
+Aquele produce, aquele cache chamado produce, ele é só de um único tenant, porque o meu sistema é single tenant. No caso em multi-tenant, a chave do cache tem que conter também a identificação do tenant, para eu saber que aquele cache é daquele usuário, para ele não ler o cache de produtos de outro tenant. E aí pode acontecer também um vazamento de cache. Pet operations, ou seja, operações em lote, podem processar dados em multi-tenant. Ok, pode até ser uma operação que faça sentido isso, mas o pior de tudo
+
+6
+00:02:17.330 --> 00:02:42.990
+Vou dar um exemplo. Alguma coisa de estoque lá que ela está fazendo. Ela começa a ler dados de outro tenente e gerar um saldo de estoque errado, porque ela pegou um tenente que não tinha nada a ver com ela, um produto com nome similar ou qualquer outra coisa assim. Já pensou o problema que você pode ter? Reprocessar tudo isso? Você tem que garantir também que em processamento em bad, processamento assim, através de jobs, você também tem que respeitar o contexto de multitenância.
+
+7
+00:02:43.400 --> 00:03:09.660
+APIs administrativas têm que servir para a administração. É para nós, desenvolvedores, suporte, pessoal de produto. APIs administrativas não devem ser exportadas em todos os tênis, a não ser que você seja um super admin e que você realmente precise desses dados. E também tem a questão do GraphQL Overfetching, que é o quê? Ele pode também retornar dados de outro cliente se você não criar um resolver que filtre esses tênis.
+
+8
+00:03:10.130 --> 00:03:29.800
+Então, é similar ao REST, ele tem ali o middleware que vai filtrar, o resolver vai resolver aquele tenant ali que chegou para ele, tá bom? E quais são os princípios para você fazer um design de API múltiplo e seguro, tá certo? Para construir um API você tem três princípios. O primeiro deles, se eu voltar aqui no slide anterior, é o quê? É a...
+
+9
+00:03:30.060 --> 00:03:59.620
+A porta de entrada, a primeira coisa é validar na entrada. O segundo é o ler e propagar, e o terceiro é filtrar. Tudo isso se resume a esses três pilares. É ler, validar e propagar, e filtrar. Beleza? E aí, o tenant ID tem que ser obrigatório na porta de entrada. Não chegou o tenant ID 401. Eu não conheço, então não estou autorizado, independente do método que você utilizar. A extração, não coloque a extração desse cara, esse código,
+
+10
+00:03:59.860 --> 00:04:14.420
+duplicado em todos os endpoints, em todos os controladores. Crie um middle separadinho, porque fica muito mais fácil se você evoluir isso um dia, se você dar manutenção um dia, dar o código num local único e todo mundo vai receber essa atualização, todos os seus controles vão receber essa atualização, vai ser muito legal.
+
+11
+00:04:14.950 --> 00:04:44.650
+A propagação tem que ser automática, injete no contexto, crie um tenant context, um authentication context, um security context, o que você preferir. E aí você vai passar isso para frente lá e quem precisa ler vai ler e vai fazer o trabalho que ele tem que fazer na camada dele. A validação tem que ser de múltiplo nível, ou seja, o tenant é derivado, ele existe, a operação daquele tenant, a filtragem lá do outro lado, tá bom? Trabalhe sempre com o princípio do menor privilégio, nós já conversamos sobre isso, ou seja,
+
+12
+00:04:45.000 --> 00:05:10.680
+Nada de expor muito dados, nada de uma query superpoderosa que vai trazer muita coisa, um usuário que tem acesso a muita coisa ou tem que estar atualizado com os dados que ele tem acesso. A auditoria é cara, mas ela tem que ser completa e ela tem que gerar valor para a empresa. É possível fazer debug. A única pegadinha dessa questão de auditoria é audit e log dados que podem ser auditados e logados.
+
+13
+00:05:10.990 --> 00:05:22.070
+Tome cuidado com a LGPD para não expor dados sensíveis e você ter um problema com a lei, tá certo? E teste de isolamento, sempre guardem ali, nós falamos isso bastante no slide de teste, na aula de teste.
+
+14
+00:05:22.610 --> 00:05:51.400
+para filtrar e criar as barreiras para você lá. Garante isso de uma forma muito legal. Beleza? Implementação ali segue em Java e em Go da mesma forma. Middleware para interceptar e extrair e validar. O HashtagController ali. E o SneakAds que vai receber isso. O Gateway vai propagar e isolar. E o GraphQL resolve Middleware também da mesma forma e a configuração no servidor. Beleza? A implementação na API GraphQL é muito similar. Você tem o Schema GraphQL, você tem o Resolver,
+
+15
+00:05:51.760 --> 00:06:20.460
+que vai validar o tenant, o middle é lado do lado, o GraphQL conta com o tenant lá bonitinho, e a configuração no GraphQL. Show de bola. Não vamos detalhar mais, aprofundar em GraphQL, mas segue a mesma linha para vocês saberem. Tá bom? Teste de API multi-tenancy. Galera, mais uma vez, teste. Teste de isolamento, Java, Mac, MVC, Google Cloud TV Test ou qualquer outra biblioteca. Cenário de acesso negado. Não mandou o tenant, bloqueia. Não tem acesso, bloqueia.
+
+16
+00:06:20.800 --> 00:06:49.590
+o header faltou, bloqueia, tenant inválido, bloqueia, isolamento de batch, muito importante também, então garanta esses cenários, tá bom? E vamos falar agora de desafios de boas partes para encerrar essa aula. Os desafios você pode encontrar. Complexidade, tá? Normal, somente de início. Performance, para teste principalmente, pode acontecer e toda vez você tem um intercepto ali, um código no meio. Pô, pô, pode ir direto no banco de dados, é muito mais rápido. Poderia, mas aí você não tem outras garantias. Testes, né?
+
+17
+00:06:49.890 --> 00:07:14.060
+vai ter que criar mais testes, documentar mais também, e também a questão do GraphQL n mais um. Certo? E boas práticas. Mídia descentralizada, nós falamos. Defesa em camadas, ou seja, eu tenho várias camadas de defesa. Logs que vão me ajudar a detalhar o que eu preciso. Rate limit, aquele já atingiu aquele limite. A documentação tem que ser uma boa prática. Documentação viva.
+
+18
+00:07:14.310 --> 00:07:43.520
+e testes automatizados, como nós falamos. Cara, vai validar para você ali. Ao ter uma linha em algum lugar, o teste tem que pegar se falhar alguma coisa. Beleza? Aí eu trouxe uma tabelinha aqui bem rápida. Aspectos. Especificação do tenant. Linha REST é o header. Subdomínio é o path. GraphQL também pode ser header. JWT é o GraphQL Context. Validação e isolamento. Builder, Control e Gateway. Context Builder, Resolver e Data Loader. Risco de várias humildidades. Queres não filtrados e endpoints. Pode acontecer. Resolver não valida o tenant Overfetch.
+
+19
+00:07:44.680 --> 00:08:11.890
+Performance, boa, requisições granulares. Chegou ali e bateu. E aí o GraphQL pode ter aquele problema do NMASO, senão otimizado com batch. Flexibilidade para clientes, limitada, de pontes são fixos. E no caso do GraphQL, que é onde ele brilha, é alto. O cliente pode escolher os campos exatos, no contexto exato, e aí, ali na árvore dele e vai. Complexidade de implementação é baixa, padrão HTTP, muito comum, muito tranquilo. E com o GraphQL ali de mediana, até a equipe
+
+20
+00:08:12.140 --> 00:08:38.850
+Pega uma maturidade e pode ser que seja de alta para média. Tá bom? Testabilidade. O RACH é alta. MockVC, RACH Assure, tem bastante coisa. E também no GraphQL, tem várias formas de você testar. Beleza? APIs como fronteira de segurança. Você tem o seu App Gateway, você tem o seu Firewall, a sua aplicação também recebe e consegue validar para você também. A gente é camada através de camada de segurança.
+
+21
+00:08:39.120 --> 00:08:57.160
+É uma defesa encamada de ser muito bom e muito maduro, tá? Invistam nisso. E invistam em validação e teste desde o design do software. Já pense ali quando você estiver projetando e validar e testar. Beleza? Próxima aula vamos falar de como ver seu endpoint sem criar dúvida técnica e tênis. Show? Te vejo na próxima.
+

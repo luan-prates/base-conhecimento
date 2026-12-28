@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.600
+Salve, Daz, beleza?
+
+2
+00:00:01.380 --> 00:00:04.800
+Agora que temos a imagem em base, as dependências instaladas,
+
+3
+00:00:05.060 --> 00:00:07.520
+o usuário definido e o diretor de trabalho,
+
+4
+00:00:07.840 --> 00:00:10.540
+vamos instalar as bibliotecas da aplicação Node,
+
+5
+00:00:10.700 --> 00:00:15.900
+ou seja, gerar a NodeModules para deixá-la disponibilizada para o container.
+
+6
+00:00:16.760 --> 00:00:18.800
+Para isso, vamos usar o comando copy
+
+7
+00:00:18.800 --> 00:00:22.080
+para copiar o arquivo package.json para a imagem
+
+8
+00:00:22.080 --> 00:00:25.340
+e o comando run para instalar as dependências.
+
+9
+00:00:25.620 --> 00:00:34.620
+Essa é uma prática comum, copiar alguma coisa para dentro do container e logo em seguida usar um run para executar alguma coisa que foi copiado.
+
+10
+00:00:34.620 --> 00:00:40.500
+Como nós não temos o package.json, posso gerar inclusive dentro do próprio container, não preciso nem do node na minha máquina.
+
+11
+00:00:50.260 --> 00:01:05.420
+minha máquina. Então eu vou fazer aqui o comando docker run menos v compartilhando a minha pasta com o orcdir que estará dentro do container que é barra home barra node barra app menos it para que eu possa já acessar o bash. Então já estou no meu diretório, eu vou fazer o npm init menos y. Aí ele vai gerar o package.json que pertence ao meu usuário.
+
+12
+00:01:05.660 --> 00:01:06.480
+Ok.
+
+13
+00:01:10.920 --> 00:01:11.880
+Então, já tenho aqui um arquivo base que não tem nenhuma dependência ainda.
+
+14
+00:01:14.700 --> 00:01:18.960
+Portanto, eu posso fazer um copy package.json para ponto barra.
+
+15
+00:01:19.240 --> 00:01:21.460
+Ele vai copiar justamente para o diretório de trabalho.
+
+16
+00:01:21.460 --> 00:01:24.320
+Logo em seguida, eu rodo o npm install.
+
+17
+00:01:21.460 --> 00:01:21.620
+justamente para o diretório de trabalho.
+
+18
+00:01:24.240 --> 00:01:28.240
+Logo em seguida, eu rodo o npm install.
+
+19
+00:01:33.660 --> 00:01:33.940
+Aqui eu já posso fazer um npm install express.
+
+20
+00:01:37.080 --> 00:01:37.900
+A gente vai acabar usando isso depois, mas só para fazer um teste no momento.
+
+21
+00:01:40.640 --> 00:01:40.720
+Obviamente, ele vai acabar gerando aqui a minha NodeModules,
+
+22
+00:01:42.340 --> 00:01:47.500
+mas eu não quero essa NodeModules no momento. Eu quero que ela seja gerada aqui no processo da imagem.
+
+23
+00:01:48.120 --> 00:01:52.020
+Então, agora, eu posso fazer justamente novamente
+
+24
+00:01:52.020 --> 00:01:55.640
+o comando de build. Ele vai fazer um install.
+
+25
+00:01:56.200 --> 00:01:59.240
+Uma vantagem dessa prática é que o Docker faz caching
+
+26
+00:01:59.240 --> 00:02:04.060
+da layer do comando run. Então, se o
+
+27
+00:02:04.060 --> 00:02:07.600
+package.json não mudar, o Docker vai usar o cache
+
+28
+00:02:07.600 --> 00:02:11.640
+e não vai executar o npm install. Ou seja,
+
+29
+00:02:12.220 --> 00:02:16.020
+ele vai usar já a node modules que está armazenado aqui
+
+30
+00:02:16.020 --> 00:02:20.360
+nessa layer que ele acaba gerando para a imagem. Então, isso vai economizar
+
+31
+00:02:20.360 --> 00:02:24.420
+muito tempo. Na teoria,
+
+32
+00:02:35.380 --> 00:02:35.960
+gerar essa node modules aqui seria necessário, porque, claro, eu já quero ter essa NodeModules disponível para que eu possa executar a minha aplicação em desenvolvimento.
+
+33
+00:02:48.100 --> 00:02:48.360
+Mas isso vai causar um problema, porque se usarmos um volume para sincronizar o código-fonte do projeto com o container, então a NodeModods que foi gerada na imagem será sobrescrita pelo volume.
+
+34
+00:02:49.340 --> 00:02:50.740
+Vamos fazer um teste.
+
+35
+00:02:59.020 --> 00:02:59.860
+Com essa imagem aqui que foi gerada, se eu executar um container baseado nessa imagem sem o volume,
+
+36
+00:03:06.800 --> 00:03:12.760
+nós vamos ver que a NodeMods está lá e tem conteúdo nessa NodeModules. Mas o problema está justamente no uso do volume, porque nós vamos querer usar o volume para sincronizar
+
+37
+00:03:12.760 --> 00:03:19.760
+os arquivos que nós estamos alterando localmente para o container. Então dessa forma aqui,
+
+38
+00:03:21.140 --> 00:03:25.620
+se eu fizer um ls, a node modules não está lá, por quê?
+
+39
+00:03:26.240 --> 00:03:27.160
+porque quando
+
+40
+00:03:27.160 --> 00:03:30.040
+o container iniciar
+
+41
+00:03:30.040 --> 00:03:31.980
+o docker vai pegar
+
+42
+00:03:31.980 --> 00:03:33.880
+todo esse conteúdo
+
+43
+00:03:33.880 --> 00:03:34.900
+que está aqui
+
+44
+00:03:34.900 --> 00:03:38.160
+e mandar justamente
+
+45
+00:03:38.160 --> 00:03:39.160
+para
+
+46
+00:03:39.160 --> 00:03:41.560
+a pasta
+
+47
+00:03:41.560 --> 00:03:44.160
+app
+
+48
+00:03:44.160 --> 00:03:46.480
+então ele sobrescreve tudo que está lá a pasta app.
+
+49
+00:03:48.240 --> 00:03:50.620
+Então ele sobrescreve tudo o que está lá, sobrescrevendo
+
+50
+00:03:50.620 --> 00:03:52.300
+a NodeModules que está
+
+51
+00:03:52.300 --> 00:03:54.220
+ali no layer da imagem.
+
+52
+00:03:54.580 --> 00:03:56.260
+Para resolver isso, mais à frente
+
+53
+00:03:56.260 --> 00:03:58.420
+iremos montar um script que vai
+
+54
+00:03:58.420 --> 00:04:00.240
+ser executado no início do container
+
+55
+00:04:00.240 --> 00:04:02.520
+e ele vai gerar a NodeModules
+
+56
+00:04:02.520 --> 00:04:04.120
+através do npm install.
+
+57
+00:04:05.220 --> 00:04:09.460
+Mas, essa situação só acontece em linguagens de programação
+
+58
+00:04:09.460 --> 00:04:14.980
+que geram essas dependências que precisam ficar junto com o código-fonte,
+
+59
+00:04:14.980 --> 00:04:21.380
+como é o caso do Node.js, Python, dependendo às vezes da forma que você está trabalhando,
+
+60
+00:04:21.800 --> 00:04:24.020
+Ruby, PHP e etc.
+
+61
+00:04:24.580 --> 00:04:29.120
+Já para outras linguagens, como Java, Go, C Sharp e etc.,
+
+62
+00:04:29.120 --> 00:04:34.440
+não precisamos fazer isso, porque as dependências são geradas em um diretório separado
+
+63
+00:04:34.440 --> 00:04:37.540
+e não precisam ficar junto com o código-fonte.
+
+64
+00:04:37.540 --> 00:04:42.400
+Aí a estratégia do copy e run vai funcionar muito bem.
+
+65
+00:04:42.900 --> 00:04:55.580
+Então, para esse caso dessas linguagens, você pode justamente usar a duplinha, copiar o seu manifesto das dependências e fazer a instalação na própria imagem.
+
+66
+00:05:02.940 --> 00:05:06.180
+esse problema que a gente acabou de ver, é chamada de volume anônimo. O Docker cria um volume da pasta da imagem,
+
+67
+00:05:06.780 --> 00:05:11.360
+então mesmo tendo um volume para sincronizar o código-fonte,
+
+68
+00:05:11.920 --> 00:05:14.800
+a NodeModules seria preservada.
+
+69
+00:05:15.140 --> 00:05:19.300
+Vamos ver um exemplo de como funciona esse volume anônimo com esse comando.
+
+70
+00:05:19.740 --> 00:05:26.000
+Nós vamos fazer um docker run apontando o volume como nós apontaríamos de modo normal pegando o
+
+71
+00:05:26.000 --> 00:05:30.440
+diretório local, mandando para o diretório de trabalho, que é o bar home, bar node,
+
+72
+00:05:30.520 --> 00:05:36.760
+bar app, mas nós vamos passar mais um v que vai apenas especificar o caminho da node modules
+
+73
+00:05:36.760 --> 00:05:48.120
+dentro do container. O que isso vai fazer? Isso vai fazer com que nós tenhamos a sincronização dos arquivos locais com o container.
+
+74
+00:05:48.880 --> 00:06:04.080
+A NodeModules estará presente com todos os arquivos necessários, mas a pasta não estará disponível localmente.
+
+75
+00:06:04.080 --> 00:06:05.240
+Ela só é criada local como um apontamento. mas a pasta não estará disponível localmente.
+
+76
+00:06:09.360 --> 00:06:10.060
+Ela só é criada local como um apontamento.
+
+77
+00:06:15.900 --> 00:06:16.040
+Então, o volume anônimo preserva uma pasta que está dentro da imagem.
+
+78
+00:06:21.640 --> 00:06:21.820
+Isso aqui não resolve o problema, porque a IDE não consegue fazer a indexação.
+
+79
+00:06:23.400 --> 00:06:23.780
+Isso aqui é totalmente inviável.
+
+80
+00:06:27.520 --> 00:06:31.860
+Só estou mostrando para saber que isso aqui seria possível, uma possível solução. Até se a gente não precisasse que uma IDE sincronizasse
+
+81
+00:06:31.860 --> 00:06:35.460
+aqui os arquivos das libs, aí sim.
+
+82
+00:06:35.880 --> 00:06:39.160
+Mas claro que a gente vai querer autocomplete e tudo mais que a IDE
+
+83
+00:06:39.160 --> 00:06:43.520
+serve ao desenvolvedor. O uso dessa dupla copy-run
+
+84
+00:06:43.520 --> 00:06:47.540
+é muito interessante porque uma vez que eu já tenha NodeModels
+
+85
+00:06:47.540 --> 00:06:55.240
+gerada aqui na imagem, ela já fica disponível lá no container. Mas obviamente a gente viu que uma vez compartilhando
+
+86
+00:06:55.240 --> 00:07:07.940
+um volume da pasta corrente para a pasta de trabalho, a gente não vai conseguir esse cenário. Mas podem ter máquinas, isso hoje é cada
+
+87
+00:07:07.940 --> 00:07:11.480
+vez mais exceção, em que
+
+88
+00:07:11.480 --> 00:07:16.000
+colocar esse script que nós vamos criar
+
+89
+00:07:16.000 --> 00:07:20.200
+para poder fazer a inicialização, ele vai rodar o npm install,
+
+90
+00:07:20.200 --> 00:07:23.260
+pode fazer que o processo de início do container
+
+91
+00:07:23.260 --> 00:07:25.020
+atrase um pouquinho.
+
+92
+00:07:29.700 --> 00:07:30.260
+Então, para esse cenário de lentidão, por isso que é muito específico,
+
+93
+00:07:35.540 --> 00:07:36.500
+a gente pode continuar usando essa duplinha, mas em vez de instalar,
+
+94
+00:07:39.120 --> 00:07:39.680
+vamos supor que no barra home, barra node, barra app,
+
+95
+00:07:42.000 --> 00:07:42.900
+a gente colocaria, na verdade, no outro diretório.
+
+96
+00:07:48.460 --> 00:07:52.280
+Vamos supor que fosse um diretório aqui no próprio diretório do usuário, que fosse um cache então dentro desse script ao invés de
+
+97
+00:07:52.280 --> 00:07:56.160
+fazer o npm install, nós vamos pegar esse cache
+
+98
+00:07:56.160 --> 00:07:57.620
+que sempre vai permanecer
+
+99
+00:07:57.620 --> 00:08:03.380
+na verdade vai ser essa parte que vai gerar o cache, ela sempre vai permanecer
+
+100
+00:08:03.380 --> 00:08:07.360
+ali como cache na layer da imagem.
+
+101
+00:08:07.960 --> 00:08:12.420
+E aí, lá dentro do script, é copiado da pasta
+
+102
+00:08:12.420 --> 00:08:17.240
+barra home, barra node, cache, para a pasta app.
+
+103
+00:08:17.240 --> 00:08:19.840
+Esse processo aqui é muito mais veloz.
+
+104
+00:08:19.920 --> 00:08:23.000
+Mas o copy ainda a gente pode fazer com um camaradinha chamado de rsync,
+
+105
+00:08:23.400 --> 00:08:26.360
+que ele só acrescenta ali as diferenças.
+
+106
+00:08:26.480 --> 00:08:35.560
+Enfim, então eu estou falando sobre esse cenário porque ele pode acontecer se você ver que o container está demorando muito ali para poder fazer essa instalação.
+
+107
+00:08:36.040 --> 00:08:37.840
+Aí você pode usar essa estratégia.
+
+108
+00:08:37.840 --> 00:08:40.540
+Eu descrevi ela num vídeo do nosso canal do YouTube.
+
+109
+00:08:40.640 --> 00:08:44.140
+Eu vou colocar o link na próxima aula.
+
+110
+00:08:47.980 --> 00:08:50.840
+Mas somente se você tiver esse problema de performance, mas aquele recurso também do file
+
+111
+00:08:50.840 --> 00:08:56.060
+synchronized share, que eu passei lá atrás também
+
+112
+00:08:56.060 --> 00:09:00.140
+seria uma outra alternativa, mas claro que você tem que ter uma
+
+113
+00:09:00.140 --> 00:09:03.640
+versão paga do docker desktop
+
+114
+00:09:03.640 --> 00:09:08.840
+justamente aquele recurso que é um recurso experimental
+
+115
+00:09:08.840 --> 00:09:12.180
+na verdade é o contrário, Synchronized File Shares
+
+116
+00:09:12.180 --> 00:09:16.540
+mas às vezes você pode não estar utilizando o Docker Desktop também
+
+117
+00:09:16.540 --> 00:09:20.160
+então essa alternativa aqui pode ser interessante
+
+118
+00:09:20.160 --> 00:09:24.520
+a gente só precisa saber do que é possível, de como resolver essas questões
+
+119
+00:09:24.520 --> 00:09:29.000
+esse vídeo aqui vai esclarecer também mais ainda fundamentos do docking.
+
+120
+00:09:29.000 --> 00:09:35.000
+Então dê uma olhada, mesmo que você não vá usar essa estratégia, porque ela é interessante.
+
+121
+00:09:37.000 --> 00:09:46.360
+Por enquanto a gente vai deixar isso aqui para o caso do Node, mas eu já falei que não é necessário. Nós vamos fazer a instalação diretamente
+
+122
+00:09:46.360 --> 00:09:54.900
+no container que vai ser mais do que suficiente. No final das contas, hoje, o Docker tem esses
+
+123
+00:09:54.900 --> 00:10:04.320
+recursos como o VirtuFS, que pode ser usado no Linux e no Mac, que aceleram essa sincronização
+
+124
+00:10:04.320 --> 00:10:05.680
+e também muitas melhorias,
+
+125
+00:10:05.780 --> 00:10:08.060
+o grande problema é a questão do volume,
+
+126
+00:10:08.200 --> 00:10:10.080
+porque a gente acaba tendo que usar o volume
+
+127
+00:10:10.080 --> 00:10:12.360
+sempre para poder sincronizar os arquivos
+
+128
+00:10:12.360 --> 00:10:15.300
+da nossa máquina com o container.
+
+129
+00:10:15.460 --> 00:10:18.460
+No final das contas, você tem os arquivos do seu host,
+
+130
+00:10:19.820 --> 00:10:21.600
+aí eles ficam numa pastinha
+
+131
+00:10:21.600 --> 00:10:23.700
+que ficam em barra
+
+132
+00:10:23.700 --> 00:10:28.520
+lib barra docker, etc, etc, etc.
+
+133
+00:10:29.500 --> 00:10:32.180
+Aí é essa pasta que é montada no container.
+
+134
+00:10:32.580 --> 00:10:33.340
+É assim que acontece.
+
+135
+00:10:33.480 --> 00:10:36.360
+Então toda vez que você edita um arquivo no seu host,
+
+136
+00:10:37.740 --> 00:10:40.000
+ele vai para essa pasta que está montada lá no container.
+
+137
+00:10:40.000 --> 00:10:41.000
+Está copiando.
+
+138
+00:10:42.540 --> 00:10:48.740
+E num cenário que eu tenho muitos arquivos, isso pode ter degradação de performance.
+
+139
+00:10:49.180 --> 00:10:53.740
+É importante que a gente entenda o que está acontecendo por debaixo dos panos.
+
+140
+00:10:54.020 --> 00:10:59.600
+Existem inclusive modos na hora de se criar um volume, eu posso criar um volume nesse modelo aqui.
+
+141
+00:11:00.160 --> 00:11:07.680
+Posso colocar o pwd, dois pontos, barra 1, barra node, barra app, e aqui eu posso colocar um cached no final.
+
+142
+00:11:08.240 --> 00:11:16.300
+Isso aqui significa que a sincronia dos arquivos vai ter um atraso para a minha máquina.
+
+143
+00:11:16.300 --> 00:11:23.580
+Vamos pensar que nesse caso aqui da nossa aplicação ser sincronizada lá para o container não faria sentido.
+
+144
+00:11:27.280 --> 00:11:35.220
+a aplicação ser sincronizada lá para o container não faria sentido, mas às vezes tem volumes que você está criando que não precisa necessariamente disso estar atualizado na sua máquina, o que interessa é que esteja dentro do container.
+
+145
+00:11:35.340 --> 00:11:38.180
+Se tiver um pequeno atraso para poder sincronizar para a máquina, ok.
+
+146
+00:11:38.580 --> 00:11:51.940
+A gente vai acabar utilizando isso aqui lá com o dev container, mas nesse momento aqui não vai fazer sentido, é só também da gente saber de possibilidades para contornar determinadas situações.
+
+147
+00:11:52.200 --> 00:12:01.060
+Então, pronto, estamos aqui com essa primeira parte, depois a gente vai refatorar para poder resolver aquele problema ali, vamos seguindo, é isso aí e até a próxima.
+

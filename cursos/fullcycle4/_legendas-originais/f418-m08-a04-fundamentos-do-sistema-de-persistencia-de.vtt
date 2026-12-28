@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:06.760
+Nesta aula nós vamos falar sobre o sistema de persistência das mensagens no stream.
+
+2
+00:00:07.000 --> 00:00:11.440
+Isso vai deixar mais claro ainda do porquê que nós temos um throughput alto
+
+3
+00:00:11.440 --> 00:00:17.000
+para lidar com as mensagens de uma forma geral, tanto para armazenamento quanto para consumo.
+
+4
+00:00:18.400 --> 00:00:23.620
+Na verdade, esse sistema utiliza um pouco do que nós já aprendemos com as filas quorum.
+
+5
+00:00:23.760 --> 00:00:26.480
+Então aqui nós temos os dois lados da moeda.
+
+6
+00:00:27.120 --> 00:00:34.540
+Quando nós estamos nas filas quorum, uma vez que é publicado as mensagens, ou também o consumo tem algumas operações que acontecem, tudo fica
+
+7
+00:00:34.820 --> 00:00:36.920
+ali no shared wall, o
+
+8
+00:00:37.820 --> 00:00:39.820
+write ahead log.
+
+9
+00:00:39.920 --> 00:00:43.120
+Então ele já persiste ali porque se acontecer
+
+10
+00:00:43.580 --> 00:00:48.360
+qualquer erro depois ele pode de fato armazenar aonde é necessário,
+
+11
+00:00:48.980 --> 00:00:50.560
+que são os arquivos de segmento.
+
+12
+00:00:50.640 --> 00:00:57.380
+Ele faz o flush, ele pode armazenar várias mensagens de uma vez nesses arquivos de segmento que são indexados.
+
+13
+00:00:57.380 --> 00:01:03.980
+Nós já vimos esses arquivos aqui no curso, que é onde os consumidores vão ler as mensagens.
+
+14
+00:01:07.780 --> 00:01:08.880
+Isso aqui garante uma confiabilidade muito grande?
+
+15
+00:01:14.740 --> 00:01:17.400
+Pois, na verdade a gente pode falar durabilidade e confiabilidade.
+
+16
+00:01:22.440 --> 00:01:23.660
+Logo quando a mensagem, já tem que fazer alguma coisa na mensagem, vai para o ShareAlderWall.
+
+17
+00:01:26.420 --> 00:01:27.540
+Depois, se o nó volta a funcionar, ok.
+
+18
+00:01:30.740 --> 00:01:31.580
+Ele tem condição de fazer o flush.
+
+19
+00:01:32.240 --> 00:01:32.660
+Esse é o ponto.
+
+20
+00:01:39.240 --> 00:01:41.580
+Mas, aqui acontece uma operação em nível de sistema operacional, que é o Fsync direto no disco.
+
+21
+00:01:42.380 --> 00:01:44.640
+A fila quorum faz questão disso.
+
+22
+00:01:47.680 --> 00:01:56.800
+Então, quando ele faz aqui o Shared Wall e também quando é feito o Flush, é o quorum que está fazendo esse Fsync. E fazer esse Fsync em grande escala é caro.
+
+23
+00:01:58.380 --> 00:02:11.300
+Então é o trade-off. É caro, mas eu tenho muita durabilidade e confiabilidade, porque se foi persistido no disco, primeiramente pelo writeout headlog,
+
+24
+00:02:11.540 --> 00:02:18.480
+então eu aumento as chances de não perder essa operação que foi feita.
+
+25
+00:02:19.320 --> 00:02:26.900
+E aqui está justamente um dos motivos por que nós não conseguimos um maior throughput com esse tipo de fila,
+
+26
+00:02:27.040 --> 00:02:34.120
+apesar que ele é muito mais rápido que as filas clássicas, mas mesmo assim, para um cenário muito extremo,
+
+27
+00:02:34.760 --> 00:02:36.520
+ele acaba não sendo adequado.
+
+28
+00:02:37.520 --> 00:02:39.320
+Qual a diferença para a questão do stream?
+
+29
+00:02:39.320 --> 00:02:47.540
+Quando é recebido aqui uma nova mensagem, por exemplo, nós não temos esse shared wall.
+
+30
+00:02:48.320 --> 00:02:51.340
+Ela já vai para os arquivos de log, que nós já vimos aqui no curso.
+
+31
+00:02:52.040 --> 00:02:59.020
+Esses arquivos são indexados, tem um tamanho máximo inicial por default de 500 MB, você pode mudar.
+
+32
+00:02:59.600 --> 00:03:05.120
+No momento, no caso do stream que ele atinge esse tamanho, ele é fechado.
+
+33
+00:03:06.380 --> 00:03:09.820
+Não tem mais nenhuma escrita nele, só vai ter leitura.
+
+34
+00:03:10.560 --> 00:03:14.400
+Ainda mais porque o stream não remove a mensagem a cada consumo,
+
+35
+00:03:14.600 --> 00:03:17.320
+só vai remover lá qual a política de retenção que você colocou,
+
+36
+00:03:17.440 --> 00:03:21.660
+um mês, alguns dias, semanas, enfim.
+
+37
+00:03:22.940 --> 00:03:27.440
+Mas quando... vamos imaginar o cenário agora mais
+
+38
+00:03:27.440 --> 00:03:33.460
+voltado para a publicação,
+
+39
+00:03:34.580 --> 00:03:40.200
+quando nós publicamos e queremos aquela confirmação aqui do RouteMQ,
+
+40
+00:03:41.200 --> 00:03:49.740
+a diferença em relação às filas Coral, que na verdade a ideia não é que a gente faça o Fsync diretamente,
+
+41
+00:03:52.660 --> 00:03:59.160
+mas vão estar os dados da operação em memória.
+
+42
+00:04:04.120 --> 00:04:08.540
+E ele vai pegando esses, na verdade aqui vai ser o sistema operacional,
+
+43
+00:04:08.540 --> 00:04:14.320
+o sistema operacional vai pegando esses dados e vai fazendo ele mesmo o F-Sync.
+
+44
+00:04:15.040 --> 00:04:21.540
+Então é importante entender isso, que quando eu recebo aqui a confirmação,
+
+45
+00:04:22.500 --> 00:04:24.900
+aquela confirmação que nós queremos ao publicar,
+
+46
+00:04:24.880 --> 00:04:27.700
+Aqui a confirmação, aquela confirmação que nós queremos ao publicar,
+
+47
+00:04:32.480 --> 00:04:43.380
+não significa que o dado já está lá escrito na veia do disco. A mensagem pode não estar escrita ainda no disco.
+
+48
+00:04:43.380 --> 00:04:46.600
+escrita ainda no disco.
+
+49
+00:04:48.300 --> 00:04:53.420
+Então, aqui nós estamos evitando esse F5 antes de fazer a publicação
+
+50
+00:04:53.420 --> 00:04:56.500
+para poder ganhar um pouco mais de performance.
+
+51
+00:04:57.500 --> 00:04:59.540
+Mas também essa operação é muito rápida,
+
+52
+00:05:00.100 --> 00:05:04.220
+porque esses arquivos aqui só vão sendo acrescentados em modo append também.
+
+53
+00:05:05.760 --> 00:05:14.280
+Então, se eu tiver um cenário extremo, vai que o servidor deu um crash inteiro e o RabbitMQ morreu.
+
+54
+00:05:14.580 --> 00:05:23.580
+Se eu tiver esses dados aqui ainda na memória, vamos supor que o líder que está fazendo esse processamento,
+
+55
+00:05:24.000 --> 00:05:26.360
+ele ainda não escreveu no segmento files.
+
+56
+00:05:26.540 --> 00:05:33.980
+Então, nesse cenário que o servidor crashou, se está na memória RAM, crashou, perdeu.
+
+57
+00:05:34.600 --> 00:05:36.000
+Então, é um cenário muito mais extremo.
+
+58
+00:05:37.080 --> 00:05:48.540
+Mas como essa operação aqui tem um custo bem mais barato, ela tende a ser muito rápida, mas nós temos que deixar bem claro que existe uma probabilidade
+
+59
+00:05:48.540 --> 00:05:53.840
+muito pequena de acontecer essa perda de mensagem.
+
+60
+00:05:54.380 --> 00:05:58.200
+Não que isso nós não conseguimos contornar com determinados patterns
+
+61
+00:05:58.200 --> 00:06:01.040
+com a nossa aplicação que está fazendo a publicação.
+
+62
+00:06:01.640 --> 00:06:02.980
+Em questão de consumo, não.
+
+63
+00:06:02.980 --> 00:06:07.440
+Está armazenado no segment file, não tem o acknowledgement, enfim,
+
+64
+00:06:07.900 --> 00:06:12.040
+não tem que me preocupar com isso, mas é necessário deixar essa questão
+
+65
+00:06:12.040 --> 00:06:15.880
+clara. Se eu tenho muitas operações ali na memória,
+
+66
+00:06:17.640 --> 00:06:19.820
+faço com que a minha confirmação
+
+67
+00:06:19.820 --> 00:06:23.100
+não demore tanto tempo também, livrando mais o ReptMQ.
+
+68
+00:06:23.700 --> 00:06:27.280
+Então, voltando àquela questão do teorema CAP,
+
+69
+00:06:27.340 --> 00:06:30.280
+ela é interessante de ser observada, é que eu tenho
+
+70
+00:06:30.280 --> 00:06:34.700
+consistência,
+
+71
+00:06:36.480 --> 00:06:37.840
+disponibilidade
+
+72
+00:06:37.840 --> 00:06:43.080
+e tolerância
+
+73
+00:06:43.080 --> 00:06:48.940
+a falhas, particionamento.
+
+74
+00:06:49.740 --> 00:06:51.720
+Aqui nós temos os vários nós.
+
+75
+00:06:51.720 --> 00:06:59.660
+As filas quórum querem priorizar muito consistência
+
+76
+00:06:59.660 --> 00:07:07.400
+e querem ser muito tolerantes a falhas.
+
+77
+00:07:08.220 --> 00:07:13.900
+Então, nesse cenário aqui, obviamente, eu perco um pouco de performance.
+
+78
+00:07:14.900 --> 00:07:18.260
+Não significa que eu não vou estar disponível, mas não é minha prioridade.
+
+79
+00:07:18.260 --> 00:07:23.220
+Talvez é bom imaginar o teorema CAP em relação a prioridades,
+
+80
+00:07:23.360 --> 00:07:25.900
+e não que você vai escolher somente dois lados
+
+81
+00:07:25.900 --> 00:07:26.860
+agora
+
+82
+00:07:26.860 --> 00:07:29.140
+nas filas
+
+83
+00:07:29.140 --> 00:07:30.360
+stream
+
+84
+00:07:30.360 --> 00:07:34.060
+não significa
+
+85
+00:07:34.060 --> 00:07:35.800
+que eu não tenho tolerância a falhas
+
+86
+00:07:35.800 --> 00:07:37.440
+eu tenho, nós temos
+
+87
+00:07:37.440 --> 00:07:39.440
+o quórum, esse
+
+88
+00:07:39.440 --> 00:07:41.920
+particionamento entre nós, mas
+
+89
+00:07:41.920 --> 00:07:51.520
+a consistência aqui, eu estou tirando um pouco dela em relação
+
+90
+00:07:51.520 --> 00:07:58.180
+às filas quorum para que eu tenha mais disponibilidade e aqui eu ganho
+
+91
+00:07:58.180 --> 00:08:02.820
+exatamente a performance.
+
+92
+00:08:03.820 --> 00:08:06.020
+A gente está priorizando alguma coisa, então
+
+93
+00:08:06.020 --> 00:08:07.760
+não tem
+
+94
+00:08:07.760 --> 00:08:09.900
+bala de prata, o sistema
+
+95
+00:08:09.900 --> 00:08:12.260
+perfeito, você vai pegar
+
+96
+00:08:12.260 --> 00:08:13.940
+qualquer ferramenta, ReptMeQ,
+
+97
+00:08:14.040 --> 00:08:16.140
+Apache Kafka, bancos de dados,
+
+98
+00:08:17.620 --> 00:08:18.400
+não vão ter
+
+99
+00:08:18.400 --> 00:08:20.440
+cenários 100%
+
+100
+00:08:20.440 --> 00:08:21.600
+consistentes,
+
+101
+00:08:22.100 --> 00:08:23.540
+100% disponíveis
+
+102
+00:08:23.540 --> 00:08:26.000
+e 100% tolerante a falhas.
+
+103
+00:08:29.000 --> 00:08:34.000
+Justamente esse cenário de streams, por exemplo, se eu trabalho com isso aqui e eu vejo o que pode acontecer,
+
+104
+00:08:35.000 --> 00:08:37.000
+imagina o servidor crachar totalmente ali.
+
+105
+00:08:38.000 --> 00:08:43.000
+Então nós podemos usar alguns patroas ali na própria aplicação publicadora para,
+
+106
+00:08:44.000 --> 00:08:45.960
+se alguma informação não foi
+
+107
+00:08:45.960 --> 00:08:48.040
+processada, pode ser publicada novamente
+
+108
+00:08:48.040 --> 00:08:50.020
+enfim, mas a questão
+
+109
+00:08:50.020 --> 00:08:52.000
+é justamente lidar com essa carga
+
+110
+00:08:52.000 --> 00:08:53.400
+de milhões de mensagens
+
+111
+00:08:53.400 --> 00:08:55.760
+para que a gente tenha
+
+112
+00:08:55.760 --> 00:08:57.140
+um throughput
+
+113
+00:08:57.140 --> 00:08:59.440
+absurdo, imagine
+
+114
+00:08:59.440 --> 00:09:01.200
+empresas
+
+115
+00:09:01.200 --> 00:09:03.780
+de e-commerce muito grande
+
+116
+00:09:03.780 --> 00:09:06.660
+que vão lidar ali com o volume de vendas
+
+117
+00:09:06.660 --> 00:09:12.700
+ou com situações sazionais, você vai ter determinadas datas ali, você precisa lidar com
+
+118
+00:09:12.700 --> 00:09:16.580
+um volume extremo, então nós podemos
+
+119
+00:09:16.580 --> 00:09:22.940
+trabalhar com streams, mas às vezes em cenários, não, eu não quero, para mim, eu quero priorizar mesmo
+
+120
+00:09:22.940 --> 00:09:26.620
+confiabilidade, eu não quero ter cenário nenhum que eu possa perder mensagem,
+
+121
+00:09:26.720 --> 00:09:28.800
+apesar que é possível ainda perder mensagem.
+
+122
+00:09:29.120 --> 00:09:29.720
+Nada perfeito.
+
+123
+00:09:30.060 --> 00:09:32.300
+Ah, então eu vou trabalhar com o quórum.
+
+124
+00:09:32.400 --> 00:09:34.620
+Então, se eu quero mais velocidade, stream.
+
+125
+00:09:35.060 --> 00:09:37.300
+Se eu quero mais confiabilidade, quórum.
+
+126
+00:09:37.440 --> 00:09:40.180
+Justamente é isso que o Reptime Queue quer dar.
+
+127
+00:09:40.380 --> 00:09:42.600
+Mas lembra aquilo que eu falei, né?
+
+128
+00:09:42.600 --> 00:09:46.640
+Depois das filas clássicas ele
+
+129
+00:09:46.640 --> 00:09:48.560
+o foco do Raptime Q
+
+130
+00:09:48.560 --> 00:09:50.180
+está mais hoje aqui
+
+131
+00:09:50.180 --> 00:09:52.540
+em consistência
+
+132
+00:09:52.540 --> 00:09:54.360
+antes estava somente
+
+133
+00:09:54.360 --> 00:09:56.540
+nesses dois, não que não tivesse consistência
+
+134
+00:09:56.540 --> 00:09:58.400
+mas ele estava se afastando um pouco
+
+135
+00:09:58.400 --> 00:10:00.500
+mais, então é assim que funciona
+
+136
+00:10:00.500 --> 00:10:01.880
+por debaixo dos panos
+

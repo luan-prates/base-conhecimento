@@ -1,0 +1,63 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Pipelines, GitOps e ArgoCD"
+modulo: "Recursos Avançados Github Actions"
+aula: 1
+titulo: "Secrets"
+duracao: "16:25"
+status: transcrita
+conteudo_id: 18951
+video_id: "4b1c2ebd-449b-4cce-bdd1-b850312371c5"
+temas: []
+---
+
+# Secrets
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Pipelines, GitOps e ArgoCD](../f425-pipelines-gitops-e-argocd.md) › [Recursos Avançados Github Actions](f425-m04-recursos-avancados-github-actions.md)
+
+← [Encerramento](../m03-build-automatizado/f425-m03-a08-encerramento.md) · [Cache](../m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) →
+
+## Transcrição
+
+**[00:00]** Bom pessoal, então vamos lá. Agora a gente vai entrar num tópico de recursos avançados do GitHub Actions. Depois que a gente construiu a nossa pipeline, depois que a gente construiu o nosso primeiro workflow, agora que a gente entendeu o que é cada step, agora que a gente entendeu a estrutura de um pipeline, de um workflow CI do GitHub Actions, agora a gente vai entender como melhorar o nosso... O nosso workflow. Então a gente vai entender um pouquinho de segredos, de cache, matriz e algumas otimizações para performance. Bom, e quais são os nossos objetivos? O primeiro é aprender a gerenciar segredos com segurança. O primeiro é aprender a gerenciar segredos com segurança.
+
+**[00:55]** Isso a gente já viu lá atrás, quando eu declarei lá a minha... Quando a gente fez o login. dentro do Docker, eu fui lá e coloquei a minha senha do Docker, né? Então, eu já mostrei, a gente já viu como declarar isso dentro da pipeline. Agora a gente vai ver como gerenciar isso dentro do nosso GitHub. Depois a gente vai acelerar as nossas pipelines com o cache. A gente já também colocou uma prévia nos módulos anteriores, onde a gente fez... fez o start, é uma introdução, a gente colocou uma linha para inicializar o nosso tema de cache.
+
+**[01:41]** Depois a gente vai entender algumas coisas de performance com matriz e concorrência e depois a gente vai falar um pouquinho sobre segurança também. Bom, e quais são os pilares que a gente tem? Por que esses temas, esses tópicos são importantes para a gente? Bom, porque aqui a gente vai separar... daquilo que é um tutorial e trazer um pouco mais para a prática do dia a dia. Porque quando a gente fala em gerenciar os segredos, por exemplo, a gente nunca vai colocar a nossa senha de produção lá dentro do nosso código, lá dentro dos nossos arquivos. Primeiro, porque isso é um vazamento enorme de segurança.
+
+**[02:38]** Qualquer pessoa que tiver acesso ao nosso repositório vai ter acesso às nossas credenciais de produção. Isso é uma falha gravíssima de segurança. E o outro ponto é que quando a gente está em um ambiente corporativo, geralmente a gente trabalha em mais de um ambiente. Ou seja, a gente tem múltiplas credenciais, múltiplas variáveis de ambiente, múltiplas configurações para ambientes diferentes. Então a gente precisa gerenciar isso com essas variáveis de ambiente, onde a gente pode colocar... Para cada ambiente, para cada servidor que a nossa aplicação vai passar, o valor corresponde daquele ambiente. E para a gente não ficar configurando várias vezes, vários arquivos diferentes, a gente pode utilizar essas variáveis de ambiente. E outro ponto importante também é garantir a confiança da nossa aplicação e a segurança.
+
+**[03:29]** Ou seja, quando a gente guarda bem os segredos, a gente guarda bem as chaves. A gente garante que a nossa aplicação não vai estar tão fácil assim de ser acessada. Não vai ser fácil invadir a nossa aplicação. Bom, e o que são os segredos? Geralmente, segredos a gente coloca como os valores sensíveis do nosso sistema. Geralmente são toques, senhas, chaves e todos esses valores... São criptografados dentro do GitHub. Então, quando a gente usa lá o recurso de secrets do GitHub, a gente coloca essa variável criptografada, a gente não consegue ver o que tem dentro dela, e até mesmo quando ela é executada dentro da pipeline, ela fica mascarada. Ou seja, ela garante que o valor que está lá dentro não vai ser exposto.
+
+**[04:25]** E aqui a gente tem um exemplo do que é esse... do que pode acontecer na nossa aplicação. Se a gente faz um commit adicionando o token da nossa aplicação direto, setando dentro de uma variável nos nossos arquivos, aquela informação fica no histórico para sempre, porque tudo que a gente faz dentro do GitHub, todo commit que a gente faz é rastreável. Então, na nossa árvore de commits, na nossa árvore de histórico do nosso Git, vai ter a informação do nosso segredo, da nossa chave de API. Ou seja, uma informação que é sigilosa, que é uma informação sensível, a gente está expondo para a internet. Então, essa é uma falha grave de segurança.
+
+**[05:12]** Por isso, a gente utiliza esses recursos de segredos, porque garante que a chave vai estar bem guardada, vai estar criptografada e não vai estar acessível para a gente poder visualizar nem nos logs, nem no código da nossa aplicação. Bom, e quais são os principais benefícios que a gente tem? Um dos principais benefícios que a gente tem é preservar a segurança dos valores que a gente tem para acessar a nossa aplicação. Ou seja, as nossas senhas, as informações sensíveis, elas sempre vão estar mascaradas, sempre vão estar escondidas, não vão estar dentro do nosso código, não vão... Não vão ser acessadas e não vão ser registradas dentro do nosso histórico, nem nos logs das nossas execuções.
+
+**[06:05]** Esse é um ponto importantíssimo para a gente preservar as informações sensíveis do nosso ambiente. E também a gente tem alguns níveis dentro do nosso Git. O mais comum e o que a gente vai utilizar aqui é o dentro do repositório, ou seja, a gente vai lá dentro do nosso repositório, na parte de settings, nas configurações do nosso repositório e vai criar as nossas variáveis, vai criar as nossas secrets. Outro ponto também que a gente já comentou aqui é por ambiente, onde a gente tem regras, onde a gente tem camadas de aprovações. E o terceiro ponto é quando a gente cria uma organização e disponibiliza a mesma secret para vários repositórios.
+
+**[06:53]** Isso é quando a gente tem várias aplicações. que precisam acessar o mesmo servidor ou que precisam acessar o mesmo banco de dados e a gente consegue colocar essas secrets compartilhadas entre vários repositórios, onde a gente só busca essa informação, acessa e recupera os valores que a gente precisa para ser consumido dentro da nossa aplicação. Bom, e aqui vai um exemplo prático, como que a gente adiciona esse... essa propriedade dentro do nosso workflow. Bom, primeiro a gente coloca o cifrão aqui, depois a gente abre colchetes duas vezes e usa a palavra reservada Secrets.
+
+**[07:42]** Essa Secrets é a palavra reservada onde o GitHub vai entender que ele vai buscar dentro de Secrets todos os recursos de Secrets. o ponto e aí o nome que vem depois é o nome do nosso segredo do que a gente criou o nosso exemplo aqui que a gente tem na nossa pai pela aí a gente colocou doc hub tolkien então o nosso caso a gente vai colocar esse nome aqui então ele vai o kit quando passar por essa linha que ele vai entender ele precisa buscar lá na secret o nome aqui da variável de ciclos que ele tem Quando ele recupera dessa forma, o próprio Git já interpreta que aquilo é um segredo e mascara aquela informação. Ou seja, ele já trata o valor que vai vir no Secrets, aplica para ser utilizado no código, mas não deixa ele ser exibido.
+
+**[08:43]** Então, agora a gente vai ver isso na prática, lá dentro do nosso pipeline. Bom, pessoal, então vamos para a nossa parte prática, né? A gente já entendeu o conceito e a importância de se utilizar secrets, né? A gente viu já no nosso workflow aqui, quando a gente está passando, como a gente declara uma secret e como a gente envia. Mas se a gente não tivesse essas secrets, toda vez que a gente adicionasse uma senha aqui dentro do nosso arquivo de workflow, essa senha vai ficar exposta aqui no nosso login. E a gente não quer que isso aconteça, que a nossa senha fique aqui exposta.
+
+**[09:29]** Então, para isso aqui não acontecer, para esse valor não ser exposto, e como a gente precisa passar essas informações, esses segredos, a senha, para a gente poder fazer o nosso login no Docker, enfim, para a gente poder acessar alguns recursos que a gente precisa passar a senha. Então, a gente vai aprender agora onde ficam as nossas secrets. Então, a gente vem aqui no nosso repositório Git, acessa essa aba aqui, Settings, a gente vem aqui nessa opção Secrets and Variables, vem em Actions, e aqui a gente pode adicionar tanto por ambiente, que é o que a gente vai ver na próxima demonstração, como aqui por repositório.
+
+**[10:21]** Então a gente vai vir aqui, vai criar um novo secret, né? A gente vai dar esse nome de exemplo token. E aqui eu vou colocar secret token 123. E vou adicionar a minha secret. Uma informação importante. Quando eu adiciono uma secret aqui, o valor que eu adiciono nela, mesmo se eu for editar essa secret, eu nunca vou ver esse valor. Ou seja, ele permanece o valor da senha escondido. Então mesmo que eu venha aqui para editar essa secret, ele não permite. Então eu posso escrever aqui secret token 321.
+
+**[11:13]** Eu estou fazendo o update. Então quando eu venho aqui e atualizo esse valor da token, eu venho para editar, ele não exibe o valor e eu tenho que colocar um valor novo. Fazendo o update da Secret. Ou seja. Ele sempre salva a informação aqui da Secret. De uma forma segura. Não permitindo que a gente. Mesmo quando a gente vem editar. A gente acessa aquela informação. Então agora a gente vai colocar isso aqui na nossa pipeline. E para colocar na nossa pipeline. Eu vou declarar uma nova propriedade. Chamada Env. E vou passar para ela que é um token. E aqui, quando a gente usa uma variável, a gente passa cifrão, dois colchetes, um dentro do outro.
+
+**[12:12]** Depois que eu adicionei os colchetes, eu venho e escrevo a palavra reservada secrets. Depois que eu coloquei a palavra reservada secrets, eu venho aqui e coloco o nome da nossa secret que a gente criou lá no nosso repositório Git. Ou seja... esse exemplo token e ela tá aqui e aqui no meu run eu vou tentar exibir ela ou seja eu vou colocar o cifrão mostrando que eu tô usando uma variável e colocar referência dessa minha variável que é esse token vou salvar vou dar um git add .github E aqui o meu CI Secrets.
+
+**[13:17]** Git commit -m. E vou colocar adicionando secrets no token. Então, git push. Bom, e a gente vai ver aqui dentro das nossas actions, né? Ela executando. Aqui a gente acessa. Já rodou. Aqui eu esqueci de mudar o título, né? Mas olha aqui. Quando ele dá o run, mesmo a gente forçando aqui a exibição da nossa variável, do nosso token, ele não exibe.
+
+**[14:06]** E aqui a gente garante que a gente consegue passar os nossos segredos, senhas de ambientes para acesso ao nosso Docker Hub, para acesso ao banco de dados, para acesso ao servidor, se a gente quiser também acessar o nosso servidor aqui para fazer o deploy. Então todos os segredos, todas as informações sensíveis que a gente quer passar através da nossa pipeline, a gente utiliza esse recurso de Secrets. E a gente garante que o valor vai ser utilizado, porém ele não vai ser exibido aqui no log e essa informação sensível não vai estar exposta para ser acessada, para ser exibida dentro do nosso workflow, garantindo assim a segurança.
+
+**[14:53]** De acesso às informações da nossa aplicação. Bom, esse é um recurso extremamente útil que a gente sempre utiliza nas nossas pipelines. Então, é sempre importante saber utilizar esse recurso, principalmente diferenciar esses valores que a gente vai utilizar de secrets, que são diferentes dessas variáveis aqui. As variáveis a gente pode utilizar... E a gente consegue enxergar esse nome aqui. Essa informação fica de... A gente consegue visualizar o valor. E quais são essas informações que a gente pode utilizar de variáveis de ambiente?
+
+**[15:42]** Bom, a gente pode utilizar nomes de usuário. A gente pode utilizar nomes de ambientes. Então, por exemplo, em um ambiente stage, a gente tem o nome de usuário lá para o ambiente deste. Porém, em produção, a gente... usa outro nome de usuário. Então, a gente pode utilizar a mesma variável mudando de acordo com o ambiente. Bom, esse é um dos principais recursos que a gente tem aqui, que é a gestão dos secrets dentro do nosso GitHub. E é assim que a gente faz esse gerenciamento e a utilização. Vamos para o próximo tópico?
+
+---
+
+← [Encerramento](../m03-build-automatizado/f425-m03-a08-encerramento.md) · [Cache](../m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) →

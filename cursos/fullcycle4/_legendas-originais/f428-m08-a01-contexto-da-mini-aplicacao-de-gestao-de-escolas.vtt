@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Para que a gente possa trabalhar com os modelos de autorização aqui no código,
+
+2
+00:00:05.260 --> 00:00:09.520
+nós vamos tornar essa aplicação uma aplicação de gestão de escolas,
+
+3
+00:00:09.660 --> 00:00:11.640
+porque aí nós vamos ter usuários diferentes,
+
+4
+00:00:11.640 --> 00:00:20.140
+e aí vai dar para poder colocar a autorização nivelada por esses tipos de usuários e fazer outras coisas.
+
+5
+00:00:21.240 --> 00:00:26.160
+Então, aqui no off-server, a parte de entidades, eu acrescentei mais essas entidades aqui.
+
+6
+00:00:26.360 --> 00:00:34.900
+Então, agora eu tenho, obviamente, a gestão de escolas, eu tenho o curso com o nome, o código do curso, descrição, crédito, semestre.
+
+7
+00:00:35.720 --> 00:00:39.940
+Todo o curso tem relação com o professor e tem os alunos que estão matriculados.
+
+8
+00:00:41.460 --> 00:00:46.180
+Aí tem os alunos, então o aluno tem a relação com o usuário
+
+9
+00:00:46.180 --> 00:00:58.780
+E aqui é importante ver que nós estamos deixando a tabela de usuário voltada mais para a questão de autenticação e autorização
+
+10
+00:00:58.780 --> 00:01:09.760
+E o student aqui seria para que a gente tivesse a... quem é estudante, tudo que tiver relação com o estudante vai para esse model
+
+11
+00:01:09.760 --> 00:01:19.960
+e não fica acionando diretamente o usuário. Aí tem aqui as matrículas, a matrícula dos cursos que ele está fazendo.
+
+12
+00:01:27.560 --> 00:01:28.700
+Aí tem a tabela pivô, Student Course, que vai ter a chave estrangeira para os dois.
+
+13
+00:01:36.580 --> 00:01:36.820
+Aí tem a data que fez a matrícula, se ela está ativa, completada, ou se ela foi dropada,
+
+14
+00:01:40.720 --> 00:01:40.900
+por algum motivo ela não está funcionando mais.
+
+15
+00:01:42.560 --> 00:01:43.560
+Tem aqui o Final Grade.
+
+16
+00:01:48.040 --> 00:01:55.180
+Enfim, e tem o professor também que tem relação com o usuário. E aqui utilizando toda a questão do type url, que não importa essa modelagem, eu só preciso que você
+
+17
+00:01:55.180 --> 00:02:09.360
+entenda sobre a regra de negócio que nós temos aqui. Então nós temos a princípio, dois tipos de usuário e a questão do curso em si.
+
+18
+00:02:09.360 --> 00:02:16.340
+Nós vamos ter aqui quem pode ver o curso e quem não pode, pode ter a questão de edição do curso, enfim.
+
+19
+00:02:16.980 --> 00:02:20.520
+Já a tabela de usuário vai sofrer uma mudança.
+
+20
+00:02:21.560 --> 00:02:29.340
+O primeiro modelo que nós vamos trabalhar vai ser o R-Back, que é baseado nos papéis que o usuário tem dentro do sistema.
+
+21
+00:02:29.520 --> 00:02:48.160
+Então aqui eu tenho um enum para tratar essas roles. Então eu tenho aqui um array que eu posso colocar todas as roles desse
+
+22
+00:02:48.160 --> 00:02:55.140
+usuário no sistema, ou uma role só. Eu poderia ter apenas uma role específica, como eu posso
+
+23
+00:02:55.140 --> 00:03:09.480
+ter várias, isso depende muito do sistema. Aí eu tenho os serviços para que eu possa cadastrar curso e fazer todas as operações específicas.
+
+24
+00:03:09.480 --> 00:03:18.000
+Eu não quero me concentrar muito nesse ponto, mas vamos só dar uma olhada aqui, por exemplo, no curso em si.
+
+25
+00:03:18.640 --> 00:03:23.440
+Eu tenho ali o método de criação do curso, de pegar todos, pegar um.
+
+26
+00:03:28.100 --> 00:03:34.060
+criação do curso, de pegar todos, pegar um, aí está usando o repositório do type.orm, a gente vai vendo mais desse código durante as próximas aulas.
+
+27
+00:03:34.060 --> 00:03:39.040
+No caso do usuário, que é muito importante, vai mudar a questão das roles, então na
+
+28
+00:03:39.040 --> 00:03:47.560
+hora que eu estou criando um usuário eu tenho que passar quais são as roles dele, então ele vai ser criado com essas roles.
+
+29
+00:03:47.560 --> 00:03:55.920
+No caso do update, eu não sou obrigado a passar, eu posso atualizar somente os campos que eu quero.
+
+30
+00:03:57.920 --> 00:04:05.640
+Aí desses serviços nós temos aquela mesma lógica, embaixo aqui tem aquela factor que vai fazer a criação, e aí o
+
+31
+00:04:05.640 --> 00:04:10.500
+roteamento para cada um deles, a gente vai vendo também isso durante as aulas, então
+
+32
+00:04:10.500 --> 00:04:30.340
+tem aqui toda a gente só teve
+
+33
+00:04:30.340 --> 00:04:49.360
+a mudança em relação as roles mesmo. Então aqui inclusive tem até que colocar roles passado para cá. Aqui no create acho que eu tinha colocado
+
+34
+00:04:49.360 --> 00:04:54.060
+esse aqui é o patch, o post está aqui, beleza.
+
+35
+00:04:54.060 --> 00:04:56.000
+Aí lá no app.ts
+
+36
+00:04:56.000 --> 00:04:59.180
+tem aquele roteamento
+
+37
+00:04:59.180 --> 00:05:01.740
+eu só importei
+
+38
+00:05:01.740 --> 00:05:03.500
+as rotas, então o main
+
+39
+00:05:03.500 --> 00:05:05.300
+não cresceu.
+
+40
+00:05:09.100 --> 00:05:13.780
+Na parte de database, como entre os novos modos tem que ser declarado e exportado também os repositórios conforme estava sendo feito antes.
+
+41
+00:05:14.600 --> 00:05:16.720
+E aqui na parte de fixture,
+
+42
+00:05:18.560 --> 00:05:22.020
+eu acrescentei a criação agora de um usuário administrador,
+
+43
+00:05:22.020 --> 00:05:23.780
+que nós vamos ter um usuário desse tipo,
+
+44
+00:05:24.400 --> 00:05:28.000
+um professor, na verdade dois professores,
+
+45
+00:05:28.840 --> 00:05:32.900
+que depois a gente vai trabalhar com se um tem permissão em cima das coisas do outro.
+
+46
+00:05:33.580 --> 00:05:39.280
+Então aqui já fica interessante para que a gente possa trabalhar. Também acrescentei aqui um arquivo de HTTP.
+
+47
+00:05:40.200 --> 00:05:51.320
+Então tem um API courses, estou rodando aqui a minha aplicação, então posso fazer um login com alguns tipos de usuário, por exemplo, com o admin, ele vai gerar lá o JWT.
+
+48
+00:05:52.140 --> 00:06:03.720
+Posso fazer o login com o professor1, aí tem aquelas variáveis que armazenam os tokens, aí tem o professor2 também que eu faço o login com ele.
+
+49
+00:06:03.720 --> 00:06:08.260
+aí tem o professor2 também que eu faço login com ele aí tem a rota de protected, aí está, refresh token, eu posso criar um curso
+
+50
+00:06:08.260 --> 00:06:11.720
+pegar um curso
+
+51
+00:06:11.720 --> 00:06:14.900
+atualizar um curso
+
+52
+00:06:14.900 --> 00:06:19.720
+enfim, temos aqui algumas operações
+
+53
+00:06:19.720 --> 00:06:23.780
+básicas para que a gente possa brincar
+
+54
+00:06:23.780 --> 00:06:31.480
+como também nós temos alguns testes aqui para os novos serviços, nós podemos rodar o comando npm run test,
+
+55
+00:06:31.960 --> 00:06:44.520
+poder fazer a execução, se você quiser brincar com os testes do Node Test Runner, agora são muitos testes, é interessante também para poder consolidar o seu aprendizado.
+
+56
+00:06:44.520 --> 00:06:45.460
+é interessante também para poder consolidar o seu aprendizado.
+
+57
+00:06:53.320 --> 00:06:53.540
+Vou ter um comando aqui, até acrescentei aspas para ele poder pegar esse pattern aqui e encontrar todos os testes.
+
+58
+00:07:01.680 --> 00:07:02.000
+Então nós temos toda essa aplicação, nós vamos construindo todo o nosso cenário de autorização com base nas regras de negócio necessárias.
+

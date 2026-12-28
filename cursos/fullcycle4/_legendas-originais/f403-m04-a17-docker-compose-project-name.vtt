@@ -1,0 +1,666 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:01.380
+Salve Deus, beleza?
+
+2
+00:00:01.960 --> 00:00:04.800
+Continuando a nossa série aqui no nosso curso de Docker para Desenvolvimento,
+
+3
+00:00:04.960 --> 00:00:09.060
+essa aula aqui vai ser muito importante para poder resolver problemas do dia a dia
+
+4
+00:00:09.060 --> 00:00:14.780
+em que você tem a necessidade ali de rodar os seus containers em branches diferentes.
+
+5
+00:00:15.300 --> 00:00:17.120
+Porque no momento, vamos supor, você está ali na main,
+
+6
+00:00:17.340 --> 00:00:19.720
+ou você está na sua branch e você está fazendo alguma coisa,
+
+7
+00:00:19.860 --> 00:00:23.100
+mas o cenário de desenvolvimento é caótico,
+
+8
+00:00:23.620 --> 00:00:26.740
+aí você já vai ter que mexer para uma outra branch,
+
+9
+00:00:26.860 --> 00:00:30.800
+pegar uma pull request de alguém para poder testar alguma coisa,
+
+10
+00:00:30.980 --> 00:00:34.600
+e aí você para os containers que você está rodando ali,
+
+11
+00:00:34.800 --> 00:00:38.980
+roda outros containers, e aí às vezes o código seu começa a misturar com outras coisas,
+
+12
+00:00:39.980 --> 00:00:42.720
+e conflitos de container começam a acontecer por conta dos nomes,
+
+13
+00:00:42.720 --> 00:00:45.200
+enfim, vira uma bagunça, e aí a gente acaba fazendo o quê?
+
+14
+00:00:46.040 --> 00:00:49.040
+Destrói todos os containers e levanta tudo do zero,
+
+15
+00:00:49.340 --> 00:00:54.540
+e acaba que você perde o trabalho que você estava fazendo em outras branches.
+
+16
+00:00:54.640 --> 00:01:02.120
+Eu vou explicar isso na prática, mas essa aula aqui tem muito a ver com essa questão de ser eficiente
+
+17
+00:01:02.120 --> 00:01:06.120
+na hora de você rodar os seus containers através de
+
+18
+00:01:06.120 --> 00:01:10.060
+branches diferentes. Esse recurso de project name que a gente vai ver aqui
+
+19
+00:01:10.060 --> 00:01:15.900
+ajuda nesse ponto, tá? Ele vai ajudar a gente a isolar esses containers, criando
+
+20
+00:01:15.900 --> 00:01:21.160
+nomes diferentes e containers diferentes também. Então, bora aqui pro VS Code.
+
+21
+00:01:22.100 --> 00:01:26.260
+Tô aqui na main, tô desenvolvendo aqui, tal, tranquilo.
+
+22
+00:01:26.380 --> 00:01:28.260
+Aí chegou uma nova necessidade pra mim.
+
+23
+00:01:28.920 --> 00:01:30.120
+E aí vamos criar aqui
+
+24
+00:01:30.120 --> 00:01:31.940
+um feature
+
+25
+00:01:31.940 --> 00:01:34.120
+XPTO. Ah, eu tenho que pegar essa feature
+
+26
+00:01:34.120 --> 00:01:36.040
+XPTO pra poder avaliar alguma
+
+27
+00:01:36.040 --> 00:01:37.020
+coisa e etc.
+
+28
+00:01:38.480 --> 00:01:40.200
+E aí, como eu já tenho um
+
+29
+00:01:40.200 --> 00:01:41.680
+container criado,
+
+30
+00:01:41.960 --> 00:01:43.420
+vamos pegar o caso do próprio
+
+31
+00:01:43.420 --> 00:01:45.200
+Node.js. Eu já tenho a caso do próprio Node.js.
+
+32
+00:01:45.340 --> 00:01:49.660
+Eu já tenho a minha aplicação Node.js dentro de um container que já está previamente criado ali.
+
+33
+00:01:49.720 --> 00:01:51.220
+O container não morreu, está vivo.
+
+34
+00:01:52.760 --> 00:01:56.500
+Se eu rodar apenas um docker-compose up,
+
+35
+00:01:58.740 --> 00:02:02.380
+eu reaproveito o container já existente,
+
+36
+00:02:02.400 --> 00:02:05.760
+reaproveito o container já existente,
+
+37
+00:02:08.500 --> 00:02:08.580
+mas pode ser que dentro desse container, localmente,
+
+38
+00:02:11.620 --> 00:02:11.800
+eu já fiz algumas modificações, já acessei ele como root lá,
+
+39
+00:02:18.200 --> 00:02:21.400
+instalei outras ferramentas, fiz algumas mudanças, e eu estaria subindo essa nova feature,
+
+40
+00:02:22.120 --> 00:02:26.340
+reusando o meu container podendo causar
+
+41
+00:02:26.340 --> 00:02:28.180
+questões no meu
+
+42
+00:02:28.180 --> 00:02:30.220
+teste, que eu deveria estar fazendo.
+
+43
+00:02:30.840 --> 00:02:32.100
+Fora que, aí você
+
+44
+00:02:32.100 --> 00:02:33.780
+pensa assim, não, eu quero
+
+45
+00:02:33.780 --> 00:02:35.780
+reusar um container zeradinho.
+
+46
+00:02:36.380 --> 00:02:37.620
+Se você fizer um up
+
+47
+00:02:37.620 --> 00:02:39.180
+menos menos build,
+
+48
+00:02:42.140 --> 00:02:44.040
+alguém pode ter mudado alguma coisa
+
+49
+00:02:44.040 --> 00:02:45.980
+no dockerfile de dev e tal
+
+50
+00:02:45.980 --> 00:02:49.240
+mas é uma feature que está sendo desenvolvida ainda
+
+51
+00:02:49.240 --> 00:02:54.420
+você vai acabar matando o container que você estava desenvolvendo
+
+52
+00:02:54.420 --> 00:02:56.840
+em uma outra feature que tem uma outra perspectiva
+
+53
+00:02:56.840 --> 00:02:59.300
+para poder reusar essa nova
+
+54
+00:02:59.300 --> 00:03:27.500
+e aí quando você voltar de novo, você vai ter que fazer isso e você perde tempo e acaba se tornando complicado, porque se você tinha esse container aí com algumas ferramentas, aí você vai ter que fazer as coisas de novo, enfim. container só. Então, a ideia quando você tem essa outra feature aqui, não tenha
+
+55
+00:03:27.500 --> 00:03:32.280
+isso vem uma lição, não tenha dó de container
+
+56
+00:03:32.280 --> 00:03:35.900
+container é efêmero, container é temporário
+
+57
+00:03:35.900 --> 00:03:39.540
+container vai morrer, não tenha dó
+
+58
+00:03:39.540 --> 00:03:43.740
+de matar containers, ou não tenha dó também de criar réplicas desses containers
+
+59
+00:03:43.740 --> 00:03:45.560
+e aí que entra esse project name.
+
+60
+00:03:46.440 --> 00:03:49.500
+Então, por exemplo, eu tenho lá o meu container da main,
+
+61
+00:03:49.640 --> 00:03:53.020
+mas eu posso passar aqui "-p",
+
+62
+00:03:53.020 --> 00:03:57.300
+eu vou colocar aqui feature, aí não coloque com barra, tá?
+
+63
+00:03:57.460 --> 00:03:59.540
+Eu colocaria aqui feature xpto,
+
+64
+00:04:00.360 --> 00:04:03.420
+ele tem que ser tudo no minúsculo, inclusive a regra que está aqui,
+
+65
+00:04:03.420 --> 00:04:08.560
+que eu não lembro de cabeça, a questão do nome,
+
+66
+00:04:09.980 --> 00:04:15.700
+eles precisam ser minúsculos, letras, dígitos, dashes, underscore.
+
+67
+00:04:16.800 --> 00:04:18.380
+Então eu não posso colocar barra.
+
+68
+00:04:19.160 --> 00:04:21.900
+Então eu colocaria aqui o meu up, pronto.
+
+69
+00:04:22.740 --> 00:04:25.420
+Inclusive não tem problema, eu posso até fazer o build aqui se eu quiser, pronto inclusive não tem problema eu posso até fazer o
+
+70
+00:04:25.420 --> 00:04:28.020
+build aqui se eu quiser
+
+71
+00:04:28.020 --> 00:04:28.680
+mas enfim
+
+72
+00:04:28.680 --> 00:04:32.220
+aí aqui, ele só não vai
+
+73
+00:04:32.220 --> 00:04:33.560
+conseguir coexistir com o meu
+
+74
+00:04:33.560 --> 00:04:35.780
+para o meu container que está rodando, né
+
+75
+00:04:35.780 --> 00:04:36.940
+porque ele já estava rodando aqui
+
+76
+00:04:36.940 --> 00:04:39.200
+e tem a questão da porta
+
+77
+00:04:39.200 --> 00:04:43.060
+pronto
+
+78
+00:04:43.060 --> 00:04:45.200
+então vamos rodar ele aqui novamente.
+
+79
+00:04:48.320 --> 00:04:52.360
+Beleza, ele vai subir o banco de dados, o external API e depois a nossa aplicação.
+
+80
+00:04:52.520 --> 00:05:00.200
+Depois que o banco de dados estiver disponível, ele sobe ali o...
+
+81
+00:05:00.200 --> 00:05:07.240
+Até o banco demora um pouquinho mais para poder subir, porque ele está criando exatamente do zero, apesar que acho que...
+
+82
+00:05:07.240 --> 00:05:09.460
+Ah não, no caso override eu não estou aplicando, né?
+
+83
+00:05:11.080 --> 00:05:15.040
+Nessa aula, porque eu tirei aquele export lá, mas vamos dar uma olhadinha agora.
+
+84
+00:05:15.640 --> 00:05:16.920
+Vou botar o outro terminal aqui.
+
+85
+00:05:17.720 --> 00:05:19.740
+Eu vou fazer um docker-compose ps.
+
+86
+00:05:24.480 --> 00:05:27.480
+Sabe por que ele não... Ah, está certo isso. Por quê?
+
+87
+00:05:29.480 --> 00:05:32.620
+Se eu faço um ps sem o project name,
+
+88
+00:05:34.760 --> 00:05:37.880
+é como se ele não conseguisse identificar os containers.
+
+89
+00:05:38.100 --> 00:05:43.000
+Agora, se eu coloco aqui "-p picture-xpto",
+
+90
+00:05:43.800 --> 00:05:48.480
+olha só o nome dos containers
+
+91
+00:05:48.480 --> 00:05:51.240
+são totalmente diferentes
+
+92
+00:05:51.240 --> 00:05:52.680
+isso não significa que vai afetar
+
+93
+00:05:52.680 --> 00:05:54.840
+na hora que você for utilizar, por exemplo
+
+94
+00:05:54.840 --> 00:05:55.380
+a
+
+95
+00:05:55.380 --> 00:05:58.740
+eu tenho aqui a minha aplicação
+
+96
+00:05:58.740 --> 00:06:00.580
+node lá, que se conecta com o banco de dados
+
+97
+00:06:00.580 --> 00:06:02.840
+e eu tenho o apontamento aqui da variável de ambiente
+
+98
+00:06:02.840 --> 00:06:03.800
+que está como
+
+99
+00:06:03.800 --> 00:06:11.720
+db que é o host. Inclusive está no common aqui, né.
+
+100
+00:06:12.900 --> 00:06:15.040
+Não, está nesse arquivo aqui.
+
+101
+00:06:16.320 --> 00:06:18.920
+Está DB ali. Continua da mesma forma, tá?
+
+102
+00:06:18.920 --> 00:06:23.160
+Vamos fazer um testezinho aqui, ó.
+
+103
+00:06:23.420 --> 00:06:30.560
+exec web 1 bash, aí eu faço npm start, ele vai rodar ali a minha
+
+104
+00:06:30.560 --> 00:06:43.140
+aplicação e aqui eu rodo porta 3000 test db, tá aí conectado.
+
+105
+00:06:43.140 --> 00:06:48.240
+Eles estão dentro da mesma rede, eles vão conseguir ser identificados da mesma forma, mas são dois containers totalmente diferentes.
+
+106
+00:06:49.620 --> 00:06:54.340
+Vamos pegar aqui a parte, inclusive, do Docker Desktop para poder ficar mais fácil.
+
+107
+00:06:54.340 --> 00:07:03.600
+A tal é FeatureXPTO, na Docker Compose ele organiza, ele coloca o nome da pasta, quando você não tem um project name ali, então são containers totalmente diferentes.
+
+108
+00:07:03.600 --> 00:07:04.040
+quando você não tem o project name ali, então são containers totalmente diferentes.
+
+109
+00:07:06.440 --> 00:07:06.860
+Se eu marcar aqui containers que não estão sendo executados,
+
+110
+00:07:15.000 --> 00:07:16.480
+eu vejo que o feature XPTO está coexistindo com o Docker para desenvolvimento.
+
+111
+00:07:18.900 --> 00:07:21.240
+São containers totalmente diferentes.
+
+112
+00:07:26.940 --> 00:07:34.940
+Então, a qualquer momento, eu posso parar de rodar com esse project name,
+
+113
+00:07:45.340 --> 00:07:45.520
+voltar para minha branch main, rodar exatamente o comando de novo, ele vai levantar outros containers.
+
+114
+00:07:51.000 --> 00:07:51.180
+Então, eu posso ter versões diferentes através desse cara.
+
+115
+00:07:54.120 --> 00:07:54.620
+Esse project name, quando lançou, eu falei, poxa, isso aqui vai ser muito bom.
+
+116
+00:08:02.440 --> 00:08:05.820
+Então, acabe utilizando isso, sai um pouco fora da curva de como a gente está acostumado a usar o doc, você sai executando o comando e esquece, mas
+
+117
+00:08:05.820 --> 00:08:08.120
+esse pequeno esmero, ele vai fazer
+
+118
+00:08:08.120 --> 00:08:10.260
+uma diferença enorme, porque esse isolamento
+
+119
+00:08:10.260 --> 00:08:12.140
+vai permitir que você continue coexistindo
+
+120
+00:08:12.140 --> 00:08:14.400
+os containers, faça coisas diferentes nesses containers
+
+121
+00:08:14.400 --> 00:08:16.080
+tem os ambientes, porque
+
+122
+00:08:16.080 --> 00:08:18.260
+o feature pode ter coisas diferentes, eu quero testar
+
+123
+00:08:18.260 --> 00:08:20.160
+como está aquilo ali, não quero confundir com o meu
+
+124
+00:08:20.160 --> 00:08:22.060
+não quero perder o que eu tenho
+
+125
+00:08:22.060 --> 00:08:27.760
+do meu. Enfim, você pode criar quantos project names você tiver.
+
+126
+00:08:28.300 --> 00:08:31.100
+É só o ponto que toda vez que você for executar um comando,
+
+127
+00:08:31.980 --> 00:08:36.180
+aí você tem que passar esse "-p", como teria que passar também aquele do profile,
+
+128
+00:08:36.380 --> 00:08:38.200
+sempre quando você está executando as coisas.
+
+129
+00:08:38.720 --> 00:08:41.000
+Mas também tem a variável, né, que...
+
+130
+00:08:42.280 --> 00:08:45.900
+Vamos pegar aqui esse que eu tinha rodado.
+
+131
+00:08:46.720 --> 00:08:47.780
+Eu posso colocar aqui
+
+132
+00:08:47.780 --> 00:08:50.340
+compose project
+
+133
+00:08:50.340 --> 00:08:51.980
+name.
+
+134
+00:08:51.980 --> 00:08:53.260
+E aí
+
+135
+00:08:53.260 --> 00:08:57.200
+eu não preciso passar isso aqui.
+
+136
+00:08:58.260 --> 00:08:59.580
+Então aqui eu passo
+
+137
+00:08:59.580 --> 00:09:03.600
+feature
+
+138
+00:09:03.600 --> 00:09:05.040
+traço xpto na verdade aqui é o up que eu quero, né? Feature-XPTO
+
+139
+00:09:05.040 --> 00:09:09.240
+Na verdade aqui é o up que eu quero
+
+140
+00:09:09.240 --> 00:09:14.940
+Na verdade eu poderia passar com o export
+
+141
+00:09:14.940 --> 00:09:16.660
+Mas só para poder demonstrar mesmo
+
+142
+00:09:16.660 --> 00:09:18.020
+Que ele vai subir, está vendo?
+
+143
+00:09:18.100 --> 00:09:19.080
+Feature-XPTO
+
+144
+00:09:19.080 --> 00:09:22.860
+Então se eu fizesse o export ali
+
+145
+00:09:22.860 --> 00:09:23.720
+Bonitinho e tal
+
+146
+00:09:23.720 --> 00:09:30.840
+Aqui eu poderia fazer a mesma coisa, etc.
+
+147
+00:09:31.580 --> 00:09:38.320
+Então, qualquer coisa que eu fizesse a partir de agora, só passaria o "-f", que eu poderia definir aquela outra variável,
+
+148
+00:09:38.720 --> 00:09:43.300
+aí ficaria mais simples para poder entrar no container, fazer o ps ou qualquer outra coisa.
+
+149
+00:09:44.560 --> 00:09:45.300
+Maravilha, pessoal.
+
+150
+00:09:45.400 --> 00:09:46.800
+Essa dica aqui é muito importante.
+
+151
+00:09:47.000 --> 00:09:48.900
+Você vai conviver com isso aí
+
+152
+00:09:48.900 --> 00:09:53.280
+e você não precisa ficar matando tudo o tempo inteiro.
+
+153
+00:09:54.180 --> 00:09:55.900
+Container é efêmero, temporário,
+
+154
+00:09:55.980 --> 00:09:59.020
+a gente vai matando as coisas no Docker com o tempo,
+
+155
+00:09:59.600 --> 00:10:01.480
+mas nem sempre precisa ser assim.
+
+156
+00:10:01.480 --> 00:10:05.800
+Porque se sempre você precisa resetar tudo do zero
+
+157
+00:10:05.800 --> 00:10:08.180
+é aquela ideia que, ah, sua máquina pegou um
+
+158
+00:10:08.180 --> 00:10:09.980
+vírus ali, você precisa trocar
+
+159
+00:10:09.980 --> 00:10:12.220
+sua máquina inteira. A gente consegue
+
+160
+00:10:12.220 --> 00:10:13.620
+justamente fazer esse isolamento
+
+161
+00:10:13.620 --> 00:10:16.300
+e eu tenho utilizado bastante
+
+162
+00:10:16.300 --> 00:10:18.240
+esse Project Name pra poder evitar
+
+163
+00:10:18.240 --> 00:10:19.660
+esses problemas de conflitos
+
+164
+00:10:19.660 --> 00:10:22.120
+com os meus projetos. Então
+
+165
+00:10:22.120 --> 00:10:23.820
+vamos seguir na nossa saga, é isso aí
+
+166
+00:10:23.820 --> 00:10:24.780
+e até a próxima.
+

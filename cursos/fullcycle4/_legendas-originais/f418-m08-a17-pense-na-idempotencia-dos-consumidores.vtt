@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.360 --> 00:00:06.040
+Nesta aula nós vamos discutir algo que serve não só para os streams, mas para as filas tradicionais também.
+
+2
+00:00:06.600 --> 00:00:15.700
+Mas principalmente agora nesse momento, nós estamos discutindo formas de não armazenar o offset de mensagem em mensagem,
+
+3
+00:00:15.820 --> 00:00:27.060
+armazenar depois de um tempo ou de um número de mensagens, ou baseados numa condição para que eu não tenha essa comunicação toda hora lá para poder fazer esse armazenamento,
+
+4
+00:00:27.180 --> 00:00:33.580
+porque isso acaba influindo na performance, por questão de rede, ficar usando o RabbitMQ desnecessariamente.
+
+5
+00:00:34.520 --> 00:00:45.560
+Nós temos que entender que num comportamento manual ou de auto-tracking pela própria biblioteca, ainda assim nós podemos falhar num determinado momento e receber
+
+6
+00:00:45.560 --> 00:00:52.380
+mensagem, as mesmas mensagens que nós já tínhamos consumido anteriormente. Olha só,
+
+7
+00:00:52.380 --> 00:00:58.040
+se eu tiver aqui um comportamento do Auto Tracking que eu só faço o
+
+8
+00:00:58.040 --> 00:01:07.000
+Store do offset depois que eu tiver consumido 100 mensagens ou 10 segundos.
+
+9
+00:01:09.000 --> 00:01:13.000
+E se eu falhar com 5 segundos?
+
+10
+00:01:14.000 --> 00:01:18.000
+Eu consumi 50 mensagens.
+
+11
+00:01:19.000 --> 00:01:31.480
+As outras 50 que estão aqui comigo, podem estar até, na verdade, mais, elas vão voltar. Elas vão chegar aqui no consumidor de novo.
+
+12
+00:01:33.620 --> 00:01:51.160
+E aí nós podemos pensar assim, poxa, mas não tem como fazer com que esse comportamento não aconteça? isso é inerente a sistemas de filas. Você pode receber aquela mensagem ali pelo menos uma vez, é assim que é falado.
+
+13
+00:01:53.000 --> 00:01:54.680
+At least once.
+
+14
+00:01:56.140 --> 00:02:00.980
+Então, a questão é que nós temos que preparar aqui o nosso consumo,
+
+15
+00:02:00.980 --> 00:02:03.760
+porque se você está processando aqui um pagamento,
+
+16
+00:02:04.560 --> 00:02:06.940
+você não vai processar o pagamento duas vezes.
+
+17
+00:02:07.720 --> 00:02:11.380
+E aí, como que nós podemos nos proteger disso? Tem várias formas.
+
+18
+00:02:11.380 --> 00:02:15.620
+Nós podemos ter um ID da mensagem,
+
+19
+00:02:15.760 --> 00:02:18.320
+armazenar esse ID da mensagem no nosso banco local.
+
+20
+00:02:19.300 --> 00:02:23.520
+Nós podemos usar chaves únicas no banco de dados também.
+
+21
+00:02:25.520 --> 00:02:27.320
+Tem várias formas.
+
+22
+00:02:27.500 --> 00:02:31.040
+Eu não estou aqui para discutir nesse momento agora essas formas.
+
+23
+00:02:31.640 --> 00:02:35.560
+A questão é que nós já temos que entender um conceito
+
+24
+00:02:35.560 --> 00:02:40.180
+muito importante aqui para os streams,
+
+25
+00:02:40.800 --> 00:02:43.460
+principalmente porque nós queremos muita performance,
+
+26
+00:02:43.460 --> 00:02:52.760
+quanto para as filas tradicionais, que é o conceito da idpotência.
+
+27
+00:03:11.100 --> 00:03:11.820
+Eu posso ter, inclusive no ReptimeQ eu tenho algumas plugins que ajudam a evitar que a mensagem seja entregue para o consumidor mais de uma vez.
+
+28
+00:03:21.300 --> 00:03:22.520
+Mas o ponto, a idepotência é permitir que se essa mensagem duplicada, na verdade se essa mensagem chegar repetidamente para o consumidor mil vezes,
+
+29
+00:03:24.360 --> 00:03:25.340
+ela vai ter sempre o mesmo resultado.
+
+30
+00:03:28.060 --> 00:03:28.380
+Processou a primeira vez, teve o pagamento.
+
+31
+00:03:33.340 --> 00:03:34.200
+Aí chegou às outras 999 vezes, então ele vai descartar.
+
+32
+00:03:37.180 --> 00:03:37.800
+Aí a potência é justamente atingir o mesmo resultado.
+
+33
+00:03:40.440 --> 00:03:44.660
+Então, independente se seja a primeira vez ou as outras vezes, o resultado é aquele único pagamento que foi feito.
+
+34
+00:03:44.640 --> 00:03:45.280
+às vezes o resultado é aquele único pagamento que foi feito.
+
+35
+00:03:51.200 --> 00:03:53.080
+Então esse comportamento aqui é um comportamento que faz parte desse ecossistema.
+
+36
+00:04:01.480 --> 00:04:02.040
+Então nós temos que sempre lidar com ele, sempre esperar que ele possa acontecer.
+
+37
+00:04:07.980 --> 00:04:11.940
+Pode ser que em determinados cenários, talvez você nem sabia disso e não está acontecendo nada com a sua aplicação. Agora, se eu duplico pagamentos, cobranças,
+
+38
+00:04:12.740 --> 00:04:16.400
+gero negócios ali que não fazem nenhum sentido.
+
+39
+00:04:16.880 --> 00:04:19.800
+Isso é um problemaço. Então, nós temos que
+
+40
+00:04:19.800 --> 00:04:23.640
+evitar isso. Então, eu já vou deixar essa reflexão, porque nós vamos
+
+41
+00:04:23.640 --> 00:04:25.680
+discutir isso mais tarde.
+

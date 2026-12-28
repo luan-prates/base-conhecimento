@@ -1,0 +1,722 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Nesta aula, nós vamos falar sobre o Acknowledgement em grupo.
+
+2
+00:00:05.440 --> 00:00:12.240
+Isso vai servir tanto para as filas clássicas, quórum e também para os streams.
+
+3
+00:00:12.240 --> 00:00:24.220
+E essa configuração é muito importante para que a gente aumente o throughput de mensagens.
+
+4
+00:00:24.280 --> 00:00:28.140
+de mensagens.
+
+5
+00:00:32.360 --> 00:00:38.360
+Porque se nós estamos fazendo um ECK por mensagem,
+
+6
+00:00:39.420 --> 00:00:42.520
+pode ser que no seu contexto isso não tenha um impacto
+
+7
+00:00:42.520 --> 00:00:45.080
+no seu throughput ou até tenha um impacto no seu Trollpool,
+
+8
+00:00:46.560 --> 00:00:47.220
+ou até mesmo no RabbitMQ.
+
+9
+00:00:50.900 --> 00:00:55.760
+Mas nós devemos pensar que num cenário que eu tenha um, dois, três, dezenas de consumidores ativos,
+
+10
+00:00:57.120 --> 00:01:01.700
+se cada um desses consumidores tem que ficar fazendo um hack
+
+11
+00:01:01.700 --> 00:01:05.600
+para cada mensagem disponívelível para cada mensagem lida
+
+12
+00:01:05.600 --> 00:01:07.100
+sendo que eu tenho
+
+13
+00:01:07.100 --> 00:01:10.100
+milhares de mensagens publicadas
+
+14
+00:01:10.100 --> 00:01:12.420
+às vezes por segundo ou por minuto
+
+15
+00:01:12.420 --> 00:01:14.080
+imagina que é
+
+16
+00:01:14.080 --> 00:01:15.820
+todos eles fazendo
+
+17
+00:01:15.820 --> 00:01:17.760
+essas operações em rede
+
+18
+00:01:17.760 --> 00:01:20.040
+e o RabbitMQ tendo que
+
+19
+00:01:20.040 --> 00:01:22.320
+lidar com um hack um por um
+
+20
+00:01:22.320 --> 00:01:23.880
+fazendo
+
+21
+00:01:23.880 --> 00:01:25.760
+movimentações nas filas.
+
+22
+00:01:26.480 --> 00:01:28.160
+É óbvio que isso vai ter um impacto
+
+23
+00:01:28.160 --> 00:01:30.260
+não só na questão
+
+24
+00:01:30.260 --> 00:01:32.180
+de rede, a gente está usando bastante rede,
+
+25
+00:01:32.260 --> 00:01:34.040
+vai ter uma latência maior, mas
+
+26
+00:01:34.040 --> 00:01:35.700
+também vai aumentar
+
+27
+00:01:35.700 --> 00:01:37.500
+o processamento do ReptMQ.
+
+28
+00:01:38.300 --> 00:01:39.900
+Então, para que a gente tenha mais
+
+29
+00:01:39.900 --> 00:01:42.000
+velocidade, a ideia
+
+30
+00:01:42.000 --> 00:01:44.560
+e esse é o ponto,
+
+31
+00:01:44.760 --> 00:01:47.840
+você não é obrigado a trabalhar com isso em grupo.
+
+32
+00:01:48.560 --> 00:01:56.780
+Se você precisa de ter mais eficiência e throughput de mensagens, faça o Acne Knowledgement em grupo.
+
+33
+00:01:56.900 --> 00:02:07.760
+Nós vimos esse conceito lá com os streams do Store do Offset, lá com Java, ele faz o Store a cada X mensagens processadas
+
+34
+00:02:07.760 --> 00:02:11.360
+ou depois de um timeout.
+
+35
+00:02:13.060 --> 00:02:16.300
+Isso já está configurado lá, mas dependendo da stack
+
+36
+00:02:16.300 --> 00:02:19.660
+que você está utilizando, a biblioteca não tem esse suporte.
+
+37
+00:02:19.660 --> 00:02:22.800
+Mas nós temos também essa possibilidade
+
+38
+00:02:22.800 --> 00:02:24.700
+com as filas clássicas e column,
+
+39
+00:02:24.700 --> 00:02:27.320
+nós podemos fazer o acknowledgement em grupo.
+
+40
+00:02:30.060 --> 00:02:41.340
+Vamos imaginar que nós temos aqui a mensagem 1, 2 e 3.
+
+41
+00:02:42.060 --> 00:02:55.320
+Nós sabemos que a fila vai ser o primeiro que entra e o primeiro que sai, certo? Então, eu recebi essas três mensagens, eu poderia fazer o ECK em cada uma delas.
+
+42
+00:03:29.060 --> 00:03:39.040
+o ECK exatamente só no 3. Faço o ECK aqui. No 3. Eu falo que ele pode fazer o hack para as outras mensagens também. Então eu pego, aqui nós estamos falando do identificador da mensagem que está ali com o consumidor, eu pego o delivery tag maior que eu quiser e falo que é
+
+43
+00:03:39.040 --> 00:03:47.000
+para fazer o hack para trás. Então ele remove o 3, o 2 e o 1. Então funciona exatamente dessa forma.
+
+44
+00:03:48.500 --> 00:03:55.500
+É diferente lá do Streams que eu não tenho essa remoção, eu só faço o story de onde
+
+45
+00:03:55.500 --> 00:04:12.620
+eu li. Então eu sei que ali para trás eu já li todas as mensagens. Para que a gente possa fazer esse hack em grupo, vai ser necessário fazer o channel.hack, passando a última mensagem com o true,
+
+46
+00:04:13.220 --> 00:04:23.700
+que aí sim ele vai falar, olha, faz o hack de todas as anteriores, que na verdade alguma anterior pode ter sido feito hack,
+
+47
+00:04:23.780 --> 00:04:29.800
+mas pegue todo mundo, pegue todos os delivery tags dessa mensagem para trás e faça o hack deles.
+
+48
+00:04:31.600 --> 00:04:33.180
+Então essa aqui pode ser a mensagem 3.
+
+49
+00:04:34.080 --> 00:04:47.700
+Mas nós temos que tomar cuidado, vamos supor que nós queremos processar 10 mensagens no EC.
+
+50
+00:04:48.700 --> 00:04:56.500
+E o OptimQ vai te entregar 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, as próximas 10 mensagens.
+
+51
+00:04:56.500 --> 00:05:06.780
+Mas no caso ali do Node, como nós estamos trabalhando com promessa, a ordem de processamento não é garantida. Então você pode, às vezes, processar assim.
+
+52
+00:05:07.540 --> 00:05:22.720
+1, 3, 5, 6, 10, 11, 12, 7, 8.
+
+53
+00:05:22.960 --> 00:05:23.600
+Deu aqui.
+
+54
+00:05:23.960 --> 00:05:31.500
+1, 2, 3, 4, 5, 6, 7, 8, quanto deu aqui? 1, 2, 3, 4, 5, 6, 7, 8, 9, e aqui está faltando 4, né?
+
+55
+00:05:32.960 --> 00:05:40.060
+Está faltando 4, 9. Vamos supor que eu fiz isso aqui, processei dessa forma, o 9 ainda não foi processado.
+
+56
+00:05:40.980 --> 00:05:54.400
+Então se eu quero processar 10, eu não consigo, porque se eu fizer um ECK aqui no 10, tem a mensagem 9 que ainda não foi processada, pode ter acontecido um erro.
+
+57
+00:05:55.380 --> 00:06:05.620
+Então nós temos forma de processar por quantidade, que são 10, e também por timeout.
+
+58
+00:06:10.940 --> 00:06:11.100
+Para não deixar nada sem fazer EC em grupo, qual que é o maior?
+
+59
+00:06:12.460 --> 00:06:13.300
+Está faltando o 2 também, né?
+
+60
+00:06:16.960 --> 00:06:19.480
+Então aqui eu conseguiria fazer o EC apenas do 1 a princípio.
+
+61
+00:06:21.540 --> 00:06:22.900
+Mas vamos supor que viesse o 2 para cá.
+
+62
+00:06:26.080 --> 00:06:28.820
+Então eu posso fazer o EC do 1, 2, 3 e 4.
+
+63
+00:06:31.720 --> 00:06:39.100
+Mas aí, se eu já fiz o ECH do 1 nesse timeout, aí eu tenho 2, 3 e 4, eu posso fazer o channel ECH com a mensagem 4 true.
+
+64
+00:06:40.460 --> 00:06:45.960
+Entende? Então, é assim que acontece por debaixo dos panos.
+
+65
+00:06:49.440 --> 00:07:00.240
+E aí, se acontecer de alguma mensagem que está sendo processada, vamos supor que o 9 aqui deu erro, o consumidor falhou,
+
+66
+00:07:01.980 --> 00:07:08.480
+as outras mensagens que já foram processadas vão voltar para esse consumidor, ou para o outro consumidor, ou para outro.
+
+67
+00:07:09.100 --> 00:07:15.000
+Por isso que a indepotência é interessante, principalmente nesse caso, porque aí eu vou descartando essas mensagens.
+
+68
+00:07:15.980 --> 00:07:17.000
+Já vamos fazendo...
+
+69
+00:07:18.980 --> 00:07:23.360
+Vou até fazer um hack, juntar essas mensagens e fazer um hack também.
+
+70
+00:07:23.960 --> 00:07:25.740
+Mas o ponto é que tem que tomar cuidado justamente
+
+71
+00:07:25.740 --> 00:07:35.440
+com esse processamento fora de ordem. Aqui eu tenho o código, o exemplo que vai mostrar esse ECK em grupo,
+
+72
+00:07:35.440 --> 00:07:47.060
+eu criei dois arquivos, um de consumer e outro de publisher. É o mesmo arquivo da idpotência, porém acrescentada essa regra de processamento do EC em grupo.
+
+73
+00:07:48.180 --> 00:07:58.460
+Então, essa parte aqui do topo de conexão, de reduce, dos erros, até o process message, o init database process message, é a mesma coisa.
+
+74
+00:07:58.640 --> 00:07:59.500
+Não tem diferença nenhuma.
+
+75
+00:08:00.240 --> 00:08:02.420
+A diferença está apenas no consumer.
+
+76
+00:08:02.420 --> 00:08:04.780
+A diferença está apenas no consumer.
+
+77
+00:08:14.060 --> 00:08:14.340
+Logo aqui de cara, nós vamos ter três informações para poder fazer esse rastreamento e cuidar dessa ordem para que a gente faça o WEC de forma correta.
+
+78
+00:08:25.460 --> 00:08:28.800
+Então, eu tenho aqui um buffer de mensagens que vai guardar na key, é o mapa do JavaScript, o delivery tag, que é justamente essa informação que é usada
+
+79
+00:08:28.800 --> 00:08:32.520
+para poder fazer o WEC lá no ReptMQ, e a mensagem.
+
+80
+00:08:34.720 --> 00:08:39.880
+Guardamos também qual foi o último acknowledgement no delivery tag.
+
+81
+00:08:40.320 --> 00:08:42.320
+Estou iniciando o programa, agora vou iniciar com zero.
+
+82
+00:08:43.120 --> 00:08:47.000
+E o batch de mensagens, eu quero fazer o hacking grupo de quantos em quantos?
+
+83
+00:08:47.080 --> 00:08:48.760
+10 em 10, 100 em 100, o que for.
+
+84
+00:08:50.400 --> 00:08:53.760
+Aí tem essa funçãozinha que eu não vou mostrar agora, essa aqui também não.
+
+85
+00:08:54.700 --> 00:08:55.900
+E o método de consumo.
+
+86
+00:08:56.540 --> 00:09:02.840
+Então ele vai processar a mensagem e vai adicionar no mapa o delivery tag e a mensagem.
+
+87
+00:09:03.620 --> 00:09:05.580
+E aí ele vai tentar processar o batch.
+
+88
+00:09:10.540 --> 00:09:12.360
+Então essa função que está aqui,
+
+89
+00:09:14.720 --> 00:09:19.260
+ela cria um array das mensagens prontas para o AEC,
+
+90
+00:09:20.460 --> 00:09:23.920
+e aí ele vai pegar aqui do último AEC feito,
+
+91
+00:09:24.080 --> 00:09:26.460
+do último delivery tag com AEC feito, do último DeliveryTag com Eque feito
+
+92
+00:09:26.460 --> 00:09:28.920
+Vai somar mais um
+
+93
+00:09:28.920 --> 00:09:29.700
+E vai tentando
+
+94
+00:09:29.700 --> 00:09:32.960
+Justamente pra que a gente pegue na ordem
+
+95
+00:09:32.960 --> 00:09:34.220
+Então ele vai olhar assim agora
+
+96
+00:09:34.220 --> 00:09:36.860
+DeliveryTag1 tá presente
+
+97
+00:09:36.860 --> 00:09:37.740
+Lá no meu mapa?
+
+98
+00:09:39.940 --> 00:09:40.420
+Ah, está
+
+99
+00:09:40.420 --> 00:09:41.580
+Então ele vai adicionar
+
+100
+00:09:41.580 --> 00:09:45.460
+Aí ele soma no current tag mais mais.
+
+101
+00:09:46.600 --> 00:09:48.420
+Se já o 2 não tiver,
+
+102
+00:09:51.320 --> 00:09:53.360
+aí ele vai sair desse while
+
+103
+00:09:53.360 --> 00:09:57.380
+e vai ver se o tamanho desse ready to hack
+
+104
+00:09:57.380 --> 00:10:01.380
+é maior ou igual ao batch size.
+
+105
+00:10:02.020 --> 00:10:07.700
+Porque se for, ele pega a última mensagem desse grupo, aí faz um echo com true.
+
+106
+00:10:08.600 --> 00:10:11.980
+Caso não seja, é aquela situação
+
+107
+00:10:11.980 --> 00:10:15.380
+que a gente estava falando antes, ele não vai
+
+108
+00:10:15.380 --> 00:10:19.860
+fazer nada. Aí aqui embaixo, se eu fiz o echo,
+
+109
+00:10:20.020 --> 00:10:23.100
+eu guardo esse delivery tag nessa variável
+
+110
+00:10:23.100 --> 00:10:31.920
+e faço para cada mensagem que eu fiz ali
+
+111
+00:10:31.920 --> 00:10:33.600
+daquele grupo do ready to act,
+
+112
+00:10:33.680 --> 00:10:37.140
+eu removo aqui das mensagens processadas.
+
+113
+00:10:39.740 --> 00:10:44.280
+Esse flush pending X é justamente para o caso do timeout.
+
+114
+00:10:49.020 --> 00:10:49.060
+Então, é o código parecido, mas aí eu vejo assim,
+
+115
+00:10:55.100 --> 00:11:00.120
+ah, eu tenho aqui mensagens para poder fazer o ECH, então eu pego a última, pode ser uma mensagem, duas, três, o que for, não é, são as 10,
+
+116
+00:11:00.220 --> 00:11:03.220
+mas eu já faço para não ficar ali em off.
+
+117
+00:11:03.220 --> 00:11:03.340
+mas eu já faço para não ficar ali em off.
+
+118
+00:11:03.340 --> 00:11:04.700
+Então, ele sempre fica analisando.
+
+119
+00:11:04.700 --> 00:11:05.520
+Então, ele sempre fica analisando.
+
+120
+00:11:10.260 --> 00:11:11.780
+Então, toda vez que eu processo, ele vai fazer isso.
+
+121
+00:11:16.440 --> 00:11:17.300
+Também, quando eu vejo que existem mensagens,
+
+122
+00:11:20.500 --> 00:11:21.040
+ou melhor, a mensagem já foi processada,
+
+123
+00:11:23.260 --> 00:11:24.680
+ele acrescenta também e tenta executar.
+
+124
+00:11:28.220 --> 00:11:31.860
+Se tem aquele cenário que tem alguém processando a mensagem e também não retorna nada, eu comentei disso na última aula,
+
+125
+00:11:31.900 --> 00:11:34.360
+está feito o lock ali, eu vou deixar como está,
+
+126
+00:11:34.440 --> 00:11:37.800
+ele vai acabar voltando aqui se a mensagem for duplicada
+
+127
+00:11:37.800 --> 00:11:44.140
+e tem lá o erro de negócio, você pode fazer o recue,
+
+128
+00:11:49.020 --> 00:11:49.620
+ou melhor, não o recue para poder tratar com dead letter, enfim.
+
+129
+00:11:54.500 --> 00:11:55.000
+Aí aqui embaixo, eu tenho um set interval com 5 segundos de timeout,
+
+130
+00:11:57.640 --> 00:11:59.640
+que vai executar aquele flush pending X.
+
+131
+00:12:05.940 --> 00:12:06.020
+Ele até é retornado aqui, porquequele graceful shutdown também eu posso fazer isso.
+
+132
+00:12:07.600 --> 00:12:07.700
+Olha que legal isso, né?
+
+133
+00:12:11.000 --> 00:12:12.700
+Eu posso, no momento que ele vai morrer...
+
+134
+00:12:17.460 --> 00:12:19.800
+Então eu chamo aqui o meu buffer, o meu flush buffer, né? A ideia de limpar tudo isso.
+
+135
+00:12:21.920 --> 00:12:23.640
+Vamos fazer a brincadeira?
+
+136
+00:12:25.860 --> 00:12:28.000
+Deixa eu avaliar aqui se...
+
+137
+00:12:30.360 --> 00:12:33.500
+Estou com a fila sem mensagens? Ótimo.
+
+138
+00:12:34.260 --> 00:12:36.780
+Então eu vou iniciar aqui o meu consumidor.
+
+139
+00:12:43.340 --> 00:12:46.420
+Eu tenho um arquivo de publicação nessa fila.
+
+140
+00:12:47.580 --> 00:12:49.800
+Então aqui eu vou publicar 25 mensagens.
+
+141
+00:12:50.480 --> 00:12:53.160
+Então vai ter um grupo final que vai ter 5.
+
+142
+00:12:53.320 --> 00:12:54.360
+O que ele vai acabar fazendo?
+
+143
+00:12:54.440 --> 00:12:58.400
+Ele vai fazer esse E de 5 depois que acontecer o timeout.
+
+144
+00:13:00.860 --> 00:13:07.480
+Então, vamos fazer aqui o publisher.ts.
+
+145
+00:13:08.700 --> 00:13:10.640
+Aí publicou as 25 mensagens.
+
+146
+00:13:13.980 --> 00:13:14.940
+Esse primeiro aqui.
+
+147
+00:13:17.320 --> 00:13:20.500
+Os logs aqui são bem auto-explicativos.
+
+148
+00:13:20.500 --> 00:13:21.520
+Ele está mostrando aqui.
+
+149
+00:13:22.020 --> 00:13:25.920
+Ele está adquirindo log para todo mundo.
+
+150
+00:13:28.620 --> 00:13:30.800
+Vamos ver aqui o hack que ele fez.
+
+151
+00:13:40.420 --> 00:13:43.220
+Eu tenho aqui um hack de 1 até 10.
+
+152
+00:13:52.420 --> 00:13:53.240
+Eu tenho aqui um ECK de 1 até 10, e tem o ECK final de 15 restantes, que foi o que ele fez.
+
+153
+00:13:55.420 --> 00:14:00.000
+Então, esse ECK em grupo...
+
+154
+00:14:03.200 --> 00:14:04.200
+Ah, não, na verdade eu estou no... tem que ser no consumer.
+
+155
+00:14:07.740 --> 00:14:12.640
+Na verdade, no consumer,, já tem tanto consumer aqui.
+
+156
+00:14:14.820 --> 00:14:19.620
+O EC em grupo acontece aqui.
+
+157
+00:14:23.400 --> 00:14:31.000
+Já no caso do EC final,, é o PENDEN.
+
+158
+00:14:34.000 --> 00:14:35.000
+Vamos publicar mais mensagens.
+
+159
+00:14:38.000 --> 00:14:39.000
+Publiquei mais 25.
+
+160
+00:14:45.680 --> 00:14:54.580
+Aqui o cenário que nós temos tem a publicação e depois tem o consumo. Ele poderia ficar publicando novas mensagens para ver justamente que às vezes ele iria pegar ali as 10
+
+161
+00:14:54.580 --> 00:15:04.400
+e depois iria pegar somente algumas ou iria mostrar várias vezes o hack em grupo a 10 consecutivas,
+
+162
+00:15:03.000 --> 00:15:03.260
+Ou iria mostrar várias vezes o hack em grupo,
+
+163
+00:15:06.600 --> 00:15:06.700
+ah, 10 consecutivas, 10 consecutivas, 10 consecutivas,
+
+164
+00:15:11.180 --> 00:15:12.480
+depois, sei lá, processou apenas 3 mensagens restantes.
+
+165
+00:15:14.800 --> 00:15:15.800
+Aqui, na verdade, ele nem processa mais,
+
+166
+00:15:20.920 --> 00:15:21.500
+porque quando eu estou publicando, até seria bom fazer o reset do banco, né?
+
+167
+00:15:25.940 --> 00:15:27.060
+Porque os IDs das mensagens aqui estão sendo passados na publicação, até assim que se faz aí no caso
+
+168
+00:15:27.060 --> 00:15:29.600
+com o Node. Aí
+
+169
+00:15:29.600 --> 00:15:32.140
+eu até mostrei na última aula como acessar
+
+170
+00:15:32.140 --> 00:15:33.720
+aqui com o Postgres
+
+171
+00:15:33.720 --> 00:15:36.220
+nós podemos fazer um truncating
+
+172
+00:15:36.220 --> 00:15:38.160
+na tabela de messages
+
+173
+00:15:38.160 --> 00:15:39.360
+pra poder limpar ela
+
+174
+00:15:39.360 --> 00:15:41.400
+como ela não tem
+
+175
+00:15:41.400 --> 00:15:43.780
+chave estrangeira, então
+
+176
+00:15:43.780 --> 00:15:48.500
+dá pra fazer isso e um flush out só por segurança aqui no Redis,
+
+177
+00:15:49.620 --> 00:15:57.700
+aí ao fazer a publicação novamente, ele vai consumir as mensagens, aqui elas já vão ser processadas.
+
+178
+00:16:01.120 --> 00:16:06.460
+Enfim, então isso aqui nos garante um throughput muito maior,
+
+179
+00:16:06.600 --> 00:16:11.600
+porque eu evito de fazer comunicações a todo momento com o ReptMQ,
+
+180
+00:16:11.600 --> 00:16:13.740
+que é o mesmo princípio que nós temos lá com os streams.
+

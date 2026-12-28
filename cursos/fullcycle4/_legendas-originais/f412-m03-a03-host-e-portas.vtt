@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:22.910
+Nesta aula, nós vamos falar sobre host e portas ligado ao teste containers. Quando temos uma aplicação no host, na nossa máquina, que não está rodando em um container, ela vai acessar o container, normalmente no local host, em uma porta específica, sendo que o container faz o bind da porta.
+
+2
+00:00:22.910 --> 00:00:41.660
+8000 para a porta interna, que no caso aqui é 5555. Pronto, então nós vamos conseguir esse acesso facilmente. Entretanto, no ambiente do teste containers nós já vimos que nós podemos querer rodar várias instâncias da mesma ferramenta, vão ser múltiplos containers,
+
+3
+00:00:41.660 --> 00:01:02.330
+Então eu vou ter que fazer vários binds. Mas não pode ser um bind fixo, porque apenas um container vai conseguir fazer o bind na porta 8000. Isso é regra de ouro de rede. Apenas um processo pode estar ligado com uma porta. Então os outros containers vão ter que ficar
+
+4
+00:01:02.840 --> 00:01:21.450
+na 8001, 8002, enfim. Mas o teste container já disponibiliza tanto um host quanto portas dinâmicas. Na questão do host, às vezes, em um ambiente mais diversificado, nós
+
+5
+00:01:22.250 --> 00:01:49.870
+teríamos que acessar via um IP ou outro nome, tem como fazer essa configuração. Então, o container em si tem um método para que você possa capturar esse host e não usar o local host de forma hardcoded. E a porta dinâmica. No momento que o container vai levantar, ele vê uma porta disponível, normalmente ele vai pegar portas acima de 30 mil,
+
+6
+00:01:51.150 --> 00:02:04.700
+E vai fazendo o bind com a porta específica do container Também nós vamos ter um método dinâmico para capturar essa porta Assim, nós vamos evitar colisões
+
+7
+00:02:04.840 --> 00:02:28.780
+que cada container vai ter o seu bind dinâmico, e também o desconhecimento do endereço do host, fazendo com que nós tenhamos erro ao fazer qualquer comunicação com esse container. Eu criei um laboratório para que nós pudéssemos testar essa questão de porta, então é esse exemplo que está aqui em cima, 3hostsandports.dash.ts
+
+8
+00:02:29.660 --> 00:02:49.910
+Vamos trabalhar com dois containers, Postgres e Redis, em cima de quatro testes que vão ser concorrentes. Então, esses quatro testes que estão aqui vão rodar ao mesmo tempo. Dois testes para o Postgres e dois para o Redis, que são esses últimos que estão aqui.
+
+9
+00:02:51.940 --> 00:03:21.570
+Como nós temos essa concorrência, não tem variáveis aqui em cima, porque senão nós teríamos um race condition. Porque uma variável poderia estar com a instância do container, ele acabou de conectar, enquanto outro teste está executando, ele sobrescreve aquela variável, aí o outro teste não vai usar a outra instância, vai na verdade usar a instância antiga. Acredito que a ideia ficou clara, né?
+
+10
+00:03:22.920 --> 00:03:36.270
+Então, nós estamos fazendo a criação e o parar do container dentro de cada teste para que o nosso exemplo rode corretamente. Então, dentro do primeiro teste, temos
+
+11
+00:03:37.030 --> 00:04:06.790
+uma função que vai fazer a criação do container. Ele vai dar o container e a instância que vai conectar com o banco de dados que está sendo feito aqui. Então aqui em cima nós temos um método que vai fazer o new GenericContainer start expondo a porta 5, 4, 3, 2 com as variáveis de ambiente. Nós não tínhamos usado esse método ainda, nós podemos passar as variáveis de ambiente para um container dessa forma.
+
+12
+00:04:07.870 --> 00:04:19.820
+Aqui o objeto de conexão. E um sleep para esperar que o container esteja apto à conexão. Depois nós vamos conversar melhor sobre isso, mas não é o momento nessa aula.
+
+13
+00:04:20.750 --> 00:04:48.750
+Nós poderíamos, na verdade, até aumentar esse tempo. Se der algum erro de conexão, você pode aumentar isso na sua máquina. Da mesma forma, o Redis, eu apenas copiei o exemplo, mas também acabei colocando esse 2000, apesar que o Redis inicia muito rapidamente. Então, sempre se retorna um objeto com container e o objeto de conexão que me permite manipular a ferramenta. Então, nós temos testes básicos de criar uma tabela, inserir dados,
+
+14
+00:04:50.690 --> 00:05:20.050
+armazenar e recuperar dados, sempre no final eu coloquei o end do objeto e também a finalização do container conforme nós já aprendemos na aula anterior. Também tem a questão do Redis, que eu fiz o ping-pong. Tem aqui o end, aqui em cima pegamos os containers. Foram testes copiados dos exemplos já criados. Vamos fazer o seguinte. Com o Docker desktop aberto, que vai ficar fácil de olhar,
+
+15
+00:05:20.250 --> 00:05:45.410
+Eu vou rapidamente rodar o teste e vamos ver o que vai acontecer. Ele está criando 2 de redis e 2 de hipótebras, que é isso que vai acontecer. Pronto, terminou. Nós não sabemos ainda se deu certo. Deu certo. Então, é assim que normalmente nós iremos fazer se queremos ganhar performance.
+
+16
+00:05:47.710 --> 00:06:16.650
+Então, ele executou os quatro testes com sucesso. Agora, eu quero chegar aqui no método do Postgres e nós vamos fazer um console.log capturando o host e a porta. Da mesma forma, irei fazer para o edges.
+
+17
+00:06:18.390 --> 00:06:43.390
+Vamos aguardar novamente. Então, nós temos dois Redis que têm duas portas expostas diferentes. Dentro do container é a mesma 6379. Veja, ele vai incrementando a porta sempre depois de 33.000, que normalmente é o padrão.
+
+18
+00:06:44.910 --> 00:07:08.030
+para o portugues a mesma coisa, então na verdade ele foi pegando 38, 40 38, 39, 40, 41 então quando nós vamos utilizar tanto o host quanto a porta que foi exposta nós não devemos colocar na decoded localhost até funcionaria, mas a porta nós nem sabemos
+
+19
+00:07:08.810 --> 00:07:38.560
+Então, temos que tomar cuidado com isso. Veja como está aqui. getHost porque, às vezes, dependendo do ambiente que o seu teste container está configurado, não é só localHost, vai ser uma outra informação. Então, aqui sempre fica dinâmico. E no caso da porta, o que é mais importante, é o getMappedPort passando a porta que está com o byte, que a gente fez aqui em cima.
+
+20
+00:07:41.280 --> 00:08:06.930
+Agora, nós temos... Aproveitando a oportunidade, nós podemos expor várias portas colocando o método várias vezes. A título de interesse, aqui nós temos um builder pattern que é usado para montar todo esse objeto do container, então podemos repetir. E nós podemos fazer uma configuração
+
+21
+00:08:08.140 --> 00:08:37.760
+Utilizando não somente a porta, mas o protocolo Se nós quiséssemos colocar algo mais formal Ah, vai ser a 6379 TCP ou o DP quando for necessário Enfim, nós conseguimos fazer isso com o Docker e conseguimos fazer isso aqui também E até conseguimos fazer um bind fixo Podemos passar um objeto, um container 6379 e host 6379
+
+22
+00:08:37.980 --> 00:09:05.770
+Aqui no MapedPort vou deixar a mesma coisa, sempre bom deixar dinâmico. Vamos mudar também para o Postgres aqui. Vamos passar o objeto nas duas portas. O que vai acontecer agora? Nós vamos ter dois testes que vão falhar. Porque os dois de cada um de Redis e de Postgres que iniciarem primeiro vão ser os sortudos.
+
+23
+00:09:06.090 --> 00:09:16.350
+porque eles vão conseguir executar com sucesso. Os dois que iniciaram, ok? Eles prendem a porta no host. Já os outros dois vão falar que a porta já está alocada.
+
+24
+00:09:16.430 --> 00:09:38.830
+Então esse aqui é o do Redis e o outro é do Potter's. Aí eu poderia pensar, mas tem sentido fazer esse bind fixo sendo que nós podemos trabalhar de forma dinâmica? Às vezes você pode ter um requisito de usar uma porta por algum cenário que você está montando. Isso faz sentido. Mas nós vamos ver depois
+
+25
+00:09:39.160 --> 00:10:07.110
+e esse bind fixo faz com que eu possa criar um container para reuso já estou falando de spoiler então fazendo o bind dessa forma quando eu for criar outro container do Postgres eu vou tentar fazer o bind assim porque se já tiver um rodando vai dar erro não criar um novo container e reuso o já existente porque eu criei um cenário de reuso
+
+26
+00:10:07.570 --> 00:10:25.450
+Então, a porta pode ser um artifício também de segurança para que você possa estruturar como os seus containers vão ser executados. Também é possível passar outras opções aqui nesse exposed. Se você tiver várias portas a serem liberadas,
+
+27
+00:10:25.450 --> 00:10:44.880
+a assinatura desse, isso depende de cada stack, porque cada stack tem a sua forma de lidar com estrutura de dados, mas tá vendo que nós podemos passar aqui um array, então posso passar um array em vários formatos, enfim, aí tem aqui o protocolo, o host, o container
+
+28
+00:10:45.330 --> 00:11:15.250
+Se nós quisermos passar todas as opções, aí você escolhe como você vai montar. Você pode colocar uma porta para o método, enfim. Mas nós temos que entender esse cenário. É que o mais comum é utilizarmos as portas dinâmicas geradas pelo próprio test container e fazer o bind quando queremos, por algum motivo, usá-lo como artifício no meio dos testes.
+

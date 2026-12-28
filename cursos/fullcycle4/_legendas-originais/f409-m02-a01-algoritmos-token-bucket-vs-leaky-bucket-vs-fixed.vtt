@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:18.490
+E aí pessoal, então agora vamos começar a falar um pouquinho sobre Heat Limit e Throttling aqui, que a gente falou um pouquinho nas outras aulas, mas a gente vai focar um pouquinho mais nisso em Secret Breaker e Bookhead e assim por diante, tá? Então a gente vai falar um pouquinho hoje sobre como a gente consegue proteger um API em ambientes de microserviços aqui com o conceito de Heat Limit, tá?
+
+2
+00:00:18.490 --> 00:00:44.920
+Então aqui a gente vai ter basicamente o desafio da escala, inicialmente, e o porquê que a gente deve utilizar Heat Limit distribuído. Importante aqui esse ponto do distribuído, porque tem como você utilizar Heat Limit normal, sem a distribuição, o que talvez não faça tanto sentido, mas tem como fazer. Então aqui o cenário real, ele é basicamente 100 microserviços, vamos utilizar, por exemplo, e tem 1 milhão de requests ou mais por segundo chegando em todos esses microserviços.
+
+3
+00:00:44.920 --> 00:01:11.780
+Você tem, por exemplo, 50 ou mais datacenters e você tem uma falha em cascata, tá? Então é o que utiliza geralmente, acaba acontecendo quando você tem um cenário desse. Então os problemas sem utilizar hitlimit nesse cenário seria um DDoS interno entre os serviços, porque eu tenho um milhão de requisições acontecendo. Então pode ser que um projeto acabe recebendo mais requisições do que ele aguenta, acaba quebrando e você acaba tendo um DDoS, porque mesmo quebrado vai chegando requisições.
+
+4
+00:01:11.780 --> 00:01:39.730
+os recursos podem esgotar nesse cenário e pode ter uma degradação em cascata porque se um projeto quebra todos os outros atrás dele vão quebrando também tá e os custos nesse caso vão ser exponenciais porque cada vez mais você vai aumentando o custo né então o hit limit ele não é opcional em escala é uma sobrevivência porque se você tem muita requisição uma escala muito alta o hit limit ele é basicamente uma sobrevivência para que se acaso aumentar demais ou esse projeto começar a ter problema com essa quantia de requisição com essa escala
+
+5
+00:01:39.730 --> 00:02:08.720
+você tem um hit limit para te assegurar nesse caso. Então você tem alguns algoritmos aqui nesse caso que são token bucket, leak bucket, fixed window e sliding window. O mais conhecido é o sliding window aqui, mas a gente vai conhecer eles, que é o token bucket primeiramente, que é um bucket com tokens com taxa de reposição. Então é como se você tivesse um monte de token e cada token desse tem uma validação de reposição. As vantagens dele é um burst permitido e ele é eficiente,
+
+6
+00:02:08.720 --> 00:02:36.900
+O que você tem é como se fosse tickets, tá? Então é como se você tivesse vários tickets ali dentro que fala, ó, agora você pode tanto, agora você pode tanto, agora você pode tanto. Meio que assim, tá? A desvantagem, ele é complexo e gasta muita memória. Que você acaba tendo a complexidade de sempre estar revalidando um token ali dentro desse bucket e você ter a memória de estar guardando muitos tokens lá dentro. Então você tem que ficar sempre renovando isso. O leak bucket, ele é um bucket com vazamento constante. Ele é um pouco do conceito do token bucket,
+
+7
+00:02:36.900 --> 00:02:59.190
+onde a taxa é constante e é previsível como vantagem, porque você tem uma taxa constante de validação, você tem um bucket com vazamento de dados, não vazamento de dados no mau sentido, mas no bom sentido, onde você tem um vazamento de requisições, e o bucket te ajuda nessa definição. Então ele é previsível porque você sabe qual é o vazamento que ele vai ter de requisição, quanto ele vai deixar passar ou não.
+
+8
+00:02:59.190 --> 00:03:16.490
+E a desvantagem é que ele é sem burst, ele é inflexível. Definir uma vez já era, tá? Então você consegue mudar isso depois que você reiniciar a aplicação, mas você não quer ficar reiniciando a aplicação muitas vezes nisso, né? Então você tem que ter realmente um valor muito previsível, um valor muito bem definido para que o Liquibucket funcione.
+
+9
+00:03:16.840 --> 00:03:35.410
+Diferentemente do Fixed Window, que é uma janela fixa de tempo. Aí muda muito o conceito, tá? Ele é simples e eficiente, mas basicamente você tem uma janela onde você tem desse tempo a esse tempo, eu vou permitir tantas requisições. O problema é que, e se você receber fora do Fixed Window? O que pode acontecer?
+
+10
+00:03:35.410 --> 00:03:53.290
+Você pode ter boundary problem, você vai ter problemas que você não recebia aquela requisição que você pode receber. Às vezes em um ataque DDOS você não sabe quando ele pode receber. Não que o HitLimit vai segurar o DDOS, não que ele seja a melhor ferramenta para isso, mas o FixedWindow tem uma janela de tempo que geralmente é definida, por exemplo, em horário comercial.
+
+11
+00:03:53.290 --> 00:04:10.270
+Vamos supor que você coloque o horário comercial das 8h05, das 8h06 e você coloca que aquele heat limit vai funcionar das 8h06. Tudo que acontecer ali dentro ele vai estar segurando para a sua aplicação não cair. Mas e depois? E se você receber durante a madrugada, por exemplo, algo do tipo? Então ele tem uma janela fixa de tempo.
+
+12
+00:04:10.540 --> 00:04:26.350
+O Slide Window é uma janela deslizante contínua. Ele é o oposto do Fixed Window. Ele é basicamente preciso, sem bothering problem, porque você consegue mexer nessa janela de tempo. E ele é complexo e causa overhead. Porque, por exemplo, se você tem um projeto simples que recebe mil regressões por segundo,
+
+13
+00:04:26.350 --> 00:04:46.960
+se eu tenho um slide window vou ter que toda hora mexer num projeto num código de um slide window totalmente complexo que mexe já em dsi em estruturas de dados para criar um projeto que às vezes o slide window vai ser mais complexo que a própria regra de negócio então o overhead ele acaba acontecendo aqui porque é um algoritmo mais complexo tá então
+
+14
+00:04:47.400 --> 00:05:02.530
+Uma implementação distribuída aqui com Redis é o mais conhecido, onde você coloca basicamente o Redis para tratar da chave a partir do IP que você tem. Então você coloca, por exemplo, um componente de API Gateway e um ponto de entrada único da sua aplicação, onde você vai receber as requisições.
+
+15
+00:05:02.530 --> 00:05:24.860
+Você tem um cluster Redis que vai ter um estado compartilhado, então ele vai basicamente compartilhar todo o estado de todas as suas requests, então se você tem 50, 100, 200 instâncias, você vai ter o seu Redis compartilhado e fora do seu cluster, geralmente você coloca um cluster de Redis por isso, pra você não, se cair o cluster você não cai o Redis, se tem um problema no cluster o Redis não é afetado e assim por diante.
+
+16
+00:05:24.860 --> 00:05:46.100
+Fica mais caro, mas é uma solução mais efetiva. Você tem um Height Limit Middleware, que é basicamente onde vai ter a lógica de controle. Ao invés de implementar essa lógica em todos os meus controllers, eu coloco um Middleware que vai fazer isso pra mim. E aí você tem a métrica do Prometheus com Grafana, que vai basicamente mostrar quantos 429 estão retornando, ou Too Many Requests, a partir do Height Limit.
+
+17
+00:05:46.100 --> 00:06:03.270
+Então o fluxo basicamente é uma request que chega no gate e o HitLimit verifica no Redis se já existe essa chave. Se já existe, ele verifica quantas requisições essa chave já fez. Pode ser o IP, pode ser um ID, por exemplo. Se foram feitas muitas requisições e já passou do limite, ele bloqueia, senão ele processa.
+
+18
+00:06:03.270 --> 00:06:26.790
+Se tiver bloqueado ele vai retornar 429 que é o Ultimate Request e aí atualiza a métrica falando que com aquele status code foi mais um bloqueado por rate limit. Então rendiz garante consistência em múltiplas instâncias porque eu não quero ter que ficar dividindo isso entre muitas instâncias, eu quero que um lugar só centralize isso. Então a gente pode ter também além do IP, um formato de IP ou o ID do usuário,
+
+19
+00:06:26.940 --> 00:06:48.460
+E a gente pode ter uma cota hierárquica, tá? Então eu posso ter, por exemplo, usuário, organização e sistema. Ao invés de organizar por IP, você pode organizar que uma organização dentro da sua aplicação tem 500 requisições no máximo. E a requisição B, ou organização B, tem 300. E o seu sistema aguenta mil num todo. Então você organiza que 500 vão para a organização A e você vai dividir X por cada usuário.
+
+20
+00:06:48.460 --> 00:07:07.710
+Então cada usuário da organização A pode fazer 100 requisições por segundo, por exemplo. Você consegue fazer cota hierárquica também. Geralmente isso é feito com ID, só que isso acaba sendo um problema porque se você pega um ID em outro lugar ou algo do tipo, uma pessoa descobre o ID de outro usuário, ele consegue reutilizar esse ID e não é o próprio usuário que está fazendo a requisição.
+
+21
+00:07:07.710 --> 00:07:29.730
+e chegando no HitLimit. Então a organização geralmente você pode fazer por IP, por máquina, por domínio. Pode acontecer, fica mais efetivo porque pelo domínio daquela organização você consegue saber que ela está dentro daquele HitLimit. Tem várias formas de implementar. Então a implementação seria um HitLimit em cascata, você prioriza por nível, você tem um Graceful Degradation e alertas automáticos também.
+
+22
+00:07:29.730 --> 00:07:47.640
+Porque você consegue organizar melhor isso, tá? Por organização, por usuário dentro da organização. Então, isso basicamente protege os recursos e garante Fair Use. Então, basicamente você tem um uso distribuído entre toda a sua aplicação. Não tem ninguém usando mais, ninguém usando de menos, a não ser que você configure para que isso aconteça, tá?
+
+23
+00:07:48.360 --> 00:08:14.980
+Então, um caso de estudo, por exemplo, de um sistema de pagamento. Você tem, por exemplo, o Stripe, o Paypal, o Adian, por exemplo, que aí podem ter várias implementações. Aqui a gente está supondo que pode ser o que podem ter implementado lá, né? Mas você, por exemplo, pode ter um fraude, um rate limit por IP, dispositivo ou comportamento. Então, se uma maquininha, por exemplo, passou muitas vezes no mesmo cartão, você pode identificar como fraude. Então, o rate limit não é só para bloquear. Você pode ter um rate limit para identificar fraude também.
+
+24
+00:08:14.980 --> 00:08:38.530
+Você tem um compliance, limite regulatório por região. Então, por exemplo, pessoas de São Paulo estão fazendo muitas requisições muito fora do normal. Então, você coloca o hit limit por região. Você pega por região, por exemplo. Então, você consegue descobrir que cada estado está tendo menos requisição. Pode tentar descobrir o porquê. Performance. A latência para menos de 50 milissegundos para o hit limit. Então, você coloca o hit limit por performance.
+
+25
+00:08:38.530 --> 00:09:07.070
+Então, se diminuiu muito, você começa a limitar um pouquinho mais. Se aumentou demais, você limita um pouco menos. Você pode organizar isso no seu HitLimit, porque é um código implementado por você mesmo. Vai muito de acordo com a regra de negócios da empresa. Você tem a disponibilidade que a gente viu no P99, por exemplo. E você tem soluções para isso. Você tem um Edge HitLimit, um CloudFlare, CloudFront, por exemplo. No CloudFront, você tem um Edge Limit que você consegue limitar nos Edge Cases ali do CloudFront. Você consegue fazer isso com a AWS.
+
+26
+00:09:07.070 --> 00:09:23.270
+E aí, antes da requisição chegar na sua aplicação, ela já é bloqueada. Você tem o Application Hit Limit, que é você colocar um algoritmo customizado com Redis. Eu vou mostrar um funcionando já já. Mas é basicamente você implementar isso no nível de código, e aí vai uma implementação muito específica. Fica legal também.
+
+27
+00:09:23.270 --> 00:09:39.000
+Um Fraud Detection, então você tem o Machine Learning com o Hit Limit, aí vai muito além. Aí você consegue utilizar o Hit Limit pra detecção de fraude, como eu falei. E o Multi-Region, secundarização de estado, tá? Você consegue fazer uma verificação por estado, utilizar o Multi-Region ali no seu Hit Limit, tá?
+
+28
+00:09:39.000 --> 00:10:06.500
+Outro caso de estudo seria um e-commerce, por exemplo, um e-commerce em uma Black Friday. Quanto ele espera de tráfego? 10 vezes mais? 20 vezes mais? E se chegar 100 vezes mais do que ele esperava, realmente era o que era para acontecer ou é fraude? Então você começa a ter esses casos de estudo. Você vai limitar se chegar 100 vezes a mais ou você vai saber, você vai achar que realmente são compras a mais que aconteceram. Então Black Friday, geralmente são bons casos de estudo em e-commerce por conta disso.
+
+29
+00:10:06.500 --> 00:10:26.110
+Porque o rate limit pode ficar meio confuso, tá? Porque basicamente você configura 5 vezes mais, mas chegou 20. Então eu não esperava esse tráfego, então eu bloqueio. Só que se for compras reais, forem compras verdadeiras, e o que que eu vou acontecer? Vou perder essas compras? Então entra nesse ponto.
+
+30
+00:10:26.110 --> 00:10:49.840
+Bots, então se a gente vai utilizar o Scrapping, você lançou uma promoção muito boa e a pessoa colocou 100 bots para comprarem aquele mesmo item, fazer a mesma requisição, você vai bloquear os 100 bots? Mas e se forem 100 usuários? Como que você vai diferenciar bot de usuário? Então tem aí a diferença do Hit Limit também. Fair Usage, distribuição justa de recursos, você tem que distribuir bem eles nesse momento.
+
+31
+00:10:49.840 --> 00:11:18.220
+Cost Control. Prevenção de uso excessivo. Você não quer que isso aconteça. Você não quer que tenha um uso excessivo de recurso numa Black Friday, onde tá todo mundo usando. Porque aí vai cair tudo e ninguém compra. Aí você perde muito prazo, muita compra, muito dado, muita informação. Solução implementada pra isso. Você pode colocar lá um Dynamic Rate Limit, que é baseado na carga. Então se eu aumentei a carga, aumenta o meu Rate Limit. Se eu diminuir a carga, diminui o meu Rate Limit. Então fica como se fosse um Slide Window ali, mas baseado na carga e não no tempo, tá?
+
+32
+00:11:18.220 --> 00:11:34.200
+Você tem o Bot Detection que você pode utilizar, por exemplo, na AWS você tem o Shield, você tem algumas ferramentas para detectar bot, tá? Você tem o Queue Management, então fila por prioridade, você consegue colocar fila. Então, tipo os compras, eu quero que vão para cá.
+
+33
+00:11:34.200 --> 00:11:52.950
+Todas as requisições do tipo Ticket, eu quero que vão pra lá. Todas as requisições do tipo Get, eu quero que vão pra lá. Todas as requisições do tipo Coupon, pra validar cupom, eu quero que vão pra lá. Se você coloca gerenciamento de fila por prioridade, também é considerado um Hate Limit, porque você aumenta a carga de Hate Limit pra onde é mais prioritário, pra onde é mais crítico, tá?
+
+34
+00:11:52.950 --> 00:12:12.680
+E você tem o Cost-Based Limit, que é o limite por valor de pedido. Então, se o valor do pedido é muito maior, você coloca mais Hit-Limit, por exemplo. Então, Cost-Based Limit, se o valor do produto é muito maior, você coloca menos Hit-Limit, porque aí o risco de fraude é menor, por exemplo. Ou então você coloca maior, dependendo da regra de negócio da sua empresa. Então, depende muito do cenário aqui, tá?
+
+35
+00:12:12.680 --> 00:12:36.150
+Então aqui a gente tem muitos casos de uso que a gente pode fazer. Claro que aqui a gente está supondo o que a gente pode colocar, porque realmente são boas soluções para esses cenários, mas claro que são infinitas aqui e depende muito do contexto da empresa. Então na próxima aula a gente vai ver um pouquinho mais sobre HitLimit, mas a nível de código. Vamos fazer uma implementação simples aqui, utilizando Redis externo para a gente ver como funciona. Então vejo vocês lá.
+

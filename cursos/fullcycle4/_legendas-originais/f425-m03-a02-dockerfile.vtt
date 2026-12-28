@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.620
+Bom, e agora a gente vai colocar um exemplo prático aqui do que
+
+2
+00:00:03.620 --> 00:00:06.900
+é um Dockerfile bom e do que é um Dockerfile ruim.
+
+3
+00:00:07.120 --> 00:00:10.040
+No código Java, nas nossas aplicações Spring,
+
+4
+00:00:10.200 --> 00:00:15.180
+geralmente a gente modifica muito o código e muda pouco as dependências.
+
+5
+00:00:15.500 --> 00:00:16.760
+O que a gente está fazendo?
+
+6
+00:00:16.920 --> 00:00:19.220
+Então a gente está declarando uma imagem,
+
+7
+00:00:19.360 --> 00:00:24.020
+a gente cria o diretório e a gente copia todo o nosso projeto.
+
+8
+00:00:25.020 --> 00:00:29.560
+Dependências, arquivo POM, código e coloca dentro do nosso container.
+
+9
+00:00:30.200 --> 00:00:34.800
+Depois a gente vai e executa um comando run com mvn run package,
+
+10
+00:00:35.020 --> 00:00:37.080
+ou seja, onde ele vai gerar o pacote.
+
+11
+00:00:37.590 --> 00:00:41.870
+Só que aqui, nesse caso, cada vez que eu altero um arquivo,
+
+12
+00:00:41.870 --> 00:00:47.670
+seja de código, de infraestrutura, ou até mesmo adiciono uma dependência,
+
+13
+00:00:47.750 --> 00:00:52.670
+ele vai executar todo o nosso build do zero, ou seja, ele vai pegar...
+
+14
+00:00:52.950 --> 00:00:56.870
+e vai fazer download de todas as nossas dependências novamente. Ou seja,
+
+15
+00:00:56.950 --> 00:00:59.830
+a gente vai perder uns bons minutos aqui baixando a dependência
+
+16
+00:00:59.830 --> 00:01:04.030
+do zero em cada modificação que a gente faz no código.
+
+17
+00:01:04.070 --> 00:01:07.610
+Por outro lado, no nosso exemplo, o que a gente faz?
+
+18
+00:01:07.970 --> 00:01:12.460
+Antes da gente começar a executar o nosso pacote,
+
+19
+00:01:12.560 --> 00:01:15.380
+a gente pega e copia o nosso arquivo POM.
+
+20
+00:01:15.740 --> 00:01:20.280
+Baseado naquela nossa regra que a gente comentou no slide anterior,
+
+21
+00:01:20.980 --> 00:01:22.840
+o que muda pouco vem primeiro,
+
+22
+00:01:23.040 --> 00:01:26.480
+aqui a gente está copiando o nosso arquivo POM. Ou seja,
+
+23
+00:01:26.580 --> 00:01:30.360
+a gente está garantindo aqui, dentro das nossas instruções,
+
+24
+00:01:30.480 --> 00:01:33.480
+que enquanto esse arquivo POM não for alterado,
+
+25
+00:01:33.540 --> 00:01:38.300
+ele não precisa baixar novas dependências. E salvou e copiou o nosso arquivo POM,
+
+26
+00:01:38.380 --> 00:01:41.400
+aí sim a gente copia o nosso arquivo do código fonte.
+
+27
+00:01:41.580 --> 00:01:44.280
+Aí a gente copia o nosso código. Por quê?
+
+28
+00:01:44.480 --> 00:01:48.800
+Enquanto a gente vai modificando o nosso código, as etapas anteriores,
+
+29
+00:01:48.800 --> 00:01:51.990
+essa estrutura de arquivo, a esse diretório source,
+
+30
+00:01:52.290 --> 00:01:57.030
+que não foram sofrendo alterações, eles não são modificados.
+
+31
+00:01:57.150 --> 00:01:59.210
+Ou seja, a gente guarda em cache,
+
+32
+00:01:59.410 --> 00:02:02.930
+a gente guarda ali essas etapas que ainda não foram modificadas.
+
+33
+00:02:03.090 --> 00:02:06.850
+Isso garante para a gente mais velocidade no nosso processo de build e
+
+34
+00:02:06.850 --> 00:02:10.450
+garante que a gente não perca tempo reexecutando
+
+35
+00:02:10.450 --> 00:02:12.850
+ações que não precisam ser refeitas.
+
+36
+00:02:13.470 --> 00:02:16.370
+Porém, tudo aquilo que está depois de copy
+
+37
+00:02:16.370 --> 00:02:20.210
+do nosso diretório source também será refeito.
+
+38
+00:02:20.680 --> 00:02:22.280
+que é aquela nossa validação.
+
+39
+00:02:22.460 --> 00:02:28.260
+Aqui no Dockerfile é tudo feito no processo cascata, ou seja,
+
+40
+00:02:28.380 --> 00:02:34.060
+o que vem primeiro e é modificado afeta todos os passos que vêm abaixo.
+
+41
+00:02:34.180 --> 00:02:37.660
+Bom, e como que vai ser feito o nosso Dockerfile? Bom,
+
+42
+00:02:37.720 --> 00:02:40.400
+aqui está um exemplo de como a gente vai construir o
+
+43
+00:02:40.400 --> 00:02:43.660
+nosso Dockerfile dentro da nossa aplicação Java Spring Boot.
+
+44
+00:02:43.840 --> 00:02:45.720
+E aqui a gente faz o quê? Primeiro,
+
+45
+00:02:45.740 --> 00:02:49.140
+o nosso comando sempre... a gente vai declarar o FROM.
+
+46
+00:02:49.380 --> 00:02:54.400
+Aqui no FROM, a gente está pegando uma outra imagem para ser a nossa imagem base.
+
+47
+00:02:54.620 --> 00:02:58.320
+Se a gente não fosse utilizar uma imagem que já existe,
+
+48
+00:02:58.520 --> 00:03:01.780
+aqui a gente vai precisar instalar o Maven, instalar o Java,
+
+49
+00:03:01.840 --> 00:03:08.800
+criar toda uma estrutura que a gente já tem lá no nosso diretório, lá no Docker Hub,
+
+50
+00:03:08.940 --> 00:03:13.970
+para poder utilizar o nosso Java. E aí depois que a gente pega essa imagem base,
+
+51
+00:03:14.210 --> 00:03:16.530
+A gente começa a dar instruções, ou seja,
+
+52
+00:03:16.570 --> 00:03:20.570
+A gente começa a criar as nossas camadas dentro do nosso container.
+
+53
+00:03:20.670 --> 00:03:23.430
+A gente cria o diretório .app,
+
+54
+00:03:23.590 --> 00:03:28.770
+aqui aquele passo que a gente comentou de primeiro copiar as dependências,
+
+55
+00:03:28.830 --> 00:03:32.130
+garantir que as dependências sempre vão estar lá,
+
+56
+00:03:32.150 --> 00:03:34.570
+a não ser que a gente inclua novas dependências.
+
+57
+00:03:34.930 --> 00:03:36.010
+Depois a gente vai lá,
+
+58
+00:03:36.090 --> 00:03:41.020
+adiciona o código fonte e aí sim a gente gera o nosso pacote. Depois,
+
+59
+00:03:41.240 --> 00:03:44.580
+no próximo passo, a gente vem e cria,
+
+60
+00:03:44.620 --> 00:03:48.360
+utiliza uma outra imagem base, que é o Eclipse JRE.
+
+61
+00:03:48.520 --> 00:03:54.200
+Aqui a gente só está pegando o ambiente de execução. E aí a gente copia novamente,
+
+62
+00:03:54.720 --> 00:04:00.940
+cria o diretório de aplicação dentro do nosso container, faz a cópia do nosso build,
+
+63
+00:04:01.080 --> 00:04:06.500
+jogando o conteúdo da pasta target para dentro do nosso diretório,
+
+64
+00:04:06.520 --> 00:04:08.960
+a nossa app dentro do nosso diretório.
+
+65
+00:04:09.640 --> 00:04:14.040
+E a gente expõe a nossa aplicação na porta do container.
+
+66
+00:04:14.480 --> 00:04:18.740
+Depois que a gente copia os arquivos para dentro do nosso container,
+
+67
+00:04:19.000 --> 00:04:24.080
+a gente expõe a nossa app através da porta 8080,
+
+68
+00:04:24.380 --> 00:04:26.280
+utilizando o comando expose.
+
+69
+00:04:27.100 --> 00:04:30.080
+Depois da gente definir qual a porta que a gente vai usar,
+
+70
+00:04:30.220 --> 00:04:34.020
+a gente coloca um comando para executar a nossa aplicação.
+
+71
+00:04:34.160 --> 00:04:36.240
+E através disso a gente usa...
+
+72
+00:04:36.490 --> 00:04:40.990
+O comando entrypoint, onde a gente está declarando ali o java,
+
+73
+00:04:41.010 --> 00:04:44.290
+menos jar e qual é a app que ele tem que executar.
+
+74
+00:04:44.570 --> 00:04:48.230
+Agora a gente vai fazer o build e o run local da nossa imagem.
+
+75
+00:04:48.430 --> 00:04:50.790
+Ou seja, a gente vai criar a nossa imagem local,
+
+76
+00:04:51.030 --> 00:04:53.610
+a gente vai subir o nosso container e a gente
+
+77
+00:04:53.610 --> 00:04:58.350
+vai testar acessando o localhost 8080 para testar a nossa aplicação.
+
+78
+00:04:58.810 --> 00:05:03.130
+Esse é o mesmo artefato que a gente vai publicar em produção depois.
+
+79
+00:05:03.530 --> 00:05:05.870
+Agora partiu para a parte prática.
+

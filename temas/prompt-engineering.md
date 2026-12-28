@@ -69,3 +69,34 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Batch Prompting](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a09-batch-prompting.md) — Prompt Engineering, 05:22, 2 menções
 
 Mais 22 aulas: use a busca.
+
+## Full Cycle 4.0 — 23 aulas
+
+**Comece por estas:**
+
+- [Entendendo Chain of Thought (CoT)](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a01-entendendo-chain-of-thought-cot.md) — {Bônus} Prompt Engineering para Devs, 09:46, 26 menções
+- [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md) — {Bônus} Prompt Engineering para Devs, 12:39, 31 menções
+- [Zero Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a02-zero-shot.md) — {Bônus} Prompt Engineering para Devs, 14:30, 31 menções
+- [Minha historia com engenharia de prompt](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a01-minha-historia-com-engenharia-de-prompt.md) — {Bônus} Prompt Engineering para Devs, 04:01, 6 menções
+- [O que e prompt engineering](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a02-o-que-e-prompt-engineering.md) — {Bônus} Prompt Engineering para Devs, 06:21, 5 menções
+- [Utilização](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a03-utilizacao.md) — {Bônus} Prompt Engineering para Devs, 02:48, 1 menções
+- [Prompts para documentação](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a04-prompts-para-documentacao.md) — {Bônus} Prompt Engineering para Devs, 07:35, 2 menções
+- [Code Review](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a08-code-review.md) — {Bônus} Prompt Engineering para Devs, 03:22, 1 menções
+
+**Também falam do tema:**
+
+- [Gerador de contexto](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a07-gerador-de-contexto.md) — {Bônus} Prompt Engineering para Devs, 09:50, 1 menções
+- [Implementação](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a06-implementacao.md) — {Bônus} Prompt Engineering para Devs, 06:05, 0 menções
+- [Exemplo Pratico de um ADR Generator](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a05-exemplo-pratico-de-um-adr-generator.md) — {Bônus} Prompt Engineering para Devs, 14:13, 0 menções
+- [In Context Instruction Learning](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a03-in-context-instruction-learning.md) — {Bônus} Prompt Engineering para Devs, 07:35, 24 menções
+- [Conclusão do comparativo](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a08-conclusao-do-comparativo.md) — {Bônus} Prompt Engineering para Devs, 03:53, 11 menções
+- [CoT Estilo Anthropic](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a04-cot-estilo-anthropic.md) — {Bônus} Prompt Engineering para Devs, 09:31, 19 menções
+- [Skeleton of Thought - SoT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a05-skeleton-of-thought-sot.md) — {Bônus} Prompt Engineering para Devs, 07:58, 15 menções
+- [Introdução aos tipos de prompts](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a01-introducao-aos-tipos-de-prompts.md) — {Bônus} Prompt Engineering para Devs, 04:57, 8 menções
+- [ReAct](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a11-react.md) — {Bônus} Prompt Engineering para Devs, 08:32, 11 menções
+- [Comparativo e Combinações de CoT, SoT e ToT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a07-comparativo-e-combinacoes-de-cot-sot-e-tot.md) — {Bônus} Prompt Engineering para Devs, 05:09, 5 menções
+- [Limitacoes e estrutura do CoT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a02-limitacoes-e-estrutura-do-cot.md) — {Bônus} Prompt Engineering para Devs, 08:30, 6 menções
+- [Self Consistency](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a09-self-consistency.md) — {Bônus} Prompt Engineering para Devs, 07:37, 5 menções
+- [Tree of Thought - ToT](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a06-tree-of-thought-tot.md) — {Bônus} Prompt Engineering para Devs, 17:57, 8 menções
+- [Exemplos práticos e ordens de chamada](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a03-exemplos-praticos-e-ordens-de-chamada.md) — {Bônus} Prompt Engineering para Devs, 08:20, 1 menções
+- [Direction Stimulus](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a10-direction-stimulus.md) — {Bônus} Prompt Engineering para Devs, 09:55, 1 menções

@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.370 --> 00:00:02.610
+Pessoal, com os ajustes que nós fizemos na última aula,
+
+2
+00:00:02.710 --> 00:00:05.630
+os eventos emitidos pela classe de reserva já
+
+3
+00:00:05.630 --> 00:00:07.790
+possuem todas as informações que nós precisamos.
+
+4
+00:00:07.810 --> 00:00:13.490
+Porém, nós precisamos desses mesmos ajustes em Room Type Inventory. E aqui é bem simples,
+
+5
+00:00:13.570 --> 00:00:16.350
+basta nós estendermos de Event Sourced e podemos
+
+6
+00:00:16.350 --> 00:00:17.930
+também remover este campo de versão,
+
+7
+00:00:18.170 --> 00:00:22.170
+pois nós não precisaremos mais dele, já que ele vem de Event Sourced.
+
+8
+00:00:22.370 --> 00:00:28.260
+Bom, e agora o nosso Raise Event aqui já é... chamado a partir dessa classe,
+
+9
+00:00:28.340 --> 00:00:32.780
+onde nós incrementamos a versão e também atribuímos aggregateVersion e aggregateId.
+
+10
+00:00:33.420 --> 00:00:35.860
+Beleza. Nós temos um problema aqui nessa classe,
+
+11
+00:00:35.980 --> 00:00:38.680
+que é o fato de nós não termos um evento inicial,
+
+12
+00:00:38.780 --> 00:00:41.460
+um evento de criação. Então, nós temos um método create,
+
+13
+00:00:41.760 --> 00:00:43.600
+porém observe que ele não é chamado em nenhum lugar.
+
+14
+00:00:43.900 --> 00:00:48.000
+Nós não temos um use case que permite a criação de uma instância desse tipo,
+
+15
+00:00:48.080 --> 00:00:51.240
+porque antes nós considerávamos isso como sendo uma tarefa administrativa.
+
+16
+00:00:51.710 --> 00:00:54.210
+Não queríamos adicionar essa complexidade aqui na nossa aplicação.
+
+17
+00:00:54.410 --> 00:00:58.650
+Então, nós sempre criávamos esses registros diretamente no banco de dados.
+
+18
+00:00:59.010 --> 00:01:01.430
+Mas aqui, agora trabalhando com Event Sourcing,
+
+19
+00:01:01.550 --> 00:01:03.470
+nós precisamos de um evento inicial,
+
+20
+00:01:03.590 --> 00:01:09.870
+a partir do qual nós conseguimos criar uma instância de Room Type Inventory.
+
+21
+00:01:09.970 --> 00:01:13.610
+Porém, nós faremos isso mais para frente. Vamos deixar assim por enquanto,
+
+22
+00:01:13.650 --> 00:01:16.550
+para que a gente já crie logo o nosso Event Store, consiga testar.
+
+23
+00:01:17.150 --> 00:01:22.110
+E a gente já veja resultado aqui no nosso projeto. Então, agora,
+
+24
+00:01:22.110 --> 00:01:26.860
+nós vamos trabalhar dentro do nosso projeto Shared Infrastructure,
+
+25
+00:01:26.960 --> 00:01:29.140
+onde nós temos o Unit of Work, o DB Context,
+
+26
+00:01:29.340 --> 00:01:34.740
+e agora nós teremos aqui um diretório que eu vou chamar de Event Store.
+
+27
+00:01:35.200 --> 00:01:39.020
+Ele já... Ele fala aqui que eu já tenho esse diretório,
+
+28
+00:01:39.040 --> 00:01:42.260
+que eu havia feito um teste antes. Eu vou chamar aqui de Models, tá? Somente.
+
+29
+00:01:42.670 --> 00:01:46.550
+Então aqui nós vamos ter uma classe que vai representar justamente cada registro
+
+30
+00:01:46.550 --> 00:01:52.470
+que vai no nosso Event Store e eu vou chamar essa classe de EventEntry,
+
+31
+00:01:52.550 --> 00:01:55.910
+tá? Isso aqui nada mais é do que a representação de cada um dos eventos,
+
+32
+00:01:55.910 --> 00:01:58.590
+nós não precisamos dessa classe lá no nosso domínio,
+
+33
+00:01:58.630 --> 00:02:01.230
+já que o domínio já emite os eventos e aqui
+
+34
+00:02:01.230 --> 00:02:06.470
+nós só extraímos algumas informações de metadata e serializamos esse evento.
+
+35
+00:02:06.530 --> 00:02:09.630
+Então nós teremos as seguintes propriedades que eu já mostrei para vocês.
+
+36
+00:02:10.160 --> 00:02:13.780
+Observe o id do evento, o id do agregado, a versão do agregado,
+
+37
+00:02:13.780 --> 00:02:15.300
+o event type vai ser o nome do evento.
+
+38
+00:02:15.600 --> 00:02:17.860
+O event data, observe que é uma string, ou seja,
+
+39
+00:02:17.920 --> 00:02:21.980
+nós vamos só serializar e a data em que o evento foi emitido.
+
+40
+00:02:22.380 --> 00:02:25.260
+Bom, nós vamos ter aqui um construtor para
+
+41
+00:02:25.260 --> 00:02:28.920
+permitir a instanciação desse EventEntry.
+
+42
+00:02:29.060 --> 00:02:32.980
+Eu tenho um construtor privado aqui sem parâmetros,
+
+43
+00:02:33.000 --> 00:02:36.660
+porque o Entity Framework Core exige que a gente tenha esse construtor.
+
+44
+00:02:37.370 --> 00:02:40.450
+E eu vou ter também aqui um método estático que me permite
+
+45
+00:02:40.450 --> 00:02:44.130
+criar uma instância de EventEntry a partir de um evento,
+
+46
+00:02:44.230 --> 00:02:46.010
+porque é sempre isso que nós vamos precisar, né?
+
+47
+00:02:46.090 --> 00:02:49.010
+Nós temos aqui um domain event e a partir
+
+48
+00:02:49.010 --> 00:02:51.770
+desse domain event nós criamos um EventEntry.
+
+49
+00:02:52.650 --> 00:02:56.170
+Passando aqui o id do evento, o id do agregado, o id da versão.
+
+50
+00:02:56.510 --> 00:02:59.930
+O event type, como eu já disse, ele é o tipo aqui.
+
+51
+00:03:00.560 --> 00:03:04.320
+Da instância de Domain Events e nós pegamos o nome do tipo,
+
+52
+00:03:04.460 --> 00:03:06.240
+Nós serializamos o Domain Event,
+
+53
+00:03:06.320 --> 00:03:09.800
+Aqui é importante nós passarmos o tipo derivado de fato
+
+54
+00:03:09.800 --> 00:03:13.520
+Da nossa instância e nós
+
+55
+00:03:13.520 --> 00:03:16.820
+Então passamos a data de ocorrência.
+
+56
+00:03:16.960 --> 00:03:19.400
+Beleza, então nós já temos aqui a representação de cada
+
+57
+00:03:19.400 --> 00:03:23.240
+Uma das entradas lá no nosso Event Store.
+
+58
+00:03:23.440 --> 00:03:26.230
+Agora nós precisamos de... Criar um mapeamento.
+
+59
+00:03:26.350 --> 00:03:29.370
+Observe que para cada um dos agregados.
+
+60
+00:03:29.490 --> 00:03:31.390
+Que nós temos ali no nosso domínio.
+
+61
+00:03:31.450 --> 00:03:35.370
+Nós mapeamos para uma tabela no banco de dados.
+
+62
+00:03:35.510 --> 00:03:37.250
+Nós teremos que fazer a mesma coisa agora.
+
+63
+00:03:37.730 --> 00:03:40.570
+Para o nosso Event Entry. Então criarei aqui.
+
+64
+00:03:41.360 --> 00:03:45.480
+Um Event Entry Configuration. E eu vou só copiar e colar.
+
+65
+00:03:45.520 --> 00:03:48.340
+Porque essa parte aqui não tem muito segredo.
+
+66
+00:03:49.180 --> 00:03:53.250
+Nós vamos só passar linha a linha aqui o que cada coisa significa,
+
+67
+00:03:53.630 --> 00:03:56.970
+Tá? Claro, precisamos aqui de importar as nossas namespaces e beleza.
+
+68
+00:03:57.350 --> 00:03:59.530
+Nós teremos então uma tabela EventStore.
+
+69
+00:03:59.990 --> 00:04:03.210
+EventEntry mapeia para EventStore. A chave será EventID.
+
+70
+00:04:03.750 --> 00:04:08.730
+Essa chave, né, EventID, ela nunca é gerada pelo banco de dados.
+
+71
+00:04:09.070 --> 00:04:12.130
+Nós temos aqui um AggregateID.
+
+72
+00:04:12.750 --> 00:04:15.730
+Tem aqui um nome, né, AggregateID.
+
+73
+00:04:16.410 --> 00:04:19.330
+A mesma coisa, AggregateVersion, também não é gerado nunca,
+
+74
+00:04:19.350 --> 00:04:21.270
+Eu acho que nós nem precisamos dessa parte aqui,
+
+75
+00:04:21.370 --> 00:04:24.850
+E eu vou ajustar aqui porque é required,
+
+76
+00:04:25.210 --> 00:04:29.520
+Nós precisamos obrigatoriamente informar esse campo.
+
+77
+00:04:30.000 --> 00:04:33.520
+Nós temos o EventType com tamanho máximo de 256,
+
+78
+00:04:34.140 --> 00:04:37.040
+EventData, nós não especificamos o tamanho máximo aqui,
+
+79
+00:04:37.120 --> 00:04:40.960
+Temos a data de ocorrência que nós setamos sempre,
+
+80
+00:04:41.220 --> 00:04:44.840
+Especificamos o kind da nossa data, é algo que às vezes dá...
+
+81
+00:04:45.180 --> 00:04:48.440
+Dá algum probleminha quando nós não criamos essa conversão.
+
+82
+00:04:49.020 --> 00:04:51.120
+E nós criamos um índice, então é muito importante.
+
+83
+00:04:51.280 --> 00:04:53.020
+Nós temos que ter um índice aqui, o NIC,
+
+84
+00:04:53.100 --> 00:04:58.460
+Para AggregateID e AggregateVersion para evitar qualquer problema de concorrência,
+
+85
+00:04:58.560 --> 00:05:01.100
+Para que a gente não tenha eventos duplicados.
+
+86
+00:05:01.750 --> 00:05:04.030
+Bom, então essa daqui é a estrutura,
+
+87
+00:05:04.030 --> 00:05:08.830
+Esse daqui é o mapeamento do nosso agregado para a nossa tabela.
+
+88
+00:05:08.830 --> 00:05:11.510
+Agora nós precisamos também dizer que nós vamos,
+
+89
+00:05:11.590 --> 00:05:14.010
+De fato, utilizar essa configuração.
+
+90
+00:05:14.570 --> 00:05:16.590
+Nós fazemos isso aqui no nosso DBContext. Então,
+
+91
+00:05:16.630 --> 00:05:20.840
+Nós primeiro expomos esse DbSet aqui.
+
+92
+00:05:21.040 --> 00:05:23.500
+Então, agora a partir do nosso DbContext,
+
+93
+00:05:23.560 --> 00:05:28.780
+Nós temos acesso a EventStore, que é um DbSet de EventEntry,
+
+94
+00:05:28.840 --> 00:05:33.220
+E nós aplicamos também a configuração a partir do nosso ModelBuilder.
+
+95
+00:05:33.620 --> 00:05:38.040
+Beleza, então aplicamos aqui EventEntryConfiguration. Então,
+
+96
+00:05:38.060 --> 00:05:40.480
+Agora nós já temos tudo preparado no nosso DbContext,
+
+97
+00:05:40.580 --> 00:05:44.620
+Porém, nós precisamos trabalhar agora no nosso... Unit of Work,
+
+98
+00:05:44.720 --> 00:05:47.400
+Porque é aqui que nós vamos criar essas instâncias
+
+99
+00:05:47.400 --> 00:05:50.160
+E vamos armazená-las no banco de dados.
+
+100
+00:05:50.990 --> 00:05:53.530
+Observe que nós temos alguma coisa aqui que nós não precisamos mais,
+
+101
+00:05:53.630 --> 00:05:56.310
+Nós temos essa parte aqui de versionamento,
+
+102
+00:05:56.310 --> 00:05:58.530
+onde nós tínhamos aquela interface IVersion,
+
+103
+00:05:58.570 --> 00:06:01.230
+que era utilizada lá no OneType Inventory,
+
+104
+00:06:01.310 --> 00:06:06.350
+nós acabamos de remover aquilo, então nós vamos inclusive tirar isso daqui,
+
+105
+00:06:06.530 --> 00:06:08.570
+porque nós estávamos atualizando a versão por aqui,
+
+106
+00:06:08.630 --> 00:06:12.570
+nós não vamos precisar mais disso, nós atualizamos de fato lá no Event Source.
+
+107
+00:06:13.370 --> 00:06:17.990
+Nós, inclusive, podemos remover aquela interface,
+
+108
+00:06:18.640 --> 00:06:21.540
+Tá? Acho que não tem mais nenhuma utilização, beleza?
+
+109
+00:06:22.040 --> 00:06:24.760
+E agora, nós vamos fazer o seguinte.
+
+110
+00:06:24.820 --> 00:06:27.640
+Observe que nós já estamos capturando todos os eventos aqui dentro, né?
+
+111
+00:06:27.960 --> 00:06:31.100
+Nós iteramos sobre todos os agregados que emitiram algum
+
+112
+00:06:31.100 --> 00:06:34.800
+evento e depois iteramos sobre todos esses eventos.
+
+113
+00:06:35.220 --> 00:06:40.960
+Agora, se esse aggregate root aqui for um Event Sourced, nós precisamos, então...
+
+114
+00:06:41.820 --> 00:06:44.440
+Salvar este evento dentro do nosso Event Store.
+
+115
+00:06:44.540 --> 00:06:46.520
+E é isso que nós faremos. Então, observe o seguinte.
+
+116
+00:06:46.760 --> 00:06:49.400
+If aggregateRoot is EventSourced. Então,
+
+117
+00:06:49.440 --> 00:06:55.220
+nós adicionamos aqui um EventEntry a partir deste evento de domínio.
+
+118
+00:06:56.230 --> 00:07:00.430
+E beleza. Basicamente, essa daqui é a alteração que nós precisávamos fazer. Dessa forma,
+
+119
+00:07:00.430 --> 00:07:05.110
+nós já estamos capturando todos os eventos gerados pelo nosso domínio e salvando no
+
+120
+00:07:05.110 --> 00:07:07.670
+Event Store sem ter que trabalhar na camada de
+
+121
+00:07:07.670 --> 00:07:11.550
+Application ou mesmo na camada de Domain.
+
+122
+00:07:11.900 --> 00:07:14.820
+De forma explícita. Dizendo que nós queremos salvar aquele.
+
+123
+00:07:15.620 --> 00:07:18.120
+Aquele evento. É claro que nós poderíamos também.
+
+124
+00:07:18.920 --> 00:07:21.980
+Criar aqui um. Um subscriber especial.
+
+125
+00:07:22.120 --> 00:07:26.120
+Um event handler. Melhor dizendo. Especial.
+
+126
+00:07:26.120 --> 00:07:30.300
+Que captura todos os domain events. E que então insere no Event Store.
+
+127
+00:07:30.380 --> 00:07:33.700
+Mas eu achei mais fácil. Mais simples. Colocar aqui diretamente no nosso.
+
+128
+00:07:33.820 --> 00:07:36.540
+Unit of Work. Porém, não tem nenhum problema você.
+
+129
+00:07:37.060 --> 00:07:41.800
+Ter esse event handler. Lá na sua. Na sua camada de. de aplicação.
+

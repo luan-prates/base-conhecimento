@@ -1,0 +1,930 @@
+WEBVTT
+
+1
+00:00:00.520 --> 00:00:04.020
+Fala pessoal, bem-vindo de volta ao nosso curso sobre API Gateway.
+
+2
+00:00:04.840 --> 00:00:10.300
+Dando continuidade, hoje a gente vai estar falando aqui sobre alguns modelos de implantação,
+
+3
+00:00:10.520 --> 00:00:19.140
+olhando ali o centralizado versus distribuído, principalmente no nosso contexto de API Gateway por domínio.
+
+4
+00:00:21.440 --> 00:00:30.580
+Então, quando a gente olha ali para o modelo centralizado, esse tipo de abordagem é disponibilizar todas as suas rotas através de um único gateway,
+
+5
+00:00:30.900 --> 00:00:41.000
+que ele vai ser responsável por ter a integração com cada um dos microserviços existentes, os endpoints existentes dentro do seu serviço.
+
+6
+00:00:41.000 --> 00:00:42.020
+do seu serviço.
+
+7
+00:00:44.220 --> 00:00:46.080
+Então, por ser um único ponto de entrada para todo o ecossistema
+
+8
+00:00:46.080 --> 00:00:48.140
+de serviços
+
+9
+00:00:48.140 --> 00:00:50.160
+centralizados,
+
+10
+00:00:50.660 --> 00:00:52.280
+garante uma visão única
+
+11
+00:00:52.280 --> 00:00:54.540
+de segurança, observabilidade,
+
+12
+00:00:54.640 --> 00:00:55.780
+além de garantir a consistência
+
+13
+00:00:55.780 --> 00:00:58.080
+nas políticas, principalmente quando a gente está
+
+14
+00:00:58.080 --> 00:00:59.300
+falando de resiliência.
+
+15
+00:00:59.980 --> 00:01:02.140
+O rate limit, cash,
+
+16
+00:01:04.180 --> 00:01:05.240
+a parte de segurança,
+
+17
+00:01:05.380 --> 00:01:08.240
+a gente vai estar ganhando ali uma autenticação padronizada,
+
+18
+00:01:08.240 --> 00:01:15.680
+ou tipos de autenticações possíveis dentro da sua plataforma,
+
+19
+00:01:15.840 --> 00:01:20.960
+além de um log mais centralizado que permite ter um troubleshoot ali
+
+20
+00:01:20.960 --> 00:01:25.320
+um pouco mais refinado, digamos.
+
+21
+00:01:26.380 --> 00:01:27.660
+E claro, isso é um
+
+22
+00:01:27.660 --> 00:01:29.780
+processo muito mais fácil
+
+23
+00:01:29.780 --> 00:01:31.740
+de você conseguir ter um controle e
+
+24
+00:01:31.740 --> 00:01:33.080
+auditar o serviço, porque
+
+25
+00:01:33.080 --> 00:01:35.960
+as mudanças vão estar dentro de um
+
+26
+00:01:35.960 --> 00:01:37.740
+único ponto ali de
+
+27
+00:01:37.740 --> 00:01:38.460
+integração.
+
+28
+00:01:39.960 --> 00:01:41.600
+Porém, a gente tem um grande risco,
+
+29
+00:01:41.860 --> 00:01:43.840
+que isso acaba se tornando um gargalo
+
+30
+00:01:43.840 --> 00:01:46.120
+de performance absurdo,
+
+31
+00:01:46.660 --> 00:01:53.880
+por conta dessa grande complexidade que um gateway único dentro de uma plataforma precisa ter que lidar.
+
+32
+00:01:54.640 --> 00:02:06.280
+E o pior, a gente pode tirar toda uma empresa do ar justamente porque o responsável do API Gateway ele acabou fazendo um deploy que gerou uma falha
+
+33
+00:02:06.280 --> 00:02:08.720
+ou teve alguma configuração
+
+34
+00:02:08.720 --> 00:02:10.860
+mal feita ali e acabou afetando
+
+35
+00:02:10.860 --> 00:02:13.040
+globalmente ali todos os serviços
+
+36
+00:02:13.040 --> 00:02:15.240
+que estão expostos
+
+37
+00:02:15.240 --> 00:02:15.660
+então
+
+38
+00:02:15.660 --> 00:02:18.840
+até um caso curioso
+
+39
+00:02:18.840 --> 00:02:20.620
+acho que seria legal comentar
+
+40
+00:02:20.620 --> 00:02:21.860
+de casos
+
+41
+00:02:21.860 --> 00:02:24.940
+verdadeiros ali da jornada
+
+42
+00:02:24.940 --> 00:02:26.180
+de um desenvolvedor
+
+43
+00:02:26.180 --> 00:02:27.120
+um engenheiro de software
+
+44
+00:02:27.120 --> 00:02:29.980
+mas já trabalhei numa empresa que
+
+45
+00:02:29.980 --> 00:02:32.240
+tinha essa abordagem
+
+46
+00:02:32.240 --> 00:02:33.620
+de gateway centralizado
+
+47
+00:02:33.620 --> 00:02:36.080
+então todas as nossas APIs eram
+
+48
+00:02:36.080 --> 00:02:38.280
+expostas nesse gateway, tanto interna
+
+49
+00:02:38.280 --> 00:02:39.340
+e externamente
+
+50
+00:02:39.340 --> 00:02:40.940
+e
+
+51
+00:02:40.940 --> 00:02:43.900
+em uma ação
+
+52
+00:02:43.900 --> 00:02:50.460
+do time responsável ali por fazer o deploy, a configuração,
+
+53
+00:02:51.260 --> 00:02:58.420
+fizeram um teste de vulnerabilidade dentro da plataforma
+
+54
+00:02:58.420 --> 00:03:09.080
+e colocaram ali um WannaCry, um vírus malicioso que tomava o controle do servidor.
+
+55
+00:03:09.080 --> 00:03:15.080
+Mas houve um ambiente controlado, mas esse time que era responsável não tinha esse conhecimento.
+
+56
+00:03:15.780 --> 00:03:17.060
+E o que acabou acontecendo?
+
+57
+00:03:18.100 --> 00:03:22.960
+O pessoal não conseguia formatar justamente por conta do...
+
+58
+00:03:22.960 --> 00:03:26.160
+Até mesmo os logs, o backup está dentro do mesmo
+
+59
+00:03:26.160 --> 00:03:28.080
+servidor. E isso foi
+
+60
+00:03:28.080 --> 00:03:30.040
+prejudicial, porque aí não podia dar
+
+61
+00:03:30.040 --> 00:03:32.280
+um restart, não podia formatar o servidor
+
+62
+00:03:32.280 --> 00:03:33.120
+e reconfigurar.
+
+63
+00:03:33.980 --> 00:03:35.300
+Então, até
+
+64
+00:03:35.300 --> 00:03:38.060
+tipificar ali o
+
+65
+00:03:38.060 --> 00:03:40.040
+motivo do ter vulnerabilidade
+
+66
+00:03:40.040 --> 00:03:41.720
+de comunicar o time, passando ali
+
+67
+00:03:41.720 --> 00:03:44.040
+os pontos de auditoria,
+
+68
+00:03:44.660 --> 00:03:45.960
+acabou afetando
+
+69
+00:03:45.960 --> 00:03:47.800
+outros times, porque acabou
+
+70
+00:03:47.800 --> 00:03:48.500
+se tirando
+
+71
+00:03:48.500 --> 00:03:51.640
+desabilitando o acesso aos recursos
+
+72
+00:03:51.640 --> 00:03:53.700
+justamente para prevenir um possível vazamento
+
+73
+00:03:53.700 --> 00:03:55.080
+de informação, dado que
+
+74
+00:03:55.080 --> 00:03:56.740
+não tinha essa
+
+75
+00:03:56.740 --> 00:03:59.280
+noção, então
+
+76
+00:03:59.280 --> 00:04:01.680
+é um risco
+
+77
+00:04:01.680 --> 00:04:04.200
+você ter isso de uma forma centralizada
+
+78
+00:04:04.200 --> 00:04:05.200
+e vale também comentar acho que talvez seja um dos mais críticos junto com É um risco você ter isso de uma forma centralizada.
+
+79
+00:04:06.120 --> 00:04:06.900
+E vale também comentar,
+
+80
+00:04:09.320 --> 00:04:12.580
+acho que talvez seja um dos mais críticos junto com a parte de segurança e o risco de ter um erro,
+
+81
+00:04:13.180 --> 00:04:15.600
+é que o seu Gator vai virar um monolitão.
+
+82
+00:04:16.280 --> 00:04:19.240
+Então, ele vai ter mais atribuições do que ele deveria ter.
+
+83
+00:04:19.460 --> 00:04:20.860
+É o Gator que faz tudo.
+
+84
+00:04:21.880 --> 00:04:24.540
+Então, quando a gente for pensar nesse tipo de abordagem,
+
+85
+00:04:25.020 --> 00:04:27.980
+dê preferência ao uso em sistemas pequenos ou médios,
+
+86
+00:04:28.080 --> 00:04:30.920
+que eles possuem ali poucos domínios,
+
+87
+00:04:30.920 --> 00:04:35.940
+ele não tem uma expectativa de crescimento a curto, médio prazo.
+
+88
+00:04:36.540 --> 00:04:41.360
+Ou quando ali a consistência for mais importante do que a autonomia dos times.
+
+89
+00:04:41.340 --> 00:04:41.720
+do que a autonomia dos times.
+
+90
+00:04:41.720 --> 00:04:44.760
+Assim você consegue criar um processo, uma equipe,
+
+91
+00:04:43.920 --> 00:04:44.080
+Assim você consegue criar um processo,
+
+92
+00:04:46.260 --> 00:04:51.300
+uma equipe, onde eles vão se dedicar a gerir e governar esse gateway,
+
+93
+00:04:51.400 --> 00:04:54.180
+os contratos que vão estar sendo disponibilizados
+
+94
+00:04:54.180 --> 00:04:56.720
+no gateway, tornando o processo mais confiável.
+
+95
+00:04:57.340 --> 00:04:59.420
+Porém, é importante você estar ciente
+
+96
+00:04:59.420 --> 00:05:00.440
+desses outros riscos.
+
+97
+00:05:00.640 --> 00:05:02.120
+Então você tem que garantir que o processo
+
+98
+00:05:02.120 --> 00:05:07.220
+esteja bem aderente para evitar falhas em cascata.
+
+99
+00:05:08.800 --> 00:05:10.160
+Quando a gente fala aqui
+
+100
+00:05:10.160 --> 00:05:11.700
+do modelo
+
+101
+00:05:11.700 --> 00:05:13.720
+distribuído,
+
+102
+00:05:14.380 --> 00:05:15.820
+cada domínio
+
+103
+00:05:15.820 --> 00:05:17.960
+ali, clientes,
+
+104
+00:05:18.080 --> 00:05:20.020
+pagamentos, catálogo de produtos,
+
+105
+00:05:20.380 --> 00:05:21.100
+seguros,
+
+106
+00:05:22.260 --> 00:05:24.100
+eles vão possuir o seu próprio gateway
+
+107
+00:05:24.100 --> 00:05:26.280
+com lógica de reteamento
+
+108
+00:05:26.280 --> 00:05:28.380
+e composição ao nível do domínio
+
+109
+00:05:28.380 --> 00:05:30.300
+quando a gente olha ali pro domain drive
+
+110
+00:05:30.300 --> 00:05:32.300
+design, e no português
+
+111
+00:05:32.300 --> 00:05:34.380
+bem claro, cada time vai ser
+
+112
+00:05:34.380 --> 00:05:35.400
+dono do seu pedaço
+
+113
+00:05:35.400 --> 00:05:38.060
+então por mais que esses benefícios
+
+114
+00:05:38.060 --> 00:05:40.080
+sejam tentadores, quando a gente olha ali
+
+115
+00:05:40.080 --> 00:05:41.920
+a autonomia dos times
+
+116
+00:05:41.920 --> 00:05:44.380
+evoluir de forma independente
+
+117
+00:05:44.380 --> 00:05:45.640
+escalabilidade mais natural,
+
+118
+00:05:46.840 --> 00:05:49.000
+entre outros que a gente poderia estar listando,
+
+119
+00:05:50.520 --> 00:05:53.780
+a complexidade dessa coordenação,
+
+120
+00:05:54.060 --> 00:05:55.440
+a própria gestão e governança,
+
+121
+00:05:55.540 --> 00:05:56.740
+que a gente comenta muito,
+
+122
+00:05:57.320 --> 00:05:58.600
+vai aumentar exponencialmente.
+
+123
+00:05:59.500 --> 00:06:01.080
+Então, isso é um...
+
+124
+00:06:01.080 --> 00:06:03.680
+Eu vejo que é um elo bem fraco
+
+125
+00:06:03.680 --> 00:06:07.120
+olhando ali um modelo distribuído.
+
+126
+00:06:07.920 --> 00:06:08.320
+Por quê?
+
+127
+00:06:08.460 --> 00:06:10.680
+Isso pode desencadear diversos problemas,
+
+128
+00:06:10.820 --> 00:06:13.320
+como despadronização de autenticação,
+
+129
+00:06:14.180 --> 00:06:16.600
+de implementação até mesmo de resiliência.
+
+130
+00:06:17.320 --> 00:06:19.240
+Pode prejudicar, consequentemente,
+
+131
+00:06:19.420 --> 00:06:22.160
+a escalabilidade de entrega do time
+
+132
+00:06:22.160 --> 00:06:23.280
+e do próprio produto.
+
+133
+00:06:24.580 --> 00:06:26.800
+E eu acho que é um ponto também legal citar
+
+134
+00:06:26.800 --> 00:06:30.440
+é que às vezes o time pode não ter a maturidade
+
+135
+00:06:30.440 --> 00:06:32.520
+com aquele tipo de implementação.
+
+136
+00:06:33.160 --> 00:06:38.320
+Então ter esse feeling, principalmente ali do seu escopo de atuação,
+
+137
+00:06:39.440 --> 00:06:42.280
+é legal você ter essa ciência.
+
+138
+00:06:42.600 --> 00:06:46.360
+Será que realmente o meu time tem a maturidade
+
+139
+00:06:46.360 --> 00:06:48.080
+de estar lidando com um
+
+140
+00:06:48.080 --> 00:06:50.340
+gateway distribuído? Talvez sim,
+
+141
+00:06:50.460 --> 00:06:52.400
+talvez não. Então vai depender muito do contexto.
+
+142
+00:06:52.560 --> 00:06:53.900
+São muitas variáveis em jogo.
+
+143
+00:06:55.800 --> 00:06:56.460
+E também
+
+144
+00:06:56.460 --> 00:06:58.260
+tem a questão do
+
+145
+00:06:58.260 --> 00:07:00.720
+troubleshoot,
+
+146
+00:07:00.860 --> 00:07:02.300
+que eu vejo também que é um ponto
+
+147
+00:07:02.300 --> 00:07:03.660
+crítico quando a gente fala de
+
+148
+00:07:03.660 --> 00:07:06.600
+arquitetura, modelo distribuído.
+
+149
+00:07:07.600 --> 00:07:08.600
+É necessário
+
+150
+00:07:08.600 --> 00:07:09.900
+que você implemente
+
+151
+00:07:09.900 --> 00:07:13.380
+a distribuição
+
+152
+00:07:13.380 --> 00:07:16.180
+dos logs, propague com
+
+153
+00:07:16.180 --> 00:07:18.140
+chaves de correlação e
+
+154
+00:07:18.140 --> 00:07:19.600
+tracing através dos headers
+
+155
+00:07:19.600 --> 00:07:22.220
+e garanta que elas sejam
+
+156
+00:07:22.220 --> 00:07:23.900
+repassadas em cada
+
+157
+00:07:23.900 --> 00:07:29.300
+requisição dentro do teu ambiente de microserviço e operações sistêmicas,
+
+158
+00:07:29.580 --> 00:07:33.000
+garantindo que a observabilidade consiga ser eficaz e indolor.
+
+159
+00:07:33.680 --> 00:07:35.880
+Então, quando a gente fala de chave correlação,
+
+160
+00:07:35.980 --> 00:07:40.280
+eu estou falando muito ali o Correlation ID, o Tracing ID,
+
+161
+00:07:40.860 --> 00:07:42.340
+que eles vão ser responsáveis por quê?
+
+162
+00:07:42.780 --> 00:07:45.560
+Eu tenho uma requisição que está vindo aqui do meu client,
+
+163
+00:07:46.100 --> 00:07:47.680
+independente de qual seja,
+
+164
+00:07:48.200 --> 00:07:50.900
+e eu consigo ter toda a rastreadibilidade dessa requisição
+
+165
+00:07:50.900 --> 00:07:52.660
+até o final onde ela morre,
+
+166
+00:07:53.200 --> 00:07:55.900
+que seria lá num banco de dados para salvar um save,
+
+167
+00:07:55.900 --> 00:07:59.260
+num outro serviço de parceiro e assim por diante.
+
+168
+00:08:00.120 --> 00:08:03.220
+Então, priorize esse modelo de arquitetura
+
+169
+00:08:03.220 --> 00:08:06.340
+quando os microserviços tiverem um grau de maturidade
+
+170
+00:08:06.340 --> 00:08:10.160
+que respeite os princípios de um domínio de arquedesign.
+
+171
+00:08:11.160 --> 00:08:17.600
+Ou em até grandes comparações, que eles precisam garantir maior independência e escalabilidade entre os times.
+
+172
+00:08:18.100 --> 00:08:21.180
+Então, passa a fazer sentido você ter um modelo mais distribuído.
+
+173
+00:08:22.260 --> 00:08:22.540
+Legal?
+
+174
+00:08:28.040 --> 00:08:38.840
+modelo mais distribuído. Legal? Então, quando a gente olha aqui um comparativo, para a gente conseguir ter uma clareza maior entre os dois modelos de arquitetura centralizada ou distribuída, perceba aqui que eu
+
+175
+00:08:38.840 --> 00:08:46.040
+acabo comentando muito sobre governança, que justamente é um ponto crítico e vai afetar muito a escalabilidade
+
+176
+00:08:46.040 --> 00:08:47.400
+do seu produto.
+
+177
+00:08:48.320 --> 00:08:50.040
+Então, você deve se
+
+178
+00:08:50.040 --> 00:08:51.800
+perguntar, tá, mas qual que é o modelo
+
+179
+00:08:51.800 --> 00:08:53.060
+certo que eu devo utilizar?
+
+180
+00:08:53.820 --> 00:08:56.020
+A distribuída é melhor? A centralizada é melhor?
+
+181
+00:08:56.880 --> 00:08:57.220
+Bom,
+
+182
+00:08:57.580 --> 00:09:00.260
+o que eu sempre recomendo é, comece
+
+183
+00:09:00.260 --> 00:09:02.000
+centralizado, se
+
+184
+00:09:02.000 --> 00:09:03.680
+caso a sua necessidade ali seja principalmente
+
+185
+00:09:03.680 --> 00:09:04.920
+validar uma plataforma,
+
+186
+00:09:05.680 --> 00:09:11.520
+ou um teste de hipótese também, ou talvez você esteja trabalhando em projetos agile
+
+187
+00:09:11.520 --> 00:09:19.960
+que você consiga fazer entregas para MVP, a partir disso, conforme for amadurecendo o seu sistema,
+
+188
+00:09:20.600 --> 00:09:25.720
+vai migrando gradualmente para um modelo distribuído conforme os domínios vão surgindo,
+
+189
+00:09:26.360 --> 00:09:33.000
+você vai tendo mais visão funcional do quanto o produto vai evoluir,
+
+190
+00:09:33.180 --> 00:09:35.920
+quanto ele está crescendo, principalmente se os times estão crescendo
+
+191
+00:09:35.920 --> 00:09:37.640
+e você quer garantir uma maior autonomia.
+
+192
+00:09:38.480 --> 00:09:43.080
+E o principal, use a observabilidade de forma distribuída.
+
+193
+00:09:43.900 --> 00:09:50.480
+Por exemplo, uma tecnologia bem famosa que a gente utiliza muito é o Open Telemetry.
+
+194
+00:09:50.660 --> 00:09:55.820
+Então, a gente consegue ter essa rastreabilidade independente da arquitetura que você estiver utilizando.
+
+195
+00:09:56.660 --> 00:09:57.980
+Então, a minha recomendação é essa.
+
+196
+00:09:58.560 --> 00:10:04.960
+Se você estiver ali no começo de um projeto do zero, avalie um centralizado.
+
+197
+00:10:05.920 --> 00:10:08.340
+Talvez ele vai fazer mais sentido, vai ser menos doloroso,
+
+198
+00:10:08.680 --> 00:10:12.780
+e aí você consegue garantir a maior escalabilidade, tanto do produto do time,
+
+199
+00:10:13.480 --> 00:10:17.600
+e aí conforme a sua arquitetura for ganhando mais corpo, ficando mais robusta,
+
+200
+00:10:17.600 --> 00:10:22.080
+aí você começa a fazer o estrangulamento para o modelo distribuído.
+
+201
+00:10:23.400 --> 00:10:26.140
+E como bônus, eu trouxe
+
+202
+00:10:26.140 --> 00:10:27.960
+aqui um comparativo técnico de
+
+203
+00:10:27.960 --> 00:10:29.640
+alguns APIs Gators no mercado.
+
+204
+00:10:30.380 --> 00:10:32.000
+Então, a gente tem aqui
+
+205
+00:10:32.000 --> 00:10:33.880
+o Kong, que ele
+
+206
+00:10:33.880 --> 00:10:36.340
+permite ali ser self-hosted,
+
+207
+00:10:36.400 --> 00:10:37.820
+né, ou
+
+208
+00:10:37.820 --> 00:10:40.140
+um modelo provisionado em uma cloud,
+
+209
+00:10:40.140 --> 00:10:42.220
+eu já acabou cortando aqui um pouco a imagem,
+
+210
+00:10:42.400 --> 00:10:44.100
+peço desculpa. É o tipo
+
+211
+00:10:44.100 --> 00:10:46.100
+de licença que a gente tem pra cada um deles
+
+212
+00:10:46.100 --> 00:10:47.520
+Então por exemplo, o Kong
+
+213
+00:10:47.520 --> 00:10:49.260
+Ele tem um desempenho alto
+
+214
+00:10:49.260 --> 00:10:51.820
+Enquanto o Crack Indie
+
+215
+00:10:51.820 --> 00:10:53.900
+Ele tem um desempenho
+
+216
+00:10:53.900 --> 00:10:55.860
+Ele já é mais voltado
+
+217
+00:10:55.860 --> 00:10:57.340
+Pra uma volumetria muito mais alta
+
+218
+00:10:57.340 --> 00:10:58.920
+Pra uma performance muito mais alta
+
+219
+00:10:58.920 --> 00:11:01.140
+Então é legal vocês terem essa visão
+
+220
+00:11:01.140 --> 00:11:03.600
+Justamente pra saber
+
+221
+00:11:03.600 --> 00:11:05.960
+Qual escolher, qual lidar
+
+222
+00:11:05.960 --> 00:11:08.220
+vai ter ali a parte
+
+223
+00:11:08.220 --> 00:11:10.120
+de plugins, a extensibilidade do
+
+224
+00:11:10.120 --> 00:11:11.980
+Kong, o rate limit
+
+225
+00:11:11.980 --> 00:11:13.860
+se cada um deles vão poder prover
+
+226
+00:11:13.860 --> 00:11:15.540
+e além disso
+
+227
+00:11:15.540 --> 00:11:18.260
+os tipos de governança, que aí você pode
+
+228
+00:11:18.260 --> 00:11:20.020
+ter um portal de dev
+
+229
+00:11:20.020 --> 00:11:21.100
+e entre outros
+
+230
+00:11:21.100 --> 00:11:23.800
+legal? espero que você tenha gostado
+
+231
+00:11:23.800 --> 00:11:26.020
+obrigado até aqui, te vejo
+
+232
+00:11:26.020 --> 00:11:27.020
+na próxima aula
+

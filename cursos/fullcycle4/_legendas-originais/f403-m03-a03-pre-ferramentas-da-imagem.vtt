@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.240
+Salve, Deus, beleza?
+
+2
+00:00:01.240 --> 00:00:07.060
+Uma das primeiras coisas que podemos pensar para um Dockerfile de desenvolvimento
+
+3
+00:00:07.060 --> 00:00:10.340
+é quais ferramentas vamos instalar na imagem.
+
+4
+00:00:11.000 --> 00:00:15.660
+Já falamos que em desenvolvimento não nos preocupamos muito com o tamanho da imagem,
+
+5
+00:00:15.760 --> 00:00:18.440
+mas ela deve ser rápida e segura. Vamos sempre lembrar dessa lição.
+
+6
+00:00:19.140 --> 00:00:23.980
+As ferramentas podem ser qualquer coisa que você precisa para poder desenvolver,
+
+7
+00:00:24.240 --> 00:00:26.340
+debugar ou testar a aplicação.
+
+8
+00:00:27.180 --> 00:00:30.220
+Já ter essas ferramentas instaladas facilita o seu uso,
+
+9
+00:00:30.360 --> 00:00:34.240
+apesar de que podemos acessar o container existente via usuário root
+
+10
+00:00:34.240 --> 00:00:39.360
+e instalar o que for necessário, mas é bom já ter tudo instalado.
+
+11
+00:00:39.360 --> 00:00:43.320
+Vamos imaginar que para essa imagem que nós estamos construindo ali
+
+12
+00:00:43.320 --> 00:00:47.980
+para a aplicação Node, nós vamos precisar do curl, pode ser útil para poder fazer
+
+13
+00:00:47.980 --> 00:00:51.820
+testes de chamada HTTP dentro do container, mas também vamos
+
+14
+00:00:51.820 --> 00:00:55.900
+precisar do NodeMon, que é uma ferramenta que vai monitorar as mudanças no
+
+15
+00:00:55.900 --> 00:01:00.000
+código e reiniciar o servidor web que a gente levantaria
+
+16
+00:01:00.000 --> 00:01:03.660
+ali com o Node automaticamente, é uma ferramenta muito útil para desenvolvimento
+
+17
+00:01:03.660 --> 00:01:08.060
+todas as vezes que a gente salvar um arquivo, o Node automaticamente. É uma ferramenta muito útil para desenvolvimento. Todas as vezes que a gente salvar um arquivo, o Node.mon vai
+
+18
+00:01:08.060 --> 00:01:11.440
+reiniciar o servidor e disponibilizar a aplicação novamente.
+
+19
+00:01:12.520 --> 00:01:16.160
+Vamos então instalar as duas ferramentas nessa imagem
+
+20
+00:01:16.160 --> 00:01:19.780
+e nós vamos precisar dessas duas ferramentas. Então eu faço o comando run
+
+21
+00:01:19.780 --> 00:01:23.660
+apt update primeiro porque eu vou precisar fazer
+
+22
+00:01:23.660 --> 00:01:28.460
+um apt install menosy curr".
+
+23
+00:01:28.460 --> 00:01:32.780
+A gente tem que sempre lembrar que essa imagem não vem com o repositório dos pacotes,
+
+24
+00:01:33.100 --> 00:01:35.340
+do gerenciador de pacotes padrão atualizada,
+
+25
+00:01:35.500 --> 00:01:37.740
+então eu preciso atualizar porque senão não vai encontrar o curr.
+
+26
+00:01:37.740 --> 00:01:42.900
+O "-y curr é importante porque ele não pode perguntar se a gente quer instalar ou não
+
+27
+00:01:42.900 --> 00:01:45.660
+porque isso tem que passar ali no build, tá?
+
+28
+00:01:46.560 --> 00:01:49.120
+Eu poderia fazer isso aqui em duas linhas?
+
+29
+00:01:50.180 --> 00:01:52.000
+Sim, isso aqui não tem nenhum problema, tá?
+
+30
+00:01:52.000 --> 00:02:04.200
+A questão é que quando eu coloco dois runs, na hora que eu faço o build, naquele conceito de layers da imagem, nós vamos ter dois layers.
+
+31
+00:02:04.200 --> 00:02:04.460
+conceito de layers da imagem, nós vamos ter dois layers.
+
+32
+00:02:07.760 --> 00:02:11.960
+Quanto mais layers, mais essa imagem ocupa de armazenamento. Maior ela é. Isso não é um
+
+33
+00:02:11.960 --> 00:02:15.920
+problema para desenvolvimento, mas a gente já quer aprender como as coisas funcionam por trás.
+
+34
+00:02:16.360 --> 00:02:19.900
+Então, sempre quando você puder juntar comandos runs,
+
+35
+00:02:20.400 --> 00:02:23.460
+junte. Nem sempre é possível, mas faça isso, tá?
+
+36
+00:02:24.460 --> 00:02:26.020
+A mesma coisa serviria
+
+37
+00:02:26.020 --> 00:02:28.020
+para o NodeMon, poderia justamente fazer
+
+38
+00:02:28.020 --> 00:02:29.900
+aqui o meu npm install menos g
+
+39
+00:02:29.900 --> 00:02:31.660
+para ficar disponível globalmente
+
+40
+00:02:31.660 --> 00:02:33.920
+fazer o npm install menos g NodeMon
+
+41
+00:02:33.920 --> 00:02:36.180
+poderia fazer isso aqui, mas eu posso fazer
+
+42
+00:02:36.180 --> 00:02:38.100
+mais um i
+
+43
+00:02:38.100 --> 00:02:40.200
+e claro que aqui vai ficando
+
+44
+00:02:40.200 --> 00:02:41.920
+muito grande, difícil de ler e entender
+
+45
+00:02:41.920 --> 00:02:44.120
+o que está acontecendo, eu posso trabalhar
+
+46
+00:02:44.120 --> 00:02:51.000
+multilinha melhorando a legibilidade do meu arquivo. Então uma boa prática
+
+47
+00:02:51.000 --> 00:02:57.000
+normalmente é fazer com que a gente coloque essa barra aqui no final desses dois
+
+48
+00:02:57.000 --> 00:03:03.000
+is. Pronto. Então está aqui a preparação das ferramentas que eu necessito. Muitas
+
+49
+00:03:03.000 --> 00:03:05.080
+vezes isso aqui pode ser mais complexo,
+
+50
+00:03:07.420 --> 00:03:07.540
+dependendo da sua aplicação, você tem que fazer um run,
+
+51
+00:03:12.580 --> 00:03:14.980
+depois faz um copy, ou depois desse run tem que fazer um outro run por algum outro motivo.
+
+52
+00:03:15.160 --> 00:03:17.760
+Você vai acabar percebendo isso na hora que você
+
+53
+00:03:17.760 --> 00:03:20.920
+fizer ali as instalações.
+
+54
+00:03:20.920 --> 00:03:27.160
+Não tenha já o preciosismo de achar que isso vai ficar perfeito, mas a gente tem que saber sempre que
+
+55
+00:03:27.160 --> 00:03:32.020
+menos comandos no Dockerfile, menor a imagem e vai ficar melhor também
+
+56
+00:03:32.020 --> 00:03:35.720
+para a gente poder trabalhar. Então vamos fazer aqui pelo menos um
+
+57
+00:03:35.720 --> 00:03:39.880
+docker build menos t, minha imagem
+
+58
+00:03:39.880 --> 00:03:43.820
+node, ponto, e eu tenho que passar um menos f, obviamente
+
+59
+00:03:43.820 --> 00:03:46.200
+porque agora é um arquivo que não é um dockerfile,
+
+60
+00:03:46.380 --> 00:03:47.640
+mas é um dockerfile dev.
+
+61
+00:03:48.360 --> 00:03:50.000
+Então eu vou passar aqui e vamos ver
+
+62
+00:03:50.000 --> 00:03:51.360
+se deu tudo certinho.
+
+63
+00:03:52.000 --> 00:03:54.000
+Inclusive, acho que eu já tinha um cache aqui
+
+64
+00:03:54.000 --> 00:03:54.480
+de alguma
+
+65
+00:03:54.480 --> 00:03:57.060
+outra imagem.
+
+66
+00:03:58.800 --> 00:03:59.960
+Obviamente ele demoraria
+
+67
+00:03:59.960 --> 00:04:01.180
+um pouco mais.
+
+68
+00:04:02.080 --> 00:04:03.260
+Eu poderia passar também
+
+69
+00:04:03.260 --> 00:04:06.880
+o no cache para ele fazer tudo de novo.
+
+70
+00:04:10.020 --> 00:04:13.920
+E agora vai forçar com que ele baixe os pacotes. É sempre bom
+
+71
+00:04:13.920 --> 00:04:17.880
+que a gente faça o build ali para ver se não tem nenhum errinho.
+
+72
+00:04:18.500 --> 00:04:21.560
+Então essa parte toda vai ser cacheada. Sempre ele faz
+
+73
+00:04:21.560 --> 00:04:28.740
+isso através das camadas. E ele, nesses layers, acaba gerando novamente toda a estrutura de arquivos.
+
+74
+00:04:29.460 --> 00:04:33.880
+Não é intuito desse curso passar isso, mas dê uma olhadinha no comando,
+
+75
+00:04:34.200 --> 00:04:38.980
+faça um comando docker save, mais a sua imagem,
+
+76
+00:04:39.140 --> 00:04:44.540
+depois ele vai gerar ali um tar, e veja o que ele vai gerando ali nas camadinhas para você poder ver.
+
+77
+00:04:44.620 --> 00:04:45.960
+Show de bola, pessoal. Então já temos
+
+78
+00:04:45.960 --> 00:04:47.900
+aqui o que é necessário.
+
+79
+00:04:49.200 --> 00:04:49.940
+É bem simples
+
+80
+00:04:49.940 --> 00:04:51.800
+essa imagem aqui, mas a ideia
+
+81
+00:04:51.800 --> 00:04:53.600
+já foi passada. Então vamos continuar
+
+82
+00:04:53.600 --> 00:04:55.700
+essa saga. É isso aí e até a próxima.
+

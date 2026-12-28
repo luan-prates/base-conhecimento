@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.670 --> 00:00:10.160
+Pessoal, vamos imaginar o seguinte. Esse tópico aqui que eu havia criado e havia chamado de tópico zero, na verdade, ele é um tópico de transações bancárias. Eu já até alterei aqui o nome desse tópico.
+
+2
+00:00:10.460 --> 00:00:32.310
+Todas as transações bancárias que acontecem são direcionadas aqui para esse tópico e depois nós temos vários grupos que consomem essas transações bancárias. Beleza. Bom, nós temos aqui um grupo de consumidores com duas instâncias processando mensagem de duas partições e nós temos o seguinte cenário, tá? Nós temos o consumidor zero
+
+3
+00:00:32.310 --> 00:00:57.900
+processando aqui a mensagem de offset 1, ele já processou a mensagem de offset 0 e agora está processando a mensagem de offset 1, mas nós temos o consumidor 1 que ele já processou as duas mensagens, ele processou o 0, processou o 1 e está esperando a próxima mensagem chegar, então isso aqui pode acontecer sem nenhum problema, nós podemos ter uma partição com mais mensagens do que outra, nós podemos ter ali um consumidor que está demorando mais tempo para processar, até porque não
+
+4
+00:00:57.900 --> 00:01:16.680
+Nós não conseguimos definir quanto tempo cada mensagem demora para ser processada, pois cada uma pode dar o trigger em uma determinada regra de negócio que demora determinado tempo para ser processada, enfim... Então, nós podemos ter um cenário como esse, tá? Agora, imagine que eu tenho uma conta nesse banco...
+
+5
+00:01:16.980 --> 00:01:40.940
+E eu faço aqui duas operações, tá? Primeiro, eu faço um crédito de R$100,00 na minha conta e logo em seguida eu faço um débito de R$100,00. Então, eu recebi ali um valor, recebi uma transferência de alguém e logo em seguida eu faço um Pix para uma outra pessoa. Imagina também que a minha conta esteja zerada, tá? Antes de eu fazer aqui, de eu produzir qualquer mensagem, minha conta estava zerada. Então, no momento em que eu...
+
+6
+00:01:41.320 --> 00:02:03.460
+Produzo um crédito de R$100, a minha conta passa R$100, depois eu faço um PIX de R$100, beleza? Eu volto para zero, mas eu não tenho nenhuma inconsistência, eu não tenho nenhum problema nisso. A primeira mensagem, então, foi o crédito. Entreguei o crédito para o particionador. O particionador, ele resolveu colocar aqui a mensagem na partição zero. Coloquei aqui na partição zero e beleza.
+
+7
+00:02:03.460 --> 00:02:25.360
+Alguns segundos depois eu produzi a mensagem de débito, entreguei para o particionador e o particionador entregou minha mensagem para a partição 1. E bom, aí eu acho que você já consegue imaginar o problema, né? Porque quem vai processar a mensagem primeiro aqui vai ser o consumidor 1. O consumidor 1 vai processar o débito antes
+
+8
+00:02:25.360 --> 00:02:51.140
+do crédito, porque o meu consumidor zero ainda não teve tempo de pegar aquela mensagem que foi produzida antes, mas independente, o consumidor zero estava ocupado com mensagens anteriores. Já a minha mensagem aqui de débito, ela foi produzida numa partição onde eu tinha um consumidor que estava ocioso, que estava esperando por mensagens. Então ele pega essa mensagem aqui, o meu consumidor um pega a mensagem,
+
+9
+00:02:51.140 --> 00:03:19.430
+Na hora de processar aqui esse débito, ele verifica que a conta está zerada. Ele verificou que a conta está zerada e ele me retorna uma exceção. Aquela operação não pode ser concluída. Caso contrário, a minha conta ficaria negativa. Mas o problema só aconteceu porque eu não processei o crédito antes. Então, a ideia é a seguinte. Quando nós temos, por exemplo, transações bancárias, eu preciso garantir que as transações de uma conta serão sempre processadas na ordem em que elas foram produzidas.
+
+10
+00:03:19.760 --> 00:03:39.240
+E quando eu tenho mensagens em partições diferentes, eu não tenho essa garantia. Não há garantia na ordem do processamento das mensagens quando elas estão em partições diferentes, porque eu posso ter consumidores, instâncias diferentes, consumindo aquelas mensagens. Então, não é possível nós termos essa garantia.
+
+11
+00:03:39.240 --> 00:03:54.530
+Agora, se eu pego essa mensagem aqui de débito e coloco na mesma partição, beleza. Independente se o consumidor 1 aqui ficou ocioso, não me interessa. O que me interessa é que a ordem vai ser mantida. A ordem é garantida aqui nesse cenário, tá?
+
+12
+00:03:54.530 --> 00:04:13.800
+o meu consumidor eventualmente vai terminar de processar aqui a mensagem 1, vai processar 2, depois vai processar o meu crédito, beleza, o meu saldo foi para R$100, depois processa o débito, meu saldo voltou para zero, mas não tem nenhum problema e o meu consumidor continua a processar as mensagens, certo? Então a ideia é essa, para nós garantirmos
+
+13
+00:04:14.890 --> 00:04:32.020
+que as mensagens serão entregues na ordem que elas foram produzidas, nós enviamos para a mesma partição. Mas é claro que não faz sentido também em muitos cenários eu definir no meu próprio código em qual partição que essa mensagem será enviada, porque...
+
+14
+00:04:32.650 --> 00:04:51.310
+Caso eu fosse fazer isso, eu precisaria conhecer a quantidade de partições que eu tenho, enfim. Não faz muito sentido o produtor explicitamente falar assim, olha, eu quero que você produza essa mensagem na partição 0. Não faz sentido. Então, para isso, nós podemos utilizar o que é chamado de chave.
+
+15
+00:04:51.310 --> 00:05:09.060
+Então, nós vamos utilizar um determinado atributo, que no nosso caso vai ser o ID da conta. Então, o nosso produtor aqui, ao invés de ele mandar somente o corpo da mensagem, ele vai mandar também o ID da conta, que pode ser, por exemplo, um 23, tá? Então, o 23 é o ID e o payload é um crédito de R$100.
+
+16
+00:05:09.060 --> 00:05:21.550
+Beleza. Quando nós temos esse id aqui, o particionador faz o seguinte, ele passa esse id para uma função de hash. Então, nós temos aqui hash de uma key, qual que é a nossa key? 1, 2, 3.
+
+17
+00:05:22.510 --> 00:05:45.110
+Então, nós sabemos que sempre que essa função receber 1, 2, 3, o resultado vai ser sempre o mesmo. Agora, se eu passar aqui 1, 2, 4, nós vamos ter aqui um número muito diferente daquele que nós tivemos anteriormente. Então, a ideia do algoritmo de hash, da função de hash é justamente essa. É garantir que para o mesmo input eu vou ter o mesmo output.
+
+18
+00:05:45.110 --> 00:06:00.280
+E também eu não consigo, a partir do meu output, eu não consigo voltar no meu input, né? Porque, por exemplo, o hash de 1, 2, 3 vai ser um valor e o hash de 1, 2, 4 vai ser um valor totalmente diferente, sem nenhum relacionamento a partir
+
+19
+00:06:00.280 --> 00:06:29.760
+mesmo ele sendo valores ali incrementais. E também uma função de hash, ela não recebe somente o número. Ela pode receber também um string, tá? Então, nós podemos considerar aqui que nós vamos poder enviar também um string. Mas, no nosso caso, nós temos um id numérico, beleza. Nós teremos aqui um resultado de um valor bem grande, porém, o que ele faz é o seguinte. Esse particionador, ele vai calcular o módulo. E ele calcula o módulo pelo número de partições. Por quê? Se eu tenho duas partições,
+
+20
+00:06:30.860 --> 00:06:57.670
+O meu resultado aqui, independente do resto que eu tiver, pode ser o maior número, pode ser bilhões, trilhões, independente do valor, tá? O resto da minha divisão vai ser 0 ou 1. Por quê? Porque caso você não se lembre dessa loja matemática, o módulo é nada mais é do que o resto de uma divisão. Então, o resto de uma divisão por 2 vai ser 0 ou 1. Nunca vai ser nenhum valor diferente desse, beleza? Então, se essa conta aqui, se essa fórmula, ela me retornou 0,
+
+21
+00:06:57.670 --> 00:07:23.250
+o meu particionador vai colocar aqui a minha mensagem na partição 0. Se essa fórmula retornar 1, o meu particionador vai enviar a mensagem para a partição 1 e assim sucessivamente. Agora, se nós tivéssemos 3 partições, beleza, não tem problema, eu coloco 3 aqui, só que agora os meus possíveis valores serão 0, 1 ou 2. No nosso caso, nós estamos trabalhando com duas partições, tá? Então,
+
+22
+00:07:23.570 --> 00:07:52.630
+Envie aqui primeira mensagem de crédito com a chave 123. Depois eu vou enviar aqui uma mensagem de débito também com a chave 123, porque é a mesma conta, né? Então, dessa forma nós garantimos que mensagens da mesma conta vão parar na mesma partição, certo? Até preciso identificar aqui qual é o atributo que faz sentido eu colocar como chave. Então, se eu preciso que as mensagens de um mesmo cliente sejam processadas em ordem, o ID do cliente é uma boa candidata aí
+
+23
+00:07:52.630 --> 00:08:07.870
+Para a chave. Se é o ID do produto, se eu preciso garantir a ordem das mensagens de acordo com o produto, então é o ID do produto. E assim por diante, beleza? Então essa é a ideia. E aí, voltando na aula anterior, eu falei pra vocês que...
+
+24
+00:08:07.870 --> 00:08:29.810
+Aumentar a quantidade de partições ou mudar a quantidade de partições de um tópico às vezes pode ser problemático. E um dos problemas é justamente aqui nessa parte de hash, de particionamento das mensagens. Por quê? Imagina que eu acabei de produzir aqui a minha mensagem de crédito, beleza? Ela ainda não foi processada, tá?
+
+25
+00:08:30.350 --> 00:08:59.800
+Porém, antes de eu enviar a minha mensagem de débito, o pessoal lá de infra faz uma alteração no tópico, aumenta a quantidade de partições. Cria uma outra partição, agora eu tenho três partições. Beleza, agora eu consigo escalar os meus consumidores sem nenhum problema. Porém, depois que aumentou a quantidade de partições, agora quando eu calcular o hash, eu vou ter o mesmo valor do hash, porém eu vou agora tirar o módulo de três, porque agora eu tenho três partições. E aí? E aí com certeza eu vou ter um valor diferente aqui.
+
+26
+00:08:59.800 --> 00:09:23.400
+Agora eu posso ter 0, 1 ou posso ter 2. Então, não há garantia de que essa próxima mensagem, 1, 2, 3, aqui, vá cair na mesma partição das mensagens produzidas anteriormente, antes do rebalance, com o mesmo ID. Pode acontecer de eu ter aqui essa inconsistência. Agora as mensagens de chave 1, 2, 3 vão parar na partição 1. Ok, a partir desse momento,
+
+27
+00:09:23.400 --> 00:09:47.970
+Todas as mensagens vão parar nessa mesma partição, porém eu perco aqui a consistência em relação às mensagens produzidas antes da alteração do tópico, antes do rebalance. Beleza? Então, só para vocês ficarem cientes aí no momento de redimensionar ou de dimensionar os tópicos, é importante sempre colocar aí uma boa gordura, tá? Para garantir que você não vai precisar depois de redimensionar.
+

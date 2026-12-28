@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.500
+Nesta aula nós vamos falar sobre o modo automático de leitura, que na verdade até já usamos durante a aula, foi lá no primeiro exemplo, com o 02 ConsumerProducer.
+
+2
+00:00:12.800 --> 00:00:20.300
+Aqui no Consumer nós utilizamos o noEc igual a true na criação do consumidor.
+
+3
+00:00:29.000 --> 00:00:35.000
+Cuidado que em outras stacks isso tende a ser chamado de auto-hacking, é a mesma coisa. No hack é que nós não queremos trabalhar com essa confirmação com a qual nós conversamos na última aula.
+
+4
+00:00:35.000 --> 00:00:47.360
+Nós podemos chamar isso aqui também de forma oficial, de Consumer Automatic Acknowledgement,
+
+5
+00:00:47.360 --> 00:00:57.760
+que é o reconhecimento automático do consumidor.
+
+6
+00:00:57.760 --> 00:01:02.640
+Ele não vai, na verdade, precisar fazer esse reconhecimento.
+
+7
+00:01:05.740 --> 00:01:09.980
+A partir da última aula, a gente pode pensar que isso aqui é errado.
+
+8
+00:01:10.680 --> 00:01:13.640
+Por que eu vou fazer um reconhecimento automático, sendo que eu tenho
+
+9
+00:01:13.640 --> 00:01:18.260
+um reconhecimento manual que é muito mais seguro?
+
+10
+00:01:18.360 --> 00:01:20.420
+Na verdade, não é assim que funciona.
+
+11
+00:01:21.400 --> 00:01:31.840
+A gente tem que entender que não existe certo ou errado, mas vão existir consequências a partir do modelo que você está escolhendo.
+
+12
+00:01:32.340 --> 00:01:36.740
+Nesse modelo de confirmação automática, o que vai acontecer?
+
+13
+00:01:37.760 --> 00:01:47.120
+Quando o ReptMQ envia a mensagem, ele pode enviar um bloco de mensagens também, ele já marca a mensagem como lida.
+
+14
+00:01:47.380 --> 00:01:50.820
+É assim que o ReptimeQ vai descartando as mensagens,
+
+15
+00:01:53.060 --> 00:01:57.680
+dando chance para as próximas serem enviadas para o consumidor.
+
+16
+00:02:01.120 --> 00:02:06.620
+Mas vamos entender que esse envio aqui pode não acontecer,
+
+17
+00:02:06.880 --> 00:02:10.120
+porque aconteceu uma falha de rede, não tem nada a ver com o Optimikill,
+
+18
+00:02:10.600 --> 00:02:14.480
+não tem nada a ver com o consumidor, a gente está fazendo uma selva.
+
+19
+00:02:15.380 --> 00:02:16.220
+Então não chegou.
+
+20
+00:02:16.840 --> 00:02:18.440
+Então eu perdi essas mensagens.
+
+21
+00:02:19.420 --> 00:02:23.360
+Também pode acontecer que no momento que o consumidor deu tudo certo,
+
+22
+00:02:23.500 --> 00:02:28.060
+ia chegar lá, mas o consumidor falhou, ele teve que
+
+23
+00:02:28.060 --> 00:02:31.840
+reiniciar. Então naquele momento ali as mensagens foram perdidas
+
+24
+00:02:31.840 --> 00:02:36.200
+também. Então com esse modelo eu posso
+
+25
+00:02:36.200 --> 00:02:40.040
+perder mensagens. Além disso, quando eu
+
+26
+00:02:40.040 --> 00:02:54.300
+trabalho dessa forma, eu não tenho controle sobre quantas mensagens o AppChame Q está
+
+27
+00:02:54.300 --> 00:02:58.060
+enviando para os outros consumidores que eu tenho.
+
+28
+00:02:58.060 --> 00:03:04.720
+Então ele pode enviar para cá, pode enviar para cá, mas para esse aqui ele escolheu
+
+29
+00:03:04.720 --> 00:03:07.500
+enviar 500 cá, pode enviar para cá, mas para esse aqui ele escolheu enviar 500 mensagens.
+
+30
+00:03:07.500 --> 00:03:15.020
+No modo manual nós conseguimos fazer um prefetch de 100 para não sobrecarregar o consumidor,
+
+31
+00:03:15.020 --> 00:03:29.600
+nós podemos ter um out of memory dele. Então não tem esse controle. A gente chama esse controle aqui de Back Pressure.
+
+32
+00:03:31.020 --> 00:03:41.260
+É para justamente proteger o consumidor para que a ferramenta broker não afogue ela.
+
+33
+00:03:41.260 --> 00:03:46.140
+Vai enviando, vai enviando, vai enviando mensagem até o consumidor não aguentar mais.
+
+34
+00:03:46.800 --> 00:03:55.540
+Ele está consumindo ali, está chegando mais mensagens, ele não está fazendo uma distribuição mais eficiente.
+
+35
+00:03:56.200 --> 00:04:03.300
+Esse modelo que o ReptimeQ trabalha, a gente chama de Fire, na verdade esse modelo automático,
+
+36
+00:04:03.300 --> 00:04:09.460
+de Fire and Forget, que é atire e esqueça, ou seja, enviei e não é problema meu.
+
+37
+00:04:09.460 --> 00:04:20.320
+Aí eu posso pensar assim, justamente isso aqui vale em algum caso? Sim, não tem nada de errado em você usar, a questão são as consequências.
+
+38
+00:04:26.400 --> 00:04:27.600
+Vamos ver aqui vantagens e desvantagens?
+
+39
+00:04:34.100 --> 00:04:35.840
+Eu acho que é interessante ver esses dois cenários para ver aonde a gente poderia encaixar.
+
+40
+00:04:42.240 --> 00:04:43.120
+E até mesmo olhando para vantagens e desvantagens, isso aqui é um ponto de vista.
+
+41
+00:04:48.360 --> 00:04:48.920
+Já parou para pensar? Porque vantagem e desm, você tem que olhar em determinado contexto.
+
+42
+00:04:52.380 --> 00:04:52.480
+Mas vamos conversar aqui, olhando assim,
+
+43
+00:04:54.380 --> 00:04:54.560
+o que seria a desvantagem disso?
+
+44
+00:04:55.420 --> 00:04:57.880
+Perda de mensagens.
+
+45
+00:05:02.920 --> 00:05:04.000
+Que, obviamente, não tem garantia que essas mensagens foram lidas.
+
+46
+00:05:06.180 --> 00:05:08.200
+Essas mensagens são perdidas eu não
+
+47
+00:05:08.200 --> 00:05:10.200
+tenho o backpressure que nós falamos
+
+48
+00:05:10.200 --> 00:05:10.860
+ali em cima
+
+49
+00:05:10.860 --> 00:05:14.000
+apesar que algumas libs acabam
+
+50
+00:05:14.000 --> 00:05:15.680
+dando algumas opções
+
+51
+00:05:15.680 --> 00:05:18.340
+você pode fazer as vezes que o consumidor
+
+52
+00:05:18.340 --> 00:05:20.020
+se desconecte
+
+53
+00:05:20.020 --> 00:05:21.600
+do ReptimeQ por um tempo
+
+54
+00:05:21.600 --> 00:05:22.360
+para ele não receber
+
+55
+00:05:22.360 --> 00:05:27.560
+o ReptimeQ não ficar enviando muitas mensagens.
+
+56
+00:05:28.640 --> 00:05:35.400
+A princípio, nós temos essas desvantagens.
+
+57
+00:05:35.520 --> 00:05:39.540
+Na verdade, dá até para acrescentar uma outra aqui, que é o retry ou tolerância a falhas.
+
+58
+00:05:40.280 --> 00:05:47.620
+Porque como eu não consigo garantir que o ReptimiQ armazene as mensagens,
+
+59
+00:05:47.840 --> 00:05:52.240
+caso eu não consiga lê-las, se ela não chegou no consumidor, pronto, eu perdi.
+
+60
+00:05:52.340 --> 00:05:57.260
+Mas se acontecer uma falha aqui no consumidor, ele está lá com um buffer de 100,
+
+61
+00:05:59.160 --> 00:06:03.180
+então ele não consegue reprocessar aquela mensagem novamente para tentar fazer acontecer.
+
+62
+00:06:04.040 --> 00:06:08.200
+Então não tenho. Agora, em questão de vantagens,
+
+63
+00:06:09.680 --> 00:06:12.080
+eu tenho um desempenho maior
+
+64
+00:06:12.080 --> 00:06:16.060
+do ReptMQ, porque ele não vai precisar
+
+65
+00:06:16.060 --> 00:06:18.700
+ficar esperando receber essa
+
+66
+00:06:18.700 --> 00:06:24.080
+confirmação. Ele enviou, pronto, já passa para o próximo.
+
+67
+00:06:24.200 --> 00:06:26.440
+Então, estou utilizando menos recursos.
+
+68
+00:06:27.560 --> 00:06:33.540
+Eu tenho também maior processamento, vou colocar, pode-se colocar um throughput,
+
+69
+00:06:33.540 --> 00:06:42.500
+ou um processamento das mensagens, processamento de mensagens por segundo,
+
+70
+00:06:42.500 --> 00:06:48.780
+de mensagens por segundo porque já que também eu não preciso
+
+71
+00:06:48.780 --> 00:06:50.640
+fazer essa confirmação que
+
+72
+00:06:50.640 --> 00:06:52.400
+ela tem um certo atraso
+
+73
+00:06:52.400 --> 00:06:54.560
+então eu consigo
+
+74
+00:06:54.560 --> 00:06:56.600
+processar muito mais mensagens, acabei de pegar
+
+75
+00:06:56.600 --> 00:06:58.460
+essa aqui, já pego a próxima, vou pegando a próxima
+
+76
+00:06:58.460 --> 00:07:00.680
+vou pegando a próxima
+
+77
+00:07:00.680 --> 00:07:04.780
+então nós temos
+
+78
+00:07:04.780 --> 00:07:06.340
+esses dois lados aqui da moeda, né a próxima. Então nós temos
+
+79
+00:07:06.340 --> 00:07:08.060
+esses dois
+
+80
+00:07:08.060 --> 00:07:10.560
+lados aqui da moeda.
+
+81
+00:07:10.560 --> 00:07:13.820
+Aonde que nós poderíamos implementar
+
+82
+00:07:13.820 --> 00:07:15.660
+casos
+
+83
+00:07:15.660 --> 00:07:18.180
+de uso?
+
+84
+00:07:18.180 --> 00:07:20.220
+Sistemas de logs
+
+85
+00:07:20.220 --> 00:07:23.440
+ou dashboards.
+
+86
+00:07:23.440 --> 00:07:28.100
+Se a gente tiver recebendo informações ali de CPU, memória,
+
+87
+00:07:29.900 --> 00:07:34.500
+se nós não recebermos algumas informações, vai ter problema?
+
+88
+00:07:36.080 --> 00:07:36.340
+Não.
+
+89
+00:07:37.560 --> 00:07:38.640
+É aceitável.
+
+90
+00:07:39.120 --> 00:07:42.200
+Não vou precisar ficar fazendo retry ou algo do tipo.
+
+91
+00:07:43.600 --> 00:07:46.140
+Eventualmente, alguns sistemas de geoprocessamento
+
+92
+00:07:46.140 --> 00:07:47.720
+que ficam mandando ali as posições,
+
+93
+00:07:47.880 --> 00:07:49.500
+no caso, por exemplo, de um Uber da vida,
+
+94
+00:07:49.620 --> 00:07:54.080
+se estiver pegando as posições ali em tempo real do motorista
+
+95
+00:07:54.080 --> 00:07:55.580
+para poder enviar para uma outra aplicação,
+
+96
+00:07:55.580 --> 00:08:00.700
+se um trecho ali não foi capturado, seria problema?
+
+97
+00:08:01.760 --> 00:08:02.320
+Também não.
+
+98
+00:08:03.940 --> 00:08:08.520
+Então, vão existir cenários em que eu aceito perder essas mensagens,
+
+99
+00:08:08.520 --> 00:08:17.540
+eu não preciso ficar processando, talvez também a transmissão de eventos em tempo real.
+
+100
+00:08:18.720 --> 00:08:25.700
+A gente consegue ficar mandando esses eventos para a fila e alguma outra aplicação, pegue.
+
+101
+00:08:26.820 --> 00:08:33.920
+Agora, quando eu preciso de confiabilidade em cima do meu negócio,
+
+102
+00:08:34.060 --> 00:08:40.220
+como pagamentos, financeiros e algo assim,
+
+103
+00:08:40.860 --> 00:08:43.500
+eu vou precisar de fato de processar tudo.
+
+104
+00:08:44.200 --> 00:08:48.880
+Eu vou precisar de resiliência, de confiança, de fazer retries.
+
+105
+00:08:50.640 --> 00:08:56.280
+O desempenho é importante, mas o que mais importa é a confiabilidade.
+
+106
+00:08:57.020 --> 00:08:58.900
+Então, esse contexto aqui não cabe.
+
+107
+00:08:58.900 --> 00:09:04.580
+Eu posso ter no WebMQ consumidores que trabalham com automatic e outros com manual.
+
+108
+00:09:05.620 --> 00:09:07.720
+Aí eu tenho um balanceamento.
+
+109
+00:09:09.160 --> 00:09:13.540
+Então, a gente precisa entender esse cenário.
+
+110
+00:09:14.840 --> 00:09:18.840
+Quando eu preciso de garantia de entrega, aí sim,
+
+111
+00:09:19.660 --> 00:09:23.740
+eu não posso trabalhar de forma automática.
+
+112
+00:09:25.180 --> 00:09:28.480
+Mais importante, na verdade, que fazer a implementação
+
+113
+00:09:28.480 --> 00:09:31.800
+é você entender isso aqui. Entenda que
+
+114
+00:09:31.800 --> 00:09:36.060
+muitas empresas cometem
+
+115
+00:09:36.060 --> 00:09:40.060
+esses tipos de erros na hora de fazer a implementação com o ReptMQ ou com outras ferramentas.
+
+116
+00:09:41.380 --> 00:09:43.960
+E você causa um dano enorme
+
+117
+00:09:43.960 --> 00:10:01.400
+para o negócio e você não sabe o que está acontecendo, acha que o problema é no consumidor, acha que o problema é alguma coisa ali na programação, mas você está implementando o conceito com a ferramenta de forma errada, afetando totalmente o seu negócio.
+

@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker para produção"
+modulo: "Base de segurança em containers e imagens"
+aula: 3
+titulo: "Relação de containers com o kernel do Linux"
+duracao: "07:38"
+status: transcrita
+conteudo_id: 16645
+video_id: "f98aa872-1daa-4ede-bc0c-1e7c14de2c38"
+temas: []
+---
+
+# Relação de containers com o kernel do Linux
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker para produção](../f405-docker-para-producao.md) › [Base de segurança em containers e imagens](f405-m06-base-de-seguranca-em-containers-e.md)
+
+← [Princípio do mínimo privilégio](../m06-base-de-seguranca-em-containers-e/f405-m06-a02-principio-do-minimo-privilegio.md) · [cgroups](../m06-base-de-seguranca-em-containers-e/f405-m06-a04-cgroups.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula nós vamos falar sobre a relação dos containers com o Linux do kernel. O que vai ser visto aqui serve também para o Windows e para outros sistemas operacionais, mas nós vamos focar no Linux justamente porque a maioria dos containers e imagens são voltadas para o Linux. Então eu fiz essa representação que é um pouco grande. mas ela mostra, de fato, a relação do container, que é o processo, que é essa parte que eu estou circulando aqui em vermelho, com o próprio kernel do sistema leroast, porque o container é apenas esse processo que vai compartilhando o kernel. Quando o container vai ser executado, é delimitado uma série de políticas do que ele pode ou não fazer. Então, toda essa parte aqui em amarelo são recursos que vão limitar o que ele está permitido de fazer ou não. Então, nós temos namespaces, cgroups, ccomp, que é o Security Computed Mode, capabilities, AppArmor e CLinux. Tudo isso aqui serve como essa parte de políticas de limitação ou limitação de recursos como CPU, memória, disco, até a parte de namespace, que é a mais famosa, que permitiu a gente ter containers como nós temos hoje, que permite isolamento de rede, isolamento de processos, permite ter os seus próprios usuários. O container entende, através do namespace, que ele é uma máquina totalmente nova, ele não sabe
+
+**[01:43]** A gente acaba brincando que ele acaba sendo enganado. Então, um bom container, um container seguro, passa por fazer boas configurações desses recursos aqui do kernel. Apesar que o próprio Docker já faz uma configuração padrão desses pontos, fazendo várias limitações em cima dos containers. Mas isso não impede que nós possamos fazer mais configurações restritas para ter um ambiente ainda mais seguro em determinadas situações. Pensando que nós temos um Docker rodando em produção, que já faz esse isolamento do container, mas em determinadas situações nós podemos fazer algumas configurações para que esse container não fique tão privado ou isolado assim. Então, isso abre portas para ter essas brechas de segurança. Pegando o caso do namespace, que é o recurso que permitiu que nós tenhamos esses containers como nós temos hoje, desse isolamento, mas nós podemos pegar aqui coisas que estão dentro do namespace, como rede, PID de processo, mouse de arquivos. Nós podemos compartilhar rede do host com container, compartilhar os PIDs que estão no host com container também, montar pastas do host no container, tudo isso aqui vai permitir que o container tenha acesso a alguma coisa do host, ou até de outros containers, abrindo brechas de segurança. Nós podemos ter também containers que não têm um UTS dinâmico ali, que é isolado da máquina, eu posso colocar
+
+**[03:32]** um hostname arbitrário, que se você estiver rodando um container de monitoramento que confia no hostname, isso pode afetar também abrindo brechas de segurança, com o IPC, que acaba sendo a forma de compartilhar a memória entre processos. Está isolado, mas eu posso compartilhar a memória que está sendo utilizada entre processos da máquina host com o container. Isso acaba expondo, porque o container pode acessar coisas que não devia. A parte de usuário... nós já sabemos que se tiver usuário root, ele tem permissões para poder fazer qualquer coisa. Então, nós não temos... Podemos não ter tanto esse isolamento assim. Na parte de segroups, que é a limitação de recursos, se nós não limitarmos CPU, memória, disco e outros recursos de hardware, Pode ter um ataque que faz o container usar 100% de CPU e 100% de memória da máquina, se ele não está limitado. Fazendo com que o host não consiga rodar os outros containers. Então, cai tudo. Em SecComp ou SecComp, tanto faz a forma de pronunciar, que é o Security Computed Mode, são as syscalls que o container pode fazer para o kernel. Isso é muito perigoso, porque, a princípio, ele pode abrir um arquivo, isso é uma syscall, ler um arquivo, escrever um arquivo, mas tem syscalls como identificar processos, monitorar processos. Seria interessante que, se o seu container não precisa dessas dessa permissão de fazer essas chamadas que ele tivesse essas chamadas bloqueadas então nós conseguimos fazer isso aqui também tem que tomar cuidado quando você vai habilitar algo nesse sentido em capability são os privilégios que o usuário vai ter então
+
+**[05:26]** Aqui nós conseguiríamos dar uma permissão de mudar o usuário corrente que está sendo executado ali no momento. Posso agora executar tal coisa com o root, ou eu poderia até acessar pastas ou arquivos restritos também. São as capacidades que o usuário tem para poder lidar ali com o ambiente do sistema operacional. E políticas de acesso com o API no ECLinux, também tem um pouco de relação com essa parte do que pode ser acessado ou não. Nós temos políticas de acesso impedindo que o usuário acesse arquivos sensíveis também. Isso aqui pode abrir uma série de brechas de segurança. Vão ter muitos tipos de containers que vão ter determinadas exceções. E aí você vai habilitar algumas syscalls, habilitar algumas Mas você tem que de fato é só habilitar o que é necessário lembre-se daquela história do o princípio do mínimo privilégio, e também entender o impacto disso se talvez você não esteja abrindo uma brecha dependendo do ambiente de execução que você tem ali, porque você pode precisar disso, mas tem alguma dependência, algum software que vai rodar junto, que ele pode estar trazendo essa vulnerabilidade para essa brecha que você está abrindo. Depois nós vamos ver aqui como fazer determinadas verificações para ver vulnerabilidades, que vai ser ali com o Docker Scout, mas não no momento. Mas enfim, eu acrescentei um arquivo aqui dentro do projeto, que é esse container and linux kernel, que é um compilado disso que eu estou falando, então mostra todos esses pontos de namespace, de cgroups, aí a parte de segurança com tudo que nós falamos aqui, tem detalhes de como executar
+
+**[07:22]** comandos para que você faça essas restrições, delimite o que o container pode ou não pode. Nós vamos ver um pouco disso nas próximas aulas, mas fica aqui como referência também porque tem boas práticas e coisas que nós devemos evitar.
+
+---
+
+← [Princípio do mínimo privilégio](../m06-base-de-seguranca-em-containers-e/f405-m06-a02-principio-do-minimo-privilegio.md) · [cgroups](../m06-base-de-seguranca-em-containers-e/f405-m06-a04-cgroups.md) →

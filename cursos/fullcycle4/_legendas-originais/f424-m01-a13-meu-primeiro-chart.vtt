@@ -1,0 +1,1050 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Fala pessoal, tudo bem? Seja bem-vindo a mais uma aula aqui no módulo 3.
+
+2
+00:00:06.100 --> 00:00:09.460
+Nessa sessão a gente vai estar aprendendo como está criando um Helm Chart.
+
+3
+00:00:10.000 --> 00:00:14.480
+Então até agora a gente acabou trabalhando com charts que eles
+
+4
+00:00:14.480 --> 00:00:18.840
+são criados no íntimo e publicados por terceiros em outros repositórios.
+
+5
+00:00:19.240 --> 00:00:21.160
+Então a gente foi lá no Artifact Hub,
+
+6
+00:00:21.420 --> 00:00:25.740
+acabou adicionando o repositório ao índice local e
+
+7
+00:00:25.740 --> 00:00:28.180
+veio a instalação de um chart resistente.
+
+8
+00:00:28.960 --> 00:00:33.300
+Mas é importante ter ciência que no nosso dia
+
+9
+00:00:33.300 --> 00:00:36.340
+a dia a gente acaba criando nossos próprios charts.
+
+10
+00:00:37.320 --> 00:00:42.120
+Um dos motivos que isso acaba acontecendo é porque
+
+11
+00:00:42.120 --> 00:00:44.720
+a gente quer estar aplicando algumas políticas de segurança,
+
+12
+00:00:45.260 --> 00:00:46.940
+questões de compliance,
+
+13
+00:00:47.120 --> 00:00:51.340
+e isso exige que a gente tenha um controle um pouco
+
+14
+00:00:51.340 --> 00:00:57.200
+mais refinado ali em cima do chart que a gente está construindo.
+
+15
+00:00:58.210 --> 00:01:02.550
+como também a gente precisa fazer o deploy das nossas aplicações. Então, se
+
+16
+00:01:03.090 --> 00:01:07.210
+você está criando uma aplicação em Doleng, Kotlin, Node,
+
+17
+00:01:07.590 --> 00:01:11.450
+você precisa estar configurando o seu chart para que ela faça o deploy,
+
+18
+00:01:11.650 --> 00:01:13.590
+porque a sua aplicação vai ter algumas dependências.
+
+19
+00:01:14.830 --> 00:01:17.190
+Então, esses são os principais motivos que a gente
+
+20
+00:01:17.190 --> 00:01:20.850
+acaba tendo essa necessidade de estar criando,
+
+21
+00:01:20.850 --> 00:01:24.810
+customizando esse chart.
+
+22
+00:01:27.310 --> 00:01:31.590
+E também os charts personalizados acabam dando controle total sobre quais
+
+23
+00:01:31.590 --> 00:01:35.230
+manifestos do Kubernetes que a gente quer incluir na nossa configuração.
+
+24
+00:01:35.610 --> 00:01:40.590
+Como a gente viu lá nas últimas aulas do módulo 2,
+
+25
+00:01:40.870 --> 00:01:45.110
+algumas variáveis que a gente chama de variável de boot,
+
+26
+00:01:45.410 --> 00:01:49.010
+elas acabam limitando porque elas só vão ser executadas somente uma vez.
+
+27
+00:01:49.270 --> 00:01:51.710
+Então a gente teria que deletar todo o nosso volume de
+
+28
+00:01:51.710 --> 00:01:54.030
+persistência e não é o que a gente quer.
+
+29
+00:01:54.490 --> 00:01:57.130
+precisa de flexibilidade no nosso dia a dia. Então,
+
+30
+00:01:57.130 --> 00:02:00.750
+a gente pode estar querendo ali também
+
+31
+00:02:00.750 --> 00:02:06.910
+ter um comportamento constante das nossas atualizações,
+
+32
+00:02:07.030 --> 00:02:08.910
+reter várias objetos,
+
+33
+00:02:09.510 --> 00:02:14.950
+ter essa flexibilidade. Então, customizar traz esse ganho também para a gente.
+
+34
+00:02:15.310 --> 00:02:20.470
+E também quando a gente está fazendo um ambiente corporativo, os
+
+35
+00:02:21.530 --> 00:02:24.670
+charts customizados, eles podem ser usados ali,
+
+36
+00:02:24.810 --> 00:02:28.410
+além das nossas políticas, como eu comentei anteriormente,
+
+37
+00:02:28.610 --> 00:02:31.750
+mas também para aplicar alguns componentes de segurança. Isso é muito comum.
+
+38
+00:02:32.310 --> 00:02:37.170
+Na empresa onde o público trabalhou, é muito comum a gente ter esses charts,
+
+39
+00:02:37.570 --> 00:02:44.250
+onde tem já um conjunto de componentes prontos e de boas práticas,
+
+40
+00:02:44.310 --> 00:02:46.510
+aplicando políticas de segurança,
+
+41
+00:02:47.210 --> 00:02:50.490
+configurando alguma determinada...
+
+42
+00:02:50.850 --> 00:02:57.570
+ajuste de rede ou integração com algum serviço da empresa.
+
+43
+00:02:58.950 --> 00:03:02.110
+Então, com o chart personalizado fica muito mais fácil,
+
+44
+00:03:02.150 --> 00:03:03.330
+porque a gente já consegue garantir que todas
+
+45
+00:03:03.330 --> 00:03:06.690
+as dependências ali estejam instaladas e configuradas.
+
+46
+00:03:08.000 --> 00:03:11.180
+Beleza? Eu estou aqui com o VS Code aberto.
+
+47
+00:03:11.880 --> 00:03:15.920
+Vamos criar aqui uma pasta. Eu vou abrir aqui.
+
+48
+00:03:16.120 --> 00:03:19.080
+Em verdade, vai ter um diretório que é o...
+
+49
+00:03:27.460 --> 00:03:29.200
+Router Projects Lab.
+
+50
+00:03:31.500 --> 00:03:32.620
+Vamos confiar.
+
+51
+00:03:33.190 --> 00:03:34.730
+E aqui,
+
+52
+00:03:34.910 --> 00:03:43.230
+vamos criar um diretório chamado meu -primeiro -chart. Beleza?
+
+53
+00:03:44.240 --> 00:03:47.040
+Eu vou estar abrindo um terminal. Também como a gente vai estar precisando,
+
+54
+00:03:47.140 --> 00:03:50.640
+eu vou entrar nesse diretório. Perfeito. A gente não tem nada nele.
+
+55
+00:03:51.390 --> 00:03:54.230
+E o que é importante aqui pra gente começar, né?
+
+56
+00:03:54.310 --> 00:03:56.290
+A gente vai estar começando aqui o nosso primeiro chart.
+
+57
+00:03:57.820 --> 00:04:03.780
+criando um diretório que vai se chamar nginx, boa.
+
+58
+00:04:06.520 --> 00:04:09.240
+E um dos arquivos ali que é obrigatório a gente ter
+
+59
+00:04:09.240 --> 00:04:13.060
+na criação do nosso chart é um arquivo chamado chart
+
+60
+00:04:14.620 --> 00:04:17.060
+.yen.
+
+61
+00:04:17.860 --> 00:04:21.100
+E por que ele tem a letra maiúscula? O Heon,
+
+62
+00:04:21.100 --> 00:04:25.960
+ele distingue o que é letra maiúscula e minúscula. Então, ele é key sensitive.
+
+63
+00:04:26.730 --> 00:04:29.690
+então por isso que a gente aqui vamos padrão dele para investigar que
+
+64
+00:04:29.690 --> 00:04:33.350
+é uma receita de chart ele precisa estar com letra maiúscula,
+
+65
+00:04:33.350 --> 00:04:37.890
+perfeito? então aqui dentro a gente vai estar criando alguns metadados,
+
+66
+00:04:37.930 --> 00:04:43.650
+bem semelhante ao manifesto do Kubernetes a gente vai especificar aqui uma versão,
+
+67
+00:04:43.910 --> 00:04:48.850
+nesse caso aqui vai ser a v2 da API que ele vai estar utilizando um name,
+
+68
+00:04:49.030 --> 00:04:54.170
+vamos colocar como entnex
+
+69
+00:04:55.200 --> 00:04:57.140
+description
+
+70
+00:05:00.360 --> 00:05:05.630
+vamos colocar aqui a Helmi, Part
+
+71
+00:05:06.430 --> 00:05:09.060
+for Deploying,
+
+72
+00:05:10.560 --> 00:05:12.140
+Nginx,
+
+73
+00:05:13.300 --> 00:05:16.620
+Cubolips, e
+
+74
+00:05:17.390 --> 00:05:22.210
+Type, vai ser a Application, a
+
+75
+00:05:23.620 --> 00:05:24.700
+versão dele,
+
+76
+00:05:24.940 --> 00:05:30.780
+vamos colocar que será a versão 1 .0 .0,
+
+77
+00:05:31.230 --> 00:05:35.030
+na verdade eu vou comprar aqui a do...
+
+78
+00:05:36.390 --> 00:05:39.690
+do INGINX e a nossa ECB vamos
+
+79
+00:05:40.360 --> 00:05:45.020
+falar que é a 1 .27 .0
+
+80
+00:05:46.340 --> 00:05:47.560
+beleza,
+
+81
+00:05:48.140 --> 00:05:50.360
+eu vou estar salvando esse K e
+
+82
+00:05:51.060 --> 00:05:54.560
+como
+
+83
+00:05:55.360 --> 00:05:59.020
+a gente aqui estruturou então ele é bem semelhante ao manifesto
+
+84
+00:05:59.020 --> 00:06:02.880
+do Kubernetes a gente setou com o V2 porque é o padrão,
+
+85
+00:06:02.900 --> 00:06:05.040
+como se a gente estivesse trabalhando ali já com a última
+
+86
+00:06:05.040 --> 00:06:08.200
+versão do Helm que é a versão 3 dele
+
+87
+00:06:09.180 --> 00:06:14.160
+O nome aqui será Nginx. A gente adicionou ali uma descrição bem simples, né?
+
+88
+00:06:14.200 --> 00:06:18.380
+A gente tá falando que vai ser um ram que vai ser deployado no Nginx pra Kubernetes.
+
+89
+00:06:19.290 --> 00:06:24.050
+O type, que no caso aqui será uma application, né? Poderia ser uma dependência,
+
+90
+00:06:24.090 --> 00:06:28.200
+mas nesse caso aqui a gente vai estar trabalhando como como application.
+
+91
+00:06:29.060 --> 00:06:32.660
+E ali ele vai estar indicando, né?
+
+92
+00:06:32.700 --> 00:06:36.100
+Que ela é uma aplicação real pra ser deployada dentro de um cluster do Kubernetes.
+
+93
+00:06:36.320 --> 00:06:38.540
+Isso é uma informação muito importante. Se não tiver como application,
+
+94
+00:06:39.360 --> 00:06:44.200
+ele iria entender que é um deploy real ali para o cluster do Kubernetes.
+
+95
+00:06:44.660 --> 00:06:45.860
+Diferente da biblioteca,
+
+96
+00:06:45.860 --> 00:06:49.940
+em que você vai referenciar em outro shard e não no deploy dentro do cluster.
+
+97
+00:06:52.020 --> 00:06:56.200
+Para a versão, a gente está usando a versão 0 .1 .0 do shard,
+
+98
+00:06:56.440 --> 00:07:00.000
+e o do app -version, eu coloco a 1 .27 .0,
+
+99
+00:07:00.220 --> 00:07:03.980
+que é a versão ali da imagem do Nginx,
+
+100
+00:07:04.290 --> 00:07:06.990
+que eu acabei definindo ali com base no Docker Hub,
+
+101
+00:07:07.150 --> 00:07:11.210
+mas poderia ser outro, poderia colocar uma versão mais recente. Sem problema nenhum.
+
+102
+00:07:11.800 --> 00:07:17.400
+E agora a gente precisa também estar criando um arquivo chamado value.
+
+103
+00:07:19.520 --> 00:07:24.560
+Também em letra malusca. Por enquanto a gente vai estar deixando ele vazio.
+
+104
+00:07:24.700 --> 00:07:26.100
+Mas a gente viu na aula anterior que a
+
+105
+00:07:26.100 --> 00:07:28.500
+gente consegue estar colocando alguns valores de parâmetro.
+
+106
+00:07:28.760 --> 00:07:31.020
+Mas por enquanto ele vai estar vazio.
+
+107
+00:07:31.020 --> 00:07:33.600
+A gente não vai estar fazendo uso dele aqui ainda.
+
+108
+00:07:34.710 --> 00:07:38.660
+Vamos ver. A gente vai criar um diretor final de templates.
+
+109
+00:07:40.650 --> 00:07:44.590
+E aqui dentro de templates a gente vai estar criando dois arquivos.
+
+110
+00:07:45.310 --> 00:07:50.370
+Opa. Um vai se chamar deployment .yaml.
+
+111
+00:07:53.100 --> 00:07:58.300
+O outro vai se chamar service .yaml.
+
+112
+00:07:59.430 --> 00:08:01.550
+Beleza. Começando aqui pelo nosso deployment.
+
+113
+00:08:03.230 --> 00:08:06.530
+Basicamente ele é um nome de texto do Kubernetes.
+
+114
+00:08:07.580 --> 00:08:12.020
+Então aqui a gente vai definir que vai ser um app v1.
+
+115
+00:08:12.740 --> 00:08:15.960
+O kind dele vai ser deployment.
+
+116
+00:08:18.490 --> 00:08:22.730
+Aqui no netadata, vamos definir alguns valores.
+
+117
+00:08:23.030 --> 00:08:27.590
+No caso aqui de name, ele vai continuar como nginx.
+
+118
+00:08:29.100 --> 00:08:31.100
+Labels vai
+
+119
+00:08:31.990 --> 00:08:34.130
+ser app
+
+120
+00:08:35.220 --> 00:08:39.680
+.nginx. Inspec,
+
+121
+00:08:43.490 --> 00:08:46.550
+vamos colocar aqui réplicas
+
+122
+00:08:48.440 --> 00:08:59.010
+3. Selector. Match. Labels.
+
+123
+00:09:00.610 --> 00:09:05.290
+Tem que fazer match com. NGINX. NGINX.
+
+124
+00:09:08.560 --> 00:09:10.520
+NGINX. A
+
+125
+00:09:11.480 --> 00:09:14.420
+gente também tem um template. Que a gente precisa colocar.
+
+126
+00:09:15.580 --> 00:09:17.440
+Aqui o metadata dele.
+
+127
+00:09:18.650 --> 00:09:27.740
+Vai ser. ParLabels também do. NGINX. NGINX.
+
+128
+00:09:28.360 --> 00:09:34.260
+Depois, a gente vai criar um spec dentro do template.
+
+129
+00:09:36.280 --> 00:09:37.780
+Pack containers.
+
+130
+00:09:38.580 --> 00:09:45.120
+E a gente vai estar definindo o name. Então, name
+
+131
+00:09:45.950 --> 00:09:48.070
+nginx.
+
+132
+00:09:49.420 --> 00:09:50.440
+A
+
+133
+00:09:51.460 --> 00:09:54.380
+imagem, a
+
+134
+00:09:55.220 --> 00:10:00.280
+gente vai estar utilizando a nginx 1 .27 .0.
+
+135
+00:10:00.890 --> 00:10:01.910
+Quartz.
+
+136
+00:10:03.410 --> 00:10:07.810
+a gente vai estar aqui colocando o container port como
+
+137
+00:10:08.770 --> 00:10:09.990
+item e
+
+138
+00:10:11.040 --> 00:10:15.480
+por enquanto aqui no deployment é isso aqui na
+
+139
+00:10:15.480 --> 00:10:18.160
+service segue a mesma linha a gente vai ficar aqui
+
+140
+00:10:18.160 --> 00:10:22.410
+a versão que vai ser view o kind vai
+
+141
+00:10:22.410 --> 00:10:27.200
+ser service metadata vamos colocar
+
+142
+00:10:27.200 --> 00:10:31.980
+a name como nginx service
+
+143
+00:10:34.140 --> 00:10:35.460
+Na labels,
+
+144
+00:10:35.760 --> 00:10:41.440
+vamos definir aqui como AppEngineX também.
+
+145
+00:10:43.400 --> 00:10:45.140
+Que é a melhor espécie.
+
+146
+00:10:45.420 --> 00:10:50.420
+A gente precisa colocar o type como cluster IP.
+
+147
+00:10:51.240 --> 00:10:52.820
+O selector,
+
+148
+00:10:53.020 --> 00:10:59.480
+vamos definir aqui também como AppEngineX. A
+
+149
+00:11:00.050 --> 00:11:01.650
+porta, a
+
+150
+00:11:02.230 --> 00:11:04.290
+gente vai definir aqui o protocolo.
+
+151
+00:11:05.960 --> 00:11:11.660
+Um TCP, a porta vai ficar como 80, e a target,
+
+152
+00:11:14.380 --> 00:11:17.900
+target, port, vai
+
+153
+00:11:18.700 --> 00:11:21.520
+ser também a 80. Então,
+
+154
+00:11:22.100 --> 00:11:26.640
+aqui, né, tanto no NetLine quanto na Service, a gente vai deixar as informações,
+
+155
+00:11:27.500 --> 00:11:29.520
+né, com o nome ali da app,
+
+156
+00:11:29.920 --> 00:11:35.280
+as labels e a imagem ali do container apontando ali pra porta 80.
+
+157
+00:11:36.060 --> 00:11:39.900
+É importante notar que a label dentro do template do pódio,
+
+158
+00:11:39.920 --> 00:11:42.540
+ela primeiro corresponde exatamente ao label sob a
+
+159
+00:11:42.540 --> 00:11:44.100
+condição do matching — do nosso editor.
+
+160
+00:11:44.400 --> 00:11:47.920
+Então, se ela não for
+
+161
+00:11:48.620 --> 00:11:53.600
+igual, a gente vai estar tomando um erro por conta ali da estrutura do template.
+
+162
+00:11:53.940 --> 00:11:58.100
+Então, com o passar do tempo, ele vai evoluir.
+
+163
+00:11:58.700 --> 00:12:02.040
+Onde que a gente vai estar adicionando valores de configuração
+
+164
+00:12:02.040 --> 00:12:04.560
+e integrando ali com recursos do template do Go.
+
+165
+00:12:04.660 --> 00:12:10.360
+Então é importante que essa parte das labels e o matching labels,
+
+166
+00:12:10.480 --> 00:12:13.580
+quando você estiver utilizando, tem que estar exatamente igual.
+
+167
+00:12:14.220 --> 00:12:16.140
+Então, por enquanto,
+
+168
+00:12:16.520 --> 00:12:19.760
+a gente ainda vai estar vendo um pouquinho sobre o template do Go,
+
+169
+00:12:19.840 --> 00:12:22.920
+fazer uso aqui no Helm. Por enquanto,
+
+170
+00:12:22.940 --> 00:12:26.220
+a gente vai estar trabalhando com ele aqui, com os valores pré-definidos.
+
+171
+00:12:26.680 --> 00:12:30.060
+E a gente vai estar mudando isso no futuro. Perfeito?
+
+172
+00:12:31.060 --> 00:12:33.360
+Mais um arquivo que a gente precisa estar criando.
+
+173
+00:12:33.460 --> 00:12:37.560
+Para evitar que ele
+
+174
+00:12:37.560 --> 00:12:40.520
+acabe empacotando arquivos desnecessários.
+
+175
+00:12:41.060 --> 00:12:42.600
+Arquivos que a gente não deseja.
+
+176
+00:12:42.660 --> 00:12:46.460
+A gente precisa estar criando um arquivo chamado Helm Ignore.
+
+177
+00:12:47.300 --> 00:12:52.560
+É um arquivo igual ao Git Ignore da vida. Não tem atividade nenhuma.
+
+178
+00:12:52.620 --> 00:12:55.720
+Eu coloquei no diretório errado. Tem que ser no do Nginx.
+
+179
+00:12:57.470 --> 00:13:01.030
+Perfeito. E dentro dele a gente vai estar colocando o .env,
+
+180
+00:13:01.190 --> 00:13:07.550
+vspod, git, docker,
+
+181
+00:13:07.770 --> 00:13:12.910
+no caso, não, vai estar subindo o docker, mas esse trailer aqui já atende. Então,
+
+182
+00:13:12.990 --> 00:13:16.370
+isso daqui evita que a gente acabe colocando
+
+183
+00:13:16.370 --> 00:13:19.590
+arquivo desnecessário dentro do nosso Helm. Então,
+
+184
+00:13:19.630 --> 00:13:21.050
+durante o empacotamento,
+
+185
+00:13:21.230 --> 00:13:25.590
+a gente não quer que esse bicho vá parar dentro do nosso pacote.
+
+186
+00:13:27.270 --> 00:13:29.570
+Se eu virar uma aliança aqui no terminal,
+
+187
+00:13:29.690 --> 00:13:34.330
+a gente tem um diretório de NGINX, vou aumentar aqui um pouquinho.
+
+188
+00:13:39.050 --> 00:13:42.230
+Com isso, a gente pode estar rodando a seguinte coluna do Helm.
+
+189
+00:13:42.570 --> 00:13:45.310
+Vou só limpar aqui o terminal, seguir a Helm.
+
+190
+00:13:47.770 --> 00:13:49.430
+Acho que
+
+191
+00:13:51.000 --> 00:13:54.720
+eu abri aqui um novo terminal que deu uma bugada.
+
+192
+00:13:55.300 --> 00:13:57.100
+CD, pronto.
+
+193
+00:13:59.030 --> 00:14:01.010
+Legal. Então aqui o Helm,
+
+194
+00:14:01.860 --> 00:14:03.700
+template.
+
+195
+00:14:05.290 --> 00:14:42.620
+... na
+
+196
+00:14:44.510 --> 00:14:50.380
+verdade aqui tinha que ser letra minúscula, pronto, o nosso
+
+197
+00:14:50.380 --> 00:14:52.700
+charge aqui, ele só recomendou que é colocar um ícone
+
+198
+00:14:52.700 --> 00:14:56.380
+a gente não vai estar colocando agora por enquanto o values
+
+199
+00:14:56.380 --> 00:14:58.720
+aqui foi que não existe porque ele não encontrou
+
+200
+00:14:59.290 --> 00:15:03.790
+o values, precisa ser letra minúscula, então isso demonstra
+
+201
+00:15:03.790 --> 00:15:06.090
+como que o realm ele é case sensitive
+
+202
+00:15:06.970 --> 00:15:09.070
+Então é importante a gente seguir essa nomenclatura,
+
+203
+00:15:09.230 --> 00:15:10.830
+então o chart tem que ser maiúsculo,
+
+204
+00:15:10.910 --> 00:15:13.870
+enquanto o balance precisa ser minúsculo.
+
+205
+00:15:14.050 --> 00:15:16.170
+Então a gente consegue estar fazendo esse linch
+
+206
+00:15:16.170 --> 00:15:17.570
+ali conforme a gente for desenvolvendo,
+
+207
+00:15:17.590 --> 00:15:19.170
+para a gente estar validando ali a estrutura.
+
+208
+00:15:19.250 --> 00:15:22.230
+Então é altamente recomendável ter isso na esteira,
+
+209
+00:15:22.270 --> 00:15:25.700
+ou você está rodando no local, e assim por diante.
+
+210
+00:15:26.570 --> 00:15:29.770
+Show de bola! Então a gente pode limpar aqui esse terminal,
+
+211
+00:15:30.090 --> 00:15:34.070
+e vamos ver se realmente o nosso chart deu certo, vamos ver a instalação dele.
+
+212
+00:15:34.730 --> 00:15:36.310
+Então aqui vai ser o real install.
+
+213
+00:15:36.960 --> 00:15:43.280
+local nginx barra ponto nginx e
+
+214
+00:15:47.180 --> 00:15:48.260
+dar,
+
+215
+00:15:49.860 --> 00:15:54.240
+provavelmente o mincubing subiu mincubing
+
+216
+00:15:54.780 --> 00:16:01.020
+opa, não limpada mincubing start
+
+217
+00:16:01.760 --> 00:16:05.850
+ele está inicializando aqui agora e
+
+218
+00:16:08.060 --> 00:16:10.520
+a gente consegue estar fazendo a instalação
+
+219
+00:16:11.180 --> 00:16:14.740
+Então, aqui é o que a gente chama de fazer instalação local.
+
+220
+00:16:15.020 --> 00:16:21.080
+Então, automaticamente, ele já vai reconhecer como um pacote do Helm.
+
+221
+00:16:21.100 --> 00:16:25.360
+A gente não precisa estar adicionando ele ali no nosso índex do tipo.
+
+222
+00:16:26.750 --> 00:16:31.530
+Então, agora a gente rodando aqui um Helm install local nginx
+
+223
+00:16:32.040 --> 00:16:35.020
+nginx e
+
+224
+00:16:35.660 --> 00:16:37.300
+vamos entender aqui.
+
+225
+00:16:38.010 --> 00:16:40.670
+Bom, retomando aqui, na verdade, o erro...
+
+226
+00:16:40.800 --> 00:16:47.580
+e aqui no plural é apps então o lint ali ele acaba
+
+227
+00:16:47.580 --> 00:16:52.190
+não criando esse tipo de erro erro de digitação como a gente
+
+228
+00:16:52.190 --> 00:16:56.030
+está atribuindo o valor o realme ele trabalha ali com emu que
+
+229
+00:16:56.030 --> 00:17:00.820
+é através de chave valor se agora a gente fazer um install a
+
+230
+00:17:01.420 --> 00:17:04.300
+gente tem aqui com sucesso então o erro consistia que o
+
+231
+00:17:04.300 --> 00:17:09.260
+app version tinha que ser no plural apps barra v1 perfeito?
+
+232
+00:17:09.830 --> 00:17:11.670
+Então aqui ele já está com status de depred.
+
+233
+00:17:12.390 --> 00:17:17.170
+Então a gente pode dar sequência aqui executando comandos para limpar.
+
+234
+00:17:17.430 --> 00:17:21.030
+É o kubectl get pass.
+
+235
+00:17:22.540 --> 00:17:24.700
+Perceba que a gente tem três já rodando,
+
+236
+00:17:24.740 --> 00:17:29.640
+como a gente especificou aqui no nosso replicas, dentro da nossa especificação.
+
+237
+00:17:31.520 --> 00:17:36.400
+Se a gente fazer também um get kubectl get service,
+
+238
+00:17:36.820 --> 00:17:38.660
+a gente vai ter aqui...
+
+239
+00:17:38.880 --> 00:17:44.060
+é a nossa service, rodando aqui na porta 80 através desse cluster IP.
+
+240
+00:17:47.310 --> 00:17:48.490
+E aí, por fim,
+
+241
+00:17:48.490 --> 00:17:55.490
+a gente pode também seguir o mesmo procedimento que é o install desse chart.
+
+242
+00:17:55.790 --> 00:18:01.810
+Então, os comandos que a gente utilizou com charts proprietários,
+
+243
+00:18:01.870 --> 00:18:03.570
+a gente consegue estar executando aqui local,
+
+244
+00:18:03.770 --> 00:18:08.290
+ele consegue identificar. E se a gente fazer aqui de novo um get pods,
+
+245
+00:18:08.570 --> 00:18:09.950
+não vai ter mais o dano.
+
+246
+00:18:10.300 --> 00:18:15.620
+E se for no Service, não tem mais nenhum rodando, só o do Kubernetes. Perfeito?
+
+247
+00:18:16.160 --> 00:18:20.530
+Bom, espero que você tenha gostado dessa aula. Então,
+
+248
+00:18:20.550 --> 00:18:26.590
+aqui a gente já começa a estruturar e aprender como está criando aqui um Helm Chart. E com isso,
+
+249
+00:18:26.690 --> 00:18:28.810
+você já pode estar fazendo ali o seu primeiro
+
+250
+00:18:28.810 --> 00:18:31.390
+Chart e está evoluindo aqui no seu aprendizado.
+
+251
+00:18:31.890 --> 00:18:33.970
+Como no seu Google Processing não é tão complicado,
+
+252
+00:18:34.290 --> 00:18:37.970
+mas antes a gente está avançando, explorando mais informações.
+
+253
+00:18:38.970 --> 00:18:42.010
+Eu sugiro ali que você desinstale essa versão,
+
+254
+00:18:42.270 --> 00:18:46.510
+pratique e tenha um ambiente sempre limpo para
+
+255
+00:18:46.510 --> 00:18:48.890
+a gente estar evoluindo nas próximas aulas.
+
+256
+00:18:49.330 --> 00:18:52.630
+Aconselho também que você pratique com um projeto próprio,
+
+257
+00:18:52.930 --> 00:18:57.610
+né? Você pegue uma aplicação que você está desenvolvendo ou pegue uma aplicação
+
+258
+00:18:57.610 --> 00:19:01.770
+que você goste e crie ali um meme e vai fazendo esses depósitos,
+
+259
+00:19:01.790 --> 00:19:03.850
+criando suas próprias chaves.
+
+260
+00:19:04.810 --> 00:19:06.630
+Legal? Então, por hoje é isso.
+
+261
+00:19:06.770 --> 00:19:08.350
+Eu te espero na próxima aula para a gente estar
+
+262
+00:19:08.350 --> 00:19:11.810
+continuando o aprendizado aqui da criação do nosso Charts.
+

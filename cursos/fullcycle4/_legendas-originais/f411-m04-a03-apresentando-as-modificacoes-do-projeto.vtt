@@ -1,0 +1,1286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.260
+Bom, pessoal, agora que nós já falamos sobre a parte teórica, já sabemos de fato o que é uma feature,
+
+2
+00:00:04.780 --> 00:00:08.420
+já vimos exemplos de implementação em diferentes frameworks, em diferentes linguagens,
+
+3
+00:00:08.920 --> 00:00:15.060
+nós iremos agora criar um exemplo prático utilizando o mesmo projeto que nós criamos na sessão anterior,
+
+4
+00:00:15.420 --> 00:00:16.220
+o nosso e-commerce.
+
+5
+00:00:16.920 --> 00:00:21.420
+Porém, eu pensei que para ilustrar a utilidade e a necessidade das features,
+
+6
+00:00:21.980 --> 00:00:30.140
+seria melhor que nós criássemos testes de integração, porque os testes de integração, eles geralmente são os que requerem um maior setup,
+
+7
+00:00:30.300 --> 00:00:33.780
+um setup mais complexo, uma vez que nós temos várias dependências externas,
+
+8
+00:00:34.160 --> 00:00:36.960
+geralmente nós temos, por exemplo, um banco de dados que nós precisamos subir,
+
+9
+00:00:37.380 --> 00:00:42.620
+nós precisamos às vezes de um message broker, a instanciação dos nossos serviços,
+
+10
+00:00:42.720 --> 00:00:47.240
+das classes que nós estamos testando, geralmente são instanciações mais complexas,
+
+11
+00:00:47.340 --> 00:00:52.840
+porque necessitam ali de instâncias de várias camadas distintas.
+
+12
+00:00:53.300 --> 00:00:56.720
+Então, eu acho que ilustra muito melhor a utilização da fixture
+
+13
+00:00:56.720 --> 00:00:59.420
+quando nós falamos em teste de integração.
+
+14
+00:00:59.860 --> 00:01:02.440
+E é por isso que eu já fiz uma modificação aqui no nosso projeto.
+
+15
+00:01:02.960 --> 00:01:05.900
+Aqui em Source, eu já criei doisação aqui no nosso projeto, tá? Aqui em source eu criei, na verdade eu já
+
+16
+00:01:05.900 --> 00:01:08.020
+criei dois diretórios aqui na raiz do projeto,
+
+17
+00:01:08.160 --> 00:01:10.040
+esse aqui nós não tínhamos, nós tínhamos simplesmente
+
+18
+00:01:10.040 --> 00:01:11.560
+o projeto de domínio
+
+19
+00:01:11.560 --> 00:01:13.920
+e o projeto de unit testes. Então
+
+20
+00:01:13.920 --> 00:01:15.800
+eu criei aqui source e testes,
+
+21
+00:01:17.360 --> 00:01:17.860
+coloquei
+
+22
+00:01:17.860 --> 00:01:19.700
+o projeto de domínio dentro de source,
+
+23
+00:01:19.820 --> 00:01:25.240
+o projeto de unit testes dentro de testes e eu criei aqui dentro de source mais outros dois projetos.
+
+24
+00:01:25.580 --> 00:01:30.540
+Um para representar a nossa camada de aplicação, então nós temos aqui o application, onde nós temos o diretório use cases,
+
+25
+00:01:31.240 --> 00:01:39.400
+onde nós temos o único use case desse projeto, tá? E o use case é o create order, então eu pensei em nós termos um use case
+
+26
+00:01:39.400 --> 00:02:08.220
+que possibilite o envio de um pedido, então nós vamos receber aqui algumas informações, como por exemplo, o ID do cliente, o endereço para entrega do pedido e os itens desse pedido, observe que o endereço é aquele que nós vimos no domínio, a rua, cidade, estado, CEP e o número, nós temos um método auxiliar aqui que instancia um objeto de domínio a partir deste input e nós temos também este createOrderItemInput
+
+27
+00:02:08.220 --> 00:02:12.220
+que representa um item de pedido e temos também um método auxiliar para fazer
+
+28
+00:02:12.220 --> 00:02:16.240
+esse mapeamento para um objeto de domínio. Nós vamos retornar aqui após
+
+29
+00:02:16.240 --> 00:02:20.140
+a criação do pedido simplesmente o ID gerado, já que nós estamos trabalhando com
+
+30
+00:02:20.140 --> 00:02:23.260
+um ID gerado automaticamente pelo banco de dados.
+
+31
+00:02:24.140 --> 00:02:28.200
+Nós temos a nossa interface que é simplesmente um execute async,
+
+32
+00:02:28.340 --> 00:02:31.500
+geralmente os nossos use cases possuem um único método,
+
+33
+00:02:31.600 --> 00:02:34.320
+geralmente não, via de regra eles possuem um único método.
+
+34
+00:02:34.320 --> 00:02:37.060
+Aqui no caso eu estou chamando de execute async,
+
+35
+00:02:37.320 --> 00:02:42.260
+onde nós recebemos o nosso createOrderInput e retornamos o nosso createOrderOutput.
+
+36
+00:02:42.800 --> 00:02:47.760
+E nós temos a implementação do nosso use case,
+
+37
+00:02:47.760 --> 00:02:51.740
+que é bem simples, na verdade ele segue o padrão
+
+38
+00:02:51.740 --> 00:02:55.020
+que a maioria dos CRUDs aí seguem,
+
+39
+00:02:55.120 --> 00:02:58.360
+onde nós recebemos os repositórios como parâmetro
+
+40
+00:02:58.360 --> 00:03:00.640
+por injeção de dependência,
+
+41
+00:03:01.100 --> 00:03:07.700
+e aqui primeiro nós validamos se as referências a outras entidades são válidas, como no caso do
+
+42
+00:03:07.700 --> 00:03:13.660
+createOrder, nós estamos referenciando um cliente, nós precisamos verificar se aquele cliente existe no banco de
+
+43
+00:03:13.660 --> 00:03:18.640
+dados, se não é um ID que não está presente no banco de dados, até por isso que nós utilizamos o Customer
+
+44
+00:03:18.640 --> 00:03:27.300
+Repository e fazemos uma consulta pelo ID, caso esse Customer seja igual a NULL, eu estou retornando aqui um InvalidOperationException
+
+45
+00:03:27.300 --> 00:03:29.600
+com uma mensagem CustomerNotFound.
+
+46
+00:03:30.180 --> 00:03:32.920
+Esse tipo de exceção aqui não seria mais adequada,
+
+47
+00:03:33.020 --> 00:03:35.240
+seria melhor eu ter criado aqui uma exceção customizada,
+
+48
+00:03:35.620 --> 00:03:38.760
+mas a título de exemplo está valendo.
+
+49
+00:03:38.760 --> 00:03:41.100
+Já vai dar para ilustrar aqui aquilo que nós precisamos.
+
+50
+00:03:41.480 --> 00:03:43.600
+Uma vez que a gente tem um cliente válido,
+
+51
+00:03:45.960 --> 00:03:46.060
+nós então instanciamos o nosso order,
+
+52
+00:03:50.360 --> 00:03:50.760
+nós vamos criar um order a partir da nossa classe de domínio.
+
+53
+00:03:52.040 --> 00:03:52.540
+Então, nós passamos o customer,
+
+54
+00:03:57.020 --> 00:04:00.080
+transformamos o endereço do input no value object lá do nosso domínio e fazemos a mesma coisa também para os items.
+
+55
+00:04:00.080 --> 00:04:05.060
+E depois, nós simplesmente submetemos esse order ao nosso repositório.
+
+56
+00:04:05.620 --> 00:04:07.660
+Esse método aqui está retornando o id.
+
+57
+00:04:08.240 --> 00:04:13.700
+O mais comum é que esse método retorne o próprio objeto order, tá?
+
+58
+00:04:13.860 --> 00:04:17.900
+E geralmente ele seta o id aqui do order com o id gerado,
+
+59
+00:04:18.040 --> 00:04:21.000
+mas para simplificar eu decidi retornar somente o id diretamente
+
+60
+00:04:21.560 --> 00:04:23.560
+e não modificar aqui o nosso objeto de domínio.
+
+61
+00:04:23.980 --> 00:04:26.920
+E depois nós simplesmente retornamos o createOrderOutput
+
+62
+00:04:26.920 --> 00:04:28.600
+com esse orderID.
+
+63
+00:04:29.140 --> 00:04:30.240
+Então é um use case
+
+64
+00:04:30.240 --> 00:04:32.660
+relativamente simples, nós não temos nada de complexo
+
+65
+00:04:32.660 --> 00:04:33.800
+aqui, nós simplesmente validamos
+
+66
+00:04:33.800 --> 00:04:36.080
+o cliente e
+
+67
+00:04:36.080 --> 00:04:37.900
+criamos aqui o nosso objeto de domínio.
+
+68
+00:04:38.020 --> 00:04:40.360
+Caso ele seja um inválido, evidentemente nós teremos um erro
+
+69
+00:04:40.360 --> 00:04:42.300
+porque o nosso domínio já valida
+
+70
+00:04:42.300 --> 00:04:45.720
+se as informações são válidas ou não. Bom,
+
+71
+00:04:46.200 --> 00:04:48.260
+nós temos aqui referências aos
+
+72
+00:04:48.260 --> 00:04:50.060
+repositórios, mas observe que esses
+
+73
+00:04:50.060 --> 00:04:52.040
+repositórios aqui são interfaces
+
+74
+00:04:52.040 --> 00:04:54.440
+e essas interfaces eu adicionei
+
+75
+00:04:54.440 --> 00:04:56.200
+no nosso domínio. Observe que eu
+
+76
+00:04:56.200 --> 00:04:58.140
+criei aqui a pasta entities, criei
+
+77
+00:04:58.140 --> 00:05:00.300
+também a pasta repositories e criei
+
+78
+00:05:00.300 --> 00:05:01.840
+aqui as nossas duas interfaces.
+
+79
+00:05:02.360 --> 00:05:05.700
+A interface de CustomerRepository possui somente um método, que é o
+
+80
+00:05:05.700 --> 00:05:08.180
+GetByIdAsync. Observe
+
+81
+00:05:08.180 --> 00:05:09.780
+que ele retorna aqui uma task de
+
+82
+00:05:09.780 --> 00:05:11.820
+Customer, porém esse Customer aqui é
+
+83
+00:05:11.820 --> 00:05:13.700
+Nullable, ou seja, ele pode assumir um valor Null
+
+84
+00:05:13.700 --> 00:05:15.940
+porque caso o ID não exista,
+
+85
+00:05:16.020 --> 00:05:17.760
+ele não vai retornar uma exceção, ele vai retornar
+
+86
+00:05:17.760 --> 00:05:25.040
+simplesmente Null. Nós temos o OrderRepository que simplesmente adiciona um order e retorna aqui um task id.
+
+87
+00:05:28.000 --> 00:05:28.340
+Aqui em .NET, quando nós trabalhamos com métodos assíncronos,
+
+88
+00:05:30.600 --> 00:05:31.060
+nós retornamos sempre uma task.
+
+89
+00:05:33.960 --> 00:05:34.060
+E o tipo, a informação de fato que nós estamos retornando,
+
+90
+00:05:36.300 --> 00:05:36.700
+nós colocamos aqui como um tipo genérico dessa task.
+
+91
+00:05:39.660 --> 00:05:40.220
+Provavelmente você já entendeu isso pelos exemplos anteriores,
+
+92
+00:05:43.080 --> 00:05:43.740
+mas eu resolvi formalizar aqui esse conceito com vocês agora.
+
+93
+00:05:47.320 --> 00:05:47.460
+Bom, então nós já vimos as alterações aqui em domain,
+
+94
+00:05:49.360 --> 00:05:49.500
+já falamos sobre a criação de application,
+
+95
+00:05:51.440 --> 00:05:51.600
+observe que nós não temos nada mais aqui em application,
+
+96
+00:05:54.020 --> 00:05:54.120
+é simplesmente o use case mesmo,
+
+97
+00:05:56.300 --> 00:05:56.440
+não temos nenhuma configuração de gestão de dependências,
+
+98
+00:05:59.900 --> 00:05:59.960
+nada do tipo, então não tem nenhum segredo.
+
+99
+00:06:02.200 --> 00:06:02.700
+Aqui em domain nós simplesmente adicionamos os repositórios,
+
+100
+00:06:05.300 --> 00:06:05.920
+mas agora nós temos também uma camada de infraestrutura.
+
+101
+00:06:08.340 --> 00:06:08.500
+Em relação a dependências, eu esqueci de falar,
+
+102
+00:06:13.940 --> 00:06:18.500
+mas nós temos aqui em Application simplesmente uma referência para o nosso domínio. Ele simplesmente referencia aqui domínio e não referencia mais nenhum outro projeto.
+
+103
+00:06:18.900 --> 00:06:21.080
+Aqui em Domínio nós não temos nenhuma referência,
+
+104
+00:06:21.180 --> 00:06:24.320
+nós temos aqui simplesmente um Packed,
+
+105
+00:06:26.120 --> 00:06:28.240
+que é o Packed para nos auxiliar com as validações de domínio,
+
+106
+00:06:28.340 --> 00:06:30.000
+então nós temos aqui o guard clauses,
+
+107
+00:06:30.500 --> 00:06:31.480
+caso você não se lembre,
+
+108
+00:06:32.060 --> 00:06:34.380
+nós utilizamos esse carinha
+
+109
+00:06:34.380 --> 00:06:36.240
+aqui para nós fazermos essas validações
+
+110
+00:06:36.240 --> 00:06:37.520
+aqui de uma forma mais simples,
+
+111
+00:06:37.940 --> 00:06:39.380
+sem ter vários ifs e else,
+
+112
+00:06:39.760 --> 00:06:41.960
+mas é só isso, o nosso domínio geralmente
+
+113
+00:06:41.960 --> 00:06:43.900
+nunca tem dependências
+
+114
+00:06:43.900 --> 00:06:44.780
+para outros packages.
+
+115
+00:06:46.180 --> 00:06:50.300
+Agora aqui em infraestrutura, nós temos uma referência também somente para domínio,
+
+116
+00:06:50.420 --> 00:06:53.540
+nós não estamos referenciando o application, então esses dois packages aqui,
+
+117
+00:06:54.220 --> 00:06:55.960
+eles não conversam entre si, por quê?
+
+118
+00:06:55.960 --> 00:07:00.380
+Porque aqui no infraestrutura nós precisamos simplesmente implementar os repositórios
+
+119
+00:07:00.380 --> 00:07:02.720
+que estão definidos dentro de domain.
+
+120
+00:07:03.260 --> 00:07:06.000
+Então eu criei aqui um Customer Repository bem
+
+121
+00:07:06.000 --> 00:07:11.000
+simples, ele espera uma conexão, uma conexão aberta, então não é responsabilidade do repositório
+
+122
+00:07:11.000 --> 00:07:16.000
+gerenciar conexões, quem vai fazer isso vai ser uma entidade externa, por exemplo um container de
+
+123
+00:07:16.000 --> 00:07:22.000
+gestão de dependências, nós simplesmente esperamos receber aqui uma conexão aberta e válida. Nós
+
+124
+00:07:22.000 --> 00:07:25.820
+implementamos então o método getById ideia do chefe que nós estamos implementando
+
+125
+00:07:25.820 --> 00:07:30.740
+a interface definida lá no domínio e temos um método get by a gente que faz uma coisa bem
+
+126
+00:07:30.740 --> 00:07:36.560
+simples e nós temos aqui será que a gente nem exprimiu um from customer onde o ID é igual ao
+
+127
+00:07:36.560 --> 00:07:46.920
+ID passado como parâmetro então eu obtenho aqui o primeiro resultado da minha query e eu então faço o mapeamento para o meu objeto de domínio, tá?
+
+128
+00:07:46.920 --> 00:07:54.120
+Eu estou utilizando aqui um package que é chamado de Dapper, que facilita no momento de nós fazermos as nossas queries,
+
+129
+00:07:54.240 --> 00:08:01.700
+ele automaticamente já mapeia os campos aqui retornados pela nossa query para o objeto, para um objeto específico,
+
+130
+00:08:01.820 --> 00:08:05.540
+ou então caso a gente não passe aqui o tipo do objeto que nós queremos mapear,
+
+131
+00:08:06.300 --> 00:08:13.560
+ele nos retorna um dynamic, tá? Um dynamic é um tipo especial aqui em .NET que pode assumir, vamos dizer assim,
+
+132
+00:08:13.620 --> 00:08:19.320
+qualquer valor, que pode ter qualquer campo dentro desse objeto, tá? É algo bem dinâmico mesmo,
+
+133
+00:08:19.440 --> 00:08:29.100
+geralmente nós não utilizamos muito, tá? Porém, para esse exemplo aqui, para simplificar, para não ter que criar outras classes, eu decidi utilizar essa abordagem aqui e observe que eu simplesmente
+
+134
+00:08:29.100 --> 00:08:33.080
+mapeio referenciando os campos que foram definidos aqui no meu select.
+
+135
+00:08:33.400 --> 00:08:40.020
+Se eu colocasse aqui ABC, ele não me daria nenhum erro, porque dynamic pode possuir qualquer
+
+136
+00:08:40.020 --> 00:08:40.420
+campo.
+
+137
+00:08:41.200 --> 00:08:43.420
+Então, é algo que deve ser utilizado com cuidado.
+
+138
+00:08:43.860 --> 00:08:46.080
+Mas, o que importa é que nós estamos retornando
+
+139
+00:08:46.080 --> 00:08:47.640
+aqui um customer,
+
+140
+00:08:47.960 --> 00:08:49.980
+e caso o customer data, que é o resultado
+
+141
+00:08:49.980 --> 00:08:52.180
+da minha query, seja nu, nós simplesmente
+
+142
+00:08:52.180 --> 00:08:54.080
+retornamos nu. Agora, nós
+
+143
+00:08:54.080 --> 00:08:56.220
+temos aqui também a implementação do order repository,
+
+144
+00:08:56.820 --> 00:08:58.220
+onde nós estamos implementando
+
+145
+00:08:58.220 --> 00:09:00.380
+aqui a nossa interface, nós recebemos
+
+146
+00:09:00.380 --> 00:09:01.760
+também uma connection aberta,
+
+147
+00:09:02.420 --> 00:09:05.100
+e nós recebemos o nosso order para ser adicionado.
+
+148
+00:09:05.440 --> 00:09:09.660
+Essa daqui é a instrução SQL, onde nós estamos inserindo o Customer ID,
+
+149
+00:09:09.860 --> 00:09:13.420
+State, City, Street, Zip Code, Number, Amount e Status.
+
+150
+00:09:14.040 --> 00:09:15.480
+Temos aqui todos os nossos valores.
+
+151
+00:09:16.200 --> 00:09:19.300
+E depois nós fazemos um Select, Last, Insert ID,
+
+152
+00:09:19.700 --> 00:09:22.680
+para nós obtermos qual foi o ID gerado pelo banco de dados
+
+153
+00:09:22.680 --> 00:09:28.140
+para esse pedido que nós acabamos de adicionar. Aqui nós informamos os parâmetros e nós
+
+154
+00:09:28.140 --> 00:09:32.280
+fazemos o executeScalar para ele executar essa query e retornar também
+
+155
+00:09:32.280 --> 00:09:36.080
+o lastInsertID. Novamente, utilizando o Dapper
+
+156
+00:09:36.080 --> 00:09:39.620
+aqui, é bem simples, nós simplesmente informamos aqui os parâmetros
+
+157
+00:09:39.620 --> 00:09:43.820
+que nós estamos esperando receber na nossa query, depois
+
+158
+00:09:43.820 --> 00:09:48.360
+instanciamos um objeto onde os nomes dos campos,
+
+159
+00:09:48.560 --> 00:09:53.340
+eles são equivalentes aos parâmetros que nós informamos aqui dentro do nosso values,
+
+160
+00:09:54.040 --> 00:09:57.360
+e o Dapper já faz a mágica aqui para a gente, fazendo as substituições,
+
+161
+00:09:57.500 --> 00:09:59.220
+passando os parâmetros corretamente, tá?
+
+162
+00:10:00.480 --> 00:10:03.000
+Beleza, então já temos aqui o nosso projeto de infraestrutura,
+
+163
+00:10:03.060 --> 00:10:07.220
+novamente um projeto simples, temos somente essas duas classes, não implementei nada mais,
+
+164
+00:10:07.300 --> 00:10:10.840
+observe que não tem nada conectando aqui application com infraestrutura,
+
+165
+00:10:11.280 --> 00:10:14.700
+mas agora nós queremos testar se a implementação está correta,
+
+166
+00:10:14.800 --> 00:10:22.740
+se nós conseguimos integrar essas três camadas aqui juntas de forma correta através dos testes de integração.
+
+167
+00:10:22.740 --> 00:10:25.940
+Então eu criei para isso um projeto aqui
+
+168
+00:10:25.940 --> 00:10:28.340
+de integration testes dentro da pasta testes
+
+169
+00:10:28.340 --> 00:10:30.060
+onde eu criei aqui
+
+170
+00:10:30.060 --> 00:10:32.000
+uma pasta de data builders e eu já
+
+171
+00:10:32.000 --> 00:10:34.040
+criei os nossos data builders para nós não perdermos
+
+172
+00:10:34.040 --> 00:10:35.800
+tempo, já que nós falamos sobre isso na sessão anterior.
+
+173
+00:10:36.380 --> 00:10:37.900
+Então nós temos aqui um
+
+174
+00:10:37.900 --> 00:10:39.740
+customer data builder. Eu simplesmente
+
+175
+00:10:39.740 --> 00:10:42.020
+copiei o data
+
+176
+00:10:42.020 --> 00:10:43.860
+builder aqui de unit testes para o
+
+177
+00:10:43.860 --> 00:10:45.040
+customer. Bom, evident Copiei o Data Builder aqui de unit testes para o Customer.
+
+178
+00:10:48.200 --> 00:10:48.340
+Bom, evidentemente não é tão legal nós fazermos essas cópias.
+
+179
+00:10:51.720 --> 00:10:51.780
+Nós poderíamos criar um projeto compartilhado com esses Data Builders,
+
+180
+00:10:56.660 --> 00:10:56.940
+que são Data Builders utilizados tanto nos testes de integração quanto nos testes unitários.
+
+181
+00:10:59.260 --> 00:11:09.820
+Mas, novamente, para simplificar, eu simplesmente copiei. E eu criei esse Customer Data Builder porque nós vamos precisar criar instâncias de Customer para nós inserirmos no banco de dados para fazer os testes com os pedidos.
+
+182
+00:11:10.240 --> 00:11:13.720
+Eu criei também um Data Builder para o Create Order Item Input,
+
+183
+00:11:13.840 --> 00:11:17.620
+então esse aqui é o nosso input somente para os itens de pedido.
+
+184
+00:11:18.280 --> 00:11:20.900
+Bem simples também, seguindo o mesmo padrão que nós tínhamos antes,
+
+185
+00:11:20.900 --> 00:11:24.360
+mas observe que eu não criei aqui métodos para customização desses parâmetros,
+
+186
+00:11:26.000 --> 00:11:28.120
+acaba que esses parâmetros aqui, o nome, a quantidade e o preço serão sempre
+
+187
+00:11:28.120 --> 00:11:30.100
+aleatórios, uma vez
+
+188
+00:11:30.100 --> 00:11:32.040
+que para os testes aqui, para os cenários que nós
+
+189
+00:11:32.040 --> 00:11:33.880
+veremos, nós não vamos precisar
+
+190
+00:11:33.880 --> 00:11:36.000
+criar aqui customizações de itens
+
+191
+00:11:36.000 --> 00:11:37.860
+de pedido, tá? O que nos importa é
+
+192
+00:11:37.860 --> 00:11:45.820
+simplesmente esse an item input aqui que vai nos retornar uma instância do nosso builder e depois nós fazemos o build do createOrderItemInput.
+
+193
+00:11:46.440 --> 00:11:48.000
+Eu fiz a mesma coisa também para
+
+194
+00:11:48.000 --> 00:11:49.580
+o createOrderInput,
+
+195
+00:11:50.220 --> 00:11:51.720
+esse daqui ele vai
+
+196
+00:11:51.720 --> 00:11:54.340
+receber aqui o customerID,
+
+197
+00:11:54.560 --> 00:11:56.140
+que vai ser um valor aleatório também,
+
+198
+00:11:56.640 --> 00:11:58.220
+rua, cidade, enfim, vai obter
+
+199
+00:11:58.220 --> 00:11:59.760
+as informações aqui do endereço
+
+200
+00:11:59.760 --> 00:12:02.040
+e os nossos itens de pedido.
+
+201
+00:12:02.180 --> 00:12:06.540
+E observe que nós já estamos referenciando o builder que eu acabei de mostrar para vocês, né?
+
+202
+00:12:06.540 --> 00:12:08.520
+O CreateOrderItemInputDataBuilder.
+
+203
+00:12:09.300 --> 00:12:14.040
+Nós temos aqui a possibilidade de customizar o nosso CustomerID, isso vai ser importante,
+
+204
+00:12:14.140 --> 00:12:18.380
+porque nós queremos validar aquele cenário onde o cliente, ele não existe,
+
+205
+00:12:18.520 --> 00:12:26.420
+e vamos querer validar também o cenário de sucesso, onde o cliente existe, então nós precisamos de conseguir criar aqui o nosso input com um ID de cliente
+
+206
+00:12:26.420 --> 00:12:28.200
+específico e nós temos
+
+207
+00:12:28.200 --> 00:12:29.860
+o nosso método build, as outras
+
+208
+00:12:29.860 --> 00:12:32.100
+propriedades aqui para os casos de
+
+209
+00:12:32.100 --> 00:12:34.180
+teste que nós teremos não nos interessam
+
+210
+00:12:34.180 --> 00:12:36.180
+por isso que eu não criei os
+
+211
+00:12:36.180 --> 00:12:38.200
+métodos para customizar
+
+212
+00:12:38.200 --> 00:12:39.380
+as outras propriedades
+
+213
+00:12:39.380 --> 00:12:42.100
+então passamos aqui pelos nossos data builders
+
+214
+00:12:42.100 --> 00:12:46.580
+criei um model aqui que pode nos ajudar, tá? Então, nós veremos na parte dos acertos
+
+215
+00:12:46.580 --> 00:12:48.620
+que esse model aqui vai nos ajudar.
+
+216
+00:12:48.780 --> 00:12:50.200
+Ele simplesmente representa um order,
+
+217
+00:12:50.640 --> 00:12:52.860
+representa lá a nossa entidade order,
+
+218
+00:12:53.000 --> 00:12:55.400
+porém, eu estou colocando aqui todos os campos
+
+219
+00:12:55.400 --> 00:12:58.060
+em um único objeto para facilitar um pouco a nossa vida.
+
+220
+00:12:58.860 --> 00:13:01.760
+E aqui dentro de Use Cases
+
+221
+00:13:01.760 --> 00:13:04.460
+é onde nós teremos os nossos casos de teste de fato.
+
+222
+00:13:05.040 --> 00:13:08.920
+Eu simplesmente criei aqui o diretório createOrder, tá?
+
+223
+00:13:09.500 --> 00:13:11.220
+E aqui dentro nós teremos duas classes.
+
+224
+00:13:11.400 --> 00:13:16.240
+Então, já vamos criar aqui essas classes, que é o createOrderTest
+
+225
+00:13:16.240 --> 00:13:19.520
+e um createOrderFicture.
+
+226
+00:13:19.640 --> 00:13:21.060
+Então, já vou ter aqui uma fixture.
+
+227
+00:13:22.120 --> 00:13:22.500
+Beleza.
+
+228
+00:13:23.140 --> 00:13:23.500
+Feature.
+
+229
+00:13:24.340 --> 00:13:25.780
+E, bom, nós precisamos agora, então,
+
+230
+00:13:25.860 --> 00:13:27.740
+pensar em como nós vamos criar esses testes.
+
+231
+00:13:27.820 --> 00:13:30.280
+Inclusive, eu vou deixar aí como uma atividade
+
+232
+00:13:30.280 --> 00:13:32.200
+para você pensar na criação desses testes,
+
+233
+00:13:32.320 --> 00:13:33.640
+fazer aí por você mesmo,
+
+234
+00:13:34.020 --> 00:13:35.760
+utilizando aquilo que nós já vimos teoricamente,
+
+235
+00:13:35.920 --> 00:13:38.160
+utilizando aqueles conceitos de data builders
+
+236
+00:13:38.160 --> 00:13:39.200
+que nós já vimos também.
+
+237
+00:13:39.700 --> 00:13:45.480
+Mas, só para nós já adiantarmos aqui, nós precisamos pensar no seguinte, bom, para que eu consiga fazer um teste
+
+238
+00:13:45.480 --> 00:13:48.300
+de integração válido,
+
+239
+00:13:49.380 --> 00:13:50.340
+eu preciso que
+
+240
+00:13:50.340 --> 00:13:52.600
+haja um banco de dados, eu preciso ter
+
+241
+00:13:52.600 --> 00:13:54.340
+aqui uma instância do MySQL, no caso
+
+242
+00:13:54.340 --> 00:13:56.500
+eu estou considerando o MySQL como
+
+243
+00:13:56.500 --> 00:13:58.120
+banco de dados, não mostrei para vocês,
+
+244
+00:13:58.820 --> 00:14:00.140
+mas aqui em infraestrutura
+
+245
+00:14:00.140 --> 00:14:02.480
+nós temos uma referência para o
+
+246
+00:14:02.480 --> 00:14:06.940
+MySQL Connector, então eu considero que nós estamos trabalhando com o MySQL, beleza?
+
+247
+00:14:08.340 --> 00:14:09.220
+E por isso
+
+248
+00:14:09.220 --> 00:14:10.780
+então nós precisamos que haja
+
+249
+00:14:10.780 --> 00:14:12.820
+um banco de dados. Nós vamos utilizar
+
+250
+00:14:12.820 --> 00:14:15.220
+para isso o Test Containers, tá? Caso você não conheça
+
+251
+00:14:15.220 --> 00:14:17.320
+esse assunto, nós
+
+252
+00:14:17.320 --> 00:14:19.160
+temos aqui um curso sobre
+
+253
+00:14:19.160 --> 00:14:21.100
+Test Containers aqui na nossa
+
+254
+00:14:21.100 --> 00:14:23.200
+plataforma, eu recomendo que você dê uma olhada caso você
+
+255
+00:14:23.200 --> 00:14:26.620
+não conheça. No momento que eu estou gravando essa aula, esse curso está em
+
+256
+00:14:26.620 --> 00:14:28.280
+preparação, tá? Mas
+
+257
+00:14:28.280 --> 00:14:30.580
+caso o curso ainda não tenha sido gravado, é algo
+
+258
+00:14:30.580 --> 00:14:32.100
+bem simples, esse teste de containers aqui
+
+259
+00:14:32.100 --> 00:14:34.640
+ele é um projeto open source, disponível
+
+260
+00:14:34.640 --> 00:14:36.520
+em várias linguagens, que permite que a gente suba
+
+261
+00:14:36.520 --> 00:14:37.560
+de forma bem rápida
+
+262
+00:14:37.560 --> 00:14:40.540
+diversos containers, então nós podemos subir um banco
+
+263
+00:14:40.540 --> 00:14:46.260
+de dados bem simples através do nosso código, temos vários comandos para iniciar o nosso container,
+
+264
+00:14:46.380 --> 00:14:48.940
+para derrubar o nosso container, para customizar esse container.
+
+265
+00:14:50.000 --> 00:14:53.560
+Nós podemos subir também, por exemplo, um ReactMQ,
+
+266
+00:14:53.720 --> 00:14:56.220
+podemos subir um Kafka, qualquer coisa que nós precisarmos, tá?
+
+267
+00:14:56.520 --> 00:14:58.780
+De uma forma bem tranquila.
+
+268
+00:14:59.260 --> 00:15:01.260
+Então, dê uma olhada em teste containers,
+
+269
+00:15:01.260 --> 00:15:05.920
+procure aí a implementação desse projeto para a sua linguagem.
+
+270
+00:15:07.320 --> 00:15:07.740
+A ideia
+
+271
+00:15:07.740 --> 00:15:09.900
+é que esse container seja inicializado
+
+272
+00:15:09.900 --> 00:15:11.800
+evidentemente antes da execução dos nossos testes.
+
+273
+00:15:11.880 --> 00:15:13.820
+Ao final dos testes, o container precisa ser
+
+274
+00:15:13.820 --> 00:15:16.200
+derrubado, tá bom? Nós precisamos
+
+275
+00:15:16.200 --> 00:15:18.020
+de criar
+
+276
+00:15:18.020 --> 00:15:22.080
+o banco de dados.
+
+277
+00:15:22.440 --> 00:15:23.620
+Nós teremos um banco de dados.
+
+278
+00:15:24.440 --> 00:15:28.760
+Nós precisamos de criar as tabelas,
+
+279
+00:15:30.440 --> 00:15:36.640
+e para cada um dos testes, nós precisamos de, no caso, por exemplo, de nós testarmos a criação de um pedido com sucesso,
+
+280
+00:15:36.640 --> 00:15:46.140
+nós precisamos inserir um customer, um cliente válido para testar
+
+281
+00:15:46.140 --> 00:15:48.080
+a criação
+
+282
+00:15:48.080 --> 00:15:49.760
+de um pedido. Não faz sentido
+
+283
+00:15:49.760 --> 00:15:51.780
+eu criar um pedido sem um cliente válido.
+
+284
+00:15:52.400 --> 00:15:53.980
+Então nós temos esses passos aqui
+
+285
+00:15:53.980 --> 00:15:55.220
+que eles evidentemente
+
+286
+00:15:55.220 --> 00:15:57.880
+é natural que a gente
+
+287
+00:15:57.880 --> 00:15:59.760
+imagine eles como sendo parte da nossa
+
+288
+00:15:59.760 --> 00:16:01.820
+feature, porque é uma preparação para o nosso
+
+289
+00:16:01.820 --> 00:16:04.060
+teste de fato. Nós não estamos testando
+
+290
+00:16:04.060 --> 00:16:05.160
+de fato, nós estamos testando de fato nós
+
+291
+00:16:05.160 --> 00:16:11.100
+estamos simplesmente preparando aquilo que os nossos testes precisam e é claro nós precisamos
+
+292
+00:16:11.100 --> 00:16:21.480
+de criar uma instância uma instância de create order esse create order aqui é o nosso use case
+
+293
+00:16:21.480 --> 00:16:26.060
+tá então nós precisamos criar também com isso as dependências desse use case, que no caso
+
+294
+00:16:26.060 --> 00:16:28.300
+são os nossos repositórios, e os nossos repositórios
+
+295
+00:16:28.300 --> 00:16:29.480
+também precisam de uma
+
+296
+00:16:29.480 --> 00:16:31.860
+DB connection válida.
+
+297
+00:16:32.180 --> 00:16:33.940
+Então nós temos muita coisa aqui para nós vermos,
+
+298
+00:16:34.300 --> 00:16:35.860
+porém essa aula já foi bastante longa,
+
+299
+00:16:35.960 --> 00:16:38.460
+mas a ideia aqui é que a gente entendesse
+
+300
+00:16:38.460 --> 00:16:39.560
+o nosso projeto,
+
+301
+00:16:40.360 --> 00:16:41.940
+falasse sobre o nosso setup,
+
+302
+00:16:42.120 --> 00:16:43.620
+sobre a nossa feature,
+
+303
+00:16:47.800 --> 00:16:47.840
+e também deixar como exercício para você a criação desses testes,
+
+304
+00:16:49.880 --> 00:16:50.340
+considerando tudo aquilo que nós já aprendemos até esse momento.
+
+305
+00:16:53.680 --> 00:16:54.080
+E na próxima aula eu mostro a minha abordagem, eu mostro a minha implementação.
+
+306
+00:16:56.100 --> 00:16:56.420
+Eu pensei em dois cenários de teste.
+
+307
+00:17:01.360 --> 00:17:01.460
+Um cenário em que o nosso use case lança essa sessão,
+
+308
+00:17:05.600 --> 00:17:08.320
+então nós precisamos de passar no nosso input um ID de cliente inválido e um cenário onde o nosso pedido de fato
+
+309
+00:17:08.320 --> 00:17:09.800
+é inserido no banco de dados, tá?
+
+310
+00:17:10.200 --> 00:17:12.160
+E uma coisa que eu esqueci de mencionar é que eu não
+
+311
+00:17:12.160 --> 00:17:14.000
+estou salvando os itens de pedido.
+
+312
+00:17:14.700 --> 00:17:16.320
+Então nós temos aqui no nosso repositório
+
+313
+00:17:16.320 --> 00:17:18.300
+o order repository, simplesmente o insert
+
+314
+00:17:18.300 --> 00:17:20.160
+em orders, mas nós não temos
+
+315
+00:17:20.160 --> 00:17:25.300
+o insert numa outra tabela chamada, por exemplo, order items ou algo do tipo, tá?
+
+316
+00:17:25.440 --> 00:17:26.460
+Porque eu quis simplificar.
+
+317
+00:17:26.920 --> 00:17:29.640
+Então, para esses dois cenários que eu quero mostrar para vocês,
+
+318
+00:17:29.760 --> 00:17:32.260
+nós não precisamos de inserir esses itens de pedido,
+
+319
+00:17:32.580 --> 00:17:34.120
+mas é claro que esse não é um exemplo real, né?
+
+320
+00:17:34.140 --> 00:17:37.640
+Esse é um exemplo simplesmente para nós entendermos aqui a ideia das features, certo?
+
+321
+00:17:38.040 --> 00:17:39.960
+Então, vejo vocês na próxima aula.
+

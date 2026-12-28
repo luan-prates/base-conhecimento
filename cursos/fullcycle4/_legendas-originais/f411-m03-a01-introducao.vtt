@@ -1,0 +1,710 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.740
+Bom pessoal, vamos começar então aqui falando sobre teste data builder.
+
+2
+00:00:04.160 --> 00:00:09.940
+É um padrão que vai nos auxiliar a instanciar objetos que são complexos,
+
+3
+00:00:10.360 --> 00:00:14.080
+objetos em que nós temos vários relacionamentos, em que não é tão simples instanciar.
+
+4
+00:00:14.560 --> 00:00:19.040
+Isso vai acontecer principalmente quando nós estamos trabalhando com um domínio rico,
+
+5
+00:00:19.500 --> 00:00:24.260
+quando nós estamos trabalhando, por exemplo, utilizando práticas de DDD, de Domain Driven Design.
+
+6
+00:00:24.280 --> 00:00:25.000
+Estamos trabalhando, por exemplo, utilizando práticas de DDD, de Domain Driven Design.
+
+7
+00:00:30.940 --> 00:00:31.300
+Quando nós temos um domínio rico, nós prezamos ali pela consistência do nosso domínio.
+
+8
+00:00:36.220 --> 00:00:36.760
+Então, o estado do nosso domínio, ele precisa ser sempre consistente.
+
+9
+00:00:40.460 --> 00:00:40.720
+Nós não podemos criar um objeto que esteja em um estado inválido.
+
+10
+00:00:53.220 --> 00:00:53.740
+Então, isso às vezes torna os nossos testes um pouco complicados, porque imagina que a gente esteja construindo uma aplicação que vai funcionar como se fosse um e-commerce, que vai funcionar como um e-commerce.
+
+11
+00:00:58.780 --> 00:01:07.780
+Evidentemente nós teremos ali uma classe possuir pelo menos um item de pedido,
+
+12
+00:01:07.880 --> 00:01:12.920
+pelo menos um produto ali dentro do nosso pedido, ele precisa de ter um endereço válido,
+
+13
+00:01:13.160 --> 00:01:17.980
+o endereço para o qual aquele pedido será entregue precisa ser um endereço válido.
+
+14
+00:01:18.380 --> 00:01:27.800
+Então nós temos várias validações dentro dos itens de pedido, por exemplo, nós não podemos ter um determinado item cujo preço seja zero ou seja negativo.
+
+15
+00:01:28.320 --> 00:01:34.420
+Nós precisamos, às vezes, aplicar um determinado desconto de acordo com determinada regra.
+
+16
+00:01:34.480 --> 00:01:47.840
+Então nós temos várias condições, várias variáveis que podem dificultar a nossa vida no momento de instanciar esses objetos. Então quando nós estamos testando, por exemplo, a instanciação de um pedido
+
+17
+00:01:47.840 --> 00:01:54.320
+e nós queremos testar simplesmente se será lançada uma exceção
+
+18
+00:01:54.320 --> 00:01:55.960
+quando o endereço não for informado.
+
+19
+00:01:56.600 --> 00:01:59.320
+Bom, nós precisamos para isso instanciar um cliente,
+
+20
+00:02:00.000 --> 00:02:03.560
+porque nós precisamos passar o cliente no construtor da nossa classe pedido,
+
+21
+00:02:03.640 --> 00:02:05.160
+da nossa classe order,
+
+22
+00:02:10.960 --> 00:02:15.340
+nós vamos precisar adicionar pelo menos um item válido ali dentro do nosso pedido, porque nós precisamos também passar um item válido para dentro do construtor,
+
+23
+00:02:15.720 --> 00:02:17.320
+senão nós teremos uma exceção.
+
+24
+00:02:18.080 --> 00:02:24.000
+E quando nós trabalhamos com domínios ricos, nós estamos buscando sempre a consistência,
+
+25
+00:02:24.220 --> 00:02:25.860
+a integridade do nosso domínios ricos, nós estamos buscando sempre a consistência, a integridade do nosso domínio.
+
+26
+00:02:25.860 --> 00:02:31.860
+Então, nós não vamos permitir que uma instância de order seja criada, por exemplo,
+
+27
+00:02:31.960 --> 00:02:41.520
+seja criada sem ter ali o interesse do cliente, sem ter uma referência para um objeto client,
+
+28
+00:02:41.620 --> 00:02:43.060
+para um objeto customer, por exemplo.
+
+29
+00:02:43.420 --> 00:02:50.140
+Nós não vamos permitir que um pedido seja criado no status de saiu para entrega.
+
+30
+00:02:50.200 --> 00:02:51.080
+Não faz o menor sentido.
+
+31
+00:02:51.240 --> 00:02:54.760
+Então, o nosso domínio está todo corretamente encapsulado.
+
+32
+00:02:55.540 --> 00:02:59.540
+Então, eu preciso de alguma forma efetiva, de alguma forma eficiente,
+
+33
+00:02:59.540 --> 00:03:05.360
+de criar esses objetos, de colocar esses objetos no estado que eu preciso
+
+34
+00:03:05.360 --> 00:03:07.880
+para então realizar um determinado teste.
+
+35
+00:03:08.560 --> 00:03:12.220
+E é aí que os nossos testes começam a ficar bem complexos,
+
+36
+00:03:12.500 --> 00:03:15.120
+porque nós começamos a instanciar vários objetos,
+
+37
+00:03:15.520 --> 00:03:21.120
+às vezes para testar simplesmente se uma exceção é lançada quando o endereço é inválido.
+
+38
+00:03:21.120 --> 00:03:24.140
+E aí nós precisamos instanciar client ou customer,
+
+39
+00:03:24.300 --> 00:03:27.900
+nós precisamos instanciar client ou customer, nós precisamos instanciar ali um item de pedido, precisamos executar
+
+40
+00:03:27.900 --> 00:03:31.660
+uma série de ações simplesmente para testar algo bem simples. Então,
+
+41
+00:03:31.660 --> 00:03:35.500
+o teste Data Builder serve para facilitar a nossa vida
+
+42
+00:03:35.500 --> 00:03:38.280
+quando nós estamos criando esses tipos de objetos.
+
+43
+00:03:39.960 --> 00:03:43.540
+Teste Data Builder nada mais é do que o padrão Builder, aquele que nós
+
+44
+00:03:43.540 --> 00:03:50.080
+aprendemos lá nos padrões de design, nos padrões criacionais.
+
+45
+00:03:50.680 --> 00:03:54.460
+Então é o padrão Builder aplicado para os objetos que serão testados.
+
+46
+00:03:54.860 --> 00:03:58.240
+Então não muda nada, é aquele padrão Builder sem diferença nenhuma,
+
+47
+00:03:58.240 --> 00:04:04.260
+nós estamos simplesmente utilizando ele aqui para facilitar no momento da instanciação
+
+48
+00:04:04.260 --> 00:04:06.420
+desses objetos complexos.
+
+49
+00:04:07.160 --> 00:04:12.880
+Bom, esse termo, esse padrão, Test Data Builder, ele apareceu pela primeira vez,
+
+50
+00:04:12.940 --> 00:04:16.940
+pelo menos até onde eu saiba, mas pelo menos ele se tornou mais popular
+
+51
+00:04:16.940 --> 00:04:23.560
+quando ele apareceu no livro Growing Object Oriented Software, Guided by Tests.
+
+52
+00:04:24.160 --> 00:04:29.260
+E esses daqui são os autores do livro, Steve Freeman e Nat Price.
+
+53
+00:04:29.860 --> 00:04:34.780
+Então, caso você se interesse em se aprofundar nesse assunto, é um livro bem interessante.
+
+54
+00:04:34.780 --> 00:04:40.980
+Eu recomendo que você dê uma olhada, que você procure ele, porque realmente você vai aprender bastante com esse livro.
+
+55
+00:04:41.580 --> 00:04:44.220
+E bom, por que utilizar o padrão Builder?
+
+56
+00:04:47.440 --> 00:04:53.680
+esse livro. E bom, por que utilizar o padrão builder? Porque o Steve Freeman e o Nat Price resolveram adotar o padrão builder para construir esses objetos mais complexos, sendo que ele poderia escolher
+
+57
+00:04:53.680 --> 00:04:58.280
+algum outro padrão criacional. Bom, para isso nós precisamos entender as motivações.
+
+58
+00:04:58.960 --> 00:05:05.120
+Então, o primeiro ponto aqui que precisa ficar bem claro é que os nossos testes devem ser legíveis.
+
+59
+00:05:05.600 --> 00:05:09.880
+Afinal de contas, eles funcionam como se fosse uma documentação para a nossa aplicação.
+
+60
+00:05:10.600 --> 00:05:13.940
+Quando você quer entender alguma determinada feature de uma aplicação,
+
+61
+00:05:13.940 --> 00:05:19.660
+o melhor lugar para você olhar quando a aplicação está escrita corretamente, tem testes,
+
+62
+00:05:20.140 --> 00:05:30.160
+é num teste unitário, por exemplo, porque ali você vê bem claramente quais são as funcionalidades esperadas para aquela aplicação.
+
+63
+00:05:30.740 --> 00:05:34.100
+Por isso é muito importante que os nossos testes sejam legíveis.
+
+64
+00:05:34.100 --> 00:05:43.880
+Eles expressem as suas intenções de forma bem clara, para que a gente consiga simplesmente bater o olho ali naquele teste e entender o que ele está testando.
+
+65
+00:05:44.120 --> 00:05:44.540
+bater o olho ali naquele teste e entender o que ele está testando, tá?
+
+66
+00:05:47.160 --> 00:05:47.680
+Porque quando nós não temos testes que são legíveis,
+
+67
+00:05:50.860 --> 00:05:51.240
+nós vamos prejudicar bastante a manutenção do nosso código,
+
+68
+00:05:54.120 --> 00:05:58.740
+uma vez que quando nós alterarmos algo, nós teremos um teste que provavelmente estará falhando, então nós precisamos entender aquele teste
+
+69
+00:05:58.740 --> 00:06:02.380
+e se ele for um teste muito grande, se ele possuir muita coisa ali
+
+70
+00:06:02.380 --> 00:06:06.520
+que às vezes não está diretamente relacionada com aquilo que está sendo testado,
+
+71
+00:06:06.520 --> 00:06:11.800
+nós vamos perder muito tempo somente para entender o que aquele teste está fazendo.
+
+72
+00:06:12.160 --> 00:06:17.220
+Então, quando nós não construímos testes, não escrevemos testes que são legíveis,
+
+73
+00:06:17.740 --> 00:06:21.520
+nós estamos na verdade criando um software já com vários débitos técnicos,
+
+74
+00:06:21.700 --> 00:06:25.300
+e que provavelmente vai dar muito trabalho pra
+
+75
+00:06:25.300 --> 00:06:28.140
+ser alterado
+
+76
+00:06:28.140 --> 00:06:29.980
+e pra nós darmos manutenção nesse software.
+
+77
+00:06:30.620 --> 00:06:32.280
+Bom, isso facilita a manutenção,
+
+78
+00:06:32.380 --> 00:06:34.400
+foi o que eu já disse. E no livro
+
+79
+00:06:34.400 --> 00:06:36.160
+ele utiliza esse termo aqui
+
+80
+00:06:36.160 --> 00:06:38.040
+test smells, que eu achei bem interessante.
+
+81
+00:06:38.200 --> 00:06:40.200
+Nós temos code smells, que é quando alguma coisa
+
+82
+00:06:40.200 --> 00:06:42.020
+ali no nosso código não está cheirando muito bem,
+
+83
+00:06:42.480 --> 00:06:49.760
+então nós já sabemos que nós precisamos alterar aqui talvez não necessariamente seja um bug seja um problema porém pode levar um problema
+
+84
+00:06:49.760 --> 00:06:57.340
+tá e nós temos também teste esmaios que são coisas determinadas coisas em um teste que que não estão
+
+85
+00:06:57.340 --> 00:07:06.160
+ali muito bem e que precisam ser melhorados tá bom primeiro teste teste esmaios são testes em que o nome do teste não significa nada.
+
+86
+00:07:06.720 --> 00:07:10.740
+Não tem nenhum significado, não diz nada sobre o que aquele teste está de fato testando.
+
+87
+00:07:11.240 --> 00:07:13.140
+Então nós temos, por exemplo, o teste 1.
+
+88
+00:07:13.340 --> 00:07:17.800
+Você vai criar ali uma classe teste, você cria o primeiro método para testar uma determinada classe,
+
+89
+00:07:18.260 --> 00:07:21.660
+um determinado método e você coloca o nome do teste de teste 1.
+
+90
+00:07:22.120 --> 00:07:23.680
+Depois teste 2 e assim por diante.
+
+91
+00:07:23.780 --> 00:07:26.020
+Então não faz o menor sentido, né?
+
+92
+00:07:26.160 --> 00:07:28.120
+Eu não sei o que está sendo testado
+
+93
+00:07:28.120 --> 00:07:29.960
+simplesmente lendo esse nome.
+
+94
+00:07:30.260 --> 00:07:32.100
+Ou então, você melhora um pouquinho,
+
+95
+00:07:32.220 --> 00:07:33.860
+você coloca qual é o nome do método
+
+96
+00:07:33.860 --> 00:07:36.080
+daquela classe que você está testando.
+
+97
+00:07:36.160 --> 00:07:37.980
+Então, se eu quero testar o comportamento
+
+98
+00:07:37.980 --> 00:07:39.980
+do método cancel,
+
+99
+00:07:40.160 --> 00:07:42.040
+do método que faz o cancelamento de um pedido,
+
+100
+00:07:45.160 --> 00:07:46.800
+eu vou colocar o nome do teste de cancel1, porque eu tenho vários cenários, né?
+
+101
+00:07:46.840 --> 00:07:49.240
+Eu teria ali cancel2, eu coloquei cancel1 de novo,
+
+102
+00:07:49.340 --> 00:07:52.500
+mas imagine que eu tenho vários cenários que eu preciso testar
+
+103
+00:07:52.500 --> 00:07:54.200
+relacionado ao método cancel,
+
+104
+00:07:54.540 --> 00:07:57.680
+então eu coloco cancel1, cancel2, cancel3 e assim por diante.
+
+105
+00:07:57.800 --> 00:07:59.960
+Então, não me diz muita coisa, tá?
+
+106
+00:08:00.020 --> 00:08:01.860
+Me diz simplesmente o método que eu estou testando.
+
+107
+00:08:07.240 --> 00:08:09.120
+Um medir simplesmente o método que eu estou testando. Um outro teste SML que nós temos acontece quando nós temos métodos que eles testam várias funcionalidades.
+
+108
+00:08:09.780 --> 00:08:12.840
+Então, ao invés de nós testarmos simplesmente uma condição específica,
+
+109
+00:08:13.140 --> 00:08:17.100
+nós queremos testar a maior quantidade de coisas em um único método.
+
+110
+00:08:17.460 --> 00:08:20.580
+E nós vamos ter um método provavelmente muito grande, difícil de entender
+
+111
+00:08:20.580 --> 00:08:27.020
+e que vai dificultar bastante na hora de nós darmos manutenção. Esse daqui é um
+
+112
+00:08:27.020 --> 00:08:34.160
+outro teste SMAIL que é bastante comum. Nós temos a falta de padronização, então nós temos por
+
+113
+00:08:34.160 --> 00:08:41.060
+exemplo aqui, às vezes um determinado desenvolvedor vai nomear os testes como teste 1, teste 2, teste 3
+
+114
+00:08:41.060 --> 00:08:47.540
+e assim por diante, o outro resolve adotar esse padrão, cancel 1, cancel 2 e assim por diante. O outro resolve adotar esse padrão, quem é só um, quem é só dois e assim por diante, o nome do método mais um número incremental.
+
+115
+00:08:48.120 --> 00:08:50.920
+Outro já adota um outro padrão totalmente diferente.
+
+116
+00:08:51.460 --> 00:08:54.060
+Uma pessoa cria os objetos para serem...
+
+117
+00:08:54.060 --> 00:08:56.680
+Cria as instâncias que serão testadas de uma forma,
+
+118
+00:08:57.040 --> 00:08:58.720
+já um outro aplica um outro padrão.
+
+119
+00:08:59.220 --> 00:09:05.240
+Então, essa falta de padronização também dificulta bastante a manutenção e a leitura do nosso código.
+
+120
+00:09:09.820 --> 00:09:10.440
+Nós temos aqui testes com muito setup, então às vezes você está testando,
+
+121
+00:09:12.740 --> 00:09:13.200
+às vezes você está trabalhando num teste de integração,
+
+122
+00:09:19.200 --> 00:09:24.000
+então você tem muito setup ali, porque você precisa ajustar as dependências ali da sua aplicação, às vezes alterar um determinado banco de dados para um banco de dados em memória,
+
+123
+00:09:27.500 --> 00:09:27.640
+vezes alterar um determinado banco de dados para um banco de dados em memória, fazer o seed daquele banco de dados,
+
+124
+00:09:34.400 --> 00:09:34.720
+alimentar aquele banco de dados com os dados que você precisa dentro do banco de dados para serem testados.
+
+125
+00:09:40.560 --> 00:09:45.560
+Então você faz tudo aquilo dentro do método, dentro do método de teste, e aí você vai ter um método gigantesco que novamente vai atrapalhar a legibilidade e vai dificultar a manutenção.
+
+126
+00:09:46.160 --> 00:09:50.260
+Nós temos também aqueles testes com valores literais, com magic numbers.
+
+127
+00:09:50.740 --> 00:09:55.020
+É claro que às vezes nós teremos valores literais, porque na verdade nós estamos testando.
+
+128
+00:09:55.120 --> 00:10:00.800
+Então nós precisamos de colocar ali, por exemplo, um valor negativo no preço de um determinado produto
+
+129
+00:10:00.800 --> 00:10:06.120
+para nós testarmos a exceção que será lançada ou que deveria ser lançada quando
+
+130
+00:10:06.120 --> 00:10:12.060
+aquele acontecer está então esses valores literais eles em algum momento vão aparecer no nosso código
+
+131
+00:10:12.060 --> 00:10:19.680
+porém não deve ser sempre então é aquele exemplo que eu dei né vamos supor que nós estamos criando
+
+132
+00:10:19.680 --> 00:10:27.140
+ali o exemplo order ou estamos criando uma instância da classe order. Nesse caso, quando nós queremos
+
+133
+00:10:27.140 --> 00:10:33.900
+testar, por exemplo, se um item de pedido inválido lança uma exceção, nós estamos preocupados com o
+
+134
+00:10:33.900 --> 00:10:41.540
+item de pedido, mas nós precisamos ali instanciar o endereço do cliente, instanciar um customer,
+
+135
+00:10:41.680 --> 00:10:46.360
+um client ou um customer, e nós vamos encher esses esses objetos com valores
+
+136
+00:10:46.360 --> 00:10:52.480
+literais dentro do método ali que está sendo testado dentro do método de teste o que vai
+
+137
+00:10:52.480 --> 00:10:59.560
+novamente atrapalhar a legibilidade então nós vamos falar aqui sobre a sobre técnicas sobre
+
+138
+00:10:59.560 --> 00:11:05.220
+esse padrão teste de builder que vai nos auxiliar a evitar esses magic numbers onde não são necessários.
+
+139
+00:11:09.500 --> 00:11:09.800
+Novamente, em alguns lugares do seu código você terá esses valores aí literais,
+
+140
+00:11:11.380 --> 00:11:11.820
+porque é aquilo que você está testando, tá?
+
+141
+00:11:15.620 --> 00:11:16.020
+Então, conhecendo esses testes MELS, que na verdade são bem comuns,
+
+142
+00:11:19.240 --> 00:11:19.940
+os autores do livro que eu acabei de citar, né, que eu citei anteriormente,
+
+143
+00:11:26.920 --> 00:11:27.500
+eles pensaram em um padrão que pudesse auxiliar no momento de criar esses objetos e que deixasse o código mais legível.
+
+144
+00:11:30.180 --> 00:11:30.380
+Então eles pensaram no padrão builder, porque o padrão builder,
+
+145
+00:11:33.020 --> 00:11:33.380
+ele deixa o nosso código muito mais legível.
+
+146
+00:11:36.160 --> 00:11:36.260
+Observe aqui esse exemplo, eu falei da classe order,
+
+147
+00:11:39.100 --> 00:11:41.380
+nós vamos utilizar essa mesma classe order, todo mundo já comprou algo em um e-commerce,
+
+148
+00:11:41.600 --> 00:11:45.040
+é fácil para todos nós entendermos como funciona um pedido,
+
+149
+00:11:45.120 --> 00:11:48.220
+então nós vamos utilizar este mesmo exemplo dessa classe.
+
+150
+00:11:48.880 --> 00:11:56.680
+E aqui nós podemos ver que a instanciação deste objeto, deste order, é muito mais simples utilizando um data builder.
+
+151
+00:11:57.280 --> 00:12:03.720
+Pense aqui que nós temos um order builder que já cria um pedido com valores padrões, com valores default,
+
+152
+00:12:04.120 --> 00:12:06.900
+então já nos entrega ali uma instância válida de um order.
+
+153
+00:12:07.440 --> 00:12:10.340
+Mas nós queremos deixar claro aquilo que nós estamos testando.
+
+154
+00:12:10.480 --> 00:12:15.280
+Então se nós estamos testando a aplicação de um determinado desconto no nosso pedido,
+
+155
+00:12:15.760 --> 00:12:19.420
+nós estamos deixando claro aqui que nós teremos dois itens nesse pedido.
+
+156
+00:12:19.420 --> 00:12:23.260
+Então esse widthline aqui indica que nós temos um pedido com dois itens.
+
+157
+00:12:27.320 --> 00:12:27.720
+E nós estamos deixando claro aqui que nós teremos um desconto de 10% nesse pedido.
+
+158
+00:12:30.840 --> 00:12:31.380
+Então nós fazemos o build do nosso objeto.
+
+159
+00:12:37.060 --> 00:12:45.220
+Observe que nós temos aqui somente aquilo que de fato é importante para o nosso teste. Temos somente aquilo que nós estamos de fato testando e não estamos enchendo aqui o nosso código com coisas desnecessárias.
+
+160
+00:12:45.620 --> 00:12:53.640
+Então, esse daqui é o principal motivador de nós utilizarmos o builder,
+
+161
+00:12:53.740 --> 00:12:57.400
+na verdade, de os autores do livro proporem a utilização do builder
+
+162
+00:12:57.400 --> 00:13:00.560
+para construir esses objetos a serem testados,
+
+163
+00:13:00.880 --> 00:13:06.240
+porque o nosso código fica muito mais legível, fica muito mais fluente, nós temos aqui um pedido
+
+164
+00:13:06.240 --> 00:13:08.240
+com um item tal
+
+165
+00:13:08.240 --> 00:13:10.240
+outro item tal e com desconto
+
+166
+00:13:10.240 --> 00:13:12.080
+de 10% e é isso que nos interessa
+
+167
+00:13:12.080 --> 00:13:13.980
+para o código, então esse aqui é o motivo de nós
+
+168
+00:13:13.980 --> 00:13:16.120
+utilizarmos o builder, mas
+
+169
+00:13:16.120 --> 00:13:18.300
+agora nós vamos partir
+
+170
+00:13:18.300 --> 00:13:20.000
+para a prática, nós tivemos
+
+171
+00:13:20.000 --> 00:13:22.040
+somente essa aula aqui para mostrarmos um pouco da teoria
+
+172
+00:13:22.040 --> 00:13:26.420
+porém nós vamos entender muito mais claro e vamos ver essa motivação
+
+173
+00:13:26.420 --> 00:13:28.120
+na prática, na vida
+
+174
+00:13:28.120 --> 00:13:30.000
+real, com os exemplos que nós
+
+175
+00:13:30.000 --> 00:13:31.360
+criaremos a partir da próxima aula.
+
+176
+00:13:31.760 --> 00:13:34.000
+Espero que você esteja animado, vejo você na nossa
+
+177
+00:13:34.000 --> 00:13:34.540
+próxima aula.
+

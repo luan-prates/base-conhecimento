@@ -1,0 +1,1430 @@
+WEBVTT
+
+1
+00:00:00.360 --> 00:00:04.220
+Pessoal, para nós entendermos na prática como o padrão Test Data Builder funciona,
+
+2
+00:00:04.520 --> 00:00:07.140
+eu criei uma solution onde nós temos dois projetos,
+
+3
+00:00:07.200 --> 00:00:11.300
+um projeto para o domínio, onde nós teremos as nossas entidades e objetos de valores,
+
+4
+00:00:11.760 --> 00:00:14.380
+e temos também um projeto para os nossos testes unitários.
+
+5
+00:00:14.840 --> 00:00:17.340
+A linguagem que eu estou utilizando aqui é o C Sharp,
+
+6
+00:00:17.800 --> 00:00:22.760
+mas a ideia não é que você fique preso à linguagem, que você aprenda a programar em C Sharp, não.
+
+7
+00:00:26.900 --> 00:00:27.320
+Nós queremos aprender a utilizar o padrão test data builder.
+
+8
+00:00:30.700 --> 00:00:31.160
+E esse padrão pode ser utilizado em qualquer linguagem orientada a objetos.
+
+9
+00:00:33.340 --> 00:00:33.560
+Então, não se preocupe com a linguagem.
+
+10
+00:00:37.880 --> 00:00:38.440
+Caso você conheça orientação a objetos, já trabalhe com orientação a objetos,
+
+11
+00:00:43.600 --> 00:00:46.120
+não vai ser nenhum problema para você entender o código que eu tenho aqui desenvolvido em C Sharp. Então, não se preocupe quanto a isso, tá?
+
+12
+00:00:46.580 --> 00:00:48.300
+Se você quiser, inclusive eu recomendo
+
+13
+00:00:48.300 --> 00:00:49.600
+que você vá criando aqui,
+
+14
+00:00:50.120 --> 00:00:52.420
+crie um projeto na sua linguagem preferida,
+
+15
+00:00:52.520 --> 00:00:54.220
+na linguagem com a qual você trabalha,
+
+16
+00:00:55.120 --> 00:00:56.360
+utilizando como base
+
+17
+00:00:56.360 --> 00:00:58.320
+o que eu vou mostrar pra vocês aqui em C Sharp,
+
+18
+00:00:58.440 --> 00:00:59.780
+tá? Então, vamos lá.
+
+19
+00:01:00.220 --> 00:01:02.100
+Nós temos aqui o nosso domínio, como eu já disse
+
+20
+00:01:02.100 --> 00:01:07.140
+na aula anterior, nós queremos criar aqui uma aplicação de e-commerce,
+
+21
+00:01:07.700 --> 00:01:10.340
+onde nós teremos aqui basicamente um order.
+
+22
+00:01:10.600 --> 00:01:16.880
+Esse daqui é o nosso objeto principal, seria o nosso agregado, pensando aí em DDD.
+
+23
+00:01:17.820 --> 00:01:23.700
+Bom, vamos olhar aqui primeiro o objeto ou a classe address, o nosso endereço.
+
+24
+00:01:23.700 --> 00:01:29.460
+Nós temos aqui a rua, a cidade, o estado, o CEP e o número.
+
+25
+00:01:30.180 --> 00:01:36.700
+Observe aqui que todas essas propriedades estão com um modificador de acesso get.
+
+26
+00:01:36.700 --> 00:01:43.320
+O que isso significa? Significa que essas propriedades são públicas para leitura,
+
+27
+00:01:43.780 --> 00:01:46.200
+porém elas não são públicas para escrita.
+
+28
+00:01:46.560 --> 00:01:50.340
+Então, aqui em C Sharp, para nós tornarmos uma propriedade pública para escrita,
+
+29
+00:01:50.400 --> 00:01:57.220
+ou seja, para nós conseguirmos setar o valor de uma propriedade, nós precisamos colocar aqui esse set.
+
+30
+00:01:57.580 --> 00:02:06.540
+Então, com esse set, nós conseguimos instanciar essa classe e depois setar esse valor da forma como nós quiséssemos. Nós poderíamos
+
+31
+00:02:06.540 --> 00:02:12.660
+colocar como private set, dessa forma essa propriedade aqui ela poderia ser setada simplesmente
+
+32
+00:02:12.660 --> 00:02:19.860
+dentro da própria classe, mas aqui no nosso caso nós não temos nenhum set. Por quê? Porque essa
+
+33
+00:02:19.860 --> 00:02:29.580
+classe ela representa um value object, então caso você conheça o DDD, você já sabe que todo ValueObject é um objeto imutável.
+
+34
+00:02:29.580 --> 00:02:33.060
+Então, nós nunca alteramos nenhum valor de um ValueObject.
+
+35
+00:02:33.260 --> 00:02:35.260
+Caso haja uma alteração, nós, na verdade,
+
+36
+00:02:35.420 --> 00:02:38.440
+criamos uma nova instância daquela classe.
+
+37
+00:02:38.800 --> 00:02:41.240
+Então, é por isso que todas essas propriedades aqui,
+
+38
+00:02:41.680 --> 00:02:46.340
+elas são ReadOnly, elas são setadas simplesmente no construtor,
+
+39
+00:02:46.760 --> 00:02:51.680
+elas não são setadas em nenhum outro lugar e esses modificadores de acesso aqui,
+
+40
+00:02:51.680 --> 00:02:56.980
+o modificador de acesso get, simplesmente garante que essas propriedades,
+
+41
+00:02:57.040 --> 00:02:59.940
+elas nunca serão setadas fora do construtor.
+
+42
+00:03:00.280 --> 00:03:04.640
+Então, nós temos aqui um encapsulamento legal e o mesmo vai acontecer,
+
+43
+00:03:03.180 --> 00:03:04.660
+Então nós temos aqui um encapsulamento legal E o mesmo vai acontecer
+
+44
+00:03:04.660 --> 00:03:08.740
+Ah, eu não mencionei aqui, mas eu instalei também um package
+
+45
+00:03:08.740 --> 00:03:12.780
+Que nos permite validar de uma forma mais simples as nossas propriedades
+
+46
+00:03:12.780 --> 00:03:16.980
+Então nós queremos que a nossa rua, ela possua algum valor
+
+47
+00:03:16.980 --> 00:03:21.000
+Ela não pode ser nem nula e nem ser um espaço em branco
+
+48
+00:03:21.000 --> 00:03:26.300
+Então nós utilizamos aqui esse guard, essas guardas aqui, esses guards, para nós
+
+49
+00:03:26.300 --> 00:03:28.300
+garantirmos que esse valor não será
+
+50
+00:03:28.300 --> 00:03:30.140
+nem nulo e ele não será
+
+51
+00:03:30.140 --> 00:03:32.000
+também nem whitespace, ou seja,
+
+52
+00:03:32.080 --> 00:03:34.140
+um espaço em branco. Nós fazemos isso para a maioria
+
+53
+00:03:34.140 --> 00:03:36.560
+das propriedades
+
+54
+00:03:36.560 --> 00:03:38.060
+aqui do tipo string.
+
+55
+00:03:38.500 --> 00:03:40.260
+Nós utilizamos também o length
+
+56
+00:03:40.260 --> 00:03:42.300
+out of range para garantir que nós teremos
+
+57
+00:03:42.300 --> 00:03:43.920
+um estado com
+
+58
+00:03:43.920 --> 00:03:45.560
+duas letras somente,
+
+59
+00:03:45.640 --> 00:03:47.440
+ou seja, só a sigla do estado.
+
+60
+00:03:48.200 --> 00:03:53.080
+Fazemos também aqui uma validação do formato do CEP para garantir que o formato está correto
+
+61
+00:03:53.080 --> 00:03:58.360
+e também validamos que o número é diferente de negativo e diferente de zero.
+
+62
+00:03:58.840 --> 00:04:01.660
+Então, essas daqui são as validações.
+
+63
+00:04:02.420 --> 00:04:07.200
+Isso significa que nós nunca conseguiremos criar um endereço que seja inválido,
+
+64
+00:04:07.280 --> 00:04:09.100
+que esteja num formato inválido.
+
+65
+00:04:09.100 --> 00:04:12.860
+Então, eu não vou conseguir criar um endereço onde eu não informe a cidade,
+
+66
+00:04:13.380 --> 00:04:19.100
+porque o meu construtor não permite isso e eu não tenho nenhum outro construtor público aqui.
+
+67
+00:04:19.720 --> 00:04:21.340
+Então, certo, nós temos aqui endereço.
+
+68
+00:04:21.840 --> 00:04:25.600
+Essa lógica vai ser aplicada também, por exemplo, para customer.
+
+69
+00:04:26.060 --> 00:04:29.360
+Customer pode ser uma entidade, provavelmente ela é uma entidade,
+
+70
+00:04:29.860 --> 00:04:35.440
+nós temos aqui um ID que representa a identidade dessa entidade,
+
+71
+00:04:36.260 --> 00:04:38.560
+porém nós seguimos a mesma lógica.
+
+72
+00:04:38.560 --> 00:04:45.120
+Nós temos aqui a validação do ID e a validação do nome dentro do nosso construtor.
+
+73
+00:04:45.800 --> 00:04:50.400
+E as propriedades também são read-only, mas nós poderíamos aqui ter um private set sem nenhum problema.
+
+74
+00:04:50.760 --> 00:04:56.500
+Mas nesse caso eu resolvi deixar essa classe aqui também como sendo read-only.
+
+75
+00:04:56.920 --> 00:05:10.680
+Nós temos o nosso order item, onde nós temos o nome do nosso produto, a quantidade, o preço, e nós temos aqui uma propriedade que calcula o valor total desse item de pedido.
+
+76
+00:05:11.100 --> 00:05:15.800
+Nós fazemos novamente a validação do nome, da quantidade e do preço,
+
+77
+00:05:15.800 --> 00:05:21.660
+e essas três propriedades aqui, esses três atributos, eles são read-only também.
+
+78
+00:05:22.080 --> 00:05:29.120
+Nós temos um order status, que na verdade é um enum, então nós podemos ter aqui um pedido no status de criado,
+
+79
+00:05:29.220 --> 00:05:40.160
+confirmado, pago, enviado, entregue ou cancelado. E agora o mais importante é a nossa classe order. Aqui em order nós teremos o seguinte,
+
+80
+00:05:40.780 --> 00:05:45.240
+nós temos um id que depois será atribuído após nós salvarmos o banco de dados por exemplo
+
+81
+00:05:45.240 --> 00:05:47.280
+caso nós estivéssemos trabalhando
+
+82
+00:05:47.280 --> 00:05:49.420
+com um banco de dados relacional
+
+83
+00:05:49.420 --> 00:05:51.040
+que possui um campo
+
+84
+00:05:51.040 --> 00:05:53.280
+numérico
+
+85
+00:05:53.280 --> 00:05:55.240
+incremental, então nós iríamos setar
+
+86
+00:05:55.240 --> 00:05:57.180
+esse ID depois, nós temos
+
+87
+00:05:57.180 --> 00:05:59.600
+uma referência customer, temos uma referência
+
+88
+00:05:59.600 --> 00:06:01.340
+address, temos aqui
+
+89
+00:06:01.340 --> 00:06:03.400
+um amount que representa o total
+
+90
+00:06:03.400 --> 00:06:07.320
+do nosso pedido e observe que esse amount aqui não é read-only
+
+91
+00:06:07.320 --> 00:06:08.640
+Nós temos um private set
+
+92
+00:06:08.640 --> 00:06:12.980
+Porque nós atualizamos o amount dentro deste método aqui
+
+93
+00:06:12.980 --> 00:06:13.840
+Calculate amount
+
+94
+00:06:13.840 --> 00:06:17.300
+Então nós iteramos sobre todos os nossos itens
+
+95
+00:06:17.300 --> 00:06:20.980
+Somando o valor total e nós atribuímos aqui a amount
+
+96
+00:06:20.980 --> 00:06:23.260
+Nós teremos também o nosso status
+
+97
+00:06:23.260 --> 00:06:25.960
+E temos uma lista de items. E observe
+
+98
+00:06:25.960 --> 00:06:27.800
+que nós temos aqui um
+
+99
+00:06:27.800 --> 00:06:29.940
+encapsulamento legal também. Nenhuma dessas
+
+100
+00:06:29.940 --> 00:06:31.140
+propriedades, elas são,
+
+101
+00:06:31.920 --> 00:06:33.640
+elas podem ser alteradas
+
+102
+00:06:33.640 --> 00:06:35.960
+de forma pública. E nós
+
+103
+00:06:35.960 --> 00:06:38.000
+temos a nossa collection de items
+
+104
+00:06:38.000 --> 00:06:40.160
+que é um read-only collection.
+
+105
+00:06:40.400 --> 00:06:42.180
+Nós estamos expondo publicamente
+
+106
+00:06:42.180 --> 00:06:44.340
+somente uma read-only collection.
+
+107
+00:06:44.440 --> 00:06:51.160
+Ou seja, nós não podemos adicionar, nós não podemos remover itens desta collection, tá?
+
+108
+00:06:51.540 --> 00:07:08.160
+Porém, nós temos aqui de forma privada esse items e aí sim, aqui dentro nós podemos adicionar os itens e é isso que nós fazemos, por exemplo, quando nós adicionamos um item através do método addItem. Então, nós alteramos somente items e nós
+
+109
+00:07:08.160 --> 00:07:12.100
+expomos esse items como uma collection readOnly.
+
+110
+00:07:12.660 --> 00:07:15.860
+Agora, para nós criarmos um pedido, nós precisamos
+
+111
+00:07:15.860 --> 00:07:20.380
+evidentemente de um cliente válido, de um endereço válido
+
+112
+00:07:20.380 --> 00:07:24.160
+e de uma lista aqui de items. Observe que
+
+113
+00:07:24.160 --> 00:07:29.240
+o customer não pode ser nulo, o address, que é o endereço, não pode ser nulo também,
+
+114
+00:07:29.840 --> 00:07:36.280
+nós não podemos ter uma lista que seja nula ou vazia, então nós precisamos de uma lista que tenha pelo menos um item, tá?
+
+115
+00:07:36.300 --> 00:07:43.760
+Eu estou dizendo lista aqui, mas na verdade é uma interface de IEnumerable, considere isso como sendo uma Collection genérica, tá?
+
+116
+00:07:43.500 --> 00:07:44.560
+e enumerable, considere isso como sendo uma collection genérica.
+
+117
+00:07:49.160 --> 00:07:49.540
+Nós, então, após nós garantirmos que a item possui pelo menos o item,
+
+118
+00:07:52.520 --> 00:07:53.000
+nós adicionamos esses itens que nós recebemos aqui na nossa lista,
+
+119
+00:07:58.300 --> 00:07:58.660
+nós chamamos o método que calcula o amount, que calcula o valor total do pedido,
+
+120
+00:08:01.000 --> 00:08:01.360
+então nós temos aqui o status de criado.
+
+121
+00:08:09.880 --> 00:08:10.160
+Observe que nós não recebemos o status como parâmetro aqui no construtor, porque quando você cria um order, quando você cria um pedido,
+
+122
+00:08:20.140 --> 00:08:20.240
+automaticamente, de forma implícita, nós temos aqui que o status será sempre criado. Não faz sentido eu criar um pedido que esteja no status de cancelado,
+
+123
+00:08:31.480 --> 00:08:31.960
+pelo menos não aqui no nosso exemplo. Então, nós vamos considerar que a regra é essa. Sempre que uma instância de order for criada de forma pública, ou seja, nós estamos de fato criando o pedido,
+
+124
+00:08:36.720 --> 00:08:37.320
+nós então atribuímos aqui status como sendo created ou criado.
+
+125
+00:08:39.940 --> 00:08:40.060
+Nós temos também alguns métodos auxiliares.
+
+126
+00:08:42.860 --> 00:08:43.460
+Eu já mostrei para vocês o calculateAmount e o addItem.
+
+127
+00:08:51.880 --> 00:08:59.540
+Observe que nós temos algumas validações, por exemplo, o status não pode ser diferente de criado ou confirmado para nós adicionarmos o item. Então, eu estou considerando aqui que se o pedido está como criado ou está como confirmado, ainda assim nós podemos adicionar itens.
+
+128
+00:09:00.120 --> 00:09:03.720
+Além desses status, nós não podemos mais adicionar os itens.
+
+129
+00:09:03.720 --> 00:09:04.300
+Além desses status, aí não, aí nós não podemos mais adicionar os itens.
+
+130
+00:09:09.860 --> 00:09:10.180
+Nós temos aqui também alguns métodos, simplesmente para nós simularmos um workflow.
+
+131
+00:09:17.240 --> 00:09:17.340
+Então, nós temos aqui o confirm, para confirmar o pedido, o pedido deve estar no status de created para ser confirmado.
+
+132
+00:09:20.940 --> 00:09:21.380
+Se ele não estiver no status de criado, não faz sentido nós confirmarmos.
+
+133
+00:09:25.820 --> 00:09:34.100
+Nós temos aqui um método para pagamento, para indicar que aquele pedido foi pago e o status atual deve ser confirmado nós temos um método para envio o status ele ele deve
+
+134
+00:09:34.100 --> 00:09:41.240
+ser pago ele não pode ser nenhum outro status e nós temos um método aqui para entrega nesse caso
+
+135
+00:09:41.240 --> 00:09:45.320
+o status ele deve ser enviado Agora nós podemos cancelar um pedido.
+
+136
+00:09:46.040 --> 00:09:51.060
+E para cancelar, nós não podemos cancelar quando o pedido já foi entregue.
+
+137
+00:09:51.420 --> 00:09:52.660
+Não faz sentido nós cancelarmos.
+
+138
+00:09:52.700 --> 00:09:57.880
+Então qualquer status permite o cancelamento menos o status de entregue.
+
+139
+00:09:58.760 --> 00:09:59.680
+E essa daqui é a nossa classe.
+
+140
+00:09:59.700 --> 00:10:00.840
+É uma classe bem simples.
+
+141
+00:10:01.340 --> 00:10:04.840
+Coloquei aqui atributos que são mais comuns.
+
+142
+00:10:10.180 --> 00:10:11.180
+Porém é lógico que na vida real nós teríamos muito mais coisa aqui, muitos outros atributos.
+
+143
+00:10:28.740 --> 00:10:29.500
+Nós teríamos também algumas diferenças, por exemplo, caso a gente esteja aplicando de fato DDD, talvez nós não teríamos ter aqui o id do customer, que é a forma como nós relacionamos diferentes agregados,
+
+144
+00:10:32.540 --> 00:10:33.100
+utilizando as práticas, as boas práticas de DDD.
+
+145
+00:10:38.760 --> 00:10:39.060
+Address está correto, porque address aqui é um value object, então nós teríamos algumas diferenças,
+
+146
+00:10:40.720 --> 00:10:41.460
+mas eu acho que deu para entender a ideia.
+
+147
+00:10:46.240 --> 00:10:47.980
+Bom, esse daqui é o nosso projeto de domínio, então nós temos aqui todas as regras de negócio com as nossas entidades e objetos de valores.
+
+148
+00:10:48.360 --> 00:10:50.720
+Agora, nós temos o projeto de testes unitários.
+
+149
+00:10:50.820 --> 00:10:52.640
+Eu criei aqui um projeto de testes unitários
+
+150
+00:10:52.640 --> 00:10:55.920
+onde eu tenho uma pasta domain,
+
+151
+00:10:56.220 --> 00:10:59.880
+porque eu poderia ter também ali um projeto de application,
+
+152
+00:11:00.020 --> 00:11:01.360
+por exemplo, da camada de aplicação.
+
+153
+00:11:01.360 --> 00:11:04.080
+Então, eu colocaria os testes no mesmo projeto,
+
+154
+00:11:05.820 --> 00:11:06.420
+por por exemplo, da camada de aplicação, então eu colocaria os testes no mesmo projeto, porém em uma pasta de application.
+
+155
+00:11:09.560 --> 00:11:10.060
+Aqui dentro de domain, eu já criei duas classes, tá?
+
+156
+00:11:14.300 --> 00:11:14.780
+Eu criei a classe addressTest com alguns testes bem básicos mesmo.
+
+157
+00:11:19.880 --> 00:11:24.260
+Observe que eu tenho um teste aqui, que ele lança uma exceção quando nós estamos construindo, quando nós estamos instanciando um endereço e a rua é nu.
+
+158
+00:11:24.320 --> 00:11:24.940
+quando nós estamos instanciando um endereço, e a rua é NULL.
+
+159
+00:11:30.880 --> 00:11:31.260
+Observe aqui que o nome desse método já descreve o que nós estamos fazendo, o que nós estamos testando.
+
+160
+00:11:35.180 --> 00:11:35.300
+É um nome grande, porém, quando nós falamos de teste, não tem nenhum problema,
+
+161
+00:11:38.760 --> 00:11:43.660
+porque nós não vamos utilizar esse nome aqui, referenciar esse nome em algum outro lugar. Isso daqui é simplesmente para nós documentarmos, para nós identificarmos esse teste.
+
+162
+00:11:46.600 --> 00:11:47.000
+Então, aquele primeiro ponto que eu mostrei lá de testes MEL,
+
+163
+00:11:51.720 --> 00:11:53.680
+nós já estamos cobrindo aqui, nós já estamos mostrando uma alternativa bem interessante para nomear os testes.
+
+164
+00:11:53.720 --> 00:11:58.320
+É claro que existem alguns outros padrões, eu, por exemplo, já utilizei padrões
+
+165
+00:11:58.320 --> 00:12:03.020
+onde nós colocamos assim o nome do método que está sendo testado,
+
+166
+00:12:03.020 --> 00:12:05.260
+então, aqui nesse caso seria o constructor,
+
+167
+00:12:05.980 --> 00:12:10.440
+e aí eu colocaria a condição, when street is null,
+
+168
+00:12:11.580 --> 00:12:14.060
+aí eu colocaria aqui o resultado esperado, tá?
+
+169
+00:12:14.060 --> 00:12:17.140
+Então, throwsException.
+
+170
+00:12:17.760 --> 00:12:19.940
+Esse daqui também é um padrão que eu já utilizei bastante,
+
+171
+00:12:20.380 --> 00:12:22.700
+e aí vai depender do gosto do time, tá?
+
+172
+00:12:22.920 --> 00:12:26.160
+O time que vai decidir aqui qual padrão deve ser utilizado.
+
+173
+00:12:26.240 --> 00:12:30.180
+Porém, a ideia é que seja legível, a ideia é que a gente entenda tudo o que está acontecendo
+
+174
+00:12:30.180 --> 00:12:32.960
+somente lendo aqui o nome do teste.
+
+175
+00:12:33.640 --> 00:12:36.740
+Bom, nós precisamos então instanciar um address.
+
+176
+00:12:37.180 --> 00:12:40.940
+Nós queremos testar simplesmente a exceção quando a rua é nula,
+
+177
+00:12:41.440 --> 00:12:45.560
+mas nós precisamos de ter aqui um valor de cidade, de estado,
+
+178
+00:12:49.260 --> 00:12:49.380
+um valor válido de CEP, um valor válido de número,
+
+179
+00:12:52.740 --> 00:12:53.160
+porque caso contrário nós não vamos conseguir instanciar aqui a address,
+
+180
+00:12:56.040 --> 00:12:56.400
+ou então caso a gente coloque algum outro valor aqui inválido,
+
+181
+00:13:00.440 --> 00:13:00.600
+nós iríamos lançar uma exceção, mas talvez por alguma outra razão.
+
+182
+00:13:05.460 --> 00:13:08.120
+Então já é claro aqui, já é evidente que nós estamos poluindo o nosso método com informações desnecessárias para o nosso
+
+183
+00:13:08.120 --> 00:13:10.060
+teste, que não agregam aqui na
+
+184
+00:13:10.060 --> 00:13:12.020
+construção do nosso teste. E nós
+
+185
+00:13:12.020 --> 00:13:13.900
+estamos aqui também cheios de
+
+186
+00:13:13.900 --> 00:13:16.020
+magic numbers. Nós temos aqui o 1, 2, 3,
+
+187
+00:13:16.120 --> 00:13:17.760
+mas nós temos as outras informações também
+
+188
+00:13:17.760 --> 00:13:20.200
+que são valores literais que novamente
+
+189
+00:13:20.200 --> 00:13:22.000
+não nos auxiliam em nada aqui no
+
+190
+00:13:22.000 --> 00:13:27.000
+nosso teste, mas precisam estar aqui para nós conseguirmos instanciar um address.
+
+191
+00:13:27.540 --> 00:13:30.840
+Observe que eu tenho aqui um act, que na verdade representa uma função,
+
+192
+00:13:31.280 --> 00:13:35.620
+onde eu estou simplesmente instanciando o address com todas essas propriedades.
+
+193
+00:13:35.620 --> 00:13:39.760
+E o que eu verifico é que essa função, essa chamada,
+
+194
+00:13:39.920 --> 00:13:41.720
+ela deve lançar um argumento no exception.
+
+195
+00:13:42.340 --> 00:13:46.000
+Agora, eu preciso testar também o que acontece quando eu tento fazer a instanciação
+
+196
+00:13:46.000 --> 00:13:47.720
+com street empty.
+
+197
+00:13:48.160 --> 00:13:49.420
+Então, agora eu tenho que a rua
+
+198
+00:13:49.420 --> 00:13:52.180
+não é nula mais, porém
+
+199
+00:13:52.180 --> 00:13:54.000
+agora ela é um valor vazio. E nesse caso,
+
+200
+00:13:54.080 --> 00:13:56.240
+eu também quero uma exceção, porém agora é um argument
+
+201
+00:13:56.240 --> 00:13:58.220
+exception. Antes nós tínhamos argument
+
+202
+00:13:58.220 --> 00:14:00.060
+no exception, agora argument
+
+203
+00:14:00.060 --> 00:14:01.840
+exception. E novamente,
+
+204
+00:14:02.100 --> 00:14:04.080
+repetimos esses valores hardcode aqui.
+
+205
+00:14:19.980 --> 00:14:26.480
+Vamos lá, nós precisamos também testar quando a cidade é nula, então nós copiamos todos os valores aqui que nós havíamos criado anteriormente, colamos aqui e simplesmente alteramos aquilo que nós precisado um argumento no exception e fazemos a mesma coisa aqui quando cidade é vazia
+
+206
+00:14:26.480 --> 00:14:29.640
+agora nós precisamos testar todas as demais propriedades
+
+207
+00:14:29.640 --> 00:14:32.100
+porém eu já mostrei aqui para vocês
+
+208
+00:14:32.100 --> 00:14:34.500
+simplesmente testando essas condições bem simples
+
+209
+00:14:34.500 --> 00:14:37.740
+o quanto os nossos testes já estão burocráticos
+
+210
+00:14:37.740 --> 00:14:40.000
+o quanto nós já temos que criar várias coisas
+
+211
+00:14:40.000 --> 00:14:45.680
+para nós criarmos uma instância simples de address.
+
+212
+00:14:45.900 --> 00:14:49.180
+Agora, quando nós vamos aqui para order,
+
+213
+00:14:49.500 --> 00:14:51.820
+eu ainda não tenho nenhum teste aqui criado,
+
+214
+00:14:51.960 --> 00:14:53.820
+mas se nós formos criar aqui, por exemplo,
+
+215
+00:14:53.820 --> 00:14:55.400
+um public void,
+
+216
+00:14:56.820 --> 00:14:59.540
+throws an exception
+
+217
+00:14:59.540 --> 00:15:02.580
+when constructing
+
+218
+00:15:02.580 --> 00:15:08.820
+with customer null.
+
+219
+00:15:09.520 --> 00:15:13.260
+Ou seja, nós queremos garantir que quando nós instanciarmos um order
+
+220
+00:15:13.260 --> 00:15:16.640
+e nós não informarmos um customer, ou seja, customer é igual a nulo,
+
+221
+00:15:17.160 --> 00:15:19.580
+nós queremos que seja lançada uma exceção.
+
+222
+00:15:20.080 --> 00:15:26.380
+Porém, para que eu instancie um order, eu vou precisar de instanciar um endereço.
+
+223
+00:15:26.760 --> 00:15:31.220
+Ainda que eu não estou testando nada de endereço aqui, mas eu preciso instanciar um endereço.
+
+224
+00:15:31.300 --> 00:15:36.840
+Então, o que eu faço? Eu venho aqui, eu copio aquele que eu já fiz aqui, instancio um address.
+
+225
+00:15:37.900 --> 00:15:40.240
+Vamos ver aqui se o Copilot ajuda, beleza.
+
+226
+00:15:42.580 --> 00:15:48.920
+Ele já nos ajuda aqui também com o customer, mas eu vou colocar aqui Customer, Customer igual a Nulo, tá?
+
+227
+00:15:49.320 --> 00:15:51.220
+Então, esse valor aqui de Customer, ele é Nulo.
+
+228
+00:15:51.860 --> 00:15:57.640
+Eu precisaria também agora de um item de pedido, porque nós precisamos de ter pelo menos um item de pedido dentro do nosso pedido.
+
+229
+00:15:57.720 --> 00:16:00.540
+Então, eu teria que vir aqui e colocar um Item.
+
+230
+00:16:00.900 --> 00:16:04.720
+Então, vamos ter aqui um Order Item, beleza?
+
+231
+00:16:05.840 --> 00:16:07.940
+Onde eu preciso colocar agora um nome, então eu vou colocar
+
+232
+00:16:07.940 --> 00:16:10.140
+aqui item
+
+233
+00:16:10.140 --> 00:16:11.920
+name, o nome
+
+234
+00:16:11.920 --> 00:16:13.520
+do nosso item,
+
+235
+00:16:14.260 --> 00:16:15.880
+vou colocar aqui item
+
+236
+00:16:15.880 --> 00:16:18.100
+1, novamente, valores
+
+237
+00:16:18.100 --> 00:16:19.920
+literais aqui que não significam nada,
+
+238
+00:16:20.480 --> 00:16:21.840
+e eu preciso também de
+
+239
+00:16:21.840 --> 00:16:23.240
+uma quantidade, né,
+
+240
+00:16:23.760 --> 00:16:33.280
+deixa eu colocar aqui var quantity igual a 2 e var price igual a 10.
+
+241
+00:16:33.480 --> 00:16:36.280
+Já me sugere aqui, deixa eu só mudar para var aqui, beleza?
+
+242
+00:16:36.840 --> 00:16:38.440
+E agora eu posso utilizar esses valores.
+
+243
+00:16:38.620 --> 00:16:41.900
+Então, nós precisamos aqui passar primeiro o item name,
+
+244
+00:16:42.360 --> 00:16:45.580
+precisamos passar o quantity e precisamos passar o nosso price.
+
+245
+00:16:46.120 --> 00:16:48.020
+Perfeito, agora sim eu posso
+
+246
+00:16:48.020 --> 00:16:49.480
+tentar instanciar o meu
+
+247
+00:16:49.480 --> 00:16:52.140
+pedido, então
+
+248
+00:16:52.140 --> 00:16:54.100
+eu venho aqui, faço um act, ele já
+
+249
+00:16:54.100 --> 00:16:56.000
+me sugere aqui como seria esse act,
+
+250
+00:16:56.160 --> 00:16:58.200
+então nós passamos o customer, passamos
+
+251
+00:16:58.200 --> 00:16:59.920
+o address, mas aqui nós precisamos
+
+252
+00:16:59.920 --> 00:17:02.060
+passar uma lista, vou passar aqui somente
+
+253
+00:17:02.060 --> 00:17:02.820
+esse item.
+
+254
+00:17:04.020 --> 00:17:05.740
+Observe que novamente novamente, nós estamos
+
+255
+00:17:05.740 --> 00:17:07.600
+repetindo aqui todo o código
+
+256
+00:17:07.600 --> 00:17:09.740
+para instanciar o endereço, estamos
+
+257
+00:17:09.740 --> 00:17:12.040
+instanciando o order item
+
+258
+00:17:12.040 --> 00:17:13.960
+que não agregou em nada
+
+259
+00:17:13.960 --> 00:17:15.280
+aqui no nosso teste, tá?
+
+260
+00:17:15.700 --> 00:17:17.500
+Vamos colocar aqui o nosso assert
+
+261
+00:17:17.500 --> 00:17:20.120
+should throw argument
+
+262
+00:17:20.120 --> 00:17:22.020
+no exception. Vamos só
+
+263
+00:17:22.020 --> 00:17:24.060
+verificar se esses testes estão rodando, tá?
+
+264
+00:17:24.480 --> 00:17:26.700
+Então, deixa eu abrir aqui a minha janela de testes,
+
+265
+00:17:27.140 --> 00:17:28.300
+deixa eu executar tudo
+
+266
+00:17:28.300 --> 00:17:28.680
+aqui,
+
+267
+00:17:31.040 --> 00:17:32.240
+beleza, só que ele
+
+268
+00:17:32.240 --> 00:17:34.140
+não rodou aqui o meu teste do customer,
+
+269
+00:17:34.380 --> 00:17:35.840
+é porque eu não coloquei um fact,
+
+270
+00:17:36.240 --> 00:17:38.080
+esse fact indica que esse método
+
+271
+00:17:38.080 --> 00:17:40.320
+é um método de teste, agora sim,
+
+272
+00:17:40.460 --> 00:17:41.100
+vamos rodar,
+
+273
+00:17:43.560 --> 00:17:44.360
+aí ó,
+
+274
+00:17:44.360 --> 00:17:45.520
+nós já temos aqui um erro
+
+275
+00:17:45.520 --> 00:17:47.860
+que é que cidade, cidade
+
+276
+00:17:47.860 --> 00:17:49.900
+está vazia, porque eu esqueci de alterar,
+
+277
+00:17:49.980 --> 00:17:51.780
+então observe que copiar e colar
+
+278
+00:17:51.780 --> 00:17:53.860
+código é bem propenso a erro.
+
+279
+00:17:53.920 --> 00:17:55.380
+Então eu vou colocar aqui São Paulo
+
+280
+00:17:55.380 --> 00:17:57.440
+e vamos verificar se agora nós
+
+281
+00:17:57.440 --> 00:18:00.180
+teremos o nosso teste passando de forma adequada.
+
+282
+00:18:02.160 --> 00:18:03.660
+Agora sim, agora o nosso teste passou.
+
+283
+00:18:04.020 --> 00:18:05.400
+Mas eu acho que já ficou evidente
+
+284
+00:18:05.400 --> 00:18:07.600
+já que é muito trabalhoso testar as nossas
+
+285
+00:18:07.600 --> 00:18:09.620
+classes dessa forma e aí você pode
+
+286
+00:18:09.620 --> 00:18:11.160
+pensar, bom então
+
+287
+00:18:11.160 --> 00:18:13.460
+é bem simples, na verdade basta eu criar
+
+288
+00:18:13.460 --> 00:18:15.760
+um método que faz a instanciação
+
+289
+00:18:15.760 --> 00:18:17.640
+com esses valores default, então eu poderia
+
+290
+00:18:17.640 --> 00:18:19.340
+aqui na classe order test
+
+291
+00:18:19.340 --> 00:18:21.660
+na verdade o correto, a melhor
+
+292
+00:18:21.660 --> 00:18:23.740
+forma seria eu criar uma outra classe
+
+293
+00:18:23.740 --> 00:18:26.260
+porque eu poderia compartilhar essa classe
+
+294
+00:18:26.260 --> 00:18:28.260
+com essas outras
+
+295
+00:18:28.260 --> 00:18:30.340
+duas classes, mas para simplificar
+
+296
+00:18:30.340 --> 00:18:32.380
+eu poderia criar aqui por exemplo
+
+297
+00:18:32.380 --> 00:18:34.040
+um método que
+
+298
+00:18:34.040 --> 00:18:35.860
+cria um
+
+299
+00:18:35.860 --> 00:18:38.220
+address, e aí beleza
+
+300
+00:18:38.220 --> 00:18:39.920
+e aí eu vou colocar aqui
+
+301
+00:18:39.920 --> 00:18:42.320
+todos esses valores aqui dentro
+
+302
+00:18:42.320 --> 00:18:44.020
+e eu vou retornar o meu
+
+303
+00:18:44.020 --> 00:18:45.360
+novo address.
+
+304
+00:18:47.620 --> 00:18:49.960
+Ok, aqui para order, tudo bem, né?
+
+305
+00:18:50.060 --> 00:18:52.320
+Mas vamos supor que eu tenha o mesmo método
+
+306
+00:18:52.320 --> 00:18:54.360
+desse jeito aqui em address.
+
+307
+00:18:55.580 --> 00:18:58.040
+A questão é que eu preciso testar
+
+308
+00:18:58.040 --> 00:18:58.840
+quando
+
+309
+00:18:58.840 --> 00:19:01.980
+a rua ela for nula ou
+
+310
+00:19:01.980 --> 00:19:04.140
+for vazia. Então, para isso, eu posso
+
+311
+00:19:04.140 --> 00:19:07.120
+criar aqui um argumento street.
+
+312
+00:19:07.800 --> 00:19:09.740
+E aí, eu posso colocar um valor default.
+
+313
+00:19:10.280 --> 00:19:10.700
+Beleza.
+
+314
+00:19:10.780 --> 00:19:12.520
+Então, eu já resolvi aqui o meu problema.
+
+315
+00:19:12.520 --> 00:19:19.760
+Então, o usuário, se ele não quiser aqui sobrescrever a minha rua, a minha rua será o a1.
+
+316
+00:19:20.240 --> 00:19:26.180
+E já estará aqui no meu método, como parâmetro do meu método, como valor opcional.
+
+317
+00:19:26.800 --> 00:19:32.600
+Mas você já entendeu que eu vou precisar fazer isso para todas as minhas propriedades.
+
+318
+00:19:33.160 --> 00:19:37.660
+E aí o meu método já vai ficar uma bagunça, e isso fica ainda pior quando nós trabalhamos com workflow,
+
+319
+00:19:38.160 --> 00:19:41.640
+quando nós precisamos, por exemplo, gerenciar o status do nosso pedido,
+
+320
+00:19:41.640 --> 00:19:46.600
+já ficaria um método muito complexo muito complicado com muitos
+
+321
+00:19:46.600 --> 00:19:53.440
+parâmetros opcionais enfim não vale a pena vai ficar uma bagunça não vai ficar tão legível
+
+322
+00:19:53.440 --> 00:20:05.080
+porque aqui eu teria por exemplo a eu teria que e eu poderia chamar né que no meu act, em create address. Beleza?
+
+323
+00:20:06.420 --> 00:20:06.520
+Aqui eu não estou passando nada, tá?
+
+324
+00:20:10.640 --> 00:20:11.500
+Mas aqui o nosso teste é quando o rua for nula, quando for null.
+
+325
+00:20:11.940 --> 00:20:12.700
+Beleza.
+
+326
+00:20:14.960 --> 00:20:15.720
+Agora, alguém que lê isso daqui não vai entender nada.
+
+327
+00:20:17.660 --> 00:20:17.740
+O que eu estou testando aqui, de fato?
+
+328
+00:20:19.700 --> 00:20:20.120
+Create address, o que significa esse null?
+
+329
+00:20:25.260 --> 00:20:28.620
+Ele precisa entender aqui qual que é o argumento que este método espera para entender que, ah, sim, esse nulo aqui é para o valor da rua.
+
+330
+00:20:29.220 --> 00:20:34.680
+E aí, quando eu tiver outros argumentos, quando eu tiver aqui, por exemplo, um city, beleza?
+
+331
+00:20:35.720 --> 00:20:38.760
+Dessa forma, aqui eu posso manter esse nulo, tá?
+
+332
+00:20:38.760 --> 00:20:43.240
+Porém, quando eu estiver testando aqui city, eu teria que colocar algo do tipo
+
+333
+00:20:43.240 --> 00:20:49.840
+create address passando aqui Siri eu teria que colocar algo do tipo create address passando aqui a rua um é o
+
+334
+00:20:49.840 --> 00:20:55.600
+que eu já teria colocar algum valor tá rua um e passando aqui Siri tá vou deixar até essa variável
+
+335
+00:20:55.600 --> 00:21:00.680
+dessa forma então tá vendo que eu já tenho que colocar já ou minha informação que não faz o
+
+336
+00:21:00.680 --> 00:21:05.760
+menor sentido para o meu teste e quando eu estiver no meu último parâmetro, eu vou ter que colocar todas as informações novamente,
+
+337
+00:21:05.880 --> 00:21:06.800
+os valores hardcodes,
+
+338
+00:21:07.220 --> 00:21:09.480
+ou então, tem uma forma de simplificar isso,
+
+339
+00:21:09.680 --> 00:21:11.560
+não vou omitir isso,
+
+340
+00:21:11.600 --> 00:21:13.420
+eu poderia simplesmente colocar Siri aqui
+
+341
+00:21:13.420 --> 00:21:15.480
+e referenciar Siri dessa forma,
+
+342
+00:21:15.840 --> 00:21:17.660
+já fica um pouquinho mais legível,
+
+343
+00:21:17.780 --> 00:21:19.320
+mas ainda assim eu não resolvo o problema
+
+344
+00:21:19.320 --> 00:21:24.500
+da complexidade do meu método createAddress.
+
+345
+00:21:26.220 --> 00:21:28.180
+Isso vai ficando cada vez mais complexo para objetos mais
+
+346
+00:21:28.180 --> 00:21:30.100
+complexos, para classes mais complexas.
+
+347
+00:21:30.660 --> 00:21:32.240
+Então, acho que ficou bem claro já
+
+348
+00:21:32.240 --> 00:21:34.020
+a motivação de nós pensarmos
+
+349
+00:21:34.020 --> 00:21:36.280
+de uma forma melhor de instanciar esses objetos.
+
+350
+00:21:36.820 --> 00:21:38.080
+Agora, nós entendemos isso
+
+351
+00:21:38.080 --> 00:21:40.220
+na prática. A partir da próxima aula,
+
+352
+00:21:40.300 --> 00:21:42.020
+nós vamos refatorar aqui os nossos
+
+353
+00:21:42.020 --> 00:21:44.280
+testes para que a gente tenha
+
+354
+00:21:44.280 --> 00:21:46.080
+uma legibilidade melhor e para que a gente tenha uma legibilidade melhor
+
+355
+00:21:46.080 --> 00:21:48.020
+e para que a gente consiga dar manutenção
+
+356
+00:21:48.020 --> 00:21:49.840
+de uma forma mais agradável
+
+357
+00:21:49.840 --> 00:21:52.200
+aqui na nossa aplicação. Vejo você lá!
+

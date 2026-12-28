@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Depois de termos implementado o cenário com o expiration,
+
+2
+00:00:04.640 --> 00:00:07.720
+que a mensagem volta para a fila principal,
+
+3
+00:00:07.900 --> 00:00:10.340
+depois de ter ido para a dead letter,
+
+4
+00:00:11.180 --> 00:00:11.640
+nós podemos...
+
+5
+00:00:12.240 --> 00:00:13.340
+Na verdade, nós podemos não.
+
+6
+00:00:13.420 --> 00:00:16.920
+Nós estamos caindo aqui no ciclo infinito,
+
+7
+00:00:17.040 --> 00:00:17.980
+que é algo muito comum,
+
+8
+00:00:18.780 --> 00:00:22.400
+que a mensagem nunca tem um fim.
+
+9
+00:00:22.580 --> 00:00:23.920
+Porque se ela está com algum erro ali,
+
+10
+00:00:24.580 --> 00:00:28.120
+e pode ser um erro reprocessável, mas alguma coisa da minha aplicação
+
+11
+00:00:28.120 --> 00:00:31.880
+que eu tenho que resolver, ela fica dando voltas
+
+12
+00:00:31.880 --> 00:00:35.920
+diminuindo o throughput de processamento, porque eu posso imaginar
+
+13
+00:00:35.920 --> 00:00:39.740
+que é uma mensagem só, mas podem ser várias, quando você está lidando com
+
+14
+00:00:39.740 --> 00:00:43.380
+milhares de mensagens, nós podemos ter milhares de mensagens
+
+15
+00:00:43.380 --> 00:00:47.900
+sendo descartadas, vindo aqui para retry e voltando de novo.
+
+16
+00:00:48.140 --> 00:00:51.700
+Então nós temos que ter um limite, temos que ter uma estratégia
+
+17
+00:00:51.700 --> 00:00:55.580
+para colocar uma limitação
+
+18
+00:00:55.580 --> 00:00:58.340
+em que a partir daí ela vai para a mensagem
+
+19
+00:00:58.340 --> 00:01:03.500
+de auditoria de falhas. Nós já conversamos isso aqui,
+
+20
+00:01:03.660 --> 00:01:07.800
+existem muitas formas de fazer essas estratégias de retry.
+
+21
+00:01:07.800 --> 00:01:14.240
+Se eu quero algo mais complexo, a gente acaba indo para aquele cenário de várias filas.
+
+22
+00:01:14.240 --> 00:01:23.880
+Quanto mais filas tivermos para poder fazer retry, eu tenho uma vazão muito maior, mas é muito mais
+
+23
+00:01:23.880 --> 00:01:28.820
+complexo também. Depois, com as mudanças que vão acontecendo, de fazer alguma configuração
+
+24
+00:01:28.820 --> 00:01:35.360
+errada, é de até se perder mensagem, perder mensagens nas filas.
+
+25
+00:01:35.360 --> 00:01:41.120
+Então vamos fazer aqui o nosso retry. Vamos supor que depois de três
+
+26
+00:01:41.120 --> 00:01:47.540
+retentativas, aí o consumidor vai acabar mandando a mensagem aqui para o fail queuing.
+
+27
+00:01:48.460 --> 00:01:54.080
+Nós já vimos isso aqui nas aulas, que quando ela está passando aqui na retry queueing,
+
+28
+00:01:54.080 --> 00:01:59.080
+que está se comportando como a deadlier queuing, a mensagem...
+
+29
+00:02:00.560 --> 00:02:02.120
+Na verdade a fila está vazia.
+
+30
+00:02:05.120 --> 00:02:07.120
+Na verdade a fila está vazia, dá para poder pegar,
+
+31
+00:02:11.980 --> 00:02:12.560
+como é que ela fica pulando aqui de galho em galho, mas consegui pegar essa aqui.
+
+32
+00:02:17.160 --> 00:02:18.320
+Ela já passou 12 vezes pela dead letter.
+
+33
+00:02:27.720 --> 00:02:32.040
+Então tem aqui na parte de properties, tem headers, que são aqueles headers que nós já vimos. Então tem esse xdef, que em relação ao conceito de deadlier, tem o count, que é o número de cada vez
+
+34
+00:02:32.040 --> 00:02:34.520
+que ela passa aqui,
+
+35
+00:02:37.680 --> 00:02:40.360
+conta-se mais um. Então essa informação
+
+36
+00:02:40.360 --> 00:02:43.940
+é acessível na mensagem como um todo, não interessa se a mensagem
+
+37
+00:02:43.940 --> 00:02:48.280
+está aqui no retry queue ou se está aqui na fila principal.
+
+38
+00:02:49.660 --> 00:02:53.300
+Então, o que nós vamos fazer no nosso exemplo aqui?
+
+39
+00:02:54.900 --> 00:03:06.440
+Primeiro, se a mensagem é inválida de qualquer forma, nós já vimos aqui que é na publica, seja na fila de falha direto. Se aconteceu um erro, a gente tentou processar a mensagem,
+
+40
+00:03:06.440 --> 00:03:09.280
+ela veio com conteúdo, mas não deu certo,
+
+41
+00:03:09.280 --> 00:03:11.820
+e um erro não é processável também,
+
+42
+00:03:11.820 --> 00:03:15.180
+então, publicar na fila de falha.
+
+43
+00:03:15.180 --> 00:03:17.120
+Isso já está presente aqui também.
+
+44
+00:03:18.280 --> 00:03:20.280
+Mas passou disso,
+
+45
+00:03:21.180 --> 00:03:24.660
+então, eu quero avaliar agora
+
+46
+00:03:24.660 --> 00:03:29.400
+se eu já tentei o número de vezes máximas determinadas
+
+47
+00:03:29.400 --> 00:03:33.000
+para poder mandar para a fila de falha também.
+
+48
+00:03:33.860 --> 00:03:40.260
+Então vamos colocar assim que o max retries é 3, pode ser qualquer número,
+
+49
+00:03:40.480 --> 00:03:46.060
+um número totalmente aleatório. Então, nós conseguimos pegar aquele xdef
+
+50
+00:03:46.060 --> 00:03:50.500
+pegando message properties
+
+51
+00:03:50.500 --> 00:03:54.480
+ponto headers. Agora, o que eu tenho que me ligar
+
+52
+00:03:54.480 --> 00:03:58.640
+aqui é esse headers aqui pode ser undefined, o bom de TypeScript
+
+53
+00:03:58.640 --> 00:04:00.580
+é que ele me dá, ele tem
+
+54
+00:04:00.580 --> 00:04:07.840
+esse message property headers ou undefined.
+
+55
+00:04:08.480 --> 00:04:13.860
+E aí eu tenho aqui os headers, posso ter outros headers e tenho aqui o xdef.
+
+56
+00:04:14.340 --> 00:04:24.980
+Então aqui eu vou colocar um optional chain com ponto xdef ou array,
+
+57
+00:04:24.980 --> 00:04:34.440
+porque o xdef é um array. Nós podemos ver aqui na tipagem, isso tem que tomar muito cuidado.
+
+58
+00:04:34.440 --> 00:04:50.040
+Está vendo? Eu posso ter vários dele. Então eu tento pegar headers, tento pegar ele aqui também, se caso for undefined, é um array vazio, de qualquer forma a gente vai ter um array aqui.
+
+59
+00:04:50.040 --> 00:05:09.200
+Aí eu quero pegar o retry count, que vai ser o xdef na posição 0, count ou zero.
+
+60
+00:05:10.020 --> 00:05:16.140
+Aqui também eu estou colocando optional chain, porque essa posição zero, se eu peguei aqui
+
+61
+00:05:16.140 --> 00:05:20.420
+um array vazio, eu não tenho posição zero.
+
+62
+00:05:21.060 --> 00:05:25.460
+Então ele me protege de causar um erro, de eu estar acessando alguma coisa de undefined.
+
+63
+00:05:27.240 --> 00:05:34.420
+E aí coloco o ponto count, que é um número já. Ele já traz para mim um número ou vai ser zero.
+
+64
+00:05:34.980 --> 00:05:45.700
+Então se o retry count for menor que o número de retentativas, beleza, ainda estou dentro. Então, o que eu vou fazer?
+
+65
+00:05:47.540 --> 00:05:50.140
+Um NEC com RequeueFalse,
+
+66
+00:05:51.240 --> 00:05:56.200
+que é essa terceira propriedade aqui, que é igual a RejectFalse.
+
+67
+00:05:56.260 --> 00:06:00.460
+Aí é questão justamente de como você quer simbolizar
+
+68
+00:06:00.460 --> 00:06:10.380
+o enviar para o DeadLayer. Você quer usá-la para o Reject para o dead layer. Você quer usar o reject ou o neck? Eu considero que o neck
+
+69
+00:06:10.380 --> 00:06:28.020
+é conceitualmente melhor. Aí eu posso colocar um console.log depois, que seria retry count. E caso eu excedir o máximo,
+
+70
+00:06:30.300 --> 00:06:31.880
+aí vem o cenário aqui de cima.
+
+71
+00:06:34.280 --> 00:06:38.260
+Eu vou determinar a mensagem e enviar para a fila de falha.
+
+72
+00:06:38.920 --> 00:06:41.080
+Então, crio aqui a minha nova mensagem
+
+73
+00:06:41.080 --> 00:06:44.400
+e o erro recebido aqui pelo JavaScript
+
+74
+00:06:44.400 --> 00:07:06.600
+pode ser qualquer coisa, mas eu estou escapando aqui com o TypeScript porque eu estou considerando que ele sempre vai vir um message, daí eu vou poder ficar fazendo verificações aqui, enfim, isso seria outra sear, mas aí eu coloco então o erro que aconteceu, o payload da mensagem para eu continuar tendo acesso aos dados dela,
+
+75
+00:07:06.940 --> 00:07:11.200
+e publico na fila de falha, e aqui eu tenho que fazer o ACK,
+
+76
+00:07:11.880 --> 00:07:21.740
+porque já excedeu, eu não posso fazer REJECT e nem NEC com RQ e FALSE,
+
+77
+00:07:21.740 --> 00:07:26.080
+senão ela volta pra dead letter
+
+78
+00:07:26.080 --> 00:07:27.980
+então pronto
+
+79
+00:07:27.980 --> 00:07:30.800
+agora vamos fazer aqui
+
+80
+00:07:36.420 --> 00:07:37.540
+a execução
+
+81
+00:07:37.540 --> 00:07:40.260
+e como ela já tinha 12 tentativas
+
+82
+00:07:40.260 --> 00:07:44.400
+ela já foi direto pra fila
+
+83
+00:07:44.400 --> 00:07:45.140
+de falha.
+
+84
+00:07:45.260 --> 00:07:49.400
+Então agora nós vamos ter aqui mais uma mensagem, duas mensagens.
+
+85
+00:07:49.520 --> 00:07:55.200
+Vamos chegar aqui na Exchange e fazer a publicação mais uma vez usando o order.
+
+86
+00:07:56.020 --> 00:07:58.000
+E aqui eu coloco 6.
+
+87
+00:07:59.520 --> 00:08:05.560
+Vai dar para a gente poder ver porque o retry vai subindo. Ele vai demorar 5 segundos para voltar para a fil poder ver, porque o retry vai subindo,
+
+88
+00:08:06.020 --> 00:08:08.800
+ele vai demorar 5 segundos para voltar para a fila original.
+
+89
+00:08:08.800 --> 00:08:12.800
+Então retry 0, 1, 2...
+
+90
+00:08:15.400 --> 00:08:18.200
+São as três tentativas.
+
+91
+00:08:30.380 --> 00:08:30.460
+E aí nós vamos conseguir ver a mensagem aqui na fila de falha.
+
+92
+00:08:33.560 --> 00:08:34.900
+Vamos pegar a última mensagem publicada.
+
+93
+00:08:37.460 --> 00:08:38.460
+Na verdade tem quantas mensagens aqui? São três, né?
+
+94
+00:08:47.000 --> 00:08:49.660
+Vou pegar as três mensagens disponíveis. As últimas duas.
+
+95
+00:08:49.660 --> 00:08:52.300
+Colocou-se o erro ali, que é o erro que eu
+
+96
+00:08:52.300 --> 00:08:54.000
+declarei aqui no
+
+97
+00:08:54.000 --> 00:08:56.360
+tipo do JavaScript,
+
+98
+00:08:56.360 --> 00:09:03.500
+Processing failed.
+
+99
+00:09:03.500 --> 00:09:10.120
+Aqui nós temos a nossa trava, então não tem mais esse ciclo infinito.
+
+100
+00:09:10.320 --> 00:09:12.920
+Então, que interessante essa questão.
+
+101
+00:09:13.180 --> 00:09:20.900
+Então, para poder fechar essa parte, a gente viu que é apenas um conceito, um recurso do ReptMQ,
+
+102
+00:09:20.900 --> 00:09:28.980
+que na verdade ele só está mudando o comportamento quando a mensagem é descartada,
+
+103
+00:09:29.040 --> 00:09:40.940
+nós vimos motivos pelo qual ela é descartada, e aí ela vai sendo roteada pelas filas e pode fazer todo o arco que você necessitar.
+
+104
+00:09:40.940 --> 00:09:45.460
+O que a gente tem que tirar de lição é que quanto mais
+
+105
+00:09:45.460 --> 00:09:49.760
+throughput você quiser, mais você vai ter que liberar sua fila.
+
+106
+00:09:49.760 --> 00:09:57.580
+Então, em cenários muito complexos de grandes empresas,
+
+107
+00:09:57.580 --> 00:10:05.720
+nós vamos ter esse cenário progressivo aqui. Eu posso colocar cada
+
+108
+00:10:05.720 --> 00:10:06.600
+dead letter
+
+109
+00:10:06.600 --> 00:10:10.100
+com um tempo maior, de acordo com
+
+110
+00:10:10.100 --> 00:10:11.780
+o meu contexto,
+
+111
+00:10:12.220 --> 00:10:14.040
+e aqui quando ela vai processar de 30 em 30
+
+112
+00:10:14.040 --> 00:10:15.540
+segundos, 10 em 10 minutos,
+
+113
+00:10:15.680 --> 00:10:16.400
+em uma hora,
+
+114
+00:10:17.680 --> 00:10:20.160
+de 5 em 5 horas, nós podemos delimitar
+
+115
+00:10:20.160 --> 00:10:21.700
+para cada um deles,
+
+116
+00:10:21.700 --> 00:10:23.420
+pode ter um número também, mas pode ter
+
+117
+00:10:23.420 --> 00:10:24.980
+5 retentativas
+
+118
+00:10:24.980 --> 00:10:28.860
+dentro ainda desse cenário
+
+119
+00:10:28.860 --> 00:10:33.120
+ou para cada fila também
+
+120
+00:10:33.120 --> 00:10:37.380
+nós podemos fazer 5 retentativas sem tempo
+
+121
+00:10:37.380 --> 00:10:40.420
+enfim, dá para fazer todo o arco, mas se você tem
+
+122
+00:10:40.420 --> 00:10:44.020
+esse cenário aqui
+
+123
+00:10:44.020 --> 00:10:50.900
+você aumentou em muito o throughput, porque a sua fila
+
+124
+00:10:50.900 --> 00:10:53.620
+que fica muito liberada.
+
+125
+00:10:53.620 --> 00:10:59.020
+Então, quem vai ficar...
+
+126
+00:10:59.020 --> 00:11:04.240
+Quando eu tenho essa dead letter, como está aqui, uma vai passando para a outra, que vai
+
+127
+00:11:04.240 --> 00:11:05.900
+acontecer justamente isso aqui.
+
+128
+00:11:08.460 --> 00:11:16.080
+E aí depois desse quarto iria para a fila de falha.
+
+129
+00:11:16.540 --> 00:11:25.780
+Já nesse cenário aqui, nós não vamos mandar de volta a mensagem para a fila principal.
+
+130
+00:11:27.080 --> 00:11:30.900
+Nós vamos ter consumidores plugados nessas filas aqui.
+
+131
+00:11:32.000 --> 00:11:37.640
+Porque aqui eu vou ter uma DLX configurada
+
+132
+00:11:37.640 --> 00:11:57.460
+para poder publicar na fila de cá, porque a dlx não tem como falar assim, olha, vai ali para dlx queue 2 e vai para queue.
+
+133
+00:11:57.460 --> 00:12:03.580
+Claro que dá para usar exchange para isso, mas eu vou querer mandar essa mensagem para essa fila e não para a fila principal,
+
+134
+00:12:04.620 --> 00:12:08.960
+justamente para não dar vazão para essa fila aqui.
+
+135
+00:12:11.440 --> 00:12:13.800
+Então deixa ela sempre liberada.
+
+136
+00:12:13.880 --> 00:12:19.300
+Então a configuração é ligando uma com a outra e tendo os consumidores plugados,
+
+137
+00:12:19.300 --> 00:12:25.740
+vai negando, vai indo para a próxima, aí no final das contas vai para a fila de falha.
+

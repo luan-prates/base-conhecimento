@@ -1,0 +1,95 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Docker na prática"
+modulo: "Imagens personalizadas com Dockerfile"
+aula: 12
+titulo: "Imagines base e filhas com ONBUILD"
+duracao: "13:54"
+status: transcrita
+conteudo_id: 14629
+video_id: "df8d7410-60fe-49fc-8bf6-7205861c86d4"
+temas: []
+---
+
+# Imagines base e filhas com ONBUILD
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Docker na prática](../f402-docker-na-pratica.md) › [Imagens personalizadas com Dockerfile](f402-m06-imagens-personalizadas-com-dockerfile.md)
+
+← [Labels na prática](../m06-imagens-personalizadas-com-dockerfile/f402-m06-a11-labels-na-pratica.md) · [Resumo do capítulo](../m06-imagens-personalizadas-com-dockerfile/f402-m06-a13-resumo-do-capitulo.md) →
+
+## Transcrição revisada pela plataforma
+
+Acredito que esse recurso é muito utilizado quando você tem imagens base, principalmente na sua empresa. Vou dar um exemplo. Essa imagem aqui do Golang é uma imagem base, porque tudo que a gente está fazendo daqui para baixo é feito por conta dessa imagem. Isso é importante, é uma imagem base. Mas essa imagem já tem arquivos fixos, já está totalmente mutável, e qualquer coisa que você vá fazer, você tem que simplesmente colocar as coisas embaixo das operações que ela executa, os passos a passos que foram feitos. Mas e se eu tivesse uma imagem base, que tem tudo que eu preciso nela, mas ainda assim ela vai executar alguns comandos no build dela de forma automática? Vou dar um exemplo.
+
+Eu vou voltar na minha aplicação Node, porque eu acredito que vai ficar mais fácil mostrar isso com Node. Aqui, na nossa aplicação com Node, temos diversos passos que realizamos. Ela atualiza a aplicação, tem variável de ambiente, tem o workdir, tem bastante coisa. Mas essas ações, por exemplo, que fazemos quando damos o build nessa imagem, ela vai realizar essas ações. Se por algum motivo eu for usar essa imagem como base, vou ter que fazer da minha máquina copiar tudo de novo. O que posso fazer aqui? Vou duplicar esse Dockerfile para não perder a referência do Dockerfile antigo. Vou chamar esse Dockerfile normal e esse Dockerfile como base. Vou chamar assim: Dockerfile normal e Dockerfile.base para a gente. O que esse .base vai fazer nessa história? Removo tudo: tiro o health check, tiro o expose, tento deixar esse arquivo o menor possível, tiro o apt-get, tiro a porta, a variável de ambiente, tiro tudo isso para não atrapalhar. O grande ponto aqui é que essas três linhas fazem uma diferença bem grande, porque quando rodamos essa imagem, damos o build nessa imagem, teremos essas cópias.
+
+Agora, e se essa nossa imagem for uma imagem base para a gente? Ou seja, podemos usar essa imagem no nosso próprio front, mas, na hora que isso acontecer, quero que ela reexecute esses comandos na minha máquina, com o meu novo Dockerfile. Para não ser confuso, eu vou mostrar isso de forma mais simples. Ao invés de trabalhar apenas com essa imagem, quero ter uma segunda parte de uma determinada imagem. Vou fazer o seguinte: gerar o build normal dessa imagem, chamada Dockerfile base. Vou dar um comando:
+
+*docker build -t wesleywilliams/docker-node-base:latest -f dockerfile.base* .
+
+Como o nome do meu arquivo do Dockerfile mudou, é preciso explicitar o nome do arquivo, que é “-f dockerfile.base”, que está na mesma pasta; não estou na pasta do Go. Copio esse arquivo para não dar problema. Saio e entro na pasta do Node, My Node App. Copio o arquivo Base e dou enter. Lembre-se, o “-f” é importante quando o seu Dockerfile não se chama Dockerfile, quando ele tem um nome diferente.
+
+Então, eu vou dar um Enter aqui e ele vai fazer o build dessa imagem aqui para a gente. Então, está gerando aqui. A gente vai esperar alguns segundos. Ou minutos, sei lá… vamos aguardando. Agora ele vai começar a rodar o npm, vai fazer tudo aquilo que a gente já está acostumado que ele faça. Então run, npm install, exportando, e pronto, temos a nossa imagem como base.
+
+Agora, o que eu quero fazer? Vou criar aqui dentro… vou criar um outro Dockerfile ainda. Então, vou chamar esse arquivo de “Dockerfile.child” para dizer que é filha da imagem base, só para você saber. E, aqui dentro, o FROM que eu colocar aqui vai ser basicamente o FROM dessa nossa imagem base. Aqui.
+
+O que vai acontecer agora? Eu vou mudar meu index.js, e o “on” aqui vou colocar com maiúsculo. Você concorda que essa imagem base já copiou os dados do Node.js, já fez o package.json e tudo mais. Então, o que eu vou fazer agora? Não vou fazer absolutamente nada; vou só usar essa imagem como base.
+
+Agora vou gerar, vou fazer o build usando nossa imagem filha. Então, vou dar um docker build, usar o arquivo child e mudar a tag só pra gente saber que a imagem é a child; dou um enter, ele faz o build da imagem e, ok, está tudo funcionando. Maravilha, gerei a imagem filha. Se eu for em Docker Images, você vai ver que tem a imagem filha, “Node Base:child”.
+
+Então, vamos executar esse container. Vou dar um docker run – run – rm, colocar o nome da imagem e dizer que a tag é a filha. Vou executar. E olha só, o “ running on” está minúsculo. Isso significa que, quando eu não coloquei nada aqui, ele não recopiou meu Dockerfile, meu Node; ele não fez nada, porque está usando tudo que já estava empacotado aqui. Faz sentido? Ele copiou e está imutável. Por isso que, ao rodar essa imagem baseada nessa, ele basicamente pegou tudo do cache.
+
+Obviamente, posso fazer outros comandos aqui. Poderia, por exemplo, copiar esse comando aqui embaixo e colocar para funcionar novamente pegando meus arquivos do Node. Então, deixa eu colocar aqui. Vou dar um build novamente. Agora sim, ele está rodando, fez o npm install e tudo mais. Vamos rodar novamente a aplicação: docker run. E agora sim aparece o “ON”. Por que apareceu? Porque usei a imagem base e, depois, rodei o npm install. Por isso que funcionou. Se eu tirar esse comando daqui, isso não acontece mais. Vou tirar esse comando, build de novo, rodar novamente, e volta como estava.
+
+Agora, a minha questão é: como faço para que a imagem base execute esses comandos aqui, sem eu precisar duplicá-los? Acho que esse é o grande desafio, porque pode acontecer de você ter uma imagem base, mas algumas coisas já quer que ela faça no momento do build da imagem filha.
+
+Nesse caso, podemos fazer algo bem inteligente, que é colocar o ONBUILD. Se você colocar o ONBUILD na frente, o comando do ONBUILD vai ser executado também na imagem filha. Essa é a grande sacada.
+
+Então, vamos fazer o build da imagem base de novo. Vou colocar aqui “.base”. Dou o build da imagem base de novo, usando “.base”, e agora a minha “.base” tem o ONBUILD. No meu Dockerfile child, o que eu vou fazer? Só para garantir, vou deixar o “on” minúsculo e rodar o build novamente da base para não deixar dúvidas. Então, vou rodar novamente esse comando e a imagem base já está feita; agora, vou mudar o “ON” para maiúsculo e, na minha child, não vou repetir esse comando.
+
+Por que não vou repetir esses comandos? Porque a imagem base está configurada para que, quando existir uma imagem filha, esses comandos sejam executados também na filha. É isso que ela faz. Então, vou colocar aqui “.child” para fazer o build novamente. Dou um enter e perceba que ele está rodando novamente o npm install.
+
+Agora, vou dar um docker run na minha imagem child e pressionar enter. Perceba que o “ON” está maiúsculo. Mas, se eu olhar a imagem child, o que está acontecendo? Não tem mais nada. Posso fazer o build dela de novo; dou o build com a imagem child novamente e rodo o container usando a imagem child. Perceba que o “ON” está maiúsculo, porque o ONBUILD fez com que esses comandos fossem reexecutados na imagem filha.
+
+Essa é a grande pegadinha e é aí que está a grande diferença. A coisa mais comum no mundo, numa empresa, quando se trabalha com Docker, é criar algumas imagens base bem seguras e, depois, com essa imagem base, criar as imagens normais da aplicação, usando a base como fundamento. Toda vez que você quiser atualizar a segurança ou fazer alguma mudança, não fica mexendo na imagem filha; você mexe na imagem pai, que é a principal, mas muitas vezes os comandos dela precisam ser reexecutados na filha, e quando isso acontece, você coloca o ONBUILD na frente.
+
+Acho que fechamos com chave de ouro sobre imagens. O vídeo abordou várias coisas, mas deu para cobrir pontos bem interessantes e importantes que vão ajudar muito no seu dia a dia. Um grande abraço e até mais!
+
+## Transcrição
+
+**[00:00]** Bom, pessoal, acredito que esse recurso é muito utilizado quando você tem imagens base, principalmente na sua empresa. Vou dar um exemplo. Vocês concordam comigo que essa imagem aqui do Golang, ela é uma imagem base, porque tudo que a gente está fazendo daqui para baixo, a gente faz por conta dessa imagem aqui. Então, isso aí é importante, é uma imagem base. Mas essa imagem, ela já tem arquivos fixos, ela já está totalmente mutável, e qualquer coisa que você vá fazer, você tem que simplesmente colocar as coisas embaixo das operações que ela executa, tá? Os passos a passos que elas fizeram. Mas e se eu tivesse uma imagem base, que tem tudo que eu preciso nela, mas ainda assim ela vai executar alguns comandos no build dela de forma automática pra gente?
+
+**[01:04]** Eu vou dar um exemplo aqui para vocês, tá? Vamos lá. Eu vou voltar na minha aplicação Node, porque eu acho que vai ficar mais fácil eu mostrar isso com Node, tá? Então, vamos lá. Aqui, na nossa aplicação com Node, a gente tem diversos passos que nós realizamos aqui. Concordam comigo? Então, ele atualiza a aplicação, tem variável de ambiente, a gente tem o workdir, a gente tem bastante coisa. Mas, essas ações aqui, por exemplo, que a gente faz, quando a gente der o build nessa imagem, ela vai realizar essas ações. Mas, se por algum motivo eu for usar essa imagem como base, eu vou ter que fazer da minha máquina copiar a parada tudo de novo.
+
+**[01:51]** Então, o que eu posso fazer aqui? Eu vou até duplicar esse Dockerfile para a gente não perder a referência do Dockerfile antigo. Então, eu vou chamar esse Dockerfile normal e eu vou chamar esse Dockerfile como base. Então, eu vou colocar assim, Dockerfile normal, e eu vou chamar esse Dockerfile como base, né? Então, eu vou colocar assim, Dockerfile.base aqui para a gente. O que esse .base vai fazer nessa história? Você concorda comigo, né? Deixa eu tirar todas essas paradas aqui, vou tirar health check, vou tirar expose, vou tentar deixar esse cara o menor possível aqui para mim. Vou tirar o apt-get, vou tirar a porta, variável de ambiente, vou tirar tudo isso para não atrapalhar. O grande ponto aqui desse cara é que essas três linhas fazem uma diferença bem grande.
+
+**[02:37]** Por quê? Porque quando a gente roda essa imagem, a gente dá o build nessa imagem, a gente vai ter essas cópias. Então, até aí, beleza. Agora, e se essa nossa imagem ela for uma imagem base pra gente? Ou seja, a gente pode usar essa imagem no nosso próprio front, mas na hora que isso acontecer, eu quero que ela reexecute esses caras pra mim na minha máquina, com o meu novo Dockerfile. Está confuso? Eu vou mostrar isso aqui para vocês mais simples. Olha só que interessante. Ao invés de eu trabalhar apenas com essa imagem, eu quero ter uma segunda parte de uma determinada imagem. Então, eu vou fazer o seguinte.
+
+**[03:23]** Eu vou gerar o build normal dessa nossa imagem, chamada docker file vai ser o base, então eu vou fazer o seguinte, eu vou dar um docker build menos t wesley williams barra docker eu vou chamar docker node base latest, tá? Então olha só o que eu tô fazendo, e como o nome do meu arquivo do docker file mudou, tá? Eu tenho que explicitar o nome do meu arquivo, até é importante você saber isso, é "-f dockerfile.base", que é o meu arquivo, e ele está na mesma pasta, e ele não está, eu estou na pasta do Go. Deixa eu copiar esse cara aqui, só para não dar ruim.
+
+**[04:09]** Deixa eu sair e entrar na pasta do Node. My Node App. Então vamos lá. Vou copiar. Base. Então eu vou dar um enter. Lembra, galera, esse "-f", é importante quando o seu Dockerfile não chama Dockerfile, quando ele tem um nome diferente. Então, eu vou dar um Enter aqui para mim e ele vai fazer o build dessa imagem aqui para a gente. Então, está gerando aqui, beleza. A gente vai esperar alguns segundinhos. Ou minutinhos, sei lá, vamos lá vamos aguardando, beleza, agora ele vai começar a rodar o npm, vai fazer tudo aquilo que a gente já está acostumado que ele faça, né?
+
+**[05:09]** Então run, npm install, exportando, e prontinho, temos a nossa imagem como base. Agora, o que eu quero fazer? Eu vou criar aqui dentro, beleza? Eu vou criar aqui dentro um outro docker file ainda tá? Então eu vou criar aqui um um docker file ponto child pra dizer que é a filha da imagem base, tá? Só pra você saber. E aqui dentro, o que que eu vou fazer? O from que eu colocar aqui vai ser basicamente o from dessa nossa imagem base.
+
+**[05:58]** Aqui. Ok? Maravilha. O que que vai acontecer agora? Eu vou mudar meu index.js tá? E o on aqui eu vou colocar com o maiúsculo perfeito? Maravilha? Você concorda comigo que essa imagem base já copiou os dados do Node.js já fez o package.json e tudo mais. Então, o que eu vou fazer agora aqui? Eu não vou fazer absolutamente nada. Eu só vou usar essa imagem como base. Vamos lá. Agora, eu vou gerar, eu vou fazer o build usando a nossa imagem filha aqui para a gente. Então, eu vou dar o build usando a nossa imagem filha aqui pra gente então eu vou dar um docker build vou usar aqui o arquivo child, mas eu vou mudar a minha tag aqui só pra gente saber que a nossa imagem é a child vou dar um enter ele vai dar o build da imagem e ok.
+
+**[07:09]** Está tudo funcionando, maravilha, gerei a minha imagem filha aqui. Se eu for em Docker Images, você vai ver que eu tenho a minha imagem filha aqui, Node Base 2.child. Então, vamos executar esse cara aqui. Eu vou dar um docker run-run-rm, vou colocar o nome da minha imagem e vou falar que a tag dela é a filha. Vou executar. E olha só, o running on está minúsculo. O que isso significa? Que quando eu não coloquei nada aqui, Significa que quando eu não coloquei nada aqui, perceba bem, ele não recopiou o meu Dockerfile, o meu Node, ele não fez nada. Por quê? Porque ele está usando tudo e já estava empacotado aqui dentro.
+
+**[08:00]** Faz sentido? Ele copiou e é imutável. Por isso que quando eu estou rodando essa imagem baseada nessa, ele basicamente pegou tudo do cache. Obviamente que eu posso fazer outros comandos aqui. Eu poderia simplesmente copiar esse cara aqui embaixo, colocar ele aqui para ele funcionar novamente pegando os meus arquivos do Node. Então, deixa eu colocar aqui. Vou dar um build novamente. Agora sim, ele está rodando, rodou ali o npm install e tudo mais. Vamos rodar novamente a nossa aplicação agora aqui. Docker Run.
+
+**[08:47]** E agora sim está aparecendo o on. Por que apareceu o on? Porque eu usei a minha imagem base e depois que eu usei essa minha imagem base, eu ainda rodei o npm install. Por isso que funcionou. Se eu tirar esse cara daqui, isso não acontece mais. Vou eu tirar esse cara daqui, isso não acontece mais, né? Vou até dar o build de novo. Eu build, vou dar o run de novo e volta do jeito que estava. Agora a minha questão é, como que eu faço para que a minha imagem base execute esses caras aqui aqui dentro execute esses caras aqui, aqui dentro, sem eu precisar duplicar os meus comandos. Eu acho que esse é o grande desafio, porque pode acontecer você ter uma imagem base, mas algumas coisas você já quer que essa imagem base faça na hora que a imagem filha for ser dado o build.
+
+**[09:46]** Nesse caso, a gente pode fazer algo muito inteligente, que é colocar isso aqui, onBuild. Se você coloca o onBuild na frente, por que eu estou digitando errado? onBuild, aqui. Se eu coloco o onBuild aqui na frente, o que vai acontecer? Esse comando do OnBuild. Aqui, ó. Se eu coloco o OnBuild aqui na frente, o que que vai acontecer? Esse comando do OnBuild, ele vai ser executado também na minha imagem filha. Entendeu? Essa que é a grande sacada. Então, vamos fazer o build da imagem base de novo, tá? Então, eu vou colocar aqui .base. Tá vendo? Eu vou dar o build da imagem base de novo, tá? Então eu vou colocar aqui .base. Tá vendo? Eu vou dar o build na .base de novo. E agora a minha .base tem o onBuild, ok?
+
+**[10:34]** No meu Docker child aqui, o que eu vou fazer? Tá? Ah, inclusive, só para garantir, eu vou botar o on minúsculo, tá? ah, inclusive, só pra garantir eu vou botar o on minúsculo, tá? e vou rodar o build novamente da base, só pra gente não ter dúvida, coloquei o on minúsculo tá? então vou rodar novamente esse cara aqui tá? então a nossa imagem base já tá feita, agora eu vou mudar o on maiúsculo e aqui na minha child eu não vou mais botar esse comando. Por que eu não vou repetir esses comandos aqui? Porque essa minha imagem base está falando, quando existe uma imagem filha dessa imagem base, o que que vai acontecer? Rode também esses comandos na filha.
+
+**[11:28]** É isso que ele vai fazer. Então, vamos lá. Eu vou colocar aqui .child para ele fazer o nosso build novamente. Então, vou dar um Enter. Perceba agora que ele está rodando novamente o npm install. Agora, eu vou dar um docker run. Deixa eu até limpar a minha tela aqui para ficar melhor. Vou dar um docker run. Opa. Vou dar um docker run na minha imagem child agora. Vou dar um enter. E perceba que o on está maiúsculo. Mas, se eu olhar a minha imagem child, o que está acontecendo aqui? Não tem mais nada. Eu posso fazer o build dela de novo. Tá?
+
+**[12:15]** Eu vou colocar build-t, a imagem child aqui de novo para mim. Vou rodar esse cara. Posso executar de novo o meu container usando a imagem child. Perceba que o on tá maiúsculo. Por que que o on tá maiúsculo? Porque esse on build fez com que esses comandos fossem reexecutados na minha imagem filha, tá? Então, é aí que tá a grande pegadinha, e é aí que dá uma baita diferença, pessoal, porque a coisa mais comum do mundo numa empresa, no dia a dia, quando você trabalha com Docker, é fazer o que no final das contas? É fazer com que você normalmente crie algumas imagens base bem seguras da empresa e depois, com essa imagem base, você cria as suas imagens normais da sua aplicação usando a imagem base como base.
+
+**[13:14]** Toda vez que você quiser fazer uma atualização de segurança, fazer alguma coisa, você não fica mexendo na imagem filho, você mexe na imagem pai, porque ela é a principal mas muitas vezes comandos dela precisam ser reexecutados na filha, e quando você tiver essa situação, você bota o on build aqui na frente fechou? galera, eu acho que fechamos aí com chave de ouro, né, imagens teve vídeo pra caramba, teve bastante coisa mas deu pra cobrir pontos bem interessantes e importantes que vão te ajudar bastante aí no seu dia a dia. Fechou? Um grande abraço e até mais.
+
+---
+
+← [Labels na prática](../m06-imagens-personalizadas-com-dockerfile/f402-m06-a11-labels-na-pratica.md) · [Resumo do capítulo](../m06-imagens-personalizadas-com-dockerfile/f402-m06-a13-resumo-do-capitulo.md) →

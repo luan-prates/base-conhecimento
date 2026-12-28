@@ -1,0 +1,1694 @@
+WEBVTT
+
+1
+00:00:01.650 --> 00:00:04.610
+Fala aí pessoal, vamos voltar aqui para o nosso curso,
+
+2
+00:00:04.850 --> 00:00:06.890
+Vamos para o nosso segundo módulo.
+
+3
+00:00:07.250 --> 00:00:09.870
+Nesse segundo módulo a gente vai focar mais em falar
+
+4
+00:00:09.870 --> 00:00:13.290
+sobre as estruturas mesmo e as arquiteturas de segurança,
+
+5
+00:00:13.530 --> 00:00:15.370
+as melhores práticas de segurança do mercado,
+
+6
+00:00:15.610 --> 00:00:20.550
+para a gente evitar e resolver os problemas encontrados nas vulnerabilidades.
+
+7
+00:00:21.850 --> 00:00:26.630
+Vou passar aqui o slide, vamos fazer aqui uma breve passagem sobre a agenda.
+
+8
+00:00:28.400 --> 00:00:30.500
+Então aqui a ideia, como eu estava falando,
+
+9
+00:00:30.740 --> 00:00:32.940
+é passar um pouco sobre essas estruturas aqui,
+
+10
+00:00:32.980 --> 00:00:36.780
+sobre essas estratégias de segurança para fazer a proteção das APIs,
+
+11
+00:00:37.100 --> 00:00:38.620
+para a gente garantir essa...
+
+12
+00:00:39.500 --> 00:00:42.100
+conexão segura, essa exposição segura de dados.
+
+13
+00:00:42.280 --> 00:00:44.620
+A gente vai abranger alguns contextos muito
+
+14
+00:00:44.620 --> 00:00:47.180
+importantes como autenticação e autorização.
+
+15
+00:00:47.460 --> 00:00:50.660
+São coisas bastante relevantes que a gente viu que geram muitos problemas
+
+16
+00:00:50.660 --> 00:00:57.440
+quando não estão bem configuradas ou têm a melhor estratégia para cada cenário.
+
+17
+00:00:57.660 --> 00:01:01.140
+Vamos falar também de contextos como Zero Trust e...
+
+18
+00:01:01.980 --> 00:01:05.280
+mínimo privilégio. São coisas bem complementares aqui,
+
+19
+00:01:05.340 --> 00:01:08.300
+mas são muito interessantes a gente entender o contexto e como eles são aplicados.
+
+20
+00:01:08.500 --> 00:01:10.760
+E no final a gente vai explorar também um
+
+21
+00:01:10.760 --> 00:01:16.260
+pouco alguns outros recursos para a gente limitar a exposição,
+
+22
+00:01:16.280 --> 00:01:19.080
+fazer aqui a restrição de tráfego,
+
+23
+00:01:19.100 --> 00:01:22.760
+fazer algum nível de controle no que está chegando e com isso tudo
+
+24
+00:01:22.760 --> 00:01:28.400
+fazer aqui um apanhado geral e entender como criar esses ecossistemas mais seguros,
+
+25
+00:01:28.440 --> 00:01:30.960
+mais resilientes e que a gente ponha
+
+26
+00:01:31.600 --> 00:01:34.700
+põe a cabeça no travesseiro no final do dia e saiba que a nossa API,
+
+27
+00:01:34.760 --> 00:01:37.420
+a nossa aplicação vai estar trabalhando com a melhor stack,
+
+28
+00:01:37.720 --> 00:01:41.360
+o melhor conjunto de proteção que ela pode ter.
+
+29
+00:01:42.060 --> 00:01:45.120
+É isso, vamos então aqui para o nosso conteúdo.
+
+30
+00:01:46.530 --> 00:01:49.090
+Vamos começar então o conteúdo a falar sobre autenticação.
+
+31
+00:01:49.890 --> 00:01:53.050
+Talvez uma das coisas mais importantes que a gente vem falando aqui,
+
+32
+00:01:53.170 --> 00:01:56.610
+desde lá das vulnerabilidades até aqui os momentos de proteção em si.
+
+33
+00:01:57.390 --> 00:02:01.010
+Autenticação, às vezes a gente tem uma confusão aqui, né?
+
+34
+00:02:01.460 --> 00:02:03.540
+do que é autenticação e do que é autorização,
+
+35
+00:02:03.820 --> 00:02:06.940
+a gente vai falar bastante sobre isso dentro desse módulo.
+
+36
+00:02:08.080 --> 00:02:12.200
+Basicamente, o processo de autenticação é você validar quem é aquela pessoa,
+
+37
+00:02:12.300 --> 00:02:16.740
+quem é aquele usuário, ou até mesmo o sistema, validar uma aplicação entre as outras.
+
+38
+00:02:17.960 --> 00:02:21.080
+Para a gente falar dos principais métodos,
+
+39
+00:02:21.080 --> 00:02:23.660
+a gente tem muita coisa hoje usada no mercado,
+
+40
+00:02:23.740 --> 00:02:28.530
+mas a gente tem alguns... mais usados aqui. Então a gente tem muito Basic Auth,
+
+41
+00:02:28.570 --> 00:02:32.790
+API Keys, os Bearer Tokens e o OAuth 2.0 Connect.
+
+42
+00:02:33.070 --> 00:02:36.670
+A gente vai detalhar cada um desses, a gente vai entrar no detalhe de...
+
+43
+00:02:37.470 --> 00:02:39.830
+quando é usado, quando não deve ser usado,
+
+44
+00:02:39.890 --> 00:02:41.570
+qual que é a melhor prática para usar cada um,
+
+45
+00:02:41.730 --> 00:02:45.250
+até contextos de uso em conjunto aqui,
+
+46
+00:02:45.430 --> 00:02:48.890
+às vezes faz sentido a gente usar duas coisas dentro do sistema,
+
+47
+00:02:49.030 --> 00:02:52.310
+como eu falei em momentos passados aqui,
+
+48
+00:02:52.450 --> 00:02:54.850
+às vezes você tem que usar uma estratégia para autenticar
+
+49
+00:02:54.850 --> 00:02:57.710
+um sistema e outra estratégia para autenticar um usuário,
+
+50
+00:02:57.770 --> 00:02:59.190
+então a gente vai falar mais sobre isso.
+
+51
+00:02:59.370 --> 00:03:01.770
+Para a gente tentar, eu deixei até aqui um...
+
+52
+00:03:02.130 --> 00:03:05.990
+Um passaporte e uma identidade aqui para a gente usar como analogia,
+
+53
+00:03:06.010 --> 00:03:08.870
+Sempre pensem que o momento da autenticação é você
+
+54
+00:03:08.870 --> 00:03:11.670
+Validar que aquela pessoa é ela mesma,
+
+55
+00:03:11.730 --> 00:03:13.470
+Você validar que aquele sistema é ele mesmo.
+
+56
+00:03:13.590 --> 00:03:17.610
+Então aqui é o momento daquela nossa analogia do aeroporto,
+
+57
+00:03:17.610 --> 00:03:19.950
+Que vai ser a nossa melhor analogia aqui,
+
+58
+00:03:19.990 --> 00:03:23.310
+Vai ser quando a pessoa passa pela Polícia Federal ali.
+
+59
+00:03:23.350 --> 00:03:27.350
+Então a Polícia Federal vai identificar se você está com seu passaporte,
+
+60
+00:03:27.370 --> 00:03:29.110
+Se o seu passaporte é válido.
+
+61
+00:03:30.640 --> 00:03:32.260
+Tudo aquilo ali, faz sentido,
+
+62
+00:03:32.400 --> 00:03:36.440
+Se aquele documento condiz com a pessoa que está com ele. Então,
+
+63
+00:03:36.520 --> 00:03:40.460
+Esse é o momento aqui, tá? A gente vai explorar mais sobre isso. Vamos lá, então.
+
+64
+00:03:41.540 --> 00:03:45.540
+Vamos começar, então, pelo mais antigo e também o mais básico,
+
+65
+00:03:45.540 --> 00:03:47.400
+Como o próprio nome diz, que é o Basic ALF.
+
+66
+00:03:48.320 --> 00:03:49.420
+Como está descrito aqui,
+
+67
+00:03:49.560 --> 00:03:52.140
+O Basic ALF é a maneira mais básica que a gente tem de
+
+68
+00:03:52.140 --> 00:03:56.300
+Autenticar ou tentar fazer a autenticação aqui de algum sistema ou usuário.
+
+69
+00:03:57.340 --> 00:04:01.680
+Basicamente... Ele vai enviar o usuário e senha convertidos em base64.
+
+70
+00:04:02.320 --> 00:04:05.200
+Então, aqui a gente não está nem falando de segurança,
+
+71
+00:04:05.260 --> 00:04:08.460
+A gente está falando simplesmente de compatibilidade de dados.
+
+72
+00:04:08.560 --> 00:04:10.560
+Então, base64 não é criptografia.
+
+73
+00:04:10.720 --> 00:04:15.060
+Às vezes a galera entende que é, mas... Entendam que não é aqui,
+
+74
+00:04:15.220 --> 00:04:17.720
+Tá? Base64 não estamos falando de criptografia.
+
+75
+00:04:17.740 --> 00:04:19.420
+É simplesmente compatibilidade.
+
+76
+00:04:19.420 --> 00:04:22.840
+A gente está transformando o dado em uma forma que ela
+
+77
+00:04:22.840 --> 00:04:27.900
+Vai ser trafegado e que vários destinatários vão conseguir ler aquilo.
+
+78
+00:04:28.380 --> 00:04:32.000
+Então, Base64 é muito usado para transferir arquivos,
+
+79
+00:04:32.000 --> 00:04:35.100
+Imagens, para que tenha uma retrocompatibilidade maior.
+
+80
+00:04:36.120 --> 00:04:43.140
+Então, aqui a ideia é enviar usuário e senha dentro da request e sem criptografia. Uso ideal.
+
+81
+00:04:43.900 --> 00:04:48.640
+Muito restrito. Em coisas que são testes, não pode isso aqui,
+
+82
+00:04:48.740 --> 00:04:53.260
+Não é recomendado para estar em um ambiente produtivo, nem mesmo em homologação,
+
+83
+00:04:53.380 --> 00:04:57.120
+Isso aqui são coisas simples que você está testando, talvez ali aquela API que,
+
+84
+00:04:57.220 --> 00:05:00.140
+Ah, putz, eu vou fazer um teste de negócio,
+
+85
+00:05:00.200 --> 00:05:03.160
+Eu vou fazer um produto para demonstração,
+
+86
+00:05:03.280 --> 00:05:07.220
+Não está conectado em nenhum sistema relevante,
+
+87
+00:05:07.240 --> 00:05:08.920
+Não está conectado em uma base de dados, nem nada,
+
+88
+00:05:09.020 --> 00:05:13.100
+É só mesmo ali uma prova de conceito e talvez faça sentido colocar isso,
+
+89
+00:05:13.260 --> 00:05:14.940
+Sempre pensando que é ambiente interno.
+
+90
+00:05:14.990 --> 00:05:17.710
+Nunca exponha uma aplicação que tenha autenticação básica.
+
+91
+00:05:19.080 --> 00:05:21.020
+Vamos falar do próximo método aqui.
+
+92
+00:05:21.910 --> 00:05:24.930
+Então, seguindo aqui, vamos falar do API key.
+
+93
+00:05:25.530 --> 00:05:28.970
+O API key, basicamente, é um contexto mais gerado por um token.
+
+94
+00:05:29.570 --> 00:05:32.530
+Então, é uma string longa que o servidor gera aqui,
+
+95
+00:05:32.650 --> 00:05:35.290
+E aí ele tem que ser entregue para o cliente,
+
+96
+00:05:35.290 --> 00:05:37.010
+Para que ele consiga usar ali na requisição.
+
+97
+00:05:37.700 --> 00:05:40.080
+Toda vez que o API key tem que ser enviado dentro da request,
+
+98
+00:05:40.340 --> 00:05:43.580
+Dentro de um cabeçalho, ou na URL, alguma coisa assim.
+
+99
+00:05:43.760 --> 00:05:48.240
+Eu acho que o mais interessante aqui seria dentro, pelo menos, de um cabeçalho,
+
+100
+00:05:48.240 --> 00:05:51.500
+Ou de alguma forma criptografada aqui, ou dentro do payload.
+
+101
+00:05:51.760 --> 00:05:54.780
+Alguma coisa mais protegida dentro da request,
+
+102
+00:05:55.060 --> 00:05:59.320
+que precisaria ser investigado um melhor caminho aqui para colocar essa API key.
+
+103
+00:06:00.560 --> 00:06:05.320
+Uso ideal. Não é recomendado também usar como autenticação de um usuário.
+
+104
+00:06:05.720 --> 00:06:08.720
+O melhor caminho aqui seria para autenticar um
+
+105
+00:06:08.720 --> 00:06:12.160
+projeto ou um usuário mais alto nível,
+
+106
+00:06:12.320 --> 00:06:15.520
+não mesmo autenticar o usuário. Motivos disso.
+
+107
+00:06:16.120 --> 00:06:22.260
+A API aqui, primeiro de tudo, você tem que gerar e enviar para o seu consumidor.
+
+108
+00:06:22.380 --> 00:06:25.540
+E esse consumidor pode, primeiro, ter uma...
+
+109
+00:06:26.130 --> 00:06:30.270
+Tem um problema de vazamento dessa credencial e você não vai conseguir identificar.
+
+110
+00:06:30.330 --> 00:06:33.370
+E se conseguir identificar, o rotacionamento disso é muito complicado.
+
+111
+00:06:33.750 --> 00:06:36.150
+Então a revogação dele vai demorar muito.
+
+112
+00:06:36.410 --> 00:06:40.990
+Por isso que é importante não usar a API Key como autenticação mesmo.
+
+113
+00:06:41.150 --> 00:06:44.350
+Aqui é o contexto que eu estava falando no início sobre a gente...
+
+114
+00:06:46.310 --> 00:06:48.730
+unir forças de contextos diferentes,
+
+115
+00:06:48.950 --> 00:06:52.690
+de ferramentas e soluções diferentes para a gente ter uma autenticação mais forte.
+
+116
+00:06:52.870 --> 00:06:55.410
+Com os próximos contextos que a gente vai ver,
+
+117
+00:06:55.450 --> 00:06:57.870
+com as próximas soluções aqui que a gente vai ver,
+
+118
+00:06:57.950 --> 00:07:00.290
+a gente vai fazer uma conexão de uma...
+
+119
+00:07:00.890 --> 00:07:02.750
+União de soluções. Então,
+
+120
+00:07:02.830 --> 00:07:07.210
+a API Key vai vir para autenticar o projeto que está conectando na sua API. Então,
+
+121
+00:07:07.230 --> 00:07:10.610
+digamos que você trabalha em um ambiente um pouquinho maior, um pouco mais complexo,
+
+122
+00:07:10.610 --> 00:07:13.950
+e que a sua aplicação tem um contexto de cadastro único.
+
+123
+00:07:14.170 --> 00:07:19.530
+Que uma parte da sua empresa gerencia o cadastro do cliente e
+
+124
+00:07:19.530 --> 00:07:22.950
+todas as outras partes da aplicação têm que consumir de um mesmo lugar.
+
+125
+00:07:23.190 --> 00:07:26.130
+Então, faria muito sentido ter uma API Key para
+
+126
+00:07:26.130 --> 00:07:28.210
+você gerenciar quem está conectando com você,
+
+127
+00:07:28.250 --> 00:07:29.830
+quem está chamando a sua aplicação.
+
+128
+00:07:30.310 --> 00:07:32.530
+Antes de passar pelo processo de autenticação em si.
+
+129
+00:07:32.750 --> 00:07:35.450
+Então aqui seria um contexto de uso bacana do API Key.
+
+130
+00:07:36.270 --> 00:07:38.770
+Do que eu conheço, experiência mesmo aqui,
+
+131
+00:07:38.890 --> 00:07:42.030
+eu vejo que muitas empresas ainda usam o API Key como autenticação,
+
+132
+00:07:42.170 --> 00:07:46.130
+então simplesmente você manda o seu API Key na request
+
+133
+00:07:46.130 --> 00:07:49.830
+e a aplicação destino já vai aceitar e vai te autenticar,
+
+134
+00:07:49.930 --> 00:07:54.910
+deixando meio que entre aspas aqui o autenticar, porque a gente não está tendo o...
+
+135
+00:07:55.690 --> 00:07:58.690
+o contexto completo de uma autenticação, mas isso ainda existe.
+
+136
+00:07:58.930 --> 00:08:02.750
+Infelizmente existe, é bom lidar, se vocês verem isso no mercado,
+
+137
+00:08:03.010 --> 00:08:05.910
+recomenda aí para o fornecedor,
+
+138
+00:08:05.910 --> 00:08:10.170
+para o dono da API que coloque uma autenticação mais robusta.
+
+139
+00:08:10.970 --> 00:08:13.130
+Vamos falar do próximo método aqui então.
+
+140
+00:08:15.100 --> 00:08:18.700
+Bacana, vamos falar então do conceito aqui de Bearer Tokens.
+
+141
+00:08:20.660 --> 00:08:25.920
+Bearer, como significado aqui, a gente está falando de... é um conceito.
+
+142
+00:08:26.180 --> 00:08:29.420
+Então a gente está falando do portador, seria uma tradução direta aqui da palavra.
+
+143
+00:08:29.680 --> 00:08:31.220
+Então é o portador do token,
+
+144
+00:08:31.380 --> 00:08:36.740
+quem portar aquele token terá o acesso à aplicação e assim por diante.
+
+145
+00:08:37.200 --> 00:08:43.080
+Aqui o conceito são os Bearer Tokens e o token em si é um JWT,
+
+146
+00:08:43.100 --> 00:08:44.240
+que é um JSON Web Token.
+
+147
+00:08:44.340 --> 00:08:48.420
+E aí é um token que é constituído de três partes,
+
+148
+00:08:48.540 --> 00:08:50.460
+então ele tem um header que define o que...
+
+149
+00:08:51.370 --> 00:08:55.310
+qual é o modelo do token, quais são as versões e tudo mais.
+
+150
+00:08:55.590 --> 00:08:58.390
+E ele tem um payload, que aí vão estar as claims,
+
+151
+00:08:58.610 --> 00:09:02.790
+Que basicamente é uma assinatura, e tem assinatura também.
+
+152
+00:09:02.930 --> 00:09:06.150
+Tem as claims que vão falar o que o usuário pode fazer,
+
+153
+00:09:06.250 --> 00:09:08.570
+que aí a gente já está entrando um pouco no conceito de autorização,
+
+154
+00:09:08.830 --> 00:09:13.050
+mas já vem isso dentro. E a gente tem a questão da assinatura.
+
+155
+00:09:13.210 --> 00:09:18.610
+É importante aqui, o conceito de um JWT...
+
+156
+00:09:18.890 --> 00:09:22.630
+É a ideia de que a aplicação não precisa ir no banco de dados e ficar validando ela.
+
+157
+00:09:22.750 --> 00:09:25.370
+Então dentro do token já tem as informações do usuário.
+
+158
+00:09:25.450 --> 00:09:28.990
+Então a aplicação só precisa validar o token em si e a assinatura.
+
+159
+00:09:29.370 --> 00:09:34.650
+A assinatura é importante porque se houver alguma mudança ali dentro do token,
+
+160
+00:09:34.830 --> 00:09:37.250
+alguém tentar colocar uma claim diferente do que
+
+161
+00:09:37.250 --> 00:09:40.130
+ele foi emitido lá pelo servidor de origem,
+
+162
+00:09:40.130 --> 00:09:42.530
+pela aplicação, ele vai quebrar a assinatura.
+
+163
+00:09:42.570 --> 00:09:44.250
+A assinatura não vai bater ali,
+
+164
+00:09:44.310 --> 00:09:47.210
+então você vai ter uma inconsistência do token e não vai dar certo.
+
+165
+00:09:47.390 --> 00:09:48.430
+Então tá aqui a...
+
+166
+00:09:49.420 --> 00:09:53.120
+A principal diferença ali dos outros, tá? Quando a gente fala lá do Basic Alpha,
+
+167
+00:09:53.140 --> 00:09:56.840
+a gente já manda tudo, é só usuário e senha e tal. O token aqui já é...
+
+168
+00:09:56.840 --> 00:10:00.620
+O Bearer Token, que é o conceito, e o JWT,
+
+169
+00:10:00.680 --> 00:10:03.740
+eles imputam coisas diferentes aqui. Então,
+
+170
+00:10:03.760 --> 00:10:05.560
+basicamente, quem vier com esse token,
+
+171
+00:10:05.720 --> 00:10:08.420
+que já foi emitido lá no processo de autenticação...
+
+172
+00:10:09.620 --> 00:10:12.420
+Ele vai ser habilitado a entrar na aplicação,
+
+173
+00:10:12.600 --> 00:10:14.480
+mas ele precisa passar por essa validação.
+
+174
+00:10:14.560 --> 00:10:17.440
+Então a gente vai emitir esse token dentro do processo de
+
+175
+00:10:17.440 --> 00:10:19.980
+autenticação e quando ele for bater na API em si,
+
+176
+00:10:20.080 --> 00:10:25.280
+a API vai validar se esse token está válido e vai extrair as claims dele. Basicamente é isso.
+
+177
+00:10:25.860 --> 00:10:30.260
+Fazendo uma analogia mais direta aqui, seria como...
+
+178
+00:10:31.340 --> 00:10:33.780
+Você vai entrar ali num hotel, num evento,
+
+179
+00:10:34.000 --> 00:10:37.320
+no momento que você passa ali na recepção,
+
+180
+00:10:37.320 --> 00:10:41.860
+o recepcionista ou o atendente vai te dar ali um cartão,
+
+181
+00:10:41.860 --> 00:10:44.520
+e nesse cartão vai ter o token JWT.
+
+182
+00:10:44.580 --> 00:10:47.860
+Seria basicamente isso, que vai estar lá escrito quem você é,
+
+183
+00:10:47.960 --> 00:10:51.280
+o tempo que existe aquela credencial,
+
+184
+00:10:51.340 --> 00:10:55.140
+aquela identificação, e o que você pode fazer de forma bem minimalista.
+
+185
+00:10:56.800 --> 00:10:59.660
+O conceito aqui que a gente vai até explorar mais...
+
+186
+00:11:00.560 --> 00:11:02.640
+à frente aqui do curso,
+
+187
+00:11:02.940 --> 00:11:07.600
+é que toda requisição, o protocolo HTTP,
+
+188
+00:11:08.020 --> 00:11:11.500
+ele é aquele contexto stateless, então ele não tem estado.
+
+189
+00:11:11.780 --> 00:11:13.660
+Então toda requisição nova,
+
+190
+00:11:13.720 --> 00:11:18.040
+ele precisa chegar com esse token. Então toda vez que o usuário,
+
+191
+00:11:18.060 --> 00:11:22.740
+o seu consumidor da sua API, tentar consumir ela... tentar consumi-la,
+
+192
+00:11:22.800 --> 00:11:26.460
+ele vai precisar mandar esse token na requisição.
+
+193
+00:11:26.680 --> 00:11:30.440
+Depois a gente vai falar também um pouco mais sobre a gestão de tokens e tudo mais,
+
+194
+00:11:30.580 --> 00:11:32.960
+mas aqui é importante também fazer lá uma configuração
+
+195
+00:11:32.960 --> 00:11:35.720
+bacana de tempo de vida do token
+
+196
+00:11:35.720 --> 00:11:38.980
+para você conseguir gerenciar melhor essas requisições que estão
+
+197
+00:11:38.980 --> 00:11:40.280
+vindo com esse token que foi gerado.
+
+198
+00:11:41.560 --> 00:11:45.660
+Esse contexto aqui do Bearer Token e dos JWTs,
+
+199
+00:11:45.680 --> 00:11:48.510
+eles são... pelo menos aqui no meu entendimento,
+
+200
+00:11:48.630 --> 00:11:51.990
+e também vocês vão ver provavelmente isso muito dentro do mercado aí.
+
+201
+00:11:52.070 --> 00:11:53.110
+Ele é o padrão,
+
+202
+00:11:53.170 --> 00:11:56.770
+É a regra base aqui de autenticação de APIs,
+
+203
+00:11:56.990 --> 00:11:59.150
+Praticamente o mercado inteiro usa isso,
+
+204
+00:11:59.310 --> 00:12:04.650
+E ele é o padrão mais conhecido e considerado mais seguro e de melhor uso aqui,
+
+205
+00:12:04.710 --> 00:12:06.250
+De forma mais simples de uso.
+
+206
+00:12:06.410 --> 00:12:09.370
+Então acho que ele tem o melhor custo-benefício, digamos assim, tá?
+
+207
+00:12:09.490 --> 00:12:13.510
+E aí tem um próximo contexto que também tem uma unificação aqui com o...
+
+208
+00:12:13.940 --> 00:12:15.940
+Com o JWT, que também se utilizam,
+
+209
+00:12:15.940 --> 00:12:21.140
+Seria uma forma de quem vai gerar o
+
+210
+00:12:21.140 --> 00:12:23.140
+Token e outro aqui mesmo com o token em si.
+
+211
+00:12:23.220 --> 00:12:26.180
+Então aqui são outros conjuntos de usos, tá?
+
+212
+00:12:26.320 --> 00:12:28.300
+Vamos falar dele aqui então como o próximo.
+
+213
+00:12:30.860 --> 00:12:34.980
+Então, falando aqui sobre esse contexto que eu estava comentando,
+
+214
+00:12:35.080 --> 00:12:37.680
+O próximo que a gente vai falar aqui é o OpenID Connect.
+
+215
+00:12:38.500 --> 00:12:43.240
+O OpenID Connect já vem como um contexto além do Bearer Token.
+
+216
+00:12:43.740 --> 00:12:46.420
+Porque talvez ele vá mais no contexto de simplificar a vida
+
+217
+00:12:46.420 --> 00:12:49.300
+Dos usuários e até mesmo da gestão ali da aplicação,
+
+218
+00:12:49.340 --> 00:12:50.980
+Gestão de identidade da aplicação.
+
+219
+00:12:51.540 --> 00:12:52.980
+Como está escrito aqui,
+
+220
+00:12:53.140 --> 00:12:56.720
+Ele é uma camada de identidade construída sobre o protocolo OAuth 2.
+
+221
+00:12:57.200 --> 00:13:01.820
+A gente vai falar do protocolo OAuth, vai falar da diferença dele aqui também, tá?
+
+222
+00:13:02.480 --> 00:13:07.640
+Enquanto o OAuth autoriza que você pode fazer alguma coisa, o OIDC, que é o...
+
+223
+00:13:08.780 --> 00:13:13.880
+O resumo que o mercado usa aqui, o acrônimo, autentica quem você é.
+
+224
+00:13:14.660 --> 00:13:19.240
+Basicamente... Aqui a gente está falando daquele conceito de Single Sign-On, que é o SSO,
+
+225
+00:13:19.300 --> 00:13:21.700
+Que é o login único. Então,
+
+226
+00:13:21.740 --> 00:13:25.480
+Para que o usuário não tenha que ficar gerenciando várias senhas diferentes,
+
+227
+00:13:25.880 --> 00:13:28.040
+Para que você também, a sua aplicação,
+
+228
+00:13:28.100 --> 00:13:29.800
+Não tenha que ficar gerenciando senhas diferentes,
+
+229
+00:13:30.060 --> 00:13:34.040
+Você habilita a forma de login único. Então, você tem um provedor de identidade,
+
+230
+00:13:34.040 --> 00:13:35.080
+Um Identity Provider,
+
+231
+00:13:35.480 --> 00:13:40.900
+Que ele pode ser usado para resolver toda a parte de autenticação do
+
+232
+00:13:40.900 --> 00:13:44.800
+Usuário e ele só vai emitir um token JWT no final desse processo.
+
+233
+00:13:44.880 --> 00:13:47.620
+Tem uma imagem aqui ao lado, aqui na direita,
+
+234
+00:13:47.620 --> 00:13:52.620
+Vocês podem ver que tem um exemplo bem simples aqui de uso de um OIDC, de um OpenID Connect.
+
+235
+00:13:53.620 --> 00:13:57.780
+Então, o cliente aqui, ele está tentando acessar o domínio ali, o site,
+
+236
+00:13:57.860 --> 00:14:03.040
+A aplicação do Yelp.com e ele tem a opção do login com o Google,
+
+237
+00:14:03.160 --> 00:14:07.520
+Do Connect com o Google, o Yelp.com. Quando o cliente,
+
+238
+00:14:07.520 --> 00:14:10.240
+O usuário ali, ele decide seguir esse passo,
+
+239
+00:14:10.780 --> 00:14:14.000
+De conectar com o Google, o que o Yelp.com vai fazer?
+
+240
+00:14:14.120 --> 00:14:17.760
+Ele vai ali no backend, vai fazer um redirecionamento, melhor assim.
+
+241
+00:14:17.920 --> 00:14:22.260
+Ele vai fazer um redirecionamento do usuário para o Authorization Server do Google,
+
+242
+00:14:22.380 --> 00:14:26.020
+Aqui no exemplo, mas poderia ser o Facebook, poderia ser a Amazon.
+
+243
+00:14:26.770 --> 00:14:29.750
+Pense aí no autorizador que você quiser aí na Microsoft,
+
+244
+00:14:29.990 --> 00:14:32.190
+Enfim, pode ser qualquer Identity Provider.
+
+245
+00:14:33.130 --> 00:14:37.530
+Ele vai mandar o usuário, o cliente ali, para esse serviço,
+
+246
+00:14:37.610 --> 00:14:40.510
+Ele vai se autenticar lá com o usuário e senha normal dele,
+
+247
+00:14:40.670 --> 00:14:42.990
+Então provavelmente lá no caso aqui no Google vai ser
+
+248
+00:14:42.990 --> 00:14:45.530
+Um e-mail arroba Google com as credenciais dele,
+
+249
+00:14:45.610 --> 00:14:48.530
+Se ele tiver o segundo fator de autenticação, ele vai ser pedido naquele momento.
+
+250
+00:14:49.340 --> 00:14:52.500
+O usuário vai ser questionado ali sobre um consentimento,
+
+251
+00:14:52.540 --> 00:14:56.040
+Então ele vai falar, o Yelp.com, o Yelp ali,
+
+252
+00:14:56.180 --> 00:15:00.060
+Você quer habilitar o Yelp a acessar os seus dados públicos,
+
+253
+00:15:00.060 --> 00:15:02.040
+Do seu perfil e seus contatos?
+
+254
+00:15:02.860 --> 00:15:05.480
+Se o cliente aceitar, se o usuário aceitar,
+
+255
+00:15:05.540 --> 00:15:11.660
+O Google vai devolver ali um token, vai devolver uma URL ali,
+
+256
+00:15:11.720 --> 00:15:16.420
+De redirecionamento para o Yelp.com, dando acesso,
+
+257
+00:15:16.700 --> 00:15:20.660
+Dando o token e o acesso aos dados daquele cliente,
+
+258
+00:15:20.660 --> 00:15:23.280
+Daquele usuário que veio pelo Google. Então,
+
+259
+00:15:23.340 --> 00:15:26.680
+Você não precisa pegar essas informações de novo do usuário,
+
+260
+00:15:26.780 --> 00:15:29.840
+Ele já te deu o consentimento para você pegar lá do Authorization Server,
+
+261
+00:15:30.060 --> 00:15:32.300
+Do Identity Provider.
+
+262
+00:15:33.120 --> 00:15:36.320
+Então, você vai no Google e pega as informações da pessoa, então o nome,
+
+263
+00:15:36.400 --> 00:15:41.040
+O e-mail, os contatos, a foto, então você pode pedir ali as necessárias,
+
+264
+00:15:41.080 --> 00:15:45.150
+E aí você cria. Esse usuário dentro da sua aplicação e desse momento,
+
+265
+00:15:45.190 --> 00:15:48.310
+Como ele já está validado pelo Identity Provider,
+
+266
+00:15:48.370 --> 00:15:51.590
+Você dá o token JWT para ele.
+
+267
+00:15:51.670 --> 00:15:54.730
+E aí toda vez que ele for conectar na sua aplicação, na sua API,
+
+268
+00:15:54.890 --> 00:15:56.470
+Ele tem que entrar com esse token,
+
+269
+00:15:56.590 --> 00:16:01.110
+Que é o contexto exatamente do Bearer Token que a gente estava falando antes.
+
+270
+00:16:02.050 --> 00:16:03.810
+Essa é a ideia de uso...
+
+271
+00:16:04.430 --> 00:16:09.490
+Em conjunto aqui das coisas que eu estou comentando, um usuário, uma pessoa mesmo,
+
+272
+00:16:09.530 --> 00:16:13.570
+Vocês teriam essa capacidade de colocar esses Identity Providers diferentes
+
+273
+00:16:13.570 --> 00:16:17.430
+Aqui e ter esse contexto de simplificar a sua aplicação,
+
+274
+00:16:17.470 --> 00:16:20.990
+Porque você não precisa ficar pedindo várias informações para o usuário,
+
+275
+00:16:21.010 --> 00:16:23.130
+Você já consegue coletar isso lá das informações
+
+276
+00:16:23.130 --> 00:16:25.190
+Que ele já tem no Identity Provider,
+
+277
+00:16:25.550 --> 00:16:26.690
+No caso aqui no Google,
+
+278
+00:16:26.830 --> 00:16:30.570
+E quando você chama ele já está autenticado também por esse...
+
+279
+00:16:31.310 --> 00:16:33.370
+Identity Provider, pelo Google no caso aqui,
+
+280
+00:16:33.450 --> 00:16:36.790
+Ele vai te devolver as informações e você também já pode confiar naquele usuário.
+
+281
+00:16:36.910 --> 00:16:38.830
+Então ele já está autenticado na sua aplicação.
+
+282
+00:16:39.010 --> 00:16:43.970
+E aí as próximas interações vão ser autenticadas pelo JWT que
+
+283
+00:16:43.970 --> 00:16:47.970
+Foi emitido dentro desse processo e enviado lá para o usuário,
+
+284
+00:16:47.970 --> 00:16:51.510
+Para a aplicação, enfim, para que ela consiga ficar conversando com a sua API.
+
+285
+00:16:53.500 --> 00:16:56.040
+Legal, acho que era esse o contexto que eu queria
+
+286
+00:16:56.040 --> 00:16:58.640
+Falar para vocês aqui sobre os métodos de autenticação.
+
+287
+00:17:00.330 --> 00:17:03.550
+E aí tem um contexto muito importante, além dos métodos de autenticação,
+
+288
+00:17:03.590 --> 00:17:05.990
+Além das formas de autenticação do usuário,
+
+289
+00:17:06.050 --> 00:17:09.090
+Tem uma coisa bem interessante que eu quero passar com vocês aqui,
+
+290
+00:17:09.190 --> 00:17:13.670
+Que são os fatores de autenticação, que são coisas muito relevantes hoje,
+
+291
+00:17:13.830 --> 00:17:18.750
+Porque no contexto atual, com tantos vazamentos de informação,
+
+292
+00:17:19.050 --> 00:17:20.510
+Com tanta engenharia social,
+
+293
+00:17:20.970 --> 00:17:23.910
+Engenharia social talvez aqui para quem não conhece um pouco...
+
+294
+00:17:23.930 --> 00:17:26.870
+Contexto, é quando ali o fraudador, o atacante,
+
+295
+00:17:26.910 --> 00:17:30.730
+Ele convence a pessoa a dar as informações de credencial pra ele.
+
+296
+00:17:30.810 --> 00:17:35.270
+Tipo aquele golpe, ó, a sua conta foi roubada,
+
+297
+00:17:35.270 --> 00:17:37.990
+Você tá com a compra aqui pra ser aprovada, me passa a sua senha,
+
+298
+00:17:37.990 --> 00:17:40.910
+Me passa aqui a sua informação pra validar que é você mesmo.
+
+299
+00:17:41.090 --> 00:17:42.780
+Então assim... Com todo esse tipo de ataque,
+
+300
+00:17:43.060 --> 00:17:47.940
+Somente validar as senhas se tornou algo fraco.
+
+301
+00:17:48.080 --> 00:17:51.800
+Então por isso é importante colocar dentro das aplicações de vocês,
+
+302
+00:17:51.860 --> 00:17:56.380
+dentro do processo de autenticação do usuário, um segundo fator,
+
+303
+00:17:56.540 --> 00:18:00.800
+ou até mesmo um múltiplo fator, dependendo da criticidade da sua aplicação.
+
+304
+00:18:03.130 --> 00:18:08.030
+Aqui, esse complemento é justamente o que está aqui dentro do slide.
+
+305
+00:18:08.410 --> 00:18:10.810
+A senha é algo que você sabe.
+
+306
+00:18:11.290 --> 00:18:13.770
+Então você sabe a sua senha e você passa aquilo ali.
+
+307
+00:18:13.810 --> 00:18:17.570
+Aquilo é o primeiro fator de autenticação. O segundo fator,
+
+308
+00:18:17.570 --> 00:18:19.090
+ele pode ser o que você tem,
+
+309
+00:18:19.190 --> 00:18:22.770
+ou até mesmo o que você é, dependendo da sua estratégia aí,
+
+310
+00:18:22.810 --> 00:18:26.850
+da necessidade da sua aplicação e tal. E você pode fazer até um misto deles.
+
+311
+00:18:27.090 --> 00:18:33.870
+Você pode passar pela senha, que é sempre o passo mínimo, passar pelo segundo fator,
+
+312
+00:18:33.870 --> 00:18:35.270
+que seria o que você tem,
+
+313
+00:18:35.510 --> 00:18:41.230
+então é um token disparado no e-mail, um token disparado no celular,
+
+314
+00:18:41.430 --> 00:18:45.650
+no SMS, ou aqueles tokens gerados dentro de um aplicativo, tipo o Google...
+
+315
+00:18:49.120 --> 00:18:52.540
+como o Google Authenticator, Microsoft Authenticator,
+
+316
+00:18:52.640 --> 00:18:57.420
+aqueles que você configura para ficar gerando alguns números ali,
+
+317
+00:18:57.500 --> 00:18:59.560
+periodicamente, e esses números você pode colocar na
+
+318
+00:18:59.560 --> 00:19:01.220
+aplicação que você está tentando logar.
+
+319
+00:19:01.460 --> 00:19:03.960
+Mas, basicamente, aqui é a união dessas coisas.
+
+320
+00:19:04.160 --> 00:19:08.020
+O uso ideal é para a proteção de coisas um pouco mais relevantes.
+
+321
+00:19:08.020 --> 00:19:10.700
+Eu recomendo que, sempre que possível,
+
+322
+00:19:10.940 --> 00:19:13.160
+que não vá gerar um atrito muito grande com o usuário,
+
+323
+00:19:13.180 --> 00:19:15.730
+vocês implementarem isso. Ou até mesmo,
+
+324
+00:19:15.770 --> 00:19:20.770
+se a sua aplicação, você não consegue implementar isso sempre para o usuário,
+
+325
+00:19:20.810 --> 00:19:22.150
+em qualquer interação,
+
+326
+00:19:22.230 --> 00:19:24.190
+faça a funcionalidade,
+
+327
+00:19:24.250 --> 00:19:27.490
+deixe ela lá disponível para o usuário para que ele possa habilitar,
+
+328
+00:19:27.490 --> 00:19:32.890
+pelo menos. E sempre que for funcionalidades críticas,
+
+329
+00:19:32.910 --> 00:19:38.250
+habilite. Usuários administrativos, operações mais críticas,
+
+330
+00:19:38.250 --> 00:19:42.290
+então um transacional dentro da aplicação. E o transacional dentro da aplicação,
+
+331
+00:19:42.330 --> 00:19:44.350
+lembre-se que não necessariamente é um financeiro.
+
+332
+00:19:44.670 --> 00:19:49.770
+Talvez algo muito relevante, uma troca de e-mail, uma troca de senha,
+
+333
+00:19:49.770 --> 00:19:56.090
+talvez ter esse tipo de segunda fase da autenticação aqui ou validação.
+
+334
+00:19:56.330 --> 00:19:57.390
+Eu não falei,
+
+335
+00:19:57.470 --> 00:20:01.330
+mas também poderia ser algo que você é, que aí seria usar uma biometria,
+
+336
+00:20:01.390 --> 00:20:04.790
+seria usar algo que o usuário,
+
+337
+00:20:04.790 --> 00:20:08.520
+que a pessoa é. Então são esses os contextos.
+
+338
+00:20:08.520 --> 00:20:11.080
+E aí o uso, como eu falei, em coisas mais importantes.
+
+339
+00:20:11.100 --> 00:20:14.940
+E se vocês não conseguirem disponibilizar isso como
+
+340
+00:20:14.940 --> 00:20:19.380
+um padrão na aplicação por causa de alguma restrição,
+
+341
+00:20:19.400 --> 00:20:23.440
+eu recomendo deixar essa funcionalidade existente na
+
+342
+00:20:23.440 --> 00:20:26.540
+aplicação como uma chavinha para que o usuário...
+
+343
+00:20:27.720 --> 00:20:31.000
+possa configurar isso se ele quiser, e se em algum momento você precisar,
+
+344
+00:20:31.000 --> 00:20:32.160
+você pode habilitar isso pra todo mundo.
+
+345
+00:20:33.120 --> 00:20:35.080
+Recentemente, se não me engano, foi em 2024,
+
+346
+00:20:35.600 --> 00:20:40.080
+o Google, ele... colocou isso para todos os usuários,
+
+347
+00:20:40.100 --> 00:20:42.020
+então cada login novo que você vai fazer no Google,
+
+348
+00:20:42.120 --> 00:20:45.660
+ele vai disparar uma pergunta para o último dispositivo que você conectou.
+
+349
+00:20:46.060 --> 00:20:52.800
+Perguntando, tentativa de login feita do dispositivo tal, horário tal, é você?
+
+350
+00:20:53.160 --> 00:20:57.500
+E aí você tem que dar um sim ou não naquele dispositivo que já está configurado.
+
+351
+00:20:58.410 --> 00:21:00.110
+Se você não tiver nenhum dispositivo para isso,
+
+352
+00:21:00.170 --> 00:21:03.330
+você vai ter que mandar um SMS ou alguma coisa nesse sentido.
+
+353
+00:21:03.870 --> 00:21:07.650
+Eu fiz uma consulta rápida aqui só para ter a informação correta para vocês.
+
+354
+00:21:08.350 --> 00:21:11.070
+A implementação disso lá pelo Google começou em 2021,
+
+355
+00:21:11.430 --> 00:21:13.890
+então ele está de forma faseada implementando isso.
+
+356
+00:21:13.990 --> 00:21:17.850
+E o final é para todos os usuários deles ali dentro do Gmail mesmo.
+
+357
+00:21:17.910 --> 00:21:20.670
+Então a gente está falando de usuários não pagantes,
+
+358
+00:21:20.690 --> 00:21:21.830
+a gente está falando de um usuário comum.
+
+359
+00:21:23.450 --> 00:21:26.930
+Tende a finalizar agora em 2025, é o final ali do...
+
+360
+00:21:27.450 --> 00:21:31.030
+do release deles, para implementar isso para todas as contas. Então assim,
+
+361
+00:21:31.130 --> 00:21:33.950
+para vocês verem como é algo do dia a dia,
+
+362
+00:21:34.030 --> 00:21:38.050
+algo comum para as aplicações, o Google fez esse caso aí,
+
+363
+00:21:38.150 --> 00:21:42.210
+é um case interessante de estudo. Então é relevante para vocês...
+
+364
+00:21:43.330 --> 00:21:45.850
+Pensarem nisso quando vocês forem fazer a aplicação de vocês também.
+
+365
+00:21:46.330 --> 00:21:49.430
+Se possível, implemente já para todas as contas.
+
+366
+00:21:49.470 --> 00:21:52.090
+Se for algo que gere um atrito muito grande com o usuário de vocês,
+
+367
+00:21:52.270 --> 00:21:57.010
+deixe a funcionalidade disponível para que o usuário possa configurar. E aí,
+
+368
+00:21:57.030 --> 00:22:00.730
+se em alguma crise, se em alguma necessidade vocês precisarem,
+
+369
+00:22:00.770 --> 00:22:03.230
+a funcionalidade está lá. É só fazer o enforcement,
+
+370
+00:22:03.430 --> 00:22:06.650
+fazer a obrigatoriedade daquilo para todos os usuários.
+
+371
+00:22:08.000 --> 00:22:10.660
+E aqui, fazendo uma breve...
+
+372
+00:22:11.890 --> 00:22:14.130
+Conclusão sobre o que a gente falou sobre autenticação,
+
+373
+00:22:14.450 --> 00:22:17.810
+eu acho que é legal a gente pegar todos esses contextos
+
+374
+00:22:17.810 --> 00:22:19.950
+e olhar para o que o mercado está fazendo.
+
+375
+00:22:20.130 --> 00:22:22.790
+Então o mercado hoje, como eu falei em alguns momentos aqui,
+
+376
+00:22:23.030 --> 00:22:28.230
+ele usa o padrão do OpenID Connect com os Bearer Tokens, usando o JWT.
+
+377
+00:22:29.130 --> 00:22:34.370
+Essa combinação funciona bem pelos conceitos que a gente também descreve aqui,
+
+378
+00:22:34.450 --> 00:22:35.530
+que é o desacoplamento.
+
+379
+00:22:38.060 --> 00:22:41.060
+O cliente vai se autenticar usando o OpenID Connect.
+
+380
+00:22:41.400 --> 00:22:45.920
+Você tira a complexidade de autenticar o seu usuário da
+
+381
+00:22:45.920 --> 00:22:51.780
+aplicação e joga isso para um Identity Provider especializado nisso. Então,
+
+382
+00:22:51.800 --> 00:22:53.720
+ele faz toda a gestão de senha.
+
+383
+00:22:53.740 --> 00:22:57.060
+Ele gerencia também os processos de esquecimento de senha.
+
+384
+00:22:57.120 --> 00:23:00.240
+Ele consegue implementar vários fatores de autenticação. Então,
+
+385
+00:23:00.280 --> 00:23:02.580
+ele consegue colocar o MFA de verdade.
+
+386
+00:23:02.880 --> 00:23:05.060
+Então, por exemplo, você tem um usuário que...
+
+387
+00:23:05.260 --> 00:23:08.940
+Por algum motivo você não tem ali o e-mail dele,
+
+388
+00:23:09.100 --> 00:23:11.600
+você dispara um SMS se você tiver o telefone.
+
+389
+00:23:11.600 --> 00:23:16.140
+Então o Authentication Server, o Identity Provider,
+
+390
+00:23:16.180 --> 00:23:21.680
+ele consegue abstrair tudo isso da sua aplicação e resolver isso
+
+391
+00:23:21.680 --> 00:23:26.720
+e te entregar simplesmente um usuário autenticado com as melhores regras possíveis.
+
+392
+00:23:27.250 --> 00:23:32.150
+E com um Bearer Token, que aí sim a sua aplicação vai ter que lidar com ele.
+
+393
+00:23:32.210 --> 00:23:33.890
+E aí você aumenta muito a performance,
+
+394
+00:23:34.010 --> 00:23:36.990
+porque você não precisa ficar validando, batendo em um servidor,
+
+395
+00:23:37.050 --> 00:23:40.810
+batendo num banco de dados, para ficar validando os JWTs.
+
+396
+00:23:40.950 --> 00:23:43.630
+Você simplesmente pega o token,
+
+397
+00:23:43.810 --> 00:23:46.650
+valida o que tem nele ali e valida a assinatura.
+
+398
+00:23:46.750 --> 00:23:50.360
+Se essas coisas baterem, se a assinatura bater... Ok, tudo certo.
+
+399
+00:23:50.680 --> 00:23:52.520
+Se o token está válido, enfim,
+
+400
+00:23:52.880 --> 00:23:56.220
+você deixa aquele usuário seguir para a próxima etapa.
+
+401
+00:23:56.300 --> 00:23:58.840
+E aí a próxima etapa de autorização que a gente também vai falar.
+
+402
+00:23:59.200 --> 00:24:01.240
+E por final de tudo aqui,
+
+403
+00:24:01.360 --> 00:24:03.560
+a gente fala da segurança desse processo.
+
+404
+00:24:03.820 --> 00:24:08.060
+Então esse processo te deixa colocar fluxos mais granulares,
+
+405
+00:24:08.060 --> 00:24:11.820
+ele facilita também aqui o segundo fator,
+
+406
+00:24:11.880 --> 00:24:14.120
+o múltiplo fator, como eu comentei,
+
+407
+00:24:14.180 --> 00:24:18.480
+porque o usuário vai fazer isso em um momento só.
+
+408
+00:24:19.120 --> 00:24:21.160
+Então, ele passa ali pela autenticação,
+
+409
+00:24:21.340 --> 00:24:25.560
+depois disso ele vai ter o token e a sua aplicação só vai lidar com aquele token.
+
+410
+00:24:25.800 --> 00:24:29.520
+Casos muito específicos, que são transações mais relevantes,
+
+411
+00:24:29.520 --> 00:24:30.900
+talvez precisem de uma reautenticação.
+
+412
+00:24:31.020 --> 00:24:34.060
+Mas aí também você joga o cliente de volta lá para o Identity
+
+413
+00:24:34.060 --> 00:24:37.740
+Provider e ele vai resolver toda essa complexidade e te devolver sempre,
+
+414
+00:24:37.860 --> 00:24:41.680
+sempre para a aplicação, ele vai devolver um JWT token ali,
+
+415
+00:24:41.740 --> 00:24:44.580
+um token JWT, quase com aquele...
+
+416
+00:24:45.690 --> 00:24:49.570
+joguinho ali que a gente comentou, com as claims e validando a assinatura.
+
+417
+00:24:50.790 --> 00:24:53.170
+Sobre a autenticação, acho que era isso que eu queria passar para vocês,
+
+418
+00:24:53.410 --> 00:24:55.430
+a gente vai falar talvez um pouquinho mais
+
+419
+00:24:55.430 --> 00:24:58.070
+de autenticação dentro dos próximos contextos,
+
+420
+00:24:58.070 --> 00:25:00.450
+mas vamos focar agora sobre autorização,
+
+421
+00:25:00.610 --> 00:25:03.430
+vamos falar de um conceito que às vezes ele é até confundido,
+
+422
+00:25:03.470 --> 00:25:07.270
+mas ele é muito importante para a gente fugir daquelas vulnerabilidades que a
+
+423
+00:25:07.270 --> 00:25:11.350
+gente viu lá do ASP e ajuda muito aqui na proteção das aplicações.
+

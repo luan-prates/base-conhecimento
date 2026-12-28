@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Design Patterns na Prática - Gang of Four e Aplicações Reais"
+modulo: "Fundamentos de design patterns"
+aula: 8
+titulo: "Quando utilizar design patterns"
+duracao: "07:43"
+status: transcrita
+conteudo_id: 15508
+video_id: "0dbd6eb3-8fb2-4614-81cb-7bab17ccca78"
+temas: []
+---
+
+# Quando utilizar design patterns
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Design Patterns na Prática - Gang of Four e Aplicações Reais](../f414-design-patterns-na-pratica-gang-of-four-e.md) › [Fundamentos de design patterns](f414-m01-fundamentos-de-design-patterns.md)
+
+← [Padrões populares](../m01-fundamentos-de-design-patterns/f414-m01-a07-padroes-populares.md) · [Conhecendo todos os padrões](../m01-fundamentos-de-design-patterns/f414-m01-a09-conhecendo-todos-os-padroes.md) →
+
+## Transcrição
+
+**[00:00]** agora pessoal o negócio é o seguinte se tem algo importante nesse curso que eu poderia falar pra vocês é aqui, eu acho que esse é um momento super importante pro momento do nosso curso que é, quando a gente deve usar design patterns a gente tem que usar design patterns pra tudo, como é que isso funciona? Então, primeira coisa que você tem que entender é que um pattern, ele veio pra resolver uma dor. Tá? Ou seja, toda vez que você pensa em usar um design pattern, significa que você tem um problema latente na sua aplicação de implementação e que se esse problema parece ser tão comum no seu software ou é algo que acaba parecendo poxa, será que ninguém nesse mundo passou exatamente por esse problema?
+
+**[01:00]** Provavelmente, se você está com essa cabeça é porque provavelmente existe um padrão para a resolução daquele tipo de problema. Então, toda vez que você pensar em usar pattern, o primeiro ponto é, você não tem que pensar em qual pattern você tem que usar. Você tem que pensar qual dor que você quer resolver. E daí, baseada nessa dor, você vai verificar quais são os possíveis patterns que você pode ter aí no caso. Legal? Então, analise sempre com muito cuidado, né? A hora que você for desenvolver o seu software e entender se aquele padrão que você vai utilizar ele é recorrente, né? Isso aí é um ponto importante. Então, se o seu código, ele tá ficando cada vez mais amarrado, se você tem problema de extensibilidade, de modularidade, toda vez você tem um problema muito grande com responsabilidade única, ah, toda vez que você mexe num pedaço do código, altera outro, cada vez que eu preciso adicionar um novo componente, eu tenho que refatorar uma parte, provavelmente existe algum padrão que pode te ajudar com isso, então pense sempre primeiro na dor e depois vá atrás de um pattern, um outro ponto que eu queria dizer aqui também é que é importante você conhecer os patterns mas você não precisa decorar todos o importante é você saber que provavelmente para aquele problema pode existir um pattern e aí você pode fazer o que você quiser para procurar.
+
+**[02:26]** Você pode ir lá no GPT e falar, olha, eu tenho esse problema, quais são os patterns que talvez resolvam esse problema. Então, isso aí é um ponto que você tem que levar em consideração. Então, critérios para você verificar se você realmente precisa utilizar design patterns. A frequência do problema no sistema. Se você tem somente um pedacinho do seu sistema, que tem um problema que pode até parecer que um pattern cabe ali, mas provavelmente é algo tão isolado, poxa, faz aquilo da forma mais simples, não fica perdendo tempo em criar 10 classes, 10 interfaces pra você fazer alguma coisa tá? uma outra coisa interessante é se a sua aplicação pra você conseguir desenvolver algum componente, alguma parte, você percebe que tá ficando muito complexo e que ao longo do tempo aquilo vai ficar ainda mais complexo, provavelmente é um critério que você vai utilizar pra dizer se você deve ou não utilizar um design pattern.
+
+**[03:24]** E um outro ponto importante é, se eu preciso criar coisas que eu vou reutilizar no meu software inteiro, esse é um critério que você tem que levar em conta para você implementar. Então, se é algo que não aparece muito, é algo que não vai deixar sua aplicação tão mais complexa e algo que você não vai ter um problema muito grande de manutenção, eu nem pensaria aí em trabalhar com qualquer tipo de pattern, porque provavelmente vão ser problemas ali que vão ser muito isolados ou que pelo menos naquele momento do desenvolvimento do software não faz mais tanto sentido, tá? Então esse aí que é o grande ponto. Existe uma doença que a gente chama no mundo do desenvolvimento que é chamada de paternite.
+
+**[04:10]** E eu não quero que você tenha essa doença. A doença do paternite é a seguinte. Uma vez que você aprende um monte de design pattern, a vontade que você tem, você não, que eu tenho, tá? A vontade que eu tenho é de sair usando todos os patterns que eu conheço, porque tudo, de forma geral pode se encaixar em algum pattern e etc, tá? mas isso aí é um problema muito grave, porque se você sair implementando pattern pra tudo com o teu lado mesmo que aquelas dores específicas existam, você vai perceber que tudo que é demais gera complexidade e o que que eu digo demais? Por exemplo, pra você modularizar um sistema, você vai ter que ter normalmente interfaces pra você conseguir adaptar diversas coisas você vai ter que ter outras interfaces pra você conseguir criar um novo objeto, às vezes você precisa, sei lá, trabalhar com Dependency Injection, um framework, vai resolver um monte de dependências, vai fazer um monte de coisa.
+
+**[05:16]** E quando você vê, você vai criar 10 mil arquivos para escrever um Hello World. Isso aí é a Pattern It. Então tome muito cuidado para não sair criando coisas extremamente elaboradas, principalmente no início do desenvolvimento de um software. Dá uma vontade muito grande de falar, poxa, aqui eu bem que eu poderia usar um strategy, aqui eu bem que eu poderia usar um factory method, aqui bem que eu poderia ter um observer, mas será que o seu software, ele precisa de tanta coisa assim naquele momento? Às vezes eu preciso criar um objeto. Meu, dependendo da situação, você dá um new naquele objeto e acabou, porque esse objeto não vai ser instanciado e criado o tempo todo no seu sistema. Será que realmente vale a pena você criar uma interface, aí você cria o seu objeto, aí você tem a o seu objeto, aí você, daí você tem a sua implementação, aí você cria uma fábrica que vai poder instanciar aquele objeto pra ficar mais fácil você criar aquele objeto do que você poderia dar apenas um new, entendeu? Então, tome muito cuidado com a patternite, essas aí são efeitos colaterais que você pode ter em aprender design patterns, então não, a resposta é muito clara nós não devemos usar design patterns pra tudo, tá às vezes eu crio códigos, às vezes eu vou dar exemplos, às vezes eu vou dar uma aula, às vezes eu vou fazer uma live, e eu faço bem um if bem sem vergonha pra que acaba substituindo um padrão de um strategy, por exemplo.
+
+**[06:47]** E aí algumas pessoas vêm criticar falando que o meu código é mal desenhado ou não sei o quê. E o que eu digo é o seguinte, galera, eu estou numa live, sei lá, de uma hora onde eu quero dar um exemplo. Meu exemplo ali não está focado no design de software, está ensinar como é que eu posso cambiar do Kafka para o RabbitMQ. E eu não estou nem preocupado se eu estou seguindo o strategy nesse caso, entendeu? Então, use muito o bom senso. Isso não significa que você também tem que ignorar e não utilizar nunca, tá? Normalmente, conforme você vai tendo mais experiência você mesmo vai ter aquele feeling aquele tato de dizer se você tem que usar aquilo ou não tome muito cuidado quando você cria interface pra tudo, tome muito cuidado, muito cuidado mesmo
+
+---
+
+← [Padrões populares](../m01-fundamentos-de-design-patterns/f414-m01-a07-padroes-populares.md) · [Conhecendo todos os padrões](../m01-fundamentos-de-design-patterns/f414-m01-a09-conhecendo-todos-os-padroes.md) →

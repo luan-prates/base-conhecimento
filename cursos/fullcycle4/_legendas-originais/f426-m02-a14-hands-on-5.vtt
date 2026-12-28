@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.210 --> 00:00:01.810
+Vamos lá, pessoal. Então,
+
+2
+00:00:01.830 --> 00:00:04.510
+Vamos fazer o nosso laboratório aqui para
+
+3
+00:00:04.890 --> 00:00:09.390
+Entender melhor um pouquinho como que a gente
+
+4
+00:00:09.390 --> 00:00:14.570
+Pode utilizar uma coluna de JSONB e como que o índice faz diferença na consulta.
+
+5
+00:00:14.690 --> 00:00:17.790
+A gente vai usar alguns dos operadores que a gente
+
+6
+00:00:17.790 --> 00:00:19.750
+Falou e também a gente vai falar aqui,
+
+7
+00:00:19.770 --> 00:00:22.730
+Usar o explainer explain que a gente falou no último módulo, certo?
+
+8
+00:00:23.420 --> 00:00:26.520
+Então, para começar, vamos criar uma tabela.
+
+9
+00:00:28.560 --> 00:00:33.600
+Que tenha essa coluna. Vou chamar ela de produtos JSONB.
+
+10
+00:00:35.140 --> 00:00:37.760
+Vamos criar então. De produtos JSONB.
+
+11
+00:00:38.320 --> 00:00:44.220
+Ela vai ter. Primeira coisa. Um ID. Que vai ser um serial primary key.
+
+12
+00:00:44.880 --> 00:00:46.240
+Primary key.
+
+13
+00:00:47.810 --> 00:00:50.890
+Aí ela vai ter. Um campo que se chama.
+
+14
+00:00:50.910 --> 00:00:54.790
+Uma coluna que se chama. Nome do tipo. VARCHAR de 100.
+
+15
+00:00:56.200 --> 00:01:00.240
+E ela vai ter um campo que se chama. Detalhes do tipo JSONB.
+
+16
+00:01:00.610 --> 00:01:02.830
+Que é o que a gente quer entender aqui.
+
+17
+00:01:03.910 --> 00:01:06.030
+Beleza. Tabela criada.
+
+18
+00:01:06.730 --> 00:01:10.590
+Agora a gente tem que inserir informações nessa tabela.
+
+19
+00:01:10.590 --> 00:01:16.530
+Vamos inserir aqui uma linha. Então, insert into produtos
+
+20
+00:01:17.270 --> 00:01:20.030
+de JSONB.
+
+21
+00:01:22.010 --> 00:01:26.350
+Vou inserir o nome e detalhes. Certo?
+
+22
+00:01:27.280 --> 00:01:28.620
+Com os seguintes valores.
+
+23
+00:01:29.160 --> 00:01:30.380
+Vamos lá.
+
+24
+00:01:30.890 --> 00:01:34.410
+Primeiro vai ser o smartphone X.
+
+25
+00:01:36.220 --> 00:01:40.820
+E ele vai ter quais detalhes? Vamos lá. Ele vai ser da cor
+
+26
+00:01:42.040 --> 00:01:44.760
+preto.
+
+27
+00:01:48.360 --> 00:01:50.740
+Ele tem
+
+28
+00:01:51.310 --> 00:01:58.800
+um estoque. Opa. Ele tem um estoque. Aí
+
+29
+00:02:00.050 --> 00:02:02.310
+foi.
+
+30
+00:02:03.120 --> 00:02:07.160
+Um estoque de 50.
+
+31
+00:02:09.260 --> 00:02:12.160
+E ele tem as tags, vamos
+
+32
+00:02:12.730 --> 00:02:15.650
+pensar numa tag aqui, isso é uma rede de tags.
+
+33
+00:02:16.180 --> 00:02:22.430
+Então ele vai ter a tag eletrônico e ele vai ter a tag
+
+34
+00:02:23.330 --> 00:02:27.370
+lançamento. Perfeito.
+
+35
+00:02:27.930 --> 00:02:34.350
+Então a gente fecha aqui, fecha aqui, fecha aqui e fecha aqui.
+
+36
+00:02:36.620 --> 00:02:40.280
+Então, inserindo produtos de JSONB, nome e detalhes,
+
+37
+00:02:40.280 --> 00:02:43.480
+os valores, o nome e os detalhes, cor preto,
+
+38
+00:02:43.480 --> 00:02:46.560
+estoque 50 e as tags de eletrônico lançamento,
+
+39
+00:02:46.640 --> 00:02:49.800
+certo? Beleza. Vamos inserir outras linhas aqui?
+
+40
+00:02:49.900 --> 00:02:52.660
+Para não escrever tudo, vamos repetir o comando.
+
+41
+00:02:52.660 --> 00:02:57.500
+Vamos mudar aqui o smartphone Y, vai ser da cor prata,
+
+42
+00:02:57.840 --> 00:03:03.240
+ele só tem o estoque 10 e ele vai ser também um eletrônico.
+
+43
+00:03:03.820 --> 00:03:09.240
+Só que dessa vez ele não é lançamento. Ele é categoria vestimenta.
+
+44
+00:03:11.110 --> 00:03:14.290
+E vamos colocar mais um aqui.
+
+45
+00:03:14.470 --> 00:03:19.490
+Vamos colocar agora um pônei sem fio.
+
+46
+00:03:20.680 --> 00:03:27.110
+Ele vai ser da cor branca. É branco. Ele tem o estoque 150.
+
+47
+00:03:27.990 --> 00:03:40.030
+E as tags dele são acessório. Vamos mudar a ordem aqui. Acessório. Eletrônico. Eletrônico.
+
+48
+00:03:40.800 --> 00:03:47.300
+Beleza. Tudo inserido. Vamos ver se está inserido certinho. Só para a gente, né? Selecionar de
+
+49
+00:03:48.400 --> 00:03:50.320
+produtos JSONB.
+
+50
+00:03:51.580 --> 00:03:55.180
+Está aí. Então, a gente está com a nossa tabela pronta.
+
+51
+00:03:55.900 --> 00:04:02.000
+E está com os nossos... Nossa coluna de zombie aqui,
+
+52
+00:04:02.020 --> 00:04:05.780
+populada. Vamos fazer, então, o comando explain analyze.
+
+53
+00:04:07.600 --> 00:04:13.090
+eu vou dar um select eu quero saber o nome só o
+
+54
+00:04:13.090 --> 00:04:19.210
+nome da produtos mas eu quero
+
+55
+00:04:19.210 --> 00:04:23.160
+saber o nome filtrado pelos detalhes
+
+56
+00:04:23.160 --> 00:04:28.900
+e o que eu quero filtrar o nosso primeiro operador aqui eu
+
+57
+00:04:28.900 --> 00:04:33.760
+quero fazer uma consulta então nesse operador eu quero consultar o meu JSON
+
+58
+00:04:34.880 --> 00:04:39.220
+Todos que possuem tags, certo?
+
+59
+00:04:40.850 --> 00:04:49.130
+Tag com o valor lançamento. Lançamento.
+
+60
+00:04:50.400 --> 00:04:56.060
+Então eu quero fazer essa consulta, tá certo? Tá certo, espero eu.
+
+61
+00:04:56.600 --> 00:04:59.720
+Eu vou consultar aqui todos os produtos,
+
+62
+00:04:59.720 --> 00:05:05.700
+o nome de todos os produtos que tenham lançamento dentro da tag, dentro do JSONB.
+
+63
+00:05:06.380 --> 00:05:09.240
+Então o operador aqui vai validar e
+
+64
+00:05:09.560 --> 00:05:13.500
+a gente tem lançamento dentro de tags.
+
+65
+00:05:14.150 --> 00:05:17.330
+Por que que ele deu? Ele deu um explain, tá escrito errado.
+
+66
+00:05:17.630 --> 00:05:21.550
+Tá escrito errado explain e aí não vai funcionar, né? Mas vamos lá. Tá aí.
+
+67
+00:05:22.390 --> 00:05:24.990
+Então ele fez um sequential scan. Olha aqui.
+
+68
+00:05:25.130 --> 00:05:29.130
+Por que que ele fez um sequential scan? Ele teve que ler a tabela inteira,
+
+69
+00:05:29.130 --> 00:05:33.510
+procurar dentro do nosso JSONB para conseguir fazer
+
+70
+00:05:33.510 --> 00:05:35.470
+esse filtro que eu pedi para ele.
+
+71
+00:05:35.930 --> 00:05:37.950
+Legal, como que a gente resolve isso?
+
+72
+00:05:38.600 --> 00:05:43.300
+A gente tem um tipo de índice específico para JSONB, que é o índice GIN,
+
+73
+00:05:43.300 --> 00:05:48.340
+né? O GIN. Então, vamos criar ele. Vamos lá, um create, index,
+
+74
+00:05:48.850 --> 00:05:51.630
+vamos dar aqui o nome de index,
+
+75
+00:05:51.730 --> 00:05:57.120
+produtos, detalhes, G,
+
+76
+00:05:57.820 --> 00:06:01.180
+certo? Vai ser criado na produtos
+
+77
+00:06:01.850 --> 00:06:03.290
+JSONB,
+
+78
+00:06:06.020 --> 00:06:11.690
+usando o GIN, using GIN, Na coluna detalhes.
+
+79
+00:06:12.510 --> 00:06:14.370
+Então como eu falei. O comando é igual.
+
+80
+00:06:14.610 --> 00:06:19.270
+Só que você fala ali especificamente para usar o tipo DIN.
+
+81
+00:06:20.090 --> 00:06:25.090
+Beleza. O índice está criado. Se a gente só repetir agora o XP Analyze.
+
+82
+00:06:25.630 --> 00:06:27.910
+A gente vai ter um sexcan de novo.
+
+83
+00:06:28.010 --> 00:06:32.310
+Por que que deu sexcan de novo? No último módulo eu falei que.
+
+84
+00:06:32.910 --> 00:06:39.170
+Que a gente. Quando tem pouquíssimas linhas. É mais rápido colocar em memória.
+
+85
+00:06:39.680 --> 00:06:42.000
+Existe um comando que a gente pode dar aqui
+
+86
+00:06:42.000 --> 00:06:46.460
+que força ele a não utilizar sequential scan.
+
+87
+00:06:47.760 --> 00:06:49.980
+Ele é um
+
+88
+00:06:50.580 --> 00:06:56.020
+comando que não é bom de ser utilizado em produção,
+
+89
+00:06:56.340 --> 00:06:59.940
+né? Mas, para fins didáticos,
+
+90
+00:07:00.060 --> 00:07:06.040
+vamos desabilitar ele só para vocês
+
+91
+00:07:06.040 --> 00:07:09.900
+conseguirem ver que está utilizando o índice, tá?
+
+92
+00:07:11.150 --> 00:07:13.770
+Deixa eu só... Ele é enableSecScan,
+
+93
+00:07:13.810 --> 00:07:17.130
+eu só não me lembro se a gente consegue aplicar direto aqui.
+
+94
+00:07:18.400 --> 00:07:22.800
+Eu acho que sim. Vamos fazer direto aqui. Set
+
+95
+00:07:23.570 --> 00:07:28.310
+enableSecScan
+
+96
+00:07:29.590 --> 00:07:32.320
+igual a off.
+
+97
+00:07:34.450 --> 00:07:36.890
+Beleza. Vamos rodar de novo? Pronto.
+
+98
+00:07:37.810 --> 00:07:40.690
+Eu desabilitei o CXCAN. Isso aqui, lembrando pessoal,
+
+99
+00:07:40.810 --> 00:07:45.070
+isso aqui não é para ser utilizado em produção, não é para ser utilizado,
+
+100
+00:07:45.070 --> 00:07:47.970
+é só para fins didáticos mostrar que ele passa
+
+101
+00:07:47.970 --> 00:07:49.710
+A utilizar o índice que a gente criou.
+
+102
+00:07:50.190 --> 00:07:52.830
+Então ele fez a mesma consulta,
+
+103
+00:07:52.830 --> 00:07:57.890
+dessa vez utilizando o índice DIN que a gente criou.
+
+104
+00:07:58.010 --> 00:08:01.270
+Está aqui o índice que a gente criou. Então mostra aqui.
+
+105
+00:08:01.820 --> 00:08:03.440
+Tem sim como ter ganho,
+
+106
+00:08:03.440 --> 00:08:07.100
+tem sim como melhorar a performance utilizando
+
+107
+00:08:07.100 --> 00:08:09.520
+índices específicos para dentro do JSONB.
+
+108
+00:08:09.640 --> 00:08:13.460
+De novo, aqui, como são pouquíssimas linhas, é muito rápido,
+
+109
+00:08:13.500 --> 00:08:16.740
+a gente não consegue fazer essa análise tão detalhada,
+
+110
+00:08:16.800 --> 00:08:21.180
+mas eu consegui mostrar que antes de criar o índice ele usa o seqscan,
+
+111
+00:08:21.280 --> 00:08:24.340
+depois de criar o índice ele usa sim o índice, tá?
+
+112
+00:08:24.860 --> 00:08:29.050
+Esse é o primeiro... primeira demonstração que eu queria fazer.
+
+113
+00:08:29.390 --> 00:08:33.390
+Mas é legal a gente falar de alguns outros operadores aqui, ó. Por exemplo,
+
+114
+00:08:33.510 --> 00:08:38.880
+aquele operador que é as duas setinhas, que eu falei que é muito utilizado,
+
+115
+00:08:38.960 --> 00:08:42.440
+né? Vamos fazer aqui um select. Agora um select seco.
+
+116
+00:08:43.080 --> 00:08:48.940
+Select, nome e detalhes. E aí, o que eu quero no detalhes?
+
+117
+00:08:49.020 --> 00:08:55.340
+Ó, o nosso operador. Eu quero a cor como cor.
+
+118
+00:08:58.210 --> 00:08:59.530
+produtos JSONB.
+
+119
+00:09:00.920 --> 00:09:03.860
+Então, esse operador aqui,
+
+120
+00:09:04.020 --> 00:09:10.480
+eu consigo extrair os valores desta chave de dentro do meu JSON.
+
+121
+00:09:11.040 --> 00:09:17.200
+Esse é um dos operadores que a gente aprendeu ali e que é muito útil.
+
+122
+00:09:17.340 --> 00:09:19.440
+O outro é de perguntar se o campo existe.
+
+123
+00:09:19.840 --> 00:09:24.000
+Vamos fazer aqui. Select nome from produtos.
+
+124
+00:09:27.570 --> 00:09:34.400
+Produtos JSONB. Where. Detalhes.
+
+125
+00:09:36.460 --> 00:09:38.160
+Detalhes que contenham
+
+126
+00:09:38.870 --> 00:09:41.330
+estoque. Está
+
+127
+00:09:43.310 --> 00:09:47.290
+aí. Então ele buscou quais que têm estoque.
+
+128
+00:09:47.840 --> 00:09:52.920
+Todos esses aqui. Então esse operador pergunta se aquela tag existe.
+
+129
+00:09:53.220 --> 00:09:58.380
+Esse operador extrai o valor de uma chave dentro do nosso JSON.
+
+130
+00:09:59.050 --> 00:10:01.310
+E a gente viu aqui em cima que a gente
+
+131
+00:10:01.310 --> 00:10:06.310
+consegue criar índices DIN para pesquisas específicas dentro do nosso JSON.
+
+132
+00:10:06.570 --> 00:10:09.890
+E ele utiliza esse índice para fazer a consulta.
+
+133
+00:10:09.950 --> 00:10:13.610
+Certo? Então a gente criou uma tabela com coluna JSONB,
+
+134
+00:10:13.730 --> 00:10:17.250
+usou o EXPLAIN ANALYZE para mostrar uma consulta sem índice,
+
+135
+00:10:17.410 --> 00:10:21.410
+criou um índice e mostrou de novo essa consulta com índice.
+
+136
+00:10:21.510 --> 00:10:23.670
+A gente tem todos os ganhos que a gente tem
+
+137
+00:10:23.670 --> 00:10:27.610
+como se estivesse utilizando índices em colunas relacionais.
+
+138
+00:10:27.950 --> 00:10:34.210
+mas com essa flexibilidade da evolução do esquema de dados de um banco NoSQL. Certo?
+
+139
+00:10:34.270 --> 00:10:37.990
+Eu acho que era isso para o módulo 6, a gente se vê no próximo vídeo.
+

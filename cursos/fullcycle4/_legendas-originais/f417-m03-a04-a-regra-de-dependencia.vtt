@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:00.440 --> 00:00:28.470
+Nesta aula, nós vamos falar sobre a regra de dependência, que é a regra mais primordial da Clean Architecture, a regra de ouro. Tudo parte daqui. Todos os autores vão acabar caindo nessa regra de dependência. Vamos fazer uma comparação entre uma arquitetura tradicional, como um MVC até, e a Clean Architecture. Numa arquitetura tradicional, a lógica de negócio depende do banco de dados. Mesmo você trabalhando com MVC,
+
+2
+00:00:29.660 --> 00:00:59.450
+Você vai tender a trabalhar ali misturando os seus dados, a lógica de negócio com o banco de dados, muitas vezes nem tendo uma entidade específica. Então, tem essa dependência mesmo assim. Não é possível testar a lógica sem o banco de dados, nós já vimos isso ali no projeto, mas mesmo que eu tivesse uma separação um pouco melhor, ainda assim eu dependeria muito do banco de dados e obviamente eu tenho dificuldade para trocar o banco de dados e as tecnologias.
+
+3
+00:00:59.770 --> 00:01:20.200
+A arquitetura MVC não se preocupa com esses detalhes. Ela separa em três camadas, mas em como que você vai fazer as dependências dos componentes do projeto, ela não liga pra isso. As mudanças do framework vão afetar a lógica de negócio. Você está dependendo
+
+4
+00:01:20.370 --> 00:01:48.130
+do HTTP do seu framework, então mudanças ali vão acabar afetando os dados que estão começando a fazer o processamento, mudou a versão do framework, pode fazer uma transformação em vários locais. E nós vamos ter aqueles efeitos em cascatas, mudou a UI, mudou alguma coisa, sai afetando uma série de áreas que deveria ter uma barreira até onde essas mudanças vão acontecer. Ou seja, nós temos um acoplamento muito forte
+
+5
+00:01:49.280 --> 00:02:17.090
+Mesmo que você tenha ali uma camada de negócio que você tentou emular, você vai receber um MySQL connection e depender de detalhes do banco de dados. Você vai trabalhar com o banco de dados diretamente, sem ter essa separação do cálculo de desconto das questões do pedido. Ao contrário da CleanArchitecture, que a lógica de negócio é independente do banco de dados. Ela não tem nenhuma dependência.
+
+6
+00:02:18.320 --> 00:02:25.530
+O banco de dados se instale como um agente que é usado para que nós armazenemos as informações necessárias.
+
+7
+00:02:26.950 --> 00:02:48.970
+É fácil de testar porque, uma vez que nós temos até a orientação a objetos como paradigma principal, nós temos as interfaces. A interface é o agente principal nesse ponto. A interface permite que você deixe a opção aberta para passar um mock do database ou o próprio database ou até uma outra instância necessária.
+
+8
+00:02:48.970 --> 00:03:16.860
+Trocar bancos de dados ou qualquer outra coisa é muito simples. Você muda um arquivo ou muda poucos arquivos. A mudança é limitada por conta dessas barreiras, desses limites arquiteturais que vão sendo impostos. Mudanças no framework não vão afetar a lógica de negócio justamente por conta dessas separações. As mudanças são isoladas. Quando nós formos mexer com os dados de...
+
+9
+00:03:17.470 --> 00:03:44.620
+pedido, não precisa necessariamente trabalhar com repositório, mas a gente vai ter algo que vai administrar os dados de order separado das regras de negócio de order. São duas coisas diferentes. Order repository, o conceito de repositório, vai apenas armazenar os dados. Não tem preocupação nenhuma em calcular desconto. Ela só vai pegar os objetos, vai fazer o update, vai fazer o delete, vai fazer a recuperação dele.
+
+10
+00:03:45.720 --> 00:03:52.420
+O OrderService que nós criamos, ele recebe essa interface via construtor.
+
+11
+00:03:53.160 --> 00:04:21.430
+Então, a interface deixa essas opções abertas, eu posso fazer qualquer coisa em cima dela, estipulando o contrato que eu preciso. Nós vamos apenas chamar o repositório save, não importa se por trás está uma SQL, Postgres ou qualquer coisa que seja. Então, ainda assim, obviamente, nós temos o acoplamento, mas a questão é a mudança de mentalidade, o acoplamento é fraco, justamente porque nós temos o princípio das setas estarem apontando para dentro,
+
+12
+00:04:21.430 --> 00:04:51.210
+Então, aqui, veja, nós já temos a definição da regra de dependência. Os setas estão apontando para use cases e entities. Um projeto tradicional e o nosso projeto estão apontando o contrário, porque são as regras de negócio que dependem da web, que dependem do banco de dados, que dependem de comunicação externa.
+
+13
+00:04:53.640 --> 00:05:21.380
+Entende a diferença? A nossa aplicação acaba não sendo protagonista. Muitas vezes acaba sendo coadjuvante. Então, quando nós temos um cenário como esse, as dependências de uma aplicação tradicional apontam-se para baixo, enquanto a da Clean Architecture aponta para dentro, para as políticas. Essa questão de para onde apontar, isso obviamente depende de como você está fazendo o diagrama. Então, eu gosto muito de falar, às vezes,
+
+14
+00:05:21.700 --> 00:05:46.240
+aponta para dentro ou para fora, tudo depende de como está o diagrama, mas o ponto é que o sentido tem que apontar, a dependência tem que apontar sempre para o núcleo do projeto e não para os detalhes, não para o banco de dados e sim para a lógica de negócio. Então na clinha Texture, testabilidade e adaptação a mudanças é fácil.
+
+15
+00:05:46.630 --> 00:06:15.060
+enquanto para uma aplicação tradicional vai se tornando cada vez mais difícil. Ela pode ser fácil no início, mas em algum momento você vai perdendo o controle e vai ficando engessado. Aqui nós temos também dois conceitos que eu quero falar, que eles estão no livro, é importante que você entenda, porque muitas vezes é mencionado políticas de alto nível e políticas de baixo nível. Quando eu estou falando de políticas de alto nível, são as regras de negócio.
+
+16
+00:06:16.180 --> 00:06:37.340
+Exatamente o que nós estamos falando aqui de Use Cases, de Entities. Políticas de baixo nível são bancos de dados, essas estruturas dos ORMs, esses detalhes de tecnologia também. Isso pode ser falado como código de alto nível ou código de baixo nível, é a mesma coisa. Aqui nós temos
+
+17
+00:06:38.380 --> 00:07:06.140
+Uma foto tirada diretamente do livro que mostra exatamente a questão do limite. Tudo passa por essa questão do limite. A dependência, ela cria essa limitação. Ela cria essa barreira para que as mudanças só atinjam uma parte do código, permitindo que as outras estejam estáveis. Quanto mais um código não muda, mais estável ele se torna. Então, quando eu tenho as minhas regras de negócio,
+
+18
+00:07:06.780 --> 00:07:23.570
+E elas dependem ali do banco de dados. Obviamente, para poder orquestrar, eu preciso salvar as informações. Então, eu tenho uma interface do banco de dados. Eu dependo da interface. Veja a seta. Ela aponta para a interface. Mas aqui, nessa linha vermelha, há limitação.
+
+19
+00:07:24.720 --> 00:07:43.390
+é a partir dessa porta de entrada, como é definido na arquitetura hexagonal, que vamos ter a estrutura de acesso ao banco para, sim, acessar o banco. Então, se eu tenho mudanças no banco, questões de como eu vou armazenar, enfim, carries ou coisas do tipo, só vai afetar essa parte.
+
+20
+00:07:43.390 --> 00:08:11.350
+e não as minhas regras de negócio. Então, isso que é o limite, o Uncle Bob chama de limite arquitetural. Muitas vezes nós podemos querer quebrar por questões de conveniência, porque nem sempre a situação é perfeita. Vamos ter um esboço de como que seria o nosso controller de order controller com esse novo conceito. Nós teríamos o createOtherUseCase
+
+21
+00:08:11.800 --> 00:08:37.990
+que receberia a dependência do banco de dados através desse DB connection. Aqui é uma interface. Nós não temos noção exatamente, não importa qual é o banco de dados. E toda a regra de negócio vai acontecer aqui, a orquestração dela. Orquestração da regra de negócio. Usando...
+
+22
+00:08:39.290 --> 00:09:04.440
+uma entidade order e outras que forem necessárias. Ele vai executar e pronto. Então, grande parte desse código que está aqui no createOrder iria pra dentro do useCase e nós teríamos que melhorar algumas coisas também. Mas no final das contas eu teria um const useCase
+
+23
+00:09:07.170 --> 00:09:36.920
+que obviamente seria bom aqui trabalhar com injeção de dependência e tudo mais aí entraria outras questões de como que nós vamos administrar essas instâncias, mas faríamos exatamente dessa forma. E aqui passa o HackBor e eu passo os dados um pouco mais formatados, mas veja a diferença. O nosso controller teria essas poucas linhas, porque ele é apenas um contexto
+
+24
+00:09:37.040 --> 00:10:06.840
+uma forma de acessar essa regra de negócio. Então, o meu useCase não sabe da API, não sabe do Express, justamente porque nós estamos sempre mantendo a dependência para um lado. Então, nós temos regras como as entidades não conhecem os useCases, useCases não conhecem os controllers. Quando nós temos esse fluxo aqui,
+
+25
+00:10:07.570 --> 00:10:36.440
+Então, a camada atual só conhece a camada adjacente a ela. Então, o useCase só vai conhecer entidades. Controler só vai conhecer useCase. Então, a camada tem contato com a sua camada interna. E ainda podemos trabalhar contra a regra que aí há uma discussão, tem uma quebra disso, algumas empresas e pessoas vão trabalhando dessa forma.
+
+26
+00:10:36.940 --> 00:11:04.270
+Quando eu estou processando o useCase no controller, talvez o useCase possa ser compelido ou querer retornar à entidade que foi manipulada ali. Então, o controller poderia ter acesso ao objeto da entidade. No livro, o Uncle Bob tem a visão que isso não seria legal, justamente porque eu estou fazendo uma transposição de camada.
+
+27
+00:11:04.700 --> 00:11:29.750
+O controller não deveria ter acesso direto à entidade. Se o useCase vai retornar um dado, retorne um dado mais puro. E aí, o controller que tem autonomia de fazer o que quiser com aqueles dados. Então, eu teria aqui um result ou se fosse apenas os dados do pedido, um order result ou algo assim.
+
+28
+00:11:30.340 --> 00:11:50.870
+condensa todos os dados necessários mas não expõe exatamente não tem que eu fazer aqui um import de order from qualquer caminho que seja para poder importar também não estou importando é uma camada mais interna que eu não estou ligado diretamente então são essas barreiras
+
+29
+00:11:52.090 --> 00:12:18.840
+essas regras que fazem com que a gente tenha mais estabilidade. Aqui nós temos esse fluxo de dados em ambos os sentidos, mas com dependências de código-fonte que aponta para dentro. Dados podem fluir de fora para dentro via chamados de método. É justamente isso que o controlo chama de use case. Dados podem fluir de dentro para fora.
+
+30
+00:12:20.020 --> 00:12:45.230
+justamente via retorno, porque quando eu chamo useCasing, eu invoco uma chamada, eu tenho resultado. Então, ele é acessível através da chamada, eu passo dados para ele, e eu tenho a saída de informações. Mas os importes, dependências, sempre apontam para dentro. Então, nós não vamos ter, em nenhum momento,
+
+31
+00:12:45.350 --> 00:13:12.040
+criar isso aqui no arquivo separado, não teria aqui um MySQL, um Postgres, ou a importação de uma tecnologia para que faça com que o meu use case dependa disso, justamente para poder fazer o isolamento dessa infraestrutura, senão a gente acaba invertendo aquela seta que está ali no diagrama. Então é assim que funciona a regra de dependência.
+

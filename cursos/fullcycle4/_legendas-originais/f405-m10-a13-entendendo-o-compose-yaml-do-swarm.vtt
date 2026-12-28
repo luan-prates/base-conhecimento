@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.690 --> 00:00:17.900
+Nesta aula nós vamos entender os detalhes que estão configurados no arquivo de Docker Compose voltado para o Swarm. Como eu já havia falado em outras aulas aqui no capítulo, um Docker Compose padrão pode funcionar logo de cara no Docker Swarm.
+
+2
+00:00:18.000 --> 00:00:42.120
+O que vai acontecer, às vezes, é ele vai apresentar alguns warnings dizendo que algumas instruções não funcionam, como o próprio build, que ele não faz build. Então ele descarta, ele totalmente ignora. Já outras instruções, pode fazer ele dar um erro, você vai lá e faz a correção também. Então eu criei esse arquivo juntamente com o compose.prod.yml
+
+3
+00:00:42.670 --> 00:01:10.350
+é o ComposeProdSwarm.yml e tem vários comentários que servem como material adicional para que você entenda as configurações além do que eu vou falar aqui na aula. Então, como eu já disse, em grande parte, vamos dizer que ele é uns 90% igual ao que nós tínhamos feito antes. Mas a primeira diferença em relação à rede, que antes utilizávamos Bridge, que era uma rede
+
+4
+00:01:10.690 --> 00:01:38.500
+virtualizada que ele criava para comunicação dos containers mas quando você está com o swarm na verdade dá até para trabalhar com a bridge com um no só mas quando você tem esses vários nós precisa da rede overlay que é uma rede preparada para essa comunicação distribuída então a diferença foi essa do restante é igual em questão dos volumes não mudou nada
+
+5
+00:01:42.070 --> 00:02:05.280
+Tem aqui também o volume do applogs. Aí tem as configurações dos dois arquivos, a parte de configs que eu já tinha falado, a parte de secrets também que mudou. Aí vem o primeiro serviço. Não temos nenhuma diferença em imagem, network. Agora, aqui na porta, apesar de não ter nenhuma diferença, eu coloquei uma forma
+
+6
+00:02:06.630 --> 00:02:27.520
+mais elegante, se quisermos passar. No final das contas, o que está acontecendo é essa forma quando eu faço a exposição de porta, que nós vamos usar o ingress. Estamos publicando na porta 80, mas vai ser o ingress que vai organizar tanto a saída quanto a entrada
+
+7
+00:02:27.870 --> 00:02:49.980
+das chamadas que estão acontecendo. Então, ele faz ali o load balancer entre os nós, enfim, nós já conversamos sobre isso também. Aí tem a configuração dos arquivos do nginx que já vimos feito. E na parte de dependências tem uma diferença substancial, porque no arquivo padrão
+
+8
+00:02:51.260 --> 00:03:16.420
+dependências, poderia olhar o nível do container, se o serviço iniciou, se o serviço iniciou, está saudável. O Docker Swarm não tem isso. O Depends On é apenas uma lista comum. O que você vai fazer é apenas colocar... Ah, o Nginx depende do app.
+
+9
+00:03:18.430 --> 00:03:44.110
+e fazer a configuração do health check. O health check que vai garantir se o serviço está de pé ou não, só me começa a apresentar alguns alertas na hora de você fazer a sua configuração. Através desse próprio health check, vamos supor que o app não esteja funcionando, o próprio Nginx já vai começar a apresentar problemas também.
+
+10
+00:03:45.890 --> 00:04:08.060
+Na parte de deploy teve as três réplicas configuradas para o nginx, reservations e uma mudança. E tem a parte do restart policy. Temos o restart padrão. Esse restart não funciona no Docker Swarm. Tem lá as opções always, failure, unless stopped.
+
+11
+00:04:09.190 --> 00:04:23.370
+Nada disso vai funcionar, ele vai ignorar totalmente. Se você quer criar uma política de restart, tem que ser dentro de deploy. Nas condições descritas, ele vai reiniciar apenas se falhar com esse condition on failure.
+
+12
+00:04:24.260 --> 00:04:50.700
+vai tentar no máximo 3 tentativas e o delay entre as retentativas é de 5 segundos tem o window que determina uma janela que se caso ele rodar por 30 segundos é como a janela para poder analisar se tá ok se ele rodou 30 segundos sem falhar então ele reseta o contador de retentativas então a política mais
+
+13
+00:04:50.700 --> 00:05:19.190
+específica, podemos especificar mais informações para poder adequar a um contexto ao contrário de um Docker Compose padrão. O login não mudou nada, login, labels, a mesma coisa. Para o caso da imagem, a build é mais uma instrução que não é reconhecida, então não precisa nem colocar aqui, a não ser que quiséssemos fazer o build localmente dessa imagem, poderia deixar, até que isso não tem problema.
+
+14
+00:05:19.270 --> 00:05:48.060
+Parte de networks não mudou. Secrets está especificado como estava antes. Logs, nada. Depends on, como eu já falei, não pode ser específico. Tem que ser apenas uma lista. Deploy não mudou nada. Aí vem esses dois blocos que determinam como nós vamos atualizar esse serviço.
+
+15
+00:05:48.800 --> 00:06:12.700
+E como vai ser feito o rollback? Aqui nós estamos dizendo, com o paralelismo igual a 1, que ele vai atualizar uma réplica por vez, esperando um delay de 10 segundos entre as atualizações. Inicia uma nova versão antes de parar a antiga, justamente para que a gente tenha um
+
+16
+00:06:13.240 --> 00:06:39.750
+Dá um time e se falhar, ele faz o rollback, ou seja, se eu não conseguir fazer o deploy, ele tira as instâncias, deixa as instâncias antigas ou até recria elas se for necessário. Aqui na parte de rollback, temos também como é feito o rollback, uma réplica por vez e uma espera de 5 segundos entre elas. Existem também
+
+17
+00:06:39.750 --> 00:07:08.250
+outras opções que podem ser passadas. Então, aqui nós já podemos trabalhar com esse rollback automatizado e organizar como ele vai fazer as atualizações. Cada tipo de aplicação pode ter uma necessidade. O restart tem só outros tempos em relação ao nginx. Login labels são a mesma coisa.
+
+18
+00:07:09.200 --> 00:07:33.210
+E aqui tem uma diferença em relação ao Secured Ops. No momento, o Secured Ops não é suportado, então não dá pra trabalhar aqui com SecComp ou AppArmor, no caso do Swarm. Você pode trabalhar apenas com Capabilities. Então, drop todas e habilite apenas as que sejam necessárias.
+
+19
+00:07:35.810 --> 00:08:02.570
+Na parte do Postgres, imagem é a mesma coisa, Network é a mesma coisa, variável de ambiente, Secret A única diferença em relação àquele Placement Constraints Justamente para poder criar o banco de dados apenas no nó específico e o volume lá Mas tem a parte do Shared Memory Size que ele não é compatível também, no momento não temos
+
+20
+00:08:04.180 --> 00:08:17.150
+como habilitar essa opção no Suave. Inclusive essa opção aqui também, eu vou até removê-la, ela ficou aqui de gaiata no navio.
+
+21
+00:08:18.280 --> 00:08:42.030
+Então, esse aqui é o Docker Swarm. Temos basicamente as opções de restart, mais apuradas, e como que vai ser feito o deploy, se eu quero esse zero-downtime, obviamente nós vamos acabar querendo, e como vai ser feito o rollback. De resto, vai ser o gerenciamento dos comandos, como você vai fazer o rollback e os novos deploys da aplicação.
+

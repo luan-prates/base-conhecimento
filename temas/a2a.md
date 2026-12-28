@@ -42,3 +42,7 @@ Nenhuma aula com foco neste tema.
 - [LangGraph part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a02-langgraph-part-1.md) — Protocolos de Comunicação, material, 6 menções
 - [Ecossistema Final part 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a05-ecossistema-final-part-1.md) — Protocolos de Comunicação, 05:47, 6 menções
 - [Observabilidade (OTel)](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m07-arquiteturas-multi-agente/fc16-m07-a04-observabilidade-otel.md) — Protocolos de Comunicação, 33:43, 16 menções
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

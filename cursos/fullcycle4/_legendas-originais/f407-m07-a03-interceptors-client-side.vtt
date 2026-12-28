@@ -1,0 +1,942 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.880
+Pessoal, eu deixei a nossa aplicação lá do lado do server sendo executada
+
+2
+00:00:03.880 --> 00:00:07.440
+e agora eu farei uma chamada aqui no nosso client inode.
+
+3
+00:00:07.920 --> 00:00:12.500
+Eu estou com o método unário descomentado, então esse será o método que nós iremos chamar.
+
+4
+00:00:12.840 --> 00:00:14.960
+E é claro que nós vamos receber um status de erro.
+
+5
+00:00:15.320 --> 00:00:20.120
+Nós estamos recebendo aqui o status 16, que indica que nós temos um token inválido
+
+6
+00:00:20.120 --> 00:00:23.880
+ou que nós não temos um token, que inclusive é o caso aqui da nossa aplicação.
+
+7
+00:00:30.900 --> 00:00:37.600
+Nós não estamos enviando o meta-deira de autorização nas nossas chamadas, nós precisamos adicioná-lo. Para isso nós podemos utilizar o interceptor, não faz sentido nós replicarmos, colocarmos essa lógica em cada uma das nossas chamadas.
+
+8
+00:00:38.040 --> 00:00:46.840
+Faz mais sentido nós termos ali, termos na verdade, uma lógica global que antes de cada chamada ser iniciada já adiciona esse
+
+9
+00:00:46.840 --> 00:00:52.120
+toque de autorização Então vamos lá nós iremos aqui definir uma nova função eu estou colocando
+
+10
+00:00:52.120 --> 00:00:56.940
+tudo no mesmo arquivo mas é claro que na vida real você dividiria toda essa lógica aqui em vários
+
+11
+00:00:56.940 --> 00:01:01.660
+arquivos tá mas é só para nós mantemos aqui mais simples nós teremos aqui uma function
+
+12
+00:01:04.940 --> 00:01:05.460
+Nós teremos aqui uma function, que será o nosso offInterceptor,
+
+13
+00:01:11.100 --> 00:01:13.100
+e esse interceptor sempre recebe um options e ele recebe o nosso nextCall.
+
+14
+00:01:19.020 --> 00:01:19.300
+E aqui dentro nós precisamos de retornar ao final de rpc.interceptingCall.
+
+15
+00:01:23.220 --> 00:01:23.580
+Então todo interceptor, ele recebe options e recebe nextCall,
+
+16
+00:01:26.160 --> 00:01:28.040
+e ele retorna uma instância de intercepting call. Aqui para garantir que as próximas
+
+17
+00:01:28.040 --> 00:01:29.480
+chamadas sejam realizadas,
+
+18
+00:01:30.000 --> 00:01:32.060
+nós chamamos o nosso next call como sendo
+
+19
+00:01:32.060 --> 00:01:34.180
+o primeiro parâmetro, repassando
+
+20
+00:01:34.180 --> 00:01:35.420
+as nossas options.
+
+21
+00:01:35.980 --> 00:01:37.880
+E depois nós passamos um objeto
+
+22
+00:01:37.880 --> 00:01:40.100
+do tipo requester. E é esse carinha
+
+23
+00:01:40.100 --> 00:01:41.880
+aqui que nos permite fazer de fato
+
+24
+00:01:41.880 --> 00:01:44.300
+o registro dos nossos interceptors,
+
+25
+00:01:44.400 --> 00:01:45.560
+colocar a lógica ali
+
+26
+00:01:45.560 --> 00:01:47.880
+de interceptação, então nós
+
+27
+00:01:47.880 --> 00:01:49.740
+faremos o seguinte, nós vamos
+
+28
+00:01:49.740 --> 00:01:52.080
+instanciar um objeto do tipo
+
+29
+00:01:52.080 --> 00:01:54.240
+requester, porém utilizando
+
+30
+00:01:54.240 --> 00:01:55.500
+um requester builder
+
+31
+00:01:55.500 --> 00:01:58.120
+que a própria lib do gRPC nos oferece
+
+32
+00:01:58.120 --> 00:01:59.660
+nós vamos definir aqui então
+
+33
+00:01:59.660 --> 00:02:01.860
+requester, nós vamos
+
+34
+00:02:01.860 --> 00:02:04.180
+chamar aqui o nosso new gRPC
+
+35
+00:02:04.180 --> 00:02:05.340
+requester builder requester builder, ok Requestor, nós vamos chamar aqui o nosso new gRPC,
+
+36
+00:02:09.180 --> 00:02:10.000
+RequestorBuilder, RequestorBuilder, ok?
+
+37
+00:02:16.160 --> 00:02:16.760
+E aqui nós vamos registrar uma lógica de interceptação para o início da comunicação.
+
+38
+00:02:21.660 --> 00:02:22.020
+Observe que ao nós digitarmos aqui, nós temos o with cancel, o with have close,
+
+39
+00:02:25.820 --> 00:02:30.920
+ou seja, nós temos também alguns outros eventos que nós podemos interceptar porém no nosso caso nós queremos interceptar somente o início da nossa chamada
+
+40
+00:02:30.920 --> 00:02:37.460
+ou seja with start agora nós vamos aqui do with start receber três parâmetros nós recebemos os
+
+41
+00:02:37.460 --> 00:02:43.040
+meta data nós recebemos aqui um listener vamos falar sobre esse listener daqui a pouco e nós
+
+42
+00:02:43.040 --> 00:02:47.660
+recebemos aqui também o next para garantir que os próximos interceptors também serão chamados.
+
+43
+00:02:48.280 --> 00:02:49.620
+Aqui nós já vamos fazer o build.
+
+44
+00:02:49.820 --> 00:02:53.480
+Então ao final do registro dos nossos interceptors.
+
+45
+00:02:53.940 --> 00:02:56.280
+Nós fazemos o build do nosso objeto requester.
+
+46
+00:02:56.840 --> 00:02:59.700
+Para então nós passarmos aqui para dentro do intercepting call.
+
+47
+00:03:00.580 --> 00:03:02.600
+Aqui dentro nós teremos uma lógica bem simples.
+
+48
+00:03:02.600 --> 00:03:26.540
+Nós vamos utilizar aqui o nosso metadeira. e nós vamos adicionar ou setar, pode ser simplesmente o set, se não tiver ele adiciona, nós vamos setar aqui o header authorization passando JWT token que é o que o nosso server espera. E agora basta nós chamarmos next com os mesmos metadata e também com o mesmo listener.
+
+49
+00:03:26.660 --> 00:03:28.460
+Vamos só repassar essas duas informações.
+
+50
+00:03:29.220 --> 00:03:29.920
+E é simples assim.
+
+51
+00:03:30.400 --> 00:03:34.200
+Nós já temos aqui então, ao início de cada uma das nossas chamadas,
+
+52
+00:03:34.680 --> 00:03:38.180
+o envio do nosso token de autorização ou de autenticação.
+
+53
+00:03:38.700 --> 00:03:43.020
+Agora para nós registrarmos, basta nós virmos aqui nas opções do nosso client, tá?
+
+54
+00:03:43.020 --> 00:03:47.500
+Nós temos aqui o nosso service config. Agora nós vamos adicionar uma nova chave,
+
+55
+00:03:47.900 --> 00:03:49.640
+que será a chave de interceptors.
+
+56
+00:03:49.740 --> 00:03:53.600
+Então deixa eu só fazer aqui o ajuste, não era isso que eu queria, deixa eu voltar aqui.
+
+57
+00:03:54.780 --> 00:03:59.260
+Beleza, e agora nós teremos aqui interceptors.
+
+58
+00:04:01.160 --> 00:04:06.420
+Nós passamos aqui um array, nós vamos passar por enquanto somente esse único interceptor aqui.
+
+59
+00:04:06.820 --> 00:04:07.820
+E agora nós vamos testar.
+
+60
+00:04:07.900 --> 00:04:10.540
+Então, eu acabei de salvar aqui o nosso arquivo,
+
+61
+00:04:10.940 --> 00:04:12.600
+vou chamar novamente Node Client,
+
+62
+00:04:13.100 --> 00:04:16.200
+e nós temos um erro, porque provavelmente eu fiz alguma coisa errada, né?
+
+63
+00:04:16.700 --> 00:04:19.020
+Deixa eu verificar aqui qual que é o problema.
+
+64
+00:04:19.900 --> 00:04:22.320
+Ah, sim, nós precisamos instanciar com o new, né?
+
+65
+00:04:22.320 --> 00:04:22.600
+Claro.
+
+66
+00:04:23.180 --> 00:04:25.160
+Então, erro meu aqui, deixei passar.
+
+67
+00:04:25.600 --> 00:04:29.900
+E agora sim, agora nós temos a nossa chamada sendo executada com sucesso,
+
+68
+00:04:30.240 --> 00:04:32.980
+porque o token está sendo enviado corretamente.
+
+69
+00:04:33.440 --> 00:04:37.100
+O próximo interceptor que nós iremos criar é um interceptor de log.
+
+70
+00:04:37.100 --> 00:04:40.300
+Então, nós queremos logar tanto as mensagens que nós enviamos,
+
+71
+00:04:40.820 --> 00:04:43.560
+quanto as mensagens que nós recebemos,
+
+72
+00:04:46.480 --> 00:04:50.560
+e queremos também logar os cabeçalhos que nós recebemos né a parte de meta dele então nós vamos definir uma
+
+73
+00:04:50.560 --> 00:04:55.720
+outra função e a lógica é a mesma vamos inclusive copiar aqui essa primeira linha
+
+74
+00:04:55.720 --> 00:05:01.600
+function só que agora nós teremos o nosso login interceptor e nós vamos
+
+75
+00:05:01.600 --> 00:05:06.800
+copiar também essa última linha porque nós sempre precisamos retornar a uma instância de intercepting call.
+
+76
+00:05:07.160 --> 00:05:09.540
+Agora nós iremos utilizar novamente
+
+77
+00:05:09.540 --> 00:05:12.100
+o nosso requester builder, certo?
+
+78
+00:05:13.320 --> 00:05:15.400
+E vamos colocar aqui um wait start também,
+
+79
+00:05:15.520 --> 00:05:18.480
+então acaba que eu vou copiar tudo aqui basicamente, né?
+
+80
+00:05:18.880 --> 00:05:20.760
+Só que ao invés de nós setarmos aqui o metadata,
+
+81
+00:05:20.960 --> 00:05:21.960
+eu quero simplesmente logar.
+
+82
+00:05:22.740 --> 00:05:24.600
+Então eu vou utilizar aqui o console.log
+
+83
+00:05:24.600 --> 00:05:35.120
+metadata. conectarmos aqui o meta-data, eu quero simplesmente logar. Então eu vou utilizar aqui o console.log meta-data. Perfeito, nós precisamos aqui do next meta-data listener sempre, mas nós teremos também
+
+84
+00:05:35.120 --> 00:05:41.860
+aqui uma interceptação das mensagens que nós enviamos. Então esse withSendMessage permite que
+
+85
+00:05:41.860 --> 00:05:46.260
+a gente passe uma função que será invocada sempre que nós, do lado
+
+86
+00:05:46.260 --> 00:05:48.260
+do client, enviarmos uma mensagem.
+
+87
+00:05:48.720 --> 00:05:50.020
+Então vamos lá. Nós vamos
+
+88
+00:05:50.020 --> 00:05:52.320
+receber aqui como parâmetro a nossa
+
+89
+00:05:52.320 --> 00:05:54.220
+mensagem de fato e nós
+
+90
+00:05:54.220 --> 00:05:56.140
+vamos receber aqui também o nosso objeto
+
+91
+00:05:56.140 --> 00:05:58.000
+next. Precisamos sempre lembrar
+
+92
+00:05:58.000 --> 00:06:00.240
+de repassar a mensagem
+
+93
+00:06:00.240 --> 00:06:02.160
+para os próximos interceptors
+
+94
+00:06:02.160 --> 00:06:03.600
+e vamos dar um build aqui no final.
+
+95
+00:06:04.260 --> 00:06:06.060
+Aqui nós vamos simplesmente logar a nossa
+
+96
+00:06:06.060 --> 00:06:08.040
+mensagem, eu inclusive tenho essa lógica aqui
+
+97
+00:06:08.040 --> 00:06:09.920
+só pra nós não perdermos muito tempo
+
+98
+00:06:09.920 --> 00:06:11.660
+então nós vamos logar aqui
+
+99
+00:06:11.660 --> 00:06:13.860
+send a message e vamos dar um
+
+100
+00:06:13.860 --> 00:06:15.440
+string find a nossa mensagem
+
+101
+00:06:15.440 --> 00:06:18.120
+por fim nós chamaremos o nosso next
+
+102
+00:06:18.120 --> 00:06:19.940
+com message
+
+103
+00:06:19.940 --> 00:06:24.000
+beleza, eu acho que era só isso mesmo, demos o
+
+104
+00:06:24.000 --> 00:06:27.520
+build aqui e agora sim nós podemos fazer
+
+105
+00:06:27.520 --> 00:06:29.440
+de fato o registro desse interceptor
+
+106
+00:06:29.440 --> 00:06:31.580
+então vamos lá, vamos colocar
+
+107
+00:06:31.580 --> 00:06:33.940
+ele aqui depois no nosso ALF interceptor
+
+108
+00:06:33.940 --> 00:06:34.880
+vamos salvar
+
+109
+00:06:34.880 --> 00:06:36.960
+para nós vermos isso funcionando na prática
+
+110
+00:06:36.960 --> 00:06:39.740
+vamos utilizar aqui o método bidirecional
+
+111
+00:06:39.740 --> 00:06:40.080
+tá
+
+112
+00:06:40.080 --> 00:06:43.280
+eu estou com o teclado aqui
+
+113
+00:06:43.280 --> 00:07:09.020
+em outro idioma, então fica um pouco mais complicado, vamos salvar o arquivo, beleza, agora eu vou colocar aqui, chamar o nosso Node Client, perfeito, nós já recebemos aqui as informações de MetaData, na verdade nós já logamos o MetaData, observe que nós já temos aqui o token de autorização, temos o nosso JWT token, e isso porque nós registramos o nosso interceptor de login,
+
+114
+00:07:09.380 --> 00:07:11.660
+depois do interceptor de autenticação.
+
+115
+00:07:11.660 --> 00:07:15.320
+Se nós mudássemos a ordem, nós não iríamos ter essa informação,
+
+116
+00:07:15.520 --> 00:07:19.980
+porque essa informação aqui de autorização, ela seria adicionada depois.
+
+117
+00:07:20.480 --> 00:07:23.920
+Agora nós vamos aqui digitar a nossa mensagem,
+
+118
+00:07:24.040 --> 00:07:25.800
+então deixa eu colocar symbol
+
+119
+00:07:25.800 --> 00:07:27.700
+beleza, vou colocar aqui
+
+120
+00:07:27.700 --> 00:07:29.500
+petri4
+
+121
+00:07:29.500 --> 00:07:31.480
+e vamos verificar
+
+122
+00:07:31.480 --> 00:07:33.380
+olha, nós temos o send a message
+
+123
+00:07:33.380 --> 00:07:35.400
+então observe que o nosso interceptor aqui
+
+124
+00:07:35.400 --> 00:07:37.200
+capturou essa mensagem
+
+125
+00:07:37.200 --> 00:07:39.500
+e nós logo em seguida já recebemos
+
+126
+00:07:39.500 --> 00:07:41.760
+o retorno do lado do server
+
+127
+00:07:41.760 --> 00:07:43.200
+então nós temos aqui o preço da ação
+
+128
+00:07:43.200 --> 00:07:45.340
+porém esse retorno nós estamos
+
+129
+00:07:45.340 --> 00:07:51.240
+capturando na própria chamada tá no nosso próprio render nós descermos aqui nós temos o bidirectional
+
+130
+00:07:51.240 --> 00:07:58.880
+streaming com uma função aqui ouvindo aos eventos de data e foi essa função foi invocada ou seja o
+
+131
+00:07:58.880 --> 00:08:04.600
+nosso log interceptor ele não interceptou a resposta do server ele interceptou simplesmente
+
+132
+00:08:04.600 --> 00:08:05.860
+a mensagem que nós estamos enviando,
+
+133
+00:08:06.280 --> 00:08:09.560
+interceptou também o início da call onde nós logamos aqui metadata.
+
+134
+00:08:10.540 --> 00:08:14.440
+Para nós conseguirmos interceptar as mensagens que nós recebemos também,
+
+135
+00:08:15.080 --> 00:08:17.580
+nós precisamos de utilizar aquele objeto listener,
+
+136
+00:08:18.160 --> 00:08:20.720
+que nós vimos aqui, que eu falei que nós falaremos sobre ele depois.
+
+137
+00:08:20.720 --> 00:08:26.540
+Então esse listener aqui é o que nos possibilitará ouvir essas mensagens.
+
+138
+00:08:26.880 --> 00:08:27.660
+Para isso,
+
+139
+00:08:28.120 --> 00:08:30.080
+nós vamos sobrescrever esse listener,
+
+140
+00:08:30.260 --> 00:08:32.080
+vamos sobrescrever ele
+
+141
+00:08:32.080 --> 00:08:34.100
+aqui, e aqui nós passamos todas
+
+142
+00:08:34.100 --> 00:08:36.060
+as funções que nós queremos que
+
+143
+00:08:36.060 --> 00:08:38.080
+sejam executadas. Nós
+
+144
+00:08:38.080 --> 00:08:40.300
+vamos passar aqui o onReceiveMessage,
+
+145
+00:08:40.700 --> 00:08:41.660
+observe que ele já
+
+146
+00:08:41.660 --> 00:08:44.400
+inclusive nos sugere
+
+147
+00:08:44.400 --> 00:08:47.260
+aqui quais são os interceptors que nós podemos registrar,
+
+148
+00:08:47.640 --> 00:08:56.580
+no nosso caso por enquanto é o onReceiveMessage, nós temos aqui function, message e o nosso next,
+
+149
+00:08:56.720 --> 00:09:00.120
+então nós passamos uma função aqui que recebe o message e recebe o next,
+
+150
+00:09:00.500 --> 00:09:07.780
+e agora sim, basta nós fazermos aqui o console.log da nossa mensagem. Eu vou colocar aqui a mensagem intercepted message,
+
+151
+00:09:08.240 --> 00:09:10.620
+fazendo o string file da mensagem, perfeito,
+
+152
+00:09:11.180 --> 00:09:15.660
+e novamente não podemos esquecer de chamar o nosso next message.
+
+153
+00:09:16.040 --> 00:09:17.840
+Vamos testar também os outros interceptors.
+
+154
+00:09:18.320 --> 00:09:22.280
+Nós vamos fazer a mesma coisa aqui para o onReceiveMetadata.
+
+155
+00:09:22.760 --> 00:09:26.400
+Então observe que quando nós logamos esse metadata aqui,
+
+156
+00:09:26.500 --> 00:09:30.160
+nós, na verdade, estamos logando os metadata do lado do client.
+
+157
+00:09:30.620 --> 00:09:35.880
+Agora, quando nós ouvimos esse onMetadata aqui do listener, do withStart,
+
+158
+00:09:36.280 --> 00:09:40.720
+nós estamos logando os metadata que nós recebemos do server, tá?
+
+159
+00:09:40.960 --> 00:09:43.780
+Inclusive, eu vou deixar aqui o mesmo log que eu tinha antes, tá?
+
+160
+00:09:43.780 --> 00:09:46.020
+Vou colocar aqui log e vou
+
+161
+00:09:46.020 --> 00:09:47.920
+colocar somente aqui o metadata.
+
+162
+00:09:48.760 --> 00:09:49.960
+Vou colocar aqui
+
+163
+00:09:49.960 --> 00:09:50.440
+client
+
+164
+00:09:50.440 --> 00:09:52.500
+metadata.
+
+165
+00:09:54.480 --> 00:09:56.000
+Passando agora a metadata, beleza.
+
+166
+00:09:56.580 --> 00:09:58.020
+Então, esses daqui que
+
+167
+00:09:58.020 --> 00:09:59.620
+nós recebemos no with start
+
+168
+00:09:59.620 --> 00:10:02.040
+são os metadata do nosso client
+
+169
+00:10:02.040 --> 00:10:04.040
+e no on receive metadata
+
+170
+00:10:04.040 --> 00:10:05.640
+esses sim são do nosso server.
+
+171
+00:10:06.000 --> 00:10:11.260
+Agora nós iremos também registrar um interceptor para o nosso status.
+
+172
+00:10:11.880 --> 00:10:14.840
+Então nós conseguimos interceptar tudo que vem do nosso server,
+
+173
+00:10:14.940 --> 00:10:20.000
+nós interceptamos aqui mensagem, metadata e o status que é enviado no final.
+
+174
+00:10:20.000 --> 00:10:24.440
+Esse status aqui seria basicamente os trailers que eu mencionei na aula anterior,
+
+175
+00:10:24.620 --> 00:10:26.960
+nós vamos receber aqui no onStatus.
+
+176
+00:10:27.440 --> 00:10:36.380
+E esse onReceiveStatus aqui, ele é exatamente igual ao status que nós ouvimos, por exemplo, aqui no server streaming ou no client streaming,
+
+177
+00:10:36.500 --> 00:10:42.960
+deixa eu ver aqui se nós temos o... nós não temos o status no client streaming, mas nós poderíamos ter, tá, para obter esses trailers,
+
+178
+00:10:43.620 --> 00:10:46.600
+nós poderíamos ter também o status aqui no streaming bidirecional,
+
+179
+00:10:46.700 --> 00:10:47.720
+inclusive nós temos ele.
+
+180
+00:10:48.100 --> 00:10:50.160
+Então são os mesmos eventos.
+
+181
+00:10:50.580 --> 00:10:55.060
+Esse evento de date aqui é o mesmo evento que nós ouvimos aqui
+
+182
+00:10:55.060 --> 00:10:58.060
+no nosso interceptor de onReceiveMessage.
+
+183
+00:10:58.440 --> 00:11:00.300
+É exatamente a mesma coisa, tá?
+
+184
+00:11:00.620 --> 00:11:03.200
+Então para os interceptors você vai colocar uma lógica global
+
+185
+00:11:03.200 --> 00:11:25.860
+que se aplica a todos os métodos, agora nos eventos aqui de cada uma das chamadas você vai colocar a logamos ou o erro ou a resposta, mas nós poderíamos muito bem
+
+186
+00:11:25.860 --> 00:11:27.740
+receber aqui a nossa call
+
+187
+00:11:27.740 --> 00:11:29.780
+e, por exemplo, ouvir
+
+188
+00:11:29.780 --> 00:11:32.080
+aos Metadata, call on
+
+189
+00:11:32.080 --> 00:11:33.740
+e colocar aqui Metadata,
+
+190
+00:11:34.320 --> 00:11:36.180
+nós também iríamos receber os Metadata
+
+191
+00:11:36.180 --> 00:11:38.180
+dessa chamada caso nós precisássemos,
+
+192
+00:11:38.240 --> 00:11:40.520
+tá? Então, só a título de curiosidade,
+
+193
+00:11:40.880 --> 00:11:42.100
+nós podemos interceptar todos
+
+194
+00:11:42.100 --> 00:11:44.300
+esses eventos também a partir
+
+195
+00:11:44.300 --> 00:11:46.240
+do retorno das nossas
+
+196
+00:11:46.240 --> 00:11:52.120
+chamadas agora nós iremos aqui fazer um teste né para verificar se se tudo está funcionando
+
+197
+00:11:52.120 --> 00:11:59.920
+corretamente então deixa eu chamar aqui novamente o nosso deixa eu parar aqui primeiro a execução
+
+198
+00:11:59.920 --> 00:12:05.500
+chamar o nosso node client beleza ele está demorando aqui um tempinho para mostrar a mensagem para mim, mas
+
+199
+00:12:05.500 --> 00:12:07.820
+não é nada demais. Deixa eu colocar
+
+200
+00:12:07.820 --> 00:12:09.920
+aqui Symbol, colocar
+
+201
+00:12:09.920 --> 00:12:11.440
+novamente Petri4
+
+202
+00:12:11.440 --> 00:12:13.400
+e vamos verificar.
+
+203
+00:12:14.020 --> 00:12:15.860
+Bom, nós temos aqui o nosso Client
+
+204
+00:12:15.860 --> 00:12:17.760
+Metadata. Você pode observar que nós
+
+205
+00:12:17.760 --> 00:12:19.360
+estamos enviando o token de autorização.
+
+206
+00:12:20.280 --> 00:12:21.760
+Temos aqui agora o nosso
+
+207
+00:12:21.760 --> 00:12:22.920
+Send a Message,
+
+208
+00:12:23.840 --> 00:12:24.480
+perfeito.
+
+209
+00:12:45.020 --> 00:12:45.540
+Esse Send a Message aqui é o nosso send a message, perfeito, esse send a message aqui é o interceptor que nós acabamos de colocar, que nós já tínhamos colocado na verdade, send a message, nós temos o intercepted metadata, então esses met a minha aplicação, que é no Kestrel.
+
+210
+00:12:48.980 --> 00:12:49.360
+Todos esses metadata e esses headers, como eu disse também anteriormente,
+
+211
+00:12:52.180 --> 00:12:52.540
+eles são enviados antes da mensagem de fato.
+
+212
+00:12:57.140 --> 00:12:57.600
+E é por isso que nós recebemos aqui os metadata antes de nós interceptarmos a mensagem.
+
+213
+00:13:03.040 --> 00:13:06.720
+Então nós interceptamos a mensagem aqui e depois a mensagem também foi interceptada diretamente aqui no nosso call, no render da nossa chamada.
+
+214
+00:13:07.420 --> 00:13:13.380
+Certo? Então nós vimos aqui todos os nossos interceptors, com exceção do status.
+
+215
+00:13:13.520 --> 00:13:17.840
+Agora nós precisamos também verificar se esse intercepted status aqui está funcionando.
+
+216
+00:13:18.400 --> 00:13:22.660
+Para isso, nós vamos finalizar aqui o código que nós definimos é sair.
+
+217
+00:13:22.660 --> 00:13:24.520
+Então deixa eu colocar aqui sair.
+
+218
+00:13:24.900 --> 00:13:27.520
+E agora nós temos aqui qual finalizada com status.
+
+219
+00:13:27.520 --> 00:13:30.260
+E temos o intercepted status.
+
+220
+00:13:30.740 --> 00:13:34.380
+Então nós interceptamos o status também da forma correta.
+
+221
+00:13:34.740 --> 00:13:35.740
+E está tudo funcionando.
+
+222
+00:13:36.260 --> 00:13:38.700
+Então eu espero que você utilize com atenção.
+
+223
+00:13:39.260 --> 00:13:41.220
+E utilize da forma correta esses interceptors.
+
+224
+00:13:41.280 --> 00:13:43.160
+Eles não são para qualquer coisa.
+
+225
+00:13:43.240 --> 00:13:45.400
+Eles são exclusivos para essa lógica que ela é
+
+226
+00:13:45.400 --> 00:13:47.840
+global, você pode às vezes ter
+
+227
+00:13:47.840 --> 00:13:49.860
+um interceptor aqui que
+
+228
+00:13:49.860 --> 00:13:51.980
+envia métricas, por exemplo,
+
+229
+00:13:52.100 --> 00:13:54.020
+ou que faça cache, às vezes a ideia
+
+230
+00:13:54.020 --> 00:13:55.960
+de um cache do lado do client é bem
+
+231
+00:13:55.960 --> 00:13:57.980
+interessante, então existem
+
+232
+00:13:57.980 --> 00:13:59.820
+muitos cenários em que a utilização desses
+
+233
+00:13:59.820 --> 00:14:01.680
+interceptors é bastante útil.
+
+234
+00:14:02.220 --> 00:14:03.800
+Eu espero que você tenha gostado desse módulo,
+
+235
+00:14:04.220 --> 00:14:06.000
+vejo você na nossa próxima aula.
+

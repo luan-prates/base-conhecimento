@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:21.310
+Nesta aula nós vamos entender a arquitetura de solução do projeto exemplo que nós utilizaremos com Docker Compose voltado para a produção, mas por enquanto sem Docker Swarm. Depois nós teremos essa arquitetura de solução com Docker Swarm, mas esse projeto funcionaria no Swarm da mesma forma.
+
+2
+00:00:22.460 --> 00:00:42.220
+A ideia é ter uma aplicação web com Node.js, seja uma aplicação web convencional ou uma API, que rode com réplicas, que seja acessível ao mundo externo. Esse projeto se conecta a um banco de dados que vai ser o Postgres. Dessa forma,
+
+3
+00:00:42.590 --> 00:01:12.160
+uma vez que eu tenho réplicas, o primeiro problema que nós teríamos seria o bind portas, o que eu poderia colocar no host, no servidor 3000, container 3000. Mas eu não posso repetir isso novamente, porque se eu tenho uma outra réplica, que no caso eu tenho três réplicas dessa aplicação, eu teria que colocar no servidor 3001 e depois 3002. Como fazer com que, ao acessar o IP ou domínio,
+
+4
+00:01:13.490 --> 00:01:34.430
+se balancei entre as réplicas. Por isso que nós temos o nginx na porta 80, inclusive, facilitando o acesso. Somente ele que, na verdade, vai ser exposto. Ele vai fazer um papel de proxy reverso, porque ele redireciona
+
+5
+00:01:35.540 --> 00:02:03.490
+para o Node.js, mas ele faz o papel também de load balancer, porque à medida que as solicitações vão chegando, ele faz o balanceamento entre as réplicas. No padrão, nós vamos ver o funcionamento de um round robin. Você configura isso no arquivo de configuração do nginx. Então, se tiver mil solicitações acontecendo, ele balanceia entre as três réplicas. Assim, eu não tenho esse problema que eu teria
+
+6
+00:02:04.350 --> 00:02:31.910
+Criar réplica, na verdade, é muito fácil. E o Nginx, que é um especialista, é uma ferramenta leve e que aguenta um tranco muito grande, consegue fazer esse trabalho. Mas também não é recomendado, isso vale para muitos outros projetos, não é recomendado você expor o Node.js diretamente. Uma por questões de segurança, aumenta a chance de ataques,
+
+7
+00:02:32.630 --> 00:03:00.640
+Mas também em questão de configuração de certificados, HTTPS, é muito mais seguro e simples fazer isso diretamente com o Nginx. Então, normalmente é feito assim. Isso também para outras aplicações. Mas vai ser interessante ver esse projeto funcionando, porque nós vamos configurar réplicas, conectando-as com o banco de dados, configuração no Nginx com proxy, reverse e load balancer,
+
+8
+00:03:03.290 --> 00:03:12.170
+Aí vão entrar aqui configurações de rede, configuração de volumes, configuração de logins, e aí nós vamos ter esse exemplo rodando em produção.
+

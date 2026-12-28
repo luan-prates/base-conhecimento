@@ -1,0 +1,814 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.420
+Olá, seja bem-vindo ao curso sobre API Gateway.
+
+2
+00:00:03.980 --> 00:00:07.980
+Neste tópico, a gente vai estar abordando um pouco sobre os trade-offs e as implicações,
+
+3
+00:00:08.180 --> 00:00:12.880
+quando a gente estiver olhando a latência versus funcionalidade dentro da nossa plataforma.
+
+4
+00:00:14.620 --> 00:00:20.220
+Nesta aula, vamos explorar um pouco como o uso de gates pode impactar a latência das aplicações
+
+5
+00:00:20.220 --> 00:00:28.000
+e também quais são as estratégias que podemos adotar para conseguir equilibrar a funcionalidade versus desempenho.
+
+6
+00:00:29.840 --> 00:00:36.940
+Aqui tem alguns principais impactos que a gente consegue olhar num cenário dia a dia mesmo.
+
+7
+00:00:37.680 --> 00:00:48.780
+Então quando a gente está falando ali de autenticação e autorização de recursos, a depender da necessidade da sua empresa, do seu business,
+
+8
+00:00:49.460 --> 00:00:52.600
+pode exigir algo customizado.
+
+9
+00:00:52.900 --> 00:00:56.700
+Vou dar um exemplo, pode ter uma Lambda que tem alguma regra específica
+
+10
+00:00:56.700 --> 00:01:01.660
+para poder validar alguma informação do token, fazer alguma validação de prevenção a fraude,
+
+11
+00:01:02.340 --> 00:01:03.200
+algo nesse sentido.
+
+12
+00:01:03.320 --> 00:01:05.680
+Isso vai gerar um gargalo enorme,
+
+13
+00:01:08.320 --> 00:01:10.200
+dependendo da complexidade da sua plataforma.
+
+14
+00:01:12.160 --> 00:01:12.360
+E também a manipulação de requisições,
+
+15
+00:01:14.900 --> 00:01:15.380
+como a gente costuma ver bastante o pass-through,
+
+16
+00:01:17.520 --> 00:01:23.160
+quando a gente está falando de uma modernização de uma plataforma, então você tem um SOAP que está ali trabalhando com XML
+
+17
+00:01:23.160 --> 00:01:26.620
+e você tem uma API exposta em REST,
+
+18
+00:01:27.000 --> 00:01:29.180
+então ele faz essa transformação para o XML,
+
+19
+00:01:30.700 --> 00:01:32.600
+isso vai levar uma carga de processamento,
+
+20
+00:01:33.540 --> 00:01:36.280
+ou o inverso, a gente tem um enriquecimento de dados.
+
+21
+00:01:37.140 --> 00:01:41.060
+Então eu tenho diversos consumos de várias APIs,
+
+22
+00:01:41.060 --> 00:01:42.760
+de vários tipos de serviço,
+
+23
+00:01:43.180 --> 00:01:46.120
+e eu preciso estar enriquecendo os dados nesse retorno.
+
+24
+00:01:46.640 --> 00:01:47.880
+Isso também vai gerar gargalo,
+
+25
+00:01:47.920 --> 00:01:50.720
+porque você está dependendo do tempo de outros serviços
+
+26
+00:01:50.720 --> 00:01:55.140
+e você não vai conseguir garantir a melhor experiência.
+
+27
+00:01:56.820 --> 00:02:00.460
+Reach Limit e Throttling é algo comum também de acontecer.
+
+28
+00:02:01.240 --> 00:02:05.040
+Então sempre quando a gente está falando de consumir outro serviço,
+
+29
+00:02:06.200 --> 00:02:07.480
+principalmente foi externo,
+
+30
+00:02:07.940 --> 00:02:09.860
+é muito comum ter estratégia de
+
+31
+00:02:09.860 --> 00:02:12.320
+rate limit e throttling para evitar uma sobrecarga
+
+32
+00:02:12.320 --> 00:02:14.520
+no parque de microserviços.
+
+33
+00:02:15.260 --> 00:02:16.320
+Então, isso também é uma coisa
+
+34
+00:02:16.320 --> 00:02:17.740
+que pode impactar a sua aplicação.
+
+35
+00:02:17.940 --> 00:02:20.400
+Se você não tiver uma resiliência,
+
+36
+00:02:21.000 --> 00:02:21.980
+o seu desempenho
+
+37
+00:02:21.980 --> 00:02:24.080
+vai ser oneroso
+
+38
+00:02:24.080 --> 00:02:27.880
+e a funcionalidade vai acabar frustrando o cliente.
+
+39
+00:02:28.200 --> 00:02:34.120
+E dependendo da plataforma que você estiver trabalhando, pode ser até desastroso para a empresa.
+
+40
+00:02:35.220 --> 00:02:38.000
+Redirecionamento para várias aplicações.
+
+41
+00:02:38.840 --> 00:02:44.240
+Então, é outra coisa comum, porque se ela for encadeada principalmente,
+
+42
+00:02:44.240 --> 00:02:46.300
+um atrás do outro
+
+43
+00:02:46.300 --> 00:02:48.600
+e aí serviço chama outro serviço
+
+44
+00:02:48.600 --> 00:02:49.700
+que chama o SOAP
+
+45
+00:02:49.700 --> 00:02:52.220
+isso vai gerar um galargue enorme
+
+46
+00:02:52.220 --> 00:02:53.080
+então
+
+47
+00:02:53.080 --> 00:02:55.840
+o Gateway
+
+48
+00:02:55.840 --> 00:02:58.360
+ele traz diversas funcionalidades
+
+49
+00:02:58.360 --> 00:02:59.480
+muito boas
+
+50
+00:02:59.480 --> 00:03:02.160
+porém ele agindo como
+
+51
+00:03:02.160 --> 00:03:04.240
+uma camada intermediária no nosso fluxo
+
+52
+00:03:04.240 --> 00:03:05.320
+por mais que
+
+53
+00:03:05.320 --> 00:03:10.900
+ele ajude a melhorar a segurança a gestão e até mesmo a questão do cash
+
+54
+00:03:10.900 --> 00:03:15.600
+dependendo da estratégia garante uma certa performance
+
+55
+00:03:15.600 --> 00:03:21.700
+quando a gente olha para esse conjunto de pontos vai introduzir uma latência e é
+
+56
+00:03:21.700 --> 00:03:25.040
+inevitável então o desafio é encontrar o equilíbrio
+
+57
+00:03:25.040 --> 00:03:28.100
+entre funcionalidade e tempo de resposta.
+
+58
+00:03:28.920 --> 00:03:31.780
+Então, esses são os principais causadores
+
+59
+00:03:31.780 --> 00:03:35.520
+que a gente olha hoje de causar latência.
+
+60
+00:03:37.080 --> 00:03:38.920
+E, Douglas, como que eu...
+
+61
+00:03:38.920 --> 00:03:39.620
+Opa, desculpa.
+
+62
+00:03:40.120 --> 00:03:41.560
+Aqui, acabei mudando por errado.
+
+63
+00:03:42.540 --> 00:03:45.100
+E como que a gente pode reduzir a latência?
+
+64
+00:03:46.320 --> 00:03:49.820
+Bom, aqui a gente tem uma estratégia de uso de cache,
+
+65
+00:03:49.900 --> 00:03:52.180
+eu acabei comentando ali no slide passado,
+
+66
+00:03:53.180 --> 00:03:56.260
+onde você consegue montar uma estratégia
+
+67
+00:03:56.260 --> 00:03:58.380
+onde você vai armazenando as informações
+
+68
+00:03:58.380 --> 00:04:00.360
+que não são tão voláteis,
+
+69
+00:04:00.540 --> 00:04:02.960
+elas não sofrem alteração com tanta frequência,
+
+70
+00:04:03.060 --> 00:04:06.020
+e você pode utilizar até um TTL, um Time to Live,
+
+71
+00:04:06.780 --> 00:04:10.180
+de existência para esse dado, onde ele vai ser expirado
+
+72
+00:04:10.180 --> 00:04:12.520
+e depois ser esquentado novamente no cache.
+
+73
+00:04:12.820 --> 00:04:15.560
+Isso vai garantir muito desempenho na sua plataforma,
+
+74
+00:04:16.160 --> 00:04:18.960
+mas também tem os trade-offs de se estar utilizando o cache,
+
+75
+00:04:19.080 --> 00:04:26.700
+então é importante você ter um desenho bem claro e seguro sobre o uso do cache.
+
+76
+00:04:27.360 --> 00:04:31.640
+Compressão de dados, como no módulo anterior a gente citou,
+
+77
+00:04:31.640 --> 00:04:35.960
+ainda existem muitos devices que têm pouca memória,
+
+78
+00:04:37.120 --> 00:04:43.640
+a banda, o 4G mal funciona e outras cidades nem tem o 5G.
+
+79
+00:04:44.460 --> 00:04:47.100
+Então, você também trabalhar com a compreensão de dados
+
+80
+00:04:47.100 --> 00:04:50.420
+vai ajudar você a conseguir ter um desempenho melhor
+
+81
+00:04:50.420 --> 00:04:53.820
+sobre a sua plataforma e entregar uma funcionalidade
+
+82
+00:04:53.820 --> 00:04:56.260
+ali numa melhor experiência para o cliente.
+
+83
+00:04:57.080 --> 00:05:01.220
+O uso de protocolos também que trafeguem mais com dado binário
+
+84
+00:05:01.220 --> 00:05:05.720
+ou de forma de streaming de dados, como
+
+85
+00:05:05.720 --> 00:05:08.120
+o HTTP2 e o
+
+86
+00:05:08.120 --> 00:05:09.780
+GRPC, então
+
+87
+00:05:09.780 --> 00:05:11.920
+ele vai trabalhar com nível mais binário
+
+88
+00:05:11.920 --> 00:05:13.700
+em vez de texto, como por exemplo
+
+89
+00:05:13.700 --> 00:05:15.800
+o REST, então
+
+90
+00:05:15.800 --> 00:05:17.540
+em vez de você estar trabalhando ali com JSON
+
+91
+00:05:17.540 --> 00:05:20.020
+que ele vai estar trafegando um texto, você trafega
+
+92
+00:05:20.020 --> 00:05:21.920
+no nível mais binário e você consegue ganhar
+
+93
+00:05:21.920 --> 00:05:23.720
+uma performance muito maior
+
+94
+00:05:23.720 --> 00:05:25.760
+na tua plataforma
+
+95
+00:05:25.760 --> 00:05:27.280
+e load balance
+
+96
+00:05:27.280 --> 00:05:29.780
+então quando você tem uma plataforma
+
+97
+00:05:29.780 --> 00:05:31.440
+que através
+
+98
+00:05:31.440 --> 00:05:33.440
+da sua estratégia
+
+99
+00:05:33.440 --> 00:05:35.620
+de roteamento
+
+100
+00:05:35.620 --> 00:05:37.760
+você está por exemplo em round robin
+
+101
+00:05:37.760 --> 00:05:40.240
+a depender da quantidade de chamadas
+
+102
+00:05:40.240 --> 00:05:42.000
+que você está recebendo, você pode
+
+103
+00:05:42.000 --> 00:05:44.260
+definir uma política de escalonamento
+
+104
+00:05:44.260 --> 00:05:45.920
+horizontal, então vamos supor que minha aplicação ela começa a ter gargalo chamadas que você está recebendo, você pode definir uma política de escalonamento horizontal. Então,
+
+105
+00:05:46.100 --> 00:05:48.140
+vamos supor que minha aplicação
+
+106
+00:05:48.140 --> 00:05:50.140
+ela começa a ter gargalo com
+
+107
+00:05:50.140 --> 00:05:52.080
+40 de TPS,
+
+108
+00:05:52.240 --> 00:05:54.000
+40 transações ali
+
+109
+00:05:54.000 --> 00:05:56.240
+por segundo. Então, eu vou pegar
+
+110
+00:05:56.240 --> 00:05:58.140
+e começar a fazer o auto-scaling
+
+111
+00:05:58.140 --> 00:05:59.440
+da minha plataforma
+
+112
+00:05:59.440 --> 00:06:01.380
+até mais uma.
+
+113
+00:06:01.880 --> 00:06:03.800
+Agora ela chegou em
+
+114
+00:06:03.800 --> 00:06:06.480
+60 com 3 máquinas.
+
+115
+00:06:06.980 --> 00:06:12.940
+Eu vou lá, vou subir mais uma instância e ele vai escalando conforme a minha aplicação foi exigindo.
+
+116
+00:06:13.840 --> 00:06:21.160
+E eu consigo manter o tempo de resposta e a responsabilidade do meu sistema.
+
+117
+00:06:23.740 --> 00:06:25.840
+E quando que eu devo priorizar
+
+118
+00:06:25.840 --> 00:06:28.520
+a funcionalidade ao invés do desempenho?
+
+119
+00:06:30.560 --> 00:06:32.040
+Aplicações críticas
+
+120
+00:06:32.040 --> 00:06:33.980
+que exijam uma certa
+
+121
+00:06:33.980 --> 00:06:36.160
+latência
+
+122
+00:06:36.160 --> 00:06:38.080
+baixa, a gente tem
+
+123
+00:06:38.080 --> 00:06:40.120
+que minimizar um pouco o processamento no gateway.
+
+124
+00:06:40.800 --> 00:06:42.220
+Então, tente evitar ao máximo
+
+125
+00:06:42.220 --> 00:06:44.360
+o uso de
+
+126
+00:06:44.360 --> 00:07:01.380
+regras de segurança customizadas, procura um provider já seguro, como o próprio JWT ou o ALF, e evite a transformação de dados no gateway, o pass-through.
+
+127
+00:07:01.400 --> 00:07:04.480
+o pass-through então você garantindo essa comunicação
+
+128
+00:07:04.480 --> 00:07:05.540
+de uma forma
+
+129
+00:07:05.540 --> 00:07:07.980
+que tenha menos processamento
+
+130
+00:07:07.980 --> 00:07:10.420
+no Gail e garantir que você consiga
+
+131
+00:07:10.420 --> 00:07:12.680
+ter um tempo de resposta muito adequado
+
+132
+00:07:12.680 --> 00:07:14.540
+então aqui você vai estar priorizando
+
+133
+00:07:14.540 --> 00:07:15.420
+a funcionalidade
+
+134
+00:07:15.420 --> 00:07:17.680
+a depender do seu cenário
+
+135
+00:07:17.680 --> 00:07:20.660
+o uso de cache também é muito bem-vindo nesse cenário
+
+136
+00:07:20.660 --> 00:07:22.720
+então é necessário
+
+137
+00:07:22.720 --> 00:07:23.660
+avaliar esse contexto
+
+138
+00:07:23.660 --> 00:07:26.160
+já aplicações que existem
+
+139
+00:07:26.160 --> 00:07:28.120
+um alto grau de segurança e controle
+
+140
+00:07:28.120 --> 00:07:30.180
+das requisições, vai ter
+
+141
+00:07:30.180 --> 00:07:32.400
+cenário que a nossa aplicação ela exige
+
+142
+00:07:32.400 --> 00:07:34.040
+uma certa criticidade
+
+143
+00:07:34.040 --> 00:07:36.220
+sobre a segurança, então a gente tem
+
+144
+00:07:36.220 --> 00:07:37.240
+que fazer ali um
+
+145
+00:07:37.240 --> 00:07:39.980
+face match, a gente tem que fazer um
+
+146
+00:07:39.980 --> 00:07:42.220
+onboard, então é muito importante
+
+147
+00:07:42.220 --> 00:07:44.100
+que você também esteja próximo
+
+148
+00:07:44.100 --> 00:07:45.700
+dos UI e UX do
+
+149
+00:07:45.700 --> 00:07:47.760
+seu time, porque
+
+150
+00:07:47.760 --> 00:07:50.160
+hoje é muito pensado também
+
+151
+00:07:50.160 --> 00:07:52.000
+na experiência
+
+152
+00:07:52.000 --> 00:07:53.960
+diante desse fluxo, então
+
+153
+00:07:53.960 --> 00:07:56.000
+você entendendo como que a experiência vai
+
+154
+00:07:56.000 --> 00:07:57.820
+funcionar, você consegue tomar a melhor decisão
+
+155
+00:07:57.820 --> 00:07:59.980
+em quais componentes, onde você vai
+
+156
+00:07:59.980 --> 00:08:01.880
+colocar cada peça
+
+157
+00:08:01.880 --> 00:08:04.420
+onde você vai deixar determinado processamento
+
+158
+00:08:04.420 --> 00:08:06.320
+monitoramento da sua colocar cada peça, onde você vai deixar determinado processamento.
+
+159
+00:08:07.400 --> 00:08:10.360
+Monitoramento da sua plataforma também é muito importante.
+
+160
+00:08:11.860 --> 00:08:14.120
+E a depender pode prejudicar bastante
+
+161
+00:08:14.120 --> 00:08:16.080
+a experiência do cliente. Exemplo
+
+162
+00:08:16.080 --> 00:08:18.160
+real que eu já peguei
+
+163
+00:08:18.160 --> 00:08:19.420
+em ambiente produtivo.
+
+164
+00:08:20.060 --> 00:08:22.180
+Uma query mal otimizada de banco de dados
+
+165
+00:08:22.180 --> 00:08:23.320
+estava influenciando
+
+166
+00:08:23.320 --> 00:08:26.120
+na latência da plataforma.
+
+167
+00:08:26.760 --> 00:08:30.560
+Então perceba que o problema não estava nem necessariamente no gateway,
+
+168
+00:08:31.320 --> 00:08:32.360
+estava na plataforma.
+
+169
+00:08:33.180 --> 00:08:38.960
+Então você ter um monitoramento ativo sobre o seu parque de microserviços
+
+170
+00:08:38.960 --> 00:08:44.880
+e junto com o seu gateway, você consegue garantir que o ponto que está prejudicando
+
+171
+00:08:44.880 --> 00:08:45.900
+está gerando gargalo.
+
+172
+00:08:46.260 --> 00:08:48.020
+Mas como também eu já peguei
+
+173
+00:08:48.020 --> 00:08:49.560
+configurações do gating
+
+174
+00:08:49.560 --> 00:08:52.100
+que estavam erradas. Ele estava fazendo
+
+175
+00:08:52.100 --> 00:08:54.000
+uma transformação
+
+176
+00:08:54.580 --> 00:08:55.360
+de um dado
+
+177
+00:08:55.360 --> 00:08:57.540
+de um API que já era
+
+178
+00:08:57.540 --> 00:08:59.980
+em REST, só que
+
+179
+00:08:59.980 --> 00:09:02.100
+ele estava transformando os dados. Ele estava mudando
+
+180
+00:09:02.100 --> 00:09:03.340
+o nome de campo, porque
+
+181
+00:09:03.340 --> 00:09:07.280
+a API que ele estava mapeado estava em inglês,
+
+182
+00:09:07.760 --> 00:09:09.720
+só que a API que estava sendo exposta estava em português,
+
+183
+00:09:09.780 --> 00:09:11.680
+então ele fazia a transformação desses dados.
+
+184
+00:09:12.440 --> 00:09:14.920
+E aí qual foi a melhor solução nessa abordagem?
+
+185
+00:09:15.520 --> 00:09:20.240
+A gente expôs uma API nova seguindo o padrão inglês,
+
+186
+00:09:20.500 --> 00:09:22.820
+que era a convenção que era utilizada nessa plataforma.
+
+187
+00:09:22.820 --> 00:09:25.280
+E a gente evitou de ficar fazendo essa transformação
+
+188
+00:09:25.280 --> 00:09:28.100
+já eliminamos um gargalo também da plataforma
+
+189
+00:09:28.100 --> 00:09:33.280
+por fim, o uso de IPGator vai trazer inúmeros benefícios
+
+190
+00:09:33.280 --> 00:09:40.400
+mas com certeza ele vai trazer a latência conforme a complexidade do seu projeto
+
+191
+00:09:40.400 --> 00:09:44.040
+então avaliar o contexto da aplicação e adotar estratégias
+
+192
+00:09:44.040 --> 00:10:01.560
+como a gente comentou aqui, de cache, compressão, balanceamento de carga, ele vai ser fundamental para a gente ter um bom desempenho da sua plataforma, sem comprometer a segurança e a governança, porque aí você vai estar delimitando onde vai estar cada responsabilidade da melhor forma.
+
+193
+00:10:07.920 --> 00:10:13.860
+responsabilidade da melhor forma. Então, portanto, elucide todos os requisitos funcionais e não funcionais para que você consiga conceber uma arquitetura que ela esteja aderente e consiga melhorar o desempenho
+
+194
+00:10:13.860 --> 00:10:20.380
+quando a gente olha a experiência do cliente, dada ao seu business, ao projeto que você vai estar atuando
+
+195
+00:10:20.380 --> 00:10:25.880
+e garantir que todos os requisitos ali sejam cobertos, você consiga
+
+196
+00:10:25.880 --> 00:10:27.480
+ter baixa latência quando
+
+197
+00:10:27.480 --> 00:10:30.080
+o cenário for crítico, você consiga
+
+198
+00:10:30.080 --> 00:10:31.760
+suprir a parte de segurança
+
+199
+00:10:31.760 --> 00:10:33.060
+quando você precisar
+
+200
+00:10:33.060 --> 00:10:35.280
+e é isso
+
+201
+00:10:35.280 --> 00:10:37.780
+aqui a gente encerra o nosso primeiro módulo
+
+202
+00:10:37.780 --> 00:10:39.880
+eu espero te ver em breve, bons estudos
+
+203
+00:10:40.520 --> 00:10:42.120
+e um abraço
+

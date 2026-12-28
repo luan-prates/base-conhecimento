@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:30.000
+Bom, para finalizar, nós iremos criar alguns transforms aqui no nosso Sync Connector e vocês verão que não muda nada, tá? Então, nós podemos aplicar os transforms ou no Source Connector ou no Sync Connector com a mesma lógica. A diferença é que os transforms que são aplicados no Source Connector, eles acabam alterando a estrutura da mensagem que vai para o Kafka. Enquanto isso, o que nós aplicamos no Sync Connector não altera a mensagem que está no Kafka, porém, altera aquilo que vai ser salvo lá no banco de dados final, tá? Lá no nosso destino.
+
+2
+00:00:30.000 --> 00:00:50.660
+Então, vamos lá. Nós temos aqui... Eu tenho uma lista aqui dos transformers que nós iremos aplicar, então, eu só vou copiar aqui e colar, porque vocês já entenderam a ideia. Nós vamos ter aqui um transformer para renomear os campos, porque nós temos os campos lá por padrão, que eles vêm do banco de dados no formato Snake Case, e eu quero renomear...
+
+3
+00:00:50.660 --> 00:01:19.680
+para aplicar o padrão camel case, tá? Então, nós iremos renomear os campos dessa forma para manter o padrão. Nós iremos fazer o... Nós iremos aplicar uma máscara ao e-mail. Na verdade, nós vamos substituir o valor do e-mail por um valor hardcode, por um valor estático. Nós vamos fazer um cast de alguns tipos aqui, dos tipos de dois campos. E nós vamos também excluir aqueles campos que não nos interessam, tá?
+
+4
+00:01:19.680 --> 00:01:44.610
+Então, vamos lá. Nós vamos utilizar aqui para renomear os campos o transform replaceField. Então, deixa eu pegar aqui o tipo. Nós vamos aplicar esse transform no valor da mensagem. Lembrando que nós podemos aplicar também um transform na key da mensagem. Então, se nós quiséssemos renomear algum campo que esteja na key da mensagem lá do Kafka, nós também conseguimos.
+
+5
+00:01:44.610 --> 00:02:13.310
+Então, nós vamos agora renomear basicamente todos os campos que nos interessam. Então, nós vamos utilizar para isso a propriedade renames. E aqui nós vamos estabelecer o nome do campo, colocar o nome do campo original, dois pontos e um novo nome do campo. Então, CustomerName com underline vira CustomerName, CustomerEmail, ProductName e assim por diante, até nós chegarmos aqui no deleted. Então, nós também vamos renomear o deleted
+
+6
+00:02:13.310 --> 00:02:29.900
+para deleted sem esses underline. Beleza, basicamente é isso. Esse aqui é um transform bem simples, porém, que pode ser útil em muitos cenários para nós aplicarmos ou mantermos os padrões que nós utilizamos no banco de dados final, que é diferente daquele banco de dados de origem.
+
+7
+00:02:29.900 --> 00:02:50.130
+Agora nós vamos mascarar aqui o CustomerEmail, por motivo de privacidade, nós não queremos manter aqui o valor, então nós vamos colocar simplesmente um masked aqui no campo, tá? Pra isso nós utilizamos o Transform MaskField e nós novamente vamos aplicar aqui no Value.
+
+8
+00:02:50.130 --> 00:03:14.160
+E agora, algo muito importante que nós não vimos na aula anterior é o seguinte. Observe que eu já transformei aqui, que eu já renomei o campo CustomerName com underline para CustomerName em camelCase. Agora, qualquer transform que eu aplicar após esse, precisa referenciar um novo nome, tá? Então, a ordem que os transforms são definidos aqui no arquivo é extremamente importante. Se você, por exemplo,
+
+9
+00:03:14.160 --> 00:03:30.160
+excluir um campo aqui em um transform e depois você tiver um outro transform que referencia aquele campo, você terá um problema, porque aquele campo já não vai mais existir. Então, os transforms são sempre executados na ordem que você os define.
+
+10
+00:03:30.160 --> 00:03:48.520
+Agora nós iremos fazer o cast aqui de dois campos, só para garantir que nós teremos o tipo correto da quantidade e do preço unitário. Poderíamos também trabalhar ali nos campos de data, mas vamos simplificar aqui e podemos deixar como uma tarefa de casa.
+
+11
+00:03:48.520 --> 00:04:17.680
+Bom, nós vamos utilizar aqui o tipo cast. Observe que todos esses pertencem a um package do próprio Kafka Connect, tá? Então, são transforms nativos. Então, nós vamos fazer o cast no valor também. Nós estamos aqui estabelecendo que o campo quantity é um int32 e o campo unit price é um float64, certo? Isso garante que nós vamos ter sempre uma consistência no tipo, já que nós podemos, por exemplo,
+
+12
+00:04:17.680 --> 00:04:39.520
+observar aqui no Mongo, o unit price está como inteiro. Então, não tem como o nosso conector entender o tipo das informações de forma precisa se nós não especificarmos aqui. Ele vai fazer uma inferência, porém, às vezes, essa inferência não é correta. Utilizando o cache, nós vamos conseguir estabelecer esses tipos corretos.
+
+13
+00:04:39.520 --> 00:05:02.400
+e por fim nós vamos fazer o drop de alguns campos e bom nós utilizamos para isso o mesmo transform tá e esse replace field porém ao invés de nós definirmos o novo nome para esses campos nós simplesmente deixamos em branco aqui tá nós colocamos todos os campos que nós queremos dropar que nós queremos excluir então nós vamos excluir aqui o OP, o TABLE, o SOURCE
+
+14
+00:05:02.400 --> 00:05:23.930
+o source timestamp em milissegundos e o processed at. Beleza? Então, esses campos, o que é interessante aqui de aplicar os transforms é que esses campos, eles continuam lá no Kafka, né? Então, nós temos a informação persistida no Kafka. Se algum outro consumidor precisar dessas informações, ele terá essas informações lá. Nós não precisamos aqui no nosso banco de dados MongoDB.
+
+15
+00:05:23.930 --> 00:05:41.240
+Então, utilizando o Transform, facilmente nós conseguimos ajustar essas mensagens sem perder a informação que está lá no Kafka. E bom, basicamente é isso. Eu só preciso alterar uma coisa aqui, que é esse DeleteAllNewVelhos. Agora, nós não teremos mais esse...
+
+16
+00:05:42.140 --> 00:06:10.620
+mas aqueles campos, né, ou aqueles eventos, Thumbstone, então nós poderíamos excluir, mas eu acho que não faria diferença, tá? Então, nós podemos manter aqui. Se nós quisermos depois habilitar aqueles Thumbstones, nós vamos conseguir excluir os registros. Por enquanto, os nossos registros, né, eles vão... Nós vamos manter ali o Soft Delete. Não teremos a exclusão física, porém, a exclusão Soft a partir do campo Deleted.
+
+17
+00:06:10.620 --> 00:06:36.260
+Então, vamos lá, vamos testar. A ideia aqui é a mesma, nós pegamos todo o config desse conector, nós vamos agora acessar aqui a API, a API do Kafka Connect, e vamos verificar se nós não cometemos nenhum engano aqui, né? Então, deixa eu dar um beautify, enviar, aqui o nome já está correto, já vi alterado para MongoDB Sync, perfeito. Agora, agora eu tenho uma query aqui
+
+18
+00:06:37.070 --> 00:06:59.800
+para nós atualizarmos todos os registros do banco de dados. Então, vamos só dar aqui. Vamos executar. E beleza. Nós temos aqui que as quatro linhas que nós tínhamos, os quatro registros foram atualizados. Vamos voltar aqui no Mongo Express. Vamos dar um refresh. E nós ainda não temos as informações. Vamos verificar aqui se nós fizemos alguma coisa errada.
+
+19
+00:07:01.380 --> 00:07:25.990
+Provavelmente sim, né? A questão é entender o que nós fizemos de errado. Deixa eu voltar aqui em Ecommerce, View. Beleza, nós podemos dar uma verificada aqui nos logs para entender se nós encontramos alguma coisa. Bom, parece que nós não temos aqui nenhuma exceção por enquanto.
+
+20
+00:07:34.880 --> 00:08:04.560
+Bom, não encontrei nenhum erro aqui. Talvez tenha algum delay. Vamos dar um refresh novamente. Não temos deleted. Ah, sim. Claro, faz todo sentido. Nós não estamos excluindo os registros que já foram excluídos do banco de dados. Então, é até interessante. Eu não vou editar, não vou cortar essa parte aqui para que você entenda o que aconteceu.
+
+21
+00:08:04.900 --> 00:08:22.960
+Antes de nós alterarmos esse conector, nós já tínhamos excluído do banco de dados, lá do Postgres, esse registro aqui de ID1. Então, se nós voltarmos aqui, nós não temos aqui dentro de orders o registro com ID1, nós excluímos na aula anterior.
+
+22
+00:08:23.310 --> 00:08:40.420
+E o que aconteceu foi que ele não excluiu aqui do MongoDB, a intenção mesmo, ele simplesmente marcou o campo deleted como sendo igual a true. Beleza, agora nós fizemos o update do conector e fizemos também o update dos demais registros.
+
+23
+00:08:41.220 --> 00:09:02.880
+Porém, esse registro aqui já foi excluído, ele não foi alterado. Então, os campos aqui vão permanecer como eles estavam. Eles vão permanecer aqui com o Snake Case e com os campos que nós removemos ali no conector, sem nenhuma alteração. O que vai mudar são os demais registros que foram alterados, né? Então, por exemplo, esse daqui, o...
+
+24
+00:09:03.930 --> 00:09:27.740
+o registro de ID2, beleza, já está naquele formato que nós esperávamos, né? Nós temos aqui o Unit Price, o Created At, o Quantity, o Deleted, observe que o Deleted aqui inclusive está como sendo em String, eu acho que nós conseguimos alterar isso, temos o Customer Email, Message Source, temos o ID aqui novamente, Product Name e assim por diante, tá? Poderíamos inclusive remover aqui esse ID, mas eu acho que faz...
+
+25
+00:09:28.300 --> 00:09:51.520
+Pode fazer sentido, nós mantemos, eu vou manter, mas vamos alterar aqui algumas coisas para nós vermos na prática, tá? Nós vamos renomear esse message source que eu acabei esquecendo e vamos tentar fazer o cache aqui do deleted, vamos ver se funciona, tá? Eu ainda não tinha feito um teste ainda, fazendo o cache de uma string para um boolean, mas eu acredito que nós não teremos muito problema, tá? Então...
+
+26
+00:09:51.520 --> 00:10:20.460
+vamos colocar aqui o seguinte vamos excluir o message source também nós não vamos precisar dele aqui então nós poderíamos colocar aqui um message source beleza mantendo lá no Kafka já está já é suficiente e aqui em cache nós vamos fazer deleted vamos fazer o cache aqui dele para boolean acredito que seja boolean tá nós podemos tentar aqui depois com bool caso não dê certo então vamos aqui
+
+27
+00:10:20.980 --> 00:10:50.060
+Aplicar, beleza. Agora nós vamos voltar ao banco de dados. Nós vamos rodar aqui novamente essa query. As linhas já foram atualizadas. Nós vamos voltar, nós vamos dar aqui um update. O ruim é pra navegar aqui, né? Beleza, vamos verificar aqui. Agora o deletes parece que ele já está como sendo... Aqui nós não conseguimos ver se ele tem ou não as aspas. Mas vamos acessar aqui e...
+
+28
+00:10:50.410 --> 00:11:18.410
+Beleza, o cache aqui funcionou, nós excluímos o message source. Eu acho que tudo mais aqui está correto, né? Observe que o customer e-mail aqui também já está com a máscara. Então, tudo certinho, da forma como nós precisávamos. E observa como facilita a nossa vida, né? Se nós tivéssemos um consumidor para isso, que desenvolver, que fazer o deploy, que dar manutenção no consumidor só para nós fazermos esses ajustes, seria muito mais trabalho do que simplesmente estabelecer essas configurações.
+

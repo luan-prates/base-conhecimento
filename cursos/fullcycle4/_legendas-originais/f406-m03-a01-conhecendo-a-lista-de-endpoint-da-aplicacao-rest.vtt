@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.700
+Salve, 10 Beleza? Continua nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.860 --> 00:00:09.180
+Agora nós vamos ver um exemplo de uso freestyle do REST.
+
+3
+00:00:09.280 --> 00:00:10.420
+O que eu estou querendo dizer com isso?
+
+4
+00:00:10.500 --> 00:00:14.060
+É aquele uso que você utiliza alguns conceitos, outros não,
+
+5
+00:00:14.180 --> 00:00:19.200
+e acaba virando ali uma API que não é uma coisa nem outra.
+
+6
+00:00:20.140 --> 00:00:21.480
+Ela funciona muito bem.
+
+7
+00:00:22.100 --> 00:00:26.960
+Inclusive, eu acredito que muitos de vocês vão se identificar
+
+8
+00:00:26.960 --> 00:00:30.200
+porque talvez na sua empresa esteja sendo construído dessa forma
+
+9
+00:00:30.200 --> 00:00:36.560
+e a questão aqui não é falar que isso está errado, que isso é um demérito,
+
+10
+00:00:36.560 --> 00:00:42.820
+em nenhum momento eu vou falar isso porque a gente sabe da realidade de muitas empresas,
+
+11
+00:00:43.040 --> 00:00:45.380
+às vezes como que as coisas foram construídas, etc.
+
+12
+00:00:45.540 --> 00:00:47.540
+Se está funcionando, se está servindo a empresa,
+
+13
+00:00:47.720 --> 00:00:51.060
+se está pagando as contas, já é um bom começo.
+
+14
+00:00:51.160 --> 00:00:54.600
+O ponto é que esse uso freestyle do REST,
+
+15
+00:00:54.800 --> 00:00:56.840
+nós não podemos falar que é uma API REST.
+
+16
+00:00:56.980 --> 00:00:59.020
+A questão é essa, mas sem nenhum demérito.
+
+17
+00:00:59.120 --> 00:01:00.120
+Mas não é REST.
+
+18
+00:01:00.680 --> 00:01:03.220
+Ela utiliza alguns conceitos do REST.
+
+19
+00:01:03.880 --> 00:01:08.400
+Então, nessa aula, eu queria mostrar o que nós vamos ver daqui para frente,
+
+20
+00:01:08.640 --> 00:01:09.740
+em que nós vamos trabalhar.
+
+21
+00:01:10.520 --> 00:01:15.300
+Eu tenho esses endpoints que já estão construídos como aplicação Node.
+
+22
+00:01:16.580 --> 00:01:20.800
+E eu quero falar deles, explicar o contexto dessa aplicação,
+
+23
+00:01:20.960 --> 00:01:23.540
+que nós vamos ir até a glória do REST.
+
+24
+00:01:23.660 --> 00:01:26.940
+Nós vamos fazer a aplicação de uma API RESTful,
+
+25
+00:01:27.060 --> 00:01:33.740
+mas eu quero que você entenda nessa aula toda a lógica por trás. Nós vamos ter uma API de um e-commerce,
+
+26
+00:01:33.960 --> 00:01:38.960
+um exemplo bem categórico, fácil de entender, então ela vai utilizar alguns conceitos do REST,
+
+27
+00:01:39.420 --> 00:01:48.300
+nós vamos conseguir fazer uma autenticação por JWT, uma autenticação por sessão e cookie com sessão aqui,
+
+28
+00:01:48.660 --> 00:01:50.780
+vai ser mais para a questão ali do cart.
+
+29
+00:01:51.280 --> 00:01:55.880
+Aí eu vou poder criar um consumidor, pegar um, listar, atualizar, excluir.
+
+30
+00:01:56.180 --> 00:02:01.520
+A gente sempre vai ter esses CRUDs envolvidos aqui, nós vamos fazer a refatoração deles, tá?
+
+31
+00:02:02.460 --> 00:02:05.120
+No caso, por exemplo, de criação de um customer, é um endpoint
+
+32
+00:02:05.120 --> 00:02:09.080
+aberto, quando você não vê barra de mim aqui, significa que qualquer usuário
+
+33
+00:02:09.080 --> 00:02:13.320
+poderia acessar, ele quer cadastrar ali a conta dele, para ele poder terminar o processo
+
+34
+00:02:13.320 --> 00:02:17.060
+de compra, mas eu tenho a administração desses customers
+
+35
+00:02:17.060 --> 00:02:21.060
+também na parte administrativa. Aqui a gente não vai trabalhar com
+
+36
+00:02:21.060 --> 00:02:25.920
+autorização, autenticação, não é o intuito do curso, mas a parte admin
+
+37
+00:02:25.920 --> 00:02:30.720
+ali seriam os usuários administrativos que iriam fazer a manipulação.
+
+38
+00:02:31.560 --> 00:02:39.240
+Para o caso da categoria, cada produto vai ser categorizado, então um produto pode ter
+
+39
+00:02:39.240 --> 00:02:44.340
+uma ou várias categorias e uma categoria pode fazer parte de um ou vários produtos,
+
+40
+00:02:44.340 --> 00:02:47.020
+a gente tem uma relação de muitos para muitos ali.
+
+41
+00:02:47.840 --> 00:02:52.460
+A categoria como algo que vai ficar exposto nessa API,
+
+42
+00:02:53.800 --> 00:02:57.720
+então não seria legal que a gente fizesse a exposição dos IDs,
+
+43
+00:02:57.920 --> 00:02:59.980
+que eu estou trabalhando com os IDs autoincrementados.
+
+44
+00:03:00.760 --> 00:03:07.380
+Então, no endpoint que eu faço aqui a listagem de uma categoria
+
+45
+00:03:07.380 --> 00:03:10.180
+nós vamos ter o getBySlug, então olha esses nomes
+
+46
+00:03:10.180 --> 00:03:14.720
+o nome está bem descritivo, ele não trabalha exatamente como o REST pede
+
+47
+00:03:14.720 --> 00:03:18.460
+mas não é difícil de entender como que está
+
+48
+00:03:18.460 --> 00:03:22.580
+e eu já vi muitas APIs de empresas dessa forma aqui
+
+49
+00:03:22.580 --> 00:03:26.180
+pelo menos a gente consegue entender
+
+50
+00:03:26.180 --> 00:03:28.340
+o que está acontecendo. Aí a refatoração,
+
+51
+00:03:28.480 --> 00:03:29.360
+a manutenção
+
+52
+00:03:29.360 --> 00:03:31.620
+vai ser outra história.
+
+53
+00:03:32.460 --> 00:03:34.180
+Sempre quando a gente tiver qualquer
+
+54
+00:03:34.180 --> 00:03:36.180
+rota que é get, no caso get
+
+55
+00:03:36.180 --> 00:03:38.280
+category by
+
+56
+00:03:38.280 --> 00:03:39.880
+slug, a gente vai passar ali
+
+57
+00:03:39.880 --> 00:03:40.940
+interrogaçãozinha,
+
+58
+00:03:41.420 --> 00:03:44.180
+e aí passa o parâmetro ali
+
+59
+00:03:44.180 --> 00:03:52.640
+do category do slug, passa ali o slug, é o parâmetro igual ao valor que é.
+
+60
+00:03:53.420 --> 00:04:07.300
+Então, o padrão que tá seguindo é usando a web e passando conforme dá. Então, esse endpoint aqui é aberto, mas tem os endpoints administrativos para que a gente possa criar uma categoria.
+
+61
+00:04:08.880 --> 00:04:14.040
+Às vezes eles estão nessa ordem aqui justamente porque ele está no arquivo ali para poder testar.
+
+62
+00:04:14.540 --> 00:04:20.540
+Então primeiro eu crio a categoria para depois listar ela, listar todas, inclusive tem paginação envolvida nisso.
+
+63
+00:04:21.420 --> 00:04:25.180
+Tem a listagem aberta, a listagem do administrativo,
+
+64
+00:04:27.960 --> 00:04:31.700
+aí tem o update, tem a exclusão, sempre tudo delete, category, update, category, e os verbos
+
+65
+00:04:31.700 --> 00:04:35.960
+só get e post, isso aqui é muito comum. Eu não queria trazer
+
+66
+00:04:35.960 --> 00:04:39.640
+um exemplo que fosse um endpoint
+
+67
+00:04:39.640 --> 00:04:43.520
+só, isso inclusive existe, nós vamos falar
+
+68
+00:04:43.520 --> 00:04:45.620
+disso ainda, mas
+
+69
+00:04:45.620 --> 00:04:47.340
+o que é mais comum
+
+70
+00:04:47.340 --> 00:04:49.720
+que eu vejo é justamente
+
+71
+00:04:49.720 --> 00:04:51.840
+esse uso freestyle, você vai usando alguns
+
+72
+00:04:51.840 --> 00:04:53.860
+conceitos ou os outros ali. Então eu tenho
+
+73
+00:04:53.860 --> 00:04:55.720
+a mesma ideia para os produtos
+
+74
+00:04:55.720 --> 00:04:57.760
+também, então eu tenho aqui a
+
+75
+00:04:57.760 --> 00:05:00.260
+criação do produto, a parte administrativa
+
+76
+00:05:00.260 --> 00:05:02.180
+no caso quando é a administrativa
+
+77
+00:05:02.180 --> 00:05:03.920
+eu tenho que passar o token JWT
+
+78
+00:05:03.920 --> 00:05:06.460
+para que eu possa fazer a operação.
+
+79
+00:05:06.860 --> 00:05:08.920
+Então, eu consigo pegar um produto pelo ID,
+
+80
+00:05:09.160 --> 00:05:12.100
+vai passar o ID ali na URL, como carry parameter.
+
+81
+00:05:12.820 --> 00:05:14.240
+No caso, para o administrativo,
+
+82
+00:05:14.420 --> 00:05:15.860
+quando eu quero pegar o produto público,
+
+83
+00:05:16.000 --> 00:05:17.020
+eu tenho que passar o slug,
+
+84
+00:05:17.500 --> 00:05:19.980
+aí tem o update, product, delete product,
+
+85
+00:05:20.140 --> 00:05:25.180
+o list aberto e o list do admin.
+
+86
+00:05:25.480 --> 00:05:30.340
+E aqui tem um caso muito comum, que às vezes eu quero exportar esses dados de produto para um CSV,
+
+87
+00:05:31.000 --> 00:05:35.280
+então nós vamos ter aqui um endpoint, isso aqui é muito comum,
+
+88
+00:05:35.400 --> 00:05:40.340
+eu vou colocar ponto CSV ali para dar aquela impressão para o meu usuário,
+
+89
+00:05:40.700 --> 00:05:46.200
+mas isso aqui também vai acarretar a outros problemas, a gente vai conversando isso também durante as aulas.
+
+90
+00:05:46.320 --> 00:05:48.100
+E aqui vem o ponto do cart, né?
+
+91
+00:05:48.920 --> 00:05:53.780
+O cart aqui a princípio, ele está trabalhando com o conceito de stateful,
+
+92
+00:05:53.980 --> 00:05:59.160
+para a gente poder ver o quão problemático é isso numa arquitetura REST, né?
+
+93
+00:05:59.180 --> 00:06:02.140
+Então, eu consigo aqui adicionar um item no cart,
+
+94
+00:06:04.160 --> 00:06:06.200
+o usuário vai poder adicionar
+
+95
+00:06:06.200 --> 00:06:07.740
+imagina que eu estou lá no e-commerce, eu não
+
+96
+00:06:07.740 --> 00:06:10.300
+preciso estar autenticado em outros e-commerces
+
+97
+00:06:10.300 --> 00:06:11.900
+para você poder adicionar
+
+98
+00:06:11.900 --> 00:06:13.820
+alguma coisa no cart, você precisa estar logado
+
+99
+00:06:13.820 --> 00:06:15.380
+enfim, dependendo
+
+100
+00:06:15.380 --> 00:06:17.800
+de como funcionam as regras de negócio, mas
+
+101
+00:06:17.800 --> 00:06:19.560
+aqui eu passo lá as informações
+
+102
+00:06:19.560 --> 00:06:21.820
+do produto e ele vai
+
+103
+00:06:21.820 --> 00:06:23.740
+criar esse carrinho para mim e ir trabalhando
+
+104
+00:06:23.740 --> 00:06:28.020
+sempre com sessão e cookie. Porque é algo também que eu já
+
+105
+00:06:28.020 --> 00:06:32.120
+vi acontecer muito em APIs, porque essa ideia do cart
+
+106
+00:06:32.120 --> 00:06:35.020
+você quer manter na sessão e cookie pra que a pessoa
+
+107
+00:06:35.020 --> 00:06:39.960
+possa sempre abrir qualquer
+
+108
+00:06:39.960 --> 00:06:43.540
+ele vai abrindo ali as páginas, às vezes ele pode até
+
+109
+00:06:43.540 --> 00:06:48.660
+mudar de aba e eu mantenho ali a sessão e o cookie e sempre ele vai abrindo ali as páginas, às vezes ele pode até mudar de aba e eu mantenho ali a seção e o cookie, sempre ele vai ter o
+
+110
+00:06:48.660 --> 00:06:52.400
+carrinho disponível com as suas devidas informações
+
+111
+00:06:52.400 --> 00:06:56.300
+eu posso remover também um item do cart, fazer o clear, sempre com essas
+
+112
+00:06:56.300 --> 00:06:59.900
+operações que vão mudar o estado, vão ser sempre post
+
+113
+00:06:59.900 --> 00:07:04.340
+quem deles o API pensou dessa forma, e aí eu tenho aqui um
+
+114
+00:07:04.340 --> 00:07:08.700
+create order e um list order para poder terminar essa parte.
+
+115
+00:07:08.780 --> 00:07:14.180
+Para poder criar a order, eu nem preciso passar o carrinho em si, ele já está na seção lá,
+
+116
+00:07:15.240 --> 00:07:19.020
+e quando se passa só as informações de pagamento vai se cadastrar.
+
+117
+00:07:19.020 --> 00:07:20.940
+É a ideia dessa API.
+
+118
+00:07:20.980 --> 00:07:21.780
+dessa API.
+
+119
+00:07:23.640 --> 00:07:24.940
+Eu acredito que isso aqui vai ser
+
+120
+00:07:24.940 --> 00:07:28.040
+o trabalho que muita gente tem
+
+121
+00:07:28.040 --> 00:07:29.780
+em várias
+
+122
+00:07:29.780 --> 00:07:31.720
+empresas. Não estou falando que
+
+123
+00:07:31.720 --> 00:07:32.760
+você necessariamente
+
+124
+00:07:32.760 --> 00:07:35.840
+trabalha dessa forma, mas
+
+125
+00:07:35.840 --> 00:07:38.060
+esse tipo de API aqui, você vai pegar
+
+126
+00:07:38.060 --> 00:07:39.340
+empresa
+
+127
+00:07:39.340 --> 00:07:41.900
+com vários
+
+128
+00:07:41.900 --> 00:07:43.760
+funcionários, que tem um grande faturamento,
+
+129
+00:07:43.860 --> 00:07:45.580
+que tem um modelo de API desse.
+
+130
+00:07:46.160 --> 00:07:48.320
+Não significa que isso aqui está errado.
+
+131
+00:07:49.600 --> 00:07:50.860
+A questão não é essa.
+
+132
+00:07:51.260 --> 00:07:52.620
+Não existe errado ou certo.
+
+133
+00:07:53.020 --> 00:07:54.620
+A questão é que isso aqui não é REST
+
+134
+00:07:54.620 --> 00:08:00.120
+e que se você quiser manter a sua API ao longo do tempo,
+
+135
+00:08:00.120 --> 00:08:05.280
+trabalhar com aqueles requisitos de ser stateless,
+
+136
+00:08:05.400 --> 00:08:07.440
+client-servidor, ser escalável,
+
+137
+00:08:07.920 --> 00:08:12.880
+vai complicar a sua vida na hora que você for tentar aplicar isso.
+
+138
+00:08:13.200 --> 00:08:15.360
+Vai causar uma série de problemas.
+
+139
+00:08:15.600 --> 00:08:16.660
+Mas essa aqui é a nossa API.
+
+140
+00:08:17.060 --> 00:08:20.240
+Na próxima aula, eu vou mostrar o projeto, como rodar,
+
+141
+00:08:20.320 --> 00:08:21.880
+a gente vai brincar um pouquinho com ele,
+
+142
+00:08:22.320 --> 00:08:29.700
+e depois nós vamos conversar sobre, mais detalhadamente, os problemas que tem aqui nessa API.
+
+143
+00:08:29.840 --> 00:08:32.660
+Então, pessoal, vamos evoluir nossa saga, é isso aí e até a próxima.
+

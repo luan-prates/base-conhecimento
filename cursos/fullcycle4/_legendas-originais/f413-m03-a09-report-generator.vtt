@@ -1,0 +1,666 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.820
+Bom pessoal, agora a gente vai para mais um exemplo aí de código quebrando o Single Responsibility Principle, ok?
+
+2
+00:00:08.160 --> 00:00:12.800
+Esse tipo de código é muito comum, eu não sei se você já fez algo parecido,
+
+3
+00:00:13.260 --> 00:00:20.120
+mas é extremamente claro o quanto que isso pode gerar de problemas no seu código ao longo do tempo, tá?
+
+4
+00:00:20.120 --> 00:00:24.540
+Então o negócio é o seguinte, a gente tem aqui um processador de arquivos, né?
+
+5
+00:00:21.520 --> 00:00:21.960
+tá? Então, o negócio é o seguinte,
+
+6
+00:00:23.660 --> 00:00:25.820
+a gente tem aqui um processador de arquivos, né, que no final das contas
+
+7
+00:00:25.820 --> 00:00:27.680
+vai ler um arquivo CSV, né,
+
+8
+00:00:27.960 --> 00:00:29.700
+vai simular algum dado
+
+9
+00:00:29.700 --> 00:00:32.220
+e depois vai gerar um relatório
+
+10
+00:00:32.220 --> 00:00:33.440
+aí pra gente com
+
+11
+00:00:33.440 --> 00:00:35.620
+JSON, tá? Agora, qual
+
+12
+00:00:35.620 --> 00:00:37.400
+que é o grande problema aqui?
+
+13
+00:00:37.560 --> 00:00:38.900
+Se você perceber, tá,
+
+14
+00:00:39.280 --> 00:00:41.500
+esse file processor, o que ele vai fazer?
+
+15
+00:00:41.600 --> 00:00:42.800
+Ele vai receber o
+
+16
+00:00:42.800 --> 00:00:46.060
+caminho, né, o arquivo que ele vai fazer? Ele vai receber o caminho, o arquivo aqui, e vai fazer
+
+17
+00:00:46.060 --> 00:00:48.400
+a leitura, vai colocar os dados e exportar.
+
+18
+00:00:48.800 --> 00:00:50.440
+Isso realmente faz sentido
+
+19
+00:00:50.440 --> 00:00:52.500
+estar dentro de um processo.
+
+20
+00:00:53.460 --> 00:00:54.100
+Ok? Então, assim,
+
+21
+00:00:54.520 --> 00:00:55.760
+partindo por esse lado,
+
+22
+00:00:56.260 --> 00:00:57.940
+esse processo, ele é claro.
+
+23
+00:00:58.640 --> 00:01:00.260
+Por outro lado, se você
+
+24
+00:01:00.260 --> 00:01:02.460
+perceber, a gente tem aqui algumas
+
+25
+00:01:02.460 --> 00:01:04.660
+responsabilidades que podem
+
+26
+00:01:04.660 --> 00:01:06.040
+gerar problemas
+
+27
+00:01:06.040 --> 00:01:07.500
+para modularizar
+
+28
+00:01:07.500 --> 00:01:10.040
+essa aplicação. Por exemplo,
+
+29
+00:01:10.440 --> 00:01:11.980
+normalmente eu quero
+
+30
+00:01:11.980 --> 00:01:13.920
+um relatório. Então, nesse caso,
+
+31
+00:01:13.960 --> 00:01:15.600
+eu estou gerando um relatório aí
+
+32
+00:01:15.600 --> 00:01:17.820
+em JSON, tá? Mas, novamente,
+
+33
+00:01:18.420 --> 00:01:19.960
+às vezes, quem vai pedir esse
+
+34
+00:01:19.960 --> 00:01:21.660
+relatório é uma área da empresa.
+
+35
+00:01:22.200 --> 00:01:23.880
+Eventualmente, você vai ter outras
+
+36
+00:01:23.880 --> 00:01:26.480
+áreas precisando de relatórios
+
+37
+00:01:26.480 --> 00:01:28.040
+diferentes. E aí,
+
+38
+00:01:28.120 --> 00:01:30.320
+nesse caso, nós já temos um acoplamento
+
+39
+00:01:30.320 --> 00:01:32.240
+extremamente forte aqui
+
+40
+00:01:32.240 --> 00:01:33.820
+dessa forma também.
+
+41
+00:01:34.160 --> 00:01:35.760
+Então, se você começa a perceber,
+
+42
+00:01:36.480 --> 00:01:38.420
+tudo, toda a ação
+
+43
+00:01:38.420 --> 00:01:40.400
+que acaba
+
+44
+00:01:40.400 --> 00:01:41.860
+gerando uma
+
+45
+00:01:41.860 --> 00:01:44.180
+consequência que, no final
+
+46
+00:01:44.180 --> 00:01:48.360
+das contas, vai poder fazer com que outras áreas do sistema
+
+47
+00:01:48.360 --> 00:01:53.520
+façam com que essa classe se comporte de formas diferentes,
+
+48
+00:01:54.040 --> 00:01:56.900
+provavelmente estão violando o single responsibility.
+
+49
+00:01:57.600 --> 00:02:02.280
+Então nesse caso aqui eu trouxe uma solução que de forma geral é bem simples,
+
+50
+00:02:02.720 --> 00:02:04.760
+mas que resolve esse problema.
+
+51
+00:02:04.760 --> 00:02:06.060
+E aí novamente
+
+52
+00:02:06.060 --> 00:02:07.940
+a gente começa a entrar numa
+
+53
+00:02:07.940 --> 00:02:09.020
+seara de que
+
+54
+00:02:09.020 --> 00:02:12.360
+vamos pensar por simplicidade
+
+55
+00:02:12.360 --> 00:02:13.980
+a gente tem aqui um código
+
+56
+00:02:13.980 --> 00:02:15.860
+de 10 linhas, vamos ver
+
+57
+00:02:15.860 --> 00:02:18.000
+esse código que eu trouxe, batendo o olho
+
+58
+00:02:18.000 --> 00:02:19.640
+eu tenho 33 linhas
+
+59
+00:02:19.640 --> 00:02:21.540
+pra meio que fazer quase que
+
+60
+00:02:21.540 --> 00:02:24.000
+a mesma coisa, qual que é a
+
+61
+00:02:24.000 --> 00:02:25.420
+diferença aqui?
+
+62
+00:02:25.420 --> 00:02:30.460
+É que os dados de entrada que vão ser processados,
+
+63
+00:02:31.060 --> 00:02:32.800
+eles são já modularizados.
+
+64
+00:02:33.100 --> 00:02:34.980
+Então, nesse caso, eu criei um reader
+
+65
+00:02:34.980 --> 00:02:37.780
+utilizando um padrão de CSV.
+
+66
+00:02:38.440 --> 00:02:41.680
+Se amanhã aqui entrar um padrão de doc,
+
+67
+00:02:41.780 --> 00:02:44.820
+um padrão PDF, não interessa qual é o padrão
+
+68
+00:02:44.820 --> 00:02:47.160
+que eu vou ter que fazer a leitura de um arquivo,
+
+69
+00:02:47.760 --> 00:02:51.700
+nesse momento eu já tenho uma modularidade muito maior.
+
+70
+00:02:52.140 --> 00:02:55.400
+E o outro ponto também é o formato de saída,
+
+71
+00:02:55.720 --> 00:02:58.200
+que nesse caso é um JSON exporter.
+
+72
+00:02:59.200 --> 00:03:00.500
+Porém, o que acontece?
+
+73
+00:03:00.500 --> 00:03:06.060
+Se em algum momento eu precisar mudar o formato dos dados desse
+
+74
+00:03:06.060 --> 00:03:07.800
+relatório, eu também
+
+75
+00:03:07.800 --> 00:03:09.820
+vou poder trabalhar. Então, assim,
+
+76
+00:03:09.900 --> 00:03:12.040
+uma dica que eu queria já trazer aqui pra vocês
+
+77
+00:03:12.040 --> 00:03:14.260
+é o seguinte, sempre tentem
+
+78
+00:03:14.260 --> 00:03:16.160
+identificar o que
+
+79
+00:03:16.160 --> 00:03:18.240
+está entrando na sua aplicação
+
+80
+00:03:18.240 --> 00:03:20.240
+e o que está saindo
+
+81
+00:03:20.240 --> 00:03:22.340
+da sua aplicação. Nesse caso,
+
+82
+00:03:22.780 --> 00:03:24.120
+está entrando um arquivo
+
+83
+00:03:24.120 --> 00:03:26.300
+pra eu fazer a leitura desse arquivo.
+
+84
+00:03:26.840 --> 00:03:29.540
+Na saída, a gente está pegando um outro arquivo,
+
+85
+00:03:29.620 --> 00:03:31.800
+um outro formato para retornar.
+
+86
+00:03:32.380 --> 00:03:35.320
+Então, a ideia é sempre a seguinte.
+
+87
+00:03:36.060 --> 00:03:39.060
+Será que o que eu estou trazendo de dados,
+
+88
+00:03:39.440 --> 00:03:42.100
+eu posso mudar esse formato?
+
+89
+00:03:42.420 --> 00:03:45.320
+E o que eu estou trazendo, devolvendo de dados, esse formato? E o que eu estou trazendo, né?
+
+90
+00:03:45.480 --> 00:03:46.500
+Devolvendo de dados,
+
+91
+00:03:46.680 --> 00:03:49.240
+esse formato, ele pode ser mudado também?
+
+92
+00:03:49.760 --> 00:03:52.760
+Então, muitas vezes, a gente tem essa necessidade
+
+93
+00:03:52.760 --> 00:03:55.060
+e a gente começa a mexer isso
+
+94
+00:03:55.060 --> 00:03:57.260
+somente quando nós temos
+
+95
+00:03:57.260 --> 00:04:01.580
+outras demandas que vão afetar esse arquivo.
+
+96
+00:04:01.700 --> 00:04:03.600
+Por exemplo, agora um monte de gente
+
+97
+00:04:03.600 --> 00:04:04.660
+vai perguntar para mim,
+
+98
+00:04:04.720 --> 00:04:05.900
+eu quero gerar isso em XML.
+
+99
+00:04:06.540 --> 00:04:08.940
+Então, daqui a pouco a gente começa com aquela história, né?
+
+100
+00:04:09.320 --> 00:04:11.200
+Type, string.
+
+101
+00:04:11.520 --> 00:04:13.360
+Agora, se o type for XML,
+
+102
+00:04:14.120 --> 00:04:17.000
+e assim as coisas vão virando uma bola de neve, pessoal.
+
+103
+00:04:17.420 --> 00:04:19.520
+Então, sempre também pensem,
+
+104
+00:04:19.520 --> 00:04:23.740
+o que está entrando e o que está saindo da minha aplicação,
+
+105
+00:04:26.320 --> 00:04:30.460
+do meu componente, da minha classe, do meu método. Se esse formato pode mudar,
+
+106
+00:04:31.340 --> 00:04:37.460
+provavelmente a grande sacada aí é que você pode trabalhar no comportamento dele,
+
+107
+00:04:37.920 --> 00:04:43.660
+modularizar isso e evitar que essa classe fique o tempo todo,
+
+108
+00:04:43.700 --> 00:04:45.960
+no final das contas,
+
+109
+00:04:46.480 --> 00:04:48.940
+fazendo IFs, mexendo em condições,
+
+110
+00:04:49.520 --> 00:04:52.580
+para que ela possa crescer ao longo do tempo,
+
+111
+00:04:53.000 --> 00:04:56.200
+sem ter uma modificação nela mesma.
+
+112
+00:04:56.380 --> 00:04:59.500
+Inclusive, há um outro princípio que a gente vai falar logo, logo,
+
+113
+00:04:59.760 --> 00:05:01.200
+que é o Open Close Principle.
+
+114
+00:05:01.200 --> 00:05:04.600
+Mas, de qualquer forma, se você olhar aqui,
+
+115
+00:05:04.820 --> 00:05:06.220
+a gente consegue ver esse
+
+116
+00:05:06.220 --> 00:05:08.280
+padrão. Então eu tenho um leitor
+
+117
+00:05:08.280 --> 00:05:10.280
+de CSV, eu tenho um
+
+118
+00:05:10.280 --> 00:05:12.160
+exportador, aqui nesse caso de JSON,
+
+119
+00:05:12.620 --> 00:05:14.320
+e aqui eu tenho realmente
+
+120
+00:05:14.320 --> 00:05:16.100
+a minha classe, onde eu tenho o
+
+121
+00:05:16.100 --> 00:05:18.180
+Report Service, que eu recebo
+
+122
+00:05:18.180 --> 00:05:20.480
+um Reader, que é o meu File Reader,
+
+123
+00:05:20.800 --> 00:05:21.820
+eu tenho um Exporter,
+
+124
+00:05:22.240 --> 00:05:24.200
+e aí eu faço o Data pra
+
+125
+00:05:24.200 --> 00:05:26.080
+ler meu arquivo e o exporter
+
+126
+00:05:26.080 --> 00:05:28.160
+para eu exportar. E aqui
+
+127
+00:05:28.160 --> 00:05:29.760
+tem a utilização, né?
+
+128
+00:05:29.980 --> 00:05:31.900
+Onde eu crio o meu report,
+
+129
+00:05:32.400 --> 00:05:34.300
+passo os meus, opa,
+
+130
+00:05:34.760 --> 00:05:35.860
+passo o meu
+
+131
+00:05:35.860 --> 00:05:37.720
+leitor, passo o meu exportador
+
+132
+00:05:37.720 --> 00:05:39.940
+e agora aqui eu consigo
+
+133
+00:05:39.940 --> 00:05:42.160
+gerar o meu resultado final
+
+134
+00:05:42.160 --> 00:05:43.400
+que eu estou querendo trabalhar.
+
+135
+00:05:43.800 --> 00:05:46.000
+Então, pense sempre como
+
+136
+00:05:46.000 --> 00:05:47.900
+que você consegue modularizar. E
+
+137
+00:05:47.900 --> 00:05:49.980
+antes de mais nada, eu quero deixar
+
+138
+00:05:49.980 --> 00:05:52.080
+claro aqui, né? A gente vai
+
+139
+00:05:52.080 --> 00:05:54.060
+ver esse princípio logo
+
+140
+00:05:54.060 --> 00:05:55.820
+no final, né? Que é o Dependency Inversion,
+
+141
+00:05:56.260 --> 00:05:57.640
+mas se você olhar
+
+142
+00:05:57.640 --> 00:05:59.740
+esse Report Service,
+
+143
+00:06:00.560 --> 00:06:02.020
+tanto esse cara quanto esse
+
+144
+00:06:02.020 --> 00:06:04.080
+cara, eles deveriam ser, obviamente,
+
+145
+00:06:04.240 --> 00:06:09.860
+uma interface para que eu consiga, no final das contas, modularizar esse tipo.
+
+146
+00:06:10.220 --> 00:06:15.520
+Então, somente para deixar claro e pontuado que normalmente, normalmente não,
+
+147
+00:06:15.740 --> 00:06:20.540
+o tipo que a gente vai injetar aqui, ele tem que ter um padrão.
+
+148
+00:06:21.000 --> 00:06:25.940
+Então, nesse caso, nós teríamos uma interface para reader e uma interface para
+
+149
+00:06:25.940 --> 00:06:27.980
+exporter, algo do tipo
+
+150
+00:06:27.980 --> 00:06:30.260
+que a gente poderia colocar uma interface
+
+151
+00:06:30.260 --> 00:06:32.140
+file reader, onde eu
+
+152
+00:06:32.140 --> 00:06:33.920
+vou ter aqui no final das contas
+
+153
+00:06:33.920 --> 00:06:36.040
+o meu método read, né?
+
+154
+00:06:36.160 --> 00:06:38.180
+Então, no final das contas, esse cara, ele vai
+
+155
+00:06:38.180 --> 00:06:40.120
+ter o meu read e aqui no
+
+156
+00:06:40.120 --> 00:06:42.140
+final das contas, eu vou ter o
+
+157
+00:06:42.140 --> 00:06:44.000
+meu file reader
+
+158
+00:06:44.000 --> 00:06:46.400
+e depois eu posso ter o meu Exporter.
+
+159
+00:06:46.920 --> 00:06:50.820
+E aí, nesse caso, eu faço o Extends aqui desse cara.
+
+160
+00:06:51.680 --> 00:06:52.080
+Beleza?
+
+161
+00:06:52.200 --> 00:06:56.900
+Mas somente para deixar cada vez mais claro aí para vocês, pessoal,
+
+162
+00:06:57.020 --> 00:06:59.460
+como é fácil a gente quebrar esse princípio,
+
+163
+00:06:59.880 --> 00:07:03.480
+sendo seduzidos, inclusive, para 10 linhas de código aqui nesse caso.
+
+164
+00:07:03.480 --> 00:07:06.260
+Mas isso aqui tem uma baita diferença.
+
+165
+00:07:06.500 --> 00:07:06.780
+Fechou?
+
+166
+00:07:07.100 --> 00:07:08.260
+Então, vamos nessa.
+

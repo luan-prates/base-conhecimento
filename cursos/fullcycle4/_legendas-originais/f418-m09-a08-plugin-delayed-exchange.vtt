@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+Nesta aula, nós vamos ver o funcionamento do plugin
+
+2
+00:00:03.840 --> 00:00:07.660
+Delayed Message Exchange, que habilita um tipo de exchange novo
+
+3
+00:00:07.660 --> 00:00:12.120
+no ReptMQ, permitindo que uma vez que se publique numa exchange,
+
+4
+00:00:12.360 --> 00:00:15.640
+ela atrase a entrega para uma fila.
+
+5
+00:00:16.380 --> 00:00:19.840
+E isso permite atender a situações
+
+6
+00:00:19.840 --> 00:00:24.040
+como reprocessamento de erros, se nós não quisermos usar
+
+7
+00:00:24.040 --> 00:00:28.880
+Deadlier Exchange, nós podemos criar uma forma progressiva
+
+8
+00:00:28.880 --> 00:00:33.520
+porque você controla o tempo quando se publica a mensagem,
+
+9
+00:00:33.600 --> 00:00:36.980
+você pode pegar ela ali da fila que você está consumindo
+
+10
+00:00:36.980 --> 00:00:41.040
+e republicar de volta com tempos cada vez maiores
+
+11
+00:00:41.040 --> 00:00:45.780
+para você poder reprocessar e evitar que você reprocesse aquilo ali logo em seguida,
+
+12
+00:00:45.940 --> 00:00:48.260
+diante do erro que já aconteceu.
+
+13
+00:00:48.900 --> 00:00:51.380
+Também é possível fazer agendamentos.
+
+14
+00:00:51.560 --> 00:00:57.140
+Vamos supor que é necessário que uma mensagem seja consumida daí 5 minutos.
+
+15
+00:00:57.780 --> 00:01:04.180
+Você não tem controle sobre isso com o ReptMQ, você pode colocar um delay de 5 minutos.
+
+16
+00:01:04.180 --> 00:01:07.480
+Então, ela vai ser entregue daí 5 minutos para a fila,
+
+17
+00:01:07.880 --> 00:01:12.880
+então ela vai chegar para o consumidor com pelo menos 5 minutos de atraso
+
+18
+00:01:12.880 --> 00:01:14.400
+desde quando ela foi publicada.
+
+19
+00:01:15.100 --> 00:01:20.660
+A questão é que para ter essa mágica é utilizado o banco NIGI ali interno,
+
+20
+00:01:20.660 --> 00:01:24.400
+que nós já falamos do ReptMQ, para poder retrair,
+
+21
+00:01:24.580 --> 00:01:28.020
+para ficar ali com o registro dessa mensagem.
+
+22
+00:01:28.640 --> 00:01:37.580
+Então, tem algumas limitações, por exemplo, que nós não temos garantia de entrega, porque se no momento que passou o delay,
+
+23
+00:01:38.220 --> 00:01:46.780
+a Exchange vai fazer a entrega para a fila, e a fila não existe, enfim, você perdeu. Então, essa é uma desvantagem que se tem.
+
+24
+00:01:47.160 --> 00:01:50.780
+Também tem algumas questões em relação à performance,
+
+25
+00:01:50.780 --> 00:01:57.780
+que se você tiver muitas, muitas mensagens agendadas,
+
+26
+00:01:58.880 --> 00:02:01.640
+isso pode degradar o Reptime Queue também.
+
+27
+00:02:02.080 --> 00:02:08.000
+Isso aqui tem muitas discussões em relação a esse plugin aqui nessa página que eu estou
+
+28
+00:02:08.000 --> 00:02:12.120
+compartilhando, um plugin que é mantido pela própria ReptMQ, mas também
+
+29
+00:02:12.120 --> 00:02:15.900
+tem um outro ponto que como ele está usando o Nija, se você tem o ReptMQ
+
+30
+00:02:15.900 --> 00:02:19.960
+com o Capri, ele já não funciona, então há
+
+31
+00:02:19.960 --> 00:02:22.900
+um planejamento de migrar
+
+32
+00:02:22.900 --> 00:02:26.680
+não sei se vai ser habilitado para ambos os casos,
+
+33
+00:02:26.880 --> 00:02:31.360
+mas provavelmente a gente vai ter versões ali ainda para o Nija e para o Capri,
+
+34
+00:02:31.880 --> 00:02:33.400
+que é o novo banco de dados.
+
+35
+00:02:33.500 --> 00:02:36.820
+Mas eu quero mostrar o funcionamento desse plugin porque ele é útil
+
+36
+00:02:36.820 --> 00:02:42.000
+e eu vejo muitas empresas e desenvolvedores utilizando.
+
+37
+00:02:42.120 --> 00:02:44.720
+No caso, como ele não vem por padrão no WebChemQ,
+
+38
+00:02:44.980 --> 00:02:47.640
+precisa de fazer a instalação
+
+39
+00:02:47.640 --> 00:02:52.380
+manual. Nós podemos pegar já o plugin compilado
+
+40
+00:02:52.380 --> 00:02:56.060
+no formato que o RabbitMQ precisa, aqui na parte
+
+41
+00:02:56.060 --> 00:02:59.760
+de releases, aí no caso, por exemplo, a 4.1 aqui,
+
+42
+00:02:59.980 --> 00:03:04.360
+pegando esse EZ, já é o formato que nós precisamos.
+
+43
+00:03:04.360 --> 00:03:07.660
+Eu já tenho aqui essa versão na minha máquina,
+
+44
+00:03:08.560 --> 00:03:13.300
+então eu vou colocar esse plugin exatamente aqui nessa pasta,
+
+45
+00:03:13.300 --> 00:03:17.360
+porque antes desse run para poder habilitar o plugin,
+
+46
+00:03:17.840 --> 00:03:20.580
+nós vamos fazer aqui o copy,
+
+47
+00:03:22.680 --> 00:03:25.380
+exatamente desse nome que está aqui
+
+48
+00:03:25.380 --> 00:03:29.920
+.ez
+
+49
+00:03:29.920 --> 00:03:34.080
+para a pasta de plugins do
+
+50
+00:03:34.080 --> 00:03:34.740
+ReptMQ.
+
+51
+00:03:35.740 --> 00:03:37.900
+Mas não é essa pasta aqui que até
+
+52
+00:03:37.900 --> 00:03:39.440
+a IA está tentando me ajudar.
+
+53
+00:03:41.320 --> 00:03:42.140
+Lembrando que
+
+54
+00:03:42.140 --> 00:03:44.140
+cada versão do ReptMQ tem uma pasta
+
+55
+00:03:44.140 --> 00:03:47.180
+apropriada para isso. Aqui no caso dessa versão que nós estamos utilizando,
+
+56
+00:03:48.280 --> 00:03:54.180
+que é o ReptMQ 4.1, a versão também do plugin é 4.1, porque ela anda alinhada ali com a versão do ReptMQ,
+
+57
+00:03:54.180 --> 00:04:00.920
+é opt barra ReptMQ barra plugins barra o meu plugin.
+
+58
+00:04:01.320 --> 00:04:08.560
+Então ela vai ficar nessa pasta, aí aqui eu vou habilitar
+
+59
+00:04:10.820 --> 00:04:11.920
+o nome
+
+60
+00:04:11.920 --> 00:04:15.580
+do plugin.
+
+61
+00:04:15.580 --> 00:04:19.600
+Vamos fazer aqui, eu estava usando o multi-region da última aula,
+
+62
+00:04:19.600 --> 00:04:21.820
+com o plugin de federation,
+
+63
+00:04:21.820 --> 00:04:22.960
+fazer um DAW,
+
+64
+00:04:22.960 --> 00:04:26.320
+porque ele vai parar tudo, nós podemos rodar de forma mais simples,
+
+65
+00:04:26.980 --> 00:04:31.120
+mas precisa ser com o "-build", para ele poder gerar a nova versão da imagem.
+
+66
+00:04:32.640 --> 00:04:37.000
+Então aqui, pode ser up, "-build", "-d".
+
+67
+00:04:38.760 --> 00:04:45.260
+Então ele vai fazer o copy, que também é muito rápido, né? Porque não tem nada
+
+68
+00:04:45.260 --> 00:04:48.520
+que precise baixar,
+
+69
+00:04:48.740 --> 00:04:50.740
+que inclusive já está local.
+
+70
+00:04:51.420 --> 00:04:52.680
+Pronto. Então,
+
+71
+00:04:52.680 --> 00:04:53.820
+vamos chegar aqui.
+
+72
+00:04:55.760 --> 00:04:56.780
+Vou voltar
+
+73
+00:04:56.780 --> 00:04:58.140
+para o Optimic, o normal.
+
+74
+00:04:58.960 --> 00:05:00.640
+Aqui não são aqueles das regiões.
+
+75
+00:05:02.280 --> 00:05:02.540
+Pronto.
+
+76
+00:05:02.780 --> 00:05:04.880
+Então, aqui agora, em tipo de
+
+77
+00:05:04.880 --> 00:05:07.800
+Exchange, temos o xDelayed
+
+78
+00:05:07.800 --> 00:05:11.300
+Message, que nós podemos
+
+79
+00:05:11.300 --> 00:05:16.140
+ver aqui. Eu vou pegar um exemplo
+
+80
+00:05:16.140 --> 00:05:19.840
+para a gente já poder ver isso aqui funcionando. Então
+
+81
+00:05:19.840 --> 00:05:24.260
+eu vou gerar aqui uma nova pastinha em Plugins
+
+82
+00:05:24.260 --> 00:05:30.760
+colocar Eu vou gerar aqui uma nova pastinha em plugins, colocar delete, exchange.
+
+83
+00:05:40.220 --> 00:05:43.060
+E aqui eu vou colocar o meu arquivo de publicação.
+
+84
+00:05:44.420 --> 00:05:48.320
+Código padrão que nós já usamos aqui durante o curso, cria conexão, cria o canal.
+
+85
+00:05:48.560 --> 00:05:52.360
+Agora observe esse trecho de código aqui.
+
+86
+00:05:53.320 --> 00:06:00.740
+Na variável exchange temos o nome dela, poderia ter colocado aqui XPTO, não importa.
+
+87
+00:06:01.400 --> 00:06:03.680
+Então eu passo o nome para poder fazer a acessão,
+
+88
+00:06:03.680 --> 00:06:08.500
+aí o tipo de exchange tem que ser o xDelayedMessage.
+
+89
+00:06:09.320 --> 00:06:17.100
+Mas, na verdade, esse tipo aqui vai usar um tipo padrão de exchange.
+
+90
+00:06:18.160 --> 00:06:23.400
+Então é necessário passar em argumentos o xDelayedType,
+
+91
+00:06:23.400 --> 00:06:28.640
+que é justamente apontando para esse tipo, se é direct, topic, headers, enfim.
+
+92
+00:06:30.400 --> 00:06:50.080
+Aí tem aqui a criação de uma fila, bind ali e a publicação para a, nós passamos o xdelay, que vai ser o tempo de atraso.
+
+93
+00:06:50.900 --> 00:06:55.660
+Então, fica ali no ninja, depois repassa-se para a fila.
+
+94
+00:06:56.200 --> 00:07:02.680
+Então, esse tempo aqui é em milissegundos, então nesse caso aqui seria de 10 segundos.
+
+95
+00:07:15.000 --> 00:07:20.240
+de 10 segundos. Então vamos fazer aqui a execução desse arquivo. Já vou executar aqui rapidamente, ele vai ter ali a minha fila, tá vendo que ela não vai ter a mensagem,
+
+96
+00:07:20.240 --> 00:07:26.400
+obviamente o management demora um pouquinho, mas nós vamos ver que ele vai demorar pelo menos os 10 segundos
+
+97
+00:07:26.400 --> 00:07:30.280
+para ter essa mensagem disponível aqui na fila.
+
+98
+00:07:30.380 --> 00:07:33.040
+Agora sim a mensagem está disponível.
+
+99
+00:07:35.920 --> 00:07:41.060
+Ela tem aqui o xDelay de 10 segundos que está aparecendo ali,
+
+100
+00:07:41.240 --> 00:07:45.080
+e a minha Exchange que aparece aqui do tipo xDelayedMessage,
+
+101
+00:07:45.080 --> 00:07:56.560
+mas no final das contas ela é uma Exchange Direct. Aqui ele mostra o número de mensagens
+
+102
+00:07:56.560 --> 00:08:03.380
+que estão aguardando, que é um parâmetro que pode ser usado depois para análise,
+
+103
+00:08:03.380 --> 00:08:05.060
+aqui é o tipo direct.
+
+104
+00:08:10.940 --> 00:08:11.200
+Aí você faz o bind, se é direct, você faz o bind como está sendo feito aqui no código.
+
+105
+00:08:17.660 --> 00:08:23.700
+Mas ela é muito útil para várias situações, então considere para solucionar situações, às vezes que você teria que fazer a programação com agendamento,
+
+106
+00:08:24.040 --> 00:08:25.260
+às vezes você quer
+
+107
+00:08:25.260 --> 00:08:27.680
+agendar a execução de alguma coisa
+
+108
+00:08:27.680 --> 00:08:28.800
+tem que usar um cron
+
+109
+00:08:28.800 --> 00:08:31.840
+você pode usar o próprio RabbitMQ pra isso
+

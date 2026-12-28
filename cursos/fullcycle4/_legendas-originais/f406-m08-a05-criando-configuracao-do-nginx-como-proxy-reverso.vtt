@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.580
+Salve, beleza? Conte na nossa saga aqui no nosso curso de REST.
+
+2
+00:00:04.300 --> 00:00:08.540
+A partir de agora nós vamos configurar um servidor intermediário
+
+3
+00:00:08.540 --> 00:00:13.180
+para que a gente possa brincar de uma forma mais legal ainda com a questão do cache ali.
+
+4
+00:00:13.280 --> 00:00:17.780
+Então nós vamos adicionar um proxy reverso usando a ferramenta Nginx
+
+5
+00:00:17.780 --> 00:00:20.980
+e também ele vai se comportar como proxy cache.
+
+6
+00:00:21.140 --> 00:00:23.900
+Nós já vimos isso lá nos tipos de cache, tá?
+
+7
+00:00:24.540 --> 00:00:28.180
+Então eu já trouxe essas configurações aqui, obviamente não é
+
+8
+00:00:28.180 --> 00:00:32.440
+um curso para a gente poder aprender Nginx e configurar
+
+9
+00:00:32.440 --> 00:00:36.240
+proxies com ele, mas eu já tomei o cuidado
+
+10
+00:00:36.240 --> 00:00:40.220
+de colocar comentários em cada uma das linhas, nós vamos
+
+11
+00:00:40.220 --> 00:00:44.340
+repassar ao longo das aulas algumas coisas, então nessa aula aqui eu não vou
+
+12
+00:00:44.340 --> 00:00:47.260
+ficar falando cada coisa que acontece.
+
+13
+00:00:47.400 --> 00:00:49.960
+O ponto é que esse aqui é um arquivo de configuração do Nginx,
+
+14
+00:00:50.040 --> 00:00:52.420
+que vai configurar como ele vai acabar rodando.
+
+15
+00:00:52.920 --> 00:00:55.320
+Então, aqui nós temos a configuração do servidor.
+
+16
+00:00:56.840 --> 00:01:04.300
+O upstream significa qual vai ser o alvo da comunicação dele
+
+17
+00:01:04.300 --> 00:01:08.620
+quando ele for acessado ali pelo browser, que a gente vai fazer as nossas chamadas.
+
+18
+00:01:08.620 --> 00:01:15.560
+Então ele pode ser usado aqui como balanceador de carga, tem várias configurações que podem ser adicionadas aqui.
+
+19
+00:01:15.740 --> 00:01:28.460
+Então por exemplo eu poderia ter a minha API em várias réplicas, e ele vai balanceando a carga entre elas, então ele vai ser o
+
+20
+00:01:28.460 --> 00:01:33.820
+proxy reverso. A configuração que faz o proxy reverso é exatamente, eu só precisaria
+
+21
+00:01:33.820 --> 00:01:41.720
+na verdade só dessa aqui, se eu quisesse testar local, esse proxy pass para http myapi,
+
+22
+00:01:41.720 --> 00:01:48.640
+que já tem aqui um alias para ele, ele vai repassar ali para o app na porta 3000 configurado aqui com a rede do dock.
+
+23
+00:01:49.260 --> 00:01:50.020
+Só isso.
+
+24
+00:01:51.200 --> 00:01:56.040
+Então, toda vez que eu acessar um barra, ou seja, qualquer coisa que eu acessar,
+
+25
+00:01:56.520 --> 00:02:01.240
+vai acabar batendo e ser redirecionado lá para o Node.js, e o Node.js retorna para mim.
+
+26
+00:02:02.180 --> 00:02:08.040
+Vai ter também uma configuração aqui de arquivo estático, porque vai ter um tipo de cache
+
+27
+00:02:08.040 --> 00:02:12.020
+que eu vou mostrar para vocês, mas não agora. Aqui é uma configuração que a gente vai
+
+28
+00:02:12.020 --> 00:02:15.900
+acessar ali um arquivo de CSS e nós vamos ver também, entendendo
+
+29
+00:02:15.900 --> 00:02:20.140
+como que acontece o cache ali em relação aos browsers, porque isso é importante
+
+30
+00:02:20.140 --> 00:02:24.060
+porque esse cache também pode ser usado ali na nossa API. Aí daqui
+
+31
+00:02:24.060 --> 00:02:28.080
+para baixo são configurações do que ele vai repassar lá para o Node,
+
+32
+00:02:28.180 --> 00:02:32.460
+que são headers aqui do host, qual é o real IP do client,
+
+33
+00:02:32.580 --> 00:02:35.400
+quando você tem esses múltiplos servidores aí, você tem que configurar isso certinho,
+
+34
+00:02:35.480 --> 00:02:39.700
+porque senão o Node.js chega nele e ele não sabe qual é o IP real,
+
+35
+00:02:39.840 --> 00:02:47.600
+às vezes passa o IP do servidor intermediário, enfim, essas coisas acontecem. Aí daqui para baixo são configurações do próprio cache, tá?
+
+36
+00:02:48.000 --> 00:02:52.680
+E aqui embaixo é a linha que define onde que o cache vai ser armazenado no Nginx,
+
+37
+00:02:52.680 --> 00:02:56.780
+que é exatamente no caminho barra var cache Nginx.
+
+38
+00:02:56.960 --> 00:03:00.260
+Para tudo isso aqui ser fácil de rodar, eu configurei um dock.
+
+39
+00:03:00.680 --> 00:03:09.440
+Então eu estou utilizando aqui uma imagem do Nginx e copiando esse arquivo no momento que ele montar ali o container lá pra dentro do container.
+
+40
+00:03:09.600 --> 00:03:16.900
+E aqui tem o nosso Nginx que vai rodar na porta 4000 local, apontando pra 80 que tá rodando dentro do container.
+
+41
+00:03:17.460 --> 00:03:22.100
+Isso aqui é um volume porque eu vou ter uma pasta estética aqui, que inclusive eu vou até criar essa pasta.
+
+42
+00:03:22.100 --> 00:03:38.760
+E colocar aqui um style.css, né, vamos colocar aqui um h1, color blue, sei lá, qualquer coisa, não importa, tá?
+
+43
+00:03:40.040 --> 00:03:46.700
+E aqui o build apontando lá pra pasta. Então aqui eu nem fiz o rebuild ainda, o que eu vou fazer aqui no caso com o meu dev container
+
+44
+00:03:46.700 --> 00:03:48.800
+é fazer o
+
+45
+00:03:48.800 --> 00:03:51.060
+rebuild, que você pode fazer na sua máquina
+
+46
+00:03:51.060 --> 00:03:57.060
+ou é só parar os seus containers que você tá rodando aí sem esse dev container aqui e rodar novamente pra ele subir
+
+47
+00:03:57.060 --> 00:04:01.060
+o Nginx. Eu acredito que não vai demorar
+
+48
+00:04:01.060 --> 00:04:02.900
+porque
+
+49
+00:04:02.900 --> 00:04:07.580
+como eu não mudei nada ali do Node e tal, ele só vai puxar a imagem ali do Nginx,
+
+50
+00:04:07.580 --> 00:04:09.980
+quando começa a correr bastante aqui, que deu certo.
+
+51
+00:04:10.760 --> 00:04:16.260
+Um detalhe importante do Nginx é que ele depende do Node estar rodando,
+
+52
+00:04:16.380 --> 00:04:17.960
+para ele estar rodando bonitinho.
+
+53
+00:04:19.960 --> 00:04:26.360
+Mas prevendo que a gente pode estar fazendo
+
+54
+00:04:26.360 --> 00:04:27.260
+outras coisas
+
+55
+00:04:27.260 --> 00:04:30.800
+aqui na aplicação, eu deixei uma instrução
+
+56
+00:04:30.800 --> 00:04:32.380
+de restart always
+
+57
+00:04:32.380 --> 00:04:34.580
+então ele fica dando erro aqui
+
+58
+00:04:34.580 --> 00:04:36.600
+até que você rode
+
+59
+00:04:36.600 --> 00:04:42.960
+o NPM
+
+60
+00:04:42.960 --> 00:04:44.740
+Rundev, inclusive tem
+
+61
+00:04:44.740 --> 00:04:47.000
+aqui questão de debug, deixa eu fazer uma coisa aqui,
+
+62
+00:04:47.000 --> 00:04:56.000
+Alt Attach, fazer um Disable, isso aqui é questão do VS Code, quando tem um bugzinho que acontece as vezes,
+
+63
+00:04:56.000 --> 00:04:59.000
+eu faço aqui o rebuild e ele vai dar certo agora.
+
+64
+00:05:10.880 --> 00:05:13.760
+Enquanto não rodar o npm run dev, ele não vai parar ali no ar porque ele precisa... A configuração do servidor está dependendo do Node, né?
+
+65
+00:05:14.160 --> 00:05:15.420
+Então, pronto.
+
+66
+00:05:16.800 --> 00:05:18.220
+Ele está aqui rodando.
+
+67
+00:05:19.140 --> 00:05:22.040
+Só para você poder ver aí na sua máquina se está tudo ok,
+
+68
+00:05:22.040 --> 00:05:23.540
+eu vou até parar essa partezinha aqui, ó.
+
+69
+00:05:23.580 --> 00:05:32.400
+Roda um docker- logs, e aí ele tem que mostrar que o Nginx está com a configuração funcionando,
+
+70
+00:05:32.400 --> 00:05:49.740
+tá? O que importa é isso. Beleza, então uma vez que eu tenho o node funcionando, vamos Vamos fazer aqui um curr http, usar o próprio terminal, porta 4000 barra categories.
+
+71
+00:05:49.840 --> 00:05:52.520
+Está aqui a minha API funcionando na porta 3000 e agora 4000.
+
+72
+00:05:53.980 --> 00:05:59.300
+Pronto, então o Nginx já consegue fazer qualquer coisa apontando lá para o Node.js.
+
+73
+00:06:01.300 --> 00:06:07.280
+Vou tentar fazer aqui um admin barra product sem passar o token,
+
+74
+00:06:08.000 --> 00:06:10.940
+ele vai mostrar lá aquela mensagem que a gente poderia melhorar também,
+
+75
+00:06:11.080 --> 00:06:14.900
+segundo o que a gente já viu lá no capítulo 2, mas enfim, é isso, tá?
+
+76
+00:06:14.900 --> 00:06:19.320
+Então, o que a gente vai fazer a partir de agora é brincar com esse Nginx
+
+77
+00:06:19.320 --> 00:06:28.360
+utilizando cache, então nós temos aquele, voltamos aquele cenário lá dos tipos de cache, nós não vamos ter esse cenário complexo
+
+78
+00:06:28.360 --> 00:06:31.400
+mas aqui nós não vamos ter esse cache
+
+79
+00:06:31.400 --> 00:06:36.480
+nós não vamos trabalhar com cache lá, usando o Regis e nada do tipo, a gente vai trabalhar
+
+80
+00:06:36.480 --> 00:06:40.360
+com o cache aqui e o cache aqui que nós já usamos
+
+81
+00:06:40.360 --> 00:06:44.440
+na aula passada, a gente vai ver como que funciona, né, esses dois lugares
+
+82
+00:06:44.440 --> 00:06:46.300
+fazendo cache
+
+83
+00:06:46.300 --> 00:06:48.540
+vai ter questão de invalidação
+
+84
+00:06:48.540 --> 00:06:49.460
+como que eu consigo
+
+85
+00:06:49.460 --> 00:06:52.260
+fazer a comunicação correta
+
+86
+00:06:52.260 --> 00:06:54.080
+e eficiente através disso, show de bola
+
+87
+00:06:54.080 --> 00:06:56.100
+pessoal, então vamos seguir na nossa
+
+88
+00:06:56.100 --> 00:06:58.180
+saga, é isso aí e até a próxima
+

@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.380
+Bom pessoal, agora chegou a hora de nós falarmos sobre os modelos de comunicação suportados pelo gRPC,
+
+2
+00:00:04.800 --> 00:00:08.960
+começando aqui pelo mais simples deles, que é o modelo unário ou unary,
+
+3
+00:00:09.460 --> 00:00:12.000
+onde o client vai enviar uma única mensagem ao servidor,
+
+4
+00:00:12.280 --> 00:00:16.280
+e o servidor vai responder também como única mensagem e vai finalizar a chamada.
+
+5
+00:00:16.620 --> 00:00:20.940
+Esse daqui é o modelo mais simples e é o modelo que nós utilizamos no decorrer da sessão anterior.
+
+6
+00:00:26.260 --> 00:00:28.120
+Então à medida que nós íamos desenvolvendo aquele exemplo para entender como o protocol buffer funciona nós utilizávamos o postman
+
+7
+00:00:28.120 --> 00:00:30.220
+como client, nós sempre enviávamos
+
+8
+00:00:30.220 --> 00:00:32.140
+uma única mensagem e o servidor
+
+9
+00:00:32.140 --> 00:00:34.060
+sempre nos respondia com uma
+
+10
+00:00:34.060 --> 00:00:36.100
+única resposta e finalizava
+
+11
+00:00:36.100 --> 00:00:38.100
+ali a chamada. Agora, nós podemos
+
+12
+00:00:38.100 --> 00:00:40.160
+utilizar também o server streaming
+
+13
+00:00:40.160 --> 00:00:42.000
+então caso você se recorde das primeiras
+
+14
+00:00:42.000 --> 00:00:48.520
+aulas, eu disse que uma das vantagens de se utilizar o GRPC é justamente o suporte a streaming.
+
+15
+00:00:48.960 --> 00:00:54.020
+E nós temos aqui o server streaming, que é quando nós enviamos uma única mensagem ao servidor,
+
+16
+00:00:54.400 --> 00:01:00.020
+e o servidor processa aquela mensagem, porém nos devolve várias mensagens no decorrer do tempo.
+
+17
+00:01:00.340 --> 00:01:03.920
+Então, ao invés de ele nos retornar simplesmente uma mensagem e finalizar a chamada,
+
+18
+00:01:09.400 --> 00:01:09.520
+ele mantém a chamada aberta e vai nos retornando várias mensagens através do tempo.
+
+19
+00:01:15.740 --> 00:01:16.260
+Nós temos também aqui client e stream, que é o contrário, então agora nós temos ali o nosso client enviando várias mensagens,
+
+20
+00:01:24.000 --> 00:01:29.320
+e depois que o server processa todas essas mensagens, o client para de mandar essas mensagens, então o server retorna uma única resposta. Por fim, nós temos o streaming bidirecional, que é quando o streaming acontece dos dois lados.
+
+21
+00:01:29.660 --> 00:01:34.520
+Então nós temos o cliente enviando várias mensagens e o servidor respondendo também com várias mensagens.
+
+22
+00:01:34.960 --> 00:01:36.380
+E não existe uma ordem específica.
+
+23
+00:01:36.520 --> 00:01:47.380
+Nós podemos ali ter o server retornando as mensagens depois que o cliente envia todas as mensagens de request, ou então nós podemos ter o client enviando uma mensagem
+
+24
+00:01:47.380 --> 00:01:51.580
+e o server já processando e retornando a resposta para aquela mensagem.
+
+25
+00:01:51.700 --> 00:01:53.660
+Então não há uma ordem específica,
+
+26
+00:01:53.760 --> 00:01:57.060
+essa comunicação acontece ali em qualquer ordem.
+
+27
+00:01:57.340 --> 00:01:59.120
+E para exemplificar esses modelos de comunicação,
+
+28
+00:01:59.460 --> 00:02:01.400
+nós iremos criar um serviço bem simples
+
+29
+00:02:01.400 --> 00:02:03.580
+e receberá o código de uma ação,
+
+30
+00:02:03.580 --> 00:02:07.600
+uma ação da bolsa de valores, e vai retornar o preço dessa ação.
+
+31
+00:02:08.080 --> 00:02:09.700
+Nós não faremos nada muito complexo,
+
+32
+00:02:09.780 --> 00:02:13.560
+nós não vamos consumir uma API externa, por exemplo, para obter o preço real,
+
+33
+00:02:13.860 --> 00:02:16.480
+mas nós vamos simplesmente gerar um valor aleatório
+
+34
+00:02:16.480 --> 00:02:19.060
+e utilizar esse valor como sendo o preço.
+
+35
+00:02:19.060 --> 00:02:24.520
+Mas nós vamos evoluir essa aplicação para aplicar esses modelos de comunicação.
+
+36
+00:02:25.620 --> 00:02:27.960
+Então nós veremos como transformar essa aplicação simples
+
+37
+00:02:27.960 --> 00:02:30.200
+em uma aplicação que utiliza
+
+38
+00:02:30.200 --> 00:02:31.980
+server streaming, depois nós vamos
+
+39
+00:02:31.980 --> 00:02:34.100
+criar também o nosso client e nós
+
+40
+00:02:34.100 --> 00:02:36.000
+vamos aplicar o client streaming e
+
+41
+00:02:36.000 --> 00:02:38.220
+também iremos aplicar o streaming
+
+42
+00:02:38.220 --> 00:02:39.720
+bidirecional, certo?
+
+43
+00:02:40.220 --> 00:02:42.100
+Para o lado do servidor nós utilizaremos
+
+44
+00:02:42.100 --> 00:02:44.260
+o C Sharp, na verdade eu vou utilizar o C Sharp
+
+45
+00:02:44.260 --> 00:02:47.120
+mas você pode trabalhar com a linguagem que você preferir.
+
+46
+00:02:47.260 --> 00:02:53.440
+Inclusive, eu recomendo que você utilize a linguagem com a qual você trabalha no seu dia a dia.
+
+47
+00:02:53.820 --> 00:02:59.520
+Para o lado do client, eu utilizarei o JavaScript, mas, novamente, você pode utilizar qualquer outra linguagem.
+
+48
+00:02:59.860 --> 00:03:03.020
+A ideia aqui é nós não ficarmos presos a uma única linguagem,
+
+49
+00:03:03.340 --> 00:03:06.140
+e é por isso também que eu resolvi utilizar várias linguagens
+
+50
+00:03:06.140 --> 00:03:08.340
+para nós termos exemplos aí diversos
+
+51
+00:03:08.340 --> 00:03:10.200
+e mostrar também a flexibilidade
+
+52
+00:03:10.200 --> 00:03:12.260
+do gRPC, certo?
+
+53
+00:03:12.380 --> 00:03:13.660
+Então eu espero que você esteja animado,
+
+54
+00:03:14.080 --> 00:03:15.520
+vejo você na nossa próxima aula.
+

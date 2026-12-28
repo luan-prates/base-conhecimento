@@ -1,0 +1,694 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.280
+Pessoal, sempre que nós trabalhamos com comunicação entre sistemas,
+
+2
+00:00:03.280 --> 00:00:06.200
+seja a sua aplicação fazendo uma consulta no banco de dados,
+
+3
+00:00:06.600 --> 00:00:10.900
+ou então uma aplicação client fazendo uma chamada REST a uma outra aplicação server,
+
+4
+00:00:11.400 --> 00:00:13.520
+nós precisamos nos preocupar com timeout.
+
+5
+00:00:13.920 --> 00:00:18.760
+Nós não queremos que o nosso client fique por tempo indeterminado esperando uma resposta.
+
+6
+00:00:18.960 --> 00:00:23.120
+Às vezes o server está indisponível, não consegue processar aquela requisição,
+
+7
+00:00:23.540 --> 00:00:26.200
+então nós queremos esperar por um tempo determinado
+
+8
+00:00:26.200 --> 00:00:28.460
+e depois interromper a chamada.
+
+9
+00:00:29.200 --> 00:00:30.400
+E no gRPC não é diferente.
+
+10
+00:00:30.600 --> 00:00:32.140
+Nós precisamos também nos preocupar com
+
+11
+00:00:32.140 --> 00:00:33.600
+timeout. Porém aqui,
+
+12
+00:00:34.080 --> 00:00:35.880
+ele chama o timeout de deadline.
+
+13
+00:00:36.240 --> 00:00:37.660
+É simplesmente um nome diferente.
+
+14
+00:00:38.240 --> 00:00:40.160
+Tem uma diferencinha aqui bem simples que você
+
+15
+00:00:40.160 --> 00:00:42.020
+já vai entender. Quando nós
+
+16
+00:00:42.020 --> 00:00:44.120
+falamos em timeout, nós estamos
+
+17
+00:00:44.120 --> 00:00:46.620
+falando de um período de tempo específico.
+
+18
+00:00:46.680 --> 00:00:50.520
+Então, nós poderíamos colocar aqui um timeout de 60 segundos.
+
+19
+00:00:50.960 --> 00:00:54.040
+Então, depois de 60 segundos após o envio da requisição,
+
+20
+00:00:54.720 --> 00:00:58.620
+caso o server não conseguiu processar aquela requisição,
+
+21
+00:00:59.080 --> 00:01:00.920
+a chamada é interrompida.
+
+22
+00:01:01.240 --> 00:01:03.320
+Agora, quando nós falamos em deadline,
+
+23
+00:01:03.320 --> 00:01:06.240
+nós estamos falando de um horário específico.
+
+24
+00:01:06.580 --> 00:01:13.040
+Então ao invés de nós definirmos aqui o timeout como sendo esse espaço de tempo, nós definimos um deadline
+
+25
+00:01:13.040 --> 00:01:26.420
+como sendo, por exemplo, aqui agora é meio-dia e 49, então eu poderia colocar aqui meio-dia e 50 já virou aqui para 50 então meio dia e 50 e 10 segundos
+
+26
+00:01:26.420 --> 00:01:28.260
+ou seja, após
+
+27
+00:01:28.260 --> 00:01:30.240
+essa data, após esse
+
+28
+00:01:30.240 --> 00:01:32.360
+horário específico, o nosso server
+
+29
+00:01:32.360 --> 00:01:34.300
+não precisa mais continuar processando
+
+30
+00:01:34.300 --> 00:01:36.220
+porque o client não espera mais
+
+31
+00:01:36.220 --> 00:01:38.360
+receber nenhuma resposta, certo?
+
+32
+00:01:38.520 --> 00:01:40.500
+Então essa é a diferença entre timeout
+
+33
+00:01:40.500 --> 00:01:42.500
+e deadline, sempre que nós precisarmos
+
+34
+00:01:42.500 --> 00:01:44.480
+enviar o deadline para uma
+
+35
+00:01:44.480 --> 00:01:45.960
+chamada RPC
+
+36
+00:01:45.960 --> 00:01:48.260
+nós precisamos calcular a data
+
+37
+00:01:48.260 --> 00:01:50.320
+e a hora atual, mais o timeout
+
+38
+00:01:50.320 --> 00:01:52.060
+ou então em alguns cenários
+
+39
+00:01:52.060 --> 00:01:53.760
+como por exemplo aqui no caso
+
+40
+00:01:53.760 --> 00:01:55.780
+de nós obtermos o preço
+
+41
+00:01:55.780 --> 00:01:58.240
+de uma determinada ação, não faz sentido
+
+42
+00:01:58.240 --> 00:02:00.160
+nós consultarmos o preço
+
+43
+00:02:00.160 --> 00:02:02.040
+após o fechamento da bolsa, por exemplo
+
+44
+00:02:02.040 --> 00:02:06.020
+então nós definimos ali o horário 5 horas da tarde, não sei se é a 5
+
+45
+00:02:06.020 --> 00:02:07.860
+ou se é a 6, mas vamos supor que sejam
+
+46
+00:02:07.860 --> 00:02:09.920
+5 horas da tarde e esse é o
+
+47
+00:02:09.920 --> 00:02:11.960
+horário máximo. Nós não colocamos um timeout,
+
+48
+00:02:12.020 --> 00:02:13.660
+nós simplesmente colocamos aquele horário
+
+49
+00:02:13.660 --> 00:02:15.500
+específico, certo?
+
+50
+00:02:15.760 --> 00:02:17.820
+Então nós vamos agora entender como isso
+
+51
+00:02:17.820 --> 00:02:20.040
+funciona na prática, do lado
+
+52
+00:02:20.040 --> 00:02:26.000
+do servidor em primeiro lugar. Vamos aqui executar a nossa aplicação e no Postman nós temos
+
+53
+00:02:26.000 --> 00:02:28.000
+uma função interessante que é a opção de
+
+54
+00:02:28.000 --> 00:02:30.040
+setar aqui esse deadline. Nós
+
+55
+00:02:30.040 --> 00:02:32.060
+podemos vir até settings e nós
+
+56
+00:02:32.060 --> 00:02:33.940
+temos aqui connection timeout. Então
+
+57
+00:02:33.940 --> 00:02:36.140
+como todos estão acostumados geralmente a trabalhar
+
+58
+00:02:36.140 --> 00:02:37.860
+com timeout, o Postman
+
+59
+00:02:37.860 --> 00:02:40.120
+já nos ajudou e ao invés de nós colocarmos
+
+60
+00:02:40.120 --> 00:02:42.360
+uma determinada hora específica
+
+61
+00:02:42.360 --> 00:02:44.060
+nós colocamos um
+
+62
+00:02:44.060 --> 00:02:45.920
+timeout e o próprio Postman
+
+63
+00:02:45.920 --> 00:02:48.120
+faz o cálculo do deadline.
+
+64
+00:02:48.280 --> 00:02:49.900
+Então nós podemos colocar aqui, por exemplo,
+
+65
+00:02:50.600 --> 00:02:52.440
+8 segundos, mas nós precisamos
+
+66
+00:02:52.440 --> 00:02:54.400
+passar aqui em milissegundos, então nós
+
+67
+00:02:54.400 --> 00:02:55.860
+vamos colocar 8 mil.
+
+68
+00:02:56.520 --> 00:02:58.420
+8 mil. Vamos fazer aqui
+
+69
+00:02:58.420 --> 00:03:00.220
+o nosso invoke. Nós estamos
+
+70
+00:03:00.220 --> 00:03:02.060
+recebendo as mensagens. Recebemos duas,
+
+71
+00:03:02.800 --> 00:03:03.240
+três,
+
+72
+00:03:04.660 --> 00:03:07.960
+quatro e operation Timeout.
+
+73
+00:03:08.460 --> 00:03:10.800
+Agora nós tivemos aqui o timeout da nossa operação.
+
+74
+00:03:11.280 --> 00:03:14.440
+Antes de nós recebermos de fato a nossa última mensagem.
+
+75
+00:03:14.860 --> 00:03:18.720
+Observe que o status de erro que ele nos retorna é o status 4,
+
+76
+00:03:18.840 --> 00:03:21.320
+que significa Deadline Exceeded.
+
+77
+00:03:21.580 --> 00:03:26.800
+Não precisa se preocupar porque nós iremos passar por todos esses status de erro mais adiante.
+
+78
+00:03:27.140 --> 00:03:32.060
+A ideia aqui é que a nossa operação foi interrompida por Timeout.
+
+79
+00:03:32.740 --> 00:03:38.340
+Aqui o nosso server também parou de executar porque nós tivemos aqui também um Cancellation Requested.
+
+80
+00:03:38.480 --> 00:03:44.720
+Quando a operação dá Timeout, esse Cancellation Requested aqui é acertado como sendo igual a True
+
+81
+00:03:44.720 --> 00:03:46.920
+e é por isso que nós não continuamos executando
+
+82
+00:03:46.920 --> 00:03:48.720
+o nosso método
+
+83
+00:03:48.720 --> 00:03:50.780
+beleza, agora nós
+
+84
+00:03:50.780 --> 00:03:52.520
+podemos colocar uma tratativa
+
+85
+00:03:52.520 --> 00:03:54.580
+nós podemos verificar se o deadline
+
+86
+00:03:54.580 --> 00:03:56.580
+está próximo aqui do lado do servidor
+
+87
+00:03:56.580 --> 00:03:58.720
+para não, para que não
+
+88
+00:03:58.720 --> 00:04:00.280
+haja esse deadline exceeded
+
+89
+00:04:00.280 --> 00:04:03.060
+no nosso caso, em que nós não temos um processamento
+
+90
+00:04:03.060 --> 00:04:04.420
+ali determinado
+
+91
+00:04:04.420 --> 00:04:09.600
+nós estamos simplesmente retornando os preços através do tempo até que chegue esse deadline.
+
+92
+00:04:09.840 --> 00:04:16.080
+Então, ao invés de nós retornarmos esse status de erro, nós podemos verificar quando o deadline está se aproximando,
+
+93
+00:04:16.080 --> 00:04:21.880
+então sair do método e retornar o status de ok e a operação é concluída com sucesso.
+
+94
+00:04:22.200 --> 00:04:25.040
+Nós podemos então aqui no nosso server
+
+95
+00:04:25.040 --> 00:04:27.800
+criar uma variável deadline,
+
+96
+00:04:27.880 --> 00:04:28.960
+eu vou chamar de deadline.
+
+97
+00:04:30.740 --> 00:04:32.100
+Deadline, opa,
+
+98
+00:04:32.360 --> 00:04:33.620
+coloquei errado aqui de novo.
+
+99
+00:04:34.060 --> 00:04:35.860
+Agora sim, vamos acessar o nosso
+
+100
+00:04:35.860 --> 00:04:37.900
+context e nós temos aqui deadline
+
+101
+00:04:37.900 --> 00:04:39.900
+e esse deadline ele é do
+
+102
+00:04:39.900 --> 00:04:41.980
+tipo datetime. Então deixa
+
+103
+00:04:41.980 --> 00:04:43.220
+eu verificar aqui se dá para nós
+
+104
+00:04:43.220 --> 00:04:47.460
+observarmos o tipo Deadline DateTime.
+
+105
+00:04:47.520 --> 00:04:52.960
+Beleza. Nós vamos então fazer o seguinte, para nós termos ali um tempo de sobra, eu vou colocar um AddSeconds
+
+106
+00:04:52.960 --> 00:05:00.920
+e vou colocar menos 3 segundos, ou seja, eu estou setando esse Deadline aqui, essa variável, para ser 3 segundos
+
+107
+00:05:00.920 --> 00:05:06.000
+antes do Deadline que nós estamos de fato recebbendo ou seja, se nós estamos recebendo
+
+108
+00:05:06.000 --> 00:05:08.960
+um deadline de 8 segundos
+
+109
+00:05:08.960 --> 00:05:09.760
+do nosso server
+
+110
+00:05:09.760 --> 00:05:11.660
+nós queremos ter tempo suficiente
+
+111
+00:05:11.660 --> 00:05:13.580
+de nós sairmos desse while aqui
+
+112
+00:05:13.580 --> 00:05:15.240
+e retornarmos com sucesso
+
+113
+00:05:15.240 --> 00:05:18.440
+então eu adiciono o "-3", a nossa variável
+
+114
+00:05:18.440 --> 00:05:20.740
+e agora nós vamos colocar mais uma condição
+
+115
+00:05:20.740 --> 00:05:22.340
+nós vamos colocar aqui
+
+116
+00:05:22.340 --> 00:05:24.600
+e datetime, o tc now
+
+117
+00:05:24.600 --> 00:05:27.980
+é menor do que deadline então dessa forma
+
+118
+00:05:27.980 --> 00:05:34.520
+nós vamos finalizar com sucesso antes de fato atingirmos esse deadline enviado vamos executar
+
+119
+00:05:34.520 --> 00:05:41.240
+novamente a nossa aplicação beleza vamos voltar aqui no postman e agora eu vou fazer um invoco
+
+120
+00:05:41.240 --> 00:05:49.040
+novamente com os mesmos 8 segundos de deadline três mens, e agora ele retornou aqui um status de ok,
+
+121
+00:05:49.200 --> 00:05:53.340
+observa o status 0, e ele colocou aqui como call completed.
+
+122
+00:05:53.560 --> 00:05:57.040
+Então nós não esperamos que de fato atingisse o deadline,
+
+123
+00:05:57.040 --> 00:05:59.340
+então fosse retornado uma mensagem de erro.
+
+124
+00:05:59.420 --> 00:06:03.660
+Não, nós finalizamos antes do deadline acontecer, certo?
+
+125
+00:06:04.000 --> 00:06:25.960
+Então sempre que você for desenvolver o seu server, principalmente se você estiver trabalhando com streaming, pense nesse deadline, mas esse deadline não é só para métodos de server streaming, client streaming, não, para qualquer método, tá? Até mesmo o método unário, nós poderíamos aqui configurar ou verificar esse deadline e nós poderíamos inclusive fazer o
+
+126
+00:06:25.960 --> 00:06:27.400
+seguinte, caso esse deadline
+
+127
+00:06:27.400 --> 00:06:30.060
+ele seja muito pequeno e a gente saiba
+
+128
+00:06:30.060 --> 00:06:31.940
+que não dá tempo de processar nada
+
+129
+00:06:31.940 --> 00:06:33.960
+nesse espaço específico
+
+130
+00:06:33.960 --> 00:06:35.740
+nós já poderíamos de imediato
+
+131
+00:06:35.740 --> 00:06:37.540
+retornar uma mensagem de erro
+
+132
+00:06:37.540 --> 00:06:39.140
+retornar ali por exemplo
+
+133
+00:06:39.140 --> 00:06:41.720
+um deadline exceeded, inclusive nós podemos
+
+134
+00:06:41.720 --> 00:06:43.780
+fazer isso, eu posso
+
+135
+00:06:43.780 --> 00:06:46.140
+verificar aqui se esse deadline
+
+136
+00:06:46.140 --> 00:06:47.840
+ele é
+
+137
+00:06:47.840 --> 00:06:50.480
+menor do que
+
+138
+00:06:50.480 --> 00:06:51.840
+do que datetime now
+
+139
+00:06:51.840 --> 00:06:53.180
+do que esse UTC now.
+
+140
+00:06:53.960 --> 00:06:55.840
+Vamos aqui verificar. Se
+
+141
+00:06:55.840 --> 00:06:58.280
+deadline é menor
+
+142
+00:06:58.280 --> 00:07:00.380
+do que UTC now
+
+143
+00:07:00.380 --> 00:07:02.080
+nós vamos retornar um erro
+
+144
+00:07:02.080 --> 00:07:04.420
+e nós retornamos erro através de uma exceção
+
+145
+00:07:04.420 --> 00:07:06.040
+do tipo RPC
+
+146
+00:07:06.040 --> 00:07:08.100
+exception. Nós vamos ver
+
+147
+00:07:08.100 --> 00:07:10.000
+com detalhes essas exceções do tipo
+
+148
+00:07:10.000 --> 00:07:12.040
+RPC, porém, nós já
+
+149
+00:07:12.040 --> 00:07:13.840
+vamos colocar aqui essa daqui que é
+
+150
+00:07:13.840 --> 00:07:15.920
+o default cancel. Então nós
+
+151
+00:07:15.920 --> 00:07:17.920
+vamos colocar aqui default cancel, podemos
+
+152
+00:07:17.920 --> 00:07:19.580
+colocar uma mensagem de erro também.
+
+153
+00:07:21.580 --> 00:07:23.460
+Tempo limite insuficiente.
+
+154
+00:07:23.940 --> 00:07:25.060
+Vamos colocar dessa forma.
+
+155
+00:07:26.880 --> 00:07:29.160
+Então, antes mesmo de nós processarmos, nós verificamos
+
+156
+00:07:29.160 --> 00:07:30.860
+que o deadline é muito curto, que não dá tempo de nós
+
+157
+00:07:30.860 --> 00:07:32.600
+fazermos nada e nós já retornamos
+
+158
+00:07:32.600 --> 00:07:34.920
+uma mensagem de erro. Então, nós vamos
+
+159
+00:07:34.920 --> 00:07:36.780
+aqui novamente executar.
+
+160
+00:07:38.540 --> 00:07:38.840
+E agora,
+
+161
+00:07:38.920 --> 00:07:40.300
+para nós simularmos esse erro,
+
+162
+00:07:40.720 --> 00:07:43.020
+basta nós colocarmos aqui um valor menor do que 3 segundos.
+
+163
+00:07:43.020 --> 00:07:44.040
+Eu vou colocar
+
+164
+00:07:44.040 --> 00:07:45.880
+2 segundos
+
+165
+00:07:45.880 --> 00:07:47.580
+e vou fazer o invoke
+
+166
+00:07:47.580 --> 00:07:49.960
+invoke e beleza, operation
+
+167
+00:07:49.960 --> 00:07:51.860
+cancelled, nós cancelamos antes
+
+168
+00:07:51.860 --> 00:07:53.740
+mesmo de retornar qualquer
+
+169
+00:07:53.740 --> 00:07:55.980
+mensagem porque o tempo não era suficiente
+
+170
+00:07:55.980 --> 00:07:57.920
+com isso nós finalizamos a implementação
+
+171
+00:07:57.920 --> 00:07:59.880
+do lado do servidor, na próxima aula
+
+172
+00:07:59.880 --> 00:08:01.800
+nós iremos criar a implementação do lado do
+
+173
+00:08:01.800 --> 00:08:02.980
+client, vejo você lá
+

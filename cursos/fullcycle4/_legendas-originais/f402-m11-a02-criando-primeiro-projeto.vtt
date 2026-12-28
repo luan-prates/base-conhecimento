@@ -1,0 +1,826 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.480
+Bom, pessoal, é o seguinte, eu acabei de criar uma pastinha aqui no meu computador
+
+2
+00:00:06.480 --> 00:00:08.200
+chamada de Docker Init, beleza?
+
+3
+00:00:08.740 --> 00:00:13.040
+E agora dentro dela eu vou criar uma pasta chamada de Go, tá?
+
+4
+00:00:13.160 --> 00:00:17.500
+E eu vou dar um exemplo aqui do Docker Init utilizando a linguagem Go
+
+5
+00:00:17.500 --> 00:00:24.000
+e você vai ver que o tipo de Docker File que ele vai gerar para a gente
+
+6
+00:00:24.000 --> 00:00:27.040
+é bem diferente dos Docker Files que a vai gerar para a gente é bem diferente dos Dockerfiles
+
+7
+00:00:27.040 --> 00:00:29.460
+que a gente gerou durante o curso.
+
+8
+00:00:29.580 --> 00:00:31.880
+Você vai perceber que é algo muito mais completo,
+
+9
+00:00:32.060 --> 00:00:34.420
+complexo, mas que ao mesmo tempo
+
+10
+00:00:34.420 --> 00:00:36.140
+dá uma segurança bem forte
+
+11
+00:00:36.140 --> 00:00:38.760
+na hora que você for trabalhar com o seu projeto.
+
+12
+00:00:39.040 --> 00:00:41.100
+Ele também utiliza multistage build,
+
+13
+00:00:41.220 --> 00:00:42.620
+ele faz bastante coisa legal.
+
+14
+00:00:42.920 --> 00:00:43.220
+Fechou?
+
+15
+00:00:43.520 --> 00:00:46.420
+E junto disso, a gente também vai discutir
+
+16
+00:00:46.420 --> 00:00:48.400
+alguns comandos e alguns recursos
+
+17
+00:00:48.400 --> 00:00:50.420
+que estão no Dockerfile
+
+18
+00:00:50.420 --> 00:00:52.480
+mas que a gente também não cobriu no curso
+
+19
+00:00:52.480 --> 00:00:54.440
+então vai ser bastante útil pra você
+
+20
+00:00:54.440 --> 00:00:56.340
+aprender mais, né, sobre
+
+21
+00:00:56.340 --> 00:00:58.360
+Docker, mas também pra você entender
+
+22
+00:00:58.360 --> 00:01:00.460
+um pouco mais sobre essa ferramenta que ela é bem simples
+
+23
+00:01:00.460 --> 00:01:02.560
+de usar, beleza? Então é o seguinte
+
+24
+00:01:02.560 --> 00:01:06.120
+eu tô aqui dentro de uma aplicação, com uma pastinha
+
+25
+00:01:06.120 --> 00:01:07.880
+aqui chamada Go, então normalmente
+
+26
+00:01:07.880 --> 00:01:09.880
+quando a gente vai trabalhar com um projeto Go, você digita
+
+27
+00:01:09.880 --> 00:01:12.000
+Go mod init, o nome
+
+28
+00:01:12.000 --> 00:01:13.920
+do nosso módulo aqui, né? Eu vou
+
+29
+00:01:13.920 --> 00:01:15.780
+colocar aqui a Docker
+
+30
+00:01:15.780 --> 00:01:16.440
+a
+
+31
+00:01:16.440 --> 00:01:19.080
+Docker example
+
+32
+00:01:19.080 --> 00:01:21.820
+beleza? Então, aqui ele gerou
+
+33
+00:01:21.820 --> 00:01:23.540
+um arquivinho aqui, um Go mod
+
+34
+00:01:23.540 --> 00:01:27.480
+aqui pra gente, onde nós temos aqui o nosso programa em Go.
+
+35
+00:01:27.760 --> 00:01:35.340
+Outra coisa que normalmente a gente faz em Go, a gente cria uma pasta chamada cmd e o nome onde fica a nossa aplicação.
+
+36
+00:01:35.600 --> 00:01:42.240
+Então, vamos dizer que eu criei uma pasta cmd barra server e aqui eu vou criar meu arquivo main.go.
+
+37
+00:01:45.920 --> 00:01:49.920
+Nesse meu arquivo main.go, eu vou criar um web server bem simples Que nem a gente já fez hoje, apenas para ter alguma aplicação rodando, beleza?
+
+38
+00:01:50.480 --> 00:01:54.720
+Então nesse caso eu vou colocar aqui http.listenandserve
+
+39
+00:01:54.720 --> 00:01:57.000
+Porta 8080
+
+40
+00:01:57.000 --> 00:02:01.600
+Vírgula new aqui
+
+41
+00:02:01.600 --> 00:02:05.040
+Então nós temos agora aqui um web server com Go.
+
+42
+00:02:05.340 --> 00:02:05.660
+Fechou?
+
+43
+00:02:06.040 --> 00:02:08.300
+Então, nossa primeira aplicação aqui com Go,
+
+44
+00:02:08.360 --> 00:02:10.320
+ela está toda certinha, toda bonitinha,
+
+45
+00:02:10.600 --> 00:02:13.100
+mas vamos imaginar que agora eu quero trabalhar com Docker
+
+46
+00:02:13.100 --> 00:02:15.240
+dentro dessa minha aplicação.
+
+47
+00:02:15.580 --> 00:02:17.800
+Como que eu gero aqui uma forma
+
+48
+00:02:17.800 --> 00:02:19.840
+para não começar do zero com o meu Dockerfile
+
+49
+00:02:19.840 --> 00:02:22.180
+e todos esses tipos de coisas.
+
+50
+00:02:22.280 --> 00:02:23.480
+Então, nesse nosso caso aqui,
+
+51
+00:02:23.480 --> 00:02:24.820
+o que a gente vai fazer?
+
+52
+00:02:25.260 --> 00:02:27.300
+Dent e todos esses tipos de coisas. Então, nesse nosso caso aqui, o que a gente vai fazer? Dentro da pasta que você quer trabalhar,
+
+53
+00:02:27.480 --> 00:02:29.000
+que nesse caso é dentro da pasta Go,
+
+54
+00:02:29.460 --> 00:02:33.000
+eu vou usar um comando chamado de docker init.
+
+55
+00:02:33.420 --> 00:02:37.560
+O docker init vai aparecer aqui para mim como se fosse um assistente, né?
+
+56
+00:02:37.560 --> 00:02:41.360
+E ele fala para eu mover com as setinhas aqui do meu teclado
+
+57
+00:02:41.360 --> 00:02:43.940
+qual opção que eu quero aprender.
+
+58
+00:02:44.340 --> 00:02:46.920
+Uma coisa que é interessante é que ele tenta detectar
+
+59
+00:02:46.920 --> 00:02:49.880
+qual aplicação você está executando naquele momento.
+
+60
+00:02:50.280 --> 00:02:53.240
+Então, se você perceber aqui, ele já se ligou
+
+61
+00:02:53.240 --> 00:02:55.020
+que eu estou utilizando a linguagem Go.
+
+62
+00:02:55.380 --> 00:02:57.500
+Então, eu vou dar um Enter aqui,
+
+63
+00:02:59.060 --> 00:03:02.420
+e ele vai perguntar qual a versão do projeto do Go que você usa.
+
+64
+00:03:02.480 --> 00:03:05.420
+Ele identificou que eu estou aqui nesse momento com a 1.23.
+
+65
+00:03:06.020 --> 00:03:10.740
+Então, eu vou digitar aqui 1.23, vou dar um Enter.
+
+66
+00:03:11.100 --> 00:03:15.060
+Qual que é o seu diretório relativo para o seu arquivo main?
+
+67
+00:03:15.720 --> 00:03:18.160
+Então, aqui ele meio que descobriu, né?
+
+68
+00:03:18.560 --> 00:03:23.420
+cmd barra server, que é onde fica o arquivo main que a gente criou.
+
+69
+00:03:23.940 --> 00:03:26.500
+Daí ele vai perguntar qual é a porta que você está utilizando?
+
+70
+00:03:26.560 --> 00:03:28.300
+Ele já colocou aqui 2.8080?
+
+71
+00:03:28.660 --> 00:03:28.820
+Sim.
+
+72
+00:03:29.120 --> 00:03:29.740
+Vou dar um enter.
+
+73
+00:03:35.460 --> 00:03:38.780
+Rodar sua aplicação é só dar um docker compose app,
+
+74
+00:03:39.280 --> 00:03:40.280
+menos menos build,
+
+75
+00:03:40.480 --> 00:03:43.360
+e rodar a sua aplicação na porta 8080.
+
+76
+00:03:44.380 --> 00:03:45.880
+Parece muito fácil para ser verdade aplicação na porta 8080. Parece muito fácil pra
+
+77
+00:03:45.880 --> 00:03:47.500
+ser verdade, mas na realidade
+
+78
+00:03:47.500 --> 00:03:48.940
+é sim, tá?
+
+79
+00:03:49.760 --> 00:03:51.940
+O Docker Init, ele criou toda
+
+80
+00:03:51.940 --> 00:03:53.660
+uma estrutura aqui pra mim,
+
+81
+00:03:53.800 --> 00:03:55.520
+e eu quero analisar ela com você,
+
+82
+00:03:55.920 --> 00:03:57.540
+principalmente de um projeto Go, porque
+
+83
+00:03:57.540 --> 00:03:59.740
+ele tem bastante recurso
+
+84
+00:03:59.740 --> 00:04:02.040
+no Dockerfile. Então, primeira coisa,
+
+85
+00:04:02.040 --> 00:04:04.080
+se você olhar aqui, ele já gerou
+
+86
+00:04:04.080 --> 00:04:05.340
+pra mim um Dockerignore,
+
+87
+00:04:05.760 --> 00:04:08.420
+e olha só que interessante aqui nesse meu Dockerignore.
+
+88
+00:04:08.420 --> 00:04:14.140
+Ele já trouxe uma pancada de pastas e arquivos
+
+89
+00:04:14.140 --> 00:04:18.520
+que são possíveis que a gente possa copiar
+
+90
+00:04:18.520 --> 00:04:21.680
+dentro do container sem necessidade alguma.
+
+91
+00:04:22.060 --> 00:04:25.440
+Então, essa dsstore, para quem usa Mac,
+
+92
+00:04:25.820 --> 00:04:28.440
+tem o próprio docker-ignore, .env, .git,
+
+93
+00:04:28.520 --> 00:04:29.700
+git-ignore, project.
+
+94
+00:04:30.220 --> 00:04:31.360
+Então, ele traz um monte,
+
+95
+00:04:31.920 --> 00:04:34.260
+docker-compose, docker-file, node-modules.
+
+96
+00:04:34.580 --> 00:04:35.600
+Então, se você olhar aqui,
+
+97
+00:04:35.980 --> 00:04:38.380
+ele já trabalha de uma forma bem bacana
+
+98
+00:04:38.380 --> 00:04:40.500
+para ignorar esses arquivos.
+
+99
+00:04:40.580 --> 00:04:42.500
+Já pensou toda hora você ficar copiando e colando?
+
+100
+00:04:45.820 --> 00:04:46.160
+Uma esses arquivos. Já pensou toda hora você ficar copiando e colando? Uma outra coisa aqui é que sempre nos arquivos que ele gera,
+
+101
+00:04:47.800 --> 00:04:47.920
+ele coloca documentações,
+
+102
+00:04:49.860 --> 00:04:51.840
+da onde que ele tirou, e você vai perceber que tudo isso vem de alguns templates, então
+
+103
+00:04:51.840 --> 00:04:53.760
+existem repositórios desses templates
+
+104
+00:04:53.760 --> 00:04:56.060
+e se eu não me engano você consegue inclusive colaborar
+
+105
+00:04:56.060 --> 00:04:57.360
+pra melhorar os templates, tá?
+
+106
+00:04:57.880 --> 00:04:59.960
+Então, esse é o nosso primeiro ponto aqui
+
+107
+00:04:59.960 --> 00:05:05.600
+do Docker Ignore. Outro ponto aqui, eu já vou direto pra ele que é o nosso docker file.
+
+108
+00:05:06.740 --> 00:05:08.240
+E esse cara aqui se prepara
+
+109
+00:05:08.240 --> 00:05:10.340
+porque tem recurso pra caramba
+
+110
+00:05:10.340 --> 00:05:12.100
+aqui pra você ver. Então, olha só,
+
+111
+00:05:12.320 --> 00:05:14.180
+olha o docker file. Ele tem muito
+
+112
+00:05:14.180 --> 00:05:15.980
+comentário, tá? Mas é
+
+113
+00:05:15.980 --> 00:05:18.360
+bem interessante da forma como ele trabalha.
+
+114
+00:05:18.680 --> 00:05:20.380
+E aqui você já deve estar pensando
+
+115
+00:05:20.380 --> 00:05:22.200
+o que é esse syntax docker,
+
+116
+00:05:22.500 --> 00:05:23.600
+docker file e etc.
+
+117
+00:05:25.880 --> 00:05:25.980
+Basicamente, esse comentário aqui,
+
+118
+00:05:27.340 --> 00:05:30.000
+ele quer dizer que o docker file, ele pode ter diversas
+
+119
+00:05:30.000 --> 00:05:32.040
+versões, tá? Então, isso é
+
+120
+00:05:32.040 --> 00:05:33.980
+uma coisa interessante. E a
+
+121
+00:05:33.980 --> 00:05:36.080
+versão, tá? Um aqui
+
+122
+00:05:36.080 --> 00:05:37.940
+significa que pode ser a
+
+123
+00:05:37.940 --> 00:05:39.420
+última versão, tá?
+
+124
+00:05:39.760 --> 00:05:41.860
+Do, vamos dizer, template da
+
+125
+00:05:41.860 --> 00:05:43.840
+versão um do docker
+
+126
+00:05:43.840 --> 00:05:49.440
+file, tá? Então, se um dia você tiver alguma atualização no Dockerfile,
+
+127
+00:05:49.540 --> 00:05:51.080
+você tiver alguma incompatibilidade,
+
+128
+00:05:51.420 --> 00:05:56.120
+você vai tentar descobrir qual era a versão daquela sintaxe do Dockerfile,
+
+129
+00:05:56.220 --> 00:05:57.900
+sei lá, poderia ser 1.alguma coisa,
+
+130
+00:05:58.280 --> 00:06:00.700
+mas se tiver apenas 1, ele sempre vai pegar a última,
+
+131
+00:06:00.900 --> 00:06:02.260
+e esse é o padrão, tá?
+
+132
+00:06:02.280 --> 00:06:05.020
+Que ele deixa as coisas aqui bem explícitas aqui para vocês.
+
+133
+00:06:05.620 --> 00:06:08.360
+Agora, uma coisa interessante é que você vai perceber
+
+134
+00:06:08.360 --> 00:06:12.620
+que ele usa muitos recursos que a gente já viu,
+
+135
+00:06:13.020 --> 00:06:16.700
+mas ele combina esses recursos de uma forma muito interessante, tá?
+
+136
+00:06:17.140 --> 00:06:19.940
+Então, se você perceber, a primeira coisa que ele faz aqui
+
+137
+00:06:19.940 --> 00:06:23.040
+é setar qual é a versão da minha linguagem Go.
+
+138
+00:06:23.040 --> 00:06:26.520
+Então, aqui está o Goion e ele passou como um
+
+139
+00:06:26.520 --> 00:06:28.500
+argumento. E como é um argumento,
+
+140
+00:06:28.600 --> 00:06:30.320
+se eu quiser na hora do build, eu
+
+141
+00:06:30.320 --> 00:06:32.400
+inclusive consigo forçar e trocar
+
+142
+00:06:32.400 --> 00:06:34.500
+o valor desse argumento. Uma outra coisa
+
+143
+00:06:34.500 --> 00:06:36.180
+interessante aqui é o nosso
+
+144
+00:06:36.180 --> 00:06:38.420
+from. Como
+
+145
+00:06:38.420 --> 00:06:40.380
+assim o nosso from? Olha só
+
+146
+00:06:40.380 --> 00:06:42.300
+que interessante. O nosso from, normalmente a gente
+
+147
+00:06:42.300 --> 00:06:44.360
+coloca from, da onde que
+
+148
+00:06:44.360 --> 00:06:46.820
+vem a imagem, nesse caso aqui a versão,
+
+149
+00:06:47.260 --> 00:06:51.860
+e aqui as build, porque nesse caso ele está trabalhando aqui com multistage build.
+
+150
+00:06:52.180 --> 00:06:52.360
+Legal?
+
+151
+00:06:52.680 --> 00:06:55.880
+Agora, o mais interessante é que quando eu coloco o menos menos platform
+
+152
+00:06:55.880 --> 00:07:01.100
+e build platform, basicamente ele está descobrindo aqui para mim
+
+153
+00:07:01.100 --> 00:07:06.600
+qual é a plataforma MD64RM que ele vai utilizar.
+
+154
+00:07:07.020 --> 00:07:08.220
+E quando eu faço isso no
+
+155
+00:07:08.220 --> 00:07:10.760
+menos build platform, ele utiliza
+
+156
+00:07:10.760 --> 00:07:12.360
+essa plataforma pra conseguir
+
+157
+00:07:12.360 --> 00:07:14.300
+fazer a geração da imagem. E aqui,
+
+158
+00:07:14.480 --> 00:07:16.120
+no final das contas, a gente acaba
+
+159
+00:07:16.120 --> 00:07:18.340
+passando o valor da
+
+160
+00:07:18.340 --> 00:07:20.100
+versão do Go baseado no
+
+161
+00:07:20.100 --> 00:07:22.040
+argumento que foi criado aqui em cima.
+
+162
+00:07:22.180 --> 00:07:23.840
+Então isso aqui fica bem, bem
+
+163
+00:07:23.840 --> 00:07:25.800
+dinâmico pra gente trabalhar.
+
+164
+00:07:26.360 --> 00:07:27.960
+E agora a gente tem umas
+
+165
+00:07:27.960 --> 00:07:29.780
+coisas bem bacanas, porque ele
+
+166
+00:07:29.780 --> 00:07:31.740
+trabalha de uma forma um pouco diferente
+
+167
+00:07:31.740 --> 00:07:34.120
+que a gente fez pra fazer
+
+168
+00:07:34.120 --> 00:07:36.140
+a
+
+169
+00:07:36.140 --> 00:07:38.480
+separação por cache. No Node.js
+
+170
+00:07:38.480 --> 00:07:40.440
+a gente copiou
+
+171
+00:07:40.440 --> 00:07:42.100
+primeiramente os arquivos
+
+172
+00:07:42.100 --> 00:07:44.520
+do package.json, package.lock
+
+173
+00:07:44.520 --> 00:07:45.040
+pra depois rodar, né, o npm install copiou primeiramente os arquivos do package.json, package.lock,
+
+174
+00:07:49.600 --> 00:07:50.360
+para depois rodar o npm install,
+
+175
+00:07:54.100 --> 00:07:54.400
+para caso tenha alguma mudança, a gente consegue aproveitar do cache.
+
+176
+00:07:56.780 --> 00:07:56.880
+Aqui ele faz basicamente a mesma coisa,
+
+177
+00:07:59.180 --> 00:07:59.480
+mas ele faz algo mais interessante ainda,
+
+178
+00:08:00.720 --> 00:08:02.020
+que é o seguinte,
+
+179
+00:08:06.900 --> 00:08:13.320
+ao invés de ele dar um copy para copiar o arquivo da minha máquina para o container, e no caso do Go, existe um arquivo chamado GoMod,
+
+180
+00:08:13.900 --> 00:08:18.000
+esse GoMod é como se fosse o package.json do Node.js.
+
+181
+00:08:18.320 --> 00:08:23.540
+Ou seja, instalei mais uma nova biblioteca, esse cara vai ter que fazer o build novamente.
+
+182
+00:08:24.000 --> 00:08:28.620
+Se não, ele não vai ficar fazendo o build todo o tempo na hora que a gente for trabalhar
+
+183
+00:08:28.620 --> 00:08:29.160
+com a imagem.
+
+184
+00:08:29.540 --> 00:08:35.920
+E aqui, ele faz exatamente, é como se fosse um copy, mas ele está fazendo basicamente
+
+185
+00:08:35.920 --> 00:08:36.440
+um mount.
+
+186
+00:08:36.800 --> 00:08:39.220
+Agora, olha só que interessante esse mount.
+
+187
+00:08:39.860 --> 00:08:48.640
+Esse mount aqui, inicialmente, se você olhar o dele, o tipo dele, né? Ele não é um volume, ele não é um bind, ele utiliza cache.
+
+188
+00:08:49.100 --> 00:08:53.840
+O que que significa esse bind cache aqui, no final das contas?
+
+189
+00:08:53.900 --> 00:08:59.860
+Ele fala o seguinte, olha, eu vou criar um mount, mas esse mount, ele vai ficar cacheado, tá?
+
+190
+00:09:00.300 --> 00:09:05.720
+E esses dados desse cache, nesse momento, eles vão ficar guardados dentro da pasta
+
+191
+00:09:05.720 --> 00:09:07.780
+barra go, barra package, barra mod,
+
+192
+00:09:08.260 --> 00:09:13.240
+que é exatamente para onde vão os arquivos aqui para serem cacheados.
+
+193
+00:09:13.760 --> 00:09:17.180
+Agora, uma outra coisa interessante é que ele faz também um bind mount
+
+194
+00:09:17.180 --> 00:09:21.180
+para expor aqui para a gente o go.mod
+
+195
+00:09:21.180 --> 00:09:25.340
+e gravando esse go.mod, no final das contas, no go.mod, né? E gravando esse Go.mod, né?
+
+196
+00:09:25.460 --> 00:09:26.480
+No final das contas,
+
+197
+00:09:26.860 --> 00:09:28.400
+no Go.mod do container.
+
+198
+00:09:28.540 --> 00:09:30.680
+Ou seja, eu alterei o Go.mod na minha máquina,
+
+199
+00:09:30.800 --> 00:09:33.360
+vai alterar o Go.mod dentro do meu container.
+
+200
+00:09:33.660 --> 00:09:33.980
+Fechou?
+
+201
+00:09:34.340 --> 00:09:36.020
+Então, esse aqui é um ponto importante.
+
+202
+00:09:36.460 --> 00:09:37.620
+E por último, né?
+
+203
+00:09:37.920 --> 00:09:40.360
+Ele dá aqui um Go.mod download
+
+204
+00:09:40.360 --> 00:09:42.220
+para ele baixar todas as dependências.
+
+205
+00:09:42.520 --> 00:09:43.360
+No próximo vídeo,
+
+206
+00:09:43.480 --> 00:09:49.000
+a gente vai pegar mais alguns pontos
+

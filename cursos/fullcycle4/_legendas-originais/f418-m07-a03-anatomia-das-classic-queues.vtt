@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.080
+Nesta aula nós vamos falar sobre as Classic Queues, que são as filas que nós utilizamos até o momento.
+
+2
+00:00:06.980 --> 00:00:14.000
+Elas podem ser mais formalmente chamadas de Classic Mirrored Queues, ou filas clássicas espelhadas.
+
+3
+00:00:14.000 --> 00:00:26.360
+O que acontece é que em versões anteriores, o Reptime Queue não tinha espelhamento nessas filas, ou seja, ele não replicava para os nós do cluster, permitindo
+
+4
+00:00:26.360 --> 00:00:27.640
+que nós tivéssemos
+
+5
+00:00:27.640 --> 00:00:30.040
+mais disponibilidade, mais
+
+6
+00:00:30.040 --> 00:00:31.500
+tolerância a falhas.
+
+7
+00:00:32.100 --> 00:00:33.360
+Então depois foi adicionado
+
+8
+00:00:33.360 --> 00:00:35.780
+esse mirrored, esse espelhamento.
+
+9
+00:00:36.040 --> 00:00:37.620
+Então nós podemos chamar dessa forma, mas
+
+10
+00:00:37.620 --> 00:00:39.520
+você vai encontrar em livros,
+
+11
+00:00:40.140 --> 00:00:41.640
+vídeos, posts,
+
+12
+00:00:42.100 --> 00:00:44.220
+artigos, às vezes a menção
+
+13
+00:00:44.220 --> 00:00:48.660
+a mirrored querywi ou classic kiwi só.
+
+14
+00:00:49.820 --> 00:00:55.180
+Eles vão acabar apontando para esse novo estilo das filas clássicas.
+
+15
+00:00:56.260 --> 00:01:00.460
+Então, nesse estilo aqui, quando eu estiver criando a fila,
+
+16
+00:01:00.520 --> 00:01:06.540
+seja pelo consumidor lá que tem a acerção, ou podemos chamar também de declaração da fila,
+
+17
+00:01:08.540 --> 00:01:11.460
+da mesma forma o produtor pode fazer isso,
+
+18
+00:01:13.140 --> 00:01:16.500
+ou podemos estar criando pelo ReptMeQ Management,
+
+19
+00:01:17.500 --> 00:01:20.860
+é determinado um nó para essa criação.
+
+20
+00:01:22.220 --> 00:01:48.180
+Então, nós chamamos o nó de líder. Vamos supor que eu determinei que o líder seja o nó 1. Então, dessa forma, quando o produtor e o consumidor forem se conectar para poder produzir ou consumir as mensagens,
+
+21
+00:01:48.180 --> 00:01:53.200
+eles vão ter que fazer isso do nó líder.
+
+22
+00:01:53.800 --> 00:01:58.840
+Ah, mas e se eu conectar em outro nó para poder fazer isso?
+
+23
+00:01:58.920 --> 00:02:00.820
+Ele vai acabar redirecionando para o nó líder.
+
+24
+00:02:01.440 --> 00:02:05.540
+Os outros nós são chamados de followers, que são os seguidores.
+
+25
+00:02:09.680 --> 00:02:11.580
+Então, tudo que vai acontecendo no líder
+
+26
+00:02:11.580 --> 00:02:14.020
+vai sendo sincronizado
+
+27
+00:02:14.020 --> 00:02:15.900
+para os followers.
+
+28
+00:02:15.900 --> 00:02:18.300
+Mas não significa
+
+29
+00:02:18.300 --> 00:02:20.340
+que esse nó 1 é líder
+
+30
+00:02:20.340 --> 00:02:21.180
+sempre.
+
+31
+00:02:22.320 --> 00:02:23.980
+Eu posso ter uma fila
+
+32
+00:02:23.980 --> 00:02:39.480
+2, que está presa, ela foi criada no nó 2, então ele é o líder dessa fila e o nó 1, se eu quero que seja replicado
+
+33
+00:02:39.480 --> 00:02:45.120
+para cá, porque não é obrigatório, a gente está rodando até o momento tudo no curso com um nó só.
+
+34
+00:02:46.360 --> 00:02:46.500
+Aí o nó 1 seria o follower.
+
+35
+00:02:49.780 --> 00:02:49.940
+Então, quando a gente olha para a líder e para a follower,
+
+36
+00:02:54.180 --> 00:02:55.000
+você sempre olha com o escopo da fila em questão.
+
+37
+00:02:58.120 --> 00:03:00.980
+Agora vamos olhar de forma mais profunda o armazenamento das mensagens,
+
+38
+00:03:00.980 --> 00:03:04.440
+o sistema de persistência por trás dessas filas clássicas.
+
+39
+00:03:04.820 --> 00:03:05.100
+Quando uma mensagem é publicada no Web Team Q, das mensagens, o sistema de persistência por trás dessas filas clássicas.
+
+40
+00:03:07.580 --> 00:03:08.560
+Quando uma mensagem é publicada no Web Team Q,
+
+41
+00:03:12.260 --> 00:03:12.360
+ela é armazenada no que a gente chama de Shared Message Store,
+
+42
+00:03:15.820 --> 00:03:19.680
+então armazenamento compartilhado, que são arquivos que ele vai lá e escreve as mensagens de forma binária.
+
+43
+00:03:20.780 --> 00:03:24.040
+Esses arquivos são feitos em blocos, então no bloco 1 eu posso ter
+
+44
+00:03:24.040 --> 00:03:28.300
+x mensagens armazenadas, no outro bloco mais x mensagens.
+
+45
+00:03:29.200 --> 00:03:36.200
+Aí as filas mantêm um índice dessas mensagens para que fique fácil.
+
+46
+00:03:37.000 --> 00:03:47.560
+Eu sei que no índice 1 eu tenho 500 mensagens, então eu sei que eu tenho que acessar aquele bloco ali, então fica mais fácil de fazer
+
+47
+00:03:47.560 --> 00:03:48.780
+a leitura.
+
+48
+00:03:51.260 --> 00:03:53.840
+Também as mensagens têm o seu armazenamento
+
+49
+00:03:53.840 --> 00:03:57.260
+pessoal, porque as mensagens têm os seus dados como nome,
+
+50
+00:03:57.760 --> 00:04:01.600
+se ela é durável, se não é, se é exclusiva, se não é, informações como
+
+51
+00:04:01.600 --> 00:04:09.260
+a dead letter, a exchange se estiver configurada, todos os argumentos ali ficam nesse armazenamento específico da fila
+
+52
+00:04:09.260 --> 00:04:12.680
+e também quando vai acontecendo os acknowledgements,
+
+53
+00:04:12.840 --> 00:04:15.580
+também vai sendo armazenado nesse storage.
+
+54
+00:04:16.280 --> 00:04:20.540
+O ReactMQ se beneficia do próprio Erlang porque é uma linguagem que traz
+
+55
+00:04:20.540 --> 00:04:30.120
+um ecossistema bem rico de ferramentas para poder resolver os problemas de sistemas feitos com a própria linguagem.
+
+56
+00:04:30.920 --> 00:04:38.800
+Então, tem um banco de dados que o RAPTMQ trabalha, que é o Minesia, o Nija, que é um DB distribuído.
+
+57
+00:04:43.240 --> 00:04:43.880
+nós temos também múltiplos nós,
+
+58
+00:04:51.220 --> 00:04:52.120
+ele serve para poder gravar metadados das filas e informações do cluster.
+
+59
+00:04:56.560 --> 00:04:57.040
+Ele não é usado para poder armazenar as mensagens, tá?
+
+60
+00:05:02.600 --> 00:05:02.960
+Ele só é armazenado para essa finalidade.
+
+61
+00:05:06.000 --> 00:05:06.180
+Por debaixo dos panos, o Nijia utiliza,
+
+62
+00:05:08.460 --> 00:05:08.540
+e tudo isso aqui faz parte do ecossistema do Erlang,
+
+63
+00:05:14.500 --> 00:05:20.440
+eu uso o DETS, que é o Disk Erlang Term Storage, que é como isso é armazenado no disco de fato,
+
+64
+00:05:20.620 --> 00:05:24.440
+o Minesia acaba utilizando ele.
+
+65
+00:05:24.560 --> 00:05:26.200
+Também tem o ets, que é
+
+66
+00:05:26.200 --> 00:05:27.520
+tirar o Dzinho ali do
+
+67
+00:05:27.520 --> 00:05:29.500
+dets, que é o Erlang
+
+68
+00:05:29.500 --> 00:05:30.840
+term storage,
+
+69
+00:05:31.340 --> 00:05:33.680
+que é um cache
+
+70
+00:05:33.680 --> 00:05:35.760
+toda vez que o Reptmeq
+
+71
+00:05:35.760 --> 00:05:37.660
+precisa de alguma coisa em memória,
+
+72
+00:05:39.460 --> 00:05:40.160
+ele usa
+
+73
+00:05:40.160 --> 00:05:41.760
+isso aqui. Então, o Erlang é uma linguagem
+
+74
+00:05:41.760 --> 00:05:42.840
+muito eficiente.
+
+75
+00:05:47.540 --> 00:05:52.360
+Mas, também, isso aqui não é utilizado para o Shared Message Store.
+
+76
+00:05:53.000 --> 00:05:56.580
+O X é utilizado para situações quando ele precisa carregar as coisas para a memória,
+
+77
+00:05:56.580 --> 00:05:58.920
+as informações das filas, as mensagens.
+
+78
+00:05:59.420 --> 00:06:04.080
+A gente já viu um pouco do uso das coisas em memória com o RabbitMQ.
+
+79
+00:06:04.100 --> 00:06:04.240
+um pouco do uso das coisas em memória com o RabbitMQ.
+
+80
+00:06:10.080 --> 00:06:10.540
+As mensagens ficam em memória para que elas sejam mais rapidamente manipuladas.
+
+81
+00:06:13.760 --> 00:06:15.020
+Elas podem estar armazenadas em disco, mas ele carrega para a memória.
+
+82
+00:06:17.680 --> 00:06:19.060
+Ao acessar um container, nós podemos ver um pouco disso.
+
+83
+00:06:22.560 --> 00:06:23.160
+Pegando o container do RabbitMQ, você pode fazer com o ls também,
+
+84
+00:06:25.920 --> 00:06:38.240
+no dock, se não tiver o doc é desktop. Venho aqui em var, lib, rabbitmq, aí tem aqui o ninja, a instância em si, que ela é nomeada dessa forma,
+
+85
+00:06:38.340 --> 00:06:45.140
+sempre coloca rabbitmq, arroba qualquer coisa se você não especificou o nome, mas dá para mudar isso aqui.
+
+86
+00:06:48.200 --> 00:06:51.380
+E aqui nós temos vários arquivos. Em message store tem o vhost, barra que foi criado.
+
+87
+00:06:52.380 --> 00:06:56.020
+E aqui é a parte das filas. As duas filas estão aqui, só que nomeadas
+
+88
+00:06:56.020 --> 00:06:59.580
+de forma diferente. Então, eu tenho vários arquivos.
+
+89
+00:07:00.440 --> 00:07:03.220
+O qi é o índice e
+
+90
+00:07:03.220 --> 00:07:06.400
+o qs é o armazenamento.
+
+91
+00:07:06.540 --> 00:07:11.620
+Então, pegando esse arquivo aqui, fazendo o edit, ele vai mostrar aqui plain text.
+
+92
+00:07:14.760 --> 00:07:18.960
+Está vendo que eu tenho aqui ID 9.6.
+
+93
+00:07:19.060 --> 00:07:19.920
+Isso aqui é uma mensagem.
+
+94
+00:07:19.920 --> 00:07:24.380
+Ela está no formato de armazenamento.
+
+95
+00:07:35.900 --> 00:07:36.000
+O Revit MQ faz, mas muitas informações são binárias.
+
+96
+00:07:39.100 --> 00:07:39.500
+Esse aqui é o payload da mensagem.
+
+97
+00:07:49.920 --> 00:07:52.800
+Então, pensando que eu tenho aqui 86 mil mensagens, eu não tenho as 86 mil mensagens aqui.
+
+98
+00:07:56.320 --> 00:07:57.180
+Posso pegar um outro arquivo qualquer.
+
+99
+00:07:57.980 --> 00:08:00.700
+Vou pegar esse aqui.
+
+100
+00:08:05.960 --> 00:08:06.640
+Nós vamos ver, a mensagem já está lá para o 4734.
+
+101
+00:08:08.940 --> 00:08:09.760
+Então, elas são armazenadas em bloco.
+
+102
+00:08:15.040 --> 00:08:16.120
+E ver tudo isso é importante, porque agora nós vamos entender o mecanismo que é usado para a replicação.
+
+103
+00:08:22.360 --> 00:08:22.440
+Vamos imaginar que o producer vai fazer o envio da mensagem via confirmação.
+
+104
+00:08:28.340 --> 00:08:28.820
+Nós já vimos isso aqui no curso. Então, somente depois que a mensagem é armazenada no disco,
+
+105
+00:08:32.100 --> 00:08:35.980
+ou seja, com o líder, nós vamos receber essa notificação. Mas isso não significa que
+
+106
+00:08:35.980 --> 00:08:39.680
+a mensagem já foi replicada para os followers,
+
+107
+00:08:40.740 --> 00:08:43.300
+porque isso é feito de forma assíncrona.
+
+108
+00:08:44.060 --> 00:08:49.020
+Então, essa confirmação só garante que o líder escreveu a mensagem.
+
+109
+00:08:49.780 --> 00:08:51.200
+Mas o que pode acontecer?
+
+110
+00:08:52.260 --> 00:08:58.280
+Quando o líder ia iniciar a replicação para as outras filas, ele falhou.
+
+111
+00:08:58.280 --> 00:09:06.840
+Então o RabbitMQ vai pegar esse nó e promovê-lo a líder, enquanto o outro está fora.
+
+112
+00:09:07.560 --> 00:09:11.940
+Quando ele voltar, o nó 1 voltar, ele vai ser o follower.
+
+113
+00:09:14.080 --> 00:09:21.460
+Mas nesse meio tempo, aquela mensagem que foi publicada, ou aquelas mensagens, pode ser mais de uma,
+
+114
+00:09:22.600 --> 00:09:29.820
+elas estavam aqui no nó 1, o nó 2 não tinha conhecimento, novas mensagens foram publicadas no nó 2.
+
+115
+00:09:31.160 --> 00:09:51.920
+Como fazer para poder sincronizar? Na verdade não acontece, a gente acaba perdendo essas mensagens, é de fato, é isso que acontece. Então é importante entender esse mecanismo. Então nem o Publisher Confirms garante que a mensagem não possa ser perdida caso aconteça uma falha.
+
+116
+00:09:51.920 --> 00:09:56.340
+Mas imaginando também que essa falha não aconteça,
+
+117
+00:09:57.500 --> 00:10:09.480
+o que o RabbitMQ tem que fazer para realizar essa sincronização para os outros followers, para os outros nós existentes.
+
+118
+00:10:09.920 --> 00:10:14.040
+Ele tem que chegar em vários arquivos, mesmo que tenha índice,
+
+119
+00:10:14.540 --> 00:10:18.380
+ele vai ter que às vezes mexer no índice, ele vai ter que mexer no arquivo,
+
+120
+00:10:18.940 --> 00:10:25.620
+então envolve muito I.O., leitura e escrita.
+
+121
+00:10:26.680 --> 00:10:34.160
+Isso pode fazer com que tanto a publicação e o consumo fiquem instáveis,
+
+122
+00:10:34.300 --> 00:10:37.000
+não sejam eficientes como a gente está acostumado.
+
+123
+00:10:37.160 --> 00:10:43.040
+Então, esses são problemas que se tem na fila clássica.
+
+124
+00:10:43.500 --> 00:10:47.160
+Ela permite essa alta disponibilidade, mas a gente já viu aqui
+
+125
+00:10:47.160 --> 00:10:48.280
+um problema.
+
+126
+00:10:48.280 --> 00:10:50.560
+Tem problemas de performance também.
+
+127
+00:10:50.560 --> 00:10:52.340
+Exatamente por isso
+
+128
+00:10:52.340 --> 00:10:55.420
+que foi criado a fila Quorum
+
+129
+00:10:55.420 --> 00:11:00.100
+para que a gente tenha um sistema mais eficiente e com mais alta
+
+130
+00:11:00.100 --> 00:11:01.600
+disponibilidade ainda,
+
+131
+00:11:01.600 --> 00:11:05.680
+reduzindo a perca de mensagens.
+
+132
+00:11:11.080 --> 00:11:15.780
+Então é importante entender tudo isso, fica claro, tem o índice, ele tem que atualizar quando acontece os acknowledgements, quando acontece publicação.
+
+133
+00:11:16.680 --> 00:11:21.740
+Às vezes a gente está lidando aqui com esse armazenamento, eu vou ter que remover
+
+134
+00:11:21.740 --> 00:11:26.960
+uma mensagem XP, vou ter que remover essa mensagem aqui, né?
+
+135
+00:11:27.660 --> 00:11:30.960
+Vou ter que remover essa mensagem aqui.
+
+136
+00:11:32.980 --> 00:11:36.900
+E aí outros estão utilizando esse arquivo.
+
+137
+00:11:37.840 --> 00:11:42.060
+Então a gente tem race conditions e outras coisas que são tratadas.
+
+138
+00:11:42.100 --> 00:11:45.040
+e outras coisas que são tratadas.
+
+139
+00:11:52.280 --> 00:11:53.660
+Então, tudo isso pode gerar problemas para não tornar o OptimQ tão eficiente assim.
+
+140
+00:11:59.520 --> 00:12:00.000
+Na próxima aula, nós vamos ver como as Quorum Queues resolvem esses problemas.
+

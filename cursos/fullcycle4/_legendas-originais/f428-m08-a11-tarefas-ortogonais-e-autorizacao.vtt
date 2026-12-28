@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.180
+Agora com a nossa configuração inicial utilizando o ABAQ,
+
+2
+00:00:03.460 --> 00:00:07.540
+nós podemos até considerar também que a role é um atributo do usuário.
+
+3
+00:00:08.320 --> 00:00:12.760
+Nós temos agora uma possibilidade de fazer uma análise complexa
+
+4
+00:00:12.760 --> 00:00:14.380
+para poder autorizar os usuários.
+
+5
+00:00:15.060 --> 00:00:18.300
+Os professores só podem pegar curso que ele está relacionado
+
+6
+00:00:18.300 --> 00:00:21.760
+e também fazer o update de curso que ele está relacionado.
+
+7
+00:00:21.760 --> 00:00:27.840
+Mas como que vai se dar essa verificação? Com um
+
+8
+00:00:27.840 --> 00:00:34.720
+middleware genérico, como esse que a gente tem aqui, não vai satisfazer o nosso problema,
+
+9
+00:00:34.720 --> 00:00:41.720
+porque na hora que eu fizer um ability can, eu passo por exemplo aqui o get e o resource
+
+10
+00:00:41.720 --> 00:00:46.240
+não é course mais como uma string, ele tem que ser o objeto do curso.
+
+11
+00:00:47.400 --> 00:00:49.660
+Então, eu vou ter que consultar o objeto do curso.
+
+12
+00:00:49.800 --> 00:00:53.320
+Então, esse middle teria que saber como fazer essa consulta.
+
+13
+00:00:53.400 --> 00:00:58.380
+A gente até poderia programar para que ele fizesse isso,
+
+14
+00:00:58.460 --> 00:01:04.240
+mas o ponto é que a gente já começa a perceber aqui um detalhe que...
+
+15
+00:01:08.280 --> 00:01:28.560
+começa a perceber aqui um detalhe que vou ter que passar não só um curso convencional para cá, mas eu vou ter que passar um curso que a entidade carregou o teacher ou o usuário. vai fazer lá um select, com um join
+
+16
+00:01:28.560 --> 00:01:32.420
+para teacher, outro join
+
+17
+00:01:32.420 --> 00:01:35.160
+para user, para depois fazer um where.
+
+18
+00:01:35.660 --> 00:01:40.640
+Então, essa aqui é a consulta para o professor. Vai que daqui a pouco a gente tenha tutores
+
+19
+00:01:40.640 --> 00:01:44.920
+e aí tutores é um outro tipo de usuário,
+
+20
+00:01:44.920 --> 00:01:46.760
+eu vou ter que fazer um outro tipo de consulta.
+
+21
+00:01:47.380 --> 00:01:54.700
+Então, o que eu quero chamar a atenção justamente que eu poderia mudar a abordagem desse Midor,
+
+22
+00:01:54.920 --> 00:01:59.720
+mas aí eu estaria fazendo a consulta desse curso, mas vamos pegar o caso que eu quero pegar um curso
+
+23
+00:01:59.720 --> 00:02:08.960
+ou fazer a atualização. Aqui na camada de serviços, tanto para poder pegar um curso ou para poder fazer a atualização, nós já fazemos uma consulta.
+
+24
+00:02:09.660 --> 00:02:26.760
+Então, se eu faço essa consulta lá no Midor, aqui eu estou fazendo outra, então no Às vezes essas duas consultas não vão trazer problema para o sistema,
+
+25
+00:02:27.800 --> 00:02:33.060
+mas às vezes ela pode onerar dependendo do número de usuários,
+
+26
+00:02:33.220 --> 00:02:34.480
+enfim, da utilização.
+
+27
+00:02:35.020 --> 00:02:37.440
+Mas também a gente pode cair em uma outra situação.
+
+28
+00:02:37.440 --> 00:02:44.460
+Agora que a nossa autorização está ficando mais ampla,
+
+29
+00:02:46.000 --> 00:02:46.760
+mais específica, mais específica,
+
+30
+00:02:52.500 --> 00:02:53.020
+se eu coloco a autorização diretamente aqui nesse Midor,
+
+31
+00:02:58.920 --> 00:02:59.180
+se daqui a pouco essa camada de serviço for utilizada em outro lugar,
+
+32
+00:03:03.340 --> 00:03:03.440
+se eu esquecer de colocar esse Midor da forma que ele está, está desprotegido.
+
+33
+00:03:06.600 --> 00:03:08.460
+Então, o que eu quero atentar é justamente que nós podemos falar
+
+34
+00:03:08.460 --> 00:03:11.340
+sobre tarefas ortogonais
+
+35
+00:03:11.340 --> 00:03:14.380
+que são tarefas que não fazem parte
+
+36
+00:03:14.380 --> 00:03:19.200
+do core business da nossa aplicação, então nós podemos falar que tarefa de
+
+37
+00:03:19.200 --> 00:03:23.320
+fazer logs
+
+38
+00:03:23.320 --> 00:03:36.000
+a própria autenticação e a autorização a princípio, elas fazem parte dessas preocupações adicionais.
+
+39
+00:03:38.000 --> 00:03:44.860
+Mas quando eu já começo a tecnologizar informações específicas das entidades,
+
+40
+00:03:44.860 --> 00:03:45.660
+a ter que analisar informações específicas das entidades,
+
+41
+00:03:50.040 --> 00:03:53.400
+isso aqui vai deixando de ser uma tarefa ortogonal e vai ficando cada vez mais próximo da regra de negócio.
+
+42
+00:03:54.040 --> 00:03:56.440
+Então, essa análise é muito importante.
+
+43
+00:03:57.540 --> 00:04:01.340
+Eu não vejo problema em continuar utilizando um Midor,
+
+44
+00:04:01.500 --> 00:04:03.900
+ou até, se não estiver utilizando um Midor,
+
+45
+00:04:04.660 --> 00:04:06.040
+utilizar um decorator
+
+46
+00:04:06.040 --> 00:04:08.180
+pra poder fazer essa consulta
+
+47
+00:04:08.180 --> 00:04:08.880
+a gente poderia
+
+48
+00:04:08.880 --> 00:04:12.180
+passar aqui alguma coisa
+
+49
+00:04:12.180 --> 00:04:12.720
+tipo
+
+50
+00:04:12.720 --> 00:04:16.300
+o course, no caso teria que ter o acesso
+
+51
+00:04:16.300 --> 00:04:21.800
+não aqui né
+
+52
+00:04:21.800 --> 00:04:47.360
+porque esse aqui é de criação se eu eu pudesse usar um middleware da vida, então eu colocaria um permission aqui, eu tenho que passar a ação, que a gente faça a consulta. Então, o ID já faz parte da rota, não está acessível no middle.
+
+53
+00:04:47.480 --> 00:04:49.860
+Então, a gente já vê que precisa de fazer alguma coisa.
+
+54
+00:04:49.940 --> 00:04:51.800
+Eu não sou contra de colocar isso aqui,
+
+55
+00:04:51.900 --> 00:04:54.440
+mas quando eu começo a ver que a aplicação
+
+56
+00:04:54.440 --> 00:04:59.400
+precisa começar a analisar a camada de negócio
+
+57
+00:04:59.400 --> 00:05:00.520
+para poder autorizar,
+
+58
+00:05:01.460 --> 00:05:04.960
+então eu prefiro jogar isso para dentro da camada de serviços
+
+59
+00:05:04.960 --> 00:05:27.820
+porque esse serviço, independente se ele vai ser utilizado em outras rotas, com o consumidor via command line, ele está protegido, porque a camada de serviço vai ser reutilizada, então não importa se é web, se é qualquer caminho que eu estou acessando. Então, essa discussão aqui é relevante. Você vai encontrar muitos frameworks que mesmo com esse
+
+60
+00:05:27.820 --> 00:05:31.660
+A-back ele vai fazer essa separação. Mas aí
+
+61
+00:05:31.660 --> 00:05:36.000
+justamente não tem nada de errado. Essa aqui é a opinião que eu
+
+62
+00:05:36.000 --> 00:05:39.200
+vejo, indo mais de encontro que a gente proteja
+
+63
+00:05:39.200 --> 00:05:44.040
+o application sempre. E na minha visão
+
+64
+00:05:44.040 --> 00:05:47.380
+acaba ficando mais fácil de trabalhar.
+
+65
+00:05:47.520 --> 00:05:49.540
+Então vai ser justamente assim que a gente vai fazer,
+
+66
+00:05:50.080 --> 00:05:51.920
+mas até um...
+
+67
+00:05:51.920 --> 00:05:55.920
+Eu já passei algumas tarefas aqui durante o curso, né?
+
+68
+00:05:55.960 --> 00:05:58.360
+Seria interessante você fazer as duas abordagens,
+
+69
+00:05:58.820 --> 00:06:02.620
+porque não é só importante você saber como implementar,
+
+70
+00:06:03.160 --> 00:06:07.980
+mas é entender a teoria por volta disso, decisões diferentes,
+
+71
+00:06:08.100 --> 00:06:13.920
+porque com certeza ao longo da sua carreira você vai precisar de tomar decisões variadas.
+
+72
+00:06:13.920 --> 00:06:21.180
+E quando você abre a sua cabeça que pode ser implementado de várias formas, isso te permite tomar escolhas melhores.
+

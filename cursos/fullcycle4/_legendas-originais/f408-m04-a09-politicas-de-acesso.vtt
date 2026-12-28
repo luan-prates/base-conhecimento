@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.340
+Bom, agora com essa conversa que a gente teve aqui minimamente sobre autorização,
+
+2
+00:00:07.980 --> 00:00:15.580
+talvez você deva estar se perguntando como que você poderia implementar um fluxo RBAC ou um fluxo ABAC,
+
+3
+00:00:16.540 --> 00:00:20.540
+ou fazer uma análise de autorização contextual ali,
+
+4
+00:00:20.540 --> 00:00:26.560
+ou de repente como você poderia fazer para validar os scopes que vêm presentes
+
+5
+00:00:26.560 --> 00:00:27.780
+no token JWT.
+
+6
+00:00:29.000 --> 00:00:30.300
+Uma boa opção disso
+
+7
+00:00:30.300 --> 00:00:32.380
+é o OPA, que é o
+
+8
+00:00:32.380 --> 00:00:33.940
+Open Policy Agent,
+
+9
+00:00:34.240 --> 00:00:36.000
+que ele tem por objetivo
+
+10
+00:00:36.000 --> 00:00:38.320
+a gente ter
+
+11
+00:00:38.320 --> 00:00:40.440
+uma forma
+
+12
+00:00:40.440 --> 00:00:42.420
+de separar as regras
+
+13
+00:00:42.420 --> 00:00:44.500
+de autorização e as nossas políticas
+
+14
+00:00:44.500 --> 00:00:46.540
+de decisão da lógica da aplicação,
+
+15
+00:00:47.180 --> 00:00:56.160
+né, ou seja, ele atua ali como um PDP, um Policy Decision Point, né, que aí ele responde muito
+
+16
+00:00:56.160 --> 00:01:01.520
+ali de maneira boleana, ou seja, ele permite ou não permite, que é o Allow ou Deny, ou às vezes ele pode
+
+17
+00:01:01.520 --> 00:01:05.100
+até retornar um objeto mais estruturado ali.
+
+18
+00:01:08.800 --> 00:01:09.240
+O OP trabalha com uma linguagem própria, que é o Rego,
+
+19
+00:01:14.700 --> 00:01:14.860
+mas ela não é muito complicada de se escrever as regras ali.
+
+20
+00:01:21.400 --> 00:01:27.240
+Aqui tem um exemplo onde você seta que o allow é falso por padrão e depois você consegue imputar vários blocos de lógica allow ou deny
+
+21
+00:01:27.240 --> 00:01:31.840
+e aí você escrever várias lógicas boleanas aqui nesse contexto aqui
+
+22
+00:01:31.840 --> 00:01:34.180
+ou escrever funções que vão avaliar coisas
+
+23
+00:01:34.180 --> 00:01:40.620
+que vão dar um resultado dessa avaliação dessa política para a aplicação que está pedindo
+
+24
+00:01:40.620 --> 00:01:45.620
+com base no contexto que ela está enviando, com base no input que ela está fazendo
+
+25
+00:01:45.620 --> 00:01:46.520
+dentro do OPA,
+
+26
+00:01:47.300 --> 00:01:49.860
+se aquela
+
+27
+00:01:49.860 --> 00:01:52.060
+política permite
+
+28
+00:01:52.060 --> 00:01:53.880
+ou não, dado
+
+29
+00:01:53.880 --> 00:01:55.700
+o contexto, aquela
+
+30
+00:01:55.700 --> 00:01:56.980
+aplicação ou aquele usuário
+
+31
+00:01:56.980 --> 00:01:58.800
+conseguir o acesso.
+
+32
+00:02:00.020 --> 00:02:01.820
+As vantagens aqui é
+
+33
+00:02:01.820 --> 00:02:04.060
+a centralização de lógica de autorização
+
+34
+00:02:04.060 --> 00:02:05.700
+em ambientes distribuídos.
+
+35
+00:02:05.960 --> 00:02:11.280
+Na empresa que eu trabalho hoje, a gente usa a OPA em algumas partes da solução.
+
+36
+00:02:13.200 --> 00:02:16.080
+Facilidade de governança de políticas em larga escala.
+
+37
+00:02:16.700 --> 00:02:21.980
+Então, no OPA você consegue criar várias regras lá dentro, vários arquivos diferentes de regras, inclusive.
+
+38
+00:02:23.800 --> 00:02:26.120
+E ele é de fácil integração com ecossistemas
+
+39
+00:02:26.120 --> 00:02:27.980
+amplamente utilizados. Então,
+
+40
+00:02:28.120 --> 00:02:30.140
+o Kong, ele já tem uma, na versão
+
+41
+00:02:30.140 --> 00:02:32.040
+Enterprise, ele tem
+
+42
+00:02:32.040 --> 00:02:34.480
+um plugin que você consegue integrar
+
+43
+00:02:34.480 --> 00:02:36.040
+se você estiver
+
+44
+00:02:36.040 --> 00:02:37.760
+usando o Kong Gateway
+
+45
+00:02:37.760 --> 00:02:39.820
+ou o Kong Ingress Controller,
+
+46
+00:02:39.880 --> 00:02:41.980
+no caso do Kubernetes, você consegue
+
+47
+00:02:41.980 --> 00:02:43.660
+integrar ele através de um plugin.
+
+48
+00:02:44.660 --> 00:02:45.820
+Ele consegue chamar um O de um plugin, ele consegue
+
+49
+00:02:45.820 --> 00:02:47.880
+chamar um OPA logo
+
+50
+00:02:47.880 --> 00:02:49.980
+após ele validar
+
+51
+00:02:49.980 --> 00:02:51.500
+um token JWT, por exemplo.
+
+52
+00:02:52.560 --> 00:02:53.600
+Ou, por exemplo,
+
+53
+00:02:53.780 --> 00:02:55.920
+o Kubernetes, para quem talvez
+
+54
+00:02:55.920 --> 00:02:58.040
+conhece um pouco mais de administração,
+
+55
+00:02:58.340 --> 00:03:00.040
+a gente tem uma parte da solução
+
+56
+00:03:00.040 --> 00:03:01.700
+do cluster que são os admission
+
+57
+00:03:01.700 --> 00:03:03.920
+controllers, que
+
+58
+00:03:03.920 --> 00:03:05.240
+já vem algumas coisas pré-implementadas, inclusive, mas são os admission controllers, que já vem algumas coisas
+
+59
+00:03:05.240 --> 00:03:07.960
+pré-implementadas, inclusive,
+
+60
+00:03:08.820 --> 00:03:09.860
+mas aqui, por exemplo,
+
+61
+00:03:09.920 --> 00:03:11.880
+um contexto de uso de OPA, muitas
+
+62
+00:03:11.880 --> 00:03:13.620
+vezes pode ser num
+
+63
+00:03:13.620 --> 00:03:15.920
+image policy dentro do Kubernetes,
+
+64
+00:03:16.660 --> 00:03:17.580
+onde você
+
+65
+00:03:17.580 --> 00:03:19.780
+pode avaliar se aquela
+
+66
+00:03:19.780 --> 00:03:22.220
+imagem que está sendo implantada
+
+67
+00:03:22.220 --> 00:03:24.080
+naquele cluster, vem
+
+68
+00:03:24.080 --> 00:03:27.560
+dos registries que são autorizados pela
+
+69
+00:03:27.560 --> 00:03:35.060
+governança da sua empresa. Então, ele é bem, o OPA como solução, ele é bem flexível.
+

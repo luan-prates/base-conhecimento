@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.280
+Vamos falar nessa aula sobre a confirmação de processamento de mensagens.
+
+2
+00:00:06.020 --> 00:00:11.940
+Usando a fila da aula anterior, em que eu posso usar ali o produtor e publicar 10 mil mensagens,
+
+3
+00:00:12.080 --> 00:00:16.780
+agora eu tenho 20 mil mensagens à espera de serem processadas.
+
+4
+00:00:17.600 --> 00:00:21.560
+A ideia do Revit MQ não é armazenar essas mensagens eternamente,
+
+5
+00:00:22.080 --> 00:00:26.960
+mas se eu deixar aqui esse Revit MQ rodando por seis meses, um ano,
+
+6
+00:00:27.600 --> 00:00:30.200
+essas mensagens vão continuar aqui? Vão.
+
+7
+00:00:30.840 --> 00:00:37.120
+Mas a ideia é que consumidores vão lendo as mensagens e elas vão sendo descartadas.
+
+8
+00:00:37.980 --> 00:00:42.580
+Mas como que eu confirmo, de fato, que essa mensagem foi lida?
+
+9
+00:00:42.580 --> 00:00:45.020
+Ela foi processada pelo consumidor.
+
+10
+00:00:45.980 --> 00:00:48.240
+Isso é uma responsabilidade do consumidor.
+
+11
+00:00:48.980 --> 00:00:50.940
+O RabbitMQ não tem como saber.
+
+12
+00:00:51.860 --> 00:00:56.040
+Então, para que o RabbitMQ vá descartando essa mensagem,
+
+13
+00:00:56.040 --> 00:00:58.840
+sabendo que o consumidor, ou qualquer consumidor leu,
+
+14
+00:00:59.400 --> 00:01:02.220
+o consumidor precisa enviar um sinal.
+
+15
+00:01:03.000 --> 00:01:08.260
+Nós não vamos ver exatamente essa abordagem nessa aula, mas como que as mensagens
+
+16
+00:01:08.260 --> 00:01:12.240
+elas foram sendo reduzidas a zero?
+
+17
+00:01:12.860 --> 00:01:16.000
+Se a gente rodar aqui um consumidor ou vários
+
+18
+00:01:16.000 --> 00:01:19.180
+pegando o exemplo da última aula
+
+19
+00:01:19.180 --> 00:01:26.840
+aqui ele vai consumir as 20 mil mensagens, é algo muito rápido, né?
+
+20
+00:01:28.960 --> 00:01:37.500
+Porque não tem nenhum processamento envolvido, a gente não está fazendo uma chamada para banco, para file system, ou HTTP, foi reduzida a zero.
+
+21
+00:01:38.100 --> 00:01:41.620
+Como que o ReptMQ foi removendo essas mensagens daqui?
+
+22
+00:01:42.400 --> 00:01:47.760
+Porque nós estamos trabalhando com esse modo aqui no consumidor
+
+23
+00:01:47.760 --> 00:01:51.140
+chamado de noack. Então ele é um
+
+24
+00:01:51.140 --> 00:01:53.860
+noacknowledgement.
+
+25
+00:01:57.460 --> 00:01:59.560
+Ele não tem confirmação.
+
+26
+00:02:01.060 --> 00:02:04.140
+Quando o ReptMQ entrega as mensagens
+
+27
+00:02:04.140 --> 00:02:05.000
+para o consumidor,
+
+28
+00:02:05.140 --> 00:02:07.800
+e nós já vimos que ele pode entregar um lote,
+
+29
+00:02:09.460 --> 00:02:13.220
+ele já está considerando que essas mensagens estão lidas.
+
+30
+00:02:13.220 --> 00:02:19.540
+Ou seja, nós não temos uma confiança que essa mensagem vai ser lida de fato.
+
+31
+00:02:20.220 --> 00:02:24.660
+Por quê? Nós estamos entregando isso via rede, rede é falha.
+
+32
+00:02:25.820 --> 00:02:29.580
+Podem existir cenários que você quer fazer essa entrega para o consumidor,
+
+33
+00:02:29.740 --> 00:02:33.340
+mas se houver perda de mensagens, não tem problema.
+
+34
+00:02:34.020 --> 00:02:39.280
+Obviamente, uma vantagem disso é a rapidez, porque sem ter que confirmar,
+
+35
+00:02:39.760 --> 00:02:42.640
+então tudo acontece com muito mais performance.
+
+36
+00:02:42.640 --> 00:02:48.320
+Pode ter um cenário que isso seja necessário ou até eficiente.
+
+37
+00:02:49.100 --> 00:02:52.380
+Mas esse acknowledgement é uma confirmação
+
+38
+00:02:52.380 --> 00:02:56.440
+do consumidor para o ReptMQ que aquela mensagem
+
+39
+00:02:56.440 --> 00:03:00.220
+foi lida. Existem duas formas de fazer essa
+
+40
+00:03:00.220 --> 00:03:03.380
+confirmação. Ela pode acontecer de forma manual.
+
+41
+00:03:04.000 --> 00:03:08.860
+Aí é nós, programadores, fazendo essa chamada aqui de forma manual,
+
+42
+00:03:08.860 --> 00:03:21.680
+ou de forma automática, que é quando essa função de recebimento da mensagem termina, aí é enviado esse sinal automaticamente
+
+43
+00:03:21.680 --> 00:03:28.800
+pela biblioteca que você está manipulando. Esse comportamento existe em qualquer stack que você pegar.
+
+44
+00:03:30.480 --> 00:03:35.340
+Mas esse sinal de acknowledgement é mais comum do que a gente imagina.
+
+45
+00:03:35.340 --> 00:03:39.240
+Ele é algo que existe naturalmente em rede.
+
+46
+00:03:39.780 --> 00:03:42.760
+Com o protocolo TCP, isso existe.
+
+47
+00:03:43.020 --> 00:03:47.760
+Pegando uma comunicação HTTP, que utiliza o protocolo TCP, isso existe. Pegando uma comunicação HTTP, que utiliza o protocolo TCP, quando
+
+48
+00:03:47.760 --> 00:03:50.880
+um cliente envia uma request
+
+49
+00:03:50.880 --> 00:03:55.460
+para o servidor,
+
+50
+00:03:57.460 --> 00:03:59.760
+quando o cliente sabe que aquela request
+
+51
+00:03:59.760 --> 00:04:03.960
+chegou lá no servidor, o servidor faz um ACK para o cliente
+
+52
+00:04:08.000 --> 00:04:11.820
+receber a sua mensagem. Então a gente sabe que pelo menos ele vai processar. Da mesma
+
+53
+00:04:11.820 --> 00:04:15.040
+forma, quando o servidor devolve a resposta HTTP
+
+54
+00:04:15.040 --> 00:04:22.140
+vai fazer um ACK
+
+55
+00:04:22.140 --> 00:04:25.880
+pro servidor. O cliente vai dizer, recebi sua resposta.
+
+56
+00:04:26.280 --> 00:04:30.380
+Então, há esse comportamento por trás que nós não vemos,
+
+57
+00:04:30.760 --> 00:04:36.120
+mas é um comportamento que faz parte do protocolo TCP.
+
+58
+00:04:37.300 --> 00:04:40.200
+Então, esse sinalzinho que acontece.
+
+59
+00:04:41.260 --> 00:04:46.420
+Então, aqui não há sinal nenhum, mas ele existe.
+
+60
+00:04:46.580 --> 00:04:55.000
+Somente com o acknowledgement que nós temos de fato uma confirmação que a mensagem foi lida, ou seja, nós temos confiança.
+
+61
+00:04:57.300 --> 00:05:08.680
+Aí você escolhe o modo de trabalhar, se é manual ou automático, ou até sem o no acknowledgement. O ponto é que quando você trabalha com o EC, fazendo a abreviação,
+
+62
+00:05:09.960 --> 00:05:13.700
+nós temos uma certeza que com o App Team Q, a gente fala muito isso,
+
+63
+00:05:13.840 --> 00:05:15.960
+na verdade com as ferramentas de mensageria de modo geral,
+
+64
+00:05:15.960 --> 00:05:25.100
+nós temos confirmação de entrega pelo menos uma vez
+
+65
+00:05:25.100 --> 00:05:28.300
+dependendo do que você fizer
+
+66
+00:05:28.300 --> 00:05:31.240
+a mensagem pode voltar para o consumidor
+
+67
+00:05:31.240 --> 00:05:32.360
+ali porque aconteceu um erro
+
+68
+00:05:32.360 --> 00:05:34.380
+mas nós temos essa garantia de entrega
+
+69
+00:05:34.380 --> 00:05:36.360
+uma certeza é essa, que ela vai bater lá
+
+70
+00:05:36.360 --> 00:05:39.340
+se você está trabalhando com confirmação
+
+71
+00:05:39.340 --> 00:05:42.600
+o ReptMQ só vai tirar essa mensagem daqui
+
+72
+00:05:42.600 --> 00:05:43.880
+de ser processada
+
+73
+00:05:43.880 --> 00:05:48.000
+ela só vai tirar a mensagem da fila no momento que ela receber o sinal.
+
+74
+00:05:48.140 --> 00:05:52.020
+Enquanto não receber o sinal, ela está aqui e ela vai ser lida por um consumidor.
+

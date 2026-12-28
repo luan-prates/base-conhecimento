@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.740
+Uma vez que nós temos a nossa API REST, que vai ter mais coisas depois, mas tem no momento a gerência de usuários,
+
+2
+00:00:06.160 --> 00:00:12.400
+nós vamos querer que somente usuários autenticados façam a manutenção aqui, acessem o recurso de usuários.
+
+3
+00:00:12.520 --> 00:00:14.160
+É aí que vai entrar a questão do JWT.
+
+4
+00:00:15.740 --> 00:00:21.040
+E a LIB que nós vamos escolher, como eu falei que não é recomendado que você gere manualmente,
+
+5
+00:00:21.260 --> 00:00:25.000
+vai ser exatamente a da própria Auth0, que mantém essa página da JWT.io.
+
+6
+00:00:25.000 --> 00:00:30.000
+Ela é uma empresa muito reconhecida por prover serviços de autenticação.
+
+7
+00:00:30.000 --> 00:00:35.000
+Inclusive, se você quiser delegar toda essa questão de autenticação e autorização para eles,
+
+8
+00:00:35.000 --> 00:00:38.000
+eles têm esse serviço de prontidão.
+
+9
+00:00:38.000 --> 00:00:44.000
+Mas aqui para o Node, nós temos três libs que são as recomendadas.
+
+10
+00:00:44.000 --> 00:00:45.680
+Então, tem a que eles próprios mantêm, que é a mais famosa. Mas aqui para o Node, nós temos três libs que são as recomendadas.
+
+11
+00:00:45.820 --> 00:00:49.300
+Então tem a que eles próprios mantém, que é a mais famosa.
+
+12
+00:00:49.960 --> 00:00:55.720
+Esse panva-rosé que detém todos os pontos, isso não significa que é uma lib melhor.
+
+13
+00:00:55.720 --> 00:01:03.800
+A única diferença é que a lib da Auth0 não suporta esses dois algoritmos de criptografia e verificação do tipo que fica lá no header.
+
+14
+00:01:04.300 --> 00:01:06.840
+Mas tem também uma lib da própria AWS.
+
+15
+00:01:07.340 --> 00:01:11.420
+A questão é o escopo, o contexto, o objetivo ali da lib.
+
+16
+00:01:11.580 --> 00:01:16.760
+Você vê que a lib da AWS não se preocupa com o algoritmo HS256.
+
+17
+00:01:17.820 --> 00:01:20.920
+Então, nós vamos usar essa lib no nosso sistema.
+
+18
+00:01:22.580 --> 00:01:26.680
+Na verdade, ela já está instalada aqui, que é o JSON Web Tokens,
+
+19
+00:01:26.840 --> 00:01:32.900
+eu tenho que instalar a tipagem do TypeScript dela, porque vem separado, então, só fazer um JSON Web Tokens,
+
+20
+00:01:33.460 --> 00:01:38.100
+ou melhor, token no singular, ela já vai estar aqui para o nosso uso.
+
+21
+00:01:39.500 --> 00:01:44.100
+Então agora, eu vou chegar aqui no meu app, pode ser...
+
+22
+00:01:44.000 --> 00:01:46.700
+Então agora, eu vou chegar aqui no meu app, pode ser...
+
+23
+00:01:48.920 --> 00:01:49.720
+Aqui eu vou deixar para colocar outras coisas depois.
+
+24
+00:01:56.180 --> 00:01:57.680
+Nós vamos criar aqui uma ação que vai usar o verbo post barra login.
+
+25
+00:02:01.660 --> 00:02:03.700
+Depois nós vamos gerar o novo token, recebo aqui a request e a response.
+
+26
+00:02:06.080 --> 00:02:06.480
+E nós vamos gerar esse JWT aqui.
+
+27
+00:02:07.880 --> 00:02:08.460
+Então a primeira coisa que eu vou pegar,
+
+28
+00:02:10.720 --> 00:02:12.520
+inclusive eu vou até desativar a minha inteligência artificial que isso vai, tende a me atrapalhar
+
+29
+00:02:12.520 --> 00:02:15.240
+a digitar.
+
+30
+00:02:15.960 --> 00:02:17.840
+Eu quero pegar o e-mail
+
+31
+00:02:17.840 --> 00:02:20.680
+e o password, que são as duas informações
+
+32
+00:02:20.680 --> 00:02:22.760
+que vão ser passadas do HackBory.
+
+33
+00:02:23.200 --> 00:02:24.360
+A gente vai passar como um JSON.
+
+34
+00:02:25.080 --> 00:02:27.300
+Como tem esse ExpressJSON aqui em cima,
+
+35
+00:02:27.360 --> 00:02:30.320
+eu já consigo receber esse JSON corretamente.
+
+36
+00:02:30.960 --> 00:02:31.300
+Beleza.
+
+37
+00:02:32.120 --> 00:02:36.280
+Então, agora, eu quero pegar aqui o meu repositório de usuários
+
+38
+00:02:36.280 --> 00:02:39.000
+porque a gente vai precisar, antes de gerar esse token,
+
+39
+00:02:39.540 --> 00:02:42.380
+verificar se esse usuário existe, se a senha está batendo.
+
+40
+00:02:42.560 --> 00:02:47.220
+Então, eu tenho aqui o Create Database database connection, que eu já tinha mostrado
+
+41
+00:02:47.220 --> 00:02:52.060
+na aula anterior. Conecta com o banco de dados
+
+42
+00:02:52.060 --> 00:02:55.980
+e me dá aqui o repositório de usuário. Então, a primeira coisa é
+
+43
+00:02:55.980 --> 00:02:58.940
+consultar se esse usuário existe. Vou fazer um await
+
+44
+00:02:58.940 --> 00:03:03.860
+user repository. Melhor, eu já estou com a ideia aqui
+
+45
+00:03:03.860 --> 00:03:16.220
+de um this. Não preciso de this, findOne onde é igual ao e-mail.
+
+46
+00:03:16.220 --> 00:03:21.760
+Aqui a gente vai fazer a comparação da senha aqui no próprio código.
+
+47
+00:03:24.240 --> 00:03:27.660
+próprio código. Então, se eu não tiver usuário, ou se
+
+48
+00:03:27.660 --> 00:03:32.260
+eu comparar a senha do usuário com a senha que foi passada,
+
+49
+00:03:33.880 --> 00:03:36.200
+isso aqui retorna um boolean. Se isso aqui
+
+50
+00:03:36.200 --> 00:03:40.060
+não for satisfeito, então eu vou ter um draw new
+
+51
+00:03:40.060 --> 00:03:43.460
+error com invalid credentials.
+
+52
+00:03:45.460 --> 00:03:47.680
+Essa é a validação básica que eu preciso fazer.
+
+53
+00:03:50.120 --> 00:03:51.100
+Ah, e agora
+
+54
+00:03:51.100 --> 00:03:53.500
+vem a geração do nosso token.
+
+55
+00:03:54.100 --> 00:03:57.680
+Então, eu vou usar aqui um JWT
+
+56
+00:03:57.680 --> 00:04:01.280
+que é a lib que eu vou importar aqui em cima do JSON Web Tokens.
+
+57
+00:04:01.280 --> 00:04:05.500
+Então, import JWT from JSON Web Tokens.
+
+58
+00:04:05.500 --> 00:04:15.620
+Aí o método que nós vamos passar aqui vai ser o sign, que é a questão de assinatura.
+
+59
+00:04:15.620 --> 00:04:22.780
+Aqui eu coloco todo o payload que eu quero. Lembra que a gente falou que eu posso colocar
+
+60
+00:04:22.780 --> 00:04:30.140
+os climes personalizados, os climes públicos? Então, eu posso colocar o claims personalizados, os claims públicos, então posso colocar o nome do usuário, não tem problema,
+
+61
+00:04:30.480 --> 00:04:37.880
+não pode ser nenhuma informação sensível. Posso colocar também o e-mail dele. Eu não tenho mais nenhuma outra informação
+
+62
+00:04:37.880 --> 00:04:44.020
+que eu colocaria nesse usuário. É a pessoa de Avermation que eu posso colocar, então são essas informações.
+
+63
+00:04:44.040 --> 00:04:45.160
+é o password que eu realmente não posso colocar, então são essas informações.
+
+64
+00:04:48.280 --> 00:04:49.380
+E aí o segundo parâmetro vai ser a minha chave secreta.
+
+65
+00:04:56.660 --> 00:04:57.460
+Aqui por padrão nós estamos utilizando o hs256, então hmec com ch256.
+
+66
+00:05:02.020 --> 00:05:02.700
+Então a chave secreta é exatamente uma string qualquer, vou colocar aqui como secret.
+
+67
+00:05:08.560 --> 00:05:12.400
+Então ele vai me gerar esse token e aí eu vou retornar esse token aqui.
+
+68
+00:05:20.680 --> 00:05:20.820
+Eu posso passar outras opções para poder usar outro algoritmo de assinatura e etc.
+
+69
+00:05:30.000 --> 00:05:36.000
+Tem muitas opções que podem ser passadas aqui. Show de bola! Então vamos fazer um npm run dev. Aí eu vou criar um outro arquivo que vai ser o login.http.
+
+70
+00:05:36.000 --> 00:05:43.000
+Então a gente vai fazer um http://
+
+71
+00:05:43.000 --> 00:05:49.780
+colocar o host na porta 3000 barra login, eu tenho que passar o content type, que é o application.json,
+
+72
+00:05:49.780 --> 00:05:57.240
+que é o formato de dados que eu estou passando, e aqui vai ser o e-mail, que eu já tenho padrão na minha aplicação,
+
+73
+00:05:57.400 --> 00:06:29.800
+que é o admin.user.com, e a senha, que é admin. Pronto. Minha aplicação está ok, então posso fazer o meu teste. E aí está meu carinha pra cá. Na verdade ele não copiou.
+
+74
+00:06:29.800 --> 00:06:47.980
+Pronto. Então tá aqui o meu hs256, o tipo JWT, aí o meu e-mail, acho que eu coloquei errado, né?
+
+75
+00:06:50.660 --> 00:06:55.220
+Eu tinha observado aqui, que é e-mail.
+
+76
+00:06:57.220 --> 00:06:58.360
+Mas não tem problema.
+
+77
+00:06:59.180 --> 00:07:03.420
+E aqui ele acrescentou essa informação que é o WishedAt, que é o timestamp,
+
+78
+00:07:03.960 --> 00:07:07.600
+exatamente com o horário que eu acabei gerando esse token.
+
+79
+00:07:07.600 --> 00:07:13.260
+Ele está falando que a assinatura é inválida, se eu colocar aqui SECRET, a assinatura bate.
+
+80
+00:07:13.680 --> 00:07:18.120
+Então é assim que a gente vai ver depois a verificação do token.
+
+81
+00:07:20.940 --> 00:07:26.640
+Eu quero fazer uma mudança aqui e já falar sobre um conceito por trás desse token.
+
+82
+00:07:27.440 --> 00:07:30.260
+Eu posso chamar ele de token, não tem problema nenhum,
+
+83
+00:07:31.180 --> 00:07:35.860
+mas aqui a gente está falando, na verdade, de um access token,
+
+84
+00:07:35.860 --> 00:07:41.660
+porque quando eu estou trabalhando com o JWT, eu posso gerar um JWT por vários motivos.
+
+85
+00:07:41.780 --> 00:07:49.980
+O meu objetivo aqui é criar um token de acesso para permitir que quem queira acessar a minha API de usuários ou outras coisas
+
+86
+00:07:49.980 --> 00:07:58.380
+passe esse token de acesso. Isso aqui é apenas um conceito. Depois a gente vai falar também sobre outros tipos de token.
+
+87
+00:07:58.380 --> 00:08:05.920
+Aí vai ficar bacana porque a gente vai sempre dar um nome diferente para esse token
+
+88
+00:08:05.920 --> 00:08:09.000
+e eu sei exatamente qual é o objetivo dele.
+
+89
+00:08:09.280 --> 00:08:13.700
+Nós podemos pensar também sobre o payload, o que eu devo colocar no payload.
+
+90
+00:08:14.180 --> 00:08:16.440
+Isso vai de acordo com as suas necessidades.
+
+91
+00:08:17.960 --> 00:08:23.360
+Nós temos que ter em vista que o token JWT também não é só essa questão de autenticar,
+
+92
+00:08:23.500 --> 00:08:26.740
+nós estamos transmitindo informações de um sistema para o outro.
+
+93
+00:08:27.700 --> 00:08:33.820
+Então, nós estamos comunicando informações, você pode colocar as informações pertinentes
+
+94
+00:08:33.820 --> 00:08:37.300
+para os sistemas clientes poderem usar essas informações.
+
+95
+00:08:37.300 --> 00:08:43.720
+Então, isso aqui vai agilizar, fazendo com que a gente não tenha que fazer uma nova chamada para a API
+
+96
+00:08:43.720 --> 00:08:45.880
+para poder pegar as informações do usuário.
+
+97
+00:08:46.000 --> 00:08:49.100
+Pode ser que algumas informações específicas,
+
+98
+00:08:49.640 --> 00:08:53.540
+eu tenho que fazer uma chamada, mas nome, e-mail,
+
+99
+00:08:54.160 --> 00:08:56.780
+as permissões desse usuário, outras informações,
+
+100
+00:08:56.920 --> 00:09:00.600
+já estando aqui, já facilita para quem estiver consumindo.
+
+101
+00:09:00.600 --> 00:09:03.000
+Então, não existe uma regra.
+
+102
+00:09:11.440 --> 00:09:12.180
+consumindo. Então não existe uma regra. Só existe de fato as climbs padrões que nós já falamos lá atrás.
+
+103
+00:09:19.980 --> 00:09:20.000
+Aí você tem que respeitar justamente o objetivo dela e o uso de forma correta para que você tenha um token seguro.
+

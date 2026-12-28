@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:19.910
+Nesta aula nós vamos falar sobre o padrão RequestReply com estilo RPC. O que isso tem a ver com o ReptMQ? Na verdade esses estilos aqui são estilos síncronos. Nós conseguimos trabalhar de modo síncrono
+
+2
+00:00:22.710 --> 00:00:42.400
+com as filas do ReptMQ. Então, esse padrão aqui, ele é diferente de todos os outros, porque ele não trabalha de modo assíncrono. A ideia, justamente, é enviarmos um estímulo para o outro lado e já receber uma resposta. Nós vamos ficar aguardando essa resposta.
+
+3
+00:00:43.130 --> 00:01:04.610
+É importante entender as motivações desse estilo, porque é um estilo mais incomum de ser utilizado, mas é importante saber que é possível. Nós precisamos entender as motivações também. Nesse estilo request-reply, o cliente vai fazer uma chamada para o servidor e o servidor vai devolver uma resposta.
+
+4
+00:01:04.900 --> 00:01:22.670
+Assim como no protocolo HTTP, então o HTTP implementa o request-reply. Nós temos vários outros meios de comunicação, como o próprio SOAP. Enquanto no HTTP é muito mais simples, porque é necessário apenas conhecer a URL mais o verbo da chamada,
+
+5
+00:01:24.410 --> 00:01:47.780
+No SOAP, você precisa baixar o XMLRPC, que vai estar disponível com todas as operações, e aí é feito a chamada remota. E essa ideia de que você está fazendo uma chamada, o servidor pode estar local ou remoto mesmo, mas você está fazendo uma chamada ali como se fizesse parte do seu sistema.
+
+6
+00:01:49.940 --> 00:02:08.690
+Com o ReptMQ é possível fazer esse contexto de RequestReply utilizando as próprias filas e no caso então seria um RPC porque nós não estamos trabalhando com outro meio, então o conceito de você estar
+
+7
+00:02:08.890 --> 00:02:33.730
+fazendo essa chamada para esse outro servidor, você não conhece ele, e ele vai te devolver uma resposta, como se ele fizesse parte do seu sistema. Já com o ReptMQ, o cliente vai fazer uma chamada para o ReptMQ publicando uma mensagem na fila. Então, teremos aqui uma fila de requisição.
+
+8
+00:02:42.270 --> 00:03:10.900
+E o server irá consumir dessa fila. Ele vai agir como um consumidor. E aí ele vai processar algo, qualquer coisa que ele queira. Ele vai lá e processa. Quando ele termina esse processamento, nós teremos uma fila de resposta. Então sempre vão ter duas filas envolvidas. Vamos colocar aqui a response.
+
+9
+00:03:12.470 --> 00:03:21.230
+Mas como ele vai saber exatamente qual é a fila de resposta? Quando a mensagem publicada pelo client
+
+10
+00:03:21.500 --> 00:03:42.530
+enviada, tem que ser necessário passar aqui uma informação chamada de reply to, que é justamente a informação que para onde que o servidor vai responder. Então ele vai usar esse reply to aqui para poder fazer a sua resposta. Então o cliente acaba
+
+11
+00:03:44.150 --> 00:04:07.050
+consumindo essa informação de volta. Então, ambos publicam e ambos consomem. Também tem um outro conceito envolvido aqui, que é o Correlation ID. Correlation ID. Porque à medida que, às vezes, o cliente vai fazendo as chamadas, pedindo as coisas para o servidor,
+
+12
+00:04:07.220 --> 00:04:33.420
+ele precisa saber qual que é essa resposta referente a qual chamada que eu fiz então se ele cria, é ele que é responsável por isso, ele cria esse CorrelationId ele é devolvido aqui na resposta então o cliente pode relacionar com qual request que ele fez, descartar, enfim a gente tem
+
+13
+00:04:34.670 --> 00:04:56.740
+algumas verificações podem ser feitas com esse Correlation Engine, inclusive, por exemplo, se o cliente recebeu a mensagem duplicada, pode acontecer por uma falha de rede, então nós conseguimos saber se aquilo já foi processado ou não. Mas o que nós temos que entender nesse cenário aqui, que é um cenário síncrono
+
+14
+00:05:01.790 --> 00:05:31.250
+E aí eu posso ficar pensando assim, poxa, mas por que eu usaria o ReptMQ como requestReply? Você pode ter cenários que você quer uma interdependência maior entre os agentes envolvidos. Às vezes, esse cliente seu aqui seria muito ruim fazer um HTTP ou até um gRPC, que é um outro assunto, tá?
+
+15
+00:05:32.860 --> 00:06:02.030
+que está relacionado com esse RPC aqui, mas é um outro meio de comunicação, é um meio de comunicação bem performático. Você analisa primeiro. Se usar HTTP ou gRPC não é possível, às vezes o seu servidor aqui, se ele vai expor um gRPC ou um HTTP, pode ficar exposto, porque você teria que trabalhar com autenticação. Já usando o RabbitMQ, ele já está garantindo essa confidencialidade.
+
+16
+00:06:02.680 --> 00:06:17.050
+Porque eu não preciso passar um token JWT ou nada do tipo, então pode ser um cenário também Mas quando eu quero manter essa maior interdependência, esse desacoplamento, mas é algo
+
+17
+00:06:17.660 --> 00:06:35.060
+desacoplamento é algo difícil de se pensar porque quando eu estou trabalhando de modo síncrono eu tenho certo acoplamento porque eu fico esperando que a resposta aconteceu até não conheço o servidor não sei onde ele está e pode ser qualquer aplicação
+
+18
+00:06:36.270 --> 00:06:59.050
+mas acaba que eu tenho um determinado acoplamento, eu não tenho acoplamento direto a ele mas acaba que tem um acoplamento direto ao ReptmeQ para poder fazer as chamadas num cenário como esse eu tenho muito menos condições de fazer tratamento de erros porque se eu faço aqui o envio da request
+
+19
+00:06:59.390 --> 00:07:10.160
+e ela demora muito para chegar, como que eu vou lidar com isso? Seria interessante ter um timeout. Depois desse timeout, eu não espero mais a resposta, eu posso tentar novamente.
+
+20
+00:07:10.990 --> 00:07:36.400
+mas eu perco aquela resiliência que a qualquer momento eu posso consumir a mensagem. Não, porque você está precisando do dado ali na hora, seja você está fazendo isso aqui para poder pegar um usuário do outro sistema que tem lá os usuários, pegar o saldo do usuário ou qualquer outra chamada, às vezes não só consultar, mas você pode fazer uma operação no servidor
+
+21
+00:07:36.520 --> 00:08:04.680
+e o servidor te devolve aquela resposta da operação que é feita. Mas se ele publica aqui na resposta e eu acabei de cair, eu perdi o meu contexto, porque o meu processamento é assíncrono. Eu posso voltar e até consumir essa resposta aqui de novo, mas aí eu vou precisar levantar o estado daquela operação novamente. Mas aí se você está em um cenário como esse, é muito melhor você trabalhar assíncrono
+
+22
+00:08:05.900 --> 00:08:24.910
+do que o síncrono. Então esse cenário ele cabe nessas situações que você quer se desacoplamento, quer fazer a chamada sem usar um HTTP ou algum outro estilo, mas você tem que entender esse contexto seu. Se você vai demorar muito para poder receber essa resposta
+
+23
+00:08:24.910 --> 00:08:46.700
+Então, pense em usar comunicação assíncrona. Inclusive, essa fila de resposta aqui tem duas formas de trabalhar. Posso ter uma fila persistente, que é a que a gente está criando no momento, ou uma fila temporária. Se for uma fila temporária, se o cliente cair, essa fila temporária é morta pelo RabbitMQ. Então,
+
+24
+00:08:47.390 --> 00:09:17.190
+você não conseguiria receber a resposta novamente. A gente tem que estar ciente que, trabalhando com esse cenário, nós estamos com as mesmas limitações de uma arquitetura síncrona. Mas ela é possível e tem muitas empresas que acabam utilizando. Nós vamos ver isso na próxima aula e aí vou complementar mais detalhes vendo, na prática, essa comunicação acontecer.
+

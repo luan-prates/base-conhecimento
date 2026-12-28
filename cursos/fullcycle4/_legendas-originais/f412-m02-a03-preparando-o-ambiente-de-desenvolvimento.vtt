@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.940 --> 00:00:27.130
+Nesta aula, nós vamos preparar o ambiente para trabalhar com o teste containers. A primeira necessidade mais crucial é ter o Docker instalado, que seja o Docker nativo, como o Docker Engine, ou o Docker Desktop, que é a interface gráfica, que te dá acesso ao Engine, mas em cima de uma VM. Isso não importa qual é o sistema operacional.
+
+2
+00:00:27.720 --> 00:00:56.730
+No caso do Mac, não conseguimos ter o Docker Engine, apenas no Windows com WSL ou diretamente no Linux. Mas tendo o Docker não importa. Mas se você puder instalar o Docker Desktop, vai ser muito interessante por conta da experiência. Hoje ele integra com várias coisas de inteligência artificial, dá um outro panorama para que você possa desenvolver com o Docker na sua máquina.
+
+3
+00:00:57.190 --> 00:01:08.380
+Eu vou deixar dois links em relação ao Docker Engine, que seria mais pro Linux realmente, ou se você tiver ali no WSL do Windows. Então aqui na parte de Docs...
+
+4
+00:01:09.560 --> 00:01:27.680
+.docker.com você encontra todas essas opções de instalação. Tem para Ubuntu, Debian, enfim. Aí é só clicar aqui ao lado e ele vai dar um tutorial de como você vai realizar a instalação. Para o caso do Docker Desktop não tem segredo.
+
+5
+00:01:29.280 --> 00:01:50.950
+Você vai escolher entre Mac, Linux ou Windows, tem para as três opções. Mas para o caso do Mac, você vai selecionar de acordo com a arquitetura do seu processador, se são processadores da Apple ou se é da Intel. Pronto. Para o caso do Windows, é extremamente recomendado
+
+6
+00:01:51.220 --> 00:02:17.190
+que você instale o WSL e aí você tem a opção do Docker Engine ou Desktop, eu recomendei o Desktop. Este tutorial que está aqui é o tutorial da Full Cycle, o melhor tutorial do Brasil em língua portuguesa sobre como você fazer a configuração do seu WSL e também fazer a configuração do Docker. Aqui eu falo até de outras opções que são possíveis de rodar,
+
+7
+00:02:17.190 --> 00:02:31.650
+o dock no WCL, mas não deixe de usar o WCL para que você tenha uma experiência para sua carreira e também consiga executar claramente da mesma forma que eu estou utilizando aqui, porque eu estou também no Windows.
+
+8
+00:02:32.890 --> 00:03:01.810
+Outra dependência vai ser o Node, que vai ser a plataforma que nós vamos usar TypeScript e JavaScript para executar os nossos exemplos. Eu vou usar a versão 24 do Node ou, dependendo se você estiver utilizando uma versão superior, dependendo de quando você está vendo esse curso, não tem problema nenhum, vai funcionar também. A questão está mais na instalação do Node. Eu recomendo que você use o FNM.
+
+9
+00:03:01.810 --> 00:03:05.320
+que é uma ferramenta que está disponível aqui na página do Node.
+
+10
+00:03:06.150 --> 00:03:35.020
+Você pode selecionar. Se você estiver no Windows, não vai ser Windows, vai ser Linux, porque você vai estar no WSL. Aí seleciona aqui o FNM. Ele permite que você instale várias versões do Node. Se você quer instalar a 24, depois vai surgir a 25, 26, enfim... Você tem várias versões para administrar e essa ferramenta é muito rápida. Ela tem suporte para Linux e para o Mac também. Muito simples. Com o CUR, você faz a instalação. Então, essas são as dependências.
+
+11
+00:03:35.560 --> 00:03:42.260
+Em questão de editor de código, usarei o VSCode, mas tanto faz, na verdade, o editor que você vai utilizar.
+
+12
+00:03:42.460 --> 00:04:09.220
+Vamos para o VS Code, já estou com a pasta do projeto em aberto, vamos criar tudo do zero. A primeira coisa é criar o arquivo de dependências do Node.js, que é o package.json. Eu vou rodar com o comando npm init –y para que ele crie um arquivo padrão, não importa as instruções que estão aqui dentro. Não vamos publicar esse projeto ou algo assim, então vamos deixá-lo dessa mesma forma.
+
+13
+00:04:09.360 --> 00:04:24.560
+Em seguida, vamos instalar o TypeScript para que nós possamos usá-lo em desenvolvimento. Vamos gerar o arquivo de configuração do TypeScript com o comando npx tsc --init
+
+14
+00:04:24.560 --> 00:04:46.050
+pega executáveis que estejam registrados no npm.org, então o executável do TypeScript já está registrado lá, e fazendo o --"init", estamos usando a opção de gerar o arquivo de configuração. Então temos a configuração padrão com o arquivo JSON, não importa fazer configurações específicas,
+
+15
+00:04:46.050 --> 00:05:08.570
+porque o nosso objetivo é trabalhar apenas com testcontainers. Usaremos apenas o básico que vai ser necessário para executarmos ele de forma eficiente. Logo de cara farei a modificação de habilitar a rootdir apontando para a source, desenvolveremos totalmente nessa pasta. E agora instalaremos.
+
+16
+00:05:10.110 --> 00:05:33.210
+O tipo do Node, do TypeScript, para que a IDE consiga indexar e nos ajudar com isso. E o VTest, que vai ser a ferramenta principal que vai organizar os testes. A comunidade JavaScript tem uma infinidade de bibliotecas de testes. Algumas tem que ficar fazendo algumas configurações iniciais. Esse VTest faz tudo muito simples.
+
+17
+00:05:33.950 --> 00:05:56.650
+Inclusive, ele faz parte do ecossistema do Vite.js, que é do mesmo criador do Vue, que é o criador chamado de Evan Yu, alguém muito famoso na comunidade. E é uma nova proposta, mais simples, mais direta. Então, vai ser melhor para que nós usemos essa lib. Vamos aguardar a instalação dela.
+
+18
+00:05:58.150 --> 00:06:22.960
+E agora nós faremos uma configuração novamente no arquivo do TypeScript, aqui na parte de Types. Vamos habilitar a parte do Node e do vtest-globals. Eu vou explicar o que significa isso daqui a pouco. Também vou configurar o vtest.config.ts com configurações
+
+19
+00:06:23.740 --> 00:06:51.390
+de como o VTS vai lidar com os testes. Ele é o administrador. Na verdade eu coloquei é .tst, na verdade não é .tst, é .ts. Ele vai mostrar um erro dizendo que tem um problema no meu package.json que nós estamos trabalhando com padrão de common module. Mudo aqui para mod. Vai sumir os erros. Pronto. Então vamos criar um arquivo de hello.tst.ts
+
+20
+00:06:51.580 --> 00:07:12.660
+e aqui eu posso verificar se 2 mais 2 é igual a 4 testes no javascript normalmente tem essa assinatura de trabalhar com funções ao invés de classes se você nunca teve uma experiência com javascript então criamos uma função de teste
+
+21
+00:07:13.420 --> 00:07:42.690
+Colocando a descrição disso e dentro temos já várias funções para aferir, para fazer acertações nos resultados. Então aqui eu espero que 2 mais 2 seja to be igual a 4. Vamos fazer a execução. Usando o próprio comando aqui com o package.json, esse test que já está aqui, que é um comando que eu poderia criar, eu vou colocar apenas vtest. Então podemos eleitar npm run test.
+
+22
+00:07:43.960 --> 00:08:13.410
+E aí, ele já mostrou um resultado pra gente. Ele está falando que o teste não está definido, ou seja, isso que foi colocado aqui, ele não conseguiu encontrar. Aqui no testconfig, ao colocar esse vtest globals, ao passar o mouse, ele consegue pegar a tipagem, mas só a tipagem do TypeScript, isso não resolve o problema. Eu preciso acrescentar o globals igual a true,
+
+23
+00:08:13.630 --> 00:08:34.450
+para que ele saiba que nós estamos usando as várias palavras reservadas, como describe, test, que usamos ali em cima, id, temos várias, sem fazer o import característico do TypeScript. Tornando mais fácil a nossa experiência.
+
+24
+00:08:34.960 --> 00:08:45.840
+Agora sim o nosso teste passou, obviamente né, não tinha como 2 mais 2 ser diferente de 4. Então temos um projeto básico com as mínimas configurações
+
+25
+00:08:47.800 --> 00:09:05.040
+permitindo rodar testcontainers tranquilamente. Essas duas configurações presentes de testtimeout e rooktimeout servem para que nós evitemos dores de cabeça ao executar os testes nesse ambiente de JavaScript. Isso funciona com o vtest
+
+26
+00:09:05.040 --> 00:09:32.800
+Funciona assim com o v-test e com outros também, porque por padrão essas bibliotecas de testes do JavaScript tem um timeout de 5 segundos, ou seja, se o teste demorar mais de 5 segundos, ele falha, ele vai matar o teste. E acontece que se eu estiver fazendo um primeiro teste que vai usar um banco de dados e eu não tenho essa imagem na minha máquina, então ele vai fazer primeiro o pull da imagem
+
+27
+00:09:33.710 --> 00:09:51.010
+Depois, preparar o container, aí sim vai executar o teste. Então, só aqui nós podemos estar gastando 15 segundos, 20 segundos, isso depende de uma série de fatores.
+
+28
+00:09:52.480 --> 00:10:09.190
+Então aqui eu estou dizendo que o teste pode demorar 60 segundos e o hook timeout em relação a palavras reservadas, nós temos palavras além de somente teste, tem o before each, tem o after each
+
+29
+00:10:10.250 --> 00:10:35.440
+que é o antes de cada teste ou depois de cada teste para que você possa preparar e destruir coisas enfim a gente tem uma série de palavras reservadas isso aqui são os hooks então aqui eu estou dizendo que esses hooks também podem levar até 60 segundos para executar porque às vezes aqui eu estou criando o container e aqui eu estou destruindo a destruição pode demorar por vários motivos também
+
+30
+00:10:35.880 --> 00:10:50.600
+Então, isso aqui já deixa o ambiente preparado para que nós possamos executar sem surpresas. Cada teste também pode ter as suas devidas configurações, mas aí é que isso aqui é o default se eu não colocar nada nos testes.
+

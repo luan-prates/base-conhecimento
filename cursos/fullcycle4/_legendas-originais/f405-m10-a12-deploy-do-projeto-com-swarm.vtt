@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:26.630
+Nesta aula, nós vamos publicar o projeto com o Docker Swarm. Antes que rodemos o comando para publicar de fato, é necessário rodar este comando que está aqui. Que é o node-update menos menos label-add database igual a true mais o id do node. O que significa isso? Exatamente porque o Postgres vai ter uma réplica
+
+2
+00:00:28.890 --> 00:00:57.290
+E ele tem uma configuração de volume, da mesma forma como nós tínhamos feito para o Docker Compose. Tem aqui o PostgresData, que aponta para a pasta do Postgres e lá em cima a mesma configuração, não mudou nada. Mas se eu faço isso aqui, acontece que o Postgres pode rodar em qualquer nó
+
+3
+00:00:58.280 --> 00:01:26.350
+E aí ele acaba criando esse volume nos três nós de forma desnecessária. E é importante que o banco de dados rode em um nó e o volume esteja nesse mesmo nó por questão de performance, de conveniência. Então, isso aqui está adicionando um label em um nó
+
+4
+00:01:28.780 --> 00:01:33.840
+para que na configuração do container do Postgres
+
+5
+00:01:36.640 --> 00:02:01.580
+está sendo passado um placement constraints, que é uma regra, que está dizendo para o docsform assim, olha, o postgres só vai rodar no nó em que o labels database é igual a true. Então, nós temos essa possibilidade de criar regras e delimitar onde que os containers vão rodar.
+
+6
+00:02:01.840 --> 00:02:31.550
+e nesse caso ele vai acabar criando somente o volume nesse lugar porque ele não vai rodar em outro nó então, a primeira coisa que nós devemos fazer é identificar qual o id do nó que nós vamos utilizar eu vou pegar o próprio manager e colocar nele então eu pego esse id aqui vou copiar o comando antes
+
+7
+00:02:33.220 --> 00:02:46.690
+E depois o id. Pronto. Então agora nós temos esse label adicionado e já podemos subir a aplicação.
+
+8
+00:02:47.210 --> 00:03:16.790
+Agora nós vamos rodar o docker stack deploy menos C, esse comando que vai fazer o deploy, apontando para o nosso arquivo, que vai chamar compose-project-swarm.yml, mais um namespace para todo esse projeto. Nós podemos rodar o comando docker service ls, e aqui ele mostra todos os serviços que estão funcionando no cluster. Não temos nada. Então, vamos rodar.
+
+9
+00:03:19.330 --> 00:03:33.500
+Comando. Pronto. Tem algo que eu não fiz que é o config, ou melhor, o secret do JWT que eu tinha criado. Então vamos rodar novamente.
+
+10
+00:03:34.110 --> 00:04:00.250
+Aí ele está criando o serviço, está vendo? Sempre com namespace antes, nginx, app e postgres, que são os três serviços. Aí eu posso fazer novamente o docker service ls e ele vai mostrar o serviço, suas réplicas e todas as informações. Apenas o nginx está exposto na porta 80, da mesma forma, mas obviamente já vimos que tem um ingress. E aqui é esperar conforme as regras
+
+11
+00:04:00.470 --> 00:04:26.220
+para que todas as réplicas sejam criadas. O endnex depende do app, então o app vai ter que estar totalmente saudável para que nós vejamos as três instâncias do endnex, mas o banco de dados já está ok. Então vamos rodar aqui novamente. E aí, pronto. Está totalmente funcional. Agora, nós podemos pegar aqui o IP
+
+12
+00:04:28.450 --> 00:04:54.550
+Vamos acessar um barra users que tem dentro da API do Node para ver se ele vai mostrar aqui usuários. Então, está funcionando. Tem também o barra health, que é usado pelo health check. E tem o ready também que acaba, se você quiser ver o banco de dados mais diretamente, é só colocar o barra ready. Podemos pegar
+
+13
+00:04:58.330 --> 00:05:25.210
+Qualquer outro nó. Vai dar de IP público. Colocar com barra ready. Aí está ok. E... Eu tinha acessado o final 204.
+
+14
+00:05:29.210 --> 00:05:58.640
+95, então é esse aqui de cima. Barra, ready. Pronto. Está funcional, tão bem. Ao acessar diretamente o no, podemos fazer o docker ps, pra ver exatamente quais os containers que estão rodando. Então, eu estou no manager, eu tenho um nginx,
+
+15
+00:06:00.530 --> 00:06:28.580
+com o Node mais o banco de dados. Pegando o Node 2, ao fazer um dockerfs temos apenas outro nginx com o Node. E claro que no nó 3 um nginx com a aplicação Node. Então ele diluiu as três réplicas nos três nós. Nesse caso
+
+16
+00:06:31.990 --> 00:06:53.840
+Nós poderíamos colocar o tráfego nesse droplet que ele redireciona para os outros. O ingress faz o load balance entre os nós. Voltando para o nosso exemplo.
+
+17
+00:06:55.880 --> 00:07:21.160
+porque como nós estamos com o indinex diluído nos três nós, quando o ingress recebe, ele vai redirecionando. Ainda aqui na frente, por outras questões, daria para poder fazer a criação de um load balancer, por exemplo, eu poderia criar um load balancer para poder organizar melhor o acesso
+
+18
+00:07:21.520 --> 00:07:41.530
+dessas máquinas ou privá-las de serem acessíveis diretamente na internet, aí seriam outras questões de cloud que eu não vou entrar aqui no momento. Mas é que nós já vemos como que é bem mais robusta uma configuração de deploy dessas aplicações.
+
+19
+00:07:42.540 --> 00:08:10.500
+Eu já tinha falado antes sobre isso, mas agora é o momento certo para que nós possamos sempre lembrar que o docker swarm não faz build. Ele apenas vai trabalhar com a tag image. Na verdade, se você tiver um build aqui, ele não vai dar nenhum erro. Ele só vai mostrar um warning na hora que você tentar fazer um deploy. Ele vai ignorar essa instrução. Então, é necessário que você faça o build anteriormente.
+
+20
+00:08:12.070 --> 00:08:41.960
+Eu vou abrir a pasta do código-fonte do curso. Eu tinha criado aquele docker bake. Então antes, vá em source production, execute docker build x bake, ou docker bake, e faça a compilação. Depois, puxe. E aí sim você testa o deploy.
+
+21
+00:08:42.730 --> 00:09:03.040
+Porque na hora que você testasse sem fazer o build, obviamente ele ia mostrar um erro. Porque ele ia falar que a imagem não existe e não consegue fazer o deploy. Pronto, então, conseguimos finalizar esse deploy. Vamos entender esse arquivo do swarm na próxima aula.
+

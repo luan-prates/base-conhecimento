@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.880 --> 00:00:18.410
+Na última aula nós vimos como trabalhar com o Publish Confirms com JavaScript, mas da forma que está aqui é apenas um teste inicial que nós fizemos. Eu preciso aqui de uma confirmação definitiva se deu erro de fato ao publicar a mensagem.
+
+2
+00:00:18.730 --> 00:00:48.360
+ou se ela foi publicada com sucesso, ela foi loteada lá pra fila. A questão do JavaScript é porque ele trabalha com os callbacks, então a gente inicia ali, claro que dentro de uma aplicação o canal já estaria criado, não precisaria criar ali na hora que eu fosse publicar, mas aí eu crio aqui esse callback e tem esse outro aqui. Se eu utilizasse essa função em algum lugar da aplicação, como que eu
+
+3
+00:00:49.360 --> 00:01:06.870
+iria ter certeza que foi com sucesso. Eu poderia até, se quisesse, colocar uma variável deuCerto igual a 0, ou melhor, deuCerto igual a 1 e mudasse. Isso aqui seria uma bela dão gambiarra, né?
+
+4
+00:01:06.870 --> 00:01:30.310
+eu poderia colocar aqui deu certo igual a zero ou false enfim e usar essa variável aqui também mas nós falamos desse ponto aqui na última aula porque a gente trava aqui os próximos processamentos com o h4 confirms para poder fazer o
+
+5
+00:01:31.210 --> 00:01:59.300
+canal esperar a confirmação mas ela pode nunca vir e eu não posso ficar aqui eternamente esperando então vou ter que colocar um timeout então esse callback ele se desprega do código ele dificulta a forma de trabalhar então no caso do javascript o que seria adequado é trabalhar com uma promessa melhor com algumas promessas para poder resolver essa situação então vamos criar aqui uma função
+
+6
+00:02:01.160 --> 00:02:28.190
+Assíncrona. Converter tudo para a promessa vai ser melhor. Vou colocar assim. É publish with confirms. Então eu quero criar um método personalizado para poder fazer a publicação. Eu vou receber aqui o canal que é do tipo confirm channel. Que é o tipo que eu preciso importar aqui em cima. Eu até achei que
+
+7
+00:02:29.320 --> 00:02:58.280
+minha ideia ia facilitar, então eu preciso do canal da Exchange, que é uma String, da RoutingKey, que é uma String também e do conteúdo da mensagem, que pode ser qualquer coisa, pode ser um JSON, pode ser uma String, enfim, não importa. Então, pronto. Na verdade, acho que ele não preencheu, porque eu coloquei errado aqui. Agora os parâmetros estão ordenados, então vamos pegar todo esse trecho aqui
+
+8
+00:03:04.220 --> 00:03:33.060
+e jogar pra dentro dessa função. Eu não quero mexer nela ainda, mas a ideia vai ser justamente substituir tudo isso aqui por publishWithConfirms. Aí eu passo canal, aí tem exchange, exchange eu tô... alguma variável, tem ali a exchange name
+
+9
+00:03:35.260 --> 00:04:03.540
+Então, ExchangeName é o route em que é a order.created e o conteúdo é a order, que é o nosso objeto. Então, a ideia é justamente fazer QAwait, e se acontecer qualquer problema, ele lança um erro, pode tratar esse erro em outras camadas. Isso aqui é muito importante de forma geral, independente da stack que você esteja trabalhando para poder entender. Eu estou delegando toda essa responsabilidade para essa função aqui.
+
+10
+00:04:05.530 --> 00:04:34.470
+Tá, eu tenho que lembrar que o eq ele vem de qualquer forma ou o nec pode vir, mas uma vez que eu tenho o return, se o return existir ele vem primeiro que o eq e o return é erro, ele não vem em sucesso aqui, se veio é porque deu problema
+
+11
+00:04:36.680 --> 00:05:01.400
+Então, como lidar com essa estrutura aqui para a gente poder consolidar se aconteceu erro ou não? Porque eu posso converter isso aqui para uma promessa, converter isso aqui para uma promessa, mas eu vou ter que deixar as duas promessas executando ao mesmo tempo. E no JavaScript nós temos um recurso
+
+12
+00:05:02.520 --> 00:05:30.060
+vai ser bem interessante, olha só o que eu vou fazer promise.race e aqui eu passo quantas promessas eu quiser promessa 1, promessa 2, promessa 3, eu posso ter N promessas e elas vão sendo executadas em paralelo, mas pode ser que essa 3 se resolva primeiro, pode ser uma chamada HTTP, qualquer coisa aqui no Node
+
+13
+00:05:31.730 --> 00:06:01.710
+Então, esse erase faz com que isso aqui seja resolvido quando alguma delas aqui, qual delas, for resolvida primeiro. Se as outras estão executando lá, paciência. Então, nós podemos fazer exatamente essa situação. E, na verdade, dá para poder encaixar tudo numa promessa só. Mas por que eu estou fazendo esse promise erase?
+
+14
+00:06:01.870 --> 00:06:26.810
+Eu vou criar aqui uma promessa em que eu recebo... Toda promessa você recebe o resolve e o reject. Então eu vou criar um setTimeout justamente para aquela questão do setTimeout que nós precisamos... Eu vou ficar esperando eternamente. Então aqui eu rejeito com um newError.publish
+
+15
+00:06:28.240 --> 00:06:53.540
+setTimeout e aqui no segundo parâmetro do setTimeout do JavaScript que também executa com callback eu estou passando 5 segundos então esse número aqui seria variável de acordo com o seu contexto o quanto você pode esperar isso aqui já está um tempo até mais alto mas aí eu coloco aqui mais outra promessa
+
+16
+00:06:57.500 --> 00:07:23.620
+que vai lidar com esses dois cenários aqui. E um chega primeiro que o outro, dá pra eu poder resolver um lado ou outro. Mas se essa promessa demorar mais de cinco segundos, então essa aqui trava pro nosso código não ficar esperando eternamente. Olha que interessante isso, né? Então vamos pegar aqui esse trecho
+
+17
+00:07:25.550 --> 00:07:50.270
+e jogar pra cá. Mas aqui eu vou fazer uma pequena mudança porque trabalhando com código profissional eu não posso ficar criando onReturn com um callback sem depois desatachar, destruir isso que a gente tá fazendo. Então eu vou criar aqui um onReturn que vai ser exatamente esse trecho aqui
+
+18
+00:07:53.950 --> 00:08:21.170
+Vamos tirar isso aqui por enquanto. Aí quando eu executar, vamos pensar que eu estou executando isso aqui, eu posso chamar channel off passando return mais a instância da minha função que já está inscrita. Então para poder desinstalar isso dos eventos. Aí aqui se aconteceu isso, eu coloco lá um erro. Erro...
+
+19
+00:08:23.040 --> 00:08:49.860
+Vamos colocar um Error Publishing Message Aí tem as opções aqui do erro, pode ter a causa, né? Nós podemos pegar o Reply Code, vai ser Message.Fields.ReplyCode E tem o Reply Text também
+
+20
+00:08:51.590 --> 00:09:19.760
+São as duas informações importantes para a gente poder ter o contexto do que aconteceu. Na verdade aqui é ReplyText. Essa mensagem que eu vou colocar ela como N, ou poderia colocar que ela vai ter essa estrutura de fields etc, mas eu não quero fazer isso, então aqui a gente já rejeita essa promessa.
+
+21
+00:09:21.650 --> 00:09:48.450
+Aí, depois disso aqui de eu ter criado isso, eu faço o channel onReturn passando a função. Ela já tá guardada numa variável, ela pode ser destruída. Aí aqui vem a hora de fazer a publicação que eu passo... Poderia fazer sempre o jsonStringWiFi com conteúdo, né? Pensando sempre que eu vou publicar com string, né?
+
+22
+00:09:51.770 --> 00:10:16.730
+Melhor, eu sempre vou passar um objeto JavaScript aqui. Aí sempre eu converto pra String pra ele fazer a conversão. Depois pro Buffer. E aí seria um método de publicação genérico utilizando objetos JavaScript. Tá. Aí agora, aqui na hora do erro, se eu tiver o erro, beleza. Eu faço o Reject.
+
+23
+00:10:18.210 --> 00:10:38.900
+caso aconteça o NEC, ele vai acabar não entrando aqui então eu tenho que fazer o REJECT RESOLVE dessa promessa então aqui eu posso retornar e tirar o ELSE pra até ficar mais bonito e aqui eu faço o RESOLVE com UNDEFINED, não tenho nada
+
+24
+00:10:39.290 --> 00:10:59.560
+A gente viu que o OK vem vazio na última aula, então aqui ele resolve. No final das contas, se eu publiquei e deu certinho, ele vai colocar o return, o return não vai ter nada, então ele vai acabar resolvendo aqui no callback se ele resolver antes dos 5 segundos.
+
+25
+00:11:01.900 --> 00:11:28.890
+Se acontecer um erro, vai acontecer um erro do NEC ou vai acontecer um erro aqui e esse REJECT, lembrando aquela história que ele executa o RETURN antes do CALLBACK aqui, que eu vou receber o OK, então ele vai executar o REJECT primeiro e depois ele faz o RESOLVE, mas a promessa só pode ser resolvida uma vez, com sucesso ou fracasso.
+
+26
+00:11:29.440 --> 00:11:57.620
+Então ali em cima já foi rejeitado, mas ele vai executar essa parte e ele vai ser totalmente descartado. Então vê como é que é a questão aqui do JavaScript. Então aqui eu preciso colocar a RoutingKey que vem ali de cima. A mensagem tá aqui, a Exchange, na verdade aqui eu coloquei a ExchangeName, mas pode ser da variável. Essa variável aqui em cima serve só pra gente poder definir a constante. Pronto. Então agora,
+
+27
+00:11:58.470 --> 00:12:25.870
+Vou deixar comentado esse código aqui. A gente tem certeza que vai ser publicado. E simplificou muito mais o nosso código. Então vamos fazer aqui a execução. Do nosso publisher. Aí foi publicado. Antes eu tinha, na última aula, eu tinha 3... 2 mensagens, agora eu tenho 3. Então se eu chegar aqui, tenho a fila, mas tirei o bind fora.
+
+28
+00:12:30.500 --> 00:12:59.610
+Vai publicar no Exchange, mas olha lá, Error Publishing Message Reply Code 312.py Text No Route Mas de qualquer forma, nós temos aqui o... E eu não preciso mais desse WaitForConfirm justamente porque eu já estou... A promessa já definida aqui, ela... Que vai...
+
+29
+00:13:00.570 --> 00:13:26.250
+estar esperando a confirmação, mas já com o fallback do timeout. Então não preciso mais disso, tá? Posso tirar aquela parte dali. E eu consigo então fazer o tratamento, posso reprocessar de novo, mas eu tive que programar um pouco de código para poder chegar nesse resultado, né?
+
+30
+00:13:26.400 --> 00:13:39.550
+Agora eu quero mostrar como funciona essa configuração em outras linguagens, porque é um pouco diferente da abordagem do JavaScript. Inclusive, essa classe que eu estou mostrando aqui em PHP é uma classe tirada
+
+31
+00:13:40.490 --> 00:14:01.280
+de um sistema que nós temos que faz publicação no WebMQ usando o PHP. Então essa classe ela publica com confirmação. É um serviço que nós temos. Ela estende do um produtor normal que tem na aplicação. Então ela tem lá o publish que recebe a mensagem, exchange, routing key e outras configurações. No caso do PHP
+
+32
+00:14:01.280 --> 00:14:22.230
+Não precisamos colocar explicitamente o mandatório GuaTru, se você ativa o canal de confirmação e faz a publicação da mensagem, então ele já faz essa configuração para você. No caso do PHP, é necessário fazer a ativação da confirmação do canal antes de fazer a publicação.
+
+33
+00:14:23.460 --> 00:14:46.320
+Então, aqui já tem o canal, a instância do canal dentro do serviço, e faz esse confirm select. Então, isso é de cada stack. Depois, tem a ativação do return listener, que é pra poder ouvir aquele basic return que tá aqui embaixo. Então, olha só, tem um set return listener,
+
+34
+00:14:49.380 --> 00:15:19.060
+E ele já recebe mastigado reply code, reply text, exchange, routing key e a mensagem que foi publicada. E nesse caso nós estamos pegando apenas o código 312 que é o que acontece de forma mais comum da mensagem não ser routeada. E aqui já se estoura um erro. Então no caso de uma linguagem como PHP, Java, .NET
+
+35
+00:15:21.510 --> 00:15:47.770
+Quando você já está no return e estoura o erro, vai quebrar o código como um todo. Agora, com o JavaScript não. Se você tem esse callback aqui, e o callback é executado de forma assíncrona e o código continua executando depois, não adianta nada estourar um erro. Se eu colocasse aqui um throwNewError, a gente não iria...
+
+36
+00:15:49.030 --> 00:16:18.680
+conseguiram organizar o código para se der erro, eu não vou fazer tal coisa, vou dar uma resposta para o usuário. Então, com essas outras linguagens, eu não preciso daquela parafernália toda ali, mas depois que eu faço a publicação, tem aqui a WaitForPendingXReturns com um timeout. Vamos pronunciar que aqui seja o 5000.
+
+37
+00:16:19.880 --> 00:16:44.410
+Aqui é exatamente a lógica que está aqui no formato do javascript Talvez futuramente o mqplib implemente o await for confirms com 5.000 mas no final das contas vai acabar sendo um certo timeout da mesma forma O código está esperando, ele vai fazer um sleep de qualquer forma
+
+38
+00:16:45.750 --> 00:17:12.970
+passar esse tempo, ele vai quebrar o processamento. Isso vai acontecer em qualquer linguagem. Então, aqui eu tenho o ReturnListener que já está inscrito, esperando o erro, mas pode não acontecer nada aqui. Como pode não termos recebido um sucesso? Porque quando eu mando aqui essa publicação,
+
+39
+00:17:14.760 --> 00:17:38.700
+quando eu mando aqui essa publicação, eu ainda não sei se ela deu certo aqui eu não consigo ter certeza daria até para poder fazer alguma coisa aqui seria para poder pegar tanto o ECK quanto o NECK seria THIS, GET, CHANNEL se eu não me engano é SET
+
+40
+00:17:41.440 --> 00:18:08.230
+ec... como que tá aqui embaixo? eclistner e tem o neclistner tem esses dois se eu quiser pegar os eventos, mas aqui eu estou considerando que no caso do PHP, daria pra poder também fazer no Java, no .NET por exemplo
+
+41
+00:18:10.870 --> 00:18:34.840
+P, eu estou publicando, esperei 5 segundos e isso aqui não estourou um erro para poder quebrar o meu código, então significa que deu sucesso. Entende a questão? Eu acredito que na documentação, tem até, aqui eu estou com a documentação aberta da parte do PHP, tem essa parte aqui, mas a parte do return
+
+42
+00:18:35.000 --> 00:19:02.720
+eu acho que você vai acabar encontrando mesmo é na lib eu acho que pra nenhuma linguagem tem essa do javascript não tem nem exemplo aqui na documentação aí tem alguns métodos que tem nomes diferentes mas aí você tem que dar uma olhada na stack como um todo então justamente o ponto do javascript é esse né porque se eu não organizar com promessa
+
+43
+00:19:02.990 --> 00:19:25.330
+A gente tem que, quando eu trabalho com callback, tem que ficar encadeando as coisas com callback. Por isso que Promessa acabou basicamente com os callbacks, eles ainda existem, porque por exemplo, o caso dessa Libia aqui, ela tem muito mais de 10 anos de existência, porque o ReptileMQ é mais velho. Então ela trabalha ainda desse modo, ela não teve nenhuma mudança.
+
+44
+00:19:26.530 --> 00:19:54.850
+Então, entendendo o conceito e sabendo um pouco da linguagem, você consegue fazer a sua devida configuração, mas igual a gente fez aqui para a nossa stack interna, criou um serviço para não ficar tendo esses detalhes, você pode fazer as mesmas coisas com a sua stack. O lance é ter um método bem simples em todos os lugares da nossa aplicação, a gente faz o publish ali, passa e ele já faz essa
+
+45
+00:19:54.850 --> 00:19:58.710
+A configuração toda com o return, com os x e tudo mais.
+

@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:22.050
+Nesta aula nós vamos ver as configurações ou os pontos de um docker compose que devemos nos preocupar para criar um bom docker compose para produção. O que nós devemos configurar nesse docker compose? Quando eu estou falando disso também atinge o docker swarm que nós vamos ver aqui nesse capítulo.
+
+2
+00:00:22.290 --> 00:00:50.890
+porque ele vai usar o mesmo Docker Compose que você criaria para produção, exceto porque ele tem mais algumas configurações. Mas a estrutura, o esqueleto, é a mesma coisa. Para montar um bom Docker Compose para produção, nós devemos nos preocupar com esses pontos. Devemos pensar, obviamente, nos containers, mas nas suas réplicas, porque nós podemos
+
+3
+00:00:51.370 --> 00:00:56.380
+rodar réplicas de uma aplicação, aumentando a capacidade dela de...
+
+4
+00:00:57.420 --> 00:01:24.790
+processamento e também de atender as solicitações. Nem todo tipo de container pode ter réplicas, como bancos de dados convencionais. Você não pode criar dez réplicas para poder aumentar a capacidade do banco de dados. Não é assim, é um pouco diferente. Mas aplicações que não guardam estado, você pode colocar réplicas de forma indiscriminada e o Docker Compose, o Docker Swarm aceita isso. Já na parte de redes,
+
+5
+00:01:26.010 --> 00:01:42.940
+Normalmente, uma rede bridge, que é essa padrão que utilizamos quando estamos desenvolvendo, que cria essa rede virtual entre os containers, já é suficiente. Mas pode ser que você queira usar a host, que aí o container vai ser totalmente exposto.
+
+6
+00:01:44.020 --> 00:02:01.260
+todas as portas que ele utiliza vão ficar disponíveis direto no servidor, porque você está utilizando a interface de rede do servidor. Nós temos várias outras redes também, pode ser necessário criar redes
+
+7
+00:02:01.260 --> 00:02:31.250
+separadas com o comando de docker network para que você compartilhe algo de um container que está rodando em outro docker compose, porque ele cria redes distintas. Então, devemos tomar essa preocupação com configuração da rede para atender aos requisitos. Se o projeto tem dados persistentes, temos que trabalhar com volumes. Nunca deixar esses dados nos containers, porque eles são efêmeros, eles são passageiros.
+
+8
+00:02:31.840 --> 00:02:54.600
+Então, se temos storage, bancos de dados, logs, qualquer coisa que vai permanecer enquanto os containers morrem, tem que ser configurado volumes. Mas, dependendo da sua necessidade de armazenamento, o volume local ou volume convencional do Docker pode não ser suficiente.
+
+9
+00:02:55.180 --> 00:03:03.780
+Mas tem vários drivers que você pode consultar na documentação do dock ou também instalar.
+
+10
+00:03:03.870 --> 00:03:25.270
+coisas junto com o Docker para habilitar outros drivers, permitindo que você tenha mais empenho no I.O. ou outras possibilidades para poder fazer o armazenamento. Então nós temos que ficar ligados nisso, por exemplo, para bancos de dados o volume local não seria recomendado, porque você vai ter perda de performance
+
+11
+00:03:25.470 --> 00:03:46.190
+e depois ficar numa odisseia para tentar entender o que está acontecendo. Você vai lá, faz uma série de configurações no banco, aumenta a memória, aumenta o número de conexões, mas o desempenho do banco não muda, exatamente por conta do tipo de volume que está sendo configurado. Aqui é bom que a gente já entenda
+
+12
+00:03:46.880 --> 00:04:15.540
+que o buraco é bem mais embaixo quando queremos rodar banco de dados em containers até mesmo bancos de dados tradicionais você pode rodar em containers mas você tem que saber o que você está fazendo não é tão linear assim outros bancos de dados já nasceram no mundo de containers são preparados para isso aí é outra história mas tome cuidado na hora que você vai fazer uma configuração como essa mas os volumes convencionais acabam
+
+13
+00:04:16.480 --> 00:04:43.820
+satisfazendo a maioria dos casos. Temos que configurar health checks e dependências porque, primeiro, precisamos saber se os containers estão saudáveis. O health check vai testar com algum comando para ver se o banco de dados está ok, se a sua aplicação web está funcionando. E, a partir da não saúde do container, nós já conseguimos saber mais facilmente o que está acontecendo dentro do ambiente. E, claro, as dependências entre eles.
+
+14
+00:04:45.320 --> 00:04:49.510
+Aliando os dois, se eu tiver a aplicação web que depende do banco de dados,
+
+15
+00:04:50.840 --> 00:05:20.830
+A aplicação web fica indisponível, uma vez que o banco de dados não está saudável. Nós podemos fazer essas configurações. E também, obviamente, na hora de subir esse ambiente, o banco de dados tem que subir primeiro, tem que estar saudável para depois a aplicação web subir. Então, organize muito bem esses dois pontos, porque isso melhora a experiência com o projeto. Temos as políticas de restart que definem como o container vai restartar.
+
+16
+00:05:20.830 --> 00:05:33.160
+Nós temos políticas como always, unstopped, onFailure, que é possível colocar o número de vezes que o container pode falhar
+
+17
+00:05:33.450 --> 00:05:58.880
+num restart que está acontecendo, todas elas definem essa política. O Always sempre vai reiniciar, independente se você reiniciou a máquina ou reiniciou o Docker, o container já vai estar de pé. Talvez você já tenha visto esse comportamento. O Unstopped é o Always, mas se você parou o container manualmente,
+
+18
+00:05:59.010 --> 00:06:20.510
+e reinicio a maquina, por exemplo, o container não volta de forma automática, você vai ter que subir de forma manual. One failure define esse número de retentativas até dar certo. Então essas políticas, elas ajudam na recuperação automática do container. Pode ser que às vezes
+
+19
+00:06:20.770 --> 00:06:39.450
+Se o seu container reiniciar várias vezes quando está acontecendo um erro de forma indiscriminada, ele funcione. Ou você quer fazer um número de retentativas, você sabe que no máximo 5, no máximo 10, ele vai funcionar. Ou você não quer que ele sempre esteja de pé,
+
+20
+00:06:39.610 --> 00:07:06.330
+Você pode colocar oneStopped, que vai ser a que a gente vai usar, que ela não faz com que sempre o container esteja de pé. Se você parou por algum motivo, está fazendo alguma manutenção, não corre o risco dele voltar novamente. Enfim, nós temos também outras opções. A parte de segredos, secrets, é importante porque nós vamos precisar lidar com senha de banco,
+
+21
+00:07:07.390 --> 00:07:23.370
+tokens de API e informações sensíveis, nós já vimos isso em relação ao building, mas o container em si pode precisar dessas informações, um container de banco de dados vai precisar de senha. Nós não vamos passar essa senha como variável de ambiente comum.
+
+22
+00:07:23.370 --> 00:07:37.770
+Trabalhar com segredos faz com que essa informação não fique sendo rastreada ou logada de alguma forma Então, se torna mais segura. Na verdade, até o Docker Swarm tem uma forma
+
+23
+00:07:39.150 --> 00:08:04.090
+mais avançada de trabalhar com esses segredos, mas o próprio Docker Composer, nós já vimos, é possível trabalhar com esses segredos também. Temos que pensar em segurança, tem a parte de Security Options, podemos configurar AppArmor, CLinux, SecComp, isso tem que ser pensado. Nós já vimos ali que o NoNewPrivileges já é suficiente para não escalar privilégios, mas pode ser necessário mais configurações.
+
+24
+00:08:04.090 --> 00:08:16.040
+Temos que nos preocupar também com limitação de recursos. Isso aqui é muito importante. Containers rodam em ambiente limitado. Se você não limita CPU e memória,
+
+25
+00:08:16.700 --> 00:08:34.430
+pode acontecer do seu container sequestrar tudo que tem disponível porque ele vai ter acesso ilimitado e aí vai acabar com as outras aplicações é melhor aquele container ficar sobrecarregado e morrer por ele mesmo e não quebrar outras coisas
+
+26
+00:08:34.430 --> 00:08:52.450
+do que sequestrar todos os recursos do servidor. Pode ser difícil delimitar CPU e memória para uma aplicação, um projeto novo, mas aí você pode usar profiling, ferramentas de monitoramento, testes de estresse,
+
+27
+00:08:53.670 --> 00:09:05.200
+Tem muitas maneiras de saber o quanto de memória e de CPU que a sua aplicação precisa. Mas tem outros recursos, como o Capabilities, que nós vimos lá na parte de segurança.
+
+28
+00:09:06.190 --> 00:09:27.540
+E outras limitações também. Limitações de disco, enfim. E por último temos a parte de Logging. É possível determinar em cada container como vamos organizar os logs que estão sendo produzidos de forma geral. Nós podemos ter vários processos dentro do container gerando vários logs.
+
+29
+00:09:27.540 --> 00:09:53.340
+podemos padronizar esses logs, pegando qual é a identificação do serviço, qual é o container que está rodando, data, hora, padronizar isso no JSON e organizar em arquivos que agentes, outras aplicações, vão conseguir capturar, permitindo esse monitoramento. Nós vamos saber o que está acontecendo dentro dos containers,
+
+30
+00:09:53.800 --> 00:10:09.270
+Nós vamos conseguir fazer troubleshooting. Também é possível fazer essa configuração de login para fazer integração externa. Já capturando esses logs e enviando para outras ferramentas.
+
+31
+00:10:10.130 --> 00:10:27.390
+Não ficando apenas dentro do container. Nós conseguimos fazer isso aqui em cada um dos containers. Também é uma opção importante. Nós devemos dar uma atenção devida a monitoramento. Independente se você tem um projeto menor,
+
+32
+00:10:28.170 --> 00:10:49.150
+De alguma forma, você precisa de saber ou de conseguir procurar os eventos que estão acontecendo dentro da sua aplicação e eles vão estar dentro dos logs. Enfim, esses aqui são os pontos, que eu acho que são os pontos principais que nós devemos nos preocupar ao montar esse doc.compose de produção.
+

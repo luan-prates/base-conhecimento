@@ -1,0 +1,794 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:03.960
+Agora vamos escrever o estado desejado,
+
+2
+00:00:04.060 --> 00:00:07.020
+os manifestos que descrevem a nossa aplicação.
+
+3
+00:00:07.580 --> 00:00:10.520
+E eu vou fazer isso no repositório separado,
+
+4
+00:00:10.520 --> 00:00:14.760
+porque aqui a gente vai separar o código do...
+
+5
+00:00:14.760 --> 00:00:18.420
+E eu vou fazer isso no repositório separado da aplicação.
+
+6
+00:00:18.740 --> 00:00:23.180
+E essa nova aplicação eu vou chamar de DemoAppConfig.
+
+7
+00:00:23.890 --> 00:00:26.030
+E por que eu vou deixá-la separada?
+
+8
+00:00:26.470 --> 00:00:30.650
+Porque o repositório que tem o nosso código Java e tem o CA,
+
+9
+00:00:30.790 --> 00:00:33.610
+ele vai mudar a cada commit. Ou seja,
+
+10
+00:00:34.670 --> 00:00:39.350
+ele muda a cada commit de desenvolvimento. Ou seja, o que foi alterado ali,
+
+11
+00:00:39.450 --> 00:00:42.250
+ele vai executar a esteira, vai fazer os builds,
+
+12
+00:00:42.510 --> 00:00:46.790
+vai fazer os testes e vai gerar uma nova imagem. Ou seja,
+
+13
+00:00:46.890 --> 00:00:53.010
+se nada foi alterado de infraestrutura, não há motivo para que ela também seja modificada.
+
+14
+00:00:54.360 --> 00:00:59.560
+Então, o... O nosso novo repositório, o DemoAppConfig,
+
+15
+00:00:59.680 --> 00:01:03.940
+vai ser responsável por guardar todas as configurações
+
+16
+00:01:03.940 --> 00:01:06.380
+do estado desejado da nossa aplicação,
+
+17
+00:01:06.400 --> 00:01:09.620
+do nosso servidor, da nossa infraestrutura. Ou seja,
+
+18
+00:01:09.740 --> 00:01:14.440
+a gente vai deixar separado a parte de infraestrutura com a parte de código.
+
+19
+00:01:15.100 --> 00:01:19.710
+Isso também ajuda que cada um desenvolva no seu tempo. Ou seja,
+
+20
+00:01:19.850 --> 00:01:23.810
+se a infraestrutura não foi modificada, não precisa ser alterada,
+
+21
+00:01:23.870 --> 00:01:27.750
+então ela não precisa ser mexida nem refeita. Então a gente,
+
+22
+00:01:27.790 --> 00:01:29.630
+separando as responsabilidades,
+
+23
+00:01:29.690 --> 00:01:33.330
+a gente também diminui a quantidade de erros possíveis.
+
+24
+00:01:34.390 --> 00:01:38.410
+Bom, e aqui dentro do nosso projeto a gente vai criar um novo diretório,
+
+25
+00:01:38.430 --> 00:01:43.850
+chamando Manifestes, e dentro dele a gente vai criar dois arquivos,
+
+26
+00:01:43.910 --> 00:01:47.930
+o Deployment e o YAML. E dentro do nosso projeto...
+
+27
+00:01:48.100 --> 00:01:50.780
+a gente vai criar um novo diretório chamado Manifest.
+
+28
+00:01:51.040 --> 00:01:55.320
+E aqui a gente vai criar dois arquivos simples com as
+
+29
+00:01:55.320 --> 00:02:00.840
+informações mais explícitas possíveis para a gente criar a versão base, ou seja,
+
+30
+00:02:00.860 --> 00:02:03.680
+a versão mais básica para a gente fazer a
+
+31
+00:02:03.680 --> 00:02:05.860
+nossa aplicação rodar lá no nosso servidor.
+
+32
+00:02:06.040 --> 00:02:09.120
+Aqui a gente não vai usar nenhum recurso avançado,
+
+33
+00:02:09.140 --> 00:02:15.180
+tipo Customize ou alguns recursos para separação do ambiente.
+
+34
+00:02:15.520 --> 00:02:17.640
+Não, a gente vai criar um arquivo,
+
+35
+00:02:18.860 --> 00:02:23.060
+É o que a gente chama de YAML puro, né? É a versão mais básica.
+
+36
+00:02:23.080 --> 00:02:28.480
+A versão onde a gente consegue ter as principais informações do que
+
+37
+00:02:28.480 --> 00:02:31.940
+a gente quer que o nosso servidor execute em um arquivo só.
+
+38
+00:02:32.180 --> 00:02:35.380
+E agora a gente vai começar pelo nosso arquivo deployment.
+
+39
+00:02:35.740 --> 00:02:37.820
+Esse é o manifesto mais importante.
+
+40
+00:02:38.140 --> 00:02:42.680
+E eu vou explicar bloco a bloco o porquê de cada linha aqui.
+
+41
+00:02:42.780 --> 00:02:45.800
+O propósito de cada parâmetro que a gente está passando.
+
+42
+00:02:47.570 --> 00:02:49.790
+E aqui, nas duas primeiras linhas,
+
+43
+00:02:49.890 --> 00:02:53.110
+a gente começa declarando para o Kubernetes qual é o
+
+44
+00:02:53.110 --> 00:02:55.750
+tipo desse objeto que a gente quer executar.
+
+45
+00:02:56.150 --> 00:02:59.370
+Bom, e aqui o nosso tipo é o tipo deployment.
+
+46
+00:02:59.630 --> 00:03:05.730
+Esse é um objeto que gerencia um conjunto de pods idênticos. Ou seja,
+
+47
+00:03:05.830 --> 00:03:07.970
+ele garante que eles fiquem rodando continuamente.
+
+48
+00:03:08.190 --> 00:03:11.810
+Se um pod morre, ele sobe outro no lugar.
+
+49
+00:03:12.480 --> 00:03:17.610
+E o API version é qual a versão da API... que define esse tipo,
+
+50
+00:03:17.770 --> 00:03:21.610
+que para o nosso deployment aqui é apps/v1.
+
+51
+00:03:21.750 --> 00:03:27.890
+O nosso próximo bloco é o metadata, e esse aqui tem uma função bem simples,
+
+52
+00:03:28.110 --> 00:03:33.790
+mas muito importante. O objetivo dele é identificar o nosso objeto,
+
+53
+00:03:34.070 --> 00:03:37.580
+ou seja, ele vai dar a identidade do nosso objeto.
+
+54
+00:03:38.040 --> 00:03:41.900
+E aqui no nosso exemplo, o parâmetro que a gente está passando,
+
+55
+00:03:41.920 --> 00:03:44.420
+name dois pontos, demo app,
+
+56
+00:03:45.050 --> 00:03:49.610
+Vai ser como esse deployment vai se chamar dentro do nosso cluster.
+
+57
+00:03:49.810 --> 00:03:52.470
+Ou seja, ele é o nosso identificador.
+
+58
+00:03:52.730 --> 00:03:57.070
+E dentro dessa propriedade metadata,
+
+59
+00:03:57.190 --> 00:04:01.430
+a gente salva as nossas informações através de um objeto chave-valor,
+
+60
+00:04:01.630 --> 00:04:03.530
+que a gente também chama de labels.
+
+61
+00:04:03.890 --> 00:04:06.150
+Essas labels parecem ser simples,
+
+62
+00:04:06.350 --> 00:04:10.910
+mas daqui a pouco elas vão ficar mais interessantes.
+
+63
+00:04:12.270 --> 00:04:14.190
+Agora, o bloco spec.
+
+64
+00:04:15.000 --> 00:04:20.180
+Aqui é a especificação do que a gente quer utilizar. No caso,
+
+65
+00:04:20.220 --> 00:04:25.500
+a gente está colocando aqui duas réplicas. Réplicas igual a 2. Ou seja,
+
+66
+00:04:25.720 --> 00:04:28.940
+a gente está especificando aqui que a gente quer duas
+
+67
+00:04:28.940 --> 00:04:31.640
+cópias da nossa aplicação rodando ao mesmo tempo.
+
+68
+00:04:32.780 --> 00:04:35.840
+E a gente trabalha com 2 para ter uma redundância.
+
+69
+00:04:35.860 --> 00:04:38.240
+E o Kubernetes sempre vai trabalhar para que
+
+70
+00:04:38.240 --> 00:04:42.420
+tenha exatamente as duas réplicas de pé.
+
+71
+00:04:43.180 --> 00:04:45.940
+Bom, e aqui agora a gente tem um ponto de atenção,
+
+72
+00:04:46.180 --> 00:04:51.400
+porque a gente pega primeiro o selector e coloca o match labels,
+
+73
+00:04:51.620 --> 00:04:55.460
+e depois a gente coloca a identificação do template.
+
+74
+00:04:56.630 --> 00:05:01.010
+E aqui eles têm as informações parecidas, só que objetivos diferentes.
+
+75
+00:05:01.680 --> 00:05:07.240
+O selector match labels, com a nossa identificação aqui da app,
+
+76
+00:05:07.440 --> 00:05:12.800
+esse selector com o match labels vai informar para o nosso deployment,
+
+77
+00:05:13.510 --> 00:05:16.010
+quais são os pods que pertencem a ele?
+
+78
+00:05:16.550 --> 00:05:20.170
+Bom, e aqui a gente tem o próximo bloco que é o spec.
+
+79
+00:05:20.430 --> 00:05:25.650
+No bloco spec a gente vai colocar algumas informações sobre as nossas pods.
+
+80
+00:05:25.830 --> 00:05:31.190
+A primeira delas é a quantidade de réplicas que a gente quer que esteja em execução.
+
+81
+00:05:31.330 --> 00:05:35.210
+No caso, a gente colocou duas para uma possível redundância.
+
+82
+00:05:35.310 --> 00:05:39.710
+Ou seja, sempre que uma cair, o Kubernetes vai garantir...
+
+83
+00:05:40.070 --> 00:05:44.710
+que sempre tenham duas réplicas executando lá simultaneamente. Depois,
+
+84
+00:05:44.910 --> 00:05:48.510
+a gente tem um par aqui que precisa casar,
+
+85
+00:05:48.510 --> 00:05:53.610
+que é o selector e o template. O selector tem o match labels.
+
+86
+00:05:53.950 --> 00:05:57.070
+Esse match labels é o que informa para o
+
+87
+00:05:57.070 --> 00:06:00.330
+nosso deployment quais os pods que são dele.
+
+88
+00:06:00.510 --> 00:06:06.950
+Ou seja, aqui a gente vai informar, criar a nossa identificação falando...
+
+89
+00:06:07.820 --> 00:06:12.260
+falando para o nosso manifesto de deployment que todas as
+
+90
+00:06:12.260 --> 00:06:17.560
+pods que tiverem com identificação demo app pertencem a ele.
+
+91
+00:06:17.780 --> 00:06:20.470
+E o próximo bloco no template,
+
+92
+00:06:20.630 --> 00:06:24.030
+a gente também tem um metadata e umas labels de identificação.
+
+93
+00:06:24.270 --> 00:06:30.030
+E a próxima informação no template, ele também tem umas labels de identificação.
+
+94
+00:06:30.050 --> 00:06:32.110
+É o nosso molde de cada pod.
+
+95
+00:06:32.230 --> 00:06:37.270
+E aqui as informações precisam casar, porque se elas estiverem diferentes,
+
+96
+00:06:37.920 --> 00:06:42.140
+o que está no selector do que está dentro do template,
+
+97
+00:06:42.460 --> 00:06:48.180
+o próprio Kubernetes não vai conseguir enxergar as pods que pertencem a ele.
+
+98
+00:06:48.280 --> 00:06:50.420
+Então, aqui é um ponto muito importante,
+
+99
+00:06:50.540 --> 00:06:53.660
+por isso que está destacado em verde. Bom, e o template?
+
+100
+00:06:54.000 --> 00:06:57.320
+O template, eu já falei que é um molde de cada pod.
+
+101
+00:06:57.500 --> 00:07:00.040
+Ou seja, tudo que está dentro dele,
+
+102
+00:07:00.140 --> 00:07:04.440
+descreve como uma pod da nossa aplicação deve ser.
+
+103
+00:07:04.860 --> 00:07:09.700
+E dentro do template, a gente tem a propriedade SpecContainers.
+
+104
+00:07:10.780 --> 00:07:15.460
+Bom, e dentro desse template, ele tem uma SpecContainers.
+
+105
+00:07:16.280 --> 00:07:18.100
+Dentro desse SpecContainers,
+
+106
+00:07:18.100 --> 00:07:21.060
+a gente vai listar todos os containers que a
+
+107
+00:07:21.060 --> 00:07:23.520
+gente quer que estejam dentro da nossa pod.
+
+108
+00:07:25.550 --> 00:07:27.950
+E aqui dentro dos containers também,
+
+109
+00:07:28.110 --> 00:07:31.770
+a gente vai especificar o nome da nossa app e o
+
+110
+00:07:31.770 --> 00:07:34.250
+nome da imagem que a gente quer que ele busque.
+
+111
+00:07:34.450 --> 00:07:40.320
+E aqui a gente vai buscar... A imagem que a gente criou lá no módulo 3.
+
+112
+00:07:40.600 --> 00:07:46.340
+Ou seja, a nossa aplicação que está no Docker Hub. Bom, para o nosso caso,
+
+113
+00:07:46.460 --> 00:07:49.360
+a gente só tem um container. Então,
+
+114
+00:07:49.420 --> 00:07:52.320
+a gente vai declarar o nome dele e a imagem dele.
+
+115
+00:07:52.440 --> 00:07:58.640
+Ou seja, a gente vai colocar aquelas informações que a gente criou lá no módulo 3.
+
+116
+00:07:58.720 --> 00:08:01.980
+Quando a gente empacotou a nossa aplicação. Ou seja,
+
+117
+00:08:02.040 --> 00:08:05.460
+a gente vai colocar aqui o caminho lá do nosso Docker Hub.
+
+118
+00:08:05.870 --> 00:08:09.070
+E aqui é um bom ponto para a gente fazer uma reflexão.
+
+119
+00:08:09.210 --> 00:08:11.930
+Porque aqui em nenhum momento a gente está falando,
+
+120
+00:08:12.030 --> 00:08:17.510
+cria um pod, espera ele estar com status health e depois cria o próximo.
+
+121
+00:08:18.040 --> 00:08:19.940
+A gente não falou para ele,
+
+122
+00:08:20.000 --> 00:08:25.220
+vai lá no Docker Hub e busca a imagem da minha aplicação. Não,
+
+123
+00:08:25.340 --> 00:08:28.680
+aqui a gente só descreveu como que a gente quer
+
+124
+00:08:28.680 --> 00:08:32.260
+o estado que a gente espera que ele esteja.
+
+125
+00:08:32.750 --> 00:08:34.750
+Ou seja, a gente só descreveu...
+
+126
+00:08:34.940 --> 00:08:37.920
+o destino dos pods, como que é essa imagem,
+
+127
+00:08:38.100 --> 00:08:43.790
+a porta que ele vai estar exposta. Ou seja, tudo isso aqui,
+
+128
+00:08:43.870 --> 00:08:47.090
+o Kubernetes vai descobrir como chegar lá.
+
+129
+00:08:47.530 --> 00:08:51.350
+Essa é a estrutura de um arquivo,
+
+130
+00:08:51.350 --> 00:08:55.790
+né? E aqui é um ponto para a gente pensar.
+
+131
+00:08:56.150 --> 00:08:58.870
+Aqui em nenhum momento a gente está colocando um script.
+
+132
+00:08:59.090 --> 00:09:00.750
+Olha, eu quero que você suba,
+
+133
+00:09:00.770 --> 00:09:06.030
+create, pode, blá, blá, blá. Não, a gente só está falando assim,
+
+134
+00:09:06.070 --> 00:09:11.130
+são duas réplicas de pod, são esses os identificadores,
+
+135
+00:09:11.270 --> 00:09:17.730
+esse é o nome da minha app e aqui está onde ela está guardada.
+
+136
+00:09:17.810 --> 00:09:20.290
+E essa é a porta que ela vai estar exposta.
+
+137
+00:09:20.410 --> 00:09:23.870
+A gente só deu essas informações declarativas,
+
+138
+00:09:23.970 --> 00:09:26.570
+que são as informações da nossa app.
+
+139
+00:09:26.710 --> 00:09:30.910
+Em nenhum momento a gente precisou especificar como ele vai criar essas coisas.
+
+140
+00:09:32.170 --> 00:09:34.530
+E além do nosso arquivo deployment.yaml,
+
+141
+00:09:34.590 --> 00:09:38.690
+a gente tem um outro arquivo lá de manifesto que ajuda a
+
+142
+00:09:38.690 --> 00:09:42.170
+gente a configurar a nossa aplicação lá para rodar no nosso Argo CD.
+
+143
+00:09:42.890 --> 00:09:48.210
+E por que esse arquivo existe? Porque os nossos pods, eles são efêmeros, ou seja,
+
+144
+00:09:48.310 --> 00:09:54.390
+eles são unidades voláteis que eles podem, eles nascem e podem morrer. Bom,
+
+145
+00:09:54.470 --> 00:09:57.250
+e a gente tem um outro arquivo lá dentro do
+
+146
+00:09:57.250 --> 00:10:00.870
+nosso pacote de manifestos que chama service.yaml.
+
+147
+00:10:01.230 --> 00:10:07.030
+E esse arquivo existe por uma razão muito útil,
+
+148
+00:10:07.130 --> 00:10:10.110
+porque as nossas pods são muito dinâmicas,
+
+149
+00:10:10.210 --> 00:10:13.130
+ou seja, elas podem nascer, elas podem morrer,
+
+150
+00:10:13.210 --> 00:10:16.330
+e nesse processo entre instanciar um pod,
+
+151
+00:10:16.530 --> 00:10:20.090
+Encerrar uma pod, ela muda constantemente de IP.
+
+152
+00:10:20.250 --> 00:10:22.670
+E para auxiliar a gente nesse processo,
+
+153
+00:10:22.970 --> 00:10:26.630
+Esse nosso arquivo Service resolve esse nosso problema,
+
+154
+00:10:26.750 --> 00:10:30.710
+Porque se a gente sobe uma pod e ela tem um endereço IP,
+
+155
+00:10:31.280 --> 00:10:34.460
+Quando ela morre e a gente tenta acessar esse mesmo endereço,
+
+156
+00:10:34.620 --> 00:10:37.140
+A gente vai acabar tomando um Not Found.
+
+157
+00:10:37.260 --> 00:10:40.400
+Ou seja, a gente não vai achar o endereço da aplicação porque ela mudou.
+
+158
+00:10:40.460 --> 00:10:41.560
+A pod mudou.
+
+159
+00:10:41.920 --> 00:10:47.640
+É uma nova pod com um novo endereço. Então o que a gente precisa?
+
+160
+00:10:48.000 --> 00:10:51.500
+A gente precisa de um arquivo que resolve esse nosso problema.
+
+161
+00:10:51.740 --> 00:10:56.760
+E esse arquivo é o Service .eml. Ele é responsável por
+
+162
+00:10:58.070 --> 00:11:01.330
+Colocar um endereço estável para um conjunto de pods.
+
+163
+00:11:01.790 --> 00:11:04.970
+Ou seja, ele não vai referenciar uma pod específica,
+
+164
+00:11:04.970 --> 00:11:09.270
+Mas ele referencia um conjunto de pods. E como que ele vai fazer isso?
+
+165
+00:11:09.880 --> 00:11:15.120
+Bom, os primeiros parâmetros a gente define o tipo do nosso arquivo,
+
+166
+00:11:15.180 --> 00:11:18.580
+Aqui no caso a gente coloca o API Version e o Kind,
+
+167
+00:11:18.760 --> 00:11:21.680
+Que ele é um Service, e também o Metadata,
+
+168
+00:11:22.080 --> 00:11:27.620
+Que é o nosso arquivo de identificação. E depois da etapa de identificação,
+
+169
+00:11:27.620 --> 00:11:31.090
+A gente tem a parte da especificação. Ou seja,
+
+170
+00:11:31.310 --> 00:11:33.990
+Como vai estar configurado o nosso endereço,
+
+171
+00:11:34.030 --> 00:11:36.010
+Né? Bom, e no arquivo anterior,
+
+172
+00:11:36.210 --> 00:11:40.190
+Lembra que a gente tinha as propriedades Selector e Match Labels?
+
+173
+00:11:40.470 --> 00:11:43.190
+Então, essas propriedades,
+
+174
+00:11:43.190 --> 00:11:46.910
+Esses parâmetros de identificação que a gente definiu no arquivo anterior,
+
+175
+00:11:47.090 --> 00:11:49.650
+A gente também declara aqui. Ou seja,
+
+176
+00:11:49.730 --> 00:11:54.760
+Esse Selector que está aqui no nosso arquivo Service .yaml
+
+177
+00:11:54.760 --> 00:11:59.760
+É responsável por apontar qual que é o conjunto de pods,
+
+178
+00:12:00.360 --> 00:12:02.200
+Do nosso Deployment, ou seja,
+
+179
+00:12:02.320 --> 00:12:07.420
+Ele que vai linkar aqui quais são as portas que vão estar expostas,
+
+180
+00:12:07.440 --> 00:12:10.380
+Aqui a nossa porta e a porta alvo,
+
+181
+00:12:10.440 --> 00:12:17.940
+Então ele vai linkar por onde que a gente vai acessar quais as pods, ou seja,
+
+182
+00:12:17.960 --> 00:12:22.420
+Mesmo que as pods lá mudem de IP, como elas são dinâmicas,
+
+183
+00:12:22.500 --> 00:12:28.680
+Elas podem ser inicializadas, morrer, ser inicializadas de novo,
+
+184
+00:12:29.180 --> 00:12:33.280
+Ele sempre vai conseguir enxergar essas ports por
+
+185
+00:12:33.280 --> 00:12:35.720
+Conta dessa identificação que é o Selector.
+
+186
+00:12:35.960 --> 00:12:38.220
+Bom, e aqui no trecho de Ports,
+
+187
+00:12:38.420 --> 00:12:41.120
+A gente tem a primeira propriedade, Port,
+
+188
+00:12:41.440 --> 00:12:45.910
+É a porta que o Service atende dentro do cluster.
+
+189
+00:12:46.210 --> 00:12:49.570
+E o Target Port, ou seja, 8080,
+
+190
+00:12:49.890 --> 00:12:53.660
+É a porta que ele encaminha para o container,
+
+191
+00:12:53.940 --> 00:13:00.040
+Ou seja, quem chama o Service na porta 80 é redirecionado para a porta 8080.
+
+192
+00:13:00.620 --> 00:13:06.280
+E aqui a gente especificou o tipo padrão, que é o Cluster IP. Ou seja,
+
+193
+00:13:06.400 --> 00:13:10.780
+Isso significa que o endereço é acessível só dentro do cluster.
+
+194
+00:13:11.000 --> 00:13:14.420
+Isso é perfeito quando a gente quer fazer uma comunicação interna.
+
+195
+00:13:14.500 --> 00:13:19.160
+Para expor para fora, a gente usaria outros tipos. Bom,
+
+196
+00:13:19.260 --> 00:13:23.740
+E aí a gente poderia usar outros tipos, mas que não convém agora a gente falar.
+
+197
+00:13:24.580 --> 00:13:29.820
+E agora com esses dois arquivos a gente vai commitar e colar e colocar lá dentro
+
+198
+00:13:29.820 --> 00:13:36.240
+Da nossa demo app config e vamos fazer isso rodar lá dentro do nosso servidor Argo.
+

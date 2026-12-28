@@ -1,0 +1,522 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.880
+Nesta aula nós vamos falar da Exchange Fanout.
+
+2
+00:00:03.480 --> 00:00:09.640
+Imaginando um cenário de e-commerce em que eu tenho uma aplicação que vai registrar as vendas do usuário.
+
+3
+00:00:09.760 --> 00:00:12.520
+Então eu tenho ali as orders registradas.
+
+4
+00:00:13.440 --> 00:00:19.280
+No processo de cadastrar essa order no banco de dados vai envolver várias outras coisas também,
+
+5
+00:00:19.540 --> 00:00:25.540
+como enviar e-mail, fazer pagamento, estoque, NFE e várias outras coisas.
+
+6
+00:00:25.920 --> 00:00:29.800
+Fazer tudo isso de uma vez só, de forma síncrona,
+
+7
+00:00:30.260 --> 00:00:34.480
+vai fazer com que a nossa aplicação demore muito mais tempo para poder responder os usuários,
+
+8
+00:00:34.940 --> 00:00:38.600
+fora a possibilidade de gargalos e erros,
+
+9
+00:00:39.080 --> 00:00:43.600
+de ainda eu nem conseguir registrar esse pedido que é feito,
+
+10
+00:00:44.220 --> 00:00:46.020
+e às vezes eu posso até registrar o pedido,
+
+11
+00:00:46.140 --> 00:00:49.040
+mas eu tenho que terminar de fazer as outras tarefas,
+
+12
+00:00:49.120 --> 00:00:52.160
+notificá-lo, fazer o pagamento com cartão de crédito,
+
+13
+00:00:52.580 --> 00:00:53.880
+debitar em estoque, etc.
+
+14
+00:00:54.040 --> 00:00:59.480
+Então eu posso delegar essa tarefa para outras aplicações,
+
+15
+00:00:59.860 --> 00:01:01.400
+de forma assíncrona.
+
+16
+00:01:01.580 --> 00:01:04.440
+Não é necessário enviar o e-mail ali exatamente naquele momento,
+
+17
+00:01:04.560 --> 00:01:06.000
+fazer o pagamento ali naquele momento.
+
+18
+00:01:06.120 --> 00:01:07.120
+Eu tenho que registrar a compra.
+
+19
+00:01:08.360 --> 00:01:09.620
+Registrei a compra, depois
+
+20
+00:01:09.620 --> 00:01:12.060
+nós vamos fazendo as outras
+
+21
+00:01:12.060 --> 00:01:14.080
+tarefas necessárias. Isso faz com que
+
+22
+00:01:14.080 --> 00:01:16.000
+desafogue a minha aplicação, ela
+
+23
+00:01:16.000 --> 00:01:18.300
+consiga atender a muito mais solicitações
+
+24
+00:01:18.300 --> 00:01:19.860
+e também eu me torno mais
+
+25
+00:01:19.860 --> 00:01:25.620
+resiliente a erros, porque se eu não conseguir enviar um e-mail agora, porque eu estou usando um serviço externo de e-mail,
+
+26
+00:01:26.080 --> 00:01:32.680
+aí eu posso retentar várias e várias vezes a mesma coisa para o pagamento, a mesma coisa para o estoque.
+
+27
+00:01:33.480 --> 00:01:43.820
+Então, pensando no modelo Direct, que nós já vimos aqui no curso, nós poderíamos fazer a ligação aqui com a Exchange Direct
+
+28
+00:01:43.820 --> 00:01:47.700
+e fazer o bind com cada uma das filas.
+
+29
+00:01:48.460 --> 00:01:52.800
+Então, quando esse producer da order que aconteceu fizer a publicação,
+
+30
+00:01:53.340 --> 00:01:59.460
+ele vai ter que publicar em uma routing key única para que chegue em todas as filas.
+
+31
+00:01:59.540 --> 00:02:00.400
+Nós já vimos isso.
+
+32
+00:02:01.000 --> 00:02:08.000
+Então, isso aqui pode ser ruim porque a gente tem um emaranhado de filas,
+
+33
+00:02:08.000 --> 00:02:10.000
+aí tem que ficar fazendo os binds com ela,
+
+34
+00:02:10.000 --> 00:02:14.000
+e aqui a gente está olhando um cenário que tem apenas três filas,
+
+35
+00:02:14.000 --> 00:02:21.000
+mas nós vamos ter cenários que vão ter dezenas ou centenas de filas interessadas naquela mensagem,
+
+36
+00:02:21.000 --> 00:02:24.000
+então pode ficar difícil de manter isso.
+
+37
+00:02:24.000 --> 00:02:28.020
+Aí que entra a Exchange Fanout.
+
+38
+00:02:28.400 --> 00:02:31.920
+Inclusive nós já vimos ela aqui quando, se eu não me engano, a primeira
+
+39
+00:02:31.920 --> 00:02:36.000
+publicação que nós fizemos, nós trabalhamos
+
+40
+00:02:36.000 --> 00:02:40.500
+com esse modelo. Então vamos supor que a gente tem aqui o AMQ
+
+41
+00:02:40.500 --> 00:02:59.840
+Fanout, aí nós vamos fazer a ligação do produtor aqui com a fanout e os bindings com cada fila.
+
+42
+00:03:01.960 --> 00:03:07.280
+Vamos fazer um binder aqui, aqui e aqui.
+
+43
+00:03:08.140 --> 00:03:09.160
+Vamos pegar esse primeiro.
+
+44
+00:03:09.280 --> 00:03:12.120
+Eu preciso de alguma coisa na routing key?
+
+45
+00:03:12.340 --> 00:03:14.280
+Não, em nenhuma, tá?
+
+46
+00:03:14.860 --> 00:03:18.440
+Porque quando eu publicar nessa exchange,
+
+47
+00:03:18.620 --> 00:03:20.640
+todo mundo que está ligado com ela não interessa,
+
+48
+00:03:20.920 --> 00:03:22.340
+você não coloca a routing key.
+
+49
+00:03:23.040 --> 00:03:24.640
+Todo mundo vai receber a mensagem.
+
+50
+00:03:24.800 --> 00:03:25.180
+Então, vamos supor que eu tenha aqui os dados da ordem de pagamento, Não interessa, você não coloca a routing key. Todo mundo vai receber a mensagem.
+
+51
+00:03:29.880 --> 00:03:30.000
+Então, vamos supor que eu tenha aqui os dados da ordem de pagamento,
+
+52
+00:03:32.340 --> 00:03:34.180
+não precisa de routing key, vou colocar de um em um segundo.
+
+53
+00:03:38.060 --> 00:03:38.260
+Está vendo que todo mundo vai receber e vai consumindo as informações.
+
+54
+00:03:38.840 --> 00:03:51.000
+Assim funciona. Então, se eu adicionar novas filas, basta que seja feito o bind e não é necessário mudar nada em producer, fazer nenhum apanhado com nenhuma outra...
+
+55
+00:03:51.000 --> 00:04:00.000
+porque o binding pode ser desfeito e refeito a qualquer momento, ao contrário das exchanges e filas, que são imutáveis.
+
+56
+00:04:00.000 --> 00:04:06.680
+Então, isso aqui torna muito mais simples a comunicação com as aplicações interessadas na mensagem.
+
+57
+00:04:07.180 --> 00:04:09.220
+Agora vamos ver o exemplo via código.
+
+58
+00:04:10.060 --> 00:04:15.940
+Nós vamos usar esse 09-Fanout-Exchange para poder simular esse exemplo da Fanout.
+
+59
+00:04:16.120 --> 00:04:20.120
+Então, é aquele mesmo cenário que nós estávamos utilizando ali no WebChemQ,
+
+60
+00:04:20.680 --> 00:04:23.540
+na verdade, Simulator, no Exchange.
+
+61
+00:04:24.380 --> 00:04:29.440
+Nós vamos simular a criação de um pedido, acabei de fazer uma venda.
+
+62
+00:04:30.160 --> 00:04:34.960
+Então vamos imaginar que teria na aplicação algum serviço ou algo assim,
+
+63
+00:04:35.420 --> 00:04:38.860
+que faria a criação da order e a publicação.
+
+64
+00:04:38.860 --> 00:04:42.840
+Coloquei o método exatamente com esse nome apenas para uma questão didática,
+
+65
+00:04:42.980 --> 00:04:49.680
+mas poderia ser apenas o CreateOrder, ou createApenas, se você estivesse dentro de uma classe
+
+66
+00:04:49.680 --> 00:04:58.940
+orderService, ou algo assim. Receberíamos os dados da order, criaríamos ela, e tem banco de dados, outras coisas que podem acontecer,
+
+67
+00:04:59.560 --> 00:05:08.280
+depois que garantimos que ela está no banco de dados, aí sim vem a publicação, que está sendo feita aqui com o await.
+
+68
+00:05:08.440 --> 00:05:12.820
+Então, esse método aqui de cima é o que publica recebendo a order.
+
+69
+00:05:13.740 --> 00:05:16.460
+Criamos a conexão e o canal, o AppChameQueue.
+
+70
+00:05:17.120 --> 00:05:20.380
+É feita a acessão com o Exchange, eu vou utilizar a padrão,
+
+71
+00:05:20.880 --> 00:05:23.920
+mas nós já vimos que se não existir, ele acaba criando,
+
+72
+00:05:23.920 --> 00:05:27.820
+e se caso existir divergente com o que está sendo passado
+
+73
+00:05:27.820 --> 00:05:31.860
+aqui também vai dar erro. Então mesmo que é uma exchange padrão
+
+74
+00:05:31.860 --> 00:05:36.000
+sempre é importante fazer a acerção. Aí depois nós vamos
+
+75
+00:05:36.000 --> 00:05:39.240
+publicar nessa exchange, não tem routing key nenhuma
+
+76
+00:05:39.240 --> 00:05:42.780
+e como é um objeto JavaScript que está sendo passado
+
+77
+00:05:42.780 --> 00:05:46.180
+é importante fazer um JSONStringWiFi.
+
+78
+00:05:46.380 --> 00:05:50.340
+Aí, order publicada, depois a conexão vai ser fechada.
+
+79
+00:05:50.460 --> 00:05:52.460
+Seria assim que a gente acabaria fazendo.
+
+80
+00:05:52.460 --> 00:05:55.160
+Então, aqui embaixo, estou fazendo a chamada
+
+81
+00:05:55.160 --> 00:05:58.920
+de como que isso aconteceria,
+
+82
+00:05:59.260 --> 00:06:03.440
+seria chamada para um controller da aplicação ou algo assim.
+
+83
+00:06:04.560 --> 00:06:04.820
+Ok.
+
+84
+00:06:08.120 --> 00:06:12.000
+Aí tem os consumidores que que a princípio eu não quero fazer o WEC nenhum, só para
+
+85
+00:06:12.000 --> 00:06:15.400
+que a gente possa ver as mensagens nas
+
+86
+00:06:15.400 --> 00:06:19.680
+filas. Então tem a fila de e-mail, a fila de pagamento
+
+87
+00:06:19.680 --> 00:06:23.920
+e a fila de estoque. Todas com, eu comentei aqui o
+
+88
+00:06:23.920 --> 00:06:25.380
+WEC, depois eu vou descomentar.
+
+89
+00:06:25.900 --> 00:06:29.860
+Porque aí quando nós publicarmos a mensagem,
+
+90
+00:06:30.040 --> 00:06:31.140
+ela vai estar lá na fila.
+
+91
+00:06:31.220 --> 00:06:34.920
+É importante ver a mensagem aqui na aula do que consumi-la.
+
+92
+00:06:36.340 --> 00:06:40.820
+Outro detalhe também que precisa ser acrescentado,
+
+93
+00:06:40.900 --> 00:06:42.140
+isso por causa do JavaScript,
+
+94
+00:06:42.140 --> 00:06:45.820
+é esse trecho que nós estávamos utilizando na última aula,
+
+95
+00:06:46.360 --> 00:06:53.120
+apenas o await connection close não vai ser suficiente, porque quando o publish roda,
+
+96
+00:06:53.980 --> 00:07:00.640
+ele vai rodar aqui tão rápido que ele pode fechar a conexão antes da mensagem de fato chegar ali no RabbitMQ.
+
+97
+00:07:04.000 --> 00:07:07.600
+Web Team Queue. Então, esse set timeout com esses 500 milissegundos atrasa um pouquinho o fechamento e também
+
+98
+00:07:07.600 --> 00:07:11.420
+o exit é importante aqui só para poder fechar o processo.
+
+99
+00:07:11.600 --> 00:07:16.440
+Então, não se esqueça, se você estiver fazendo os exemplos, de acrescentar
+
+100
+00:07:16.440 --> 00:07:20.100
+algo desse tipo aqui para não ter surpresas.
+
+101
+00:07:20.220 --> 00:07:23.800
+Então, a gente vai fazer o seguinte. Primeira coisa,
+
+102
+00:07:23.960 --> 00:07:41.540
+eu vou rodar cada consumidor, então e-mail consumer, depois payment consumer e depois stock consumer.
+
+103
+00:07:41.580 --> 00:07:43.540
+stock consuma.
+
+104
+00:07:47.140 --> 00:07:49.520
+Então, ele vai criar todas essas filas aqui.
+
+105
+00:07:54.560 --> 00:07:56.720
+E nós teremos o bind default e o amq-fanout.
+
+106
+00:07:59.440 --> 00:08:00.500
+Vamos confirmar se todas têm.
+
+107
+00:08:00.900 --> 00:08:04.060
+Ótimo.
+
+108
+00:08:13.380 --> 00:08:13.900
+Então, agora, com isso aqui feito, nós vamos fazer a publicação da mensagem.
+
+109
+00:08:24.020 --> 00:08:24.160
+Então, order producer, aí ele vai publicar lá o pedido e nós teremos aqui uma mensagem.
+
+110
+00:08:27.900 --> 00:08:31.180
+E aqui é o comportamento interessante com esse anécdota, a gente fala que a mensagem está no limbo ali, porque não sabe se ela vai ser consumida,
+
+111
+00:08:32.020 --> 00:08:35.840
+ou melhor, consumida ela até está sendo
+
+112
+00:08:35.840 --> 00:08:39.960
+meio que consumida, mas ela ainda está naquela situação que a gente não sabe se ela vai
+
+113
+00:08:39.960 --> 00:08:43.800
+ser de fato totalmente processada ou não. E como
+
+114
+00:08:43.800 --> 00:08:48.060
+o ECH manual, ela está presa lá com os consumidores, mas o ponto
+
+115
+00:08:48.060 --> 00:08:51.740
+é que isso foi devidamente publicado.
+
+116
+00:08:51.980 --> 00:08:55.260
+Então, replicou para todas essas filas.
+
+117
+00:08:56.100 --> 00:08:59.940
+Aí eu posso, quando eu
+
+118
+00:08:59.940 --> 00:09:03.020
+voltar o AQ, ele vai reiniciar
+
+119
+00:09:03.020 --> 00:09:06.800
+cada consumidor,
+
+120
+00:09:10.920 --> 00:09:11.820
+e aí a mensagem vai ser lida novamente.
+
+121
+00:09:17.880 --> 00:09:19.360
+Aí nós vamos ver que a mensagem foi recebida,
+
+122
+00:09:23.040 --> 00:09:28.020
+aqui também foi recebida, e aqui também foi recebida. Então o status agora das nossas filas é zero. Se eu receber tudo no console
+
+123
+00:09:28.020 --> 00:09:30.940
+ali, foi tudo consumido. Então o fanout tem essa
+
+124
+00:09:30.940 --> 00:09:35.820
+flexibilidade. Quando você vê que tem muitas filas ali que vão receber
+
+125
+00:09:35.820 --> 00:09:39.960
+aquela mensagem, depois a gente vai conversar sobre
+
+126
+00:09:39.960 --> 00:09:43.920
+uma outra exchange que é o topic, que talvez ela possa servir
+
+127
+00:09:43.920 --> 00:09:48.420
+melhor em casos que eu possa ter uma variação do evento.
+
+128
+00:09:48.860 --> 00:09:52.440
+Mas se você tem ali uma mensagem específica, ela vai para um monte de filas,
+
+129
+00:09:52.440 --> 00:09:56.320
+não tem que ter um roteamento específico, pode usar a fanout
+
+130
+00:09:56.320 --> 00:09:57.840
+que vai ser mais fácil que a direct.
+

@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:30.020
+Bom, pessoal, agora eu vou mostrar para vocês o código que eu desenvolvi. E esse código aqui compõe o nosso monolito, a nossa aplicação monolítica, a qual nós iremos decompor aí no decorrer do curso. Bom, sempre que eu trabalho com um projeto de Web API, uma aplicação web, e eu estou utilizando conceitos de DDD e de Clean Architecture, eu gosto de criar, no mínimo, quatro projetos, tá? Eu estou aqui numa solução em .NET, que eu chamei de FC4, né, Full Cycle 4.Hotel Reservation.
+
+2
+00:00:30.020 --> 00:00:53.740
+E eu tenho aqui na pasta source, então, esses quatro projetos, esses quatro packages, onde nós temos aqui domain, que seria o centro, o core da nossa aplicação. Nós temos aquele círculo ao centro do Clean Architecture, que é esse package de domain. Depois, um pouco acima, o círculo mais exterior, nós temos aqui application, que está logo acima do domain.
+
+3
+00:00:53.740 --> 00:01:09.980
+Nós temos depois a parte de interface adapters, que são esses dois projetos. O projeto de infraestrutura, nesse caso eu tenho os meus repositórios, porém tudo que é relacionado à infraestrutura eu colocaria num projeto de infraestrutura, não necessariamente nesse projeto.
+
+4
+00:01:09.980 --> 00:01:38.060
+Eu poderia criar outros projetos também de infraestrutura, porém com um sufixo adicional, onde eu poderia colocar, por exemplo, mensageria, events, alguma coisa do tipo. E eu tenho aqui o Web API, que é onde estão os meus endpoints ou controllers. Nesse caso eu não estou trabalhando com controllers, mas a ideia é semelhante. Eu tenho aqui o mapeamento de todos os endpoints que nós teremos na nossa aplicação. Esses endpoints aqui, eles simplesmente recebem as requisições
+
+5
+00:01:38.060 --> 00:01:50.900
+e eles delegam o processamento dessa requisição para a camada de aplicação, transformando esse request num formato que a camada de aplicação entenda e espera receber.
+
+6
+00:01:51.150 --> 00:02:11.910
+Beleza, então esses aqui são os nossos quatro projetos, agora vamos dar uma olhada aqui em Domain. Primeiro eu tenho a pasta Common, onde eu tenho algumas classes abstratas que eu sempre utilizo também nesses projetos, quando eu estou trabalhando com o DDD. Poderia colocar isso num package compartilhado, onde eu poderia simplesmente referenciar aqui nesse projeto, porém eu deixei ele aqui de forma explícita.
+
+7
+00:02:12.310 --> 00:02:33.800
+Nós temos aqui primeiro uma classe abstrata que representa uma entidade. Então todas as entidades que nós iremos modelar aqui no nosso projeto vão herdar dessa classe entidade. E nós temos aqui simplesmente um ID. Por convenção eu coloquei aqui que o tipo seria um GUID, melhor dizendo, um guide.
+
+8
+00:02:33.800 --> 00:03:02.470
+E nós iremos sempre que nós criarmos uma nova instância de uma determinada entidade, nós criamos aqui um novo ID para essa entidade. É claro que esse tipo aqui poderia ser um tipo genérico, onde nós teríamos mais flexibilidade para criar os IDs das entidades, porém, como no nosso exemplo eu vou utilizar sempre o mesmo tipo para a propriedade identificadora, eu já coloquei aqui o tipo Guide, né, ou Guide, cada pessoa fala de um jeito diferente.
+
+9
+00:03:02.470 --> 00:03:32.320
+E aqui observe que essa propriedade é read-only, e isso é indicado pelo get. Se eu quisesse permitir que essa propriedade fosse setada, eu colocaria aqui um set, dessa forma qualquer pessoa poderia setar essa propriedade para qualquer instância. Se eu quisesse permitir que essa propriedade fosse alterada, porém somente dentro da própria instância, eu colocaria aqui private set. Dessa forma, somente
+
+10
+00:03:32.320 --> 00:03:41.720
+Essa classe aqui, a classe abstrata, é a que teria permissão para setar este valor fora do construtor. Mas eu poderia também colocar aqui protect.
+
+11
+00:03:41.970 --> 00:04:10.150
+protected. Dessa forma, qualquer classe que estendesse entity poderia atualizar o valor de id. Porém, essa não é a nossa intenção. O id é imutável. Uma vez que nós atribuímos um valor para o id de uma entidade, nós não iremos alterar esse valor. E é por isso que eu coloco aqui somente com o get. Ou seja, nós podemos somente ler. E a atribuição vai acontecer somente aqui dentro do construtor. E é isso que eu faço. Então, eu permito aqui
+
+12
+00:04:10.150 --> 00:04:30.820
+que o meu construtor receba um ID, onde nós validamos somente se esse ID aqui não é um valor default, não é o valor de vazio que é gerado aqui quando nós utilizamos o guide.empty. Beleza? Então essa daqui é a única validação. Agora nós temos aqui aggregate root,
+
+13
+00:04:30.820 --> 00:04:46.870
+Toda a raiz de agregação é uma entidade, por isso eu estou estendendo aqui de entity. Nós recebemos aqui também um id nesse construtor e eu passo aqui para base id. Observe que eu tenho aqui um construtor que ele não possui argumentos. A mesma coisa acontece com entity.
+
+14
+00:04:47.040 --> 00:05:15.000
+Isso daqui é necessário porque eu estou trabalhando com uma ferramenta de ORM na camada de infraestrutura e eu preciso de ter aqui um construtor que seja sem parâmetros para que essa ferramenta de ORM consiga criar as instâncias, tá? Isso daqui é um problema, geralmente as pessoas não gostam de trabalhar com isso, de ter que alterar suas entidades por uma questão de infraestrutura, porém eu acho que simplesmente esse fato de colocar um construtor
+
+15
+00:05:15.000 --> 00:05:37.570
+sem parâmetros e que não seja público, protected, aqui nesse caso, eu acho aceitável, tá? Nesse caso, eu não vejo muitos problemas, eu prefiro aceitar essa alteração aqui nas minhas entidades, mas em troca disso ter os benefícios de utilizar uma ferramenta de ORM, beleza? Então é por isso que eu tenho esses construtores aqui sem parâmetros.
+
+16
+00:05:37.570 --> 00:06:00.750
+E aqui no meu Aggregate Root, observe que eu tenho uma lista de eventos, porque, afinal de contas, eu posso emitir eventos. As minhas raízes de agregação, os meus agregados podem emitir eventos. É por isso que eu tenho aqui esses eventos. E eu exponho essa lista de eventos aqui como sendo uma read-only collection. Então, quem está de fora consegue acessar essa lista de eventos, porém numa collection que é read-only.
+
+17
+00:06:00.750 --> 00:06:22.590
+Ninguém pode adicionar ou remover elementos dessa collection, certo? Essa sintaxe aqui é uma sintaxe para uma propriedade calculada. Toda vez que alguém acessar essa propriedade, ler essa propriedade, uma nova instância de region collection será criada e ela é criada com os eventos que nós temos aqui nesse hash set privado.
+
+18
+00:06:22.590 --> 00:06:44.760
+Bom, nós temos aqui alguns métodos auxiliares. Nós temos um método para emitir um evento. Então, sempre que o nosso domínio precisar emitir um evento, ele vai chamar o RaiseEvent, que simplesmente adiciona esse evento aqui dentro. E depois, no momento em que nós terminarmos de manipular este evento, nós fizermos o despatch dos eventos e manipularmos esses eventos, nós podemos, então, remover
+
+19
+00:06:44.760 --> 00:07:07.260
+um determinado evento. Então, para cada evento que nós manipulamos, nós vamos lá e removemos. Poderíamos ter aqui um método para remover todos os eventos de uma vez, mas eu preferi deixar dessa forma aqui. Beleza, essas aqui são as classes comuns que eu utilizo em todos os projetos, independente de qual projeto seja, desde que esteja utilizando o DDD, evidentemente. Então, não tem nenhum segredo aqui dentro.
+
+20
+00:07:07.260 --> 00:07:34.980
+Agora nós vamos até as nossas entidades. Começando aqui primeiro com a entidade Hotel. A entidade Hotel é bem simples. Nós temos aqui um name e um address, somente essas duas propriedades. Observe que elas são... O get delas é público, ou seja, qualquer um pode ler, porém ninguém pode alterar esses valores a não ser a própria classe. Nós temos aqui também um construtor público que permite nós restaurarmos
+
+21
+00:07:35.200 --> 00:07:58.780
+uma instância de hotel, restaurarmos um hotel que já foi criado anteriormente e que nós, porventura, persistimos e nós, então, queremos aqui criar um novo hotel que já existia anteriormente. Nós utilizamos, então, esse public hotel aqui, esse construtor público. E nós temos o create. A diferença desse create aqui para esse hotel é que nesse create nós temos, de fato, a intenção
+
+22
+00:07:58.780 --> 00:08:28.690
+de negócio de criar uma nova instância de um hotel. Nós não tínhamos um hotel antes e agora nós precisamos adicionar ao nosso sistema um novo hotel. E é por isso que nós passamos somente o nome e o endereço e nesse momento nós criamos aqui um novo ID para o nosso hotel. Enquanto isso, esse construtor aqui serve para nós restaurarmos um hotel que já foi criado anteriormente, certo? Então, essa daqui é a diferença. Nós vamos utilizar esse mesmo padrão
+
+23
+00:08:28.690 --> 00:08:57.650
+para todas as nossas entidades, as nossas raízes de agregação. Agora, nós temos aqui a entidade RoomType, que representa o tipo de um quarto, que é também uma raiz de agregação, portanto, é uma entidade, portanto, possui também um ID. Além do ID, nós temos somente a descrição, que é read-only, ou seja, nós não permitimos a alteração da descrição, uma vez que o tipo do quarto tenha sido criado. Nós temos aqui um construtor privado. Nós tínhamos também ali no hotel, porém, acabou que eu não mostrei para vocês.
+
+24
+00:08:57.650 --> 00:09:14.020
+Então, se nós observarmos aqui, nós temos esse construtor privado sem parâmetros, que é para o nosso ORM, né, que eu já expliquei para vocês aqui quando eu falei sobre a classe Entidade e Aggregate Root. Então, todas as nossas entidades terão esse construtor privado aqui.
+
+25
+00:09:14.020 --> 00:09:39.760
+Nós temos também um construtor público num title, onde nós recebemos o ID e a description. Observe que nós chamamos base, tá? Nós chamamos também ali para a classe de hotel, passando o ID. Esse base, ele simplesmente chama o construtor da classe base, no caso, agregateRoot, e agregateRoot também chama o construtor da classe base, que é a entidade onde, de fato, nós temos aqui o ID sendo setado.
+
+26
+00:09:40.460 --> 00:10:05.710
+Nós vamos ter aqui um create, onde nós recebemos somente o description e criamos um novo ID para esse novo run type. Observe que até agora as nossas entidades, elas basicamente são entidades anêmicas, porque a ideia aqui não é nós focarmos em lógica de negócio, em regras de negócio, em falarmos sobre DDD de fato, mas é simplesmente nós termos uma aplicação de exemplo para a decomposição em microserviços.
+
+27
+00:10:05.710 --> 00:10:34.550
+Nós teremos agora a classe Room, onde nós referenciamos aqui o Hotel ID, Room Type ID. Temos o andar, onde esse quarto está, o número e a flag, se é disponível ou não. Todas essas propriedades aqui, elas podem ser alteradas, porém o nosso set aqui, ele é privado. Talvez nós poderíamos deixar como read-only somente, muitas dessas propriedades, porém acabou que eu coloquei como private set, mas nós poderíamos remover esse...
+
+28
+00:10:34.550 --> 00:10:50.530
+Esse private set, certo? Observe que nós estamos referenciando outros agregados, outras raízes de agregação utilizando somente a propriedade identificadora. Nós não estamos criando uma referência, né? Nós poderíamos pensar em colocar aqui, por exemplo,
+
+29
+00:10:50.530 --> 00:11:16.890
+Hotel, dessa forma. Porém, essa daqui não é uma boa prática quando nós pensamos em DDD. Principalmente quando nós pensamos no fato de que quando nós lemos, quando nós restauramos um agregado do banco de dados ou da camada de infraestrutura lá do nosso repositório, nós precisamos sempre carregar todo aquele agregado. Então, se nós colocamos uma referência dessa forma para um outro agregado,
+
+30
+00:11:17.020 --> 00:11:45.020
+nós ou deixaríamos esse public hotel aqui como sendo nulo, o que poderia causar erros, causar problemas. Então, não faz muito sentido, tá? Ou poderíamos pensar em colocar esse hotel como sendo parte do mesmo agregado, porém, nós precisamos também evitar agregados muito grandes pelo mesmo motivo, pelo fato de que nós precisamos sempre restaurar todo o agregado da nossa camada de infraestrutura. Então, como uma boa prática, nós sempre fazemos essa...
+
+31
+00:11:45.020 --> 00:12:00.830
+sempre referenciamos diferentes agregados utilizando o ID da raiz de agregação. Beleza? Então, se você quiser saber mais sobre isso, dê uma conferida no nosso curso de DDD e também dê uma conferida no livro do Von Vernon.
+
+32
+00:12:00.910 --> 00:12:20.120
+Beleza. Temos aqui agora o nosso private room, temos o construtor público também recebendo todas as propriedades e estamos validando. Observe que essa validação aqui, ela acontece utilizando esse guard. Esse guard, ele vem, na verdade, de uma lib
+
+33
+00:12:20.120 --> 00:12:45.260
+que é a lib ardalis guard clauses, tá? É simplesmente para essas validações simples, para nós não termos que encher o nosso código de ifs e elses. E essas validações aqui, quando elas não são atendidas, elas lançam uma exceção. Você pode se questionar quanto a isso, porque às vezes não é muito legal essas validações. Não necessariamente elas são exceções, porque na verdade esse é um comportamento até esperado, é esperado que a gente em algum momento
+
+34
+00:12:45.260 --> 00:13:12.770
+Receba algum valor aqui inválido, num formato incorreto. Porém, nesse caso, eu estou simplificando, tá? Mas muita gente prefere trabalhar, por exemplo, com padrão de notification. Ao invés de lançar exceções, coleta todas essas falhas de validação e depois verifica na camada de aplicação se a entidade está válida ou não. Porém, eu estou simplificando aqui e eu valido quando acontece alguma exceção. Ou quando acontece algum erro na validação, uma exceção é lançada.
+
+35
+00:13:12.770 --> 00:13:35.600
+Observe que eu estou validando aqui contra o valor default, estou validando também contra o valor negativo ou zero e assim por diante. Não vou passar aqui linha por linha, porque são validações simples e você pode conferir depois. E temos também um método para criar uma nova instância de quarto, de ROM. Beleza? Vamos agora dar uma olhada aqui em ROM Type Inventory.
+
+36
+00:13:35.840 --> 00:13:51.950
+E essa classe aqui já é um pouco mais complexa, porque aqui nós estamos falando sobre a disponibilidade de um determinado tipo de quarto em um hotel. É por isso que nós temos aqui o ID do tipo do quarto, o ID do hotel e a data. Então essa disponibilidade é por dias, por diárias.
+
+37
+00:13:51.950 --> 00:14:17.550
+Nós temos aqui o total, então a quantidade de quartos que nós temos daquele tipo específico naquele hotel naquela data. E aqui é o total que já foi reservado. Com essas duas informações nós conseguimos calcular o total disponível. E é por isso que um pouquinho mais abaixo aqui eu tenho essa propriedade calculada que me diz a quantidade de quartos disponíveis daquele tipo. Basta eu subtrair aqui total reserved de total inventory.
+
+38
+00:14:17.550 --> 00:14:39.940
+Nós temos os nossos construtores aqui, temos também o método de create. Observe que eu crio somente com o ID do hotel, do tipo do quarto, a data e o total de quartos, né? E aqui eu crio um novo ID e o total reserved no momento da criação é zero. Nós temos aqui um método que verifica se nós podemos reservar.
+
+39
+00:14:39.940 --> 00:15:05.860
+esse tipo de quarto para essa quantidade específica. E eu tenho aqui um método que faz a reserva dos quartos para essa quantidade. Então, eu verifico primeiro aqui se esse valor não é negativo ou zero. Não faz sentido eu reservar zero quarto ou então menos dois quartos. E aqui eu verifico se eu posso reservar ou não. Se eu não puder reservar, se não tiver quantidade suficiente, eu lanço uma exceção.
+
+40
+00:15:05.860 --> 00:15:22.010
+E eu também aqui depois, caso eu possa reservar, eu atualizo a quantidade total de quartos reservados. Eu também libero quartos, né. Então no momento em que uma reserva é cancelada, eu preciso de liberar esses quartos. É por isso que eu tenho esse método que recebe essa quantidade.
+
+41
+00:15:22.010 --> 00:15:36.910
+Eu verifico aqui se essa quantidade é maior do que o total reservado. Não faz sentido liberar mais quartos do que estão reservados. Então, é por isso que eu passo essa validação. E depois, caso eu passe por essa validação, eu atualizo o valor total reserved.
+
+42
+00:15:38.920 --> 00:15:59.560
+Nós temos aqui agora o Room Type Rate, que indica o valor, o preço, né, para a diária de um quarto de um tipo específico. Então, eu tenho aqui o ID do hotel, o tipo do quarto, a data específica e o valor. Então, eu posso ter um valor diferente para cada dia, mesmo que seja para o mesmo hotel, para o mesmo tipo de quarto.
+
+43
+00:15:59.560 --> 00:16:17.670
+Nós temos os construtores, sem nenhum segredo, e nós temos aqui também o método de Create. Bom, nós temos ainda duas entidades, que são aqui Payment e Reservation. Aqui em Payment nós temos o registro de um pagamento específico, onde nós teremos o ID desse pagamento, vindo aqui do Aggregate Root,
+
+44
+00:16:17.670 --> 00:16:43.810
+Temos Reservation ID, temos o valor total desse pagamento, o status do pagamento, que pode ser Pending Processing, Completed, Failed ou Refunded. Teremos a data de processamento e o ID da transação, que é um valor string qualquer. Nós temos os nossos construtores e nós temos aqui o método create. Observe que nesse caso nós recebemos somente o ID da reserva e o valor total do...
+
+45
+00:16:43.910 --> 00:17:08.020
+do pagamento, o valor total da reserva. Aqui nós criamos um novo ID. Nós sempre criamos um pagamento com status de pending e a data de criação será sempre o tcnow. E nós não temos ainda um ID de transação. Nós temos aqui um método auxiliar. Daqui a pouco nós vamos entender o que ele faz. Nós temos aqui agora métodos de workflow que movem o status do nosso pagamento. Começando aqui com
+
+46
+00:17:08.020 --> 00:17:29.450
+Mark as Processing, onde nós recebemos o ID da transação. Então, no momento em que nós começamos a processar o nosso pagamento, nós geraremos um ID para essa transação, iremos setar aqui o valor de Transaction ID, iremos alterar o status, alterar a data de processamento e iremos também aqui enviar o Payment Status Change.
+
+47
+00:17:29.450 --> 00:17:53.050
+Então, esse método aqui é o método auxiliar que eu citei para vocês, onde nós somente emitimos o evento, nós chamamos aqui o RaiseEvent da classe AggregateRoot, criamos uma nova instância de PaymentStatusChangedEvent, passando somente o ID do pagamento, o ID da reserva e o status. Bom, e por que nós precisamos emitir esse evento? Sempre que nós temos algo que acontece no nosso domínio,
+
+48
+00:17:53.600 --> 00:18:14.930
+e gera um efeito colateral em um outro agregado, em uma outra raiz de agregação, ou algo que nós precisamos saber, nós precisamos emitir esse evento para que a gente desacople. Então, ao invés de nós fazermos de fato aqui uma comunicação direta com um outro agregado, nós simplesmente emitimos esse evento, e esse evento será...
+
+49
+00:18:14.930 --> 00:18:35.570
+trabalhado, será manipulado por um ou mais event handlers lá na nossa camada de aplicação, tá? É por isso que nós emitimos este evento, porque nós já sabemos que quando o status de um pagamento se altera, nós precisamos também verificar se nós vamos alterar ou não o status da reserva associada a esse pagamento, certo?
+
+50
+00:18:35.570 --> 00:18:51.480
+Então nós fazemos isso aqui quando nós marcamos como Processing, nós também fazemos isso quando nós marcamos como Completed. Observe que eu tenho sempre uma validação específica aqui para verificar se aquele status atual ele permite nós alterarmos para um novo status, se não...
+
+51
+00:18:51.480 --> 00:19:16.480
+eu lanço uma exceção, se permite eu faço a alteração e emito o evento. A mesma coisa para failed, também para refund. Então não tem nenhum segredo aqui também, mas observe que essa entidade aqui já tem um pouco mais de regras de negócio. Agora nós iremos dar uma olhada em reservation, a nossa última entidade. Nós temos aqui primeiro o ID do hotel,
+
+52
+00:19:16.930 --> 00:19:39.340
+O ID do tipo do quarto, o período em que nós estaremos, é o período da reserva. Nós temos aqui o status da reserva, que pode ser Pending, Paid, Cancelled, Rejected ou Refunded. Nós teremos aqui o ID do hóspede, a quantidade de quartos dessa reserva, o valor total que ficou a reserva e nós temos aqui também a data de criação.
+
+53
+00:19:39.340 --> 00:20:00.420
+Temos os nossos construtores, também sem nenhum segredo, com validações aqui básicas. E para nós criarmos a nossa reserva, nós passamos todas essas informações. Observe que nós não passamos somente o ID, porque nós vamos gerar um novo ID. Nós não passamos status, porque o status ele começa sempre como sendo pendente. E a data também da reserva será como sendo
+
+54
+00:20:00.420 --> 00:20:28.480
+o decenal, será a data atual. Porém, aqui nós temos uma diferença. Quando nós criamos uma nova reserva, nós emitimos aqui o evento de reservation created, passando o ID e o valor total. Novamente, nós estamos interessados neste evento, porque nós precisamos criar um novo registro de pagamento quando uma reserva é criada. Então, é um lugar aqui bem apropriado para nós colocarmos este evento, para nós emitirmos o evento de reservation created.
+
+55
+00:20:29.210 --> 00:20:47.580
+E nós vamos ter também aqui os métodos para alterar o status da nossa reserva, assim como nós tivemos para o pagamento. Observe que eu tenho o Raise Event aqui quando eu cancelo a minha reserva, quando eu rejeito a reserva, quando eu marco como pago. Nesse caso eu não preciso de emitir o evento porque
+
+56
+00:20:47.580 --> 00:21:04.170
+Esta alteração de status não me interessa. E a mesma coisa para o refund, tá? Mas poderia interessar, eu poderia emitir este evento e depois simplesmente ignorar este evento lá na camada de aplicação. Mas eu resolvi simplificar. Beleza, falamos então sobre todas as nossas entidades.
+
+57
+00:21:04.170 --> 00:21:31.420
+Eu não sei se nós falamos sobre Gash, tá? Deixa eu repassar aqui Gash, porque eu acredito que nós não falamos. Acabou que eu passei aqui por essa classe e não me atentei. Mas nós vamos ter aqui o primeiro nome, o último nome e o e-mail. Teremos os construtores, teremos o método de criação e teremos também uma propriedade calculada que simplesmente concatena o primeiro nome com o último nome e a propriedade full name, ou seja, nome completo.
+
+58
+00:21:31.420 --> 00:21:57.750
+Beleza. Então, falamos aqui sobre todas as entidades e agora temos também os value objects. Temos aqui o value object address, que possui simplesmente a rua, a cidade, o estado, o país e o zip code, que seria o nosso CEP, né? Aqui, entenda essa sintaxe aqui como sendo um construtor. Você pode entender como sendo um construtor, tá? É um record, é um tipo um pouco específico, um pouco diferente de classe.
+
+59
+00:21:57.750 --> 00:22:06.730
+Mas como eu preciso de algumas validações adicionais, eu declaro explicitamente essas propriedades aqui e faço essas validações.
+
+60
+00:22:06.900 --> 00:22:35.720
+Eu tenho aqui date range. Nesse caso, eu não tenho aquele construtor daquela forma. Eu tenho um construtor explícito, até porque eu tenho um if adicional aqui. Bom, nesse caso, nós temos a data inicial e a data final. É o intervalo de datas, né? E aqui eu simplesmente verifico se a data de início não é posterior à data final. Não faria sentido. Caso isso aconteça, eu lanço uma exceção. E eu tenho também uma propriedade calculada que indica a quantidade de noites que nós teremos aqui nesse date range.
+
+61
+00:22:35.720 --> 00:23:00.690
+E eu tenho também um método que ele vai calcular, que ele vai retornar, na verdade, um enumerable, entenda isso como sendo uma collection. Então, uma collection de datas, ele vai retornar todas as datas nesse período específico. Isso aqui vai ser interessante para nós. Bom, nós temos aqui e-mail, que tem somente o valor, e nós fazemos a validação aqui se o e-mail está naquele formato que nós esperamos.
+
+62
+00:23:00.690 --> 00:23:21.750
+Nós temos por fim Money, que possui o valor e a moeda. Nós podemos trabalhar com diferentes moedas aqui na nossa aplicação. Estes aqui então são os nossos Value Objects. É muita coisa, por isso estou passando por alto, depois eu recomendo que você dê uma olhada com mais detalhes em cada, ou com mais atenção em cada uma dessas classes.
+
+63
+00:23:21.750 --> 00:23:47.320
+entenda de fato o que a aplicação está fazendo. Eu procurei deixar a aplicação da forma mais simples possível, até para que você que não trabalha com C Sharp, que não tenha familiaridade com essa linguagem, consiga entender. E é por isso que eu estou também passando por essas classes, para que você tenha noção, aprenda assim de forma mais superficial a sintaxe e depois consiga entender o código. Certo? Bom, nós temos também os repositórios,
+
+64
+00:23:48.520 --> 00:24:16.290
+e são simplesmente interfaces, então não tem nenhum segredo aqui nesses repositórios. Nós temos simplesmente os métodos de fato que nós iremos utilizar, como o getById e o createGest. Nós temos alguns repositórios com alguns métodos adicionais, como aqui em PaymentRepository nós temos o updateAsync para atualizar o pagamento. Enfim, dê uma olhada aqui também nos repositórios, mas são interfaces somente com esses métodos de manipulação do nosso repositório.
+
+65
+00:24:17.190 --> 00:24:35.400
+Events eu acho que eu já passei por todos, né? Eu acho que eu mostrei somente Payment Status, na verdade. Então, aqui em Reservation Cancelled, nós temos o ID da reserva, o ID do hotel, o ID do tipo do quarto e o período e a quantidade de quartos. Todos esses eventos, eles herdam de Domain Event.
+
+66
+00:24:35.400 --> 00:25:01.810
+E Domain Event é aquela classe abstrata que herda de INotification, tá? Esse INotification aqui faz parte do pack de Mediator. Então, se nós darmos uma olhada aqui de novo nas dependências do nosso projeto, além do Ardalis Guard Clauses, nós temos o Mediator. Como o nome sugere, ele implementa o padrão Mediator. Então, quando nós vamos, por exemplo, fazer o despatch dos eventos, né, fazer a publicação dos eventos,
+
+67
+00:25:02.080 --> 00:25:21.330
+eu não preciso de me preocupar em quais são os event handlers para aquele evento específico. Não. Simplesmente através das interfaces que nós implementamos, nós conseguimos já fazer esse mapeamento. O próprio mediator, ele é responsável por identificar o tipo do evento, como por exemplo, ReservationCancelledEvent,
+
+68
+00:25:21.330 --> 00:25:44.300
+E ele já sabe quais são os event renders que nós registramos para esse tipo de evento específico. E ele já faz a publicação. Então, ele já possui essa lógica. Para que isso funcione, nós precisamos que esses eventos, eles implementam... Implementem, melhor dizendo, a notification. E é por isso que eu estou referenciando esse package aqui no meu projeto de domain. Muita gente não gosta de utilizar nenhum projeto
+
+69
+00:25:44.300 --> 00:26:07.550
+nenhum package externo aqui no seu projeto de domain, porém em alguns casos eu não vejo problemas, tá? Eu não vejo isso aqui como sendo um problema, são casos bem específicos. E por fim nós temos aqui um serviço, tá? Esse serviço aqui ele é um pouco complexo, porque é o serviço em que nós vamos calcular o valor de uma reserva. Nós já temos aqui a entidade run type rate, que indica
+
+70
+00:26:07.900 --> 00:26:31.720
+o preço para uma reserva em um determinado hotel para um quarto específico e uma data específica, porém existem muitos casos em que nós precisamos fazer um ajuste nesse valor. Às vezes nós queremos dar um desconto caso a reserva seja feita com mais de 30 dias de antecedência, ou então nós queremos dar um desconto para aquele cliente, aquele hóspede que ficará mais de 7 dias no nosso hotel.
+
+71
+00:26:31.720 --> 00:26:55.780
+Ou então nós queremos aplicar uma penalidade. Nós queremos aumentar um pouco o valor da reserva caso o hóspede faça a reserva três dias. Três ou dois dias antes aí da data de início da reserva, né? Então nós temos para isso o Rate Service. Nesse Rate Service nós vamos ter a lógica de buscar aí todos os Room Type Rate do nosso repositório.
+
+72
+00:26:55.780 --> 00:27:11.370
+Vamos calcular o valor base e depois nós vamos aplicar estes ajustes conforme eu citei para vocês. Então, se nós dermos uma olhada aqui no Red Service, nós estamos primeiro implementando uma interface. Não precisaria dessa interface, tá? Porém, eu resolvi criar.
+
+73
+00:27:11.760 --> 00:27:39.270
+Nós temos aqui o CalculateTotalAmount e nós recebemos, observe, como dependência, o IPruneTypeRateRepository. Eu estou recebendo um repositório aqui dentro do meu RateService. Muita gente não gosta de fazer isso, não gosta de acessar repositório dentro de um DomainService, porém eu não vejo muito problema, tá? Até porque nós estamos simplesmente fazendo uma leitura, né? Nós estamos consultando algumas entidades aqui no nosso banco de dados.
+
+74
+00:27:39.270 --> 00:28:05.140
+E, às vezes, faz sentido nós colocarmos esses repositórios aqui no Domain Service, porque às vezes a leitura é condicional. De acordo com um determinado parâmetro, às vezes eu preciso executar uma consulta específica, mas se o parâmetro for outro, eu realizo uma outra consulta e assim por diante. Então, se eu deixar isso fora do meu domínio, às vezes eu estaria levando lógicas de domínio para a camada de aplicação,
+
+75
+00:28:05.640 --> 00:28:30.360
+Para evitar isso, eu poderia fazer todo o pré-carregamento de todas as possíveis entidades que seriam utilizadas dentro desse serviço, lá na camada de aplicação. Porém, eu poderia ler muitas informações desnecessárias. Então, eu não vejo problema em acessar o repositório dentro de um domênio service, desde que seja para leitura. E é isso que eu faço aqui. Eu utilizo, então, o RoomTypeRepository ou RoomTypeRateRepository,
+
+76
+00:28:30.360 --> 00:28:57.870
+para buscar todos os preços para aquele período específico naquele hotel e para aquele tipo de quarto específico, certo? Eu calculo aqui o valor base da minha estadia, depois eu faço um ajuste no preço. De acordo com aquelas regras que eu falei para vocês, nós vamos então fazer alguns ajustes que são os seguintes. Caso essa reserva seja
+
+77
+00:28:57.870 --> 00:29:12.920
+seja elegível a um desconto premium, eu vou então aplicar 20% de desconto. Caso contrário, caso seja elegível simplesmente ao desconto padrão, eu vou aplicar 10% de desconto. Agora, caso
+
+78
+00:29:12.920 --> 00:29:29.510
+Nós temos uma reserva que seja feita de última hora, observa aqui Last Minute Spec. Eu então aumento 15% no valor da reserva. Certo? E aqui eu estou utilizando o padrão Specification. Caso você não conheça esse padrão, eu recomendo que você dê uma olhada.
+
+79
+00:29:29.510 --> 00:29:54.740
+Porque é um padrão muito interessante, vai evitar vários IFs, várias condições no seu código. E aqui você consegue criar essas especificações compostas de uma forma bem interessante. Somente para você ter uma noção, tá? Não vou passar aqui por todas as especificações, mas eu vou mostrar algumas aqui para você. E depois eu recomendo que você olhe para cada uma delas. Nós temos aqui, por exemplo, o Premium Discount Specification.
+
+80
+00:29:54.740 --> 00:30:11.060
+Essa daqui é uma especificação que ela é aplicada quando eu tenho um Long Stay Discount Specification, ou seja, quando eu tenho uma estadia longa de vários dias, quando eu tenho uma estadia
+
+81
+00:30:12.240 --> 00:30:38.900
+para, vamos verificar aqui, para vários quartos. Quando eu tenho vários quartos que eu estou reservando naquela mesma instância de reserva. E quando eu tenho também uma reserva que ela foi feita antes, que ela foi feita há muito tempo. E aqui nós temos em cada uma dessas outras especificações alguns detalhes. Por exemplo, essa reserva antecipada, ela significa o que? Significa que nós temos essa outra especificação sendo atendida que é
+
+82
+00:30:38.900 --> 00:30:58.510
+um mínimo de 30 dias de antecedência na minha reserva. Então observe que cada especificação é composta por várias outras especificações mais simples. Então essa especificação aqui de Premium Discount, ela se aplica quando eu tenho outras três especificações aqui que também são aplicadas. Observe que eu tenho Long Stay, End,
+
+83
+00:30:58.510 --> 00:31:19.470
+Volume Discount and Early Booking. Então todas essas três especificações precisam ser atendidas para que eu consiga aplicar esse desconto aqui, Premium Discount. Agora eu tenho também o desconto padrão, o Standard Discount, onde eu verifico se é aplicado o Long Stay Discount.
+
+84
+00:31:19.920 --> 00:31:48.050
+ou o Volume Discount Spec. Então, qualquer uma dessas especificações, se forem atendidas, eu posso aplicar o desconto padrão. Então, dê uma olhada aqui em todas essas especificações. Observe que eu tenho várias especificações compostas, eu tenho também algumas especificações simples e eu tenho aqui o meu context, tá? Então, algumas informações que são necessárias para que eu consiga fazer a validação ali da minha reserva, né, das minhas especificações.
+
+85
+00:31:48.050 --> 00:32:04.290
+E bom, dessa forma nós acabamos de passar pela camada de domínio, então realmente é muita coisa, são muitas classes, é muito para digerir, por isso eu recomendo que depois dessa aula você dê uma pausa, dê uma olhada aqui no código e tente processar todas essas informações que eu acabei de passar para vocês.
+

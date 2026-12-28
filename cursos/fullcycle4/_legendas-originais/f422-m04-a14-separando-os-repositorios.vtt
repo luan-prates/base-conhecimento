@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:03.950
+Pessoal, nesse ponto que nós chegamos na modularização da nossa aplicação.
+
+2
+00:00:04.350 --> 00:00:31.010
+já é possível nós extrairmos um ganho significativo para o nosso projeto, uma vez que nós já decompomos as camadas de domínio e de aplicação. E nessas duas camadas é onde nós implementamos as regras de negócio, ou pelo menos deveria ser. Bom, dessa forma nós já conseguimos escalar a quantidade de desenvolvedores, talvez criar novas equipes que trabalhem exclusivamente em um determinado módulo de uma forma mais tranquila.
+
+3
+00:00:31.010 --> 00:01:00.290
+Porém, nós ainda temos um problema, porque nós estamos utilizando aqui, de forma compartilhada, o mesmo projeto de infraestrutura. No projeto de infraestrutura, geralmente nós não... Na verdade, não geralmente, mas nós não deveríamos nunca implementar regras de negócio, porém nós precisamos implementar, por exemplo, o acesso a dados. E, de acordo com as regras de negócio, nós vamos precisar de um novo método em um repositório, criar aqui uma query específica, um comando específico, enfim.
+
+4
+00:01:00.290 --> 00:01:27.310
+é importante também que a gente faça a decomposição, faça a modularização na camada de infraestrutura, tá? No nosso projeto nós temos uma camada bem simples, somente de acesso a dados, porém nem sempre vai ser esse o caso, tá? Muitas vezes nós vamos ter ali implementações utilizando determinados serviços, às vezes um determinado envio de e-mail, um serviço específico da AWS, do Azure, seja lá o que for, tá?
+
+5
+00:01:27.310 --> 00:01:56.670
+Bom, mas aqui nós temos também alguns desafios quando nós falamos em acesso a dados. Nós estamos utilizando aqui para esse cenário o Entity Framework, então nós temos aqui um dbContext e esse dbContext é utilizado, por exemplo, dentro do nosso Unit of Work. Então, para nós garantirmos ali essa unidade de trabalho, que ela é executada em uma transação única, nós utilizamos essa classe e utilizamos para isso o dbContext.
+
+6
+00:01:57.920 --> 00:02:16.750
+Se nós pensarmos em decompor a camada de infraestrutura criando contextos específicos para cada um dos nossos módulos, nós vamos precisar também criar implementações específicas de Unity of Work. E isso geralmente não é um problema, tá? Porém, o maior problema aqui no nosso cenário é o seguinte, são as migrações.
+
+7
+00:02:16.750 --> 00:02:32.060
+porque nós estamos utilizando aqui um conceito chamado de Code First, onde primeiro nós implementamos o nosso código e depois nós nos preocupamos com o banco de dados. Então, nesse caso, nós criamos o nosso contexto, criamos os mapeamentos de cada entidade
+
+8
+00:02:32.180 --> 00:02:53.070
+para as suas respectivas tabelas, com as colunas específicas, de tipos específicos, com as constraints específicas. Nós fazemos tudo isso no nosso código. E depois, utilizando a própria ferramenta de ORM, nós geramos as nossas migrations. Então, a cada nova alteração que nós realizamos no banco de dados, nós criamos uma nova migração.
+
+9
+00:02:53.070 --> 00:03:21.970
+e o Entity Framework, ele consegue ler essas migrações, então, criar os recursos ali no banco de dados que nós precisamos. Ele cria, de fato, o banco de dados, cria ali... Eu imagino que o banco de dados ele não crie, tá? Na verdade, foi uma informação incorreta, mas criamos o banco de dados, mas depois ele vai criar as tabelas, vai criar os índices, vai criar as foreign keys, enfim, ele cria tudo aquilo que nós precisamos, tá? Agora, se nós pensarmos em vários contextos
+
+10
+00:03:22.400 --> 00:03:44.990
+com vários mapeamentos, com vários repositórios, fica um pouco difícil de nós utilizarmos essa abordagem de Code First sem nós segregarmos também o banco de dados. Então, não dá para nós termos um único banco de dados compartilhado com diferentes instâncias de DB Context utilizando essa abordagem de Code First, porque nós vamos ter o seguinte problema.
+
+11
+00:03:44.990 --> 00:03:56.700
+Eu vou ter aqui o mapeamento de guest, com id, com primeiro nome, com último nome e com e-mail. Porém, eu preciso também das informações do hóspede.
+
+12
+00:03:56.970 --> 00:04:20.310
+lá no meu módulo de reservas. Porém, às vezes, eu vou precisar somente do last name, né? No nosso caso, nós estamos utilizando o full name, que é uma propriedade calculada, né? Mas nós poderíamos, por exemplo, utilizar aqui somente o ID e o first name, ou o ID e o e-mail, para nós recebermos as notificações, tá? Então, nós temos esse mapeamento duplicado em contextos diferentes.
+
+13
+00:04:20.800 --> 00:04:38.990
+Se eu utilizo a abordagem Database First, onde eu já tenho o banco de dados criado e depois eu utilizo o Entity Framework somente para apontar para as colunas específicas, para realizar o mapeamento, ok, isso não é um problema. Mas quando eu utilizo o meu contexto para criar o banco de dados, isso é um problema, porque agora eu tenho
+
+14
+00:04:38.990 --> 00:04:54.180
+dois contextos mapeando para a mesma coluna. Na hora de criar as migrações vai ficar uma bagunça, eu não sei qual coluna é de qual contexto. Enfim, vai dar muitos conflitos. Eu acredito que você não vai conseguir fazer isso funcionar de uma forma eficiente.
+
+15
+00:04:54.180 --> 00:05:13.270
+Então, aqui no nosso cenário, o que nós vamos fazer? Eu não quero, por enquanto, decompor o banco de dados. Eu quero manter aqui o mesmo banco de dados. Nós falaremos sobre a decomposição do banco de dados um pouco mais adiante. Portanto, eu vou utilizar esse mesmo contexto em todos os módulos. Os mesmos mapeamentos, porém, o que nós conseguimos fazer
+
+16
+00:05:13.270 --> 00:05:29.940
+é trabalhar aqui nos repositórios então eu consigo criar repositórios que pertençam aos seus respectivos módulos né que estejam criados ali nos seus respectivos módulos certo nós vamos precisar às vezes de uma duplicidade ou outra porque como eu já disse nós vamos
+
+17
+00:05:29.940 --> 00:05:52.030
+Tem que acessar informações do hóspede em dois módulos distintos, porém, isso não é um problema, tá? E, bom, dessa forma, nós já temos ali um certo desacoplamento, porque quando nós precisamos de alguma informação, de acessar os dados de alguma tabela, nós vamos criar novos repositórios ou vamos criar novos métodos nos repositórios existentes, tá?
+
+18
+00:05:52.030 --> 00:06:05.810
+Nós só vamos ter algum problema quando nós precisarmos criar uma nova coluna, criar uma nova tabela ou fazer alguma alteração no esquema que nós já tínhamos criado, tá? Aí sim nós vamos ter que recorrer aqui a esse projeto compartilhado, mas...
+
+19
+00:06:06.390 --> 00:06:36.160
+num cenário em que você não consegue, de forma imediata, decompor o banco de dados, eu acho que já vale a pena nós trabalharmos aqui na decomposição dos nossos repositórios. Para facilitar a nossa vida, em cada um dos nossos módulos eu já adicionei aqui um projeto de infraestrutura de infra.data. Eu quis deixar aqui de forma mais explícita que nós estamos trabalhando na camada de infraestrutura, porém, somente para acesso a dados. Até porque nós temos aqui, por exemplo, os consumidores que também fazem parte da camada de infraestrutura
+
+20
+00:06:36.160 --> 00:07:04.780
+Temos também os adapters, que são da camada de infraestrutura, tá? Então, em cada um dos modos, eu criei esses projetos. E eu também já adicionei aqui um diretório de repositórios e uma classe, Service Collection Extensions, vazia, para nós adicionarmos o mapeamento dos nossos serviços, tá? Então, vamos lá. Nós vamos simplesmente copiar e colar aqui a maior parte dos nossos repositórios. Nós vamos começar primeiro com repositórios.
+
+21
+00:07:05.370 --> 00:07:25.400
+onde nós teremos aqui primeiro o hotel, quarto, o tipo do quarto, a taxa por tipo de quarto e o tipo do quarto de fato. Então, vamos colar aqui dentro de catálogo, todos esses quatro repositórios pertencem à parte de catálogo, beleza.
+
+22
+00:07:25.400 --> 00:07:55.030
+Eu já também adicionei aqui, em infra.data, uma referência para o nosso projeto de infraestrutura. Então, eu já adicionei uma referência para esse projeto, que vai ser tipo um projeto compartilhado. Na verdade, aqui eu já posso, inclusive, excluir, poderia ter recortado. Então, deixa eu excluir aqui essas classes, ok. Agora, nós vamos precisar de guest aqui dentro de guest, claro. Então, deixa eu fechar aqui o catálogo, guests. Beleza.
+
+23
+00:07:55.650 --> 00:08:12.170
+Nós vamos precisar agora mover as demais classes, na verdade, Payments. Nós precisamos aqui do PaymentRepository dentro de Pagamentos. Então, beleza, está aqui dentro. E agora essas últimas três classes aqui nós vamos colocar dentro de Reservas, tá?
+
+24
+00:08:14.330 --> 00:08:29.250
+E beleza, aparentemente nós não temos erros aqui nos demais projetos, tá? Nós vamos ter um erro aqui em infraestrutura porque nós temos os mapeamentos. Então, agora os mapeamentos precisam estar em seus respectivos módulos. Então, vamos lá. Nós vamos começar aqui primeiro com...
+
+25
+00:08:30.650 --> 00:08:44.780
+Com o guest, deixa eu pegar aqui na verdade catálogo tá, foi o primeiro que nós ajustamos. Nós vamos colocar aqui essa classe como sendo uma classe estática e aqui nós vamos, eu vou copiar este método. Então deixa eu pegar este método aqui.
+
+26
+00:08:45.970 --> 00:09:15.490
+copiar aqui para dentro. Nós vamos utilizar um unit of work compartilhado, então deixa esse unit of work para lá. Nós não precisamos de payments, não precisamos de guest, não precisamos de reservation guest, não precisamos de run type. Na verdade, precisamos de run type, não precisamos desse e não precisamos do inventário, tá? E aqui não precisamos também adicionar o dbcontent. Então, na verdade, nós precisamos adicionar somente esses repositórios que nós copiamos para cá.
+
+27
+00:09:16.790 --> 00:09:45.480
+Vamos importar aqui todas as nossas referências. Beleza, não tivemos nenhum problema aqui dentro. Só que aqui nós vamos alterar para Add Catalog Repositories. Beleza, vamos trabalhar aqui agora em Guest. A ideia é a mesma, então deixa eu inclusive copiar aqui. Beleza. Essa classe precisa ser estática. E agora nós vamos ter aqui somente iGuestRepository e vamos ter a sua implementação.
+
+28
+00:09:47.800 --> 00:10:14.920
+E aqui nós vamos alterar para Add Guest Repositories. Ok. Já vou copiar aqui. E agora eu vou passar para a parte de pagamentos. Aqui dentro nós temos também somente um repositório, que é o IPayment Repository. Nós vamos mapear aqui para a sua respectiva implementação. Ok. Aqui nós vamos alterar para Add Payments Repositories.
+
+29
+00:10:15.600 --> 00:10:38.920
+E agora nós temos, por fim, a parte de reservas, né? Então, vamos aqui em reservas fazer o seguinte, criar este novo método, Service Collection, ok. E aqui, na verdade, não é Payment, né? Eu não deveria ter acesso a este Payment aqui. Então, deixa eu verificar por que que eu tenho... Ah, sim!
+
+30
+00:10:38.920 --> 00:11:04.890
+Eu consegui, como você pôde observar, importar este repositório porque, no momento, eu estou referenciando o projeto de infraestrutura que referencia os demais módulos, tá? Mas isso depois nós vamos ajustar. Então, deixei eu primeiro colocar aqui iReservationRepository. ReservationRepository. Nós precisamos agora de ReservationGuest.
+
+31
+00:11:05.290 --> 00:11:33.480
+Então, iReservationGateRepository. Nós precisamos também da sua implementação. E, por fim, nós vamos colocar aqui também RoomTypeInventory, né, para o nosso controle de disponibilidade. Na verdade, primeiro eu preciso colocar a interface e depois a implementação. E é isso. Eu acho que nós finalizamos aqui esses mapeamentos. Agora nós podemos deixar aqui somente o UnitOfWork e o nosso
+
+32
+00:11:33.480 --> 00:12:02.940
+DBContent, tá? Vamos verificar aqui. Nós temos alguns erros de imports. Beleza, nós temos aqui os nossos mapeamentos. Não tem jeito, nós vamos ter que continuar, por enquanto, referenciando todos os projetos, tá? Todos os módulos aqui dentro. Esse aqui é um projeto compartilhado. Mas depois nós vamos trabalhar nisso, na decomposição do banco de dados. Bom, nós precisamos agora, aqui no nosso Web API, fazer o mapeamento, né? Então, nós vamos agora
+
+33
+00:12:04.290 --> 00:12:31.240
+Colocar aqui Add, Reservation. Deixa eu primeiro importar todas as referências necessárias, todos esses projetos que nós criamos. Então, Add, Reservations. Por que eu não consigo visualizar isso? Deixa eu verificar aqui. Ah, eu coloquei aqui Payments, né? Então é Add, Reservations, Repositories,
+
+34
+00:12:31.680 --> 00:12:43.980
+Agora sim, provavelmente eu vou conseguir importar, ok. Agora, add payments, repositories, add guest repositories e add.
+
+35
+00:12:45.670 --> 00:13:10.630
+Catalogue. Catalogue repositórios. Ok. Então, nós já temos aqui essa segregação dos repositórios. Aqui dentro do nosso projeto de infrastructure nós não precisamos mais desse diretório. Vamos manter migrations aqui e vamos reajustar as nossas namespaces, né. Então, eu vou refatorar aqui, adjust namespaces, ok. E vou fazer a mesma coisa para os demais.
+
+36
+00:13:12.060 --> 00:13:29.150
+Ajustes concluídos, agora nós precisamos executar os nossos testes para verificar se nós não quebramos nada. Então, vamos rodar aqui, eu acho que o Docker já está rodado na minha máquina, beleza. Então, provavelmente nós não teremos nenhum problema. Beleza, todos os nossos testes foram executados com sucesso.
+

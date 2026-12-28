@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:01.600
+Bom, vamos lá então.
+
+2
+00:00:01.620 --> 00:00:08.000
+O primeiro nível de isolamento que a gente tem aqui é o Read Committed.
+
+3
+00:00:08.520 --> 00:00:10.220
+Ele é o padrão.
+
+4
+00:00:10.380 --> 00:00:16.340
+Ele é a maneira mais rápida de resolver alguns desses problemas,
+
+5
+00:00:16.440 --> 00:00:18.720
+mas ele ainda é suscetível,
+
+6
+00:00:18.720 --> 00:00:23.320
+é vulnerável a acontecer non-repeatable reads e phantom reads.
+
+7
+00:00:24.460 --> 00:00:29.600
+Ele é adequado para a maioria das aplicações web. O que ele faz?
+
+8
+00:00:30.170 --> 00:00:32.930
+Ele atualiza o snapshot a cada SELECT.
+
+9
+00:00:33.210 --> 00:00:36.510
+Por isso o valor pode mudar dentro de uma mesma transação.
+
+10
+00:00:36.790 --> 00:00:38.990
+Mas aí ele resolve, então,
+
+11
+00:00:39.050 --> 00:00:40.290
+para a maioria das aplicações web,
+
+12
+00:00:40.350 --> 00:00:42.450
+dá para ser utilizado com uma certa
+
+13
+00:00:42.450 --> 00:00:48.150
+cautela para transações que dependem de leitura consistente, principalmente.
+
+14
+00:00:48.950 --> 00:00:51.610
+Ele é o padrão dentro do Postgres.
+
+15
+00:00:52.350 --> 00:00:56.830
+Vamos lá, qual é o segundo nível de isolamento? É o Repeatable Read.
+
+16
+00:00:57.710 --> 00:01:01.690
+O Repeatable Read resolve os problemas de non-repeatable
+
+17
+00:01:01.690 --> 00:01:04.910
+read e resolve também os problemas de phantom read.
+
+18
+00:01:05.150 --> 00:01:10.650
+Ele mantém a snapshot do início da transação.
+
+19
+00:01:10.750 --> 00:01:12.270
+Ele congela a snapshot.
+
+20
+00:01:13.030 --> 00:01:15.210
+Então, vamos lá.
+
+21
+00:01:16.750 --> 00:01:20.650
+A consequência prática é a seguinte, já que ele congela a snapshot.
+
+22
+00:01:21.110 --> 00:01:27.610
+Se a sua transação tenta alterar uma linha que já foi modificada por outra,
+
+23
+00:01:28.490 --> 00:01:32.250
+o PostgreSQL vai retornar um erro de serialização.
+
+24
+00:01:32.930 --> 00:01:36.310
+Então, a sua aplicação precisa ter esse tratamento.
+
+25
+00:01:36.310 --> 00:01:39.690
+Ela precisa estar preparada para capturar um erro
+
+26
+00:01:39.690 --> 00:01:44.190
+de serialização e tentar a transação novamente. É
+
+27
+00:01:44.930 --> 00:01:47.730
+um contrato, né? Vamos lá. Para ter consistência,
+
+28
+00:01:47.730 --> 00:01:51.370
+você precisa de um retry no seu código.
+
+29
+00:01:51.630 --> 00:01:57.750
+Certo? Então, vamos lá. Se outra transação, né? Se outra transação.
+
+30
+00:01:58.810 --> 00:02:01.410
+Desculpa, se a sua transação tentar alterar uma
+
+31
+00:02:01.410 --> 00:02:03.610
+linha que já foi modificada por outra,
+
+32
+00:02:03.710 --> 00:02:06.970
+você vai tomar um erro de serialização.
+
+33
+00:02:08.320 --> 00:02:12.960
+O Repeatable Read é ideal para transações de longa duração ou
+
+34
+00:02:12.960 --> 00:02:17.140
+relatórios que vão ficar bastante tempo em execução no banco de dados,
+
+35
+00:02:17.340 --> 00:02:21.260
+porque aí você não corre o risco de, no meio de um relatório,
+
+36
+00:02:21.300 --> 00:02:26.000
+por exemplo, os dados terem sido alterados e o relatório ficar inconsistente. Certo?
+
+37
+00:02:27.050 --> 00:02:31.270
+Esse é o segundo nível de isolamento que a gente tem aqui no Postgres.
+
+38
+00:02:31.490 --> 00:02:35.630
+E o terceiro nível aqui é o Serializable.
+
+39
+00:02:36.270 --> 00:02:39.510
+Ele é a garantia máxima de integridade.
+
+40
+00:02:39.690 --> 00:02:43.550
+Ele não tem nada melhor do que ele para garantir integridade.
+
+41
+00:02:43.910 --> 00:02:50.610
+Ele usa um mecanismo de validação para garantir que o resultado é
+
+42
+00:02:50.610 --> 00:02:56.060
+o mesmo de que se as transações tivessem sido executadas em série.
+
+43
+00:02:56.480 --> 00:02:58.100
+Então aquele problema de,
+
+44
+00:02:58.140 --> 00:03:02.780
+ah, vai ler o estoque em paralelo e a gente vai ficar com o estoque negativo,
+
+45
+00:03:02.900 --> 00:03:06.280
+esse nível de isolamento ele garante que isso não vai acontecer,
+
+46
+00:03:06.360 --> 00:03:08.220
+porque ele vai garantir que o resultado é o mesmo
+
+47
+00:03:08.220 --> 00:03:10.420
+se as transações tivessem sido executadas em série.
+
+48
+00:03:11.400 --> 00:03:17.520
+Qual é o custo disso? Qual é o contraponto disso?
+
+49
+00:03:17.880 --> 00:03:22.240
+Ele tem uma maior probabilidade de gerar serialization failures.
+
+50
+00:03:23.660 --> 00:03:25.440
+Então a sua aplicação...
+
+51
+00:03:25.790 --> 00:03:30.630
+Também tem que estar preparada para capturar esse erro e fazer uma nova tentativa.
+
+52
+00:03:31.660 --> 00:03:34.720
+Esse caso aqui, esse isolamento,
+
+53
+00:03:34.880 --> 00:03:41.460
+ele é para ser usado apenas quando a lógica de negócio for extremamente crítica.
+
+54
+00:03:41.520 --> 00:03:46.900
+Quando a gente precisar de 100% de garantia.
+
+55
+00:03:48.830 --> 00:03:54.750
+Nessas execuções. Não é sempre que isso vai ser necessário. Muitas vezes,
+
+56
+00:03:54.770 --> 00:03:57.610
+dentro do seu próprio fluxo ou dentro da sua própria aplicação,
+
+57
+00:03:57.750 --> 00:04:01.570
+você vai acabar resolvendo alguns desses
+
+58
+00:04:01.570 --> 00:04:05.250
+problemas do SQL que eu comentei.
+
+59
+00:04:05.590 --> 00:04:10.790
+Mas é importante saber que tem essa forma de garantir a serialização.
+
+60
+00:04:12.040 --> 00:04:13.980
+Apesar de ter esse custo aqui da gente
+
+61
+00:04:13.980 --> 00:04:17.980
+ter uma maior probabilidade de transações abortadas.
+
+62
+00:04:18.140 --> 00:04:20.680
+Então esses são os três níveis principais aqui.
+
+63
+00:04:21.600 --> 00:04:24.580
+Vamos fazer aqui no próximo vídeo uma na prática,
+
+64
+00:04:24.620 --> 00:04:29.260
+como o Read Committed falha e como o
+
+65
+00:04:29.260 --> 00:04:34.640
+Repeatable Read resolve esse problema de concorrência aqui.
+
+66
+00:04:34.820 --> 00:04:37.780
+Vamos fazer uma prática disso para a gente entender um pouquinho mais.
+

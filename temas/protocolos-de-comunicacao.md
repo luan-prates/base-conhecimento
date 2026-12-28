@@ -34,3 +34,53 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 **Também falam do tema:**
 
 - [Ciclo de Vida da Task part 2](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m06-google-a2a/fc16-m06-a04-ciclo-de-vida-da-task-part-2.md) — Protocolos de Comunicação, 08:23, 5 menções
+
+## Full Cycle 4.0 — 44 aulas
+
+**Comece por estas:**
+
+- [Por que utilizar o gRPC?](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md) — gRPC, 08:45, 26 menções
+- [O que é o gRPC](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md) — gRPC, 07:16, 14 menções
+- [Como criar APIs REST_GraphQL que respeitam o contexto do tenant](../cursos/fullcycle4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a07-como-criar-apis-rest-graphql-que-respeitam-o.md) — Arquitetura Multitenant, 08:58, 14 menções
+- [Introdução](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a01-introducao.md) — gRPC, 02:11, 8 menções
+- [Benchmarking - HTTP 1.1 vs HTTP 2](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a05-benchmarking-http-1-1-vs-http-2.md) — gRPC, 08:40, 4 menções
+- [HTTP 1.1 vs HTTP 2](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a04-http-1-1-vs-http-2.md) — gRPC, 09:20, 3 menções
+- [gRPC](../cursos/fullcycle4/f407-grpc/m08-benchmark/f407-m08-a03-grpc.md) — gRPC, 16:40, 2 menções
+- [REST vs outros](../cursos/fullcycle4/f406-rest-e-niveis-de-maturidade-na-pratica/m02-conceito-do-rest/f406-m02-a04-rest-vs-outros.md) — REST e Níveis de Maturidade na prática, 06:01, 10 menções
+
+**Também falam do tema:**
+
+- [Introdução](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a01-introducao.md) — gRPC, 04:41, 9 menções
+- [Análise de trade-offs em ambientes de alta escala](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a03-analise-de-trade-offs-em-ambientes-de-alta-escala.md) — Design de API's, 10:42, 24 menções
+- [Introdução](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a01-introducao.md) — gRPC, 04:06, 6 menções
+- [Standard Error Model vs Rich Error Model](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a02-standard-error-model-vs-rich-error-model.md) — gRPC, 02:44, 4 menções
+- [Transparent Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md) — gRPC, 08:44, 11 menções
+- [Evolução das Arquiteturas de APIs](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a01-evolucao-das-arquiteturas-de-apis.md) — Design de API's, 14:16, 20 menções
+- [Status Codes](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a03-status-codes.md) — gRPC, 11:16, 11 menções
+- [Introdução](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a01-introducao.md) — gRPC, 03:22, 3 menções
+- [Apresentando a proposta](../cursos/fullcycle4/f407-grpc/m08-benchmark/f407-m08-a01-apresentando-a-proposta.md) — gRPC, 06:22, 6 menções
+- [Técnicas de compressão e transferência](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a04-tecnicas-de-compressao-e-transferencia.md) — Design de API's, 08:27, 9 menções
+- [Introdução](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a01-introducao.md) — gRPC, 03:16, 3 menções
+- [Cache condicional](../cursos/fullcycle4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a12-cache-condicional.md) — Api Gateway, 15:02, 10 menções
+- [Criando o primeiro arquivo .proto](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a02-criando-o-primeiro-arquivo-proto.md) — gRPC, 12:05, 9 menções
+- [Patterns Avançados (CQRS, Idempotency e Contract First)](../cursos/fullcycle4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a02-patterns-avancados-cqrs-idempotency-e-contract.md) — Design de API's, 20:23, 19 menções
+- [Tratativa de Erros - Client Side](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a05-tratativa-de-erros-client-side.md) — gRPC, 11:27, 8 menções
+- [Técnicas de otimização para Alto Throughput](../cursos/fullcycle4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a02-tecnicas-de-otimizacao-para-alto-throughput.md) — Design de API's, 09:40, 7 menções
+- [Estratégias de API Federation](../cursos/fullcycle4/f408-api-gateway/m01-introducao/f408-m01-a05-estrategias-de-api-federation.md) — Api Gateway, 16:24, 9 menções
+- [Benefícios e Desvantagens de Arquitetura em Camadas](../cursos/fullcycle4/f415-arquitetura-em-camadas-e-mvc/m06-comparacoes-e-extensoes-do-padrao-mvc/f415-m06-a01-beneficios-e-desvantagens-de-arquitetura-em.md) — Arquitetura em camadas e MVC, 07:28, 5 menções
+- [Implementando o client em Node](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a03-implementando-o-client-em-node.md) — gRPC, 14:20, 7 menções
+- [Cuidados com integrações](../cursos/fullcycle4/f416-arquitetura-multitenant/m04-design-e-modelagem-de-dados-multitenant/f416-m04-a04-cuidados-com-integracoes.md) — Arquitetura Multitenant, 12:08, 6 menções
+- [Politica de Retry](../cursos/fullcycle4/f407-grpc/m06-retries/f407-m06-a03-politica-de-retry.md) — gRPC, 15:03, 7 menções
+- [Ferramentas de documentação](../cursos/fullcycle4/f409-design-de-api-s/m03-documentacao-e-versionamento/f409-m03-a05-ferramentas-de-documentacao.md) — Design de API's, 12:12, 6 menções
+- [Resultado do Benchmark](../cursos/fullcycle4/f407-grpc/m08-benchmark/f407-m08-a04-resultado-do-benchmark.md) — gRPC, 08:05, 3 menções
+- [Implementado método Unary](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a02-implementado-metodo-unary.md) — gRPC, 12:50, 4 menções
+- [Server Streaming - Parte 1](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a04-server-streaming-parte-1.md) — gRPC, 07:12, 2 menções
+- [Bidirectional Streaming - Parte 1](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a09-bidirectional-streaming-parte-1.md) — gRPC, 03:59, 1 menções
+- [Tratativa de Erros - Server Side](../cursos/fullcycle4/f407-grpc/m05-tratativas-de-erros/f407-m05-a04-tratativa-de-erros-server-side.md) — gRPC, 20:43, 5 menções
+- [Interceptors - Client side](../cursos/fullcycle4/f407-grpc/m07-interceptors/f407-m07-a03-interceptors-client-side.md) — gRPC, 14:06, 3 menções
+- [Interceptors - Server-side](../cursos/fullcycle4/f407-grpc/m07-interceptors/f407-m07-a02-interceptors-server-side.md) — gRPC, 20:01, 4 menções
+- [Implementando o Server](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a03-implementando-o-server.md) — gRPC, 11:36, 2 menções
+- [Bidirectional Streaming - Parte 2](../cursos/fullcycle4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a10-bidirectional-streaming-parte-2.md) — gRPC, 06:47, 1 menções
+- [Tipos Escalares](../cursos/fullcycle4/f407-grpc/m03-protocol-buffer/f407-m03-a04-tipos-escalares.md) — gRPC, 06:30, 1 menções
+
+Mais 4 aulas: use a busca.

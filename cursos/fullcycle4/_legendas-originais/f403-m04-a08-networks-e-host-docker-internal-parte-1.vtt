@@ -1,0 +1,506 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.280
+Salve, beleza? Conte a nossa, saia aqui o nosso curso de Docker para desenvolvimento.
+
+2
+00:00:04.440 --> 00:00:10.300
+Agora nós vamos ver como organizar a comunicação do nosso container node
+
+3
+00:00:10.300 --> 00:00:15.580
+ou da nossa aplicação que está rodando com o Docker com aplicações que estão em outras redes.
+
+4
+00:00:16.200 --> 00:00:21.340
+Isso não importa se é em um container necessariamente que está rodando em outra rede,
+
+5
+00:00:21.440 --> 00:00:25.100
+mas pode ser em alguma aplicação que está rodando na sua máquina host.
+
+6
+00:00:25.220 --> 00:00:31.140
+Então, vamos pegar aqui um exemplo desse outro Docker Compose que eu já trouxe aqui,
+
+7
+00:00:31.220 --> 00:00:38.360
+que é uma aplicação Node muito simples, que vai apenas rodar uma API aqui na porta 9000.
+
+8
+00:00:38.360 --> 00:00:43.640
+E, obviamente, quando eu rodar essa aplicação aqui, esse external API,
+
+9
+00:00:43.640 --> 00:00:44.460
+Quando eu rodar essa aplicação aqui, esse external API,
+
+10
+00:00:48.240 --> 00:00:48.360
+ela vai estar em uma rede diferente da minha aplicação Node,
+
+11
+00:00:50.620 --> 00:00:50.780
+porque estão em dockers com posts diferentes,
+
+12
+00:00:56.000 --> 00:00:56.440
+então são containers que vão rodar em redes totalmente distintas.
+
+13
+00:01:00.540 --> 00:01:03.920
+A gente sempre precisa ficar ligado que eu não posso colocar ali no meu código http://localhost na porta 9000,
+
+14
+00:01:03.920 --> 00:01:08.180
+porque não vai sair do meu container. Meu container é como se fosse um servidor
+
+15
+00:01:08.180 --> 00:01:11.540
+uma máquina. Então aqui dentro do meu index.js
+
+16
+00:01:11.540 --> 00:01:16.080
+eu tenho um apontamento, que obviamente já está com o nome
+
+17
+00:01:16.080 --> 00:01:18.460
+inclusive aqui do container, mas
+
+18
+00:01:18.460 --> 00:01:24.120
+como que eu faço para me comunicar entre esses dois containers que estão
+
+19
+00:01:24.120 --> 00:01:25.440
+em redes diferentes?
+
+20
+00:01:33.320 --> 00:01:34.160
+A primeira opção seria justamente criar uma rede em que ambos os containers vão estar.
+
+21
+00:01:42.740 --> 00:01:46.720
+E o conhecimento em torno do Docker Compose é importante para a gente entender como funciona essa questão de redes. Por exemplo, eu subi aqui a minha aplicação,
+
+22
+00:01:47.780 --> 00:01:49.880
+que a gente já tem subido nas últimas aulas.
+
+23
+00:01:50.780 --> 00:01:57.180
+Se eu chegar aqui e fazer um Docker PS,
+
+24
+00:01:57.180 --> 00:02:01.440
+a gente vai ver aqui um comportamento comum,
+
+25
+00:02:01.660 --> 00:02:05.160
+que o Docker Compose vai acabar pegando o nome do serviço
+
+26
+00:02:05.160 --> 00:02:08.480
+prefixando com o nome da pasta do projeto
+
+27
+00:02:08.480 --> 00:02:13.060
+e colocando um tracinho ali que acaba servindo
+
+28
+00:02:13.060 --> 00:02:16.460
+como nome do container. E eu consigo
+
+29
+00:02:16.460 --> 00:02:21.140
+ver aqui também em networks.ls que eu vou ter
+
+30
+00:02:21.140 --> 00:02:24.940
+uma rede chamada de docker para
+
+31
+00:02:24.940 --> 00:02:26.040
+desenvolvimento default,
+
+32
+00:02:26.440 --> 00:02:34.940
+que é a rede que os containers vão compartilhar antes no Docker Compose.
+
+33
+00:02:35.640 --> 00:02:38.000
+Padrão, você tinha que ficar criando a rede manualmente,
+
+34
+00:02:38.640 --> 00:02:42.940
+agora quando eu tenho 10 containers ou o que for dentro de um Docker Compose,
+
+35
+00:02:43.000 --> 00:02:44.740
+já tem uma rede comum entre eles.
+
+36
+00:02:45.180 --> 00:02:47.600
+Então, já tem essa rede aqui.
+
+37
+00:02:48.460 --> 00:02:54.540
+Então, tanto esse Docker Compose quanto esse aqui, já vão ter redes.
+
+38
+00:02:56.520 --> 00:03:00.860
+Vamos supor que a minha aplicação vai se conectar com esse outro aqui.
+
+39
+00:03:01.620 --> 00:03:07.000
+Eu não quero mudar esse arquivo, eu quero mais mudar o que vai se
+
+40
+00:03:07.000 --> 00:03:12.920
+comunicar, é o que eu quero comunicar, então eu posso chegar aqui e colocar assim, networks,
+
+41
+00:03:12.920 --> 00:03:32.000
+e aí eu sei que essa... tá certinho aqui...
+
+42
+00:03:37.000 --> 00:03:40.000
+Coloquei external API na verdade, o nome do arquivo tá...
+
+43
+00:03:44.920 --> 00:03:46.720
+Pronto.
+
+44
+00:03:50.880 --> 00:03:51.120
+Então vai ser external API default o nome da minha rede.
+
+45
+00:03:52.620 --> 00:03:55.400
+Então eu posso pegar aqui esse nomezinho.
+
+46
+00:04:00.280 --> 00:04:04.460
+E aí eu coloco aqui external API default, que ele coloca o underscore. E falo que essa rede é externa.
+
+47
+00:04:06.280 --> 00:04:06.960
+Ok.
+
+48
+00:04:07.740 --> 00:04:09.900
+Então, mudei o meu Dockerfile aqui.
+
+49
+00:04:11.360 --> 00:04:14.100
+Padrão, tem que parar os meus containers.
+
+50
+00:04:17.920 --> 00:04:19.820
+Espero que ele demore um pouquinho, né?
+
+51
+00:04:21.180 --> 00:04:22.780
+Melhor, esse aqui eu tenho que deixar rodando.
+
+52
+00:04:22.820 --> 00:04:30.180
+melhor, esse aqui eu tenho que deixar rodando peraí, eu estou com o terminal aberto
+
+53
+00:04:30.180 --> 00:04:34.340
+esse aqui, deixa eu fechar esse, esse aqui é o que eu estou rodando do external API
+
+54
+00:04:34.340 --> 00:04:36.860
+deixa eu colocar ele como external
+
+55
+00:04:36.860 --> 00:04:41.440
+API, aí eu vou jogar esse aqui para cima
+
+56
+00:04:41.440 --> 00:04:50.600
+e aqui Vou jogar esse aqui para cima. E aqui, vou rodar de novo o meu docker-compose-dev.
+
+57
+00:04:53.460 --> 00:04:58.520
+Inclusive, a gente já tem a certeza que funcionou, porque se essa rede aqui não existisse,
+
+58
+00:04:59.220 --> 00:05:03.140
+o docker-compose-up ia apontar uma falha.
+
+59
+00:05:03.680 --> 00:05:07.800
+Então, agora, esses containers vão estar na
+
+60
+00:05:07.800 --> 00:05:12.020
+mesma rede desde que eu chegue aqui
+
+61
+00:05:12.020 --> 00:05:13.780
+e coloque
+
+62
+00:05:13.780 --> 00:05:19.980
+networks, aí eu vou ter que apontar a rede
+
+63
+00:05:19.980 --> 00:05:24.240
+aqui, vou ter que apontar essa rede aqui também.
+
+64
+00:05:24.900 --> 00:05:25.800
+Porque se não,
+
+65
+00:05:27.800 --> 00:05:31.100
+o banco de dados também não estiver na mesma rede, se eu não colocar,
+
+66
+00:05:31.760 --> 00:05:36.120
+se eu colocar esse container aqui nessa rede, o banco de dados não vai estar,
+
+67
+00:05:36.220 --> 00:05:40.060
+não vou conseguir comunicar com o banco de dados também. Então isso aqui vai fazer com que
+
+68
+00:05:40.060 --> 00:05:42.620
+eu tenha que fazer o up novamente.
+
+69
+00:05:44.460 --> 00:05:47.540
+E aí vamos fazer um teste para ver se está tudo ok.
+
+70
+00:05:47.840 --> 00:05:51.340
+A primeira coisa, antes de rodar,
+
+71
+00:05:53.400 --> 00:05:55.500
+eu vou ter que criar mais um terminal
+
+72
+00:05:55.500 --> 00:06:00.220
+e fazer um npm start
+
+73
+00:06:00.220 --> 00:06:03.880
+para poder levantar aqui a minha aplicação. Vamos ver se ela está
+
+74
+00:06:03.880 --> 00:06:05.180
+funcionando bonitinha.
+
+75
+00:06:06.580 --> 00:06:15.860
+Está aí. Então eu tenho o teste DB, e agora eu tenho, acho que é barra external API.
+
+76
+00:06:17.800 --> 00:06:25.440
+Então é um endpoint que vai apontar para lá, e nós vamos pegar a resposta que está vindo de lá. É muito simples.
+
+77
+00:06:28.120 --> 00:06:33.620
+Faz ali apenas um fat para o endereço, pega aqui a resposta e devolve.
+
+78
+00:06:34.120 --> 00:06:40.540
+Então, eu consegui fazer esse acesso através do nome external API,
+
+79
+00:06:40.540 --> 00:06:45.860
+porque eles estando na mesma rede, eu consigo pegar o container pelo mesmo nome.
+
+80
+00:06:46.420 --> 00:06:49.860
+Mas, olha só o que a gente teve que fazer.
+
+81
+00:06:51.240 --> 00:06:56.220
+Eu tive que apontar essa rede aqui, apontar para todos os containers
+
+82
+00:06:56.220 --> 00:07:00.000
+também relacionados, porque se eu tivesse outros também, eu precisaria apontar.
+
+83
+00:07:01.960 --> 00:07:03.740
+Outra opção seria criar
+
+84
+00:07:03.740 --> 00:07:05.700
+uma rede externa
+
+85
+00:07:05.700 --> 00:07:08.880
+aos dois, eu posso chegar aqui e criar
+
+86
+00:07:08.880 --> 00:07:11.440
+inclusive até o nome que eu coloquei aqui
+
+87
+00:07:11.440 --> 00:07:13.620
+esse nome né
+
+88
+00:07:13.620 --> 00:07:16.540
+My External Network
+
+89
+00:07:16.540 --> 00:07:18.620
+criaria essa rede
+
+90
+00:07:18.620 --> 00:07:20.460
+que ele cria em modo Bridge
+
+91
+00:07:20.460 --> 00:07:24.560
+e aí eu ativaria ela aqui
+
+92
+00:07:24.560 --> 00:07:38.880
+teria que colocar essa rede aqui e apontar lá também no outro Docker Compose.
+
+93
+00:07:39.880 --> 00:07:47.440
+Isso aqui está ótimo, já daria para a gente poder testar. Mas eu particularmente, apesar de às vezes utilizar isso aqui,
+
+94
+00:07:48.080 --> 00:07:49.820
+eu prefiro uma outra alternativa.
+
+95
+00:07:50.340 --> 00:07:56.340
+Porque, veja, você acaba tendo que modificar os seus Docker Composes,
+
+96
+00:07:56.340 --> 00:07:59.820
+e essa rede, às vezes você pode limpar o seu Docker,
+
+97
+00:07:59.980 --> 00:08:01.480
+essa rede não existe, enfim,
+
+98
+00:08:02.080 --> 00:08:03.920
+acaba se fazendo várias modificações.
+
+99
+00:08:04.560 --> 00:08:12.500
+Então, já tem algum tempo que tem essa alternativa, que é a criação de um endereço
+
+100
+00:08:12.500 --> 00:08:23.300
+que sempre os containers vão entender, independente que se eles estejam em redes conjuntas ou separadas,
+
+101
+00:08:23.880 --> 00:08:28.840
+ou também para as aplicações que não estão rodando em container também.
+
+102
+00:08:29.000 --> 00:08:35.120
+Porque aqui a gente vai ter um outro caso, isso aqui resolveu o problema entre containers de redes diferentes,
+
+103
+00:08:35.120 --> 00:08:41.800
+mas e se essa minha aplicação externa não estivesse rodando em um container?
+
+104
+00:08:41.960 --> 00:08:46.020
+Isso pode acontecer, ela está aqui no meu sistema operacional, ela está rodando na porta 9000,
+
+105
+00:08:46.740 --> 00:08:48.140
+ela pode ser, não necessariamente
+
+106
+00:08:48.140 --> 00:08:50.260
+aqui dentro do WSL2, mas poderia ser
+
+107
+00:08:50.260 --> 00:08:52.200
+no próprio
+
+108
+00:08:52.200 --> 00:08:53.960
+Windows, é uma aplicação que está rodando lá
+
+109
+00:08:53.960 --> 00:08:55.440
+e eu preciso me comunicar com ela.
+
+110
+00:08:56.420 --> 00:08:56.700
+E aí?
+
+111
+00:08:58.140 --> 00:09:00.220
+Às vezes não vale a pena doquerizar
+
+112
+00:09:00.220 --> 00:09:01.960
+ela, ou nem pode
+
+113
+00:09:01.960 --> 00:09:04.360
+doquerizar, enfim, acontece esses cenários.
+
+114
+00:09:08.720 --> 00:09:10.320
+E como que eu vou fazer essa comunicação aqui, se eu colocar localhost não vai funcionar?
+
+115
+00:09:19.020 --> 00:09:19.620
+Dá para colocar o IP da máquina, mas aí isso vai gerar outros problemas, porque o IP pode mudar, você está em uma rede aí que renova isso de vez em quando, então,
+
+116
+00:09:26.020 --> 00:09:28.040
+isso é um problema, né? Então, eu coloquei essa alternativa aqui, que é uma alternativa que inclusive muitas pessoas até gostam de utilizar, mas nós
+
+117
+00:09:28.040 --> 00:09:30.000
+vamos trabalhar com o HostDocker interno
+
+118
+00:09:30.000 --> 00:09:31.840
+que eu vou acabar mostrando pra vocês na
+
+119
+00:09:31.840 --> 00:09:33.200
+próxima aula.
+
+120
+00:09:34.020 --> 00:09:36.100
+E preste muita atenção nessa próxima
+
+121
+00:09:36.100 --> 00:09:37.700
+aula, porque esse recurso aqui
+
+122
+00:09:37.700 --> 00:09:39.900
+ele vai fazer com que você
+
+123
+00:09:39.900 --> 00:09:41.840
+consiga se comunicar de uma forma
+
+124
+00:09:41.840 --> 00:09:43.960
+simples e vai ser um padrão
+
+125
+00:09:43.960 --> 00:09:45.980
+que é utilizado pela comunidade
+
+126
+00:09:45.980 --> 00:09:49.000
+Docker, né? Então vamos
+

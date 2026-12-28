@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.500
+Nesta aula, vamos explorar a arquitetura do ReptMQ e entender como seus componentes trabalham juntos
+
+2
+00:00:06.500 --> 00:00:10.540
+para fornecer um sistema de mensageria robusto e flexível.
+
+3
+00:00:11.720 --> 00:00:14.960
+O ReptMQ é implementado como um broker de mensagens,
+
+4
+00:00:15.620 --> 00:00:19.500
+um intermediário que recebe mensagens de produtores ou producers,
+
+5
+00:00:20.500 --> 00:00:23.720
+e as encaminha para consumidores ou consumers.
+
+6
+00:00:23.720 --> 00:00:27.520
+No centro dessa arquitetura está a linguagem Erlang,
+
+7
+00:00:27.600 --> 00:00:29.880
+ao qual o RabbitMQ é construído,
+
+8
+00:00:30.560 --> 00:00:32.400
+e também o Erlang OTP,
+
+9
+00:00:33.280 --> 00:00:35.480
+que é um set de libraries e princípios
+
+10
+00:00:35.480 --> 00:00:40.220
+para desenvolvimento de sistemas utilizando a linguagem Erlang,
+
+11
+00:00:40.600 --> 00:00:44.160
+que melhora ainda mais a experiência com construção
+
+12
+00:00:44.160 --> 00:00:47.200
+de sistemas distribuídos de alta disponibilidade.
+
+13
+00:00:48.200 --> 00:00:51.920
+O ReptMQ pode ser visualizado como um roteador de mensagens.
+
+14
+00:00:52.200 --> 00:01:00.720
+Ele mantém as mensagens em trânsito e as direciona para os destinos corretos com base em regras que você define.
+
+15
+00:01:01.740 --> 00:01:07.780
+Essa arquitetura permite desacoplar completamente produtores dos consumidores.
+
+16
+00:01:08.880 --> 00:01:11.900
+Vamos conhecer agora os principais componentes
+
+17
+00:01:11.900 --> 00:01:15.660
+do ReptMQ e o primeiro será o vHosts
+
+18
+00:01:15.660 --> 00:01:20.000
+ou Virtual Hosts. Eles são essencialmente instâncias
+
+19
+00:01:20.000 --> 00:01:23.400
+lógicas do ReptMQ dentro de um único servidor
+
+20
+00:01:23.400 --> 00:01:25.260
+ou cluster.
+
+21
+00:01:28.400 --> 00:01:32.060
+Eles oferecem isolamento entre diferentes aplicações. Cada vhost tem suas próprias filas,
+
+22
+00:01:32.620 --> 00:01:36.360
+exchanges e bindings. Usuários podem
+
+23
+00:01:36.360 --> 00:01:40.400
+ter permissões diferentes em diferentes vhosts.
+
+24
+00:01:40.400 --> 00:01:44.560
+Por padrão, o ReptMQ vem com um vhost
+
+25
+00:01:44.560 --> 00:01:46.060
+chamado de barra.
+
+26
+00:01:46.920 --> 00:01:53.800
+Pense nos vhosts como namespaces ou bancos de dados separados de um sistema de bancos de dados.
+
+27
+00:01:54.240 --> 00:01:56.700
+Agora vamos para as exchanges.
+
+28
+00:01:57.400 --> 00:02:01.680
+As exchanges são pontos de entrada para as mensagens no ReptMQ.
+
+29
+00:02:02.520 --> 00:02:07.920
+Quando um produtor envia uma mensagem, ele envia para uma Exchange.
+
+30
+00:02:07.920 --> 00:02:17.340
+A Exchange é o responsável por determinar para quais filas a mensagem deve ser encaminhada
+
+31
+00:02:17.340 --> 00:02:20.400
+ou se deve ser descartada também.
+
+32
+00:02:21.200 --> 00:02:24.840
+Existem quatro tipos principais de Exchanges.
+
+33
+00:02:23.980 --> 00:02:27.780
+também. Existem quatro tipos principais de exchanges. Direct, que roteia as mensagens
+
+34
+00:02:27.780 --> 00:02:31.920
+para a fila baseado em uma correspondência exata da
+
+35
+00:02:31.920 --> 00:02:35.240
+routing key. A fanout,
+
+36
+00:02:35.240 --> 00:02:39.560
+que distribui mensagens para todas as filas vinculadas
+
+37
+00:02:39.560 --> 00:02:43.320
+ignorando routing keys. Topic,
+
+38
+00:02:43.440 --> 00:02:57.220
+que roteia mensagens baseada em padrões de correspondências da Routing Key e Headers que utiliza atributos do cabeçalho da mensagem para roteamento em vez da Routing Key.
+
+39
+00:02:57.580 --> 00:03:00.940
+Nós vamos ver isso com mais detalhes mais para frente.
+
+40
+00:03:14.720 --> 00:03:15.220
+mais para frente. Vamos agora para as filas ou queues. As filas são onde as mensagens residem até serem consumidas. Elas são os buffers que armazenam as mensagens na ordem FIFO,
+
+41
+00:03:27.020 --> 00:03:34.840
+First In, First Out, ou seja, o primeiro que entra é o primeiro a sair, ou o primeiro que será consumido. Dentre as principais propriedades das filas, podemos dizer que elas são duráveis, porque independente do ReptimeQ falhar ou se reinicializar, essas mensagens
+
+42
+00:03:34.840 --> 00:03:41.720
+continuam sendo armazenadas, a não ser que as filas são definidas como temporárias. Elas também
+
+43
+00:03:41.720 --> 00:03:51.380
+são exclusivas, elas podem ser usadas por apenas uma conexão e são automaticamente excluídas quando a conexão é fechada.
+
+44
+00:03:51.380 --> 00:04:03.380
+Elas também são auto excluídas, elas podem ser auto excluídas quando o último consumidor se desconecta e também permite argumentos.
+
+45
+00:04:08.600 --> 00:04:14.680
+e também permite argumentos, propriedades adicionais como time to leave, limites de comprimento e outras configurações permitindo uma configuração ampla dessas filas.
+
+46
+00:04:15.280 --> 00:04:18.620
+Vamos agora para os bindings.
+
+47
+00:04:19.360 --> 00:04:25.680
+Eles são regras que definem como as mensagens fluem das exchanges para as filas.
+
+48
+00:04:26.260 --> 00:04:31.420
+Um Biden é essencialmente uma relação entre uma exchange e uma fila,
+
+49
+00:04:31.580 --> 00:04:39.020
+que diz assim, essa fila está interessada em mensagens desta exchange de acordo com essa regra,
+
+50
+00:04:39.680 --> 00:04:45.300
+que aí nós podemos definir com headers ou com a famosa routing key.
+
+51
+00:04:45.860 --> 00:04:51.920
+Para exchanges, direct e topic, o Biden inclui esta routing key,
+
+52
+00:04:52.040 --> 00:04:56.200
+que é comparada com a routing key da mensagem que foi publicada
+
+53
+00:04:56.200 --> 00:05:03.240
+para determinar se a mensagem deve ser encaminhada para a fila vinculada.
+
+54
+00:05:03.240 --> 00:05:09.200
+Nós vamos ver também esses detalhes mais para frente quando tiver codificação.
+

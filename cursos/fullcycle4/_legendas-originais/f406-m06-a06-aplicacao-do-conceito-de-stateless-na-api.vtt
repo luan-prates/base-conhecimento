@@ -1,0 +1,1398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.140
+Salve, beleza? Continua a nossa saga aqui no nosso curso de REST.
+
+2
+00:00:04.620 --> 00:00:12.540
+Um detalhe que vai matar a nossa API, ela está quebrando daqueles princípios fundamentais,
+
+3
+00:00:12.540 --> 00:00:19.080
+é a questão de ser stateless. Aquela parte só do cart ali, ela atrapalha todo o resto.
+
+4
+00:00:19.240 --> 00:00:24.120
+Se eu quiser escalar essa aplicação, mesmo que mantendo o estado da sessão fora,
+
+5
+00:00:24.660 --> 00:00:28.360
+nós vamos ter o problema de sempre recuperar essa sessão.
+
+6
+00:00:28.360 --> 00:00:33.720
+A ideia é sempre que o cliente passe todas as informações
+
+7
+00:00:33.720 --> 00:00:37.400
+para o servidor conseguir processar aquela chamada
+
+8
+00:00:37.400 --> 00:00:41.400
+sem que ele tenha que depender de nenhum estado.
+
+9
+00:00:41.520 --> 00:00:43.320
+Então nós vamos resolver isso aqui nessa aula.
+
+10
+00:00:43.320 --> 00:00:44.280
+que depender de nenhum estado. Então nós vamos resolver isso aqui nessa aula.
+
+11
+00:00:47.860 --> 00:00:52.140
+Primeiro, vamos relembrar uma restrição de negócio que tem nessa nossa API em relação
+
+12
+00:00:52.140 --> 00:00:56.280
+ao cart. Eu sou um usuário que não estou autenticado
+
+13
+00:00:56.280 --> 00:00:59.020
+no momento ali, estou vendo a listagem de produtos
+
+14
+00:00:59.020 --> 00:01:02.540
+e não preciso estar autenticado para poder lidar com o carrinho.
+
+15
+00:01:03.560 --> 00:01:08.220
+Alguns sites exigem que você esteja autenticado, já outros não.
+
+16
+00:01:08.440 --> 00:01:14.500
+Mas o que é bem comum é que você não esteja autenticado e você tenha que manipular o carrinho.
+
+17
+00:01:14.500 --> 00:01:22.780
+Então, como que a gente vai manter esse carrinho, até mesmo mantendo ele no banco de dados,
+
+18
+00:01:24.100 --> 00:01:27.880
+ele no banco de dados, né, pra que a gente salve, né, se a pessoa foi pra
+
+19
+00:01:27.880 --> 00:01:31.800
+outro navegador, foi pro celular fazer a compra e tal,
+
+20
+00:01:32.160 --> 00:01:36.100
+ela não perca as informações
+
+21
+00:01:36.100 --> 00:01:39.680
+do carrinho. Então nós vamos continuar armazenando no banco de dados.
+
+22
+00:01:39.680 --> 00:01:43.540
+Isso aqui não tem problema nenhum. O problema tá justamente em lidar com a
+
+23
+00:01:43.540 --> 00:01:48.180
+sessão, Toda vez que acontece
+
+24
+00:01:48.180 --> 00:01:52.100
+aquele barra items, que depois que a gente refatorou, ele vai lá
+
+25
+00:01:52.100 --> 00:01:56.240
+e gera o carrinho com a regra de negócio
+
+26
+00:01:56.240 --> 00:02:00.160
+e salva o carrinho aqui na sessão. Nós não podemos
+
+27
+00:02:00.160 --> 00:02:03.400
+trabalhar com sessão mais. Então vamos pensar assim
+
+28
+00:02:03.400 --> 00:02:09.400
+eu não posso trabalhar com osessão mais. Então vamos pensar assim, eu não posso trabalhar com os ID's do carrinho, porque nós estamos
+
+29
+00:02:09.400 --> 00:02:16.560
+trabalhando no banco de dados com o ID autoincrementado, isso aqui ajuda a recuperar o registro rapidamente.
+
+30
+00:02:17.980 --> 00:02:25.820
+Eu não posso expor isso aqui, porque senão alguém pode tentar pegar o carrinho de alguém,
+
+31
+00:02:26.120 --> 00:02:29.640
+e eu até coloquei uma relação com o customer,
+
+32
+00:02:30.260 --> 00:02:33.460
+mas essa relação aqui, ela seria preenchida depois,
+
+33
+00:02:33.560 --> 00:02:34.980
+no momento que eu estou terminando ali o pedido,
+
+34
+00:02:35.060 --> 00:02:38.360
+só para poder relacionar ali o carrinho com o customer,
+
+35
+00:02:38.500 --> 00:02:40.240
+mas ela pode ser nul.
+
+36
+00:02:40.860 --> 00:02:43.140
+Então, eu não vou poder lidar com esse ID aqui.
+
+37
+00:02:43.140 --> 00:03:08.840
+Eu posso gerar um ID único, muito difícil de adivinhar, e sempre transacionar ele na API para poder fazer as operações, garantindo essa segurança. um UUID auxiliar que é muito utilizado. Então, a gente vai colocar aqui um column do type urm.
+
+38
+00:03:10.040 --> 00:03:12.540
+E eu já posso pedir para ele poder gerar isso para mim
+
+39
+00:03:12.540 --> 00:03:14.620
+no momento que ele vai cadastrar lá no banco de dados.
+
+40
+00:03:14.720 --> 00:03:19.260
+Então, esse generated UUID já gera para mim.
+
+41
+00:03:19.260 --> 00:03:22.440
+O UUID é o formato aqui em hexadecimal,
+
+42
+00:03:22.540 --> 00:03:27.760
+que é separado por...ado por um exemplo com o próprio
+
+43
+00:03:27.760 --> 00:03:30.160
+será que é minha IA?
+
+44
+00:03:31.780 --> 00:03:36.020
+Pegou aqui um exemplo, o UI de versão 4 que a gente está utilizando
+
+45
+00:03:36.020 --> 00:03:39.360
+tem esse 4 aqui, e é esse hash
+
+46
+00:03:39.360 --> 00:03:43.700
+separado por 1, 2, 3, 4, 5 blocos
+
+47
+00:03:43.700 --> 00:03:46.040
+isso aqui é muito difícil de gerar separado por um, dois, três, quatro, cinco blocos.
+
+48
+00:03:49.900 --> 00:03:50.500
+Isso aqui é muito difícil de gerar UIDs iguais,
+
+49
+00:03:57.060 --> 00:03:57.240
+a chance é assim, é tão pequena que não vale nem a pena a gente se preocupar.
+
+50
+00:04:02.360 --> 00:04:06.820
+Então, alguém dificilmente iria adivinhar um UID de um carrinho de alguém, mesmo se adivinhasse, não seria um grande problema,
+
+51
+00:04:06.920 --> 00:04:11.360
+porque depois também que esse carrinho estivesse aqui com o Customer, a gente poderia fazer uma validação,
+
+52
+00:04:11.740 --> 00:04:15.800
+só pode acessar ali o cart se você for realmente o Customer, enfim.
+
+53
+00:04:16.520 --> 00:04:17.480
+Então, beleza.
+
+54
+00:04:18.820 --> 00:04:20.300
+Eu consigo trabalhar dessa forma aqui.
+
+55
+00:04:20.400 --> 00:04:31.740
+Agora, o nosso desenho da API também, ele está errado, né, porque a gente está fazendo barra cart items e muitas vezes a gente peca nisso.
+
+56
+00:04:32.100 --> 00:04:38.880
+Eu estou fazendo aqui criação do carrinho mais itens.
+
+57
+00:04:39.560 --> 00:04:45.700
+E muitas vezes esses designs que eu estou fazendo várias coisas ao mesmo tempo e não que eu não possa fazer,
+
+58
+00:04:46.160 --> 00:04:48.240
+mas é que às vezes o front-end que vai
+
+59
+00:04:48.240 --> 00:04:50.240
+consumir isso aqui, não, já faz isso aí de uma
+
+60
+00:04:50.240 --> 00:04:51.900
+vez que eu não quero ficar fazendo
+
+61
+00:04:51.900 --> 00:04:54.400
+duas chamadas, é difícil de tratar.
+
+62
+00:04:55.000 --> 00:04:55.400
+Poxa!
+
+63
+00:04:56.540 --> 00:04:58.600
+A não ser que você tenha uma restrição de rede
+
+64
+00:04:58.600 --> 00:04:59.720
+e tal, um motivo
+
+65
+00:04:59.720 --> 00:05:04.460
+justificável pra poder
+
+66
+00:05:04.460 --> 00:05:05.880
+fazer tudo num lugar só,
+
+67
+00:05:06.640 --> 00:05:10.340
+não dá pra gente poder justificar dessa forma.
+
+68
+00:05:11.120 --> 00:05:13.640
+Eu estou juntando as duas coisas num lugar só,
+
+69
+00:05:14.140 --> 00:05:17.640
+eu deveria criar o carrinho e depois fazer as coisas no carrinho.
+
+70
+00:05:18.120 --> 00:05:28.080
+Então, o que a gente vai mudar aqui em relação a esse cart. Nós vamos criar aqui um
+
+71
+00:05:28.080 --> 00:05:30.620
+create a cart
+
+72
+00:05:30.620 --> 00:05:37.780
+e aí eu vou fazer um post http://localjornaporta3000
+
+73
+00:05:37.780 --> 00:05:42.080
+barra cart. Não preciso enviar nada, só estou
+
+74
+00:05:42.080 --> 00:05:45.540
+criando para ele poder gerar esse UUID para mim.
+
+75
+00:05:46.120 --> 00:05:48.380
+Então, coloco aqui três hashtags.
+
+76
+00:05:49.960 --> 00:05:52.740
+Aí eu vou ter o meu cart UUID.
+
+77
+00:05:54.880 --> 00:05:57.880
+Eu vou pegar aqui que ele vai acabar retornando, né?
+
+78
+00:05:58.800 --> 00:06:00.620
+E aí nós vamos usar daqui para baixo.
+
+79
+00:06:01.600 --> 00:06:05.240
+Então, eu tenho criar o carrinho e agora
+
+80
+00:06:05.240 --> 00:06:10.620
+olha como que fica bacana isso aqui porque eu posso mudar ele pra inclusive
+
+81
+00:06:10.620 --> 00:06:16.080
+aqui pode ser no plural recurso de carrinhos aqui também pode ficar no
+
+82
+00:06:16.080 --> 00:06:19.480
+plural e aí eu uso
+
+83
+00:06:20.500 --> 00:06:27.360
+arte eo id barra a itens então agora vai ficar um recurso alinhado,
+
+84
+00:06:27.440 --> 00:06:30.100
+estou acessando o carrinho específico ali
+
+85
+00:06:30.100 --> 00:06:33.000
+para poder adicionar os meus itens.
+
+86
+00:06:33.400 --> 00:06:35.320
+Então, eu envio o id do produto
+
+87
+00:06:35.320 --> 00:06:36.700
+e envio a quantidade.
+
+88
+00:06:37.400 --> 00:06:39.720
+Na hora que eu quiser pegar um carrinho,
+
+89
+00:06:41.720 --> 00:06:43.940
+eu passo também o meu uuid.
+
+90
+00:06:45.380 --> 00:06:48.260
+Na hora que eu quiser excluir um item do carrinho,
+
+91
+00:06:48.420 --> 00:06:50.680
+que fica tudo uma interface uniforme,
+
+92
+00:06:51.180 --> 00:06:54.660
+eu passo esse UUID também.
+
+93
+00:06:55.500 --> 00:06:59.240
+Então, acrescenta mais duas chaves aqui, deixa eu tirar.
+
+94
+00:07:00.680 --> 00:07:02.200
+A gente nem fez a implementação ainda,
+
+95
+00:07:02.580 --> 00:07:04.420
+mas o design já está ficando claro.
+
+96
+00:07:04.420 --> 00:07:05.160
+E aqui eu coloco o UUID também. A gente nem fez a implementação ainda, mas o design já está ficando claro, né?
+
+97
+00:07:08.120 --> 00:07:08.560
+E aqui eu coloco o UID também.
+
+98
+00:07:12.820 --> 00:07:14.120
+Então sempre a gente vai ter que lidar com esse UID aqui.
+
+99
+00:07:19.020 --> 00:07:20.740
+Tá? Então, agora está no plural, está muito mais normalizado.
+
+100
+00:07:29.100 --> 00:07:29.280
+Então agora, toda vez que a gente for lidar com a maioria das coisas aqui, elas vão usar o UUID.
+
+101
+00:07:48.380 --> 00:07:48.920
+Então, aqui, vou colocar assim, dois pontos, cart UUID, barra, posso colocar uma barra aqui antes, aqui eu vou só adicionar os itens, o carrinho já tem que existir,
+
+102
+00:07:52.600 --> 00:07:55.760
+na hora que eu quero pegar o carrinho tem que ser com UID, e aqui tem que ser
+
+103
+00:07:55.760 --> 00:08:00.840
+UID antes do itens também, no caso do clear.
+
+104
+00:08:00.840 --> 00:08:04.640
+Pronto. Então, vai mudar agora
+
+105
+00:08:04.640 --> 00:08:05.960
+a minha regra de negócio.
+
+106
+00:08:06.100 --> 00:08:12.200
+Então, vê que o design da sua API acaba gritando o que você tem que fazer na sua aplicação.
+
+107
+00:08:12.200 --> 00:08:20.800
+E às vezes o design grita de uma forma errada e você faz um desenho que fica, de certa forma, estranho.
+
+108
+00:08:21.760 --> 00:08:26.020
+Na hora que eu quiser pegar aqui um carrinho, eu vou pegar pelo UID. Eu poderia até
+
+109
+00:08:26.020 --> 00:08:28.380
+se eu quisesse sofisticar
+
+110
+00:08:28.380 --> 00:08:30.300
+mais esse serviço, eu posso passar o ID
+
+111
+00:08:30.300 --> 00:08:32.080
+ou o UID, eu sei que é a diferença
+
+112
+00:08:32.080 --> 00:08:33.420
+entre os dois, um é inteiro
+
+113
+00:08:33.420 --> 00:08:35.720
+e o outro é um UID,
+
+114
+00:08:35.980 --> 00:08:37.700
+aí eu poderia fazer uma consulta, tá?
+
+115
+00:08:38.160 --> 00:08:39.880
+Então, já fique registrado
+
+116
+00:08:39.880 --> 00:08:41.680
+essa situação que a gente poderia fazer.
+
+117
+00:08:42.160 --> 00:08:45.040
+Então, na hora de pegar aqui,
+
+118
+00:08:47.180 --> 00:08:47.260
+o cart a gente vai pegar pelo UID, né?
+
+119
+00:08:48.600 --> 00:08:50.400
+E aqui tem que ser string.
+
+120
+00:08:54.820 --> 00:08:54.880
+Esse addItemToCart aqui, a gente vai fazer uma modificação nele,
+
+121
+00:08:56.420 --> 00:08:56.980
+mas vamos aqui para o remove, né?
+
+122
+00:09:03.460 --> 00:09:31.000
+No remove, nós vamos receber o UUID que é string. Então, aqui aqui vou retirar esse cart id e aqui eu passo cart u id, e aqui a gente já pode usar direto.
+
+123
+00:09:31.840 --> 00:09:32.120
+Pronto.
+
+124
+00:09:34.160 --> 00:09:40.900
+Então, agora eu tenho esse addItemToCart, que estava muito estranho,
+
+125
+00:09:40.900 --> 00:09:45.300
+ele estava fazendo tudo num lugar só, nós vamos refatorá-lo.
+
+126
+00:09:45.860 --> 00:09:46.300
+Primeiro,
+
+127
+00:09:48.180 --> 00:09:49.860
+eu vou ter um apenas
+
+128
+00:09:49.860 --> 00:09:50.880
+create cart,
+
+129
+00:09:51.760 --> 00:09:54.120
+que eu posso passar o ID do customer
+
+130
+00:09:54.120 --> 00:09:56.180
+se eu tiver, mas não é obrigatório, né?
+
+131
+00:09:56.760 --> 00:09:58.080
+E esse ID do customer a gente pode
+
+132
+00:09:58.080 --> 00:09:59.320
+pegar lá do JWT,
+
+133
+00:09:59.320 --> 00:10:01.200
+esse serviço aqui não
+
+134
+00:10:01.200 --> 00:10:03.240
+importa com isso. Então,
+
+135
+00:10:03.400 --> 00:10:04.540
+vamos lá. Primeira coisa,
+
+136
+00:10:08.080 --> 00:10:08.240
+eu vou aceitar aqui essa sugestão do Co-Pilot,
+
+137
+00:10:09.980 --> 00:10:10.880
+porque ele pegou a ideia do que eu quero.
+
+138
+00:10:16.340 --> 00:10:16.580
+A gente vai tentar trabalhar aqui com o Customer ID,
+
+139
+00:10:17.840 --> 00:10:18.840
+então eu busco ele.
+
+140
+00:10:21.380 --> 00:10:23.200
+Se eu passei ele aqui,
+
+141
+00:10:29.080 --> 00:10:29.300
+tentei pesquisar e não existiu, lanço um erro, depois a gente faz um tratamento de erro melhor.
+
+142
+00:10:40.580 --> 00:10:44.260
+Agora, aqui esse if não precisa, porque ele já está fazendo aqui a questão da verificação, porque se eu tenho o uid, ele vai retornar um erro se não existir o customer.
+
+143
+00:10:44.800 --> 00:10:45.040
+Aí eu faço o meu cart ligado aqui ao vai retornar um erro se não existir o customer.
+
+144
+00:10:49.560 --> 00:10:50.400
+Aí eu faço o meu cart ligado aqui ao customer, que pode ser no, não tem problema.
+
+145
+00:10:53.980 --> 00:10:54.980
+A data de criação já está automática,
+
+146
+00:10:58.340 --> 00:10:59.440
+poderia até ser uma data automática aqui, né?
+
+147
+00:11:04.600 --> 00:11:06.160
+A data de criação desse carrinho poderia ser, eu tenho uma createDateColon, aí a gente não precisa
+
+148
+00:11:06.160 --> 00:11:06.980
+nem fazer isso aqui.
+
+149
+00:11:09.820 --> 00:11:12.060
+Então, eu relacionei com o Customer, não tenho nenhum
+
+150
+00:11:12.060 --> 00:11:14.860
+item, salvei o meu carrinho, retornou,
+
+151
+00:11:14.860 --> 00:11:18.120
+que não preciso nem desse
+
+152
+00:11:18.120 --> 00:11:20.880
+await. Beleza.
+
+153
+00:11:21.320 --> 00:11:23.980
+Agora, o meu addItemToCart,
+
+154
+00:11:24.100 --> 00:11:50.400
+eu vou receber aqui o UUID, então aqui eu recebo o U e acrescentando como uma forma de verificar.
+
+155
+00:11:52.260 --> 00:11:57.400
+Aqui eu posso ter passado o Customer ID para poder pegar fazendo uma restrição.
+
+156
+00:11:57.560 --> 00:11:59.960
+Eu verifico pelo UID e pelo Customer.
+
+157
+00:12:00.100 --> 00:12:02.160
+Então, vamos colocar aqui, UID.
+
+158
+00:12:04.560 --> 00:12:05.280
+UID.
+
+159
+00:12:05.940 --> 00:12:09.460
+Vou montar o meu where, consulto o meu carrinho.
+
+160
+00:12:10.220 --> 00:12:14.060
+Aí aqui está a diferença, porque se o meu carrinho não existir,
+
+161
+00:12:15.760 --> 00:12:19.480
+se o meu carrinho não existir, eu não tenho mais essa criação.
+
+162
+00:12:19.720 --> 00:12:22.820
+Então, agora a minha regra de negócio fica bem melhor.
+
+163
+00:12:24.060 --> 00:12:28.040
+Na verdade, eu vou apenas lançar um erro aqui que o meu carrinho não existe.
+
+164
+00:12:28.140 --> 00:12:31.180
+Eu tenho que ter um carrinho para poder manusear.
+
+165
+00:12:31.180 --> 00:12:36.600
+E aqui no caso eu posso às vezes ter passado um UID com os dois não são obrigatórios, né?
+
+166
+00:12:37.780 --> 00:12:43.140
+Mas eu poderia até exigir que o UID fosse obrigatório e o Customer não.
+
+167
+00:12:44.620 --> 00:12:48.260
+Mas se eu passei a combinação dos dois aqui, ele vai consultar pelos dois.
+
+168
+00:12:48.900 --> 00:12:51.420
+Aí daqui para baixo é só a questão de se o item
+
+169
+00:12:51.420 --> 00:12:56.000
+ali com o produto existe, ele vai somar a quantidade, se não ele vai criar um novo e depois vai
+
+170
+00:12:56.000 --> 00:12:58.740
+salvar. Pronto. Então agora,
+
+171
+00:12:59.740 --> 00:13:02.920
+o que a gente vai fazer aqui no Routes?
+
+172
+00:13:03.100 --> 00:13:03.900
+O que a gente vai fazer aqui no routes, né?
+
+173
+00:13:03.760 --> 00:13:04.820
+Primeira coisa,
+
+174
+00:13:04.800 --> 00:13:07.220
+Primeira coisa.
+
+175
+00:13:08.560 --> 00:13:10.660
+Router post.
+
+176
+00:13:14.400 --> 00:13:15.580
+Aí eu vou chamar o meu serviço, instancio ele aqui.
+
+177
+00:13:18.720 --> 00:13:18.780
+Eu tento pegar o meu usuário autenticado,
+
+178
+00:13:23.280 --> 00:13:25.880
+no caso, quando eu acesso o objeto e o user ID não existir, né? Porque o que está acontecendo na questão de autenticação?
+
+179
+00:13:26.820 --> 00:13:29.840
+Vamos agora entender, né?
+
+180
+00:13:29.880 --> 00:13:33.220
+Quando eu recebo um token JWT,
+
+181
+00:13:33.720 --> 00:13:36.940
+vai ser esse middleware aqui do Express
+
+182
+00:13:36.940 --> 00:13:39.200
+que está fazendo o processamento para mim.
+
+183
+00:13:39.720 --> 00:13:44.220
+Ele verifica se o prefixo da rota é admin ou barra orders,
+
+184
+00:13:44.680 --> 00:13:45.780
+significa que são rotas
+
+185
+00:13:45.780 --> 00:13:47.660
+protegidas. Então, eu sei que
+
+186
+00:13:47.660 --> 00:13:50.060
+tem que ser uma rota protegida,
+
+187
+00:13:50.120 --> 00:13:51.620
+né? Então, eu vou verificar o header
+
+188
+00:13:51.620 --> 00:13:54.160
+authorization. Se eu não tiver o header,
+
+189
+00:13:54.600 --> 00:13:55.940
+aí que tá esse 200, a gente tem
+
+190
+00:13:55.940 --> 00:13:57.160
+que mexer nessas coisas depois.
+
+191
+00:13:58.300 --> 00:14:00.060
+Isso aqui foi colocado intencionalmente,
+
+192
+00:14:00.060 --> 00:14:02.040
+sem o devido uso ali do status code,
+
+193
+00:14:02.120 --> 00:14:05.880
+né? E aí ele vai pegar aqui o token, vai decodificar,
+
+194
+00:14:06.300 --> 00:14:08.440
+e aí ele coloca aqui o ID do usuário
+
+195
+00:14:08.440 --> 00:14:12.300
+nesse user ID, né, autenticação,
+
+196
+00:14:12.300 --> 00:14:13.800
+que está acontecendo.
+
+197
+00:14:13.980 --> 00:14:17.180
+Então isso aqui pode retornar apenas um undefined mesmo,
+
+198
+00:14:17.360 --> 00:14:17.860
+não tem problema.
+
+199
+00:14:19.160 --> 00:14:23.180
+E aí eu passei isso pra cá na hora de criar o carrinho,
+
+200
+00:14:23.280 --> 00:14:26.620
+não preciso mais disso, acabou. no caso da sessão.
+
+201
+00:14:27.580 --> 00:14:30.380
+Inclusive a sessão, para que a gente use sessão no Express,
+
+202
+00:14:30.620 --> 00:14:32.720
+tem que você instalar ali o Express Session
+
+203
+00:14:32.720 --> 00:14:39.000
+e colocar esse outro middle para ele poder inicializar a sessão.
+
+204
+00:14:39.220 --> 00:14:41.840
+A sessão é captografada, gera um cookie,
+
+205
+00:14:42.340 --> 00:14:43.840
+como a gente viu durante as aulas.
+
+206
+00:14:44.500 --> 00:14:45.800
+E tem outras opções aqui, se eu quero trabalhar gera um cookie como a gente viu durante as aulas e tem outras opções aqui
+
+207
+00:14:45.800 --> 00:14:47.660
+se eu quero trabalhar com um cookie
+
+208
+00:14:47.660 --> 00:14:50.500
+para HTTP ou HTTPS
+
+209
+00:14:50.500 --> 00:14:51.620
+eu colocaria aqui a
+
+210
+00:14:51.620 --> 00:14:54.160
+HTTPS control
+
+211
+00:14:54.160 --> 00:14:54.980
+enfim
+
+212
+00:14:54.980 --> 00:14:57.720
+não quero entrar nesses detalhes
+
+213
+00:14:57.720 --> 00:15:00.260
+mas então agora ele vai retornar ali o cart
+
+214
+00:15:00.260 --> 00:15:01.960
+eu vou fechar
+
+215
+00:15:01.960 --> 00:15:03.620
+aqui e agora o meu
+
+216
+00:15:03.620 --> 00:15:05.520
+addItems fica bem mais simples,
+
+217
+00:15:05.640 --> 00:15:08.740
+porque eu não dependo mais desse CartID aqui.
+
+218
+00:15:11.220 --> 00:15:16.520
+Posso estar autenticado e pegar o CustomerID,
+
+219
+00:15:16.660 --> 00:15:19.180
+apesar que ali no API HTTP a gente não está passando o token,
+
+220
+00:15:19.280 --> 00:15:21.680
+não sou obrigado a estar autenticado, né?
+
+221
+00:15:21.680 --> 00:15:28.260
+Mas a questão aqui vai ser que a gente vai passar o UUID, vamos colocar ele até em primeiro lugar, porque ele é obrigatório
+
+222
+00:15:28.260 --> 00:15:31.520
+eu vou passar aqui mais
+
+223
+00:15:31.520 --> 00:15:35.940
+REC PARAMS CART UUID, pronto
+
+224
+00:15:35.940 --> 00:15:40.060
+então não preciso salvar mais, ter estado nenhum
+
+225
+00:15:40.060 --> 00:15:42.820
+e aqui tem o retorno dos meus itens
+
+226
+00:15:42.820 --> 00:15:47.840
+agora aqui eu preciso também fazer a refatoração.
+
+227
+00:15:49.220 --> 00:15:50.920
+Eu posso pegar direto ali, então,
+
+228
+00:15:52.240 --> 00:15:56.660
+aqui vai ser REC, PARAMS, CART e o ID.
+
+229
+00:15:57.580 --> 00:15:59.300
+Porque ele é string, então não preciso fazer nada.
+
+230
+00:16:01.920 --> 00:16:08.420
+Aí aqui vai ser REC params, cart e o id
+
+231
+00:16:08.420 --> 00:16:12.640
+então eu tiro essa parte aqui da sessão, vou livrando
+
+232
+00:16:12.640 --> 00:16:15.180
+vai limpando a API
+
+233
+00:16:15.180 --> 00:16:20.060
+e aqui eu passo, poderia colocar uma variável direto, mas enfim
+
+234
+00:16:20.060 --> 00:16:25.040
+aí seriam outros detalhes, que a gente não tem que se preocupar aqui no curso
+
+235
+00:16:25.040 --> 00:16:28.480
+maravilha, livrei tudo de sessão
+
+236
+00:16:28.480 --> 00:16:34.320
+então não temos mais que ficar lidando com esse cookie
+
+237
+00:16:34.320 --> 00:16:35.980
+não tem aqui cookie também
+
+238
+00:16:35.980 --> 00:16:37.880
+aqui
+
+239
+00:16:37.880 --> 00:16:40.900
+e acabou, né?
+
+240
+00:16:40.980 --> 00:16:42.840
+acabou essa questão de cookie na nossa
+
+241
+00:16:42.840 --> 00:16:46.340
+aplicação.
+
+242
+00:16:46.340 --> 00:16:50.200
+Então, vamos fazer aqui o seguinte. Deixa eu ver se eu estou rodando aqui. Não estou rodando.
+
+243
+00:16:50.680 --> 00:16:58.360
+Então, npm run dev e vou fazer aqui, então, agora o post.
+
+244
+00:16:59.940 --> 00:17:03.800
+E não deu certo. Deixa eu ver se eu fiz alguma coisa errada aqui no routes.
+
+245
+00:17:03.780 --> 00:17:04.860
+E não deu certo, deixa eu ver se eu fiz alguma coisa errada aqui no routes.
+
+246
+00:17:09.180 --> 00:17:12.580
+Eu coloquei barra aqui, ele não...
+
+247
+00:17:14.140 --> 00:17:15.140
+Carts, né? Ah, eu já sei.
+
+248
+00:17:19.880 --> 00:17:21.820
+Eu tenho que chegar aqui, porque está no singular o prefixo, então eu tenho que colocar carts aqui.
+
+249
+00:17:22.260 --> 00:17:22.960
+Pronto.
+
+250
+00:17:23.580 --> 00:17:24.640
+Então, vamos lá.
+
+251
+00:17:28.060 --> 00:17:32.980
+Primeiro eu tenho que criar um produto, né, pra poder brincar Então eu crio o produto ali com id 1, ele já tá ali numa variável
+
+252
+00:17:32.980 --> 00:17:35.960
+Então agora eu posso criar o carrinho
+
+253
+00:17:35.960 --> 00:17:40.760
+Ó, criei com customer null, e tá aqui o meu UUID, né
+
+254
+00:17:40.760 --> 00:17:45.860
+Então ele já tá armazenado nessa variável aqui, então na hora que eu for adicionar um novo item,
+
+255
+00:17:48.060 --> 00:17:49.680
+inclusive aqui ficou tudo errado, né?
+
+256
+00:17:49.840 --> 00:17:51.000
+Tinha mais duas chaves.
+
+257
+00:17:52.700 --> 00:17:53.840
+E a minha, quando eu fiz
+
+258
+00:17:53.840 --> 00:17:55.960
+essa chamada ali, ele pegou o valor lá e
+
+259
+00:17:55.960 --> 00:17:58.260
+quebrou. Às vezes verifique se a sua
+
+260
+00:17:58.260 --> 00:18:00.340
+API tá rodando aqui bonitinha, né?
+
+261
+00:18:01.100 --> 00:18:02.040
+Vamos fazer a chamada
+
+262
+00:18:02.040 --> 00:18:03.920
+de novo. E
+
+263
+00:18:03.920 --> 00:18:06.000
+acho que eu tenho que...
+
+264
+00:18:06.000 --> 00:18:10.000
+CartNotFound vamos fazer aqui novamente.
+
+265
+00:18:10.000 --> 00:18:13.000
+Deixa eu criar um novo produto.
+
+266
+00:18:13.000 --> 00:18:15.000
+A minha API quebrou.
+
+267
+00:18:20.000 --> 00:18:22.000
+Então, vamos criar um novo produto.
+
+268
+00:18:25.220 --> 00:18:27.620
+Criaram um carrinho, ele gerou lá o novo UID.
+
+269
+00:18:29.100 --> 00:18:30.000
+Vou adicionar um item.
+
+270
+00:18:32.000 --> 00:18:34.320
+E ele está fazendo alguma coisa errada.
+
+271
+00:18:35.760 --> 00:18:39.020
+Ele cart, ele not found, então ele chegou lá dentro do serviço.
+
+272
+00:18:40.520 --> 00:18:43.720
+Então, na hora de adicionar o item aqui, vamos pegar.
+
+273
+00:18:47.180 --> 00:18:48.120
+Route, se eu fiz alguma coisa de errado aqui.
+
+274
+00:18:51.300 --> 00:18:54.240
+Ah, eu estou convertendo isso aqui para... o que eu converti? Porque eu não mudei aqui para string, né?
+
+275
+00:18:56.260 --> 00:18:58.840
+Pronto. Então vamos lá.
+
+276
+00:18:59.300 --> 00:19:02.980
+Está funcionando bonitinho lá. Vamos
+
+277
+00:19:02.980 --> 00:19:05.120
+criar um produto. bonitinho lá vamos criar
+
+278
+00:19:05.120 --> 00:19:08.200
+um produto
+
+279
+00:19:08.200 --> 00:19:09.200
+e agora
+
+280
+00:19:09.200 --> 00:19:12.120
+criamos o carrinho
+
+281
+00:19:12.120 --> 00:19:18.320
+adicionamos um item, o que ele está achando agora ainda?
+
+282
+00:19:18.320 --> 00:19:20.840
+tem alguma coisa errada ainda?
+
+283
+00:19:20.840 --> 00:19:22.260
+vamos ver
+
+284
+00:19:22.260 --> 00:19:24.620
+estou passando o UID para cá
+
+285
+00:19:24.620 --> 00:19:26.020
+addItemToCart
+
+286
+00:19:26.020 --> 00:19:35.800
+Vamos fazer aqui um
+
+287
+00:19:35.800 --> 00:19:37.760
+Console.log
+
+288
+00:19:37.760 --> 00:19:39.720
+No data
+
+289
+00:19:39.720 --> 00:19:50.040
+Então Então Na verdade não precisa nem criar o produto pra poder testar
+
+290
+00:19:50.040 --> 00:19:54.020
+Só enviar aqui, vamos ver
+
+291
+00:19:54.020 --> 00:19:56.640
+Ele tá pegando
+
+292
+00:19:56.640 --> 00:19:58.780
+Ah, já sei o que eu fiz aqui
+
+293
+00:19:58.780 --> 00:20:01.620
+Eu esqueci de colocar aqui em cima
+
+294
+00:20:01.620 --> 00:20:03.480
+O name, né?
+
+295
+00:20:03.700 --> 00:20:07.360
+Aí ele não tá pegando aqui o valor. Show de bola.
+
+296
+00:20:08.620 --> 00:20:13.040
+Então deixa eu tirar com só o log aqui, que eu acredito que deve dar certo.
+
+297
+00:20:16.600 --> 00:20:17.940
+Então eu crio um produto.
+
+298
+00:20:21.660 --> 00:20:22.800
+Criei o meu carrinho.
+
+299
+00:20:24.800 --> 00:20:28.760
+E tá aí, adicionei um item. se eu ficar adicionando vários ali com o mesmo produto
+
+300
+00:20:28.760 --> 00:20:33.960
+ele vai apenas mudar a quantidade, então eu posso remover, por exemplo, o item 1
+
+301
+00:20:33.960 --> 00:20:39.740
+acho que eu tinha 18 antes, né, e agora eu posso consultar aquele carrinho
+
+302
+00:20:39.740 --> 00:20:45.100
+e na hora de consultar o carrinho
+
+303
+00:20:45.100 --> 00:20:47.180
+Deixa eu ver se eu tô pegando aqui os itens
+
+304
+00:20:47.180 --> 00:20:49.860
+Pior que eu estou pegando
+
+305
+00:20:49.860 --> 00:20:53.900
+Vamos fazer aqui uma
+
+306
+00:20:53.900 --> 00:20:56.280
+Uma consulta
+
+307
+00:20:56.280 --> 00:20:58.340
+Ou melhor, vou adicionar um novo item de novo
+
+308
+00:20:58.340 --> 00:21:00.580
+E ele quebrou
+
+309
+00:21:00.580 --> 00:21:03.880
+Ah, porque eu fiz um save lá, né
+
+310
+00:21:03.880 --> 00:21:07.900
+Toda vez que eu faço um save ele res reseta o banco, eu tenho que tomar cuidado com isso.
+
+311
+00:21:08.500 --> 00:21:12.140
+Então, eu tenho que rodar aqui de novo, porque ele quebrou
+
+312
+00:21:12.140 --> 00:21:15.060
+o servidorzinho ali.
+
+313
+00:21:17.340 --> 00:21:19.080
+Então, vamos lá. Eu vou criar.
+
+314
+00:21:22.220 --> 00:21:24.460
+Criou um outro carrinho ali, não tem problema.
+
+315
+00:21:24.460 --> 00:21:26.380
+Aí eu vou adicionar aqui alguns itens. Vou criar um outro carrinho ali, não tem problema.
+
+316
+00:21:26.380 --> 00:21:30.720
+Aí vou adicionar aqui alguns itens e eu quero consultar.
+
+317
+00:21:30.720 --> 00:22:16.320
+Ele está vindo sem os itens aqui. Na hora de retornar, vou o post de um item e consultei.
+
+318
+00:22:16.320 --> 00:22:30.080
+Eu sei o que é? A gente vai ter que fazer aqui, na verdade seria interessante, colocar um
+
+319
+00:22:30.080 --> 00:22:39.220
+um wagger igual a true, que ele faz o carregamento lazy dos relacionados, né?
+
+320
+00:22:41.220 --> 00:22:45.000
+Inclusive, dessa forma, aí eu não preciso colocar esse...
+
+321
+00:22:47.000 --> 00:22:50.380
+Itens aqui, posso colocar...
+
+322
+00:22:50.380 --> 00:22:53.780
+Ele já vai carregar os Itens, eu só quero que ele carregue os produtos também.
+
+323
+00:22:54.720 --> 00:22:57.720
+Deixa eu ver se eu faço aqui o carregamento, eu não preciso aqui também.
+
+324
+00:23:00.400 --> 00:23:03.700
+E na hora de remover o item não, aqui na hora de fazer o Clear,
+
+325
+00:23:04.920 --> 00:23:06.280
+também eu não preciso.
+
+326
+00:23:08.500 --> 00:23:15.580
+Fechou, agora só que refatoração que a gente fez para poder expurgar a nossa aplicação.
+
+327
+00:23:15.780 --> 00:23:19.980
+Então vamos criar aqui um novo produto, então vamos criar um produto.
+
+328
+00:23:21.700 --> 00:23:26.220
+Agora vem a criação do carrinho eu tenho o carrinho número 1
+
+329
+00:23:26.220 --> 00:23:28.640
+aí eu vou adicionar vários itens
+
+330
+00:23:28.640 --> 00:23:32.760
+aí eu faço aqui a remoção
+
+331
+00:23:32.760 --> 00:23:34.440
+depois pego
+
+332
+00:23:34.440 --> 00:23:37.780
+ele tá vazio, né, porque eu só tinha um item
+
+333
+00:23:37.780 --> 00:23:40.320
+e aqui vamos adicionar de novo
+
+334
+00:23:40.320 --> 00:23:42.500
+um novo item
+
+335
+00:23:42.500 --> 00:23:46.120
+que agora ele tem um com produto.
+
+336
+00:23:47.580 --> 00:23:51.680
+E se eu fizer o clear, consultando
+
+337
+00:23:51.680 --> 00:23:55.220
+novamente, está vazio. Então, agora, pessoal, nós temos
+
+338
+00:23:55.220 --> 00:23:59.620
+uma maneira de permitir que usuários não autenticados
+
+339
+00:23:59.620 --> 00:24:03.320
+criem seus carrinhos. Esses carrinhos vão ficar privados através
+
+340
+00:24:03.320 --> 00:24:04.120
+desse UID.
+
+341
+00:24:04.140 --> 00:24:09.780
+os seus carrinhos, esses carrinhos vão ficar privados através desse UID muito difícil de colidir e de alguém adivinhar
+
+342
+00:24:09.780 --> 00:24:13.680
+nós podemos ter réplicas à vontade, então veja
+
+343
+00:24:13.680 --> 00:24:17.540
+a importância e às vezes as transformações que tem que passar
+
+344
+00:24:17.540 --> 00:24:21.760
+nós mexemos aqui em quantos arquivos, até que foi em poucos arquivos porque
+
+345
+00:24:21.760 --> 00:24:26.500
+eu já deixei previamente ajustado isso daí também.
+
+346
+00:24:26.900 --> 00:24:36.920
+Mas depois eu vou acabar mudando aqui o readme, porque agora o readme vai ficar melhor do que estava antes aqui em relação ao cart,
+
+347
+00:24:36.960 --> 00:24:38.620
+que tem esse UID aqui.
+
+348
+00:24:39.200 --> 00:24:39.640
+Show de bola.
+
+349
+00:24:40.040 --> 00:24:42.860
+Então vamos continuar nossa saga, é isso aí e até a próxima.
+

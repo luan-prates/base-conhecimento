@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.530
+Olá, pessoal. Seja bem-vindo à nossa sexta aula. Nessa aula, vamos detalhar bastante sobre logs e métricas isolados. Vamos ver ali o porquê usar os logs isoladamente, as métricas isoladamente, no meio daquele mar de logs e métricas, tá certo? Então, qual é a importância de isolamento? A privacidade, o importante é que o tenant só acesse os logs e métricas dele.
+
+2
+00:00:21.530 --> 00:00:45.660
+Vai ser muito ruim se você tiver um trace ali e logs de outro tenant, tá? Vai ser muito... Vai passar uma péssima imagem da tua empresa ali. Você vai realmente misturar dados que não fazem sentido, tá? Depurar focado no cliente, ou seja, no que você precisa ali analisar, abrir o capô do carro e olhar o que está acontecendo, você consegue ver, ó, isso aqui é desse cliente, eu consigo separar ali de uma forma eficiente, né?
+
+3
+00:00:45.660 --> 00:01:12.050
+Eu não faço uma mistura de dados, uma mistura que não faz sentido nenhum. Monitoramento de SLA, será que eu estou cumprindo realmente aquele contrato de 99,9% de disponibilidade do meu software? Tem algum momento que eu falhei nisso? Às vezes tem cliente que exige, que comprove ali que você esteja 99,9% no ar para ele. E o faturamento também. Às vezes o cliente começa a demandar mais do uso, você provavelmente vai ter que cobrar mais também por isso.
+
+4
+00:01:12.050 --> 00:01:28.590
+Isso também vai incidir ali na proteger a questão de relação de custo e receita da tua empresa, tá? Otimização de recursos de infraestrutura. Você consegue entender ali quem são os barulhentos que estão consumindo muito. E se fizer sentido ele consumir aquilo tudo, você pode mudar ele de classe, de instância, por exemplo,
+
+5
+00:01:28.860 --> 00:01:45.040
+um banco de dados ou uma máquina mais poderosa que vai atender ele ali junto com outros que faz mais sentido e deixar os meros mortais aqui nas máquinas mais simples, tá bom? E vai também essa questão de capacidade, ele armazena mais, então tem que dar mais disco pra ele, por exemplo, tá?
+
+6
+00:01:45.040 --> 00:02:05.550
+E mais importante, que às vezes algumas empresas negligenciam, mas eu tenho certeza que você não vai fazer, é a questão de auditoria. Imagine você tem alguma questão de hacker, alguma questão de invasão, de brecha de segurança, você consegue auditar onde está o teu problema através de tênis, através de logs, saber onde está acontecendo.
+
+7
+00:02:05.550 --> 00:02:18.290
+e fazer aquele forense naqueles dados e fechar essas brechas do teu software, deixando ele cada vez mais robusto. Então, esses dados, gente, são de extrema importância. Esse isolamento de logs e métricas é muito importante, tá certo?
+
+8
+00:02:18.790 --> 00:02:38.400
+O que significa isolar? Logs isolados, em definição, é o quê? Eu ter ali, naquele mar de logs, naquela montanha de logs, eu saber dizer, olha, aquele é desse tenant, esse é do tenant B. Então, eu consigo depurar os dados daquele tenant, eu consigo fazer uma auditoria em cima daqueles logs daquele tenant. É muito importante isso. Em metrics isolados,
+
+9
+00:02:38.400 --> 00:03:01.930
+Qual a definição? Métricas são CPU, memória, tempo de resposta, tá bom? Isso vai medir a performance do meu sistema e o uso de recursos do meu sistema. Então, nos dois, o que tem similaridade é o carimbão lá do tenant ID. Isso aqui é daquele tenant. Então, eu consigo isolar, ver os logs e as métricas daquele usuário e ter o meu insight ali, ter minha análise muito bem feita, tá bom?
+
+10
+00:03:01.930 --> 00:03:24.250
+importante não misturar, porque dado misturado é muito ruim, tá certo? E qual é o pré-requisito essencial? Onde o tenant ID pode vir? Muitas vezes ele pode vir no header, no X-tenant ID. O JWT, se ele chegar ali na tua camada. O subdomínio, já vê essa estratégia também, você coloca ali no subdomínio da URL. O tenant ou URL também, né? Vai estar ali no...
+
+11
+00:03:24.250 --> 00:03:50.630
+O dado do URL é muito pouco usado. É mais usado o header ou o JWT. E como esse tendente AD é propagado sempre através do contexto e do tracing, ele vai para frente, ele segue a vida. Eu trouxe aqui um infográfico de exemplo. Eu tenho um usuário ali, o ID dele do usuário é 123 e o tendente é XYZ. Ele está acessando a tua aplicação através de um token JWT que identifica ele, tem esses dados lá dentro do token. Ele faz um acesso através do teu firewall,
+
+12
+00:03:50.630 --> 00:04:20.410
+E no teu Apigate, normalmente o que as pessoas fazem quando trabalham com header? Elas convertem esse JWT em um XTendency ID para propagar esse header dentro das aplicações. O JWT fica até aqui e daqui para frente ele vai como um header. É uma boa estratégia, muito bem utilizada também. Então esse header chega aqui no teu back-end, o teu back-end o que ele faz? Esse é o Tendency ID, então eu vou injetar no meu contexto ali na porta de entrada, que é o meu REST Controller, por exemplo,
+
+13
+00:04:20.410 --> 00:04:43.080
+E tudo o que vier para frente ali, por exemplo, passou pelo controler, passou por um use case, um service, passou por um repository, isso está gerando logs, está gerando métricas, está gerando traces. Então, tudo isso vai ter ali, o tenant é de carimbado, porque ele já foi injetado no contexto, ou seja, logo na porta de entrada, isso aqui que chegou é daquele tenant. Então, tudo aqui para frente vai ter ali o caixazinho, o tenant
+
+14
+00:04:43.080 --> 00:04:54.790
+XYZ. Muito fácil, né gente? Muito legal também. Então tenha esse infográfico na cabeça. O cara que tá lá na ponta, até o dado lá final, vai ter identificação dele, certo? Muito bacana.
+
+15
+00:04:55.880 --> 00:05:25.550
+Eu trouxe aqui um exemplo de como implementar o isolamento de logs. A primeira coisa é geração de logs com o tenant ID. Eu trouxe um exemplo em Glow, que eu uso aqui o LogRus. E aí, como é que eu faço aqui? Então, eu tenho um tenant aqui, por exemplo, tenant prod123, é um exemplo de tenant. Eu tenho aqui a inserção do LogRus. E aí, eu digo que eu quero sempre no formato JSON, meus logs vão ser no formato JSON. E aí, eu faço aqui, eu criei um log, o log with fields. Aí, o tenant ID aqui injetado, o user ID, qual é a operation login e a informação que eu quero.
+
+16
+00:05:25.550 --> 00:05:55.030
+Olha o Tenant ID aqui, garantindo que o outro cara está aí. Aqui um outro exemplo de um log de erro. Eu tenho aqui um outro log de Tenant ID que está aqui. Um erro código. Aconteceu um 401. A mensagem é credenciais inválidas e o erro é uma falha na autenticação. Então, quando isso for chegar lá na minha ferramenta de monitoramento, eu vou conseguir ver porque o meu Tenant foi instrumentado aqui diretamente. Está vendo? Outro exemplo aqui. Um outro Tenant. Tenant ID dev 002. Então, eu consigo separar muito bem ali um log de um usuário para um log de outro.
+
+17
+00:05:55.030 --> 00:06:14.570
+E qual é a segunda etapa? A configuração do Agente de Logos, o PromptPay, por exemplo, para o lock. Eu tenho ali no JSON que eu vou estar coletando, o tenant.id vai estar lá. Então o próprio lock já recebe isso lá. Olha, eu já vou começar aqui a expressão ali, o meu label é o tenant.id, tá bom? Extremamente importante. Olha, gente, como já fica...
+
+18
+00:06:14.570 --> 00:06:40.370
+Tudo casadinho, tudo bonitinho, encaixadinho, legal, né? E aí eu quero ver no Grafana. O Grafana vai usar o lock como base de dados, vai se conectar via DataSense e eu consigo ali, ó, o job é o app tal, MyApp aqui, o nome da sua aplicação, e o tenant ID é esse, tá? E aí eu consigo fazer, olha, tipo, filtrar logs de um tenant específico, ó, ou filtrar erros para um tenant. Eu faço o filtro do log e eu quero que também sejam ali erros, que vai aparecer esse cara aqui. Olha, gente, como a vida fica fácil, né?
+
+19
+00:06:40.370 --> 00:06:56.420
+Eu digo, tem esse trabalho de instrumentar, mas lá no final você vai ver o resultado, vai colher esses frutos, tá bom? Muito importante, muito legal. E aqui um outro exemplo de isolamento de médicas, agora também comprometidos. Dessa vez eu trouxe um exemplo em Java, eu tenho aqui a importação.
+
+20
+00:06:56.420 --> 00:07:19.860
+Eu tenho aqui um Counter, Request Counter, né? E aí, esse aqui é um Service, tá? De Tenant Metrics. E aí, eu tenho aqui a injeção, né? O método construtor. E aqui, eu tenho um método Record Request, né? Eu passo o Tenant ID e ele vai incrementar o contador adicionando o Tenant ID como tag, né? Cada requisição que acontecer, ele vai adicionar o Tenant ID e ter uma requisição daquele Tenant. Então, aqui, ó.
+
+21
+00:07:19.860 --> 00:07:36.520
+Vamos dizer que daqui seria um arquivo controlador REST agora, que injeta esse cara aqui lá dentro e diz, olha, TenantMatchService, recordREST, o TenantID é esse. Recebi ali a requisição, veio no header xTenantID, como eu já tinha dito que é uma das estratégias mais usadas, e aí eu consigo, o TenantID registra mais uma chamada.
+
+22
+00:07:36.520 --> 00:07:55.620
+O tenant chamou de novo esse endpoint aqui. Chamou e por aí vai. E aqui você consegue ver dentro do Datadog, se você tiver... Datadog não, perdão. Promit, você consegue ver esse gráfico ali de uma forma muito visual, muito interessante, tá certo?
+
+23
+00:07:55.620 --> 00:08:16.950
+E quais são os desafios e boas práticas de você trabalhar com esse tipo de log de isolamento? Principalmente a alta cardinalidade. Separar esses dados por tenant é uma cardinalidade muito alta, é um volume de trabalhos muito alto. E também de volume de dados. Vocês têm que se preocupar bastante com essa questão que é muito dado, é muito log que você vai processar.
+
+24
+00:08:16.950 --> 00:08:40.100
+é muita telemetria ali que você vai ter. A consistência desses dados também é importante, serem dados consistentes, tá? E a retenção desses dados diversos do custo, o que faz sentido armazenar, o que não faz sentido estragar ali, ó. Isso aqui já tá muito velho, eu vou dispensar isso aqui que não faz mais sentido, tá bom? E quais são as boas práticas que a gente tem ali com relação a logs isolados? Padronizar, sempre trabalhe com padronização.
+
+25
+00:08:40.100 --> 00:09:03.830
+Todos os meus logs vão estar dessa forma, todas as minhas métricas vão estar assim, a instrumentação antecipada também, o uso de OpenTelemetry para você não ficar preso a vendor, a mostragem de dados para poder você garantir, a agregação inteligente de dados que faça sentido, monitoramento de cardinalidade também, se está sendo feito da forma correta, e centralização desses dados nas ferramentas.
+
+26
+00:09:04.660 --> 00:09:29.330
+É bom que esses dados não fiquem espalhados, que eles fiquem concentrados ali num local único. Aí eu trouxe uma tabelinha aqui. Qual o principal objetivo do log isolado? Depuração granular, auditoria, rasteabilidade de eventos. E quais são as métricas isoladas? Permite monitoramento de performance, SLA, faturamento, identificação de consumo quando é uma métrica isolada. Volume de dados quando é um log é alto e variável, ou seja,
+
+27
+00:09:29.330 --> 00:09:52.610
+Você não sabe quando vai vir, é sempre muito logo que está chegando ali, tá? E depende também da verbosidade. Tem pessoas que colocam o stack trace ali de toda a operação, os logs ficam gigantescos, tá? Talvez não seja tão interessante esse stack trace tão grande, tá? E em métricas, é menor. Seja agregado em sites temporais ali, você consegue agregar ali. Ah, eu tenho ali chamadas de endpoint e tal. Então, está mais agregadinho, está mais simplificadinho.
+
+28
+00:09:52.610 --> 00:10:11.210
+O custo no log pode ser alto, armazenar todo aquele texto bruto ali é muito custoso, e em métricas geralmente é mais previsível. Ou seja, a cardinalidade alta aumenta também esse custo. Exemplo de uso para logs. Quais erros o tenant X teve na última hora?
+
+29
+00:10:11.210 --> 00:10:32.490
+Muito legal. Você vai ter um range de hora, vai estar o tentezinho ali, aí você consegue ver, através de logs, quantos logs de erro teve naquele ali. Você consegue calcular. E métricas aí. Qual a latência média do tenant Y nos últimos cinco minutos naquele endpoint ali, ou em todos os endpoints, qual foi a latência média ali? Olha, esse cliente está respondendo ali para ele um pouco lento. E aí, de logs, ferramentas comuns. Lock.
+
+30
+00:10:33.280 --> 00:11:00.110
+Elasticsearch Kibana ali também consegue. Splunk e Datadog Logs, você consegue também ver os logs lá. E de Metrics, você tem o Prometheus, tá? InfluxDB, Datadog Metrics ou New Relic, que são as APMs mais usadas de mercado ali. Tá bom, pessoal? Gente, isolamento é a base para a visibilidade em questão de multitenância eficaz, certo? Não vá trabalhar com multitenância e monitoramento sem você garantir que o carimbo do tenant ID esteja lá
+
+31
+00:11:00.570 --> 00:11:28.510
+registrado, o que, cara, vai ser muito difícil você não... Separar esses logs, aquele mar de logs, principalmente, o mar de métricas, sem garantir aquele dado daquele tenant, tá certo? E o que isso vai trazer? Controle, segurança e suporte pro ativo. Você vai conseguir filtrar instantaneamente, você vai ver a vida daquele cliente ali. Tá bom, pessoal? Espero que tenha ajudado vocês. Eu gostei muito também desse tema, é um tema bem legal. E te vejo na próxima aula.
+

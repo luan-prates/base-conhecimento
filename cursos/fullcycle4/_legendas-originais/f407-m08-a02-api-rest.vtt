@@ -1,0 +1,1218 @@
+WEBVTT
+
+1
+00:00:00.160 --> 00:00:03.940
+Bom pessoal, em primeiro lugar eu vou apresentar para vocês a aplicação REST.
+
+2
+00:00:04.060 --> 00:00:08.640
+Nós temos o client e o server. O server, como eu já disse, está desenvolvido em Node.
+
+3
+00:00:09.040 --> 00:00:14.340
+Aqui em Packed JSON nós podemos observar que a única dependência que nós temos é o Express.
+
+4
+00:00:14.980 --> 00:00:20.760
+Nós não temos aqui nenhuma dependência, nenhum package para coletar as métricas.
+
+5
+00:00:20.840 --> 00:00:24.440
+Nós vamos fazer isso utilizando o que a própria linguagem nos oferece,
+
+6
+00:00:24.500 --> 00:00:26.200
+porque eu quis manter da forma mais simples
+
+7
+00:00:26.200 --> 00:00:28.200
+possível para nós não termos
+
+8
+00:00:28.200 --> 00:00:29.840
+que entender como um determinado package
+
+9
+00:00:29.840 --> 00:00:32.180
+funciona, como coletar essas
+
+10
+00:00:32.180 --> 00:00:34.100
+métricas e assim por diante, porque isso pode ser algo
+
+11
+00:00:34.100 --> 00:00:36.080
+bem complicado. Como nós
+
+12
+00:00:36.080 --> 00:00:38.060
+queremos algo mais simples, nós vamos comparar
+
+13
+00:00:38.060 --> 00:00:40.040
+basicamente o throughput e
+
+14
+00:00:40.040 --> 00:00:42.120
+o tempo de execução, então
+
+15
+00:00:42.120 --> 00:00:46.180
+eu decidi não utilizar nenhuma outra ferramenta externa, certo?
+
+16
+00:00:46.180 --> 00:00:51.420
+Então vamos utilizar aqui somente o express para o nosso server em Node.
+
+17
+00:00:51.660 --> 00:00:57.280
+Para o nosso cliente que está em Python, observe aqui que nós temos aqui o arquivo main.py,
+
+18
+00:00:57.780 --> 00:01:03.300
+nós vamos utilizar um único package para nós coletarmos uma informação específica, tá?
+
+19
+00:01:03.360 --> 00:01:05.440
+Que eu não consegui coletar de forma nativa, porém
+
+20
+00:01:05.440 --> 00:01:07.900
+será algo bem simples. Agora
+
+21
+00:01:07.900 --> 00:01:10.420
+nós vamos dar uma olhada no arquivo server.js
+
+22
+00:01:10.420 --> 00:01:11.860
+primeiro nós estamos
+
+23
+00:01:11.860 --> 00:01:13.860
+aqui obtendo o nosso
+
+24
+00:01:13.860 --> 00:01:15.820
+express, porque é a forma mais simples
+
+25
+00:01:15.820 --> 00:01:17.400
+de nós criarmos uma aplicação
+
+26
+00:01:17.400 --> 00:01:19.780
+uma API REST aqui, uma das formas mais simples
+
+27
+00:01:19.780 --> 00:01:21.780
+é utilizando o express
+
+28
+00:01:21.780 --> 00:01:23.640
+nós conseguimos expor muito facilmente
+
+29
+00:01:23.640 --> 00:01:25.820
+um endpoint utilizando o Express, nós conseguimos expor muito facilmente um endpoint utilizando o Express.
+
+30
+00:01:26.240 --> 00:01:31.440
+Nós vamos utilizar a porta 5000, então nós vamos ouvir essa porta 5000,
+
+31
+00:01:31.440 --> 00:01:38.040
+e aqui eu estou configurando o Express para utilizar esse middleware,
+
+32
+00:01:38.100 --> 00:01:42.100
+esse middleware aqui que permite nós trabalharmos com o JSON.
+
+33
+00:01:42.740 --> 00:01:45.460
+Observe também que nós estamos aqui
+
+34
+00:01:45.460 --> 00:01:48.180
+importando esse performance hooks
+
+35
+00:01:48.180 --> 00:01:50.400
+porque através dele é possível
+
+36
+00:01:50.400 --> 00:01:51.500
+nós
+
+37
+00:01:51.500 --> 00:01:54.280
+capturarmos algumas estatísticas
+
+38
+00:01:54.280 --> 00:01:55.900
+de performance, daqui a pouco nós
+
+39
+00:01:55.900 --> 00:01:57.980
+iremos entender como funciona isso.
+
+40
+00:01:58.740 --> 00:01:59.840
+Aqui nós estamos
+
+41
+00:01:59.840 --> 00:02:02.060
+inicializando algumas variáveis
+
+42
+00:02:02.060 --> 00:02:04.020
+globais, porque nós,
+
+43
+00:02:04.180 --> 00:02:05.260
+como eu já disse anteriormente,
+
+44
+00:02:05.340 --> 00:02:06.840
+nós não iremos persistir
+
+45
+00:02:06.840 --> 00:02:09.800
+aquilo que nós recebemos em arquivo
+
+46
+00:02:09.800 --> 00:02:11.400
+ou em banco de dados,
+
+47
+00:02:11.800 --> 00:02:13.800
+nós vamos simplesmente manter os dados em memória
+
+48
+00:02:13.800 --> 00:02:15.020
+e é por isso que eles estão,
+
+49
+00:02:15.560 --> 00:02:18.200
+essas variáveis estão aqui sendo inicializadas
+
+50
+00:02:18.200 --> 00:02:19.920
+de forma global.
+
+51
+00:02:21.220 --> 00:02:22.980
+Em seguida, nós estamos utilizando
+
+52
+00:02:22.980 --> 00:02:24.780
+agora sim o nosso performance hooks,
+
+53
+00:02:24.780 --> 00:02:48.640
+nós podemos utilizar aqui o performance observer e através dele é possível nós mais afeta a performance das nossas aplicações.
+
+54
+00:02:49.180 --> 00:02:52.360
+Porque sempre que o Garbage Collector está em execução,
+
+55
+00:02:52.520 --> 00:02:55.820
+ele está verificando quais são os objetos que não estão sendo mais referenciados
+
+56
+00:02:55.820 --> 00:02:58.220
+e que podem ser liberados.
+
+57
+00:02:58.640 --> 00:03:02.120
+Então, quando o Garbage Collector está fazendo esse processo,
+
+58
+00:03:02.240 --> 00:03:05.420
+está sendo executado, ele suspende a execução da nossa aplicação.
+
+59
+00:03:06.060 --> 00:03:08.120
+Então, muitas vezes, se nós
+
+60
+00:03:08.120 --> 00:03:10.360
+não utilizamos a memória de uma forma consciente,
+
+61
+00:03:10.440 --> 00:03:12.180
+de uma forma eficiente,
+
+62
+00:03:13.000 --> 00:03:13.980
+a performance da nossa
+
+63
+00:03:13.980 --> 00:03:16.120
+aplicação será bastante degradada
+
+64
+00:03:16.660 --> 00:03:18.340
+pela execução do garbage collector.
+
+65
+00:03:18.560 --> 00:03:20.260
+É por isso que eu estou aqui
+
+66
+00:03:20.260 --> 00:03:22.140
+coletando essas informações,
+
+67
+00:03:22.740 --> 00:03:24.040
+não porque elas vão ser muito
+
+68
+00:03:24.040 --> 00:03:25.460
+úteis aqui na nossa análise,
+
+69
+00:03:25.540 --> 00:03:31.520
+na nossa comparação entre o GRPC e APIs REST,
+
+70
+00:03:31.520 --> 00:03:34.600
+para o nosso cenário eu acho que nem fará tanta diferença,
+
+71
+00:03:34.800 --> 00:03:39.840
+porém na maioria dos cenários é muito importante entender como o Garbage Collector está sendo executado.
+
+72
+00:03:40.300 --> 00:03:42.960
+E bom, utilizando esse Performance Observer aqui,
+
+73
+00:03:50.200 --> 00:03:54.340
+E bom, utilizando esse Performance Observer aqui, nós podemos coletar todas as estatísticas que ele nos oferece, inclusive de Garbage Collector. Nós fazemos isso através dessa função de callback.
+
+74
+00:03:54.680 --> 00:04:06.300
+Então sempre que existe uma nova estatística, sempre que o Garbage Collector executa, por exemplo, nós recebemos uma lista com essas estatísticas e nós podemos então adicionar essas novas informações
+
+75
+00:04:06.300 --> 00:04:15.960
+a nossa lista de status tá bom o que nós recebemos nessa lista é é uma lista claro né uma Rei com
+
+76
+00:04:15.960 --> 00:04:26.800
+objetos mais ou menos nesse formato tá com objetos do tipo performance entre onde nós temos o nome e nós temos o Entry Type. Para o Garbage Collector, nós temos aqui o tempo,
+
+77
+00:04:27.480 --> 00:04:31.220
+o horário de início da execução do Garbage Collector,
+
+78
+00:04:31.320 --> 00:04:32.640
+daquela coleta específica,
+
+79
+00:04:32.960 --> 00:04:37.760
+e nós temos o tempo que aquela coleta específica demorou para ser executada.
+
+80
+00:04:37.760 --> 00:04:42.140
+E aqui nós temos algo muito importante, que é o tipo do Garbage Collector.
+
+81
+00:04:43.520 --> 00:04:47.740
+Basicamente, quanto menor é esse tipo aqui, quanto menor é o kind,
+
+82
+00:04:48.120 --> 00:04:53.560
+mais eficiente e menos tempo demora a execução daquela coleta específica.
+
+83
+00:04:53.720 --> 00:04:57.660
+Esse kind 1, por exemplo, significa que o garbage collector está coletando
+
+84
+00:04:57.660 --> 00:05:02.000
+ou está verificando simplesmente aqueles objetos que foram criados recentemente.
+
+85
+00:05:02.440 --> 00:05:07.100
+Então ele faz uma busca bem superficial somente naquilo que foi criado mais recentemente
+
+86
+00:05:07.100 --> 00:05:10.080
+porque geralmente a maioria dos objetos
+
+87
+00:05:10.080 --> 00:05:12.200
+eles têm curta duração,
+
+88
+00:05:12.380 --> 00:05:15.140
+então eles não têm longa duração
+
+89
+00:05:15.140 --> 00:05:18.340
+e é por isso que o garbage collector do tipo 1
+
+90
+00:05:18.340 --> 00:05:20.900
+verifica somente esses objetos
+
+91
+00:05:20.900 --> 00:05:24.680
+e geralmente esses objetos são o que mais ocupa,
+
+92
+00:05:24.820 --> 00:05:27.780
+são os que mais ocupam a memória da nossa aplicação
+
+93
+00:05:27.780 --> 00:05:32.340
+quando nós estamos executando, quando nós estamos trabalhando com a memória de forma eficiente.
+
+94
+00:05:32.700 --> 00:05:39.400
+Agora, quando nós temos aqui o kind 2, o kind 4, o kind 8, temos até o kind 16,
+
+95
+00:05:40.020 --> 00:05:45.100
+quanto maior o número, mais tempo vai demorar o garbage collector para ser executado.
+
+96
+00:05:45.240 --> 00:05:50.580
+Ele vai fazer um tipo diferente de coleta, um tipo diferente de varredura.
+
+97
+00:05:51.120 --> 00:05:55.540
+Então o tipo 2, por exemplo, já vai verificar objetos que foram criados há mais tempo.
+
+98
+00:05:55.540 --> 00:05:58.460
+E é claro que ele vai demorar mais tempo para ser executado,
+
+99
+00:05:58.540 --> 00:06:02.660
+porque ele tem que varrer mais objetos na memória.
+
+100
+00:06:03.200 --> 00:06:06.300
+Então esse kind aqui, ele é muito importante
+
+101
+00:06:06.300 --> 00:06:09.080
+e é de fato que nós vamos armazenar.
+
+102
+00:06:09.280 --> 00:06:10.640
+A ideia é que a gente saiba
+
+103
+00:06:10.640 --> 00:06:13.260
+quantas coletas do tipo 1 foram realizadas,
+
+104
+00:06:13.380 --> 00:06:15.500
+quantas coletas do tipo 2 foram realizadas
+
+105
+00:06:15.500 --> 00:06:17.560
+e assim por diante, tá?
+
+106
+00:06:17.560 --> 00:06:20.180
+Então nós vamos agregar essas informações.
+
+107
+00:06:20.380 --> 00:06:23.840
+Então eu já vou pular aqui para o nosso log status,
+
+108
+00:06:24.500 --> 00:06:30.000
+que é onde... ou stats, né, de estatísticas, que é onde, de fato, nós fazemos a agregação dessas informações.
+
+109
+00:06:31.060 --> 00:06:46.340
+Observe aqui nesse console.log que sobre esse gcstatus aqui,
+
+110
+00:06:47.060 --> 00:06:53.360
+contando quantas vezes aconteceu uma determinada coleta para esse tipo específico.
+
+111
+00:06:53.360 --> 00:06:59.600
+Eu inicializo aqui um objeto, um map, com cada um dos tipos disponíveis
+
+112
+00:06:59.600 --> 00:07:02.980
+e cada um dos tipos disponíveis são inicializados com zero.
+
+113
+00:07:03.360 --> 00:07:09.460
+Então aqui no nosso reduce nós vamos incrementando para cada entrada daquele tipo específico.
+
+114
+00:07:09.720 --> 00:07:12.260
+Então, aqui nós temos as informações que nós precisamos.
+
+115
+00:07:12.720 --> 00:07:18.360
+Agora, voltando aqui, depois de nós entendermos como esse performance observer aqui funciona,
+
+116
+00:07:18.360 --> 00:07:24.800
+nós precisamos, de fato, chamar o observe para nós informarmos aqui quais são as entradas,
+
+117
+00:07:24.920 --> 00:07:29.800
+os tipos de entradas que nós queremos ler, que nós queremos observar.
+
+118
+00:07:29.800 --> 00:07:34.060
+No nosso caso, simplesmente as entradas do tipo de garbage collector.
+
+119
+00:07:35.020 --> 00:07:39.340
+Logo em seguida, nós temos uma função que coleta a utilização de memória.
+
+120
+00:07:39.880 --> 00:07:43.300
+Então, nós utilizamos aqui o process memory usage RSS,
+
+121
+00:07:43.960 --> 00:07:49.800
+que é o mesmo que nós utilizamos aqui para inicializar a nossa variável de pico de memória.
+
+122
+00:07:51.140 --> 00:07:54.380
+Então aqui nós vamos armazenar, como o próprio nome sugere,
+
+123
+00:07:54.480 --> 00:07:58.100
+o pico da memória, o máximo de utilização de memória que nós temos até aquele momento.
+
+124
+00:07:58.100 --> 00:08:02.840
+Nós inicializamos com a utilização de memória da nossa aplicação naquele momento.
+
+125
+00:08:03.140 --> 00:08:08.660
+O que esse MemoryUsage faz aqui é nos dar informações deação de memória da nossa aplicação naquele momento, o que esse memory usage faz aqui é nos dar informações de quanto de memória
+
+126
+00:08:08.660 --> 00:08:11.000
+o nosso processo está consumindo.
+
+127
+00:08:11.440 --> 00:08:18.340
+Através desse RSS aqui, dessa propriedade, nós obtemos ali quantos bytes
+
+128
+00:08:18.340 --> 00:08:20.960
+o nosso processo está alocando.
+
+129
+00:08:20.960 --> 00:08:23.660
+A mesma coisa para a média de memória.
+
+130
+00:08:23.820 --> 00:08:26.120
+Nós inicializamos aqui com o mesmo valor.
+
+131
+00:08:26.540 --> 00:08:27.700
+E aqui, nessa função
+
+132
+00:08:27.700 --> 00:08:30.100
+collectMemoryUsage, nós
+
+133
+00:08:30.100 --> 00:08:31.960
+instanciamos ou nós setamos
+
+134
+00:08:31.960 --> 00:08:33.960
+aqui uma variável currentMemory, que é o quanto
+
+135
+00:08:33.960 --> 00:08:36.080
+de memória nós estamos utilizando naquele exato momento,
+
+136
+00:08:36.720 --> 00:08:38.220
+verificamos se é necessário
+
+137
+00:08:38.220 --> 00:08:40.060
+nós atualizarmos a variável
+
+138
+00:08:40.060 --> 00:08:46.100
+de pico de memória, então nós pegamos aqui o máximo entre o pico de memória até aquele momento e a quantidade
+
+139
+00:08:46.100 --> 00:08:48.220
+corrente de memória que nós estamos utilizando
+
+140
+00:08:48.220 --> 00:08:50.460
+e depois atualizamos
+
+141
+00:08:50.460 --> 00:08:52.280
+a média de memória. Novamente,
+
+142
+00:08:52.720 --> 00:08:54.680
+a ideia aqui não é tanto a precisão,
+
+143
+00:08:54.820 --> 00:08:56.100
+mas é simplesmente para nós termos
+
+144
+00:08:56.100 --> 00:08:58.160
+uma noção de quanto de memória
+
+145
+00:08:58.160 --> 00:08:59.880
+nós estamos utilizando, quanto de memória
+
+146
+00:08:59.880 --> 00:09:02.020
+a nossa aplicação está alocando, certo?
+
+147
+00:09:02.600 --> 00:09:06.940
+Então, passamos aqui por essa parte de estatísticas,
+
+148
+00:09:07.040 --> 00:09:09.020
+como nós vamos coletar essas informações.
+
+149
+00:09:09.920 --> 00:09:15.040
+Eu não falei para vocês, mas nós temos as variáveis aqui de temperatura total,
+
+150
+00:09:15.440 --> 00:09:20.720
+umidade total, pressão total e a quantidade total de mensagens recebidas
+
+151
+00:09:20.720 --> 00:09:22.060
+ou de requisições recebidas.
+
+152
+00:09:22.460 --> 00:09:25.220
+E agora sim, agora nós temos o nosso endpoint de
+
+153
+00:09:25.220 --> 00:09:32.320
+fato o endpoint aqui utilizando o método post nós estamos utilizando aqui o sensor data que será o
+
+154
+00:09:32.320 --> 00:09:39.000
+nosso path e nós obtemos a nossa mensagem a partir de request body nós então incrementamos o nosso
+
+155
+00:09:39.000 --> 00:09:43.340
+total count porque nós acabamos de receber uma nova requisição incrementamos aqui também a
+
+156
+00:09:43.340 --> 00:09:46.280
+temperatura que nós que nós temos em total temperature,
+
+157
+00:09:46.460 --> 00:09:51.500
+então nós incrementamos com data.temperature, a mesma coisa para a umidade, para a pressão,
+
+158
+00:09:51.500 --> 00:09:58.740
+e para calcular a média, basta nós pegarmos esse total e dividirmos aqui pela quantidade total de requisições.
+
+159
+00:09:59.120 --> 00:10:04.740
+Então, matemática bem simples, não tem nenhum segredo, nós então coletamos a utilização de memória.
+
+160
+00:10:01.940 --> 00:10:02.360
+Matemática bem simples, não tem nenhum segredo.
+
+161
+00:10:04.720 --> 00:10:05.120
+Nós então coletamos a utilização de memória.
+
+162
+00:10:10.080 --> 00:10:10.180
+Então para cada mensagem nós estamos coletando, ou para cada requisição, melhor dizendo,
+
+163
+00:10:15.420 --> 00:10:15.840
+nós estamos coletando a utilização de memória pelo nosso processo, pela nossa aplicação.
+
+164
+00:10:21.080 --> 00:10:21.180
+Nós então setamos aqui o nosso response com o total received,
+
+165
+00:10:24.360 --> 00:10:25.100
+ou seja, a quantidade total de requisições recebidas até aquele momento,
+
+166
+00:10:27.480 --> 00:10:35.960
+a média de temperatura, de umidade e de pressão. E aqui, se nós alcançarmos um total de 100 mil chamadas, de 100 mil requisições,
+
+167
+00:10:36.340 --> 00:10:38.900
+nós então logamos as nossas estatísticas.
+
+168
+00:10:39.180 --> 00:10:44.280
+Esse 100 mil aqui é porque nós iremos testar a nossa aplicação com 100 mil chamadas.
+
+169
+00:10:44.440 --> 00:10:48.180
+Então, quando atingir 100 mil, nós queremos logar as estatísticas
+
+170
+00:10:48.180 --> 00:10:52.020
+e nós também reinicializamos as nossas variáveis.
+
+171
+00:10:52.540 --> 00:10:57.100
+Por fim, nós simplesmente retornamos a nossa resposta aqui como um JSON.
+
+172
+00:10:57.820 --> 00:11:01.040
+E ao final, nós estamos dando um listen na porta 5 mil.
+
+173
+00:11:01.460 --> 00:11:04.600
+Então, essa daqui é a nossa aplicação do lado do server.
+
+174
+00:11:04.840 --> 00:11:05.440
+Agora, do lado do server. Agora,
+
+175
+00:11:06.020 --> 00:11:07.840
+do lado do client, nós vamos passar aqui bem
+
+176
+00:11:07.840 --> 00:11:08.820
+rapidamente pelo client,
+
+177
+00:11:10.100 --> 00:11:11.560
+arquivo main.py,
+
+178
+00:11:12.100 --> 00:11:13.680
+nós estamos utilizando aqui
+
+179
+00:11:13.680 --> 00:11:15.820
+essa lib de requests
+
+180
+00:11:15.820 --> 00:11:17.860
+para nós conseguirmos criar as nossas
+
+181
+00:11:17.860 --> 00:11:19.800
+requisições, enviar as nossas requisições
+
+182
+00:11:19.800 --> 00:11:22.020
+e a outra lib também que eu instalei
+
+183
+00:11:22.020 --> 00:11:23.840
+é essa ps
+
+184
+00:11:23.840 --> 00:11:27.220
+útil aqui, que nos entrega informações do nosso processo,
+
+185
+00:11:27.600 --> 00:11:30.420
+como por exemplo a utilização de memória, certo?
+
+186
+00:11:30.500 --> 00:11:34.600
+Então esses daqui foram os dois packages que eu precisei de instalar.
+
+187
+00:11:35.100 --> 00:11:38.680
+Aqui eu estou colocando a URL da nossa aplicação do lado do server.
+
+188
+00:11:38.680 --> 00:11:46.040
+Eu tenho uma função que gera dados aleatórios para nós enviarmos para o nosso server.
+
+189
+00:11:46.500 --> 00:11:50.440
+Então observe que nós geramos aqui um ID aleatório, que é o sensor ID,
+
+190
+00:11:50.440 --> 00:11:54.660
+um ID aleatório para a região, um valor aleatório para a temperatura,
+
+191
+00:11:54.920 --> 00:11:55.800
+umidade e pressão.
+
+192
+00:11:55.880 --> 00:11:58.840
+Nós estamos utilizando aqui o random e uniforme,
+
+193
+00:11:58.860 --> 00:12:02.000
+para nós termos uma distribuição uniforme dos nossos valores.
+
+194
+00:12:02.640 --> 00:12:06.540
+Coloquei aqui valores mínimos e máximos quaisquer, tá?
+
+195
+00:12:06.900 --> 00:12:08.400
+Não me preocupei muito com esses valores.
+
+196
+00:12:09.320 --> 00:12:14.140
+E essa daqui é a função, então, que gera as nossas requisições de forma aleatória.
+
+197
+00:12:14.780 --> 00:12:18.180
+Eu tenho uma função que coleta utilização de memória.
+
+198
+00:12:18.720 --> 00:12:22.560
+Observe que nós utilizamos aqui process, memory, info.rss,
+
+199
+00:12:22.560 --> 00:12:24.700
+bem parecido com aquilo que nós fizemos em Node.
+
+200
+00:12:26.020 --> 00:12:27.840
+E aqui eu divido por 1024 vezes 1024
+
+201
+00:12:27.840 --> 00:12:30.200
+para garantir que a gente tenha os valores
+
+202
+00:12:30.200 --> 00:12:32.260
+em megabyte, deixa eu verificar
+
+203
+00:12:32.260 --> 00:12:33.320
+se eu fiz isso aqui também
+
+204
+00:12:33.320 --> 00:12:36.180
+isso, aqui no logStats
+
+205
+00:12:36.180 --> 00:12:38.140
+eu também faço essa divisão
+
+206
+00:12:38.140 --> 00:12:39.980
+para garantir que nós temos as informações
+
+207
+00:12:39.980 --> 00:12:42.060
+em megabyte, então tudo certo
+
+208
+00:12:42.060 --> 00:12:44.320
+agora nós temos a função principal
+
+209
+00:12:44.320 --> 00:12:46.360
+que é de fato a função que envia
+
+210
+00:12:46.360 --> 00:12:47.940
+as informações
+
+211
+00:12:47.940 --> 00:12:49.960
+dos nossos sensores, primeiro
+
+212
+00:12:49.960 --> 00:12:51.980
+eu inicializo aqui um
+
+213
+00:12:51.980 --> 00:12:54.240
+cronômetro para nós depois verificarmos
+
+214
+00:12:54.240 --> 00:12:55.620
+quanto tempo demorou a execução
+
+215
+00:12:55.620 --> 00:12:58.160
+eu inicializo o pico de memória
+
+216
+00:12:58.160 --> 00:13:00.340
+e a média de memória da mesma forma que eu fiz
+
+217
+00:13:00.340 --> 00:13:01.640
+lá do lado do node
+
+218
+00:13:01.640 --> 00:13:04.060
+quantos bytes foram enviados
+
+219
+00:13:04.060 --> 00:13:06.140
+quantos foram recebidos e quantas
+
+220
+00:13:06.140 --> 00:13:08.500
+mensagens nós enviamos
+
+221
+00:13:08.500 --> 00:13:10.140
+até aquele momento, tá?
+
+222
+00:13:10.660 --> 00:13:11.900
+E aí eu itero aqui,
+
+223
+00:13:12.420 --> 00:13:14.040
+eu faço um for loop, tá?
+
+224
+00:13:14.400 --> 00:13:15.980
+Até count, e esse count
+
+225
+00:13:15.980 --> 00:13:18.000
+ele está definido aqui embaixo, que é os nossos
+
+226
+00:13:18.000 --> 00:13:20.000
+100 mil. Então nós poderíamos mudar,
+
+227
+00:13:20.060 --> 00:13:21.500
+nós podemos mudar esse valor aqui,
+
+228
+00:13:22.080 --> 00:13:25.180
+mas eu já estabeleci aqui 100 mil para o nosso exemplo.
+
+229
+00:13:25.520 --> 00:13:28.260
+Nós recebemos esse 100 mil aqui como parâmetro dessa função,
+
+230
+00:13:28.780 --> 00:13:33.440
+então nós temos um loop que possui 100 mil iterações.
+
+231
+00:13:33.960 --> 00:13:36.580
+Em cada iteração nós geramos aqui os dados aleatórios,
+
+232
+00:13:37.280 --> 00:13:43.140
+nós fazemos aqui o dump da nossa mensagem, então nós temos aqui o JSON data,
+
+233
+00:13:43.780 --> 00:13:46.660
+nós então enviamos de fato a nossa requisição,
+
+234
+00:13:46.760 --> 00:13:50.760
+utilizando request, post, nessa URL, passando aqui o JSON data,
+
+235
+00:13:51.180 --> 00:13:52.720
+e passando o content type.
+
+236
+00:13:53.280 --> 00:13:56.960
+Para nós então calcularmos quantos bytes nós enviamos,
+
+237
+00:13:57.380 --> 00:14:01.660
+nós utilizamos o sys get size of do nosso JSON data,
+
+238
+00:14:02.360 --> 00:14:04.500
+só passamos aqui o encode, que é o TF8,
+
+239
+00:14:04.500 --> 00:14:09.520
+e também utilizamos aqui novamente o sys get size off
+
+240
+00:14:09.520 --> 00:14:11.820
+para o nosso API response content.
+
+241
+00:14:12.280 --> 00:14:16.400
+Dessa forma, nós estamos sempre atualizando o quanto de bytes nós enviamos
+
+242
+00:14:16.400 --> 00:14:18.120
+e o quanto de bytes nós recebemos.
+
+243
+00:14:18.800 --> 00:14:24.620
+Nós, então, transformamos aqui, ou fazemos o parse da nossa resposta,
+
+244
+00:14:24.740 --> 00:14:26.220
+então agora nós temos o nosso response,
+
+245
+00:14:26.760 --> 00:14:32.300
+nós atualizamos o nosso total messages com o que nós recebemos aqui como resposta,
+
+246
+00:14:32.400 --> 00:14:37.040
+no total received, então nós fazemos um print de tudo aquilo que nós recebemos,
+
+247
+00:14:37.180 --> 00:14:43.260
+quantidade total de mensagens, a média de temperatura, a média de umidade e a média de pressão.
+
+248
+00:14:43.260 --> 00:14:48.500
+E é isso, então nós simplesmente fazemos a chamada ao nosso endpoint e então logamos.
+
+249
+00:14:49.300 --> 00:14:52.340
+Após nós iterarmos, nós executarmos essas 100 mil iterações,
+
+250
+00:14:52.880 --> 00:14:54.740
+nós interrompemos o nosso cronômetro,
+
+251
+00:14:55.240 --> 00:14:57.140
+nós calculamos o tempo de execução,
+
+252
+00:14:57.280 --> 00:15:00.480
+simplesmente subtraindo aqui end time por start time.
+
+253
+00:15:01.000 --> 00:15:02.920
+Nós, então, calculamos o nosso throughput,
+
+254
+00:15:03.300 --> 00:15:05.960
+quantas mensagens foram trocadas
+
+255
+00:15:05.960 --> 00:15:08.120
+aqui durante esse tempo
+
+256
+00:15:08.120 --> 00:15:10.140
+de execução, então fazemos
+
+257
+00:15:10.140 --> 00:15:12.120
+o log de todas essas
+
+258
+00:15:12.120 --> 00:15:13.820
+informações, tempo de execução, throughput
+
+259
+00:15:13.820 --> 00:15:16.160
+bytes enviados, novamente aqui
+
+260
+00:15:16.160 --> 00:15:18.260
+em mega, bytes recebidos
+
+261
+00:15:18.260 --> 00:15:20.480
+a média de memória utilizada
+
+262
+00:15:20.480 --> 00:15:21.920
+e o pico de memória
+
+263
+00:15:21.920 --> 00:15:23.380
+utilizado, tá?
+
+264
+00:15:23.940 --> 00:15:28.580
+aqui, deixa eu verificarificar nós não estamos atualizando o
+
+265
+00:15:28.580 --> 00:15:33.980
+pico de memória né então nós vamos fazer o seguinte agora agora que eu verifiquei isso
+
+266
+00:15:33.980 --> 00:15:40.700
+é nós não não atualizamos o pico de memória então deixa eu simplesmente atualizar aqui o
+
+267
+00:15:40.700 --> 00:15:45.860
+pico de memória da seguinte forma nós vamos utilizar aqui a função Max Ok com o pico de memória da seguinte forma nós vamos utilizar aqui a função max, ok, com
+
+268
+00:15:45.860 --> 00:15:47.220
+o pico de memória
+
+269
+00:15:47.220 --> 00:15:49.460
+e
+
+270
+00:15:49.460 --> 00:15:51.740
+a memória sendo utilizada
+
+271
+00:15:51.740 --> 00:15:53.760
+nesse exato instante
+
+272
+00:15:53.760 --> 00:15:55.880
+então nós estamos atualizando agora o pico de memória
+
+273
+00:15:55.880 --> 00:15:57.720
+aqui sem nenhum problema
+
+274
+00:15:57.720 --> 00:16:00.000
+beleza, nós
+
+275
+00:16:00.000 --> 00:16:01.860
+então coletamos também estatísticas do
+
+276
+00:16:01.860 --> 00:16:03.960
+garbage collector e aqui é mais simples, basta
+
+277
+00:16:03.960 --> 00:16:05.960
+nós importarmos o GC que é nativo
+
+278
+00:16:05.960 --> 00:16:07.480
+e simplesmente
+
+279
+00:16:07.480 --> 00:16:10.000
+dar um get stats e nós teremos
+
+280
+00:16:10.000 --> 00:16:11.820
+aqui os status, as
+
+281
+00:16:11.820 --> 00:16:13.280
+estatísticas melhor dizendo
+
+282
+00:16:13.280 --> 00:16:16.140
+do garbage collector, tá? Nós fazemos
+
+283
+00:16:16.140 --> 00:16:17.740
+um print e é isso
+
+284
+00:16:17.740 --> 00:16:20.160
+e nós simplesmente começamos aqui
+
+285
+00:16:20.160 --> 00:16:22.160
+a enviar as mensagens chamando
+
+286
+00:16:22.160 --> 00:16:24.140
+o send sensor data e
+
+287
+00:16:24.140 --> 00:16:26.000
+passando 100 mil que é a quantidade de
+
+288
+00:16:26.000 --> 00:16:28.100
+requisições que nós iremos
+
+289
+00:16:28.100 --> 00:16:29.240
+enviar. Então,
+
+290
+00:16:29.980 --> 00:16:32.160
+essa daqui é a nossa aplicação, bastante coisa,
+
+291
+00:16:32.260 --> 00:16:34.140
+mas é muito código,
+
+292
+00:16:34.340 --> 00:16:36.040
+porém a ideia é bem simples.
+
+293
+00:16:36.160 --> 00:16:37.960
+Nós não estamos fazendo aqui nada
+
+294
+00:16:37.960 --> 00:16:40.120
+muito elaborado, simplesmente enviando
+
+295
+00:16:40.120 --> 00:16:42.080
+e recebendo mensagens e
+
+296
+00:16:42.080 --> 00:16:43.760
+coletando algumas métricas.
+
+297
+00:16:46.440 --> 00:16:46.860
+Eu espero que você tenha entendido, que você tenha gostado.
+
+298
+00:16:50.280 --> 00:16:50.360
+Recomendo que você dê uma conferida lá no nosso repositório,
+
+299
+00:16:52.620 --> 00:16:56.900
+que você repasse aqui esse código novamente para que fique bem fixado a ideia que nós estamos propondo
+
+300
+00:16:56.900 --> 00:16:58.320
+para esse benchmark.
+
+301
+00:16:58.640 --> 00:17:01.240
+E na próxima aula nós vamos entender como nós vamos fazer a mesma coisa,
+
+302
+00:17:01.340 --> 00:17:04.620
+aplicar a mesma lógica, porém agora utilizando de RPC
+
+303
+00:17:04.620 --> 00:17:08.160
+e trabalhando também com streaming bidirecional.
+
+304
+00:17:08.600 --> 00:17:09.860
+Vejo você na nossa próxima aula.
+

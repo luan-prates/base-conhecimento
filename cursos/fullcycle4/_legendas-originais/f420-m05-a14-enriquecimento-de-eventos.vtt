@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.180
+Pessoal, uma necessidade muito comum é nós precisarmos alimentar o nosso
+
+2
+00:00:04.180 --> 00:00:09.220
+banco de dados de leitura com informações vindas de outros bounded contexts.
+
+3
+00:00:09.820 --> 00:00:11.240
+Então, vamos imaginar o seguinte,
+
+4
+00:00:11.460 --> 00:00:14.420
+nós estamos trabalhando aqui no contexto de reservas.
+
+5
+00:00:14.420 --> 00:00:19.500
+Quando nós criamos uma reserva, nós referenciamos o hotel através do seu ID.
+
+6
+00:00:20.190 --> 00:00:24.750
+Uma vez que nós não gerenciamos o agregado de hotel dentro desse BoundedContext,
+
+7
+00:00:24.810 --> 00:00:27.130
+hotel faz parte de um outro BoundedContext,
+
+8
+00:00:27.290 --> 00:00:32.710
+então nós salvamos somente o ID. E beleza, isso daqui é suficiente para nós. Porém, de repente,
+
+9
+00:00:32.770 --> 00:00:35.990
+surge a necessidade de nós exibirmos o nome do hotel
+
+10
+00:00:35.990 --> 00:00:40.530
+no endpoint de listagem e no endpoint de detalhes daquela reserva.
+
+11
+00:00:40.690 --> 00:00:45.650
+Às vezes vai ser importante para o usuário visualizar essas informações na tela.
+
+12
+00:00:46.460 --> 00:00:48.860
+Bom, nesse caso, nós poderíamos pensar primeiro,
+
+13
+00:00:49.350 --> 00:00:53.290
+em alterar esses dois endpoints de listagem de reserva para,
+
+14
+00:00:53.370 --> 00:00:58.290
+depois de acessar as informações da reserva no Mongo,
+
+15
+00:00:58.550 --> 00:01:02.870
+fazer uma chamada HTTP ou de RPC para o outro bounded context.
+
+16
+00:01:03.090 --> 00:01:04.750
+Porém, essa é uma péssima ideia,
+
+17
+00:01:04.830 --> 00:01:07.810
+já que nós estamos acoplando dois bounded contexts e nós
+
+18
+00:01:07.810 --> 00:01:10.970
+estamos atrapalhando bastante a performance da nossa aplicação.
+
+19
+00:01:11.070 --> 00:01:13.170
+Então, nós otimizamos o lado da leitura.
+
+20
+00:01:13.970 --> 00:01:17.470
+Estamos utilizando aqui um banco de dados NoSQL, desnormalizado,
+
+21
+00:01:17.470 --> 00:01:21.310
+justamente para facilitar a leitura e deixá-la mais performática,
+
+22
+00:01:21.450 --> 00:01:25.110
+mas de repente a gente vai lá e coloca uma chamada HTTP ou gRPC.
+
+23
+00:01:25.330 --> 00:01:27.630
+Então não faz sentido nós fazermos isso,
+
+24
+00:01:27.690 --> 00:01:31.110
+nós vamos prejudicar aqui a performance da nossa aplicação.
+
+25
+00:01:32.160 --> 00:01:35.220
+Bom, então o ideal seria nós termos a informação do nome
+
+26
+00:01:35.220 --> 00:01:37.420
+do hotel dentro do banco de dados de leitura.
+
+27
+00:01:37.760 --> 00:01:40.100
+Beleza, então esse daqui é um ponto que nós
+
+28
+00:01:40.100 --> 00:01:41.840
+já concordamos aqui que é ter a informação
+
+29
+00:01:42.480 --> 00:01:44.580
+do nome do hotel dentro desse banco de dados.
+
+30
+00:01:44.820 --> 00:01:47.580
+Nós poderíamos, aqui dentro desse consumidor,
+
+31
+00:01:47.620 --> 00:01:49.840
+no momento de nós salvarmos a reserva,
+
+32
+00:01:49.840 --> 00:01:56.450
+nós poderíamos chamar esse serviço de Catálogo de Hotéis e consultar essas informações.
+
+33
+00:01:57.070 --> 00:01:59.230
+Perfeito, nós poderíamos fazer isso sem nenhum problema.
+
+34
+00:01:59.410 --> 00:02:04.970
+A questão é que nós estamos novamente acoplando esses dois serviços.
+
+35
+00:02:05.130 --> 00:02:09.410
+Se acontecer de o meu outro bounded context ficar indisponível...
+
+36
+00:02:09.680 --> 00:02:12.160
+Eu não vou atualizar as informações da reserva,
+
+37
+00:02:12.160 --> 00:02:15.620
+portanto, a minha reserva vai estar indisponível no banco
+
+38
+00:02:15.620 --> 00:02:18.120
+de dados de leitura e eu vou ter
+
+39
+00:02:18.120 --> 00:02:20.220
+que trabalhar aqui com rituais e pode ser que
+
+40
+00:02:20.220 --> 00:02:23.840
+demore até que esse serviço aqui seja restabelecido.
+
+41
+00:02:23.960 --> 00:02:29.040
+Um outro problema é o problema de nós criarmos a reserva.
+
+42
+00:02:29.460 --> 00:02:32.940
+Quando nós criamos a reserva, o nome do hotel era 1. Porém,
+
+43
+00:02:32.940 --> 00:02:36.460
+ao tentarmos atualizar aqui o banco de dados de leitura,
+
+44
+00:02:36.480 --> 00:02:40.020
+o nome do hotel foi alterado e aí nós teríamos uma informação divergente.
+
+45
+00:02:40.040 --> 00:02:43.680
+Claro que isso daqui seria uma exceção, um caso mais raro,
+
+46
+00:02:43.700 --> 00:02:46.500
+porém muitas vezes isso pode ser um problema.
+
+47
+00:02:46.700 --> 00:02:52.340
+Um outro cenário aqui possível seria na nossa camada de aplicação,
+
+48
+00:02:52.380 --> 00:02:55.360
+ao criarmos uma reserva,
+
+49
+00:02:55.900 --> 00:02:59.240
+nós poderíamos fazer essa chamada no momento da criação da
+
+50
+00:02:59.240 --> 00:03:02.100
+reserva e ao emitir o evento de integração,
+
+51
+00:03:02.280 --> 00:03:06.620
+Então nós emitimos aqui o evento de integração dentro de um Event Handler,
+
+52
+00:03:06.660 --> 00:03:08.220
+nós temos o Event Handler aqui,
+
+53
+00:03:08.240 --> 00:03:13.040
+o Reservation Created, nós colocaríamos essa informação,
+
+54
+00:03:13.240 --> 00:03:16.980
+a informação do nome do hotel aqui dentro desse evento de integração.
+
+55
+00:03:17.000 --> 00:03:21.040
+É uma opção também, porém novamente nós estamos acoplando, porém acoplamos...
+
+56
+00:03:21.610 --> 00:03:25.970
+em um outro momento, nós acoplamos no momento de fato da criação da reserva.
+
+57
+00:03:25.990 --> 00:03:31.350
+Se não conseguirmos acessar o nome do hotel, nós não criamos a reserva.
+
+58
+00:03:31.370 --> 00:03:33.870
+Se nós conseguirmos acessar, beleza,
+
+59
+00:03:33.930 --> 00:03:37.210
+nós teremos o nome do hotel exatamente no momento,
+
+60
+00:03:37.290 --> 00:03:42.190
+da forma como ele era no momento da criação da reserva. Então,
+
+61
+00:03:42.330 --> 00:03:47.550
+essas são opções válidas e nós temos a melhor opção, na minha opinião,
+
+62
+00:03:47.950 --> 00:03:53.250
+que seria a de nós criarmos aqui um outro consumidor, independente,
+
+63
+00:03:53.250 --> 00:03:55.010
+separado de todos esses outros aqui,
+
+64
+00:03:55.110 --> 00:04:00.590
+que simplesmente ouve os eventos de alteração de hotel,
+
+65
+00:04:00.710 --> 00:04:04.670
+ou criação de hotel. Então sempre que um hotel é criado ou alterado,
+
+66
+00:04:04.730 --> 00:04:09.410
+nós iremos obter essa informação, podemos salvar aqui em uma outra collection,
+
+67
+00:04:09.410 --> 00:04:14.790
+por exemplo, aqui do MongoDB, e sempre que nós tivermos uma nova reserva,
+
+68
+00:04:14.790 --> 00:04:17.210
+basta nós consultarmos essa outra collection,
+
+69
+00:04:17.690 --> 00:04:20.230
+para obter a informação atualizada do hotel.
+
+70
+00:04:20.550 --> 00:04:24.890
+Então, são opções possíveis. E essa segunda opção que eu dei,
+
+71
+00:04:24.930 --> 00:04:30.830
+essa última opção, melhor dizendo, ela é possível de ser feita através de CDC.
+
+72
+00:04:31.150 --> 00:04:35.050
+Então, eu acho que é uma das opções mais interessantes. Porém,
+
+73
+00:04:35.050 --> 00:04:37.490
+eu fiz uma implementação aqui onde eu
+
+74
+00:04:37.490 --> 00:04:41.230
+enriqueço essas informações utilizando essa abordagem.
+
+75
+00:04:41.290 --> 00:04:45.490
+Então, eu faço uma consulta aqui de forma síncrona no meu...
+
+76
+00:04:46.240 --> 00:04:49.500
+no contexto de catálogo, nesse Catalog Hotel Service.
+
+77
+00:04:49.900 --> 00:04:51.720
+Esse Catalog Hotel Service aqui,
+
+78
+00:04:51.820 --> 00:04:56.340
+ele está implementado dentro de um projeto que eu chamei de adapters.
+
+79
+00:04:56.460 --> 00:04:58.300
+Então, esses adapters aqui,
+
+80
+00:04:58.360 --> 00:05:02.840
+eles servem como se fosse uma camada de anti-corrupção. Então,
+
+81
+00:05:02.960 --> 00:05:06.900
+nós conseguimos aqui nos comunicar com outro bounded context,
+
+82
+00:05:07.120 --> 00:05:08.540
+com outro módulo,
+
+83
+00:05:08.600 --> 00:05:15.420
+sem corromper as outras camadas aqui do bounded context de reservas.
+
+84
+00:05:15.820 --> 00:05:21.560
+Beleza? Então, eu vou deixar essa implementação para que você dê uma olhada, para que você entenda,
+
+85
+00:05:21.600 --> 00:05:24.140
+mas é bem simples, nós podemos inclusive passar por ela.
+
+86
+00:05:24.480 --> 00:05:27.080
+Observe aqui o nosso serviço,
+
+87
+00:05:27.100 --> 00:05:28.660
+ele simplesmente chama o mediator,
+
+88
+00:05:28.660 --> 00:05:31.220
+passando esse catch até o input. Como é um monolito,
+
+89
+00:05:31.280 --> 00:05:35.460
+é muito simples, nós conseguimos aqui trabalhar em memória no mesmo processo, porém,
+
+90
+00:05:35.460 --> 00:05:39.180
+se fosse um microserviço, se nós estivéssemos trabalhando com microserviços,
+
+91
+00:05:39.200 --> 00:05:43.240
+nós teríamos aqui uma chamada, provavelmente HTTP ou...
+
+92
+00:05:43.500 --> 00:05:46.420
+de RPC, e nós retornamos todas as informações do hotel,
+
+93
+00:05:46.600 --> 00:05:48.400
+para isso eu criei aqui esse model,
+
+94
+00:05:48.500 --> 00:05:53.260
+né, esse hotel info, com várias informações, mas precisamos aqui somente do nome.
+
+95
+00:05:53.680 --> 00:06:01.240
+Nós temos a interface, beleza, temos aqui o nosso consumidor, que eu já havia mostrado,
+
+96
+00:06:01.420 --> 00:06:07.260
+temos a atualização do model com o novo campo, o hotel name,
+
+97
+00:06:07.420 --> 00:06:11.940
+e temos também aqui o registro do nosso service, né.
+
+98
+00:06:12.240 --> 00:06:15.540
+A Catalog Hotel Service. Então, uma implementação bem simples.
+
+99
+00:06:15.600 --> 00:06:17.340
+E agora, com essa informação disponível,
+
+100
+00:06:17.440 --> 00:06:20.300
+nós podemos atualizar aqui as nossas queries. Então,
+
+101
+00:06:20.360 --> 00:06:25.760
+Nós podemos ir aqui até a data. Aqui nos nossos data access objects.
+
+102
+00:06:26.480 --> 00:06:31.020
+Nós montamos aqui o nosso reservation result. Então,
+
+103
+00:06:31.100 --> 00:06:34.100
+vamos alterar aqui o reservation result para além de hotel ID,
+
+104
+00:06:34.280 --> 00:06:39.960
+nós termos aqui também hotel name. Eu imagino que muitos testes aqui vão...
+
+105
+00:06:40.730 --> 00:06:41.810
+Vão falhar.
+
+106
+00:06:43.020 --> 00:06:46.420
+Aqui nós criamos um. Na verdade, nós podemos fazer o seguinte.
+
+107
+00:06:46.620 --> 00:06:49.540
+Então só para que eu não tenha muitos problemas aqui.
+
+108
+00:06:49.640 --> 00:06:51.320
+Eu vou colocar hotel name aqui no final.
+
+109
+00:06:51.520 --> 00:06:54.700
+E vou deixar com um valor default aqui de no.
+
+110
+00:06:55.520 --> 00:07:00.820
+Beleza. Então, nós podemos agora fazer o seguinte. Aqui no to reservation result.
+
+111
+00:07:01.320 --> 00:07:04.900
+Nós teremos aqui um novo campo. Que vai ser justamente.
+
+112
+00:07:04.960 --> 00:07:09.360
+O hotel name. Aqui no nosso model. Lembre-se que esse.
+
+113
+00:07:09.910 --> 00:07:14.570
+Esse model aqui é diferente do que está lá no consumer,
+
+114
+00:07:14.850 --> 00:07:16.470
+por isso que eu tenho que alterar ele aqui também.
+
+115
+00:07:16.710 --> 00:07:21.570
+E agora basta eu passar hotel name aqui.
+
+116
+00:07:22.600 --> 00:07:23.940
+E eu acho que é isso, tá?
+
+117
+00:07:24.040 --> 00:07:27.560
+Eu acho que agora nós já temos aqui a informação do nome do hotel.
+
+118
+00:07:27.620 --> 00:07:30.580
+Então, vamos testar. Eu vou subir a aplicação.
+
+119
+00:07:31.520 --> 00:07:33.060
+Vamos colocar ela para rodar.
+
+120
+00:07:33.080 --> 00:07:36.860
+Eu estou aqui já com todos os containers que eu preciso de pé.
+
+121
+00:07:37.180 --> 00:07:39.580
+Então, tudo certo aqui. Vamos só aguardar aqui.
+
+122
+00:07:40.060 --> 00:07:43.440
+a aplicação compile e esteja disponível para nós.
+
+123
+00:07:43.760 --> 00:07:47.380
+Já estou aqui com o Swagger aberto, agora nós iremos criar uma nova reserva,
+
+124
+00:07:47.380 --> 00:07:50.900
+então temos algumas informações aqui que eu já havia preparado,
+
+125
+00:07:50.960 --> 00:07:53.020
+vamos executar, reserva criada,
+
+126
+00:07:53.020 --> 00:07:57.160
+já temos o ID, nós vamos agora consultar aqui o endpoint de detalhes,
+
+127
+00:07:57.220 --> 00:08:00.880
+para nós verificarmos se nós já temos todas as informações dessa reserva,
+
+128
+00:08:00.880 --> 00:08:03.040
+incluindo o nome do hotel. Então,
+
+129
+00:08:03.080 --> 00:08:07.400
+ao salvar, nós temos aqui o hotel name, Grande Hotel Plaza.
+
+130
+00:08:07.900 --> 00:08:10.540
+Então, dessa forma, nós estamos enriquecendo o nosso banco de dados
+
+131
+00:08:10.540 --> 00:08:14.100
+de leitura com informações vindas de outros bounded contexts.
+

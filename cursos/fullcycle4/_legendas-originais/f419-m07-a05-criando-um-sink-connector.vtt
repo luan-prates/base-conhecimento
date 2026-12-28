@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.180
+Agora nós iremos criar um Sink Connector para o MongoDB. E bom, a minha ideia original era trabalhar com o Sink Connector disponibilizado pelo próprio Debian, como nós vimos aí na aula anterior, porém eu verifiquei que a imagem que nós estamos utilizando ali do Docker, ela não possui os Sink Connectors, porém possui somente os Source Connectors. E eu vi também
+
+2
+00:00:21.180 --> 00:00:46.760
+que esse 5 connector do Mongo, ele tem uma documentação que não é muito interessante, ali no site do Debian, e também ele não possui muita customização. Nós não conseguimos customizar muitas coisas. Então, pesquisando um pouco mais a fundo, eu vi que o conector mais interessante para trabalhar com o Mongo é o conector disponibilizado pela própria Atlas, que é a empresa que cuida do MongoDB.
+
+3
+00:00:46.760 --> 00:01:11.890
+Então, nós vamos utilizá-lo aqui. Para isso, nós precisamos alterar algumas coisas no Docker Compose. Ao invés de nós utilizarmos então aquela imagem do Debian, nós iremos utilizar agora uma imagem da Confluent, tá? Então, essa daqui é a imagem novamente. Não procure copiar daqui, mas baixe lá o nosso repositório, faça o clone do repositório e pegue o Docker Compose a partir de lá, tá?
+
+4
+00:01:11.890 --> 00:01:27.110
+para que você não tenha nenhum problema. Mas nós estamos utilizando aqui essa imagem da Confluent e nós vamos manter basicamente as mesmas configurações, as mesmas variáveis de ambiente com uma adição importantíssima, tá? Agora nós vamos ignorar o esquema tanto
+
+5
+00:01:27.110 --> 00:01:53.410
+da chave quanto do valor. Lembra que eu mostrei pra vocês ali no tópico que nós tínhamos o schema embutido nas mensagens pra chave pro valor? Agora, pra facilitar a nossa vida, é algo comum nós removermos esse schema. Então, basta nós setarmos essas duas variáveis de ambiente aqui, o key velho converter schemas enable e o velho, tá? Vamos colocar aqui os dois igual a false. Dessa forma, nós teremos somente o payload das mensagens.
+
+6
+00:01:53.410 --> 00:02:15.390
+Bom, aqui em comando nós precisamos instalar tanto o conector do Postgres como do MongoDB, porque esses conectores eles não vêm instalados por padrão nessa imagem, porém nós temos acesso ao Confluent Hub e nós conseguimos instalá-los a partir do Confluent Hub, o que é ainda mais interessante, porque nós vamos ter aqui instalado somente aquilo que nós precisamos.
+
+7
+00:02:15.390 --> 00:02:39.480
+E, bom, as alterações que eu fiz foram somente essas aqui nesse Docker Compose. E aqui nós temos o nosso arquivo, tá? O payload aqui da nossa requisição para a criação desse conector ou confuração desse conector. Nós precisamos dar um nome. Novamente, eu escolhi um nome genérico, mas eu recomendo que você escolha um nome mais interessante. Nós definimos a classe, tá? Essa classe aqui vem da documentação. Observe que em um package
+
+8
+00:02:39.480 --> 00:03:02.250
+que não tem nada a ver com o Debian, igual nós tínhamos aqui para o Postgres. Agora nós estamos trabalhando diretamente com o conector do Mongo. Nós colocamos quais os tópicos que nós vamos nos inscrever, que nós vamos ler as mensagens. Então, nós temos aqui o tópico de orders, poderíamos ter mais tópicos sem nenhum problema. Nós apontamos aqui para o nosso container do MongoDB.
+
+9
+00:03:02.250 --> 00:03:19.540
+Nós dizemos aqui que nós vamos criar um banco de dados chamado e-commerce e que a collection será orders. Então, todas as mensagens vindas desses tópicos aqui serão persistidas nessa collection orders. Agora, nós especificamos aqui que key converter e value converter
+
+10
+00:03:19.540 --> 00:03:39.980
+É o JSON Converter. Então, nós estamos trabalhando com JSON, tá? Poderíamos estar trabalhando com Avro, então teríamos que especificar aqui o Avro. E nós dizemos aqui que o esquema não está embutido na mensagem, já que nós removemos o esquema das mensagens a partir dessas configurações. Então, tanto para aqui quanto para velho, nós colocamos aqui que o esquema não está habilitado.
+
+11
+00:03:40.550 --> 00:03:59.180
+Agora essa parte aqui é muito interessante porque ela nos diz como os documentos serão salvos e como nós iremos definir o ID dos documentos. Primeiro nós fazemos um mapeamento do ID. Nós dizemos aqui o seguinte, a estratégia para obter o ID de um documento
+
+12
+00:03:59.180 --> 00:04:17.490
+é o Partial Key Strategy, ou seja, o ID do documento lá no Mongo será obtido a partir de uma informação parcial que está na key da mensagem no Kafka. Bom, quando nós utilizamos essa estratégia, nós precisamos criar aqui ou definir
+
+13
+00:04:17.490 --> 00:04:42.380
+esse Partial Key Projection List. E aqui eu coloco o ID. Por quê? Porque na chave da mensagem que nós temos ali no Kafka, nós teremos o campo ID, porque na tabela de orders nós temos aquele campo ID, é o ID de fato do banco de dados, e nós teremos esse campo. Poderíamos ter uma chave composta com vários campos e nós poderíamos colocar aqui, sei lá, ID e...
+
+14
+00:04:42.380 --> 00:04:59.510
+uma segunda chave que esteja dentro daqui da mensagem lá no Kafka. Porém no nosso caso é mais simples, nós temos somente um campo que acompanha essa chave, então nós vamos projetar esse campo que é o campo ID e essa projeção aqui ela é feita, ela é possível porque nós escolhemos aqui
+
+15
+00:04:59.510 --> 00:05:14.460
+o Allow List, ou seja, somente esses campos definidos aqui que nós colocarmos nesse Projection List é que farão parte, é que vão compor o ID de fato do nosso documento, tá?
+
+16
+00:05:14.650 --> 00:05:40.420
+Pode ter ficado um pouco confuso até agora, mas nós vamos entender com um exemplo, vai ficar muito claro. Basicamente, nós estamos mapeando o ID do documento a partir da chave da mensagem no Kafka. Poderíamos mapear também a partir do valor. Então, às vezes o ID nós queremos obter a partir do que vem no próprio payload da mensagem do Kafka, é possível também. Mas aí nós precisamos mudar aqui o key strategy.
+
+17
+00:05:40.420 --> 00:06:01.900
+E nós temos aqui o Write Mode Strategy, e nós estamos dizendo que nós vamos utilizar aquela operação do MongoDB de Replace One. Então, de acordo com o ID da mensagem, ele vai fazer o replace daquele documento, caso aquele documento já exista, tá? Importante para nós mantermos os nossos documentos atualizados a cada alteração. Nós não queremos criar um novo documento, nós queremos simplesmente atualizá-lo, tá?
+
+18
+00:06:02.660 --> 00:06:26.280
+Bom, essas configurações são importantes porque se nós não definirmos, por exemplo, uma estratégia, para cada evento ele vai criar um novo ID e ele vai criar um novo documento. Então, quando nós atualizarmos um registro, ao invés de nós atualizarmos o documento no MongoDB, nós vamos criar uma outra versão, nós vamos criar um outro registro, um outro documento ali no MongoDB. E aqui é a forma também de atualização, tá?
+
+19
+00:06:26.280 --> 00:06:43.230
+Nós colocamos aqui um DELETE a um NULL velhos e 4. Nós sabemos que quando nós temos um evento de exclusão, nós vamos receber aquele TOMSTONE, então nós podemos excluir o registro, excluir o documento quando nós recebermos aqui uma mensagem com o valor de NULL.
+
+20
+00:06:43.230 --> 00:06:59.090
+Talvez, na próxima hora, quando nós falarmos sobre transformes, para nós fazermos algumas adequações, talvez a gente tire isso daqui. Mas nós veremos um pouco mais adiante se vai ser necessário. E, bom, vamos para o nosso exemplo. Primeiro, nós vamos dar uma olhada aqui no Kafka.
+
+21
+00:07:00.290 --> 00:07:16.250
+Ah, vamos dar uma olhada na documentação. É muito importante, eu gosto de mostrar aqui a documentação, porque não tem como eu passar para vocês tudo que é possível fazer, tudo que é possível configurar. Então, sempre é necessário consultar a documentação. Por exemplo, nós temos aqui a parte de Document ID Strategy.
+
+22
+00:07:16.250 --> 00:07:37.460
+e outras configurações relacionadas a isso. Nós temos também aqui uma parte de todas as configurações, onde nós teremos aqui mais detalhes de todas as propriedades que nós podemos customizar e assim por diante, tá? Inclusive aqui o Write Model Strategy. Eu confesso que esse site aqui do Mongo
+
+23
+00:07:37.460 --> 00:08:00.260
+E ele não está interessante, tá? Ele está demorando muito para carregar, às vezes nem carrega. Talvez eles estejam com algum problema lá nesse instante. Mas temos aqui a documentação, podemos também procurar algumas outras documentações alternativas, como a própria Confluent, tá? A própria Confluent também tem alguns exemplos de como trabalhar com esse conector.
+
+24
+00:08:00.720 --> 00:08:27.450
+Beleza? Bom, então vamos dar uma olhada aqui em Kafbet UI. Nós temos... Como eu havia excluído o conector que nós criamos lá no anterior, eu incluí, na verdade, criei novamente ele aqui. E nós podemos ver que agora a nossa chave e o nosso velho é bem mais simples. Nós não temos todas aquelas informações do schema, tá? Nós temos aqui as cinco mensagens. E agora aqui é somente ID.
+
+25
+00:08:27.450 --> 00:08:39.330
+E o velho nós temos o before, o after, o source, ou seja, aquela parte do payload, a operação de read, porque essas mensagens são relativas ao snapshot que foi feito pelo conector.
+
+26
+00:08:39.780 --> 00:09:04.250
+E, bom, agora ficou mais claro, eu acho, a questão do ID, né? Observe que a nossa chave aqui, ela é um objeto que possui o campo ID. E é por isso que aqui nós especificamos o projection list como sendo o ID. Se eu tivesse outros campos, eu poderia adicioná-los aqui. Certo? Então, vamos lá. Nós vamos agora criar, então, esse conector. Voltando aqui só no Chrome, deixa eu mostrar para vocês que...
+
+27
+00:09:04.570 --> 00:09:18.140
+Eu tinha feito um teste, mas deixa eu voltar aqui. E beleza, nós não temos mais aquele banco e-commerce, tá? Eu recriei os containers, então eu não tenho nada de novo aqui no meu banco de dados do Mongo.
+
+28
+00:09:18.780 --> 00:09:44.750
+Bom, agora no Postman nós já sabemos que nós precisamos chamar aqui o endpoint de connectors. Eu vou colar aqui esse JSON e nós iremos criar, verificar se vai dar certo. Beleza, nós temos um 201 aqui. Se nós acessarmos o list connectors, nós teremos os nossos dois conectores disponíveis. Agora nós vamos acessar novamente o Mongo. Então, deixa eu dar um refresh aqui. Nós já temos o nosso banco de dados e-commerce.
+
+29
+00:09:44.750 --> 00:10:01.120
+E nós vamos verificar quais são as collections que nós temos, tá? O que nós temos aqui? A collection orders. E nós já temos alguns documentos, tá? A visualização aqui dos documentos nessa UI não é muito interessante, mas pelo menos é uma imagem mais...
+
+30
+00:10:01.120 --> 00:10:29.150
+mais leve, né? Nós podemos visualizar aqui o documento e observe que nós temos aqui o nosso ID, que foi justamente a projeção daquele campo ID. Aqui, no caso, o ID 1, né? Porém, nós temos todas aquelas outras informações do payload também. Operação, before, after, source e assim por diante. Bom, vamos fazer uma alteração aqui. Nós vamos alterar um dos documentos. Então, vamos alterar, inclusive, o documento 1, tá? Vamos colocar aqui, sei lá,
+
+31
+00:10:29.150 --> 00:10:56.330
+Vamos aumentar a quantidade para 3. Beleza? Vamos salvar aqui. Vamos voltar aqui no Mongo. Eu vou dar um refresh. E nós vamos verificar agora que nós temos aqui um before. Nós tínhamos a quantidade igual a 1. Porém, agora nós temos um after, né? Quantidade igual a 3. Bom, então, basicamente, nós já vimos aí o básico do...
+
+32
+00:10:56.330 --> 00:11:21.750
+do nosso sync connector. E observe que voltando aqui também, nós continuamos tendo aqui somente cinco documentos. Isso porque ele fez o replace desse documento aqui com a nova mensagem que nós recebemos. Se nós não tivéssemos definido corretamente essa parte do documentar de strategy, ele criaria um outro documento, beleza? Então, é isso que tem que ficar claro aqui.
+
+33
+00:11:21.750 --> 00:11:37.440
+Agora, na próxima aula, nós veremos como nós conseguimos ajustar aqui os nossos documentos para apresentar somente o valor atual daquele registro e não ter todas aquelas outras informações, aqueles outros campos que podem não nos interessar.
+

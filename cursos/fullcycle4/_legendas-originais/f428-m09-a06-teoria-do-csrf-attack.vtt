@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.300
+Vamos falar agora sobre o CSRF, ou Cross Site Request Forger, ou falsificação de solicitação entre sites.
+
+2
+00:00:09.300 --> 00:00:14.960
+E esse ataque aqui é um ataque que muitas pessoas não têm nem noção que ele pode acontecer.
+
+3
+00:00:15.120 --> 00:00:18.920
+Você acha que a sua aplicação está segura, mas ela na verdade não está.
+
+4
+00:00:19.060 --> 00:00:26.120
+Então imagina que você tem lá o seu site do banco, você acessa a sua conta e faz as suas transferências.
+
+5
+00:00:26.120 --> 00:00:31.800
+Esse site a princípio ele nem trabalha com single page application, um site convencional,
+
+6
+00:00:31.800 --> 00:00:37.200
+então ele utiliza lá a velha autenticação via cookie e sessão, então tem um cookie
+
+7
+00:00:37.200 --> 00:00:41.400
+gravado no seu browser.
+
+8
+00:00:41.400 --> 00:01:11.240
+Mas aí o usuário por qualquer motivo, ele pode estar acessando um site malicioso, pode ter recebido um e-mail que direciona ele para um lugar malicioso, ele está interessado em fazer alguma coisa, então tem lá o site malicioso, de qualquer forma que ele fez o acesso.
+
+9
+00:01:14.300 --> 00:01:19.340
+Então, nesse site malicioso, tem alguma coisa que o usuário está interessado, ele vai acabar clicando,
+
+10
+00:01:20.540 --> 00:01:23.860
+mas, na verdade, esse site malicioso vai fazer uma chamada
+
+11
+00:01:23.860 --> 00:01:26.760
+para o back-end desse banco,
+
+12
+00:01:26.840 --> 00:01:28.700
+que pode ser o mesmo endereço do site.
+
+13
+00:01:31.120 --> 00:01:33.620
+Ele vai fazer uma chamadinha para cá.
+
+14
+00:01:34.220 --> 00:01:38.340
+Então nós podemos ter aqui uma tag formulário,
+
+15
+00:01:38.340 --> 00:01:48.680
+quando o usuário clica em alguma coisa, mas uma tag form que vai ter uma transferência bancária para a conta dele.
+
+16
+00:01:50.680 --> 00:01:55.000
+Posso ter esse cenário perfeitamente.
+
+17
+00:02:01.000 --> 00:02:08.840
+Então ele clicou ali no link, mas na verdade ele está fazendo o submit de um formulário com método post.
+
+18
+00:02:10.980 --> 00:02:13.360
+E a action vai ali para o site do banco.
+
+19
+00:02:14.360 --> 00:02:15.400
+Site do banco.
+
+20
+00:02:18.480 --> 00:02:21.100
+Então nós vamos conseguir fazer essa transferência.
+
+21
+00:02:21.340 --> 00:02:27.940
+Claro, não estou falando que o site do banco vai ter essa vulnerabilidade, mas é algo que acontece. Por quê? Quando
+
+22
+00:02:27.940 --> 00:02:32.480
+mesmo estando em outro endereço, dependendo
+
+23
+00:02:32.480 --> 00:02:35.260
+de como eu fiz a criação desse cookie aqui,
+
+24
+00:02:37.260 --> 00:02:40.340
+de outro site, se eu
+
+25
+00:02:40.340 --> 00:02:42.700
+fizer a chamada aqui para o site do banco,
+
+26
+00:02:42.700 --> 00:02:51.460
+o navegador envia o cookie de autenticação, os cookies relacionados àquele site.
+
+27
+00:02:52.140 --> 00:02:57.540
+Então, eu estou falsificando a chamada em benefício próprio,
+
+28
+00:02:57.640 --> 00:03:02.020
+para poder fazer alguma coisa, e o browser ajuda nesse contexto.
+
+29
+00:03:02.220 --> 00:03:06.920
+Por isso que cookie é um assunto tão complicado,
+
+30
+00:03:07.040 --> 00:03:09.620
+porque você tem que saber exatamente o que você está fazendo.
+
+31
+00:03:10.240 --> 00:03:14.280
+Aí várias políticas foram sendo criadas ao longo do tempo.
+
+32
+00:03:15.460 --> 00:03:19.540
+Foi-se adicionando ali, por exemplo, o same site.
+
+33
+00:03:19.720 --> 00:03:21.520
+Nós já vimos isso aqui durante o curso.
+
+34
+00:03:22.080 --> 00:03:28.160
+Então ajuda a mitigar isso se eu tiver um same site strict, porque aí se eu
+
+35
+00:03:28.160 --> 00:03:32.140
+tiver aqui no outro endereço, eu não vou, se eu tiver
+
+36
+00:03:32.140 --> 00:03:35.940
+esse form sendo executado aqui, como o cookie está com same strict
+
+37
+00:03:35.940 --> 00:03:40.500
+aí eu não, a chamada
+
+38
+00:03:40.500 --> 00:03:44.140
+não vai ser, o cookie não vai ser enviado ao fazer esse
+
+39
+00:03:44.740 --> 00:03:47.200
+submit aqui do formulário,
+
+40
+00:03:47.940 --> 00:03:56.900
+mas a gente sabe que muitas vezes o cookie criado não está com o semisite strict.
+
+41
+00:03:57.720 --> 00:04:01.440
+Nós podemos pegar o próprio exemplo da nossa aplicação.
+
+42
+00:04:03.700 --> 00:04:07.480
+exemplo da nossa aplicação. No author aqui, nós não criamos o cookie
+
+43
+00:04:07.480 --> 00:04:11.660
+com o same site none, exatamente porque eu tenho
+
+44
+00:04:11.660 --> 00:04:15.620
+uma SPA que roda no outro endereço versus
+
+45
+00:04:15.620 --> 00:04:17.420
+o back-end.
+
+46
+00:04:20.340 --> 00:04:23.580
+Então, tem que ser com essa política, ele vai exigir
+
+47
+00:04:23.580 --> 00:04:25.320
+obviamente aqui com o secure true ele vai exigir, obviamente, aqui com o Secure True,
+
+48
+00:04:25.480 --> 00:04:29.080
+que vai evitar que o cookie seja acessível ali.
+
+49
+00:04:29.180 --> 00:04:34.620
+A gente viu que não só o HTTP only, mas isso depende do browser, né?
+
+50
+00:04:34.620 --> 00:04:37.020
+Se eu fizer um document.cookie, eu não aceito.
+
+51
+00:04:37.120 --> 00:04:48.200
+O ponto é que para esse CSRF acontecer, a princípio você tem um formulário que faz um post. É porque formulários
+
+52
+00:04:48.200 --> 00:04:52.180
+no HTML ainda, eles só suportam dois métodos, get ou
+
+53
+00:04:52.180 --> 00:04:56.160
+post. Os outros verbos lá a gente acaba usando
+
+54
+00:04:56.160 --> 00:05:00.220
+com o rest. Mas em
+
+55
+00:05:00.220 --> 00:05:04.180
+get a princípio, a gente espera que seja uma operação que
+
+56
+00:05:04.180 --> 00:05:07.780
+não tenha mudança de estado no servidor.
+
+57
+00:05:08.140 --> 00:05:09.940
+Porque GET é só para poder fazer uma consulta.
+
+58
+00:05:10.060 --> 00:05:12.200
+Então, essa separação também é importante.
+
+59
+00:05:12.200 --> 00:05:15.200
+Isso entra dentro dessa questão do...
+
+60
+00:05:15.200 --> 00:05:19.340
+Porque se você está usando o verbo GET e faz um cadastro de alguma coisa lá,
+
+61
+00:05:20.420 --> 00:05:24.340
+então o GET também vai estar vulnerável.
+
+62
+00:05:24.420 --> 00:05:27.360
+Mas, normalmente, é só a princípio,
+
+63
+00:05:27.640 --> 00:05:31.100
+quando eu estou trabalhando conforme o POST, que eu estou enviando os dados
+
+64
+00:05:31.100 --> 00:05:34.540
+para que vai fazer alguma modificação, vai fazer uma transferência, vai fazer um cadastro
+
+65
+00:05:34.540 --> 00:05:36.260
+ou qualquer coisa desse tipo.
+
+66
+00:05:36.360 --> 00:05:41.240
+Então é isso, é um outro site fazendo uma chamada de formulário
+
+67
+00:05:41.240 --> 00:05:44.000
+para o endereço alvo ali que ele quer fazer o ataque.
+
+68
+00:05:44.000 --> 00:05:44.760
+chamado de formulário, para o endereço alvo que ele quer fazer o ataque.
+
+69
+00:05:54.600 --> 00:05:55.980
+Mas aí que está a questão, porque o CSRF não se limita somente aos formulários.
+
+70
+00:06:03.340 --> 00:06:03.620
+Falando agora de APIs REST, eu não preciso de ter um form aqui no HTML,
+
+71
+00:06:06.460 --> 00:06:11.640
+eu posso ter apenas um botão que ele vai desencadear um fat e vai fazer a chamada, tem ali um site malicioso que vai fazer a chamada lá para o outro
+
+72
+00:06:11.640 --> 00:06:14.220
+a questão é como que a gente vai se proteger
+
+73
+00:06:14.220 --> 00:06:18.900
+e aí eu deixo também como referência a página aqui da WASP
+
+74
+00:06:18.900 --> 00:06:22.080
+que ele tem aqui a prevenção para esse tipo de ataque
+
+75
+00:06:22.080 --> 00:06:27.760
+a gente vai ver isso implementado na próxima aula, mas vai ser basicamente
+
+76
+00:06:27.760 --> 00:06:32.040
+criar um outro token, que não é um token JWT, vai ser um token
+
+77
+00:06:32.040 --> 00:06:35.920
+opaco, que nós vamos verificar em conjunto
+
+78
+00:06:35.920 --> 00:06:39.960
+com o JWT, para ver se de fato é uma requisição idônea
+
+79
+00:06:39.960 --> 00:06:43.960
+vindo aqui do nosso site que eu estou aberto
+
+80
+00:06:43.960 --> 00:06:48.240
+e não de um site cruzado, um outro site que está acontecendo.
+
+81
+00:06:48.380 --> 00:06:51.280
+Mas eu tenho que entender que os cookies são...
+
+82
+00:06:51.280 --> 00:06:53.500
+A questão é justamente os cookies são enviados.
+
+83
+00:06:54.240 --> 00:06:55.800
+Se você tem os cookies sendo...
+
+84
+00:06:55.800 --> 00:06:59.500
+Podem ser enviados quando você está usando um outro site,
+
+85
+00:07:00.080 --> 00:07:01.500
+então você tem esse risco.
+
+86
+00:07:01.500 --> 00:07:07.340
+Então, independente se seja uma autenticação JWT que a gente está usando,
+
+87
+00:07:07.480 --> 00:07:11.940
+se seja a seção eCookie, você pode estar sujeito a esse CSRF.
+
+88
+00:07:12.640 --> 00:07:20.020
+E aí que muitos frameworks que você usa acabam adicionando essa camada de autenticação
+
+89
+00:07:20.020 --> 00:07:23.080
+que a gente nem percebe e ela é muito importante.
+
+90
+00:07:23.280 --> 00:07:25.760
+Então você vai encontrar todos os frameworks aí,
+
+91
+00:07:25.940 --> 00:07:27.940
+NXPTO, de qualquer linguagem,
+
+92
+00:07:28.880 --> 00:07:31.960
+você vai encontrar lá um CSRF token,
+
+93
+00:07:32.120 --> 00:07:36.140
+que é o token para prevenção do ataque de CSRF.
+
+94
+00:07:36.240 --> 00:07:38.380
+Então outro site malicioso não vai conseguir fazer
+
+95
+00:07:38.380 --> 00:07:43.380
+essa forçação de barra aqui para poder fazer a chamada, tá?
+
+96
+00:07:43.760 --> 00:07:44.860
+Mas olha só, né?
+
+97
+00:07:45.700 --> 00:07:47.940
+Muitas aplicações às vezes fazem mudança
+
+98
+00:07:47.940 --> 00:07:49.920
+de estado com o verbo get, né? Então
+
+99
+00:07:49.920 --> 00:07:52.060
+você está vulnerável
+
+100
+00:07:52.060 --> 00:07:53.960
+a outros verbos. Deveria ser somente
+
+101
+00:07:53.960 --> 00:07:55.660
+o post ou somente os verbos
+
+102
+00:07:55.660 --> 00:07:57.580
+que fazem mudança de estado.
+
+103
+00:07:57.800 --> 00:08:00.020
+Post, o pet, o put e o delete, que são
+
+104
+00:08:00.020 --> 00:08:01.880
+os verbos HTTP que a gente
+
+105
+00:08:01.880 --> 00:08:06.100
+espera que faça alguma mudança ali do lado do servidor, mas na próxima aula vai ficar
+
+106
+00:08:06.100 --> 00:08:08.220
+bem claro esse ataque
+
+107
+00:08:08.220 --> 00:08:09.780
+que nós vamos simular aqui.
+

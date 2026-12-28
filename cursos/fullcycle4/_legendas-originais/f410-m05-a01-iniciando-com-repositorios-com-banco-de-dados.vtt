@@ -1,0 +1,1250 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:05.520
+Bom, pessoal, agora a gente chegou num momento interessante aqui do projeto
+
+2
+00:00:05.520 --> 00:00:10.320
+e é bom, inclusive, a gente ter esse tipo de discussão. Por quê?
+
+3
+00:00:11.060 --> 00:00:15.520
+Porque, a partir de agora, o que a gente vai fazer, no final das contas,
+
+4
+00:00:15.620 --> 00:00:20.280
+é criar os nossos repositórios de verdade.
+
+5
+00:00:20.640 --> 00:00:23.820
+Até agora, a gente trabalhou com esses repositórios fakes
+
+6
+00:00:23.820 --> 00:00:28.700
+para a gente conseguir simular o comportamento
+
+7
+00:00:28.700 --> 00:00:30.840
+sem depender de banco de dados e etc
+
+8
+00:00:30.840 --> 00:00:35.420
+mas nesse momento chegou a hora sim de a gente falar com banco de dados e trabalhar
+
+9
+00:00:35.420 --> 00:00:40.340
+qual que é o nosso grande ponto e o nosso grande desafio aqui
+
+10
+00:00:40.340 --> 00:00:42.420
+quando a gente está falando de TDD
+
+11
+00:00:42.420 --> 00:00:47.560
+a ideia do TDD é a gente conseguir testar as coisas antes, certo?
+
+12
+00:00:47.880 --> 00:00:52.720
+Ou seja, a gente cria os nossos testes, prepara tudo para que a gente consiga trabalhar.
+
+13
+00:00:53.280 --> 00:01:00.140
+Porém, quando nós estamos trabalhando com objetos externos, ou seja, muitos desses testes
+
+14
+00:01:00.140 --> 00:01:07.860
+que a gente vai rodar já vão ser testes integrados, o que isso significa? Que a gente tem que ter também o mínimo de conhecimento
+
+15
+00:01:07.860 --> 00:01:10.120
+do ORM que a gente vai utilizar.
+
+16
+00:01:10.660 --> 00:01:13.460
+No nosso caso aqui, a gente vai utilizar o Type ORM.
+
+17
+00:01:13.760 --> 00:01:15.840
+Então, não dá para a gente ignorar
+
+18
+00:01:15.840 --> 00:01:18.560
+que a gente vai ter que fazer diversas configurações
+
+19
+00:01:18.560 --> 00:01:20.300
+para que a gente alcance o resultado.
+
+20
+00:01:20.920 --> 00:01:23.360
+De qualquer forma, isso não significa
+
+21
+00:01:23.360 --> 00:01:26.800
+que a gente não pode criar os testes antes.
+
+22
+00:01:26.980 --> 00:01:32.720
+Inclusive, isso vai nos guiar para a gente ter certeza de todos os componentes, classes que a gente vai utilizar.
+
+23
+00:01:33.120 --> 00:01:33.420
+Fechou?
+
+24
+00:01:33.800 --> 00:01:34.960
+Então, vamos nessa, galera.
+
+25
+00:01:35.140 --> 00:01:40.640
+Primeira coisa que eu vou fazer aqui vai ser que dentro desse nosso repositório aqui,
+
+26
+00:01:41.080 --> 00:01:46.160
+eu vou criar um outro repositório que eu vou chamar ele de type.orm
+
+27
+00:01:46.160 --> 00:01:48.360
+tá? Só pra gente ter certeza
+
+28
+00:01:48.360 --> 00:01:49.800
+da onde que a gente tá trabalhando.
+
+29
+00:01:50.120 --> 00:01:52.100
+Eu poderia chamar outro nome, eu poderia colocar
+
+30
+00:01:52.100 --> 00:01:53.520
+sei lá, MySQL
+
+31
+00:01:53.520 --> 00:01:56.060
+eu poderia colocar um nome
+
+32
+00:01:56.060 --> 00:01:58.040
+tentando descrever o tipo de banco de dados.
+
+33
+00:01:58.420 --> 00:02:00.160
+Nesse caso aqui eu vou tentar deixar o mais
+
+34
+00:02:00.160 --> 00:02:02.020
+claro possível que eu tô trabalhando com
+
+35
+00:02:02.020 --> 00:02:03.820
+o type.orm pra gente ter
+
+36
+00:02:03.820 --> 00:02:06.060
+esse maior nível de clareza.
+
+37
+00:02:06.400 --> 00:02:14.480
+Então, eu vou colocar TypeRM user repository.test.test, tá?
+
+38
+00:02:14.480 --> 00:02:19.980
+Eu poderia utilizar aqui, inclusive, um ponto repository aqui,
+
+39
+00:02:20.100 --> 00:02:23.020
+um TypeRM.user.repository, né?
+
+40
+00:02:23.120 --> 00:02:27.380
+Então, existem alguns momentos que a gente pode utilizar dessa forma.
+
+41
+00:02:27.480 --> 00:02:30.000
+Depende muito de como que você organiza o projeto,
+
+42
+00:02:30.660 --> 00:02:33.240
+mas isso aqui é mais um detalhe de nomenclatura
+
+43
+00:02:33.240 --> 00:02:38.020
+para você conseguir entender o processo aqui de trabalho, tá?
+
+44
+00:02:38.360 --> 00:02:40.040
+Agora, o que eu vou fazer aqui?
+
+45
+00:02:40.380 --> 00:02:44.220
+Vamos começar com os primeiros testes que a gente deve criar
+
+46
+00:02:44.220 --> 00:02:47.260
+e daí quando a gente começar a criar esse primeiro teste,
+
+47
+00:02:47.340 --> 00:02:51.320
+a gente vai começar a entender quais componentes e dependências a gente vai ter
+
+48
+00:02:51.320 --> 00:02:53.000
+para colocar isso para rodar.
+
+49
+00:02:53.200 --> 00:02:53.540
+Beleza?
+
+50
+00:02:53.920 --> 00:02:57.540
+Deixa eu aumentar ligeiramente aqui um pouquinho o tamanho da fonte
+
+51
+00:02:57.540 --> 00:02:58.920
+para ficar um pouco mais fácil.
+
+52
+00:02:59.300 --> 00:03:00.200
+Então vamos lá, galera.
+
+53
+00:03:00.700 --> 00:03:03.000
+Primeira coisa que a gente tem que pensar é que
+
+54
+00:03:03.680 --> 00:03:06.680
+eu vou
+
+55
+00:03:06.680 --> 00:03:09.880
+começar os meus testes, então eu vou colocar aqui
+
+56
+00:03:09.880 --> 00:03:11.800
+describe, nesse meu describe
+
+57
+00:03:11.800 --> 00:03:13.860
+eu vou chamar ele aqui de type, o rm
+
+58
+00:03:13.860 --> 00:03:16.020
+user repository, ele já me ajudou aqui
+
+59
+00:03:16.020 --> 00:03:18.080
+maravilha, e agora
+
+60
+00:03:18.080 --> 00:03:19.880
+aqui eu vou criar
+
+61
+00:03:19.880 --> 00:03:20.240
+um
+
+62
+00:03:20.240 --> 00:03:23.600
+um it
+
+63
+00:03:23.600 --> 00:03:29.200
+e eu vou colocar aqui, ó, deve salvar um usuário com sucesso, né?
+
+64
+00:03:31.900 --> 00:03:32.380
+Beleza?
+
+65
+00:03:33.340 --> 00:03:36.440
+E como que eu vou salvar um usuário aqui nesse nosso caso, né?
+
+66
+00:03:37.060 --> 00:03:39.260
+Basicamente, eu vou criar um usuário, né?
+
+67
+00:03:39.300 --> 00:03:46.240
+Então, eu vou colocar aqui const user, é igual a new user aqui pra mim, onde eu vou colocar
+
+68
+00:03:46.240 --> 00:03:47.240
+usuário 1,
+
+69
+00:03:48.120 --> 00:03:50.020
+aqui, John Doe, é que ele
+
+70
+00:03:50.020 --> 00:03:50.980
+tava colocando aqui.
+
+71
+00:03:51.980 --> 00:03:54.060
+Beleza? Então, assim eu consigo criar
+
+72
+00:03:54.060 --> 00:03:56.460
+um usuário e não é o user activation,
+
+73
+00:03:56.700 --> 00:03:57.320
+é user.
+
+74
+00:03:57.800 --> 00:03:59.500
+É o copilot aqui pirando
+
+75
+00:03:59.500 --> 00:04:01.920
+pra caramba aqui pra gente. Legal?
+
+76
+00:04:02.500 --> 00:04:04.000
+Ah, tenho que importar esse
+
+77
+00:04:04.000 --> 00:04:05.360
+cara, beleza, aqui. Ele não, tenho que importar esse cara. Beleza aqui.
+
+78
+00:04:05.960 --> 00:04:08.580
+Ah, ele não tá conseguindo importar.
+
+79
+00:04:08.780 --> 00:04:09.360
+E por quê?
+
+80
+00:04:10.100 --> 00:04:11.880
+Bom, se ele não consegue importar,
+
+81
+00:04:12.060 --> 00:04:13.900
+a gente importa esse cara aqui, né?
+
+82
+00:04:15.040 --> 00:04:15.600
+Beleza.
+
+83
+00:04:16.120 --> 00:04:17.800
+Então a gente tem aqui esse user.
+
+84
+00:04:17.800 --> 00:04:20.360
+E agora, o que eu vou fazer?
+
+85
+00:04:21.060 --> 00:04:22.380
+Eu vou dar um await,
+
+86
+00:04:22.560 --> 00:04:24.720
+porque eu sei que eu vou ter que trabalhar dessa forma.
+
+87
+00:04:25.960 --> 00:04:28.120
+Vou chamar um user repository, que eu vou precisar
+
+88
+00:04:28.120 --> 00:04:29.900
+desse cara, .save
+
+89
+00:04:29.900 --> 00:04:31.960
+user, tá? Então eu já tô
+
+90
+00:04:31.960 --> 00:04:34.140
+partindo do princípio que eu vou ter que ter
+
+91
+00:04:34.140 --> 00:04:35.940
+um objeto aqui
+
+92
+00:04:35.940 --> 00:04:37.300
+chamado user repository.
+
+93
+00:04:38.120 --> 00:04:40.020
+Legal? E agora outra coisa que eu
+
+94
+00:04:40.020 --> 00:04:42.120
+quero fazer é verificar
+
+95
+00:04:42.120 --> 00:04:44.020
+se esse usuário
+
+96
+00:04:44.540 --> 00:04:46.060
+ele realmente
+
+97
+00:04:46.060 --> 00:04:47.300
+foi salvo no banco.
+
+98
+00:04:48.380 --> 00:04:49.780
+Então nesse caso
+
+99
+00:04:49.780 --> 00:04:51.780
+eu vou colocar assim, const
+
+100
+00:04:51.780 --> 00:04:54.000
+saved user
+
+101
+00:04:54.000 --> 00:04:56.020
+é igual
+
+102
+00:04:56.020 --> 00:04:58.580
+a await user repository
+
+103
+00:04:58.580 --> 00:05:00.360
+find by id
+
+104
+00:05:00.360 --> 00:05:02.060
+ou nesse caso aqui eu quero
+
+105
+00:05:02.060 --> 00:05:02.920
+find one
+
+106
+00:05:02.920 --> 00:05:05.500
+legal? E aqui eu quero find1 legal?
+
+107
+00:05:06.060 --> 00:05:07.620
+e aqui eu posso colocar
+
+108
+00:05:07.620 --> 00:05:09.640
+tem diversas formas de eu trabalhar
+
+109
+00:05:09.640 --> 00:05:11.840
+onde aqui eu posso colocar where
+
+110
+00:05:11.840 --> 00:05:16.120
+dois pontos id1
+
+111
+00:05:16.120 --> 00:05:18.100
+assim também, então eu estou trabalhando
+
+112
+00:05:18.100 --> 00:05:20.040
+com o type rm, eu gosto de deixar as coisas
+
+113
+00:05:20.040 --> 00:05:21.640
+sempre bem expressivas assim
+
+114
+00:05:21.640 --> 00:05:23.720
+e agora aqui eu vou colocar
+
+115
+00:05:23.720 --> 00:05:24.560
+expect
+
+116
+00:05:24.560 --> 00:05:27.600
+saved user sempre bem expressivas assim e agora aqui eu vou colocar expect tá, saved
+
+117
+00:05:27.600 --> 00:05:28.520
+user
+
+118
+00:05:28.520 --> 00:05:30.860
+.not
+
+119
+00:05:30.860 --> 00:05:32.980
+.to be
+
+120
+00:05:32.980 --> 00:05:35.940
+null
+
+121
+00:05:35.940 --> 00:05:39.840
+ok, e eu vou dar
+
+122
+00:05:39.840 --> 00:05:40.760
+aqui um expect
+
+123
+00:05:40.760 --> 00:05:46.140
+aqui saved user
+
+124
+00:05:46.140 --> 00:05:48.080
+id, to be
+
+125
+00:05:48.080 --> 00:05:52.220
+um aqui pra mim.
+
+126
+00:05:53.260 --> 00:05:53.540
+Legal?
+
+127
+00:05:53.920 --> 00:05:56.140
+Então, o que eu tô fazendo é, eu salvei o cara,
+
+128
+00:05:56.220 --> 00:05:58.340
+se eu conseguir achar esse cara no banco de dados,
+
+129
+00:05:58.640 --> 00:05:59.820
+né, eu consigo
+
+130
+00:05:59.820 --> 00:06:02.200
+recuperar ele. Eu poderia ter colocado
+
+131
+00:06:02.200 --> 00:06:04.040
+o nome e todos esses outros
+
+132
+00:06:04.040 --> 00:06:05.540
+detalhes? Sim, eu poderia ter
+
+133
+00:06:05.540 --> 00:06:07.800
+colocado essas outras
+
+134
+00:06:07.800 --> 00:06:09.640
+opções aqui, né? Que ele tem
+
+135
+00:06:09.640 --> 00:06:11.860
+o name aqui também,
+
+136
+00:06:12.020 --> 00:06:13.580
+ou ele tem um getID,
+
+137
+00:06:14.000 --> 00:06:15.600
+aí tanto faz, né? Eu poderia colocar
+
+138
+00:06:15.600 --> 00:06:17.880
+expect, o name, ser
+
+139
+00:06:17.880 --> 00:06:19.620
+igual a John Doe também aqui pra mim.
+
+140
+00:06:20.260 --> 00:06:22.000
+Bom, dito
+
+141
+00:06:22.000 --> 00:06:22.960
+isso, né?
+
+142
+00:06:24.100 --> 00:06:27.000
+Eu tenho que começar a me organizar,
+
+143
+00:06:27.100 --> 00:06:29.740
+porque o meu primeiro ponto aqui é fazer o meu teste passar.
+
+144
+00:06:30.280 --> 00:06:34.840
+Mas para eu fazer o meu teste passar, eu tenho que organizar os meus testes.
+
+145
+00:06:35.180 --> 00:06:39.240
+Então a primeira coisa que eu preciso fazer aqui nesse caso vai ser o seguinte,
+
+146
+00:06:39.820 --> 00:06:42.260
+eu sei que eu preciso de um user repository,
+
+147
+00:06:42.980 --> 00:06:47.960
+eu sei que eu preciso fazer uma conexão com um banco de dados.
+
+148
+00:06:48.300 --> 00:06:51.100
+Então tem bastante coisa que eu tenho que configurar
+
+149
+00:06:51.100 --> 00:06:54.300
+para que esse teste seja rodável,
+
+150
+00:06:54.400 --> 00:06:57.600
+porque nem o meu teste, entre aspas, aqui está passando.
+
+151
+00:06:58.020 --> 00:07:00.360
+E por conta disso, o que eu vou fazer?
+
+152
+00:07:01.620 --> 00:07:04.120
+Eu vou colocar aqui no meu typeRM,
+
+153
+00:07:04.120 --> 00:07:06.080
+uma typeRM, não, no meu teste.rm uma chamada, uma type.rm
+
+154
+00:07:06.080 --> 00:07:07.820
+não, no meu teste, uma
+
+155
+00:07:07.820 --> 00:07:09.780
+rotina chamada de before all,
+
+156
+00:07:10.320 --> 00:07:11.900
+tá? E o before all,
+
+157
+00:07:12.100 --> 00:07:13.760
+né, ele tem que ser async, nesse
+
+158
+00:07:13.760 --> 00:07:14.360
+caso aqui.
+
+159
+00:07:15.940 --> 00:07:17.920
+Esse meu before all, o que que eu vou
+
+160
+00:07:17.920 --> 00:07:19.760
+fazer? Eu vou criar
+
+161
+00:07:19.760 --> 00:07:21.820
+um data source, tá?
+
+162
+00:07:22.140 --> 00:07:23.260
+Pra eu conseguir
+
+163
+00:07:23.260 --> 00:07:25.140
+acessar um banco de dados.
+
+164
+00:07:25.380 --> 00:07:26.780
+E esse data source, of course,
+
+165
+00:07:27.060 --> 00:07:28.500
+of course, falando em inglês.
+
+166
+00:07:28.860 --> 00:07:31.380
+E esse data source, ele vem de onde?
+
+167
+00:07:31.580 --> 00:07:34.220
+Ele é um cara que vai vir do type ORM
+
+168
+00:07:34.220 --> 00:07:36.900
+que a gente vai precisar instalar, inclusive, tá?
+
+169
+00:07:37.340 --> 00:07:41.380
+Então, vamos organizar esse cara aqui,
+
+170
+00:07:41.380 --> 00:07:44.200
+porque a gente vai precisar definitivamente
+
+171
+00:07:44.200 --> 00:07:46.620
+do type ORM
+
+172
+00:07:46.620 --> 00:07:48.580
+configurado pra gente colocar
+
+173
+00:07:48.580 --> 00:07:50.420
+tudo isso pra funcionar, certo?
+
+174
+00:07:50.780 --> 00:07:51.660
+Então vamos lá.
+
+175
+00:07:52.920 --> 00:07:54.280
+Aqui pro type ORM
+
+176
+00:07:54.280 --> 00:07:56.520
+eu vou ter que colocar npm
+
+177
+00:07:56.520 --> 00:07:58.040
+install
+
+178
+00:07:58.040 --> 00:08:00.680
+type ORM
+
+179
+00:08:00.680 --> 00:08:02.880
+que eu vou precisar colocar esse cara
+
+180
+00:08:02.880 --> 00:08:07.120
+o que mais que eu vou precisar colocar esse cara o que mais que eu vou precisar
+
+181
+00:08:07.120 --> 00:08:08.000
+né
+
+182
+00:08:08.000 --> 00:08:09.900
+eu vou precisar
+
+183
+00:08:09.900 --> 00:08:12.140
+deixa eu colocar o menos menos save aqui
+
+184
+00:08:12.140 --> 00:08:14.740
+só pra gente botar esse cara
+
+185
+00:08:14.740 --> 00:08:15.360
+pra dentro
+
+186
+00:08:15.360 --> 00:08:20.700
+legal
+
+187
+00:08:20.700 --> 00:08:23.360
+aí eu vou precisar
+
+188
+00:08:23.360 --> 00:08:24.920
+também instalar
+
+189
+00:08:24.920 --> 00:08:25.300
+eu já vou instalar.
+
+190
+00:08:28.500 --> 00:08:29.000
+Eu já vou instalar uns outros caras aqui para facilitar a nossa vida.
+
+191
+00:08:35.020 --> 00:08:35.560
+De qualquer forma, só com o type urm aqui eu acho que eu já conseguiria me garantir.
+
+192
+00:08:38.380 --> 00:08:39.140
+Ah, lembrei, a gente vai trabalhar com o SQLite, né?
+
+193
+00:08:39.520 --> 00:08:39.940
+Aqui.
+
+194
+00:08:42.820 --> 00:08:42.860
+Então esse cara eu teria que colocar ele aqui também, né?
+
+195
+00:08:48.860 --> 00:08:49.560
+Então eu vou colocar esse cara aqui que é o do SQLite 3, que eu vou precisar.
+
+196
+00:08:51.660 --> 00:08:52.940
+Preciso de algum outro cara nesse momento?
+
+197
+00:08:54.520 --> 00:08:54.900
+Não, acredito que não.
+
+198
+00:09:00.620 --> 00:09:01.260
+Mas a gente em algum momento vai ter que instalar alguns outros carinhos aqui para nos ajudar também.
+
+199
+00:09:01.800 --> 00:09:05.980
+Então vamos lá. Vou colocar o NPM aqui pra gente, se faltar mais
+
+200
+00:09:05.980 --> 00:09:07.300
+algum cara a gente volta aqui
+
+201
+00:09:07.300 --> 00:09:09.960
+e instala. Pra eu
+
+202
+00:09:09.960 --> 00:09:11.960
+configurar o type, o
+
+203
+00:09:11.960 --> 00:09:12.420
+RM,
+
+204
+00:09:13.560 --> 00:09:15.800
+eu precisaria
+
+205
+00:09:15.800 --> 00:09:17.840
+selecionar,
+
+206
+00:09:18.000 --> 00:09:20.120
+escolher qual banco de dados que eu vou usar,
+
+207
+00:09:20.560 --> 00:09:22.180
+a parte de persistência
+
+208
+00:09:22.180 --> 00:09:23.780
+e tudo mais, mas
+
+209
+00:09:23.780 --> 00:09:26.680
+por enquanto a gente não vai mexer nessa seara,
+
+210
+00:09:26.820 --> 00:09:32.340
+porque por enquanto para testar a gente vai trabalhar com banco de dados na memória, tá?
+
+211
+00:09:33.020 --> 00:09:37.160
+Mas de qualquer forma a gente vai ter que chegar aqui nesse cara.
+
+212
+00:09:37.540 --> 00:09:38.280
+Então vamos nessa.
+
+213
+00:09:38.900 --> 00:09:45.820
+Tenho esse cara instalado, então agora vai ficar um pouco mais fácil de eu conseguir completar meu teste.
+
+214
+00:09:46.180 --> 00:09:46.700
+Então vamos lá.
+
+215
+00:09:47.160 --> 00:09:51.200
+Primeira coisa que eu preciso fazer, também aqui no meu before all,
+
+216
+00:09:51.700 --> 00:09:56.640
+eu vou criar um data source, eu vou ter que criar o meu repositório e tudo mais.
+
+217
+00:09:57.080 --> 00:10:02.380
+Então antes disso aqui, eu vou fazer a declaração de algumas variáveis aqui para mim.
+
+218
+00:10:02.960 --> 00:10:06.180
+Então primeiro aqui eu vou colocar let data source,
+
+219
+00:10:06.180 --> 00:10:11.420
+que vai ser um dos pontos aqui para mim, data source.
+
+220
+00:10:11.720 --> 00:10:13.380
+E esse data source vem de onde?
+
+221
+00:10:13.680 --> 00:10:15.660
+Do meu type urm.
+
+222
+00:10:15.900 --> 00:10:18.120
+Ele não está encontrando aqui, não tem problema.
+
+223
+00:10:18.780 --> 00:10:26.960
+Eu vou colocar aqui import data source
+
+224
+00:10:26.960 --> 00:10:32.180
+from
+
+225
+00:10:32.180 --> 00:10:35.000
+type urm
+
+226
+00:10:35.000 --> 00:10:38.760
+legal?
+
+227
+00:10:39.420 --> 00:10:41.320
+outra coisa que eu já vou aproveitar aqui
+
+228
+00:10:41.320 --> 00:10:42.560
+que eu sei que eu vou precisar
+
+229
+00:10:42.560 --> 00:10:44.560
+eu vou colocar aqui o repository também
+
+230
+00:10:44.560 --> 00:10:45.860
+que eu sei que eu vou precisar eu vou colocar aqui o repository também que eu sei que eu vou precisar
+
+231
+00:10:45.860 --> 00:10:47.520
+então eu vou colocar aqui let
+
+232
+00:10:47.520 --> 00:10:50.180
+user repository
+
+233
+00:10:50.180 --> 00:10:52.300
+que nesse caso é um
+
+234
+00:10:52.300 --> 00:10:53.440
+repository
+
+235
+00:10:53.440 --> 00:10:56.020
+de user
+
+236
+00:10:56.020 --> 00:10:58.300
+que é assim que o
+
+237
+00:10:58.300 --> 00:11:00.340
+que o
+
+238
+00:11:00.340 --> 00:11:02.580
+o type rm funciona
+
+239
+00:11:02.580 --> 00:11:04.400
+e eu vou fazer
+
+240
+00:11:04.400 --> 00:11:05.600
+o seguinte e eu vou fazer o seguinte
+
+241
+00:11:05.600 --> 00:11:08.600
+e eu vou colocar aqui
+
+242
+00:11:08.600 --> 00:11:11.520
+let repository
+
+243
+00:11:11.520 --> 00:11:13.040
+dois pontos
+
+244
+00:11:13.040 --> 00:11:13.520
+igual
+
+245
+00:11:13.520 --> 00:11:16.820
+na realidade o user repository é diferente
+
+246
+00:11:16.820 --> 00:11:18.440
+pera aí, aqui é o type
+
+247
+00:11:18.440 --> 00:11:20.840
+urm
+
+248
+00:11:20.840 --> 00:11:24.760
+isso mesmo, aqui é o type urm
+
+249
+00:11:24.760 --> 00:11:25.800
+user repository que a gente vai ter que criar o rm, isso mesmo, aqui é o type, o rm,
+
+250
+00:11:29.500 --> 00:11:30.340
+user, repository, que a gente vai ter que criar,
+
+251
+00:11:32.620 --> 00:11:33.620
+e aqui vai ser o nosso repository,
+
+252
+00:11:38.600 --> 00:11:41.900
+user, entity, que a gente vai precisar, aqui também que nós não temos para a gente trabalhar.
+
+253
+00:11:42.460 --> 00:11:45.880
+Então, esses dois caras aqui nós vamos ter que criar.
+
+254
+00:11:46.700 --> 00:11:48.280
+Legal? E agora
+
+255
+00:11:48.280 --> 00:11:50.040
+aqui, agora a coisa
+
+256
+00:11:50.040 --> 00:11:52.020
+fica um pouco mais fácil, porque
+
+257
+00:11:52.020 --> 00:11:53.800
+eu tenho que declarar o meu data source
+
+258
+00:11:53.800 --> 00:11:56.040
+que vai ser igual
+
+259
+00:11:56.040 --> 00:11:56.740
+a new
+
+260
+00:11:56.740 --> 00:12:00.380
+data source
+
+261
+00:12:00.380 --> 00:12:02.180
+data source aqui pra mim
+
+262
+00:12:02.180 --> 00:12:04.360
+e aqui dentro
+
+263
+00:12:04.360 --> 00:12:05.320
+desse meu cara,
+
+264
+00:12:05.680 --> 00:12:08.780
+eu vou ter que colocar os caras mais interessantes aqui.
+
+265
+00:12:08.920 --> 00:12:11.560
+Vamos ver se ele preenche correto aqui para mim.
+
+266
+00:12:12.040 --> 00:12:16.080
+Eu preciso type, SQLite, database aqui em memory.
+
+267
+00:12:16.540 --> 00:12:17.820
+Por que eu vou colocar em memory?
+
+268
+00:12:17.920 --> 00:12:21.440
+Porque ele vai subir o banco de dados, vai rodar e depois vai descer,
+
+269
+00:12:21.800 --> 00:12:27.100
+sem ter que ficar criando um banco de dados para rodar no meu computador.
+
+270
+00:12:27.720 --> 00:12:31.080
+Drop schema igual a true, ou seja, toda hora que ele rodar
+
+271
+00:12:31.080 --> 00:12:33.740
+ele vai apagar a nossa tabela.
+
+272
+00:12:34.340 --> 00:12:37.100
+Daí as entities, a gente vai ter que ter o user entity
+
+273
+00:12:37.100 --> 00:12:38.300
+que a gente vai ter que criar.
+
+274
+00:12:39.360 --> 00:12:42.640
+Synchronized to true, ou seja, ele sempre vai sincronizar
+
+275
+00:12:42.640 --> 00:12:46.420
+isso baseado nos campos que a gente vai declarar no type rm,
+
+276
+00:12:46.780 --> 00:12:50.540
+e a gente tem login aqui falso para ele não ficar logando todos esses caras.
+
+277
+00:12:51.100 --> 00:13:00.440
+Depois disso, eu vou precisar dar um await datasource.initialize
+
+278
+00:13:00.440 --> 00:13:02.840
+aqui para mim,
+
+279
+00:13:02.840 --> 00:13:06.540
+e agora eu vou declarar aquelas minhas variáveis
+
+280
+00:13:06.540 --> 00:13:09.160
+declarar não, atribuir minhas variáveis
+
+281
+00:13:09.160 --> 00:13:11.420
+que é datasource getRepository
+
+282
+00:13:11.420 --> 00:13:14.680
+userEntity e eu vou precisar do
+
+283
+00:13:14.680 --> 00:13:18.120
+userRepository que é igual a newType
+
+284
+00:13:18.120 --> 00:13:20.660
+o rmUserRepository
+
+285
+00:13:20.660 --> 00:13:21.780
+aqui pra mim
+
+286
+00:13:21.780 --> 00:13:25.560
+e por último,
+
+287
+00:13:27.340 --> 00:13:31.480
+eu vou colocar after all pra ele, não é dispose, eu vou colocar aqui
+
+288
+00:13:31.480 --> 00:13:33.360
+destroy
+
+289
+00:13:33.360 --> 00:13:34.860
+pra ele matar.
+
+290
+00:13:35.060 --> 00:13:38.340
+Então, toda vez antes de rodar um teste,
+
+291
+00:13:39.360 --> 00:13:40.760
+ele vai fazer essa conexão,
+
+292
+00:13:41.320 --> 00:13:43.880
+se conectar, criar as minhas variáveis aqui
+
+293
+00:13:43.880 --> 00:13:45.480
+e cada vez que terminar
+
+294
+00:13:45.480 --> 00:13:47.860
+a gente vai destruir
+
+295
+00:13:47.860 --> 00:13:49.820
+esse cara pra gente começar sempre com
+
+296
+00:13:49.820 --> 00:13:51.960
+o banco do zero. Então é basicamente
+
+297
+00:13:51.960 --> 00:13:53.740
+essa pegada que a gente
+
+298
+00:13:53.740 --> 00:13:55.900
+precisa fazer. No próximo vídeo
+
+299
+00:13:55.900 --> 00:13:57.720
+a gente vai terminar a
+
+300
+00:13:57.720 --> 00:13:59.600
+configuração desse cara. Então
+
+301
+00:13:59.600 --> 00:14:01.780
+perceba, pessoal, uma coisa.
+
+302
+00:14:02.240 --> 00:14:03.860
+A gente tem que ter conhecimento
+
+303
+00:14:03.860 --> 00:14:04.980
+de bibliotecas
+
+304
+00:14:04.980 --> 00:14:09.060
+e dependências que nós temos sem dó.
+
+305
+00:14:09.380 --> 00:14:12.400
+A gente precisa, apesar de estar trabalhando com TDD,
+
+306
+00:14:12.800 --> 00:14:14.480
+porque o meu teste é isso aqui,
+
+307
+00:14:14.920 --> 00:14:17.440
+mas eu preciso ter todas as configurações.
+
+308
+00:14:17.900 --> 00:14:20.060
+Então, não tem muito para onde fugir
+
+309
+00:14:20.060 --> 00:14:22.840
+dependendo da linguagem ou da biblioteca
+
+310
+00:14:22.840 --> 00:14:24.560
+que você vai ter que utilizar.
+
+311
+00:14:24.560 --> 00:14:26.100
+Fechou? No nosso próximo vídeo,
+
+312
+00:14:26.180 --> 00:14:27.560
+a gente finaliza toda essa configuração.
+

@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.260
+Então a partir de agora nós vamos falar sobre DML,
+
+2
+00:00:03.560 --> 00:00:07.220
+que nada mais é do que Data Manipulation Language,
+
+3
+00:00:07.440 --> 00:00:09.740
+ou seja, linguagem de manipulação de dados.
+
+4
+00:00:10.350 --> 00:00:14.590
+Então agora nós não vamos mexer mais na estrutura das nossas tabelas.
+
+5
+00:00:14.930 --> 00:00:20.030
+A gente vai efetivamente trabalhar com os dados que estão persistidos dentro dela,
+
+6
+00:00:20.150 --> 00:00:24.810
+seja inserir, selecionar, editar, deletar e etc.
+
+7
+00:00:25.370 --> 00:00:27.550
+Então justamente isso nós vamos fazer a partir de agora.
+
+8
+00:00:28.460 --> 00:00:31.400
+Para o nosso exemplo aqui, eu vou ter uma tabela chamada customers,
+
+9
+00:00:31.700 --> 00:00:34.100
+essa tabela vai ter uma coluna id,
+
+10
+00:00:34.260 --> 00:00:37.700
+ela vai ser a nossa primary key, ela vai ser autoincremento,
+
+11
+00:00:37.700 --> 00:00:41.180
+eu não vou me preocupar com ela, então eu vou deixar o próprio SQL aqui,
+
+12
+00:00:41.260 --> 00:00:46.380
+o motor dele, fazer o autoincremento desse valor, sendo 1, 2, 3, assim por diante.
+
+13
+00:00:46.990 --> 00:00:49.510
+Vamos ter a coluna name, do tipo varchar, not null,
+
+14
+00:00:49.630 --> 00:00:52.110
+então é obrigado a transformar esse valor. O email,
+
+15
+00:00:52.290 --> 00:00:54.310
+ele também é varchar, not null, porém ele é único,
+
+16
+00:00:54.450 --> 00:00:57.390
+então não posso ter dois customers com o mesmo email.
+
+17
+00:00:59.300 --> 00:01:01.480
+Telefone, documento, documento eu também defini como único.
+
+18
+00:01:02.020 --> 00:01:05.460
+Varchar, para ser 20 caracteres aqui, poderia ser mais ou menos,
+
+19
+00:01:05.540 --> 00:01:10.100
+poderia ser int. Int tem alguns riscos quando se trata de documento,
+
+20
+00:01:10.100 --> 00:01:12.940
+porque se tiver zero esquerda pode dar problema ali,
+
+21
+00:01:12.960 --> 00:01:14.800
+que ele tranca esse valor, faz um trunk desse valor.
+
+22
+00:01:15.770 --> 00:01:20.790
+Status, para ser ativo, inativo ou bloqueado. O default é inativo,
+
+23
+00:01:20.970 --> 00:01:23.850
+então quando eu crio um customer por padrão ele está inativado.
+
+24
+00:01:24.050 --> 00:01:26.970
+E para ativar você poderia mandar um e -mail de ativação, enfim.
+
+25
+00:01:27.850 --> 00:01:30.630
+E aquelas colunas de auditoria, que é o createArt,
+
+26
+00:01:30.690 --> 00:01:32.130
+que é quando esse registro foi criado,
+
+27
+00:01:32.170 --> 00:01:35.250
+ele é preenchido automaticamente com o timestamp default,
+
+28
+00:01:35.570 --> 00:01:40.710
+do período que foi persistido esse registro e o updateArt, que é o mesmo critério.
+
+29
+00:01:41.150 --> 00:01:46.390
+Também há timestamps e sempre que o registro for alterado, ou seja, update,
+
+30
+00:01:46.850 --> 00:01:52.830
+eu vou automaticamente pegar o timestamp atual e deixar esse valor auditado.
+
+31
+00:01:53.150 --> 00:01:55.870
+Então basicamente essa é a estrutura que a gente vai precisar.
+
+32
+00:01:56.350 --> 00:01:58.170
+para trabalhar com DML.
+
+33
+00:01:59.110 --> 00:02:04.760
+Então de forma bem prática aqui, o que a gente vai fazer? Vamos fazer um insert. Como que é um insert?
+
+34
+00:02:06.050 --> 00:02:09.490
+Antes disso, de fazer o nosso insert, deixa eu criar esse carinha aqui.
+
+35
+00:02:12.440 --> 00:02:15.340
+Para criá -lo aqui eu vou fazer diretamente aqui no meu workbench,
+
+36
+00:02:15.460 --> 00:02:17.240
+obviamente você pode utilizar o php -medmin,
+
+37
+00:02:17.380 --> 00:02:19.380
+você pode fazer pelo mysql, sei lá, enfim,
+
+38
+00:02:19.580 --> 00:02:22.620
+tem n formas e eu já mostrei isso em aulas anteriores.
+
+39
+00:02:23.910 --> 00:02:28.730
+Beleza? Então eu tenho aqui meu... full cycle store, pode ser este,
+
+40
+00:02:28.750 --> 00:02:31.460
+pode ser qualquer outro, tanto faz, copiar aqui,
+
+41
+00:02:31.520 --> 00:02:34.200
+estrutura, para criar a nossa tabela customers,
+
+42
+00:02:34.440 --> 00:02:37.140
+ela não existe ainda, se existir vai dar problema, já existe aqui,
+
+43
+00:02:37.280 --> 00:02:41.370
+deixa eu deletar ela aqui para não ter problema, aqui vai dar um drop table,
+
+44
+00:02:42.300 --> 00:02:47.810
+beleza, fechar aqui, e vamos criar aqui o nosso table customers,
+
+45
+00:02:48.030 --> 00:02:49.690
+criar ela do zero, está
+
+46
+00:02:50.360 --> 00:02:54.700
+falando aqui que o nosso database não foi selecionado, faltou use aqui no nosso use
+
+47
+00:02:55.820 --> 00:02:57.140
+full
+
+48
+00:02:59.860 --> 00:03:01.240
+cycle store,
+
+49
+00:03:05.860 --> 00:03:08.960
+Beleza. Então roda aqui agora. Rodou os dois. Então deu um use nele.
+
+50
+00:03:09.040 --> 00:03:10.600
+Criou a nossa tabela. Se eu atualizo aqui.
+
+51
+00:03:11.480 --> 00:03:13.980
+Vai ter o nosso customer. Já com essa nova estrutura.
+
+52
+00:03:14.080 --> 00:03:15.740
+E é exatamente isso que eu preciso para trabalhar.
+
+53
+00:03:16.600 --> 00:03:17.860
+Então voltando aqui para o nosso insert.
+
+54
+00:03:18.440 --> 00:03:21.140
+Basicamente então para mim seria um registro. É muito simples. Então faço um insert.
+
+55
+00:03:21.920 --> 00:03:23.280
+Tanto faz se for maiúsculo ou minúsculo.
+
+56
+00:03:23.380 --> 00:03:26.340
+Mas é uma convenção que fica melhor. Maiúsculo. Início.
+
+57
+00:03:27.390 --> 00:03:31.450
+O nome da nossa tabela. Customers. Customers.
+
+58
+00:03:32.230 --> 00:03:34.330
+E aqui eu vou falar quais colunas eu vou persistir.
+
+59
+00:03:34.330 --> 00:03:36.350
+Eu não preciso colocar o ID, porque lá eu tenho incremento. Então,
+
+60
+00:03:36.350 --> 00:03:39.670
+name, e-mail, documento e status. Create date,
+
+61
+00:03:39.710 --> 00:03:43.010
+update date eu também não preciso. Obviamente eu poderia, mas está ok.
+
+62
+00:03:43.670 --> 00:03:45.610
+Então, o SQL aqui que ele completa para mim já está ok.
+
+63
+00:03:45.830 --> 00:03:48.790
+Então, o nome de Android, e-mail de Android.
+
+64
+00:03:49.470 --> 00:03:54.470
+Beleza, aqui está ótimo. Então, vem o telefone, o documento e o status. Perfeito.
+
+65
+00:03:55.950 --> 00:03:57.810
+Então, basicamente é assim que a gente insere. Então,
+
+66
+00:03:57.850 --> 00:03:59.410
+aqui para o valor de name eu estou colocando esse nome.
+
+67
+00:03:59.510 --> 00:04:01.110
+Para o valor de e-mail eu estou colocando esse valor aqui.
+
+68
+00:04:01.940 --> 00:04:06.480
+Valor de telefone este, documento este, status este. Simples assim.
+
+69
+00:04:08.820 --> 00:04:10.900
+Se eu vir aqui agora, vem
+
+70
+00:04:12.600 --> 00:04:15.300
+aqui, já persistiu esse valor. Daqui a pouco eu mostro como faz o select.
+
+71
+00:04:15.940 --> 00:04:18.880
+Se eu quiser persistir mais de um valor, o que eu posso fazer?
+
+72
+00:04:19.100 --> 00:04:21.960
+Vou deletar aqui, deixa eu ver se ele completa para mim.
+
+73
+00:04:24.120 --> 00:04:25.460
+Só agora aqui, eu vou colocar um.
+
+74
+00:04:28.030 --> 00:04:31.130
+Ver se ele completa, James Smith. Ver se ele completa mais.
+
+75
+00:04:31.450 --> 00:04:35.810
+Então assim eu consigo, por exemplo, persistir vários valores.
+
+76
+00:04:36.430 --> 00:04:39.870
+Então eu não preciso persistir apenas um como foi o exemplo anterior.
+
+77
+00:04:40.070 --> 00:04:44.420
+Deixa eu deixar ele até aqui para ficar registrado e organizadinho.
+
+78
+00:04:45.540 --> 00:04:51.240
+Então aqui eu simplesmente coloco uma vírgula e consigo fazer um insert múltiplo,
+
+79
+00:04:51.300 --> 00:04:53.860
+onde eu insiro vários valores de uma vez.
+
+80
+00:04:54.460 --> 00:04:58.180
+Assim é até mais efetivo. E aqui eu estou até mudando o status deles,
+
+81
+00:04:58.280 --> 00:05:00.700
+vejo que o status de um era o default, foi ativo,
+
+82
+00:05:00.700 --> 00:05:02.600
+o outro eu estou colocando nativo. Se eu não colocar nada,
+
+83
+00:05:02.680 --> 00:05:03.940
+obviamente ele vai assumir o valor default,
+
+84
+00:05:04.160 --> 00:05:05.920
+então eu não precisaria necessariamente colocar o status.
+
+85
+00:05:07.540 --> 00:05:09.640
+Ele já assumiu o valor default, sem problema,
+
+86
+00:05:09.860 --> 00:05:11.800
+mas aqui eu estou fazendo para ficar bem explícito.
+
+87
+00:05:12.580 --> 00:05:16.180
+E aqui só para demonstrar que eu consigo fazer um insert múltiplo,
+
+88
+00:05:16.200 --> 00:05:19.380
+bem simples. Então estou inserindo um novo registro nessa tabela.
+

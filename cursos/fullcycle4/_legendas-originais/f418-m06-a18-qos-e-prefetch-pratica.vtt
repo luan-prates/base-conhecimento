@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.660
+Nesta aula nós vamos trabalhar no exemplo de prefet usando a pasta 16 prefet.
+
+2
+00:00:07.100 --> 00:00:10.240
+Tem um arquivo de producer e um de consumer.
+
+3
+00:00:10.900 --> 00:00:12.620
+Esse é um exemplo bem interessante.
+
+4
+00:00:13.300 --> 00:00:17.460
+Durante a aula, porque o producer vai publicar 10 mil mensagens.
+
+5
+00:00:17.460 --> 00:00:21.220
+Na verdade, as duas filas que eu tenho aqui já tem muitas mensagens,
+
+6
+00:00:21.380 --> 00:00:26.640
+mas a cada vez que roda esse producer é publicado 10 mil mensagens.
+
+7
+00:00:26.780 --> 00:00:32.840
+Aí vocês podem pegar esse exemplo e publicar uma gama muito grande de mensagens
+
+8
+00:00:32.840 --> 00:00:36.540
+para poder entender como ele está tratando o prefet.
+
+9
+00:00:36.580 --> 00:00:40.520
+Eu coloquei um JSON considerável para que a gente simule
+
+10
+00:00:40.520 --> 00:00:44.880
+uma mensagem mais próxima do real
+
+11
+00:00:44.880 --> 00:00:45.040
+e tem duas filas que vão receber essas mensagens. simule uma mensagem mais próxima do real,
+
+12
+00:00:49.040 --> 00:00:49.360
+e tem duas filas que vão receber essas mensagens,
+
+13
+00:00:51.080 --> 00:00:51.880
+a fila 1 e a fila 2,
+
+14
+00:00:52.740 --> 00:00:54.200
+receber esse JSON.
+
+15
+00:01:00.300 --> 00:01:05.800
+Eu estou usando, na verdade, não só o ReptMQ aqui como container Docker, mas o Node.js também, porque nós vamos poder ver os recursos que são consumidos.
+
+16
+00:01:06.220 --> 00:01:09.320
+Mas se você quiser rodar esse exemplo sem o Docker, não tem problema nenhum.
+
+17
+00:01:09.900 --> 00:01:12.780
+Mas a partir de agora já fica um container Node.js,
+
+18
+00:01:13.260 --> 00:01:19.520
+que pega aqui uma imagem simples do Node, que é a mesma versão que eu passei lá no começo do curso.
+
+19
+00:01:20.640 --> 00:01:24.280
+Então, tanto no arquivo de producer quanto no de consumer,
+
+20
+00:01:24.760 --> 00:01:27.140
+aqui não é localhost, é ReptMQ.
+
+21
+00:01:27.540 --> 00:01:30.940
+Então, se você for fazer o teste local, mude para localhost aqui.
+
+22
+00:01:31.900 --> 00:01:41.660
+No caso do consumer, é o mesmo código que nós já vimos, mas eu só coloquei um consumer com o modo manual EC sem fazer nada,
+
+23
+00:01:41.780 --> 00:01:45.180
+porque aí as mensagens vão ficar presas com o consumidor
+
+24
+00:01:45.180 --> 00:01:48.840
+e nós vamos conseguir ver lá com o ReptMQ Management.
+
+25
+00:01:49.360 --> 00:01:53.920
+Eu até tenho já um outro código aqui para criar um outro consumidor, se eu quiser.
+
+26
+00:01:54.080 --> 00:01:56.100
+Por enquanto ele está consumindo somente da fila 1.
+
+27
+00:01:58.080 --> 00:01:59.360
+Então, pronto.
+
+28
+00:01:59.720 --> 00:02:02.420
+Vamos pegar aqui o ReptMQ Management.
+
+29
+00:02:02.420 --> 00:02:08.720
+Eu já rodei isso algumas vezes, então tem 76 mil mensagens.
+
+30
+00:02:08.720 --> 00:02:17.640
+Se eu rodar aqui mais uma vez, primeiro, rodar o docker-compose-d, ele vai subir os containers,
+
+31
+00:02:17.680 --> 00:02:21.280
+como eu já estava com o Wrapped MQ de pé, ao rodar isso aqui ele subiria o Node.js.
+
+32
+00:02:33.060 --> 00:02:40.200
+ele subiria o Node.js. Então, posso entrar com exec nodejs bash e fazer mpx node-mon source16-prefetch publisher. Aí os dois ali vão para 86 mil.
+
+33
+00:02:52.460 --> 00:02:53.320
+Então eu tenho 86 mil mensagens para ser lidas, que é um cenário muito comum no dia a dia das empresas.
+
+34
+00:03:00.340 --> 00:03:09.500
+No Docker Desktop eu tenho o tanto de consumo de recursos que o container está utilizando. Então, de memória, o container está utilizando apenas 2.48. Isso aqui vai ser um teste viciado, porque vai ter o NodeMon
+
+35
+00:03:09.500 --> 00:03:21.500
+rodando por trás diretamente o TypeScript, não tem um node.js, index.js, não está compilado, aí a gente conseguiria ver o uso de memória do programa de fato,
+
+36
+00:03:21.500 --> 00:03:25.600
+mas a gente vai ver aqui a diferença de um para o outro.
+
+37
+00:03:30.100 --> 00:03:31.500
+Então tem esses 2,48, está usando quase nada porque não tem nada rodando no container.
+
+38
+00:03:33.800 --> 00:03:34.600
+Vamos rodar aqui o consumidor.
+
+39
+00:03:40.200 --> 00:03:41.800
+Então, vou apontar para o exemplo 16, prefet, consumer.ts.
+
+40
+00:03:47.200 --> 00:03:53.000
+Pronto, o consumidor está rodando E eu não coloquei nenhum prefet Ao não colocar nenhum prefet, olha só o que a gente tem aqui na fila 1
+
+41
+00:03:53.000 --> 00:03:56.640
+86 mil mensagens unnecked
+
+42
+00:03:56.640 --> 00:04:03.380
+Significa que essas 86 mil mensagens foram enviadas somente para aquele consumidor
+
+43
+00:04:03.380 --> 00:04:05.040
+Porque não há limitação.
+
+44
+00:04:05.200 --> 00:04:07.740
+Então, o ReptimeQ está guardando a confirmação delas.
+
+45
+00:04:08.300 --> 00:04:10.060
+Em Channel também eu consigo ver isso.
+
+46
+00:04:10.680 --> 00:04:16.480
+Quando eu tenho o prefet aqui vazio ou igual a zero,
+
+47
+00:04:17.380 --> 00:04:24.100
+representa essa... sem limites para poder enviar as mensagens para não só os consumidores,
+
+48
+00:04:24.100 --> 00:04:25.640
+mas para os outros consumidores também.
+
+49
+00:04:27.560 --> 00:04:35.620
+Aqui eu consigo ver no consumidor em si, aqui é o consumer tag, aqui a identificação dele, o prefetch count igual a zero.
+
+50
+00:04:37.020 --> 00:04:40.340
+Então, vamos dar uma olhada aqui no quanto de memória que tem.
+
+51
+00:04:41.440 --> 00:04:45.900
+Não dá para a gente poder saber aqui exatamente o tanto de memória, isso nem é tão relevante assim,
+
+52
+00:04:45.960 --> 00:04:49.860
+mas o ponto é que essas 86 mil mensagens estão para o consumidor.
+
+53
+00:04:50.760 --> 00:05:06.820
+E isso é um dos problemas, porque se você não tem limites, a questão não é nem você estar somente com essas 86 mil mensagens. Se mais 5 mil mensagens forem publicadas naquela fila,
+
+54
+00:05:07.520 --> 00:05:10.640
+o ReptimeQ pega e envia mais essas 5 mil para o consumidor.
+
+55
+00:05:11.460 --> 00:05:13.120
+Tem uma hora que o consumidor não vai aguentar,
+
+56
+00:05:13.120 --> 00:05:17.400
+porque você vai colocar recursos limitados,
+
+57
+00:05:17.660 --> 00:05:20.300
+que seja X megas de memória.
+
+58
+00:05:20.420 --> 00:05:23.260
+Então, o consumidor vai acabar crashando.
+
+59
+00:05:23.340 --> 00:05:25.060
+Então, esse comportamento é perigoso.
+
+60
+00:05:25.960 --> 00:05:30.380
+E aqui eu quero apontar uma maldade, vamos dizer assim,
+
+61
+00:05:30.380 --> 00:05:45.580
+que prefete alto ou sem prefete não representa necessariamente
+
+62
+00:05:45.580 --> 00:05:48.220
+throughput alto.
+
+63
+00:05:51.720 --> 00:05:53.640
+Imagina um caixa de supermercado.
+
+64
+00:05:54.580 --> 00:05:58.780
+Adianta você colocar 10 mil pessoas na fila
+
+65
+00:05:58.780 --> 00:06:01.780
+para que ele ande mais rápido?
+
+66
+00:06:01.880 --> 00:06:03.060
+Não, ele não anda mais rápido,
+
+67
+00:06:03.200 --> 00:06:05.540
+ele tem ali um tempo para poder passar todas as compras,
+
+68
+00:06:05.620 --> 00:06:11.360
+o cliente fazer o pagamento e depois ainda o próximo vai ter que colocar os produtos na esteira para começar a passar de novo.
+
+69
+00:06:11.940 --> 00:06:27.640
+Então, o próprio consumidor tem a sua limitação de tempo, ainda mais se você está fazendo operações de HTTP, qualquer coisa de rede que aconteça, IO qualquer, vai demorar.
+
+70
+00:06:28.260 --> 00:06:35.740
+Ainda mais o próprio manual EC, que o manual EC faz com que você faça também operação em rede.
+
+71
+00:06:36.360 --> 00:06:40.880
+Então, só depois de um channel.acknowledgement passando a mensagem,
+
+72
+00:06:42.060 --> 00:06:47.200
+é que o consumidor vai pegar a próxima mensagem que está no buffer local, dessas 86 mil.
+
+73
+00:06:48.460 --> 00:06:50.020
+Então aqui também é operação em rede.
+
+74
+00:06:50.020 --> 00:06:55.780
+Se estiver lento, então aqui ele pode estar demorando alguns segundos até,
+
+75
+00:06:57.220 --> 00:06:59.220
+travando a próxima mensagem de ser consumida.
+
+76
+00:06:59.640 --> 00:07:04.640
+Aí seria o caso de fazer um up to all, que eu não quero focar nisso agora,
+
+77
+00:07:02.080 --> 00:07:04.200
+seria o caso de fazer um up to all que eu não quero focar nisso
+
+78
+00:07:04.200 --> 00:07:04.660
+agora
+
+79
+00:07:04.660 --> 00:07:08.100
+que eu posso fazer um acknowledgement
+
+80
+00:07:08.100 --> 00:07:09.800
+em grupo pra poder
+
+81
+00:07:09.800 --> 00:07:12.240
+porque se eu faço, se eu tenho muitas mensagens
+
+82
+00:07:12.240 --> 00:07:14.040
+pra serem consumidas, eu quero
+
+83
+00:07:14.040 --> 00:07:15.820
+que esse throughput seja alto, ficar fazendo
+
+84
+00:07:15.820 --> 00:07:17.840
+um hack pra cada mensagem
+
+85
+00:07:17.840 --> 00:07:20.020
+faz com que eu faça operação
+
+86
+00:07:20.020 --> 00:07:21.300
+de rede pra cada mensagem
+
+87
+00:07:21.300 --> 00:07:23.540
+então tome cuidado também, né
+
+88
+00:07:23.540 --> 00:07:26.460
+de colocar um channel
+
+89
+00:07:26.460 --> 00:07:31.540
+Ah, eu quero colocar uma limitação, mas aí você vê que não está
+
+90
+00:07:31.540 --> 00:07:35.200
+muito, o throughput não está alto
+
+91
+00:07:35.200 --> 00:07:39.680
+aí você coloca aqui 2 mil, 5 mil. Inclusive a recomendação
+
+92
+00:07:39.680 --> 00:07:42.460
+da documentação é você colocar 100 e 500.
+
+93
+00:07:43.240 --> 00:07:45.500
+Você já está recebendo uma leva bem grande de mensagens.
+
+94
+00:07:46.060 --> 00:07:51.900
+Então, o foco está mais no próprio consumidor.
+
+95
+00:07:52.360 --> 00:07:55.780
+Claro que um prefet alto faz com que você tenha um throughput maior,
+
+96
+00:07:55.780 --> 00:07:57.960
+porque ele não fica recebendo mensagens toda hora.
+
+97
+00:07:57.960 --> 00:08:00.660
+O App Team não tem que ficar enviando mensagens toda hora.
+
+98
+00:08:01.220 --> 00:08:05.860
+Ele vai estar enviando mensagens para vários consumidores.
+
+99
+00:08:05.860 --> 00:08:12.100
+Mas vamos colocar aqui então esse caso de 500.
+
+100
+00:08:12.100 --> 00:08:16.760
+Eu nem sei se eu salvei ali. Ah, eu não coloquei o ECHO, então as mensagens voltam.
+
+101
+00:08:16.760 --> 00:08:22.100
+Agora, se eu coloco 500, então eu tenho 500 apenas em UNNECKED,
+
+102
+00:08:22.100 --> 00:08:24.660
+aí eu vou ver que tem esse valor aqui.
+
+103
+00:08:24.660 --> 00:08:28.040
+Agora ele está definido, inclusive ele mostra se você tiver
+
+104
+00:08:28.040 --> 00:08:31.320
+zero é ilimitado, mas se não tiver nada também representa
+
+105
+00:08:31.320 --> 00:08:33.020
+a mesma coisa.
+
+106
+00:08:36.660 --> 00:08:39.900
+Quando eu coloco esse prefet da forma
+
+107
+00:08:39.900 --> 00:08:44.120
+que está, vamos ativar aqui um outro
+
+108
+00:08:44.120 --> 00:08:44.800
+consumidor
+
+109
+00:08:44.800 --> 00:08:48.680
+para a mesma fila.
+
+110
+00:08:48.680 --> 00:08:58.100
+Então eu já atualizei, vamos ver como ele está se comportando aqui.
+
+111
+00:08:58.100 --> 00:09:09.440
+Então agora eu tenho 1000 mensagens unnecked. Em channel, no channel em si, eu tenho dois consumidores, cada um com seu prefet de 500.
+
+112
+00:09:09.440 --> 00:09:26.560
+Então, esse aqui é o comportamento que nós já falamos de prefet por consuma, independente
+
+113
+00:09:26.560 --> 00:09:29.840
+é interessante que a medida que um consumidor vai lá
+
+114
+00:09:29.840 --> 00:09:36.760
+toda vez que eu salvo aqui ele vai criar um novo canal
+
+115
+00:09:36.760 --> 00:09:39.380
+toda vez que o consumidor vai lá e consome
+
+116
+00:09:39.380 --> 00:09:43.060
+as suas mensagens, por exemplo, esse primeiro consumiu mais 10 então
+
+117
+00:09:43.060 --> 00:09:47.340
+se tiverem mais 10 novas o R ReptMQ vai e envia mais essas 10,
+
+118
+00:09:48.340 --> 00:09:53.600
+porque ele sabe exatamente quantas mensagens estão com os consumidores,
+
+119
+00:09:53.700 --> 00:10:12.480
+porque se ele consumiu mais duas, o consumidor enviou o sinal aqui de acknowledgement. Então ele vai controlando, esse modelo push, o ReptMQ, que faz toda essa coordenação de consumo dos consumidores.
+
+120
+00:10:12.700 --> 00:10:26.400
+Mas aqui no prefetch tem o segundo parâmetro que é o global, que significa se o prefetch vai ser por channel. Então vai ser interessante porque agora...
+
+121
+00:10:27.760 --> 00:10:36.160
+voltar aqui para as filas... aqui vai ter apenas 500.
+
+122
+00:10:37.600 --> 00:10:47.220
+Então aqui ele tem 500 como unnecked e até ele não mostra o prefet aqui de 500
+
+123
+00:10:47.220 --> 00:10:51.680
+e para cada consumidor está como zero. Então
+
+124
+00:10:51.680 --> 00:10:55.980
+nós temos que tomar cuidado com o que o Reptimate Management
+
+125
+00:10:55.980 --> 00:11:00.060
+mostra, né? Então ele limita, nesse caso dos dois
+
+126
+00:11:00.060 --> 00:11:03.940
+consumidores aqui da fila, ele acaba diluindo utilizando
+
+127
+00:11:03.940 --> 00:11:05.100
+o round robin.
+
+128
+00:11:05.100 --> 00:11:13.660
+E não importa se o consumer, vamos colocar aqui o Kiwi test 2, por isso que eu coloquei
+
+129
+00:11:13.660 --> 00:11:14.660
+essa outra fila.
+
+130
+00:11:14.660 --> 00:11:26.220
+Então, olha só o que ele acabou fazendo nesse caso, ele limita os 500 por canal,
+
+131
+00:11:28.960 --> 00:11:31.620
+mandou 450 para um e 50 para outro.
+
+132
+00:11:33.860 --> 00:11:34.000
+São dois consumidores de duas filas diferentes,
+
+133
+00:11:39.300 --> 00:11:42.300
+então eu posso às vezes querer fazer esse cenário também. Mas vamos voltar aqui para...
+
+134
+00:11:43.900 --> 00:11:45.700
+Como que eu coloquei kiwi.
+
+135
+00:11:47.200 --> 00:11:47.760
+Pronto.
+
+136
+00:11:51.720 --> 00:11:58.000
+E eu tenho também outro comportamento que eu posso querer um prefet específico para cada consumo.
+
+137
+00:11:58.760 --> 00:11:59.900
+Também isso é possível.
+
+138
+00:12:00.840 --> 00:12:06.440
+Quando eu coloco o prefet logo em seguida o consume, ele usa esse prefet.
+
+139
+00:12:06.560 --> 00:12:13.780
+Então, se eu repetir esse prefet aqui e colocar 100.
+
+140
+00:12:14.960 --> 00:12:16.080
+Vamos ver que interessante.
+
+141
+00:12:23.940 --> 00:12:28.400
+Coloquei 500 e aqui 100.
+
+142
+00:12:30.020 --> 00:12:34.140
+Ah, ele demora um pouquinho para atualizar, estava achando estranho os mil.
+
+143
+00:12:34.840 --> 00:12:36.100
+Então aqui agora em Channels,
+
+144
+00:12:38.720 --> 00:12:41.980
+ele acaba mostrando somente o último prefet que foi definido,
+
+145
+00:12:41.980 --> 00:12:48.040
+mas nós podemos ver que um consumidor está como 100 e outros está como 500. Então cada consumidor
+
+146
+00:12:48.040 --> 00:12:52.440
+pode ter o seu prefet também independente se for necessário.
+
+147
+00:12:53.200 --> 00:12:56.340
+Mas falando nesse caso aqui
+
+148
+00:12:56.340 --> 00:12:59.620
+o que seria mais recomendado
+
+149
+00:12:59.620 --> 00:13:04.240
+seria um consumer por processo
+
+150
+00:13:04.240 --> 00:13:10.160
+porque é melhor para poder gerenciar os recursos,
+
+151
+00:13:10.160 --> 00:13:23.140
+os recursos, ter mais independência, porque aí você está rodando dentro de um container,
+
+152
+00:13:23.640 --> 00:13:25.960
+ou somente aquele consumidor ali,
+
+153
+00:13:26.100 --> 00:13:27.100
+você sabe o que está acontecendo,
+
+154
+00:13:27.320 --> 00:13:30.500
+eu só tenho vários consumidores dentro de um processo,
+
+155
+00:13:32.240 --> 00:13:34.360
+então um pode impactar no outro,
+
+156
+00:13:35.600 --> 00:13:38.740
+um pode consumir muitos recursos
+
+157
+00:13:38.740 --> 00:13:40.940
+impactando no consumo dos outros
+
+158
+00:13:40.940 --> 00:13:43.160
+que eu tenho dentro do mesmo processo.
+
+159
+00:13:43.160 --> 00:13:44.840
+Então, colocar um processo
+
+160
+00:13:44.840 --> 00:13:49.740
+torna até o throughput mais alto também.
+
+161
+00:13:50.940 --> 00:13:57.500
+Então, isso é possível, mas aí você tem que analisar justamente o seu caso.
+
+162
+00:13:57.500 --> 00:14:07.500
+Às vezes você quer consumir de duas filas diferentes dentro do mesmo processo, o que é mais conveniente, mas tudo isso tem que ser analisado.
+
+163
+00:14:07.900 --> 00:14:12.660
+Mas o prefet é justamente essa questão de fazer essa limitação, mas fica sempre a lição.
+
+164
+00:14:13.840 --> 00:14:18.360
+Coloque 30 mil de prefet ou algo assim, lembre-se sempre da fila dos comercados.
+
+165
+00:14:19.120 --> 00:14:25.460
+Não adianta você ter um prefet muito alto, sendo que o gargalo está justamente aqui.
+

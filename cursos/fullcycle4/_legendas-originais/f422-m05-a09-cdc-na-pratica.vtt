@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:10.660
+Pessoal, para o nosso exemplo prático nós utilizaremos o Debian, que é uma ferramenta bem interessante, bastante versátil, bastante dinâmica e uma das mais conhecidas quando nós falamos em CDC.
+
+2
+00:00:10.950 --> 00:00:37.780
+Eu estou com a documentação aberta e aqui eu encontrei um diagrama que ilustra muito bem como o DeVision funciona. Do lado esquerdo, nós temos os sources, ou as fontes de dados, tá? No nosso caso, nós temos um banco de dados Postgre, que inclusive está ilustrado aqui nesse diagrama. E nós temos, logo em seguida, os conectores. Então, sempre que nós desejamos nos conectar a um banco de dados, né, a uma fonte de dados específica, nós precisamos de um conector
+
+3
+00:00:37.780 --> 00:01:05.300
+que possua ali um mecanismo específico para aquele tipo de banco de dados, tá? Então, se você tem um banco de dados Postgres, você precisa de um conector para o Postgres. Você tem o MySQL ou você vai precisar de um conector para o MySQL? Nesse conector, nós vamos também configurar as informações de acesso àquele banco de dados, usuário, senha, a URL, enfim, essas informações para que o conector consiga acessar o banco de dados. Nós vamos também informar uma lista de tabelas
+
+4
+00:01:05.300 --> 00:01:25.150
+das quais nós queremos receber os eventos. Certo? Então nós temos aqui esse conector que faz a leitura do arquivo de logs, que está aqui no banco de dados, então faz a publicação no Kafka, envia essas mensagens para um tópico aqui no Kafka.
+
+5
+00:01:25.500 --> 00:01:48.540
+E bom, do lado direito nós teremos o nosso consumidor. Nós podemos escrever a nossa própria aplicação, o nosso próprio consumidor. Que é o que nós faremos nessa aula. Porém, eu recomendo que você dê uma olhada também no que é chamado aqui de Sync Connectors. Esses Sync Connectors, eles facilitam a nossa vida quando nós queremos, por exemplo, fazer uma replicação de dados. Talvez seja muito comum.
+
+6
+00:01:48.540 --> 00:02:08.030
+Às vezes é muito comum, é contraditório, mas é muito comum nós precisarmos fazer meio que uma replicação das informações quando nós trabalhamos com microserviços, como é o caso, por exemplo, das informações de hóspedes. Nós temos as informações de hóspedes dentro do próprio microserviço de hóspedes, do balnet contact de hóspedes,
+
+7
+00:02:08.030 --> 00:02:36.140
+porém nós precisamos replicar esses hóspedes para o Balded Context de reservas. Então, se nós pensamos em microsserviços com bancos de dados decompostos, falaremos sobre decomposição de bancos de dados na próxima sessão, mas já adiantando, quando os bancos de dados estão decompostos, nós precisamos muitas vezes de ter essa replicação das informações. Então, para que a gente não tenha que escrever no consumidor todas as vezes,
+
+8
+00:02:37.050 --> 00:03:01.400
+Sendo que é uma replicação simples, nós podemos utilizar esses conectores aqui, os Sink Connectors, que já são responsáveis por ler as informações do Kafka, por buscar essas informações no Kafka, né? Então, salvarem essas informações no banco de dados específico. E observe que o banco de dados não precisa ser o mesmo. Você pode ler aqui do Postgres com um Source Connector do Postgres, mas escrever no Elasticsearch.
+
+9
+00:03:01.400 --> 00:03:22.680
+Escrever num Data Warehouse, enfim... Você pode escolher aqui qual é o tipo do conector que vai atender a sua demanda. E você não precisa também se limitar ao mesmo esquema, a mesma estrutura de dados. Às vezes você pode aplicar algumas transformações e isso tudo é configurável. Você consegue aplicar essas transformações sem precisar escrever nenhuma linha de código.
+
+10
+00:03:22.680 --> 00:03:44.320
+Beleza? Então, a ideia aqui não é te explicar em detalhes como o DBZing funciona. Na verdade, eu só trouxe esse overview. Não é te explicar também como o Kafka funciona. Essa parte do Kafka também é uma parte que é um pouco complexa, que exige um certo conhecimento técnico mais aprofundado. Então, caso você não tenha conhecimento, recomendo que você procure aqui mesmo na plataforma.
+
+11
+00:03:44.320 --> 00:04:01.040
+Temos aqui cursos falando sobre o Kafka, porque pode ser que fique um pouco confuso para você. Esse daqui, na verdade, seria um dos problemas desse design pattern, um dos pontos contra, que é a complexidade de infraestrutura.
+
+12
+00:04:01.040 --> 00:04:23.920
+a sua infraestrutura precisa suportar o Kafka, você precisa de ter pessoas que tomam conta desse produto, o que pode, às vezes, inviabilizar essa opção. É uma opção muito boa. O design pattern CDC é um design muito interessante, porém, que também tem as suas limitações. Beleza? Então, vamos partir aqui para o código.
+
+13
+00:04:24.940 --> 00:04:43.040
+Bom, eu já dei o exemplo pra vocês, já falei pra vocês do cenário dos hóspedes, então nós não faremos esse cenário dos hóspedes, eu deixo inclusive até como uma tarefa de casa, pra que vocês treinem, pra que vocês pesquisem sobre o Debizium, mas no nosso exemplo, eu pensei em nós
+
+14
+00:04:43.040 --> 00:05:07.120
+Fazemos o seguinte, vamos considerar aqui o bounded context de reservas. Inclusive, eu já fiz a extração desse bounded context aqui antes de começar essa aula. O que eu fiz foi simplesmente pegar o nosso monolito modular novamente, criar uma cópia e retirar tudo que não pertencia a reservas. Mas não só isso, tá? Eu deixei aqui pra facilitar um único use case. Então, se nós abrirmos aqui em módulos, né...
+
+15
+00:05:07.120 --> 00:05:25.700
+Inclusive, eu não alterei a estrutura do projeto. O ideal seria fazer algumas alterações para colocar talvez tudo dentro de source, já que agora nós não temos mais módulos, tá? Mas, novamente simplificando. Então, aqui dentro, nós temos em application um único use case, que é o use case process payment status.
+
+16
+00:05:25.700 --> 00:05:53.160
+Por quê? No nosso monolito, quando nós alterávamos o status de um pagamento, nós fazíamos a emissão de um evento de domínio. Este evento de domínio, claro, ele era tratado, ele era manipulado por um event handler. Então, de acordo com o novo status daquele pagamento, nós poderíamos atualizar ou não a reserva relacionada àquele pagamento. Então, essa é a lógica. Bom,
+
+17
+00:05:54.680 --> 00:06:14.050
+Durante essa migração, quando nós estamos então fazendo a decomposição do monolito para esse microserviço, nós poderíamos simplificar a nossa vida. Ao invés de nós termos que talvez aplicar ali um padrão branch by abstraction, onde nós precisamos refatorar o nosso código, criar uma abstração, depois criar uma implementação que
+
+18
+00:06:14.050 --> 00:06:43.140
+ou faz uma chamada HTTP, ou então envia uma mensagem para o message broker, ao invés de nós termos todo esse trabalho, nós poderíamos simplesmente remover toda essa parte. Remover o nosso evento de domínio, caso a gente não precisasse dele para alguma outra coisa, remover o event handler, remover tudo isso, e deixar simplesmente que o pagamento fosse atualizado no banco de dados. Quando o pagamento fosse atualizado e a transação fosse comitada, nós então poderíamos simplesmente
+
+19
+00:06:44.070 --> 00:07:03.660
+ler, né, ou ser notificados daquela alteração no banco de dados, então fazer aqui o nosso processamento do lado das reservas. E é isso que eu preparei aqui pra vocês, tá, pra que a gente entenda isso como um exemplo. Bom, aqui em Sandbox, eu criei um arquivo docker-compose.
+
+20
+00:07:03.660 --> 00:07:28.280
+Eu não coloquei aqui o Postgres, porque o Postgres está definido lá no nosso monolito. Então, eu não preciso definir ele aqui. Eu coloquei aqui os containers relacionados, a definição dos containers relacionados ao Kafka. Primeiro nós precisamos do zookeeper, é uma dependência do Kafka. Nós temos aqui, de fato, o Kafka. Observe que para comunicação interna, dentro do Docker, a porta utilizada é 9092, enquanto para comunicação externa,
+
+21
+00:07:28.280 --> 00:07:44.620
+é 2.90.92 e essa porta aqui que nós iremos utilizar aqui nesse exemplo porque eu vou rodar a aplicação localmente fora do docker enfim temos as outras configurações não vou entrar em detalhes dessas configurações e aqui nós temos de fato o Kafka Connect que claro depende do Kafka
+
+22
+00:07:44.620 --> 00:08:04.990
+está exposto aqui na porta 8083. É muito importante nós expormos essa porta porque nós vamos precisar nos comunicar com a API do Kafka Connect para criar o nosso conector. Nós temos também as variáveis de ambiente que indicam qual que é o servidor do Kafka, enfim, configurações,
+
+23
+00:08:04.990 --> 00:08:25.240
+várias coisas aqui que eu extraí mesmo dos próprios tutoriais que nós encontramos na internet e novamente não é para nós utilizarmos está aqui como como base para as nossas aplicações em produção é somente um exemplo simplificando aqui a nossa vida e nós então chamamos o docker entry point start
+
+24
+00:08:25.240 --> 00:08:44.620
+Bom, é claro que nós poderíamos incrementar um pouco esse command aqui para já criar o nosso conector, mas não é isso que eu vou fazer, tá? Eu criei aqui um outro arquivo, conector-config.json, onde nós temos as definições do nosso conector. Eu estou chamando aqui de PaymentsConnector.
+
+25
+00:08:44.620 --> 00:09:06.900
+E as configurações são as seguintes. Essa classe aqui nós precisamos passar ela, precisamos passar o plugin. O que importa mesmo são as informações de conexão com o banco de dados. Observa o hostname, a porta, o usuário, a senha, o nome do banco de dados, o server name. Esse daqui poderia ter um outro nome qualquer, tá? Eu chamei aqui de Postgres. E esse table include list também é muito interessante.
+
+26
+00:09:06.900 --> 00:09:25.730
+Aqui nós colocamos somente o Public Payments, ou seja, somente as alterações que vão acontecer na tabela de pagamentos que serão de fato notificadas, que serão... Que nos interessam aqui nesse caso. Mas nós poderíamos também adicionar outras tabelas, tá? Para cada tabela que nós adicionamos, um novo tópico é criado.
+
+27
+00:09:25.730 --> 00:09:46.740
+Então, quando nós formos nos inscrever aqui nas alterações que acontecem, se nós quisermos nos inscrever nas alterações de pagamentos, basta nós nos inscrevermos no tópico de pagamentos. E o nome do tópico, ele corresponde a esse topic prefix aqui, postgres, ponto e o nome da tabela, incluindo, claro, a namespace ou o esquema.
+
+28
+00:09:46.740 --> 00:10:16.100
+Beleza? Então, outras informações aqui que são padrão. Recomendo que você dê uma olhada, mas... Leia a documentação. Somente a documentação que você vai entender. Ele tem muitas outras configurações também. E bom, então como que a gente, depois de nós... Subirmos aqui o nosso Docker Compose, coisa que eu já fiz, tá? Todos esses containers já estão rodando aqui na minha máquina. Agora nós precisamos criar este conector. Na verdade, eu já criei. Basta que você pegue esse arquivo JSON. Abre o Postman ou alguma outra ferramenta que você esteja utilizando.
+
+29
+00:10:16.100 --> 00:10:40.350
+e acesse o http://localhost8083, que é aquela porta que nós configuramos, barra connectors. Se nós dermos um GET, nós vamos ter a lista de todos os conectores. Então, observe que eu tenho aqui o PaymentsConnector, que foi o conector que eu já criei. Agora, se você precisar criar o conector, basta acessar aqui a mesma URL e poner agora como um POST enviando aquele arquivo de configurações.
+
+30
+00:10:40.350 --> 00:11:10.020
+Beleza. E se você precisar de atualizar, basta também enviar aqui um arquivo ou um payload em JSON, né? Mais ou menos aqui nesse estilo, tá? Aqui observe que é um pouco diferente, né? Nós tínhamos aqui o config. Agora que nós já não temos mais esse config, nós temos aqui na própria raiz do próprio JSON as configurações. Então, bem simples, realmente não tem segredo. Você poderia, como eu já disse anteriormente, colocar essa lógica dentro do próprio command aqui do Connect.
+
+31
+00:11:10.960 --> 00:11:26.980
+Bom, então agora nós vamos testar, né? Mas antes, é claro, nós precisamos falar do nosso consumidor. Porque agora nós temos aqui um novo adapter, né? Nós temos aqui no nosso caso um PaymentChangedConsumer. Deveria ser PaymentChanged. Deixa eu até...
+
+32
+00:11:27.110 --> 00:11:47.940
+Refatorar aqui, Payment Changed, beleza. Esse carinha aqui vai rodar como um background service, tá? Então o .NET facilita a nossa vida. Se nós quisermos subir uma API que tem algum serviço rodando de background, nós conseguimos registrar dessa forma sem nenhum problema. E aqui o que nós fazemos é o seguinte, nós recebemos por injeção de dependência o Logger e o Service Provider.
+
+33
+00:11:47.940 --> 00:12:03.830
+E aqui nós criamos um consumer config. Apontando para o CAV, que observa o local host 2, porque nós estamos utilizando a porta para comunicação externa, 29092. O nosso grupo ID é payments consumer, poderíamos criar um outro nome qualquer.
+
+34
+00:12:03.830 --> 00:12:26.500
+Esse nome aqui é arbitrário. E nós vamos começar aqui a ler do ponto do offset mais recente, né, do World List. Mas esse daqui é configurável. Enfim, não vou entrar em detalhes também sobre esse auto offset reset, tá? Nós criamos aqui uma instância de consumer build, damos o build, beleza, temos o nosso consumidor.
+
+35
+00:12:26.500 --> 00:12:48.130
+Então, aqui no executeAsync, que é a função que ela... Não função, é o método que é executado quando esse background service sobe. Ele... A primeira coisa que ele faz é dar um subscribe em Portuguese public payments. Porque nós estamos interessados nas alterações de payments e esse é o nome do tópico para o qual essas alterações serão enviadas.
+
+36
+00:12:48.320 --> 00:13:08.840
+Eu criei aqui uma instância de JSON Serializer Options, nós vamos precisar disso depois. E eu tenho aqui um loop infinito, na verdade não é um loop infinito, nós vamos estar nessa iteração até que a gente receba aqui um cancellation request. O que nós faremos aqui então é o seguinte, nós vamos consumir, quando nós chamamos o consume, passando aqui o nosso stopping token.
+
+37
+00:13:09.090 --> 00:13:24.090
+Nós vamos receber os eventos. Aqui eu faço um log desses eventos. E eu então faço a deserialização da mensagem. Eu já criei aqui alguns módulos. Depois nós vamos dar uma olhada nesses módulos. E eu...
+
+38
+00:13:24.090 --> 00:13:43.110
+Estou interessado aqui particularmente em payload op. Esta aqui é a operação que foi realizada. No caso, eu estou interessado somente por update. Esse cenário específico, nós queremos somente o update, mas nós poderíamos também ler os eventos de exclusão, de inserção, enfim, nós poderíamos ler todos os eventos.
+
+39
+00:13:43.110 --> 00:14:07.390
+Se for diferente de update, continue, né, passa para a próxima interação, porque eu simplesmente vou ignorar esse evento, já que não me interessa. Eu, então, crio um escopo. Esse escopo aqui, ele é importante porque nós não estamos dentro de uma requisição, tá? Em toda requisição, um escopo é criado automaticamente para nós. Aqui nesse caso, nós precisamos criar, senão nós teremos um erro, já que todos os serviços estão registrados como scoped.
+
+40
+00:14:07.390 --> 00:14:35.660
+Tá beleza? Eu crio esse scope e a partir desse scope eu consigo obter uma instância do mediator. Com esse mediator, eu então consigo enviar a requisição. Mas antes disso, eu preciso de fazer aqui o mapeamento para o input, certo? Depois que eu saio desse bloco aqui, o meu scope, ele é destruído, né? Nós chamamos o dispose. Na verdade, o próprio service provider chama o dispose porque nós colocamos esse using.
+
+41
+00:14:35.660 --> 00:14:55.540
+e nós então liberamos os recursos que precisam ser liberados. Beleza. A lógica é bem simples, não tem muito segredo. Eu vou colocar aqui para nós vermos este evento chegando aqui na nossa aplicação. Então eu vou executar a aplicação, vou executar aqui em modo debug.
+
+42
+00:14:56.850 --> 00:15:19.920
+para que a gente visualize isso. E, bom, eu já tenho aqui, claro, alguns registros. Eu tenho aqui um pagamento. Criei este pagamento aqui. Está com status de pending. E eu tenho, claro, uma reserva associada a esse pagamento, tá? Então, deixa eu voltar aqui. Eu tenho uma reserva... Opa, eu já recebi uma mensagem, provavelmente é porque eu fiz algumas alterações.
+
+43
+00:15:21.200 --> 00:15:37.220
+anteriormente. Então vou simplesmente deixar aqui esta mensagem ser processada e eu vou voltar aqui no banco de dados. Então vamos dar uma olhada aqui se houve alguma alteração no registro de pagamentos. Não, está como pending. E aqui eu tenho também uma reserva associada àquele pagamento que também está como pending.
+
+44
+00:15:37.640 --> 00:15:52.420
+Então, beleza. Nós temos aqui o nosso consumidor rodando. Agora eu vou simular uma alteração. Na verdade, não simular, eu farei de fato a alteração. É claro que na vida real essa alteração seria realizada através de uma chamada à nossa API. Mas aqui eu vou colocar como Processing.
+
+45
+00:15:53.010 --> 00:16:14.750
+Vou colocar aqui como Processing e eu vou subir essa alteração. E aqui eu já recebi o evento, tá? Já recebi o evento, melhor dizendo. Nós temos aqui acesso, então, ao Mestre de Velho. E observe, nós temos aqui o nosso JSON. Ele mostra primeiro o esquema, né? Com todos os campos, né? Toda a estrutura aqui da nossa tabela, mas o que nos interessa mesmo está aqui no final.
+
+46
+00:16:14.750 --> 00:16:31.020
+Aqui no final nós teremos o nosso payload. Então payload before igual anulo, quer dizer que eu não tinha nenhum registro anteriormente. E eu tenho aqui o after com as informações que eu...
+
+47
+00:16:31.020 --> 00:16:51.010
+que eu já via, que nós tínhamos né, que nós temos ali na nossa tabela. Observe que agora o status aqui ele é igual a processing, esse amount aqui eu não entendi porque que ele está com esse valor tá, depois teria até que dar uma olhada, mas observe que nós temos as outras informações aqui que nós precisamos. Outra coisa que eu não entendi aqui nesse momento é porque que o before
+
+48
+00:16:51.010 --> 00:17:20.860
+está igual a NULL, mas depois eu posso dar uma olhada nisso, tá? Porque o ideal seria que o BIFAR contivesse o registro, né, antes da alteração para que a gente consiga comparar. Mas, vamos lá. Nós vamos então receber aqui a nossa mensagem, fazer a desceralização. Observe que eu tenho um event model que possui payload, que é a única propriedade que me interessa, payload do tipo T, um tipo genérico, então eu posso reutilizar este event model sempre que eu precisar.
+
+49
+00:17:20.860 --> 00:17:44.840
+E aqui o meu tipo específico é o PaymentChangedEventModel, onde eu tenho a operação que foi realizada, eu tenho o before e eu tenho o after e essas propriedades são do tipo PaymentChangedModel e me interessa aqui somente o ID, o ID da reserva e o status. Eu faço um mapeamento aqui do meu status que está como string para
+
+50
+00:17:44.840 --> 00:18:06.560
+o meu enum e eu tenho um método auxiliar aqui que também transforma este evento em um processPaymentStatusInput. Nenhum segredo até aqui. Então, beleza. A nossa operação aqui é igual a U, ela é uma operação de update, então nós teremos aqui a execução do nosso useCase.
+
+51
+00:18:06.560 --> 00:18:26.880
+Beleza, peguei aqui o Mediator, fiz a transformação no meu input, observe que eu tenho todas as informações necessárias. E agora eu faço o envio através do Mediator. Temos inclusive aqui os logs relacionados ao Entity Framework. Observe que eu tenho somente um select, eu não tenho uma atualização, porque quando eu mudo
+
+52
+00:18:26.880 --> 00:18:52.800
+O status do pagamento para Processing, eu não preciso alterar a reserva. Não tem nenhum status de reserva que precisa ser alterado. Beleza, então eu vou continuar aqui. E agora, eu farei o seguinte, eu vou alterar para Completed. Quando eu altero para Completed, o status da minha reserva tem que passar para Par. Então, deixa eu só voltar aqui em Reservas, para que vocês vejam que o status continua como pendente.
+
+53
+00:18:53.040 --> 00:18:58.590
+Beleza, eu vou subir aqui para Completed. Já recebi o evento. Vamos dar uma olhada aqui em velho.
+
+54
+00:19:00.020 --> 00:19:29.940
+Beleza. Temos aqui embaixo... Observe que agora... Ah, não. Não temos, né? O before ainda continua como nu, mas nós temos aqui o after com a informação de completed da forma como nós precisávamos, tá? E a operação novamente de update. Então, vamos lá. Nós vamos desserializar. Beleza. Vamos chamar aqui agora o mediator. E observe que agora nós já temos aqui mais informações no nosso log, né? Além do select,
+
+55
+00:19:29.940 --> 00:19:46.360
+nós temos também o Update Reservation. Então, esse daqui é um bom sinal. Eu vou finalizar aqui a execução e nós podemos dar uma olhada aqui no Data Grip, onde nós veremos que o status foi atualizado para Page. Então, nós temos aqui já
+
+56
+00:19:47.540 --> 00:20:17.140
+o nosso microserviço, que não recebe os eventos de uma forma explícita, vamos dizer assim, não é o nosso monolito que fica explicitamente enviando esses eventos, ele simplesmente salva no banco de dados e nós, então, estamos inscritos nas alterações do banco de dados através do Debian e nós recebemos esses eventos pelo Kafka. Novamente, lembrando que a consistência, neste caso, é eventual, mas, em muitos casos, consistência eventual não é um problema.
+

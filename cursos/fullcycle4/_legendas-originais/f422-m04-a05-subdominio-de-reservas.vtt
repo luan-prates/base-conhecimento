@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.230
+Bom, pessoal, para nós agora finalizarmos a modularização na camada de domínio da nossa aplicação, basta nós fazermos os ajustes aqui no modelo do subdomínio de reservas, tá? Bom, eu já fiz alguns ajustes aqui antes que foram os seguintes. Eu movi o projeto de domínio que estava dentro de source, que representava o modelo do domínio do nosso monolito.
+
+2
+00:00:23.230 --> 00:00:52.610
+Eu movi ele agora para dentro da pasta Reservations aqui dentro de Modules, porque agora o que nós tínhamos naquele projeto era de fato somente o subdomínio do contexto de reservas. E eu também fiz o ajuste do nome do projeto, claro. Então, agora nós temos aqui FC4 até Reservation, Reservations, Domain. Mas observe que as classes não foram alteradas. Aqui em Guest Info nós temos as mesmas quatro referências, duas referências internas aqui, internas à própria classe,
+
+3
+00:00:52.610 --> 00:01:09.710
+e outras duas referências na interface do repositório. Aqui no nosso repositório, nós temos aqui também o mesmo repositório sem nenhuma referência. Nós vamos fazer os ajustes agora aqui em Guest Info, porque nós não estamos interessados dentro desse contexto,
+
+4
+00:01:09.710 --> 00:01:38.110
+no primeiro nome e no último nome do nosso hóspede. Nós não estamos interessados também em criar um novo hóspede. Então, esse create aqui já não faz mais sentido para nós. Vamos remover. Agora nós temos somente um nome completo. Eu vou colocar aqui um get e um set privado, como nós temos para e-mail. E agora aqui nós vamos receber somente um name. Então, vamos colocar aqui full name, beleza.
+
+5
+00:01:39.700 --> 00:02:03.070
+E nós teremos aqui a atribuição desse full name. Temos agora, então, a nossa entidade já ajustada. Agora, aqui dentro do nosso repositório, nós também não vamos precisar de criar um novo hóspede, porque a criação de um hóspede vai acontecer somente dentro do contexto de hóspedes. Então, nós teremos aqui somente o getById async.
+
+6
+00:02:04.050 --> 00:02:26.590
+Bom, agora nós precisamos primeiro ajustar a nossa camada de aplicação. Deixa eu cancelar aqui. Vamos até a camada de aplicação. Precisamos garantir que o nosso módulo está importado e está importado. Eu já fiz a importação aqui do módulo de reservas. Beleza. Agora, aqui dentro do use case de reservas, nós não podemos apontar para nenhum dos outros módulos que não sejam relacionados a
+
+7
+00:02:27.060 --> 00:02:47.650
+Reservas. Então, nós temos aqui em Create Reservation que é alterar o nosso repositório. Nós estamos apontando para um repositório que está dentro de... Dentro de guests. Então, nós vamos remover aqui este... Este guest repository. E nós teremos Reservation Guest Repository. Eu vou chamar aqui somente de Guest Repository.
+
+8
+00:02:47.650 --> 00:03:12.250
+E agora nós vamos fazer este ajuste. Na verdade, nós nem precisamos ajustar aqui, porque nós temos exatamente o mesmo método dentro desse repositório. Então, aqui, supostamente, tudo continua funcionando. Nós vamos agora implementar esse repositório. Nós não temos a implementação desse repositório, então nós precisamos aqui, em infraestrutura, de criar um novo repositório. Eu vou chamar de...
+
+9
+00:03:12.610 --> 00:03:40.470
+reservation, guest, repository, só para nós diferenciarmos uma coisa da outra. Aqui eu vou implementar reservation, guest, repository. Vou implementar aqui o getById. Vamos colocar aqui somente um async. A lógica é a mesma que nós temos aqui dentro do contexto de hóspedes, tá? Então, eu vou, na verdade, copiar esse trecho aqui. E agora eu vou obter o meu guest. Então,
+
+10
+00:03:41.680 --> 00:04:05.060
+Guest, beleza. Eu preciso de um contexto, né? Não posso esquecer do contexto aqui. Então, hotel db context, context, vamos importar as referências, beleza. E agora nós vamos precisar criar uma nova instância, né? Se o guest for igual a nulo, nós vamos se tornar nulo. Caso contrário, nós criamos uma nova instância de guest info, porém agora passando full name.
+
+11
+00:04:06.470 --> 00:04:25.900
+Então observe que o nosso repositório acaba que ele é... Ele está acoplado com dois módulos distintos, dois módulos diferentes, porém nós vamos ajustar isso no futuro. Por enquanto nós não estamos preocupados em fazer a segregação, a separação dentro da camada de infraestrutura. Bom, nós precisamos também
+
+12
+00:04:25.900 --> 00:04:50.990
+de adicionar aqui esse carinha dentro das configurações de injeção de dependências. Eu vou, neste momento, somente... Na verdade, eu vou deixar assim mesmo. Eu vou agora só colocar aqui, criar uma cópia e colocar reservation-gash-repository e aqui reservation-gash-repository.
+
+13
+00:04:51.340 --> 00:05:03.090
+Beleza. Agora vamos verificar se nós temos algum erro aqui, alguma coisa apontada pela nossa IDE. Aparentemente não. Nós vamos executar os nossos testes para verificar se tudo continua funcionando.
+
+14
+00:05:04.510 --> 00:05:33.670
+Bom, os testes foram executados com sucesso. Agora nós vamos verificar uma coisa aqui em gashes, que eu imagino que eu tenha esquecido, tá? Se nós olharmos aqui o repositório de gashes, nós veremos que nós temos este método getById. Porém, nós não precisamos dele dentro desse contexto. Então, basta nós removermos, tá? Então, eu vou remover aqui. E eu posso navegar, inclusive, até a implementação do repositório e remover essa implementação. Nós já não temos mais nenhuma referência para essa implementação. Então, observe que quando nós temos
+
+15
+00:05:33.670 --> 00:05:57.610
+essas entidades, que elas acontecem em dois contextos distintos, nós às vezes vamos ter um pouco mais de trabalho, porque no primeiro momento nós vamos precisar compartilhar o banco de dados. Quando nós compartilhamos o banco de dados, acaba que nós temos um certo acoplamento ali na camada de infraestrutura, o que faz com que a gente tenha que fazer alguns mapeamentos, fazer alguns ajustes, porém,
+
+16
+00:05:57.610 --> 00:06:25.240
+nada muito complexo, tá? E observe que aqui agora no nosso domínio, nós temos total independência entre os módulos. Dentro de catálogo, nós não temos aqui nenhuma referência para nenhum dos outros módulos. Dentro de gash, a mesma coisa. Nós temos somente uma referência para o projeto compartilhado, que depois nós vamos ainda ajustar. Aqui dentro de pagamentos, a mesma coisa. E aqui dentro de reservas,
+
+17
+00:06:25.950 --> 00:06:50.330
+novamente a mesma coisa. E com isso nós temos já um certo ganho, né, porque agora os times dentro de cada um dos contextos conseguem trabalhar dentro dos seus respectivos domínios sem precisarem se preocupar com os domínios dos outros contextos, né, com os outros subdomínios e com isso nós já temos aí uma certa vantagem e sem muita complicação.
+
+18
+00:06:50.330 --> 00:07:01.050
+sem nova infraestrutura, sem ter que provisionar novos recursos, sem ter que trabalhar com múltiplos bancos de dados. Então, essa modularização é realmente algo interessante.
+

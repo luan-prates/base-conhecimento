@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.470
+Nesta aula nós vamos falar sobre o docker-init, que é um comando docker que está presente na stack do docker-desktop. Ele não está presente no docker-engine. E tem que ser a versão 4.27, que é um pouco antiga, provavelmente você já tem esse comando aí se você está usando o docker-desktop. Ele é importante porque ele inicia um projeto docker dentro do seu projeto.
+
+2
+00:00:24.970 --> 00:00:40.350
+Ele aplica um dockerfile, um docker-compose, até cria outros arquivos. Já criando algo básico que nós poderíamos usar em produção, principalmente o dockerfile.
+
+3
+00:00:40.530 --> 00:00:56.340
+Então tanto faz se o seu projeto já tem docker ou se não tem, ele pode ser uma opção eficiente rápida para você poder já criar um template. Porque você pode ser experiente, já ter algumas coisas de docker, mas se você quer iniciar um projeto ali, você quer pegar algo atualizado.
+
+4
+00:00:56.340 --> 00:01:19.500
+Então, ele já cria uma base para você e você vai trabalhando. Talvez, até o Dockerfile que já está presente ali, já seja um Dockerfile que já está sob medida para você poder colocar em produção. Mas ele pode servir como base para que você acrescente as suas necessidades. Vamos aqui para o VSCoding. Então, vou começar digitando o docker init.
+
+5
+00:01:21.790 --> 00:01:35.000
+Ali já está fazendo algumas perguntas, o objetivo desse Docker Init é criar um template no projeto que tenha esses 4 arquivos, então ele vai adicionar um docker ignore, um docker file, um docker compose e um readme
+
+6
+00:01:38.310 --> 00:02:01.900
+Mas aqui embaixo ele pergunta qual é o tipo da sua aplicação. Então ele tem template, isso aqui é tudo fornecido pela Docker. Ele tem template pra Go, pra Python, Node, Rust, Javascript, PHP, Apache, Java. E vai que você esteja criando qualquer outra coisa, você pode colocar aqui propósito geral e vai ser essa que eu vou selecionar a princípio. Então ele vai criar aqui os quatro arquivos.
+
+7
+00:02:04.620 --> 00:02:25.020
+tem aqui o readme que tem apenas instruções para poder fazer o build o dockerignore que é muito bom ele vem aqui com 34 linhas então ele acrescenta tudo básico que não deveria ser acrescentado como git, gitignore, pastas de IDE, NodeModules
+
+8
+00:02:25.020 --> 00:02:52.880
+Inclusive, muitas vezes a gente esquece de acrescentar essa instrução aqui e acrescenta git dentro da sua imagem. Se o seu git tiver um histórico muito grande, está sendo ele que está aumentando o tamanho da sua imagem. Então, ele pode ser usado como referência para que nós tenhamos uma imagem menor. Mas vamos dar uma olhada no dockerfile. Aqui eu já tenho um dockerfile que já serviria para a produção.
+
+9
+00:02:53.300 --> 00:03:06.160
+Primeiro, ele está colocando aqui algo que é mais novo em Dockerfiles, que é a sintaxe. Nós aprendemos isso lá atrás sobre o front-end, que poderia ser multilinguagem.
+
+10
+00:03:07.450 --> 00:03:36.990
+Hoje nós conseguimos utilizar, além do Dockerfile, YAML ou qualquer outra coisa para poder descrever um Dockerfile. Então aqui ele está colocando que ele está usando o docker barra dockerfile versão 1. Isso aqui acaba sendo uma imagem que você pode constrolar no Docker Hub. Então aqui eu declaro qual é a versão até para poder usar determinadas instruções. Isso aqui é muito legal já deixar essa declaração. Mas primeiro ele declara uma imagem base.
+
+11
+00:03:38.360 --> 00:03:56.010
+Então ele está utilizando o multistaging, o que faz com que os nossos builds sejam mais otimizados na questão de tamanho da imagem e até mesmo para gerar imagens mais rápidas porque aqui eu já poderia ter builds paralelos, mas por enquanto ele está criando apenas um base
+
+12
+00:03:56.130 --> 00:04:23.370
+no Alpine, é baseado no Alpine, porque eu vou ter uma imagem, a princípio, ali, apenas de 30 MB. Então, ele já acrescenta esses objetivos que nós queremos. Então, nós temos aqui duas etapas. Uma de build, que usa a base. E a final, que vai ser a imagem final, que vai rodar em qualquer lugar que seja. Então, aqui eu poderia colocar dependências, qualquer coisa que eu quisesse.
+
+13
+00:04:24.090 --> 00:04:53.220
+no build faria a construção, geraria ali alguma coisa que for necessária, e na imagem final só copia para onde quer que seja, e ainda, no final das contas, ele acrescenta que é um usuário não root, princípio de mínimo privilégio sendo aplicado, aqui ele faz a cópia do hello.sh, e aqui só executa. Então, aqui nós já temos princípios
+
+14
+00:04:53.890 --> 00:05:22.510
+pra poder a imagem ser pequena, rápida, aqui não tem princípios de cache, e mais segura. É por isso que é interessante você usar esse docker-init. Vamos pegar agora com um outro projeto. Se eu colocar aqui docker-init com golang, aí ele vai fazer algumas perguntas dependendo da sua stack. Então eu vou colocar aqui que eu vou utilizar a versão 1.20
+
+15
+00:05:23.310 --> 00:05:52.960
+pode ser o próprio diretório que eu já estou, colocar ponto e a porta que eu vou rodar minha aplicação, às vezes nem tem porta habilitada, vai ser a 8000. Aí o docker ignore, ele pode vir com mudanças, olha só, ele tem aqui 32 linhas. Ele até acrescenta aqui questões de secret, outras questões também. Vamos dar uma olhada no docker file.
+
+16
+00:05:53.280 --> 00:06:22.030
+sempre esses Dockerfiles vão vir multistage, porque multistage em produção é algo que vai te ajudar a evitar muita tralha dentro das suas imagens. Então aqui ele até acrescenta uma plataforma antes da versão da imagem, usando o argumento, se você quiser mudar a versão, né? Aí coloca um diretório de trabalho aqui de src e logo de cara o que ele tem? Olha só.
+
+17
+00:06:23.740 --> 00:06:51.390
+Mount Cache e Mount Bind. Justamente para poder instalar as dependências. Isso aqui vai ser a mesma coisa para qualquer stack que você tiver. Então, aqui ela já é cacheável. Ok. Depois disso, ele vai acabar fazendo aqui um build. Aqui ele está acrescentando algumas instruções para poder otimizar esse build do Golang. É que são questões do Golang, mas aí ele gera uma imagem alpine
+
+18
+00:06:53.910 --> 00:07:20.990
+acrescentando algumas dependências, criando um usuário no root, e aí ele vai copiar lá o artefato executável gerado pelo golang para uma pasta binária e executa esse server. Então, isso aqui já seria um excelente Dockerfile. Ele tá usando uma imagem go aqui, que eu acredito que até que tenha imagens menores,
+
+19
+00:07:22.440 --> 00:07:34.750
+que é essa aqui, a gente poderia até mudar mas via argumento você acaba mudando e no final aqui daria para poder fazer uma modificação em vez do alpine poderíamos usar uma imagem scratch
+
+20
+00:07:35.930 --> 00:08:01.220
+que é muito pequena ou magistrales, se eu quisesse reduzir ainda mais o escopo. Mas não é um Dockerfile qualquer que ele está criando, ele está criando um Dockerfile que a gente já poderia usar isso aqui bem otimizado em produção. Eu até não tinha mostrado o Docker Compose, mas ele acaba criando algo mais básico, ele pega ali a aplicação, joga o Dockerfile nela, habilita a porta quando você coloca,
+
+21
+00:08:01.220 --> 00:08:24.510
+E aí ele habilita aqui um banco de dados, se você quiser usar, mas até com health check e opções para trabalhar com volume e secret também. Então ele meio que contempla o ambiente básico de desenvolvimento e produção. Mas isso aqui dá de 10 a 0 em muitas imagens que a gente vê por aí, tá? Mas ele tem outro benefício também, que eu queria acabar mostrando aqui.
+
+22
+00:08:24.510 --> 00:08:50.310
+em relação a identificar a linguagem de programação. Por exemplo, se eu pego esses dois arquivos e jogo ele aqui para a raiz, quando eu faço um doc.init, aí ele já vai identificar que eu tenho Node. Então, ele tenta olhar ali onde você está executando, se tem ali o compose.json, o package.json, o gomod, enfim, ele identificou o Node,
+
+23
+00:08:51.040 --> 00:09:18.360
+Ele já identificou a versão que eu estou trabalhando, aí é só dar Enter e escolher o que for necessário. Ele está perguntando aqui qual o comando que eu quero executar a minha aplicação. Vai ser Node... Ah, já era o que estava ali, porta 3000. Enfim. Ele vai criar os mesmos arquivos, porém agora já meio focado nas opções que nós vimos. Mas olha só o caso do Node. Vai ter também um Outcache que nós já aprendemos.
+
+24
+00:09:18.490 --> 00:09:26.530
+o uso do usuário numroot, aqui ele nem deu o multistaging, nós poderíamos até fazer o multistaging
+
+25
+00:09:27.010 --> 00:09:51.450
+para poder otimizar ainda mais, porque Node acaba tendo uma imagem um pouco maior. Enfim, nós podemos nos basear nisso para poder começar a montar o nosso projeto. Ele já vem sempre com Dockerfile, banco de dados, enfim. É uma boa opção para quando nós queremos iniciar um bom ambiente já para ter essa aplicação dockerizada e com boas imagens em Prod.
+

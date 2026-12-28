@@ -1,0 +1,698 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.320
+Vamos falar agora sobre o processo de renovação do token de acesso
+
+2
+00:00:03.320 --> 00:00:05.260
+nessa aplicação de sessão em cookie.
+
+3
+00:00:05.360 --> 00:00:09.520
+Nós já vimos que o que garante a princípio que o usuário está autenticado
+
+4
+00:00:09.520 --> 00:00:15.080
+é a geração da sessão no servidor e do cookie lá no browser.
+
+5
+00:00:17.720 --> 00:00:23.360
+Então, a princípio, quando chega aqui, ok, eu tenho essa sessão,
+
+6
+00:00:23.380 --> 00:00:27.960
+chega aqui, ok, eu tenho essa sessão mas aí, eu acrescentei
+
+7
+00:00:27.960 --> 00:00:32.140
+a verificação do token que eu já tinha falado pra vocês, é importante que se delimite
+
+8
+00:00:32.140 --> 00:00:35.400
+aqui o algoritmo, depois a gente vai falar de um ataque
+
+9
+00:00:35.400 --> 00:00:39.500
+se eu não delimitar esse algoritmo aqui poderia acontecer, um ataque de
+
+10
+00:00:39.500 --> 00:00:44.140
+RSA256, HS256
+
+11
+00:00:44.140 --> 00:00:46.480
+mas aqui eu sempre garanto RSA256 as HS256.
+
+12
+00:00:50.240 --> 00:00:50.340
+Mas aqui eu sempre garanto que o token de acesso,
+
+13
+00:00:52.340 --> 00:00:52.760
+eu já verifiquei que ele existe, se ele não existir,
+
+14
+00:00:54.940 --> 00:00:56.600
+ou se o first token não existir, ele vai ser retornado para o login.
+
+15
+00:00:58.060 --> 00:00:59.100
+Esse token tem que estar válido.
+
+16
+00:01:03.140 --> 00:01:06.500
+Tem que considerar que o usuário pode não estar trabalhando com a minha aplicação, a minha aplicação não é muito dinâmica,
+
+17
+00:01:06.500 --> 00:01:13.180
+ou seja, aplicação multi-page, application convencional, o usuário fez o login, aí ele está
+
+18
+00:01:13.180 --> 00:01:19.580
+mexendo com outras coisas no computador, aí quando ele volta daí um tempo, pode ser que aquela
+
+19
+00:01:19.580 --> 00:01:25.740
+sessão que está armazenando aquele token, dependendo do tempo de vida do token,
+
+20
+00:01:26.780 --> 00:01:27.420
+meu token já expirou.
+
+21
+00:01:34.940 --> 00:01:36.700
+Então, se isso aqui, dezebra, a gente já viu que vai cair no catch,
+
+22
+00:01:39.400 --> 00:01:40.400
+então, se eu vejo que é o erro de expiração,
+
+23
+00:01:56.100 --> 00:02:09.100
+inicio o meu serviço de Client Token Based HTTP e faço um Refresh Token, que é justamente essa operação aqui. Se eu não tiver o Refresh Token, então eu falo que, inclusive isso aqui está errado, no RefreshTokenAvailable.
+
+24
+00:02:09.100 --> 00:02:21.840
+Aí eu passo o RefreshToken, inclusive aqui eu tenho que passar o RackSessionRefreshToken.
+
+25
+00:02:22.840 --> 00:02:26.560
+Eu tinha mudado aqui por algum motivo.
+
+26
+00:02:28.160 --> 00:02:30.100
+Então, ele vai fazer aqui o processo
+
+27
+00:02:30.100 --> 00:02:39.580
+de enviar aquele bar RefreshToken passando esse RefreshToken.
+
+28
+00:02:47.180 --> 00:02:50.180
+aí se aconteceu qualquer problema por precaução aqui nessa minha classe
+
+29
+00:02:50.180 --> 00:02:52.940
+eu faço um clear token que vai jogar nul
+
+30
+00:02:52.940 --> 00:02:57.800
+nos dois, para que eu não continue reusando
+
+31
+00:02:57.800 --> 00:03:02.480
+por algum motivo, mas se deu certo
+
+32
+00:03:02.480 --> 00:03:03.900
+eu vou lá e jogo
+
+33
+00:03:03.900 --> 00:03:14.160
+o meu token de acesso aqui e tenho que jogar também o meu RefreshToken.
+
+34
+00:03:15.820 --> 00:03:16.140
+Aqui.
+
+35
+00:03:17.080 --> 00:03:19.500
+Eu tenho uma nova dupla de tokens.
+
+36
+00:03:20.880 --> 00:03:28.000
+Então, depois que eu fiz esse do RefreshToken, que eu poderia inclusive até retornar os tokens se eu quisesse,
+
+37
+00:03:28.000 --> 00:03:40.000
+aí aqui eu vou ter que mudar a tipagem para tokens, eu salvo eles novamente na minha sessão.
+
+38
+00:03:40.000 --> 00:04:10.980
+E só depois de eu tiver o sucesso do salvamento é que eu faço um next, que o meu processamento vai continuar. Então isso aqui vai ser executado, na verdade esse catch vai ser executado de tempos em tempos. Isso depende do seu tempo de vida do token. A gente pode até ver aqui um update para ver como ele vai se comportar.
+
+39
+00:04:10.980 --> 00:04:21.080
+Na verdade estava errada a informação, agora eu fiz aqui o login, daqui a pouco o token vai expirar
+
+40
+00:04:21.080 --> 00:04:28.580
+porque ele está com expiração de um minuto, a gente pode ver se ele vai fazer o refresh corretamente aqui. Essa aqui é a nossa
+
+41
+00:04:28.580 --> 00:04:31.820
+vou até colocar aqui, off server
+
+42
+00:04:31.820 --> 00:04:34.080
+e aqui
+
+43
+00:04:34.080 --> 00:04:38.540
+session e cook
+
+44
+00:04:38.540 --> 00:04:44.240
+daqui a pouquinho a gente vai ver que ele faz o refresh
+
+45
+00:04:44.240 --> 00:04:46.960
+depois para poder acessar o barra protected.
+
+46
+00:04:47.720 --> 00:04:50.960
+Então, esse aqui seria um lugar para que eu possa renovar,
+
+47
+00:04:51.560 --> 00:04:55.620
+mas eu posso também, em toda chamada que eu fizer,
+
+48
+00:04:57.360 --> 00:05:00.400
+por isso que eu fiz esse make request aqui,
+
+49
+00:05:00.860 --> 00:05:03.180
+para receber essa informação de requires-alpha,
+
+50
+00:05:03.180 --> 00:05:07.000
+eu requero que essa chamada seja autenticada.
+
+51
+00:05:08.520 --> 00:05:15.660
+Então, primeiro, verifico se eu tenho o token de acesso, se eu não tiver, vai estourar um erro.
+
+52
+00:05:16.180 --> 00:05:19.620
+E aí eu tenho esse método estático para poder verificar se ele está expirando.
+
+53
+00:05:19.620 --> 00:05:24.180
+Então, eu pego o meu token e decodifico ele.
+
+54
+00:05:24.320 --> 00:05:27.180
+Aqui eu estou usando o A2B, que pode ser usado para o JavaScript
+
+55
+00:05:27.180 --> 00:05:28.840
+pego o payload
+
+56
+00:05:28.840 --> 00:05:35.100
+aí eu multiplico aqui para milissegundos para poder fazer a minha verificação
+
+57
+00:05:35.100 --> 00:05:37.260
+tenho a data corrente
+
+58
+00:05:37.260 --> 00:05:41.740
+então data até expiração vai ser
+
+59
+00:05:41.740 --> 00:05:46.040
+em milissegundos
+
+60
+00:05:46.040 --> 00:05:48.180
+menos a minha data corrente, porque esse date
+
+61
+00:05:48.180 --> 00:05:50.200
+now aqui eu consigo pegar
+
+62
+00:05:50.200 --> 00:05:52.260
+o timestamp. Então eu vejo
+
+63
+00:05:52.260 --> 00:05:53.660
+se a data,
+
+64
+00:05:54.080 --> 00:05:55.320
+o tempo até expirar
+
+65
+00:05:55.320 --> 00:05:58.260
+é menor ou igual a 30 segundos,
+
+66
+00:05:58.440 --> 00:06:00.040
+a ideia é essa. Então
+
+67
+00:06:00.040 --> 00:06:02.300
+eu já, eu não deixo ele expirar
+
+68
+00:06:02.300 --> 00:06:04.200
+para ter alguma chamada que vai ter
+
+69
+00:06:04.200 --> 00:06:06.280
+um erro de expediçãoçar uma chamada HTTP.
+
+70
+00:06:06.920 --> 00:06:08.420
+Eu já faço a minha renovação.
+
+71
+00:06:10.000 --> 00:06:11.780
+Então essa aqui é uma lógica de se antecipar.
+
+72
+00:06:11.980 --> 00:06:13.880
+Então aqui eu já faço o Refresh Token.
+
+73
+00:06:14.720 --> 00:06:16.920
+Então na hora que eu atualizar aqui,
+
+74
+00:06:16.920 --> 00:06:21.640
+por algum motivo,
+
+75
+00:06:24.920 --> 00:06:33.780
+ele não tem Refresh fresh token avaliado, provavelmente eu coloquei errado aqui.
+
+76
+00:06:33.780 --> 00:06:38.040
+Vamos fazer o login novamente.
+
+77
+00:06:40.600 --> 00:06:45.580
+Ou ele quebrou totalmente? Acho que ele quebrou, preciso fazer um save.
+
+78
+00:06:50.500 --> 00:06:51.840
+Aí pronto, voltou.
+
+79
+00:06:52.920 --> 00:06:55.060
+Bato essa seçãozinha aqui.
+
+80
+00:06:55.960 --> 00:06:56.420
+Então pronto.
+
+81
+00:07:01.480 --> 00:07:05.320
+Então sempre me antecipo E ainda depois se eu receber
+
+82
+00:07:05.320 --> 00:07:07.560
+Um 401 como eu tinha explicado na última aula
+
+83
+00:07:07.560 --> 00:07:09.320
+Eu poderia verificar ainda
+
+84
+00:07:09.320 --> 00:07:10.980
+Se é um erro somente do tipo
+
+85
+00:07:10.980 --> 00:07:13.340
+Token expired, porque senão eu não preciso fazer
+
+86
+00:07:13.340 --> 00:07:14.400
+Uma retentativa
+
+87
+00:07:14.400 --> 00:07:17.200
+Aí isso aqui já deveria
+
+88
+00:07:17.200 --> 00:07:19.480
+Me lançar
+
+89
+00:07:19.480 --> 00:07:21.760
+Aqui um erro, que eu nem fiz esse tipo de tratamento
+
+90
+00:07:21.760 --> 00:07:23.440
+Mas a gente já viu como fazer isso
+
+91
+00:07:23.440 --> 00:07:24.620
+Já entendeu a lógica
+
+92
+00:07:24.620 --> 00:07:25.420
+Se eu tiver um erro desse tipo aqui Deveria me desencadear que eu nem fiz esse tipo de tratamento, mas a gente já viu como fazer isso, já entendeu a lógica.
+
+93
+00:07:30.740 --> 00:07:32.080
+Se eu tiver um erro desse tipo aqui, deveria me desencadear a destruição da sessão.
+
+94
+00:07:34.980 --> 00:07:35.100
+Inclusive, eu até fiz essa parte aqui abaixo.
+
+95
+00:07:38.820 --> 00:07:39.260
+Se eu tentei verificar o token e não deu certo, não é erro de expiração,
+
+96
+00:07:41.580 --> 00:07:42.140
+eu faço um destroy e retorno para o login.
+
+97
+00:07:49.140 --> 00:07:54.500
+Em qualquer lugar aqui da minha aplicação, eu poderia até mesmo criar um ponto de tratamento global para que eu retorne o usuário para o login,
+
+98
+00:07:54.640 --> 00:07:57.140
+destruindo a minha sessão se aconteceu alguma coisa de errado,
+
+99
+00:07:57.240 --> 00:07:58.580
+eu não consegui nem fazer o refresh.
+
+100
+00:07:59.520 --> 00:08:01.320
+Então, vamos fazer aqui a atualização.
+
+101
+00:08:02.140 --> 00:08:05.660
+Vamos fazer aqui a atualização. Tem algum errinho
+
+102
+00:08:02.320 --> 00:08:03.720
+Tem algum errinho,
+
+103
+00:08:05.660 --> 00:08:07.860
+que ele não está
+
+104
+00:08:07.860 --> 00:08:10.160
+conseguindo ter
+
+105
+00:08:10.160 --> 00:08:14.660
+o refresh token. Vamos dar uma olhada.
+
+106
+00:08:14.660 --> 00:08:17.980
+Aqui, ó. Aqui faltou.
+
+107
+00:08:17.980 --> 00:08:24.980
+Eu achei que eu tinha passado.
+
+108
+00:08:29.500 --> 00:08:31.140
+Tinha que passar ele aqui, senão ele não vai conseguir fazer o refresh.
+
+109
+00:08:33.700 --> 00:08:41.520
+Nesse caso aqui até o access token não é necessário.
+
+110
+00:08:45.820 --> 00:08:46.420
+Vamos fazer aqui o login novamente, aí daqui a pouco a gente faz um novo teste.
+
+111
+00:08:52.980 --> 00:08:53.580
+Então tem vários modos da gente trabalhar com esse refresh, vários momentos que a gente poderia colocar.
+
+112
+00:08:54.960 --> 00:08:56.680
+O ponto é você entender o momento.
+
+113
+00:09:00.520 --> 00:09:06.500
+Eu vejo que aqui no middle é muito importante, antes de cada chamada também é importante, e depois de cada chamada, quando você recebe um 401 e o token é expirado também é muito importante.
+
+114
+00:09:08.620 --> 00:09:11.740
+Mas você pode ter cenários, por exemplo, que
+
+115
+00:09:11.740 --> 00:09:16.180
+você tem múltiplas chamadas sendo
+
+116
+00:09:16.180 --> 00:09:20.320
+feitas ao mesmo tempo. Vamos supor que esse serviço aqui poderia
+
+117
+00:09:20.320 --> 00:09:24.280
+ser até um single toda vida. Aí eu poderia ter
+
+118
+00:09:24.920 --> 00:09:28.080
+múltiplos
+
+119
+00:09:28.080 --> 00:09:30.720
+Refresh Tokens daquele usuário em si ali
+
+120
+00:09:30.720 --> 00:09:35.920
+dá pra gente poder centralizar
+
+121
+00:09:35.920 --> 00:09:39.460
+se eu já estou fazendo Refresh Tokens, deixa eu esperar pra poder
+
+122
+00:09:39.460 --> 00:09:42.960
+ver se deu certo, se não deu certo, eu não preciso retentar outro, enfim
+
+123
+00:09:42.960 --> 00:09:48.960
+aí seriam várias melhorias pra tornar esse serviço mais eficiente.
+
+124
+00:09:49.960 --> 00:09:56.340
+Beleza, acho que já deu tempo aqui, então eu tenho aqui todos os dois ali,
+
+125
+00:09:56.340 --> 00:10:13.560
+vai dar para ver o log, e por algum motivo, ele não consegue... pera aí, eu passei errado aqui, né?
+
+126
+00:10:13.560 --> 00:10:21.560
+Aqui o access token, na hora que eu estou fazendo o refresh, eu verifico o refresh token que o seu não tem,
+
+127
+00:10:22.400 --> 00:10:28.000
+mas aqui até que ele não dê o erro. Eu vou verificar exatamente
+
+128
+00:10:28.000 --> 00:10:32.000
+qual é o problema. O problema era porque quando eu faço o refresh
+
+129
+00:10:32.000 --> 00:10:36.000
+acabou acontecendo o erro exatamente nessa
+
+130
+00:10:36.000 --> 00:10:40.000
+linha aqui e eu não tenho o Rack User estabelecido.
+
+131
+00:10:40.000 --> 00:10:44.000
+Então eu tenho que estabelecer ele aqui, eu posso fazer o decode
+
+132
+00:10:44.000 --> 00:10:49.000
+eu já tinha falado dele, que ele não faz a verificação do token, ele só faz o...
+
+133
+00:10:51.000 --> 00:11:09.460
+Ele vai fazer ali o base64 decode do payload, então eu tenho que jogar aqui ele novamente, porque o erro que estava acontecendo é que como o usuário não estava estabelecido ele tentava pegar o name de undefined, que era esse valor que não tinha estabelecido ele
+
+134
+00:11:09.460 --> 00:11:14.220
+aí ele acabava dando um erro. Agora a gente pode ver aqui
+
+135
+00:11:14.220 --> 00:11:15.880
+eu fiz um save
+
+136
+00:11:15.880 --> 00:11:19.460
+isso até é um costume porque quando a gente está trabalhando com sessão, pelo menos em
+
+137
+00:11:19.460 --> 00:11:23.180
+desenvolvimento, a gente acaba armazenando em arquivo, aqui está sendo
+
+138
+00:11:23.180 --> 00:11:24.900
+armazenado apenas na memória
+
+139
+00:11:24.900 --> 00:11:25.160
+então toda vez que você salva que a gente acaba armazenando em arquivo, aqui está sendo armazenado apenas na memória.
+
+140
+00:11:31.480 --> 00:11:31.600
+Então toda vez que você salva, ele vai matar o servidor aqui da aplicação da sessão,
+
+141
+00:11:34.100 --> 00:11:34.300
+da outra aplicação também, mas a sessão vai ser quebrada.
+
+142
+00:11:38.500 --> 00:11:39.120
+Então na hora que você fizer isso, mesmo que você esteja autenticado,
+
+143
+00:11:41.280 --> 00:11:42.800
+ele vai voltar para a tela de login de novo.
+
+144
+00:11:46.000 --> 00:11:52.000
+Inclusive até uma outra coisa que eu fiz, nos lugares que estava redirect para login, eu posso até colocar redirect para logout, porque no logout
+
+145
+00:11:52.000 --> 00:12:10.080
+eu estou forçando a seção ser destruída também. Então, até aqui nesse session destroy, eu poderia fazer um res redirect para logout.
+
+146
+00:12:11.080 --> 00:12:12.860
+Aí ficaria menos código.
+
+147
+00:12:14.200 --> 00:12:21.780
+Aqui se eu tentar fazer na hora que eu renovei, se eu não conseguir, faço também para logout.
+
+148
+00:12:21.780 --> 00:12:23.920
+Então quando eu salvei ele quebrou tudo de novo.
+
+149
+00:12:24.060 --> 00:12:25.000
+Vamos fazer aqui o login.
+
+150
+00:12:27.000 --> 00:12:31.600
+Agora eu não posso fazer um save em momento nenhum para poder fazer esse teste.
+
+151
+00:12:33.140 --> 00:12:36.980
+Aí o Protected conseguiu pegar a informação lá da API,
+
+152
+00:12:36.980 --> 00:12:41.980
+e a gente já vai ver funcionando o refresh.
+
+153
+00:12:42.400 --> 00:12:46.760
+Foi bom ter colocado aqueles logs das requests porque a gente sabe quando está ok.
+
+154
+00:12:50.920 --> 00:12:57.140
+Continuando a fazer as chamadas aqui, por enquanto, aqui eu não recebi nada de refresh,
+
+155
+00:12:57.140 --> 00:13:02.200
+aqui também ele não fez nada de refresh e como não teve mudança nenhuma lá na API,
+
+156
+00:13:06.720 --> 00:13:07.980
+Não teve mudança nenhuma lá na API, acaba se retornando um 304, que é o not modified,
+
+157
+00:13:12.200 --> 00:13:12.380
+que acaba ajudando que a gente não tem que trafegar os dados de novo.
+
+158
+00:13:15.100 --> 00:13:16.800
+Isso é a implementação do próprio Express.
+
+159
+00:13:18.500 --> 00:13:22.380
+Vou fazer mais alguns aqui.
+
+160
+00:13:27.200 --> 00:13:29.440
+Isso é bom ser lembrado, porque às vezes você pode ficar... aqui já aconteceu, tá vendo?
+
+161
+00:13:30.480 --> 00:13:31.160
+Aqui o refresh.
+
+162
+00:13:36.640 --> 00:13:38.640
+Agora eu posso fazer novas chamadas.
+
+163
+00:13:42.480 --> 00:13:44.660
+A gente vai ver que essas chamadas, elas não desencadearam em refresh.
+
+164
+00:13:47.020 --> 00:13:48.660
+Aqui eu não consigo ver o refresh, tem que ser no offset estou fazendo novas
+
+165
+00:13:48.660 --> 00:13:53.140
+e eu tenho que lembrar que antes de 30 segundos
+
+166
+00:13:53.140 --> 00:13:54.620
+de expirar que ele faz o refresh
+
+167
+00:13:54.620 --> 00:13:56.660
+não preciso esperar um minuto também
+
+168
+00:13:56.660 --> 00:13:58.960
+daqui a pouco a gente vai
+
+169
+00:13:58.960 --> 00:14:00.620
+ter outro refresh aqui
+
+170
+00:14:00.620 --> 00:14:03.320
+então se lembre desses detalhes
+
+171
+00:14:03.320 --> 00:14:08.720
+para você não achar na hora que você testar a aplicação que, poxa, o que eu fiz?
+
+172
+00:14:09.540 --> 00:14:13.120
+A gente tem todas as mazelas de desenvolvimento.
+
+173
+00:14:13.360 --> 00:14:16.140
+Aqui fez já o Refresh Token.
+
+174
+00:14:16.140 --> 00:14:22.400
+Então pronto, temos aqui a nossa renovação com a nossa aplicação de sessão e cookie funcionando.
+

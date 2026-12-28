@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Vamos falar de um assunto polêmico, que é invalidar tokens.
+
+2
+00:00:04.400 --> 00:00:12.400
+Esse assunto gera embates justamente porque nós temos essa briga aqui,
+
+3
+00:00:12.480 --> 00:00:16.420
+na verdade, esse contraste entre stateful e stateless.
+
+4
+00:00:17.180 --> 00:00:19.320
+Significa sem estado e com estado.
+
+5
+00:00:20.300 --> 00:00:25.100
+Quando eu tenho aplicação convencional que vai utilizar cookie sessão, então eu tenho que guardar o estado, que vai utilizar cookie e sessão,
+
+6
+00:00:25.200 --> 00:00:29.060
+então eu tenho que guardar o estado da autenticação do usuário no servidor,
+
+7
+00:00:29.680 --> 00:00:32.980
+eu estou trabalhando de modo stateful.
+
+8
+00:00:34.660 --> 00:00:38.800
+Quando eu não preciso manusear esse estado, guardar nada,
+
+9
+00:00:39.960 --> 00:00:45.200
+estou trabalhando sem estado, que é justamente isso aqui que a gente está fazendo durante o curso.
+
+10
+00:00:52.160 --> 00:00:53.100
+Eu posso passar ali, não importa se é no cookie, mas eu não tenho que guardar nada do lado do servidor,
+
+11
+00:00:59.200 --> 00:01:05.600
+a requisição tem que ter todas as informações para que o servidor saiba como processá-la. E esse assunto de status é um pilar da arquitetura REST.
+
+12
+00:01:06.600 --> 00:01:09.500
+O Ray Fielding, quando criou isso lá nos anos 2000,
+
+13
+00:01:10.680 --> 00:01:12.780
+ele declara que uma vez que você é status,
+
+14
+00:01:13.340 --> 00:01:15.940
+você pode ter uma arquitetura mais flexível
+
+15
+00:01:15.940 --> 00:01:19.520
+e uma vez que você tem o API REST, você não tem somente ela,
+
+16
+00:01:19.600 --> 00:01:22.100
+você pode ter servidores de proxy na frente e outras coisas,
+
+17
+00:01:22.100 --> 00:01:27.080
+você não tem que ficar se apegando ali à aplicação porque ela não mantém estado.
+
+18
+00:01:27.520 --> 00:01:30.960
+Então você pode escalar, ter outras coisas na frente, enfim.
+
+19
+00:01:31.900 --> 00:01:37.800
+Mas a questão é que o cenário, muitas vezes, que nós vivemos na web, ele não é perfeito.
+
+20
+00:01:37.800 --> 00:01:45.040
+Você pode ter cenários em que há um risco muito grande de vazar o JWT.
+
+21
+00:01:45.720 --> 00:01:46.680
+Isso é perfeitamente comum.
+
+22
+00:01:47.360 --> 00:01:49.260
+Então, nesse cenário, não tem o que fazer.
+
+23
+00:01:49.720 --> 00:01:54.000
+A gente tem que se tornar um pouco stateful, não é totalmente stateful,
+
+24
+00:01:54.000 --> 00:02:01.700
+mas nós vamos ter que criar uma forma de guardar esses tokens que não podem ser utilizados,
+
+25
+00:02:01.800 --> 00:02:03.520
+tanto Refresh Token quanto Access Token,
+
+26
+00:02:03.500 --> 00:02:04.180
+tokens que não podem ser utilizados, tanto RefreshToken quanto AccessToken,
+
+27
+00:02:11.640 --> 00:02:12.140
+principalmente tokens que não tiveram seu tempo de expiração concluído,
+
+28
+00:02:13.960 --> 00:02:20.020
+eu vou ter que guardar isso em algum lugar. Então, a ideia quando a gente quer invalidar tokens é justamente se comunicar,
+
+29
+00:02:20.640 --> 00:02:25.200
+não vou colocar em memória na aplicação, mas a gente vai ter ali um banco de dados
+
+30
+00:02:25.200 --> 00:02:29.240
+ou um sistema de cache
+
+31
+00:02:29.240 --> 00:02:31.000
+ou algo assim, que vai permitir
+
+32
+00:02:31.000 --> 00:02:32.720
+que a gente guarde esses tokens
+
+33
+00:02:32.720 --> 00:02:34.700
+então toda vez que vai chegando
+
+34
+00:02:34.700 --> 00:02:36.420
+esse token JWT
+
+35
+00:02:36.420 --> 00:02:38.800
+eu não vou verificar só
+
+36
+00:02:38.800 --> 00:02:40.880
+mais a expiração, se ele é
+
+37
+00:02:40.880 --> 00:02:42.660
+válido, eu vou bater
+
+38
+00:02:42.660 --> 00:02:44.540
+aqui no meu storage
+
+39
+00:02:44.540 --> 00:02:46.680
+para ver se ele não está invalidado lá.
+
+40
+00:02:46.940 --> 00:02:55.060
+Se ele estiver aqui, mesmo que ele esteja com a data com a inspiração em dia, eu vou negar aquela chamada.
+
+41
+00:02:55.540 --> 00:03:00.100
+Então é isso que eu quero mostrar para vocês, como que faz essa implementação.
+
+42
+00:03:00.640 --> 00:03:06.080
+A primeira mudança que precisa ser feita é adicionar esse JWT ID no payload do token.
+
+43
+00:03:06.820 --> 00:03:16.620
+Então, tanto no Generate Access Token e no Generate Refresh Token, nós vamos adicionar essa linha aqui, o JWT ID.
+
+44
+00:03:17.660 --> 00:03:26.120
+A ideia é que seja um ID, pode ser qualquer coisa, desde que tenha uma chance muito, muito pequena de ter colisão, de gerar repetidos.
+
+45
+00:03:26.120 --> 00:03:34.460
+O UID tem uma chance muito, muito pequena quando estou gerando bilhões de IDs, então isso é bem
+
+46
+00:03:34.460 --> 00:03:45.440
+seguro e no caso o próprio Crypto aqui do Node me permite fazer essa geração, não precisa nem de lib externa, então é um bom id para poder jogar aqui.
+
+47
+00:03:46.260 --> 00:03:56.780
+Vamos fazer um teste gerando um novo access token, eu vou jogar ele aqui para o JWT-IU.
+
+48
+00:03:57.420 --> 00:04:05.160
+Então, está aqui o meu JWT-ID, que é um UI de versão 4, esse 4 aqui indica que é essa versão.
+
+49
+00:04:05.820 --> 00:04:11.140
+Então agora eu consigo ter essa identificação e proteger para os replay attacks.
+
+50
+00:04:11.820 --> 00:04:18.020
+Consigo me proteger de várias formas, se quiser fazer com que o token seja usado apenas uma vez,
+
+51
+00:04:18.180 --> 00:04:24.180
+eu consigo registrar ele em algum lugar, ou consigo invalidar ele para que ele seja reutilizado depois.
+
+52
+00:04:24.260 --> 00:04:25.580
+ou conseguir invalidar ele para que ele seja reutilizado depois.
+
+53
+00:04:31.060 --> 00:04:31.140
+Então, para que a gente possa fazer esse armazenamento, nós vamos precisar de duas coisas.
+
+54
+00:04:33.440 --> 00:04:34.700
+Isso não importa qual a linguagem, framework.
+
+55
+00:04:39.640 --> 00:04:39.940
+Nós vamos precisar de um sistema de armazenamento, pode ser um cache,
+
+56
+00:04:41.820 --> 00:04:42.420
+pode ser qualquer ferramenta que você queira.
+
+57
+00:04:45.420 --> 00:04:46.160
+Aqui eu estou utilizando essa ferramenta chamada de NodeCache,
+
+58
+00:04:49.160 --> 00:04:50.860
+que é um cache em memória que vai usar o próprio Node.
+
+59
+00:04:54.760 --> 00:04:55.540
+Obviamente isso aqui não seria legal se eu quisesse ter várias réplicas dessa aplicação.
+
+60
+00:04:59.180 --> 00:04:59.620
+Teria que ser um storage fora desse projeto.
+
+61
+00:05:02.500 --> 00:05:07.720
+Poderia ser até um banco de dados, desde que seja muito rápido. Pode ser qualquer coisa key-valued, não precisa ser nada sofisticado. Então essa classe
+
+62
+00:05:07.720 --> 00:05:11.720
+ela vai usar o NodeCache que está instanciado aqui para poder adicionar, pegar
+
+63
+00:05:11.720 --> 00:05:15.820
+remover, enfim, aquelas operações básicas, mas o ponto é que
+
+64
+00:05:15.820 --> 00:05:20.140
+na hora que eu adiciono um cache eu passo aqui, que vai ser o próprio JWT ID
+
+65
+00:05:20.140 --> 00:05:26.520
+o payload com informações que eu quero, nós não vamos armazenar o token inteiro e nem precisa,
+
+66
+00:05:27.040 --> 00:05:32.840
+isso vai tornar o nosso storage mais eficiente, e o time to leave, que é o tempo de vida daquele cache.
+
+67
+00:05:33.580 --> 00:05:40.240
+Como o token é algo que vai ser gerado de forma muito rápida e com grande volume,
+
+68
+00:05:40.880 --> 00:05:48.000
+então, com o time to leave, ele vai sendo removido e nós vamos otimizando o storage também.
+
+69
+00:05:48.000 --> 00:06:02.000
+Aí, a outra estrutura é um block list para poder gerar essa lista de tokens que foram removidos.
+
+70
+00:06:02.000 --> 00:06:07.000
+Aqui eu já estou criando o cacheService porque ele tem que ficar global.
+
+71
+00:06:07.000 --> 00:06:08.800
+Eu não posso ficar...
+
+72
+00:06:08.800 --> 00:06:13.460
+porque a gente está utilizando muitas vezes essas chamadas
+
+73
+00:06:13.460 --> 00:06:18.240
+repetidas em alguns lugares, então ele reiniciaria, criaria um outro
+
+74
+00:06:18.240 --> 00:06:19.160
+storage,
+
+75
+00:06:19.160 --> 00:06:21.900
+então aqui já fica global quando a aplicação inicia.
+
+76
+00:06:21.900 --> 00:06:24.080
+Eu já uso aqui pela minha aplicação.
+
+77
+00:06:24.080 --> 00:06:31.940
+Então nós vamos ter o método de invalidar o token, adicionar o token válido de uma forma mais simples,
+
+78
+00:06:32.100 --> 00:06:45.920
+que vai fazer a chamada aqui de cima, e verário passar o token e o forever. Por quê?
+
+79
+00:06:47.520 --> 00:06:52.100
+Nós vamos ter dois modos de fazer essa...
+
+80
+00:06:52.100 --> 00:06:56.960
+Na verdade, dois modos para poder servir a invalidação.
+
+81
+00:06:56.960 --> 00:06:59.480
+Quando eu estou fazendo logout e refresh token?
+
+82
+00:07:00.260 --> 00:07:09.620
+Quando eu faço logout, eu já quero invalidar access token e refresh token de forma definitiva naquele momento.
+
+83
+00:07:09.780 --> 00:07:11.080
+Ninguém vai poder utilizar mais.
+
+84
+00:07:11.160 --> 00:07:14.180
+Se tem alguma outra chamada chegando aqui, ela vai tomar um 401.
+
+85
+00:07:15.460 --> 00:07:27.720
+Agora, se eu estou fazendo a operação de refresh token, acontece muito da aplicação ali, às vezes faço chamadas múltiplas, então eu tenho duas, três chamadas de Refresh Token paralelas,
+
+86
+00:07:27.720 --> 00:07:31.580
+e seria muito ruim ficar tomando um 401,
+
+87
+00:07:32.080 --> 00:07:34.660
+ficar tratando isso ali na aplicação,
+
+88
+00:07:35.140 --> 00:07:39.220
+então eu posso fazer uma invalidação com o tempo de tolerância.
+
+89
+00:07:41.980 --> 00:07:45.180
+Podemos colocar 30 segundos, 60 segundos,
+
+90
+00:07:46.500 --> 00:07:50.600
+então, mesmo que ele já tenha sido invalidado,
+
+91
+00:07:51.740 --> 00:07:54.900
+as outras chamadas que chegarem durante esse intervalo de tempo
+
+92
+00:07:54.900 --> 00:07:58.080
+vão ser aceitas.
+
+93
+00:07:59.260 --> 00:08:00.500
+E aqui a gente está falando assim,
+
+94
+00:08:00.500 --> 00:08:03.660
+o Fresh Token tem um tempo de vida bem longo,
+
+95
+00:08:04.100 --> 00:08:06.000
+mas se eu já invalidei ele, ele vai
+
+96
+00:08:06.000 --> 00:08:07.900
+durar mais 30 ou 60
+
+97
+00:08:07.900 --> 00:08:10.280
+segundos, tá? Então a lógica
+
+98
+00:08:10.280 --> 00:08:11.960
+vai ser a seguinte. Primeiro, pega-se o
+
+99
+00:08:11.960 --> 00:08:14.140
+payload, aqui eu não estou preocupado em verificar se o token
+
+100
+00:08:14.140 --> 00:08:16.280
+está válido ou não, isso é verificado
+
+101
+00:08:16.280 --> 00:08:16.920
+lá no midware.
+
+102
+00:08:18.040 --> 00:08:20.400
+Se não tiver o payload ou o JWTID,
+
+103
+00:08:20.660 --> 00:08:26.080
+então o formato é inválido. Se não tiver a data de expiração, na verdade o XP ali
+
+104
+00:08:26.080 --> 00:08:27.060
+também é inválido.
+
+105
+00:08:28.360 --> 00:08:29.060
+Outro erro.
+
+106
+00:08:30.380 --> 00:08:32.020
+Aí eu vou tentar capturar
+
+107
+00:08:32.020 --> 00:08:33.400
+esse token
+
+108
+00:08:33.400 --> 00:08:36.180
+do cache, porque ele já
+
+109
+00:08:36.180 --> 00:08:37.680
+pode ter sido invalidado lá.
+
+110
+00:08:38.640 --> 00:08:40.140
+Se ele já foi invalidado,
+
+111
+00:08:40.220 --> 00:08:41.800
+retorna o truque. O objetivo aqui é falar
+
+112
+00:08:41.800 --> 00:08:43.380
+se eu adicionei ou não.
+
+113
+00:08:47.860 --> 00:08:49.700
+Tá. Se passou daqui significa que ele não está presente
+
+114
+00:08:49.700 --> 00:08:51.740
+pego a data
+
+115
+00:08:51.740 --> 00:08:53.600
+de agora e converto para um
+
+116
+00:08:53.600 --> 00:08:55.880
+timestamp e a
+
+117
+00:08:55.880 --> 00:08:57.760
+data de expiração dele vai
+
+118
+00:08:57.760 --> 00:08:59.680
+ser a data atual
+
+119
+00:08:59.680 --> 00:09:01.800
+mais esse período de graça que a gente
+
+120
+00:09:01.800 --> 00:09:04.060
+está chamando aqui de grace period, que é passado
+
+121
+00:09:04.060 --> 00:09:07.140
+por padrão que com 60 segundos eu posso passar outro valor.
+
+122
+00:09:08.480 --> 00:09:12.180
+Esse tempo aqui vai ser armazenado no payload
+
+123
+00:09:12.180 --> 00:09:16.000
+do meu cache. Então essa aqui é a key do cache
+
+124
+00:09:16.000 --> 00:09:20.040
+com a JWT ID e eu passo o expiration time forever
+
+125
+00:09:20.040 --> 00:09:23.000
+para poder verificar depois.
+
+126
+00:09:24.020 --> 00:09:26.380
+Já ele vai permanecer
+
+127
+00:09:26.380 --> 00:09:29.900
+dentro do meu cache
+
+128
+00:09:29.900 --> 00:09:34.140
+o tempo de vida do oficial do token.
+
+129
+00:09:35.600 --> 00:09:37.520
+Time to leave vai ser justamente esse.
+
+130
+00:09:38.100 --> 00:09:39.300
+Porque depois que ele inspirou,
+
+131
+00:09:39.900 --> 00:09:43.160
+o próprio middle já vai fazer a invalidação.
+
+132
+00:09:43.540 --> 00:09:44.700
+Então, esse aqui é o nosso tempo.
+
+133
+00:09:45.940 --> 00:09:47.440
+Se acontecer qualquer problema aqui,
+
+134
+00:09:47.560 --> 00:09:49.100
+falo que ele não deu certo, enfim.
+
+135
+00:09:52.580 --> 00:09:55.140
+Aí, como eu posso passar forever true ou false,
+
+136
+00:09:55.220 --> 00:09:57.700
+se eu quiser adicionar o token sem o forever,
+
+137
+00:09:58.240 --> 00:09:58.920
+eu passo false.
+
+138
+00:09:59.300 --> 00:10:02.660
+Aí, para poder verificar se o token está bloqueado ou não,
+
+139
+00:10:03.820 --> 00:10:06.320
+faço um decode nele, verifico se tem o payload lá,
+
+140
+00:10:06.380 --> 00:10:09.940
+o JWT ID, se não tiver, já considero que está bloqueado.
+
+141
+00:10:10.400 --> 00:10:13.380
+A gente sempre vai fazer assim, se eu não posso verificar, está bloqueado.
+
+142
+00:10:14.120 --> 00:10:15.620
+Acesso o meu cache.
+
+143
+00:10:16.180 --> 00:10:19.080
+Se o block info for falso, significa que eu não tenho
+
+144
+00:10:19.080 --> 00:10:22.500
+esse JWT ID no cache, então ele não está bloqueado.
+
+145
+00:10:26.120 --> 00:10:27.020
+Mas se tiver, verifico se é forever, se é forever já está bloqueado.
+
+146
+00:10:28.180 --> 00:10:30.260
+Aí aqui vem a verificação para ver
+
+147
+00:10:30.260 --> 00:10:31.980
+a questão do tempo. Então se
+
+148
+00:10:31.980 --> 00:10:34.580
+a minha data atual
+
+149
+00:10:34.580 --> 00:10:35.780
+timestamp
+
+150
+00:10:35.780 --> 00:10:38.100
+for maior que
+
+151
+00:10:38.100 --> 00:10:40.060
+o expiration time que está ali
+
+152
+00:10:40.060 --> 00:10:41.380
+no payload do cache,
+
+153
+00:10:42.500 --> 00:10:44.600
+então ele está bloqueado. Caso o contraste
+
+154
+00:10:44.600 --> 00:10:47.100
+der qualquer erro, está bloqueado no final das contas.
+
+155
+00:10:47.680 --> 00:10:51.900
+Esse serviço de bloqueio está sendo utilizado aqui no authentication service,
+
+156
+00:10:52.080 --> 00:10:56.280
+então nós vamos ter alguns métodos para poder ver se o token está bloqueado,
+
+157
+00:10:56.280 --> 00:10:59.680
+passa o token, vai fazer a invalidação do token,
+
+158
+00:10:59.880 --> 00:11:02.040
+passa o token, forever false ou true.
+
+159
+00:11:02.740 --> 00:11:10.300
+E tem o logout que agora fica dentro do authentication service, ele recebe o access token e refresh token
+
+160
+00:11:10.300 --> 00:11:20.800
+e faz-se ali o invalidate token passando o forever que ele já é, ele não vai poder ser utilizado a partir daquele momento ali.
+
+161
+00:11:20.800 --> 00:11:28.120
+Dá até para otimizar isso aqui se quiser, colocar aí no provincial para poder rodar em paralelo, faz até mais rápido.
+
+162
+00:11:28.120 --> 00:11:34.640
+Enfim, então vai mudar o ALF Router.
+
+163
+00:11:36.000 --> 00:11:41.180
+Na hora que eu faço o Refresh Token que aponta aqui para o meu serviço,
+
+164
+00:11:41.180 --> 00:11:44.780
+eu verifico primeiro se o token já não está bloqueado.
+
+165
+00:11:44.780 --> 00:11:45.000
+Se o Refresh Token que eu estou tent token já não está bloqueado.
+
+166
+00:11:48.400 --> 00:11:48.460
+Se o refresh token que eu estou tentando usar não está bloqueado.
+
+167
+00:11:50.760 --> 00:11:52.000
+Se ele estiver bloqueado, eu falo que ele está ali na minha blacklist.
+
+168
+00:11:56.720 --> 00:11:57.300
+Caso contrário, faço todo o meu processo e aí eu adiciono ele com forever false,
+
+169
+00:12:02.720 --> 00:12:03.300
+permitindo que outras chamadas que estejam chegando durante aquele intervalo ali de 60 segundos que eu determinei,
+
+170
+00:12:04.000 --> 00:12:05.460
+possam ser concluídas.
+
+171
+00:12:08.120 --> 00:12:08.940
+Então, a gente tem essa variação.
+
+172
+00:12:18.080 --> 00:12:18.140
+Para o caso do logout, nós vamos aceitar a partir de agora o access token pelo BOR, pelo COOK,
+
+173
+00:12:19.520 --> 00:12:20.120
+o fresh token é a mesma coisa.
+
+174
+00:12:25.680 --> 00:12:30.460
+Então, passamos ali para o logout para ele poder fazer a invalidação naquele momento com forever true e faço a limpeza dos cookies como estava antes.
+
+175
+00:12:31.520 --> 00:12:34.740
+Caso dê qualquer erro aqui, faço a limpeza dos cookies de qualquer forma.
+
+176
+00:12:36.100 --> 00:12:38.460
+Dentro do app.ts,
+
+177
+00:12:42.640 --> 00:12:47.920
+antes de fazer a avaliação do token, eu tenho que verificar se ele está bloqueado.
+
+178
+00:12:48.040 --> 00:12:51.780
+Então, se ele está bloqueado, vai ter o erro e ele vai lá para o nosso tratamento.
+
+179
+00:12:51.900 --> 00:12:55.360
+Inclusive, tinha um erro que eu não tinha colocado aqui, que é o Invalid Refresh Token.
+
+180
+00:12:56.080 --> 00:12:58.640
+Eu acabei adicionando também, está vendo aqui o verdinho.
+
+181
+00:12:58.780 --> 00:13:00.440
+Então, vamos brincar com isso aqui agora.
+
+182
+00:13:01.340 --> 00:13:08.120
+Se eu fizer o login e acessar aqui uma área protegida, eu consigo acessar,
+
+183
+00:13:08.120 --> 00:13:15.740
+mas no momento que eu faço o logout, ele retornou 2.0.4, eu não consigo fazer nem refresh token
+
+184
+00:13:15.740 --> 00:13:22.600
+e nem acessar a aplicação mais, apesar dos dois tokens estarem com tempo de vida.
+
+185
+00:13:22.720 --> 00:13:29.880
+Então isso aqui evita, não o replay ataque ali que posso estar fazendo no momento,
+
+186
+00:13:29.880 --> 00:13:37.220
+mas evita um replay ou várias retentativas de usar o mesmo token pelo atacante
+
+187
+00:13:37.220 --> 00:13:40.900
+e não vai conseguir fazer isso justamente por esse bloqueio.
+
+188
+00:13:41.080 --> 00:13:48.120
+Então, se também eu fizer aqui o login depois de um minuto de ter feito
+
+189
+00:13:48.120 --> 00:13:52.200
+o refresh token, nós não vamos conseguir usar esse refresh token
+
+190
+00:13:52.200 --> 00:13:55.340
+mais. Eu posso usar
+
+191
+00:13:55.340 --> 00:13:57.240
+até 60 segundos.
+
+192
+00:14:00.100 --> 00:14:03.880
+Então, não é uma implementação difícil. O que nós temos
+
+193
+00:14:03.880 --> 00:14:08.700
+mais que ficar preocupados é justamente esse cache aqui.
+
+194
+00:14:09.820 --> 00:14:16.760
+Dá para saber de acordo com o payload que nós temos o quanto de dado que vai ser ocupado,
+
+195
+00:14:17.420 --> 00:14:28.280
+então é bom estimar o quanto de cache que nós vamos precisar para x usuários que vão estar logados ali, vai se gerando os access tokens e refresh tokens
+
+196
+00:14:28.280 --> 00:14:31.720
+eu vou ter que ter um sistema de cache que vai ser obviamente
+
+197
+00:14:31.720 --> 00:14:36.260
+limitado e ele precisa ser rápido porque eu estou onerando, aqui eu estou tornando
+
+198
+00:14:36.260 --> 00:14:39.180
+cadê a parte? Aqui eu estou tornando
+
+199
+00:14:39.180 --> 00:14:43.620
+a minha API REST mais stateful saindo daquele pilar
+
+200
+00:14:43.620 --> 00:14:47.620
+mas por uma questão de segurança que pode ser crucial para a aplicação.
+
+201
+00:14:47.780 --> 00:14:49.300
+Vamos ver se agora ele está bloqueado.
+
+202
+00:14:49.360 --> 00:14:50.860
+Ele está bloqueado aqui.
+
+203
+00:14:51.000 --> 00:14:53.120
+Então, toda essa implementação fica aí no código-fonte
+
+204
+00:14:53.120 --> 00:14:55.260
+para que vocês possam analisar também.
+

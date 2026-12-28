@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:14.630
+E aí pessoal, sejam muito bem-vindos a mais um módulo aqui do nosso curso FullCycle 4.0. Hoje nós falaremos sobre a decomposição de sistemas monolíticos em microserviços. O meu nome é Igor, eu trabalho com desenvolvimento de software há 10 anos e eu sou o tutor aqui na FullCycle.
+
+2
+00:00:15.290 --> 00:00:37.340
+Bom, com certeza você já ouviu falar sobre microserviços. Essa não é uma expressão nova para você. Talvez você já tenha lido a respeito, já tenha assistido algo em relação a isso. Então, você sabe que existem muitos benefícios na adoção de uma arquitetura baseada em microserviços. E, de fato, existem esses benefícios. O desacoplamento é um exemplo desses benefícios.
+
+3
+00:00:37.340 --> 00:00:53.880
+Porém, eu acredito que você saiba também que existe uma complexidade muito grande que nós adicionamos ao nosso sistema quando nós adotamos esse tipo de arquitetura. Principalmente quando essa ideia de microserviços surgiu, quando as pessoas começaram a falar sobre microserviços,
+
+4
+00:00:53.880 --> 00:01:13.960
+elas começaram a ter uma ideia de que os microserviços resolveriam a maior parte dos seus problemas, tá? Muitas pessoas começaram a ter essa ideia, essa noção, até o ponto que elas imaginaram que se elas estavam trabalhando com uma aplicação monolítica, elas deveriam imediatamente migrar aquela aplicação para microserviços.
+
+5
+00:01:13.960 --> 00:01:30.010
+Ou então chegaram também ao ponto de imaginar que qualquer novo projeto que elas fossem começar, elas já deveriam, por padrão, adotar micro-serviços que ela teria ali uma aplicação que ela se sustentaria ao longo do tempo e não teria nenhum problema.
+
+6
+00:01:30.010 --> 00:01:56.640
+Porém, no decorrer dos anos, nós vimos que, na verdade, não é isso, tá? Muitas aplicações, muitos sistemas que começaram como microserviços, depois não se sustentaram, né? Começaram a ter vários problemas, várias dificuldades. E nós temos hoje muitas aplicações monopolíticas aí funcionando, rodando sem nenhum problema. Então, na vida real, o que geralmente a gente vê que funciona mais, né? A experiência, a prática nos mostra
+
+7
+00:01:57.260 --> 00:02:11.560
+é que nós começamos os nossos projetos como sistemas monolíticos, como aplicações monolíticas. À medida que essas aplicações crescem, nós então começamos a decompor essas aplicações em microserviços.
+
+8
+00:02:11.690 --> 00:02:27.990
+E aí você pode perguntar, bom, se eu estou numa aplicação corporativa e eu inicio um novo projeto que eu sei que será um projeto bem complexo, que vai se tornar uma aplicação muito grande, que vai envolver várias pessoas, nesse caso, então, eu posso começar com uma abordagem de microserviços.
+
+9
+00:02:27.990 --> 00:02:52.170
+E a resposta é que provavelmente não. Na verdade, isso nem é uma ideia particularmente minha, tá? Mas se você tomar, por exemplo, aqui o Martin Fowler, que tem bem mais propriedade do que eu para dizer, ele fala que você não deveria começar um novo projeto com microserviços, mesmo que você tenha certeza que a sua aplicação será grande o suficiente para valer a pena.
+
+10
+00:02:52.530 --> 00:03:09.320
+Então, comece a sua aplicação como monolítico, não tem nenhum problema com isso. Aplicações monolíticas, elas não... Por padrão e por definição, elas não são um problema, elas não são aplicações legadas, tá? Muitas aplicações nunca precisarão se transformar em microserviços.
+
+11
+00:03:09.690 --> 00:03:35.360
+Elas não vão ser grandes o suficiente para isso. Elas não vão justificar a decomposição em microserviços, tá? Porém, muitas, sim, vão se beneficiar bastante como arquitetura de microserviços. Porém, o que a gente vê na realidade, o que a gente vê na prática ou nas empresas de médio e grande porte, é que nós temos aplicações monolíticas que, então, começam a ser decompostas em microserviços.
+
+12
+00:03:35.360 --> 00:04:04.800
+Portanto, a possibilidade de você trabalhar num time que esteja passando por esse momento, né, esteja decompondo uma aplicação monolítica e microserviços, é bem grande. E a minha ideia aqui, o meu propósito, é mostrar para vocês alguns padrões, algumas estratégias, algumas boas práticas que nós podemos seguir quando nós estamos nesse processo de decomposição de aplicações monolíticas, tá? Então nós falaremos aqui sobre algumas recomendações, alguns guidelines,
+
+13
+00:04:04.800 --> 00:04:29.560
+E nós não falaremos somente na teoria, né? Eu não vou mostrar para vocês somente a parte teórica. Nós iremos, de fato, entender na prática como isso funciona. Então, eu preparei uma aplicação monolítica em C Sharp. Eu espero que isso não seja aí um problema para você. A linguagem não deveria ser um problema para nós entendermos novos conceitos, para nós entendermos arquiteturas, padrões e boas práticas.
+
+14
+00:04:30.100 --> 00:04:47.160
+Eu espero que você seja flexível quanto a isso. Você depois pode abstrair as ideias e aplicar seguindo os padrões, seguindo as boas práticas do seu framework, da sua linguagem, da sua comunidade. Enfim, a ideia é nós focarmos aqui
+
+15
+00:04:47.160 --> 00:05:14.090
+em como nós fazemos essa decomposição, certo? Então, eu vou mostrar para vocês o projeto depois. Porém, eu queria trazer aqui já de imediato alguns pré-requisitos. E esses pré-requisitos são os seguintes. DDD. Então, para que você continue nesse curso, é muito importante que você esteja bem familiarizado com os conceitos de DDD. Principalmente com o conceito de Bounded Context, tá? Vai ser muito importante você entender isso bem a fundo.
+
+16
+00:05:14.090 --> 00:05:33.210
+Então, caso você não tenha esse conhecimento, eu recomendo que você procure aqui mesmo, na Full Cycle, você vai encontrar aí um módulo sobre DDD. E também é preciso que você tenha familiaridade com Clean Architecture. Eu coloquei aqui até um asterisco, porque não é uma obrigatoriedade
+
+17
+00:05:33.210 --> 00:06:01.140
+para que você trabalhe com microserviços. Você não precisa adotar exclusivamente Clean Architecture para trabalhar com microserviços. Na verdade, existem aqui algumas outras abordagens, algumas outras arquiteturas. Eu vi que mesmo aqui na comunidade .NET, C Sharp, tem sido bastante como adoção de Vertical Slicing, apesar que Clean Architecture eu acho que ainda é mais adotado, mas a ideia aqui é que você tem
+
+18
+00:06:01.140 --> 00:06:18.590
+possibilidades, você não precisa trabalhar simplesmente com Clean Architecture, porém como nós teremos uma abordagem bem prática, onde nós teremos um projeto e eu vou mostrar para vocês na prática isso acontecendo, eu resolvi escolher aqui Clean Architecture, então a aplicação monolítica que eu tenho
+
+19
+00:06:19.010 --> 00:06:44.730
+é baseada em Clean Architecture, mas você poderia trabalhar também com Porting Adapter, com Vertical Slice, e como eu disse, isso não deveria ser um problema, você consegue abstrair também essa ideia. A questão que eu coloquei aqui de Clean Architecture como um pré-requisito é para que você não fique perdido durante as aulas, você fique sem entender ali o que está acontecendo, por isso é importante que você tenha esse conhecimento de Clean Architecture,
+
+20
+00:06:44.730 --> 00:07:04.980
+Vale a pena você ter esse conhecimento. E assim como DDD, também você consegue encontrar aqui um módulo sobre Clear Architecture na Full Cycle. Beleza? Então, dito aqui os pré-requisitos, trazendo os disclaimers, nós começaremos de fato com o nosso curso na próxima aula. Eu espero que você esteja animado. Vejo você lá.
+

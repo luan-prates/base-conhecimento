@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:28.960
+Bom, pessoal, agora que nós já delimitamos os nossos bounded contexts, nós precisamos saber por onde nós vamos começar. Qual será o primeiro microserviço que nós criaremos? Bom, eu fiz uma reestruturação aqui nesse diagrama porque ele vai nos ajudar a entender ou a tomar a decisão de qual é o microserviço que nós devemos criar primeiro. Eu removi aqueles enums e também ajustei as comunicações entre os bounded contexts para melhorar a visualização. Observe que aqui em pagamentos,
+
+2
+00:00:28.960 --> 00:00:40.920
+nós temos uma seta bidirecional que indica essa comunicação bidirecional entre pagamentos e reservas. Porque quando eu altero um pagamento, eu posso ter que alterar uma reserva e vice-versa.
+
+3
+00:00:41.590 --> 00:01:01.240
+Bom, provavelmente quando você estiver aí na sua empresa passando por esse período de migração, você não terá um diagrama de classes como esse. Eu imagino que você não terá esse diagrama. Mas é importante que você crie um diagrama, pelo menos com os bounded contexts, colocando de forma explícita a relação de dependência entre esses bounded contexts.
+
+4
+00:01:01.240 --> 00:01:21.000
+Porque isso vai te dar uma ideia da complexidade de extração de um determinado contexto. Por quê? Quanto mais dependências eu tiver aqui entre um bounded context e os demais, provavelmente mais complexo ou mais complexa será a extração desse bounded context.
+
+5
+00:01:21.000 --> 00:01:47.360
+Observe aqui reservas. Nós temos uma comunicação com todos os demais bounded contexts. Então, se nós tentarmos extrair o contexto de reservas, muito provavelmente nós teremos que refatorar essas comunicações aqui entre reservas e pagamentos. Teremos que refatorar também a comunicação entre reservas e catálogo e entre reservas e hóspedes. Então, às vezes, escolher um bounded context que tem menos relacionamentos
+
+6
+00:01:47.360 --> 00:02:09.330
+menos dependências, nos auxilia a fazer uma extração mais rápida e mais segura, porque nós vamos extrair menos trechos de código, vamos concluir de forma mais rápida, e se nós tivermos que dar rollback, se nós errarmos, se nós precisarmos voltar atrás, nós teremos perdido menos tempo e o impacto será menor, tá? Então,
+
+7
+00:02:09.330 --> 00:02:37.320
+Uma opção seria hóspedes ou catálogo, por exemplo, payments. Nós temos aqui um relacionamento bidirecional que pode indicar uma complexidade um pouco maior. Nem sempre isso vai ser verdade, tá? Nós poderíamos aqui, por exemplo, dentro deste modelo, nós poderíamos ter um outro bounded context que eu vou chamar aqui de notifications. Beleza, eu tenho aqui agora notifications, onde nós vamos ter simplesmente essa classe que indica uma notificação,
+
+8
+00:02:37.950 --> 00:02:59.500
+E nada mais. Esse Balded Context, por enquanto, o único serviço que nós temos nele é o envio de um e-mail. Então, é algo bem simples. E na implementação aqui do nosso monolito, nós temos essa lógica de envio de e-mail simplesmente implementada ali na camada de infraestrutura. Quando nós enviamos uma notificação, nós também salvamos no banco de dados, tá? Então, é algo bem simples.
+
+9
+00:03:00.140 --> 00:03:17.650
+Quando nós queremos enviar alguma notificação, seja a partir de qualquer um desses subdomínios, nós vamos simplesmente utilizar uma interface que está definida na camada de aplicação. E beleza, é só isso. Se nós decidirmos extrair notifications, mesmo que notifications
+
+10
+00:03:18.500 --> 00:03:32.420
+seja um contexto utilizado por todos os demais, isso pode não ser tão complicado, porque nós podemos extrair, copiar todo o código, toda a lógica de envio de e-mails para um outro projeto,
+
+11
+00:03:33.200 --> 00:03:59.470
+e podemos simplesmente refatorar a implementação da nossa interface. Na camada de aplicação e de domínio nada vai ser alterado aqui no nosso monolito, tá? Só que ao invés da implementação dessa interface lá na camada de infraestrutura ser de fato envio do e-mail, nós vamos fazer uma chamada HTTP para o novo microserviço. Ou então nós vamos simplesmente enviar uma mensagem através de um broker de mensageria
+
+12
+00:03:59.470 --> 00:04:26.130
+E essa mensagem será recebida, então, pelo nosso novo microserviço. Então, observe que ter esse diagrama nos dá uma ideia de alto nível, porém não necessariamente nos mostra a complexidade de fato daquela extração. Agora, um outro ponto muito importante é nós analisarmos também os benefícios que a extração de um microserviço, a extração de um bounded context para um novo microserviço nos trará.
+
+13
+00:04:26.130 --> 00:04:52.800
+Bom, se nós extrairmos este serviço de notificações, quais serão os benefícios que nós iremos ter no nosso time? Será que nós vamos entregar agora features mais rápidas ou mais rápido, já que nós não teremos a contenção de entrega, já que nós não teremos muitos problemas de conflitos, muita complexidade, coisas do tipo? Muito provavelmente não. Então, os benefícios de nós começarmos extraindo
+
+14
+00:04:52.800 --> 00:05:18.310
+Este contexto para um microserviço não são significativos. Na verdade, eles são quase nulos. Então, não faz sentido nós começarmos por notifications, mesmo que seja simples de ser feito. Então, nós precisamos balancear complexidade com os benefícios que nós teremos. Agora, se nós extrairmos aqui a parte de catálogo, nós refatoramos aqui esse ponto de comunicação,
+
+15
+00:05:18.630 --> 00:05:43.100
+e nós vamos ter um ganho significativo, porque nós temos uma parte de... Nós temos aquele serviço de preço, que nós definimos como domain service, que é algo bem complexo e nós queremos entregar mais alterações, mais features relacionadas a isso no curto prazo. Fazer isso dentro de um microserviço com muita gente trabalhando tem sido difícil. Então, se nós extrairmos o contexto de catálogo, nós teremos um grande ganho.
+
+16
+00:05:43.100 --> 00:06:11.870
+e não é tão complexo quanto extrair aqui a parte de reservas, que talvez seja o principal contexto que nós precisamos extrair. Então, nós vamos decidir aqui, ou nós vamos começar trabalhando na extração do catálogo, certo? Uma vez que a gente consiga realizar essa extração com sucesso, observe que nós já não teremos mais a complexidade de refatorar esta comunicação quando nós formos extrair aqui a parte de reservas.
+
+17
+00:06:11.870 --> 00:06:32.380
+Então, simplesmente pelo fato de nós extrairmos um contexto mais simples, nós já também facilitamos a extração, provavelmente, dos outros contextos. Observe que agora reservas ficou mais simples quando eu tenho esta comunicação aqui ajustada, quando eu extraio a parte de catálogo. Certo, então?
+
+18
+00:06:32.950 --> 00:06:54.970
+É preciso identificar isso. Se você pegar um contexto muito difícil de ser extraído, você vai demorar muito tempo. Você vai ter uma série de problemas, já que o produto continua evoluindo. Então, enquanto você extrai, você precisa trazer as novas alterações, as novas features que estão sendo adicionadas. Você precisa fazer as duas coisas funcionarem ao mesmo tempo, o que é algo bem complicado.
+
+19
+00:06:54.970 --> 00:07:06.480
+Então, não é uma boa ideia começar por um contexto extremamente complexo. Pegue um mais simples e que traga pelo menos algum benefício visível para a sua equipe.
+

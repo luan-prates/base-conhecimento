@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.810 --> 00:00:25.650
+Nesta aula nós vamos falar sobre os Fetch Controllers e violação de camadas. São problemas muito comuns nos projetos. Que são esses controllers enormes que nós criamos com múltiplas linhas. E nós temos um dos casos que é o Order Controller. Esse que está aqui. Também temos outro no web.ts
+
+2
+00:00:25.650 --> 00:00:53.260
+esse eu coloquei de propósito com esse complete flow nós vamos falar também dele daqui a pouco então são casos de controllers enormes esse aqui tem 800 linhas fazendo arredondamento e esse aqui de 314 até esse aqui tem umas 200 linhas na verdade tem menos, é tem umas 200 linhas na verdade um pouco menos
+
+3
+00:00:54.230 --> 00:01:10.700
+mas nós vamos entender o problema que esse controle aqui é pior do que esse eles fazem a mesma coisa mas esse segundo é pior das consequências técnicas nós temos a dificuldade de entender e modificar os endpoints
+
+4
+00:01:11.780 --> 00:01:39.000
+Justamente porque os controllers são muito grandes, eles estão fazendo tudo, eles tem regras de negócio, tem regras de validação, fazem cálculos, fazem consultas no banco de dados diretamente, então fica difícil entender. Você pode ler um controller todo e daqui a pouco você não lembra o que ele está fazendo no início, porque a nossa cabeça não consegue guardar todo esse contexto. Então vai ficando difícil de modificar os endpoints.
+
+5
+00:01:43.120 --> 00:02:11.370
+Eu quero até mostrar esse controller logo, porque esse CompleteFlow, eu fiz algo que pode, talvez, pra você parecer que um profissional não faria isso, mas eu já peguei empresas que fazem isso. Já prestei consultoria e mentoria sobre esses problemas. Esse controller, a ideia dele é criar
+
+6
+00:02:13.700 --> 00:02:41.540
+também o pedido, mas ele trabalha com outras verificações. Mas como nós já temos essa função que faz tudo aqui do pedido, esse createOrder, que está ligado a um bar API barra, não lembro como que ele está registrado, é algo assim, bar API barra order. Então, ele está
+
+7
+00:02:41.680 --> 00:02:56.590
+fazendo um pegando os dados verificando se somente admins podem usar enquanto esse aqui usuários comuns ali que estão no site podem fazer a compra que somente para administradores
+
+8
+00:02:57.470 --> 00:03:23.920
+Então ele faz algumas consultas, ele vai lá e faz o mock da request, o mock da response e chama o controller. Eu tenho um controller chamando o outro. Isso pode talvez parecer impossível ou não pouco provável, mas é mais provável do que você pensa. Então eu tenho um acoplamento de um controller com o outro.
+
+9
+00:03:25.480 --> 00:03:44.200
+imagina para poder fazer o teste disso ou para poder fazer o controle da regra de negócio porque qualquer mudança que for feita no orderController vai afetar esse outro ele pode deixar de funcionar a qualquer momento
+
+10
+00:03:47.020 --> 00:04:12.310
+imagina pra poder fazer o teste disso, aqui eu já estou fazendo o mock, eu teria que fazer um outro mock do mock que já vai estar sendo feito então nós temos testes muito complexos com muitas responsabilidades quando as vezes não apenas se faz vista grossa, ah não vou mexer nisso não me dá até medo, pesadelo
+
+11
+00:04:12.410 --> 00:04:30.690
+Isso é o que se passa no dia a dia, de forma geral, quando você não tem um conhecimento apurado dos problemas e também não sabe como resolver. Mudanças em regras de negócio afetam o controller diretamente ou até outros controllers nesse caso.
+
+12
+00:04:31.310 --> 00:04:59.660
+bagunça geral agora imagine que esse complete flow ele precisa fazer algumas coisas no banco de dados antes do controller 2 como que eu garanto consistência do próprio controller porque aqui eu já estou criando o modo transação dentro deveria pelo menos para poder se eu faço várias carries
+
+13
+00:05:00.850 --> 00:05:21.380
+Então eu teria que fazer alguma coisa no meu SQLDB pra ver se alguém já abriu a transação pra não abrir no inferior. Então a gente acaba tendo que mudar esse objeto, que pode ter consequências nos outros lugares, justamente porque nós estamos fazendo essa violação de camadas.
+
+14
+00:05:23.020 --> 00:05:43.510
+Então nós temos um princípio lá do Solid, do Uncle Bob também, você vê esses princípios lá no livro da Clean Architecture A violação do princípio da responsabilidade única, o Single Responsibility Principle Porque a classe deve ter um motivo para a mudança ou a estrutura
+
+15
+00:05:44.920 --> 00:06:07.470
+Não significa que ela tem que fazer uma coisa só, mas se eu tiver que fazer uma mudança no envio de e-mail, tem aqui o e-mail, o service, eu vou ter que mudar o controller. Se eu tiver que fazer uma mudança no cupom, eu tenho que mudar o controller. O controller deveria ter responsabilidade. O motivo para a mudança dele é em relação a receber a solicitação e processar o negócio.
+
+16
+00:06:11.650 --> 00:06:36.310
+Cada um com a sua responsabilidade. Não temos uma definição, um limite entre camadas. Não temos camadas, na verdade. Deveríamos ter uma camada de visualização, o controller estaria aqui e a camada, isso aqui é o MVC. Não temos isso, nem isso.
+
+17
+00:06:39.750 --> 00:07:08.470
+Talvez você possa pensar que não, nunca vou fazer isso, mas você chega numa empresa que já está daquela forma que a gente está fazendo ali e você acaba se habituando àquilo, talvez até achando que é normal. Eu já vi isso acontecer várias vezes. São esses os problemas comuns do dia a dia que a gente passa. Temos total dificuldade de reutilizar
+
+18
+00:07:09.700 --> 00:07:27.340
+Regras de negócio, porque tudo está espalhado nos controllers, enfim, tudo é conectado. Testes são complexos, testes são frágeis. Você vai ter que fazer uma série de mocs, ou não faz mocs, ou não faz testes. Enfim. Então, falamos sobre os fetch controllers e violação de camadas.
+

@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.110 --> 00:00:02.030
+Agora eu vou usar um teste de carga aqui só
+
+2
+00:00:02.030 --> 00:00:04.430
+para a gente ver o nosso HPA sendo acionado,
+
+3
+00:00:04.450 --> 00:00:05.810
+ou seja, ele acontecendo,
+
+4
+00:00:06.030 --> 00:00:09.350
+aumentando os nossos pods de acordo que vai chegando mais requisições neles.
+
+5
+00:00:09.970 --> 00:00:11.470
+Uma das formas, como eu já disse,
+
+6
+00:00:11.550 --> 00:00:15.210
+é utilizando ferramentas, tem uma ferramenta chamada Vegeta,
+
+7
+00:00:15.390 --> 00:00:18.370
+ela é muito boa, e ela é uma ferramenta feita em Go,
+
+8
+00:00:18.470 --> 00:00:21.370
+você consegue fazer um teste de carga nela e é muito legal.
+
+9
+00:00:21.770 --> 00:00:23.490
+O K6 também é muito popular,
+
+10
+00:00:23.650 --> 00:00:25.670
+mas aqui eu vou usar de uma forma mais simples,
+
+11
+00:00:25.890 --> 00:00:28.950
+eu vou simplesmente subir um container do...
+
+12
+00:00:29.690 --> 00:00:34.960
+do Kubernetes com este comando aqui, vou subir esse container chamado
+
+13
+00:00:37.390 --> 00:00:42.750
+load generator com essa imagem e já vou estar dentro dele.
+
+14
+00:00:44.530 --> 00:00:45.570
+Vamos aguardar aqui.
+
+15
+00:00:48.940 --> 00:00:52.840
+Beleza? Eu estou dentro já desse nosso container, ou seja, desse pod.
+
+16
+00:00:53.400 --> 00:00:55.220
+Então você dá um comando e você delega esse pod aqui,
+
+17
+00:00:55.320 --> 00:00:57.640
+você vai ver que tem o nosso load generator e
+
+18
+00:00:57.640 --> 00:01:00.180
+eu vou utilizar esse carinha para fazer essas execuções.
+
+19
+00:01:01.080 --> 00:01:05.840
+Vou fazer aqui um while com um loop infinito, então você pode pegar isso aqui.
+
+20
+00:01:06.460 --> 00:01:08.800
+Vamos fazer um while com loop infinito para dentro do nosso service.
+
+21
+00:01:09.620 --> 00:01:12.000
+Por que eu estou fazendo para dentro do nosso service? Simulando a reação,
+
+22
+00:01:12.080 --> 00:01:13.600
+manda diretamente para dentro dele, por exemplo,
+
+23
+00:01:13.760 --> 00:01:17.000
+port forward, port forward pode cair. Então internamente,
+
+24
+00:01:17.020 --> 00:01:18.440
+como todos estão dentro da mesma rede,
+
+25
+00:01:18.560 --> 00:01:23.080
+eu consigo acessar o nosso pod do service e o
+
+26
+00:01:23.080 --> 00:01:25.400
+service vai distribuir a carga entre os nossos pods.
+
+27
+00:01:26.280 --> 00:01:28.940
+Então eu vou rodar isso aqui e vai ficar rodando isso aqui de forma infinita.
+
+28
+00:01:33.020 --> 00:01:35.640
+O que ele está indo, eu só fiz uma coisa errada. Deixa eu dar um ctrl c aqui.
+
+29
+00:01:36.200 --> 00:01:39.700
+Deixa eu colocar de novo o nosso comando. O que eu errei?
+
+30
+00:01:40.420 --> 00:01:44.360
+Eu estou mandando a requisição para a porta 3000. Aqui não é porta 3000.
+
+31
+00:01:45.180 --> 00:01:47.520
+Deixa eu colar aqui.
+
+32
+00:01:48.380 --> 00:01:50.600
+Aqui a porta, se eu olhar aqui o nosso service,
+
+33
+00:01:50.780 --> 00:01:54.180
+ele está expondo a porta 80 e manda para a porta 3000.
+
+34
+00:01:56.900 --> 00:01:59.420
+Ok, 80. Eu nem preciso passar, já que é 80.
+
+35
+00:01:59.620 --> 00:02:01.460
+Mas eu vou deixar aqui bem explícito, só para ficar claro.
+
+36
+00:02:02.410 --> 00:02:04.090
+Se eventualmente você rodou na outra porta.
+
+37
+00:02:04.810 --> 00:02:05.830
+Deixa eu dar um CTRL C aqui.
+
+38
+00:02:07.240 --> 00:02:08.580
+Olha lá, está mandando requisições.
+
+39
+00:02:09.260 --> 00:02:11.820
+Tá aqui nossos pods, se você quiser ver o HPA,
+
+40
+00:02:11.960 --> 00:02:16.000
+vou colocar o comando do lado aqui, ó. Up, até o getHPA.
+
+41
+00:02:18.060 --> 00:02:21.780
+Pode ver que aumentou um pouco aqui, na realidade tá bem pouco ainda,
+
+42
+00:02:21.960 --> 00:02:25.930
+a quantidade de recusões, por mais que ele esteja rodando aqui, ainda tá pouco,
+
+43
+00:02:26.030 --> 00:02:31.000
+porque é uma aplicação que ela não, por si só, ela não faz muita coisa,
+
+44
+00:02:31.080 --> 00:02:34.540
+ela só devolve o endpoint. Então, para atingir o nosso target, ele está bem difícil.
+
+45
+00:02:35.620 --> 00:02:37.600
+Deixa eu abrir aqui do lado, vou
+
+46
+00:02:40.250 --> 00:02:42.770
+usar o getHPA, veja que tem, ó, atingiu aqui, ó.
+
+47
+00:02:43.880 --> 00:02:48.600
+Veja que o nosso CPU já chegou. Então ele vai colocar mais réplicas.
+
+48
+00:02:48.600 --> 00:02:50.460
+Agora basta simplesmente aguardar que ele vai colocar mais.
+
+49
+00:02:52.390 --> 00:02:54.530
+Está criando mais pods aqui. Veja que está criando mais pods.
+
+50
+00:02:54.690 --> 00:02:57.670
+Vai criar até 10 pods para atender esse total de requisições aqui.
+
+51
+00:02:58.170 --> 00:03:03.090
+Por mais que ele simplesmente devolve um OK nas nossas rotas que estão batendo.
+
+52
+00:03:03.890 --> 00:03:05.290
+Estava utilizando muito recurso computacional.
+
+53
+00:03:05.350 --> 00:03:10.330
+Porque é muita requisição que estou mandando para lá. Estou em um loop infinito. Veja aqui. Veja aqui o nosso HPA.
+
+54
+00:03:11.550 --> 00:03:13.290
+E já atingiu aqui o nosso 10.
+
+55
+00:03:13.850 --> 00:03:16.490
+E olha que eu estou utilizando muito recurso computacional.
+
+56
+00:03:16.570 --> 00:03:19.050
+Ela está dando um trolling justamente no meu CPU,
+
+57
+00:03:19.210 --> 00:03:20.890
+porque eu estou utilizando muito. Muito mesmo.
+
+58
+00:03:21.590 --> 00:03:24.730
+Mas se eu tivesse colocado mais recursos aqui, ele atinge mais.
+
+59
+00:03:25.640 --> 00:03:27.560
+Então aqui eu posso dar um Ctrl+C para matar esse cara.
+
+60
+00:03:29.720 --> 00:03:33.060
+Aqui basta simplesmente aguardar. Daqui a pouco... Olha aí, já começou a diminuir.
+
+61
+00:03:33.120 --> 00:03:34.860
+Daqui a pouco vai voltar ao normal e ele
+
+62
+00:03:34.860 --> 00:03:36.880
+vai começar a remover a quantidade de réplicas.
+
+63
+00:03:37.200 --> 00:03:40.660
+Então ele vai passar aqui novamente para 3. Aos poucos ele vai matando um pod a pod.
+
+64
+00:03:41.180 --> 00:03:43.980
+Mas perceba aqui que os nossos pods estão rodando aqui.
+
+65
+00:03:44.550 --> 00:03:50.070
+Se você quiser ver o total de memória CPU, kubectl, top, pods.
+
+66
+00:03:50.590 --> 00:03:53.170
+E a gente vê que o total de memória CPU que está utilizando em cada um.
+
+67
+00:03:54.260 --> 00:03:56.160
+Beleza, então a gente conseguiu usar o nosso teste de carga
+
+68
+00:03:56.160 --> 00:03:57.940
+e viu que o nosso HPA realmente está funcionando.
+
+69
+00:03:57.980 --> 00:04:00.240
+Então conforme vai chegando mais requisições nele,
+
+70
+00:04:00.300 --> 00:04:04.080
+então se a gente mandar uma porrada de requisições para o nosso load balancer,
+
+71
+00:04:04.160 --> 00:04:06.340
+o load balancer distribui as requisições entre os nossos pods,
+
+72
+00:04:06.540 --> 00:04:10.080
+o uso de CPU subiu, e o que ele fez então nesse caso?
+
+73
+00:04:10.320 --> 00:04:13.520
+Curou mais pods para entender que a requisição no nosso limite era apenas 10 pods.
+
+74
+00:04:14.110 --> 00:04:17.210
+Logo ele não aguentou a porrada e provavelmente em
+
+75
+00:04:17.210 --> 00:04:19.030
+algum momento nosso sistema da VSCO está indisponível.
+
+76
+00:04:19.670 --> 00:04:21.850
+Então veja que ele já baixou bastante e daqui a pouco
+
+77
+00:04:21.850 --> 00:04:24.590
+ele começa a baixar aqui a quantidade de réplicas.
+
+78
+00:04:24.590 --> 00:04:25.930
+O que basta simplesmente é guardar.
+

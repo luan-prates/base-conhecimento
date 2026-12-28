@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.860 --> 00:00:27.000
+Nesta aula, nós vamos trabalhar com test containers em uma esteira de integração contínua. Uma vez que você tem todo um processo para gerar a nova release do software, você vai querer rodar também os seus testes com test containers nesse ambiente. Nós vamos ver isso com GitHub Actions, porque é a ferramenta mais popular, acessível, vai ficar no repositório, vai ser fácil,
+
+2
+00:00:27.080 --> 00:00:40.360
+de você fazer qualquer brincadeira, mas isso é compatível com qualquer outro ambiente. Seja Jenkins, um servidor berimato que você tenha, um GitLab CI, enfim.
+
+3
+00:00:42.100 --> 00:01:12.040
+Então, temos aqui a pasta .github-workflows em que definimos os workflows que vão rodar nesse repositório através de algum estímulo. Então, no YAML, logo aqui em cima, temos o nome do ci-test-containers e quando ele vai ser disparado, quando ocorrer um push ou uma pull request no branch main. E na parte de jobs, temos tudo que vai ser preparado. Se você não tem experiência com GitHub Actions,
+
+4
+00:01:12.560 --> 00:01:39.050
+Eu vou explicar, vou pincelar o que está acontecendo aqui. Nós temos várias actions que são códigos já pré-programados para instalar alguma coisa no ambiente que você está rodando. Então, podemos instalar Docker, Node.js, qualquer tipo de coisa. Essa action pode apontar para um repositório ou pode ficar no marketplace do próprio GitHub Actions.
+
+5
+00:01:40.610 --> 00:02:07.000
+Dentro desse job, que é o que nós podemos executar coisas, nós temos até um job para ver como vai funcionar a execução desses testes dentro de um container docker, mas ele está desativado no momento, nós temos as etapas. Então, sempre com esse uses apontamos qual é a action que vai ser executada. Então, essa primeira action vai fazer o checkout do código, vai disponibilizar o código nesse ambiente.
+
+6
+00:02:07.760 --> 00:02:31.720
+Próxima etapa, instalar o Node.js, que até mesmo tem a configuração de cache para poder acelerar tudo. Nós vamos rodar o exemplo 16 docker outside of docker, porque permite também que nós rodemos dentro de um container docker. Depois, a instalação do docker com o buildx, que é o build avançado dele. Então, essa action é provida pela própria docker.
+
+7
+00:02:32.900 --> 00:02:58.380
+tem várias inclusive a instalação das dependências aqui não tem nenhuma action envolvida apenas o acesso ao ambiente com o npm install tudo nós estamos rodando no ubuntu se eu não me engano aqui tem 8 gigas de memória e algumas unidades de cpu já uma máquina interessante para rodar isso aqui aí daqui para baixo a execução dos testes então nós temos
+
+8
+00:02:59.040 --> 00:03:26.450
+os testes que não usam Docker Compose e os testes que usam Docker Compose. Nesse ambiente de CI, nós podemos abstrair a execução do Ryuk. Não é necessário, a princípio, porque estamos prezando por reuso. Não teremos muitos containers. Então, não tem por que subir mais um container gastando mais recursos
+
+9
+00:03:27.850 --> 00:03:57.240
+apenas para não fazer nada. Você pode usar o Huck se você tem uma execução de testes que demora bastante, sobe muitos containers e pode fazer com que a máquina fique cheia. Você ocupe principalmente memória RAM. Ficar um tanto de containers rodando de forma desnecessária que durante o intervalo às vezes de 10 segundos você pode ter uma dezena de containers. Nós já conversamos disso lá no início do curso. Então, aqui nós desabilitamos.
+
+10
+00:03:57.240 --> 00:04:19.270
+Então o diretório de trabalho é justamente a pasta 16 e fazemos o comando de teste sem o docker compose e com o docker compose. Então nós temos esses dois comandos aqui que é apenas usar o vtest que nós usamos durante todo o curso. Então vamos fazer
+
+11
+00:04:24.750 --> 00:04:52.540
+o add desse arquivo e vou colocar apenas o short para não ter nada e vou subir para o repositório do curso. Ele já vai fazer a execução logo de cara, é a primeira execução que nós teremos. Então ele já fez o checkout do código, instalou o node, vai instalar o docker
+
+12
+00:04:56.470 --> 00:05:17.080
+Depois vai instalar as dependências, tudo isso é muito rápido. Também quando instalar as dependências também nós podemos fazer cache, enfim, aí já seriam outras discussões. Aqui também ele não vai demorar. Aqui também temos o package lock e está rodando dentro de um servidor. Na verdade é muito mais rápido que na minha máquina.
+
+13
+00:05:19.320 --> 00:05:40.700
+Ótimo, então agora ele vai executar utilizando o reuso sem o Docker Compose. Já iniciou aqui o post e vamos ver se teremos aquela mensagem ao container, já estava em execução. Pronto, passou os testes. E agora com o Docker Compose, que é um pouco diferente, ele vai ter que carregar o arquivo sobre o container.
+
+14
+00:05:42.190 --> 00:06:10.420
+mas também já passou. E tem o PostActions, que pode fazer limpezas, descartar qualquer coisa que seja necessária. Então, aqui nós temos a nossa histeira. Obviamente, isso aqui é apenas uma prévia. Os testes foram executados muito rapidamente, mas por estarmos utilizando o conceito de reuso, nós tendemos a trazer mais performance e menos isolamento.
+
+15
+00:06:12.180 --> 00:06:22.550
+Agora vamos ativar o ambiente com um container que está rodando os testes. Eu vou descomentar todo esse trecho.
+
+16
+00:06:23.990 --> 00:06:51.120
+Então, ele é semelhante com o de cima, exceto pela parte agora que envolve o Docker. Então, fazemos o checkout do código e instalamos também. Isso aqui é outro ambiente, tá? Não é um... Nós rodamos esses... Cada job é rodado de forma paralela. Na verdade, dá pra poder fazer uma dependência de um pro outro, mas não tem isso aqui configurado. Aí aqui tem a primeira configuração que precisa ser feita.
+
+17
+00:06:52.340 --> 00:07:21.900
+que é justamente aquelas credenciais do config.json para o Docker poder fazer pools das imagens que são privadas. Se eu não tiver imagens privadas, isso aqui não é necessário. Nós já conversamos isso lá com o docker doop, mas aqui nós estamos criando a configuração completa que seria relevante para esse tipo de execução. Então, na parte de secrets do repositório... Vamos voltar.
+
+18
+00:07:23.250 --> 00:07:42.070
+Vou em Settings, Secrets and Variables, Actions, e aqui no meu repositório Secret, vamos colocar aquele mesmo nome de Docker, config.json, e você vai colocar o seu config.json
+
+19
+00:07:43.440 --> 00:08:00.750
+que vai ter a parte de alphas lá com as suas credenciais. Eu vou colocar a minha e você não pode ver na verdade. Portanto, temos o docker-config.json já configurado, voltando para a nossa configuração. Então, o que nós estamos fazendo aqui?
+
+20
+00:08:02.290 --> 00:08:30.840
+estamos acessando a pasta do usuário desse ambiente, criando a pasta .docker, pegando o conteúdo do secret, que fica protegido, e criando o config.read, exatamente porque no compose.yaml estamos copiando da pasta do usuário para dentro do diretório do usuário, do container, com o nome correto, que é config.json. Na verdade, isso aqui poderia ser qualquer nome,
+
+21
+00:08:32.640 --> 00:08:59.980
+que quiséssemos aí essa próxima etapa é importante porque ela captura qual é o id do usuário e o id do grupo do docker porque uma vez que nós já temos o docker instalado nós conseguimos através de comandos comuns do linux fazer essa captura então colocamos nestas variáveis
+
+22
+00:09:02.090 --> 00:09:28.550
+para usá-las na próxima etapa, porque uma etapa do GitHub Action tem um ID, ela pode ser usada. Então, vê aqui o UserId e o DockerGroupId, que são as informações que estão sendo produzidas, nós podemos pegar pela side. Então, isso aqui é uma programação que está sendo feita no YAML. Então, esses dois valores vão para variáveis de ambiente,
+
+23
+00:09:29.880 --> 00:09:51.600
+que vão ser passadas para o contexto da execução do dockerfile. Nós colocamos aqui como argumentos e aqui nós estamos passando como variável de ambiente, eles vão acabar atingindo aqueles valores. Exatamente para deixar isso dinâmico, a ideia é que nós possamos rodar
+
+24
+00:09:53.140 --> 00:10:21.640
+esses testes, esse projeto, em qualquer lugar. Então, é exatamente por isso que nós temos essas duas variáveis. Porque, por padrão, é 999 o grupo do ID do Docker e o 1000 para o ID do usuário. Mas pode ser alterado a qualquer momento. Ok. Subiu o container de teste. Fazemos o npm install nele, porque não terá nenhuma dependência. Isso é importante. Então, o exec-t
+
+25
+00:10:22.280 --> 00:10:44.300
+E depois fazemos as duas execuções, apenas fazendo um exec-t, desabilitando também o view, que nos serve esse testes, que está aqui exatamente esse mesmo nome que nós já tínhamos usado anteriormente. Então, sem o docker-compose e com o docker-compose.
+
+26
+00:10:45.580 --> 00:11:10.070
+Então mais uma vez, vamos fazer um add e um short depois um git push orange main Agora ele vai rodar os dois jobs Nós teremos as duas execuções de forma paralela Então vamos prestar atenção apenas na do doc
+
+27
+00:11:14.440 --> 00:11:42.890
+Aqui ele já está na etapa de subir o container de teste. Olha só, temos o userid é 1001. Então, diferente do da minha máquina, se não tivéssemos feito isso, ia dar zika na hora de fazer o npm install. E o id do grupo do docker é totalmente diferente, é o 118. Então, aqui ele já subiu o container, que já terminou essa etapa.
+
+28
+00:11:43.010 --> 00:11:56.360
+Está fazendo já a execução sem o docker compose. Deu certo. Ele já está fazendo também a próxima execução. Deu certo.
+
+29
+00:11:59.410 --> 00:12:21.150
+Então você decide a forma que você vai utilizar. Com o SendDoc, nós podemos trabalhar tranquilamente, deixando tudo dinâmico, rodando em qualquer ambiente. E para finalizar este exemplo de integração contínua, nós podemos integrar o nosso ambiente com o GitHub Action, ou o que você está rodando a sua esteira, com o teste containers Cloud.
+
+30
+00:12:21.520 --> 00:12:46.830
+Na parte de Account, em Service Accounts, podemos criar uma nova Service Account. Eu já criei esta que está presente. E aí você dá um nome para ela e copia um token. Eu não estou mostrando isso aqui apenas para preservar o meu token. No momento que você tiver acesso a esse token, coloque-o numa
+
+31
+00:12:48.110 --> 00:12:53.020
+Secret do GitHub Action, como ele já está presente aqui, eu já coloquei essa informação.
+
+32
+00:12:53.330 --> 00:13:20.700
+No GitHub Actions, nós temos que ativar a action que vai já prover esse ambiente de teste containers Cloud, para que um contexto do Docker seja habilitado e possamos fazer a integração dos testes rodando nesse ambiente do Cloud. Então, a Atomic Jar já tem uma action para isso. Passa-se apenas o token que foi gerado lá no painel anteriormente. É somente isso.
+
+33
+00:13:22.170 --> 00:13:47.430
+Tem uma action que pode ser adicionada no final apenas para poder fazer uma limpeza das sessões ativas apenas para poder otimizar o ambiente porque nós podemos ter várias sessões ativas então isso aqui acaba aliviando o ambiente que está sendo compartilhado Mas
+
+34
+00:13:49.100 --> 00:14:16.960
+Como nós acrescentamos isso aqui em um container que vai rodar os testes, tem um detalhe. Apesar de estarmos com o extra-hosts, poderíamos ter o teste containers.properties com as duas informações, na verdade vamos pegar aqui as duas informações, poderíamos ter
+
+35
+00:14:18.700 --> 00:14:47.270
+Ao invés do 127.0.0.1, o host docker interno. Quando essa action executa, ela vai fazer a criação desse arquivo. Então nós temos que copiá-lo para dentro do container. É a mesma coisa. Para que ele reconhecesse o agente do TestContainer que está rodando fora, então teríamos que ter esse endereço. Entretanto, aqui no GitHub Actions,
+
+36
+00:14:49.410 --> 00:15:14.770
+ele vai criar com esse endereço e ele não vai conseguir fazer esse acesso ele vai dar um connection refused negando o acesso por conta das interfaces de rede na verdade isso pode até acontecer falando do testContainerLocal que você está fazendo com
+
+37
+00:15:14.990 --> 00:15:44.530
+A execução dentro de um container pode acontecer também dependendo de algum bug da sua network ou alguma questão do dock. Então, uma alternativa é utilizarmos o network mode host, porque aí esse container vai rodar na mesma interface da máquina do GitHub Action, então nós não teremos que fazer nenhuma mudança, ele vai estar com 727001, o container vai reconhecer esse ambiente.
+
+38
+00:15:44.860 --> 00:16:11.410
+Nós temos que lembrar que o extra-hosts não funciona quando o networkMode é host. Então, apesar dele estar presente aqui não vai causar um erro, mas ele não seria necessário nesse caso. Então, o que nós poderíamos fazer para um docker-compose-bci? Poderíamos criar um novo, ou poderíamos
+
+39
+00:16:13.210 --> 00:16:37.380
+usar esse aqui como referência e nesse novo compose.ci.yaml podemos fazer um include desse docker compose, redeclarando o teste... na verdade, os services testes com o network mode. Nós podemos fazer isso também.
+
+40
+00:16:41.410 --> 00:17:06.570
+que nós reaproveitamos, eu vou deixar até essa referência que nós adicionamos aqui. Então, só precisamos fazer essa configuração, não tem nenhuma alteração em relação ao que nós precisamos fazer. Vamos fazer aqui um git add com um char e um git push orange-main.
+
+41
+00:17:11.990 --> 00:17:30.820
+vou puxar pra cá e vamos analisar. Para uma instalação convencional sem dock não é necessário fazer nenhum tipo de configuração como essa basta você colocar a action, então ele vai criar
+
+42
+00:17:30.940 --> 00:17:45.570
+Na verdade, ele até coloca esse cloud.properties, mas não é criado. Ele cria aqui na pasta do usuário, testcontainer.properties, vai iniciar o nosso container. Vamos aguardar no momento que ele vai fazer a execução dos testes.
+
+43
+00:17:49.200 --> 00:18:18.220
+Eu acrescentei também, se eu não me engano, uma variável de debug pra que nós vejamos que ele está usando esse cloud. Eu fiz essa adição também. Então, ele vai mostrar logs quanto a essa execução. Então, ele já está rodando aqui os testes, mas agora com muitos logs. Vamos subir. Aqui então, ele inicia o teste containers host strategy.
+
+44
+00:18:20.570 --> 00:18:50.180
+Então significa que deu certo, mas aqui em cima que nós vemos de fato. Ele encontrou o arquivo, ele vai tentar fazer a chamada, é justamente aqui que aconteceria o erro, mesmo com o host docker interno, por conta das interfaces não iria dar certo. Não temos nenhuma opção para rodar, para passar aqui para essa action que eu quero rodar no host docker interno.
+
+45
+00:18:52.650 --> 00:19:18.230
+ele fixa sempre com esse localhost. Então, resolvido a questão, os testes passaram, enfim, assim seria a forma de utilizar. Aí fica implícito para a fórmula sem rodar os containers dentro, ou melhor, rodar os testes dentro de um container. E assim, nós podemos aproveitar o cloud ou fazer a execução local, mas aproveitando tudo que nós já aprendemos aqui no curso sobre testes containers.
+
+46
+00:19:18.520 --> 00:19:45.060
+Eu fiz algumas execuções para mostrar como ficaria o painel do Test Containers Cloud. Então, ele separa as execuções advindas do desktop e as que estamos fazendo ali no CI. Então, aqui ele está mostrando outras informações totalmente diferentes em relação ao que nós tínhamos visto antes. O Workflow está mostrando esse CI Test Containers, que é justamente o nome
+
+47
+00:19:45.820 --> 00:20:12.180
+que está lá no YAML que nós criamos no GitHub Actions, traz aqui também o nome do repositório. Eu acrescentei um outro exemplo, criando esse CI separado, como eu tinha falado antes, eu vou até fazer uma correção que eu tinha falado que é possível fazer com o include, mas o include não pode ter nomes de services iguais, na verdade é o extends, porque o include você faz
+
+48
+00:20:12.920 --> 00:20:40.880
+no topo do arquivo e aí não pode ter serviços com o mesmo nome. Já o extends declara-se dentro do próprio serviço e aponta para o arquivo e você fala qual é o serviço que você está estendendo. Então dessa forma aqui nós podemos fazer... na verdade eu tinha testado com a nossa pasta do UDUD
+
+49
+00:20:41.070 --> 00:21:03.180
+Vou fazer um SHORE com um PUSH. Então vamos ver mais uma vez. Eu tinha justamente testado com esse INCLUDE para acrescentar o exemplo no repositório e tinha me recordado desse detalhe. Essa também é outra forma de
+
+50
+00:21:03.870 --> 00:21:26.180
+fazer, mas poderíamos ter dois arquivos separados, um de testes e outro para CI. Às vezes no CI você tem outras necessidades também, então não tem problema. Mas hoje nós conseguimos ter um reaproveitamento muito maior em relação aos Docker Composes em comparação com alguns anos atrás.
+
+51
+00:21:27.090 --> 00:21:45.190
+Então aqui ele já está subindo o container de teste, nós vamos averiguar com aquela variável de debug se de fato ele está utilizando o teste containers-cloud. Então ele identificou a ferramenta e conseguiu fazer a configuração, isso significa que
+
+52
+00:21:46.780 --> 00:22:13.290
+nós estamos usando o NetworkModePost. Acho que aqui em cima podemos ter mais informações sobre isso. Não, aquilo não vai mostrar. Poderíamos fazer um doc.compose.config, então ele vai terminar esses testes aqui, provavelmente com tudo de sucesso. Já terminou. Então, ele vai registrar também esse ambiente.
+
+53
+00:22:16.820 --> 00:22:38.640
+Então nós vamos tendo uma listinha do que vai acontecendo e aqui nós temos toda essa gerência. Então assim que devemos trabalhar, se nós quisermos, com GitHub Actions fica estas variações para que você possa brincar. Então agora não tem que ficar fazendo nenhum tipo
+
+54
+00:22:38.640 --> 00:23:02.530
+de comentário ou qualquer coisa, os dois arquivos estão separados, até mesmo porque na aula lá do docker, outside of docker, nós utilizamos ele como está assim, exceto aqui que precisa ser descomentado. Se você está utilizando o teste containers desktop, na verdade,
+
+55
+00:23:03.850 --> 00:23:30.970
+Aqui, eu vou deixar essa linha dessa forma, mas com comentário, porque se você fizer a execução sem ter o docker desktop, ele vai acabar usando outras estratégias. Se você não tiver esse arquivo de fato montado, ele vai acabar criando uma pasta dentro do container e o testcontainers não vai dar erro, ele vai usar as próximas estratégias. Então, definido aqui a parte do CI.
+

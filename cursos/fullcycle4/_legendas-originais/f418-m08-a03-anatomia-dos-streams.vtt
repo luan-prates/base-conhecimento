@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.480
+Nesta aula nós vamos conhecer a anatomia desses streams.
+
+2
+00:00:04.660 --> 00:00:08.280
+Então nós vamos simular, ver aqui na teoria,
+
+3
+00:00:08.480 --> 00:00:13.680
+como que é o funcionamento deles da publicação e do consumo das mensagens.
+
+4
+00:00:14.420 --> 00:00:19.040
+Logo de cara nós já temos uma diferença em relação ao protocolo utilizado.
+
+5
+00:00:19.740 --> 00:00:22.760
+O ReptMQ utiliza por padrão o protocolo AMQP.
+
+6
+00:00:23.380 --> 00:00:29.160
+Esse protocolo continua compatível, disponível para esse modelo de streams.
+
+7
+00:00:29.320 --> 00:00:32.900
+Então, você pode pegar, aliás, bibliotecas convencionais
+
+8
+00:00:32.900 --> 00:00:38.440
+e fazer a conexão e realizar o seu consumo.
+
+9
+00:00:38.600 --> 00:00:43.420
+Porém, nós não teremos todos os benefícios desse modelo.
+
+10
+00:00:43.420 --> 00:00:48.500
+Então, tem o Stream Protocol que é recomendado de ser utilizado.
+
+11
+00:00:49.300 --> 00:00:54.080
+Então, isso aqui já é um alerta, porque muitas vezes você pode encontrar
+
+12
+00:00:54.080 --> 00:01:00.420
+vídeos e exemplos usando a MQP com streams, e é o que não é recomendado.
+
+13
+00:01:01.420 --> 00:01:12.000
+Porque você não vai ganhar os benefícios de alta performance e de um modelo totalmente diferente, até mais simplificado no sentido de toda a comunicação que está acontecendo.
+
+14
+00:01:13.160 --> 00:01:18.620
+Então cuidado na hora de você pegar sua biblioteca, verifique ali se você está trabalhando com esse modelo.
+
+15
+00:01:18.620 --> 00:01:21.200
+Mas vamos simular aqui o cenário então.
+
+16
+00:01:28.860 --> 00:01:41.340
+aqui o cenário então. O producer quer fazer uma publicação, então eu tenho um cluster WebChemQ com três nós. Quando é gerado o stream, nós vamos ter um líder e réplicas. E não é obrigatório que você
+
+17
+00:01:41.340 --> 00:01:50.100
+tenha esse cluster com esses nós, nós já falamos isso lá para as filas coro e nós vamos aproveitar muito dos fundamentos das filas coro
+
+18
+00:01:50.100 --> 00:01:54.100
+para os strings porque muitas coisas são idênticas
+
+19
+00:01:54.100 --> 00:01:59.620
+então esse modelo de líder e réplica é a mesma coisa
+
+20
+00:01:59.620 --> 00:02:07.620
+então teria um nó que vai ter o líder do string, vamos pelo string full, o líder está aqui no nó 1.
+
+21
+00:02:08.020 --> 00:02:15.900
+Então nos outros dois nós eu tenho aqui esse como a réplica 1 e o outro como a réplica 2.
+
+22
+00:02:15.900 --> 00:02:22.020
+Da mesma forma eu tenho outro nó que tem um líder e aí nos outros dois nós são as réplicas.
+
+23
+00:02:27.000 --> 00:02:29.500
+os dois nós são as réplicas. Dessa forma, nós fazemos o balanceamento entre os nós
+
+24
+00:02:35.800 --> 00:02:42.100
+para diluir justamente a carga. A mesma coisa que nós vimos com as filas core. Então, de preferência, quando se realizar essa publicação, se publique no leader. Então, vamos supor
+
+25
+00:02:42.100 --> 00:02:46.600
+que eu queira publicar nesse stream-through, se publique aqui,
+
+26
+00:02:46.600 --> 00:02:52.960
+porque aí eu ganho mais performance. Porque se eu publicar nas réplicas, não tem problema nenhum,
+
+27
+00:02:52.960 --> 00:02:58.720
+mas ela vai despachar para o nó 1, que também é bem rápido, mas dependendo da forma que o seu cluster está
+
+28
+00:02:58.720 --> 00:03:07.760
+configurado, nós podemos ter um pouco mais de atraso. Então, quando essa operação é publicada ali no nó,
+
+29
+00:03:08.660 --> 00:03:13.000
+ela só vai fazer parte do estado geral do ReptMQ
+
+30
+00:03:13.000 --> 00:03:19.860
+quando o quórum confirmar essa operação.
+
+31
+00:03:20.800 --> 00:03:23.060
+Então, quando nós estamos falando do quórum aqui agora,
+
+32
+00:03:23.060 --> 00:03:28.380
+é em relação ao algoritmo de Rep REFT que nós já falamos sobre ele.
+
+33
+00:03:28.720 --> 00:03:47.180
+Então é o mesmo sistema num nó, ou melhor, num cluster com três nós, se dois nós confirmarem, então aquela operação está valendo. E no caso, estamos falando isso tanto para a produção quanto para o consumo também.
+
+34
+00:03:47.560 --> 00:03:50.200
+Então, isso não muda.
+
+35
+00:03:50.960 --> 00:04:00.200
+Também, o nó acaba devolvendo uma confirmação para esse producer.
+
+36
+00:04:00.700 --> 00:04:04.380
+Mas aqui a gente não tem aquela situação de canal de confirmação.
+
+37
+00:04:04.380 --> 00:04:12.380
+Ele só faz a devolução mesmo via protocolo TCP, então acaba sendo mais simples.
+
+38
+00:04:13.840 --> 00:04:26.200
+Quando ele garante que a mensagem foi armazenada, então ele vai lá e devolve a resposta, aí você tem os callbacks nas bibliotecas para tomar alguma providência, aquela situação de timeout
+
+39
+00:04:26.200 --> 00:04:28.160
+são aqueles mesmos fundamentos
+
+40
+00:04:28.160 --> 00:04:30.340
+que nós já aprendemos antes
+
+41
+00:04:30.340 --> 00:04:32.000
+mas e quando se
+
+42
+00:04:32.000 --> 00:04:33.740
+consome? Quando se consome
+
+43
+00:04:33.740 --> 00:04:36.100
+também é o
+
+44
+00:04:36.100 --> 00:04:37.860
+que a gente já viu com as filas core
+
+45
+00:04:37.860 --> 00:04:40.120
+eu posso plugar em qualquer
+
+46
+00:04:40.120 --> 00:04:41.420
+um dos nós
+
+47
+00:04:41.420 --> 00:04:43.960
+e fazer questão de ter um
+
+48
+00:04:43.960 --> 00:04:48.200
+balanceamento e há várias formas de fazer isso, mas posso plugar em qualquer um dos nós e fazer questão de ter um balanceamento, e há várias formas de fazer isso, mas posso
+
+49
+00:04:48.200 --> 00:04:53.320
+plugar em qualquer um dos nós para poder fazer o consumo porque esse estado do stream
+
+50
+00:04:53.320 --> 00:04:56.520
+é replicado entre essas réplicas.
+
+51
+00:04:56.520 --> 00:05:10.020
+Mas num cenário convencional, lá das filas quórum e clássicas, enquanto eu tenho que receber a mensagem.
+
+52
+00:05:10.160 --> 00:05:16.140
+E até eu coloquei a seta até no modo correto, porque no cenário tradicional,
+
+53
+00:05:17.380 --> 00:05:20.680
+quem que envia a mensagem, na verdade, é o ReptMQ.
+
+54
+00:05:20.680 --> 00:05:28.620
+Então, nós temos aquele modelo pushing, que é o broker sendo o maestro.
+
+55
+00:05:29.220 --> 00:05:31.560
+Ele que vai controlar o ritmo dos consumidores.
+
+56
+00:05:32.100 --> 00:05:36.720
+À medida que ele vai recebendo o acknowledgement, ele vai enviando essas mensagens.
+
+57
+00:05:37.980 --> 00:05:39.760
+Mas aqui o modelo é diferente.
+
+58
+00:05:40.600 --> 00:05:46.780
+Não é o consumidor que recebe, é ele que requisita.
+
+59
+00:05:48.240 --> 00:05:54.240
+Então nós chamamos isso de modelo pool, porque é ele que vai ficar fazendo aqui,
+
+60
+00:05:55.240 --> 00:06:09.720
+muitas vezes, aquele modelo long pooling, de você ficar fazendo as chamadas lá para o servidor, a gente implementa isso muito em sistemas web,
+
+61
+00:06:09.720 --> 00:06:14.220
+você fica fazendo ali chamadas de tempos em tempos para poder consultar informações, por exemplo,
+
+62
+00:06:14.220 --> 00:06:20.500
+se você não está usando o WebSocket da vida, então ele que faz essa chamada, o ReptMQ vai lá e devolve
+
+63
+00:06:38.880 --> 00:06:41.500
+envolve aqui não uma mensagem, mas ele vai devolver chunks. O chunk vai ser um bloco de mensagens.
+
+64
+00:06:45.000 --> 00:06:45.680
+Nesse bloco eu posso ter milhares de mensagens.
+
+65
+00:06:53.200 --> 00:06:57.760
+Então o consumidor já fica com um buffer de mensagens como nós já vimos nos modelos tradicionais para que ele faça o processamento. E como que fica a confirmação que ele leu?
+
+66
+00:06:58.420 --> 00:07:00.420
+Primeiro, ele não é obrigado a confirmar.
+
+67
+00:07:01.800 --> 00:07:05.000
+Ele pode ler todo o stream e não confirmar nada.
+
+68
+00:07:05.000 --> 00:07:09.000
+Não tem nenhuma obrigação dessa.
+
+69
+00:07:09.000 --> 00:07:14.000
+Mas ele pode querer fazer esse controle de onde ele leu,
+
+70
+00:07:14.000 --> 00:07:18.000
+porque ele pode falhar e aí ele quer voltar de onde ele está.
+
+71
+00:07:18.000 --> 00:07:33.980
+Então nós temos o conceito de offset, que eu já falei na aula anterior, que vai ser o índice da mensagem.
+
+72
+00:07:35.160 --> 00:07:45.500
+Através dele, o consumidor pode guardar ele mesmo onde ele está, ou o RabbitMQ também, mas é uma informação muito simples de ser armazenada.
+
+73
+00:07:46.160 --> 00:07:49.620
+Não é necessário na hora que ele faz ali, ele pode armazenar a informação,
+
+74
+00:07:49.620 --> 00:07:59.600
+ele pode fazer uma chamada aqui para o nó, falando assim, olha, guarda aí para mim o offset.
+
+75
+00:08:02.980 --> 00:08:04.140
+Guarda o offset.
+
+76
+00:08:05.300 --> 00:08:10.300
+Isso é armazenado de forma muito simples, depois nós vamos ver mais sobre isso.
+
+77
+00:08:10.760 --> 00:08:19.020
+Então não é aquela situação de remover a mensagem da fila que vai envolver armazenar no disco,
+
+78
+00:08:19.020 --> 00:08:28.400
+fazer essa exclusão mesmo ali no disco e replicar isso, replicando essa exclusão para todos nós.
+
+79
+00:08:29.400 --> 00:08:35.600
+Então é muito mais simples. Cada mensagem vai ter o seu índice e você guarda onde você está se você quiser.
+
+80
+00:08:37.800 --> 00:08:51.000
+Então esse aqui é o nosso modelo. Nós vemos aqui que há muito do que tem nas filas quorum, como o conceito do quorum, o algoritmo de draft, para poder fazer essa replicação.
+
+81
+00:08:51.480 --> 00:08:58.120
+Mas, de uma forma geral, a produção e o consumo é muito mais simples.
+
+82
+00:08:58.960 --> 00:09:06.500
+E é justamente essa simplicidade, depois nós vamos ver mais sobre o armazenamento interno,
+
+83
+00:09:07.020 --> 00:09:09.100
+é que garante esse throughput.
+
+84
+00:09:09.320 --> 00:09:12.460
+Não tem segredo, não tem mágica que é inventar um novo modelo.
+
+85
+00:09:12.560 --> 00:09:16.100
+Não, tudo é usando os fundamentos de computação.
+
+86
+00:09:16.280 --> 00:09:22.060
+Então, aqui nós abdicamos de certas coisas para ter esse throughput maior,
+
+87
+00:09:22.060 --> 00:09:27.360
+mas depois nós vamos ver também que se tem limitações em relação a esse modelo.
+
+88
+00:09:27.960 --> 00:09:32.460
+Mas vamos seguindo para que a gente avance na nossa mini saga aqui de streams.
+

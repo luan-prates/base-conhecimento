@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.860
+Vamos falar um pouco sobre a autenticação na web.
+
+2
+00:00:03.020 --> 00:00:08.100
+A web é um ambiente hostil onde qualquer um pode acessar qualquer recurso.
+
+3
+00:00:08.620 --> 00:00:14.140
+Então, precisamos de mecanismos de autenticação para garantir a segurança dos nossos sistemas.
+
+4
+00:00:15.040 --> 00:00:21.140
+Para que possamos entender os termos, quando estamos falando de informações de autenticação,
+
+5
+00:00:21.880 --> 00:00:28.000
+estamos falando de informações que o usuário precisa fornecer para se identificar, como e-mail,
+
+6
+00:00:28.300 --> 00:00:31.920
+senha, biometria, certificados que ele tem, etc.
+
+7
+00:00:32.760 --> 00:00:35.880
+Todas essas informações são compatíveis com a web.
+
+8
+00:00:36.640 --> 00:00:40.180
+Mas a questão é como manter o usuário autenticado,
+
+9
+00:00:40.780 --> 00:00:44.040
+porque, em sua essência, o protocolo HTTP é
+
+10
+00:00:44.040 --> 00:00:48.680
+stateless, ou seja, ele não mantém estado entre as requisições.
+
+11
+00:00:48.900 --> 00:00:52.820
+Então, como manter o usuário autenticado?
+
+12
+00:00:53.140 --> 00:00:59.140
+Temos várias formas de manter o usuário autenticado, como Basic Authentication,
+
+13
+00:00:59.760 --> 00:01:08.000
+é um método de autenticação simples em que o usuário informa o seu e-mail e senha. Ao clicar no botão de login,
+
+14
+00:01:08.600 --> 00:01:12.440
+o navegador codifica o e-mail e a senha em Base64
+
+15
+00:01:12.440 --> 00:01:16.480
+e envia com um header, como esse que está aqui na tela,
+
+16
+00:01:16.940 --> 00:01:20.300
+com o header authorization basic, mais as duas
+
+17
+00:01:20.300 --> 00:01:24.280
+informações codificadas com Base64. Obviamente, isso pode
+
+18
+00:01:24.280 --> 00:01:28.500
+ser decodificado a qualquer momento. Após o servidor
+
+19
+00:01:28.500 --> 00:01:32.540
+validar as credenciais, as próximas requisições
+
+20
+00:01:32.540 --> 00:01:35.220
+continuam enviando este mesmo header.
+
+21
+00:01:36.740 --> 00:01:40.240
+É isso mesmo. O e-mail e a senha são enviados em
+
+22
+00:01:40.240 --> 00:01:44.680
+todas as requisições. A senha está totalmente exposta
+
+23
+00:01:44.680 --> 00:01:48.980
+e sempre o servidor precisa validar as credenciais.
+
+24
+00:01:49.540 --> 00:01:56.960
+Para se ter um pouco mais de segurança, é necessário usar HTTPS para criptografar a comunicação.
+
+25
+00:01:57.820 --> 00:02:06.260
+Normalmente, todos os browsers têm suporte ao Basic Authentication. Até mesmo a tela de login é exibida pelo próprio browser.
+
+26
+00:02:07.380 --> 00:02:13.420
+É usado ainda por sistemas mais antigos e interfaces web de roteadores mais antigos também.
+
+27
+00:02:13.680 --> 00:02:18.440
+Depois surgiu o Digest Authentication, que é o mesmo princípio do Basic,
+
+28
+00:02:18.840 --> 00:02:23.520
+mas a informação enviada no Header Authorization é criptografada.
+
+29
+00:02:23.520 --> 00:02:28.220
+Quando um usuário acessa o endereço, o servidor responde
+
+30
+00:02:28.220 --> 00:02:32.520
+exatamente dessa forma, com o status code 401,
+
+31
+00:02:32.720 --> 00:02:36.200
+que você não está autenticado, mas ele devolve esse
+
+32
+00:02:36.200 --> 00:02:40.580
+www.authenticate, passando informações para o browser
+
+33
+00:02:40.580 --> 00:02:43.700
+de como que ele irá criptografar
+
+34
+00:02:43.700 --> 00:02:47.740
+o próximo envio com as credenciais do usuário.
+
+35
+00:02:48.000 --> 00:02:51.860
+O browser ou cliente imposta dessa informação usa para criar
+
+36
+00:02:51.860 --> 00:02:56.060
+um hash e enviar no header, mas dessa vez
+
+37
+00:02:56.060 --> 00:03:00.120
+criptografado. O servidor então valida o hash
+
+38
+00:03:00.120 --> 00:03:03.920
+e se estiver certo, o usuário é autenticado. Então ele tem que
+
+39
+00:03:03.920 --> 00:03:05.620
+enviar também essas informações
+
+40
+00:03:05.620 --> 00:03:10.460
+sempre em todas as requisições, como no Basic Authentication.
+
+41
+00:03:11.480 --> 00:03:15.740
+O Digest é mais seguro que o Basic, pois ele não expõe a senha,
+
+42
+00:03:15.840 --> 00:03:19.780
+mas ainda assim é vulnerável a ataques como Man in the Mirror,
+
+43
+00:03:19.780 --> 00:03:24.120
+em que o atacante pode interceptar a requisição e resposta
+
+44
+00:03:24.120 --> 00:03:31.680
+e enganar o cliente a usar Basic Authentication ou um padrão diferente de hash fraco.
+
+45
+00:03:32.220 --> 00:03:37.000
+Sessão e cookie está no topo entre os métodos de autenticação mais utilizados.
+
+46
+00:03:37.680 --> 00:03:46.980
+Quando o usuário envia suas credenciais, o servidor gera um cookie que irá para o browser e guarda o ID do cookie na memória ou em outro lugar.
+
+47
+00:03:47.460 --> 00:03:54.680
+Toda vez que o usuário acessar o site ou o sistema, o cookie é enviado no header cookie
+
+48
+00:03:54.680 --> 00:04:00.100
+e o servidor valida o cookie com o ID da sessão que ele tem guardado.
+
+49
+00:04:00.820 --> 00:04:05.700
+Se o cookie e suas informações forem inválidas, o usuário está autenticado.
+
+50
+00:04:06.140 --> 00:04:15.540
+Esse método impõe sempre o conceito de stateful, ou seja, o servidor precisa guardar o estado da autenticação do usuário,
+
+51
+00:04:16.180 --> 00:04:26.040
+o que pode ser um problema para a escalabilidade, porque se necessitarmos de mais servidores para aplicação, não poderemos guardar a sessão na memória.
+
+52
+00:04:26.920 --> 00:04:30.500
+Ela não será acessível por todos os servidores ou instâncias.
+
+53
+00:04:31.300 --> 00:04:35.500
+Para resolver isso, podemos guardar a sessão em um banco de dados.
+
+54
+00:04:35.500 --> 00:04:39.600
+Mas isso pode ser um gargalo para a aplicação.
+
+55
+00:04:40.400 --> 00:04:49.720
+Esse método também expõe o usuário a ataques de CSRF, em que o atacante pode enviar um link malicioso para o usuário
+
+56
+00:04:49.720 --> 00:04:56.800
+e se ele clicar, o atacante pode fazer requisições para esse servidor em nome do usuário.
+
+57
+00:04:56.800 --> 00:05:05.880
+É um método muito utilizado, mas muito ligado a browsers, porque cookie é um conceito de browsers.
+
+58
+00:05:06.620 --> 00:05:11.220
+Já na autenticação por tokens, é o método mais flexível da web,
+
+59
+00:05:11.720 --> 00:05:14.960
+porque qualquer tipo de cliente pode utilizar,
+
+60
+00:05:15.200 --> 00:05:19.520
+seja ele um browser, um desktop ou qualquer outro dispositivo.
+
+61
+00:05:19.740 --> 00:05:26.700
+Quando o usuário envia suas credenciais, o servidor gera um token e envia para o cliente.
+
+62
+00:05:26.700 --> 00:05:33.240
+O token é armazenado no cliente e é enviado em todas as requisições no header,
+
+63
+00:05:33.600 --> 00:05:38.720
+ou em situações específicas até no corpo da requisição ou na própria URL.
+
+64
+00:05:39.200 --> 00:05:44.500
+O servidor valida o token e, se estiver correto, o usuário está autenticado.
+
+65
+00:05:44.500 --> 00:05:45.460
+valido o token e se estiver correto, o usuário está autenticado.
+
+66
+00:05:48.280 --> 00:05:48.440
+O token pode ser armazenado no local storage,
+
+67
+00:05:52.100 --> 00:05:56.140
+session storage, cookie, etc. Temos também vários tipos de tokens. Os mais conhecidos são os
+
+68
+00:05:56.140 --> 00:05:59.440
+tokens opacos, que nós mesmos geramos,
+
+69
+00:05:59.440 --> 00:06:03.340
+que é um hash convencional qualquer, não há nenhuma
+
+70
+00:06:03.340 --> 00:06:05.120
+informação contida nele.
+
+71
+00:06:05.400 --> 00:06:12.800
+Ou os tokens JWT, os JSON Web Tokens, que vamos falar durante esse curso.
+
+72
+00:06:12.880 --> 00:06:14.900
+Nós vamos falar muito sobre o JWT.
+
+73
+00:06:15.580 --> 00:06:20.040
+O token é muito seguro, porque não expõe a senha, não expõe o usuário,
+
+74
+00:06:20.040 --> 00:06:22.620
+não expõe a sessão, não expõe nada.
+
+75
+00:06:23.160 --> 00:06:25.420
+É um hash que o servidor valida.
+
+76
+00:06:25.680 --> 00:06:30.360
+Entretanto, o token precisa ser armazenado de forma segura,
+
+77
+00:06:30.920 --> 00:06:35.600
+senão também podemos ser expostos a ataques de CSRF.
+
+78
+00:06:36.240 --> 00:06:42.720
+Precisa de ter uma validade de uso e, claro, sempre usar o protocolo HTTPS.
+
+79
+00:06:43.520 --> 00:06:48.400
+A questão é que existe uma infinidade de métodos de autenticação,
+
+80
+00:06:49.140 --> 00:06:52.040
+cada um com suas vantagens e desvantagens.
+
+81
+00:06:52.640 --> 00:06:55.740
+E a escolha de um ou outro dependerá do seu sistema,
+
+82
+00:06:55.940 --> 00:06:57.700
+da sua equipe, do seu conhecimento, etc.
+
+83
+00:06:57.940 --> 00:07:02.840
+Mas hoje, a autenticação usando tokens ganhou muito espaço na web,
+
+84
+00:07:02.840 --> 00:07:07.980
+porque ajuda a manter o comportamento stateless do próprio
+
+85
+00:07:07.980 --> 00:07:11.960
+protocolo HTTP, permitindo aplicar as boas práticas
+
+86
+00:07:11.960 --> 00:07:15.880
+do REST com uma escalabilidade, além de permitir
+
+87
+00:07:15.880 --> 00:07:19.540
+que qualquer tipo de cliente possa se comunicar,
+
+88
+00:07:20.520 --> 00:07:24.000
+seja ele um browser, um desktop ou qualquer
+
+89
+00:07:24.000 --> 00:07:24.760
+dispositivo.
+

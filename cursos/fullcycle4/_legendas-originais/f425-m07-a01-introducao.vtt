@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.440
+Bom, agora a gente entra na parte final do nosso treinamento,
+
+2
+00:00:03.520 --> 00:00:07.260
+onde a gente já passou pela parte de criar a pipeline,
+
+3
+00:00:07.540 --> 00:00:12.140
+de fazer o build, teste, de criar a nossa imagem,
+
+4
+00:00:12.280 --> 00:00:16.400
+de criar o container dessa nossa imagem. E agora,
+
+5
+00:00:16.620 --> 00:00:21.040
+depois a gente passou por alguns tópicos avançados,
+
+6
+00:00:21.080 --> 00:00:26.580
+entendeu como utilizar o cache, se aprofundou um pouquinho no GitHub Actions,
+
+7
+00:00:26.600 --> 00:00:29.000
+e depois a gente...
+
+8
+00:00:29.990 --> 00:00:34.270
+entendeu alguns conceitos do que é o GitOps e a importância dele.
+
+9
+00:00:34.690 --> 00:00:41.570
+Aí depois a gente aplicou o GitOps através de uma ferramenta que chama Argo CD,
+
+10
+00:00:41.790 --> 00:00:45.470
+que é a ferramenta que carrega os princípios do GitOps.
+
+11
+00:00:45.690 --> 00:00:47.570
+E depois a gente, no módulo 6,
+
+12
+00:00:47.750 --> 00:00:50.690
+a gente entrou na parte de colocar em prática
+
+13
+00:00:50.690 --> 00:00:53.590
+os princípios do GitOps através do Argo CD.
+
+14
+00:00:53.790 --> 00:00:56.970
+E agora a gente chega na parte de rollback.
+
+15
+00:00:57.380 --> 00:01:01.400
+E o que é o rollback? É a recuperação dos nossos deploys. Ou seja,
+
+16
+00:01:01.500 --> 00:01:05.900
+é a gente pegar a nossa app e voltar a um estado saudável.
+
+17
+00:01:06.020 --> 00:01:07.700
+Então a gente vai prevenir,
+
+18
+00:01:07.860 --> 00:01:12.020
+reverter e recuperar quando o deploy der errado com o Argo CD.
+
+19
+00:01:12.730 --> 00:01:16.970
+Bom, e quais são os nossos objetivos dentro desse módulo? Bom,
+
+20
+00:01:17.030 --> 00:01:20.510
+primeiro a gente vai aprender como evitar
+
+21
+00:01:20.510 --> 00:01:25.250
+que um deploy ruim derrube a nossa app. Ou seja...
+
+22
+00:01:25.420 --> 00:01:27.720
+Quando a gente está lá com o servidor saudável
+
+23
+00:01:27.720 --> 00:01:33.420
+e vem uma versão do Git com algum problema.
+
+24
+00:01:34.320 --> 00:01:39.760
+Então, ela não vai aplicar de cara essa alteração dentro do nosso servidor.
+
+25
+00:01:40.310 --> 00:01:43.230
+Bom, depois que a gente reverter pelo Git,
+
+26
+00:01:43.410 --> 00:01:46.730
+a gente vai também ver como faz o rollback de emergência no
+
+27
+00:01:46.730 --> 00:01:51.290
+Argo CD e também fazer o rollback automático com o Argo Rollouts.
+
+28
+00:01:51.690 --> 00:01:53.610
+Então, esse vai ser...
+
+29
+00:01:54.150 --> 00:01:55.930
+Os nossos objetivos aqui.
+
+30
+00:01:57.360 --> 00:02:01.520
+Ok. E quais vão ser os objetivos do nosso módulo? Bom,
+
+31
+00:02:01.540 --> 00:02:07.640
+primeiro a gente vai criar uma primeira camada que vai ser uma camada de prevenção. Ou seja,
+
+32
+00:02:07.720 --> 00:02:11.700
+a gente vai aprender a evitar que um deploy ruim derrube a nossa app.
+
+33
+00:02:11.860 --> 00:02:15.780
+Porque se a gente sobe alguma versão ruim,
+
+34
+00:02:16.000 --> 00:02:18.140
+alguma versão que está com algum bug,
+
+35
+00:02:18.360 --> 00:02:22.900
+alguma versão que pode prejudicar o funcionamento da nossa aplicação,
+
+36
+00:02:23.640 --> 00:02:26.080
+ela pode pegar e derrubar todo o nosso cluster,
+
+37
+00:02:26.220 --> 00:02:28.520
+deixando a nossa aplicação indisponível.
+
+38
+00:02:28.860 --> 00:02:34.340
+Então, aqui, primeiro a gente vai criar uma etapa aqui de prevenção.
+
+39
+00:02:34.900 --> 00:02:38.680
+Então, a gente vai entender como evitar que uma aplicação
+
+40
+00:02:38.680 --> 00:02:42.920
+ruim receba todo o tráfego direcionado para a nossa aplicação,
+
+41
+00:02:43.020 --> 00:02:44.300
+ocasionando, assim,
+
+42
+00:02:44.340 --> 00:02:46.620
+erros para os usuários. Bom,
+
+43
+00:02:46.640 --> 00:02:51.380
+os próximos passos a gente vai aprender a reverter de três formas diferentes.
+
+44
+00:02:51.720 --> 00:02:54.780
+Uma pelo GitOps, pelo comando Git revert,
+
+45
+00:02:55.280 --> 00:02:59.060
+depois um rollback de emergência direto lá no nosso Argo CD,
+
+46
+00:02:59.260 --> 00:03:03.020
+e por último, um rollback automático com o Argo Rollouts.
+
+47
+00:03:03.180 --> 00:03:08.220
+E aqui estão os níveis das nossas camadas de defesa. Primeiro vem o Probeless,
+
+48
+00:03:08.280 --> 00:03:12.300
+onde a gente garante ali, a gente tem aquela nossa camada de prevenção.
+
+49
+00:03:12.780 --> 00:03:17.300
+Depois, no segundo nível, a gente tem o nosso rollback manual,
+
+50
+00:03:17.580 --> 00:03:21.600
+no GitOps, ou seja, a gente vai acessar lá o nosso Git.
+
+51
+00:03:22.090 --> 00:03:26.170
+Dar um git revert e retornar à versão estável,
+
+52
+00:03:26.270 --> 00:03:31.250
+a versão anterior da quebra dentro do nosso git.
+
+53
+00:03:31.450 --> 00:03:35.210
+Depois a gente vai fazer o rollback de emergência, ou seja,
+
+54
+00:03:35.330 --> 00:03:38.950
+a gente vai fazer o Argo App Rollback, ou seja,
+
+55
+00:03:38.950 --> 00:03:42.130
+vai acessar o nosso cluster e executar esse comando.
+
+56
+00:03:42.170 --> 00:03:45.970
+E por último a gente vai fazer o rollback automático,
+
+57
+00:03:45.970 --> 00:03:48.150
+usando as capacidades do Argo CD.
+
+58
+00:03:49.270 --> 00:03:53.760
+Usando aqui no caso... a ferramenta Argo Rollouts. Ou seja,
+
+59
+00:03:53.880 --> 00:03:58.600
+a gente vai sair da forma mais simples e automática para a mais sofisticada. Bom,
+
+60
+00:03:58.700 --> 00:04:02.240
+e aqui um ponto que a gente precisa contextualizar bem
+
+61
+00:04:02.240 --> 00:04:05.560
+para a gente evitar confusões mais para frente.
+
+62
+00:04:05.980 --> 00:04:10.220
+Então, assim, a gente já tem lá uma funcionalidade que é o Self-Heal,
+
+63
+00:04:10.300 --> 00:04:14.600
+que ele mantém o cluster igual ao Git. Esse é um ponto importante,
+
+64
+00:04:14.840 --> 00:04:21.690
+mas ele não garante 100% da saúde da nossa aplicação. Por quê?
+
+65
+00:04:21.750 --> 00:04:26.130
+O que eu quero dizer com isso? Bom, a fonte de verdade dele é o Git.
+
+66
+00:04:26.570 --> 00:04:30.370
+Logo, se a gente colocar uma versão lá no Git,
+
+67
+00:04:30.570 --> 00:04:32.690
+subir uma versão da nossa imagem,
+
+68
+00:04:32.870 --> 00:04:36.150
+colocar algo que vai dar problema na nossa aplicação,
+
+69
+00:04:36.370 --> 00:04:41.210
+o Self-Heal vai olhar essa atualização,
+
+70
+00:04:41.410 --> 00:04:45.190
+essa nova versão lá da nossa imagem e vai
+
+71
+00:04:45.190 --> 00:04:47.550
+trazer essa versão para dentro do nosso cluster.
+
+72
+00:04:47.750 --> 00:04:54.270
+Ou seja, mesmo que a nossa aplicação esteja saudável, com a modificação no Git,
+
+73
+00:04:54.490 --> 00:04:58.410
+ela vai trazer um problema para dentro do nosso cluster. Então,
+
+74
+00:04:58.550 --> 00:05:03.720
+aí aqui eu deixei até destacado uma frase para a gente lembrar que
+
+75
+00:05:03.720 --> 00:05:09.790
+vai nortear bastante a gente nesse aprendizado dos rollbacks que a gente vai fazer.
+
+76
+00:05:10.030 --> 00:05:15.350
+Então, se o Git tem uma versão ruim, o Self-Heal mantém a versão ruim.
+
+77
+00:05:16.280 --> 00:05:22.270
+E o rollback, na verdade... é uma prática de mudar o conteúdo do Git.
+
+78
+00:05:22.590 --> 00:05:27.790
+Ou seja, a gente vai utilizar o rollback não para curar,
+
+79
+00:05:27.870 --> 00:05:32.110
+mas para realmente trazer a nossa aplicação para
+
+80
+00:05:32.110 --> 00:05:34.810
+o estado anterior que já estava saudável.
+
+81
+00:05:34.950 --> 00:05:39.870
+E aqui um ponto importante também, o Argo CD não faz rollback nativo por saúde.
+
+82
+00:05:40.110 --> 00:05:45.510
+Ou seja, se o nosso Self-Heal está lá buscando as nossas informações no Git,
+
+83
+00:05:46.000 --> 00:05:49.900
+e ela está quebrada, então ele vai aplicar a versão quebrada.
+
+84
+00:05:49.960 --> 00:05:52.980
+Ele não consegue se curar sozinho,
+
+85
+00:05:53.020 --> 00:05:58.540
+ele não consegue se restaurar sozinho, porque a referência dele já está quebrada,
+
+86
+00:05:58.560 --> 00:06:00.080
+a referência dele já é ruim.
+
+87
+00:06:00.240 --> 00:06:05.120
+Ou seja, ele está colocando uma versão ruim dentro do nosso cluster.
+
+88
+00:06:05.260 --> 00:06:08.620
+E mesmo que a gente execute lá os nossos processos manuais,
+
+89
+00:06:08.680 --> 00:06:13.420
+ele sempre vai trazer aqui a versão ruim para dentro do nosso cluster.
+
+90
+00:06:14.380 --> 00:06:17.360
+Isso aqui já foi um spoiler do que a gente vai ver mais pra frente.
+
+91
+00:06:17.560 --> 00:06:19.960
+Bom, e aqui na nossa primeira camada,
+
+92
+00:06:19.960 --> 00:06:26.280
+a gente vai fazer algumas configurações lá dentro do nosso arquivo de configuração.
+
+93
+00:06:26.480 --> 00:06:30.380
+E lá a gente vai colocar alguns parâmetros novos. Então,
+
+94
+00:06:30.420 --> 00:06:32.700
+o que são e por que usar os probes?
+
+95
+00:06:32.800 --> 00:06:37.420
+Os probes são parâmetros que ajudam a gente a garantir
+
+96
+00:06:37.420 --> 00:06:41.440
+que a nossa nova versão que a gente está aplicando...
+
+97
+00:06:41.660 --> 00:06:47.480
+dentro do nosso cluster, ela está saudável. Ela está apta a ser inicializada.
+
+98
+00:06:47.640 --> 00:06:51.380
+Ela está apta a substituir a versão antiga.
+
+99
+00:06:51.560 --> 00:06:55.560
+Então, com isso, a gente vai ter alguns parâmetros, como Readiness Probe,
+
+100
+00:06:55.700 --> 00:07:00.540
+que ele verifica se é possível receber tráfego dentro daquela nova versão.
+
+101
+00:07:00.700 --> 00:07:07.340
+O outro é o Liveness Probe, que é, ele verifica se a aplicação está em execução.
+
+102
+00:07:07.620 --> 00:07:11.300
+E aqui entra... O nosso porquê usar também,
+
+103
+00:07:11.420 --> 00:07:16.640
+que é o Readiness Update. Ou seja, depois que ele faz essas verificações,
+
+104
+00:07:16.800 --> 00:07:21.620
+aí sim ele garante, ele verifica se recebe o tráfego,
+
+105
+00:07:21.620 --> 00:07:26.780
+se ele está apto a receber o tráfego e ele também está com status ativo,
+
+106
+00:07:26.780 --> 00:07:28.300
+ou seja, ele está online.
+
+107
+00:07:29.000 --> 00:07:34.220
+Então, aí sim ele é liberado para ser feito a...
+
+108
+00:07:35.150 --> 00:07:38.980
+Então... Se ele passa nessas validações,
+
+109
+00:07:39.060 --> 00:07:42.960
+então ele é liberado para começar a receber o tráfego
+
+110
+00:07:42.960 --> 00:07:46.720
+da nossa rede para dentro dessas novas pods. Ou seja,
+
+111
+00:07:46.840 --> 00:07:49.840
+as cargas que estão vindo na nossa versão antiga
+
+112
+00:07:49.840 --> 00:07:52.040
+começam a ser transferidas para a nova.
+
+113
+00:07:52.240 --> 00:07:58.940
+Ou seja, aqui nessa camada... Se a gente não tem o OK do Readiness Probe,
+
+114
+00:07:59.080 --> 00:08:02.600
+se a nossa pod nunca fica com o status de Ready,
+
+115
+00:08:02.820 --> 00:08:05.420
+então ela não está apta para receber o tráfego.
+
+116
+00:08:05.520 --> 00:08:09.880
+E aí ele barra a inicialização da nossa pod. Ou seja,
+
+117
+00:08:10.020 --> 00:08:14.500
+na verdade ele barra o envio de requisições para dentro da nossa pod,
+
+118
+00:08:14.600 --> 00:08:19.680
+garantindo assim que a gente não suba uma pod defeituosa,
+
+119
+00:08:19.680 --> 00:08:22.600
+uma pod com problemas para receber o nosso tráfego.
+
+120
+00:08:23.740 --> 00:08:28.440
+E quais são os benefícios de utilizar os properties? Aqui, nessa camada,
+
+121
+00:08:28.500 --> 00:08:32.740
+a gente garante que o deploy ruim vira deploy que não completa.
+
+122
+00:08:33.000 --> 00:08:36.800
+Ou seja, ele não vai finalizar esse deploy.
+
+123
+00:08:37.100 --> 00:08:41.760
+Ele não vai estar apto a receber as nossas transações,
+
+124
+00:08:41.840 --> 00:08:45.100
+ou seja, a receber o tráfego direto naquela pod.
+
+125
+00:08:45.460 --> 00:08:52.600
+Ele não vai ser acessível e não vai levar a nossa aplicação a tomar erros, porque...
+
+126
+00:08:52.890 --> 00:08:56.070
+ela não vai estar utilizando essa versão que subiu com problemas.
+
+127
+00:08:56.310 --> 00:08:57.390
+E o que isso quer dizer?
+
+128
+00:08:57.570 --> 00:09:01.370
+Isso quer dizer que a nossa versão antiga permanece ativa.
+
+129
+00:09:01.450 --> 00:09:06.190
+Isso é um ponto muito importante. Então, mesmo a gente atualizando o arquivo,
+
+130
+00:09:06.190 --> 00:09:12.690
+mesmo o arquivo lá do nosso Git, a nossa imagem que a gente atualizou,
+
+131
+00:09:12.770 --> 00:09:15.110
+mesmo a gente colocando uma nova versão,
+
+132
+00:09:15.150 --> 00:09:20.710
+com essa validação, ela não vai estar apta a ser inicializada.
+
+133
+00:09:20.850 --> 00:09:22.310
+Ou seja, ele vai...
+
+134
+00:09:22.880 --> 00:09:27.100
+lá, está constantemente verificando o que tem no servidor, acessando,
+
+135
+00:09:27.180 --> 00:09:30.100
+vendo que aquela aplicação não está saudável e
+
+136
+00:09:30.100 --> 00:09:32.480
+não permitindo que o deploy seja finalizado.
+
+137
+00:09:32.980 --> 00:09:36.040
+Isso vai gerar, claro, um problema ali no nosso servidor,
+
+138
+00:09:36.120 --> 00:09:39.500
+porque ele vai ficar inicializando e derrubando as pods, mas,
+
+139
+00:09:39.720 --> 00:09:42.440
+em via de acesso aqui da nossa aplicação,
+
+140
+00:09:42.520 --> 00:09:46.200
+a versão antiga vai continuar respondendo,
+
+141
+00:09:46.200 --> 00:09:51.180
+enquanto a nova não está apta a receber os tráfegos para a nossa aplicação.
+
+142
+00:09:51.660 --> 00:09:53.980
+Ou seja, para responder a nossa aplicação. Bom,
+
+143
+00:09:54.080 --> 00:09:58.690
+e quais são os benefícios das probes? Bom,
+
+144
+00:09:58.730 --> 00:10:03.480
+aqui é um ponto importante para a gente entender.
+
+145
+00:10:03.960 --> 00:10:09.800
+Aqui a gente garante que o deploy ruim vira deploy que não completa.
+
+146
+00:10:10.080 --> 00:10:14.820
+Ou seja, que não derruba a nossa aplicação. Por que ele não vai derrubar?
+
+147
+00:10:15.100 --> 00:10:22.250
+Porque a aplicação antiga vai continuar servindo o tráfego da nossa aplicação. Ou seja,
+
+148
+00:10:22.370 --> 00:10:28.710
+ele instancia lá uma nova versão da nossa aplicação,
+
+149
+00:10:28.790 --> 00:10:35.510
+liga as pods e tenta e começa a verificar se essas pods
+
+150
+00:10:35.510 --> 00:10:40.110
+estão aptas para receber o tráfego que a antiga já está respondendo.
+
+151
+00:10:40.430 --> 00:10:42.650
+Caso ela não passe nas validações,
+
+152
+00:10:42.710 --> 00:10:46.810
+que ela não responda o ok esperado, ela não finaliza.
+
+153
+00:10:46.850 --> 00:10:51.130
+Então ela tenta reinicializar, ela sobe de novo.
+
+154
+00:10:51.610 --> 00:10:54.090
+Verifica se pode receber o tráfego.
+
+155
+00:10:54.830 --> 00:11:00.030
+Enquanto ela não responde ok, ela não finaliza esse processo de deploy. Bom,
+
+156
+00:11:00.070 --> 00:11:03.370
+aqui entra um problema, porque ela não vai atualizar a versão,
+
+157
+00:11:03.470 --> 00:11:06.010
+mas, em contrapartida,
+
+158
+00:11:06.010 --> 00:11:08.670
+em tempo de resposta da nossa aplicação,
+
+159
+00:11:08.850 --> 00:11:13.290
+a versão antiga continua respondendo e entregando o conteúdo
+
+160
+00:11:13.290 --> 00:11:15.610
+que precisa ser entregue para os nossos usuários.
+
+161
+00:11:15.850 --> 00:11:20.350
+Essa primeira linha de defesa é simples. E automática,
+
+162
+00:11:20.430 --> 00:11:23.030
+porque é uma configuração que a gente vai fazer
+
+163
+00:11:23.030 --> 00:11:25.590
+lá dentro da nossa app de configuração.
+
+164
+00:11:25.850 --> 00:11:30.150
+Ficou um pouco redundante, mas é que a gente vai incluir novos parâmetros.
+
+165
+00:11:30.530 --> 00:11:34.070
+Então, a gente vai colocar lá essas validações
+
+166
+00:11:34.070 --> 00:11:38.710
+previamente para quando ele for inicializar as novas...
+
+167
+00:11:38.710 --> 00:11:44.050
+Quando ele for inicializar os pods, ele vai verificar se é possível enviar tráfego.
+
+168
+00:11:44.170 --> 00:11:47.270
+Se não for possível, ele não deixa...
+
+169
+00:11:47.710 --> 00:11:53.190
+que o tráfego seja redirecionado e não finaliza os pods antigos, ou seja,
+
+170
+00:11:53.270 --> 00:11:56.710
+a gente garante que pelo menos uma versão antiga
+
+171
+00:11:56.710 --> 00:11:59.630
+lá vai estar saudável respondendo aos nossos usuários.
+
+172
+00:11:59.830 --> 00:12:03.830
+Bom, e agora, né, aqui está um exemplo de como vai ser,
+
+173
+00:12:03.970 --> 00:12:09.910
+como ficam essas configurações, né, de probes dentro do nosso manifesto de deployment.
+
+174
+00:12:10.510 --> 00:12:13.770
+Então, a gente vai declarar, né, readiness probe,
+
+175
+00:12:13.910 --> 00:12:16.980
+e lá... a gente vai colocar algumas propriedades.
+
+176
+00:12:17.080 --> 00:12:20.880
+E dentro desses parâmetros, na verdade, que a gente vai passar,
+
+177
+00:12:21.000 --> 00:12:24.060
+aqui a gente vai passar um HTTP GET,
+
+178
+00:12:24.120 --> 00:12:30.900
+que ele vai fazer para a nossa URL de Health. Ou seja,
+
+179
+00:12:31.020 --> 00:12:35.440
+essa URL é aquela que responde se a nossa aplicação está saudável.
+
+180
+00:12:35.880 --> 00:12:38.700
+E esses daqui são os endpoints,
+
+181
+00:12:38.780 --> 00:12:42.280
+que são criados pela dependência lá do Spring de Health.
+
+182
+00:12:45.100 --> 00:12:50.760
+Bom, então a gente bate dentro desses endpoints e esses endpoints são
+
+183
+00:12:50.760 --> 00:12:55.280
+responsáveis por informar para a gente se a nossa aplicação está saudável.
+
+184
+00:12:55.400 --> 00:13:01.840
+E aqui tem um outro parâmetro que a gente passa, que é Initial Delay Seconds,
+
+185
+00:13:01.840 --> 00:13:06.340
+ou seja, ele fica verificando a cada 10 segundos se a aplicação está saudável.
+
+186
+00:13:06.440 --> 00:13:07.980
+Se estiver saudável,
+
+187
+00:13:08.060 --> 00:13:11.600
+então ele retorna e quando a gente tem aqui
+
+188
+00:13:11.600 --> 00:13:16.490
+a confirmação de que esses dois endpoints responderam com sucesso,
+
+189
+00:13:16.790 --> 00:13:22.250
+aí sim a gente começa a jogar, redirecionar o tráfego para a nossa aplicação,
+
+190
+00:13:22.390 --> 00:13:25.170
+para essas pods novas. Bom,
+
+191
+00:13:25.270 --> 00:13:28.750
+e agora a gente vai partir para a parte prática, ou seja,
+
+192
+00:13:28.870 --> 00:13:33.590
+a gente vai fazer uma alteração lá dentro do nosso manifesto,
+
+193
+00:13:33.590 --> 00:13:36.590
+primeiro criando a nossa configuração,
+
+194
+00:13:36.650 --> 00:13:42.710
+deixando lá os probes configurados, e depois a gente vai mudar a nossa versão.
+
+195
+00:13:43.340 --> 00:13:45.660
+A versão da nossa imagem que a gente está buscando
+
+196
+00:13:45.660 --> 00:13:48.580
+lá no Docker Hub para uma versão inexistente,
+
+197
+00:13:48.580 --> 00:13:52.760
+ou seja, é uma versão que realmente ele não vai
+
+198
+00:13:52.760 --> 00:13:55.420
+conseguir buscar, como ele não vai conseguir buscar
+
+199
+00:13:55.420 --> 00:13:59.600
+essa versão da imagem, ele vai ter que ficar tentando
+
+200
+00:13:59.600 --> 00:14:02.280
+fazer o pooling, como ele não vai conseguir.
+
+201
+00:14:02.280 --> 00:14:05.600
+Fazer o pooling então ele não vai conseguir instanciar.
+
+202
+00:14:05.600 --> 00:14:11.700
+As pods então as pods vão ficar sendo derrubadas elas.
+
+203
+00:14:12.310 --> 00:14:16.290
+Como elas não vão ser inicializadas, então elas vão estar quebradas.
+
+204
+00:14:16.410 --> 00:14:21.950
+E nesse contexto vai entrar aqui a nossa verificação dos probes.
+
+205
+00:14:22.170 --> 00:14:24.010
+E a gente vai olhar lá na interface.
+
+206
+00:14:24.010 --> 00:14:28.060
+Do Argo que a
+
+207
+00:14:28.060 --> 00:14:31.500
+nova versão fica em load,
+
+208
+00:14:31.700 --> 00:14:37.440
+ela nunca é inicializada. Então a versão antiga fica lá respondendo,
+
+209
+00:14:37.460 --> 00:14:40.080
+garantindo que quem está usando...
+
+210
+00:14:40.250 --> 00:14:43.790
+A nossa aplicação, quem está acessando lá o nosso serviço,
+
+211
+00:14:43.790 --> 00:14:45.850
+não fique com o serviço indisponível.
+
+212
+00:14:46.640 --> 00:14:47.920
+Agora é a parte prática.
+

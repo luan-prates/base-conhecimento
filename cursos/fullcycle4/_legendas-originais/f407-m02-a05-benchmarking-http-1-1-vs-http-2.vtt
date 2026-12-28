@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.860
+Para que a gente não fique somente na teoria, eu preparei um benchmarking para nós compararmos o HTTP1 com o HTTP2.
+
+2
+00:00:07.220 --> 00:00:12.860
+Para isso nós temos aqui uma aplicação web desenvolvida em .NET, que é o framework com o qual eu trabalho,
+
+3
+00:00:12.940 --> 00:00:15.800
+mas poderia ser uma outra linguagem qualquer.
+
+4
+00:00:16.400 --> 00:00:29.940
+Não se preocupe caso você não conheça o .NET, nunca tenha ouvido falar, porque é bem simples. Aqui eu estou configurando o meu web server para o ver na porta 5000, utilizar o HTTPS e utilizar as versões 1 e 2 do protocolo HTTP.
+
+5
+00:00:30.200 --> 00:00:35.260
+Então a mesma aplicação, seja lá quantos endpoints eu tenha aqui,
+
+6
+00:00:35.700 --> 00:00:39.960
+vai funcionar com o protocolo HTTP 1 e HTTP 2 sem nenhum problema
+
+7
+00:00:39.960 --> 00:00:41.520
+e eu não preciso alterar mais nada.
+
+8
+00:00:42.140 --> 00:00:43.840
+Aqui mais adiante eu tenho o meu endpoint,
+
+9
+00:00:43.840 --> 00:00:45.880
+eu criei um único endpoint, que é o
+
+10
+00:00:45.880 --> 00:00:47.700
+endpoint barra teste, que simplesmente
+
+11
+00:00:47.700 --> 00:00:49.980
+retorna a response. Sempre que nós batermos aqui
+
+12
+00:00:49.980 --> 00:00:51.740
+nesse path teste,
+
+13
+00:00:52.260 --> 00:00:53.880
+eu vou retornar response.
+
+14
+00:00:54.040 --> 00:00:56.080
+E esse response é um dicionário
+
+15
+00:00:56.080 --> 00:00:57.860
+que possui 50 chaves
+
+16
+00:00:57.860 --> 00:01:00.000
+valores, onde cada uma
+
+17
+00:01:00.000 --> 00:01:01.640
+das chaves, cada um dos campos
+
+18
+00:01:01.640 --> 00:01:06.020
+será field e o número de índice e o valor será value e o
+
+19
+00:01:06.020 --> 00:01:08.000
+número do índice. Eu já tenho aqui
+
+20
+00:01:08.000 --> 00:01:09.860
+o swagger da aplicação no meu
+
+21
+00:01:09.860 --> 00:01:12.040
+navegador, eu vou executar
+
+22
+00:01:12.040 --> 00:01:14.280
+esse endpoint, tryout, execute
+
+23
+00:01:14.280 --> 00:01:15.920
+e aqui você pode observar
+
+24
+00:01:15.920 --> 00:01:18.000
+que é o nosso dicionário em
+
+25
+00:01:18.000 --> 00:01:19.540
+formato JSON. Então beleza,
+
+26
+00:01:20.180 --> 00:01:21.760
+esse é o nosso setup,
+
+27
+00:01:22.180 --> 00:01:26.660
+essa é a nossa API. E agora para nós testarmos, eu procurei aqui a ferramenta mais simples
+
+28
+00:01:26.660 --> 00:01:31.300
+e a mais simples que eu pude encontrar foi o H2Load,
+
+29
+00:01:31.620 --> 00:01:34.940
+que é uma ferramenta de benchmarking para o HTTP2,
+
+30
+00:01:35.100 --> 00:01:37.980
+mas que funciona também para o HTTP1 1.1.
+
+31
+00:01:39.060 --> 00:01:44.640
+Para que você baixe essa ferramenta, você precisa procurar aqui por NGHTTP2,
+
+32
+00:01:44.640 --> 00:01:45.380
+que é uma biblioteca desenvolvida em C. baixe essa ferramenta, você precisa procurar aqui por NGHTTP2,
+
+33
+00:01:46.000 --> 00:01:48.140
+que é uma biblioteca desenvolvida em C,
+
+34
+00:01:48.680 --> 00:01:50.020
+procure aqui pelo projeto,
+
+35
+00:01:50.160 --> 00:01:51.360
+caso você tenha curiosidade
+
+36
+00:01:51.360 --> 00:01:54.180
+em conhecer mais das ferramentas
+
+37
+00:01:54.180 --> 00:01:56.080
+aqui desse repositório, você
+
+38
+00:01:56.080 --> 00:01:57.380
+pode também navegar até
+
+39
+00:01:57.380 --> 00:02:00.020
+o site oficial e aqui
+
+40
+00:02:00.020 --> 00:02:02.080
+você vai encontrar o link para
+
+41
+00:02:02.080 --> 00:02:03.520
+download sem nenhum problema.
+
+42
+00:02:03.980 --> 00:02:06.100
+Então vamos voltar aqui na documentação,
+
+43
+00:02:07.240 --> 00:02:10.240
+e aqui nós temos a utilização básica,
+
+44
+00:02:10.440 --> 00:02:12.980
+que é o seguinte, para nós utilizarmos o H2Load,
+
+45
+00:02:13.460 --> 00:02:18.020
+nós vamos precisar informar o número total de requests que nós queremos executar,
+
+46
+00:02:18.760 --> 00:02:22.300
+o número total de concurrent clients, de clientes concorrentes,
+
+47
+00:02:22.300 --> 00:02:27.260
+ou nós podemos entender aqui esse concurrent clients como sendo o número total de conexões que nós teremos
+
+48
+00:02:27.260 --> 00:02:29.300
+durante a execução dos testes.
+
+49
+00:02:29.780 --> 00:02:33.620
+E por fim, nós temos aqui o max concurrent streams,
+
+50
+00:02:33.780 --> 00:02:34.980
+que é o parâmetro M.
+
+51
+00:02:35.860 --> 00:02:38.260
+Entenda esse cara aqui como sendo a quantidade de requests
+
+52
+00:02:38.260 --> 00:02:41.600
+que nós vamos executar paralelamente,
+
+53
+00:02:42.380 --> 00:02:43.900
+utilizando cada conexão.
+
+54
+00:02:44.260 --> 00:02:45.700
+Paralelamente entre aspas,
+
+55
+00:02:46.120 --> 00:02:49.780
+porque para o HTTP 1 nós temos aquelas limitações.
+
+56
+00:02:50.060 --> 00:02:53.760
+Então eu disse para vocês que utilizando o protocolo HTTP 1
+
+57
+00:02:53.760 --> 00:02:59.540
+nós podemos enviar somente uma requisição por vez utilizando uma mesma conexão.
+
+58
+00:02:59.920 --> 00:03:07.060
+Porém eu omiti para vocês uma certa técnica ou gambiarra chamada HTTP Pipeline.
+
+59
+00:03:07.460 --> 00:03:11.180
+Dei uma pesquisada aí, mas eu simplesmente pesquisei aqui rapidamente
+
+60
+00:03:11.180 --> 00:03:16.960
+e no Wikipedia nós temos aqui um exemplo do que é esse HTTP Pipeline,
+
+61
+00:03:17.520 --> 00:03:22.300
+que nada mais é do que nós, ao invés de nós esperarmos a resposta de cada request
+
+62
+00:03:22.300 --> 00:03:27.100
+para mandar o próximo request, nós mandamos todos eles de uma vez.
+
+63
+00:03:27.720 --> 00:03:29.300
+Beleza, você pode então dizer,
+
+64
+00:03:29.560 --> 00:03:32.780
+bom, então nós temos multiplexação no HTTP1.
+
+65
+00:03:33.540 --> 00:03:34.680
+Acontece que não, por quê?
+
+66
+00:03:35.480 --> 00:03:38.720
+Nós, as respostas, quando nós recebermos as respostas,
+
+67
+00:03:38.840 --> 00:03:40.700
+elas estarão sempre em ordem.
+
+68
+00:03:40.700 --> 00:03:44.740
+Isso significa que se nós tivermos aqui
+
+69
+00:03:44.740 --> 00:03:46.320
+a primeira requisição demorando
+
+70
+00:03:46.320 --> 00:03:48.400
+5 segundos para ser executada
+
+71
+00:03:48.400 --> 00:03:50.180
+e a segunda demorando somente
+
+72
+00:03:50.180 --> 00:03:51.540
+50 milissegundos,
+
+73
+00:03:52.120 --> 00:03:54.460
+essa de 50 milissegundos vai esperar
+
+74
+00:03:54.460 --> 00:03:56.440
+que a primeira
+
+75
+00:03:56.440 --> 00:03:57.780
+requisição de 5 segundos
+
+76
+00:03:57.780 --> 00:04:00.620
+seja processada, seja retornada
+
+77
+00:04:00.620 --> 00:04:02.280
+e então o server vai
+
+78
+00:04:02.280 --> 00:04:04.220
+mandar aí a segunda requisição
+
+79
+00:04:04.220 --> 00:04:05.720
+e então a terceira.
+
+80
+00:04:05.960 --> 00:04:10.840
+Então nós temos como se fosse uma fila, não é possível que as respostas
+
+81
+00:04:10.840 --> 00:04:15.260
+sejam enviadas fora de ordem à medida que elas sejam executadas.
+
+82
+00:04:15.820 --> 00:04:21.080
+Isso vai acontecer de fato no HTTP 2, onde não importa a ordem de execução,
+
+83
+00:04:21.200 --> 00:04:26.000
+aquela que for processada primeiramente será retornada e nós não teremos nenhum problema
+
+84
+00:04:26.000 --> 00:04:27.880
+com isso. Nós temos diversas
+
+85
+00:04:27.880 --> 00:04:30.040
+limitações com esse HTTP
+
+86
+00:04:30.040 --> 00:04:31.580
+Pipeline. Como eu disse,
+
+87
+00:04:32.340 --> 00:04:33.880
+parece bastante uma gambiarra.
+
+88
+00:04:34.340 --> 00:04:36.180
+Alguns navegadores tentaram implementar,
+
+89
+00:04:36.300 --> 00:04:37.820
+mas aconteceu aí vários
+
+90
+00:04:37.820 --> 00:04:40.020
+bugs, vários problemas, existem
+
+91
+00:04:40.020 --> 00:04:42.140
+várias limitações. Então,
+
+92
+00:04:42.660 --> 00:04:44.340
+acabou que a maioria desses navegadores
+
+93
+00:04:44.340 --> 00:04:48.380
+já não tem o HTTP Pipeline mais habilitado.
+
+94
+00:04:48.920 --> 00:04:51.820
+Então vamos voltar aqui, aqui nessa ferramenta H2 Load,
+
+95
+00:04:51.820 --> 00:04:57.340
+nós podemos então habilitar esse HTTP Pipeline para o HTTP 1,
+
+96
+00:04:57.780 --> 00:05:05.980
+quando é HTTP 2, nós já temos a multiplexação que já faz esse concurrent streams.
+
+97
+00:05:06.960 --> 00:05:08.100
+Beleza, vamos aqui então
+
+98
+00:05:08.100 --> 00:05:10.040
+agora de fato para o nosso teste.
+
+99
+00:05:10.400 --> 00:05:11.600
+Eu já tenho o meu teste preparado.
+
+100
+00:05:12.240 --> 00:05:14.180
+Nós temos aqui o H2
+
+101
+00:05:14.180 --> 00:05:15.820
+load, onde eu vou enviar
+
+102
+00:05:15.820 --> 00:05:17.800
+1 milhão de requisições, temos aqui o parâmetro
+
+103
+00:05:17.800 --> 00:05:19.240
+n, 1 milhão de requisições.
+
+104
+00:05:19.860 --> 00:05:21.980
+Nós teremos 10 conexões
+
+105
+00:05:21.980 --> 00:05:23.500
+totais ao máximo
+
+106
+00:05:23.500 --> 00:05:30.220
+e nós teremos aqui 5 requests paralelos em cada uma das nossas conexões.
+
+107
+00:05:30.600 --> 00:05:35.920
+Eu coloquei aqui também um outro parâmetro que é a quantidade de threads que nós teremos disparando essas requisições
+
+108
+00:05:35.920 --> 00:05:42.620
+e esse aqui é o parâmetro de rate, indica a quantidade de conexões que nós vamos criar através do tempo.
+
+109
+00:05:42.620 --> 00:05:47.120
+Então a cada unidade de tempo nós teremos duas novas conexões.
+
+110
+00:05:47.240 --> 00:05:51.060
+Essa unidade de tempo vai depender aqui da implementação, mas não interessa.
+
+111
+00:05:51.260 --> 00:05:56.620
+O que interessa é que nós teremos as conexões sendo criadas de forma gradual, duas por vez.
+
+112
+00:05:57.600 --> 00:06:01.360
+Por fim, nós estamos colocando aqui o nosso protocolo, que é o protocolo HTTP1,
+
+113
+00:06:01.700 --> 00:06:07.760
+indicado por traço, traço, H1, e o nosso endpoint, e agora eu vou executar.
+
+114
+00:06:08.400 --> 00:06:10.240
+Vamos aguardar aqui alguns instantes.
+
+115
+00:06:16.400 --> 00:06:18.400
+Todos os nossos clientes já iniciaram,
+
+116
+00:06:18.620 --> 00:06:20.060
+e nós já temos aqui o nosso resultado.
+
+117
+00:06:20.200 --> 00:06:28.820
+Nós podemos observar que todas as 1 milhão de requisições foram bem sucedidas e nós temos algumas informações interessantes.
+
+118
+00:06:28.900 --> 00:06:35.620
+Nós temos, por exemplo, a quantidade de dados enviados ou a quantidade de dados enviada.
+
+119
+00:06:36.380 --> 00:06:48.580
+Nós temos 1.06 GB, nós temos aqui 107 MB somente de headers e ele mostra aqui também a quantidade somente de data.
+
+120
+00:06:49.320 --> 00:06:53.560
+Nós vamos dar uma olhada aqui em requisições por segundo, que é o que mais nos interessa,
+
+121
+00:06:53.960 --> 00:07:01.460
+e nós temos aqui que a média é 17.541 requisições por segundo utilizando o HTTP 1.
+
+122
+00:07:01.460 --> 00:07:06.620
+Agora nós vamos verificar como que é a nossa performance utilizando o HTTP 2,
+
+123
+00:07:07.020 --> 00:07:11.900
+e para isso, basta nós removermos esse parâmetro aqui, traço, traço, H1.
+
+124
+00:07:12.380 --> 00:07:15.660
+Vamos removê-lo, todos os demais parâmetros permanecem o mesmo,
+
+125
+00:07:16.160 --> 00:07:18.640
+os mesmos, a aplicação é a mesma sendo executada,
+
+126
+00:07:19.160 --> 00:07:22.100
+já temos aqui todos os nossos clients iniciados,
+
+127
+00:07:22.160 --> 00:07:24.340
+e agora nós já temos aqui o nosso resultado,
+
+128
+00:07:27.780 --> 00:07:27.940
+e você pode observar aqui que o nosso tráfego é um pouquinho menor,
+
+129
+00:07:34.400 --> 00:07:40.940
+nós temos 957 MB, mas o que realmente chama atenção são os headers, nós temos agora somente 3 MB, 3 MB em comparação com 107 MB,
+
+130
+00:07:41.380 --> 00:07:50.000
+nós estamos aqui economizando 95,96 por cento de espaço e isso por conta do nosso ou por
+
+131
+00:07:50.000 --> 00:07:56.180
+conta daquele algoritmo de compressão o hpq conforme expliquei na aula anterior e aqui nós
+
+132
+00:07:56.180 --> 00:08:05.360
+temos um resultado em relação à quantidade de regressões por segundo nós temos aqui 20.761 contra 17.541.
+
+133
+00:08:05.860 --> 00:08:10.380
+Então já deu para nós termos uma noção que de fato o HTTP2 é mais performático,
+
+134
+00:08:10.500 --> 00:08:14.020
+nos oferece várias vantagens, eu não testei todos os aspectos,
+
+135
+00:08:14.100 --> 00:08:16.640
+não testei aqui por exemplo a questão do server push,
+
+136
+00:08:16.640 --> 00:08:21.860
+nós estamos testando localmente, nós estamos considerando a comunicação entre duas máquinas,
+
+137
+00:08:21.860 --> 00:08:21.920
+a comunicação entre duas máquinas,
+
+138
+00:08:21.920 --> 00:08:23.940
+numa rede que pode ter uma latência maior,
+
+139
+00:08:23.940 --> 00:08:24.460
+numa rede que pode ter uma latência maior,
+
+140
+00:08:28.340 --> 00:08:28.740
+mas somente com a compressão do cabeçalho,
+
+141
+00:08:31.060 --> 00:08:31.240
+formato binário, nós já temos aqui,
+
+142
+00:08:32.460 --> 00:08:32.840
+e também a multiplexação,
+
+143
+00:08:35.420 --> 00:08:35.840
+nós já temos aqui um resultado bem interessante.
+
+144
+00:08:37.320 --> 00:08:37.800
+Eu espero que você tenha gostado dessa aula,
+
+145
+00:08:39.320 --> 00:08:40.000
+vejo você na nossa próxima aula.
+

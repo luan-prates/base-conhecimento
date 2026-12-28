@@ -1,0 +1,642 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.020
+Pessoal, na aula de hoje nós falaremos sobre os status codes no gRPC.
+
+2
+00:00:04.400 --> 00:00:07.180
+E eu vou trazer direto para vocês da própria documentação,
+
+3
+00:00:07.640 --> 00:00:12.840
+porque não há necessidade de nós decorarmos todos os códigos disponíveis no gRPC.
+
+4
+00:00:13.220 --> 00:00:16.860
+Nós podemos, à medida que nós formos tratar os erros da nossa aplicação,
+
+5
+00:00:17.020 --> 00:00:20.420
+que nós estivermos ali desenvolvendo os nossos métodos gRPC,
+
+6
+00:00:21.100 --> 00:00:25.660
+nós podemos consultar a lista completa de erros que existe aqui nessa documentação
+
+7
+00:00:25.660 --> 00:00:28.140
+para entender qual código nós devemos
+
+8
+00:00:28.140 --> 00:00:29.800
+utilizar para aquele cenário específico.
+
+9
+00:00:30.080 --> 00:00:31.920
+E com o tempo nós vamos nos acostumando
+
+10
+00:00:31.920 --> 00:00:34.400
+e aí não será mais necessário nós utilizarmos
+
+11
+00:00:34.400 --> 00:00:36.280
+a documentação, mas por enquanto
+
+12
+00:00:36.280 --> 00:00:37.720
+é importante consultarmos.
+
+13
+00:00:38.080 --> 00:00:40.340
+Então procure aí por gRPC.io
+
+14
+00:00:40.340 --> 00:00:42.040
+e procure pelo menu
+
+15
+00:00:42.040 --> 00:00:43.900
+Status Codes. Nós temos
+
+16
+00:00:43.900 --> 00:00:51.060
+primeiro um overview dos códigos de erro e temos aqui logo abaixo toda a lista, a lista completa desses status codes.
+
+17
+00:00:51.760 --> 00:01:08.300
+Porém, existe uma observação que eu achei bem interessante aqui na documentação, que é a seguinte, a própria lib do gRPC, o pacote que nós instalamos para que a gente consiga desenvolver os nossos métodos, já faz algumas validações e retorna um status code correspondente
+
+18
+00:01:08.300 --> 00:01:12.640
+de acordo com alguns erros que essa lib captura.
+
+19
+00:01:13.460 --> 00:01:17.700
+Bom, se você se recordar ali, se lembrar dos métodos que nós implementamos,
+
+20
+00:01:17.700 --> 00:01:23.620
+nós criamos somente um handler onde nós já recebemos o nosso request desse realizado.
+
+21
+00:01:24.080 --> 00:01:28.020
+Então, há algumas etapas anteriores que são executadas pela própria lib
+
+22
+00:01:28.020 --> 00:01:30.360
+e nessas etapas pode acontecer um erro.
+
+23
+00:01:30.420 --> 00:01:33.180
+Pode acontecer um erro, por exemplo, no momento de fazer o parsing,
+
+24
+00:01:33.520 --> 00:01:35.000
+de desserializar um request.
+
+25
+00:01:35.700 --> 00:01:38.960
+Então, nesse caso, o nosso handler nem mesmo é chamado.
+
+26
+00:01:39.240 --> 00:01:41.920
+A própria lib já retorna o status code correspondente.
+
+27
+00:01:42.440 --> 00:01:46.280
+Nós temos aqui na documentação um link para uma outra página aqui,
+
+28
+00:01:46.400 --> 00:01:48.900
+para uma outra sessão, que fala mais sobre isso.
+
+29
+00:01:49.000 --> 00:01:53.860
+Nós temos, inclusive, aqui toda a lista de erros que a própria Lib pode retornar.
+
+30
+00:01:53.860 --> 00:01:56.860
+Então, nós temos aqui, por exemplo, quando o client cancela,
+
+31
+00:01:57.680 --> 00:01:59.720
+já é retornado automaticamente esse cancelled.
+
+32
+00:02:00.140 --> 00:02:07.140
+Nós temos a tratativa do deadline, quando o deadline não é suficiente para o server realizar o processamento,
+
+33
+00:02:07.580 --> 00:02:09.780
+ou um método não foi implementado, enfim.
+
+34
+00:02:10.220 --> 00:02:16.020
+Temos diversos cenários, cenários aqui onde há uma falha de rede, erros de protocolo e assim por diante,
+
+35
+00:02:16.080 --> 00:02:22.400
+que são tratados pela própria Lib, nós não precisamos nos preocupar na nossa implementação do lado do server.
+
+36
+00:02:22.940 --> 00:02:27.220
+Porém, do lado do client, é importante nós estarmos conscientes desses erros
+
+37
+00:02:27.220 --> 00:02:31.520
+para que a gente faça uma tratativa mais específica para cada situação.
+
+38
+00:02:32.240 --> 00:02:34.480
+Mas, por enquanto, nós não falaremos sobre esses erros.
+
+39
+00:02:34.480 --> 00:02:39.820
+Nós vamos falar mesmo aqui sobre os erros que nós podemos tratar
+
+40
+00:02:39.820 --> 00:02:42.580
+e que nós podemos retornar, então, para o client.
+
+41
+00:02:42.760 --> 00:02:45.480
+Quais os códigos correspondentes a esses erros.
+
+42
+00:02:46.380 --> 00:02:49.940
+Nós temos aqui uma lista primeiro de erros que nunca são retornados pela lib.
+
+43
+00:02:50.240 --> 00:02:52.480
+Então se nós temos, por exemplo, um invalid argument,
+
+44
+00:02:52.960 --> 00:02:56.480
+nós sabemos que esse erro foi tratado pelo próprio handler,
+
+45
+00:02:56.600 --> 00:02:59.700
+pelo nosso próprio código e não pela lib do gRPC.
+
+46
+00:03:00.140 --> 00:03:06.360
+E temos todos esses demais erros aqui também que nunca são são retornados pela biblioteca do GRPC.
+
+47
+00:03:06.920 --> 00:03:09.020
+Então vamos lá, vamos dar uma olhada aqui nessa lista.
+
+48
+00:03:09.120 --> 00:03:14.300
+Nós temos primeiro o status de sucesso, status ok, que nós já vimos, que é o status 0.
+
+49
+00:03:14.700 --> 00:03:18.520
+Também já vimos aqui o status de requisição cancelada, que é o status 1.
+
+50
+00:03:19.260 --> 00:03:25.100
+Temos aqui o status de erro desconhecido, ou seja, a nossa aplicação não tratou aquele erro,
+
+51
+00:03:25.420 --> 00:03:28.660
+então nós podemos retornar aqui o status code 2.
+
+52
+00:03:29.440 --> 00:03:33.400
+Se nós estivéssemos trabalhando aqui com uma API REST,
+
+53
+00:03:34.000 --> 00:03:38.120
+utilizando o protocolo HTTP, nós iríamos retornar o status 500,
+
+54
+00:03:38.280 --> 00:03:40.060
+muito provavelmente nesse cenário.
+
+55
+00:03:40.660 --> 00:03:43.420
+Nós temos em seguida aqui o argumento inválido,
+
+56
+00:03:43.420 --> 00:04:07.300
+o próprio nome já é bem descritivo, que nós iremos retornar quando o request estiver, por exemplo, mal formatado. ou o cliente nos enviar ali uma ação que possui um nome totalmente fora do formato esperado para as ações,
+
+57
+00:04:07.600 --> 00:04:11.560
+nós podemos fazer essa validação e já retornar aqui o status 3.
+
+58
+00:04:12.020 --> 00:04:14.960
+Nós temos o erro de Deadline Exceeded, que nós já vimos,
+
+59
+00:04:15.560 --> 00:04:28.060
+temos aqui o erro de Not Found, que seria basicamente o 404 do protocolo HTTP, onde nós estamos procurando por uma entidade,
+
+60
+00:04:28.540 --> 00:04:30.980
+procurando por um recurso e esse recurso não existe.
+
+61
+00:04:31.560 --> 00:04:34.620
+Nós temos aqui por outro lado que o recurso já existe
+
+62
+00:04:34.620 --> 00:04:37.040
+quando nós estamos tentando criar aquele recurso,
+
+63
+00:04:37.520 --> 00:04:41.680
+porém houve um conflito, então nós podemos retornar aqui o status 6,
+
+64
+00:04:41.680 --> 00:04:47.380
+que seria equivalente ao 409 do HTTP, que representa um conflito.
+
+65
+00:04:47.920 --> 00:04:54.580
+Nós temos também o erro de permissão negada, ou seja, seria aquele 403, o forbidden, novamente
+
+66
+00:04:54.580 --> 00:05:00.460
+do HTTP, onde o client não tem permissão para executar aquela determinada ação.
+
+67
+00:05:01.200 --> 00:05:06.640
+Mais abaixo nós vamos ter aqui o erro 8 que seria o resource exhausted
+
+68
+00:05:06.640 --> 00:05:08.340
+esse daqui seria mais aplicado
+
+69
+00:05:08.340 --> 00:05:09.920
+quando nós temos por exemplo um
+
+70
+00:05:09.920 --> 00:05:10.800
+rate limiting
+
+71
+00:05:10.800 --> 00:05:13.960
+no nosso serviço, onde o
+
+72
+00:05:13.960 --> 00:05:15.260
+determinado usuário não pode
+
+73
+00:05:15.260 --> 00:05:18.000
+realizar 3 chamadas
+
+74
+00:05:18.000 --> 00:05:20.080
+mais de 3 chamadas por segundo
+
+75
+00:05:20.080 --> 00:05:22.080
+então nós podemos na quarta
+
+76
+00:05:22.080 --> 00:05:23.740
+chamada, após a quarta chamada
+
+77
+00:05:23.740 --> 00:05:34.380
+durante aquele segundo, nós podemos retornar aqui o status 8 para dizer que ele deve esperar um pouco, porque ele já ultrapassou aquele limite de requisições.
+
+78
+00:05:35.080 --> 00:05:43.400
+Esse daqui, ele seria equivalente ao 429 do HTTP, que indica que foram enviadas muitas requisições.
+
+79
+00:05:43.400 --> 00:05:44.500
+indica que foram enviadas muitas requisições.
+
+80
+00:05:47.320 --> 00:05:47.960
+Nós temos aqui o failed precondition,
+
+81
+00:05:51.200 --> 00:05:51.860
+que seria um pouco parecido com esse invalid argument.
+
+82
+00:05:53.600 --> 00:05:53.780
+Nos dois casos, provavelmente,
+
+83
+00:05:56.100 --> 00:05:58.420
+se nós estivéssemos trabalhando com HTTP, com APIs REST, melhor dizendo,
+
+84
+00:05:58.880 --> 00:06:00.900
+nós iríamos retornar um 400.
+
+85
+00:06:01.700 --> 00:06:04.740
+Porém, aqui no gRPC, nós temos esses dois status code,
+
+86
+00:06:11.380 --> 00:06:11.640
+e esse status code 9 aqui, ele não indica que o request está formatado.
+
+87
+00:06:19.740 --> 00:06:20.100
+O request pode estar formatado, pode estar ok, porém o estado interno da nossa aplicação não permite que aquela ação seja executada.
+
+88
+00:06:27.680 --> 00:06:28.780
+Eu vou dar um exemplo. Nós vamos consultar o preço de uma ação. Nós estamos trabalhando aqui com a nossa aplicação que consulta o preço de ações.
+
+89
+00:06:33.400 --> 00:06:33.880
+Mas nós vamos consultar o preço de uma ação depois do horário de fechamento da bolsa.
+
+90
+00:06:36.120 --> 00:06:36.820
+Então, às vezes, nós não queremos permitir que isso aconteça.
+
+91
+00:06:42.160 --> 00:06:48.240
+Nesse caso, nós podemos retornar esse failed precondition, esse status code 9. A requisição está ok, está bem formatada, porém existe um estado interno ali do sistema
+
+92
+00:06:48.240 --> 00:06:56.700
+que não permite que aquela ação seja executada naquele momento. Nós temos aqui em seguida o aborted, a operação ela foi
+
+93
+00:06:56.700 --> 00:07:14.940
+abortada, geralmente por causa de um erro de concorrência. Então quando nós temos ali dois requests que estão concorrendo, que estão tentando alterar, por exemplo, o mesmo recurso, geralmente uma dessas requisições, uma dessas transações será concluída e a outra será abortada.
+
+94
+00:07:15.020 --> 00:07:30.760
+Então nós podemos retornar para um status ok, o status 0 e para outra requisição, para outra chamada nós podemos retornar aqui o status 10 de requisição abortada. Nós temos o out of range, que representaria também o status code 400,
+
+95
+00:07:30.920 --> 00:07:35.040
+bad request, lá do HTTP, trabalhando com APIs REST novamente,
+
+96
+00:07:35.680 --> 00:07:38.520
+mas que também tem uma particularidade aqui no gRPC.
+
+97
+00:07:38.520 --> 00:07:43.700
+Então nós temos, nós vimos aqui o argumento inválido, que é um cenário,
+
+98
+00:07:44.360 --> 00:07:46.620
+nós vimos também o fail de precondition,
+
+99
+00:07:46.800 --> 00:07:48.520
+um outro cenário, e nós temos aqui
+
+100
+00:07:48.520 --> 00:07:50.520
+o out of range, ou seja,
+
+101
+00:07:51.220 --> 00:07:53.720
+existe algum parâmetro que está fora do limite.
+
+102
+00:07:54.240 --> 00:07:55.480
+Vamos supor que a gente esteja
+
+103
+00:07:55.480 --> 00:07:56.880
+cadastrando uma ação.
+
+104
+00:07:57.020 --> 00:07:58.820
+Então, falando novamente aqui no nosso cenário,
+
+105
+00:07:59.200 --> 00:08:01.300
+nós estamos atualizando uma ação,
+
+106
+00:08:01.420 --> 00:08:02.600
+atualizando o preço de uma ação.
+
+107
+00:08:06.100 --> 00:08:06.480
+Se a gente colocar, por exemplo, um valor negativo, não faz o menor sentido.
+
+108
+00:08:09.440 --> 00:08:09.940
+Não faz sentido eu ter uma ação com valor negativo,
+
+109
+00:08:13.860 --> 00:08:14.280
+então eu posso retornar aqui o status 11 de out of range,
+
+110
+00:08:17.600 --> 00:08:20.660
+porque nós estamos fora dos limites permitidos ali pela nossa aplicação para aquele cenário específico.
+
+111
+00:08:20.660 --> 00:08:26.860
+Então nós temos aqui em gRPC algumas, uma granularidade maior para
+
+112
+00:08:26.860 --> 00:08:30.600
+tratar esse tipo de erro. Nós temos aqui
+
+113
+00:08:30.600 --> 00:08:32.760
+o unimplemented, ou seja, o método não foi
+
+114
+00:08:32.760 --> 00:08:35.320
+implementado, é algo bem sugestivo pelo
+
+115
+00:08:35.320 --> 00:08:38.080
+próprio nome. Temos o internal, que também
+
+116
+00:08:38.080 --> 00:08:40.920
+seria equivalente ao status code 500,
+
+117
+00:08:41.020 --> 00:08:42.620
+esse aqui na verdade ele é mais próprio
+
+118
+00:08:42.620 --> 00:08:46.220
+para esse status code 500, falando de APIs REST mais próprio para esse status code 500 falando de
+
+119
+00:08:46.220 --> 00:08:56.920
+ipi trash que é para erros internos porém ele traz uma diferenciação entre esse anon que é o 2 e o o
+
+120
+00:08:56.920 --> 00:09:09.020
+interno que é o 13 e lendo aqui o exemplo entendi o seguinte esse interno seria quando algum subsistema, algum outro componente da nossa aplicação falha.
+
+121
+00:09:09.420 --> 00:09:13.720
+Então vamos supor que o nosso banco de dados caiu, nós não conseguimos nos conectar mais ao banco de dados,
+
+122
+00:09:13.820 --> 00:09:18.560
+executar queries e nada do tipo, então nós podemos retornar esse status code de 13,
+
+123
+00:09:18.940 --> 00:09:22.260
+que são aqui para erros mais sérios.
+
+124
+00:09:22.440 --> 00:09:25.020
+Agora, quando nós estamos, por exemplo,
+
+125
+00:09:26.040 --> 00:09:28.540
+fazendo uma chamada a uma outra API
+
+126
+00:09:28.540 --> 00:09:29.660
+ou utilizando uma lib
+
+127
+00:09:29.660 --> 00:09:33.280
+e nós recebemos um erro que nós não mapeamos,
+
+128
+00:09:33.800 --> 00:09:36.120
+nós podemos então retornar esse anon.
+
+129
+00:09:36.640 --> 00:09:38.260
+Não necessariamente é porque alguma coisa
+
+130
+00:09:38.260 --> 00:09:40.020
+está quebrada na nossa aplicação,
+
+131
+00:09:40.740 --> 00:09:42.700
+não é porque algum sistema está fora do ar,
+
+132
+00:09:42.700 --> 00:09:47.420
+não, é simplesmente porque nós temos um outro domínio de erros,
+
+133
+00:09:47.860 --> 00:09:53.060
+que vem de uma lib, que vem de uma outra API, nós não tratamos aquele erro específico,
+
+134
+00:09:53.320 --> 00:09:57.140
+então nós vamos nos tornar aqui desconhecidos porque nós não sabemos a causa do erro,
+
+135
+00:09:57.640 --> 00:10:02.380
+mas o usuário às vezes pode consertar ali a sua requisição, tentar novamente,
+
+136
+00:10:02.840 --> 00:10:05.780
+então ele conseguir de fato
+
+137
+00:10:05.780 --> 00:10:07.480
+que a sua ação seja concluída
+
+138
+00:10:07.480 --> 00:10:10.180
+agora nesse caso aqui de internal
+
+139
+00:10:10.180 --> 00:10:12.240
+é um erro mais grave
+
+140
+00:10:12.240 --> 00:10:14.220
+provavelmente porque um banco de dados
+
+141
+00:10:14.220 --> 00:10:16.140
+um sistema de mensageria, algum outro
+
+142
+00:10:16.140 --> 00:10:17.560
+componente está indisponível
+
+143
+00:10:17.560 --> 00:10:19.700
+nós temos aqui anavailable onde
+
+144
+00:10:19.700 --> 00:10:22.080
+nosso próprio serviço não está disponível
+
+145
+00:10:22.080 --> 00:10:23.160
+então nós retornamos aqui
+
+146
+00:10:23.160 --> 00:10:25.500
+o status 14.
+
+147
+00:10:26.020 --> 00:10:33.280
+Temos um status aqui para perda de dados, quando há aqui uma corrupção,
+
+148
+00:10:33.660 --> 00:10:37.580
+os nossos dados estão corrompidos e eles não podem ser recuperados.
+
+149
+00:10:37.580 --> 00:10:43.300
+E temos também o status 16, que é para um request não autorizado,
+
+150
+00:10:43.380 --> 00:10:46.520
+que seria equivalente ao 401 do HTTP.
+
+151
+00:10:47.120 --> 00:10:50.740
+Então, esses daqui são os status codes que nós temos no gRPC.
+
+152
+00:10:51.260 --> 00:10:55.200
+São vários, como eu já disse, é importante sempre recorrer à documentação
+
+153
+00:10:55.200 --> 00:11:01.460
+quando você tem um cenário onde você não sabe exatamente qual desses status aqui você deve retornar.
+
+154
+00:11:01.920 --> 00:11:02.180
+Certo?
+
+155
+00:11:02.800 --> 00:11:06.120
+Agora, a partir da próxima aula, nós veremos alguns exemplos de como fazer
+
+156
+00:11:06.120 --> 00:11:07.680
+a tratativa dos nossos requests
+
+157
+00:11:07.680 --> 00:11:10.580
+e retornar um status code correspondente
+
+158
+00:11:10.580 --> 00:11:12.380
+com uma mensagem e também
+
+159
+00:11:12.380 --> 00:11:13.560
+com os detalhes do erro.
+
+160
+00:11:14.020 --> 00:11:15.480
+Vejo você na nossa próxima aula.
+

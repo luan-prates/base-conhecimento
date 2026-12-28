@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.420
+Salve, Daz, beleza? As instruções CMD, Command e Entry Point são instruções que vão rodar quando o container for iniciado.
+
+2
+00:00:08.740 --> 00:00:10.300
+Eu acredito que você já sabe disso.
+
+3
+00:00:11.280 --> 00:00:14.260
+Como temos duas opções, qual usar? Essa é a questão.
+
+4
+00:00:15.080 --> 00:00:21.440
+Saber a diferença entre as duas opções são importantes, porque muda como o container vai iniciar.
+
+5
+00:00:22.020 --> 00:00:31.760
+Vamos entender isso na prática. O command especifica o comando inicial do container, mas pode ser substituído a qualquer momento.
+
+6
+00:00:32.580 --> 00:00:33.960
+Vamos ver aqui um exemplo.
+
+7
+00:00:37.740 --> 00:00:47.080
+Se eu rodar aqui a minha imagem node com o bash no final, o bash vai ser o comando de início do container.
+
+8
+00:00:48.260 --> 00:00:54.860
+Então significa que eu estou substituindo o comando inicial, aqui está sendo utilizado o command.
+
+9
+00:00:57.740 --> 00:01:01.860
+Se eu colocar um Node-v, ele vai mostrar a versão do Node.
+
+10
+00:01:01.860 --> 00:01:03.760
+ele vai mostrar a versão do Node.
+
+11
+00:01:11.240 --> 00:01:13.100
+Já no Entry Point, o comando sempre vai rodar, ele não pode ser substituído.
+
+12
+00:01:25.100 --> 00:01:29.240
+Vamos fazer aqui uma aplicação de um command, se eu colocar Node-V exatamente aqui. O que vai acontecer se eu fizer o build
+
+13
+00:01:29.240 --> 00:01:36.260
+e depois fizer um run passando bash?
+
+14
+00:01:37.040 --> 00:01:39.100
+Eu vou conseguir abrir o meu bash.
+
+15
+00:01:40.760 --> 00:01:48.160
+Se eu fizer um run sem nada, como eu agora acrescentei um command, ele vai mostrar a versão do node executando isso aqui.
+
+16
+00:01:48.240 --> 00:01:54.040
+Então a gente viu que o bash substituiu totalmente o node-v.
+
+17
+00:01:54.040 --> 00:02:00.720
+Mas se eu mudo isso aqui para entry point, aí a jogada já muda.
+
+18
+00:02:01.980 --> 00:02:05.060
+Apesar de ser um comando inicial do container,
+
+19
+00:02:08.060 --> 00:02:09.780
+vamos fazer o build novamente,
+
+20
+00:02:12.780 --> 00:02:14.100
+e o docker run.
+
+21
+00:02:16.100 --> 00:02:17.340
+O mesmo resultado.
+
+22
+00:02:17.600 --> 00:02:18.980
+Mas, ao acrescentar o bash,
+
+23
+00:02:20.460 --> 00:02:21.480
+veja que não mudou nada.
+
+24
+00:02:22.540 --> 00:02:23.180
+Por quê?
+
+25
+00:02:23.180 --> 00:02:47.500
+O comando node-v não vai ser substituído, então o que for acrescentado aqui no run, na verdade vai ser agregado no que já está definido no entry point, node-v bash. Então, aqui nesse comando o bash acabou sendo
+
+26
+00:02:47.500 --> 00:02:54.500
+ignorado, sendo uma opção. Inclusive, se eu colocar um echo aqui,
+
+27
+00:02:55.700 --> 00:02:57.400
+fazendo um
+
+28
+00:02:57.400 --> 00:03:00.580
+build novamente,
+
+29
+00:03:00.580 --> 00:03:04.160
+se eu apenas rodar agora,
+
+30
+00:03:04.160 --> 00:03:06.980
+vai mostrar bash, porque é como se eu tivesse o echo bash.
+
+31
+00:03:08.840 --> 00:03:16.340
+Até mesmo se eu não rodar nada aqui, vai mostrar vazio, porque o comando echo, se ele for digitado sem nada, ele não mostra nada.
+
+32
+00:03:17.160 --> 00:03:23.280
+E aí que é o ponto. Eu tenho essas duas instruções. Qual das duas nós vamos utilizar?
+
+33
+00:03:23.280 --> 00:03:27.560
+É interessante sabermos que, na verdade verdade dá para usar os dois ao mesmo tempo
+
+34
+00:03:27.560 --> 00:03:29.000
+e não somente um e outro.
+
+35
+00:03:29.700 --> 00:03:33.200
+Normalmente essas imagens oficiais fazem uso dessa estratégia
+
+36
+00:03:33.200 --> 00:03:35.300
+de usar ao mesmo tempo entre point e command.
+
+37
+00:03:35.420 --> 00:03:37.580
+Vamos entender como que isso funciona.
+
+38
+00:03:37.720 --> 00:03:40.000
+Vou pegar aqui duas imagens que são muito comuns,
+
+39
+00:03:40.880 --> 00:03:42.460
+MySQL e Nginx.
+
+40
+00:03:43.080 --> 00:03:51.140
+Aqui no MySQL, lá embaixo nós vamos ver que existem as duas instruções coexistindo ao mesmo tempo na imagem.
+
+41
+00:03:51.640 --> 00:04:01.000
+EntryPoint e Command. Mas por quê? Nós sabemos que o EntryPoint sempre vai ser executado independente do que seja.
+
+42
+00:04:01.420 --> 00:04:07.960
+Então, é acrescentado aqui um shell script como uma pré-preparação para que você rode
+
+43
+00:04:07.960 --> 00:04:12.100
+alguma coisa. E nesse docker entry point
+
+44
+00:04:12.100 --> 00:04:15.980
+aqui, nós vamos ter algumas coisas em relação ao próprio
+
+45
+00:04:15.980 --> 00:04:19.540
+MySQL. Mas lá no final do arquivo
+
+46
+00:04:19.540 --> 00:04:22.640
+olha só o que nós temos aqui. Esse exec
+
+47
+00:04:22.640 --> 00:04:25.440
+cifrão arroba.
+
+48
+00:04:27.580 --> 00:04:31.940
+E é aqui que vai fazer com que as duas instruções possam coexistir ao mesmo tempo.
+
+49
+00:04:31.940 --> 00:04:37.560
+Então, esse shell script, independente do que você faça, ele sempre vai ser executado.
+
+50
+00:04:38.580 --> 00:04:47.720
+Entretanto, como tem esse exec aqui no final, o que for passado como comando, vai ser
+
+51
+00:04:47.720 --> 00:04:51.260
+agregado como argumento na execução desse shell script, ou seja
+
+52
+00:04:51.260 --> 00:04:55.680
+o que for passado como command, vai ser
+
+53
+00:04:55.680 --> 00:04:59.380
+passado lá no docker entry point shell script
+
+54
+00:04:59.380 --> 00:05:03.260
+que legal isso, então eu posso
+
+55
+00:05:03.260 --> 00:05:09.680
+executar o comando que eu quiser, às vezes reescrever essa imagem para algum propósito que eu queira.
+
+56
+00:05:09.680 --> 00:05:22.760
+Ao invés de rodar ali uma SQLD, eu poderia colocar qualquer outra coisa, mas sempre ele está executando esse shell script, mas não é ele que vai ser o comando final.
+
+57
+00:05:22.940 --> 00:05:26.300
+Ele está sendo apenas o comando de preparação.
+
+58
+00:05:26.700 --> 00:05:30.180
+A gente precisa, na verdade, trabalhar com esse cenário?
+
+59
+00:05:31.000 --> 00:05:34.020
+Não, não é necessário, esse cenário é mais sofisticado,
+
+60
+00:05:34.500 --> 00:05:38.300
+é um cenário em que você quer fornecer uma imagem para o público.
+
+61
+00:05:38.440 --> 00:05:42.000
+Aqui nós estamos querendo apenas fazer o nosso desenvolvimento,
+
+62
+00:05:42.960 --> 00:05:46.320
+então eu prefiro utilizar o command.
+
+63
+00:05:46.320 --> 00:05:51.980
+E aqui eu não vou colocar um node apontando para arquivo nenhum,
+
+64
+00:05:52.160 --> 00:05:54.480
+porque eu estou em desenvolvimento.
+
+65
+00:05:54.960 --> 00:05:57.040
+Ora, eu posso querer rodar a minha aplicação,
+
+66
+00:05:57.420 --> 00:06:02.620
+ora, eu posso querer apenas rodar testes automatizados, fazer outras coisas.
+
+67
+00:06:02.880 --> 00:06:07.960
+Então, o objetivo é só manter o container de pé.
+
+68
+00:06:08.540 --> 00:06:11.060
+Então, um comando como um tail
+
+69
+00:06:11.060 --> 00:06:15.760
+"-f barra dev barra nu", já é mais que suficiente.
+
+70
+00:06:16.320 --> 00:06:20.580
+O tail vai ler arquivos, como o comando cat.
+
+71
+00:06:20.580 --> 00:06:25.400
+Você tem a opção aqui "-f", para ler indefinidamente.
+
+72
+00:06:26.260 --> 00:06:30.460
+E eu passo aqui um barra dev, barra nu, que é o dispositivo nulo do Linux,
+
+73
+00:06:30.620 --> 00:06:33.060
+ou seja, ele vai ler infinitamente nada.
+
+74
+00:06:34.580 --> 00:06:39.280
+Existem outras opções como o sleep infinite, como o while, enfim,
+
+75
+00:06:39.580 --> 00:06:42.840
+qualquer coisa que mantenha o seu container de pé.
+
+76
+00:06:43.220 --> 00:06:44.840
+Por que eu prefiro usar o command?
+
+77
+00:06:43.920 --> 00:06:48.060
+coisa que mantenha o seu container de pé. Por que eu prefiro usar o command? Porque ele deixa a flexibilidade de você
+
+78
+00:06:48.060 --> 00:06:51.720
+rodar qualquer outro comando para poder substituir o padrão.
+
+79
+00:06:52.240 --> 00:06:55.360
+Então, se eu quiser rodar aqui um bash,
+
+80
+00:06:55.360 --> 00:06:58.960
+não tem problema, eu entrei no bash. Mas se
+
+81
+00:06:58.960 --> 00:07:03.360
+eu não fizer nada aqui, eu posso rodar com o "-d",
+
+82
+00:07:03.960 --> 00:07:16.740
+para não travar o meu terminal, eu sei que eu posso fazer um exec "-it", aqui agora, 98c, bash, e aí eu tenho aqui o node,
+
+83
+00:07:16.780 --> 00:07:25.200
+para poder fazer qualquer coisa, npm install e etc. Nós estamos desenvolvendo, nós queremos que esse container fique disponível.
+
+84
+00:07:25.600 --> 00:07:28.860
+Então, dê preferência para o command nesse caso.
+
+85
+00:07:28.920 --> 00:07:33.220
+Se você quiser criar algo sofisticado, como a gente vai ter o script de inicialização,
+
+86
+00:07:33.660 --> 00:07:35.280
+aí você pode ir além.
+
+87
+00:07:35.460 --> 00:07:36.760
+Mas só se o caso for necessário.
+
+88
+00:07:36.840 --> 00:07:40.040
+Não complique a imagem quando não for preciso.
+
+89
+00:07:40.520 --> 00:07:42.320
+Então, pessoal, vamos seguindo a nossa saga.
+
+90
+00:07:42.320 --> 00:07:44.080
+É isso aí e até a próxima.
+

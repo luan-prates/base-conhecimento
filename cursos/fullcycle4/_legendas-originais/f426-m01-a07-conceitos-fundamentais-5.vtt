@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:01.920
+Vamos lá, gente. Então,
+
+2
+00:00:01.980 --> 00:00:06.260
+para a gente encerrar aqui essa primeira parte de nivelamento,
+
+3
+00:00:06.540 --> 00:00:09.420
+vamos falar um pouco sobre paginação.
+
+4
+00:00:10.400 --> 00:00:14.580
+Paginação é um tema que todo desenvolvedor adora debater, né?
+
+5
+00:00:15.660 --> 00:00:18.060
+Mas vamos lá, gente. Um fato aqui.
+
+6
+00:00:18.720 --> 00:00:24.940
+Nenhum sistema sobrevive a um SELECT asterisco sem limite em uma tabela grande.
+
+7
+00:00:25.960 --> 00:00:30.100
+Não tem como. Se você tem tabelas, e eu tô falando de tabelas enormes aqui,
+
+8
+00:00:30.120 --> 00:00:34.020
+tabelas com bilhões de linhas, talvez. Se você,
+
+9
+00:00:34.710 --> 00:00:40.130
+até menor, né? Se você tenta dar um SELECT de 10 milhões de linhas,
+
+10
+00:00:40.390 --> 00:00:42.850
+você satura o I/O do disco.
+
+11
+00:00:43.520 --> 00:00:47.100
+Essa é a verdade. Você satura o barramento de rede.
+
+12
+00:00:48.140 --> 00:00:53.940
+Vai muito além do software, né? Você toma um out of memory no seu backend.
+
+13
+00:00:53.960 --> 00:00:57.040
+Tem diversos problemas que podem acontecer.
+
+14
+00:00:57.770 --> 00:01:02.290
+Quando escapa aqui um SELECT asterisco em tabelas muito, muito grandes.
+
+15
+00:01:03.810 --> 00:01:08.450
+Então, para isso, é muito importante você paginar dados.
+
+16
+00:01:08.690 --> 00:01:10.730
+Você precisa paginar os dados.
+
+17
+00:01:12.340 --> 00:01:15.220
+E existem duas formas de paginar dados. A
+
+18
+00:01:16.530 --> 00:01:19.250
+forma tradicional, que eu acho que todo mundo usa,
+
+19
+00:01:19.370 --> 00:01:21.910
+que é um jeito comum de se paginar.
+
+20
+00:01:22.170 --> 00:01:25.390
+E tem um outro jeito que é baseado em cursores.
+
+21
+00:01:25.800 --> 00:01:28.960
+E aí, geralmente, empresas grandes utilizam isso, ou com dados,
+
+22
+00:01:29.120 --> 00:01:34.200
+muita quantidade de dados muito grande, utilizam cursores para
+
+23
+00:01:35.200 --> 00:01:36.680
+paginação.
+
+24
+00:01:37.980 --> 00:01:38.980
+A forma que a
+
+25
+00:01:38.980 --> 00:01:45.130
+gente aprende nos tutoriais básicos,
+
+26
+00:01:45.130 --> 00:01:46.190
+comuns,
+
+27
+00:01:46.190 --> 00:01:51.140
+que não está errado, é usar o LIMIT e o OFFSET. Vamos lá.
+
+28
+00:01:51.860 --> 00:01:55.580
+Quero a primeira página com 10 itens, ou seja...
+
+29
+00:01:55.780 --> 00:02:00.160
+Só vai vir 10 itens na primeira página. Limite 10, offset 0.
+
+30
+00:02:02.680 --> 00:02:07.420
+Quero a terceira página. Limite 10, offset 20.
+
+31
+00:02:08.040 --> 00:02:12.880
+Porque eu pulei 20. Então eu estou vendo aqui do 21 até o 30.
+
+32
+00:02:13.990 --> 00:02:20.580
+Isso funciona muito bem. Isso funciona maravilhosamente bem para tabelas pequenas.
+
+33
+00:02:23.420 --> 00:02:28.460
+Como que o banco processa limite e offset por baixo?
+
+34
+00:02:28.660 --> 00:02:32.540
+Como que isso acontece de fato? O Postgres,
+
+35
+00:02:32.540 --> 00:02:38.420
+ele não tem um índice mágico que diz onde está a linha de número 1 milhão,
+
+36
+00:02:38.460 --> 00:02:40.520
+né? Ele não tem lá, ah,
+
+37
+00:02:40.540 --> 00:02:45.560
+eu quero ver o offset, ele não vai saber qual é exatamente a linha 1 milhão.
+
+38
+00:02:45.720 --> 00:02:50.940
+Quando você manda um offset 100 mil, limite 10, o
+
+39
+00:02:52.510 --> 00:02:56.150
+Postgres literalmente, tá? Isso aqui é exatamente como ele funciona.
+
+40
+00:02:56.430 --> 00:03:01.310
+Ele vai no disco, ele lê 100 mil linhas pra memória.
+
+41
+00:03:02.600 --> 00:03:11.970
+processa 100 mil linhas, joga todas elas fora e te entrega as próximas 10. Ou seja,
+
+42
+00:03:12.920 --> 00:03:16.160
+quanto mais longe você quer chegar na tabela,
+
+43
+00:03:16.180 --> 00:03:18.000
+então você tem a tabela com 1 milhão que eu falei,
+
+44
+00:03:18.120 --> 00:03:21.840
+você quer ler lá a linha 950 mil.
+
+45
+00:03:21.920 --> 00:03:25.000
+Quanto mais longe, mais memória,
+
+46
+00:03:25.320 --> 00:03:30.180
+mais disco o banco de dados consome para jogar a informação fora.
+
+47
+00:03:30.520 --> 00:03:35.180
+E não vai ser útil para o seu processamento.
+
+48
+00:03:35.710 --> 00:03:39.870
+Isso é um desperdício monstruoso, né? De CPU, de memória e tudo mais.
+
+49
+00:03:42.020 --> 00:03:44.380
+É legal
+
+50
+00:03:45.410 --> 00:03:47.730
+a gente até ver isso aqui, né? Quando você entra no Google,
+
+51
+00:03:48.470 --> 00:03:53.990
+As páginas param, né? Na 10 ou 20, eu não me lembro.
+
+52
+00:03:54.370 --> 00:03:58.290
+Porque elas limitam o offset para proteger a infraestrutura. Exatamente isso.
+
+53
+00:04:00.970 --> 00:04:05.490
+Mas aí você fala assim, pô, como que então, sei
+
+54
+00:04:06.870 --> 00:04:10.490
+lá, o Instagram, o Twitter, o TikTok...
+
+55
+00:04:12.960 --> 00:04:18.000
+Como que eles me entregam
+
+56
+00:04:18.770 --> 00:04:24.970
+um scroll infinito? Certo? Você vai rolando e nunca termina.
+
+57
+00:04:25.400 --> 00:04:29.880
+Você sempre vai continuar fazendo esse scroll infinito.
+
+58
+00:04:30.530 --> 00:04:32.090
+Porque eles não usam offset.
+
+59
+00:04:32.850 --> 00:04:38.480
+Certo? Então eles não têm esse problema aqui. Que na página 1, 0 linhas descartadas.
+
+60
+00:04:38.540 --> 00:04:42.850
+E na página 100 mil, 2 milhões de linhas descartadas. Eles não têm esse problema.
+
+61
+00:04:44.510 --> 00:04:48.130
+Por que eles não têm esse problema? Porque eles não usam o offset.
+
+62
+00:04:48.650 --> 00:04:52.690
+Eles usam uma outra coisa que se chama Keyset Pagination.
+
+63
+00:04:53.070 --> 00:04:55.780
+Que é o cursor que eu comentei. Certo?
+
+64
+00:04:58.230 --> 00:04:59.970
+Imagina assim, você está lendo um dicionário.
+
+65
+00:05:00.230 --> 00:05:02.530
+Acho que o dicionário... Ninguém lê dicionário,
+
+66
+00:05:02.650 --> 00:05:04.170
+né? Mas eu acho que é um bom exemplo pelo tamanho.
+
+67
+00:05:04.790 --> 00:05:07.630
+Você parou de ler o dicionário e fechou. Certo?
+
+68
+00:05:08.490 --> 00:05:10.030
+Se a gente for fazer uma analogia,
+
+69
+00:05:10.050 --> 00:05:12.810
+o offset você teria que abrir o dicionário da primeira página.
+
+70
+00:05:13.280 --> 00:05:15.940
+E começar a olhar todas as palavras que você já
+
+71
+00:05:15.940 --> 00:05:21.510
+leu até chegar à palavra que você estava. Isso é o offset.
+
+72
+00:05:21.630 --> 00:05:29.020
+O cursor é você colocar o marcador de página na palavra que você parou. Ou seja,
+
+73
+00:05:29.140 --> 00:05:32.080
+quando você volta, você não lê desde a primeira página de novo.
+
+74
+00:05:32.100 --> 00:05:34.660
+Você já abre direto onde você marcou.
+
+75
+00:05:36.860 --> 00:05:39.460
+No SQL, em
+
+76
+00:05:40.070 --> 00:05:45.050
+vez de offset, você passa a última linha que você viu.
+
+77
+00:05:45.930 --> 00:05:50.290
+Então, por exemplo, o RID maior que 1500, por exemplo.
+
+78
+00:05:51.190 --> 00:05:55.010
+E aí, com isso, o
+
+79
+00:05:55.710 --> 00:06:00.930
+posto pega o índice da árvore B lá do banco,
+
+80
+00:06:01.110 --> 00:06:04.770
+do ID, e cai instantaneamente na linha 1500,
+
+81
+00:06:05.090 --> 00:06:09.870
+em fração de milissegundos. Ele lê apenas, se você pôr lá limite 10,
+
+82
+00:06:10.050 --> 00:06:12.570
+ele vai ler só os próximos 10 blocos.
+
+83
+00:06:13.470 --> 00:06:17.900
+Então, a performance... ela é linear e ultra rápida,
+
+84
+00:06:17.920 --> 00:06:21.040
+não importa se você está na página 1 ou na página 1 milhão, entendeu?
+
+85
+00:06:21.800 --> 00:06:28.400
+Porque você vai passar no seu select o ID da linha que você parou, perfeito?
+
+86
+00:06:30.930 --> 00:06:33.250
+Então, vamos
+
+87
+00:06:35.490 --> 00:06:41.270
+lá, de novo a relação, né? Em vez de eu pular 100 mil linhas lendo da 1 até 100 mil,
+
+88
+00:06:41.330 --> 00:06:46.880
+eu já vou direto para a linha certa passando isso no meu... no meu select,
+
+89
+00:06:47.080 --> 00:06:50.480
+o RID maior que 1500, por exemplo, que a gente usou aqui.
+
+90
+00:06:52.270 --> 00:06:57.380
+Então, isso aqui fecha mais ou menos um pouco esse módulo de nivelamento,
+
+91
+00:06:57.620 --> 00:07:01.000
+tá? A diferença aqui de offset e de cursor.
+
+92
+00:07:01.300 --> 00:07:03.520
+Para a gente entender que quando a gente escala o offset,
+
+93
+00:07:03.860 --> 00:07:05.980
+ele não fica tão performático,
+
+94
+00:07:06.000 --> 00:07:09.840
+não fica tão legal. Muito bom. A gente passou aqui então, ó,
+
+95
+00:07:10.640 --> 00:07:14.520
+por tipo, por, vamos lá, custo de data, string,
+
+96
+00:07:15.560 --> 00:07:19.140
+quando usar numeric, quando não usar numeric,
+
+97
+00:07:19.140 --> 00:07:23.780
+quando usar text, baixar, checks, constraints.
+
+98
+00:07:25.960 --> 00:07:29.200
+Isso aqui que a gente falou já é a base para
+
+99
+00:07:29.200 --> 00:07:32.020
+você estar pensando como um arquiteto de banco de dados,
+
+100
+00:07:32.100 --> 00:07:33.480
+modelagem de banco de dados.
+
+101
+00:07:33.780 --> 00:07:36.460
+E agora sim a gente consegue entrar um pouco mais e
+
+102
+00:07:36.460 --> 00:07:42.360
+detalhar um pouco mais das qualidades das ferramentas do Postgres mesmo,
+
+103
+00:07:42.480 --> 00:07:44.320
+como o MVCC.
+
+104
+00:07:45.970 --> 00:07:48.390
+Tipagem complexa e tudo mais, certo?
+
+105
+00:07:48.530 --> 00:07:51.930
+Então nos próximos vídeos a gente vai entrar um pouco mais
+
+106
+00:07:51.930 --> 00:07:58.450
+do que foge do geral de bancos e básico aqui de tipagem, por exemplo,
+
+107
+00:07:58.610 --> 00:08:02.730
+ou constraints e a gente vai entrar em
+
+108
+00:08:02.730 --> 00:08:06.590
+ferramentas e características específicas aqui do Postgres que fazem,
+
+109
+00:08:06.790 --> 00:08:10.850
+que trazem um diferencial para a aplicação dele no dia a dia,
+
+110
+00:08:10.910 --> 00:08:14.310
+certo? Então pessoal, até o próximo módulo aqui.
+

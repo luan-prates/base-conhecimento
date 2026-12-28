@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.980 --> 00:00:30.240
+Olá a todos, sejam bem-vindos à nossa aula 7.5. Nesta aula, teremos um tema extremamente importante, com impacto direto no bolso da tua empresa, que é monitoramento do custo do teu sistema por Tenant. Tudo bem? Vamos lá. Então, por que é tão importante monitorar o custo por Tenant? O teu sistema, o teu usuário do sistema, não pode ter um acesso ilimitado a todas as funcionalidades do teu sistema. Ou seja, ele não pode usar
+
+2
+00:00:30.410 --> 00:00:51.850
+demasiadamente por um custo único. E deve haver um billing justo para que clientes que usam muito pouco a tua plataforma, diretamente esse custo teu, vamos dizer assim, de manter esse software vai ser menor. Diferente daquele cliente que usa demasiadamente, que usa com muita substância,
+
+3
+00:00:52.340 --> 00:01:18.910
+o teu software que carrega muitos dados, que usa muitos queries, que insere muitos dados no teu banco, que consome muito desses dados também, que tem uma largura de banda muito alta, que demanda um banco de dados maior, uma aplicação com maior uso de recursos computacionais, ele vai ter um custo diferente para você, diferente daquele que tem um custo menor, que gera um uso menor para você. Então o billing tem que ser calibrado de acordo com esse uso, um billing justo de acordo com o cliente.
+
+4
+00:01:19.720 --> 00:01:49.110
+É muito importante você monitorar esse recurso para o quê? Para detectar anomalias, para aqueles clientes que podem estar com má-fé, podem até sofrer um ataque e tal, e você se proteger disso. Você precisa ter também um plano de capacidade, ou seja, de acordo com o aumento da quantidade de tênis, de uso desses tênis, você precisa escalar
+
+5
+00:01:49.550 --> 00:02:11.570
+Tenho um plano para escalar a minha infraestrutura também de acordo com esse crescimento. Eu não posso sempre manter aquele custo menor. Vamos dizer, eu tenho um ou dois usuários, o meu banco de dados vai ser um banco de dados extremamente pequeno. É muito diferente de quem tem 100 mil, 1 milhão de usuários. E assim, se você for parar para pensar, um dos maiores custos de cloud hoje é banco de dados.
+
+6
+00:02:12.040 --> 00:02:26.050
+Então você não pode já iniciar um projeto pagando o banco de dados mais caro da nuvem porque um dia eu não vou me preocupar com o plano de crescimento dele. Então você tem que sempre estar crescendo de forma elástica e de forma de acordo com a necessidade, tá bom?
+
+7
+00:02:26.470 --> 00:02:54.860
+Isso vai impactar diretamente as decisões de negócios. Os stakeholders precisam tomar decisões baseadas em dados. Então, monitorar o custo do software por tenant vai balizar essas decisões lá no estratégico. Então, é muito importante que você tenha esses dados muito claros e monitorados. Você também precisa estar em conformidade com lei. Talvez, onde você esteja ou em um nicho de negócio que você esteja, existam leis que exigem um certo tipo de monitoramento
+
+8
+00:02:55.210 --> 00:03:17.820
+a otimização desses custos, você precisa também otimizar, você também precisa cobrar a mais, quer dizer que tem uma conformidade ali que precisa cobrar um extra de acordo com aquele serviço, como também a redução, ou seja, otimizar o custo para você de acordo com a categoria do cliente, você pode colocar ele em um nicho de máquina, você pode colocar ele em outro nicho de máquina, então tudo isso
+
+9
+00:03:18.140 --> 00:03:46.880
+e muito mais, vai balizar decisões na sua engenharia de software, nas suas stakeholders, no seu negócio, baseado nesses dados monitoramentos. Então, por isso que ele é tão importante, certo? Então, quais são os tipos de métricas de custo que a gente tem? A primeira delas é o armazenamento. É disco? Pode ser que não seja uma coisa tão cara a princípio, mas quando vai crescendo a quantidade de dados, se for banco de dados, vai ficando muito caro.
+
+10
+00:03:47.250 --> 00:04:13.650
+Computação e processamento são um dos itens mais caros também, de você manter uso de CPUs, de memória, as tuas aplicações. Você precisa construir aplicações performáticas que lhe entreguem mais e gaste menos. Não aquelas que... Ah, eu vou usar a minha stack preferida. Obviamente, a stack que você mais manja é a stack que você vai desenvolver. Isso é óbvio, é a matemática certa. Mas também tem que pensar que eu não vou usar uma stack em uma cloud
+
+11
+00:04:13.920 --> 00:04:42.740
+onde, porque eu gosto, eu vou consumir muito e gastar muito, não faz sentido. A matemática, no final das contas, não bate, tá bom? Transferência de dados. Tem clouds que não cobram você a entrada de dados, mas toda a saída de dados ela te cobre. Então você também tem que tomar um certo cuidado com essa transferência de dados, não só essa entrada e saída, como também a transferência entre regiões. Então se você tiver clientes nos Estados Unidos e clientes no Brasil, se eu transferir esses dados, a transferência vai ser cobrada, tá?
+
+12
+00:04:43.180 --> 00:05:13.030
+Também existem as métricas de custo baseadas em quantidade de requisições que o cliente faz do seu software. Quanto mais requisições ele faz, mais ele pode ser cobrado e taxado por isso. Operações de banco de dados, o CRUD, quantas leituras, quantas escritas, quantos updates, quantos deletes. Processamento assíncrono, jobs, por exemplo, quantos jobs aquele cliente usa, quantos jobs são necessários. E chamada para serviços externos, por exemplo, o SendGrid. Ou seja, aquele cliente manda 10 mil e-mails por mês.
+
+13
+00:05:13.250 --> 00:05:42.830
+Você tem que computar isso também no BINI, que vai ser cobrado daquele cliente. Certo? E aí, como é que você desenha uma arquitetura de medição? Como é que você vai coletar esses dados de custo? Quais são os componentes que eu trouxe ali mais importantes? Ponto de captura, que são os instrumentation points, que são os pontos do código onde o consumo realmente acontece. Um exemplo ali é uma requisição, API, uma persistência no banco de dados, envio de e-mail lá através do seu provedor de e-mail,
+
+14
+00:05:43.270 --> 00:06:09.190
+Os eventos que são o quê? Tudo isso que acontece através dos pontos de captura gera um evento, que são esses dados capturados, tendente a dia, métrica, o amount, a data que ocorreu naquele evento. Vai ter um cara coletando esses eventos e reduzindo e transformando ele ali, através do processador que vai validar aquele dado, vai enriquecer e agregar eventos. E o local onde vai ser armazenado. Então, o banco de dados, de preferência,
+
+15
+00:06:09.430 --> 00:06:28.140
+que seja um Series Temporal, um InfluxDB, Timescan, Prometheus, que ali é um banco temporal, tá bom? E permite também você fazer agregações, ou seja, custo diário, custo mensal, custo por tenant, baseado nessas estruturas de dados que você montar. E o final é ali um API de dashboard de consulta, um Grafana.
+
+16
+00:06:28.380 --> 00:06:44.220
+o dashboard bonito para você monitorar, possa ser que dê para ter um negócio interessante você mostrar esse dashboard para o cliente, ou, de preferência, sempre o seu time interno para consultar o consumo e tomar decisões baseadas naquilo dali, tá certo? E aí eu coloquei um hashtagzinho aqui, eu recomendo muito,
+
+17
+00:06:45.000 --> 00:06:59.660
+Certeira. Ela é muito profissional. É o OpenTelemetry para coletar esses dados. O Prometheus para armazenar esse banco de dados e o Grafana para você ter esses dashboards de monitoramento. Beleza, pessoal? Arquitetura de medição é muito importante.
+
+18
+00:07:00.170 --> 00:07:24.110
+Agregação e cálculo do custo também têm a relacionar. Coletar essas métricas ali, ela é só o primeiro passo. Você, de acordo com onde ele passar, você vai coletar. Agora você também precisa agregar esses dados e calcular esses custos. Agrupar essas métricas por tênis, por período, seja dia, semana, mês, ano. Calcular esses totais. Não precisa você estar sempre com o dado bruto. Vai gerando esses valores ali de acordo com a tua forma de cobrar, a tua forma de medir.
+
+19
+00:07:25.090 --> 00:07:41.440
+Ah, toda vez que eu vou calcular, eu vou lá todos os dias, recalculo tudo. Não, já vai agrupar esses valores. Defina também uma tabela de preço unitário para cada métrica. Por exemplo, um centavo por cada mil chamada de API, dez centavos a cada um giga de armazenamento por mês.
+
+20
+00:07:41.440 --> 00:08:08.410
+E aí você vai fazer o cálculo de custo, que é a métrica que você está trabalhando, versus o preço unitário. Eu trouxe um exemplo para você entender, e o custo total. Baseado com isso, você pode começar a pensar em plano de descontos, ou plano básico, plano premium, plano enterprise, de acordo com aquilo dali. Você consegue fazer aquele free tier, um plano básico de acordo com a cobrança do que ele usa, um plano premium de acordo com o volume daqueles clientes que usam muito, e aí você vai fazer a matemática do seu negócio.
+
+21
+00:08:09.540 --> 00:08:34.740
+Uma coisa importante é alerta do custo anômalo. O que é isso? Essa é uma métrica extremamente fundamental, porque ela vai alarmar para você certas anomalias. E isso vai fazer com que? Evite surpresa, ou seja, clientes irritados porque vão ser cobrados ali. Poxa, eu pagava todo mês mil, me veio 10 mil. O que é isso? O que aconteceu? E para você também. Esse custo pode ser lá para você na hora de pagar a tua cloud. E é muito importante você ter esse tipo de alerta para controlar essas anomalias, porque pode ser que às vezes
+
+22
+00:08:34.960 --> 00:09:03.790
+Nem é o cliente que usou. Às vezes foi uma tentativa de invasão ou qualquer outra coisa assim, uma rotina que ficou presa no cliente, por aí vai, tá? Pre-showed de custo, ou seja, se o custo mensal está a passar um limite, vai alarmar. Ou seja, aquele cliente está ali. Então, passou isso aqui, alarma para mim. Taxa de crescimento, ou seja, o cliente normalmente vem consumindo a tanto tempo de acordo com os meses. Subiu 50% acima daquele ano, investigava. Está acontecendo alguma coisa de errado. Por que esse cliente
+
+23
+00:09:04.490 --> 00:09:23.980
+subiu tanto o custo dele. Fico de chamadas também. Aquele cliente sempre vai ali mil chamadas por mês de API. Olha, agora começou a aumentar para 10 mil chamadas. Tem alguma coisa errada, tá? E a taxa de erro. Se começar a ter muita requição que falhar, tem alguma coisa ali que está acontecendo de errado e você tem que investigar rapidamente.
+
+24
+00:09:24.210 --> 00:09:37.440
+Esses são os alertas mais interessantes para você ter relacionado ao custo, para evitar o que? Surpresas, né? E obviamente os clientes estarem irritados com você, certo? E aí a transparência para o cliente é outro tema extremamente importante. Use dashboards.
+
+25
+00:09:37.810 --> 00:09:55.060
+gráficos de uso, por exemplo, vou dar um exemplo de todas as clouds, né, mas aí para a AWS, a GCP, você tem lá o dashboard, você consegue ver o quanto você usou de banco, o quanto você usou de storage, o quanto você usou de recursos computacionais, seja máquina, os stateless lá, o serverless, né?
+
+26
+00:09:55.480 --> 00:10:21.320
+Então, é muito importante você trazer para o cliente esse gráfico de uso, a projeção de custo dele, o breakdown, a comparação e possíveis alertas para o cliente. Se ele tem direito a um plano de 10 gigas de storage, no momento que chegar ali a 9 gigas, o alarme apelhar, você só tem 10% disponível, reserve mais. Isso é até uma forma também de você aumentar o teu faturamento. E deixa muito transparente para o cliente, gente, é fundamental.
+
+27
+00:10:21.660 --> 00:10:42.480
+que a gente se sente que está com uma pessoa, uma empresa idônea, uma empresa honesta, com uma cultura forte, isso daí gera realmente um valor muito diferencial para o teu negócio, tá bom? E aí, quais são os desafios e boas práticas em relação a esse tema? O primeiro desafio é você ter precisão desses dados. É um desafio interessante, tá, pessoal?
+
+28
+00:10:42.880 --> 00:11:09.500
+você medir, pegar os pontos certos de entrada. Eu quero medir através disso aqui, e lá no final está com essa precisão milimétrica. Então é muito importante e é um desafio alto. Latência também, o tempo que leva para esses dados estarem atualizados, o coletor ali, pode ser um coletor manual também. A escalabilidade, porque é muito dado, vai crescendo, a gente vai crescendo esses dados todo dia usando, vai enchendo esse banco, vai ser realmente um banco muito grande, com muito dado.
+
+29
+00:11:09.770 --> 00:11:26.880
+E o que eu coloquei ali, justiça. O preço justo. Você mostrar ali como é justo para o cliente. Eu tenho custo para cada storage de um giga de tanto. Eu faço meus custos administrativos, o meu lucro, e aí eu separo para saber. Isso aqui é o justo para o cliente.
+
+30
+00:11:27.450 --> 00:11:56.680
+E a mudança de preço, como é que vai mudar o preço de acordo com o dólar, de acordo com mudanças no mercado brasileiro e etc. Então, isso é o maior desafio. Você está sempre calibrando isso aí, sempre atento a essas coisas. E as boas práticas é o meeting granular. Sempre faça ele granularzinho. Olha, o giga é isso, o dia de estalagem, o banco de dados é aquilo. Faz sempre no mínimo, tá? Auditoria é muito importante, tá? Transparência com o cliente, testes para poder validar isso, versionamento de preço,
+
+31
+00:11:57.020 --> 00:12:14.800
+E é interessante para algumas empresas colocar um free tier ali, um teste grátis, você pode testar a plataforma por X dias, ou de acordo a um limite de capacidade, você pode até 10 notas fiscais, etc. E o monitoramento, gente, o monitoramento é fundamental.
+
+32
+00:12:14.800 --> 00:12:42.490
+É o tema da aula. Você tem que monitorar esse custo e ter um ferramental interessante para monitorar esse custo, tá? Senão você vai navegar no escuro e cego, tá certo? E aí eu trouxe aqui uma tabela interessante. Alguns tipos de modelo, o flat rate. Como é que funciona? Os clientes pagam por valor fixo por mês, que é o tradicional, né? Qual é a vantagem desse método? Você tem ali a previsibilidade. E é simples de entender. Se eu tenho 1.000 clientes que pagam R$99 por mês, é R$99 x 1.000. A desvantagem dele é que é difícil de escalar com o crescimento. E você pode deixar dinheiro
+
+33
+00:12:42.850 --> 00:12:48.960
+de ganhar dinheiro, porque o cliente começou a usar mais, você está cobrando R$99 e o seu custo na cloud lá está aumentando.
+
+34
+00:12:50.040 --> 00:13:16.460
+Você tem que entender ali realmente se o teu negócio é interessante você manter esse tipo de modelo. O Pays as you go, ou seja, você vai cobrar pelo que o cliente consumiu, é o que a AWS faz, por exemplo, a GCP, ela vai cobrar você pelo que você usa. A vantagem é que ela é sempre justa, a gente paga pelo que usa. Eu não usei, não pago, usei, paguei. O ruim para você como negócio é que o custo é imprevisível para o cliente, porque...
+
+35
+00:13:17.560 --> 00:13:46.920
+Ele fica ali... Às vezes eu não sei quanto vai vir no meu mês, ou seja, eu usei pouco, esse mês veio 10, aí no outro mês eu precisei usar muito, veio 1.000 e eu não tinha aquele dinheiro, então fica um pouco ali meio complexo para ele, e midiço também fica meio complexo. Aí você pode colocar um exemplo, 1 centavo de dólar para cada 1.000 API chamadas. O tiering, que é a faixa de preço baseada em volume, também interessante. A vantagem é que o balanço tem simplicidade justo, ou seja, é o balanço entre os dois de cima. E ele é mais complexo que o preço fixo.
+
+36
+00:13:47.240 --> 00:14:16.400
+E aí você pode colocar ali, tanto é grátis, que é a crefritia, mas de tanto a tanto, desde 100 a 1 milhão de chamadas é um dólar, de 1.000 a 1.000.000 é 0,5, e aí você vai medindo. O modelo híbrido, que é o Flat Rate MySpace as you go, você já tem um limite, ou seja, você bota uma previsibilidade legal, que você tem uma previsibilidade até o limite, ou seja, até que até tanto o seu preço é 1.000 reais, é R$99, mas quando você começar a escalar, eu vou começar a cobrar para usar o que você está usando.
+
+37
+00:14:16.400 --> 00:14:38.290
+isso é muito interessante muito utilizado tá pessoal só que aí a desmontagem que você medir isso é mais complexo monitorar isso é mais complexo tá ou seja o cliente vai pagar 90 por mês e mais mil a excedência ali etc e os comitmentes que é o que o cliente se compromete com o volume e o desconto se atingir aquilo dali tá o legal que a previsibilidade da receita incentiva o cliente a crescer olha
+
+38
+00:14:38.290 --> 00:15:08.110
+É isso aí. E a desvantagem é que ele é extremamente mais complexo e o risco é se o cliente não gastar também, certo? O cliente se compromete com mil reais por mês, mas só usou 10%. E aí fica meio complexo para você isso aí. Qual a ideia desta aula? Qual o cerne desta aula, o core? É a transparência que você tem que ter para o teu negócio, para os teus executivos e também para o teu cliente. Porque isso vai gerar o quê? Confiança.
+
+39
+00:15:08.800 --> 00:15:28.800
+Confiança nos dados, confiança nas decisões, confiança na relação entre cliente e fornecedor. E aí você vai também ter a oportunidade de alinhar incentivos com os seus clientes, aumentando o seu faturamento. Beleza? Próxima aula, vamos falar de princípios do Clean Equity Theory voltados para a multitenância. Beleza, pessoal? Te vejo lá.
+

@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:24.910
+Pessoal, nessa aula eu vou apresentar pra vocês uma visão geral do Kafka, os seus componentes mais básicos, a sua anatomia, pra que você, que nunca teve contato com o Kafka, consiga criar aí o seu primeiro produtor e consumidor. Mas nas próximas aulas nós faremos isso juntos também. Porém eu acho legal nós falarmos aqui de alguns conceitos pra que fique mais fácil de nós entendermos o exemplo que nós iremos criar.
+
+2
+00:00:24.910 --> 00:00:47.670
+Então vamos lá. Um dos objetivos do Kafka é desacoplar produtores de consumidores, não só do Kafka, porém de todos os sistemas aí de mensageria em geral. Então nós temos aqui de um lado, vou colocar aqui de verde, um produtor de mensagens. Então nós temos aqui produtor e nós temos do outro lado um
+
+3
+00:00:48.330 --> 00:01:12.980
+consumidor. Então, essas aplicações aqui, elas têm seus objetivos específicos. Um produtor de mensagens, ele vai ser uma aplicação que, quando um determinado evento acontece nessa aplicação, ele deseja notificar outras aplicações de que aquilo aconteceu. Ele não sabe quais são as outras aplicações, porém ele sabe que existem aplicações interessadas
+
+4
+00:01:12.980 --> 00:01:42.530
+naquele evento. Já do lado das aplicações consumidoras, nós temos aplicações que elas, de fato, precisam saber quando alguma coisa aconteceu na aplicação produtora. E para simplificar, já que nós estamos começando, eu vou criar aqui um desenho bem simples, um diagrama bem simples, onde nós temos um único produtor, onde nós temos também um único consumidor. Bom, aqui no meio nós vamos ter, então, o Kafka. Nós vamos ter o broker do Kafka, tá?
+
+5
+00:01:43.220 --> 00:02:08.820
+O broker nada mais é do que uma instância do Kafka rodando em um determinado servidor. Então, nós temos aqui broker, beleza. Agora, nesse broker nós podemos enviar mensagens de tipos diferentes. Nós podemos enviar, por exemplo, os eventos de pedido realizado, compra realizada de requirements, por exemplo, ou de nota fiscal emitida, de estoque atualizado, enfim, existem vários eventos
+
+6
+00:02:08.820 --> 00:02:32.210
+várias mensagens de diferentes tipos que nós podemos enviar através desse broker. E para que a gente facilite tanto a produção como o consumo, o ideal é que a gente consiga categorizar essas mensagens, de tal forma que o consumidor consegue dizer para o broker bem facilmente que ele está interessado somente nas mensagens do tipo pedido realizado, por exemplo.
+
+7
+00:02:32.210 --> 00:02:50.920
+Para isso, nós temos os tópicos. Os tópicos, eles permitem que nós categorizemos as mensagens, tá? Então, imagine aí um tópico como uma categorização de mensagens, de tal forma que quando o consumidor, ele busca as mensagens do Kafka, ele começa a consumir as mensagens do Kafka,
+
+8
+00:02:50.920 --> 00:03:11.550
+ele sempre consome as mensagens de um tópico específico. É possível consumir de mais de um tópico, porém vamos simplificar aqui, vamos imaginar que aquele consumidor vai consumir somente de um tópico porque ele está interessado somente em um tipo de mensagem, em um tipo de evento. Então, beleza. Então nós vamos ter aqui dentro do nosso broker
+
+9
+00:03:12.580 --> 00:03:33.370
+Opa, acabei alterando aqui esse produtor. Nós vamos ter aqui dentro do nosso broker vários tópicos, tá? Nesse exemplo aqui eu vou colocar somente dois tópicos. Então nós vamos ter aqui o tópico que eu vou chamar de tópico 0. Opa, tópico 0 e nós vamos ter também o...
+
+10
+00:03:34.280 --> 00:04:03.400
+Tópico 1. Deixa eu só alinhar aqui corretamente. Beleza. Esse tópico 1 aqui é só para nós entendermos que podem haver mais de um tópico em um broker. Então, quando nós vamos produzir, nós produzimos para um tópico. O produtor sempre produz um tópico e um consumidor sempre consome de um tópico.
+
+11
+00:04:04.580 --> 00:04:32.410
+A questão é que esse tópico aqui, na verdade, ele é organizado em partições. E esse conceito de partições é um dos conceitos mais importantes. É preciso nós entendermos a fundo o que são essas partições. Porém, do ponto de vista tanto da aplicação produtora como da aplicação consumidora, geralmente nós não estamos interessados na partição em si. Nós sempre produzimos para o tópico e consumimos do tópico.
+
+12
+00:04:32.410 --> 00:04:55.160
+Essa questão de partição geralmente é transparente para as aplicações, porém vai definir muito, por exemplo, quando nós precisarmos escalar a nossa aplicação, principalmente os consumidores, é importante nós conhecermos o conceito de partição. Para simplificar, vamos imaginar que existe aqui uma única partição.
+
+13
+00:04:55.160 --> 00:05:05.280
+Vamos ilustrar isso da seguinte forma. Nós teremos aqui a nossa partição. Essa partição, eu vou chamar ela de partição zero mesmo.
+
+14
+00:05:06.700 --> 00:05:28.590
+Deixa eu colocar aqui em outro lugar. Partição zero. Beleza. Então, essa daqui é a nossa partição. E imagine essa partição como sendo um espaço em disco, um espaço contínuo em disco. E à medida que as mensagens chegam nesse tópico, elas vão sendo colocadas na partição de forma sequencial, certo?
+
+15
+00:05:28.590 --> 00:05:49.780
+E todas as mensagens são adicionadas com a operação de append-only. Nós não vamos ter, como eu já disse, atualização, exclusão e assim por diante. Então, quando o produtor começa a produzir as mensagens, nós vamos ter aqui o Kafka adicionando, vou colocar aqui de vermelho, essas mensagens aqui nessa partição.
+
+16
+00:05:49.780 --> 00:06:19.770
+E quando a mensagem é adicionada, o Kafka atribui o valor inteiro a essa mensagem que nós chamamos de offset. É um valor único dentro da partição, é um valor que identifica aquela mensagem. Então, produziu aqui a primeira mensagem, o Kafka vai atribuir, por exemplo, o offset 0. Produziu a segunda mensagem, o Kafka atribui o offset 1. Produziu outra mensagem, o Kafka vai atribuir aqui o próximo offset e assim por diante.
+
+17
+00:06:19.770 --> 00:06:40.000
+E bom, quando o consumidor começa a consumir essas mensagens, ele pode informar qual é o offset que ele deseja começar a consumir. Qual é o primeiro offset que ele deseja consumir. Então ele poderia dizer aqui, esse consumidor que ele vai começar a consumir a partir do offset 0. E aí o Kafka então vai...
+
+18
+00:06:40.000 --> 00:06:55.220
+entregar essa mensagem aqui para esse consumidor. Quando esse consumidor terminar de realizar o processamento, ele vai realizar o que nós chamamos de commit, ou seja, ele vai dizer para o Kafka, olha, essa mensagem aqui já foi consumida, portanto,
+
+19
+00:06:55.490 --> 00:07:19.120
+Registre aí no broker que para esse consumidor essa mensagem já foi consumida. Por quê? Se o consumidor cair e se eu tiver aí uma outra instância que depois for iniciado e começar a ler as mensagens dessa partição, o meu broker ele sabe que para aquele consumidor ele já pode entregar as mensagens a partir do offset 1.
+
+20
+00:07:19.120 --> 00:07:39.300
+porque o offset 0 já foi consumido, até o offset 0 nós já não precisamos mais reprocessar porque aquela mensagem foi processada anteriormente, beleza? Então esse conceito de offset, ele é muito importante. Agora, tem um ponto também que nós precisamos entender, eu coloquei aqui desse lado consumidor
+
+21
+00:07:39.520 --> 00:08:08.110
+Porém, o que acontece é que os nossos consumidores, todo e qualquer consumidor que nós temos, está dentro de um Consumer Group. Então, eu vou colocar aqui. Mesmo que seja somente um consumidor, esse carinha está sempre dentro de um Consumer Group, tá? Então, como nós temos somente um, eu vou colocar aqui... Group 0, tá? O que isso significa? Significa que cada mensagem...
+
+22
+00:08:08.650 --> 00:08:37.200
+que nós recebermos aqui nessa partição ou nesse tópico, será entregue uma única vez para esse grupo de consumidores. Ou seja, eu não quero processar a mensagem duas vezes para essa aplicação. Isso é importante pelo seguinte. Imagina que eu preciso escalar a minha aplicação, que eu preciso ter mais consumidores, tá? Eu vou e crio aqui uma nova instância da minha aplicação. Dessa forma eu tenho dois consumidores aqui trabalhando para mim. Um consumidor que eu posso chamar de consumidor zero e
+
+23
+00:08:39.120 --> 00:09:01.040
+consumidor 1 tá bom nesse exemplo aqui não vai funcionar da forma como estou mostrando como a partição somente eu precisaria ter pelo menos duas partições para que este exemplo aqui faça sentido mas vamos abstrair essa ideia tá quando nós temos um grupo de consumidores essa mensagem aqui zero vai ser entregue para
+
+24
+00:09:01.040 --> 00:09:27.690
+um único consumidor dentro desse grupo, ou para consumidor 0 ou para consumidor 1. Essa mensagem nunca será entregue para dois consumidores, para mais de um consumidor aqui dentro desse grupo. Agora, se eu tiver um outro grupo, vamos pegar aqui um outro grupo, grupo 1, por exemplo. Vamos supor que ele tenha somente esse consumidor 0 aqui dentro do grupo 1.
+
+25
+00:09:28.580 --> 00:09:51.430
+Bom, nesse caso, a mensagem 0 vai ser entregue para um desses consumidores aqui dentro do grupo 0, mas vai ser entregue também para os consumidores do grupo 1. E da mesma forma, o grupo 1 vai receber a mensagem somente uma vez, somente um dos consumidores aqui dentro, se ele tivesse mais, receberia esta mensagem. Como ele tem só um, então o consumidor 0 sempre vai receber as mensagens.
+
+26
+00:09:51.430 --> 00:10:11.110
+Certo? Por que que é isso? Por que que eu preciso de ter esses grupos de consumidores? Então vamos imaginar, nesse mesmo exemplo aqui de um e-commerce, que um pedido foi realizado. Quando um pedido é realizado, eu preciso de emitir uma nota fiscal. Pra isso eu tenho uma aplicação que ela é responsável por emitir as notas fiscais de todos os pedidos do meu e-commerce.
+
+27
+00:10:11.480 --> 00:10:30.800
+Beleza, todas as compras realizadas precisam passar por este microserviço que nós podemos chamar aqui de grupo zero, tá? Imagina que esses consumidores aqui são justamente essas aplicações que geram essas notas fiscais, beleza? Então nós podemos colocar aqui inclusive NF de nota fiscal. Eu não posso gerar...
+
+28
+00:10:30.800 --> 00:10:50.630
+Mais de uma nota fiscal para o mesmo pedido, tá? Cada pedido ele vai gerar uma única nota fiscal. Então eu preciso garantir que essa mensagem vai chegar somente para uma das instâncias da minha aplicação. E é por isso que eu utilizo um grupo de consumidores. Agora, quando eu faço um pedido eu preciso, por exemplo, dar baixa no estoque.
+
+29
+00:10:50.630 --> 00:11:13.060
+Então, nesse caso, eu tenho uma outra aplicação com um outro propósito que precisa também ser notificada dos pedidos realizados. É o mesmo evento, porém gera um outro efeito colateral que é manipulado por uma outra aplicação. Nesse caso, eu preciso também que esse pedido aqui zero, representado pelo offset zero, chegue aqui nessa aplicação que dá baixa no estoque.
+
+30
+00:11:13.060 --> 00:11:41.740
+Beleza? Então é por isso que eu tenho esses grupos de consumidores que garantem que cada mensagem passará por cada um dos grupos, porém ela não será duplicada dentro daquele grupo. Beleza? Então eu acho que inicialmente esse daqui é o conceito principal que nós precisamos entender e somente com esse conceito nós já vamos conseguir aí desenvolver o nosso primeiro produtor e o nosso primeiro consumidor.
+
+31
+00:11:41.740 --> 00:12:06.970
+Então, nós podemos resumir os conceitos que nós vimos nessa aula da seguinte forma. Nós temos aqui, em primeiro lugar, o broker, que nada mais é do que a instância do Kafka, um servidor rodando o Kafka, e como o Kafka é um sistema distribuído, nós conseguimos ter vários brokers e formar um cluster. Então, o cluster vai ser o conjunto de brokers, e as nossas aplicações conseguem se conectar
+
+32
+00:12:07.140 --> 00:12:35.150
+a esses brokers que formam o nosso cluster. Nós vimos também o conceito de produtor, que é aquele que notifica eventos a outras aplicações, produzindo mensagens. Produzindo mensagens. Essas mensagens são recebidas pelo consumidor, que processa
+
+33
+00:12:36.890 --> 00:13:06.790
+as mensagens de um determinado tipo de evento. Novamente, um consumidor pode processar mensagens de mais de um tópico, porém, isso não é tão comum. Geralmente, um consumidor está preparado para receber as mensagens de um tópico específico. Nós vamos ter também o conceito de mensagem. Nós falamos de mensagem, porém, uma mensagem para o Kafka nada mais é do que as informações
+
+34
+00:13:06.790 --> 00:13:22.370
+do evento e pra ele não interessa o formato tá pra ele é simplesmente uma sequência binária nada mais é do que um array de bytes eu posso colocar o que eu quiser dentro de um tópico é claro que é muito importante nós assegurarmos que
+
+35
+00:13:22.370 --> 00:13:50.150
+O formato de uma mensagem para um tipo específico de evento será sempre o mesmo, para que eu tenha compatibilidade entre produtores e consumidores. Para isso, nós temos um outro componente que é o esquema, o esquema registry, que vai garantir o formato das nossas mensagens. Porém, isso é tópico para uma outra aula. Nós vimos também o conceito de tópicos, que seria a categorização das mensagens. Então...
+
+36
+00:13:50.750 --> 00:13:55.070
+produtores produzem mensagens.
+
+37
+00:13:56.240 --> 00:14:20.990
+em tópicos e consumidores consomem mensagens de tópicos. Basicamente isso. Porém, nós vimos também que os tópicos são compostos por partições. Então, nós temos as nossas partições, que são, poderíamos dizer aqui, espaços sequenciais
+
+38
+00:14:22.530 --> 00:14:41.460
+sequenciais em disco, onde as mensagens de fato estão persistidas. Então, é onde as mensagens são persistidas em espaço sequenciais, utilizando aquelas operações de append only e compõem
+
+39
+00:14:43.370 --> 00:15:11.280
+os tópicos, tá? E é importante também notar que uma partição ela pertence exclusivamente a um tópico. Você não vai ter uma partição que pertence a vários tópicos diferentes. Isso aí é algo interessante. Um tópico tem várias partições, uma partição pertence exclusivamente a um tópico. E bom, eu acho que é isso, tá? Basicamente os principais componentes são esses, mas nós precisamos entrar aqui em vários detalhes de cada um deles, tá? Nós faremos isso a partir das próximas aulas.
+

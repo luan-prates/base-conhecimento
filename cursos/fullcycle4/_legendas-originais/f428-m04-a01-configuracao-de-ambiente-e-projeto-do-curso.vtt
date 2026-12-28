@@ -1,0 +1,734 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.660
+Então vamos começar a meter a mão na massa, nós vamos construir uma API REST.
+
+2
+00:00:05.080 --> 00:00:09.420
+Aqui nesse capítulo o foco é trabalhar com o JWT do lado back-end,
+
+3
+00:00:09.540 --> 00:00:12.360
+então nós vamos construir essa API REST com algumas coisas,
+
+4
+00:00:12.880 --> 00:00:16.680
+ir acrescentando ali o JWT, depois vem a parte de autorização,
+
+5
+00:00:16.960 --> 00:00:19.900
+mas nós vamos ver também o JWT do lado front-end, enfim.
+
+6
+00:00:20.420 --> 00:00:24.340
+Então nós vamos usar o Node.js para construir essa API REST,
+
+7
+00:00:24.820 --> 00:00:26.200
+Node com TypeScript,
+
+8
+00:00:26.700 --> 00:00:34.000
+porque é uma stack que vai ser fácil para todo mundo entender, independente se você tem experiência com outras linguagens.
+
+9
+00:00:34.840 --> 00:00:40.940
+Então só é necessário que você tenha o Node.js instalado na sua máquina, pelo menos a versão 23.
+
+10
+00:00:41.900 --> 00:00:42.380
+são 23, tá?
+
+11
+00:00:41.980 --> 00:00:44.840
+Aqui eu só coloco um asterisco para a questão do Windows.
+
+12
+00:00:44.180 --> 00:00:46.080
+Aqui eu só coloco um asterisco para a questão do Windows. Se você ainda não
+
+13
+00:00:46.080 --> 00:00:48.120
+está utilizando o WSL, recomendo muito
+
+14
+00:00:48.120 --> 00:00:49.840
+que você use, porque vai ser um Linux
+
+15
+00:00:49.840 --> 00:00:52.140
+que você vai ter na sua máquina e vai ser muito bom
+
+16
+00:00:52.140 --> 00:00:54.140
+para a sua carreira. Tem como
+
+17
+00:00:54.140 --> 00:00:56.220
+até fazer a instalação aqui via gerenciador
+
+18
+00:00:56.220 --> 00:00:56.900
+de pacotes.
+
+19
+00:00:57.820 --> 00:01:00.080
+Dê preferência aqui para a NVM, no caso, se você
+
+20
+00:01:00.080 --> 00:01:05.940
+estiver no Windows mesmo, sem WSL ele não vai dar essa opção. Você pode usar aqui essa que ele está mostrando.
+
+21
+00:01:06.080 --> 00:01:13.440
+Se você tiver o WSL no Windows, vai ser como se você estivesse no Linux, aí suporta aqui o NVM.
+
+22
+00:01:13.600 --> 00:01:18.600
+Mas eu acho que o NVM dá até para instalar ele de forma separada.
+
+23
+00:01:18.600 --> 00:01:23.340
+Se você digitar NVM na busca do Google, ele suporta também para o Windows.
+
+24
+00:01:23.560 --> 00:01:28.780
+Mas enfim, nós vamos usar banco de dados SQLite em memória,
+
+25
+00:01:29.120 --> 00:01:33.240
+então não é necessário nem banco de dados, eu quero um ambiente aqui muito simples
+
+26
+00:01:33.240 --> 00:01:37.820
+para que você possa acompanhar de forma eficiente as próximas aulas.
+
+27
+00:01:38.720 --> 00:01:43.260
+Então, toda vez que a gente quiser resetar o banco não vai ter problema nenhum,
+
+28
+00:01:43.260 --> 00:01:47.460
+só fazer um Ctrl C no editor de texto, que vai ser o VS Code, ele vai quiser resetar o banco, não vai ter problema nenhum. Só fazer um Ctrl-C ali no editor de texto, ver se é o VSCode,
+
+29
+00:01:48.040 --> 00:01:49.620
+ele vai acabar resetando o banco.
+
+30
+00:01:50.040 --> 00:01:51.760
+Vamos conhecer a nossa aplicação.
+
+31
+00:01:51.760 --> 00:01:55.940
+Então, é uma aplicação Node.js com seu próprio package JSON.
+
+32
+00:01:56.860 --> 00:01:58.540
+Nós vamos utilizar o framework Express,
+
+33
+00:01:58.760 --> 00:02:02.380
+que é um framework Node.js muito simples para criar aplicações web.
+
+34
+00:02:02.600 --> 00:02:08.160
+Ele vai dar só a estrutura para poder montar as rotas e o restante nós que escolhemos
+
+35
+00:02:08.160 --> 00:02:12.060
+como nós vamos fazer. A biblioteca Bcrypt vai ser
+
+36
+00:02:12.060 --> 00:02:15.900
+usada para poder criptografar o password para ser armazenado
+
+37
+00:02:15.900 --> 00:02:19.800
+no banco de dados, uma forma bem convencional de fazer isso.
+
+38
+00:02:20.260 --> 00:02:23.860
+Depois eu vou falar aqui do JWT, mas ele já está instalado também.
+
+39
+00:02:24.620 --> 00:02:29.140
+Tem o Cicolite 3, que vai ser a lib que vai permitir que a gente comunique com o banco Cicolite.
+
+40
+00:02:29.300 --> 00:02:34.960
+E o TypeRM, que vai ser um RM bem famoso da comunidade Node para facilitar ali o nosso trabalho,
+
+41
+00:02:35.100 --> 00:02:38.940
+criar entidades e não ter que fazer SQLs na mão.
+
+42
+00:02:39.220 --> 00:02:41.880
+Então, essas aqui são as dependências muito poucas, né?
+
+43
+00:02:45.980 --> 00:02:47.580
+E a parte de desenvolvimento, claro, que você tem ali o TypeScript rodando com Node, aí tem que configurar
+
+44
+00:02:47.580 --> 00:02:49.920
+instalar algumas bibliotecas, como
+
+45
+00:02:49.920 --> 00:02:51.960
+NodeMonkey, que vai permitir que a gente sempre
+
+46
+00:02:51.960 --> 00:02:54.180
+faça qualquer mudança
+
+47
+00:02:54.180 --> 00:02:56.040
+no código e ele recarregue
+
+48
+00:02:56.040 --> 00:02:58.220
+tudo. E tem algumas tipagens
+
+49
+00:02:58.220 --> 00:02:59.640
+também, que algumas libs
+
+50
+00:02:59.640 --> 00:03:02.000
+elas não trazem a tipagem do TypeScript, você
+
+51
+00:03:02.000 --> 00:03:06.020
+acaba tendo que instalar de forma separada, então instala-se aqui em Dev Dependence.
+
+52
+00:03:06.280 --> 00:03:12.560
+É a configuração também de TypeScript que já está pronta, não precisa mexer em nada.
+
+53
+00:03:13.480 --> 00:03:18.980
+A parte anterior, do primeiro exemplo com o JWT que eu já tinha feito na mão,
+
+54
+00:03:19.540 --> 00:03:22.940
+e a parte de Docs, continua da forma que está aqui no mesmo projeto,
+
+55
+00:03:22.940 --> 00:03:27.900
+então esse código fonte fica acessível para vocês que já estão aí no link do curso.
+
+56
+00:03:28.480 --> 00:03:32.060
+Mas vamos conhecer aqui a estrutura do nosso projeto. Eu já trouxe
+
+57
+00:03:32.060 --> 00:03:35.840
+aqui algumas coisas para que a gente possa ganhar
+
+58
+00:03:35.840 --> 00:03:39.960
+tempo. Então, a nossa aplicação começa nesse app
+
+59
+00:03:39.960 --> 00:03:43.580
+TS. Nós temos essas
+
+60
+00:03:43.580 --> 00:03:46.620
+70 linhas aqui construídas.
+
+61
+00:03:47.000 --> 00:03:50.640
+Aqui é a construção da aplicação Express, vai rodar aqui na porta 3000,
+
+62
+00:03:50.820 --> 00:03:52.280
+posso pegar de uma variável de ambiente.
+
+63
+00:03:53.360 --> 00:03:57.160
+Toda vez que você vê um app using, significa que é um midor.
+
+64
+00:03:58.380 --> 00:04:00.600
+O Express trabalha com esse conceito o tempo inteiro.
+
+65
+00:04:01.160 --> 00:04:03.500
+Então, o midor é algo que se processa ali,
+
+66
+00:04:03.500 --> 00:04:07.860
+depois que se recebe a requisição. Você pode escolher devolver uma
+
+67
+00:04:07.860 --> 00:04:11.340
+resposta ou ir passando para próximos Midrash. A gente tem
+
+68
+00:04:11.340 --> 00:04:15.900
+uma arquitetura em Cebola e uma hora chega
+
+69
+00:04:15.900 --> 00:04:19.680
+ali na rota que a gente quer, enfim. Então tem alguns Midrash aqui para
+
+70
+00:04:19.680 --> 00:04:23.700
+poder habilitar o suporte JSON no Express, logar
+
+71
+00:04:23.700 --> 00:04:25.160
+requests e responses,
+
+72
+00:04:27.200 --> 00:04:27.740
+isso aqui eu acrescentei na parte de lib,
+
+73
+00:04:31.960 --> 00:04:32.560
+apenas para que a gente mostre de uma forma mais legal ali no terminal,
+
+74
+00:04:34.000 --> 00:04:36.160
+bom para poder fazer debugs.
+
+75
+00:04:39.260 --> 00:04:39.380
+Tem um tratamento de erros para esses midrots,
+
+76
+00:04:41.360 --> 00:04:42.080
+porque daqui a pouco outros midrots vão vir aqui,
+
+77
+00:04:45.500 --> 00:04:46.140
+então aqui eu já vejo se tem algum erro acontecendo.
+
+78
+00:04:47.940 --> 00:04:48.940
+E aí eu tenho uma função aqui embaixo,
+
+79
+00:04:51.520 --> 00:04:52.060
+que vai ver se existe o erro de fato.
+
+80
+00:04:54.880 --> 00:04:56.460
+E aí vai formatar esse erro aqui com consoleError, tá?
+
+81
+00:04:58.520 --> 00:04:59.180
+Aí eu já tenho uma API de usuários,
+
+82
+00:05:01.640 --> 00:05:04.060
+e a gente vai acrescentando coisas durante o curso. E um tratamento de erros globais,
+
+83
+00:05:04.160 --> 00:05:06.980
+que vai servir para a própria API.
+
+84
+00:05:07.620 --> 00:05:13.860
+Ela vai utilizar a mesma função, mas esse middle executa depois das rotas.
+
+85
+00:05:13.860 --> 00:05:20.680
+Então é a mesma coisa que está aqui embaixo, é a forma de organizar a Icon Express,
+
+86
+00:05:21.000 --> 00:05:25.400
+e aqui embaixo o listen para rodar na porta 3000.
+
+87
+00:05:25.800 --> 00:05:28.920
+Vamos rodar aqui então o comando npm run dev.
+
+88
+00:05:29.700 --> 00:05:33.000
+Aí ele vai habilitar aqui para a gente.
+
+89
+00:05:33.060 --> 00:05:37.280
+Acho que eu tinha lixo do meu terminal aqui que eu tinha testado para ver se estava funcionando.
+
+90
+00:05:38.140 --> 00:05:43.680
+Vou abrir um terminal zeradinho aqui que ele vai não mostrar aquelas mensagens de cima.
+
+91
+00:05:43.680 --> 00:05:48.060
+Então ele está, Listen aqui na porta 3000. E aí eu
+
+92
+00:05:48.060 --> 00:05:51.800
+criei um arquivo HTTP para a gente poder testar a API de usuários.
+
+93
+00:05:53.400 --> 00:05:55.980
+A única extensão que
+
+94
+00:05:55.980 --> 00:06:00.080
+na verdade não é obrigado você instalar, mas eu vou usar ela bastante durante
+
+95
+00:06:00.080 --> 00:06:03.940
+o curso é o REST Client, que eu consigo fazer as requisições HTTP direto
+
+96
+00:06:03.940 --> 00:06:05.360
+do próprio VS Code.
+
+97
+00:06:05.540 --> 00:06:06.760
+Aí fica muito fácil.
+
+98
+00:06:08.060 --> 00:06:10.960
+Então, eu tenho já todos esses endpoints aqui
+
+99
+00:06:10.960 --> 00:06:13.760
+para poder criar um usuário, pegar um usuário,
+
+100
+00:06:13.900 --> 00:06:16.160
+atualizar um usuário e excluir um usuário.
+
+101
+00:06:16.280 --> 00:06:19.600
+Include básico, que eu já consigo fazer.
+
+102
+00:06:19.740 --> 00:06:21.200
+Então, aqui já tem um post
+
+103
+00:06:21.200 --> 00:06:24.960
+utilizando essa variável barra user.
+
+104
+00:06:28.120 --> 00:06:32.040
+Eu posso criar um usuário, ele está criando um usuário com id 2 porque eu já tenho um usuário padrão que é criado
+
+105
+00:06:32.040 --> 00:06:35.880
+toda vez que a aplicação é carregada, aí eu posso consultar
+
+106
+00:06:35.880 --> 00:06:40.240
+esse usuário, não mudou nada aqui, mas está vendo que aqui em cima
+
+107
+00:06:40.240 --> 00:06:44.000
+ele mudou ali, segundo, eu posso atualizar
+
+108
+00:06:44.000 --> 00:06:48.020
+esse usuário e excluir o usuário, aí ele vai retornar
+
+109
+00:06:48.020 --> 00:06:52.180
+ali em 204, que seria uma boa prática aí com
+
+110
+00:06:52.180 --> 00:06:56.160
+APIs REST, tá? Então, essa parte
+
+111
+00:06:56.160 --> 00:07:00.120
+de usuários está aqui na parte de router, nós vamos criar várias
+
+112
+00:07:00.120 --> 00:07:03.680
+coisas durante o curso também. Então, é o roteador
+
+113
+00:07:03.680 --> 00:07:05.520
+que abriga todas as rotas.
+
+114
+00:07:05.620 --> 00:07:08.320
+Então, aqui para poder pegar um usuário, criar um usuário,
+
+115
+00:07:10.240 --> 00:07:14.300
+atualizar um, excluir um, e toda a lógica de negócio,
+
+116
+00:07:15.080 --> 00:07:20.020
+eu coloquei dentro de camada de serviços e nós vamos falar sobre isso também durante o curso,
+
+117
+00:07:20.020 --> 00:07:26.260
+porque tem muito a ver com uma boa organização da questão de autorização e autenticação.
+
+118
+00:07:26.420 --> 00:07:29.280
+Lembra que eu falei que se você não organizar muito bem,
+
+119
+00:07:29.380 --> 00:07:31.820
+separar as coisas, acaba se misturando
+
+120
+00:07:31.820 --> 00:07:36.220
+e você torna a sua aplicação mais ineficiente, mais insegura?
+
+121
+00:07:36.460 --> 00:07:36.800
+Pois é.
+
+122
+00:07:37.320 --> 00:07:41.020
+Então, aqui eu tenho a criação sempre do meu serviço de usuário.
+
+123
+00:07:42.060 --> 00:07:44.780
+No caso, na teu Find by ID, para poder pegar um,
+
+124
+00:07:48.100 --> 00:07:51.960
+para que eu criar, recebo aqui do borrow e passo para o create. E aqui nós temos o nosso serviço de usuário.
+
+125
+00:07:52.060 --> 00:07:55.800
+Ele vai depender de um repositório, isso aqui é do type.orm
+
+126
+00:07:55.800 --> 00:08:00.120
+repositório de usuário para poder fazer as operações.
+
+127
+00:08:00.280 --> 00:08:02.460
+Então, eu quero pegar todos os usuários, tem o find,
+
+128
+00:08:02.460 --> 00:08:07.780
+findOne para poder pegar pelo id, para poder pegar pelo e-mail,
+
+129
+00:08:08.440 --> 00:08:12.820
+acrescentei algumas coisas aqui para poder ficar bacana todo o exemplo que a gente vai construindo.
+
+130
+00:08:12.940 --> 00:08:16.560
+Tem a parte de criação, do update, enfim.
+
+131
+00:08:16.760 --> 00:08:19.880
+E aqui a factory que está sendo usada ali no router,
+
+132
+00:08:20.600 --> 00:08:28.840
+ela faz aqui a criação da database connection, mas eu estou utilizando aqui o conceito de um singleton,
+
+133
+00:08:29.640 --> 00:08:38.700
+porque se o meu data source, que é a instância do type url, já existir, posso chamar ele mil vezes que ele não recria de novo.
+
+134
+00:08:38.960 --> 00:08:44.040
+Então aqui eu crio a conexão com o SQLite memória, passo todas as entidades envolvidas,
+
+135
+00:08:44.040 --> 00:08:48.220
+conexão com o SQLiteMemory, passo todas as entidades envolvidas e aqui eu já estou pedindo para ele fazer um synchronize e a inicialização
+
+136
+00:08:48.220 --> 00:08:51.940
+para que ele já crie as tabelas do banco de dados, então aqui está tudo muito
+
+137
+00:08:51.940 --> 00:08:55.040
+simples. Tenho aqui um método para poder fechar
+
+138
+00:08:55.040 --> 00:09:00.200
+a conexão caso a gente queira fazer alguns testes durante as aulas
+
+139
+00:09:00.200 --> 00:09:09.180
+e quando eu chamo esse método ele retorna todos os repositó Então, eu chamo aqui, pego o repositório que eu quero e passo para o meu serviço.
+
+140
+00:09:09.480 --> 00:09:09.740
+Pronto.
+
+141
+00:09:10.120 --> 00:09:12.080
+Vamos dar uma olhada na entidade.
+
+142
+00:09:12.400 --> 00:09:15.400
+Então, tem aqui a pasta de services e a pasta de entidade.
+
+143
+00:09:16.320 --> 00:09:21.900
+Então, eu tenho aqui o mapeamento, o objeto relacional, com ID, nome, e-mail e password.
+
+144
+00:09:23.900 --> 00:09:27.540
+E aqui um evento, tanto antes de inserir quanto antes de atualizar,
+
+145
+00:09:28.060 --> 00:09:31.340
+eu vejo se eu tenho alguma coisa em password, né?
+
+146
+00:09:32.140 --> 00:09:35.800
+E acabo fazendo ali um hash,
+
+147
+00:09:36.960 --> 00:09:41.600
+utilizando aqui o salt, a gente já falou isso aqui durante o curso,
+
+148
+00:09:42.300 --> 00:09:46.040
+o salt de 10, para que a gente tenha mais segurança, que seria o mínimo.
+
+149
+00:09:46.480 --> 00:09:49.960
+Aqui é o hash do password, e aqui a comparação dele,
+
+150
+00:09:49.960 --> 00:09:54.700
+quando eu quiser fazer o login, eu passo um password,
+
+151
+00:09:54.880 --> 00:09:58.980
+comparo com o que eu tenho, utilizando tudo o bcrypt,
+
+152
+00:09:59.440 --> 00:10:02.060
+que vai gerar a criptografia da nossa senha,
+
+153
+00:10:02.160 --> 00:10:07.580
+aqui um 2JSON, para que a gente possa retornar esse usuário sem a senha, se eu quiser
+
+154
+00:10:07.580 --> 00:10:11.740
+fazer igual aquela response que está aparecendo ali só com os três dados
+
+155
+00:10:11.740 --> 00:10:15.840
+enfim, então aqui eu tenho todo
+
+156
+00:10:15.840 --> 00:10:19.820
+o arco da minha aplicação, olha só todas as chamadas que a gente fez com aquele
+
+157
+00:10:19.820 --> 00:10:23.580
+log que eu coloquei, tem request, response, aí tem aqui o horário
+
+158
+00:10:23.580 --> 00:10:25.720
+status code, isso aqui serve
+
+159
+00:10:25.720 --> 00:10:27.620
+para que a gente faça o debug, porque
+
+160
+00:10:27.620 --> 00:10:30.020
+sempre que se erra alguma
+
+161
+00:10:30.020 --> 00:10:31.940
+coisa, é interessante ver o que
+
+162
+00:10:31.940 --> 00:10:33.960
+está acontecendo. Toda vez
+
+163
+00:10:33.960 --> 00:10:35.900
+que eu fizer
+
+164
+00:10:35.900 --> 00:10:36.580
+um save,
+
+165
+00:10:36.580 --> 00:10:38.580
+ele vai
+
+166
+00:10:38.580 --> 00:10:40.840
+matar o servidor antigo e recria
+
+167
+00:10:40.840 --> 00:10:42.440
+um novo, mas eu coloquei uma
+
+168
+00:10:42.440 --> 00:10:44.300
+fixture, que são dados de teste,
+
+169
+00:10:44.520 --> 00:10:48.120
+que é o arquivo fixture que está aqui embaixo, para que a gente
+
+170
+00:10:48.120 --> 00:10:52.060
+já possa carregar alguns dados padrões, não precisa toda hora acessar
+
+171
+00:10:52.060 --> 00:10:55.540
+aqui o HTTP para poder fazer a criação dos dados.
+
+172
+00:10:55.740 --> 00:11:00.300
+Então, toda vez que eu salvar, como ele vai
+
+173
+00:11:00.300 --> 00:11:04.420
+recriar a conexão com o banco de dados em memória, eu perco todos os dados.
+
+174
+00:11:06.020 --> 00:11:07.840
+Obviamente isso tem vantagem e desvantagem, mas a vantagem é que eu não preciso
+
+175
+00:11:07.840 --> 00:11:09.420
+ficar limpando o banco de dados toda hora.
+
+176
+00:11:09.840 --> 00:11:12.040
+Então a gente já vai ter um usuário administrador
+
+177
+00:11:12.040 --> 00:11:13.880
+já criado
+
+178
+00:11:13.880 --> 00:11:15.560
+sempre quando
+
+179
+00:11:15.560 --> 00:11:17.920
+eu formatar,
+
+180
+00:11:18.040 --> 00:11:19.920
+ou melhor, quando eu fizer um Ctrl C.
+
+181
+00:11:20.220 --> 00:11:21.960
+Então essa aqui é a nossa aplicação.
+
+182
+00:11:22.900 --> 00:11:29.900
+A gente vai começar a acrescentar tudo o que é necessário aqui para que a gente possa ter uma boa autenticação e autorização.
+
+183
+00:11:30.120 --> 00:11:35.500
+Então, preparados pessoal? Vamos embora então, é isso aí e até a próxima.
+

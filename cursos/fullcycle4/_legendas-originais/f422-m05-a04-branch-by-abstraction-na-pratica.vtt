@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.990
+Bom pessoal, nessa aula nós veremos aquilo que eu mostrei pra vocês na aula anterior funcionando na prática. Aqui dentro de Application nós temos o Event Render que eu mostrei pra vocês, que é o Event Render Payment Status Changed Event Render. Aqui dentro, anteriormente nós tínhamos aquela lógica de atualizar o status da reserva, mas observe que eu já fiz a alteração. Eu já substituí toda aquela lógica por uma chamada a uma abstração.
+
+2
+00:00:23.990 --> 00:00:46.570
+Então, observe que aqui a única coisa que eu tenho é ireservations gateway, que é uma interface, e eu chamo o método processPaymentStatusChange. Então, observe que do ponto de vista aqui do contexto de pagamentos, eu tenho simplesmente uma chamada ao método. Eu não sei o que acontece nessa implementação. Eu não sei se a lógica é executada no próprio monolítero ali localmente,
+
+3
+00:00:46.570 --> 00:01:12.240
+ou se eu faço uma chamada HTTP, se eu envio a mensagem para uma fila, se eu faço uma chamada de RPC, enfim, isso é transparente para o contexto de pagamentos. Então, é por isso que é interessante nós trabalharmos com essas abstrações. Mas, para que a nossa aplicação funcione, claro que eu preciso implementar essa abstração. Então, é por isso que aqui dentro de services, na pasta services, nós temos aqui a interface que eu criei,
+
+4
+00:01:12.240 --> 00:01:41.400
+E eu peguei aquela lógica de negócios que eu tinha anteriormente e num primeiro momento eu coloquei ela aqui dentro. Então, a única coisa que eu fiz até esse ponto foi extrair essa lógica de negócios que estava dentro do próprio Event Handler para um gateway, um service que implementa a Reservations Gateway, certo? Então, o comportamento da nossa aplicação não se alterou em nada. A nossa aplicação continua funcionando da mesma forma, só que aqui dentro do contexto de pagamentos nós estamos chamando uma abstração.
+
+5
+00:01:41.400 --> 00:02:03.960
+E esse é o primeiro passo, tá? Uma vez que a gente tenha essa abstração colocada no seu lugar e tem essa primeira implementação, que é a mesma implementação antiga, nós podemos fazer o registro. Então, agora, sempre que eu precisar desse gateway, eu vou utilizar essa implementação local. Neste ponto, eu posso já fazer o deploy da minha aplicação. Então, enquanto...
+
+6
+00:02:03.960 --> 00:02:22.980
+Outras pessoas estão trabalhando no microserviço de reservas, trabalhando na migração de fato. Eu já preparei aqui o meu monolito para já se comunicar com esse microserviço. Na verdade, eu dei o primeiro passo, porque a única coisa que eu coloquei aqui foi uma abstração no lugar de fato da implementação. Observe aqui.
+
+7
+00:02:22.980 --> 00:02:47.990
+que o que eu tinha antes, se nós olharmos aqui a implementação antiga do meu event render, o que eu tinha antes é exatamente a mesma coisa que eu tenho aqui na implementação do meu IOs Gateway. Então, não mudou em nada. Beleza. Então, com esse pequeno passo, nós já conseguimos fazer o deploy e é por isso que é interessante nós trabalharmos com esses padrões, trabalharmos aqui com o print by abstraction, porque nós conseguimos, de forma gradual,
+
+8
+00:02:47.990 --> 00:03:17.100
+dando aí pequenos passos até nós atingirmos o nosso objetivo final sem ter que trabalhar de uma maneira muito disruptiva, tá? Porque se nós não aplicarmos padrões, às vezes nós pensamos em simplesmente criar uma branch aqui no Git e trabalhar até nós concluirmos toda a migração e depois nós vamos precisar fazer um merge com a nossa branch principal e essa branch já foi alterada há muito tempo, então nós vamos ter uma série de conflitos, provavelmente nós teremos vários erros, vários bugs que foram introduzidos
+
+9
+00:03:17.100 --> 00:03:44.670
+Enfim, nós teremos várias dores de cabeça. Agora, trabalhando dessa forma aqui, nós conseguimos ir trabalhando de maneira gradual, tá? Nós conseguimos fazer o deploy nesse momento. Outras pessoas podem trabalhar na aplicação sem nenhum problema, podem, inclusive, adicionar mais comportamento aqui dentro desse event handler e nós não teremos nenhum problema. Enquanto isso, em paralelo, nós podemos já pensar na próxima implementação desse Reservations Gateway, tá? Na implementação final, que é, de fato, a chamada ao microserviço.
+
+10
+00:03:44.670 --> 00:04:00.160
+Aqui nesse exemplo, eu já criei uma nova implementação dentro de infraestrutura. Criei aqui uma pasta Gateways e aqui dentro eu criei uma classe chamada External Reservations Gateway, só para ficar claro que nós estamos aqui fazendo uma chamada a um microserviço.
+
+11
+00:04:00.530 --> 00:04:29.510
+observe que nós temos a implementação da mesma interface. E aqui nós temos a nossa implementação, tá? É lógico que nós vamos colocar aqui uma chamada HTTP ou de RPC, mas como eu não quero perder muito tempo mostrando para você a extração, de fato, do microserviço, já que nós vimos isso no padrão anterior, falamos sobre isso na modularização, enfim, não interessa muito essa parte de subir uma outra aplicação, eu simplesmente vou lançar aqui uma exceção, tá? Um not implemented exception, por enquanto.
+
+12
+00:04:29.510 --> 00:04:53.720
+Então, temos aqui já o nosso gateway que realiza essa chamada externa, a nossa nova implementação. Novamente, nós podemos trabalhar aqui tranquilamente. Essa classe não está sendo chamada ainda, ela não está ativa. Então, nós podemos, às vezes, criar alguns testes, trabalhar em testes de integração, porque nos testes de integração a gente consegue montar os nossos serviços da forma como nós queremos. Então,
+
+13
+00:04:53.720 --> 00:05:23.680
+dá para nós irmos trabalhando sem, de fato, fazer a release dessa funcionalidade, dessa nova comunicação. Mas, uma vez que a gente tenha essa classe implementada e pronta para ser utilizada, e o nosso microserviço de reservas já esteja lá disponível, nós precisamos substituir a implementação antiga pela nova implementação. E nós conseguimos fazer isso da seguinte forma. Eu vou remover aqui esse headscope aqui de dentro,
+
+14
+00:05:23.680 --> 00:05:38.590
+da camada de aplicação, porque agora nós faremos a configuração do container de gestão de dependências aqui dentro de infraestrutura. Então, aqui dentro de Service Collection Extensions, nós teremos o seguinte. Então, me acompanhe aqui, que essa parte é interessante.
+
+15
+00:05:39.200 --> 00:06:04.430
+Nós vamos ter aqui um public static IServiceCollection, que eu vou chamar de addGateways, inclusive o próprio Copilot aqui já me ajuda. Só que eu não quero simplesmente colocar aqui, fazer esse mapeamento nesse momento e subir para a produção, porque se eu subo para a produção desse jeito e eu tenho algum problema, eu vou precisar alterar a minha aplicação aqui, voltar para a implementação antiga e fazer outro deploy.
+
+16
+00:06:04.430 --> 00:06:32.320
+O ideal seria que a gente tivesse as duas implementações sendo executadas no nosso código à medida que nós precisarmos. Então, num primeiro momento a gente poderia deixar a nossa implementação antiga e depois a gente poderia liberar a implementação nova. Deu problema? A gente volta à implementação antiga, mas sem precisar fazer um novo deploy. Bom, nós conseguimos fazer isso utilizando uma técnica chamada de feature flags ou tem também feature...
+
+17
+00:06:32.320 --> 00:06:56.910
+Logo. Então, dê uma olhada aí. A intenção não é nós entrarmos em detalhes sobre isso, mas essa daqui é uma técnica que permite que a gente consiga liberar alguma feature, alguma funcionalidade de forma gradual para os nossos usuários. Então, às vezes, baseado na cidade daquele usuário, nós vamos habilitar aquela funcionalidade nova. Para os demais usuários, nós não habilitamos.
+
+18
+00:06:56.910 --> 00:07:17.030
+Ou então nós queremos testar, fazer um teste AB, nós habilitamos, nós verificamos se está tudo certo, se não estiver, nós voltamos para a implementação antiga sem ter que fazer um redeploy. Eu vou mostrar aqui um exemplo muito simples de como nós podemos trabalhar com o FutureFlags, mas existem ferramentas, existem serviços, inclusive de cloud, o Azure mesmo,
+
+19
+00:07:17.030 --> 00:07:38.800
+Tem um serviço bem interessante para nós trabalharmos com feature flags, mas aqui eu vou mostrar um exemplo bem simples, só para que vocês entendam a ideia. Aqui no nosso services at scope, nós podemos ter uma lógica para a criação dos nossos serviços. Então, ao invés de eu retornar aqui, de eu fazer simplesmente esse mapeamento e deixar aqui o meu...
+
+20
+00:07:38.800 --> 00:08:03.960
+Service Collection, o meu container de injeção de dependências faça a criação dessa interface, eu vou remover esse cara aqui. Eu vou remover a classe concreta e eu vou criar aqui uma Factory. Para isso, eu vou receber aqui primeiro o Service Provider e aqui eu vou ter uma função onde eu vou retornar a implementação dessa interface. Nós podemos fazer o seguinte. Eu vou ter aqui um método... Deixa eu já criar este método.
+
+21
+00:08:04.920 --> 00:08:33.100
+onde nós vamos validar se a nossa comunicação com o microserviço de reservas está habilitado ou não. Então, nós poderíamos aqui retornar true ou false, true ou false, de acordo com o que a gente deseja. Mas, para deixar mais dinâmico, nós vamos receber aqui uma instância de configuration, porque nós vamos verificar se essa funcionalidade, se o nosso microserviço de reservas está habilitado através das nossas configurações. Então,
+
+22
+00:08:33.100 --> 00:08:53.520
+nós vamos ter aqui o seguinte código. Nós vamos verificar se a configuração Feature Flags External Reservations Gateway está habilitada ou não. Então, observe que eu estou acessando aqui Configuration e o meu Configuration, ele lê configurações que estão definidas aqui dentro do meu App Settings. Então, se eu abrir aqui, eu tenho um arquivo de App Settings,
+
+23
+00:08:53.520 --> 00:09:16.810
+E eu tenho aqui, eu já criei, né? Esse parâmetro, então, eu tenho o FeatureFlags e eu tenho o External Reservations Gateway, que eu, no primeiro momento, coloquei como falso, o que indica que o meu serviço não está disponível nesse primeiro momento. Beleza. A partir do Configuration, eu consigo acessar essas configurações. E o que é interessante é que quando eu altero esse App Settings, eu não preciso fazer o restart da minha aplicação.
+
+24
+00:09:16.810 --> 00:09:40.700
+Quando eu altero, coloco qualquer outro valor aqui, a minha própria aplicação identifica que o arquivo foi alterado e recarrega as configurações. Então, quando eu alterar aqui para true, beleza, a minha aplicação já identificou que agora eu quero essa funcionalidade aqui habilitada. Então, temos já esse método auxiliar e agora nós vamos ter um if, um if simples aqui. Então, eu vou ter essa lógica.
+
+25
+00:09:40.700 --> 00:10:07.260
+Primeiro, eu acesso as minhas configurações utilizando o Service Provider, eu passo essas configurações para o meu método auxiliar, e se esse serviço estiver habilitado, se o nosso microserviço estiver habilitado, eu vou retornar a External Reservations Gateway. Caso contrário, eu vou retornar a Reservations Gateway. Esse daqui é a implementação interna e essa daqui é a implementação externa. Bom, para que isso funcione, eu só preciso de outras duas linhas adicionais aqui.
+
+26
+00:10:07.260 --> 00:10:15.880
+que é a adição do Reservations Gateway e do External Reservations Gateway. Dessa forma, eu consigo fazer esse GetRequiredService aqui sem nenhum problema.
+
+27
+00:10:16.190 --> 00:10:38.890
+Então, é basicamente essa a ideia. Aqui é um feature flag bem simples, tá? Mas geralmente a gente coloca algo um pouco mais rebuscado. Às vezes nós vamos liberar a chamada ao microserviço para 10% dos casos. E nós vamos verificar se os logs ali indicam que a comunicação está acontecendo com sucesso. Nós vamos observar as métricas, se a latência não aumentou muito, enfim.
+
+28
+00:10:38.890 --> 00:11:01.380
+Essas feature flags nos possibilitam esse tipo de análise, nos possibilitam uma migração gradual e, novamente, em caso de problemas, nos permitem também o rollback de uma forma extremamente simples. Bom, para que a gente teste, eu preciso chamar esse AddGateways aqui. Então, deixa eu só... Aqui onde eu chamo AddRepositories, eu vou agora chamar AddGateways também.
+
+29
+00:11:01.380 --> 00:11:19.230
+para adicionar esses gateways. E eu acho que é isso, tá? Eu acho que eu já fiz tudo aquilo que nós precisávamos. Novamente, eu deixei como tarefa de casa a implementação correta dessa chamada HTTP. Esse daqui é um exemplo, tá? Mas não é um exemplo legal. Nunca cria aqui uma instância de HTTP client diretamente.
+
+30
+00:11:19.230 --> 00:11:47.820
+caso você trabalhe com .NET, provavelmente você já sabe sobre isso, tá? Mas eu deixo aí como uma tarefa de casa para você extrair de fato o contexto de reservas, utilizando o nosso monolito modular, é bem simples, então você já tem todo o código ali pronto. Provavelmente você vai precisar criar esse endpoint aqui, porque nós não tínhamos esse endpoint. Nós já temos o use case, porém não o endpoint. Então, deixo aí como tarefa de casa e daqui nós veremos esse método lançando essa sessão.
+
+31
+00:11:47.820 --> 00:12:02.920
+Então vamos lá, eu vou colocar aqui para fazer o debug, lembrando que o nosso AppSettings está aqui com a nossa feature desabilitada. Não é uma feature, na verdade é o nosso microserviço, porém nós podemos utilizar a mesma lógica. Vamos dar uma olhada aqui, eu já tenho um Swagger preparado.
+
+32
+00:12:02.920 --> 00:12:31.370
+Eu acho que ele está rodando na mesma porta, 50.77, beleza. E eu, inclusive, já tinha feito aqui um teste com esse endpoint de pagamento. Deixa eu só... Vamos só dar uma olhada aqui no banco de dados, que é o seguinte. Deixa eu ver se eu consigo aumentar. Acho que agora eu não vou conseguir aumentar. Deixa eu pegar aqui Settings, aumentar aqui o Zoom. Beleza. Então, eu já tenho aqui uma reserva que eu havia criado anteriormente, tá? Eu tenho uma reserva e um pagamento vinculado a essa reserva.
+
+33
+00:12:31.370 --> 00:12:59.980
+Está aqui como Processing. Então, ok. Eu vou alterar agora o status desse pagamento para pago, tá? Para completo, na verdade, completado com sucesso. E aí, quando eu fizer isso, nós devemos receber um status de sucesso. E aqui o status deve ser alterado para Completed, eu acho, e aqui para Paid. Então, vamos lá. Vamos até o nosso navegador. Eu já tenho aqui o código correto, status correto. Coloquei aqui um transaction ID qualquer.
+
+34
+00:12:59.980 --> 00:13:23.550
+E eu vou agora executar. E beleza, nós recebemos aqui o 204. E se nós darmos uma olhada aqui no banco de dados, a nossa reserva agora está como paid, perfeito. E aqui nós temos o nosso pagamento como processing. Então deixa eu fazer aqui o reload e agora está como completed. Então agora eu vou voltar, vou colocar aqui processing de novo.
+
+35
+00:13:23.550 --> 00:13:47.360
+Perfeito. E agora eu vou colocar aqui como pending. E agora nós vamos fazer a release, né? Nós vamos de fato habilitar o nosso novo serviço. Vamos habilitar a comunicação com o nosso microserviço aqui no nosso exemplo. Pra isso, basta nós alterarmos aqui o nosso app settings. Então, sem precisar subir a aplicação novamente, aqui dentro nós vamos abrir app settings e aqui eu vou colocar true, tá?
+
+36
+00:13:47.360 --> 00:14:03.600
+True e vou salvar. Então nesse momento a minha aplicação identificou que o arquivo foi alterado e já recarregou todas as configurações. Inclusive nós podemos até colocar aqui um breakpoint para que vocês vejam isso acontecendo em Service Collection Extensions. Então vou colocar aqui um breakpoint.
+
+37
+00:14:03.600 --> 00:14:28.620
+Esse método de construção do serviço é chamado todas as vezes que nós enviamos uma requisição, porque eu adicionei aqui como scoped. Scoped significa que uma instância será criada para cada escopo. E cada requisição é executada dentro de um escopo específico. Ao final da requisição, aquele escopo é destruído. Então, é por isso que essa lógica aqui funciona. Eu vou aqui voltar e eu vou chamar o mesmo método.
+
+38
+00:14:28.620 --> 00:14:47.810
+Execute e beleza. Caímos aqui no nosso factory method. Quando eu executei esse isExternalReservationsEnabled, agora eu estou entrando aqui nesse trecho de código, onde ele vai retornar uma instância de external reservations gateway. Então, eu vou colocar aqui para ele finalizar a execução. Deixa eu voltar aqui em debug.
+
+39
+00:14:47.810 --> 00:15:08.780
+Beleza, finalizou a execução. Se nós darmos uma olhada aqui, nós veremos um erro de... Um erro 500, né, um unexpected error. E se nós darmos uma olhada aqui nos logs, vamos verificar aqui qual foi o erro. Subindo aqui um pouquinho, nós temos um not implemented exception que aconteceu dentro de external reservations gateway process payment status changed.
+
+40
+00:15:09.260 --> 00:15:37.740
+Então, funcionou. Essa daqui é a lógica. Trabalhar com branch-by-abstraction é interessante porque nos permite utilizar aqui feature flags. E é branch-by-abstraction porque através da nossa abstração, nós abrimos duas branchs. Nós temos uma implementação antiga e uma implementação nova. Nós chamamos somente uma delas, porém nós podemos aplicar uma lógica aqui para definir quando nós chamamos uma e quando nós chamamos a outra. No livro do Sanilman,
+
+41
+00:15:37.740 --> 00:15:54.190
+Ele fala que algumas pessoas, que ele já viu também, pessoas utilizando essa técnica aqui para utilizar um mecanismo de fallback. Então, às vezes eles vão chamar aqui o External Reservations Gateway, e se der errado, então eles vão chamar a implementação local.
+
+42
+00:15:54.190 --> 00:16:14.210
+O problema disso é que nós vamos precisar manter os dois códigos funcionando, os dois códigos atualizados. Talvez no primeiro momento, no momento de testes, enquanto nós estamos verificando se tudo está ok. Nós podemos utilizar esse mecanismo também, mas muitas vezes eu acho que isso nem faça muito sentido. Eu prefiro trabalhar dessa forma aqui, chamando 1 ou chamando 2.
+
+43
+00:16:14.210 --> 00:16:32.050
+o outro. Depois que você testou que tudo já está funcionando com o seu serviço, a comunicação com o serviço externo já está ok, você vai fazer a limpeza. Agora você não precisa mais da implementação local. Então você vai remover toda essa parte aqui e vai fazer aquele mapeamento bem simples. Agora nós vamos aqui somente
+
+44
+00:16:32.050 --> 00:16:55.430
+chamar o External Reservation Gateway e nós podemos inclusive remover aqui a implementação antiga para que a gente não tenha lixo na nossa aplicação. Você não precisa colocar nenhuma lógica aqui dentro de BenchRender, pode manter a mesma abstração, inclusive é até interessante trabalhar com interfaces. Geralmente a gente não vai precisar alterar nada no nosso código a não ser
+
+45
+00:16:55.430 --> 00:17:08.970
+excluir essas classes antigas e também remover a lógica de feature flag, caso a gente esteja utilizando feature flags. Então, dessa forma, nós finalizamos aqui o nosso assunto sobre Branch By Abstraction.
+

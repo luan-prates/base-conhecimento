@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "RabbitMQ"
+modulo: "Boas práticas e dicas"
+aula: 2
+titulo: "Teoria da idempotência"
+duracao: "12:20"
+status: transcrita
+conteudo_id: 16347
+video_id: "773111d9-8481-485d-8e2f-db79b3e07112"
+temas: []
+---
+
+# Teoria da idempotência
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [RabbitMQ](../f418-rabbitmq.md) › [Boas práticas e dicas](f418-m10-boas-praticas-e-dicas.md)
+
+← [Ideia deste capítulo](../m10-boas-praticas-e-dicas/f418-m10-a01-ideia-deste-capitulo.md) · [Teoria da implementação da idempotência](../m10-boas-praticas-e-dicas/f418-m10-a03-teoria-da-implementacao-da-idempotencia.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula nós vamos entender a teoria de um conceito crucial para que você configure os seus consumidores de forma correta e evite, na verdade, processar mensagens duplicadas, que é o conceito de idempotência. Então nós vamos entender a teoria nessa aula, na próxima vai ter a prática. Na verdade esse conceito não atinge somente o ReptMQ, atinge outras mensagerias e também está presente na computação como um todo. Na verdade, ele vem lá da matemática. O ponto é que é muito comum que um consumidor receba a mesma mensagem do ReptMQ mais de uma vez. Tem vários motivos, nós vamos falando disso durante a aula.
+
+**[00:47]** Às vezes pode acontecer de dois consumidores diferentes da mesma fila receberem a mesma mensagem. É raro, mas também pode acontecer. E aí, como que nós vamos lidar com isso? Você está recebendo o processamento para poder processar um pagamento ou uma compra, um saque ou um depósito. Você vai duplicar isso? Você vai duplicar o estado dessa operação no seu sistema? Óbvio que não. Se você não conhece isso, se você não tem isso implementado, você está correndo esse risco. Na verdade, eu não falo só correndo o risco. Isso já está acontecendo. E tem muitas empresas que não se tocam disso e acontecem vários problemas contábeis e é justamente por conta da ferramenta de mensageria.
+
+**[01:34]** Então, vamos começar entendendo esse conceito de idempotência, que ele vem lá da matemática. O idem significa mesmo e potência é poder. Então significa ter o mesmo poder ou produzir o mesmo efeito que vai ficar mais fácil para o nosso caso aqui. Então, é a situação em que eu tenha uma regra de negócio a ser executada e com aqueles dados ali, se eu tentar executar ela 10 mil vezes, ela vai produzir o mesmo efeito, ou seja se eu tiver um pagamento para ser executado, ele vai ser executado uma vez só e nas outras vezes vai ser ignorado, então vai ser assim que nós vamos lidar no RabbitMQ, mas nós temos que entender as situações que fazem com que o nosso consumidor possa receber essa mensagem de forma duplicada.
+
+**[02:31]** Começando aqui pelo producer. Vamos imaginar que o producer vai publicar uma mensagem na fila e que ele quer segurança nesse processo. Então ele vai lá e coloca... e que ele quer segurança nesse processo, então ele vai lá e coloca um publish confirm, se estiver ali com quorum, com classic, no caso de streams nós já temos isso por padrão. Então ele vai ficar aguardando uma resposta do ReptMQ, que a mensagem foi roteada e está tudo certo. Mas como nós estamos aqui em um ambiente inseguro, que é Raging, ela pode falhar por qualquer motivo, as vezes o ReptimeQ enviou essa mensagem, mas ela não chegou para o producer. Então o producer naquele timeout que nós já vimos, considera depois de, sei lá, cinco segundos que houve uma falha. Então vamos considerar que não foi publicado.
+
+**[03:24]** Qual que é o comportamento comum? Ele vai lá e republica de novo. Aí vai agora o ReptimeQ, consegue enviar a devolutiva. Então nós teremos duas mensagens na fila com o mesmo conteúdo. E com esses dois consumidores aqui, as duas podem vir para o consumidor 1, ou ela pode ser até compartilhada com os dois consumidores aqui, as duas podem vir para o consumidor 1 ou ela pode ser até compartilhada com os dois consumidores. O ponto é que se for um evento de pagamento, de saque, de qualquer coisa, nós corremos o risco de ter essa execução duplicada. Então, boa parte dessas falhas que vão acontecer são por causa de rede. O produtor se comunica com o Raptime Q via rede, os consumidores se comunicam com o Raptime Q também via rede.
+
+**[04:17]** Pode acontecer também dessa mensagem, ela está presente uma vez apenas na fila, e por alguma falha interna isso é muito mais raro, mas dela chegar duplicada para o consumidor. Já do lado consumidor, vamos imaginar que esse consumidor está fazendo o seu processo de negócio, mas no momento que ele vai fazer o ECH, nós estamos trabalhando aqui com o manual ECM, ele falha antes do ECM. Então o ReptMQ não vai receber a notificação que a mensagem foi lida, não vai remover essa mensagem da fila, então ela vai voltar daqui a pouco para o consumidor 1, consumidor 2, ou qualquer consumidor que esteja plugado.
+
+**[05:09]** Essa aqui já é uma falha muito comum. Às vezes nem só é a falha ali do seu sistema. Pode ser que houve um shutdown agressivo no processo do consumidor, ele teve que cair. Às vezes o seu servidor teve algum problema, o processo morre no meio. Então, às vezes nem o processo de negócio aconteceu totalmente. Obviamente o ECK que vai estar mais embaixo ali no final da lógica de execução não aconteceu, então a mensagem vai voltar. Aqui daria até para que a gente tentasse fazer um graceful shutdown, porque quando o consumidor ou o processo recebe um sinal que o processo tem que ser encerrado, aí eu tenho um tempo para poder fazer isso de forma correta, destruir conexões e coisas assim para tornar o encerramento menos catastrófico.
+
+**[06:16]** Mas, às vezes, até esse graceful shutdown posso demorar tanto tempo para poder ser encerrado que aí ele encerra de forma agressiva. Mas às vezes também eu fiz tudo correto, aí fiz o hack, mas aí na hora de enviar esse hack a rede não está funcionando. Então o ReptimeQ não recebe essa confirmação, a mensagem volta lá para a fila e aí ela volta de novo para os consumidores. Existe um termo que é usado nessa área de mensageria que é o add list ons. É porque quando eu trabalho com essas mensagerias nós esperamos que a mensagem seja entregue pelo menos uma vez.
+
+**[07:05]** A questão é que nós falamos que tem garantia de entrega. Agora, nós temos a entrega duplicada e aí nós devemos lidar com isso. Uma certeza é que pode chegar duplicada, há chance disso acontecer. Isso depende muito da rede, e nós vimos aqui. Pode ser que nunca aconteça. Será que tem uma lei de Murphy? Pode ser que uma área de sistemas nunca tenha passado por isso? Pode, mas nós devemos nos precaver. Como que nós nos protegemos disso? Vamos imaginar que nós temos uma mensagem, que ela vem ali com um JSON, e aí você tem um dado ID único, um valor qualquer, e na hora que o consumidor vai fazer esse processamento, a sua regra de negócio é mais simples, ela vai depender apenas do banco de dados, não vai ter HTTP, não vai ter outras coisas.
+
+**[08:15]** E esse dado que vai acabar se tornando uma chave primária, ou uma chave única no seu banco, então você já está fazendo a idepotência de forma inconsciente, porque se essa mensagem chegar duplicada, até mesmo de forma paralela para o consumidor 2, segundos ou milissegundos depois, quando ele tentar fazer um insert com esse dado ID, o único seu próprio banco de dados está garantindo a idepotência. Então, nós usamos a idepotência de várias formas. Banco de dados é uma forma de fazer com ferramentas que são banco de dados, mas que é usado mais para cache como um Redis. Eu posso usar algum storage dentro do sistema, desde que seja compartilhado entre instâncias, porque se eu estiver rodando múltiplos consumidores, esse storage precisa ser acessado pelos dois, ele precisa ser compartilhado. é que eu tenha uma informação única para impedir que outros consumidores façam o processamento daquela informação e a primeira coisa que eles vão fazer é consultar se aquela mensagem já foi processada mas depois no caso se mesmo assim eu coloquei message agora agora que eu vi aqui tanto de S, se eu tentar, eu consultei ali naquele momento, mas eu estou com os dois consumidores em paralelo.
+
+**[09:55]** Há uma ferramenta de storage que impede duplicação, ou até mesmo faça um lock, no momento que o segundo for tentar fazer aquele processamento ali com essa informação única essa ferramenta minha vai lançar um erro e aí eu descarto tudo a gente vai ver isso de forma mais prática mas para a gente poder ter mais confiança e assertividade ao fazer essa idepotência, lidar com uma informação de dentro aqui da mensagem pode ser ruim. Na verdade, é melhor que nós tenhamos um message ID, um ID da mensagem. Inclusive, você pode até gravar ali no banco de dados, gravar ali que você processou a mensagem exatamente naquele momento. Então, a mensagem já vem aqui do produtor, quem publica já publica com esse ID.
+
+**[10:58]** Isso facilita a vida aqui da aplicação consumidora. Ela vai pegar esse ID e aí ela pode fazer um lock com ferramenta, podemos usar o banco de dados para isso, e aí outros consumidores que vão ter essa mensagem não vão conseguir fazer esse processamento. Na verdade, isso aqui é uma recomendação de forma geral para poder fazer monitoramento, independente do que for, sempre publica sua mensagem com o ID da mensagem, porque ela vai diferenciar a mensagem de outras. E o ReptMQ, nós já vimos em alguns momentos essa questão aí do ID da mensagem, mas o ponto é esse, que quando processar, aqui não é simplesmente já vou fazendo a minha regra de negócio.
+
+**[11:46]** Nós vamos usar alguma estratégia aqui de algum armazenamento para garantir esse bloqueio que outro não faça. E uma vez também feito toda a regra de negócio também, aí se chegar a mensagem duplicada daqui a pouco, você já tem isso armazenado no seu banco de dados, aí você pode consultá-lo logo de cara para saber se essa mensagem já foi consumida ou não, enfim. Aí nós garantimos essa idepotência. Você pode chegar a mensagem quantas vezes for que ela vai produzir esse mesmo efeito.
+
+---
+
+← [Ideia deste capítulo](../m10-boas-praticas-e-dicas/f418-m10-a01-ideia-deste-capitulo.md) · [Teoria da implementação da idempotência](../m10-boas-praticas-e-dicas/f418-m10-a03-teoria-da-implementacao-da-idempotencia.md) →

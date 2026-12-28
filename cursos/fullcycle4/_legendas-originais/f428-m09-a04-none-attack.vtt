@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Vamos falar do non-attack, que tem a ver com aquele algoritmo non que nós vimos lá atrás no curso.
+
+2
+00:00:05.820 --> 00:00:14.420
+Nós vimos que uma variação válida do JWT é gerar somente as duas primeiras partes com o header e com o payload, não tem assinatura.
+
+3
+00:00:14.420 --> 00:00:22.420
+Isso aqui é muito utilizado para ambientes mais seguros ou para poder ficar trafegando informações do header, do servidor e do cliente.
+
+4
+00:00:23.240 --> 00:00:23.700
+do header do servidor e do cliente.
+
+5
+00:00:28.100 --> 00:00:31.980
+Obviamente nós não devemos confiar, mas podem ter aplicações que estão sujeitas ao ataque do non. Justamente
+
+6
+00:00:31.980 --> 00:00:35.320
+que como não vai ser validada assinatura nenhuma,
+
+7
+00:00:36.100 --> 00:00:40.000
+a nossa validação ali faz um bypass e acaba passando.
+
+8
+00:00:40.520 --> 00:00:43.520
+Então imaginando que eu tenha um token desse tipo aqui,
+
+9
+00:00:43.520 --> 00:00:53.000
+nós podemos ter o primeiro cenário, que é você tem uma Lib que está vulnerável a isso.
+
+10
+00:01:05.600 --> 00:01:06.100
+você pode, por acidente ou alguma coisa da sua aplicação,
+
+11
+00:01:06.860 --> 00:01:08.240
+por algum motivo,
+
+12
+00:01:12.220 --> 00:01:12.420
+você tem o secret aqui, ou não tem,
+
+13
+00:01:14.040 --> 00:01:15.880
+pode ser um null, aconteceu alguma coisa que você não conseguiu ler a variável de ambiente,
+
+14
+00:01:15.880 --> 00:01:21.140
+mas não é especificado qual é o algoritmo de assinatura.
+
+15
+00:01:21.700 --> 00:01:24.180
+É o mesmo problema do ataque passado,
+
+16
+00:01:24.280 --> 00:01:26.920
+do RS256 e HS-256.
+
+17
+00:01:27.560 --> 00:01:32.380
+Como vai ser o token que está ditando as regras e a biblioteca está aceitando?
+
+18
+00:01:33.540 --> 00:01:39.560
+Mesmo que eu estou passando o secret aqui, ela viu que é o non, então ela desconsidera.
+
+19
+00:01:40.680 --> 00:01:45.160
+Já tiveram muitas libs que tiveram essa vulnerabilidade.
+
+20
+00:01:45.240 --> 00:01:49.980
+As libs mais conhecidas não, mas cuidado, porque muitas vezes você pode ter uma aplicação legada.
+
+21
+00:01:50.080 --> 00:01:54.780
+Então esse ataque aqui costuma acontecer em aplicações que são mais antigas,
+
+22
+00:01:54.860 --> 00:01:58.620
+justamente por usar versões mais antigas destas bibliotecas.
+
+23
+00:01:58.620 --> 00:02:32.680
+Mas acaba-se que hoje, quando você passa um secret aqui, mesmo forçando um non, ele vai mas o erro na verdade foi porque eu não importei o JWT.
+
+24
+00:02:37.980 --> 00:02:48.100
+Ele está falando que a assinatura é requerida, então no caso aqui eu teria que passar um null e ainda colocar o algoritmo non.
+
+25
+00:02:48.200 --> 00:02:51.620
+Então, ponto é, nunca deixe isso aqui vazio em hipótese nenhuma.
+
+26
+00:02:52.560 --> 00:03:06.760
+Mesmo que você está trabalhando com o non, passe ali o non como algoritmo que está disponível. Então vamos separar isso aqui como é
+
+27
+00:03:06.760 --> 00:03:10.920
+vulnerabilidade
+
+28
+00:03:10.920 --> 00:03:16.120
+de non-atac para aplicações
+
+29
+00:03:16.120 --> 00:03:18.040
+legadas
+
+30
+00:03:18.040 --> 00:03:21.020
+que utilizam
+
+31
+00:03:21.020 --> 00:03:23.960
+bibliotecas
+
+32
+00:03:23.960 --> 00:03:25.100
+mais antigas. Você tem que verificar se a bibliotecas mais antigas.
+
+33
+00:03:25.300 --> 00:03:27.120
+Você tem que verificar se a biblioteca tem essa
+
+34
+00:03:27.120 --> 00:03:29.200
+vulnerabilidade ou não. Você consegue
+
+35
+00:03:29.200 --> 00:03:31.500
+checar ali nos changelogs ou algo do tipo.
+
+36
+00:03:32.020 --> 00:03:33.700
+Mas existem aplicações
+
+37
+00:03:33.700 --> 00:03:35.760
+que tem uma necessidade mais
+
+38
+00:03:35.760 --> 00:03:37.400
+complexa.
+
+39
+00:03:38.220 --> 00:03:38.880
+Pode ter
+
+40
+00:03:38.880 --> 00:03:40.940
+um servidor de identidade
+
+41
+00:03:40.940 --> 00:03:43.120
+que você está criando para poder atender
+
+42
+00:03:43.120 --> 00:03:47.340
+a vários tipos de aplicações que vão usar vários tipos de tokens.
+
+43
+00:03:47.620 --> 00:03:51.960
+Isso é possível. Então você recebe
+
+44
+00:03:51.960 --> 00:03:56.240
+o token, faz um decode complete
+
+45
+00:03:56.240 --> 00:03:59.160
+para que seja capturado o header.
+
+46
+00:03:59.980 --> 00:04:03.680
+Então, já que eu posso trabalhar com vários algoritmos,
+
+47
+00:04:04.640 --> 00:04:08.900
+eu vejo se é HS256, então a minha chave secreta vai ser MySecret.
+
+48
+00:04:09.360 --> 00:04:14.420
+Se for RS256, então vai ser o meu certificado privado.
+
+49
+00:04:15.140 --> 00:04:28.420
+Mas aí você esquece de colocar uma condição aqui de fallback e acaba fazendo isso aqui, passando o token, o secret, que a princípio não está definido, né?
+
+50
+00:04:29.700 --> 00:04:35.160
+Vamos supor que a gente criasse ele aqui com um null, com um vazio, no caso JavaScript.
+
+51
+00:04:36.220 --> 00:04:38.980
+Mas é que o algoritmo está sendo definido pelo token.
+
+52
+00:04:40.500 --> 00:04:48.780
+Então, se eu pegar esse token aqui e passar para cá, será que eu consigo fazer a extração do payload?
+
+53
+00:04:49.520 --> 00:04:50.040
+Olha só.
+
+54
+00:04:55.580 --> 00:05:02.800
+Na verdade, aqui, vou fazer um console.log, porque já deu certo, não deu erro.
+
+55
+00:05:02.140 --> 00:05:02.220
+log, porque já deu certo,
+
+56
+00:05:03.320 --> 00:05:03.760
+Olha só.
+
+57
+00:05:03.740 --> 00:05:06.920
+ele não deu erro. Olha só.
+
+58
+00:05:07.980 --> 00:05:09.300
+Esse console.log aqui é porque eu tinha colocado
+
+59
+00:05:09.300 --> 00:05:11.720
+algo lá dentro do JSON Web Token
+
+60
+00:05:11.720 --> 00:05:13.860
+de acordo com a última aula, mas eu consegui
+
+61
+00:05:13.860 --> 00:05:14.660
+fazer invasão.
+
+62
+00:05:15.840 --> 00:05:17.640
+Você pode olhar para isso aqui e não fazer sentido,
+
+63
+00:05:17.780 --> 00:05:19.580
+mas tem aplicações que lidam com vários
+
+64
+00:05:19.580 --> 00:05:22.440
+tipos de
+
+65
+00:05:22.440 --> 00:05:23.760
+algoritmos de assinatura.
+
+66
+00:05:24.560 --> 00:05:27.720
+Então você vai forçar o nome, ele vai cair aqui no fallback,
+
+67
+00:05:28.600 --> 00:05:31.660
+o secret é no, e o algoritmo você está pegando direto.
+
+68
+00:05:32.040 --> 00:05:35.560
+Então dessa forma que o atacante pode determinar o que ele quiser
+
+69
+00:05:35.560 --> 00:05:39.360
+no token para poder fazer a invasão.
+
+70
+00:05:39.360 --> 00:05:44.160
+Ele tem acesso dependendo do que ele colocar ali pelo próprio payload.
+
+71
+00:05:44.300 --> 00:05:45.700
+Então tem que ficar muito ligado com isso.
+
+72
+00:05:45.700 --> 00:05:56.300
+A lição, mais uma vez, é, vamos até pegar o outro index aqui, não deixe o token determinar qual é o algoritmo
+
+73
+00:05:56.300 --> 00:06:19.980
+para verificar a assinatura. É porque nesse caso aqui, se eu não tivesse nenhum dos dois para poder mudar a minha Secret, eu deveria retornar no Wave informando que esse token não é compatível, é inválido, enfim, um 401 com uma mensagem dessa já seria mais que o suficiente, mas vamos ficar atentos.
+

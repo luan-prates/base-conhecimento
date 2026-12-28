@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:18.830
+Pessoal, agora que nós já estamos publicando o evento de reserva criada, nós precisamos consumir este evento. E é por isso que eu criei aqui dentro do módulo de pagamentos um novo projeto, o projeto Payments.Consumers. Então, eu sempre gosto de ter ali um projeto específico para os consumidores. E nós estamos colocando, claro, dentro do módulo de pagamentos
+
+2
+00:00:18.830 --> 00:00:37.020
+porque apesar de o evento ter sido emitido, publicado pelo módulo de reservas, quem está interessado em consumi-lo é o módulo de pagamentos. Nós poderíamos consumir este mesmo evento em outros módulos também, mas aqui não é o caso. Nós vamos ter aqui esse consumidor somente dentro do módulo de pagamentos.
+
+3
+00:00:37.020 --> 00:00:59.740
+Bom, eu tenho aqui uma pasta Consumers, e dentro da pasta Consumers eu tenho o nosso consumidor. Quando nós trabalhamos com o Mass Transit, é bem tranquilo de nós adicionarmos consumidores. Nós precisamos somente implementar uma interface, que é a interface iConsumer, e nós precisamos aqui utilizar o tipo que nós desejamos consumir, o tipo do evento que nós vamos consumir, tá? Neste caso,
+
+4
+00:00:59.740 --> 00:01:28.420
+Nós temos aqui um iConsumer de reservation created. Para que isso funcione, eu preciso de adicionar as dependências. Eu acho que, na verdade, eu já adicionei, tá? Deixa eu dar uma olhada aqui. Sim, eu já adicionei a dependência ou a referência para reservations.events, que é onde nós temos a definição do nosso evento, do nosso evento de integração. E nós temos também, ali naquele projeto, o mass transit. Então, agora eu consigo importar essas referências e eu consigo implementar.
+
+5
+00:01:28.880 --> 00:01:58.870
+Bom, eu não posso simplesmente copiar aquela lógica do event handler aqui do nosso monolito aqui para dentro desse consumidor, né? Voltando aqui no nosso event handler, nós temos a lógica da criação de pagamento. Essa lógica aqui, ela não pertence a esse interface adapter, tá? Então, esse daqui é um interface adapter, assim como nós temos os nossos controllers, só que aqui nós estamos recebendo o nosso request a partir de uma mensagem recebida ali através do nosso event bus, tá?
+
+6
+00:01:58.870 --> 00:02:28.430
+Então, nós não podemos colocar esse tipo de lógica. Esse tipo de lógica aqui pertence à camada de aplicação. Nós tínhamos aqui dentro do event render, o que estava ok, porque nós estamos dentro da camada de aplicação aqui no nosso monolito. Agora é um pouquinho diferente. Agora esse consumidor aqui, ele simplesmente recebe a mensagem e ele formata essa mensagem para, então, transmitir para a camada de aplicação agora do módulo de pagamentos.
+
+7
+00:02:28.430 --> 00:02:43.040
+mas nós ainda não temos esse projeto. Então, só para nós testarmos, nós iremos... eu vou colocar aqui, na verdade, um console ou talvez eu vou colocar somente um return task.
+
+8
+00:02:43.690 --> 00:03:09.890
+Completed task, tá? Sem nenhuma lógica aqui. Eu vou colocar um breakpoint para que a gente verifique se a nossa configuração está certa, se a mensagem está sendo recebida aqui, tá? Na próxima aula, nós vamos, de fato, trabalhar no projeto de aplicação do módulo de pagamentos e nós conseguimos conectar o nosso consumidor à nossa camada de aplicação. Eu vou precisar, né, para isso, para que essa comunicação aconteça, eu vou precisar do mediator.
+
+9
+00:03:09.890 --> 00:03:33.890
+Nós temos o mediator aqui do Mass Transit. Eu vou deixar para importar o mediator depois, tá? Nós não vamos precisar agora, então deixa que eu importe o mediator depois, quando nós já tivermos o projeto de application. Então, vamos lá. Para que a gente consiga parar aqui nesse breakpoint, eu preciso de um ajuste no nosso teste aqui em Create Reservation. Porque, como eu já expliquei para vocês,
+
+10
+00:03:34.950 --> 00:04:02.530
+O Mass Transit, ele opera de forma assíncrona. Então, se nós executarmos aqui o nosso teste, fazermos as verificações, caso isso aconteça muito rápido, nem vai dar tempo aqui do nosso consumidor ser chamado, tá? Porque a aplicação, ela vai ser derrubada aqui, os testes já foram executados, e aí não deu tempo da mensagem ser consumida ainda. Então, é por isso que ao final do teste, eu vou aqui colocar o seguinte, um await,
+
+11
+00:04:03.880 --> 00:04:12.840
+um task delay eu vou colocar aqui de cinco segundos tá vou multiplicar aqui por mil porque nós o parâmetro que ele espera é em milissegundos
+
+12
+00:04:13.090 --> 00:04:35.520
+Eu acho que dessa forma aqui nós vamos conseguir verificar a mensagem chegando aqui no nosso consumidor, tá? Então vamos lá. Nós temos ainda um ajuste. Não vai dar para nós executarmos aqui, porque eu preciso registrar esse consumidor. Não basta eu criar essa implementação. Eu preciso de um registro explícito, tá? Então é por isso que eu tenho aqui o Consumer Registration.
+
+13
+00:04:35.520 --> 00:04:54.690
+que está vazio, mas nós conseguimos alterar isso aqui de uma forma bem simples, tá? Eu vou deixar essa classe de forma estática, perfeito. Nós temos aqui agora o nosso Bus Registration Configurator, que é uma interface disponibilizada pelo próprio Mass Transit.
+
+14
+00:04:54.690 --> 00:05:19.810
+observe que eu recebo essa mesma instância, esse mesmo configurator aqui como parâmetro, e eu, através desse configurator, eu consigo adicionar o nosso consumidor. Então, todos os consumidores que nós temos, nós precisamos, de forma explícita, adicioná-los assim. Então, eu referenciei aqui o meu reservation created consumer. E agora, dentro do meu projeto de API, eu preciso dizer que eu tenho este consumidor.
+
+15
+00:05:19.810 --> 00:05:49.360
+Então, eu vou vir aqui em Web API, Program. Nós temos aqui o Admin as Transit, que recebe esse configurator, permitindo-nos aqui referenciar o Postgres. E nós podemos também adicionar, então, o nosso consumidor. Bom, vamos primeiro... Ele já sugere aqui, né? Então, vamos adicionar. Só que agora nós precisamos referenciar o projeto. Então, referenciamos o projeto aqui. Importamos os usings necessários. E aparentemente é isso, tá? Então, dessa forma,
+
+16
+00:05:49.820 --> 00:06:11.750
+Dentro do nosso Web API, nós subimos os nossos endpoints. Então, a nossa aplicação agora está ouvindo a porta específica aqui. No nosso caso, eu acho que é a porta 5000. E ele também sobe um background. O Mass Transit registra todos os consumidores e sempre que uma mensagem daquele tipo específico que nós registramos, se nós olharmos aqui,
+
+17
+00:06:11.750 --> 00:06:28.290
+Sempre que uma mensagem do tipo reservation created é enviada para o nosso event bus, ele vai então entregar essa mensagem para cada um dos consumidores que implementarem essa interface. Tudo isso acontece de forma assíncrona em uma nova thread, em background.
+
+18
+00:06:28.290 --> 00:06:49.740
+Então, beleza. Agora eu acho que nós temos tudo preparado. Vamos aqui em Reservation. Vamos em Create Reservation. Ele já mostra aqui que provavelmente tivemos uma alteração. E aqui nós vamos executar esse teste aqui, tá? O cenário de sucesso. Nós vamos esperar que o nosso Breakpoint pare aqui pra nós analisarmos o contexto, tá? Observe que nós recebemos aqui no método consume
+
+19
+00:06:49.740 --> 00:07:06.940
+um ConsumeContext de ReservationCreated, que é o tipo da mensagem, tá? Porque nós temos um contexto onde nós conseguimos obter mais informações daquele evento e nós temos, de fato, o payload do evento. Então, vamos aguardar aqui, esperar que funcione.
+
+20
+00:07:10.390 --> 00:07:38.560
+Bom, e nós temos aqui já, a execução parou no nosso Breakpoint, e nós podemos dar uma olhada no nosso contexto. Observe aqui que nós temos várias informações, como Cancellation Token. Nós temos aqui informações do próprio consumidor, Conversation ID, Correlation ID, Destination Address. Então, nós temos aqui várias informações. Nós conseguimos passar metadeira através dos headers. E temos aqui o mais importante, o Message, tá? Message e Message ID. Vamos dar uma olhada em Message.
+
+21
+00:07:38.560 --> 00:08:04.970
+nós temos o amount aqui da nossa reserva, temos a data de criação, observe que é o dia de hoje, 3 de setembro aqui, quando eu estou gravando essa aula, currency e também o ID da reserva, tá? E temos aqui muitas outras informações que podem ser necessárias aí, dependendo do seu contexto. Então, perfeito. A mensagem já chegou aqui. Agora nós precisamos direcioná-la para a camada de aplicação para o novo use case que nós iremos criar.
+

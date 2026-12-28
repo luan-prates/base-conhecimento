@@ -1,0 +1,762 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:06.040
+Fala pessoal, tudo bem? A gente está retomando aqui as nossas aulas sobre o nosso curso de API Gateway.
+
+2
+00:00:06.400 --> 00:00:14.640
+Hoje a gente vai estar dando início a uma série de workshops, onde a gente vai estar fazendo a implementação, o uso e o gerenciamento do Kong na prática.
+
+3
+00:00:15.340 --> 00:00:24.460
+Então, nessa primeira aula, a ideia é demonstrar para você de forma prática como você pode instalar, configurar e gerenciar o Kong API Gateway dentro do ambiente local.
+
+4
+00:00:24.480 --> 00:00:25.580
+você pode instalar, configurar e gerenciar o Kong API Gateway dentro do ambiente local.
+
+5
+00:00:31.080 --> 00:00:31.780
+Vamos criar e utilizar alguns serviços que a gente vai estar configurando ao longo das aulas,
+
+6
+00:00:34.140 --> 00:00:35.280
+como também a definição de rotas e consumidores.
+
+7
+00:00:39.160 --> 00:00:40.140
+Além de instalar alguns plugins e o gerenciamento básico de algumas configurações.
+
+8
+00:00:41.460 --> 00:00:42.740
+Pré-requisitos para essa aula.
+
+9
+00:00:48.860 --> 00:00:49.080
+Você pode estar utilizando o Docker, no meu caso eu vou estar utilizando o Podman, então você tem que ter um dos dois ali instalado.
+
+10
+00:00:57.980 --> 00:01:01.660
+O Podman, para quem não conhece, ele é uma ferramenta de gerenciamento de contêineres, assim como o Docker, mas a diferença é que ele não precisa de um acesso administrativo. Você consegue rodar ele ali de uma forma mais simples.
+
+11
+00:01:01.660 --> 00:01:02.960
+De uma forma mais simples.
+
+12
+00:01:04.320 --> 00:01:04.620
+Uma observação.
+
+13
+00:01:07.080 --> 00:01:07.300
+Se você estiver utilizando o Docker em um ambiente corporativo,
+
+14
+00:01:10.840 --> 00:01:11.500
+é necessário que você possua uma licença enterprise do Kong.
+
+15
+00:01:14.160 --> 00:01:17.460
+No nosso curso, a gente vai estar utilizando a versão Open Source e não fazemos necessidade disso.
+
+16
+00:01:17.940 --> 00:01:20.880
+Então, o segundo índice que você vai precisar
+
+17
+00:01:20.880 --> 00:01:23.300
+é um editor de texto, de sua preferência,
+
+18
+00:01:23.300 --> 00:01:25.820
+o Notepad++,
+
+19
+00:01:27.660 --> 00:01:27.860
+Visual Studio Code, enfim,
+
+20
+00:01:30.020 --> 00:01:32.160
+fique livre para poder estar editando. E um pouquinho
+
+21
+00:01:32.160 --> 00:01:33.900
+de familiaridade com o terminal ou
+
+22
+00:01:33.900 --> 00:01:35.980
+alguma interface gráfica onde você possa estar
+
+23
+00:01:35.980 --> 00:01:37.200
+gerenciando os seus containers.
+
+24
+00:01:38.300 --> 00:01:39.240
+Perfeito? Então,
+
+25
+00:01:39.820 --> 00:01:41.900
+recado dado, a gente dá início aqui
+
+26
+00:01:41.900 --> 00:01:43.800
+a nossa aula.
+
+27
+00:01:44.520 --> 00:01:46.840
+Primeiro de tudo, a gente precisa estar criando um ambiente para a gente dá início aqui a nossa nossa aula é primeiro de tudo a gente precisa estar
+
+28
+00:01:46.840 --> 00:01:51.520
+criando um ambiente para a gente conseguir ali tá trabalhando né então aqui no nosso caso eu vou
+
+29
+00:01:51.520 --> 00:02:09.160
+estar criando aqui é um diretório chamado é aula a implementação com vou estar entrando nesse diretório e nesse diretório eu vou precisar criar um arquivo chamado docker-compose.
+
+30
+00:02:09.620 --> 00:02:12.800
+O que esse arquivo docker-compose vai fazer para a gente?
+
+31
+00:02:14.400 --> 00:02:21.360
+A gente vai definir uma série de parâmetros como variáveis de ambiente para que o nosso container,
+
+32
+00:02:21.360 --> 00:02:26.500
+que é responsável por subir a instância do Kong,
+
+33
+00:02:27.500 --> 00:02:34.400
+ele já esteja pronto, assim como também expor algumas portas que vão ser necessárias
+
+34
+00:02:34.400 --> 00:02:37.260
+para o uso da nossa configuração.
+
+35
+00:02:37.960 --> 00:02:43.740
+Então, eu vou estar utilizando o nano aqui e vou estar criando um arquivo chamado docker-compose.yaml,
+
+36
+00:02:43.740 --> 00:02:46.280
+então é um arquivo yaml bem simples.
+
+37
+00:02:47.000 --> 00:02:53.000
+Vou estar definindo aqui o header dele com a versão que a gente precisa estar utilizando,
+
+38
+00:02:53.100 --> 00:02:55.380
+nesse caso aqui eu vou colocar 3.9.
+
+39
+00:02:57.260 --> 00:03:01.580
+Nas services eu vou declarar aqui um cong.
+
+40
+00:03:03.660 --> 00:03:08.820
+A imagem que eu vou estar utilizando vai ser a latest, então
+
+41
+00:03:08.820 --> 00:03:14.780
+acho que não tem necessidade de a gente pescar uma versão por agora. Então definimos a
+
+42
+00:03:14.780 --> 00:03:31.580
+imagem, o container name, podemos colocar aqui um Kong API Gateway e na sequência a gente precisa definir a política de restar de no caso
+
+43
+00:03:31.580 --> 00:03:34.580
+colocar aqui a ues porque futuramente a gente vai estar falando um pouco sobre
+
+44
+00:03:34.580 --> 00:03:38.380
+persistência eu vou definir uma rede para esse
+
+45
+00:03:38.380 --> 00:03:43.400
+container vai ser importante também no futuro é quando estiver lidando ali com
+
+46
+00:03:43.400 --> 00:03:45.580
+alguns consumidores eles estarem dentro da mesma rede neto do Vai ser importante também no futuro, quando a gente estiver lidando com alguns consumers,
+
+47
+00:03:48.300 --> 00:03:48.480
+eles estarem dentro da mesma rede do Kong.
+
+48
+00:03:49.920 --> 00:03:50.980
+Então, eu vou estar definindo aqui ela.
+
+49
+00:03:55.100 --> 00:04:00.760
+As portas que eu vou estar exportando neste momento vai ser só a do proxy. E a de administração do próprio Kong.
+
+50
+00:04:01.300 --> 00:04:04.100
+Então, neste caso aqui, eu vou estar expondo a 8000.
+
+51
+00:04:06.100 --> 00:04:08.320
+próprio cong então nesse caso aqui eu vou estar expondo a 8000
+
+52
+00:04:12.600 --> 00:04:13.080
+eu vou estar espelhando ela também
+
+53
+00:04:26.740 --> 00:04:33.020
+ambas aqui tanto a do container quanto a do meu host hospedeiro vai ser na 8000, essa porta aqui vai ser a do proxy. E no caso do portal de administração, a gente vai estar expondo a 8001.
+
+54
+00:04:33.880 --> 00:04:35.320
+No mesmo esquema.
+
+55
+00:04:35.320 --> 00:04:42.060
+Então, essa daqui, porta da administração do combo.
+
+56
+00:04:46.460 --> 00:04:52.400
+Show. Agora a gente vai definir algumas variáveis de ambiente
+
+57
+00:04:52.400 --> 00:04:58.560
+no caso aqui eu vou estar declarando a Congo database
+
+58
+00:04:58.560 --> 00:05:02.600
+eu vou estar declarando como off mas a gente vai ter uma aula um pouco mais dedicada
+
+59
+00:05:02.600 --> 00:05:10.800
+mas o que ela vai dizer? Ela vai indicar para o cong não fazer o uso de banco de dados então a gente vai
+
+60
+00:05:10.800 --> 00:05:15.500
+ter uma dedicada a isso então por enquanto eu vou deixar ele como off
+
+61
+00:05:15.500 --> 00:05:25.700
+o cong proxy listing que ele vai ficar ouvindo vai ser indicado aqui no nosso
+
+62
+00:05:28.540 --> 00:05:31.000
+nossa máquina hospedeira então eu vou estar indicando aqui o IP do
+
+63
+00:05:32.000 --> 00:05:33.180
+localhost
+
+64
+00:05:34.500 --> 00:05:36.320
+com a mesma porta do proxy
+
+65
+00:05:36.880 --> 00:05:39.680
+e do admin que ele vai ficar ouvindo também
+
+66
+00:05:40.360 --> 00:05:42.020
+eu vou fazer a mesma coisa
+
+67
+00:05:42.020 --> 00:05:44.160
+então vai ficar 0.0
+
+68
+00:05:50.000 --> 00:05:56.000
+2.8001, 0 a mais por enquanto é isso e aqui a gente por fim declara a nossa rede
+
+69
+00:06:03.300 --> 00:06:04.140
+o driver vai ser do modo bridge
+
+70
+00:06:04.140 --> 00:06:09.900
+e basicamente é isso que a gente precisa
+
+71
+00:06:09.900 --> 00:06:11.300
+aqui pro nosso Kong
+
+72
+00:06:11.300 --> 00:06:13.480
+no caso como eu estou utilizando o nano
+
+73
+00:06:13.480 --> 00:06:15.540
+é ctrl o pra salvar
+
+74
+00:06:15.540 --> 00:06:18.080
+enter, ctrl x pra sair
+
+75
+00:06:18.080 --> 00:06:20.080
+então a gente dando um ls
+
+76
+00:06:20.080 --> 00:06:22.060
+aí a gente vai ter aqui o nosso arquivo Kong
+
+77
+00:06:22.060 --> 00:06:23.660
+e a gente dando um cat nesse
+
+78
+00:06:23.660 --> 00:06:26.320
+arquivo, a gente tem toda a nossa configuração
+
+79
+00:06:26.320 --> 00:06:26.940
+do uso
+
+80
+00:06:26.940 --> 00:06:29.980
+da configuração do nosso container
+
+81
+00:06:29.980 --> 00:06:31.540
+pra subir o
+
+82
+00:06:31.540 --> 00:06:33.800
+o API Gateway Kong
+
+83
+00:06:33.800 --> 00:06:36.220
+então aqui basicamente a gente vai
+
+84
+00:06:36.220 --> 00:06:38.000
+dar um comando chamado docker-compose
+
+85
+00:06:38.000 --> 00:06:39.120
+up
+
+86
+00:06:39.120 --> 00:06:42.200
+e aí ele já vai
+
+87
+00:06:42.200 --> 00:06:43.660
+estar começando a criar toda
+
+88
+00:06:43.660 --> 00:06:46.240
+o nosso setup do Kong.
+
+89
+00:06:46.340 --> 00:06:51.280
+Então perceba que quando a gente vem aqui no começo do nosso...
+
+90
+00:06:51.280 --> 00:06:54.720
+Logo após a execução do nosso Docker Compose Up,
+
+91
+00:06:55.580 --> 00:07:02.280
+ele criou a nossa rede e na sequência ele criou o nosso container.
+
+92
+00:07:03.200 --> 00:07:05.940
+Então aqui ele indica que o usuário
+
+93
+00:07:05.940 --> 00:07:08.160
+com algumas diretivas foram
+
+94
+00:07:08.160 --> 00:07:10.120
+criadas para o Execution
+
+95
+00:07:10.120 --> 00:07:10.980
+do Process Master.
+
+96
+00:07:12.340 --> 00:07:13.380
+E ele vai ter o
+
+97
+00:07:13.380 --> 00:07:15.380
+privilégio de super usuários.
+
+98
+00:07:17.080 --> 00:07:18.220
+Então, tem uma configuração
+
+99
+00:07:18.220 --> 00:07:19.680
+aqui do próprio Nginx.
+
+100
+00:07:20.660 --> 00:07:21.680
+Série de outras
+
+101
+00:07:21.680 --> 00:07:23.900
+coisas que ele acaba subindo aqui
+
+102
+00:07:23.900 --> 00:07:24.960
+para poder fazer uso.
+
+103
+00:07:25.640 --> 00:07:29.880
+Legal. Então, aqui tudo indica que o nosso Kong está rodando.
+
+104
+00:07:30.680 --> 00:07:37.840
+Então o que a gente pode fazer para estar testando se realmente ele está funcionando?
+
+105
+00:07:37.840 --> 00:07:44.220
+Eu vou abrir aqui uma nova aba no meu terminal para não precisar ter que matar o processo.
+
+106
+00:07:45.020 --> 00:07:47.860
+Eu vou digitar aqui um comando que vai ser o curl.
+
+107
+00:07:47.980 --> 00:07:50.480
+O curl basicamente é um comando no ambiente Unix,
+
+108
+00:07:50.600 --> 00:07:53.960
+onde eu consigo estar fazendo algumas requisições na internet.
+
+109
+00:07:54.180 --> 00:07:57.460
+Então, nesse caso, eu vou estar chamando um API do Kong,
+
+110
+00:07:57.740 --> 00:07:59.600
+aqui no nosso ambiente localhost,
+
+111
+00:08:00.360 --> 00:08:03.080
+que vai ser lá no nosso ambiente de administração,
+
+112
+00:08:03.080 --> 00:08:06.940
+onde ele vai ter um path chamado status.
+
+113
+00:08:07.800 --> 00:08:11.580
+Eu vou colocar um pipe aqui e colocar um comandinho do Unix,
+
+114
+00:08:11.840 --> 00:08:12.880
+o jq aqui.
+
+115
+00:08:13.600 --> 00:08:15.180
+Basicamente ele vai retornar o quê para a gente,
+
+116
+00:08:15.220 --> 00:08:17.120
+quando a gente chamar essa rota?
+
+117
+00:08:18.720 --> 00:08:21.800
+É como se fosse um health check lá do nosso Kong.
+
+118
+00:08:22.300 --> 00:08:24.200
+Então perceba que aqui o Kong,
+
+119
+00:08:24.420 --> 00:08:26.600
+ele aponta até algumas
+
+120
+00:08:26.600 --> 00:08:35.120
+configurações né como o contador aqui do do do limite tem a parte do cache banco de dados que
+
+121
+00:08:35.120 --> 00:08:48.800
+tá alocado é até as métricas aqui também do por me fez tem um propriamente comONG aqui, onde ele está alocado na memória, tem a parte aqui dos workers, que ele está rodando,
+
+122
+00:08:50.720 --> 00:08:52.160
+tem a configuração aqui do hash,
+
+123
+00:08:52.440 --> 00:08:54.620
+e a parte aqui do servidor, ele fala,
+
+124
+00:08:55.480 --> 00:08:58.420
+tem 13 conexões sendo escritas,
+
+125
+00:08:58.560 --> 00:09:01.340
+total de requests foram 13, e assim por diante.
+
+126
+00:09:02.060 --> 00:09:03.840
+Então, por isso, a gente já consegue validar
+
+127
+00:09:03.840 --> 00:09:06.740
+que a nossa configuração inicial do Kong
+
+128
+00:09:06.740 --> 00:09:08.040
+está funcionando.
+
+129
+00:09:08.680 --> 00:09:09.940
+Então, a gente conseguiu subir
+
+130
+00:09:09.940 --> 00:09:15.200
+e fazer a validação de que está tudo rodando.
+
+131
+00:09:16.360 --> 00:09:20.480
+Então, fazendo uma conclusão aqui do que a gente fez,
+
+132
+00:09:21.240 --> 00:09:28.860
+a gente criou um ambiente de trabalho onde a onde está definindo um arquivo do que
+
+133
+00:09:28.860 --> 00:09:35.060
+compôs e onde vai ser responsável por estar fazendo é toda a instância criação
+
+134
+00:09:35.060 --> 00:09:39.860
+dos contêineres onde vai ficar rodando nosso cong é como também fez o uso do
+
+135
+00:09:39.860 --> 00:09:46.180
+comando do docker com pose que ele vai fazer a orquestração ali pra montar todos os
+
+136
+00:09:46.180 --> 00:09:48.220
+containers que a gente configurou. Neste caso
+
+137
+00:09:48.220 --> 00:09:49.920
+a gente não só tá utilizando um do Kong,
+
+138
+00:09:50.560 --> 00:09:52.220
+ele vai tá subindo ele
+
+139
+00:09:52.220 --> 00:09:54.240
+fazendo ali as configurações das variáveis
+
+140
+00:09:54.240 --> 00:09:56.540
+de ambiente e expondo as portas.
+
+141
+00:09:57.440 --> 00:09:58.220
+A gente chamou
+
+142
+00:09:58.220 --> 00:10:00.120
+um API do próprio Kong
+
+143
+00:10:00.120 --> 00:10:02.160
+que é a barra status
+
+144
+00:10:02.160 --> 00:10:03.000
+dentro ali do
+
+145
+00:10:03.000 --> 00:10:05.900
+da nossa rota de administração
+
+146
+00:10:05.900 --> 00:10:08.380
+onde ele trouxe algumas métricas
+
+147
+00:10:08.380 --> 00:10:09.860
+então a gente conseguiu validar
+
+148
+00:10:09.860 --> 00:10:12.020
+que está funcionando o nosso servidor
+
+149
+00:10:12.020 --> 00:10:14.200
+e tudo isso
+
+150
+00:10:14.200 --> 00:10:15.320
+foi feito em um ambiente local
+
+151
+00:10:15.320 --> 00:10:18.220
+mas esses mesmos conceitos você pode aplicar
+
+152
+00:10:18.220 --> 00:10:19.160
+em um ambiente de produção
+
+153
+00:10:19.160 --> 00:10:21.780
+óbvio ali com as devidas adaptações
+
+154
+00:10:21.780 --> 00:10:23.580
+quando a gente está falando de segurança
+
+155
+00:10:23.580 --> 00:10:25.100
+e infraestrutura.
+
+156
+00:10:26.320 --> 00:10:29.700
+Então, para a gente fechar aqui essa aula, uma breve conclusão.
+
+157
+00:10:29.980 --> 00:10:33.480
+O Kong é uma solução muito poderosa para o gerenciamento de APIs.
+
+158
+00:10:34.240 --> 00:10:37.600
+Então, isso vai permitir que a gente tenha um controle centralizado ali de todo o tráfego,
+
+159
+00:10:37.600 --> 00:10:42.080
+com autenticação, a gente pode fazer uma série de customização ali através de plugins,
+
+160
+00:10:42.800 --> 00:10:45.380
+fora configurações de resiliência, como
+
+161
+00:10:45.380 --> 00:10:50.760
+rate limit, script breaks e muito mais que a gente pode estar fazendo.
+
+162
+00:10:51.580 --> 00:10:57.380
+Então a gente começou de uma forma bem simples, justamente ali para entender o que exatamente
+
+163
+00:10:57.380 --> 00:11:02.480
+a arquitetura e a dinâmica de configuração Kong, sem a gente depender de diversos componentes
+
+164
+00:11:02.480 --> 00:11:03.180
+complexos.
+
+165
+00:11:03.780 --> 00:11:07.380
+Então aqui a gente não precisou criar uma infraestrutura na AWS.
+
+166
+00:11:07.880 --> 00:11:09.520
+A gente criou um arquivo de configuração,
+
+167
+00:11:10.180 --> 00:11:12.200
+onde a ferramenta de gerenciamento de container
+
+168
+00:11:12.200 --> 00:11:15.820
+conseguiu gerenciar e subir essa instância
+
+169
+00:11:15.820 --> 00:11:17.940
+sem instalação de qualquer outro pacote.
+
+170
+00:11:18.100 --> 00:11:21.920
+Você também pode fazer a instalação de um arquivo binário.
+
+171
+00:11:22.420 --> 00:11:25.100
+Mas aqui, para facilitar o processo de aprendizado,
+
+172
+00:11:26.180 --> 00:11:28.320
+o Docker Compose facilita bastante.
+
+173
+00:11:29.300 --> 00:11:32.340
+Então agora você tem um ambiente funcional com o Kong,
+
+174
+00:11:32.500 --> 00:11:35.620
+então você já consegue experimentar novas funcionalidades
+
+175
+00:11:35.620 --> 00:11:37.120
+que a gente vai estar vendo nas próximas aulas,
+
+176
+00:11:37.680 --> 00:11:40.900
+além de ter um exemplo prático de uma rota que já funciona,
+
+177
+00:11:40.900 --> 00:11:43.660
+uma rota nativa do próprio Kong,
+
+178
+00:11:43.800 --> 00:11:45.660
+que ele está retornando ali a parte de um
+
+179
+00:11:45.660 --> 00:11:48.100
+status do nosso servidor.
+
+180
+00:11:48.880 --> 00:11:49.720
+Na próxima aula,
+
+181
+00:11:49.840 --> 00:11:51.980
+a gente vai poder explorar um pouquinho mais ali sobre
+
+182
+00:11:51.980 --> 00:11:53.880
+rotas
+
+183
+00:11:53.880 --> 00:11:55.600
+consumidores,
+
+184
+00:11:56.480 --> 00:11:57.840
+além de estar olhando ali
+
+185
+00:11:57.840 --> 00:11:58.740
+alguns plugins,
+
+186
+00:11:59.640 --> 00:12:01.060
+chaves de autenticação
+
+187
+00:12:01.060 --> 00:12:03.220
+e assim por diante.
+
+188
+00:12:03.900 --> 00:12:05.380
+Então, não mais é isso.
+
+189
+00:12:05.380 --> 00:12:06.860
+Até a próxima aula.
+
+190
+00:12:07.320 --> 00:12:08.100
+Forte abraço!
+

@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:01.240
+Salve, Deus, beleza?
+
+2
+00:00:01.840 --> 00:00:04.420
+Continuamos a acessar aqui o nosso Docker para desenvolvimento.
+
+3
+00:00:04.720 --> 00:00:08.980
+Agora nós vamos aplicar o que eu falei na última aula
+
+4
+00:00:08.980 --> 00:00:13.000
+sobre o endereço que todo mundo vai conseguir acessar,
+
+5
+00:00:13.160 --> 00:00:16.960
+os containers vão conseguir acessar qualquer outro container
+
+6
+00:00:16.960 --> 00:00:21.600
+ou qualquer aplicação da máquina que esteja rodando em qualquer porta que seja,
+
+7
+00:00:22.100 --> 00:00:25.220
+sem que a gente tenha que ficar configurando aquelas networks ali.
+
+8
+00:00:25.680 --> 00:00:30.480
+A ideia é justamente simplificar isso, e isso vai ser muito útil para desenvolvimento.
+
+9
+00:00:30.680 --> 00:00:36.900
+O tempo inteiro você vai precisar comunicar com alguma coisa, e quanto mais fácil for, isso vai ser melhor.
+
+10
+00:00:36.900 --> 00:00:41.400
+Então, bora aqui para esse desenho? Então vamos imaginar que a gente tem a nossa máquina,
+
+11
+00:00:41.940 --> 00:00:46.320
+e aí tem os containers rodando ali sobre uma rede do Docker 1,
+
+12
+00:00:46.760 --> 00:00:52.660
+e tem outros containers rodando sobre a rede 2, e você tem ainda uma aplicação da sua máquina,
+
+13
+00:00:52.900 --> 00:00:55.100
+que ela está nessa faixa cinza aqui.
+
+14
+00:00:56.060 --> 00:01:07.800
+Então nós não vamos mais utilizar essas networks, nós vamos acabar utilizando um endereço chamado de host docker interno. Na verdade isso aqui poderia ser qualquer coisa.
+
+15
+00:01:08.040 --> 00:01:12.120
+É porque a comunidade usa dessa forma aqui. Você vai encontrar isso aí
+
+16
+00:01:12.120 --> 00:01:14.720
+em qualquer pesquisa que você tiver.
+
+17
+00:01:15.860 --> 00:01:20.420
+Então, como que vai funcionar essa história aqui? A gente vai fazer essa configuração
+
+18
+00:01:20.420 --> 00:01:24.080
+do host docker interno no etc barra hosts da nossa
+
+19
+00:01:24.080 --> 00:01:29.000
+máquina. É claro que se for no Windows, não está exatamente nesse caminho aqui.
+
+20
+00:01:29.100 --> 00:01:33.100
+No Mac, no Linux, está. No Windows está lá dentro da system32.
+
+21
+00:01:34.720 --> 00:01:37.860
+Mas quando você tem o etc barra hosts da sua máquina,
+
+22
+00:01:37.860 --> 00:01:41.860
+ele tem uma tabela de roteamento, de nomes e IP.
+
+23
+00:01:42.000 --> 00:01:46.220
+Você tem o IP e o nome do endereço.
+
+24
+00:01:46.340 --> 00:01:49.480
+Então quando eu digitar esse nome aqui no meu browser,
+
+25
+00:01:51.020 --> 00:01:54.560
+antes de sair da máquina e for lá para o provedor de internet,
+
+26
+00:01:55.160 --> 00:01:57.280
+ele vai mudar para tal IP.
+
+27
+00:01:57.700 --> 00:02:01.080
+Então se eu colocar alguma coisa tipo google.com.br
+
+28
+00:02:01.080 --> 00:02:07.280
+e aqui 127.0.1,
+
+29
+00:02:07.700 --> 00:02:14.620
+se eu acessar na minha máquina 127.0.1 ou localhost na porta 9000,
+
+30
+00:02:14.940 --> 00:02:18.380
+ou melhor, se eu acessar google.com.br,
+
+31
+00:02:18.880 --> 00:02:20.980
+ele vai redirecionar ali para o localhost.
+
+32
+00:02:21.840 --> 00:02:23.400
+Vai ser isso que vai acontecer.
+
+33
+00:02:24.560 --> 00:02:26.220
+Ele não vai acessar o Google mais.
+
+34
+00:02:27.040 --> 00:02:31.660
+Então, no nosso host, a gente vai colocar aqui
+
+35
+00:02:31.660 --> 00:02:32.900
+host docker interno.
+
+36
+00:02:35.180 --> 00:02:39.760
+E aí dentro de cada container nós vamos fazer a mesma coisa, porém
+
+37
+00:02:39.760 --> 00:02:43.760
+eu vou colocar aqui
+
+38
+00:02:43.760 --> 00:02:47.780
+localhost. Dentro de cada container, a gente vai fazer assim.
+
+39
+00:02:50.600 --> 00:02:56.000
+172.1701 host docker interno.
+
+40
+00:03:08.200 --> 00:03:09.140
+Vai ser exatamente esse endereço.
+
+41
+00:03:10.840 --> 00:03:14.840
+Vou puxar esse container para baixo aqui.
+
+42
+00:03:15.360 --> 00:03:16.380
+Tá.
+
+43
+00:03:19.600 --> 00:03:21.020
+Na verdade, esse P aqui pode variar. O que significa isso?
+
+44
+00:03:22.880 --> 00:03:23.040
+Esse aqui é o gateway da rede do Docker.
+
+45
+00:03:27.480 --> 00:03:28.720
+Então, quando o seu container precisa acessar a internet,
+
+46
+00:03:32.280 --> 00:03:32.380
+quando você precisa acessar a internet, você não tem o seu roteador, que é o gateway,
+
+47
+00:03:35.380 --> 00:03:35.520
+que vai interceptar tudo e vai mandar lá para o seu provedor?
+
+48
+00:03:35.840 --> 00:03:36.240
+Pois é.
+
+49
+00:03:38.040 --> 00:03:42.880
+Então, tem o gateway da rede do Docker aqui. Para sair dessa rede para a internet, ele vai precisar bater nesse endereço,
+
+50
+00:03:43.040 --> 00:03:46.560
+que é normalmente o endereço da rede do gate do docker.
+
+51
+00:03:46.820 --> 00:03:48.420
+Mas esse endereço pode mudar.
+
+52
+00:03:49.040 --> 00:03:53.400
+Tem uma forma mais eficiente de configurar isso, a gente vai ver isso daqui a pouco.
+
+53
+00:03:53.480 --> 00:03:57.540
+Mas o ponto é que quando esse container precisar acessar, por exemplo,
+
+54
+00:03:59.680 --> 00:04:04.000
+o outro container que está rodando na porta 9000,
+
+55
+00:04:04.800 --> 00:04:06.500
+então eu coloco host docker interno,
+
+56
+00:04:06.500 --> 00:04:10.500
+na verdade deixa eu mudar isso aqui.
+
+57
+00:04:10.500 --> 00:04:37.200
+Quando ele precisar acessar aqui um host docker interno na porta 9000, Então, esse endereço vai ser usado primeiramente por quem?
+
+58
+00:04:40.200 --> 00:04:41.420
+Aqui pelo container.
+
+59
+00:04:42.040 --> 00:04:46.960
+O container tem o mesmo modo os operantes da network.
+
+60
+00:04:47.300 --> 00:04:49.520
+Então, quando ele tentar acessar esse host do Docker interno,
+
+61
+00:04:49.600 --> 00:04:51.400
+vai estar lá no etc barra hosts dele.
+
+62
+00:04:54.240 --> 00:04:57.900
+Então, vai acabar saindo da rede do Docker e vai bater na máquina.
+
+63
+00:04:58.900 --> 00:05:02.080
+Na máquina, nós não temos o nosso tabelamento também,
+
+64
+00:05:02.640 --> 00:05:03.800
+então vai para o local host.
+
+65
+00:05:03.800 --> 00:05:06.800
+Então, acaba que
+
+66
+00:05:06.800 --> 00:05:10.820
+ele sai do container
+
+67
+00:05:10.820 --> 00:05:13.720
+tem uma imagem que ilustra muito bem
+
+68
+00:05:13.720 --> 00:05:15.280
+ele sai do container
+
+69
+00:05:15.280 --> 00:05:16.780
+vai pra máquina
+
+70
+00:05:16.780 --> 00:05:20.580
+e vai lá pro container, pro outro container que eu quero acessar, inclusive dá até pra acessar
+
+71
+00:05:20.580 --> 00:05:24.280
+o próprio container que tá na mesma rede mas aí não tem sentido porque
+
+72
+00:05:24.280 --> 00:05:27.240
+é mais rápido colocar o próprio nome aqui.
+
+73
+00:05:27.700 --> 00:05:32.020
+Então, você sai do container, vai para a máquina e vai lá para o container
+
+74
+00:05:32.020 --> 00:05:36.740
+ou vai para uma outra aplicação qualquer, não importa agora.
+
+75
+00:05:36.740 --> 00:05:41.020
+Se você colocar host docker interno na porta 5000
+
+76
+00:05:41.020 --> 00:05:50.020
+e essa aplicação aqui está rodando na porta 5000, a localhost na porta 5000 e essa aplicação aqui ela está rodando na porta 5000, a localhost na porta 5000, então vou
+
+77
+00:05:50.020 --> 00:05:57.740
+conseguir acessar. Então é um endereço comum e todo mundo vai ter acesso, não tem mais limitações. A
+
+78
+00:05:57.740 --> 00:06:05.740
+questão é que às vezes você pode estar numa situação que você precisa fazer um teste de alta performance, obviamente, sair da rede do Docker,
+
+79
+00:06:06.900 --> 00:06:07.180
+vai para a sua máquina,
+
+80
+00:06:09.720 --> 00:06:09.860
+tem ali uns milésimos acrescentados,
+
+81
+00:06:12.260 --> 00:06:13.000
+então, a gente tem que ter consciência disso.
+
+82
+00:06:17.900 --> 00:06:17.920
+Mas isso vai ser algo muito específico, né?
+
+83
+00:06:21.400 --> 00:06:24.940
+Mas a questão é entender o que está acontecendo por debaixo dos panos. Como que isso funciona aqui, então, no nosso Docker Compose, tá?
+
+84
+00:06:23.620 --> 00:06:28.080
+acontecendo por debaixo dos panos. Como que isso funciona aqui então no nosso Docker Compose? Eu só preciso fazer essa configuração
+
+85
+00:06:28.080 --> 00:06:31.040
+no etc barra host do container, primeiro,
+
+86
+00:06:31.900 --> 00:06:35.360
+depois a gente faz na máquina, em quem vai se comunicar? Então,
+
+87
+00:06:35.840 --> 00:06:39.560
+é aqui. Eu vou deixar comentada a questão da network
+
+88
+00:06:39.560 --> 00:06:42.940
+apenas pela questão didática aqui.
+
+89
+00:06:43.660 --> 00:06:45.660
+Então, nós vamos colocar um extra host,
+
+90
+00:06:46.200 --> 00:06:50.760
+e essa opção de extra host também funciona no Docker Run, tá?
+
+91
+00:06:52.720 --> 00:06:54.860
+Basicamente, todas as opções que tem no Docker Compose
+
+92
+00:06:54.860 --> 00:06:56.260
+funcionam lá também com o Docker,
+
+93
+00:06:56.400 --> 00:06:58.760
+não é o que a gente está querendo executar diretamente lá,
+
+94
+00:06:59.020 --> 00:07:01.420
+aí chama add host, o que eu vou fazer aqui.
+
+95
+00:07:02.380 --> 00:07:06.780
+Então, em extra host, a gente coloca tudo que vai lá para o etc hosts.
+
+96
+00:07:08.000 --> 00:07:11.460
+E aqui é o contrário, porque eu falei que é IP mais o nome,
+
+97
+00:07:11.800 --> 00:07:13.480
+aí aqui acaba se invertendo.
+
+98
+00:07:14.240 --> 00:07:20.040
+Então, para não ter que colocar aqui o 172.17.0.1,
+
+99
+00:07:20.040 --> 00:07:24.860
+a gente coloca esse host gateway, que é uma palavrinha mágica que o Docker vai usar
+
+100
+00:07:24.860 --> 00:07:26.820
+para poder colocar o IP
+
+101
+00:07:26.820 --> 00:07:29.100
+aqui do gateway, que esse IP pode ser
+
+102
+00:07:29.100 --> 00:07:30.780
+ainda mais utilizando o docker compose
+
+103
+00:07:30.780 --> 00:07:32.200
+ele pode ser totalmente diferente
+
+104
+00:07:32.200 --> 00:07:34.180
+então show de bola
+
+105
+00:07:34.180 --> 00:07:38.640
+vamos parar, na verdade aqui o
+
+106
+00:07:38.640 --> 00:07:39.820
+external API eu não
+
+107
+00:07:39.820 --> 00:07:43.120
+inclusive o external API eu comentei
+
+108
+00:07:43.120 --> 00:07:44.740
+eu posso comentar essa parte aqui
+
+109
+00:07:44.740 --> 00:07:45.280
+ele pode usar a rede dele agora não preciso mais inclusive o external api eu comentei eu posso comentar essa parte aqui ó
+
+110
+00:07:45.280 --> 00:07:52.780
+ele pode usar a rede dele agora não preciso mais então vamos subir aqui e
+
+111
+00:07:52.780 --> 00:08:02.000
+agora vem o nosso docker composto como mudou é tem a questão da rede aqui tem
+
+112
+00:08:02.000 --> 00:08:06.560
+uma rede sobrando que eu deixei de tirar.
+
+113
+00:08:06.820 --> 00:08:07.820
+Aqui.
+
+114
+00:08:10.600 --> 00:08:13.520
+Está vendo que ele acusa quando ele não encontra, né?
+
+115
+00:08:15.580 --> 00:08:16.020
+Pronto, ele vai rodar aqui o container.
+
+116
+00:08:18.640 --> 00:08:19.740
+E aí eu posso entrar no container do Node.
+
+117
+00:08:21.040 --> 00:08:23.300
+Ele está rodando agora. Eu vou fazer um catch em barra etc barra hosts.
+
+118
+00:08:25.060 --> 00:08:27.920
+Eu fiz no lugar correto... Não, eu col fazer um cat em barra etc barra hosts é eu fiz no lugar correto
+
+119
+00:08:27.920 --> 00:08:29.760
+não, eu coloquei no banco de dados
+
+120
+00:08:29.760 --> 00:08:31.940
+eu não tinha visto
+
+121
+00:08:31.940 --> 00:08:34.260
+então na verdade é aqui
+
+122
+00:08:34.260 --> 00:08:38.660
+beleza
+
+123
+00:08:38.660 --> 00:08:41.820
+então vamos parar o container aqui novamente
+
+124
+00:08:41.820 --> 00:08:44.320
+e fazer um up
+
+125
+00:08:44.320 --> 00:08:47.160
+demora um segundinho porque eu tenho o health check lá do banco Então vamos parar o container aqui novamente e fazer um up.
+
+126
+00:08:49.960 --> 00:08:50.760
+Demora uns segundinhos porque eu tenho o health check lá do banco, né?
+
+127
+00:08:51.140 --> 00:08:51.640
+Pronto.
+
+128
+00:08:53.280 --> 00:08:55.180
+Então, cat etc hosts.
+
+129
+00:08:56.780 --> 00:08:57.480
+Então tá vendo que o IP mudou?
+
+130
+00:09:01.580 --> 00:09:03.800
+O IP do gate do docker tá sendo justamente esse aqui.
+
+131
+00:09:06.180 --> 00:09:10.580
+Então, toda vez que o meu container acessar host docker interno vai bater nesse IP, vai sair na máquina e aí vai lá para o sistema
+
+132
+00:09:10.580 --> 00:09:15.060
+operacional e aí ele volta de novo para o localhost. Aí o que você vai fazer no seu
+
+133
+00:09:15.060 --> 00:09:28.460
+sistema operacional? Isso é importante. Se você estiver, aí eu vou deixar aqui comentado né para host docker interno se você tiver no mac ou linux
+
+134
+00:09:28.460 --> 00:09:36.240
+você vai editar o barra etc barra host e colocar
+
+135
+00:09:39.240 --> 00:09:45.700
+vou colocar aqui embaixo 127 001 host docker interno.
+
+136
+00:09:46.620 --> 00:09:47.960
+Para o caso do Windows,
+
+137
+00:09:48.500 --> 00:09:50.320
+é diferente, porque o caminho
+
+138
+00:09:50.320 --> 00:09:51.900
+dele é esse aqui.
+
+139
+00:09:52.520 --> 00:09:54.140
+62 drivers etc
+
+140
+00:09:54.140 --> 00:09:55.960
+hosts, fica lá no C2.0.0.1
+
+141
+00:09:55.960 --> 00:09:58.320
+Não edite
+
+142
+00:09:58.320 --> 00:10:00.400
+o etc.hosts do WSL2,
+
+143
+00:10:00.540 --> 00:10:01.380
+não é nele.
+
+144
+00:10:02.060 --> 00:10:04.060
+E um detalhe importante sobre
+
+145
+00:10:04.060 --> 00:10:07.360
+o Docker Desktop, deixa eu até abrir ele aqui,
+
+146
+00:10:08.680 --> 00:10:12.800
+quando você fizer essa configuração, faça o restart, se você estiver usando ele.
+
+147
+00:10:15.100 --> 00:10:19.060
+E no caso do docker engine também, faça o restart do seu serviço.
+
+148
+00:10:19.180 --> 00:10:23.100
+Inclusive, o que aconteceu com o meu docker desktop? Que bichô aqui.
+
+149
+00:10:26.300 --> 00:10:27.180
+Agora apareceu.
+
+150
+00:10:28.960 --> 00:10:30.820
+Aí você faz um restart, chega aqui, né?
+
+151
+00:10:30.820 --> 00:10:30.840
+Aqui, né?
+
+152
+00:10:33.260 --> 00:10:34.500
+É um pouquinho menor.
+
+153
+00:10:35.060 --> 00:10:37.220
+Tem um restart aqui embaixo que não está aparecendo.
+
+154
+00:10:37.580 --> 00:10:39.360
+Você faz o restart para poder funcionar.
+
+155
+00:10:39.500 --> 00:10:48.700
+Então, dessa forma agora, eu consigo chegar aqui, então então e fazer um host docker internal.
+
+156
+00:10:50.140 --> 00:10:52.040
+Então vamos fazer um npm start.
+
+157
+00:10:55.620 --> 00:11:01.800
+Vamos rodar aqui, colocar o chão na porta 3000 barra external API.
+
+158
+00:11:02.380 --> 00:11:03.520
+Então está aí os dados, né?
+
+159
+00:11:04.520 --> 00:11:07.220
+Nossa API está rodando na porta 9000.
+
+160
+00:11:08.940 --> 00:11:10.660
+Coloquei, acho que é barra products.
+
+161
+00:11:11.720 --> 00:11:15.900
+É barra products. Está rodando normalmente. Então, agora não tem limitação.
+
+162
+00:11:19.180 --> 00:11:21.580
+Como eu falei, isso serve também
+
+163
+00:11:21.580 --> 00:11:32.900
+para aplicações que não estão rodando em container. Se você tiver a aplicação aí rodando aqui no próprio WSL, que tem o caso do WSL rodando no Windows,
+
+164
+00:11:32.900 --> 00:11:44.880
+ou rodando no Linux, rodando no Mac, lá na porta XPTO da vida, aí você coloca esse endereço aqui dessa mesma forma e ela vai conseguir acessar segundo o que a gente já viu aqui.
+
+165
+00:11:43.820 --> 00:11:48.040
+endereço aqui dessa mesma forma, e ela vai conseguir acessar segundo o que a gente já viu aqui. Mas isso aqui é muito mais simples, porque você vai ter
+
+166
+00:11:48.040 --> 00:11:52.260
+que mexer apenas no seu container que precisa
+
+167
+00:11:52.260 --> 00:11:55.660
+se comunicar no external API e não tiver que fazer nada.
+
+168
+00:11:56.060 --> 00:11:59.820
+Somente aqui. Somente nesses carinhas. Não tem que ficar mudando
+
+169
+00:11:59.820 --> 00:12:03.620
+todos os containers. Enfim.
+
+170
+00:12:03.960 --> 00:12:08.080
+Show de bola, pessoal. Então, vamos continuar nossa saga. É isso aí. E até a próxima.
+

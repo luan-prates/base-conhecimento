@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:28.840
+Vamos ver na prática como que isso vai funcionar embaixo do capô. Antes de executar a aplicação, deixa eu só interromper o processo de schedule do order aqui em events, porque vou precisar interagir com breakpoints, e esses breakpoints vão acabar locando, gerando um lock para a thread principal, e não vai ser desejável. Então vamos fazer primeiro o fluxo do producer, depois interagir com a parte de consumer e ver como que vai se comportar.
+
+2
+00:00:29.580 --> 00:00:59.140
+Depois dessa configuração, eu vou aqui na API de Payment, código da API de Payment, e inclui dois breakpoints. Aqui, antes de disparar o evento de status de pendente, e aqui, antes de disparar o evento de comprimado ou com falha. Com isso, vamos executar a aplicação. Ela vai rodar na porta 15.001.
+
+3
+00:00:59.310 --> 00:01:25.520
+E... Estou com o debugger aqui configurado, rodando. Vou fazer a leitura nessa tabela. E não tem nada lá por enquanto. Vamos rodar novamente. Vamos interagir com a API agora, com Insomnia. Com Insomnia, vamos fazer o evento de criação de um pedido, ou seja, cansado de Wave, enfim. E na sequência, vamos solicitar um payment. E aí ele já vai cair no breakpoint.
+
+4
+00:01:25.520 --> 00:01:53.970
+só para não deixar passar aqui, eu encurtei o período do completable future de 60 para 5 segundos, para a gente conseguir agilizar aqui o processo de feedback do processamento de retorno. Bom, assim que eu processar essa linha, ele já vai cair um evento aqui no Debriever e instalar já o evento, expandir aqui, chegou o evento lá,
+
+5
+00:01:59.350 --> 00:02:14.850
+E vamos deixar ele fluir aqui para o próximo breakpoint automaticamente. Vamos tirar isso daqui. E assim que ele vai cair aqui já já, vamos tirar o breakpoint para deixar ele para seguir também, fazer a consulta.
+
+6
+00:02:16.300 --> 00:02:39.870
+Bom, os dois eventos estão lá, vamos interagir agora com a parte do consumer, mas só para reforçar, aqui eu estou utilizando a mesma query que a aplicação roda. Ela seleciona todos os itens da tabela, ordena de forma crescente pela ordem que o evento apareceu, ou seja, pela data, a hora que o evento foi registrado na fila, e utiliza os mesmos conceitos de lock,
+
+7
+00:02:40.510 --> 00:03:00.100
+para não ler dados que estão em lock, por exemplo, e ao mesmo tempo, quando ler o próximo registro, garantir que nenhum outro leia. Vamos, então, acessar aqui a aplicação, vamos parar aqui a IDE, voltar aqui no módulo de order e habilitar o schedule.
+
+8
+00:03:00.860 --> 00:03:22.840
+E se eu já não deixei incluído, vamos incluir dois breakpoints aqui em order events no service. Não, não incluí, não. Vamos deixar um breakpoint na linha 22. E aqui embaixo, eu deixei um breakpoint e gerei uma exception para simular o processo lá de atomicidade que eu comentei. Assim que ele ler o registro, ele já deveria sumir.
+
+9
+00:03:22.840 --> 00:03:50.210
+uma linha da tabela. Como eu estou fazendo ordenação e pegando o primeiro registro, essa linha aqui de baixo, com esse ID, que é 6557, deveria sumir da lista e deixar ficar só o 40C7 na lista. Feito isso, ele vai ter que fazer o processamento aqui, atualizar a order e, mais importante, vai deletar aquele registro da base de dados.
+
+10
+00:03:50.780 --> 00:04:06.200
+só que ele está no contexto transacional. Então, uma vez eu estourando essa exceção, resultando essa exceção, esse registro precisa voltar a ficar visível na fila, ou melhor dizendo, na tabela, e a gente vai simular o comportamento de um problema, de uma exceção, a mensagem voltando a ficar visível.
+
+11
+00:04:08.030 --> 00:04:24.130
+Vamos então voltar a executar a aplicação aqui, modo debug, já com os breakpoints habilitados. Assim que ele começar a rodar ele já vai tentar ler alguma coisa. Novamente, só para confirmar, nós temos os dois registros lá.
+
+12
+00:04:24.290 --> 00:04:50.890
+Vamos fazer a primeira leitura. Já vou deixar ele seguir sozinho até o próximo breakpoint. F9 já leu, já está processando, já até mandou deletar, e aqui eu não tenho mais aquele registro. Ele já sumiu da lista. Agora, se eu apertar F9, ele vai voltar para a primeira linha, para o primeiro breakpoint, e aquele registro, se quiser voltar, fica visível. Vamos lá.
+
+13
+00:04:52.360 --> 00:05:17.080
+Voltou a ficar visível. O mesmo registro ficou visível. E eu estou simulando uma exceção, mas veja, essa exceção pode ser resultante de alguma interação com IP externa, com um evento, algum tópico. Enfim, pode ser N motivos aqui que pode retornar aquela exceção. Vamos fazer mais algumas vezes de novo. Mil, voltou a exceção e assim por diante.
+
+14
+00:05:18.280 --> 00:05:46.960
+Considerando que esse controle de leitura na fila é uma thread, basicamente, uma thread do próprio Java, do próprio Spring, se eu rodar duas instâncias das aplicações, elas vão funcionar concomitantemente. Vamos fazer um exemplo. Eu vou rodar aqui a aplicação 15.001 com breakpoint. Vou rodar na porta 15.002 também com breakpoint. E...
+
+15
+00:05:48.620 --> 00:06:17.560
+e elas vão começar a interagir. E aqui eu vou... Vou rodar aqui no Debiver, vou acessar o Debiver para mostrar que ainda tem algum registro que ainda está em nenhuma dessas aplicações. Vamos... Rodar o primeiro aqui. Ele já blocou o registro. Vamos deixar ele prosseguir. E eu vou tirar o breakpoint
+
+16
+00:06:18.200 --> 00:06:43.530
+dessas duas aplicações. Elas estão lá tentando ler desesperadamente o registro. Enfim. Mas nenhuma delas estão conseguindo. Porque está rodando aquele problema, aquela exceção simulada que eu comentei. Ainda tem o Breakpoint, tem uma outra aplicação rodando com o Breakpoint.
+
+17
+00:06:44.240 --> 00:07:06.020
+e eu vou deixar ela seguir também. Deixei as duas aplicações agora liberadas para rodar. Novamente nenhuma delas está funcionando. Vamos agora simular as duas aplicações interagindo com os registros. Vamos pegar essa aplicação, vamos alternar
+
+18
+00:07:07.140 --> 00:07:32.230
+As duas estão com breakpoint, beleza? Vamos... A primeira, vamos incluir um breakpoint aqui no exception. E na segunda, vamos também deixar seguir para a próxima etapa. As duas estão com registro. Se eu vier aqui no event, cada uma está processando. Uma está processando o item de ID...
+
+19
+00:07:33.480 --> 00:08:01.730
+o payment ID... Vamos pegar o ID do evento melhor, que está aqui em cima, no i, né? O i está com o ID 40C7. O outro, aqui no i, está com o ID 6557. Veja aqui, cada um pegou um evento. Então, se eu for lá no banco de dados, no debiver, tentar rodar a minha query, eu não vou enxergar mais nenhum registro.
+
+20
+00:08:03.080 --> 00:08:25.000
+cada módulo pegou sua porção de eventos para processar. Vamos parar todas as aplicações agora e vamos deixar ela seguir, tirar esse breakpoint daqui. Vamos tirar o breakpoint, vamos comentar a exceção que está ocorrendo e vamos
+
+21
+00:08:25.790 --> 00:08:52.690
+Vamos processar, vamos rodar somente o módulo que está na porta 15.001. Assim que eu subir ele já vai começar a ler. O primeiro registro, os dois estão lá. Vamos ler o primeiro, deixar ele processar. Processou, já sumiu o registro. Vamos processar o próximo, já sumiu o registro. E a partir daqui ele não vai trazer mais nenhum item na lista. Olha lá, zero itens na lista.
+
+22
+00:08:54.310 --> 00:09:16.230
+E eu quero reforçar para você que está vendo esse tipo de integração pela primeira vez ou se já fez isso assim já deve conhecer os problemas que isso traz, mas veja, não é nem de longe a integração ideal, de forma alguma. Assume que essa demonstração que eu fiz é apenas um
+
+23
+00:09:17.210 --> 00:09:38.610
+um meio de superar alguma limitação na sua infraestrutura, de forma que você consiga trazer um modelo de integração assíncrona, persistente, diferente de uma integração modulística ali dentro do próprio módulo, que a comunicação era em memory, aqui é um modelo de comunicação persistente.
+
+24
+00:09:41.360 --> 00:10:09.980
+mas apenas um improviso arquitetural. De longe, não é a melhor solução. A melhor solução, vou mostrar aqui para vocês no próximo vídeo, é utilizar, de fato, um RabbitMQ, um Amazon SQS, enfim, um modelo de fila que nasceu para esse propósito. Mas não use isso se você tem meios melhores para utilizar. Utilize os meios melhores. Aqui é apenas um improviso mesmo,
+
+25
+00:10:10.270 --> 00:10:37.130
+quando você só tem uma base de dados para utilizar e é o único recurso que você pode utilizar, enfim. E por que eu estou dizendo isso? Apesar de você ter elementos importantes que o banco de dados te entrega, como o ACE de atomicidade, isolamento, gera também um mecanismo de persistência, ou seja, você não vai perder o evento desnecessariamente. Eu demonstrei aqui
+
+26
+00:10:37.700 --> 00:10:49.200
+quando ocorre uma exceção a informação volta a ficar visível mas eu tenho problemas aqui que você precisaria contornar de outras formas e dá para fazer não tô dizendo que é impossível mas por exemplo na demonstração que eu fiz
+
+27
+00:10:50.040 --> 00:11:12.030
+o evento de confirmação de pagamento, de resultado, ele pode ser processado numa ordem diferente do evento de estorilização do pedido. Lembra, são dois eventos que eu mando, o de estorilização do pedido, melhor, de confirmação que o pagamento foi recebido, e o evento de pagamento processado.
+
+28
+00:11:13.060 --> 00:11:33.880
+Se você não tiver um controle disso, a inversão de ordem dos eventos pode gerar algum tipo de problema, pode gerar alguma inconsistência. E como que você faria isso na fila? Você teria que ter um ID complementar que você consiga ordenar e obter sempre os dois eventos de uma vez, por exemplo, lembatches.
+
+29
+00:11:33.880 --> 00:11:50.710
+ou ter algum outro mecanismo que você garanta a ordenação não só pelo instant, mas também pelo status do evento. Aí você começa a tirar um pouco da
+
+30
+00:11:50.710 --> 00:12:10.970
+da agnosticidade daquela característica de integração e começar a implementar regras funcionais. Aí perde um pouco do sentido desse modelo de integração, mas reforçando, funciona super bem, mas no sentido de improviso e não como solução ideal numa arquitetura robusta, escalável, resiliente, etc.
+

@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.220
+Pessoal, as alterações aqui no nosso projeto foram as seguintes.
+
+2
+00:00:03.280 --> 00:00:08.360
+A primeira coisa que eu fiz foi aplicar aqui o padrão Unit of Work para o nosso Use Case.
+
+3
+00:00:08.560 --> 00:00:17.260
+Esse padrão é utilizado quando nós queremos que todas as ações executadas dentro do nosso Use Case, por exemplo,
+
+4
+00:00:17.880 --> 00:00:23.120
+estejam dentro de uma única transação, de forma que aquela operação como um todo seja uma operação atômica.
+
+5
+00:00:23.420 --> 00:00:28.260
+Então nós criamos aqui uma interface Unit of Work que eu defini lá no nosso domínio,
+
+6
+00:00:28.340 --> 00:00:31.380
+que é bem simples, né? Um Begin Transaction e um Commit assim.
+
+7
+00:00:31.380 --> 00:00:36.120
+Então nós iniciamos a transação aqui no começo da execução do nosso método,
+
+8
+00:00:36.520 --> 00:00:42.300
+e após nós finalizarmos todas as nossas ações aqui, nós fazermos os insertos, os updates,
+
+9
+00:00:45.900 --> 00:00:45.940
+seja lá o que for, nós então comitamos a nossa transação, tá?
+
+10
+00:00:50.740 --> 00:00:50.880
+Esse daqui é um padrão bastante utilizado aí, bem popular e que nos ajuda bastante.
+
+11
+00:00:56.100 --> 00:00:56.500
+A implementação está lá na nossa camada de infraestrutura, nós podemos observar aqui que é algo bem simples,
+
+12
+00:01:06.560 --> 00:01:13.760
+nós recebemos através de injeção de dependência o nosso DB connection e nós então iniciamos uma transação aqui no BeginTransaction e fazemos o commit no método commitAsync, não tem de fato nenhum segredo, tá? Bom, a outra alteração que eu
+
+13
+00:01:13.760 --> 00:01:19.440
+realizei aqui foi no nosso domínio, então deixa eu mostrar aqui para vocês a classe order. Na classe
+
+14
+00:01:19.440 --> 00:01:29.060
+order eu ajustei esse calculateAmount da seguinte forma, teríamos agora, ou nós vamos aplicar um desconto
+
+15
+00:01:29.060 --> 00:01:32.140
+Somente quando o total de todos os itens do pedido
+
+16
+00:01:32.140 --> 00:01:34.640
+Seja maior do que mil
+
+17
+00:01:34.640 --> 00:01:36.880
+Então, quando for maior do que mil reais
+
+18
+00:01:36.880 --> 00:01:38.400
+Por um pedido de mais de mil reais
+
+19
+00:01:38.400 --> 00:01:41.040
+E o nosso cliente for um cliente premium
+
+20
+00:01:41.040 --> 00:01:44.120
+Nós então vamos aplicar aquele desconto de 10%
+
+21
+00:01:44.120 --> 00:01:46.120
+Antes nós aplicávamos o desconto Somente verificando se o cliente premium, nós então vamos aplicar aquele desconto de 10%, tá? Antes nós aplicávamos o
+
+22
+00:01:46.120 --> 00:01:48.080
+desconto somente verificando se
+
+23
+00:01:48.080 --> 00:01:50.200
+o cliente era premium. Agora ele precisa
+
+24
+00:01:50.200 --> 00:01:52.340
+comprar pelo menos mil reais
+
+25
+00:01:52.340 --> 00:01:54.060
+aí em produtos
+
+26
+00:01:54.060 --> 00:01:56.080
+do nosso e-commerce. Bom,
+
+27
+00:01:56.260 --> 00:01:58.040
+a única alteração aqui dentro foi essa,
+
+28
+00:01:58.180 --> 00:01:59.600
+acho que eu não alterei mais nada,
+
+29
+00:02:00.060 --> 00:02:01.980
+mas eu precisei agora fazer alterações
+
+30
+00:02:01.980 --> 00:02:03.800
+nos testes, tá? Então,
+
+31
+00:02:04.460 --> 00:02:09.460
+o que eu fiz foi criar testes unitários para o nosso use case,
+
+32
+00:02:09.580 --> 00:02:11.600
+antes nós tínhamos somente testes de integração.
+
+33
+00:02:12.180 --> 00:02:14.740
+Então, observe que eu tenho aqui agora um create order test,
+
+34
+00:02:15.400 --> 00:02:17.100
+nós temos aqui a nossa feature, tá?
+
+35
+00:02:17.420 --> 00:02:47.780
+Então, eu criei essa feature também para facilitar aqui a criação da instância do meu use case, eu tenho aqui o meu use case sendo instanciado com um mock do meu customer repository, observe que é um mock dessa interface, já que nós estamos dentro de testes unitários, criei um mock também de order repository e um mock de unit of work, e eu estou expondo esses mocks em um meu use case, para que eles sejam acessados lá na nossa classe de testes,
+
+36
+00:02:47.780 --> 00:02:49.120
+como vocês podem observar aqui.
+
+37
+00:02:49.560 --> 00:02:54.460
+Observem que eu tenho create order test, fixture, e agora eu posso, por exemplo, configurar o meu moc
+
+38
+00:02:54.460 --> 00:03:00.560
+para que quando eu consultar um customer pelo id, eu retorne null,
+
+39
+00:03:00.800 --> 00:03:04.420
+ou seja, indicando que esse customer id aqui 999 não existe.
+
+40
+00:03:04.900 --> 00:03:06.100
+Por quê? Porque eu estou aqui nesse teste que verifica se é lançado uma exceção é um retorno no ou seja indicando que esse caso do meu id aqui 999 não existe porque porque eu
+
+41
+00:03:06.100 --> 00:03:12.180
+estou aqui nesse teste que verifica se é lançado uma exceção quando o costume irá de não é encontrado
+
+42
+00:03:12.180 --> 00:03:17.880
+então eu faço essa esse setup aqui do meu repositório do meu mote melhor dizendo né
+
+43
+00:03:17.880 --> 00:03:27.200
+eu crio aqui um input passando esse caso verdade que não existe eu então executa que o meu customer ID que não existe, eu então executo aqui o meu método e verifico que ele lança um invalid operation exception.
+
+44
+00:03:27.760 --> 00:03:33.920
+E eu crio também um caso de sucesso, tá? Onde eu crio uma instância de um customer, uma instância válida,
+
+45
+00:03:33.920 --> 00:03:41.220
+e agora quando eu chamar o meu repositório, chamar o meu mock aqui no caso, né, passando esse ID, o ID desse customer,
+
+46
+00:03:46.040 --> 00:03:48.500
+eu vou retornar a própria instância do customer. Bom, o que eu faço também é configurar aqui o mock do meu order repository
+
+47
+00:03:48.500 --> 00:03:49.640
+agora pra quando
+
+48
+00:03:49.640 --> 00:03:52.140
+eu chamar o add assim, que passa
+
+49
+00:03:52.140 --> 00:03:54.080
+do qualquer instância de order, ele
+
+50
+00:03:54.080 --> 00:03:56.120
+então me retornar aqui um, eu coloquei
+
+51
+00:03:56.120 --> 00:03:57.640
+esse um aqui, mas poderia ser um valor
+
+52
+00:03:57.640 --> 00:03:59.660
+qualquer, um valor randômico, etc
+
+53
+00:03:59.660 --> 00:04:02.060
+e agora eu crio aqui um input
+
+54
+00:04:02.060 --> 00:04:17.100
+com o id do customer que existe, que eu sei que será retornado aqui corretamente pelo meu mock, e quando eu executar o meu use case, eu espero que seja retornado aqui esse ID, o ID do meu output, e não faço mais nenhuma verificação.
+
+55
+00:04:22.100 --> 00:04:24.180
+mais dois data builders, que na verdade eu simplesmente copiei aqueles data builders
+
+56
+00:04:24.180 --> 00:04:26.260
+que nós havíamos criado para o projeto de teste
+
+57
+00:04:26.260 --> 00:04:28.320
+de integração, aqui pra dentro
+
+58
+00:04:28.320 --> 00:04:30.000
+do projeto de testes unitários.
+
+59
+00:04:30.120 --> 00:04:32.080
+Então, não tem nada de novo aqui dentro, tá?
+
+60
+00:04:33.320 --> 00:04:34.280
+Precisei ajustar
+
+61
+00:04:34.280 --> 00:04:35.780
+também a fixture
+
+62
+00:04:35.780 --> 00:04:38.480
+do meu create order test fixture
+
+63
+00:04:38.480 --> 00:04:40.580
+lá do projeto de teste de integração
+
+64
+00:04:40.580 --> 00:04:41.520
+pra
+
+65
+00:04:41.520 --> 00:04:44.220
+agora eu trabalhar aqui com
+
+66
+00:04:44.220 --> 00:04:45.480
+o meu unit of Work, tá?
+
+67
+00:04:45.800 --> 00:04:48.140
+Agora eu precisei passar o seguinte, eu precisei
+
+68
+00:04:48.140 --> 00:04:50.220
+passar esse comando aqui pra funcionar
+
+69
+00:04:50.220 --> 00:04:52.060
+com as transações e
+
+70
+00:04:52.060 --> 00:04:54.240
+precisei abrir de forma explícita
+
+71
+00:04:54.240 --> 00:04:55.880
+aqui a minha conexão, tá?
+
+72
+00:04:55.920 --> 00:04:58.040
+Então é um ajuste simples pra os meus testes
+
+73
+00:04:58.040 --> 00:04:59.960
+continuarem passando. E agora
+
+74
+00:04:59.960 --> 00:05:02.020
+eu tenho a instanciação aqui do meu Unit of Work
+
+75
+00:05:02.020 --> 00:05:06.200
+com essa conexão já aberta e eu passo meu Unit of Work aqui pra dentro.
+
+76
+00:05:06.600 --> 00:05:08.060
+Então, esse foi o ajuste aqui na
+
+77
+00:05:08.060 --> 00:05:10.120
+fixture dos testes de
+
+78
+00:05:10.120 --> 00:05:12.200
+integração. Eu tenho
+
+79
+00:05:12.200 --> 00:05:14.200
+aqui a interface iUnit of
+
+80
+00:05:14.200 --> 00:05:15.900
+Work, tenho o meu
+
+81
+00:05:15.900 --> 00:05:18.020
+order, né, que eu já mostrei pra vocês, mostrei
+
+82
+00:05:18.020 --> 00:05:19.740
+o iUnit of Work, o order,
+
+83
+00:05:20.580 --> 00:05:22.200
+e tenho também ajustes no meu
+
+84
+00:05:22.200 --> 00:05:25.020
+order test, tá? esse order test aqui nós já tínhamos ele,
+
+85
+00:05:31.020 --> 00:05:31.400
+porém agora eu precisei de alterar esse give 10% discount for a premium customer,
+
+86
+00:05:34.980 --> 00:05:35.520
+porque antes nós tínhamos um pedido de menos de mil reais,
+
+87
+00:05:37.720 --> 00:05:41.660
+então esse desconto aqui não seria aplicado, então eu alterei agora para nós termos um pedido de 10 mil reais,
+
+88
+00:05:41.820 --> 00:05:44.620
+com 10 mil reais o desconto pode ser aplicado,
+
+89
+00:05:44.720 --> 00:05:46.240
+então nós teremos aqui um pedido com total de 10 mil reais. Com 10 mil reais, o desconto pode ser aplicado. Então, nós teremos
+
+90
+00:05:46.240 --> 00:05:48.300
+aqui um pedido com total de 9 mil
+
+91
+00:05:48.300 --> 00:05:50.420
+reais, que é o desconto de 10%
+
+92
+00:05:50.420 --> 00:05:51.900
+aplicado sobre esses 10 mil.
+
+93
+00:05:52.640 --> 00:05:54.220
+E eu também fiz o seguinte,
+
+94
+00:05:54.960 --> 00:05:56.300
+eu criei um método
+
+95
+00:05:56.300 --> 00:05:57.720
+de testes aqui, um
+
+96
+00:05:57.720 --> 00:06:00.740
+AddItemToOrderWhenStatusIsCreated.
+
+97
+00:06:01.180 --> 00:06:02.060
+Então, eu estou testando
+
+98
+00:06:02.060 --> 00:06:06.240
+o AddItem, nós não tínhamos nenhum método de testes, nenhum test case
+
+99
+00:06:06.240 --> 00:06:08.140
+para esse método específico
+
+100
+00:06:08.140 --> 00:06:10.000
+e agora eu criei, observe
+
+101
+00:06:10.000 --> 00:06:10.980
+que nós temos aqui
+
+102
+00:06:10.980 --> 00:06:13.960
+o cenário de sucesso
+
+103
+00:06:13.960 --> 00:06:16.200
+quando nós adicionamos
+
+104
+00:06:16.200 --> 00:06:18.260
+um item com o status
+
+105
+00:06:18.260 --> 00:06:20.140
+created, talvez depois nós
+
+106
+00:06:20.140 --> 00:06:22.160
+criamos aqui um outro test case também
+
+107
+00:06:22.160 --> 00:06:24.080
+para o cenário
+
+108
+00:06:24.080 --> 00:06:27.620
+de erro, onde é diferente de created e é diferente também de confirmed.
+
+109
+00:06:27.780 --> 00:06:30.180
+Então, nós verificamos se a exceção é lançada.
+
+110
+00:06:30.620 --> 00:06:34.120
+Mas, basicamente, esses daqui foram os ajustes que eu realizei, tá?
+
+111
+00:06:34.580 --> 00:06:39.120
+Agora, nós vamos executar os testes só para mostrar para vocês que, de fato, os testes estão passando.
+
+112
+00:06:39.120 --> 00:06:43.060
+Deixa eu pegar aqui os testes unitários.
+
+113
+00:06:41.960 --> 00:06:43.000
+aqui os testes unitários.
+
+114
+00:06:45.360 --> 00:06:46.580
+Deixa eu
+
+115
+00:06:46.580 --> 00:06:47.840
+navegar aqui até algum
+
+116
+00:06:47.840 --> 00:06:49.920
+dos testes, porque a minha janela
+
+117
+00:06:49.920 --> 00:06:52.020
+de testes aqui desapareceu, mas
+
+118
+00:06:52.020 --> 00:06:53.780
+basta eu vir aqui nos testes
+
+119
+00:06:53.780 --> 00:06:55.840
+unitários e executar
+
+120
+00:06:55.840 --> 00:06:56.620
+aqui um deles.
+
+121
+00:06:58.080 --> 00:07:00.080
+Vamos aguardar aqui que sejam executados.
+
+122
+00:07:00.700 --> 00:07:01.780
+Ele me deu um errinho
+
+123
+00:07:01.780 --> 00:07:03.720
+aqui que eu não sei porque que às vezes acontece,
+
+124
+00:07:04.040 --> 00:07:06.660
+então deixa eu voltar aqui, dar um .NET clean
+
+125
+00:07:06.660 --> 00:07:08.080
+pra ele limpar a solution
+
+126
+00:07:08.080 --> 00:07:09.920
+e verificar se agora
+
+127
+00:07:09.920 --> 00:07:12.580
+os meus testes serão executados sem nenhum problema
+
+128
+00:07:12.580 --> 00:07:14.600
+tá, vamos rodar aqui
+
+129
+00:07:14.600 --> 00:07:18.520
+e beleza, agora sim ele abriu aqui a janela de testes
+
+130
+00:07:18.520 --> 00:07:20.620
+pra mim, deixa eu executar todos os
+
+131
+00:07:20.620 --> 00:07:22.640
+testes, os testes de integração
+
+132
+00:07:22.640 --> 00:07:25.040
+e também os testes unitários tá
+
+133
+00:07:29.380 --> 00:07:31.440
+e está executando os testes de integração
+
+134
+00:07:34.440 --> 00:07:40.320
+o meu docker está habilitado aqui sem nenhum problema vamos verificar se vai funcionar
+
+135
+00:07:40.320 --> 00:07:49.240
+beleza os testes de integração passaram os nossos testes unitários também passaram. Então nós vamos dar uma olhada naquele relatório que foi gerado aqui pelo Striker
+
+136
+00:07:49.240 --> 00:07:53.760
+quando nós rodamos o Striker para o projeto de testes unitários.
+
+137
+00:07:54.060 --> 00:07:58.280
+Então eu tenho esse relatório aqui, porém nós vamos dar uma olhada nesse relatório na próxima aula.
+
+138
+00:07:58.580 --> 00:07:59.100
+Vejo você lá.
+

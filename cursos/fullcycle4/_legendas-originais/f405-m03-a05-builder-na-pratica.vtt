@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:00.960 --> 00:00:09.030
+Nesta aula nós vamos ver na prática como trabalhar com os builders do Docker, uma vez que nós já entendemos os fundamentos na última aula.
+
+2
+00:00:09.870 --> 00:00:31.540
+Eu vou chegar aqui no terminal e rodar o comando docker build xls, que é um comando muito comum no Docker para poder listar containers, imagens, então posso listar os meus builders. Aqui ele mostra dois builders, eu vou falar sobre isso, isso é por conta da questão do Docker Desktop no WSL.
+
+3
+00:00:33.430 --> 00:00:55.940
+Então, o default é o default que é do tipo default. Então, nós temos que entender todos esses defaults que estão sendo falados. É o que vem por padrão que está configurado como default que é do driver default. Ele está rodando, tem a versão do buildkit e todas as plataformas disponíveis. Apesar da minha máquina
+
+4
+00:00:57.420 --> 00:01:10.150
+Rodar o MDMA4 está suportado aqui a ARM1, porque o próprio docker desktop roda numa VM diferente, vem com essas configurações de virtualização, então nós conseguimos
+
+5
+00:01:11.190 --> 00:01:30.500
+fazer já esse build para outra plataforma sem precisar fazer nenhuma configuração e também temos aqui o WSL, enfim, é muita virtualização que acaba tendo essa disponibilidade. O ponto é que, nós estamos conversando aqui mais em produção, quando você levantar ou tiver um Docker Engine ali no seu Linux,
+
+6
+00:01:30.500 --> 00:01:45.500
+Então você não vai estar com a sua máquina virtualizada com esse suporte, então tem que configurar o camel e tem essas partes lá na documentação do doc, ele acaba compartilhando esse camel com o
+
+7
+00:01:45.500 --> 00:02:12.300
+contêiner como nós já dissemos. Aqui ele mostra esse desktop Linux com erro. Na verdade, é a mesma coisa desse default. É porque como tem uma VM separada, que dá a VM do WSL, ele lista ela e não consegue se comunicar. Então, ele fala que o protocolo não está avaliável, mas é a mesma coisa desse default. Pode ser que com o Docker Desktop isso suma daqui a algum tempo ou não, mas nós não devemos nos preocupar com isso.
+
+8
+00:02:13.190 --> 00:02:34.350
+Se eu quiser então criar um novo Builder, eu vou fazer aqui o comando docker build create --name myBuilder, vou usar esse próprio comando que está aqui, então eu vou dar o nome pro meu Builder, vou usar o driver docker container, então ele vai criar esse Builder pra mim
+
+9
+00:02:36.210 --> 00:03:04.210
+E agora eu tenho esse builder criado, que é do tipo docker container, e está aqui a forma que vai ser comunicado com ele, que é através do próprio socket do docker. Ele está inativo justamente porque, como ele é um container que é levantado, ele é provocado para poder fazer os builds, ele vai continuar aqui como inativo. E também depois dessa criação, ele pegou o myBuilder e atribuiu como
+
+10
+00:03:04.210 --> 00:03:24.660
+o builder default do momento que está com esse asterisco que significa exatamente isso se eu quiser mudar o default eu posso usar o useDefault então agora nós vamos ver que o default que está com asterisco mas eu vou mudar para o myBuilder
+
+11
+00:03:25.010 --> 00:03:44.550
+Como nós estamos com o Docker Desktop, é interessante mostrar essa parte aqui, porque no momento nós não temos um sincronismo disso. Porque se eu voltar aqui em MyBuilder, ele ainda não pega... Ah, tá vendo agora que ele atualizou?
+
+12
+00:03:47.170 --> 00:04:07.790
+Ele está até pegando uma configuração que eu tenho aqui, mas ainda não pegou esse builder. Mas por aqui também eu consigo pegar os builders disponíveis e usá-los. Como fazer um stop, no caso, se for o container ali. Então, nós conseguimos fazer certa administração por aqui também.
+
+13
+00:04:07.790 --> 00:04:33.790
+Agora eu quero fazer a brincadeira de um build, nós não estamos trabalhando ainda com otimização de imagens e nada do tipo, boas práticas, é só um build comum. Então vamos rodar aqui um docker build, uma vez que eu já tenho o MyBuilder com docker container por padrão. Então eu vou passar aqui a opção "-t", vou chamar essa imagem de teste e
+
+14
+00:04:36.260 --> 00:05:04.410
+Vou colocar o ponto. Vamos fazer... Eu já tenho essa imagem local. Ou na verdade não, ele está baixando a imagem, achei que eu tinha. Ótimo. Então nós conseguimos agora ter a nossa imagenzinha de
+
+15
+00:05:05.620 --> 00:05:30.660
+Mas vamos trocar o comando de build x build para ver o que vai acontecer Ele vai dar um outro erro E aí nós temos mais uma diferença em relação ao docker build para o build x Aqui ele está falando que como nós estamos utilizando o build container
+
+16
+00:05:31.190 --> 00:05:48.450
+Nós não especificamos nenhuma saída. O que ele vai fazer com essa imagem que é compilada? Vou mandar para um registry Posso querer baixar para um .tar Ou posso carregar para o meu cache local das imagens, ou seja, para...
+
+17
+00:05:49.720 --> 00:06:12.090
+Minha lista de imagens. Eu não coloquei nenhuma dessas opções, então esse comando aqui é mais restrito. Então você precisa passar essa opção. Então se eu quiser fazer o que o docker build apenas fez, então eu tenho que passar aqui "-load", e coloco o ponto aqui.
+
+18
+00:06:20.460 --> 00:06:47.980
+Ótimo, então, ele conseguiu fazer agora, vamos fazer aqui um docker image.ls Também que eu tinha limpado meu docker recentemente, já está aqui o meu teste criado Ele não vai mostrar aqui o tempo correto, porque está vendo que ele está com 22 horas atrás Mas, nós conseguimos fazer aqui uma mudança simples com o teste 1
+
+19
+00:06:50.250 --> 00:07:06.630
+Aí ele fez o cache ali. Então tá aqui. Então conseguimos fazer a nossa criação. Agora, olhando aqui em relação aos containers, que se torna muito fácil com...
+
+20
+00:07:08.320 --> 00:07:32.260
+o docker desktop veja que o docker container é esse container que está aqui ele acaba colocando o sufixo com o mybuilder então ele está rodando por isso que quando você pode chegar aqui no builders fazer o stop dele ou até mesmo fazer o comando
+
+21
+00:07:34.240 --> 00:08:03.670
+stop myBuilder. No caso, ele vai fazer o stopContainer. Está vendo? Está aqui a imagem que ele está usando, o mobBuild, que é o responsável por fazer isso. E, por fim, vamos ver um exemplo de um build remoto que, na verdade, usa diretamente o tipo Cloud com o serviço da Docker, que é o docker buildCloud. Na verdade, eu até inverti aqui. Eu falei que era
+
+22
+00:08:05.290 --> 00:08:24.880
+Cloud Building, a Docker Build Cloud. Esse serviço, apesar dele ter ali um plano pago, vai ser o plano pago que vai te dar benefícios para você poder ter mais performance, é reutilizar o cache entre
+
+23
+00:08:26.330 --> 00:08:53.820
+os seus builds, você pode testá-lo de forma gratuita, aí ele não armazena cache nenhum entre os builds, sempre vai fazer do zero ali, mas é interessante. Então, eu já tenho esse serviço aqui ativado, vamos brincar com ele, é muito fácil de usar. Então, aqui em Cloud Builders, eu já tenho um builder aqui que eu vou fazer a exclusão dele, aqui na minha conta de teste. Então, ele me permite
+
+24
+00:08:54.680 --> 00:09:22.760
+criar vários builders aqui como eu tenho uma conta pessoal ele só vai deixar criar um build eu tenho 200 minutos gratuitos aqui na minha conta do docker captain mas se a conta for uma companhia eu posso criar vários alguns focados para desenvolvedores para não precisar fazer o build na máquina dele e alguns aqui para produção também dependendo do seu contexto vale a pena usar esse serviço então vou colocar aqui o nome do
+
+25
+00:09:24.770 --> 00:09:32.890
+Builder, aí ele explica aqui algumas coisas, então já tenho aqui o sucesso, taxa de sucesso do build
+
+26
+00:09:34.140 --> 00:09:55.900
+Porcentagem feita em CI e posso conectar com o Docker Desktop, Builds feitos com o Linux AMD64 e com o ARM64. Tem uma outra opção na hora de criar os Builders, mas eu vou falar mais específico dessa ferramenta, com o GPU se você quiser usar para IA. Mas quando nós temos isso aqui, eu posso fazer aqui a criação
+
+27
+00:09:57.860 --> 00:10:19.390
+do meu Builder. Na verdade ele já existe lá em Cloud, ele só vai ser conectado aqui. Posso fazer dessa forma ou posso clicar naquele botão lá para poder fazer a integração com o Docker Desktop. Aí depois de você reiniciar, ter paciência aqui com o Builders, ele vai acabar aparecendo aqui. Esse mesmo aqui já estava. Mas agora ele é listado aqui com o docker buildxls
+
+28
+00:10:21.880 --> 00:10:44.930
+ele vai pegar aqui, mostra as duas arquiteturas, tá vendo que o driver é cloud, a versão do buildkit então, nós podemos fazer um docker buildx use aí exatamente esse mesmo nome que tá aqui, ele acrescenta esse cloud na frente com a conta
+
+29
+00:10:46.550 --> 00:11:15.810
+Então, vamos pegar aquele mesmo comando. Vamos fazer aqui um test2. Então, olha que legal, né? Você vai estar fazendo um build totalmente remoto. E aqui, ó, guarda-boa-vontade... Ah, achei que tinha acontecido alguma coisa. Também depende um pouco da internet, olha só. Então, agora, eu joguei aqui pra test2. Vamos fazer aqui um docker image.ls.
+
+30
+00:11:17.950 --> 00:11:45.780
+Está vendo? Ele foi carregado local para minha máquina. Ele tem esses 311 MB aqui. Está quebrado por conta do tamanho do meu terminal, mas eu consegui fazer esse build tudo lá. Poderia ter passado multiplataforma. Enfim, imagina você ter um serviço desse aqui em produção para poder fazer os seus builds já garantidos com performance e várias otimizações. É uma estrutura que a própria Dock provê. Ela não ganha mais nada.
+
+31
+00:11:45.780 --> 00:12:08.610
+com containers, mas provê-se serviços que ajudam desenvolvedores e empresas. É aqui que a empresa continua a se manter. Mas enfim, nós temos essas várias opções para poder fazer esses builds. E para finalizar, quando nós fazemos um docker build x, que você faz aqui o build, é possível passar o menos menos
+
+32
+00:12:08.710 --> 00:12:24.200
+Então, por exemplo, eu quero usar o default e aí se passa as outras opções, a-t, test3, ponto, por exemplo. Tem várias outras opções que podem ser passadas, aqui foi muito rápido porque está local, agora se eu passar
+
+33
+00:12:26.330 --> 00:12:53.480
+MyBuilder, ele vai usar outro Builder, algo que com Docker Build apenas eu não consigo fazer. Aí ele vai dar aquele mesmo erro aqui porque eu não passei das três opções. Ou menos menos load, ou menos menos push, ou se eu quiser baixar essa imagem que foi gerada. Então, aqui nós vemos todas essas... entendemos essa base de como trabalhar com esses Builders.
+

@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:07.180
+Bom, pessoal, vamos começar então aqui a nossa segunda parte desse primeiro módulo que a
+
+2
+00:00:07.180 --> 00:00:11.380
+gente está falando um pouquinho de arquitetura do Postgres e de alguns conceitos.
+
+3
+00:00:11.930 --> 00:00:15.910
+Vamos falar agora do que é o conceito mais
+
+4
+00:00:15.910 --> 00:00:21.010
+importante para um desenvolvedor que está utilizando o Postgres,
+
+5
+00:00:21.090 --> 00:00:27.670
+que é o MVCC. O MVCC é o conceito que garante que a gente tenha...
+
+6
+00:00:29.140 --> 00:00:32.120
+concorrência de transações no banco sem nenhum tipo de bloqueio.
+
+7
+00:00:33.190 --> 00:00:39.090
+Vamos tentar fazer uma analogia aqui, tentar simplificar e dar algum exemplo aqui.
+
+8
+00:00:39.610 --> 00:00:44.990
+Acho que todo mundo já trabalhou, já viu como funciona o Google Docs.
+
+9
+00:00:45.830 --> 00:00:49.110
+O Google Docs, quando você faz uma alteração,
+
+10
+00:00:49.210 --> 00:00:53.970
+ele não apaga a versão antiga do documento, ele cria uma versão nova.
+
+11
+00:00:54.660 --> 00:00:57.680
+Isso permite que outros usuários continuem lendo a versão
+
+12
+00:00:57.680 --> 00:01:01.500
+antiga enquanto você está editando essa nova versão.
+
+13
+00:01:02.070 --> 00:01:06.790
+Isso é basicamente o MVCC. Ele cria um histórico de versões.
+
+14
+00:01:07.670 --> 00:01:10.430
+Então, ele segue uma regra de ouro.
+
+15
+00:01:10.850 --> 00:01:15.970
+Leitores nunca bloqueiam escritores e escritores nunca bloqueiam leitores.
+
+16
+00:01:16.480 --> 00:01:19.960
+Isso é o que garante a alta disponibilidade.
+
+17
+00:01:20.830 --> 00:01:23.790
+Cada transação vai ver uma snapshot.
+
+18
+00:01:25.450 --> 00:01:28.310
+consistente dos dados no momento em que a transação começou.
+
+19
+00:01:29.670 --> 00:01:34.590
+Certo? Como que é implementado?
+
+20
+00:01:34.650 --> 00:01:40.990
+Como que o Postgres implementa o MVCC para garantir essa disponibilidade,
+
+21
+00:01:40.990 --> 00:01:45.350
+essa concorrência? Bom, ele utiliza outros
+
+22
+00:01:45.960 --> 00:01:49.800
+dois conceitos aqui. Ele utiliza as tuplas,
+
+23
+00:01:49.800 --> 00:01:55.680
+que as tuplas são as versões das linhas, e ele utiliza os Transaction IDs.
+
+24
+00:01:57.770 --> 00:01:59.630
+Cada tupla, como
+
+25
+00:02:00.310 --> 00:02:06.150
+que isso se relaciona? Cada tupla tem duas colunas ocultas, que é o Xmin e o Xmax.
+
+26
+00:02:08.350 --> 00:02:15.720
+O Xmin é o ID da transação que criou aquela tupla. E
+
+27
+00:02:16.270 --> 00:02:21.170
+o Xmax é o ID da transação que marcou aquela tupla como morta.
+
+28
+00:02:21.170 --> 00:02:26.030
+Que marcou ela como não mais crucial, não mais certa,
+
+29
+00:02:26.090 --> 00:02:27.670
+não mais correta. Ela deixou de existir.
+
+30
+00:02:28.390 --> 00:02:32.190
+apesar dela não ter desaparecido da base, não ter sido deletada,
+
+31
+00:02:32.330 --> 00:02:37.110
+o XMAX mostra que aquela tupla não é mais para ser lida, vamos dizer assim.
+
+32
+00:02:38.720 --> 00:02:44.180
+Vou tentar falar um pouquinho, vou falar aqui um pouquinho mais detalhado disso.
+
+33
+00:02:45.000 --> 00:02:49.820
+Por exemplo, o Postgres, quando você faz um update,
+
+34
+00:02:50.280 --> 00:02:56.180
+ele não atualiza aquela linha que você está dando update naquele lugar,
+
+35
+00:02:56.440 --> 00:02:57.680
+naquele dado.
+
+36
+00:02:58.790 --> 00:03:04.450
+Internamente, ele executa duas operações. Ele faz um delete e ele faz um insert.
+
+37
+00:03:05.390 --> 00:03:09.810
+Ele marca a tupla antiga como morta, ou seja, ele preenche o xmax,
+
+38
+00:03:10.070 --> 00:03:15.790
+e ele cria uma tupla nova, com os dados do tuple date, com o novo xmin.
+
+39
+00:03:17.250 --> 00:03:21.070
+Isso, como você sempre está criando tuplas novas,
+
+40
+00:03:21.170 --> 00:03:24.630
+isso causa um dos principais problemas que eu comentei na primeira parte,
+
+41
+00:03:24.710 --> 00:03:28.640
+o bloat, o inchaço. E é por isso que torna o autovac,
+
+42
+00:03:28.640 --> 00:03:31.880
+o processo que a gente falou há pouco tempo, tão importante.
+
+43
+00:03:32.240 --> 00:03:38.800
+Porque ele vai resolvendo essa questão durante o dia a dia, o runtime do banco.
+
+44
+00:03:40.050 --> 00:03:42.510
+Então, como
+
+45
+00:03:43.280 --> 00:03:48.880
+você preenche um xmax e cria uma tupla nova com xbin,
+
+46
+00:03:48.980 --> 00:03:55.170
+quando você der um select, ele vai seguir uma regra. E ele sempre exibe...
+
+47
+00:03:55.610 --> 00:04:01.130
+a tupla que tem o Xmin comitado e o Xmax é nulo ou não comitado. No caso,
+
+48
+00:04:01.130 --> 00:04:04.810
+você fez o update e ainda não deu o commit, por exemplo, vai mostrar a antiga.
+
+49
+00:04:05.850 --> 00:04:07.730
+E se você fez o commit,
+
+50
+00:04:07.850 --> 00:04:13.330
+como o Xmin está comitado e o Xmax está nulo, ele vai mostrar a nova.
+
+51
+00:04:15.560 --> 00:04:19.520
+No slide anterior, eu falei sobre o snapshot. Então,
+
+52
+00:04:19.560 --> 00:04:23.440
+vamos tentar associar as duas coisas. Quando você começa uma transação,
+
+53
+00:04:24.080 --> 00:04:28.440
+O Postgres vai tirar uma foto do estado do banco naquele momento, vai tirar a snapshot.
+
+54
+00:04:28.880 --> 00:04:33.760
+Essa snapshot contém a lista de transações ativas naquele momento.
+
+55
+00:04:34.340 --> 00:04:36.360
+Então, quando a tupla é divisível?
+
+56
+00:04:36.460 --> 00:04:41.560
+A tupla é divisível se o Xmin dela for committed e
+
+57
+00:04:42.160 --> 00:04:46.080
+não está no snapshot de transações ativas.
+
+58
+00:04:46.800 --> 00:04:49.800
+E o Xmax dela ainda não foi committed. Então,
+
+59
+00:04:49.900 --> 00:04:56.180
+isso garante a consistência e evita o dirty read, a leitura suja.
+
+60
+00:04:57.280 --> 00:05:03.300
+Esse conceito é crucial para entender como o PostgreSQL funciona, como eu falei. Vamos fazer o seguinte,
+
+61
+00:05:03.560 --> 00:05:08.120
+vou fazer a nossa primeira demonstração prática, mostrando isso,
+
+62
+00:05:08.260 --> 00:05:13.820
+como que duas sessões navegam e interagem
+
+63
+00:05:13.820 --> 00:05:16.600
+quando uma transação ainda está em execução,
+
+64
+00:05:16.740 --> 00:05:17.880
+o outro select está acontecendo.
+
+65
+00:05:18.340 --> 00:05:20.760
+A gente vai ver essa questão do versionamento de linha.
+
+66
+00:05:21.740 --> 00:05:24.180
+Na prática. Até o próximo vídeo, pessoal.
+

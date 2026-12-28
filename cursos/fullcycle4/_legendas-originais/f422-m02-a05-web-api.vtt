@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.340 --> 00:00:23.790
+Bom pessoal, agora nós iremos falar sobre o projeto WebAPI, que é o ponto de entrada da nossa aplicação monolítica. É onde nós mapeamos os nossos endpoints. Mas antes disso, vamos voltar aqui no projeto de infraestrutura, porque eu havia me esquecido de adicionar aqui no projeto as migrações. Quando nós trabalhamos com o banco de dados relacional, é muito importante nós termos aqui no nosso projeto todo o histórico de modificações do banco de dados.
+
+2
+00:00:23.790 --> 00:00:38.790
+À medida que o nosso projeto evolui, que nós precisamos alterar o esquema do nosso banco de dados, é importante que isso fique registrado, fique versionado aqui no código. E nós conseguimos, para isso, utilizar o próprio Entity Framework. Estamos trabalhando com o Entity Framework.
+
+3
+00:00:38.790 --> 00:00:59.140
+framework aqui, então ele oferece uma ferramenta que nos permite criar migrações. Aqui no caso eu tenho uma única migração, que é a criação inicial no nosso banco. Então nós temos aqui, por exemplo, a tabela guests, que possui a coluna id do tipo UIID, temos aqui first name, que é do tipo de character, com até
+
+4
+00:00:59.140 --> 00:01:21.280
+sem caracteres e esse campo aqui, ele não é nullable. Enfim, temos aqui todos os mapeamentos, inclusive chaves primárias, chaves estrangeiras e assim por diante. E o Entity Framework, ele sabe desse mapeamento, ele sabe o que ele deve executar, quais os comandos devem ser executados a partir do mapeamento. Então, a partir aqui do gash configuration, por exemplo,
+
+5
+00:01:21.280 --> 00:01:47.980
+ele conseguiu criar as instruções para criar a tabela de guests. Depois, nós conseguimos rodar um comando nessa mesma ferramenta que o Ancient Framework oferece para fazer a atualização do banco de dados. Então, vai haver uma verificação de quais migrações já foram atualizadas, já estão no banco de dados, e ele vai aplicar somente aquelas migrações que ainda não foram aplicadas. Certo? Dessa forma, nós temos um histórico de tudo que acontece no banco de dados.
+
+6
+00:01:47.980 --> 00:02:05.820
+Sempre que você precisar alterar qualquer coisa, adicionar uma coluna ou remover uma coluna, alterar o tipo de uma coluna, você pode criar uma nova migração e então aplicar essa migração no banco de dados, certo? Então, nós temos aqui já a nossa migration.
+
+7
+00:02:05.820 --> 00:02:30.590
+Bom, agora nós vamos olhar aqui o projeto de Web API, onde nós temos os nossos endpoints. Então, observe aqui que eu criei um arquivo, uma classe para cada um dos nossos agregados, uma vez que nós teremos, basicamente, uma rota específica para cada um desses agregados. Nós teremos aqui, por exemplo, v1, opa, deixa eu voltar aqui, v1 guests,
+
+8
+00:02:32.360 --> 00:02:47.570
+para todas as ações dentro do contexto desse agregado de guests. Então, quando nós fizermos um get para guests, nós iremos receber a lista de hóspedes. Agora, se nós fizermos um get em v1,
+
+9
+00:02:48.510 --> 00:03:05.450
+Gasts. Passando o id, nós iremos obter somente aquele hóspede específico e assim por diante. Nós teremos push, put e delete. Na teoria, né? Porque aqui na prática, nós não vamos implementar todos esses endpoints. Nós estamos implementando somente alguns. Nós temos aqui, por exemplo,
+
+10
+00:03:05.450 --> 00:03:20.880
+a criação, o post, de um novo hóspede. Então, dentro desse contexto de gash, dentro dessa rota, vamos considerar aqui a rota base como sendo v1 gashes, nós estamos mapeando aqui na raiz com o método post
+
+11
+00:03:20.880 --> 00:03:49.950
+essa lógica específica, onde nós vamos receber o nosso create guest input. Esse carinha aqui, ele é o próprio input do nosso use case. Geralmente nós não fazemos isso, geralmente nós criamos algumas classes específicas de request dentro do próprio projeto de Web API. Porém, para simplificar aqui, nos cenários em que foi possível, eu utilizei a própria classe, o próprio record, que é o input do nosso use case. Porém, isso não é algo recomendado.
+
+12
+00:03:49.950 --> 00:04:10.540
+Bom, nós recebemos então esse input aqui, e nós recebemos também uma instância do mediator, porque é através dele que nós vamos conseguir enviar o nosso input, a nossa requisição, para o nosso use case. Como eu já expliquei para vocês, simplesmente pelo tipo do input, o mediator ele é responsável, ele já entende
+
+13
+00:04:10.540 --> 00:04:39.350
+qual que é o use case que deve receber aquele input específico. Então, simplifica bastante a nossa vida. E nós retornamos aqui um type de result created, ou seja, nós vamos retornar 201. Esse created indica que o status deve ser 201. E nós informamos em qual rota foi criado o nosso recurso. Portanto, o usuário pode depois fazer um get nessa rota específica para obter as informações daquele recurso criado, tá?
+
+14
+00:04:39.350 --> 00:04:59.770
+Bom, a lógica do mapeamento dos nossos endpoints, essa daqui não vai mudar muito nas outras classes. Observe que aqui para hotel, por exemplo, nós temos um get agora. E aqui no get nós recebemos um id. Então, nós estamos mapeando aqui raiz e o id. Coloco uma restrição aqui dizendo que o id deve ser desse tipo aqui, guide.
+
+15
+00:04:59.770 --> 00:05:26.800
+Então, nós recebemos esse ID como parâmetro e recebemos também uma instância do Mediator. Agora nós estamos retornando o OK com 200 e nós, então, fazemos o envio do nosso input. Observe que aqui nós criamos uma nova instância de getHotelInput, passando aqui o nosso ID e esse input é direcionado para o nosso useCase. Bom, mas o que você deve estar se perguntando, se você ainda nunca trabalhou com .NET,
+
+16
+00:05:27.290 --> 00:05:49.600
+É como essa instância de mediator aqui é criada, né? Porque nós vamos receber essa requisição, mas quem gerencia essas requisições, quem cria esse serviço, essas dependências, é o próprio .NET Framework. Então, como ele sabe que ele deve criar uma instância de mediator? Como ele sabe qual é a implementação concreta? Como ele vai criar as dependências? Bom,
+
+17
+00:05:49.600 --> 00:06:19.300
+Quando nós falamos nisso, nós precisamos de entender a parte de injeção de dependências. Nós precisamos configurar as injeções de dependências. E, para isso, nós temos aquelas classes que eu passei por alto aqui, não mostrei para vocês, mas em todos os projetos nós temos aqui ServiceCollectionExtension, tá? Porque se nós dermos uma olhada aqui na classe Program, que de fato é a classe que é o ponto de entrada da aplicação, é o primeiro arquivo que é executado quando a nossa aplicação sobe,
+
+18
+00:06:19.300 --> 00:06:37.780
+Nós teremos aqui um webapplication.createbuilder. Então, nós temos um builder para nós criarmos a nossa webapplication, para nós subirmos a nossa aplicação. E esse builder, ele nos oferece essa instância aqui de services. E esses services, ele é do tipo iServicesCollection, tá?
+
+19
+00:06:38.820 --> 00:07:04.810
+Como o próprio nome sugere, é através desse Service Collection que nós registramos os nossos serviços, que nós adicionamos os serviços que serão gerenciados pelo container de injeção de dependências. Então, se nós dermos uma olhada aqui no arquivo, por exemplo, Service Collection Extension do nosso projeto de domínio, observe que eu criei uma classe estática, chamei aqui de Service Collection Extension, criei um método estático,
+
+20
+00:07:04.810 --> 00:07:27.980
+que eu chamei de Edge Domain Services, e eu recebo como parâmetro uma instância de IServiceCollection que eu chamo de services, que é justamente esses services aqui do nosso Builder, tá? E aqui nós registramos o nosso serviço. Nós falamos o seguinte, olha, quando alguém precisar de IrateService, que é a nossa interface, a interface que nós criamos aqui dentro do nosso Domain Services,
+
+21
+00:07:28.350 --> 00:07:47.150
+você precisa utilizar a implementação concreta, né? RateService. Observe que RateService implementa irateService. Então, agora o nosso container de gestão de dependências, ele já sabe, opa, quando eu tiver um irateService, eu vou precisar utilizar essa implementação concreta. Então, nós podemos observar aqui, por exemplo,
+
+22
+00:07:47.370 --> 00:08:11.840
+Vamos olhar aqui onde esse RAID Service está sendo utilizado. Está sendo utilizado aqui, por exemplo, em CreateReservation. Então, nós temos aqui essa classe CreateReservation, que é o nosso use case, que depende desse serviço. Então, agora o nosso container de gestão de dependência já sabe qual implementação concreta deve ser utilizada quando nós solicitarmos esse IRAID Service.
+
+23
+00:08:11.840 --> 00:08:38.380
+Porém, nós temos aqui um problema, né? Porque para ele criar um RAID service, ele precisa também criar um IRoomType RAID Repository. Então, ele precisa saber qual é a implementação concreta desse repositório. E é por isso que aqui na nossa camada de infraestrutura, nós temos um outro Service Collection Extension com o método Edge Repositories, recebendo também os nossos serviços, o nosso Service Collection, onde eu faço esse mapeamento.
+
+24
+00:08:38.380 --> 00:09:03.630
+Então, observe que nós temos aqui a RoomTypeRateRepository que mapeia para essa implementação concreta. Então, observe que é algo em cascata, né? Todas as dependências, elas precisam estar declaradas. Por sua vez, o RoomTypeRepository ou RoomTypeRateRepository depende de HotelDB Context, que é o nosso contexto do banco de dados, o contexto do Entity Framework.
+
+25
+00:09:03.630 --> 00:09:19.240
+Nesse caso, nós temos aqui um método que é fornecido pelo próprio Package, do Entity Framework, onde nós utilizamos aqui o AddDbContext, esse método que é fornecido por eles, e nós passamos o tipo do nosso DbContext.
+
+26
+00:09:19.240 --> 00:09:39.570
+E aqui nós passamos simplesmente algumas instruções de como nós vamos conseguir configurar o nosso DB Context. Nós precisamos, por exemplo, das configurações. Então, nós obtemos aqui o nosso Configuration. Então, eu recebo uma instância do Service Provider, que é o nosso fornecedor de serviços,
+
+27
+00:09:39.570 --> 00:10:03.870
+ele vai me entregar aqui uma instância de iConfiguration, e eu então utilizo essa configuração para me obter a Connection String. Então, eu falo aqui, olha, utilize o npgsql, que seria o driver ali do Postgres, eu não falei isso para vocês, mas nós vamos utilizar o Postgres aqui como banco de dados, tá? Poderia ser qualquer outro, não iria mudar os nossos repositórios, uma vez que
+
+28
+00:10:03.870 --> 00:10:19.310
+o banco de dados irrelevante, nesse caso, quando nós estamos trabalhando com uma ferramenta de ORM, sem escrever nossas próprias queries, então nós poderíamos utilizar qualquer uma, qualquer banco de dados. Aqui nesse caso estamos utilizando o Postgres, então eu obtenho aqui
+
+29
+00:10:19.310 --> 00:10:42.730
+a Connection String e passo para o nosso driver. Eu informo ao Entity Framework qual é o banco de dados e qual é a Connection String. Então, beleza. Quando eu dou esse add dbContext, agora o meu Service Provider, né, agora eu já tenho aqui, dentro do meu Service Collection, o meu contexto registrado e, portanto, o meu Service Provider agora já sabe como criar um contexto.
+
+30
+00:10:42.730 --> 00:10:58.540
+Se ele sabe como criar um contexto, ele sabe também como criar o meu repositório. E ele sabe agora também como criar essa instância concreta de RAID Service. Então, observe que tudo deve estar muito bem encaixado, tudo deve estar registrado corretamente, tá?
+
+31
+00:10:59.410 --> 00:11:17.770
+Bom, nós temos aqui também um IServiceCollection, um IServiceCollectionExtension para a camada de aplicação. Então, é um padrão que eu utilizo sempre nos projetos que eu crio. Eu crio uma classe como essa, um IServiceCollectionExtension, onde eu, de fato, faço registro de todos os serviços, tá?
+
+32
+00:11:17.770 --> 00:11:30.240
+Aqui em Application vai ser diferente, nós temos um AddUseCases, porém aqui nós temos algo que facilita a nossa vida. Nós simplesmente adicionamos um mediator, e esse daqui é um outro método que o próprio...
+
+33
+00:11:30.540 --> 00:12:00.050
+o próprio package do Mediator nos fornece, tá? Nós passamos o Edge Mediator aqui e nós passamos um assembly. Entenda esse assembly como sendo um projeto. Então, eu pego essa própria classe aqui, pego a referência ao próprio assembly dessa classe, que é esse próprio projeto, e o próprio Mediator, ele vai identificar todas as classes que implementam alguma coisa relacionada ao Mediator, né? Os nossos use cases, os nossos event renders, e ele mesmo já faz todos os registros para nós. Nós não precisamos de registrar
+
+34
+00:12:00.050 --> 00:12:11.980
+Classe por classe. Então, isso daqui já facilita a nossa vida. Quando nós criamos novas classes, nós não precisamos nos preocupar com isso. E é por isso que aqui no nosso endpoint, né, voltando aqui...
+
+35
+00:12:12.410 --> 00:12:30.480
+dentro de Web API, dentro de Endpoints, aqui nós conseguimos acessar o nosso mediator, porque agora o nosso Service Provider já sabe como ele deve criar essas instâncias, tá? Bom, algo que talvez você tenha ficado em dúvidas, não tenha entendido, é o seguinte.
+
+36
+00:12:30.480 --> 00:12:52.300
+Por que que aqui eu utilizo esse this? Por que que é esse this aqui dentro desse parâmetro? Bom, esses daqui são os métodos de extensão, que é simplesmente uma forma de facilitar aqui a sintaxe, de permitir nós utilizarmos esses métodos de uma forma mais simples, tá? Bom, por padrão, nós teríamos que fazer o seguinte, vamos voltar aqui em Web API,
+
+37
+00:12:53.410 --> 00:13:22.490
+Vamos considerar que nós vamos chamar esse AddUseCase, tá? É um método estático normal. Então, se nós virmos aqui em Program, nós poderíamos chamar ServiceCollectionExtension de Application, tá? E eu vou colocar aqui AddUseCases e eu vou passar Builder.Services. Beleza. Funcionaria sem nenhum problema, já que esse daqui é um método estático que espera receber aqui uma instância de BuilderServices. Porém, como eu coloquei aquele this,
+
+38
+00:13:22.490 --> 00:13:52.480
+Eu estou dizendo que essa é uma extensão. Eu estou adicionando uma extensão à minha Service Collection. Então, agora eu posso simplificar a minha sintaxe. Eu posso fazer assim, ó. Add use cases direto. E aí, o próprio Entity Framework, ou melhor dizendo, o próprio .NET Framework, ele é responsável por entender, por gerar um código intermediário, que aqui no .NET se chama EL, Intermediate Language. Bom, mas eu estou indo muito em detalhes aqui, muito a fundo na própria linguagem. Na verdade, não interessa muito isso. A questão é que
+
+39
+00:13:52.480 --> 00:14:14.260
+O próprio framework vai passar a instância aqui, BuilderServices, para dentro de AddUseCases como parâmetro. Mas para nós que estamos chamando, é como se esse AddUseCases fosse parte dessa classe de ServiceCollection. Então é uma forma de nós simplificarmos, de simplificar a linguagem e nada mais do que isso.
+
+40
+00:14:14.260 --> 00:14:37.900
+Bom, então, vamos voltar aqui. Nós já entendemos como funciona a parte de Service Collection, como funciona a injeção de dependência. Eu creio que não ficou nenhuma dúvida quanto a isso. Ah, um ponto, né? Um outro ponto aqui que talvez vocês tenham percebido, mas não tenham entendido. Que é o seguinte, aqui nós estamos utilizando o EdgeScope, por exemplo, mas ali em Domain nós utilizamos o Edge Transient. Qual que é a diferença?
+
+41
+00:14:37.900 --> 00:15:06.340
+Bom, nós temos aqui a parte de gerenciamento de ciclo de vida desses serviços. Quando nós adicionamos um serviço como transient, significa que todas as vezes que nós precisarmos desse serviço, uma nova instância será criada. Então, o próprio Copilot já me ajudou aqui com a descrição, né? Uma nova instância é criada toda vez que é solicitada. Então, se nós utilizarmos, se nós precisarmos do rate service no use case A e depois no use case B,
+
+42
+00:15:06.620 --> 00:15:14.790
+Bom, nesses dois casos, uma nova instância será criada de Read Service. Mas se nós mudarmos aqui para Add Singleton, por exemplo,
+
+43
+00:15:15.210 --> 00:15:43.190
+Durante todo o ciclo de vida... Deixa eu alterar aqui. Add Singleton. Beleza. Acaba com aquele remove aqui para mim, mas deu para entender, né? A ideia aqui é a mesma. Sempre que nós precisarmos de uma nova instância de iRateService, a mesma instância será utilizada quando nós trabalhamos com Singleton. Então, é a implementação do padrão Singleton. Nunca mais uma instância será criada. Sempre a mesma instância será utilizada. O transiente...
+
+44
+00:15:43.190 --> 00:16:10.090
+sempre uma nova instância será criada quando solicitada, tá? Eu não reaproveito essas instâncias. Agora nós temos o Sculpt, que é o outro tipo aqui, que é o outro ciclo de vida, né? Esse Sculpt aqui, ele utiliza a mesma instância somente dentro daquele Sculpt específico. Então, ele é Singleton dentro de um Sculpt. Porém, uma vez que aquele Sculpt foi encerrado e um novo Sculpt é criado, então ele vai criar uma nova instância
+
+45
+00:16:10.090 --> 00:16:31.740
+daquele, por exemplo, unit of work, tá? Então, vamos entender isso um pouquinho com mais clareza. Quando nós adicionamos aqui esse dbContext, esse dbContext, na verdade, ele é adicionado internamente como scoped. Então, somente dentro de um scope específico. E você pode entender o scope como sendo uma requisição. Quando nós recebemos uma requisição,
+
+46
+00:16:31.740 --> 00:16:53.120
+o .NET Framework, ele cria um escopo e ele finaliza esse escopo no final, quando nós terminamos de processar aquela requisição, tá? Então, eu entendo o escopo agora, nesse momento, como sendo uma requisição. Então, dentro da minha requisição, eu estou aqui, por exemplo, dentro de Guest Endpoints, né, para criar aqui um novo hóspede.
+
+47
+00:16:53.120 --> 00:17:11.470
+Deixa eu pegar aqui o nosso use case para nós utilizarmos como exemplo. Aqui é o create cache. Então, agora ele sabe que ele precisa criar um create cache, que é o nosso use case na implementação do iCreateCache. E aqui ele precisa de um igest repository, por exemplo.
+
+48
+00:17:11.470 --> 00:17:31.750
+Então, se nós olharmos aqui, a getRepository precisa de um hotel dbContext. Mas todos os nossos repositórios precisam de um dbContext. Se nós olharmos aqui, todas as implementações dos repositórios dependem desse contexto. Então, se dentro daquela requisição eu utilizar vários repositórios, o que eu poderia fazer sem nenhum problema,
+
+49
+00:17:31.750 --> 00:18:01.740
+Como o HotelDB Context está registrado como Sculpt, a mesma instância será reutilizada, será reaproveitada, será passada para todos esses repositórios, tá? Nós não teremos instâncias diferentes dentro dos repositórios, não. A instância será a mesma. Se nós tivéssemos registrado como Singleton, nós teríamos também a mesma instância, porém seria a mesma instância para todas as requisições, independente do Sculpt. Se nós tivéssemos registrado como Transient,
+
+50
+00:18:01.740 --> 00:18:31.590
+Para cada um dos repositórios, em cada uma das requisições, nós teríamos uma nova instância de HotelDB Context. Então, essa daqui é a ideia do registro dos nossos serviços, tá? É importante nós entendermos o ciclo de vida. Geralmente eu registro como scoped, mas aqui no nosso domínio eu registrei como transient, tá? Não faria muita diferença, mas simplesmente até para mostrar para vocês um exemplo, tá? Nesse caso aqui, sempre uma nova instância do nosso serviço seria criada. Sempre que for solicitado, uma nova instância será criada.
+
+51
+00:18:31.590 --> 00:18:41.930
+Essa daqui é a ideia. Então, é isso. Sobre a parte de gestão de dependências, eu acho que é isso. Acho que agora não faltou nada para eu explicar. Agora, voltando aqui...
+
+52
+00:18:43.210 --> 00:19:08.780
+dentro do meu program, vamos só repassar aqui rapidamente. Nós temos a parte de configuração, Edge Endpoints, API Explorer e Edge Swagger, essas duas linhas de código que foram adicionadas automaticamente no momento em que eu criei a minha aplicação, mas basicamente isso aqui é para habilitar, nós mapearmos os nossos endpoints, adicionarmos controllers, caso nós quiséssemos, e isso aqui adiciona também a geração automática do Swagger, tá?
+
+53
+00:19:09.170 --> 00:19:35.490
+Nós temos aqui a parte de Add Problems Details. Isso daqui é para que a gente consiga obter mais informações de erros quando uma requisição falha. E ela é importante para nós adicionarmos um manipulador de exceções globais. Então, muitas vezes nós queremos manipular as nossas exceções, as exceções que acontecem na nossa aplicação de forma global. E é o que eu estou fazendo aqui. Então, eu criei essa classe, GlobalExceptionHandler,
+
+54
+00:19:35.490 --> 00:19:54.220
+que implementa essa interface, a ExceptionRender, e que implementa o método tryHandleAsync. Aqui nós recebemos o contexto da requisição, nós recebemos a exceção que aconteceu. Então, sempre que uma exceção acontece na nossa aplicação, esse carinha aqui vai ser chamado, porque nós estamos registrando ele aqui como ExceptionRender.
+
+55
+00:19:54.220 --> 00:20:19.980
+E aqui o que eu faço é o seguinte, dado o tipo da exceção que eu capturei, eu vou então adicionar um título específico, vou colocar os detalhes da exceção e vou atribuir o status. Aqui no final eu simplesmente coloco aqui o status code agora da minha resposta, será esta aqui que eu atribuí de acordo com o tipo da exceção e eu escrevo a minha resposta, tá. Então isso daqui é para nós conseguirmos em um único lugar
+
+56
+00:20:21.020 --> 00:20:50.570
+manipular todas as nossas exceções, tratar as nossas exceções corretamente. Sempre que a minha aplicação lança o argument exception, eu sei que o status retornado deve ser 400. Sempre que for invalid operation, eu sei que será 422. Sempre que for not found, eu sei que será 404. E qualquer coisa diferente disso, eu vou retornar como um erro inesperado, eu vou retornar o erro 500. E eu retorno true, dizendo que a exceção foi tratada corretamente e que a resposta pode ser enviada para o nosso client.
+
+57
+00:20:50.570 --> 00:21:12.590
+Beleza, essa daqui é a nossa manipulação de seções. E aqui agora eu chamo os nossos serviços, eu faço registro dos serviços. Eu faço registro dos serviços de domínio, eu adiciono os nossos repositórios e adiciono os nossos use cases. Todos esses métodos são aqueles métodos de extensão lá das classes de Service Collection Extension.
+
+58
+00:21:12.590 --> 00:21:41.200
+Aqui eu faço o build da minha aplicação de fato. Essa daqui é uma configuração padrão que nós precisamos utilizar aqui para utilizar o Swagger, né. Aqui nós falamos que nós vamos de fato utilizar o render de exceção. E eu começo a fazer o mapeamento dos meus endpoints. Então eu faço o mapeamento por grupo. Primeiro eu começo aqui com o prefixo, né, V1 Hotels, que será o prefixo da nossa rota, para todos os endpoints relacionados ao hotel. Eu observo que eu tenho aqui
+
+59
+00:21:41.200 --> 00:22:05.440
+Um método de extensão, MapHotels API, que eu já havia até mostrado para vocês, que faz todo o mapeamento desses endpoints. Eu digo que esses endpoints estarão disponíveis no nosso Swagger com a tag Hotel. E eu faço isso aqui para todos os nossos endpoints, tá? Rooms, Guests, Payments e Reservations, e também Rates. Então, a minha aplicação, ela é iniciada.
+
+60
+00:22:05.950 --> 00:22:33.070
+Bom, muita coisa, mas eu acho que agora deu para vocês entenderem como todos aqueles projetos, tudo aquilo que nós vimos até agora se conversa, se comunica, como eles se entrelaçam aqui na nossa aplicação, tá? A minha aplicação já está rodando, eu já havia criado o banco de dados, já havia rodado aqui a migração do meu banco de dados. Então, nós vamos testar, nós vamos chamar aqui um único endpoint, tá? Vamos criar o hotel. Então, eu vou colocar aqui, né, para testar.
+
+61
+00:22:33.410 --> 00:22:48.290
+Eu vou colocar teste, a rua vai ser Rua 1, na cidade de São Paulo, no estado de São Paulo, country Brasil, e aqui zip code nós vamos colocar
+
+62
+00:22:49.710 --> 00:23:18.600
+um CEP qualquer. Vamos executar. E beleza, nós temos aqui um status de creator, 201. Nós podemos obter aqui o nosso ID. E depois nós podemos, inclusive, fazer uma busca, verificar se de fato o nosso hotel foi salvo. E beleza, nós temos aqui as informações do hotel que foi salvo. Bom, você pode testar aqui os demais endpoints. Você vai precisar, às vezes, criar alguma coisa na mão, no banco de dados, porque nós não temos todos os endpoints necessários.
+
+63
+00:23:18.600 --> 00:23:38.090
+Porém, nós já temos o suficiente aqui para nós testarmos a nossa aplicação e vermos que a aplicação de fato está funcionando. Duas coisas que eu esqueci de mostrar para vocês foram o arquivo websettings.development.json, aqui onde nós temos as nossas configurações e é onde nós temos também a nossa connection string, tá? Então, é por isso que quando nós
+
+64
+00:23:38.090 --> 00:24:00.300
+Configuramos aqui o nosso banco de dados, o contexto do nosso banco de dados, na verdade, Service Collection, aqui eu consegui obter a configuração a partir da Connection String Hotel Reservation DB. E aí eu tenho essa configuração registrada aqui, Connection Strings, Hotel Reservation DB com a Connection String de Desenvolvimento. Então, isso aqui vai funcionar somente no ambiente de desenvolvimento. O ambiente de desenvolvimento
+
+65
+00:24:00.410 --> 00:24:26.130
+Ele é caracterizado por ser de desenvolvimento quando nós setamos uma variável de ambiente específica, .NET Environment. Então, ele já identifica que esse daqui é o AppSettings e deve ser utilizado, tá? Além disso, nós temos aqui também uma pasta Sandbox que eu criei antes dessa aula, com um Docker Compose para que você consiga, de forma simples, subir o container do seu banco de dados, aqui no nosso caso o Postgres, e consiga fazer os seus testes.
+

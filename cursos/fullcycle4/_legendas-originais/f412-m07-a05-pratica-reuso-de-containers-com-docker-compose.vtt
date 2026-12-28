@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:01.180 --> 00:00:24.150
+Nesta aula, nós vamos ver a parte prática do reuso de containers com o Docker Compose. Nós vamos implementar tudo o que nós vimos na última aula. Temos a pasta 15.reuse.advanced que nós já tínhamos criado anteriormente, mas agora tem o if.compose com todo o código que nós vamos ver durante essa aula. Então, primeiro, eu quero mostrar o Docker Compose que será utilizado.
+
+2
+00:00:26.120 --> 00:00:51.030
+Nós vamos utilizar apenas o Postgres desse Docker Compose. É o mesmo que nós utilizamos lá no capítulo de Docker Compose. Mas eu vou deixar os outros containers, porque aí você pode fazer outros laboratórios, experimentar outros testes. Nós vamos sempre subir esse Docker Compose utilizando o profile Postgres para subir apenas esse container. Mas é a mesma coisa. Temos um teste.
+
+3
+00:00:53.880 --> 00:01:07.060
+que vai programar o doc.compose environment por enquanto depois nós vamos ter um outro cenário então if no recreate para que nós forcemos ele não
+
+4
+00:01:07.530 --> 00:01:25.220
+criar contêineres novos, reaproveitar os já existentes e o profile do Postgres, e tem o RefShark também como nós já tínhamos criado aqui para baixo, é um banco de dados único para esse teste, nós já conversamos sobre isso, apesar de estarmos compartilhando o contêiner, vamos isolar
+
+5
+00:01:25.220 --> 00:01:45.520
+os bancos porque aí eu não corro risco de nenhum race condition ou qualquer interferência então capturamos portgres, fazemos questão de fazer um drop utilizando aquele helper que já tínhamos visto e depois a criação do banco de dados. Aí se cria o objeto sqls quaisquer
+
+6
+00:01:46.380 --> 00:02:06.560
+A cada teste fazemos o truncate da tabela de produtos, que é a tabela que está sendo criada. E depois do afterall tem o end. Então não temos aqui nada de destruir os containers ou algo assim. Nós queremos sempre o reúso. Daqui para baixo são os testes. Nós temos testes simples de manipulação do banco de dados.
+
+7
+00:02:07.220 --> 00:02:21.340
+Da mesma forma temos a mesma coisa no arquivo 2. Então tem a criação do doc.compose.environment, a única diferença é o banco de dados e a tabela que nós vamos trabalhar que é a tabela de Customer.
+
+8
+00:02:21.780 --> 00:02:48.750
+Então vamos ver esse primeiro cenário aqui. Vamos aqui para a parte de cenários. Tanto o síncrono quanto o assíncrono com os testes paralelos, nós podemos iniciar o Docker Compose manualmente e rodar os testes. Então vamos trabalhar nisso e vai valer para os dois. Eu vou chegar aqui na pasta do If Compose.
+
+9
+00:02:50.080 --> 00:03:16.960
+E eu vou rodar... Antes, na verdade, nós temos que desabilitar o reook, né? É uma configuração básica diante do que nós vimos aqui. Então, if no recreate e desabilitar o reook. Agora nós vamos rodar o docker compose menos menos profile, apontando o profile do postgresup, menos menos no traço recreate. Então, pronto. Ele vai subir
+
+10
+00:03:17.220 --> 00:03:47.140
+Aqui o container do Postgres, ele fica sobre esse if traço-compose, porque é agregado no nome do container. Tem aqui o indexador da réplica. Tá, a princípio seria assim que nós... Na verdade não precisa... A questão do rio que seria bom nesse terminal que nós vamos rodar o teste aqui. Então vamos rodar apenas um dos testes. Vou rodar o primeiro e vamos ver o que vai acontecer.
+
+11
+00:03:51.760 --> 00:04:21.660
+Olha só, ele acabou criando um outro Postgres com um testcontainers node com o prefixo. Ele não reaproveitou, mesmo colocando no recreate. O que acontece é que se eu estiver na mesma pasta como essa testcontainers e fizer um docker compose up, e aí eu acabo
+
+12
+00:04:25.900 --> 00:04:55.340
+igual essa que está aqui, eu vou colocar o terminal lado a lado, se eu fizer um docker compose com o mesmo comando dessa forma, então ele não vai subir o novo container, nós vamos ver aqui que ele mantém. Mas o que acontece é que o testcontainers, vamos matar tudo aqui na verdade, o testcontainers ele adiciona uma informação que muda o escopo dessa execução. Quando nós adicionamos o no recreate, que está aqui em cima,
+
+13
+00:04:56.440 --> 00:05:13.700
+Ele vai fazer um "-no recreate", entretanto vai adicionar uma outra opção. Nós vamos ver isso aqui na prática, vendo aqui o código-fonte da biblioteca. Então nós podemos vir aqui em no recreate
+
+14
+00:05:14.280 --> 00:05:39.890
+ele armazena nessa variável que depois vai ser anexada quando ele fizer a montagem do comando up mas tem esse project name esse project name é uma opção do docker compose vamos entrar na pasta novamente e fazer o comando porém com menos menos tem que ser antes do up project name xpto então quando ele vai criar
+
+15
+00:05:41.720 --> 00:06:01.750
+ele vai criar com esse prefixo então com o project name nós podemos rodar vários escopos diferentes do mesmo docker-compose porque às vezes, isso é muito comum, nós podemos querer rodar esse docker-compose num contexto de
+
+16
+00:06:02.830 --> 00:06:24.510
+debug, tirando essa parte do teste, eu posso querer rodar no contexto de debug ou às vezes eu estou criando, eu estou rodando esse docker compose pra... estou na branch main do meu repositório, mas aí eu estou trabalhando numa outra feature e eu quero, não quero derrubar os containers que eu já tenho do main
+
+17
+00:06:24.510 --> 00:06:37.200
+e eu quero subir novos para o da feature, poderia colocar feature xpto etc, então ele acaba subindo uma réplica disso, então o que o testcontainer está fazendo
+
+18
+00:06:37.880 --> 00:07:03.460
+é colocando um project name porque por padrão ele cria sempre um project name aleatório fazendo com que a execução sempre gere uma nova réplica dos containers então ele fixa dessa forma se nós quiséssemos rodar os testes então teria que ser aqui test containers traço node inclusive eu tenho que parar não parece
+
+19
+00:07:03.460 --> 00:07:30.340
+outro que está aqui, vou excluir o terminal, vou chegar aqui e matar todos os... os contains, então aqui nós vamos subir, na verdade eu tenho que entrar na pasta e aí numa nova aba vamos desabilitar o Ryuk e rodar o teste
+
+20
+00:07:34.340 --> 00:08:00.130
+Na verdade, não os dois. Eu não quero rodar os dois no momento. Container with reuse.terminal Não ajuda a digitar. Equal to complete. Então vai na mão mesmo. Então, pronto. Na verdade, aqui... É, ele executou... Eu ia falar que...
+
+21
+00:08:01.210 --> 00:08:17.070
+executou muito rápido mas é porque nós executamos o container antes, ele demorou aqui apenas um segundo então esse conhecimento é importante porque nós sabemos que ele faz esse scoped
+
+22
+00:08:18.430 --> 00:08:43.310
+Nós podemos até inclusive fazer um Project Name colocando um Project Name padrão, porque com esse Docker Compose no Recreate vai reaproveitar para esse nome. Se eu rodar o mesmo Docker Compose com outro Project Name, eu reaproveito várias vezes que usa o mesmo Project Name. Então nesse caso serve tanto para
+
+23
+00:08:43.460 --> 00:09:09.450
+Teste síncronos contra assíncronos. Aqui se nós executarmos os dois testes, vai funcionar da mesma forma. Pronto, os dois passaram. Temos apenas o container sendo executado. Então, matamos essas duas partes aqui. Agora vem a parte do assíncrono, porque executar apenas os testes nós já
+
+24
+00:09:09.570 --> 00:09:37.020
+Entendemos lá no capítulo de Docker Compose, nós podemos passar aquela opção de... PullOptions.forkSingleFork aqui, e o que vai acontecer? O primeiro que for executado, pode ser o arquivo 1, ele vai levantar os containers, vai demorar um pouquinho mais, depois vai executar os testes. Já depois do arquivo 2,
+
+25
+00:09:39.130 --> 00:09:58.600
+Ele não vai levantar os containers, porque eles já vão estar inclusive rodando, então vai ser muito rápido, então cada teste daí pra frente executa rapidamente. Depois nós poderíamos apenas parar esse container ao invés de remover como eu estou fazendo, porque a primeira execução se torna ainda mais rápida.
+
+26
+00:09:59.450 --> 00:10:27.610
+porque ele só vai levantar o container. Levantar é muito mais rápido do que criar e depois levantar o container. Então, vamos para esse cenário aqui que é executar os testes, no caso paralelo, com o oper para evitar o conflito de containers com o mesmo nome. Nós falamos que o JavaScript não funciona. Vamos entender por que não funciona. Então, eu quero matar
+
+27
+00:10:28.190 --> 00:10:55.410
+esse container aqui do Postgres, vamos voltar pra cá que eu não estou rodando mais nada, vou excluir esse terminal então vou tirar essa opção do single fork para que ele rode de forma paralela os dois os dois estão iniciando, vamos ver o que vai acontecer, deu erro subindo aqui nós temos um pouco do cenário do que aconteceu
+
+28
+00:10:55.790 --> 00:11:23.030
+ele vai fazer a criação de network, só que o outro já criou, então já deu erro. Mas também ele vai tentar criar o container, aí ele fala, conflito, o nome do container, que é o testcontainers.node, por conta daquela opção do testcontainers, ele vai adicionar esse prefixo, portgres1, está sendo usado pelo container com a id tal, exatamente porque
+
+29
+00:11:25.140 --> 00:11:51.040
+Aqui, inclusive, nós fizemos errado, porque tinha que ter o Ruke desabilitado e o Ruke acabou excluindo o container. Vamos executar novamente, e nós vamos ver que o container vai... o mesmo erro aqui em cima, e o container vai estar de pé, ou deveria estar de pé. Porque que...
+
+30
+00:11:53.980 --> 00:12:18.940
+Eu desabilitei o yoke e estou rodando. Na verdade, bem lembrado. Minha cabeça estava pensando que ele iria manter. Na verdade, não. Quando, vamos supor que o segundo seja executado um pouquinho depois. Eles estão executando ao mesmo tempo, mas um vai executar na frente do outro.
+
+31
+00:12:19.830 --> 00:12:45.480
+o primeiro fez o docker compose e esse aqui também fez docker compose up então quando eu já tinha explicado isso na aula anterior quando ele vai tentar criar que lança o erro no teste containers do javascript a parte do hstrategy que está vigiando os containers no caso somente esse quando ela der tem um try catch
+
+32
+00:12:46.510 --> 00:13:14.590
+Quando acontecer o catch que você não conseguiu ver que o container está saudável, ele vai lá, pega o container e faz um... inclusive até separado. Ele faz o stop e depois o remove. Então por isso que nós não estamos conseguindo nem ver o container ali, que é estranho, né? Ele toma essa atitude agressiva de limpar tudo. Não tem como a gente fazer nenhuma interferência.
+
+33
+00:13:15.370 --> 00:13:33.200
+No container helpers nós já tínhamos feito algo como try start container, poderíamos até reaproveitá-lo adicionando aqui a questão da mensagem que o nome já está sendo utilizado ou criar outra
+
+34
+00:13:33.910 --> 00:13:58.900
+Isso não vai resolver o problema, porque ele acaba removendo o container, eu tento subir de novo, ele vai subir, mas o outro teste que já tinha subido já está executando, não vai ter acesso ao banco de dados ou o que for, então não adianta. Mas em outras stacks você pode usar esse mesmo princípio adicionando essa mensagem personalizada. Vamos...
+
+35
+00:14:00.170 --> 00:14:30.010
+Vou rodar aqui novamente, deixa eu ver se ele está ainda com o container de pé aqui, porque às vezes ele pode falhar e ficar com o container de pé. Então, ao fazer aqui a execução, estando o container de pé, na verdade, os testes vão dar certo. Esse erro acontece quando eu estou iniciando do zero ali. Então, nós poderíamos pegar exatamente essa mensagem, que acho que não vai bater
+
+36
+00:14:30.260 --> 00:14:47.960
+Na verdade é até baixo com essa, então daria pra usar com esse nome, acho que não teria problema o nome estar também em try start container Poderia usar isso em outras stacks que ele não faz esse comportamento Aí chega então o ponto de nós...
+
+37
+00:14:50.120 --> 00:15:16.010
+implementarmos a outra alternativa que serve para qualquer stack e é uma alternativa muito leve. Nós vamos trabalhar com o conceito de lock distribuído, então eu tenho várias aplicações querendo acessar o mesmo recurso, somente uma delas vai fazer. Nós podemos usar uma ferramenta externa, no caso eu usei o Redis, que é muito simples para poder fazer algo desse tipo, então o que ele vai fazer
+
+38
+00:15:16.460 --> 00:15:36.100
+é no momento que o primeiro que chegar ele vai ter permissão para poder fazer o up os outros não vão fazer para evitar esse problema somente quando esse lock for liberado aí os outros vão fazendo o seu up mas aí eles só vão reusar os containers que já estão de pé então funciona dessa forma
+
+39
+00:15:37.390 --> 00:16:02.190
+Vamos entender essa implementação aqui. Primeiro, nós temos que ativá-la no teste. Então, essa aqui é a maneira básica. Eu vou comentá-la. E aqui eu vou descomentar. E vou usar o try. Na verdade... Qual é o nome que está...
+
+40
+00:16:05.770 --> 00:16:26.700
+presente aqui try, é o try of compose, porque que não? acho que já estava importado aqui em cima pronto então essa aqui também vamos comentar e ativar também essa parte acho que ele já estava sendo importado aqui mas
+
+41
+00:16:33.340 --> 00:16:50.860
+try compose up, não era o contrário, acho que deve ter mudado o nome do arquivo então vamos fechar tudo abrindo do zero é um oper de qualquer forma mas ele vai aceitar dois parâmetros o caminho do compose
+
+42
+00:16:52.080 --> 00:17:18.250
+e a função que vai criar o docker-compose-environment. Então é a mesma que estava aqui em cima. Por que tem que passar esse caminho? Exatamente porque no languages nós temos chave valor, então a chave vai ser o caminho do compose para não entrar em conflito com outros, porque eu posso ter vários docker-compose, então ele armazena o valor starting, por exemplo, quando
+
+43
+00:17:18.250 --> 00:17:38.800
+Ele quer fazer a trava, vai ser dessa forma, depois muda pra started ou failed, dependendo do que aconteceu. Então eu passo esse caminho que está sendo montado aqui em cima. Ótimo. E aí ele devolve o Compose Environment, então não muda nada daqui pra baixo. Vamos agora aqui para...
+
+44
+00:17:40.760 --> 00:18:07.660
+o RedisDistributedLock que é o que está fazendo essa lógica então olha só a gente recebe os dois parâmetros a primeira coisa definido aqui base com o caminho do Compose aí nós vamos precisar de duas coisas a instância do Redis que nós vamos manipular e do RedLock que é uma biblioteca do Node que vai nos ajudar a fazer esse lock mas
+
+45
+00:18:07.880 --> 00:18:26.440
+Você pode usar por outras stacks também, tem Java, Python, sempre tem uma biblioteca para ajudar a fazer esse login. Na própria documentação do Redis você tem uma lista destas libs. Então, nós tivemos que instalar aqui no projeto o RedLock, com o npm install RedLock.
+
+46
+00:18:26.440 --> 00:18:53.540
+no momento que eu estou gravando tem uma versão beta que eu não quero utilizar então essa aqui é a última versão estável mas talvez a versão 5 tenha sido lançada eu acredito que não tenha diferença e no caso para manipular o Redis não pode ser o Redis diretamente essa biblioteca acaba usando o IOR Redis então instalei ela também porque ela vai ter algumas coisas a mais que esse RedLock vai fazer
+
+47
+00:18:54.120 --> 00:19:17.860
+Aqui nós temos esses dois awaits pra poder gerá-las. Esse getSharedRedistClient, não é? Eu estou compartilhando essa instância com outros testes de outros processos. É apenas porque eu fiz tudo de forma procedural. Então, essa função, ela serve pra guardar nessa variável a instância, na verdade não nessa, nessa aqui.
+
+48
+00:19:18.910 --> 00:19:37.650
+guardar a instância do Redis que é criada se caso ela já está instanciada eu só retorno ela porque tem algumas funções que estão acessando essa instância do Redis então por isso que eu coloquei esse nome de shared então eu verifico se existe retorno caso contrário vamos usar
+
+49
+00:19:37.860 --> 00:20:00.910
+um container do Redis que está mais aqui para cima, que também é guardado numa variável, nós estamos fazendo aqui uma espécie de um singleton. Então se já existir retorna, caso contrário eu faço um try start container porque eu tenho vários testes que podem tentar também iniciar esse Redis, aí usa aquele Redis container do testcontainersmod
+
+50
+00:20:00.910 --> 00:20:21.780
+Com o reuse, então vai ter apenas uma instância dele e já com o nome pré-definido para poder ficar claro. registry-containers.lock() Iniciando, nós temos a instância dele, ok. Então aqui temos o container, inicia a instância do registry com o host, com a porta e retorna aqui também.
+
+51
+00:20:23.600 --> 00:20:44.900
+E aqui nós temos a instância desse redlock. O que vai acontecer? Também nós pegamos a instância do redis e passamos pra ele, mas aqui passamos como que ele vai lidar com esse lock. Eu quero que ele fique tentando fazer o lock daquela key 240 vezes.
+
+52
+00:20:44.900 --> 00:21:07.160
+no intervalo de tempo de 250 milissegundos entre as retentativas. Isso significa que nós vamos tentar fazer esse lock durante 60 segundos. Então, nesse intervalo de tempo muito pouco, serve para que os outros testes vão tentando até que eles consigam para que a gente não onere também os testes.
+
+53
+00:21:07.630 --> 00:21:28.570
+Esse retry jitter, ele serve como uma variação aleatória, eu estou colocando como 0, isso aqui seria mais quando eu tenho a aplicação se comunicando, aqui é para propósitos de teste, eu não quero que ele tenha variação nenhuma, usa apenas o 250 ou outro valor. Isso aqui também poderia ser até configurado de várias formas, dependendo do contexto do teste, enfim.
+
+54
+00:21:28.890 --> 00:21:56.010
+Então, o redlock precisa da instância do Redis, mas nós temos ela aqui embaixo. Aí, qual que é a primeira coisa a se fazer? Tentando adquirir o lock. Então, eu uso o redlock tentando fazer o lock da keybase. Ela vai colocar ali dois pontos lock para que ela saiba que tem o lock, mas ela pode não conseguir. Então, ela fica presa
+
+55
+00:21:57.880 --> 00:22:24.310
+durante aquelas tentativas mas quando eu faço lock eu tenho esse 180 mil milissegundos como três minutos para que a gente possa liberar para não acontecer o tão famoso deadlock que todo mundo fica preso ninguém libera o recurso ok se isso aqui é passar então nós mudamos aqui base o estado dela para
+
+56
+00:22:24.650 --> 00:22:44.170
+que serve como referência para que a gente saiba que iniciou o start dos containers ok aí agora eu vou tentar iniciar os containers vai executar justamente essa função que está aqui nesse trecho depois disso mudo
+
+57
+00:22:44.310 --> 00:23:08.420
+aqui base o estado dela para started e vai ter o finally que é executado independente se seja um erro ou não ele vai liberar o lock aqui tem vários comentários para que a gente veja isso funcionando caso aconteça um erro colocamos aqui como failed então independente do que ocorra o importante é que ocorreu o start
+
+58
+00:23:08.420 --> 00:23:31.090
+eu libero o lock porque os outros vão adquirindo e vão fazendo as suas execuções, aí o próximo vai adquirir o lock para ele, mas aí isso aqui vai ser executado muito rápido, obviamente porque os containers já vão estar de pé, o outro teste lá, o outro worker com seus testes vai estar executando, ele vai e libera para o outro e assim vai, e a gente tem esse controle.
+
+59
+00:23:32.300 --> 00:23:48.520
+Então nós temos esse tryComposeAmp nos dois. Então vamos lá. A gente já tinha desabilitado o Ruke, mas não custa nada fazer novamente. Aqui ele já estava rodando, na verdade, porque eu acho que eu já tinha...
+
+60
+00:23:52.770 --> 00:24:05.980
+Quando eu desfiz os comentários eu não desfiz os testes Então agora nós podemos voltar para a pasta raiz e fazer a execução
+
+61
+00:24:08.290 --> 00:24:35.780
+E aqui é legal, porque os comentários deixam mais claro o que vai acontecer. Então, a Switch 1 iniciou, tá tentando iniciar o Docker Compose, a Switch 2 também. Aí que há briga entre elas. Então, temos aqui esse container já está em execução, reutilizando o container, exatamente porque algum deles iniciou o Redis, que vai fazer o lock, o outro vai tentar iniciar e não pode, porque tem que ser a mesma instância que nós já temos, que é essa aqui, né? Então, por isso que apareceu aquela mensagem. Aí...
+
+62
+00:24:37.420 --> 00:25:04.740
+Veja aqui, o switch1 está tentando adquirir o lock para o caminho completo do meu docker compose. Olha, ele conseguiu adquirir o lock. Porém, o arquivo 2 está tentando também, mas ele não vai conseguir. O 1 já conseguiu iniciar o docker compose com sucesso. Aí o lock foi liberado dele, da switch1.
+
+63
+00:25:05.670 --> 00:25:35.150
+Então o lock do 2 foi adquirido. Logo em seguida ele vai conseguir o lock e aí os testes vão executando. No final nós temos aqui os testes que já executaram e isso aqui é olhando do zero. Eles gastaram 5.71 segundos. O arquivo 2 demorou esses 5 segundos, o outro 3.900. E claro, porque aqui está em paralelo.
+
+64
+00:25:36.750 --> 00:25:58.930
+Então assim eu posso ter 5, 10, quantos forem. Nós conseguimos fazer essas execuções paralelas. Isso aqui que eu estou passando para vocês é um conhecimento que eu tenho já de anos com o TestContainers. Você não encontra isso aqui na documentação ou em qualquer lugar. É um conhecimento que vale ouro se você quer de fato utilizar
+
+65
+00:25:59.250 --> 00:26:07.480
+Reutilizar os containers com Docker Compose. A questão é que você entenda os cenários que você precisa e as necessidades das configurações.
+

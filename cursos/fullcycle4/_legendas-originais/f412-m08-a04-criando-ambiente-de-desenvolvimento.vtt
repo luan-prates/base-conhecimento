@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:30.090
+Nesta aula, nós vamos ver um cenário de uso atípico do teste containers, que é criar um ambiente de desenvolvimento com ele. Vai num outro caminho com o propósito inicial com que ele foi criado, que é prover esse controle dos containers através dos testes. Mas quem diz que nós não podemos usar para outra coisa? Então, também nós podemos criar um script inicial como esse que está aqui,
+
+2
+00:00:31.220 --> 00:00:53.290
+que permite levantar todo o projeto. Muitas vezes os nossos projetos tem uma série de arquivos na raiz como makefiles, as vezes nDocker Composes, tem shell script, enfim. Para rodar o projeto precisa ficar fazendo um monte de execuções.
+
+3
+00:00:54.720 --> 00:01:15.530
+nós podemos, isso aqui claro é uma sugestão, vai ter que ver se cabe para o seu contexto, mas nós podemos criar esse script que sobe os containers que a aplicação depende e o próprio projeto, poderíamos até ter o modo watch que vai apenas
+
+4
+00:01:17.290 --> 00:01:43.880
+relevantar o projeto dos containers? Não, nós já vimos como reusar os containers através do reuso aqui nos exemplos 14 e 15 de forma avançada e de forma básica. Então eu criei esse arquivo que mostra como seria este exemplo. Claro, com JavaScript, mas isso poderia ser feito com qualquer stack. Então temos um arquivo de variável de ambiente
+
+5
+00:01:44.150 --> 00:02:00.820
+E definimos ali as imagens, porque poderia ser trocado as imagens sem mexer no próprio arquivo, que obviamente ele vai ficar no controle de versão. Então, do Postgres tem a versão da imagem, banco de dados, usuário e senha, IT Redis,
+
+6
+00:02:01.350 --> 00:02:24.670
+versão da imagem a porta, mailrog que é um outro serviço de envio de e-mails, aí porta de smtp, a uiPort, enfim, outras variáveis quaisquer. Então aqui nessa função de startDevelopment carregamos as variáveis de ambiente pertinentes e fazemos o start do container com esse port que está descrito aqui. Veja que a
+
+7
+00:02:24.670 --> 00:02:50.180
+a porta que está sendo capturada do env e definida como padrão ali na 5 4 3 2 então aqui nós estamos fazendo um bind fixo seria muito ruim trabalhar com algo dinâmico porque você teria que sempre ficar olhando qualquer porta que você tem que fazer alguma conexão apesar que tudo aqui ficaria dinâmico e a aplicação já reconheceria tudo mas quando você precisasse fazer alguma coisa
+
+8
+00:02:50.180 --> 00:03:00.510
+Aí teria que sempre verificar as portas. Poderia ser também, mas fixo iria ajudar bastante. Todos os containers vão ter reuso.
+
+9
+00:03:01.490 --> 00:03:20.840
+Então, iniciamos o portugues, depois o redis, pegamos as variáveis de ambiente pertinentes e o mailhog também, no caso, utilizando um generic container, não temos um testmodules para ele. Aí tem aqui a exposição das portas, sempre com reuso, porque aí nós já reaproveitamos
+
+10
+00:03:20.840 --> 00:03:35.860
+Aqui ele contém energia existente, aí depois vem configurações necessárias do projeto, rodar migrações, preparar todo o ambiente, criar tabelas, qualquer coisa que seja necessária. Aqui eu não coloquei a criação do projeto
+
+11
+00:03:38.750 --> 00:04:07.960
+Nós poderíamos ter ele dentro dessa função ou fazer uma separação de acordo com as necessidades. E uma função de stop para quando nós pararmos esse script, que ele pare os containers, pare o projeto. Então, temos o stop do Postgres, do Redis, do Mailhog. E vários console.logs que eu coloquei aqui para poder simbolizar isso. Então, aqui embaixo é o que vai ser executado. Primeiro, tem esse environment que vai iniciar os containers.
+
+12
+00:04:08.250 --> 00:04:22.220
+E depois com esse process on do node, nós nos inscrevemos no SIGINT e no SIGTERM que são sinais que vão ser enviados de fim para o processo.
+
+13
+00:04:23.620 --> 00:04:46.860
+para que nós possamos fazer o stop. Então, passamos o environment para conseguir ter acesso a essas informações. Precisamos fazer o stop e aqui é o graceful shutdown. Nós vamos fazer aquele stop controlado, limpando tudo que é necessário, melhorando a nossa experiência com o projeto. Se caso também tudo isso aqui der erro, vai acabar
+
+14
+00:04:49.420 --> 00:05:18.830
+Destruindo tudo. Então, nós podemos simplesmente fazer um node no arquivo. Então, olha só que legal. Vai iniciar o Postgres, o Postgres rodando, aqui nós temos tudo controlado do próprio código. E os containers que subiram. Também, até poderíamos ter um Docker Compose se os seus containers forem complexos, tem muita integração entre eles, tem dependências.
+
+15
+00:05:19.880 --> 00:05:47.050
+poderíamos ter o docker compose aqui e declarar aquele docker compose environment e subir o docker compose daqui do próprio código aí você vai fazendo configurações iniciais e etc né isso aqui é uma sugestão que você pode considerar para o seu projeto mas é muito eficiente e abre a cabeça para que nós possamos expandir
+
+16
+00:05:48.520 --> 00:05:50.780
+o que o teste contêineres pode fazer.
+

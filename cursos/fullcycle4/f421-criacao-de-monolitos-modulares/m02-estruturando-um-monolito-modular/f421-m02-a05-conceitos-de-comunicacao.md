@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Criação de monolitos modulares"
+modulo: "Estruturando um monolito modular"
+aula: 5
+titulo: "Conceitos de comunicação"
+duracao: "08:59"
+status: transcrita
+conteudo_id: 16833
+video_id: "0a800382-2e73-43e3-8403-104edee44fa7"
+temas: []
+---
+
+# Conceitos de comunicação
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Criação de monolitos modulares](../f421-criacao-de-monolitos-modulares.md) › [Estruturando um monolito modular](f421-m02-estruturando-um-monolito-modular.md)
+
+← [Desenho de solução](../m02-estruturando-um-monolito-modular/f421-m02-a04-desenho-de-solucao.md) · [Aprofundando conceitos de comunicação](../m02-estruturando-um-monolito-modular/f421-m02-a06-aprofundando-conceitos-de-comunicacao.md) →
+
+## Transcrição
+
+**[00:00]** E antes de adentrar no conteúdo, como aplicar esses conceitos de comunicação, é importante trazer à luz esses três pilares. Esses três pilares, inclusive, já citados no livro. um livro chamado Software Architecture The Hard Parts, super recomendo essa leitura, vou ver se eu tenho aqui para mostrar, é este daqui, esse livro aqui, recomendo, Software Architecture The Hard Parts, obviamente ele tem um conceito desse livro é muito mais focado em sistemas distribuídos, arquitetura de sistemas distribuídos, não é o nosso foco, aqui, mas os conceitos que ele traz referente a esses pilares de comunicação, pilares de desenho de arquitetura que envolve comunicação, consistência e coordenação, ele cita nesse livro e eles podem ser aplicados em conceitos de sistemas modulíticos ou monolíticos modulares.
+
+**[00:59]** E aí você tem como que as aplicações se comunicam, como que os módulos ou as aplicações, no caso do livro no ecossistema distribuído, como que elas se comunicam, o modelo de consistência e o modelo de coordenação. O primeiro pilar, vamos dizer assim, é o modelo de comunicação, como que os componentes, as aplicações, os serviços se comunicam, de forma síncrona ou assíncrona. Forma sincronar. Exemplos, uma requisição para uma API. O HTTP GET, por exemplo, POST. ou a interação com o banco de dados através de um comando de insert, de update, delete, por exemplo. E nós temos um modelo de comunicação assíncrona, que pode ser através de uma fila, de um tópico. E quando eu falo de filas, vou mostrar exemplos aqui, mas não necessariamente precisam ser filas físicas, por exemplo, um RabbitMQ, IBM MQ, SQS da AWS, Aqui pode ser filas virtuais mesmo, uma estrutura de dados em memória que trabalha com o conceito de fila, com o conceito de pilha, por exemplo, poderia ser assim. O modelo de consistência, por sua vez, ele é importantíssimo. E aqui, quando falamos de escolhas arquiteturais 3DOffice, é importante ter isso em mente. Qual que é o modelo de consistência?
+
+**[02:24]** O modelo de consistência atômico é o que você encontra na maioria das soluções de storage de bancos de dados, por exemplo. O conceito de atomicidade, de forma bem resumida, bem simplificada, embarca o conceito de tudo ou nada. Você vai fazer um processo transacional que envolve várias etapas, você envolve manipulação de vários objetos, de vários dados ao mesmo tempo, e se uma alteração falhar, todas aquelas alterações são revertidas. Então, tudo ou nada. Ou todas as alterações são refletidas ou nenhuma delas são refletidas. E o modelo de consistência eventual, ele já tem um propósito diferente. O conceito do consistência eventual significa que, eventualmente, aquela alteração irá ser refletida na base de dados, por exemplo. Isso implica que isso não vai acontecer imediatamente.
+
+**[03:21]** Ou seja, se você fez uma alteração em algum dado, se você alterou algum dado no banco de dados referente a algum pedido, alguma compra, a partir do momento que você faz a primeira consulta, pode ser que aquele dado não esteja atualizado. E aí você precisa esperar algum tempo para que aquela informação seja atualizada. É importante ter isso em mente porque modelos de arquitetura atômicas elas garantem a consistência altíssima do seu dado, só que há um sacrifício de você ter uma escalabilidade menor. Ou seja, garantir a consistência do dado implica em dedicar recursos computacionais para aquilo, Logo, você perde capacidade de performance, por exemplo. Você tem bancos de dados, soluções de armazenamento muito sofisticadas, muito boas. Mas se você estiver falando de grande quantidade massiva de dados, petabytes de dados, por exemplo, há uma volumetria transnacional altíssima de milhões ou bilhões de acessos simultâneos, o modelo de consistência atômica pode degradar a performance esperada.
+
+**[04:33]** Logo, o modelo de consistência eventual promove uma escalabilidade arquitetural, promove um uso mais apropriado de recursos, logo você consegue ganhar em escalabilidade. Há o sacrifício de não garantir consistência alta do dado, consistência forte do dado. E, por fim, você tem o modelo de coordenação, que seria coreografado e orquestrado. No orquestrado você tem uma peça centralizadora, uma peça central que garante a consistência de todos os componentes envolvidos. No exemplo do e-commerce você tem o controle de estoque, o time de compras, que vai atualizar o inventário, você tem a parte de pagamentos para processar o faturamento do pedido do cliente. Todos esses componentes precisam, de alguma forma, se comunicar e fazer o seu papel. E no modelo orquestrado, você teria um componente centralizado, garantindo que todos esses itens sejam feitos de forma ordenada, de forma consistente.
+
+**[05:45]** Ou seja, pede a centralizadora, vai lá no faturamento, solicita um processamento de pagamento, aguarda o processamento daquele pagamento, recebe o retorno de volta. Se deu tudo certo, ele vai para o próximo passo, notifica o controle de estoque, atualiza o estoque, ele vai para o processo de espera e retorno, depois ele vai para a etapa de transporte, embarca e mercadoria, por exemplo, e assim por diante. No modelo coreografado, ele é diferente porque você não tem um componente central. você tem peças que se comunicam e fazem o seu papel de acordo com o escopo que foi definido. No exemplo que nós temos, você solicita o pagamento, aquele pagamento enviado por alguma notificação, ele manda uma notificação, dali tem um componente que reage àquela notificação, aquele evento de pagamento com sucesso, E aí você pode, de forma coreografada, já estimular, por exemplo, os componentes de controle de estoque para fazer o reabastecimento do estoque e o processo de embarque da mercadoria. Esses componentes não são orquestrados por uma peça central. Pelo contrário, eles recebem o estímulo, eles seguem a sua vida.
+
+**[07:18]** Há debates sobre qual a melhor arquitetura, mas o modelo coreografado é importante, é interessante em arquitetura simples. Mas quando você tem dezenas de etapas na sua jornada, para garantir a consistência, quando a gente fala de consistência, que garante a consistência de todos esses componentes, pode ser um processo muito árduo fazer de forma coreografada. Por outro lado, arquiteturas coreografadas, elas podem contar com um barramento de comunicação. Arquiteturas mais modernas, chamadas de event-driven architectures, EDAs, você tem, geralmente, um barramento de comunicação comum, seja assíncrono através de um API Gateway, seja assíncrono através de um Kafka, por exemplo, onde você tem vários tópicos. Você tem um contexto de event subscriber, de publish subscriber, publish sub, E todos os componentes interessados em determinados estímulos escutam, ficam ouvindo estímulos através de um tópico. E aí, por exemplo, tópico de pagamento, ele poderia notificar vários componentes interessados nesse processamento. O estoque, o de compras, por exemplo.
+
+**[08:40]** o componente vai fazer o embarque da mercadoria, ou seja, esse barramento de comunicação síncrona pode tornar a sua arquitetura menos complexa, pode facilitar esse processo. Se você não tiver esse barramento, a implementação de uma arquitetura coreografada pode ser desafiadora.
+
+---
+
+← [Desenho de solução](../m02-estruturando-um-monolito-modular/f421-m02-a04-desenho-de-solucao.md) · [Aprofundando conceitos de comunicação](../m02-estruturando-um-monolito-modular/f421-m02-a06-aprofundando-conceitos-de-comunicacao.md) →

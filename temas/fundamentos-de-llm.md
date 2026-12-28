@@ -110,3 +110,53 @@ Mais 8 aulas: use a busca.
 - [Chamando LLM pela primeira vez](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m03-primeiros-passos/fc18-m03-a03-chamando-llm-pela-primeira-vez.md) — Nivelamento: Introdução ao LangChain, 06:11, 0 menções
 
 Mais 171 aulas: use a busca.
+
+## Full Cycle 4.0 — 44 aulas
+
+**Comece por estas:**
+
+- [JWT ID, Replay Attack e bloqueio de tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a11-jwt-id-replay-attack-e-bloqueio-de-tokens.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 14:56, 10 menções
+- [Geração de tokens JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a02-geracao-de-tokens-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 09:20, 4 menções
+- [Sessão e cookie - renovação dos tokens](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a05-sessao-e-cookie-renovacao-dos-tokens.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 14:23, 5 menções
+- [Renovação de tokens JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a06-renovacao-de-tokens-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 19:36, 6 menções
+- [Geração do JWT através de bibliotecas](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a08-geracao-do-jwt-atraves-de-bibliotecas.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 01:58, 4 menções
+- [Overview de aplicação sessão e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a02-overview-de-aplicacao-sessao-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 02:57, 5 menções
+- [Historia do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a01-historia-do-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 03:30, 5 menções
+- [Introdução](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a01-introducao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 03:09, 4 menções
+
+**Também falam do tema:**
+
+- [O que e o JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a02-o-que-e-o-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 02:55, 3 menções
+- [RS256 as HS256 Attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a03-rs256-as-hs256-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 06:30, 6 menções
+- [Sobre este capitulo](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a01-sobre-este-capitulo.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 01:29, 2 menções
+- [Localstorage - login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a03-localstorage-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 07:33, 6 menções
+- [Header](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a04-header.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 04:15, 4 menções
+- [Autenticação na Web](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 07:25, 6 menções
+- [Zero Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a02-zero-shot.md) — {Bônus} Prompt Engineering para Devs, 14:30, 15 menções
+- [Localstorage - validação e renovação da autenticação](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a04-localstorage-validacao-e-renovacao-da-autenticacao.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 13:22, 8 menções
+- [Local storage - logout](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a05-local-storage-logout.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 03:57, 2 menções
+- [Payload](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a05-payload.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 04:26, 3 menções
+- [Cookie http only - proteção das rotas e refresh token no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a12-cookie-http-only-protecao-das-rotas-e-refresh.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 11:19, 6 menções
+- [Testando aplicação session e cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a03-testando-aplicacao-session-e-cookie.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 06:36, 4 menções
+- [One Shot e Few Shot](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md) — {Bônus} Prompt Engineering para Devs, 12:39, 12 menções
+- [Sessão stateless](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a07-sessao-stateless.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 13:58, 6 menções
+- [Separação do erro de expiração do token](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a07-separacao-do-erro-de-expiracao-do-token.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 06:29, 2 menções
+- [Autorização de APIs](../cursos/fullcycle4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a02-autorizacao-de-apis.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 25:51, 11 menções
+- [Algoritmo none](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a09-algoritmo-none.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 13:49, 5 menções
+- [Cookie http only - login no front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a11-cookie-http-only-login-no-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 10:44, 4 menções
+- [Explicação sobre as opções de criação de cookies](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a07-explicacao-sobre-as-opcoes-de-criacao-de-cookies.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 11:11, 4 menções
+- [Signature](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a07-signature.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 02:41, 1 menções
+- [Cookie http only - criação do cookie pelo backend](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a08-cookie-http-only-criacao-do-cookie-pelo-backend.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 05:51, 2 menções
+- [Plugins](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a03-plugins.md) — Api Gateway, 21:25, 7 menções
+- [Cookie http only - aceitando refresh token via cookie](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a10-cookie-http-only-aceitando-refresh-token-via.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 03:41, 1 menções
+- [XSS Attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a05-xss-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 09:51, 3 menções
+- [Overview de aplicação front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a01-overview-de-aplicacao-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 03:32, 1 menções
+- [Sessão e cookie - processo de login](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a04-sessao-e-cookie-processo-de-login.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 11:25, 3 menções
+- [Estrutura do JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a03-estrutura-do-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 07:33, 2 menções
+- [Expiração do token JWT](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a05-expiracao-do-token-jwt.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 07:57, 2 menções
+- [JWT com RSA](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a10-jwt-com-rsa.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 13:59, 3 menções
+- [Cookie http only - logout no back-end e front-end](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a13-cookie-http-only-logout-no-back-end-e-front-end.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 08:08, 1 menções
+- [Weak HMAC Attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a02-weak-hmac-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 05:28, 1 menções
+- [None attack](../cursos/fullcycle4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m09-seguranca-e-boas-praticas/f428-m09-a04-none-attack.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 06:20, 1 menções
+
+Mais 4 aulas: use a busca.

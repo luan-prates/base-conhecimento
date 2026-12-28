@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.260
+Agora que nós conseguimos gerar token e JWT a partir das credenciais de usuário,
+
+2
+00:00:06.420 --> 00:00:11.560
+inclusive até a gente não testou na última aula, mas ele vai dar um erro aqui de credentials,
+
+3
+00:00:12.440 --> 00:00:15.140
+de invalid credentials, que a gente pode tratar depois,
+
+4
+00:00:15.140 --> 00:00:20.900
+e quando acontecer esse erro, inclusive, vai crachar aqui o servidor,
+
+5
+00:00:21.020 --> 00:00:23.580
+porque eu não fiz o tratamento, só você fazer um Ctrl C.
+
+6
+00:00:23.580 --> 00:00:24.580
+aqui o servidor, porque eu não fiz o tratamento, só você fazer um CTRL C.
+
+7
+00:00:27.780 --> 00:00:31.860
+Agora eu quero proteger as minhas rotas de usuário e usar esse token para provar que
+
+8
+00:00:31.860 --> 00:00:36.060
+eu estou apto, estou autenticado para que eu possa consumir
+
+9
+00:00:36.060 --> 00:00:39.060
+essas informações. Então o nosso objetivo
+
+10
+00:00:39.060 --> 00:00:44.300
+uma vez que eu tenha esse token JWT, é passar esse token
+
+11
+00:00:44.300 --> 00:00:46.800
+em todas as requisições para que eu tenha esse token JWT, é passar esse token em todas as requisições,
+
+12
+00:00:47.100 --> 00:00:52.920
+para que eu possa estar autorizado, na verdade, às vezes a gente fala, troca o conceito,
+
+13
+00:00:53.040 --> 00:00:56.320
+mas que eu possa estar apto a manipular os usuários.
+
+14
+00:00:56.620 --> 00:01:03.920
+Então, utilizando as boas práticas do protocolo HTTP, nós usamos um header já padrão,
+
+15
+00:01:03.920 --> 00:01:05.220
+que é o authorization,
+
+16
+00:01:09.000 --> 00:01:10.960
+se coloca o bearer mais o token JWT aqui.
+
+17
+00:01:19.260 --> 00:01:19.360
+E aí, talvez você já até tenha testado o JWT e você usa o bearer por padrão,
+
+18
+00:01:30.500 --> 00:01:30.860
+nunca se perguntou por que existe essa palavrinha aqui. É porque nós temos vários tipos de authorization para poder usar com o protocolo HTTP.
+
+19
+00:01:46.480 --> 00:01:46.800
+Nós vimos lá atrás que eu posso usar, por exemplo, um basic ALF. Então, esse bearer significa que eu estou utilizando aqui um token que está aportando as informações de autenticação.
+
+20
+00:01:51.780 --> 00:01:52.020
+Então, o bearer é essa sinalização desse token que contém essas informações de autenticação.
+
+21
+00:01:54.880 --> 00:01:55.360
+Simplesmente isso, porque eu posso usar outros métodos. Beleza.
+
+22
+00:01:56.540 --> 00:02:03.080
+Então, tendo em vista que nós vamos passar esse token, como eu vou lidar com ele aqui?
+
+23
+00:02:03.080 --> 00:02:04.080
+Vamos passar esse token. Como que eu vou lidar com ele aqui?
+
+24
+00:02:11.680 --> 00:02:12.120
+Eu não posso validar isso em cada endpoint da minha aplicação, porque seria inviável.
+
+25
+00:02:17.880 --> 00:02:18.180
+Aqui, como o Express utiliza o Midor, o Midor é executado antes das minhas rotas,
+
+26
+00:02:19.820 --> 00:02:20.280
+é um bom lugar para poder fazer isso.
+
+27
+00:02:24.860 --> 00:02:28.080
+Aí, dependendo da aplicação, da arquitetura que você estiver usando, do framework, você vai ter várias formas de fazer isso.
+
+28
+00:02:28.380 --> 00:02:30.640
+Mas alguns frameworks até têm midranges,
+
+29
+00:02:30.740 --> 00:02:33.220
+mas vai ser antes ali da sua execução.
+
+30
+00:02:33.560 --> 00:02:34.920
+Então, a gente vai fazer assim.
+
+31
+00:02:36.920 --> 00:02:42.360
+Depois aqui do nosso log response request,
+
+32
+00:02:42.980 --> 00:02:45.480
+esse tratamento de erro que serve para os middlers,
+
+33
+00:02:46.160 --> 00:02:47.900
+nós vamos ter um middler
+
+34
+00:02:47.900 --> 00:02:50.420
+que é uma função
+
+35
+00:02:50.420 --> 00:02:54.300
+em que eu recebo requestResponse.
+
+36
+00:02:55.220 --> 00:02:56.580
+E tenho aqui um next.
+
+37
+00:03:00.600 --> 00:03:03.640
+Ponto aqui, eu posso ter rotas na minha API
+
+38
+00:03:03.640 --> 00:03:06.240
+que são públicas, que não vão ser necessárias
+
+39
+00:03:06.240 --> 00:03:13.100
+a verificação de token JWT, então posso criar aqui, pelo menos, para que a gente tenha
+
+40
+00:03:13.100 --> 00:03:18.020
+uma pequena lista de rotas que vão ser protegidas.
+
+41
+00:03:18.020 --> 00:03:23.440
+Posso colocar, por exemplo, um barra protected, e essa rota aqui eu só posso acessar ela
+
+42
+00:03:23.440 --> 00:03:25.720
+sem... só posso acessar ela com token.
+
+43
+00:03:26.280 --> 00:03:31.020
+Também barra users, qualquer coisa para frente também tem que ser protegido.
+
+44
+00:03:31.120 --> 00:03:34.640
+Agora, o login não é protegido, ele já é uma própria rota pública.
+
+45
+00:03:35.380 --> 00:03:40.720
+Então, a primeira coisa que eu vou fazer aqui é se isProtectedRoute,
+
+46
+00:03:41.300 --> 00:04:05.980
+eu posso pegar aquela variável ali de cima e como ela é um array eu quero ver se a rota está batendo com o request url.startsWithRoute, ou seja, eu quero ver se a rota aqui da minha request começa com esses prefixos que eu estou colocando.
+
+47
+00:04:06.540 --> 00:04:09.120
+Então, eu sei que é a rota protegida.
+
+48
+00:04:09.220 --> 00:04:11.980
+Na verdade, eu vou negar isso aqui.
+
+49
+00:04:13.200 --> 00:04:16.980
+Se não é a rota protegida, eu faço um return next
+
+50
+00:04:16.980 --> 00:04:20.740
+para ele passar o processamento para próximos mid-ranges
+
+51
+00:04:20.740 --> 00:04:22.020
+até chegar onde tem que chegar.
+
+52
+00:04:22.500 --> 00:04:24.200
+Pronto, então aqui eu já resolvo essa questão.
+
+53
+00:04:25.160 --> 00:04:28.420
+Agora o próximo passo é a gente pegar o nosso access token
+
+54
+00:04:28.420 --> 00:04:32.300
+que nós falamos que é o token de acesso na última aula.
+
+55
+00:04:33.020 --> 00:04:36.500
+Então, eu sei que ele está vindo no header da minha requisição,
+
+56
+00:04:36.500 --> 00:04:39.540
+então aqui eu vou pegar header authorization
+
+57
+00:04:39.540 --> 00:04:43.720
+e aí eu vou fazer um replace
+
+58
+00:04:43.720 --> 00:05:08.500
+de onde eu tenho bearer espaço por vazio. Por quê? Aí aqui eu vou ter apenas o token. do JavaScript, cada linguagem também vai ter a sua forma de lidar com isso, porque às vezes, se você está fazendo essa verificação e não foi passado
+
+59
+00:05:08.500 --> 00:05:12.260
+o authorization, ele não existe dentro
+
+60
+00:05:12.260 --> 00:05:15.700
+do seu objeto headers, então cuidado, porque aqui no JavaScript é fácil,
+
+61
+00:05:16.260 --> 00:05:20.260
+colocando essa interrogação, se o authorization não existir,
+
+62
+00:05:20.420 --> 00:05:22.880
+ele retorna undefined aqui para esse access token.
+
+63
+00:05:25.360 --> 00:05:28.460
+Mas eu não posso contar que ele sempre vai estar aqui.
+
+64
+00:05:29.180 --> 00:05:32.100
+Então, logo de cara, se eu não tiver o accessToken,
+
+65
+00:05:33.160 --> 00:05:35.140
+eu vou lançar um erro
+
+66
+00:05:35.140 --> 00:05:39.860
+que vai ser
+
+67
+00:05:39.860 --> 00:05:45.560
+accessToken not provided.
+
+68
+00:05:46.320 --> 00:05:46.600
+Pronto.
+
+69
+00:05:47.140 --> 00:05:49.840
+Eu sei que minha rota é protegida, eu não tenho token,
+
+70
+00:05:50.080 --> 00:05:53.220
+eu não posso deixar passar, então aqui eu já quebro logo o meu processamento.
+
+71
+00:05:53.220 --> 00:05:59.940
+Agora que vem aqui a nossa verificação se o token JWT é válido.
+
+72
+00:06:00.160 --> 00:06:04.220
+Então, eu já tenho a biblioteca JWT com o método verify.
+
+73
+00:06:05.240 --> 00:06:07.260
+Nós também temos o método decode.
+
+74
+00:06:08.040 --> 00:06:11.440
+O verify vai verificar com a chave secreta.
+
+75
+00:06:11.920 --> 00:06:17.200
+Às vezes, você quer só decodificar o token para poder pegar o payload,
+
+76
+00:06:17.460 --> 00:06:20.260
+mas não fazer a verificação da assinatura.
+
+77
+00:06:20.460 --> 00:06:22.920
+Então, você pode usar isso aqui.
+
+78
+00:06:23.340 --> 00:06:27.480
+Então, eu vou usar o verify, passando o access token,
+
+79
+00:06:27.860 --> 00:06:29.440
+mais a chave secreta que é secret.
+
+80
+00:06:29.640 --> 00:06:32.720
+E obviamente eu posso colocar isso aqui em uma variável de ambiente,
+
+81
+00:06:32.980 --> 00:06:34.820
+mas eu estou colocando hardcoded aqui,
+
+82
+00:06:35.280 --> 00:06:37.900
+porque a gente ainda está começando a fazer as coisas.
+
+83
+00:06:38.120 --> 00:06:40.720
+Então aqui eu tenho o payload.
+
+84
+00:06:44.000 --> 00:06:45.340
+payload tenho o payload
+
+85
+00:06:45.340 --> 00:06:49.600
+e posso fazer um
+
+86
+00:06:49.600 --> 00:06:53.240
+console.log nele.
+
+87
+00:06:53.240 --> 00:06:54.160
+E eu quero
+
+88
+00:06:54.160 --> 00:06:57.040
+continuar o meu processamento. Eu tenho que
+
+89
+00:06:57.040 --> 00:07:00.260
+passar esse next aqui porque senão o middleware trava
+
+90
+00:07:00.260 --> 00:07:04.320
+e ele não vai chegar lá nas minhas rotas de usuário ou outras rotas que eu
+
+91
+00:07:04.320 --> 00:07:05.020
+tenha criado.
+
+92
+00:07:05.600 --> 00:07:11.880
+Agora, a questão dessa biblioteca é que se ela não conseguir fazer a verificação,
+
+93
+00:07:13.720 --> 00:07:15.160
+ela vai lançar um erro.
+
+94
+00:07:15.600 --> 00:07:24.240
+Então, é obrigatório que eu coloque aqui um try-catch nela
+
+95
+00:07:24.240 --> 00:07:27.840
+e que eu já posso colocar um res
+
+96
+00:07:27.840 --> 00:07:30.760
+com status 401
+
+97
+00:07:30.760 --> 00:07:35.520
+com um json
+
+98
+00:07:35.520 --> 00:07:38.580
+aí que poderia ser
+
+99
+00:07:38.580 --> 00:07:43.180
+um message com
+
+100
+00:07:43.180 --> 00:07:45.940
+invalid access token.
+
+101
+00:07:46.940 --> 00:07:49.960
+É que passou qualquer coisa que não conseguiu fazer.
+
+102
+00:07:50.200 --> 00:07:53.560
+Aqui eu não preciso do next, ele já vai quebrar o processamento.
+
+103
+00:07:53.700 --> 00:07:53.980
+Pronto.
+
+104
+00:07:54.480 --> 00:07:56.580
+Então, esse aqui é o middleware de proteção.
+
+105
+00:07:56.580 --> 00:08:00.420
+E é aqui que nós estamos fazendo, então, esta verificação.
+
+106
+00:08:00.620 --> 00:08:01.100
+Então, vamos lá.
+
+107
+00:08:01.600 --> 00:08:05.300
+Eu estou rodando aqui a minha aplicação, ela já reiniciou várias vezes.
+
+108
+00:08:06.300 --> 00:08:09.260
+Então nós vamos gerar o nosso token JWT aqui.
+
+109
+00:08:11.540 --> 00:08:17.720
+Ah, eu tinha colocado o e-mail inválido, por isso que ele deu esse invalid credentials ali.
+
+110
+00:08:18.920 --> 00:08:25.640
+Depois a gente vai organizar para ele não quebrar toda vez que tiver sem valid credentials.
+
+111
+00:08:25.640 --> 00:08:35.100
+Então agora vamos gerar aqui um novo token JWT e passar aqui para a nossa chamada.
+
+112
+00:08:36.200 --> 00:08:48.700
+Pronto, criou o usuário ali e olha só, temos aqui o nosso payload já decodificado, bonitinho, como objeto JavaScript.
+
+113
+00:08:49.260 --> 00:08:54.200
+Então agora eu só mente com um token inválido que eu consigo acessar as operações.
+
+114
+00:08:54.200 --> 00:08:59.140
+Se eu quiser pegar, por exemplo, esse get aqui, fazer um authorization não passando nada,
+
+115
+00:08:59.440 --> 00:09:04.420
+olha lá, está vendo que ele acaba com um invalid token?
+
+116
+00:09:12.020 --> 00:09:24.160
+que ele acaba com um invalid token, ou se eu fizer a chamada sem, isso aqui depois a gente vai melhorar a questão do tratamento de erro, access token not provided, eu não consigo mais acessar. E aí eu posso pegar esse payload aqui e acrescentar na requisição,
+
+117
+00:09:24.160 --> 00:09:25.160
+posso pegar esse payload aqui e acrescentar na requisição,
+
+118
+00:09:27.900 --> 00:09:28.140
+posso criar um recuser com as informações do payload,
+
+119
+00:09:31.060 --> 00:09:33.000
+formatar isso, fazer uma consulta no banco de dados para poder recuperar mais informações do usuário,
+
+120
+00:09:33.480 --> 00:09:37.520
+e já deixar esse usuário disponível para a rota que vai ser executada
+
+121
+00:09:37.520 --> 00:09:40.500
+ou para a que vai ser executada na minha aplicação.
+
+122
+00:09:40.660 --> 00:09:43.600
+Então ela agora está devidamente protegida.
+
+123
+00:09:43.600 --> 00:10:05.060
+Eu fiz algumas melhorias para que o nosso teste possa ser melhor, principalmente para que você possa executar na sua máquina. Antes estava a access token aqui no estilo que a gente pode fazer, mas no arquivo de API Users eu coloquei uma variável aqui em cima
+
+124
+00:10:05.060 --> 00:10:13.440
+que você pode colocar o token e aí ser replicado para todos os endpoints.
+
+125
+00:10:14.440 --> 00:10:15.240
+Estão aqui embaixo, né?
+
+126
+00:10:17.000 --> 00:10:20.780
+Inclusive tem até uma feature dessa extensão que está demorando para sair,
+
+127
+00:10:20.780 --> 00:10:28.320
+que é você reusar variáveis de um arquivo no outro, mas isso ainda não é possível.
+
+128
+00:10:28.820 --> 00:10:30.640
+Seria muito legal, né?
+
+129
+00:10:31.080 --> 00:10:35.100
+Mas tem como também você criar um settings.json, colocar um...
+
+130
+00:10:35.100 --> 00:10:39.160
+Não vai ser o caso aqui, mas colocar um token aí para poder ser compartilhado.
+
+131
+00:10:39.160 --> 00:10:43.500
+Deu uma olhada também na extensão da biblioteca porque isso é interessante.
+
+132
+00:10:43.660 --> 00:10:48.640
+Mas agora eu consigo fazer aqui o acesso.
+
+133
+00:10:49.160 --> 00:10:54.540
+Tome cuidado também na hora que você estiver criando, fazendo a chamada aqui de criação de usuário várias vezes,
+
+134
+00:10:55.800 --> 00:11:00.620
+porque tem uma restrição de unicidade no e-mail. Então olha só o que aconteceu.
+
+135
+00:11:00.620 --> 00:11:10.980
+Ele não mostrou a mensagem, mas acabou mostrando aqui o erro que aconteceu. Não mostrou a mensagem, mas acabou mostrando o erro que aconteceu. Não posso clicar aqui várias vezes. Se eu salvar aqui novamente
+
+136
+00:11:10.980 --> 00:11:17.720
+e fizer a chamada de novo, aí vai dar certo porque o usuário sumiu, porque o banco de dados foi resetado.
+

@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.980
+Salve, beleza? Continuamos essa saga aqui no nosso curso de REST.
+
+2
+00:00:05.060 --> 00:00:10.040
+Agora nós vamos para o nível 2, o nível que muitas APIs acabam estacionando ali.
+
+3
+00:00:10.680 --> 00:00:14.200
+Elas não enxergam o nível 3, que elas podem enxergar lá a glória do REST.
+
+4
+00:00:14.280 --> 00:00:17.820
+O nível 2 está bom. Então, esse nível 2, na verdade, ele tem muita responsabilidade.
+
+5
+00:00:18.260 --> 00:00:21.400
+Porque apesar dele falar ali dos verbos HTTPs,
+
+6
+00:00:22.080 --> 00:00:25.080
+mas se você está acrescentando os verbos HTTPs, mas se você está acrescentando os verbos HTTPs,
+
+7
+00:00:25.160 --> 00:00:28.700
+aí seria interessante que você tivesse um bom tratamento,
+
+8
+00:00:28.860 --> 00:00:33.700
+o uso dos status codes, media types, tratamento de erro e outras coisas.
+
+9
+00:00:33.880 --> 00:00:37.620
+Então, é um nível que carrega uma grande responsabilidade,
+
+10
+00:00:37.760 --> 00:00:40.720
+mas é focado aí nos verbos HTTPs.
+
+11
+00:00:40.920 --> 00:00:42.360
+E não é tão simples assim.
+
+12
+00:00:42.500 --> 00:00:52.980
+Verbos, todo mundo sabe ali o significado ou de como usar, porque você já viu algum tutorial, já viu alguma coisa, mas ele é bem mais complexo do que a gente imagina.
+
+13
+00:00:53.100 --> 00:00:57.260
+Primeiro vamos entender o porquê que existe tal situação.
+
+14
+00:00:57.660 --> 00:01:02.140
+Vamos pegar aqui uma classe que a gente tem na nossa aplicação.
+
+15
+00:01:02.840 --> 00:01:07.980
+Você tem a classe de pedidos e aí você vai expor uma ação de salvar, atualizar
+
+16
+00:01:07.980 --> 00:01:11.960
+e excluir. E quando a gente trabalha sem
+
+17
+00:01:11.960 --> 00:01:16.420
+um padrão definido, você acaba criando às vezes outros métodos
+
+18
+00:01:16.420 --> 00:01:19.540
+mesmo que às vezes você tenha uma classe abstrata
+
+19
+00:01:19.540 --> 00:01:24.040
+que você pode estender, você não vai ter meio um padrão
+
+20
+00:01:24.040 --> 00:01:27.540
+para poder expor as funcionalidades dessa classe
+
+21
+00:01:27.540 --> 00:01:30.560
+então é justamente isso que a gente está buscando nós estamos trabalhando com
+
+22
+00:01:30.560 --> 00:01:34.980
+aquela interface uniforme que é um dos princípios
+
+23
+00:01:34.980 --> 00:01:37.520
+fortes do REST
+
+24
+00:01:37.520 --> 00:01:39.280
+é
+
+25
+00:01:39.280 --> 00:01:48.420
+nós queremos ter um recurso e mudar a operação
+
+26
+00:01:48.420 --> 00:01:51.820
+que a gente vai fazer em cima daquele recurso através do
+
+27
+00:01:51.820 --> 00:01:56.120
+verbo e não colocando algo na própria URI
+
+28
+00:01:56.120 --> 00:02:00.020
+para que nós tenhamos essa combinação
+
+29
+00:02:00.020 --> 00:02:04.120
+e a estabilidade daquele endereço, para não ficar mudando, colocar
+
+30
+00:02:04.120 --> 00:02:07.620
+create customer, update customer ou algo do tipo,
+
+31
+00:02:07.760 --> 00:02:13.120
+porque cada um cria do jeito que for, e a gente não tem essa interface uniforme.
+
+32
+00:02:13.440 --> 00:02:17.440
+E aí foram criados uma infinidade de verbos.
+
+33
+00:02:17.560 --> 00:02:21.200
+No início da web se tinha o get e o post,
+
+34
+00:02:21.200 --> 00:02:29.560
+mas depois foi se criando o put, o delete o DELETE, o OPTIONS, enfim, vários outros verbos, né?
+
+35
+00:02:29.560 --> 00:02:40.320
+Inclusive, essa questão aqui do GET e do POST, até o HTML versão 4, só se suportava GET e POST, né?
+
+36
+00:02:41.300 --> 00:02:47.280
+Se você colocasse, por exemplo, ali num formulário outros verbos, ele não suportaria.
+
+37
+00:02:47.360 --> 00:02:54.280
+Enfim, inclusive o verbo get, se você se interessar a ler um pouco mais sobre ele,
+
+38
+00:02:55.140 --> 00:03:00.940
+é um verbo que é usado também em outros protocolos.
+
+39
+00:03:01.060 --> 00:03:05.740
+Então, o get, ele não tinha esse significado que tem hoje,
+
+40
+00:03:06.280 --> 00:03:12.840
+porque hoje o GET é o verbo mais seguro para você poder pegar a informação que você quer.
+
+41
+00:03:13.660 --> 00:03:21.400
+Você pode chamar mil vezes que você vai apenas pegar o resultado sem afetar o estado,
+
+42
+00:03:21.900 --> 00:03:27.180
+então a gente chama ele de idepotente e de seguro, a gente vai falar sobre isso.
+
+43
+00:03:27.620 --> 00:03:33.920
+Mas o post foi criado com o intuito justamente, que eu já tinha falado isso aqui nas aulas,
+
+44
+00:03:34.100 --> 00:03:41.720
+de fazer o que você quiser. A ideia é essa, o que você quiser.
+
+45
+00:03:43.520 --> 00:03:45.060
+Ah, eu quero consultar com o post?
+
+46
+00:03:45.180 --> 00:03:47.900
+Você pode. Você quer criar, atualizar, excluir?
+
+47
+00:03:48.700 --> 00:03:52.720
+Isso se aplica também à API REST dependendo do design que você tem.
+
+48
+00:03:52.720 --> 00:03:55.760
+Então, não tem necessariamente, dependendo do seu design,
+
+49
+00:03:56.400 --> 00:03:58.400
+uma obrigatoriedade assim, por exemplo,
+
+50
+00:03:58.460 --> 00:04:01.280
+ah, eu tenho que excluir exatamente com o verbo delete.
+
+51
+00:04:01.420 --> 00:04:01.580
+Não.
+
+52
+00:04:02.440 --> 00:04:04.120
+Você não vai excluir com o get.
+
+53
+00:04:09.300 --> 00:04:09.780
+Porque quando eu tenho esses verbos que são seguros,
+
+54
+00:04:11.500 --> 00:04:11.700
+nós podemos trabalhar com o quê?
+
+55
+00:04:12.360 --> 00:04:12.840
+Com o cache, né?
+
+56
+00:04:16.180 --> 00:04:16.480
+Porque eu tenho previsibilidade da resposta que eu tenho.
+
+57
+00:04:19.900 --> 00:04:24.900
+Enfim, eu criei aqui no readme da nossa aplicação uma tabela da lista de verbos HTTPs que são nove existentes.
+
+58
+00:04:26.500 --> 00:04:31.440
+E aqui tem o objetivo de cada um deles, nós vamos utilizar alguns,
+
+59
+00:04:31.600 --> 00:04:35.300
+nem todos são utilizados em API REST, os mais utilizados são
+
+60
+00:04:35.300 --> 00:04:43.620
+o GET, o POST, o PUT, DELETE, PATCH, como eu tinha falado antes,
+
+61
+00:04:43.620 --> 00:04:45.540
+e o options
+
+62
+00:04:45.540 --> 00:04:49.560
+eventualmente o head
+
+63
+00:04:49.560 --> 00:04:51.540
+é também utilizado
+
+64
+00:04:51.540 --> 00:04:53.500
+então o get tem
+
+65
+00:04:53.500 --> 00:04:55.500
+o
+
+66
+00:04:55.500 --> 00:04:58.440
+objetivo de recuperar dados
+
+67
+00:04:58.440 --> 00:05:00.740
+o post de criar um recurso
+
+68
+00:05:00.740 --> 00:05:04.200
+e aqui eu poderia colocar recuperar recursos
+
+69
+00:05:04.200 --> 00:05:10.680
+estou trazendo dados da representação de recursos, eu acho essa frase bem legal.
+
+70
+00:05:11.540 --> 00:05:25.320
+Com o put eu posso substituir um recurso completo, acho que eu vou até melhorar isso aqui, porque há uma distinção
+
+71
+00:05:25.320 --> 00:05:26.120
+bem
+
+72
+00:05:26.120 --> 00:05:31.820
+vou colocar aqui recuperar recursos
+
+73
+00:05:31.820 --> 00:05:38.820
+e aqui substituir um recurso completamente
+
+74
+00:05:39.620 --> 00:05:43.680
+e depois surgiu inclusive o verbo patch foi criado em 2010 pelo próprio
+
+75
+00:05:43.680 --> 00:05:44.780
+right fielding
+
+76
+00:05:44.780 --> 00:05:50.360
+a gente faz uma atualização parcial, ou seja, quando eu não quero passar todas as informações,
+
+77
+00:05:50.560 --> 00:05:53.980
+quando ele te remove um recurso, aí o Red obtém o cabeçalho.
+
+78
+00:05:54.120 --> 00:05:57.500
+Às vezes você quer fazer uma chamada ali para o seu recurso,
+
+79
+00:05:57.500 --> 00:06:03.600
+isso vale também para uma página comum, HTML que você esteja pegando,
+
+80
+00:06:03.680 --> 00:06:05.200
+você só quer pegar os cabeçalhos,
+
+81
+00:06:05.280 --> 00:06:10.440
+por qualquer motivo você pode usar o head, mas obviamente a sua aplicação tem que implementar.
+
+82
+00:06:10.840 --> 00:06:14.980
+O options serve para poder verificar os métodos permitidos,
+
+83
+00:06:14.980 --> 00:06:20.820
+ele vai te dar um apanhado geral, o que você pode passar, o que você não pode,
+
+84
+00:06:20.900 --> 00:06:24.300
+ele é muito importante em API REST, na verdade a gente pode colocar assim,
+
+85
+00:06:24.460 --> 00:06:27.620
+que o options é o verbo mais subestimado,
+
+86
+00:06:28.220 --> 00:06:30.880
+porque ninguém dá importância para ele e ele é muito importante.
+
+87
+00:06:31.460 --> 00:06:34.080
+Tem o trace, se você quer fazer uma depuração.
+
+88
+00:06:34.440 --> 00:06:38.760
+Mas o trace também você tem que ter uma ativação no seu servidor,
+
+89
+00:06:39.020 --> 00:06:44.120
+aí já é uma questão mais específica, é difícil você ver um sistema que tem um trace.
+
+90
+00:06:44.120 --> 00:06:48.020
+E o connect, se você quer criar uma conexão bidirecional, usando
+
+91
+00:06:48.020 --> 00:06:52.020
+ali o protocolo TCP e IP, né, junto aí
+
+92
+00:06:52.020 --> 00:06:56.520
+com o HTTP. Então, nós vamos nos concentrar nos verbos
+
+93
+00:06:56.520 --> 00:06:59.840
+comuns, a SAPI REST, mas aqui
+
+94
+00:06:59.840 --> 00:07:04.120
+existe uma informação muito importante, idepotente e
+
+95
+00:07:04.120 --> 00:07:05.340
+safe, tá? Isso aqui você vai Existe uma informação muito importante, idpotente e safe.
+
+96
+00:07:13.200 --> 00:07:20.860
+Isso aqui você vai aprendendo com o tempo, mas fica a aula, aí você pode fazer as suas anotações. Mas isso aqui vai guiar muito como que você vai criar o desenho da sua API.
+
+97
+00:07:21.140 --> 00:07:45.800
+Quando a gente está falando de idpotente, idpotente é um conceito matemático, eu estou fazendo uma operação e aí não importa o número de vezes que eu aplicar essa operação, nós vamos ter o mesmo resultado.
+
+98
+00:07:46.640 --> 00:07:57.180
+Então, veja que os verbos get, put, pet, delete e o option,
+
+99
+00:07:57.180 --> 00:08:00.820
+não estou considerando os outros verbos, eles são idepotentes.
+
+100
+00:08:00.780 --> 00:08:03.640
+Idêpotente.
+
+101
+00:08:11.280 --> 00:08:11.340
+No get ali, se eu fizer várias chamadas passando ali um barra customer, compaginação e tal,
+
+102
+00:08:16.120 --> 00:08:20.160
+nós vamos sempre ter os mesmos resultados, a não ser que uma outra chamada fez uma alteração lá, alguém criou um novo recurso através do verbo post.
+
+103
+00:08:21.480 --> 00:08:23.300
+Então, idêpotente é isso.
+
+104
+00:08:24.260 --> 00:08:29.280
+Nós vamos ter esse comportamento em verbos também que estão alterando o estado, porque
+
+105
+00:08:29.280 --> 00:08:35.000
+se eu estou passando um put, ou um pet, ou...
+
+106
+00:08:35.720 --> 00:08:36.720
+Depois a gente fala do delete.
+
+107
+00:08:36.820 --> 00:08:44.340
+Se eu estou atualizando um recurso com os mesmos dados, nós vamos ter o mesmo resultado.
+
+108
+00:08:44.320 --> 00:08:46.140
+Com os mesmos dados, nós vamos ter o mesmo resultado.
+
+109
+00:08:51.480 --> 00:08:52.120
+Se você está passando os mesmos dados, está tendo um resultado diferente,
+
+110
+00:08:54.460 --> 00:08:54.600
+aí você deveria considerar o post.
+
+111
+00:08:55.540 --> 00:08:57.920
+Então, olha que interessante.
+
+112
+00:08:59.700 --> 00:09:00.320
+Porque os dois são indepotentes.
+
+113
+00:09:12.600 --> 00:09:12.860
+Eu tenho que ter a certeza que se eu passar a mesma mesma chamada eu vou ter o mesmo resultado. Ou seja, eu tenho ali na primeira chamada uma alteração no estado do servidor,
+
+114
+00:09:15.880 --> 00:09:15.980
+mas na segunda chamada eu não tenho alteração nos dados mais.
+
+115
+00:09:19.860 --> 00:09:20.660
+Mesmo que eu chegue lá, force update no banco e tudo mais, eu não tenho.
+
+116
+00:09:21.600 --> 00:09:22.360
+São os mesmos dados.
+
+117
+00:09:23.700 --> 00:09:26.480
+Para a exclusão, a mesma coisa. Eu fiz ali um
+
+118
+00:09:26.480 --> 00:09:29.620
+delete
+
+119
+00:09:29.620 --> 00:09:32.300
+barra customers barra 1.
+
+120
+00:09:33.360 --> 00:09:34.600
+Aí, a primeira vez ali,
+
+121
+00:09:34.800 --> 00:09:36.740
+beleza, está excluído com sucesso.
+
+122
+00:09:38.520 --> 00:09:39.240
+Certo?
+
+123
+00:09:39.240 --> 00:09:42.180
+Se eu fizer uma próxima chamada
+
+124
+00:09:42.180 --> 00:09:50.680
+subsequente, depois a gente vai conversar sobre isso, mas ele deveria retornar 404.
+
+125
+00:09:51.100 --> 00:09:57.500
+Então, quando eu falo do resultado, não ligue necessariamente a resposta HTTP que eu estou recebendo,
+
+126
+00:09:57.600 --> 00:10:01.480
+mas é o resultado lá no estado da nossa máquina de estado da nossa API.
+
+127
+00:10:01.480 --> 00:10:08.180
+Se eu fizer uma chamada novamente, apenas o retorno foi diferente agora, a minha API comunicou
+
+128
+00:10:08.180 --> 00:10:12.040
+que esse recurso não existe, mas eu
+
+129
+00:10:12.040 --> 00:10:14.880
+não fiz uma alteração
+
+130
+00:10:14.880 --> 00:10:20.260
+no estado do servidor, não gerou nenhuma alteração
+
+131
+00:10:20.260 --> 00:10:24.080
+porque esse recurso não vai existir, então se eu continuar executando aqui
+
+132
+00:10:24.080 --> 00:10:27.180
+nós vamos ter o mesmo resultado.
+
+133
+00:10:28.200 --> 00:10:29.600
+Então, é isso.
+
+134
+00:10:31.420 --> 00:10:38.140
+Agora, aí tem a relação com ser seguro ou não, para deixar isso bem claro.
+
+135
+00:10:38.140 --> 00:10:43.160
+Muitas vezes, acaba se confundindo isso aqui.
+
+136
+00:10:43.380 --> 00:10:47.140
+Às vezes, a gente fala misturando as duas coisas
+
+137
+00:10:47.140 --> 00:10:48.460
+mas são duas coisas diferentes
+
+138
+00:10:48.460 --> 00:10:51.720
+quando eu estou falando que um método é seguro
+
+139
+00:10:51.720 --> 00:10:55.320
+significa que eu faço
+
+140
+00:10:55.320 --> 00:10:59.580
+uma chamada
+
+141
+00:10:59.580 --> 00:11:02.340
+para o recurso usando esse verbo
+
+142
+00:11:02.340 --> 00:11:06.180
+e aí ele não vai
+
+143
+00:11:06.180 --> 00:11:07.920
+alterar estado
+
+144
+00:11:07.920 --> 00:11:09.680
+no servidor.
+
+145
+00:11:10.720 --> 00:11:12.140
+Então no caso, por exemplo, de um get
+
+146
+00:11:12.140 --> 00:11:16.200
+do head e do options
+
+147
+00:11:16.200 --> 00:11:17.920
+que são verbos apenas
+
+148
+00:11:17.920 --> 00:11:19.460
+para poder consultar
+
+149
+00:11:19.460 --> 00:11:22.380
+eu não tenho nenhuma alteração significativa
+
+150
+00:11:22.380 --> 00:11:23.220
+aquilo que a gente está falando.
+
+151
+00:11:23.360 --> 00:11:28.420
+Acaba tendo algumas transformações você registra log, gera eventos e outras coisas assim,
+
+152
+00:11:28.460 --> 00:11:31.160
+mas naquele recurso ali não há transformação.
+
+153
+00:11:31.700 --> 00:11:38.060
+Então, o que é interessante é que o verbo put, pet e delete,
+
+154
+00:11:38.060 --> 00:11:43.160
+apesar de eles serem idepotentes, eles são não seguros.
+
+155
+00:11:43.420 --> 00:11:47.840
+Porque quando eu faço uma chamada, eu vou alterar o estado
+
+156
+00:11:47.840 --> 00:11:52.200
+do servidor. Mas chamadas repetidas
+
+157
+00:11:52.200 --> 00:11:55.780
+vão fazer com que aquele estado
+
+158
+00:11:55.780 --> 00:11:59.840
+permaneça do mesmo jeito. Porque se eu excluir, vai
+
+159
+00:11:59.840 --> 00:12:03.880
+continuar excluído. Se eu atualizei, vai continuar
+
+160
+00:12:03.880 --> 00:12:09.300
+atualizado. Sempre que eu enviar com os mesmos dados, nós vamos ter o mesmo resultado.
+
+161
+00:12:10.500 --> 00:12:25.440
+Então, por que isso aqui é importante? Vamos supor que a gente faça algo assim, delete cart items somente, e aí eu coloco lá na minha documentação Remove
+
+162
+00:12:25.440 --> 00:12:27.800
+O último
+
+163
+00:12:27.800 --> 00:12:28.820
+Item
+
+164
+00:12:28.820 --> 00:12:31.080
+Do carrinho
+
+165
+00:12:31.080 --> 00:12:33.500
+Isso é perfeitamente possível
+
+166
+00:12:33.500 --> 00:12:36.100
+Isso aqui não está correto
+
+167
+00:12:36.100 --> 00:12:37.960
+Com a forma
+
+168
+00:12:37.960 --> 00:12:39.900
+Semântica dos verbos de trabalhar
+
+169
+00:12:39.900 --> 00:12:41.940
+Por quê? Vamos supor que
+
+170
+00:12:41.940 --> 00:12:43.900
+O meu carrinho tenha dois itens
+
+171
+00:12:43.900 --> 00:12:48.040
+Então na hora que eu chamar mais uma vez,
+
+172
+00:12:52.840 --> 00:12:54.260
+eu vou ter um item.
+
+173
+00:12:58.440 --> 00:13:13.300
+Na hora que eu chamar de novo, eu vou ter zero itens, na hora que eu chamar de novo aqui vai retornar um erro, alguma coisa que eu queira.
+
+174
+00:13:14.160 --> 00:13:29.000
+Então, isso aqui está sendo não idepotente, é porque toda vez que eu chamo esse delete aqui, ele está sempre tendo um resultado diferente.
+
+175
+00:13:29.000 --> 00:13:35.020
+Ele está fazendo uma transformação aqui no meu recurso de itens totalmente diferente.
+
+176
+00:13:35.880 --> 00:13:41.740
+Então, se eu quero fazer a exclusão, eu passo o id.
+
+177
+00:13:41.760 --> 00:13:47.260
+eu passo o id.
+
+178
+00:13:51.020 --> 00:13:51.420
+Ou, se eu quero fazer exatamente de remover o último,
+
+179
+00:13:56.040 --> 00:13:56.560
+eu poderia fazer um post barra cart items,
+
+180
+00:13:58.400 --> 00:13:58.480
+e aí vai ficar estranho, né?
+
+181
+00:14:05.640 --> 00:14:06.980
+Post aqui, aí eu posso colocar um remove last item.
+
+182
+00:14:09.340 --> 00:14:10.000
+Não tem problema esse formato aqui.
+
+183
+00:14:11.380 --> 00:14:13.260
+Não tem problema.
+
+184
+00:14:14.160 --> 00:14:14.780
+Por quê?
+
+185
+00:14:21.040 --> 00:14:21.900
+Primeiro, o verbo post, ele não é idepotente e não é seguro.
+
+186
+00:14:24.100 --> 00:14:24.700
+Quantas vezes eu chamar aqui, ele vai criar,
+
+187
+00:14:27.880 --> 00:14:30.760
+ele vai gerar um novo estado sempre. Toda vez vezes eu chamar aqui, ele vai criar ele vai gerar um novo estado sempre, toda vez que eu chamar toda vez que eu chamar, ele vai gerando.
+
+188
+00:14:33.020 --> 00:14:36.260
+A resposta vai ser sempre, o idepotente, vai ser sempre diferente
+
+189
+00:14:36.260 --> 00:14:40.040
+vai ser sempre um resultado diferente e ele sempre vai
+
+190
+00:14:40.040 --> 00:14:43.880
+mudar alguma coisa no servidor. Então
+
+191
+00:14:43.880 --> 00:14:46.280
+ok, tá certo.
+
+192
+00:14:46.820 --> 00:14:48.400
+E se eu quiser expor dessa maneira
+
+193
+00:14:48.400 --> 00:14:50.400
+aqui, de remove
+
+194
+00:14:50.400 --> 00:14:51.200
+last item,
+
+195
+00:14:52.420 --> 00:14:54.200
+eu estou expondo uma
+
+196
+00:14:54.200 --> 00:14:56.640
+operação no meu recurso
+
+197
+00:14:56.640 --> 00:14:58.340
+de itens que é específica.
+
+198
+00:14:58.420 --> 00:14:59.960
+Isso aqui tá dentro da jogada, tá?
+
+199
+00:14:59.960 --> 00:15:02.120
+Isso aqui tá dentro. A questão que
+
+200
+00:15:02.120 --> 00:15:03.720
+eu não vou ficar criando
+
+201
+00:15:03.720 --> 00:15:08.660
+um monte de chamadas aqui, porque aí torna-se as coisas confusas.
+
+202
+00:15:08.720 --> 00:15:18.680
+Esse exemplo aqui também pode não ser muito legal, porque em um cart, para que eu vou querer remover sempre o último?
+
+203
+00:15:18.780 --> 00:15:28.040
+Eu poderia muito bem ter lá a minha interface, que a pessoa tem o botão lá de remover o último, mas ela só pega o ID do último e passa por aqui para um delete, né?
+
+204
+00:15:28.060 --> 00:15:37.820
+Mas estou dando só um exemplo que o design, ele tem que estar de acordo com essa nomenclatura aqui, tá?
+
+205
+00:15:38.920 --> 00:15:42.380
+Então, sempre lembre-se que o post é o verbo que pode tudo,
+
+206
+00:15:43.540 --> 00:15:48.940
+porque ele não é idepotente safe, então,, então a gente sabe que ele não é seguro e tal,
+
+207
+00:15:49.020 --> 00:15:50.080
+ele sempre vai ter um resultado diferente.
+
+208
+00:15:50.780 --> 00:15:53.580
+Se precisar fazer, a gente sempre joga essa carga.
+
+209
+00:15:53.840 --> 00:15:59.000
+O post sempre carrega uma carga maior que os outros verbos no final das contas.
+
+210
+00:15:59.000 --> 00:16:04.420
+E aí que é legal que toda vez que a gente tem essa questão aqui da idepotência,
+
+211
+00:16:04.560 --> 00:16:06.060
+nós temos candidatos a cache
+
+212
+00:16:06.060 --> 00:16:07.360
+claro que
+
+213
+00:16:07.360 --> 00:16:09.960
+muito difícil de eu ter
+
+214
+00:16:09.960 --> 00:16:11.260
+fazer um cache
+
+215
+00:16:11.260 --> 00:16:14.020
+no put, mas eu poderia fazer um cache
+
+216
+00:16:14.020 --> 00:16:14.640
+no put
+
+217
+00:16:14.640 --> 00:16:18.340
+porque se eu já fiz uma atualização
+
+218
+00:16:18.340 --> 00:16:19.340
+ali do customer
+
+219
+00:16:19.340 --> 00:16:22.120
+estou falando que é possível, não que isso é
+
+220
+00:16:22.120 --> 00:16:23.820
+feito, mas que não estaria errado
+
+221
+00:16:23.820 --> 00:16:26.880
+se eu fizer um cache aqui nesse cara,
+
+222
+00:16:27.940 --> 00:16:30.040
+considerando os mesmos dados que estão sendo passados,
+
+223
+00:16:30.140 --> 00:16:32.160
+para que eu vou processar tudo novamente?
+
+224
+00:16:34.660 --> 00:16:40.480
+Então, esses caras idepotentes, eles são mais propícios para a gente cachear,
+
+225
+00:16:40.480 --> 00:16:45.840
+mas, obviamente, sempre o GET, que é o candidato principal a se fazer cache
+
+226
+00:16:45.840 --> 00:16:47.820
+para que a gente possa fazer as nossas otimizações.
+
+227
+00:16:48.000 --> 00:16:49.680
+Então, essa aula aqui,
+
+228
+00:16:49.800 --> 00:16:52.040
+ela ajuda a ver as coisas totalmente
+
+229
+00:16:52.040 --> 00:16:53.980
+diferentes, né? Não é só colocar ali
+
+230
+00:16:53.980 --> 00:16:55.880
+o crude, etc. Poxa, vai muito
+
+231
+00:16:55.880 --> 00:16:57.680
+mais além do que isso.
+
+232
+00:16:57.760 --> 00:17:00.280
+Então, pessoal, nós vamos implementar
+
+233
+00:17:00.280 --> 00:17:01.800
+todos esses verbos
+
+234
+00:17:01.800 --> 00:17:03.360
+comuns ali de uma API REST,
+
+235
+00:17:03.660 --> 00:17:05.780
+para a gente poder chegar nesse nível
+
+236
+00:17:05.780 --> 00:17:10.000
+2 aí.
+

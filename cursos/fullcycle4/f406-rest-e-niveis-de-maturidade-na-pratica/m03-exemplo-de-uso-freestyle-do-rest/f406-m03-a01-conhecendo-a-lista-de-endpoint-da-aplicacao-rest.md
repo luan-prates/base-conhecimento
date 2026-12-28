@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "REST e Níveis de Maturidade na prática"
+modulo: "Exemplo de uso freestyle do REST"
+aula: 1
+titulo: "Conhecendo a lista de endpoint da aplicação REST freestyle"
+duracao: "08:33"
+status: transcrita
+conteudo_id: 14739
+video_id: "df8ecda4-2a4d-4f5f-8f56-dd67e95e592f"
+temas: []
+---
+
+# Conhecendo a lista de endpoint da aplicação REST freestyle
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [REST e Níveis de Maturidade na prática](../f406-rest-e-niveis-de-maturidade-na-pratica.md) › [Exemplo de uso freestyle do REST](f406-m03-exemplo-de-uso-freestyle-do-rest.md)
+
+← [O que é uma API Restful](../m02-conceito-do-rest/f406-m02-a05-o-que-e-uma-api-restful.md) · [Brincando com a aplicacao REST freestyle](../m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a02-brincando-com-a-aplicacao-rest-freestyle.md) →
+
+## Transcrição
+
+**[00:00]** Salve, 10 Beleza? Continua nossa saga aqui no nosso curso de REST. Agora nós vamos ver um exemplo de uso freestyle do REST. O que eu estou querendo dizer com isso? É aquele uso que você utiliza alguns conceitos, outros não, e acaba virando ali uma API que não é uma coisa nem outra. Ela funciona muito bem. Inclusive, eu acredito que muitos de vocês vão se identificar porque talvez na sua empresa esteja sendo construído dessa forma e a questão aqui não é falar que isso está errado, que isso é um demérito, em nenhum momento eu vou falar isso porque a gente sabe da realidade de muitas empresas, às vezes como que as coisas foram construídas, etc.
+
+**[00:45]** Se está funcionando, se está servindo a empresa, se está pagando as contas, já é um bom começo. O ponto é que esse uso freestyle do REST, nós não podemos falar que é uma API REST. A questão é essa, mas sem nenhum demérito. Mas não é REST. Ela utiliza alguns conceitos do REST. Então, nessa aula, eu queria mostrar o que nós vamos ver daqui para frente, em que nós vamos trabalhar. Eu tenho esses endpoints que já estão construídos como aplicação Node. E eu quero falar deles, explicar o contexto dessa aplicação, que nós vamos ir até a glória do REST. Nós vamos fazer a aplicação de uma API RESTful, mas eu quero que você entenda nessa aula toda a lógica por trás. Nós vamos ter uma API de um e-commerce, um exemplo bem categórico, fácil de entender, então ela vai utilizar alguns conceitos do REST, nós vamos conseguir fazer uma autenticação por JWT, uma autenticação por sessão e cookie com sessão aqui, vai ser mais para a questão ali do cart.
+
+**[01:51]** Aí eu vou poder criar um consumidor, pegar um, listar, atualizar, excluir. A gente sempre vai ter esses CRUDs envolvidos aqui, nós vamos fazer a refatoração deles, tá? No caso, por exemplo, de criação de um customer, é um endpoint aberto, quando você não vê barra de mim aqui, significa que qualquer usuário poderia acessar, ele quer cadastrar ali a conta dele, para ele poder terminar o processo de compra, mas eu tenho a administração desses customers também na parte administrativa. Aqui a gente não vai trabalhar com autorização, autenticação, não é o intuito do curso, mas a parte admin ali seriam os usuários administrativos que iriam fazer a manipulação. Para o caso da categoria, cada produto vai ser categorizado, então um produto pode ter uma ou várias categorias e uma categoria pode fazer parte de um ou vários produtos, a gente tem uma relação de muitos para muitos ali.
+
+**[02:47]** A categoria como algo que vai ficar exposto nessa API, então não seria legal que a gente fizesse a exposição dos IDs, que eu estou trabalhando com os IDs autoincrementados. Então, no endpoint que eu faço aqui a listagem de uma categoria nós vamos ter o getBySlug, então olha esses nomes o nome está bem descritivo, ele não trabalha exatamente como o REST pede mas não é difícil de entender como que está e eu já vi muitas APIs de empresas dessa forma aqui pelo menos a gente consegue entender o que está acontecendo. Aí a refatoração, a manutenção vai ser outra história. Sempre quando a gente tiver qualquer rota que é get, no caso get category by slug, a gente vai passar ali interrogaçãozinha, e aí passa o parâmetro ali do category do slug, passa ali o slug, é o parâmetro igual ao valor que é.
+
+**[03:53]** Então, o padrão que tá seguindo é usando a web e passando conforme dá. Então, esse endpoint aqui é aberto, mas tem os endpoints administrativos para que a gente possa criar uma categoria. Às vezes eles estão nessa ordem aqui justamente porque ele está no arquivo ali para poder testar. Então primeiro eu crio a categoria para depois listar ela, listar todas, inclusive tem paginação envolvida nisso. Tem a listagem aberta, a listagem do administrativo, aí tem o update, tem a exclusão, sempre tudo delete, category, update, category, e os verbos só get e post, isso aqui é muito comum. Eu não queria trazer um exemplo que fosse um endpoint só, isso inclusive existe, nós vamos falar disso ainda, mas o que é mais comum que eu vejo é justamente esse uso freestyle, você vai usando alguns conceitos ou os outros ali. Então eu tenho a mesma ideia para os produtos também, então eu tenho aqui a criação do produto, a parte administrativa no caso quando é a administrativa eu tenho que passar o token JWT para que eu possa fazer a operação.
+
+**[05:06]** Então, eu consigo pegar um produto pelo ID, vai passar o ID ali na URL, como carry parameter. No caso, para o administrativo, quando eu quero pegar o produto público, eu tenho que passar o slug, aí tem o update, product, delete product, o list aberto e o list do admin. E aqui tem um caso muito comum, que às vezes eu quero exportar esses dados de produto para um CSV, então nós vamos ter aqui um endpoint, isso aqui é muito comum, eu vou colocar ponto CSV ali para dar aquela impressão para o meu usuário, mas isso aqui também vai acarretar a outros problemas, a gente vai conversando isso também durante as aulas. E aqui vem o ponto do cart, né? O cart aqui a princípio, ele está trabalhando com o conceito de stateful, para a gente poder ver o quão problemático é isso numa arquitetura REST, né?
+
+**[05:59]** Então, eu consigo aqui adicionar um item no cart, o usuário vai poder adicionar imagina que eu estou lá no e-commerce, eu não preciso estar autenticado em outros e-commerces para você poder adicionar alguma coisa no cart, você precisa estar logado enfim, dependendo de como funcionam as regras de negócio, mas aqui eu passo lá as informações do produto e ele vai criar esse carrinho para mim e ir trabalhando sempre com sessão e cookie. Porque é algo também que eu já vi acontecer muito em APIs, porque essa ideia do cart você quer manter na sessão e cookie pra que a pessoa possa sempre abrir qualquer ele vai abrindo ali as páginas, às vezes ele pode até mudar de aba e eu mantenho ali a sessão e o cookie e sempre ele vai abrindo ali as páginas, às vezes ele pode até mudar de aba e eu mantenho ali a seção e o cookie, sempre ele vai ter o carrinho disponível com as suas devidas informações eu posso remover também um item do cart, fazer o clear, sempre com essas operações que vão mudar o estado, vão ser sempre post quem deles o API pensou dessa forma, e aí eu tenho aqui um create order e um list order para poder terminar essa parte.
+
+**[07:08]** Para poder criar a order, eu nem preciso passar o carrinho em si, ele já está na seção lá, e quando se passa só as informações de pagamento vai se cadastrar. É a ideia dessa API. dessa API. Eu acredito que isso aqui vai ser o trabalho que muita gente tem em várias empresas. Não estou falando que você necessariamente trabalha dessa forma, mas esse tipo de API aqui, você vai pegar empresa com vários funcionários, que tem um grande faturamento, que tem um modelo de API desse. Não significa que isso aqui está errado. A questão não é essa. Não existe errado ou certo. A questão é que isso aqui não é REST e que se você quiser manter a sua API ao longo do tempo, trabalhar com aqueles requisitos de ser stateless, client-servidor, ser escalável, vai complicar a sua vida na hora que você for tentar aplicar isso.
+
+**[08:13]** Vai causar uma série de problemas. Mas essa aqui é a nossa API. Na próxima aula, eu vou mostrar o projeto, como rodar, a gente vai brincar um pouquinho com ele, e depois nós vamos conversar sobre, mais detalhadamente, os problemas que tem aqui nessa API. Então, pessoal, vamos evoluir nossa saga, é isso aí e até a próxima.
+
+---
+
+← [O que é uma API Restful](../m02-conceito-do-rest/f406-m02-a05-o-que-e-uma-api-restful.md) · [Brincando com a aplicacao REST freestyle](../m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a02-brincando-com-a-aplicacao-rest-freestyle.md) →

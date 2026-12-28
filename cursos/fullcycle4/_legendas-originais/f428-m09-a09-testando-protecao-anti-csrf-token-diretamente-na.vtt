@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.160
+Na última aula nós geramos um token CSRF, ou melhor, antes CSRF, mas normalmente é colocado o nome dessa forma,
+
+2
+00:00:09.380 --> 00:00:11.940
+mas a questão é proteger desse tipo de ataque.
+
+3
+00:00:11.940 --> 00:00:28.060
+E quando eu acesso a minha rota protegida, eu tenho que primeiro prover, obviamente, o meu cookie para tentar simular a proteção para esse ataque. Então aqui eu vou passar
+
+4
+00:00:28.060 --> 00:00:29.160
+o access token
+
+5
+00:00:29.160 --> 00:00:35.200
+já da variável que está aqui em cima. Então se eu fizer dessa forma
+
+6
+00:00:35.200 --> 00:00:40.220
+ele vai mostrar o erro de csrftokenmission
+
+7
+00:00:40.220 --> 00:00:43.740
+nós não passamos. Num cenário
+
+8
+00:00:43.740 --> 00:00:53.180
+habitual, esse CSRF token, ele seria enviado via um header que normalmente se define assim,
+
+9
+00:00:53.260 --> 00:01:01.520
+mas pode ser definido com qualquer outro nome, ou no BORING, com qualquer nome também que seja referência a ele.
+
+10
+00:01:26.080 --> 00:01:27.100
+que seja referência a ele. Mas a questão é que essa API REST está rodando no endereço, o SPA em outro, então a gente tem que usar aquele double, muito importante isso, SubmitCookie ou SignIt, DoubleSubmitCookie.
+
+11
+00:01:29.360 --> 00:01:29.540
+Significa que eu vou ter que fazer esse envio duas vezes.
+
+12
+00:01:31.200 --> 00:01:32.440
+Pode parecer estranho, mas olha só.
+
+13
+00:01:36.880 --> 00:01:37.300
+A gente pode pegar aqui o CSRF Token.
+
+14
+00:01:40.440 --> 00:01:45.680
+Poderia colocar uma variável com o REST Client para poder facilitar. Então, coloco ponto e vírgula CSRF token.
+
+15
+00:01:45.860 --> 00:01:50.380
+Isso aqui está definido ali na minha API para poder capturar dessa forma.
+
+16
+00:01:51.300 --> 00:01:52.180
+Então eu defino aqui.
+
+17
+00:01:53.180 --> 00:01:57.120
+Se eu fizer somente o envio dele, ele vai mostrar o erro da mesma forma.
+
+18
+00:01:57.440 --> 00:02:05.560
+Agora, se eu passar os X CSRF token com o mesmo valor,
+
+19
+00:02:07.780 --> 00:02:08.600
+eu consigo acessar a minha rota. Olha que interessante.
+
+20
+00:02:11.640 --> 00:02:15.660
+Isso aqui pode parecer estranho. Poxa, por que eu tenho que enviar esse valor duplicado? Olhando para o contexto somente
+
+21
+00:02:15.660 --> 00:02:19.660
+aqui da nossa chamada, sim. Mas o ponto é que
+
+22
+00:02:19.660 --> 00:02:24.140
+quando você faz essa chamada, o browser
+
+23
+00:02:24.140 --> 00:02:26.120
+vai armazenar esse cookie,
+
+24
+00:02:26.120 --> 00:02:33.120
+e nós temos que lembrar que o cookie vai ser enviado de volta quando uma chamada for feita.
+
+25
+00:02:35.440 --> 00:02:41.900
+Mas nós vamos pegar ainda esse valor lá no front-end e armazenar ele em outro lugar,
+
+26
+00:02:42.980 --> 00:02:44.340
+que não vai ser no cookie.
+
+27
+00:02:43.320 --> 00:02:45.860
+e armazenar ele em outro lugar que não vai ser no cookie
+
+28
+00:02:45.860 --> 00:02:51.600
+e aí com a programação vai ser enviado esse valor nesse header
+
+29
+00:02:51.600 --> 00:02:53.100
+aí a questão é
+
+30
+00:02:53.100 --> 00:02:57.440
+isso aqui eu já estou adiantando o que a gente vai fazer no front-end mas
+
+31
+00:02:57.440 --> 00:02:59.880
+o que a gente vai fazer é
+
+32
+00:02:59.880 --> 00:03:07.380
+pegar a programação com fat, com qualquer coisa que seja,
+
+33
+00:03:08.220 --> 00:03:16.700
+e aí eu encaixo o valor do CSRF token no header X CSRF token,
+
+34
+00:03:17.000 --> 00:03:18.280
+que é assim que a gente definiu.
+
+35
+00:03:37.360 --> 00:03:45.980
+E o ponto é que o site malicioso não vai ter acesso ao valor do CSRF que está na outra página. Ele não vai conseguir acessar esse valor, porque nós vamos estar utilizando um cookie com o same site,
+
+36
+00:03:45.980 --> 00:03:51.960
+apesar de ser o same site nome que diminui a restrição, ele vai estar com o secure.
+
+37
+00:03:52.220 --> 00:04:04.160
+Então, se o atacante, o ataque.com, tentar fazer o acesso aqui do cookie, ele não vai conseguir.
+
+38
+00:04:04.160 --> 00:04:05.740
+aqui do cookie, ele não vai conseguir.
+
+39
+00:04:08.000 --> 00:04:08.580
+Então, quando ele fizer a chamada, ele pode até gerar
+
+40
+00:04:12.260 --> 00:04:16.380
+um CSRF novo, inclusive dá até para tentar, dependendo do browser, dá para poder mudar o cookie.
+
+41
+00:04:17.060 --> 00:04:20.080
+Mas isso aqui vai estar armazenado, esse valor vai estar armazenado
+
+42
+00:04:20.080 --> 00:04:23.580
+em outro lugar. E a não ser que o atacante tenha
+
+43
+00:04:23.580 --> 00:04:28.340
+controle via cross-site scripting, o XSS,
+
+44
+00:04:28.340 --> 00:04:33.580
+aqui vai ser um valor
+
+45
+00:04:33.580 --> 00:04:37.500
+e aqui vai ser outro.
+
+46
+00:04:39.080 --> 00:04:40.080
+Então o que vai acontecer?
+
+47
+00:04:42.580 --> 00:04:45.900
+A API vai negar, porque os valores tem que ser igual
+
+48
+00:04:45.900 --> 00:04:48.380
+então por isso que a gente está fazendo um double submit cookie
+
+49
+00:04:48.380 --> 00:04:56.640
+vamos ver no código como que isso é implementado
+
+50
+00:04:56.640 --> 00:04:58.480
+então isso vai ser um midr
+
+51
+00:04:58.480 --> 00:04:59.800
+que vai ser executado
+
+52
+00:04:59.800 --> 00:05:02.240
+antes daquele midr que verifica
+
+53
+00:05:02.240 --> 00:05:03.440
+o token JWT
+
+54
+00:05:03.440 --> 00:05:05.580
+é a minha proteção inicial.
+
+55
+00:05:06.220 --> 00:05:11.900
+Se eu tiver que me proteger do CSRF, eu já verifico antes para poder negar
+
+56
+00:05:11.900 --> 00:05:13.820
+e não ficar onerando a minha API.
+
+57
+00:05:15.360 --> 00:05:18.460
+Antes até de fazer essa verificação do token,
+
+58
+00:05:19.180 --> 00:05:23.480
+tem duas informações que isso, independente até do CSRF,
+
+59
+00:05:23.560 --> 00:05:25.640
+nós podemos verificar por questão de segurança.
+
+60
+00:05:25.900 --> 00:05:32.040
+Na última aula nós vimos que o CORS é uma proteção importante que os browsers utilizam,
+
+61
+00:05:32.700 --> 00:05:39.040
+mas a requisição acaba batendo na API.
+
+62
+00:05:40.260 --> 00:05:46.120
+Ela acaba batendo. E eu poderia forçar uma transação,
+
+63
+00:05:46.860 --> 00:05:52.620
+mas o Chorus lá com o browser não vai deixar acessar os dados de retorno.
+
+64
+00:05:52.720 --> 00:05:53.440
+Isso não adianta muito.
+
+65
+00:05:54.600 --> 00:06:01.000
+Então, eu posso usar o header orange e o refer para poder fazer uma proteção,
+
+66
+00:06:01.540 --> 00:06:03.940
+verificando se a chamada que eu estou recebendo,
+
+67
+00:06:04.600 --> 00:06:07.920
+ela está dentro dos endereços permitidos.
+
+68
+00:06:08.560 --> 00:06:15.160
+Então, eu acabei colocando o allowed oranges como um array com os sites permitidos,
+
+69
+00:06:15.700 --> 00:06:21.880
+coloquei ele aqui no course, porque antes estava diretamente o local host na porta 5173.
+
+70
+00:06:22.700 --> 00:06:24.480
+Então, vai ser essa análise que a gente vai fazer.
+
+71
+00:06:26.260 --> 00:06:28.880
+Aqui nessa chamada feita anteriormente
+
+72
+00:06:28.880 --> 00:06:32.320
+eu não preciso passar
+
+73
+00:06:32.320 --> 00:06:36.240
+esse origin em nenhum refer, porque eu estou fazendo aqui, considero que foi uma
+
+74
+00:06:36.240 --> 00:06:40.020
+chamada back-end, né? Que eu possa estar fazendo.
+
+75
+00:06:40.620 --> 00:06:44.300
+Então não tem problema. A questão é que quando o browser
+
+76
+00:06:44.300 --> 00:06:50.600
+faz as chamadas a partir dele, ele passa essas duas informações.
+
+77
+00:06:50.940 --> 00:07:00.120
+O Orange, se eu tiver acessando uma página myspa.com barra página 1 e fizer uma chamada com o FET ou qualquer outro,
+
+78
+00:07:00.120 --> 00:07:09.040
+o Orange vai ser justamente o endereço do site padrão e o Refer vai ser a página que eu estou acessando com barra no final.
+
+79
+00:07:10.020 --> 00:07:15.100
+Então, eu capturo a origem do header e o refer também, tirando a barra no final.
+
+80
+00:07:15.660 --> 00:07:17.240
+Então, faço a primeira verificação.
+
+81
+00:07:17.820 --> 00:07:22.480
+Eu tenho a origem e ela está dentro da lista permitida?
+
+82
+00:07:23.100 --> 00:07:23.560
+Beleza.
+
+83
+00:07:24.320 --> 00:07:24.660
+Ok.
+
+84
+00:07:24.900 --> 00:07:29.360
+Caso contrário, 403 com origem válida.
+
+85
+00:07:29.980 --> 00:07:35.420
+Agora, por causa da referência de onde nós estamos acessando,
+
+86
+00:07:36.500 --> 00:07:45.860
+eu não tenho aqui o controle de qual página que é. Então, eu preciso varrer
+
+87
+00:07:45.860 --> 00:07:48.220
+cada origem e ver
+
+88
+00:07:48.220 --> 00:07:48.920
+se
+
+89
+00:07:48.920 --> 00:07:51.760
+está começando
+
+90
+00:07:51.760 --> 00:07:54.100
+com a referência.
+
+91
+00:07:55.040 --> 00:07:55.660
+Então, faço um
+
+92
+00:07:55.660 --> 00:07:57.000
+reference starts with
+
+93
+00:07:57.000 --> 00:07:59.880
+com allowed orange, que é o
+
+94
+00:07:59.880 --> 00:08:00.920
+valor menorzinho.
+
+95
+00:08:01.920 --> 00:08:03.860
+Caso contrário, referência
+
+96
+00:08:03.860 --> 00:08:04.960
+inválida 403.
+
+97
+00:08:07.640 --> 00:08:13.060
+Aí chega no endpoint que que vai ser o único endpoint que não precisa dessa proteção de token
+
+98
+00:08:13.060 --> 00:08:22.320
+csrf. Se for o csrf token, eu já faço um next. Beleza. Daqui pra baixo é o
+
+99
+00:08:22.320 --> 00:08:28.200
+nosso anti-CRF ataque.
+
+100
+00:08:30.520 --> 00:08:34.300
+Aqui estão os métodos inseguros, não significa que...
+
+101
+00:08:34.300 --> 00:08:39.600
+Eu posso proteger também, mas normalmente a gente está preocupado com mudanças de estado
+
+102
+00:08:39.600 --> 00:08:41.920
+e todos esses causam mudanças de estado.
+
+103
+00:08:42.020 --> 00:08:43.560
+A gente fala que são não seguros.
+
+104
+00:08:44.340 --> 00:08:45.820
+Não seguros.
+
+105
+00:08:47.180 --> 00:08:48.100
+Se caso não
+
+106
+00:08:48.100 --> 00:08:50.100
+cair nesses verbos a requisição que eu estou
+
+107
+00:08:50.100 --> 00:08:52.020
+chamando, continua, sem problemas.
+
+108
+00:08:52.900 --> 00:08:54.080
+Mas daqui
+
+109
+00:08:54.080 --> 00:08:56.100
+para baixo, que ele vai
+
+110
+00:08:56.100 --> 00:08:57.980
+aplicar a proteção, essa proteção
+
+111
+00:08:57.980 --> 00:09:00.040
+só precisa
+
+112
+00:09:00.040 --> 00:09:00.760
+acontecer
+
+113
+00:09:00.760 --> 00:09:03.780
+quando eu estou passando o
+
+114
+00:09:03.780 --> 00:09:05.840
+access token, o refresh token no cookie.
+
+115
+00:09:06.820 --> 00:09:08.240
+Se está sendo passado
+
+116
+00:09:08.240 --> 00:09:09.840
+com
+
+117
+00:09:09.840 --> 00:09:10.640
+authorization
+
+118
+00:09:10.640 --> 00:09:13.560
+bearer, não tem problema,
+
+119
+00:09:13.960 --> 00:09:15.940
+porque eu acrescento isso de forma
+
+120
+00:09:15.940 --> 00:09:17.680
+manual. Então,
+
+121
+00:09:18.220 --> 00:09:19.820
+dessa forma, eu não tenho ataque
+
+122
+00:09:19.820 --> 00:09:21.780
+de SSRF, porque o outro site
+
+123
+00:09:21.780 --> 00:09:23.660
+não vai ter acesso
+
+124
+00:09:23.660 --> 00:09:24.480
+ao meu
+
+125
+00:09:24.480 --> 00:09:29.460
+token JWT, ele não vai conseguir montar essa chamada.
+
+126
+00:09:30.100 --> 00:09:37.800
+Então eu extraio o token de acesso, o fresh token, pego o CSRF token do cookie e também do header,
+
+127
+00:09:38.120 --> 00:09:40.240
+e tem até um console.log para poder ver os dois.
+
+128
+00:09:41.000 --> 00:09:45.520
+Então eu tenho a primeira verificação, eu tenho o cookie do CSRF e não tenho o header?
+
+129
+00:09:45.960 --> 00:09:46.820
+Então token missing.
+
+130
+00:09:50.200 --> 00:09:51.840
+Aí agora eu vou verificar se
+
+131
+00:09:51.840 --> 00:09:53.960
+eu tenho o access token ou o refresh token
+
+132
+00:09:53.960 --> 00:09:55.260
+sendo passado no cookie
+
+133
+00:09:55.260 --> 00:09:57.700
+e se eu não tiver nenhum nem outro
+
+134
+00:09:57.700 --> 00:09:59.940
+dado que eu já verifiquei aqui
+
+135
+00:09:59.940 --> 00:10:01.520
+em cima os dois
+
+136
+00:10:01.520 --> 00:10:04.020
+então também missing.
+
+137
+00:10:04.420 --> 00:10:06.680
+Se ele passar disso aqui,
+
+138
+00:10:07.820 --> 00:10:10.680
+tem duas possibilidades. Ou ele não tem o cookie
+
+139
+00:10:10.680 --> 00:10:14.760
+com o access token, não tem problema nenhum, então ele não vai fazer a proteção,
+
+140
+00:10:15.480 --> 00:10:18.640
+ou ele tem, e aí dá para a gente poder fazer a verificação.
+
+141
+00:10:19.200 --> 00:10:22.820
+Então, veja, se eu tenho cookie, e se ele for
+
+142
+00:10:22.820 --> 00:10:25.760
+diferente do header.
+
+143
+00:10:27.340 --> 00:10:30.360
+E na hora de fazer a verificação aqui com a chave secreta.
+
+144
+00:10:30.460 --> 00:10:34.760
+Então, cai lá no que a gente já viu aqui do curso com o algoritmo HMEC.
+
+145
+00:10:34.940 --> 00:10:38.500
+Mas aqui a biblioteca está usando uma outra forma.
+
+146
+00:10:38.620 --> 00:10:41.580
+Mas eu tenho a chave secreta e passo o meu cookie.
+
+147
+00:10:41.880 --> 00:10:49.820
+Porque se ele é igual ao header, ele estando validado, o header também está, porque eles são iguais.
+
+148
+00:10:49.960 --> 00:10:58.620
+Então, aqui, se eles são diferentes, eu não consigo nem também fazer a verificação, inválido CRF token,
+
+149
+00:10:58.760 --> 00:11:06.820
+porque aqui eu passei os dois, então é inválido, ele não vai deixar acessar a casa, ao contrário.
+
+150
+00:11:11.380 --> 00:11:11.520
+Aqui eu já fiz a validação lá em cima, e aí eu continuo o meu processamento.
+
+151
+00:11:13.600 --> 00:11:14.220
+Então, olha que interessante tudo isso, tá?
+
+152
+00:11:39.320 --> 00:11:45.100
+Então, é assim que se origem é inválida. na verdade eu até concordo com isso
+
+153
+00:11:45.100 --> 00:11:50.620
+tem várias pessoas que falam que o Orange deveria ser sempre passado
+
+154
+00:11:50.620 --> 00:11:56.660
+independente do que for para a gente poder conhecer quem que está fazendo a chamada
+
+155
+00:11:56.660 --> 00:11:59.300
+então aqui nós temos essa proteção
+
+156
+00:11:59.300 --> 00:12:05.760
+e aqui eu quero deixar também uma outra dica, uma outra visão em cima desse CSRF.
+
+157
+00:12:06.860 --> 00:12:15.880
+Você vai encontrar artigos e pessoas que falam que esses tokens podem ter uma validade.
+
+158
+00:12:18.380 --> 00:12:22.720
+Na verdade, a ideia por trás do CSRF não é isso.
+
+159
+00:12:22.720 --> 00:12:25.360
+Ele não é um token JWT que expira,
+
+160
+00:12:26.320 --> 00:12:32.460
+mas tem sistemas que implementam isso por questão, para implementar mais segurança,
+
+161
+00:12:32.460 --> 00:12:37.340
+aí torna-se mais um nível de verificação, tá?
+
+162
+00:12:38.560 --> 00:12:46.960
+Mas o que muitas aplicações também implementam é fazer o on-time token para ele.
+
+163
+00:12:47.400 --> 00:12:54.680
+Então, toda vez que nós conseguimos fazer uma chamada bem-sucedida nessa API,
+
+164
+00:12:56.040 --> 00:12:59.460
+é gerado uma nova duplinha.
+
+165
+00:13:00.560 --> 00:13:04.840
+Então, eu gero um novo CSRF token.
+
+166
+00:13:14.500 --> 00:13:27.920
+Aqui eu só coloquei um exemplo, mas poderia usar a própria biblioteca, e aqui também eu já poderia colocar com o reset header, no header para poder ser acessível, porque quando é um token secure de endereços cruzados
+
+167
+00:13:27.920 --> 00:13:30.940
+mesmo assim, eu não
+
+168
+00:13:30.940 --> 00:13:35.240
+às vezes o browser não vai deixar eu acessar, no caso do Chrome, por exemplo
+
+169
+00:13:35.240 --> 00:13:39.440
+então tem que tomar cuidado, aqui no header seria acessado, então eu
+
+170
+00:13:39.440 --> 00:13:44.220
+teria um novo cookie com esse token e do header
+
+171
+00:13:44.220 --> 00:13:46.740
+conseguiria extrair o novo valor
+
+172
+00:13:46.740 --> 00:13:49.080
+para poder jogar no lugar adequado
+
+173
+00:13:49.080 --> 00:13:51.440
+que a gente vai discutir depois lá no front-end.
+
+174
+00:13:52.020 --> 00:13:53.880
+Que aí, nesse caso, ele mudando,
+
+175
+00:13:54.100 --> 00:13:56.840
+se o atacante conseguir saber que,
+
+176
+00:13:56.840 --> 00:14:03.620
+ah, antes o site estava usando o CSRF token XPTO,
+
+177
+00:14:04.740 --> 00:14:07.280
+aí se ele tentar fazer o double submit,
+
+178
+00:14:07.900 --> 00:14:10.660
+na verdade eu já mudei ali na
+
+179
+00:14:10.660 --> 00:14:13.840
+página.
+
+180
+00:14:15.840 --> 00:14:20.000
+Aí aqui também entraria, poderia usar em conjunto com o on-time
+
+181
+00:14:20.000 --> 00:14:24.460
+token com o tempo de validação. A questão é que
+
+182
+00:14:24.460 --> 00:14:28.300
+até o momento a gente sempre está forçando a nossa API ser
+
+183
+00:14:28.300 --> 00:14:32.780
+stateless. Então não tem nenhum lugar no momento que é gravado
+
+184
+00:14:32.780 --> 00:14:36.600
+nada do estado da sessão do usuário. Tudo está
+
+185
+00:14:36.600 --> 00:14:40.780
+com o token JWT e tal. É recebido todas as informações
+
+186
+00:14:40.780 --> 00:14:44.760
+e o servidor tem condição de processar essas informações sem ter
+
+187
+00:14:44.760 --> 00:14:47.400
+que recuperar o estado de qualquer coisa.
+
+188
+00:14:47.900 --> 00:14:52.360
+Então, é uma área bem complexa. Você vai definir essa proteção
+
+189
+00:14:52.360 --> 00:14:55.760
+com base nos riscos que você quer
+
+190
+00:14:55.760 --> 00:15:00.060
+correr. Mas, para uma situação como essa que
+
+191
+00:15:00.060 --> 00:15:04.240
+a gente tem o back-end e o SPA rodando em endereços diferentes,
+
+192
+00:15:04.240 --> 00:15:08.820
+a gente está vendo aqui uma mínima proteção do que você deveria fazer.
+
+193
+00:15:09.020 --> 00:15:10.420
+É isso que eu quero passar para vocês.
+
+194
+00:15:10.580 --> 00:15:13.620
+Então, na próxima aula, vamos ver a questão ali com o front-end.
+

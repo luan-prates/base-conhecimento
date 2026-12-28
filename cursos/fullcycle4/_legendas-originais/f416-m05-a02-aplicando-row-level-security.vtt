@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.160 --> 00:00:03.780
+Olá pessoal, seja bem-vindo a nossa aula 4.2.
+
+2
+00:00:04.340 --> 00:00:08.600
+Nessa aula vamos falar sobre como aplicar o Row Level Security,
+
+3
+00:00:08.720 --> 00:00:13.820
+que nós vamos incluir uma camada de segurança a mais dentro do nosso banco de dados.
+
+4
+00:00:14.080 --> 00:00:15.580
+Tudo bem? Vamos lá então.
+
+5
+00:00:16.660 --> 00:00:19.600
+Vamos falar primeiro o que é esse Row Level Security.
+
+6
+00:00:19.940 --> 00:00:25.760
+É uma funcionalidade dentro do banco de dados que vai nos ajudar a filtrar as linhas.
+
+7
+00:00:26.320 --> 00:00:32.980
+Nós temos a camada de aplicação, nós temos o usuário que a aplicação usa para se conectar ao banco de dados,
+
+8
+00:00:33.080 --> 00:00:38.060
+que já deve ter as permissões bem mais restritas, não deve ser o usuário admin do banco.
+
+9
+00:00:39.200 --> 00:00:42.400
+E agora nós vamos adicionar mais uma camada ainda, que é o quê?
+
+10
+00:00:42.920 --> 00:00:46.480
+Através do tenant ou através de políticas que nós vamos adicionar mais uma camada ainda, que é o quê? Através do tenant, ou através de políticas que nós vamos colocar,
+
+11
+00:00:46.780 --> 00:00:50.540
+vamos colocar camada de acesso para a linha das tabelas.
+
+12
+00:00:51.080 --> 00:00:53.540
+Ou seja, no momento que eu filtrar linhas
+
+13
+00:00:53.540 --> 00:00:55.140
+ou fazer alguma operação no banco,
+
+14
+00:00:55.660 --> 00:00:58.460
+ele vai validar ali aquela regra de segurança
+
+15
+00:00:58.460 --> 00:01:01.140
+e só vai deixar eu acessar ou operar
+
+16
+00:01:01.140 --> 00:01:03.100
+aquilo que realmente está permitido para mim.
+
+17
+00:01:03.100 --> 00:01:06.300
+Então, é uma garantia mais
+
+18
+00:01:06.300 --> 00:01:12.000
+granular baseado em políticas ela atua com uma barreira de segurança a nível de banco de dados
+
+19
+00:01:12.000 --> 00:01:18.360
+além dos próprios usuários e suas permissões tá e também vai trazer uma independência da loja de
+
+20
+00:01:18.360 --> 00:01:23.640
+aplicação até o momento nós estamos falando que toda a consulta ao banco de dados ou toda a
+
+21
+00:01:23.640 --> 00:01:26.700
+operação todo esteito mas deveria conter o tenant ID para garantir.
+
+22
+00:01:27.060 --> 00:01:28.280
+Agora a gente vai falar de
+
+23
+00:01:28.280 --> 00:01:30.600
+colocar uma camada de segurança também
+
+24
+00:01:30.600 --> 00:01:32.040
+no banco de dados, tá bom?
+
+25
+00:01:33.180 --> 00:01:34.720
+Qual a importância de a gente aplicar
+
+26
+00:01:34.720 --> 00:01:36.500
+o RLS no nosso caso, tá?
+
+27
+00:01:36.900 --> 00:01:38.860
+Ela vai se tornar uma segurança adicional,
+
+28
+00:01:38.860 --> 00:01:40.280
+tal de failsafe, né?
+
+29
+00:01:40.560 --> 00:01:42.600
+Ou seja, se algum motivo, alguma coisa,
+
+30
+00:01:42.740 --> 00:01:46.060
+um erro de implementação na aplicação não garantir
+
+31
+00:01:46.060 --> 00:01:51.460
+que aquele tendente aí esteja sendo usado como filtro ou não esteja sendo passado no momento de
+
+32
+00:01:51.460 --> 00:01:56.260
+inserir atualizar um dado ele vai trabalhar com uma camada adicional para garantir a você caso
+
+33
+00:01:56.260 --> 00:02:01.960
+essa erro na aplicação ocorra tá vai também gerar uma consistência Universal porque ele vai aplicar
+
+34
+00:02:01.960 --> 00:02:07.280
+o isolamento em todas operações onde estão os tá? Que é dentro das tabelas do banco de dados, ok?
+
+35
+00:02:07.540 --> 00:02:11.740
+Vai também ajudar a gente a manter a regulamentação de dados, a LGPD, tá?
+
+36
+00:02:12.000 --> 00:02:13.060
+Ou outras, tá bom?
+
+37
+00:02:13.320 --> 00:02:17.240
+E vai nos ajudar também a prevenir o acesso indevido, ok, gente?
+
+38
+00:02:17.300 --> 00:02:20.840
+Então, por isso, é importante, por isso que a gente trouxe com carinho para vocês
+
+39
+00:02:20.840 --> 00:02:22.820
+essa questão do RLS.
+
+40
+00:02:25.760 --> 00:02:31.820
+Não é tão aplicado em alguns casos que eu já vi algumas empresas preferem deixar somente a regra ali pela aplicação mas eu já vi empresas aplicar
+
+41
+00:02:31.820 --> 00:02:37.340
+isso aqui e tem bastante sucesso Ok aí você vai jogar aí na teu cenário se é importante para você
+
+42
+00:02:37.340 --> 00:02:42.860
+ou não se faz sentido tá bom como é que funciona essas políticas de segurança do banco de dados
+
+43
+00:02:42.860 --> 00:02:46.500
+eu trouxe aqui a gente vai poder fazer criação de política de segurança nas tabelas então como é que funcionam essas políticas de segurança do banco de dados? Eu trouxe aqui. A gente vai poder fazer criação de políticas de segurança nas tabelas.
+
+44
+00:02:46.720 --> 00:02:48.180
+Então, como é que normalmente funciona?
+
+45
+00:02:48.300 --> 00:02:51.300
+Eu tenho um usuário da aplicação que vai estar acessa da aplicação
+
+46
+00:02:51.300 --> 00:02:54.320
+e se identifica e vou ter as regras de acesso à aplicação.
+
+47
+00:02:54.860 --> 00:02:56.440
+E entre a aplicação e o banco de dados,
+
+48
+00:02:56.560 --> 00:02:59.760
+também tem um usuário que dá a aplicação que acessa o banco.
+
+49
+00:03:05.800 --> 00:03:08.040
+Então, agora a gente vai falar das políticas internas aqui dentro, tá? Que são expressões booleanas que avaliam cada linha. Ou seja, essa linha você tem acesso,
+
+50
+00:03:08.100 --> 00:03:09.280
+essa linha não tem acesso, tá bom?
+
+51
+00:03:09.760 --> 00:03:11.940
+E também ela pode depender de um determinado
+
+52
+00:03:11.940 --> 00:03:13.980
+contexto. Quando você aplicar aquela
+
+53
+00:03:13.980 --> 00:03:16.020
+política de segurança, você pode colocar
+
+54
+00:03:16.020 --> 00:03:17.680
+ela por TNTAD, por um papel,
+
+55
+00:03:18.060 --> 00:03:19.700
+aí depende do teu cenário ali, tá bom?
+
+56
+00:03:20.240 --> 00:03:21.840
+E essa
+
+57
+00:03:21.840 --> 00:03:25.140
+política, esse valor acionável, esse contexto,
+
+58
+00:03:28.360 --> 00:03:28.500
+pode ser passado via variável de ambiente da sessão.
+
+59
+00:03:31.680 --> 00:03:32.000
+Então, o usuário que dá a aplicação, que está conectado ao banco ali,
+
+60
+00:03:35.000 --> 00:03:39.180
+você pode acionar ali, olha, eu estou trabalhando com o tenant ID agora, ou o parâmetro tal, ou o clean do JWT, tá bom?
+
+61
+00:03:39.560 --> 00:03:42.060
+Mas utilizado as variáveis de sessão, ok, gente?
+
+62
+00:03:43.160 --> 00:03:44.180
+Isso é muito legal também.
+
+63
+00:03:46.080 --> 00:03:47.660
+Eu trouxe aqui um exemplo baixo para ilustrar, então vamos
+
+64
+00:03:47.660 --> 00:03:50.060
+dar um clean e tentar
+
+65
+00:03:50.060 --> 00:03:51.860
+entender isso aqui, que é aqui um exemplo bem
+
+66
+00:03:51.860 --> 00:03:54.060
+tranquilo, tá bom? Então como é que eu tenho
+
+67
+00:03:54.060 --> 00:03:55.980
+aqui? Eu tenho primeiro uma tabela que
+
+68
+00:03:55.980 --> 00:03:58.000
+eu chamei de projeto, ok? Então eu tenho os
+
+69
+00:03:58.000 --> 00:04:00.140
+dados dela e o tenant é de um bigint
+
+70
+00:04:00.140 --> 00:04:05.700
+e o notlook está aqui está aqui eu não repare o cliente daquela aqueles conceitos bacanas que a
+
+71
+00:04:05.700 --> 00:04:11.440
+gente já viu as passadas tá bom constantes bonitinhas a monique isso também ali a primary
+
+72
+00:04:11.440 --> 00:04:16.500
+que tá vendo e coloquei alguns dados ali ó você olhar eu tenho três linhas um dois três um dois
+
+73
+00:04:16.500 --> 00:04:21.540
+três por tendente é de e o 456 que são outros tem gente então cada um tem seu projeto cada um
+
+74
+00:04:21.540 --> 00:04:25.340
+tem seu status e tem o seu id e projeto tá bom o que que eu fiz
+
+75
+00:04:25.340 --> 00:04:30.740
+aqui a primeira coisa é habilitar o rls na tabela como é que a gente faz isso a gente roda o comando
+
+76
+00:04:30.740 --> 00:04:37.820
+alter table o nome da tabela e enabler o leve security valeu estou habilitando o rls naquela
+
+77
+00:04:37.820 --> 00:04:45.840
+tabela estou setando aquele parâmetro na minha variável da minha conexão ali, que o current tenant ID é o 1, 1, 2, 3
+
+78
+00:04:45.840 --> 00:04:47.880
+e estou criando a policy, né?
+
+79
+00:04:47.940 --> 00:04:50.040
+Lembra que eu comentei que é aquela política
+
+80
+00:04:50.040 --> 00:04:51.940
+para acessar os dados dentro daquela
+
+81
+00:04:51.940 --> 00:04:53.780
+tabela que é o quê? Tenant ID
+
+82
+00:04:53.780 --> 00:04:55.880
+igual ao tenant ID da
+
+83
+00:04:55.880 --> 00:04:57.900
+sessão, olha, tá bom?
+
+84
+00:04:58.040 --> 00:04:59.960
+Então, como é que funciona? Recapitulando,
+
+85
+00:05:00.260 --> 00:05:05.540
+eu habilito o RLS na tabela, eu defino a variável de sessão da aplicação, né?
+
+86
+00:05:05.760 --> 00:05:08.040
+E eu crio a política de isolamento de dados.
+
+87
+00:05:08.120 --> 00:05:10.680
+Tá aqui, ó. Três passos tranquilos de se fazer, tá?
+
+88
+00:05:11.500 --> 00:05:15.240
+E aí, ó, eu fui lá e executei com o meu usuário admin,
+
+89
+00:05:15.520 --> 00:05:16.900
+select asterisco from projects.
+
+90
+00:05:17.140 --> 00:05:20.180
+Eita, deu errado. Poxa, não funcionou.
+
+91
+00:05:20.520 --> 00:05:23.380
+Por quê? Essa é a pegadinha que eu trouxe logo de início.
+
+92
+00:05:26.400 --> 00:05:28.560
+Você fez porque, essa é a pegadinha que eu trouxe logo de início, você fez tudo certo, é porque o usuário root, o usuário owner
+
+93
+00:05:28.560 --> 00:05:30.180
+do banco de dados, ele não
+
+94
+00:05:30.180 --> 00:05:32.600
+tem essa restrição
+
+95
+00:05:32.600 --> 00:05:34.060
+de policy de
+
+96
+00:05:34.060 --> 00:05:36.240
+rowlab security, ele é o usuário que tem acesso
+
+97
+00:05:36.240 --> 00:05:38.080
+completo, então o que eu fiz aqui
+
+98
+00:05:38.080 --> 00:05:40.240
+para você ver, eu criei um novo
+
+99
+00:05:40.240 --> 00:05:42.380
+usuário, test user, no meu banco
+
+100
+00:05:42.380 --> 00:05:44.220
+está vendo, dei acesso
+
+101
+00:05:44.220 --> 00:05:46.100
+a minha tabela de projetos, eu como
+
+102
+00:05:46.100 --> 00:05:47.900
+owner da tabela de projetos, eu dei
+
+103
+00:05:47.900 --> 00:05:49.640
+acesso a esse usuário test user, ou seja,
+
+104
+00:05:50.000 --> 00:05:51.840
+ele só tem acesso a essa tabela
+
+105
+00:05:51.840 --> 00:05:53.980
+no meu banco de dados, olha o menor acesso,
+
+106
+00:05:54.360 --> 00:05:55.820
+tá? Aí eu
+
+107
+00:05:55.820 --> 00:05:57.920
+loguei com esse usuário test user, a partir de agora
+
+108
+00:05:57.920 --> 00:06:00.040
+já estou com o test user, setei
+
+109
+00:06:00.040 --> 00:06:05.820
+novamente que o tenant ID que eu estou trabalhando ali é aquele e rodei um novo comando para trazer todos os projetos.
+
+110
+00:06:05.960 --> 00:06:08.120
+Olha o que ele trouxe. Automaticamente
+
+111
+00:06:08.120 --> 00:06:09.900
+ele trouxe somente
+
+112
+00:06:09.900 --> 00:06:12.000
+os projetos daquele tenant ID.
+
+113
+00:06:12.300 --> 00:06:14.440
+Olha que legal. Não precisei colocar a condição.
+
+114
+00:06:15.320 --> 00:06:16.020
+Ficou o meu
+
+115
+00:06:16.020 --> 00:06:17.100
+select mais clean.
+
+116
+00:06:18.480 --> 00:06:20.320
+Adicionei mesmo a camada de proteção
+
+117
+00:06:20.320 --> 00:06:22.180
+banco de dados. Olha, gente,
+
+118
+00:06:22.300 --> 00:06:26.060
+como isso é legal. Olha o valor que isso traz para segurança
+
+119
+00:06:26.060 --> 00:06:32.360
+da sua aplicação entende então é capturou rapidamente é habilitar na tabela definir
+
+120
+00:06:32.360 --> 00:06:37.160
+a variável de sessão na aplicação qual é o uso o tempo de que eu tô trabalhando e tá aqui a
+
+121
+00:06:37.160 --> 00:06:45.940
+polícia a política criada ali tá vendo então ali eu consigo filtrar somente os dados baseados naquela naquele parâmetro, naquela variável global. Legal, né, gente?
+
+122
+00:06:46.520 --> 00:06:48.320
+Muito bom. Vamos seguir aqui.
+
+123
+00:06:49.120 --> 00:06:50.200
+Dantas, beleza. Pô, muito
+
+124
+00:06:50.200 --> 00:06:52.040
+legal, realmente é um conceito muito
+
+125
+00:06:52.040 --> 00:06:54.220
+bacana, mas quais são os desafios que a gente tem
+
+126
+00:06:54.220 --> 00:06:56.200
+que pensar ali, que vão vir junto, e quais
+
+127
+00:06:56.200 --> 00:06:57.820
+são as boas práticas pra gente
+
+128
+00:06:57.820 --> 00:07:00.300
+trabalhar de uma forma bacana, né?
+
+129
+00:07:00.540 --> 00:07:02.420
+Primeira coisa que você tem que pensar é a performance,
+
+130
+00:07:05.400 --> 00:07:11.160
+agora né primeira coisa que tem que pensar a performance tá sempre otimize as políticas e os índices das suas tabelas tá bom não esqueça dos índices das uniques e coloca aqueles outros
+
+131
+00:07:11.160 --> 00:07:16.200
+conceitos nós já vimos como tem gente aí de na frente tá pense bem isso é aquela questão de você
+
+132
+00:07:16.200 --> 00:07:23.040
+modelar a rolar o machado bem antes de você sair construindo tá bom sempre faça testes exaustivos
+
+133
+00:07:23.040 --> 00:07:26.240
+garanta corretude do isolamento tá tudo certo
+
+134
+00:07:26.240 --> 00:07:32.240
+a tudo isolado na aplicação tá certinho no banco de dados tá certinho tá tudo bem o gerenciamento
+
+135
+00:07:32.240 --> 00:07:38.180
+disso alguma documentação novamente aqui ó documente gente a mole machado e documente
+
+136
+00:07:38.180 --> 00:07:46.840
+deixa isso claro quais são as regras e sempre faça manutenção dessas políticas continuar analisando valide se elas estão ok se não tem no
+
+137
+00:07:46.840 --> 00:07:52.420
+momento ali dá alguns cinco de vida da minha empresa do meu software alguma alguma manutenção
+
+138
+00:07:52.420 --> 00:07:57.880
+precisa ser feita nessas políticas e também isso não substitui a segurança da aplicação tá gente
+
+139
+00:07:57.880 --> 00:08:05.460
+a data eu vou aplicar só rls agora e eu mesmo quer eu meus devs não precisam mais se preocupar. Não, não, não é essa a intenção, tá?
+
+140
+00:08:07.000 --> 00:08:07.660
+Lembra das camadas de segurança?
+
+141
+00:08:09.820 --> 00:08:12.440
+Então, vai ter a camada na aplicação e também vai ter a camada no banco de dados, tá, gente?
+
+142
+00:08:12.940 --> 00:08:14.860
+Numa não substitui a outra, ok?
+
+143
+00:08:16.060 --> 00:08:20.140
+Então, o RLS, ele é uma ferramenta poderosa, tá, gente?
+
+144
+00:08:20.220 --> 00:08:21.460
+Muito robusta.
+
+145
+00:08:21.980 --> 00:08:26.120
+Banco de dados hoje, contemporâneo, vamos dizer assim, eles
+
+146
+00:08:26.120 --> 00:08:27.920
+têm esse tipo de recurso, tá?
+
+147
+00:08:28.140 --> 00:08:30.060
+E garante esse isolamento a nível de
+
+148
+00:08:30.060 --> 00:08:32.140
+banco de dados, tá? E ele também se
+
+149
+00:08:32.140 --> 00:08:34.200
+torna um carinha essencial pra quem quer trabalhar
+
+150
+00:08:34.200 --> 00:08:36.100
+com o chat de esquema, né? Que é aquele
+
+151
+00:08:36.100 --> 00:08:37.940
+esquema único por clientes.
+
+152
+00:08:38.500 --> 00:08:40.140
+Espero que vocês tenham gostado, espero que vocês tenham
+
+153
+00:08:40.140 --> 00:08:46.060
+entendido. Poxa, tenha dado um boom na cabeça de vocês ali, isso é muito importante, tá gente, esse tópico é muito legal
+
+154
+00:08:46.060 --> 00:08:48.080
+na próxima aula vamos falar sobre
+
+155
+00:08:48.080 --> 00:08:49.960
+segurança na camada de aplicação, vamos
+
+156
+00:08:49.960 --> 00:08:52.060
+reforçar alguns conceitos que nós já vimos e vamos falar
+
+157
+00:08:52.060 --> 00:08:53.560
+de outras coisas legais, tá bom?
+
+158
+00:08:54.220 --> 00:08:55.620
+Obrigado e até a próxima aula
+

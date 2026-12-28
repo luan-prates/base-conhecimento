@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:27.640
+Bom pessoal, então nós vamos falar agora sobre como nós podemos facilitar a nossa vida no momento da migração dos dados. E para isso, o primeiro padrão que nós veremos é o padrão sincronização de dados pela aplicação. Bom, a forma mais simples que nós podemos imaginar de realizar a migração dos dados é nós desativarmos a aplicação por um período de tempo e nesse período em que a aplicação está inativa, ou seja, não há escrita ou leitura no banco de dados, nós podemos
+
+2
+00:00:27.840 --> 00:00:44.990
+criar o snapshot desse banco de dados e realizar a importação em um novo banco de dados ou então criar ali uma aplicação batch simples que faz a leitura desses dados e então escreve no novo banco de dados porque às vezes o formato, o esquema dos dados é diferente.
+
+3
+00:00:45.160 --> 00:01:05.660
+Essa é uma opção, porém é claro que nós temos o problema de ter que deixar a aplicação offline por um grande período de tempo. E se nós falamos de uma grande quantidade de dados, o tempo que nós vamos levar para criar esse snapshot, para importar esses dados, ou então para executar essa aplicação batch, vai ser um tempo bem longo.
+
+4
+00:01:05.660 --> 00:01:35.590
+E nós sabemos que esse não é o caso, que nós não vamos conseguir fazer isso na maioria das vezes, né? Então, nós precisamos de tratar esse problema sem deixar a nossa aplicação por um longo período de tempo offline. Então, é isso que nós faremos aqui com esse padrão. E é interessante também considerar o rollback. Se acontecer algum problema durante a migração, nós precisamos de fazer o rollback e ter a nossa aplicação disponível para realizar as operações de leitura escrita ainda no banco de dados antigo, beleza?
+
+5
+00:01:35.590 --> 00:01:59.960
+Bom, esse padrão consiste em três passos. O primeiro desses passos é um bulk import mais um CDC. Então, nós vamos criar um snapshot do banco de dados e vamos importar no novo banco de dados. Porém, nesse caso, a nossa aplicação continua ativa. Então, nós precisamos entender que no momento em que nós criamos aquele snapshot do banco de dados e realizamos a importação, nesse intervalo de tempo,
+
+6
+00:01:59.960 --> 00:02:26.250
+novas informações estão sendo escritas no banco de dados do monolito. E nós não podemos perder essas informações. Então é aí que entra também o CDC. Então nós criamos o snapshot, realizamos a importação, porém nós também utilizamos um conector, podemos utilizar o Debian para isso, que vai começar a ler as informações do ponto em que foi realizado o snapshot e dali em diante até que a gente chegue no próximo passo, tá?
+
+7
+00:02:26.250 --> 00:02:47.310
+E esse próximo passo é o seguinte. Nós vamos subir uma nova versão da nossa aplicação que agora realiza a operação de escrita nos dois bancos de dados. Então é isso que nós queremos dizer com sincronização de dados pela aplicação. A aplicação, ela não vai somente escrever no banco de dados novo, né, o nosso novo microserviço, por exemplo, não.
+
+8
+00:02:47.310 --> 00:03:09.910
+ele vai escrever também no banco de dados antigo. Vai continuar escrevendo no banco de dados antigo, mas vai também começar a escrever no banco de dados novo. Dessa forma, nós garantimos que as informações estão sincronizadas, elas estão nos dois bancos de dados. Nós precisamos nos atentar com o fato de que é preciso sincronizar a desativação do CDC
+
+9
+00:03:09.910 --> 00:03:30.040
+junto com esse deploy dessa nova versão da aplicação, ou então utilizar um sync connector com idempotência, ou um consumidor ali com idempotência, tá? Por quê? Porque, bom, nós temos os dois bancos de dados sincronizados por CDC. No momento que nós subimos a aplicação escrevendo nos dois bancos de dados, observe.
+
+10
+00:03:30.040 --> 00:03:52.280
+A aplicação vai escrever no banco de dados antigo e vai escrever no novo. Porém, tem uma trigger ali que dispara aquela operação de escrita ou de sincronização através de CDC para o novo banco de dados. Então, ele vai tentar escrever a mesma informação duas vezes. Agora, se você tem um conector que ele é idempotente, então nós não vamos ter nenhum problema, tá?
+
+11
+00:03:52.280 --> 00:04:12.580
+vai ser feita a verificação que aquela informação já está no banco de dados, ela já está atualizada e aquele registro é ignorado ou então ele é atualizado, tá? Isso vai acontecer por um breve período de tempo, somente pelo tempo de você subir a aplicação, verificar que ela está de pé, que ela está funcionando, então você pode ir lá e desativar o CDC.
+
+12
+00:04:14.150 --> 00:04:44.140
+Bom, o banco antigo ainda permanece como sendo a fonte da verdade, portanto, ele deve ser utilizado para leitura. Num primeiro momento, nós estamos querendo somente testar a escrita. Nós queremos verificar se o nosso microserviço é capaz de escrever naquele banco de dados novo e se ele está escrevendo corretamente, se as informações estão sendo salvadas corretamente, se nós não temos nenhum problema de capacite, por exemplo, de infraestrutura. Então, é esse o nosso objetivo. Nosso objetivo é verificar se a escrita está correta. Porque se nós tivermos um problema,
+
+13
+00:04:44.140 --> 00:05:12.000
+Beleza, as informações estão lá no banco de dados antigo. Nós não perdemos as informações, nós podemos simplesmente fazer o rollback da aplicação e a aplicação agora volta a acessar unicamente o banco de dados antigo. Nós não perdemos as transações que foram executadas nesse período de tempo, certo? Então, esse é o principal ganho, o principal objetivo de nós trabalharmos com esse padrão, é conseguirmos realizar o rollback sem perder nenhuma transação.
+
+14
+00:05:13.250 --> 00:05:34.060
+Bom, uma vez que nós temos verificado que a escrita está ok, nós temos aqui um passo de validação dos dados, os dados que foram inscritos no novo banco de dados, então nós podemos realizar um novo deploy, com uma nova versão da aplicação, onde a escrita e a leitura agora, ela vai acontecer no banco de dados novo.
+
+15
+00:05:34.480 --> 00:05:59.230
+porque agora nós já sabemos que as informações estão salvas no banco de dados novo, está tudo certo. Nós podemos, às vezes, realizar um teste de leitura naquele banco de dados, se for preciso. E depois nós subimos, então, essa aplicação para produção, que agora acessa única e exclusivamente o banco de dados novo. E nós podemos, logo em seguida, desativar ou remover o esquema antigo, porque nós não precisamos mais dele.
+
+16
+00:05:59.230 --> 00:06:16.510
+Beleza? Bom, esse padrão é interessante porque ele pode ser adotado antes ou depois da separação da aplicação. Então, enquanto eu explicava, eu falei somente do microserviço, acessando esse banco de dados novo. Porém, você pode escolher utilizar esse padrão antes de separar a aplicação.
+
+17
+00:06:16.510 --> 00:06:42.250
+Então você pode, caso você tenha acesso, você possa alterar o seu monolito, você pode ali modificar as operações de escrita no banco de dados, na verdade não modificar, mas incrementar agora, adicionar essas operações de escrita também no banco de dados novo, garantindo que os dois bancos de dados estarão ali sincronizados e depois desativar de fato a escrita e a leitura do banco de dados antigo.
+
+18
+00:06:42.250 --> 00:06:56.840
+mas ainda utilizando o monolito. Então você faz todo o processo desse padrão no próprio monolito, sem precisar trabalhar com uma outra aplicação, com um microserviço. E uma vez que o seu monolito agora acessa dois bancos de dados independentes,
+
+19
+00:06:57.400 --> 00:07:13.790
+fica mais tranquilo de você trabalhar na parte da aplicação. Aí você pode utilizar qualquer um dos padrões que nós mencionamos, que nós citamos na sessão anterior, para fazer ali a separação da lógica da aplicação. Agora você não precisa mais se preocupar com banco de dados, tá?
+
+20
+00:07:14.980 --> 00:07:34.210
+Bom, mas se for adotado depois da separação da aplicação, que é possível também, nós precisamos ter um cuidado, porque esse padrão deve ser aplicado somente após o novo microserviço ser o único a acessar as tabelas a serem migradas, tá? Então, você já precisa que o seu monolito tenha sido refatorado
+
+21
+00:07:34.210 --> 00:07:53.070
+para que agora, quando ele precisar de acessar alguma informação que será migrada, ele acesse através de serviço. O seu monolito, melhor dizendo, ele não pode acessar diretamente o banco de dados antigo, tá? Ele precisa conversar com o seu microserviço. Então, aquele padrão que nós vimos
+
+22
+00:07:53.070 --> 00:08:20.020
+Na aula anterior, a mudança da responsabilidade, a mudança da posse do banco de dados já deve ter sido aplicado em parte. O seu monolito não pode mais acessar o banco de dados para ler ou escrever informações relacionadas às tabelas que serão migradas. Beleza? Então, esse é o único ponto de atenção. É um padrão bem interessante. Ele permite realizar a migração antes da aplicação. O menor...
+
+23
+00:08:20.020 --> 00:08:35.040
+tempo possível offline e ele garante também que se nós precisarmos realizar um rollback, nós verificamos que existe um erro na escrita ali naquele novo banco de dados, nós conseguimos realizar esse rollback sem perder informações, sem perder transações.
+

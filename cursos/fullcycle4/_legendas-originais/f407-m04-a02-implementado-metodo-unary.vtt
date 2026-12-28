@@ -1,0 +1,822 @@
+WEBVTT
+
+1
+00:00:00.160 --> 00:00:05.580
+Para nós iniciarmos a parte prática desse módulo, nós iremos criar primeiro o projeto do lado do servidor,
+
+2
+00:00:06.000 --> 00:00:10.560
+onde nós definiremos o serviço e também criaremos a implementação para esse serviço.
+
+3
+00:00:11.020 --> 00:00:16.080
+Então, utilizando aqui a IDE Rider da JetBrains, eu vou criar uma nova solution do tipo web,
+
+4
+00:00:16.640 --> 00:00:22.100
+eu vou deixar selecionado aqui target framework como sendo .NET 8, a linguagem será C Sharp
+
+5
+00:00:22.100 --> 00:00:25.040
+e eu já vou escolher aqui o template de RPC Service
+
+6
+00:00:25.040 --> 00:00:27.580
+que já cria para nós ali um código de exemplo
+
+7
+00:00:27.580 --> 00:00:29.840
+para que a gente consiga se basear nesse código
+
+8
+00:00:29.840 --> 00:00:32.560
+e implementar os nossos serviços de uma forma mais simples
+
+9
+00:00:32.560 --> 00:00:35.720
+aqui em Solution Name eu vou colocar Stock Market
+
+10
+00:00:35.720 --> 00:00:38.120
+você pode colocar o nome que você preferir
+
+11
+00:00:38.120 --> 00:00:40.840
+aqui eu vou deixar como sendo Stock Market
+
+12
+00:00:40.840 --> 00:00:43.820
+o diretório será Streaming Barra Server
+
+13
+00:00:43.820 --> 00:00:45.560
+e eu vou então criar o projeto.
+
+14
+00:00:45.840 --> 00:00:52.040
+Create, beleza, nós temos aqui agora o nosso projeto criado e nós vamos dar uma olhada no que foi gerado para nós.
+
+15
+00:00:52.420 --> 00:01:00.260
+Primeiro nós temos aqui o nosso arquivo de dependências, o nosso csproj, eu vou abrir esse arquivo e aqui nós temos o seguinte.
+
+16
+00:01:00.820 --> 00:01:05.420
+Primeiro nós temos aqui embaixo um package, a referência a um pacote, e na verdade
+
+17
+00:01:05.420 --> 00:01:10.780
+esse daqui é um meta package, ou seja, ele aponta para outros pacotes, ele é um agregador de pacotes,
+
+18
+00:01:11.220 --> 00:01:17.480
+nós podemos observar isso vindo aqui até Nugget, aqui em packages, onde nós podemos pesquisar os
+
+19
+00:01:17.480 --> 00:01:26.360
+packages e também olhar quais são os packages que estão instalados, ao clicar em gRPC AspNetCetcore nós podemos observar aqui a informação de que esse
+
+20
+00:01:26.360 --> 00:01:33.680
+é um de RPC meta package para o aspenetcore e as dependências nós temos as seguintes nós temos aqui
+
+21
+00:01:33.680 --> 00:01:40.580
+para .NET 8 de RPC aspenetcore server client Factory Google protobuf e de RPC Tools que
+
+22
+00:01:40.580 --> 00:01:46.160
+possibilitam que a gente crie clientes e para gRPC. Então, beleza? Vimos aqui a parte de packages.
+
+23
+00:01:46.800 --> 00:01:50.100
+Nós temos aqui também a referência a um arquivo proto.
+
+24
+00:01:50.560 --> 00:01:53.880
+Então, nós temos protos barra grid ponto proto,
+
+25
+00:01:54.420 --> 00:01:56.040
+que referencia justamente esse arquivo.
+
+26
+00:01:56.240 --> 00:01:59.000
+Então, como exemplo, ele criou aqui um arquivo proto,
+
+27
+00:01:59.100 --> 00:02:00.840
+que possui esse service gridder,
+
+28
+00:02:01.440 --> 00:02:03.500
+que possui o método sayHello,
+
+29
+00:02:03.500 --> 00:02:07.560
+e aqui nós temos as nossas messages então sempre
+
+30
+00:02:07.560 --> 00:02:13.620
+que nós tivermos um arquivo pronto nós precisamos referenciar esse arquivo pronto aqui dentro isso
+
+31
+00:02:13.620 --> 00:02:18.900
+para que no momento de compilar o de apps tools entre em ação de apps tools é um dos pés que diz
+
+32
+00:02:18.900 --> 00:02:28.640
+que nós acabamos de ver ali ele vai ler esses arquivos protobuf, então vai gerar os artefatos necessários para que essa comunicação aconteça.
+
+33
+00:02:28.720 --> 00:02:32.500
+Ele vai gerar ali, por exemplo, as classes que representam as nossas mensagens,
+
+34
+00:02:33.020 --> 00:02:36.940
+vai criar a implementação para fazer a chamada de fato do serviço,
+
+35
+00:02:36.940 --> 00:02:45.380
+e vai criar também uma classe base, e essa classe nós vamos estender para de fato conter a implementação dos nossos serviços.
+
+36
+00:02:45.380 --> 00:02:48.040
+Da seguinte forma, na verdade nós já temos aqui um exemplo.
+
+37
+00:02:48.400 --> 00:02:53.020
+Nós temos aqui o GritterServer que implementa Gritter.GritterBase.
+
+38
+00:02:53.160 --> 00:02:57.680
+Então essa daqui é a classe base que foi gerada pelo JARPCTools
+
+39
+00:02:57.680 --> 00:03:02.340
+após ler o arquivo grid.proto em tempo de compilação.
+
+40
+00:03:02.800 --> 00:03:05.680
+E aqui nós temos uma implementação para o método CHello.
+
+41
+00:03:06.000 --> 00:03:10.500
+Observe que ele está fazendo um override deste método.
+
+42
+00:03:11.080 --> 00:03:18.480
+Então, nós vamos agora implementar o nosso serviço, nós vamos alterar aqui esse arquivo proto para o nosso próprio serviço,
+
+43
+00:03:18.540 --> 00:03:20.760
+e vamos criar uma implementação para esse novo serviço.
+
+44
+00:03:20.760 --> 00:03:24.520
+Mas antes, só para nós finalizarmos, nós temos aqui arquivos de configuração,
+
+45
+00:03:29.980 --> 00:03:30.240
+definindo o nível de log, definindo aqui também, por exemplo, o protocolo que nós iremos utilizar,
+
+46
+00:03:36.200 --> 00:03:36.660
+no nosso caso HTTP2, ele tem aqui alguma sobrecarga para o ambiente de desenvolvimento,
+
+47
+00:03:41.320 --> 00:03:41.760
+e por fim, nós temos o arquivo program, que é de fato o startup do nosso projeto,
+
+48
+00:03:47.440 --> 00:03:53.860
+onde nós criamos aqui um builder para a nossa aplicação web adicionamos o container aqui do de RPC fazemos o vídeo da aplicação e mapeamos o nosso serviço então sempre
+
+49
+00:03:53.860 --> 00:04:00.320
+que nós tivermos uma implementação de serviço nós precisamos adicionar aqui esse serviço e
+
+50
+00:04:00.320 --> 00:04:08.960
+basicamente é isso tá sempre que nós criamosços, nós mapeamos esses serviços aqui e beleza, a nossa aplicação já estará funcionando.
+
+51
+00:04:09.380 --> 00:04:13.120
+Então vamos lá, eu já vou aqui então excluir esse GraderService.
+
+52
+00:04:13.760 --> 00:04:14.600
+Vamos excluí-lo.
+
+53
+00:04:15.140 --> 00:04:18.700
+Deixa eu comentar aqui GraderService para nós não termos esse problema.
+
+54
+00:04:18.700 --> 00:04:24.900
+E nós vamos agora então trabalharmos aqui dentro do reach.proto.
+
+55
+00:04:24.960 --> 00:04:28.460
+Primeiro eu vou renomear para stock market.
+
+56
+00:04:29.780 --> 00:04:31.180
+Stock market, beleza.
+
+57
+00:04:31.940 --> 00:04:34.560
+E aqui dentro nós vamos fazer algumas alterações.
+
+58
+00:04:34.560 --> 00:04:38.080
+Primeiro, começando aqui pelo C Sharp namespace,
+
+59
+00:04:38.440 --> 00:04:40.920
+stock market eu vou colocar .proto,
+
+60
+00:04:41.720 --> 00:04:44.440
+como sendo aqui a nossa namespace do C Sharp.
+
+61
+00:04:44.740 --> 00:04:45.920
+Aqui em package nós teremos
+
+62
+00:04:45.920 --> 00:04:47.560
+stock market,
+
+63
+00:04:48.200 --> 00:04:49.980
+beleza, na verdade eu vou colocar
+
+64
+00:04:49.980 --> 00:04:52.000
+como protos, para dar um médio com o nome
+
+65
+00:04:52.000 --> 00:04:53.240
+aqui do diretório,
+
+66
+00:04:54.080 --> 00:04:56.180
+perfeito, aqui em service agora nós
+
+67
+00:04:56.180 --> 00:04:57.820
+vamos mudar para
+
+68
+00:04:57.820 --> 00:04:59.720
+stock market,
+
+69
+00:05:00.720 --> 00:05:02.540
+stock market,
+
+70
+00:05:02.540 --> 00:05:04.500
+beleza, ou poderíamos colocar
+
+71
+00:05:04.500 --> 00:05:05.660
+aqui stock price, vamos colocar como sendo stock StockMarket, beleza Ou poderíamos colocar aqui StockPrice
+
+72
+00:05:05.660 --> 00:05:08.940
+Vamos colocar como sendo StockPrice
+
+73
+00:05:08.940 --> 00:05:11.040
+E nós vamos criar o nosso primeiro método
+
+74
+00:05:11.040 --> 00:05:13.460
+Que será o método GetStockPrice
+
+75
+00:05:13.460 --> 00:05:18.200
+Que recebe um StockRequest e um StockResponse
+
+76
+00:05:18.200 --> 00:05:19.800
+Será exatamente esse daqui
+
+77
+00:05:19.800 --> 00:05:21.300
+Nós vamos começar da forma mais simples
+
+78
+00:05:21.300 --> 00:05:23.640
+Implementando primeiro o modelo Unary
+
+79
+00:05:23.640 --> 00:05:25.000
+Que nós já vimos ali no módulo anterior Mas nós vamos começar aqui forma mais simples, implementando primeiro o modelo Unary, que nós já vimos
+
+80
+00:05:25.000 --> 00:05:30.820
+ali no módulo anterior, mas nós vamos começar aqui também desse modelo para evoluir ele
+
+81
+00:05:30.820 --> 00:05:39.520
+para utilizar depois Streaming. Vamos definir aqui Stock Request e Stock Response. Perfeito.
+
+82
+00:05:40.000 --> 00:05:45.020
+Nós vamos aqui ter um único parâmetro ou um único campo dentro de StockRequest,
+
+83
+00:05:47.160 --> 00:05:47.620
+que será o símbolo, ou seja, o código da ação.
+
+84
+00:05:52.580 --> 00:05:53.320
+E aqui dentro em StockResponse nós vamos definir, ou nós vamos retornar o símbolo novamente.
+
+85
+00:05:58.680 --> 00:06:00.040
+Vamos definir aqui um DoublePrice, que será o preço da nossa ação, que será o campo de número 2.
+
+86
+00:06:00.540 --> 00:06:06.180
+E nós vamos definir por fim um Int64 que vai representar o nosso timestamp.
+
+87
+00:06:08.900 --> 00:06:09.460
+Timestamp.
+
+88
+00:06:10.080 --> 00:06:11.840
+E esse campo aqui será o campo 3.
+
+89
+00:06:12.200 --> 00:06:16.560
+E beleza, esse daqui é o primeiro método que nós iremos criar no nosso serviço.
+
+90
+00:06:17.100 --> 00:06:20.060
+Vamos salvar esse arquivo, agora eu vou abrir aqui o terminal
+
+91
+00:06:20.060 --> 00:06:25.000
+e eu farei o seguinte, eu vou dar um .NET clean para garantir que nós não tenhamos nada,
+
+92
+00:06:25.380 --> 00:06:27.960
+nenhum vestígio aí do serviço anterior, beleza?
+
+93
+00:06:28.480 --> 00:06:34.400
+Nós vamos dar um .NET build e é nesse momento que o GRPC Tools entra em ação
+
+94
+00:06:34.400 --> 00:06:39.560
+lendo o arquivo Stock Market, mas você provavelmente deve estar pensando que isso não vai funcionar
+
+95
+00:06:39.560 --> 00:06:47.660
+porque nós esquecemos de referenciar aqui o Stock Market.proto dentro do nosso arquivo de dependências e está correto.
+
+96
+00:06:48.040 --> 00:06:52.740
+Mas, na verdade, utilizando aqui essa IDE nós temos essa facilidade aqui.
+
+97
+00:06:52.740 --> 00:07:03.900
+Porque no momento em que nós renomeamos o arquivo grid.proto, automaticamente ele já renomeou aqui para nós na referência.
+
+98
+00:07:04.160 --> 00:07:06.000
+Demorou um pouquinho, não sei por que ele demorou.
+
+99
+00:07:06.100 --> 00:07:09.080
+Provavelmente estava fazendo o restore dos packages,
+
+100
+00:07:09.500 --> 00:07:12.180
+mas nós temos aqui agora o build bem sucedido.
+
+101
+00:07:13.120 --> 00:07:16.180
+Vamos agora voltar aqui dentro de services.
+
+102
+00:07:16.180 --> 00:07:21.000
+E vamos adicionar aqui a classe StockPriceService,
+
+103
+00:07:21.280 --> 00:07:24.640
+onde nós vamos implementar o nosso serviço.
+
+104
+00:07:25.120 --> 00:07:28.560
+Para isso, nós precisamos de estender aqui stock price,
+
+105
+00:07:29.000 --> 00:07:32.740
+stock price ponto stock price base.
+
+106
+00:07:33.200 --> 00:07:37.420
+Observe que ele adicionou esse use, ou seja, ele está referenciando um outro package,
+
+107
+00:07:37.860 --> 00:07:43.220
+que é justamente o nome do package que nós colocamos aqui em csharp namespace no nosso arquivo proto.
+
+108
+00:07:43.220 --> 00:07:46.180
+Então, ele criou todos os artefatos dentro
+
+109
+00:07:46.180 --> 00:07:47.640
+dessa Namespace
+
+110
+00:07:47.640 --> 00:07:49.980
+e esse base aqui contém a implementação
+
+111
+00:07:49.980 --> 00:07:51.480
+default, lembra daquele
+
+112
+00:07:51.480 --> 00:07:53.780
+implemented server que nós utilizamos no Go
+
+113
+00:07:53.780 --> 00:07:55.680
+seria o equivalente aqui para o
+
+114
+00:07:55.680 --> 00:07:57.720
+stock price base, só que nós
+
+115
+00:07:57.720 --> 00:07:59.640
+não queremos manter a implementação default, claro
+
+116
+00:07:59.640 --> 00:08:01.880
+nós queremos utilizar a nossa própria
+
+117
+00:08:01.880 --> 00:08:03.560
+implementação, para isso
+
+118
+00:08:03.560 --> 00:08:06.140
+basta nós darmos um override no nosso método.
+
+119
+00:08:06.260 --> 00:08:08.620
+Então, vamos colocar aqui public override
+
+120
+00:08:08.620 --> 00:08:11.980
+e ele já sugere aqui para nós o método getStockPrice.
+
+121
+00:08:12.420 --> 00:08:13.600
+Então, vamos dar um override.
+
+122
+00:08:14.100 --> 00:08:16.700
+Neste método, nós vamos substituir esse return aqui
+
+123
+00:08:16.700 --> 00:08:18.840
+pela nossa própria implementação.
+
+124
+00:08:19.040 --> 00:08:22.640
+Só que antes, eu vou injetar dentro dessa classe um logger.
+
+125
+00:08:22.640 --> 00:08:27.280
+Então, eu vou colocar aqui logger para esse serviço específico.
+
+126
+00:08:27.360 --> 00:08:28.200
+Vou chamar de logger.
+
+127
+00:08:28.540 --> 00:08:33.780
+Sempre que nós precisarmos logar alguma coisa, nós podemos utilizar este objeto.
+
+128
+00:08:34.200 --> 00:08:37.760
+Agora, nós precisamos primeiro gerar um valor aleatório,
+
+129
+00:08:37.880 --> 00:08:40.120
+que será o preço da ação que nós estamos recebendo,
+
+130
+00:08:40.120 --> 00:08:44.660
+já que nós não estamos consultando em uma base ou em uma API.
+
+131
+00:08:45.320 --> 00:08:49.640
+E isso é bem simples. Nós vamos criar aqui um objeto do tipo random
+
+132
+00:08:49.640 --> 00:08:54.460
+e vamos gerar um valor aleatório entre 50 e 300.
+
+133
+00:08:54.980 --> 00:08:58.280
+Nós vamos arredondar para manter aqui com duas casas decimais
+
+134
+00:08:58.280 --> 00:09:03.200
+e é esse preço que nós vamos retornar para essa ação específica.
+
+135
+00:09:03.320 --> 00:09:06.020
+Agora nós vamos fazer a instanciação da nossa resposta.
+
+136
+00:09:06.600 --> 00:09:09.980
+Vai ser aqui o new stock response,
+
+137
+00:09:10.760 --> 00:09:13.900
+onde nós vamos primeiro colocar o nosso symbol,
+
+138
+00:09:14.020 --> 00:09:15.880
+que vai ser request.symbol.
+
+139
+00:09:16.380 --> 00:09:19.680
+Nós vamos colocar aqui o price que nós acabamos de gerar, price.
+
+140
+00:09:19.680 --> 00:09:24.080
+E nós vamos também definir o nosso timestamp da seguinte forma.
+
+141
+00:09:24.060 --> 00:09:24.580
+e nós vamos também definir o nosso timestamp da seguinte forma.
+
+142
+00:09:34.620 --> 00:09:34.660
+Vamos utilizar aqui dateTimeOffset.utcNow.toUnixTimeSeconds.
+
+143
+00:09:36.560 --> 00:09:37.380
+Vamos colocar aqui como sendo seconds.
+
+144
+00:09:37.640 --> 00:09:37.840
+Ok?
+
+145
+00:09:42.460 --> 00:09:45.460
+E por fim, nós vamos retornar aqui um task from result, já que nós estamos no método assíncrono e
+
+146
+00:09:45.460 --> 00:09:47.580
+response. Nós não temos nenhuma
+
+147
+00:09:47.580 --> 00:09:49.960
+ação aqui que seja de fato
+
+148
+00:09:49.960 --> 00:09:52.320
+assíncrona, mas nós precisamos retornar
+
+149
+00:09:52.320 --> 00:09:53.420
+um task.
+
+150
+00:09:54.000 --> 00:09:55.940
+Ok? Nós já temos aqui a implementação do nosso
+
+151
+00:09:55.940 --> 00:09:57.880
+GetStockPrice. Agora só para nós
+
+152
+00:09:57.880 --> 00:09:59.740
+termos aqui um rastreio, vamos colocar um log.
+
+153
+00:10:00.180 --> 00:10:01.920
+Vamos logar aqui o seguinte, log
+
+154
+00:10:01.920 --> 00:10:04.020
+information e
+
+155
+00:10:04.020 --> 00:10:07.420
+vamos colocar aqui consulta de preço para,
+
+156
+00:10:07.900 --> 00:10:14.680
+vamos definir aqui a ação, vou colocar aqui a ação e aqui eu vou colocar o valor,
+
+157
+00:10:14.680 --> 00:10:20.540
+ou preço, vamos colocar preço aqui e basta nós colocarmos os parâmetros,
+
+158
+00:10:21.360 --> 00:10:28.180
+que serão request symbol e nós vamos colocar aqui o price que nós calculamos.
+
+159
+00:10:29.300 --> 00:10:38.200
+Beleza, temos aqui já o nosso método, nós podemos executar, então vamos rodar aqui o nosso serviço de RPC.
+
+160
+00:10:38.200 --> 00:10:44.000
+É bem simples, nada diferente do que nós já vimos até agora, simplesmente implementamos o nosso método.
+
+161
+00:10:44.000 --> 00:10:44.100
+diferente do que nós já vimos até agora, simplesmente implementamos o nosso método.
+
+162
+00:10:47.160 --> 00:10:54.420
+Agora aqui no Postman nós podemos fazer um teste. Deixa eu dar uma olhada aqui primeiro em qual foi a porta que ele utilizou, a porta 5163.
+
+163
+00:10:54.500 --> 00:10:56.100
+Deixa eu ver se eu consigo copiar daqui.
+
+164
+00:10:57.820 --> 00:10:59.120
+Vou ver aqui se ele copiou.
+
+165
+00:11:00.020 --> 00:11:00.960
+5163, eu acho que não.
+
+166
+00:11:01.080 --> 00:11:03.140
+Então vamos colocar aqui localhost.
+
+167
+00:11:05.820 --> 00:11:06.300
+Localhost 5 Localhost.
+
+168
+00:11:07.740 --> 00:11:08.520
+5.1.
+
+169
+00:11:08.900 --> 00:11:09.540
+6.3.
+
+170
+00:11:10.060 --> 00:11:11.100
+5.1. 2.3.
+
+171
+00:11:12.440 --> 00:11:14.060
+Aqui em service definition nós
+
+172
+00:11:14.060 --> 00:11:16.300
+precisamos importar o nosso
+
+173
+00:11:16.300 --> 00:11:17.260
+arquivo proto.
+
+174
+00:11:18.140 --> 00:11:20.160
+Então, vamos até lá. Deixa eu navegar aqui
+
+175
+00:11:20.160 --> 00:11:20.960
+até source.
+
+176
+00:11:22.160 --> 00:11:24.180
+gRPC, streaming,
+
+177
+00:11:25.100 --> 00:11:25.620
+server,
+
+178
+00:11:26.040 --> 00:11:28.260
+stock market, protos
+
+179
+00:11:28.260 --> 00:11:30.040
+e stock market
+
+180
+00:11:30.040 --> 00:11:32.000
+ponto proto. Beleza?
+
+181
+00:11:33.360 --> 00:11:34.040
+Agora nós vamos
+
+182
+00:11:34.040 --> 00:11:36.280
+até message, vamos primeiro selecionar
+
+183
+00:11:36.280 --> 00:11:38.280
+o nosso método, o método getStockPrice,
+
+184
+00:11:38.880 --> 00:11:39.840
+vamos criar aqui uma
+
+185
+00:11:39.840 --> 00:11:41.800
+mensagem de exemplo, eu vou
+
+186
+00:11:41.800 --> 00:11:44.180
+colocar aqui petri4
+
+187
+00:11:44.180 --> 00:11:48.580
+e nós vamos invocar o nosso método nós temos
+
+188
+00:11:48.580 --> 00:11:57.000
+aqui que está como unavailable unimplemented isso porque nós esquecemos na verdade eu esqueci de
+
+189
+00:11:57.000 --> 00:12:02.320
+fazer aqui a injeção do serviço você observa aqui que tá como ela implementa de porque é
+
+190
+00:12:02.320 --> 00:12:09.260
+implementação default para todos os métodos como nós nós não fizemos aqui o import do nosso serviço, não mapeamos o nosso serviço,
+
+191
+00:12:09.680 --> 00:12:13.700
+é claro que ele utilizou a implementação default na nossa implementação.
+
+192
+00:12:13.800 --> 00:12:19.200
+Então vamos colocar aqui StockPriceService.
+
+193
+00:12:19.760 --> 00:12:26.340
+Beleza, agora sim o nosso serviço está mapeado agora não tem porque dar errado então vamos aqui rodar novamente
+
+194
+00:12:26.340 --> 00:12:27.860
+vamos fazer o invoke
+
+195
+00:12:27.860 --> 00:12:29.820
+e agora sim nós temos aqui o nosso
+
+196
+00:12:29.820 --> 00:12:31.640
+response sem nenhum problema
+
+197
+00:12:31.640 --> 00:12:34.020
+e podemos observar aqui também o log e consulta de preço
+
+198
+00:12:34.020 --> 00:12:35.920
+para Petri4 e o valor
+
+199
+00:12:35.920 --> 00:12:37.480
+que nós geramos
+
+200
+00:12:37.480 --> 00:12:40.020
+até agora nada de novo, porém na próxima aula
+
+201
+00:12:40.020 --> 00:12:41.920
+nós vamos criar um client, nós vamos
+
+202
+00:12:41.920 --> 00:12:43.800
+consumir esse serviço, porém não através do
+
+203
+00:12:43.800 --> 00:12:46.740
+postman, nós vamos criar um client, nós vamos consumir esse serviço, porém não através do Postman, nós vamos criar a nossa própria implementação,
+
+204
+00:12:47.140 --> 00:12:48.660
+agora utilizando o JavaScript.
+
+205
+00:12:49.260 --> 00:12:49.740
+Vejo você lá!
+

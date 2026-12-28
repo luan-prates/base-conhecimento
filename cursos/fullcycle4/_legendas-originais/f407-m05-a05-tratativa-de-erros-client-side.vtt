@@ -1,0 +1,610 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.100
+Pessoal, aqui no nosso client nós já estamos capturando os erros que acontecem.
+
+2
+00:00:04.100 --> 00:00:07.580
+Observe que no método Nário nós passamos uma função de callback,
+
+3
+00:00:07.960 --> 00:00:11.140
+nós estamos lendo a resposta, porém, caso haja um erro,
+
+4
+00:00:11.480 --> 00:00:15.060
+nós teremos as informações do erro dentro desse objeto error
+
+5
+00:00:15.060 --> 00:00:18.000
+que nós recebemos aqui como primeiro parâmetro da função.
+
+6
+00:00:18.400 --> 00:00:20.000
+Nós estamos ignorando aqui nessa função,
+
+7
+00:00:20.420 --> 00:00:23.080
+porém, nós poderíamos conferir se nós temos algum erro,
+
+8
+00:00:23.440 --> 00:00:25.840
+então, fazer a tratativa adequada.
+
+9
+00:00:26.200 --> 00:00:31.500
+A mesma coisa acontece para o método ClientStreaming, onde nós também precisamos dessa função de callback,
+
+10
+00:00:31.820 --> 00:00:35.900
+e aqui sim nós estamos verificando se há um erro, se há um erro nós simplesmente logamos,
+
+11
+00:00:36.260 --> 00:00:38.660
+caso contrário nós logamos a resposta.
+
+12
+00:00:39.500 --> 00:00:44.900
+Para os métodos ServerStreaming e StreamingBidirecional, a abordagem é um pouquinho diferente,
+
+13
+00:00:44.900 --> 00:00:45.000
+porque nós vamos receber várias respostas do nosso server, método server streaming e streaming bidirecional, a abordagem é um pouquinho diferente,
+
+14
+00:00:49.320 --> 00:00:49.740
+porque nós vamos receber várias respostas do nosso server,
+
+15
+00:00:52.220 --> 00:00:52.660
+então nós precisamos, na verdade, ouvir aos eventos.
+
+16
+00:00:56.240 --> 00:00:56.560
+Caso haja um erro, nós recebemos aqui um evento do tipo error,
+
+17
+00:00:58.200 --> 00:00:58.600
+capturamos ele aqui nessa função,
+
+18
+00:01:00.260 --> 00:01:03.080
+então fazemos a tratativa. Nós temos acesso também às informações do erro
+
+19
+00:01:03.080 --> 00:01:05.120
+através do evento de status.
+
+20
+00:01:05.600 --> 00:01:11.660
+A mesma coisa acontece para o método de streaming bidirecional, onde nós temos todos esses eventos.
+
+21
+00:01:12.600 --> 00:01:16.700
+Bom, quando nós trabalhamos com o modelo standard, o modelo padrão de erros,
+
+22
+00:01:17.220 --> 00:01:20.260
+somente essa tratativa aqui já é suficiente para nós.
+
+23
+00:01:20.520 --> 00:01:47.800
+Nós vamos obter todas as informações do erro através desse objeto error aqui ou então do objeto error na função de callback, sem nenhum problema, nós podemos inclusive fazer esse teste, eu vou chamar aqui o método server streaming, o nosso server já está rodando e nós vamos testar aqui o caso em que o nosso deadline ele é insuficiente, então nós temos aqui o deadline como sendo dois segundos. Eu vou somente mover aqui esse request para fora, tá?
+
+24
+00:01:47.880 --> 00:01:52.060
+Porque havia feito esse errado. Esse request deveria estar fora do método
+
+25
+00:01:52.060 --> 00:01:55.420
+unário porque nós utilizamos ele em outros métodos.
+
+26
+00:01:55.780 --> 00:02:00.060
+Vou salvar aqui a aplicação e vou chamar agora o nosso client.
+
+27
+00:02:01.040 --> 00:02:03.640
+E beleza, nós já temos aqui o nosso erro. Observe que
+
+28
+00:02:03.640 --> 00:02:06.080
+a nossa chamada foi finalizada com status 1.
+
+29
+00:02:06.920 --> 00:02:10.800
+Esse daqui é o evento do tipo status, onde nós temos aqui o código 1.
+
+30
+00:02:11.620 --> 00:02:16.460
+E os detalhes, que são a mensagem, ou que é a mensagem que nós enviamos, é tempo limite insuficiente.
+
+31
+00:02:17.060 --> 00:02:24.700
+Então, tudo que o server nos retornou de erro, nós visualizamos, porque é só o status e uma mensagem de erro.
+
+32
+00:02:24.840 --> 00:02:26.400
+Perfeito, não temos nenhum problema,
+
+33
+00:02:26.540 --> 00:02:34.860
+nós temos as informações do erro também no método, no evento de error, mas aqui nós recebemos também um stack trace
+
+34
+00:02:34.860 --> 00:02:42.200
+e algumas informações adicionais. Agora, quando nós temos uma mensagem do tipo richer error model,
+
+35
+00:02:42.620 --> 00:02:47.240
+que é por exemplo a mensagem que nós enviamos quando o nosso request está mal formatado,
+
+36
+00:02:47.800 --> 00:02:55.720
+nós não vamos conseguir obter os detalhes adicionais somente utilizando esses objetos aqui, somente utilizando esse objeto error.
+
+37
+00:02:55.720 --> 00:03:01.180
+Na verdade nós conseguimos, mas nós precisamos fazer um parse um pouco diferente para esse erro.
+
+38
+00:03:01.360 --> 00:03:05.680
+Vamos visualizar, então vamos aqui primeiro chamar um outro método,
+
+39
+00:03:05.680 --> 00:03:12.120
+nós vamos chamar aqui o método clientStreaming. Esse método aqui é aquele método que faz a leitura
+
+40
+00:03:12.120 --> 00:03:19.680
+do arquivo stockPrices. Então nós vamos colocar aqui um preço inválido, eu vou colocar "-100",
+
+41
+00:03:19.680 --> 00:03:26.420
+é inválido, nesse caso nós precisamos receber o erro do server, e eu agora vou executar aqui o nosso client.
+
+42
+00:03:26.960 --> 00:03:32.600
+Beleza, temos aqui o erro de request inválido, o código 3, porém em nenhum lugar nós temos
+
+43
+00:03:32.600 --> 00:03:37.600
+aquelas informações adicionais mostrando qual foi o campo que está inválido, nós
+
+44
+00:03:37.600 --> 00:03:38.500
+não temos essa informação.
+
+45
+00:03:39.400 --> 00:03:44.280
+Na verdade o que nós temos aqui de diferente é esse header, nós temos mais informação
+
+46
+00:03:44.280 --> 00:03:46.640
+de metadeira, nós temos esse gRPC
+
+47
+00:03:46.640 --> 00:03:53.100
+status details bin e é aqui que nós temos as informações adicionais, porém essa informação
+
+48
+00:03:53.100 --> 00:04:00.200
+aqui ela foi serializada, nós precisamos de uma forma de fazer o parse, de deserializar essa
+
+49
+00:04:00.200 --> 00:04:06.060
+informação. O postman ele já faz isso de forma automática. Então observe que nas chamadas que nós fizemos
+
+50
+00:04:06.060 --> 00:04:07.720
+aqui no Postman, nós recebemos
+
+51
+00:04:07.720 --> 00:04:09.980
+request inválido e nós recebemos aqui
+
+52
+00:04:09.980 --> 00:04:12.140
+os detalhes do erro. Mas você pode
+
+53
+00:04:12.140 --> 00:04:13.960
+observar também que nós temos aqui a aba
+
+54
+00:04:13.960 --> 00:04:16.020
+trailers, que seriam os nossos headers
+
+55
+00:04:16.020 --> 00:04:17.860
+e nós temos aqui o gRPC
+
+56
+00:04:17.860 --> 00:04:20.160
+status details bin, que eu acabei de mostrar pra vocês
+
+57
+00:04:20.160 --> 00:04:21.800
+lá do lado do client com
+
+58
+00:04:21.800 --> 00:04:25.840
+uma determinada informação que pra nós aqui não faz nenhum sentido, né? Ela está
+
+59
+00:04:25.840 --> 00:04:27.660
+aqui encodada, então nós precisamos
+
+60
+00:04:27.660 --> 00:04:29.940
+de ler essa informação. E pra isso
+
+61
+00:04:29.940 --> 00:04:31.860
+nós precisamos de um package
+
+62
+00:04:31.860 --> 00:04:34.000
+que implementa
+
+63
+00:04:34.900 --> 00:04:35.760
+o
+
+64
+00:04:35.760 --> 00:04:37.860
+parse, né? O parser para
+
+65
+00:04:37.860 --> 00:04:39.820
+essa mensagem de erro. Nós temos vários
+
+66
+00:04:39.820 --> 00:04:41.600
+packages, você pode procurar aí.
+
+67
+00:04:42.020 --> 00:04:43.760
+Existem vários packages que permitem você
+
+68
+00:04:43.760 --> 00:04:47.060
+trabalhar com essas informações mais detalhadas de erro,
+
+69
+00:04:47.060 --> 00:04:52.480
+que seguem a especificação que eu mostrei para vocês lá do Google.
+
+70
+00:04:52.920 --> 00:04:55.580
+Então, basta você procurar um package aí e utilizar.
+
+71
+00:04:56.220 --> 00:05:00.700
+Eu encontrei um package que eu achei bem simples de utilizar, que é o gRPCErrorSteros,
+
+72
+00:05:00.780 --> 00:05:03.660
+mas para Node existem outras opções.
+
+73
+00:05:04.000 --> 00:05:09.580
+Então, eu vou instalar esse package. O nome é gRPC-error-status,
+
+74
+00:05:09.740 --> 00:05:13.900
+perfeito, tem o package aqui instalado, agora nós precisamos fazer esse import aqui.
+
+75
+00:05:14.460 --> 00:05:21.120
+Deixa eu colocar ele aqui para vocês verem, gRPC-status é igual a require gRPC-error-status.
+
+76
+00:05:21.480 --> 00:05:26.240
+Agora sim, com esse objeto aqui nós conseguimos fazer o parse do nosso erro.
+
+77
+00:05:26.600 --> 00:05:30.760
+Então, para nós entendermos como isso funciona, eu vou criar um novo método,
+
+78
+00:05:31.420 --> 00:05:32.820
+que eu vou chamar de handleError.
+
+79
+00:05:33.440 --> 00:05:37.740
+Então, nós teremos aqui uma nova função, handleError.
+
+80
+00:05:38.400 --> 00:05:40.600
+Aqui nós receberemos o objeto de erro,
+
+81
+00:05:40.600 --> 00:05:47.740
+eu vou chamar aqui de err, para para seguir o padrão as conversões e agora nós podemos
+
+82
+00:05:47.740 --> 00:05:56.020
+utilizar esse rpc status error para nós fazemos o par se então vou ter aqui é amor e peus vou chamar
+
+83
+00:05:56.020 --> 00:06:06.120
+o nosso gpc status. Parse passar aqui o nosso objeto e é isso agora nós teremos os detalhes do erro eu vou fazer o log
+
+84
+00:06:06.120 --> 00:06:17.160
+aqui console.log vou passar aqui o reach error e vou então logar o nosso objeto error details
+
+85
+00:06:17.160 --> 00:06:32.600
+que nós acabamos de fazer o parse e agora eu vou chamar aqui handleError para todos para todos os nossos cenários, então se error, handleError, aí eu posso simplesmente retornar aqui, nem preciso desse else.
+
+86
+00:06:32.600 --> 00:06:42.140
+Eu vou fazer a mesma coisa aqui para o nosso método serverStreaming, então vamos colocar aqui dentro handleError, perfeito,
+
+87
+00:06:42.120 --> 00:06:42.800
+dentro, handleError, perfeito.
+
+88
+00:06:44.200 --> 00:06:45.740
+Aqui dentro de clientStreaming exatamente a mesma coisa.
+
+89
+00:06:46.300 --> 00:06:48.100
+E aqui em bidirectionalStreaming
+
+90
+00:06:48.840 --> 00:06:50.100
+exatamente a mesma coisa.
+
+91
+00:06:51.800 --> 00:06:52.280
+Perfeito.
+
+92
+00:06:52.340 --> 00:06:54.120
+Agora vamos testar, vamos ver o que acontece
+
+93
+00:06:54.120 --> 00:06:56.040
+quando nós executarmos aqui novamente o nosso
+
+94
+00:06:56.040 --> 00:06:57.380
+client. Salvando aqui,
+
+95
+00:06:57.980 --> 00:06:59.800
+deixa eu só ajustar o tamanho da janela.
+
+96
+00:07:00.360 --> 00:07:02.100
+Vou rodar, opa, coloquei para instalar
+
+97
+00:07:02.100 --> 00:07:04.140
+o package, deixa eu colocar aqui para rodar
+
+98
+00:07:04.140 --> 00:07:05.360
+o client.
+
+99
+00:07:10.100 --> 00:07:10.440
+E agora sim, nós temos aqui mais informações, porém, não está muito legal também, né?
+
+100
+00:07:16.820 --> 00:07:17.460
+Vamos fazer um to object, nós vamos precisar, na verdade, desse carinha aqui, o object.
+
+101
+00:07:21.400 --> 00:07:21.900
+E ele é que vai transformar o nosso erro num objeto que seja mais legível.
+
+102
+00:07:44.300 --> 00:07:45.620
+Agora nós temos aqui, reach error, o código 3, a mensagem request inválido, a mesma coisa que nós recebemos antes e nós temos details list que possui toda a lista de violações que nós enviamos, porém aqui nós não conseguimos visualizar, nós temos essa limitação, mas para ficar mais claro aqui para nós, vamos fazer um stringify e aí sim nós vamos conseguir visualizar todos os detalhes do erro.
+
+103
+00:07:46.860 --> 00:07:47.400
+Vamos rodar novamente.
+
+104
+00:07:51.120 --> 00:07:51.240
+E beleza, temos aqui o código, a mensagem e a lista de erros.
+
+105
+00:07:57.740 --> 00:07:58.200
+Nós temos aqui que o campo price possui um erro e a descrição do erro é o preço da ação deve ser maior do que zero.
+
+106
+00:08:01.300 --> 00:08:01.780
+Então agora sim nós temos já as informações que nós precisamos.
+
+107
+00:08:03.160 --> 00:08:05.100
+Porém nós temos um probleminha tá que é mais relacionado
+
+108
+00:08:05.100 --> 00:08:11.820
+provavelmente ao pack de quando nós retornamos lá do nosso server um standard error nós não vamos
+
+109
+00:08:11.820 --> 00:08:19.260
+ter as informações que nós precisamos tá esse parça aqui ele não ele não pega os erros retornados
+
+110
+00:08:19.260 --> 00:08:27.940
+pelo standard error model nós podemos inclusive fazer um teste agora chamando aqui de novo o nosso server stream, com esse deadline aqui que é insuficiente.
+
+111
+00:08:28.440 --> 00:08:32.740
+Então vamos chamar de novo o server stream, beleza, vamos executar aqui.
+
+112
+00:08:33.720 --> 00:08:46.920
+Nós recebemos aqui o reach error, observe que nós estamos recebendo aqui código zero, sem nenhuma mensagem e sem nenhum DTList. Então nós precisamos de uma validação, nós precisamos verificar se esse erro aqui,
+
+113
+00:08:47.180 --> 00:08:52.680
+ele é um erro do tipo ReachErrorModel ou ele é um erro do tipo StandardErrorModel.
+
+114
+00:08:53.120 --> 00:08:57.280
+E para isso é bem simples, eu já mostrei para vocês que quando nós temos informações adicionais,
+
+115
+00:08:57.360 --> 00:08:58.720
+nós possuímos esse header aqui.
+
+116
+00:08:58.720 --> 00:09:01.880
+Então basta nós verificarmos se nós temos esse header.
+
+117
+00:09:02.120 --> 00:09:04.900
+Caso nós tenhamos, nós precisamos fazer o parse.
+
+118
+00:09:06.240 --> 00:09:14.220
+Então nós vamos simplesmente fazer o seguinte se erro meta data nós precisamos consultar aqui o objeto
+
+119
+00:09:14.220 --> 00:09:25.340
+meta data observe ele aqui meta data ponto internal app nós temos aqui esse campo, internal representation, está abreviado,
+
+120
+00:09:25.740 --> 00:09:31.300
+e aí nós vamos verificar se ele possui essa chave, a chave de RPC status de Tails Beam.
+
+121
+00:09:32.020 --> 00:09:35.680
+Então, caso ele possua essa chave, nós precisamos de fazer esse parse,
+
+122
+00:09:36.080 --> 00:09:39.280
+utilizando o package que nós instalamos, deixa eu formatar aqui,
+
+123
+00:09:39.800 --> 00:09:43.180
+caso contrário, nós teremos simplesmente o standard error,
+
+124
+00:09:43.480 --> 00:09:46.060
+então nós vamos logar aqui simplesmente o nosso objeto
+
+125
+00:09:46.060 --> 00:09:48.140
+porque nós não temos mesmo informações
+
+126
+00:09:48.140 --> 00:09:50.400
+adicionais, agora ao executar
+
+127
+00:09:50.400 --> 00:09:51.800
+aqui novamente o nosso client
+
+128
+00:09:51.800 --> 00:09:53.740
+agora sim nós estamos
+
+129
+00:09:53.740 --> 00:09:56.160
+fazendo o log corretamente
+
+130
+00:09:56.160 --> 00:09:57.300
+caso a gente tenha
+
+131
+00:09:57.300 --> 00:10:00.060
+aquele outro erro, o erro
+
+132
+00:10:00.060 --> 00:10:01.880
+reach, reach error model
+
+133
+00:10:01.880 --> 00:10:04.140
+aí sim nós precisamos
+
+134
+00:10:04.140 --> 00:10:25.760
+fazer o parse e a nossa função handleError já faz essa tratativa, observe que ele mostrou aqui rich error e fez o string file do nosso erro, certo? Então dessa forma nós vimos como funciona também a tratativa de erros do lado do client, é melhor que você sempre utilize um único padrão na sua aplicação do lado do server, então
+
+135
+00:10:25.760 --> 00:10:27.320
+sempre retorne ali
+
+136
+00:10:27.320 --> 00:10:29.840
+se você optar por retornar
+
+137
+00:10:29.840 --> 00:10:32.260
+por utilizar o richer error model
+
+138
+00:10:32.260 --> 00:10:34.000
+sempre utilize esse mesmo
+
+139
+00:10:34.000 --> 00:10:36.000
+padrão, caso contrário utilize
+
+140
+00:10:36.000 --> 00:10:37.960
+somente o standard error model, porém o seu
+
+141
+00:10:37.960 --> 00:10:40.040
+client ele precisa suportar os dois tipos
+
+142
+00:10:40.040 --> 00:10:41.920
+porque como eu mostrei pra vocês
+
+143
+00:10:41.920 --> 00:10:43.880
+o próprio package do
+
+144
+00:10:43.880 --> 00:10:50.760
+gRPC pode fazer algumas tratativas, retornar algumas mensagens de erro antes de enviar para o seu render.
+
+145
+00:10:51.100 --> 00:10:53.440
+Então o seu cliente precisa estar preparado.
+
+146
+00:10:53.800 --> 00:11:02.280
+Se nós enviarmos, por exemplo, um call, se nós fizermos um call para o gRPC com uma mensagem com um formato incorreto,
+
+147
+00:11:02.340 --> 00:11:05.620
+que não segue ali a especificação do arquivo proto,
+
+148
+00:11:05.940 --> 00:11:09.500
+nós teremos um erro antes mesmo do nosso render ser chamado.
+
+149
+00:11:09.980 --> 00:11:14.160
+E esse erro que acontece, ele será sempre no standard error model.
+
+150
+00:11:14.500 --> 00:11:17.880
+Então, o seu cliente precisa estar preparado para esses dois cenários.
+
+151
+00:11:18.380 --> 00:11:23.380
+Beleza? Então, eu espero que você tenha aprendido como manipular os erros que acontecem no gRPC.
+
+152
+00:11:23.760 --> 00:11:26.640
+Espero que você tenha gostado. Vejo você na nossa próxima aula.
+

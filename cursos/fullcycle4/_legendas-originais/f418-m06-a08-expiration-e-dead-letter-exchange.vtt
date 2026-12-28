@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.760
+Nesta aula nós vamos falar sobre expiração de mensagens e já que nós conhecemos agora a Dead Letter Exchange,
+
+2
+00:00:08.460 --> 00:00:14.280
+a expiração tem a ver com essa Dead Letter, que inclusive eu já expliquei lá na aula teórica.
+
+3
+00:00:15.460 --> 00:00:23.460
+Tanto a fila como um todo, quanto a mensagem que é publicada,
+
+4
+00:00:23.460 --> 00:00:28.840
+todos esses dois podem ter um tempo de expiração.
+
+5
+00:00:31.480 --> 00:00:39.080
+Se é configurado para fila, então todas as mensagens publicadas terão aquela expiração.
+
+6
+00:00:39.460 --> 00:00:50.140
+Se você passa somente para mensagem, cada mensagem tem o seu tempo de expiração. Se a mensagem não for consumida naquele tempo determinado,
+
+7
+00:00:50.140 --> 00:00:56.140
+então ela vai ser descartada e isso é muito perigoso.
+
+8
+00:00:57.120 --> 00:01:03.240
+Por isso que nós temos que ter uma configuração assertiva da deadlier,
+
+9
+00:01:04.920 --> 00:01:10.360
+uma configuração assertiva da dead letter, porque se acontecer da mensagem expirar ou pelo tempo da fila ou pelo tempo da própria mensagem,
+
+10
+00:01:11.780 --> 00:01:13.420
+então ela vai cair na dead letter.
+
+11
+00:01:16.080 --> 00:01:21.560
+E é aí que nós temos um recurso do delay, que eu já tinha explicado.
+
+12
+00:01:22.380 --> 00:01:25.080
+Eu posso ter o tempo de expiração aqui na minha fila principal,
+
+13
+00:01:25.320 --> 00:01:29.440
+mas se eu atribuo um tempo de expiração para a minha fila de retentativa
+
+14
+00:01:29.440 --> 00:01:30.920
+ou para a minha fila morta,
+
+15
+00:01:31.000 --> 00:01:35.420
+aqui a gente já entendeu que tanto faz o conceito.
+
+16
+00:01:35.420 --> 00:01:38.720
+O ponto é, se está caindo aqui na nossa fila dead letter
+
+17
+00:01:38.720 --> 00:01:41.700
+e tem um tempo de expiração,
+
+18
+00:01:42.460 --> 00:01:45.940
+então eu posso dar esse delay, esse atraso,
+
+19
+00:01:45.940 --> 00:01:52.580
+para que ela volte para a minha fila principal.
+
+20
+00:01:56.120 --> 00:02:01.740
+Ou que ela até vá para outra fila.
+
+21
+00:02:01.900 --> 00:02:05.620
+Às vezes eu tenho arquitetura aqui que não é para voltar para a fila principal, ela vai para outra fila. Às vezes eu tenho arquitetura aqui que não é para voltar para a fila principal,
+
+22
+00:02:05.820 --> 00:02:06.800
+ela vai para outra fila.
+
+23
+00:02:07.900 --> 00:02:12.300
+Então, se eu combinar o expiration com a configuração de dead letter,
+
+24
+00:02:12.720 --> 00:02:16.920
+nós conseguimos fazer esse ciclo aqui de reprocessamento.
+
+25
+00:02:19.660 --> 00:02:25.080
+Então, nós vamos ter que mexer na deadlier queuing,
+
+26
+00:02:25.900 --> 00:02:29.900
+porque vai ser necessário fazer uma nova configuração.
+
+27
+00:02:30.520 --> 00:02:35.020
+Então eu vou chegar aqui na fila, vou excluí-la,
+
+28
+00:02:35.660 --> 00:02:37.260
+como nós já tínhamos criado.
+
+29
+00:02:37.980 --> 00:02:39.960
+Eu só tenho que tomar o devido cuidado de parar,
+
+30
+00:02:39.960 --> 00:02:44.360
+o meu consumidor está parado aqui, porque senão ele ia ficar fazendo o reset.
+
+31
+00:02:44.360 --> 00:02:45.880
+O meu consumidor está parado aqui, porque senão ele ia ficar fazendo o reset.
+
+32
+00:02:49.080 --> 00:02:51.160
+Então, aqui na configuração da fila,
+
+33
+00:02:52.640 --> 00:03:01.700
+aqui, exatamente aqui, nós temos o message.ttl, que é o time to leave.
+
+34
+00:03:02.280 --> 00:03:04.580
+Eu passo aqui em milissegundos.
+
+35
+00:03:04.660 --> 00:03:06.060
+Vamos passar aqui 5 mil milissegundos. Vamos passar aqui 5 mil
+
+36
+00:03:06.060 --> 00:03:08.680
+milissegundos, que dá 5 segundos.
+
+37
+00:03:11.180 --> 00:03:12.220
+Mas aí,
+
+38
+00:03:12.340 --> 00:03:14.240
+eu posso passar aqui
+
+39
+00:03:14.240 --> 00:03:16.680
+na própria DLX,
+
+40
+00:03:16.900 --> 00:03:17.860
+ou a fila de retry.
+
+41
+00:03:20.060 --> 00:03:22.420
+Vamos, na verdade, chamar ela agora de retry
+
+42
+00:03:22.420 --> 00:03:24.420
+que eu acho que vai ficar...
+
+43
+00:03:25.300 --> 00:03:28.240
+Nós estamos aqui vamos colocar assim,
+
+44
+00:03:28.320 --> 00:03:30.840
+consertando o nosso exemplo, montando o nosso exemplo.
+
+45
+00:03:33.280 --> 00:03:38.160
+E aí, quando a mensagem expirar nesse tempo que está colocado aqui,
+
+46
+00:03:39.040 --> 00:03:44.440
+então, a minha deadlier exchange será a amq direct
+
+47
+00:03:44.440 --> 00:03:47.800
+para ela poder fazer esse ciclo novamente.
+
+48
+00:03:50.260 --> 00:03:52.900
+Essa é a mudança. Então,
+
+49
+00:03:52.900 --> 00:03:55.260
+vamos fazer
+
+50
+00:03:55.260 --> 00:03:58.560
+aqui a execução
+
+51
+00:03:58.560 --> 00:04:02.180
+e a DLX Queue, na verdade, como eu mudei o nome dela,
+
+52
+00:04:02.180 --> 00:04:03.440
+precisa...
+
+53
+00:04:03.440 --> 00:04:29.340
+deixa eu mudar o nome aqui também... pronto. Então agora está ok. Vamos dar uma olhada primeiro na fila, agora chamo fila de retry, então ela vai ter a configuração do xMessageTTL, que no caso a biblioteca do Node cria a configuração
+
+54
+00:04:29.340 --> 00:04:31.580
+ali mais facilmente.
+
+55
+00:04:31.580 --> 00:04:35.000
+Então mais uma configuração aqui para a fila.
+
+56
+00:04:35.000 --> 00:04:38.960
+Ela acaba aparecendo também aqui, tem o TTL, que na hora que você vai criar uma nova
+
+57
+00:04:38.960 --> 00:04:46.260
+fila tem essa opção do Expiration aqui.
+
+58
+00:04:48.860 --> 00:04:52.540
+O MessageTilt é a mesma coisa.
+
+59
+00:04:53.020 --> 00:04:57.340
+Ok.
+
+60
+00:05:00.180 --> 00:05:04.400
+Quando eu quero publicar a fila, só para a gente poder ver essa opção,
+
+61
+00:05:04.840 --> 00:05:31.640
+eu faço o Publish ou Send to Key query, tem as configurações aqui, no caso eu tenho o expiration também, que eu posso passar um tempo específico para aquela mensagem em si. A fila de retry agora vai fazer uma dead letter para a mqDirect, então ela volta para a fila principal, porque vai usar a mesma routing key.
+
+62
+00:05:31.640 --> 00:05:41.900
+Então nós podemos fazer aqui a publicação em mqDirect com routing key order e aqui eu posso colocar 6.
+
+63
+00:05:41.920 --> 00:05:44.160
+e aqui eu posso colocar 6 só que
+
+64
+00:05:44.160 --> 00:05:46.180
+ela vai ficar
+
+65
+00:05:46.180 --> 00:05:47.580
+fazendo um
+
+66
+00:05:47.580 --> 00:05:49.960
+retorno
+
+67
+00:05:49.960 --> 00:05:51.880
+infinito aqui, mas não tem problema
+
+68
+00:05:51.880 --> 00:05:56.180
+ela já foi aqui pra
+
+69
+00:05:56.180 --> 00:05:57.700
+retry kill
+
+70
+00:05:57.700 --> 00:05:59.760
+o lance aqui tem os 5 segundos
+
+71
+00:05:59.760 --> 00:06:02.580
+de expiração da mensagem
+
+72
+00:06:02.580 --> 00:06:05.920
+acho que vai ser difícil de expiração da mensagem.
+
+73
+00:06:10.060 --> 00:06:10.260
+Acho que vai ser difícil a gente não mudar esse número aqui,
+
+74
+00:06:13.760 --> 00:06:14.480
+porque mesmo 5 segundos, quando ela vai para a fila principal,
+
+75
+00:06:16.360 --> 00:06:16.860
+ela já vai voltar ali logo em seguida.
+
+76
+00:06:18.440 --> 00:06:20.440
+Mas nós podemos ver com os logs.
+
+77
+00:06:24.780 --> 00:06:31.560
+Antes, nós tínhamos os logs em sequência, que é um erro bem comum, agora eles estão demorando na média um pouco mais de 5 segundos.
+
+78
+00:06:34.080 --> 00:06:46.480
+Também porque o meu terminal tem essa configuração aqui diferente do scroll, parece que não está vindo nada, mas está vendo que ele está aumentando?
+
+79
+00:06:48.560 --> 00:06:49.300
+Nós temos aqui esse ciclo.
+
+80
+00:06:51.660 --> 00:06:51.980
+Essa aqui também é uma DLX.
+
+81
+00:06:58.280 --> 00:06:58.440
+Ela está se comportando, não é uma DLX, ela está se comportando como uma DLX.
+
+82
+00:07:03.000 --> 00:07:07.040
+Qualquer exchange pode ter a configuração de dead letter e qualquer fila também pode ter essa configuração de dead letter, e qualquer fila também pode ter essa configuração.
+
+83
+00:07:08.160 --> 00:07:12.700
+Então a expiração causa esse efeito.
+
+84
+00:07:12.700 --> 00:07:17.920
+E aí a gente poderia ter várias filas de retrial,
+
+85
+00:07:18.160 --> 00:07:22.340
+várias dead letters, cada uma com um tempo definido.
+
+86
+00:07:23.180 --> 00:07:27.960
+Porque a gente tem que lembrar que a configuração da fila é imutável.
+
+87
+00:07:27.960 --> 00:07:34.640
+Então, se eu coloquei aqui a minha retry queue com um delay de 5, para esperar a fila,
+
+88
+00:07:34.760 --> 00:07:39.640
+e aí dá esse tempo para ela poder voltar, eu não consigo mudar, a não ser que eu destrua a fila,
+
+89
+00:07:39.700 --> 00:07:42.420
+não tem um tempo dinâmico.
+
+90
+00:07:42.580 --> 00:07:47.760
+Quando a mensagem é descartada para ela vir aqui para a DLX,
+
+91
+00:07:47.760 --> 00:07:53.560
+DLX Exchange, não tem como esse tempo fazer dinâmico. Então, se eu quero fazer
+
+92
+00:07:53.560 --> 00:07:59.440
+progressivo, então vou criar uma fila para cada tempo, então aí ela pode, eu posso
+
+93
+00:07:59.440 --> 00:08:05.380
+usar esse mesmo princípio, em vez dela pular e voltar para a fila principal, ela vai pulando aqui para cada
+
+94
+00:08:05.380 --> 00:08:07.500
+fila.
+
+95
+00:08:09.280 --> 00:08:14.320
+E aí eu posso ter um número de retentativas, a gente não viu essa questão ainda das retentativas,
+
+96
+00:08:14.320 --> 00:08:26.680
+mas aqui nós estamos nesse ciclo infinito, que nós temos que tomar cuidado, a mensagem nunca tem uma solução,
+
+97
+00:08:28.240 --> 00:08:30.540
+que aí é o retry count que nós vamos ver na próxima aula.
+

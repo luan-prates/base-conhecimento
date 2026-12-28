@@ -70,3 +70,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Regra de ouro em integrações entre features](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a02-regra-de-ouro-em-integracoes-entre-features.md) — Desenvolvimento em modo agente, 03:40, 0 menções
 
 Mais 9 aulas: use a busca.
+
+## Full Cycle 4.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

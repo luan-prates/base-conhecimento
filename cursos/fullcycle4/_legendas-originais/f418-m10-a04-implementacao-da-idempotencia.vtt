@@ -1,0 +1,1178 @@
+WEBVTT
+
+1
+00:00:00.680 --> 00:00:06.400
+Nesta aula nós vamos ver a implementação da idpotência com o ReptMQ e também utilizando o Node.js,
+
+2
+00:00:06.540 --> 00:00:10.040
+mas vai servir de uma forma geral para qualquer stack que você esteja utilizando.
+
+3
+00:00:10.820 --> 00:00:15.120
+Nós falamos que é possível implementar essa idpotência no consumidor de várias formas.
+
+4
+00:00:16.060 --> 00:00:20.480
+Pode-se usar bancos de dados, mais de uma ferramenta.
+
+5
+00:00:21.380 --> 00:00:31.100
+Eu vou mostrar justamente com o Postgres e Redis, aquele cenário que nós temos o Redis focado para poder fazer o lock ali,
+
+6
+00:00:31.260 --> 00:00:36.480
+permitindo que somente aquele consumidor faça o processamento daquele message ID.
+
+7
+00:00:36.620 --> 00:00:38.140
+Pode ser que não dê certo, ok.
+
+8
+00:00:38.720 --> 00:00:47.960
+Então depois vai ser liberado e outro consumidor ou até o mesmo daqui a pouco vai poder processar. Mas o banco de dados nós vamos deixar apenas para poder armazenar as mensagens
+
+9
+00:00:47.960 --> 00:00:53.020
+e também para poder fazer a regra de negócio, enfim, qualquer regra de negócio que seja.
+
+10
+00:00:54.300 --> 00:00:58.360
+Esse cenário que é um cenário muito comum em certas empresas,
+
+11
+00:00:58.540 --> 00:01:07.920
+justamente para poder deixar o banco de dados livre e não ter alguns conflitos de ah, eu preciso desse modo transaction read
+
+12
+00:01:07.920 --> 00:01:11.900
+uncommitted ou não quero que o banco de dados sirva
+
+13
+00:01:11.900 --> 00:01:16.120
+para poder ficar fazendo essa trava. Então, se usa
+
+14
+00:01:16.120 --> 00:01:20.040
+essa outra ferramenta, mas em cenários mais simples, nós
+
+15
+00:01:20.040 --> 00:01:23.520
+podemos tranquilamente usar bancos de dados com o que eu vou mostrar aqui.
+
+16
+00:01:23.900 --> 00:01:28.240
+Você pode adaptar o exemplo facilmente somente para o Postgres.
+
+17
+00:01:29.060 --> 00:01:32.360
+Então, eu tenho um Docker Compose novo,
+
+18
+00:01:33.420 --> 00:01:36.100
+eu sempre criei vários ao longo do curso para você
+
+19
+00:01:36.100 --> 00:01:39.460
+deixar mais fácil as execuções e as transformações necessárias.
+
+20
+00:01:40.120 --> 00:01:43.720
+Então, tem a aplicação Node.js, que na verdade a gente nem vai usar, mas deixa o container aí.
+
+21
+00:01:44.320 --> 00:01:48.520
+O RabbitMQ também, básico, que nós já usamos.
+
+22
+00:01:49.180 --> 00:01:55.460
+Uma versão do Postgres SQL, que está expondo aqui a porta 5.4.3.2, que é padrão dele.
+
+23
+00:01:55.460 --> 00:02:03.080
+E aí a senha do usuário padrão Postgres vai ser Postgres e vai ter um banco de dados teste.
+
+24
+00:02:03.460 --> 00:02:27.000
+É por isso que trabalhar com docker é legal. E um Redis usando essa versão que é o pynum 7.2, que está até mais atual, mas tem versões mais atuais que essa, expondo que é a versão 6.3.7.9. fazer aqui na verdade é fazer um "-f", eu vou até cortar tudo que eu tenho para não
+
+25
+00:02:28.300 --> 00:02:35.300
+ter nenhum lixo ou alguma coisa assim, e vou subir com o up-d, o down vai matar todos
+
+26
+00:02:37.320 --> 00:02:44.320
+esses containers. Pronto, então up-d, ele vai subir rapidamente, ótimo. O exemplo
+
+27
+00:02:47.080 --> 00:02:48.320
+Up menos D, ele vai subir rapidamente, ótimo.
+
+28
+00:02:51.700 --> 00:02:51.840
+O exemplo que nós vamos usar está aqui nessa pasta 20,
+
+29
+00:02:55.720 --> 00:02:56.620
+estamos indo para o vigésimo exemplo aqui do curso, boas práticas,
+
+30
+00:02:59.680 --> 00:03:01.380
+e que é o exemplo de depotência com o consumidor.
+
+31
+00:03:09.200 --> 00:03:16.080
+Nós temos aqui quase 200 linhas de código e apesar do nosso exemplo estar aqui com o JavaScript, TypeScript e o Node.js, a ideia serve para qualquer linguagem de programação
+
+32
+00:03:16.080 --> 00:03:21.120
+e tem alguns detalhes aqui de como criar conexão, essas coisas assim que eu não quero focar,
+
+33
+00:03:21.120 --> 00:03:27.060
+porque são detalhes que não são relevantes para o nosso exemplo.
+
+34
+00:03:27.060 --> 00:03:33.760
+Mas só para contextualizar, para mexer com Postgres, no caso do Node estou utilizando
+
+35
+00:03:33.760 --> 00:03:38.760
+a lib pgpromise e para o Redis tem a lib io-redis.
+
+36
+00:03:38.760 --> 00:03:44.560
+Então eu já fiz a instalação dessas duas libs com npm install sem colocar versão nenhuma,
+
+37
+00:03:44.560 --> 00:03:47.440
+pegando a última versão das duas aqui.
+
+38
+00:03:50.480 --> 00:03:59.100
+Bom, então logo aqui no começo do arquivo tem as importações e declaração das conexões.
+
+39
+00:03:59.100 --> 00:04:03.520
+Aí tem alguns erros personalizados que nós vamos ver depois.
+
+40
+00:04:03.520 --> 00:04:04.380
+Aí tem alguns erros personalizados que nós vamos ver depois.
+
+41
+00:04:10.160 --> 00:04:10.700
+E aqui tem a função que vai iniciar a tabela de mensagens.
+
+42
+00:04:14.380 --> 00:04:15.560
+Toda vez que o consumidor levantar, essa tabela será criada.
+
+43
+00:04:18.720 --> 00:04:24.720
+Veja que o ID não é o Message ID. O ID eu deixei para ser o ID nativo do banco de dados, porque acaba sendo melhor.
+
+44
+00:04:25.320 --> 00:04:28.800
+O Message ID é um tipo texto unique.
+
+45
+00:04:29.660 --> 00:04:33.780
+Então, na verdade, dava até para reduzir isso aqui, não precisaria ser necessariamente text.
+
+46
+00:04:34.240 --> 00:04:36.060
+Mas aí pode ser o que for.
+
+47
+00:04:36.500 --> 00:04:42.360
+Então, toda vez que a mensagem for processada, nós vamos gravar um registro dela.
+
+48
+00:04:42.540 --> 00:04:46.800
+Isso aqui é uma boa prática para se trabalhar com mensageria.
+
+49
+00:04:47.700 --> 00:04:51.920
+Ele mostra que o banco de dados foi iniciado com sucesso.
+
+50
+00:04:53.700 --> 00:04:56.160
+Essa função que vai ter a lógica
+
+51
+00:04:56.160 --> 00:04:59.600
+ali da idpotência e aqui a lógica do consumidor.
+
+52
+00:05:00.000 --> 00:05:03.680
+Então, toda vez ele vai iniciar o banco de dados como eu falei,
+
+53
+00:05:03.680 --> 00:05:08.640
+aí tem esse código que a gente viu muito durante o curso, cria conexão, cria o canal,
+
+54
+00:05:09.460 --> 00:05:10.800
+e vai ter a fila teste.
+
+55
+00:05:12.000 --> 00:05:15.160
+Nós vamos fazer todas as nossas publicações.
+
+56
+00:05:16.280 --> 00:05:20.200
+Aqui está o consumo que eu vou mostrar depois.
+
+57
+00:05:20.200 --> 00:05:23.440
+O consumidor está no modo manual EC.
+
+58
+00:05:23.060 --> 00:05:25.480
+o consumidor está no modo manual e aqui embaixo
+
+59
+00:05:25.480 --> 00:05:27.600
+tem um graceful shutdown
+
+60
+00:05:27.600 --> 00:05:28.920
+que é o Node.js
+
+61
+00:05:28.920 --> 00:05:30.580
+toda modificação ele vai
+
+62
+00:05:30.580 --> 00:05:32.680
+recarregando, isso aqui é bom
+
+63
+00:05:32.680 --> 00:05:35.300
+fazer um end na conexão
+
+64
+00:05:35.300 --> 00:05:36.640
+do banco de dados e também
+
+65
+00:05:36.640 --> 00:05:39.160
+com o reduce porque senão nós podemos ter
+
+66
+00:05:39.160 --> 00:05:41.320
+problemas depois, tá? Isso aqui é o código
+
+67
+00:05:41.320 --> 00:05:43.560
+a forma do Node.js
+
+68
+00:05:43.560 --> 00:05:45.400
+ali de fazer esse evento bom aqui com o canal nós a forma do Node.js de fazer esse evento.
+
+69
+00:05:45.940 --> 00:05:52.740
+Bom, aqui com o canal nós vamos consumir essa fila teste, se a mensagem for nu vai ser retornado,
+
+70
+00:05:53.300 --> 00:05:58.220
+e aqui tem uma informação que pode ser relevante e nos ajudar nesse contexto de identificar
+
+71
+00:05:58.220 --> 00:06:02.660
+que a mensagem já foi entregue para o consumidor.
+
+72
+00:06:02.660 --> 00:06:03.500
+foi entregue para o consumidor.
+
+73
+00:06:06.460 --> 00:06:07.560
+Tem o Redelivered que vem aqui em Fields,
+
+74
+00:06:12.160 --> 00:06:14.420
+que ele pode vir True se ela já foi entregue para um consumidor.
+
+75
+00:06:19.180 --> 00:06:23.220
+Então, imaginando que eu tenho aqui consumidor 1, consumidor 2,
+
+76
+00:06:26.080 --> 00:06:32.060
+se o App Team Q entrega para esse consumidor aqui e ele conseguiu registrar lá internamente que a mensagem já foi entregue,
+
+77
+00:06:32.600 --> 00:06:35.660
+se acontecer do consumidor 1 não conseguir processar,
+
+78
+00:06:37.020 --> 00:06:43.280
+ela volta para a fila, então ela pode voltar aqui para o consumidor 2 com esse Redelivered igual a True
+
+79
+00:06:43.280 --> 00:06:48.000
+ou vir para o consumidor 2 com o Redelivered igual a True ou vir para o consumidor 2 como Redelivered igual a True também.
+
+80
+00:06:48.000 --> 00:06:58.000
+Porém, isso pode ser uma cilada, porque se ele vier igual a True, a gente sabe que ela já foi entregue para algum consumidor que está
+
+81
+00:06:58.000 --> 00:07:05.060
+consumindo dessa fila. Então já serve como uma informação que pode ajudar, oppa, esse consumidor aqui já recebeu.
+
+82
+00:07:05.720 --> 00:07:10.100
+Eu não estou usando essa informação aqui nessa nossa idepotência.
+
+83
+00:07:10.380 --> 00:07:17.160
+Mas se ele vier falso, não significa necessariamente que ela nunca foi entregue.
+
+84
+00:07:18.540 --> 00:07:22.660
+Porque pode acontecer que o ReptMQ, por falha de rede,
+
+85
+00:07:23.160 --> 00:07:26.580
+ele não registrou lá que ela chegou no consumidor,
+
+86
+00:07:26.660 --> 00:07:27.860
+mas ela já pode ter chegado.
+
+87
+00:07:28.720 --> 00:07:33.040
+Então, é uma informação que não é 100% confiável, mas que pode ajudar.
+
+88
+00:07:34.020 --> 00:07:37.880
+Considerando igual a True aqui, eu já sei que ela veio de alguma forma,
+
+89
+00:07:38.020 --> 00:07:42.060
+e isso pode te ajudar a montar alguma lógica, não somente para a idepotência,
+
+90
+00:07:42.200 --> 00:07:43.260
+mas para alguma coisa também.
+
+91
+00:07:43.480 --> 00:07:52.300
+Então, isso aqui acaba sendo relevante. Eu vou até executar aqui esse código para
+
+92
+00:07:52.300 --> 00:07:58.600
+poder mostrar a publicação de uma mensagem. Eu tenho aqui a fila de teste que vai ser criada.
+
+93
+00:07:58.600 --> 00:08:08.280
+Aí aqui eu vou passar o messageId, vamos sempre publicar agora com o id, não que seja relevante ali, mas na hora que eu faço aqui a publicação, ele vai mostrar
+
+94
+00:08:08.280 --> 00:08:11.880
+que eu tenho uma nova mensagem.
+
+95
+00:08:12.540 --> 00:08:15.400
+E aqui ele vai até ter feito já o lock dela.
+
+96
+00:08:17.600 --> 00:08:20.080
+Eu comentei aqui o whack, então não vai.
+
+97
+00:08:21.500 --> 00:08:23.720
+Se eu tentar fazer de novo, já entregue.
+
+98
+00:08:24.420 --> 00:08:26.760
+Então o redeliver veio como true, beleza
+
+99
+00:08:26.760 --> 00:08:33.720
+aí aqui eu estou mostrando o ID da mensagem, como que ele é
+
+100
+00:08:33.720 --> 00:08:37.700
+capturado aqui no caso do Node.js, na improprieties
+
+101
+00:08:37.700 --> 00:08:42.000
+message ID no estilo QML case, e aqui vai começar a lógica
+
+102
+00:08:42.000 --> 00:08:48.320
+de fazer esse processamento aqui, nós vamos avaliar se essa mensagem já foi processada,
+
+103
+00:08:48.340 --> 00:08:53.320
+e não importa se ela está sendo duplicada na fila ou se ela está sendo reentregue.
+
+104
+00:08:53.640 --> 00:08:55.300
+Nós vamos fazer toda essa análise aqui.
+
+105
+00:08:55.580 --> 00:09:02.900
+Mas se caso acontecer alguns erros, nós vamos tratá-los no catch.
+
+106
+00:09:03.840 --> 00:09:06.500
+Nós vamos lidar com dois tipos de erros, nós vamos tratá-los no CAT. Nós vamos lidar com dois tipos de erros.
+
+107
+00:09:08.460 --> 00:09:12.940
+Eu vou falar deles daqui a pouco, mas se não entrar nesses dois tipos de erros,
+
+108
+00:09:13.220 --> 00:09:17.240
+são erros reprocessáveis ou não reprocessáveis.
+
+109
+00:09:18.180 --> 00:09:21.620
+Aí tem aquela situação que nós já conversamos no curso,
+
+110
+00:09:21.780 --> 00:09:26.380
+se não é reprocessável, eu poderia mandar para uma fila de auditoria,
+
+111
+00:09:26.460 --> 00:09:33.580
+uma fila de logs, ou se é um erro reprocessável, posso fazer lá o NEC com requiel e falso,
+
+112
+00:09:33.580 --> 00:09:38.680
+se vai para dead layer, enfim, a gente começa o processamento, já entra numa outra história.
+
+113
+00:09:38.980 --> 00:09:44.720
+Mas nós temos aqui dois erros, que são erros personalizados, que eu criei aqui,
+
+114
+00:09:44.740 --> 00:09:45.660
+Nós temos aqui dois erros, que são erros personalizados, que eu criei aqui,
+
+115
+00:09:48.000 --> 00:09:49.020
+que é o erro quando a mensagem já foi processada,
+
+116
+00:09:52.980 --> 00:09:56.460
+o erro quando a mensagem está sendo processada por outro consumidor.
+
+117
+00:10:00.520 --> 00:10:04.760
+Nós temos que lembrar sempre que esses erros vão ser lançados sempre considerando o Message ID.
+
+118
+00:10:04.800 --> 00:10:07.280
+sempre considerando o message ID.
+
+119
+00:10:12.520 --> 00:10:14.160
+Então, se cair aqui da mensagem já foi processada,
+
+120
+00:10:17.140 --> 00:10:19.140
+esse livro pode ser lançado por vários motivos.
+
+121
+00:10:22.000 --> 00:10:23.620
+Pode ser por mensagem duplicada,
+
+122
+00:10:26.360 --> 00:10:26.460
+duplicaram lá na fila, ela já foi processada,
+
+123
+00:10:29.640 --> 00:10:29.820
+chegou aqui e o consumidor vai descartá-la,
+
+124
+00:10:33.080 --> 00:10:35.340
+porque ele vai fazer o channel.ecmessage.
+
+125
+00:10:37.080 --> 00:10:39.780
+Mas pode acontecer da gente fazer o processamento,
+
+126
+00:10:39.900 --> 00:10:41.020
+aqui está toda a lógica,
+
+127
+00:10:41.180 --> 00:10:43.360
+faz todo o negócio que é necessário,
+
+128
+00:10:43.360 --> 00:10:46.560
+e o EC não acontece com sucesso.
+
+129
+00:10:49.340 --> 00:10:52.160
+Nós já conversamos disso lá na parte da teoria.
+
+130
+00:10:54.400 --> 00:10:57.720
+Ou esqueceram de colocar o ECK e comentaram acidentalmente,
+
+131
+00:10:58.160 --> 00:11:00.760
+ou foi fazer o ECK e não foi para o Web Team Queue.
+
+132
+00:11:00.760 --> 00:11:05.380
+Então, a mensagem volta para a fila e vem de novo para um consumidor.
+
+133
+00:11:06.920 --> 00:11:13.360
+Então como eu já fiz todo esse registro, não tem mais risco de eu processar essa mensagem novamente.
+
+134
+00:11:13.540 --> 00:11:14.320
+Então ela vai cair aqui.
+
+135
+00:11:15.340 --> 00:11:22.700
+Então também uma outra situação é a mensagem que está sendo reentregue e que não foi devidamente confirmada.
+
+136
+00:11:23.460 --> 00:11:26.160
+Existe também o cenário da mensagem
+
+137
+00:11:26.160 --> 00:11:29.560
+está sendo processada. Aqui tem a ver com o lock.
+
+138
+00:11:35.640 --> 00:11:37.820
+Esse erro é o primeiro a ser lançado.
+
+139
+00:11:38.460 --> 00:11:39.260
+Se passar,
+
+140
+00:11:41.720 --> 00:11:45.320
+isso aqui é o erro lançado, vamos colocar aqui pelo banco de dados.
+
+141
+00:11:46.060 --> 00:11:47.240
+Depois da consulta.
+
+142
+00:11:47.800 --> 00:11:53.040
+Depois da consulta no banco.
+
+143
+00:11:58.620 --> 00:12:00.540
+Aqui já é o lock com reduce.
+
+144
+00:12:01.540 --> 00:12:09.600
+Pode acontecer que eu tenha dois consumidores pegando mensagens duplicadas,
+
+145
+00:12:10.800 --> 00:12:16.000
+algum deles vai fazer o lock, o outro não vai conseguir.
+
+146
+00:12:17.580 --> 00:12:19.640
+Então vai ser lançado esse erro para um deles.
+
+147
+00:12:22.680 --> 00:12:26.920
+Aqui também eu poderia fazer esse X se eu quisesse
+
+148
+00:12:26.920 --> 00:12:27.500
+mas
+
+149
+00:12:27.500 --> 00:12:30.600
+aqui eu coloquei uma situação
+
+150
+00:12:30.600 --> 00:12:32.640
+rara, só para que a gente lembre
+
+151
+00:12:32.640 --> 00:12:34.500
+mas isso depende
+
+152
+00:12:34.500 --> 00:12:36.420
+da configuração do ReptMQ
+
+153
+00:12:36.420 --> 00:12:38.680
+o ReptMQ não entrega uma mensagem
+
+154
+00:12:38.680 --> 00:12:40.480
+para o mesmo consumidor, a não ser
+
+155
+00:12:40.480 --> 00:12:41.740
+que tenha uma falha rara
+
+156
+00:12:41.740 --> 00:12:44.220
+e uma má configuração do seu cluster
+
+157
+00:12:44.220 --> 00:12:45.440
+que pode fazer isso acontecer então o ReptMQ entrega a mesma a não ser que tenha uma falha rara e uma má configuração do seu cluster,
+
+158
+00:12:47.000 --> 00:12:47.140
+que pode fazer isso acontecer.
+
+159
+00:12:50.640 --> 00:12:52.380
+Então, o Reptime quer entregar a mesma mensagem para dois consumidores diferentes.
+
+160
+00:12:56.460 --> 00:12:58.600
+Então, aqui eu não quero fazer o ECHO justamente para poder cercar algo que é raríssimo, mas só para poder lembrar que é existente.
+
+161
+00:12:59.500 --> 00:13:03.180
+Porque se dois consumidores estiverem com a mesma mensagem, ela não está duplicada,
+
+162
+00:13:08.100 --> 00:13:10.720
+então aqui eu não quero fazer o return para que aquela mensagem não corra o risco de não ser processada, e pode ser algo grave. Então,
+
+163
+00:13:12.020 --> 00:13:15.820
+se lançar esse erro da mensagem já começou a ser
+
+164
+00:13:15.820 --> 00:13:19.760
+processada, em algum momento, mesmo que ela seja
+
+165
+00:13:19.760 --> 00:13:23.940
+uma mensagem duplicada, o outro consumidor
+
+166
+00:13:23.940 --> 00:13:25.720
+lá vai terminar o processamento dele, essa outra mensagem duplicada, o outro consumidor lá vai terminar o processamento dele,
+
+167
+00:13:27.140 --> 00:13:32.860
+essa outra mensagem duplicada, ela vai voltar para o consumidor novamente,
+
+168
+00:13:33.100 --> 00:13:34.500
+e ela vai cair nesse primeiro erro.
+
+169
+00:13:34.920 --> 00:13:39.380
+Vamos agora para o ProcessMessage, que vai receber aqui o MessageId e o conteúdo,
+
+170
+00:13:39.700 --> 00:13:44.100
+para entender a lógica para implementar a CIDA potência.
+
+171
+00:13:44.240 --> 00:13:46.160
+Então, recebeu aqui o message, o conteúdo.
+
+172
+00:13:47.260 --> 00:13:52.240
+A primeira coisa é verificar no banco de dados se a mensagem foi processada, porque sempre a gente registra lá.
+
+173
+00:13:52.620 --> 00:13:57.400
+Então faz um select id da tabela de mensagens, onde o id é igual ao id passado.
+
+174
+00:13:58.420 --> 00:14:05.180
+Se já foi processada, vai lançar aquele erro de mensagem processada, o primeiro erro, como eu tinha falado.
+
+175
+00:14:06.340 --> 00:14:11.080
+Agora, vamos imaginar que eu tenha uma mensagem duplicada
+
+176
+00:14:11.080 --> 00:14:15.040
+e ela vai para dois consumidores diferentes ao mesmo tempo.
+
+177
+00:14:15.760 --> 00:14:17.080
+Eles vão começar a executar.
+
+178
+00:14:17.440 --> 00:14:20.420
+Claro que algum ali vai estar na frente do outro.
+
+179
+00:14:21.780 --> 00:14:28.400
+Então, um já está adiantado, os dois já passaram dessa parte, mas um já fez o lock no Redis.
+
+180
+00:14:29.580 --> 00:14:37.740
+Então o outro, quando ele vai tentar puxar esse lock, a primeira coisa que nós fazemos a princípio é consultar lá no Redis.
+
+181
+00:14:37.860 --> 00:14:43.340
+Então aqui eu tenho um banco chave valor que eu tenho que determinar uma chave para armazenar alguma coisa.
+
+182
+00:14:43.340 --> 00:14:46.080
+Então essa aqui é a nossa chave, message dois pontos
+
+183
+00:14:46.080 --> 00:14:47.880
+message id que poderia ser qualquer coisa,
+
+184
+00:14:47.960 --> 00:14:49.920
+na verdade, desde que tenha o message id.
+
+185
+00:14:50.700 --> 00:14:51.820
+Então, eu consulto aqui,
+
+186
+00:14:51.920 --> 00:14:53.820
+ele vai me devolver os dados, mas aí eu estou
+
+187
+00:14:53.820 --> 00:14:56.060
+usando esse res lock
+
+188
+00:14:56.060 --> 00:14:57.580
+porque fica fácil de entender.
+
+189
+00:14:58.080 --> 00:14:59.400
+Se ele não retornar nada,
+
+190
+00:15:03.140 --> 00:15:04.600
+significa que não tem lock.
+
+191
+00:15:04.780 --> 00:15:05.960
+Agora, se ele retorna,
+
+192
+00:15:07.320 --> 00:15:07.520
+tem,
+
+193
+00:15:08.520 --> 00:15:09.660
+já tem um travamento.
+
+194
+00:15:10.480 --> 00:15:12.520
+Esse, na verdade, esse travamento, ele é lógico,
+
+195
+00:15:12.620 --> 00:15:13.920
+ele não está sendo travado
+
+196
+00:15:13.920 --> 00:15:15.280
+nada no
+
+197
+00:15:15.280 --> 00:15:18.200
+no reduce. Então, se ele é
+
+198
+00:15:18.200 --> 00:15:20.180
+diferente de null, então a mensagem
+
+199
+00:15:20.180 --> 00:15:21.380
+está sendo processada por outro.
+
+200
+00:15:22.200 --> 00:15:23.180
+Lança lá o erro
+
+201
+00:15:23.180 --> 00:15:33.560
+do method by processed error, né. Enfim, se passou, então nós vamos tentar agora fazer o travamento.
+
+202
+00:15:33.560 --> 00:15:41.980
+O travamento, na verdade, é um armazenamento no Redis na key específica, eu coloco qualquer valor, coloquei aqui um processing porque fica fácil de entender.
+
+203
+00:15:41.980 --> 00:15:44.020
+Processing, porque fica fácil de entender.
+
+204
+00:15:46.140 --> 00:15:48.040
+Esse EX é a métrica que está sendo utilizada,
+
+205
+00:15:48.380 --> 00:15:50.360
+qual é o tempo de duração
+
+206
+00:15:50.360 --> 00:15:51.960
+dessa informação lá no Redis,
+
+207
+00:15:51.960 --> 00:15:53.560
+que é em segundos,
+
+208
+00:15:53.760 --> 00:15:54.820
+que são 5 minutos.
+
+209
+00:15:55.540 --> 00:15:56.560
+E o NX
+
+210
+00:15:56.560 --> 00:15:58.780
+é outra
+
+211
+00:15:58.780 --> 00:16:01.380
+métrica para poder falar assim, olha,
+
+212
+00:16:02.260 --> 00:16:03.780
+armazene apenas
+
+213
+00:16:03.780 --> 00:16:05.180
+se não existe.
+
+214
+00:16:07.860 --> 00:16:15.760
+Então, se caso já existir, olha só qual é o resultado que nós temos.
+
+215
+00:16:15.880 --> 00:16:19.840
+Se ele armazenar vai ser ok, se ele não armazenar vai ser nul.
+
+216
+00:16:20.500 --> 00:16:24.820
+Então, se ele não armazenar, significa que alguém já está com lock também,
+
+217
+00:16:24.820 --> 00:16:28.880
+que pode acontecer em um processamento concorrente.
+
+218
+00:16:30.520 --> 00:16:31.340
+Então lançamos o erro.
+
+219
+00:16:32.020 --> 00:16:36.460
+Aí depois é a lógica de negócio com armazenamento da mensagem.
+
+220
+00:16:36.460 --> 00:16:41.200
+Então aqui esse db.tx já usando o modo transação.
+
+221
+00:16:46.720 --> 00:16:52.760
+usando o modo transação, logo de cara já salvo aqui o insert de mensagens e depois faço a minha regra de negócio, seja ela qual for, com HTTP, com mais update e tudo mais.
+
+222
+00:16:53.440 --> 00:16:56.520
+Aí para terminar, eu posso tirar esse bloqueio aqui,
+
+223
+00:16:56.520 --> 00:17:02.520
+que eu já armazenei no banco de dados, se eu não conseguir fazer o EC lá, que está no consumer,
+
+224
+00:17:05.100 --> 00:17:11.180
+conseguir fazer o ECK lá que está no consumer, ela vai voltar aqui em cima e vai lançar aquele erro lá que já foi processado.
+
+225
+00:17:11.180 --> 00:17:15.660
+Aí ele mostra aí os console logs.
+
+226
+00:17:15.660 --> 00:17:27.640
+Aqui se acontecer um erro, também eu vou fazer o desbloqueio, porque se eu não faço esse desbloqueio aqui quando acontece um erro,
+
+227
+00:17:28.760 --> 00:17:33.360
+eu vou ter que esperar uns 5 minutos para poder reprocessar.
+
+228
+00:17:34.800 --> 00:17:43.140
+Pode acontecer do meu consumidor já ter feito o armazenamento no Redis e aconteceu uma falha abrupta
+
+229
+00:17:43.140 --> 00:17:47.000
+que ele não conseguiu nem fazer o catch, foi fechado de forma inesperada.
+
+230
+00:17:48.460 --> 00:17:52.140
+Então, sim, vai demorar os 5 minutos, ou o tempo que você determinar.
+
+231
+00:17:52.560 --> 00:17:57.600
+Então, esse tempo é totalmente determinado por você.
+
+232
+00:17:58.200 --> 00:18:00.280
+Então, nós devemos entender esse processo.
+
+233
+00:18:01.000 --> 00:18:04.680
+Tem os trade-offs a serem lidados.
+
+234
+00:18:04.780 --> 00:18:07.060
+Enfim, depois disso aqui vai ser feito o hack.
+
+235
+00:18:07.060 --> 00:18:11.060
+Então, vamos rodar aqui novamente o nosso consumidor.
+
+236
+00:18:13.400 --> 00:18:17.560
+E eu vou chegar aqui no message ID, a gente tinha usado 1.
+
+237
+00:18:19.140 --> 00:18:21.640
+Vou publicar aqui novamente.
+
+238
+00:18:22.460 --> 00:18:24.740
+Vamos ver o que vai acontecer. Olha só.
+
+239
+00:18:24.740 --> 00:18:25.320
+A mensagem já estava gravada. Vou publicar aqui novamente. Vamos ver o que vai acontecer. Olha só.
+
+240
+00:18:26.060 --> 00:18:27.840
+A mensagem já estava gravada.
+
+241
+00:18:31.020 --> 00:18:32.180
+No Postgres.
+
+242
+00:18:34.900 --> 00:18:36.260
+Vou até fazer aqui.
+
+243
+00:18:36.260 --> 00:18:38.440
+Um exec.
+
+244
+00:18:39.580 --> 00:18:40.260
+Postgres bash.
+
+245
+00:18:41.720 --> 00:18:43.840
+Aí psql-u.
+
+246
+00:18:47.920 --> 00:18:51.000
+Postgres. O banco de dados aqui é teste, e aí nós podemos ver aqui
+
+247
+00:18:51.000 --> 00:18:55.940
+a mensagem que foi armazenada, olha só, tá lá
+
+248
+00:18:55.940 --> 00:18:59.960
+então quando estiver aqui, vai ser
+
+249
+00:18:59.960 --> 00:19:03.880
+bloqueado, tá? Por causa do
+
+250
+00:19:03.880 --> 00:19:11.160
+redis, se você quiser brincar com publicações e ver todo o código ali, você pode fazer aqui um
+
+251
+00:19:11.160 --> 00:19:26.660
+heads CLI e um flush all. Na verdade dá para fazer aqui um keys, para poder pegar todas as... não tem nada, se você quiser limpar tudo é só fazer um flush out agora, vamos fazer aqui
+
+252
+00:19:26.660 --> 00:19:28.520
+a publicação de uma nova mensagem
+
+253
+00:19:28.520 --> 00:19:30.480
+então aqui eu vou colocar
+
+254
+00:19:30.480 --> 00:19:31.260
+2
+
+255
+00:19:31.260 --> 00:19:38.060
+então no reduce
+
+256
+00:19:38.060 --> 00:19:40.320
+na verdade não dá pra
+
+257
+00:19:40.320 --> 00:19:42.240
+ver aqui no reduce
+
+258
+00:19:42.240 --> 00:19:46.500
+porque ele vai fazer o delete aqui.
+
+259
+00:19:49.320 --> 00:19:54.640
+Ele vai fazer esse delete aqui. Vamos fazer aqui um comentário.
+
+260
+00:19:54.640 --> 00:20:05.580
+Então, vou publicar aqui o 3, vou até ver aqui o log dele, processou o 3 vou até ver aqui o log dele processou o 3
+
+261
+00:20:05.580 --> 00:20:07.620
+então o histórico
+
+262
+00:20:07.620 --> 00:20:09.680
+message id 3
+
+263
+00:20:09.680 --> 00:20:12.680
+está processando, ele adquiriu o lock
+
+264
+00:20:12.680 --> 00:20:18.300
+salvou no banco de dados, processou e o lock foi liberado, porém agora
+
+265
+00:20:18.300 --> 00:20:22.300
+nós vamos ter a informação
+
+266
+00:20:22.300 --> 00:20:26.440
+está presente lá, esse keys, a asterisco ele só pega, ele só
+
+267
+00:20:26.440 --> 00:20:28.360
+mostra as keys, tá
+
+268
+00:20:28.360 --> 00:20:30.240
+mas se ela está presente aqui então
+
+269
+00:20:30.240 --> 00:20:32.240
+o ponto é justamente que
+
+270
+00:20:32.240 --> 00:20:34.620
+outros conseguirem chegar
+
+271
+00:20:34.620 --> 00:20:36.200
+ali no modo concorrente, né, porque
+
+272
+00:20:36.200 --> 00:20:38.400
+a primeira trava é a do banco
+
+273
+00:20:38.400 --> 00:20:40.360
+mas se chegarem aqui
+
+274
+00:20:40.360 --> 00:20:42.380
+se consultar alguma
+
+275
+00:20:42.380 --> 00:20:44.320
+coisa vai travar, mas deixa eu voltar
+
+276
+00:20:44.320 --> 00:20:46.060
+essa parte daqui aqui, se consultar alguma coisa vai travar, mas deixa eu voltar essa
+
+277
+00:20:46.060 --> 00:20:46.700
+parte
+
+278
+00:20:46.700 --> 00:20:49.200
+daqui
+
+279
+00:20:49.200 --> 00:20:51.920
+o ponto é mesmo sem o ECHO
+
+280
+00:20:51.920 --> 00:20:54.000
+o ponto é mesmo sem o ECHO
+
+281
+00:20:54.000 --> 00:20:55.520
+que
+
+282
+00:20:55.520 --> 00:20:57.100
+nós estamos fazendo
+
+283
+00:20:57.100 --> 00:21:00.100
+quantas
+
+284
+00:21:00.100 --> 00:21:01.980
+mensagens eu tenho na fila? Zero
+
+285
+00:21:01.980 --> 00:21:04.160
+eu não fiz o ECHO
+
+286
+00:21:04.160 --> 00:21:08.340
+ali, nesse lugar mas acaba sempre caindo aqui.
+
+287
+00:21:09.180 --> 00:21:15.460
+É porque quando ele volta, a mensagem já foi processada, ele vai fazer o ECK.
+
+288
+00:21:18.180 --> 00:21:26.820
+Então veja que o código não é complexo, mas tomando os devidos cuidados, sabendo todos esses fundamentos que nós já fizemos
+
+289
+00:21:26.820 --> 00:21:28.960
+nós conseguimos atingir
+
+290
+00:21:28.960 --> 00:21:30.540
+essa idepotência que é
+
+291
+00:21:30.540 --> 00:21:31.480
+crucial
+
+292
+00:21:31.480 --> 00:21:34.040
+sempre lembre-se disso
+
+293
+00:21:34.040 --> 00:21:37.000
+tenha certeza que a mensagem vai ser entregue
+
+294
+00:21:37.000 --> 00:21:38.560
+pelo menos uma vez
+

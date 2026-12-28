@@ -1,0 +1,842 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:07.000
+Fala pessoal, tudo bem? Seja muito bem-vindo a nossa aula prática aqui, onde a gente vai estar fazendo a instalação do
+
+2
+00:00:07.780 --> 00:00:10.720
+do Kong API Gateway em um cluster Kubernetes.
+
+3
+00:00:11.560 --> 00:00:17.400
+Obviamente eu vou estar optando aqui para fazer a instalação no ambiente local para estar facilitando os nossos testes.
+
+4
+00:00:18.020 --> 00:00:26.600
+Então hoje a gente vai estar configurando ele no ambiente leve e local, a gente vai estar utilizando a ferramenta chamada candy ou seja cuba nits
+
+5
+00:00:26.600 --> 00:00:33.520
+em de docker que basicamente ele vai estar utilizando é containers né que ele gerenciados
+
+6
+00:00:33.520 --> 00:00:38.480
+pelo docker ou pode uma que é o meu caso aqui como eu continuo utilizando ele no ambiente linux
+
+7
+00:00:39.820 --> 00:00:49.200
+o e também vão tá utilizando realmente é uma ferramenta que permite e facilita a nossa instalação e atualização de aplicações dentro do Kubernetes.
+
+8
+00:00:49.200 --> 00:01:09.240
+O Helm funciona como um gerenciador de pacotes dentro do Kubernetes, semelhante ao APT, DNF, por exemplo, o próprio NPM fugiu da mente, que apesar de ser um gerenciador de dependência,
+
+9
+00:01:10.000 --> 00:01:14.120
+mas ele também permite fazer essas instalações.
+
+10
+00:01:14.600 --> 00:01:21.840
+No caso, a gente vai estar aqui usando ele para estar fazendo a instalação do Kong
+
+11
+00:01:21.840 --> 00:01:29.800
+com configurações já pré-definidas de forma mais simples e utiliz, e até mesmo um pouco mais seguras para a gente estar utilizando.
+
+12
+00:01:31.420 --> 00:01:39.640
+Então, primeiro passo aqui, eu vou dar um CD saindo desse diretório,
+
+13
+00:01:39.640 --> 00:01:48.360
+e vamos estar criando um novo, falando que é a aula implementação com o gui no
+
+14
+00:01:48.360 --> 00:01:55.140
+cubanis está entrando nesse diretório
+
+15
+00:01:55.760 --> 00:01:59.860
+o primeiro passo que a gente precisa fazer é criar um cluster através do
+
+16
+00:01:59.860 --> 00:02:07.000
+kind então eu vou estar criando aqui um arquivo chamado kind-config.yaml
+
+17
+00:02:07.000 --> 00:02:13.000
+eu já tenho aqui um arquivo pronto então só vou copiá-lo e colá-lo
+
+18
+00:02:13.000 --> 00:02:19.000
+então basicamente aqui a gente define a versão da API que vai ser utilizada
+
+19
+00:02:19.000 --> 00:02:27.320
+a role do control plane e qual que serão as portas mapeadas
+
+20
+00:02:27.320 --> 00:02:29.680
+no caso aqui eu vou estar expondo
+
+21
+00:02:29.680 --> 00:02:32.260
+na 8088
+
+22
+00:02:32.260 --> 00:02:34.320
+mas poderia ser
+
+23
+00:02:34.320 --> 00:02:36.000
+melhor, vamos continuar na
+
+24
+00:02:37.660 --> 00:02:41.980
+8000
+
+25
+00:02:41.980 --> 00:02:44.300
+era na 8000
+
+26
+00:02:44.300 --> 00:02:46.240
+que a gente estava exportando.
+
+27
+00:02:46.820 --> 00:02:48.560
+Vou estar salvando esse arquivo.
+
+28
+00:02:50.520 --> 00:02:54.460
+E agora a gente precisa estar rodando o comando de criação do cluster.
+
+29
+00:02:54.800 --> 00:02:58.000
+Então, no caso, vai ser o kind create cluster.
+
+30
+00:02:58.000 --> 00:03:03.280
+O nome eu vou definir como cong demo.
+
+31
+00:03:04.740 --> 00:03:10.560
+config kindconfig.emo
+
+32
+00:03:10.560 --> 00:03:14.880
+então ele vai começar a rodar fazer a criação e todo o setup ali do nosso
+
+33
+00:03:14.880 --> 00:03:21.760
+ambiente e vai estar estartando ali o nosso control plane
+
+34
+00:03:27.240 --> 00:03:28.900
+ele está finalizando finalizou
+
+35
+00:03:28.900 --> 00:03:31.680
+a gente pode estar mudando o contexto aqui
+
+36
+00:03:31.680 --> 00:03:33.620
+do cluster que a gente vai estar
+
+37
+00:03:33.620 --> 00:03:35.820
+utilizando, então eu posso fazer um
+
+38
+00:03:35.820 --> 00:03:39.220
+um sudo kubectl
+
+39
+00:03:39.220 --> 00:03:41.600
+cluster
+
+40
+00:03:41.600 --> 00:03:43.760
+info
+
+41
+00:03:43.760 --> 00:03:50.000
+context kind cond demo cluster info context-kind-cong-demo
+
+42
+00:03:50.000 --> 00:03:55.000
+então agora a gente vai estar rodando, então o control plane vai estar rodando nessa porta
+
+43
+00:03:55.000 --> 00:03:59.000
+deixa eu até...
+
+44
+00:03:59.000 --> 00:04:08.900
+aqui a gente consegue estar visualizando o status, então no caso aqui ele vai dar um forbidden,
+
+45
+00:04:09.080 --> 00:04:14.060
+porque é um usuário anônimo, então a gente não tem acesso, mas aqui o nosso serviço já vai estar rodando.
+
+46
+00:04:14.060 --> 00:04:17.780
+Então era só para demonstrar que estava ok o nosso serviço.
+
+47
+00:04:19.020 --> 00:04:24.400
+Dada isso, a gente precisa agora fazer a instalação do Kong via Helm.
+
+48
+00:04:26.860 --> 00:04:45.300
+a gente precisa agora fazer a instalação do Kong via Helm. Então a gente vai executar o comando helm repoed kong rtps aircharts kong hq, onde ele vai estar buscando toda a configuração do com aqui como eu já tinha
+
+49
+00:04:45.300 --> 00:04:47.980
+feito previamente, preparado a aula
+
+50
+00:04:47.980 --> 00:04:49.640
+já vai dar aqui que existe
+
+51
+00:04:49.640 --> 00:04:51.400
+a gente vai fazer um realm
+
+52
+00:04:51.400 --> 00:04:53.600
+update
+
+53
+00:04:53.600 --> 00:04:55.880
+pra estar atualizando ali as configurações
+
+54
+00:04:55.880 --> 00:04:58.020
+então atualizou o nosso
+
+55
+00:04:58.020 --> 00:04:58.700
+chart
+
+56
+00:04:58.700 --> 00:05:01.360
+e agora na sequência
+
+57
+00:05:01.360 --> 00:05:03.680
+a gente vai ter que fazer um comandinho aqui
+
+58
+00:05:03.680 --> 00:05:05.200
+bem grande, que vai ter que fazer um comandinho aqui bem grande
+
+59
+00:05:05.200 --> 00:05:07.520
+que vai ser o realme
+
+60
+00:05:07.520 --> 00:05:08.680
+install
+
+61
+00:05:08.680 --> 00:05:09.760
+cong
+
+62
+00:05:09.760 --> 00:05:13.300
+do repositório cong barra cong
+
+63
+00:05:13.300 --> 00:05:16.840
+namespace
+
+64
+00:05:16.840 --> 00:05:19.180
+vai ser do cong que a gente criou
+
+65
+00:05:19.180 --> 00:05:20.220
+set
+
+66
+00:05:20.220 --> 00:05:24.020
+inverse
+
+67
+00:05:24.020 --> 00:05:28.180
+controller é inverse controller ponto install
+
+68
+00:05:28.180 --> 00:05:29.660
+cids
+
+69
+00:05:29.660 --> 00:05:32.100
+false
+
+70
+00:05:32.100 --> 00:05:36.280
+vou colocar uma barra invertida aqui pra quebrar a linha
+
+71
+00:05:36.280 --> 00:05:38.440
+menos menos set
+
+72
+00:05:38.440 --> 00:05:40.440
+proxy type
+
+73
+00:05:40.440 --> 00:05:42.500
+igual node
+
+74
+00:05:42.500 --> 00:05:43.680
+port
+
+75
+00:05:43.680 --> 00:06:11.040
+menos menos vou colocar cada um em cada linha para ficar mais fácil, igual a 30 mil menos menos 7
+
+76
+00:06:11.040 --> 00:06:26.180
+o time pode corte não repetindo na verdade é a com enabled igual a true
+
+77
+00:06:26.180 --> 00:06:27.720
+se a gente colocar igual a false
+
+78
+00:06:27.720 --> 00:06:30.620
+a gente não vai ter mais acesso ao portal
+
+79
+00:06:30.620 --> 00:06:32.520
+de administração do nosso
+
+80
+00:06:32.520 --> 00:06:34.440
+API gateway
+
+81
+00:06:34.440 --> 00:06:36.880
+então vou dar mais um barra
+
+82
+00:06:36.880 --> 00:06:37.460
+set
+
+83
+00:06:37.460 --> 00:06:39.940
+admin
+
+84
+00:06:39.940 --> 00:06:41.700
+.type
+
+85
+00:06:41.700 --> 00:06:44.740
+igual a node port
+
+86
+00:06:44.740 --> 00:06:47.660
+barra invertida
+
+87
+00:06:47.660 --> 00:06:48.620
+menos 7
+
+88
+00:06:48.620 --> 00:06:50.280
+admin
+
+89
+00:06:50.280 --> 00:06:53.860
+.http
+
+90
+00:06:53.860 --> 00:06:54.620
+enabled
+
+91
+00:06:54.620 --> 00:06:56.120
+goto
+
+92
+00:06:56.120 --> 00:07:00.400
+barra invertida
+
+93
+00:07:00.400 --> 00:07:02.240
+menos 7
+
+94
+00:07:02.240 --> 00:07:06.000
+admin .http e e e
+
+95
+00:07:06.000 --> 00:07:08.000
+e
+
+96
+00:07:08.000 --> 00:07:10.000
+e
+
+97
+00:07:10.000 --> 00:07:12.000
+e
+
+98
+00:07:12.000 --> 00:07:14.000
+e
+
+99
+00:07:14.000 --> 00:07:16.000
+e
+
+100
+00:07:16.000 --> 00:07:18.000
+e
+
+101
+00:07:18.000 --> 00:07:20.000
+e
+
+102
+00:07:20.000 --> 00:07:22.000
+e
+
+103
+00:07:22.000 --> 00:07:24.000
+e
+
+104
+00:07:24.000 --> 00:07:46.000
+e e vamos é o manager.http
+
+105
+00:07:47.320 --> 00:07:48.080
+node
+
+106
+00:07:48.080 --> 00:07:48.740
+port
+
+107
+00:07:48.740 --> 00:07:50.640
+21.01
+
+108
+00:07:50.640 --> 00:07:54.260
+menos menos 7
+
+109
+00:07:54.260 --> 00:07:56.080
+env
+
+110
+00:07:56.080 --> 00:07:57.960
+database
+
+111
+00:07:57.960 --> 00:08:00.140
+como off, então a gente vai estar utilizando
+
+112
+00:08:00.140 --> 00:08:01.340
+de modo dbs
+
+113
+00:08:01.340 --> 00:08:03.160
+7
+
+114
+00:08:03.160 --> 00:08:05.040
+ingress
+
+115
+00:08:05.040 --> 00:08:08.600
+controller.enabled
+
+116
+00:08:08.600 --> 00:08:10.120
+true
+
+117
+00:08:10.120 --> 00:08:17.300
+vamos ver qual é o que ele deu
+
+118
+00:08:17.300 --> 00:08:19.860
+um reconnaissance
+
+119
+00:08:19.860 --> 00:08:21.300
+de option namespace
+
+120
+00:08:22.040 --> 00:08:23.260
+então vamos ver no que a gente
+
+121
+00:08:23.260 --> 00:08:24.080
+errou
+
+122
+00:08:24.080 --> 00:08:26.520
+no nosso comando
+
+123
+00:08:26.520 --> 00:08:29.980
+Ah tá, eu esqueci de
+
+124
+00:08:29.980 --> 00:08:31.160
+Colocar como
+
+125
+00:08:31.160 --> 00:08:34.500
+Helm, o comando install não existe
+
+126
+00:08:34.500 --> 00:08:36.180
+Então é sudo helm install
+
+127
+00:08:36.180 --> 00:08:41.740
+Então a gente aguarda a finalização
+
+128
+00:08:41.740 --> 00:08:44.420
+Ele falou que o nosso
+
+129
+00:08:44.420 --> 00:08:48.000
+Namespace não foi criado.
+
+130
+00:08:48.420 --> 00:08:51.240
+Ah, tá. Eu esqueci de fazer um comandinho.
+
+131
+00:08:51.240 --> 00:08:54.240
+Que é o sub...
+
+132
+00:08:54.840 --> 00:08:56.340
+Sudo? Desculpa.
+
+133
+00:08:56.520 --> 00:09:01.580
+Ctl create namespace comb.
+
+134
+00:09:02.680 --> 00:09:09.480
+Agora sim ele tá criado e a gente pode rod jogar novamente o nosso é um então agora ele criou
+
+135
+00:09:09.480 --> 00:09:16.080
+então ele até daqui um starter guide onde a gente pode estar acompanhando eu vou abrir aqui pra
+
+136
+00:09:16.080 --> 00:09:27.600
+vocês darem uma visualizada então aquele a fala que você pode estar aplicando aqui o standard, o gateway class,
+
+137
+00:09:27.600 --> 00:09:32.680
+a instalação do Kong que a gente fez, a criação do namespace e como que a gente
+
+138
+00:09:32.680 --> 00:09:35.340
+pode estar fazendo o teste de conectividade.
+
+139
+00:09:35.340 --> 00:09:43.940
+Então por hora a gente vai fechar esse cara e vamos estar voltando aqui para o nosso passo
+
+140
+00:09:43.940 --> 00:09:45.640
+a passo é agora que a gente
+
+141
+00:09:45.640 --> 00:09:52.840
+tem já o nem space fez instalação do cong se a gente fazer aqui o o seguinte
+
+142
+00:09:52.840 --> 00:10:30.240
+comando o que o terminal para ficar, então ele está há praticamente um minuto rodando e como que a gente vai estar expondo esse arquivo a nossos backends
+
+143
+00:10:30.240 --> 00:10:34.440
+então deixa eu fechar isso aqui sem querer
+
+144
+00:10:34.440 --> 00:10:45.020
+a gente vai estar colocando aqui
+
+145
+00:10:45.020 --> 00:10:49.120
+httbin.ym
+
+146
+00:10:49.120 --> 00:10:50.560
+que será o nosso back-end
+
+147
+00:10:50.560 --> 00:10:51.480
+da nossa API
+
+148
+00:10:51.480 --> 00:10:54.160
+então também eu já tenho ele aqui
+
+149
+00:10:54.160 --> 00:10:56.720
+preparado para facilitar a nossa vida
+
+150
+00:10:56.720 --> 00:11:02.520
+então aqui ele segue
+
+151
+00:11:02.520 --> 00:11:04.480
+a mesma estrutura quando a gente está falando
+
+152
+00:11:04.480 --> 00:11:07.600
+dos manifestos do Kubernetes.
+
+153
+00:11:07.600 --> 00:11:15.140
+Então ele vai estar expondo na porta 80, protocolo HTTP, a aplicação vai ser HTTP PIN, nosso serviço.
+
+154
+00:11:15.800 --> 00:11:16.800
+E aqui nosso deployment.
+
+155
+00:11:18.140 --> 00:11:25.280
+A gente vai ter aqui o número de réplicas, a nossa app, o template que a gente vai estar utilizando e qual que é a imagem de container
+
+156
+00:11:25.280 --> 00:11:30.000
+então no caso a gente vai estar utilizando essa do KennedyHates
+
+157
+00:11:30.000 --> 00:11:34.000
+vamos dar um save nesse cara
+
+158
+00:11:34.000 --> 00:11:40.000
+agora a gente tem dois arquivos né, o httpbin e o kindconf que a gente aplicou
+
+159
+00:11:40.000 --> 00:11:45.280
+e pra gente estar poder aplicando esse cara a gente vai tá fazendo um sudo
+
+160
+00:11:45.280 --> 00:11:54.700
+cubicetal apply-fhtpin e ele vai falar que o nosso serviço foi criado e foi
+
+161
+00:11:54.700 --> 00:12:03.580
+depoiado então se a gente vir aqui no catpod não mudou nada ainda
+
+162
+00:12:03.580 --> 00:12:10.140
+a gente precisa criar mais um arquivo na verdade o terminal que é o
+
+163
+00:12:10.140 --> 00:12:21.240
+sul do sul durante o ano é o cong ingress e é um que vai ser responsável
+
+164
+00:12:21.240 --> 00:12:25.740
+de fazer toda a configuração de acesso do nosso gateway,
+
+165
+00:12:25.740 --> 00:12:31.660
+no caso ali as nossas regras do próprio Kong.
+
+166
+00:12:32.100 --> 00:12:33.760
+Então eu vou colar esse cara aqui.
+
+167
+00:12:34.680 --> 00:12:38.620
+Então perceba que aqui nas annotations do manifesto a gente tem o strip path,
+
+168
+00:12:39.000 --> 00:12:40.740
+que vai ser btrue,
+
+169
+00:12:42.460 --> 00:12:46.520
+onde a gente vai ter qual que é o inverse class name
+
+170
+00:12:46.520 --> 00:12:48.200
+que a gente precisa definir como cong
+
+171
+00:12:48.200 --> 00:12:50.100
+e quais são as nossas
+
+172
+00:12:50.100 --> 00:12:51.820
+regras, então no caso aqui
+
+173
+00:12:51.820 --> 00:12:53.940
+http, o path, a gente vai ter um path
+
+174
+00:12:53.940 --> 00:12:55.400
+http
+
+175
+00:12:55.400 --> 00:12:57.860
+o serviço vai chamar http
+
+176
+00:12:57.860 --> 00:12:59.820
+que foi o que a gente criou lá no nosso
+
+177
+00:12:59.820 --> 00:13:00.940
+serviço
+
+178
+00:13:00.940 --> 00:13:04.120
+eu vou até inclusive mudar
+
+179
+00:13:04.120 --> 00:13:09.000
+esse path para som mente barra vamos salvar
+
+180
+00:13:11.120 --> 00:13:21.000
+oi e aqui é novamente a gente precisa fazer um clube se querão a play menos f com o que
+
+181
+00:13:21.000 --> 00:13:22.500
+Kong
+
+182
+00:13:24.500 --> 00:13:27.500
+Opa, a gente não salvou
+
+183
+00:13:30.000 --> 00:13:32.000
+Ah, eu nomeei ele errado Então não é King
+
+184
+00:13:32.500 --> 00:13:37.000
+E sim Kong, Ingers e M
+
+185
+00:13:39.000 --> 00:13:46.580
+Então vai ser sudo kubectl menos f opa, apply
+
+186
+00:13:46.580 --> 00:13:48.820
+menos f
+
+187
+00:13:48.820 --> 00:13:50.660
+cong
+
+188
+00:13:50.660 --> 00:13:51.480
+ingress
+
+189
+00:13:51.480 --> 00:13:54.740
+então ele criou a nossa
+
+190
+00:13:54.740 --> 00:13:56.860
+configuração de ingress, acessa a nossa rede
+
+191
+00:13:56.860 --> 00:13:58.540
+aqui do kubernetes
+
+192
+00:13:58.540 --> 00:14:00.820
+e se a gente fazer agora um
+
+193
+00:14:00.820 --> 00:14:02.040
+curl menos
+
+194
+00:14:02.040 --> 00:14:03.600
+i
+
+195
+00:14:03.600 --> 00:14:12.240
+pra gente ter mais informações, fazer http://localhost 2.8088
+
+196
+00:14:12.240 --> 00:14:34.760
+barra json ah ta esqueci que a gente tinha mudado para prism 8000 38 mil e agora sim o nosso como está funcionando via o brindis estão 200 ok
+
+197
+00:14:34.760 --> 00:14:40.060
+a nossa pele se a gente fazer um guete ele também vai
+
+198
+00:14:40.060 --> 00:14:45.980
+estar retornando né guete esse caso aqui aqui não tem body, se a gente fazer novamente aqui via XML,
+
+199
+00:14:46.420 --> 00:14:47.660
+ele vai devolver um XML
+
+200
+00:14:47.660 --> 00:14:50.100
+e está funcionando conforme
+
+201
+00:14:50.100 --> 00:14:51.280
+a gente viu nas outras aulas,
+
+202
+00:14:51.660 --> 00:14:53.680
+com a diferença que você aprendeu
+
+203
+00:14:53.680 --> 00:14:55.860
+como estar configurando
+
+204
+00:14:55.860 --> 00:14:57.620
+ele utilizando
+
+205
+00:14:57.620 --> 00:14:58.800
+Kubernetes.
+
+206
+00:14:59.980 --> 00:15:01.840
+Show de bola? Eu espero que você tenha gostado
+
+207
+00:15:01.840 --> 00:15:03.820
+dessa aula e que você tenha aprendido
+
+208
+00:15:03.820 --> 00:15:09.020
+a fazer a configuração e instalação do Kong utilizando o Kubernetes.
+
+209
+00:15:10.080 --> 00:15:13.480
+E que seja muito proveituoso na sua jornada de aprendizado.
+
+210
+00:15:13.960 --> 00:15:16.360
+Um forte abraço e até a próxima aula.
+

@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:17.430
+Por último, mas não menos importante, nós falaremos sobre os nossos testes automatizados. Observe que na pasta testes nós temos o único projeto de testes, que é o projeto de testes de integração. Nós não temos aqui testes de unidade. Isso significa que os testes de unidade então não fazem sentido, não são importantes.
+
+2
+00:00:17.430 --> 00:00:32.680
+De forma alguma, eles são essenciais, nós precisamos ter os testes de unidade, porém, para simplificar, para nós não termos aqui tanto código, eu resolvi criar somente os testes de integração. Isso porque nós iremos repaturar também a nossa aplicação, nós não iremos somente
+
+3
+00:00:32.680 --> 00:01:00.630
+criar novos projetos que corresponderão aos nossos microserviços. Não, nós iremos primeiro refatorar o nosso monolito. Nós falaremos sobre isso na próxima sessão, no nosso próximo módulo. E para nós garantirmos que essa refatoração vai funcionar, é melhor nós termos os testes de integração. Os testes de integração vão garantir que a comunicação entre os componentes que serão rearranjados continua funcionando. Por isso que eu optei por ter aqui os testes de integração somente, tá?
+
+4
+00:01:00.630 --> 00:01:26.520
+Então, beleza. Vamos dar uma olhada aqui nesses testes de integração. É importante você entender pelo menos dois conceitos para que esses testes de integração façam sentido para você. Primeiro, o conceito de data builders, que é a utilização de builders para nós construirmos todas aquelas instâncias necessárias para a execução dos nossos testes, como, por exemplo, o input de um use case
+
+5
+00:01:26.520 --> 00:01:46.070
+a criação de uma entidade do nosso domínio, para que seja salva no banco de dados, enfim. Tudo aquilo que nós precisamos criar para que os nossos testes funcionem, nós vamos utilizar aqui Builders, nós vamos utilizar o conceito de Data Builders. Caso você não conheça esse conceito e queira se aprofundar, nós temos aqui na própria Full Cycle
+
+6
+00:01:46.070 --> 00:02:08.010
+um curso especificamente sobre conceitos avançados de testes automatizados, onde nós falamos sobre Data Builders. Nesse curso, poderíamos dizer, nesse módulo, nós falaremos também sobre Feature, tá? Na verdade, nesse módulo sobre testes avançados. Eu explico para vocês um pouco sobre as Features,
+
+7
+00:02:08.010 --> 00:02:30.960
+que é um outro conceito que nós vamos utilizar aqui, que basicamente nas fixtures nós vamos colocar aquilo que é necessário para que os nossos testes executem, o que diz respeito ao ambiente de fato. Então, nós precisamos subir a nossa aplicação, nós precisamos, por exemplo, iniciar o container de um banco de dados, precisamos alimentar esse banco de dados, são...
+
+8
+00:02:30.960 --> 00:03:00.190
+todas as atividades necessárias para os nossos testes, coisas que nós precisamos ter para que os nossos testes funcionem, porém que não estão diretamente relacionadas com o caso de teste específico que nós temos. Muitas vezes são coisas compartilhadas, coisas relacionadas ao ambiente de execução dos nossos testes. Então, esse conceito de feature e data builders é bem importante para nós criarmos o nosso teste, os nossos testes, na verdade, de uma forma mais robusta, de uma forma mais legível.
+
+9
+00:03:00.290 --> 00:03:14.800
+Então beleza, nós iremos entender um pouco melhor aqui essas classes que eu criei, porém caso você tenha alguma dúvida sobre esses conceitos, novamente eu recomendo que você procure se aprofundar um pouco mais que vai ser útil em qualquer projeto que você trabalhar, tá?
+
+10
+00:03:15.430 --> 00:03:43.630
+Nós temos aqui, além da pasta Data Builders, uma pasta para cada um dos nossos agregados, tá? Então, eu tenho aqui, em cada uma dessas pastas, os testes relativos aos Use Cases ou aos Endpoints relacionados a cada um dos agregados. Aqui em Get, por exemplo, nós temos somente Create Get Test, porque nós só temos o Endpoint para criação de hóspedes. Já para Hotel, nós temos o Create Hotel e o Get Hotel. Beleza? Eu vou mostrar para vocês somente
+
+11
+00:03:43.630 --> 00:04:07.790
+o teste do UpdatePaymentStatus, que é o mais complexo. Os outros você vai conseguir entender somente olhando o código, tá? Então, vamos dar uma olhada aqui. Primeiro, nós já notamos que nós temos aqui uma collection. Essa collection aqui indica o seguinte, nós queremos utilizar essa feature. Então, essa feature, WebAPIFeature, será a feature dessa classe de testes, tá?
+
+12
+00:04:07.790 --> 00:04:29.270
+É uma collection porque essa feature pode ser compartilhada com múltiplas classes. E aqui, no caso, todas as nossas classes de testes vão utilizar a mesma feature. Então, observe que nós temos aqui essa collection, aqui em Update Payment Status. Porém, se nós navegarmos aqui para outra classe de testes, nós teremos a mesma feature. Isso pelo seguinte.
+
+13
+00:04:29.270 --> 00:04:46.810
+Quando nós utilizamos uma collection, a mesma instância será reutilizada, como eu já disse. Nós não queremos criar uma outra instância. Isso é interessante, porque aqui nessa feature, nós vamos iniciar a nossa aplicação, subir a nossa aplicação, e nós subimos também um container do banco de dados, um container do Postgres.
+
+14
+00:04:46.810 --> 00:05:07.850
+Dessa forma, utilizando uma feature compartilhada, nós não iremos subir e derrubar o nosso container várias vezes durante a execução, não. Nós vamos reutilizar a mesma aplicação que subiu aqui, a nossa mesma Web API, e nós vamos também reutilizar o mesmo container do banco de dados, certo? É por isso que nós estamos utilizando
+
+15
+00:05:07.850 --> 00:05:33.040
+essa feature, essa collection. Observe que nós temos a definição da collection dessa forma. Então, nós apontamos para uma feature específica, para uma classe onde nós temos todas essas configurações de ambiente, e nós anotamos com collection definition. Dessa forma, basta nós referenciarmos aqui. E no construtor, nós conseguimos receber como parâmetro a instância dessa feature específica.
+
+16
+00:05:33.040 --> 00:05:54.040
+Nós também estamos implementando o iAsyncDisposable. Isso daqui garante que a partir ou após a execução de cada um dos casos de teste aqui, de cada um desses métodos, o dispose dessa classe será chamado, tá? Então, nós temos aqui mais abaixo o disposeAsync. Bom...
+
+17
+00:05:54.040 --> 00:06:16.110
+Com esse dispose assim, nós podemos fazer a limpeza do banco de dados para garantir que sempre que nós vamos iniciar um novo teste, nós iremos iniciar esse novo teste com o banco de dados limpo, sem registros que permaneceram de execuções anteriores. A cada teste que é executado, a cada método que é executado, a instância é derrubada.
+
+18
+00:06:16.110 --> 00:06:34.970
+Não reutilizamos a mesma instância. Na verdade, nós chamamos o dispose, o framework aqui de teste chama o dispose, e criamos uma outra instância para a execução do próximo método. Então, nós limpamos o banco de dados, garantindo que nós não teremos nada em nenhuma dessas tabelas. Bom, então vamos lá. Vamos dar uma olhada aqui nos nossos cenários.
+
+19
+00:06:35.230 --> 00:07:04.940
+nós temos esse cenário aqui que atualiza, ou melhor dizendo, que verifica se nós atualizamos o status da reserva após atualizar o status de um pagamento, certo? Então, dado que nós temos um pagamento que está com status de Processing, esses aqui são os parâmetros do nosso teste, dado que atualmente aquele pagamento está como Processing, e eu atualizo para Completed,
+
+20
+00:07:04.940 --> 00:07:19.690
+eu quero, então, que a minha reserva seja atualizada para a paga. Então, nós temos aqueles eventos de domínio que geram essas modificações em cascata entre os nossos agregados.
+
+21
+00:07:20.650 --> 00:07:43.820
+Quando está como Processing e o pagamento é atualizado para Failed, nós queremos que a nossa reserva seja cancelada, ou seja, rejeitada, melhor dizendo. Agora, quando o nosso pagamento está como Completed e ele, então, é reembolsado, automaticamente a nossa reserva será cancelada. Então, esses aqui são os parâmetros do nosso teste, que são recebidos aqui como argumentos no nosso...
+
+22
+00:07:43.820 --> 00:08:09.710
+no nosso método. E aí nós fazemos o seguinte. Nós criamos uma reserva primeiro no banco de dados. Observe que eu tenho um método que eu coloquei lá na feature. Então, esses métodos auxiliares, eles também... É interessante nós colocarmos esses métodos nas features. Vamos navegar até esse método. Observe que eu tenho uma outra classe. Na verdade, é a mesma classe, só que está em outro arquivo. Observe que eu tenho aqui um partial. Esse partial permite que a gente...
+
+23
+00:08:09.710 --> 00:08:28.090
+Crie definições para uma determinada classe, crie métodos para uma classe, mas divida esses métodos em arquivos diferentes. Observe que eu tenho aqui o WebAPIFeature e no outro arquivo que eu chamei de WebAPIFeature.database eu tenho também o WebAPIFeature. Então, o conteúdo desses arquivos aqui
+
+24
+00:08:28.090 --> 00:08:44.290
+Correspondem a mesma classe. É para nós dividirmos e não termos uma classe tão grande, né? Nós precisamos de ter tudo na mesma fixture, porém, para deixar o nosso código mais organizado, nós quebramos em diferentes arquivos. Aqui nós teremos somente as...
+
+25
+00:08:44.290 --> 00:09:12.620
+operações relacionadas a banco de dados. Então, nós temos aqui novamente, voltando, esse método que ele espera receber uma reserva opcionalmente. Se nós não quisermos passar a reserva, tudo bem. Se nós não passarmos a reserva, ele cria uma reserva para nós. Então, primeiro ele cria um hotel no banco de dados, ele cria um type com valores aleatórios, cria um guest e depois cria uma reserva passando aqui o ID dessas entidades relacionadas e depois adiciona
+
+26
+00:09:12.620 --> 00:09:42.610
+essa reserva no nosso banco de dados. Nós podemos verificar aqui as operações que ele realiza para adicionar essa reserva no banco de dados. Então, aqui nós temos todos esses métodos auxiliares que vão nos ajudar a criar esses registros no banco de dados. Voltando aqui em Update Payment Status, nós temos, então, essa reserva que foi criada, adicionada no banco de dados e retornada para nós. Nós criamos, então, uma instância de payment. Observe que agora nós estamos utilizando o nosso Data Builder. Se nós navegarmos aqui, nós temos o nosso Data Builder.
+
+27
+00:09:42.610 --> 00:10:09.860
+E aqui nós dizemos que esse pagamento, ele possui status de current payment status. Esse daqui que nós estamos recebendo como parâmetro. E esse pagamento, ele está relacionado com essa reserva que nós acabamos de criar. Bom, nós precisamos criar esse pagamento no banco de dados, precisamos que esse registro esteja lá, então nós adicionamos aqui esse pagamento, e nós, então, criamos um input, um input para atualizar o status desse pagamento.
+
+28
+00:10:09.980 --> 00:10:39.750
+Observe aqui que nós utilizamos o ID do pagamento que nós acabamos de inserir no banco de dados. E o status é esse novo status que nós acabamos de receber como parâmetro. Nós, então, chamamos aqui client. Esse client vem lá da nossa fixture, tá? Observe que nós temos aqui client. E ele vem de fixture.createClient, onde nós fizemos ou temos a implementação dessa lógica. Inclusive, essa implementação não está na fixture de fato, mas está em WebApplicationFactory.
+
+29
+00:10:39.750 --> 00:11:05.700
+A questão é que dentro da nossa feature, ou na nossa feature, nós estamos implementando ou estendendo o Web Application Factory, beleza? Passando aqui o nosso programa e esse carinha que é responsável por subir a nossa aplicação e ele já nos entrega um client. Então, é isso. Nós temos aqui um client que se conecta à nossa aplicação. Nós, então, executamos aqui um patch, nós fazemos uma chamada HTTP
+
+30
+00:11:05.950 --> 00:11:30.190
+com o método patch nessa rota específica, passando aqui o nosso payment ID e passando o input que nós acabamos de criar. E beleza, nós verificamos então que o status code deve ser igual a no content. Nós não esperamos receber nada de volta. Porém, nós precisamos verificar se o pagamento foi de fato atualizado. Então, nós buscamos essa informação do banco de dados. Observe que nós fazemos uma busca aqui pelo ID.
+
+31
+00:11:30.190 --> 00:11:50.820
+Nós verificamos que é diferente de nulo, ou seja, eu preciso ter alguma informação no banco de dados relacionada ou relacionado aqui a esse ID. E eu verifico que o status agora é igual ao pagamento esperado. Então, eu verifico se é igual a New Payment Status, tá? Mas não só isso. Eu preciso verificar se uma alteração aqui na reserva também se aconteceu.
+
+32
+00:11:50.820 --> 00:12:11.680
+porque eu atualizei o status, mas isso gerou uma consequência, gerou um efeito colateral lá na minha reserva. Então, eu faço uma busca por essa reserva específica que está relacionada ao meu pagamento, eu verifico que é diferente de nulo e eu verifico também que é igual à expected reservation status que nós estamos recebendo aqui.
+
+33
+00:12:11.680 --> 00:12:41.280
+Dessa forma, nós garantimos o correto funcionamento deste endpoint. Bom, nós temos aqui um outro cenário, que eu diria que é até um pouco mais complexo, onde nós atualizamos o status do pagamento, porém, quando o pagamento falha, quando nós mudamos o status do pagamento para failed, nós precisamos também atualizar o inventário, atualizar a disponibilidade dos quartos, porque quando a minha reserva é cancelada,
+
+34
+00:12:41.480 --> 00:13:08.990
+é preciso que eu libere os quartos que lá tinham usado aquela reserva. Então, olha aqui o que nós fazemos. Nós criamos um hotel, criamos um hóspede, criamos um tipo específico de quarto. Nós dizemos que o nosso startDate é igual a hoje mais um dia, ou seja, amanhã. E o nosso endDate aqui é igual a três dias depois do startDate. Nós criamos essa instância de peerView, que é o nosso value object. Nós dizemos que nós teremos dois quartos.
+
+35
+00:13:08.990 --> 00:13:32.770
+e que nós temos atualmente cinco quartos reservados, tá? E agora eu crio as instâncias de Runtime Inventory. Então, para cada uma dessas datas, eu crio aqui uma instância de Runtime Inventory com essas informações de relacionamento nessa data específica, né, nós estamos aqui no for each, e com um total inventory de dez. Então, nós temos aqui
+
+36
+00:13:33.590 --> 00:13:49.100
+10 quartos que esse hotel possui desse tipo específico nessa dada. Porém, nós já temos 5 deles reservados, tá? Nós, então, criamos uma reserva passando o room quantity. Room quantity aqui é 2. Então, se nós tínhamos
+
+37
+00:13:49.100 --> 00:14:05.150
+5 quartos disponíveis, já que nós temos 5 reservados, então 10 menos 5 é igual a 5. E agora nós estamos reservando 2 quartos, significa que nós teremos 3. 3 quartos disponíveis depois. Nós criamos agora um registro de pagamento.
+
+38
+00:14:06.580 --> 00:14:33.400
+E nós, então, criamos aqui um input para o nosso Update Payment Status Input, tá? Na verdade, eu até passei uma informação incorreta para vocês. Nós continuamos tendo somente cinco quartos disponíveis, tá? Porque nós, na verdade, atualizamos aqui, ou criamos um Type Inventory, já considerando essa reserva que nós acabamos de criar aqui, certo? Então, continua com cinco quartos disponíveis. Nós criamos aqui o nosso input,
+
+39
+00:14:33.400 --> 00:14:49.010
+Porém, agora, no nosso input, nós estamos atualizando o nosso payment status como sendo failed, como falha. Nós chamamos o nosso patch novamente, passando essas informações, nós recebemos aqui um no content, nós verificamos o update payment exatamente como antes,
+
+40
+00:14:49.010 --> 00:15:17.960
+Porém, agora, nós verificamos aqui que a nossa reserva foi para o status, melhor dizendo, de rejeitada. E agora, nós precisamos verificar se o nosso inventário foi atualizado. Então, nós buscamos aqui todas as instâncias de Runtime Inventories que nós temos no nosso banco de dados. Nós verificamos a quantidade de registros retornada. Então, aqui deve ser exatamente igual à quantidade de noites que nós temos no nosso período. Então, observe.
+
+41
+00:15:17.960 --> 00:15:45.180
+Dates aqui, count. Esse dates vem daqui, de dates. Nós criamos essa lista aqui de date range. Beleza? Então, nós verificamos que esse update, updatedEventories, ele deve conter somente instâncias onde o total de reservas é igual à quantidade de quartos reservados menos a quantidade de quartos dessa reserva específica. Ou seja,
+
+42
+00:15:45.180 --> 00:16:08.440
+Se antes eu tinha cinco quartos, cinco quartos reservados, agora eu preciso ter cinco menos dois, porque esses dois quartos foram liberados, já que a minha reserva foi cancelada. Então, essa daqui é a lógica. É um caso de técnico um pouco complexo, porque ele envolve três agregados diferentes. Trabalhando com eventos de domínio, nós temos essas...
+
+43
+00:16:08.440 --> 00:16:25.460
+essas operações que acontecem em cascata. Então, é importante nós termos essa verificação. Caso tenha ficado um pouco complexo aí, até porque eu me confundi em algumas partes aqui da explicação, eu recomendo que você, novamente, verifique aqui, passe linha a linha desse código para que fique bem claro.
+
+44
+00:16:25.700 --> 00:16:41.930
+Nós temos aqui alguns outros casos de teste, porém, esse é um caso um pouquinho mais simples. Vou deixar para você aí conferir esses testes, certo? Então, nós temos aqui a nossa aplicação com esses testes. É uma aplicação completa, com todas as camadas, com teste de integração para garantir que não é só...
+
+45
+00:16:41.930 --> 00:17:01.070
+Conversa, que nós não criamos somente uma aplicação que nem mesmo funciona, não. Nós temos aqui a garantia de que tudo está funcionando, tá? E agora nós precisamos executar, né? Então, não adianta nós termos os testes se eles não são... Se eles não estão passando. Então, nós vamos colocar aqui para executar. Nós estamos utilizando...
+
+46
+00:17:01.070 --> 00:17:24.610
+teste containers, observe que eu tenho aqui postgresql container. Então, quando nós iniciamos os nossos testes, um container ele sobe e depois, quando nós finalizamos a execução dos nossos testes, esse container ele é derrubado, tá? Bom, nós temos aqui já um teste falhando, provavelmente eu alterei alguma coisa que fez com que os testes não funcionasse. Vou pausar aqui a execução e vou verificar o que aconteceu.
+
+47
+00:17:24.760 --> 00:17:51.360
+Bom, pessoal, eu estava tendo algum problema aqui para subir o container do banco de dados, porém eu reiniciei o Docker e eu não tive mais nenhum problema, executei os testes aqui e eles estão funcionando sem nenhum problema. Deixa eu executar novamente para que vocês vejam. E agora todos os testes foram executados. Então, ele demora um pouquinho para iniciar, porque ele precisa subir a aplicação, precisa subir o container do banco de dados e esperar até que ele fique disponível. Então, nós fazemos a alimentação desse banco de dados, enfim... Por isso que o início dele é um pouquinho mais demorado, tá?
+
+48
+00:17:51.360 --> 00:18:07.050
+E é isso. Então, eu vou subir todas essas alterações para o repositório de código-fonte da nossa aplicação. Fique à vontade também para me enviar qualquer dúvida, qualquer pergunta, que eu estarei à disposição para acionar qualquer uma dessas dúvidas.
+

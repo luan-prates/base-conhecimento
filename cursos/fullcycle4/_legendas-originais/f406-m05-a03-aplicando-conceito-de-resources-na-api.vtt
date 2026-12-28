@@ -1,0 +1,934 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.660
+Salve, beleza? Continuamos a nossa saga aqui no nosso curso de REST.
+
+2
+00:00:03.740 --> 00:00:09.240
+Agora nós vamos fazer as modificações ali na nossa API Freestyle do e-commerce
+
+3
+00:00:09.240 --> 00:00:12.940
+para que a gente possa entrar no nível 1. Então, bora lá.
+
+4
+00:00:13.960 --> 00:00:19.560
+Nós temos aqui o arquivo de routes onde vão acontecer as maiores modificações.
+
+5
+00:00:20.220 --> 00:00:25.580
+Vamos começar aqui pelo próprio histórico do API.http.
+
+6
+00:00:25.840 --> 00:00:27.940
+Não tem que mexer no login ali, está tudo certo.
+
+7
+00:00:28.440 --> 00:00:35.240
+Então, o Customer, nós temos aqui esse Customer.routes, é o que está público.
+
+8
+00:00:35.240 --> 00:00:40.240
+Então, esse CreateCustomer aqui vai ficar apenas como barra,
+
+9
+00:00:41.260 --> 00:00:48.720
+porque no API.typescript já tenho aqui apontamento para ele.
+
+10
+00:00:49.480 --> 00:00:55.220
+Então eu tenho as subrotas já prontinhas.
+
+11
+00:00:55.400 --> 00:00:59.100
+Então aqui eu não tenho que fazer nenhuma mudança, recebo ali as informações,
+
+12
+00:00:59.100 --> 00:01:02.620
+e agora a gente tem acesso um pouco mais ao código.
+
+13
+00:01:03.040 --> 00:01:06.880
+Sempre tudo está sendo feito ali com a camada de negócio
+
+14
+00:01:06.880 --> 00:01:11.540
+para ter uma separação e isso acaba sendo importante.
+
+15
+00:01:12.520 --> 00:01:15.060
+Cada serviço que é criado,
+
+16
+00:01:15.180 --> 00:01:18.340
+o serviço do consumidor, o serviço de pedidos,
+
+17
+00:01:18.340 --> 00:01:21.340
+é criado através de uma factory para poder ficar fácil.
+
+18
+00:01:21.900 --> 00:01:24.060
+Então tem esse Create Database Connection,
+
+19
+00:01:24.180 --> 00:01:28.220
+que eu não tinha mostrado ainda, que é onde justamente nós estamos
+
+20
+00:01:28.220 --> 00:01:31.900
+criando a nossa conexão. Então eu estou utilizando aqui o conceito de um
+
+21
+00:01:31.900 --> 00:01:35.460
+single-tool para poder gerar ali a conexão em memória,
+
+22
+00:01:35.960 --> 00:01:38.720
+mas também já tem aqui uma configuração, se você quiser
+
+23
+00:01:38.720 --> 00:01:43.920
+gerar um banco de dados, ele vai gerar na raiz, para não
+
+24
+00:01:43.920 --> 00:01:45.140
+perder os dados.
+
+25
+00:01:46.900 --> 00:01:47.380
+E aqui estão todas as entidades.
+
+26
+00:01:50.920 --> 00:01:51.300
+Inclusive, eu acho que eu vou até fazer um alinhamento para poder ficar um pouco melhor.
+
+27
+00:01:57.100 --> 00:02:02.600
+Então, aqui é o type.orm sendo inicializado, né, e aí eu retorno todos os repositórios. Então, fica fácil de acessar esse serviço aqui nas ações do nosso controller,
+
+28
+00:02:02.680 --> 00:02:07.780
+porque isso aqui acaba sendo um controller do jeito do express, e aqui tem uma validação nesse caso que eu coloquei
+
+29
+00:02:07.780 --> 00:02:12.080
+que depois a gente vai brincar com ela, e aqui o serviço
+
+30
+00:02:12.080 --> 00:02:15.900
+chamando o register customer
+
+31
+00:02:15.900 --> 00:02:19.700
+tem a parte administrativa do customer que é aí que vai mudar
+
+32
+00:02:19.700 --> 00:02:23.760
+então aqui o create customer do lado administrativo vai ser somente
+
+33
+00:02:23.760 --> 00:02:32.020
+barra, Já aqui, nós vamos substituir isso por um parâmetro de rota que vai ser o CustomerID.
+
+34
+00:02:32.020 --> 00:02:38.160
+E aí esse CustomerID vai acabar sobrescrevendo aqui.
+
+35
+00:02:38.300 --> 00:02:42.100
+Eu coloco params.customerid asString.
+
+36
+00:02:42.160 --> 00:02:44.800
+AsString nem precisa porque sempre ele vai vir como string.
+
+37
+00:02:51.420 --> 00:02:51.800
+Customer ID asString, asString nem precisa porque sempre ele vai vir como string, mas é importante que a gente converta para inteiro, posso converter no JavaScript com parseInt,
+
+38
+00:02:56.900 --> 00:02:57.700
+ou apenas colocar um mais também que é uma forma elegante de forçar isso aqui.
+
+39
+00:03:01.080 --> 00:03:01.200
+Então aqui eu estou pegando o parâmetro de rota, a gente vai ver a transformação.
+
+40
+00:03:02.260 --> 00:03:02.880
+Agora vamos no update.
+
+41
+00:03:08.420 --> 00:03:14.480
+O update vai ser Customer ID, que já é o verbo post. E aí nós podemos discutir uma coisa em relação a esse update que está acontecendo,
+
+42
+00:03:14.620 --> 00:03:18.620
+porque o usuário vai poder mudar o e-mail dele?
+
+43
+00:03:19.560 --> 00:03:28.160
+Ou uma vez que ele criou a conta, o e-mail permanece eterno, aquela conta não pode se modificar.
+
+44
+00:03:28.340 --> 00:03:33.620
+Você vai encontrar sistemas que você pode mudar o e-mail, mas normalmente não é o
+
+45
+00:03:33.620 --> 00:03:46.320
+caso. Então, vamos ficar atento a esses detalhes porque no caso do update eu não preciso mandar o e-mail.
+
+46
+00:03:48.320 --> 00:03:53.620
+Eu poderia mandar aqui o telefone, o address e o password, já é mais que suficiente.
+
+47
+00:03:54.080 --> 00:03:57.020
+Então, o nosso design aqui acaba mudando, né? Então,
+
+48
+00:03:57.680 --> 00:04:02.160
+esse pensamento está tudo relacionado com o REST. Eu não preciso mais desse e-mail
+
+49
+00:04:02.160 --> 00:04:10.840
+aqui. Nós vamos pegar, na verdade, é o ID, então vamos colocar aqui um objeto para poder desconstruir o REC patterns.
+
+50
+00:04:12.440 --> 00:04:17.420
+E aqui eu recebo o Customer ID, eu vou passar ele aqui no lugar.
+
+51
+00:04:20.680 --> 00:04:25.740
+E eu posso até colocar, deixa eu chamar ele de Customer ID também.
+
+52
+00:04:25.920 --> 00:04:27.780
+Então, ele é obrigatório.
+
+53
+00:04:28.460 --> 00:04:30.140
+A gente vai conversar sobre isso aqui depois,
+
+54
+00:04:30.300 --> 00:04:33.840
+porque na hora que eu estou atualizando um registro,
+
+55
+00:04:33.980 --> 00:04:36.340
+eu posso querer não enviar todos os dados.
+
+56
+00:04:37.320 --> 00:04:40.260
+E é um comportamento que facilita a atualização.
+
+57
+00:04:40.440 --> 00:04:45.780
+Imagina eu ser obrigado de sempre ter que passar tudo.
+
+58
+00:04:45.980 --> 00:04:49.880
+Agora, aqui na lógica, a gente vai conhecendo a lógica à medida que a gente vai avançando,
+
+59
+00:04:50.000 --> 00:04:53.900
+ele vai pegar os dados e consulta se aquele customer existe.
+
+60
+00:04:54.040 --> 00:04:57.660
+Na verdade, o e-mail está relacionado com o usuário,
+
+61
+00:04:57.660 --> 00:05:02.840
+então eu tenho uma relação de customer com usuário aqui.
+
+62
+00:05:04.800 --> 00:05:07.140
+Então, o e-mail está aqui em user.
+
+63
+00:05:08.320 --> 00:05:11.060
+Peço o edital, todas as informações de autenticação estão aqui.
+
+64
+00:05:11.260 --> 00:05:15.360
+Então agora aqui muda, porque eu vou consultar apenas pelo ID.
+
+65
+00:05:17.440 --> 00:05:18.620
+Então fica mais simples.
+
+66
+00:05:21.460 --> 00:05:23.620
+Aí o que ele está achando aqui comigo?
+
+67
+00:05:23.620 --> 00:05:27.080
+Eu acho que o meu customer ID tem que ser um número, né?
+
+68
+00:05:29.040 --> 00:05:31.640
+E aí eu tenho que fazer uma outra coisa.
+
+69
+00:05:32.880 --> 00:05:34.920
+Aqui, ó, porque ele vai chiar,
+
+70
+00:05:36.660 --> 00:05:42.440
+eu posso colocar aquela conversão para ter mais segurança.
+
+71
+00:05:42.940 --> 00:05:44.720
+E obviamente, pessoal, muitos detalhes, por exemplo,
+
+72
+00:05:44.720 --> 00:05:49.420
+que eu não estou... Nem em todos os lugares eu estou validando os dados,
+
+73
+00:05:49.420 --> 00:05:56.380
+e até uma oportunidade se você quiser fazer 100% de todos os detalhezinhos da API,
+
+74
+00:05:56.780 --> 00:06:00.440
+é um exercício que vai ser bem legal para fixar,
+
+75
+00:06:00.560 --> 00:06:04.480
+até mesmo se você não sabe JavaScript, é bem legal que você vai poder aprender.
+
+76
+00:06:03.360 --> 00:06:07.120
+fixar, até mesmo se você não sabe JavaScript, é bem legal que você vai poder aprender, né? Então aqui seria bom também a gente ter uma
+
+77
+00:06:07.120 --> 00:06:11.720
+validação, enfim.
+
+78
+00:06:12.740 --> 00:06:15.800
+Então já fizemos aqui a modificação, beleza.
+
+79
+00:06:16.480 --> 00:06:19.840
+Agora, na hora da exclusão, a gente teve
+
+80
+00:06:19.840 --> 00:06:23.720
+que trabalhar dessa forma aqui porque não tem
+
+81
+00:06:23.720 --> 00:06:25.580
+outra opção por causa do verbo
+
+82
+00:06:25.580 --> 00:06:30.560
+que a gente ainda não chegou no nível 2 então aqui vai ser customerid
+
+83
+00:06:30.560 --> 00:06:37.940
+barra delete e aí ao invés de pegar o id do borr, vou pegar de params
+
+84
+00:06:37.940 --> 00:06:45.540
+aí vem aqui o customerid e aí a gente faz
+
+85
+00:06:45.540 --> 00:06:50.160
+a conversão, na verdade o CustomerId
+
+86
+00:06:50.160 --> 00:06:50.920
+não o ID, né?
+
+87
+00:06:51.840 --> 00:06:54.080
+Beleza, e tem a listagem de Customer que é só tirar
+
+88
+00:06:54.080 --> 00:06:56.140
+esse barra aqui, ó, foi de bola
+
+89
+00:06:56.140 --> 00:06:58.060
+então fizemos aqui a nossa
+
+90
+00:06:58.060 --> 00:06:59.440
+primeira transformação
+
+91
+00:06:59.440 --> 00:07:02.040
+eu já estou rodando aqui a API
+
+92
+00:07:02.040 --> 00:07:03.600
+vamos ver se a gente consegue
+
+93
+00:07:03.600 --> 00:07:06.360
+testar tudo bonitinho.
+
+94
+00:07:07.100 --> 00:07:08.040
+Então, vamos lá.
+
+95
+00:07:09.840 --> 00:07:14.820
+Agora vamos pela primeira vez fazer uma chamada usando o conceito do REST.
+
+96
+00:07:14.960 --> 00:07:24.280
+Então aqui nós estamos mandando uma representação do recurso de Customer que nós queremos que seja afetado lá o estado da nossa máquina de estados.
+
+97
+00:07:24.480 --> 00:07:26.640
+É isso que é a representação do recurso.
+
+98
+00:07:27.140 --> 00:07:30.680
+E aí ela vai devolver para a gente uma resposta,
+
+99
+00:07:31.040 --> 00:07:33.560
+ou com erro ou com sucesso,
+
+100
+00:07:33.740 --> 00:07:36.620
+que agora nós temos um novo recurso no mundo.
+
+101
+00:07:36.620 --> 00:07:43.520
+Então quando eu faço esse post aqui agora que eu tenho o customer número 3,
+
+102
+00:07:43.860 --> 00:07:48.340
+então agora eu tenho um novo recurso no meu universo de recursos.
+
+103
+00:07:49.540 --> 00:07:54.360
+Temos uma nova representação do estado desse conceito de customer.
+
+104
+00:07:54.480 --> 00:07:58.060
+Então já funcionou. Vamos ver se a gente consegue consultar um customer,
+
+105
+00:07:58.060 --> 00:08:04.840
+que agora é somente com ID, eu consigo ver todos os customers que eu tenho, show de bola.
+
+106
+00:08:08.420 --> 00:08:10.880
+eu consigo ver todos os customers que eu tenho, show de bola, e eu consigo fazer a exclusão.
+
+107
+00:08:20.020 --> 00:08:28.160
+Esse aqui é só para fazer o update, fiz ali o update, até não coloquei nenhum dado diferente, só o password na verdade, e aqui é a exclusão, ele retorna ali um customer excluído com sucesso, show de bola
+
+108
+00:08:28.160 --> 00:08:31.060
+então nós temos aqui a mudança
+
+109
+00:08:31.060 --> 00:08:35.940
+para customer, para categoria vai ser bem mais simples
+
+110
+00:08:35.940 --> 00:08:40.060
+então como a gente já fez para customer, eu vou fazer de categoria, eu só volto
+
+111
+00:08:40.060 --> 00:08:44.300
+para a gente poder testar, e pronto, então aqui nós temos
+
+112
+00:08:44.300 --> 00:08:48.540
+o arquivo de admin da categoria, aonde estiver
+
+113
+00:08:48.540 --> 00:08:51.960
+colorido aqui, ó, eu tô passando o mouse, deixa eu até
+
+114
+00:08:51.960 --> 00:08:56.240
+ativar uma coisa aqui pra quando eu clicar vocês verem, ó, onde eu tô
+
+115
+00:08:56.240 --> 00:09:00.340
+aqui clicando, você vê a modificação, então
+
+116
+00:09:00.340 --> 00:09:04.240
+antes tava aqui create category, agora é só barra, então tem ali
+
+117
+00:09:04.240 --> 00:09:28.140
+o id quando eu quero pegar uma, na hora de fazer a atualização nós estamos utilizando o Post, aí está aqui o parâmetro que está vindo da rota, na hora de excluir tem aquele barra Delete com o parâmetro de rota também, aqui o Params, pegando ali e sempre convertendo com o mais, que é mais elegante, e aqui o list categories. Então, nós temos aqui os nossos endpoints.
+
+118
+00:09:30.040 --> 00:09:31.900
+Então, na hora de criar uma categoria,
+
+119
+00:09:32.480 --> 00:09:34.480
+consegui criar aqui a minha categoria,
+
+120
+00:09:35.360 --> 00:09:38.180
+ver se eu consigo pegar a minha categoria pelo slug, né?
+
+121
+00:09:39.880 --> 00:09:43.480
+Na verdade, até esqueci de mostrar a parte aqui que está aberta.
+
+122
+00:09:43.600 --> 00:09:49.000
+Então, no caso da API que está aberta, que estaria aberta lá para o e-commerce,
+
+123
+00:09:49.880 --> 00:09:51.680
+nós temos o category slug.
+
+124
+00:09:54.020 --> 00:09:55.520
+E está sendo passado para cá.
+
+125
+00:09:55.520 --> 00:10:00.940
+E, obviamente, seria muito importante fazer uma validação dele, do formato,
+
+126
+00:10:01.040 --> 00:10:05.700
+para que se passasse alguma coisa errada ali, eu nem bato no meu serviço,
+
+127
+00:10:05.760 --> 00:10:10.620
+mas esses detalhezinhos, aí eu vou deixar para vocês poderem fazer a implementação.
+
+128
+00:10:13.140 --> 00:10:18.040
+Então, quando eu consulto aqui pelo slug, ele já está armazenado ali na variável,
+
+129
+00:10:18.040 --> 00:10:23.740
+eu consegui mudar, aí eu posso listar várias categorias aqui e tem a paginação,
+
+130
+00:10:24.720 --> 00:10:47.640
+tem a parte aqui administrativa também da listagem, tá vendo que mudou aqui o segundo, é porque vai ter o mesmo resultado, né, é uma outra forma de acessar o recurso, e tem aqui update, né, update não precisa mais desse id, foi até algo que a gente já poderia ter removido, o id é passado aqui, o slug é a informação que normalmente ela pode ser modificada, às vezes em alguns sistemas não.
+
+131
+00:10:47.960 --> 00:10:51.320
+Então eu posso passar ela. Então vamos ver se ele atualizou, beleza.
+
+132
+00:10:51.860 --> 00:10:55.480
+E aí tem a exclusão aqui. E até a exclusão
+
+133
+00:10:55.480 --> 00:10:58.760
+ela já está funcionando
+
+134
+00:10:58.760 --> 00:11:02.820
+como deveria aqui.
+
+135
+00:11:03.460 --> 00:11:11.020
+Na verdade eu vou deixar para depois a gente forçar, refatorar isso aqui.
+
+136
+00:11:12.660 --> 00:11:14.820
+Eu vou deixar ela dessa forma aqui. Show de bola.
+
+137
+00:11:14.900 --> 00:11:16.040
+Agora vamos para produto.
+
+138
+00:11:16.840 --> 00:11:21.660
+Então o produto vai ficar dessa forma, a API aberta vai receber ali o product slug
+
+139
+00:11:21.660 --> 00:11:26.240
+ao invés de como estava antes, Get Product by Slug,
+
+140
+00:11:27.300 --> 00:11:30.900
+e passo o parâmetro ali, e na hora da listagem que tem aqui um filtro,
+
+141
+00:11:32.480 --> 00:11:36.220
+a gente brinca mais com esse filtro aqui, também é só o barra.
+
+142
+00:11:36.280 --> 00:11:41.140
+Na parte administrativa vai ficar como a categoria, então na hora de criar somente o barra
+
+143
+00:11:41.140 --> 00:11:48.060
+que vai ser somente o recurso de Product que vai acessar, aí tem o product ID que é o resource identifier para
+
+144
+00:11:48.060 --> 00:11:52.280
+pegar a atualização que utiliza o post, a exclusão
+
+145
+00:11:52.280 --> 00:11:55.600
+e a listagem. Então, API HTTP
+
+146
+00:11:55.600 --> 00:11:59.940
+vamos até criar uma categoria aqui para
+
+147
+00:11:59.940 --> 00:12:02.320
+cadastrar ali junto com o produto
+
+148
+00:12:02.320 --> 00:12:05.360
+então a gente tem aqui
+
+149
+00:12:05.360 --> 00:12:08.140
+nós vamos gerar agora
+
+150
+00:12:08.140 --> 00:12:10.320
+um novo recurso de produtos
+
+151
+00:12:10.320 --> 00:12:12.480
+ali com a categoria
+
+152
+00:12:12.480 --> 00:12:13.720
+que já é retornada
+
+153
+00:12:13.720 --> 00:12:16.580
+então ok, tudo certinho
+
+154
+00:12:16.580 --> 00:12:18.320
+agora na hora
+
+155
+00:12:18.320 --> 00:12:20.120
+de eu consultar
+
+156
+00:12:20.120 --> 00:12:22.260
+um produto passando somente o id
+
+157
+00:12:22.260 --> 00:12:24.460
+aí tem o slug ali pra poder
+
+158
+00:12:24.460 --> 00:12:27.980
+consultar também, ele deu o mesmo resultado, mas aqui está alterando
+
+159
+00:12:27.980 --> 00:12:32.100
+o tempo, significa que deu certo, se eu quiser atualizar o produto
+
+160
+00:12:32.100 --> 00:12:35.680
+ali, atualizou o produto, bonitinho, passando a categoria
+
+161
+00:12:35.680 --> 00:12:39.900
+e tem a exclusão, que acaba retornando aqui
+
+162
+00:12:39.900 --> 00:12:43.520
+o 200, então conseguimos fazer essa parte aqui
+
+163
+00:12:43.520 --> 00:12:47.400
+e agora vamos fazer a parte do carrinho juntos, porque o carrinho
+
+164
+00:12:47.400 --> 00:12:51.840
+acaba que tem algumas
+
+165
+00:12:51.840 --> 00:12:55.520
+coisas diferentes aqui, nem tanto assim, mas
+
+166
+00:12:55.520 --> 00:12:59.180
+vamos acabar fazendo juntos aqui, então tenho aqui a parte do cart
+
+167
+00:12:59.180 --> 00:13:04.140
+primeiro, aqui no app.ts
+
+168
+00:13:04.140 --> 00:13:08.520
+sempre a gente está trabalhando com o prefixo no singular,
+
+169
+00:13:08.860 --> 00:13:12.040
+que a gente falou sobre isso, que é uma variação também.
+
+170
+00:13:12.660 --> 00:13:15.600
+Nem tudo é ferro e fogo, porque sempre a gente está lidando com o cart,
+
+171
+00:13:15.600 --> 00:13:21.860
+eu não estou passando ID nem nada, então isso aqui já simboliza que eu estou lidando com o cart,
+
+172
+00:13:21.900 --> 00:13:27.380
+estou pegando ele de alguma forma, não tem brecha para eu poder acessar o universo dos cards.
+
+173
+00:13:28.260 --> 00:13:34.780
+Então, eu mudei aqui, agora em card.route, deixa eu jogar ele para cá.
+
+174
+00:13:36.500 --> 00:13:38.200
+Então, aqui vai ser items.
+
+175
+00:13:40.440 --> 00:13:42.320
+A gente não tem que mudar nada.
+
+176
+00:13:42.320 --> 00:13:48.240
+Na parte de pegar o card, é apenas o barra.
+
+177
+00:13:49.360 --> 00:13:54.460
+E aí o removeItems, ou melhor, o remove aqui do item do carrinho,
+
+178
+00:13:55.100 --> 00:13:58.500
+nós já temos o cart, então vai ser items, dois pontos,
+
+179
+00:13:58.500 --> 00:14:04.500
+mais o cart itemId barra remove.
+
+180
+00:14:04.880 --> 00:14:07.460
+Vai ficar dessa forma, utilizando o post.
+
+181
+00:14:07.980 --> 00:14:11.160
+Então, aqui a gente pega, para até não quebrar o restante,
+
+182
+00:14:11.620 --> 00:14:15.540
+só pegar do params e a gente fez a refatoração.
+
+183
+00:14:15.540 --> 00:14:16.840
+E no caso aqui, o clear.
+
+184
+00:14:17.580 --> 00:14:18.380
+Então, o clear.
+
+185
+00:14:22.860 --> 00:14:23.480
+Está aqui.
+
+186
+00:14:23.540 --> 00:14:28.020
+Eu quero aproveitar também e já mexer no order, né, aqui o order é bem simples
+
+187
+00:14:28.020 --> 00:14:31.500
+aqui eu tiro o create order e aqui o list orders
+
+188
+00:14:31.500 --> 00:14:34.040
+as refatorações que nós fizemos
+
+189
+00:14:34.040 --> 00:14:37.000
+foram bem simples, né, e vamos fazer aqui um teste
+
+190
+00:14:37.000 --> 00:14:40.020
+então, lembrando que não é obrigatório
+
+191
+00:14:40.020 --> 00:14:42.740
+passar ali a categoria pra poder ficar mais fácil, né, então
+
+192
+00:14:42.740 --> 00:14:44.800
+posso criar um produto já direto
+
+193
+00:14:44.800 --> 00:14:48.580
+eu tenho que criar um consumidor, né?
+
+194
+00:14:49.720 --> 00:14:52.000
+Vou fazer um login, senão eu não vou conseguir
+
+195
+00:14:52.000 --> 00:14:55.820
+fazer a order. Aí eu vou criar aqui um
+
+196
+00:14:55.820 --> 00:14:58.200
+customer
+
+197
+00:14:58.200 --> 00:15:07.580
+aí eu crio um produto
+
+198
+00:15:07.580 --> 00:15:10.640
+Então agora
+
+199
+00:15:10.640 --> 00:15:13.680
+A gente faz a adição do item e já cria o carrinho
+
+200
+00:15:13.680 --> 00:15:15.760
+Tudo no lugar só, ele vai ter aqui o cookie
+
+201
+00:15:15.760 --> 00:15:17.720
+Então eu pego aqui o cookie
+
+202
+00:15:17.720 --> 00:15:21.400
+Vamos ver se a gente consegue
+
+203
+00:15:21.400 --> 00:15:27.740
+Manipular, aqui eu peguei os dados do carrinho.
+
+204
+00:15:28.620 --> 00:15:33.540
+Aqui eu consigo remover o item.
+
+205
+00:15:33.540 --> 00:15:39.540
+E aqui eu consigo fazer o clear.
+
+206
+00:15:39.760 --> 00:15:40.280
+Show de bola.
+
+207
+00:15:40.400 --> 00:15:42.540
+Aí eu vou fazer um add novamente aqui.
+
+208
+00:15:49.000 --> 00:15:52.700
+Aí eu vou fazer um add novamente aqui para gerar um novo carrinho e ele tem aqui o cookie.
+
+209
+00:15:52.700 --> 00:15:55.940
+Eu poderia ter usado o mesmo
+
+210
+00:15:55.940 --> 00:15:58.380
+carrinho se eu quisesse.
+
+211
+00:15:58.380 --> 00:16:02.900
+Então aqui eu passo o meu
+
+212
+00:16:02.900 --> 00:16:08.160
+orders, ele criou aqui a minha order e eu consigo listar ela, show de bola.
+
+213
+00:16:08.160 --> 00:16:21.180
+Deixa eu voltar aqui para o cart.routes, que na hora que eu estou pegando aqui o carrinho,
+
+214
+00:16:21.520 --> 00:16:25.680
+eu verifico se tem algo na seção, então se eu quisesse reaproveitar o mesmo carrinho, eu verifico se tem algo na sessão. Então, se eu quisesse reaproveitar o mesmo carrinho,
+
+215
+00:16:26.500 --> 00:16:28.960
+é só passar o cookie aqui, né?
+
+216
+00:16:28.960 --> 00:16:32.920
+Eu estou sem cookie, então, na hora que ele vai pegar aqui a sessão,
+
+217
+00:16:33.000 --> 00:16:34.420
+a sessão não vai existir.
+
+218
+00:16:35.260 --> 00:16:36.320
+Ele não vai conseguir identificar.
+
+219
+00:16:36.320 --> 00:16:40.880
+Então, ele vai acabar gerando uma nova sessão com um novo cookie, né?
+
+220
+00:16:40.880 --> 00:16:43.000
+Que vai ser retornado ali na resposta.
+
+221
+00:16:43.100 --> 00:16:46.060
+Show de bola, pessoal. Então, olha só, né, nós temos a
+
+222
+00:16:46.060 --> 00:16:47.960
+nossa API toda funcionando
+
+223
+00:16:47.960 --> 00:16:50.220
+no nível 1, né, voltando lá
+
+224
+00:16:50.220 --> 00:16:50.480
+pro
+
+225
+00:16:50.480 --> 00:16:53.580
+nosso slide aqui, né,
+
+226
+00:16:54.040 --> 00:16:56.180
+nós estamos justamente aqui
+
+227
+00:16:56.180 --> 00:16:58.040
+no nível 1 de maturidade.
+
+228
+00:16:58.400 --> 00:16:58.940
+A gente viu
+
+229
+00:16:58.940 --> 00:17:02.420
+vários conceitos de como organizar
+
+230
+00:17:02.420 --> 00:17:04.060
+isso aqui. Acredito
+
+231
+00:17:04.060 --> 00:17:05.360
+que ficou bem claro.
+
+232
+00:17:08.280 --> 00:17:11.060
+E agora nós temos o nosso objetivo de vir para cá. Então vamos seguindo a nossa saga.
+
+233
+00:17:11.220 --> 00:17:13.000
+É isso aí e até a próxima.
+

@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:06.500
+Bom, pessoal, no vídeo anterior a gente começou a perceber que a gente está vazando responsabilidades
+
+2
+00:00:06.500 --> 00:00:09.220
+dentro da nossa classe de checkout, tá?
+
+3
+00:00:09.540 --> 00:00:15.380
+Agora, se você perceber, né, quem que de forma geral seria responsável
+
+4
+00:00:15.380 --> 00:00:19.860
+por fazer todos esses cálculos com os pedidos e tudo mais?
+
+5
+00:00:20.380 --> 00:00:24.100
+Se você perceber, a nossa própria classe de order, né?
+
+6
+00:00:24.100 --> 00:00:26.780
+O order é uma entidade muito forte aqui
+
+7
+00:00:26.780 --> 00:00:29.860
+que ele acaba concentrando todos os produtos,
+
+8
+00:00:30.260 --> 00:00:34.440
+realizando, né, todo o processo de precificação final,
+
+9
+00:00:34.540 --> 00:00:35.100
+de forma geral.
+
+10
+00:00:35.580 --> 00:00:37.380
+Então, o que a gente pode fazer é que,
+
+11
+00:00:37.660 --> 00:00:40.140
+ao invés de a gente utilizar o order como está aqui, ó,
+
+12
+00:00:40.500 --> 00:00:42.700
+que é uma classe totalmente anêmica,
+
+13
+00:00:43.240 --> 00:00:45.860
+a gente pode colocar regras de negócio nela
+
+14
+00:00:45.860 --> 00:00:52.260
+para que esses cálculos
+
+15
+00:00:52.260 --> 00:00:54.960
+não fiquem mais presos no nosso checkout.
+
+16
+00:00:55.500 --> 00:00:57.900
+Então, o que eu vou fazer aqui nesse meu caso?
+
+17
+00:00:58.340 --> 00:01:00.460
+Eu vou colocar dados que são importantes para mim,
+
+18
+00:01:00.680 --> 00:01:01.840
+que é o subtotal,
+
+19
+00:01:02.500 --> 00:01:05.320
+eu preciso também ter o meu tax,
+
+20
+00:01:05.940 --> 00:01:07.860
+preciso também ter o
+
+21
+00:01:07.860 --> 00:01:09.300
+meu custo, né?
+
+22
+00:01:09.740 --> 00:01:11.740
+De shipping, né?
+
+23
+00:01:11.740 --> 00:01:13.780
+Pra parte de entrega, e pra isso
+
+24
+00:01:13.780 --> 00:01:16.020
+eu vou precisar receber então os meus
+
+25
+00:01:16.020 --> 00:01:17.980
+itens, que nesse
+
+26
+00:01:17.980 --> 00:01:19.440
+caso vai ser o meu product
+
+27
+00:01:19.440 --> 00:01:21.540
+e a minha quantidade aqui.
+
+28
+00:01:21.540 --> 00:01:23.700
+E lembrando que esse product também
+
+29
+00:01:23.700 --> 00:01:26.060
+é uma entidade para mim aqui.
+
+30
+00:01:26.380 --> 00:01:26.740
+Beleza?
+
+31
+00:01:27.480 --> 00:01:30.820
+Agora que eu tenho essa linha,
+
+32
+00:01:31.240 --> 00:01:34.360
+eu também vou precisar de um tax, né?
+
+33
+00:01:34.480 --> 00:01:39.240
+Para eu conseguir fazer o cálculo da minha taxa, tá?
+
+34
+00:01:39.240 --> 00:01:42.800
+E nesse caso, eu vou chamar esse cara de tax service.
+
+35
+00:01:43.240 --> 00:01:46.060
+Mas eu quero fazer, deixar
+
+36
+00:01:46.060 --> 00:01:48.060
+uma coisa clara aqui pra vocês
+
+37
+00:01:48.060 --> 00:01:50.380
+pessoal, esse serviço
+
+38
+00:01:50.380 --> 00:01:51.700
+aqui de forma geral
+
+39
+00:01:51.700 --> 00:01:53.900
+ele tá muito mais
+
+40
+00:01:53.900 --> 00:01:55.780
+pra um serviço de domínio
+
+41
+00:01:55.780 --> 00:01:57.740
+do que necessariamente
+
+42
+00:01:57.740 --> 00:01:59.900
+um serviço que vai
+
+43
+00:01:59.900 --> 00:02:01.840
+calcular no banco de dados ou
+
+44
+00:02:01.840 --> 00:02:04.000
+algo desse tipo, então ao invés
+
+45
+00:02:04.000 --> 00:02:06.000
+de eu usar esse tech Calculator aqui,
+
+46
+00:02:06.460 --> 00:02:07.920
+eu vou criar, na realidade,
+
+47
+00:02:08.580 --> 00:02:10.120
+uma entidade, porque eu não quero
+
+48
+00:02:10.120 --> 00:02:12.240
+nem misturar isso com um serviço de domínio
+
+49
+00:02:12.240 --> 00:02:13.940
+pra eu passar um monte de coisa
+
+50
+00:02:13.940 --> 00:02:15.960
+pra ele, né? Eu não quero nem cair
+
+51
+00:02:15.960 --> 00:02:18.000
+nesses aspectos, inclusive, de
+
+52
+00:02:18.000 --> 00:02:20.180
+Domain Driven Design, aqui e tudo mais.
+
+53
+00:02:20.320 --> 00:02:25.020
+A única coisa que eu vou fazer é eu vou colocar isso aqui como text, legal?
+
+54
+00:02:25.600 --> 00:02:30.080
+E o shipping cost, eu também vou colocar aqui, shipping,
+
+55
+00:02:30.580 --> 00:02:35.840
+eu vou colocar aqui para mim, shipping, aqui também, beleza?
+
+56
+00:02:36.400 --> 00:02:42.700
+E a gente vai ter que, obviamente, criar esses elementos para facilitar a minha vida.
+
+57
+00:02:43.160 --> 00:02:46.320
+Então, aqui eu vou criar um arquivo chamado tex.ts
+
+58
+00:02:46.320 --> 00:02:52.600
+e nesse tex.ts eu vou pegar o que tem aqui no meu tex calculator
+
+59
+00:02:52.600 --> 00:02:58.480
+e eu vou simplesmente copiar e jogar esse cara aqui dentro.
+
+60
+00:02:58.760 --> 00:03:02.820
+E eu vou chamar esse cara de tex dessa forma aqui para mim.
+
+61
+00:03:03.520 --> 00:03:05.080
+E esse tax
+
+62
+00:03:05.080 --> 00:03:07.940
+provavelmente depois a gente vai ter que
+
+63
+00:03:07.940 --> 00:03:09.760
+ajustar ele, inclusive com o
+
+64
+00:03:09.760 --> 00:03:12.020
+construtor, eu vou fazer a mesma coisa
+
+65
+00:03:12.020 --> 00:03:13.940
+aqui pro meu shipping service. Eu vou
+
+66
+00:03:13.940 --> 00:03:15.620
+colocar ele com uma entidade chamada
+
+67
+00:03:15.620 --> 00:03:18.000
+shipping.ts
+
+68
+00:03:18.000 --> 00:03:19.620
+e esse shipping
+
+69
+00:03:19.620 --> 00:03:20.260
+service
+
+70
+00:03:20.260 --> 00:03:23.560
+eu vou colocar ele
+
+71
+00:03:23.560 --> 00:03:25.700
+aqui dentro apenas como shipping.
+
+72
+00:03:26.240 --> 00:03:26.480
+Legal?
+
+73
+00:03:26.780 --> 00:03:29.940
+E aqui ele tem os cálculos que ele também vai realizar.
+
+74
+00:03:30.440 --> 00:03:31.660
+Então, eu tenho meu shipping
+
+75
+00:03:31.660 --> 00:03:36.420
+e eu tenho a minha forma de eu conseguir calcular tudo isso para mim.
+
+76
+00:03:36.800 --> 00:03:38.840
+Agora que isso aqui para mim está mais claro,
+
+77
+00:03:39.240 --> 00:03:40.080
+o que eu vou fazer?
+
+78
+00:03:40.080 --> 00:03:42.340
+Eu vou dar um dis.subtotal.
+
+79
+00:03:43.880 --> 00:03:45.400
+E aqui eu digitei errado, né?
+
+80
+00:03:45.620 --> 00:03:46.100
+subtotal
+
+81
+00:03:46.100 --> 00:03:49.360
+meu subtotal é igual a
+
+82
+00:03:49.360 --> 00:03:50.720
+dis.calculate
+
+83
+00:03:50.720 --> 00:03:53.380
+o meu subtotal que eu tenho
+
+84
+00:03:53.380 --> 00:03:54.880
+aqui, então ficaria
+
+85
+00:03:54.880 --> 00:03:55.520
+dis.
+
+86
+00:03:58.580 --> 00:03:59.300
+na realidade não é
+
+87
+00:03:59.300 --> 00:04:01.420
+dis.calculate subtotal, é, pode ser
+
+88
+00:04:01.420 --> 00:04:02.780
+eu vou criar uma função
+
+89
+00:04:02.780 --> 00:04:05.220
+um método aqui embaixo para mim,
+
+90
+00:04:05.560 --> 00:04:08.000
+para eu fazer esse cálculo, então, agora aqui.
+
+91
+00:04:08.220 --> 00:04:09.340
+Então, eu vou fazer o seguinte, ó.
+
+92
+00:04:09.660 --> 00:04:12.600
+Eu vou colocar private calculate subtotal
+
+93
+00:04:12.600 --> 00:04:15.460
+e ele vai fazer, no final das contas,
+
+94
+00:04:15.460 --> 00:04:22.320
+a mesma coisa que essa nossa classe de checkout service está fazendo.
+
+95
+00:04:22.420 --> 00:04:25.300
+Se você pensar bem, eu estou trazendo a responsabilidade agora
+
+96
+00:04:25.300 --> 00:04:26.940
+aqui de fazer o cálculo do subtotal
+
+97
+00:04:26.940 --> 00:04:30.400
+para o minha order aqui para mim.
+
+98
+00:04:30.980 --> 00:04:32.240
+Uma outra coisa que eu também
+
+99
+00:04:32.240 --> 00:04:33.460
+já vou pedir para ele fazer
+
+100
+00:04:33.460 --> 00:04:35.060
+é um get total price,
+
+101
+00:04:35.380 --> 00:04:36.780
+porque eu vou precisar saber
+
+102
+00:04:36.780 --> 00:04:38.600
+o preço total que eu vou ter,
+
+103
+00:04:38.860 --> 00:04:41.320
+que é o subtotal, a taxa
+
+104
+00:04:41.320 --> 00:04:44.120
+e o valor do frete aqui para mim.
+
+105
+00:04:44.820 --> 00:04:45.980
+Agora, o que que eu
+
+106
+00:04:45.980 --> 00:04:47.180
+vou precisar fazer?
+
+107
+00:04:48.120 --> 00:04:50.180
+Uma vez que eu tenho o subtotal
+
+108
+00:04:50.180 --> 00:04:51.980
+calculado, eu vou colocar
+
+109
+00:04:51.980 --> 00:04:53.360
+aqui dis.tax
+
+110
+00:04:53.360 --> 00:04:55.540
+é igual a tax
+
+111
+00:04:55.540 --> 00:04:57.440
+.calculate
+
+112
+00:04:57.440 --> 00:04:59.840
+tax aqui pra mim. Então, agora ele vai
+
+113
+00:04:59.840 --> 00:05:02.220
+fazer o cálculo da minha taxa
+
+114
+00:05:02.220 --> 00:05:03.440
+e vai colocar aqui dentro.
+
+115
+00:05:04.260 --> 00:05:06.560
+E agora, eu vou colocar também que
+
+116
+00:05:06.560 --> 00:05:09.620
+this.shippingCost é igual a
+
+117
+00:05:09.620 --> 00:05:11.320
+shipping, calculateShipping,
+
+118
+00:05:11.980 --> 00:05:14.160
+vamos ver como é que é o nome que ele está aqui,
+
+119
+00:05:15.640 --> 00:05:17.100
+calculateShipping mesmo.
+
+120
+00:05:19.800 --> 00:05:21.600
+calculateShipping, como ele está aqui,
+
+121
+00:05:22.240 --> 00:05:25.900
+e ele vai fazer esse meu cálculo aqui
+
+122
+00:05:25.900 --> 00:05:27.800
+do meu shipping cost também.
+
+123
+00:05:28.400 --> 00:05:30.040
+Uma vez que eu tenho tudo isso,
+
+124
+00:05:30.140 --> 00:05:31.840
+no final das contas, eu
+
+125
+00:05:31.840 --> 00:05:33.840
+já consigo pegar
+
+126
+00:05:33.840 --> 00:05:36.280
+o preço total daquilo que eu estou precisando
+
+127
+00:05:36.280 --> 00:05:37.900
+e o que eu vou fazer agora
+
+128
+00:05:37.900 --> 00:05:39.780
+é, no final das contas,
+
+129
+00:05:39.880 --> 00:05:41.700
+criar um padrão da minha order,
+
+130
+00:05:41.900 --> 00:05:43.460
+que nesse meu caso vai ser o meu DTO.
+
+131
+00:05:43.940 --> 00:05:45.460
+Então o que eu vou fazer, eu vou aqui
+
+132
+00:05:45.460 --> 00:05:46.640
+criar um order
+
+133
+00:05:46.640 --> 00:05:49.900
+DTO.ts
+
+134
+00:05:49.900 --> 00:05:51.520
+e nesse meu order
+
+135
+00:05:51.520 --> 00:05:53.660
+DTO.ts eu simplesmente
+
+136
+00:05:53.660 --> 00:05:55.380
+vou colocar export
+
+137
+00:05:55.380 --> 00:05:57.820
+interface, order
+
+138
+00:05:57.820 --> 00:05:58.660
+DTO
+
+139
+00:05:58.660 --> 00:06:01.860
+e aqui eu vou
+
+140
+00:06:01.860 --> 00:06:03.100
+colocar itens
+
+141
+00:06:03.100 --> 00:06:05.440
+product id, a quantidade e eu vou colocar itens, product ID, a quantidade,
+
+142
+00:06:05.900 --> 00:06:08.420
+e eu vou colocar também aqui o price,
+
+143
+00:06:10.420 --> 00:06:13.720
+que vai ser um number aqui para mim.
+
+144
+00:06:15.000 --> 00:06:17.940
+Vou também colocar o total price que eu preciso,
+
+145
+00:06:18.720 --> 00:06:21.180
+o tax, quanto é o valor só de taxa,
+
+146
+00:06:21.620 --> 00:06:25.320
+e o shipping cost também eu vou colocar aqui para mim.
+
+147
+00:06:25.840 --> 00:06:34.840
+Agora que eu tenho esse padrão, inclusive aqui eu poderia já colocar o meu ID da minha order aqui também.
+
+148
+00:06:34.840 --> 00:06:43.080
+Eu vou deixar essa order sem ID porque eu não quero importar pacote do UUID ou gerar um número sequencial.
+
+149
+00:06:43.220 --> 00:06:46.640
+Só para você saber porque eu vou deixar sem UID
+
+150
+00:06:46.640 --> 00:06:49.760
+para facilitar um pouco a nossa vida aqui também.
+
+151
+00:06:50.240 --> 00:06:52.820
+E agora eu vou criar um método chamado toGTO
+
+152
+00:06:52.820 --> 00:06:56.740
+que no final das contas, esse método toGTO
+
+153
+00:06:56.740 --> 00:07:00.020
+ele vai passar um order de TO aqui para mim
+
+154
+00:07:00.020 --> 00:07:04.020
+e agora eu vou dar um return e vou torcer aqui para o meu copilot
+
+155
+00:07:04.020 --> 00:07:06.720
+ele conseguir preencher no formato que eu tô querendo.
+
+156
+00:07:07.360 --> 00:07:07.460
+Tá?
+
+157
+00:07:07.900 --> 00:07:10.140
+E o order de show eu tenho que importar.
+
+158
+00:07:10.920 --> 00:07:11.280
+Beleza?
+
+159
+00:07:11.420 --> 00:07:14.640
+Então, agora, olha só que interessante, pessoal.
+
+160
+00:07:15.360 --> 00:07:17.540
+Eu tenho tudo o que eu preciso
+
+161
+00:07:17.540 --> 00:07:20.140
+pra fazer os meus cálculos,
+
+162
+00:07:20.380 --> 00:07:22.940
+pegar o frete, pegar a taxa,
+
+163
+00:07:23.300 --> 00:07:25.240
+tudo isso concentrado no meu order.
+
+164
+00:07:25.640 --> 00:07:27.500
+E lembrando sempre, tá, pessoal?
+
+165
+00:07:28.660 --> 00:07:33.180
+Tudo isso aqui poderiam ser estratégias diferentes,
+
+166
+00:07:33.680 --> 00:07:34.820
+padrões diferentes,
+
+167
+00:07:35.160 --> 00:07:37.180
+para evitar esse acoplamento forte.
+
+168
+00:07:37.900 --> 00:07:40.180
+Não quero trazer esse aspecto aqui,
+
+169
+00:07:40.300 --> 00:07:42.620
+eu só estou focando, principalmente nesse momento,
+
+170
+00:07:42.740 --> 00:07:44.780
+no nosso single responsibility, legal?
+
+171
+00:07:45.840 --> 00:07:47.880
+E agora que eu volto aqui no meu checkout
+
+172
+00:07:47.880 --> 00:07:50.040
+service, aqui eu já posso
+
+173
+00:07:50.040 --> 00:07:51.920
+fazer diferente. O que eu posso fazer
+
+174
+00:07:51.920 --> 00:07:53.280
+é eu posso colocar const
+
+175
+00:07:53.280 --> 00:07:55.720
+order é igual a new
+
+176
+00:07:55.720 --> 00:07:57.180
+order aqui pra mim.
+
+177
+00:07:58.340 --> 00:07:59.720
+Legal? E nesse meu
+
+178
+00:07:59.720 --> 00:08:01.980
+new order eu posso colocar os meus
+
+179
+00:08:01.980 --> 00:08:03.300
+itens com os produtos,
+
+180
+00:08:04.020 --> 00:08:05.640
+posso colocar o desponto. Nesse momento eu posso escolher meus itens com os produtos, posso colocar o disponto.
+
+181
+00:08:06.420 --> 00:08:08.120
+Nesse momento, eu posso
+
+182
+00:08:08.120 --> 00:08:09.780
+escolher se eu vou passar
+
+183
+00:08:09.780 --> 00:08:11.740
+um tech service
+
+184
+00:08:11.740 --> 00:08:13.840
+que eu for colocar. Nesse caso,
+
+185
+00:08:14.000 --> 00:08:16.140
+eu vou colocar aqui pra mim
+
+186
+00:08:16.140 --> 00:08:17.300
+como entrada
+
+187
+00:08:17.300 --> 00:08:20.340
+as minhas próprias entidades
+
+188
+00:08:20.340 --> 00:08:21.300
+de
+
+189
+00:08:21.300 --> 00:08:23.240
+tax e shipping.
+
+190
+00:08:24.140 --> 00:08:26.260
+Então, eu vou colocar aqui
+
+191
+00:08:26.260 --> 00:08:28.600
+import
+
+192
+00:08:28.600 --> 00:08:31.800
+tax
+
+193
+00:08:31.800 --> 00:08:34.600
+from entity tax
+
+194
+00:08:34.600 --> 00:08:36.340
+e import
+
+195
+00:08:36.340 --> 00:08:39.000
+shipping from entity shipping
+
+196
+00:08:39.000 --> 00:08:40.900
+esse tax calculator
+
+197
+00:08:40.900 --> 00:08:41.980
+eu vou tirar daqui
+
+198
+00:08:41.980 --> 00:08:43.760
+e agora aqui
+
+199
+00:08:43.760 --> 00:08:45.840
+eu vou simplesmente colocar
+
+200
+00:08:45.840 --> 00:08:47.100
+this tax
+
+201
+00:08:47.100 --> 00:08:51.860
+eu, na realidade eu preciso adicionar
+
+202
+00:08:51.860 --> 00:08:53.080
+esse carinha aqui também, né?
+
+203
+00:08:54.460 --> 00:08:54.980
+tax
+
+204
+00:08:54.980 --> 00:08:57.440
+e o shipping aqui, tá?
+
+205
+00:08:58.940 --> 00:08:59.940
+Galera, só pra
+
+206
+00:08:59.940 --> 00:09:01.700
+você saber e novamente, tá?
+
+207
+00:09:02.120 --> 00:09:03.860
+Eu não tô querendo fazer algo complexo
+
+208
+00:09:03.860 --> 00:09:06.320
+aqui, normalmente nós embedaríamos
+
+209
+00:09:06.320 --> 00:09:08.000
+tanto o tax quanto
+
+210
+00:09:08.000 --> 00:09:10.000
+o shipping dentro de um serviço de tax
+
+211
+00:09:10.000 --> 00:09:11.680
+e shipping aqui também, tá?
+
+212
+00:09:11.900 --> 00:09:14.040
+Só pra deixar cada vez mais
+
+213
+00:09:14.040 --> 00:09:16.080
+claro isso aqui pra você, beleza?
+
+214
+00:09:17.100 --> 00:09:18.140
+Agora que eu tenho
+
+215
+00:09:18.140 --> 00:09:19.940
+esse, eu tenho
+
+216
+00:09:19.940 --> 00:09:21.480
+tax e tenho
+
+217
+00:09:21.480 --> 00:09:23.680
+diz.shipping aqui pra mim.
+
+218
+00:09:24.100 --> 00:09:26.020
+Então nesse momento eu tenho a minha
+
+219
+00:09:26.020 --> 00:09:28.100
+order, que é o que eu tava precisando.
+
+220
+00:09:28.540 --> 00:09:30.160
+Então, agora, eu não preciso
+
+221
+00:09:30.160 --> 00:09:31.980
+mais calcular tax,
+
+222
+00:09:32.300 --> 00:09:33.960
+calcular shipping cost, porque
+
+223
+00:09:33.960 --> 00:09:36.080
+o meu order, ele já consegue
+
+224
+00:09:36.080 --> 00:09:37.880
+fazer tudo isso. E eu vou
+
+225
+00:09:37.880 --> 00:09:40.100
+tirar daqui, ó, esse shipping service
+
+226
+00:09:40.100 --> 00:09:41.980
+aqui também. Lembrando
+
+227
+00:09:41.980 --> 00:09:43.560
+que eu vou deixar esse cara aqui, ó,
+
+228
+00:09:43.600 --> 00:09:45.640
+atenção, entidade,
+
+229
+00:09:46.240 --> 00:09:47.840
+tá? Somente pra
+
+230
+00:09:47.840 --> 00:09:49.500
+deixar bem claro aqui
+
+231
+00:09:49.500 --> 00:09:50.360
+pra gente.
+
+232
+00:09:51.540 --> 00:09:53.780
+E agora nós podemos ir
+
+233
+00:09:53.780 --> 00:09:56.260
+para o nosso processo
+
+234
+00:09:56.260 --> 00:09:58.100
+de realização de pagamento.
+
+235
+00:09:58.400 --> 00:09:59.960
+No próximo vídeo a gente vai
+
+236
+00:09:59.960 --> 00:10:01.180
+fazer isso aí. Vamos nessa.
+

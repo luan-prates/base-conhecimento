@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:05.740
+Pessoal, para o nosso benchmarking entre HTTP 1 e HTTP 2, nós iremos utilizar o H2Load,
+
+2
+00:00:06.340 --> 00:00:10.040
+que é uma ferramenta que faz parte de uma lib chamada NGHTTP2.
+
+3
+00:00:10.620 --> 00:00:16.040
+Vou deixar que você procure informações sobre essa lib, que você dê uma conferida no GitHub desse projeto,
+
+4
+00:00:16.120 --> 00:00:20.540
+porque é bem interessante, e que você também procure as informações de download e instalação.
+
+5
+00:00:20.960 --> 00:00:24.100
+Nessa aula, nós já vamos partir direto para a prática, tá?
+
+6
+00:00:25.860 --> 00:00:32.000
+Essa ferramenta, ela suporta tanto o HTTP versão 2, como vocês podem observar aqui, mas também funciona para o HTTP versão 1,
+
+7
+00:00:32.240 --> 00:00:39.220
+certo? E tem suporte também para SSL e TLS. Então vamos lá, vou abrir aqui o terminal, para nós
+
+8
+00:00:39.220 --> 00:00:44.100
+executarmos o nosso teste basta nós digitarmos h2load, que é o comando que nós vamos executar.
+
+9
+00:00:45.400 --> 00:00:48.200
+Aqui nós podemos testar de duas formas. Nós podemos especificar
+
+10
+00:00:48.200 --> 00:00:50.220
+uma quantidade de requisições utilizando
+
+11
+00:00:50.220 --> 00:00:52.300
+o parâmetro "-n". Nós poderíamos
+
+12
+00:00:52.300 --> 00:00:54.040
+aqui colocar, por exemplo, "-n", e
+
+13
+00:00:54.040 --> 00:00:56.020
+30 mil. O h2load, então,
+
+14
+00:00:56.080 --> 00:00:57.880
+executaria 30 mil requisições.
+
+15
+00:00:58.400 --> 00:01:00.160
+Ou, então, nós podemos passar um
+
+16
+00:01:00.160 --> 00:01:06.280
+tempo de duração. Aqui eu vou colocar 30 segundos para o nosso teste, tá? Então parâmetro menos D, o D maiúsculo
+
+17
+00:01:06.280 --> 00:01:08.400
+e colocamos aqui o tempo de duração
+
+18
+00:01:08.400 --> 00:01:10.580
+de execução do teste.
+
+19
+00:01:11.360 --> 00:01:12.220
+Nós podemos também
+
+20
+00:01:12.220 --> 00:01:14.100
+especificar um tempo de warm-up
+
+21
+00:01:14.100 --> 00:01:16.100
+ou um tempo de aquecimento. Então nós vamos
+
+22
+00:01:16.100 --> 00:01:18.100
+colocar aqui o warm-up time e nós
+
+23
+00:01:18.100 --> 00:01:19.980
+podemos colocar 5 segundos, por exemplo.
+
+24
+00:01:19.980 --> 00:01:22.220
+O H2Load então vai enviar
+
+25
+00:01:22.220 --> 00:01:26.960
+requisições durante esses 5 segundos, porém não vai computar as métricas.
+
+26
+00:01:27.320 --> 00:01:33.820
+Dessa forma nós temos ali o tempo de inicialização da nossa aplicação, que não vai afetar diretamente as nossas métricas.
+
+27
+00:01:34.460 --> 00:01:39.440
+Outro parâmetro muito importante é a quantidade de conexões que serão utilizadas ou de clients.
+
+28
+00:01:39.880 --> 00:01:43.200
+Nós vamos utilizar aqui nesse exemplo somente 5 conexões.
+
+29
+00:01:43.220 --> 00:01:44.280
+Nós vamos utilizar aqui nesse exemplo somente cinco conexões.
+
+30
+00:01:53.260 --> 00:01:53.880
+Nós podemos aqui então passar a nossa URL, HTTPS, localhost, a porta que é 5001.
+
+31
+00:01:58.000 --> 00:01:58.860
+Podemos passar aqui orders e um customer ID.
+
+32
+00:02:03.980 --> 00:02:05.880
+A questão é que nós não queremos fazer o nosso teste sempre utilizando esse mesmo Customer ID nós queremos na verdade utilizar
+
+33
+00:02:05.880 --> 00:02:07.700
+vários Customer IDs diferentes
+
+34
+00:02:07.700 --> 00:02:09.480
+no decorrer dos nossos testes
+
+35
+00:02:09.480 --> 00:02:12.080
+para esse caso nós precisamos especificar
+
+36
+00:02:12.080 --> 00:02:13.940
+aqui na verdade o parâmetro
+
+37
+00:02:13.940 --> 00:02:16.240
+i, onde nós vamos informar
+
+38
+00:02:16.240 --> 00:02:18.020
+o path de um
+
+39
+00:02:18.020 --> 00:02:19.420
+arquivo que possui
+
+40
+00:02:19.420 --> 00:02:21.460
+as rotas que nós iremos chamar
+
+41
+00:02:21.460 --> 00:02:23.340
+nesse caso eu já tenho o arquivo
+
+42
+00:02:23.340 --> 00:02:29.480
+requests.txt opaxt é ponto né beleza request.txt
+
+43
+00:02:29.480 --> 00:02:33.140
+então vamos dar uma olhada nesse arquivo é o arquivo que eu já havia criado anteriormente
+
+44
+00:02:33.140 --> 00:02:38.960
+tá e basicamente possui aqui as nossas rotas então nós temos aqui local roxo 5.001 orders
+
+45
+00:02:38.960 --> 00:02:48.100
+customer ID 1 2 e assim por diante eu criei aqui 500 500 chamadas, 500 URIs para serem utilizadas.
+
+46
+00:02:48.640 --> 00:02:56.800
+Depois que finalizar essas 500 URIs, o H2Load é responsável por começar novamente,
+
+47
+00:02:56.960 --> 00:03:01.960
+então nós não precisamos nos preocupar caso não haja URIs suficientes aqui dentro.
+
+48
+00:03:02.380 --> 00:03:06.180
+Beleza, então passei aqui o caminho do arquivo Eu utilizei um script bash mesmo
+
+49
+00:03:06.180 --> 00:03:08.080
+Para gerar esse arquivo
+
+50
+00:03:08.080 --> 00:03:09.500
+Requests.txt
+
+51
+00:03:09.500 --> 00:03:10.840
+É bem tranquilo
+
+52
+00:03:10.840 --> 00:03:14.160
+E depois disso nós podemos especificar o seguinte
+
+53
+00:03:14.160 --> 00:03:16.000
+Nós podemos aqui especificar
+
+54
+00:03:17.100 --> 00:03:19.660
+O protocolo
+
+55
+00:03:19.660 --> 00:03:21.120
+Eu vou testar primeiro
+
+56
+00:03:21.120 --> 00:03:24.080
+O protocolo HTTP versão 1
+
+57
+00:03:24.080 --> 00:03:26.360
+Basta colocar "-h1",
+
+58
+00:03:27.000 --> 00:03:28.420
+e eu vou colocar outra coisa aqui também,
+
+59
+00:03:28.420 --> 00:03:30.300
+que é a quantidade de threads, tá? Nós podemos
+
+60
+00:03:30.300 --> 00:03:32.240
+especificar quantas threads nós queremos
+
+61
+00:03:32.240 --> 00:03:34.460
+que o H2Load utilize
+
+62
+00:03:34.460 --> 00:03:36.640
+e a
+
+63
+00:03:36.640 --> 00:03:38.340
+quantidade máxima, tá, de threads que o
+
+64
+00:03:38.340 --> 00:03:40.460
+H2Load pode utilizar. Então, vou colocar
+
+65
+00:03:40.460 --> 00:03:42.240
+aqui 5, uma
+
+66
+00:03:42.240 --> 00:03:44.340
+thread pra cada uma
+
+67
+00:03:44.340 --> 00:03:45.360
+das nossas conexões.
+
+68
+00:03:45.540 --> 00:03:50.260
+Então vamos executar aqui, todos os nossos clients já foram iniciados,
+
+69
+00:03:50.400 --> 00:03:52.460
+as nossas conexões, observe que foram 5,
+
+70
+00:03:52.820 --> 00:03:55.180
+e aqui ele mostra também que o nosso tempo de warmup
+
+71
+00:03:55.180 --> 00:03:57.660
+já finalizou para cada uma das nossas threads.
+
+72
+00:03:58.120 --> 00:04:02.120
+Execução finalizada, e agora nós temos aqui algumas métricas interessantes.
+
+73
+00:04:02.120 --> 00:04:05.500
+Nós vamos na verdade olhar mais essa métrica de requisições por segundo
+
+74
+00:04:05.500 --> 00:04:07.620
+que indica o throughput da nossa
+
+75
+00:04:07.620 --> 00:04:09.960
+aplicação. O que nos interessa
+
+76
+00:04:09.960 --> 00:04:11.960
+mais aqui é a mediana. Observe que
+
+77
+00:04:11.960 --> 00:04:13.740
+nós temos 390.12
+
+78
+00:04:13.740 --> 00:04:15.480
+requisições por segundo.
+
+79
+00:04:15.980 --> 00:04:17.540
+Esse é o throughput que a nossa
+
+80
+00:04:17.540 --> 00:04:19.760
+aplicação teve
+
+81
+00:04:19.760 --> 00:04:22.140
+nesses 30 segundos de teste.
+
+82
+00:04:22.640 --> 00:04:24.100
+Agora nós vamos executar o mesmo
+
+83
+00:04:24.100 --> 00:04:28.740
+teste utilizando o protocolo HTTP versão 2.
+
+84
+00:04:28.860 --> 00:04:34.020
+Para isso, basta nós removermos essa flag aqui de HTTP 1,
+
+85
+00:04:34.380 --> 00:04:37.380
+porque por padrão H2Load eu vou utilizar o HTTP versão 2.
+
+86
+00:04:37.820 --> 00:04:40.520
+A questão é que agora nós temos um parâmetro bem interessante, tá?
+
+87
+00:04:40.900 --> 00:04:42.900
+Que é o parâmetro "-m".
+
+88
+00:04:42.900 --> 00:04:47.980
+Esse "-m", indica a quantidade máxima de requisições
+
+89
+00:04:47.980 --> 00:04:53.620
+que serão enviadas de forma simultânea em uma mesma conexão o que é chamado de multiplexação
+
+90
+00:04:53.620 --> 00:05:00.400
+que eu citei na aula anterior então no http versão 2 nós temos a funcionalidade ou a opção de utilizar
+
+91
+00:05:00.400 --> 00:05:05.420
+multiplexação dessa forma nós conseguimos economizar recursos e conseguimos também ser mais eficientes.
+
+92
+00:05:05.940 --> 00:05:07.700
+Eu vou manter aqui a mesma quantidade
+
+93
+00:05:07.700 --> 00:05:10.240
+de conexões, observe aqui 5 conexões,
+
+94
+00:05:10.740 --> 00:05:11.880
+porém agora em cada uma dessas
+
+95
+00:05:11.880 --> 00:05:14.120
+conexões o H2Load, ele pode
+
+96
+00:05:14.120 --> 00:05:16.200
+fazer até 10 chamadas
+
+97
+00:05:16.200 --> 00:05:18.160
+simultâneas, tá? Ele nunca fará mais
+
+98
+00:05:18.160 --> 00:05:20.180
+do que 10 chamadas, mas eventualmente
+
+99
+00:05:20.180 --> 00:05:22.240
+ele pode executar menos do que 10 chamadas
+
+100
+00:05:22.240 --> 00:05:31.720
+simultâneas, tá? Ele vai tentar ali executar menos do que 10 chamadas simultâneas, ele vai tentar ali executar no máximo essas 10 requisições para cada conexão. E nós veremos agora então se o nosso resultado será um pouco
+
+101
+00:05:31.720 --> 00:05:38.800
+diferente daquele que nós visualizamos. O nosso resultado com a HTTP versão 1 foi 390.12,
+
+102
+00:05:40.580 --> 00:05:42.940
+mediana.
+
+103
+00:05:44.160 --> 00:05:45.880
+Execução finalizada e nós temos aqui o nosso resultado.
+
+104
+00:05:46.900 --> 00:05:48.420
+946.86
+
+105
+00:05:48.420 --> 00:05:50.260
+requisições por segundo
+
+106
+00:05:50.260 --> 00:05:51.880
+na média, considerando
+
+107
+00:05:51.880 --> 00:05:53.900
+a mediana. Observe também
+
+108
+00:05:53.900 --> 00:05:55.800
+que nós temos aqui uma economia de
+
+109
+00:05:55.800 --> 00:05:57.840
+espaço, uma economia de dados
+
+110
+00:05:57.840 --> 00:06:01.540
+que foram transferidos. 95.93%
+
+111
+00:06:01.540 --> 00:06:02.220
+de economia.
+
+112
+00:06:02.640 --> 00:06:03.960
+Observe aqui que nós tivemos
+
+113
+00:06:03.960 --> 00:06:30.860
+644 KB de headers, enquanto para a versão 1 do HTTP2 oferece essas melhorias de eficiência,
+
+114
+00:06:30.980 --> 00:06:33.620
+de desempenho através de multiplexação.
+
+115
+00:06:34.160 --> 00:06:39.300
+Não leve tanto em consideração esse valor, essa proporção que eu alcancei aqui nesse teste,
+
+116
+00:06:39.780 --> 00:06:43.060
+porque eu estou utilizando um teste ou fazendo um teste local.
+
+117
+00:06:43.060 --> 00:06:46.760
+A minha aplicação está executando aqui na minha própria máquina, então nós temos
+
+118
+00:06:46.760 --> 00:06:51.300
+uma latência que ela é desprezível, que não faz muito sentido nós levarmos em conta.
+
+119
+00:06:51.880 --> 00:06:56.980
+Porém, quando você executa em duas máquinas diferentes, quando essa comunicação de
+
+120
+00:06:56.980 --> 00:07:02.940
+fato entre duas máquinas através da rede, com certeza esse valor aqui será bem diferente,
+
+121
+00:07:03.160 --> 00:07:05.100
+haverá uma discrepância maior.
+
+122
+00:07:05.900 --> 00:07:08.760
+O nosso propósito aqui é te mostrar como utilizar essa ferramenta,
+
+123
+00:07:08.840 --> 00:07:12.220
+te mostrar esses fatores aí que diferenciam o HTTP 1 do HTTP 2,
+
+124
+00:07:12.820 --> 00:07:16.840
+até porque o nosso foco também é maior em aplicações web, né?
+
+125
+00:07:16.840 --> 00:07:21.980
+A maioria das pessoas que estão aqui estão aprendendo mais o desenvolvimento de aplicações web,
+
+126
+00:07:22.600 --> 00:07:25.940
+por isso que nós estamos abordando mais esse conteúdo.
+
+127
+00:07:26.420 --> 00:07:29.460
+Certo? Eu espero então que você tenha gostado, essa é uma ferramenta bem simples,
+
+128
+00:07:29.800 --> 00:07:35.280
+você viu aqui que nós temos poucas métricas, mas para situações ou para cenários
+
+129
+00:07:35.280 --> 00:07:39.320
+em que não há necessidade de tantas métricas, não há tanta customização,
+
+130
+00:07:39.540 --> 00:07:47.880
+você não precisa de algo tão detalhado, é legal aprender uma ferramenta como essa tá você consegue executar um teste de carga fazer um benchmarking de uma forma
+
+131
+00:07:47.880 --> 00:07:52.660
+muito simples muito rápido é muito eficiente utilizando h2o de vejo você na
+
+132
+00:07:52.660 --> 00:07:55.240
+nossa próxima aula
+

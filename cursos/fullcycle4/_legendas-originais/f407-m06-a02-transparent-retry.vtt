@@ -1,0 +1,650 @@
+WEBVTT
+
+1
+00:00:00.160 --> 00:00:05.060
+Pessoal, numa chamada de RPC, nós temos basicamente quatro componentes aqui em bem alto nível.
+
+2
+00:00:05.560 --> 00:00:09.820
+Nós temos primeiro o Client Application, que foi aquilo que nós desenvolvemos em Node,
+
+3
+00:00:09.980 --> 00:00:14.460
+nos módulos anteriores, onde nós simplesmente criamos a nossa mensagem
+
+4
+00:00:14.460 --> 00:00:19.260
+e pedimos para o client do RPC enviar essa mensagem através da rede.
+
+5
+00:00:19.700 --> 00:00:26.100
+Então, a lib do RPC recebe essa mensagem, faz ali o processo de serialização da mensagem
+
+6
+00:00:26.100 --> 00:00:28.500
+e envia para o server através da
+
+7
+00:00:28.500 --> 00:00:30.220
+rede. Quando a mensagem
+
+8
+00:00:30.220 --> 00:00:32.520
+chega aqui na nossa aplicação do lado do server
+
+9
+00:00:32.520 --> 00:00:34.260
+quem recebe essa mensagem
+
+10
+00:00:34.260 --> 00:00:36.620
+é a lib do gRPC server
+
+11
+00:00:36.620 --> 00:00:38.260
+que faz ali o parse da
+
+12
+00:00:38.260 --> 00:00:40.280
+mensagem e então entrega
+
+13
+00:00:40.280 --> 00:00:42.180
+para o nosso handler aqui em server
+
+14
+00:00:42.180 --> 00:00:44.220
+application, considerando aquilo que
+
+15
+00:00:44.220 --> 00:00:46.540
+nós desenvolvemos ali no C Sharp considerando aquilo que nós desenvolvemos ali no C Sharp.
+
+16
+00:00:46.660 --> 00:00:50.160
+Então, aquilo que nós desenvolvemos no C Sharp é o server application.
+
+17
+00:00:50.860 --> 00:00:55.060
+E existem três pontos em que pode acontecer um erro de comunicação,
+
+18
+00:00:55.220 --> 00:00:56.420
+um erro na nossa chamada.
+
+19
+00:00:56.800 --> 00:01:00.900
+O primeiro ponto é aqui na lib do gRPC,
+
+20
+00:01:01.380 --> 00:01:04.400
+que acontece quando a nossa chamada nem mesmo sai do client,
+
+21
+00:01:04.520 --> 00:01:06.160
+nem mesmo é enviada para o server.
+
+22
+00:01:06.900 --> 00:01:10.620
+Um segundo ponto onde um erro pode acontecer é aqui na lib do gRPC.
+
+23
+00:01:11.180 --> 00:01:16.100
+A chamada chega somente até essa lib, porém ela não é entregue ao nosso render.
+
+24
+00:01:16.740 --> 00:01:21.620
+E por fim, claro, existe o cenário em que o erro acontece aqui dentro de server application.
+
+25
+00:01:22.220 --> 00:01:26.640
+Seja uma exceção ou um erro que nós validamos ali o request,
+
+26
+00:01:26.780 --> 00:01:28.300
+então nós retornamos o status de erro,
+
+27
+00:01:28.720 --> 00:01:32.840
+ou então uma exceção que nós não tratamos aqui em server application.
+
+28
+00:01:33.480 --> 00:01:35.500
+Nesse último cenário do server application,
+
+29
+00:01:35.920 --> 00:01:38.760
+não existe o que nós chamamos de retry transparente,
+
+30
+00:01:38.840 --> 00:01:41.740
+que é o retry que acontece pelo próprio client,
+
+31
+00:01:41.740 --> 00:01:46.160
+que o próprio client faz sem nós configurarmos uma retry policy.
+
+32
+00:01:46.680 --> 00:01:48.600
+Nesses casos de server application,
+
+33
+00:01:49.100 --> 00:01:53.700
+só acontecerá o retry caso a gente tenha uma política de retry
+
+34
+00:01:53.700 --> 00:01:58.040
+que permita que aquela mensagem seja enviada novamente.
+
+35
+00:01:58.620 --> 00:02:00.860
+Agora, para os dois primeiros cenários,
+
+36
+00:02:00.980 --> 00:02:02.520
+o cenário 1 e o cenário 2,
+
+37
+00:02:02.520 --> 00:02:06.360
+o próprio client do gRPC, sem nós configurarmos
+
+38
+00:02:06.360 --> 00:02:07.780
+nada, pode executar algumas
+
+39
+00:02:07.780 --> 00:02:09.900
+retentativas, tá? Bom,
+
+40
+00:02:10.160 --> 00:02:11.880
+é importante que a gente saiba que essas
+
+41
+00:02:11.880 --> 00:02:13.900
+retentativas aconteçam, tá? Porém, isso daqui
+
+42
+00:02:13.900 --> 00:02:15.920
+já está implementado, não vai precisar
+
+43
+00:02:15.920 --> 00:02:17.460
+muito da nossa atuação.
+
+44
+00:02:18.220 --> 00:02:20.100
+No primeiro cenário, onde a chamada
+
+45
+00:02:20.100 --> 00:02:21.400
+lá nem mesmo sai
+
+46
+00:02:21.400 --> 00:02:23.840
+do gRPC client lib,
+
+47
+00:02:27.860 --> 00:02:28.560
+acontece geralmente por algum problema no load balance.
+
+48
+00:02:31.940 --> 00:02:32.260
+E esse daqui é um ponto que nós não vamos entrar aqui em detalhes,
+
+49
+00:02:37.300 --> 00:02:38.340
+porque não está no escopo do curso abordar o load balancing aqui em gRPC,
+
+50
+00:02:39.940 --> 00:02:40.280
+mas eu vou simplesmente dar um overview.
+
+51
+00:02:44.000 --> 00:02:44.200
+Aqui em gRPC nós podemos utilizar load balancing do lado do client,
+
+52
+00:02:46.940 --> 00:02:50.720
+então nós não precisamos de ter um intermediário geralmente nós temos nas nossas aplicações REST
+
+53
+00:02:50.720 --> 00:02:53.960
+é bem comum que a gente tenha um load balancer do lado do server
+
+54
+00:02:53.960 --> 00:03:00.280
+que vai resolver para o back-end que esteja disponível
+
+55
+00:03:00.280 --> 00:03:02.540
+ou que tenha menos requisições enfileiradas
+
+56
+00:03:02.540 --> 00:03:05.360
+aqui no gRPC nós podemos ter esse cenário,
+
+57
+00:03:05.440 --> 00:03:08.200
+mas nós temos um cenário em que o load balancing
+
+58
+00:03:08.200 --> 00:03:10.360
+pode acontecer do lado do client.
+
+59
+00:03:11.100 --> 00:03:14.120
+Então o client pode ter ali um target, um DNS,
+
+60
+00:03:14.680 --> 00:03:17.700
+que ele vai enviar para o servidor de DNS.
+
+61
+00:03:18.060 --> 00:03:20.620
+Esse DNS vai retornar uma lista de IPs
+
+62
+00:03:20.620 --> 00:03:24.200
+que são resolvidos para aquele nome específico,
+
+63
+00:03:24.260 --> 00:03:26.080
+para aquele DNS name específico
+
+64
+00:03:26.080 --> 00:03:27.780
+então o client application
+
+65
+00:03:27.780 --> 00:03:29.500
+na verdade o client
+
+66
+00:03:29.500 --> 00:03:31.700
+lib, aqui o gRPC client lib
+
+67
+00:03:31.700 --> 00:03:34.240
+vai escolher um daqueles IPs
+
+68
+00:03:34.240 --> 00:03:36.320
+para enviar a sua chamada
+
+69
+00:03:36.320 --> 00:03:38.460
+e aqui ele pode aplicar diversas
+
+70
+00:03:38.460 --> 00:03:40.160
+diversas lógicas
+
+71
+00:03:40.160 --> 00:03:41.980
+de load balance, ele pode aplicar o
+
+72
+00:03:41.980 --> 00:03:44.080
+round robin, ele pode escolher
+
+73
+00:03:44.080 --> 00:03:45.420
+um daqueles IPs
+
+74
+00:03:45.420 --> 00:03:48.060
+e sempre enviar para aquele IP se ele estiver
+
+75
+00:03:48.060 --> 00:03:50.060
+disponível, enfim, existem algumas
+
+76
+00:03:50.060 --> 00:03:51.980
+policies de load balancing que
+
+77
+00:03:51.980 --> 00:03:53.980
+nós podemos configurar. Existe
+
+78
+00:03:53.980 --> 00:03:56.200
+também um outro tipo de load balancing
+
+79
+00:03:56.200 --> 00:03:57.920
+que é o load balancing que eles
+
+80
+00:03:57.920 --> 00:03:59.160
+chamam de look aside
+
+81
+00:03:59.160 --> 00:04:01.860
+load balancing, onde
+
+82
+00:04:01.860 --> 00:04:03.840
+o nosso client vai consultar
+
+83
+00:04:03.840 --> 00:04:10.380
+esse carinha aqui e esse look aside load balancer é responsável por dizer qual é o server
+
+84
+00:04:10.380 --> 00:04:15.700
+aqui do lado do back-end que está disponível para receber chamadas.
+
+85
+00:04:16.300 --> 00:04:19.360
+Então primeiro o client envia para o load balancer,
+
+86
+00:04:19.360 --> 00:04:22.660
+o load balancer de acordo com as regras definidas aqui dentro,
+
+87
+00:04:23.260 --> 00:04:25.040
+escolhe um server disponível
+
+88
+00:04:25.040 --> 00:04:27.280
+e retorna com esse server para o client.
+
+89
+00:04:27.380 --> 00:04:30.040
+Então o client estabelece uma comunicação com esse server.
+
+90
+00:04:30.480 --> 00:04:35.960
+Observe aqui o passo 1, passo 2, comunicação entre o client e o server, e depois o server
+
+91
+00:04:35.960 --> 00:04:37.400
+retorna uma resposta.
+
+92
+00:04:38.500 --> 00:04:44.980
+Porém, é claro que pode haver situações, podem ter aqui cenários onde esse load balancer
+
+93
+00:04:44.980 --> 00:04:45.380
+aqui, ele não retorna nenhum server. haver situações, podem ter aqui cenários onde esse load balancer aqui
+
+94
+00:04:45.380 --> 00:04:47.400
+ele não retorna nenhum server.
+
+95
+00:04:47.840 --> 00:04:50.040
+Às vezes é porque não tem nenhum server disponível,
+
+96
+00:04:50.480 --> 00:04:51.300
+às vezes é porque
+
+97
+00:04:51.300 --> 00:04:53.940
+existe um
+
+98
+00:04:53.940 --> 00:04:55.980
+circuit breaker acontecendo aqui,
+
+99
+00:04:56.460 --> 00:04:58.140
+os servers estão com algum problema,
+
+100
+00:04:58.140 --> 00:05:00.060
+aconteceu algum problema, ou então há uma sobrecarga
+
+101
+00:05:00.060 --> 00:05:02.220
+muito grande de trabalho, então
+
+102
+00:05:02.220 --> 00:05:04.140
+o load balancer diz que não há
+
+103
+00:05:04.140 --> 00:05:05.040
+nenhum server disponível
+
+104
+00:05:05.040 --> 00:05:07.660
+e pede para que o cliente não envie nenhuma requisição.
+
+105
+00:05:08.280 --> 00:05:10.840
+Então em alguns cenários pode acontecer o retry.
+
+106
+00:05:11.100 --> 00:05:16.140
+O retry vai acontecer quando o load balancer aqui, o look aside load balancer,
+
+107
+00:05:16.600 --> 00:05:18.400
+retorna um erro do tipo transiente.
+
+108
+00:05:18.940 --> 00:05:22.420
+Às vezes os servers estão com uma determinada sobrecarga de trabalho,
+
+109
+00:05:22.580 --> 00:05:26.860
+mas o cliente pode enviar daqui a alguns segundos a mensagem
+
+110
+00:05:26.860 --> 00:05:29.680
+e então já haverá algum server disponível.
+
+111
+00:05:30.000 --> 00:05:37.280
+Nesse caso, o retry se aplica e a lib do gRPC fará o retry de forma automática sem que a gente tenha um retry policy.
+
+112
+00:05:37.800 --> 00:05:43.340
+Porém, no caso de um circuit breaker em que não pode haver mais requisições,
+
+113
+00:05:43.580 --> 00:05:46.000
+existe algum problema aqui do lado do back-end
+
+114
+00:05:46.000 --> 00:05:47.860
+esse load balancer
+
+115
+00:05:47.860 --> 00:05:49.760
+ele vai enviar um sinal de drop
+
+116
+00:05:49.760 --> 00:05:52.040
+ou seja, descarta essa requisição
+
+117
+00:05:52.040 --> 00:05:54.360
+nesse caso o client vai descartar
+
+118
+00:05:54.360 --> 00:05:56.080
+a mensagem e não vai
+
+119
+00:05:56.080 --> 00:05:57.920
+enviar aquela mensagem novamente
+
+120
+00:05:57.920 --> 00:05:59.920
+vai simplesmente interromper o processo
+
+121
+00:05:59.920 --> 00:06:01.880
+ali naquele momento, certo?
+
+122
+00:06:02.000 --> 00:06:04.140
+então nesse cenário
+
+123
+00:06:04.140 --> 00:06:06.520
+no cenário de erro transiente,
+
+124
+00:06:06.660 --> 00:06:09.000
+que o load balancer envia um erro transiente,
+
+125
+00:06:09.240 --> 00:06:12.640
+o gRPC client lib vai fazer a retentativa.
+
+126
+00:06:12.800 --> 00:06:14.900
+Caso o load balancer envia um drop,
+
+127
+00:06:15.540 --> 00:06:17.640
+nesse caso, não há retentativas
+
+128
+00:06:17.640 --> 00:06:20.080
+e a chamada é interrompida aqui mesmo,
+
+129
+00:06:20.460 --> 00:06:21.900
+sem chegar no server, beleza?
+
+130
+00:06:22.400 --> 00:06:24.260
+Então, temos esse cenário aqui
+
+131
+00:06:24.260 --> 00:06:28.180
+em que a chamada é interrompida do lado do client,
+
+132
+00:06:28.700 --> 00:06:38.160
+mas nós temos também, opa, voltei aqui, nós temos também o cenário em que o load balancer retorna com o serviço válido,
+
+133
+00:06:39.160 --> 00:06:45.540
+a mensagem é enviada, porém acontece algum problema no meio do caminho.
+
+134
+00:06:45.980 --> 00:06:48.680
+Às vezes a conexão é interrompida no meio do caminho,
+
+135
+00:06:49.080 --> 00:06:51.780
+então nesse caso nós também temos a retentativa.
+
+136
+00:06:51.980 --> 00:06:57.220
+Sempre que há essa interrupção, às vezes o client tem o IP do server,
+
+137
+00:06:57.780 --> 00:07:00.700
+tenta se comunicar, tenta estabelecer uma comunicação,
+
+138
+00:07:01.260 --> 00:07:05.740
+porém acontece algum problema nesse processo.
+
+139
+00:07:06.160 --> 00:07:10.460
+Nesse caso, a Libby vai retentar, ela vai efetuar aqui a retentativa.
+
+140
+00:07:10.920 --> 00:07:17.300
+Agora, quando a comunicação é estabelecida com sucesso e o cliente começa a enviar a mensagem,
+
+141
+00:07:17.360 --> 00:07:22.600
+a mensagem chega aqui, porém não chega no server application a uma retentativa.
+
+142
+00:07:22.860 --> 00:07:27.440
+Nesse caso, a Libby fará somente uma retentativa. Nesse caso, a Lib fará somente uma retentativa.
+
+143
+00:07:27.840 --> 00:07:33.180
+Mas aí você pode se perguntar, como o client sabe que a mensagem chegou até aqui no ponto 2
+
+144
+00:07:33.180 --> 00:07:34.860
+e não chegou no ponto 3?
+
+145
+00:07:35.500 --> 00:07:40.140
+Bom, existe um cenário que é quando há uma sobrecarga aqui na rede.
+
+146
+00:07:40.140 --> 00:07:45.700
+Há uma sobrecarga na rede e o stream deve ser interrompido.
+
+147
+00:07:45.980 --> 00:07:51.500
+Nesse caso, quando o stream é interrompido, a mensagem começou a ser enviada,
+
+148
+00:07:52.060 --> 00:07:56.800
+porém, houve essa interrupção do stream e nesse caso o client recebe um sinal,
+
+149
+00:07:57.240 --> 00:08:03.660
+ele recebe um frame que indica que o stream foi interrompido por causa dessa sobrecarga aqui na rede.
+
+150
+00:08:04.240 --> 00:08:08.200
+Então, nesse caso, o client sabe que a mensagem chegou até a lib
+
+151
+00:08:08.200 --> 00:08:10.640
+aqui do lado do server, porém não bateu na application.
+
+152
+00:08:11.300 --> 00:08:11.640
+Beleza?
+
+153
+00:08:12.200 --> 00:08:17.020
+Então, nesse caso, como eu mencionei, haverá uma única retentativa
+
+154
+00:08:17.020 --> 00:08:23.100
+e depois será aplicada a lógica de retry que nós configuramos na aplicação.
+
+155
+00:08:23.100 --> 00:08:25.660
+Caso haja uma policy de retry, se essa policy de retry que nós configuramos na aplicação. Caso haja uma policy de retry,
+
+156
+00:08:29.520 --> 00:08:31.180
+se essa policy de retry permitir retentativas para esse cenário específico,
+
+157
+00:08:31.500 --> 00:08:34.140
+então essas retentativas acontecerão.
+
+158
+00:08:34.680 --> 00:08:35.020
+Beleza?
+
+159
+00:08:35.460 --> 00:08:36.060
+Agora aqui,
+
+160
+00:08:36.940 --> 00:08:40.140
+erros no server application vai depender da nossa policy de retry,
+
+161
+00:08:40.140 --> 00:08:42.540
+sobre a qual nós falaremos na próxima aula.
+
+162
+00:08:42.980 --> 00:08:43.540
+Vejo você lá.
+

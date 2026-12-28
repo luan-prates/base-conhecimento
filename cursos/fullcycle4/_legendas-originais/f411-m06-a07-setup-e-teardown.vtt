@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.300
+Pessoal, adicionei duas funções aqui no nosso arquivo de testes, que são as funções de setup e de turn-on.
+
+2
+00:00:05.760 --> 00:00:11.600
+Como o próprio nome sugere, a função de setup é executada antes de fato da execução dos nossos stages,
+
+3
+00:00:12.160 --> 00:00:14.180
+ou de acordo com o que nós definimos aqui em options.
+
+4
+00:00:14.660 --> 00:00:20.180
+Então, antes de executar essa função default pela primeira vez, o K6 executa a função setup.
+
+5
+00:00:21.200 --> 00:00:23.020
+E observe que eu estou retornando aqui um valor.
+
+6
+00:00:26.240 --> 00:00:33.020
+Então, quando nós retornamos um valor dentro da função de setup o cá 6 armazena esse valor e o que é interessante é que quando um novo virtual
+
+7
+00:00:33.020 --> 00:00:40.340
+e usar é criado o cá 6 cria uma cópia desse valor retornado pela função e disponibiliza aqui dentro
+
+8
+00:00:40.340 --> 00:00:46.360
+da função de fogo então nós conseguimos receber essa informação que foi retornada no setup aqui dentro.
+
+9
+00:00:46.840 --> 00:00:50.020
+Então aqui nesse Deira eu vou ter agora o token e o payload.
+
+10
+00:00:50.600 --> 00:00:55.860
+Lembrando que para cada usuário virtual é criada uma cópia desse valor.
+
+11
+00:00:55.860 --> 00:01:02.580
+O K6 executa a função setup uma única vez, armazena esse valor e à medida que ele adiciona usuários virtuais,
+
+12
+00:01:03.000 --> 00:01:06.120
+ele cria cópias deste valor aqui retornado
+
+13
+00:01:06.120 --> 00:01:07.580
+pela função, certo?
+
+14
+00:01:08.000 --> 00:01:09.500
+É importante ter isso bem claro
+
+15
+00:01:09.500 --> 00:01:11.980
+enquanto você estiver desenvolvendo
+
+16
+00:01:11.980 --> 00:01:13.960
+os seus testes, porque isso pode
+
+17
+00:01:13.960 --> 00:01:15.680
+aumentar muito o consumo de recursos
+
+18
+00:01:15.680 --> 00:01:17.800
+quando você estiver executando os testes.
+
+19
+00:01:17.920 --> 00:01:20.140
+Se você tiver mil usuários virtuais,
+
+20
+00:01:20.620 --> 00:01:22.220
+serão criadas mil cópias
+
+21
+00:01:22.220 --> 00:01:23.900
+do que você retornar
+
+22
+00:01:23.900 --> 00:01:25.160
+aqui na função setup. Entãoias do que você retornar aqui na função setup.
+
+23
+00:01:31.000 --> 00:01:31.520
+Então imagina que você retorne o conteúdo de um arquivo JSON que você acabou de ler.
+
+24
+00:01:34.720 --> 00:01:37.900
+Você está testando, por exemplo, a criação de pedidos e você tem os payloads para a criação desses pedidos
+
+25
+00:01:37.900 --> 00:01:40.100
+em um arquivo JSON de 1 MB, por exemplo.
+
+26
+00:01:40.100 --> 00:01:48.340
+Se você tem mil usuários virtuais, você vai estar criando cópias deixa arquivo mil vezes para
+
+27
+00:01:48.340 --> 00:01:53.800
+cada um desses usuários tá então que isso fique bem claro nós veremos uma forma de nós utilizarmos
+
+28
+00:01:53.800 --> 00:02:00.160
+isso porém era em outra aula tá e agora nós conseguimos então fazer a utilização de cedeira
+
+29
+00:02:00.160 --> 00:02:08.100
+eu coloquei aqui tolki porque algo que nós vamos precisar várias vezes, é algo bem comum, uma necessidade comum quando nós estamos testando APIs.
+
+30
+00:02:08.440 --> 00:02:12.420
+Aqui eu estou colocando o valor hardcode, porém, você poderia, sem nenhum problema,
+
+31
+00:02:12.900 --> 00:02:15.980
+utilizar o módulo HTTP com as suas credenciais,
+
+32
+00:02:16.020 --> 00:02:19.240
+é claro que essas credenciais teriam que estar ali em variáveis de ambiente,
+
+33
+00:02:19.920 --> 00:02:29.420
+então você obteria o token, essa chamada seria feita uma única vez e você reutilizaria esse mesmo token durante toda a execução dos seus testes.
+
+34
+00:02:29.620 --> 00:02:32.760
+Mas aqui eu estou colocando de forma hardcode.
+
+35
+00:02:32.760 --> 00:02:40.580
+E eu consigo então passar esse token da seguinte forma, nós conseguimos passar parâmetros aqui para a chamada do nosso GET.
+
+36
+00:02:40.800 --> 00:02:45.940
+Primeiro eu vou criar essa constante de parâmetros, dessa forma, obtendo o
+
+37
+00:02:45.940 --> 00:02:48.000
+token, acessando aqui
+
+38
+00:02:48.000 --> 00:02:50.200
+data.token, tá? Dentro de parâmetros
+
+39
+00:02:50.200 --> 00:02:51.980
+nós temos os headers e eu estou utilizando
+
+40
+00:02:51.980 --> 00:02:53.700
+o header de authorization.
+
+41
+00:02:54.200 --> 00:02:55.500
+E aqui basta eu passar, então,
+
+42
+00:02:56.120 --> 00:02:57.700
+os parâmetros. Agora,
+
+43
+00:02:58.080 --> 00:03:00.080
+eu vou pegar aqui também um id de forma
+
+44
+00:03:00.080 --> 00:03:01.720
+aleatória, não de forma aleatória, tá?
+
+45
+00:03:01.740 --> 00:03:11.160
+Vou mostrar pra vocês uma forma interessante nós obtemos nós temos aqui o nosso payload então nós vamos precisar obter aqui o o ID a partir de beira
+
+46
+00:03:11.160 --> 00:03:17.700
+ponto pelo de mais qual o índice Nossa sessão nós poderíamos utilizar mev renda o aqui e seria então
+
+47
+00:03:17.700 --> 00:03:26.480
+de forma aleatória multiplicando pela quantidade de itens dentro do nosso nossa Rei porém nós conseguimos utilizar o que é chamado aqui de
+
+48
+00:03:26.480 --> 00:03:34.520
+variáveis de execução de contexto tá ou variáveis contexto de execução nós podemos importar aqui
+
+49
+00:03:34.520 --> 00:03:41.240
+esse exec nos nossos testes então deixa eu pegar aqui essa informação exec beleza deixa eu voltar
+
+50
+00:03:41.240 --> 00:03:46.820
+aqui importar para que eu não esqueça e agora nós conseguimos acessar todas essas variáveis de contexto.
+
+51
+00:03:47.020 --> 00:03:55.480
+Então, nós conseguimos, por exemplo, obter a informação de quantos usuários virtuais ativos nós temos na execução do nosso teste,
+
+52
+00:03:55.940 --> 00:03:58.600
+quantas iterações foram completadas, foram interrompidas.
+
+53
+00:03:59.220 --> 00:04:03.500
+Essas daqui são todas relacionadas à instância onde está executando o K6,
+
+54
+00:04:03.600 --> 00:04:05.380
+porque nós podemos também executar
+
+55
+00:04:05.380 --> 00:04:11.220
+o K6 de forma distribuída nós temos informações relacionadas a cenário falaremos sobre cenários
+
+56
+00:04:11.220 --> 00:04:16.980
+um pouco mais adiante tá e temos também aqui informações relacionadas aos usuários virtuais
+
+57
+00:04:16.980 --> 00:04:25.720
+eu gostaria de utilizar melhor dizendo essa variável aqui que é a interação na instância. Então, para cada usuário virtual, nós teremos
+
+58
+00:04:25.720 --> 00:04:28.060
+essa variável aqui que indica em qual
+
+59
+00:04:28.060 --> 00:04:30.180
+interação que aquele
+
+60
+00:04:30.180 --> 00:04:31.960
+usuário virtual está naquele
+
+61
+00:04:31.960 --> 00:04:34.000
+momento, tá? Então, deixa eu pegar essa variável
+
+62
+00:04:34.000 --> 00:04:35.920
+aqui e agora
+
+63
+00:04:35.920 --> 00:04:37.160
+eu vou
+
+64
+00:04:37.160 --> 00:04:40.200
+utilizá-la como o índice
+
+65
+00:04:40.200 --> 00:04:42.060
+do meu data, tá? Então, exec
+
+66
+00:04:42.060 --> 00:04:43.900
+deu o iterations, iteration
+
+67
+00:04:43.900 --> 00:04:46.360
+em instância. E é claro que nós temos um
+
+68
+00:04:46.360 --> 00:04:51.460
+problema aqui tá porque se nós tivermos mais de mil interações nós vamos tentar acessar um índice
+
+69
+00:04:51.460 --> 00:04:57.220
+que não existe aqui no nosso Array porém nós conseguimos contornar isso utilizando a função
+
+70
+00:04:57.220 --> 00:05:05.760
+de módulo e utilizando aqui beira.com.br dessa forma nós não teremos mais nenhum problema
+
+71
+00:05:05.760 --> 00:05:06.840
+nós podemos agora então
+
+72
+00:05:06.840 --> 00:05:09.600
+simplesmente logar o nosso id para nós vermos
+
+73
+00:05:09.600 --> 00:05:10.840
+isso funcionando na prática
+
+74
+00:05:10.840 --> 00:05:13.720
+beleza, e agora nós podemos fazer
+
+75
+00:05:13.720 --> 00:05:15.440
+essa concatenação da seguinte forma
+
+76
+00:05:15.440 --> 00:05:17.860
+vamos concatenar aqui
+
+77
+00:05:17.860 --> 00:05:19.520
+utilizar a interpelação de string
+
+78
+00:05:19.520 --> 00:05:27.120
+e beleza, temos aqui o nosso ID.
+
+79
+00:05:27.380 --> 00:05:28.240
+E eu acho que é isso, tá?
+
+80
+00:05:28.540 --> 00:05:31.760
+Observe também que eu consigo receber esse data dentro do ternal.
+
+81
+00:05:32.540 --> 00:05:33.780
+Então, vamos executar agora.
+
+82
+00:05:35.260 --> 00:05:37.420
+Beleza, os nossos testes estão sendo executados.
+
+83
+00:05:37.480 --> 00:05:38.640
+Vamos dar uma olhada aqui nos logs.
+
+84
+00:05:39.260 --> 00:05:43.600
+E nós temos aqui os nossos logs sendo exibidos sem nenhum problema, tá?
+
+85
+00:05:43.640 --> 00:05:46.540
+Observe que vai incrementando aqui
+
+86
+00:05:46.540 --> 00:05:52.840
+de acordo com a execução isso é esse incremento é para cada usuário virtual porque nós estamos
+
+87
+00:05:52.840 --> 00:05:58.420
+utilizando a variável do contexto a variável de contexto relacionado ao usuário virtual e
+
+88
+00:05:58.420 --> 00:06:07.160
+nós tivemos aqui a execução sem nenhum problema o status foi de 200 em todas as nossas requisições e todos os nossos resultados não foram uma lista vazia.
+
+89
+00:06:07.580 --> 00:06:14.420
+E aqui nós temos também o log do turn down, observe também que ele foi executado uma única vez.
+
+90
+00:06:14.900 --> 00:06:20.360
+Nós temos aqui também no começo, deixa eu verificar, eu pensei que eu tinha colocado aqui um log de setup, não coloquei,
+
+91
+00:06:20.700 --> 00:06:25.700
+mas deu para entender aqui a lógica, o setup executado uma vez, o ter-dau executado uma vez,
+
+92
+00:06:26.080 --> 00:06:31.000
+muito útil quando você estiver, por exemplo, tentando, precisando obter uma credencial de acesso.
+
+93
+00:06:31.520 --> 00:06:35.120
+Dessa forma, nós estamos dando o exame dessa aula, na próxima aula nós vamos dar uma olhada em como nós conseguimos
+
+94
+00:06:35.120 --> 00:06:40.740
+otimizar o carregamento de informações para nós não criarmos essas cópias para cada usuário virtual.
+
+95
+00:06:41.180 --> 00:06:41.640
+Vejo você lá!
+

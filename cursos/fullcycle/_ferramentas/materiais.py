@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
-R=Path(__file__).resolve().parent.parent; M=R/'_materiais'; M.mkdir(exist_ok=True)
+R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parent.parent; M=R/'_materiais'; M.mkdir(exist_ok=True)
 SO_LINK=('forms.gle','survey.hsforms.com','amzn.to','youtu.be','www.youtube.com','portal.fullcycle.com.br','link.excalidraw.com')
 def get(u,n=30_000_000):
     err=None

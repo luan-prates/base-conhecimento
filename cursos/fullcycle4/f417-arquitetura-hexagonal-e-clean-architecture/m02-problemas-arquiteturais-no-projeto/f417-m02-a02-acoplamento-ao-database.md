@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 4.0"
+disciplina: "Arquitetura Hexagonal e Clean Architecture"
+modulo: "Problemas Arquiteturais no Projeto"
+aula: 2
+titulo: "Acoplamento ao database"
+duracao: "09:18"
+status: transcrita
+conteudo_id: 17332
+video_id: "a657a412-63b3-4482-9b73-81d16b84c8f9"
+temas: []
+---
+
+# Acoplamento ao database
+
+[Full Cycle 4.0](../../00-full-cycle-4.md) › [Arquitetura Hexagonal e Clean Architecture](../f417-arquitetura-hexagonal-e-clean-architecture.md) › [Problemas Arquiteturais no Projeto](f417-m02-problemas-arquiteturais-no-projeto.md)
+
+← [Introdução aos problemas arquiteturais](../m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) · [Acoplamento ao framework](../m02-problemas-arquiteturais-no-projeto/f417-m02-a03-acoplamento-ao-framework.md) →
+
+## Transcrição
+
+**[00:00]** Nesta aula, nós vamos ver o primeiro problema do projeto, que é o acoplamento ao banco de dados. Estar acoplado ao banco significa que nós estamos enraizado ao Postgres, que é a ferramenta que nós estamos utilizando. A conexão está totalmente visível em todos os lugares, temos queries hardcoded espalhadas, temos o código SQL do Postgres viralizado em todo o projeto. podemos ver isso acessando o app.ts. Temos esse objeto, principalmente esse sqldb, com vários métodos espalhados ao longo do código. Então tem sql, insert, enfim. Qualquer mudança do Postgres vai acarretar em mudanças diretas nesses lugares, eles estão espalhados pelo código.
+
+**[00:57]** justamente o que representa essa arquitetura porque os nossos agentes que são os middleware e os controllers eles acessam diretamente o banco de dados então para que nós entendamos os problemas eu dividi em dois pontos Mesmo que nós estamos com uma visão mais arquitetural, mas eu quero falar também da parte técnica. Então nós vamos ver as consequências técnicas desse acoplamento e também as consequências arquiteturais. Vamos falar das consequências técnicas. A primeira coisa que vai acontecer, na verdade não é a primeira, nós temos vários problemas, mas dentre as mais importantes, são os testes lentos e frágeis. Porque se eu dependo sempre do banco de dados, pegando aqui o caso do login do usuário, que está no app.ts, eu tenho a validação se o usuário e senha foram passados. Aí tem a consulta para depois avaliar a questão da senha. Eu poderia testar o match da senha sem o banco de dados? Eu precisaria consultar um usuário de lá.
+
+**[02:07]** poderia validar a geração do JWT não precisaria também do banco mas como eu tenho esse SQL direto aqui eu vou ter que sempre levantar o banco criar as tabelas deixar as tabelas com os dados pertinentes e o banco de dados sempre vai ser essa dependência eu vou ter que levantar preparar ele para todo o teste isso tem um custo então os testes vão ser mais lentos ou até muito lentos dependendo do que você trabalha você pode falar assim poxa não mas com javascript principalmente a gente poderia fazer mocs aí tem aquele caminho né você começa a fazer mocs dá pra fazer o mock desse sqldb, então você vai ter que preparar os mocks acaba que você vai ter uma infinidade de mocks que provavelmente não vão ser reusáveis vai ficar cada vez mais chato ficar criando esses mocks, um arquivo enorme ou vários arquivos que você já perde o controle E aí, mesmo assim, você vai ser desincentivado por essa experiência toda ruim do projeto, a não criar toda a variedade de testes necessária, que aqui nós poderíamos passar vários cenários para poder, de fato, avaliar se o JWT é gerado corretamente, se com determinadas senhas, se não tem nenhum furo de segurança, enfim, teríamos que testar várias coisas.
+
+**[03:39]** Mas aí você é desincentivado. Ah, o mock ali, aí você vai e passa porque é tudo muito difícil. Aí você faz um teste com o banco de dados só para poder passar. Então os testes acabam se tornando frágeis. Nós vamos ver aqui que tudo acaba se tornando uma consequência, uma coisa consequência das outras. O acoplamento vai fazer com que as mudanças afetem vários arquivos. Como os SQLs estão espalhados, vai espalhar também as mudanças. Se eu removo o campo, adiciono o campo, mudo o esquema, dependendo de como eu estou utilizando isso no código, você vai ter que ficar catando essas mudanças no código todo. Seus testes não estão bem criados, seus testes deveriam garantir isso, então tudo vai ficando interligado. justamente porque essa lógica de negócio está misturado com detalhes de persistência, de como você está armazenando dados, isso não é lógica de negócio, nós podemos ver isso principalmente aqui no order controller que vai fazer toda a criação do pedido, então tem algumas validações, tem questão de cupom de desconto Questão de cálculo de cupom de desconto, eu não preciso de banco de dados. Tudo isso aqui é regra de negócio. Tudo isso aqui poderia ser abstraído, ficar numa outra camada. Ficar numa outra camada não significa que é estar numa pasta diferente, ter um arquivo diferente. Poderia até estar nesse mesmo arquivo. A questão é como nós estamos declarando tudo.
+
+**[05:07]** não temos reuso, não temos nenhum aproveitamento que acaba entrando nesse ponto aqui é impossível reutilizar qualquer coisa de negócio sem o banco de dados porque tudo está conectado com as carries Mas ainda nós temos que nas mudanças de conexão com o banco, vai acarretar em mudanças em todo o código. Isso aqui também é muito grave, porque nós temos esse sqldb como objeto principal que permite que a gente acesse o banco. Ele é criado a partir desse new pool aqui dessa biblioteca que se conecta com o Postgres. Então nós temos um pool de conexões, que é criado de forma global para todo projeto, quando o app.ts inicia, ele já é chamado. Se ele já é chamado, está sendo feito new na conexão. Eu não escolho quando me conectar.
+
+**[06:05]** Eu não tenho outras maneiras de poder gerar outras conexões, se necessário, para outros contextos do projeto. Então, se eu afeto a forma como eu vou trabalhar, se eu precisar trabalhar com modo transação, por exemplo, eu teria que mudar muitas coisas ao longo do projeto. Se eu preciso fazer qualquer coisa em volta do SQLDB, eu vou ter que olhar em todos os lugares E por que isso está espalhado? Eu não tenho uma palavrinha mágica que é o limite. Eu preciso de ter um limite arquitetural justamente para que nós tenhamos essas barreiras. Quando eu vou fazer uma transformação na persistência, pode ser que afete várias áreas do código, mas esses detalhes da persistência vão afetar até tal ponto. Aqui vai afetar todo o código.
+
+**[06:57]** Então, essas são as consequências técnicas. Agora, em nível arquitetural, nós temos a violação da regra de dependência, que é algo muito importante na arquitetura limpa, na Clean Architecture, nós vamos falar depois, porque veja que as setas apontam sempre diretamente para o banco de dados das nossas estruturas, que são estruturas que recebem request. Elas não deveriam ter preocupação de negócio. mas elas pegam e apontam para cá. Obviamente, o Midor se comunica com o Controller, que isso faz parte aqui da... da arquitetura Onion Style, mas todos acessam o database. O Controller e o Midor conhecem detalhe... conhecem detalhe de armazenamento. E isso, obviamente, traz todas essas consequências técnicas. A gente está falando aqui da arquitetura, que vai trazer todos esses problemas técnicos.
+
+**[07:53]** os controllers vão depender diretamente do banco como nós já falamos tudo que eu vou fazer mexe no controller não tenho camadas, preocupações de fazer essas limitações de criar essas barreiras e ainda falta padrões para abstrair a persistência nós poderíamos ter ali DAO, ACTIVE RECORD table gate existem vários padrões que poderiam nos ajudar a organizar melhor essas persistências para que esses SQL não ficassem totalmente espalhados né então essa falta de abstração faz até com que a gente fique exposto a skel.injection, a outros ataques, é porque fazendo dessa forma aqui, como essa carry, nós estamos usando o parâmetro, mas vai no determinado momento que você passa o valor da variável aqui, a sua variável, concatendo ela, então alguém pode passar um valor, isso aqui pode ser um acidente que ninguém vê, ainda mais em um controller como esse.
+
+**[09:02]** Pode ser até com revisão de código, isso aqui passa de forma tão inocente E aí depois só vai ver quando deu M, que eu não vou falar exatamente aqui a palavra Então, vimos aqui o acoplamento ao database
+
+---
+
+← [Introdução aos problemas arquiteturais](../m02-problemas-arquiteturais-no-projeto/f417-m02-a01-introducao-aos-problemas-arquiteturais.md) · [Acoplamento ao framework](../m02-problemas-arquiteturais-no-projeto/f417-m02-a03-acoplamento-ao-framework.md) →

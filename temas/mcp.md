@@ -105,3 +105,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [LAB: Deploy e Gateway parte 1](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a04-lab-deploy-e-gateway-parte-1.md) — Protocolos de Comunicação, 11:34, 35 menções
 
 Mais 60 aulas: use a busca.
+
+## Full Cycle 4.0 — 1 aulas
+
+**Comece por estas:**
+
+- [ReAct](../cursos/fullcycle4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a11-react.md) — {Bônus} Prompt Engineering para Devs, 08:32, 5 menções

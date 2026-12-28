@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.820
+Pessoal, nós veremos na prática agora como funciona a implementação do Unit of Work,
+
+2
+00:00:03.980 --> 00:00:08.100
+utilizando como exemplo esse use case, que é o use case de criar uma reserva.
+
+3
+00:00:08.120 --> 00:00:12.240
+Esse daqui inclusive será o use case mais utilizado aí nas nossas aulas, tá?
+
+4
+00:00:12.320 --> 00:00:15.640
+Com o decorrer das aulas nós iremos modificá-lo.
+
+5
+00:00:16.140 --> 00:00:19.360
+Ele tem uma lógica simples, apesar de ter vários passos, tá?
+
+6
+00:00:19.420 --> 00:00:21.300
+Mas basicamente o que nós fazemos aqui antes de
+
+7
+00:00:21.300 --> 00:00:23.760
+criar a reserva é verificar se há disponibilidade.
+
+8
+00:00:23.760 --> 00:00:26.000
+Então eu preciso verificar se naquele hotel...
+
+9
+00:00:26.480 --> 00:00:30.160
+Para aquele tipo de quarto solicitado na reserva e para aquele período,
+
+10
+00:00:30.240 --> 00:00:31.960
+há disponibilidade. Então,
+
+11
+00:00:32.000 --> 00:00:37.100
+eu faço uma busca aqui, que eu estou chamando de RoomTypeInventoryRepository.
+
+12
+00:00:37.140 --> 00:00:41.180
+Eu utilizo esse repositório aqui de disponibilidade de quartos,
+
+13
+00:00:41.180 --> 00:00:45.360
+por tipo de quarto. Então, eu tenho um método que faz essa validação. Bom,
+
+14
+00:00:45.900 --> 00:00:50.540
+dado essa disponibilidade, é possível fazer essa reserva? Então,
+
+15
+00:00:50.600 --> 00:00:52.860
+se não for possível, eu lanço uma exceção. Se for possível,
+
+16
+00:00:53.060 --> 00:00:56.650
+eu calculo o preço da reserva. E crio a minha reserva. Então,
+
+17
+00:00:56.710 --> 00:01:00.870
+observe que aqui eu já tenho um create, um add no meu repositório.
+
+18
+00:01:01.110 --> 00:01:02.910
+Então, eu tenho uma operação de escrita.
+
+19
+00:01:02.990 --> 00:01:05.910
+Mas não para por aí. Dentro do mesmo use case,
+
+20
+00:01:06.130 --> 00:01:09.350
+apesar de não ser a melhor forma de nós fazermos isso,
+
+21
+00:01:09.450 --> 00:01:11.850
+mas depois nós vamos melhorar isso,
+
+22
+00:01:12.030 --> 00:01:15.370
+nós estamos dando baixa
+
+23
+00:01:15.370 --> 00:01:19.230
+na nossa tabela de disponibilidade.
+
+24
+00:01:20.000 --> 00:01:24.160
+Então, nós dizemos aqui que nós estamos reservando aqueles quartos, portanto,
+
+25
+00:01:24.160 --> 00:01:27.680
+nós precisamos subtrair aquele valor da tabela de disponibilidade.
+
+26
+00:01:27.840 --> 00:01:31.900
+Para isso, nós utilizamos novamente o RoomTypeInventoryRepository,
+
+27
+00:01:32.040 --> 00:01:34.620
+porém agora fazendo um update.
+
+28
+00:01:35.240 --> 00:01:38.040
+Logo em seguida, após concluir essas ações,
+
+29
+00:01:38.040 --> 00:01:41.740
+nós comitamos. Nós comitamos essa transação. Então,
+
+30
+00:01:41.760 --> 00:01:45.100
+observe que já estamos aqui utilizando o UnitOfWork, tá?
+
+31
+00:01:45.200 --> 00:01:47.760
+E aqui ele funciona como uma abstração.
+
+32
+00:01:49.360 --> 00:01:55.560
+Nada aqui, nenhuma complexidade ou nenhuma informação que diga qual,
+
+33
+00:01:55.600 --> 00:01:58.860
+por exemplo, é o mecanismo de persistência que nós estamos utilizando.
+
+34
+00:01:58.880 --> 00:02:01.720
+Se é um banco SQL, NoSQL, enfim.
+
+35
+00:02:01.880 --> 00:02:07.980
+Nós estamos escondendo da camada de aplicação a lógica de comitar uma transação,
+
+36
+00:02:08.040 --> 00:02:09.520
+beleza? Então,
+
+37
+00:02:09.640 --> 00:02:12.240
+essa daqui é a primeira vantagem,
+
+38
+00:02:12.240 --> 00:02:14.670
+o primeiro motivo de nós utilizarmos... em UnitOfWork,
+
+39
+00:02:14.770 --> 00:02:18.050
+para nós escondermos essa parte mais
+
+40
+00:02:18.050 --> 00:02:22.090
+técnica de infraestrutura da parte de negócios.
+
+41
+00:02:22.290 --> 00:02:26.450
+Mas, além disso, nós temos o seguinte,
+
+42
+00:02:26.570 --> 00:02:29.410
+vamos entender aqui primeiro como funcionam os nossos repositórios.
+
+43
+00:02:29.590 --> 00:02:35.210
+Nós estamos utilizando uma ferramenta de ORM, então quando nós criamos uma reserva,
+
+44
+00:02:35.210 --> 00:02:38.270
+quando nós fazemos um AddAsync, na verdade,
+
+45
+00:02:38.270 --> 00:02:41.970
+nós não estamos executando uma query imediatamente.
+
+46
+00:02:42.440 --> 00:02:45.580
+O que acontece é que o contexto do Entity Framework,
+
+47
+00:02:45.680 --> 00:02:48.340
+que é a ferramenta de ORM utilizada aqui,
+
+48
+00:02:48.420 --> 00:02:51.500
+guarda aquele agregado, aquela entidade,
+
+49
+00:02:51.500 --> 00:02:54.600
+que dentro do contexto de ORM nós chamamos de entidade,
+
+50
+00:02:54.640 --> 00:02:58.120
+mas lembre-se que no contexto de DDD é um agregado.
+
+51
+00:02:58.200 --> 00:03:04.000
+Então nós estamos guardando essa informação dentro desse contexto numa lista,
+
+52
+00:03:04.120 --> 00:03:06.660
+poderíamos dizer, chamada de Change Tracker.
+
+53
+00:03:08.120 --> 00:03:12.060
+As ferramentas de ORM geralmente possuem esse Change Tracker,
+
+54
+00:03:12.100 --> 00:03:13.940
+que é um rastreador de alterações.
+
+55
+00:03:14.060 --> 00:03:17.520
+À medida que os objetos são buscados de um banco de dados,
+
+56
+00:03:17.660 --> 00:03:22.980
+eles começam a ser rastreados pela nossa ferramenta de ORM,
+
+57
+00:03:22.980 --> 00:03:26.860
+que então consegue verificar se houve alterações ou então
+
+58
+00:03:26.860 --> 00:03:29.900
+nós podemos adicionar aqui um objeto que
+
+59
+00:03:29.900 --> 00:03:32.840
+não estava no contexto e agora nós adicionamos ao
+
+60
+00:03:32.840 --> 00:03:36.320
+contexto para que no momento certo nós...
+
+61
+00:03:36.590 --> 00:03:43.130
+a gente gere uma query SQL para inserir aquele objeto no banco de dados. Então,
+
+62
+00:03:43.250 --> 00:03:45.930
+nós temos aqui já a adição do objeto no
+
+63
+00:03:45.930 --> 00:03:51.730
+contexto e depois a atualização da tabela de disponibilidade.
+
+64
+00:03:51.870 --> 00:03:53.710
+Observe que aqui também nós fazemos um update,
+
+65
+00:03:53.930 --> 00:03:55.670
+porém nesse momento para gerar a query,
+
+66
+00:03:55.910 --> 00:03:59.470
+nós só retornamos e é isso. Então,
+
+67
+00:03:59.490 --> 00:04:03.300
+até esse momento... Não houve nenhuma atualização,
+
+68
+00:04:03.560 --> 00:04:05.620
+nenhum insert, nenhum update no banco de dados.
+
+69
+00:04:05.860 --> 00:04:08.320
+Agora, aqui dentro do nosso commit async,
+
+70
+00:04:08.460 --> 00:04:12.660
+nós temos algo bem simples. Nós acessamos o nosso contexto,
+
+71
+00:04:12.680 --> 00:04:16.580
+observe que essa é a mesma instância dos repositórios,
+
+72
+00:04:16.640 --> 00:04:22.340
+tá? Por quê? Porque esse contexto aqui, ele é injetado nos nossos serviços,
+
+73
+00:04:22.360 --> 00:04:24.860
+ele foi configurado ali no container de injeção de
+
+74
+00:04:24.860 --> 00:04:28.260
+dependências como tendo um ciclo de vida scoped.
+
+75
+00:04:28.440 --> 00:04:30.000
+Um ciclo de vida scoped.
+
+76
+00:04:30.480 --> 00:04:33.580
+Ele é criado no momento em que uma
+
+77
+00:04:33.580 --> 00:04:39.680
+requisição chega na nossa API e ele é desativado, vamos dizer assim,
+
+78
+00:04:39.800 --> 00:04:43.300
+né? Ele é destruído quando aquela requisição finaliza.
+
+79
+00:04:43.480 --> 00:04:47.080
+Quando nós temos um serviço do tipo scoped, sempre
+
+80
+00:04:47.660 --> 00:04:51.400
+que nós tivermos aqui a injeção desse serviço,
+
+81
+00:04:51.420 --> 00:04:54.860
+a mesma instância será utilizada dentro daquele scope,
+
+82
+00:04:55.080 --> 00:04:59.660
+dentro daquela requisição, tá? Então é por isso que nós temos a garantia de que...
+
+83
+00:05:00.000 --> 00:05:04.560
+Esse DB context é exatamente a mesma instância desse DB context.
+
+84
+00:05:04.840 --> 00:05:06.400
+Então, aqui no nosso Unit of Work,
+
+85
+00:05:06.460 --> 00:05:08.200
+para nós implementarmos o commit é muito simples.
+
+86
+00:05:08.460 --> 00:05:11.200
+Nós chamamos aqui a nossa ferramenta de ORM,
+
+87
+00:05:11.240 --> 00:05:18.220
+o nosso DB, e nós chamamos o SaveChangesAsync. E esse SaveChanges aqui,
+
+88
+00:05:18.320 --> 00:05:19.820
+ele é responsável por, então,
+
+89
+00:05:19.880 --> 00:05:25.200
+executar as queries tudo dentro de uma única transação. Então,
+
+90
+00:05:25.280 --> 00:05:30.420
+todas as queries serão executadas aqui no momento que nós chamarmos o SaveChanges. Então,
+
+91
+00:05:30.440 --> 00:05:33.900
+observe que tem gente que não gosta de utilizar ferramentas
+
+92
+00:05:33.900 --> 00:05:35.580
+de ORM e isso não é um problema.
+
+93
+00:05:36.760 --> 00:05:39.640
+Tem seus problemas de utilizar, na verdade, ORM.
+
+94
+00:05:39.660 --> 00:05:42.220
+Às vezes a performance pode ser comprometida,
+
+95
+00:05:42.220 --> 00:05:47.120
+principalmente se você não souber utilizar o ORM corretamente.
+
+96
+00:05:47.720 --> 00:05:50.680
+Porém, em muitos cenários nós temos vários ganhos.
+
+97
+00:05:50.760 --> 00:05:53.100
+Então, eu até acredito que o maior...
+
+98
+00:05:53.620 --> 00:05:59.240
+ganho em relação a utilizar o ORM não está em não ter que escrever queries, tá?
+
+99
+00:05:59.320 --> 00:06:03.420
+Porque escrever queries é relativamente simples na maioria dos nossos cenários.
+
+100
+00:06:03.520 --> 00:06:08.420
+A questão mesmo é nós termos algumas possibilidades adicionais aqui,
+
+101
+00:06:08.520 --> 00:06:14.400
+Como o Yoncha Fork já implementado, sem nós termos que nos preocupar com muita coisa, tá? Então,
+
+102
+00:06:14.480 --> 00:06:19.180
+Utilizar o ORM já nos possibilita criar, né,
+
+103
+00:06:19.200 --> 00:06:23.190
+ou utilizar... o Unit of Work sem muito trabalho.
+
+104
+00:06:23.350 --> 00:06:27.830
+A única coisa que nós fizemos aqui foi criar uma classe para nós
+
+105
+00:06:27.830 --> 00:06:33.470
+não termos que injetar aqui o DbContext direto na nossa camada de aplicação.
+
+106
+00:06:33.590 --> 00:06:35.730
+A nossa camada de aplicação não tem que conhecer
+
+107
+00:06:35.730 --> 00:06:38.130
+que nós estamos utilizando o Entity Framework.
+
+108
+00:06:38.250 --> 00:06:40.250
+Não é responsabilidade dela, tá? Agora,
+
+109
+00:06:40.270 --> 00:06:42.890
+se você não estiver utilizando o ORM, não tem problema,
+
+110
+00:06:43.150 --> 00:06:48.810
+mas você tem que gerenciar aí conexão e todos esses estados dos seus agregados, tá?
+
+111
+00:06:49.470 --> 00:06:51.330
+Uma forma que você teria para fazer é a seguinte,
+
+112
+00:06:51.410 --> 00:06:55.790
+você poderia aqui injetar ao invés desse context do ORM,
+
+113
+00:06:56.130 --> 00:07:01.230
+um IDbConnection aqui em .NET, a conexão, beleza?
+
+114
+00:07:02.110 --> 00:07:05.470
+Essa conexão aqui, claro que ela precisa estar dentro do escopo,
+
+115
+00:07:05.470 --> 00:07:07.650
+ela precisa ser única dentro daquela requisição,
+
+116
+00:07:07.650 --> 00:07:12.790
+daquele escopo, e um IDbTransaction também, aqui dentro do Unit of Work.
+
+117
+00:07:13.350 --> 00:07:15.870
+E essa conexão e essa transação você
+
+118
+00:07:15.870 --> 00:07:19.390
+também precisaria dentro dos seus repositórios.
+
+119
+00:07:19.430 --> 00:07:23.210
+Aí você pode utilizar essa conexão e essa transação da forma como você precisar.
+
+120
+00:07:23.490 --> 00:07:27.690
+Garantido que no momento em que você precisar de uma conexão,
+
+121
+00:07:27.690 --> 00:07:31.290
+seja aberta essa conexão e seja também criada uma transação.
+
+122
+00:07:31.370 --> 00:07:34.470
+Tudo isso você consegue fazer através de factories
+
+123
+00:07:34.470 --> 00:07:38.550
+ali no seu container de gestão de dependências.
+
+124
+00:07:39.750 --> 00:07:41.790
+É possível fazer isso, tá? Porém,
+
+125
+00:07:41.790 --> 00:07:45.970
+você já pode observar que dá mais trabalho e também, geralmente,
+
+126
+00:07:45.990 --> 00:07:49.590
+quando nós trabalhamos com a conexão direta, sem utilizar o ORM,
+
+127
+00:07:49.890 --> 00:07:53.550
+nós não costumamos salvar os objetos em memória,
+
+128
+00:07:53.550 --> 00:07:59.730
+nós já executamos a query. Mas nós ainda garantimos ali a atomicidade, consistência,
+
+129
+00:07:59.730 --> 00:08:02.770
+isolamento e durabilidade se nós garantirmos que a
+
+130
+00:08:02.770 --> 00:08:05.190
+transação será comitada aqui no final,
+
+131
+00:08:05.310 --> 00:08:08.790
+certo? O que importa é a transação ser comitada.
+
+132
+00:08:09.140 --> 00:08:11.560
+Mas não vamos deixar aqui somente nas minhas palavras,
+
+133
+00:08:11.720 --> 00:08:15.440
+eu gostaria de executar um teste de integração para que a
+
+134
+00:08:15.440 --> 00:08:22.320
+gente verifique se de fato as queries são executadas somente no SaveChanges.
+
+135
+00:08:22.500 --> 00:08:27.680
+Então vamos lá, eu vou colocar aqui um breakpoint no nosso primeiro método,
+
+136
+00:08:27.680 --> 00:08:31.220
+onde nós adicionamos um agregado ao repositório.
+
+137
+00:08:31.520 --> 00:08:35.860
+Então deixa eu pegar aqui um dos testes, observe que nós temos aqui...
+
+138
+00:08:36.660 --> 00:08:39.600
+um teste falhando, nós vamos fazer esse mesmo teste, tá?
+
+139
+00:08:39.660 --> 00:08:43.640
+Então vamos fazer o debug e nós veremos o que acontece.
+
+140
+00:08:43.820 --> 00:08:46.100
+Nós não vamos corrigir aqui esses testes nesta aula,
+
+141
+00:08:46.180 --> 00:08:50.400
+porém provavelmente na próxima aula nós já vamos corrigi-los. Beleza,
+
+142
+00:08:50.400 --> 00:08:54.080
+o nosso breakpoint já parou aqui na chamada do CreateAsync.
+
+143
+00:08:54.260 --> 00:08:59.540
+Eu vou só mostrar aqui o nosso console. Observe que nós temos algumas queries aqui,
+
+144
+00:08:59.620 --> 00:09:01.920
+então nós estamos logando as consultas no banco de dados,
+
+145
+00:09:02.100 --> 00:09:05.300
+mas nós só temos SELECT. Quando eu executar o CreateAsync,
+
+146
+00:09:06.200 --> 00:09:08.480
+observe que não apareceu nenhuma query,
+
+147
+00:09:08.700 --> 00:09:13.660
+porque nós estamos somente adicionando essa reserva ao ChangeTracker,
+
+148
+00:09:13.760 --> 00:09:17.280
+dizendo que nós temos um novo agregado que precisa ser salvo.
+
+149
+00:09:17.380 --> 00:09:20.500
+Agora nós vamos chamar também o Update,
+
+150
+00:09:20.840 --> 00:09:23.460
+chamamos aqui o Update, novamente nenhuma query,
+
+151
+00:09:23.540 --> 00:09:25.180
+Podemos fazer isso aqui várias vezes,
+
+152
+00:09:25.420 --> 00:09:28.700
+E eu vou agora colocar um breakpoint no commit,
+
+153
+00:09:28.920 --> 00:09:32.860
+Vou executar aqui até o breakpoint, e beleza, vamos chamar aqui o commit,
+
+154
+00:09:33.510 --> 00:09:39.030
+E aí sim, quando eu chamo o commit, observe que as queries agora foram executadas.
+
+155
+00:09:39.030 --> 00:09:41.230
+Nós temos aqui um insert into reservations,
+
+156
+00:09:41.790 --> 00:09:48.000
+Temos update from time inventory, temos aqui três statements,
+
+157
+00:09:48.220 --> 00:09:54.080
+Três queries aqui relacionadas à disponibilidade dos quartos. Então, de fato,
+
+158
+00:09:54.120 --> 00:09:59.340
+Aquilo que nós esperávamos é o que está acontecendo dentro de uma única transação.
+

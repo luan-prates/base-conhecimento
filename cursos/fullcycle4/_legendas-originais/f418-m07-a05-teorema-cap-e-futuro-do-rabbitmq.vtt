@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.960
+Nesta aula, eu quero comentar sobre o Teorema CAP,
+
+2
+00:00:04.100 --> 00:00:07.960
+como que ele está sendo utilizado o tempo inteiro no Rapture McHugh,
+
+3
+00:00:08.000 --> 00:00:11.040
+e na verdade é um conceito que nós precisamos entender,
+
+4
+00:00:11.240 --> 00:00:14.800
+porque ele está totalmente ligado a bancos de dados,
+
+5
+00:00:14.940 --> 00:00:20.480
+a sistemas distribuídos, que são escolhas que nós fazemos
+
+6
+00:00:20.480 --> 00:00:26.000
+para poder priorizar alguns pilares nessa arquitetura distribuída,
+
+7
+00:00:26.880 --> 00:00:31.940
+numa arquitetura em que você tem vários nós conversando.
+
+8
+00:00:33.520 --> 00:00:39.940
+Além dessas filas quorum também, nós temos um outro movimento no ReptMQ,
+
+9
+00:00:41.100 --> 00:00:49.080
+que é um outro banco de dados que está sendo acrescentado dentro dele, que é o Capri, que é um DB distribuído.
+
+10
+00:00:51.700 --> 00:01:09.980
+Não tem nada a ver com as filas Scrum, mas acaba que tem uma relação indireta. Esse banco de dados aqui está vindo para substituir o Minesia, o Nija.
+
+11
+00:01:13.140 --> 00:01:20.180
+Inclusive na versão 4, o Nija já entrou em depreciamento.
+
+12
+00:01:20.600 --> 00:01:27.820
+E na versão 4.2 do Revit MQ, o Capri vai ser o banco de dados padrão.
+
+13
+00:01:28.660 --> 00:01:32.740
+E quando a gente está falando disso aqui, em relação às informações do cluster,
+
+14
+00:01:33.200 --> 00:01:38.120
+aos metadados da fila, isso não afeta exatamente as filas Curl,
+
+15
+00:01:38.220 --> 00:01:42.840
+mas é interessante observar esse banco de dados,
+
+16
+00:01:42.920 --> 00:01:48.560
+porque é um banco de dados que está aqui no GitHub do Revit MQ.
+
+17
+00:01:48.560 --> 00:01:59.660
+Ele é um banco de dados também que utiliza o algoritmo de Revit, que é esse aqui, se você quiser dar uma olhada.
+
+18
+00:01:59.960 --> 00:02:04.920
+É justamente para que a gente tenha um consenso do estado através do quórum.
+
+19
+00:02:04.920 --> 00:02:06.860
+justamente para que a gente tenha um consenso do estado através do quorum.
+
+20
+00:02:13.220 --> 00:02:17.340
+Então, a gente olha que tanto o sistema de filas quanto o armazenamento das informações do RabbitMQ está usando esse algoritmo.
+
+21
+00:02:17.340 --> 00:02:26.660
+E não é à toa, porque antes, quando o RabbitMu não tinha essas filas quorum,
+
+22
+00:02:29.300 --> 00:02:36.680
+ele priorizava estar disponível mesmo que o estado não esteja replicado para todos os nós.
+
+23
+00:02:37.440 --> 00:02:40.960
+Isso tem tudo a ver com o teorema de Kapp, que tem esses três pilares,
+
+24
+00:02:40.960 --> 00:02:45.500
+consistência, disponibilidade, ou availability,
+
+25
+00:02:45.500 --> 00:02:53.520
+e tolerância à partição, tolerância à partição de rede,
+
+26
+00:02:53.640 --> 00:02:55.640
+nós podemos chamar isso aqui de várias formas,
+
+27
+00:02:55.840 --> 00:02:59.820
+mas essa parte aqui é justamente porque nós temos vários nós.
+
+28
+00:03:00.640 --> 00:03:07.420
+E esse teorema de CAP diz que nós não podemos podemos escolher, priorizar os três pontos ao mesmo tempo.
+
+29
+00:03:07.580 --> 00:03:12.760
+Seja o RabbitMQ, seja um banco de dados, sempre você vai escolher dois.
+
+30
+00:03:12.840 --> 00:03:17.420
+Não significa que o terceiro você abandonou, mas é que ele não vai ser prioridade.
+
+31
+00:03:19.060 --> 00:03:23.760
+Quando eu tenho a fila clássica, eu tenho a tolerância à partição,
+
+32
+00:03:23.760 --> 00:03:26.180
+porque eu tenho ali
+
+33
+00:03:26.180 --> 00:03:26.920
+o espelhamento
+
+34
+00:03:26.920 --> 00:03:29.640
+dos dados entre os nós,
+
+35
+00:03:29.640 --> 00:03:30.000
+mas
+
+36
+00:03:30.000 --> 00:03:33.700
+o ReptMQ estava priorizando
+
+37
+00:03:33.700 --> 00:03:35.200
+disponibilidade.
+
+38
+00:03:36.300 --> 00:03:37.620
+Então, mesmo que
+
+39
+00:03:37.620 --> 00:03:39.940
+eu tenha o nó líder
+
+40
+00:03:39.940 --> 00:03:41.940
+que tem a informação
+
+41
+00:03:41.940 --> 00:03:43.660
+atualizada do hack das
+
+42
+00:03:43.660 --> 00:03:46.560
+mensagens ou das novas mensagens chegando,
+
+43
+00:03:47.520 --> 00:03:53.120
+eu não tenho consistência desse estado em todos os nós, porque ele vai fazer isso de forma assíncrona.
+
+44
+00:03:53.440 --> 00:03:57.600
+Não tem garantia. Quando a gente está fazendo de forma assíncrona, pode demorar um tempo.
+
+45
+00:03:57.600 --> 00:04:05.540
+Então, quando nós estamos priorizando tolerância à partição e disponibilidade,
+
+46
+00:04:07.000 --> 00:04:09.380
+se tem o chamado consistência eventual.
+
+47
+00:04:12.040 --> 00:04:15.440
+Significa, em algum momento, daqui a pouco,
+
+48
+00:04:16.280 --> 00:04:20.760
+todo o sistema estará em um estado sincronizado.
+
+49
+00:04:21.360 --> 00:04:23.660
+Por isso que ele é eventualmente.
+
+50
+00:04:24.900 --> 00:04:46.840
+Mas é justamente no caso do RabbitMQ, isso estava causando problemas para poder ter essa consistência eventual que se acontece, na verdade vamos colocar assim, se acontece, se acontecia muitas falhas é porque se você não tem a operação consistente, então significa que algum nó
+
+51
+00:04:46.840 --> 00:04:48.640
+ali não vai ter
+
+52
+00:04:48.640 --> 00:04:50.540
+o estado das mensagens do
+
+53
+00:04:50.540 --> 00:04:52.520
+EC, isso vai causar vários problemas
+
+54
+00:04:52.520 --> 00:04:53.760
+então você vê que
+
+55
+00:04:53.760 --> 00:04:56.420
+quando eu estou trabalhando com
+
+56
+00:04:56.420 --> 00:04:58.560
+o algoritmo de
+
+57
+00:04:58.560 --> 00:04:59.760
+Raft
+
+58
+00:04:59.760 --> 00:05:04.160
+com essa replicação síncrona
+
+59
+00:05:04.160 --> 00:05:05.360
+que vai, quando eu estou fazendo a replicação síncrona, que vai...
+
+60
+00:05:05.360 --> 00:05:07.380
+Quando eu estou fazendo a replicação, eu preciso do quórum.
+
+61
+00:05:08.840 --> 00:05:11.840
+Então, eu estou me afastando da disponibilidade.
+
+62
+00:05:12.800 --> 00:05:14.360
+O movimento Crabbit Me que eu estou fazendo
+
+63
+00:05:14.360 --> 00:05:18.080
+é sair da disponibilidade e ir para a consistência.
+
+64
+00:05:19.860 --> 00:05:23.800
+Ele está preferindo priorizar esses dois lados aqui,
+
+65
+00:05:23.820 --> 00:05:25.780
+Ele está preferindo priorizar esses dois lados aqui,
+
+66
+00:05:30.640 --> 00:05:33.860
+mesmo que eu me mantenha indisponível durante um tempo, mas eu quero ter as informações consistentes,
+
+67
+00:05:34.220 --> 00:05:37.000
+que as filas estejam em um estado sincronizado,
+
+68
+00:05:37.520 --> 00:05:39.700
+que é isso que o algoritmo está fazendo.
+
+69
+00:05:40.880 --> 00:05:43.500
+Não significa que ele vai estar totalmente indisponível,
+
+70
+00:05:43.600 --> 00:05:45.960
+mas não é essa a priorização.
+
+71
+00:05:46.600 --> 00:05:54.220
+Então, nós podemos ver isso até mesmo no banco de dados sendo trocado do NIGIA para o CAPRI.
+
+72
+00:05:54.820 --> 00:06:02.040
+Então, é um movimento interessante de ver como o ReptMQ está trabalhando nos seus fundamentos.
+
+73
+00:06:02.040 --> 00:06:05.640
+Então, se você não conhece o Teorema de Kep,
+
+74
+00:06:05.780 --> 00:06:08.660
+é muito recomendado que você estude mais sobre isso.
+
+75
+00:06:08.780 --> 00:06:12.600
+Tem sempre, quando eu priorizo os dois pontos aqui,
+
+76
+00:06:13.080 --> 00:06:14.040
+tem essas letrinhas.
+
+77
+00:06:14.180 --> 00:06:16.620
+Não precisa decorar, mas se você entender o conceito,
+
+78
+00:06:16.700 --> 00:06:17.980
+você acaba lembrando.
+
+79
+00:06:18.100 --> 00:06:20.700
+Só fazer esses desenhos, você acaba lembrando também.
+
+80
+00:06:21.140 --> 00:06:23.380
+Lembre-se sempre daquele...
+
+81
+00:06:23.380 --> 00:06:25.420
+Eu posso ter o bom, bonito e barato.
+
+82
+00:06:26.040 --> 00:06:27.900
+Eu nunca vou ter os três ao mesmo tempo.
+
+83
+00:06:28.840 --> 00:06:30.260
+Se é bonito
+
+84
+00:06:30.260 --> 00:06:31.980
+e barato,
+
+85
+00:06:31.980 --> 00:06:33.840
+não é bom.
+
+86
+00:06:35.080 --> 00:06:35.640
+Sempre.
+
+87
+00:06:35.980 --> 00:06:37.920
+Eu só vou ter dois desses
+
+88
+00:06:37.920 --> 00:06:39.580
+casos. Mas
+
+89
+00:06:39.580 --> 00:06:41.560
+o ReptimeQ
+
+90
+00:06:41.560 --> 00:06:43.820
+está priorizando isso agora, para poder dar
+
+91
+00:06:43.820 --> 00:06:52.660
+mais confiança na qualidade do serviço que ele provê, que é justamente por essas filas para consumo dos sistemas.
+

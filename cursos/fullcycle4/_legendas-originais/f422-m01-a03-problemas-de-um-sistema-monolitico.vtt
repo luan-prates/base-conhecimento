@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:26.510
+Imagina que nós estamos começando um novo projeto, onde nós precisamos desenvolver um sistema que permita a reserva de quartos de hotéis, como acontece, por exemplo, no Booking. Bom, nesse caso, nós vamos seguir aqui as recomendações que eu citei na aula anterior, que é sempre começar um novo projeto como um sistema monolítico e não como microserviços. Bom, o nosso sistema começa a evoluir. Novos usuários começam a aderir ao sistema.
+
+2
+00:00:26.510 --> 00:00:45.510
+E com isso, evidentemente, né, obviamente o nosso código fonte aumenta. Nós vamos precisar de implementar novas funcionalidades. O nosso entendimento sobre o negócio, ele vai aumentando, ele vai se expandindo. Então, nós precisamos ali de aumentar o nosso domínio, aquilo que nós pensávamos inicialmente agora.
+
+3
+00:00:45.510 --> 00:01:05.660
+toma proporções bem maiores e com isso também a complexidade do sistema aumenta. A complexidade de implementar novas funcionalidades e de manter também aquelas funcionalidades que já estavam implementadas. E quando a base de código cresce e a complexidade aumenta, geralmente o que cresce também é o acoplamento.
+
+4
+00:01:05.660 --> 00:01:28.090
+E acoplamento é algo que geralmente é bem problemático, tá? Esse acoplamento, ele costuma se manifestar de duas formas. Nós temos o acoplamento de implementação, que vai acontecer, por exemplo, quando nós precisamos alterar uma coluna de uma tabela específica no banco de dados. Esse é um exemplo bem simples, tá? Bem rudimentar mesmo, só pra que a gente consiga entender.
+
+5
+00:01:28.090 --> 00:01:58.000
+Então imagina que a gente tenha uma tabela onde nós armazenamos os tipos de quartos para cada um dos hotéis que nós temos no nosso sistema, tá? Bom, nós precisamos das informações dessa tabela para exibir os detalhes daquele hotel. Nós vamos exibir ali todos os tipos de quartos que nós temos disponíveis. Nós precisamos também consultar essa tabela quando nós estamos... Quando nós temos o nosso serviço de consulta de preço. Quando nós precisamos calcular o preço
+
+6
+00:01:58.380 --> 00:02:15.300
+para uma determinada reserva, nós vamos utilizar aquela tabela, nós vamos basear nos tipos de quartos, porque o preço é definido com base no tipo do quarto. Se nós temos um quarto com vista para o mar, aquele quarto, evidentemente, vai ser mais caro do que um quarto que não tem vista para o mar e assim por diante.
+
+7
+00:02:15.890 --> 00:02:36.720
+Quando nós vamos efetivar uma reserva, nós também precisamos consultar aquele tipo de quarto. Nós precisamos saber se naquele momento da reserva aquele quarto está disponível para aqueless dias específicos. E quando nós concluímos aquela reserva, caso aquele tipo de quarto esteja disponível, nós precisamos também, em algum lugar,
+
+8
+00:02:36.720 --> 00:03:01.880
+atualizar alguma informação dizendo que agora eu não tenho mais aquela quantidade de quartos disponíveis. Agora eu fiz uma reserva, portanto, para as próximas reservas eu tenho aqui uma nova quantidade. Seria como se fosse um gerenciamento de estoque. Então, tem muita coisa que depende das informações dessa tabela. E aí eu quero alterar uma coluna, o nome de uma coluna específica dessa tabela.
+
+9
+00:03:02.530 --> 00:03:28.030
+Para eu fazer isso, eu vou precisar refatorar toda a minha base de código, mesmo se a necessidade daquela alteração tenha sido simplesmente por parte da feature ou da pessoa que está mais responsável pelos detalhes do hotel, a pessoa que implementou aquela parte que faz o detalhamento do hotel e que exibe todos os tipos de quartos. Bom, nesse caso, essa pessoa não pode simplesmente
+
+10
+00:03:28.030 --> 00:03:49.900
+alterar aquela coluna, alterar aquele serviço, aquele endpoint que retorna os detalhes daquele hotel e simplesmente fazer isso, deixar de lado as outras funcionalidades. Não, ele precisa alterar toda a base de código, ele precisa alterar todas as referências para aquela coluna específica. Então, várias funcionalidades
+
+11
+00:03:49.900 --> 00:04:13.220
+que não estavam diretamente relacionadas àquilo que aquela pessoa estava alterando, precisam também ser alteradas. Então, o acoplamento de implementação acontece quando uma alteração em um determinado ponto do meu sistema vai causar alterações em vários outros pontos do sistema. Faz com que várias outras partes do nosso sistema também precisem ser alteradas.
+
+12
+00:04:13.220 --> 00:04:26.520
+E isso pode levar a muitos erros, tá? Porque às vezes a pessoa pode alterar alguma coisa lá e esquecer de alterar em outro lugar que ela deveria ter alterado. Então, esse daqui é um problema bem grande. Apesar que muitas vezes...
+
+13
+00:04:26.840 --> 00:04:53.370
+tendo ali todo o nosso código fonte em um único lugar, também é uma vantagem em alguns cenários, tá? Porque basta muitas vezes, quando nós precisamos de alterar uma determinada funcionalidade, se nós precisamos consultar uma outra informação em uma determinada tabela, basta nós chamarmos um repositório que às vezes já está implementado, ou instanciar uma determinada classe que foi implementada por alguém, e beleza, nós conseguimos resolver o nosso problema de uma forma bem simples muitas vezes.
+
+14
+00:04:53.370 --> 00:05:19.690
+Nós não vamos precisar de trabalhar com comunicação através da rede, com mensageiria e coisas do tipo. Nós temos tudo ali no mesmo código fonte, estamos acessando o mesmo banco de dados. Então, muitas vezes, isso é uma coisa boa quando nós estamos trabalhando com sistemas monolíticos, porém, quando o sistema cresce, chega em um determinado ponto que o acoplamento começa a ser um problema. Então, as desvantagens que o acoplamento traz
+
+15
+00:05:19.690 --> 00:05:28.470
+já não compensam as vantagens de se trabalhar no sistema monolítico, tá? Além disso, nós temos também o acoplamento de deploy.
+
+16
+00:05:29.480 --> 00:05:59.000
+que vai acontecer quando nós precisamos, por exemplo, alterar uma coisa bem simples. Então, como eu estava dizendo, às vezes você precisa alterar aquele endpoint que retorna os detalhes do hotel, porque você precisa adicionar um log. Tem algum problema lá, você quer adicionar um log, mas quando você adiciona esse log, uma única linha de código, você precisa fazer o deploy de todo o seu sistema. Um deploy que pode potencialmente impactar todas as funcionalidades do sistema.
+
+17
+00:05:59.300 --> 00:06:21.490
+Ainda que a sua intenção não seja essa, mas às vezes pode acontecer um problema durante o deploy, durante a implantação, às vezes você alterou algo que você achou que não teria impacto, mas na verdade teve, então acaba que você tem que fazer o deploy de todo o sistema e isso pode trazer às vezes alguma inspanibilidade, algum problema, por causa de uma única linha de código que você alterou.
+
+18
+00:06:21.490 --> 00:06:36.210
+você pode diminuir aqui, ou pensar em diminuir o acoplamento de implementação, que foi o caso que nós citamos anteriormente, criando módulos. Nós falaremos sobre monolitos, modulares, um pouco mais adiante. Então, a criação de módulos
+
+19
+00:06:36.460 --> 00:07:01.690
+vai nos auxiliar quanto a resolver esse problema aqui de acoplamento de implementação, tá? Porém, não resolve o problema de acoplamento de deploy, porque qualquer alteração em qualquer um dos módulos precisa ser implantada ou precisa ou gera a implementação ou a implantação de todo o sistema de uma única vez, tá? Então, eu não tenho a independência na implantação.
+
+20
+00:07:02.230 --> 00:07:15.070
+Então esse problema aqui é um problema que geralmente nós temos com sistemas monolíticos e que geralmente justifica e nós começarmos a pensar em segregar, em modularizar ou em dividir o nosso sistema em microserviços.
+
+21
+00:07:15.630 --> 00:07:43.350
+Uma outra coisa que acontece também é que a equipe aumenta, eu preciso de mais pessoas para manter aquele sistema funcionando, para implementar novas features. O gerenciamento dessa equipe já começa a ser também um desafio bem grande. A integração dessas novas pessoas na equipe também é um desafio, porque agora elas têm que conhecer todo o sistema, elas têm que conhecer todo o negócio para que elas então consigam começar a trabalhar naquele código fonte, para que elas então entendam como
+
+22
+00:07:43.350 --> 00:08:01.050
+como trabalhar com aquele sistema, uma vez que, se elas precisarem alterar uma coisa específica, elas precisam saber se elas não estão alterando também alguma outra funcionalidade que não está diretamente relacionada com aquilo, tá? Então, a integração de novas pessoas na equipe começa a ser um problema.
+
+23
+00:08:01.370 --> 00:08:24.430
+E nós temos aqui também um termo que eu extraí de um livro bem interessante, que inclusive é base para muita coisa do que nós veremos aqui, que é o livro Migrando Sistemas Monolíticos para Microserviços, do Sam Newman. Então, caso você deseje se aprofundar aqui nesse assunto, eu recomendo que você dê uma olhada nesse livro, tá? E ele fala aqui sobre delivery contention.
+
+24
+00:08:24.430 --> 00:08:39.630
+ou contenção de entrega, alguma coisa do tipo, tá? O que que acontece? Como nós temos muitas pessoas trabalhando nesse sistema monolítico, em funcionalidades diversas, então posso ter várias pessoas ali trabalhando em coisas que não estão diretamente relacionadas umas com as outras,
+
+25
+00:08:41.060 --> 00:09:06.140
+Um dos problemas que eu posso ter é muita gente querendo subir, fazendo implantação ao mesmo tempo, todo mundo terminou suas tarefas, eu tenho três, quatro pessoas ali que desejam fazer o deploy de suas funcionalidades, então eu tenho um problema às vezes de conflito, eu preciso de fazer ali o merge das alterações, às vezes eu vou precisar esperar uma janela de implantação para implantar tudo junto,
+
+26
+00:09:06.140 --> 00:09:27.370
+Ou às vezes tem coisas que não podem ser implantadas juntas, então precisa implantar primeiro a pessoa A, depois que implantou e que verificou ali que tudo está funcionando, depois a pessoa B vai lá e implementa a sua funcionalidade e assim por diante. Então eu preciso agora orquestrar as minhas implantações e isso muitas vezes
+
+27
+00:09:27.370 --> 00:09:46.840
+atrasa a entrega, por isso que nós temos aqui o nome de contenção de entregas, porque eu tenho que esperar uma determinada janela, para que eu consiga fazer a implantação daquilo que eu desenvolvi. Esses daqui são alguns dos problemas de um sistema monolítico, não são todos, mas eu diria que esses daqui são alguns dos principais.
+
+28
+00:09:46.840 --> 00:10:09.120
+e que já justificam nós começarmos a abandonar essa ideia de trabalhar com um sistema monolítico e já começar a pensar que, de fato, a adoção de microserviços pode ser mais benéfica, apesar das complexidades que nós teremos trabalhando com microserviços. Na próxima aula, então, nós vamos definir o que são os microserviços e falar sobre as vantagens e as desvantagens. Vejo você lá.
+

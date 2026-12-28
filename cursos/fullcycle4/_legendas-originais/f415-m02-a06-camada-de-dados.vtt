@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.940
+E aí, pessoal? A gente vai falar um pouquinho sobre a camada de dados,
+
+2
+00:00:03.080 --> 00:00:05.560
+que é a última camada que a gente vai ver aqui na teoria juntos,
+
+3
+00:00:05.960 --> 00:00:08.780
+que basicamente é onde a gente vai gerenciar a persistência e a integridade
+
+4
+00:00:08.780 --> 00:00:11.000
+dos nossos dados aqui no nosso projeto.
+
+5
+00:00:11.100 --> 00:00:14.040
+Então, a gente já viu a camada de apresentação e a camada de negócio.
+
+6
+00:00:14.320 --> 00:00:17.000
+Agora, a gente tem onde a gente realmente tem informação em si
+
+7
+00:00:17.000 --> 00:00:20.100
+que vai ser tratada e utilizada pela nossa regra de negócio,
+
+8
+00:00:27.980 --> 00:00:28.100
+que é a nossa camada de dados. Então, o que é a camada de dados? Ela é responsável por armazenar, recuperar e atualizar os dados do sistema.
+
+9
+00:00:31.540 --> 00:00:31.660
+Então, é onde realmente a gente acessa a informação que a gente tem.
+
+10
+00:00:34.780 --> 00:00:35.240
+Tudo que a gente tem de informação é a camada de dados que gerencia.
+
+11
+00:00:39.220 --> 00:00:39.500
+Então, ela atua como interface lógica entre a lógica de negócios e o banco de dados,
+
+12
+00:00:40.860 --> 00:00:45.940
+ou outro sistema de armazenamento. Como eu falei, não necessariamente a gente vai utilizar sempre um banco de dados para ter uma camada de
+
+13
+00:00:45.940 --> 00:00:48.000
+informação, tá? Então, deve encapsular a
+
+14
+00:00:48.000 --> 00:00:50.220
+complexidade da comunicação com o armazenamento.
+
+15
+00:00:50.360 --> 00:00:52.040
+Então, ela não precisa, a nossa camada de
+
+16
+00:00:52.040 --> 00:00:54.120
+regras de negócio, não precisa saber se eu estou utilizando
+
+17
+00:00:54.120 --> 00:00:55.640
+um banco de dados A, B ou C ou D.
+
+18
+00:00:55.960 --> 00:01:05.920
+Ele não precisa saber se eu estou utilizando um relacional ou de dados ou um sistema de arquivos ou um banco de dados ou um cache, não faz diferença. Ela deve
+
+19
+00:01:05.920 --> 00:01:08.060
+encapsular toda essa complexidade e mostrar
+
+20
+00:01:08.060 --> 00:01:10.120
+apenas uma interface. Get user by
+
+21
+00:01:10.120 --> 00:01:12.120
+ID, get stock by ID,
+
+22
+00:01:12.240 --> 00:01:13.340
+sei lá, alguma coisa do tipo.
+
+23
+00:01:14.120 --> 00:01:16.080
+Então, a responsabilidade da camada
+
+24
+00:01:16.080 --> 00:01:18.040
+de dados é gerenciar operações básicas
+
+25
+00:01:18.040 --> 00:01:20.040
+como create, read, update, delete
+
+26
+00:01:20.040 --> 00:01:26.120
+e assim por diante. Então, aqui eu trouxe até um exemplo aqui, um getProductsByCategory então eu tenho, eu quero saber produtos
+
+27
+00:01:26.120 --> 00:01:28.100
+pela categoria, eu recebo a
+
+28
+00:01:28.100 --> 00:01:30.200
+categoria e faço um select, por exemplo, retorno
+
+29
+00:01:30.200 --> 00:01:32.080
+um array de produtos aqui, nesse
+
+30
+00:01:32.080 --> 00:01:33.460
+caso, que seria a nossa model, né?
+
+31
+00:01:33.900 --> 00:01:36.220
+Eu tenho a validação, ela certifica que os dados
+
+32
+00:01:36.220 --> 00:01:37.860
+estão em um estado constante antes de
+
+33
+00:01:37.860 --> 00:01:46.200
+armazenar, então eu tenho que fazer esse tipo de validação, porque vamos supor que a gente está com um banco de dados relacional, eu tento inserir um dado string, um texto varchar
+
+34
+00:01:46.200 --> 00:01:48.460
+num campo, numa coluna
+
+35
+00:01:48.460 --> 00:01:50.300
+que é um número, por exemplo, isso vai dar
+
+36
+00:01:50.300 --> 00:01:52.300
+erro, então esse tipo de consistência precisa
+
+37
+00:01:52.300 --> 00:01:54.280
+ser validada de forma que a
+
+38
+00:01:54.280 --> 00:01:56.440
+Vue já fez uma validação pra gente disso
+
+39
+00:01:56.440 --> 00:01:58.340
+ela teve que validar se é um texto
+
+40
+00:01:58.340 --> 00:02:06.980
+se não é, se é um texto vazio se não é agora, aqui a gente vai validar realmente Para não inserir com problemas Então a gente tenta fazer uma validação aqui
+
+41
+00:02:06.980 --> 00:02:09.160
+Para realmente, se eu tentar inserir um texto
+
+42
+00:02:09.160 --> 00:02:10.600
+Num campo de número, não vai dar certo
+
+43
+00:02:10.600 --> 00:02:12.800
+A gente não pode receber esse tipo de informação
+
+44
+00:02:12.800 --> 00:02:15.120
+Esse é um dado que precisa já vir validado
+
+45
+00:02:15.120 --> 00:02:17.300
+Para mim, só que é uma validação que automaticamente
+
+46
+00:02:17.300 --> 00:02:19.020
+Eu vou fazer, porque se eu tentar inserir errado
+
+47
+00:02:19.020 --> 00:02:26.040
+Vai quebrar o meu código e assim por diante, né? Então, a validação de forma indireta você acaba fazendo às vezes. Otimização de carries,
+
+48
+00:02:26.140 --> 00:02:28.000
+garantir que as carries sejam eficientes para grande
+
+49
+00:02:28.000 --> 00:02:29.820
+volume de dados. Então, como eu falei,
+
+50
+00:02:29.920 --> 00:02:31.660
+quando você desacopla, você consegue
+
+51
+00:02:31.660 --> 00:02:33.800
+colocar uma escalabilidade maior, uma
+
+52
+00:02:33.800 --> 00:02:35.780
+performance melhor em cada camada.
+
+53
+00:02:36.100 --> 00:02:37.820
+Então, por exemplo, otimizar carry, criar
+
+54
+00:02:37.820 --> 00:02:39.720
+índice, são tudo responsabilidades
+
+55
+00:02:39.720 --> 00:02:46.220
+da nossa camada de dados. Eu não preciso saber que tem uma otimização de carry ou uma otimização com indexes na minha
+
+56
+00:02:46.220 --> 00:02:48.140
+camada de dados e muito menos na minha camada de
+
+57
+00:02:48.140 --> 00:02:50.300
+views, tá? Então quando eu desacoplo isso
+
+58
+00:02:50.300 --> 00:02:52.120
+eu sei que eu nunca vou saber dessa
+
+59
+00:02:52.120 --> 00:02:53.700
+validação ou dessa regra, beleza?
+
+60
+00:02:54.500 --> 00:02:56.080
+Isolamento. Então proteger a camada de
+
+61
+00:02:56.080 --> 00:02:58.180
+negócio de detalhes do banco de dados. Eu não preciso
+
+62
+00:02:58.180 --> 00:03:05.260
+fazer com que a minha regra de negócio saiba que eu tenho uma tag BZon no meu objeto Saiba que eu tenho uma tag SQL no meu objeto
+
+63
+00:03:05.260 --> 00:03:08.680
+Saiba que o meu tipo ID é um primitive com o teu object ID
+
+64
+00:03:08.680 --> 00:03:11.360
+Ao utilizar o MongoDB ou algo do tipo
+
+65
+00:03:11.360 --> 00:03:14.580
+Ou então que o meu ID é um número incremental
+
+66
+00:03:14.580 --> 00:03:16.540
+Ele não é um UID, por exemplo
+
+67
+00:03:16.540 --> 00:03:23.140
+Esse tipo de informação não pode fazer diferença para a minha camada de regras de negócio
+
+68
+00:03:23.140 --> 00:03:25.460
+Eu simplesmente tenho que retornar a informação processada Que foi de negócio. Eu simplesmente tenho que retornar
+
+69
+00:03:25.460 --> 00:03:30.800
+a informação processada que foi solicitada e eu tenho que retornar no formato que ele espera. Agora,
+
+70
+00:03:30.800 --> 00:03:35.180
+o que acontece dali para frente não pode fazer diferença, por isso que a gente tem esse isolamento.
+
+71
+00:03:35.180 --> 00:03:40.340
+Então, boas práticas como a gente já vem falando, centralize o acesso ao monte de dados. Então,
+
+72
+00:03:40.340 --> 00:03:46.440
+use repositórios ou DAOs, Data Access Objects, para encapsular as interações. Utilize interfaces também para separar
+
+73
+00:03:46.440 --> 00:03:48.220
+o que é o meu método sábio
+
+74
+00:03:48.220 --> 00:03:49.520
+e o que o meu método utiliza.
+
+75
+00:03:49.840 --> 00:03:52.240
+Então, o meu método chama o método GetUserById.
+
+76
+00:03:52.620 --> 00:03:54.380
+Agora, o que está por baixo não faz diferença.
+
+77
+00:03:54.540 --> 00:03:56.100
+Quem implementa a minha interface
+
+78
+00:03:56.100 --> 00:03:58.180
+é um método RepositorySQL?
+
+79
+00:03:58.600 --> 00:04:00.220
+É um método Repository não SQL?
+
+80
+00:04:05.660 --> 00:04:05.820
+Não faz diferença, tá? Então, centralizar o acesso ao banco de dados por uma interface é muito, muito importante.
+
+81
+00:04:07.380 --> 00:04:07.500
+Então, evite lógicas de negócio.
+
+82
+00:04:08.620 --> 00:04:08.960
+Isso é muito importante também.
+
+83
+00:04:11.240 --> 00:04:11.600
+A camada de dados não deve implementar regra nenhuma.
+
+84
+00:04:14.140 --> 00:04:14.460
+Se foi solicitado para buscar um usuário por ID,
+
+85
+00:04:16.980 --> 00:04:17.060
+agora, se o ID veio com um número, se veio com letra,
+
+86
+00:04:19.560 --> 00:04:25.700
+o que veio dentro desse ID não pode fazer diferença, tá? O que vai fazer diferença é se recebeu por exemplo um número no lugar de uma string, só que a tipagem do go por exemplo
+
+87
+00:04:25.700 --> 00:04:27.860
+eu não deixarei isso acontecer, porque se é
+
+88
+00:04:27.860 --> 00:04:30.080
+um string, é uma string e pronto
+
+89
+00:04:30.080 --> 00:04:32.060
+então é isso que a gente tem que validar
+
+90
+00:04:32.060 --> 00:04:34.060
+agora, se veio um número
+
+91
+00:04:34.060 --> 00:04:36.160
+se veio um uid, se veio um texto
+
+92
+00:04:36.160 --> 00:04:38.080
+se veio um hash nesse string
+
+93
+00:04:38.080 --> 00:04:40.120
+não pode ser validado na camada de dados
+
+94
+00:04:40.120 --> 00:04:41.880
+eu tenho que receber essa informação
+
+95
+00:04:41.880 --> 00:04:49.020
+é o getUserById, eu recebi o id como parâmetro, então eu busco com esse id, é isso que tem que acontecer, tá?
+
+96
+00:04:49.460 --> 00:05:07.060
+Então apenas execute o que foi solicitado, é para buscar com id? Busca, é para atualizar? Atualiza, é para, então o que eu vejo bastante é, na hora de atualizar, igual a uma validação de e-mail. Eu faço a validação de e-mail antes de inserir no banco de dados.
+
+97
+00:05:07.480 --> 00:05:08.600
+Isso não pode existir.
+
+98
+00:05:08.700 --> 00:05:11.000
+Isso não é uma regra que deveria estar no acesso a dados.
+
+99
+00:05:11.440 --> 00:05:13.580
+Então, a comunicação aqui com outras camadas,
+
+100
+00:05:13.680 --> 00:05:16.000
+como a gente viu nas outras camadas também, esse tópico.
+
+101
+00:05:16.180 --> 00:05:17.800
+A interação com a camada de negócio,
+
+102
+00:05:25.860 --> 00:05:27.920
+ela é uma camada de dados que recebe solicitações da camada de negócio, busca e armazena a informação. É isso que ela precisa ser. A camada de negócio precisa te chamar, você faz o que tem que ser feito
+
+103
+00:05:27.920 --> 00:05:29.420
+e retorna o que foi solicitado.
+
+104
+00:05:29.740 --> 00:05:32.140
+Não precisa de mais nada. Essa é a única comunicação
+
+105
+00:05:32.140 --> 00:05:34.180
+que ela vai fazer e é a única camada
+
+106
+00:05:34.180 --> 00:05:35.980
+que pode chamar a sua camada de dados.
+
+107
+00:05:36.140 --> 00:05:37.760
+Muito importante. Isolamento.
+
+108
+00:05:38.220 --> 00:05:46.020
+Detalhes de implementação, como tabela e coluna, não deve ser exposto a camada de negócio até porque você pode mudar amanhã essa estrutura. E se amanhã eu não tiver mais
+
+109
+00:05:46.020 --> 00:05:48.060
+a coluna ABCD? E se amanhã eu criar
+
+110
+00:05:48.060 --> 00:05:50.060
+uma outra coluna? E se amanhã eu
+
+111
+00:05:50.060 --> 00:05:52.160
+não quero mais essa tabela? Eu mudei pra uma tabela
+
+112
+00:05:52.160 --> 00:05:54.160
+V2, que agora tem outra estrutura
+
+113
+00:05:54.160 --> 00:05:56.000
+por isso que isso não pode fazer diferença
+
+114
+00:05:56.000 --> 00:05:58.140
+porque a sua regra precisa retornar
+
+115
+00:05:58.140 --> 00:06:06.740
+o que foi solicitado. Agora, se mudou algo, se a estrutura tem 20 colunas, se tem 2 colunas, não importa. Evite dependências diretas no controller.
+
+116
+00:06:06.840 --> 00:06:10.800
+O controller nunca, nunca deve interagir diretamente com o banco de dados
+
+117
+00:06:10.800 --> 00:06:12.740
+ou usar contrato, consultas SQL.
+
+118
+00:06:13.160 --> 00:06:16.420
+Como eu falei, a única camada que pode chamar a sua camada de dados
+
+119
+00:06:16.420 --> 00:06:17.900
+é a sua camada de negócios.
+
+120
+00:06:18.280 --> 00:06:25.120
+Então use repositórios ou métodos na camada de dados para intermediar. Então você nunca pode fazer essa ligação direta.
+
+121
+00:06:27.600 --> 00:06:27.700
+Então forneça resultados processados para a camada de negócio.
+
+122
+00:06:29.580 --> 00:06:29.680
+Então em vez de devolver linhas brutas do banco,
+
+123
+00:06:32.080 --> 00:06:32.840
+como se você tornasse o cursor lá do SQL,
+
+124
+00:06:36.720 --> 00:06:37.040
+transforme o cursor num objeto e retorne esse objeto para a sua camada.
+
+125
+00:06:40.380 --> 00:06:46.120
+Então a camada de negócio nunca pode receber um cursor SQL e ficar lendo as linhas do SQL e transformar em objeto. Não. Quem tem que transformar em objeto é a camada de dados.
+
+126
+00:06:46.540 --> 00:06:48.080
+Então, você leu a
+
+127
+00:06:48.080 --> 00:06:49.480
+linha bruta lá do banco de dados,
+
+128
+00:06:49.900 --> 00:06:52.200
+processa ela para um objeto compreensível,
+
+129
+00:06:52.280 --> 00:06:54.160
+um objeto realmente que faça sentido
+
+130
+00:06:54.160 --> 00:06:55.740
+no seu código e retorne.
+
+131
+00:06:56.060 --> 00:06:57.960
+Não retorne a linha bruta do SQL
+
+132
+00:06:57.960 --> 00:07:00.160
+e faça o tratamento
+
+133
+00:07:00.160 --> 00:07:05.760
+de dados, a conversão para lista lista ou algo do tipo na sua camada de negócio. Isso não pode ser feito, tá?
+
+134
+00:07:06.380 --> 00:07:10.260
+Então, essas aqui são as regras de uma camada de dados que a gente tem que criar, tá?
+
+135
+00:07:10.480 --> 00:07:14.880
+A camada de dados é uma camada relativamente simples, mas ela é muito importante.
+
+136
+00:07:15.220 --> 00:07:19.940
+Ela é simples porque ela não tem regra, mas ela é importante porque é onde todas as informações são criadas,
+
+137
+00:07:20.080 --> 00:07:21.800
+são alteradas, são consultadas, tá?
+
+138
+00:07:26.420 --> 00:07:26.900
+Então, é muito importante a gente manter ela como uma camada importantíssima na nossa aplicação também, beleza?
+
+139
+00:07:28.640 --> 00:07:28.720
+Então, a gente se vê na próxima aula,
+
+140
+00:07:31.240 --> 00:07:31.360
+a gente vai só completar aqui essa introdução,
+
+141
+00:07:33.580 --> 00:07:33.820
+esse tópico de introdução ao MVC, tá?
+
+142
+00:07:35.600 --> 00:07:38.260
+Então a gente tem mais uma aula que a gente vai completar e aqui a gente já viu um pouquinho da teoria de cada camada, beleza?
+
+143
+00:07:38.480 --> 00:07:39.960
+Então, vejo vocês na próxima aula.
+
